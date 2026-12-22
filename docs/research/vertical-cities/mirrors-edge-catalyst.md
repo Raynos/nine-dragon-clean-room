@@ -1,305 +1,337 @@
-# Mirror's Edge Catalyst: how the vertical city was built
+# Mirror's Edge Catalyst: a rooftop city that is clear but not alive
 
-Research note for the Nine Dragon Stack redesign. Every factual claim has a
-source number in brackets, keyed to the list at the end. Statements marked
-"(inference)" are our own reading, not facts from a source.
+DICE, 2016. First person, on foot, fast. A white city called Glass.
 
-## What was checked and what could not be found
+**What it teaches.** It is one of the clearest cities to run through, and one of
+the most often called lifeless. Its makers did the big shapes well: roads first,
+then roofs as hills and valleys, then one landmark for each area. Then they took
+away the dirt, the people and the reasons for things. Copy the shapes and the
+route rules. Do not copy the emptiness.
 
-- No public GDC talk on Catalyst's open-world *level design* turned up in
-  searches. Public primary sources are: a SIGGRAPH 2015 talk on the city
-  tools [1], Fabien Christin's GDC 2016 lighting talk [2][3], a GDC Europe
-  2016 art-direction talk by Jhony Ljungstedt (only the listing could be
-  found, no text) [4], and long interviews with design director Erik Odeldahl
-  [5][6][7].
-- **No parkour metrics are public**: no jump distance, wallrun length, climb
-  height or MAG Rope range. DICE's level-design talk for the 2008 game says
-  "lock and test metrics early" but gives no figures in its public slides [8].
-- The brief mentions a red "Reflex" colour code and a "Rezoning" district.
-  Neither name could be confirmed. Launch marketing named three districts,
-  Anchor, Downtown and the View [9]. The design director also names Sky City
-  (home of the Shard), construction zones and an underground [6], and a
-  review names Regatta Bay and a Development Zone [10]. The red highlighting
-  is officially called Runner's Vision [11][12].
-- No map area in km² has been published. DICE only said the city is "huge"
-  [13].
-- Fandom wiki pages and EA's own news pages (Runner's Vision, MAG Rope) were
-  unreachable (404/402). Those facts come from the game manual and secondary
-  coverage.
+**How to read the tags.** **S** = a source says it. **D** = we worked it out
+from sourced figures. **J** = our judgement. Numbers in brackets point to the
+source list. "Not found" means we looked and nothing reliable turned up.
 
-## 1. World structure: how the rooftop city is organised
+## 1. Dimensions
 
-**Rooftops are the main layer, by choice.** DICE prototyped distances at
-street level and on rooftops and chose rooftops because they were more fun.
-The lowest point in the game is the first street of the first mission, and
-the highest is the top of the Shard [6]. Players noticed: forum users say you
-"don't really get to the ground" as you did in the first game [14].
+DICE has published no jump length, wall-run length, climb height, rope range,
+street width, storey height or map area. We looked in its talks, paper,
+interviews and manual. Any figure you see quoted for those is a guess.
 
-**Districts as a landscape of peaks and valleys.** Designers began each
-district from its silhouette, as a landscape of peaks and valleys, by asking
-what the player sees first on entering a new space [6]. The city plan started
-the way a real city does: first the road network, the major avenues and the
-high-speed monorail routes [6]. Architect and concept artist Nick Leavy led
-the look and layout of each district [6].
+| Thing                      | Figure                         | Tag      |
+| -------------------------- | ------------------------------ | -------- |
+| Made                       | 2012 to June 2016              | S [4,12] |
+| Ground pieces, streamed    | 17                             | S [2]   |
+| Building pieces            | 83                             | S [2]   |
+| Prop pieces                | 391                            | S [2]   |
+| Light data loaded at once  | about 30 sets of 5 to 15 MB    | S [2]   |
+| Full day and night         | 48 minutes                     | S [2]   |
+| Citizens, in the fiction   | nearly five million            | S [7]   |
+| Low area that was cut      | three or four storeys, with    | S [5]   |
+|                            | aqueducts                      |         |
+| The Shard, tallest tower   | not found                      |         |
 
-**Separation and links.** Skybridges were fixed early to join large areas.
-Each crossing still had a believable gap between districts, usually a wide
-street or water [6]. Players read the result as hubs: separate playgrounds
-joined by "restrictive funnels" and choke points that "stopped momentum"
-[14].
+A fan forum claims 150 to 200 floors and about 550 m for the Shard. The page
+will not open and the figure is a guess, so do not use it.
 
-**Rules for the route graph.** Odeldahl says a path had to exist between any
-two points, with several routes and no dead zones [5]. The design maxim was
-"If you can see it, you can get there" [6]. Story missions sit in the same
-physical space, with routes switched on or off by scripting [5][14].
+### A real tower the size of our cube
 
-**Sightlines and landmarks.** Three large landmarks are named as orientation
-points: the Shard in Sky City, the unfinished skyscraper in Anchor, and
-Kruger's apartment tower in the View [6]. In the 2008 game, unreachable
-surfaces were moved away from the play space so the player would not chase
-false affordances [8].
+The game shows a very tall white tower and never says how it stands. Taipei 101
+is 508 m, almost exactly our cube's height, and its structure is published.
 
-**Sky.** The lighting team wanted "deeper blues" and boosted a Rayleigh
-scattering multiplier because the physically correct sky was not deep enough
-[3]. There are two cloud planes, a sun and a moon [3]. How much sky is
-visible from a typical rooftop has not been published (not found).
+| Part of Taipei 101        | Figure                          | Tag       |
+| ------------------------- | ------------------------------- | --------- |
+| Height to the tip         | 508 m                           | S [15]    |
+| Highest floor in use      | 439 m                           | S [16]    |
+| Floors                    | 101, plus 5 below ground        | S [16]    |
+| Average floor             | about 4.3 m (439 / 101)         | D         |
+| Main outer columns        | 8, two on each face             | S [15]    |
+| Each, at the base         | 3.0 x 2.4 m, a steel box full   | S [15]    |
+|                           | of concrete                     |           |
+| Core columns              | 16, in four braced lines        | S [15]    |
+| What ties core to outside | storey-deep steel trusses,      | S [15,17] |
+|                           | about every 8 floors            |           |
+| Spacing of those trusses  | about 35 m of height            | D         |
+| Foundation                | 380 piles, 1.5 m thick, 80 m    | S [16]    |
+|                           | deep                            |           |
+| Hanging weight            | 660 tonnes, floors 87 to 92     | S [18]    |
 
-## 2. Reading routes: Runner's Vision and in-world cues
+Three of these can be shown to a player: columns as thick as a room, a solid
+machine floor every eight storeys, and a weight you can stand beside.
 
-- **Two layers.** The first layer is in-world: scuff and foot marks on walls,
-  and objects at heights the contextual movement accepts, such as railings
-  and vents. The second is Runner's Vision, which draws a red path to the
-  chosen destination and highlights traversable objects [5].
-- **Modes.** The manual describes red highlighting of pathways and useful
-  obstacles that leads to the waypoint [12]. Players can pick FULL, CLASSIC
-  (highlighted objects, no ribbon) or OFF [11].
-- **Momentum routing.** EA's developer post says routing is much harder in an
-  open world than on the first game's linear paths. Off the suggested track,
-  the system tries to plot a route that keeps momentum up [11]. It reportedly
-  used recorded telemetry of player movement to learn real routes [15].
-- **Switched off for puzzles.** Runner's Vision is disabled in puzzle spaces,
-  where finding the route is the challenge [6].
-- **Colour in the world.** Coloured lines subtly mark surfaces that are safe
-  to slide down [6]. Oranges, yellows and blues against white guide the
-  player [6].
+## 2. One vertical line
 
-## 3. How they built it
+### The whole city, bottom to top
 
-**Whitebox first, at city scale.** The whole city was built early from huge
-geometric primitives. Odeldahl: "We couldn't leave much to chance" [5]. Some
-districts were rebuilt from scratch several times because they did not read
-well or looked weak. Some areas proved too small or too large [5][6].
+No heights are published. The order is, and it is also a line through time.
 
-**CSG to final asset.** Frostbite gained a constructive-solid-geometry tool.
-Level designers and level artists used it to whitebox entire areas and make
-placeholder objects without a DCC package. DICE also devised a method that
-refines the blocked-out CSG buildings all the way into final assets, so
-gameplay could still change late [1].
+| Level                 | What it is                              | Source |
+| --------------------- | --------------------------------------- | ------ |
+| Old Omnistat Tunnels  | The lowest place. Built before the      | [5]    |
+|                       | present rulers                          |        |
+| Avenues               | Citizens and traffic. Nearly impossible | [5]    |
+|                       | for the hero to cross                   |        |
+| Lowest street you use | The first street of the first mission   | [5]    |
+| Downtown roofs        | The oldest district. Worn and noisy     | [3,5]  |
+| Anchor roofs          | Recent and rich. Roofs meant to be used | [3,5]  |
+| Skybridges            | Joins between areas                     | [5]    |
+| Tower being built     | Anchor's landmark                       | [5]    |
+| Top of the Shard      | The highest place, and the ending       | [5]    |
 
-**Modular kits and clustering.** Each building style has its own set of
-modular parts, combined into unique variants. Many-object buildings are baked
-into a single object for far-away parts of the city, often combined with CSG
-for variety [1]. Multiple shaders and textures are baked into one texture set
-for cheap LODs [1]. Texture arrays cut draw calls, and "interior mapping"
-shader tricks fake rooms behind flat facades [1].
+### One building: the Anansi tower
 
-**Rulers and tests.** Designers fixed the movement rules early, then built
-brightly marked prefab "rulers" to place in the world. There was no tool that
-generated traversal geometry [5]. Automated tests on every check-in caught
-movement regressions after animation changes [5]. Prefab chunks let designers
-work on sections outside the main level file [5].
+The mission "Benefactor" climbs one tower and breaks part of its support. PC
+Gamer called it "one of the best single-player levels I've played in years" [8].
+The order comes from two walkthroughs [19,20]:
 
-**Process for levels.** Gameplay blockout, then playtests to set mechanics
-and flow. Level artists then dress the structure and fit it into the city,
-adding props such as pipes Faith climbs and swings on, which must read as
-traversal in every district [16].
+1. In through a shopping mall at the base.
+2. Up its open frame by walls, pipes and ledges.
+3. Out through a vent to the outer face.
+4. Along yellow scaffold on the outside.
+5. Up a tower crane and along its arm. Swing from there to a ledge.
+6. Three locks on different floors, around the great damper.
+7. The last lock opens and the floor shifts.
+8. Leap to the damper's bracket and climb its ladder.
+9. Out over a gap to a ledge, down pipes, and a lift to the ground.
 
-**Time trials as a design tool.** Designers set personal time trials and
-geotags across the city and challenged each other. Some hidden pickups went
-where a hard geotag had already been placed. Odeldahl compares replaying the
-city to a racing game, where repeat runs reveal shortcuts [6].
+The climb works because each stage is a real part of a building: shop, frame,
+vent, scaffold, crane, machine room, lift.
 
-**Streaming.** The amount of unique content per frame needed far more
-streaming than Battlefield [1]. Zones stream in neighbour sets based on what
-the player can see [5]. The lighting talk gives the split: 17 ground-level
-zones, 83 building zones and 391 prop zones, with about 30 Enlighten
-databases of 5-15 MB each loaded at once [3].
+## 3. What stands on what, and what holds it up
 
-**Team and time.** Development began in 2012, it shipped in June 2016, and
-Odeldahl calls it about five years [6][17]. Many staff were Battlefield
-veterans, and there was not "an immense amount of level designers," which
-made rebuilds costly [5]. The first city design was larger than what shipped.
-Cuts were made for gameplay reasons, not only budget [6][7]. A Financial
-district of very tall towers was cut because climbing facades was not fun
-[6].
+- **Roads came first.** You mostly see the city from above, but the team laid
+  out roads, then avenues, then monorail lines [5].
+- **An architect's eye.** A concept artist with architecture training played a
+  major part in the look and layout of each district [5].
+- **Bridges need a reason.** Skybridges were fixed early. Each crosses a wide
+  street or water, so you can see why it is there [5].
+- **Big and small together.** The first designs felt too experimental and not
+  grounded. The team went to Tokyo and studied small old buildings packed
+  against huge new ones [3].
+- **70 and 30.** About 70% of any design had to come from something that exists
+  today. Only 30% could be invented [3].
+- **The structure is never explained.** One critic noticed rooms and faces "that
+  don't seem to point towards any kind of civic function" [21].
 
-## 4. Art direction: a minimal city that reads at speed
+**Destruction.** The Anansi damper is a scripted scene. We found no sign that
+buildings can fall by simulation.
 
-- **Strip to the essential.** The team took "elegant" from the first game,
-  linked it to minimalism and control, and "stripped down as much detail as
-  possible" so everything visible matters to play [18].
-- **Material language per district.** Newer, richer districts are glossy.
-  Older districts are concrete and matte, and colour tells players which
-  district they are in [16]. A reviewer noted districts are "each coloured a
-  little bit differently" [10].
-- **Lighting carries the look.** Bright colour is lit onto large white
-  surfaces [16]. White was underexposed at first, so exposure was fixed with a
-  threshold that keeps non-white materials from blowing out [3]. There is a
-  48-minute day cycle, but story missions lock time of day to follow a colour
-  script [3].
-- **The first game's palette.** The 2008 game used sparse colour with
-  occasional splashes of red or yellow. Red marks what Faith sees as tools
-  for movement, the way a traceur reads stairs [19].
+## 4. How levels join
 
-## 5. Traversal and world together
+| From and to             | Link                                      |
+| ----------------------- | ----------------------------------------- |
+| Roof to roof            | Jumps, pipes, ledges, slopes to slide     |
+| Over a wide street      | Skybridge, or a swing on the MAG rope [9] |
+| Low roof to high roof   | Drainpipe, ladder, wall climb, rope pull  |
+| Inside a tower          | Shafts, server racks, ducts, lifts        |
+| District to district    | Few. One player called them "restrictive  |
+|                         | funnels" [10]                             |
 
-- **MAG Rope.** It fires a line that attaches to security cameras [20]. Swings
-  keep the momentum of the run, and the player steers them, to cross gaps too
-  wide to jump [20]. Upgrades add a pull-up and a hook that tears down wall
-  panels [10][20], and they gate parts of the map until bought [21].
-- **Gridnodes.** These are vertical freerunning mazes. Hacking one unlocks
-  fast travel to the nearby safe houses [22].
-- **Numbers.** No jump, wallrun, climb or anchor-range metrics have been
-  published (not found). The only figures public are the ruler-prefab method
-  [5] and the 2008 advice to lock metrics early [8].
+- **Any point to any point.** The game draws a route from anywhere to anywhere,
+  so the world was built with several routes and no dead spots [4].
+- **"If you can see it, you can get there"** was the aim. The design director
+  adds: "We didn't quite reach that far, but got pretty close" [5].
+- **The rope is a key.** It catches only on marked cameras, and upgrades open
+  new paths [8,9].
+- **Lifts hid loading** in the 2008 game [6].
 
-## 6. What worked and what failed
+Guiding the player has three settings. FULL paints useful objects red and draws
+a ribbon. CLASSIC paints objects only. OFF shows nothing [9]. The world has
+quieter signs too: foot marks on walls, and rails and vents at the right height
+[4].
 
-**Worked.**
-- The movement itself: Game Informer says platforming "feels great" and that
-  finding the flow is the game's best selling point [23].
-- The city as a picture: PC Gamer calls it "stunning" [10].
-- The grapple was liked. Game Informer calls it "a nifty addition" that does
-  not trivialise travel [23]. PC Gamer wanted "more places you can use it"
-  [10].
-- Some players valued the route-finding puzzle in timed runs [14].
+## 5. What you see, and the light
 
-**Failed.**
-- **Sterile and empty.** Game Informer: "largely unpopulated," "desolate and
-  lifeless," with areas that look like ones already explored [23]. Players:
-  the city "felt empty and very lonely" [14].
-- **Backtracking and choke points.** Game Informer complains of climbing "the
-  same drainpipes and ladders several dozen times" [23]. AV Club says
-  backtracking "runs counter to the momentum" and fast travel is "antithetical"
-  to the series [24].
-- **The ribbon flattens play.** Game Informer says exploration loses its joy
-  when an arrow tells you where to go, yet playing without it is a chore
-  [23]. A retrospective compares following the red strip to auto-running a
-  horse [25].
-- **Too few routes.** Critics asked for "wider level design and multiple
-  routes" [25]. Players described "dead ends, over-reliance on the grappling
-  hook" and a "rigid series of carefully placed parkour obstacles" [14].
-- Overall reception was mixed: Metacritic scored it 69 to 74 by platform
-  [17].
+- **Across.** Each district began as an outline of peaks and valleys and one
+  question: what do you see first when you arrive? Three landmarks help you find
+  your way: the Shard, the tower being built, and the ruler's own tower [5].
+- **Flat is the enemy.** The art director's test picture failed because all the
+  buildings were nearly the same height. Putting one big new building beside the
+  small ones fixed it [3].
+- **Down.** An avenue, wide and full of traffic, and out of reach.
+- **Up.** Mostly sky. A district of really tall towers was planned and cut. You
+  would "spend too much time just looking into building façades" [5].
+- **Light.** Colour is thrown on to white walls. A critic praised one district
+  as a study of how buildings catch light [21]. A player found the moving
+  daylight "dull and flat" beside the first game [10].
+- **Each district has its own surface.** Rich ones are glossy. Older ones are
+  concrete and matte [11]. Street fronts are clean, and the roofs and alleys
+  behind them are not, because nobody is meant to see them [3].
 
-## 7. Lessons for Nine Dragon Stack
+## 6. How it was made, in short
 
-1. **Whitebox the whole cube first and race it.** Block all 500 m in
-   primitives before any art. Set designer time trials between fixed points,
-   and rebuild any zone that does not read [5][6]. For us this means a
-   throwaway greybox of the whole cube with timed routes from water to crown
-   (inference).
-2. **Replace slabs with a roofscape.** DICE shaped each district as peaks and
-   valleys designed around the first view [6]. Our nine flat 54 m decks are
-   the opposite. Give each region roofs at many heights, so a roof at one
-   height is the street of the block above. That is the Chongqing reading of
-   "streets on roofs" (inference).
-3. **Separate with voids, link at least three ways.** Glass split districts
-   by wide streets or water and joined them with skybridges [6]. Players hated
-   single funnels [14]. Separate our clusters with light wells, drop shafts
-   and canals. Give every cluster at least three links at different heights
-   (bridge, grapple anchor, shaft or lift) (inference).
-4. **Test the route graph on every check-in.** Require a path between any two
-   points with no dead zones, and run traversal tests on each check-in [5].
-   Build a reachability check over our nav graph that fails the build when a
-   region becomes unreachable without the monorail or lifts (inference).
-5. **Lock metrics, then build ruler kits.** Fix jump gap, wallrun length,
-   mantle height and grapple range early. Make brightly marked ruler prefabs
-   and a modular kit per building style, every piece snapped to those metrics
-   [1][5][8]. No DICE numbers are public, so derive ours from our controller
-   (inference).
-6. **One reserved accent colour, plus an optional ribbon.** Use in-world cues
-   first: one ink stroke or neon accent kept only for traversable edges and
-   anchors. Add a ribbon with Full, Classic and Off settings, and turn it off
-   in puzzle spaces [5][6][11]. Critics disliked the always-on ribbon [23]
-   [25], so default to Classic (inference).
-7. **A landmark for each height band.** DICE used three tower landmarks [6].
-   In a cube, orientation is vertical. Make the black water, the antenna
-   crown and two or three mid-height giants (a lit shaft, a monorail loop)
-   visible from most routes, so players always know their height (inference).
-8. **Generous grapple anchors, one readable object type.** MAG anchors were
-   one recognisable object, cameras [20], and players wanted more of them
-   [10]. Make our anchors one clear silhouette and place them densely over
-   gaps and shafts, but never let the only route need the grapple [14]
-   (inference).
-9. **Stream by cell and cluster distant blocks.** Catalyst separated ground,
-   building and prop streaming zones and loaded neighbours by visibility
-   [3][5]. It baked distant buildings to single meshes and faked interiors in
-   shaders [1]. In three.js: a 3D cell grid, merged or instanced far blocks,
-   and interior-mapped windows (inference).
-10. **Avoid sheer faces, empty decks and skipping the run.** Catalyst cut a
-    tall Financial district because climbing facades was not fun [6]. Its
-    city was called empty and full of backtracking [23][24]. Do not build
-    smooth 100 m walls. Fill decks with life and neon at every level, and let
-    lifts and the monorail be routes that need skill rather than menu skips
-    (inference).
+1. Almost the whole city in huge plain blocks, before any detail [4].
+2. Movement rules fixed early. Bright "ruler" pieces stood in the world to show
+   how far the hero can go [4].
+3. Some areas thrown away and rebuilt several times [4].
+4. Four stages for every area: pictures, plain shapes, first detail, finished.
+   The big shapes hardly changed after stage two. The whole game could be played
+   at stage three. The last stage took about ten months [3].
+5. Tests run before anybody could add a change [4].
+6. Far buildings melted into one simple object each, and rooms behind windows
+   faked [1].
+
+There were few level designers, so every rebuild hurt [4]. The city was once
+planned bigger [5].
+
+## 7. What felt real and what felt fake
+
+**Real**
+
+- Towers you enter through giant cooling fans and climb inside, past racks and
+  cables. One critic called this the game's "most powerful contribution" [21].
+- The tall indoor climbs, where you plan like a rock climber [22].
+- Swinging over a busy motorway [8].
+
+**Fake**
+
+- **It turns "into white cubes" in the distance** [21]. A player said the same
+  of the later districts: hard to make sense of, just cubes [10].
+- **No history.** "It could have been built in a day" [21]. The makers did plan
+  one, from old Downtown to new Anchor [5]. It did not come across.
+- **Nobody lives there.** "Largely unpopulated", "desolate and lifeless" [13].
+- **The same pipe again.** "You climb the same drainpipes and ladders several
+  dozen times" [13].
+- **"You don't really get to the ground"** [10].
+- **Choke points** that "stopped momentum" [10].
+- **Following the red ribbon** instead of looking [13,14].
+
+Opinion is split. Some players rank it above the first game [10]. Scores were 69
+to 74 out of 100, depending on the machine [12].
+
+## Take this
+
+Sizes are ours (J) unless marked.
+
+1. **The 508 m tower, honest version.** 50 to 60 m wide. Eight outer columns,
+   3.0 x 2.4 m at the base (S). A braced core about 22 m wide. A closed machine
+   floor every eight storeys, so one every 32 to 35 m. Streets, markets and
+   bridges join the tower only at machine floors, where the strength is.
+2. **A skybridge with a reason.** 4 to 6 m wide, 20 to 30 m long, over a street
+   or water you can see. Both ends land on a machine floor or a column. If it
+   must be longer, put a pier under it that goes to the ground.
+3. **Small against huge.** At the foot of each giant, a cluster of old houses 6
+   m wide and two to five floors tall.
+4. **A climb made of real parts.** Shop, frame, shaft, scaffold, crane, machine
+   room, roof. At least six kinds of place in one tower.
+5. **The cooling tower you walk into.** A fan 6 to 8 m wide, then a tall hot
+   room of racks and pipes with ladders inside.
+6. **Age as a map.** Oldest at the bottom and centre, newest at the edge and
+   top. Show it with stain, repair and added floors.
+7. **Mixed sizes in every view,** from one floor to the giants.
+8. **The 70 and 30 rule** for every prop and building.
+
+## Don't take this
+
+- A clean city. Wear and use are what make a place look real.
+- Streets you can see but never stand on.
+- One link between districts.
+- Empty sheer faces to climb. DICE cut a whole district over this [5].
+- The rope as the only way through.
+- A red ribbon as the normal way to play.
+- Far city as plain boxes. Far buildings need windows, stains and roof clutter.
+
+## If one main support were blown out
+
+**The game's own example.** The hero frees a tower's damper. A damper is a
+hanging weight that calms sway [18]. It does not carry the floors. Letting it go
+would make the top swing more in wind or an earthquake, and a loose weight could
+smash the floors near it. It would not by itself bring the tower down (J).
+
+**For the 508 m tower (J, from the published layout).** Weight has two paths,
+the core and the eight outer columns, tied together about every 35 m.
+
+| Blow out                     | What should happen                     |
+| ---------------------------- | -------------------------------------- |
+| One outer column, low down   | The truss above catches its load and   |
+|                              | passes it to its partner and the core. |
+|                              | Up to eight floors at that corner sag  |
+|                              | or drop. The tower stands              |
+| Both columns on one face     | That side falls, from the truss down.  |
+|                              | The top leans that way                 |
+| The core at one level        | The tower fails there. Everything      |
+|                              | above comes down                       |
+| One end of a skybridge       | The bridge drops at that end and hangs |
+|                              | or falls. Neither tower is harmed      |
+| The pier under a long bridge | Both spans fall into the street        |
+
+A player can then learn one rule: outer columns hurt, cores kill.
+
+## Checked
+
+Checked on 21 December 2026. 53 pages tried, and 20 would not load or came back
+empty. We also read the 2015 paper, the manual, two slide decks and the captions
+of the art talk.
+
+**Corrected**
+
+- The lowest place is the Omnistat Tunnels, not the first street.
+- "If you can see it, you can get there" was an aim they say they just missed.
+- A second cut area was missing: a low one with aqueducts.
+- The art talk has a full recording. The old note said only its listing existed.
+  It gave the 70 and 30 rule, the Tokyo trip and the four stages.
+- DICE did study how testers moved. That now rests on its own interview [4], not
+  on a fan site.
+- "About five years" of work is now given as 2012 to 2016.
+- Single forum posts were written as "players". They now say one player.
+- "Link every cluster at least three ways" was our idea, not DICE's. It is no
+  longer given as a finding.
+- Lessons built on nine decks and a round hole are gone.
+
+**Added.** A real tower with measurements, two vertical lines, structure, links,
+light, what felt fake, buildable pieces and the support test.
+
+**Could not confirm.** Any movement size, the map area, the Shard's height.
+Mission numbers differ between guides.
+
+**Would not load.** EA's posts on Runner's Vision, progress and the rope (404).
+Kill Screen's original essay (404, read on a repost). Fandom, Twinfinite,
+GameSpot and the forum with the Shard's height (403).
 
 ## Sources
 
-1. Johansson and Schmid, "Building the City of Glass in Mirror's Edge",
-   SIGGRAPH 2015 Talks (PDF):
+1. Johansson and Schmid, "Building the City of Glass", SIGGRAPH 2015:
    https://history.siggraph.org/wp-content/uploads/2022/10/2015-Talks-Johansson_Building-the-City-of-Glass-in-Mirrors-EdgeTM.pdf
-   (record: https://history.siggraph.org/?p=89909)
-2. GDC Vault, "Lighting the City of Glass", Fabien Christin, GDC 2016:
-   https://gdcvault.com/play/1022987/Lighting-the-City-of-Glass
-3. Christin, "Lighting the City of Glass" slides:
+2. Fabien Christin, "Lighting the City of Glass", GDC 2016, slides:
    https://www.slideshare.net/slideshow/lighting-the-city-of-glass/60383382
-4. GDC Vault, "Mirror's Edge Catalyst: Evolving and Creating a Style":
-   https://gdcvault.com/play/1023866/-Mirror-s-Edge-Catalyst
-5. Game Developer, "How Battlefield devs learned to build an open world for
-   Mirror's Edge Catalyst" (Odeldahl):
+   (Vault: https://gdcvault.com/play/1022987/Lighting-the-City-of-Glass)
+3. Jhony Ljungstedt, "Evolving and Creating a Style", GDC talk (captions):
+   https://www.youtube.com/watch?v=0N2-6ZTl5bs
+4. Game Developer, Erik Odeldahl on building the open world:
    https://www.gamedeveloper.com/design/how-i-battlefield-i-devs-learned-to-build-an-open-world-for-i-mirror-s-edge-catalyst-i-
-6. Film Stories, "Designing the City of Glass" (Odeldahl):
+5. Film Stories, Odeldahl on designing the city:
    https://filmstories.co.uk/features/designing-the-city-of-glass/
-7. Engadget, "Mirror's Edge Catalyst and the long shadow of a cult classic":
-   https://www.engadget.com/2016-05-24-mirrors-edge-catalyst-interview-reboot.html
-8. Elisabetta Silli (DICE), "Level Design Challenges & Solutions" (2008
-   game): https://www.slideshare.net/slideshow/e-silli-taome/5039380
-9. PC Gamer, districts and factions:
+6. Elisabetta Silli, level design in the 2008 game, slides:
+   https://www.slideshare.net/slideshow/e-silli-taome/5039380
+7. PC Gamer, factions and districts:
    https://www.pcgamer.com/au/mirrors-edge-catalyst-story-details-reveal-competing-factions-and-city-districts/
-10. PC Gamer review:
-    https://www.pcgamer.com/mirrors-edge-catalyst-review/
-11. EA, "Follow the Red: Runner's Vision in Mirror's Edge Catalyst" (seen as
-    search excerpts; page returned 404 when fetched):
-    https://www.ea.com/amp/news/runners-vision-in-mirrors-edge-catalyst
-12. EA, Mirror's Edge Catalyst PC manual:
-    https://eaassets-a.akamaihd.net/eahelp/manuals/mec-manuals_pc_en.pdf
-13. GamingBolt, "The world of Mirror's Edge Catalyst is surprisingly huge":
-    https://gamingbolt.com/the-world-of-mirrors-edge-catalyst-is-surprisingly-huge
-14. ResetEra, "Mirror's Edge: Catalyst - City of Glass half empty" (player
-    forum):
+8. PC Gamer review:
+   https://www.pcgamer.com/mirrors-edge-catalyst-review/
+9. EA, PC manual:
+   https://eaassets-a.akamaihd.net/eahelp/manuals/mec-manuals_pc_en.pdf
+10. ResetEra, players on the city:
     https://www.resetera.com/threads/mirrors-edge-catalyst-city-of-glass-half-empty.1463230/
-15. DTGRE, "Mirror's Edge Catalyst: Follow the red Runner Vision":
-    https://www.dtgre.com/2016/03/mirrors-edge-catalyst-follow-red-runner.html?m=1
-16. 80.lv, "The creation of Mirror's Edge Catalyst levels" (Linnea Harrison):
+11. 80 Level, Linnea Harrison on the levels:
     https://80.lv/articles/the-creation-of-mirrors-edge-catalyst-levels
-17. Wikipedia, Mirror's Edge Catalyst:
+12. Wikipedia, dates and scores:
     https://en.wikipedia.org/wiki/Mirror%27s_Edge_Catalyst
-18. 80.lv, "EA DICE's artists talk building the world of Mirror's Edge
-    Catalyst":
-    https://80.lv/articles/ea-dices-artists-talk-building-the-world-of-mirrors-edge-catalyst
-19. Game Developer, "The Philosophy of Faith: A Mirror's Edge Interview"
-    (2008): https://gamedeveloper.com/design/the-philosophy-of-faith-a-mirror-s-edge-interview
-20. Gameranx, "Mirror's Edge Catalyst equips Faith with the MAG Rope":
-    https://gameranx.com/updates/id/42817/article/mirrors-edge-catalyst-equips-faith-with-the-mag-rope/
-21. EA, "Progression in Mirror's Edge Catalyst" (seen as search excerpt):
-    https://www.ea.com/amp/news/progression-in-mirrors-edge-catalyst
-22. Twinfinite, "How to fast travel" (seen as search excerpt):
-    https://twinfinite.net/guides/mirrors-edge-catalyst-how-to-fast-travel/
-23. Game Informer review:
+13. Game Informer review:
     https://gameinformer.com/games/mirrors_edge_catalyst/b/playstation4/archive/2016/06/06/mirrors-edge-catalyst-game-informer-review
-24. AV Club, "Mirror's Edge Catalyst forgets what made Mirror's Edge great":
-    https://www.avclub.com/mirrors-edge-catalyst-forgets-what-made-mirrors-ed
-25. The Xbox Hub, "Looking back to the failed parkour of 2016's Mirror's Edge
-    Catalyst":
+14. The Xbox Hub, looking back:
     https://www.thexboxhub.com/looking-back-to-the-failed-parkour-of-2016s-mirrors-edge-catalyst/
+15. STRUCTURE magazine, Taipei 101:
+    https://www.structuremag.org/article/dynamic-loading-solutions-in-taipei-101/
+16. Wikipedia, Taipei 101:
+    https://en.wikipedia.org/wiki/Taipei_101
+17. University of Cambridge, notes on Taipei 101:
+    https://www.phase-trans.msm.cam.ac.uk/2005/t101/t101.html
+18. Guinness World Records, largest tuned mass damper:
+    https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper
+19. StopGame walkthrough (in Russian):
+    https://stopgame.ru/show/83292/mirrors_edge_catalyst_prohozhdenie/p2
+20. Samurai Gamers walkthrough:
+    https://samurai-gamers.com/mirrors-edge-catalyst/mission9/
+21. "A radical city in a failed system", repost of a Kill Screen essay:
+    https://www.goodreads.com/author_blog_posts/13583562-mirror-s-edge-catalyst-a-radical-city-in-a-failed-system?tab=book
+22. PCGamesN review:
+    https://www.pcgamesn.com/mirrors-edge-catalyst/mirrors-edge-catalyst-pc-review

@@ -1,0 +1,7 @@
+Use your built-in image generation tool to EDIT the attached film still and save the result as mockup.png in the current directory, EXACTLY the same 16:9 shape and framing (1672 x 941). Do not draw or edit with code.
+
+Keep both people, their faces, clothes, poses, the hat, scarf, sword, the rooftop, the transformer, the rain, the lightning arcs and the light EXACTLY as they are. Change only two things:
+1. THE CABLES. At the moment each heavy black cable ends at her glove and is connected to nothing. Each cable must be one long unbroken line: from its bare sparking copper end, up through her closed glove, out of the BACK of her fist, then hanging in a heavy loop behind her and running to a big bolted terminal on the transformer. Do this for both cables, clearly visible, one on each side of her body, so anyone can see where the power comes from.
+2. THE SIGNS on the far buildings: the tall red neon sign reads only 九龍. The small red neon sign near the mast reads only 茶. The pale shop sign stays 電料行.
+
+Photoreal still from a big-budget film, natural grain, not painted, not HDR, not over-sharpened. Two arms and two legs each, correct hands. No captions, logo, border or watermark. Finish with one line: the file path and its pixel size. If you have no image generation tool, say so and stop.

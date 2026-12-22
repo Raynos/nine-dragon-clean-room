@@ -1,366 +1,324 @@
 # Gravity Rush 2: how the vertical city was built
 
-Research for Nine Dragon Stack. Covers Gravity Rush (GR1, PS Vita 2012) and
-Gravity Rush 2 (GR2, PS4 2017), both from SIE Japan Studio and directed by
-Keiichiro Toyama. Every factual claim carries a source number from the list
-at the end. My own reasoning is marked **(inference)**.
+Written 2026-12-18, checked and extended 2026-12-21. Covers Gravity Rush (GR1,
+PS Vita, 2012) and Gravity Rush 2 (GR2, PS4, 2017), both from Sony's Japan
+Studio and directed by Keiichiro Toyama.
 
-Source quality: the best primary source is the GCC'17 talk on GR2's
-background art, by the art director, the background lead and the background
-technical-art lead. It is reported in Japanese by Famitsu [1] and Dengeki
-PlayStation [2]. The CEDEC 2012 talk on GR1's design is also primary
-(Famitsu [3]). The GR1 art director's PlayStation Blog post is too [4]. I
-found no English GDC talk, and no art book text online. The fan wikis
-(fandom.com) refused automated access, so the district order below comes
-from search-result excerpts of those wikis and is marked as such.
+**How figures are marked.** A number such as [1] means *sourced*, with the link
+at the end. *Derived* means worked out here from sourced figures. *Judgement*
+means our own call.
 
----
+## 0. Short version
 
-## 1. World structure
+- **This city floats, and nothing holds it up.** The story says gravity energy
+  does [28]. For a city that must stand by itself, its structure is the one
+  thing not to copy.
+- **What to copy is how it reads.** Each height differs in kind. A layer of
+  cloud divides rich from poor. The undersides look nothing like the tops.
+- **People find "down" from town things:** signs, cars, doors, people. In plain
+  shapes they lose it. The makers tested this [3][27].
+- **No heights, widths or plans were found** for either city, official or
+  fan-made. This study says so instead of guessing. Section 4 gives real
+  buildings that do hang things from a spine, with sizes.
 
-### GR1: Hekseville, a city around a spine
+## 1. How the cities are arranged
 
-- Hekseville is a floating city built around the World Pillar, a column that
-  runs from the sky to below the clouds [5]. According to the development
-  notes, the city's design started with the Pillar at its centre and the rest
-  grew around it. The buildings draw on Northern and Eastern European towns,
-  especially Copenhagen and Amsterdam [5].
-- Boutoume lies below the Pillar, where a "dark sea" is slowly rising. Kat's
-  home is a higher part of the Pillar [5]. The world therefore has a story
-  axis that runs bottom to top.
-- The city has four districts: Auldnoir (residential, where Kat wakes up),
-  Pleajeune, Endestria (industrial, factories and smokestacks) and
-  Vendecentre (downtown skyscrapers) [6]. That list comes from a Giant Bomb
-  search excerpt; the page itself refused access.
-- GR1's art director, Yoshiaki Yamaguchi, wrote that free gravity movement
-  meant the city had to be built in "multiple levels of layers and
-  structures", big vertically as well as horizontally [4]. Toyama asked that
-  falling work sideways as well as down [7].
+### GR1: Hekseville, a city round a pillar
 
-### GR2: Jirga Para Lhao, a city of class strata
+- It is built round the World Pillar, a column that runs from the sky to below
+  the clouds. The design began with the Pillar and the city grew from it [5].
+- Below it lies another settlement, Boutoume, where a dark sea is slowly rising
+  [5]. So the story itself runs up and down one line.
+- Buildings follow towns of northern and eastern Europe, above all Copenhagen
+  and Amsterdam [5].
+- Because the player can move freely, the city had to be big upwards as well as
+  sideways, in many layers [4].
 
-- Each location in GR2 is a separate floating island that moves on its own.
-  Toyama said making the islands float and move convincingly was hard [8].
-  The map is roughly 2.5 to 3 times the size of GR1's [8][9].
-- Toyama contrasted the two cities: Hekseville hung on a pillar, while the
-  new town floats free in the sky [10] (a search excerpt from a Siliconera
-  report of a Gamereactor interview; the page itself refused access).
-- The vertical order matches the social order:
-  - Lei Elgona sits at the bottom. It is a slum of houseboats, shanties and
-    wooden structures, wrapped in permanent fog [11] (fan wiki, from search
-    excerpts).
-  - Lei Colmosna is in the middle, with the market and downtown [11].
-  - Lei Havina sits above it, with mansions and parks for the rich [11].
-  - Avarash au Govena is higher still, and the walkthrough places Fort
-    Bismalia above Lei Havina [11][12].
-- One reviewer describes the order like this. Flying up leads to the
-  "upper crust", a network of islands that each carry one large mansion.
-  Flying down breaks through the clouds the city sits on and reveals the
-  houseboat slum. Downtown is "dozens of small islands" with skyscrapers,
-  parks and plazas, plus a sky harbour [13]. Another review reads the same
-  stack as rising from the poor at the bottom to the council at the
-  top [14]. Waypoint calls the opening market the middle class, with the
-  rich "hovering above" it [15].
-- **Undersides are dressed differently from tops.** On top there are
-  balconies, clotheslines and markets. Underneath, the city's industry shows:
-  steel buttresses, exhaust grates, and rusty propellers with boulders
-  orbiting them. Granite columns in the rich districts hide secret rooms
-  [16].
-- **Sightlines.** The A.V. Club says the city keeps offering "a new
-  horizon" as you climb. It is meant to be seen from above, from below and
-  from the side, and you can end up upside down under a city block [16].
-  From high points you can see "for (possibly) miles" [17].
-- **Sky.** The sky is everywhere: gaps between islands, a cloud floor the
-  city rests on, and a sky above. GR1 already used the sky as a gameplay
-  space, filled with blimps and police platforms [18].
-- **A living city.** Islands move, clouds drift, some areas get rain, and
-  some events happen only at certain times and places. Toyama said the team
-  avoided static screens [9].
+### GR2: Jirga Para Lhao, a city of floating islands
 
----
+Every place is its own floating island, moving by itself. Making them float
+properly was hard, Toyama said [8]. The map is 2.5 times GR1's [2], or "two and
+a half to three" [8]. It was drawn from trips to Mexico and round Asia [8][26].
 
-## 2. How they built it
+**One vertical line, top to bottom.** Order only. No heights are published.
 
-### GR1 (CEDEC 2012, Famitsu report [3])
+| Level          | What is there                                   |
+| -------------- | ----------------------------------------------- |
+| Top            | The council, who rule the city [14]             |
+| Upper          | Islands with one huge mansion each, gardens and |
+|                | a large empty park [13][14]                     |
+| Middle         | Bright market, tight cobbled streets, homes     |
+|                | over shops, a sky harbour [13][16]. To the      |
+|                | side, dozens of small islands with towers,      |
+|                | parks and squares [13]                          |
+| Cloud floor    | Dirty cloud that you break through [13]         |
+| Bottom         | A crowded slum of houseboats joined by rickety  |
+|                | bridges [13][16]                                |
 
-- A prototype tested whether gravity-shifting was fun. In enclosed and
-  tube-like test levels, players judged "down" mainly from visual cues.
-  Cities, with signs, buildings, cars and people, gave the best orientation,
-  so a city became the core of the game.
-- The art leads built the city first, from the world setting, because the
-  game systems were not finished and the schedule was tight. The designers
-  made rules that did not need strict level design everywhere. Shared visual
-  goals and automatic builds let both teams iterate. Only special areas
-  (the tutorial and an alternate dimension) were designed strictly by the
-  game designers.
-- The map is an illustrated 2D map styled after town guides and station
-  signboards. Key landmarks are enlarged, minor ones left out, and odd
-  shapes are filled with drawings.
-- Characters' hair was designed to flow in the direction gravity pulls [19].
-- The game targeted 30 fps on Vita. It used polygon culling, a special
-  cel-shading system, a "Living Background" concept and Sony's PhyreEngine
-  [5]. The team dropped fall damage [5].
-- Yamaguchi said the bande dessinée (Franco-Belgian comic) style
-  "exaggerates" what the author wants to convey. The team outlined buildings
-  with line drawing to make them easier to recognise, and strengthened the
-  sky colour to give players more sensory information [4].
+Critics agree that this order *is* the story: the rich live literally above the
+poor [14][15][24]. You never need a sign to know how high you are.
 
-### GR2 (GCC'17 talk, Famitsu [1] and Dengeki [2])
+## 2. What you see
 
-- **History and team.** GR2 began on Vita in 2012 and moved to PS4 in 2014
-  [2]. It shipped in January 2017 [20]. The background team peaked at about
-  a dozen people: 1 lead, 1 technical artist, 1 2D artist, 7 modellers and
-  2 collision/occluder artists [1]. Dengeki says it was SIE's smallest art
-  team [2]. I could not find the full team size or headcount.
-- **Scale.** More than 5,000 assets across 24 areas [2].
-- **Pipeline.**
-  1. Mood concept art, not used as a modelling reference.
-  2. An overall line drawing of each area's scale and shape.
-  3. Rough models built by the background team, not by planners, because
-     the world was too big for planner-led level design. The lead called
-     this the most important and hardest stage.
-  4. A work-breakdown sheet that de-duplicated and prioritised assets.
-     Low-priority assets were cut here.
-  5. Outsourced finals swapped into the rough models as they arrived.
-  6. Collision, occluders and LOD last. [1][2]
-- **Schedule rule.** First get every asset in at minimum quality, then
-  polish what the story shows most. The report says there were no schedule
-  delays [1].
-- **Automation.** One tool with more than 50 steps processed each asset in
-  about 20 seconds, doing export and LOD automatically. Doing it by hand
-  would have taken about 5 minutes per asset. Small parts like screws and
-  bolts went into separate sub-meshes that drop out at a distance. Odd cases
-  such as water were left out, because pushing them through the tool cost
-  more than it saved [1][2].
-- **Skies.** All hand-painted: over 100 sky textures, made into cube maps
-  by the background lead alone so the style stayed consistent. Each area has
-  its own sky [1][2].
-- **Line work.** Wall textures had lines extracted from photos semi-
-  automatically. On PS4 the lines became thinner and sharper [1][2].
-- **Performance.** A near-locked 30 fps on PS4 and PS4 Pro, 1080p on the
-  base console [21] (a secondhand report of Digital Foundry's analysis). I
-  found no public details of the streaming system.
+- **Up.** From the market, the islands of the rich hang over you [15], so what
+  you see of them is their underside (judgement).
+- **Down.** Cloud, with the slum hidden under it. Falling through is the reveal
+  [13].
+- **Across.** Always another skyline, because islands sit at many heights [16].
+  From a high spot you can see for what feels like miles [17].
+- **Undersides are their own place.** Steel buttresses, big exhaust grates,
+  rusty propellers with boulders circling them. Under the rich parts, granite
+  columns with secret rooms inside [16]. On top are balconies, washing lines,
+  stained walls and gardens [16].
+- **Light.** The sky is all round, so every level is bright except the slum
+  under its cloud. **Our cube will not have that.** A solid city needs shafts
+  and gaps to let light in.
+- **Movement.** Toyama avoided any still picture. The city itself moves, clouds
+  keep drifting and some areas get rain [9].
 
----
+## 3. How they built it
 
-## 3. Art direction of density and depth
+### Up and down (GR1, talk to developers in 2012 [3][27])
 
-The GCC'17 talk is the core evidence here [1][2].
+- They tried closed rooms, tubes and mazes in the air. In plain shapes it is
+  easy to lose which way is down. In a town you know at once, even an invented
+  one, because a town is full of clues: the shape of buildings, signs, parked
+  cars, people walking.
+- So the rule was: **whichever way the camera turns, keep as many of those clues
+  in the picture as possible.** Big solid structures and flying ships were added
+  for that reason.
+- Even hair was designed to show which way gravity pulls [19].
 
-- **The target.** The goal was a screenshot people would mistake for a
-  hand-drawn illustration. That meant uneven shading with visible brush
-  variation, paper-like noise, and outlines of varying weight.
-- **"Colour and omission" mattered most.** Colours were chosen by eye, not
-  by physics. Unimportant areas were left undetailed on purpose, to create a
-  hierarchy and emphasis in each frame.
-- **Three fogs carry the depth:**
-  1. Depth fog (carried over from GR1) shifts distant things toward a set
-     colour, reddish in GR1.
-  2. Background fog fades distant buildings into the sky texture by camera
-     distance.
-  3. Volume fog adds mist and clouds.
-- **Tone curves.** About 40 Photoshop-style tone curves, set per scene,
-  push shadows cool and lit areas warm.
-- **Surface variety.** Custom shading adds dirt patterns and shadows to
-  walls so repeated kit pieces don't look repeated [2].
+### Town first, rules second (GR1 [3][27])
 
-**(inference)** The two cities read well because depth is coded by colour,
-not by geometric detail. Near things are inked and fully coloured. Distant
-things go flat, tint and dissolve into a painted sky. The cloud and fog
-layers act as visual floors that separate the strata, so the player always
-knows which band they are in. This maps almost one to one onto an ink-wash
-look: ink lines near the camera, blue-grey washes with distance, and neon
-as the only saturated signal.
+- Artists built the town from the setting. Designers then made rules that did
+  not need exact level design. The aim was a place where you never feel "the
+  game needed this here".
+- They could not hide mistakes behind a blocked-off corner, because players
+  could reach everywhere. That is true of a city you can blow open too.
+- **The town was put together from parts like blocks.** Fix one part and it is
+  fixed everywhere.
+- A small corner map was useless at speed. They drew a simple flat map, with
+  landmarks bigger than life and dull parts left out.
 
----
+### Making 5,000 pieces with a small team (GR2, talk in 2017 [1][2])
 
-## 4. Traversal and world together
+- More than 5,000 pieces, 24 areas [2]. The background team peaked at 12 people
+  [1].
+- Order of work: mood pictures, one line drawing of each whole area, a rough
+  model, a list of pieces with the ones to cut marked, then final models dropped
+  into the rough one as they came in.
+- The background team built the rough model, not the planners, because the
+  city was too large and tangled. The lead called it the most important and
+  hardest stage [1].
+- First get everything in at the lowest useful quality. Then polish what the
+  story shows [1].
+- One tool ran over 50 steps on each piece in about 20 seconds, and saved about
+  a quarter of the drawing load in some areas [2]. By hand, at five minutes
+  each, 5,000 pieces would take 417 hours, or 52 working days (derived, and
+  close to the 53 days in [1]).
 
-- Gravity-shifting lets Kat fall in any direction, walk on walls and
-  ceilings, and fly. That is why the city had to be layered vertically
-  as well as horizontally [4][7].
-- The architecture is wrapped in pipes, scaffolding and industrial clutter,
-  which makes every surface a potential foothold [18].
-- GR2's Lunar style makes Kat light and fast, able to skate across water
-  and thin branches and to jump high without using the gravity gauge
-  [9][17]. Toyama said the idea started as a joke about flying to his office
-  from Shinagawa Station [9].
-- There was no fall damage [5]. I could not confirm what happens when you
-  fall below the bottom of the world in free roam. One mission returns you
-  to a checkpoint after a fall into the abyss [22].
-- Objects that break are caught by Kat's gravity and stream sideways.
-  Toyama called this something no other medium can show [9].
-- **(inference)** In GR2, falling is the way you travel between strata: you
-  drop through the cloud floor into the slum. The fog layer is the seam
-  that turns a fall into a reveal.
+### Making distance readable (GR2 [1][2])
 
----
+- The goal was a picture you would take for a hand drawing. **Colour, and what
+  you leave out,** mattered most.
+- **Three fogs.** One tints far things. One melts far buildings into the painted
+  sky. One adds mist and cloud.
+- About 40 colour settings, one per kind of scene, push shade cool and light
+  warm.
+- Over 100 sky pictures, all by one person, so they match.
 
-## 5. What worked and what failed
+## 4. A real spine: buildings that hang
+
+Hekseville's pillar is the useful idea here. Two real towers do the same thing,
+standing on the ground.
+
+| Figure               | BMW Tower [29]        | Standard Bank [30]    |
+| -------------------- | --------------------- | --------------------- |
+| City                 | Munich                | Johannesburg          |
+| Height               | 99.5 m                | 137 or 139 m          |
+| Finished             | 1972                  | built from 1968       |
+| What stands          | one concrete core     | one concrete core     |
+| What hangs           | four round towers, 19 | three blocks, nine    |
+|                      | floors each           | office floors each    |
+| Held from            | a steel cross at the  | arms at three heights,|
+|                      | very top              | each 5.4 m deep, with |
+|                      |                       | machine rooms inside  |
+| Weight hung          | 16,800 tonnes         | not found             |
+| Per round tower      | 4,200 t (derived)     |                       |
+| Per floor of one     | about 220 t (derived) |                       |
+
+- Both were built **from the top down**. The core goes up first, then the floors
+  are hung, highest first [29][30].
+- The lowest floor ends in the air with nothing under it, and yet it makes
+  sense, because you can see the core and the arms. **This is how to have a
+  real underside in a city that stands.**
+- Three sets of arms are safer than one. In Johannesburg, losing one set should
+  drop nine floors, not all of them (judgement).
+
+## 5. What worked, and what felt fake
 
 **Worked**
-- The city itself. Digital Trends called Jirga Para Lhao one of the game's
-  best characters, second only to Kat [13]. Wccftech praised its
-  verticality as "unmatched by any other game" [14]. Game Informer called
-  its environments "lived in" and "a joy to zip around" [23].
-- The look. Destructoid's review praised the retained hand-drawn art and
-  the benefit of building for PS4 first (summarised on Wikipedia [20]).
-  Edge called GR1 "Studio Ghibli-meets-Charles Dickens" [5].
-- Freedom. Famitsu praised GR1's freedom of movement through the city [5].
 
-**Failed**
-- **The camera**, especially in small spaces [20][23]. Digital Trends says
-  it can get stuck in floors and walls [13]. Wccftech says it "can still
-  leave you completely lost" [14]. Inverse calls it "stubborn" [24].
-- **Disorientation.** Flight makes up and down so fluid that it is easy to
-  lose your bearings [14].
-- **Missions that ground the player.** Stealth, escort and eavesdropping
-  missions make Kat walk instead of fly, which wastes her powers. Game
-  Informer called them padding [23], and GamesRadar's verdict was "an
-  original, inventive world held back by rote mission design" [25]. The
-  final chapter is linear, which removes the free roaming [14].
-- **GR1 draw distance** was too short according to IGN [5]. Some players
-  got motion sickness [5].
+- The city. One review ranked it the best character after the heroine [13].
+  Another called its height "unmatched by any other game" [14]. A third found
+  the market lived in [23].
+- Nothing is wasted. Wandering under the city is paid for with gems [16].
 
----
+**Felt fake, or failed**
 
-## 6. Lessons for Nine Dragon Stack
+- **How do the people get about?** Even a critic who loves the city says it
+  must be awful to get around if you live there. Towers stand alone in the fog,
+  and flying trucks drift with no clear logic [16]. A city built only for a
+  hero who flies has no reason to exist.
+- **The camera.** It gets stuck in floors and walls [13], struggles in small
+  spaces [20][25], and one reviewer found fights in the air dizzying [28].
+- **Getting lost.** Even with a better camera you can lose your bearings
+  completely [14].
+- **Being made to walk.** Sneaking, following and fetching jobs waste the
+  powers. Reviewers called them padding [23] and worn out [25]. The last chapter
+  runs in a straight line [14].
+- **Short view.** One review of GR1 said distant things vanished too soon [5].
 
-Each lesson names its evidence. All are **(inference)** about our game.
+## 6. Take this
 
-1. **Replace the nine equal slabs with a few strata of different character,
-   stacked in a meaningful order.** For example: black water and stilt
-   shanties at the bottom, markets and workshops in the middle, rich and
-   official blocks above, the antenna crown on top. Give each stratum a
-   different density, height, material and fog colour. Jirga Para Lhao reads
-   because the bottom, middle and top differ in kind, not just in height
-   [11][13][14].
-2. **Separate the strata with haze, not floors.** Put a band of steam or
-   smog between strata, as GR2 puts a cloud floor between the market and the
-   slum [13][11]. Falling through it becomes a reveal. On a phone it also
-   hides the LOD and streaming seam (inference from the background fog in
-   [1]).
-3. **Swap the hole for a spine.** Hekseville grew outward from the Pillar
-   [5]. A void like the Dragon's Throat shows the player no "down". A solid
-   core does: a lift trunk or a cable-and-pipe column, visible from every
-   height. It works as both a compass and a scale ruler. Break the cube
-   with several irregular light wells and canyons instead of one round
-   shaft, so slivers of sky show at every level [4][16].
-4. **Every view needs gravity cues.** GR1's testers read "down" from signs,
-   buildings, cars and people, not from geometry [3]. The team even drew
-   hair to show which way gravity pulled [19]. Dress shafts and undersides
-   with things that hang: laundry, cables, dripping water, vertical neon
-   signs with readable text, people on stairs.
-5. **Dress undersides as their own kind of surface.** GR2 puts buttresses,
-   grates and propellers underneath and balconies and markets on top [16].
-   Seen from below, our blocks should show pipes, tanks, cable sag, cages
-   and drips. Seen from above, roofs, gardens and water tanks. Then the
-   player always knows whether they are looking up or down.
-6. **Code depth with the three fogs and a tone curve, using our palette.**
-   - Depth fog tints distance toward blue-grey.
-   - Background fog dissolves the far city into a painted sky texture.
-   - Volume fog bands mark the strata.
-   - A tone curve per stratum, cool shadows and warm lights, with neon as
-     the only saturated light.
+1. **Bands that differ in kind.** Homes, trade, wealth and power each get their
+   own shapes, materials and noise, not just their own height.
+2. **One dirty cloud band,** 20 to 30 m thick (judgement), somewhere in the
+   lower third. Falling or climbing through it is an event. Real steam makes it:
+   kitchens, laundries, boilers, vents.
+3. **A lived-in spine.** A core you can enter, 20 to 30 m across (judgement),
+   with lifts and pipes, seen from many levels. Use several in the cube, never
+   only one.
+4. **Hanging blocks,** nine floors each, on arms 5 to 6 m deep that you can
+   see, with the machine rooms inside the arms, as in Johannesburg [30]. The
+   bottom of each block is a belly of beams, grates, tanks and pipes.
+5. **At least five "down" clues in every view:** a sign, a door, a person,
+   washing, a hanging cable, dripping water, a parked cart.
+6. **Something under every floor.** Walk on top, look at the belly from below,
+   and hide a small room in some of them.
+7. **Kit parts like blocks,** so one fix repairs the whole city, and each part
+   can also break off by itself.
+8. **Far city as flat colour.** Tint, then melt into the sky. Keep fine detail
+   for where people stand.
+9. **A drawn map** with landmarks too large and dull parts missing.
 
-   This is the GR2 recipe [1][2]. It is cheap enough for three.js on a
-   phone.
-7. **Leave things out on purpose.** "Colour and omission" was GR2's top
-   priority [1]. Keep full ink and detail for where the player stands and
-   what the story frames. The mass of the cube can be flat wash. That
-   fits the art and the phone budget.
-8. **Copy the production pipeline.** Block out the whole cube as rough
-   models first and do level design in those, as GR2's background team did.
-   Build from a kit with automated LOD. Put small greebles in separate
-   meshes that cull at a distance. Get everything in at minimum quality
-   first, then polish where the story looks [1][2]. Paint one sky or
-   backdrop per stratum, by one hand, so the style stays consistent [1].
-9. **Make the clutter the traversal.** In Hekseville the pipes and
-   scaffolding are footholds [18]. Our grapple anchors, glide gaps and
-   freefall shafts should be the density itself, not something placed on
-   top of it. Islands that move in GR2 [8] suggest moving cranes, cable cars
-   and the monorail as moving anchors.
-10. **Avoid GR2's failures.**
-    - Don't build missions that ground the player in tight interiors where
-      their movement is useless [23][25].
-    - Plan camera space in narrow alleys from the start; it was the most
-      cited complaint [13][14][20].
-    - In open falls, keep a constant landmark (the spine, the crown's glow,
-      the water's neon reflections) so freedom does not turn into getting
-      lost [14].
-    - Protect draw distance at the top, where the long view is the
-      reward [5][17].
+## 7. Don't take this
 
----
+- Floating islands, or any block whose weight goes nowhere.
+- Buttresses as decoration. GR2's hold up nothing. Ours must meet a wall.
+- A lone tower with no bridge, stair or lift to it.
+- Sky on all sides as the way to light every level.
+- Streets that only make sense to someone who can fly.
+- Jobs that switch off the player's best way of moving.
 
-## Not found
+## 8. If one main support were blown out
 
-- The full GR1 or GR2 team size and exact development length (only the
-  GR2 background team and the Vita-2012 to PS4-2014 move were found).
-- Any public description of GR2's streaming or level-of-detail system,
-  beyond automatic LOD.
-- Art book text, and a GDC talk on the city.
-- Primary-source descriptions of the Jirga Para Lhao districts. The fan
-  wikis refused access, so the district order relies on search excerpts.
-- What happens when you fall below the world in free roam.
+In GR2, nothing would happen. You could cut every buttress and the island would
+stay. That is exactly why it would feel false in a city you can wreck. Below is
+*judgement*, using the hung towers of section 4.
+
+| Blow out                     | What should happen                      |
+| ---------------------------- | --------------------------------------- |
+| One hanger of a hung block   | That edge droops. The next hangers take |
+|                              | the load, or tear one after another     |
+| One arm at the top           | The whole hung block drops, about       |
+|                              | 4,200 tonnes for one at the BMW Tower   |
+| The core, near its foot      | Everything on it falls. So the core     |
+|                              | must be thick, or be several cores      |
+| The core, half way up        | All above the cut falls onto what is    |
+|                              | below. Blocks on lower arms may live    |
+|                              | if the fall goes to one side            |
+| A belly beam                 | One bay of floor sags. Pipes and tanks  |
+|                              | fall first, which is a good warning     |
+
+**The lesson for the spine.** Hanging puts all the weight in one place. It is
+handsome and it is fragile. Where a district hangs, tie its foot sideways to a
+neighbour too, so that a second path exists. The usual test takes away one
+column or wall at a time and asks whether the rest can bridge the gap [31].
+
+## 9. Checked
+
+Checked on 21 December 2026. All 25 old sources were tried again and about 20
+more pages were added or tried.
+
+**Corrected**
+
+- "Swap the hole for a spine" now carries a warning. One spine is one point of
+  failure. The study had not said that the city is held up by nothing.
+- The order of the levels no longer rests on fan-wiki search extracts. Three
+  reviews that load give the same order.
+- The count of working days saved is worked out again. One report says 53 hours
+  and the other 53 days. Only days fits its own sum.
+- The claim that the fog also hides loading was ours, not the makers'. Cut.
+- "Down" was tested in plain shapes against towns. The rule that came from it,
+  many clues in every view, is now stated.
+
+**Added:** what the makers said about building the town before the rules, blocks
+as parts, and the map. Two real hung towers with sizes. What felt fake.
+
+**Removed:** district names that rest only on fan pages, frame-rate detail, a
+mission walkthrough point, and the list of influences that builds nothing.
+
+**Would not load:** Giant Bomb, Siliconera, the Gravity Rush fan wiki, TV
+Tropes, Digital Foundry, Kotaku, Slant, IGN and Destructoid (all 403), TIME
+(406) and Polygon (404). The old official Japanese page now leads to a general
+store page. An Arup Journal article of 1967 on the Johannesburg tower (404)
+would be the best source for its sizes. The survey used here quotes Wikipedia
+and a building list for some of them, so treat that column as fair, not firm.
+
+**Not found:** any height, width or plan of either city, an English developer
+talk on the city, the full team size, and what happens when you fall below the
+world.
 
 ## Sources
 
-1. Famitsu, GCC'17 report on GR2's hand-drawn graphics and background
-   automation:
+1. Famitsu, 2017 developer talk on GR2's backgrounds (Japanese):
    https://www.famitsu.com/news/201702/20127330.html
-2. Dengeki PlayStation, GCC'17 report on GR2 artwork and its small team:
+2. Dengeki PlayStation, the same talk (Japanese):
    https://dengekionline.com/elem/000/001/474/1474503/
-3. Famitsu, CEDEC 2012 report on GR1's production method:
+3. Famitsu, 2012 developer talk on GR1 (Japanese):
    https://www.famitsu.com/news/201208/21019930.html
-4. Yoshiaki Yamaguchi, "The Art of Gravity Rush on PS Vita", PlayStation
-   Blog, 2012:
+4. Yoshiaki Yamaguchi, "The Art of Gravity Rush on PS Vita", PlayStation Blog:
    https://blog.playstation.com/archive/2012/05/02/the-art-of-gravity-rush-on-ps-vita
-5. Wikipedia, Gravity Rush (development and reception sections):
+5. Wikipedia, Gravity Rush:
    https://en.wikipedia.org/wiki/Gravity_Rush
-6. Giant Bomb, Hekseville location page (search excerpt only):
-   https://giantbomb.com/hexaville/3035-3721/
-7. PlayStation Blog, "The Surprising Origins of Gravity Rush for PS Vita",
-   2012: https://blog.playstation.com/?p=71888
-8. PlayStation Blog, "5 ways Gravity Rush 2 is bigger, bolder and better",
-   2016:
-   https://blog.playstation.com/archive/2016/06/24/5-ways-gravity-rush-2-is-bigger-bolder-and-better-than-the-original
-9. GIGAZINE, interview with Keiichiro Toyama and Kohei Tanaka, 2016:
-   https://gigazine.net/gsc_news/en/20160813-toyama-keiichiro-tanaka-kouhei-interview
-10. Siliconera, report of a Gamereactor TGS 2016 interview with Toyama
-    (search excerpt only): https://www.siliconera.com/?p=590103
-11. Gravity Rush fan wiki, district pages (search excerpts only):
-    https://gravityrush.fandom.com/wiki/Lei_Elgona,
-    https://gravityrush.fandom.com/wiki/Lei_Colmosna,
-    https://gravityrush.fandom.com/wiki/Lei_Havina
-12. Samurai Gamers, GR2 Chapter 2 walkthrough:
-    https://samurai-gamers.com/gravity-rush-2/chapter-2-walkthrough-jirga-para-lhao/
-13. Digital Trends, GR2 review (Michael Rougeau):
-    https://digitaltrends.com/gaming/gravity-rush-2-review
-14. Wccftech, GR2 review (Chris Wray):
-    https://wccftech.com/review/gravity-rush-2-review/
-15. VICE/Waypoint, class and inequality in GR2 (Klepek, Walker):
-    https://www.vice.com/en/article/a-deeper-conversation-about-class-and-inequality-in-gravity-rush-2-349/
-16. The A.V. Club, "There has never been a video game city like the one in
-    Gravity Rush 2":
-    https://www.avclub.com/pt-1-there-has-never-been-a-video-game-city-like-the-o-1798190093
-17. Engadget, GR2 impressions, 2016:
-    https://www.engadget.com/2016-09-15-gravity-rush-2-impressions.html
-18. The A.V. Club, "Gravity Rush carries on the artistic legacy of Jean
-    Moebius Giraud" (Toussaint Egan):
-    https://avclub.com/gravity-rush-carries-on-the-artistic-legacy-of-jean-mo-1798244973
-19. 4Gamer, CEDEC 2012 report on GR1:
-    https://www.4gamer.net/games/134/G013499/20120821052/
-20. Wikipedia, Gravity Rush 2 (release and reception):
-    https://en.wikipedia.org/wiki/Gravity_Rush_2
-21. PlayStation LifeStyle, report of Digital Foundry's PS4 and PS4 Pro
-    analysis:
-    https://www.playstationlifestyle.net/2017/01/11/gravity-rush-2-ps4-ps4-pro-runs-at-a-locked-30fps-on-both-video-analysis-shows/
-22. TV Tropes, Gravity Rush (search excerpt only):
-    https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/GravityRush
-23. Game Informer, GR2 review (Suriel Vazquez):
-    https://gameinformer.com/games/gravity_rush_2/b/playstation4/archive/2017/01/20/gravity-rush-2-review.aspx
-24. Inverse, GR2 world-building (Jessica Famularo):
-    https://www.inverse.com/article/26530-gravity-rush-best-world-building
-25. GamesRadar+, GR2 review (headline only):
-    https://www.gamesradar.com/uk/gravity-rush-2-review/
+
+Numbers 6, 7, 10 to 12, 18, 21 and 22 of the first version are no longer used.
+
+- [8] PlayStation Blog, "5 ways Gravity Rush 2 is bigger, bolder and better":
+  https://blog.playstation.com/archive/2016/06/24/5-ways-gravity-rush-2-is-bigger-bolder-and-better-than-the-original
+- [9] GIGAZINE, Toyama and Tanaka interview, 2016 (machine translation):
+  https://gigazine.net/gsc_news/en/20160813-toyama-keiichiro-tanaka-kouhei-interview
+- [13] Digital Trends, GR2 review:
+  https://digitaltrends.com/gaming/gravity-rush-2-review
+- [14] Wccftech, GR2 review:
+  https://wccftech.com/review/gravity-rush-2-review/
+- [15] VICE/Waypoint, class and inequality in GR2:
+  https://www.vice.com/en/article/a-deeper-conversation-about-class-and-inequality-in-gravity-rush-2-349/
+- [16] The A.V. Club, on the city:
+  https://www.avclub.com/pt-1-there-has-never-been-a-video-game-city-like-the-o-1798190093
+- [17] Engadget, GR2 impressions, 2016:
+  https://www.engadget.com/2016-09-15-gravity-rush-2-impressions.html
+- [19] 4Gamer, 2012 developer talk (Japanese):
+  https://www.4gamer.net/games/134/G013499/20120821052/
+- [20] Wikipedia, Gravity Rush 2:
+  https://en.wikipedia.org/wiki/Gravity_Rush_2
+- [23] Game Informer, GR2 review:
+  https://gameinformer.com/games/gravity_rush_2/b/playstation4/archive/2017/01/20/gravity-rush-2-review.aspx
+- [24] Inverse, GR2's world:
+  https://www.inverse.com/article/26530-gravity-rush-best-world-building
+- [25] GamesRadar+, GR2 review:
+  https://www.gamesradar.com/uk/gravity-rush-2-review/
+- [26] Gravity Rush Central, Toyama interview, 2022:
+  https://www.gravityrushcentral.com/2022/02/08/gravity-rush-10th-anniversary-interview-with-keiichiro-toyama/
+- [27] GIGAZINE, full report of the 2012 developer talk (Japanese):
+  https://gigazine.net/news/20120822-gravity-daze-cedec2012
+- [28] PlayStation LifeStyle, GR2 review:
+  https://www.playstationlifestyle.net/2017/01/10/gravity-rush-2-review-impossible-put-down-ps4/
+- [29] BMW Group press, 40 years of the BMW headquarters:
+  https://www.press.bmwgroup.com/global/article/detail/T0143556EN/40-years-of-bmw-headquarters-and-museum?language=en
+- [30] South African heritage register, 2002 survey of the Standard Bank tower:
+  https://www.heritageregister.org.za/sites/default/files/files/Standard%20Bank%20Towers%20-%202002%20Survey%20-%20Bruwer.pdf
+- [31] UFC 4-023-03, Design of Buildings to Resist Progressive Collapse:
+  https://www.wbdg.org/FFC/DOD/UFC/ufc_4_023_03_2009_c4.pdf

@@ -1,0 +1,440 @@
+# Both Hands: the bible
+
+The approved story is `both-hands-pitch.md`. This file settles the facts, and
+beats the notes. M1 to M20 are the main missions, one per level. Pictures are in
+`docs/mockups/both-hands/`. Lines are 6 to 12 words, 16 at most.
+
+**Keep it real.** A great martial arts film: everything a brilliant human could
+do. The hook and leg implants explain the big jumps. Every trick has a cause the
+player could explain. No magic.
+
+**Clothes.** The sword masters (Tao, Zhen, Master Ren, Madam Rain, Master Lo,
+General Mok) wear classic wuxia clothes, worn and practical. Everyone else
+dresses for a modern city: jackets, boots, work clothes.
+
+## 1. The rules of the world
+
+- **The place.** A steep valley: city up both walls, river and neon at the
+  bottom, sun on the rim, giant hollow towers with bridges through them. The
+  city goes on past every edge. The company owns those gates.
+- **People.** 40,000 in the lower city, about 40,000 in the upper. The start
+  square is between.
+- **Power.** Ten wind engines on the rim make it all.
+
+| When           | Turning | Dark                                  |
+|----------------|---------|---------------------------------------|
+| A year ago     | 10      | nothing                               |
+| M1 to M9       | 9       | streets under the river, sealed off   |
+| End of M9 on   | 8       | the riverside, a district at a time   |
+| M19            | 7       | the whole lower city                  |
+| M20, the storm | 3       | enough for one half, nothing spare    |
+
+- **Who burns it.** Of the ten: lower city 3, ordinary upper city 3, four rich
+  towers 4. If those four lived like everyone else, seven would do.
+- **Air.** Homes run deep into the rock, and fans push air in. No power means
+  bad air in about a day. Nothing falls down.
+- **The switch.** One iron switch, taller than a man, in the switch house on the
+  highest roof. It joins the city to the company or to the First Station, never
+  both. It takes both hands. General Mok has the key.
+- **The First Station.** Under the river, which turns it. It makes as much as
+  all ten engines. One cable runs up to the switch. Its wires are older than the
+  meters, so when it feeds the city, nobody can be charged.
+- **To start it,** the whole city must switch off first. It can't pick up a
+  whole city at once.
+- **Shing's plan for it.** Six old engineers run it for him in secret, for the
+  four towers, for when the last engine dies. He rings weekly, and only asks
+  about the machine. Captain Yip wrote to Zhen from below. Zhen gave Shing the
+  letter.
+- **The New Tower.** Round, hollow, ten thousand doors, real beds, frosted
+  glass, nobody inside. As streets go dark, floors light up. Every lamp goes out
+  at nine. One, floor 40, sixth window, comes back on at ten past.
+- **The lift trick.** Every night the company lift goes up full, past everyone:
+  the same forty people in new hats.
+- **Zhen's one rule.** Nobody kills Tao but her. Guards may only arrest him.
+  From M15 Shing pays killers.
+
+**What the city believes.** The engines are failing (true). Half the city must
+close (Shing's word). Everyone below gets a home up there (false). Bags stand
+packed by every door. Zhen beat Master Ren in a duel (false). The First Station
+drowned long ago: "the old man's story".
+
+**A year ago.** Master Ren went down, saw the station running, and asked the
+whole city to switch off for one night. The bottom did. The top laughed. Shing
+showed Zhen a rigged test. Stop your father, he said, and I'll move everyone
+before a light goes out. She killed Master Ren at the switch, with her left
+hand, then tied it down. The lower city burned for a week.
+
+## 2. The people
+
+Only the approved pictures are fixed. The test pictures of Yun and Fei show men.
+Both are women.
+
+**Ren Tao.** 34. `cast/ren-tao-approved.jpg`, `ren-tao-face-approved.jpg`.
+*Wants:* to beat Zhen; from M7, to get people out; from M12, to pull the switch.
+*Hides:* how Master Ren died. He says only "I was there. I was late."
+*Talks:* 2 to 8 words. Reads people by their feet. Never jokes with Zhen.
+"You're standing on your good leg." / "I'll need the other door." / "Count
+again. Slower."
+
+**Ren Zhen.** 35. `cast/zhen-approved.jpg`. A violet sash ties her left hand to
+her back. She is never smug about it.
+*Wants:* the 40,000 safe, and Tao beside her.
+*Hides:* she has never gone inside the tower. She can't face the people she did
+it for.
+*Talks:* calm, exact, kind. Never shouts, never lies. "I asked him three times."
+/ "You're tired. Sit down before you fall." / "I know what it cost. I paid it."
+
+**Uncle Shing.** 60. `cast/boss-2-approved.jpg`. His show is *Goodnight*.
+*Wants:* everyone to love him.
+*Hides:* the station and the empty tower. He meant to fill it. But one rich
+tower would have to go dark, and he couldn't ask.
+*Talks:* warm, quick, truly funny. Says yes to everything. Uses your name. "Sit,
+sit. You're making the furniture nervous." / "Yes. Whatever it is, yes." / "Mrs
+Lam on Ladder Street, your cat is on television."
+
+**Mrs Fong.** 70. `cast/queen-2-approved.jpg`. Rents out light by the hour and
+water by the can. Her valve hall, a wheel for every street, is behind the night
+market.
+*Wants:* customers, for ever.
+*Hides:* nothing. She tells you she is for sale. You laugh.
+*Talks:* prices everything, never raises her voice, never says sorry. "That's a
+lovely scarf. What do you owe on it?" / "I don't do favours. I do Thursdays." /
+"Everybody drinks, dear. Everybody pays."
+
+**Yun.** 24. Turquoise vest, taped fingers, rope. Carries people up the city on
+her back, by weight.
+*Wants:* her brother Bo, ten. The night her street closed, she was out carrying
+someone else's child. The note said *floor 40, sixth window*.
+*Hides:* she thinks he has forgotten her.
+*Talks:* fast, cheerful, weighs people by eye. "Seventy-one kilos. Seventy-three
+with the sword." / "Don't look down. Look at my ears." / "I can climb that. I
+can't climb that yet."
+
+**Fei.** 26. Patched orange coat, home-made drones. She makes empty homes look
+lived in, so the company can't take them. Then came a big job: light a tower
+until the families arrive.
+*Wants:* to find those families.
+*Hides:* from M5, that floor 40 is still on her clock, and that she puts Bo's
+lamp back on.
+*Talks:* counts, apologises to her drones, changes the subject. "Drone seven is
+shy. Talk to drone nine." / "Two million people watched you fall. Sorry." /
+"It's a good lie. I made it myself."
+
+**Kang.** 60. Thin, vain about his shoes. Red doorman's coat, white gloves, iron
+door bar, steel counter in his glove. Twenty-two years on the door of the Red
+Door Theatre.
+*Wants:* to see the show, once.
+*Talks:* polite, precise, remembers every face. "Evening. You were taller on
+television." / "Shoes, please. I've just swept." / "Fifty-one in, fifty in the
+bar, one crying."
+*His move, the Stop,* is the player's block all game. A perfect one sounds like
+his counter: *click*.
+
+**Smaller parts.** Wen, eldest of the engineers. Ping, a nurse, whom Doctor Lin
+hides. Mr Tse, who owns a rich tower, Shing's oldest friend.
+
+### When each one learns it
+
+| Fact                        | Player | Tao    | Yun | Zhen   |
+|-----------------------------|--------|--------|-----|--------|
+| Some tower floors are fake  | M5     | M7     | M7  | M18    |
+| The lift is a trick         | M7     | M7     | M7  | M18    |
+| What Zhen was promised      | M10    | M10    | M12 | always |
+| People alive, station works | M12    | M12    | M12 | M18    |
+| The lamp was Fei            | M5     | M12    | M12 | M18    |
+| Four towers burn the most   | M16    | M16    | M17 | M18    |
+| How Master Ren died         | M18    | always | M18 | always |
+
+At M10 Tao tells Zhen about the lift, and she doesn't believe him. Mrs Fong
+learns of the lift at M7 and the station at M13. At M15 she tells Shing the
+people lived. He never asked.
+
+## 3. The twelve key bosses
+
+All lost to Zhen and keep the peace for her. Never say how many there are. Any
+others carry no plot. On the last night each living one switches off a district.
+
+| M  | Boss, and job                  | Fights with              | Teaches   |
+|----|--------------------------------|--------------------------|-----------|
+| 2  | The Rail King, runs the trains | a heavy steel blade      | Slide     |
+| 3  | Kang, doorman                  | iron door bar            | Stop      |
+| 4  | Madam Rain, market singer      | two short curved knives  | Listen    |
+| 5  | Foreman Wu, electrician        | a long insulated pole    | Inch      |
+| 8  | Brother Shek, undertaker       | a canvas coffin strap    | Wrap      |
+| 9  | Lady Sung, owns the tables     | short sword, bluffs      | False Cut |
+| 10 | Master Lo, sword maker         | her unfinished swords    | Break     |
+| 12 | Captain Yip, gate captain      | spear                    | Turn      |
+| 14 | Doctor Lin, surgeon            | small blade, numbing jab | Change    |
+| 15 | Old Sze, rope maker            | weighted line, knife     | Pull      |
+| 16 | Siu, kite fighter              | two hooked knives        | Drop      |
+| 17 | General Mok, guards the top    | one cut from the sheath  | Draw      |
+
+Men: the Rail King, Kang, Shek, Siu, Mok. Approved looks: the Rail King
+(`scenes/10-`) and Madam Rain (`scenes/11-`). What each says about Zhen is in
+part 8 of the notes.
+
+**Why the tricks work.** *Rain:* one sign lights the flooded hall. She stands in
+the dark, and only the water shows her. *Lin:* a dentist's jab. Your left arm
+goes dead for two minutes. *Sze:* you are both clipped to one safety line.
+*Siu:* fighting-kite string is coated in glass.
+
+**Foreman Wu** (she, 68) replaces Granny Lightning. Fifty years on live cable.
+Two fingers gone, grey work coat, rubber boots, reading glasses on a cord.
+Quiet. She fights in a hall of live, humming switchgear, with yellow lines on
+the floor. She throws breakers with the pole, and walks you backwards into what
+is live. The hum changes a second before a row goes on. Then she turns off the
+lights. "Don't touch that. Or that." The Inch is a strike from the very end of
+your reach. "Stand where it can't get you. Then lean."
+
+## 4. The twenty missions
+
+**[C1]** to **[C12]** are the only cutscenes.
+
+### Down
+
+**M1. One Hand.** *Cable car, dusk; the night market.* Swords are banned, and
+Tao rides in with one. [C1, the valley] He fights twenty guards on the roof of
+the car. [C2, Zhen lands and pulls the last guard back from the edge] **Fight
+one.** [C3, she cuts his hat; he falls through three signs into the market]
+*Ends:* a tall old woman counts broken stalls. He owes her.
+
+**M2. The Rent.** *The station; a train through a block of flats.* Yun carries
+him out, and bills him. Fei sold the film of his fall to Shing's show. Mrs Fong
+has lost nine thousand customers, and one man's bag is on that train. **The Rail
+King** fights on its roof. *Turn:* his rent is in it. He never meant to run.
+*Ends:* find them, and the debt is paid.
+
+**M3. The Door.** *A steep stair street in heavy rain.* **Kang** guards the only
+stair down, and nobody takes a sword past him. Move him one step and you win.
+*Turn:* below is a sealed gate, and Yun's note. Everyone says Bo is lucky.
+*Ends:* Kang cuts his cap to match Tao's hat. The crew moves in over his Red
+Door Theatre, in an old block by the lift.
+
+**M4. The Show.** *A flooded market hall; the theatre door.* **Madam Rain**
+keeps the list of who moves next, and won't let Tao lose her people their place.
+*Turn, the favour:* Kang has never seen the show, so the player minds his door.
+*Ends:* Kang comes out early. Someone needed a coat.
+
+**M5. Nine O'Clock.** *The switch hall; the theatre roof.* **Foreman Wu** lets
+nobody near her wires. Her mother worked at the First Station: "They told us it
+drowned." She reads the tower's meter: "Nine thousand people, and nobody's
+boiled a kettle." Kang mentions the forty faces. *Turn:* at nine, Yun shows them
+Bo's window. The player sees Fei's thumb bring the lamp back. Tao doesn't.
+*Ends:* "Not tonight."
+
+**M6. One More Cut.** *The Red Door block, sunset.* A good day first. Kang opens
+before Tao knocks. The block is old, overloaded and cracking, and Zhen comes to
+empty it. Tao thinks she is locking people in. **Fight two,** on the roof. She
+tells him. He sees the cracks, and still wants one more cut. [C7, the roof
+drops] Together they bring people down. [C8, Kang holds the steel shutter until
+Tao is out; the floor goes; he reaches for Zhen's left hand, and it comes too
+late; the block falls] *Ends:* "You had another hand." "I know."
+
+**M7. Six Hundred and Eleven.** *The gap, dawn; the company lift.* The counter
+says 611. 612 lived there. Kang never counted himself. Cut hats appear. Fei
+admits some floors are fake, but hides the lamp. Tao rides on the lift's roof.
+*Turn:* the forty are actors who think it is an advertisement. *Ends:* nobody
+went up. So they are down. The crew now lives behind Kang's door frame, set up
+in the street.
+
+**M8. The Burying.** *Temple street, incense coils, falling ash.* Morning:
+**Brother Shek** buries an empty coffin, and the player carries a corner. Dusk:
+Shek gave Zhen his word, so he fights. *Ends:* he opens the old burial stair,
+the forgotten way down to the river.
+
+**M9. Goodnight.** *A low, packed gaming house above the riverside.* **Lady
+Sung** has bought Tao's debt. She knows the riverside closes tonight. Its gate
+opens once more, tomorrow, to bring out the pumps. He fights her for the hour,
+and nobody leaves the tables. *Turn:* Shing says goodnight. [C6, an engine stops
+and the riverside goes dark, street by street] High up, new floors light. People
+in the dark cheer.
+
+**M10. The Gate.** *The foundry; a steel gate as big as a house.* Tao needs a
+sword that can stand up to two. **Master Lo** makes him take it from her. At the
+gate, Zhen has come to stop him going down to die. **Fight three.** She tells
+him what she was promised. A worker slips, and she catches him with her sword
+hand, wide open. Tao waits, whatever the player presses. *Ends:* she wins, but
+he rolls under the gate as it shuts.
+
+**M11. The Count.** *Drains and black streets, one lamp.* The riverside people
+are locked in, bags packed, and the air is going. Tao leads two hundred of them
+down, clicking each one through with Kang's counter. *Turn:* the count comes out
+right. *Ends:* a wall, warm to the touch, and humming.
+
+**M12. The First Station.** *Under the river, gold light.* **Captain Yip**
+thinks Shing sent him. They fight on a walkway between the turning wheels. Then
+supper: nine thousand people, alive. [C9, the station runs up to full] *Turns:*
+Bo is reading, long after nine. Fei tells Yun about the lamp, and she walks
+away. The switch is on the highest roof, and Tao says: "That's where he died. He
+wasn't mad." *Ends:* the whole city must switch off.
+
+### Up
+
+**M13. Nobody Believes a Screen.** *A bridge with a giant screen; Shing's
+studio.* Wu and Fei put the bottom on every screen. The city laughs: Fei is
+famous for fakes. Shing gives Tao tea. "Nine thousand people," says Tao. "Done,"
+says Shing. Nothing happens. *Ends:* Tao will ask in person, one district at a
+time. He tells Mrs Fong that light will be free. She pours the tea very slowly.
+
+**M14. Left Arm.** *Clinics in a hollow tower's wall.* Twelve people climbed out
+to tell the city. Guards took eleven. **Doctor Lin** hides Ping, and thinks Tao
+is company. They fight round a sleeping patient. *Turn:* Zhen once asked her to
+take the hand off. She refused. *Ends:* Ping speaks to a full ward, and a whole
+district says yes.
+
+**M15. Supper.** *A village hung on a cliff; a palace restaurant on arches.* The
+start square is full of cut hats. **Old Sze** fights him on a plank path: the
+company will cut her village loose if he passes. The village says yes. Then Mrs
+Fong buys supper. *Turn:* guards at the next table. Her price: six streets, lit
+for ever. "Finish your fish. I paid for it." *Ends:* Yun and Fei are taken. Tao
+fights his way out alone.
+
+**M16. Their Windows.** *Kite roofs in high wind; inside a rich tower.* **Siu**
+wants to be the one who beat the cut hat. Then Tao walks through an indoor
+summer with its own sun, and an empty ice rink. He asks Mr Tse to switch off for
+one night. Mr Tse shows him the door. *Turn:* nine o'clock, and Zhen is on the
+roof, counting windows. He stands beside her. No swords. The one lamp stays off,
+because Fei is in a cell. "He's always up by ten past," she says. "He might be
+ill." *Ends:* she asks Tao to stay. He can't.
+
+**M17. The Cut.** *Roof gardens above the clouds, sunrise.* **General Mok**
+holds the prisoners and the key. He washed Master Ren's body, and knows the cut
+that killed him. "Live through that, and you can have the key." So the player
+learns to stop her left hand. *Turn:* "He had no sword in his hand," says Mok.
+Tao says nothing. *Ends:* Mok hears the eleven speak, gives up the key and frees
+everyone. Yun is talking to Fei again, just.
+
+**M18. Quiet.** *The New Tower, that night, just before nine.* Fei opens the
+lock. Zhen is inside for the first time, to look in on the child whose lamp went
+out. **Fight four,** almost without a sound. Tao wins, and has her knock on that
+one door. A made bed, and dust. The lamps go out, floor by floor. He tells her
+about the station. "That's what he said. The night I killed him." [C4, that
+night: Master Ren beats her, puts down his sword, turns his back and takes the
+switch. She has one second, and one sword left] *Ends:* she opens the next door.
+And the next.
+
+**M19. The Last Day.** *The night market; Shing's studio.* Zhen is still opening
+doors. One place won't switch off: Mrs Fong's six streets. The Rail King runs a
+last train down. **The reckoning** (part 6). Then the studio. Shing says
+goodnight, and the last gate shuts. Tao reaches the stage. So does Zhen. [C5,
+"Where are they?" "I had the beds made, Zhen." She kills him on every screen]
+*Ends:* the storm hits. She goes up to guard the switch.
+
+**M20. Both Hands.** *The tower under the highest roof; the roof.* Her students
+hold the stairs. Fei shows the empty tower, then the bottom, live. This time the
+bosses go door to door, and people have seen Shing die. Windows go dark, and the
+first rich one is Mr Tse's. "You saw. Move." "I can't." [C10, she unties the
+sash] **Fight five.** [C11, the last clash] **The choice.** The switch. Five
+seconds of nothing. [C12, one street lights up at the very bottom, then the
+rest, going up]
+
+**The choice.** *Kill her:* he pulls it alone, and she never knows it worked.
+*Let her go:* she sees the lights from the stairs. Later she carries water at
+the bottom, and nobody speaks to her. *Offer a hand:* she has to pick one, and
+gives him the left. They pull it together. She keeps Kang's door, open, and Yun
+never forgives her. Always: her sash ties the switch down, both halves keep
+their light, and far up the valley other windows start to go dark.
+
+*In `plan/people-and-film.md`,* scene 5 becomes Shing's death. Saving strangers
+moves into C2.
+
+## 5. The five fights with Zhen
+
+| No. | Where             | Result                | The sash              |
+|-----|-------------------|-----------------------|-----------------------|
+| 1   | M1, cable car     | He can't touch her    | Tight, one plain knot |
+| 2   | M6, theatre roof  | Cuts her robe         | Tears an inch         |
+| 3   | M10, the gate     | Cuts her cheek; loses | Cut once, frayed      |
+| 4   | M18, New Tower    | Beats the one hand    | The knot slips        |
+| 5   | M20, highest roof | Beats both            | She unties it herself |
+
+**The line people repeat**
+
+1. "I kept your place. You can still come back."
+2. "Six hundred people. One stair. Get off it."
+3. "Come tonight. I'll show you their windows." (In M16, he does.)
+4. "Quiet. Children are asleep."
+5. "I can't."
+
+Every cut stays on her.
+
+**Fight five.** Her second sword, twin of the first, has been locked in the
+switch house for a year. Tao has to open that door to reach the switch, and that
+lets her reach the sword. Her reason is good until the windows go dark: cutting
+over stops the last engines. If the station fails, nobody has air. "I can save
+half, and carry up ten thousand more. How many can you promise?" "All of them."
+"Or none." What won in the tower now nearly kills him. He stops the second
+hand's first cut with Kang's Stop. *Click.* No music or words over it.
+
+## 6. Mrs Fong's reckoning (M19)
+
+She never helps again, and never says sorry. Shing keeps his word. All round her
+the lower city is dark. Her six streets blaze behind locked gates, and people
+outside pay by the hour to breathe.
+
+The market from M1: new stalls, new tank, same sign. In the valve hall six hired
+blades fight him while she turns the wheels: steam, water, dark. Each wheel has
+a street's name, and he opens them as he goes. She never picks up a weapon. Then
+she is alone, her hand on the last one.
+
+> **Mrs Fong:** I gave you work. I gave you supper.
+>
+> **Tao:** I finished the fish.
+
+**The player chooses.** *Kill her,* and nobody says a word. *Hand her a water
+can,* and she stands last in the queue, behind everyone she ever charged. Either
+way her streets go dark with the rest. If she lives, she sells lamps after M20.
+"Light's free. Lamps aren't." Nobody buys.
+
+## 7. What to set up, and what to keep back
+
+| In     | Plant                                      | Paid in          |
+|--------|--------------------------------------------|------------------|
+| M1     | The guard she saves is called Ho           | M17, opens Yun's |
+|        |                                            | cell             |
+| M2, M4 | Shing kind and funny, for no reason        | M13, M19         |
+| M3     | Kang's counter, and its click              | M7, M11, M20     |
+| M3     | "Ghost lamps" blinking far below           | M12, signals     |
+| M4     | "Nobody gets left inside at closing"       | M6, M11          |
+| M4     | Kang misses the end of the show            | M8, Tao sees it  |
+| M5     | The lamp at ten past nine                  | M12, M16, M18    |
+| M6     | Zhen's left hand, one second late          | M20, the choice  |
+| M9     | A great storm is forecast                  | M19              |
+| M10    | Lo: "I made her two."                      | M20              |
+
+**Keep back**
+
+- *Until M7:* anything wrong with the lift. Kang's remark is a joke.
+- *Until M10:* why Zhen did it. She says only: "It was for them."
+- *Until M12:* that anyone below is alive, or the station is real.
+- *Until M15:* any warning about Mrs Fong beyond her own jokes.
+- *Until M17:* that Master Ren had no sword, and which hand killed him. When
+  people say "she beat him", Tao goes quiet.
+- *Until M18:* that his back was turned, and that Zhen has never been inside.
+- *Until M20:* where the second sword is, and anyone rich switching off.
+
+**Time.** M17 to M20 is sunrise, nine that night, the next day, midnight. Before
+that, never count days.
+
+**Zhen between fights:** M4, on a screen, carrying a sick man upstairs. M8,
+white flowers from nobody. M13, she watches the broadcast and walks out. M14,
+Lin's story.
+
+## 8. Already used
+
+Every line above is taken, and so are the three talks in the notes. Also:
+
+- M1: "Eleven stalls. One tank. The fish were on loan."
+- M3: "So that's what this side looks like." "Now it's a uniform."
+- M10: "Who do you think you'll find?"
+- M12: "Don't tell Mum what time I went to bed."
+- M19: "Get him a chair. Last time he stood up, we lost eleven shops."
+
+**Ideas, once each.** Fighting a reflection, one-handed, in silence, round a
+patient. Counting people out. The returning lamp. The lift of actors. The supper
+trap. The empty coffin.
+
+**Never.** Bombs. The city dropping. Cranes, wrecking balls, warships, falling
+bridges. Joke names. Someone hanging by one hand. The words "hold the door".
+Speeches about revenge. Anyone back from the dead. Secrets of Tao's beyond part
+2.

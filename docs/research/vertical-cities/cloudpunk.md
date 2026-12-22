@@ -1,258 +1,299 @@
-# Cloudpunk: how the vertical city was built
+# Cloudpunk: a city that stands on its own buildings
 
-Research for the Nine Dragon Stack redesign. Cloudpunk (ION LANDS, Berlin;
-PC April 2020, Unity) is a story game about a night-shift courier who flies a
-hover car called a HOVA through Nivalis, a rainy vertical cyberpunk city
-[S8]. Every factual claim is linked. My own reasoning is marked
-"(inference)". Where I could not find something, I say so.
+ION LANDS, Berlin. PC, April 2020. A night courier flies a hover car round
+Nivalis, a rainy city of stacked districts, and gets out to deliver on foot.
 
-A note on sources. The best primary source is a TechRaptor interview in which
-founder Marko Dieckmann describes the city's layers and structure [S1]. Other
-developer sources are an 80.lv interview from 2018 [S2], a GOG interview [S3],
-a Game Developer / Game World Observer interview [S4][S5], and a PlayStation
-Blog post by the lead writer [S6]. **I found no GDC or Unity talk, devlog
-series or postmortem on how the city was built.** Nothing I found describes
-its streaming system, LOD setup, render pipeline or fog settings. Those parts
-come from reviews, which describe what players see, not how it was made.
+**What it teaches.** Nivalis has the one structural idea a stacked city needs.
+Nothing floats. What looks like a floating platform is the roof of a building
+below it, and the lowest buildings are heavy, nearly windowless concrete that
+carries the rest. The maker said so directly [1]. Copy that. Its failings are
+just as useful: a flight ceiling that flattened the city, districts that looked
+alike, and long walks to nothing.
 
-The brief calls the tiers "Marrow, Cloud and the Rim/Pinnacle tiers". **I
-could not confirm "Rim" or "Pinnacle" as Cloudpunk names.** The names that
-are documented are listed below.
+**How to read the tags.** **S** = a source says it. **D** = we worked it out
+from other figures. **J** = our judgement, including what we saw in a picture.
+Numbers in brackets point to the source list. "Not found" means we looked and
+nothing reliable turned up.
 
-## 1. World structure
+## 1. Dimensions
 
-**Five stacked layers on a structural base.** Dieckmann: "You explore the city
-layer by layer", for story reasons. The city is "very vertical, but the
-buildings are not floating". Platforms that seem to float actually "are
-sitting on top of other buildings". The lower city is made of big concrete
-structures with fewer windows that serve as "the foundations for the higher
-buildings near the sky". He says there are five layers, plus "numerous smaller
-underground areas" [S1]. The Steam store page frames it as running "from the
-Marrow below to the spires that pierce the grey clouds high above" [S7]. The
-lead writer says the city reaches up into the clouds and down "through the
-ocean waves below" [S6].
+The makers have published no height, width or floor count. Do not size
+anything from this game.
 
-**Named tiers (community map).** A player-made world-map guide groups the
-areas into five bands [S9]:
+| Thing                        | Figure               | Tag    |
+| ---------------------------- | -------------------- | ------ |
+| Stacked layers               | 5, plus small        | S [1]  |
+|                              | underground areas    |        |
+| Main named places            | 10                   | S [2]  |
+| Places a player crosses as   | about 7 hubs         | S [3]  |
+| separate areas               |                      |        |
+| Levels inside one hub, on    | 2-3, joined by lifts | S [3]  |
+| foot                         |                      |        |
+| Free vertical flight         | a few seconds before | S [4]  |
+|                              | an unseen wall       |        |
+| Bridge height, as a critic   | "a hundred storeys"  | S [5], |
+| put it                       | (a figure of speech) | not a  |
+|                              |                      | size   |
+| Elevated rail over a street  | about three people   | J [6]  |
+|                              | high, 5 m clear      |        |
+| Height, storeys, street      | not found            |        |
+| width, spans                 |                      |        |
 
-| Band           | Areas                                          |
-|----------------|------------------------------------------------|
-| Top levels     | Avalon Heights; Mochi District / Albena Majorus |
-| Upper central  | Metro Hub, Midtown, Little China               |
-| Lower central  | Gallows Row, Caledon, Ochuba                   |
-| Lower levels   | Waterside, Oldtown, The Marrow                 |
-| Sub levels     | Hollows, The Ventz                             |
+## 2. Levels on one vertical line
 
-That matches Dieckmann's "five layers" [S1] (inference). The fan wiki (seen
-only as a search excerpt, because the page was paywalled) gives a similar
-count: 7 major areas, 2 underground zones, and The Spire above the clouds
-[S10]. Wikipedia says the richest people live above the clouds in the Spire
-[S8].
+The bands come from a player-made guide [7]. The maker says there are five
+layers [1], which fits, but does not list them.
 
-**Height is class.** The GOG interview mentions the "Ascension Escalator" that
-carries the wealthy above the clouds. People in the lower parts of the city
-never see the sky [S3]. The bottom is the climate-ruined ocean that the spires
-rise out of. Skyscrapers sometimes collapse into it during the story [S12].
+| Band          | Places in it                | What it is like    |
+| ------------- | --------------------------- | ------------------ |
+| Above it all  | The Spire [2]               | Over the clouds    |
+| Top           | Avalon Heights; Mochi and   | Rich, tall towers  |
+|               | Albena                      |                    |
+| Upper middle  | Metro Hub, Midtown, Little  | Neon streets       |
+|               | China                       |                    |
+| Lower middle  | Gallows Row, Caledon,       | Homes and shops    |
+|               | Ochuba                      |                    |
+| Low           | Waterside, Oldtown, the     | Heavy concrete,    |
+|               | Marrow                      | arches, haze       |
+| Underground   | Hollows, the Ventz          | Fog, run-down      |
+| Below         | The sea                     | Towers fall in [5] |
 
-**Moving between heights.** Within an area, you fly freely, but only inside a
-band of altitude. The story explains the limit as CorpSec flight rules; one
-reviewer thinks it is "clearly for loading and performance" [S14]. Another
-calls the ceiling "remarkably low", with invisible walls above and below, so
-you cannot weave between spires or look down on the city [S15]. To move
-between districts you fly into a "traffic tube" while the next area loads
-[S14]; on Switch this is a visible load [S20]. On foot, the hubs are often
-split into two or three levels joined by "ascenders" (lifts) [S14].
+The right-hand column mixes sourced notes [1][5][8] with what the pictures
+show [6]. No source puts these places on one plumb line, so read the table as
+an order, not a section.
 
-**Depth, sky and fog.** Reviewers describe fog under the skyscrapers as the
-city's lower edge [S15], fog in the underground areas [S20], and dark,
-"billowing" clouds overhead [S17][S18]. Dieckmann says the clouds are "very
-stylized but still shaded in a very interesting way" [S1]. Taken together,
-the city is a band of lit towers with a cloud lid above and a fog or ocean
-floor below. Real sky shows only in the top tier (inference from [S1][S3][S15]).
+**Height is class.** People at the bottom never see the sky. They pay
+dearly to ride a lift above the clouds, and the makers hint that it does not
+end well [9].
 
-## 2. How they built it
+## 3. What stands on what
 
-**Team and time.** The 2018 interview names five people: Dieckmann plus a
-writer, a voxel artist, a composer and a 2D artist [S2]. By release, the
-credits list ten voxel artists and three level designers [S8]. Development
-took about three years, mostly self-funded, and prototyping was the longest
-phase [S4][S5]. The GOG piece says about 2.5 years after the first public
-preview in 2017 [S3]. Dieckmann describes "2 years of testing and gameplay
-prototyping" spent on two questions: how big the world should be, and how
-it should be lit [S1].
+- **Buildings stand on buildings** [1]. Each "ground" is the top of something.
+- **Heavy at the bottom, light at the top.** Big concrete blocks with few
+  windows below, window-covered towers above [1]. You can tell your height
+  from the walls alone.
+- **A road on arches.** In the Marrow, a long masonry viaduct carries a road
+  and a terrace of lit houses on its deck. Smaller streets and shops pass
+  through and under its arches [6]. This is the best single picture of a
+  stacked city in the game: one piece that is bridge, foundation and street.
+- **Rail on single posts.** An elevated train runs down the middle of a street
+  on a row of columns, with people walking between them [6].
+- **Walkways on open frames.** Decks of planks and beams run between
+  buildings. Bays left open show the shops one level down [6].
+- **Where it cheats.** Tower feet vanish in fog, so the game never has to show
+  most of its foundations [4][6]. Some high footbridges cross long gaps with
+  very little under them (J [6]).
 
-**Voxel pipeline.** The team started with low-poly prototypes and moved to
-voxels. Assets are modelled in MagicaVoxel, a free editor, and brought into
-Unity with an Asset Store importer that Dieckmann changed so it would carry
-over MagicaVoxel's material settings [S2]. They chose voxels because they
-"allowed us to create game assets very quickly" [S4]. Dieckmann also says
-blocky shapes suit cities, since real buildings are mostly blocky [S2].
-A later job advert asked a level designer to build "levels and locations
-for the game using the studio's existing assets" [S11]. That suggests a
-shared kit placed by hand, though no source spells out a modular system
-(inference).
+**What this asks of a 500 m stack (D, from assumed loads).** Take 12 kN per m²
+of floor, 3.5 m storeys, and concrete working at 10 MPa. This is how much of
+the plan must be solid wall or column at each depth below the top. "Spare"
+adds half again, so that a neighbour can take over when one support is lost.
 
-**Detail grew with the camera.** Early art was blocky and meant to be seen
-from far away. Adding first-person exploration made them put in much more
-detail [S3]. The on-foot camera was fixed at launch because the early world
-was blockier. A first-person mode came in a patch on 30 May 2020, and
-Dieckmann said the next game would plan for it from day one [S4]. A later
-"Cockpit Update" added a first-person view while flying (search excerpt only,
-[S21]).
+The first pair of columns is for a city that fills 60% of the plan above that
+point. The second pair is for one that fills all of it.
 
-**Night as the lighting answer.** "We always wanted to have the game set
-during the night," so "windows could be glowing with color." The look mixes
-realistic particles with stylised forms, because "a world like this needs
-smoke, particle effects etc." [S1].
+| Depth | 60% built | With spare | All built | With spare |
+| ----- | --------- | ---------- | --------- | ---------- |
+| 100 m | 2%        | 3%         | 3%        | 5%         |
+| 250 m | 5%        | 8%         | 9%        | 13%        |
+| 400 m | 8%        | 12%        | 14%       | 21%        |
+| 500 m | 10%       | 15%        | 17%       | 26%        |
 
-**Performance and splitting.** The GOG interview names managing the city's
-size as the biggest technical obstacle. The team had to cut the city into
-parts, and busy hubs with pedestrians, dense ground clutter and passing
-traffic were the hardest to keep smooth [S3]. Dieckmann calls the game "very
-hungry for CPU and GPU, especially on the Switch" [S4]. A fan VR mod exposes
-a `TrafficDensity` setting as the main CPU control [S22]. PC minimum specs are
-a GTX 760 / R9 285 with 2 GB of VRAM, and 8 GB of RAM [S7].
+So a full-height stack can stand in strong concrete, and the look of Nivalis
+is the honest result: thick, blind walls low down, thin walls and glass high
+up. Old brick, at a tenth of the working stress, could not do it. This is a
+first sum. It leaves out wind, earthquake and the extra weight of thick walls.
 
-## 3. Art direction of density
+## 4. How levels link
 
-**Windows as the density signal.** GameSpot: towers "almost recede into
-negative space", with facades made of "hundreds of tiny boxes of light" in
-pink, yellow and blue. The whole city feels like a huge Lego diorama [S12].
-PC Gamer calls the density "remarkable". It lists neon signs, roaming
-spotlights, glowing windows, blimps and suspended rail lines [S13]. MP1st says
-tiny lit windows with small figures inside made it care about the
-residents [S17].
+- **By car** you fly free inside one band of height. The story blames police
+  rules. One reviewer suspected loading [3]. Another met the unseen walls
+  above and below after a few seconds and could not look down on the city [4].
+- **Between districts** you fly into a tube of traffic while the next area
+  loads [3].
+- **Fast roads** in the air give a speed boost but are optional [3][5].
+- **On foot**, lifts join two or three levels inside a hub [3]. You can only
+  leave the car at marked parking spots [3][5].
+- **The follow-up game**, Nivalis Nights (September 2026), is on foot. You walk
+  anywhere inside a district, and load between districts. What lies beyond is
+  scenery [10]. Its maker had said earlier that free flight was not a big draw
+  once the story ended [11].
 
-**Rain and neon over darkness.** The writer describes Nivalis as
-"neon-streaked and noisy" and "almost always raining", drawing on Shinjuku,
-Hong Kong and Seoul [S6]. GameWatcher credits the constant rain and the
-neon-against-dark contrast for making the architecture interesting [S15].
-The cost is a dark palette that one reviewer found sleep-inducing [S17]
-(inference: this is a warning for an ink-wash look that is mostly
-blue-grey).
+## 5. Looking up, down and across
 
-**Structural gradient.** Windowless concrete at the bottom and window-covered
-towers at the top [S1]. The weight of the structure tells you where you are
-vertically before any sign does (inference).
+- **Up:** a low lid of dark, stylised cloud [1][4]. Only the top breaks
+  through it.
+- **Down:** fog under the towers [4], with lights fading into it.
+- **Across:** dark towers that nearly vanish, drawn by hundreds of small lit
+  windows in pink, yellow and blue [5]. Then signs, searchlights, blimps and
+  hanging rail lines [12].
+- **On foot:** set camera angles. They pull in for alleys, and drop low to look
+  up at something far off [5].
+- **Light:** always night, almost always rain [13]. The maker chose night so
+  that windows could glow [1].
 
-## 4. Traversal and world together
+## 6. Why it looks real, in spite of its blocks
 
-- **Flying is the default view of the whole city.** On foot, you are limited
-  to landing pads and walkable platforms "of varying size and complexity"
-  [S17]. You park only at designated spots [S18][S19].
-- **Reachable versus backdrop.** You can fly almost anywhere within the
-  altitude band [S12][S16]. You walk only where there is a parking zone in
-  each district [S12]. Everything else is a fly-past backdrop (inference from
-  [S12][S17]).
-- **Authored on-foot cameras.** On foot, the camera is locked to set views
-  that frame each shot. It zooms in for narrow alleys and drops low to tilt
-  up at events in the distance. GameSpot found this better than flying [S12].
-- **Fast lanes.** Narrow highways with speed boosts are optional; you can
-  shortcut between spires [S12][S16].
+- **The structure tells the story of height** (section 3).
+- **Lit windows do the work.** Shapes are simple cubes. The scale comes from
+  the number of windows.
+- **People in the windows.** One reviewer said small figures inside made them
+  care about the place [14].
+- **Lamps on every bridge and walkway** trace routes you cannot reach yet,
+  which makes the far side look walkable (J [6]).
+- **More detail as the camera came closer.** Early art was made to be seen from
+  far off. When walking in first person was added, the team added a great deal
+  of detail [9].
 
-## 5. What worked and what failed
+## 7. What felt fake or failed
 
-**Worked.**
-- The look and atmosphere: "stunningly gorgeous" [S12], with remarkable
-  density [S13].
-- Flying: "a joy" per Destructoid [S8], and the handling was praised
-  [S19].
-- The framed on-foot shots [S12].
-- Each area had its own look, according to one reviewer [S18].
-- One reviewer found the hub split and loading a fair trade for density with
-  "pop-up-less depth" [S14].
+- **The ceiling.** The deepest city feels like a flat one if you can only move
+  a few seconds up or down [3][4].
+- **Same-looking districts.** One reviewer said nearly all blurred together,
+  except the foggy, run-down underground ones [8]. Another could not tell
+  clubs, hotels and homes apart [15].
+- **Huge but shallow** [8]. Long walks to talk to one person, then back [4].
+- **No good map**, and little reason to learn the city [4].
+- **Buildings popping in.** On Switch and on Xbox One, towers appeared late
+  [14][15].
+- **Tiring dark.** One reviewer felt sleepy from the dark colours together with
+  the slow music [14].
+- **The follow-up did not fix it all.** One critic found its layered, very
+  vertical streets beautiful, but had little reason to explore them beyond
+  more shops that do not talk and a few collectables [16].
 
-**Failed.**
-- **Flat flight band.** The low ceiling makes 3D flight feel like flying on
-  one plane [S14][S15].
-- **On foot.** Walking was called dull, mechanical and slow. Crossing large
-  areas to reach one person was tedious [S15][S19]. Switching between fixed
-  cameras was disorienting [S14].
-- **Sameness.** Districts "ended up all looking and feeling the same" [S20].
-  Clubs, hotels and homes looked too alike, and roads were hard to tell apart
-  [S19]. Players got no map and little reason to learn the city [S15].
-- **Empty.** "Huge but shallow" [S20]. The courier loop was called slow and
-  repetitive [S17].
-- **Distance.** On Switch, the draw distance was short and buildings loaded in
-  at the last moment [S19][S20]. Even on PC, distant buildings "grow into
-  existence" [S17]. Metacritic scores: 73 on PC, 53 on Switch [S8].
+Not everyone agreed about walking. One reviewer enjoyed roaming on foot as
+much as flying [17].
 
-## 6. Lessons for Nine Dragon (500 m cube)
+## 8. Take this
 
-1. **Build it as a load-bearing gradient, not slabs.** Nivalis has no
-   floating decks: every platform sits on the building below, and the bottom
-   is windowless foundation [S1]. Make the lower 150 m solid massing (piers,
-   cisterns, sealed blocks) with few openings. Let windows and balconies
-   become denser with height. Every walkable deck should visibly rest on
-   something underneath (inference).
-2. **Use a lit-window grid as the main density signal.** Towers read as dark
-   mass made of "hundreds of tiny boxes of light" [S12][S1]. In ink: flat
-   ink-black silhouettes with instanced emissive window cells, and neon as
-   the only saturated light (inference). Shading is cheap; the light dots do
-   the work.
-3. **Make fog the floor and clouds the lid.** Fog bounds the bottom [S15],
-   clouds bound the top [S17], and the lower city never sees the sky [S3].
-   Use height-graded fog over the black water and a cloud band near the
-   crown. Show open sky only from the top tier, and use it as the reward
-   (inference).
-4. **Split into vertically offset hubs joined by connectors.** Nivalis is
-   seven or so hubs, each split into 2–3 levels by lifts and joined by
-   traffic tubes [S14]. Build 5–7 dense hub volumes at staggered heights and
-   positions inside the cube. Join them with shafts, lifts, the monorail and
-   grapple lines, and use the connectors as streaming boundaries
-   (inference). This is the Chongqing idea: each hub's "ground" is wherever
-   you came in.
-5. **Do not cap the height.** Cloudpunk's invisible altitude walls were its
-   most-criticised spatial flaw [S14][S15]. Freefall down shafts and umbrella
-   glide must be able to cross vertical bands, so put streaming budgets on
-   the hubs, not on height (inference).
-6. **Give each band its own identity, plus landmarks.** Despite good
-   intentions, critics found the districts the same [S19][S20]. Give each
-   band its own neon hue, signage script, function (market, cistern,
-   factory, crown) and one landmark you can see from far away. Make the
-   vertical transport spine itself a landmark, like the Ascension Escalator
-   [S3] (inference).
-7. **Keep walk zones small and full.** Long walks to one NPC were called
-   dull [S15][S19]. Keep on-foot spaces tight, packed with detail, and close
-   to a lift or grapple point (inference).
-8. **Mark clearly what is reachable.** Landing pads made the walkable areas
-   legible [S12][S17]. Light the grapple points and walkable ledges in a
-   consistent colour, so that everything unlit reads as backdrop (inference).
-9. **Use authored camera hints, not locked cameras.** The framed shots were
-   loved [S12] and the camera switches were hated [S14]. On a phone: a free
-   third-person camera that leans into preset "postcard" framings at vista
-   spots and pulls in when you enter an alley (inference).
-10. **Hide distance with fog, never with pop-in.** Pop-in and short draw
-    distance hurt Cloudpunk on weaker hardware [S17][S19][S20]. Traffic and
-    crowds were the main CPU costs [S3][S22]. Fade distant mass into
-    silhouettes or impostors inside the fog, and make traffic and crowd
-    density a phone-quality setting (inference).
+Sizes are for the cube and are our judgement, since the game gives none.
 
-**Avoid:** a flat flight band; districts that differ only in name; long empty
-walks; loading tunnels that all look the same; a palette so dark it tires the
-player.
+1. **Podium blocks.** The bottom 100-150 m is blocks 40 x 40 m in plan, 30-40 m
+   tall, walls 1.5-2 m thick, with openings under 10% of the face. Put
+   cisterns, plant, markets and workshops inside. Streets on their roofs.
+2. **Window share by height.** Openings 10% of the wall at the bottom, 25% at
+   the middle, 45% in the top 100 m. Wall thickness runs the other way: 2 m,
+   1 m, 0.3 m.
+3. **The viaduct street.** Arches of 10 m span on piers 3 m thick and 10 m
+   wide, deck 18 m up. On top, a 5 m street with two-storey houses, 4 m deep,
+   along one side. Under the arches, shops, stairs, and a cross-street through
+   every third arch.
+4. **Rail on posts down a street.** Posts 1.2 m across every 18-20 m, 6 m
+   clear, in a street at least 14 m wide.
+5. **Open-bay walkway.** 2.5 m of deck on two edge beams with cross-beams every
+   3 m. Leave every fourth bay beside the deck open, so you see the level
+   4-6 m below.
+6. **Hubs of 2-3 levels, 60-80 m across**, that you can cross in under 20
+   seconds, with a lift and a stair to each level.
+7. **One thing nobody else has, per district:** its own structure, not only its
+   own colour. Arches in one, a bare frame in another, cut rock in a third.
+8. **Lamps on every reachable edge.** Use one lamp colour for routes you can
+   take now, and do not light what cannot be reached.
+9. **A paid or guarded lift to the sun**, seen from everywhere, as a landmark
+   and a promise.
+
+## 9. Don't take this
+
+- A band of allowed height. If you can see it, you can fall to it.
+- Fog instead of foundations. In a city that can be blown up, a foot hidden by
+  haze must still exist and carry load.
+- Districts that differ by name and sign colour only.
+- Walks of more than a minute with nothing on the way.
+- Loading tubes that all look alike.
+- Night and rain everywhere, all the time.
+
+## 10. If one main support is blown out
+
+This is reasoning, not a source, except where marked. The game shows towers
+falling into the sea, but only as part of its story [5].
+
+**The honest cost of building on buildings.** Every block carries all those
+above it. Knock out a low one and the whole column over it comes down, however
+many districts that is. In Nivalis, as described, one blast in the Marrow
+could reach Avalon Heights.
+
+**So break the chain.** Stand at most three buildings on top of each other.
+After that, start again from a shared podium roof that has at least four
+separate blocks under it. Make that roof a 2-3 m deep grid of beams, so it can
+bridge one lost block. NIST's guide warns that losing a transfer beam, or a
+column under one, can bring down a large area, and asks for a spare [18].
+
+**What should happen:**
+- One wall of a podium block goes: cracks, a sagging corner, nothing falls.
+- One whole podium block goes: the roof above bridges it. The one to three
+  buildings standing right over it may come down.
+- Two neighbouring blocks go: that quarter of the district falls, and
+  everything resting on it. The next podium stands.
+
+**The viaduct.** Arches push sideways on each other. Lose one pier and the two
+arches on it fall, and then the next arches have nothing to push against and
+may follow in a row. Put a double-thick pier every fourth arch to stop it. That
+gives a long, readable collapse with a clear end.
+
+## Checked, 21 December 2026
+
+**Method.** We opened every source in the old list again and compared the
+words. Four blocked pages were read as public archive copies. Pictures are the
+makers' own on the store page.
+
+**Corrected**
+- The late-appearing towers in one review were on Xbox One. We had said PC.
+- That reviewer's tiredness came from the music as well as the dark.
+- Development took about 2.5 years after a long early phase. It was not
+  counted from a 2017 preview.
+- "Ten voxel artists and three level designers" is not in the cited article.
+  Removed.
+- A job advert used as proof of a shared kit was for the next game. Removed.
+- Two links to the same interview were counted as two sources. Both are gone,
+  since only production notes rested on them.
+- Notes on file formats, PC specs and team size were cut as padding.
+
+**Added:** what supports what, seen in the pictures, the wall-share table, the
+follow-up game, and sections 8 to 10.
+
+**Not confirmed**
+- The five bands come from a player's guide. The maker confirms the number
+  only.
+- District pages for the follow-up game are on a fan site that quotes the
+  makers.
+- Clearances read from pictures are guesses.
+
+**Not found:** any height, width or storey count; any talk or article on how
+the city was built or streamed; the names "Rim" or "Pinnacle" in this game.
 
 ## Sources
 
-- [S1] TechRaptor, "ION LANDS on Cloudpunk's Visuals and Worldbuilding" (2020): https://techraptor.net/gaming/features/ion-lands-cloudpunk-visuals-worldbuilding
-- [S2] 80.lv, "Cloudpunk: New Voxel Indie Game" (2018): https://80.lv/articles/cloudpunk-new-voxel-indie-game
-- [S3] GOG, "Interview: Cloudpunk's creators": https://www.gog.com/news/interview_bcloudpunks_creators_b
-- [S4] Game Developer, "Cloudpunk creator Marko Dieckmann on cyberpunk, voxel art...": https://www.gamedeveloper.com/game-platforms/cloudpunk-creator-marko-dieckmann-on-cyberpunk-voxel-art-and-constant-fight-that-is-indie-development
-- [S5] Game World Observer, same interview: https://gameworldobserver.com/2020/08/11/cloudpunk-marko-dieckmann
-- [S6] PlayStation Blog, Thomas Welsh (2020): https://blog.playstation.com/archive/2020/02/13/explore-a-sci-fi-metropolis-as-a-delivery-driver-working-the-nightshift-in-cloudpunk
-- [S7] Steam store page: https://store.steampowered.com/app/746850/Cloudpunk/
-- [S8] Wikipedia, "Cloudpunk": https://en.wikipedia.org/wiki/Cloudpunk
-- [S9] Steam guide, "Cloudpunk World Map and Area Maps": https://steamcommunity.com/sharedfiles/filedetails/?id=2075311858
-- [S10] Cloudpunk fan wiki, Locations (search excerpt only): https://cloudpunk.fandom.com/wiki/Locations
-- [S11] 80.lv, ION LANDS level designer / technical artist job: https://80.lv/articles/cloudpunk-developer-ion-lands-is-seeking-a-level-designer-technical-artist
-- [S12] GameSpot review: https://www.gamespot.com/reviews/cloudpunk-review-time-to-fly/1900-6417461/
-- [S13] PC Gamer review: https://www.pcgamer.com/cloudpunk-review/
-- [S14] Finger Guns PC review: https://fingerguns.net/reviews/2020/04/29/cloudpunk-pc-review-the-silver-lining/
-- [S15] GameWatcher review: https://www.gamewatcher.com/cloudpunk/review
-- [S16] Slant Magazine review: https://www.slantmagazine.com/games/review-cloudpunk-tediously-coasts-on-its-devotion-to-cyberpunk/
-- [S17] MP1st review: https://mp1st.com/reviews/cloudpunk-review-cyberpunk-genre-gets-lyfted
-- [S18] Tampere Univ. PlayLab review: https://blogs.tuni.fi/playlab/game-reviews/explore-a-rainy-future-metropolis-in-the-cyberpunk-adventure-cloudpunk/
-- [S19] Nintendo World Report, Switch review: https://www.nintendoworldreport.com/review/55223/cloudpunk-switch-review
-- [S20] COGconnected, Switch review: https://cogconnected.com/review/cloudpunk-switch-review/
-- [S21] PC Gamer, cockpit view update (search excerpt only): https://www.pcgamer.com/cloudpunk-finally-gets-a-cockpit-view-and-it-looks-fantastic/
-- [S22] CloudpunkVRevival fan VR mod README: https://github.com/NathanKneT/CloudpunkVRevival
+1. Marko Dieckmann, ION LANDS, on the city's layers, archive copy:
+   https://web.archive.org/web/20211201011102/https://techraptor.net/gaming/features/ion-lands-cloudpunk-visuals-worldbuilding
+2. Locations, fan wiki: https://cloudpunk.fandom.com/wiki/Locations
+3. Finger Guns review:
+   https://fingerguns.net/reviews/2020/04/29/cloudpunk-pc-review-the-silver-lining/
+4. GameWatcher review: https://www.gamewatcher.com/cloudpunk/review
+5. GameSpot review, archive copy:
+   https://web.archive.org/web/20210921003815/https://www.gamespot.com/reviews/cloudpunk-review-time-to-fly/1900-6417461/
+6. Makers' pictures, store page:
+   https://store.steampowered.com/app/746850/Cloudpunk/
+7. World map guide:
+   https://steamcommunity.com/sharedfiles/filedetails/?id=2075311858
+8. COGconnected review:
+   https://cogconnected.com/review/cloudpunk-switch-review/
+9. Makers' interview, archive copy:
+   https://web.archive.org/web/20220214142515/https://www.gog.com/news/interview_bcloudpunks_creators_b
+10. Nivalis Nights districts, fan site quoting the makers:
+    https://nivalisnights.site/districts
+11. Dieckmann, 2023 (Japanese):
+    https://automaton-media.com/articles/interviewsjp/20231013-268028/
+12. PC Gamer review: https://www.pcgamer.com/cloudpunk-review/
+13. Lead writer on the city:
+    https://blog.playstation.com/archive/2020/02/13/explore-a-sci-fi-metropolis-as-a-delivery-driver-working-the-nightshift-in-cloudpunk
+14. MP1st review (Xbox One):
+    https://mp1st.com/reviews/cloudpunk-review-cyberpunk-genre-gets-lyfted
+15. Nintendo World Report review:
+    https://www.nintendoworldreport.com/review/55223/cloudpunk-switch-review
+16. PC Gamer on Nivalis Nights:
+    https://www.pcgamer.com/games/life-sim/nivalis-nights-review/
+17. Tampere University game lab review:
+    https://blogs.tuni.fi/playlab/game-reviews/explore-a-rainy-future-metropolis-in-the-cyberpunk-adventure-cloudpunk/
+18. NIST, best practices on progressive collapse (section 3.5.2):
+    https://www.nist.gov/publications/best-practices-reducing-potential-progressive-collapse-buildings

@@ -1,285 +1,288 @@
-# Stray: how the vertical city was built
+# Stray: a small walled city that reads as a deep one
 
-Research for the Nine Dragon Stack redesign. Stray (BlueTwelve Studio /
-Annapurna Interactive, 2022, Unreal Engine 4) is the best-known shipped game
-built directly on Kowloon Walled City. Every factual claim is linked. My own
-reasoning is marked "(inference)". Where I could not find something, I say so.
+Stray (BlueTwelve Studio / Annapurna Interactive, 2022, Unreal Engine 4) is
+the best-known game built on Kowloon Walled City. Use it for **the 0 to 25 m
+band**: how steps, ledges, sheds and roofs stack in one narrow alley. Do not
+use it for whole-city height. Between its roofs and its lid it is mostly air.
 
-A note on sources: the studio's main primary interview, Unreal Engine's
-"28 people and two cats" [S1], is behind a bot wall and could not be read in
-full; its quotes here come via search excerpts and outlets quoting it. The
-richest source on the spatial design turned out to be an academic paper by
-Khalili and Ma [S2]. They rebuilt the game's spaces with a free camera and
-interviewed the co-founder Viv in 2023. No GDC talk, postmortem or art book on
-Stray's level design turned up in searches; the only GDC-hosted items are
-student narrative reviews [S3].
+Marks: **S** = sourced, **D** = derived by me from a source, **J** = my
+judgement. Links are in "Sources".
 
-## 1. World structure
+**Best source.** Khalili and Ma [S2], two architecture researchers, explored
+the levels with a free camera, drew sections and plans, and interviewed the
+co-founder Viv. One drawing, the Slums section (Figure 18), has a 0-5-10 m
+scale bar. The heights below are my readings of it, good to about 0.2 m. Their
+other drawings have no bar, so those sizes are looser and say so.
 
-**A sealed vertical pocket, not an open world.** The cat starts outside,
-misses a jump and falls into an abyss that leads to the Walled City, where
-"there is no sky but only a hermetically sealed ceiling" [S2]. The "stars" seen
-from the streets are rings of lights on the underside of that roof [S4]. The
-city is always at night, yet never short of light from neon and fluorescents
-[S5]. The ending opens the roof, and the cat climbs out to the surface [S6].
-So real sky shows up only twice: at the start (above, out of reach) and at the
-end (the reward). Everything in between is lit artificially (inference from
-[S2], [S4], [S6]).
+---
 
-**Chapters with a few dense hubs.** The game is a run of mostly linear
-chapters broken up by a small number of dense, open hub areas [S7]. The
-named hubs are the Slums, Antvillage and Midtown, which reviewers call
-"fairly large sandboxes" [S7]. Kotaku described Midtown as a larger, more
-developed place that feels like a working city, and Antvillage as a retreat
-whose architecture tells as much story as its people [S8]. Linear chapters
-such as Dead City, Rooftops and the sewers sit between them. Dead City comes
-just after the "Inside the Wall" opener [S9]. The Rooftops chapter is its own
-level, reached after the first visit to the Slums [S10].
+## 1. The numbers
 
-**Layering inside a hub.** In the Slums, vending machines, air conditioners
-and rusted pipes link the streets to "a separate rooftop world above" [S11].
-Antvillage, shown in previews as "End Village" (that it is the same place is
-my inference; Wikipedia cites the same Engadget preview for Antvillage's
-vertical design [S12]), is a community on a sea of trash in an abandoned
-reservoir. It has a makeshift tower rising from the debris and dangling
-buckets used as lifts [S13]. The producer, Swann Martin-Raget, said it shows
-how the cat shapes level design "in terms of verticality" [S13]. Wikipedia
-says Antvillage let the team experiment with vertical design and give several
-path options [S12].
+**The Slums, one alley and the houses beside it (D, from [S2] Fig. 18):**
 
-**Quests that bounce vertically.** Khalili and Ma mapped the fetch quests in
-the Slums and Midtown. They found that quests run on a "constantly
-ascending-descending vertical pattern", with "ping-pong" moves between floors
-of different buildings in a very compact patch of city [S2]. Viv told them the
-team deliberately sent the cat to one apartment in one tower, then a first
-floor in another district, then a third floor elsewhere, with encounters in
-between [S2]. In one two-to-three-minute Dead City route, the cat's path
-switches from one wall to the opposite wall 11 times [S2]. The authors say
-platforming works at three scales: urban, building and interior [S2].
+| Thing | Size |
+|---|---|
+| Alley, wall to wall | 4.6 m |
+| Same alley, clear between clutter | ≈2.7 m |
+| Next street gap | ≈6.4 m |
+| Low block beside it | ≈12 m wide |
+| Upper part set back on that block | 7.9 m wide |
+| Step in the ground itself | 0.5 m |
+| Bucket line between two posts | 10 m across, 3.8 m down |
+| Tall block (Momo's) | ≈21.6 m, roof hut to ≈24.2 m |
+| Roofs across the alley | ≈8.6, 12.5, 16.6 and 19.3 m |
+| Length of the whole section | ≈44 m |
 
-**Knowing where you are: no map, signs in sightlines, repetition.** Stray has
-no map or other navigation tool. The camera stays one to three metres from the
-cat [S2]. Viv said "urban signs" and "lighting" were how the designers made the
-spatial puzzles solvable [S2]. In one quest, a blue emoji neon sign is placed so
-that it is in the camera's sightline as the player leaves each apartment
-[S2]. In a chase, red-lit alleys are dead ends and blue-lit alleys continue
-[S2]. Previews noted crates and ledges marked with yellow splotches and
-graffiti arrows that blend into the scenery [S13]. PC Gamer says neon signs
-point toward objectives [S14]. Viv also described deliberate repetition: the
-cat is sent through the same Slums and Dead City alleys again and again so
-the player learns them "subliminally" and can find the way "almost blindly"
-[S2].
+**In plan (D, ±15%, scaled by matching that section line):**
 
-**Not found:** published map sizes, metre heights for the hubs, or how many
-height bands a hub has. Fan maps exist for the Slums, but their author admits
-some errors [S10].
+| Thing | Size |
+|---|---|
+| Slums hub | ≈67 × 92 m |
+| Momo's block | ≈11.6 × 14.9 m |
+| Lanes | ≈1.5 to 7 m |
+| Open steps | ≈12 m wide |
 
-## 2. How they built it
+**The whole city (D, ±30%, only a guide).** Figure 10 is a section with no
+scale. In units of one ordinary Slums roof height, the Rooftops tower is about
+3.5, the Midtown deck 5.5, the control room 11 and the lid 14. The city is
+about 2.7 times as wide as it is high. If one unit is 12 to 17 m:
 
-**Team and time.** The project started in 2015 as "HK Project", made by two
-former Ubisoft Montpellier artists, Koola and Viv [S12]. Annapurna signed it in
-2016. Funding was confirmed in 2017, and the team had grown to five by the end
-of that year [S12]. At peak the team was about 27 to 28 people, and 18 when the
-Unreal interview was done [S1 via S15]. Martin-Raget said they chose to stay a
-small team and cut scope to match [S16].
+| Level | Height above the Slums floor |
+|---|---|
+| Ordinary roofs | 12 to 17 m |
+| Rooftops tower | 42 to 60 m |
+| Midtown deck | 66 to 94 m |
+| Control room | 132 to 187 m |
+| Lid | 168 to 238 m |
+| City width | ≈450 to 640 m |
 
-**From one alley outward.** Pre-production began when Viv shared a reference
-image of a "claustrophobic laneway" in Kowloon. The two then modelled an alley
-in UE4 using freely available cyberpunk assets: rusty air conditioners, metal
-rooftops and pipes [S2]. Their early blog posts are graphics tests of an alley
-and a hallway [S17]. The cat started as a visual device. Viv says a small
-character "who does not belong there" was used to stress the scale of the
-space, before it was chosen as the player character [S2]. Viv credited
-Blueprints with fast prototyping when the team was "initially just two
-artists" [S1 via S15]. Some rooftop staging references the Kowloon photographs
-of Greg Girard and Ian Lambot [S2].
+So the whole of Stray's city would cover the floor of a 500 m cube but fill
+less than half its height, with a big empty layer in the middle.
 
-**Level design then level art.** A level designer built each layout and level
-artists reworked it visually. For example, Dead City's layout was built by
-Mathieu Audrain, and its opening was shaped around the cat's falling
-cinematic [S18]. The Midtown club layout went through many rounds with the
-designer Alexandre Brodu [S19]. Viv said they "had to adapt a lot in terms of
-level design" to balance ambition against what was technically possible [S1
-via S20]. Martin-Raget described a lot of back-and-forth between designers and
-a huge number of playtests with new players [S16].
+## 2. Levels on one vertical line
 
-**Materials over unique meshes.** The artists used tileable materials from
-Substance Designer, vertex-blended materials and decals to add grime and
-variety to walls and floors. A senior level artist re-textured the whole sewer
-level in under a day using vertex-painted dirty variants [S19]. Dorokhov noted
-that texturing can replace high-poly modelling for many details. Some props
-use a white albedo so the engine can recolour them [S19]. The 80.lv art dump
-credits people per area: Midtown, Dead City, Slums, Antvillage, the jail and
-the inside of the wall, with neon signs and pipes as separate prop work [S21].
+**From alley floor to Momo's window (D, [S2] Fig. 18).** A cat goes up in
+these stops, in metres: 1.2, 2.6, 4.0, 5.1, 6.3, **8.1 (first roof)**, 9.9,
+10.5, 11.3, **11.6 (second roof)**, 13.4, 14.5, 15.4, **17.0 to 17.5
+(window)**. That is 14 stops in 17 m. Eleven are 0.9 to 1.8 m apart; three are
+smaller.
 
-**Performance.** Digital Foundry found PS5 and PC nearly identical in visuals.
-PC suffered UE4 shader-compilation stutter, with spikes on entering new areas
-or doing new actions [S22]. The later Switch port reportedly cut texture
-detail and removed effects such as fog and reflections [S23]. **Not found:**
-anything on their streaming setup, LOD rules, modular kit sizes or draw-call
-budgets.
+As far as the drawing and footage show, the stops are bins and crates,
+air-conditioners, awnings, sills, pipes, tin roofs, sign frames and ledges.
 
-## 3. Art direction of density
+**The same idea in a flat street (D, [S2] Fig. 8).** A two-to-three-minute run
+through Dead City uses 40 or more landings yet stays between about −1.4 and
++4.8 m. The median step is about 0.7 m, and the path crosses from wall to wall
+11 times (**S** [S2]). A street can feel vertical inside a 6 m band.
 
-The founders were drawn to Kowloon's "high density of details and
-intricacies" [S19]. They saw it as a cat's playground of passages, hidden paths
-and vantage points [S19]. Martin-Raget said the population density made the
-building "almost organic" [S24]. The dressing vocabulary is the Kowloon kit:
-narrow pipes, bare rafters, antennas, rusty AC units sticking out of walls,
-sheet-metal roofs and makeshift bridges between tightly packed buildings [S2].
-The interiors are dense with objects and clues [S2]. The look is hazy, dark,
-neon-lit alleys with a deliberately run-down, imperfect finish. The colour
-contrast of the lighting shifts as the game goes on [S19]. Mist and floating
-particles are heavy enough to hide the architecture from a distance [S2].
-Midtown's club uses terrazzo and perforated metal over an animated LED "pixel
-rain" screen as a key visual [S19].
+**Bottom to top of the city (S, order from [S2] Fig. 10):** sewers, level
+with the Slums floor; Antvillage, in a shaft about four roof heights tall;
+jail; Midtown on its deck; control room; lid.
 
-The signage drew criticism. Kotaku's critique, quoting the artist Jessie Lam,
-argued that Stray borrows Asian visual texture for exoticism without engaging
-with the real city's history. It also questioned who the overlapping signs
-and English tags are written for inside the fiction [S25] [S26].
+## 3. How the levels link
 
-## 4. Traversal and world, shaped together
+- **By clutter first.** Almost every prop can be stood on. The producer: "all
+  the decorations that are usually just there are largely platforms" [S3].
+  Each new pipe or air-conditioner is a new path and view, so the open areas
+  had to stay small and be tested hard [S4].
+- **By stairs and slopes** from the lanes up to a higher curved edge of the
+  hub (**D** [S2] Fig. 16 to 19).
+- **By bucket lines**, two that cross and one that only goes down (**D** [S2]).
+  Each hangs from a real frame: two steel posts bolted to a timber base, a
+  beam and a pulley [S5 @10:15].
+- **By lift only between districts.** The lift to Midtown is a lit shaft you
+  can see from most of the Slums [S5 @7:30].
+- **Errands go up and down.** Quests follow a "constantly ascending-descending
+  vertical pattern" between flats in different blocks [S2].
+- **Streets loop.** Kotaku notes that lanes "circle back around to where you
+  started", so you forget the walls [S6].
+- **Speed.** The team wanted the cat to reach "the top of a building in just
+  20 seconds" [S1]. For a 21.6 m block that is about 1 m of climb per second
+  (**D**).
 
-**Every prop is a route.** Martin-Raget said that in Stray "all the
-decorations that are usually just there are largely platforms" [S27]. Adding a
-pipe or AC unit creates a new path and viewpoint that needs feedback and has
-to stay consistent with the scene. So the sandbox areas had to be kept
-compact, carefully designed and heavily tested [S16] [S28].
+## 4. What holds things up, and what you see
 
-**Guaranteed jumps.** Early playtesters kept missing jumps, which did not feel
-cat-like. So the team dropped classic platforming: a button prompt shows
-where the cat can land, and "all the jumps are going to work and you cannot
-fall" [S12] [S29]. The challenge moved from judging distance to reading the
-space and finding a route [S16].
+**Three honest load paths** (from footage [S5][S7][S8]):
 
-**Camera drove scale.** An over-the-shoulder camera at cat height kept hitting
-clutter and made spaces hard to read. So the team built a hybrid follow camera
-that ranges from close-ups to wide shots and from high angles to a worm's-eye
-view [S2]. UE4's two-legged character setup caused collision trouble: the head
-went through walls and the cat fell off narrow surfaces [S2] [S30].
+1. **Concrete box on the ground, tin shed on its roof.** The heavy part is low
+   and plain. The light part is wood and sheet metal, always set back.
+2. **Balcony on angled struts.** At [S5 @9:05] a glazed balcony projects from a
+   concrete block on a row of diagonal brackets. You can read how it stays up.
+3. **One trunk with decks round it.** Antvillage is a thick round shaft
+   wrapped in pipes, rising from rubble and water. Decks of planks ring it on
+   poles and brackets, with cables out to the walls [S7 @2:05–2:35]. Previews
+   describe a tower built of debris in an old reservoir [S9].
 
-**Teach, then combine.** Each mechanic is introduced in an isolated, easy
-spot: decoying Zurks, an I-beam seesaw, pushing barrels to climb, rotating
-platforms. The "Tower" chapter then chains them all at speed [S2].
+**One shaky load path.** Midtown stands on a terrace with a straight wall on
+the Slums side [S8 @14:55]. In the paper's section its deck also runs past that
+wall as a thin line over the Slums, with little shown beneath (**D** [S2] Fig.
+10).
 
-## 5. What worked and what failed
+**Straight up:** the lit lift, the wall, then rings of small lights on the lid
+that pass for stars [S5 @7:20][S10]. **Straight down from a roof:** tin roofs,
+two cables, then a lit patch of paving where three lanes meet [S5 @7:10, 9:15].
+**Across:** fog with a colour for each district, one tall block with a mast and
+a tiny red light seen from everywhere [S8 @13:05].
 
-**Worked.** The Slums is widely called the high point, "Stray's best segment,
-by far", for its dense alleys and rooftop layer [S11]. Reviewers praised the
-art design, lighting and the cat's movement [S12]. GameSpot said hub
-verticality teaches the limits of the cat's jumps and hides cat-only routes
-[S31]. Most critics came round to the prompted jumps; Wireframe called them
-the right choice [S31]. Critics praised the city's lived-in robot hubs [S14]
-[S8].
+**Light.** No sun. A few large lit things (lift, neon sign, shop) make pools,
+and lanes between stay dark. The co-founder calls pre-baked lighting
+"absolutely fundamental" to the look [S1]. That works only because nothing in
+the city moves or breaks.
 
-**Failed.**
-- The vertical density does not last. EGM says the game "quickly proceeds to
-  close back up", and the second open area is "almost totally flat by
-  comparison" [S11]. Another review says the open areas come too rarely in the
-  second half [S7].
-- Traversability was not always consistent. PC Gamer says the game sometimes
-  refuses jumps onto barrels and boxes because they are not on the essential
-  path [S14].
-- Some critics found the jumps too easy, the puzzles light and the platforming
-  choice limited [S12] [S14].
-- The signage and setting were criticised as orientalist [S25].
-- The PC version stuttered on first entry into areas [S22].
+**Finding your way.** There is no map. Camera distance is one to three metres.
+Signs are placed in the line of sight as you leave a flat, and in a chase red
+alleys are dead ends and blue ones go on. The same alleys are used again until
+players know them "almost blindly" [S2]. Spikes mark what you cannot climb
+[S11].
 
-## 6. Lessons for Nine Dragon Stack
+## 5. How they built it
 
-1. **Replace the nine slabs with a few dense hub pockets at different heights,
-   joined by tighter connecting routes.** Stray's best-loved space is a compact,
-   dense hub, and its reception dropped as later areas flattened out [S7] [S11].
-   In a 500 m cube that could mean 3 to 5 hubs of maybe 60 to 120 m across,
-   stacked off-axis, with shafts, ducts, lift runs and the monorail between
-   them, so no single floor plane spans the cube (inference).
+- It began as **one alley**, copied from a picture of a "claustrophobic
+  laneway", made with free assets by two artists [S2].
+- **Pictures of Kowloon were hard to find**, so a film shot inside it helped
+  too. The wish was that players feel lost, as the makers did looking at those
+  pictures [S1].
+- The game was first **more open**, then made linear so the team could stay
+  small: 18 people, 27 to 28 at the peak [S1].
+- **Grime by layers.** Tiling materials blended by vertex colour, plus decals.
+  One artist made the variants in an afternoon, then re-textured the whole
+  sewer in under a day because big bare walls could not be hidden [S12].
+- Work was not always split into "designer lays out, artist dresses". Some
+  artists took a level from layout to lighting [S12].
+- **Heavy chunks, hidden swaps.** The next piece of city loads in a pipe or
+  behind a black screen [S8 @3:15].
+- **The far city is always there** as a simple version, even when you are
+  elsewhere [S8 @14:20].
 
-2. **Every dressing prop is a traversal affordance, under one visible rule.**
-   Stray's AC units, pipes and vending machines are its platforms [S27] [S2].
-   For us, AC units, sign frames, pipe brackets and laundry poles should be the
-   grapple and landing points. Mark them with one consistent material or
-   colour cue, as Stray used yellow splotches [S13]. Never leave a solid-looking
-   prop that refuses the player for no reason, the flaw PC Gamer flagged [S14]
-   (inference applied to our grapple).
+## 6. What worked and what felt fake
 
-3. **Build each hub as street plus roof-world, not as floors.** The Slums links
-   the street to "a separate rooftop world above" through stacked clutter
-   [S11]. Interleave these two-layer bands at different heights in the cube, so
-   one band's roofs are the next band's street. That is the Chongqing "ground
-   depends on where you came in" effect (inference).
+**Worked.** EGM called the Slums the best part, with "a separate rooftop world
+above" [S13]. PC Gamer praised wheelie bins and air-conditioners as quick ways
+up [S14]. One review liked that areas feel "gigantic when you first enter" and
+then "shrink in size" in your mind as you learn the shortcuts [S15]. That is
+the reward for a small hub with many links.
 
-4. **Make quests travel vertically and return.** Stray's errands ping-pong
-   between floors of different towers [S2], and repetition makes routes known
-   "almost blindly" [S2]. Send players through one or two signature vertical
-   routes many times instead of carving a single big central hole (inference).
+**Felt fake or thin:**
 
-5. **Use signs and light in the sightline as altitude cues.** Stray places a
-   lit sign in the camera's view at each exit, and colour-codes alleys for
-   go or dead end [S2]. Give each height band its own sign colour or motif, and
-   aim one landmark sign at every lift door, shaft lip and monorail stop
-   (inference). With a close phone camera, as in Stray's 1 to 3 m [S2], large
-   landmarks must sit on axes that this camera actually sees.
+- **Hollow middle.** A fan entry notes that between the Slums, Midtown and the
+  far ceiling "at least 80%" of the city is empty space [S10]. That is an
+  estimate by eye, but the section in §1 agrees with it.
+- **Height ran out.** EGM found the second open area "almost totally flat by
+  comparison" [S13].
+- **Refused jumps.** PC Gamer was annoyed when a barrel or box that looks
+  climbable was not [S14].
+- **Tricks a free camera shows** [S8]: windows whose rooms are a flat shader
+  (@8:30); trees that float or grow into walls (@12:00); "sunlight" in the
+  sewer that is one big glowing rectangle (@13:30). Breaking a wall in our city
+  would show the first two to every player.
 
-6. **Ration the sky and make the crown the reward.** Stray hides the sky,
-   fakes stars with ceiling lights and saves the opened roof for the ending
-   [S4] [S6]. Black water at the floor and the antenna crown at the top can do
-   the same job: mostly enclosed, with brief narrow light wells upward that
-   point at the crown (inference).
+---
 
-7. **Forgiving traversal suits phones, but keep the challenge in route-finding.**
-   Stray's guaranteed jumps solved missed jumps [S12] [S29], but critics found
-   them too easy [S14]. Use snap targets for grapple and glide landings in hubs.
-   Keep freefall for marked shafts with a guaranteed safe catch, and let the
-   difficulty come from choosing a route [S16] (inference).
+## Take this
 
-8. **Teach each mover alone, then chain them.** Stray introduces each
-   mechanic in isolation and combines them all in the Tower chapter [S2]. Give
-   the grapple, glide, freefall and lift their own small teaching spots before a
-   climb that uses all of them (inference).
+1. **The alley:** 4.6 m between walls, 2.7 m clear, 44 m long, low side 8.6 to
+   12.5 m, tall side 21.6 m. Put a 0.5 m step in the paving.
+2. **The ladder of clutter:** 14 landings in 17 m, 1 to 1.8 m apart. For a
+   person, not a cat, use the lowest four as crates and sills, and then a real
+   stair or ladder (**J**).
+3. **Roof world at 8 to 12 m**, one step above the alley and one below the
+   flats, joined across 4.6 m gaps by planks and lines.
+4. **Set-back stack:** a 12 m concrete base, an 8 m upper part, a 3 m shed.
+   Each part is lighter and smaller than the one below.
+5. **Struts you can see** under every balcony or deck that sticks out.
+6. **Trunk village:** one round core with rings of decks. Good for one district
+   if the core is thick and the decks also have their own posts.
+7. **Bucket or cable line:** 10 m across, 3.8 m down, on bolted posts.
+8. **One lit shaft and one red light** visible from the whole district.
+9. **A hub of 67 × 92 m** is enough for a district's heart.
 
-9. **Build cheaply and prevent hitches.** Stray's small team used one alley
-   test, then design-led layouts, tileable textures, vertex blending and
-   decals [S2] [S19]. Its PC version stuttered when shaders first compiled in
-   new areas [S22]. In three.js: use shared tiling materials with decals and
-   vertex colour for variety, and pre-compile each hub's materials before the
-   player reaches it (inference).
+## Don't take this
 
-**Avoid:** letting density fade after the first hub [S11]; a giant empty void
-as the main landmark (Stray's landmarks are small lit signs inside dense
-space [S2]; the point about our void is inference); meaningless mixed-script
-signage [S25]; and solid-looking clutter that cannot be climbed [S14].
+- An empty layer between the low town and the high town. In our cube, fill
+  the 25 to 90 m band with ordinary storeys that carry the ones above.
+- An upper town on a thin deck with nothing under its edge.
+- Fake rooms behind glass on any wall that can be blown open.
+- Baked light as the only light, in a city that breaks.
+- Solid-looking props that refuse the player.
+- Lettering borrowed for looks. This was criticised in the press, though I
+  could not load the main article this time (**not confirmed**).
+
+## If one main support were blown out
+
+All **J**. Loads assume 10 kN/m² per floor.
+
+- **A ground corner of Momo's block.** Seven storeys of 11.6 × 14.9 m weigh
+  about 1,200 t. On 12 columns that is about 100 t each, less at a corner.
+  Lose the corner and its bay drops, taking the climbing route with it. The
+  block leans toward the gap. Across a 4.6 m alley a 21.6 m block can tip only
+  about 12° before it hits the houses opposite.
+  So in tight streets, **neighbours catch each other**, and rubble fills the
+  alley. That is a believable and playable result.
+- **The low block's front wall.** The 8 m upper part and its shed come down
+  into the alley, and the bucket line loses a post.
+- **A single strut under a balcony.** With five or more struts, the next two
+  take the load. With two, the balcony folds down. Use at least four.
+- **Antvillage's trunk.** Everything goes. The decks have no other way to the
+  ground. Give each ring its own posts so that a lost trunk leaves the lowest
+  ring standing.
+- **The Midtown edge.** If the terrace wall goes, the overhang falls on the
+  Slums. In our city, that edge must sit on columns that run through the low
+  town, and people below must be able to see and reach them.
+
+---
+
+## Checked
+
+Checked 21 December 2026. Pages were re-opened, or read from an archive copy
+where noted. Changes from the earlier version:
+
+- **Corrected: "metre heights not found" was wrong.** The paper has a scaled
+  section. Its heights are now in §1 and §2.
+- **Corrected: working method.** "Designer lays out, artist reworks" is not
+  true of every level.
+- **Read in full for the first time** (archive): the studio's own interview
+  [S1] and Kotaku's piece on the three towns [S6].
+- **Removed:** a line saying a review found open areas too rare in the second
+  half (neither cited review says it); a claim that the Switch port dropped
+  fog and reflections (the review says only that it looks worse and sometimes
+  slows); a fan map that is now a 404; performance and sales trivia; lessons
+  tied to an older plan.
+- **Added:** all sizes, stops on one line, load paths, up, down and across,
+  what a free camera reveals, collapse.
+- **Not confirmed:** Kotaku's critique of the lettering, and artists'
+  portfolio pages (403). The number of flats in the blue-sign quest is four
+  in the paper's text and three in its caption, so it is left out.
+- **Not found:** any official plan, storey heights from the studio, modular
+  kit sizes.
 
 ## Sources
 
-- [S1] Unreal Engine, "28 people and two cats: Inside the making of Stray" (bot wall, read via excerpts): https://www.unrealengine.com/en-US/developer-interviews/28-people-and-two-cats-inside-the-making-of-stray
-- [S2] Khalili and Ma, "The Architecture of the Video Game Stray (2022)", Edinburgh Architecture Research 38: https://journals.ed.ac.uk/ear/article/download/8958/12261/33110
-- [S3] GDC 2024 narrative review paper on Stray: https://media.gdcvault.com/gdc2024/GNR/Papers/Amari+O+-+Stray+Game+Narrative+Review+(for+GDC+2024).pdf
-- [S4] TV Tropes, Stray: https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/Stray
-- [S5] Everand (magazine review of Stray): https://www.everand.com/article/603807751/Stray
-- [S6] Sportskeeda on Kowloon and Stray: https://sportskeeda.com/esports/kowloon-walled-city-exploring-city-darkness-inspired-stray-s-cyberpunk-world
-- [S7] Review roundup via search (Twinfinite, PlayStationTrophies et al.): https://twinfinite.net/2022/07/stray-review/ and https://www.playstationtrophies.org/game/stray/review/
-- [S8] Kotaku, Slums/Midtown/Antvillage piece (read via excerpts): https://kotaku.com/stray-cat-slums-midtown-city-world-ps5-pc-architecture-1849330805
-- [S9] Push Square, Dead City guide: https://pushsquare.com/guides/stray-dead-city
-- [S10] Gamer Guides rooftops walkthrough and fan Slums map: https://www.gamerguides.com/stray/guide/walkthroughs/areas/rooftops-walkthrough and https://www.yekbot.com/stray-the-slums-map/
-- [S11] EGM review: https://egmnow.com/stray-review/
-- [S12] Wikipedia, Stray: https://en.wikipedia.org/wiki/Stray_(video_game)
-- [S13] Engadget preview: https://www.engadget.com/stray-preview-cat-game-ps5-ps4-pc-160025422.html
+- [S1] Unreal Engine interview with BlueTwelve (archive copy read):
+  https://web.archive.org/web/2023id_/https://www.unrealengine.com/en-US/developer-interviews/28-people-and-two-cats-inside-the-making-of-stray
+- [S2] Khalili and Ma, "The Architecture of the Video Game Stray (2022)",
+  Edinburgh Architecture Research 38:
+  https://journals.ed.ac.uk/ear/article/download/8958/12261/33110
+- [S3] Gaming Bible preview:
+  https://www.gamingbible.com/features/stray-preview-embrace-your-inner-cat-by-being-as-annoying-as-possible-20220603
+- [S4] Screen Rant interview with the producer:
+  https://screenrant.com/swann-martin-raget-interview-stray/
+- [S5] Katzenwagen TV, "The Slums tour" (video):
+  https://www.youtube.com/watch?v=FRZ-1X5ZIsk
+- [S6] Kotaku on the Slums, Antvillage and Midtown (archive copy read):
+  https://web.archive.org/web/2023id_/https://kotaku.com/stray-cat-slums-midtown-city-world-ps5-pc-architecture-1849330805
+- [S7] Katzenwagen TV, "Antvillage tour" (video):
+  https://www.youtube.com/watch?v=cIVgX2ZoHF0
+- [S8] Boundary Break, "Out of Bounds Secrets: Stray" (free-camera video):
+  https://www.youtube.com/watch?v=R782NqFSZ7Y
+- [S9] Engadget preview:
+  https://www.engadget.com/stray-preview-cat-game-ps5-ps4-pc-160025422.html
+- [S10] TV Tropes, Stray (fan-written; archive copy read):
+  https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/Stray
+- [S11] Wireframe review:
+  https://wireframe.raspberrypi.com/articles/stray-review-this-cat-knows-where-its-at
+- [S12] Game Developer / Substance, "Giving character to a futuristic city":
+  https://gamedeveloper.com/art/stray-giving-character-to-a-futuristic-city
+- [S13] EGM review: https://egmnow.com/stray-review/
 - [S14] PC Gamer review: https://www.pcgamer.com/stray-review/
-- [S15] Search excerpts of S1 (team size, Blueprints quote), Unreal Engine LinkedIn post: https://www.linkedin.com/posts/unreal-engine-for-design-visualization_28-people-and-two-cats-inside-the-making-activity-6968270287205257216-XRxL
-- [S16] Screen Rant interview with Swann Martin-Raget: https://screenrant.com/swann-martin-raget-interview-stray/
-- [S17] HK Project dev blog: http://hk-devblog.com/
-- [S18] Kime Honma ArtStation, Dead City (read via search excerpt): https://cookime.artstation.com/projects/Rn0D8W
-- [S19] Game Developer / Substance, "Stray: Giving character to a futuristic city": https://gamedeveloper.com/art/stray-giving-character-to-a-futuristic-city
-- [S20] Search excerpt quoting S1 on level-design compromise (via Wikipedia and press summaries): https://en.wikipedia.org/wiki/Stray_(video_game)
-- [S21] 80.lv art dump: https://80.lv/articles/art-dump-a-behind-the-scenes-look-at-stray/
-- [S22] PlayStation LifeStyle on Digital Foundry's analysis: https://www.playstationlifestyle.net/?p=869533
-- [S23] Switch port impressions (Gaming Trend, Nintendo Life): https://gamingtrend.com/impressions/stray-on-switch-2-is-paw-some/ and https://www.nintendolife.com/reviews/switch-eshop/stray
-- [S24] Inverse interview with Martin-Raget: https://www.inverse.com/gaming/stray-cat-game-robots-interview
-- [S25] Kotaku, orientalism critique (read via excerpts): https://kotaku.com/stray-game-annapurna-interactive-cat-cyberpunk-1849328820
-- [S26] TechRadar on Kowloon and Stray; search excerpts tie Jessie Lam's critique to this cluster of coverage (exact page not verified): https://www.techradar.com/features/the-latest-playstation-exclusive-is-a-tribute-to-the-wildest-city-on-earth
-- [S27] Gaming Bible preview: https://www.gamingbible.com/features/stray-preview-embrace-your-inner-cat-by-being-as-annoying-as-possible-20220603
-- [S28] DualShockers, making-of facts: https://www.dualshockers.com/things-you-never-knew-about-stray/
-- [S29] TechRadar feature: https://techradar.com/features/stray-exclusive-how-the-devs-made-the-most-relatable-cat-game-of-all-time
-- [S30] TechTimes on HK Project: https://www.techtimes.com/articles/157103/20160509/welcome-to-hk-an-adventure-dystopian-game-starring-a-cat.htm
-- [S31] GameSpot and Wireframe reviews (via search excerpts): https://gamespot.com/videos/stray-video-review/2300-6458919/ and https://wireframe.raspberrypi.com/articles/stray-review-this-cat-knows-where-its-at
+- [S15] PlayStationTrophies review (archive copy read):
+  https://www.playstationtrophies.org/game/stray/review/

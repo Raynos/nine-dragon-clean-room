@@ -1,0 +1,240 @@
+# V2 decisions
+
+Decisions made by the owner on 21 December 2026. They override any older
+document. Planning is still open: more will be added before the plan is locked.
+
+## City
+
+- Immensely vertical, inside a 500 x 500 x 500 m cube. The first hill film beats
+  what is built today, but it is a floor to beat and not the target.
+- 24 districts.
+- Design a version that grows from the hill, and versions from a blank sheet.
+  The owner picks from pictures.
+- About 10 levels you can walk on, directly above and below any one spot, and
+  many more that you only see.
+- Four views must amaze: stuck in the middle, up from the bottom, down from the
+  top, and inside a giant hollow tower.
+- It stands by its own physics or it collapses. Developer-only explosives test
+  that. Players see buildings fall in big planned story moments.
+- Full day and night, and it also gets darker the deeper you go: bright at the
+  top, neon at the bottom.
+
+## Interiors
+
+- About 1,000 interiors across the city, roughly 40 a district. Not every
+  building and not every floor. This replaces "every building, every floor".
+- No loading screens. A door that cannot open must not look as if it can.
+- Each one is designed on purpose by an agent: layout, who lives or works
+  there, every object, and something to find. The game builds it from shared
+  furniture. No generated or copy-paste rooms in the finished game.
+- Big enough for the third-person camera to feel good, above all in a fight: at
+  least 4 x 6 m with one enemy, 6 x 6 m with a group.
+- They hold routes between levels, fights, loot and secrets, people and shops.
+- People react when you walk in: some shout, run, fight or offer tea. Steal, and
+  guards may come.
+
+## Player
+
+- Single-player now. Do not block adding other players later.
+- Moves by grapple hook, climbing and wall-running, umbrella glide, and riding
+  trains, cable cars, lifts and escalators.
+- Combat: many weapons, each with its own style, plus sword and tech.
+- Combat bar: Showcase and Signal Dunes, together.
+
+## Story
+
+- Dead Drop, the three pitches and "What the Fort Holds" are all dropped.
+  The pitches were too small, not cool, and too confusing.
+- One story, levels 1 to 20, climbing to the rival at the top.
+- The hero is one set character, a man, a wandering sword master with a name,
+  voice and past. Hat, red scarf and sword stay. He is not a courier.
+- The rival trained beside him under the same master, betrayed them both, and
+  is now the company's blade. He meets the rival right away, and loses.
+- The company plans to drop the lower city, with everyone in it, to build
+  higher.
+- Tone: cool and stylish with a mythic edge. Neon, swagger, big set pieces.
+- The rival is a woman. She killed their master. She believes the company is
+  right: the lower city must fall, or the whole city dies.
+- He has a tight crew of three or four big personalities, with a hideout.
+- Level 6 ends with the company test-dropping one tower block with him on it.
+  He fights down through it as it comes apart.
+- The game ends with the duel at the very top, then the player's choice about
+  her and the upper city.
+- English, with Chinese names, shouts, signs and street chatter.
+- The hero is dry and dangerous: says little, and it lands.
+- He and the rival were raised like brother and sister by the same master.
+- The crew includes a hacker, a big bruiser, and a kid from the bottom whose
+  home the company wants to drop.
+
+## Around the story
+
+- Proper side stories with characters and choices, a boss with their own style
+  in each of the 24 districts, city life (eat, gamble, race, arenas, buy a
+  flat), and hidden places worth the climb.
+- The city reacts fully: packed streets, routines, guards who chase you, and
+  people who talk about what you did.
+- He grows by learning sword moves from hidden masters, and by better gear. No
+  skill tree and no implant upgrades.
+- Easy, normal and hard.
+- Epic orchestral music.
+
+## Weapons and tech
+
+- Sword, spear or staff, bow or crossbow, fists and gauntlets, twin or heavy
+  blades.
+- Tech: hack drones and machines; leg implants for dash and double jump.
+- Stylish blood on hits and finishers. No gore.
+
+## Look
+
+- The approved paintings, moving, pushed towards the realism of Cyberpunk 2077.
+
+## Build
+
+- While waiting for an answer on a look, push straight on. Redo it if the
+  answer is no.
+
+- Go all out on graphics, polish and city.
+- Laptop first at full power. The phone gets the same city and story with fewer
+  people, less detail and less collapse.
+- All 24 districts in rough grey first. Then finish districts one at a time,
+  every room included, starting with the opening six.
+- Show the owner early and often, and keep building while waiting.
+- It may use as much of the weekly allowance as it needs.
+- When the plan is locked, all of it may be committed, audit included. Then a
+  new agent builds it on the other machine.
+
+## It is still an MMO zone (corrects anything above that conflicts)
+
+- One Wildshard zone, like the other clean rooms, for levels 1 to 20.
+- The hero starts in the middle of the cube, at 0 m, with 250 m of city above
+  and 250 m below. There must be real content both ways.
+- Four ways in at the middle of the four sides lead to the other zones.
+- Main quests, side quests, camps of mobs to grind, elites, named rares, world
+  events, three small dungeons and level-20 content.
+- The zone brief already runs the levels down from the middle to the bottom,
+  then up to the top. The story follows that: see what the company will drop,
+  then climb to stop it.
+
+## Talking and cutscenes
+
+- Conversations are text. The player reads and taps through at their own speed,
+  line by line, or skips. A voice may play with the text and stops on a tap.
+- No conversations staged as cutscenes.
+- Cutscenes are only for action set pieces, big reveals and showing the world.
+  Each must be good enough that nobody wants to skip it. Cut any that is not.
+- Everything can be skipped, and everything spoken has subtitles.
+- Story drafts are reviewed by a second model as well as by our own critics.
+
+## Collapse
+
+- The prototype clip is the direction: real pieces, really falling, only when
+  what holds them up is gone. See `engine-big.md` and `sketch/engine/`.
+- The block that falls at the end of level 6 is gone for good. Its rubble stays
+  and becomes a place with new paths, fights and secrets. Nothing the player
+  needs later may be inside it. Developer blasts can be reset.
+
+## The look of the city is approved (22 December)
+
+- The owner approved the first three new city mockups, and they replace the
+  older paintings as the target: `docs/mockups/both-hands/scenes/`
+  `01-stuck-in-the-middle-approved.jpg`, `02-up-from-the-deep-approved.jpg` and
+  `04-inside-the-hollow-tower-approved.jpg`.
+- What they share: photoreal, wet concrete and tile, arches, piers and covered
+  bridges that visibly carry the city, streets as ledges with a rail and shops
+  on one side, many more streets stacked above and below, and small warm lights
+  against pink and teal neon in haze.
+- The lead story is Both Hands: `story-v2/BOTH-HANDS-BRIEF.md`. It replaces the
+  plan to drop the lower city with a plan to switch it off.
+- The art style is approved for the whole game, characters included: photoreal
+  film stills, strong neon against deep shadow, Cyberpunk 2077 with the feel of
+  a Chinese action film.
+- Three more city mockups approved on 22 December, in the same folder:
+  `02b-up-from-the-deep-approved.jpg` (the better view up from the bottom),
+  `03-down-from-the-top-edge-approved.jpg` and
+  `05-whole-city-at-dusk-approved.jpg`. They approve the look. The shape of the
+  city is still picked from the concepts in `big/`.
+
+## Sloped ground, and a slice of a bigger city (22 December)
+
+- The whole mega city stands on sloped ground: a hill, a valley or several hills
+  together, like Chongqing and Hong Kong. This replaces the blank-sheet idea of
+  a city that is only a structure.
+- The zone is one 500 m cube cut out of that much larger city, which visibly
+  carries on past every side.
+- The number of districts may drop below 24 if the cube cannot hold them well.
+  Where this file says 24 elsewhere, read "up to 24".
+
+## The shape of the city is chosen (22 December)
+
+- A steep valley with city up both sides, crossed by bridges and trains, neon at
+  the bottom and sun on the rim, with giant round hollow towers standing in it
+  and bridges running through them. Pictures: `18-ground-the-valley-approved.jpg`
+  for the valley, `17-hollow-towers-approved.jpg` for the towers.
+- The exact layout is still picked from the grey concepts in `big/`.
+
+## Art sources, faces and voices (22 December)
+
+- Use both: free outside scans and base bodies, and things made in our own code.
+  Outside files must be free to use, with the licence recorded.
+- No paid artist for faces. Keep trying ourselves. If stuck, look at humanoit:
+  https://github.com/azakhary/humanoit
+- The current free voice tool may be used; the income limit is met.
+- One great boss per district, not 24 at any price.
+
+## Rein it in: realistic (22 December, rules over the pictures)
+
+- Some of the character and fight pictures went silly. The game must feel more
+  realistic than they do.
+- People look like people who live and work in this city: practical clothes, real
+  faces, no costumes, no mugging or cackling, no cartoon weapons.
+- Fighters are skilled humans, just past human. No magic, no lightning whips, no
+  impossible poses. Tricks need a cause a player could explain.
+- The city pictures stay the target. The character pictures are a guide to
+  colour, clothing and mood, and may be toned down.
+- The owner then named what was silly: **Granny Lightning only.** Her approval is
+  withdrawn. Rework her as a serious electrician, or replace her. Madam Rain, the
+  action scenes, Zhen, Ren Tao and the Rail King stay approved as they look.
+- Clothes: the sword masters keep classic wuxia clothes, worn and practical, less
+  dramatic. Everyone else dresses like a modern city: jackets, boots, work
+  clothes, with the odd old touch.
+- Fights feel like a great martial arts film: real skill, real weight, all that a
+  brilliant human could do. The hook and leg implants explain the big jumps.
+
+## One city, best of all three (22 December)
+
+- The owner left the choice of layout open and asked for the best of each. The
+  three layouts are merged into one: `ONE-CITY.md`. The owner sees the merged
+  city before the plan is locked.
+- The start is at 0 m, half way up the cube, in the middle or towards a side,
+  with an upper city of 250 m above and an under city of 250 m below.
+
+## Tone and faces (22 December)
+
+- **Less humour.** Cooler and more serious, with a joke only now and then. The
+  rules are in `story-v2/BOTH-HANDS-BRIEF.md`.
+- **Epic's terms are accepted by the owner** for the main characters, so
+  Humanoit's MetaHuman base may be used. Both routes are still tested on Ren
+  Tao's head, and the public-domain one wins if it is good enough.
+- Epic-based model files never go into the public repository. They ship only
+  inside the built game. The credit line, player terms and Epic's form are due
+  before the game earns money.
+
+## Falling, phones and the start (22 December)
+
+- **Big falls kill.** A long fall with no hook, umbrella or ledge kills, and the
+  player restarts from the last safe spot. Short falls hurt.
+- **No phones for testing yet.** Build for the laptop first. Phone figures stay
+  marked as estimates until a real phone is tested. Phones are still a target.
+- ~~The mini waits for the lock.~~ Replaced on 22 December, below.
+
+## Starting tonight (22 December)
+
+- **The build starts now, in stages.** Work that needs neither the city's final
+  shape nor the story's text starts tonight on the Mac mini, under a new lead.
+- **Levels and finished districts wait** until the owner has seen the finished city
+  and said yes. Everything else goes on without a stop.
+- **Agents that are still working finish properly.** Nothing is cut short to make a
+  time.
+- **Opus 5.6 does all the work.**
+- The plan, the research and the audit may be committed to the public repository.

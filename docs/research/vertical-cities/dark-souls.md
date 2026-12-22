@@ -1,354 +1,389 @@
 # Dark Souls, Lordran: how the vertical world was built
 
-Research for the Nine Dragon Stack redesign. Each factual claim has a
-numbered source (see Sources at the end). "(inference)" marks our own
-reading, not something a source says. Where something could not be found,
-the report says so.
+Written 2026-12-18, checked and extended 2026-12-21.
 
-**Source caveats.** The Game Maker's Toolkit video "The World Design of
-Dark Souls" could not be fetched directly (the Amara transcript returned
-403, the YouTube mirror failed). Its argument is taken from a Persian
-article that adapts the video [S1] and from AV Club's write-up of it [S2].
-The Design Works interview is read through a fan translation [S3]. No GDC
-talk or technical postmortem on Dark Souls' streaming could be found.
+**How figures are marked.** A tag such as [S3] means *sourced*, with the link at
+the end. *Derived* means worked out here from the game's own level data (see
+section 1) or from sourced figures. *Judgement* means our own call. Fan wikis,
+forum posts and critics are named as such.
 
 ## 0. Short version
 
-Miyazaki pitched Dark Souls as "one large, full dungeon" with a fully
-connected map, in contrast to Demon's Souls' separate stages [S6]. Lordran
-has a hub at mid-height (Firelink Shrine) with exits up, down and sideways
-[S3][S7]. Shortcut lifts and one-way doors fold each region back onto it
-[S1][S7][S8]. The world keeps sinking below the hub (Depths, Blighttown,
-Demon Ruins, Lost Izalith, Ash Lake) and climbs above it (Sen's Fortress,
-Anor Londo) [S1][S12]. Distant views are low-detail models placed in their
-true positions, so places you will later reach are visible from where you
-stand [S10]. It falls apart in the second half, once warping arrives and
-the remaining regions stop linking to each other [S1][S9].
+- Lordran really is one place in one set of coordinates. We measured it. Its
+  bonfires span **722 m** of height, and its hub, Firelink Shrine, sits **53% of
+  the way up** (derived).
+- **It is offset, not stacked.** 88% of its walkable ground has only one area on
+  that vertical line. You go down by going sideways. A 500 m cube cannot do
+  that, so it needs far more true stacking than Dark Souls ever built.
+- A few long links do much of the work. Three lifts of 62 to 88 m run in shafts
+  only about 3 m across (derived).
+- Its height is believable where you can follow it down with your eye: stone
+  piers 16 to 22 m thick, a church on a cliff, a lift shaft you can see from far
+  below (judgement).
+- It falls apart when the player can warp, and when areas stop linking [S1][S9].
 
-The lesson for a 500 m cube: height reads as one world when many small,
-local up/down links pull you back to a hub you can see from everywhere.
-One central void does not do that job (inference).
+## 1. Real dimensions
 
-## 1. World structure
+**No published measurements were found.** So we made them. The fan site
+noclip.website serves the game's collision meshes and its object placement
+tables to any browser [S32]. We read 14 area meshes and the placement tables,
+and took heights, widths and floor counts from them. Everything in this section
+is *derived* that way unless it says otherwise.
 
-**Hub at mid-height, exits in every direction.** In the Design Works
-interview, Firelink Shrine is described as built to connect to areas in
-every direction, with some routes cut late in development [S3]. From the
-shrine you go *up* the steps past the well and through the aqueduct to the
-Undead Burg. You go *down* a lift to New Londo Ruins, and with the Master
-Key on to the Valley of Drakes, Blighttown and Darkroot Basin. You go
-*sideways and down* through a flooded ruin and graveyard to the Catacombs.
-A gate in the aqueduct to the Lower Undead Burg only opens from the far
-side [S7].
+What to keep in mind:
 
-**Loops back to the hub (which heights they join).**
-- *Undead Parish (high) to Firelink (mid):* a lift found past the Parish
-  balcony becomes a permanent shortcut down to the shrine [S8]. GMTK singles
-  this out: you go down and unexpectedly arrive back at Firelink [S1].
-- *Lower Undead Burg to Firelink:* the locked aqueduct gate, opened from
-  the Burg side [S7]. Doors opened from one side stay open from both [S1].
-- *Firelink (mid) to New Londo (low):* the shrine lift [S7][S9].
-- *Undead Burg to Parish bridge:* a ladder you kick down, which also
-  reveals a bonfire [S1].
-- *Valley of Drakes:* an underground link between New Londo, Blighttown,
-  Darkroot Basin and the way back toward Firelink. It is dangerous early,
-  fast later [S1].
-- *Darkroot Basin to Blighttown:* a hidden route that skips the Capra Demon
-  and the Gaping Dragon [S1]. TheGamer notes a route past New Londo that
-  reaches Blighttown without the Burg and the Depths [S9].
+- One game unit is treated as one metre. That is a *judgement*. It fits: a fall
+  of up to 5 units is safe and one over 20 units kills [S33], and a parapet
+  comes out 1.9 m tall.
+- Collision is what you bump into, not what is drawn. It includes places the
+  player cannot reach.
+- Height 0 is the game's own zero, near the Undead Burg.
 
-**Heights, top to bottom.** GMTK's reading: the descent goes Depths, then
-Blighttown, then Demon Ruins, then Lost Izalith. Sen's Fortress and Anor
-Londo are climbs, which fits the rising action of the story [S1]. A physical
-20-layer glass model of Lordran, with heights taken from the map viewer and
-the game models, puts Ash Lake and Lost Izalith at the bottom [S12].
-Blighttown's lowest room sits far below Firelink, and you can see it from
-the graveyard cliff. Going deeper makes you feel cut off from the hub [S9].
-Source Gaming calls Blighttown the tallest area in Lordran: a stilt village
-that makes the world feel like failed kingdoms stacked on one another [S13].
+**Do the areas fit together?** Yes. A bonfire that is listed in two area tables
+has the same position in both (the Parish bonfire, the Basin bonfire and the
+Demon Ruins entrance all agree to within 1 m). A forum poster's claim that the
+levels are "mostly fake" and do not fit [S11] is not true of the main areas.
 
-**Act structure.** GMTK splits the game into five acts: tutorial, an open
-act (ring two bells, one high in the Parish and one low under Blighttown),
-a linear Sen's Fortress, an open Anor Londo act (four Lord Souls), and a
-linear finale [S1]. The first open act sends you to two goals, one at the
-top and one at the bottom (inference from [S1]).
+### Height of the main places
 
-**The mental map.** There is no map, compass or quest marker. Players have
-to remember routes, bonfires and NPCs, and walking everywhere adds to the
-sense of isolation [S1]. AV Club and GMTK both credit the lack of early
-fast travel for making the world feel desolate and dangerous [S2][S1].
+| Place                       | Height, m | From Firelink |
+| --------------------------- | --------: | ------------: |
+| Duke's Archives, top fire   |       278 |          +338 |
+| Anor Londo, first fire      |       174 |          +234 |
+| Sen's Fortress              |        61 |          +121 |
+| Undead Parish               |        16 |           +76 |
+| Undead Burg                 |       −10 |           +51 |
+| **Firelink Shrine (hub)**   |   **−60** |         **0** |
+| Depths                      |       −74 |           −14 |
+| Darkroot Basin              |       −77 |           −17 |
+| Catacombs                   |      −111 |           −51 |
+| Blighttown, swamp           |      −215 |          −154 |
+| Quelaag's Domain            |      −238 |          −178 |
+| Demon Ruins, entrance       |      −252 |          −192 |
+| Ash Lake, Stone Dragon      |      −413 |          −353 |
+| Bed of Chaos (Lost Izalith) |      −444 |          −384 |
 
-**Seeing places before you reach them.** The illusorywall "Distant Views"
-study is the key evidence [S10]:
-- From Firelink you see a flat 2D texture of the Great Hollow, placed where
-  the real one is, and, looking down, the pillars of Blighttown's swamp and
-  the Gaping Dragon's room.
-- From Blighttown you see a simplified model of Firelink above you. It even
-  includes the aqueduct and the Parish lift shaft.
-- From the Burg you see Darkroot and the Valley of Drakes bridge. You see
-  the Capra Demon's room before you fight there.
-- The Duke's Archives (the late-game library) shows from the Burg, the
-  Parish, Sen's Fortress and Anor Londo, and the Gargoyle flight cutscenes
-  frame it as a destination.
-- The Parish and Sen's Fortress see each other. Anor Londo has a hard-to-see
-  model of lower Lordran (missing Sen's Fortress).
-- From the Firelink graveyard you see one unreachable "other burg". It is
-  one of the few views of a place you never go.
+Two surprises. The Depths bonfire is only 14 m below the hub, although it feels
+far lower. And Lost Izalith is lower than Ash Lake.
 
-Players credit this with making Lordran feel like "one single credible
-place" [S11]. One poster says the levels don't truly fit together the way
-they appear [S11]. The views were built to agree with the real map. The
-maps underneath them were not checked for exact fit (inference).
+**Plan size.** The whole world is about 1,330 x 1,400 m. The dense middle (Burg,
+Parish, Firelink, Depths, New Londo, Blighttown and Sen's) is about 460 x 560 m.
+That is almost the footprint of a 500 m cube, so it is a fair comparison.
 
-**Sky.** No source gives a full sky budget. What can be shown: the open
-sky sits at the top (Anor Londo's sunset, which is an illusion that breaks
-to show a dark city [S3][S15]). Ash Lake, the lowest point, has a skybox of
-its own and a "seemingly-infinite" sea of archtrees [S13][S19]. Most of the
-middle (Depths, Blighttown's upper levels, the Catacombs) is enclosed or
-dark [S13][S20]. So sky shows at the top and at a surprise at the bottom,
-and is rare in between (inference).
+### One vertical line, under the Parish church
 
-## 2. How they built it
+This is what really lies under one 30 x 60 m patch of ground, counting only
+floors of 60 m² or more.
 
-**Rough map first, then detail.** Miyazaki set what each area had to do,
-then drew a rough map. Artists then developed it together, and the map
-drove everything else [S3]. Each area had its own lead. Miyazaki gave
-abstract "image words", not specific briefs, and made the final calls
-[S3]. The lead 3D artist planned the Undead Burg's layout, bridge and
-church before the team refined them [S3].
+| Height, m    | What is there                    | No floor below for |
+| -----------: | -------------------------------- | -----------------: |
+|           85 | Tip of the bell tower, just east |                    |
+|     65 to 70 | Bell tower floors, just east     |                    |
+|     45 to 50 | Church roof and upper walks      |                    |
+|           29 | Church floor, top of the lift    |         about 65 m |
+|   −35 to −55 | Ledges at Firelink, lift foot    |        about 100 m |
+|         −155 | Valley of Drakes                 |         about 70 m |
+| −225 to −240 | Quelaag's Domain                 |                    |
 
-**Build around the big vertical machine.** Blighttown was started from
-large features such as the water-wheel elevator, and the rest was built
-around them [S3]. Anor Londo's buttresses (from a visit to Milan Cathedral),
-its spiral stairs and a rotating-stair elevator carry its height. Miyazaki
-wanted players to walk where people normally wouldn't [S3][S15].
+That is four areas on one line, 325 m from tip to foot. The busiest patch in the
+game holds five areas over 350 m: the edge of the Burg and Darkroot, New Londo
+and the Valley, the Tomb of the Giants, and Lost Izalith. **Even here, 65 to
+100 m of open air or plain rock sits between one area and the next.** The New
+Londo lift, the Depths and Blighttown's swamp are all off to the side.
 
-**Real places as scaffolds.** New Londo was based on Mont-Saint-Michel,
-which was easier than starting from scratch. Miyazaki felt the result was
-less cohesive [S3]. Lost Izalith drew on Angkor Wat [S3].
+### How much is really stacked
 
-**Team and time.** The concept art was done by six people [S3]. Miyazaki
-directed and produced. Dark Souls followed Demon's Souls (2009) [S16]. A
-reliable headcount for the whole team could not be found. Miyazaki said
-the seamless design made game design difficult, but connecting maps and
-hidden routes was fun [S5]. A total development time in months could not
-be confirmed from a primary source.
+We laid a 2 m grid over the world and counted floors with at least 2 m of
+headroom, in patches of 100 m² or more.
 
-Some wiki and press pages in this report ([S17] to [S20], [S31]) were read
-through search-engine summaries rather than fetched in full.
+| Measure                        | Whole world | Dense middle |
+| ------------------------------ | ----------: | -----------: |
+| Mean floors on a line          |         1.5 |          1.5 |
+| Lines with two floors or more  |         32% |          31% |
+| Lines with three or more       |         12% |          11% |
+| Lines with five or more        |        1.6% |         0.7% |
+| Lines with one area only       |         88% |          91% |
 
-**Seamlessness and its limits.** Miyazaki said the Undead Parish, one of
-his ideal "multi-dimensional" spaces, could not be built as one giant
-seamless world for technical reasons, so structures were modified [S4].
-How streaming worked is not documented by FromSoftware in anything found.
-Players believe fog gates hide loading, but others dispute this, since many
-gates vanish after one use [S21]. Distant scenery uses LOD models and 2D
-textures [S10]. Long lift rides are probably also loading time
-(inference, unconfirmed).
+A cube of 3.5 m storeys has room for about 140 (derived). Even a third full, it
+stacks some thirty times more than Lordran (judgement). Expect to solve
+problems FromSoftware never had: light, landmarks and loads through many floors.
 
-**Performance cost of vertical density.** Blighttown ran poorly on the
-original consoles because of its vertical structure and object density
-[S13]. The 2018 remaster fixed it, running at 60 fps [S17].
+**Usual gap from one floor to the next.** Depths 5.7 m, Undead Burg about 9 m,
+Anor Londo about 16 m, Sen's Fortress 22 to 23 m.
 
-## 3. Art direction: distinct layers, one world
+### Sizes of the famous pieces
 
-- **Each region has a tone, the whole has three themes.** Gods and knights
-  (Anor Londo), chaos and fire (Izalith), death and decay (Nito), plus the
-  dragons [S3][S16]. Miyazaki wanted each area built around a distinct
-  tone [S3].
-- **Neighbours share a material, so the seams read.** The Depths was based
-  on an underground aqueduct, with an aesthetic close to the Undead Burg
-  above it [S3]. Blighttown's wooden stilt town sits on top of older stone
-  [S13].
-- **Light marks depth.** Anor Londo, at the top, is a sunlit reward after
-  Sen's Fortress [S3][S15]. Blighttown is dark on its upper floors and warm
-  on the ground floor, which hints at the lava regions below [S13]. The Tomb
-  of the Giants, under the Catacombs, is so dark that a light source is
-  almost mandatory. The Skull Lantern even shows blue orbs that mark safe
-  edges [S20]. Ash Lake at the bottom is blue and open, a reward [S13][S19].
-- **Readability failures.** One critic got lost in Anor Londo for half an
-  hour and calls the Duke's Archives "creatively flat" because it repeats
-  one room structure. He contrasts it with Demon's Souls, where distinct
-  looks meant you rarely got lost [S14].
+| Piece                            | Size                              |
+| -------------------------------- | --------------------------------- |
+| Parish to Firelink lift          | 73 m, shaft about 3 m across      |
+| Firelink to New Londo lift       | 62.5 m, shaft about 3 m           |
+| Darkroot Basin to Valley lift    | 88 m, shaft 2.5 x 3 m             |
+| Two short lifts below New Londo  | 20 m and 19 m                     |
+| Undead Burg bridge               | 80 to 85 m long, 6.5 to 7 m clear |
+| Second walkway under that bridge | 4.9 m below the deck              |
+| Lower Burg ground under bridge   | about 40 m below the deck         |
+| Rampart street                   | 5 m clear, 1.9 m parapet,         |
+|                                  | 23 m drop to the next floor       |
+| Parish church                    | 20 m from floor to roof           |
+| Its bell tower                   | 12 m wide, 36 m above the roof    |
+| Sen's Fortress                   | about 100 m tall, nine main levels|
+| Anor Londo towers                | 16 to 17 m wide, 154 m tall       |
+| Anor Londo nave                  | about 28 m wide                   |
+| Buttress you walk up             | 2.25 to 2.5 m wide, about 30°,    |
+|                                  | rises 9.6 m over 17 m             |
+| Blighttown, Depths door to swamp | about 120 m                       |
+| Blighttown swamp                 | about 13,600 m²                   |
 
-## 4. Traversal and layout together
+## 2. What holds it up
 
-- **Lifts are the hinge.** The key loops (Parish to Firelink, Firelink to
-  New Londo, the Blighttown water wheel) are lifts [S7][S8][S3]. A lift is a
-  vertical link that also tells you how far you just came (inference).
-- **One-way first, two-way after.** Gates opened from the far side turn a
-  descent into a loop [S1][S7].
-- **Ladders and drops gate the layers.** Kicked-down ladders become
-  shortcuts [S1]. Blighttown's exit climbs a water wheel and ladders to a
-  key and a door to New Londo [S13].
-- **Flight is scripted, not free.** Demons carry you over Anor Londo's
-  sealed wall [S15]. A crow carries you back to the Asylum, from a perch
-  reached by the Parish lift [S7].
-- **Hidden depth.** The Great Hollow (a hollow tree, entered from
-  Blighttown's swamp) leads down to Ash Lake. Both are optional, and Ash
-  Lake is a dead end [S19]. It is the same tree you see as a backdrop from
-  Firelink [S10].
+- **Blighttown hangs on giant stone.** Wooden platforms are fixed around round
+  stone piers about **22.5 m and 16 m** across, and flat wall piers **15 to 18 m
+  wide at 41 to 42 m centres** (derived). The timber is flimsy, but you can
+  always see the stone it is pinned to. A critic describes it as a tall, barely
+  lit stilt village built on older stone [S13].
+- **It has one main floor, not many equal ones.** There are platforms in almost
+  every 5 m band from −205 to −115, each 700 to 2,000 m² in all. One band, at
+  −140, has 4,600 m² (derived). You remember that level as "the" floor.
+- **Anor Londo wears its structure.** Its buttresses came from a visit to Milan
+  Cathedral, and Miyazaki wanted players to walk where people normally would not
+  [S3]. So the thing that holds the wall up is also the route.
+- **Anor Londo has no foot.** In the collision data it simply stops at height
+  50, with nothing under it (derived). You cannot look below from where you
+  walk. A destructible cube cannot use that trick.
+- **New Londo borrowed a real one.** It was based on Mont-Saint-Michel [S3].
+  There the abbey church was made possible by first building three crypts, one
+  each under the north arm, the choir and the south arm [S34]. Copy that order.
+  Build rooms on the slope until the top is level, then put the big thing on
+  them.
+- **The hub is on a cliff**, not on a deck, and its lift down runs inside the
+  rock (derived).
 
-## 5. What worked and what failed
+## 3. How the levels link
 
-**Worked.** Critics praised the intricate level design [S16]. GMTK calls
-the world a 3D jigsaw and compares it to Metroid, Zelda and Resident Evil
-[S1][S2]. Players say its cohesion is something DS1 still has over its
-sequels [S11]. Bloodborne's Yharnam is described as a smaller Lordran with
-many shortcuts back to lamps [S1].
+- **Up from the hub:** stairs and an aqueduct to the Burg. **Down:** a lift to
+  New Londo. **Sideways and down:** a graveyard to the Catacombs [S7]. The hub
+  was made to connect in every direction, and some routes were later removed
+  [S3].
+- **The loop everyone remembers.** You climb from Firelink through the Burg to
+  the Parish, find a lift, and drop 73 m straight back to the hub [S1][S8].
+- **One way first, both ways after.** A gate or a kicked-down ladder opens from
+  the far side and stays open [S1][S7].
+- **A second way in.** Blighttown can be reached through the Depths, or through
+  New Londo and the Valley of Drakes [S1][S9].
+- **Big machines come first.** Blighttown was started from large features such
+  as the water-wheel lift, and the rest was built round them [S3].
+- **Falling has a rule.** No harm up to 5 units, death over 20, and in between
+  the harm grows as a share of full health [S33]. Death zones also kill
+  outright. A player can learn it by eye.
 
-**Failed.**
-- *The second half.* After Ornstein and Smough you get the Lordvessel and
-  can warp between bonfires [S1]. Only some bonfires can be warped to
-  [S18]. GMTK says the first half feels like a real world and the second
-  like disconnected stages, and the Valley of Drakes shortcut loses its
-  point [S1]. TheGamer: the connection "doesn't extend to the entire game",
-  and the late areas spread apart [S9].
-- *Vague goals.* The four Lord Soul doors are shown once in a cutscene
-  with no hint where they are. GMTK calls this unfair ambiguity [S1].
-- *Front and back doors with no shortcut.* Blighttown was a chore to enter
-  and leave [S14].
-- *Late areas Miyazaki was unhappy with.* He wished he had spent more time
-  on the Duke's Archives, felt New Londo was less cohesive, and said the
-  Bed of Chaos showed the team lacked a shared goal when things went wrong
-  [S3]. He felt Anor Londo's excitement did not last the whole level [S4].
-- *Geography that does not add up.* In Dark Souls II, a lift from the
-  Earthen Peak windmill goes up to Iron Keep, a lava castle never visible
-  from below. Critics call it nonsensical [S31].
+## 4. What you see
 
-## 6. Later FromSoftware vertical spaces (briefly)
+- **Looking up from the hub.** The Parish bell tower's tip is 145 m above the
+  Firelink bonfire and about 100 m to the side, so you look up at about 55°
+  (derived). Blighttown shows a simple model of Firelink above you, with its
+  aqueduct and lift shaft [S10].
+- **Looking down from the hub.** From the graveyard cliff you can see the
+  pillars of Blighttown's swamp [S9][S10], about 154 m below and 150 m to the
+  side (derived).
+- **Looking across.** The Duke's Archives shows from the Burg, the Parish, Sen's
+  and Anor Londo. The Parish and Sen's see each other [S10].
+- **Far things are simple but in the right place.** Distant areas are cheap
+  models or flat pictures. The Archives model is not quite to scale, Anor
+  Londo's view of lower Lordran leaves out Sen's, and one "other Burg" can never
+  be reached [S10].
+- **Light.** The top is bright: Anor Londo is a sunlit reward after Sen's [S3].
+  Blighttown is dark, but you can look up from it and glimpse sunlit sky [S35].
+  The Tomb of the Giants needs a carried light [S20]. Ash Lake, near the very
+  bottom, opens out again under a wide painted sky [S13]. So
+  brightness does not simply fall from top to bottom. The bottom is a surprise.
 
-- **Siofra River / Nokron (Elden Ring).** A plain domed lift building in a
-  forest drops you into a huge underground river with a starry,
-  purple-orange "sky" and no visible cave roof [S25]. Nokron sits a level
-  above it [S26]. One critic felt the surface entrance was too obvious
-  compared with DS1's hidden Great Hollow, so it lost its surprise [S29].
-- **Leyndell and the Shunning-Grounds.** The capital is praised as a mix of
-  open-world and legacy-dungeon play. The sewer under it (four mapped
-  levels, plus deeper chambers reached by drops and a lift [S27]) is
-  criticised as pitch dark and maze-like [S28].
-- **Shadow of the Erdtree / Belurat.** FromSoftware wanted a "denser and
-  richer level design" that blends open field and legacy dungeon, and
-  returns to some Dark Souls density [S23][S24]. Belurat is mapped as a
-  ground and sewer layer under an upper rooftop layer. Its lifts tie it to
-  Enir-Ilim, the late-game tower directly above it [S30]. Critics found
-  the stacked layers hard to read without a layer-aware map. Overlapping
-  Sites of Grace look close together but are hours apart [S22]. No
-  design-intent source for Belurat itself was found.
+## 5. What makes it look real
 
-## 7. Lessons for Nine Dragon Stack
+- **A rough map came first.** Then art, by six concept artists, with one person
+  leading each area [S3]. Great Hollow and Ash Lake were built almost straight
+  from the rough map [S3].
+- **Each place had a real model:** Milan, Mont-Saint-Michel, Angkor Wat [S3].
+- **Neighbours share a material.** The Depths looks close to the Burg above it
+  [S3].
+- **It feels like failed kingdoms piled on one another** [S13]. Give each layer
+  a reason to be there, and make it older than the one above (judgement).
+- **Even they hit a limit.** The Undead Parish could not be made as one giant
+  seamless space for technical reasons, so it was changed [S4].
 
-1. **Hub at mid-height, five exits on three axes.** Put the hub around
-   150 to 250 m up, not on a slab edge. Give it a stair up, a lift down, a
-   level passage across and one locked "far side" door [S3][S7]. All major
-   loops end back here.
-2. **Every district closes with a one-way shortcut to the hub.** Each
-   district's far end (deepest or highest point) opens a lift, ladder or
-   gate that drops or lifts you back to the hub. It is opened from that
-   side only and stays open after [S1][S7][S8]. Put long rides where
-   streaming needs cover (inference).
-3. **Replace slabs with stacked "kingdoms" that share seams.** Define
-   layers by material and era (black-water pilings, stone sewers, tenement
-   core, scaffold shanty, glass crown), not by floor height. Each one sits
-   unevenly on the last, and neighbours share a material at the seam
-   [S3][S13]. Street level then depends on your entry point, as in
-   Chongqing (inference).
-4. **Many local vertical links, not one central hole.** Lordran has no
-   single shaft. Height is crossed by dozens of lifts, ladders, drops and
-   bridges in different places [S1][S7] (inference). Scatter light wells,
-   lift cores and freefall shafts so that no two links line up.
-5. **Build each district around one vertical machine first.** A water
-   wheel, a counterweight lift, a cable car or a collapsed stairwell. Lay
-   that out, then build the district around it, as Blighttown was [S3].
-6. **True-position impostors for sightlines.** Bake a cheap impostor of
-   every district and place it where the real one is. Cut sightlines so the
-   crown is seen from the water and the water from the crown, and the next
-   goal is visible from the current one [S10]. This also suits phone GPU
-   budgets [S13] (inference).
-7. **A light ramp is a depth gauge.** Open sky only at the crown. Dim,
-   enclosed middle floors where light comes from signs and lamps. A dark
-   zone that needs a carried light. Then a surprise lit chamber at the
-   black water as a reward [S13][S15][S19][S20].
-8. **Hide the deepest layer.** One optional route (a flooded tree of pipes,
-   a maintenance shaft) leads to the bottom. It is visible as a backdrop
-   from the hub long before you find it [S10][S19].
-9. **Delay the monorail, and never let it replace links on foot.** Make it
-   the Lordvessel: it arrives after the player knows the stack, and every
-   station still connects on foot to its neighbours, so the late game does
-   not turn into separate stages [S1][S9].
-10. **Layer-aware map and readable districts.** On a phone, show the map in
-    vertical slices with the player's layer highlighted. Give every
-    district a distinct look so it doesn't repeat rooms [S14][S22].
+## 6. What felt fake, or failed
 
-**Avoid:** lifts to places never seen from below [S31]; districts entered
-from two ends with no shortcut [S14]; goals shown once with no clue [S1];
-dense vertical districts that drop frames on target hardware [S13]; a
-monorail that makes the city feel like separate levels [S1].
+- **Dark Souls II's impossible lift.** From a windmill you ride *up* into a
+  lava castle that was nowhere to be seen from the ground [S31]. A fan essay
+  argues it was deliberate [S36].
+- **Lifts nobody would build.** A critic of the second game's add-ons objects to
+  lift towers standing across a chasm and asks why anyone would have made them.
+  The same piece faults plain box rooms stuck together [S37].
+- **Two times of day at once.** Darkroot is night while the bridge next to it is
+  in daylight, a mismatch fans still discuss [S36].
+- **Late areas that go flat.** Demon Ruins and Lost Izalith "abandon the
+  verticality" [S13]. Miyazaki's own least favourite area is Lost Izalith [S4].
+  Players notice the same giant legs copied across the floor [S11].
+- **One room, repeated.** A critic was lost in Anor Londo for about half an hour
+  and found the Archives repeated the same room. The same critic says busy art
+  hid the way on [S14].
+- **No short way out.** Blighttown was a chore to leave [S14].
+- **Warping.** Once you can jump between some bonfires [S18], the second half
+  feels like separate stages and the Valley of Drakes stops mattering [S1].
+- **Slow frames.** Blighttown ran badly on the first consoles because of its
+  height and the number of objects in it [S13]. The 2018 remaster aimed for 60
+  frames a second on the bigger machines [S16].
+
+**Later games, in brief.** Critics said Elden Ring's expansion was hard to read
+on a flat map, because places that look close are on different levels [S22]. One
+found the lift down to the Siofra River too easy to spot, next to the Great
+Hollow, which hides behind a false wall [S29]. So a stacked city needs a map in
+slices, and its best descent should be hidden.
+
+## 7. Take this
+
+1. **A hub ledge halfway up,** at 225 to 275 m in our cube, cut into solid mass,
+   with ways up, down, along and one gate locked from the far side.
+2. **At least three long lifts,** 60 to 90 m each, in a 3 x 3 m shaft that can
+   be seen from outside. Add short ones of about 20 m. None should line up.
+3. **A pier forest.** Round piers 16 and 22 m across, wall piers 15 to 18 m wide
+   at 42 m centres, 100 to 120 m tall. Pin timber streets to them every 5 m or
+   so, with one clear main level.
+4. **A bridge with a secret.** Deck 7 m clear and 80 m long, a second walkway
+   5 m under it, and streets 40 m below.
+5. **A wall street.** 5 m clear, a parapet, and a 20 m drop to the next roofs.
+6. **A buttress you walk up.** 2.5 m wide, 30°, a real prop on a real wall.
+7. **A tall hall with a tower.** 20 m inside, tower 12 m wide and 36 m above it.
+8. **Far views that tell the truth.** Every distant model stands exactly where
+   the real place is, and shrinks to a cheap shape, never to a wrong one.
+9. **One hidden deepest place** that opens out wide and bright.
+
+## 8. Don't take this
+
+- The sideways spread. There is no room for it, so stack on purpose.
+- Buildings that end in mid-air because nobody can look under them.
+- A lift up to a place that could not be seen from below.
+- Fast travel before the player knows the way on foot.
+- Floors 22 m or more apart with nothing between, as in Sen's. That is a
+  dungeon, not a street.
+- Blighttown as "the tallest area". That is one critic's impression [S13]. The
+  Great Hollow (about 172 m) and Anor Londo (about 150 m of walkable height) are
+  taller (derived).
+
+## 9. If one main support were blown out
+
+The game never tests this, so this section is *judgement* except where tagged.
+
+| Blow out                    | What should happen                       |
+| --------------------------- | ---------------------------------------- |
+| One leg of the 80 m bridge  | The spans either side drop. Built as     |
+|                             | arches, they push sideways, so the next  |
+|                             | ones may follow                          |
+| A timber bracket on a pier  | One platform and its stair fall to the   |
+|                             | next level. The pier stays               |
+| A whole 22 m pier           | Everything pinned to it goes. No hand    |
+|                             | charge should manage this                |
+| One flying buttress         | The wall leans out, and the vault in     |
+|                             | that bay falls. The towers stand         |
+| The tie of a lift shaft     | A 3 m tube 73 m tall is 24 times taller  |
+|                             | than it is wide. Untied, it buckles      |
+
+- **Bridges really do go like this.** In 1992 two of three spans of a stone or
+  brick viaduct in Deptford, London, fell in a "domino" collapse during a pause
+  in demolition. Two people died [S38]. So put one thick pier every few spans,
+  to stop the run.
+- **Leaning makes it worse.** As a prop leans, the push from the vault grows and
+  the prop's resistance shrinks [S39]. Arches should sag, crack, then go.
+- **The big pier is lightly loaded.** 120 m of stone at 24 kN/m³ presses on its
+  own foot at about 2.9 MPa (derived). Its size is for looks and for safety.
+- **Test like the real rule.** US defence design removes one outside column at a
+  time: at a corner, mid long side and mid short side, at the first storey, at
+  mid-height and under the roof [S40]. Use that list for the explosives.
+
+## 10. Checked
+
+Checked on 21 December 2026. All 31 old sources were tried again, about 20 more
+pages were tried, and 14 level meshes with their placement tables were measured.
+
+**Corrected**
+
+- "The maps were not checked for exact fit" is gone. We checked, and they fit.
+- Firelink at mid-height was a reading. It is now measured, at 53%.
+- Blighttown is not the tallest area. It was a critic's impression.
+- The four Lord Soul "doors" shown in the cutscene were wrong. The scene shows
+  three orange fog gates, so the point was cut.
+- "Sky shows at the top and is rare in between" was too simple. Sky can be seen
+  from Blighttown.
+- "A hub you can see from everywhere" had no support. It was cut.
+- "Dozens of lifts" was loose. The long ones are now listed and measured.
+
+**Removed as weak or padding**
+
+- Blue orbs that "mark safe edges" (not on the cited page).
+- Fog gates and long lifts hiding loading. Players guess at it, but no developer
+  says so.
+- Most of the section on later games, and team history that builds nothing.
+
+**Would not load:** Kotaku, Giant Bomb, NeoGAF, the Fandom and wiki.gg pages
+(all 403), the English transcript of the Game Maker's Toolkit video (403), a fan
+map viewer (404), and the journal page for [S38] (403). No measured drawing of
+Lordran by FromSoftware was found.
+
+**Still weak:** [S1] is a Persian article that adapts the video. [S3] is a fan
+translation. The metre is a judgement. Supports were measured only in Blighttown
+and Anor Londo. The piers of the Burg bridge were not.
 
 ## Sources
 
-- [S1] GMTK "World Design of Dark Souls", adapted (Persian):
+- [S1] Game Maker's Toolkit on Lordran, adapted in Persian:
   https://www.digikala.com/mag/gmtk-dark-souls-1/
-- [S2] AV Club on the GMTK video:
-  https://www.avclub.com/lets-dive-into-dark-souls-lordran-one-of-the-best-worl-1825568498
 - [S3] Design Works interview (fan translation):
   https://darksouls.wiki.fextralife.com/Dark+Souls+1+-+Design+Works+Interview
 - [S4] Game Informer, Miyazaki's favourite zones (2015):
   https://www.gameinformer.com/b/features/archive/2015/09/11/creating-worlds-hidetaka-miyazaki-s-favorite-zones.aspx
-- [S5] Game Informer, Afterwords: Dark Souls (2011):
-  https://www.gameinformer.com/b/features/archive/2011/11/12/afterwords-dark-souls.aspx
-- [S6] RPGFan, 2011 Miyazaki interview report:
-  https://classic.rpgfan.com/news/2011/1159.html
 - [S7] Firelink Shrine (wiki):
   https://darksouls.wiki.fextralife.com/Firelink+Shrine
 - [S8] Undead Parish (wiki):
   https://darksouls.wiki.fextralife.com/Undead+Parish
-- [S9] TheGamer, DS1 interconnected level design:
+- [S9] TheGamer, connected level design:
   https://www.thegamer.com/dark-souls-1-fromsoftwares-magnum-opus-of-interconnected-level-design/
 - [S10] illusorywall, "Distant Views Explained (Part 1)":
   https://www.tumblr.com/illusorywall/132589360859/dark-souls-1-distant-views-explained-part-1
 - [S11] ResetEra thread on Lordran's layout:
   https://www.resetera.com/threads/a-video-explaining-the-layout-of-dark-souls-lordran.166667/
-- [S12] Layered 3D Lordran model:
-  https://www.hmcraft.art/post/lordran
 - [S13] Source Gaming, Blighttown:
   https://sourcegaming.info/2024/08/17/center-stage-blighttown-dark-souls/
 - [S14] Game Developer, "Cutting through the fog of Dark Souls, part 2":
   https://www.gamedeveloper.com/design/cutting-through-the-fog-of-dark-souls-part-two-
-- [S15] Wikipedia, Anor Londo: https://en.wikipedia.org/wiki/Anor_Londo
 - [S16] Wikipedia, Dark Souls:
   https://en.wikipedia.org/wiki/Dark_Souls_(video_game)
-- [S17] Kotaku, Blighttown at 60 fps in Remastered:
-  https://kotaku.com/blighttown-apparently-runs-at-60-fps-in-dark-souls-rema-1826168892
 - [S18] Lordvessel (wiki):
   https://darksouls.wiki.fextralife.com/Lordvessel
-- [S19] Giant Bomb, Ash Lake:
-  https://giantbomb.com/wiki/Locations/Ash_Lake
-  and The Great Hollow:
-  https://darksouls.fandom.com/wiki/The_Great_Hollow
-- [S20] Tomb of the Giants and Skull Lantern (wiki):
-  https://darksouls.wiki.fextralife.com/Tomb+of+Giants ,
-  https://darksouls.wiki.fextralife.com/Skull+Lantern
-- [S21] NeoGAF, fog gates and loading:
-  https://www.neogaf.com/threads/is-there-a-technical-reason-for-fog-gates-in-dark-souls.1329271/
-- [S22] Exputer, Erdtree verticality and the map:
+- [S20] Tomb of the Giants (wiki):
+  https://darksouls.wiki.fextralife.com/Tomb+of+Giants
+- [S22] Exputer, Erdtree height and the map:
   https://exputer.com/features/shadow-of-the-erdtree-verticality-better-map-system/
-- [S23] PC Gamer, Erdtree map blends open field and legacy dungeon:
-  https://www.pcgamer.com/games/rpg/with-shadow-of-the-erdtree-fromsoftware-wanted-to-build-a-map-thats-not-quite-open-field-and-not-quite-legacy-dungeon-but-instead-blends-the-two-together
-- [S24] GamesRadar, "denser and richer level design":
-  https://www.gamesradar.com/fromsoftware-tried-something-new-with-elden-rings-shadow-of-the-erdtree-we-wanted-to-go-more-in-depth-and-bring-a-denser-and-richer-level-design
-- [S25] Gamepressure, Siofra River:
-  https://www.gamepressure.com/editorials/elden-ring-the-location-that-made-fall-in-love/za53b
-- [S26] Siofra River (wiki): https://eldenring.wiki.gg/wiki/Siofra_River
-- [S27] Subterranean Shunning-Grounds (wiki):
-  https://eldenring.wiki.fextralife.com/Subterranean+Shunning-Grounds
-- [S28] Superjump, every Elden Ring area ranked:
-  https://superjumpmagazine.com/every-area-in-elden-ring-ranked
-- [S29] Dosh Manziari, the best of Elden Ring's level design:
+- [S29] Dosh Manziari on Elden Ring's level design:
   https://doshmanziari.substack.com/p/the-best-of-elden-rings-level-design
-- [S30] Belurat, Tower Settlement (wiki):
-  https://eldenring.wiki.fextralife.com/Belurat+Tower+Settlement
-- [S31] Exputer, Dark Souls 2 as the black sheep (Iron Keep lift):
+- [S31] Exputer, Dark Souls II and the Iron Keep lift:
   https://exputer.com/features/dark-souls-2-the-black-sheep-fromsoftware
-  and Game Developer on Drangleic's layout:
+- [S32] noclip.website, viewer and code. The collision and placement files were
+  read on 21 December 2026: https://noclip.website/ and
+  https://github.com/magcius/noclip.website/tree/main/src/DarkSouls
+- [S33] Fall damage (fan wiki, tested by players):
+  https://darksouls.wikidot.com/fall-damage
+- [S34] Wikipedia, Mont-Saint-Michel Abbey (the abbey's own site gave no
+  dimensions): https://en.wikipedia.org/wiki/Mont-Saint-Michel_Abbey
+- [S35] Game Informer, Places: Blighttown (2013):
+  https://gameinformer.com/b/features/archive/2013/05/31/places-dark-souls-39-blighttown
+- [S36] Fan essay, "Iron Keep: A Castle in the Right Place":
+  https://darksouls2.wiki.fextralife.com/Iron+Keep+A+Castle+in+the+Right+Place
+- [S37] Game Developer, a critical look at Dark Souls II's add-ons:
   https://gamedeveloper.com/design/the-lay-of-the-land-a-critical-look-at-dark-souls-2-s-dlc-part-1
+- [S38] W. J. Harvey, "Demolition of arch bridges", The Structural Engineer 72,
+  1994 (page refused us, read as a search extract):
+  https://www.istructe.org/journal/volumes/volume-72-(published-in-1994)/issue-5/demolition-of-arch-bridges/
+- [S39] J. Ochsendorf, "Collapse of masonry structures", Cambridge PhD, 2002:
+  https://www.repository.cam.ac.uk/bitstream/1810/244820/1/Ochsendorf25710.pdf
+- [S40] UFC 4-023-03, Design of Buildings to Resist Progressive Collapse,
+  section 3-2.9.2:
+  https://www.wbdg.org/FFC/DOD/UFC/ufc_4_023_03_2009_c4.pdf

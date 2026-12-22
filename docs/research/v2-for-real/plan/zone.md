@@ -1,0 +1,408 @@
+# The zone
+
+The [story bible](../story-v2/both-hands-bible.md) owns the plot, and
+[the brief](../story-v2/BOTH-HANDS-BRIEF.md) sets the tone of every line: serious,
+with a joke only now and then. The districts are being laid out under
+[one city](../ONE-CITY.md). Row numbers match the
+[build plan](../../../plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md).
+
+**[M]** measured or counted, **[S]** worked out by sum, **[E]** estimate.
+
+## 1. What the player gets
+
+You start in the middle of the city, fight down to the bottom by level 12, then
+climb to the highest roof by level 20. The main story takes about 6½ hours and
+never asks you to grind. Everything else takes about 29 more [E]. Each district
+has a boss, and clearing the boss's camps changes that fight. People you help
+turn up again, higher in the city.
+
+## 2. What exists today
+
+**Keep**
+
+| What | Where |
+| --- | --- |
+| Quest steps and flags | `src/quests/log.ts`, `types.ts` |
+| Camps that return; who may attack | `src/foes/dens.ts`, `director.ts` |
+| 13 kinds of foe, 18 variants [M] | `src/foes/data.ts`, `variants.ts` |
+| Rares that come by the clock | `src/chapter/hunts.ts` |
+| Gear, prices, drops | `src/game/items.ts` |
+| Fight sums to level 20 | `src/combat/balance.ts` |
+| Movement course, to size climbs | `src/course/course.ts` |
+
+**Change**
+
+- Levels stop at 6 (`src/game/progress.ts`).
+- **Good blades fade to nothing.** The best blade adds 20% at level 1, 11% at
+  16 and 0% at 20 [M]: `balance.ts` caps weapon strength at 5.
+- A choice can change later lines but not later steps.
+- Drones look airborne but walk the floor (`src/combat/devices.ts`).
+- The save is one lump with a field for each old mission
+  (`src/game/state.ts`).
+
+**Go**
+
+- The 8 missions, 6 side stories and 24 contracts in `src/chapter/`.
+- The hopping dead, unless the owner keeps them (part 7).
+
+**What the sibling rooms do well**
+
+| Room | Take | Avoid |
+| --- | --- | --- |
+| Cratefall | Side quests, no kill counts | Elites with only more health |
+| Mossgate | A test plays the story alone | Story stuck on lucky drops |
+| Brasscap | A boss on a moving train | Empty waits |
+| Pine Hollow | Lost events mark the street | Alerts in a boss fight |
+| Driftwood | People with daily routes | An elite on the first path |
+| Sky Reach | A map showing the next stair | Story stuck on lucky drops |
+| Signal Dunes | Notices wait during fights | Early walks over old ground |
+| Nalati | Its special ride comes early | One button, two actions |
+
+No side quest in seven of them has a choice that changes the outcome
+[M].
+
+## 3. The design
+
+### 3.1 Twenty-four shares
+
+The number of districts is open, so **the content is fixed and cut into 24
+shares**. A small district takes one; a big one takes two.
+
+| Districts | Small | Big | Hours in each [E] |
+| ---: | ---: | ---: | --- |
+| 24 | 24 | 0 | 1½ |
+| 18 | 12 | 6 | 1½ or 3 |
+| 12 | 0 | 12 | 3, over two visits |
+
+Every share has a **head**: the district's one great boss, or in a second share a
+lieutenant with their own hall. Twelve key bosses carry the story and teach the
+moves in the [player chapter](player.md); the other twelve heads carry no plot.
+
+| Levels | Key bosses, by mission                  | Other heads |
+| ------ | --------------------------------------- | ----------: |
+| 1–3    | The Rail King (2), Kang (3)             |           2 |
+| 4–6    | Madam Rain (4), Foreman Wu (5)          |           1 |
+| 7–9    | Brother Shek (8), Lady Sung (9)         |           1 |
+| 10–12  | Master Lo (10), Captain Yip (12)        |           1 |
+| 13–15  | Doctor Lin (14), Old Sze (15)           |           2 |
+| 16–18  | Siu (16), General Mok (17)              |           2 |
+| 19–20  | None: Mrs Fong, Shing and Zhen's fights |           3 |
+
+**The first districts** are the ones the opening missions use, M1 to M6. The table
+above gives those levels seven shares. The city's skeleton names 24 places, and the
+plan proposes which share each one is.
+
+### 3.2 The count
+
+| Levels | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 | 19–20 | All |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: |
+| Shares | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
+| Main missions | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 20 |
+| Side stories | 4 | 4 | 4 | 4 | 5 | 5 | 4 | 30 |
+| Short jobs | 10 | 7 | 7 | 7 | 11 | 10 | 8 | 60 |
+| Heads | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
+| Camps | 12 | 10 | 11 | 11 | 14 | 14 | 12 | 84 |
+| Wandering groups | 8 | 6 | 6 | 6 | 8 | 8 | 6 | 48 |
+| Elites | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 18 |
+| Dungeons | – | – | – | 1 | 1 | – | 1 | 3 |
+| Hidden climbs | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
+| Secret rooms | 24 | 18 | 18 | 18 | 24 | 24 | 18 | 144 |
+| Small finds | 20 | 15 | 15 | 15 | 20 | 20 | 15 | 120 |
+
+- **Every band** also has two named rares, one big event and one hidden sword
+  master: 14, 7 and 7 in all.
+- **Balance:** 10 shares below, 4 at the start, 10 above. One 13–15 share is
+  deep. Safe visits to the top come at levels 3, 7 and 10.
+- **Foes standing:** about 340 in camps, 100 wandering [E]. The siblings have
+  148 to 373 [M].
+- **Dungeons:** the drains and the first power station at the bottom (12), a palace
+  restaurant on arches up the valley wall (15), the tower under the last roof
+  (20). The first two bosses count as heads: Captain Yip, then a lieutenant.
+- **Counters:** 240 you can buy or talk at from the street, ten a share, as the
+  interiors study says. 72 of them sell food.
+- **City life:** 3 gambling houses, 8 roof races, 4 glide
+  runs, 2 arenas, 3 flats to buy.
+- **A side story** has one person, a choice with two good reasons, and a street
+  that looks different afterwards. People met below get a short second scene
+  above.
+- **A big event** leaves a mark whether you win, lose or walk on.
+- **The dark follows the story:** the streets under the river are sealed from the
+  start, the riverside goes dark from the end of mission 9, a district at a time,
+  and all of the lower city at mission 19. Six of the 13–15 camps are company crews there.
+
+### 3.3 A finished district
+
+First, a **district card**. No two districts may match on more than two lines:
+
+1. its shape, in one word a child could draw;
+2. how you move through it;
+3. its colour of light and its landmark;
+4. the trade people live by;
+5. who runs it, how they fight, and what makes each trick possible;
+6. what losing power does here;
+7. one thing to do that exists nowhere else;
+8. what looks different after you win.
+
+**A share is done when it has:**
+
+| Piece | Number |
+| --- | --- |
+| Head, with an entrance and a fight in three parts | 1 |
+| Camps; three each take something from the head's fight | 3 or 4 |
+| Side stories; short jobs | 1 or 2; 2 or 3 |
+| Finished rooms | 40 |
+| Named people with a daily route | 3 |
+| Hidden climb with a view and a prize | 1 |
+| Ways up; ways down | 2; 2 |
+| Street trouble, such as a theft | 1 |
+| Stories and jobs with no fighting | 1 in 4 |
+
+A stranger then plays it for an hour without asking what to do, finds no fake
+door, and can say afterwards who ran it.
+
+**One share, about 90 minutes [E]:** first view (5), main mission (17), side
+story (15), camps (11), jobs (10), head (6), elites, rares and wanderers (8),
+events and dungeons (7), rooms, climbs and city life (11).
+
+**Climbs and falls.** Falls over 25 m kill (see [the player](player.md)), so every
+route here follows these rules:
+
+- **Marked climbs and hidden climbs:** a ledge, floor or net at most 24 m below
+  every hold. A slip hurts and never kills.
+- **A brave line** may cross deadly air if a hold, an awning or deep water is within
+  reach all the way.
+- **Two ways down** in each share: one on foot, and one fast, with its saves in
+  plain view.
+- **Glide runs:** somewhere to land every 200 m. One full bar carries 230.
+- **Roof races:** gaps of 11 m at most, over a drop of 25 m at most.
+- **Safe visits to the top** at levels 3, 7 and 10 start once he has the umbrella,
+  from mission 3.
+- **Foes** never step off a deadly edge by themselves. Droppers fall 25 m at most.
+
+### 3.4 Levels, money and gear
+
+- Experience for a level = one plain foe's pay × (24 + 6 × level). The bracket
+  is the "foes' worth": the plain foes needed.
+- Each main mission is worth one level. Half is for finishing. Half is a **fight
+  purse** split among its foes, however many the writers use.
+- Whatever you miss is topped up at the end. Today's code does this for levels 1
+  to 6 (`src/chapter/economy.ts`).
+- Mission foes rise to your level. Street foes do not.
+- Mission coins are 40 + 20 × level, plus what its foes carry.
+
+| Level | Foe pays | Foes' worth | To next level | Total | Mission coins |
+| --: | --: | --: | --: | --: | --: |
+| 1 | 20 | 30 | 600 | 600 | 91 |
+| 2 | 23 | 36 | 828 | 1,428 | 130 |
+| 3 | 26 | 42 | 1,092 | 2,520 | 174 |
+| 4 | 30 | 48 | 1,440 | 3,960 | 221 |
+| 5 | 35 | 54 | 1,890 | 5,850 | 272 |
+| 6 | 40 | 60 | 2,400 | 8,250 | 328 |
+| 7 | 46 | 66 | 3,036 | 11,286 | 388 |
+| 8 | 53 | 72 | 3,816 | 15,102 | 452 |
+| 9 | 61 | 78 | 4,758 | 19,860 | 520 |
+| 10 | 70 | 84 | 5,880 | 25,740 | 593 |
+| 11 | 81 | 90 | 7,290 | 33,030 | 670 |
+| 12 | 93 | 96 | 8,928 | 41,958 | 750 |
+| 13 | 107 | 102 | 10,914 | 52,872 | 836 |
+| 14 | 123 | 108 | 13,284 | 66,156 | 925 |
+| 15 | 142 | 114 | 16,188 | 82,344 | 1,018 |
+| 16 | 163 | 120 | 19,560 | 101,904 | 1,116 |
+| 17 | 187 | 126 | 23,562 | 125,466 | 1,218 |
+| 18 | 215 | 132 | 28,380 | 153,846 | 1,324 |
+| 19 | 248 | 138 | 34,224 | 188,070 | 1,434 |
+| 20 | 285 | – | – | 188,070 | 1,364 |
+
+**Check [S]:** the coins add up to 13,824 and the foes' worth to 1,596. At four
+a minute, the pace Cratefall planned, camps alone take 6 h 39, the same as the
+story.
+
+**Other pay:** elite 5 foes' worth, rare 8, head 12 (all 3 today). Side story
+10% of a level, job 2%, event 5%.
+
+| How you play | Level after 3, 6, 9, 12, 15, 18 missions [S] |
+| --- | --- |
+| Main story only | 4, 7, 10, 13, 16, 19 |
+| Half of the rest | 5, 8, 11, 14, 17, 20 |
+| Everything once | 6, 9, 12, 15, 18, 20 |
+
+**Gear**
+
+- The fight sums assume no gear. Raise the cap so the best blade still adds 10%
+  at level 20.
+- The story gives one piece every second mission, filling each of the five slots
+  twice: Fine to level 8, Master after.
+- An hour of camps at level 10 gives about 2,900 coins and 40 drops, three of
+  them Master [S]. A shop asks about 340.
+- The best grade falls only from elites, rares and heads.
+- Flats cost 2,000, 6,000 and 20,000. The story alone can pay for two.
+
+### 3.5 Who you fight
+
+Twenty-two kinds are enough. Fourteen have working rules today and need new
+bodies; eight are new. Levels 1 to 6 need eight in all.
+
+| Family | Levels | Kinds, and how each fights |
+| --- | --- | --- |
+| Street gangs | 1–6, | Cleaver: slow chops. Toll gun: one heavy shot. |
+| | 13–15 | Runner: fetches help. Docker: shoulder charge |
+| Company | 3–20 | Shield: get behind him. Rifle: sweeping burst. |
+| guards | | Marksman: laser sight. Grenade man: blinking fuse |
+| Machines | 7–20 | Watcher drone: marks you. Gun drone: hovers, |
+| | | strafes. Hound: chases. Loader: slow, crushing |
+| Rail and | 7–12 | Hook man: cargo hook on a winch line, drags you |
+| works crews | | in. Torch man: a welder's flame, weak tank |
+| The cut-off | 8–14 | Dropper: falls on you. Slinger: shoots from |
+| | | ledges. Lamp breaker: kills the light |
+| Hired blades | 5–20 | Spear: owns the middle distance. Twin knives: |
+| | | slips light cuts. Dash sword: three quick steps |
+| Zhen's | 14–20 | Student: one hand, one of her cuts. Senior: |
+| students | | links two |
+
+- **Why they fight:** gangs are paid to empty homes, and the cut-off lost their
+  power. Hired blades guard what the company owns, and from mission 15 want the
+  price on his head.
+- **They look like people who live and work here:** jackets, boots, work clothes,
+  real tools. Every trick has a cause the player can see.
+- **By district:** five or six kinds each. Neighbours share half at most.
+- **In one fight:** four kinds at most. One attacks at a time to level 3, then
+  two, as today.
+- A kind counts only if it asks the player for something no other kind does.
+  Elites and rares are these kinds with their own moves.
+
+### 3.6 A thousand places
+
+| Main use | Per share | City | Who uses it |
+| --- | ---: | ---: | --- |
+| Way between levels | 10 | 240 | Missions, chases, races |
+| Fight | 7 | 168 | Half the camps, all heads, elites |
+| Shop or food | 8 | 192 | Selling, gossip, jobs |
+| Home | 9 | 216 | Side stories; people who react |
+| Secret | 6 | 144 | Fixed prizes, clues to masters |
+| Set aside | – | 40 | 24 dungeon rooms, 7 masters, 3 |
+| | | | gambling houses, 3 flats, 2 |
+| | | | arenas, the hideout |
+
+A side story uses at least two rooms, and no room serves two open quests. One
+room in four holds loot. The save keeps only what changed, about 25 bytes a room
+[M].
+
+### 3.7 Ways out, and other players later
+
+Four ways leave at 0 m, in the middle of each side: **rail, road, cable car and
+an old stone stair over a pass**. Each is a finished place with a guard, a
+counter and one job. The company has shut all four; the story decides when they
+open. Until a neighbour exists, each ends at a departure board with no service.
+
+To keep online play possible:
+
+- **Three saves:** my hero; my version of the city (choices, taken items, the
+  fallen block); the shared city (camps, events, rares, time).
+- The shared city runs on a clock, not on one player's position.
+- Drops and quest foes belong to each player.
+- All four ways in are safe at level 1 and lead to the start.
+
+### 3.8 After level 20
+
+- All 24 heads and three dungeons again, each with one new rule.
+- Arena waves, and two great hunts: one at the very bottom, one in open sky.
+- Each game night, the company's last crews try to darken one district. Hold
+  it, or it stays dark until morning.
+- Extra experience buys **marks** that improve gear.
+- No daily chores. None of it depends on the ending chosen.
+
+## 4. Work rows
+
+| Id | Build | Needs | Done when | Owner |
+| --- | --- | --- | --- | --- |
+| Z1 | Levels, pay, gear cap | – | Three simulated players | – |
+| | | | match 3.4 within 5% | |
+| Z2 | Quests whose steps depend | – | Test plays both endings; | – |
+| | on a choice, with a level | | the street differs after | |
+| | floor | | reload | |
+| Z3 | Three saves and a clock | – | Two heroes load into one | – |
+| | | | city | |
+| Z4 | Eight kinds, levels 1–6, | – | Told apart at 20 m, | Yes |
+| | today's bodies first | | sound off | |
+| Z5 | Stair street (part 5) | Z2, Z4 | Owner feels the camps | Yes |
+| | | | change the boss | |
+| Z6 | Share as data; build | Z2 | A half-filled share is | – |
+| | refuses an unfinished one | | refused, with reasons | |
+| Z7 | First share, grey | Z1, Z5, | Stranger plays an hour, | Yes |
+| | | Z6, B7, | asks nothing | |
+| | | P7 | | |
+| Z8 | Machines: flight, hound, | Z4 | Drone crosses a gap no | Yes |
+| | loader | | man can | |
+| Z9a, | Ten other kinds, two rows | Z4 | Each passes today's | – |
+| Z9b | | | time-to-kill test | |
+| Z10 | Event engine, first event | Z3 | Win, lose and ignore | – |
+| | | | leave three streets | |
+| Z11 | Food, gambling, races | Z6 | A bad night cannot cost | – |
+| | | | gear or story | |
+| Z12 | Arenas, flats | Z4, Z6 | A flat shows your finds | – |
+| Z13a | Dungeons, one row each | Z8, Z9, | 25–35 minutes at level | Yes |
+| –c | | B7 | | |
+| Z14 | Four ways out | B7 | No side ends at an unseen | Yes |
+| | | | wall | |
+| Z15 | After level 20 | Z10, Z13 | Three things worth an | – |
+| | | | hour each | |
+| Z16 | Story-only run, 1 to 20 | M20 | No camps cleared, no | Yes |
+| | | | wait for a level | |
+| Z17 | The fallen block as a | M6, | New paths, fights and | – |
+| | place, for good | B10b | secrets; nothing lost in it | |
+| Z18 | Two hideouts: before and | T5 | Three visits, three | – |
+| | after the block falls | | different rooms | |
+
+**Side by side:** Z1 to Z4 now; Z8 to Z12 with the shares; the three Z13 rows
+together.
+
+**Main missions are rows M1 to M20,** two sittings each: playable in grey, then
+finished with voice, sound and film.
+
+**Shares are rows D1 to D24,** nine sittings each: **a** card and detailed grey;
+**b** camps, elites and wanderers; **c** the head: fight, body, entrance, lesson;
+**d** side stories, jobs and the band's event; **e** 40 rooms, in four sittings;
+**f** climbs, finds, people, sound and polish. Steps d and e run together.
+
+Grey streets, camps and room sheets of later shares may run far ahead, side by
+side, once Z7's test passes. The finishing pass takes one district at a time. The
+owner looks after a and after f. Nobody waits for the answer: the next share goes on
+in the same shape, and is redone if the answer is no.
+
+## 5. Look first
+
+**The stair street, 15 minutes.** One grey stair street in the rain, about 90 m
+long: Kang with his iron door bar at one end, three camps and one side story with
+two endings. It is the heart of mission 3, so nothing is thrown away. Play it
+twice: straight at the boss, then with two camps cleared. It fits any hillside,
+so it can start as soon as Z2 and three kinds work.
+
+## 6. Risks, worst first
+
+1. **Shares turn into copies.** Test: build the second beside the first. If a
+   stranger mixes them up, fix the card before a third.
+2. **A stacked city wakes too much.** Camps load within 60 m in every
+   direction. Test: six camps on one ten-level spot; measure frame time on a
+   laptop at half speed.
+3. **The way down gets gloomy.** Each band needs one mission that breaks out to
+   a long view. Test: walk levels 7 to 12 in grey.
+4. **Skipped foes break the sums.** Test: a bot that runs past fights still
+   finishes the story.
+5. **The pace is a guess.** Test: time three people in Z7, then change one
+   number.
+
+**To fill in later.** City: where each share sits, and which way out is on which
+side. Story: the missions, the side stories, the twelve other heads, and when the
+gates open. Combat: the move each other head and master teaches.
+
+## 7. Questions for the owner
+
+Answered on 22 December: one great boss per district, and lieutenants fill the
+gaps. The build uses the recommended answers below until the owner overrules one.
+
+1. **Do the hopping dead go?** The zone brief asks for them, but they do not
+   suit the new, realistic tone. Recommended: drop them.
+2. **Must every kind of foe have a rare version, as the zone brief says?**
+   Recommended: no. Fourteen named rares.
+3. **After any ending, does the player keep the whole city?** Recommended: yes.
+   The ending changes people, lights and who rules, never the ground.

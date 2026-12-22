@@ -1,0 +1,558 @@
+{
+ "final": [
+  {
+   "angle": "legend",
+   "polished": true,
+   "before": 8.75,
+   "title": "BOTH HANDS",
+   "hook": "She beats everyone with one hand behind her back. Make her use both.",
+   "hero": "Ren Tao, a dry, deadly wanderer, wants to beat Zhen and save the lower city. All 24 district bosses lost to her and work for her. Each one he beats teaches him a move.",
+   "rival": "Zhen, raised as his sister. Shaved head, black coat, white sword, one hand behind her back. She used both hands once: to kill their master. She is sure she is saving the city. You fight her five times. Each time, that hand moves.",
+   "crew": "Dolly Wu, a hacker, steals cranes and swings them at gunships. Big Tam, a wrestler, throws Tao across streets like a spear. Mouse, ten, from the bottom, paints the cut hat everywhere and sells fake red scarves, so guards chase fifty wrong men. Hideout: a giant neon dragon.",
+   "opening": "Tao cuts through twenty guards on the roof of a moving cable car. Zhen lands in front of him, one hand behind her back. She blocks everything, slices a notch out of his hat and kicks him off. He crashes through neon signs into a night market. Guards pour in. He picks up his hat and keeps swinging.",
+   "fall": "Zhen meets him on the roof of his own block. He fights better. Her hidden hand twitches. She steps onto a gunship, and the company drops the whole block with him on it. He fights down forty breaking floors and leaps onto a passing train.",
+   "bottom": "At level 12 he finds bombs strapped to the giant legs that hold up the city. Zhen is half right: the city is too heavy, and something must fall. So the crew steals every bomb and races them to the top.",
+   "ending": "On the highest roof, in a storm, Tao finally makes her use both hands. The second draws their dead master's sword. Now the real fight starts. He wins. Then you choose. Kill her or spare her. Blow the empty rich towers off the top, or give them to the people from the bottom and hope the legs hold.",
+   "bosses": [
+    "Granny Lightning cracks live power cables like whips on the roof of a speeding train.",
+    "Madam Rain kills the lights in a flooded market and attacks from the dark, seen only as a neon reflection in the water.",
+    "The Crane King smashes a wrecking ball through the tower you are standing in, yelling, \"Zhen says your left side is open!\""
+   ],
+   "exchange": [
+    {
+     "who": "Zhen",
+     "line": "I dropped a building on you."
+    },
+    {
+     "who": "Tao",
+     "line": "I noticed."
+    },
+    {
+     "who": "Zhen",
+     "line": "The bottom falls, or everyone dies. Go home, Tao."
+    },
+    {
+     "who": "Tao",
+     "line": "You just dropped it."
+    },
+    {
+     "who": "Zhen",
+     "line": "I beat you with one hand."
+    },
+    {
+     "who": "Tao",
+     "line": "Bring the other one."
+    }
+   ],
+   "risk": "The whole game promises one moment, so if the two-handed fight is not the best fight in it, or the 24 bosses before it feel alike, the story falls flat."
+  },
+  {
+   "angle": "war",
+   "polished": true,
+   "before": 8.25,
+   "title": "DROP THE SKY",
+   "hook": "The company is about to drop the lower city, so you steal its bombs and drop the top instead.",
+   "hero": "Luo Jin, a wandering sword master. He wants to beat Su Qing, who killed their master. She guards the company's biggest treasures. So he steals them, one by one, and she comes.",
+   "rival": "Su Qing, raised as his sister. Bright yellow coat, cropped black hair, one sword that cuts anything. Steal something huge and she cuts it in half: train, tank, warship. She killed their master to save the city, and would again.",
+   "crew": "Fei, a hacker who bets on everything and turns company drones on their owners. Mama Tank, a retired arena champion who throws guards through walls. Dou, twelve, from the very bottom, the best getaway driver in the city. Their hideout is a stolen train.",
+   "opening": "You fight along the roof of a speeding company train, high over the city. Su Qing waits at the front. She beats you, then cuts the train in half. Your half flies off the edge. Three thieves were robbing that same train. They catch you mid-fall in a stolen one. Now you owe them a bigger job.",
+   "fall": "The crew steals a walking tank off a tower block's roof. Su Qing cuts it in half and says, \"Run.\" Then the company drops the block. He fights down through forty breaking floors while Dou's train pulls families out, and leaps aboard. The whole lower city is next.",
+   "bottom": "The city's giant legs are cracking, and they are packed with bombs. Su Qing was right: something must fall. But the company's towers up top are the real weight. The crew already stole the only trigger. So they take every bomb and head up.",
+   "ending": "Everything you stole joins one mad climb: the crane throws trains at the gates, half a warship fires overhead. The crew empties the company's towers and plants the bombs. You beat Su Qing on the highest roof. Then choose. Drop the towers, or keep them as homes and gamble the legs hold. Kill her, or let her live.",
+   "bosses": [
+    "The Rail King fights you across the roofs of six speeding trains; beat him and the fastest one is yours.",
+    "Mother Crane swings steel beams at you while you climb her giant crane; beat her and it throws trains for you.",
+    "Captain Hu fires his warship's guns at his own deck to hit you; beat him and you get the bomb trigger, plus the half of his ship that still flies."
+   ],
+   "exchange": [
+    {
+     "who": "Su Qing",
+     "line": "Put the bomb down, little brother."
+    },
+    {
+     "who": "Luo Jin",
+     "line": "Which one?"
+    },
+    {
+     "who": "Su Qing",
+     "line": "How many did you steal?"
+    },
+    {
+     "who": "Luo Jin",
+     "line": "All of them."
+    },
+    {
+     "who": "Su Qing",
+     "line": "Something has to fall. The company will never give up its towers."
+    },
+    {
+     "who": "Luo Jin",
+     "line": "I wasn't going to ask."
+    }
+   ],
+   "risk": "Every robbery needs its own new trick, and the half she leaves you must always be fun to use, or her cutting your prize will feel like the game cheating you."
+  },
+  {
+   "angle": "truth",
+   "polished": true,
+   "before": 8.25,
+   "title": "Nine Dragon: Last Tower",
+   "hook": "Three giant towers hold up a city that's too heavy: she'll drop the bottom, he'll blow off the top.",
+   "hero": "Gao Jin, wandering sword master. Hat, red scarf. He gives every enemy one chance to walk away. Nobody takes it. First he wants Su Lan dead. Then he wants to save everyone, top and bottom.",
+   "rival": "Su Lan. Gold coat, black sword taller than she is. In the middle of a duel she stops to save a falling cable car full of strangers, then turns round and beats him. She's a hero. She's just on the other side.",
+   "crew": "Uncle Static, a sixty-year-old hacker who steals company trains by phone and crashes most of them. Granny Ox, a huge ex-arena champion who hits people with car doors. Little Jun, eleven, the city's best climber, whose home gets dropped first. Their hideout is a stolen cable car.",
+   "opening": "Gao walks into town and a tower breaks. The street tips up like a wall. He sprints up it as shops slide past, then grapples onto a falling cable car. Su Lan lands beside him. Together they save everyone aboard. Then he draws his sword. She kicks him through three roofs. Three strangers dig him out.",
+   "fall": "The company cuts one tower block loose with Gao on the roof. He fights down forty floors as they rip apart, grabs Little Jun and leaps from the last window. Then the city stops shaking. Su Lan was right. By morning, the company is building even higher.",
+   "bottom": "The second tower breaks open. Inside are their master's bombs, enough to drop the top with everyone in it. Su Lan killed him to stop that. Gao takes the bombs. New plan: beat every boss, open every way out, blow off the top empty.",
+   "ending": "They duel on the last tower as it cracks. Gao wins. Su Lan hangs off the edge. Let her fall, or pull her up. One full train is still stuck up there. Blow the top now, or run back for it and risk the whole city. If she lives, she runs with you.",
+   "bosses": [
+    "Iron Monk swings a wrecking ball around inside a giant hollow tower, until you grapple on and ride it into him.",
+    "Madam Jackpot fights you in her casino as it slides off the city, with tables, cars and tigers sliding at you.",
+    "The Bridge Twins cut the bridge you're fighting on, so you run up it as it falls and finish them at the top."
+   ],
+   "exchange": [
+    {
+     "who": "Su Lan",
+     "line": "You found his bombs."
+    },
+    {
+     "who": "Gao Jin",
+     "line": "You could have told me."
+    },
+    {
+     "who": "Su Lan",
+     "line": "You'd already drawn your sword."
+    },
+    {
+     "who": "Gao Jin",
+     "line": "Fair."
+    },
+    {
+     "who": "Su Lan",
+     "line": "Lose the bottom, or lose everyone. I counted them."
+    },
+    {
+     "who": "Gao Jin",
+     "line": "I met them. One chance, sister. Walk away."
+    },
+    {
+     "who": "Su Lan",
+     "line": "You first."
+    }
+   ],
+   "risk": "Getting everyone out of the top has to play as boss fights and train heists, because if it ever turns into walking slow people to a door, the second half dies."
+  }
+ ],
+ "astra": {
+  "ok": true,
+  "error": "",
+  "ranking": [
+   6,
+   1,
+   3,
+   4,
+   2,
+   5
+  ],
+  "notes": [
+   {
+    "pitch": 6,
+    "score": 9,
+    "boring": "The bosses feel borrowed from the other five pitches. None makes much use of the hanging city.",
+    "confusing": "What are the chains hanging from? Why is the lock at the bottom if the final decision happens at the top?",
+    "fix": "Make the chains the defining feature of the playable city. Let me run along them, fight on them and watch entire districts swing when one snaps.",
+    "keep": "Saving the cable car together before fighting. The master's terrible secret. The test drop actually working. The final choice to wait for the last evacuees. Easily the best story here."
+   },
+   {
+    "pitch": 1,
+    "score": 8.5,
+    "boring": "Beating 24 masters to earn a rematch sounds like a very long tournament arc.",
+    "confusing": "Why would I gamble the entire city to save some empty company towers?",
+    "fix": "Give Yan several encounters throughout the game. Each time, get a little closer to making her use that second hand. Make me desperate to see it happen.",
+    "keep": "The best hook of all six. The cut hat spreading across the city. Madam Rain. \"Bring the other one.\" I'd buy the game for that rooftop duel."
+   },
+   {
+    "pitch": 3,
+    "score": 8,
+    "boring": "The lovable thieves who accidentally recruit a deadly stranger are familiar territory. The rival disappears behind the robberies.",
+    "confusing": "How do you steal every bomb holding a city hostage without the company setting one off? What does taking Yun Sha home mean?",
+    "fix": "Make Yun Sha personally hunt the crew through every robbery. Let her cut apart the very thing I've spent an hour stealing.",
+    "keep": "Stealing increasingly ridiculous things. Keeping the warship after beating its captain. The stolen train hideout. \"How many did you steal?\" \"All of them.\""
+   },
+   {
+    "pitch": 4,
+    "score": 7.5,
+    "boring": "Liberate districts, raise flags, recruit an army. I've cleared that map before.",
+    "confusing": "Why does beating a company officer suddenly make his troops fight for me? Why does Bai Lan still trust the company if the master already explained the problem?",
+    "fix": "Give every district a specific contribution to the final assault that I personally unlock and get to use. Let me see exactly what my victories bought.",
+    "keep": "The captured crane smashing gates. Iron Hong getting the tank. Thousands climbing behind me before I walk onto the roof alone. Best final assault of the six."
+   },
+   {
+    "pitch": 2,
+    "score": 7,
+    "boring": "The whole city watching and cheering could get exhausting. Eventually I want to climb a building without hearing about my popularity.",
+    "confusing": "The company publicly demonstrates mass murder at a ticketed event. Why would it want everyone to see that? Why is Xue helping me improve?",
+    "fix": "Make fame dangerous. Every televised victory teaches Xue how to beat me. Give me a real reason to hunt down hidden masters and train in secret.",
+    "keep": "The fake scarves fooling guards. The copycat boss. Xue sending fighting tips through enemies. Winning with the one move she has never seen. That's a terrific payoff."
+   },
+   {
+    "pitch": 5,
+    "score": 6.5,
+    "boring": "An ancient creature sleeping beneath a city is a familiar big reveal. The ordinary crane and train bosses feel tiny beside it.",
+    "confusing": "Why would dropping buildings kill something that big? Why does it need to burst through the upper city when it's already climbing outside? What happened to the company's plan to build higher?",
+    "fix": "Make the dragon's escape the whole second half of the game. Give me a clear route to free it, with the company building and fighting to seal that route.",
+    "keep": "The minute of silence after the test drop. The enormous eye beside the final duel. \"You counted them. I met them.\" Best line in all six."
+   }
+  ]
+ },
+ "player": {
+  "ok": true,
+  "error": "",
+  "ranking": [
+   1,
+   3,
+   6,
+   2,
+   5,
+   4
+  ],
+  "notes": [
+   {
+    "pitch": 1,
+    "score": 9,
+    "boring": "24 masters in a row is a to-do list. The crew mostly watches: Dolly takes bets and Bao paints, so they feel like fans, not a gang. The bombs on the legs are the stock villain plan.",
+    "confusing": "The last choice is mushy: 'drop the emptied towers or gamble the whole city' needs a second read. Also, if Yan beat all 24 masters, it is not clear whether they work for her, fear her or hate her.",
+    "fix": "Give the crew one big thing to do in every act; steal the bomb heist from pitch 3 for the second half. Have Yan turn up in person every few levels, still one-handed, and have him get a little closer each time. Make the last choice one line: drop the top, or trust the legs.",
+    "keep": "The one hand behind her back. It is the whole game in one picture, it needs no explaining, and I want to see that second hand tonight. Keep the notch in the hat that ends up painted on every wall, a move won from each master, and 'Bring the other one.'"
+   },
+   {
+    "pitch": 3,
+    "score": 8.5,
+    "boring": "'Vault in a tower block' is the plainest heist here, and it sits on the biggest moment of the first act. Silver hair, long white coat and thin sword is a very famous villain already.",
+    "confusing": "Hero drift: is this a sword duel story or a robbery story? Yun Sha vanishes between the train and the roof. The end stacks two choices, with three options on the second.",
+    "fix": "Make Yun Sha show up and wreck a heist each time by cutting the prize in half: the train, then the bridge, then the warship. Change her look. Make the ending one choice about the city and one about her, two options each.",
+    "keep": "'How many did you steal?' 'All of them.' Best joke and best plan in the set. Keep stealing the bombs and taking them up, her cutting a train in half in the first ten minutes, a crew that actually does things, and beating a captain to keep his warship."
+   },
+   {
+    "pitch": 6,
+    "score": 7.5,
+    "boring": "The bosses are the weakest part: train man, crane woman, sniper, all seen in the other pitches. The hero has the least personality of the six. The second half is an evacuation, which sounds like escort missions.",
+    "confusing": "Too many turns about who wants to drop what: the master the top, Lan the bottom, Mo the top but empty. A giant lock on top of giant chains is one device too many. The chains also fight the settled city, which stands on the ground by its own physics.",
+    "fix": "Swap the chains for giant legs that break one at a time, each break tilting a real part of the city. Cut the lock. Tell the master twist in one line: he was going to drop the top with everyone in it.",
+    "keep": "The best opening of the six: the street tips over, you sprint up it, and enemy and hero save a cable car together before she kicks him through three roofs. Keep her as a real hero on the other side, and keep the countdown."
+   },
+   {
+    "pitch": 2,
+    "score": 6.5,
+    "boring": "Screens, betting and fame are things I watch, not things I do. Company-ticketed fights make the hero a contestant instead of a dangerous man. Winning with a secret move saved off camera is an old trick.",
+    "confusing": "She is the company's blade, yet she bets on him, coaches him and sends notes to his bosses. I cannot tell if she wants him dead, better or on her side. It is also odd that the company sells tickets to its secret test drop.",
+    "fix": "Cut most of the betting. Say plainly that she studies him because she wants the one fight she might lose. Make fame a weapon: crowds block guards, hide you and open doors when you wear the hat.",
+    "keep": "Bosses who shout her advice at you: 'She says your left side is open!' and then aim there. That keeps the rival in every fight without her being there, and pitch 1 needs it. Keep the kid selling fake scarves so guards chase fifty wrong men, and the copycat boss."
+   },
+   {
+    "pitch": 5,
+    "score": 6,
+    "boring": "The hero spends half the game finding out that she was right. 'He wants to know why she did it' is a slow hook. The bosses are the usual crane, trains and archer.",
+    "confusing": "Why does dropping one block calm a dragon, and why would dropping more kill it? Why did the master want to free something that wrecks the city? It turns a clean fight against the company into a monster story, and the company's greed drops out. Nobody evacuating is a hole you can see from space.",
+    "fix": "Either commit to the dragon from minute one, with an eye opening under the street and fights on its back, or cut it. If it stays, one rule only: it is waking, and she wants it dead. Put the company back in the wrong.",
+    "keep": "The giant eye beside the roof duel and the dragon climbing the outside of the city: the biggest single picture in the set. Keep 'You counted them. I met them.' and her holding him over the edge by his scarf."
+   },
+   {
+    "pitch": 4,
+    "score": 5.5,
+    "boring": "Free a district, raise a flag, repeat 24 times: that is the map-clearing chore I already skip in other games. A lone, dry sword master running an army is less cool than one man walking in. The master's unfinished war is a stock backstory.",
+    "confusing": "Not hard to follow, just split: lone wanderer, war leader and one-handed rival are three different games. The army climbs with him, then he goes to the roof alone anyway.",
+    "fix": "Drop the 24 flags. Keep a handful of huge wins that each give you one war machine, and use them all in one mad final climb. If pitch 1 wins, move that climb into it, because the one-hand idea is told better there.",
+    "keep": "Boss prizes that matter: beat the crane king and his crane smashes gates, beat the general and Iron Hong gets the walking tank. Keep the tank fight down the side of a skyscraper, and Bai Lan walking straight down towers at you."
+   }
+  ]
+ },
+ "all": [
+  {
+   "n": 1,
+   "angle": "legend",
+   "title": "BOTH HANDS",
+   "hook": "She beats everyone with one hand behind her back. Become the legend who makes her use both.",
+   "hero": "Han Lok, a dry, deadly wanderer, wants to beat Yan and save the lower city. She has beaten all 24 district masters. He must beat them too, and win a move from each.",
+   "rival": "Yan, raised as his sister. Shaved head, long white coat, black sword. She killed their master and truly believes she is saving the city. She fights with one hand behind her back. Nobody alive has seen her use the other.",
+   "crew": "Dolly Wu, a loud hacker who hijacks drones mid-fight and takes bets on his duels. Big Tam, a wrestler who throws motorbikes. Bao, a kid from the bottom, who paints Lok's cut hat on a wall after every win, until it is everywhere.",
+   "opening": "Lok cuts through twenty guards on the roof of a moving cable car. Yan lands in front of him, one hand behind her back. She blocks everything, slices a notch out of his hat and kicks him off. He crashes through neon signs into a market. Every big screen shows it. The city laughs.",
+   "fall": "Lok beats a master on the roof of the block he sleeps in. For the first time, a crowd shouts his name. Then the company drops the block. He fights down forty breaking floors and leaps onto a passing train. Now the whole city knows him.",
+   "bottom": "At level 12 he beats the oldest master alive and finds bombs strapped to the giant legs that hold up the city. Yan is half right: the city is too heavy. But blow the bottom and everyone dies. The top must fall.",
+   "ending": "On the highest roof, in a storm, with the whole city watching, Lok makes Yan use both hands. Now the real fight starts, and he wins it. Then you choose. Kill her, or let her live. Drop the company's emptied towers, or leave them standing and gamble the whole city.",
+   "bosses": [
+    "Auntie Lightning cracks live power cables like whips on the roof of a speeding train.",
+    "The Bell Brothers, two giants with hammers, fight you inside a swinging cable car and tip it to throw you out.",
+    "Madam Rain kills the lights in a flooded market and attacks from the dark, seen only as a neon reflection in the water."
+   ],
+   "exchange": [
+    {
+     "who": "Yan",
+     "line": "I dropped a building on you."
+    },
+    {
+     "who": "Lok",
+     "line": "I noticed."
+    },
+    {
+     "who": "Yan",
+     "line": "The bottom falls, or the whole city dies. Go home, Lok."
+    },
+    {
+     "who": "Lok",
+     "line": "You just dropped it."
+    },
+    {
+     "who": "Yan",
+     "line": "I beat you with one hand."
+    },
+    {
+     "who": "Lok",
+     "line": "Bring the other one."
+    }
+   ],
+   "risk": "Twenty-four duels can turn into a checklist, so every master needs a truly different fight, and Yan must show up often enough between them that the player never forgets who the ladder leads to."
+  },
+  {
+   "n": 2,
+   "angle": "legend",
+   "title": "BET ON THE DEAD MAN",
+   "hook": "She beat him live on every screen; now the whole city is betting on him to climb back.",
+   "hero": "Shen Mo, wandering sword master: hat, red scarf, few words. He wants the sister who killed their master. Every fight he wins makes him more famous, and soon whole streets fight for him.",
+   "rival": "Ruan Xue: long white coat, shaved head, their dead master's sword. She watches every fight he has, bets on him, and sends notes on his mistakes through the next boss. She never lies to him, and she never loses.",
+   "crew": "Static, the hacker, throws his fights onto every screen in the city. Big Tan, arena bruiser, bet everything against him, lost, and joined him. Bean, eleven, from the bottom, sells fake red scarves, so guards chase fifty wrong men. They hide out in a dead cable car.",
+   "opening": "Shen Mo rides in on a train roof, cutting down company guards. He fights through a packed night market and up a tower to Xue. She beats him in under a minute, live on every screen, and kicks him off the roof. He crashes down through neon signs, grapples a cable car, and lives. The betting opens.",
+   "fall": "The company sells tickets to his biggest fight yet, inside a tower block. Mid-fight, it drops the block to test its plan. He fights down through breaking floors, throws families clear, and leaps out as it lands. Everyone watching now knows the whole lower city is next.",
+   "bottom": "The giant pillars holding up the city are cracking. Xue told the truth: something must fall. But the weight breaking them is the company's new towers at the top. Cut those loose instead, and the bottom lives. So he climbs.",
+   "ending": "The highest roof, every screen watching. Xue has studied all his fights and throws his favourite moves back at him. He wins with the one move a hidden master told him never to show on camera. Then you choose: kill her or spare her, and clear the upper city and cut it loose, or let it stand.",
+   "bosses": [
+    "The Other Shen Mo, a copycat in your hat and scarf, sells out a rooftop arena and fights you with your own moves.",
+    "Auntie Gao swings a wrecking ball from a crane, shouts \"She says your left side is open!\", and aims there.",
+    "The Bookmaker bet his whole casino on your death, so he fights you in a falling glass lift while his gamblers shoot from every floor."
+   ],
+   "exchange": [
+    {
+     "who": "Xue",
+     "line": "You dropped your left shoulder again."
+    },
+    {
+     "who": "Shen Mo",
+     "line": "He still went through the wall."
+    },
+    {
+     "who": "Xue",
+     "line": "Half the city bet on you tonight. So did I."
+    },
+    {
+     "who": "Shen Mo",
+     "line": "You killed the man who raised us."
+    },
+    {
+     "who": "Xue",
+     "line": "He stood in the way. The bottom falls, or everyone dies. Don't be there when it does."
+    },
+    {
+     "who": "Shen Mo",
+     "line": "I'm coming up."
+    },
+    {
+     "who": "Xue",
+     "line": "Good. Bring something I haven't seen."
+    }
+   ],
+   "risk": "If fame is only cheering and screens it is just decoration, so from the first hour crowds must really hide him, open doors and turn on guards, and that is a lot to build."
+  },
+  {
+   "n": 3,
+   "angle": "war",
+   "title": "DROP THE SKY",
+   "hook": "The company is about to drop the lower city, so you steal its bombs and drop the sky instead.",
+   "hero": "Kwan Lok, a sword master who works alone. He wants Yun Sha. To reach her he robs the company, bigger every time: a train, a vault, a flying warship, then every bomb it has.",
+   "rival": "Yun Sha. Long white coat, silver hair, thin black sword. She cuts huge things in half: a train, a bridge, a warship. She never lies to him. She killed their master for trying to stop the drop, and she would do it again.",
+   "crew": "Fei, a hacker and hopeless gambler, turns company drones on their owners. Auntie Tank, a retired arena champion, throws guards through walls. Dou, twelve, from the very bottom, is the best getaway driver in the city. Their hideout is a stolen train.",
+   "opening": "Kwan Lok fights along the roof of a speeding company train, high over the city. Yun Sha waits at the front. They duel. She beats him, then cuts the train in half. His half goes off the edge. Three thieves were robbing that same train. They catch him as he falls, and now he owes them a job.",
+   "fall": "The crew robs a vault in a tower block. The company drops the block to test its plan, with him inside. He fights down through forty breaking floors and leaps onto Dou's train. The stolen files say the whole lower city is next.",
+   "bottom": "The giant legs holding up the city are cracking, and they are packed with bombs. Yun Sha was right: something must fall. But the killing weight is the company's new towers on top. So the crew steals every bomb and heads up.",
+   "ending": "The lower city storms up behind him on stolen trains and warships. The crew plants the bombs under the company's towers and clears everyone out. He beats Yun Sha on the highest roof. You choose: drop the towers, or save them and gamble that the legs hold. Then her: kill her, free her, or take her home.",
+   "bosses": [
+    "The Rail King fights you across the roofs of six speeding trains, jumping tracks to ram you.",
+    "Mother Crane swings steel beams at you from a giant building crane while you climb it to reach her.",
+    "Captain Hu turns his warship's guns on his own deck to hit you, and when he loses, you keep the ship."
+   ],
+   "exchange": [
+    {
+     "who": "Yun Sha",
+     "line": "Put the bomb down, little brother."
+    },
+    {
+     "who": "Kwan Lok",
+     "line": "Which one?"
+    },
+    {
+     "who": "Yun Sha",
+     "line": "How many did you steal?"
+    },
+    {
+     "who": "Kwan Lok",
+     "line": "All of them."
+    },
+    {
+     "who": "Yun Sha",
+     "line": "Something has to fall, or everyone dies."
+    },
+    {
+     "who": "Kwan Lok",
+     "line": "Agreed. I'm taking them up."
+    }
+   ],
+   "risk": "Every heist needs its own big trick to play, because if they turn into ordinary fights with a getaway at the end, the war will feel small."
+  },
+  {
+   "n": 4,
+   "angle": "war",
+   "title": "Twenty-Four Banners",
+   "hook": "Free a district, win its fighters, then lead them all up a 500 metre city to war.",
+   "hero": "Duan Ye, a wandering sword master who says little and hits hard. He comes to kill the woman he grew up with. He ends up leading the war their master died trying to start.",
+   "rival": "Bai Lan. White armoured coat, silver hair, their dead master's black sword. She walks straight down the sides of towers to reach you. She fights with one hand behind her back, and nobody has ever made her use the other.",
+   "crew": "Zhen, a hacker who bets on every fight and turns company guns on their owners. Iron Hong, a giant ex-arena champion who throws motorbikes. Dou, twelve, from the very bottom, who rides stolen drones and carries the army's flag. Their hideout is a stolen armoured train.",
+   "opening": "Duan Ye rides into the city on a train roof, cutting down company guards. He chases Bai Lan over rooftops and across moving cable cars. She beats him one-handed and kicks him off a tower. He crashes down through neon signs, umbrella open, onto the crew's train in the middle of a robbery. They need a sword.",
+   "fall": "The company drops a whole tower block to prove it can. Duan Ye fights down through it as floors tear away, while his crew rush families out over the bridges. He leaps clear as it hits. The whole city saw it. That night the first district raises his banner.",
+   "bottom": "The giant pillars that hold up the whole city, cracking, with company bombs strapped to them. Bai Lan is right: the city is dying. But the company's huge new towers on top are crushing it. Drop the bottom and everything falls. So the army goes up.",
+   "ending": "Cranes swing, trains ram the gates, thousands climb behind him. He goes onto the highest roof alone. Bai Lan finally uses both hands. He wins. Then you choose: kill her or spare her. Drop the emptied company towers and save the city for certain, or keep them for the people below and gamble that the pillars hold.",
+   "bosses": [
+    "Crane King Bo swings shipping containers at you from a giant dock crane; beat him and that crane smashes gates for your army.",
+    "The Fan Sisters fight you with twin blades across the roofs of two racing trains; beat them and their trains carry your fighters.",
+    "General Hu drives a walking tank down the side of a skyscraper while you climb it to reach him; beat him and Iron Hong gets the tank."
+   ],
+   "exchange": [
+    {
+     "who": "Bai Lan",
+     "line": "Five hundred metres, just to lose to me again."
+    },
+    {
+     "who": "Duan Ye",
+     "line": "I brought friends."
+    },
+    {
+     "who": "Bai Lan",
+     "line": "If the bottom stays, everyone dies. Them too."
+    },
+    {
+     "who": "Duan Ye",
+     "line": "I saw the pillars. It's your towers breaking them."
+    },
+    {
+     "who": "Bai Lan",
+     "line": "Master said that. Right before the end."
+    },
+    {
+     "who": "Duan Ye",
+     "line": "You should have listened."
+    },
+    {
+     "who": "Duan Ye",
+     "line": "Use both hands this time."
+    }
+   ],
+   "risk": "The final climb only works if the army looks huge and really fights beside you, which is hard to run on a laptop and harder on a phone, so it may have to be a few dozen real fighters up close and cheap crowds behind."
+  },
+  {
+   "n": 5,
+   "angle": "truth",
+   "title": "The Shaking City",
+   "hook": "The city is shaking apart, and the woman who killed his master says she knows how to stop it.",
+   "hero": "Hon Yat, a wandering sword master with a hat, a red scarf and very few words. He wants to beat Ying, the sister who killed their master. Then he wants to know why she did it.",
+   "rival": "Hon Ying. Long white coat, black sword as tall as she is. She only ever walks forward in a fight. She beats him, tells him the truth every single time, and he never believes her until he sees it himself.",
+   "crew": "Auntie Zero, a sixty-year-old hacker who steals whole trains. Big Sunday, an arena champion who throws motorbikes at people and laughs. Little Ma, eleven, the fastest climber in the city, whose home at the bottom is about to be dropped.",
+   "opening": "The city shakes. A train jumps its rail. Yat fights along its roof, cutting down guards, to reach Ying. She breaks him in one short duel and holds him over the edge by his scarf. \"Go to the bottom. See what's shaking us. Then tell me I'm wrong.\" She lets go. He crashes into a night market.",
+   "fall": "The company drops a tower block with Yat inside. He fights down forty floors as they break apart, grabs Little Ma, and jumps from the last window. The block hits the bottom. Then the shaking stops, for one whole minute. Ying's plan works.",
+   "bottom": "A dragon. Real, alive, and as big as the city sitting on it. The shaking is it waking up. The company will drop the lower city on its head to kill it. Master wanted to let it out. Ying killed him to stop him.",
+   "ending": "Yat races the dragon to the top as it climbs the outside of the city. He duels Ying on the highest roof, its huge eye beside them. He wins. Now choose: drop the lower city and kill it, or let it burst out through the upper city and fly free. Then kill Ying, or help her up.",
+   "bosses": [
+    "Crane King swings cargo boxes at you from a giant crane while you run up its arm to reach him.",
+    "The Gold Twins fight you across two speeding trains, leaping from one to the other.",
+    "Old Rain, a blind archer, hunts you over the rooftops and shoots out the neon lights one by one."
+   ],
+   "exchange": [
+    {
+     "who": "Ying",
+     "line": "You went down."
+    },
+    {
+     "who": "Yat",
+     "line": "I went down."
+    },
+    {
+     "who": "Ying",
+     "line": "So. Am I wrong?"
+    },
+    {
+     "who": "Yat",
+     "line": "About the dragon? No."
+    },
+    {
+     "who": "Ying",
+     "line": "Lose the bottom, or lose everyone. I counted."
+    },
+    {
+     "who": "Yat",
+     "line": "You counted them. I met them."
+    },
+    {
+     "who": "Ying",
+     "line": "Then climb. And bring a better plan."
+    }
+   ],
+   "risk": "Players will ask why nobody just empties the lower city first, so we need one quick, solid answer (the upper city locks its gates), and the dragon has to look truly enormous or the big reveal falls flat."
+  },
+  {
+   "n": 6,
+   "angle": "truth",
+   "title": "Nine Dragon: Last Chain",
+   "hook": "Nine giant chains hold up a city, and they are snapping: she'll drop the bottom, he'll drop the top.",
+   "hero": "Mo Han, wandering sword master. Hat, red scarf, few words. First he wants Lan dead for killing their master. Then he wants to save everyone, top and bottom, before the last chain breaks.",
+   "rival": "Yin Lan. Long white coat, black sword taller than she is. Mid-duel, she stops to save a falling cable car full of strangers, then turns round and beats him. She is a hero. She is just on the other side.",
+   "crew": "Dice, a hacker who steals company trains and bets on everything. Auntie Bao, a huge ex-arena champion who throws motorbikes at people. Little Nine, eleven, the best climber in the city, whose home at the bottom is first to be dropped. Their hideout is a stolen cable car.",
+   "opening": "Five chains left. Mo walks in, and one snaps. The street tips over. He sprints up it as shops slide past, then grapples onto a falling cable car. Lan lands beside him. Together they save everyone aboard. Then he draws his sword. She beats him and kicks him through three roofs. Dice, Bao and Little Nine dig him out.",
+   "fall": "The company cuts one tower block loose with Mo on the roof. He fights down forty floors as they rip apart, grabs Little Nine, and leaps from the last window. The block is gone. Worse, it worked: the whole city stops shaking. Lan was right about the weight.",
+   "bottom": "A giant lock that can drop the upper city instead. Their master was about to open it with everyone still up there. Lan killed him to stop it. So Mo makes a new plan: climb, get everyone out, then drop the top empty.",
+   "ending": "One chain left. They duel along it, high over the city, while his crew rushes the last people out of the top. Mo wins. Choose: let Lan fall, or pull her up. Then choose: drop the top now, or hold on until everyone is out and risk the whole city.",
+   "bosses": [
+    "The Train King fights you on the roof of his speeding train, ducking under signs that can knock you both off.",
+    "Madam Crane swings a building crane at you, so you run up its arm and drag her out of the cab.",
+    "Old Hawk shoots at you from a tower across the whole district, and you must cross every rooftop to reach him."
+   ],
+   "exchange": [
+    {
+     "who": "Mo Han",
+     "line": "You killed him."
+    },
+    {
+     "who": "Yin Lan",
+     "line": "He was going to drop the top with everyone in it."
+    },
+    {
+     "who": "Mo Han",
+     "line": "And you'll drop the bottom."
+    },
+    {
+     "who": "Yin Lan",
+     "line": "One chain left, brother. Something has to fall."
+    },
+    {
+     "who": "Mo Han",
+     "line": "The top. Empty."
+    },
+    {
+     "who": "Yin Lan",
+     "line": "You won't get them out in time."
+    },
+    {
+     "who": "Mo Han",
+     "line": "Then stop talking."
+    }
+   ],
+   "risk": "The city has to visibly hang from giant chains, which may not fit the hill version, and the chains can only snap at story moments, so a player who wanders off for hours may stop feeling the rush."
+  }
+ ]
+}

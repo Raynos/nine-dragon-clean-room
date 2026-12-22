@@ -1,0 +1,17 @@
+Use your built-in image generation tool to make ONE picture and save it as mockup.png in the current directory, widest landscape size (about 16:9 or 3:2). Do not draw it with code, do not edit it with code. 
+
+The attached images are ONLY a reference for how the characters look: faces, hair, hat with its cut brim, scarf, clothes, coat and swords must be the same people. Do NOT copy its place, camera, pose or layout.
+
+LOOK: a photoreal still from a big-budget live-action science-fiction film, shot on a large-format cinema camera with a real lens. The mood is a dense neon megacity crossed with a modern, dark, high-end Chinese action game. Real materials: stained concrete, rust, wet steel, old tile, glass, cloth. Wet or polished surfaces carrying neon reflections where the weather allows, strong neon against deep clean shadow, volumetric haze that separates near, middle and far, huge depth. Natural film grain, natural softness in the distance. NOT painted, NOT concept art, NOT illustration, NOT over-sharpened, NOT HDR. One clear subject, big readable shapes, with large calm dark areas so the detail does not turn to mush.
+
+REN TAO (the player character): a lean, weathered Chinese swordsman in his thirties, wide conical woven straw hat with one clean sword-cut notch missing from the front-left of its brim, a long red scarf, practical dark charcoal travelling jacket, trousers and wrapped boots, one straight single-handed Chinese sword (jian) of plain steel. Seen as in a third-person action game, from behind and slightly above, unless said otherwise. One sword only.
+
+WEATHER AND HOUR (this decides the light): indoors, night; no rainfall, only slow single drips from the ceiling.
+
+THE PICTURE: Madam Rain. A dark, abandoned, flooded indoor market deep in the city, knee-deep black still water between rows of empty tiled stalls and square concrete columns that hold a low ceiling. Almost everything is dark. One broken turquoise-and-pink neon sign hangs on the back wall. The trick of the picture: MADAM RAIN is visible ONLY as a reflection in the water. In the water's mirror, upside down and rippling, clearly stands a tall elegant older woman in a long translucent rain-cape and wide-brimmed veil hat holding two thin curved knives, outlined in neon; but ABOVE the water in the place where she ought to stand there is nobody, only empty air, rain dripping from the ceiling and the wall. Ren Tao stands in the near left, seen from behind, knee-deep, sword low, looking the wrong way. The reflection takes up the lower centre of the frame. Suspense, silence, great emptiness.
+
+SIGNS: never the name of a real place (no Chongqing, Chaotianmen, Hongya, Kowloon Walled City). Use only 九龍 on its own, or plain shop words: 茶 (tea), 麵 (noodles), 旅館 (hotel), 藥 (medicine).
+
+REN TAO, where he appears, is exactly the man in ren-tao-approved.jpg and ren-tao-face-approved.jpg: same hat with the cut brim, frayed red scarf, ragged dark layered jacket, wrapped forearms and boots, same steel sword.
+
+Correct human bodies: two arms, two legs, five fingers, believable grip and balance, swords straight and unbroken. No interface, no health bars, no captions, no title, no logo, no border, no watermark. Original designs only, nothing copied from an existing film or game. Look at the result: if a body is broken, if something floats without support, or if it looks painted, generate it once more. Finish with one line: the file path and its pixel size. If you have no image generation tool, say so and stop.

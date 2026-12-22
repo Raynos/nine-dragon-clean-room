@@ -1,0 +1,4 @@
+// every way of drawing the same city, both backends, CPU slowed 4x; one line each
+import { execFileSync } from 'node:child_process';
+const here = import.meta.dirname, list = process.argv.slice(2);
+for (const q of list) { let t = ''; try { t = execFileSync('node', [here + '/shot.mjs', 'c-' + q.replace(/[^a-z0-9]+/gi, '_'), q, 'cost', 'far.html'], { encoding: 'utf8', timeout: 45000 }); const s = t.indexOf('{\n'), e = t.indexOf('\n}\n', s), d = JSON.parse(t.slice(s, e + 2)); console.log(q.padEnd(38), `cpu ${d.cpu.p50}/${d.cpu.p95} ms  dt ${d.dt.p50}/${d.dt.p95}  draws ${d.i.draws}  drawn ${d.i.drawn}  tris ${d.i.triangles}  gpu ${(d.i.gpuMs ?? 0).toFixed(2)} ms  attr ${(d.i.geoMB.attributesSize / 1e6).toFixed(1)} MB + idx ${(d.i.geoMB.indexAttributesSize / 1e6).toFixed(1)}  make ${d.i.makeMs}`); } catch (e) { console.log(q, 'FAILED', String(e.message).slice(0, 200), t.slice(0, 300)); } }

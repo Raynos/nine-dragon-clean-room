@@ -1,0 +1,8 @@
+Use your built-in image generation tool to EDIT the attached film still and save the result as mockup.png in the current directory, widest landscape size. Do not draw or edit with code.
+
+Keep both people, faces, clothes, poses, swords, tassels, the streaming violet sash, the rain, the lightning, the wet roof, the low parapet and the lightning mast EXACTLY as they are. Change ONLY what is behind the parapet. This is the highest roof in the whole city, so NOTHING may rise above it: remove the hills and lit buildings that stand behind her at her own height. Behind the parapet there is only huge storm cloud lit white by the lightning, and, just above the parapet line, the tops of a few lower towers seen from above, sunk deep in torn cloud with magenta and cyan city light glowing UP through it from far below. Great height, emptiness, simple composition.
+
+Photoreal still from a big-budget film, natural grain, not painted, not HDR, not over-sharpened. No captions, logo, border or watermark. Finish with one line: the file path and its pixel size. If you have no image generation tool, say so and stop.
+
+
+SIGNS: never the name of a real place (no Chongqing, Chaotianmen, Hongya, Kowloon Walled City). Use only 九龍 on its own, or plain shop words: 茶 (tea), 麵 (noodles), 旅館 (hotel), 藥 (medicine).

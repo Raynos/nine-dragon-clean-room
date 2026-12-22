@@ -1,351 +1,330 @@
-# Marvel's Spider-Man: how the vertical city was built
+# Marvel's Spider-Man: a real city, squeezed, and what the squeeze cost
 
-Research for the Nine Dragon Stack redesign. Marvel's Spider-Man (Insomniac,
-PS4, 2018) and Marvel's Spider-Man 2 (PS5, 2023) are the best-documented case
-of a city built to be crossed at every height, by swinging, wall-running and
-(in the sequel) gliding. Every factual claim is linked to a source in the list
-at the end. My own reasoning is marked "(inference)". Where I could not find
-something, I say so.
+Insomniac. First game 2018 (Manhattan). Sequel 2023 (adds Brooklyn and Queens).
+Third person. The hero swings on lines at up to 32 m/s.
 
-The core sources are Insomniac's own GDC 2019 slide decks (Santiago [S1],
-Ruskin [S3], Sheahan with speaker notes [S4]) and a SIGGRAPH paper [S2]. For
-Spider-Man 2 I found only session blurbs [S23][S25] and press.
+**What it teaches.** This is the best documented city in the set, and the only
+one copied from a real place. It proves that a squeezed city still feels right
+if you keep the landmarks in place and trim the edges. It also shows the price
+of building for speed. From a roof it is superb. On foot, some critics found it
+bland. Our city is walked, so take its method and its roofs, and do much better
+on the street.
 
-## 1. World structure
+**How to read the tags.** **S** = a source says it. **D** = we worked it out
+from sourced figures. **J** = our judgement. Numbers in brackets point to the
+source list. "Not found" means we looked and nothing reliable turned up.
 
-**Size and breakdown.** The first game's Manhattan is 6 km x 3 km, with 9
-districts, 544 roads, 1,202 alleys, over 8,300 buildings, over 3,250 building
-("edifice") prefabs, over 350 storefronts, and about 3,000 crimes and 3,000
-vignettes [S1]. Insomniac said it was five times the size of its previous
-open world, Sunset Overdrive [S10]. The island is compressed: you can swing
-from one end to the other in about 15 minutes [S19]. One of Ruskin's slides
-sets "Real Manhattan: 7" against the game's 1,202 alleys, next to a photo of
-Cortlandt Alley [S3]. My reading is that the game has far more alleys than the
-real city, cut in to break up blocks (inference).
+## 1. Dimensions
 
-**Districts with different heights for different movement.** Game director
-Ryan Smith described the Financial District's tall towers as allowing high,
-wide swings. Hell's Kitchen's lower, denser grid pushes players to follow the
-streets or move sideways. Central Park has no buildings, so designers gave it
-swing points on trees and lamp posts. The team tested smaller and larger
-versions of the park to find a size that still swung well [S7].
+| Thing                      | Figure                        | Tag       |
+| -------------------------- | ----------------------------- | --------- |
+| Outer box of the city      | about 6 x 3 km                | S [1]     |
+| North to south             | about 5.5 km                  | S [3]     |
+| Built area                 | about 13 km² (800 tiles)      | S [5], D  |
+| Tile                       | 128 x 128 m, "a couple of     | S [1,3]   |
+|                            | city blocks"                  |           |
+| Buildings                  | over 8,300                    | S [1]     |
+| Building groups, reusable  | over 3,250                    | S [1]     |
+| Roads and alleys           | 544 and 1,202                 | S [1]     |
+| Shopfront types            | over 350                      | S [1]     |
+| Districts                  | 9                             | S [1]     |
+| Land for each building     | about 1,580 m², 40 x 40 m     | D         |
+|                            | with its share of street      |           |
+| Small roof and street      | 600,000, about 72 for each    | S [3], D  |
+| objects kept far away      | building                      |           |
+| Top speed                  | 32 m/s                        | S [3]     |
+| Line length                | often over 50 m               | S [4]     |
+| Top to bottom, swinging    | about 15 minutes              | S [6]     |
+| Clear space for a roof     | 16 x 16 m in the paper, 64 m² | S [2,7]   |
+| fight                      | in the talk                   |           |
+| Its neighbour roofs        | two, within 40 m, and within  | S [7]     |
+|                            | 20 m up or down               |           |
+| Street and building sizes  | not found                     |           |
 
-**Streets shaped for the swing.** Streets are slightly narrower than real
-ones, because attaching to higher points gives players more control [S6].
-Streets follow the real avenues' curves rather than a strict grid, and extra
-junctions were added to major avenues to break up long, open runs [S6]. Ruskin
-also shows a lesson from Sunset Overdrive's city layout: avoid rectangular
-grids with long straight roads, and avoid long sightlines [S3]. Spider-Man
-still streamed on a square grid of 128 m tiles [S3].
+Insomniac says its streets are "slightly narrower" than the real ones [8]. These
+are the real ones, for scale:
 
-**Landmarks and the view from the top.** Avengers Tower is a prominent
-skyline marker, with Times Square and the UN headquarters on real geography
-[S19]. I found no Insomniac source on landmarks for wayfinding at speed; that
-role is my inference. Ruskin lists "not much occluded from top of a
-skyscraper" among the reasons New York is hard to render [S3], so the view from
-the roofs is the expensive one (see section 2).
+| Real Manhattan grid | Figure                | Tag   |
+| ------------------- | --------------------- | ----- |
+| Ordinary street     | 60 ft, 18 m           | S [9] |
+| Avenue, wide street | 100 ft, 30 m          | S [9] |
+| Block, short side   | about 200 ft, 61 m    | S [9] |
+| House lot           | 20 or 25 ft wide, 100 | S [9] |
+|                     | ft deep (6 to 7.6 m x |       |
+|                     | 30 m)                 |       |
 
-**Spider-Man 2.** The sequel adds Brooklyn and Queens, which "nearly doubles
-the size of the city" [S14]. Queens is named as an area with few tall
-buildings, where you build height by swinging and then glide [S14]. The team
-spent months studying water towers, cranes, bridges and tunnels, and added
-more trees than the real city has [S17].
+**What this means for a 500 m cube (D).** One level the size of our footprint is
+about four tiles by four. At Manhattan's density it holds about 158 buildings.
+That is under seven for each of 24 districts, so one flat layer is nowhere near
+enough. At 32 m/s you cross 500 m in 16 seconds. Speed makes a city this size
+feel tiny, so keep the hero on foot.
 
-## 2. How they built it
+## 2. One vertical line: street to sky on one block
 
-**Team and time.** Insomniac had 256 full-time staff across two studios, and
-Spider-Man was developed from 2015 to 2018 [S3]. Traversal work began in fall
-2014 [S4].
+Insomniac gives no heights, so this is an order, not a scale. What makes it
+useful is that each layer needed its own work.
 
-**A procedural first pass, then hand polish.** Curves for streets and alleys
-generated the streets, curbs, sidewalks, alleys, plazas and building plots.
-Designers blocked buildings in with primitives. These were then "modularized"
-with instanced building-kit parts as a starting point for artists [S2].
-Houdini generated streets, blocks, buildings, markup, props, traffic graphs,
-crimes, vignettes, navigation and lighting data. It wrote JSON prefabs that
-the builder inlined into streaming zones [S3]. Santiago's pipeline ran in
-three phases [S1]:
+| Layer                 | What is there         | What they had to do         |
+| --------------------- | --------------------- | --------------------------- |
+| Below the street      | No working subway     | A ride is only the          |
+|                       |                       | fast-travel scene [10]      |
+| Street                | Cars, stalls, people  | Keep swings above it [4]    |
+| First floors          | Shopfronts, awnings,  | Special code to get past    |
+|                       | signs                 | them [8]                    |
+| Walls                 | Windows, fire escapes | A move that runs up the     |
+|                       |                       | escapes [4]                 |
+| Roof edge             | Parapet               | A move over it without      |
+|                       |                       | stopping [4]                |
+| Low roof              | Tanks, vents, sheds   | Things to vault, and a leap |
+|                       |                       | from point to point [10]    |
+| Next, taller building | A wall to swing from  | One placed beside each low  |
+|                       |                       | roof [10]                   |
+| Tower top             | Spires, aerials       | The whole city must be      |
+|                       |                       | drawn from here [3]         |
 
-1. Approve the ground, then iterate on building layout.
-2. Generate the bulk of the content, keep the game always playable, and do
-   not hand-edit generated assets.
-3. Polish by hand, with the systems regenerating around the tweaks.
+**The gap to notice.** The open city has one ground, and we found no walkable
+level under it. Ours needs several grounds with many levels below each one. No
+source here helps with that.
 
-Regenerating all ground tiles took about 7 hours. Each citywide overlay (such
-as traffic, props or crimes) took about 40 minutes [S3].
+## 3. What stands on what, and what holds it up
 
-**What went wrong.** Small changes cascaded through many dependencies: UV
-continuity around a block, prop positions, crimes and vignettes [S1]. Late
-features, wall-crawling among them, forced the systems to adapt [S1].
-Santiago's lessons: lock high-dependency elements early, split generated
-content into levels to cut dependencies, don't over-restrict the systems, tag
-generated content, and validate it procedurally, changing it automatically
-only when certain [S1]. The SIGGRAPH paper adds that hand-tuned encounters
-are kept if they still fit, and a scan moves, flags or removes assets left
-inside walls or floating. Rooftop crimes need a clear 16 m x 16 m space found
-on roofs, and NPC paths are built roof to roof and roof to ground [S2].
+Insomniac has published nothing on structure. What it does show is how to stop
+things looking unsupported.
 
-For Spider-Man 2, Santiago said the game used "over a dozen procedural
-systems" to build and populate the open world [S23]. I found no detail beyond
-that blurb.
+- **Blocks first.** Roads came first, then blocks, then rough buildings as plain
+  boxes, then real parts, then props [1,7].
+- **Three height bands, side by side.** A test level put low, middle and tall
+  areas next to each other to check that you could tell them apart [10].
+- **A scan for floating things.** After every change a check looked for objects
+  inside walls or "floating in space". It moved them, flagged them or removed
+  them [2]. Copy this first.
+- **Hand-placed things float.** Their example of the risk: the tool moves a food
+  stall, and drinks cans somebody added by hand stay behind in the air [7].
+- **Buildings carry their own clutter.** Tanks and air units were placed with
+  the building, not scattered later [7].
 
-**Streaming at traversal speed (PS4).** The world is split into 128 m x 128 m
-tiles (about 800 per [S5], 700 per [S3]), loading about one new tile per second
-at top speed [S5]. Ruskin's budget: top hero speed 32 m/s (Sunset Overdrive: 14
-m/s), about 3x3 tiles resident, so every 128 m travelled loads 3 to 5 tiles,
-each ready in 0.8 to 1.33 s [S3]. The traversal team capped average swing speed
-at about 30 m/s to avoid streaming stalls [S4]. Swing top speed comes from fall
-speed, which also helps streaming, because building fall speed costs horizontal
-speed [S4].
+**A real load on a real roof.** New York's wooden water tanks are the best small
+example of weight you can see.
 
-Each tile is several stacked zone files (ground, gameplay, and overlays per
-story act and time of day). Storefronts, "things behind glass" and crimes load
-only when the disc is otherwise idle [S3].
+| Rooftop water tank      | Figure                             | Tag       |
+| ----------------------- | ---------------------------------- | --------- |
+| Size                    | 10 to 12 ft across and high, 3.0   | S [11]    |
+|                         | to 3.7 m                           |           |
+| Water                   | about 10,000 US gallons            | S [11,12] |
+| Weight of that water    | about 38 tonnes                    | D         |
+| Which buildings have it | most over six storeys              | S [12]    |
 
-**LOD and the always-visible city.** A "low-res zone" of the whole city is
-always loaded (109 MB of models, 85 MB of textures). Generated low-poly
-"impostors" share one 4K atlas per zone. About 600,000 far objects (AC units,
-water towers, fire escapes, trees), which shape the skyline's silhouette,
-"hibernate" as 40-byte records until their zone loads [S3][S9].
+**Destruction.** Buildings do not fall by simulation in anything we read. A real
+bridge does change between games: whole in the first, broken in the next, half
+rebuilt in the third [13]. A small touch, and a reviewer picked it out.
 
-**Spider-Man 2 on PS5.** Insomniac credits the SSD with faster travel [S14].
-Mike Fitzgerald describes close, mid and far rendering layers that must
-blend without seams [S13]. Insomniac also describes 10 to 15 interlocking
-detail systems, baked impostors in the distance, and the SSD as the new limit,
-so the work goes into loading less data [S12] (read from an unofficial
-repost).
+## 4. How levels join
 
-## 3. Art direction of density at height
+- **Every roof is part of a net.** For a roof fight, the tool demanded a clear
+  path from each roof to each neighbour roof, and from each down to the pavement
+  or alley [7].
+- **Low roofs need a tall neighbour.** Flat roofs were a known weak spot of
+  earlier games in the series [10].
+- **Alleys do the small work.** The game has 1,202 of them, far more than the
+  real city, because crimes need alleys [1,3].
+- **Few doors.** You can enter only a handful of buildings [6]. One tower's
+  inside is about twice as big as its outside, hidden by camera work. It took a
+  month, so later ones got a loading screen [3].
 
-**Windows and interiors.** For the 2018 game, the inventor of "interior
-mapping" thinks the rooms behind its windows use his technique or something
-very like it. Insomniac never confirmed this [S11]. The technique casts a ray
-into a virtual box room behind the glass. Walls sit at regular spacing, so the
-cost is a few plane tests per pixel. It breaks up close and at building
-corners [S11]. For Spider-Man 2, Insomniac describes tracing rays into rooms
-through each window, picked by a window ID, with pre-baked lighting, because
-shadow maps per window were too expensive [S12]. Some windows now show office
-cubicles and living rooms [S17].
+## 5. What you see, and the light
 
-**Rooftop clutter as identity, and as a problem.** AC units, water towers and
-fire escapes are the clutter that defines the city's silhouette [S3]. Sheahan
-calls fire escapes the traversal team's "arch nemesis", but "it just didn't
-feel like New York without them" [S4]. Hanging signs and small ledges that
-were "too small to wall run on but too big to just run over" also needed
-special moves [S4].
+- **Across.** Real avenues bend a little, and extra junctions break up long runs
+  [8]. In their earlier game they avoided rectangular grids, because then a
+  street runs across the whole city with nothing to block the view [3].
+- **Down from a tower.** "You can see everything" [3]. Far buildings are simple
+  stand-ins. The 600,000 tanks, vents and fire escapes are kept, because their
+  loss shows at once in the outline [3].
+- **Up from a street.** Two walls and a strip of sky. Narrower streets put the
+  swing points higher overhead [8].
+- **Windows.** The sequel has about 32 fake rooms, stored under the ground. Each
+  window picks one by its number and is lit in advance [14].
+- **Dirt on far walls.** For the sequel they worked out where 50 years of rain
+  would leave grime under each sill, added faded wall paintings, and baked both
+  into the far buildings. The aim was to fix buildings that looked "a bit flat
+  in the distance" [14].
 
-**Lighting.** Light grids were placed procedurally [S24]: about 330 outdoor
-grids per tile, baked for 4 times of day [S3]. Reflection probes are captured
-live from the impostors, one cube face (about 1 ms) per spare frame, rather
-than stored on disc [S3]. The HDR output is tuned so the brightest areas of
-night and rain scenes stand out [S5]. Spider-Man 2 bakes lighting per time
-of day and puts nearby buildings, the ones seen from the street, first [S12].
+## 6. How it was made, in short
 
-## 4. Traversal and world together
+1. **Landmarks went down first,** then the famous roads, then everything else
+   [10].
+2. **A sketch of the whole city in one or two days,** one plain box for each
+   block. Its only question was: is this the right size to be inside? [10]
+3. **Tests with one thing changed at a time.** Block sizes side by side. One
+   endless street that grew wider and wider, to find the best width [10].
+4. **Slices of every district joined into a small test city,** to prove the
+   sizes worked everywhere before building it [10].
+5. **A rough city with true heights,** made with a tool over weeks [10]. The
+   first full map took about three months [10].
+6. Then the tool, by blocks, and hand work on top [7].
 
-**Anchors come from markup, not raycasts.** Sheahan's slides [S4] are the key
-source here.
+**Two mistakes they own up to:**
 
-- *Raycasts failed.* Insomniac first combed the world with raycasts. At
-  lines over 50 m these left 20 m gaps, so they missed flagpoles and radio
-  towers and even big parts of buildings. They were bad at finding corners
-  and could not hit trees without collision.
-- *Box volumes per building.* They switched to box volumes wrapped around
-  each building, placed by Houdini. Props such as signs and towers carry
-  their own markup in their prefab. A fast sphere-database lookup gathers the
-  nearby faces, and one final raycast runs only on the winning point.
-- *Picking a point.* The stick gives intent ("where to go, not where to
-  attach"). An ideal slope and line length turn that intent into an ideal
-  point. Candidate points on each face are scored on how the face lines up
-  with the stick, angle to input, distance from the ideal length and distance
-  from the ideal slope. The weighted sum wins.
-- *Corners and turns.* Corners get a bonus when turning, and points snap to
-  edges.
-- *Speed and bad lines.* Lines get longer at high speed. "No line" is better
-  than a bad line, because falling keeps more flow.
+- **The streets were too narrow for real life.** After about half of one of the
+  first districts was built, there was no room for the props that made it feel
+  real. The street sizes had to change and that area was redone [10].
+- **Late changes spread.** Moving one alley touched every tile around it [7].
 
-**Hidden assists that let geometry be dense.** Playtests showed that "players
-suck at managing physics" [S4]. The fixes were mostly invisible [S4]:
+**How to squeeze a real place.** They cut from the sides and it still felt like
+Manhattan. When they tried to cut from the middle, the shape and the landmarks
+broke [10]. The central park was tested at several sizes and ended between big
+and small [10,15].
 
-- The swing's pivot is moved away from the wall, so you can swing down the
-  middle of a street.
-- The pivot can secretly rise above a roof edge, so you can attach near the
-  top of a building.
-- A cone of collision checks nudges you around obstacles and damps steering
-  near gaps.
-- The line shortens itself to clear a roof ahead, and swings are kept above
-  ground "littered with cars and props".
-- Short corner wall-runs are turned back to your original heading.
-- A move takes you over a roof edge without stopping.
-- Vaults and a ladder-run move deal with fire escapes.
+## 7. What felt real and what felt fake
 
-The Ringer adds a push away from walls and no penalty for falling [S6].
+**Real**
 
-**Control over pure momentum.** Releases tuned to fixed jump heights felt
-"heavy" for nearly two years; free release with fixed gravity fixed it. Faster
-in-air turning and strong drag when pulling back let players "stick the
-landing" [S4].
+- Movement through it: "a masterclass" [16].
+- Fire escapes. The movement team hated them, but "it just didn't feel like New
+  York without them" [4].
+- Queens in the sequel, best on foot. "It feels like somewhere people might
+  live" [13].
 
-**Camera at speed.** The camera is "dragged" by a predicted player position
-rather than locked to velocity [S4]. Its pitch follows the swing arc (flatter
-on the downswing, exaggerated on the rise) and the hero moves down and then up
-the screen during a swing [S4]. Turns add a little roll, limited for motion
-sickness [S4]. Field of view and follow distance rise with speed and stay the
-same across every move. Per-move "cinematic" cameras muddled the sense of
-speed and were dropped [S4]. A FOV bump on each web shot produces a dolly-zoom
-effect that the street canyons amplify [S8].
+**Fake or weak**
 
-**Gliding in Spider-Man 2.** The Web Wings were designed to work with
-swinging, trading speed for height and back, and are meant for low areas like
-Queens [S14]. Benavidez says the wind tunnels were broken into pieces rather
-than one tunnel across the city. You ride one, get thrown out, catch an
-updraft, then swing [S15]. The first deploy input (hold the shoulder buttons
-and press Triangle) was "clunky" in playtests. A single tap made players use
-the wings far more [S16].
+- "Better seen from far above than up close and personal" [13].
+- Brooklyn read as "a beautiful, empty condo" [17]. We could read only the
+  opening of that piece.
+- Crowds as window dressing did not make anybody want to stop on the street.
+  Insomniac added people you can talk to, and wished it had started sooner [3].
+- The same few crimes over and over [16].
+- Fake rooms that show a door where a window should be, seen from the corner
+  [18].
+- Low areas are hard to swing in, so the sequel had to add gliding [19].
 
-## 5. What critics and players said
+## Take this
 
-Swinging was praised as "a masterclass in movement", while the repeated crime
-types gave "little motivation to explore" [S20]. Engadget wanted more interiors
-to enter [S19]. Ruskin says that background pedestrians alone did not make
-players want to spend time on the street. Insomniac added interactions late,
-turning one pedestrian into a full AI every 30 seconds, and says it "should have
-started on this sooner" [S3]. For Spider-Man 2, Game Informer found Brooklyn
-bland and Queens the most characterful, best seen on foot [S18]. Complex called
-the wind currents good for crossing the map, but found swinging "usually
-preferable" to gliding [S21]. Insomniac's own usability tests found the first
-swing build left players feeling they lacked control, even though it worked "as
-intended" [S4].
+Sizes are ours (J) unless marked.
 
-## 6. Lessons for Nine Dragon
+1. **A street you can furnish.** 9 to 12 m between walls: 3 m for people each
+   side, with stalls, signs and stoops in it, and a lane between. Test it with
+   the props in, not empty.
+2. **The roof net.** Every roof people use has at least 8 x 8 m clear (S), two
+   other roofs within 40 m and 20 m up or down (S), and one way down to a
+   street.
+3. **A low roof always has a tall neighbour,** at least three storeys higher.
+4. **The water tank on its roof.** 3.7 m across, 3.7 m tall, 38 tonnes full, on
+   four steel legs that stand on walls and not on bare roof.
+5. **Narrow house lots.** 6 to 7.6 m wide (S), so a 60 m block has eight to ten
+   different fronts.
+6. **The widening street test.** Build one street from 3 to 20 m wide, walk it,
+   pick the width. Do the same for storey height and for the drop below a
+   bridge.
+7. **The floating-things scan,** run after every change, on all props, stairs
+   and bridges.
+8. **Rain dirt on far walls,** and roof clutter kept in the far view.
+9. **A one-day sketch of the whole cube** in plain boxes, to feel its size.
 
-1. **Generate grapple markup from the same generator as the geometry.**
-   Wrap each mass in box volumes and bundle anchor points into the sign, mast
-   and balcony prefabs. Pick the target by scoring candidates on stick
-   intent, ideal slope, ideal length and a corner bonus, then confirm with
-   one raycast. Do not scan with raycasts. Evidence: [S4]. On a phone,
-   scoring a few dozen cached volumes is cheaper than many raycasts
-   (inference).
-2. **Make the gaps narrower than the line.** Insomniac narrowed streets to
-   keep anchors high and steep [S6], and its lines often exceed 50 m [S4].
-   For the cube, cut many canyons, light-wells and shafts of about 15 to 40 m,
-   with anchors overhead, rather than one huge round void (inference). The
-   Dragon's Throat looks like the Central Park problem (inference): open
-   space with nothing overhead, which Insomniac resized in tests and gave
-   tree and lamp-post anchors [S7].
-3. **Give each height band its own movement.** Manhattan's districts give
-   wide high swings in the Financial District, street-following in Hell's
-   Kitchen, and tree anchors in the park [S7]. Low areas are handed to
-   gliding [S14]. Bands in the stack should differ in the same way, with
-   dense grapple canyons, open atria for gliding and vertical freefall
-   shafts, instead of nine identical slabs (inference).
-4. **Build glide routes in pieces that hand back to the grapple.** Wind
-   tunnels were broken up so that a tunnel feeds an updraft, which feeds a
-   swing [S15]. Umbrella updraft shafts should end near anchor-rich walls
-   (inference).
-5. **Ship the invisible assists.** Offset the pivot from walls, raise the
-   pivot above edges, shorten the line to clear obstacles, keep the player
-   off the floor, fix short corner wall-runs, and add a vault and
-   mantle-over-edge move [S4]. A dense megablock full of balconies and pipes
-   will need all of them (inference). Treat "no line" as better than a bad
-   line [S4].
-6. **Set streaming cells and speed caps together.** Insomniac derived its
-   tile size and load policy from hero speed and capped speed to match [S3]
-   [S4]. In three.js, use 3D cells (say 64 m cubes) loaded ahead along the
-   velocity. Keep the whole cube as an always-loaded low-detail shell and
-   draw far props as lightweight instanced records, as with the "low-res
-   zone" and the hibernated objects [S3] (inference for our sizes). Cap
-   freefall and glide speed to what the cells can load.
-7. **Fake interiors with a shader.** Use interior mapping (one box-room
-   ray per pixel, a room atlas chosen by window ID) for a megablock with
-   millions of windows [S11][S12]. Bake lighting into the room atlas rather
-   than shadowing rooms [S12]. Avoid corner rooms and close-up views [S11].
-8. **One camera model for every move.** Field of view and follow distance
-   should rise with speed, pitch should follow the arc, roll should be small,
-   and the camera should be dragged rather than locked to velocity [S4].
-   This matters most on a small phone screen, where speed cues are all
-   there is (inference).
-9. **Procedural first pass, hand-authored landmarks, tags and validation.**
-   Lock the high-dependency layers (the core, the main shafts) early. Tag
-   generated content and keep a validation scan that flags anchors inside
-   walls or floating [S1][S2].
-10. **Give the floor of every band a reason to stop.** Background crowds were
-    not enough to keep players on the street, and repeated activities wore
-    thin [S3][S20]. Each band needs places and interactions worth landing
-    for, not just a surface to cross (inference).
+## Don't take this
 
-**Avoid:** one big round void (lesson 2). Uniform heights with nothing above
-the player: Queens needed wings because it had few tall buildings [S14].
-Long straight sightlines that defeat streaming [S3]. A different camera for
-each move [S4]. Content that exists only to be crossed [S18][S20].
+- A speed that crosses the city in 16 seconds.
+- One ground with nothing under it.
+- Doors that never open. A walking hero is close to them all day.
+- Crowds as wallpaper.
+- Long straight streets that show the far edge.
+- Street sizes chosen before anybody has put a stall in one.
 
-**Not found:** the content of Jason Hickey's environment-art talk, Santiago's
-and Sheahan's GDC 2024 slides, any Insomniac statement on using landmarks for
-wayfinding, Spider-Man 2 streaming figures, and official confirmation of the
-2018 interior technique.
+## If one main support were blown out
+
+The game never does this, so the results are judgement. The method comes from a
+real design standard, which removes one support at a time and asks if the rest
+can carry the load [20].
+
+| Blow out                    | What should happen                        |
+| --------------------------- | ----------------------------------------- |
+| One leg of a full roof tank | The tank tips and drops 38 tonnes on the  |
+|                             | roof. It goes through at least one floor, |
+|                             | and water runs down the stairs            |
+| A shared wall between two   | Floors on both sides of it lose an end    |
+| narrow houses               | and fall in, roof to ground. The next     |
+|                             | houses stand, with a raw side showing     |
+| A corner column of a steel  | The corner bays droop. The frame hangs on |
+| frame tower                 | from above. A second blast nearby drops   |
+|                             | the corner                                |
+| A fire escape's top fixing  | It peels off the wall and hangs from the  |
+|                             | lower ones. The house is unharmed         |
+| One pier of a bridge        | Two spans fall. It stays broken, and the  |
+|                             | city lives round it, as in the sequel     |
+
+## Checked
+
+Checked on 21 December 2026. 38 pages tried, and 9 would not load. We also read
+both slide decks, the 2019 paper, and the captions of three talks.
+
+**Corrected**
+
+- "Real Manhattan has 7 alleys" was a joke about Lower Manhattan in the talk. It
+  is no longer used as a survey figure.
+- 6 x 3 km is the outer box. The tiles come to about 13 km².
+- "Five times" the previous game is only in an event blurb. The engine lead says
+  a little over six times. The figure is dropped.
+- "256 staff" is now not used. The talk says about 250, across several projects.
+- Avoiding rectangular grids was about their earlier game. Manhattan was laid
+  out on squares, because New York is a grid.
+- The roof-fight space differs between two Insomniac sources. Both are given.
+- The praise for Queens and the "bland" remark come from one writer. The remark
+  covers most of the series, not only Brooklyn.
+- Long lessons on grapple scoring and camera were cut. They suit a swinging
+  hero. The slides still hold them [4].
+- Lessons built on nine slabs and a round hole are gone.
+
+**Added.** Insomniac's own level-design talk [10], which the old note had
+missed. It gives the method, the width test, the street mistake and how to
+squeeze a city. Also the size tables, the vertical line, the roof tank and the
+support test.
+
+**Could not confirm.** Any street width, storey height or building height in the
+game. Numbers shown only on slides in the talks, because we read captions.
+
+**Replaced or dropped.** The engine talk's slides are gone from the web (404),
+so the video is cited. Kotaku Australia (404) and Artdaily (login page) are
+dropped. The Digital Foundry interview blocks reading (403), so a repost is
+cited.
 
 ## Sources
 
-- [S1] Santiago, "Procedurally Crafting Manhattan for Marvel's Spider-Man",
-  GDC 2019 slides:
-  https://media.gdcvault.com/gdc2019/presentations/santiago_david_procedurally_crafting_manhattan.pdf
-  (Vault: https://gdcvault.com/play/1025765)
-- [S2] Santiago, "Procedural System Assisted Authoring of Open-World Content
-  for Marvel's Spider-Man", SIGGRAPH 2019:
-  https://history.siggraph.org/wp-content/uploads/2022/09/2019-Talks-Santiago_Procedural-System-Assisted-Authoring.pdf
-- [S3] Ruskin, "Marvel's Spider-Man: A Technical Postmortem", GDC 2019
-  slides, linked from
-  http://web.archive.org/web/20200823225217/http://crashworks.org/gdc19/
-  (Vault: https://www.gdcvault.com/play/1026496/-Marvel-s-Spider-Man)
-- [S4] Sheahan, "Concrete Jungle Gym: Building Traversal in Marvel's
-  Spider-Man", GDC 2019 slides with notes:
-  https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf
-  (video: https://www.youtube.com/watch?v=OEaGEaCUq3g)
-- [S5] PlayStation Blog, "Insomniac Interview: The Tech Behind Marvel's
-  Spider-Man":
-  https://blog.playstation.com/2018/09/06/insomniac-interview-the-tech-behind-marvels-spider-man
-- [S6] The Ringer, "How Marvel's Spider-Man Has Captivated the Masses":
-  https://theringer.com/2018/9/24/17895602/marvels-spider-man-swing-success
-- [S7] Game Developer, "Making Insomniac's Spider-Man do what a spider can":
-  https://www.gamedeveloper.com/design/making-insomniac-s-i-spider-man-i-do-what-a-spider-can
-- [S8] Siraudin, "The almost unintentional dolly of Insomniac's Spidercam":
-  https://jbsiraudin.github.io/blog/spiderman-dolly/
-- [S9] Halperin, Santiago, Bezrati, "Spider-Man IG-Impostors", SIGGRAPH Asia
-  2018:
-  https://sa2018.siggraph.org/en/attendees/technical-briefs/session/184/details.htm
-- [S10] 80 Level, "Spider-Man: a deep dive into the look creation of
-  Manhattan":
-  https://80.lv/articles/spider-man-a-deep-dive-into-the-look-creation-of-manhattan
-- [S11] van Dongen, "Interior Mapping: real rooms without geometry":
-  https://joostdevblog.blogspot.com/2018/09/interior-mapping-real-rooms-without.html
-- [S12] Digital Foundry tech interview, Spider-Man 2 (unofficial repost):
-  https://gamernet.pages.dev/posts/inside-marvels-spider-man-2-the-digital-foundry-tech-interview
-- [S13] "Insomniac Tells Us How Spider-Man 2's New York Got Bigger And
-  Better":
-  https://www.yahoo.com/lifestyle/insomniac-tells-us-spider-man-095420586.html
-- [S14] PlayStation, "What's new in Marvel's Spider-Man 2":
-  https://www.playstation.com/en-vn/games/marvels-spider-man-2/whats-new-in-marvels-spider-man-2/
-- [S15] Kotaku Australia, Benavidez on wind tunnels (read via a search
-  excerpt; the page returned 404 when fetched):
-  https://www.kotaku.com.au/?p=1335453
-- [S16] Game Developer, "How Spider-Man 2's traversal physics sling a faster
-  superhero fantasy":
-  https://www.gamedeveloper.com/programming/how-spider-man-2-s-traversal-physics-sling-a-faster-superhero-fantasy
-- [S17] Artdaily, "Spider-Man 2's New York is a web of skyscrapers and
-  brownstones":
-  https://artdaily.com/news/162146/Spider-Man-2-s-New-York-is-a-web-of-skyscrapers-and-brownstones
-- [S18] Game Informer, "How Insomniac updated New York City in Spider-Man 2":
-  https://www.gameinformer.com/2023/10/20/how-insomniac-updated-new-york-city-in-spider-man-2
-- [S19] Engadget, "New York shines in Sony's new Spider-Man game":
-  https://www.engadget.com/2018-09-07-spider-man-ps4-game-new-york-city.html
-- [S20] The Next Web review:
-  https://thenextweb.com/news/marvels-spider-man-is-a-web-slinging-good-time-with-one-annoying-flaw
-- [S21] Complex, Spider-Man 2 review:
-  https://www.complex.com/pop-culture/a/kevin-wong/marvel-spider-man-2-review
-- [S23] GDC Vault, Santiago, "Procedural Tool Development for Marvel's
-  Spider-Man 2" (2024):
-  https://gdcvault.com/play/1034803/Technical-Artist-Summit-Procedural-Tool
-- [S24] Game Developer, Halperin procedural lighting tools video:
-  https://gamedeveloper.com/programming/video-dive-into-i-marvel-s-spider-man-i-procedural-lighting-tools
-- [S25] GDC 2024 schedule, Sheahan, "Higher, Faster, Farther":
-  https://schedule.gdconf.com/session/higher-faster-farther-evolving-traversal-in-marvels-spider-man-2/900249
+1. David Santiago, "Procedurally Crafting Manhattan", GDC 2019, slides:
+   https://media.gdcvault.com/gdc2019/presentations/santiago_david_procedurally_crafting_manhattan.pdf
+2. Santiago, "Procedural System Assisted Authoring", SIGGRAPH 2019:
+   https://history.siggraph.org/wp-content/uploads/2022/09/2019-Talks-Santiago_Procedural-System-Assisted-Authoring.pdf
+3. Elan Ruskin, "A Technical Postmortem", GDC 2019, video (captions):
+   https://www.youtube.com/watch?v=KDhKyIZd3O8
+4. Doug Sheahan, "Concrete Jungle Gym", GDC 2019, slides with notes:
+   https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf
+5. PlayStation Blog, the tech behind the game:
+   https://blog.playstation.com/2018/09/06/insomniac-interview-the-tech-behind-marvels-spider-man
+6. Engadget, New York in the game:
+   https://www.engadget.com/2018-09-07-spider-man-ps4-game-new-york-city.html
+7. Santiago's talk, video (captions):
+   https://www.youtube.com/watch?v=4aw9uyj9MAE
+8. The Ringer, how the game captivated players:
+   https://theringer.com/2018/9/24/17895602/marvels-spider-man-swing-success
+9. Wikipedia, the 1811 plan of Manhattan:
+   https://en.wikipedia.org/wiki/Commissioners%27_Plan_of_1811
+10. Josue Benavidez, "Building New York: It's Still Just Level Design", GDC talk,
+    video (captions): https://www.youtube.com/watch?v=Bix1nLgneR4
+    (Vault: https://gdcvault.com/play/1025886/Level-Design-Workshop-Building-New)
+11. Journal of Light Construction, "Watering Manhattan":
+    https://www.jlconline.com/how-to/watering-manhattan_o/
+12. amNewYork, New York's water towers:
+    https://www.amny.com/real-estate/water-towers-nyc-s-misunderstood-icons-1-6982696/
+13. Game Informer, how the city changed for the sequel:
+    https://www.gameinformer.com/2023/10/20/how-insomniac-updated-new-york-city-in-spider-man-2
+14. Digital Foundry interview on the sequel, repost:
+    https://icon-era.com/threads/inside-marvels-spider-man-2-the-digital-foundry-tech-interview.6815/
+15. Game Developer, Ryan Smith on districts and the park:
+    https://www.gamedeveloper.com/design/making-insomniac-s-i-spider-man-i-do-what-a-spider-can
+16. The Next Web review:
+    https://thenextweb.com/news/marvels-spider-man-is-a-web-slinging-good-time-with-one-annoying-flaw
+17. Aftermath, on Brooklyn in the sequel (part paywalled):
+    https://aftermath.site/spider-man-2s-brooklyn-is-a-beautiful-empty-condo/
+18. Joost van Dongen, rooms without geometry:
+    https://joostdevblog.blogspot.com/2018/09/interior-mapping-real-rooms-without.html
+19. PlayStation, what is new in the sequel:
+    https://www.playstation.com/en-vn/games/marvels-spider-man-2/whats-new-in-marvels-spider-man-2/
+20. UFC 4-023-03, Design of Buildings to Resist Progressive Collapse:
+    https://www.wbdg.org/FFC/DOD/UFC/ufc_4_023_03_2009_c4.pdf

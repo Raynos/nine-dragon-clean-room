@@ -1,0 +1,21 @@
+// node shot.mjs <out-prefix> <query> <script-name> : opens the page in real Chrome, runs one scenario, saves frames and numbers
+import { createRequire } from 'node:module';
+import { writeFileSync, mkdirSync } from 'node:fs';
+const require = createRequire(process.env.PLAYWRIGHT_PACKAGE_JSON);
+const { chromium } = require('playwright');
+const [, , out, query = '', scene = 'fall', page0 = 'index.html'] = process.argv, here = import.meta.dirname, phone = /tier=phone/.test(query), slow = Number(/cpu=(\d+)/.exec(query)?.[1] ?? 1);
+mkdirSync(here + '/out', { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-precise-memory-info'] });
+const ctx = await browser.newContext(phone ? { viewport: { width: 402, height: 874 }, deviceScaleFactor: 3 } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+const page = await ctx.newPage(), errs = [];
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text().slice(0, 300)); }); page.on('pageerror', (e) => errs.push('PAGE ' + e.message.slice(0, 500)));
+await page.goto(`http://localhost:5199/${page0}?${query}`);
+await page.waitForFunction(() => document.title === 'ready', null, { timeout: 40000 }).catch(() => errs.push('never ready'));
+if (errs.length) console.log(errs.slice(0, 8).join('\n'));
+const cdp = await ctx.newCDPSession(page); if (slow > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow });
+const snap = (n) => page.screenshot({ path: `${here}/out/${out}-${n}.png` });
+const { default: scenes } = await import('./scenes.mjs');
+const r = await scenes[scene]({ page, snap, out, here });
+writeFileSync(`${here}/out/${out}.json`, JSON.stringify(r, null, 1)); console.log(JSON.stringify(r.show ?? r, null, 1).slice(0, 5000));
+if (errs.length) console.log('console:', [...new Set(errs)].slice(0, 6).join('\n'));
+await browser.close();
