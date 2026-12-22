@@ -290,6 +290,28 @@ describe('the edge', () => {
 });
 
 describe('dying', () => {
+  it('whoever hammers on the keys as he dies stands still when he is back, and does not run off again', () => {
+    for (const key of ['jump', 'dodge', 'grapple', 'none'] as const) for (const holds of [false, true]) {
+      const d = yard.drops[1], h = over(d, 'bare', 4), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })), what = `${key}, ${holds ? 'stick and sprint held' : 'stick let go'}`; h.hero.umbrella = false;
+      const tick = () => { const pace = h.hero.pace; h.tick(); back.tick(M.tick / pace); };
+      h.stick(0, 1); h.pad.press('sprint'); for (let n = 0; n < 60 * 14 && !h.hero.dead; n++) tick(); expect(h.hero.dead, what).toBe(true);
+      if (!holds) { h.stick(0, 0); h.pad.release('sprint'); }
+      for (let n = 0; n < 60 * 3 && h.hero.dead; n++) { if (key !== 'none' && n % 5 === 0) h.pad.tap(key); tick(); } expect(h.hero.dead, what).toBe(false);
+      const at = { ...h.hero.pos }; for (let n = 0; n < 50; n++) tick(); const p = h.hero.pos;
+      expect(p.y, what).toBeGreaterThan(at.y - 0.3); if (!holds) expect(Math.hypot(p.x - at.x, p.y - at.y, p.z - at.z), what).toBeLessThan(0.1); h.remove();
+    }
+  });
+  it('off a strip too narrow to stand on he comes back by his hands, close by; and dead again from there, on his last true spot', async () => {
+    // a wall with a strip 20 cm deep along it, 60 m up, and a roof 40 m over that, 25 m off
+    const h = new Hands(await bare([floor(0), box(0, 50, 5, 40, 50, 5), box(0, 59.9, -0.1, 40, 0.1, 0.1), box(0, 50, -30, 5, 50, 5)]), { x: 0, y: 100.05, z: -30 }, {}, 0), { hero } = h, back = new Back(hero, () => ({ at: { x: 0, y: 100.05, z: -30 }, facing: 0 })); hero.umbrella = false;
+    const tick = () => { const pace = hero.pace; h.tick(); back.tick(M.tick / pace); }, die = () => { hero.die(60); for (let n = 0; n < 60 * 4 && hero.dead; n++) tick(); expect(hero.dead).toBe(false); };
+    for (let n = 0; n < 40; n++) tick();
+    const strip = { x: 6, y: 60, z: -0.15 }; hero.teleport({ x: 6, y: 58, z: -3 }); Object.assign(back.left.at, strip); h.stick(0, -1); h.pad.press('sprint');
+    die(); for (let n = 0; n < 60; n++) tick();
+    expect(hero.st).toBe('hang'); expect(Math.hypot(hero.pos.x - strip.x, hero.pos.y - strip.y, hero.pos.z - strip.z)).toBeLessThan(4);
+    Object.assign(back.left.at, strip); h.stick(0, 0); die();
+    expect(hero.grounded).toBe(true); expect(hero.pos.y).toBeGreaterThan(99); h.remove();
+  });
   it('20 deaths: he has his legs again within 3 s, within 10 m of where he left the ground, with nothing lost', () => {
     const d = yard.drops[1], h = over(d, 'bare', 9); h.hero.umbrella = false;
     const back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 }));

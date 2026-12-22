@@ -4,7 +4,7 @@ import type { Vec } from '../core/hook';
 import { findOpenGround, isOpenGround, onPlatform } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { Climber } from './climber';
-import { fits } from './feel-walls';
+import { fits, type Lip } from './feel-walls';
 import { N } from './numbers';
 
 interface Spot { at: Vec; facing: number; /** metres of floor all round him before a deadly edge */ room: number }
@@ -29,6 +29,8 @@ export class Back {
   private readonly spots: Spot[] = [];
   /** where his hands last pulled him up to: he can stand there, even if there is no open ground */
   private pulled: Vec | null = null;
+  /** he came back hanging, and has found no floor since: the next time it is his last true spot, or he would die there for ever */
+  private hung = false;
   private t = 0;
   private dead = -1;
 
@@ -36,7 +38,7 @@ export class Back {
 
   /** he was put somewhere on purpose */
   placed(): void {
-    this.spots.length = 0; this.pulled = null;
+    this.spots.length = 0; this.pulled = null; this.hung = false;
     this.dead = -1; this.black = 0;
     Object.assign(this.left.at, this.hero.pos); this.left.hp = this.hero.vital.hp;
   }
@@ -69,12 +71,13 @@ export class Back {
     // (not on an awning: it may not be there when he comes back)
     if (h.catches.softOf(phys.cast(p.x, p.y + 0.3, p.z, 0, -1, 0, 0.8)?.collider)) return;
     const room = ROOMS.find((r) => WAYS.every(([x, z]) => !h.catches.deadly(p.x + x * r, p.y, p.z + z * r))) ?? 0;
+    this.hung = false;
     this.spots.push({ at: { ...p }, facing: h.facing, room });
     if (this.spots.length > KEEP) this.spots.shift();
   }
 
   /** the best of the spots near where he left the ground: with floor all round it, then the latest */
-  choose(): { at: Vec; facing: number } {
+  choose(): { at: Vec; facing: number; lip?: Lip } {
     const away = (s: Spot) => Math.hypot(s.at.x - this.left.at.x, s.at.y - this.left.at.y, s.at.z - this.left.at.z);
     const near = this.spots.filter((s) => away(s) < N.backWithin - 0.5);
     for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).at(-1); if (s) return s; }
@@ -89,6 +92,9 @@ export class Back {
     if (up && Math.hypot(up.x - at.x, up.y - at.y, up.z - at.z) < N.backWithin - 0.5) return { at: up, facing: this.hero.facing };
     const foot = this.footing(at);
     if (foot) return { at: foot, facing: this.hero.facing };
+    // only a strip his feet brushed on the way, with nothing to stand on: by his hands
+    const lip = this.hung ? null : this.hero.lipNear(at);
+    if (lip) return { at: { x: lip.x, y: lip.y, z: lip.z }, facing: this.hero.facing, lip };
     return this.spots.at(-1) ?? this.start();
   }
   /** The nearest place round `at`, where he stood a moment before, with floor under both his feet and room for him: a rim or a
@@ -103,9 +109,10 @@ export class Back {
     return null;
   }
   private back(): void {
-    const h = this.hero, to = this.aboard?.() ?? this.choose();
+    const h = this.hero, to: { at: Vec; facing: number; lip?: Lip } = this.aboard?.() ?? this.choose(), hp = Math.max(this.left.hp, N.backHealth * h.vital.max);
     h.catches.mend();
-    h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, Math.max(this.left.hp, N.backHealth * h.vital.max));
+    if (to.lip) { this.hung = true; h.reviveOn(to.lip, hp); }
+    else h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, hp);
     this.took = this.dead;
     this.dead = -1;
     this.calm = N.backCalm;

@@ -103,6 +103,7 @@ export const MOVES = {
   worldEnd: start(-300, 'm', 'lower than anything is built: whoever falls past it is off the end of the world'),
   backWithin: start(10, 'm', 'plan: of where he left the ground'),
   backHealth: start(0.5, 'x', 'plan: at least this'),
+  backSteady: start(1, 's', 'just back from the dead he stops at an edge, even with sprint still held'),
   backCalm: start(2, 's', 'plan: foes hold off'),
 
   // ---- the camera in a fall

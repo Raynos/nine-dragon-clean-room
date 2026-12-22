@@ -15,6 +15,7 @@ import { N } from './numbers';
 
 const DT = M.tick;
 const COS = (deg: number) => Math.cos((deg * Math.PI) / 180);
+const KEYS: readonly MoveAction[] = ['jump', 'dodge', 'grapple', 'sprint'];
 /** every way round him, for hands that take whatever goes by */
 const ROUND = Array.from({ length: 8 }, (_, i) => [Math.sin((i * Math.PI) / 4), Math.cos((i * Math.PI) / 4)] as const);
 
@@ -71,6 +72,8 @@ export class Climber extends Mover {
   /** walls run on since he last stood or held on */
   private ran: { nx: number; nz: number; x: number; z: number }[] = [];
   private noHands = 0;
+  /** so long he is only just back from the dead (s) */
+  private woke = 0;
   private noWall = 0;
   /** the jump that is held now took him off a wall or a hold: it opens no umbrella */
   private spent = false;
@@ -144,7 +147,20 @@ export class Climber extends Mover {
     this.rested(p.y);
   }
   /** alive again, here */
-  revive(p: Vec, facing: number, hp: number): void { this.vital.hp = hp; this.teleport(p, facing); }
+  revive(p: Vec, facing: number, hp: number): void { this.vital.hp = hp; this.teleport(p, facing); this.woke = N.backSteady; }
+  /** alive again, hanging from this lip */
+  reviveOn(lip: Lip, hp: number): void { this.revive(this.hangAt(lip), Math.atan2(-lip.nx, -lip.nz), hp); this.lip = lip; this.grounded = false; this.enter('hang'); }
+  /** the nearest lip round `p`, where he brushed a strip too narrow to stand on, that he can hang from: on nothing that moves or gives way */
+  lipNear(p: Vec): Lip | null {
+    const { phys } = this.place;
+    for (let r = 0.2; r <= 3; r += 0.4) for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8, x = Math.sin(a), z = Math.cos(a), feet = { x: p.x - x * (r + M.bodyRadius), y: p.y - N.hangDrop, z: p.z - z * (r + M.bodyRadius) };
+      if (!fits(phys, feet.x, feet.y, feet.z)) continue;
+      const lip = findLip(phys, feet, x, z, N.hangDrop - 0.5, N.hangDrop + 0.5, r + N.handOut);
+      if (lip && lip.collider.parent()?.isFixed() !== false && !this.catches.softOf(lip.collider) && !this.noRoom(lip, true) && !this.floorUnder(lip)) return lip;
+    }
+    return null;
+  }
   /** out of the fall and the slow time: he is held, and everything he has in the air is his again */
   private rested(y: number): void {
     this.fall.held(y);
@@ -154,8 +170,9 @@ export class Climber extends Mover {
 
   // ---------------------------------------------------------------- one tick
   override tick(c: Controls, look: Look): void {
-    if (this.dead) { this.stT += DT; return; }
-    this.noHands -= DT; this.noWall -= DT; this.asked -= DT;
+    // (what he presses while he is dead is gone: he would leap off again the moment he stands)
+    if (this.dead) { this.stT += DT; for (const a of KEYS) c.consume(a); return; }
+    this.woke -= DT; this.noHands -= DT; this.noWall -= DT; this.asked -= DT;
     const held = c.heldFor('jump');
     if (!c.isHeld('jump') || held < this.heldWas || this.grounded || this.drop > N.ledgeByItself) this.spent = false;
     if (!c.isHeld('jump') || held < this.heldWas) this.jumpsWas = this.jumps;
@@ -339,7 +356,7 @@ export class Climber extends Mover {
     this.edge = null;
     if (!this.grounded || (this.st !== 'move' && this.st !== 'dodge' && this.st !== 'stun')) return;
     const v = this.vel, s = Math.hypot(v.x, v.z), p = this.pos;
-    if (this.st === 'move' && !this.wasDriven && (this.sprinting || (this.onFoot >= N.edgeRun && s > M.walkSpeed * 1.3))) return;
+    if (this.st === 'move' && !this.wasDriven && this.woke <= 0 && (this.sprinting || (this.onFoot >= N.edgeRun && s > M.walkSpeed * 1.3))) return;
     // standing at it, with the stick still over the drop
     const pl = Math.hypot(this.push.x, this.push.z), use = s > 0.05 ? { x: v.x / s, z: v.z / s } : pl > 0.1 ? { x: this.push.x / pl, z: this.push.z / pl } : null;
     if (!use) return;
