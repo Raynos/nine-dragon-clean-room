@@ -103,5 +103,6 @@
   "yat": { "name": "Yat" },
   "nin": { "name": "Nin" },
   "yat-mother": { "name": "Mother" },
-  "yat-father": { "name": "Father" }
+  "yat-father": { "name": "Father" },
+  "m20-stair-woman": { "name": "Woman" }
 }
