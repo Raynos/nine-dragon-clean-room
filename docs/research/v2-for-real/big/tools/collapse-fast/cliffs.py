@@ -15,10 +15,11 @@ SPAN   over air in the middle, on rock at both ends: an arch or a beam from bank
 BOLTED feet, brackets on a cliff's face, hang over by design. They are listed by themselves: their bolts need the sum by hand, not this one.
 The ground is drawn on a grid of 2 m, so an edge is known to about 1 m.
 NOT SEEN: rooms and tunnels under a foot, beams let into the rock, props that lean, and what the wind adds."""
-import collections, json, math, os, sys
+import collections, json, math, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 SAG, ENOUGH, FAR, N = .6, .5, 12., 9
+OWED = {r'rise\..*\.st_heel\d+': 'cast into a slot in the cliff, 2 m deep and a storey high. What the slot rests on is a sum the stairs helper owes'}      # neither fine nor a fault. Out of here as soon as the drawing says bolts= or cliff=
 SIDE = ('raker', 'anchor', 'truss', 'flight', 'stair', 'ground', 'archfoot')
 
 
@@ -62,7 +63,7 @@ def look(P, height, load, real=None):
                 if m.any(): e = float(T[int(m.argmax())]); best = max(best or (-1.,), (wedge(kn, B, e, float(d.max()), w), e, float(d.max())))
         over = float(air.mean())
         if not over and (best is None or best[0] <= ENOUGH): continue
-        out.append(dict(id=q['id'], g=q.get('g', ''), own=q.get('own', '?'), kind=q['kind'], over=over, deep=float(drop.max()), middle=bool(air[N*N//2]), kN=kn, kPa=kn/(L*D), edge=best[1] if best else None, hold=best[0] if best else 0., fall=best[2] if best else 0., near=bool(best and best[0] > ENOUGH), span=span, asked=q['id'] in real, other=len(on)-1, bolted=bool(q.get('cliff') or q.get('bolts') or q.get('anchor')), at=[round(v, 1) for v in q['c']], size=[round(v, 1) for v in q['size']]))
+        out.append(dict(id=q['id'], g=q.get('g', ''), own=q.get('own', '?'), kind=q['kind'], over=over, deep=float(drop.max()), middle=bool(air[N*N//2]), kN=kn, kPa=kn/(L*D), edge=best[1] if best else None, hold=best[0] if best else 0., fall=best[2] if best else 0., near=bool(best and best[0] > ENOUGH), span=span, asked=q['id'] in real, other=len(on)-1, owed=next((t for r, t in OWED.items() if re.fullmatch(r, q['id'])), ''), bolted=bool(q.get('cliff') or q.get('bolts') or q.get('anchor')), at=[round(v, 1) for v in q['c']], size=[round(v, 1) for v in q['size']]))
     return sorted(out, key=lambda q: -q['kN'])
 
 
@@ -75,7 +76,8 @@ def check():
     for what, x, kN, hill, want in (('heavy, well back', -14., 40000., cliff, None), ('light, flush with the lip', -4., 4000., cliff, None), ('heavy, flush with the lip', -4., 100000., cliff, (0, True)), ('a third over, light', -1.4, 4000., cliff, (1, False)), ('heavy, 3 m from a step of 2 m', -7., 40000., step, None)):
         q = dict(id='foot', kind='foundation', on=['rock'], c=(x, 101., 0.), size=(8., 2., 8.), yaw=0.); r = look([q], hill, dict(foot=kN)); got = (int(r[0]['over'] > .2), r[0]['near']) if r else None; ok = got == want; bad += not ok; print(f'{what}: {say(r[0]) if r else "not listed"}', '' if ok else '  WRONG')
     r = look([dict(id='foot', kind='foundation', on=['rock'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=90., cliff=('W', 1.))], cliff, dict(foot=4000.)); ok = bool(r) and r[0]['bolted'] and r[0]['over'] > .2; bad += not ok; print('the third over again, turned and bolted:', 'bolted' if ok else 'WRONG')
-    gap = lambda x, z: np.where(np.abs(np.asarray(x)) < 12, 40., 100.); r = look([dict(id='arch', kind='arch', on=['rock'], c=(0., 101., 0.), size=(34., 2., 4.), yaw=0.)], gap, dict(arch=4000.)); ok = bool(r) and r[0]['span']; bad += not ok; print('an arch from bank to bank:', 'a span' if ok else 'WRONG'); print(bad, 'wrong'); return bad
+    gap = lambda x, z: np.where(np.abs(np.asarray(x)) < 12, 40., 100.); r = look([dict(id='arch', kind='arch', on=['rock'], c=(0., 101., 0.), size=(34., 2., 4.), yaw=0.)], gap, dict(arch=4000.)); ok = bool(r) and r[0]['span']; bad += not ok; print('an arch from bank to bank:', 'a span' if ok else 'WRONG')
+    heel = dict(id='rise.W1.0.st_heel1', kind='wall', on=['rock'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=0.); r = [look([q], cliff, {heel['id']: 4000.})[0] for q in (heel, dict(heel, bolts=[1]))]; ok = bool(r[0]['owed']) and not r[0]['bolted'] and r[1]['bolted']; bad += not ok; print('a heel in a slot, without and with bolts drawn:', 'owed, then bolted' if ok else 'WRONG'); print(bad, 'wrong'); return bad
 
 
 def main(folder, out=None, storm=None):
@@ -84,7 +86,7 @@ def main(folder, out=None, storm=None):
     if storm and name not in os.path.basename(storm): sys.exit(f'the run {storm} does not hold the id of this city, {name}, in its name')
     L = look(P, lambda x, z: height(x, z)[0], loads(P), pushed(storm) if storm else None)
     feet = sum('rock' in (q.get('on') or ()) and q['kind'] not in SIDE and not any(q.get(k) for k in ('peg', 'pend', 'seg', 'ends3', 'ends')) for q in P); print(f'city {name}: {feet} feet and bases on rock looked at, of {len(P)} pieces')
-    for what, sel in (('OVER, part of it hangs over air', lambda q: not q['bolted'] and q['over'] > 0 and not q['span']), ('NEAR, wholly on rock but too near the edge for its load', lambda q: not q['bolted'] and not q['over'] and q['near']), ('SPAN, from bank to bank', lambda q: not q['bolted'] and q['span']), ('BOLTED, only counted', lambda q: q['bolted'])):
+    for what, sel in (('OVER, part of it hangs over air', lambda q: not q['bolted'] and q['over'] > 0 and not q['span'] and not q['owed']), ('NEAR, wholly on rock but too near the edge for its load', lambda q: not q['bolted'] and not q['over'] and q['near'] and not q['owed']), ('SPAN, from bank to bank', lambda q: not q['bolted'] and q['span'] and not q['owed']), ('SLOT, a sum is owed', lambda q: not q['bolted'] and bool(q['owed'])), ('BOLTED, only counted', lambda q: q['bolted'])):
         l = [q for q in L if sel(q)]; print(f"\n{what}: {len(l)}, {dict(collections.Counter(q['own'] for q in l))}; more than a third over: {sum(q['over'] > 1/3 for q in l)}"); [print('  ', say(q)) for q in l[:12 if what[0] in 'ON' else 4]]
     if out: json.dump(dict(city=name, feet=L), open(out, 'w'))
 
