@@ -18,6 +18,8 @@ export const BOX = {
   cone: 0.6, touch: 2.6,
   /** the one he has now is let go only for one that is meant this much more (rad) */
   stays: 0.2,
+  /** one outside the picture is offered only when there is none in it: more than any angle (rad) */
+  unseen: 10,
   /** let go, it runs back this much faster than it filled */
   back: 2,
   /** something may pass between for this long (s) */
@@ -50,6 +52,8 @@ export class Box {
   /** the drone that fights for him */
   taken: Taken | null = null;
   asking = false;
+  /** is this in the picture? The view says (view.ts); `now`: it is the one he has already. Without a view all of it is */
+  sight: ((at: Vec, now: boolean) => boolean) | null = null;
   private lost = 0;
   /** a blow has landed: he has to press again */
   private again = false;
@@ -86,7 +90,7 @@ export class Box {
   }
   private pick(look: Look): Machine | null {
     let best: Machine | null = null, bs = Infinity;
-    for (const m of this.all()) { const s = this.off(m, look) - (m === this.on ? BOX.stays : 0); if (s < bs) { bs = s; best = m; } }
+    for (const m of this.all()) { const now = m === this.on, s = this.off(m, look) - (now ? BOX.stays : 0) + (this.sight && !this.sight(m.at, now) ? BOX.unseen : 0); if (s < bs) { bs = s; best = m; } }
     return best;
   }
 

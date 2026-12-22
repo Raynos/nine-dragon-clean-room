@@ -1,10 +1,12 @@
 // P17: gate, lift and drone obey the box in one yard, with foes near and a rifle's lamp on the lock. And what it must not do:
 // work through a wall, from too far, twice in a row, or go on after a blow.
+import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { play } from '../../src/kit/bout';
 import { bouts, type BoxRoom } from '../../src/kit/bouts/box';
 import { Box, BOX, type BoxEvent, type Machine } from '../../src/hack/box';
 import { Gate, Gated } from '../../src/hack/gate';
+import { atEdge, onScreen, SCREEN } from '../../src/hack/screen';
 import { TAKEN } from '../../src/hack/taken';
 import { box } from '../bot';
 import { yard } from '../foes/yard';
@@ -46,6 +48,31 @@ describe('the box', () => {
     const { y, b, done, run } = await bench();
     run(0.1, false); run(0.6, true); run(0.5, false); expect(b.far).toBe(0);
     run(0.5, true); const was = b.far; y.hand.tap('attack'); run(0.25, true); expect(b.far).toBeLessThan(was); expect(done).toEqual([]);
+  });
+});
+
+describe('what is in the picture', () => {
+  /** the camera behind him and over his head, on a screen this wide for its height */
+  const camera = (aspect: number): THREE.PerspectiveCamera => { const c = new THREE.PerspectiveCamera(60, aspect, 0.1, 100); c.position.set(0, 52.2, 4); c.lookAt(0, 51.2, -6); return c; };
+  const TALL = 9 / 19.5, over = { x: 0, y: 60, z: -4 }, before = { x: 1.2, y: 51.2, z: -7 }, beside = { x: 4, y: 51.2, z: -7 };
+  const offers = async (eye: THREE.Camera | null, ...at: { x: number; y: number; z: number }[]): Promise<number> => {
+    const y = await yard({ level: 7 }), all: Machine[] = at.map((p, i) => ({ id: `${i}`, at: p, text: 'Open', ready: () => true, obeys: () => {} })), b = new Box(y.fight, all);
+    if (eye) b.sight = (p, now) => onScreen(eye, p, now ? SCREEN.slack : 0);
+    watch(y, 0.2, () => { b.tick(y.hand, y.look); }); return b.on ? all.indexOf(b.on) : -1;
+  };
+  it('on an upright phone he is offered the machine he sees, not one over the picture', async () => {
+    const eye = camera(TALL);
+    expect([over, before, beside].map((p) => onScreen(eye, p))).toEqual([false, true, false]);
+    // the broken one: by the angle alone, the one nobody can see
+    expect(await offers(null, over, before)).toBe(0);
+    expect(await offers(eye, over, before)).toBe(1); expect(await offers(eye, beside, before)).toBe(1);
+  });
+  it('with nothing in the picture, a mark inside its edge points to the one there is', async () => {
+    const eye = camera(TALL); expect(await offers(eye, beside)).toBe(0);
+    expect(atEdge(eye, before)).toBeNull(); expect(atEdge(camera(16 / 9), beside)).toBeNull();
+    const side = atEdge(eye, beside)!, top = atEdge(eye, over)!, behind = atEdge(eye, { x: -3, y: 51, z: 9 })!;
+    expect(side.x).toBeCloseTo(SCREEN.wide); expect(top.y).toBeCloseTo(SCREEN.high); expect(behind.x).toBeLessThan(0);
+    for (const m of [side, top, behind]) { expect(Math.abs(m.x)).toBeLessThanOrEqual(SCREEN.wide + 1e-6); expect(Math.abs(m.y)).toBeLessThanOrEqual(SCREEN.high + 1e-6); }
   });
 });
 

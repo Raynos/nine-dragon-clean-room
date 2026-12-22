@@ -1,10 +1,11 @@
 // What the box looks and sounds like (row P17): a dim ring on the machine it would ask, which fills as he holds; a thread of
 // light from his hand to it; and over the drone that fights for him a ring that empties. Its colour is the box's own, so that
-// what is his is never taken for a warning. Cost: two draws, and nothing at all when there is nothing to ask.
+// what is his is never taken for a warning. A machine outside the picture has its ring at the edge, with an arrow to it. Cost: two draws, and nothing at all when there is nothing to ask.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { SfxId } from '../audio/types';
 import type { Box, BoxEvent } from './box';
+import { atEdge, onScreen, SCREEN } from './screen';
 
 const PARTS = 28, HIS = new THREE.Color(0.25, 1.5, 1.35), DIM = new THREE.Color(0.05, 0.2, 0.19);
 /** what he hears, so that he need not look: it has it, it lost it. While it listens it ticks, faster and higher as it fills */
@@ -12,11 +13,12 @@ const HEARD: Partial<Record<BoxEvent['type'], SfxId>> = { obeys: 'box_has', brok
 const BEAT = { far: 0.16, near: 0.09, up: 0.6 };
 export class BoxView {
   private readonly bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicNodeMaterial(), PARTS * 2 + 8);
-  private n = 0; private t = 0; private flash = 0; private flashAt: Vec | null = null; private beat = 0;
+  private n = 0; private t = 0; private flash = 0; private flashAt: Vec | null = null; private beat = 0; private eye: THREE.Camera | null = null;
   private readonly m = new THREE.Matrix4(); private readonly p = new THREE.Vector3(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly d = new THREE.Vector3(); private readonly spin = new THREE.Quaternion();
   constructor(private readonly box: Box, scene: THREE.Object3D, private readonly play: (id: SfxId, o: { volume: number; pitch: number }) => void) {
     this.bits.frustumCulled = false; this.bits.setColorAt(0, HIS); this.bits.renderOrder = 6; (this.bits.material as THREE.Material).depthTest = false; (this.bits.material as THREE.Material).transparent = true;
     scene.add(this.bits);
+    box.sight = (at, now) => !this.eye || onScreen(this.eye, at, now ? SCREEN.slack : 0);
     box.onEvent((e) => { const s = HEARD[e.type] ?? (e.type === 'stops' && box.far > 0.1 ? 'box_lost' : undefined); if (s) play(s, { volume: 1, pitch: 1 }); if (e.type === 'starts') this.beat = 0; if (e.type === 'obeys') { this.flash = 0.35; this.flashAt = { ...e.on!.at }; } });
   }
   private put(c: THREE.Color): void { if (this.n < PARTS * 2 + 8) { this.m.compose(this.p, this.q, this.s); this.bits.setMatrixAt(this.n, this.m); this.bits.setColorAt(this.n++, c); } }
@@ -30,10 +32,22 @@ export class BoxView {
       this.s.set(k * 0.19, k * (lit ? 0.13 : 0.05), 0.004); this.put(lit ? HIS : DIM);
     }
   }
+  /** the ring at the edge of the picture, 7 m before the eye, and two strokes that point on to the machine */
+  private edge(e: { x: number; y: number }, far: number, eye: THREE.Camera): void {
+    const p = eye.projectionMatrix.elements, x = (e.x * 7) / p[0], y = (e.y * 7) / p[5], on = Math.atan2(y, x), put = (dx: number, dy: number): THREE.Vector3 => this.d.set(x + dx, y + dy, -7).applyQuaternion(eye.quaternion).add(eye.position);
+    const c = put(0, 0); this.ring({ x: c.x, y: c.y, z: c.z }, 0.24, far, eye);
+    for (const side of [-1, 1]) {
+      const a = on + side * 0.75, tip = 0.46, l = 0.2;
+      this.p.copy(put(Math.cos(on) * tip - Math.cos(a) * l / 2, Math.sin(on) * tip - Math.sin(a) * l / 2));
+      this.q.copy(eye.quaternion).multiply(this.spin.setFromAxisAngle(this.d.set(0, 0, 1), a)); this.s.set(l, 0.05, 0.004); this.put(HIS);
+    }
+  }
   draw(dt: number, hand: Vec, eye: THREE.Camera): void {
-    const { box } = this; this.t += dt; this.n = 0; this.flash -= dt;
+    const { box } = this; this.eye = eye; this.t += dt; this.n = 0; this.flash -= dt;
     if (box.asking && (this.beat -= dt) <= 0) { this.play('box_listen', { volume: 1, pitch: 1 + BEAT.up * box.far }); this.beat = box.secs > 2 ? BEAT.far + (BEAT.near - BEAT.far) * box.far : BEAT.near; }
-    if (box.on) this.ring(box.on.at, 0.3, box.far, eye);
+    const out = box.on && atEdge(eye, box.on.at);
+    if (out) this.edge(out, box.far, eye);
+    else if (box.on) this.ring(box.on.at, 0.3, box.far, eye);
     else if (this.flash > 0 && this.flashAt) this.ring(this.flashAt, 0.3 + (0.35 - this.flash) * 1.6, 1, eye);
     if (box.on && box.asking) {
       const to = box.on.at; this.d.set(to.x - hand.x, to.y - hand.y, to.z - hand.z); const l = this.d.length() || 1;
