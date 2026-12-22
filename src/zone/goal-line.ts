@@ -1,5 +1,5 @@
-// The goals on the screen: the one that stands over the story, at the top, and under it what to do now (Quests.says). A step that
-// shows none leaves the place empty. After a talk that was skipped, the one line that he must know stands there for a while.
+// The goals on the screen: what to do now, on top, and under it, small and pale, one that stands over the whole story (Quests.says). That one is
+// full size only while it is new, for then it is what to do now, and while it lights up. A step that shows none leaves the place empty. After a talk that was skipped, the one line that he must know stands there for a while.
 import type { Quests } from './quests';
 import './goal-line.css';
 
@@ -35,11 +35,10 @@ export class Lit {
   }
 }
 export type Row = { text: string; how: 'stands' | 'now' | 'lit' };
-/** never the same words twice */
+/** never the same words twice; what stands over the story comes last */
 export function lines(standing: readonly string[], now: string | null, flash: string): Row[] {
-  const rows: Row[] = standing.map((text) => ({ text: bare(text), how: 'stands' }));
-  if (now && !rows.some((r) => r.text === bare(now))) rows.push({ text: bare(now), how: 'now' });
-  const same = rows.find((r) => r.text === bare(flash));
+  const top = now ? bare(now) : '', old: Row[] = standing.map(bare).filter((text) => text !== top).map((text) => ({ text, how: 'stands' })), rows: Row[] = top ? [{ text: top, how: 'now' }] : [];
+  const same = [...rows, ...old].find((r) => r.text === bare(flash));
   if (same) same.how = 'lit'; else if (flash) rows.push({ text: bare(flash), how: 'lit' });
-  return rows;
+  return [...rows, ...old];
 }
