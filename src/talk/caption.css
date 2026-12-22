@@ -1,0 +1,21 @@
+/* What is said while he moves: over the middle, low on a laptop, and above the thumbs on a phone. Never in the way of a finger. */
+.caption {
+  position: fixed; z-index: 30; left: 50%; bottom: calc(13vh + env(safe-area-inset-bottom, 0px)); translate: -50% 0; box-sizing: border-box; width: max-content; max-width: min(40rem, calc(100vw - 32px));
+  padding: 8px 18px 10px; text-align: center; pointer-events: none; color: #f3eee3; background: #090c10d9; border-radius: 3px; border-bottom: 2px solid #f0c878;
+  font: 400 21px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0; visibility: hidden; transition: opacity .12s, visibility 0s .12s;
+}
+.caption.on { opacity: 1; visibility: visible; transition: opacity .12s; }
+.caption b { display: block; font-size: 15px; font-weight: 600; letter-spacing: .04em; color: #f0c878; }
+.caption p { margin: 0; text-wrap: balance; }
+.caption.his { border-bottom-color: #e5412d; }
+.caption-han { display: none; font: 600 26px/1.3 "Nine Dragon Song", "Songti TC", STSong, "Noto Serif TC", serif; letter-spacing: .08em; }
+/* a shout is heard in Chinese, and the English under it is small */
+.caption.spoken-han .caption-han { display: block; }
+.caption.spoken-han p { font-size: 17px; color: #cfcabd; }
+.caption.large { font-size: 27px; }
+@media (pointer: coarse), (max-width: 700px), (max-height: 500px) { .caption { font-size: 19px; } }
+/* upright: the thumbs have the lower third, and he himself the middle: over his head */
+@media (max-aspect-ratio: 1/1) { .caption { bottom: 58vh; } }
+/* on its side: between the thumbs */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) { .caption { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 46vw; font-size: 17px; padding: 5px 12px 7px; } }
+@media (prefers-reduced-motion: reduce) { .caption { transition: none; } }
