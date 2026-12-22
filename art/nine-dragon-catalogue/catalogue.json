@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:21:51.680131+00:00",
+  "updated": "2026-12-22T02:23:34.614952+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -27270,10 +27270,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-lather-bowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber"
+      ]
     },
     {
       "id": "ultra-old-street-barber.jade-spiral-pole",
@@ -29024,6 +29027,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Old Street • plum lather bowl",
+      "desc": "Footed plum-transfer ceramic with a measured 50 mm cavity, kiln foot and removable whipped lather, complete in three validated GLB tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-lather-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-plum-lather-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-plum-lather-bowl-v2-2.webp",
+        "previews/ultra-plum-lather-bowl-v2-3.webp"
+      ]
+    },
     {
       "name": "Reed Keeper • Ward 04 stores cabinet",
       "desc": "Folded jade enamel service cabinet with a real diamond grille, 92° opening door, 3 ticketed stock shelves, rubbed enamel and bilingual registers. Native swept clearances verified over 34 frames and 3 detail tiers.",
