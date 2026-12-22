@@ -4,16 +4,18 @@ import * as THREE from 'three/webgpu';
 import { attribute, cameraWorldMatrix, float, mix, normalize, normalView, positionGeometry, positionViewDirection, positionWorld, sin, smoothstep, uniform, vec3, vec4 } from 'three/tsl';
 
 /** the sky's colour, and how much of it reaches them; from where; and how much runs along the edges */
-export const SKY = { /** the line along whoever has the open end of the street behind them */ rim: uniform(0.7), /** how wet the hems are, 0 to 1 */ hems: uniform(1), /** how much deeper this light sees the folds than the lamps do */ folds: uniform(1), colour: uniform(new THREE.Color(0.62, 0.84, 1)), much: uniform(0), from: uniform(new THREE.Vector3(0.15, 0.72, -0.68)), edge: uniform(0.9), around: uniform(0.35) };
+export const SKY = { /** the line along whoever has the open end of the street behind them */ rim: uniform(0.7), /** how wet the hems are, 0 to 1 */ hems: uniform(1), /** how much deeper this light sees the folds than the lamps do */ folds: uniform(0.35), colour: uniform(new THREE.Color(0.62, 0.84, 1)), much: uniform(0), from: uniform(new THREE.Vector3(0.15, 0.72, -0.68)), edge: uniform(0.9), around: uniform(0.35) };
 
 /** The lit shops on both sides of a street that runs along z: how far the fronts are from its middle (m), how bright they are, their two colours */
 export const SHOPS = { /** how much light comes from behind the lens */ front: uniform(0.62), half: uniform(6.4), much: uniform(0), warm: uniform(new THREE.Color(1, 0.56, 0.24)), neon: uniform(new THREE.Color(1, 0.3, 0.62)) };
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** TSL: whether the shops have power at a place, 0 to 1 (CityAir.weather().power): when a district goes dark, so do its people. Set it before anybody is made */
+export const POWER: { at: any } = { at: float(1) };
 export function skyLight(m: THREE.Material, /** its points say what they are made of (hero/geo.ts, MAT) */ parts = false): void {
   const n = m as any, base: any = n.colorNode; let own: any = base.xyz ?? base;
   if (parts) {
-    const low: any = positionGeometry.y, damp: any = smoothstep(0.62, 0.3, low.add(sin(positionGeometry.x.mul(41)).mul(sin(positionGeometry.z.mul(33))).mul(0.05))).mul(smoothstep(1.5, 1.1, attribute('mat', 'float'))).mul(SKY.hems);
+    const low: any = positionGeometry.y, damp: any = smoothstep(0.34, 0.2, low.add(sin(positionGeometry.x.mul(41)).mul(sin(positionGeometry.z.mul(33))).mul(0.05))).mul(smoothstep(1.5, 1.1, attribute('mat', 'float'))).mul(SKY.hems);
     own = own.mul(damp.mul(0.45).oneMinus()); n.colorNode = base.mul(damp.mul(0.45).oneMinus()); n.roughnessNode = (n.roughnessNode ?? float(0.9)).mul(damp.mul(0.55).oneMinus());
   }
   // the cloth's own folds and weave, which the smooth body under them knows nothing of: without them a coat is a painted tube
@@ -26,6 +28,7 @@ export function skyLight(m: THREE.Material, /** its points say what they are mad
   const facing: any = W.dot(SKY.from).max(0), edge: any = outline.pow(3).mul(soft), up: any = W.y.mul(0.5).add(0.5);
   const light: any = facing.add(edge.mul(up).mul(SKY.edge)).add((SKY.around as any).mul(up.mul(0.7).add(0.3))), sky: any = (vec3 as any)(SKY.colour).mul(light).mul(SKY.much);
   // (an edge of wet cloth shines by itself, however dark it is dyed)
+  const shops: any = (SHOPS.much as any).mul(POWER.at);
   let glow: any = own.mul(sky).add(sky.mul(edge).mul(0.035));
   // whoever stands between the lens and the pale end of the street has a line of it along hair, shoulder and sleeve
   const seen: any = (cameraWorldMatrix as any).mul(vec4(positionViewDirection as any, 0)).xyz, behind: any = smoothstep(0.55, 0.95, seen.z), brink: any = smoothstep(0.5, 0.97, outline);
@@ -33,13 +36,13 @@ export function skyLight(m: THREE.Material, /** its points say what they are mad
   // the row of fronts on either side: broad on what faces them, bright along shoulder, sleeve and hair. Here a kitchen, there a pink tube
   // ... and from the fronts he does not see, behind the lens, a little on everything
   // (soft, and paler than the fronts themselves: it has come off wet stone and a hundred walls. Backs are what one sees most of in a street)
-  glow = glow.add(own.mul((mix as any)(vec3(SHOPS.warm as any), vec3(0.8, 0.86, 1), 0.55)).mul(SHOPS.much).mul(W.z.mul(0.5).add(0.5).pow(1.5).mul(SHOPS.front).add(0.05)));
+  glow = glow.add(own.mul((mix as any)(vec3(SHOPS.warm as any), vec3(0.8, 0.86, 1), 0.55)).mul(shops).mul(W.z.mul(0.5).add(0.5).pow(1.5).mul(SHOPS.front).add(0.05)));
   const p: any = positionWorld, brim: any = outline.pow(2).mul(soft), low: any = float(1).sub(smoothstep(1.9, 3.4, p.y));
   for (const side of [-1, 1]) {
     const to: any = W.x.mul(side).add(W.y.mul(0.12)), far: any = (SHOPS.half as any).sub(p.x.mul(side)).max(0.4), near: any = float(1).div(far.mul(far).mul(0.09).add(1));
     const hue: any = mix(vec3(SHOPS.warm as any), vec3(SHOPS.neon as any), smoothstep(0.35, 0.95, sin(p.z.mul(0.61).add(side * 1.9)))), patch: any = sin(p.z.mul(1.43).add(side)).mul(0.3).add(0.7);
     const broad: any = to.add(0.15).max(0).mul(0.75), line: any = smoothstep(0.1, 0.8, to).mul(brim);
-    glow = glow.add(hue.mul(SHOPS.much).mul(near).mul(patch).mul(low).mul(own.mul(broad.add(line.mul(2.5))).add(line.mul(0.075))));
+    glow = glow.add(hue.mul(shops).mul(near).mul(patch).mul(low).mul(own.mul(broad.add(line.mul(2.5))).add(line.mul(0.075))));
   }
   n.emissiveNode = n.emissiveNode ? n.emissiveNode.add(glow) : glow;
 }

@@ -11,9 +11,9 @@ import type { GroundProbe, HeroState } from '../hero/state';
 import { givesWay } from '../town/clearing';
 import { armRoom, mannerOf, type Dye } from '../town/clothes';
 import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
-import { bend, carry, type Bend, type Pose } from './poses';
+import { bend, carry, gait, type Bend, type Pose } from './poses';
 import type { LookId } from '../town/looks';
-import { tailorLight, threads } from '../town/stitching';
+import { sunPrint, tailorLight, threads } from '../town/stitching';
 import type { Cast, Cut, Wanted } from './cut';
 import { skyLight } from './sky';
 import { placed } from '../look/before';
@@ -49,10 +49,10 @@ interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THR
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
 
-/** one material for all of them. `face`: any one of their faces. `night`: cloth as dark as it is dyed, without the warm light a sunny street throws back */
-export function skinOf(bones: Bones, face: THREE.Texture, night = false): THREE.Material {
+/** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
+export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day'): THREE.Material {
   const { material: m, uniforms: u } = heroMaterial({ face, hair: true });
-  if (night) skyLight(m, true); else tailorLight(m);
+  if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else sunPrint(m);
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
   const one = (b: any, k: number, was: number): any => textureLoad(bones.picture, ivec2(int(b).mul(3).add(k), row.add(was)));
@@ -153,6 +153,7 @@ export class Body {
       if (k < 1) doll.hips.copy(_v.copy(S.hipsPos).lerp(doll.hips, k));
     }
     doll.solve();
+    if (this.own && !this.now && Math.hypot(st.vel.x, st.vel.z) > 0.4) gait(doll, this.habit);
     if (this.own) { carry(doll, this.habit, this.t, this.pose); doll.solve(); }
     if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); doll.solve(); }
     for (let i = 0; i < doll.wq.length; i++) {

@@ -65,6 +65,13 @@ const weave: Record<LookId, readonly [number, number, number, number]> = {
 export const threads = (look: LookId | null) => new THREE.Vector4(...(look ? weave[look] : ([0, 0, 0.09, 0.39] as const)));
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** the same flowers and checks as a darker print on light cloth, and no light of its own: for people who stand in a real sun */
+export function sunPrint(material: THREE.Material) {
+  const m = material as THREE.MeshPhysicalNodeMaterial, fallback = threads(null);
+  const u: any = uniform(fallback).onObjectUpdate(({ object }) => object?.userData.mine?.threads ?? fallback);
+  const cloth: any = smoothstep(1.5, 1.1, attribute('mat', 'float')), print: any = dot(texture(swatches(), uv().mul(3.1)) as any, u).clamp(0, 1), base: any = m.colorNode;
+  m.colorNode = mix(base, base.mul(mix(vec3(1), vec3(0.42, 0.5, 0.6), print)), cloth);
+}
 export function tailorLight(material: THREE.Material) {
   const m = material as THREE.MeshPhysicalNodeMaterial;
   const fallback = threads(null);

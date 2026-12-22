@@ -1,26 +1,33 @@
 // The crowd (row R1) in the look helper's deep street, framed like the approved picture 02b.
+//   ?place=sunny   the street high up in the sun (src/crowd/sunny.ts)     &near=1   only the three near the lens
 //   ?empty=1   the street alone     &walkers=66   &plain=1 (grey clothes, the street's own light only)   &bodies=24     &ratio=1   &size=1672x941   &without=rain,mirror
+//   &off=bodies,things,figures,shade,shapes,sun   these are not drawn, all else stays as it was: what does each cost?
 //   __people.cost() measures the whole view; __people.film(600, address) films it
 //   ?moment=1   nobody moves until __people.moment(240, address): so many frames of a sixtieth from the same start, the last sent there as a png
 //   ?eye=x,y,z,yaw,pitch,fov   another place for the lens
 import { openStand } from '../../src/look/stand/open';
 import { GORGE_BOXES } from '../../src/look/stand/gorge';
 import { gorgePeople, type Box } from '../../src/crowd/gorge';
+import { sunnyPeople } from '../../src/crowd/sunny';
+import type { CityAir } from '../../src/look/light/air';
+import { toSun } from '../../src/look/light/hours';
 import { mirrored } from '../../src/town/figures';
 
 const q = new URLSearchParams(location.search), say = document.getElementById('say')!, num = (k: string, or: number): number => Number(q.get(k) ?? or);
-q.set('place', 'gorge');
-interface Lookers { dark: { clear(m: unknown): void }; frame(n: number): Promise<unknown> }
+const sun = q.get('place') === 'sunny';
+if (!sun) q.set('place', 'gorge');
+interface Lookers { air: CityAir | null; dark: { clear(m: unknown): void }; frame(n: number): Promise<unknown> }
 
 async function open(): Promise<void> {
   const stand = await openStand(document.getElementById('gl') as HTMLCanvasElement, q), at = q.get('eye')?.split(',').map(Number);
   if (at) stand.aim({ eye: [at[0], at[1], at[2]], yaw: at[3], pitch: at[4], fov: at[5] ?? 60 });
   const own = (window as unknown as { __stand: Lookers }).__stand, took: number[] = [], fixed = q.get('moment') === '1';
+  const off = new Set(q.get('off')?.split(',') ?? []);
   let held = fixed, ticks = 0;
-  const people = q.get('empty') === '1' ? null : await gorgePeople(stand.scene, stand.camera, { boxes: GORGE_BOXES as unknown as Box[], walkers: num('walkers', 66), bodies: num('bodies', 24), ...(q.get('plain') === '1' && { plain: { coat: [0.5, 0.5, 0.5], trim: [0.5, 0.5, 0.5], legs: [0.5, 0.5, 0.5] } }) });
+  const people = q.get('empty') === '1' ? null : sun ? await sunnyPeople(stand.scene, stand.camera, { walkers: num('walkers', 12), bodies: num('bodies', 24), near: q.get('near') === '1', sun: { renderer: stand.renderer, way: toSun(own.air!.hours.hour), sun: (p) => own.air!.light.grids.air(p).sun } }) : await gorgePeople(stand.scene, stand.camera, { power: own.air?.weather().power, boxes: GORGE_BOXES as unknown as Box[], walkers: num('walkers', 66), bodies: num('bodies', 24), ...(q.get('plain') === '1' && { plain: { coat: [0.5, 0.5, 0.5], trim: [0.5, 0.5, 0.5], legs: [0.5, 0.5, 0.5] } }) });
   if (people) {
     for (const m of people.clear) own.dark.clear(m);
-    stand.ticks.push((real, time) => { if (held) return; const dt = fixed ? 1 / 60 : real, seconds = fixed ? ++ticks / 60 : time, from = performance.now(); people.frame(dt, seconds); took.push(performance.now() - from); if (took.length > 600) took.shift(); });
+    stand.ticks.push((real, time) => { if (held) return; const dt = fixed ? 1 / 60 : real, seconds = fixed ? ++ticks / 60 : time, from = performance.now(); people.frame(dt, seconds); if (off.size) people.view.hide(off); took.push(performance.now() - from); if (took.length > 600) took.shift(); });
   }
   // &mirror=0: nobody in the wet floor, to compare
   if (q.get('mirror') === '0') mirrored.value = -1e6;

@@ -13,7 +13,7 @@ import type { Job } from '../town/jobs';
 import type { StreetVoiceId } from '../town/lines';
 import { FloorShade } from './floor-shade';
 import { setWet } from '../hero/materials';
-import { SHOPS, SKY } from './sky';
+import { POWER, SHOPS, SKY } from './sky';
 import type { Pose } from './poses';
 import type { Shape } from './shapes';
 import { Things, type Thing } from './things';
@@ -23,7 +23,7 @@ import type { Dye } from '../town/clothes';
 
 /** what stands and hangs in the street, as gorge.ts lists it: the bridges are read out of it */
 export type Box = readonly [low: readonly [number, number, number], high: readonly [number, number, number]];
-export interface GorgeOptions { boxes?: readonly Box[]; /** from the middle of the street to its walls (m): read out of the boxes, if it is not said */ half?: number; bodies?: number; /** walkers, in the lanes */ walkers?: number; seed?: string; /** everybody in these colours, and no light but the street's own: to see whether that light reaches them */ plain?: Dye }
+export interface GorgeOptions { boxes?: readonly Box[]; /** from the middle of the street to its walls (m): read out of the boxes, if it is not said */ half?: number; bodies?: number; /** walkers, in the lanes */ walkers?: number; seed?: string; /** TSL: the power of the shops at a place (sky.ts, POWER) */ power?: unknown; /** everybody in these colours, and no light but the street's own: to see whether that light reaches them */ plain?: Dye }
 export interface GorgePeople { view: CrowdView; people: readonly Live[]; frame(dt: number, seconds: number): void; /** see-through things: they must not write slopes or speeds */ clear: readonly THREE.Material[] }
 
 type Who = StreetVoiceId;
@@ -35,15 +35,22 @@ const VOICES: readonly Who[] = ['shop', 'porter', 'tiles', 'skewer', 'bun', 'por
 /** the street these places were measured in: in a narrower one everybody by a wall keeps to the wall */
 const HALF = 6.4;
 /** in this order: x, z, which way they face (degrees, 0 is towards the lens, 90 to the right of the picture) */
-interface Place { kind?: 'child'; at: readonly [number, number]; face: number; who: Who; pose?: Pose; job?: Job; seat?: number; holds?: readonly Thing[]; body?: string; /** coat, trim, legs */ wears?: readonly [number, number, number]; /** what they look at */ look?: readonly [number, number, number]; own?: number; y?: number }
+export interface Place { kind?: 'child'; at: readonly [number, number]; face: number; who: Who; pose?: Pose; job?: Job; seat?: number; holds?: readonly Thing[]; body?: string; /** coat, trim, legs */ wears?: readonly [number, number, number]; /** what they look at */ look?: readonly [number, number, number]; own?: number; y?: number }
 const PLACES: readonly Place[] = [
-  { at: [0.3, -0.7], face: 70, who: 'shop', pose: 'up', body: HER, wears: [0x7a5a42, 0x9a5a34, 0x4a4a50], holds: ['sword'], look: [9, 4.5, -5.5] },
+  { at: [0.3, -0.7], face: 70, who: 'shop', pose: 'up', body: HER, wears: [0x4e464a, 0x9a5430, 0x3c3c44], holds: ['sword'], look: [9, 4.5, -5.5] },
   // the kitchen on the left, and who eats there
   { at: [-7.32, -4.7], face: 84, who: 'skewer', job: 'cook', wears: [0x4c4238, 0x8a3a22, 0x282420], holds: ['pan', 'ladle'], look: [-6.6, 0.95, -4.6] },
   { at: [-3.45, -1.55], face: -90, who: 'porter', pose: 'eat', job: 'sit', seat: 0.47, holds: ['bowl', 'sticks'] },
   { at: [-3.45, -0.8], face: -96, who: 'shop', pose: 'eat', job: 'sit', seat: 0.47, holds: ['bowl', 'sticks'] },
   { at: [-3.25, -4], face: -90, who: 'tiles', pose: 'eat', job: 'sit', seat: 0.47, holds: ['bowl', 'sticks'] },
   { at: [-2.55, -4.55], face: -125, who: 'shop', kind: 'child', pose: 'pockets', look: [-3.3, 1.1, -4] },
+  // between the lens and the first corner: each with something in their hands
+  { at: [-1.45, -3.1], face: 24, who: 'porter', body: 'porter 8', pose: 'crate', holds: ['crate'], wears: [0xa39a86, 0x5a5148, 0x33353c] },
+  { at: [-0.75, -5.6], face: 50, who: 'granny', job: 'sit', seat: 0.3, pose: 'wash', holds: ['tub'], look: [-0.2, 0.2, -5.2] },
+  { at: [4.5, -1.3], face: 62, who: 'shop', body: 'shop 7', pose: 'pot', holds: ['stand'], look: [5.1, 0.9, -0.95], wears: [0x6a6d70, 0x3a3532, 0x4a4238] },
+  { at: [4.7, -2.95], face: 68, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x3a3630, wears: [0x3f4650, 0x2c2f36, 0x34302c] },
+  { at: [0.8, -4.6], face: 8, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'], wears: [0x57504a, 0x8d8478, 0x3e3a38] },
+  { at: [-1.2, -7.2], face: 172, who: 'shop', pose: 'fold', wears: [0xb8ac95, 0x6a5a48, 0x2f3238], look: [-3, 1.6, -9] },
   // at the counter on the right, and whoever serves there
   { at: [5.15, -5.35], face: 82, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x26231f },
   { at: [4.7, -8.7], face: 95, who: 'tiles', pose: 'fold', look: [7.4, 1.4, -9] },
@@ -63,16 +70,16 @@ const PLACES: readonly Place[] = [
 ];
 /** Where people walk. x; which way: -1 goes up the street, away from the lens; `out`: how far they keep from the lens as they pass it, so that no
  * back fills the picture; `r`: up at one side and down at the other, turning at `near`, never as near as the lens. Whoever stands has the walls */
-interface Lane { x: number; way: 1 | -1; pace: number; out: number; share: number; r?: number; near?: number }
+export interface Lane { x: number; way: 1 | -1; pace: number; out: number; share: number; r?: number; near?: number; /** where they turn at the other end */ far?: number }
 const lanes = (half: number): readonly Lane[] => [
-  { x: 1.45, way: -1, pace: 1.38, out: 1.1, share: 0.23 }, { x: half - 2.55, way: 1, pace: 1.16, out: 0.95, share: 0.23 },
-  { x: 3.35 - half, way: -1, pace: 1.27, out: 0, share: 0.32, r: 0.55, near: -5.6 }, { x: 0, way: -1, pace: 1.34, out: 0, share: 0.22, r: 0.55, near: -9.5 },
+  { x: 2.07, way: -1, pace: 1.24, out: 0, share: 0.46, r: 0.5, near: -1.6 },
+  { x: 3.52 - half, way: -1, pace: 1.27, out: 0, share: 0.32, r: 0.55, near: -8.7 }, { x: 0.15, way: -1, pace: 1.34, out: 0, share: 0.22, r: 0.55, near: -9.5 },
 ];
 /** once along it (m) */
-const length = (l: Lane): number => (l.r ? 2 * ((l.near ?? 0) + 100 + Math.PI * l.r) : LONG);
+export const length = (l: Lane): number => (l.r ? 2 * ((l.near ?? 0) - (l.far ?? -100) + Math.PI * l.r) : LONG);
 const NEAR = 9, FAR = -112, LONG = NEAR - FAR;
 
-class Standing implements Live {
+export class Standing implements Live {
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null; far = 0; readonly idle = true; act: Live['act'] = null; job: Job | null; readonly seat?: number;
   pose: Pose | null; holds: readonly Thing[]; own: RGB; body?: string; wears?: Live['wears'];
   constructor(p: Place, seed: number, /** the walls are so much nearer */ nearer: number) {
@@ -82,9 +89,9 @@ class Standing implements Live {
     this.holds = p.holds ?? []; this.own = hex(p.own ?? 0x1c1c1f); this.look = p.look ? { x: by(p.look[0]), y: p.look[1], z: p.look[2] } : null;
   }
 }
-class Walking implements Live {
+export class Walking implements Live {
   readonly who: Live['who']; readonly pos: Vec = { x: 0, y: 0, z: 0 }; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'walk'; look: Vec | null = { x: 0, y: 0, z: 0 }; far = 0; readonly idle = false; act: Live['act'] = null; job: Job | null = null;
-  pose: Pose | null = null; holds: readonly Thing[] = []; own: RGB;
+  pose: Pose | null = null; holds: readonly Thing[] = []; own: RGB; body?: string; wears?: Live['wears'];
   private s: number; private readonly sway: number; private readonly beat: number;
   constructor(rng: Rng, seed: number, private readonly lane: Lane, at: number) {
     this.who = { id: `gorge/walker-${seed}`, role: 'stroller', voice: VOICES[Math.floor(rng.next() * VOICES.length)], seed, pace: lane.pace, stops: [], walks: [] };
@@ -107,7 +114,7 @@ class Walking implements Live {
   }
   /** up at one side of the middle, round, and down at the other */
   private round(dt: number, t: number, r: number, near: number): void {
-    const { lane } = this, pace = lane.pace, far = -100, side = near - far, bow = Math.PI * r, all = 2 * (side + bow);
+    const { lane } = this, pace = lane.pace, far = lane.far ?? -100, side = near - far, bow = Math.PI * r, all = 2 * (side + bow);
     const s = (this.s = (this.s + pace * dt) % all), w = (t + this.beat) * 0.23, { pos, vel } = this;
     if (s < side) { pos.x = lane.x + r; pos.z = near - s; vel.x = 0; vel.z = -pace; } else if (s < side + bow) { const a = (s - side) / r; pos.x = lane.x + Math.cos(a) * r; pos.z = far - Math.sin(a) * r; vel.x = -Math.sin(a) * pace; vel.z = -Math.cos(a) * pace; }
     else if (s < 2 * side + bow) { pos.x = lane.x - r; pos.z = far + s - side - bow; vel.x = 0; vel.z = pace; } else { const a = (s - 2 * side - bow) / r; pos.x = lane.x - Math.cos(a) * r; pos.z = near + Math.sin(a) * r; vel.x = Math.sin(a) * pace; vel.z = Math.cos(a) * pace; }
@@ -143,6 +150,7 @@ function walls(boxes: readonly Box[] = []): number | undefined {
 
 export async function gorgePeople(scene: THREE.Scene, camera: THREE.Camera, o: GorgeOptions = {}): Promise<GorgePeople> {
   const rng = new Rng(o.seed ?? 'gorge'), half = o.half ?? walls(o.boxes) ?? HALF, bodies = o.bodies ?? 24, shade = new FloorShade(), things = new Things();
+  if (o.power) POWER.at = o.power;
   const view = new CrowdView(scene, camera, { bodies, roster: nightRoster(24), most: 40, dye: o.plain ? () => o.plain! : nightDye, night: true, shade, things, layer: 1 });
   // (a lens under the street is its mirror's)
   mirrored.value = 0;

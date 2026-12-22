@@ -4,7 +4,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Doll } from '../town/jobs';
 
 /** eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. listen and talk: two who have stopped */
-export type Pose = 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap';
+export type Pose = 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -46,6 +46,20 @@ export function carry(d: Doll, habit: number, t: number, pose: Pose | Bend | nul
   const u = t * (0.11 + 0.07 * habit) + habit * 9, aside = Math.max(0, Math.sin(u * 2.1) * Math.sin(u * 0.83 + 1) - 0.25) * 1.2 * (Math.sin(u * 0.47) > 0 ? 1 : -1);
   tip(d, 'neck', 0.07 * much); d.solve(); tip(d, 'head', -0.04 * much, sits ? 0.4 * aside : 0.75 * aside); d.solve(); roll(d, 'head', 0.06 * side * much); d.solve();
 }
+/** A walk that is seen from the front and from behind: each foot keeps to its own side (the hero's runs along a line, which in a coat looks like
+ * crossed legs), the steps are a little shorter, the hips go over the leg that carries, and the shoulders turn against them. After the first solve */
+export function gait(d: Doll, habit: number): void {
+  const { id } = d.rig, tall = d.rig.m.H / 1.7, wide = (0.075 + 0.02 * habit) * tall, feet = (['L', 'R'] as const).map((k) => ({ k, at: d.wp[id['foot' + k]].clone(), q: d.wq[id['foot' + k]].clone() }));
+  const ahead = Math.max(-1, Math.min(1, (feet[0].at.z - feet[1].at.z) / (0.7 * tall))), high = feet[0].at.y - feet[1].at.y;
+  d.hips.x += 0.016 * Math.max(-1, Math.min(1, -high / 0.08)); d.hips.y -= 0.008; d.solve();
+  for (const { k, at, q } of feet) {
+    const s = k === 'L' ? 1 : -1, own = (at.x - d.wp[id.hips].x) * s;
+    if (own < wide) at.x += s * (wide - own);
+    at.z *= 0.9;
+    d.reach('thigh' + k, 'shin' + k, 'foot' + k, at, _b.set(0.12 * s, 0, 1)); const f = id['foot' + k]; d.q[f].copy(_r.copy(d.wq[d.rig.parent[f]]).invert().multiply(q)); d.solve();
+  }
+  tip(d, 'spine', 0.03 + 0.04 * habit, 0.06 * ahead); d.solve(); tip(d, 'chest', 0.01, 0.12 * ahead); d.solve(); tip(d, 'neck', -0.02, -0.14 * ahead); d.solve();
+}
 const ease = (x: number): number => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 /** 0 to 1 and back within `every` seconds: up between a and b, down between c and e (parts of it) */
 const lift = (t: number, every: number, a: number, b: number, c: number, e: number): number => { const u = (t / every) % 1; return ease((u - a) / (b - a)) * (1 - ease((u - c) / (e - c))); };
@@ -61,6 +75,22 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       const mouth = d.wp[rig.id.head], my = mouth.y + 0.005, mz = mouth.z + 0.15, by = sits ? 0.86 : my - 0.34, bz = sits ? 0.4 : mz + 0.08;
       hand(d, 'L', 0.09, by, bz); hand(d, 'R', -0.07 - 0.05 * bite, by + 0.1 + (my - 0.14 - by - 0.1) * bite, bz - 0.06 + (mz + 0.07 - bz + 0.06) * bite, 0.55);
       return;
+    }
+    // behind a cart: both hands on its bar, all the weight forward
+    case 'push': tip(d, 'spine', 0.24); d.solve(); tip(d, 'chest', 0.08); d.solve(); tip(d, 'neck', -0.12); d.solve(); hand(d, 'L', 0.22, 0.95 * tall, 0.5, 0.6); hand(d, 'R', -0.22, 0.95 * tall, 0.5, 0.6); return;
+    // something light and dear hangs from the left hand, held a little away from the leg
+    case 'cage': d.arm('L', [0.4, -1, 0.05 + 0.02 * s(t * 1.9)], [0.3, -1, 0.3 + 0.02 * s(t * 1.9)]); return;
+    // a crate on the forearms, held against the belly: the back leans away from it
+    case 'crate': tip(d, 'spine', -0.06); d.solve(); tip(d, 'chest', -0.03); d.solve(); tip(d, 'neck', 0.12); d.solve(); hand(d, 'L', 0.2, 0.93 * tall, 0.3, 0.5, 0.6); hand(d, 'R', -0.2, 0.93 * tall, 0.3, 0.5, 0.6); return;
+    // bent over what is on the counter: one hand on its edge, the other stirs
+    case 'pot':
+      lean(d, 'R', 0.7, 0.14); tip(d, 'spine', 0.26); d.solve(); tip(d, 'chest', 0.2); d.solve(); tip(d, 'neck', 0.16); d.solve(); tip(d, 'head', 0.1, 0.12 * s(t * 0.4)); d.solve();
+      hand(d, 'L', 0.24, 0.95 * tall, 0.42, 0.8); hand(d, 'R', -0.06 + 0.06 * s(t * 2.6), 1.03 * tall, 0.46 + 0.05 * Math.cos(t * 2.6), 0.7); return;
+    // on a low stool over a tub, both hands in it
+    case 'wash': {
+      const rub = s(t * 5.2) * (0.4 + 0.6 * lift(t, 6.1, 0, 0.1, 0.6, 0.75));
+      tip(d, 'spine', 0.42); d.solve(); tip(d, 'chest', 0.28); d.solve(); tip(d, 'neck', 0.08); d.solve(); tip(d, 'head', 0.06, 0.1 * s(t * 0.33)); d.solve();
+      hand(d, 'L', 0.09, 0.3, 0.6 + 0.05 * rub, 0.5); hand(d, 'R', -0.07, 0.31, 0.6 - 0.05 * rub, 0.5); return;
     }
     case 'umbrella': hand(d, 'R', -0.13, 1.17 * tall + 0.008 * s(t * 1.7), 0.27, 0.35); return;
     case 'talk': {
@@ -80,10 +110,10 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     }
     case 'phone': tip(d, 'neck', 0.2); d.solve(); tip(d, 'head', 0.24 + 0.02 * s(t * 0.6)); d.solve(); hand(d, 'R', -0.06, 1.16 * tall, 0.3); d.arm('L', [0.13, -1, 0.02], [0.03, -1, 0.12]); return;
     case 'up':
-      lean(d, 'L', 1.25, 0.2);
-      tip(d, 'spine', -0.01); d.solve(); tip(d, 'chest', -0.05); d.solve(); tip(d, 'neck', -0.17); d.solve(); tip(d, 'head', -0.2 - 0.03 * s(t * 0.5), 0.1 * s(t * 0.23)); d.solve();
+      lean(d, 'L', 0.85, 0.07);
+      tip(d, 'spine', -0.01); d.solve(); tip(d, 'chest', -0.02); d.solve(); tip(d, 'neck', -0.16); d.solve(); tip(d, 'head', -0.27 - 0.03 * s(t * 0.5), 0.1 * s(t * 0.23)); d.solve();
       // one hand on the sword at her hip, the other forgotten, a little open
-      hand(d, 'L', 0.2, 0.96 * tall, 0.06, 1.2); d.arm('R', [0.3, -1, -0.16 + 0.03 * s(t * 0.7)], [0.12, -1, 0.5 + 0.05 * s(t * 0.7)]);
+      hand(d, 'L', 0.2, 0.96 * tall, 0.06, 1.2); d.arm('R', [0.17, -1, -0.06 + 0.03 * s(t * 0.7)], [0.07, -1, 0.17 + 0.04 * s(t * 0.7)]);
       return;
     case 'bag': d.arm('L', [0.13, -1, 0.02 + 0.03 * s(t * 2)], [0.02, -1, 0.07]); return;
     // one hand on the strap over the chest, the other in the coat

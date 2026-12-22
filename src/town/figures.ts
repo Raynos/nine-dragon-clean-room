@@ -54,14 +54,15 @@ export class Figures {
   stride(c: Clip): number { return this.f.step[c] ?? 1; }
 }
 
-/** one shader for all of them: whose frames are read is asked for anew for every mesh drawn */
-function material(first: THREE.DataTexture): THREE.Material {
+/** one shader for all of them: whose frames are read is asked for anew for every mesh drawn. `press`: nothing but where a point falls on the ground (crowd/sun-shade.ts) */
+export function material(first: THREE.DataTexture, press?: (p: any) => any): THREE.Material {
   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.9 });
   const at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), bone: any = attribute('aBone', 'vec3'), dye: any = attribute('aDye', 'vec3'), row = int(how.x.add(0.5));
   const cell = (b: any, k: number): any => (textureLoad(first, ivec2(int(b.add(0.5)).mul(3).add(k), row)) as any).onObjectUpdate(({ object }: { object: THREE.Object3D }) => object.userData.pic ?? first);
   const r = (k: number): any => mix(cell(bone.y, k), cell(bone.x, k), bone.z), r0 = r(0), r1 = r(1), r2 = r(2), p = vec4(attribute('position', 'vec3'), 1), n: any = attribute('normal', 'vec3');
   const s = sin(at.w), c = cos(at.w), turn = (v: any): any => vec3(v.x.mul(c).add(v.z.mul(s)), v.y, v.z.mul(c).sub(v.x.mul(s)));
   const set = (q: any, size: any): any => turn(vec3(r0.dot(q), r1.dot(q), r2.dot(q)).mul(size)).add(at.xyz);
+  if (press) { const flat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false }); flat.positionNode = press(set(p, how.y)); return flat; }
   m.positionNode = set(p, how.y.mul(float(1).sub(how.z.mul(smoothstep(-0.01, 0.01, (cameraPosition as any).y.sub(mirrored))))));
   // (the camera of the shadow's own picture looks along the light)
   m.castShadowPositionNode = set(vec4(p.xyz.sub(n.mul(INSET)), 1), how.y).sub((cameraWorldMatrix as any).mul(vec4(0, 0, 1, 0)).xyz.mul(how.z.mul(BEHIND)));

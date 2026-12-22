@@ -19,9 +19,10 @@ import { LOOKS, type LookId, type LookSpec } from '../town/looks';
 import { ornaments, portrait } from '../town/portrait';
 import { tailor, type Order } from '../town/tailor';
 import { herOwn, openCoat } from './her';
+import { drawIn, looseTrousers, openShirt, overSeam } from './loose';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
-export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
+export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** the shirt hangs open over a white vest */ vest?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
 /** how many triangles each may have: close by, past ten metres, and as a figure far off */
 export const MOST = { hers: 26_000, near: 12_000, far: 6_000, figure: 320 } as const;
 /** ... of which its head */
@@ -48,13 +49,14 @@ export function wanted(slot: number): Wanted {
 function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   const B = makeBody(rig, resolveParams(o.params, o.seed), o.hers ? 0.72 : TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit };
   for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
-  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); if (o.hers) { openCoat(W); herOwn(W); } else wear.skirt(W);
-  if (o.outfit.hat) wear.hat(W);
+  const legs = g.verts; wear.trousers(W); if (o.loose) looseTrousers(W, o.seed % 97, o.loose); if (!o.hers) drawIn(W, legs); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); if (!o.hers && !o.outfit.coat.sash) overSeam(W); if (o.hers) { openCoat(W); herOwn(W); } else wear.skirt(W);
+  if (o.vest) openShirt(W);
+  if (o.outfit.hat) { const from = g.mark(); wear.hat(W); rightWay(g, from, B.q); }
   if (o.outfit.hood) wear.hood(W);
   if (o.outfit.scarf) wear.scarf(W);
   if (o.outfit.bracers) wear.bracers(W);
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
-  const s = hung(W), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
+  const s = hung(W, o.pleats ?? 1), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
   const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), dye: new Float32Array(0) };
   let v = 0, i = 0;
   const put = (p: { pos: ArrayLike<number>; nrm: ArrayLike<number>; uv: ArrayLike<number>; uv1?: ArrayLike<number>; col: ArrayLike<number>; mat: ArrayLike<number>; si: ArrayLike<number>; sw: ArrayLike<number>; idx: ArrayLike<number> }): void => {
@@ -68,11 +70,40 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   const dye: number[] = [];
   for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...d); }
   out.dye = new Float32Array(dye);
+  valleys(out, n[0], n[0] + n[1]);
   return out;
 }
 
+/** Shadow where cloth folds inward, and a little light on the ridges, painted into the colours: at ten metres a fold is seen by its shadow and
+ * not by its slope. How deep a point lies is measured against the same shape smoothed out. The head (from `a` to `b`) has its own painted map */
+function valleys(c: Cut, a: number, b: number): void {
+  const n = c.mat.length, one = new Int32Array(n), first = new Map<string, number>(), next: number[][] = [];
+  // (points that lie on one another, along a seam, are one)
+  for (let v = 0; v < n; v++) { const k = `${Math.round(c.pos[v * 3] * 2e3)} ${Math.round(c.pos[v * 3 + 1] * 2e3)} ${Math.round(c.pos[v * 3 + 2] * 2e3)}`; let i = first.get(k); if (i === undefined) { i = v; first.set(k, v); next[v] = []; } one[v] = i; }
+  for (let t = 0; t < c.idx.length; t += 3) for (let k = 0; k < 3; k++) { const p = one[c.idx[t + k]], q = one[c.idx[t + ((k + 1) % 3)]]; if (p !== q) { next[p].push(q); next[q].push(p); } }
+  let from = Float32Array.from(c.pos), to = Float32Array.from(c.pos);
+  const deep = new Float32Array(n);
+  for (let round = 1; round <= 14; round++) {
+    for (let v = 0; v < n; v++) { const near = next[v]; if (!near?.length) continue; for (let k = 0; k < 3; k++) { let s = 0; for (const q of near) s += from[q * 3 + k]; to[v * 3 + k] = (from[v * 3 + k] + s / near.length) / 2; } }
+    [from, to] = [to, from];
+    // (small creases after three rounds, the big folds after fourteen)
+    if (round === 3 || round === 14) for (let v = 0; v < n; v++) if (one[v] === v) deep[v] += ((from[v * 3] - c.pos[v * 3]) * c.nrm[v * 3] + (from[v * 3 + 1] - c.pos[v * 3 + 1]) * c.nrm[v * 3 + 1] + (from[v * 3 + 2] - c.pos[v * 3 + 2]) * c.nrm[v * 3 + 2]) / (round === 3 ? 0.004 : 0.009);
+  }
+  const shade = (v: number): number => { const d = deep[one[v]]; return d > 0 ? 1 - 0.62 * Math.min(1, d) : 1 + 0.1 * Math.min(1, -d); };
+  for (let v = 0; v < n; v++) if ((v < a || v >= b) && c.mat[v] < 4) for (let k = 0; k < 3; k++) c.col[v * 4 + k] *= shade(v);
+  for (let i = 0; i < c.dye.length; i += 4) { const s = shade(c.dye[i]); for (let k = 1; k < 4; k++) c.dye[i + k] *= s; }
+}
+
+/** The street's straw hat is wound the wrong way round (hero/garments.ts, hat): its two sheets show their dark inside. Turned over here: they come
+ * first, so many rows of so many points each */
+function rightWay(g: Geo, from: { v: number; i: number }, q: number): void {
+  const fine = q >= 0.6 && q < 0.9, nu = Math.round((fine ? 47 : 56) * q), rows = Math.round((fine ? 10 : 12) * q);
+  for (let i = from.i; i < from.i + 2 * nu * rows * 6; i += 3) { const b = g.idx[i + 1]; g.idx[i + 1] = g.idx[i + 2]; g.idx[i + 2] = b; }
+  for (let v = from.v * 3; v < (from.v + 2 * (nu + 1) * (rows + 1)) * 3; v++) g.nrm[v] = -g.nrm[v];
+}
+
 /** the skirt as it hangs at rest, with the pleats the simulated one gets in its shader (hero/cloth.ts), riding on hips and thighs */
-function hung({ sim, cloth, sheets }: wear.Wardrobe) {
+function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number) {
   const n = cloth.mat.length, pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
   for (const { slot, patch } of sheets) {
     const p = sim.patches[patch], { cols, rows, rest, bone, ride } = p.spec, row0 = cloth.row0[slot];
@@ -84,7 +115,9 @@ function hung({ sim, cloth, sheets }: wear.Wardrobe) {
     for (let i = 0; i < n; i++) {
       const cu = cloth.aCloth[i * 4], rv = cloth.aCloth[i * 4 + 1] - row0;
       if (rv < 0 || rv > rows - 1) continue;
-      const off = cloth.aCloth[i * 4 + 2], [su, sv, side] = [cloth.aSlope[i * 3], cloth.aSlope[i * 3 + 1], cloth.aSlope[i * 3 + 2]], e = 0.02;
+      const side = cloth.aSlope[i * 3 + 2], su = cloth.aSlope[i * 3] * pleats, sv = cloth.aSlope[i * 3 + 1] * pleats, e = 0.02;
+      // (flatter pleats, but never thinner cloth: its inside is dark, and would come through)
+      const off = cloth.aCloth[i * 4 + 2] * pleats + (1 - pleats) * (0.022 + side * 0.003);
       const point = [0, 1, 2].map((k) => at(rest, 3, cu, rv, k)), N = unit([0, 1, 2].map((k) => at(p.nrm, 3, cu, rv, k)));
       const u = unit([0, 1, 2].map((k) => at(rest, 3, Math.min(cols - 1.001, cu + e), rv, k) - at(rest, 3, Math.max(0, cu - e), rv, k)));
       const d = unit([0, 1, 2].map((k) => at(rest, 3, cu, Math.min(rows - 1.001, rv + e), k) - at(rest, 3, cu, Math.max(0, rv - e), k)));

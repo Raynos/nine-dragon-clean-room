@@ -8,7 +8,7 @@ import { Rng } from '../core/rng';
 
 type RGB = [number, number, number];
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const HIDE = hex(0x6b4527), DARK = hex(0x3c2a1d), BRASS = hex(0xb08a4a), RAGS = [0x9a5c38, 0x7a7062, 0xa88458, 0x5e6468].map(hex), HAIR: RGB = [0.016, 0.014, 0.015];
+const HIDE = hex(0x6b4527), DARK = hex(0x3c2a1d), BRASS = hex(0xb08a4a), RAGS = [0x9a5c38, 0x7a7062, 0xa88458, 0x5e6468].map(hex), HAIR: RGB = [0.016, 0.014, 0.015], SLEEVE = hex(0x55555e);
 const UP = new Vector3(0, 1, 0), ID = new Quaternion();
 const flat = (c: RGB, by = 1) => (_r: Ring, _i: number, _a: number, o: number[]): void => { o[0] = c[0] * by; o[1] = c[1] * by; o[2] = c[2] * by; };
 
@@ -87,15 +87,25 @@ export function herOwn(W: Wardrobe): void {
     g.smooth(m);
   }
 
+  // the sleeves are rolled up under the elbow: a thick turned edge, and two creases pushed together over it
+  for (const side of ['L', 'R'] as const) {
+    const m = g.mark();
+    for (const [from, to, grow, tone] of [[1.0, 1.05, 0.017, 0.9], [1.055, 1.1, 0.02, 1], [1.1, 1.2, 0.022, 1.25]] as const) {
+      const rows: Ring[] = [0, 1, 2, 3, 4].map((k) => { const t = k / 4, st = from + (to - from) * t; return { ...B.limbRing('arm', side, st, (grow - (k === 0 || k === 4 ? 0.008 : 0)) * s), s: st }; });
+      g.tube(rows, 14, { mat: MAT.cloth, col: flat(SLEEVE, tone), skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, r.s!, o), disp: (_r, i, a) => 0.002 * s * Math.sin(a * 3 + i + from * 40) });
+    }
+    g.smooth(m);
+  }
+
   // hair: gathered high at the back, then loose and wet down to the shoulder blades; some of it has come out round the face
   const hk = M.hk, tie = new Vector3(0, M.headY + 0.1 * hk, -0.105 * hk);
   const falls = (at: Vector3, t: number, o: Skin): void => { if (t < 0.3) o.one(id.head); else { const k = Math.min(1, (t - 0.3) / 0.3); o.add(id.head, 1 - k); o.add(id.neck, k * (1 - k) * 1.2); o.add(id.chest, k); } };
-  for (let i = 0; i < 26; i++) {
-    const a = rng.range(-1, 1), long = rng.range(0.36, 0.54) * s, out = rng.range(0.4, 1), beat = rng.range(0, 6), path: Vector3[] = [];
+  for (let i = 0; i < 38; i++) {
+    const a = rng.range(-1, 1), long = rng.range(0.4, 0.56) * s, out = rng.range(0.4, 1), beat = rng.range(0, 6), path: Vector3[] = [];
     for (let k = 0; k <= 8; k++) {
-      const t = k / 8, y = tie.y + 0.035 * hk * Math.sin(Math.min(1, t * 4) * Math.PI) - long * t ** 1.15, back = B.torso(Math.min(y, M.shY - 0.02 * s)), wall = back.cz - back.b - (0.02 + 0.022 * out) * s;
+      const t = k / 8, y = tie.y + 0.035 * hk * Math.sin(Math.min(1, t * 4) * Math.PI) - long * t ** 1.15, back = B.torso(Math.min(y, M.shY - 0.02 * s)), wall = back.cz - back.b - (0.05 + 0.034 * out) * s;
       const z = y < M.shY + 0.05 * s ? Math.min(tie.z - 0.03 * hk, wall) : tie.z - 0.05 * hk * Math.sin(Math.min(1, t * 2.2) * 1.57) * out;
-      path.push(new Vector3(a * (0.016 + 0.06 * t) * s + 0.007 * Math.sin(t * 9 + beat) * s, y, z - 0.004 * Math.cos(t * 11 + beat) * s));
+      path.push(new Vector3(a * (0.018 + 0.05 * Math.sin(Math.min(1, t * 1.6) * 1.57) - 0.02 * t) * s + 0.007 * Math.sin(t * 9 + beat) * s, y, z - 0.004 * Math.cos(t * 11 + beat) * s));
     }
     const fat = rng.range(0.006, 0.0115) * s;
     strip(W, path, new Vector3(1, 0, 0), (t) => fat * (t < 0.12 ? 0.75 : 1 - 0.85 * t ** 2.2), fat * 0.6, MAT.hair, HAIR, falls, 5);

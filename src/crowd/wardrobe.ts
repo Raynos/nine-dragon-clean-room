@@ -9,7 +9,7 @@ import { wanted, type Wanted } from './cut';
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 const COAT = [0x55545a, 0x645b50, 0x4d5d57, 0x6e5747, 0x49576d, 0x79644d, 0x66706a, 0x7f6956, 0x5b494d, 0x5d677a].map(hex);
 /** one in three has something pale or faded, one in six something warm: whoever is dark from head to foot is lost against a dark street */
-const PALE = [0xb8ac95, 0xa3a198, 0xb39c78, 0x9aa3a8, 0x8fa09a, 0xc0b8a8].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
+const PALE = [0xa99d87, 0x96948b, 0xa58f6e, 0x8c959a, 0x83938d, 0xada593].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
 const TRIM = [0x8a3a22, 0x96692b, 0x55564f, 0x6d2b28, 0x3c5a55, 0x7a6a50].map(hex);
 const LEGS = [0x3f444e, 0x514840, 0x555353, 0x404e4a, 0x625b52, 0x465169].map(hex);
 const HIDE = hex(0x6a4a2f), INK = hex(0x17171a), ASH = hex(0x3a3a3c), LINEN = hex(0x8f8877), RUST = hex(0x8a3a22), OCHRE = hex(0x96692b), MOSS = hex(0x36423a);
@@ -21,22 +21,23 @@ export function nightDye(seed: number): Dye {
 }
 
 type Wear = Partial<Omit<Outfit, 'coat'>> & { coat?: Partial<Outfit['coat']> };
-const boots = (top = 1.2): Outfit['boots'] => ({ col: INK, top, sole: 0.022 });
+/** (`top`: 1 is at the knee, 2 at the ankle: work shoes, under the trousers) */
+const boots = (top = 1.2): Outfit['boots'] => ({ col: INK, top: Math.max(1.68, top), sole: 0.024 });
 /** by look, and which of that look it is */
 const WEAR: Readonly<Record<LookId, readonly Wear[]>> = {
   shop: [
-    { coat: { hem: 0.5, flare: 0.09, sleeve: 1.75, belt: HIDE }, boots: boots(1), satchel: HIDE },
-    { coat: { hem: 0.62, sleeve: 1.75, belt: null }, boots: boots(1.3), buttons: hex(0x8a6a3a) },
-    { coat: { hem: 0.44, flare: 0.1, sleeve: 1.8, belt: HIDE }, boots: boots(0.9), buttons: hex(0x8a6a3a) },
+    { coat: { hem: 0.56, sleeve: 1.75, belt: null }, boots: boots(1), satchel: HIDE, buttons: hex(0x3a3430) },
+    { coat: { hem: 0.8, sleeve: 1.7, belt: null }, boots: boots(1.3), buttons: hex(0x8a6a3a) },
+    { coat: { hem: 0.42, sleeve: 1.8, belt: null }, boots: boots(0.9), buttons: hex(0x8a6a3a) },
     { coat: { hem: 0.8, sleeve: 1.7, belt: null }, boots: boots(1.4), satchel: MOSS },
     { coat: { hem: 0.56, sleeve: 1.75, belt: HIDE }, boots: boots(1.1), satchel: HIDE, buttons: hex(0x8a6a3a) },
   ],
   porter: [
     { coat: { hem: 0.82, sleeve: 1.75, belt: HIDE }, boots: boots(1.1), wraps: null, buttons: hex(0x8a6a3a), satchel: MOSS },
     { coat: { hem: 0.72, sleeve: 1.75, belt: null }, boots: boots(1.2), satchel: HIDE },
-    { coat: { hem: 0.46, flare: 0.09, sleeve: 1.8, belt: HIDE }, boots: boots(1), buttons: hex(0x8a6a3a), satchel: HIDE },
+    { coat: { hem: 0.8, sleeve: 1.2, belt: null }, boots: boots(1), buttons: hex(0x8a6a3a), satchel: HIDE },
     { coat: { hem: 0.82, sleeve: 0.95, sleeves: ASH, belt: HIDE }, boots: boots(1.3), cap: { col: INK, band: ASH, peak: INK } },
-    { coat: { hem: 0.6, sleeve: 1.75, belt: null }, boots: boots(1.2), hood: MOSS },
+    { coat: { hem: 0.76, sleeve: 1.75, belt: null }, boots: boots(1.2), hood: MOSS },
   ],
   granny: [
     { coat: { hem: 0.5, flare: 0.1, sleeve: 1.7, belt: null }, boots: boots(1.6) },
@@ -45,12 +46,12 @@ const WEAR: Readonly<Record<LookId, readonly Wear[]>> = {
   ],
   bun: [
     { coat: { hem: 0.72, sleeve: 1.1, belt: null }, boots: boots(1.5), apron: { col: ASH, edge: RUST }, band: LINEN, towel: null },
-    { coat: { hem: 0.55, sleeve: 1.7, belt: HIDE }, boots: boots(1.3), apron: null, towel: null, satchel: HIDE },
+    { coat: { hem: 0.78, sleeve: 1.7, belt: null }, boots: boots(1.3), apron: null, towel: null, satchel: HIDE },
   ],
   tiles: [
     { coat: { hem: 0.44, flare: 0.08, sleeve: 1.8, belt: HIDE, sash: null }, boots: boots(1.2), hat: null, buttons: hex(0x8a6a3a), satchel: MOSS },
     { coat: { hem: 0.74, sleeve: 1.75, belt: null, sash: null }, boots: boots(1.3), hat: null, cap: { col: ASH, band: INK, peak: ASH } },
-    { coat: { hem: 0.55, sleeve: 1.75, belt: HIDE, sash: null }, boots: boots(1.2), hat: null, towel: { col: LINEN, stripe: OCHRE } },
+    { coat: { hem: 0.8, sleeve: 1.15, belt: null, sash: null }, boots: boots(1.2), hat: null, towel: { col: LINEN, stripe: OCHRE } },
   ],
   skewer: [
     { coat: { hem: 0.78, sleeve: 0.8, belt: null }, boots: boots(1.5), apron: { col: hex(0x6e6858), edge: RUST }, band: LINEN },
@@ -62,8 +63,8 @@ const WEAR: Readonly<Record<LookId, readonly Wear[]>> = {
 /** the one everybody's eye goes to */
 export const HER = 'her';
 const HER_WEAR: Wear = {
-  coat: { hem: 0.37, flare: 0.1, sleeve: 1.55, sleeves: hex(0x59606a), sash: null, belt: null }, boots: { col: hex(0x5a3d26), top: 1.2, sole: 0.03 },
-  bracers: HIDE, satchel: null, hat: null, buttons: null, hair: { col: [0.012, 0.011, 0.012], style: 'bun', cut: 'brushed' }, pigtail: null,
+  coat: { hem: 0.37, flare: 0.08, sleeve: 1.1, sleeves: hex(0x4a4a52), sash: null, belt: null }, boots: { col: hex(0x5a3d26), top: 1.2, sole: 0.03 },
+  bracers: null, satchel: null, hat: null, buttons: null, hair: { col: [0.012, 0.011, 0.012], style: 'bun', cut: 'brushed' }, pigtail: null,
 };
 
 const NIGHT: readonly LookId[] = [
@@ -85,13 +86,34 @@ function shaped(o: Wanted, slot: number): Wanted {
   const { hair, cut, wear, ...body } = SHAPE[slot] ?? {}, { coat, ...rest } = wear ?? {};
   return { ...o, params: { ...o.params, ...body }, outfit: { ...o.outfit, ...rest, coat: { ...o.outfit.coat, ...coat }, hair: { ...o.outfit.hair, ...(hair && { style: hair }), ...(cut && { cut }) } } };
 }
-const dress = (o: Wanted, w: Wear): Wanted => ({ ...o, arms: 0.45, outfit: { ...o.outfit, towel: null, scarf: null, satchel: null, buttons: null, apron: null, ...w, coat: { ...o.outfit.coat, sleeves: undefined, ...w.coat } } });
+/** (a street coat hangs straight: a wide hem is a dancer's) */
+const dress = (o: Wanted, w: Wear): Wanted => ({ ...o, arms: 0.45, pleats: 0.55, loose: 0.8 + 0.5 * hash2(o.seed, 31), outfit: { ...o.outfit, towel: null, scarf: null, satchel: null, buttons: null, apron: null, ...w, coat: { ...o.outfit.coat, sleeves: undefined, ...w.coat, flare: 0.022 + 0.3 * (w.coat?.flare ?? 0.03) } } });
 /** `n` bodies: the same faces as by day (cut.ts, ROSTER), in these clothes, and she in place of one of the children */
 export function nightRoster(n = 24): Wanted[] {
   return Array.from({ length: n }, (_, i) => {
     const o = wanted(i), all = WEAR[NIGHT[i]];
     if (i !== 14) return shaped(dress(o, all[o.variation % all.length]), i);
     const her = wanted(1);
-    return { ...dress({ ...her, params: { ...her.params, age: 27, height: 1.73, build: -0.55, legRatio: 0.35 } }, HER_WEAR), key: HER, look: 'shop', variation: 9, hers: true };
+    return { ...dress({ ...her, params: { ...her.params, age: 27, height: 1.73, build: -0.55, legRatio: 0.35 } }, HER_WEAR), key: HER, look: 'shop', variation: 9, hers: true, loose: undefined, pleats: 1 };
+  });
+}
+
+/** Up in the sun: shirts and blouses, vests, thin trousers, cloth shoes; washed out and light, a check or a flower here and there */
+const SHIRT = [0xc8c4b9, 0xc0bcb2, 0xcac6bd, 0xb3ab99, 0xacb5b9, 0xc4c2bb, 0x9caaa1, 0xa7b3bc, 0x8a9bac, 0xb8ae92, 0xc6c3b8, 0x819486].map(hex), SLACKS = [0x6a6e74, 0x57606c, 0x7c7466, 0x8a8272, 0x4f565e, 0x9a9282].map(hex), LIGHT_TRIM = [0x7f95a0, 0x6a8f9a, 0xa89a72, 0x8a9a86].map(hex);
+export function sunDye(seed: number): Dye { return { coat: pick(SHIRT, seed, 181), trim: pick(LIGHT_TRIM, seed, 182), legs: pick(SLACKS, seed, 183) }; }
+const SHOE = hex(0x3a342e), WHITE = hex(0xc6c2b8), PEARL = hex(0xb4aea0), SUN_HAT = { col: hex(0xc9a86a), radius: 0.24, height: 0.12 };
+/** `at`: his the open shirt and the bird; hers the sunshade; the carter's bare arms */
+export const OLD_MAN = 'old man', CARTER = 'carter', COOK = 'cook';
+export function sunRoster(n = 24): Wanted[] {
+  return Array.from({ length: n }, (_, i) => {
+    const look = NIGHT[i], o = wanted(i), child = look === 'child', cook = look === 'bun' || look === 'skewer', k = hash2(i, 41);
+    const w: Wear = { coat: { hem: look === 'granny' ? 0.74 : child ? 0.82 : 0.8 + 0.04 * k, sleeve: k < 0.75 ? 0.62 + 0.3 * k : 1.5, belt: null, sash: null }, boots: { col: SHOE, top: 1.8, sole: 0.016 }, wraps: null, buttons: PEARL,
+      ...(cook && { apron: { col: WHITE, edge: PEARL } }), ...(look === 'granny' && { satchel: hex(0x8a6a42) }), hat: null, cap: null, band: null };
+    const { wear, ...rest } = SHAPE[i] ?? {}, d = dress(o, w), hat = i % 6 === 3 ? SUN_HAT : null;
+    const out: Wanted = { ...d, pleats: 0.22, loose: child ? 0.7 : 0.75, params: { ...d.params, height: rest.height ?? d.params!.height, build: (rest.build ?? 0) * 0.7, ...(rest.muscle && { muscle: rest.muscle }) }, outfit: { ...d.outfit, hat, hood: null, scarf: null } };
+    if (i === 0) return { ...out, key: OLD_MAN, params: { ...out.params, age: 74, height: 1.66, build: -0.35 }, outfit: { ...out.outfit, satchel: null, hair: { ...out.outfit.hair, col: hex(0x74726c) }, coat: { ...out.outfit.coat, sleeve: 0.85, hem: 0.76 } } };
+    if (i === 1) return { ...out, key: COOK, params: { ...out.params, age: 46, height: 1.58, build: 0.45 }, outfit: { ...out.outfit, satchel: null, hat: null, apron: { col: WHITE, edge: PEARL }, hair: { ...out.outfit.hair, style: 'bun', cut: 'brushed' }, coat: { ...out.outfit.coat, sleeve: 0.7, hem: 0.8 } } };
+    if (i === 8) return { ...out, key: CARTER, params: { ...out.params, age: 38, height: 1.74, build: 0.2, muscle: 0.8 }, outfit: { ...out.outfit, satchel: null, buttons: null, coat: { ...out.outfit.coat, sleeve: 0.12, hem: 0.84 } } };
+    return out;
   });
 }

@@ -1,15 +1,16 @@
-// What people hold: umbrellas, bowls, pans, bags. All of them in one draw, whatever they are and whoever has them: every
-// copy carries every thing, and the shader folds away all but the one it is. A few hundred points each, so that is cheap.
+// What people hold: umbrellas, bowls, pans, bags. One draw for each kind that is in sight, all in one material, so that nobody
+// pays for the points of what he doesn't hold.
 import * as THREE from 'three/webgpu';
-import { attribute, abs, float, mix, normalize, smoothstep, transformNormalToView, vec3 } from 'three/tsl';
+import { attribute, mix, normalize, transformNormalToView, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand'] as const;
 export type Thing = (typeof THINGS)[number];
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
+const CANE = hex(0xc4ab78);
 interface Bit { g: THREE.BufferGeometry; c: RGB; /** 1: it takes the colour of its owner's own thing */ own?: number; /** it shines so much */ glow?: number; rough?: number }
 const rod = (r: number, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, n = 5): THREE.BufferGeometry => {
   const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), d = b.clone().sub(a), l = d.length();
@@ -25,10 +26,14 @@ function canopy(): THREE.BufferGeometry {
 }
 /** a full soft bag: a ball pressed towards a box */
 function sack(x: number, y: number, z: number): THREE.BufferGeometry {
-  const g = new THREE.SphereGeometry(1, 12, 8), p = g.attributes.position, f = (v: number): number => Math.sign(v) * Math.abs(v) ** 0.55;
+  const g = new THREE.SphereGeometry(1, 20, 14), p = g.attributes.position, f = (v: number): number => Math.sign(v) * Math.abs(v) ** 0.55;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, f(p.getX(i)) * x, f(p.getY(i)) * y, f(p.getZ(i)) * z);
+  // (it sags, and creases run across it from its corners)
+  for (let i = 0; i < p.count; i++) { const a = p.getX(i) / x, b = p.getY(i) / y, c = p.getZ(i) / z, fold = 0.045 * Math.sin(b * 9 + a * 4 + Math.sin(a * 5)) + 0.03 * Math.sin(a * 11 - b * 6), low = 1 + 0.1 * Math.max(0, -b); p.setXYZ(i, p.getX(i) * (low + fold), p.getY(i) * (1 + 0.04 * Math.sin(a * 4)), p.getZ(i) * (low + 0.06 * c + fold * 1.6)); }
   g.computeVertexNormals(); return g;
 }
+const slats = (): Bit[] => { const out: Bit[] = [], c = [hex(0x8a6238), hex(0x76522e), hex(0x94703f)]; for (let i = 0; i < 3; i++) { const y = 0.03 + i * 0.085; for (const z of [-0.15, 0.15]) out.push({ g: new THREE.BoxGeometry(0.5, 0.068, 0.014).translate(0, y, z), c: c[i] }); for (const x of [-0.245, 0.245]) out.push({ g: new THREE.BoxGeometry(0.014, 0.068, 0.3).translate(x, y, 0), c: c[(i + 1) % 3] }); } out.push({ g: new THREE.BoxGeometry(0.48, 0.012, 0.29), c: c[1] }); return out; };
+const greens = (): Bit[] => Array.from({ length: 9 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(0.075, 1).scale(1, 0.8, 1).translate(-0.17 + (i % 3) * 0.17, 0.24 + 0.02 * ((i * 7) % 3), -0.09 + Math.floor(i / 3) * 0.09), c: hex([0x6f9a3c, 0xa8c266, 0xd8742a, 0x4f7f34][i % 4]) }));
 const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
 const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   umbrella: () => [{ g: canopy(), c: [1, 1, 1], own: 1, rough: 0.42 }, { g: rod(0.008, 0, -0.1, 0, 0, 0.93, 0), c: IRON, rough: 0.4 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
@@ -41,50 +46,69 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   phone: () => [{ g: new THREE.BoxGeometry(0.066, 0.13, 0.009), c: IRON, rough: 0.3 }, { g: new THREE.PlaneGeometry(0.058, 0.118).rotateY(Math.PI).translate(0, 0, -0.0055), c: hex(0x9fc4e8), glow: 1.6 }],
   // in its sheath at the left hip, the hilt forward
   sword: () => [{ g: new THREE.BoxGeometry(0.03, 0.045, 0.78).translate(0, 0, -0.32), c: hex(0x17130f), rough: 0.4 }, { g: new THREE.CylinderGeometry(0.05, 0.05, 0.012, 10).rotateX(Math.PI / 2).translate(0, 0, 0.076), c: hex(0x6a5330), rough: 0.35 }, { g: rod(0.014, 0, 0, 0.08, 0, 0, 0.31, 7), c: hex(0x4a1d16) }],
+  // a trestle with baskets of fruit and greens, in front of whoever bends over it: from the ground between their feet
+  stand: () => [{ g: new THREE.BoxGeometry(1.05, 0.04, 0.5).translate(0, 0.82, 0.6), c: hex(0x7a5836) }, ...[[-0.46, 0.4], [0.46, 0.4], [-0.46, 0.8], [0.46, 0.8]].map(([x, z]) => ({ g: new THREE.BoxGeometry(0.05, 0.8, 0.05).translate(x, 0.4, z), c: WOOD })), { g: new THREE.BoxGeometry(0.95, 0.1, 0.03).translate(0, 0.74, 0.38), c: WOOD },
+    ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...Array.from({ length: 6 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(k === 1 ? 0.055 : 0.048, 1).translate(x + Math.cos(i * 1.05) * (i ? 0.085 : 0), 0.95 + (i ? 0 : 0.035), 0.62 + Math.sin(i * 1.05) * (i ? 0.085 : 0)), c: hex([[0xd8742a, 0xe0862e], [0x6f9a3c, 0x86ac4a], [0xb8362a, 0xc84a30]][k][i % 2]), rough: 0.5 }))])],
+  // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones: at 12 m a thinner one is less than a dot)
+  cage: () => [
+    ...Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return { g: rod(0.007, Math.sin(a) * 0.17, -0.5, Math.cos(a) * 0.17, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, 3), c: CANE }; }),
+    ...Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return { g: rod(0.007, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, Math.sin(a) * 0.035, -0.1, Math.cos(a) * 0.035, 3), c: CANE }; }),
+    ...[-0.5, -0.36, -0.22].map((y) => ({ g: new THREE.TorusGeometry(0.171, 0.009, 4, 20).rotateX(Math.PI / 2).translate(0, y, 0), c: CANE })),
+    { g: new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16).translate(0, -0.512, 0), c: hex(0xa08a60) }, { g: rod(0.005, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: CANE },
+    { g: new THREE.SphereGeometry(0.036, 8, 6).scale(0.8, 1.3, 0.9).translate(0, -0.345, 0), c: hex(0xe8c32a) }, { g: new THREE.SphereGeometry(0.022, 7, 5).translate(0, -0.297, 0.01), c: hex(0xb8cc3a) },
+  ],
+  crate: () => [...slats(), ...greens()],
+  // a wooden tub with suds, and the low stool of whoever washes in it: from the ground between their feet
+  tub: () => [{ g: new THREE.CylinderGeometry(0.27, 0.22, 0.24, 18, 1, true).translate(0, 0.12, 0.62), c: hex(0x7c5836) }, { g: new THREE.TorusGeometry(0.262, 0.01, 5, 20).rotateX(Math.PI / 2).translate(0, 0.17, 0.62), c: IRON, rough: 0.5 }, { g: new THREE.CircleGeometry(0.25, 18).rotateX(-Math.PI / 2).translate(0, 0.19, 0.62), c: hex(0xa9b4b8), rough: 0.25 }, { g: sack(0.13, 0.05, 0.1).translate(0.03, 0.21, 0.66), c: hex(0xb8ad98) }, { g: new THREE.BoxGeometry(0.34, 0.03, 0.24).translate(0, 0.27, -0.02), c: WOOD }, ...[-0.13, 0.13].map((x) => ({ g: new THREE.BoxGeometry(0.03, 0.26, 0.2).translate(x, 0.13, -0.02), c: WOOD }))],
   pack: () => [{ g: sack(0.145, 0.19, 0.085).translate(0, -0.05, -0.05), c: [1, 1, 1], own: 1 }, { g: sack(0.1, 0.075, 0.035).translate(0, -0.12, -0.13), c: HIDE }, { g: sack(0.13, 0.05, 0.07).translate(0, 0.11, -0.06), c: HIDE }],
 };
 
-/** all things at once: which one a point belongs to is in `aKind` */
-function geometry(): THREE.InstancedBufferGeometry {
+function geometry(name: Thing): THREE.InstancedBufferGeometry {
   const pos: number[] = [], nrm: number[] = [], col: number[] = [], how: number[] = [];
-  THINGS.forEach((name, k) => { for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
+  for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
     const g = raw.index ? raw.toNonIndexed() : raw, p = g.attributes.position, n = g.attributes.normal;
-    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(...c, own); how.push(k, rough, glow); }
-  } });
+    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(...c, own); how.push(rough, glow); }
+  }
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  g.setAttribute('aCol', new THREE.Float32BufferAttribute(col, 4)); g.setAttribute('aHow', new THREE.Float32BufferAttribute(how, 3));
+  g.setAttribute('aCol', new THREE.Float32BufferAttribute(col, 4)); g.setAttribute('aHow', new THREE.Float32BufferAttribute(how, 2));
   return g;
 }
 
 const STRIDE = 16, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _a = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0);
 
 export class Things {
-  readonly mesh: THREE.Mesh;
-  private readonly data: Float32Array; private readonly buf: THREE.InstancedInterleavedBuffer; private readonly geo = geometry();
-  n = 0;
-  constructor(private readonly most = 160) {
-    this.data = new Float32Array(most * STRIDE); this.buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedInterleavedBuffer;
-    ['iX', 'iY', 'iZ', 'iOwn'].forEach((name, i) => this.geo.setAttribute(name, new THREE.InterleavedBufferAttribute(this.buf, 4, i * 4)));
+  /** a mesh for each kind: seen while somebody has one */ readonly mesh = new THREE.Group(); readonly meshes: readonly THREE.Mesh[]; readonly material: THREE.Material;
+  /** what draws nothing but where their points fall on the ground (sun-shade.ts) */ readonly flat: (press: (p: any) => any) => THREE.Material;
+  private readonly kinds: { data: Float32Array; buf: THREE.InstancedInterleavedBuffer; geo: THREE.InstancedBufferGeometry; n: number }[];
+  /** `most`: of one kind */
+  constructor(private readonly most = 60) {
+    this.kinds = THINGS.map((name) => {
+      const data = new Float32Array(most * STRIDE), buf = new THREE.InstancedInterleavedBuffer(data, STRIDE, 1).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedInterleavedBuffer, geo = geometry(name);
+      ['iX', 'iY', 'iZ', 'iOwn'].forEach((at, i) => geo.setAttribute(at, new THREE.InterleavedBufferAttribute(buf, 4, i * 4))); geo.instanceCount = 0;
+      return { data, buf, geo, n: 0 };
+    });
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), a = (name: string, type: string): any => attribute(name, type as 'vec4');
-    const x = a('iX', 'vec4'), y = a('iY', 'vec4'), z = a('iZ', 'vec4'), own = a('iOwn', 'vec4'), how = a('aHow', 'vec3'), col = a('aCol', 'vec4'), p = a('position', 'vec3'), n = a('normal', 'vec3');
-    const mine = float(1).sub(smoothstep(0.4, 0.6, abs(how.x.sub(own.w)))), at = p.mul(mine);
-    m.positionNode = (vec3 as any)(x.xyz.dot(at).add(x.w), y.xyz.dot(at).add(y.w), z.xyz.dot(at).add(z.w));
+    const x = a('iX', 'vec4'), y = a('iY', 'vec4'), z = a('iZ', 'vec4'), own = a('iOwn', 'vec4'), how = a('aHow', 'vec2'), col = a('aCol', 'vec4'), p = a('position', 'vec3'), n = a('normal', 'vec3');
+    const place: any = (vec3 as any)(x.xyz.dot(p).add(x.w), y.xyz.dot(p).add(y.w), z.xyz.dot(p).add(z.w)); m.positionNode = place;
+    this.flat = (press) => { const f = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false }); f.positionNode = press(place); return f; };
     m.normalNode = transformNormalToView(normalize((vec3 as any)(x.xyz.dot(n), y.xyz.dot(n), z.xyz.dot(n)))).toVarying();
     const colour = mix(col.xyz, own.xyz, col.w).toVarying();
-    m.colorNode = colour; m.roughnessNode = how.y.toVarying(); m.emissiveNode = colour.mul(how.z.toVarying());
+    m.colorNode = colour; m.roughnessNode = how.x.toVarying(); m.emissiveNode = colour.mul(how.y.toVarying());
     /* eslint-enable @typescript-eslint/no-explicit-any */
-    this.geo.instanceCount = 0;
-    this.mesh = new THREE.Mesh(this.geo, steady(m)); this.mesh.name = 'things'; this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.receiveShadow = true;
+    this.material = steady(m); this.mesh.name = 'things';
+    this.meshes = this.kinds.map(({ geo }, i) => { const own = new THREE.Mesh(geo, this.material); own.name = THINGS[i]; own.frustumCulled = false; own.visible = false; own.receiveShadow = true; return own; });
+    this.mesh.add(...this.meshes);
   }
-  begin(): void { this.n = 0; }
+  /** how many are held */ get n(): number { return this.kinds.reduce((s, k) => s + k.n, 0); }
+  begin(): void { for (const k of this.kinds) k.n = 0; }
   /** at that place and turn of the world */
   add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1): void {
-    if (this.n >= this.most) return;
-    const e = _m.compose(p, q, _s.setScalar(size)).elements, o = this.n++ * STRIDE, d = this.data;
+    const kind = this.kinds[THINGS.indexOf(t)]; if (kind.n >= this.most) return;
+    const e = _m.compose(p, q, _s.setScalar(size)).elements, o = kind.n++ * STRIDE, d = kind.data;
     for (let r = 0; r < 3; r++) { d[o + r * 4] = e[r]; d[o + r * 4 + 1] = e[4 + r]; d[o + r * 4 + 2] = e[8 + r]; d[o + r * 4 + 3] = e[12 + r]; }
-    d[o + 12] = own[0]; d[o + 13] = own[1]; d[o + 14] = own[2]; d[o + 15] = THINGS.indexOf(t);
+    d[o + 12] = own[0]; d[o + 13] = own[1]; d[o + 14] = own[2];
   }
   /** in the hands of somebody whose pose is known (their feet at x, y, z), or of somebody far off, where the hands are as good as guessed */
   held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB): void {
@@ -92,7 +116,7 @@ export class Things {
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own);
   }
-  end(): void { this.geo.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.n * STRIDE); this.buf.needsUpdate = true; } }
+  end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
 const _turn = new THREE.Quaternion(), _e = new THREE.Euler();
 
@@ -113,9 +137,12 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
       q.setFromUnitVectors(Z, _a); return;
     }
     case 'pan': case 'ladle': { const s = t === 'pan' ? 'L' : 'R'; p.copy(w('hand' + s, s === 'L' ? 0.15 : -0.12, 1.02, 0.42)); if (d) { const f = along(s); p.addScaledVector(f, 0.07); if (t === 'ladle') q.setFromUnitVectors(Z, f); } return; }
+    case 'cage': p.copy(w('handL', 0.36, 0.8, 0.1)); p.y -= 0.07; p.x += 0.05; return;
     case 'bag': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.06; return;
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
+    case 'crate': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
+    case 'tub': case 'stand': p.set(0, 0, 0); return;
     case 'pack': p.copy(w('chest', 0, 1.25, -0.02)); p.y += 0.03; p.z -= 0.12; if (d) { const id = d.rig.id.chest; q.copy(d.wq[id]).multiply(_turn.copy(d.rig.restQ[id]).invert()); } return;
   }
 }

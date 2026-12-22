@@ -7,7 +7,7 @@ import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
 import { dyeOf, type Dye, type RGB } from '../town/clothes';
 import type { Live as Lives } from '../town/crowd';
-import { Figures, clipOf } from '../town/figures';
+import { Figures, clipOf, material as figureMaterial } from '../town/figures';
 import { LOOP, SEAT } from '../town/jobs';
 import { like, lookOf, type LookId } from '../town/looks';
 import { Body, Bones, skinOf } from './body';
@@ -17,6 +17,7 @@ import type { FloorShade } from './floor-shade';
 import type { Bend, Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
 import { skyLight } from './sky';
+import { pressed, type SunShade } from './sun-shade';
 import type { Thing, Things } from './things';
 
 /** a body goes no farther off than this, it is cut finer nearer than this, and nobody is a figure beyond this (m) */
@@ -35,7 +36,7 @@ export interface ViewOptions {
   /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
   /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
-  shade?: FloorShade; things?: Things;
+  shade?: FloorShade; things?: Things; /** hard shadows, where a sun shines */ sun?: SunShade;
   /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
 }
 const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
@@ -55,7 +56,7 @@ export class CrowdView {
   private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
-  private frame = 0; private skin: THREE.Material | null = null;
+  private frame = 0; private skin: THREE.Material | null = null; private press: THREE.Material | null = null;
 
   private readonly bodies: number; private readonly most: number;
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly o: ViewOptions = {}) {
@@ -63,8 +64,18 @@ export class CrowdView {
     this.bones = new Bones(64, Math.max(1, this.bodies));
     if (o.layer) camera.layers.enable(o.layer);
     if (o.shade) this.group.add(o.shade.mesh);
-    if (o.things) { this.group.add(o.things.mesh); if (o.night) skyLight(o.things.mesh.material as THREE.Material); }
+    if (o.sun) { const { sun } = o; this.group.add(sun.mesh); if (o.things) { const flat = o.things.flat((p) => pressed(p, sun.way)); for (const m of o.things.meshes) sun.add(m, flat); } }
+    if (o.things) { this.group.add(o.things.mesh); if (o.night) skyLight(o.things.material); }
     scene.add(this.group);
+  }
+  /** for measuring what each part costs: hides these after the frame's own work, so that all else stays as it was */
+  hide(parts: ReadonlySet<string>): void {
+    if (parts.has('bodies')) for (const b of this.pool) b.group.visible = false;
+    if (parts.has('figures')) for (const f of this.figures.values()) f.mesh.visible = false;
+    if (parts.has('things') && this.o.things) this.o.things.mesh.visible = false;
+    if (parts.has('shade') && this.o.shade) this.o.shade.mesh.visible = false;
+    if (parts.has('sun') && this.o.sun) this.o.sun.mesh.visible = false;
+    if (parts.has('shapes') && this.shapes) this.shapes.mesh.visible = false;
   }
   /** cuts everybody. The figures come from the first of each look, so there is somebody to see before all bodies are there */
   async make(workers = 2): Promise<void> {
@@ -73,11 +84,11 @@ export class CrowdView {
     await cast(all.slice(0, n), (c, i) => {
       const from = performance.now(), o = all[i];
       this.cut += c.ms;
-      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (night && !this.figures.size) skyLight(f.mesh.material as THREE.Material); this.figures.set(o.look, f); this.group.add(f.mesh); }
+      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (night && !this.figures.size) skyLight(f.mesh.material as THREE.Material); this.figures.set(o.look, f); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
         face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
-        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, night)));
+        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, night ? 'night' : this.o.sun ? 'sun' : 'day')));
         if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));
         this.pool.push(b); this.group.add(b.group);
       }
@@ -137,7 +148,7 @@ export class CrowdView {
       if (things) for (const t of a.holds ?? []) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, kit.tall, a.own ?? WORN);
     }
     for (const f of this.figures.values()) f.end();
-    shade?.end(); things?.end();
+    shade?.end(); things?.end(); this.o.sun?.draw();
     for (const b of pool) if (!b.who) b.group.visible = false;
     if (bodies) this.bones.picture.needsUpdate = true;
     if (!(this.frame % 120)) for (const [k, s] of this.shown) if (this.frame - s.frame > 60) this.shown.delete(k);
