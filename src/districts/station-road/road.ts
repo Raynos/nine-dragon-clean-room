@@ -11,7 +11,7 @@ import { BLACK, painted, plain, turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
 import { BLADES, NAME } from './station';
 import { Y } from './plan';
-import { LAMPS, LONG, on } from './things';
+import { INNER_LAMPS, LAMPS, LONG, on } from './things';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -36,7 +36,7 @@ export function lines(wet: Shape, s: Shape): void {
 /** what people have put down along the kerb and by the railing: name, metres along and across, degrees more */
 const LEFT: readonly (readonly [PartName, number, number, number, number])[] = [
   ['crates', 5, 4.4, 8, 11], ['cart', 14.6, 4.7, 80, 6], ['carton', 21.7, 4.4, 20, 3], ['basket', 22.4, 4.5, 0, 6], ['crates', 38, 4.3, -8, 4], ['gas', 38.7, 4.25, 0, 2], ['crate', 58.6, 4.3, 14, 5], ['crates', 59.4, 4.4, -5, 12], ['cart', 62, 4.8, 96, 9], ['basket', 63.6, 4.4, 0, 5], ['crates', 76, 4.5, 10, 21], ['carton', 76.9, 4.4, 33, 8], ['cart', 80.5, 4.9, 72, 12], ['crates', 86, 4.4, 3, 7], ['basket', 87, 4.4, 0, 11], ['gas', 91.4, 4.3, 0, 4], ['crates', 104, 4.4, -12, 15], ['cart', 107, 4.8, 100, 3],
-  ['crates', 26, -3.3, 0, 9], ['basket', 26.8, -3.35, 0, 15], ['pot', 40, -3.4, 0, 5], ['crates', 63.3, -3.3, 6, 18], ['pot', 84, -3.4, 0, 9], ['crates', 96, -3.3, -4, 24],
+  ['pot', 40, -3.4, 0, 5], ['pot', 84, -3.4, 0, 9],
 ];
 export function kerbside(b: Block): void { for (const [name, along, across, more, seed] of LEFT) { const { at, turn } = on(along, across, across > 3.7 ? .1 : 0); b.draw(name, at, turn + more, { seed }); } }
 
@@ -64,7 +64,7 @@ export function pools(): THREE.Mesh {
   for (const [a, x, long, wide] of POOLS) { const n = 22, first = p.length / 3, up = x > 3.7 ? .112 : .018, m = on(a, x, up).at, f = r() * 6; p.push(...m); t.push(1); for (const [q, e] of [[.72, 1], [1, 0]] as const) for (let i = 0; i < n; i++) { const u = i / n * 6.2832, k = q * (.82 + .16 * Math.sin(u * 3 + f) + .1 * Math.sin(u * 5 + f * 2)); p.push(...on(a + Math.cos(u) * k * long / 2, x + Math.sin(u) * k * wide / 2, up).at); t.push(e); } for (let i = 0; i < n; i++) { const j = (i + 1) % n; index.push(first, first + 1 + j, first + 1 + i, first + 1 + i, first + 1 + j, first + 1 + n + i, first + 1 + j, first + 1 + n + j, first + 1 + n + i); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('deep', new THREE.Float32BufferAttribute(t, 1)); g.setIndex(index); g.computeBoundingSphere();
   // (the lamp's head hangs 1.5 m out over the road, 4.2 m up)
-  const spots = [...LAMPS.map((a) => { const { at } = on(a, -2.12, 4.2); return new THREE.Vector4(...at, 1); }), ...[-5, 0, 5].map((z) => new THREE.Vector4(187.25, 258.4, NAME.at[2] + z, .8))], list = uniformArray(spots);
+  const spots = [...LAMPS.map((a) => { const { at } = on(a, -2.12, 4.2); return new THREE.Vector4(...at, 1); }), ...INNER_LAMPS.map((a) => new THREE.Vector4(...on(a, 2.9, 4.3).at, 1)), ...[-5, 0, 5].map((z) => new THREE.Vector4(187.25, 258.4, NAME.at[2] + z, .8))], list = uniformArray(spots);
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   const seen: N = (Fn as N)(() => {
     const P: N = positionWorld, V: N = normalize(P.sub(cameraPosition)), ripple: N = vec3((mx_noise_float(P.mul(2.3)) as N).mul(.022), 0, (mx_noise_float(P.mul(2.3).add(17)) as N).mul(.022)), R: N = normalize(vec3(V.x, V.y.negate().max(.02), V.z).add(ripple));
