@@ -1,0 +1,24 @@
+Hum Street and the switch hall|d.hum*,d.switch*
+Foundry, west walls, hearth, last street|d.fou*,d.hearth*
+Foundry, south walls|d.fos*
+Temple Street, court, Kitchen Line|d.tem*,d.court*,d.kit*,d.line*
+Red Door walls and terrace|d.red*,d.terrace*
+Sparrow Town, east walls|d.spa*
+Sparrow Town, south walls|d.spr*
+Coffin Row|d.cof*
+Plank homes in the gaps, huts|d.hut*,d.slot*
+Sparrow Town, thin towers|d.tie*,d.pen*
+Lid, Black Streets, shut gates|d.lid*,d.black*,d.shut*
+First Station nave|d.nave*
+Humped bridges|d.arc*
+Road on legs|d.legs*
+Foundry gate and the cold foundry|d.gate*,d.lip*
+Red Door block and its neighbours|d.block*,d.next*
+Drowned Market|d.sump*,d.duck*
+Bars and ledges by the fall|d.bars*,d.rest*
+Chimneys and temple props|d.stack*,d.temple*
+Riverside huts and flood doors|d.riv*,d.flood*
+Pump pit and Auntie Kiu's block|d.pit*,d.kiu*
+Freight yard|d.yard*
+Medicine store yard and cable tunnel mouth|d.medyard*,d.mouth*
+The Well's stairs, with what holds the tower|line,rail,lantern,d.wellstair*

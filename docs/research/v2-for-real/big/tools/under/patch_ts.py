@@ -1,5 +1,5 @@
 import re
-A='if q.get(\'tm\'): r[\'mat\']=q[\'tm\']\n        if q.get(\'raw\') is not None: out+=[dict(r,**w) for w in q[\'raw\']]; continue\n        if q.get(\'peg\'):                                                        # a beam let into the rock: only what sticks out, held at the rock face\n            L2=L-q[\'peg\']+.3; e=(x-tx*(L/2-q[\'peg\']+.3),z-tz*(L/2-q[\'peg\']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q[\'yaw\']); nr=f"peg.{q[\'id\']}"; out.append(dict(id=nr,kind=\'ground\',mat=\'rock\',firm=True,mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q[\'yaw\'])); J.append(dict(a=q[\'id\'],b=nr,type=\'anchor\')); continue\n        '
+A='if q.get(\'tm\'): r[\'mat\']=q[\'tm\']\n        if q.get(\'raw\') is not None: out+=[dict(r,**w) for w in q[\'raw\']]; continue\n        if q.get(\'peg\'):                                                        # a beam let into the rock: only what sticks out, held at the rock face\n            L2=L-q[\'peg\']+.3; e=(x-tx*(L/2-q[\'peg\']+.3),z-tz*(L/2-q[\'peg\']+.3)); box(r,k,(e[0]+tx*L2/2,y,e[1]+tz*L2/2),(L2,H,D),q[\'yaw\']); nr=f"peg.{q[\'id\']}"; out.append(dict(id=nr,kind=\'ground\',mat=\'rock\',mid=[e[0]-tx*1.5,y,e[1]-tz*1.5],size=[3.,3.,2.],yaw=q[\'yaw\'])); J.append(dict(a=q[\'id\'],b=nr,type=\'anchor\')); continue\n        '
 B="    ties={}\n    for q in sel:                                                               # fins bolted to the cliff behind them\n        if q.get('tie'): ties.setdefault(q['id'].rsplit('.',1)[0],[]).append(q)\n    for nm,qs in ties.items():\n        q=max(qs,key=lambda q:q['c'][1]); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); L,H,D=q['size']; hi=q['c'][1]+H/2-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[q['c'][0]-tx*(L/2+3.),(hi-262)/2,q['c'][2]-tz*(L/2+3.)],size=[8.,hi+262,5.],yaw=q['yaw'])); J+=[dict(a=p['id'],b=f'cliff.{nm}',type='pin') for p in qs]\n"
 t=open("teststand.py").read()
 if "peg." not in t:
@@ -40,7 +40,7 @@ if "q.get('draw')" not in t:
     assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"))
 
 # signs say real words, all of them from story-v2/NAMES.md. A sign picks a word that fits it, and a seed of 10000+k asks for word k: the order is WORDS below
-WORDS=['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕','紅門戲院','紅門大廈','第一發電站','非工作人員禁止入內','貨梯','後門','往電梯','請勿攜帶刀具']      # the first seven can hang anywhere, the rest only where they are asked for
+WORDS=['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕','紅門戲院','紅門大廈','第一發電站','非工作人員禁止入內','貨梯','後門','往電梯','請勿攜帶刀具','閘門']      # the first seven can hang anywhere, the rest only where they are asked for
 t=open("shot.py").read(); a="    for c in '"
 if '# real words' not in t:
     i=t.index(a); j=t.index(": im=Image.new('L'",i); s=''.join(WORDS); assert len(s)<96; open("shot.py","w").write(t[:i]+f"    for c in '{s}'.ljust(96):                                          # real words\n        im=Image.new('L'"+t[j+len(": im=Image.new('L'"):])
@@ -57,3 +57,17 @@ if 'wglyph' not in t:
     a="if(m==7){ wet=1; b=v(.012f,.02f,.022f); }"; assert t.count(a)==1
     t=t.replace(a,"if(m==7){ wet=1; b=v(.012f,.02f,.022f); if((int)q->t==4&&q->h[1]<.05f){ wet=.75f; b=mul(v(.075f,.072f,.066f),.8f+.4f*vn(p.x*2.3f,1,p.z*2.3f)); } }")
     open("look.c","w").write(t)
+
+# openings in the rock: the ground is one skin, so a room cut into a cliff would lie hidden behind it. Every box in kit.HOLES takes the skin away inside itself. Only the picture changes
+t=open("kit.py").read()
+if "HOLES=[]" not in t: a="PLACED=[]\n"; assert t.count(a)==1; open("kit.py","w").write(t.replace(a,"HOLES=[]                                                  # openings cut in the skin of the rock: (x,y,z, half sizes, cos, sin)\n"+a))
+t=open("scene.py").read()
+if "holes.npy" not in t: a="np.save('prims.npy',a);"; assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+" np.save('holes.npy',np.array(HOLES,np.float32).reshape(-1,8));"))
+t=open("shot.py").read()
+if "holes.npy" not in t:
+    a="len(l),len(v),0))"; assert t.count(a)==1; t=t.replace(a,"len(l),len(v),len(ho)))"); a="f.write(glyphs())"; assert t.count(a)==1; t=t.replace(a,a+"; f.write(ho.astype(np.float32).tobytes())"); a="    s=LOOK[look];"; assert t.count(a)==1; t=t.replace(a,"    ho=np.load('holes.npy') if os.path.exists('holes.npy') else np.zeros((0,8),np.float32)\n"+a); open("shot.py","w").write(t)
+t=open("look.c").read()
+if "nholes" not in t:
+    a="I int hittri("; assert t.count(a)==1; t=t.replace(a,"static float HO[256][8]; static int nholes; I int inhole(V p){ for(int i=0;i<nholes;i++){float*b=HO[i]; float dy=p.y-b[1]; if(fabsf(dy)>b[4])continue; float dx=p.x-b[0],dz=p.z-b[2]; if(fabsf(dx*b[6]-dz*b[7])<b[3]&&fabsf(dx*b[7]+dz*b[6])<b[5])return 1;} return 0;}\n"+a)
+    a="if(t<1e-3f||t>=tm)return 0;V n=nrm(cross(e1,e2));"; assert t.count(a)==1; t=t.replace(a,"if(t<1e-3f||t>=tm)return 0; if(nholes&&(int)p->mat==5&&inhole(add(o,mul(d,t))))return 0; V n=nrm(cross(e1,e2));")
+    a="fread(GL,1024,96,f);"; assert t.count(a)==1; t=t.replace(a,a+" nholes=hd[3]>256?256:hd[3]; fread(HO,32,nholes,f);"); open("look.c","w").write(t)

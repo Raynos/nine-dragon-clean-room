@@ -4,7 +4,7 @@ import skeleton as K
 begin('band'); rq=random.Random(77); top=lambda i,k:f'prow.9.floor{i}.{k}'
 def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple'):
     o=on
-    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.5+q*(h+1.2),z),(w*f+4,.9,d*f+4),yw,on=[o],mat=3,col=(.12,.17,.14),g=name,dist=dist); o=f'{name}.{q}.eave'
+    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.6+q*(h+1.2),z),(w*f+4,1.2,d*f+4),yw,on=[o],mat=3,col=(.12,.17,.14),g=name,dist=dist); o=f'{name}.{q}.eave'
     lamp(x,y+3,z-d/2-2,i=6,d=dist); lamp(x-w/2-1,y+3,z,i=5,d=dist)
 def house(name,x,z,w,d,nf,yw,on,front_=True,dist=1,y=0.):
     """a small house; its shop front faces -d at yaw 0 (north)"""

@@ -21,6 +21,44 @@ notes still hold. **Its positions do not**: read those from `skeleton.py`. It
 has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
 Town have no sheet yet, and the other sheets need their new places.
 
+### First counts in the repaired tester, 22 December
+
+**These replace every other count on this page.** All other counts came from
+older testers and are void. Used here: the repaired tester, the stricter rock
+rule of commit e1f8bf37, the one wind (`wind.py`, factor 1.00) and normal load.
+The full output is in `tools/under/results/load1.txt`.
+
+| Part                               | Fell  | Of    |
+|------------------------------------|-------|-------|
+| Hum Street                         | 5     | 2,520 |
+| Foundry west                       | 20    | 3,051 |
+| Foundry south                      | 456   | 3,841 |
+| Temple Street, Kitchen Line        | 703   | 3,631 |
+| Red Door walls                     | 302   | 959   |
+| Sparrow Town east                  | 25    | 4,526 |
+| Sparrow Town south                 | 729   | 2,784 |
+| Coffin Row                         | 881   | 2,140 |
+| Plank homes                        | 308   | 1,001 |
+| Thin towers                        | 4     | 1,012 |
+| The Lid, Black Streets             | 448   | 1,894 |
+| Bars at the drain                  | 9     | 65    |
+| Chimneys                           | 11    | 32    |
+| Well stairs, railway, tower        | 1,264 | 4,215 |
+
+Nothing fell in the station nave, the humped bridges, the road on legs, the
+foundry gate, the Red Door block with its neighbours (storey shells, not real
+homes), the Drowned Market, the riverside, the pump pit, the freight yard and
+the medicine store. The nave's rock roof is **not** in that test.
+
+Part of the falls may be joints that lose their rock when the test bridge cuts
+a post to the hill. That is being checked. Until then no district is finished.
+
+**The cliff streets at -140 and -70 hang on beams in the face, not on the thin
+shelf at the lip.** Measured level into the hill at each beam's height, every
+one of 1,742 beams has over 36 m of rock behind it. The worst pull on one beam
+is 874 kN, from before the stricter rule. The rock in the test cannot crack, so
+the hold needs a sum by hand, also for beams that share their rock.
+
 ### Districts
 
 "Shape" means streets, buildings and supports are in the model and tested. No
@@ -354,25 +392,31 @@ the fall they have known since level 1. It was the front door.
 **After that** the barred door stays open. It is the quick way in, and it is how
 nine thousand people can walk out in the ending.
 
-## Eleven districts, each a word a child could draw
+## Thirteen districts, each a word a child could draw
 
 | No. | District        | Shape   | Height       | Levels | Boss         |
 |----:|-----------------|---------|--------------|--------|--------------|
-|   1 | Night Market    | Fan     | -14 to -36   | 1      | open         |
-|   2 | Kitchen Line    | Comb    | -28 to -64   | 2      | Rail King    |
-|   3 | Red Door        | Zigzag  | -8 to -86    | 3, 5–7 | Kang         |
-|   4 | Drowned Market  | Vault   | -88 to -118  | 4      | Madam Rain   |
-|   5 | Hum Street      | Ribcage | -66 to -92   | 5      | Foreman Wu   |
-|   6 | The Well        | Ring    | -12 to -150  | 3–6    | open         |
-|   7 | Temple Street   | Brow    | -120 to -152 | 8      | Brother Shek |
-|   8 | Riverside       | Ribbon  | -186 to -152 | 7, 9   | Lady Sung    |
-|   9 | The Foundry     | Dam     | -190 to -146 | 10     | Master Lo    |
-|  10 | Black Streets   | Crack   | -240 to -189 | 11     | open         |
-|  11 | First Station   | Keyhole | -246 to -203 | 12     | Captain Yip  |
+|   1 | Night Market    | Fan     | -14 to -36   | 19–20  | Pui's watch  |
+|   2 | Kitchen Line    | Comb    | -28 to -64   | 1–3    | Rail King    |
+|   3 | Red Door        | Zigzag  | -8 to -86    | 1–3    | Kang         |
+|   4 | Drowned Market  | Vault   | -88 to -118  | 4–6    | Madam Rain   |
+|   5 | Hum Street      | Ribcage | -66 to -92   | 4–6    | Foreman Wu   |
+|   6 | The Well        | Ring    | -12 to -150  | 4–6    | Mrs Yiu      |
+|   7 | Temple Street   | Brow    | -120 to -152 | 7–9    | Brother Shek |
+|   8 | Riverside       | Ribbon  | -186 to -152 | 7–9    | Lady Sung    |
+|   9 | The Foundry     | Dam     | -190 to -146 | 10–12  | Master Lo    |
+|  10 | Black Streets   | Crack   | -240 to -189 | 10–12  | Fok          |
+|  11 | First Station   | Keyhole | -246 to -203 | 10–12  | Captain Yip  |
+|  12 | Coffin Row      | -       | -            | 7–9    | Chow         |
+|  13 | Sparrow Town    | -       | -            | 13–15  | Szeto        |
 
-The zone plan asks for 13 shares of content for levels 1 to 12. Red Door and
-Riverside take two shares each, which makes 13. "Open" means the zone plan wants
-a boss there with no part in the plot.
+The under city has 13 districts and 13 shares of content, one each. Eleven are
+for levels 1 to 12. Sparrow Town and the Night Market come later. The levels are
+those of a district's camps and its head, from `story-v2/bosses-and-zone.md`.
+
+The missions keep their own places. Tao still lands in the Night Market at level
+1, so its streets and rooms are needed then; only its camps and its head wait.
+Missions 5 to 7 still pass through Red Door.
 
 ## The walk down
 

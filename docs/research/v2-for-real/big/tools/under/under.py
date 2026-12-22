@@ -4,7 +4,7 @@ arches, Red Door is brick and stairs, Riverside is quays and a road on legs, the
 Order: 1 main streets, 2 story places, 3 what makes each district itself. tm = the tester's material, peg = metres of a beam that sit in the rock."""
 import os
 from kit import *
-import skeleton as K, life, kit as KIT_
+import skeleton as K, life, places, kit as KIT_
 from life import bay as live, carve
 _grow=grow
 def grow(at,w,y0,y1,f,yw,dd,rn,dens=1.,reach=2.1):
@@ -49,28 +49,29 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
         for e_,u_,s_ in ends:
             u=u_+(.75 if not e_ else -.75); d1=face(s_,y)-df(s_)+.35
             if d1-D<6: x,z=at(u,(D-.02+d1)/2); add('beam',f'{N}.prop{e_ or ""}',(x,y-.4,z),(d1-D+.02,.5,1.9),yw-90,on=[to,'rock'],mat=3,col=(.20,.12,.09),g=g,dist=dist,pend=to,tm='steel')
+    B1={}; FM1={}
     for i in range(n):
         a=s0+(s1-s0)*i/n; c=s0+(s1-s0)*(i+1)/n; m=(a+c)/2; A=b.at(a,df(a)); C=b.at(c,df(c)); w=math.hypot(C[0]-A[0],C[1]-A[1]); tx,tz=(C[0]-A[0])/w,(C[1]-A[1])/w; yw=math.degrees(math.atan2(-tz,tx)); nx,nz=-tz,tx; mx_,mz_=(A[0]+C[0])/2,(A[1]+C[1])/2
         at=lambda u,d,mx_=mx_,mz_=mz_,tx=tx,tz=tz,nx=nx,nz=nz:(mx_+tx*u+nx*d,mz_+tz*u+nz*d); hc=[tone[(i//3)%40],tone[(i*2+7)%40]]; ends=((0,-w/2,a),(1,w/2,c)) if i==n-1 else ((0,-w/2,a),)
         for j in range(len(lv)-1):
             y0,y1=lv[j],lv[j+1]; H=y1-y0; D=min(face(q_,y0)-df(q_) for q_ in (a,m,c))-SLIT; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.13*k; tp=.85+.10*k; tm=tm_+.07*k; N=f'{name}.{i}.{j}'; M=f'{name}.{i}.{j-1}'
-            d0_=ledge if lip is None or j else max(ledge,max(lip(q_)-df(q_) for q_ in (a,m,c))+.15); x,z=at(0,(d0_+D)/2); fl=add('slab',N+'.floor',(x,y0-.4,z),(w+.05,.8,D-d0_),yw,on=[M+'.wall',M+'.mid'] if j and mid else [M+'.wall'] if j else [first_on],mat=2,col=PAVE,g=g,dist=dist) if j or rock else first_on; dd=P[-1]['dist'] if j or rock else dist if dist is not None else where(*at(0,2)[:1],y0+1,at(0,2)[1])
+            d0_=ledge if lip is None or j else max(ledge,max(lip(q_)-df(q_) for q_ in (a,m,c))+.15); x,z=at(0,(d0_+D)/2); fl=add('slab',N+'.floor',(x,y0-(.4 if j else .65),z),(w+.05,.8 if j else 1.3,D-d0_),yw,on=[M+'.wall',M+'.mid'] if j and mid else [M+'.wall'] if j else [first_on],mat=2,col=PAVE,g=g,dist=dist) if j or rock else first_on; dd=P[-1]['dist'] if j or rock else dist if dist is not None else where(*at(0,2)[:1],y0+1,at(0,2)[1])
             FM=random.Random(f'{name}{(i+j)//2}.{j}').choice(FLOORS); x,z=at(0,ledge/2); ts=.8+max(0,w-9)*.3 if j else 1.3; sl=add('slab',N+'.street',(x,y0-ts/2,z),(w+.05,ts,ledge),yw,on=([M+'.pier'] if not open else [N+'.bracket2'])+[fl] if j else [first_on],mat=FM[0],col=FM[1],g=g,dist=dd,hinge=None if open else True) if j or (rock and lip is None) else fl; WALK.append((x,y0,z,w/2,ledge/2,yw,dd,sl))
-            f0=max(ledge+.02,d0_); f1=max(f0+3,D-.1); f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
+            f0=max(ledge+.02,d0_); f1=max(f0+3,min(D-.1,B1.get(i,99.)+.15)); B1[i]=f1; f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
             if j==0 and rock:
-                if mid: footing(N+'.fm',b,m,df(m)+max(ledge,f),df(m)+D-.1,y0,tm+.9,g)
+                if mid: footing(N+'.fm',b,m,df(m)+max(ledge,f),df(m)+D-.1,y0-.5,tm+.9,g)
                 for e_,u_,s_ in ends:
-                    footing(N+f'.fw{e_ or ""}.',b,s_,df(s_)+f0,df(s_)+f1,y0,tp+1.,g)
+                    footing(N+f'.fw{e_ or ""}.',b,s_,df(s_)+f0,df(s_)+f1,y0-.5,tp+1.,g)
                     if not open: footing(N+f'.fp{e_ or ""}.',b,s_,df(s_)-.35,df(s_)+pt*.9+.35,y0,pt+.9,g)
             for e_,u_,s_ in ends:
                 x,z=at(u_,(f0+f1)/2); add('wall',N+f'.wall{e_ or ""}',(x,y0+hw/2,z),(f1-f0,hw,tp),yw+90,on=[M+f'.wall{e_ or ""}' if j else first_on,fl],col=OLD,g=g,dist=dd)
                 if not open: x,z=at(u_,pt*.45); add('column',N+f'.pier{2 if e_ else ""}',(x,y0+hw/2,z),(pt,hw,pt*.9),yw,on=[sl],col=OLD if (i//4)%3 else CONC,g=g,dist=dd)
             if j: props(N,ends,y0,D,fl)
-            pr=N+'.pier' if not open else fl; STK[name]['pt'][(i,j)]=(at(-w/2,0),(nx,nz),yw,y0,y1); fm=f if st=='B' else (ledge if st=='F' else f)-.12
+            pr=N+'.pier' if not open else fl; STK[name]['pt'][(i,j)]=(at(-w/2,0),(nx,nz),yw,y0,y1); fm=max(f if st=='B' else (ledge if st=='F' else f)-.12,FM1.get(i,0.)-.15); fm=min(fm,f1-2.6); FM1[i]=fm      # a middle wall never reaches out past the one it stands on: the floor between them would have to carry its end
             if mid:                                                                                                       # the party wall in the middle of the bay
                 x,z=at(0,(fm+f1)/2); add('wall',N+'.mid',(x,y0+hw/2,z),(f1-fm,hw,tm),yw+90,on=[M+'.mid' if j else first_on,fl],col=OLD,g=g,dist=dd)
                 if st=='F' and hw-hb>1.5: x,z=at(0,(1.15+fm)/2); add('wall',N+'.midf',(x,y0+hb+(hw-hb)/2,z),(fm-1.15,hw-hb,tm),yw+90,on=[N+'.mid'],col=OLD,g=g,dist=dd)
-            ah=min(w*.5,H*.42); arch=lambda y_,h_,ri:add('beam',N+'.arch',(at(0,.55)[0],y_,at(0,.55)[1]),(w,h_,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,ri),g=g,dist=dd)
+            ah=min(w*.5,H*.42); arch=lambda y_,h_,ri:add('beam',N+'.arch',(at(0,.55)[0],y_,at(0,.55)[1]),(w,h_,1.1),yw,on=[pr],col=CONC,arch=(w/2-pt/2,0,max(.3,ri-.5)),g=g,dist=dd)
             def rooms(tag,d0,d1,y_,h_,on_,p=()):
                 for e,nm in (((-1,'a'),(1,'b')) if mid else ((0,''),)): ww=(w-tp-tm)/2-.05 if mid else w-tp-.03; x,z=at(e*(tm/2+.025+ww/2),(d0+d1)/2); add('shell',N+f'.{tag}{nm}',(x,y_+h_/2,z),(ww,h_,d1-d0),yw,on=on_,mat=1,col=hc[e>0],em=lit,p=p,g=g,dist=dd,seed=seed+(e>0)*37)
             if st=='F': rooms('homes',1.1,D-.05,y0+hb,hw-.25-hb,[N+'.wall']); rooms('shops',ledge,D-.05,y0,hb,[fl]); arch(y0+hb-ah/2+.4,ah+.8,ah-.1)
@@ -100,8 +101,8 @@ def cut_wall(k,s0,s1,fixed,seed):
         while f0-s>3*BAY: m=min(rn.choice((4,5,5,6,7)),int((f0-s-3)/BAY)); out.append((s,m)); s+=m*BAY+rn.uniform(2.6,3.6)
         if n: out.append((f0,n)); s=f0+n*BAY+3.
     GRID[k]=GRID.get(k,[])+out
-HEARTH,COURT,SWITCH=1191.,1246.5,1070.6
-cut_wall('W',at_z('W',-197),at_z('W',247),[(HEARTH,3),(COURT,6)],'w'); cut_wall('E',at_z('E',247),at_z('E',-197),[(957.,2),(SWITCH,4)],'e'); cut_wall('S',at_z('S',247,59),at_z('S',152,59),[],'s1') if at_z('S',247,59)<at_z('S',152,59) else cut_wall('S',at_z('S',152,59),at_z('S',247,59),[],'s1'); cut_wall('S',*sorted((at_z('S',247,-59),at_z('S',152,-59))),[],'s2')
+HEARTH,COURT,SWITCH=1209.4,1246.5,1069.8
+cut_wall('W',at_z('W',-197),at_z('W',247),[(HEARTH,3),(COURT,6)],'w'); cut_wall('E',at_z('E',247),at_z('E',-197),[(SWITCH,4)],'e'); cut_wall('S',at_z('S',247,59),at_z('S',152,59),[],'s1') if at_z('S',247,59)<at_z('S',152,59) else cut_wall('S',at_z('S',152,59),at_z('S',247,59),[],'s1'); cut_wall('S',*sorted((at_z('S',247,-59),at_z('S',152,-59))),[],'s2')
 def kept(k,s,h,d0,d1,y0,y1):
     """does any part of this bay stand in space that must stay clear?"""
     for u in (-h-.5,-h/2,0,h/2,h+.5):
@@ -140,7 +141,7 @@ def run(tag,k,j,z0,z1,lv,w=(.5,.24,.16,.10),opens=.4,lit=.36,near=None,style=Non
             if ok[i]=='cliff': galleries(f'{tag}{q}',k,s0+i*BAY,s0+e*BAY,lv,lit,LOOKS[tag[:3]]); q+=1; i=e; continue
             if not ok[i]: i+=1; continue
             if e-i<2: SLOTS.append((k,j,s0+(i+.5)*BAY,lv)); i+=1; continue                                                 # a gap one bay wide has nothing beside it to push against: plank homes instead
-            S0,S1=s0+i*BAY,s0+e*BAY; Lf=sum(math.dist(B[k].at(s,f(s)),B[k].at(s_,f(s_))) for s,s_ in zip(np.linspace(S0,S1,4*(e-i)+1),np.linspace(S0,S1,4*(e-i)+1)[1:])); nb=max(1,math.ceil(Lf/8.7)) if ok[i]=='own' and j else e-i      # on a wide ledge the bays follow the front, which is longer or shorter than the wall behind it
+            S0,S1=s0+i*BAY,s0+e*BAY; Lf=sum(math.dist(B[k].at(s,f(s)),B[k].at(s_,f(s_))) for s,s_ in zip(np.linspace(S0,S1,4*(e-i)+1),np.linspace(S0,S1,4*(e-i)+1)[1:])); nb=max(1,math.ceil(Lf/8.7)) if ok[i]=='own' else e-i      # on a wide ledge the bays follow the front, which is longer or shorter than the wall behind it
             ff=(lambda s,F0=TOPF.get((k,round(s0+(i+.5)*BAY),j-1),f):F0(s)+SET) if ok[i]=='wall' else f; op=op0 if ok[i]=='own' or (ok[i]=='wall' and SET<.1) else True; wide=max(5.,max(lip(s)-f(s) for s in np.linspace(S0,S1,9))+.4) if ok[i]=='ledge' else 5.
             stack(f'd.{tag}{q}',B[k],S0,S1,lv,ff,face,bay=(S1-S0)/nb,ledge=wide,style=style or mx(f'{tag}{q}',w),open=op,lit=lit,first_on='rock' if ok[i]!='wall' else TOPAT[(k,round(s0+(i+.5)*BAY),j-1)],lip=lip if ok[i]=='ledge' else None,**({'grp':P[IX[TOPAT[(k,round(s0+(i+.5)*BAY),j-1)]]]['g']} if ONE and ok[i]=='wall' and TOPAT[(k,round(s0+(i+.5)*BAY),j-1)] in IX else {}),**kw)
             for m in range(e-i): TOPF[(k,round(S0+(m+.5)*BAY),j)]=ff
@@ -162,6 +163,11 @@ def solid(pts,g):
                 dx,dz=px-x,pz-z
                 if abs(dx*c-dz*s)<l and abs(dx*s+dz*c)<d: return True
     return False
+def bed(at,u,d,y,cover=.6):
+    """where a beam really enters the rock: at a lip the edge is worn, so go on until there is rock over its middle too"""
+    e=d
+    while e<d+4 and float(ground(*at(u,e+.1)))<y+cover: e+=.25
+    return e
 def galleries(tag,k,S0,S1,lv,lit,look):
     """streets on a sheer cliff with no ledge to stand on: every street hangs on its own. Steel needles let 2.5 m into the rock, a raking strut under each down to the rock 7 m below, a deck, and homes at the back.
     No street stands on another, so no wall is 180 m tall, and the lengths need not line up"""
@@ -186,7 +192,7 @@ def galleries(tag,k,S0,S1,lv,lit,look):
                 if dr<=4.2: NOW.pop(i); RO.get(i) and NOW.setdefault(i,RO[i]); continue
                 wd=min(BAY,math.dist(b.at(s-BAY/2,d-reach),b.at(s+BAY/2,d-reach)),math.dist(b.at(s-BAY/2,d),b.at(s+BAY/2,d)))-.12; bm=[]
                 for q_,u_ in (('a',-2.15),('b',2.15)):
-                    f0=max(inv(k,s_,y-dr) for s_ in (s+u_-1,s+u_+1)); fd=inv(k,s+u_,y-.9); x,z=at(u_,fd+(2.5-(fd-d)-reach)/2+0); L=reach+2.5+(fd-d); x,z=at(u_,fd+2.5-L/2); bm.append(add('beam',f'{N}.needle{q_}',(x,y-.9,z),(L,.8,.7),yw+90,on='rock',col=steel,g=N,peg=2.5,tm='steel',mat=3)); p0=at(u_,f0+.5); p1=at(u_,d-reach+1.1); x2,z2=at(u_,f0+3.1); xp,zp=at(u_,f0+.65)
+                    f0=max(inv(k,s_,y-dr) for s_ in (s+u_-1,s+u_+1)); fd=bed(at,u_,inv(k,s+u_,y-.9),y-.9); L=reach+2.5+(fd-d); x,z=at(u_,fd+2.5-L/2); bm.append(add('beam',f'{N}.needle{q_}',(x,y-.9,z),(L,.8,.7),yw+90,on='rock',col=steel,g=N,peg=2.5,tm='steel',mat=3)); p0=at(u_,f0+.5); p1=at(u_,d-reach+1.1); x2,z2=at(u_,f0+3.1); xp,zp=at(u_,f0+.65)
                     pipe((p0[0],y-dr,p0[1]),(p1[0],y-1.4,p1[1]),.33,steel,3); add('raker',f'{N}.strut{q_}',((p0[0]+p1[0])/2,y-(dr+1.4)/2,(p0[1]+p1[1])/2),(math.dist(p0,p1),.6,.6),yw+90,on='rock',col=steel,g=N,raw=[dict(kind='beam',mat='steel',cell=[2.4,9,9],**{'from':[p0[0],y-dr+.25,p0[1]],'to':[p1[0],y-1.25,p1[1]]},size=[.8,.9]),dict(id=f'pad.{N}{q_}',group=N,kind='wall',mat='rc',mid=[xp,y-dr,zp],size=[1.2,1.2,1.],yaw=yw,bolt=f'rock.{N}{q_}',cell=[9,9,9]),dict(id=f'rock.{N}{q_}',group=f'rock.{N}{q_}',kind='ground',mat='rock',mid=[x2,(y-dr+1.2-262)/2,z2],size=[2.,y-dr+1.2+262,4.],yaw=yw)])
                 x,z=at(0,d-reach/2+.05); fl=add('slab',N+'.deck',(x,y-.25,z),(wd,.5,reach-.1),yw,on=bm,mat=FM[0],col=FM[1],g=N,walk=True); dd=P[-1]['dist']; x,z=at(0,d-reach+.1); dress((x,y+.55,z),(wd,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); HD=4.2 if rn.random()<.75 else 3.4; hs=min(up-y-1.6,rn.choice((3.2,6.1,8.6,8.6)))
                 op_=[]
@@ -236,9 +242,10 @@ def portal(tag,k,s0,n,y0,y1,t=2.6,col=STONE,deck=1.2,rib=6.,bolt=True,bm=2.):
 def glow(x,y,z,c,i,r=20.,d=None): lamp(x,y,z,c,i,d,r)
 GOLD=(1.,.62,.20); EMBER=(1.,.36,.08); PALE=(.72,.86,1.); VIOLET=(.55,.30,1.)
 
+MOUTH5,MEDS=970.,1071.; reserve('E',MOUTH5,4.6,-33,-13); reserve('W',MEDS,8.8,-54,-36)                                 # the cable tunnel's mouth, the medicine store and its yard
 # ==== 1. main streets: the walls, street heights uneven on purpose, each set taking in the bridges that land on it ======
 tones((.42,.26,.20),(.36,.20,.16),(.48,.34,.26),(.30,.18,.15),(.44,.38,.32))                                             # Red Door: brick
-SR=926.2; reserve('E',957.+BAY,BAY-.1,-125,-59); reserve('E',SWITCH+2*BAY,2*BAY-.1,-185,-127); reserve('W',HEARTH+1.5*BAY,1.5*BAY-.1,-185,-141); reserve('W',COURT+3*BAY,3*BAY-.1,-139,-71); [TOPAT.__setitem__((k_,round(s_+(m_+.5)*BAY),j_),f'd.{t_}.{m_}.top') for k_,s_,n_,j_,t_ in (('E',957.,2,1,'climb'),('E',SWITCH,4,0,'switchup'),('W',HEARTH,3,0,'last'),('W',COURT,6,1,'courtup0')) for m_ in range(n_)]; None
+SR=926.2; reserve('E',at_z('E',-52.7),3.4,-58,0); reserve('E',SWITCH+2*BAY,2*BAY-.1,-185,-127); reserve('W',HEARTH+1.5*BAY,1.5*BAY-.1,-185,-141); reserve('W',COURT+3*BAY,3*BAY-.1,-139,-71); [TOPAT.__setitem__((k_,round(s_+(m_+.5)*BAY),j_),f'd.{t_}.{m_}.top') for k_,s_,n_,j_,t_ in (('E',SWITCH,4,0,'switchup'),('W',HEARTH,3,0,'last'),('W',COURT,6,1,'courtup0')) for m_ in range(n_)]; None
 run('red',  'E',0,-38,66,[-186,-175,-162,-150,-137,-126],(.45,.25,.10,.20),.3); run('redm','E',1,-38,72,[-126,-117,-110,-97,-89,-77,-67,-58],(.40,.22,.13,.25),.35); run('redu','E',2,-38,72,[-58,-46,-39,-26,-14,0],(.45,.25,.15,.15),.4)
 tones((.30,.33,.36),(.24,.27,.30),(.36,.37,.38),(.28,.30,.29))                                                            # Hum Street: painted steel
 run('hum',  'E',0,-196,-66,[-186,-173,-162,-149,-138,-126],(.25,.15,.55,.05),.2,.30); run('humm','E',1,-196,-42,[-126,-113,-102,-94,-81,-72,-58],(.3,.1,.55,.05),.45,.30); run('humu','E',2,-196,-42,[-58,-46,-35,-27,-13,0],(.3,.1,.55,.05),.6,.30)
@@ -273,8 +280,8 @@ def pegs(tag,k,z0,z1,ys,bay=6.,reach=4.6,din=2.5,ends=None):
                
                 wd=min(bay,math.dist(b.at(s-bay/2,d-reach),b.at(s+bay/2,d-reach)),math.dist(b.at(s-bay/2,d),b.at(s+bay/2,d)))-.12
                 for u in (-wd*.36,wd*.36):
-                    x,z=at(u,d+(din-reach)/2); m=f'{me}.peg{"a" if u<0 else "b"}'; bm.append(add('beam',m,(x,y-.62,z),(reach+din,.7,.36),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,peg=din,tm='steel')); x0,z0_=at(u,d-.1); x1,z1_=at(u,d-reach*.72); xr,zr=at(u,d+1.4); DR.append((2,(x0,y-4.4,z0_),(x1,y-1.05,z1_),.17,3,(.20,.11,.07),0,(),DD if DD else where(x0,y,z0_),None))
-                    add('raker',m+'.prop',((x0+x1)/2,y-2.72,(z0_+z1_)/2),(math.hypot(math.dist((x0,z0_),(x1,z1_)),3.35),.34,.34),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,raw=[dict(kind='beam',mat='steel',anchor=True,**{'from':[x0,y-4.4,z0_],'to':[x1,y-.97,z1_]},size=[.6,.5]),dict(id=f'rock.{m}',group=f'rock.{m}',kind='ground',mat='rock',firm=True,mid=[xr,y-5.2,zr],size=[1.6,3.,3.],yaw=yw)])
+                    e_=bed(at,u,d,y-.62,.5)-d; x,z=at(u,d+(e_+din-reach)/2); m=f'{me}.peg{"a" if u<0 else "b"}'; bm.append(add('beam',m,(x,y-.62,z),(reach+din+e_,.7,.36),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,peg=din,tm='steel')); x0,z0_=at(u,d-.1); x1,z1_=at(u,d-reach*.72); xr,zr=at(u,d+1.4); DR.append((2,(x0,y-4.4,z0_),(x1,y-1.05,z1_),.17,3,(.20,.11,.07),0,(),DD if DD else where(x0,y,z0_),None))
+                    add('raker',m+'.prop',((x0+x1)/2,y-2.72,(z0_+z1_)/2),(math.hypot(math.dist((x0,z0_),(x1,z1_)),3.35),.34,.34),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,raw=[dict(kind='beam',mat='steel',anchor=True,**{'from':[x0,y-4.4,z0_],'to':[x1,y-.97,z1_]},size=[.6,.5]),dict(id=f'rock.{m}',group=f'rock.{m}',kind='ground',mat='rock',mid=[xr,y-5.2,zr],size=[1.6,3.,3.],yaw=yw)])
                 x,z=at(0,d-reach/2); rd=add('slab',f'{me}.road',(x,y-.14,z),(wd,.28,reach),yw,on=bm,mat=2,col=(.21,.15,.10),g=me,dist=DD,walk=True,tm='timber'); x,z=at(0,d-reach+.06); dress((x,y+.5,z),(wd,1.,.07),yw,3,(.16,.10,.07),t=3,p=(1.5,0),dist=DD)
                 if rn.random()<.90:
                     for u,w in ((-wd*.245,wd*.47),(wd*.245,wd*.47)):
@@ -296,6 +303,7 @@ for q,(k,j,s,lv) in enumerate(SLOTS):
 tones((.34,.30,.27),(.28,.25,.23),(.40,.36,.32)); run('cofq','W',0,-196,-41,[-186,-173],(.3,.7,0,0),0,.4); tones()
 for q in range(9): x,z=B['W'].at(at_z('W',-180+q*16),front('W',at_z('W',-180+q*16),-180)-.3); dress((x,-172.2,z),(2.6,1.6,.4),B['W'].yaw(at_z('W',-180+q*16)),13,PALE,em=.9,dist=10); glow(x+1.5,-173,z,PALE,5)
 
+places.use(globals()); places.med_store(MEDS,-43.54)
 # ==== 2b. Hum Street: the switch hall, its cabinets twenty metres high behind the arches, and the cables that leave it ==
 for i,(at,yw,w) in enumerate(portal('switch','E',SWITCH,4,-186,-156,2.8,(.26,.29,.31),bolt=False)):
     for d,h in ((3.5,28.8),(8.,28.8)):
@@ -303,7 +311,7 @@ for i,(at,yw,w) in enumerate(portal('switch','E',SWITCH,4,-186,-156,2.8,(.26,.29
         for y in np.arange(-184,-186+h-1,1.9):
             x,z=at(0,d-.86); dress((x,y,z),(w*.92,.12,.05),yw,13,VIOLET if (i+int(y))%3 else (.1,.95,.8),em=1.3)
     x,z=at(0,1.6); glow(x,-178,z,VIOLET,12,26.); glow(x,-164,z,(.2,.9,.9),8,22.)
-stack('d.switchup',B['E'],SWITCH,SWITCH+4*BAY,[-156,-149,-138,-126],lambda s:front('E',s,-185),lambda s,y:inv('E',s,max(y,-185)),bay=BAY,style=mx('sw',(.3,.1,.6,0)),lit=.3,first_on='d.switch.roof0',grp='d.switch')
+stack('d.switchup',B['E'],SWITCH,SWITCH+4*BAY,[-156,-149,-138,-126],lambda s:front('E',s,-185),lambda s,y:inv('E',s,max(y,-185)),bay=BAY*.8,style=mx('sw',(.3,.1,.6,0)),lit=.3,first_on='d.switch.roof0',grp='d.switch')
 for y in (-165,-143,-118,-104,-87,-64,-41,-20):                                                                          # the cables: five thick lines looped along the whole street
     P_=[]
     for z in np.arange(-194,-42,9.): s=at_z('E',z); P_.append((B['E'].at(s,front('E',s,y)-1.5),z))
@@ -321,8 +329,8 @@ for i,(at,yw,w) in enumerate(portal('hearth','W',HEARTH,3,-186,-160,2.8,(.25,.17
     x,z=at(0,-3.4); dress((x,-159.2+4.6,z+0),(w*.7,1.1,.2),yw,13,GOLD,em=1.5); glow(x,-155.5,z,GOLD,10,22.)
 stack('d.last',B['W'],HEARTH,HEARTH+3*BAY,[-160,-150,-140],lambda s:front('W',s,-185),lambda s,y:inv('W',s,max(y,-185)),bay=BAY,style=mx('last',(.2,.8,0,0)),lit=.75,first_on='d.hearth.roof0',grp='d.hearth')      # the last street: gaming houses, all gold
 VOID.append((-150,-100,-186,-162,-40,-13,.95,.45,.15))
-GX,_,GZ=K.GATE
-for q in (-1,1): add('wall',f'd.gate.jamb{q}',(GX+q*8.3,-176.,GZ-9.5),(3.,20.,5.),0,on='rock',col=(.24,.22,.21),g='d.gate',dist=11)
+GX,_,GZ=K.GATE; GZ-=6.3                                                                                      # six metres north of the head of the stair, where both jambs have rock under them
+for q in (-1,1): add('foundation',f'd.gate.foot{q}',(GX+q*8.3,-187.4,GZ-9.5),(5.,2.8,8.),0,on='rock',col=(.24,.22,.21),g='d.gate',dist=11); add('wall',f'd.gate.jamb{q}',(GX+q*8.3,-176.,GZ-9.5),(3.,20.,5.),0,on=[f'd.gate.foot{q}'],col=(.24,.22,.21),g='d.gate',dist=11)
 add('beam','d.gate.head',(GX,-164.2,GZ-9.5),(19.6,3.6,5.),0,on=['d.gate.jamb-1','d.gate.jamb1'],col=(.24,.22,.21),g='d.gate',dist=11)
 dress((GX,-176.3,GZ-7.6),(13.4,19.2,1.),0,3,(.22,.13,.10),dist=11)
 for y in np.arange(-184,-167,3.2): dress((GX,y,GZ-8.3),(13.4,.5,.5),0,3,(.30,.17,.12),dist=11)
@@ -336,7 +344,7 @@ for i in range(5):
         if k_: add('beam',f'd.lip.t{i}.{k_}',(x,-166.9,z-4.),(8.,1.8,.7),90,on=[f'd.lip.c{i}.{k_-1}',f'd.lip.c{i}.{k_}'],mat=3,col=(.16,.12,.10),g='d.lip',tm='steel')
 for i in range(4):
     for k_ in range(4): x,z=SH[0]+7.5*i+3.75,SH[2]+8.*k_+4; add('slab',f'd.lip.roof{i}.{k_}',(x,-165.8,z),(7.5,.4,8.),0,on=[f'd.lip.t{i}.{k_+1}',f'd.lip.t{i+1}.{k_+1}'],mat=3,col=TIN,g='d.lip',tm='steel'); dress((x,-164.,z-2.2),(7.4,3.4,.2),0,9,(.2,.2,.2),em=.15); dress((x,-164.1,z+.6),(7.6,.25,6.6),0,3,(.20,.13,.10))
-for i,(x,z) in enumerate(((-139.,86.),(-130.,45.),(-117.,86.))):
+for i,(x,z) in enumerate(((-139.,86.),(-130.,45.),(-114.5,83.5))):
     h=(74.,58.,66.)[i]
     if ground(x,z)<-185: add('column',f'd.stack{i}',(x,-186+h/2,z),(5.,h,5.),0,on='rock',col=(.30,.17,.13),g=f'd.stack{i}',tm='brick'); pipe((x,-186,z),(x,-186+h+1,z),2.75,(.32,.17,.12)); dress((x,-186+h-2,z),(6.4,1.,6.4),0,0,(.22,.14,.12)); glow(x,-186+h+2,z,EMBER,8,20.)
 for q,z in enumerate((92,116,141,168,196,222)):                                                                           # flues: brick pipes that climb the whole west wall
@@ -344,6 +352,7 @@ for q,z in enumerate((92,116,141,168,196,222)):                                 
     for y0,y1 in ((-186,-140),(-140,-70),(-70,-3)): a,b_=B['W'].at(s,front('W',s,y0+1)-1.6),B['W'].at(s,front('W',s,y1-1)-1.6); pipe((a[0],y0,a[1]),(b_[0],y1,b_[1]),1.25,(.34,.18,.12)); [dress(((a[0]+(b_[0]-a[0])*t),y0+(y1-y0)*t,(a[1]+(b_[1]-a[1])*t)),(3.2,.7,3.2),B['W'].yaw(s),3,(.16,.12,.10)) for t in (.1,.3,.5,.7,.9)]
     glow(a[0]+2,-100+q*9,a[1],EMBER,7,18.)
 
+places.use(globals()); places.pump_shaft(HEARTH+1.5*BAY)                                                                  # the one way up from the river
 # ==== 2d. the lid over the lower river, and the Black Streets under it: seven streets a side, on the feet of the arches ==
 LID=-185.; SPR=-196.7; ST7=[-239.4,-232.,-224.,-218.,-211.,-205.,-199.]; DARK=(.055,.055,.06)
 for n_,(x,z,yw) in enumerate(near_line(GORGE,8.,MOUTH+1,243)):
@@ -364,9 +373,10 @@ for n_,(x,z,yw) in enumerate(near_line(GORGE,8.,MOUTH+1,243)):
     for e in (-1,1):
         rn=random.Random(f'lid{n_}{e}'); low=50<z<83; h=rn.choice((3.,4.6)) if low else rn.choice((5.8,8.6,8.6)); hx,hz=at(0,e*(GW-2.8)); 
         if not free(hx,hz,3.2,LID+.3,LID+h,-9) and z>50: h=0
+        if n_==0: h=0                                                                                                     # the river's open mouth, and the view of it from the start
         if h: add('shell',f'd.lid.home{n_}.{e}',(hx,LID+h/2,hz),(7.2,h,6.2),yw,on=[f'd.lid.deck{n_}'],mat=1,col=rn.choice(HOME),em=.5,g=f'd.lid.home{n_}.{e}',dist=10,strong='rc_old')
         if h: sx,sz=at(0,e*(GW-6.05)); dress((sx,LID+1.5,sz),(6.8,3.,.25),yw,8,WOOD,p=(3.4,),dist=10,seed=n_); grow(lambda u,d,e=e,at=at:at(u,e*(GW-5.9-6+d)),7,LID+3,LID+h,6.,yw,10,rn,1.2,1.4); c=rn.choice(NEON); lx,lz=at(rn.uniform(-3,3),e*(GW-7.4)); glow(lx,LID+3.2,lz,rn.choice((c,(1.,.6,.28))),6,16.,10)
-        if rn.random()<.5: dress((lx,LID+4.6,lz),(1.2,3.4,.2),yw+90,4,c,dist=10,seed=n_*3)
+        if h and rn.random()<.5: dress((lx,LID+4.6,lz),(1.2,3.4,.2),yw+90,4,c,dist=10,seed=n_*3)
         for j,y in enumerate(ST7):                                                                                        # under the lid: a slab from foot to foot, homes cut in the rock behind it, no light but the ghost lamps
             mx_,mz_=at(4.,e*(GW-1.9));
             if far[e>0]!=GW: continue
@@ -374,9 +384,13 @@ for n_,(x,z,yw) in enumerate(near_line(GORGE,8.,MOUTH+1,243)):
             if (n_*3+j*5+(e>0))%23==0: fx,fz=at(2.,e*(GW-3.)); dress((fx,y+1.6,fz),(.35,.5,.35),yw,13,PALE,em=2.2,dist=6); lamp(fx,y+1.8,fz,PALE,4.5,6,15.)
 VOID.append((-76,-48,-240,-187,46,150,.12,.13,.16))
 for q in range(8):
-    z=17+q*4.; y0=max(SLOT,FLOOR-(z-16)*54/58.); post=add('column',f'd.bars.post{q}',(-94.3,(y0-1-188.4)/2,z),(.9,-188.4-y0+1,.9),0,on='rock',mat=3,col=(.15,.12,.10),g='d.bars',dist=11,tm='steel') if y0<-190 else 'rock'; add('bridge',f'd.bars.{q}',(-79.,-187.2,z),(31.6,2.4,.9),0,on=[post,'rock'],mat=3,col=(.15,.12,.10),g='d.bars',dist=11,tm='steel')      # the bars over the open mouth
+    z=17+q*4.; y0=max(SLOT,FLOOR-(z-16)*54/58.)-.6; post='rock'
+    if y0>=-190: post=add('foundation',f'd.bars.seat{q}',(-95.,-189.2,z),(2.4,1.6,2.4),0,on='rock',col=STONE,g='d.bars',dist=11)
+    else: pw_=round(1.1+.035*(-188.4-y0),2); post=add('column',f'd.bars.post{q}',(-95.,(y0-2.-188.4)/2,z),(pw_,-188.4-y0+2.,pw_),0,on='rock',mat=3,col=(.15,.12,.10),g='d.bars',dist=11,raw=[dict(kind='ground',mat='rock',id=f'rock.barpost{q}',group=f'rock.barpost{q}',mid=[-95.6,(y0-262)/2,z],size=[4.,y0+262,3.]),dict(kind='column',mat='steel',id=f'd.bars.post{q}',group=f'd.bars.post{q}',mid=[-95.,(y0-188.4)/2,z],size=[pw_,-188.4-y0,pw_],bolt=f'rock.barpost{q}')])
+    add('bridge',f'd.bars.{q}',(-79.,-187.3,z),(34.,2.2,.9),180,on=['rock']+([post] if post!='rock' else []),mat=3,col=(.15,.12,.10),g='d.bars',dist=11,tm='steel',peg=2.,strong='steel')      # the bars over the open mouth
 for q in range(28): pipe((-94+q+.5,-240,45.4),(-94+q+.5,-188.6,45.4),.13,(.16,.12,.10),3)                                     # and the rack that stands in the river itself
 
+places.fall_climb()
 # ==== 2e. the First Station: a nave of stone piers under six metres of roof, the river running over it ====================
 N0,N1=-173.,-47.; NZ=np.arange(-170.75,-46,8.5); NX=(-68.6,-59.5,-46.5,-37.4)
 for i,z in enumerate(NZ):
@@ -393,6 +407,9 @@ add('wall','d.nave.wood',(-53.,-236.,-59.),(32.,20.,.9),0,on='rock',mat=11,col=W
 for z in np.arange(-168,-60,8.5):
     for x in (-57.6,-48.4): dress((x,-236.8,z),(.4,.9,.4),0,13,(1.,.66,.32),em=3.,dist=6); lamp(x,-236.8,z,(1.,.62,.30),7,6,20.)
 
+places.cable_shaft(); DRAINS=places.drains(); places.freight_yard()
+places.flood_wall([(-147.,78.),(-96.5,78.)],[(-128.,78.)]); places.flood_wall([(-49.,78.),(100.,78.),(149.,77.)],[(-22.,78.),(38.,78.),(124.,77.)],n=20)
+places.shut_lid(78.); places.shut_stairs(('Wgorge0','Wbowl0','Egorge0','Ebowl0')); places.kiu()      # the lip and the riverside are shut on every side. The pump shaft is the one way up
 # ==== 2f. Riverside: quays with flood doors, humped bridges, fish stalls, low lanes, and a road on legs with courts under it
 FL=-180.4                                                                                                                 # the flood line painted on every house
 for n_,(x,z,yw) in enumerate(near_line(RIVER,11.,-184,-2)):
@@ -454,7 +471,7 @@ for i,(x,z,w,h) in enumerate(PEN):
         for y in (-186+min(h,h2)*.52,-186+min(h,h2)-4.) if min(h,h2)>28 else (-186+min(h,h2)-4.,):
             ex_=lambda n_:(lambda p_:min(p_['size'][0]/2/max(1e-6,abs(math.cos(math.atan2(-(z2-z),x2-x)-math.radians(p_['yaw'])))),p_['size'][2]/2/max(1e-6,abs(math.sin(math.atan2(-(z2-z),x2-x)-math.radians(p_['yaw']))))))(P[IX[f'd.pen{n_}']])-.5; t0,t1=ex_(i)/L,1-ex_(k_)/L; a,b_=(x+(x2-x)*t0,z+(z2-z)*t0),(x+(x2-x)*t1,z+(z2-z)*t1); l=math.dist(a,b_); yw=math.degrees(math.atan2(-(b_[1]-a[1]),b_[0]-a[0])); m=((a[0]+b_[0])/2,(a[1]+b_[1])/2)
             ux,uz=(b_[0]-a[0])/l,(b_[1]-a[1])/l; sh=[add('beam',f'd.tie{i}.{k_}.{int(-y)}.shelf{e}',(q_[0]+e*ux*1.05,y-.8,q_[1]+e*uz*1.05),(2.1,.8,1.5),yw,on=[f'd.pen{n_}'],mat=3,col=(.20,.12,.09),g=P[IX[f'd.pen{n_}']]['g'],tm='steel') for e,q_,n_ in ((1,a,i),(-1,b_,k_))]      # a steel shelf on each tower: the deck lies on the two and slides when the towers sway
-            add('bridge',f'd.tie{i}.{k_}.{int(-y)}',(m[0],y-.2,m[1]),(l-1.5,.4,1.6),yw,on=sh,mat=2,col=(.24,.20,.16),g=f'd.tie{i}.{k_}',walk=True,tm='steel'); dress((m[0],y+.5,m[1]),(l,1.,1.6),yw,3,(.2,.17,.14),t=3,p=(1.2,0)); tied|={i,k_}
+            add('bridge',f'd.tie{i}.{k_}.{int(-y)}',(m[0],y-.2,m[1]),(l-1.5,.4,1.6),yw,on=sh,**(dict(pin=[sh[0]]) if l>5 else {}),clear=[f'd.pen{i}*',f'd.pen{k_}*'],mat=2,col=(.24,.20,.16),g=f'd.tie{i}.{k_}',walk=True,tm='steel'); dress((m[0],y+.5,m[1]),(l,1.,1.6),yw,3,(.2,.17,.14),t=3,p=(1.2,0)); tied|={i,k_}
         if (i+k_)%2: y=-186+min(h,h2)*.75; c_=rn.choice(CLOTH); [dress((x+(x2-x)*t,y-1.1*math.sin(math.pi*t),z+(z2-z)*t),(.8,1.,.05),math.degrees(math.atan2(-(z2-z),x2-x)),14,rn.choice(CLOTH)) for t in np.linspace(.3,.7,6)]
 tones()
 
@@ -544,11 +561,11 @@ def red_front(sb):
     x,z=rd(-6,-7.6); dress((x,-50.7,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=10007); x,z=rd(-6,-9.5); glow(x,-52.,z,(1.,.2,.12),7,18.,15)      # the theatre's own name, and the block's down its corner
     x,z=rd(11.3,-7.9); dress((x,-45.,z),(1.5,6.4,.25),RY+90,4,(1.,.30,.10),dist=15,seed=10008); glow(x,-45,z,(1.,.3,.12),4,14.,15)
 if not SOLID: block(); live(lambda a_,d_:rd(a_+6.6,-14.6+d_),10.2,-57.98,6.6,12.,RY,15,random.Random('before the door'))
-def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2):
+def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2,land=False):
     """a thick old block beside it, its feet let into the rock, with a bare party wall on the side that faces the fall"""
     yw=RY-turn; r=math.radians(yw); o=rd(u,v); at0=lambda a,b_:(o[0]+a*math.cos(r)+b_*math.sin(r),o[1]-a*math.sin(r)+b_*math.cos(r)); g='d.'+tag; y0=-57.4
     add('foundation',g+'.raft',(o[0],y0-(feet+.6)/2,o[1]),(L+.6,feet+.6,D+.6),yw,on='rock',col=STONE,g=g,dist=15); x,z=at0(-face*wall/2,0); add('shell',g+'.homes',(x,(y0+top)/2,z),(L-wall,top-y0,D),yw,on=[g+'.raft'],mat=1,col=(.33,.29,.25),em=.5,g=g,dist=15,strong='mega')
-    px,pz=at0(face*(L/2-wall/2),0); add('wall',g+'.party',(px,(y0+top)/2,pz),(D,top-y0,wall),yw+90,on=[g+'.raft'],mat=0,col=(.34,.24,.19),g=g,dist=15); at=lambda a,d:at0(a-face*1.5,d-D/2); grow(at,L-4,-52,top-1,0,yw,15,random.Random(tag),1.3); roof(at,L-3,top,0,D,yw,15,random.Random(tag),9)
+    px,pz=at0(face*(L/2-wall/2),0); add('wall',g+'.party',(px,(y0+top)/2,pz),(D,top-y0,wall),yw+90,on=[g+'.raft'],mat=0,col=(.34,.24,.19),g=g,dist=15); at=lambda a,d:at0(a-face*1.5,d-D/2); grow(at,L-4,-52,top-1,0,yw,15,random.Random(tag),1.3); (places.clear_roof(o,(L,D),yw,top) if land else roof(at,L-3,top,0,D,yw,15,random.Random(tag),9))
     rs=random.Random(tag+'shop'); fr=lambda a_,d_:at0(a_,-D/2+d_); cz=-face*wall/2; n_=max(2,int((L-wall)/4.6)); wq=(L-wall)/n_; op_=[(cz-(L-wall)/2+q_*wq+.12,cz-(L-wall)/2+(q_+1)*wq-.12) for q_ in range(n_)] if carve(g+'.homes') else []; live(lambda a_,d_:at0(a_,-D/2-5.2+d_),L-1.,-57.95,5.2,14.,yw,15,rs,op_)
     for k_ in range(max(2,int((L-5)/4.6))):                                                                              # shops along its foot, signs out over the terrace
         a_=-L/2+4.5+k_*4.6; x,z=fr(a_,-2.2); glow(x,-54.4,z,rs.choice((GOLD,NEON[0],NEON[1])),6.,15.,15); person(x,-57.4,z,rs)
@@ -558,24 +575,32 @@ def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2):
         if y+1.4<top:
             for q in range(4): x,z=at0(face*(L/2+.06),(q-1.5)*D/4.3); dress((x,y,z),(D/4.6,2.3,.06),yw+90,0,random.Random(f'{tag}{f}{q}').choice(((.42,.30,.26),(.30,.38,.36),(.46,.42,.30),(.36,.30,.38),(.48,.44,.38))),dist=15)
 TW=math.radians(12.); neighbour('nextlow',17.5+15*math.cos(TW),2.2+15*math.sin(TW),30.,14.,-27.,-1,12.)                   # it leans on this one: low enough that the lean is the fourteen degrees the story asks for
-neighbour('nexttall',-(12+GAP+8),-5.5,16.,12.,-1.5,1,wall=1.4)                                                             # the tall one, with the hill behind it: the plank, the lines, the bare wall with other people's wallpaper
+neighbour('nexttall',-(12+GAP+8),-5.5,16.,12.,-1.5,1,wall=1.4,land=True)                                                             # the tall one, with the hill behind it: the plank, the lines, the bare wall with other people's wallpaper
 VOID.append((166,180,-64.5,-59.5,32,46,.6,.3,.2))                                                                          # the scenery store: a cellar six metres deep that swallows part of the heap
 for i in range(6):                                                                                                       # the terrace: five giant arches up the bare cliff, so that the street before the door is nine metres wide
     s=SR-20+8*i; b=B['E']; d1=inv('E',s,-60.)+1.2; d0=edge('E',s,1)-6.; o='rock'; yw=b.yaw(s); lo=TOPS['E'][0]
     for q in range(3): h0,h1=lo-.5+(-59.4-lo+.5)*q/3,lo-.5+(-59.4-lo+.5)*(q+1)/3; x,z=b.at(s,(d0+d1)/2); o=add('wall',f'd.terrace.{i}.{q}',(x,(h0+h1)/2,z),(d1-d0,h1-h0,2.2),yw+90,on=[o],col=(.32,.22,.18),g='d.terrace',dist=15,tie='E')
     if i: x,z=b.at(s-4,(d0+d1)/2-.4); add('slab',f'd.terrace.top{i}',(x,-58.7,z),(8.3,1.4,d1-d0+.8),b.yaw(s-4),on=[f'd.terrace.{i-1}.2',f'd.terrace.{i}.2'],mat=2,col=PAVE,g='d.terrace',dist=15,walk=True); x,z=b.at(s-4,d0+.2); dress((x,-57.4,z),(8.2,1.1,.12),b.yaw(s-4),3,(.35,.08,.06),t=3,p=(1.7,0),dist=15); dress((x,-62,z),(8.2,5.,1.2),b.yaw(s-4),0,(.32,.22,.18),t=1,p=(2.9,0,4.),dist=15); glow(*[b.at(s-4,d0+2)[0],-54.6,b.at(s-4,d0+2)[1]],(1.,.5,.24),6,16.,15)
-stack('d.climb',B['E'],957.,957.+2*BAY,[-126,-115,-104,-92,-81,-69,-58],lambda s:front('E',s,-125),lambda s,y:inv('E',s,max(y,-125.5)),bay=BAY,style=lambda i,j:'B',lit=.4)      # the stair street
+# the stair street to the next shelf is the skeleton's own east bowl stair
 
+places.first_gate(rd,RY); MOUTH_AT=places.cliff_mouth('d.mouth','E',MOUTH5,-22.,15)                                       # the old stair and the first shut gate; the cable tunnel's mouth over Red Door
 # ==== 2j. the Kitchen Line: blocks end-on to the train, with a slot ten metres wide, and the track on legs of its own =====
 for e,x,w in ((1,-162.6,20.8),(-1,-156.4,9.2)):                                                                          # a podium seventy metres tall under the first two, its back against the cliff: kitchens all the way up
     zc=K.LZ+e*11.3; add('foundation',f'd.line0.base{e}',(x,-71.,zc),(w+.8,4.,13.),0,on='rock',col=STONE,g='d.line0',dist=7); add('shell',f'd.line0.pod{e}',(x,(-69.-.7)/2,zc),(w,69.-.7,12.6),0,on=[f'd.line0.base{e}'],mat=1,col=(.42,.34,.26),em=.62,g='d.line0',dist=7,strong='mega',**(dict(tie='W') if e<0 else {}))
     rn=random.Random(f'pod{e}'); [grow(lambda u,d,zc=zc,x=x,w=w:(x+w/2-d,zc-u),12.,-66+q_*22,-46+q_*22,0,90,7,rn,1.6,2.2) for q_ in range(3)]
     if e>0: [grow(lambda u,d,zc=zc,x=x:(x+u,zc+6.3-d),20.,-66+q_*22,-46+q_*22,0,0,7,rn,1.6,2.2) for q_ in range(3)]
-for q,(x,b0,h1,w) in enumerate(((-157.,0.,45.,9.),(-168.6,0.,59.,9.),(-191.,0.,51.,10.))):
+for q,(x,b0,h1,w) in enumerate(((-157.,0.,45.,9.),(-168.6,0.,59.,9.),(-190.5,0.,51.,9.))):
     ids=[]; g=f'd.line{q}'; rn=random.Random(g)
     for e in (-1,1):
-        zc=K.LZ+e*11.3; f=add('foundation',f'{g}.raft{e}',(x,b0+.3,zc),(w+.6,2.,12.6),0,on=[f'd.line0.pod{e}'] if q==0 or (q==1 and e>0) else 'rock',col=CONC,g=g,dist=7); ids.append(add('shell',f'{g}.half{e}',(x,(b0+1.3+h1)/2,zc),(w,h1-b0-1.3,12.),0,on=[f],mat=1,col=((.38,.31,.26),(.44,.37,.28),(.34,.32,.30))[q],em=.62,g=g,dist=7,strong='mega'))
-        for side in (-1,1): grow(lambda u,d,side=side,zc=zc:(x-side*(w/2-d),zc+u*side),11.6,2.,h1-1,0,90,7,rn,1.5,2.2)
+        zc=K.LZ+e*11.3; b1=b0+1.3
+        if q==1 and e<0:                                                                                                  # the west street goes through its foot: two walls beside the street, a thick floor across them, the homes on top
+            a_=math.radians(65.); fl=[]
+            for v_ in (-1,1): wx,wz=-168.55+v_*4.85*math.sin(a_),-12.+v_*4.85*math.cos(a_); f=add('foundation',f'{g}.foot{v_}',(wx,-2.3,wz),(10.4,3.,2.4),65,on='rock',col=CONC,g=g,dist=7); fl.append(add('wall',f'{g}.pass{v_}',(wx,2.2,wz),(10.,6.,1.3),65,on=[f],col=(.30,.27,.24),g=g,dist=7))
+            f=add('slab',f'{g}.floor',(-168.7,6.1,-12.),(13.6,1.8,12.),0,on=fl,col=CONC,g=g,dist=7); b1=7.; [glow(-168.6+q_*2.1,4.6,-12.-q_*4.4,GOLD,7,14.,7) for q_ in (-1,1)]
+        elif q: f=add('foundation',f'{g}.raft{e}',(x,b0-1. if e<0 or q==2 else b0-.35,zc),(w-.6,2. if e<0 or q==2 else .7,12.6),0,on='rock' if q==2 or e<0 else [f'd.line0.pod{e}'],col=CONC,g=g,dist=7); b1=b0
+        else: f=add('foundation',f'{g}.raft{e}',(x,b0+.3,zc),(w+.6,2.,12.6),0,on=[f'd.line0.pod{e}'] if q==0 or (q==1 and e>0) else 'rock',col=CONC,g=g,dist=7)
+        ids.append(add('shell',f'{g}.half{e}',(x,(b1+h1)/2,zc),(w,h1-b1,12.),0,on=[f],mat=1,col=((.38,.31,.26),(.44,.37,.28),(.34,.32,.30))[q],em=.62,g=g,dist=7,strong='mega'))
+        for side in (-1,1): grow(lambda u,d,side=side,zc=zc:(x-side*(w/2-d),zc+u*side),11.6,b1+1.,h1-1,0,90,7,rn,1.5,2.2)
         for y in np.arange(22,34,3.1): dress((x,y+1.2,K.LZ+e*5.25),(w-1,2.,.12),0,8,(.5,.32,.18),p=(1.6,),dist=7,seed=int(y)+q)                      # lit kitchens at arm's length from the train
     add('shell',f'{g}.over',(x,(38+h1)/2,K.LZ),(w,h1-38,10.6),0,on=ids,mat=1,col=(.38,.31,.26),em=.62,g=g,dist=7,strong='mega'); roof(lambda u,d,x=x,w=w:(x+u,K.LZ-17+d),w,h1,0,34,0,7,rn,8)
     for e in (-1,1): PLACED.append((x,K.LZ+e*11.3,7,b0,h1))
@@ -591,11 +616,16 @@ for w_ in [w_ for w_ in WALK if str(w_[7]).startswith('prow.') and w_[1] in (-24
             [pipe((sx+q*1.2,y,sz-1.),(sx+q*1.2,y+2.5,sz-1.),.04,(.2,.2,.2),3) for q in (-1,1)]
     for _ in range(4): person(x+rn.uniform(-4,4),y,z+rn.uniform(-1.6,1.6),rn)
 
+places.valve_hall()
 # ==== 2l. the Drowned Market: black water in the foot of the Drum, stalls on duckboards, a gallery on pillars of the old rock
 DX,DZ=120.,140.
 dress((DX,-185.35,DZ),(41,.3,41),0,7,(.010,.018,.020),dist=16); dress((DX,-185.35,DZ),(41,.3,41),45,7,(.010,.018,.020),dist=16)
 for i in range(12):
     a=2*math.pi*(i+.5)/12; x,z=DX+21.5*math.cos(a),DZ+21.5*math.sin(a); add('column',f'd.sump.{i}',(x,-178.2,z),(2.6,15.6,2.6),math.degrees(-a),on='rock',col=(.24,.23,.21),g='d.sump',dist=16,tm='stone')
     a0,a1=a,a+2*math.pi/12; p0,p1=(DX+21.5*math.cos(a0),DZ+21.5*math.sin(a0)),(DX+21.5*math.cos(a1),DZ+21.5*math.sin(a1)); L=math.dist(p0,p1); yw=math.degrees(math.atan2(-(p1[1]-p0[1]),p1[0]-p0[0])); m=((p0[0]+p1[0])/2,(p0[1]+p1[1])/2); add('slab',f'd.sump.ring{i}',(m[0],-169.8,m[1]),(L+1.2,1.2,4.6),yw,on=[f'd.sump.{i}',f'd.sump.{(i+1)%12}'],mat=2,col=PAVE,g='d.sump',dist=16,walk=True)
-    c=NEON[(2,0,1)[i%3]]; dress((m[0],-172.6,m[1]),(4.4,1.3,.3),yw,4,c,dist=16,seed=i*5); glow(m[0],-174,m[1],c,9,20.,16); am=a+math.pi/12; rx,rz=DX+14*math.cos(am),DZ+14*math.sin(am); add('slab',f'd.duck{i}',(rx,-184.75,rz),(5.4,.5,4.),yw,on='rock',mat=2,col=(.26,.19,.12),g=f'd.duck{i}',dist=16,walk=True); dress((rx,-183.4,rz),(2.8,2.2,1.8),yw,8,WOOD,p=(1.4,),dist=16,seed=i); dress((rx,-181.8,rz),(3.8,.12,3.),yw,14,rn.choice(((.5,.06,.05),(.1,.2,.28))),em=.25,dist=16); glow(rx,-182,rz,(1.,.6,.3),6,14.,16)
+    c=NEON[(2,0,1)[i%3]]; dress((m[0],-172.6,m[1]),(4.4,1.3,.3),yw,4,c,dist=16,seed=i*5); glow(m[0],-174,m[1],c,9,20.,16); am=a+math.pi/12; rx,rz=DX+14*math.cos(am),DZ+14*math.sin(am); add('slab',f'd.duck{i}',(rx,-185.25,rz),(5.4,1.5,4.),yw,on='rock',mat=2,col=(.26,.19,.12),g=f'd.duck{i}',dist=16,walk=True); dress((rx,-183.4,rz),(2.8,2.2,1.8),yw,8,WOOD,p=(1.4,),dist=16,seed=i); dress((rx,-181.8,rz),(3.8,.12,3.),yw,14,rn.choice(((.5,.06,.05),(.1,.2,.28))),em=.25,dist=16); glow(rx,-182,rz,(1.,.6,.3),6,14.,16)
+_finish=K.finish
+def finish():
+    _finish(); begin('under'); places.well()
+K.finish=finish                                                                                                          # the Well is dressed last, inside the finished tower
 HOME[:]=HOME0

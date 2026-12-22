@@ -1,7 +1,7 @@
 """Trials with the fast tester, one part after another:  fast.py "d.hum*+d.fou*" [load=2] [fine=.6] [n=6] [v=1]
 fine cuts every wall, slab, beam, column and shell into blocks that much smaller: the second block size.
 It prints the piece count, what fell, and the joints that were worst before anything broke, so a cause can be read off."""
-import sys, os, json, math, collections, pathlib
+import sys, os, io, contextlib, json, math, collections, pathlib
 import teststand as T, core
 ROOT=next(str(p) for p in pathlib.Path(__file__).resolve().parents if (p/'collapse-fast'/'stand').exists()); sys.path.insert(0,ROOT+'/collapse-fast')
 import stand
@@ -13,7 +13,9 @@ def finer(d,f):
             c=p.get('cell',core.KIND[p['kind']]['cell']); c=(c,)*3 if isinstance(c,(int,float)) else c; p['cell']=[v*f if v<1e3 else 1e9 for v in c]
     return d
 def make(names,load=1.,fine=1.):
-    sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,notes=T.export(sel,names); d=finer(d,fine); d['wind']=E('WIND',1)*(T.fair_wind(d)[0] if os.environ.get('RAW')!='1' else 1.); return T.double(d,load),notes
+    sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,notes=T.export(sel,names); d=finer(d,fine); c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None)
+    with contextlib.redirect_stdout(io.StringIO()): T.touching(d,c0)                # a piece may lean only on its own rock
+    T.set_wind(d,c0); return T.double(d,load),notes
 def go(names,load=None,fine=None,n=None,blast=None,threads=5):
     load,fine,n=load or E('LOAD',1),fine or E('FINE',1),int(n or E('N',5)); d,notes=make(names,load,fine); r=stand.run(d,blast=blast,threads=threads); s=r.summary(); rep=r.report(); down=[q for q in rep if q['fell']]
     print(f"{names:26s} load {load:g} blocks x{fine:g}: {len(d['pieces']):5d} pieces, FELL {s['fell']} of {s['of']} ({s['share']*100:.1f}%), rounds {len(r.rounds)}, input errors {len(r.err)}, feet off {len(notes)}",flush=True)

@@ -2,8 +2,8 @@
 import sys, json, os
 import teststand as T, core, numpy as np
 i=sys.argv[1]; names=sys.argv[2] if len(sys.argv)>2 else '.'.join(i.split('.')[:2]).rstrip('0123456789')+'*'
-sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,_=T.export(sel,names); d['wind']=T.fair_wind(d)[0]; d=T.double(d,float(os.environ.get('LOAD','1')))
-c=core.City(d,log=lambda *a:None); r=core.Run(c,log=lambda *a:None,max_rounds=1); r.go(); f=r.first; nm=lambda b:c.pieces[int(c.pc[b])]['id']
+sel=[json.loads(json.dumps(q)) for q in T.pick(names)]; d,_=T.export(sel,names); c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); T.touching(d,c0); T.set_wind(d,c0); d=T.double(d,float(os.environ.get('LOAD','1')))
+c=T.wind.put(core.City(d,log=lambda *a:None)); r=core.Run(c,log=lambda *a:None,max_rounds=1); r.go(); f=r.first; nm=lambda b:c.pieces[int(c.pc[b])]['id']
 for want in i.split(','):
     q=next(p for p in d['pieces'] if p['id']==want); print(want,q['kind'],[round(float(v),1) for v in q.get('mid',q.get('from'))],[round(float(v),2) for v in q['size']],'inside',round(float(f['cut'][c.pc==c.index[want]].max()),2))
     out={}

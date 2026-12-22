@@ -24,7 +24,7 @@ class Bay:
 
 
 # ---- people
-def body(b,u,d,sit=False,busy=False,turn=None):
+def body(b,u,d,sit=False,busy=False,turn=None,bag=True):
     """a person: standing or walking, sitting on a stool, or bent over work"""
     rn=b.rn; c=rn.choice(RAG+[(.05,.05,.06),(.16,.15,.14),(.44,.42,.38),(.07,.09,.13)]); tr=rn.choice([(.04,.04,.05),(.08,.09,.13),(.14,.12,.10)]); sk=rn.choice(SKIN)
     a=math.radians(rn.uniform(0,360) if turn is None else turn); k=rn.uniform(.92,1.04); f=lambda q,w:(u+q*math.cos(a)+w*math.sin(a),d-q*math.sin(a)+w*math.cos(a)); hip=.46 if sit else .86*k; top=hip+.56*k
@@ -36,7 +36,7 @@ def body(b,u,d,sit=False,busy=False,turn=None):
     b.ball(h[0],top+.17,h[1],(.10,.13,.11),12,sk); b.ball(h[0],top+.23,h[1],(.112,.09,.118),12,rn.choice([(.02,.02,.02),(.02,.02,.02),(.20,.20,.19)]))
     for e in (-.21,.21):
         s=f(e,.10 if busy else 0); g=f(e*1.1,.45 if busy or rn.random()<.35 else .08); b.rod((s[0],top-.08,s[1]),(g[0],top-.45,g[1]),.044,0,c); b.ball(g[0],top-.48,g[1],(.045,.05,.045),12,sk)
-    if not busy and not sit and rn.random()<.3: q=f(.27,.05); b.box(q[0],.60,q[1],(.26,.34,.12),12,rn.choice(PLAST),turn=math.degrees(a))
+    if rn.random()<.3 and bag and not busy and not sit: q=f(.27,.05); b.box(q[0],.60,q[1],(.26,.34,.12),12,rn.choice(PLAST),turn=math.degrees(a))
 
 
 # ---- things on the ground

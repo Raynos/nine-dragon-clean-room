@@ -27,3 +27,22 @@ for k_,w_,t_,b_ in (('s_hum','d.humm2.1.3.deck',1,.1),('s_spa','d.spam0.2.3.deck
     J[k_]=street(w_,turn=t_,side=-2.2 if w_.endswith('deck') else .1,back=b_)
 
 J['kang']=(rd(-.6,-14.2,-56.25),rd(-7.2,-7,-54.9),76,'dusk',{},16,9); J['fromdoor']=(rd(-6,-8.6,-55.6),(120,60,140),88,'dusk',{},16,9)
+# the places the missions ask for
+import math as _m
+def ck(k,s,y,u,d,h=1.65):
+    import places as _p; return None
+J.update(gate1=(rd(2.2,10.8,-164.3),rd(-.2,6.2,-164.2),84,'dusk',{},16,9), darkst=(rd(1.4,4.6,-164.9),rd(-.6,-12,-174.5),84,'dusk',{},16,9),
+ pit=((-35.6,-179.6,-108.6),(-27.6,-186,-95.),82,'dusk',{},16,9), hoist=((-26.8,-224.9,-77.2),(-28.9,-196,-75.6),92,'dusk',{},16,9), irondoor=((-29.9,-225.2,-73.),(-28.2,-225.9,-64.8),80,'dusk',{},16,9),
+ climb=((-73.5,-219.5,27.),(-66.,-213.,16.5),92,'dusk',{},16,9), barsdoor=((-69.8,-189.9,22.4),(-67.6,-187.,19.0),88,'dusk',{},16,9), valves=((-4.6,-37.1,148.6),(3.2,-37.9,156.),84,'dusk',{},16,9),
+ lip=((-60.,-179.,60.),(-24.,-184.,80.),84,'dusk',{},16,9), yard=((-200.,-139.,226.),(-182.,-146.,245.),82,'dusk',{},16,9), yardlow=((-168.,-172.,200.),(-186.,-164.,230.),78,'dusk',{},16,9), kiu=((-22.,-184.2,-90.),(-12.,-179.,-74.),78,'dusk',{},16,9))
+def wall(k,s,y,u,v,h,lu,lv,lh):
+    """stand on a hung deck: s along the wall, u,v from the rock face there"""
+    from ground import inv; b=B[k]; o=b.at(s,0); a=math.radians(b.yaw(s)); d=inv(k,s,y+1.); f=lambda u,v,h:(float(o[0]+u*math.cos(a)+(d+v)*math.sin(a)),y+h,float(o[1]-u*math.sin(a)+(d+v)*math.cos(a))); return (f(u,v,h),f(lu,lv,lh),82,'dusk',{},16,9)
+J['store']=wall('W',1071.,-43.54,-6.8,-6.6,1.9,2.4,1.5,1.2); J['mouth']=wall('E',970.,-22.,2.3,-9.5,2.6,-.2,.5,.9)
+from ground import inv as _i
+_o=lambda u,d:(lambda b,a,o:(float(o[0]+u*math.cos(a)+d*math.sin(a)),float(o[1]-u*math.sin(a)+d*math.cos(a))))(B['W'],math.radians(B['W'].yaw(1222.)),B['W'].at(1222.,0))
+_f=front('W',1222.,-185); J['shafttop']=((_o(3.6,_f+14.6)[0],-147.7,_o(3.6,_f+14.6)[1]),(_o(-1,_f+23.)[0],-149.4,_o(-1,_f+23.)[1]),86,'dusk',{},16,9); J['shaftup']=((_o(-1.9,_f+20.9)[0],-184.4,_o(-1.9,_f+20.9)[1]),(_o(.5,_f+24.)[0],-160.,_o(.5,_f+24.)[1]),92,'dusk',{},16,9)
+
+_w=lambda r,i,y:(2+r*math.cos(2*math.pi*(i+.5)/32),y,4+r*math.sin(2*math.pi*(i+.5)/32))
+J.update(wellstreet=(_w(34.6,18,-108.3),_w(36.2,22,-109.),80,'dusk',{},16,9), welldown=(_w(32.2,7,-87.6),_w(-6,8,-140.),92,'dusk',{},16,9), wellup=(_w(15.4,20,-148.2),_w(-16,18,-122),92,'dusk',{},16,9), wash=(_w(37.4,10.2,-128.3),_w(45.,11.0,-129.1),88,'dusk',{},16,9), hall=(_w(27.6,1,-196.1),_w(-10,9.5,-190.5),90,'dusk',{},16,9), stairwell=(_w(35.6,0.3,-148.2),_w(33,4.8,-139),84,'dusk',{},16,9))
+J.update(clear7=((192.,3.2,44.),(183.,-1.5,62.),84,'dusk',{},16,9), passw=((-163.6,1.7,-22.5),(-172.,1.9,0.),84,'dusk',{},16,9))
