@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:15:43.752745+00:00",
+  "updated": "2026-12-22T02:17:45.469186+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5470,10 +5470,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-glass-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-millefiori-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-glass-canonical"
+      ]
     },
     {
       "id": "glass-market.translucent-partition",
@@ -29009,6 +29012,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kingfisher Glassworks • Frit Garden tray",
+      "desc": "A hand-formed, handled Glass Market tray with physical millefiori slices, twisted glass grip threads and crossed filigrana. Lower detail tiers preserve both grip openings and bake progressively smaller canes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-millefiori-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-millefiori-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-millefiori-tray-v2-2.webp",
+        "previews/ultra-kingfisher-millefiori-tray-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Terrace • Crane-flight Skylace parasol",
       "desc": "Twelve-gore mountain-and-crane brocade, bound reed ribs and a corrected swan-neck mast. Existing terrace parasol rebuilt in three tested LODs; fixed-open art, not gameplay.",
