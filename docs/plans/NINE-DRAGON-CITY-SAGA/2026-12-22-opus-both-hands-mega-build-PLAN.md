@@ -658,7 +658,7 @@ every argument.
 | P5   | Zhen, one hand, in a grey room    | P2                | 9    | Open   |
 | P6   | Ledge catch, wall-run, air dash   | –                 | –    | Open   |
 | P7   | Climb, falls that kill, camera    | P6                | 3    | Open   |
-| P8   | Cable car, escalator, moving hook | P6                | –    | Open   |
+| P8   | Cable car, escalator, moving hook | P6                | –    | Done   |
 | P9   | Twin blades                       | P3                | –    | Open   |
 | P10  | Crossbow                          | P3                | –    | Open   |
 | P11  | Spear                             | P3                | –    | Open   |
@@ -879,7 +879,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
 | T1   | Talk box, three layouts           | –                 | 5    | Built  |
-| T2   | Line checker                      | T1                | –    | Open   |
+| T2   | Line checker                      | T1                | –    | Done   |
 | T3   | One steady camera                 | T1                | –    | Open   |
 | T4   | Talk on the move                  | T1                | –    | Open   |
 | T5   | The script as data, M1 to M20     | T2, W5            | –    | Open   |
@@ -1055,7 +1055,7 @@ room, then used wherever a mission names it.
 | K7   | Carrying people, and a coffin     | P7                | –    | Open   |
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
 | K9   | Live presses inside a scene       | F1                | –    | Open   |
-| K10  | Buttons: click, knock, hold, wind | T1                | –    | Open   |
+| K10  | Buttons: click, knock, hold, wind | T1                | –    | Done   |
 | K11  | Goals, and Kang's counter         | T1                | –    | Done   |
 | K12  | Looking and counting              | T1                | –    | Open   |
 | K13  | Lights that follow the story      | R5, Z3            | 11   | Open   |
