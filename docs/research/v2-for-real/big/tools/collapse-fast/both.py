@@ -5,6 +5,7 @@ python both.py [set ...] [--with stand|fast] [--city FOLDER] [--limit SECONDS] [
   --with stand   the old C++ program, judged piece by piece
   --with fast    fastcore.py, judged block by block (the default when it is there)
 The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs.
+A case is torn if core.py gives several answers when its figures change by a trillionth. It is not the same, and it is said on which side the fast tester is. On the kinder side it passes only if the fast tester itself says that its run is no answer; otherwise it counts as kinder.
 A "tie" is a city where the same blocks fall, only in another round, and where the repaired tester itself gives more than one order in 40 runs: it counts as the same.
 When fooled, sweep, cases, own, rings, loose, legs, ledge, rows, cast and feet all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
 import collections, copy, glob, json, os, sys, time
@@ -214,9 +215,9 @@ def differ(a, b, tol=.01):
 
 
 def show(sets, other, folder=None, verbose=False, tol=.01):
-    tot = dict(n=0, same=0, kinder=0, wrong=0, torn=0); ta = tb = 0
+    tot = dict(n=0, same=0, kinder=0, wrong=0, torn=0, softer=0); ta = tb = 0
     for s in sets:
-        n = same = kind = wrong = torn = 0
+        n = same = kind = wrong = torn = soft = 0
         for name, d, run in (city_(folder) if s == 'city' else globals()[s+'_']()):
             t = time.time(); a = repaired(d, run); t1 = time.time(); word = None
             try: b = other(d, run)
@@ -228,7 +229,7 @@ def show(sets, other, folder=None, verbose=False, tol=.01):
                 own = [a]+[nudged(d, run, **w) for w in NUDGES[:4]]
                 if word_(b) not in {word_(x) for x in own}: own += [nudged(d, run, **w) for w in NUDGES[4:]]
                 if len({word_(x) for x in own}) > 1:
-                    q = next((q for q in (differ(x, b, tol) for x in own) if q['same']), None); torn += 1; print(f"torn   {s} {name}: core.py disagrees with itself when its figures change by a trillionth: {collections.Counter((int((x['blocks'] >= 0).sum()), x['end'][0]) for x in own).most_common()} (fallen, is it an answer). The fast tester {'gives one of these' if q else 'GIVES NONE OF THESE'}", flush=True)
+                    q = next((q for q in (differ(x, b, tol) for x in own) if q['same']), None); torn += 1; mild = differ(a, b, tol)['kinder']; soft += mild; kind += mild and b['end'][0]; print(f"torn   {s} {name}: core.py disagrees with itself when its figures change by a trillionth: {collections.Counter((int((x['blocks'] >= 0).sum()), x['end'][0]) for x in own).most_common()} (fallen, is it an answer). The fast tester {'gives one of these' if q else 'GIVES NONE OF THESE'}: fallen {int((a['blocks'] >= 0).sum())} there as it is, {int((b['blocks'] >= 0).sum())} here{', THE KINDER SIDE' if mild else ''}; an answer {a['end'][0]} there, {b['end'][0]} here", flush=True)
                     if q: continue
             q = differ(a, b, tol); same += q['same']; kind += q['kinder']; wrong += q['verdict'][0] != q['verdict'][1]
             if not q['same'] and not (q['only_a'] or q['only_b'] or q['load']) and q['blocks'] and q['blocks'][:2] == (0, 0) and q['verdict'][0] == q['verdict'][1] and any((repaired(d, run)['blocks'] != a['blocks']).any() for _ in range(40)): q['same'] = True; same += 1; print(f'tie    {s} {name}: the same blocks fall, and the repaired tester itself does not always give one order')
@@ -241,9 +242,9 @@ def show(sets, other, folder=None, verbose=False, tol=.01):
             for k, w in (('only_a', 'falls there, stands here'), ('only_b', 'falls here, stands there')):
                 if q[k]: print(f"         {w}: {len(q[k])} pieces {', '.join(q[k][:5])}{' ...' if len(q[k]) > 5 else ''}")
             if q['load']: print(f"         load off by more than {100*tol:g}%: {len(q['load'])} pieces, worst "+', '.join(f'{i} {x:.0f}% / {y:.0f}%' for _, i, x, y in q['load'][:3]))
-        print(f'-- {s}: {n} cities, {same} the same, {n-same-torn} differ{f', {torn} torn in core.py itself' if torn else ''}, {wrong} with another verdict, {kind} kinder than the repaired tester', flush=True)
-        for k, v in (('n', n), ('same', same), ('kinder', kind), ('wrong', wrong), ('torn', torn)): tot[k] += v
-    print(f"{tot['same']} of {tot['n']} the same, {tot['torn']} torn in core.py itself, {tot['wrong']} with another verdict, {tot['kinder']} kinder; {ta:.0f} s there, {tb:.0f} s here"); return tot
+        print(f'-- {s}: {n} cities, {same} the same, {n-same-torn} differ{f', {torn} torn in core.py itself, on {soft} of them the fast tester is on the kinder side' if torn else ''}, {wrong} with another verdict, {kind} kinder than the repaired tester', flush=True)
+        for k, v in (('n', n), ('same', same), ('kinder', kind), ('wrong', wrong), ('torn', torn), ('softer', soft)): tot[k] += v
+    print(f"{tot['same']} of {tot['n']} the same, {tot['torn']} torn in core.py itself (the fast tester on the kinder side in {tot['softer']}), {tot['wrong']} with another verdict, {tot['kinder']} kinder; {ta:.0f} s there, {tb:.0f} s here"); return tot
 
 
 if __name__ == '__main__':

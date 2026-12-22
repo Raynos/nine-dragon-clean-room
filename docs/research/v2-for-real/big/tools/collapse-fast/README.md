@@ -54,7 +54,11 @@ great arch and the dam.
 Where feet lift or slide, an answer can hang on the last digit. There fastcore.py runs
 three times and must give the same bits. core.py runs with loads changed by a trillionth;
 if it then disagrees with itself, the case is listed as torn and does not count as the
-same. `planted.py` puts 19 known faults into copies and asks whether `both.py` sees each.
+same. It is said on which side the fast tester is: on the kinder one it passes only if it
+says itself that its run is no answer. That is so for one case now, row 7 of the leaning
+blocks: 30 of 31 fall there, 0 here, and neither run is an answer.
+
+`planted.py` puts 19 known faults into copies and asks whether `both.py` sees each.
 
 Run core.py with VECLIB_MAXIMUM_THREADS=1. Without it Apple's solver gives other last
 digits each time; THREADS=1 does not help.
