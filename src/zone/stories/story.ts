@@ -13,6 +13,7 @@ export interface Role extends GangRole { /** his finished head (src/faces/heads)
 export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker */ to?(): Vec | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
 export interface Tools {
   readonly o: Zone; readonly quest: Quest; readonly cast: Cast; readonly props: Props;
+  /** he takes it on, where no talk does it */ begins(): void;
   /** this step is over: the story goes on */ done(): void;
   /** that talk of the story now, seen from beside the two; `at`: where he stands meanwhile */ talks(id: string, then?: () => void): boolean;
   /** a scene of story/lines whose lines may be said now, over the play; and what has just happened in it. Null: none */ scene(id: string | null): void; cue(name: string): void;
@@ -28,8 +29,9 @@ export interface Story {
   /** things made as the place opens */ begin?(t: Tools): void | Promise<void>;
   /** Who and what is there now: called when a step begins and when the place opens. `step`: null before it is taken and when it is over */
   sets(t: Tools, step: string | null): void;
+  /** What there is to see and to press while it waits for him, if it does not begin with a talk: `begins` of the tools is what starts it */ before?(t: Tools): Act;
   /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
-  /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[];
+  /** not to be begun while one of these is running: both need the same ground */ apart?: readonly string[]; /** what the quest log says of it meanwhile */ kept?: string;
   /** it is over, and he is there: what they say and do now */ after?(t: Tools, /** it ended a moment ago */ fresh: boolean): Act;
   /** how it hurts nobody to leave: what it changed in the place is put back */ end?(t: Tools): void;
 }

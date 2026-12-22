@@ -50,9 +50,14 @@ export class Run implements Tools {
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
-    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.act = (s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : null) ?? null; this.waits = this.open;
+    this.act?.end?.(); this.act = null; const s = this.quests.on(this.quest.id) ? this.quests.step(this.quest.id) : null; this.step = s?.id ?? null; this.fresh = fresh; this.story.sets(this, this.step); this.waits = this.open; this.later = !!s && !this.quests.holds(s.waits);
+    this.act = (this.later ? null : s ? this.story.acts?.[s.id]?.(this) : this.quests.done(this.quest.id) ? this.story.after?.(this, fresh) : this.waits ? this.story.before?.(this) : null) ?? null;
+    // (its next part comes many missions later: what he has done so far is paid now)
+    if (this.later && fresh) { const { haul, visit, mmo } = this.o; haul.gives(visit.earner.errand('event'), this.quest.name); mmo.note({ type: 'task', name: this.quest.name, what: 'done' }); this.counts(); this.o.soon(); }
   }
+  /** the step he is at waits for a later mission: nobody speaks of it until then */ private later = false;
   // ---------------------------------------------------------------- what an act may ask for
+  begins(): void { const { quests, quest, o } = this; if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
   done(): void {
     const s = this.quests.step(this.quest.id); if (!s || s.id !== this.step) return;
     // (a goal that holds by itself is not told that it is done: what it looks at is made true)
@@ -72,7 +77,7 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- once a tick
   tick(dt: number): void {
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; }
+    if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; } if (this.later) { if (quests.holds(now?.waits)) this.enters(false); return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
     act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }
@@ -82,12 +87,12 @@ export class Run implements Tools {
   private readonly offered = new Map<string, Offer>();
   offers(): readonly Offer[] {
     const { quests, quest, story, cast, act } = this, s = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
+    if (this.later) return []; if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
     const talk = s ? talkOf(s) : talkOf(quest.steps[0]), who = s ? talk && whom(talk) : this.open ? story.giver : null; if (!talk || !who || !cast.has(who)) return [];
     let of = this.offered.get(talk); if (!of) this.offered.set(talk, (of = { id: `${quest.id} ${talk}`, at: cast.get(who).pos, reach: SPEAKS, word: 'Talk', press: () => this.pressed(talk) })); of.first = !!s; return [of];
   }
   private pressed(talk: string): void {
-    const { quests, quest, o } = this; if (!quests.on(quest.id)) { if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
+    const { quests, quest, o } = this; if (!quests.on(quest.id)) { this.begins(); if (!quests.on(quest.id)) return; }
     const s = quests.step(quest.id); if (s && talkOf(s) === talk) this.says(s, talk);
   }
   /** (after all bodies are placed, and before the picture is taken) */ private readonly after: Extra = { draw: (dt) => this.act?.draw?.(dt), stop: () => undefined };
@@ -95,7 +100,7 @@ export class Run implements Tools {
   // ---------------------------------------------------------------- what the screen says of it
   /** where he has to go now */
   get to(): Vec | null {
-    const s = this.step === null ? null : this.quests.step(this.quest.id); if (!s) return this.open && this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : null;
+    if (this.later) return null; const s = this.step === null ? null : this.quests.step(this.quest.id); if (!s) return this.open && this.cast.has(this.story.giver) ? this.cast.get(this.story.giver).pos : null;
     const act = this.act?.to?.(); if (act) return act; const talk = talkOf(s), who = talk && whom(talk); return who && this.cast.has(who) ? this.cast.get(who).pos : this.story.places[String(s.goal.at ?? '')] ?? null;
   }
   get mark(): Mark | null {
@@ -105,7 +110,8 @@ export class Run implements Tools {
     return { id: quest.id, kind: person ? 'giver' : 'goal', at, name: close ? '' : quest.name, level: quest.level, rim: running || undefined, ...(person ? { quest: running ? 'running' as const : 'new' as const } : {}) };
   }
   private get lines(): Logged['lines'] { const s = this.quests.step(this.quest.id), n = this.act?.count?.(), text = s?.text || this.quest.steps.slice(0, s ? this.quest.steps.indexOf(s) : 0).reverse().find((x) => x.text)?.text; return text ? [{ text, ...(n ? { have: n.have, of: n.of } : {}) }] : []; }
-  get log(): Logged | null { return this.step === null ? null : { id: this.quest.id, name: this.quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: this.lines, at: this.to, level: this.quest.level }; }
+  /** (kept back by another story: the giver is away, and the log says why) */ private get kept(): Logged | null { const { quest, story, quests } = this; return story.kept && !this.open && quests.open(quest) ? { id: quest.id, name: quest.name, kind: 'side', state: 'new', area: this.o.ground.name, lines: [{ text: story.kept }], at: null, level: quest.level } : null; }
+  get log(): Logged | null { return this.step === null ? this.kept : this.later ? null : { id: this.quest.id, name: this.quest.name, kind: 'side', state: 'running', area: this.o.ground.name, lines: this.lines, at: this.to, level: this.quest.level }; }
 
   end(): void { this.off(); this.act?.end?.(); this.act = null; this.on = false; this.o.game.extras.delete(this.after); this.scene(null); this.story.end?.(this); this.cast.stop(); this.props.stop(); }
 }
