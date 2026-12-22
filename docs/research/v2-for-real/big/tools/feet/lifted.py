@@ -83,11 +83,18 @@ WIND = os.environ.get('CITYWIND')      # the wind each piece gets in the whole c
 blew = 'own wind'
 
 
+sawn = None      # what fourcut.py did to the last group
+
+
 def cut(T, names):
     """a group as teststand.py cuts it and hangs it on what is missing, with its wind: the pieces, the test's own form of them, the city"""
     sel = json.loads(json.dumps(T.pick(names)))
     if not sel: return None
-    d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0)
+    d, _ = T.export(sel, names)
+    if os.environ.get('FOUR') == '1':      # beams and floors with a post over a gap in four blocks, see fourcut.py
+        global sawn
+        import fourcut; d, sawn = fourcut.cut(d, T.City, T.pins)
+    c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0)
     if WIND:
         global blew
         import citywind; blew = citywind.onto(d, c0, WIND, json.load(open('../versions.json'))['id'])
