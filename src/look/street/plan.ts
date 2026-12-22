@@ -1,0 +1,95 @@
+// What a street must say about itself so that `dress` can build its look (row L14g). A list of house fronts along a way, and no look
+// at all: colours, shops, signs and lamps come from the seed. The walls, the boxes for light and shade and the two rules (nothing
+// stands in the free way, nothing stands before a door) all read this one list.
+//
+// Metres, y up, as everywhere in the game. A front runs from its left end to its right end as seen by somebody who stands in the
+// street and looks at it: so the list alone says which side is outside.
+type V2 = readonly [x: number, z: number];
+type V3 = readonly [x: number, y: number, z: number];
+
+/** One point of the middle of the way. The way goes straight on to the next one, level or sloped, or by a stair. */
+export interface WayPoint {
+  at: V3;
+  /** the width here that must stay free to walk, all of it, 2.3 m high */
+  free: number;
+  /** steps between here and the next point. Left out: a floor, level or sloped */
+  steps?: number;
+  /** metres from the ground here up to what closes the street: the floor of the next one above. Left out: the open sky. It holds up to the next point */
+  over?: number;
+}
+export interface FrontDoor {
+  id: string;
+  /** metres from the left end of the front to the middle of the door */
+  at: number;
+  /** the height of its sill */
+  y: number;
+  /** the hole: 1.2 x 2.5 for a room, 2.4 x 2.5 for a hall or a shop one can enter */
+  wide: number; high: number;
+  /** may he go in? An open one shows light, a shut one is barred: a newcomer must tell them apart */
+  open: boolean;
+  /** the name of the place behind it. A door that is only painted on has none, and is always shut */
+  to?: string;
+  /** a hole right through the front, with no leaf in it: whoever gives the plan draws what is behind it */
+  through?: boolean;
+}
+export interface Front {
+  id: string;
+  left: V2; right: V2;
+  /** the ground at its left and at its right end */
+  foot: readonly [number, number];
+  /** where its roof begins */
+  top: number;
+  /** how far the house goes back from the street: for light and shade alone */
+  deep: number;
+  doors: readonly FrontDoor[];
+  /** what the ground floor is. Left out: shops wherever there is room between the doors */
+  ground?: 'shops' | 'homes' | 'blank';
+}
+export interface BridgeOver { id: string; from: V3; to: V3; wide: number; roof?: boolean }
+export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean }
+
+/** how high the free way is, and how far before a door nothing may stand */
+export const HEAD = 2.3, BEFORE = 1.2;
+
+export const longOf = (f: Front): number => Math.hypot(f.right[0] - f.left[0], f.right[1] - f.left[1]);
+/** the turn about y, in degrees, that lays +x along the front from left to right and +z out into the street */
+export const turnOf = (f: Front): number => Math.atan2(-(f.right[1] - f.left[1]), f.right[0] - f.left[0]) * 180 / Math.PI;
+/** the ground at `x` metres from the left end */
+export const footAt = (f: Front, x: number): number => f.foot[0] + (f.foot[1] - f.foot[0]) * Math.min(1, Math.max(0, x / longOf(f)));
+
+export interface OnWay { /** metres along the way */ along: number; /** metres from its middle */ off: number; y: number; free: number }
+/** The nearest place on the way. */
+export function onWay(way: readonly WayPoint[], x: number, z: number): OnWay {
+  let best: OnWay = { along: 0, off: Infinity, y: 0, free: 0 }, run = 0;
+  for (let i = 0; i + 1 < way.length; i++) {
+    const a = way[i]!, b = way[i + 1]!, dx = b.at[0] - a.at[0], dz = b.at[2] - a.at[2], long = Math.hypot(dx, dz), t = Math.min(1, Math.max(0, ((x - a.at[0]) * dx + (z - a.at[2]) * dz) / (long * long || 1))), off = Math.hypot(x - a.at[0] - dx * t, z - a.at[2] - dz * t);
+    if (off < best.off) best = { along: run + long * t, off, y: a.at[1] + (b.at[1] - a.at[1]) * t, free: a.free + (b.free - a.free) * t };
+    run += long;
+  }
+  return best;
+}
+export const longWay = (way: readonly WayPoint[]): number => way.reduce((sum, p, i) => i ? sum + Math.hypot(p.at[0] - way[i - 1]!.at[0], p.at[2] - way[i - 1]!.at[2]) : 0, 0);
+
+/** Everything in a plan that no dressing could mend, each in one sentence. An empty list: it can be dressed. */
+export function faults(plan: StreetPlan): string[] {
+  const out: string[] = [], ids = new Set<string>(), once = (id: string): void => { if (ids.has(id)) out.push(`${id}: the name is used twice`); ids.add(id); };
+  if (plan.way.length < 2) return ['the way needs two points or more'];
+  plan.way.forEach((p, i) => {
+    const next = plan.way[i + 1]; if (!(p.free >= 1)) out.push(`way ${i}: ${p.free} m free is too narrow to walk`); if (p.over !== undefined && p.over < HEAD + .4) out.push(`way ${i}: only ${p.over} m up to the ceiling`); if (!next) return;
+    const long = Math.hypot(next.at[0] - p.at[0], next.at[2] - p.at[2]), rise = Math.abs(next.at[1] - p.at[1]);
+    if (p.steps) { const h = rise / p.steps, d = long / p.steps; if (h < .08 || h > .3 || d < .2) out.push(`way ${i}: steps ${h.toFixed(2)} m high and ${d.toFixed(2)} m deep are no stair`); } else if (rise > long * .17) out.push(`way ${i}: it rises ${(rise / long * 100).toFixed(0)}%, too steep without steps`);
+  });
+  for (const f of plan.fronts) {
+    once(f.id); const long = longOf(f), low = Math.max(...f.foot), t = turnOf(f) * Math.PI / 180, middle: V2 = [(f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2], here = onWay(plan.way, ...middle), out2 = onWay(plan.way, middle[0] + Math.sin(t) * .5, middle[1] + Math.cos(t) * .5);
+    if (long < 1) { out.push(`${f.id}: a front of ${long.toFixed(1)} m`); continue; } if (f.top < low + 3) out.push(`${f.id}: its roof is less than 3 m above the ground`); if (out2.off > here.off) out.push(`${f.id}: it turns its back to the way: are left and right the wrong way round?`);
+    for (let x = 0; x <= long; x += .5) { const q = onWay(plan.way, f.left[0] + (f.right[0] - f.left[0]) * x / long, f.left[1] + (f.right[1] - f.left[1]) * x / long); if (q.off < q.free / 2 - .01) { out.push(`${f.id}: it stands ${(q.free / 2 - q.off).toFixed(2)} m in the free way, ${x} m from its left end`); break; } }
+    const doors = [...f.doors].sort((a, b) => a.at - b.at);
+    doors.forEach((d, i) => {
+      once(d.id); if (d.open && !d.to) out.push(`${d.id}: an open door must lead somewhere`); if (d.at - d.wide / 2 < .2 || d.at + d.wide / 2 > long - .2) out.push(`${d.id}: it does not fit into ${f.id}`);
+      const last = doors[i - 1]; if (last && d.at - d.wide / 2 - last.at - last.wide / 2 < .3) out.push(`${d.id}: less than 0.3 m of wall between it and ${last.id}`);
+      const ground = footAt(f, d.at); if (d.y < ground - .25 || d.y > ground + .45) out.push(`${d.id}: its sill is ${(d.y - ground).toFixed(2)} m off the ground before it`); if (d.y + d.high > f.top - .2) out.push(`${d.id}: it is higher than ${f.id}`);
+    });
+  }
+  for (const b of plan.bridges ?? []) { once(b.id); for (const k of [.25, .5, .75]) { const q = onWay(plan.way, b.from[0] + (b.to[0] - b.from[0]) * k, b.from[2] + (b.to[2] - b.from[2]) * k), y = b.from[1] + (b.to[1] - b.from[1]) * k; if (q.off < q.free / 2 && y < q.y + HEAD + .6) { out.push(`${b.id}: it hangs less than ${HEAD + .6} m over the way`); break; } } }
+  return out;
+}
