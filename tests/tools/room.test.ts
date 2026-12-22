@@ -257,6 +257,15 @@ it('lets nobody have more than two page runs waiting, and the checker three', as
   for (const n of [1, 2, 3]) { his('checker', `checker ${n}`); expect(await waits(`checker ${n}`)).toBe(true); } const fourth = his('checker', 'checker 4'); expect(await until(() => fourth.exitCode === 4)).toBe(true);
 }, 90_000);
 
+it('takes whoever has waited longest before the open zone, but not before those put first by hand', async () => {
+  const soon = { ROOM_LATE: '8', ROOM_LATER: '1' }; start('full', 'pages', 9, soon); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('a film', 'pages', 8, soon); start('heavy', 'strength', 8, soon); expect(await waits('a film')).toBe(true); expect(await waits('heavy')).toBe(true); await wait(6);
+  start('ZONE walk', 'pages', 8, soon); const hand = start('by hand', 'strength', 8, soon); expect(await waits('ZONE walk')).toBe(true); expect(await waits('by hand')).toBe(true); spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(hand.pid), '--what', 'the lead said so'], { env: env() });
+  expect(await until(() => (list().match(/has waited longest/g) ?? []).length >= 2)).toBe(true); const order = list().split('\n').filter((line) => /^ +waits/.test(line)).map((line) => /(a film|heavy|ZONE walk|by hand)/.exec(line.split('  ').slice(3).join('  '))?.[1]);
+  expect(order[0]).toBe('by hand'); expect(order.indexOf('a film')).toBeLessThan(order.indexOf('ZONE walk'));
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('by hand');
+}, 90_000);
+
 it('takes heavy work for the open zone one at a time, before the join as well', async () => {
   const day = { ROOM_LATER: '1' }; start('ZONE head a', 'strength', 2, day); expect(await until(() => isIn().length === 1)).toBe(true);
   start('ZONE head b', 'strength', 2, day); start('head c', 'strength', 2, day); expect(await waits('head c')).toBe(true); await wait(5); expect(isIn()).toEqual(['ZONE head a']);

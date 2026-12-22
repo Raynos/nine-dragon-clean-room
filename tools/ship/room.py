@@ -12,7 +12,8 @@
                                   the coordinator's word. Each use is written down, with the reason, and list shows it
 
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
-Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
+Whoever has waited 20 minutes (a strength run 25) is next, whatever its name says: only those put first by hand and the lead's names stand before it.
+Whoever has waited ten minutes goes before all but the whole city and those with a mark (below), by arrival. After every two others one of the types gets a turn,
 the smallest first (three at once
 while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
 name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. A test of under two
@@ -51,6 +52,7 @@ FULL = 8                                # GB in the swap file above which none o
 LEAST, SPARE = 60, 4                    # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
 LONG = float(os.environ.get('ROOM_LONG', 25 * 60))       # s after which a waiter also goes before the tests' turn
+LATE = float(os.environ.get('ROOM_LATE', 20 * 60))       # s after which a run is next whatever its name says, behind only those put first by hand (the lead, 22 December 18:43); a heavy one after a quarter more
 TURN = 1e5                              # 'came' of the one whose turn it is: after those put first by hand, before all others
 PASS = float(os.environ.get('ROOM_PASS', 3 * 60))        # s the first in line has not fitted, after which others may pass it
 ALONE = float(os.environ.get('ROOM_ALONE', 15 * 60))     # s after which the first in line goes in though it does not fit, if nobody
@@ -442,6 +444,12 @@ def turns(at, some, city):
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
     for o in line:
         if warm(o) and not o.get('first'): give(o, TURN - 5, 'it takes the stills for everybody'); o['turn'] = 'seat'; write(at, o)
+    # whoever has waited so long is next, also before the open zone: its names had kept others out for 78 minutes
+    if not city and not whole:
+        for o in line:
+            if not named(o) and not warm(o) and o.get('turn') != 'late' and of(o) != 'whole' and time.time() - o.get('began', o['came']) > LATE * (1.25 if of(o) == 'strength' else 1):
+                if o.get('turn'): back(at, o)
+                give(o, TURN - 4.9 + o['came'] % 1e6 * 1e-7, 'has waited longest'); o['turn'] = 'late'; write(at, o)
     # the lead's words of 22 December: the join of the next city goes first, one at a time
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
@@ -449,12 +457,12 @@ def turns(at, some, city):
     # pages of mission 1 and of missions 2 to 6 by turns
     seat = [o for o in line if o.get('turn') == 'seat' and not warm(o)]; theirs = {mission(o) for o in some if mission(o) and o['state'] == 'in'}
     if last == 'm1' and not seat:
-        free = [o for o in line if mission(o) and not named(o) and mission(o) not in theirs]; o = min(free, key=lambda o: o.get('turn') and o['came'] or stand(o, 'm2-6'), default=None)
+        free = [o for o in line if mission(o) and not named(o) and o.get('turn') != 'late' and mission(o) not in theirs]; o = min(free, key=lambda o: o.get('turn') and o['came'] or stand(o, 'm2-6'), default=None)
         if o:
             if o.get('turn'): back(at, o)
             give(o, TURN - 4, 'its turn after a page of mission 1'); o['turn'] = 'seat'; write(at, o)
     for o in line:                                                                         # by arrival, as many as fit
-        if o.get('turn') != 'seat' and (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != stand(o, mark)):
+        if o.get('turn') not in ('seat', 'late') and (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != stand(o, mark)):
             if o.get('turn'): back(at, o)
             give(o, stand(o, mark), MARKS[mark][1]); o['turn'] = mark; write(at, o)
     if city: return
@@ -674,7 +682,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 8                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 9                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
