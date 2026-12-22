@@ -22,3 +22,13 @@ export const TRIAL: StreetPlan = {
 };
 /** eyes for its pictures: along the level part, up the slope, round the corner */
 export const TRIAL_SPOTS = { kit: { eye: [.6, 1.7, 4], yaw: 3, pitch: 9, fov: 62 }, 'kit-slope': { eye: [-.5, 1.7, -27], yaw: -2, pitch: 10, fov: 62 }, 'kit-corner': { eye: [-.8, 4.7, -61], yaw: -82, pitch: 6, fov: 66 } } as const;
+
+/** A made-up path along a cliff: rock on the left, a rail and the drop on the right, a flight of steps, one house at its end */
+export const EDGES: StreetPlan = {
+  id: 'edges', seed: 17, way: [{ at: [0, 0, 0], free: 3 }, { at: [0, 0, -32], free: 3, steps: 14 }, { at: [0, 2.4, -38], free: 3 }, { at: [0, 2.4, -52], free: 3 }],
+  fronts: [
+    { id: 'rock 1', kind: 'rock', left: [-2.7, 0], right: [-2.7, -32], foot: [0, 0], top: 14, deep: 6, doors: [] }, { id: 'rock 2', kind: 'rock', left: [-2.5, -32], right: [-2.5, -38], foot: [0, 2.4], top: 11, deep: 6, doors: [] },
+    front('house', [-2.6, -38], [-2.6, -52], 12, [[5, true], [11, false]]),
+    { id: 'rail 1', kind: 'rail', left: [3.1, -32], right: [3.1, 0], foot: [0, 0], top: 0, deep: 0, doors: [] }, { id: 'rail 2', kind: 'rail', left: [2, -38], right: [2, -32], foot: [2.4, 0], top: 2.4, deep: 0, doors: [] }, { id: 'rail 3', kind: 'rail', left: [3.1, -52], right: [3.1, -38], foot: [2.4, 2.4], top: 2.4, deep: 0, doors: [] },
+  ],
+};

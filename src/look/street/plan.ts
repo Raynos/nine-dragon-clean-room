@@ -35,11 +35,15 @@ export interface FrontDoor {
 }
 export interface Front {
   id: string;
+  /** what stands there: a house (left out), bare rock, or the rail at an edge, where the paving ends. Rock and rail have no doors */
+  kind?: 'house' | 'rock' | 'rail';
   left: V2; right: V2;
   /** the ground at its left and at its right end */
   foot: readonly [number, number];
   /** where its roof begins */
   top: number;
+  /** from here to here (metres from its left end) the kit hangs nothing on it: whoever gives the plan has that stretch */
+  clear?: readonly [number, number];
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];
@@ -71,6 +75,18 @@ export function onWay(way: readonly WayPoint[], x: number, z: number): OnWay {
   }
   return best;
 }
+/** A rail that stops up to 3.2 m before the next one goes on is led through to it, unless that would cross the free way or a house. */
+export function joinRails(plan: StreetPlan): Front[] {
+  const rails = plan.fronts.filter((f) => f.kind === 'rail'), out: Front[] = [];
+  for (const a of rails) {
+    let best: Front | null = null, near = 3.2;
+    for (const b of rails) { const d = Math.hypot(b.left[0] - a.right[0], b.left[1] - a.right[1]); if (b !== a && d < near && Math.abs(b.foot[0] - a.foot[1]) < .7) { near = d; best = b; } }
+    if (!best || near < .12) continue; const left = a.right, right = best.left, at = (k: number): V2 => [left[0] + (right[0] - left[0]) * k, left[1] + (right[1] - left[1]) * k];
+    if ([.25, .5, .75].some((k) => { const q = onWay(plan.way, ...at(k)); return q.off < q.free / 2 - .01; })) continue;
+    out.push({ id: `${a.id} to ${best.id}`, kind: 'rail', left, right, foot: [a.foot[1], best.foot[0]], top: a.top, deep: 0, doors: [] });
+  }
+  return out;
+}
 export const longWay = (way: readonly WayPoint[]): number => way.reduce((sum, p, i) => i ? sum + Math.hypot(p.at[0] - way[i - 1]!.at[0], p.at[2] - way[i - 1]!.at[2]) : 0, 0);
 
 /** Everything in a plan that no dressing could mend, each in one sentence. An empty list: it can be dressed. */
@@ -84,8 +100,9 @@ export function faults(plan: StreetPlan): string[] {
   });
   for (const f of plan.fronts) {
     once(f.id); const long = longOf(f), low = Math.max(...f.foot), t = turnOf(f) * Math.PI / 180, middle: V2 = [(f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2], here = onWay(plan.way, ...middle), out2 = onWay(plan.way, middle[0] + Math.sin(t) * .5, middle[1] + Math.cos(t) * .5);
-    if (long < 1) { out.push(`${f.id}: a front of ${long.toFixed(1)} m`); continue; } if (f.top < low + 3) out.push(`${f.id}: its roof is less than 3 m above the ground`); if (out2.off > here.off) out.push(`${f.id}: it turns its back to the way: are left and right the wrong way round?`);
+    if (long < 1) { out.push(`${f.id}: a front of ${long.toFixed(1)} m`); continue; } if ((f.kind ?? 'house') === 'house' ? f.top < low + 3 : f.kind === 'rock' && f.top < low + .5) out.push(`${f.id}: ${f.kind === 'rock' ? 'rock less than half a metre high' : 'its roof is less than 3 m above the ground'}`); if (out2.off > here.off) out.push(`${f.id}: it turns its back to the way: are left and right the wrong way round?`);
     for (let x = 0; x <= long; x += .5) { const q = onWay(plan.way, f.left[0] + (f.right[0] - f.left[0]) * x / long, f.left[1] + (f.right[1] - f.left[1]) * x / long); if (q.off < q.free / 2 - .01) { out.push(`${f.id}: it stands ${(q.free / 2 - q.off).toFixed(2)} m in the free way, ${x} m from its left end`); break; } }
+    if (f.kind && f.kind !== 'house' && f.doors.length) out.push(`${f.id}: ${f.kind} has no doors`);
     const doors = [...f.doors].sort((a, b) => a.at - b.at);
     doors.forEach((d, i) => {
       once(d.id); if (d.open && !d.to) out.push(`${d.id}: an open door must lead somewhere`); if (d.at - d.wide / 2 < .2 || d.at + d.wide / 2 > long - .2) out.push(`${d.id}: it does not fit into ${f.id}`);

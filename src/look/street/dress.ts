@@ -3,19 +3,23 @@
 // in the way of light. All of it follows from the plan and its seed, so two players see the same street.
 //
 // Two rules hold for every plan (tests/look/street.test.ts): nothing stands in the free way, nothing stands before a door.
-import { type Ask, type Block, type PartName } from '../kit/block';
+import * as THREE from 'three/webgpu';
+import { PARTS, type Ask, type Block, type PartName } from '../kit/block';
 import type { Turned } from '../light/boxes';
 import { WARM, coveredBridge, hangSign, rail, wallWith, type Hole } from '../parts/parts';
 import type { Paint, Shape, V3 } from '../parts/shape';
 import { TRADES } from '../doors/fronts';
 import { dice, type RGB } from '../stand/street';
-import { HEAD, faults, footAt, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
+import { drawStretch, hangOn, onStretch, stretches, type Stretch } from './edges';
+import { BY_DOORS, CUT, HUNG_OUT, PAINTED, TUBES, type SignName, type StreetPrint } from './signs';
+import { HEAD, faults, footAt, joinRails, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
 
 /** One thing that hangs on a wall or stands before it. The origin is on the wall, +z is the street. */
 export interface Hung {
-  part: PartName | 'neon' | 'bridge'; at: V3; turn: number; ask: Ask;
+  part: PartName | 'neon' | 'bridge' | 'painted' | 'wire'; at: V3; turn: number; ask: Ask;
   /** the name of the place behind an open door */ leads?: string;
   /** a neon's character and its two colours */ word?: string; colour?: RGB; edge?: RGB;
+  /** a painted sign: which one, whether it hangs out over the street or lies on the wall, whether it is cut to a shape, how crooked it is (degrees) */ sign?: SignName; out?: boolean; shape?: boolean; tilt?: number;
   /** a bridge's width, and whether it has a roof */ deep?: number; roof?: boolean;
 }
 export interface Piece { id: string; /** metres along the way */ from: number; to: number; middle: V3; /** the farthest it reaches from its middle, across the ground */ reach: number; hung: Hung[]; solids: Turned[]; /** `ground` takes what is level or sloped and wet */ draw(walls: Shape, ground: Shape): void }
@@ -28,7 +32,7 @@ interface House { front: Front; at: V3; turn: number; wide: number; low: number;
 export const PIECE = 35, GROUND = 3.7;
 const WALLS: readonly [string, RGB][] = [['concrete-stained', [1.05, 1.02, .98]], ['plaster-mossy', [1, 1, .95]], ['concrete-cast', [1, 1, 1]], ['tile-white', [.72, .8, .76]], ['plaster-pink', [.8, .78, .76]], ['concrete-boards', [1.05, 1.02, 1]], ['plaster-teal', [.8, .86, .84]], ['tile-worn', [1.4, 1.36, 1.3]], ['concrete-plain', [.92, .88, .82]]];
 const LOWER: readonly [string, RGB][] = [['tile-white', [.6, .7, .64]], ['tile-brown', [.95, .88, .82]], ['concrete-stained', [.95, .92, .88]], ['tile-worn', [1.5, 1.45, 1.4]], ['concrete-cast', [.85, .84, .82]]];
-const FRAMES: readonly RGB[] = [[.3, .5, .42], [.55, .28, .2], [.32, .32, .34], [.7, .66, .56]], LIT: readonly RGB[] = [[1.5, .92, .46], [1.5, 1, .55], [1.45, 1.08, .7], [1.5, .8, .36], [.8, 1.15, 1.4]];
+const FRAMES: readonly RGB[] = [[.3, .5, .42], [.55, .28, .2], [.32, .32, .34], [.7, .66, .56]], LIT: readonly RGB[] = [[1.5, .92, .46], [1.5, 1, .55], [1.45, 1.08, .7], [1.5, .8, .36], [.8, 1.15, 1.4], [1.6, .46, .3], [.72, 1.3, .8], [1.5, .62, .95]];
 const PINK: RGB = [1, .16, .5], RED: RGB = [1, .12, .07], GREEN: RGB = [.1, 1, .4], GOLD: RGB = [1, .66, .16], TEAL: RGB = [.1, .9, .85];
 const NEONS: readonly [string, RGB, RGB][] = [['麵', RED, GOLD], ['茶', PINK, PINK], ['藥', PINK, TEAL], ['酒', GREEN, GREEN], ['押', GOLD, RED], ['冰', TEAL, TEAL]];
 const TIN: Paint = { scan: 'roof-tin', tint: [1, 1.05, 1.1], wet: 1, grime: .8 }, SLAB: Paint = { scan: 'concrete-stained', tint: [.7, .7, .7], wet: .9, grime: 1 }, IRON: Paint = { scan: 'metal-flaking', tint: [.8, .74, .7], wet: .9, grime: .9 };
@@ -65,15 +69,15 @@ function upper(h: House, hung: Hung[]): Upper {
   for (let f = 0; f < h.floors; f++) {
     const y = h.ground + f * h.storey, tall = h.storey, row: Upper['storeys'][number] = { y, tall, holes: [], rooms: [] };
     for (let c = 0; c < n; c++) {
-      const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < (f < 3 ? .62 : .48) ? .5 + r() * r() * 1.6 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame });
+      const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? .8 + r() * 1.3 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame });
       if (k < .2 && most > .45 && f > 0) { // a room hung on the front, with a tin roof of its own
         const w = step * (.72 + r() * .24), o = .45 + r() * (most - .45), coat: Paint = { scan: pick(r, ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green']), tint: [1.1, 1.1, 1.08], wet: .9, grime: .75 };
         row.rooms.push({ x0: x - w / 2, x1: x + w / 2, y0: y + .08, y1: y + tall - .3, out: o, paint: coat, holes: [{ ...open(w * .62, 1.15, .75), z: o }] }); continue;
       }
       if (k < (f > 3 ? .27 : .34) && most > .6) { row.holes.push(open(Math.min(1.5, step * .6), 2, .12)); put('balcony', x, y + .1, 0, { wide: Math.min(step * .92, 2.7) }); continue; }
-      const w = step * (.42 + r() * .2), sill = .72 + r() * .2, hole = open(w, 1.2 + r() * .3, sill); if (hole.lit && r() < .2) hole.who = .2 + r() * .6; row.holes.push(hole); const q = r();
+      const w = step * (.42 + r() * .2), sill = .72 + r() * .2, hole = open(w, 1.2 + r() * .3, sill); if (hole.lit && r() < .3) hole.who = .2 + r() * .6; row.holes.push(hole); const q = r();
       const up = f > 3; /* (from the fourth floor on nobody counts what hangs there: fewer things, and no leaves) */ if (q < (up ? .1 : .24)) put('cage', x, y + sill, 0, { wide: w, high: hole.h }); else if (q < .42) put('roof', x, y + sill + hole.h + .1, 0, { wide: w + .4 }); else if (q < .5 && f < 2) put('pot', x, y + sill, .12);
-      if (r() < (up ? .16 : .28)) put('cooler', x + (r() < .5 ? -1 : 1) * step * .3, y + .08, 0); if (r() < (up ? .08 : .17) && most > .3) put('washing', x, y + sill + hole.h + .02, 0, { wide: Math.min(1.9, step * .85) });
+      if (r() < (up ? .16 : .28)) put('cooler', x + (r() < .5 ? -1 : 1) * step * .3, y + .08, 0); if (r() < (up ? .12 : .2) && most > .3) put('washing', x, y + sill + hole.h + .02, 0, { wide: Math.min(1.9, step * .85) });
     }
     out.storeys.push(row);
   }
@@ -87,10 +91,41 @@ function lower(h: House, hung: Hung[]): void {
   for (const b of h.bays) {
     const x = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, put = (part: PartName, y: number, o: Partial<Ask>): void => { hung.push({ part, at: from(h, x, y, 0), turn: h.turn, ask: { seed: b.seed, ...o } }); };
     if (b.door?.through) continue; if (b.door) { hung.push({ part: 'door', at: from(h, b.door.at, b.door.y, 0), turn: h.turn, leads: b.door.to, ask: { seed: b.seed, wide: b.door.wide, high: b.door.high, open: b.door.open } }); continue; }
-    if (b.kind === 'shop' || b.kind === 'shut') { const trade = h.front.sells?.[(b.seed - h.seed) / 7 % h.front.sells.length] ?? TRADES[(b.seed * 3) % TRADES.length]; put('shop', b.base, { wide: wide - .5, high: 2.6, open: b.kind === 'shop', trade }); if (r() < .8) put('board', b.base + 3.02, { wide: Math.min(wide - .5, 3.2), high: .6, open: b.kind === 'shop', trade }); if (b.kind === 'shut' && out > .75) { const side = r() < .5 ? -1 : 1; hung.push({ part: r() < .6 ? 'crates' : 'gas', at: from(h, x + side * wide * .27, Math.min(b.low + .4, b.base), .36), turn: h.turn, ask: { seed: b.seed, out } }); } if (b.kind === 'shop' && out > .5 && r() < .5) put('stall', Math.min(...[b.low + .4, b.base]), { wide: Math.min(2.2, wide - 1.6), out }); }
+    if (b.kind === 'shop' || b.kind === 'shut') { const trade = h.front.sells?.[(b.seed - h.seed) / 7 % h.front.sells.length] ?? TRADES[(b.seed * 3) % TRADES.length]; put('shop', b.base, { wide: wide - .5, high: 2.6, open: b.kind === 'shop', trade }); const art = PAINTED[trade]; if (art && b.seed % 4 !== 1 && wide > 2.7) hung.push({ part: 'painted', at: from(h, x, b.base + 3.36, 0), turn: h.turn, ask: { seed: b.seed, open: b.kind === 'shop' }, sign: art, tilt: crooked(b.seed) }); else if (r() < .8) put('board', b.base + 3.02, { wide: Math.min(wide - .5, 3.2), high: .6, open: b.kind === 'shop', trade }); if (b.kind === 'shut' && out > .75) { const side = r() < .5 ? -1 : 1; hung.push({ part: r() < .6 ? 'crates' : 'gas', at: from(h, x + side * wide * .27, Math.min(b.low + .4, b.base), .36), turn: h.turn, ask: { seed: b.seed, out } }); } if (b.kind === 'shop' && out > .5 && r() < .5) put('stall', Math.min(...[b.low + .4, b.base]), { wide: Math.min(2.2, wide - 1.6), out }); }
   }
+  // what people leave before their homes, close to the wall: a grille on the window, a pipe, a pot, crates, a gas bottle
+  const live = dice(h.seed + 63);
+  for (const b of h.bays) {
+    if (b.kind !== 'home' && b.kind !== 'blank') continue; const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, foot = Math.min(b.low + .4, b.base), put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: b.seed + Math.round(x * 10), ...o } }); };
+    if (b.kind === 'home' && live() < .4) put('cage', mid, b.base + 1.1, 0, { wide: 1.5, high: 1.3, out });
+    if (live() < .5 && wide > 1.2) put('pipes', b.x1 - .2, b.base + .05, 0, { high: h.ground - b.base - .3, out });
+    // (it stands clear of the doors to its left and right)
+    const free = !h.bays.some((c) => c.door && Math.min(Math.abs(c.x0 - b.x1), Math.abs(c.x1 - b.x0)) < .05), x = b.x0 + wide * (live() < .5 ? .2 : .72); if (free && wide > 1.8 && out > .58 && live() < .7) put(pick(live, ['pot', 'pot', 'crates', 'basket', 'gas']), x, foot, .3);
+  }
+  // somebody's own sign on an iron arm, and a small one beside a door or on a wall where nobody sells anything
+  const own = dice(h.seed + 41), arm = own() < .42 && h.over / 2 > 1.1; if (arm) { const q = pick(own, HUNG_OUT), tall = CUT[q.name].size[1], b = h.bays[Math.floor(own() * h.bays.length)]!; if (h.ground - b.base > tall + HEAD - .2 || h.floors) hung.push({ part: 'painted', at: from(h, own() < .5 ? .5 : h.wide - .5, Math.max(...h.bays.map((c) => c.base)) + HEAD + .3 + tall / 2, 0), turn: h.turn, ask: { seed: h.seed }, sign: q.name, out: true, shape: q.shape, tilt: crooked(h.seed) }); }
+  for (const b of h.bays) { const x = b.door ? b.door.at + b.door.wide / 2 + .32 : b.x0 + .4; if (b.door?.through || b.kind === 'shop' || b.kind === 'shut' || b.x1 - b.x0 < 1 || x > h.wide - .25 || own() > .45) continue; hung.push({ part: 'painted', at: from(h, x, b.base + 1.62, 0), turn: h.turn, ask: { seed: b.seed }, sign: pick(own, BY_DOORS), tilt: crooked(b.seed) }); }
   // one great character on a bracket for every second house: above all heads, and never farther out than the middle of the way
-  if (r() < .5 && h.floors > 0) { const [word, colour, edge] = pick(r, NEONS), size = 1.2 + r() * .5; hung.push({ part: 'neon', at: from(h, h.wide * (.2 + r() * .6), h.ground + .35, 0), turn: h.turn, ask: { seed: h.seed, high: size, out: Math.min(1.3, h.over / 2) }, word, colour, edge }); }
+  if (r() < .5 && h.floors > 0) { if (h.seed % 3 === 0 && h.over / 2 > 1.5) { hung.push({ part: 'painted', at: from(h, h.wide * (.25 + r() * .5), h.ground + 1.1, 0), turn: h.turn, ask: { seed: h.seed }, sign: pick(r, TUBES), out: true }); return; } const [word, colour, edge] = pick(r, NEONS), size = 1.2 + r() * .5; hung.push({ part: 'neon', at: from(h, h.wide * (.2 + r() * .6), h.ground + .35, 0), turn: h.turn, ask: { seed: h.seed, high: size, out: Math.min(1.3, h.over / 2) }, word, colour, edge }); }
+}
+
+/** nobody hangs a sign quite straight: 1 to 3 degrees, and neighbours to different sides */
+const crooked = (seed: number): number => (Math.floor(seed / 7) % 2 ? 1 : -1) * (1 + (seed % 5) / 2.5);
+/** What carries a painted sign, and the sign itself, once or back to back */
+function paintedSign(s: Shape, q: Hung, prints: StreetPrint[]): void {
+  const cut = CUT[q.sign!], [w, h] = cut.size, seen = (x: number, y: number, z: number, turn: number, tilt: number): void => { prints.push({ name: q.sign!, at: new THREE.Matrix4().makeRotationY((q.turn + turn) * Math.PI / 180).multiply(new THREE.Matrix4().makeRotationZ(tilt * Math.PI / 180)).setPosition(q.at[0] + Math.cos(q.turn * Math.PI / 180) * x + Math.sin(q.turn * Math.PI / 180) * z, q.at[1] + y, q.at[2] - Math.sin(q.turn * Math.PI / 180) * x + Math.cos(q.turn * Math.PI / 180) * z) }); }, tilt = q.tilt ?? 0, wood: Paint = { scan: 'wood-dark', tint: [.7, .6, .5], grime: .8 };
+  const lean = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), tilt * Math.PI / 180);
+  if (!q.out) {
+    if (w > 1) { s.at(q.at, q.turn, () => { s.at([0, 0, 0], 0, () => s.box([-w / 2 + .015, -h / 2 + .015, .03], [w / 2 - .015, h / 2 - .015, .085], wood, { skip: 'z' }), lean); for (const a of q.ask.open ? [-1, 1] : []) { const x = a * w * .28, y = h / 2 + .1; s.tube([[x, y, 0], [x, y + .2, .08], [x, y + .2, .42], [x, y + .1, .5]], .012, IRON, 5); s.tube([[x, y, .5], [x, y + .11, .5]], .085, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 8, true); s.lamp({ at: [x, y - .06, .5], colour: WARM, power: 9, reach: 3.5, kind: 'sign' }); } }); seen(0, 0, .092, 0, tilt); }
+    else seen(0, 0, .014, 0, tilt); return;
+  }
+  // out over the street: it hangs from an arm, across the way, so that people who come along read it
+  const o = .28 + w / 2, over = h / 2 + .1; s.at(q.at, q.turn, () => {
+    s.tube([[0, over, 0], [0, over, o + w / 2 + .06]], .02, IRON, 6); s.tube([[0, over - .32, 0], [0, over, .36]], .012, IRON, 5); for (const a of [-1, 1]) s.tube([[0, over, o + a * w * .3], [0, h / 2 - .02, o + a * w * .3]], .006, IRON, 4);
+    if (!q.shape) s.at([0, 0, o], 90, () => s.box([-w / 2 + .012, -h / 2 + .012, -.03], [w / 2 - .012, h / 2 - .012, .03], wood), lean);
+    const light = 'light' in cut ? cut.light : null; if (light) for (const a of [-1, 1]) s.lamp({ at: [a * .5, 0, o], colour: light, power: 16, reach: 6, kind: 'sign' });
+  });
+  const z = q.shape ? .006 : .036; seen(z, 0, o, 90, tilt); seen(-z, 0, o, -90, -tilt);
 }
 
 const windowIn = (s: Shape, o: Opening): void => {
@@ -107,7 +142,7 @@ function drawHouse(s: Shape, h: House, u: Upper): void {
     for (const b of h.bays) {
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);
-      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .4 ? .8 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES) });
+      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .55 ? .8 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES) });
       if (b.kind === 'blank' && wide > .6) for (let i = 0; i < 2 + r() * 3; i++) s.bill(Math.floor(r() * 12), [mid + (r() - .5) * (wide - .5), b.base + 1.2 + r() * .8, .008 + i * .002], .34 + r() * .1);
       // on a slope the shop's floor is level and the street is not: a step makes up for it
       if ((b.kind === 'shop' || b.kind === 'shut') && b.base - b.low - .4 > .1 && h.room > .12) s.box([hole![0] - .1, b.low, 0], [hole![2] + .1, b.base - .02, Math.min(.34, h.room - .02)], SLAB, { bevel: .02, skip: 'yz' });
@@ -137,39 +172,96 @@ function across(way: readonly WayPoint[], i: number): readonly [number, number] 
   const dir = (a: WayPoint, b: WayPoint): [number, number] => { const x = b.at[0] - a.at[0], z = b.at[2] - a.at[2], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }, p = way[i]!, a = i ? dir(way[i - 1]!, p) : dir(p, way[i + 1]!), b = i + 1 < way.length ? dir(p, way[i + 1]!) : a, m = [a[0] + b[0], a[1] + b[1]], l = Math.hypot(...m) || 1, x = -m[1]! / l, z = m[0]! / l, k = Math.max(.35, x * -a[1] + z * a[0]);
   return [x / k, z / k];
 }
-interface Strip { a: WayPoint; b: WayPoint; from: number; to: number; na: readonly [number, number]; nb: readonly [number, number]; half: number }
+/** Does the way pass over itself, as a stair does that winds up a tower? Then its paving is no wider than it must be, and it is seen from below. */
+const winds = new WeakMap<StreetPlan, boolean>();
+export function winding(plan: StreetPlan): boolean {
+  const had = winds.get(plan); if (had !== undefined) return had; const at: V3[] = [];
+  plan.way.forEach((a, i) => { const b = plan.way[i + 1]; if (!b) return; const n = Math.max(1, Math.ceil(Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]) / 2)); for (let k = 0; k <= n; k++) at.push([a.at[0] + (b.at[0] - a.at[0]) * k / n, a.at[1] + (b.at[1] - a.at[1]) * k / n, a.at[2] + (b.at[2] - a.at[2]) * k / n]); });
+  const out = at.some((p, i) => at.some((q, j) => j > i && Math.abs(q[1] - p[1]) > 2.4 && Math.hypot(q[0] - p[0], q[2] - p[2]) < 5)); winds.set(plan, out); return out;
+}
+/** How far the paving goes at one point of the way, to one side: PAVED behind the free way, or up to the rail that stands there. */
+function paved(plan: StreetPlan, p: V3, n: readonly [number, number], half: number, side: number): number {
+  let best = half + (winding(plan) ? .35 : PAVED); const dx = n[0] * side, dz = n[1] * side;
+  for (const f of plan.fronts) { if (f.kind !== 'rail') continue; const ex = f.right[0] - f.left[0], ez = f.right[1] - f.left[1], d = dx * ez - dz * ex; if (Math.abs(d) < 1e-6) continue; const wx = f.left[0] - p[0], wz = f.left[1] - p[2], t = (wx * ez - wz * ex) / d, u = (wx * dz - wz * dx) / d; if (t > 0 && t < best && u > -.02 && u < 1.02) best = t; }
+  return best;
+}
+/** How far it is from a point of the way straight on to a wall, 0 if there is none within `best` metres that is as high as `tall`. */
+function toWall(plan: StreetPlan, end: V3, dx: number, dz: number, best: number, tall = -Infinity): number {
+  let hit = 0;
+  for (const f of plan.fronts) { if (f.kind === 'rail' || f.top < tall) continue; const ex = f.right[0] - f.left[0], ez = f.right[1] - f.left[1], d = dx * ez - dz * ex; if (Math.abs(d) < Math.hypot(ex, ez) * .5) continue; const wx = f.left[0] - end[0], wz = f.left[1] - end[2], t = (wx * ez - wz * ex) / d, u = (wx * dz - wz * dx) / d; if (t > .02 && t < best && u > 0 && u < 1) best = hit = t; }
+  return hit;
+}
+/** A lamp on a wire from wall to wall, every 9 m or so where the way has walls on both sides: without it a wide stair is black in its middle. */
+function wires(plan: StreetPlan, q: Strip, hung: Hung[]): void {
+  const long = q.to - q.from; if (q.a.over !== undefined || !long) return; const EVERY = 9, r = dice(plan.seed + Math.round(q.from * 13));
+  for (let k = Math.ceil((q.from - 4.5) / EVERY); k * EVERY + 4.5 < q.to; k++) {
+    const t = (k * EVERY + 4.5 - q.from) / long, mix = (a: number, b: number): number => a + (b - a) * t, p: V3 = [mix(q.a.at[0], q.b.at[0]), mix(q.a.at[1], q.b.at[1]), mix(q.a.at[2], q.b.at[2])], n = [mix(q.na[0], q.nb[0]), mix(q.na[1], q.nb[1])], l = Math.hypot(n[0]!, n[1]!) || 1, x = n[0]! / l, z = n[1]! / l, high = 4.6 + r() * .5, a = toWall(plan, p, x, z, 9, p[1] + high + .3), b = toWall(plan, p, -x, -z, 9, p[1] + high + .3);
+    if (a && b) hung.push({ part: 'wire', at: [p[0] - x * b, p[1] + high, p[2] - z * b], turn: Math.atan2(-z, x) * 180 / Math.PI, ask: { seed: Math.round(r() * 1e4), wide: a + b, out: b + (r() - .5) * 1.6, open: r() < .25 } });
+  }
+}
+/** wire, enamel shade and bulb: along x from the wall it starts on */
+function drawWire(s: Shape, q: Hung): void {
+  const W = q.ask.wide!, X = q.ask.out!, cold = q.ask.open!, y = (x: number): number => -.32 * Math.sin(x / W * Math.PI), h = y(X), [tint, light]: readonly [RGB, RGB] = cold ? [[.8, .95, 1], [.72, .9, 1]] : [[1, .74, .42], WARM];
+  s.tube(Array.from({ length: 9 }, (_, i): V3 => [W * i / 8, y(W * i / 8), 0]), .011, IRON, 4); s.tube([[X, h, 0], [X, h - .2, 0]], .012, IRON, 4);
+  s.tube([[X, h - .2, 0], [X, h - .3, 0]], .06, IRON, 9, true); s.tube([[X, h - .3, 0], [X, h - .37, 0]], .21, { scan: 'metal-green', tint: [.9, 1, .9], grime: .6, wet: .5 }, 12, true); s.tube([[X, h - .46, 0], [X, h - .37, 0]], .05, { scan: 'plain', tint, glow: .9 }, 7, true);
+  s.lamp({ at: [X, h - .55, 0], colour: light, power: 38, reach: 10, kind: 'lamp' });
+}
+interface Strip { /** how far it is paved at both ends, to the side -1 and to the side 1 */ out: readonly [readonly [number, number], readonly [number, number]]; a: WayPoint; b: WayPoint; from: number; to: number; na: readonly [number, number]; nb: readonly [number, number]; half: number }
 const PAVED = 4.5, STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
-function drawStrip(s: Shape, ground: Shape, q: Strip, seed: number): void {
-  const { a, b, na, nb } = q, at = (t: number, side: number, y = 0): V3 => { const w = (a.free + (b.free - a.free) * t) / 2 + PAVED, n = [na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t]; return [a.at[0] + (b.at[0] - a.at[0]) * t + n[0]! * w * side, a.at[1] + (b.at[1] - a.at[1]) * t + y, a.at[2] + (b.at[2] - a.at[2]) * t + n[1]! * w * side]; };
+function drawStrip(s: Shape, ground: Shape, q: Strip, seed: number, /** it is seen from below and from its sides too */ hangs = false): void {
+  const { a, b, na, nb } = q, at = (t: number, side: number, y = 0): V3 => { const e = side < 0 ? 0 : 1, w = q.out[0][e] + (q.out[1][e] - q.out[0][e]) * t, n = [na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t]; return [a.at[0] + (b.at[0] - a.at[0]) * t + n[0]! * w * side, a.at[1] + (b.at[1] - a.at[1]) * t + y, a.at[2] + (b.at[2] - a.at[2]) * t + n[1]! * w * side]; };
   if (a.steps) {
     const n = a.steps, up = (b.at[1] - a.at[1]) / n, flat = (t: number, side: number, y: number): V3 => { const p = at(t, side); return [p[0], y, p[2]]; };
-    for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, y = a.at[1] + up * (up > 0 ? i + 1 : i), y0 = up > 0 ? y - up : y + up, t = up > 0 ? t0 : t1, stone: Paint = { ...STONE, tint: [.74, .72, .7] }; ground.quad(flat(t0, 1, y), flat(t1, 1, y), flat(t1, -1, y), flat(t0, -1, y), stone); if (up > 0) s.quad(flat(t, 1, y0), flat(t, -1, y0), flat(t, -1, y), flat(t, 1, y), stone); else s.quad(flat(t, -1, y0), flat(t, 1, y0), flat(t, 1, y), flat(t, -1, y), stone); }
+    for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, y = a.at[1] + up * (up > 0 ? i + 1 : i), y0 = up > 0 ? y - up : y + up, t = up > 0 ? t0 : t1, stone: Paint = { ...STONE, tint: [.74, .72, .7] }; ground.quad(flat(t0, 1, y), flat(t1, 1, y), flat(t1, -1, y), flat(t0, -1, y), stone); if (up > 0) s.quad(flat(t, -1, y0), flat(t, 1, y0), flat(t, 1, y), flat(t, -1, y), stone); else s.quad(flat(t, 1, y0), flat(t, -1, y0), flat(t, -1, y), flat(t, 1, y), stone); }
   } else { const n = Math.max(1, Math.round((q.to - q.from) / 6)); for (let i = 0; i < n; i++) ground.quad(at(i / n, 1), at((i + 1) / n, 1), at((i + 1) / n, -1), at(i / n, -1), STONE); }
+  if (hangs) { const T = -.42, up = b.at[1] >= a.at[1], sides = [-1, 1] as const; s.quad(at(0, -1, T), at(1, -1, T), at(1, 1, T), at(0, 1, T), SLAB); for (const k of sides) { const rise = a.steps ? Math.abs(b.at[1] - a.at[1]) / a.steps : 0, u0 = at(0, k, up ? rise : 0), u1 = at(1, k, up ? 0 : rise), d0 = at(0, k, T), d1 = at(1, k, T); if (k > 0) s.quad(d0, d1, u1, u0, SLAB); else s.quad(d1, d0, u0, u1, SLAB); } }
   // the street above is this one's ceiling: its slab, the beams under it, and a lamp every 8 m
   if (a.over !== undefined) { const r = dice(seed + Math.round(q.from * 10)), H = a.over, n = Math.max(1, Math.round((q.to - q.from) / 4)); for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n; s.quad(at(t0, -1, H), at(t1, -1, H), at(t1, 1, H), at(t0, 1, H), SLAB); const m = (t0 + t1) / 2, p = at(m, 1, H - .16), e = at(m, -1, H - .16); s.tube([p, e], .14, SLAB, 4); if (i % 2 === 0) s.lamp({ at: at(m, (r() - .5) * .3, H - .5), colour: WARM, power: 30, reach: 9, kind: 'lamp' }); } s.tube([at(0, .3, H - .4), at(1, .3, H - .4)], .09, IRON, 6); }
 }
 
-export function dress(plan: StreetPlan, o: { piece?: number } = {}): Dressed {
-  const wrong = faults(plan); if (wrong.length) throw new Error(`${plan.id} cannot be dressed: ${wrong.slice(0, 3).join('; ')}`);
+export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
+  const wrong = faults(told); if (wrong.length) throw new Error(`${told.id} cannot be dressed: ${wrong.slice(0, 3).join('; ')}`);
+  const plan: StreetPlan = { ...told, fronts: [...told.fronts, ...joinRails(told)] };
   let run = 0; const strips: Strip[] = [];
-  plan.way.forEach((a, i) => { const b = plan.way[i + 1]; if (!b) return; const long = Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]), na = across(plan.way, i), nb = across(plan.way, i + 1), n = a.steps ? 1 : Math.max(1, Math.ceil(long / 12)), mid = (t: number): WayPoint => ({ at: [a.at[0] + (b.at[0] - a.at[0]) * t, a.at[1] + (b.at[1] - a.at[1]) * t, a.at[2] + (b.at[2] - a.at[2]) * t], free: a.free + (b.free - a.free) * t, steps: a.steps, over: a.over }), bent = (t: number): readonly [number, number] => [na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t]; for (let k = 0; k < n; k++) strips.push({ a: mid(k / n), b: mid((k + 1) / n), from: run + long * k / n, to: run + long * (k + 1) / n, na: bent(k / n), nb: bent((k + 1) / n), half: 0 }); run += long; });
-  const count = Math.max(1, Math.round(run / (o.piece ?? PIECE))), size = run / count, of = (along: number): number => Math.min(count - 1, Math.floor(along / size)), all = plan.fronts.flatMap((f) => houses(plan, f)), pieces: Piece[] = [];
+  plan.way.forEach((a, i) => { const b = plan.way[i + 1]; if (!b) return; const long = Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]), na = across(plan.way, i), nb = across(plan.way, i + 1), n = a.steps ? 1 : Math.max(1, Math.ceil(long / 12)), mid = (t: number): WayPoint => ({ at: [a.at[0] + (b.at[0] - a.at[0]) * t, a.at[1] + (b.at[1] - a.at[1]) * t, a.at[2] + (b.at[2] - a.at[2]) * t], free: a.free + (b.free - a.free) * t, steps: a.steps, over: a.over }), bent = (t: number): readonly [number, number] => [na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t]; for (let k = 0; k < n; k++) { const A = mid(k / n), B = mid((k + 1) / n), ends = [k / n, (k + 1) / n].map((t, e) => { const p = mid(t + (e ? -1 : 1) * .02 / n), m = bent(t); return [paved(plan, p.at, m, p.free / 2, -1), paved(plan, p.at, m, p.free / 2, 1)] as const; }) as unknown as Strip['out']; strips.push({ a: A, b: B, from: run + long * k / n, to: run + long * (k + 1) / n, na: bent(k / n), nb: bent((k + 1) / n), half: 0, out: ends }); } run += long; });
+  // the paving goes on to the wall that closes the way off, or one sees the sky before its door
+  for (const last of [false, true]) {
+    const q = strips[last ? strips.length - 1 : 0]; if (!q) continue; const p = last ? q.b : q.a, o = last ? q.a : q.b, l = Math.hypot(p.at[0] - o.at[0], p.at[2] - o.at[2]) || 1, dx = (p.at[0] - o.at[0]) / l, dz = (p.at[2] - o.at[2]) / l, far = toWall(plan, p.at, dx, dz, 3.5); if (!far) continue;
+    const e: WayPoint = { at: [p.at[0] + dx * far, p.at[1], p.at[2] + dz * far], free: p.free, over: p.over }, near: WayPoint = { at: p.at, free: p.free, over: p.over }, n = last ? q.nb : q.na, w = q.out[last ? 1 : 0];
+    strips.push({ ...q, a: last ? near : e, b: last ? e : near, from: last ? q.to : q.from, to: last ? q.to : q.from, na: n, nb: n, out: [w, w] });
+  }
+  const count = Math.max(1, Math.round(run / (o.piece ?? PIECE))), size = run / count, of = (along: number): number => Math.min(count - 1, Math.floor(along / size)), all = plan.fronts.filter((f) => (f.kind ?? 'house') === 'house').flatMap((f) => houses(plan, f)), bare = plan.fronts.filter((f) => f.kind === 'rock' || f.kind === 'rail').flatMap((f) => stretches(plan, f)), pieces: Piece[] = [];
   for (let i = 0; i < count; i++) {
-    const mine = all.filter((h) => { const [x, , z] = from(h, h.wide / 2, 0, 0); return of(onWay(plan.way, x, z).along) === i; }), ways = plan.bare ? [] : strips.filter((q) => of((q.from + q.to) / 2) === i), hung: Hung[] = [], drawn = mine.map((h) => { lower(h, hung); return { h, u: upper(h, hung) }; });
+    const mine = all.filter((h) => { const [x, , z] = from(h, h.wide / 2, 0, 0); return of(onWay(plan.way, x, z).along) === i; }), ways = plan.bare ? [] : strips.filter((q) => of((q.from + q.to) / 2) === i), hung: Hung[] = [], drawn = mine.map((h) => { const had = hung.length; lower(h, hung); const u = upper(h, hung), c = h.front.clear; if (c) hung.splice(had, Infinity, ...hung.slice(had).filter((q) => { if (q.part === 'door') return true; const x = Math.hypot(q.at[0] - h.front.left[0], q.at[2] - h.front.left[1]), w = q.sign ? CUT[q.sign].size[0] / 2 : ((q.ask.wide ?? (q.part in PARTS ? PARTS[q.part as PartName].size[0] : 1)) / 2); return x + w < c[0] || x - w > c[1]; })); return { h, u }; }), edges = bare.filter((q) => { const [x, , z] = onStretch(q, q.wide / 2, 0, 0); return of(onWay(plan.way, x, z).along) === i; });
+    for (const q of edges) hung.push(...hangOn(plan, q));
     for (const b of (plan.bridges ?? []).filter((q) => of(onWay(plan.way, (q.from[0] + q.to[0]) / 2, (q.from[2] + q.to[2]) / 2).along) === i)) hung.push(over(b));
+    for (const q of ways) wires(plan, q, hung);
     lines(plan, drawn, hung);
-    const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u)), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
-    pieces.push({ id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { for (const { h, u } of drawn) drawHouse(s, h, u); for (const q of ways) drawStrip(s, ground, q, plan.seed); } });
+    const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u)), ...edges.flatMap(rockBox), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at]), edges.flatMap((q) => [onStretch(q, 0, q.low, 0), onStretch(q, q.wide, q.top, 0)])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
+    pieces.push({ id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { for (const { h, u } of drawn) drawHouse(s, h, u); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) drawStrip(s, ground, q, plan.seed, winding(plan)); } });
   }
   return { pieces, solids: pieces.flatMap((p) => p.solids) };
 }
 const over = (b: BridgeOver): Hung => { const x = b.to[0] - b.from[0], z = b.to[2] - b.from[2]; return { part: 'bridge', at: [(b.from[0] + b.to[0]) / 2, (b.from[1] + b.to[1]) / 2, (b.from[2] + b.to[2]) / 2], turn: Math.atan2(-z, x) * 180 / Math.PI, ask: { seed: Math.round(Math.abs(b.from[0] * 7 + b.from[2] * 13)), wide: Math.hypot(x, z) }, deep: b.wide, roof: b.roof }; };
 const turned = (turn: number): Turned['rot'] => ({ x: 0, y: Math.sin(turn * Math.PI / 360), z: 0, w: Math.cos(turn * Math.PI / 360) });
 const bridgeBox = (q: Hung): Turned => ({ x: q.at[0], y: q.at[1] - .2, z: q.at[2], hx: q.ask.wide! / 2, hy: .3, hz: q.deep! / 2, rot: turned(q.turn) });
-/** the ground, and a ceiling where there is one, as boxes in steps of a few metres */
+const rockBox = (q: Stretch): Turned[] => { if (q.front.kind !== 'rock') return []; const deep = Math.max(2, q.front.deep), [x, y, z] = onStretch(q, q.wide / 2, (q.low + q.top) / 2, -.9 - deep / 2); return [{ x, y, z, hx: q.wide / 2, hy: (q.top - q.low) / 2, hz: deep / 2, rot: turned(q.turn) }]; };
+/** the ground, and a ceiling where there is one, as boxes in steps of a few metres; on a flight one for every two steps, no higher than the lower of them, or it would take the light off the steps below */
 function floorBox(q: Strip): Turned[] {
-  const x = q.b.at[0] - q.a.at[0], z = q.b.at[2] - q.a.at[2], long = Math.hypot(x, z), n = Math.max(1, Math.round(long / 4)), turn = Math.atan2(-z, x) * 180 / Math.PI, half = Math.max(q.a.free, q.b.free) / 2 + PAVED;
-  return Array.from({ length: n }, (_, i) => (i + .5) / n).flatMap((t) => { const y = q.a.at[1] + (q.b.at[1] - q.a.at[1]) * t, at = (Y: number): Turned => ({ x: q.a.at[0] + x * t, y: Y, z: q.a.at[2] + z * t, hx: long / n / 2, hy: .5, hz: half, rot: turned(turn) }); return q.a.over === undefined ? [at(y - .5)] : [at(y - .5), at(y + q.a.over + .5)]; });
+  const x = q.b.at[0] - q.a.at[0], z = q.b.at[2] - q.a.at[2], long = Math.hypot(x, z), s = q.a.steps ?? 0, n = s ? Math.ceil(s / 2) : Math.max(1, Math.round(long / 4)), turn = Math.atan2(-z, x) * 180 / Math.PI, up = s ? (q.b.at[1] - q.a.at[1]) / s : 0, half = Math.max(q.a.free, q.b.free) / 2 + PAVED;
+  return Array.from({ length: n }, (_, i) => (i + .5) / n).flatMap((t) => { const i = Math.round(t * n - .5), y = !s ? q.a.at[1] + (q.b.at[1] - q.a.at[1]) * t : up > 0 ? q.a.at[1] + up * (Math.floor(i / n * s + 1e-6) + 1) : q.b.at[1] - up * (s - Math.ceil((i + 1) / n * s - 1e-6)), at = (Y: number): Turned => ({ x: q.a.at[0] + x * t, y: Y, z: q.a.at[2] + z * t, hx: long / n / 2, hy: .5, hz: half, rot: turned(turn) }); return q.a.over === undefined ? [at(y - .5)] : [at(y - .5), at(y + q.a.over + .5)]; });
+}
+/** What sticks out over the way low enough to come between a lens and him: awnings, tin roofs, balconies, cages, signs. For the lens alone, nobody walks into them. */
+export function inTheLens(plan: StreetPlan, pieces: readonly Piece[]): Turned[] {
+  const out: Turned[] = [];
+  for (const q of pieces.flatMap((p) => p.hung)) {
+    let w = 0, d = 0, down = 0, up = 0; const a = q.ask;
+    if (q.part === 'awning') { w = a.wide ?? 3.9; d = a.reach ?? 2.6; down = 1.4; } else if (q.part === 'roof') { w = a.wide ?? 2.4; d = 1; down = .5; } else if (q.part === 'balcony') { w = a.wide ?? 2.6; d = 1.1; down = .2; up = 1.1; } else if (q.part === 'cage') { w = a.wide ?? 1.6; d = .55; up = a.high ?? 1.5; } else if (q.part === 'cooler') { w = .85; d = .45; up = .6; }
+    else if (q.part === 'painted' && q.out) { const [wide, high] = CUT[q.sign!].size; w = .12; d = wide + .4; down = up = high / 2; } else if (q.part === 'neon') { w = d = a.high! * 1.2; down = up = a.high! / 2; } else continue;
+    if (q.at[1] - down - onWay(plan.way, q.at[0], q.at[2]).y > 5.5) continue; const t = q.turn * Math.PI / 180;
+    out.push({ x: q.at[0] + Math.sin(t) * d / 2, y: q.at[1] + (up - down) / 2, z: q.at[2] + Math.cos(t) * d / 2, hx: w / 2, hy: (up + down) / 2, hz: d / 2, rot: turned(q.turn) });
+  }
+  return out;
 }
 /** Washing lines and lanterns from house to house, where two look at each other across the way. */
 function lines(plan: StreetPlan, all: readonly { h: House }[], hung: Hung[]): void {
@@ -179,10 +271,12 @@ function lines(plan: StreetPlan, all: readonly { h: House }[], hung: Hung[]): vo
   });
 }
 /** Draws a piece into a block: its walls, and all that hangs on them. The wet ground goes into a shape of its own if one is given. Says how many parts had no room. */
-export function build(p: Piece, b: Block, ground: Shape = b.walls): number {
+export function build(p: Piece, b: Block, ground: Shape = b.walls, /** the painted signs go here: one mesh for all of a street (signs.ts) */ prints: StreetPrint[] = []): number {
   let none = 0; p.draw(b.walls, ground);
   for (const q of p.hung) {
     if (q.part === 'neon') b.walls.at(q.at, q.turn, () => hangSign(b.walls, q.word!, { size: q.ask.high!, colour: q.colour!, edge: q.edge, power: 24, off: q.ask.out, turn: q.ask.seed % 2 ? 52 : -52 }));
+    else if (q.part === 'painted') paintedSign(b.walls, q, prints);
+    else if (q.part === 'wire') b.walls.at(q.at, q.turn, () => drawWire(b.walls, q));
     else if (q.part === 'bridge') b.walls.at(q.at, q.turn, () => { const s = b.walls, w = q.ask.wide! / 2, d = q.deep! / 2; if (q.roof) { coveredBridge(s, { long: w * 2, wide: d * 2, seed: q.ask.seed }); return; } s.box([-w, -.4, -d], [w, 0, d], SLAB); for (const z of [-d + .06, d - .06]) rail(s, [[-w, 0, z], [w, 0, z]], { every: 1.8, paint: IRON }); });
     else if (!b.hang(q.part, q.at, q.turn, q.ask)) none++;
   }

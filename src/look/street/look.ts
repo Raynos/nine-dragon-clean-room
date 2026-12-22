@@ -1,20 +1,26 @@
 // A dressed street in the shape in which the mission pages take a place (pages/parts/stage.ts, pages/one/types.ts): shapes, awnings,
 // goods, cloth and leaves, the wet floor by itself, and what stands in the way of light. One line for a page:
 //
-//   const { look, solids, lamps, none } = streetLook(plan);
+//   const { look, things, solids, lamps, none } = streetLook(plan);
+import type * as THREE from 'three/webgpu';
 import { Block } from '../kit/block';
 import { Shape, type Lamp } from '../parts/shape';
-import { build, dress } from './dress';
+import { build, dress, inTheLens } from './dress';
 import type { StreetPlan } from './plan';
+import type { Turned } from '../light/boxes';
+import { signsOf, type StreetPrint } from './signs';
 
+export interface Yawed { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number; rot?: Turned['rot'] }
 export interface StreetLook {
   look: { shapes: Record<string, Shape>; green: Block['leaves']; cloth: Block['washing']; awnings: Block['awnings']; goods: Block['goods']; wet: Shape };
-  /** `yaw` in radians about y */ solids: { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[];
-  lamps: Lamp[]; /** parts that found no room beside the free way and were left out */ none: number;
+  /** `yaw` in radians about y, and the same turn as the light reads it */ solids: Yawed[];
+  /** what only the lens meets: awnings, balconies, signs */ lens: Yawed[];
+  lamps: Lamp[]; /** the painted signs, in a material of their own: empty until their pictures are there, and none without a browser */ things: THREE.Object3D[]; /** parts that found no room beside the free way and were left out */ none: number;
 }
+const yawed = (q: Turned): Yawed => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 });
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
 export function streetLook(plan: StreetPlan, also?: (b: Block) => void): StreetLook {
-  const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(); let none = 0;
-  for (const p of pieces) none += build(p, b, wet); also?.(b);
-  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, none, solids: solids.map(({ rot, ...q }) => ({ ...q, yaw: rot ? 2 * Math.atan2(rot.y, rot.w) : 0 })) };
+  const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
+  for (const p of pieces) none += build(p, b, wet, prints); also?.(b);
+  return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: prints.length && typeof document !== 'undefined' ? [signsOf(prints)] : [], none, solids: solids.map(yawed), lens: inTheLens(plan, pieces).map(yawed) };
 }
