@@ -88,6 +88,9 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
             if not j: below=add('foundation',f'{name}.pad.core{n_}',(at((u0+u1)/2)[0],y0-1.5,at((u0+u1)/2)[1]),(u1-u0,3.,t+.8),yw,on='rock',col=CONC,g=name,dist=dist)
             else: below=f'{name}.{j-1}.core{n_}'
             cuts=[u0]+[v for q in range(a,b) for v in ((q+.5)*d-dw/2,(q+.5)*d+dw/2)]+[u1]; J_=[add('wall',f'{nm}.jamb{q//2}',(at((c0+c1)/2)[0],y0+dh/2,at((c0+c1)/2)[1]),(c1-c0,dh,t),yw,on=[below],col=STONE,g=g,dist=dist) for q,(c0,c1) in enumerate(zip(cuts,cuts[1:])) if q%2==0]
+            for c0,c1 in list(zip(cuts,cuts[1:]))[1::2]:      # the strong frame round each doorway. Its bars (12 of 32 mm across the top) lie inside the wall, which stays one casting: as a beam of its own it draws the load to itself and shears (tried: 154% in concrete, 98% in steel). What shows is a red frame with a gold edge, 15 cm proud
+                m=at((c0+c1)/2); dress((m[0],y0+dh+.6,m[1]),(c1-c0+1.2,1.2,t+.3),yw,0,(.46,.05,.035),dist=2); dress((m[0],y0+dh+.06,m[1]),(c1-c0,.1,t+.4),yw,13,(.95,.62,.18),em=1.2,dist=2)
+                for u in (c0-.3,c1+.3): p=at(u); dress((p[0],y0+dh/2,p[1]),(.6,dh,t+.3),yw,0,(.46,.05,.035),dist=2)
             add('wall',nm,(at((u0+u1)/2)[0],(y0+dh+top)/2,at((u0+u1)/2)[1]),(u1-u0,top-y0-dh,t),yw,on=J_,col=STONE,g=g,dist=dist)
         C=lambda i,k:f'{name}.{j}.core{brace.index(node[i,k])}' if (i,k) in node else f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
         for i in range(nx):
@@ -180,7 +183,7 @@ def zero_street(k,s0,s1,off,w=8.,step=8.):
     for i in range(n):
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; pa,pc=(b.at(s,edge(k,s,2)+off(s)+w/2) for s in (a,c)); L=math.dist(pa,pc); m=((pa[0]+pc[0])/2,(pa[1]+pc[1])/2)
         if max(abs(m[0]),abs(m[1]))>249: continue
-        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
+        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True,clear=[f'zero.{k}{i-1}',f'zero.{k}{i+1}']); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
         if i%2: lamp(m[0],4.2,m[1],i=3.4)
 offs=lambda k:(lambda s:1.+11.*math.exp(-((B[k].at(s,0)[1]-AZ)/26.)**4)+11.*math.exp(-((B[k].at(s,0)[1]+150.)/24.)**4))      # it steps back behind the feet of the Long Arch and of the high bridges
 sw0,sw1=at_z('W',-214),at_z('W',250); zero_street('W',sw0,sw1,offs('W')); se0,se1=at_z('E',250),at_z('E',-214); zero_street('E',se0,se1,offs('E'))
@@ -274,6 +277,7 @@ def finish():
         if T_ is GAU:                                    # below 0 the Gauge goes dark with Riverside
             for q in P[n0[0]:]: q['dist']=10 if q['c'][1]<0 else 23
             DR[n0[1]:]=[(*d[:8],(10 if d[1][1]<0 else 23),d[9]) for d in DR[n0[1]:]]; LAMP[n0[2]:]=[(*l[:6],(10 if l[1]<0 else 23),l[7]) for l in LAMP[n0[2]:]]; WALK[n0[3]:]=[(*w[:6],(10 if w[1]<0 else 23),w[7]) for w in WALK[n0[3]:]]
+    if os.environ.get('STAIRS')!='0': import stairs; stairs.build(globals())      # the stairs a person can walk, drawn by the stairs helper (stairs.py)
     for i in range(32):                                  # a stepped bracket on every inside wall carries the rim out to the edge of the open middle, where the New Tower's inner posts stand
         for q,(r_,y0_,y1_) in enumerate(((28.4,-22.,-16.5),(26.2,-16.5,-11.),(24.05,-11.,-5.5))): c,s,yw=DRU['ring'](r_,DRU['rc']+.3,y0_,y1_,i,2.8,True); add('wall',f'drum.crown{i}.{q}',c,s,yw,on=[f'drum.6.{i}.fin'],col=CONC,g='drum',dist=16)
     for i in range(32): c,s,yw=DRU['ring'](24.,46.2,-5.5,0.,i); add('slab',f'drum.deck{i}',c,s,yw,on=[f'drum.6.{i}',f'drum.6.{i}.fin',f'drum.6.{(i+1)%32}.fin'],mat=2,col=PAVE,g='drum',dist=16,walk=True)      # a ring of concrete 5.5 m deep: the New Tower stands on it

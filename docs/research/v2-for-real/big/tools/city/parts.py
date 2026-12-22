@@ -39,12 +39,16 @@ if __name__=='__main__':
             top=cover(T.PC); [print(f'{k:24} {n:5} pieces  {", ".join(sorted(r)) or "NO RUN"}{"  and "+str(m)+" pieces in NO RUN" if m and r else ""}') for k,(n,r,m) in sorted(top.items())]; left={k:m for k,(n,r,m) in top.items() if m}; print('covered by no run:',sum(left.values()),'pieces',left); gone=dropped(T); print('in a run, but left out of the model by teststand.export():',sum(len(x) for x in gone.values()),'pieces',{k:(len(x),x[:3]) for k,x in gone.items()}); os.chdir(HERE); sys.exit(bool(left or gone))
         def go(n,w):
             os.environ['WIND']=str(w); b=io.StringIO()
-            with contextlib.redirect_stdout(b): r=T.run(RUNS[n],v=int(v),tester=stand if opt.get('fast') else None)
-            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT T' in l or 'BOLTED' in l or 'SMALL BL' in l or 'KEPT WH' in l or 'SHEAR BARS' in l or 'ON AIR' in l or 'over the working' in l)]
+            try:
+                with contextlib.redirect_stdout(b): r=T.run(RUNS[n],v=int(v),tester=stand if opt.get('fast') else None)
+            except SystemExit as e: print(b.getvalue()); print(f'{n:10} wind x{w}  NO RESULT: {e}',flush=True); return None
+            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT T' in l or 'BOLTED' in l or 'SMALL BL' in l or 'KEPT WH' in l or 'NOT PINS' in l or 'slivers' in l or 'TIED TO' in l or 'TOO STRICT' in l or 'SHEAR BARS' in l or 'ON AIR' in l or 'over the working' in l)]
             if v: print(b.getvalue())
             return r
         for n in which:
             for w in ((1.,1.2,1.5,2.) if what=='margin' else (float(opt.get('wind',1)),)):
-                r=go(n,w); f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}  {list(dict.fromkeys(f))[:7]}',flush=True)
+                r=go(n,w)
+                if r is None: break
+                f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}  {list(dict.fromkeys(f))[:7]}',flush=True)
                 if what=='margin' and r['fell']: break
         os.chdir(HERE)

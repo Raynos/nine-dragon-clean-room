@@ -362,10 +362,8 @@ answer as before, bit for bit.
 ### What is proved
 
 Only the repaired tester (`tools/collapse`) decides. The fast one is for a first
-look. A part is ready to lock when no block falls at normal load (own weight, full
-crowds, full typhoon with its own wind), in big blocks **and** in small ones
-(`fine=1`, 6 m), and it does not fall just above that either. Twice the load is a
-goal and not a gate.
+look. No block may fall at normal load: own weight, full crowds, full typhoon with its
+own wind. It must not fall just above that either. Twice the load is a goal, not a gate.
 
 **The old zeros proved less than they seemed to.** They came from the old testers, with
 a wind too weak for small things and with posts of rock where there is only air. They
@@ -382,16 +380,17 @@ shape, big blocks:
 | Gauge, great arch, high       |  4,766 |   **691** | old, weak wind: 0   |
 | bridges                       |        |           |                     |
 | West tower, west road         |  2,087 |    **68** | old, weak wind: 0   |
-| Drum, east roads              |  4,133 |    **40** | old, weak wind: 0   |
-| Six stairs up the walls       |  3,510 | **1,145** | old, false rock: 0  |
-| Street at 0, ridge, station   |    897 |     **0** | old, false rock: 0  |
+| Drum, east roads              |  4,122 |    **40** | old, weak wind: 0   |
+| Stairs up the walls, new      |  7,725 |    **63** | old, false rock: 0  |
+| Street at 0, ridge, station   |    896 |     **0** | old, false rock: 0  |
 | Dam and ferry house, no lake  |    646 |     **0** | old: 0              |
 | Cable car stations            |     32 |     **0** | old: 0              |
 | Spur bridges, with hall and   |  7,061 |    **87** | not run             |
 | main tower                    |        |           |                     |
 | Drum with the New Tower       |      - |   not run | old, weak wind: 0   |
 
-The stairs now belong to the stairs helper, and the great arch, the railway, the high
+Of the 63 on the stairs, 62 are the one old stack that is left, the top of the east gorge
+stair. The stairs belong to the stairs helper; the great arch, the railway, the high
 bridges and the spur bridges to the bridges helper.
 
 **How much more wind until something falls.** 1.0 is the full typhoon.
@@ -403,19 +402,36 @@ bridges and the spur bridges to the bridges helper.
 | Main tower alone     |       0 |  0 of 23,755 |       0 |             0 |
 | Dam and ferry house  |       0 | to be redone |       0 |       not run |
 
-**A part stands only when small blocks have run too.** A big block is stiff and hides
-what bends inside it. With big blocks a run says "not proved".
+**Big blocks are too kind, small ones too strict.** A big block is stiff and hides what
+bends inside it. With small ones a sound wall looks weak: the outermost joint breaks
+first and the next follows, where in truth the steel yields and the whole width carries.
+Measured on a plain tall wall by the lead: it falls at 100% of its hand sum in 6 m
+blocks, at 60% in 3 m and at 43% in 1 m. So, until the mended rule is in the tester:
 
-**Small runs before 22 December, 05:50 count for nothing.** They set every block to 6 m,
-also those that were already 1 m, so some pieces became coarser. The start hall looked
-sound in one of them (4,270 blocks) and is not. Now a small run uses 3 m on everything
-that carries and 4 m in whole buildings, a block can only shrink, and the run prints
-both counts and stops if any piece became coarser.
+- A 0 in big blocks alone is **not proved**. The run says so.
+- Falls in small blocks show **where to look**. Add up the forces over a whole line
+  through that piece, level or upright, and compare with what the line can bear.
+- A 0 in small blocks counts for a lot, because it passed the harder test.
 
-**A pinned foot in small blocks.** A pad up to 8 m long under a pinned foot stays one
-block, because four blocks turn one pin into a clamp. Every run names these pads, and
-each kind needs a sum by hand for bending and punching. Fixed feet are cut up like
-everything else. This holds for all lanes.
+A small run (`fine=1`) uses 3 m on everything that carries and 4 m in whole buildings. A
+block can only shrink. The run prints both counts and stops if a piece became coarser.
+Small runs before 22 December, 05:50 set 6 m everywhere and count for nothing.
+
+**A pin turns only if it touches one block on each side.** Over four blocks it is four
+pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall stays up.
+
+- The run counts the joints of every pin, in big blocks too, and stops if one lies on
+  several blocks and not along its axis. None of the skeleton's own parts has one left;
+  the seats of the small arch bridge at the Drum were the last.
+- A pad stays one block if it reaches out no more than its own depth past the leg. A
+  wider pad is cut up and needs a stout plinth of one block under the pin.
+- By hand for every pinned pad: the pressure under it, bearing and bursting under the pin.
+- A wall held to the rock behind it at several heights has ties and not a hinge. The run
+  lists those: 29 landings of bridges and roads. They are held against turning.
+
+**Slivers.** Where two pieces are cut on lines that do not meet, the joint between them
+can be a few centimetres wide and read as the worst spot of all. The run lists joints
+under a quarter as wide as their blocks, and names those among the hardest pieces.
 
 A run that is cut off at its round limit now stops without a count.
 
@@ -482,9 +498,30 @@ tongue only grazed the column they stand on.
 3,543 blocks. Walls fitted between the columns tore along the seam from plain weight,
 three times. One version passed in big blocks and fell completely in small ones.
 
-**It does not stand yet.** In big blocks nothing falls and the hardest spot is at 83%. In
-small ones the walls of floors 3 to 6 shear and the whole hall follows. The tester also
-tries the crowd on one half only, eight ways.
+**Sound by hand, not proved by the test.** In big blocks nothing falls. In small ones it
+starts in the first row above the doorways of the walls on floors 4 and 5, and the whole
+hall follows. That is a peak and not a weak wall: the hardest spot of `prow.4.core0`
+climbs from 79 to 99 to 109% as its blocks shrink from 6 to 3 to 1.5 m. Added up over
+whole lines, worst of the tester's 13 cases:
+
+| Line                                  | Carries         |  Share of strength |
+|---------------------------------------|-----------------|-------------------:|
+| `prow.4.core0`, level, through the    | 10.5 MN aside,  |    shear 19%, edge |
+| doorways, 26.9 m2                     | 145 MN down     |       pressure 22% |
+| `prow.5.core1`, the same, 21.6 m2     | 9.1 and 114 MN  |        21% and 21% |
+| each piece between two doorways, bent | 2.5 to 5.0 MN   |     22%, edge 24%, |
+| over its own height (hand)            | aside           |       never pulled |
+| `prow.4.core0`, upright, over the     | 11.2 MN         | shear 20%, bent 7% |
+| doorway, 27.4 m2                      |                 |                    |
+| the same by hand, all the weight over | 11.2 + 13.2 MN  |          shear 45% |
+| the door on its two edges             |                 |                    |
+| `prow.5.core1`, upright, 19.3 m2      | 8.4 MN          | shear 22%, bent 8% |
+
+No upright line in any of the hall's walls is over 22%. Each doorway needs 6.5 MN of steel
+across its top, 4.7 for the weight and 1.8 for the wind: some 19 bars of 32 mm. They lie
+inside the wall, which stays one casting. A beam of its own over the door draws the load
+to itself and shears (154% in concrete, 98% in steel, both tried). What shows is a red
+frame with a gold edge. The tester also tries the crowd on one half only, eight ways.
 
 **A beam end by hand.** A bare frame with a textbook answer, end moment in kNm:
 
@@ -646,28 +683,17 @@ seat, 11.2 by 7.2 m:
 | Sliding, share of the push  | 0.25             | about 0.6               |
 | Pull-out                    | none: it is always pressed in | -          |
 
-### The six stairs up the walls
+### The stairs
 
-They lost 1,362 of 3,093 blocks, for four reasons:
-
-- In four of the six the cliff is sheer, and the second and third stacks were drawn
-  as standing on rock 45 to 127 m above any. They stand on the stack below, as one
-  building, and the lowest stack has posts under the front of the next.
-- The hill stops short behind two top stacks. Those two have moved.
-- The front arches were 0.8 m thick at the crown. They are 1.3 m.
-- The weight hung from the cliff on the ends of thin walls, and the bolts gave way
-  one storey after another. Each storey now has a lining wall, 0.6 m thick, nailed
-  to the rock all over. The most it carries is 104 kPa. By hand, 32 mm nails on a
-  1.25 m grid, 4 m into the rock, carry 134. The tester does not check the nails.
-
-One corner, the top of the east gorge stair, still has no hill behind it. It gets
-no rock in the test, and passes.
+Drawn by the stairs helper in `tools/city/stairs.py`, called from `finish()` in
+`skeleton.py`. The old stacks of the skeleton are taken out, all but the top one of the
+east gorge stair, which still falls (62 blocks). `STAIRS=0` leaves the new ones out.
 
 ### Changes the halves must know
 
-- **The station's two red halls are smaller and stand elsewhere.** They hung over the
-  cliff and blocked the street. North: x 173.4 to 179.6, z -17.7 to -9.7. South: x 186 to
-  200, z 10.5 to 18.5. Both 34.5 m high, both on rock behind the street at 0.
+- **The station is one red gatehouse** on rock behind the street, and the train runs in
+  through its upper part. x 190.3 to 196.8, z -10.2 to 18.8, 42 m high, its tower 49 m.
+  Kept free: x 182 to 197.2, z -10.6 to 19.2, y 0 to 50. The two halls are gone.
 - **The ferry house stands on the dam**, on the lake side, x -8 to 5, z -243 to -237. The
   road has 4 m beside it on the valley side.
 - **Under the main tower's vault** there is a corbel on every inside wall, down to -168,
@@ -701,7 +727,8 @@ no rock in the test, and passes.
 - **The hall's open court is clear.** The column in its middle, at x 1, z 114, is
   gone from every floor, with the four beams that met it.
 - **The hall has walls** in place of eight columns, two at each corner of its middle, with
-  a doorway 3.4 m wide and 4.6 m high in every bay.
+  a doorway 3.4 m wide and 4.6 m high in every bay. A red frame round each stands
+  15 cm proud of the wall and 60 cm wide beside the opening.
 - **Columns inside the hill** south of z 134 now go down to -186. Dig nothing
   through the hill under the square, x -31 to 33, z 84 to 146.
 

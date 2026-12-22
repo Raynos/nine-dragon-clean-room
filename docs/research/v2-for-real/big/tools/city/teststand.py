@@ -80,7 +80,7 @@ def export(sel,name,wind=1.):
             continue
         if k=='slab' and L<.4: LEFT.append(q['id']); continue
         if k=='arch' and q.get('ends'):
-            (ax,az),(bx,bz)=q['ends']; R=q['rise']; top=q['ay']+R+1.; out.append(dict(r,kind='arch',mat='rc',**{'from':[ax,q['ay'],az],'to':[bx,q['ay'],bz]},rise=top-.45-q['ay'],size=[D,.9],parts=12))
+            (ax,az),(bx,bz)=q['ends']; R=q['rise']; top=q['ay']+R+1.; out.append(dict(r,kind='arch',mat='rc',**{'from':[ax,q['ay'],az],'to':[bx,q['ay'],bz]},rise=top-.45-q['ay'],size=[D,.9],parts=max(6,min(12,int(math.hypot(bx-ax,bz-az)/1.9)))))      # stones of 1.9 m or more: with shorter ones two lie on one seat, and that is a clamp, not a pin
             n=10                                                               # the solid panel between the arch and the deck
             for m in range(n):
                 t=(m+.5)/n; ya=q['ay']+4*(top-.45-q['ay'])*t*(1-t)+.25; 
@@ -259,18 +259,53 @@ def touching(d,c):
 FINER=dict(foundation=(1,1,1),column=(2,1,2),wall=(1,1,2),retaining=(1,1,2),slab=(1,1,1),beam=(1,2,2),stair=(1,2,2),bridge=(1,2,2),truss=(1,2,2),shell=(1.35,1.35,1.35))      # small blocks, times the fine size: along the piece, up, across
 def fine(d):
     """FINE=1: small blocks, 3 m on everything that carries (FINE=2 means 2 m), 4 m in whole buildings. A block only ever gets smaller: a piece that asked for less keeps it. Until 22 December this set 6 m for all, which made pieces of 1 m coarser.
-    One exception, the same in every lane: a pad up to 8 m long that carries a pinned foot stays one block. Split, one pin becomes four and holds like a clamp. Such a pad needs its own sum by hand for bending and punching; the run names it."""
+    One exception, the same in every lane: a pad with a pinned foot that reaches out no more than its own depth past that foot stays one block. A wider one is cut up like everything else, and its pin needs a stout plinth of one block cast on the pad (pins() stops the run if it has none). Pads kept whole need their sum by hand: pressure under them, bearing and bursting under the pin. The run names them."""
     f=float(os.environ.get('FINE','1')); f=3. if f==1 else f; I={p['id']:p for p in d['pieces']}; whole=set()
-    for j in d['joints']:
-        for a,b in ((j['a'],j['b']),(j['b'],j['a'])):
-            p=I.get(a); q=I.get(b)
-            if j['type']=='pin' and p and q and p['kind']=='foundation' and q['kind']!='ground' and max(p['size'])<=8.: whole.add(a)
+    c=City(json.loads(json.dumps(d)),log=lambda *a:None); K=core.KIND
+    for j in np.flatnonzero((c.jt==1)&c.outer&~c.earth&~c.cab):
+        for me,o in ((c.ja[j],c.jb[j]),(c.jb[j],c.ja[j])):
+            p,i=c.pieces[c.pc[me]],c.pc[me]
+            if p['kind']!='foundation' or c.isground[o]: continue
+            R=c.rot[me]; l=(c.jp[j]-c.pcen[i])@R; hw=[.5*(abs(c.jf[j,1]@R[:,a])*c.w1[j]+abs(c.jf[j,2]@R[:,a])*c.w2[j]) for a in (0,2)]; S=c.psize[i]
+            if max(S[0]/2-abs(l[0])-hw[0],S[2]/2-abs(l[2])-hw[1])<=S[1]+.05: whole.add(p['id'])
     for p in d['pieces']:
         k=p['kind']
         if k in FINER and p['id'] not in whole:
             own=p.get('cell',core.KIND[k]['cell']); own=(own,)*3 if isinstance(own,(int,float)) else own; p['cell']=[float(min(o,f*m)) for o,m in zip(own,FINER[k])]
-        elif k=='arch': p['parts']=2*int(p.get('parts',10))
+        elif k=='arch' and math.dist(p['from'],p['to'])/int(p.get('parts',10))>3.8: p['parts']=2*int(p.get('parts',10))      # half as long, but not under 1.9 m
     fine.whole=sorted(whole); return d
+def pins(c):
+    """A pin turns freely only if it touches one block on each side. Over four blocks it is four pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall stays up. A row of blocks along the axis is still a hinge that turns one way: allowed under a wall along its length, and under a beam, deck, arch, stair or slab across its length, along the beam it lies on, and between two slabs along the edge they share.
+    Returns [(piece, piece, joints, how far apart in m)] of every pin that breaks this. A wall held to the rock behind it at several heights has ties, not a hinge: those are listed by themselves (pins.tied) and are no error, but the wall is then held against turning."""
+    J=np.flatnonzero((c.jt==1)&c.outer&~c.cab); by={}; bad=[]; pins.tied=[]
+    for j in J: by.setdefault((min(c.pc[c.ja[j]],c.pc[c.jb[j]]),max(c.pc[c.ja[j]],c.pc[c.jb[j]])),[]).append(j)
+    for (x,y),js in by.items():
+        if len(js)<2: continue
+        P=c.jp[js]; P=P-P.mean(0); w,v=np.linalg.eigh(P.T@P); far=float(np.linalg.norm(P,axis=1).max()*2)
+        if far<.05: continue
+        flat=max(abs(c.jf[j][0][1]) for j in js)<.3
+        if flat and (c.pieces[x]['kind']=='ground')!=(c.pieces[y]['kind']=='ground'): pins.tied.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1))); continue      # a wall held to the rock behind it at several heights: ties, not a hinge
+        ok=False
+        if w[1]<=.02*max(w[2],1e-9):                                            # they lie in one line
+            if flat and abs(v[1,2])<.3 and all(c.pieces[i]['kind'] in ('slab','bridge','beam','stair','truss') for i in (x,y)): continue      # two slabs or decks end to end, hinged along the edge they share
+            for i in (x,y):
+                k=c.pieces[i]['kind']; S=c.psize[i]; b=np.flatnonzero(c.pc==i)[0]; along=abs(v[:,2]@c.rot[b][:,0 if S[0]>=S[2] else 2])
+                if k in ('wall','retaining') and along>.95 or k in ('beam','bridge','truss','stair','slab','arch') and along<.3 and abs(v[1,2])<.3 or k=='beam' and not flat and along>.95: ok=True      # the last: a deck that lies along the top of a beam, square to it or not
+        if not ok: bad.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1)))
+    return bad
+def pincheck(d,c):
+    """names every pin that is not one, and stops: such a run is kinder than the truth. PINS=1 runs it all the same, for a look only"""
+    bad=pins(c); n=int(((c.jt==1)&c.outer&~c.cab).sum())
+    if pins.tied: print(f'   TIED TO THE ROCK at several heights, so held against turning: {len(pins.tied)}',[a if not a.startswith(('rock','cliff')) else b for a,b,_,_ in pins.tied[:8]])
+    if not bad: print(f'   pins: {n} joints, each on one block or along its axis'); return
+    print(f'   NOT PINS: {len(bad)} pins lie on several blocks and hold like clamps:',', '.join(f'{a} on {b} ({m} joints, {w} m)' for a,b,m,w in bad[:12]))
+    if os.environ.get('PINS')!='1': raise SystemExit(f'teststand.py: {len(bad)} pins hold like clamps, so there is no result. Give each one block on both sides (a plinth on a wide pad). PINS=1 runs it all the same, for a look only')
+def slivers(c,part=.25):
+    """Joints much narrower than both blocks they join: two pieces cut on lines that do not meet. Such a sliver can read as the worst spot of a whole wall. Returns [(piece, piece, width, share of the narrower block)], worst first. A warning only"""
+    J=np.flatnonzero(c.outer&~c.cab&~c.lean&~c.isground[c.ja]&~c.isground[c.jb]); out=[]
+    for a,w in ((1,c.w1),(2,c.w2)):
+        d=c.jf[J,a]; e=[2*(np.abs(np.einsum('nxk,nx->nk',c.rot[b[J]],d))*c.half[b[J]]).sum(1) for b in (c.ja,c.jb)]; m=np.minimum(*e); k=np.flatnonzero((w[J]<part*m)&(m>.6)); out+=[(c.pieces[c.pc[c.ja[J[i]]]]['id'],c.pieces[c.pc[c.jb[J[i]]]]['id'],round(float(w[J[i]]),2),round(float(w[J[i]]/m[i]),2)) for i in k]
+    return sorted(set(out),key=lambda t:t[3])
 def blocks(d):
     """how many blocks the tester makes of every piece"""
     c=City(json.loads(json.dumps(d)),log=lambda *a:None); return {p['id']:(p['kind'],int(n)) for p,n in zip(c.pieces,np.bincount(c.pc,minlength=len(c.pieces)))}
@@ -288,7 +323,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
     small=os.environ.get('FINE','0') not in ('','0')
     if small: d=finer(d)
-    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); pincheck(d,City(json.loads(json.dumps(d)),log=lambda *a:None)); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
     if getattr(r,'stopped',False) or (tester and any('NOT FINISHED' in str(e) for e in err)): raise SystemExit(f'NOT FINISHED: {name or names} was cut off at its round limit. No verdict, and no count')
@@ -297,7 +332,9 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
     print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
-    if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: a part stands only when small blocks (fine=1) have run too')
+    sl=slivers(c0); worst={q['id'] for q in sorted(rep,key=lambda q:-q['load'])[:12]}; print(f'   slivers, joints under a quarter as wide as their blocks: {len(sl)}',[f'{a} | {b} {w} m' for a,b,w,_ in sl[:4]],('AMONG THE HARDEST PIECES: '+', '.join(sorted({f'{a} | {b} {w} m' for a,b,w,_ in sl if a in worst or b in worst})[:6])) if any(a in worst or b in worst for a,b,_,_ in sl) else '')
+    if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: big blocks hide what bends inside them. Look with small ones (fine=1) at what fails first')
+    if s['fell'] and small: print('   SMALL BLOCKS ARE TOO STRICT to be a verdict: the outermost joint breaks first, where in truth the bars yield and the whole width carries. Look at what fails first and sum it by hand over its whole section')
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
