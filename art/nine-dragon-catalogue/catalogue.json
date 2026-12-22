@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:21:33.660187+00:00",
+  "updated": "2026-12-22T04:22:33.507847+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2513,10 +2513,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-polishing-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery"
+      ]
     },
     {
       "id": "coffin-row.memorial-candle-stand",
@@ -4040,10 +4043,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-paper-mulberry-fare18-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding"
+      ]
     },
     {
       "id": "cable-cross.travel-information-board",
@@ -4346,10 +4352,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellkeeper-13b-hatch-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe"
+      ]
     },
     {
       "id": "rooftop-town.rooftop-vendor-cart",
@@ -22653,10 +22662,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift-winding-crane-pump-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift"
+      ]
     },
     {
       "id": "ultra-dawn-shift.jade-stepthrough",
@@ -29162,6 +29174,73 @@
     }
   ],
   "packs": [
+    {
+      "name": "Osmanthus Joinery • cedar polishing rack",
+      "desc": "Coffin Row’s original polishing rack rebuilt around lapped cedar framing and separate indigo, madder and wax-linen cloths. Each cloth wraps onto a real rail with independently checked clearance, individual selvedges and original printwork. Three near/mid/far detail tiers retain the original footprint and at least 97.8% matched-camera silhouette overlap. Static prop; standalone verification stage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-polishing-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-osmanthus-polishing-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-osmanthus-polishing-rack-v2-2.webp",
+        "previews/ultra-osmanthus-polishing-rack-v2-3.webp",
+        "previews/ultra-osmanthus-polishing-rack-v2-4.webp",
+        "previews/ultra-osmanthus-polishing-rack-v2-5.webp",
+        "previews/ultra-osmanthus-polishing-rack-v2-6.webp",
+        "previews/ultra-osmanthus-polishing-rack-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town • Bellkeeper 13-B",
+      "desc": "Articulated vermilion enamel rooftop hatch with zinc flashing, weather seal, pressed ivory liner and a bilingual inspection badge. Exact original open envelope and origin, three native LODs, two verified Open/Close clips, zero moving leaf vs. curb or fixed hinge intersections over 173 tested poses per tier. Includes matched original and remastered Three.js captures. Standalone prop, not gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellkeeper-13b-hatch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bellkeeper-13b-hatch-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellkeeper-13b-hatch-v2-2.webp",
+        "previews/ultra-bellkeeper-13b-hatch-v2-3.webp",
+        "previews/ultra-bellkeeper-13b-hatch-v2-4.webp",
+        "previews/ultra-bellkeeper-13b-hatch-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Paper Mulberry fare stand 18",
+      "desc": "Passenger-side fare stand built to the original Cable Cross footprint. A fluted enamel column supports a two-aperture casting with a 63 mm recessed pass return, an open brass grip, street-facing louvres and original bilingual paper-mulberry route graphics. All three tiers are standalone textured models; no transit logic or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-paper-mulberry-fare18-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-paper-mulberry-fare18-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-paper-mulberry-fare18-v2-2.webp",
+        "previews/ultra-cable-cross-paper-mulberry-fare18-v2-3.webp",
+        "previews/ultra-cable-cross-paper-mulberry-fare18-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Winding Crane • public cycle pump",
+      "desc": "Rebuild of Dawn Shift’s yellow enamel pump for Dragon Gate Square. Three interchangeable tiers retain the donor base and carry a hollow brass chuck, treaded feet, handgrip and an optional 64 mm plunger stroke with a moving gauge needle. Blender checked clearance and seating; real Three.js proof includes a separate cycle-and-rack placement fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift-winding-crane-pump-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dawn-shift-winding-crane-pump-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dawn-shift-winding-crane-pump-v2-2.webp",
+        "previews/ultra-dawn-shift-winding-crane-pump-v2-3.webp"
+      ]
+    },
     {
       "name": "Sparrow Wash • open-lattice laundry pair",
       "desc": "Two Taiping Ward laundry baskets with physically pierced jade and apricot shells, real wall thickness, woven cotton and four 166° folding carry bails. Original paired positions and floor datum; three standalone verified GLBs with real WebGL2 animation playback.",
