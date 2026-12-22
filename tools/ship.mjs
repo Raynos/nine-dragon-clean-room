@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
 import { Refused, buildTree, changes, git, heldFiles, named, publish, blobSizes, readBlobs, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+import { sayRed } from './ship/red.mjs';
 
 const say = (line) => console.log(line);
 /** Nobody may keep the others waiting longer than this, in seconds. */
@@ -105,6 +106,7 @@ function finish() {
   const held = heldFiles();
   if (held.length) say(`Changed on the server and here, so left alone until their owner ships them: ${held.join(', ')}`);
   sayOwner(ownerWord(tip()), say);
+  sayRed(say);
 }
 
 try { await ship(); } catch (error) {

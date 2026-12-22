@@ -56,6 +56,9 @@ async function launch() {
   const child = spawn(chrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio',
     '--hide-scrollbars', '--window-size=480,270', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage',
     ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // If this tool is killed, its Chrome must not go on drawing for ever.
+  const guard = spawn('/bin/sh', ['-c', 'while kill -0 $1 2>/dev/null; do sleep 2; done; kill $2; sleep 2; rm -rf "$3"', 'guard', process.pid, child.pid, profile], { detached: true, stdio: 'ignore' });
+  guard.unref();
   const address = await new Promise((done, fail) => {
     let said = '';
     child.stderr.on('data', (data) => { said += data; const at = said.match(/listening on (ws:\S+)/); if (at) done(at[1]); });
@@ -78,6 +81,7 @@ async function launch() {
   });
   const close = async () => {
     const gone = new Promise((done) => child.on('close', done));
+    guard.kill();
     child.kill();
     await gone;
     rmSync(profile, { recursive: true, force: true, maxRetries: 5 });

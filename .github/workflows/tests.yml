@@ -30,3 +30,38 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node tools/green.mjs --here
+
+  # Does anything hang in the air? Only the grounds whose code changed since they last passed: the
+  # cache remembers which did. The mark names the ground, the place and the commits, and ship shows it.
+  air:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+          filter: blob:none
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: .vite/air-passed.json
+          key: air-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: air-
+      - run: node tools/air-changed.mjs
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .vite/air-passed.json
+          key: air-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: air-pictures
+          path: .vite/air
+          include-hidden-files: true
