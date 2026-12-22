@@ -18,8 +18,8 @@
   "slinger": { "family": "cut-off", "levels": [[8, 14]], "asks": "shoots from ledges", "most": 2, "ledge": true },
   "lampbreaker": { "family": "cut-off", "levels": [[8, 14]], "asks": "kills the light" },
   "spear": { "family": "blades", "levels": [[5, 20]], "asks": "owns the middle distance" },
-  "twin-knives": { "family": "blades", "levels": [[5, 20]], "asks": "slips light cuts" },
-  "dash-sword": { "family": "blades", "levels": [[5, 20]], "asks": "three quick steps" },
+  "knives": { "family": "blades", "levels": [[5, 20]], "asks": "slips light cuts" },
+  "dashsword": { "family": "blades", "levels": [[5, 20]], "asks": "three quick steps" },
   "student": { "family": "students", "levels": [[14, 20]], "asks": "one hand, one of her cuts" },
   "senior": { "family": "students", "levels": [[14, 20]], "asks": "links two" }
 }
