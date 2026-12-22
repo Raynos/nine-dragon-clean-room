@@ -409,7 +409,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **304 rows, about 599 sittings.** Most rows are one sitting. P7 and B4b are
+- **305 rows, about 600 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen.
 - **Needs** names rows that must have passed their proof.
 - **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
@@ -1067,7 +1067,8 @@ room, then used wherever a mission names it.
 | K27b | The ballroom, and Miss Kwan       | K27a, K16a, L17   | –    | Waits  |
 | K28  | The train: crossings, bends, dark | P8                | –    | Open   |
 | K29  | Five seconds: board, paper, lever | K10, K13          | –    | Open   |
-| K30  | Big doors and pumps that move     | P8, K16a          | –    | Open   |
+| K30a | Big doors and pumps that move     | –                 | –    | Open   |
+| K30b | They push him, and a crowd        | K30a, P8, K16a    | –    | Open   |
 
 **Proof**
 
@@ -1156,7 +1157,9 @@ room, then used wherever a mission names it.
   seconds later. So does the lever in M20: the pen climbs at the touch, it catches at two
   and a half, light at five, and the engines run down after that. The paper is ruled in
   seconds, and a stranger can read the "two" on it.
-- **K30** (M9 to M11, M19, M20) Doors and pumps with their own speed, which push people
+- **K30a, K30b** (M9 to M11, M19, M20) K30a is the doors and pumps themselves, moving
+  and stopping safely in a grey room. K30b adds the push on him, the crews and the
+  queue at the small leaf. Together: doors and pumps with their own speed, which push people
   and never crush them. The gate he winds up and the steel door that shuts behind it (M9).
   Eleven pumps as big as buses rolling through a duel (M10). One iron door in the drains
   (M11). The storm doors, heard shutting from the water main (M19). Their small leaf, wound
