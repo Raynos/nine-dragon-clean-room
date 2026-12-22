@@ -15,6 +15,7 @@ import { BRIDGE, SEEN, TOP, TOWER, Y, face } from './plan';
 
 const spot = (x: number, z: number, degrees: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: Y + .05, z }, facing: degrees * Math.PI / 180 });
 export const card: Card = {
+  open: true,
   id: 'new-tower', number: 21, name: 'The New Tower',
   box: { min: { x: 34, y: Y - 6, z: 118 }, max: { x: TOWER.x - TOWER.inner, y: Y + 40, z: 162 } },
   // what the city hangs on the tower's face: signs, washing, awnings. The tower is new, and nobody lives in it. (Its walls are far longer than such a box, so they stay)
