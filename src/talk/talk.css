@@ -38,7 +38,7 @@
 .talk-face.here { opacity: 1; }
 .talk-face.speaks { filter: none; translate: 0 0; }
 .talk.asks .talk-face.them { filter: none; translate: 0 0; }
-.talk-face.speaks:not(.here), .talk.asks .talk-face.hero { opacity: 0; }
+.talk.faceless .talk-face, .talk-face.speaks:not(.here), .talk.asks .talk-face.hero { opacity: 0; }
 
 /* the replies: exactly what he will say. None is lit until the player lights it */
 .talk-replies { display: grid; gap: 6px; }

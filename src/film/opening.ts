@@ -6,7 +6,7 @@
 import * as THREE from 'three/webgpu';
 import type { Beat, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
-import { cabinOf, wrap } from '../one/cabin';
+import { cabinOf, FIRST, wrap } from '../one/cabin';
 import { readies } from './ready';
 import { shot } from '../one/standing';
 
@@ -30,7 +30,7 @@ const OUT: readonly Key[] = [
   { t: 6, eye: v(9.5, 7.6, -9), at: v(0, 1.6, 2), fov: 50 }, { t: 7.2, eye: v(10.5, 22, -34), at: v(0, 0, 8), fov: 50 }, { t: 9.2, eye: v(9, 42, -76), at: v(-2, -9, 30), fov: 50 },
 ];
 /** in again by the same window, behind his back; and the last is the first picture of the talk */
-const IN: readonly Key[] = [{ t: 9, eye: v(5.4, 2.15, 6.3), at: v(0, 1.45, 3.2), fov: 50 }, { t: 9.9, eye: v(2.7, 1.8, 5), at: v(0, 1.3, 2.6), fov: 50 }, { t: 11.2, eye: v(0.95, 1.7, 4.25), at: v(0.05, 0.92, 1.9), fov: 50 }, { t: 12, eye: v(0.95, 1.7, 4.25), at: v(0.05, 0.92, 1.9), fov: 50 }];
+const IN: readonly Key[] = [{ t: 9, eye: v(5.4, 2.15, 6.3), at: v(0, 1.45, 3.2), fov: 50 }, { t: 9.9, eye: v(2.7, 1.8, 5), at: v(0, 1.3, 2.6), fov: 50 }, { t: 10.9, eye: v(0.95, 1.7, 4.2), at: v(0.05, 1.1, 1.9), fov: 50 }, { t: 11.8, ...FIRST }, { t: 12, ...FIRST }];
 
 /** through the keys without a corner in it (a Hermite curve, its slopes those of the neighbours) */
 function along(keys: readonly Key[], t: number): Key {

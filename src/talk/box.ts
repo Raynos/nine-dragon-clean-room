@@ -77,8 +77,8 @@ export class TalkBox {
     this.root.classList.toggle('his', hero);
     const side = hero ? this.faces.hero : this.faces.them, url = portrait(said.who, said.face);
     if (url) side.style.backgroundImage = `url("${url}")`;
-    // (a stranger has no face, so nobody else's stays up in their place)
-    side.classList.toggle('here', !!url);
+    // (a stranger has no face, so nobody else's stays up in their place, nor beside their words)
+    side.classList.toggle('here', !!url); this.root.classList.toggle('faceless', !url);
     this.faces.hero.classList.toggle('speaks', hero);
     this.faces.them.classList.toggle('speaks', !hero);
     void this.o.voices?.say(...(after ? [after.voice, said.voice] : [said.voice]));

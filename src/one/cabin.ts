@@ -64,8 +64,10 @@ const cabins = new WeakMap<Game, Cabin>();
 /** Ho, the sergeant, the guards and the passengers of this car, for the film before the talk: the same people, and they stay */
 export const cabinOf = (game: Game): Promise<Cabin> => Cabin.of(game);
 
-/** Ho with his bucket, past Tao's shoulder; the sergeant behind him; and Tao, from where Ho stands. Nobody of crowds.ts is in the way of these */
-const told = (who: string | null, aspect: number) => who === 'tao' ? shot({ x: 0.62, y: 1.6, z: 2 }, { x: -0.02, y: 1.36, z: 3.4 }, 40, aspect) : who === 'sergeant' ? shot({ x: 0.22, y: 1.62, z: 2.9 }, { x: -0.85, y: 1.45, z: 0.9 }, 40, aspect) : shot({ x: 0.95, y: 1.7, z: 4.25 }, { x: 0.05, y: 0.92, z: 1.9 }, 50, aspect);
+/** the talk's first picture, in which the film before it ends (src/film/opening.ts): Ho from close by, his mouth and the hand with the bucket */
+export const FIRST = { eye: { x: 0.62, y: 1.6, z: 3.05 }, at: { x: 0, y: 1.32, z: 1.9 }, fov: 44 } as const;
+/** Ho; the sergeant, large, with Ho at the edge; and Tao, from where Ho stands. Nobody of crowds.ts is in the way of these */
+const told = (who: string | null, aspect: number) => who === 'tao' ? shot({ x: 0.62, y: 1.6, z: 2 }, { x: -0.02, y: 1.36, z: 3.4 }, 40, aspect) : who === 'sergeant' ? shot({ x: -0.55, y: 1.6, z: 3 }, { x: -0.75, y: 1.5, z: 0.9 }, 37, aspect) : shot(FIRST.eye, FIRST.at, FIRST.fov, aspect);
 
 /** The talk. Done when it is over or skipped; they make room for him while he already has his legs back */
 export const bucket: Beat = async ({ game, fresh }) => {
