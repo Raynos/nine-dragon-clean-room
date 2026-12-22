@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:33:34.764252+00:00",
+  "updated": "2026-12-22T13:39:09.349441+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11701,10 +11701,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent skin-compatible garment or footwear design; one GLB and editable recipe; native motion samples on pinned CC0 adult fit body. Pack-specific remaining contact and coverage limits; no universal fit, cloth or gameplay certification.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-bluefin-apron-28-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-district-wardrobe-workroom"
+      ]
     },
     {
       "id": "people-wardrobe.folded-sleeve-blouse",
@@ -11835,10 +11838,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original rigid wearable geometry, near/mid, named native head/chest/hips/hand socket motion tests. Avatar-specific collision and cloth simulation not certified.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-rivermark-018-toolbelt-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods"
+      ]
     },
     {
       "id": "people-wardrobe.cloth-cap",
@@ -11870,10 +11876,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original rigid wearable geometry, near/mid, named native head/chest/hips/hand socket motion tests. Avatar-specific collision and cloth simulation not certified.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/south-quay-tide-ledger-open-visor-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-worn-goods"
+      ]
     },
     {
       "id": "people-wardrobe.raincoat",
@@ -16233,10 +16242,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-leaf-west-market-south-gate-tea-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.ming-watch",
@@ -16608,10 +16620,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rain-lane-enamel-repair-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.east-dock",
@@ -31313,6 +31328,117 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market · Bluefin Apron 28",
+      "desc": "Woven split-front apron with joined bellows pockets, fitted back ties and a West Market guild label. Exact original 53-joint bind, seven material-batched skinned parts per tier, three detail levels with inherited clip validation, matched comparison and original-body pose samples. No avatar or game integration. Standalone garment only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-bluefin-apron-28-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-bluefin-apron-28-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-bluefin-apron-28-v2-2.webp",
+        "previews/ultra-west-market-bluefin-apron-28-v2-3.webp",
+        "previews/ultra-west-market-bluefin-apron-28-v2-4.webp",
+        "previews/ultra-west-market-bluefin-apron-28-v2-5.webp",
+        "previews/ultra-west-market-bluefin-apron-28-v2-6.webp",
+        "previews/ultra-west-market-bluefin-apron-28-v2-7.webp"
+      ]
+    },
+    {
+      "name": "West Market • Crescent Leaf South Gate Tea plaque",
+      "desc": "Exact archived South Gate Tea horizontal sign. Pressed ivory enamel and existing bilingual identity, layered cobalt/brass edge and real raised tea-leaf medallions, with the original thickness. Three deterministic validated LODs and native exact archive, context and dusk proof. This is a decorative non-emissive plate, not electrical or gameplay gear.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-leaf-west-market-south-gate-tea-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-2.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-3.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-4.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-5.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-6.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-7.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-8.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-9.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-10.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-11.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-12.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-13.webp",
+        "previews/ultra-crescent-leaf-west-market-south-gate-tea-v2-14.webp"
+      ]
+    },
+    {
+      "name": "Tide Ledger • South Quay open visor",
+      "desc": "Solid layered canvas brim, open crown, brass-edged rear tab and original Tide Ledger woven patch. Exact signed rigid head fit, 3 GLB tiers, native studio and neutral head-block comparison. No avatar mesh included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/south-quay-tide-ledger-open-visor-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/south-quay-tide-ledger-open-visor-v2-1.webp",
+      "morePreviews": [
+        "previews/south-quay-tide-ledger-open-visor-v2-2.webp",
+        "previews/south-quay-tide-ledger-open-visor-v2-3.webp"
+      ]
+    },
+    {
+      "name": "South Quay • Rivermark 018 toolbelt",
+      "desc": "Exact original South Quay rigid hips-socket toolbelt with an elliptical opening, hollow brushed brass clasp, two visibly recessed separate pouches, true linen seam geometry and original Repair Guild 018 maker’s tag. Three validated runtime LODs, editable source, and ten actual labeled WebGL proof views including original archive comparison. No tools or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-quay-rivermark-018-toolbelt-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-quay-rivermark-018-toolbelt-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-2.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-3.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-4.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-5.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-6.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-7.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-8.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-9.webp",
+        "previews/ultra-south-quay-rivermark-018-toolbelt-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Rain Lane Repairs 08 · Rain Works",
+      "desc": "Exact original 0.48 by 0.96m vertical Rain Lane Repairs bilingual sign. Newly composed hand-painted teal enamel, cinnabar shop seal, dark bronze return frame, folded reverse and recessed face on the original placement. Three validated LODs and matched native archive/street images; static art only, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-rain-lane-enamel-repair-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-2.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-3.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-4.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-5.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-6.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-7.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-8.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-9.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-10.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-11.webp",
+        "previews/ultra-rain-works-rain-lane-enamel-repair-sign-v2-12.webp"
+      ]
+    },
     {
       "name": "Eighteen Steps • Jade Steam noodle-house sign",
       "desc": "Exact Jade Noodles showroom derivative with original bilingual identity. Real warm-emissive glass-tube characters and bowl mark, dark jade enamel, rounded bronze frame and authored wall hardware at the original metric envelope. Three deterministic validated LODs and genuine matched native day, context and dusk evidence. No extra light source, electrical system or integrated gameplay.",
