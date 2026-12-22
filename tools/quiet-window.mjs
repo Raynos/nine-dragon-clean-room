@@ -15,6 +15,7 @@
 //    and what a helper's shell started itself: only what hangs below that can stand still.
 // 3. It runs the command, and says what was still busy beside it.
 //
+// Afterwards it goes through its list and names, with the owner, whatever ended or still stands.
 // They always go on again. A guard of its own lets them go when this ends, is killed, or time is up.
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,12 +33,12 @@ if (!flags.includes('--list') && (!command.length || !(minutes > 0) || !(notice 
   process.exit(2);
 }
 
-/** Every process of this user: { pid, up, cpu, what }. */
+/** Every process: { pid, up, uid, cpu, state, since, what }. A number can be given out anew, so `since` belongs to it. */
 function processes() {
-  const out = spawnSync('ps', ['-Aww', '-o', 'pid=,ppid=,uid=,pcpu=,command='], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout;
+  const out = spawnSync('ps', ['-Aww', '-o', 'pid=,ppid=,uid=,pcpu=,state=,lstart=,command='], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, LC_ALL: 'C' } }).stdout;
   return out.split('\n').flatMap((line) => {
-    const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(.*)$/);
-    return match ? [{ pid: Number(match[1]), up: Number(match[2]), uid: Number(match[3]), cpu: Number(match[4]), what: match[5] }] : [];
+    const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(\S+)\s+(\w{3} +\w{3} +\d+ [\d:]{8} \d{4})\s+(.*)$/);
+    return match ? [{ pid: Number(match[1]), up: Number(match[2]), uid: Number(match[3]), cpu: Number(match[4]), state: match[5], since: match[6], what: match[7] }] : [];
   });
 }
 
@@ -50,7 +51,7 @@ function sessions() {
 }
 
 /** For the test: WINDOW_ONLY holds only what has this in its command. */
-const look = () => held(processes(), { me: process.pid, uid: process.getuid(), own: sessions(), home: HOME, temp: tmpdir(), keep, only: process.env.WINDOW_ONLY });
+const look = (all = processes()) => held(all, { me: process.pid, uid: process.getuid(), own: sessions(), home: HOME, temp: tmpdir(), keep, only: process.env.WINDOW_ONLY });
 const short = (one) => (one.session ? `browser ${one.session}` : one.what.split(/\s+/).slice(0, 4).map((word) => word.split('/').pop()).join(' ').slice(0, 60));
 const sum = (some) => (some.reduce((all, one) => all + one.cpu, 0) / 100).toFixed(1);
 const names = (some) => [...some.reduce((all, one) => all.set(short(one), (all.get(short(one)) ?? 0) + one.cpu), new Map())].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, cpu]) => `  ${(cpu / 100).toFixed(1)} cores  ${name}`).join('\n');
@@ -65,27 +66,42 @@ if (flags.includes('--list')) {
   process.exit(0);
 }
 
+/** Whose it is: what the helper's shell above it was told to do. */
+function owner(one, all) {
+  const byPid = new Map(all.map((some) => [some.pid, some]));
+  for (let up = byPid.get(one.up), n = 0; up && n < 30; up = byPid.get(up.up), n++) if (/\/shell-snapshots\//.test(up.what)) return up.what.split(/ && eval '?/).pop().replace(/\s+/g, ' ').slice(0, 110);
+  return 'nobody\'s shell';
+}
+
+/**
+ * After the window: is each program it paused still there, and on its way again? One that stood still could not end by itself, so
+ * one that is gone when the window closes was ended. `kept`: what was written down of each when it was paused.
+ */
+const same = (one, all) => all.find((some) => some.pid === one.pid && some.since === one.since && some.what === one.what);
+const lost = (kept, all) => kept.filter((one) => !same(one, all));
+const say = (head, some) => { if (some.length) console.log(`${head}\n${some.map((one) => `  process ${one.pid}, since ${one.since}: ${one.what.slice(0, 110)}\n    of: ${one.owner}`).join('\n')}`); };
+
 const GUARD = `const fs=require('fs'),[,file,up,until]=process.argv;
   const alive=()=>{try{process.kill(+up,0);return true}catch{return false}};
   const timer=setInterval(()=>{ if(alive()&&Date.now()<+until) return; clearInterval(timer);
-    let pids=[]; try{pids=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
-    for(const pid of pids) try{process.kill(pid,'SIGCONT')}catch{}
+    let some=[]; try{some=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
+    for(const one of some) try{process.kill(one.pid,'SIGCONT')}catch{}
     fs.rmSync(file,{force:true}); },200);`;
 
 async function hold() {
   if (notice) { console.log(`OPEN IN ${notice} s`); await new Promise((done) => setTimeout(done, notice * 1000)); }
-  const still = new Set(), until = Date.now() + minutes * 60_000;
+  const still = new Map(), until = Date.now() + minutes * 60_000;
   writeFileSync(list, '[]');
   spawn(process.execPath, ['-e', GUARD, list, String(process.pid), String(until)], { detached: true, stdio: 'ignore' }).unref();
   const stop = () => {
-    const fresh = look().hold.filter(({ pid }) => !still.has(pid));
-    for (const { pid } of fresh) still.add(pid);
+    const all = processes(), fresh = look(all).hold.filter(({ pid, since }) => still.get(pid)?.since !== since);
+    for (const one of fresh) still.set(one.pid, { pid: one.pid, since: one.since, what: one.what, owner: owner(one, all) });
     // Written down first, so that the guard knows of each before it stands still.
-    writeFileSync(list, JSON.stringify([...still]));
+    writeFileSync(list, JSON.stringify([...still.values()]));
     for (const { pid } of fresh) try { process.kill(pid, 'SIGSTOP'); } catch { /* gone already */ }
     return fresh;
   };
-  const go = () => { for (const pid of still) try { process.kill(pid, 'SIGCONT'); } catch { /* gone already */ } rmSync(list, { force: true }); };
+  const go = () => { for (const pid of still.keys()) try { process.kill(pid, 'SIGCONT'); } catch { /* gone already */ } rmSync(list, { force: true }); };
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { go(); process.exit(130); });
   try {
     const first = stop();
@@ -101,7 +117,20 @@ async function hold() {
     clearTimeout(late); clearInterval(again);
     console.log(`Still busy at the end:\n${beside()}${drawing(look())}`);
     return code;
-  } finally { go(); }
+  } finally {
+    const kept = [...still.values()], gone = lost(kept, processes());
+    go();
+    // (a number that has been given out anew is not one of ours any more)
+    await new Promise((done) => setTimeout(done, 1500));
+    let all = processes(), stands = kept.filter((one) => same(one, all)?.state.startsWith('T'));
+    for (const { pid } of stands) try { process.kill(pid, 'SIGCONT'); } catch { /* gone already */ }
+    if (stands.length) { await new Promise((done) => setTimeout(done, 1500)); all = processes(); stands = stands.filter((one) => same(one, all)?.state.startsWith('T')); }
+    const after = lost(kept, all).filter((one) => !gone.includes(one));
+    say(`ENDED WHILE IT STOOD STILL, ${gone.length}. Their owners must start them again:`, gone);
+    say(`STILL STANDS, ${stands.length}. It was told twice to go on:`, stands);
+    say(`Ended within seconds of going on, ${after.length}. That may be their proper end; their owners should look:`, after);
+    console.log(`Of ${kept.length} that were paused, ${kept.length - gone.length - stands.length - after.length} run again.`);
+  }
 }
 
 process.chdir(HOME);

@@ -34,6 +34,7 @@ test.runIf(process.platform === 'darwin')('it holds what is running and what sta
   expect(count('one')).toBe(before);
   expect(await ended).toBe(7);
   expect(out).toContain('Holding 1 processes');
+  expect(out).toContain('Of 2 that were paused, 2 run again.'); expect(out).not.toMatch(/ENDED|STILL STANDS/);
   await until(() => count('one') > before + 5 && count('two') > 5);
 }, 60_000);
 
@@ -65,4 +66,18 @@ test.runIf(process.platform === 'darwin')('it never lasts longer than it was giv
   const done = spawnSync(process.execPath, [TOOL, '--minutes', '0.1', '--', process.execPath, '-e', 'setTimeout(() => {}, 60000)'], { env: env(), encoding: 'utf8' });
   expect(done.stderr).toContain('Time is up');
   await until(() => !held(workers[0].pid!));
+}, 60_000);
+
+test.runIf(process.platform === 'darwin')('it names what was ended while it stood still, and what stands still again afterwards', async () => {
+  start('one'); start('two');
+  await until(() => count('one') > 5 && count('two') > 5);
+  const window = spawn(process.execPath, [TOOL, '--', process.execPath, '-e', 'setTimeout(() => {}, 6000)'], { env: env() });
+  let out = '';
+  window.stdout.on('data', (some) => { out += some; });
+  const ended = new Promise((done) => window.on('close', done));
+  await until(() => held(workers[0].pid!) && held(workers[1].pid!));
+  process.kill(workers[0].pid!, 'SIGKILL');
+  await ended;
+  expect(out).toMatch(new RegExp(`ENDED WHILE IT STOOD STILL, 1[^]*process ${workers[0].pid}, since [^]*of: `));
+  expect(out).toContain('Of 2 that were paused, 1 run again.');
 }, 60_000);
