@@ -7,23 +7,28 @@
 //   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
 //                          skips a page that is online already, byte for byte. Its html names its scripts
 //                          and pictures by what is in them, so the same html is the same page
+//   ... --fingers          opens each as a phone, on its side and upright, and asks of every button whether a
+//                          finger at its middle reaches it, and of the thumb's buttons and stick whether
+//                          the thumb layer hears them. Then it presses the first button and asks again
 //   ... --list 16          opens nothing: prints the pages it would open as JSON, in 16 groups at most, so
 //                          that each can go to a machine of its own
 //
 // It needs Chrome, and nothing else. CHROME=/path/to/chrome picks another one.
+// It draws without a graphics card, as the publish job must. ANGLE=metal uses a Mac's, and is far quicker.
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, relative, resolve } from 'node:path';
 
-const PATIENCE = Number(process.env.PATIENCE ?? 180_000), AT_ONCE = 3;
+const PATIENCE = Number(process.env.PATIENCE ?? 180_000), TABS = 3, SILENCE = Math.max(PATIENCE, 60_000);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const words = process.argv.slice(2), at = words.indexOf('--unless-online');
 const live = at < 0 ? null : words.splice(at, 2)[1].replace(/\/?$/, '/');
+const hand = words.indexOf('--fingers'), fingers = hand >= 0 && Boolean(words.splice(hand, 1));
 const cut = words.indexOf('--list'), groups = cut < 0 ? 0 : Number(words.splice(cut, 2)[1]);
 const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
@@ -53,8 +58,8 @@ function chrome() {
 /** Chrome, spoken to over its own debugging line. */
 async function launch() {
   const profile = mkdtempSync(join(tmpdir(), 'open-pages-'));
-  const child = spawn(chrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio',
-    '--hide-scrollbars', '--window-size=480,270', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage',
+  const child = spawn(chrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic',
+    '--hide-scrollbars', '--window-size=480,270', `--use-angle=${process.env.ANGLE ?? 'swiftshader'}`, '--enable-unsafe-swiftshader', '--disable-dev-shm-usage',
     ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   // If this tool is killed, its Chrome must not go on drawing for ever.
   const guard = spawn('/bin/sh', ['-c', 'while kill -0 $1 2>/dev/null; do sleep 2; done; kill $2; sleep 2; rm -rf "$3"', 'guard', process.pid, child.pid, profile], { detached: true, stdio: 'ignore' });
@@ -99,10 +104,70 @@ const colours = async (picture) => {
   return seen.size;
 };
 
+/** Which buttons a finger does not reach. Runs in the page. */
+const outOfReach = (thumbs) => {
+  const name = (el) => el ? `${el.tagName.toLowerCase()}${el.id && `#${el.id}`}${typeof el.className === 'string' && el.className.trim() && `.${el.className.trim().replace(/\s+/g, '.')}`}` : 'nothing';
+  const seen = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && el.getBoundingClientRect().width > 0;
+  const scrolls = (el) => {
+    for (let up = el.parentElement; up; up = up.parentElement) if (up.scrollHeight > up.clientHeight + 1 || up.scrollWidth > up.clientWidth + 1) {
+      const { overflowX, overflowY } = getComputedStyle(up), all = up === document.documentElement;
+      if (/auto|scroll/.test(overflowX + overflowY) || (all && !/hidden|clip/.test(overflowX + overflowY + getComputedStyle(document.body).overflowY))) return true;
+    }
+    return false;
+  };
+  const faults = [], shape = innerWidth > innerHeight ? 'on its side' : 'upright', layer = document.getElementById('touch');
+  let asked = 0;
+  for (const el of document.querySelectorAll('button, select, input, textarea, summary, a[href], [role=button]')) {
+    // (one that is off for now is asked too: it lies there when it is on)
+    if (!seen(el) || layer?.contains(el) || getComputedStyle(el).pointerEvents === 'none') continue;
+    asked++;
+    if (scrolls(el)) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    // (a link that runs over two lines has its middle beside itself)
+    const all = el.getBoundingClientRect(), box = el.getClientRects().length > 1 ? el.getClientRects()[0] : all, x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const says = `${shape}: "${(el.getAttribute('aria-label') || el.innerText || el.id || name(el)).trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
+    if (box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1) { faults.push(`${says} runs off the screen`); continue; }
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || !(el.contains(hit) || hit.closest('label')?.control === el)) faults.push(`${says} is under ${name(hit)}`);
+  }
+  if (thumbs && layer && seen(layer)) for (const el of layer.querySelectorAll('.button, .knob')) {
+    if (!seen(el)) continue;
+    asked++;
+    const box = el.getBoundingClientRect(), hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    if (!layer.contains(hit)) faults.push(`${shape}: the thumb's ${el.getAttribute('aria-label') ?? 'stick'} is under ${name(hit)}`);
+  }
+  return { asked, faults };
+};
+const SHAPES = [[844, 390], [390, 844]];
+
+async function reach(tab) {
+  const faults = [], look = async (thumbs) => { const { result, exceptionDetails } = await tab('Runtime.evaluate', { expression: `(${outOfReach})(${thumbs})`, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description); asked += result.value.asked; faults.push(...result.value.faults); };
+  let asked = 0;
+  const both = async (thumbs) => { for (const shape of SHAPES) { await turn(tab, shape); await rest(1500); await look(thumbs); } };
+  await both(true);
+  // What only comes once something is under way (a scene's own button) is asked too.
+  const first = (await tab('Runtime.evaluate', { returnByValue: true, expression: `(() => { for (const el of document.querySelectorAll('button')) { const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    if (!el.disabled && el.contains(document.elementFromPoint(x, y))) return { x, y }; } return null; })()` })).result.value;
+  if (first) {
+    await tab('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [first] });
+    await tab('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await rest(2500);
+    // (a list he has just opened may lie on the thumb's buttons)
+    await both(false);
+  }
+  return { asked, faults };
+}
+// (half the dots: nobody looks at it, and a machine without a graphics card has to draw it)
+const turn = (tab, [width, height]) => tab('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 0.5, mobile: true });
+
 async function open({ send, listeners }, address) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-  const tab = (method, params) => send(method, params, sessionId);
+  // (a page that is busy for ever answers nothing: that is a fault of its own, and the next page is not to wait for it)
+  const tab = (method, params) => {
+    let bell;
+    return Promise.race([send(method, params, sessionId), new Promise((_, fail) => { bell = setTimeout(() => fail(new Error(`no answer to ${method} in ${SILENCE / 1000} s`)), SILENCE); })]).finally(() => clearTimeout(bell));
+  };
   const wrong = [], site = new URL(address).origin, asked = new Map();
   let loaded = false;
   const listen = ({ method, params, sessionId: from }) => {
@@ -116,15 +181,18 @@ async function open({ send, listeners }, address) {
   };
   listeners.add(listen);
   const started = Date.now();
-  let seen = 0, enough = 0;
+  let seen = 0, enough = 0, buttons = 0;
   try {
     for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
+    if (fingers) { await turn(tab, SHAPES[0]); await tab('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); }
     await tab('Page.navigate', { url: address });
     while (!wrong.length && Date.now() - started < PATIENCE) {
       await rest(500);
       if (!loaded) continue;
       // A drawn scene has far more colours than a line that says "Loading".
       enough = (await tab('Runtime.evaluate', { expression: 'document.querySelector("canvas") ? 300 : 12', returnByValue: true })).result.value;
+      // (behind the tab that counted the last picture's colours it would get no more frames, and no picture)
+      if (fingers) await tab('Page.bringToFront');
       const { data } = await tab('Page.captureScreenshot', { format: 'png' });
       const { targetId: blank } = await send('Target.createTarget', { url: 'about:blank' });
       const counter = (await send('Target.attachToTarget', { targetId: blank, flatten: true })).sessionId;
@@ -134,11 +202,14 @@ async function open({ send, listeners }, address) {
       if (seen >= enough) { await rest(2000); break; }
     }
     if (!wrong.length && seen < enough) wrong.push(loaded ? `nothing to see after ${PATIENCE / 1000} s: ${seen} colours, and a drawn page has ${enough}` : 'never finished loading');
+    if (fingers && !wrong.length) { const found = await reach(tab); buttons = found.asked; wrong.push(...new Set(found.faults)); }
+  } catch (error) {
+    wrong.push(error.message);
   } finally {
     listeners.delete(listen);
     await send('Target.closeTarget', { targetId });
   }
-  return { wrong, seen, seconds: (Date.now() - started) / 1000 };
+  return { wrong, seen, asked: buttons, seconds: (Date.now() - started) / 1000 };
 }
 
 /** Is this very page online already? It was opened before it went there. */
@@ -159,13 +230,13 @@ const base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.ad
 const browser = await launch();
 const queue = [...pages];
 let broken = 0;
-await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+await Promise.all(Array.from({ length: fingers ? 1 : TABS }, async () => {
   for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
     if (await isOnline(page)) { console.log(`online ${page || '(front page)'}, the same`); continue; }
-    const { wrong, seen, seconds } = await open(browser, `${base}${page && `${page}/`}`);
+    const { wrong, seen, asked, seconds } = await open(browser, `${base}${page && `${page}/`}`);
     if (wrong.length) broken++;
-    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${seen} colours`);
-    for (const line of new Set(wrong.slice(0, 6))) console.log(`    ${String(line).slice(0, 400).replaceAll('\n', '\n    ')}`);
+    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${seen} colours${fingers ? `, ${asked} times asked` : ''}`);
+    for (const line of new Set(wrong.slice(0, fingers ? 40 : 6))) console.log(`    ${String(line).slice(0, 400).replaceAll('\n', '\n    ')}`);
   }
 }));
 await browser.close();
