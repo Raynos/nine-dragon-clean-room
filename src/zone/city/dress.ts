@@ -22,11 +22,12 @@ import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import { CARDS, FAR, NEAR, away, inside, looksOf, spread, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
+import { Stale } from './stale';
 import type { Ground } from '../grounds';
 import type { Extra, Game } from '../../../pages/one/types';
 
 interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes' }
-export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null }
+export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
@@ -68,7 +69,9 @@ export class Dress {
       if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); } }
     }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
+    const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
   }
+  private readonly stale = new Stale();
   /** The ground of the district he is in, the smallest box if there are several. At an edge he stays in the one he was in for 3 m */
   zoneAt(p: Vec): Ground | null {
     const size = ({ box: { min, max } }: Card): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z), on = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone && away(p, q.card.box) <= (q.card.id === this.zone ? 3 : 0)).sort((a, b) => size(a.card) - size(b.card))[0];
@@ -107,7 +110,7 @@ export class Dress {
   private relit(): void {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 };
     const lamps = all.flatMap(({ looks }) => looks.lamps.map((l) => { const a = of(looks); return { at: [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const, colour: l.colour, power: l.power, reach: l.reach }; })), solids = all.flatMap(({ looks }) => looks.solids.map((q) => { const a = of(looks); return { ...q, x: q.x + a.x, y: q.y + a.y, z: q.z + a.z }; }));
-    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], lamps);
+    const bare = new Set(all.flatMap(({ card }) => this.bareOf(card))); this.air.light.relit([...(bare.size ? this.city.stands.filter((b) => !bare.has(b)) : this.city.stands), ...solids], lamps); this.stale.now();
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves']): Promise<THREE.Group> {
