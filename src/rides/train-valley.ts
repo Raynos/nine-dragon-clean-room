@@ -5,7 +5,7 @@
 //
 // Cost: five draws: houses, ground, cliffs, river, sky.
 import * as THREE from 'three/webgpu';
-import { attribute, hash, instanceIndex, mx_noise_float, normalGeometry, normalLocal, positionGeometry, positionLocal, varying } from 'three/tsl';
+import { attribute, cameraPosition, hash, instanceIndex, mx_noise_float, normalGeometry, normalLocal, positionGeometry, positionLocal, positionView, positionWorld, varying } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { lerp, Rng, vnoise } from '../core/rng';
 import { abs, dot, exp, float, length, max, mix, normalize, smoothstep, step, uniform, vec3, floor, fract, sin } from '../look/tsl';
@@ -14,6 +14,7 @@ import { Shape, type Paint, type V3 } from '../look/parts/shape';
 import type { Block } from './cable-gorge';
 import { dress } from './gorge-dress';
 import { behind, gorgeAir, houseColour } from './gorge-paint';
+import { towersOf } from '../look/towers/mesh';
 import { CEILING, GAP, LINE } from './line';
 import { plants, stairs, type Face } from './rail-wild';
 import { CAR } from './train';
@@ -32,9 +33,10 @@ export const HOURS: readonly Hour[] = [
 /** the rails' own height here, the roofs' over it, and half the mouth of a tunnel */
 const ROOF = CAR.roof + CAR.rails, MOUTH = 3.9;
 
-/** All that stands there as boxes, in the line's own metres */
-export function valleyBlocks(): Block[] {
-  const out: Block[] = [], hues = real.hues as unknown as RGB[], y0 = LINE.high - CAR.rails;
+/** All that stands there as boxes, in the line's own metres. One with a `slope` leans: an arch, a strut */
+export type Leaning = Block & { slope?: number };
+export function valleyBlocks(): Leaning[] {
+  const out: Leaning[] = [], hues = real.hues as unknown as RGB[], y0 = LINE.high - CAR.rails;
   for (const [x, y, z, a, u, c, yaw, slope, kind, hue] of real.boxes) {
     const q = hues[hue], k = 0.62; out.push({ x: x / 10, y: y / 10, z: z / 10, hx: a / 20, hy: u / 20, hz: c / 20, yaw: (-yaw * Math.PI) / 180, ...(slope ? { slope: (slope * Math.PI) / 180 } : {}), kind: kind === 3 ? 0 : kind, hue: [q[0] * k, q[1] * k, q[2] * k] } as Block);
   }
@@ -70,7 +72,7 @@ export class TrainValley {
   readonly group = new THREE.Group(); readonly air = gorgeAir(); private readonly on: N = uniform(1); private readonly eye: N = uniform(new THREE.Vector3()); private readonly sky: THREE.Mesh; hour = -1;
   /** `clear`: whether a piece of the ground may be there (its middle, and half its size) */
   constructor(readonly blocks: Block[], way: THREE.Vector3, private readonly clear: (x: number, y: number, z: number, half: number, high: number) => boolean = () => true) {
-    this.air.way.value.copy(way); this.houses(); this.ground();
+    this.air.way.value.copy(way); this.houses(blocks); this.ground();
     const m = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, fog: false, depthWrite: false }), d: N = normalize(positionGeometry), disc: N = pow220(max(dot(d, normalize(this.air.way as N)), 0));
     // (the low city lies along the line's z; its river then runs up the valley, as the real one does)
     m.colorNode = behind(this.air, d).add(lowCity(d, (this.eye as N).z, this.on, this.air.low)).add((this.air.sun as N).mul(disc).mul(4));
@@ -82,7 +84,9 @@ export class TrainValley {
     for (const k of ['sky', 'ground', 'sun', 'haze', 'high', 'low', 'strip', 'under'] as const) (air[k].value as THREE.Color).setRGB(...mixed(a[k], b[k]), THREE.LinearSRGBColorSpace); for (const k of ['lit', 'power', 'rim', 'thick'] as const) air[k].value = lerp(a[k], b[k], u); this.on.value = lerp(a.on, b.on, u);
   }
   look(eye: Vec): void { this.eye.value.set(eye.x, eye.y, eye.z); this.sky.position.set(eye.x, eye.y, eye.z); }
-  private far(c: N, P: N): N { const d: N = length(P.sub(this.eye)), low: N = smoothstep(150, 10, P.y).mul(0.4).mul(this.air.thick), k: N = float(1).sub(exp(d.div(-430).mul(this.air.thick))).add(low).clamp(0, 1); return mix(c, this.air.haze, k.mul(0.93)); }
+  private far(c: N, P: N): N { return this.haze(c, length(P.sub(this.eye)), P.y); }
+  /** `d` how far off, `y` how high */
+  private haze(c: N, d: N, y: N): N { const low: N = smoothstep(150, 10, y).mul(0.4).mul(this.air.thick), k: N = float(1).sub(exp(d.div(-430).mul(this.air.thick))).add(low).clamp(0, 1); return mix(c, this.air.haze, k.mul(0.93)); }
   /** what light does to a plain colour here: `n` its normal, `y` its height */
   private dark!: (c: N, n: N, y: N) => N;
   /** trees, bushes and stairs, once the cliffs are there. Gives the lanterns on the stairs, and the way up them */
@@ -92,14 +96,21 @@ export class TrainValley {
     this.group.add(plants(real.ground, faces, this.blocks, leaf));
     const b = new Shape(), lit = stairs(b, faces), made = new THREE.MeshBasicNodeMaterial({ fog: false }), tint: N = varying((attribute('aTint', 'vec4') as N).xyz); made.colorNode = this.far(this.dark(tint, varying(normalGeometry as N), P.y), P); const mesh = new THREE.Mesh(b.build(), made); mesh.name = 'stairs on the cliffs'; mesh.frustumCulled = false; this.group.add(mesh); return lit;
   }
-  private houses(): void {
-    const list = this.blocks, n = list.length, box = new THREE.BoxGeometry(2, 2, 2), g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), size = new Float32Array(n * 4), turn = new Float32Array(n * 4), tint = new Float32Array(n * 3); g.index = box.index; for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]); g.instanceCount = n;
+  /** The finished houses instead of the plain boxes, and the town on the slopes with them (valley-bake.ts): one draw, and one for what is round. Only what leans stays as it was */
+  async dress(power: boolean): Promise<void> {
+    const packs = await (await import('./valley-ready')).ready(power), y: N = (positionWorld as N).y.sub((cameraPosition as N).y).add((this.eye as N).y);
+    const mesh = towersOf(packs, { air: this.air, place: (at, own) => own.add(at.xyz), far: (c) => this.haze(c, length(positionView as N), y) }); mesh.name = 'the valley\'s houses';
+    this.group.remove(this.plain); this.plain.geometry.dispose(); this.houses(this.blocks.filter((b) => (b as Leaning).slope)); this.group.add(mesh);
+  }
+  private plain!: THREE.Mesh;
+  private houses(list: readonly Block[]): void {
+    const n = list.length, box = new THREE.BoxGeometry(2, 2, 2), g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), size = new Float32Array(n * 4), turn = new Float32Array(n * 4), tint = new Float32Array(n * 3); g.index = box.index; for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]); g.instanceCount = n;
     list.forEach((b, i) => { const slope = (b as Block & { slope?: number }).slope ?? 0; at.set([b.x, b.y, b.z, (i * 0.6180339) % 1], i * 4); size.set([b.hx, b.hy, b.hz, b.kind ?? 1], i * 4); turn.set([Math.cos(b.yaw ?? 0), Math.sin(b.yaw ?? 0), Math.cos(slope), Math.sin(slope)], i * 4); tint.set(b.hue ?? [0.2, 0.19, 0.18], i * 3); });
     for (const [k, v, w] of [['iAt', at, 4], ['iSize', size, 4], ['iTurn', turn, 4], ['iTint', tint, 3]] as const) g.setAttribute(k, new THREE.InstancedBufferAttribute(v, w));
     const m = new THREE.MeshBasicNodeMaterial({ fog: false }), A: N = attribute('iAt', 'vec4'), S: N = attribute('iSize', 'vec4'), T: N = attribute('iTurn', 'vec4'), own: N = (positionGeometry as N).mul(S.xyz);
     const put = (v: N): N => { const x: N = v.x.mul(T.z).sub(v.y.mul(T.w)), y: N = v.x.mul(T.w).add(v.y.mul(T.z)); return vec3(x.mul(T.x).sub(v.z.mul(T.y)), y, x.mul(T.y).add(v.z.mul(T.x))); }, P: N = varying(put(own).add(A.xyz)); m.positionNode = P;
     m.colorNode = this.far(houseColour(this.air, { p: varying(own.add(vec3(0, A.y, 0))), flat: varying(normalGeometry as N), out: varying(put(normalGeometry as N)), y: P.y.sub(LINE.high), top: varying(S.y.sub(own.y)), seed: varying(A.w), kind: varying(S.w), tint: varying(attribute('iTint', 'vec3')) }), P);
-    const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = 'valley'; this.group.add(mesh);
+    const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = 'valley'; this.group.add(mesh); this.plain = mesh;
   }
   /** the terraces: steps of stone, with green on what is level, and the river in the bottom */
   private ground(): void {

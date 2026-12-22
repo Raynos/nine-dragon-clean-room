@@ -143,6 +143,7 @@ export class Scenery {
   async dress(renderer: THREE.WebGPURenderer, phone = false, own?: Surfaces, /** the picture of the plate in the terminus, 4 wide by 1 high */ sign?: string): Promise<Surfaces> {
     const s = own ?? { scans: await Scans.load(renderer, RAIL_SCANS, phone), dirt: await dirtPictures() }; if (own) await own.scans.add(RAIL_SCANS);
     const skin = this.shine.skin(s); for (const m of this.dressed) m.material = skin; if (this.homes) await this.furnish(this.homes, s);
+    await this.out.dress(this.course.power).catch((e: unknown) => { console.warn('the valley keeps its plain houses:', e); });
     if (this.course.power && sign) { const { s: far, at } = plate(this.course), hung = await prints([{ url: sign, at: [0, 0, 0], wide: 2.6, tall: 0.65, turn: -90 }]); hung.material = this.shine.wear(hung.material as THREE.MeshStandardNodeMaterial); hung.geometry.applyMatrix4(this.at(far).multiply(new THREE.Matrix4().makeTranslation(...at))); hung.name = 'the plate of the terminus'; this.group.add(hung); }
     return s;
   }

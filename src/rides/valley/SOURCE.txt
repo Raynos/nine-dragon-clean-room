@@ -1,0 +1,2 @@
+towers.bin and towers.json: the houses of the valley under the railway, worked out from src/rides/valley-real.json (the city's own model),
+src/rides/valley-town.ts and the tower kit (src/look/towers) by tools/look/bake-valley.mjs. Made by this project; nothing from elsewhere.
