@@ -28,20 +28,20 @@ export const LAYERS = {
 } as const satisfies Record<string, { bus: 'ambience' | 'music'; file?: string }>;
 export type Layer = keyof typeof LAYERS;
 export type Mix = Partial<Record<Layer, number>>;
-const INSIDE: Mix = { wind: 0.16, inside: 0.6, below: 0.1 }, ROOF: Mix = { wind: 0.75, wet: 0.7, hum: 0.1, below: 0.1 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.9, after: 0.8, below: 0.14 };
-/** Everybody talking again. By measure: a spoken line comes out at -21 LUFS, the wind 6 under it, the hum 10, the murmur 12, what is hardly there 16 to 18 */ const TALKS = 0.9;
+const INSIDE: Mix = { wind: 0.08, inside: 0.29, below: 0.05 }, ROOF: Mix = { wind: 0.15, wet: 0.14, hum: 0.04, below: 0.04 }, /** nobody says a word at first; `TALK` seconds later they do again (startle.ts) */ TALK = 18, MARKET: Mix = { hum: 0.4, market: 0.03, hush: 0.9, after: 0.8, below: 0.14 };
+/** Everybody talking again. A spoken line comes out at -21 LUFS; a bed people talk over is meant to lie 12 under that, all its layers together (the roof's wind and wet once came to -18.6, louder than they), drums and violin nearer */ const TALKS = 0.9;
 /** what each beat sounds like when it begins, and how long it takes to get there (s) */
 export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
   c1: [INSIDE, 0.6], bucket: [INSIDE, 0.6], hatch: [INSIDE, 0.6], three: [ROOF, 0.8], five: [ROOF, 0.8], gap: [ROOF, 0.8], over: [ROOF, 0.8],
-  ten: [{ ...ROOF, wind: 0.5, drums: 0.9 }, 0.05], ho: [{ ...ROOF, wind: 0.9 }, 1.2],
+  ten: [{ ...ROOF, wind: 0.1, drums: 0.35 }, 0.05], ho: [{ ...ROOF, wind: 0.17 }, 1.2],
   // (the drums have stopped before she lands: wind, and one violin)
-  c2: [{ ...ROOF, wind: 0.6, violin: 0.35 }, 3], 'both-hands': [{ ...ROOF, wind: 0.5, violin: 0.45 }, 1.5], fight: [{ ...ROOF, wind: 0.45, violin: 0.8 }, 1.5],
-  c3: [{ ...ROOF, wind: 0.55 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.5 }, 0.06], fong: [{ below: 0.5 }, 0.8],
+  c2: [{ ...ROOF, wind: 0.12, violin: 0.1 }, 3], 'both-hands': [{ ...ROOF, wind: 0.1, violin: 0.13 }, 1.5], fight: [{ ...ROOF, wind: 0.09, violin: 0.32 }, 1.5],
+  c3: [{ ...ROOF, wind: 0.13 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.5 }, 0.06], fong: [{ below: 0.5 }, 0.8],
 };
 /** moments that change what goes on: these go to so much, the rest stays */
 export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
-  'drums-end': [{ drums: 0, wind: 0.9 }, 0.5], 'violin-holds': [{ violin: 0, note: 0.8, wind: 0.3 }, 0.35], 'violin-goes-on': [{ violin: 0.8, note: 0, wind: 0.45 }, 0.6],
-  'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.55, wet: 0.7, hum: 0.1 }, 0.3],
+  'drums-end': [{ drums: 0, wind: 0.17 }, 0.5], 'violin-holds': [{ violin: 0, note: 0.32, wind: 0.06 }, 0.35], 'violin-goes-on': [{ violin: 0.32, note: 0, wind: 0.09 }, 0.6],
+  'wind-drops': [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, below: 0 }, 0.5], silence: [{ wind: 0, wet: 0, hum: 0, violin: 0, note: 0, drums: 0, below: 0 }, 0.04], 'wind-back': [{ wind: 0.13, wet: 0.14, hum: 0.04 }, 0.3],
   'hum-stops': [{ hum: 0, market: 0, hush: 0, after: 0, below: 0.5 }, 0.06], 'hum-back': [{ hum: 0.4, market: 0.03, hush: 0.6, after: 0.4, below: 0.14 }, 0.5],
 };
 /** one-off sounds: how loud, what moment comes with it, and what stands in until it has a file of its own */
