@@ -2,6 +2,7 @@
 // thing, walks through one, or stands on another's feet.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/red-door/card';
+import { spots } from '../../src/districts/red-door/fallen';
 import { load, MORE, TERRACE_PLAN } from '../../src/districts/red-door/look';
 import { people } from '../../src/districts/red-door/people';
 import { inside } from '../../src/zone/city/district';
@@ -42,6 +43,11 @@ test('the tower\'s gang stands in its camp, a stride apart, and out of the way o
     expect(f.at.x > min.x && f.at.x < max.x && f.at.z > min.z && f.at.z < max.z).toBe(true); for (const g of band.slice(i + 1)) expect(Math.hypot(f.at.x - g.at.x, f.at.z - g.at.z)).toBeGreaterThan(1.2);
     for (const p of [...people.stands.map((q) => q.at), ...people.rounds.flatMap((r) => r.along)]) expect(Math.hypot(f.at.x - p.x, f.at.z - p.z)).toBeGreaterThan(8);
   });
+});
+test('after its mission the theatre is gone from it, and every spot stands clear of the hill and inside what is open', async () => {
+  const { mission, card: then } = card.after!, down = await load({ done: (id: string) => id === mission } as never), hill = down.ground!.solids!.filter((b) => b.y - b.hy < 193.6 && b.tone !== 'floor');
+  expect(down.ground!.solids!.length).not.toBe(stands.length); expect(then.spots!['heap-foot']!.at.x).toBeCloseTo(spots['heap-foot'].at.x, 1); expect(then.spots!['heap-top']!.at.y).toBeCloseTo(spots['heap-top'].at.y, 0);
+  for (const [name, { at }] of Object.entries(then.spots!)) { expect([name, then.walk!.some(({ min, max }) => at.x >= min.x - .5 && at.x <= max.x + .5 && at.y >= min.y && at.y <= max.y && at.z >= min.z - .5 && at.z <= max.z + .5)]).toEqual([name, true]); if (!name.startsWith('heap')) for (const b of hill) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.3); }
 });
 test('nobody stands behind a shut gate, and its gates face away from him', () => {
   for (const w of card.ways!) for (const { at } of Object.values(card.spots)) expect((at.x - w.at.x) * Math.sin(w.facing) + (at.z - w.at.z) * Math.cos(w.facing) < -1 || Math.hypot(at.x - w.at.x, at.z - w.at.z) > 6, JSON.stringify([w.at, at])).toBe(true);

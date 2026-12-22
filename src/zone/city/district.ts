@@ -32,6 +32,8 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
   /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
+  /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
+   *  `open: undefined`, a district that is shut for him. The enemies' floors stay those of the card without it */ after?: { mission: string; card: Partial<Omit<Card, 'id' | 'after'>> };
 }
 export interface Asked { readonly phone: boolean;
   /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
@@ -69,4 +71,17 @@ export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const made = await (await get())(o); if (!made.end) kept.set(id, made); return made;
 };
 /** every spot of every district, by '<id>/<name>' */
-export const SPOTS: Readonly<Record<string, Mark>> = Object.fromEntries(CARDS.flatMap((c) => Object.entries(c.spots).map(([k, m]) => [`${c.id}/${k}`, m])));
+export const SPOTS: Readonly<Record<string, Mark>> = {};
+const was = new Map<Card, Card>(), hears: (() => void)[] = [];
+/** `f` now, and again each time the cards have changed: for whoever works something out of all of them */
+export const settles = (f: () => void): void => { hears.push(f); f(); };
+settles(() => { const all = SPOTS as Record<string, Mark>; for (const k of Object.keys(all)) delete all[k]; for (const c of CARDS) for (const [k, m] of Object.entries(c.spots)) all[`${c.id}/${k}`] = m; });
+/** The cards as they are for whoever has finished these missions (`after`). Asked as soon as his save is known and whenever a place opens; twice does no
+ *  harm, and with another save it goes back */
+export function settle(done: (mission: string) => boolean, cards: readonly Card[] = CARDS): void {
+  for (const c of cards) {
+    if (!c.after) continue; const first = was.get(c) ?? { ...c }, { mission, card } = c.after, is: Partial<Card> = done(mission) ? card : first; was.set(c, first);
+    Object.assign(c, Object.fromEntries(Object.keys(card).map((k) => [k, is[k as keyof typeof card]])));
+  }
+  for (const f of hears) f();
+}

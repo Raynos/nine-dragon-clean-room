@@ -1,0 +1,21 @@
+// What mission 6 leaves of this district: the theatre lies on its terrace (fallen.ts), its block of the plain city is gone, and he walks on the hill.
+import { spot } from '../../look/street/where';
+import type { Box, Card } from '../../zone/city/district';
+import { at, IN, NORTH, OUT, SOUTH, strip } from './frame';
+import { OPEN, OPEN_FALLEN } from './open';
+
+/** The theatre's block of the plain city, whose raft reaches under the terrace: its floors in one box over the kerbs, and what lies lower piece by piece. (A box
+ *  takes a piece that lies wholly in it, however it is turned: so the decks and the arches under them stay) */
+const THEATRE: readonly Box[] = [
+  { min: { x: 158, y: 192.65, z: 24.2 }, max: { x: 187.4, y: 242.3, z: 53.5 } }, { min: { x: 158.34, y: 190.05, z: 24.54 }, max: { x: 187, y: 192.72, z: 53.2 } }, { min: { x: 168.7, y: 191.7, z: 46.95 }, max: { x: 172.6, y: 192.6, z: 50.85 } },
+];
+const high = (m: { at: { x: number; y: number; z: number }; facing: number }, y: number) => ({ at: { ...m.at, y: m.at.y + y }, facing: m.facing });
+/** Once the theatre lies there: along the rail and at both ends the ground is free. The way down to the stair street is a door of the tall house then. `line`,
+ *  `screen` and `kang-door` are for mission 7 */
+const spots = (before: Card['spots']): Card['spots'] => ({
+    rise: at(31, 6.5, NORTH), stair: at(36, 5.5, OUT), foot: at(29.4, 6.3, NORTH), door: at(26.4, 6.2, IN), view: at(20.5, 8.9, OUT), south: before.south, north: at(-6.6, 4.1, SOUTH), camp: at(1.5, 5.7, SOUTH), lane: before.lane, shop: before.shop,
+    'heap-foot': at(24.5, 9.39, IN), 'heap-top': high(at(14, -9.51, OUT), 10.05), line: at(25, 9.2, SOUTH), screen: at(30.6, 8.49, NORTH), 'kang-door': at(27.5, 7.19, OUT),
+});
+export const after = ({ walk = [], spots: before }: Pick<Card, 'walk' | 'spots'>): Card['after'] => ({
+  mission: 'm6', card: { open: OPEN && OPEN_FALLEN ? true : undefined, gone: THEATRE, walk: [...walk, ...strip(spot, -3, 29, -16, 3, 4, 206)], spots: spots(before) },
+});

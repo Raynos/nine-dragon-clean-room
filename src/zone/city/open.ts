@@ -14,7 +14,7 @@ import { waterSheet } from '../../page/water';
 import { M } from '../../metrics';
 import { TIERS } from '../../render/tier';
 import { Ways } from '../../ways/bundle';
-import { CARDS } from './district';
+import { CARDS, settle } from './district';
 import { nearest } from './marks';
 import { Dress } from './dress';
 import { Edge, closed, shuts } from './edge';
@@ -42,7 +42,7 @@ async function waysOf(city: string): Promise<Ways | null> {
 export const TOOK: Record<string, number> = {};
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
-  const floors = waysOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); undress(file); says('Building the city'); await rest();
+  const floors = waysOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); settle((id) => host.told.done?.(id) ?? false); undress(file); says('Building the city'); await rest();
   const built = builtCity(file, places); took('pieces'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)

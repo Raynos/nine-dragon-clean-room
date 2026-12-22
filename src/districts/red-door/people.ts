@@ -2,10 +2,12 @@
 // `q` are metres along the theatre's wall and out from it (look/street/where.ts). The street life reads the list (src/zone/open/people.ts).
 import { ALONG, inLane, spot } from '../../look/street/where';
 import type { People } from '../../zone/people';
+import { card } from './card';
+import { searchers } from './fallen';
 
 const { u, out } = ALONG, OUT = Math.atan2(out[0], out[1]), IN = OUT + Math.PI, SOUTH = Math.atan2(u[0], u[1]), NORTH = SOUTH + Math.PI;
 const vec = ([x, y, z]: readonly [number, number, number]) => ({ x, y, z }), at = (s: number, q: number) => vec(spot(s, q)), lane = (s: number, q: number) => vec(inLane(s, q));
-export const people: People = {
+const before: People = {
   stands: [
     { id: 'cook', at: at(10.4, 7.72), facing: IN, does: 'pot', role: 'vendor', voice: 'bun', dry: true },
     { id: 'eats', at: at(9.9, 5.75), facing: OUT, does: 'eat', role: 'sitter', voice: 'porter', seat: 0.45, dry: true },
@@ -27,3 +29,6 @@ export const people: People = {
     { id: 'kitchen', along: [lane(9.9, 1.6), lane(15, 1.65), lane(20, 1.6)], carries: 'bag', voice: 'bun', pace: 0.95, stops: [{ at: 0, secs: 9 }, { at: 2, secs: 12, does: 'hip' }], dry: true },
   ],
 };
+/** After mission 6 they search the heap; only the kitchens behind the neighbour's house go on as they were (the card says which it is: district.ts, `after`) */
+const after: People = { stands: searchers.stands, rounds: [...searchers.rounds!, ...before.rounds!.filter((r) => r.id === 'kitchen')] }, now = (): People => ('heap-foot' in card.spots ? after : before);
+export const people: People = { get stands() { return now().stands; }, get rounds() { return now().rounds; } };

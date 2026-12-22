@@ -1,6 +1,8 @@
 // What a district covers and how far off it is (src/zone/city/district.ts), and that the cards which exist name themselves rightly.
 import { expect, test } from 'vitest';
-import { CARDS, FAR, NEAR, away, inside, type Box } from '../../src/zone/city/district';
+import { CARDS, FAR, NEAR, SPOTS, away, inside, settle, settles, type Box, type Card } from '../../src/zone/city/district';
+import { closed } from '../../src/zone/city/edge';
+import { spot } from '../../src/zone/city/marks';
 
 const box: Box = { min: { x: 0, y: 0, z: 0 }, max: { x: 10, y: 5, z: 10 } };
 const piece = (x: number, hx: number) => ({ x, y: 2, z: 5, hx, hy: 1, hz: 1 });
@@ -15,4 +17,22 @@ test('every card has a name and a number of its own, and its spots lie in or bes
   expect(new Set(CARDS.map((c) => c.id)).size).toBe(CARDS.length); const wholes = CARDS.filter((c) => !c.partOf); expect(new Set(wholes.map((c) => c.number)).size).toBe(wholes.length);
   for (const c of CARDS) { expect(Number.isInteger(c.number) && c.number >= 1 && c.number <= 24, `${c.id} has a number of the plan`).toBe(true); if (c.partOf) expect(wholes.find((w) => w.id === c.partOf), `${c.id} is a part`).toMatchObject({ number: c.number, name: c.name }); }
   for (const c of CARDS) for (const [k, m] of Object.entries(c.spots)) expect(away(m.at, c.box), `${c.id}/${k}`).toBeLessThan(20);
+});
+const mark = (x: number) => ({ at: { x, y: 0, z: 0 }, facing: 0 });
+const two = (): Card[] => {
+  const way = (to: string) => ({ at: { x: 0, y: 0, z: 0 }, facing: 0, wide: 4, high: 3, to }), whole = { number: 1, name: '', box };
+  return [{ ...whole, id: 'a', open: true, spots: { rise: mark(1) }, ways: [way('b')], after: { mission: 'over', card: { open: undefined, spots: { rise: mark(2) } } } }, { ...whole, id: 'b', open: true, spots: {}, ways: [way('a')] }];
+};
+test('a card that changes with a mission does so for whoever has finished it, twice does no harm, and with another save it is as before', () => {
+  const cards = two(), [a] = cards; settle(() => false, cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([true, 1]);
+  for (let i = 0; i < 2; i++) settle((id) => id === 'over', cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([undefined, 2]); settle(() => false, cards); expect([a!.open, a!.spots.rise!.at.x]).toEqual([true, 1]);
+});
+test('a district that is shut for him then has its shutter at the others\' ways', () => {
+  const cards = two(), done = (): boolean => false; expect(closed(cards, done)).toEqual([]); settle(() => true, cards); expect(closed(cards, done).map((w) => w.to)).toEqual(['a']);
+});
+test('whoever works something out of the cards hears of it, and no spot of a district that is shut for him is found', () => {
+  let n = 0; settles(() => { n++; }); expect(n).toBe(1); const c = CARDS.find((d) => d.after)!, { mission, card } = c.after!, open = c.open;
+  try {
+    settle((id) => id === mission); expect(n).toBe(2); expect(Object.keys(SPOTS).filter((k) => k.startsWith(`${c.id}/`)).length).toBe(Object.keys(card.spots ?? c.spots).length); if (!c.open && CARDS.some((d) => d.open)) expect(spot(`${c.id}/rise`)).toBeNull();
+  } finally { settle(() => false); } expect(c.open).toBe(open);
 });
