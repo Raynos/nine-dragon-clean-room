@@ -229,7 +229,7 @@ async function isOnline(page) {
 }
 
 /** Seconds the slow pages take to open on GitHub's machines, which draw without a graphics chip. The others take about 5. */
-const SLOW = { drains: 90, one: 90, yard: 80, light: 70, home: 70, train: 60, kit: 60, cloth: 60, crowd: 60, screens: 60, climb: 50, walk: 50, bout: 50, people: 45, 'film/first-frame': 40, faces: 40, heavy: 40, moves: 35, fall: 35, rides: 35, draws: 30, guards: 23, shows: 18 };
+const SLOW = { drains: 90, one: 90, city: 60, yard: 80, light: 70, home: 70, train: 60, kit: 60, cloth: 60, crowd: 60, screens: 60, climb: 50, walk: 50, bout: 50, people: 45, 'film/first-frame': 40, faces: 40, heavy: 40, moves: 35, fall: 35, rides: 35, draws: 30, guards: 23, shows: 18 };
 /** The pages shared out over so many machines, the slowest first and each to the machine with the least to do: the last one done holds back all of publishing. */
 function shareOut(list, machines) {
   const all = Array.from({ length: Math.min(machines, list.length) }, () => ({ secs: 0, pages: [] })), secs = (page) => SLOW[page] ?? 5;

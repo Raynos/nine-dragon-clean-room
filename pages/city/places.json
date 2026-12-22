@@ -1,0 +1,13 @@
+[
+  {"id": "start", "name": "The start square", "at": [-9.25, 249.23, 75.75], "facing": 175, "pitch": 0.45},
+  {"id": "market", "name": "The market halls", "at": [-14.25, 226.0, 98.75], "facing": 225, "pitch": 0.12},
+  {"id": "red-door", "name": "Red Door", "at": [163.75, 192.05, 47.25], "facing": 225, "pitch": 0.15},
+  {"id": "drum", "name": "The ring street", "at": [122.75, 103.0, 112.75], "facing": 330, "pitch": 0.2},
+  {"id": "bottom", "name": "The bottom, by the river", "at": [-89.75, 13.3, 74.75], "facing": 90, "pitch": 0.4},
+  {"id": "hum", "name": "Hum Street", "at": [68.75, 148.03, -146.75], "facing": 0, "pitch": 0.1},
+  {"id": "gauge", "name": "The Gauge", "at": [-2.75, 302.29, -158.75], "facing": 0, "pitch": 0.3},
+  {"id": "bridge", "name": "The high bridge", "at": [-0.25, 337.75, -61.25], "facing": 90, "pitch": 0.05},
+  {"id": "village", "name": "The Hanging Village", "at": [-176.75, 358.4, -118.25], "facing": 0, "pitch": 0.05},
+  {"id": "kites", "name": "Kite Roofs", "at": [172.75, 395.09, -128.25], "facing": 180, "pitch": 0.12},
+  {"id": "top", "name": "The highest roof", "at": [-184.5, 490.0, -131], "facing": 88, "pitch": -0.4}
+]
