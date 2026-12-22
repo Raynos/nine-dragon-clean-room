@@ -34,6 +34,7 @@ import { strip } from '../../yard/strip';
 import movesPart from '../../zone/parts/moves';
 import { drags, moveHints } from '../hints';
 import { heavier } from '../weight';
+import { words } from '../words';
 import { Moves } from '../moves';
 import { BOOK, School } from '../school';
 import { dress, MovesBody, register } from './body';
@@ -51,7 +52,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const hero = new Mover(place, spawn), fight = new Fight({ place, hero, nav: new GridNav(phys, BOUNDS), level: 6, seed: q.get('seed') ?? 'lessons' });
   const only = on('only'), first = Math.max(0, OPEN.indexOf(q.get('lesson') ?? '')), lessons = only ? [OPEN[first]] : OPEN;
   const school = new School(movesPart.fresh()), m = fight.moves = new Moves(fight, school), course = new Course(fight, m, school, lessons), bot = on('bot') ? new Pupil(course) : null;
-  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), beside = new Side(cam, fight), input = new Input(canvas), kit = new Kit(fight), hints = new Hints(moveHints(m), school), dragged = drags(fight, hints), box = new HintBox();
+  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), beside = new Side(cam, fight), input = new Input(canvas), kit = new Kit(fight), hints = new Hints(moveHints(m, () => ({ on: input.device, keys: settings.keys })), school), dragged = drags(fight, hints), box = new HintBox();
   let time = 0;
   const body = new HeroBody(fight), people = new Map<Foe, FoeBody>(), blur = new SteelBlur(), contact = new Contact(fight), glint = new Glint(m, body.body.sockets.gripR);
   new MovesBody(body, m); feel(fight, cam);
@@ -74,9 +75,13 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   /** what is in his way and what to do about it, with the key he has for it */
   const say = (): void => {
     const l = LINES[course.lesson]; card = l && course.part !== 'boss' ? STANDS : 0; said.classList.remove('did');
-    if (!card) return;
-    const p = press(l.way, input.device, settings.keys);
-    said.replaceChildren(...p.caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: course.part === 'next' ? l.next : l.zhen }));
+    if (card) spell();
+  };
+  let spelt = '';
+  /** the same line, for what he plays on now */
+  const spell = (): void => {
+    const l = LINES[course.lesson], on = input.device; spelt = on;
+    said.replaceChildren(...l.ways.flatMap((w) => { const p = press(w, on, settings.keys); return [...(p.hold ? ['Hold '] : []), ...p.caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c }))]; }), Object.assign(document.createElement('span'), { textContent: words(course.part === 'next' ? l.next : l.zhen, on, settings.keys) }));
   };
   // the first time that it lands: his line turns to brass, the name of it stands over him, and time takes a breath
   m.on((e) => {
@@ -121,7 +126,7 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
     c.updateProjectionMatrix();
     const edge = body.edge(); blur.draw(own, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world); glint.draw(own);
     box.draw(hints.now, input.device, settings.keys);
-    card -= dt; said.classList.toggle('on', card > 0);
+    card -= dt; if (card > 0 && spelt !== input.device) spell(); said.classList.toggle('on', card > 0);
     audio.setListener(c.position, new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion)); audio.update(dt);
     name -= dt; title.classList.toggle('on', name > 0); black = Math.max(0, black - dt * 3); dark.style.opacity = String(black);
     const f = fight.fighter; hp.style.width = `${(f.hp / f.maxHp) * 100}%`; breath.style.width = `${hero.stamina}%`;

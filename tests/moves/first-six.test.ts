@@ -9,6 +9,7 @@ import { School } from '../../src/moves/school';
 import movesPart from '../../src/zone/parts/moves';
 import { STOP } from '../../src/moves/arts/stop';
 import { ZHEN, zhen, Zhen, type Cut } from '../../src/moves/zhen';
+import { USUAL } from '../../src/core/keys';
 import { box } from '../bot';
 import { BLOW, ground, knowing, man, type Ground } from './ground';
 
@@ -282,7 +283,7 @@ describe('Zhen, as the lessons find her', () => {
 describe('the button of a lesson', () => {
   const play = async (secs: number, finds = false) => {
     const school = new School(movesPart.fresh()); school.teach('wrap');
-    const g = await ground(school), f = g.put(man([{ ...BLOW, recover: 0.3 }]), 0, -2.3), hints = new Hints(moveHints(g.m), school), up = drags(g.fight, hints), at_: number[] = [];
+    const g = await ground(school), f = g.put(man([{ ...BLOW, recover: 0.3 }]), 0, -2.3), hints = new Hints(moveHints(g.m, () => ({ on: 'desktop', keys: USUAL })), school), up = drags(g.fight, hints), at_: number[] = [];
     at(g, f);
     for (let i = 0; i < secs * 60; i++) {
       if (f.act && !f.act.tell.struck && f.act.tell.strikeAt - g.fight.time < 0.12) g.hand.tap('parry');
@@ -296,6 +297,22 @@ describe('the button of a lesson', () => {
     const { at_, school } = await play(45);
     expect(at_).toHaveLength(1); expect(at_[0]).toBeGreaterThan(6);
     expect(school.shows('wrap')).toBe(false);
+  });
+  /** he does nothing at all, and this is what comes at him: which button comes up, and when (s) */
+  const idle = async (id: string, blow: { heavy?: boolean; unseen?: boolean }) => {
+    const school = new School(movesPart.fresh()); school.teach(id);
+    const g = await ground(school), f = g.put(man([{ ...BLOW, recover: 0.3, ...blow }]), 0, -2.3), hints = new Hints(moveHints(g.m, () => ({ on: 'desktop', keys: USUAL })), school);
+    at(g, f);
+    for (let i = 0; i < 60 * 60; i++) { g.fighter.hp = g.fighter.maxHp; f.hp = f.maxHp; g.tick(); hints.tick(1 / 60); if (hints.now) return { id: hints.now.id, t: i / 60 }; }
+    return null;
+  };
+  it('of the Break, while light blows come; and not while only heavy ones do', async () => {
+    const up = await idle('break', {}); expect(up?.id).toBe('break'); expect(up!.t).toBeGreaterThan(6);
+    expect(await idle('break', { heavy: true })).toBe(null);
+  });
+  it('of the Listen, while blows come that he cannot see; and not while he sees them', async () => {
+    const up = await idle('listen', { unseen: true }); expect(up?.id).toBe('listen'); expect(up!.t).toBeGreaterThan(6);
+    expect(await idle('listen', {})).toBe(null);
   });
   it('and never, if he finds it first', async () => { expect((await play(45, true)).at_).toEqual([]); });
 });

@@ -67,6 +67,8 @@ export interface Art {
   after?(): void;
   /** would it work now? */
   chance?(): boolean;
+  /** a second lesson in the same hands, on the same button */
+  readonly also?: { readonly id: string; chance(): boolean };
 }
 
 const STILL: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };

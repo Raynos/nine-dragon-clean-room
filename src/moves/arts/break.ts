@@ -11,6 +11,8 @@ export class Break implements Art {
   readonly id = 'break'; readonly button = 'heavy';
   private used: object | null = null;
   constructor(private readonly m: Moves) {}
+  /** a light one is coming that a heavy blow, begun now, would meet on its way up */
+  chance(): boolean { return this.m.ready && this.m.coming((t, left) => !t.attack.heavy && left < 0.7 && t.attack.strike !== 'shot' && t.attack.strike !== 'pull' && this.m.to(t.foe).d < 3.2) !== null; }
   meets(tell: Tell, mul: number, d: Vec, heavy: boolean): boolean {
     const f = this.m.fight.fighter, a = f.act;
     if (heavy || f.safe || !a?.move.heavy || a.kill || a.grab || a.t >= a.move.wind + a.move.active || this.used === a || !this.m.knows.does('break')) return false;

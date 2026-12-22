@@ -35,6 +35,9 @@ export class Stop implements Art {
   get stance(): 'stop' | 'listen' | null { return this.held <= 0 ? null : this.held >= STOP.listens && this.m.knows.does('listen') ? 'listen' : 'stop'; }
   chance(): boolean { return this.m.ready && this.m.coming((t, left) => !!t.attack.heavy && left < 0.7 && this.m.to(t.foe).d < 5) !== null; }
 
+  /** the Listen: a blow is on its way that he cannot see */
+  readonly also = { id: 'listen', chance: (): boolean => this.m.ready && this.m.coming((t) => (unseen(t) || !this.m.fight.inView(t.foe)) && this.m.to(t.foe).d < 5) !== null };
+
   hands(p: Press): void {
     const { fight: { fighter: f, hero: h }, knows } = this.m;
     if (!p.c.isHeld('parry')) this.spent = false;

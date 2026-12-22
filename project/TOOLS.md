@@ -143,6 +143,10 @@ $T/stems/bin/python -m demucs -n htdemucs --out stems music.wav
 - Its notes on speech list the traps: one speaker a clip, level every clip, give a voice to
   copy that one of these tools made.
 
+## The twelve lessons
+
+How a mission calls one, what its place must have, and what comes back: [LESSONS.md](LESSONS.md).
+
 ## Not here
 
 - **VSCO 2**, the free orchestra (CC0) the sound chapter names. B0 does not ask for it. S rows
