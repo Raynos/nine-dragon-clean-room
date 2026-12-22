@@ -674,6 +674,7 @@ every argument.
 | P14  | Bosses teach moves                | P2                | –    | Open   |
 | P15  | First six lessons, M2 to M9       | P6, P14           | –    | Open   |
 | P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Open   |
+| P16b | Second forms and finishers        | P14, P16          | –    | Open   |
 | P17  | Hacking                           | P4                | –    | Open   |
 | P18  | Easy, normal, hard                | P4                | –    | Open   |
 | P19a | Enemy clips: street gangs         | P3                | –    | Open   |
@@ -727,6 +728,9 @@ every argument.
   stranger plays the sword and climbing test pages without help.
 - **P15, P16** Each lesson beats the attack of Zhen's that it answers. Her point lifts
   before every blow, and nothing makes her step back before the last duel.
+- **P16b** The ten second forms and finishers that have no move behind them yet. Until a
+  form's move is in, it can't be worn. Each does what its lesson's first move can't, shown
+  as in P15: he wins with it, and not without it.
 - **P17** Gate, lift and drone in one yard, with foes near and a rifle's lamp on the lock. The
   turret of the player chapter is left out: no mission, camp or foe has one.
 - **P18** The bot wins least on hard. No two blows kill from full health.
