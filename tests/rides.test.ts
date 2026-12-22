@@ -126,6 +126,20 @@ describe('the lift', () => {
     expect(b.run(12, () => b.ride.at === 1)).toBe(true);
     expect(Math.hypot(b.local().x - at.x, b.local().y - at.y, b.local().z - at.z)).toBeLessThan(0.02);
   });
+  it('lying low, as in a slide, he stays on the floor that takes him up, and wherever he is put', async () => {
+    const b = await lift({ x: 0, y: FOOT, z: 0 }), { hero } = b, { cap } = hero, { phys } = hero.place;
+    b.run(0.5);
+    // (what src/moves/arts/slide.ts does)
+    cap.halfH = 0.1; cap.collider.setHalfHeight(0.1); phys.teleport(cap, hero.pos.x, hero.pos.y + cap.halfH + cap.radius, hero.pos.z);
+    let least = Infinity, most = -Infinity, air = 0, rode = 0;
+    b.run(9, () => {
+      const a = b.n * 0.05; hero.drive(Math.sin(a) * 1.5, Math.cos(a) * 1.5);
+      const y = b.local().y; least = Math.min(least, y); most = Math.max(most, y); if (!hero.grounded) air++; if (b.ride.v > 0.5) rode++; return false;
+    });
+    expect(rode).toBeGreaterThan(60); expect(least).toBeGreaterThan(-0.01); expect(most).toBeLessThan(0.06); expect(air).toBe(0);
+    hero.teleport({ x: -6, y: HI + M.bodySkin, z: 0 }); let deep = Infinity; b.run(0.5, () => { deep = Math.min(deep, hero.pos.y); return false; });
+    expect(deep).toBeGreaterThan(HI - 0.01); expect(hero.grounded).toBe(true);
+  });
   it('walk, sprint, jump and dodge about on the way: the rails hold, the floor holds', async () => {
     const b = await lift({ x: 0, y: FOOT, z: 0 });
     b.run(2);

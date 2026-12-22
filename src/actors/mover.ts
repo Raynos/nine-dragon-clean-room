@@ -84,6 +84,8 @@ export class Mover {
     this.cap = place.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_PLAYER, G_WORLD | G_PLATFORM);
   }
 
+  /** he is outside the world, or under it. True: how that ends is his own business, and the rescue leaves him */
+  fallsOn(_kind: 'bounds' | 'fallen'): boolean { return false; }
   teleport(p: Vec, facing = this.facing): void {
     Object.assign(this.pos, { x: p.x, y: p.y, z: p.z });
     this.setVel(0, 0, 0);
@@ -92,8 +94,10 @@ export class Mover {
     this.pendingHook = null;
     this.enter('move');
     this.sprinting = false;
-    this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
+    this.place.phys.teleport(this.cap, p.x, p.y + this.middle, p.z);
   }
+  /** the middle of his body over his feet, as high as he is now: lying low in a slide it is less than BODY_C, and with that he would sink into the floor */
+  protected get middle(): number { return this.cap.halfH + this.cap.radius; }
 
   /** the body his hands hold, when he hangs from it or climbs over it: a ride takes him along by it */
   get holdsOn(): number | null { return null; }
@@ -101,7 +105,7 @@ export class Mover {
   carry(to: Vec, turned: number): void {
     Object.assign(this.pos, { x: to.x, y: to.y, z: to.z });
     this.facing += turned;
-    this.place.phys.teleport(this.cap, to.x, to.y + BODY_C, to.z);
+    this.place.phys.teleport(this.cap, to.x, to.y + this.middle, to.z);
   }
 
   /** where the rope leaves the hero */
