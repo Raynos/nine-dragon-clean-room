@@ -219,7 +219,7 @@ def city_now(at):
 def marked(one):
     """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
     L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
-    if of(one) == 'pages' and re.match(r'(L16[^:]*: )?ZONE\b', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
+    if of(one) == 'pages' and re.search(r'\bZONE\b|\b[Oo]pen zone\b|\b[Dd]istrict\b|\([OD]\d+\)', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
     return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'm2-6' if re.search(r'\bL16 (M[2-6]|city page)\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
 
 

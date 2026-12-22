@@ -4,7 +4,7 @@
 //   node tools/may-start.mjs Z8                  yes only if everything Z8 needs is Done
 //   node tools/may-start.mjs Z8 --lead-says-go   landed work counts too. Only when the lead or your brief says so
 import { ownerWord, sayOwner } from './ship/owner.mjs';
-import { PLAN, mayStart } from './ship/plan.mjs';
+import { BEFORE, PLAN, mayStart } from './ship/plan.mjs';
 import { Refused, fileAt, git, takeIn, withLock } from './ship/repo.mjs';
 
 try {
@@ -13,7 +13,8 @@ try {
   const commit = await withLock('ship', takeIn);
   const word = ownerWord(commit);
   sayOwner(word, console.log);
-  const { yes, says } = mayStart(id, fileAt(commit, PLAN) ?? '', git(['log', '--format=%h %s', commit]), flags.length > 0);
+  const since = git(['log', '--diff-filter=A', '--format=%h', commit, '--', PLAN]).trim().split('\n').pop();
+  const { yes, says } = mayStart(id, fileAt(commit, PLAN) ?? '', git(['log', '--format=%h %s', commit]), flags.length > 0, { plan: fileAt(commit, BEFORE) ?? '', since });
   for (const line of says) console.log(line);
   const go = yes && word === 'go';
   console.log(go ? `GO. ${id} may start.` : `NO. ${id} may not start.`);

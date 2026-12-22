@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a plain script without types
-import { PLAN, mayStart, needed, rows } from '../../tools/ship/plan.mjs';
+import { BEFORE, PLAN, mayStart, needed, rows } from '../../tools/ship/plan.mjs';
 
 const plan = `| Row | Work | Needs | Look | State |
 |-----|------|-------|------|-------|
@@ -38,8 +38,24 @@ test('needs are met when Done, or when landed and the lead says to go on, and it
   expect(ask('Z12', true)).toMatchObject({ yes: false, says: expect.stringContaining('cannot be read') });
 });
 
-test('the real plan can be read: every Needs cell of an open row names real rows', () => {
-  const real = rows(readFileSync(resolve(import.meta.dirname, '../..', PLAN), 'utf8'));
+test('the new plan goes first, the one before answers for names it lacks, and a name of both means the new row only since the new plan', () => {
+  const now = '| Row | Work | Needs | State |\n|---|---|---|---|\n| Z4 | Streets | – | Open |\n| Z5 | Square | Z4 | Open |\n| O1 | First street | – | Built |\n| O2 | Door | O1 | Open |';
+  const old = `ccccccc Bring the new plan (plan)\n${log}`, later = `ddddddd Lay the streets (Z4)\n${old}`;
+  const both = (id: string, goOn = false, all = old) => { const { yes, says } = mayStart(id, now, all, goOn, { plan, since: 'ccccccc' }); return { yes, says: says.join('\n') }; };
+  expect(both('Z5', true)).toMatchObject({ yes: false, says: expect.stringContaining('Z4: marked Open, and nothing has landed') });      // aaaaaaa was the old Z4
+  expect(both('Z5', true, later)).toMatchObject({ yes: true, says: expect.stringContaining('Z4: landed in ddddddd') });
+  expect(both('Z8', true, later)).toMatchObject({ yes: true, says: expect.stringContaining('Z4: landed in aaaaaaa') });
+  expect(both('Z9')).toMatchObject({ yes: true, says: expect.stringContaining('a row of the plan before') });
+  expect(both('Q1').yes).toBe(false);
+  expect(both('O2')).toMatchObject({ yes: false, says: expect.stringContaining('built, but not proven live') });
+  expect(both('O2', true).yes).toBe(true);
+});
+
+test('the real plans can be read: every Needs cell of an open row names real rows', () => {
+  const fresh = rows(readFileSync(resolve(import.meta.dirname, '../..', PLAN), 'utf8'));
+  expect(fresh.size).toBeGreaterThan(60);
+  expect([...fresh.values()].flatMap(({ id, needs }: any) => needed(needs, fresh).unclear.map((text: string) => `${id}: ${text}`))).toEqual([]);
+  const real = rows(readFileSync(resolve(import.meta.dirname, '../..', BEFORE), 'utf8'));
   expect(real.size).toBeGreaterThan(280);
   expect(needed('B7', real).ids).toEqual(['B7a', 'B7b', 'B7c', 'B7d']);
   const unclear = [...real.values()].filter(({ state }: any) => state === 'Open').flatMap(({ id, needs }: any) => needed(needs, real).unclear.map((text: string) => `${id}: ${text}`));
