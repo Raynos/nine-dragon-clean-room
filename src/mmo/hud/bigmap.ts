@@ -23,7 +23,7 @@ export class BigMap {
   /** what is to be on the sheet: the whole street down to its foot if that fits, else the floor he is on; and every pin that is near enough. A long
    *  street that runs north and south lies on its side on a wide sheet: north is on the left then */
   private looks(now: Seen, to: Vec | null, paper: Paper): Look {
-    const plan = this.plan!, p = now.hero.pos, least = Math.min(paper.w, paper.h); if (plan.half !== HALF) plan.fit(HALF, 4); plan.follow(now.fight.phys, p, 0, 0.01);
+    const plan = this.plan!, p = now.hero.pos, least = Math.min(paper.w, paper.h); plan.over = [...new Set(this.mmo.pins.filter((m) => m.at.y - p.y > 1 && m.at.y - p.y < 40 && Math.hypot(m.at.x - p.x, m.at.z - p.z) < HALF).map((m) => Math.round(m.at.y * 2) / 2))]; if (plan.half !== HALF) plan.fit(HALF, 4); plan.follow(now.fight.phys, p, 0, 0.01);
     const pins = [...this.mmo.pins.map((m) => m.at), ...(to ? [to] : [])].filter((q) => Math.hypot(q.x - p.x, q.z - p.z) < HALF), xs = pins.map((q) => q.x), zs = pins.map((q) => q.z);
     const fits = (box: Box): Look => {
       const on = { x0: Math.min(box.x0, p.x, ...xs), x1: Math.max(box.x1, p.x, ...xs), z0: Math.min(box.z0, p.z, ...zs), z1: Math.max(box.z1, p.z, ...zs) }, x = (on.x1 - on.x0) / 2 + EDGE, z = (on.z1 - on.z0) / 2 + EDGE;
@@ -35,7 +35,7 @@ export class BigMap {
   draw(dt: number, now: Seen, to: Vec | null, key: string): void {
     if (!this.on) return; this.beat += dt; const { mmo } = this; if (!this.plan) { this.plan = new Plan(HALF, 6); this.plan.light = true; } const { plan } = this, paper = sized(this.canvas), p = now.hero.pos;
     if (!this.look || Math.hypot(p.x - this.look.from.x, p.z - this.look.from.z) > 15) { this.look = this.looks(now, to, paper); }
-    plan.follow(now.fight.phys, p, dt, 12, !!now.deck); say(this.name, mmo.zone ?? mmo.area?.name ?? this.quest); say(this.found, (mmo.area?.found ?? []).map((f) => `${f.word} ${f.have}/${f.of}`).join('   '));
+    plan.follow(now.fight.phys, p, dt, 12, !!now.deck); say(this.name, mmo.area?.name ?? mmo.zone ?? this.quest); say(this.found, (mmo.area?.found ?? []).map((f) => `${f.word} ${f.have}/${f.of}`).join('   '));
     const { want, on, turned } = this.look, least = Math.min(paper.w, paper.h);
     // (in the middle of all that, but never so far from him that he is not on it)
     const near = (mid: number, his: number, side: number): number => { const most = Math.max(0, want * side / least - 5); return Math.max(his - most, Math.min(his + most, mid)); }, mid = { x: near((on.x0 + on.x1) / 2, p.x, turned ? paper.h : paper.w), z: near((on.z0 + on.z1) / 2, p.z, turned ? paper.w : paper.h) };
