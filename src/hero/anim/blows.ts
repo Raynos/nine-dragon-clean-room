@@ -29,7 +29,7 @@ export interface BlowKey {
 }
 /** One foot goes from the floor to a new place: between these two phases, to there from the body [left, forward, turned out], or home, to where it stands when nothing is going on. */
 export interface Step { foot: 'L' | 'R'; from: number; to: number; at: readonly [number, number, number] | 'home'; lift?: number; /** its toe stays on the floor: drawn after him */ drag?: boolean; /** not taken at all by a foot that stands this near there already (m) */ near?: number }
-export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open' }
+export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number }
 
 const key = (t: number, hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number, trunk: BlowKey['trunk'], hips: BlowKey['hips'], off: BlowKey['off']): BlowKey => ({ t, hand, blade, roll, trunk, hips, off });
 
@@ -187,19 +187,27 @@ function edgeOf(az: number, el: number, roll: number, out: Vector3): Vector3 {
   return out.set(c * Math.cos(a) + s * Math.sin(e) * Math.sin(a), -s * Math.cos(e), -c * Math.sin(a) + s * Math.sin(e) * Math.cos(a));
 }
 
-const v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3();
+const v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3(), _reach = new Vector3();
 const FREE = { sword: { curl: 0.42, shape: [-0.42, -0.42, 0.5, 0.5], thumb: 0.95 }, fist: { curl: 1, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.9 }, open: { curl: 0.15, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.3 } } as const;
 
 /** where the pelvis is at phase `u`: how far forward, how far down (m, for somebody 1.75 m tall) */
 export function hipsOf(b: Blow, u: number): [number, number] { track(rows(b), u, v); return [v[10], v[11]]; }
-/** The clip's pose at phase `u`, into `p`: the trunk, the arms and the head. The feet in `p` are left as they are. */
-export function poseBlow(b: Blow, u: number, p: Pose, S: Solver): void {
+/** Where on the shaft his left hand is: at its place, but a long shaft slides through it when his arm is too short (along it from the right hand; m, on this body). */
+function along(both: number, S: Solver): number {
+  const s = S.rig.m.H / 1.75, want = both * s;
+  if (both < 0.2) return want;
+  const far = (S.upper + S.fore) * 0.93, x = _reach.subVectors(_at, S.wp[S.rig.id.armL]).dot(_dir), left = x * x - _reach.lengthSq() + far * far;
+  return Math.max(0.12 * s, left < 0 ? Math.min(want, -x) : Math.min(want, Math.sqrt(left) - x));
+}
+/** The clip's pose at phase `u`, into `p`: the trunk, the arms and the head. The feet in `p` are left as they are.
+ *  `walks`: how he carries himself while his legs do something else: they keep his hips, and he only stands lower. */
+export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false): void {
   const s = S.rig.m.H / 1.75;
   track(rows(b), u, v);
   const [az, el, reach, baz, bel, roll, hy, cy, bend, lean, fwd, down, side, ox, oy, oz] = v;
-  p.hips.set(side * s, -down * s, fwd * s);
-  p.hipsRot.set(bend * 0.3 * RAD, hy * RAD, lean * 0.4 * RAD);
-  p.spine.set(bend * 0.3 * RAD, cy * 0.4 * RAD, lean * 0.3 * RAD);
+  if (walks) p.hips.y -= down * 0.7 * s;
+  else { p.hips.set(side * s, -down * s, fwd * s); p.hipsRot.set(bend * 0.3 * RAD, hy * RAD, lean * 0.4 * RAD); }
+  p.spine.set(bend * 0.3 * RAD, (cy * 0.4 + (walks ? hy * 0.6 : 0)) * RAD, lean * 0.3 * RAD);
   p.chest.set(bend * 0.4 * RAD, cy * 0.6 * RAD, lean * 0.3 * RAD);
   // the eyes stay on the man
   p.neck.set(-bend * 0.35 * RAD, -(hy + cy) * 0.4 * RAD, -lean * 0.4 * RAD);
@@ -215,6 +223,12 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver): void {
   p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.5, -0.5)));
   p.handL.rotW = 0; p.handL.spread = 0; p.handL.pinch = 0;
   const f = FREE[b.free ?? 'open'];
+  if (b.both !== undefined) {
+    // (the palm goes where the shaft is: not over it, under it)
+    _at.addScaledVector(_dir, along(b.both, S)); S.hold(p, 'L', _at, _dir, _edge.negate());
+    p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.6, -0.3))); p.handL.curl = 1; p.handL.thumb = 0.9;
+    return;
+  }
   p.handL.curl = f.curl; p.handL.thumb = f.thumb;
   for (let i = 0; i < 4; i++) p.handL.shape[i] = f.shape[i];
 }
