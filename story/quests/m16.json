@@ -4,7 +4,7 @@
   "steps": [
     { "id": "lift", "text": "Get to the lift that took Yun and Fei", "goal": { "do": "go", "at": "engine-four-mast" }, "from": "1. The ridge" },
     { "id": "door", "text": "Get through the door", "goal": { "do": "play", "what": "m16-the-door" }, "from": "4. The door" },
-    { "id": "sun", "text": "Put out the sun", "goal": { "do": "press", "at": "sun-wheel", "ask": { "button": "interact", "how": "hold", "secs": 20 } }, "from": "5. The sun" },
+    { "id": "sun", "text": "Put out the sun", "goal": { "do": "press", "at": "sun-wheel", "ask": { "button": "interact", "how": "wind", "secs": 20 } }, "from": "5. The sun" },
     { "id": "ridge", "text": "Be on the ridge by nine. Shing said no", "goal": { "do": "talk", "to": "zhen-ridge-end", "talk": "m16/nine" }, "from": "6. The supper" },
     { "id": "climb", "text": "Climb to the cells. Yun and Fei have until sunrise", "goal": { "do": "go", "at": "rich-tower-ledge" }, "from": "8. He goes" }
   ]
