@@ -7,7 +7,8 @@
 //   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
 //                          skips a page that is online already, byte for byte. Its html names its scripts
 //                          and pictures by what is in them, so the same html is the same page
-//   ... --share 2/8        only the second of eight shares of the pages, for eight machines side by side
+//   ... --list 16          opens nothing: prints the pages it would open as JSON, in 16 groups at most, so
+//                          that each can go to a machine of its own
 //
 // It needs Chrome, and nothing else. CHROME=/path/to/chrome picks another one.
 import { spawn } from 'node:child_process';
@@ -16,22 +17,19 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, relative, resolve } from 'node:path';
 
-const PATIENCE = Number(process.env.PATIENCE ?? 120_000), AT_ONCE = 3;
+const PATIENCE = Number(process.env.PATIENCE ?? 180_000), AT_ONCE = 3;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const words = process.argv.slice(2), at = words.indexOf('--unless-online');
 const live = at < 0 ? null : words.splice(at, 2)[1].replace(/\/?$/, '/');
-const cut = words.indexOf('--share'), [share, shares] = cut < 0 ? [1, 1] : words.splice(cut, 2)[1].split('/').map(Number);
-if (!(share >= 1 && share <= shares)) { console.error('--share is one of so many, such as 2/8'); process.exit(2); }
+const cut = words.indexOf('--list'), groups = cut < 0 ? 0 : Number(words.splice(cut, 2)[1]);
 const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
 const online = /^https?:/.test(where);
-const all = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
+const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '')) : online ? [''] : readdirSync(where, { recursive: true })
   .filter((file) => /(^|[\\/])index\.html$/.test(file)).map((file) => relative('.', join(file, '..')).replaceAll('\\', '/')).sort();
-// Counted over all the pages, before any is skipped, so that no page can fall between two shares.
-const pages = all.filter((_, i) => i % shares === share - 1);
 
 function serve(folder) {
   const root = resolve(folder);
@@ -139,9 +137,6 @@ async function open({ send, listeners }, address) {
   return { wrong, seen, seconds: (Date.now() - started) / 1000 };
 }
 
-const server = online ? null : await serve(where);
-const base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
-const browser = await launch();
 /** Is this very page online already? It was opened before it went there. */
 async function isOnline(page) {
   if (!live) return false;
@@ -149,6 +144,15 @@ async function isOnline(page) {
   return Boolean(answer?.ok) && await answer.text() === readFileSync(join(where, page, 'index.html'), 'utf8');
 }
 
+if (groups) {
+  const same = await Promise.all(pages.map(isOnline)), list = pages.filter((_, i) => !same[i]).map((page) => page || '.');
+  console.log(JSON.stringify(Array.from({ length: Math.min(groups, list.length) }, (_, group) => list.filter((_, i) => i % groups === group).join(' '))));
+  process.exit(pages.length ? 0 : 1);
+}
+
+const server = online ? null : await serve(where);
+const base = online ? where.replace(/\/?$/, '/') : `http://127.0.0.1:${server.address().port}/`;
+const browser = await launch();
 const queue = [...pages];
 let broken = 0;
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
@@ -164,4 +168,4 @@ await browser.close();
 server?.close();
 server?.closeAllConnections();
 console.log(broken ? `${broken} of ${pages.length} pages are broken.` : `All ${pages.length} pages open.`);
-process.exitCode = broken || !all.length ? 1 : 0;
+process.exitCode = broken || !pages.length ? 1 : 0;

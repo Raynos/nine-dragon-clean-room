@@ -43,6 +43,8 @@ jobs:
     # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
     # and tools/site.mjs then refuses to publish.
     runs-on: ubuntu-26.04
+    outputs:
+      pages: ${{ steps.changed.outputs.pages }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -67,15 +69,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site
+      - id: changed
+        run: echo "pages=$(node tools/open-pages.mjs dist-site/next --list 16 --unless-online https://raynos.github.io/nine-dragon-clean-room/next/)" >> "$GITHUB_OUTPUT"
 
   # Every page that is new or changed is opened in Chrome, from the very files that will be published.
-  # These machines have no graphics chip, so eight of them share the pages.
+  # These machines have no graphics chip, so each page gets a machine of its own, up to sixteen.
   open:
     needs: build
+    if: needs.build.outputs.pages != '[]'
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        share: [1, 2, 3, 4, 5, 6, 7, 8]
+        pages: ${{ fromJSON(needs.build.outputs.pages) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,10 +93,14 @@ jobs:
         with:
           name: github-pages
       - run: mkdir site && tar -xf artifact.tar -C site ./next
-      - run: node tools/open-pages.mjs site/next --share ${{ matrix.share }}/8 --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
+      - run: node tools/open-pages.mjs site/next $PAGES
+        env:
+          PAGES: ${{ matrix.pages }}
 
   deploy:
     needs: [build, open]
+    # `open` is left out when no page changed. Whatever fails, nothing is published.
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.open.result == 'success' || (needs.open.result == 'skipped' && needs.build.outputs.pages == '[]')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

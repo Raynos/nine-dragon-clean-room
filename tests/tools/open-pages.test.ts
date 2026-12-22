@@ -12,6 +12,9 @@ test('a page that throws, misses a file, logs an error or draws nothing is broke
   page('misses', '<h1>Hello</h1><script src="./gone.js"></script>');
   page('logs', '<h1>Hello</h1><script>console.error("shader did not compile")</script>');
   const done = spawnSync(process.execPath, [resolve(import.meta.dirname, '../../tools/open-pages.mjs'), site], { encoding: 'utf8' });
+  const list = (...more: string[]) => spawnSync(process.execPath, [resolve(import.meta.dirname, '../../tools/open-pages.mjs'), site, '--list', ...more], { encoding: 'utf8' }).stdout.trim();
+  expect(JSON.parse(list('16'))).toEqual(['good', 'logs', 'misses', 'throws']);
+  expect(JSON.parse(list('3'))).toEqual(['good throws', 'logs', 'misses']);
   page('blank', '<canvas></canvas>');
   const blank = spawnSync(process.execPath, [resolve(import.meta.dirname, '../../tools/open-pages.mjs'), site, 'blank'], { encoding: 'utf8', env: { ...process.env, PATIENCE: '4000' } });
   rmSync(site, { recursive: true });
