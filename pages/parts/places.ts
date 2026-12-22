@@ -4,7 +4,7 @@ import { Shape, type V3 } from '../../src/look/parts/shape';
 import * as H from '../../src/look/doors/hanging';
 import { doorway, doorPlan, sway, type Swing } from '../../src/look/doors/doors';
 import { wallWith, type Hole } from '../../src/look/parts/parts';
-import { SELLS, TRADES, banner, bigNeon, front, lanterns, shopBoard, signShape, signStack } from '../../src/look/doors/fronts';
+import { SELLS, TRADES, banner, bigNeon, front, lanterns, shopBoard, signShape, signStack, type Trade } from '../../src/look/doors/fronts';
 import * as K from '../../src/look/things/market';
 import { WAYS } from '../../src/look/ways/ways';
 import { LOOKS, piece, sizeOf } from '../../src/look/things/all';
@@ -66,7 +66,7 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
     const from = Number(ask.get('from') ?? 1), set = ask.get('set') ?? 'both', n = Number(ask.get('n') ?? 5), least = ask.has('far') ? LEAST.far : 0, s = new Shape(), shapes: Record<string, Shape> = { street: s }, movers: Place['movers'] = [], says: string[] = [], solids: [V3, V3][] = [...floor], gap = 5.2, X = n * gap / 2;
     const walls = ['concrete-stained', 'tile-worn', 'plaster-mossy', 'tile-mosaic', 'plaster-teal', 'concrete-cast']; s.quad([-X - 6, 0, 10], [X + 6, 0, 10], [X + 6, 0, 0], [-X - 6, 0, 0], p('paving-slabs', [.8, .82, .88], { wet: .8, grime: .6 }));
     for (let i = 0; i < n; i++) {
-      const seed = from + i, x = (i - (n - 1) / 2) * gap, open = set === 'open' || set === 'both' && i % 3 !== 1, trade = TRADES[(seed * 3) % TRADES.length]!, k = SELLS[trade], wide = 3 + (seed * 7 % 4) * .35, t = least ? new Rough(least) : new Shape(), hangs: Swing[] = [];
+      const seed = from + i, x = (i - (n - 1) / 2) * gap, open = set === 'open' || set === 'both' && i % 3 !== 1, trade = (ask.get('trade') ?? TRADES[(seed * 3) % TRADES.length]!) as Trade, k = SELLS[trade], wide = 3 + (seed * 7 % 4) * .35, t = least ? new Rough(least) : new Shape(), hangs: Swing[] = [];
       s.at([x, 0, 0], 0, () => wallWith(s, [-gap / 2, 0, gap / 2, 7.5], [[-wide / 2, 0, wide / 2, 2.6]], p(walls[(seed * 5) % 6]!, [.8, .82, .84], { wet: .7, grime: .9 })));
       t.at([x, 0, 0], 0, () => { hangs.push(...front(t, { seed, open, wide, trade })); t.at([0, 3.1, 0], 0, () => shopBoard(t, k.word, { wide: wide + .2, seed, lit: open })); });
       if (k.neon && open) t.at([x + (seed % 2 ? .6 : -.6), 4.3, 0], 0, () => bigNeon(t, k.neon, { size: 1.15, colour: k.colour, seed })); if (seed % 2) t.at([x + gap / 2 - .3, 3.2, 0], 0, () => signStack(t, [{ id: k.upright, tall: 1.7, wide: 1.7 * signShape(k.upright), glow: open ? .5 : 0 }, { id: k.word, tall: .5, wide: .5 * signShape(k.word), glow: open ? .4 : 0 }], { seed })); else t.at([x - gap / 2 + .4, 5, 0], 0, () => { const b = banner(t, k.word, { long: 1.9, seed }); hangs.push({ ...b, at: [b.at[0] - gap / 2 + .4, b.at[1] + 5, b.at[2]] }); });
