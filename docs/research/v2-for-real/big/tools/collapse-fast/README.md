@@ -56,6 +56,9 @@ the city, and names the line it was in. Its head says whether the run is an answ
 VERDICT` names each building whose feet find no rest in a gust, with the wind, and each
 foot sunk into the ground. It then ends with 3. Feet that slide are counted too.
 
+Beside the table it writes `feet.txt` (and `feet.json`): every foot that only rests, its
+sideways push over its weight, and the wind that does it. `slide.py` says how to read it.
+
 A part cut out with `parts=` must hold all it leans on. If not, `causes.py` and
 `pushes.py` name what is missing and stop before the run, without a table. `open=1`
 lets `causes.py` go on, for a look only. `near=` warns and goes on.

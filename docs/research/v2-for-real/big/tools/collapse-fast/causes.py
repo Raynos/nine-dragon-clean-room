@@ -19,7 +19,7 @@ layers=2 runs the city again with every first cause made unbreakable. What still
 Writes OUT/first-causes.txt (the table), OUT/layerN.json (one entry a spot) and OUT/layerN.npz (block by block) and OUT/pushes.npz (every force in every joint in the first sum: python pushes.py show OUT PIECE). The run before is kept as OUT/before.json."""
 import collections, contextlib, io, json, os, re, resource, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
-import numpy as np, fastcore, leaning, lines, pushes
+import numpy as np, fastcore, leaning, lines, pushes, slide
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
@@ -34,7 +34,7 @@ def core_at():
 core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By core.py '+core_at()
 
 
-class Watch(BASE):
+class Watch(slide.Feet, BASE):
     """The tester's own run, with a note of every break. cure: names of what may not break; `x` for a joint is its two pieces and its place."""
     cure = None; last_run = None
 
@@ -130,7 +130,7 @@ def table(r, q):
         # every overload that begins this spot, and the hardest whole line of each: a peak only if all of them are
         over = [([ids[pc[c.jb[k]]]]+([] if c.earth[k] else [ids[pc[c.ja[k]]]]), int(first['why'][k]), bool(c.jt[k] == 0 and not c.earth[k] and not c.isground[c.ja[k]] and not c.isground[c.jb[k]])) for k in jj]+[([ids[pc[k]]], int(first['cutwhy'][k]), first['tip'][k] < 1) for k in top if first['cut'][k] >= 1 or first['tip'][k] >= 1]; seen = [lines.line_of(got, at_, p) if y in lines.PEAK and cast and all(lines.line_of(got, at_, [i]) for i in p) else None for p, y, cast in over]; known = [x for x in seen if x]; hardest = max(known, default=None); line = hardest if hardest and (hardest[0] >= 1 or len(known) == len(seen)) else None
         pcs = lambda m: len(np.unique(pc[m])); at = c.pos[top].mean(0)
-        out.append(dict(spot=int(s), group=collections.Counter(group(i) for i in ids[pc[top]]).most_common(1)[0][0], pair=[x and str(x) for x in pair], first=sorted(set(ids[pc[top]].tolist())), first_pieces=pcs(np.isin(np.arange(c.nb), top)), why=worst[0]+(f' IN A GUST, after all had come to rest by round {int(q["hurt"][top].min())}' if q['late'][top].all() and int(q['hurt'][top].min()) in r.calm else ''), line=line, load=round(worst[1], 2), round=int(q['hurt'][top].min()), late=bool(q['late'][top].all()), at=at.round(0).tolist(), blocks=int(fell.sum()), pieces=pcs(fell), kN=round(float(c.dead[fell].sum())), doubtful=int((fell & (q['far'] > 12)).sum()), others=collections.Counter(group(i) for i in ids[np.unique(pc[fell])]).most_common(5)))
+        out.append(dict(spot=int(s), group=collections.Counter(group(i) for i in ids[pc[top]]).most_common(1)[0][0], pair=[x and str(x) for x in pair], first=sorted(set(ids[pc[top]].tolist())), first_pieces=pcs(np.isin(np.arange(c.nb), top)), why=worst[0]+(f' {gust(r)}, after all had come to rest by round {int(q["hurt"][top].min())}' if q['late'][top].all() and int(q['hurt'][top].min()) in r.calm else ''), line=line, load=round(worst[1], 2), round=int(q['hurt'][top].min()), late=bool(q['late'][top].all()), at=at.round(0).tolist(), blocks=int(fell.sum()), pieces=pcs(fell), kN=round(float(c.dead[fell].sum())), doubtful=int((fell & (q['far'] > 12)).sum()), others=collections.Counter(group(i) for i in ids[np.unique(pc[fell])]).most_common(5)))
     out.sort(key=lambda s: -s['blocks']); return out
 
 
@@ -144,13 +144,16 @@ def story(r):
     c = r.c; f = r.fell[(r.fell >= 0) & ~c.held]; out = []
     if not len(f): return out
     calm = [t for t in sorted(set(r.calm)) if (f >= t).any()]; ends = [0]+calm+[1 << 30]
-    out.append('In order: '+'; '.join(f"{'from the start' if i == 0 else f'in gusts, after all had come to rest by round {a}'} {int(((f >= a) & (f < b)).sum())} blocks" for i, (a, b) in enumerate(zip(ends, ends[1:]))))
+    out.append('In order: '+'; '.join(f"{'from the start' if i == 0 else f'{gust(r).lower()}, after all had come to rest by round {a}'} {int(((f >= a) & (f < b)).sum())} blocks" for i, (a, b) in enumerate(zip(ends, ends[1:]))))
     n = np.bincount(f); t = int(n.argmax()); g = collections.Counter(group(c.pieces[c.pc[b]]['id']) for b in np.flatnonzero((r.fell == t) & ~c.held)); first = {}
     if n[t] >= 100: out.append(f'Largest single round: {t}, {n[t]} blocks at once, mostly {dict(g.most_common(4))}. Before it {int((f < t).sum())} blocks fell, from then on {int((f >= t).sum())}')
     return out
 
 
 KNOWN = []      # what core.py is known to read wrong, a line each, for the head of the table
+
+
+def gust(r): return 'IN A GUST' if r.nwind else 'UNDER A CROWD ON ONE SIDE'      # core.py looks at both in one place
 
 
 def open_(r):
@@ -248,7 +251,6 @@ def main():
     opt = dict(a.split('=', 1) for a in sys.argv[3:]); where, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(out, exist_ok=True); os.environ.setdefault('COLLAPSE', os.path.dirname(HERE)+'/collapse'); os.chdir(where); sys.path.insert(0, where); sys.argv = ['teststand.py']; import teststand as T; fastcore.lighter(T); ceiling(float(opt.get('most', 16)))
     if opt.get('fine') == '1': os.environ['FINE'] = '1'
     if os.path.exists(where+'/../versions.json'): v = json.load(open(where+'/../versions.json')).get('lanes') or {}; LANES[:] = [f'  {k}: {x}' for k, x in (v.items() if isinstance(v, dict) else enumerate(v))]
-    CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []
     of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
@@ -258,7 +260,8 @@ def main():
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []      # as late as possible: the join counts them on the finished city
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+[slide.write(r, out)]+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
