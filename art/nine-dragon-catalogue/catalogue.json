@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:41:33.685038+00:00",
+  "updated": "2026-12-22T07:45:38.245775+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3463,10 +3463,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cypress-rotor-motor-endcap-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-registry"
+      ]
     },
     {
       "id": "pump-cathedral.service-grating",
@@ -16268,10 +16271,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rouge-glass-wing-kee-mirror-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop"
+      ]
     },
     {
       "id": "barber-shop.helical-barber-pole-and-sign",
@@ -18024,10 +18030,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-display-olive-counter-checkout-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.angled-dry-goods-showcase",
@@ -18135,10 +18144,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mak-ching-packing-counter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.static-label-and-tape-tools",
@@ -19040,10 +19052,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-last-train-ticket-booth-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.obsolete-vending-machine",
@@ -24281,10 +24296,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade-estuary-blue-drip-sill-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade"
+      ]
     },
     {
       "id": "ultra-windowkeepers-arcade.lotus-arch-grille",
@@ -26038,10 +26056,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-wing-call-medallion",
       "preview": "previews/ultra-crane-court-kingfisher-call-medallion.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby"
+      ]
     },
     {
       "id": "ultra-crane-court-lobby.crane-court-surround",
@@ -30029,6 +30050,133 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cypress Rotor Face · Pump Cathedral",
+      "desc": "Rebuilt static Pump Cathedral motor end-cap with a real sand-cast jade housing, fifteen separate swept vanes, physical open gaps, eight flange bosses and a cast service plate. Exact original mount and bounds. Three native verified GLBs, exact donor comparison and a separate art-only pump mount study.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cypress-rotor-motor-endcap-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cypress-rotor-motor-endcap-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cypress-rotor-motor-endcap-v2-2.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-3.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-4.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-5.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-6.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-7.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-8.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-9.webp",
+        "previews/ultra-cypress-rotor-motor-endcap-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Estuary Blue • Windowkeepers Arcade drip sill",
+      "desc": "Original-fit Eighteen Steps sill with seven formed cobalt-glazed tiles, actual outward fall and underside drip break, shut stone wall seating, and separated metal fittings. Three verified LODs and exact same-camera original and installed context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade-estuary-blue-drip-sill-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-windowkeepers-arcade-estuary-blue-drip-sill-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-windowkeepers-arcade-estuary-blue-drip-sill-v2-2.webp",
+        "previews/ultra-windowkeepers-arcade-estuary-blue-drip-sill-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rouge Glass • Wing Kee Mirror Assembly",
+      "desc": "Bowed lacquer frame with real stepped cast bronze, fan details and a recessed planar silver face. Fits the exact archived Wing Kee mirror slot. Three verified GLB tiers and matched real-time proof with a stage-only live reflector.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rouge-glass-wing-kee-mirror-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rouge-glass-wing-kee-mirror-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rouge-glass-wing-kee-mirror-v2-2.webp",
+        "previews/ultra-rouge-glass-wing-kee-mirror-v2-3.webp",
+        "previews/ultra-rouge-glass-wing-kee-mirror-v2-4.webp",
+        "previews/ultra-rouge-glass-wing-kee-mirror-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Ghost Station • Last Train 01 sealed ticket booth",
+      "desc": "Original-fit inactive station booth with deep closed shutter relief, an actual inset counter tray and bruised blue-green enamel trim. Byte-identical Ghost Station R1B donor paired in full, detail and real staged concourse views. Three independently reimported static GLB LODs; no access, controls or city-level integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-last-train-ticket-booth-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-last-train-ticket-booth-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-2.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-3.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-4.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-5.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-6.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-7.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-8.webp",
+        "previews/ultra-ghost-station-last-train-ticket-booth-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Station • Blue Wing lift-call medallion",
+      "desc": "Original-format passenger call fitting with raised kingfisher relief, individually modeled glazed feathers, warm bronze rim, and a porcelain lozenge across an actual recessed collar. Three native-tested LODs and editable source; no lift logic or stage geometry included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-wing-call-medallion",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-wing-call-medallion-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-wing-call-medallion-2.webp",
+        "previews/ultra-blue-wing-call-medallion-3.webp",
+        "previews/ultra-blue-wing-call-medallion-4.webp",
+        "previews/ultra-blue-wing-call-medallion-5.webp",
+        "previews/ultra-blue-wing-call-medallion-6.webp"
+      ]
+    },
+    {
+      "name": "Mak Ching | Elm Packing Counter",
+      "desc": "Oiled elm worktop and hand-built aprons around a paper holder with a real hollow cardboard bore, cast brackets, and thin two-sided sagging kraft. Lower shelf and twin stock parcels preserve the original packed module. Three verified LODs, art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mak-ching-packing-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mak-ching-packing-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mak-ching-packing-counter-v2-2.webp",
+        "previews/ultra-mak-ching-packing-counter-v2-3.webp",
+        "previews/ultra-mak-ching-packing-counter-v2-4.webp",
+        "previews/ultra-mak-ching-packing-counter-v2-5.webp",
+        "previews/ultra-mak-ching-packing-counter-v2-6.webp",
+        "previews/ultra-mak-ching-packing-counter-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Olive Counter • checkout and packing desk",
+      "desc": "Original-fit West Market checkout desk, fitted glazed ivory, oak worktop, real open service shelves, and a physically modeled static POS. Three verified LODs with exact old same-camera and separate original context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-display-olive-counter-checkout-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-market-display-olive-counter-checkout-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-market-display-olive-counter-checkout-v2-2.webp",
+        "previews/ultra-market-display-olive-counter-checkout-v2-3.webp"
+      ]
+    },
     {
       "name": "Swallow Post Cards and Envelopes · Eighteen Steps",
       "desc": "A restored print-shop checkout desk: three physical stock trays, folded laid envelopes, original city postcard prints, cast stamp blocks and a bilingual shop plaque. Preserves the exact original counter envelope and floor fit. Three verified GLBs, new native shots, exact donor match and independent shop context. Art only.",
