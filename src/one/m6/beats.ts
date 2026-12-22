@@ -6,13 +6,14 @@ import supper from '../../../story/talks/m6/supper.json';
 import type { Beat } from '../run';
 
 export const M6 = [
-  { id: 'door', place: 'block', goal: true, step: 'home', after: fistUp.skip },
+  /** the first talk, the one after the show and supper are on the city's own terrace, dressed; the climb and the roof are the block's */
+  { id: 'door', place: 'terrace', goal: true, step: 'home', loads: 'block', after: fistUp.skip },
   { id: 'race', place: 'block', goal: true, step: 'race' },
   /** he steps on to it and lets the brake off; the ride itself is black for now */
   { id: 'platform', place: 'block', goal: true, step: 'platform' },
   { id: 'last-scene', place: 'block' },
-  { id: 'his-play', place: 'block', after: hisPlay.skip },
-  { id: 'supper', place: 'block', goal: true, step: 'eat', after: supper.skip },
+  { id: 'his-play', place: 'terrace', after: hisPlay.skip },
+  { id: 'supper', place: 'terrace', goal: true, step: 'eat', after: supper.skip },
   { id: 'wall', place: 'block', goal: true, step: 'roof' },
   /** two short cuts and the long thrust, twice over: forty seconds, and he may not leave the step */
   { id: 'exchange', place: 'block', goal: true, step: 'exchange', loads: 'fall' },

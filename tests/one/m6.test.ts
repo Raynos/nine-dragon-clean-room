@@ -66,7 +66,7 @@ function player(id: string, g: Bare, p: Playing, how: Ways2): () => void {
     // (the eyes of the player who was lent to him last go with his hands)
     g.use = null; g.look = look; pad.now += M.tick; cutT -= M.tick;
     switch (id) {
-      case 'door': rest(); look.yaw = 0; go(0, 8.6); return;
+      case 'door': { rest(); const d = g.marks.door.at; face(d); go(d.x, d.z); return; }
       case 'race': case 'wall': climb(); return;
       case 'platform': rest(); go(HOIST.x, HOIST.z); p.use?.()?.press(); return;
       case 'exchange': { const { step } = p as Playing & { step: Step | null }; if (step) { bot ??= new Keeper(step, { fight, hero, place: fight.place }, how.exchange ?? 'well') as never; lend(bot!); } return; }
@@ -117,6 +117,10 @@ describe('One More Cut', () => {
     const r = await plays({ stair, cart }, { stuck: Number(process.env.STUCK ?? 240) }); console.log(stair, cart, r.run.beat.id, r.run.phase, Object.entries(r.times).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(', '), 'lost', r.lost.join() || 'none', 'all', Math.round(r.t));
     expect(r.run.over).toBe(true); expect(r.visit.quests.done('m6')).toBe(true); expect(r.log).toContain(`mark stair ${marks[0]}`); expect(r.log).toContain(`mark cart ${marks[1]}`);
     expect(r.counts[0]).toBe(from); expect(r.counts).toContain(582); expect(r.counts).toContain(608); expect(r.counts.at(-1)).toBe(611); expect(r.all()).toBe(611); expect(r.counts.every((n, i) => !i || n === r.counts[i - 1] + 1)).toBe(true);
+  });
+  it('begins on the terrace of the city, goes up the wall, and comes back to the terrace for supper', { timeout: 100_000 }, async () => {
+    const at: string[] = [], r = await plays({}, { until: 'wall', secs: 120, each: (g, id) => { const s = `${id} ${g.id}`; if (!at.includes(s)) at.push(s); if (g.id === 'terrace') expect(g.hero.pos.y).toBeGreaterThan(191.9); } }); expect(r.run.beat.id).toBe('wall'); expect(r.lost).toEqual([]);
+    expect(at).toEqual(['door terrace', 'race block', 'platform block', 'last-scene block', 'his-play terrace', 'supper terrace']); expect(r.times.door, 'a short walk to the door').toBeLessThan(8);
   });
   it('the exchange takes its forty seconds, whatever he does', { timeout: 300_000 }, async () => {
     // (whoever never stops a blow is not let through, however long he cuts: he begins it again, on the same step)

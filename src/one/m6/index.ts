@@ -8,6 +8,7 @@ import { fall } from './fall';
 import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
 import { cart, exchange, free } from './roof';
+import { neighbours, terrace } from './terrace';
 import { c7, door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
 import { c8 } from './shutter';
 
@@ -19,10 +20,11 @@ const STARTS: Record<M6Beat, Beat> = {
 const LEVEL = 6;
 
 export const mission: Mission = {
-  id: 'm6', beats: M6, starts: STARTS, places: { block: { build: red }, fall: { build: house }, theatre: { build: theatre }, street: { build: street } },
+  id: 'm6', beats: M6, starts: STARTS, places: { terrace: { build: terrace }, block: { build: red }, fall: { build: house }, theatre: { build: theatre }, street: { build: street } },
   scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': 'quiet-floor', theatre: null, c8: null, 'another-hand': null }, streets: { door: 'street-before' }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
   async opened(game) {
     game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
+    if (game.id === 'terrace') await neighbours(game);
     if (game.id === 'block' || game.id === 'theatre' || game.id === 'street') game.zhen = await herBody();
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */

@@ -11,6 +11,8 @@ import { rooms } from '../../kit/rooms/seats';
 import { block, steps } from '../../kit/grey';
 import { lantern } from '../../look/parts/parts';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
+import { sign as nameSign } from '../m3/signs';
+import { front as theatreFront, NAME } from '../m3/stair';
 import { dice as rolls } from '../../look/stand/street';
 import { can } from '../../look/things/make';
 import { ACROSS, around, carried, neighbours } from './city';
@@ -27,7 +29,7 @@ const lights = (all: readonly Solid[]): PlaceParts['solids'] => all.map(({ x, y,
 const dice = (a: number, b: number): number => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
 const WARM = [1, 0.74, 0.42] as const;
 const OLD: Paint = { scan: 'concrete-stained', tint: [0.95, 0.8, 0.66], grime: 0.8 }, NEW: Paint = { scan: 'concrete-boards', tint: [1.05, 1, 0.92], grime: 0.7 }, FLAT: Paint = { scan: 'concrete-plain', grime: 0.7 }, DARK: Paint = { scan: 'concrete-dark', grime: 0.9 };
-const IRON: Paint = { scan: 'metal-flaking', grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 }, RED: Paint = { scan: 'wood-dark', tint: [2, 0.4, 0.3], grime: 0.3 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6 };
+const IRON: Paint = { scan: 'metal-flaking', grime: 0.8 }, BRICK: Paint = { scan: 'tile-brown', tint: [1.1, 0.72, 0.58], grime: 0.8 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6 };
 
 // ---------------------------------------------------------------- the block
 /** 18 floors of 2.78 m; the terrace; the front wall, which the climb is on; the ends of the block, and the roof's back edge */
@@ -62,7 +64,8 @@ export const red: BuildPlace = async () => {
   const top = CLIMB[CLIMB.length - 1]; anchors.push({ id: 'roof edge', x: top.x, y: 1.1, z: front + 0.1, land: { x: top.x, y: 0, z: front - 1.1 } });
 
   for (const [b, p] of all) s.box(lo(b), hi(b), p);
-  s.box([-0.6, down + 0.48, front - 0.02], [0.6, down + 2.88, front + 0.05], RED); for (const x of [-0.75, 0.75]) { s.box([x - 0.12, down + 0.48, front], [x + 0.12, down + 3.05, front + 0.16], RED); s.at([x * 1.5, down + 2.85, front + 0.5], 0, () => lantern(s, { size: 0.24 })); s.tube([[x * 1.5, down + 3.4, front - 0.02], [x * 1.5, down + 3.46, front + 0.3], [x * 1.5, down + 3.42, front + 0.5]], 0.016, IRON, 6, true); }
+  // the theatre's own front, as it stands on the dressed terrace (terrace.ts) that he comes from: red planks, canopy and name
+  s.at([0, down + 0.48, front + 0.12], 0, () => { theatreFront(s, { leaves: 'new' }); s.box([-1.3, 0, -0.1], [1.3, 3, -0.06], DARK); });
   // windows and small balconies on every floor, and what is wrong with the block: at floor 7 the paper over the crack is torn all along
   for (let f = 0; f < 18; f++) for (let i = 0; i < 9; i++) {
     const x = -11.2 + i * 2.66, y = down + f * BLOCK.floor + 0.8, d = dice(i + 3, f); if (f === 0 && Math.abs(x + 0.6) < 2.8) continue; const inWay = climb.some((c) => Math.abs(c.x - x - 0.6) < 2.6 && Math.abs(c.y - y) < 2.2);
@@ -81,13 +84,13 @@ export const red: BuildPlace = async () => {
   around(city);
   // four bowls
   for (const [x, z] of [[5.5, 4.25], [6.5, 4.25], [5.5, 4.75], [6.5, 4.75]] as const) s.box([x - 0.07, down + 0.74, front + z - 0.07], [x + 0.07, down + 0.81, front + z + 0.07], { scan: 'plain', tint: [0.72, 0.75, 0.72], wet: 0.7 }, { bevel: 0.03 });
-  const hang: Sign[] = [{ name: 'door', at: [0, down + 1.68, front + 0.055], size: [1.2, 2.4] }, { name: 'plate', at: [0, down + 3.3, front + 0.02], size: [1.2, 0.4] }, { name: 'stage', at: [-9.25, down + 1.05, front + 0.02], size: [0.9, 2.1] }, { name: 'notice', at: [1.5, 1.55, -0.285], size: [0.4, 0.6] }];
+  const hang: Sign[] = [{ name: 'plate', at: [3.1, down + 2.3, front + 0.02], size: [1.2, 0.4] }, { name: 'stage', at: [-9.25, down + 1.05, front + 0.02], size: [0.9, 2.1] }, { name: 'notice', at: [1.5, 1.55, -0.285], size: [0.4, 0.6] }];
   for (const f of [7, 9, 12] as const) hang.push({ name: 'floors', cell: FLOORS.indexOf(f), at: [-1.26, down + (f - 1) * BLOCK.floor + 1.45, front + 0.015], size: [0.67, 0.9] });
   // paper over the crack, all along it and all of it torn
   for (let i = 0; i < 30; i++) hang.push({ name: 'strips', cell: 1 + Math.floor(dice(i, 6) * 3), at: [-11.6 + i * 0.8 + 0.3 * dice(i, 1), seam + 0.05 * (dice(i, 2) - 0.5), front + 0.045], size: [0.22, 0.67] });
-  const solids = all.map(([b]) => b);
+  const solids = all.map(([b]) => b), name = nameSign('theatre', [NAME[0], down + 0.48 + NAME[1], front + 0.12 + NAME[2]]);
   return {
-    look: { shapes: { red: s, city } }, things: [...await signs(hang), ...await roofThings()], ground: { solids, anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4 },
+    look: { shapes: { red: s, city } }, things: [...await signs(hang), ...await roofThings(), name], ground: { solids: [...solids, block(-3.1, 3.1, down + 4.1, down + 5.5, front, front + 2.6)], anchors }, solids: lights(solids.filter((b) => b.hx * b.hy * b.hz > 0.4)), lamps: s.lamps, lights: { clock: 17.4, open: 0.3 },
     marks: {
       start: mark(0, down, front + 11, Math.PI), door: mark(0, down + 0.48, front + 0.75, Math.PI), foot: mark(-1.5, down, front + 5.5, Math.PI), table: mark(4.4, down, front + 6, 2.4), kang: mark(0.9, down + 0.48, front + 0.35, -0.3), yun: mark(2.6, down, front + 4.4, Math.PI),
       edge: mark(0.6, 0, front - 1.2, Math.PI), hoist: mark(HOIST.x, 0.12, HOIST.z, Math.PI), doorway: mark(0, 0, 0, 0), roof: mark(1, 0, 4, Math.PI), supper: mark(6, down, front + 4.5, Math.PI),

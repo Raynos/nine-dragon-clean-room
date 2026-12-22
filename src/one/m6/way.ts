@@ -1,40 +1,26 @@
 // Mission 6, everything round the roof and the fall: the red door, the race up the wall with Yun as the clock, the hoist, supper, the wall again, the
 // theatre with a child on each arm, and the street. The first ones are as short as they can be for now (index.ts, `plain`).
 import * as THREE from 'three/webgpu';
-import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
+import type { Beat, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
-import { ROLES, type Who } from '../m3/folk';
-import { headed, Standing } from '../standing';
 import { black, talk, waits } from '../plain';
 import { BLOCK, HOIST } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
 import { children, shutter, STEEL } from './shutter';
+import { Stands, tells, told, type Told } from './talks';
 
 const near = (a: Vec, b: Vec, r: number, up = 1.6): boolean => Math.hypot(a.x - b.x, a.z - b.z) < r && Math.abs(a.y - b.y) < up;
-/** somebody who only stands there and looks at him: the people of mission 3 (Kang in his red coat, Yun). Made when first drawn */
-class Stands implements Extra {
-  private s: Standing | null = null;
-  constructor(private readonly game: Game, private readonly who: Who, private readonly at: { at: Vec; facing: number }) { game.extras.add(this); }
-  draw(dt: number): void {
-    const { game, at } = this; if (!this.s) { const s = (this.s = new Standing(game.scene, ROLES[this.who], { ...at.at, facing: at.facing })); s.looks = () => (near(game.hero.pos, s.pos, 9, 4) ? game.hero.pos : null); s.speaks = () => (game.line?.includes(this.who) ?? false); if (this.who === 'kang' || this.who === 'yun') void headed(s.body, this.who); }
-    this.s.tick(dt); this.s.draw(dt);
-  }
-  stop(): void { this.s?.stop(); this.game.extras.delete(this); }
-}
-
-/** a talk with whoever has a part in it standing there */
-const told = (id: string, from: string, who: readonly (readonly [who: Who, mark: string])[]): Beat => (c) => {
-  const { game } = c; game.put(from); const all = who.map(([w, m]) => new Stands(game, w, game.marks[m])), t = game.talk(id);
-  return { ...t, hands: 'none', tick: (dt) => t.tick(dt), stop() { t.stop(); for (const s of all) s.stop(); } };
-};
 /** Step 1. He walks up to the door, and Kang has opened before he can knock */
 export const door: Beat = (c) => {
   const { game } = c; if (c.fresh) game.put('start'); const at = game.marks.door.at, kang = new Stands(game, 'kang', game.marks.kang); let t: Playing | null = null;
-  return { get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { if (!t) { if (near(game.hero.pos, at, 1.7)) t = game.talk('fist-up'); return 'on'; } return t.tick(dt); }, skip() { t ??= game.talk('fist-up'); }, stop() { t?.stop(); kang.stop(); } };
+  const opens = (): Playing => (t ??= tells(game, FIST, [kang]));
+  return { get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { if (!t) { if (near(game.hero.pos, at, 1.7)) opens(); return 'on'; } return t.tick(dt); }, skip() { opens().skip?.(); }, draw: (dt, k) => t?.draw?.(dt, k), lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); kang.stop(); } };
 };
+/** the first line over Kang's shoulder, with the evening behind the one who wanted to knock */
+const FIST: Told = { id: 'fist-up', who: [['kang', 'kang']] };
 
 /** up the outside of the block. `race`: Yun is on the stair, and whoever is slower pays ten coins; it goes on either way */
 export const RACE = { yun: 75 } as const;
@@ -67,7 +53,10 @@ const after = (...all: Beat[]): Beat => (c) => {
   };
 };
 export const lastScene = after(black('Who is it?'), black('Su Wan.'));
-export const hisPlay = told('his-play', 'door', [['kang', 'kang']]), supper = told('supper', 'table', [['kang', 'kang'], ['yun', 'supper']]);
+/** Four bowls on the table. When Kang has said that he stood about, they begin to creep across it */
+const bowls = (): Told['line'] => { let how = ''; return (game, line) => { const now = how === 'creeps' || line === 'stood' || line === 'warm' ? 'creeps' : 'out'; if (now !== how) { how = now; game.show('supper', now); } }; };
+export const hisPlay = told('door', () => ({ id: 'his-play', who: [['kang', 'kang']], cuts: { play: { eye: 'house-eye', at: 'house-at', up: [1.5, 1.7], fov: 46 } } }));
+export const supper = told('table', () => ({ id: 'supper', who: [['kang', 'kang'], ['yun', 'supper'], ['fei', 'fei']], sits: ['tao', 'yun', 'fei'], round: 'middle', cuts: { paid: { eye: 'supper-eye', at: 'middle', up: [1.65, 0.95], fov: 44 }, warm: { eye: 'bowls-eye', at: 'bowls-at', up: [1.62, 0.84], fov: 46 } }, line: bowls() }));
 
 /** C7: the roof drops, and he slides off it into the room below. Black for now, with her two words */
 export const c7: Beat = (c) => { const p = black('Inside. Go.', 3.2)(c) as Playing, { game } = c; game.sound('m6/roof-drops.inside'); game.sound('block_fall', { x: 0, y: 0, z: 0 }); return p; };
@@ -88,9 +77,10 @@ export const out: Beat = ({ game, fresh }) => {
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
 export const hand: Beat = ({ game }) => {
   game.put('start'); const her = game.marks.zhen; let t: Playing | null = null, body: AtWork | null = null, wait = 0;
+  const opens = (): void => { t ??= tells(game, { id: 'another-hand', who: [['zhen', 'zhen']] }, []); };
   return {
-    get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) t = game.talk('another-hand'); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { t = game.talk('another-hand'); } } : null),
-    draw(dt) { if (!game.zhen) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, stop() { t?.stop(); },
+    get hands() { return t ? 'none' as const : 'walk' as const; }, tick(dt) { wait += dt; if (t) return t.tick(dt); if (near(game.hero.pos, her.at, 2.6)) opens(); return 'on'; }, use: () => (!t && near(game.hero.pos, her.at, 12) && wait > 1 ? { at: her.at, word: 'Talk', press() { opens(); } } : null),
+    draw(dt) { if (!game.zhen) return; if (!body) { game.scene.add(game.zhen.group); body = new AtWork(game.zhen, { pos: her.at, facing: her.facing }); } body.draw(dt); }, lens: (dt) => t?.lens?.(dt) ?? null, body: (dt) => t?.body?.(dt) ?? null, stop() { t?.stop(); },
   };
 };
 export { talk, waits };
