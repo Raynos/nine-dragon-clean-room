@@ -184,12 +184,19 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
 DECK=.45      # metres of concrete
 LANDINGS={'drum E-54':(5,6,7),'drum E-147':(2,3)}      # where the hall of a bridge is left open, about 5 m long, to land there from the air (mission 4)
-def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
+def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=(),seams=()):
     """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of under 3 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
     q=P[IX[name]]
     if q['kind']=='truss': q['rho']=round(1.1+24.5*DECK/q['size'][1],2)      # under a hall a steel span has a concrete deck, inside the 0.5 m of paving that is drawn. In bare steel the storm from the side tips the empty bridge off its bearings (0.56 to 0.77 by hand); with the deck its weight alone holds it, 1.5 times or more
     # the lengths end where the span is cut into blocks for the test. All the bending of a block sits in the seam between two, and a wall across a seam got 2.2 times what it has in truth (174% for 79%). So the test cannot judge what the bending does to the walls: that is summed by hand in SKELETON.md
-    S=q['size'][0]; nb=max(1,math.ceil(S/6-1e-9)) if q['kind']=='truss' else 1; ends=sorted({-L/2,L/2}|{-S/2+S*m/nb for m in range(1,nb) if abs(-S/2+S*m/nb)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
+    S=q['size'][0]; nb=max(1,math.ceil(S/6-1e-9)) if q['kind']=='truss' else 1
+    # seams: into how many lengths the test cuts the span, for example (7,13) in big and in small blocks. Then no wall runs across a seam of either. Where two seams lie less than 1 m apart the hall stays open there: a slit to look out, with a rail
+    ends=sorted({-L/2,L/2}|{-S/2+S*m/n_ for n_ in seams or (nb,) for m in range(1,n_) if abs(-S/2+S*m/n_)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) if not seams or r-p>1. for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
+    for p,r in zip(ends,ends[1:]):      # a rail and a sill across each slit, both sides, so that nobody walks out of it
+        if seams and r-p<=1.:
+            for e in (-1,1):
+                x,z=at((p+r)/2,e*(w/2-.1))
+                for h_ in (.12,.55,1.05): dress((x,y+h_,z),(r-p+.3,.08,.1),yw,11,WOOD,dist=dist)
     for i,(u,l) in enumerate(LEN):
         if i in LANDINGS.get(name,()):
             for e in (-1,1):

@@ -187,4 +187,4 @@ def great_arch(GAU):
     P[IX['arch to gauge']]['street']='arch to gauge'; P[IX['arch to gauge']].setdefault('clear',[]).extend(['arch.girder*','arch.cross*'])
     q=P[IX['arch to gauge.seat1']]; q['size']=(q['size'][0],q['size'][1],q['size'][2]+2.); q['c']=(q['c'][0],q['c'][1],q['c'][2]+1.); q['on']=[f'arch.girder{k_g}.-1']; q['fix']=['arch.girder*']      # it reaches right under the girder and hangs on its whole width
     flush('arch to gauge.seat0',0.,-140.,30.,2*math.pi*6.5/24,1.6,.8,0.)
-    m_=(a_[0][1]+a_[1][1])/2; roofed('arch to gauge',a_[0][0],m_,ADECK,abs(a_[1][1]-a_[0][1])-.6,4.8,-90,clear=['gauge.*']); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
+    m_=(a_[0][1]+a_[1][1])/2; roofed('arch to gauge',a_[0][0],m_,ADECK,abs(a_[1][1]-a_[0][1])-.6,4.8,-90,clear=['gauge.*'],seams=(7,13)); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
