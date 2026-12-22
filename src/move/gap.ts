@@ -35,7 +35,7 @@ const WAITS = 28;
 /** how hard each pulls away while he has to get back (m/s2): that is what makes it six seconds. And how fast the line runs again */
 const CREEP = 0.18, RUNS = 4;
 /** the other one comes out of the haze: at this speed (m/s), from so far (m), and brakes to a stop beside him (m/s2) */
-const COMES = 11, LEAD = 70, BRAKE = 2.3;
+const COMES = 22, LEAD = 62, BRAKE = 7;
 
 export type GapState = 'runs' | 'brakes' | 'stands' | 'apart' | 'home';
 export type GapEvent =
@@ -186,7 +186,7 @@ export class TwoCars {
   private pace(): void {
     const { far, drift } = this.o, z = far.cars[0].pose.z;
     if (this.state === 'brakes') {
-      const d = z - this.own.pose.z; this.v = Math.min(COMES, Math.sqrt(2 * BRAKE * Math.max(0, d)));
+      const d = z - this.own.pose.z; far.v = this.v = Math.min(COMES, Math.sqrt(2 * BRAKE * Math.max(0, d)));
       // (they share one cable: his own begins to brake with it)
       if (d < (COMES * COMES) / (2 * BRAKE)) drift.to = 0;
       if (d < 0.03) { this.v = 0; if (far.v < 0.02) { this.state = 'stands'; this.on?.('stopped'); this.lay(true); } }

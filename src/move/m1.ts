@@ -1,27 +1,17 @@
 // Mission 1, three of its beats (pages/one/README.md): out of the car through its hatch, over to the other car, and back in time.
 import { Sprite, SpriteNodeMaterial } from 'three/webgpu';
 import type { Beat, Playing } from '../../pages/one/types';
-import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
-import { angDiff } from '../core/rng';
 import { brakeGuard } from '../foes/m1';
 import { HANDLE, twoCars } from './gap';
 import { hookPicture } from './sight';
+import { comes } from './turns';
 
 /** a button at a thing: the page asks once a tick, shows it, and calls `press` when he does */
 export interface Use { at: Vec; word: string; press(): void }
 /** the lens looks from the other car to his own */
 const HOME = Math.PI / 2;
 type Move = Playing & { use?(): Use | null };
-
-/** The lens comes round to `to` by itself, as long as he leaves it alone and stands: whoever turns it, or walks, has it at once and for good */
-function comes(cam: SpringCamera, to: number, still: () => boolean): (dt: number) => void {
-  let last = cam.yaw, on = true;
-  return (dt) => {
-    const d = angDiff(cam.yaw, to); if (!on || Math.abs(angDiff(last, cam.yaw)) > 0.02 || !still() || Math.abs(d) < 0.02) { on = false; return; }
-    last = cam.yaw += d * (1 - Math.exp(-5 * dt));
-  };
-}
 
 /** From his seat: a jump, another in the air, the edge, and up. Done when he stands on the roof; the hatch is shut then, and holds him */
 export const hatch: Beat = ({ game, fresh }): Move => {

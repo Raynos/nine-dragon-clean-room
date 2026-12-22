@@ -2,6 +2,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Cue, Game } from '../../pages/one/types';
+import { SpringCamera } from '../../src/actors/camera';
 import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
@@ -23,12 +24,12 @@ export async function roof(seed = 1) {
   const ring = new Ring(fight), cues: string[] = [], worn: unknown[] = [], sounds: string[] = [];
   // (who goes over the edge is put back, as the page does it; and a bot does not know how to climb up from the platform at the car's end, nor from an edge it hangs at)
   let low = 0; const back = (): void => { low = (hero.grounded || hero.st === 'hang') && hero.pos.y < 1.5 ? low + M.tick : 0; if (hero.dead || hero.pos.y < -4 || low > 2) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
-  const game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
+  const game = { id: 'car', scene: new THREE.Scene(), cam: new SpringCamera(place.phys), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
   const cue = { place: game, game, fresh: true } as unknown as Cue;
   ring.run(0.3);
   /** the beat to its end: how it ended, and after how long */
-  const play = async (beat: typeof three, secs: number, each?: (t: number) => void) => {
-    const p = await beat(cue);
+  const play = async (beat: typeof three, secs: number, each?: (t: number) => void, fresh = true) => {
+    const p = await beat({ ...cue, fresh });
     for (let t = 0; t < secs; t += M.tick) { ring.tick(); back(); each?.(t); const s = p.tick(M.tick); if (s !== 'on') { p.stop(); return { s, t }; } }
     p.stop(); return { s: 'on', t: secs };
   };
@@ -67,14 +68,20 @@ it('one of the three climbs back up his line, once', async () => {
 }, 60_000);
 it('the line stops, the other car comes, and five walk over the plank and never beside it; the first lifts his stick for a full second', async () => {
   const r = await roof(3); r.ring.play(); let air = 0, soon = 0, came = Infinity; const two = twoCars(r.game);
+  let first = Infinity, boots = Infinity;
   const end = await r.play(five, 220, (t) => {
-    r.whole(); if (two.plank) came = Math.min(came, t);
+    if (r.sounds.includes('boots')) boots = Math.min(boots, t);
+    r.whole(); if (two.plank) came = Math.min(came, t); if (r.fight.foes.some((f) => f !== two.guard && r.deck.on(f.pos))) first = Math.min(first, t);
     for (const f of r.fight.foes) if (f !== two.guard && !f.line) {
       const l = r.local(f), on = two.far.on(f.pos, false, 0.05) || r.deck.on(f.pos, false, 0.05), wood = !!two.plank && Math.abs(l.z - 3) < 0.45 && l.x > 2 && l.x < 15.2;
       if (!on && !wood) air++; if (!two.plank && !two.far.on(f.pos, false, 0.05) && t < came) soon++;
     }
-  });
-  expect(r.game.drift.to).toBe(0); expect(came).toBeLessThan(12); expect(soon).toBe(0); expect(air).toBe(0); expect(end.s).toBe('done'); expect(two.plank).toBeNull();
+  }, false);
+  expect(r.game.drift.to).toBe(0);
+  // (nothing to do for a breath, no longer: the plank lies soon after the last of the three, and its bang and the boots on it are heard)
+  expect(came).toBeLessThan(5); expect(first).toBeLessThan(9); expect(r.sounds[0]).toBe('car-stop'); expect(r.sounds).toContain('plank'); expect(boots).toBeLessThan(3);
+  if (process.env.SAY) console.log('FIVE boots', boots.toFixed(1), 'plank', came.toFixed(1), 'first over', first.toFixed(1), 'all', end.t.toFixed(0));
+  expect(soon).toBe(0); expect(air).toBe(0); expect(end.s).toBe('done'); expect(two.plank).toBeNull();
   // five and the man at the brake, who stays where he is
   expect(r.worn.length).toBe(6); expect(two.guard!.awake).toBe(false); expect(two.far.on(two.guard!.pos)).toBe(true);
   const his = r.ring.of('tell').filter((e) => e.tell.foe === (r.worn.find((f) => f !== two.guard) as typeof e.tell.foe));

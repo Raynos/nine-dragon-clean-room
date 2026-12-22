@@ -18,6 +18,7 @@ import { partsOf } from '../yard/parts';
 import { BAND, BRAKE, bucketIn, CREW, cutOn, HO } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
+import { looksAt } from '../move/turns';
 import { Lines } from './m1-view';
 import type { Grip, Mind, OwnKind } from './mind';
 
@@ -45,7 +46,7 @@ export const ROOF = {
   /** who waits keeps so far away from him (m) */
   clear: 3.6,
   /** over the plank (m/s), and off the pylon (m) */
-  walk: 2.7, drop: 6,
+  walk: 3.8, drop: 6,
   /** Ho: s he stands there and says that he can't, how fast he runs, and how far at most (m), and how fast the wet roof takes him to its edge */
   says: 5.6, runs: 3.7, most: 3, slips: 5.5,
 } as const;
@@ -252,11 +253,13 @@ export function brakeGuard(game: Game, deck: Deck, at: Vec, facing: number): Foe
 /** (over the edge he only falls: the page puts him back on the roof, and that is not losing) */
 const beaten = (g: Game): boolean => g.fight.fighter.down && !g.hero.dead;
 /** a fight: over when nobody is left, lost when he is down */
-function wave(c: Cue, start: (crew: Crew) => void, alone = false, each?: () => void): Playing {
+function wave(c: Cue, start: (crew: Crew) => void, alone = false, each?: (dt: number) => void, rest = 1): Playing {
   const { game } = c, crew = crewOf(game); let quiet = 0;
   crew.clear(c.fresh || alone); start(crew);
   return {
-    tick(dt) { crew.tick(); each?.(); if (beaten(game)) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > 1 ? 'done' : 'on'; },
+    tick(dt) { crew.tick(); each?.(dt); if (beaten(game)) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > rest ? 'done' : 'on'; },
+    // (they stand small on so wide a roof: nearer to the blades, and lower, than a fight on the ground is seen from)
+    shot: { boom: 0.74, rise: -0.2 },
     draw(dt) { crew.lines.draw(dt, crew.men); },
     stop() { crew.clear(false); },
   };
@@ -271,14 +274,22 @@ export const three: Beat = (c) => {
     const end = farEnd(c.game);
     // the middle one climbs back up his line
     for (const [i, x] of [0, -1.3, 1.3].entries()) crew.comes({ role: CREW[i], hp: ROOF.hp.three, climbs: i === 1 ? 1 : 0, slow: i === 0, way: after(i * ROOF.apart.three, past(() => c.game.hero.pos, climbs(crew.deck, x, end))), first: (b) => { if (i === 0) b.rest('high', 1e4); if (!told) { told = true; c.game.cue('clip'); } } });
-  });
+    // (and hardly a breath before the next car is to be heard)
+  }, false, undefined, 0.3);
 };
 
 export const five: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
   // the line stops; out of the haze beside it comes the other car, with five on its roof and one at its brake; and a plank goes over
   const two = twoCars(c.game), crew = crewOf(c.game); two.sends = (at, facing) => brakeGuard(c.game, two.far, at, facing);
-  crew.wood = () => (two.plank ? PLANK.z : null); two.five(c.fresh, () => started && crew.left === 0); let started = false;
+  crew.wood = () => (two.plank ? PLANK.z : null); let started = false;
+  // he hears it, the lens shows him where it comes from, the cars jerk, and the plank falls over with a bang; then their boots on it
+  const { game } = c, { hero, cam } = game; let step = 0, jolt = false;
+  // (to where the plank will lie, and the car comes into the picture by itself; until the first of them is over)
+  const side = () => crew.deck.point(crew.deck.hx + 7, PLANK.z), shows = looksAt(cam, () => (two.state === 'brakes' || !crew.men.some((f) => f.alive && !f.line?.held && crew.deck.on(f.pos)) ? side() : null), hero.pos, () => Math.hypot(hero.vel.x, hero.vel.z) < 1.5);
+  two.on = (e) => { if (e === 'stopped') { jolt = true; cam.shake(0.4); } if (e === 'plank' && jolt) { game.sound('plank', two.plank!.a); cam.shake(0.3); } };
+  if (!c.fresh) game.sound('car-stop', side());
+  two.five(c.fresh, () => started && crew.left === 0);
   return wave(c, () => {
     const { deck } = crew; started = true;
     for (let i = 0; i < 5; i++) {
@@ -286,12 +297,18 @@ export const five: Beat = (c) => {
       const stands = (): Vec => two.far.point(two.far.hx - 1.1 - (i % 2) * 0.7, -PLANK.z + (i - 1) * 1.05);
       crew.comes({
         role: CREW[(i + 2) % CREW.length], hp: ROOF.hp.five, flies: true,
-        way: waits(stands, () => two.plank !== null || two.state === 'apart', () => after(0.5 + i * ROOF.apart.five, along([stands(), two.plank?.b ?? stands(), two.plank?.a ?? deck.point(deck.hx - 0.5, PLANK.z), deck.point(deck.hx - 1.3, PLANK.z)], ROOF.walk))),
+        way: waits(stands, () => two.plank !== null || two.state === 'apart', () => after(0.2 + i * ROOF.apart.five, along([stands(), two.plank?.b ?? stands(), two.plank?.a ?? deck.point(deck.hx - 0.5, PLANK.z), deck.point(deck.hx - 1.3, PLANK.z)], ROOF.walk))),
         // the first one only knows the one with both hands, and takes a second about it
         first: i === 0 ? (b) => b.rest('swing', 1e4) : undefined,
       });
     }
-  }, false, () => two.tick());
+  }, false, (dt) => {
+    two.tick(); shows(dt);
+    // (their boots are heard: on the other roof while it still rolls in beside him, and then on the wood)
+    if ((step -= dt) > 0) return;
+    const first = crew.men.find((f) => f.alive && !f.line && !crew.deck.on(f.pos, false, 0.05)), near = two.state === 'brakes' && Math.abs(two.far.pose.z - crew.deck.pose.z) < 14;
+    if (first && (near || (two.plank && !two.far.on(first.pos, false, 0.05)))) { step = 0.42; game.sound('boots', first.pos); }
+  });
 };
 
 export const ten: Beat = (c) => {
