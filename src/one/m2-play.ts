@@ -42,7 +42,8 @@ const platform: Beat = ({ game, fresh }) => {
     if (t >= 0) { t += dt; all.soup.st.action = t < 1.6 ? { name: 'beckon', t } : null; }
   } });
 };
-const rent: Beat = ({ game, fresh }) => { if (fresh) game.put('tea'); return talkWith(game, 'rent', people(game).fong, 'fong', { high: 1.6 }); };
+// (from wherever he spoke to her, he stands before her table: from the side a pillar was in the lens, and her face in the dark)
+const rent: Beat = ({ game }) => { game.put('tea'); return talkWith(game, 'rent', people(game).fong, 'fong', { high: 1.6 }); };
 const bridge: Beat = ({ game, fresh }) => { if (fresh) game.put('tea'); return walkTo(game, people(game).fei, 'Talk', { near: 2, tick: () => track(game) }); };
 const fei: Beat = ({ game, fresh }) => { if (fresh) game.put('bridge'); return talkWith(game, 'footbridge', people(game).fei, 'fei', { high: 1.42 }); };
 /** Through the gap in the rail, while there is a roof under it. Without one he only falls on the track, and is up on the bridge again */
