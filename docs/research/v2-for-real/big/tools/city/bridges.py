@@ -29,6 +29,7 @@ def legs_frame(name,x,z,decks,half=7.6,yaw=90.,base=None,on=None,t=3.2,jamb={},c
 RD,CD=6.,4.6; legsW=[-95.,-146.,-179.]; legsE=[95.,146.,186.]; LOWW,LOWE=-90.,-110.
 fr={}
 def railway(LAN):
+    boxing_hall()
     for sg,xs,yl in ((-1,legsW,LOWW),(1,legsE,LOWE)):
         for q,x in enumerate(xs): fr[x]=legs_frame(f'line.{"W" if sg<0 else "E"}{q+1}',x,LZ,[(RAIL,RD)]+([(CROSS,CD),(yl,CD)] if q==0 else []),jamb={-1:(-160.,.5)} if x==legsW[0] else {},cast=True); keep(f'line legs {x:g}',x-4,x+4,-190,RAIL+7,LZ-11,LZ+11)
     rimx=48.1; hz=6.6                                                                                         # feet of the legs that stand on the Lantern's wall
@@ -71,6 +72,12 @@ def railway(LAN):
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
     for x in (146.,161.4,176.8): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
+def boxing_hall():
+    """Tsang's hall in the rock under Station Road, with an open stair from the pavement and three windows on the drop. Only cut, nothing is built: steps, walls, floor and rails
+    are the district's own (src/districts/station-road). u runs along the road to the south, n across it to the cliff, both from the road's middle at (184.6, 27.1)"""
+    ux,uz=.3834,.9236
+    for u0,u1,n0,n1,y0,y1 in ((-9.,4.,-2.5,4.9,-6.2,-1.5),(-4.,9.6,5.3,7.3,-6.2,.5),(-3.9,-1.9,4.8,5.4,-6.2,-3.6),*((u-.8,u+.8,-8.,-2.4,-4.3,-2.6) for u in (-7.,-2.5,2.))):
+        u,n=(u0+u1)/2,(n0+n1)/2; HOLES.append((184.6+ux*u+uz*n,(y0+y1)/2,27.1+uz*u-ux*n,(u1-u0)/2,(y1-y0)/2,(n1-n0)/2,ux,-uz))
 def street_shoes(name):
     """the two spans of a street on the railway's legs, on shoes like the track's: under each end one cast shoe as a hinge and one short post with a hinge at both ends. Lying flat on the beam and end against end they pressed on its rim (over 900% in 3 m blocks). Each post stands on a plate of its own, bolted to the beam: with two blocks of the beam right under it, it could not tilt and sheared off (153%). The outer span comes in askew, its end is cut to fit: its post stands on the side where it draws back"""
     A,Z=(P[IX[f'{name}.{i}']] for i in (0,1)); B=P[IX[A['on'][1]]]; b=B['id']; bx,top,bz=B['c'][0],B['c'][1]+B['size'][1]/2,B['c'][2]; sg=-1 if bx<0 else 1; k=A['size'][2]/8; back=1 if Z['c'][2]<bz else -1; g=lambda o:f"line.shoe{b.split('.')[1]}.{name}.{o}"; st=dict(col=(.17,.10,.08),strong='steel')
