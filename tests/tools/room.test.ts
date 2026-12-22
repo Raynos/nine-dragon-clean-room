@@ -263,7 +263,7 @@ it('lets nobody new in while the lead wants it still, but small checks, until th
 it('begins the stills run with the tool beside it, whichever copy asked, and with memory for its browsers', () => {
   const code = `import importlib.util,json; s=importlib.util.spec_from_file_location('room', ${JSON.stringify(ROOM)}); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(json.dumps([m.newest_stills(['node','/copy/tools/stills.mjs','--take'],4), m.newest_stills(['node','/copy/tools/other.mjs','--take'],4)]))`;
   const { STILLS_DIR: _, ...plain } = env() as NodeJS.ProcessEnv, [[stills, gb], other] = JSON.parse(spawnSync('/usr/bin/python3', ['-I', '-c', code], { env: plain, encoding: 'utf8' }).stdout);
-  expect([stills[1], stills[2], gb]).toEqual([join(ROOM, '../../stills.mjs'), '--take', 6]); expect(other).toEqual([['node', '/copy/tools/other.mjs', '--take'], 4]);
+  expect([stills[1], stills[2], gb]).toEqual([join(ROOM, '../../stills.mjs'), '--take', 8]); expect(other).toEqual([['node', '/copy/tools/other.mjs', '--take'], 4]);
 });
 
 it('hands over to the newest line tool, and lets nobody wait behind an older one', async () => {

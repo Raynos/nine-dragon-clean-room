@@ -816,7 +816,7 @@ def newest_stills(command, gb):
     On 22 December three copies in turn began it with what they had: one waited for a page server that never came, one was stopped at 12 GB."""
     own = os.path.normpath(os.path.join(os.path.dirname(OWN), '..', 'stills.mjs'))
     if len(command) > 1 and command[-1] == '--take' and os.path.basename(command[-2]) == 'stills.mjs' and 'STILLS_DIR' not in os.environ and os.path.exists(own):
-        os.chdir(os.path.dirname(os.path.dirname(own))); return [*command[:-2], own, '--take'], max(gb, 6)
+        os.chdir(os.path.dirname(os.path.dirname(own))); return [*command[:-2], own, '--take'], max(gb, 8)
     return command, gb
 
 

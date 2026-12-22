@@ -141,10 +141,9 @@ export const queue = (wishes, names, turn) => [...wishes].sort((a, b) => (turn ?
  *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it. `alone=1` forbids it. */
 export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && last.who === whose(w) && last.view === w.view && last.url === addressOf(w.page) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
-/** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare */
-export const helps = (n, wait, free, held) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 60 && held < 9));
-/** the folder the shared page server stands on, '' while none runs. A run begun from a copy of the repository has another folder than that, and once waited for its own until it died */
-const home = async () => { try { return await (await fetch(`http://localhost:${PORT}/__shared`, { signal: AbortSignal.timeout(20_000) })).text(); } catch { return ''; } };
+/** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare. One holds
+ *  about 3.5 GB, so the third begins under 9 and the fourth under 12, and what is `up` goes on until all hold 16: at 20 the line would stop the run */
+export const helps = (n, wait, free, held, up = false) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 55 && held < (up ? 16 : [9, 12][n - 2])));
 /** per cent of the memory free, by the Mac itself */
 const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatus_level'], { encoding: 'utf8' }).stdout) || 0;
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
@@ -154,18 +153,18 @@ const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt'));
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  let last = Date.now(); const busy = new Set(), going = new Set(); const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  let last = Date.now(); const busy = new Set(), going = new Set(); let newest = 0;   /* (when a browser was last begun: its memory shows only after a while) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs, changed = () => { try { return statSync(import.meta.filename).mtimeMs !== own; } catch { return false; } }; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   const lane = async (n) => { const ab = await browser(n); let opened = 0, bare = true, turn = 0, kept = null; try {
     while (busy.size || Date.now() - last < IDLE * 1000) {
       if (Date.now() > ends || changed()) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       const some = queue(waiting().filter((w) => !busy.has(w.id)), read(join(folder, 'first.json')), !n && turn % 2);
       const next = kept && kept.times < 4 ? some.find((w) => follows(kept, w)) : null; if (kept && !next) { kept = null; await ab('fresh'); continue; }
-      if (!next && (!some.length || !helps(n, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0))) {
+      if (!next && (!some.length || !helps(n, some.length, n > 1 ? free() : 100, n > 1 ? holds() : 0, opened > 0) || (n > 1 && !opened && Date.now() - newest < 15_000))) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
-        if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
+        if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15 || n > 1) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (!next && (++opened > 25 || holds() > Math.min(13, 5 * (going.size + 1)))) { opened = 1; await ab('close').catch(() => ''); }
+      } bare = false; if (!opened) newest = Date.now(); if (!next && (++opened > 25 || holds() > Math.min(17, 5 * (going.size + 1)))) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page)) && !(await home())) await shared(PORT);
       const round = rounds(next ? [next] : some)[0], began = Date.now(); let shown = 0; going.add(n); turn++; for (const w of round.wishes) busy.add(w.id); const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
