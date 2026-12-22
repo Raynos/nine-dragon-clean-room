@@ -107,8 +107,8 @@ def loose_rails(n0):
     """each length of rail stands on its own feet. Joined end to end they'd be a beam a metre high that carries the whole bridge, or stiffens a stair till it tears"""
     shorten([q['id'] for q in P[n0:] if q['id'].endswith('.rail') and q.get('ends3')]); R=[q for q in P[n0:] if q['id'].endswith('.rail')]
     for q in R: q['clear']=[*(q.get('clear') or []),*[r_['id'] for r_ in R if r_ is not q]]
-def bridge(id,a,b,w=1.8,sort='grate',lap=(LAP,LAP),at=.5,on=(),dist=5):
-    """a footbridge from a=(x,y,z) on the edge of one street to b on the edge of another. at: where along the gap the steps come, 0 at a, 1 at b"""
+def bridge(id,a,b,w=1.8,sort='grate',lap=(LAP,LAP),at=.5,on=(),dist=5,hold=None,free=False):
+    """a footbridge from a=(x,y,z) on the edge of one street to b on the edge of another. at: where along the gap the steps come, 0 at a, 1 at b. hold, for a level one: (k,far) bolts it to street k alone (0 or 1); its far end lies loose on the other street ('loose') or stops GAP short of its edge and touches nothing ('short'). free: its rails hold on to the bridge alone"""
     th=.18 if w>3.5 or abs(b[1]-a[1])<.2 and math.hypot(b[0]-a[0],b[2]-a[2])>5 else TH; skin,mat_,col_,st_=SORT[sort]; sk=SKIN[skin]; L=math.hypot(b[0]-a[0],b[2]-a[2]); n=((b[0]-a[0])/L,(b[2]-a[2])/L); up=b[1]-a[1]; g=f'way.{id}'; f=Fr(a[0],a[2],math.degrees(math.atan2(-n[1],n[0])),(-n[1],n[0])); ya,yb=a[1]+th,b[1]+th; kw=dict(g=g,dist=dist); lo=[o for o in on if o in IX]
     N0=len(P)
     def deck(k,u0,u1,y,h_,o=()): i=f'way.{id}.{k}'; f.box('slab',i,(u0,u1),(-w/2,w/2),(y-h_,y),on=list(o),mat=2 if sort in('planks',) else mat_,col=col_,**(dict(strong='steel',rho=8.) if st_ else {}),**kw); return i
@@ -116,12 +116,15 @@ def bridge(id,a,b,w=1.8,sort='grate',lap=(LAP,LAP),at=.5,on=(),dist=5):
     # How the ends are held. Each lies on its street by its own weight, and the wind on the rails is more than the friction of so light a bridge. So a stepped bridge has dowels at both ends, in long holes that give 2 cm along it (10 m of steel grow 4 mm on a hot day). A level one has its weight above its seats and would roll on two dowels: it is bolted to the thicker of its two streets and has a dowel in a long hole at the other, or, when the gap is under 3 m, lies there loose, so that two houses that sway apart don't pull at it.
     sizes=[P[IX[o]]['size'][1] for o in lo[:2]]; bolt=None if abs(up)>.2 or len(lo)<2 else int(sizes[1]>=sizes[0]); own=[k for k,o in enumerate(lo[:2]) if o.startswith('way.')]
     if len(own)==1 and abs(up)<.02: bolt=own[0]        # from the head of a stair of ours it is bolted to the stair and lies loose on the street: bolted to the street it would swing with it and bend
+    if hold and abs(up)<.02:
+        bolt=hold[0]
+        if hold[1]=='short': lap=tuple(-GAP if k!=bolt else l for k,l in enumerate(lap))
     def held(k,i): q=P[IX[i]]; q['fix' if k==bolt else 'pin']=[(lo[1:2] or lo[:1])[0] if k else lo[0]]; return i
     e0,e1=GAP+.02,L-GAP-.02; short=.45                    # the tester leaves out slabs under 0.4 m, so a bit of deck that short is part of the end plate
     if abs(up)>=.02:
         m=risers(abs(up)); t=min(.28,abs(up)/m/math.tan(math.radians(30.2))); run=(m-1)*t; u0=GAP+max(0,(L-2*GAP-run))*at; e0=u0+.02 if u0<=GAP+short else e0; e1=u0+run-.02 if L-GAP-u0-run<=short else e1
     if abs(up)<.02:                                       # level: one steel deck from seat to seat. For the tester the same thing as a flight, with no steps; between the streets it has three beams under it, which the test leaves out
-        u_=(-lap[0],L+lap[1]); (x0,z0),(x1,z1),(x2,z2)=(f.at(u,0) for u in (*u_,sum(u_)/2)); i=f'way.{id}.f'; add('flight',i,(x2,ya-th/2,z2),(u_[1]-u_[0],th,w),f.yaw,on=lo[:2],ends3=((x0,ya,z0),(x1,ya,z1)),truss=True,mat=mat_,col=col_,strong='steel',rho=14.,**kw); P[IX[i]].update(**{'fix':[lo[bolt or 0]],'pin':[lo[1-(bolt or 0)]] if L>3 else []} if len(lo)>1 else {'fix':lo[:1]}); P[IX[i]]['clear']=[*(P[IX[i]].get('clear') or []),*[t for k in own for h in [lo[k].rsplit('.',1)[0]] for t in (h+'.*.rail',h+'.f*')]]
+        u_=(-lap[0],L+lap[1]); (x0,z0),(x1,z1),(x2,z2)=(f.at(u,0) for u in (*u_,sum(u_)/2)); i=f'way.{id}.f'; add('flight',i,(x2,ya-th/2,z2),(u_[1]-u_[0],th,w),f.yaw,on=lo[:2],ends3=((x0,ya,z0),(x1,ya,z1)),truss=True,mat=mat_,col=col_,strong='steel',rho=14.,**kw); P[IX[i]].update(**{'fix':[lo[bolt or 0]],'pin':[lo[1-(bolt or 0)]] if L>3 and not hold else []} if len(lo)>1 else {'fix':lo[:1]}); P[IX[i]]['clear']=[*(P[IX[i]].get('clear') or []),*([lo[1-bolt]] if hold and hold[1]=='short' else []),*[t for k in own for h in [lo[k].rsplit('.',1)[0]] for t in (h+'.*.rail',h+'.f*')]]
         f.dress(u_,(-w/2,w/2),(ya-th,ya),mat_,col_,dist=dist); [f.dress((GAP,L-GAP),(v-.09,v+.09),(ya-DECK,ya-th),mat_,col_,dist=dist) for v in (-w/2+.12,0,w/2-.12) if L>1]; walk(*u_,ya,i); ends=[(u_[0]+.1,u_[1]-.1,ya)]
     else:
         P0=held(0,deck('end0',-lap[0],e0,ya,th,lo[:1])); P1=held(1,deck('end1',e1,L+lap[1],yb,th,lo[1:2] or lo[:1]))
@@ -136,6 +139,8 @@ def bridge(id,a,b,w=1.8,sort='grate',lap=(LAP,LAP),at=.5,on=(),dist=5):
         r0,r1=max(r0,GAP),min(r1,L-GAP)
         if r1-r0>.4: [wrail(f'way.{id}.r{k}{v}',f.at(r0,v*(w/2-.05)),f.at(r1,v*(w/2-.05)),y,([i for i in (f'way.{id}.deck{k}',) if i in IX] or [f'way.{id}.f' if abs(up)<.02 else f'way.{id}.end{k}'])[0],g,dist,sk) for v in (-1,1)]
     loose_rails(N0)
+    for q in P[N0:] if free else ():                      # where a rail came within a hand of the street's edge it held the bridge there, and tore
+        if q['id'].endswith('.rail'): q['clear']=[*(q.get('clear') or []),*lo]
     rn=random.Random(id); yy=lambda u:ya+up*min(1,max(0,(u-(u0 if abs(up)>=.02 else 0))/max(.01,(u1-u0) if abs(up)>=.02 else 1))) if abs(up)>=.02 else ya
     if sort=='planks':                                    # boards across, none quite like the next
         for k in range(int((L-.1)/.24)): u=.1+k*.24; (abs(up)<.02 or not u0-.1<u<u1+.1) and f.dress((u,u+.21),(-w/2-rn.uniform(0,.1),w/2+rn.uniform(0,.1)),(yy(u)-.02,yy(u)+.015),0,tuple(v*rn.uniform(.8,1.25) for v in WOOD),dist=dist)
@@ -258,17 +263,21 @@ def room(S,a,b,w,skip,n0,n1):
     lo=S.near((a[0]+b[0])/2,(a[2]+b[2])/2,L/2,min(a[1],b[1])-2.7,min(a[1],b[1])-.45); lo=[i for i in lo if S.own[i]>=0 and S.own[i] not in skip and S.names[S.own[i]].endswith(('.street','.deck','.gallery','.walk')) and S.R[i,1]+S.R[i,4]<min(a[1],b[1])-.4]
     if lo: p2=np.stack([a[0]+n[0]*U[I],0*U[I],a[2]+n[1]*U[I]],1); R=S.R[lo]; d=p2[:,None,:]-R[None,:,:3]; u=d[:,:,0]*S.cs[lo]-d[:,:,2]*S.sn[lo]; v=d[:,:,0]*S.sn[lo]+d[:,:,2]*S.cs[lo]; return not ((np.abs(u)<R[:,3])&(np.abs(v)<R[:,5])).any()
     return True
-def find(S,A,B_,far=14.,widths=None):
-    """the shortest place for a bridge between two streets: (a, b, width) or None"""
+def find(S,A,B_,far=14.,widths=None,arch=None,half=False):
+    """the shortest place for a bridge between two streets: (a, b, width) or None. arch: B is a street behind an arcade, and the way goes through the middle of this arch. Solid takes an arch for lower than it is, so here only its jambs count. half: each plate lies on one half of its street, never across the middle, where a long street is cut in two and the halves work against each other: there a plate that is held tears"""
     qa,qb=P[IX[A]],P[IX[B_]]; ya,yb=(q['c'][1]+q['size'][1]/2 for q in (qa,qb)); up=yb-ya; E0,E1=rim_of(qa),rim_of(qb); d=E1[None,:,:2]-E0[:,None,:2]; L=np.hypot(d[:,:,0],d[:,:,1]); m=risers(abs(up)) if abs(up)>.02 else 1; need=max(.25,(m-1)*min(.28,abs(up)/m/math.tan(math.radians(30.2)))+.3 if m>1 else 0)
-    c0=(d*E0[:,None,2:]).sum(2)/np.maximum(L,1e-6); c1=-(d*E1[None,:,2:]).sum(2)/np.maximum(L,1e-6); ok=(L>need)&(L<far)&(c0>.62)&(c1>.62); I=np.argwhere(ok)
+    c0=(d*E0[:,None,2:]).sum(2)/np.maximum(L,1e-6); c1=-(d*E1[None,:,2:]).sum(2)/np.maximum(L,1e-6); ok=(L>need)&(L<far)&(c0>.62)&(c1>.62)
+    if arch: q=P[IX[arch]]; a_=math.radians(q['yaw']); w=min(widths or (1.3,)); widths=(w,); ok&=(c1>.94)&(np.abs((E1[:,0]-q['c'][0])*math.cos(a_)-(E1[:,1]-q['c'][2])*math.sin(a_))<q['arch'][0]*.7-w/2)
+    I=np.argwhere(ok)
     if not len(I): return None
-    cost=L[ok]*(1.6-.3*c0[ok]-.3*c1[ok]); o=np.argsort(cost); skip=[S.num(A),S.num(B_)]; tried=set(); u,v=qa['c'],qb['c']; S.focus((u[0]+v[0])/2,(u[2]+v[2])/2,math.hypot(u[0]-v[0],u[2]-v[2])/2+math.hypot(qa['size'][0],qa['size'][2])/2+math.hypot(qb['size'][0],qb['size'][2])/2+4,min(ya,yb)-3.5,max(ya,yb)+3.5)
+    M0,M1=(np.abs((E[:,1]-q_['c'][2])*E[:,2]-(E[:,0]-q_['c'][0])*E[:,3]) for E,q_ in ((E0,qa),(E1,qb)))
+    cost=L[ok]*(1.6-.3*c0[ok]-.3*c1[ok]); o=np.argsort(cost); skip=[S.num(A),S.num(B_),*([S.num(arch)] if arch else [])]; tried=set(); u,v=qa['c'],qb['c']; S.focus((u[0]+v[0])/2,(u[2]+v[2])/2,math.hypot(u[0]-v[0],u[2]-v[2])/2+math.hypot(qa['size'][0],qa['size'][2])/2+math.hypot(qb['size'][0],qb['size'][2])/2+4,min(ya,yb)-3.5,max(ya,yb)+3.5)
     for w in widths or ((3.2,2.1,1.7,1.3) if abs(up)<.05 else (2.1,1.7,1.3)):      # a short level gap is closed as wide as a street, so that the street simply goes on
         n=0
         for i in o:
             u,v=I[i]
             if w>3 and L[u,v]>6 and not widths: continue
+            if half and min(M0[u],M1[v])<w/2+.05: continue
             key=(round(E0[u,0]),round(E0[u,1]),round(E1[v,0]),round(E1[v,1]),w)
             if key in tried: continue
             tried.add(key); n+=1; a,b=(E0[u,0],ya,E0[u,1]),(E1[v,0],yb,E1[v,1])
@@ -398,6 +407,14 @@ except ImportError: pass
 PAIRS=[]                                                  # streets to be joined, by name: found on foot by the walker, laid here where there is room
 try: from linkpairs import WIDTH,LOOSE
 except ImportError: WIDTH,LOOSE={},()
+try: from linkpairs import ARCH                            # pairs whose way goes through an arch, and that arch
+except ImportError: ARCH={}
+try: from linkpairs import HALF                            # pairs whose plates keep off the middle of their streets
+except ImportError: HALF=()
+try: from linkpairs import HOLD                            # pairs that are bolted to one street only
+except ImportError: HOLD={}
+try: from linkpairs import FREE                            # pairs whose rails hold on to the bridge alone. The older ones were tested with rails that touch
+except ImportError: FREE=()
 try: from linkpairs import PAIRS
 except ImportError: pass
 OPEN={'d.legs.way':'rise.Egorge0.0.0.st_l4f'}              # a deck of another builder that comes up to a landing of ours, and the rails that stand in its way. They stay when the deck is not in the build
@@ -467,9 +484,9 @@ def build():
             if b not in IX: MISSING.append((y0,b))
             elif not (stair(S,y0,b,1.5,near=at) or stair(S,y0,b,1.2,near=at)): NOROOM.append((y0,b))
         for a,b in todo:
-            r=find(S,a,b,widths=WIDTH.get((a,b)))
+            r=find(S,a,b,widths=WIDTH.get((a,b)),arch=ARCH.get((a,b)),half=(a,b) in HALF)
             if r is None: NOROOM.append((a,b)); continue
-            n+=1; i=zlib.crc32(f'{a}|{b}'.encode()); bridge(f'{i%0xffffff:x}',r[0],r[1],r[2],sort=sort_of(a,b,math.dist(r[0],r[1]),i,r[2]),on=(a,b)); S.take([p for p in P[-60:] if p['g']==f'way.{i%0xffffff:x}'])
+            n+=1; i=zlib.crc32(f'{a}|{b}'.encode()); bridge(f'{i%0xffffff:x}',r[0],r[1],r[2],sort=sort_of(a,b,math.dist(r[0],r[1]),i,r[2]),on=(a,b),hold=HOLD.get((a,b)),free=(a,b) in FREE); S.take([p for p in P[-60:] if p['g']==f'way.{i%0xffffff:x}'])
             if (a,b) in LOOSE: P[IX[f'way.{i%0xffffff:x}.f']].pop('pin',None)
     studio(); porters(); landings()
     for a,r_ in OPEN.items(): opening(a,r_)

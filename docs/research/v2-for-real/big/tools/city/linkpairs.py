@@ -13,8 +13,16 @@ PAIRS=[
  ('rise.Earm0.0.1.street', 'd.spa0.6.2.street'),
  ('rise.Earm0.0.0.st_l4p', 'd.spa0.6.1.street'),
  ('rise.Warm1.1.3.st_fin2', 'd.foum3.0.7.deck'),        # the foundry's top deck
+ ('well W-150', 'well.out2.12.13.gallery'),             # the Well's gallery, 1.7 m beside its bridge
+ ('well.out2.12.14.gallery', 'd.temb0.5.3.street'),     # and through the arch of the temple's lower row, 47 homes
 ]
-WIDTH={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck'):(1.7,)}     # not as wide as there is room: the two beams under the foundry's deck are near their limit
+WIDTH={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck'):(1.7,),     # not as wide as there is room: the two beams under the foundry's deck are near their limit
+ ('well W-150','well.out2.12.13.gallery'):(1.7,1.3), ('well.out2.12.14.gallery','d.temb0.5.3.street'):(1.3,)}
+ARCH={('well.out2.12.14.gallery','d.temb0.5.3.street'):'d.temb0.5.3.arch'}
+HALF={('well W-150','well.out2.12.13.gallery'),('well.out2.12.14.gallery','d.temb0.5.3.street')}
+FREE=HALF      # pairs whose rails hold on to the bridge alone
+# which of its two streets a level bridge is bolted to (0 or 1), and what its far end does. Held at both ends it would be a strut between two houses that sway apart: up to 3,000 kN, three to five times what its bolts stand. 'loose': it lies on the other street. 'short': it stops 4 cm before it, because even its weight there is too much for the brackets of that row
+HOLD={('well.out2.12.14.gallery','d.temb0.5.3.street'):(0,'loose')}
 LOOSE={('rise.Warm1.1.3.st_fin2','d.foum3.0.7.deck')}     # bolted to its first street only. Its far end lies loose on the deck: held there too, wind would bend the feet of the deck's two beams (98% of what they stand)
 STAIRS=[
  (145.05, 'u.gardenA.f1.0.0', (210.7, -113.3)),         # the ballroom (17), and with it the footbridge and the last lawn
