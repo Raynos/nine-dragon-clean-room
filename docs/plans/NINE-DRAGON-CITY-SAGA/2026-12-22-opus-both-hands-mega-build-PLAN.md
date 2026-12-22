@@ -671,7 +671,7 @@ every argument.
 | P11  | Spear                             | P3                | –    | Open   |
 | P12  | Gauntlets                         | P3                | –    | Open   |
 | P13  | Heavy blade                       | P3                | –    | Open   |
-| P14  | Bosses teach moves                | P2                | –    | Open   |
+| P14  | Bosses teach moves                | P2                | –    | Done   |
 | P15  | First six lessons, M2 to M9       | P6, P14           | –    | Open   |
 | P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Open   |
 | P16b | Second forms and finishers        | P14, P16          | –    | Open   |
