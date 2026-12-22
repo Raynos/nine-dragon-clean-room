@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:49:35.050306+00:00",
+  "updated": "2026-12-22T12:57:40.286817+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1974,10 +1974,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows"
+      ]
     },
     {
       "id": "throats-foot.lamp-cage",
@@ -2517,10 +2520,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-honeywhorl-36-wood-shavings-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details"
+      ]
     },
     {
       "id": "coffin-row.mortise-tool-rack",
@@ -3788,10 +3794,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-oxide-aster-pile-forest-rebar-end-cover-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico"
+      ]
     },
     {
       "id": "pile-forest.sludge-waterbank",
@@ -4927,10 +4936,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/verdigold-rainbell-41-rain-works-tideline-collector-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water"
+      ]
     },
     {
       "id": "rain-works.sloped-drainage-trough",
@@ -5239,10 +5251,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-copperwing-spar-bundle-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft"
+      ]
     },
     {
       "id": "kite-village.paper-drying-line",
@@ -5499,10 +5514,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-amber-sails-09-inspection-barrier-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine"
+      ]
     },
     {
       "id": "sky-docks.crate-sling",
@@ -6355,10 +6373,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-amber-shift-duty-roster-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess"
+      ]
     },
     {
       "id": "visor-barracks.equipment-service-bench",
@@ -6907,10 +6928,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-halo-cloud-terrace-path-light-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works"
+      ]
     },
     {
       "id": "spire-foot.spire-entrance-portal",
@@ -14089,10 +14113,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-swiftseed-cups-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.posed-stylized-sparrow",
@@ -31160,6 +31187,200 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pile Forest • Oxide Aster salvage caps",
+      "desc": "Exact original small Pile Forest cover cluster rebuild with angular acid-rain spall, embedded oxide ridges and four weathered, genuinely hollow cap castings at the original staggered heights. Three verified tiers and same-camera archived near proof; one static decorative salvage artifact, not protective equipment.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-oxide-aster-pile-forest-rebar-end-cover-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-2.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-3.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-4.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-5.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-6.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-7.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-8.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-9.webp",
+        "previews/ultra-oxide-aster-pile-forest-rebar-end-cover-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Tallow Rivet TG12 · Throat’s Foot",
+      "desc": "Exact-fit decorative Throat’s Foot low duct with fully open offset mouths, independently folded zinc sleeves, dark interior patina, copper-bright collars, and an original TG12 tally plate. Three validated LODs and archive-controlled WebGL comparison. Decorative art, no engineering, collision or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-2.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-3.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-4.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-5.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-6.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-7.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-8.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-9.webp",
+        "previews/ultra-throats-foot-tallow-rivet-low-clearance-duct-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Coffin Row • Honeywhorl 36 cedar shavings and true alpha decal",
+      "desc": "Exact historical workshop scatter with 52 actual closed cedar ribbons and 108 shaped loose chips, grounded in the original seed layout. Three native-verified GLB tiers and a true native 1024px transparent .88m decal alternative. Ten native WebGL evidence boards with matched authentic original geometry and applied decal. Static surface dressing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-honeywhorl-36-wood-shavings-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-2.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-3.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-4.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-5.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-6.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-7.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-8.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-9.webp",
+        "previews/ultra-coffin-row-honeywhorl-36-wood-shavings-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Amber Shift • North Watch duty roster",
+      "desc": "P2 Visor Barracks wall roster with walnut and cork backing, aged brass open clips, three physically separate folded sheets and original fictional typography. Verified old envelope, signed before-and-after and three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-amber-shift-duty-roster-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/visor-barracks-amber-shift-duty-roster-v2-1.webp",
+      "morePreviews": [
+        "previews/visor-barracks-amber-shift-duty-roster-v2-2.webp",
+        "previews/visor-barracks-amber-shift-duty-roster-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Verdigold Rainbell No. 41 collector",
+      "desc": "Exact illustrated Tideline remaster. True finite-thickness scalloped copper vessel, rolled verge and physically open throat, separately formed four-legged stand, enamel and original footprints. Genuine native contextual sample in the previous Brackwater fixture slot; both donor anchors and original pivot retained. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/verdigold-rainbell-41-rain-works-tideline-collector-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-1.webp",
+      "morePreviews": [
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-2.webp",
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-3.webp",
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-4.webp",
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-5.webp",
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-6.webp",
+        "previews/verdigold-rainbell-41-rain-works-tideline-collector-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Swiftseed • Sparrow Town Feeding Cups",
+      "desc": "Original-fit Sparrow Town trio with swifts brushed in cobalt, a celadon seed cup, weathered foot rings and real open inner walls. Mesh grains and shallow static opaque water read distinctly. Three verified static GLBs, editable source and four native views, plus a matched exact donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-swiftseed-cups-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-swiftseed-cups-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-swiftseed-cups-v2-2.webp",
+        "previews/ultra-sparrow-town-swiftseed-cups-v2-3.webp",
+        "previews/ultra-sparrow-town-swiftseed-cups-v2-4.webp",
+        "previews/ultra-sparrow-town-swiftseed-cups-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Saffron Halo path light",
+      "desc": "Exact archived Cloud Terrace lantern remaster with eight open cast petals, textured emissive opaline core, jade ceramic flutes and real stone footing. Three verified geometry tiers and accurate day/dusk native match to the independent published original. Visual emissive material only; no built-in lamp light or gameplay changes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-saffron-halo-cloud-terrace-path-light-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-2.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-3.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-4.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-5.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-6.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-7.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-8.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-9.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-10.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-11.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-12.webp",
+        "previews/ultra-saffron-halo-cloud-terrace-path-light-v2-13.webp"
+      ]
+    },
+    {
+      "name": "Copperwing Spars K13 · Kite Village",
+      "desc": "Exact original Kite Village craft stock: eleven real open-ended bamboo culms, two woven oxidized copper-orange straps and tied K13 inventory tally. Three verified LODs, authentic byte-rebuilt matched donor and proof at the source workshop table; optional stage excluded. Decorative static art, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-copperwing-spar-bundle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-copperwing-spar-bundle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-2.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-3.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-4.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-5.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-6.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-7.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-8.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-9.webp",
+        "previews/ultra-kite-village-copperwing-spar-bundle-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Amber Sails 09 inspection barrier",
+      "desc": "Exact static Berth Nine barrier with five genuinely open latticed bays, two cast iron feet, cold amber finials and a dual readable enamel plate. Three native-verified LODs, far in four draws, editable files and nine native WebGL boards with matched original evidence. No interactions, emissive elements, collision or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-amber-sails-09-inspection-barrier-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-2.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-3.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-4.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-5.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-6.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-7.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-8.webp",
+        "previews/ultra-sky-docks-amber-sails-09-inspection-barrier-v2-9.webp"
+      ]
+    },
     {
       "name": "Spire Foot • Jade Horizon No. 61 observation ledge",
       "desc": "Remaster of the exact archived Cloud Spine overlook. Genuine radial pavers, blue-slate cantilever, reflective glaze on rounded ceramic posts, eight open patterned rail bays and an independent enamel marker. Same historical envelope, pivot and approach height, actual landscaped native proof with matched donor. Art only.",
@@ -55720,6 +55941,29 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Spire Foot · Dawn Parapet",
+      "desc": "Five verified near-detail GLBs on a dawn overlook: Cirrus Ridge wind shield, Jade Horizon ledge, Dawnskein gallery, Copper Gale viewing sculpture, and Eight Arches open plinth. Real 3D skyline, cliff profiles and tiled terrace are preview scene dressing. Native WebGL checks cover the ledge approach, open grating and plinth center. Not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/spire-foot-parapet-promontory-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/spire-foot-parapet-promontory-terrace.webp",
+          "label": "Upper terrace above the city at dawn"
+        },
+        {
+          "path": "previews/spire-foot-parapet-promontory-rim.webp",
+          "label": "Jade Horizon overlook from outside the rim"
+        },
+        {
+          "path": "previews/spire-foot-parapet-promontory-span.webp",
+          "label": "Dawnskein open-gallery approach"
+        },
+        {
+          "path": "previews/spire-foot-parapet-promontory-undercroft.webp",
+          "label": "Cut-through Eight Arches plinth below the overlook"
+        }
+      ]
+    },
     {
       "name": "Black Lotus · Moonwater Tea Room",
       "desc": "Five verified near-detail GLBs in a lit tea room: Night Peony booth, Moonwater brocade divider, Evening Corolla lantern, Cupped Moon table and Snowfinch tea service. Fifteen native rays put the tray on the actual inset tabletop. Room architecture, lighting and the lamp stand are proof dressing, not gameplay or a new pack count.",
