@@ -5,7 +5,7 @@ from PIL import Image
 from scipy.interpolate import CubicSpline
 from scipy.spatial.transform import Rotation
 
-from strands import FULL, BODY, FINE, LOOSE, WISP, BABY, FILL, WET, ROOT, STRAY
+from strands import FULL, BODY, FINE, LOOSE, WISP, BABY, FILL, SOLID, WET, ROOT, STRAY
 
 
 def unit(a):
@@ -125,7 +125,12 @@ BROW = [(-64, 11, -12), (-57, 30, -1), (-48, 45, 8), (-34, 56, 12),
         (41, 51, 10), (53, 36, 4), (61, 21, -5), (64, 11, -13)]
 
 
-def root_coverage(pos, kind, hanging):
+def drop(x, amount=11.5):
+    """Lower the centre of the hairline and leave both temples fixed."""
+    return amount * np.clip(1 - (x / 51) ** 2, 0, 1) ** 2
+
+
+def root_coverage(pos, kind, hanging, side):
     """Measure the distance inwards from the forehead and the nape, before posing."""
     x, y, z = pos.T
     bx, by, _ = curve(BROW, np.linspace(0, 1, 240)).T
@@ -135,7 +140,131 @@ def root_coverage(pos, kind, hanging):
     inset = np.where(z < -78, nape, brow)
     start = np.choose(kind.astype(int).clip(0, 6), [6, 4, 2, 0, 0, 0, 15])
     fade = np.clip((inset - start) / 13, 0, 1)
+    # The side locks cross the nape edge on their way behind the ears.
+    fade = np.where(side, np.clip((-z - 9) / 22, 0, 1), fade)
     return np.where(hanging | (kind == BABY) | (kind == WISP) | (kind > FILL), 1, fade)
+
+
+def forehead_depth(skin, x, y):
+    """Intersect forward rays with the triangles actually worn at this distance."""
+    from scipy.spatial import cKDTree
+    q = np.stack([x, y], axis=-1)
+    tree = cKDTree(q)
+    depth = np.full(len(q), -100.)
+    lo, hi = skin.min(1), skin.max(1)
+    front = (hi[:, 2] > -65) & (hi[:, 1] > y.min()) & (lo[:, 1] < y.max())
+    for a, b, c in skin[front]:
+        tri = np.array([a, b, c])
+        centre = tri[:, :2].mean(0)
+        radius = np.linalg.norm(tri[:, :2] - centre, axis=1).max()
+        i = tree.query_ball_point(centre, radius + 1e-5)
+        if not i:
+            continue
+        basis = np.stack([b - a, c - a])
+        if abs(np.linalg.det(basis[:, :2])) < 1e-8:
+            continue
+        uv = (q[i] - a[:2]) @ np.linalg.inv(basis[:, :2])
+        inside = (uv.min(1) >= -1e-6) & (uv.sum(1) <= 1.000001)
+        hit = np.asarray(i)[inside]
+        depth[hit] = np.maximum(depth[hit], a[2] + uv[inside] @ basis[:, 2])
+    return depth
+
+
+def fit_forehead(pos, normals, along, strip, many, layout, skin, size):
+    """Keep the short hairs on the forehead and roll the sweeps back from the old brow."""
+    group = np.repeat(layout[:, 3], many[:, 1] * layout[:, 0])
+    kind = np.rint(strip[:, 2] * 255).astype(int) // 16
+    x, y, z = pos.T
+    front = (group == 0) & (kind != SOLID) & (abs(x) < 54) & (z > -47) & (y > 27) & (y < 117)
+    ids = np.flatnonzero(front)
+    x, y, z = pos[ids].T
+    k = kind[ids]
+    bx, by, _ = curve(BROW, np.linspace(0, 1, 240)).T
+    brow = np.interp(x, bx, by)
+    inset = y - brow
+    short = (k == BABY) | (k == ROOT)
+    weight = np.clip((54 - abs(x)) / 12, 0, 1) * np.clip((z + 47) / 26, 0, 1)
+    weight *= np.clip((117 - y) / 10, 0, 1)
+    _, v, code, shade = strip[ids].T
+    # Keep a row at the old line so a long chord cannot lift the baby hairs off the skin.
+    if size != 'close':
+        contact = (k == BABY) & (abs(x) < 47)
+        if size == 'far':
+            contact &= np.isclose(v, .41)
+        else:
+            contact &= np.isclose(v, 1 / 3) | np.isclose(v, .6)
+        y[contact] = brow[contact] + .2 + .75 * shade[contact]
+        v[contact] = .34 + .08 * shade[contact]
+        if size == 'play':
+            height = np.clip((abs(x) - 13) / 13, 0, 1)
+            y[contact] += height[contact] * 1.6
+        strip[ids[contact], 1] = v[contact]
+    bridge = (k == FILL) & (shade == 1)
+    if size == 'far':
+        # The long chords at the bottom of the part expose more of the scalp.
+        y -= bridge * 5 * np.clip((26 - inset) / 11, 0, 1)
+    # Keep the first row of each sweep behind the old line, including the corners.
+    onset = np.choose(k.clip(0, 6), [3, 2, 1, 0, 0, 0, 8]) + 3 * shade
+    if size == 'far':
+        onset[(k == FILL) & ~bridge] = 12
+    lift = 2 * np.logaddexp(0, (onset - inset) / 2)
+    y += weight * np.where(short, 0, lift)
+    pos[ids, 1] = y
+    inset = y - brow
+    skin_z = forehead_depth(skin, x, y)
+    start_z = forehead_depth(skin, x, brow)
+    # The short hairs stay within two millimetres of the skin.
+    height = (1.45 + .4 * shade) * np.sin(np.minimum(v * 6, np.pi / 2))
+    if size == 'far':
+        # Leave room for the crease crossed by the long central triangles.
+        height *= .81 - .34 * np.exp(-((x - 4) / 9) ** 4)
+    depth = np.where(skin_z > -80, skin_z + height, z)
+    # Allow the outer surface to rise gradually before rolling back into the crown.
+    d = np.maximum(inset, 0)
+    slope = {'close': .23, 'play': .32, 'far': .94}[size]
+    rise = start_z + 1.65 + slope * d
+    arch = 16.65 - .003 * x ** 2 - .012 * np.maximum(y - 77, 0) ** 2
+    if size == 'far':
+        # Limit the whole profile as the widest locks rise from the lower corners.
+        rise = np.minimum(rise, 5.2 + .55 * (y - 60) + .31 * np.maximum(y - 66, 0))
+        # The outer chords sit behind the high points of the curved locks.
+        arch += 1.7 * np.exp(-((y - 80) / 10) ** 2)
+    ceiling = rise - .8 * np.logaddexp(0, (rise - arch) / .8)
+    if size == 'far':
+        # Ease the tops of the rising locks into the bases of the wet strands.
+        blend = np.clip((y - 67) / 15, 0, 1) * np.clip((99 - y) / 13, 0, 1)
+        ceiling += np.minimum(3, np.maximum(0, arch - ceiling)) * blend
+    lift = np.clip((d - 4) / 6, 0, 1) * np.clip(shade * 1.8, .1, 1)
+    if size == 'far':
+        lift = np.maximum(lift, np.clip((d - 4) / 10, 0, 1))
+    depth += (k == BABY) * lift * np.maximum(0, ceiling - depth)
+    thick = z - 2.5 * np.logaddexp(0, (z - ceiling) / 2.5)
+    if size != 'close':
+        spread = .94 if size == 'far' else .32
+        thick += np.clip((92 - y) / 12, 0, 1) * (ceiling - thick) * spread
+    thick -= (k == FILL) * 3
+    thick = np.where(bridge, np.minimum(ceiling - 2, np.maximum(z, skin_z + 3.5)), thick)
+    fitted = np.where(short, depth, thick)
+    pos[ids, 2] = z + weight * (fitted - z)
+    density = np.clip((inset - onset) / 8, 0, 1)
+    density[bridge] = 1
+    previous = np.rint(code * 255) - 16 * k
+    fade = previous + weight * (15 * density - previous)
+    strip[ids, 2] = (16 * k + np.where(short, previous, np.rint(fade))) / 255
+
+    # Recompute directions along the bent portions only.
+    for index in np.unique(np.searchsorted(many[:, 0], ids, side='right') - 1):
+        start, rows = many[index]
+        cols = layout[index, 0]
+        end = start + rows * cols
+        p = pos[start:end].reshape(rows, cols, 3)
+        tangent = unit(np.gradient(p, axis=0)).reshape(-1, 3)
+        active = front[start:end]
+        along[start:end][active] = tangent[active]
+        if kind[start] in (ROOT, BABY):
+            normal = unit(np.cross(np.gradient(p, axis=1), np.gradient(p, axis=0))).reshape(-1, 3)
+            normal *= np.where(normal[:, 2:] < 0, -1, 1)
+            normals[start:end][active] = normal[active]
 
 
 def grow(strips, tree, used, skin, normals, push):
@@ -149,7 +278,7 @@ def grow(strips, tree, used, skin, normals, push):
         i = nearest(q)
         return q + normals[i] * (off - ((q - skin[i]) * normals[i]).sum(-1))[..., None]
 
-    def append(p, n, uv, kind, shade, play, far, hangs, wrap=False):
+    def append(p, n, uv, kind, shade, play, far, hangs, wrap=False, ear=False):
         rows, cols = p.shape[:2]
         # Tuck the sweep beneath the curved edge of the comb.
         x, y, z = p.transpose(2, 0, 1)
@@ -160,6 +289,18 @@ def grow(strips, tree, used, skin, normals, push):
             round_sweep(p)
         if not hangs and kind in (FULL, BODY, FINE, LOOSE, WISP, FILL):
             turn_forelock(p, kind)
+            if ear:
+                # Keep the temple ends of the ear sweeps at their original height.
+                weight = np.clip((104 - y) / 33, 0, 1) * np.clip((z + 18) / 17, 0, 1)
+                shift = drop(x) * weight * weight * (3 - 2 * weight)
+                z += shift * np.clip((y - 29) / 60, .25, .88)
+                y -= shift
+        if hangs == 1:
+            # Lift only the buried roots that run under the side locks at the left ear.
+            helix = np.interp(-z, [36, 49, 62, 73, 96, 110, 124], [60, 69, 78, 80, 80, 72, 56])
+            weight = np.clip((43 - y) / 10, 0, 1) * np.clip((y + 66) / 20, 0, 1)
+            weight *= np.clip((x - 42) / 12, 0, 1) * np.clip((-z - 32) / 17, 0, 1)
+            x += weight * np.logaddexp(0, helix - x)
         if hangs >= 2:
             # Keep the loose lengths off the cheek and the projecting rim of the ear.
             p = np.ascontiguousarray(p)
@@ -172,16 +313,30 @@ def grow(strips, tree, used, skin, normals, push):
                 p += shift
                 if step < 2:
                     p[1:-1] += .18 * (p[2:] + p[:-2] - 2 * p[1:-1])
-        if not hangs and kind not in (ROOT, STRAY) and np.any((x > 40) & (z < -23)):
+        if not ear and not hangs and kind not in (ROOT, STRAY) and np.any((x > 40) & (z < -23)):
             under_leaf(p, kind)
+        if ear:
+            # The outer rim projects beyond the scalp. Smooth across the hollow inside it.
+            sign = np.sign(x[0, 0])
+            if sign > 0:
+                # Keep the sweep below the point of the leaf.
+                high = 10 + .85 * np.logaddexp(0, z + 39)
+                y -= 1.6 * np.logaddexp(0, (y - high) / 1.6)
+            edge = np.interp(-z, [0, 13, 27, 43, 54, 63, 75, 96, 104, 116, 130],
+                             [57, 62, 68, 71, 74, 76.5, 78.7, 79, 73, 67, 59])
+            shell = edge + .6 * np.sin(np.pi * uv[:, :, 1]) + 1.6 * shade
+            drape = shell + np.logaddexp(0, sign * x - shell) * .62
+            x += (sign * drape - x) * np.maximum(np.clip((-z - 1) / 21, 0, 1), np.clip((32 - y) / 16, 0, 1))
+            n = unit(np.cross(np.gradient(p, axis=1), np.gradient(p, axis=0)))
+            n *= np.where(sign * n[:, :, :1] < 0, -1, 1)
         along = unit(np.gradient(p, axis=0))
         ids = nearest(p) if kind == FILL else np.full((rows, cols), nearest(p[0, cols // 2]))
-        strips.append(dict(many=np.array([[0, rows]]), across=[[cols, play, far, int(hangs)]],
+        strips.append(dict(many=np.array([[0, rows]]), across=[[cols, play, far, -1 if ear else int(hangs)]],
                            pos=p.reshape(-1, 3), nrm=n.reshape(-1, 3), tan=along.reshape(-1, 3),
                            uv=uv.reshape(-1, 2), kind=np.tile([kind, shade], (rows * cols, 1)),
                            tri=grid(np.arange(rows) * cols, np.arange(cols)), root=ids.ravel()))
 
-    def card(line, width, kind, play=0, far=0, face=None, taper=.52, hangs=False, segments=None, wrap=False, inner=False):
+    def card(line, width, kind, play=0, far=0, face=None, taper=.52, hangs=False, segments=None, wrap=False, inner=False, ear=False):
         if segments:
             line, v = resample(line, segments)
             if np.ndim(face) == 2:
@@ -199,7 +354,7 @@ def grow(strips, tree, used, skin, normals, push):
         out = np.cross(side, along)
         radius = width * .5 * (.62 + .38 * np.clip(v * 7, 0, 1)) * (1 - taper * v ** 3)
         if kind == WET:
-            radius = width * .5 * (.74 + .26 * np.sin(np.pi * v)) * (1 - .49 * v ** 4)
+            radius = width * .5 * (.96 + .04 * np.sin(np.pi * v)) * (1 - .83 * v ** 2.1)
         if hangs >= 2 and kind != WET:
             radius *= 1 - .33 * v
         if hangs and kind != WET:
@@ -215,9 +370,9 @@ def grow(strips, tree, used, skin, normals, push):
         uv = np.stack(np.meshgrid(u, v), -1)
         if inner:
             p, n, uv = p[:, ::2], n[:, ::2], uv[:, ::2]
-        append(p, n, uv, kind, rand(.025, .995), play, far, hangs, wrap)
+        append(p, n, uv, kind, rand(.025, .995), play, far, hangs, wrap, ear)
 
-    def thread(line, width, kind, play=0, hangs=False):
+    def thread(line, width, kind, play=0, hangs=False, ear=False):
         t = np.linspace(0, 1, len(line))
         along = unit(np.gradient(line, axis=0))
         side = unit(np.cross(along, unit(line - MID)))
@@ -228,7 +383,7 @@ def grow(strips, tree, used, skin, normals, push):
         if kind == STRAY:
             # Store the signed radius in units of 1/640 mm for the vertex shader.
             uv[:, :, 0] = (128 + radius[:, None] * [-640, 640]) / 255
-        append(p, n, uv, kind, rand(.04, .98), play, 0, hangs)
+        append(p, n, uv, kind, rand(.04, .98), play, 0, hangs, ear=ear)
 
     for guides, count, steps in [(RIGHT, 40, 24), (LEFT, 38, 17), (NAPE, 22, 13)]:
         # The inner loft follows the same guides as the cards above it.
@@ -241,6 +396,9 @@ def grow(strips, tree, used, skin, normals, push):
         distance = np.cumsum(np.linalg.norm(np.gradient(q, axis=0), axis=2), axis=0)
         fade = np.minimum(np.minimum(u, 1 - u) * 12, (distance - distance[:1] - 14) / 17)
         p = q - n * (2 + 5 * np.sin(v * np.pi))[:, :, None]
+        # Thin the hidden loft across the fan. Keep its full length around the skull.
+        if guides is not NAPE:
+            p, n, u, fade = (a[:, ::2] for a in (p, n, u, fade))
         append(p, n, np.stack([u, fade.clip(0, 1)], -1), FILL, 0, 2, 4, False, wrap=guides is RIGHT)
         for layer, many in enumerate([count, count, count // 2]):
             for j in range(many):
@@ -308,6 +466,36 @@ def grow(strips, tree, used, skin, normals, push):
         card(q, rand(12, 20), FINE if u < .14 else FULL if j % 4 < 2 else FINE, 2 if j % 4 < 2 else 0,
              3 if j % 8 < 2 else 0)
 
+    # Fan out the short hairs along the brow. The final depth follows each size of skin.
+    def front_hairs(strip, j, x):
+        cols = strip['across'][0][0]
+        p = strip['pos'].reshape(-1, cols, 3)
+        uv = strip['uv'].reshape(-1, cols, 2)
+        v = uv[:, :, 1]
+        seed = strip['kind'][0, 1]
+        bunch = j % 5 in (0, 2)
+        if bunch:
+            strip['kind'][:, 0] = BABY
+            strip['across'][0][1] = 2 if cols == 3 else 3
+            strip['across'][0][2] = 3 if j % 10 == 0 else 0
+        direction = np.tanh((x + 15) / 11)
+        length = 26 + 6 * seed if bunch else 10 + 13 * seed
+        flow = direction * (.29 + .25 * seed) * v + .21 * np.sin(4 * v + j) * v
+        flow += .23 * v * (1 - v) * np.exp(-(x / 22) ** 2)
+        if bunch:
+            width = 6 + 3.3 * np.sin(j * 1.73) ** 2
+            v = v ** 1.15
+        else:
+            width = (.1 + .08 * seed) * (1 - .93 * v ** 2) * np.minimum(.28 + v * 3, 1)
+        p[:, :, 0] = x + length * flow + (uv[:, :, 0] - .5) * width
+        offset = 3.6 * np.sin(2.13 * j) ** 2 if bunch else 9 * np.sin(4.1 * j) ** 2
+        by = np.interp(p[:, :, 0], bx, brow_y)
+        p[:, :, 1] = by - drop(p[:, :, 0], 10) + offset + v * length
+        p[:, :, 2] = surface(p, 0)[:, :, 2]
+        strip['root'][:] = nearest(surface(p[0, cols // 2], 0))
+        strip['tan'][:] = unit(np.gradient(p, axis=0)).reshape(-1, 3)
+
+    bx, brow_y, _ = curve(BROW, np.linspace(0, 1, 240)).T
     # Short hairs rise off the skin before joining larger groups on the same path.
     for back, edge, count in [(False, BROW, 310), (True, [g[0] for g in NAPE], 146)]:
         for j in range(count):
@@ -321,6 +509,8 @@ def grow(strips, tree, used, skin, normals, push):
                 root[1] -= 6
                 d = [.54 - x * .004, 1, -.7]
             else:
+                root[1] -= drop(x)
+                root[2] += .5 * drop(x)
                 side = np.sign(x + 18 + rand(-3, 3))
                 d = [side * rand(.4, 1.2), rand(.45, 1.1), -.5 - abs(x) / 41]
             t = np.linspace(0, 1, 7 if grouped else 6)
@@ -337,32 +527,37 @@ def grow(strips, tree, used, skin, normals, push):
             else:
                 thread(line, rand(.105, .21), ROOT, 3 if j % 9 == 0 else 0)
 
-    # A pair on her right cheek and one beside the comb. Each ribbon carries five hairs.
+            if not back and abs(x) < 41:
+                front_hairs(strips[-1], j, x)
+
+    # Each pair gathers near the brow before separating beside the cheek.
     tendrils = [
-        [(-22, 78, 13), (-39, 53, 17), (-46, 26, 19), (-48, -4, 13),
-         (-51, -28, 6), (-58, -53, 1), (-60, -76, -1)],
-        [(-42, 68, 4), (-54, 41, 8), (-59, 18, 6), (-65, -13, -3),
-         (-66, -42, -6), (-72, -71, -3), (-68, -110, -1)],
-        [(19, 80, 16), (39, 55, 17), (49, 29, 18), (54, 6, 11),
-         (55, -22, 4), (59, -49, -2), (58, -80, -6)]
+        [(-20, 78, 13), (-37, 56, 19), (-45, 28, 19), (-48, -3, 15),
+         (-51, -30, 10), (-58, -58, 4), (-64, -103, 6)],
+        [(-42, 68, 4), (-55, 42, 8), (-60, 14, 5), (-64, -9, 2),
+         (-69, -37, -5), (-70, -70, -6), (-64, -110, -3)],
+        [(21, 80, 15), (40, 55, 18), (48, 31, 17), (52, 6, 12),
+         (55, -24, 6), (61, -52, -1), (58, -94, -3)]
     ]
     for i, guide in enumerate(tendrils):
-        sign = np.sign(guide[0][0])
-        face = np.array([sign * .67, 0, 1])
         t = np.linspace(0, 1, 141)
-        axis = curve(guide, t)
-        split = np.sin(t * np.pi) * np.sin(10 * t + i)
-        direction = np.array([sign, .1, -.6])
         for j in range(2):
-            offset = (.23 + 1.8 * split + 3 * t ** 4) * (1 if j else -1)
-            line = axis + offset[:, None] * direction
-            card(line, 3 if j == 0 else 2.4, WET, 2, 4 if not j else 0, face, hangs=True, segments=25)
+            sign = 1 if i == 2 or (i == 1 and j) else -1
+            axis = curve(guide, t * (1 - j * .14))
+            axis[:, 0] = sign * abs(axis[:, 0])
+            fan = (j - .5) * (2.7 + 3.1 * np.sin(9 * t + i) + 5 * t)
+            line = axis + fan[:, None] * [sign, .1, -.62]
+            card(line, 3.55 if not j else 2.65, WET, 2, 4 if not j else 0,
+                 np.array([sign * .67, 0, 1]), hangs=2 if sign < 0 else 4, segments=25)
         for j in range(5):
-            length = [.73, 1.03, .87, .54, .45][j]
-            v = t * length
+            sign = 1 if i == 2 or (i == 1 and j == 1) else -1
+            v = t * [.81, 1.01, .19, .22, .27][j]
             offset = (.5 + 4 * v) * np.sin(v * rand(6, 12) + j) + (j - 2) * (v + .35)
-            line = curve(guide, v) + offset[:, None] * direction
-            thread(resample(line, 19 if j < 3 else 12)[0], rand(.14, .23), STRAY, 3 if j == 1 else 0, True)
+            line = curve(guide, v)
+            line[:, 0] = sign * abs(line[:, 0])
+            line += offset[:, None] * [sign, .1, -.7]
+            thread(resample(line, 18 if j < 2 else 6)[0], rand(.14, .23), STRAY,
+                   3 if j == 1 else 0, 2 if sign < 0 else 4)
 
     # The locks behind the comb pass beneath its point and fall forward over the ear.
     for j in range(34):
@@ -413,22 +608,34 @@ def grow(strips, tree, used, skin, normals, push):
         if j % 2 == 0:
             thread(line, rand(.17, .29), STRAY)
 
-    # Sweep over the helix in shallow overlapping arcs, low enough to skim the ear.
-    for j in range(19):
-        a = j / 18
-        q = [(-61, 19, -17), (-73, 16 + 8 * a, -40), (-83, 10 + 18 * a, -63),
-             (-87, -5 + 32 * a, -81), (-80, 2 + 26 * a, -102), (-72, 11 + 20 * a, -126),
-             (-49, 15 + 26 * a, -152), (-8, 18 + 27 * a, -163)]
-        line = curve(q + rng.normal(0, 1.7, (len(q), 3)), np.linspace(0, 1, 151))
-        card(line, rand(9, 15), BODY if j % 4 == 1 else FINE if j % 2 else LOOSE,
-             2 if j % 3 == 0 else 0, 4 if j % 6 == 0 else 0, segments=18, wrap=True)
+    # Sweep down from each temple onto the helix, then tuck into the nape or tail.
+    def sweep(sign, a, jitter, reach=1.):
+        q = np.array([(53, 47 + 11 * a, -4), (61, 22 + 19 * a, -12),
+                      (67, 1 + 31 * a, -27), (73, -12 + 35 * a, -46),
+                      (78, -22 + 39 * a, -66), (79, -26 + 41 * a, -85),
+                      (75, -20 + 38 * a, -104), (61, -8 + 30 * a, -130)])
+        if sign > 0:
+            q[-2:] = [(81, -31 + 32 * a, -94), (85, -51 + 22 * a, -89)]
+        q += jitter
+        q[:, 0] *= sign
+        return curve(q, np.linspace(0, reach, 111))
 
+    def side_lock(sign, j, count):
+        a = .09 + .91 * j / (count - 1)
+        line = sweep(sign, a, rng.normal(0, 1.7, (8, 3)))
+        card(line, rand(14, 21), BODY if j % 3 else FINE, 2 if j % 2 == 0 else 0,
+             3 if j % 4 == 0 else 0, face=np.array([sign, .12, .23]), segments=14, ear=True)
+
+    def side_hair(sign, j):
+        a = rand(-.39, .2)
+        line = sweep(sign, a, np.sin(np.arange(24).reshape(8, 3) * 1.7 + j) * rand(1, 4), rand(.54, .97))
+        line[:, 1] += rand(2, 7) * np.sin(np.linspace(0, rand(5, 9), len(line)) + j)
+        thread(resample(line, 12)[0], rand(.15, .32), STRAY, ear=True)
+
+    for j in range(19):
+        side_lock(-1, j, 19)
     for j in range(32):
-        z = rand(-61, -29)
-        root = surface(np.array([-65, rand(-13, 6), z]), .25)
-        q = [root, root + [-2, rand(2, 9), -6], [-80, rand(4, 15), -64],
-             [-87, rand(-2, 13), -81]]
-        thread(curve(q, np.linspace(0, 1, 10)), rand(.115, .2), STRAY)
+        side_hair(-1, j)
 
     # Cast-off strands cross the outer locks on her right.
     for j in range(32):
@@ -519,9 +726,31 @@ def grow(strips, tree, used, skin, normals, push):
                  4 if j % 3 == 0 else 0, face, taper=.95, hangs=group, segments=steps)
             s = np.sin(t * rand(6, 10) + j) * (.4 + 2.9 * t)
             split = line + s[:, None] * [sign, .1, -.7]
-            card(split, width * .61, WET, face=face, hangs=group, segments=steps, inner=True)
+            card(split, width * .30, WET, face=face, hangs=group, segments=steps, inner=True)
             loose = split + (s * 1.4 + t * (j % 3 - 1) * 5)[:, None] * [sign, 0, .5]
             thread(resample(loose, steps)[0], rand(.19, .31), STRAY, hangs=group)
+
+    # A recessed panel keeps daylight out between the locks at small sizes.
+    u, v = np.meshgrid(np.linspace(0, 1, 7), np.linspace(0, 1, 13))
+    p = np.stack([sweep(-1, a, np.zeros((8, 3)))[np.linspace(0, 110, 13).astype(int)]
+                  for a in u[0]], axis=1)
+    p[:, :, 0] += 3
+    p[:, :, 1] += 4 * (1 - u)
+    fade = np.minimum(np.minimum(u, 1 - u) * 5, np.minimum(v, 1 - v) * 6)
+    append(p, unit(p - MID), np.stack([u, fade.clip(0, 1)], -1), FILL, .02, 2, 3, False, ear=True)
+
+    for j in range(15):
+        side_lock(1, j, 15)
+    for j in range(16):
+        side_hair(1, j)
+    for sign in (-1, 1):
+        for j in range(10):
+            line = sweep(sign, rand(-.32, .09), rng.normal(0, 2.6, (8, 3)), rand(.53, .98))
+            t = np.linspace(0, 1, len(line))
+            line[:, 1] -= (5 + 8 * np.sin(2.4 * j)) * t ** 2
+            line[:, 2] += (4 + 12 * np.cos(2.4 * j)) * t ** 3
+            card(line, rand(5, 11), FINE if j % 3 == 1 else LOOSE, 3 if j % 3 == 0 else 0, 4 if j % 4 == 0 else 0,
+                 face=np.array([sign, 0, .32]), taper=.82, segments=11, inner=True, ear=True)
 
 
 def nape(image, p, tri, uv):

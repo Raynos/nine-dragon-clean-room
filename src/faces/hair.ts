@@ -17,12 +17,17 @@ class HairLight extends THREE.PhysicalLightingModel {
     const n = normalView, lit = clamp(dot(n, L).add(.35).div(1.35), 0, 1), half = L.add(positionViewDirection).normalize();
     reflectedLight.directDiffuse.addAssign(lightColor.mul(diffuseColor.rgb).mul(lit).div(PI));
     const streak = (by: number, tight: N): N => { const a = this.along.add(n.mul(this.shift.add(by))).normalize(), c = dot(a, half); return pow(sqrt(max(float(1).sub(c.mul(c)), 0)), tight).mul(smoothstep(-1, 0, c)); };
-    const shine = streak(-.09, mix(60, 190, this.wet)).mul(mix(.02, .07, this.wet)), tinted = streak(.10, float(26)).mul(mix(.022, .06, this.wet));
     const back = clamp(dot(L.negate(), positionViewDirection), 0, 1);
+    // Only warm backlight narrows the band. Four times the exponent halves its angular width.
+    const warmth = lightColor.r.sub(max(lightColor.g, lightColor.b)).div(max(lightColor.r, .0001));
+    const lantern = this.loose ? smoothstep(.36, .59, warmth).mul(smoothstep(.01, .14, back)) : float(0);
+    const rim = mix(1, smoothstep(.16, .78, t.abs(dot(n, positionViewDirection))).oneMinus(), lantern);
+    const shine = streak(-.09, mix(60, 190, this.wet)).mul(mix(.02, .07, this.wet));
+    const tinted = streak(.10, mix(26, 104, lantern)).mul(mix(.022, .06, this.wet));
     if (this.loose) {
       const tint = vec3(.19, .10, .095).mul(tinted).mul(lit).mul(this.open);
       const scatter = vec3(1, .61, .42).mul(back.mul(back)).mul(.08);
-      reflectedLight.directSpecular.addAssign(lightColor.mul(tint.add(scatter)).mul(this.loose).mul(this.hair));
+      reflectedLight.directSpecular.addAssign(lightColor.mul(tint.add(scatter)).mul(rim).mul(this.loose).mul(this.hair));
     }
     const through = pow(back, 6).mul(1.1);
     reflectedLight.directSpecular.addAssign(lightColor.mul(this.hair).mul(vec3(shine).add(diffuseColor.rgb.mul(4).mul(tinted.add(through)))).mul(lit).mul(this.open));

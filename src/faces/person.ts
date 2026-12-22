@@ -15,12 +15,16 @@ export interface Look { /** how grained clean skin is, 0 to 1 (skin.ts) */ grain
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
-  zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { cards: true, root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
+  zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
   // people in the street, nobody by name (row L16i)
   carrier: { grain: .8, dirt: .55, wet: .16, sun: .55, tired: .5, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 76, -152]] } },
   'tea-seller': { dirt: .25, wet: .25, sun: .30, round: 'scarf', light: 'lamp', hair: { root: [.055, .052, .050], tip: [.20, .19, .185], under: .85, bound: [[0, 18, -88], [0, -40, -186]] } },
   porter: { dirt: .60, wet: .50, sun: .50, round: 'scarf', light: 'lamp' },
   roofer: { dirt: .45, wet: .25, sun: .50, round: 'scarf', light: 'lamp', hair: { root: [.26, .25, .24], tip: [.42, .41, .40] } },
+  runner: { grain: .8, dirt: .35, wet: .20, sun: .25, round: 'scarf', light: 'lamp' },
+  fishmonger: { grain: .8, dirt: .45, wet: .35, sun: .55, round: 'scarf', light: 'lamp', hair: { root: [.016, .014, .014], tip: [.036, .034, .034], bound: [[0, 18, -88], [0, -40, -186]] } },
+  cook: { grain: .8, dirt: .20, wet: .45, sun: .15, round: 'scarf', light: 'lamp', hair: { root: [.07, .067, .065], tip: [.15, .145, .14] } },
+  watchman: { grain: .8, dirt: .35, wet: .20, sun: .45, tired: .5, round: 'scarf', light: 'lamp' },
 };
 
 /** the chains her hair hangs on, in metres */
@@ -31,7 +35,7 @@ export function neck(file: HeadFile, left: number, down: number, to: THREE.Matri
   return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
 }
 
-export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; bare?: boolean; clay?: boolean }
+export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; bare?: boolean; clay?: boolean }
 
 export class Person {
   readonly group = new THREE.Group();
@@ -62,7 +66,7 @@ export class Person {
       this.triangles[what] = (g.index?.count ?? 0) / 3; return mesh;
     };
     this.today.dirt.value = look.dirt; this.today.wet.value = look.wet; this.today.sun.value = look.sun; if (look.lips) this.today.lips.value.setRGB(...look.lips);
-    add('skin', geometry(head, cut, true), skinMaterial(head, this.today, this.shut, o.clay, look.grain));
+    add('skin', geometry(head, cut, true, o.worn), skinMaterial(head, this.today, this.shut, o.clay, look.grain));
     add('teeth', geometry(head, `teeth${size}`, false), teethMaterial(head, this.mouth), false);
     this.eyes = new Eyes(head.file, look.eyes, cut); this.skull.add(this.eyes.group); this.triangles.eyes = this.eyes.triangles; this.eyes.look(look.up ?? 0, 0); this.today.drops.value = look.drops ?? 0; this.today.tired.value = look.tired ?? 0;
     if (o.bare) { this.sway = new Sway(chains, null); return; }
@@ -70,20 +74,20 @@ export class Person {
     round.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.group.add(round);
     round.traverse((m) => { if ((m as THREE.Mesh).isMesh && (m as THREE.Mesh).geometry.index) cloth.push(m as THREE.Mesh); });
     const lies = cloth.filter((m) => m.name === 'shoulders');
-    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, look.hair, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
+    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       const hat = new THREE.Mesh(hatGeometry(HAT, cut), hatMaterial(HAT, this.today.wet)); hat.castShadow = hat.receiveShadow = true;
       this.hat.add(hat); if (cut !== 'far') this.hat.add(drops(HAT)); this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
       this.triangles.hat = hat.geometry.index!.count / 3;
     }
-    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : null); this.turn(0, 0); this.settle();
+    this.sway = new Sway(chains, cloth.length ? Ground.under(cloth) : o.over ?? null); this.turn(0, 0); this.settle();
   }
   /** the same head in several sizes, which share their pictures */
   static async sizes(name: string, sizes: Size[], o: Options = {}): Promise<Person[]> {
-    const head = await readHead(name, sizes.flatMap((s) => s === 'close' ? ['close', 'hair'] : [s]));
-    return sizes.map((size) => new Person(head, LOOKS[name], { ...o, size }));
+    return Person.of(name, await readHead(name, sizes.flatMap((s) => s === 'close' ? ['close', 'hair'] : [s])), sizes, o);
   }
+  static of(name: string, head: Head, sizes: Size[], o: Options = {}): Person[] { return sizes.map((size) => new Person(head, LOOKS[name], { ...o, size })); }
   static async load(name: string, o: Options = {}): Promise<Person> { return new Person(await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]), LOOKS[name], o); }
 
   /** turn the head on the neck (radians): left, and down */
@@ -91,8 +95,16 @@ export class Person {
     neck(this.head.file, left, down, this.skull.matrix); this.skull.matrixWorldNeedsUpdate = true;
   }
   /** the hair moves on by dt seconds; `settle` lets it come to rest at once */
-  step(dt: number): void { this.sway.step(this.skull.matrix, dt); this.sway.bones(this.skull.matrix, this.laid); }
-  settle(): void { this.sway.settle(this.skull.matrix); this.sway.bones(this.skull.matrix, this.laid); }
+  step(dt: number): void { this.sway.step(this.fromChest(), dt); this.lay(); }
+  settle(): void { this.sway.settle(this.fromChest()); this.lay(); }
+  /** how the chest that the hair hangs over has moved from its rest; the hair swings in its space, or a bow would leave the hair behind */
+  readonly chest = new THREE.Matrix4();
+  private readonly seen = new THREE.Matrix4();
+  private fromChest(): THREE.Matrix4 {
+    this.seen.copy(this.chest).invert(); this.sway.down.set(0, -9.81, 0).transformDirection(this.seen).multiplyScalar(9.81);
+    return this.seen.multiply(this.skull.matrix);
+  }
+  private lay(): void { this.sway.bones(this.seen, this.laid); for (const m of this.laid) m.premultiply(this.chest); }
 
   /** how the face is set: any of the head's moves by name, 0 to 1 */
   set(asked: Record<string, number>): void {

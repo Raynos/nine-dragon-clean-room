@@ -1,7 +1,9 @@
 // A finished head on the game's own body. The body's clips and its acting face stay as they are: this reads the neck, the
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
+import { readHead } from './file';
 import { Person } from './person';
+import { Ground } from './sway';
 import { t, type N } from './tsl';
 import { MORPHS } from '../hero/head';
 import type { Hero } from '../hero/hero';
@@ -17,8 +19,9 @@ const SAME: Record<typeof MORPHS[number], Way> = {
 };
 /** how far the body's jaw drops (radians) when it is wide open, and what that is here */
 const JAW = .24, OPEN = .55;
-/** from this many pixels of picture between chin and crown on, the finer size is drawn */
-const NEAR = 105;
+/** from this many pixels of picture between chin and crown on, the finer size is drawn; and the finest, where it was asked for */
+const NEAR = 105, CLOSE = 300;
+export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean }
 
 const DARK = new THREE.Color(0, 0, 0);
 /** as the body does (hero/materials.ts): a flash of its own, and going dark and out of the picture grain by grain */
@@ -33,21 +36,21 @@ function goes(m: THREE.NodeMaterial & { colorNode: N; emissiveNode?: N; maskNode
 }
 
 export class Worn {
-  private readonly play: Person;
-  private readonly far: Person;
-  private readonly rest = { neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
+  /** from the finest to the coarsest, and the one that is drawn */
+  private readonly people: Person[];
+  private now_: Person;
+  private readonly rest = { chest: new THREE.Matrix4(), neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
   private readonly at = new THREE.Vector3();
   private tall = 0;
   /** every piece of it, and whether it throws a shadow */
   private readonly pieces: [THREE.Mesh, boolean][] = [];
   private readonly now: Record<string, number> = {};
 
-  private constructor(readonly body: Hero, people: Person[]) {
-    [this.play, this.far] = people;
+  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, keep: boolean) {
+    this.people = people; this.now_ = people[people.length - 1];
     // the eyes of the head come where the body's eyes are
-    const { rig } = body, file = this.play.head.file, mid = new THREE.Vector3(...file.eyes[0]).add(new THREE.Vector3(...file.eyes[1])).divideScalar(2000); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid);
-    for (const bone of ['neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
+    const { rig } = body;
+    for (const bone of ['chest', 'neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
     for (const p of people) {
       p.group.position.copy(place); body.group.add(p.group);
       p.group.traverse((o) => {
@@ -56,18 +59,25 @@ export class Worn {
         mesh.onBeforeRender = (r, _s, camera): void => this.seen(r as unknown as THREE.WebGPURenderer, camera);
       });
     }
-    this.takeOff(); this.follow(0); for (const p of people) p.settle();
+    this.takeOff(keep); this.cut();
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
   }
 
   /** put the head called `name` on that body, once its files are there */
-  static async on(body: Hero, name: string): Promise<Worn> { return new Worn(body, await Person.sizes(name, ['play', 'far'], { worn: true, gathers: true })); }
+  static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
+    const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
+    const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
+    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), over = chains.length ? shoulders(body, place) : null;
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over }), place, !!o.keep);
+  }
+  /** the picture jumps to another place or time: the hair hangs still at once */
+  cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
 
   /** the body's own head and hat are not drawn any more */
-  private takeOff(): void {
+  private takeOff(keep: boolean): void {
     for (const m of this.body.meshes) if (m.name === 'head' || m.name === 'eyeShade') this.body.group.remove(m);
     for (const piece of this.body.costume) {
-      if (piece.part !== 'hat') continue;
+      if (keep || piece.part !== 'hat') continue;
       const mesh = this.body.meshes.find((m) => m.name === piece.mesh) as THREE.Mesh | undefined, index = mesh?.geometry.index; if (!index) continue;
       for (let i = 0; i < index.count; i += 3) { const a = index.getX(i); if (a >= piece.first && a < piece.end) { index.setX(i + 1, a); index.setX(i + 2, a); } }
       index.needsUpdate = true;
@@ -77,12 +87,12 @@ export class Worn {
   /** how large it stands in the picture; a shadow's camera does not count */
   private seen(renderer: THREE.WebGPURenderer, camera: THREE.Camera): void {
     const c = camera as THREE.PerspectiveCamera; if (!c.isPerspectiveCamera) return;
-    const away = this.at.setFromMatrixPosition(this.play.group.matrixWorld).distanceTo(_v.setFromMatrixPosition(c.matrixWorld));
+    const away = this.at.setFromMatrixPosition(this.people[0].group.matrixWorld).distanceTo(_v.setFromMatrixPosition(c.matrixWorld));
     this.tall = .22 / (2 * away * Math.tan(c.fov * Math.PI / 360) / c.zoom) * renderer.domElement.height;
   }
 
   /** the bone's turn away from its rest, in the body's own space */
-  private bone(name: 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
+  private bone(name: 'chest' | 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
     to.copy(this.rest[name]);
     for (let b: THREE.Object3D | null = this.body.bones[this.body.rig.id[name]]; b && b !== this.body.group; b = b.parent) to.premultiply(_a.compose(b.position, b.quaternion, b.scale));
     return to;
@@ -90,15 +100,12 @@ export class Worn {
 
   /** once a frame, after the body has moved */
   follow(dt: number): void {
-    const near = this.tall > NEAR * (this.play.group.visible ? .9 : 1), { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
+    const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
+    const p = this.people.find((_, i) => this.tall >= big(i))!, { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
     // it is drawn for the same cameras and throws its shadow as long as the body does
     for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow; }
-    this.play.group.visible = near && here; this.far.group.visible = !near && here;
-    const p = near ? this.play : this.far, { x, y, z } = p.group.position;
-    for (const [bone, to] of [['neck', p.trunk], ['head', p.skull]] as const) {
-      this.bone(bone, to.matrix).multiply(_a.makeTranslation(x, y, z)).premultiply(_a.makeTranslation(-x, -y, -z)); to.matrixWorldNeedsUpdate = true;
-    }
-    p.step(dt);
+    for (const q of this.people) q.group.visible = q === p && here;
+    this.set(p); if (p !== this.now_) { this.now_ = p; p.settle(); } else p.step(dt);
     for (const k of Object.keys(this.now)) this.now[k] = 0;
     MORPHS.forEach((m, i) => { const w = face.weights[i]; if (w > .002) for (const [move, by] of SAME[m]) this.now[move] = Math.min(1, (this.now[move] ?? 0) + w * by); });
     this.now.jawOpen = Math.min(1, (this.now.jawOpen ?? 0) + Math.max(0, face.jaw) / JAW * OPEN);
@@ -106,5 +113,24 @@ export class Worn {
     this.now.eyeBlinkLeft = this.now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
     p.set(this.now); p.eyes.look(p.up - face.eyePitch, face.eyeYaw);
   }
+  /** chest, neck and head stand as the body's do */
+  private set(p: Person): void {
+    const { x, y, z } = p.group.position;
+    for (const [bone, to] of [['chest', p.chest], ['neck', p.trunk.matrix], ['head', p.skull.matrix]] as const) this.bone(bone, to).multiply(_a.makeTranslation(x, y, z)).premultiply(_a.makeTranslation(-x, -y, -z));
+    p.trunk.matrixWorldNeedsUpdate = p.skull.matrixWorldNeedsUpdate = true;
+  }
+}
+
+/** the body's shoulders and collar at rest, seen from above, in the head's space: long hair lies on them */
+function shoulders(body: Hero, place: THREE.Vector3): Ground {
+  const meshes = (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
+    const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [];
+    for (let i = 0; i < from.count; i += 3) {
+      const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => p.getY(k) - place.y);
+      if (Math.max(...y) < -.13 && Math.min(...y) > -.62) index.push(...of);
+    }
+    const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).negate(); return one;
+  });
+  return Ground.under(meshes, .01);
 }
 const _a = new THREE.Matrix4(), _v = new THREE.Vector3();

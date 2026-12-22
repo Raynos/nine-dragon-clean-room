@@ -59,8 +59,8 @@ hides the edge of a painted cheek, and the finder then guesses.
 
 - Zhen's hair was called a "plastic helmet" (2) or "plastic wig" (3) by five of
   five judges. It has been built anew with cards (below), and new judges have yet
-  to see it. Still there: small clumps on the crown's outline, and ears that stand
-  freer than in the painting.
+  to see it. Still there: small clumps on the crown's outline, and a fringe that
+  ends in small points.
 - Zhen: upper lip 7% too thin, nose 4% too wide; the other lengths are within 5%,
   the widths of the face within 2% [M].
 - Clean skin looked like wax in hard sun. Light now goes half as far under it, and
@@ -130,6 +130,12 @@ What makes a person himself is in that person's file in `tools/faces/people/`.
    15 mm, and loose wet strands beside the ears. So far only Zhen has it.
 5. **`pack.py`** cuts three sizes, hangs long hair on chains, and writes the
    person's folder in `src/faces/heads/`.
+
+**On a body of the game:** `await Worn.on(hero, 'zhen')` (`src/faces/worn.ts`) puts a
+head on what `create()` made: two sizes, changed by how large it is in the picture.
+`{ close: true }` loads the size for a full face as well, `{ keep: true }` leaves the
+body its own hat, and `cut()` lets the hair hang still when the picture jumps. Try it
+with `?body&who=zhen&close`.
 
 The page's code is in `src/faces/`: skin, eyes, hair, hat, stand-in cloth, light,
 and `sway.ts`, which swings the hair and keeps it off the shoulders.

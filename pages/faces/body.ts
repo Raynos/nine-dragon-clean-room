@@ -2,11 +2,17 @@
 // ?many=8 draws that many of him (for a timing), ?far=3 stands the camera so many metres away.
 import * as THREE from 'three/webgpu';
 import { create, type Hero } from '../../src/hero/hero';
+import type { Outfit } from '../../src/hero/garments';
 import type { HeroState } from '../../src/hero/state';
 import { Worn } from '../../src/faces/worn';
 import { Lights, RIGS } from '../../src/faces/light';
 import { darkPicture } from '../../src/look/dark';
 
+/** as src/duel/body.ts dresses her */
+const HER: { params: Parameters<typeof create>[0]; outfit: Outfit } = {
+  params: { sex: 1, age: 38, height: 1.74, build: -.35, muscle: .5, skin: .32, legRatio: .35 },
+  outfit: { coat: { col: [.12, .026, .075], trim: [.42, .42, .46], hem: .12, flare: .16, sleeve: 1.7, sash: [.03, .026, .036], belt: null }, trousers: [.03, .026, .036], boots: { col: [.03, .026, .036], top: 1.2, sole: .02 }, bracers: null, scarf: null, hat: null, sword: true, hook: false, hair: { col: [.012, .011, .012], style: 'long' } },
+};
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
 const DOES: Record<string, Partial<HeroState> & { speed: number }> = {
@@ -18,8 +24,8 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   renderer.toneMapping = THREE.AgXToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 60), lights = new Lights(renderer, scene, 1024);
-  const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const h = create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
-  if (!ask.has('old')) await Promise.all(people.map((h) => Worn.on(h, 'ren-tao')));
+  const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const h = ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
+  if (!ask.has('old')) await Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close') })));
   const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS };
   const light = (): void => { const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
   light();

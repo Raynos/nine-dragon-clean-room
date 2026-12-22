@@ -47,7 +47,7 @@ test.each(names.flatMap((n) => ['close', 'play', 'far'].filter((s) => existsSync
   console.log(name, size, 'open edges', now.edges, 'above the clothes', now.above, 'highest', (now.most * 1000).toFixed(0), 'mm; points through them', now.through);
   expect(now.edges).toBeGreaterThan(8); // it does end somewhere
   expect(open(name, size, .16).above).toBeGreaterThan(0); // and the check sees an edge that stands too high
-  expect(open(name, size, 0, 3).through).toBeGreaterThan(0);
+  expect(open(name, size, 0, 4).through).toBeGreaterThan(0);
   expect(now.above).toBe(0);
   expect(now.through).toBe(0);
 });

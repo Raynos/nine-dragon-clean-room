@@ -177,6 +177,7 @@ if len(some_) and len(near_):
 grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(*((.86, 1.14) if person.get('style') == 'sides' else (.6, 1.5)))
 gum = step(1.35, 1.7, free[..., 0] / free[..., 1].clip(.01) / np.median(free[cheek][:, 0] / free[cheek][:, 1]))[..., None]
 free = run * grain * (1 - gum) + free * .6 * gum
+shot = colour
 colour = colour * known[..., None] + free * (1 - known[..., None])
 
 # ---- hair on the sheet's temples and skull is not skin: our own strips grow there
@@ -192,7 +193,7 @@ if person.get('style') == 'swept':  # the skin darkens in fingers, not along a l
     scalp = np.maximum(.88 * step(2, 17, swept(pos) + fingers / fingers.std() * 3), step(-92, -104, pos[..., 2]) * step(-58, -34, y + fingers / fingers.std() * 7))
     nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known)  # no painting shows it: plain skin
     colour = colour + (tone['front'] * np.array([.92, .82, .78], np.float32) * grain - colour) * gaussian_filter(nape.astype(np.float32), 4)[..., None]
-if person.get('cards'):  # fine hairs of its own at the hairline, so the ground there darkens late and softly; no painted hair on ears and cheeks
+if person.get('cards') and person['style'] == 'swept':  # fine hairs of its own at the hairline, so the ground there darkens late and softly; no painted hair on ears and cheeks
     lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .06
     scalp = np.maximum(.8 * step(7, 34, swept(pos) + fingers / fingers.std() * 3), step(-94, -112, pos[..., 2]) * step(-52, -24, y + fingers / fingers.std() * 7) * .8) * ~lug
     plain = tone['front'] * np.array([.93, .84, .80], np.float32) * grain
@@ -207,12 +208,19 @@ if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the
         fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 7)
         edge = edge - wavy(pos[..., 0]) + fingers / fingers.std() * 3 - 4
     scalp = step(0, 12, edge) * ~lug
+    if person.get('cards'):  # its own fine hairs make the edge, so the ground darkens late and softly
+        fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 9)
+        scalp = .8 * step(7, 34, behind(pos, line) + fingers / fingers.std() * 3) * ~lug
     # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
     plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
     dim = lug * np.maximum(step(-12, -24, y), step(12, 20, y)) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
     nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known) * ~lug
     over = gaussian_filter(np.maximum(dim, nape).astype(np.float32), 4)[..., None]
     colour = colour * (1 - over) + plain * over
+    # hair of one view that another view sees as skin: a dark smear before the hairline at the temple
+    smear = step(-3, -9, edge) * step(34, 42, y) * step(34, 42, x) * step(.9, .7, gaussian_filter(colour @ [.3, .59, .11], 2) / (tone['front'] @ [.3, .59, .11]))
+    smear = gaussian_filter(smear.astype(np.float32), 5)[..., None]
+    colour = colour * (1 - smear) + plain * smear
 if person.get('style') in ('cropped', 'sides'):  # so short that the painting's own hair is the scalp; ours only where no painting reaches
     scalp = (scalp if person['style'] == 'cropped' else scalp * step(78, 22, y) * step(-92, -104, pos[..., 2])) * (1 - gaussian_filter(known.astype(np.float32), 26))
 scalp = gaussian_filter(scalp.astype(np.float32), 3)
@@ -227,7 +235,15 @@ if person.get('style') in ('cropped', 'sides'):  # the same stubble goes on wher
     if seen.sum() > 500:
         lit = colour @ [.3, .59, .11]
         tone_ = colour[seen & (lit < np.percentile(lit[seen], 40))].mean(0) if person['style'] == 'cropped' else np.median(colour[seen], 0)
+        if person['style'] == 'cropped':  # as dark as the painted hair next to it
+            tone_ = shot[seen & (lit < .5 * (tone['front'] @ [.3, .59, .11]))].mean(0)
         root = tone_ * np.exp(speck / speck.std() * min(.34 if person['style'] == 'cropped' else .4, np.log(colour[seen] @ [.3, .59, .11] + 1e-4).std()))[..., None]
+if person.get('style') == 'cropped':  # the painted hair runs into ours with no skin between them, and the nape in no line
+    rough = np.random.default_rng(6).normal(size=(S, S)).astype(np.float32)
+    rough = sum(gaussian_filter(rough, q) / gaussian_filter(rough, q).std() for q in (3, 9)) / 1.4
+    hairy = step(0, 12, edge + rough * 2) * step(-2, 26, y + 60 + rough * 5 + step(-92, -80, pos[..., 2]) * 60) * ~lug
+    there = step(.55, 1, known)[..., None]
+    root, scalp = shot * there + root * (1 - there), gaussian_filter(hairy.astype(np.float32), 1.5)
 colour = colour * (1 - scalp[..., None] * .97) + root * scalp[..., None] * .97
 
 # ---- the eyes and the inside of the mouth: no painted eyeball on the lids' inner edge

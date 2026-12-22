@@ -190,7 +190,8 @@ for eye in range(2):
 crown = P[used][:, 1].max()
 line = person.get('hairline', 55)
 plain = person.get('style') in ('tied', 'back', 'cropped', 'sides')  # people in the street
-ear = ears(Head(f'{work}/out/{name}-body.npz').P) if plain else np.zeros(len(P), bool)
+tied_cards = person.get('cards') and person.get('style') in ('tied', 'back')
+ear = ears(Head(f'{work}/out/{name}-body.npz').P) if plain and not tied_cards else np.zeros(len(P), bool)
 
 
 def scalp(n, where):
@@ -476,7 +477,7 @@ def drawn(root, tie, rings, off, length=1., rise=.5):
 
 
 # ---- people in the street: hair tied high, combed back, cropped, or only at the sides
-if person.get('style') in ('tied', 'back'):
+if person.get('style') in ('tied', 'back') and not tied_cards:
     high = person['style'] == 'tied'
     tie, n = [0, 76, -152] if high else [0, -40, -186], 300
     root = np.concatenate([scalp(130, lambda c: (side_line(c) > 1) & (side_line(c) < 24)), scalp(n - 130, lambda c: side_line(c) > 20)])
@@ -515,7 +516,7 @@ elif person.get('style') in ('cropped', 'sides'):
     grow(root, down(root) + rng.normal(0, .22, (len(root), 3)), long_, rng.uniform(.16, .26, len(root)), SOLID, 2, off=.1, lift=up_, curl=.25, tip=.25)
 
 cap = None
-if person.get('style') in ('tied', 'back'):  # the shell under them
+if person.get('style') in ('tied', 'back') and not tied_cards:  # the shell under them
     c = P[T].mean(1)
     bare = (side_line(c) > -4) & ~ear[T].any(1)
     ids = np.unique(T[bare])
@@ -547,7 +548,10 @@ if person.get('style') == 'swept' and not person.get('cards'):  # a dark shell u
     cap = dict(pos=q + N[ids] * high[:, None], nrm=N[ids], tan=unit(to - N[ids] * (to * N[ids]).sum(1, keepdims=True)), uv=np.stack([np.full(len(ids), .5), np.clip(there, 0, 1)], 1),
                kind=np.tile([SOLID, 0.], (len(ids), 1)), root=ids, tri=new[T[bare]])
 
-if person.get('cards'):
+if tied_cards:
+    import tied
+    tied.grow(strips, person, P, used, tree)
+elif person.get('cards'):
     import cards
     cards.grow(strips, tree, used, P, N, push)
 
@@ -559,6 +563,8 @@ if person.get('cards'):
     whole['across'] = np.concatenate([s.get('across', np.tile([2, 0, 0, 0], (len(s['many']), 1))) for s in strips])
     for key in ('pos', 'nrm', 'tan', 'uv', 'kind'):
         whole[key] = whole[key].astype(np.float32)
+if tied_cards:
+    whole['fade'] = np.concatenate([s.get('fade', np.ones(len(s['pos']))) for s in strips])
 if cap:  # comes last and is no strip; an even number of points, as the strips have
     odd = len(cap['pos']) % 2
     cap['tri'] = cap['tri'] + len(whole['pos'])

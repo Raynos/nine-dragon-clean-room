@@ -110,7 +110,8 @@
   "upper": 0.05,
   "mouth": 0.955,
   "fold": 1.0,
-  "wings": 0.045
+  "wings": 0.045,
+  "ears": 0.3
  },
  "open": 1.1,
  "pores": 1.6,

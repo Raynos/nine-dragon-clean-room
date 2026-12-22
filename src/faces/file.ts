@@ -75,17 +75,33 @@ function normals(place: Float32Array, index: Uint16Array, same: Uint16Array): Fl
   return n;
 }
 
-/** `turn` also turns the normals with each move; hair and teeth do without. */
-export function geometry(head: Head, name: string, turn: boolean): THREE.BufferGeometry {
+/** Below the jaw the neck goes straight on down instead of widening to the shoulders: the game's bodies have collars, and shoulders of their own. */
+function straight(place: Float32Array, chin: number): void {
+  const from = chin - .010, mid = -.088, size = [0, 0, 0]; // half the width, and how far it reaches back and forward
+  for (let i = 0; i < place.length; i += 3) {
+    if (Math.abs(place[i + 1] - from) > .005 || place[i + 2] > -.030) continue;
+    size[0] = Math.max(size[0], Math.abs(place[i])); if (Math.abs(place[i]) < .02) size[1] = Math.max(size[1], mid - place[i + 2]);
+  }
+  size[2] = Math.max(.044, size[1]);
+  for (let i = 0; i < place.length; i += 3) {
+    if (place[i + 1] > from) continue;
+    const z = place[i + 2] - mid, r = Math.hypot(place[i] / size[0], z / (z < 0 ? size[1] : size[2])); if (r <= 1) continue;
+    const u = Math.min(1, (from - place[i + 1]) / .014), k = 1 + (1 / r - 1) * u * u * (3 - 2 * u); place[i] *= k; place[i + 2] = mid + z * k;
+  }
+}
+
+/** `turn` also turns the normals with each move; hair and teeth do without. `slim`: for a body that has shoulders of its own */
+export function geometry(head: Head, name: string, turn: boolean, slim = false): THREE.BufferGeometry {
   const p = head.file.parts[name], g = new THREE.BufferGeometry();
   if (!p) throw new Error(`This head has no part named ${name}`);
   const data = head.data[p.file];
   const place = places(data, p.place), index = new Uint16Array(data, p.index[0], p.index[1]), same = p.same ? new Uint16Array(data, p.same[0], p.same[1]) : null;
+  if (slim) straight(place, head.file.lips.chin[1] / 1000);
   g.setIndex(new THREE.BufferAttribute(index, 1));
   g.setAttribute('position', new THREE.BufferAttribute(place, 3));
   const small = new Int8Array(data, p.normal[0], p.normal[1]), n = new Float32Array(small.length);
   for (let i = 0; i < n.length; i++) n[i] = small[i] / 127;
-  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(slim && same ? normals(place, index, same) : n, 3));
   if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(data, p.uv[0], p.uv[1]), 2, true));
   const whole = (run: Run, each: number, signed: boolean): THREE.BufferAttribute => {
     const from = signed ? new Int8Array(data, run[0], run[1]) : new Uint8Array(data, run[0], run[1]);

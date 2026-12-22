@@ -14,7 +14,7 @@ def atlas(path):
     x = np.arange(w) + .5
     tiles = []
     for kind, count, diameter in [(FULL, 60, 5.7), (BODY, 58, 3.5), (FINE, 49, 2.6),
-                                  (LOOSE, 39, 1.85), (WISP, 30, 1.55), (BABY, 42, 1.8), (WET, 5, 12.5)]:
+                                  (LOOSE, 39, 1.85), (WISP, 30, 1.55), (BABY, 42, 1.8), (WET, 5, 25.)]:
         tile = np.zeros((h, w, 4))
         baby = kind == BABY
         spread = .018 if kind == WET else [.017, .025, .045, .065, .093, .085][kind]
@@ -29,9 +29,9 @@ def atlas(path):
             u = .5 + .77 * (u - .5)
             if kind == WET:
                 # Five hairs gather twice, with only the middle hair reaching the end.
-                fan = .31 + .62 * np.sin(6.5 * y + .32 * j) ** 2
-                u = .5 + (j - 2) * .185 * fan + .065 * np.sin(13 * y + 4 * j)
-                u += (j - 2) * .065 * y ** 2
+                fan = .56 + .11 * np.sin(7 * y + .23 * j) + .46 * y ** 2
+                u = .5 + (j - 2) * .185 * fan + .022 * np.sin(13 * y + 4 * j)
+                u += (j - 2) * .045 * y ** 2
             start = rng.uniform(.01, .28 if baby else .075 if kind >= FINE else .032)
             if kind == WET:
                 end = [.72, .88, .995, .81, .62][j]

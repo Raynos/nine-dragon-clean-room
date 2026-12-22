@@ -74,6 +74,8 @@ export class Sway {
   private left = 0;
   private readonly head = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
+  /** the way things fall, in the space the hair swings in */
+  readonly down = G.clone();
   constructor(readonly chains: Chain[], readonly ground: Ground | null) {
     this.now = chains.map((c) => c.rest.map((p) => p.clone())); this.was = chains.map((c) => c.rest.map((p) => p.clone()));
   }
@@ -94,7 +96,7 @@ export class Sway {
       now[0].copy(c.rest[0]).applyMatrix4(head); was[0].copy(now[0]);
       for (let i = 1; i < n; i++) {
         d.copy(now[i]).sub(was[i]).multiplyScalar(keep); was[i].copy(now[i]);
-        now[i].add(d).addScaledVector(G, STEP * STEP * .35);
+        now[i].add(d).addScaledVector(this.down, STEP * STEP * .35);
         // wet hair holds the way it was laid, strongly near the head and hardly at the tip
         want.copy(c.rest[i]).applyMatrix4(head); now[i].lerp(want, .16 * (1 - i / n) ** 2.2 + .0015);
       }

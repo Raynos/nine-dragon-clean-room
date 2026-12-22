@@ -295,10 +295,20 @@ def outside(H, P, eyes, was, gap=0.):
     return P
 
 
+def turned_over(first, P, twin):
+    """the person's right side on both sides; the middle line is laid into the middle before, or the face would split there"""
+    P = P.copy()
+    middle = np.abs(first[:, 0]) < .2
+    P[:, 0] -= P[middle, 0][cKDTree(first[middle]).query(first)[1]] * np.exp(-(first[:, 0] / 14) ** 2)
+    left = first[:, 0] >= .2
+    P[left] = P[twin[left]] * [-1, 1, 1]
+    return P
+
+
 def nearer(person, lip):
     """the last small step from the sheet to the approved picture, which outranks it: how much narrower the mouth is, and
     how many millimetres higher the under side of the nose, the lips and the chin stand. Measured, not guessed"""
-    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'top': 0, 'back': 0, 'fold': 0, 'wings': 0} | person.get('nearer', {})
+    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'lug': 74, 'top': 0, 'dome': 0, 'back': 0, 'fold': 0, 'wings': 0} | person.get('nearer', {})
     ys = [-230, -165, lip[152][1], lip[13][1], lip[2][1], lip[168][1], 200]
     up = [0, to['chin'], to['chin'], to['lips'], to['nose'], 0, 0]
 
@@ -335,10 +345,11 @@ def nearer(person, lip):
             q[:, 2] += to['fold'] * front * (.45 * beyond - np.exp(-(far / 2.4) ** 2))
         # a skull so much lower and shorter, for heads whose hair is cropped
         q[:, 1] -= to['top'] * np.clip((q[:, 1] - 45) / 60, 0, 1)
+        q[:, 0] *= 1 - to['dome'] * np.clip((q[:, 1] - 40) / 95, 0, 1) ** 2  # and rounder over the ears, seen from behind
         q[:, 2] += to['back'] * np.clip((-q[:, 2] - 80) / 90, 0, 1) * np.clip((q[:, 1] + 90) / 60, 0, 1)
-        # ears that stand out less
+        # ears that stand out less, from `lug` mm beside the middle on
         x = np.abs(q[:, 0])
-        q[:, 0] = np.sign(q[:, 0]) * np.where((x > 74) & (q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), 74 + (x - 74) * to['ears'], x)
+        q[:, 0] = np.sign(q[:, 0]) * np.where((x > to['lug']) & (q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), to['lug'] + (x - to['lug']) * to['ears'], x)
         return q
     return go
 
@@ -407,6 +418,8 @@ def warp(person, sheet, body, out):
         if person.get('mirror'):  # her left is not in the three-quarter view: it lies as deep as the right, which is
             left = H.P[:, 0] > 2
             P[left, 2] = P[twin[left], 2]
+        if person.get('mirror') == 'whole':  # the view hides that eye altogether: the whole side is the other one, turned over
+            P = turned_over(H.P, P, twin)
         for i, c in enumerate(eyes):
             lids = np.linalg.norm(X[:468] - c, axis=1) < H.radius * 1.35
             eyes[i] = c + .8 * move[:468][lids].mean(0) * [1, 1, 0]
@@ -429,7 +442,11 @@ def warp(person, sheet, body, out):
             calm = X[np.min(np.linalg.norm(X[:, None] - A[None], axis=2), 1) > 7]
             f = Rbf(np.concatenate([A, calm, still]), np.concatenate([B * .8, np.zeros((len(calm) + len(still), 3))]), core=2.5, ease=.5)
             chain.append(f)
-            P = outside(H, P + f(P), eyes, H.P)
+            P = P + f(P)
+            if person.get('mirror') == 'whole':
+                P = turned_over(H.P, P, twin)
+                eyes[np.argmax(eyes[:, 0])] = eyes[np.argmin(eyes[:, 0])] * [-1, 1, 1]
+            P = outside(H, P, eyes, H.P)
     t.look(P, eyes)
     t.report(P)
     lip = at(t.pins, P)
