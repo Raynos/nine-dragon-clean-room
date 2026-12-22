@@ -64,12 +64,19 @@ export class Hud {
     mmo.on((n) => this.note(n)); void o.ground?.().then((x) => { this.compass.ground = this.map.ground = x; });
   }
 
+  private stopped = false;
   private slot(id: WayId): void {
     if (id === ('rise' as WayId)) this.bar.append(h('span', 'mmo-gap'));
     const art = h('span', 'mmo-art'), key = h('kbd'), count = h('em'), tag = h('b', 'mmo-tag'), root = h('div', 'mmo-slot', art, count, key, tag); this.bar.append(root); this.slots.push({ id, tag, root, art, key, count, was: '' });
   }
 
+  /** The page goes on without this screen: windows shut, no key heard, nothing of it left in the page. Before the next one is made */
+  stop(): void {
+    if (this.stopped) return; this.stopped = true; for (const w of [this.bag, this.shop, this.quests]) w.stop(); this.map.shut(); this.fight = null; this.root.remove(); document.body.classList.remove('mmo-on', 'has-mmo');
+  }
+
   draw(dt: number, g: Seen, now: Now): void {
+    if (this.stopped) return;
     if (!this.heard.has(g.fight)) { this.heard.add(g.fight); g.fight.on((e) => { if (this.fight === g.fight) this.hears(e, g); }); }
     if (this.fight !== g.fight) { this.fight = g.fight; this.over.clear(); this.target.clear(); }
     if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) { this.over.clear(); this.signs.clear(); } this.map.shut(); }

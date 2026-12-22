@@ -14,12 +14,13 @@ const ROW = 6;
 
 export class Bag {
   readonly root = h('section', 'mmo-bag'); on = false;
-  private at: number | null = null; private readonly worn = h('div', 'mmo-doll'); private readonly grid = h('div', 'mmo-grid'); private readonly card = h('div', 'mmo-card'); private readonly count = h('span'); private readonly purse = h('footer');
+  private at: number | null = null; private readonly worn = h('div', 'mmo-doll'); private readonly grid = h('div', 'mmo-grid'); private readonly card = h('div', 'mmo-card'); private readonly count = h('span'); private readonly purse = h('footer'); private readonly ends = new AbortController();
   constructor(private readonly mmo: Mmo, private readonly o: { who: string; name: string; health: () => number; still: ((on: boolean) => void) | null; closes: () => readonly string[] }) {
     const shut = h('button', 'mmo-x', 'Close'); shut.type = 'button'; shut.addEventListener('click', () => this.turn(false));
     this.root.setAttribute('role', 'dialog'); this.root.setAttribute('aria-label', 'Bag'); this.root.append(h('header', '', h('strong', '', o.name), this.count, shut), this.worn, h('div', 'mmo-found', this.grid, this.card), this.purse);
-    addEventListener('keydown', (e) => this.key(e), true); addEventListener('keyup', (e) => { if (this.on) e.stopPropagation(); }, true);
+    const how = { capture: true, signal: this.ends.signal }; addEventListener('keydown', (e) => this.key(e), how); addEventListener('keyup', (e) => { if (this.on) e.stopPropagation(); }, how);
   }
+  /** for good: shut if it is open, and it hears no key any more */ stop(): void { this.turn(false); this.ends.abort(); }
   /** nothing happens as long as nobody holds the game still for it, or there is no bag */
   turn(on = !this.on): void {
     if (on === this.on || (on && (!this.o.still || !this.mmo.room))) return; this.on = on; this.root.classList.toggle('on', on); this.o.still?.(on); if (!on) return; this.at = this.mmo.bag[0]?.id ?? Object.values(this.mmo.worn)[0]?.id ?? null; this.fill();

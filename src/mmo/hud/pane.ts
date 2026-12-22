@@ -10,13 +10,13 @@ export type Hold = ((on: boolean) => void) | null;
 export abstract class Pane {
   readonly root: HTMLElement; on = false; protected at: string | null = null; protected tab = 0;
   protected readonly head = h('strong'); protected readonly under = h('span'); private readonly tabs = h('nav'); private readonly list = h('div', 'mmo-list'); private readonly card = h('div', 'mmo-card'); protected readonly foot = h('footer');
-  private rowsNow: readonly Row[] = []; private actsNow: readonly Act[] = []; private static open: Pane | null = null;
+  private rowsNow: readonly Row[] = []; private actsNow: readonly Act[] = []; private static open: Pane | null = null; private readonly ends = new AbortController();
 
   /** `still`: holds the game and frees the mouse. Null: then it never opens. `closes`: its own keys */
   constructor(label: string, private readonly still: Hold, private readonly closes: () => readonly string[]) {
     const shut = h('button', 'mmo-x', 'Close'); shut.type = 'button'; shut.addEventListener('click', () => this.turn(false));
     this.root = h('section', 'mmo-pane', h('header', '', h('div', '', this.head, this.under), this.tabs, shut), this.list, this.card, this.foot); this.root.setAttribute('role', 'dialog'); this.root.setAttribute('aria-label', label);
-    addEventListener('keydown', (e) => this.key(e), true); addEventListener('keyup', (e) => { if (this.on) e.stopPropagation(); }, true);
+    const o = { capture: true, signal: this.ends.signal }; addEventListener('keydown', (e) => this.key(e), o); addEventListener('keyup', (e) => { if (this.on) e.stopPropagation(); }, o);
   }
   /** the lists there are, by name */ protected abstract names(): readonly string[];
   protected abstract rows(): readonly Row[];
@@ -28,6 +28,7 @@ export abstract class Pane {
     if (on === this.on || (on && (!this.still || Pane.open))) return; this.on = on; Pane.open = on ? this : null; this.root.classList.toggle('on', on); this.still?.(on);
     if (on) { this.tab = 0; this.at = null; this.opens(); this.fill(); } else this.shuts();
   }
+  /** for good: shut if it is open, and it hears no key any more */ stop(): void { this.turn(false); this.ends.abort(); }
   private key(e: KeyboardEvent): void {
     if (!this.on) return; e.stopPropagation(); if (e.metaKey || e.ctrlKey) return; e.preventDefault(); if (e.repeat && !e.code.startsWith('Arrow')) return;
     if (e.code === 'Escape' || this.closes().includes(e.code)) { this.turn(false); return; }

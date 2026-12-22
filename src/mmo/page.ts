@@ -11,14 +11,15 @@ const grounds = import.meta.glob<{ default: () => Ground | Promise<Ground> }>('.
 
 /** what a beat says of itself (pages/one/types.ts, Playing) */
 interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ readonly to?: Vec | null; /** where the next enemies come from, until they are there */ readonly comes?: Vec | null; use?(): { at: Vec } | null }
-export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void }
+export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void; /** takes this screen out of the page for good; call it before the next `mmoPage` */ stop(): void }
 
 export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: HTMLElement; menu: () => void; still?: (on: boolean) => void }): MmoPage {
   const under = grounds[`./grounds/${o.mission}.ts`], mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still, ground: under ? async () => (await under()).default() : undefined });
   return {
-    mmo, hud,
+    mmo, hud, stop: () => hud.stop(),
     draw(dt, game, beat, show) {
-      hud.draw(dt, game, { show, hands: beat?.hands ?? 'all', to: beat?.to ?? beat?.use?.()?.at ?? null, comes: beat?.comes ?? null });
+      // (in the open city what he can press here is no goal: it has a sign of its own)
+      hud.draw(dt, game, { show, hands: beat?.hands ?? 'all', to: beat?.to ?? (o.mission ? beat?.use?.()?.at : null) ?? null, comes: beat?.comes ?? null });
     },
   };
 }
