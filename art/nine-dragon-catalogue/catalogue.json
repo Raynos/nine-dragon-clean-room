@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:29:06.571079+00:00",
+  "updated": "2026-12-22T09:32:12.702968+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17682,10 +17682,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-charter-stationery-shopfront-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.arched-masonry-sash",
@@ -25384,10 +25387,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-joinery-pinned-trestle-bench",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry"
+      ]
     },
     {
       "id": "ultra-willow-lane-carpentry.scallop-pull-drawer",
@@ -29579,10 +29585,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry"
+      ]
     },
     {
       "id": "ultra-blue-heron-laundry.open-weave-carry-hamper",
@@ -30428,6 +30437,59 @@
     }
   ],
   "packs": [
+    {
+      "name": "Taiping Ward • Willow Joinery No. 08 trestle bench",
+      "desc": "Original-fit carpentry workbench with hand-rubbed oiled grain, six true chamfered working bores, walnut bowtie repairs, a pinned stretcher, shaped raked legs and old oxblood apron with shop brass. Three validated geometric tiers, fresh proof and exact same-camera donor comparison. No gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-joinery-pinned-trestle-bench",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-joinery-pinned-trestle-bench-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-joinery-pinned-trestle-bench-2.webp",
+        "previews/ultra-willow-joinery-pinned-trestle-bench-3.webp",
+        "previews/ultra-willow-joinery-pinned-trestle-bench-4.webp",
+        "previews/ultra-willow-joinery-pinned-trestle-bench-5.webp",
+        "previews/ultra-willow-joinery-pinned-trestle-bench-6.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town • Indigo Fold 08 wash-day linens",
+      "desc": "Exact original-envelope draped cotton linens: woven swallow stripes, sage checks and rust bands. Genuine continuous curved rail sleeves with air inside, individually modeled damp fringe and tactile sashiko mending. Three GLB tiers, editable source and matched native original proof. Courtyard and rack are staging only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-2.webp",
+        "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-3.webp",
+        "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-4.webp",
+        "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-5.webp",
+        "previews/ultra-rooftop-town-indigo-fold-river-stripe-linens-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Red Charter • Taiping Stationery Shopfront",
+      "desc": "A lantern-free carved stone and oxblood timber storefront with actual clear display glazing, stocked parchment-and-ink shelves, physically inward-set door and tested open aisle. Three verified GLB tiers retain the exact donor envelope, with editable source and matched original near-source replay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-charter-stationery-shopfront-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-red-charter-stationery-shopfront-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-charter-stationery-shopfront-v2-2.webp",
+        "previews/ultra-red-charter-stationery-shopfront-v2-3.webp",
+        "previews/ultra-red-charter-stationery-shopfront-v2-4.webp",
+        "previews/ultra-red-charter-stationery-shopfront-v2-5.webp"
+      ]
+    },
     {
       "name": "Black Reed 04 Landing Grille · Eighteen Steps",
       "desc": "Metric black-basalt wall trim, seven closed-profile angled louvers, true screen openings, bronze edge and stamped enamel. Three verified LODs preserve the historic recess and centre marker, with in-context masonry fit and exact original matched-camera proof. Decorative only.",
@@ -50288,6 +50350,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Sky Docks · Quay Seven Stores",
+      "desc": "Five verified near-detail GLBs on an original suspended dock: cargo crane, sling stand, rope coils, stores cage and crate cradle. The stage confirms a shared deck datum and disjoint prop bounds from three viewpoints. Static art test; not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/sky-docks-quay-seven-stores-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/sky-docks-quay-seven-stores-overlook.webp",
+          "label": "High overlook: all five real GLBs"
+        },
+        {
+          "path": "previews/sky-docks-quay-seven-stores-loading-line.webp",
+          "label": "Dock-level opposite view"
+        },
+        {
+          "path": "previews/sky-docks-quay-seven-stores-joinery.webp",
+          "label": "Detail: crate lashings and open cage mesh"
+        }
+      ]
+    },
     {
       "name": "Cloud Terrace · Rain Above the City",
       "desc": "Five near-detail GLBs staged on a summit terrace: Blue Crown pavilion, Three Winds cypress, Rainscript basin, Copper Dusk lantern and Cloud Harbor glazing. Matched stage under late sun and blue hour; all five meet the floor datum without overlapping bounds. Not gameplay or a new asset count.",
