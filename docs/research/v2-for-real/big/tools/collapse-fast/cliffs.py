@@ -20,7 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 MUST = 1/3, 1.      # the coordinator's rule: more than this over air, or more MPa than this, has to be mended before the district opens
 SAG, ENOUGH, FAR, N = .6, .5, 12., 9
-OWED = {r'rise\..*\.st_heel\d+': 'cast into a slot in the cliff, 2 m deep and a storey high. What the slot rests on is a sum the stairs helper owes'}      # neither fine nor a fault. Out of here as soon as the drawing says bolts= or cliff=
+OWED = {r'rise\..*\.st_heel\d+': 'cast into a slot in the cliff. The stairs helper has summed the slots: 0.28 of 0.4 MPa at worst, one full storm, big blocks (894cce35)'}      # neither fine nor a fault. That sum holds for the drawing of 894cce35: a heel that moves or gets a shallower slot needs a new one
 SIDE = ('raker', 'anchor', 'truss', 'flight', 'stair', 'ground', 'archfoot')
 
 
@@ -101,7 +101,7 @@ def main(folder, out=None, storm=None, before=None, like=None):
     if storm and name not in os.path.basename(storm): sys.exit(f'the run {storm} does not hold the id of this city, {name}, in its name')
     L = look(P, lambda x, z: height(x, z)[0], loads(P), pushed(storm) if storm else {i: k for i, k in pushed(like).items() if k > 0} if like else None)
     feet = sum('rock' in (q.get('on') or ()) and q['kind'] not in SIDE and not any(q.get(k) for k in ('peg', 'pend', 'seg', 'ends3', 'ends')) for q in P); print(f'city {name}: {feet} feet and bases on rock looked at, of {len(P)} pieces'+(f'. Loads of feet with the same name are those of {os.path.basename(os.path.abspath(like))}, so of an older drawing' if like else ''))
-    for what, sel in (('OVER, part of it hangs over air', lambda q: not q['bolted'] and q['over'] > 0 and not q['span'] and not q['owed']), ('NEAR, wholly on rock but too near the edge for its load', lambda q: not q['bolted'] and not q['over'] and q['near'] and not q['owed']), ('SPAN, from bank to bank', lambda q: not q['bolted'] and q['span'] and not q['owed']), ('SLOT, a sum is owed', lambda q: not q['bolted'] and bool(q['owed'])), ('BOLTED, only counted', lambda q: q['bolted'])):
+    for what, sel in (('OVER, part of it hangs over air', lambda q: not q['bolted'] and q['over'] > 0 and not q['span'] and not q['owed']), ('NEAR, wholly on rock but too near the edge for its load', lambda q: not q['bolted'] and not q['over'] and q['near'] and not q['owed']), ('SPAN, from bank to bank', lambda q: not q['bolted'] and q['span'] and not q['owed']), ('SLOT, summed by the stairs helper and not checked here', lambda q: not q['bolted'] and bool(q['owed'])), ('BOLTED, only counted', lambda q: q['bolted'])):
         l = [q for q in L if sel(q)]; print(f"\n{what}: {len(l)}, {dict(collections.Counter(q['own'] for q in l))}; more than a third over: {sum(q['over'] > 1/3 for q in l)}"); [print('  ', say(q)) for q in l[:12 if what[0] in 'ON' else 4]]
     must = [q for q in L if not q['bolted'] and not q['span'] and not q['owed'] and (q['over'] > MUST[0] or q['hold'] > MUST[1])]; print(f'\nMEND BEFORE THE DISTRICT OPENS, more than a third over air or more than {MUST[1]:.0f} MPa: {len(must)}'); [print('  ', say(q)) for q in must]
     if before:
