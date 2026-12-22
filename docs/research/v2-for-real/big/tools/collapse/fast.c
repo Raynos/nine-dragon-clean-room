@@ -144,7 +144,7 @@ static double judge(const double *q, const double *l, int flag, int *why) {
   double N = q[0], A = l[4], u = 0; *why = 0; int foot = flag&4;
   if (N < 0 && foot) return 0;
   if (N >= 0) { u = N/(l[0]*A); *why = 1; } else if (l[1] > 0) { u = -N/(l[1]*A); *why = 2; } else { u = 9; *why = 2; }
-  if (foot) { if (!(flag&1) && u > .02) { double a = fmax(l[6]-2*fabs(q[4])/N, 0)*fmax(l[5]-2*fabs(q[5])/N, 0), x = a > 1e-9 ? fmin(N/(l[0]*a), 9) : 9; if (x > u) { u = x; *why = 4; } } return u; }
+  if (foot) { if (!(flag&1) && u > .02) { double a = fmax(l[6]-2*fabs(q[4])/N, 0)*fmax(l[5]-2*fabs(q[5])/N, 0)*fmin(1, A/(l[5]*l[6])), x = a > 1e-9 ? fmin(N/(l[0]*a), 9) : 9; if (x > u) { u = x; *why = 4; } } return u; }
   double V = hypot(q[1], q[2]) + (flag&1 ? 0 : fabs(q[3])/(flag&2 ? .25*hypot(l[5], l[6]) : .4*fmin(l[5], l[6]))); double vc = l[2]*A + l[3]*fmax(N, 0); { double x = V/(vc+1e-6); if (x > u) { u = x; *why = 3; } }
   if (!(flag&1)) { double x; if (l[1] > 0) x = both(N, q[4], l[6], q[5], l[5], A, l[0], l[1]); else { double c1 = bend(N, A, l[6], l[0], 0), c2 = bend(N, A, l[5], l[0], 0); x = c1 > 0 && c2 > 0 ? hypot(q[4]/c1, q[5]/c2) : 0; } if (x > u) { u = x; *why = 4; } }
   return u; }

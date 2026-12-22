@@ -507,6 +507,10 @@ were done again.
   feet of a building, so the two feet of an arch or a leaning frame cancel out.
   Until that is mended, check each resting foot by hand: sideways over 0.6 of
   down is a fail.
+- **Round walls of straight pieces: the wall itself.** Neighbours overlap at
+  each corner. What stands or ends there is counted once, but the wedge is still
+  part of both pieces: about thickness / (2 x outer radius) too much area and
+  weight. Draw each piece as long as the middle of the wall, and it goes away.
 - **A street nobody named.** Half a street full is only asked for decks and
   houses that carry the same `street`.
 - **Small blocks in walls and beams.** A joint is judged alone, so a wall with

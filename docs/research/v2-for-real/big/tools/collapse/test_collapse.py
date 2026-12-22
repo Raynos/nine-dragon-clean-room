@@ -53,4 +53,14 @@ c0, r0, s = run(street()); c1, r1, s = run(street(live=4, weight=4.3)); ok('says
 ok('half a street bends the post more once its people can leave', post(c1, r1) > 1.25*post(c0, r0), f'{100*post(c0, r0):.0f}% and {100*post(c1, r1):.0f}%')
 c2, r2, s = run(street(live=4)); ok('says so when the people of a street count twice', any('people count twice' in e for e in c2.err))
 c, r, s = run(turned(street(live=4, weight=4.3))); ok('a street turned by 30 degrees gives the same', abs(post(c, r)/post(c1, r1)-1) < .02, f'{100*post(c, r):.1f}% and {100*post(c1, r1):.1f}%')
+# a round wall of straight pieces: they overlap at every corner, and what stands there must not count twice
+# (an end let into a corner is a wedge, so its joint counts about a tenth too small; never too large)
+def ring(b, tag, r0, r1, y0, H, n=24, edge=False, wd=None, kind='wall'):
+    for i in range(n):
+        a = 2*np.pi*(i+(0 if edge else .5))/n; rm = (r0+r1)/2; b.add(kind, f'{tag}{i}', foot=(np.cos(a)*rm, y0, np.sin(a)*rm), size=(wd or 2*r1*np.tan(np.pi/n)*1.002, H, r1-r0), yaw=90-np.degrees(a), group='t')
+def share(c, A, B, true): I = np.array([p['id'] for p in c.pieces]); a, b = I[c.pc[c.ja]], I[c.pc[c.jb]]; s = np.char.startswith; return c.area[c.outer & ~c.lean & (s(a, A) & s(b, B) | s(a, B) & s(b, A))].sum()/true
+T = np.tan(np.pi/24)
+for ft in (1., 2., 3.):      # radius 40, the outer wall 5 m thick below and 3 m above, inside walls let 0.3 m into the corners
+    b = fooled.flat('tapering tower', wind=0); ring(b, 'raft', 24, 43, 0, 3, kind='foundation'); [ring(b, f'out{q}', 35, 35+t, 3+20*q, 20) for q, t in enumerate((5, 4, 3))]; e = 35/np.cos(np.pi/24)+.3; ring(b, 'fin', e-9, e, 3, 60, edge=True, wd=ft); c = core.City(b.d)
+    S = [share(c, 'fin', 'out', 24*ft*60), share(c, 'out0', 'raft', 24*T*(40**2-35**2))]+[share(c, f'out{q}', f'out{q+1}', 24*T*((39-q)**2-35**2)) for q in (0, 1)]; ok(f'round tower, inside walls {ft:g} m thick: every joint counted once', all(.85 < x < 1.05 for x in S), ' '.join(f'{x:.2f}' for x in S))
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

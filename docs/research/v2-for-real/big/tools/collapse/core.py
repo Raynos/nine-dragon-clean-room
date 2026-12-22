@@ -407,6 +407,29 @@ class City:
                     if x not in seen and (part[self.pc == x] < 1).any(): seen.add(x); self.err.append(f"{self.pieces[x]['id']} is drawn in the same place as {self.pieces[y]['id']}: what they share is counted once")
                 if len(seen) > 20: break
 
+    def _once(self, a, b, f, p, w1, w2, ar, sink, ok, grid=16):
+        """Where two pieces overlap, as straight pieces of a round wall do at every corner, both touch the same strip of a third. That strip is one joint, not two: it is shared out."""
+        c = self.near; cls = np.where(self.isground, -1, np.where(self.bkind == self.kid['shell'], 1, np.where(self.bkind == self.kid['truss'], 2, 0))); m = (c['sink'] > .02) & (cls[c['a']] == cls[c['b']]) & (self.part[c['a']] == 1) & (self.part[c['b']] == 1); n = self.nb
+        if not m.any() or not len(a): return w1, w2, ar, p
+        A, B = c['a'][m].astype('i8'), c['b'][m].astype('i8'); x, y = np.concatenate([A, B]), np.concatenate([B, A]); o = np.argsort(x, kind='stable'); y = y[o]; at = np.zeros(n+1, 'i8'); np.add.at(at, x+1, 1); at = np.cumsum(at)
+        J = np.flatnonzero(ok); a, b = a.astype('i8'), b.astype('i8'); half, u = (np.arange(grid)+.5)/grid-.5, []
+        for me, it in ((a, b), (b, a)):                                     # the joints of block `it`, and which of them have partners that overlap
+            key = it[J]*n+me[J]; o = np.argsort(key, kind='stable'); ks, kj = key[o], J[o]; cnt = at[me[J]+1]-at[me[J]]
+            for lo in np.split(np.arange(len(J)), np.flatnonzero(np.diff(np.cumsum(cnt)//4000000))+1):
+                j = np.repeat(J[lo], cnt[lo]); q = np.repeat(at[me[J[lo]]]-np.concatenate([[0], np.cumsum(cnt[lo])[:-1]]), cnt[lo])+np.arange(len(j)); want = it[j]*n+y[q]; i, e = np.searchsorted(ks, want, 'left'), np.searchsorted(ks, want, 'right'); z = np.flatnonzero(e > i)
+                for t in range(int((e-i).max(initial=0))): v = z[i[z]+t < e[z]]; u.append(np.stack([j[v], kj[i[v]+t], np.full(len(v), int(it is a))], 1))
+        u = np.concatenate(u) if u else np.zeros((0, 3), 'i8'); u = u[u[:, 0] != u[:, 1]]; u = u[np.abs((f[u[:, 0], 0]*f[u[:, 1], 0]).sum(1)) > .9]
+        hit, at_ = np.unique(u[:, 0], return_inverse=True)
+        if not len(hit): return w1, w2, ar, p
+        G1, G2 = np.meshgrid(half, half, indexing='ij'); G1, G2 = G1.ravel(), G2.ravel(); over = np.ones((2, len(hit), grid*grid), 'f4')
+        for q in np.array_split(np.arange(len(u)), len(u)//20000+1):
+            j, k = u[q, 0], u[q, 1]; pts = (p[j]-p[k])[:, None]+f[j, 1][:, None]*(G1*w1[j, None])[:, :, None]+f[j, 2][:, None]*(G2*w2[j, None])[:, :, None]; inn = lambda v, w: np.abs(np.einsum('ngk,nk->ng', pts, v)) <= w[:, None]
+            np.add.at(over, (u[q, 2], at_[q]), inn(f[k, 1], w1[k]/2) & inn(f[k, 2], w2[k]/2) & inn(f[k, 0], (np.abs(sink[k])+np.abs(sink[j]))/2+.1))
+        g = 1/(over[0]*over[1]); s = g.mean(1); w1, w2, ar, p = w1.copy(), w2.copy(), ar.copy(), p.copy(); P0 = p[hit].copy()
+        for G, w, k in ((G1, w1, 1), (G2, w2, 2)):                          # it moves to the middle of what is left, and gets as narrow as that is
+            mid = (g*G).sum(1)/g.sum(1); wide = np.sqrt(12*(g*(G-mid[:, None])**2).sum(1)/g.sum(1)+1/grid**2); P0 += f[hit, k]*(mid*w[hit])[:, None]; w[hit] *= np.minimum(np.minimum(wide, 1), 1-2*np.abs(mid))
+        p[hit] = P0; ar[hit] *= s; return w1, w2, ar, p
+
     def structures(self, on):
         """Blocks that hold together: cast together, or of one name and joined. A shared name alone joins nothing."""
         g = self.pgroup[self.pc]; a, b = self.ja, self.jb; m = on & ~self.earth & ~self.lean & ((self.jt == 0) | ((g[a] >= 0) & (g[a] == g[b]))); n, lab = connected_components(csr_matrix((np.ones(m.sum(), 'i1'), (a[m], b[m])), (self.nb, self.nb)), False); return n, lab
@@ -450,7 +473,7 @@ class City:
         nob = anchor & (soft[a] | soft[b]) & ~firm[a]
         for x in np.setdiff1d(pc[b[nob & up & (f[:, 0, 1] > 0)]], pc[b[anchor & ~nob & ~gb]]): self.err.append(f"{self.pieces[x]['id']}: bolts do not hold in soil or made ground, so it only rests there. Take it down to rock")
         anchor &= ~nob; keep[anchor] = True; t[anchor] = 0; bolt |= anchor & (ga | gb); foot &= ~bolt
-        k = keep; a, b, f, t, pj, w1, w2, ar, sink, ea, foot, bolt, lean, pocket, up = (x[k] for x in (a, b, f, t, pj, w1, w2, ar, sink, ea, foot, bolt, lean, pocket, up))
+        k = keep; a, b, f, t, pj, w1, w2, ar, sink, ea, foot, bolt, lean, pocket, up = (x[k] for x in (a, b, f, t, pj, w1, w2, ar, sink, ea, foot, bolt, lean, pocket, up)); w1, w2, ar, pj = self._once(a, b, f, pj, w1, w2, ar, sink, ~lean & (self.bkind[a] != cable) & (self.bkind[b] != cable))
         # joints inside pieces
         q = self.inner; ia, ib, ax = q[:, 0].astype('i4'), q[:, 1].astype('i4'), q[:, 2].astype('i4'); k = ~(held[ia] & held[ib]) & ~(soft[ia] & (ax != 1)); q, ia, ib, ax = q[k], ia[k], ib[k], ax[k]; m = len(q); R = self.rot[ia]; fi = np.zeros((m, 3, 3)); r = np.arange(m)
         ax = np.where(ax == 3, 0, ax); fi[:, 0] = R[r, :, ax]; fi[:, 1] = R[r, :, (ax+1) % 3]; fi[:, 2] = R[r, :, (ax+2) % 3]; z = held[ib]; ia[z], ib[z] = ib[z].copy(), ia[z].copy(); fi[z, 0] *= -1
