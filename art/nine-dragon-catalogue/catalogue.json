@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:19:31.069573+00:00",
+  "updated": "2026-12-22T08:23:33.030698+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3336,10 +3336,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype source; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-millscale-07-cast-stock-cooling-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "pump-cathedral.monumental-pump-housing",
@@ -5861,10 +5864,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-sound-recording-booth-window",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound"
+      ]
     },
     {
       "id": "studio-nine.studio-reception",
@@ -6545,10 +6551,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-blue-crown-pavilion-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline"
+      ]
     },
     {
       "id": "cloud-terrace.upper-garden-tree",
@@ -19944,10 +19953,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.curved-embroidered-red-robe",
@@ -26524,10 +26536,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-morning-fare-car04-ticket-pocket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage"
+      ]
     },
     {
       "id": "ultra-through-tower-carriage.openwork-rack",
@@ -30158,6 +30173,102 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Terrace • Blue Crown 19 hilltop pavilion",
+      "desc": "Open exact-fit original overlook shelter with 392 genuine lapped blue-celadon roof tiles, joined chestnut rafters, copper hips, stone footings, and two hollow bronze windbells. An unchanged direct Above the Cloudline donor is paired in three native WebGL camera setups. Three independently verified rigid LODs; scenery and tile terrace serve as evidence only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-blue-crown-pavilion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-2.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-3.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-4.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-5.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-6.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-7.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-8.webp",
+        "previews/ultra-cloud-terrace-blue-crown-pavilion-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Studio Nine • Amber Sound No. 09 booth window",
+      "desc": "Original-fit rounded walnut observation window with two physically separate sloped panes, burnished brass liners, a slotted passive intercom and engraved registration plates. Three verified LODs, editable geometry/materials and native proof. No stage props, optics certification or gameplay included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-amber-sound-recording-booth-window",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-amber-sound-recording-booth-window-1.webp",
+      "morePreviews": [
+        "previews/ultra-amber-sound-recording-booth-window-2.webp",
+        "previews/ultra-amber-sound-recording-booth-window-3.webp",
+        "previews/ultra-amber-sound-recording-booth-window-4.webp",
+        "previews/ultra-amber-sound-recording-booth-window-5.webp",
+        "previews/ultra-amber-sound-recording-booth-window-6.webp"
+      ]
+    },
+    {
+      "name": "Millscale 07 | Cast Stock Cooling Rack",
+      "desc": "Four actual open bays in a soot-aged shop rack with seated cast rings and solid blanks, crossed rear steel, rubbed shelf edges and a supported inventory plaque. Exact FW07 socket and original distributed donor proof. Three visual LODs; art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-millscale-07-cast-stock-cooling-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-2.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-3.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-4.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-5.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-6.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-7.webp",
+        "previews/ultra-millscale-07-cast-stock-cooling-rack-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Moon Peony Opera Crowns · Black Lotus",
+      "desc": "Two sculpted opera crowns in contrasting kingfisher-blue and cinnabar enamel, with physical silk pendants and rear saddle rests. Same original tall and low floor placements. Three verified GLBs, proven exact source-split comparison and actual wardrobe proof. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-peony-opera-crowns-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-peony-opera-crowns-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-peony-opera-crowns-v2-2.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-3.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-4.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-5.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-6.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-7.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-8.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-9.webp",
+        "previews/ultra-moon-peony-opera-crowns-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Morning Fare / Car 04 • Through-Tower ticket pocket",
+      "desc": "Original-fit smooth leather gusset with raised flax saddle stitching, real open pocket, and independently curled fictional transfer. Three verified LODs and exact same-camera and carriage placement comparison with archived tablet and handrail return.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-morning-fare-car04-ticket-pocket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-through-tower-morning-fare-car04-ticket-pocket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-morning-fare-car04-ticket-pocket-v2-2.webp",
+        "previews/ultra-through-tower-morning-fare-car04-ticket-pocket-v2-3.webp"
+      ]
+    },
     {
       "name": "Kite Village • Swallow Index No. 15 craft-pattern cabinet",
       "desc": "Same-fit oxblood-lacquered craft cabinet with a deep fixed-open drawer, hollow rolled bronze bails, carved bracket feet and folded swallow patterns. Three verified LODs and editable source with six authentic proof views. Workshop context is not packaged.",
@@ -48352,6 +48463,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Taiping Ward · Blue Heron Wash Court",
+      "desc": "Five actual near-detail GLBs in a standalone wash court: enamel basin, cedar reel, water-jug rack, and Moonbridge laundry frame and linen. Three 1440×900 Three.js camera views test scale, mounting and material contrast. Not gameplay and not counted as a new model or target.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/taiping-blue-heron-wash-court-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/taiping-blue-heron-wash-court-architecture.webp",
+          "label": "Five near-detail GLBs together in a procedural wash court"
+        },
+        {
+          "path": "previews/taiping-blue-heron-wash-court-laundry.webp",
+          "label": "Under the overhang: laundry assembly and water-jug rack"
+        },
+        {
+          "path": "previews/taiping-blue-heron-wash-court-craft.webp",
+          "label": "Painted swallows and the open-spoke cedar winding reel"
+        }
+      ]
+    },
     {
       "name": "Throat’s Foot · Waiting Bay",
       "desc": "Four original standalone remasters together: Daybreak panels, Jade Transfer bench, Jade Drip lamp, and Juniper rail. Three 1440×900 Three.js camera views; props sit on the floor or within 0.5 mm of the host wall, with no overlapping bounds. The artwork is standalone, not gameplay, and adds no model or target counts.",
