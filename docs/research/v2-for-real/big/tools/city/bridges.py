@@ -62,7 +62,7 @@ def spur_bridges(LAN,PL,PX,PZ):
 # ==== the great arch: two trussed steel ribs from rock to rock over the gorge, a street with homes on its back ==============
 # The ribs follow the line of thrust for the deck, the homes and their own weight. They spring from the shelf at -70 in the west and at -58 in the east, each cast into a block of concrete in the rock.
 # Each rib and the posts above it lie in one leaning plane: 7.6 m either side of the street's middle at the deck, 14.2 m at the feet. An arch 148 m high on feet 15 m apart sways; on feet 28 m apart it does not. Seen from the start the outline is the same
-AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-120.5,-70.,106.,-58.; FOOTH,FOOTW=16.,12.      # how far the blocks under the feet go down from the end of the rib, and how wide each is
+AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-120.5,-70.,106.,-58.; FOOTH,FOOTW=19.,12.      # how far the blocks under the feet go down from the end of the rib, and how wide each is
 ARW,ABR,AXR,APR=4.6,2.6,2.2,2.4      # rib width, strut side, diagonal, post. The houses on the street raise the side wind from 50 to 81 MN: ribs 3.6 wide with diagonals of 1.7 fell under it
 APOST=[-156.,-137.,-103.5,-80.5,-57.5,-34.5,-11.5,11.5,34.5,57.5,80.5,117.5,139.,160.]      # where the posts stand. The outer ones keep clear of the edges of the cliffs, so that no foot goes far down
 ADK=[-177.,*[float(x) for x in np.arange(-149.5,162,23.)],176.]                                 # the joints between the lengths of deck
@@ -87,13 +87,13 @@ def foot_on(x,z,w,d,sink=.3):
     """how deep a foot of this size must go to lie wholly on the hill"""
     return min(float(ground(x+u*w/2,z+v*d/2)) for u in (-1,-.5,0,.5,1) for v in (-1,-.5,0,.5,1))-sink
 def longarch(z=AZ,deck=ADECK,w=20):
-    und=AUND; inn=[x for x in APOST if AX0+4<x<AX1-4]; c=dict(g='arch',dist=17); st=(.33,.085,.055); dark=(.17,.10,.08); SHOE=4.      # the shoe is 4 m high
+    und=AUND; inn=[x for x in APOST if AX0+4<x<AX1-4]; c=dict(g='arch',dist=17); st=(.33,.085,.055); dark=(.17,.10,.08); SHOE,SOLE=4.,3.      # the shoe is 4 m high. Under it a steel sole, 3 m, covers the whole block: the thrust comes in 22 degrees off upright and pushes 119 MN sideways, too much shear for the concrete right under the shoe (57 m2, 2.1 MPa)
     ax,ay,H=thrust(AX0,AY0,AX1,AY1,ACROWN,lambda a:adep(a)*ARW*10,[(x,(lambda y,a=(APOST[k-1]+x)/2,b=(APOST[k+1]+x)/2:((b-a)*(2.8*20*5+5*20*.5)+ahome(a,b))/2+APR*APR*10*max(0,und-y))) for k,x in enumerate(APOST) if x in inn])
     Y=lambda x:float(np.interp(x,ax,ay)); nodes=sorted({AX0,AX1,*[round(a+(b-a)*k/3,2) for a,b in zip([AX0]+inn,inn+[AX1]) for k in range(3)]}); n=len(nodes)-1; at=lambda x,q:(x,Y(x),z+q*aoff(Y(x)))
     # both ribs go down to the same depth. The north one meets the cliff higher up, where the cliff is a thin edge, and goes on down in a slot cut in the rock: so the two are alike and share the wind
     for q in (-1,1):
         for f,(x,xi,sg) in enumerate(((AX0,nodes[1],-1),(AX1,nodes[-2],1))):      # the seat: a block of concrete let into the rock, set back so that the push goes down through the middle of its foot. On it stands a shoe of cast steel that takes the end of the rib: nothing of the rib runs into the concrete
-            sl=abs((x-xi)/(Y(x)-Y(xi))); h=FOOTH; add('foundation',f'arch.foot{f}.{q}',(x+sg*sl*h,Y(x)-(h+SHOE)/2,at(x,q)[2]),(2*(sl*h+4.),h-SHOE,FOOTW),0,on='rock',col=CONC,**c); add('foundation',f'arch.shoe{f}.{q}',(x+sg*sl*SHOE/2,Y(x)-SHOE/2,at(x,q)[2]),(10.4,SHOE,(5.8,7.8)[f]),0,on=[f'arch.foot{f}.{q}'],col=dark,strong='steel',**c)
+            sl=abs((x-xi)/(Y(x)-Y(xi))); h=FOOTH; add('foundation',f'arch.foot{f}.{q}',(x+sg*sl*h,Y(x)-(h+SHOE+SOLE)/2,at(x,q)[2]),(2*(sl*h+4.),h-SHOE-SOLE,FOOTW),0,on='rock',col=CONC,**c); add('foundation',f'arch.sole{f}.{q}',(x+sg*sl*h,Y(x)-SHOE-SOLE/2,at(x,q)[2]),(2*(sl*h+4.),SOLE,FOOTW),0,on=[f'arch.foot{f}.{q}'],col=dark,strong='steel',**c); add('foundation',f'arch.shoe{f}.{q}',(x+sg*sl*SHOE/2,Y(x)-SHOE/2,at(x,q)[2]),(10.4,SHOE,(5.8,7.8)[f]),0,on=[f'arch.sole{f}.{q}'],col=dark,strong='steel',**c)
         for i in range(n):
             A,E_=at(nodes[i],q),at(nodes[i+1],q); a,ya,za=A; b,yb,zb=E_; L=math.dist(A,E_); d=adep((a+b)/2); end=i in (0,n-1); onn=[f'arch.shoe{int(i>0)}.{q}'] if end else [f'arch.{i-1}.{q}' if (a+b)/2<-8 else f'arch.{i+1}.{q}']
             if end:                                      # the rib runs on into its shoe until its whole end is in the steel

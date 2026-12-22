@@ -753,25 +753,32 @@ The wind lifts one rib and presses the other down, and in one block the two hold
 other. The ribs are 4.6 m wide across the street (3.6 before), their diagonals 2.2 m
 (1.7 before). From the front the outline is the same. No house was cut.
 
+Under each shoe lies a **sole** of steel, 3 m high, over the whole top of its block. The
+thrust comes in 22 degrees off upright and pushes 119 MN sideways. Straight from the shoe
+into the concrete that was 2.1 MPa of shear on 57 m2, and in small blocks the foot broke.
+Through the sole it spreads over 255 m2.
+
 The pit round each foot is filled with mass concrete as strong as the rock (5 MPa).
-Kept free for the ties, in the rock: x -135.6 to -116.5, y -86 to -74, z -69.2 to -52.8,
-and x 102 to 122.6, y -74 to -62, z -68.7 to -53.3.
+Kept free for the ties, in the rock: x -137.7 to -116.5, y -89 to -77, z -69.2 to -52.8,
+and x 102 to 124.9, y -77 to -65, z -68.7 to -53.3.
 
 Worst of eight crowds, each with the storm from four sides: everyone, nobody, either
-half of the length, either side, only the middle, only the ends. In all eight 0 of 3,171
-blocks fall, the hardest joint at 84% (`core.py` 65e525fe, big blocks); everyone and
-nobody again with 052d8acc: 0, 81%. Small blocks and twice the load are still to come.
+half of the length, either side, only the middle, only the ends. In all eight 0 blocks
+fall, of 3,195 big ones and of 6,044 small ones (`core.py` 3168421b). Hardest: the lowest
+diagonals at 94% in big blocks, 89% in small ones, and the joints between the street and
+three houses at 95% in small ones.
 
 | Check                          | Needs         | Has              |
 |--------------------------------|---------------|------------------|
-| Sliding, both blocks and tie   | 0.22          | 0.45 allowed     |
-| Least weight on one end        | above 0       | 442 MN           |
+| Sliding, both blocks and tie   | 0.20          | 0.45 allowed     |
+| Least weight on one end        | above 0       | 486 MN           |
 | Sliding, the ten post pads     | 0.09          | 0.45 allowed     |
 | Least weight on a pad          | above 0       | 6.5 MN           |
-| Rock at the pressed edge       | 1.8 MPa       | 5 allowed        |
-| the same at 1.2 times the wind | 2.4 MPa       | 5 allowed        |
-| Tie, bending where it is cast  | 0.92 MPa      | 5.0 with bars    |
-| Tie, shear there               | 0.15 MPa      | 2.0 with bars    |
+| Rock at the pressed edge       | 1.7 MPa       | 5 allowed        |
+| the same at 1.2 times the wind | 2.1 MPa       | 5 allowed        |
+| Block, shear right through     | 0.7 MPa       | 2.0 with bars    |
+| Tie, bending where it is cast  | 0.9 MPa       | 5.0 with bars    |
+| Tie, shear there               | 0.14 MPa      | 2.0 with bars    |
 | Tie alone against the whole    | 3.6 MPa       | 5.0 with bars    |
 | lift of one rib (69 MN)        |               | (0.21% steel)    |
 
@@ -870,7 +877,7 @@ same faults. Results there may be too kind until these fixes are copied.
 
 **Great arch.** A plain concrete rib fell every time, even with seats tilted into
 the thrust. It now has two trussed steel ribs and a light steel deck. Its feet
-stand in real rock, 16 m deep, and the two at each end are cast together: single feet
+stand in real rock, 19 m deep, and the two at each end are cast together: single feet
 slid in the storm once the houses stood on it.
 
 **Drum with the New Tower.** It fell until these changes: brackets under the
