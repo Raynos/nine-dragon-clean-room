@@ -80,6 +80,8 @@ describe('he is in the picture', () => {
     // (he is not put back on his feet with a beam just before him: that one goes by in the dark, and does nothing to him)
     expect(r.beams.length + r.dark.length).toBe(r.run.course.beams.length); expect(r.dark.length).toBeLessThanOrEqual(r.run.falls); expect(r.dark.filter((b) => b.took > 0)).toEqual([]); expect(r.beams.filter((b) => b.seen < 1.2 && !b.off).map((b) => `crossing ${b.crossing}, metre ${b.s}: ${b.seen.toFixed(1)} s, before that ${b.hid}`)).toEqual([]);
     for (const f of r.fills) expect(f.pictures, `the King before the middle, crossing ${f.crossing}, of ${f.of}`).toBeLessThan(Math.max(30, f.of * 0.05));
+    // (and he is seen while he strikes from close by, also from the side: until 22 December he was out of an upright picture one time in nine, for up to 2.8 s)
+    expect(r.beside.out, `he warns beside the picture, of ${r.beside.of}`).toBeLessThanOrEqual(r.beside.of * (shape === 'wide' ? 0.01 : 0.06)); expect(r.beside.longest, 'the King without a break beside the picture').toBeLessThan(60);
   }, 200_000);
   it('the broken one: a house front across the rails is seen, wherever it is', async () => {
     const c = downhill(), r = await watch(RIDES['down, with the gang'], 60, [front(c, 330)]);

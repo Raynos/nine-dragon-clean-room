@@ -4,6 +4,7 @@ import type { SpringCamera } from '../actors/camera';
 import type { Framing } from '../combat/framing';
 import type { Vec } from '../core/hook';
 import type { Pose } from '../core/rides';
+import type { Foe } from '../foes/foe';
 import { angDiff, clamp, damp } from '../core/rng';
 import { Into } from './frame';
 import type { Rider, Run } from './run';
@@ -15,7 +16,9 @@ export const LENS = { steep: -0.2, rise: 0.25, boom: 1.12, side: 0.35, /** and o
   /** A beam that comes is seen: from so long before it (s) the lens looks along the train, no further from it than so (rad), nor than this share of half the picture's width, and is there within about half a second */
   soon: 2.1, along: 0.5, within: 0.5,
   /** on an upright phone it stands so much further off in a bend, or who he fights is beside the picture */
-  bend: 1.22, /** and whoever stands between it and him is so far from its middle, of half its width */ past: 0.42 } as const;
+  bend: 1.22, /** and whoever stands between it and him is so far from its middle, of half its width */ past: 0.42,
+  /** whoever fights him from so near (m) is within this share of the picture, and the way to the next beam within that one */
+  near: 4.2, foe: 0.8, way: 0.86, /** an upright picture steps back by up to this share, if the two stand further apart than it is wide */ apart: 0.6 } as const;
 
 export class RoofLens {
   /** in the frame that goes along (Frame): where he is, the lens, and how it is turned */
@@ -26,7 +29,7 @@ export class RoofLens {
   private readonly was: Vec; private readonly wasIn = new Into(); private readonly feet: Vec;
   /** One man against one: the lens over his shoulder (combat/framing.ts), so that the big one doesn't stand before him. Not while a beam comes, nor beside the train */
   duel = false; private quiet = 0; private past = 0;
-  private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0;
+  private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0; private toward = 0; private apart = 0;
   constructor(readonly run: Run, readonly cam: SpringCamera, readonly framing: Framing, readonly rider: Rider | null) {
     const { pos } = run.hero; this.was = { ...pos }; this.feet = { ...pos }; this.here = { x: 0, y: 0, z: 0 }; this.mine = run.frame.now;
   }
@@ -46,7 +49,7 @@ export class RoofLens {
     // (it begins again half a second after a beam, and lasts till the next is in sight: not worth it for less than a second)
     this.quiet = next > LENS.soon + (framing.duel ? 0 : 1) && last > 0.5 ? this.quiet + dt : 0; framing.duel = this.duel && !passing.slip && ride.aboard !== null && this.quiet > 0; const asIs = cam.yaw; framing.update(dt, feet, aspect); const turns = angDiff(asIs, cam.yaw);
     // (level with what is coming: on a roof this narrow the fight would be looked at from over his hat, and there would be no beam in the picture until it was there)
-    { const { shot } = cam, most = LENS.steep - cam.pitch; if (!passing.slip && !framing.duel) { shot.tilt = Math.max(shot.tilt, Math.min(0, most)); shot.rise = Math.min(shot.rise, LENS.rise); shot.boom = Math.max(shot.boom, LENS.boom * (aspect < 1 ? 1 + (LENS.bend - 1) * clamp(Math.abs(lean) / 0.04, 0, 1) : 1)); if (aspect >= 1) shot.side = LENS.side * clamp((cam.arm - 1.4) / 2.2, 0, 1); } }
+    { const { shot } = cam, most = LENS.steep - cam.pitch; if (!passing.slip && !framing.duel) { shot.tilt = Math.max(shot.tilt, Math.min(0, most)); shot.rise = Math.min(shot.rise, LENS.rise); shot.boom = Math.max(shot.boom, LENS.boom * (aspect < 1 ? 1 + (LENS.bend - 1) * clamp(Math.abs(lean) / 0.04, 0, 1) : 1) * (1 + this.apart)); if (aspect >= 1) shot.side = LENS.side * clamp((cam.arm - 1.4) / 2.2, 0, 1); } }
     // (the next beam: along the train, a little from the side, and on the side where the nearest of them does not stand before him)
     let t = Infinity; if ((cam.handsOff > 0.3 || rider) && !passing.slip) {
       for (const x of course.beams) if (x.s > run.at) t = Math.min(t, (x.s - run.at) / Math.max(4, v));
@@ -81,12 +84,28 @@ export class RoofLens {
       if (aspect < 1 && !framing.duel && !passing.slip) for (const f of fight.foes) { if (!f.alive) continue; const q = mid.at(f.pos), d = Math.hypot(q.x - eye.x, q.z - eye.z); if (d > own || d < 0.1) continue; const at = Math.atan2(eye.x - q.x, eye.z - q.z), off = angDiff(at, t.yaw), side = angDiff(at, his) < 0 ? -1 : 1, more = LENS.past * half - off * side; if (more > 0 && Math.abs(off) < LENS.past * half && more > Math.abs(past)) past = more * side; }
       this.past = damp(this.past, past, 7, dt); t.yaw += this.past;
     }
+    // (one who stands beside him, close: along the train, or past somebody, he would be out of the picture while he strikes. It turns to him, as far as the two of them and the next beam have room in it)
+    {
+      const { turned: t2 } = this, half = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect), foe = passing.slip ? null : this.close(); let to = 0, apart = 0;
+      if (foe) {
+        const q = mid.at(foe.pos), off = angDiff(t2.yaw, Math.atan2(eye.x - q.x, eye.z - q.z)), his = angDiff(t2.yaw, Math.atan2(eye.x - here.x, eye.z - here.z)); to = off - clamp(off, -LENS.foe * half, LENS.foe * half);
+        if (t < LENS.soon) { const way = angDiff(t2.yaw, ride.cars[carAt(ride, feet).i].pose.yaw + Math.PI - mine.yaw); if (Math.abs(way) < LENS.way * half) to = clamp(to, way - LENS.way * half, way + LENS.way * half); }
+        const wide = LENS.keep * half; if (aspect < 1) apart = clamp(((1 + this.apart) * Math.abs(angDiff(off, his))) / ((LENS.foe + LENS.keep) * half) - 1, 0, LENS.apart); if (Math.abs(his) < Math.PI / 2) to = clamp(to, his - wide, his + wide);
+      }
+      this.apart = damp(this.apart, apart, apart > this.apart ? 6 : 1.5, dt); this.toward = damp(this.toward, to, 9, dt); t2.yaw += this.toward;
+    }
     // wherever it had to go, he is in the picture: as he comes to the edge of it, it turns with him. (Beside the train, looking for something to hook, he may be nearer the edge of it, and no further)
     {
       const share = passing.slip ? LENS.beside : LENS.keep;
       const { turned: t } = this, dx = here.x - eye.x, dz = here.z - eye.z, flat = Math.hypot(dx, dz), tv = Math.tan((cam.fov * Math.PI) / 360), wide = Math.atan(tv * aspect) * share, tall = Math.atan(tv) * share;
       const aside = angDiff(t.yaw, Math.atan2(-dx, -dz)), up = Math.atan2(here.y + 1 - eye.y, flat) - t.pitch; if (Math.abs(aside) > wide) t.yaw += aside - Math.sign(aside) * wide; if (Math.abs(up) > tall) t.pitch += up - Math.sign(up) * tall;
     }
+  }
+  /** who fights him from close by: the one that warns before all others, else the nearest */
+  private close(): Foe | null {
+    const { fight, hero } = this.run; let best: Foe | null = null, least = Infinity;
+    for (const f of fight.foes) { if (!f.alive || !f.open) continue; const d = Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z); if (d > LENS.near) continue; const cost = d - (fight.director.tells.some((q) => q.foe === f && !q.struck) ? 10 : 0); if (cost < least) { least = cost; best = f; } }
+    return best;
   }
   private held(s: number): void {
     const { run, eye, mid } = this, c = run.course, e = this.stands, i = clamp(s, 1, c.points.length - 2), k = Math.floor(i), p = c.points[k], q = c.points[k + 1], u = i - k, l = Math.hypot(q.x - p.x, q.z - p.z) || 1, lx = (q.z - p.z) / l, lz = -(q.x - p.x) / l, bank = c.bank(s);

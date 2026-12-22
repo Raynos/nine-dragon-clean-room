@@ -43,11 +43,11 @@ export class Drawn {
 
 export interface Gone { from: number; pictures: number; s: number; why: string }
 /** The whole ride by somebody who rides it, looked at through the page's own lens sixty times a second: every time he is out of the picture, and how far the lens strays from the rails */
-export async function watch(o: RunOptions, secs: number, also: Block[] = [], aspect = 16 / 9): Promise<{ bends: { pictures: number; of: number }; gone: Gone[]; pictures: number; arrived: boolean; most: { left: number; right: number; up: number }; run: Run; beams: { s: number; crossing: number; seen: number; off: boolean; /** what it was last behind */ hid: string }[]; /** those that went by while the picture was black and he lay there, and what they took of him */ dark: { s: number; took: number }[]; fills: { crossing: number; pictures: number; of: number }[] }> {
+export async function watch(o: RunOptions, secs: number, also: Block[] = [], aspect = 16 / 9): Promise<{ bends: { pictures: number; of: number }; gone: Gone[]; pictures: number; arrived: boolean; most: { left: number; right: number; up: number }; run: Run; beams: { s: number; crossing: number; seen: number; off: boolean; /** what it was last behind */ hid: string }[]; /** those that went by while the picture was black and he lay there, and what they took of him */ dark: { s: number; took: number }[]; fills: { crossing: number; pictures: number; of: number }[]; /** while the King warns within 4 m of him: in how many his chest is out of the picture, and the most without a break while he is so near */ beside: { out: number; of: number; longest: number } }> {
   const run = await Run.open(o), drawn = await Drawn.of(run.course, also), cam = new SpringCamera(run.place.phys), framing = new Framing(cam, run.fight), rider = new Rider(run), { fight, ride, hero } = run;
   feel(fight, cam); cam.riding = true; cam.yaw = ride.cars[CARS - 1].pose.yaw + Math.PI; cam.pitch = -0.16; run.onTurn = (by) => { cam.ease(by); rider.look.yaw += by; };
   run.on((e) => { if (e.type === 'up') { cam.cut(); cam.yaw = ride.cars[CARS - 1].pose.yaw + Math.PI; cam.pitch = -0.16; } });
-  const lens = new RoofLens(run, cam, framing, rider), gone: Gone[] = [], most = { left: 0, right: 0, up: 0 }, dt = 1 / 60, beams: { s: number; crossing: number; seen: number; off: boolean; hid: string }[] = [], hid = new Map<number, string>(), since = new Map<number, number>(), fills = [1, 2, 3].map((crossing) => ({ crossing, pictures: 0, of: 0 })); const bends = { pictures: 0, of: 0 }; const dark: { s: number; took: number }[] = []; let hp = fight.fighter.hp; let thrown = -9, last = run.at, now: Gone | null = null, pictures = 0;
+  const lens = new RoofLens(run, cam, framing, rider), gone: Gone[] = [], most = { left: 0, right: 0, up: 0 }, dt = 1 / 60, beams: { s: number; crossing: number; seen: number; off: boolean; hid: string }[] = [], hid = new Map<number, string>(), since = new Map<number, number>(), fills = [1, 2, 3].map((crossing) => ({ crossing, pictures: 0, of: 0 })); const bends = { pictures: 0, of: 0 }, beside = { out: 0, of: 0, longest: 0 }; let without = 0; const dark: { s: number; took: number }[] = []; let hp = fight.fighter.hp; let thrown = -9, last = run.at, now: Gone | null = null, pictures = 0;
   for (let i = 0; i < secs * 60 && !run.arrived; i++) {
     const world = fight.pace(dt * hero.pace) > 0; if (world) { lens.before(); rider.think(); run.tick(rider.hand, rider.look); fight.fighter.drawn = 'melee'; }
     lens.update(dt, 1, aspect, rider.hand.move); drawn.view.update(dt, run.at, AIR.rock, 1); if (run.black > 0.6) { now = null; for (const b of run.course.beams) if (last < b.s && run.at >= b.s) dark.push({ s: b.s, took: Math.max(0, hp - fight.fighter.hp) }); last = run.at; hp = fight.fighter.hp; continue; }
@@ -66,6 +66,7 @@ export async function watch(o: RunOptions, secs: number, also: Block[] = [], asp
     // and whether the King stands before the middle of it, nearer than he is
     const K = run.king, over = fills.find((f) => f.crossing === run.stretch.crossing); if (K?.alive && !K.yielded && over) { over.of++; const c = K.chest; if (inside(c, 0.3) && Math.hypot(c.x - e.x, c.z - e.z) < Math.min(4, Math.hypot(p.x - e.x, p.z - e.z))) over.pictures++; }
     if (K?.alive && !K.yielded && Math.abs(run.course.bank(run.at)) > 0.02) { bends.of++; if (inside(K.chest)) bends.pictures++; }
+    if (K?.alive && !K.yielded && !run.passing.slip && Math.hypot(K.pos.x - hero.pos.x, K.pos.z - hero.pos.z) < 4) { const out = !inside(K.chest); without = out ? without + 1 : 0; beside.longest = Math.max(beside.longest, without); if (fight.director.tells.some((t) => t.foe === K && !t.struck)) { beside.of++; if (out) beside.out++; } } else without = 0;
     let seen = 0, why = 'out of the picture';
     for (const up of [0.5, 1.1, 1.6]) {
       const b = { x: p.x, y: p.y + up, z: p.z }, dx = b.x - e.x, dy = b.y - e.y, dz = b.z - e.z, ahead = -sy * cp * dx + sp * dy - cy * cp * dz;
@@ -77,5 +78,5 @@ export async function watch(o: RunOptions, secs: number, also: Block[] = [], asp
     if (!now) gone.push(now = { from: run.time, pictures: 0, s: run.at, why }); now.pictures++;
     if (now.pictures === 1) now.why += ` (${hero.st}${run.passing.slip ? ', thrown off' : ''}${fight.fighter.down ? ', down' : ''}${hero.grounded ? '' : ', in the air'}, lens ${Math.hypot(e.x - p.x, e.y - p.y, e.z - p.z).toFixed(1)} m off)`;
   }
-  void clamp; return { dark, bends, gone, pictures, arrived: run.arrived, most, run, beams, fills };
+  void clamp; return { dark, bends, beside, gone, pictures, arrived: run.arrived, most, run, beams, fills };
 }
