@@ -7,7 +7,7 @@
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
 import { frontFacing, positionLocal } from 'three/tsl';
-import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
+import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec2, vec3 } from '../tsl';
 import type { Storm } from '../light/storm';
 import awningUrl from './awnings.webp';
 import clothUrl from './cloth.webp';
@@ -82,5 +82,7 @@ export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number
   if (o.toSun) mat.receivedShadowPositionNode = positionWorld.add(vec3(...o.toSun).mul(.1));
   const beat: N = how.y.mul(6.283), at: N = positionLocal, slow: N = sin(time.mul(1.5).add(beat).add(at.x.mul(.9)).add(at.z.mul(.7))), quick: N = sin(time.mul(4.7).add(beat.mul(3)).add(at.y.mul(2.1)));
   mat.positionNode = at.add(blow.mul(how.x).mul(slow.mul(.6).add(quick.mul(.28)).add(.35)).mul(o.cloth ? .045 : .02)).add(vec3(0, 1, 0).mul(quick.mul(how.x).mul(clamp(length(blow), 0, 4)).mul(.004)));
+  // a leaf close before the lens would fill a quarter of the picture: it goes in a fine grain between 1.7 m and 1 m (none is that near to a lamp, so shade keeps it)
+  if (!o.cloth) { const spot: N = screenCoordinate.xy.floor(), grain: N = fract(float(52.9829189).mul(fract(dot(spot, vec2(.06711056, .00583715))))); mat.maskNode = smoothstep(1, 1.7, length(positionView)).greaterThan(grain.mul(.98).add(.01)); mat.maskShadowNode = float(1).greaterThan(0); }
   return { material: mat, wind: ({ now, gust, time: t }) => { const w = Math.min(6, now.wind) * gust; (blow.value as THREE.Vector3).set(Math.cos(now.from) * w, 0, Math.sin(now.from) * w); time.value = t; } };
 }
