@@ -12,7 +12,7 @@ import { RealPerson } from './cast';
 import type { Kind } from './people';
 import { Defeat } from './props';
 import { c02 } from './scenes/c02';
-import { c03 } from './scenes/c03';
+import { c03, T3 } from './scenes/c03';
 import { meet } from '../scene/clash';
 import { handsOf } from '../play/hands';
 import type { Action } from '../core/input';
@@ -36,6 +36,11 @@ function bucket(): THREE.Group {
   const lies = new THREE.Group(); g.rotation.z = Math.PI / 2; lies.add(g); return lies;
 }
 
+/** How far the line has come into the drawn city in the first defeat (m), and how fast it goes on: as the blades lock; and as he falls, when the market's light well lies under that side of the roof and stays there */
+const COMES = [270, 2.5] as const, WELL = [326, 0] as const, REAL = 380;
+/** and where it begins between two pylons, which stand every 60 m: then none stands beside the car over the well */
+const PYLONS = 60, BETWEEN = 32;
+
 /** a scene as a beat of the page. Its own time may go slower than the page's: then a tick of the page is less than one of the scene */
 const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const g = c.game, cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), can = bucket(), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
@@ -43,9 +48,11 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const scenes = new ScenePlayer({ hero: g.hero, cam: g.cam, phys: g.fight.phys, rides: g.rides, stage: {
     do: (e) => g.cue(e), get: (n) => nums[n] ?? 0, set: (n, v) => { nums[n] = v; }, sound: (id: string, at) => g.sound(id, at),
   } });
-  let refused: string | null = 'not now', due = 0, waits = 0, lately = -1;
+  let refused: string | null = 'not now', due = 0, waits = 0, lately = -1, where = -1;
   const here = Object.keys(scene.cast).flatMap((who) => { const p = cast.get(who); return p ? [[who, p] as const] : []; });
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
+  // (a thin cold edge, so that they stand out from the dark: from a roof, thirty metres down, he is a small thing)
+  for (const p of cast.values()) g.light.edge?.on(p.mesh);
   can.visible = false; g.scene.add(can); if (props) g.scene.add(props.group);
   const begin = (): void => { if (refused) refused = scenes.play(scene, true, true); };
   begin();
@@ -57,6 +64,9 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       // (he may still be in the air as it begins: it waits until he stands, but not for ever)
       if (refused) { begin(); if (refused && (waits += M.tick) > 1.5) throw new Error(`${scene.id} does not begin: ${refused}`); return 'on'; }
       due += scenes.pace;
+      if (third && scenes.main && g.drift.end !== undefined) {
+        const part = scenes.main.t < T3.cut ? 0 : scenes.main.t < T3.ho ? 1 : 2; if (part !== where) { where = part; const [e, speed] = part ? WELL : COMES; const from = Math.round((g.drift.end - REAL) / PYLONS) * PYLONS + BETWEEN; g.drift.end = from + REAL; g.drift.gone = from + e; g.drift.speed = g.drift.to = part === 2 ? 1.5 : speed; }
+      }
       while (due >= 1 - 1e-9 && scenes.main) { scenes.tick({ hands: handsOf(g.hand) }); due = Math.max(0, due - 1); }
       return scenes.main ? 'on' : 'done';
     },
@@ -77,6 +87,8 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   };
 };
 
+/** the valley (12 s), in his car and out of its window */
+export { c1 } from './opening';
 /** Zhen lands (14 s), on the roof of his car */
 export const c2: Beat = film(() => c02(CABLE_CAR.hx, CABLE_CAR.roof));
 /** the first defeat (28 s, and as long again as he waits with his answer): it begins as their blades lock, wherever that was, and ends in black */

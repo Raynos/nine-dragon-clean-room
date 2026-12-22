@@ -25,9 +25,12 @@ const CSS = `
 #scene .name i { display: block; font: 700 clamp(30px, 9vmin, 84px)/1 "Hiragino Mincho ProN", "Songti TC", "Noto Serif CJK TC", serif; letter-spacing: .12em; color: #ffcf8a; }
 #scene .name b { display: block; font: 700 clamp(26px, 6.4vmin, 60px)/1.1 system-ui, sans-serif; letter-spacing: .02em; }
 #scene .name small { display: block; margin-top: 6px; font-size: clamp(14px, 2.4vmin, 20px); }
-#scene .asks { position: absolute; display: none; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 15%); flex-direction: column; align-items: center; gap: 4px; }
+#scene .name.middle { bottom: auto; top: 50%; transform: translateY(-50%); text-align: center; }
+#scene .name.middle i { font-size: clamp(72px, 25vmin, 240px); text-indent: .12em; }
+#scene .name.middle b { margin-top: .5em; font-size: clamp(26px, 7.5vmin, 76px); letter-spacing: .22em; text-indent: .22em; }
+#scene .asks { position: absolute; display: none; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 6%); flex-direction: column; align-items: center; gap: 4px; }
 /* (it lights up over a picture nobody is looking at the foot of) */
-#scene .asks .ask-disc { pointer-events: auto; box-shadow: 0 0 0 3px #ffcf8a, 0 0 38px 4px rgba(255, 207, 138, .6); }
+#scene .asks .ask-disc { pointer-events: auto; transform: scale(.7); transform-origin: bottom; box-shadow: 0 0 0 3px #ffcf8a, 0 0 38px 4px rgba(255, 207, 138, .6); }
 #scene .asks i { width: 96px; height: 4px; border-radius: 2px; background: rgba(10, 12, 15, .6); overflow: hidden; }
 #scene .asks i::after { content: ''; display: block; height: 100%; background: #f6f2e8; transform-origin: left; transform: scaleX(var(--left, 1)); }
 .scene-framed:not(.scene-live) #touch { opacity: 0; }
@@ -103,7 +106,7 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
       const card = scenes.title, wants = scenes.asks;
       if ((card?.k ?? 0) !== shown) {
         name.style.visibility = card ? 'visible' : 'hidden'; name.style.opacity = String((shown = card?.k ?? 0));
-        if (card && big.textContent !== card.name) { han.textContent = card.han ?? ''; big.textContent = card.name; note.textContent = card.note ?? ''; }
+        if (card && big.textContent !== card.name) { han.textContent = card.han ?? ''; big.textContent = card.name; note.textContent = card.note ?? ''; name.classList.toggle('middle', !!card.middle); }
       }
       if (wants || lit) {
         // (how long it stays lit, under it: the disc itself shows how far he is)

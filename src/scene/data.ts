@@ -166,7 +166,7 @@ export interface SceneData {
   /** the lens is shaken, 0 to 1 */
   shakes?: readonly { t: At; power: number; for: number }[];
   /** big, across the picture: a boss's name, the name of the game */
-  titles?: readonly { t: At; for: number; han?: string; name: string; note?: string }[];
+  titles?: readonly { t: At; for: number; han?: string; name: string; note?: string; /** large, in the middle of the picture: the name of the game */ middle?: boolean }[];
   /** no picture at all */
   blacks?: readonly { t: At; for: number; in?: number; out?: number }[];
   presses?: readonly Press[];
