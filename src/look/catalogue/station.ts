@@ -5,7 +5,8 @@
 //   things.push(props.mesh(g));
 //
 // The clocks come without hands: `clockHands('wall-clock', 6, 40).group` stands in the same place as its clock, and `set` moves them.
-// `wall-clock` goes on a wall (the middle of its back, at its lowest point, is its origin); all others stand with their front to +z.
+// `wall-clock` goes on a wall (the middle of its back, at its lowest point, is its origin); `fuchsia` hangs:
+// its origin is its ring, at the top. All others stand with their front to +z.
 import * as THREE from 'three/webgpu';
 import { opener, type PropFacts } from './catalogue';
 import binUrl from './station.bin?url';

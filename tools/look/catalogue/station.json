@@ -7,5 +7,6 @@
   {"name": "station-bench", "pack": "ultra-last-bell-last-car-railway-bench-v2", "file": "models__last-car.mid.glb", "triangles": [2600], "most": 256, "sharp": "Serial", "words": {"Serial": [{"clear": [0.17, 0.18, 0.84, 0.39], "like": [0.13, 0.5, 0.2, 0.9]}, {"write": "EAST CLIFF", "at": [0.5, 0.29], "high": 0.2, "colour": "#eac08a"}]}},
   {"name": "stone-bench", "pack": "ultra-cinderline-waiting-bench-v2", "file": "models__cinderline-waiting-bench.mid.glb", "triangles": [1800], "most": 256, "turn": [{"from": [120, 215], "to": 20, "sat": 0.3, "val": 0.8}]},
   {"name": "litter-bin", "pack": "ultra-throats-foot-night-heron-bin-v2", "file": "models__night-heron.mid.glb", "triangles": [2200], "most": 256, "turn": [{"from": [120, 215], "to": 10, "sat": 1.1, "val": 0.8}]},
-  {"name": "sack-truck", "pack": "ultra-moon-gate-storage-trolley-v2", "file": "models__moon-gate-hand-truck-mid.glb", "triangles": [3000], "most": 128}
+  {"name": "sack-truck", "pack": "ultra-moon-gate-storage-trolley-v2", "file": "models__moon-gate-hand-truck-mid.glb", "triangles": [3000], "most": 128},
+  {"name": "fuchsia", "pack": "ultra-lantern-fuchsia-basket-v2", "file": "models__eighteen-steps.hanging-flower-basket-mid.glb", "triangles": [4200], "drop": ["filament", "stigma", "anther"], "hang": true, "sharp": "tag", "most": 128}
 ] }

@@ -1,9 +1,10 @@
-// What hangs on the towers' walls, out of the art catalogue: a window with its cage balcony, a flower box, washing. For whoever draws a
+// What hangs on the towers' walls, out of the art catalogue: a window with its cage balcony, a railing, washing,
+// coolers, flower boxes, a tea umbrella. For whoever draws a
 // hundred of them past a cable car: plain shapes and one page of pictures, no material and no light.
 //
 //   const { page, kinds } = await openBalconies();
 //   kinds['cage-window'].near    // position, normal, uv, paint: up to about 12 m
-//   kinds['cage-window'].flat    // the same in 100 to 320 triangles, with the shadows it throws on itself drawn in
+//   kinds['cage-window'].flat    // the same in 60 to 440 triangles, with the shadows it throws on itself drawn in
 //
 // Each stands with the middle of the wall's line at the floor's height at the origin, +z out of the wall, metres. Colour: the page's
 // colour times paint.xyz; paint.w, 0 to 1, is how much of a colour of its own a copy may put on top (concrete, cloth, tin).

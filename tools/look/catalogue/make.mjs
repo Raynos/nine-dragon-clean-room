@@ -9,7 +9,8 @@
 // `painted` names the materials that the place may give a colour of its own; `rise` says how high its lowest point is over the floor, for what
 // belongs to a storey; `shade: true` for a whole list draws the shadows that a prop throws on itself into its flat form.
 // `layer`: what stands farther out from the wall than that keeps its distance in the flat form too, `points` and `flat` make that form
-// finer (points along its longest side, triangles a side); `rods` are poles to carry a piece without its posts; `pane` puts a dark room behind a window.
+// finer (points along its longest side, triangles a side); `cross` puts its flat pictures through its
+// middle, for what stands on one post; `rods` are poles to carry a piece without its posts; `pane` puts a dark room behind a window.
 // `words` changes what stands on a sign (see pictures.py): {"<material>": [...]}.
 //
 // writes src/look/catalogue/<list>.json (what there is), .bin (shapes) and .webp (the page). The models themselves stay outside.
@@ -113,7 +114,7 @@ for (const o of list.props) {
     return { bytes, V, out: Uint32Array.from(out), off };
   });
   // from far off: flat pictures of its sides, each with a tile of its own. The foot is darker than the top, as in the near forms
-  const sides = list.far === false ? [] : farOff({ P, N, T, M, I, C, mats, size, wall: o.wall }, { shade: !!list.shade, points: o.points, most: o.flat, layer: o.layer }), views = [], flat = [], V = []; for (const s of sides) { const tile = { key: `${o.name} ${s.side}`, who: `${o.name} from ${s.side}`, w: s.w, h: s.h, ways: s.ways, W: (s.w + PAD * 2) * s.ways.length, H: s.h + PAD * 2 }, start = V.length, mat = mats.length + views.length; tiles.push(tile); s.corners.forEach((c) => V.push({ ...c, s, tile, mat })); views.push({ tile, painted: +s.painted.toFixed(2) }); flat.push(...s.triangles.map((k) => k + start)); }
+  const sides = list.far === false ? [] : farOff({ P, N, T, M, I, C, mats, size, wall: o.wall }, { shade: !!list.shade, points: o.points, most: o.flat, layer: o.layer, cross: o.cross }), views = [], flat = [], V = []; for (const s of sides) { const tile = { key: `${o.name} ${s.side}`, who: `${o.name} from ${s.side}`, w: s.w, h: s.h, ways: s.ways, W: (s.w + PAD * 2) * s.ways.length, H: s.h + PAD * 2 }, start = V.length, mat = mats.length + views.length; tiles.push(tile); s.corners.forEach((c) => V.push({ ...c, s, tile, mat })); views.push({ tile, painted: +s.painted.toFixed(2) }); flat.push(...s.triangles.map((k) => k + start)); }
   const bytes = Buffer.alloc(V.length * 20); V.forEach((c, i) => { const b = i * 20; for (let e = 0; e < 3; e++) { bytes.writeInt16LE(Math.round(clamp(c.p[e] / reach, -1, 1) * 32767), b + e * 2); bytes.writeInt8(Math.round(c.n[e] * 127), b + 8 + e); } bytes[b + 6] = c.mat; bytes[b + 7] = c.s.glow > .5 ? 0 : Math.max(1, Math.round(c.s.rough * 255)); bytes.writeUInt16LE(65535, b + 18); bytes[b + 11] = list.shade ? 255 : Math.round((.55 + .4 * clamp(c.p[1] / size[1])) * 255); bytes[b + 16] = Math.round(c.s.metal * 255); c.at = [clamp(c.uv[0]), clamp(c.uv[1]), c.tile, b]; });
   if (sides.length) levels.push({ bytes, V, out: Uint32Array.from(flat), off: 0 }); mats.push(...views);
   props[o.name] = { size: size.map((v) => +v.toFixed(3)), wall: !!o.wall, hang: !!o.hang, rise: o.rise, paints: ['own', ...(o.paints ?? []).map((q) => q.name)], reach: +reach.toFixed(5), mats, levels };
