@@ -20,7 +20,9 @@ export function stack(n: number, gap: number, mx = 0, mz = 0, y0 = 60): Stack {
       let e = z; while (e < HALF && !cut(e)) e += 2;
       put(x + 1, y - 0.2, (z + e) / 2, 1, 0.2, (e - z) / 2); z = e;
     }
-    for (const [hx, hz] of [[-14, -20], [14, -20], [-14, 20], [14, 20], [0, -24], [0, 24]]) put(hx, y + gap / 2 - 0.2, hz, 4, gap / 2 - 0.2, 4, 'wall');
+    for (const [hx, hz] of [[-14, -20], [14, -20], [-14, 20], [14, 20], [0, -24], [0, 24], [-27, -22], [27, -22], [-27, 22], [27, 22]]) put(hx, y + gap / 2 - 0.2, hz, 4, gap / 2 - 0.2, 4, 'wall');
+    // what holds the next street where no house does: the corners of the shaft, and both sides of the stairs
+    if (i < n - 1) for (const sx of [-1, 1]) for (const [px, pz] of [[7, -7], [7, 7], [19.5, -9], [19.5, 0], [19.5, 9], [30, -9], [30, 0], [30, 9]]) put(sx * px, y + gap / 2 - 0.2, pz, 0.4, gap / 2 - 0.2, 0.4, 'wall');
     if (i < n - 1) put(side * 24, y + gap / 2 - 0.2 * Math.cos(a), 0, 2.5, 0.2, Math.hypot(run, gap) / 2 + 0.2, 'floor', turn('x', -a));
   }
   return { solids, y0, gap, n };
