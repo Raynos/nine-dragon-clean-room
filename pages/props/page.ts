@@ -4,7 +4,7 @@ import { Shape, type V3 } from '../../src/look/parts/shape';
 import { p } from '../../src/look/things/make';
 import { LOOKS, piece, sizeOf } from '../../src/look/things/all';
 import { Green } from '../../src/look/green/green';
-import { PROPS, openProps, type PropName, type PutProp } from '../../src/look/catalogue/catalogue';
+import { PROPS, openProps, type PropName, type Props, type PutProp } from '../../src/look/catalogue/catalogue';
 import { LAID } from '../../src/look/catalogue/market-props';
 import { openStage } from '../parts/stage';
 
@@ -38,8 +38,11 @@ async function open(): Promise<void> {
     for (const at of laid.ties) { const c = new THREE.Mesh(new THREE.PlaneGeometry(.05, .03), card); c.position.set(at[0], at[1] - .015, at[2] + .01); m.add(c); }
     put(m); stage.aim({ eye: [.5, 1.7, 4.4], at: [0, 1.25, 0], fov: 46 }); await stage.settle(12); return laid.triangles;
   };
-  /** one of the Red Door's */
-  const red = async (name: string, hang = 0, o: PutProp = {}): Promise<number> => { const { openStreet, STREET } = await import('../../src/look/catalogue/red-door'), props = await openStreet(), g = new Green(), n = props.put(g, name as keyof typeof STREET, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n; };
+  /** one of the Red Door's, from whichever of its lists */
+  const red = async (name: string, hang = 0, o: PutProp = {}): Promise<number> => {
+    const all = await import('../../src/look/catalogue/red-door'), g = new Green(), m = new THREE.Group(), put1 = async <K extends string>(open: () => Promise<Props<K>>): Promise<number> => { const props = await open(), n = props.put(g, name as K, o); m.add(props.mesh(g)); return n; };
+    const n = await (name in all.STREET ? put1(all.openStreet) : put1(all.openHomes)); put(m); fit(m, hang); await stage.settle(12); return n;
+  };
   Object.assign(window, { __props: { prop, row, laid, luggage, red,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
     own: async (name: string, hang = 0) => { const l = LOOKS.find((q) => q.name === name)!; const mat = (stage.scene.getObjectByProperty('isBatchedMesh', true) as THREE.Mesh).material as THREE.Material, s = piece(l, 3), g = new THREE.Group(); g.add(new THREE.Mesh(s.build(), mat)); put(g); const z = fit(g, hang); await stage.settle(12); return [...z.toArray(), s.triangles, ...sizeOf(l)]; },
