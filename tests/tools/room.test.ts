@@ -1,7 +1,7 @@
 // The line for heavy runs (tools/ship/room.py), with sleeping stand-ins in a line of their own: 20 GB in all, 6 used by
 // others, 4 always left over, so 10 to give away.
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
@@ -89,3 +89,39 @@ it('counts half of what lies in the swap file, but not while the whole city runs
   start('after', 'strength', 4, { ...tight, ROOM_CITY: '0' });
   expect(await until(() => isIn().length === 1)).toBe(true);
 }, 40_000);
+
+it('puts one run before everybody, when told to, and writes down why', async () => {
+  start('big', 'strength', 9); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('city', 'whole', 8); expect(await waits('city')).toBe(true);
+  const late = start('late', 'types', 2); expect(await waits('late')).toBe(true);
+  const said = spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(late.pid), '--what', 'a word from the lead'], { env: env(), encoding: 'utf8' });
+  expect(said.stdout).toContain('late is first in line now');
+  runs[0].kill('SIGKILL');
+  expect(await until(() => isIn().length >= 2)).toBe(true);
+  expect(isIn()[1]).toBe('late');
+  expect(readFileSync(join(folder, 'room-first.txt'), 'utf8')).toMatch(/late: a word from the lead/);
+}, 60_000);
+
+it('lets others pass a run that has not fitted for a while, but not for ever, and never past the whole city', async () => {
+  const soon = { ROOM_PASS: '15', ROOM_ALONE: '40' };
+  start('long', 'strength', 6, soon); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('large', 'strength', 8, soon); expect(await waits('large')).toBe(true);
+  start('also large', 'strength', 5, soon); expect(await waits('also large')).toBe(true);
+  const small = start('small', 'types', 3, soon); expect(await waits('small')).toBe(true);
+  expect(isIn()).toEqual(['long']);
+  expect(await until(() => isIn().includes('small'))).toBe(true);           // 4 GB free: it fits, the two before it do not
+  expect(log.some((line) => /^In, past large, which does not fit yet/.test(line))).toBe(true);
+  await wait(28); small.kill('SIGKILL');
+  start('too late', 'types', 3, soon); await wait(6);
+  expect(isIn()).toEqual(['long', 'small']);                                // the first has stood there long enough: nobody passes now
+  runs[0].kill('SIGKILL');
+  expect(await until(() => isIn().includes('large'))).toBe(true);
+}, 150_000);
+
+it('lets nobody pass the whole city', async () => {
+  const soon = { ROOM_PASS: '2' };
+  start('long', 'strength', 6, soon); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('city', 'whole', 8, soon); expect(await waits('city')).toBe(true);
+  start('small', 'types', 1, soon); await wait(12);
+  expect(isIn()).toEqual(['long']);
+}, 50_000);

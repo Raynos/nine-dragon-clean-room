@@ -33,7 +33,8 @@ L=${ROOM_PY:-$R/../../../../../tools/ship/room.py}
 if [ -z "${ROOM_PLACE:-}" ] && [ -f "$L" ]; then
   G=$([ $kind = pic ] && echo 3 || echo 4); most=${MEM_GB:-14}; [ "${most%%.*}" -gt 14 ] && G=$most      # (a lower limit is no need)
   K=$([ $kind = pic ] && echo pages || echo strength); case "$*" in *causes.py*) K=whole ;; esac
-  /usr/bin/python3 -I "$L" take $small --pid $$ --gb "${NEED_GB:-$G}" --kind "${ROOM_KIND:-$K}" --what "$kind $lane $(for w in "$@"; do printf '%s ' "${w##*/}"; done)" || echo "the line for memory did not answer: going on without it"
+  /usr/bin/python3 -I "$L" take $small --with-starter --pid $$ --gb "${NEED_GB:-$G}" --kind "${ROOM_KIND:-$K}" --what "$kind $lane $(for w in "$@"; do printf '%s ' "${w##*/}"; done)"
+  case $? in 0) ;; 3) exit 130 ;; *) echo "the line for memory did not answer: going on without it" ;; esac
   export ROOM_PLACE=$$
 fi
 J=$(mktemp -d "$M/work/$kind.XXXXXX") || exit 1; watch=; trap 'kill $watch 2>/dev/null; rm -rf "$J"' EXIT; trap 'exit 130' INT TERM; log=$out/log.txt; start=$SECONDS

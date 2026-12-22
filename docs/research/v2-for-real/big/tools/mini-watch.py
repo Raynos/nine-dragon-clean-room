@@ -25,12 +25,21 @@ def started_by(root):
     return root in names, [p for p in found if names[p] != 'tee']
 
 
+def parent(pid):
+    return int(subprocess.run(['ps', '-o', 'ppid=', '-p', str(pid)], capture_output=True, text=True).stdout.strip() or 0)
+
+
 def main():
     root, limit, folder = int(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
-    peak = 0
+    peak, starter = 0, parent(root)
     while True:
         alive, pids = started_by(root)
         if not alive: return
+        if starter > 1 and parent(root) != starter:             # whoever waits for this run was ended: it ends too, instead of going on for nothing
+            for pid in [root] + pids:
+                try: os.kill(pid, signal.SIGTERM)
+                except ProcessLookupError: pass
+            return
         gb = sum(map(memory, pids)) / 2**30
         try:
             if gb > peak:

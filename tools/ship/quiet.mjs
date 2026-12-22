@@ -15,12 +15,14 @@ const rests = () => { try { return Math.max(0, statSync(tried).mtimeMs + REST - 
  * A place in the line for heavy runs (room.py): only as many at once as fit into this Mac's memory. It is taken before the
  * timing lock and never while holding it, or the two lines would wait for each other. What runs inside a place does not queue.
  */
-async function withRoom(work, what, { gb, kind, small = false }) {
+export async function withRoom(work, what, { gb, kind, small = false }) {
   if (process.platform !== 'darwin' || process.env.ROOM_PLACE) return work();
   const tool = ['-I', join(import.meta.dirname, 'room.py')], me = ['--pid', String(process.pid)];
   const code = await new Promise((done) => spawn('/usr/bin/python3', [...tool, 'take', ...me, '--gb', String(gb), '--kind', kind, '--what', what || 'a run', ...(small ? ['--small'] : [])], { stdio: ['ignore', 'inherit', 'inherit'] }).on('error', () => done(1)).on('close', done));
   if (code) console.error('The line for memory did not answer. Going on without it.');
   process.env.ROOM_PLACE = String(process.pid);
+  // (a browser that a tool leaves open closes itself after a minute without a command; a long command counts as one)
+  process.env.AGENT_BROWSER_IDLE_TIMEOUT_MS = '60000';
   try { return await work(); } finally { delete process.env.ROOM_PLACE; spawnSync('/usr/bin/python3', [...tool, 'drop', ...me]); }
 }
 /** What a page with its browser takes, and what tests or a type check take (measured: up to 4.3, mostly under 3; 0.7 to 1.6). */

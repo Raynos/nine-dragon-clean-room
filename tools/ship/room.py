@@ -5,10 +5,13 @@
     room.py drop --pid N          gives N's place back. It also goes when N ends
     room.py run --gb 4 --kind strength [--what W] -- COMMAND    waits, then runs it
     room.py list                  who is in, who waits, and what fits
+    room.py first --pid N --what "reason"    N goes before everybody else. Only the lead rows' helper uses this, and only on
+                                  the coordinator's word. Each use is written down, with the reason, and list shows it
 
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
 Whoever has waited ten minutes goes before all but the whole city.
-Only the first in line may go in, so a large run is not overtaken by small ones for ever.
+Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
+first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except while the whole city runs. Under 15 GB of free disk nobody new gets in: memory that does not fit goes there.
@@ -23,6 +26,7 @@ import argparse, fcntl, json, os, re, shutil, subprocess, sys, tempfile, time
 KINDS = ['whole', 'strength', 'pages', 'types']
 DISK, SPARE = 15, 4                     # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
+PASS = float(os.environ.get('ROOM_PASS', 3 * 60))        # s the first in line has not fitted, after which others may pass it
 ALONE = float(os.environ.get('ROOM_ALONE', 15 * 60))     # s after which the first in line goes in though it does not fit, if nobody
                                         # holds a place; but not beside the whole city's run with under 4 GB of memory free
 
@@ -70,6 +74,19 @@ def swapped():
     return float(re.search(r'used = ([\d.]+)M', subprocess.run(['/usr/sbin/sysctl', '-n', 'vm.swapusage'], capture_output=True, text=True).stdout)[1]) / 1024
 
 
+def browsers():
+    """{agent-browser's program: the place it was started in}. It leaves its starter, but keeps what ROOM_PLACE said."""
+    home, out = os.path.expanduser('~/.agent-browser'), {}
+    try: pids = [open(os.path.join(home, f)).read().strip() for f in os.listdir(home) if f.endswith('.pid')]
+    except OSError: return out
+    pids = [p for p in pids if p.isdigit()]
+    if not pids: return out
+    for line in subprocess.run(['/bin/ps', '-E', '-ww', '-o', 'pid=,command=', '-p', ','.join(pids)], capture_output=True, text=True, errors='replace').stdout.splitlines():
+        place = re.search(r' ROOM_PLACE=(\d+)(?: |$)', line)
+        if place: out[int(line.split()[0])] = int(place[1])
+    return out
+
+
 def entries(at, ps):
     """all places and waiters; those of programs that are gone are cleared"""
     found = []
@@ -95,6 +112,7 @@ def fits(some, ps, mem):
     """(GB free for a new run, and what it is made of)"""
     kids, taken, claimed = {}, set(), 0
     for pid, (up, _) in ps.items(): kids.setdefault(up, []).append(pid)
+    for pid, place in browsers().items(): kids.setdefault(place, []).append(pid)
     for one in some:
         if one['state'] != 'in': continue
         tree, todo = {one['pid']}, [one['pid']]
@@ -129,31 +147,47 @@ def inside(ps, some):
     return any(one['pid'] == place and one['state'] == 'in' for one in some) or place < 0
 
 
-def take(pid, gb, kind, what, small=False):
+def take(pid, gb, kind, what, small=False, with_starter=False):
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
+    starter = ps[pid][0]
     one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', small=small and gb <= 1.5 and kind in ('strength', 'types'))
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return
         write(at, one)
-    said, reason, first, mem, looks = 0, '', None, None, []
+    said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
+    def enter(how, **more):
+        nonlocal one
+        one = {**one, 'state': 'in', 'since': time.time(), **more}; write(at, one)
+        if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
+    came = one['came']
     while True:
         with locked(at):
             ps = programs()
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
+            if with_starter and starter > 1 and ps[pid][0] != starter:
+                print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             some = entries(at, ps); line = sorted((o for o in some if o['state'] == 'waits'), key=order); running = [o for o in some if o['state'] == 'in']
-            ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); left = disk(at)
+            one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
+            ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); left = disk(at); lead = line[0] if line else one
             if left < DISK: why = f'nobody new gets in: {left:.1f} GB of disk free, under {DISK}'
-            elif ahead: why, first, mem = f"{ahead} ahead of you, first {line[0]['what']}", None, None
+            elif ahead:
+                why, mem = f"{ahead} ahead of you, first {lead['what']}", None
+                stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
+                if PASS < stands < ALONE and (lead['kind'] != 'whole' or lead.get('first')):
+                    try: free = float(open(count).read()) if time.time() - os.path.getmtime(count) < 20 else 0
+                    except (OSError, ValueError): free = 0
+                    if gb <= free and not any(o['gb'] <= free for o in line[1:ahead]):
+                        with open(count, 'w') as f: f.write(str(free - gb))
+                        return enter(f"In, past {lead['what']}, which does not fit yet")
             else:
-                first = first or time.time(); why = ''
+                why = ''
                 if mem is not None:
                     free, parts = fits(some, ps, mem)
-                    if free >= gb or (not running and time.time() - first > ALONE and not (free + SPARE < 4 and city_runs())):
-                        one.update(state='in', since=time.time()); write(at, one)
-                        if said: print(f'In, after {time.time() - one["came"]:.0f} s.', flush=True)
-                        return
+                    if free >= gb or (not running and time.time() - one.get('stuck', time.time()) > ALONE and not (free + SPARE < 4 and city_runs())): return enter('In')
+                    with open(count, 'w') as f: f.write(str(free))
+                    if not one.get('stuck'): one['stuck'] = time.time(); write(at, one)
                     why = f'you are first; {gb:g} GB do not fit yet, {max(free, 0):.0f} free ({parts})'
             if why and one['small'] and left >= DISK and city_runs():
                 free, out = physical(); looks = [l for l in looks if l[1] == out] + [(time.time(), out)]
@@ -161,10 +195,7 @@ def take(pid, gb, kind, what, small=False):
                 if inside_now + before >= 2: why += '; the small door is taken by two'
                 elif free < 8: why += f'; the small door is shut: {free:.1f} GB physically free, under 8'
                 elif time.time() - looks[0][0] < 5: why += '; the small door opens when nothing has gone to the swap file for five seconds'
-                else:
-                    one.update(state='in', door=True, since=time.time()); write(at, one)
-                    print(f'In by the small door, after {time.time() - one["came"]:.0f} s.', flush=True)
-                    return
+                else: return enter('In by the small door', door=True)
         if why and (time.time() - said > 60 or (why[:12] != reason and time.time() - said > 5)):
             print(f'Waiting for memory: {why}.' + (' In: ' + '; '.join(f"{o['what']} ({o['gb']:g} GB)" for o in running) if running else ''), flush=True)
             said, reason = time.time(), why[:12]
@@ -179,22 +210,36 @@ def drop(pid):
         except FileNotFoundError: pass
 
 
+def go_first(pid, why):
+    """only the entry changes: whoever waits reads the order from the entries"""
+    if not why: sys.exit('--what "the reason, and on whose word"')
+    at = folder()
+    with locked(at):
+        some = entries(at, programs()); one = next((o for o in some if o['pid'] == pid), None)
+        if not one or one['state'] != 'waits': sys.exit(f'process {pid} does not wait in the line')
+        one.update(kind='whole', came=1 + max((o['came'] for o in some if o.get('first')), default=0), first=' '.join(why.split())); write(at, one)
+        git = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../.git/ship')
+        with open(os.path.join(git if os.path.isdir(git) and 'ROOM_DIR' not in os.environ else at, 'room-first.txt'), 'a') as f:
+            f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: {one['first']}\n")
+    print(f"{one['what']} is first in line now.")
+
+
 def show():
     at = folder()
     with locked(at): ps = programs(); some = entries(at, ps)
     free, parts = fits(some, ps, footprints()); left = disk(at)
     print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {DISK}: nobody new gets in' if left < DISK else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
-        print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one['came'])) / 60:4.0f} min  {one['kind']:8s} asked {one['gb']:g} GB"
-              + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + f"  {one['what']}, process {one['pid']}")
+        print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one['came'])) / 60 if one['came'] > 1e6 or one['state'] == 'in' else 0:4.0f} min  {one['kind']:8s} asked {one['gb']:g} GB"
+              + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")
 
 
 def main():
     rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('do', choices=['take', 'drop', 'run', 'list']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
-    p.add_argument('--kind', choices=KINDS, default='strength'); p.add_argument('--what', default=''); p.add_argument('--small', action='store_true')
+    p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
+    p.add_argument('--kind', choices=KINDS, default='strength'); p.add_argument('--what', default=''); p.add_argument('--small', action='store_true'); p.add_argument('--with-starter', action='store_true')
     a = p.parse_args(rest)
     if a.do == 'list': return show()
     if a.do == 'run':
@@ -204,7 +249,8 @@ def main():
         os.execvp(command[0], command)                                                    # keeps the number, and so the place
     if not a.pid: p.error('which --pid?')
     if a.do == 'drop': return drop(a.pid)
-    take(a.pid, a.gb, a.kind, a.what, a.small)
+    if a.do == 'first': return go_first(a.pid, a.what)
+    take(a.pid, a.gb, a.kind, a.what, a.small, a.with_starter)
 
 
 if __name__ == '__main__':
