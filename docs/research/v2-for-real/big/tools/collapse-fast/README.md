@@ -45,6 +45,15 @@ gets wrong too. Neither joins a cable thinner than about 7 cm: it is an input er
 test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use
 `fastcore.py` above. `both.py` shows every difference.
 
+`both.py` runs six sets: fooled, sweep, cases, own, rings and feet. Rings is a round
+tower whose straight walls overlap at every corner. Feet holds the great arch, once
+with feet that lift and once with the new ones.
+
+`causes.py` ends itself above `most=` GB (16 if you say nothing), also while it reads
+the city, and names the line it was in. Its head lists the buildings whose feet lift in
+a gust, how many, and how deep the sum presses such a foot into the ground. A zero does
+not count for them.
+
 Tests which parts of a city stand and which fall. A city is a list of pieces
 (houses, slabs, stairs, columns, cables, ground) in JSON. The answer says what
 falls, when and why, and how hard everything else works. It is the fast version

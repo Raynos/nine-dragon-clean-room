@@ -1,12 +1,12 @@
 """Run two testers on the same cities and show every case where they differ: which pieces, which blocks, and by how much.
 
 python both.py [set ...] [--with stand|fast] [--city FOLDER] [--limit SECONDS] [-v]
-  sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand), feet (many separate feet in a storm)
+  sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand), rings (a round tower), feet (many separate feet in a storm)
   --with stand   the old C++ program, judged piece by piece
   --with fast    fastcore.py, judged block by block (the default when it is there)
 The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs.
 A "tie" is a city where the same blocks fall, only in another round, and where the repaired tester itself gives more than one order in 40 runs: it counts as the same.
-When fooled, sweep, cases, own and feet all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
+When fooled, sweep, cases, own, rings and feet all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
 import copy, glob, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT+'/collapse')
@@ -46,6 +46,19 @@ def city_(folder):
 def own_():
     import own
     for n, d, k in own.cities(): yield n, d, k
+
+
+def rings_():
+    """The tapering tower of test_collapse.py: a round wall of straight pieces that overlap at every corner, with walls let into it. Without wind, in wind, and with a load on top under which it falls."""
+    import fooled
+    def ring(b, tag, r0, r1, y0, H, n=24, edge=False, wd=None, kind='wall', **k):
+        for i in range(n):
+            a = 2*np.pi*(i+(0 if edge else .5))/n; rm = (r0+r1)/2; b.add(kind, f'{tag}{i}', foot=(np.cos(a)*rm, y0, np.sin(a)*rm), size=(wd or 2*r1*np.tan(np.pi/n)*1.002, H, r1-r0), yaw=90-np.degrees(a), group='t', **k)
+    for ft in (1., 2., 3.):
+        for wind, top in ((0, 0), (1, 0), (0, 4e4), (1, 4e4)):
+            b = fooled.flat('tapering tower', wind=wind); ring(b, 'raft', 24, 43, 0, 3, kind='foundation'); [ring(b, f'out{q}', 35, 35+t, 3+20*q, 20) for q, t in enumerate((5, 4, 3))]; e = 35/np.cos(np.pi/24)+.3; ring(b, 'fin', e-9, e, 3, 60, edge=True, wd=ft)
+            if top: ring(b, 'top', 33, 39, 63, 2, weight=top)
+            yield f'walls {ft:g} m thick, wind {wind}, load on top {top:g}', b.d, {}
 
 
 def feet_():
@@ -125,7 +138,7 @@ if __name__ == '__main__':
     A = sys.argv[1:]; opt = {}
     for k in ('--with', '--city', '--tol'):
         if k in A: i = A.index(k); opt[k] = A[i+1]; del A[i:i+2]
-    v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])+['feet']
+    v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])+['rings', 'feet']
     w = opt.get('--with') or ("fast" if os.path.exists(HERE+'/fastcore.py') else 'stand'); t = show(sets, dict(stand=stand_, fast=fast_)[w], opt.get('--city'), v, float(opt.get('--tol', .01))); 
-    if w == 'fast' and t['same'] == t['n'] and {'fooled', 'sweep', 'cases', 'own', 'feet'} <= set(sets) and '--tol' not in opt: json.dump(dict(files=fastcore.prints(), day=time.strftime('%Y-%m-%d'), cities=t['n']), open(fastcore.PASSED, 'w'), indent=1); print('passed.json written: fastcore.py may be used with this core.py')
+    if w == 'fast' and t['same'] == t['n'] and {'fooled', 'sweep', 'cases', 'own', 'rings', 'feet'} <= set(sets) and '--tol' not in opt: json.dump(dict(files=fastcore.prints(), day=time.strftime('%Y-%m-%d'), cities=t['n']), open(fastcore.PASSED, 'w'), indent=1); print('passed.json written: fastcore.py may be used with this core.py')
     sys.exit(t['same'] != t['n'])

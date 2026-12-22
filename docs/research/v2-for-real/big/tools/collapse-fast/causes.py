@@ -39,7 +39,7 @@ class Watch(BASE):
     cure = None; last_run = None
 
     def go(self):
-        c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.calm = []; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
+        c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.calm = []; self.lifted = {}; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
         if q: ids = [p['id'] for p in c.pieces]; self.cb = np.array([(ids[c.pc[b]], *c.pos[b].round(1)) in q['b'] for b in range(c.nb)]); self.cj = np.array([jkey(c, ids, j) in q['j'] for j in range(c.nj)])
         print(f"   {time.strftime('%H:%M')} read and drawn, the first round starts; most memory so far {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30:.1f} GB", file=sys.stderr, flush=True); r = super().go(); Watch.last_run = self; return r
 
@@ -69,8 +69,23 @@ class Watch(BASE):
         """core.py asks for these only when nothing gives way any more: what goes from here on goes in a gust, not because of what went before."""
         self.calm.append(len(self.history)); return super().gusts()
 
+    def foot_note(self, m, last, on, foot, jn, Q, k):
+        """The worst of all looks at the gusts, not the last one, when what lifted may be down already: feet that ended off the ground, how deep the sum presses such a foot into it all the same, and sums that found no rest. core.py says none of this before it has `verdict`."""
+        c = self.c; off = np.flatnonzero(foot & ~on); deep = np.maximum(Q[off, 0], 0)/np.maximum(k[off, 0], 1e-9); names = np.array([group(c.pieces[c.pc[b]]['id']) for b in c.jb[jn[off]]])
+        for n in np.unique(names): z = names == n; w = self.lifted.setdefault(str(n), [0, 0., 0]); w[0] = max(w[0], int(z.sum())); w[1] = max(w[1], float(deep[z].max())); w[2] += bool(last)
+
 
 core.Run = Watch
+
+
+def noted():
+    """core.py's own gusts(), with a note at the end of its search for rest. False if its text is another one by now."""
+    src = open(fastcore.ROOT+'/collapse/core.py').read(); i = src.index('    def gusts(self):'); src = 'class X:\n'+src[i:src.index('\n    # -----', i)]+'\n'; A, B = '            Q[~on] = 0; K = self._push_over(', 'for it in range(14):'
+    if src.count(A) != 1 or src.count(B) != 1: return False
+    space = {}; exec(compile(src.replace(A, '            self.foot_note(m, lift.any() or back.any() or turnj.any(), on, foot, jn, Q, k0);'+A.strip().join([' ', ''])), core.__file__, 'exec'), core.__dict__, space); owner = [k for k in Watch.__mro__ if 'gusts' in k.__dict__][-1]; owner.gusts = space['X'].__dict__['gusts']; return True
+
+
+NOTED = noted()
 
 
 def jkey(c, ids, j): return (ids[c.pc[c.jb[j]]], '' if c.earth[j] else ids[c.pc[c.ja[j]]], *c.jp[j].round(1))
@@ -147,7 +162,7 @@ def story(r):
     return out
 
 
-KNOWN = ['Round towers read too strong: 1.07 to 1.88 times at inside walls, 1.17 to 1.53 at their feet. A zero for a round tower does not count.']      # faults of core.py that are found and not mended yet: take a line out when its mend is in and both.py has passed it
+KNOWN = []      # what core.py is known to read wrong, a line each, for the head of the table
 
 
 def open_(r):
@@ -175,6 +190,15 @@ def ceiling(most):
 def holds():
     """GB that this process holds now."""
     return int(subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True).stdout or 0)/2**20
+
+
+def feet(r):
+    """For the head of the table, until core.py says it itself."""
+    if not r.nwind or not r.calm: return []
+    if not NOTED: return ['Feet that lift in a gust: not counted, core.py has changed']
+    L = sorted(r.lifted.items(), key=lambda q: (-q[1][1], -q[1][0]))
+    if not L: return [f'Feet that lift in a gust: none in {len(r.calm)} looks']
+    return [f"FEET LIFT in a gust, in {len(L)} buildings: a zero does not count there. The most feet at once, the deepest that the sum presses one of them into the ground, and sums that found no rest:"]+['   '+', '.join(f"{n} {a} feet {b:.2f} m{f', {c} without rest' if c else ''}" for n, (a, b, c) in L[k:k+5]) for k in range(0, min(len(L), 40), 5)]
 
 
 LANES = []      # the last commit of each lane in the drawing, if versions.json says
@@ -248,7 +272,7 @@ def main():
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
-        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
+        r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+feet(r)+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
