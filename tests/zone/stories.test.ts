@@ -15,7 +15,7 @@ const shelf = (): Shelf => { const m = new Map<string, string>(); return { getIt
 /** the seven doors with nothing to look at: its people stand round him, and what he does with his hands is done at once */
 async function open(s: Shelf, option: string) {
   const visit = new Visit(new City(s), s), { quests } = visit; (quests.save.past.m2 ??= []).push('carried-home');
-  const mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 2 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = []; mmo.on((n) => notes.push(n));
+  const mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 2 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = []; haul.free = true; haul.joins(r.fight); mmo.on((n) => notes.push(n));
   const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/bolt')) quests.heard({ 'seven-doors.bolt': option }); } });
   const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue() {}, said: () => true, put() {}, sound() {}, hand: { isHeld: () => false } } as unknown as Game;
   const p = r.hero.pos, near = { x: p.x + 1, y: p.y, z: p.z }, at = { x: near.x, z: near.z, y: near.y, facing: 0 }, now = (t: { done(): void }) => ({ offers: () => [{ id: 'now', at: near, word: 'Now', press: () => t.done() }] });
@@ -33,6 +33,10 @@ describe('a side story in the free street', () => {
     it.press(); expect(it.step()).toBe('door'); it.press(); expect(it.step()).toBe('fu'); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('hang');
     const { person } = it.visit.earner, coins = person.coins; it.press(); it.go(20); expect(it.heard).toEqual(['seven-doors/ask', 'seven-doors/fu', 'seven-doors/bolt', 'seven-doors/goodnight']);
     expect(it.quests.done('seven-doors')).toBe(true); expect(it.quests.chose('seven-doors', 'bolt')).toBe('bolted'); expect(person.coins).toBeGreaterThan(coins); expect(it.run.mark).toBe(null); expect(it.notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']);
+  });
+  it('pays the thing it names once, and to somebody who finished it before that thing was made as well', async () => {
+    const s = shelf(), one = await open(s, 'bolted'), { gear } = one.visit; one.press(); one.press(); one.press(); one.press(); one.press(); one.go(20); expect(one.quests.done('seven-doors')).toBe(true); expect(gear.rewards).toContain('steel-shoulder-plate');
+    gear.rewards.length = 0; one.visit.keep(); const two = await open(s, 'bolted'); two.go(); expect(two.visit.gear.rewards).toEqual(['steel-shoulder-plate']); two.go(20); expect(two.visit.gear.rewards.length).toBe(1);
   });
   it('ends otherwise when the bolt is left off, and keeps its step over a new visit', async () => {
     const s = shelf(), one = await open(s, 'open'); one.press(); one.press(); expect(one.step()).toBe('door'); one.visit.keep();

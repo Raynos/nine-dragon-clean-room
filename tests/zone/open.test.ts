@@ -32,6 +32,11 @@ describe('the open zone', () => {
     const u = open.playing.use!()!; expect(u.word).toBe('Near'); u.press(); expect(open.playing).toBe(p); expect(o.calm).toBe(false); expect(o.plays(p)).toBe(false); for (let i = 0; i < 3; i++) open.tick(1 / 60); expect(done).toEqual(['stop', 'done']); expect(o.calm).toBe(true);
     o.offers([{ id: 'lift', at, word: 'Lift', hold: 0.5, press: () => done.push('lift') }]); expect(open.playing.use!()).toBe(null); expect(open.playing.prompt).toMatchObject({ text: 'Lift', far: 0 }); hold(true); for (let i = 0; i < 60; i++) open.tick(1 / 60); expect(done.filter((x) => x === 'lift').length).toBe(1);
   });
+  it('puts what he is in the middle of before all else, and lets no mission offer to begin beside it', async () => {
+    let o!: Zone; const { open, r } = await zone([{ id: 'a', begin(z) { o = z; } }]), p = { ...r.hero.pos }, word = () => open.playing.use!()?.word, begin = { id: 'm', at: p, word: 'Begin', waits: 6, press() {} }, step = { id: 's', at: { ...p, x: p.x + 1.5 }, word: 'Step', first: true, press() {} };
+    o.offers([begin, step]); expect(word()).toBe('Step'); o.offers([step, begin]); expect(word()).toBe('Step'); o.offers([begin]); expect(word()).toBe('Begin');
+    o.middle({ ...p, x: p.x + 5 }); expect(word()).toBeUndefined(); o.middle({ ...p, x: p.x + 7 }); expect(word()).toBe('Begin'); o.middle(null); expect(word()).toBe('Begin');
+  });
   it('has somebody in trouble in a quiet minute: two who fall upon one, then a thief, and each pays once', async () => {
     let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }]), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
     run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);

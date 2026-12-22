@@ -161,7 +161,7 @@ function lift(t: Tools): Act {
       if (Math.hypot(hero.pos.x - TO.x, hero.pos.z - TO.z) < 1.7 && hero.pos.y > -0.4) { has = false; hero.empty(); game.armed = true; t.props.group.add(d); d.scale.setScalar(1); brought(d); game.sound('door', d.position); t.done(); }
     },
     draw() { if (!has) return; const b = him.sockets.back; if (d.parent !== b) { b.add(d); } const s = 1; d.scale.setScalar(s); d.position.set(0, -0.95 * up - 0.4 * (1 - up), 0.02); d.rotation.set(0.05, PI, 0); },
-    offers: () => (has || !t.quiet ? [] : [offer]), to: () => (has ? TO : lies),
+    /* (at once: Tung talks on while he lifts it) */ offers: () => (has ? [] : [offer]), to: () => (has ? TO : lies),
     end() { if (has) { hero.empty(); has = false; game.armed = true; } if (d.parent !== t.props.group) t.props.group.add(d); },
   };
 }

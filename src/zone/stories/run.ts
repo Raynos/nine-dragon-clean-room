@@ -20,6 +20,9 @@ const talkOf = (s: Step): string | null => (typeof s.goal.talk === 'string' ? s.
 /** m: so near he is still with them, and the next talk goes on by itself; he may speak to somebody from here; out of this nobody moves */
 const WITH = 4.5, SPEAKS = 2.3;
 
+/** what belongs to a step he is at goes before all else he could press there */
+const before = (all: readonly Offer[]): readonly Offer[] => { for (const o of all) o.first = true; return all; };
+
 export class Run implements Tools {
   readonly quest: Quest; readonly cast: Cast; readonly props: Props;
   private step: string | null = null; private act: Act | null = null; private had = { xp: 0, coins: 0 }; private talking = false; /** the step before ended just now, with him there */ private fresh = false; private on = false; private words: string | null = null; private waits = false;
@@ -34,13 +37,15 @@ export class Run implements Tools {
   get wanted(): boolean { const { quests, quest } = this; return quests.open(quest) || quests.on(quest.id) || quests.done(quest.id) || quests.late(quest.id); }
   async begin(): Promise<void> {
     const { story, cast, props, o } = this; o.knows(story.places); for (const [who, role] of Object.entries(story.roles)) await cast.makes(who, role, (g) => props.makes(g));
-    await story.begin?.(this); await props.readies(); this.on = true; o.game.extras.add(this.after); this.counts(); this.enters(false);
+    await story.begin?.(this); await props.readies(); this.on = true; this.owed = this.quests.done(this.quest.id); o.game.extras.add(this.after); this.counts(); this.enters(false);
   }
   private counts(): void { const { earner } = this.o.visit; this.had = { xp: earner.total, coins: earner.person.coins }; }
+  /** the thing it pays by name; the gear knows whether he has had it. `owed`: the story was over before that thing was made */
+  private owed = false; private gives(): void { this.owed = false; if (this.quest.pays) this.o.haul.reward(this.quest.pays); }
   private paid(): void {
     const { earner } = this.o.visit, xp = earner.total - this.had.xp, coins = earner.person.coins - this.had.coins; this.counts(); this.o.haul.gives({ xp, coins }, this.quest.name); this.o.mmo.note({ type: 'task', name: this.quest.name, what: 'done' });
     // (the thing it pays by name lies before his feet, once; one that isn't made yet is left out)
-    if (this.quest.pays) this.o.haul.reward(this.quest.pays); this.o.soon();
+    this.gives(); this.o.soon();
   }
   /** the step he is at now, if it is another one: who was there goes, who is there comes */
   private enters(fresh: boolean): void {
@@ -68,7 +73,7 @@ export class Run implements Tools {
     const { quests, quest, act, o } = this, now = quests.on(quest.id) ? quests.step(quest.id) : null;
     if ((now?.id ?? null) !== this.step || (!now && this.open !== this.waits)) { this.enters(true); return; }
     if (now && !act && this.fresh && !this.talking) { const talk = talkOf(now), who = talk && whom(talk); if (who && this.cast.has(who) && this.cast.far(who) < WITH && this.follows(now)) this.says(now, talk); else this.fresh = false; }
-    act?.tick?.(dt); if (o.calm) this.counts();
+    act?.tick?.(dt); if (o.calm) { this.counts(); if (this.owed) this.gives(); }
   }
   /** these begin by themselves: what stands on no list, and what follows a thing done together */
   private follows(s: Step): boolean { return s.shown === false || !!this.story.follows?.includes(s.id); }
@@ -76,9 +81,9 @@ export class Run implements Tools {
   private readonly offered = new Map<string, Offer>();
   offers(): readonly Offer[] {
     const { quests, quest, story, cast, act } = this, s = quests.on(quest.id) ? quests.step(quest.id) : null;
-    if (act?.offers) return act.offers(); if (this.talking) return [];
+    if (act?.offers) return (s ? before(act.offers()) : act.offers()); if (this.talking) return [];
     const talk = s ? talkOf(s) : talkOf(quest.steps[0]), who = s ? talk && whom(talk) : this.open ? story.giver : null; if (!talk || !who || !cast.has(who)) return [];
-    let of = this.offered.get(talk); if (!of) this.offered.set(talk, (of = { id: `${quest.id} ${talk}`, at: cast.get(who).pos, reach: SPEAKS, word: 'Talk', press: () => this.pressed(talk) })); return [of];
+    let of = this.offered.get(talk); if (!of) this.offered.set(talk, (of = { id: `${quest.id} ${talk}`, at: cast.get(who).pos, reach: SPEAKS, word: 'Talk', press: () => this.pressed(talk) })); of.first = !!s; return [of];
   }
   private pressed(talk: string): void {
     const { quests, quest, o } = this; if (!quests.on(quest.id)) { if (!quests.start(quest.id)) return; quests.track(quest.id); o.mmo.note({ type: 'task', name: quest.name, what: 'new' }); this.enters(false); o.soon(); }
