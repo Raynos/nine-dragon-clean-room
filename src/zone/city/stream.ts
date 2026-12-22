@@ -28,16 +28,20 @@ export class CityGround {
   /** boxes whose plain pieces are not drawn: a district has its own look there (dress.ts) */
   private readonly hidden = new Map<string, readonly Box[]>();
   private readonly bare = (b: BoxCol): boolean => { if (!this.hidden.size) return false; const s = spread(b); for (const all of this.hidden.values()) for (const box of all) if (inside(s, box)) return true; return false; };
+  /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
+   *  district came meanwhile, it would be drawn with the plain pieces under the district's own */
+  private turns = 0; private readonly madeAt = new Map<CellId, number>();
+  private fresh(id: CellId): PageCell { this.madeAt.set(id, this.turns); return this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)); }
   hides(card: Card, yes: boolean): void {
-    if (!card.covers?.length) return; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
+    if (!card.covers?.length) return; this.turns++; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
     for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
-    for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)));
+    for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.fresh(id));
   }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
   private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, ways: Ways | null) {
     this.place = new Place(phys);
-    this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => cells.make(id, (b) => phys.absent(b) || this.bare(b)) }, {
-      add: (id, data) => { drawing.add(id, data as PageCell); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
+    this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
+      add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
     this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.far, seen);
