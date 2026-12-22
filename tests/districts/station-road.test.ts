@@ -2,13 +2,15 @@
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/station-road/card';
 import { GAPS, PIECES, solids as edges } from '../../src/districts/station-road/edge';
-import { PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
+import { HOUSES, PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
 import { HALL, hall, inHall, RING } from '../../src/districts/station-road/hall';
 import { Shape } from '../../src/look/parts/shape';
 import { people } from '../../src/districts/station-road/people';
 import { bays } from '../../src/districts/station-road/station';
 import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
+import { WALLS } from '../../src/districts/station-road/walls';
 import { zone } from '../../src/districts/station-road/zone';
+import { Edge } from '../../src/zone/city/edge';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the street kit takes the plan as it is', () => { expect(faults(PLAN)).toEqual([]); });
@@ -58,4 +60,18 @@ test("the slot of the hall's stair: solid steps from the road to its floor, a so
   const railed = (x: number, z: number): boolean => holds(rails, inHall(x, 0, z), .03).some((q) => q.y - q.hy < HALL.at[1] + top + .1 && q.y + q.hy > HALL.at[1] + top + 1);
   for (let x = end; x < x1 - .25; x += .1) for (const z of [z0 - .14, z1 + .14]) expect(railed(x, z), `the long side at ${x.toFixed(2)}`).toBe(true); for (let z = z0; z <= z1; z += .1) expect(railed(end - .14, z), 'behind the landing').toBe(true);
   for (let z = z0 + .15; z < z1 - .1; z += .1) expect(railed(x1 + .1, z), 'the way in').toBe(false);
+});
+test('beside the shutters at both ends no ground is open: the walls begin at the shutter, and reach the last house', () => {
+  const ends = (to: string): [number, number][] => { const w = card.ways!.find((q) => q.to === to)!, c = Math.cos(w.facing) * w.wide / 2, s = Math.sin(w.facing) * w.wide / 2; return [[w.at.x + c, w.at.z - s], [w.at.x - c, w.at.z + s]]; };
+  for (const [i, to] of ['station-road-north', 'station-road-south'].entries()) {
+    const { from, to: end } = WALLS[i]!, far = Math.min(...ends(to).map(([x, z]) => Math.hypot(from[0] - x, from[1] - z))); expect(far, to).toBeLessThan(.45);
+    const corner = HOUSES.flatMap((h) => [h.left, h.right]).reduce((n, [x, z]) => Math.min(n, Math.hypot(end[0] - x, end[1] - z)), 99); expect(corner, `${to}, at the house`).toBeLessThan(1.1);
+    const other = ends(to).map(([x, z]) => Math.min(...PIECES.map((q) => Math.hypot(q.at[0] - x, q.at[2] - z)))); expect(Math.min(...other), `${to}, at the railing`).toBeLessThan(1.4);
+  }
+});
+test('whoever falls off the road is set back, and whoever walks down to the hall is not', () => {
+  const edge = new Edge([{ ...card, open: true }]);
+  for (const [x, y, z] of [[178, 242, 37], [171, 242, 31], [135, 246.8, -43]] as const) expect(edge.inside({ x, y, z }), `${x}`).toBe(false);
+  const { x0, x1, z0, z1, top } = HALL.stair; for (let k = 0; k <= 1; k += .05) expect(edge.inside(inHall(x0 + (x1 - x0) * k, top * k, (z0 + z1) / 2)), `${k}`).toBe(true);
+  for (const { at } of Object.values(card.spots)) expect(edge.inside(at)).toBe(true);
 });
