@@ -3,7 +3,7 @@
   "opens": { "on": "m19" }, "until": { "past": [ "m19", "valves" ] },
   "steps": [
     { "id": "step", "text": "Ask why the hats are coming down", "goal": { "do": "talk", "to": "step-woman", "talk": "what-a-hat-is-for/step" }, "from": "The step" },
-    { "id": "dark", "text": "Sit in the dark, and wait for one sound", "goal": { "do": "stay", "at": "tenth-home", "secs": 20 }, "from": "The step" },
+    { "id": "dark", "text": "Sit in the dark, and wait for one sound", "goal": { "do": "play", "what": "one-sound" }, "from": "The step" },
     { "id": "chase", "text": "Catch the man in the hat", "goal": { "do": "play", "what": "over-black-roofs" }, "from": "One sound" },
     { "id": "tak", "text": "", "goal": { "do": "choose", "at": "black-ridge", "talk": "what-a-hat-is-for/sack", "options": [ { "id": "take", "text": "Take it off. Down there." }, { "id": "keep", "text": "Keep it. Take those back." } ] }, "shown": false, "from": "One sound" },
     { "id": "soup", "text": "", "goal": { "do": "talk", "to": "step-woman", "talk": "what-a-hat-is-for/soup" }, "shown": false, "only": { "chose": [ "what-a-hat-is-for", "tak", "take" ] }, "from": "One sound" }
