@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:19:38.973473+00:00",
+  "updated": "2026-12-22T04:21:33.660187+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5622,10 +5622,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-pair-glass-mosaic-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery"
+      ]
     },
     {
       "id": "glass-market.high-end-shop-counter",
@@ -16799,10 +16802,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-wash-laundry-baskets-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.detergent-shelf-and-bottles",
@@ -29156,6 +29162,38 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sparrow Wash • open-lattice laundry pair",
+      "desc": "Two Taiping Ward laundry baskets with physically pierced jade and apricot shells, real wall thickness, woven cotton and four 166° folding carry bails. Original paired positions and floor datum; three standalone verified GLBs with real WebGL2 animation playback.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-wash-laundry-baskets-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-wash-laundry-baskets-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-wash-laundry-baskets-v2-2.webp",
+        "previews/ultra-sparrow-wash-laundry-baskets-v2-3.webp",
+        "previews/ultra-sparrow-wash-laundry-baskets-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Carp Moon Gallery • The Returning Pair mosaic",
+      "desc": "Original twin-carp mural reauthored in irregular glazed tesserae. Each near and mid tile has inset bevels and real grout gaps with a compact lower-detail version. Original panel envelope preserved, fully standalone.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-pair-glass-mosaic-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-returning-pair-glass-mosaic-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-returning-pair-glass-mosaic-v2-2.webp",
+        "previews/ultra-returning-pair-glass-mosaic-v2-3.webp",
+        "previews/ultra-returning-pair-glass-mosaic-v2-4.webp"
+      ]
+    },
     {
       "name": "House of First Rain • Temple Street ancestral shrine",
       "desc": "Lapped jade roof tiles, a recessed gilt and lacquer lotus alcove, and carved cabinet doors over hewn granite. The existing wall-shrine base and altar seat stay at their prior levels. Three independently reimported detail tiers with native, matched runtime views.",
