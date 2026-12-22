@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:59:22.343767+00:00",
+  "updated": "2026-12-22T07:04:15.233069+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5745,10 +5745,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-blue-pomade-vanity-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot"
+      ]
     },
     {
       "id": "studio-nine.audio-mixing-desk",
@@ -15569,10 +15572,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-eight-folds",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts"
+      ]
     },
     {
       "id": "vendor-carts.fruit-handcart",
@@ -17425,10 +17431,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-panes-saltjade-jalousie-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.caged-balcony-sliding-door",
@@ -19412,10 +19421,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cedar-shift-lockers-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "barracks-residential.gear-storage-shelving",
@@ -20361,10 +20373,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-daybreak-series-throat-ads-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.curved-tiled-station-entrance",
@@ -23863,10 +23878,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-amber-fold-open-lattice-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures"
+      ]
     },
     {
       "id": "ultra-old-street-metal-closures.indigo-double-swing",
@@ -27679,10 +27697,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-saffron-wicker-stool-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating"
+      ]
     },
     {
       "id": "ultra-river-reed-seating.horseshoe-cane-chair",
@@ -29876,6 +29897,131 @@
     }
   ],
   "packs": [
+    {
+      "name": "Daybreak Series | Throat’s Foot Advertisement Bank",
+      "desc": "Freestanding commuter advertising pair with newly illustrated Kowloon Morning and City Tea House lithographic prints. Real covers, rounded enamel cabinets, bronze trim and fitted footings.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-daybreak-series-throat-ads-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-daybreak-series-throat-ads-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-daybreak-series-throat-ads-v2-2.webp",
+        "previews/ultra-daybreak-series-throat-ads-v2-3.webp",
+        "previews/ultra-daybreak-series-throat-ads-v2-4.webp",
+        "previews/ultra-daybreak-series-throat-ads-v2-5.webp",
+        "previews/ultra-daybreak-series-throat-ads-v2-6.webp",
+        "previews/ultra-daybreak-series-throat-ads-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Saltjade • street jalousie",
+      "desc": "Rain-washed facade bay with nine physically separate frosted jade louvres, open vent strips, cast fittings and stepped ceramic sill. The old angled casement is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-panes-saltjade-jalousie-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-window-panes-saltjade-jalousie-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-window-panes-saltjade-jalousie-v2-2.webp",
+        "previews/ultra-window-panes-saltjade-jalousie-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Eight Folds • West Market Steam Counter",
+      "desc": "Remasters the original early West Market steam-bun stall with a single rolled stainless countertop, bilingual fired enamel apron, actual open bamboo steaming mats, individually shaped buns, leaf-tied rice parcels, and an open wood service shelf. Retains the original footprint and pivot; actual native market proof and matched donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-eight-folds",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-eight-folds-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-eight-folds-2.webp",
+        "previews/ultra-west-market-eight-folds-3.webp",
+        "previews/ultra-west-market-eight-folds-4.webp",
+        "previews/ultra-west-market-eight-folds-5.webp",
+        "previews/ultra-west-market-eight-folds-6.webp"
+      ]
+    },
+    {
+      "name": "West Market • Saffron Basket Seat 12 drum wicker stool",
+      "desc": "Original River Reed low drum seat, rebuilt with genuinely interleaved cane crossings and physical negative space in both sides and top. Dyed indigo mends, bentwood supports and ash floor sole. Exact archived prototype compared in real matched full, close and West Market tea-counter views. Three static native-verified LODs, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-saffron-wicker-stool-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-saffron-wicker-stool-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-saffron-wicker-stool-v2-2.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-3.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-4.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-5.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-6.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-7.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-8.webp",
+        "previews/ultra-west-market-saffron-wicker-stool-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Cedar Shift • Residential Lockers",
+      "desc": "A pair of civilian quarter lockers with pressed open vents, softly worn enamel, an open right edge and folded laundry. Three static tiers preserve the original Visor Barracks floor mount and footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cedar-shift-lockers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cedar-shift-lockers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cedar-shift-lockers-v2-2.webp",
+        "previews/ultra-cedar-shift-lockers-v2-3.webp",
+        "previews/ultra-cedar-shift-lockers-v2-4.webp",
+        "previews/ultra-cedar-shift-lockers-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Blue Pomade Vanity • Studio Nine makeup station",
+      "desc": "Original vintage lacquer, routed brass and cherry vanity with 12 modeled opal bulbs, layered powder and brush equipment, a real flat silvered plane, and verified optional host planar reflection. Three native-checked tiers retain the donor tabletop and clear knee space.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-blue-pomade-vanity-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-blue-pomade-vanity-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-2.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-3.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-4.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-5.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-6.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-7.webp",
+        "previews/ultra-studio-nine-blue-pomade-vanity-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Amber Fold • Old Street open lattice",
+      "desc": "Old Street early-market grille with genuine double-layer ochre diamonds, open brass grips, graphite frame and Fold 06 plate. Three original-fit LODs. Old jade roller is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-amber-fold-open-lattice-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-old-street-amber-fold-open-lattice-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-old-street-amber-fold-open-lattice-v2-2.webp",
+        "previews/ultra-old-street-amber-fold-open-lattice-v2-3.webp"
+      ]
+    },
     {
       "name": "Ember Ink | Black Lotus Paper Lamp",
       "desc": "Static octagonal lantern on a carved timber crook, eight separately closed bent woodblock paper panels, pressed bronze fittings, open filigree, dark stone footing, and separate real silk tassel fibres. Embedded paper emission, no runtime scene light.",
