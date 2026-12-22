@@ -1,0 +1,17 @@
+{
+  "exactTarget": "ultra-rainworks-vfx.shallow-wet-patch",
+  "originalArchive": {
+    "commit": "26629cd3e4fcda1f7d5b9dc4893ef2259abf5dcd",
+    "path": "art/nine-dragon-catalogue/packs/ultra-rainworks-vfx/rainworks-effects-source.zip",
+    "GitBlob": "2ea8e8d2f6c3095d602b975d2e0841b126291eca"
+  },
+  "classification": "portable shader effect",
+  "actualGLBCount": 0,
+  "runtimeFXCount": 1,
+  "textureResolution": [
+    512,
+    512
+  ],
+  "renderPassesInProof": 2,
+  "conditions": "No device performance or gameplay integration claims."
+}

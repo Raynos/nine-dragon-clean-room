@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:34:49.595533+00:00",
+  "updated": "2026-12-22T09:38:37.426144+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24295,10 +24295,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-rain-swallow-serving-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber"
+      ]
     },
     {
       "id": "ultra-cloud-step-timber.cloud-apron-bench",
@@ -25284,10 +25287,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-bamboo-morn-steamer-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures"
+      ]
     },
     {
       "id": "ultra-steam-lane-fixtures.three-moons-wok-rail",
@@ -26253,10 +26259,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-morning-queue-18-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods"
+      ]
     },
     {
       "id": "ultra-stair-landing-goods.shelf",
@@ -27170,10 +27179,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-reclaim-echelon-service-alley-bin",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear"
+      ]
     },
     {
       "id": "cc0-service-alley-wear.old-tyre",
@@ -29135,10 +29147,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "shader effect",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "scope": "Remastered standalone runtime effect, prior source preserved; native rendered replay and controls; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-lantern-rill-wet-film-v2",
       "preview": null,
-      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx"
+      ]
     },
     {
       "id": "ultra-rainworks-vfx.wall-water-runnel",
@@ -30449,6 +30464,95 @@
     }
   ],
   "packs": [
+    {
+      "name": "Morning Queue 18 Curved Waiting Bench · Eighteen Steps",
+      "desc": "Five independently beveled, bent chestnut slats over sculpted dark patinated castings, curved forged tie and peened bronze hardware. Three metric tiers preserve original floor measurements and both seated sockets; actual Lower Stair Landing WebGL2 mockup and same-camera exact archived original. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-morning-queue-18-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-2.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-3.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-4.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-5.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-6.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-7.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-8.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-9.webp",
+        "previews/ultra-eighteen-steps-morning-queue-18-bench-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Harbor Reclaim No. 08 civic waste can",
+      "desc": "Original-fit stylized weathered blue enamel can, rolled open top, deep hollow interior, true cast carry openings and separate stamped leaning lid. Three validated geometric tiers, editable source and proper same-camera CC0 reference credit. Static environment art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-reclaim-echelon-service-alley-bin",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-harbor-reclaim-echelon-service-alley-bin-1.webp",
+      "morePreviews": [
+        "previews/ultra-harbor-reclaim-echelon-service-alley-bin-2.webp",
+        "previews/ultra-harbor-reclaim-echelon-service-alley-bin-3.webp",
+        "previews/ultra-harbor-reclaim-echelon-service-alley-bin-4.webp",
+        "previews/ultra-harbor-reclaim-echelon-service-alley-bin-5.webp",
+        "previews/ultra-harbor-reclaim-echelon-service-alley-bin-6.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Lantern Rill wet-film shader",
+      "desc": "A genuinely reflected WebGL2 wet patch: changing local ripples, soft irregular edge, and one configurable 512×512 planar reflection pass. Controlled wet/dry, phase repeat and grazing proof. Editable GLSL and replay harness; one runtime effect, no GLB models, no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-lantern-rill-wet-film-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 1,
+      "preview": "previews/ultra-rainworks-lantern-rill-wet-film-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-lantern-rill-wet-film-v2-2.webp",
+        "previews/ultra-rainworks-lantern-rill-wet-film-v2-3.webp",
+        "previews/ultra-rainworks-lantern-rill-wet-film-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Bamboo Morn • Steam Lane steamer shelf",
+      "desc": "Pale bound bamboo rack with three open slatted levels, five stacks of separately formed hollow steamers and actual alternating woven bamboo floors. Verified old metric fit and three LODs, sharp native proof beside the exact archive rice jar and washstand.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-bamboo-morn-steamer-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-steam-lane-bamboo-morn-steamer-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-steam-lane-bamboo-morn-steamer-shelf-v2-2.webp",
+        "previews/ultra-steam-lane-bamboo-morn-steamer-shelf-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Rain Swallow 24 serving shelf",
+      "desc": "Exact-envelope remaster of the Cloud Step wall shelf. A level timber serving deck seats on twin pierced scroll brackets; three forged hooks, low brass guards and a genuine inset celadon swallow crest survive all three GLB detail tiers. Editable source and matched native views against the original. Tea house and cups are proof staging only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-rain-swallow-serving-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-2.webp",
+        "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-3.webp",
+        "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-4.webp",
+        "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-5.webp",
+        "previews/ultra-tea-terraces-rain-swallow-serving-shelf-v2-6.webp"
+      ]
+    },
     {
       "name": "Morning Keel • Taiping Wash Folding Station",
       "desc": "Oil-worn ash and teak worktop, enameled folding trestles with open clearances, sculpted folded and rolled linen, and a hanging towel with a turned cloth edge. Exact footprint and room placement; standalone art only.",
