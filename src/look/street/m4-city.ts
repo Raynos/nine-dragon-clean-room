@@ -9,10 +9,10 @@ import { dice } from '../stand/street';
 import { FRONTS, HOMES, type P3, type Piece } from '../towers/clothe';
 
 /** Towers on all sides of the street and of the roof: nobody knows where this city ends. One draw, made by formula, and nothing one can walk on. Empty without a browser. */
-export function cityBehind(clock = 14.5): THREE.Object3D[] {
+export function cityBehind(clock = 14.5, bearing?: number): THREE.Object3D[] {
   if (typeof document === 'undefined') return []; const g = new THREE.Group(); g.name = 'CityBehind';
   void Promise.all([import('../towers/mesh'), import('../towers/clothe')]).then(([{ towers }, { clothe }]) => {
-    const line = [-20, 0, 34, 68, 102, 130].map((z): readonly [number, number, number] => [0, z < 1 ? 31.7 : glideAt(z) + 1, z]), all = skyline(), h = hourAt(clock), v = (c: readonly number[], k: number) => uniform(new THREE.Vector3(c[0]! * k, c[1]! * k, c[2]! * k)), /* (mesh.ts halves every wall's colour) */ k = 2 / Math.PI;
+    const line = [-20, 0, 34, 68, 102, 130].map((z): readonly [number, number, number] => [0, z < 1 ? 31.7 : glideAt(z) + 1, z]), all = skyline(), h = { ...hourAt(clock), ...(bearing === undefined ? {} : { bearing }) }, v = (c: readonly number[], k: number) => uniform(new THREE.Vector3(c[0]! * k, c[1]! * k, c[2]! * k)), /* (mesh.ts halves every wall's colour) */ k = 2 / Math.PI;
     // (the sun's light goes back and forth between pale walls: a good part of it comes from below)
     g.add(towers([...all, ...clothe(all, line, { near: 60, reach: 130, clear: 12, seed: 'm4' })], { line, place: (at, own) => own.add(at.xyz), far: (c) => c, air: { lit: uniform(.12), power: uniform(.25), sky: v(h.sky, k), ground: v(h.sun, .11 * k), sun: v(h.sun, k), way: v(toSun(h), 1), rim: uniform(14) } }));
   }); return [g];

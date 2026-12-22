@@ -29,6 +29,8 @@ const parts = (s: Set4, more: Omit<PlaceParts, 'ground' | 'solids' | 'lamps' | '
 export const ROOF = 30, HALF = 14;
 /** the covered stair into the hall */
 export const STAIR = { z: 134, n: 14, rise: 0.17, run: 0.42, half: 2.6, top: 14 * 0.17, end: 134 + 14 * 0.42 } as const;
+/** by day, the sun behind him and a little to one side, so that it falls down the length of the street as far as the hall's stair; and air one sees through */
+const DAY = { clock: 14.5, bearing: 20, open: 0.5 } as const;
 export const roofs: BuildPlace = async () => {
   const s = new Set4(), { shape } = s, r = dice(44), street = streetLook(PLAN, wardRoofs), far = HALF + 13;
   // the theatre, and its roof with the table
@@ -63,8 +65,8 @@ export const roofs: BuildPlace = async () => {
   for (const [, x, z, , hx, hz, h] of ward) s.box(x - hx, x + hx, 0, h, z - hz, z + hz, P.wood, { unseen: true, clear: true });
   const kept = [...await roofLook(s, street.look), ...await household((put) => { for (const [name, x, z, t] of ward) put(name, [x, 0, z], t); for (const [x, z, t] of [[0.45 - wall, 108.1, 90], [0.45 - wall, 111.5, 80], [wall - 0.45, 114.4, 90]] as const) put('quilt', [x, 0.42, z], t); for (const [x, z, t] of [[0.4 - wall, 114.7, 30], [0.5 - wall, 116.5, 100]] as const) put('wood-stool', [x, 0, z], t); })];
   const plain = parts(s, {
-    things: [...street.things, ...cityBehind(), ...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
-    lights: { clock: 14.5 },
+    things: [...street.things, ...cityBehind(DAY.clock, DAY.bearing), ...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
+    lights: DAY,
     marks: { table: mark(0, ROOF, -14.4), start: mark(0, ROOF, -10), lamp: mark(4.4, ROOF, -6, PI / 2), edge: mark(0, ROOF, -1), ward: mark(0, 0, 118), stair: mark(0, 0, STAIR.z - 3), in: mark(0, top, 145), ...Object.fromEntries(BRIDGES.map((b, i) => [`bridge ${i + 1}`, mark(0, b.y, b.z)])) },
     box: { min: V(-WARD.half, -1, 107), max: V(WARD.half, top + 1.5, 146.5) },
   });
