@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:24:26.323493+00:00",
+  "updated": "2026-12-22T07:28:26.840950+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3387,10 +3387,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mossline-overflow-channel-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works"
+      ]
     },
     {
       "id": "pump-cathedral.industrial-catwalk",
@@ -16748,10 +16751,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-king-rail-forged-drip-hood-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.timber-louvers",
@@ -16940,10 +16946,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-green-dock-social-table-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room"
+      ]
     },
     {
       "id": "social-tea-room.padded-stools",
@@ -26505,10 +26514,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves-rain-knot-cedar-tie-rail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves"
+      ]
     },
     {
       "id": "ultra-tailors-eaves.cloud-scroll-bracket",
@@ -29972,6 +29984,78 @@
     }
   ],
   "packs": [
+    {
+      "name": "Green Dock | Taiping Ward Social Table",
+      "desc": "Oiled rosewood with long-grain mouldings, real brass apron bosses and four tapered legs. Bottle-green felt is genuinely 30.5 mm below the raised rim. Three verified LODs keep original envelope and seating clearance. Loose tiles are preview dressing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-green-dock-social-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-green-dock-social-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-green-dock-social-table-v2-2.webp",
+        "previews/ultra-green-dock-social-table-v2-3.webp",
+        "previews/ultra-green-dock-social-table-v2-4.webp",
+        "previews/ultra-green-dock-social-table-v2-5.webp",
+        "previews/ultra-green-dock-social-table-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Mossline • Pump Cathedral Overflow",
+      "desc": "Three keyed masonry sections with a deep wet-slate valley, real baffle openings, clustered moss, cast brass marking and nine worn coping stones per side. Original join datum; dry static asset with three verified tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mossline-overflow-channel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-mossline-overflow-channel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-mossline-overflow-channel-v2-2.webp",
+        "previews/ultra-mossline-overflow-channel-v2-3.webp",
+        "previews/ultra-mossline-overflow-channel-v2-4.webp",
+        "previews/ultra-mossline-overflow-channel-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rain Knot • Tailor’s Eaves cedar tie rail",
+      "desc": "Original-fit West Market cedar tie rail with real open hand-twisted hemp loops, curved turned ends, separate iron saddles, brass ferrules and a custom maker’s tablet. Three validated LODs and matched original placement comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves-rain-knot-cedar-tie-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tailors-eaves-rain-knot-cedar-tie-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tailors-eaves-rain-knot-cedar-tie-rail-v2-2.webp",
+        "previews/ultra-tailors-eaves-rain-knot-cedar-tie-rail-v2-3.webp"
+      ]
+    },
+    {
+      "name": "King Rail Drip Hood · Rain Works",
+      "desc": "Doorway drip hood rebuilt with four overlapped folded zinc panels, authentic cast wall shoes and separate ornamental forged brackets. A true open copper drip channel with folded stops sits below the roof. Preserves exact original mount and envelope, three audited GLBs and matched old/new WebGL views. Art only, no engineering or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-king-rail-forged-drip-hood-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-king-rail-forged-drip-hood-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-king-rail-forged-drip-hood-v2-2.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-3.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-4.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-5.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-6.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-7.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-8.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-9.webp",
+        "previews/ultra-king-rail-forged-drip-hood-v2-10.webp"
+      ]
+    },
     {
       "name": "Cable Cross • Amber Grip 08 jade station enclosure",
       "desc": "Original-fit jade grit enclosure with five real baffles over deeply recessed vents, bronze porcelain gauges and decorative runner hardware. Exact Jade Swallow Line direct donor matched at three actual WebGL setups: full, close and Cable Cross staged platform. Three independently reimported static LODs; no functional machinery or gameplay integration.",
