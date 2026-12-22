@@ -1,0 +1,125 @@
+{
+  "note": "What people say about him (src/news). The words after a mission are the mission's own (story/lines, scene street-after): here stands only which of them can be said anywhere, and which only where it happened. A list in a list is an exchange. All the other lines are new, are said by whoever passes, and have no voice yet. {what}: the name of the thing or of the head; without a name the line is not said.",
+  "count": 40,
+  "guesses": {
+    "about": "[value, what it is]. Those that are not the plan's are first guesses that nobody has played.",
+    "all": {
+      "next": [600, "s until they hear of it next door (the plan's)"],
+      "all": [1800, "s until they hear of it everywhere (the plan's)"],
+      "again": [3600, "s before anybody says that line again (the plan's)"],
+      "passes": [2, "missions later people have stopped talking of one"],
+      "hats": [0.3333, "of all heads have a cut hat on at level 20 (the plan's)"],
+      "bend": [1.65, "how late it catches on: with this one head in twenty at level 7, as M7 says"],
+      "every": [24, "s between two who say something near him"],
+      "hears": [7, "m from which he hears them"],
+      "beside": [4, "m from the first, for whoever answers in an exchange"],
+      "finds": [10, "things picked up before anybody mentions it, and again after as many more"],
+      "waves": [5, "waves stood in an arena before it is news"],
+      "purse": [300, "coins won or lost in one night at the tables before it is news"]
+    }
+  },
+  "missions": {
+    "m1": { "away": ["signs", "one-hand"], "here": ["born", "eaten"] },
+    "m2": { "away": ["swords", "put-back"], "here": ["soup", "whale"] },
+    "m3": { "away": ["moved", "one-step"], "here": ["cap", "laugh"] },
+    "m4": { "away": ["sat", "floors"], "here": ["lift", "singing"] },
+    "m5": { "away": ["nine"], "here": ["off", "reading"] },
+    "m6": { "away": ["counting", "shoulder"], "here": ["key", "nine"] },
+    "m7": { "away": ["counting"], "here": ["sister", "door", "feet"] },
+    "m8": { "away": ["nine", "off", "folding"], "here": ["wind"] },
+    "m9": { "away": ["wrote", "flood", "storm"], "here": ["floors"] },
+    "m10": { "away": ["under", "waited", "blood", "lamp"], "here": [] },
+    "m11": { "away": ["under", "lucky", "lamps"], "here": ["hum"] },
+    "m12": { "away": [], "here": ["sister", "nine", "library", "socks"] },
+    "m13": { "away": ["scarf", "bowl", "back"], "here": [] },
+    "m14": { "away": ["squeeze", "thumbs", "ping", "there"], "here": [] },
+    "m15": { "away": ["price", "six", "eight"], "here": ["hers"] },
+    "m16": { "away": ["sunset", "hired", "dark", "reader"], "here": [] },
+    "m17": { "away": ["shoes", ["light", "who", "general"], "bowed"], "here": ["back"] },
+    "m18": { "away": ["forty-three", "sixty-one", "shouted", "looking"], "here": [] },
+    "m19": { "away": [["goodnight", "did"], "message", "dust"], "here": ["hall", "queue"] },
+    "m20": { "away": [["pay", "dont", "ask"], "twice", "fan"], "here": ["sword", "cans", "round"] }
+  },
+  "deeds": {
+    "robbed": { "about": "took something, and they know that it was him", "says": [
+      { "text": "He walked in, picked it up and walked out. In front of everybody." },
+      { "text": "Count your spoons. He's in this street.", "here": true },
+      { "text": "They say he took {what}. What does he want with that?" } ] },
+    "robbed-twice": { "about": "took from the same people again", "says": [
+      { "text": "Once is hungry. Twice is a habit." },
+      { "text": "He's been at it again. Put the good bowls away." },
+      { "text": "They've stopped putting a chair out for him.", "here": true } ] },
+    "gave-back": { "about": "brought back what he had taken", "says": [
+      { "text": "He took {what}, and then he brought it back. Who does that?" },
+      { "text": "He put it back himself. I'd never have had the nerve." },
+      { "text": "My mother says there's hope for him. She says that about everyone." } ] },
+    "paid-up": { "about": "paid three times what it was worth", "says": [
+      { "text": "He paid three times over. She's hoping he steals the stove." },
+      { "text": "It's settled, then. He counted it out on the table." },
+      { "text": "They still move the tin when he comes in.", "here": true } ] },
+    "put-out": { "about": "would not go, and was put out by two guards", "says": [
+      { "text": "He wouldn't go when he was told. So two of them told him." },
+      { "text": "Two guards had him by the collar. He never even swore." },
+      { "text": "They carried him out past my door. I waved.", "here": true } ] },
+    "sat-with": { "about": "sat down with somebody and drank up", "says": [
+      { "text": "He came in, sat down and drank his tea. Like a person." },
+      { "text": "He holds the cup with both hands, she says." },
+      { "text": "He drank it all and said nothing. My kind of guest." } ] },
+    "den": { "about": "beat four men who play with tiles that are glued down", "says": [
+      { "text": "Four men got up from the tiles. One man walked out." },
+      { "text": "The tiles were glued down. All these years, and nobody looked." },
+      { "text": "The den's dark tonight. You can hear the street.", "here": true } ] },
+    "race": { "about": "ran the roofs faster than before", "says": [
+      { "text": "Something ran over my roof. It said sorry." },
+      { "text": "My girl timed him. She's gone very quiet." },
+      { "text": "He was over and gone before my kettle boiled.", "here": true } ] },
+    "floor-lower": { "about": "stood wave after wave on the Tile Floor", "says": [
+      { "text": "They kept sending men out on the Tile Floor. He kept sending them back." },
+      { "text": "I had ten on him. Ask me how I am." },
+      { "text": "He was still standing at the end. My feet hurt from watching." } ] },
+    "floor-upper": { "about": "stood wave after wave on the Glass Floor", "says": [
+      { "text": "You can see how far down it is on that Glass Floor. He didn't look." },
+      { "text": "They sent machines at him up there. They're still sweeping up." },
+      { "text": "People paid to watch him lose up there. No refunds." } ] },
+    "tables-won": { "about": "took a good purse home from the tables", "says": [
+      { "text": "He left the tables with more than he brought. Nobody does that." },
+      { "text": "If he asks you for a game, you've got a bad knee." },
+      { "text": "The dealer's gone home early. Says it's his stomach." } ] },
+    "tables-lost": { "about": "left a good purse at the tables", "says": [
+      { "text": "He went in with a full purse. The house says thank you." },
+      { "text": "He lost all evening, and never raised his voice." },
+      { "text": "Cards don't care who you are. I like that about them." } ] },
+    "head": { "about": "beat the head of a district", "says": [
+      { "text": "{what}? Beaten. Say it quietly. Now say it again." },
+      { "text": "Somebody beat the man I pay. Who do I pay?" },
+      { "text": "Nobody came to collect today. I kept looking at the door.", "here": true } ] },
+    "camp": { "about": "cleared a corner where nobody could pass", "says": [
+      { "text": "You can walk through there now. I did. Twice." },
+      { "text": "They've left their stools behind. Good stools.", "here": true },
+      { "text": "It's quiet at the corner. I can't sleep for it.", "here": true } ] },
+    "rare": { "about": "met what most people only talk about", "says": [
+      { "text": "I've waited nine years to see that. He just walked into it." },
+      { "text": "I always said it was real. Nobody listens to me." },
+      { "text": "He got it? Him? I had my net ready." } ] },
+    "find": { "about": "picks up what others walk past", "says": [
+      { "text": "He stops and picks things up. I've seen him." },
+      { "text": "What does he want with all that old stuff?" },
+      { "text": "If you've lost something, ask him. He looks at the ground." } ] },
+    "flat": { "about": "bought a flat", "says": [
+      { "text": "He's got a key of his own now. He keeps looking at it." },
+      { "text": "He bought it. With coins. They're still counting." },
+      { "text": "New neighbour upstairs. Walks about all night.", "here": true } ] },
+    "errand": { "about": "did something for somebody he did not know", "says": [
+      { "text": "Ask him. He does things for people. No, really." },
+      { "text": "He went all that way for somebody he'd never met." },
+      { "text": "He listened right to the end. I'd have left." } ] },
+    "level-10": { "about": "is not the one he was", "says": [
+      { "text": "He's not the one who fell through the signs. Not any more." },
+      { "text": "The guards step aside for him. They think we don't see." },
+      { "text": "Did you see his hands? That isn't luck." } ] },
+    "level-20": { "about": "has nobody left who can teach him", "says": [
+      { "text": "There's nobody left who can teach him anything." },
+      { "text": "He could have the whole city. He asked for noodles." },
+      { "text": "It goes quiet when he crosses the square. He says good evening." } ] }
+  }
+}

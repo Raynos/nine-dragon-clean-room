@@ -1,0 +1,92 @@
+// What people say about him, and when they can know it (row R6). A deed is known where it happened at once, next door ten minutes
+// later and everywhere after half an hour. Nobody says a line that anybody said within the hour.
+//
+//   const news = new News(save, near, clock, holds);
+//   news.tell('den', 'lower-lanes');            he did it, there
+//   news.known('ladder-street');                what they know in that district by now, the newest first
+//   news.pick('ladder-street');                 something to say there, or null. It counts as said
+import data from '../../story/news.json';
+import { hash2 } from '../core/rng';
+import type { LinesData, Outside } from '../talk/lines';
+import type { Clock } from '../zone/clock';
+import { MOST, type Deed, type NewsSave } from '../zone/parts/news';
+import type { When } from '../zone/when';
+
+/** one thing to say; more lines than one are an exchange between people who stand together */
+export interface Talk { key: string; lines: readonly { text: string; han?: string }[]; /** only where it happened */ here: boolean; if?: When }
+export interface Fact { id: string; /** what he did */ about: string; talks: readonly Talk[]; /** a mission: people stop talking of it some missions later */ mission?: number }
+/** [value, what it is] */
+export const N = Object.fromEntries(Object.entries(data.guesses.all).map(([k, v]) => [k, (v as [number, string])[0]])) as { readonly [K in keyof typeof data.guesses.all]: number };
+
+const names = import.meta.glob<string>('../../story/quests/m*.json', { eager: true, import: 'name' });
+const books = import.meta.glob<LinesData>('../../story/lines/m*.json', { eager: true, import: 'default' });
+interface Told { /** said by people anywhere */ away: readonly (string | readonly string[])[]; /** only where it happened */ here: readonly (string | readonly string[])[] }
+interface Own { about: string; says: readonly { text: string; here?: boolean }[] }
+/** the words after a mission are the mission's own: story/lines, scene street-after */
+function mission(id: string, t: Told): Fact {
+  const scene = Object.values(books).find((b) => b.quest === id)?.scenes.find((s) => s.id === 'street-after');
+  const talk = (ids: string | readonly string[], here: boolean): Talk => {
+    const all = (typeof ids === 'string' ? [ids] : ids).map((l) => { const x = scene?.lines.find((s) => 'who' in s && s.id === l) as Outside | undefined; if (!x) throw new Error(`${id} has no street line "${l}"`); return x; });
+    return { key: `${id}.${all[0].id}`, lines: all.map(({ text, han }) => ({ text, ...(han && { han }) })), here, ...(all[0].if && { if: all[0].if }) };
+  };
+  return { id, about: `played ${names[`../../story/quests/${id}.json`]} to its end`, mission: Number(id.slice(1)), talks: [...t.away.map((l) => talk(l, false)), ...t.here.map((l) => talk(l, true))] };
+}
+export const FACTS: ReadonlyMap<string, Fact> = new Map([
+  ...Object.entries(data.missions as Record<string, Told>).map(([id, t]) => [id, mission(id, t)] as const),
+  ...Object.entries(data.deeds as Record<string, Own>).map(([id, d]) => [id, { id, about: d.about, talks: d.says.map((s, i) => ({ key: `${id}.${i}`, lines: [{ text: s.text }], here: !!s.here })) }] as const),
+]);
+
+export interface Heard { deed: Deed; fact: Fact; /** when they heard of it there */ since: number }
+export class News {
+  /** `near`: the districts next to each. `holds`: is a condition of the story met? */
+  constructor(private readonly save: NewsSave, private readonly near: Readonly<Record<string, readonly string[]>>, private readonly clock: Pick<Clock, 'now'>, private readonly holds: (w: When) => boolean = () => true) {}
+  /** how many districts on: 0 the same, 1 next door, 2 any other */
+  steps(from: string, to: string): 0 | 1 | 2 { return from === to ? 0 : this.near[from]?.includes(to) || this.near[to]?.includes(from) ? 1 : 2; }
+  /** when they hear of it there */
+  arrives(d: Deed, place: string): number { return d.at + [0, N.next, N.all][this.steps(d.from, place)]; }
+  tell(id: string, from: string, what?: string, at = this.clock.now): void {
+    if (!FACTS.has(id)) throw new Error(`nobody has a word for "${id}"`);
+    const { deeds } = this.save; deeds.push({ id, at, from, ...(what && { what }) }); if (deeds.length > MOST) deeds.splice(0, deeds.length - MOST);
+  }
+  /** What they know there by now, the newest first. Of two deeds of one kind they talk about the last one they heard of */
+  known(place: string): Heard[] {
+    const now = this.clock.now, all = this.save.deeds.flatMap((deed): Heard[] => { const fact = FACTS.get(deed.id), since = this.arrives(deed, place); return fact && since <= now ? [{ deed, fact, since }] : []; }).sort((a, b) => b.since - a.since);
+    const last = Math.max(0, ...all.map((h) => h.fact.mission ?? 0)), seen = new Set<string>();
+    return all.filter((h) => { if (seen.has(h.fact.id) || (h.fact.mission && h.fact.mission <= last - N.passes)) return false; seen.add(h.fact.id); return true; });
+  }
+  private free(h: Heard, t: Talk, place: string): boolean {
+    const said = this.save.said[t.key], now = this.clock.now;
+    return (said === undefined || now - said >= N.again || said > now) && (!t.here || h.deed.from === place) && (!!h.deed.what || !t.lines.some((l) => l.text.includes('{what}'))) && (!t.if || this.holds(t.if));
+  }
+  /** Something to say there: about the newest things most of the time. `dice`: 0 to 1 */
+  pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: { text: string; han?: string }[] } | null {
+    const { said } = this.save, now = this.clock.now, open = this.known(place).map((h) => ({ h, talks: h.fact.talks.filter((t) => this.free(h, t, place)) })).filter((x) => x.talks.length).slice(0, 3);
+    if (!open.length) return null;
+    // (the newest half of the time, then the one before it)
+    const { h, talks } = open[Math.min(open.length - 1, dice < 0.5 ? 0 : dice < 0.8 ? 1 : 2)], t = talks[Math.floor(dice * 997) % talks.length];
+    for (const [k, at] of Object.entries(said)) if (now - at >= N.again) delete said[k];
+    said[t.key] = now;
+    const what = h.deed.what ?? '', put = (text: string): string => { const s = text.replaceAll('{what}', what); return s[0].toUpperCase() + s.slice(1); };
+    return { fact: h.fact, key: t.key, lines: t.lines.map((l) => ({ ...l, text: put(l.text) })) };
+  }
+}
+
+/** How many heads in the city have a cut hat on, by his level: none at 1, one in twenty at 7, as the story has it, one in three at 20 */
+export const hats = (level: number): number => N.hats * Math.max(0, Math.min(1, (level - 1) / 19)) ** N.bend;
+/** Does this one wear it? Whoever has put it on keeps it on */
+export const hatted = (seed: number, level: number): boolean => hash2(seed, 6113) < hats(level);
+
+/** What is wrong with the data, in plain words */
+export function faults(facts: Iterable<Fact> = FACTS.values()): string[] {
+  const out: string[] = [], keys = new Set<string>(), texts = new Set<string>(); let n = 0;
+  for (const f of facts) {
+    n++; if (!f.talks.length) out.push(`${f.id}: nobody has a word for it`);
+    if (!f.mission && !f.talks.some((t) => !t.here && !t.lines.some((l) => l.text.includes('{what}')))) out.push(`${f.id}: nothing that can be said anywhere, without a name in it`);
+    for (const t of f.talks) {
+      if (keys.has(t.key)) out.push(`${f.id}: "${t.key}" is there twice`); keys.add(t.key);
+      for (const l of t.lines) { if (texts.has(l.text)) out.push(`${f.id}: "${l.text}" is there twice`); texts.add(l.text); if (l.text.split(' ').length > 16) out.push(`${f.id}: "${l.text}" is too long`); }
+    }
+  }
+  if (n !== data.count) out.push(`there are ${n} facts, and the plan has ${data.count}`);
+  return out;
+}

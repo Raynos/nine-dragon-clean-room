@@ -16,12 +16,16 @@ const FAR = 140, AHEAD = 12, TURNS = 30;
 const CLOSE = 25, EVERY = 6;
 /** so many may set out for something new in one tick. Whoever comes after them sets out a tick later */
 const SET_OUT = 12;
+type Holds = NonNullable<Live['holds']>;
+type Held = Holds[number];
+const NOTHING: Holds = [];
 class One implements Live {
+  /** what the hour puts in their hands, and that with what they wear besides */ private bare: Holds | null = null; private full: Holds = [];
   readonly who: Live['who']; readonly pos: Vec = { x: 0, y: 0, z: 0 }; readonly vel: Vec = { x: 0, y: 0, z: 0 };
   facing = 0; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = Infinity; d2 = Infinity; idle = false; act: Live['act'] = null; job: Live['job'] = null; seat: number | undefined;
   pose: Live['pose'] = null; holds: Live['holds'] = []; readonly body?: string; readonly wears?: Live['wears'];
   leg: ReturnType<Days['leg']> | null = null; where!: Where;
-  constructor(readonly person: Person) {
+  constructor(readonly person: Person, private readonly has: (p: Person) => Held | null) {
     this.who = { id: person.id, role: person.role ?? 'stroller', kind: person.kind, voice: person.voice, seed: person.seed, pace: person.pace, stops: [], walks: [] };
     this.body = person.body; this.wears = person.wears;
   }
@@ -32,7 +36,8 @@ class One implements Live {
     const w = (this.where = days.at(this.person, this.leg, now)), d = doing(w.hour.do), how = w.pace ? d.way ?? {} : d;
     Object.assign(this.pos, w.pos); this.facing = w.facing; this.vel.x = Math.sin(w.facing) * w.pace; this.vel.z = Math.cos(w.facing) * w.pace;
     this.doing = w.pace ? 'walk' : w.seat !== undefined ? 'sit' : 'stand'; this.seat = w.seat; this.idle = !w.pace && !w.inside;
-    this.pose = how.pose ?? null; this.job = how.job ?? null; this.holds = how.holds ?? [];
+    this.pose = how.pose ?? null; this.job = how.job ?? null; const bare = how.holds ?? NOTHING; this.holds = bare;
+    const has = this.has(this.person); if (has) { if (this.bare !== bare || !this.full.includes(has)) { this.bare = bare; this.full = [...bare, has]; } this.holds = this.full; }
   }
 }
 
@@ -40,8 +45,8 @@ export class Residents {
   private readonly all: One[]; private readonly byId = new Map<string, One>(); private turn = 0; private last = -Infinity;
   /** those near him who can be seen: the same list every time */
   readonly street: Live[] = [];
-  constructor(private readonly days: Days, private readonly clock: Clock, people: readonly Person[]) {
-    this.all = people.map((p) => new One(p));
+  constructor(private readonly days: Days, private readonly clock: Clock, people: readonly Person[], /** something they have on them at every hour: a cut hat. Asked anew whenever they are placed */ has: (p: Person) => Held | null = () => null) {
+    this.all = people.map((p) => new One(p, has));
     for (const o of this.all) this.byId.set(o.person.id, o);
   }
   get count(): number { return this.all.length; }
