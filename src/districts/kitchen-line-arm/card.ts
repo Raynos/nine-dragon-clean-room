@@ -17,7 +17,8 @@ export function beside(along: number, out: number): { x: number; z: number; turn
 }
 const spot = (along: number, out: number, turned: number): Mark => { const p = beside(along, out); return { at: { x: p.x, y: (out > 5 ? TERRACE : FOOT) + 0.04, z: p.z }, facing: p.turn + turned }; };
 export const card: Card = {
-  id: 'kitchen-line-arm', number: 3, name: 'Kitchen Line',
+  // (the second half of D3: every card has a number of its own)
+  id: 'kitchen-line-arm', number: 3.5, name: 'Kitchen Line',
   box: { min: { x: -204, y: 248, z: 20 }, max: { x: -168, y: 270, z: 90 } },
   ways: [
     { at: { x: -183.4, y: FOOT, z: 18 }, facing: 2.75, wide: 8, high: 5, to: 'kitchen-line' }, { at: { x: -191.5, y: FOOT, z: 38 }, facing: -0.35, wide: 8, high: 5, to: 'west-market' },
@@ -25,7 +26,7 @@ export const card: Card = {
     { at: { x: -193, y: FOOT, z: 60 }, facing: -1.8, wide: 3.8, high: 4, to: 'west-market' }, { at: { x: -197.4, y: FOOT, z: 77 }, facing: -1.82, wide: 3.8, high: 4, to: 'west-market' },
   ],
   spots: {
-    /** the long tables: something to eat */ tables: spot(20, 11.5, 1.57), camp: spot(59, 12, 3.14), side: spot(29, 7, -1.57),
+    /** where he gets up after he was beaten: on the walk, before the first tables */ rise: spot(6, 2.4, 0), /** the long tables: something to eat */ tables: spot(20, 11.5, 1.57), camp: spot(59, 12, 3.14), side: spot(29, 7, -1.57),
     view: spot(46, 19, 1.57), activity: spot(28, 15, 0),
   },
 };
