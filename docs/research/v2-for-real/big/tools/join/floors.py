@@ -24,6 +24,18 @@ def places(F):
     for n,m,r,lo,hi in PLACES:
         l=[q for q in F if r and re.search(r,q['id']) and lo<=q['at'][1]<=hi]; ok=sum(q['how']=='reached' for q in l); out.append(dict(place=n,missions=m,floors=len(l),reached=ok,how='not in the model' if not r else 'no floor to stand on' if not l else 'reached' if ok else 'cut off'))
     return out
+def spots(W,own,up=250.):
+    """the same places for the game: one point each, the middle of the floor that lies nearest the middle of the place. W is walk.json: (x, y, z, .., id). No point where the model has none"""
+    out=[]
+    for n,m,r,lo,hi in PLACES:
+        l=[(w[7],w[0],w[1],w[2]) for w in W if r and re.search(r,w[7]) and lo<=w[1]<=hi]; q=dict(id=re.sub(r'[^a-z0-9]+','-',re.sub(r'^the ','',n.lower())).strip('-'),name=n,missions=[f'M{v}' for v in m.split()])
+        if l:
+            c=[sum(v[k] for v in l)/len(l) for k in (1,2,3)]; b=min(l,key=lambda v:sum((v[k+1]-c[k])**2 for k in range(3))); i=b[0]
+            while i and i not in own: i=i.rpartition('.')[0]
+            q.update(point=[round(b[1],2),round(b[2]+up,2),round(b[3],2)],floor=b[0],own=own.get(i,'skeleton'),floors=len(l))
+        else: q['missing']='no floor to stand on' if r else 'not in the model'
+        out.append(q)
+    return out
 def stand(col,Y):
     """a lookup: heights he can stand at in the half-metre field (x, z)"""
     o=np.argsort(col,kind='stable'); c,y=col[o],Y[o]; first=np.searchsorted(c,np.arange(1000001)); return lambda x,z:y[first[j]:first[j+1]] if 0<=(j:=int((z+250)/.5)*1000+int((x+250)/.5))<1000000 and 0<=x+250<500 else y[:0]

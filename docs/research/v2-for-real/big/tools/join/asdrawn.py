@@ -82,6 +82,8 @@ def kinder(q,ps,mat,extra=False):
     w1=sum(solid(p)[0]*p.get('weight',rho_of(p['kind'],p.get('mat',core.KIND[p['kind']]['mat'])) or 0) for p in (ps if k=='arch' else body) if p['kind']!='ground'); w0=v0*r0      # an arch is a ring and the filling on it
     if q.get('gap') and q.get('split') and q['g'] in T.TOW:      # a tower street is a wedge, wide outside and narrow inside, and its last 0.9 m lies as weight on the beam at the wall
         T0=T.TOWER[q['g']]; ri=math.hypot(q['c'][0]-T0[0],q['c'][2]-T0[1])-D0/2; w0*=(ri+D0/2)/(ri+D0)*(1-(q['gap']+.12)/L0)*(1-.95/D0)
+    if k=='arch' and q['id'].endswith('.arch'):   # the skeleton's arched bridges are hollow since c243f8f3, by their owner's word: the ring and a wall of 0.5 m along each side; the deck is a piece of its own. Less than 1.6 m over the ring it is solid
+        r_=main['size'][1]; w0=r0*sum(4*b[2]*b[3]*(h if (h:=b[6]-b[5])<r_+1.6 else r_+(h-r_)*min(1.,1./D0)) for b in boxes(q,.5))
     if w0 and w1/w0<.97: out['lighter'+(', weight set by hand' if q.get('rho') and q['rho']<r0 else '')]=w1/w0
     if extra: out['held by a block that is not drawn']=1.
     return out

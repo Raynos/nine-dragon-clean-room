@@ -61,17 +61,19 @@ def put(path,pairs):
 MENDS=[('kit.py',"dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=())","dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=(),own=OWNER[0])",'viaduct() adds its haunches with no owner, and the upper city stops on them'),
        ('teststand.py','up=up/np.linalg.norm(up)*','up=up/(np.linalg.norm(up) or 1.)*','a leg that stands exactly upright (four chains in the beach hall) was divided by zero, and every test with it stopped'),
        ('wind.py',"names.setdefault((p.get('group') or p['id']).split('.')[0],len(names))","names.setdefault('.'.join((p.get('group') or p['id']).split('.')[:2 if (p.get('group') or p['id'])[:2] in('u.','d.') or (p.get('group') or p['id'])[:5]=='rise.' else 1]),len(names))",'all of the under city (d.) and of the upper city (u.) counted as one building each, so inner walls got more wind the larger the test')]
+# A house with an open shop front is one hollow box in the test, as strong along its open side as across it. By hand, with walls 0.2 m thick in concrete and 40 mm in timber, the real one has 1/1.8 and 1/1.6 of that along the front (JOIN.md).
+# Until every front has its frame, each such box counts at that share in everything, which is on the safe side. Steel houses stand in frames, and mega is a tower with cores. FRONT=0 leaves it out
+FRONT="""    for p in out:                                                               # open shop fronts, until their frames are drawn
+        if p['kind']=='shell' and os.environ.get('FRONT')!='0': p['strength']=p.get('strength',1)*{'rc':1/1.8,'rc_old':1/1.8,'brick':1/1.8,'timber':1/1.6}.get(p.get('mat','rc'),1.)
+"""
+MENDS.append(('teststand.py',"    lost=[i for i in LEFT if '.haunch' not in i]\n",FRONT+"    lost=[i for i in LEFT if '.haunch' not in i]\n",'houses count with 1/1.8 of their strength in concrete and brick and 1/1.6 in timber, because a hollow box is too strong along an open shop front'))
+MENDS.append(('under.py',"for q_ in (0,1,2):\n    h_=P[IX['d.arc1.hall']]","for q_ in (0,1,2) if 'd.arc1.hall' in IX else ():\n    h_=P[IX['d.arc1.hall']]",'the skeleton draws the halls of covered bridges open and in lengths of 4 m since c243f8f3, so the under city no longer cuts d.arc1.hall in three'))
 # Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
-W='it named a wall that it touches along an edge only; it lies on the one beside it'
-SEAMS=[('line.rimE.leg-1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.0'],clear=['lantern.6.31','lantern.6.0.fin','lantern.7.0.fin']),W),
-       ('line.rimE.leg1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.30'],clear=['lantern.6.31']),W),
-       ('line.rimW.leg-1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.15'],clear=['lantern.6.16','lantern.6.16.fin']),W),
-       ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W),
-       ('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
+SEAMS=[('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
        ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
 WHOLE={'line.E2.foot-1'}      # these must lie on the new support with their whole underside, level with its top. Until that is drawn the seam waits, and is named
 def seams(P,shapes):
-    """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the join stops"""
+    """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the seam stays as it is and is named"""
     ID={q['id']:q for q in P}; done=[]
     for i,was,now,why in SEAMS:
         q=ID.get(i)
@@ -81,8 +83,10 @@ def seams(P,shapes):
             if got<full*.999: print(f"SEAM WAITS: {i} should lie on {' and '.join(now['on'])} with all its {full:.0f} m2, bottom at {x[5]:.2f}; now "+('there is no such piece' if not Y else f"their tops are at {', '.join('%.2f'%y[6] for y in Y)} and {got:.0f} m2 lie on them")); continue
         for b in now.get('on',()):
             m=max((shapes.clip(shapes.corners(x),shapes.corners(y))[0] for x in shapes.boxes(q) for y in shapes.boxes(ID[b]) if shapes.depth(x,y)>-.03),default=0) if b in ID else 0
-            if m<1: sys.exit(f'{i} should stand on {b}, but they touch over {m:.2f} m2')
-        if now is None: continue
+            if m<1:
+                if i in WHOLE: now=dict(now,on=[v for v in now['on'] if v!=b]); continue      # its foot lies on the others, and this one it only grazes
+                print(f'SEAM NOT MENDED: {i} should stand on {b}, but they touch over {m:.2f} m2'); now=None; break
+        if not now or 'on' in now and not now['on']: continue
         for k,v in now.items(): q[k]=v if k=='on' else sorted({*(q.get(k) or ()),*v})
         done.append(f'{i}: {why}')
     return done
@@ -112,7 +116,7 @@ if __name__=='__main__':
     mended=['patch_ts.py: the shared signs have whole words of their own now, so the under city\'s words stay out. Its signs that ask for a certain word say another one; only pictures change'] if words else []
     for f,a,b,why in MENDS:
         s=open(f'{A}/{f}').read()
-        if s.count(a)==1: open(f'{A}/{f}','w').write(s.replace(a,b)); mended.append(f'{f}: {why}')
+        if s.count(a)==1 and b not in s: open(f'{A}/{f}','w').write(s.replace(a,b)); mended.append(f'{f}: {why}')
     # 4. the drawing program, then the city itself
     put(A+'/look.c',[('static void APPLY4(','static void APPLY4_as_written(')]); run(['clang','-O3','-mcpu=native','-include',R+'/cap.h','-Wno-unused-function','look.c','-o','look'],A)
     for f in ('collapse','collapse-fast'):
@@ -141,3 +145,8 @@ if __name__=='__main__':
     if os.environ.get('AIR')!='0':
         p=subprocess.run(['node',REPO+'/tools/air.mjs','--plan',GOOD+'/all','--most','0','--out',GOOD],cwd=REPO,capture_output=True,text=True); print(p.stdout[-1500:])
         print('the air check:',{0:'nothing found',1:'it found something, see plan-all.json'}.get(p.returncode,f'IT DID NOT RUN THROUGH ({p.returncode}) '+p.stderr[-600:]))
+    # 6. can he walk it, and does a new building stand in dense rows? CHECKS=0 leaves these out; the longer checks are listed in JOIN.md
+    if os.environ.get('CHECKS')!='0':
+        for f,why in (('walk','which floors he reaches, in walked.json'),('floors','streets, missions, homes and the whole way on foot'),('rows','buildings with dense open rows'),('pins','pins that hold like clamps'),('hang','pieces that hang from what they should carry'),('asdrawn','tested as drawn, or on the safe side'),('edges','feet on rock with air under them')):
+            p=subprocess.run([sys.executable,f'{HERE}/{f}.py'],env={**os.environ,'JOIN_DIR':GOOD},capture_output=True,text=True); print(f'\n{f}.py: {why}'); print(p.stdout if f!='walk' else '\n'.join(l for l in p.stdout.split('\n') if l.startswith(('from the','all:','ring','   lantern','   gauge','   well','   drum'))),p.stderr[-600:] if 'Traceback' in p.stderr else '')
+        p=subprocess.run([sys.executable,HERE+'/first.py'],env={**os.environ,'JOIN_DIR':GOOD},capture_output=True,text=True); print('\n'+p.stdout,p.stderr[-600:])      # the line that heads every report

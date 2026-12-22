@@ -11,10 +11,12 @@ piece:  id, kind, g (building or street), own, dist, c (middle), size (along, up
   homes storey (height of one), first (where the first full storey starts above its bottom), storeys, windows (along, across: in a row on each long and each short side), open (the street front cut out of it: how deep, how high)
   look.was   the surface its owner painted, where the test takes steel or timber and the paint showed something else: `surface` is the right one then, the colour stays
   plan  the owner's own notes, in his heights (0 is the start), names with a star written out as the pieces they touch
-  untested  why the collapse test never sees this piece"""
+  untested  why the collapse test never sees this piece
+Beside the pieces: `places`, the places of the twenty missions: id, name, missions, point (x, height 0 to 500, z: the middle of a floor), floor (the piece it lies on), own. `missing` instead of a point where the model has none."""
 import collections, contextlib, io, json, math, os, sys
 from shapes import *
-P,F,_=load(); L=json.load(open(A+'/look.json')); only=sys.argv[2].split(',') if len(sys.argv)>2 else None; ID={q['id'] for q in P}; out=[]; UP=250.
+from floors import spots
+P,F,W_=load(); L=json.load(open(A+'/look.json')); only=sys.argv[2].split(',') if len(sys.argv)>2 else None; ID={q['id'] for q in P}; out=[]; UP=250.
 os.chdir(A); sys.argv=['teststand.py']; import teststand as T
 sys.path.insert(0,D+'/collapse'); import core
 with contextlib.redirect_stdout(io.StringIO()): d,_=T.export([dict(q) for q in T.PC],'all')
@@ -94,7 +96,7 @@ def rock():
         gorge=dict(line=gr.GORGE,half=gr.GW,bed=gr.SLOT+UP,south=11.5,stair={'wide':gr.STAIRW,'long':66.,'from':4.,'to':62.}),shaft=dict(x=gr.LANTERN[0],z=gr.LANTERN[1],r=gr.SHAFT,bed=gr.PIT+UP))
 holes=np.load(A+'/holes.npy').reshape(-1,8).tolist()
 land=dict(step=2,n=251,order='row by row: first number is the corner x -250, z -250 (north-west); x runs fastest, then z',heights=[[round(float(v)+UP,2) for v in row] for row in gr.G],lean='every cliff leans back 0.06 m for each metre up',rock=rock(),
-  rooms=[dict(c=up(h[:3]),half=h[3:6],yaw=round(math.degrees(math.atan2(h[7],h[6])),3)) for h in holes],rooms_note='boxes cut out of the rock: floor = c.y - half.y, ceiling = c.y + half.y. Only rooms the drawing really cuts out are here')
-res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out),with_steps=sum('steps' in r for r in out),uneven_steps=sum('uneven' in r.get('steps',()) for r in out),flights_without_steps=[r['id'] for r in out if r['shape']=='bar' and ('flight' in r['id'] or '.st_f' in r['id']) and not r['id'].endswith('rail') and 'steps' not in r],repainted=sum('was' in r['look'] for r in out)),districts='see dist',pieces=out,land=land)
+  rooms=[dict(c=up(h[:3]),half=h[3:6],yaw=round(math.degrees(math.atan2(h[7],h[6])),3),own="under") for h in holes],rooms_note='boxes cut out of the rock: floor = c.y - half.y, ceiling = c.y + half.y. Only rooms the drawing really cuts out are here. All are cut by the under city (places.py)')
+res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out),with_steps=sum('steps' in r for r in out),uneven_steps=sum('uneven' in r.get('steps',()) for r in out),flights_without_steps=[r['id'] for r in out if r['shape']=='bar' and ('flight' in r['id'] or '.st_f' in r['id']) and not r['id'].endswith('rail') and 'steps' not in r],repainted=sum('was' in r['look'] for r in out)),districts='see dist',places=spots(W_,{q['id']:q['own'] for q in P}),pieces=out,land=land)
 with open(OUTF:=os.environ['OUTF'],'w') as f: json.dump(res,f,separators=(',',':'))
 print(OUTF,res['counts'],round(os.path.getsize(OUTF)/1e6,1),'MB; rooms',len(holes)); print(json.dumps(next(r for r in out if r['shape']=='homes'))); print('no colour or material:',sum('mat' not in r for r in out))
