@@ -5,7 +5,8 @@ import { CARDS, SPOTS } from './district';
 
 const RAD = Math.PI / 180;
 /** where one can start in the city */ const STARTS: Readonly<Record<string, Mark>> = Object.fromEntries(places.map(({ id, at: [x, y, z], facing }) => [id, { at: { x, y: y + 0.05, z }, facing: facing * RAD }]));
-export const MARKS: Readonly<Record<string, Mark>> = { ...STARTS, ...SPOTS };
+/** where everybody comes into the city the first time, once its square is there */ const HOME = SPOTS['dragon-gate/start'] ?? STARTS.start!;
+export const MARKS: Readonly<Record<string, Mark>> = { ...STARTS, ...SPOTS, start: HOME };
 /** he has come here by the name of a place, and not back to where he was */
 export const came = { byName: false };
 /** where he may come in and get up: the spots of the open districts, and as long as there are none, every place with a name */
@@ -14,5 +15,5 @@ export const spot = (name: string): Mark | null => { const m = (some ? OPEN_SPOT
 const UP: readonly Mark[] = Object.values(some ? OPEN_SPOTS : STARTS);
 /** the nearest of them, for whoever was beaten at `at`. A floor up or down counts double */
 export const nearest = (at: { x: number; y: number; z: number }): Mark => { const far = ({ at: b }: Mark): number => Math.hypot(b.x - at.x, (b.y - at.y) * 2, b.z - at.z); return UP.reduce((a, b) => (far(b) < far(a) ? b : a)); };
-/** where he comes in: the start square, or the open spot nearest to it */
-export const FIRST: Mark = some ? nearest(STARTS.start!.at) : STARTS.start!;
+/** where he comes in: there, or at the open spot nearest to it */
+export const FIRST: Mark = some ? nearest(HOME.at) : HOME;
