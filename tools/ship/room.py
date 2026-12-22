@@ -19,7 +19,8 @@ import argparse, fcntl, json, os, re, shutil, subprocess, sys, tempfile, time
 KINDS = ['whole', 'strength', 'pages', 'types']
 DISK, SPARE = 15, 4                     # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
-ALONE = 15 * 60                         # s after which the first in line goes in though it does not fit, if nobody holds a place
+ALONE = float(os.environ.get('ROOM_ALONE', 15 * 60))     # s after which the first in line goes in though it does not fit, if nobody
+                                        # holds a place; but not beside the whole city's run with under 4 GB of memory free
 
 
 def folder():
@@ -45,6 +46,12 @@ def footprints():
         if m: out[int(m[1])] = float(m[2]) * 1024.0 ** ('BKMGT'.index(m[3]) - 3)
     if sum(out.values()) < 1: raise RuntimeError('top gave no memory')
     return out
+
+
+def city_runs():
+    """is a run on the whole city going, in the line or past it?"""
+    if 'ROOM_CITY' in os.environ: return os.environ['ROOM_CITY'] == '1'                    # (for the test)
+    return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
 
 
 def entries(at, ps):
@@ -126,7 +133,7 @@ def take(pid, gb, kind, what):
                 first = first or time.time(); why = ''
                 if mem is not None:
                     free, parts = fits(some, ps, mem)
-                    if free >= gb or (not running and time.time() - first > ALONE):
+                    if free >= gb or (not running and time.time() - first > ALONE and not (free + SPARE < 4 and city_runs())):
                         one.update(state='in', since=time.time()); write(at, one)
                         if said: print(f'In, after {time.time() - one["came"]:.0f} s.', flush=True)
                         return

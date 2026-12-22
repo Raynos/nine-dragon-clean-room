@@ -55,3 +55,13 @@ it('forgets a waiter that is gone, and does not queue twice inside one run', asy
   expect(await until(() => isIn().includes('part'))).toBe(true);
   expect(list()).not.toMatch(/gone/);
 }, 60_000);
+
+it('lets the first in though it does not fit after a while, but not beside the whole city when memory is short', async () => {
+  const tight = { ROOM_OTHERS: '18', ROOM_ALONE: '3' };              // 2 GB free of 20
+  start('patient', 'strength', 4, { ...tight, ROOM_CITY: '1' });
+  await wait(9);
+  expect(isIn()).toEqual([]);
+  runs[0].kill('SIGKILL');
+  start('alone', 'strength', 4, { ...tight, ROOM_CITY: '0' });
+  expect(await until(() => isIn().length === 1)).toBe(true);
+}, 40_000);
