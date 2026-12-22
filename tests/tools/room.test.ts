@@ -9,7 +9,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); });   // (its watch still writes the peak)
 
@@ -41,19 +41,11 @@ it('lets in what fits, then goes by rank and not by arrival, and overtakes nobod
   expect(isIn().slice(3)).toEqual(['types', 'strong', 'page']);              // three others went in before: the types' turn
 }, 90_000);
 
-it('lets no film in under 14 GB of free disk, no pages and no join under 15 while the disk fills fast, and nobody under 12', async () => {
-  start('three films', 'pages', 1, { ROOM_DISK: '13.8' });
-  expect(await until(() => log.some((line) => /nothing new gets in that writes much: 13\.8 GB of disk free, under 14/.test(line)))).toBe(true);
-  start('stills', 'pages', 1, { ROOM_DISK: '13.8' }); expect(await until(() => isIn().includes('stills'))).toBe(true);
-  const fast = { ROOM_DISK: '14.2', ROOM_FELL: '2.4' };
-  start('more stills', 'pages', 1, fast); start('join of an old city', 'strength', 1, fast);
-  expect(await until(() => log.filter((line) => /writes much: 14\.2 GB of disk free, under 15/.test(line)).length === 2)).toBe(true);
-  start('piece', 'strength', 1, fast); expect(await until(() => isIn().includes('piece'))).toBe(true);
-  start('late', 'whole', 1, { ROOM_DISK: '11.9' });
-  expect(await until(() => log.some((line) => /nobody new gets in: 11\.9 GB of disk free, under 12/.test(line)))).toBe(true);
-  expect(isIn()).toEqual(['stills', 'piece']); runs[5].kill('SIGKILL');
-  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[3].pid), '--what', 'named'], { env: env() });
-  expect(await until(() => isIn().includes('join of an old city'))).toBe(true);
+it('lets nobody in under 60 GB of free disk, whatever the kind, and films like all others above it', async () => {
+  start('film', 'pages', 1, { ROOM_DISK: '60.1' }); expect(await until(() => isIn().includes('film'))).toBe(true);
+  for (const [name, kind] of [['stills', 'pages'], ['join', 'strength'], ['late', 'whole']] as const) start(name, kind, 1, { ROOM_DISK: '59.9' });
+  expect(await until(() => log.filter((line) => /nobody new gets in: 59\.9 GB of disk free, under 60/.test(line)).length === 3)).toBe(true);
+  expect(isIn()).toEqual(['film']);
 }, 60_000);
 
 it('forgets a waiter that is gone, and does not queue twice inside one run', async () => {
@@ -163,7 +155,7 @@ it('gives the smallest of the tests a turn after every two others', async () => 
 }, 110_000);
 
 it('puts the join of the next city before all others but those put first by hand, also when the disk is nearly full', async () => {
-  const full = { ROOM_DISK: '14.2' };
+  const full = { ROOM_DISK: '60.2' };
   start('a', 'strength', 5, full); expect(await until(() => isIn().length === 1)).toBe(true);
   const strong = start('strong', 'strength', 7, full); expect(await waits('strong, process')).toBe(true);
   start('stairs: join, walk', 'strength', 6, full); start('join', 'strength', 6, full); start('the checker, in a browser', 'types', 6, full); expect(await waits('the join of the next city {2}join')).toBe(true);
@@ -207,16 +199,39 @@ it('lets a short test that has waited long go before every longer run, but not o
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('tests: quick');
 }, 90_000);
 
-it('lets mission 1 go first, then the join, then levels 1 to 6, then the checker and all others, whatever their kind', async () => {
+it('lets mission 1 go first, then the join, then missions 2 to 6, then levels 1 to 6, then the checker and all others, whatever their kind', async () => {
   const a = start('a', 'strength', 8); expect(await until(() => isIn().length === 1)).toBe(true);
-  for (const [name, kind, gb, more] of [['strong', 'strength', 6, {}], ['skins (L16i)', 'strength', 6, {}], ['the checker, films', 'types', 3, {}], ['test', 'types', 6, { L16: '1' }], ['L16 stills', 'pages', 6, {}], ['join', 'strength', 6, {}], ['walk', 'pages', 6, { L16: 'L16 M1' }], ['film L16 M1', 'pages', 6, {}]] as const) {
+  for (const [name, kind, gb, more] of [['strong', 'strength', 6, {}], ['skins (L16i)', 'strength', 6, {}], ['the checker, films', 'types', 3, {}], ['test', 'types', 6, { L16: '1' }], ['L16 stills', 'pages', 6, {}], ['L16 M2 street', 'pages', 6, {}], ['fight', 'types', 6, { L16: 'L16 M6' }], ['L16 city page, 2 min', 'pages', 6, {}], ['join', 'strength', 6, {}], ['walk', 'pages', 6, { L16: 'L16 M1' }], ['film L16 M1', 'pages', 6, {}]] as const) {
     start(name, kind, gb, more); expect(await waits(`${name.replace(/[()]/g, '\\$&')}, process`)).toBe(true);
   }
   expect(await waits('mission 1 {2}film L16 M1')).toBe(true); expect(await waits('next city {2}join')).toBe(true);
-  expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['L16 M1: walk', 'film L16 M1', 'join', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
+  expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['L16 M1: walk', 'film L16 M1', 'join', 'L16 M2 street', 'L16 M6: fight', 'L16 city page, 2 min', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
   spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[5].pid), '--what', 'the lead said so'], { env: env() });
   a.kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('L16 stills');
 }, 90_000);
+
+it('lets missions 2 to 6 in two at a time once mission 1 has waited too long because of them', async () => {
+  const late = { ROOM_LATE: '4' };
+  for (const n of [2, 3, 4]) start(`L16 M${n} a`, 'pages', 3, late);
+  expect(await until(() => isIn().length === 3)).toBe(true);
+  start('L16 M1 walk', 'pages', 6, late); expect(await waits('L16 M1 walk')).toBe(true);
+  start('L16 M5 b', 'pages', 1, late); start('other', 'pages', 1, late); expect(await waits('L16 M5 b')).toBe(true); expect(await waits('other, process')).toBe(true); await wait(5);
+  runs[0].kill('SIGKILL'); await wait(3); expect(isIn()).toHaveLength(3);
+  runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('L16 M1 walk'))).toBe(true);
+  expect(await until(() => isIn().includes('L16 M5 b'))).toBe(true);                       // one of them is in: the second may
+  start('L16 M6 c', 'pages', .5, late); expect(await until(() => log.some((line) => /missions 2 to 6 go two at a time, and two are in/.test(line)))).toBe(true);
+  runs[3].kill('SIGKILL'); expect(await until(() => isIn().includes('other'))).toBe(true); expect(isIn()).not.toContain('L16 M6 c');   // all others go past it
+  runs[2].kill('SIGKILL'); expect(await until(() => isIn().includes('L16 M6 c'))).toBe(true);
+}, 90_000);
+
+it('lets those far back in when their turn comes, also when all ahead of them are gone at once', async () => {
+  start('a', 'strength', 8); expect(await until(() => isIn().length === 1)).toBe(true);
+  for (const n of [1, 2, 3, 4, 5, 6, 7]) { start(`w${n}`, 'strength', 6); expect(await waits(`w${n}, process`)).toBe(true); }
+  await wait(14);
+  for (const n of [1, 2, 3, 4, 5]) runs[n].kill('SIGKILL');
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('w6'), 25)).toBe(true); await wait(3); expect(isIn()).toEqual(['a', 'w6']);
+  runs[6].kill('SIGKILL'); expect(await until(() => isIn().includes('w7'), 25)).toBe(true);
+}, 120_000);
 
 it('promises a run no more than a third above the most it held, once it has settled', async () => {
   const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '9' };                      // 10 to give away; a asks for 8 of them and holds 1.5

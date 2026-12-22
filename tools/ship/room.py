@@ -17,8 +17,9 @@ the smallest first (three at once
 while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
 name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. A test of under two
 minutes that has waited 20 stands next. Before the checker the join
-of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it other runs with "L16"
-(levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there. Beside a whole city that asked for 15 GB or more none of them goes in,
+of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it "L16 M2" to
+"L16 M6" (the other missions) and "L16 city page" (the grey city for the owner), then other runs with "L16" (levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there.
+When a run of mission 1 has waited three minutes while three or more of the other missions are in, those go two at a time for half an hour. Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
@@ -26,8 +27,7 @@ Who ends while waiting and starts again within ten minutes under the same name k
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
-nobody new gets in. Under 14 GB of free disk no film gets in (its name says "film"), and when the disk has fallen by more than 2 GB within ten
-minutes, no page, film or join under 15 (a join that stands first may); the others pass them. Under 12 nobody gets in: memory that does not fit goes there.
+nobody new gets in. Under 60 GB of free disk nobody gets in: memory that does not fit goes there.
 The small door: while the whole city runs, or waits for others than small runs to end, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
@@ -41,7 +41,7 @@ import argparse, fcntl, json, os, re, select, shutil, signal, subprocess, sys, t
 KINDS = ['whole', 'strength', 'pages', 'types']
 LARGE = 15                              # GB from which on a run of the whole city keeps tests out beside it
 FULL = 8                                # GB in the swap file above which none of it counts as free
-DISK, FILM, LEAST, SPARE = 15, 14, 12, 4    # GB of free disk below which nothing that writes much gets in while the disk fills fast, no film ever, and nobody; GB of memory always left over
+LEAST, SPARE = 60, 4                    # GB of free disk below which nobody gets in; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
 LONG = float(os.environ.get('ROOM_LONG', 25 * 60))       # s after which a waiter also goes before the tests' turn
 TURN = 1e5                              # 'came' of the one whose turn it is: after those put first by hand, before all others
@@ -165,26 +165,6 @@ def steady():
 def named(one): return bool(one.get('first')) and not one.get('turn')                       # put first by hand
 
 
-def fell(at):
-    """has the free disk fallen by more than 2 GB within ten minutes? Then pages, films and joins wait for 15 GB again."""
-    if 'ROOM_DISK' in os.environ: return float(os.environ.get('ROOM_FELL', 0)) > 2
-    path, now, left = os.path.join(at, 'disk.txt'), time.time(), disk(at)
-    try:
-        with open(path) as f: seen = [s for s in json.load(f) if now - s[0] < 600]
-    except (OSError, ValueError): seen = []
-    if not seen or now - seen[-1][0] > 15:
-        seen.append([now, left])
-        with open(f'{path}.{os.getpid()}', 'w') as f: json.dump(seen, f)
-        os.replace(f'{path}.{os.getpid()}', path)
-    return max(s[1] for s in seen) - left > 2
-
-
-def needs(one, fast=False):
-    """GB of free disk this one needs to get in"""
-    if of(one) != 'pages' and (one.get('first') or not re.match(r'join\b', one['what'])): return LEAST
-    return DISK if fast else FILM if of(one) == 'pages' and re.search(r'\bfilm', one['what'], re.I) else LEAST
-
-
 def of(one): return one.get('was', one['kind'])
 
 
@@ -201,9 +181,9 @@ def city_now(at):
 
 
 def marked(one):
-    """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, 'L16' (levels 1 to 6) behind the join. L16='L16 M1' or L16=1 in
-    front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
-    return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
+    """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
+    L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
+    return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'm2-6' if re.search(r'\bL16 (M[2-6]|city page)\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
 
 
 def joins(one): return one['what'] == 'join' and of(one) == 'strength'                    # the join of the next city (tools/join)
@@ -225,7 +205,19 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = dict(m1=(-3, 'mission 1'), l16=(-.9, 'levels 1 to 6'))              # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'m1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+
+
+LATE, HELD = float(os.environ.get('ROOM_LATE', 3 * 60)), 30 * 60                       # s a run of mission 1 waits before the other missions go two at a time, and for how long they then do
+
+
+def two(at, some):
+    """whether missions 2 to 6 go two at a time now, and two are in"""
+    path = os.path.join(at, 'two.txt'); others = sum(1 for o in some if o['state'] == 'in' and marked(o) == 'm2-6')
+    if others > 2 and any(o['state'] == 'waits' and marked(o) == 'm1' and time.time() - o.get('began', o['came']) > LATE for o in some):
+        with open(path, 'w') as f: f.write(time.strftime('%Y-%m-%d %H:%M:%S'))
+    try: return others >= 2 and time.time() - os.path.getmtime(path) < HELD
+    except OSError: return False
 
 
 def back(at, one):
@@ -254,7 +246,7 @@ def turns(at, some, city):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN - 1, 'the join of the next city')
     for o in line:                                                                         # by arrival, as many as fit
-        if (mark := marked(o)) and not named(o) and o.get('turn') != mark:
+        if (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != TURN + MARKS[mark][0] + o['began'] % 1e6 * 1e-7):
             if o.get('turn'): back(at, o)
             give(o, TURN + MARKS[mark][0] + o['came'] % 1e6 * 1e-7, MARKS[mark][1]); o['turn'] = mark; write(at, o)
     if city: return
@@ -323,6 +315,27 @@ def write(at, one):
 
 def locked(at):
     f = open(os.path.join(at, 'lock'), 'w'); fcntl.flock(f, fcntl.LOCK_EX); return f      # (let go when it is closed)
+
+
+def far(at, me):
+    """Are four or more ahead, with no way past them? Read from the entries alone, without the lock: 62 waiters that all took it made it 6 to 11 s
+    long for the first in line. Whoever is far back takes it only every 45 s."""
+    some = []
+    for name in os.listdir(at):
+        if not re.fullmatch(r'\d+\.json', name): continue
+        try:
+            with open(os.path.join(at, name)) as f: one = json.load(f)
+            os.kill(one['pid'], 0)
+        except PermissionError: pass
+        except (OSError, ValueError): continue                                             # (gone; the next look that has the lock clears it)
+        some.append(one)
+    me = next((o for o in some if o['pid'] == me['pid']), None)
+    try: city = open(os.path.join(at, 'city.txt')).read() == '1'
+    except OSError: city = os.environ.get('ROOM_CITY') == '1'
+    if not me or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST: return False
+    full = two(at, some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and marked(o) == 'm2-6' and not named(o))]
+    if len(ahead) < 4: return False
+    lead = min(ahead, key=order); return time.time() - (lead.get('stuck') or time.time()) < PASS
 
 
 def inside(ps, some):
@@ -428,7 +441,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
-    if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = ('L16 M1: ' if 'M1' in more else 'L16: ') + what
+    if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = (f'L16 {m[0]}: ' if (m := re.search(r'M[1-6]\b', more)) else 'L16: ') + what
     one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
     with locked(at):
         some = entries(at, ps)
@@ -443,9 +456,11 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
         one = {**one, 'state': 'in', 'since': time.time(), **more}; write(at, one)
         if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
         return True
-    came = one.get('began', one['came'])
+    came, ahead, looked = one.get('began', one['came']), 0, 0
     while True:
         renew()
+        while ahead >= 4 and time.time() - looked < 45 and far(at, one): time.sleep(3); renew()
+        looked = time.time()
         with locked(at):
             ps = programs()
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
@@ -453,12 +468,12 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left, fast = disk(at), fell(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o, fast))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, full = disk(at), two(at, some); held = lambda o: full and marked(o) == 'm2-6' and not named(o); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
-            least = needs(one, fast)
-            if left < least: why = f"{'nobody new gets in' if least == LEAST else 'nothing new gets in that writes much'}: {left:.1f} GB of disk free, under {least}"
+            if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
+            elif held(one): why, mem = 'mission 1 waited too long, so runs of missions 2 to 6 go two at a time, and two are in', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
@@ -479,7 +494,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
                     if not one.get('stuck'): one['stuck'] = time.time(); write(at, one)
                     why = f'you are first; {gb:g} GB do not fit yet, {max(free, 0):.0f} free ({parts})'
             opens = city_runs() or (bool(ahead) and of(lead) == 'whole' and any(not o.get('door') for o in running))
-            if why and one['small'] and left >= least and opens:
+            if why and one['small'] and left >= LEAST and opens and not held(one):
                 free, out = physical(); looks = [l for l in looks if l[1] == out] + [(time.time(), out)]
                 inside_now = sum(1 for o in running if o.get('door')); before = sum(1 for o in line if o.get('small') and o['came'] < one['came'])
                 if inside_now + before >= 2: why += '; the small door is taken by two'
@@ -490,7 +505,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             print(f'Waiting for memory: {why}.' + (' In: ' + '; '.join(f"{o['what']} ({o['gb']:g} GB)" for o in running) if running else ''), flush=True)
             said, reason = time.time(), why[:12]
         if why: time.sleep(2 if ahead < 4 else min(5 if one['small'] else 12, 2 + ahead / 4))          # (each look holds the lock: 55 waiters looking every 2 s made it 5 s long for the first)
-        mem = None if ahead or left < least or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
+        mem = None if ahead > 1 or left < LEAST or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
 
 
 def drop(pid):
@@ -569,7 +584,7 @@ def show():
     at = folder()
     with locked(at): ps = programs(); some = entries(at, ps)
     mem = footprints(); free, parts = fits(some, ps, mem); left = disk(at)
-    print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else ', and it fell by more than 2 GB in ten minutes: no pages, films or joins get in under 15' if left < DISK and fell(at) else f', under {FILM}: no films get in' if left < FILM else ''))
+    print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
         print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one.get('began', one['came']))) / 60:4.0f} min  {of(one):8s} asked {one['gb']:g} GB"
               + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")

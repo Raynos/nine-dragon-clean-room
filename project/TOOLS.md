@@ -19,7 +19,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   test gets a turn, the smallest first, unless somebody has waited 25 minutes. With 30 waiting and
   6 GB really free, three get that turn together.
 - **Order of the day, 22 December,** by the run's name: `L16 M1` (mission 1), then the join, then
-  other `L16` (levels 1 to 6), then the checker and the rest. For `try.mjs` and `test.mjs`, which name
+  `L16 M2` to `L16 M6` (the other missions) and `L16 city page`, then other `L16` (levels 1 to 6), then the checker and
+  the rest. When a run of mission 1 has waited three minutes while three or more of the other
+  missions are in, those go two at a time for half an hour. For `try.mjs` and `test.mjs`, which name
   their runs themselves: `L16='L16 M1' node tools/try.mjs ...`, or `L16=1`. The rows L16a, L16b and so
   on are the faces' and do not count. Whole-city storms wait until the evening.
 - **The checker's runs** stand before all but those put first by hand, one at a time, because each
@@ -48,16 +50,11 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   and do not hold yet, less 4 GB. After two minutes a run is promised only a third more than it has
   held at most; the whole city keeps all it asked for. If anything was moved to the swap file in the last two minutes, the
   sum of all programs counts instead, which is stricter.
-- **Free disk:** page runs that write under 50 MB (stills, walks, timings) and joins get in down to
-  12 GB free, films (say "film" in the name) down to 14. Under 12 GB nobody gets in, nor while memory
-  is being moved to the swap file. When the disk has fallen by more than 2 GB within ten minutes,
-  pages, films and joins wait for 15 GB again, except a join that stands first.
+- **Free disk:** under 60 GB nobody gets in; above it all go by the same rules, films too. Nobody
+  gets in either while memory is being moved to the swap file.
 - **Pack your cities:** `python3 tools/ship/pack.py <your scratch folder>` packs every file of 1 MB or
   more where it lies, by the file system itself, so every tool reads it as before. A joined city then
-  takes about a fifth. Only your own folders; again after each new city, for a rewritten file is plain.
-- **New films** wait until 18 GB are free. A film the lead, the checker or the judges need is allowed
-  down to 14 GB, if it takes 50 MB at most while being made and its maker first deletes as much of
-  their own.
+  takes about a fifth. Nobody has to wait for it. Only your own folders; again after each new city, for a rewritten file is plain.
 - **A red main goes first:** a single short test that mends it, 3 minutes and 3 GB at most, never in
   a quiet window. Ask the lead rows' helper, who checks that main is really red. Nobody else puts
   runs first, and each one is written down with its reason.
