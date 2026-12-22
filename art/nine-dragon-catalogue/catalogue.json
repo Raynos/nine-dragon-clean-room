@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:30:03.495466+00:00",
+  "updated": "2026-12-22T10:34:06.428536+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15782,10 +15782,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-kettle-covered-tea-pushcart-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts"
+      ]
     },
     {
       "id": "vendor-carts.hardware-display-stall",
@@ -16808,10 +16811,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/stormlark-overhang-pressed-zinc-canopy",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.tensioned-sag-tarp-with-grommets",
@@ -17414,10 +17420,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery-first-pull-street-proof-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "laundromat.open-washer-with-perforated-drum",
@@ -18793,10 +18802,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.perforated-diamond-masonry-screen",
@@ -30683,6 +30695,82 @@
     }
   ],
   "packs": [
+    {
+      "name": "Stormlark Bay 02 | West Market Corrugated Canopy",
+      "desc": "Pressed zinc canopy with twenty-one physical folds, three wall-mounted trusses, and a real open copper-edged trough with shaped return. Native three tiers, verified archived-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/stormlark-overhang-pressed-zinc-canopy",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/stormlark-overhang-pressed-zinc-canopy-1.webp",
+      "morePreviews": [
+        "previews/stormlark-overhang-pressed-zinc-canopy-2.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-3.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-4.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-5.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-6.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-7.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-8.webp",
+        "previews/stormlark-overhang-pressed-zinc-canopy-9.webp"
+      ]
+    },
+    {
+      "name": "First Pull • Eighteen Steps print board and recycler",
+      "desc": "P1 print-shop A-board with custom bilingual woodcut, aged iron links, two separately bowed print surfaces, and a patinated steel paper recycler with loose offcuts. Exact PS10 envelope and original PS05/PS09 stage-relative context, three verified native tiers and honest old-to-new proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery-first-pull-street-proof-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/print-stationery-first-pull-street-proof-v2-1.webp",
+      "morePreviews": [
+        "previews/print-stationery-first-pull-street-proof-v2-2.webp",
+        "previews/print-stationery-first-pull-street-proof-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Hanging Wall • Eaves Span 84 braced walkway",
+      "desc": "Exact-datum rebuilt Hanging Wall / Fort Ward walkway: four individually topped stone bays with real recessed joins, six fully open diamond rails, two backed diagonal steel cantilevers and a flanged fascia. Three independently built detail tiers, real editable model and identical WebGL facade views against the archived-source replay. No simulated gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-2.webp",
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-3.webp",
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-4.webp",
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-5.webp",
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-6.webp",
+        "previews/ultra-hanging-wall-eaves-span-84-diagonal-walkway-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Jade Kettle • West Market Covered Tea Cart",
+      "desc": "Four grounded spoked wheels, real tailored scalloped canvas and a fitted jade/timber booth with a closed ceramic pot, hollow tea bowls and labeled caddies. Exact old source-replayed GLB comparison; three compact verified tiers and editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-kettle-covered-tea-pushcart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-kettle-covered-tea-pushcart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-kettle-covered-tea-pushcart-v2-2.webp",
+        "previews/ultra-jade-kettle-covered-tea-pushcart-v2-3.webp",
+        "previews/ultra-jade-kettle-covered-tea-pushcart-v2-4.webp",
+        "previews/ultra-jade-kettle-covered-tea-pushcart-v2-5.webp"
+      ]
+    },
     {
       "name": "Furnace Ward • Kiln Belt soot-fired clinker",
       "desc": "Original 1.536 m running-bond clinker masonry: staggered firing, soot, chipped arrises and 6.7 mm median visual mortar relief. Three runtime PBR maps and repeatable height source; original Three.js pier proof and independent channel tests. Material only, not integrated.",
@@ -52083,6 +52171,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Furnace Ward · Kiln Service Bay",
+      "desc": "Five near-detail GLBs in a connected industrial bay: Ash Bloom passage, Bank Raven cart, Cinder Clerk bench, Cinder Glass gauge console and Thrush Crown hood. The brick uses the separate Kiln Belt PBR archive. Static stage, not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/furnace-ward-kiln-service-bay-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/furnace-ward-kiln-service-bay-court.webp",
+          "label": "Wide view: open kiln passage and two service bays"
+        },
+        {
+          "path": "previews/furnace-ward-kiln-service-bay-workbench.webp",
+          "label": "Repair corner: workbench, cart and laid clinker"
+        },
+        {
+          "path": "previews/furnace-ward-kiln-service-bay-control-wall.webp",
+          "label": "Console side: aged enamel and overhead riveted hood"
+        }
+      ]
+    },
     {
       "name": "Eighteen Steps · Book Alley",
       "desc": "Five actual near-detail GLBs in a street-front proof: three bilingual shop fascia, the Swallow Leaf notebook display and the Stationer’s Rill counter. A three-bay modeled facade sets sign, floor and doorway shelf heights. Static staged art, not gameplay or a new pack count.",
