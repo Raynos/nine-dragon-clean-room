@@ -15,16 +15,26 @@ class City(core.City):
     def _names(self): super()._names(); self.phill=np.array([bool(p.get('hill')) and p['kind']=='ground' for p in self.pieces],bool); self.pfirm=self.pfirm|self.phill
     def _joints(self): self.pfirm=self.pfirm&~self.phill; super()._joints()
 CAVE=(-70.,-36.,-175.,-45.,-203.)                        # the buried hall under the gorge: x, z, and its roof
-def hills(out):
-    """marks the posts that really stand in the hill. Returns those that do not, which stay ordinary rock and have to carry themselves, and those that go down through the buried hall"""
-    bad,over=[],[]
+def hills(out,J,ground=ground,slack=1.):
+    """Marks the posts that really stand in the hill. All 9 points of a post must have ground under its top, 1 m of slack. A post that fails is cut into thirds each way, and each third reaches only as high as the hill does there: under a foot it no longer touches, behind a wall the rock below the edge still counts.
+    Returns the new list, the posts that were cut, and those that go down through the buried hall. "hill" is solid down to the base and cannot crack, slide or give way at an edge, so nothing on the last kind is proved."""
+    new,cut,over=[],{},[]
     for p in out:
-        if p['kind']!='ground': continue
-        x,y,z=p['mid']; L,H,D=p['size']; a=math.radians(p.get('yaw',0)); c,s=math.cos(a),math.sin(a); top=y+H/2; pts=[(x+u*L*.45*c+v*D*.45*s,z-u*L*.45*s+v*D*.45*c) for u in (-1,0,1) for v in (-1,0,1)]
-        if sum(float(ground(*q))>=top-3. for q in pts)>=5: p['hill']=True
-        else: bad.append(p['id'])
-        if top>CAVE[4] and any(CAVE[0]<q[0]<CAVE[1] and CAVE[2]<q[1]<CAVE[3] for q in pts): over.append(p['id'])
-    return bad,over
+        if p['kind']!='ground': new.append(p); continue
+        x,y,z=p['mid']; L,H,D=p['size']; a=math.radians(p.get('yaw',0)); c,s=math.cos(a),math.sin(a); top,bot=y+H/2,y-H/2; at=lambda u,v:(x+u*c+v*s,z-u*s+v*c); g=lambda u,v,l,d:min(float(ground(*at(u+e*l*.45,v+f*d*.45))) for e in (-1,0,1) for f in (-1,0,1))
+        if top>CAVE[4] and any(CAVE[0]<q[0]<CAVE[1] and CAVE[2]<q[1]<CAVE[3] for q in (at(u*L*.45,v*D*.45) for u in (-1,0,1) for v in (-1,0,1))): over.append(p['id'])
+        if g(0,0,L,D)>=top-slack: new.append(dict(p,hill=True)); continue
+        left=0; cut[p['id']]=0
+        for i in (-1,0,1):
+            for k in (-1,0,1):
+                h=g(i*L/3,k*D/3,L/3,D/3); t=top if h>=top-slack else h
+                if t>bot+1.: X,Z=at(i*L/3,k*D/3); new.append(dict(p,id=f"{p['id']}~{i+1}{k+1}",mid=[X,(t+bot)/2,Z],size=[L/3,t-bot,D/3],hill=True)); cut[p['id']]+=t==top
+    for j in J:
+        for e in ('a','b'):
+            if j[e] in cut:
+                if e=='a': j['a'],j['b']=j['b'],j['a']
+                j['b']+='~*'                             # any third of it that touches; none at all is an error, unless the joint was only asked for in case
+    return new,cut,over
 FX=json.load(open(os.environ.get('PIECES',HERE)+'/fixed.json')) if os.path.exists(os.environ.get('PIECES',HERE)+'/fixed.json') else dict(land={})
 PC=json.load(open(os.environ.get('PIECES',HERE)+'/pieces.json')); TOW=('lantern','gauge','well','drum')
 def corners(q,f=.96):
@@ -136,10 +146,10 @@ def export(sel,name,wind=1.):
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
         cx,cz=B[l['k']].at(l['s'],l['d'][1]+4.); hi=max(f['mid'][1]+f['size'][1]/2 for f in fins)-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[cx,(hi-262)/2,cz],size=[7,hi+262,8],yaw=B[l['k']].yaw(l['s']))); top_=max(fins,key=lambda f:f['mid'][1]); J+=[dict(a=f['id'],b=f'cliff.{nm}',type='anchor' if f is top_ else 'pin') for f in fins if f['mid'][1]-f['size'][1]/2<hi]      # the top length of the pier is held back by strand anchors in the rock (sum in SKELETON.md); the rest by plain bolts
-    bad,over=hills(out)
-    if bad: print(f'   {len(bad)} posts of rock do not stand in the hill and must carry themselves: {bad[:6]}')
-    if over: print(f'   {len(over)} posts of rock go down through the buried hall, whose roof is not tested here: {over[:6]}')
-    return dict(name=name,units='m, kN',base=-262,wind=wind,edge=250,pieces=out,joints=J),notes
+    out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
+    if cut: print(f'   {len(cut)} posts of rock are not wholly in the hill and were cut to it; {len(none)} of them reach their full height nowhere: {none[:6]}')
+    if over: print(f'   NOT TESTED: {len(over)} posts of rock go down through the buried hall: {over[:6]}')
+    return dict(name=name,units='m, kN',base=-262,wind=wind,edge=250,pieces=out,joints=J,over=over),notes
 def pick(names):
     T={k:lambda k=k:[q for q in PC if q['g']==k] for k in TOW}
     if names=='all': return PC
@@ -211,13 +221,13 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
-    print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
+    print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
         print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
     hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err))
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]))
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])
