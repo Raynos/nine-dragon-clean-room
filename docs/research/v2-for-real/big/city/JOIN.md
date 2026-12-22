@@ -1752,11 +1752,11 @@ and 37. This is the city the open zone stands on. The tables further down are of
 - **The two mission places not reached** are no faults of the drawing: First Station's
   walkway lies behind mission 12's story door, and with the door open the walk gets
   through. The company lift isn't drawn.
-- **Shut since c421baa1: ring 4 inside the main tower**, height -90, 45 floors. The likely
-  cause, not proved yet: footings of the tower's top in front of two stair mouths,
-  top.b3.f0.1 at (-14.2, 34.2) before lantern.st4.11 and top.b3.f3.1 at (0.8, -30.2) before
-  lantern.st3.18. Low Road West can only be reached from this ring (the bridge isn't drawn
-  yet), and from there the Upper Court and the temple row.
+- **Shut since c421baa1: ring 4 inside the main tower**, height -90, 45 floors. The cause is
+  proved: footings of the tower's top stood in front of its stair mouths. Five of them are
+  moved on main (fd725fe1), away from the mouths of rings 4, 5 and 6. Low Road West can only
+  be reached from ring 4, and from there the Upper Court and the temple rows: two short
+  bridges are on main for that (51fdcc64, 67c4c300). None of it is in this city yet.
 - Shut: stair u.clW33s, 91 floors, at (-139.5, 75.1, -134.5): its street end lies under the
   shop u.goldlip15.
 - The walk goes over what is drawn. The 61 lattice masts under the main tower's top
@@ -1764,10 +1764,12 @@ and 37. This is the city the open zone stands on. The tables further down are of
   them yet.
 - Hanging Village: 112 of 171 floors, before 25. Gold Street is open to its north end.
 - Railway: no floor of the city has less than 2.5 m under any piece of it.
-- On main since, not in this city: seven short bridges into Hum Street, Sparrow Town, the
-  foundry and Coffin Row (ff60ebe9 to 1fbc5b11). In a trial walk they open 24 floors and 30
-  homes. In storms of their groups 0 of 2,385 and 0 of 3,535 blocks fell (core.py 61005ddb,
-  new rule for hollows, big blocks).
+- On main since, not in this city: nine short bridges (ff60ebe9 to 1fbc5b11, 51fdcc64,
+  67c4c300) and the moved feet. In a trial walk with all of them, 7 of 7 rings of the main
+  tower are reached instead of 6, and 14,433 homes, 76%, 169 more than now. Most of them are
+  in Temple Street: 283 instead of 144. In storms of their groups nothing fell in these
+  tests: 0 of 2,385, 0 of 3,535, 0 of 8,631 and 0 of 1,607 blocks (core.py 61005ddb, new
+  rule for hollows, big blocks). That was group by group, not the whole city.
 - **From this city on the floors, stairs and walls of six districts are frozen**, because
   they are being dressed: Dragon Gate Square, West Market, Kitchen Line, Red Door, Night
   Market, Station Road. Ask the district's builder before you change one.
