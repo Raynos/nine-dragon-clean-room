@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:32:53.478027+00:00",
+  "updated": "2026-12-22T02:35:45.282846+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3602,10 +3602,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-swallows-shift-locker-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows"
+      ]
     },
     {
       "id": "fort-ward.communications-rack",
@@ -4969,10 +4972,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ridgehaul-cargo-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine"
+      ]
     },
     {
       "id": "sky-docks.floating-gangway-deck",
@@ -29048,6 +29054,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Five Swallows 17 / 18 • paired shift locker",
+      "desc": "Fort Ward civic locker rebuilt with actual ventilated sheet metal, real dual bays, fitted shelves and optional dressing. Two independent ±106° glTF door clips, open louver slots and exact legacy placement anchors. All near/mid/far runtime variants passed native sample-based shell, bearing and paired-door clearances.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-swallows-shift-locker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-five-swallows-shift-locker-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-five-swallows-shift-locker-v2-2.webp",
+        "previews/ultra-five-swallows-shift-locker-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Ridgehaul cargo-lift tray",
+      "desc": "Nine-board freight deck with weathered lapis enamel rails and twin genuinely hollow, full-length fork runners. Three static native LODs preserve the donor envelope, pivot and tie access; no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ridgehaul-cargo-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ridgehaul-cargo-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ridgehaul-cargo-tray-v2-2.webp",
+        "previews/ultra-ridgehaul-cargo-tray-v2-3.webp",
+        "previews/ultra-ridgehaul-cargo-tray-v2-4.webp"
+      ]
+    },
     {
       "name": "Osmanthus & swallows • carved lacquer cartouche",
       "desc": "Coffin Row cartouche: sculpted osmanthus and two swallows, layered red lacquer, open brass hanging eyes, backboard repairs and a removable workshop provenance ticket. Three LODs with exact donor envelope.",
