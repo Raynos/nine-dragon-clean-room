@@ -726,6 +726,42 @@ fall in the storm: 132 blocks (city f37db57e, `core.py` 30b28315). All four were
 together, so which one does the work is not known. Any test of the railway needs these four
 streets and their landings with it.
 
+**How it stands (2614828a).** Each end of the line is cast to a concrete block, 7 x 2.5 x 9 m,
+let into the rock and bolted with 24 bars of 32 mm, 3 m deep: there the rock takes the wind
+that blows along the track. By hand: 4.35 MN with a margin of 1.4 needs 23 bars of 270 kN.
+On top of each pair of legs every span has one hinge shoe and one short post, hinged at both
+ends, which slides along the track and holds the span down.
+
+| What was tried, one storm each               | Fell       | Hardest |
+|----------------------------------------------|-----------:|--------:|
+| Line, main tower, all four streets (1)       | 0 of 6,078 |     81% |
+| Line and main tower, without the streets (1) | 0 of 5,740 |     82% |
+| West half with its streets, big blocks (2)   | 0 of 222   |     63% |
+| The same, small blocks (2)                   | 0 of 892   |     93% |
+| East half with its streets, big blocks (2)   | 0 of 200   |  to 60% |
+| The same, small blocks (2)                   | 0 of 682   |    100% |
+
+1. Before the raft under W1. 2. A solid block stands in for the main tower.
+
+"Hardest" is read after the last round, so joints that had given by then are not in it. In
+big blocks one of two joints at the far seat of the cross street gives: 105% in the west,
+110% in the east. In small blocks 13 joints give in each half. One is a whole connection,
+line.W2.leg1.1 to line.W2.beam-36, at 201%: to be mended. In big blocks it has 44%. cross E.0
+and cross E.1 stand right at the limit.
+
+Not run yet: the whole line in small blocks, empty, every second span full, double load.
+
+**W1 stands on a raft.** Its leg at the cliff's corner presses 140 MN, 162 in the storm, and
+the rock drops 54 m beside it. One raft lies under both legs, 24.3 x 13.5 m and 7.1 m thick,
+wholly below the ground (y -194 to -186.9). In the face below it are 50 strand anchors, 2 MN
+and 30 m each; only the heads show. By the slice sum (below, high bridges) the rock must hold
+together at 0.28 MPa: 0.65 without the anchors, 0.91 with the old foot. The raft bends, so
+the leg's own third of it still takes the whole 162 MN: the sum uses that, not an even spread.
+
+**Still at an edge:** line.W2.foot-1 asks 0.44 MPa and hangs a little over air. With both its
+legs 2 m further west it would be 0.38 and wholly on rock, but then the crosspiece above
+breaks at both ends in small blocks and 3 blocks fall. line.E2.foot-1 asks 0.41.
+
 ### What the drawing weighs
 
 - **Walls of the round towers.** Each piece is drawn as long as its outer edge, so that no
@@ -985,27 +1021,6 @@ test uses its bones: feet, ring beam and steel slices, with no dressing. To run 
 `quick.py 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*'` with
 `city=newtower`.
 
-**How it stands (77b3cb67).** Each end of the line is cast to a concrete block, 7 x 2.5 x 9 m,
-let into the rock and bolted with 24 bars of 32 mm, 3 m deep: there the rock takes the wind
-that blows along the track. By hand: 4.35 MN with a margin of 1.4 needs 23 bars of 270 kN.
-On top of each pair of legs every span lies on two cast steel shoes, one a hinge and one that
-slides. The feet of W1, W2 and E1 are 7 m thick.
-
-| What was tried                             | Fell       | Hardest |
-|--------------------------------------------|-----------:|--------:|
-| Whole line and main tower, one storm (1)   | 0 of 5,740 |     96% |
-| West half alone, big / small blocks        | 0 / 0      | 78, 89% |
-| East half alone, big / small blocks        | 0 / 0      | 98, 84% |
-| Halves, big blocks, spans' cuts moved half | 0 / 0      | 93, 93% |
-
-1. Before line.W2.foot-1 was moved 0.8 m back from the cliff's edge. The halves are after it.
-
-Not run yet: the whole line in small blocks, empty, every second span full, double load.
-
-**Feet at an edge**, by the slice sum (below, high bridges). line.W1.foot-1 presses 140 MN
-beside a sheer drop of 49 m: the rock must hold together at 0.28 MPa if one side of the slice
-is counted, 0.78 if not. line.W2.foot-1 asks 0.47 and hangs 2% over air, line.E2.foot-1 0.41.
-
 ### The high bridges, and how a span lies on a tower
 
 **A tower gives.** With a solid block in place of the Gauge the high bridges stood below 60%.
@@ -1031,12 +1046,28 @@ stand-in block alone.
 
 1. The hardest piece is the Gauge's own; nothing of the bridges is in the first five.
 
+With the solid block, one shoe gives in the first round in big blocks: high.W.shoe1.-1, at
+104%. The 85% was read after that. In small blocks nothing gives.
+
+**The bridge from the great arch to the Gauge (b9d712b2)** lies on the Gauge in the same way,
+with the hinged bar across. A steel block 0.7 m high hangs under its girder over the shoes. The
+hall on it stands on small feet, two to a length of wall, 0.3 x 0.3 x 0.6 m, so that it doesn't
+bend with the girder. With the Gauge, the high bridges and the arch: 0 of 10,614. How it is
+cut matters: in blocks of 5.6 to 6 m, 6 of 8 placings of the cuts let something fall. In 3 m
+or finer none of 12 did, 67 to 96%. **So for spans on short feet the bar is 3 m or finer,
+wherever the cuts fall**, and a fall in coarser blocks counts until a finer run shows otherwise.
+
 **The rock under a foot near a cliff.** The tester takes rock as firm, so this is by hand: a
 flat crack from the foot's back edge down to the face, at any angle, friction of 45 degrees,
 and what the rock must hold together for a safety of 1.5. The feet of the high bridges press
 41 and 36 MN and ask 0.13 to 0.35 MPa. Up to 0.5 counts as sound granite; that figure is
-taken, not measured. A crack that already runs right through is not covered: it takes bolts,
-and none are drawn yet.
+taken, not measured. A crack that already runs right through is not covered.
+
+**Rock anchors at the great arch.** The arch's foot 1.1 has one corner at the
+cliff's edge. On the drawn hill, in every wind, with the arch's thrust, the rock must hold
+together at 0.46 MPa. With 78 strand anchors, 2 MN and 30 m each, in the face below it: 0.29. **Open:** if a crack
+already runs right through, friction and anchors reach only about 0.7 of what is needed. Full
+cover would take some 200 anchors, or a foot further back.
 
 ### The great arch's deck and posts
 
