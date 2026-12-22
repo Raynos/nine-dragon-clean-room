@@ -53,6 +53,8 @@ class Eye extends THREE.Node {
   private readonly read = new THREE.NodeMaterial(); private readonly follow = new THREE.NodeMaterial(); private readonly quad = new THREE.QuadMesh(this.read);
   private readonly clock = new ExposureClock(); private state: N; private first = true; held = 0;
   anew(): void { this.first = true; }
+  /** seconds of the game not yet seen; null: nobody tells it */ past: number | null = null;
+  override dispose(): void { this.patch.dispose(); this.last.dispose(); this.next.dispose(); this.read.dispose(); this.follow.dispose(); super.dispose(); }
   constructor(private readonly scene: N, private readonly base: N) { super('vec4'); this.updateBeforeType = THREE.NodeUpdateType.FRAME; }
   override setup(builder: N): N {
     this.read.fragmentNode = Fn(() => {
@@ -73,7 +75,7 @@ class Eye extends THREE.Node {
   override updateBefore(frame: N): undefined {
     const { renderer } = frame;
     this.state = THREE.RendererUtils.resetRendererState(renderer, this.state);
-    const dt = this.clock.read(frame.time, frame.deltaTime ?? 1 / 60);
+    const wall = this.clock.read(frame.time, frame.deltaTime ?? 1 / 60), dt = this.past ?? wall; if (this.past !== null) this.past = 0;
     (this.rate.value as THREE.Vector2).set(...eyeRates(dt, this.first, this.held));
     this.before.value = this.last.texture; this.result.value = this.next.texture;
     this.quad.material = this.read; renderer.setRenderTarget(this.patch); this.quad.render(renderer);
@@ -116,17 +118,21 @@ export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>;
    *  loaded and has been looked at: held on a half-made, dark picture it stays wide open and all burns out. */
   hold(much: number): void;
   /** The next reading is taken whole, like the first. For when what the eye saw until now was no picture: half a place, or none. */
-  anew(): void }
+  anew(): void;
+  /** Seconds of the game since the last picture, for the eye. Never told, it goes by the clock on the wall, and a still is brighter or darker by how busy the machine was */
+  tick(dt: number): void;
+  /** The place is closed: every picture made for it goes from the card. three frees none of them by itself */
+  dispose(): void }
 
 export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, o: DarkOpts = {}): Dark {
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
   const tone: Record<string, N> = { exposure: uniform(DARK.exposure), contrast: uniform(DARK.contrast), saturation: uniform(DARK.saturation), corners: uniform(DARK.corners), grain: uniform(DARK.grain), eye: uniform(DARK.eye),
-    shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0) };
+    shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0), cap: uniform(0) };
   const steady = o.steady !== false && !o.phone, shade = o.shade !== false && !o.phone;
   const deep = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
   const scenePass: N = pass(scene, camera, steady || shade ? deep : { samples: 4, ...deep });
-  let nothing: N = null;
+  let nothing: N = null; const made: N[] = [scenePass];
   if (steady || shade) {
     const outs: Record<string, N> = { output, ...(steady ? { velocity } : {}), ...(shade ? { normal: packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
     // glow, rain and steam must not write their own slopes over the wall behind them (bible 1.7)
@@ -143,32 +149,33 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     corner.resolutionScale = .5; corner.samples.value = 8; corner.useTemporalFiltering = steady;
     corner.radius.value = 1.1; corner.thickness.value = 1.4; corner.distanceExponent.value = 1.4;
     // what glows casts no shade on itself
-    light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
+    made.push(corner); light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
   }
   if (o.haze) light = vec4(o.haze(light.rgb, depth), 1);
-  // (no smoothing over time here, that would swallow it: one runaway dot on a thin wire, and the glow lays white over half the screen. The brightest lamp is about 44)
-  if (!steady) light = vec4(min(max(light.rgb, 0), 64), 1);
+  // (one runaway dot on a thin wire, and the glow lays white over half the screen. The brightest lamp is about 44: nothing real is above four times that.
+  // On a phone nothing smooths over time and swallows what is left, so there it is cut lower)
+  tone.cap!.value = steady ? 176 : 64; light = vec4(min(max(light.rgb, 0), tone.cap), 1);
   let still: N = light;
-  if (steady) still = (traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera) as N).getTextureNode();
-  else if (o.haze) still = rtt(light);
+  if (steady) { const over: N = traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera); made.push(over); still = over.getTextureNode(); }
+  else if (o.haze) made.push(still = rtt(light));
   const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
   // (in the sun every wall is brighter than `glowFrom`, and the glow of all of them is a veil: such a place starts it higher)
-  if (halo) { tone.glow = halo.strength; tone.glowFrom = halo.threshold; }
+  if (halo) { made.push(halo); tone.glow = halo.strength; tone.glowFrom = halo.threshold; }
   let seen: N = halo ? still.rgb.add(halo.rgb) : still.rgb;
   let eye: Eye | null = null;
   if (o.grade === false) { seen = pow(clamp(seen, 0, 1), vec3(1 / 2.2)); }
   else {
-    eye = new Eye(still, tone.exposure);
+    made.push(eye = new Eye(still, tone.exposure));
     const open = exp2(clamp((eye as N).x.mul(tone.eye), -EYE, EYE));
     seen = darkGrade(seen.mul(tone.exposure).mul(open), tone as never);
     const speck = fract(sin(dot(screenCoordinate.xy.add(fract(tone.time).mul(61)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(.5);
     const l = dot(seen, LUMA);
     const grained = (c: N): N => c.add(speck.mul(l.mul(.05).add(.012)).mul(float(1).sub(smoothstep(.3, .75, l).mul(.85))).mul(tone.grain));
     seen = steady ? grained(seen) : seen;
-    if (!steady) seen = grained((fxaa(rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never) as N) as N).rgb);
+    if (!steady) { const last: N = rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never); made.push(last); seen = grained((fxaa(last) as N).rgb); }
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }

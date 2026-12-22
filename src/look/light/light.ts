@@ -112,7 +112,7 @@ export class CityLight extends THREE.Light {
   }
   /** when all that was asked for is in */
   settled(): Promise<void> { return new Promise((r) => this.waiting.push(r)); }
-  override dispose(): void { this.worker.terminate(); this.quick.terminate(); super.dispose(); }
+  override dispose(): void { this.worker.terminate(); this.quick.terminate(); for (const g of [this.grids.fine, this.grids.coarse]) for (const t of Object.values(g.picture)) t.dispose(); this.near.dispose(); super.dispose(); }
 }
 (CityLight as N).registerNode?.(CityLightNode);
 void max; void smoothstep; void vec3; void LAMP;

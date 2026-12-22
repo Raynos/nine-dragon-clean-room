@@ -9,8 +9,9 @@ import { darkPicture, type Dark } from '../dark';
 import type { Lamp } from '../parts/shape';
 import { weather, type Extra, type Weather } from '../scans/material';
 import { CityAir, type AirPart } from './air';
-import type { Turned } from './boxes';
+import { Boxes, upright, type Turned } from './boxes';
 import type { Source } from './light';
+import { Soles } from './soles';
 import { WEATHER } from './storm';
 
 type P3 = readonly [number, number, number];
@@ -26,12 +27,15 @@ export interface OneOpts {
   /** where Mrs Fong's bulb hangs */ bulb?: P3; /** and a point before her face: what the wet floor and the counter throw back of the bulb. It goes with the bulb */ face?: P3;
   /** the hour of a place that isn't the car, 0 to 24; left out, it is the night market's */ clock?: number; /** how hard it rains: 0 or left out none, 1 a wet evening, 2 a storm. The hour must be said with it */ rain?: number;
   /** a place high up with a far view: hills, a river and the lamps of a low city behind it all, under a grey dawn. The hour goes with it, 5.7 say */ view?: 'dawn';
+  /** where the sun stands, in degrees of the compass (0 north, which is -z; 90 east, which is +x), if not where the hour has it */ bearing?: number;
   phone?: boolean; without?: ReadonlySet<string>;
 }
 /** the clock from the last sun on the rim to night */
 export const DUSK = [18.4, 19.62] as const;
 /** seconds without any light before the bulb */
 export const NOTHING = 2;
+/** the sunset's light on somebody's shoulder */
+const DUSKY = new THREE.Vector3(1, .42, .17);
 const ALL = 1, BULB = 255, NIGHT = 20.4;
 const ease = (a: number, b: number, v: number): number => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** What the dusk does at `k`, 0 to 1. Homes first, one after another; signs from a third on, all by the time the ten come. */
@@ -40,19 +44,34 @@ export const duskAt = (k: number): { clock: number; homes: number; signs: number
 export class OneLight {
   readonly now: Weather; readonly mirror: Extra['mirror']; readonly dark: Dark;
   private readonly sweep: THREE.PointLight[] = []; private readonly globe: THREE.Mesh | null = null;
+  /** The lens stands in a dark room that looks out on a bright street, 0 to 1: its meter goes off, and it stays half as far open. Change it over a third of a second or so, as he steps in or out. */
+  indoors = 0; private room = 0; private meter = -1;
   private k = 0; private set = -1; private out = -1; 
   constructor(renderer: THREE.WebGPURenderer, readonly scene: THREE.Scene, private readonly camera: THREE.PerspectiveCamera, private readonly o: OneOpts, readonly air: CityAir) {
     this.now = Object.assign(weather(), air.weather()); const read = air.mirror?.read, steel = o.place === 'car' ? .22 : .03; this.mirror = read ? (rough, slope) => read(rough, slope, .07, steel) : undefined; const { haze } = air;
     if (o.gorge) for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.6); l.castShadow = false; scene.add(l); this.sweep.push(l); }
     if (o.bulb) { const m = new THREE.MeshBasicNodeMaterial(); m.color.setRGB(9, 6, 3); this.globe = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 8), m); this.globe.position.set(...o.bulb); this.globe.visible = false; scene.add(this.globe); }
     this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; this.reset();
+    this.soles = new Soles(new Boxes(upright(o.solids))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body) => { lit(body); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
   }
   /** The thin cold edge of a body against the dark: `light.edge.on(group)` for everybody who stands in the place, him too. How bright it is follows the evening, and the market's lamps. */
   readonly edge = new EdgeLight();
+  /** the dark under their feet, for the same ones: comes with `edge.on` */
+  private readonly soles: Soles;
   /** Is a film shot on? Then those before the lens get a weak warm light from its side, as on a film set: against the last sun a face is black without it. On bodies that have `edge` only; the place stays as it is. */
   film = false;
   private readonly ahead = new THREE.Vector3();
-  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
+  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); this.behind(); edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
+  /** On the car: the light from behind whoever stands before the lens. It comes from what is really there: the last sun when one looks its way, a sign's neon before the city, and the later the more of that. */
+  private readonly from = new THREE.Vector3(); private readonly side = new THREE.Vector3(); /** from which side it comes, -1 left to 1 right */ private lean = 1;
+  private readonly hot = new THREE.Vector3(); private behind(): void {
+    const { edge, ahead, o } = this; if (o.place !== 'car') { edge.rim.value = 0; return; } const sun = this.air.haze?.sunWay.value as THREE.Vector3 | undefined, flat = Math.hypot(ahead.x, ahead.z) || 1, to = sun ? Math.max(0, (ahead.x * sun.x + ahead.z * sun.z) / flat / (Math.hypot(sun.x, sun.z) || 1)) : 0;
+    const west = Math.min(1, ease(-.1, .8, to) * (1.25 - .5 * this.k)), sign = this.sweep.reduce<THREE.PointLight | null>((a, l) => (l.intensity > (a?.intensity ?? 20) ? l : a), null), hue = edge.rimHue.value; if (sign) this.hot.set(sign.color.r, sign.color.g, sign.color.b); else this.hot.set(1, .22, .42);
+    hue.lerp(this.hot.lerp(DUSKY, west), .06);
+    // (half from behind and half from the side where it stands: straight from behind, an arm's outline would get none)
+    const { from } = this, p = this.camera.position; if (sign) from.set(sign.position.x - p.x, 0, sign.position.z - p.z).normalize(); else from.set(1, 0, 0); if (sun) from.lerp(this.side.set(sun.x, 0, sun.z).normalize(), west); const right = (from.x * -ahead.z + from.z * ahead.x) / flat;
+    this.lean += ((right < 0 ? -1 : 1) * Math.min(1, Math.abs(right) * 1.5 + .45) - this.lean) * .06; const x = ahead.x / flat, z = ahead.z / flat; edge.rimWay.value.set(x * .55 - z * this.lean * .8, .5, z * .55 + x * this.lean * .8).normalize(); edge.rim.value = (1.8 + 1.7 * this.k) * (this.film ? .6 : 1);
+  }
   /** is the light in? The first picture should wait for it, two or three seconds */
   get ready(): boolean { return this.air.ready; }
   /** how much of the place's light is on just now, 0 to 1, with the flutter of a blackout: for signs and panes that have a material of their own. The bulb isn't in it */
@@ -75,7 +94,8 @@ export class OneLight {
     if (o.place === 'car') { const d = duskAt(this.k); if (Math.abs(d.clock - this.set) > .008) { this.set = d.clock; air.hours.set(d.clock, air.storm.now); this.mood(); this.sky(this.k); }
       if (o.gorge) { const g = o.gorge.air; g.lit.value = d.homes; g.power.value = .3 + .7 * d.signs; if (g.rim) g.rim.value = d.rim; this.lamps(d.signs, dt); } air.hours.lamps.value = d.homes; if (o.roof) { o.roof.power.value = d.signs; o.roof.cabin.value = 1; o.roof.wet.value = 1; } air.hours.home.value = d.homes; }
     else if (this.set < 0) { this.set = o.clock ?? NIGHT; air.hours.set(this.set, air.storm.now); this.mood(); if (o.clock === undefined) { this.night(); air.hours.lamps.value = 1; } else if (o.view === 'dawn') this.dawn(); }
-    this.faces(); this.edge.level.value = o.place === 'car' ? .22 + .5 * this.k : .14 + .2 * this.lit; this.baked(dt);
+    if (this.indoors !== this.room) { const { eye } = this.dark.tone; if (this.room === 0) this.meter = eye!.value as number; this.room = this.indoors; eye!.value = this.meter * (1 - this.room); air.hours.room(this.room); }
+    this.dark.tick(dt); this.soles.frame(this.scene, this.camera.position); this.faces(); this.edge.level.value = o.place === 'car' ? .22 + .5 * this.k : .14 + .2 * this.lit; this.baked(dt);
     // it has rained, and it stays wet
     air.storm.wet = o.place === 'car' ? .92 : o.clock === undefined || o.rain ? 1 : .7; air.follow(this.camera, dt);
   }
@@ -112,7 +132,7 @@ export class OneLight {
       h.k = Math.min(1, Math.max(0, h.k + (stays ? 1 : -1) * dt / .5)); if (h.k === 0) { h.sign = two.find((n) => n !== other.sign) ?? ''; q = near.find((n) => name(n) === h.sign); }
       if (!q) { l.intensity = 0; return; } const d = Math.hypot(q.at.x, q.at.y - 3, q.at.z), far = Math.min(1, 22 / Math.max(d, 1)); l.position.set(q.at.x * far, 3 + Math.max(2.5, (q.at.y - 3) * far), q.at.z * far); l.color.copy(q.colour); l.intensity = 300 * on * h.k * ease(110, 25, d); });
   }
-  dispose(): void { const { scene } = this; this.air.light.dispose(); for (const l of this.sweep) scene.remove(l); if (this.globe) scene.remove(this.globe); scene.remove(this.air.light); }
+  dispose(): void { const { scene } = this; this.air.dispose(); this.dark.dispose(); for (const l of this.sweep) scene.remove(l); if (this.globe) scene.remove(this.globe); scene.remove(this.air.light, this.soles.mesh); this.soles.dispose(); }
 }
 
 export async function oneLight(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, o: OneOpts): Promise<OneLight> {
@@ -120,5 +140,6 @@ export async function oneLight(renderer: THREE.WebGPURenderer, scene: THREE.Scen
   const lamps: Source[] = o.lamps.map((l) => ({ at: l.at, colour: l.colour, power: l.power, reach: l.reach, circuit: ALL })); if (o.bulb) lamps.push({ at: o.bulb, colour: [1, .66, .34], power: 26, reach: 12, circuit: BULB }); if (o.face) lamps.push({ at: o.face, colour: [1, .7, .44], power: 4, reach: 2.8, circuit: BULB });
   const far = 1e4, air = new CityAir(renderer, scene, { solids: o.solids.map((s) => ({ ...s })) as Turned[], lamps, districts: [{ id: 'all', streets: [{ circuit: ALL, lo: [-far, -far, -far], hi: [far, far, far] }] }], clock: o.place === 'car' ? DUSK[0] : o.clock ?? NIGHT, weather: 'dry', phone: o.phone, without: new Set([...(o.without ?? []), ...(o.rain ? [] : ['rain'])]) as ReadonlySet<AirPart>, floor: (eye) => (o.wet !== undefined && eye > o.wet + .1 ? o.wet : null) });
   if (o.rain) air.storm.turn({ rain: o.rain, wind: WEATHER.rain.wind + (WEATHER.storm.wind - WEATHER.rain.wind) * Math.max(0, o.rain - 1), from: WEATHER.rain.from }, true);
+  if (o.bearing !== undefined) air.hours.bearing = o.bearing;
   return new OneLight(renderer, scene, camera, o, air);
 }

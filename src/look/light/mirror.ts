@@ -32,6 +32,7 @@ export class Mirror {
   /** Lay it on a height, or put it away. Away it costs nothing. */
   lay(y: number | null): void { const t = this.node.target as THREE.Object3D; this.on.value = y === null ? 0 : 1; t.visible = y !== null; this.node.reflector.forceUpdate = false; if (y !== null) { this.y.value = y; t.position.y = y; t.updateMatrixWorld(); } this.height = y; }
   height: number | null = null;
+  dispose(): void { const t = this.node.target as THREE.Object3D; t.removeFromParent(); this.node.dispose(); }
 
   /** TSL: the air between a face and what it mirrors (Haze.veil): its light, and what it lets through */
   veil?: (p: N, way: N, long: N) => N;

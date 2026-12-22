@@ -66,6 +66,9 @@ export class CityAir {
     if (film) this.hours.film = { corners: own('corners', one), shadow: own('shadow', copy), light: own('light', copy), ...(dark.tone.glow ? { glow: own('glow', one), glowFrom: own('glowFrom', one) } : {}) };
     this.hold = (much) => dark.hold?.(much); this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); this.rain?.dress(); }
 
+  /** The place is closed: its workers stop, and what it holds on the card goes (grids, mirror, haze, the sun's shadow) */
+  dispose(): void { this.light.dispose(); this.haze?.dispose(); this.mirror?.dispose(); this.hours.sun.dispose(); }
+
   /** Once a frame, before it is drawn. */
   follow(camera: THREE.PerspectiveCamera, dt: number): void {
     const { light, haze, hours, power, storm, rain, mirror } = this, eye = camera.position;

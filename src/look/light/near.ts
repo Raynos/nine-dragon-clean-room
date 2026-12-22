@@ -22,6 +22,7 @@ export class Near {
   private readonly names = new Uint8Array(WIDE * Math.ceil((NX * NY * NZ * (NAMES / 4)) / WIDE) * 4);
   private readonly list = new THREE.DataTexture(this.names, WIDE, this.names.length / 4 / WIDE, THREE.RGBAFormat, THREE.UnsignedByteType);
   private readonly seen = new Uint16Array(ACROSS * SIDE * (NEAREST / ACROSS) * SIDE);
+  dispose(): void { this.list.dispose(); this.round.dispose(); }
   private readonly round = new THREE.DataTexture(this.seen, ACROSS * SIDE, (NEAREST / ACROSS) * SIDE, THREE.RedFormat, THREE.HalfFloatType);
   /** the lowest cell of the list, and how far the 128 reach */
   private readonly low = uniform(new THREE.Vector3()); readonly edge = uniform(40); private readonly eye = uniform(new THREE.Vector3());

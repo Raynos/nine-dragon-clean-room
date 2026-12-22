@@ -60,6 +60,8 @@ export class Haze {
   private readonly inverse = uniform(new THREE.Matrix4()); private readonly world = uniform(new THREE.Matrix4()); private readonly eye = uniform(new THREE.Vector3()); private readonly time = uniform(0); private readonly turn = uniform(0);
   constructor(private readonly grids: Grids, private readonly o: HazeOpts = {}) {}
 
+  private readonly made: N[] = []; dispose(): void { for (const t of this.made) t.dispose(); this.made.length = 0; }
+
   /** Once a frame, before it is drawn. */
   follow(camera: THREE.PerspectiveCamera, dt: number): void { (this.inverse.value as THREE.Matrix4).copy(camera.projectionMatrixInverse); (this.world.value as THREE.Matrix4).copy(camera.matrixWorld); camera.getWorldPosition(this.eye.value as THREE.Vector3);
     const e = camera.projectionMatrixInverse.elements, twice = camera.coordinateSystem === THREE.WebGLCoordinateSystem && !camera.reversedDepth; (this.flat.value as THREE.Vector2).set(twice ? e[11] * 2 : e[11], twice ? e[15] - e[11] : e[15]);
@@ -113,7 +115,7 @@ export class Haze {
       });
       return vec4(sum, left);
     })();
-    const small = (what: N, name: string): N => { const t: N = rtt(what, null as never, null as never, { resolutionScale: size, depthBuffer: false } as never); t.value.name = name; return t; };
+    const small = (what: N, name: string): N => { const t: N = rtt(what, null as never, null as never, { resolutionScale: size, depthBuffer: false } as never); t.value.name = name; this.made.push(t); return t; };
     const rough: N = small(air, 'Light • haze');
     // The starting depths repeat evenly in every three by three pixels, so their mean is free of the weave that few steps leave.
     // Still at a quarter of the size, and only among pixels of the same depth.

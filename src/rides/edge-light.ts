@@ -15,6 +15,8 @@ export class EdgeLight {
   readonly close = uniform(1);
   /** the soft light: how much of it, and which way the lamp is */
   readonly soft = uniform(0); readonly to = uniform(new THREE.Vector3(0, 1, 0));
+  /** a narrow light from behind, on hair, shoulders and blade: how strong (0 is none), its colour, and the way to it */
+  readonly rim = uniform(0); readonly rimHue = uniform(new THREE.Vector3(1, 0.45, 0.2)); readonly rimWay = uniform(new THREE.Vector3(0, 1, 0));
   private readonly done = new WeakSet<THREE.Material>();
   constructor(readonly hue = 0x9dbcff, readonly warm = 0xffb062) {}
   /** on everything of this body; again when it has got something new in its hand */
@@ -26,6 +28,8 @@ export class EdgeLight {
     this.done.add(m);
     const away = dot(normalView, positionViewDirection).saturate().oneMinus(), up = normalWorld.y.mul(0.5).add(0.5).mul(0.55).add(0.45), edge = smoothstep(0.42, 0.95, away).mul(up).mul(this.level).mul(mix(this.close, float(1), smoothstep(2, 8, positionView.z.negate()))), was = (m.outputNode ?? output) as typeof output;
     const faces = dot(normalWorld, this.to).mul(0.5).add(0.5).saturate(), soft = tone(this.warm).mul(diffuseColor.rgb.add(0.04)).mul(faces.mul(faces)).mul(this.soft);
-    m.outputNode = vec4(was.rgb.add(tone(this.hue).mul(edge).add(soft)), was.a); m.needsUpdate = true;
+    // (only what turns to it and away from the lens, so that no fold in the middle of a coat is drawn round; on black hair and steel it shines by itself)
+    const back = smoothstep(0.42, 0.82, away).mul(smoothstep(0.02, 0.6, dot(normalWorld, this.rimWay))).mul(this.rim).mul(smoothstep(0.7, 2.2, positionView.z.negate())), hot = this.rimHue.mul(diffuseColor.rgb.mul(1.8).add(0.22)).mul(back);
+    m.outputNode = vec4(was.rgb.add(tone(this.hue).mul(edge).add(soft).add(hot)), was.a); m.needsUpdate = true;
   }
 }

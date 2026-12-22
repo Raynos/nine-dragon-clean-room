@@ -1,0 +1,33 @@
+// The dark under somebody's feet: on the floor he stands on, none in the air, and nobody is kept who has left.
+import * as THREE from 'three/webgpu';
+import { describe, expect, it } from 'vitest';
+import { Boxes, upright } from '../../../src/look/light/boxes';
+import { Soles } from '../../../src/look/light/soles';
+
+const EYE = new THREE.Vector3(0, 1.6, 5);
+/** two legs, ankles 0.1 m over the feet's own floor */
+function person(): THREE.Group {
+  const body = new THREE.Group(), bones: THREE.Bone[] = [];
+  for (const side of [-0.12, 0.12]) { const foot = new THREE.Bone(), toe = new THREE.Bone(); foot.name = side < 0 ? 'LeftFoot' : 'RightFoot'; toe.name = 'toe'; foot.position.set(side, 0.1, 0); toe.position.set(0, -0.065, 0.15); foot.add(toe); body.add(foot); bones.push(foot, toe); }
+  const mesh = new THREE.SkinnedMesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()); mesh.bind(new THREE.Skeleton(bones)); body.add(mesh); return body;
+}
+/** every dark place that is drawn: how high, and how dark */
+function drawn(s: Soles): { y: number; dark: number }[] { const g = s.mesh.geometry as THREE.InstancedBufferGeometry, at = g.getAttribute('iAt') as unknown as THREE.InterleavedBufferAttribute; return s.mesh.visible ? Array.from({ length: g.instanceCount }, (_, i) => ({ y: at.getY(i), dark: at.getW(i) })) : []; }
+const floor = (): Soles => new Soles(new Boxes(upright([{ x: 0, y: 1.5, z: 0, hx: 6, hy: 0.5, hz: 6 }])));
+const stand = (s: Soles, y: number, who = person()): { y: number; dark: number }[] => { const scene = new THREE.Scene(); scene.add(who); who.position.y = y; scene.updateMatrixWorld(true); s.on(who); s.frame(scene, EYE); return drawn(s); };
+
+describe('soles', () => {
+  it('lays a dark place under each foot and one round both, on the floor', () => {
+    const all = stand(floor(), 2); expect(all.length).toBe(3);
+    for (const d of all) { expect(d.y).toBeCloseTo(2, 1); expect(d.dark).toBeGreaterThan(0.6); }
+  });
+  it('fades as the foot lifts, and is none in a jump', () => {
+    expect(stand(floor(), 2.06)[0]!.dark).toBeLessThan(0.6); expect(stand(floor(), 3.2).length).toBe(0);
+  });
+  it('draws nobody who has left the scene, and again when he is back', () => {
+    const s = floor(), who = person(); expect(stand(s, 2, who).length).toBe(3); who.removeFromParent(); s.frame(new THREE.Scene(), EYE); expect(drawn(s).length).toBe(0); expect(stand(s, 2, who).length).toBe(3);
+  });
+  it('holds nobody: only weak references', () => {
+    const s = floor(); stand(s, 2); for (const kept of (s as unknown as { all: Set<unknown> }).all) expect(kept).toBeInstanceOf(WeakRef);
+  });
+});

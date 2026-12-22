@@ -55,9 +55,11 @@ export class HourLight {
       const at: N = d.xz.div(up.add(0.16)), bank: N = mx_noise_float(at.mul(vec2(0.55, 1.3))).add(mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
       const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(toSun.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y))); const air: N = withHills(base, this.under, this.skyline, d).add(lowCity(d, this.past, this.lamps, this.skyline)); return mix(base, air, this.sunk).add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
   }
+  /** where the sun stands, in degrees of the compass, for a place that wants it on another side than the hour has it; null: the hour's */
+  bearing: number | null = null;
   /** the hour by the clock, 0 to 24 */
   set(clock: number, weather: Weather = WEATHER.dry): void {
-    this.clock = clock; const h = (this.hour = under(hourAt(clock), weather)), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
+    this.clock = clock; const h = (this.hour = { ...under(hourAt(clock), weather), ...(this.bearing === null ? {} : { bearing: this.bearing }) }), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
     put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); put(this.strip, [0, 0, 0]); this.sunk.value = 0; this.cloud.value = 0.6 * Math.min(1, weather.rain); (this.way.value as THREE.Vector3).set(...sun.dir);
     const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
     if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; haze.seen.value = h.seen; (haze.deep.value as THREE.Vector3).y = h.mist; } this.home.value = h.home;
@@ -72,9 +74,11 @@ export class HourLight {
   }
   /** the eye is used to a street without power, 0 to 1 */
   used(much: number): void { this.night = much; this.lens(); }
-  private night = 0; private cover = 0;
+  /** he stands in a dark room and looks out at a bright street, 0 to 1: the lens stays half as far open, or the street burns white (the meter must be off too: one.ts `indoors`) */
+  room(much: number): void { this.inside = much; this.lens(); }
+  private night = 0; private cover = 0; private inside = 0;
   private lens(): void {
-    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast], s = f ? this.cover : 0, wide = [(1 + this.night * 0.7) * mixed(1, SHADE.exposure, s), 1, mixed(1, SHADE.contrast, s) * (1 - this.night * 0.5)]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * wide[i] * mixed(1, by[i], k); });
+    const { hour: h, film: f } = this, k = f ? this.lean : 0, by = [DAY.exposure, DAY.saturation, DAY.contrast], s = f ? this.cover : 0, wide = [(1 - this.inside * 0.5) * (1 + this.night * 0.7) * mixed(1, SHADE.exposure, s), 1, mixed(1, SHADE.contrast, s) * (1 - this.night * 0.5)]; this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i] * wide[i] * mixed(1, by[i], k); });
     if (!f) return; f.corners.node.value = f.corners.own * mixed(1, DAY.corners, k); if (f.glow) f.glow.node.value = f.glow.own * mixed(1, DAY.glow, k); if (f.glowFrom) f.glowFrom.node.value = mixed(f.glowFrom.own, DAY.glowFrom, k);
     for (const q of ['shadow', 'light'] as const) (f[q].node.value as THREE.Vector3).copy(f[q].own).lerp(DAY[q], k);
   }
