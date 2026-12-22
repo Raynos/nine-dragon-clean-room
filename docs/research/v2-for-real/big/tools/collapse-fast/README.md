@@ -237,3 +237,13 @@ Only drawn on request. A film costs far more than the test itself.
   line between two blocks goes to one of them by a fixed but arbitrary rule, and
   in a long collapse that can change which pieces go in the end.
 - It stops after 60 rounds (`--rounds`), and says so if things still moved.
+
+## What falls first, and is it real
+
+- `python causes.py ALL_FOLDER OUT` lists the first causes of every fall in a city, by building, and what became of each since the run before. `WIND=0` before it leaves the wind out: what falls then is certain. Use one OUT for each setting.
+- `python lines.py ALL_FOLDER OUT [fine=1]` reads whole cuts through walls, columns and beams at the first loads. `python lines.py` alone checks it against sums by hand.
+- `python blocksizes.py` shows how the tester's verdict on simple walls changes with the size of the blocks. Right is 100% of the sum by hand; a plain wall comes down at 100, 60, 51 and 43% of it in blocks of 6, 3, 2 and 1 m.
+
+A whole line changes no verdict. Over 100% the overload is real. Under it the overload is a peak in one place; that puts the fall in doubt, and never says that the piece stands.
+The ten traps of such a sum are listed at the top of `lines.py`, each with what was done about it. Not covered: a cut close under a point load, and bending out of a wall's face where blocks are longer than four thicknesses.
+Not judged at all: floors on columns, footings, walls whose openings don't stand over each other, whole buildings, brick, stone, rock, pins, rests, bolts, buckling and punching.
