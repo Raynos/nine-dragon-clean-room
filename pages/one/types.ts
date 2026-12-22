@@ -58,6 +58,7 @@ export interface Story {
 }
 /** the one game of a place. There is no other */
 export interface Game extends Place, Story {
+  /** the caption that is up, by the name of its voice ('m2/station.forty'); null: none */ readonly saying?: string | null;
   /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;
   /** where feet find their way; null on a roof that rides. Ground has changed: ways.look(box) */ readonly ways: Ways | null;
   /** as its mission calls the place */ readonly id: string; readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera;
@@ -83,7 +84,7 @@ export interface Cue extends Start<Game> { /** the same as `place` */ game: Game
 export type Beat = (c: Cue) => Playing | Promise<Playing>;
 
 /** whom a place's game tells what happens: the page */
-export interface Told { readonly story: Story; readonly line: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
+export interface Told { readonly story: Story; readonly line: string | null; /** as Game.saying */ readonly saying?: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
 /** what a place that brings its own game gets: the one screen (a scene may be the light's of this page: `screen.scene(id, parts, phone, drift)`, or one of its own), the one input, and whom to tell */
 export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; readonly camera: THREE.PerspectiveCamera; /** the scanned surfaces, the dirt and the rooms behind the panes: loaded already */ readonly wear: Wear; scene(id: string, parts: PlaceParts, phone: boolean, drift: Drift): Promise<{ readonly scene: THREE.Scene; readonly light: OneLight }> }; input: Input; told: Told; drift: Drift }
 /** what the page itself uses of a place's game. `tick`: one step of the rules, `still` while he may do nothing; `draw`: one picture, `between` of the way from the last tick to the next */

@@ -77,6 +77,7 @@ export class OneGame implements PlayedGame {
   private head: Worn | null = null;
   hat(whole: boolean): void { this.head?.hat(whole); }
   get line(): string | null { return this.told.line; }
+  get saying(): string | null { return this.told.saying ?? null; }
   get hand(): FightControls { return this.input; }
 
   put(mark: string | Mark): void {
@@ -101,8 +102,16 @@ export class OneGame implements PlayedGame {
   show(name: string, how: string): boolean { const { states } = this.parts; return !!states && states.show(name, how) !== false; }
   wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }
 
-  /** so far under the roof he is gone (m): nobody watches him fall for eight seconds */
-  private falls(): void { const { deck, hero } = this; if (deck && !hero.dead && !hero.grounded && !hero.hook && hero.pos.y < deck.point(0, 0).y - UNDER) hero.die(hero.drop); }
+  /** So far under the roof he is gone (m): nobody watches him fall for eight seconds. And a fight on the roof does not find him on the platform behind
+   *  the car or in its cabin: after three seconds there he stands on the roof again, as far from the men as it goes */
+  private falls(): void {
+    const { deck, hero, fight } = this; if (!deck || hero.dead) return; const y = deck.point(0, 0).y;
+    if (!hero.grounded) { if (!hero.hook && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
+    this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < 3) return; this.low = 0;
+    const men = fight.foes.filter((f) => f.alive), far = (z: number): number => { const p = deck.point(0, z); return Math.min(...men.map((f) => Math.hypot(f.pos.x - p.x, f.pos.z - p.z))); };
+    const z = [-4.5, -2.5, 0, 2.5, 4.5].sort((a, b) => far(b) - far(a))[0], at = deck.point(0, z); at.y += 0.04; this.put({ at, facing: hero.facing });
+  }
+  private low = 0;
   /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
