@@ -140,6 +140,29 @@ same test, 3DMark Steel Nomad Light, all from Notebookcheck, read on 22 December
 - The earlier "five times slower" was a guess about an iPhone (`docs/v2/SPIKE-WEBGPU.md`).
 - **The target:** 60 on a chip 3.4 times slower needs about 4.9 ms of the chip here, against 9.7 today.
 
+### The people of the deep street (R1)
+
+Quiet window, 22 December 2026, 09:21 to 09:25. All states are open at once and stand still, and are
+measured by turns, 8 and 9 rounds, at 1920 x 1200. "Picture" is one picture alone, drawn and then
+waited for: the middle of the rounds, in milliseconds. "Chip" is that without the processor's share.
+
+| Street                          | Picture | Lowest-highest | Processor | Chip |
+|---------------------------------|--------:|---------------:|----------:|-----:|
+| New bodies (2fd994af)           |    11.8 |      11.6-11.9 |       1.9 |  9.9 |
+| Before (0317232d)               |    11.9 |      11.6-12.5 |       2.0 |  9.9 |
+| Simpler skin (`&lite=1`)        |    11.2 |      10.9-11.6 |       1.9 |  9.3 |
+| Nobody (`&empty=1`)             |     8.3 |        8.2-8.5 |       0.8 |  7.5 |
+| New bodies, second batch        |    12.2 |      11.8-13.3 |       1.9 | 10.3 |
+| 6 bodies, the others as figures |    10.5 |      10.3-11.2 |       1.5 |  9.0 |
+| No bodies, all as figures       |     9.6 |        9.4-9.8 |       1.3 |  8.3 |
+
+- **All the people cost 2.4 ms of the chip and 1.1 of the processor.** About 2.0 of the chip's is what
+  23 bodies cost more than figures in their place.
+- The new bodies cost the same as those before. The simpler skin saves 0.6 ms, in every round.
+- **The empty street alone needs 7.5 ms of the chip, and the target is 4.9 for everything.**
+- Beside it: one Python on one core, an iPhone simulator, load 13 falling to 10. The chip's work and
+  the processor's overlap a little, so "chip" is good to a few tenths.
+
 ### The walk page (B8c, B8d)
 
 In the window, load 6 to 9.
