@@ -214,6 +214,26 @@ it('tells a run that holds more than twice what it asked for, and stops it above
   expect([much.exitCode, much.signalCode, fine.exitCode, fine.signalCode]).toEqual([null, null, null, null]);
 }, 60_000);
 
+it('keeps the time already waited for a run that is ended while it waits and started again under the same name', async () => {
+  start('a', 'strength', 7); expect(await until(() => isIn().length === 1)).toBe(true);
+  const b = start('b', 'strength', 6); expect(await waits('b, process')).toBe(true); const came = (run: ChildProcess) => JSON.parse(readFileSync(join(folder, `${run.pid}.json`), 'utf8')).came, was = came(b);
+  start('c', 'strength', 6); expect(await waits('c, process')).toBe(true); b.kill('SIGKILL'); await wait(3);
+  const again = start('b', 'strength', 6), other = start('d', 'strength', 6); expect(await waits('b, process')).toBe(true); expect(await waits('d, process')).toBe(true);
+  expect(came(again)).toBe(was); expect(came(other)).toBeGreaterThan(was + 3);
+}, 60_000);
+
+it('begins again with a newer room.py while it waits, and keeps its place', async () => {
+  const own = join(folder, 'room.py'), text = readFileSync(ROOM, 'utf8'); writeFileSync(own, text);
+  const a = start('a', 'strength', 7); expect(await until(() => isIn().length === 1)).toBe(true);
+  const b = spawn('python3', ['-I', own, 'run', '--gb', '6', '--kind', 'strength', '--what', 'b', '--', '/bin/sh', '-c', 'echo "in b"; exec sleep 60'], { env: env() }); runs.push(b);
+  for (const out of [b.stdout, b.stderr]) out.on('data', (some) => log.push(...String(some).trim().split('\n')));
+  expect(await waits('b, process')).toBe(true); const entry = () => JSON.parse(readFileSync(join(folder, `${b.pid}.json`), 'utf8')), came = entry().came;
+  writeFileSync(own, 'this is ( no program'); await wait(4); expect(list()).toMatch(/waits .*b, process/);
+  writeFileSync(own, text.replace("print(f'{how}, after", "print(f'newer: {how}, after")); await wait(4); expect(entry().came).toBe(came);
+  a.kill('SIGKILL'); expect(await until(() => isIn().includes('b'))).toBe(true);
+  expect(log.some((line) => line.startsWith('newer: In'))).toBe(true); expect(entry().state).toBe('in');
+}, 60_000);
+
 it('lets a waiting run ask for less and keep its place', async () => {
   start('a', 'strength', 7); expect(await until(() => isIn().length === 1)).toBe(true);
   const b = start('b', 'strength', 6); expect(await waits('b, process')).toBe(true);

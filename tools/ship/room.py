@@ -17,6 +17,7 @@ somebody has waited 25 minutes or the whole city waits. Beside a whole city that
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
+Who ends while waiting and starts again within ten minutes under the same name keeps the time already waited.
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
@@ -98,6 +99,22 @@ def browsers():
         place = re.search(r' ROOM_PLACE=(\d+)(?: |$)', line)
         if 'agent-browser' in line: out[int(line.split()[0])] = (int(place[1]) if place else 0, pids[line.split()[0]])   # (an old number may be somebody else's by now)
     return out
+
+
+def leavers(at, some, take=None):
+    """Who waited at the last look and is gone now without having got in? Kept for ten minutes, by name, with the time it had come.
+    `take`: a name that starts again; gives back that time, once. In files of its own: waiters of an older room.py clear entries too."""
+    path = os.path.join(at, 'left.txt'); now = time.time()
+    try:
+        with open(path) as f: waited, gone = json.load(f)
+    except (OSError, ValueError): waited, gone = {}, []
+    here = {str(o['pid']) for o in some}
+    gone = [g for g in gone if now - g[2] < 600] + [[what, came, now] for pid, (what, came) in waited.items() if pid not in here]
+    found = min((g for g in gone if g[0] == take), key=lambda g: g[1], default=None)
+    if found: gone.remove(found)
+    with open(path + '.new', 'w') as f: json.dump([{str(o['pid']): [o['what'], o.get('began', o['came'])] for o in some if o['state'] == 'waits'}, gone], f)
+    os.replace(path + '.new', path)
+    return found[1] if found else None
 
 
 def entries(at, ps):
@@ -311,6 +328,18 @@ def take(pid, *how, **more):
     os._exit(0)
 
 
+OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
+
+
+def renew():
+    """Has this file changed? Then the waiter begins again with the new one, keeps its place, and follows the same rules as all others."""
+    try:
+        if os.stat(OWN).st_mtime_ns == BORN: return
+        with open(OWN) as f: compile(f.read(), OWN, 'exec')
+    except (OSError, SyntaxError, ValueError): return
+    sys.stdout.flush(); sys.stderr.flush(); os.execv(sys.executable, [sys.executable, '-I', OWN, *sys.argv[1:]])
+
+
 def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     """waits, and says whether it took a place (False: it is part of a run that has one)"""
     at, ps = folder(), programs()
@@ -320,6 +349,9 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
+        waited = next((o for o in some if o['pid'] == pid and o['state'] == 'waits'), None)
+        if waited: one = {**waited, 'by': os.getpid(), 'low': True}                        # (it has only begun again with a newer room.py)
+        else: one['came'] = leavers(at, some, one['what']) or one['came']                     # (ended while it waited, and started again under the same name)
         write(at, one)
     said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
     def enter(how, **more):
@@ -327,14 +359,15 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
         one = {**one, 'state': 'in', 'since': time.time(), **more}; write(at, one)
         if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
         return True
-    came = one['came']
+    came = one.get('began', one['came'])
     while True:
+        renew()
         with locked(at):
             ps = programs()
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
             if with_starter and starter > 1 and ps[pid][0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
-            some = entries(at, ps); city = city_now(at) and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
+            some = entries(at, ps); leavers(at, some); city = city_now(at) and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
             left = disk(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o))), key=lambda o: (city and of(o) == 'types', order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)

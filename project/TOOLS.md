@@ -19,6 +19,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   test gets a turn, by turns the smallest and the checker's oldest (3 GB at most; keep it under 4
   minutes), unless somebody has waited 25 minutes. The checker's are known by their name: it begins
   "the checker" or "tests: checker".
+- **Starting again:** a run that is ended while it waits, and started again within ten minutes under
+  exactly the same name, keeps the time it had already waited. When the rules here change, whoever
+  waits takes them over by itself.
 - **Passing:** when the first in line has not fitted for 3 minutes, others that fit may go in, until
   it has stood first for 15. Nobody passes the whole city.
 - **Beside a whole city that asked for 15 GB or more** no test goes in, except by the small door: 1.5 GB at most, two at a time.
