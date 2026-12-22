@@ -221,10 +221,14 @@ at its ends are 1.0 m instead of 0.62, its two long ones 0.8 instead of 0.4. The
 grew outward only, so the stair keeps its 5.78 by 5.20 m, and the floors end at
 their faces. Before, the shelter fell when the house came down, because the two
 walls it hangs on gave way. The rooms beside the core lose 38 to 40 cm.
-**Not firm.** With the floors cut in three and 1.5 times the blow, two landings of
-the stair (floors 4 and 5) fall in the first fall; the shelter stands. With them
-cut in five and three flights 10 cm wider, 4 blocks of the terrace
-(`d.terrace.top4`) fall in the second: it was drawn into the block's raft.
+**Not firm.** The landings of floors 4 and 5 do not hold in the first fall. They
+break in the game's own sum at 1 and 1.5 times the blow, and in the tester's with
+the floors cut in three. The shelter stands in both. So nobody may say yet that
+the stair up to the shelter holds.
+**The street slab beside it** (`d.terrace.top4`) and the top of its wall end 11 cm
+before the block's raft. They stood 0.8 m in it, and 4 blocks of the terrace fell
+in the second fall with the floors cut in five and three flights 10 cm wider.
+With the gap the terrace loses none in that run.
 
 **The hatch on floor 4** (M6) is a corner left out of the landing by the well, 1.44
 by 1.47 m, for a platform on a rope. It has a low frame on one side and a shut
@@ -233,11 +237,10 @@ the usual 0.80 m it bent at 90%; now nothing there is over 85%.
 
 **The shelter on floor 6** (M6) is a small room of concrete beside the stair,
 2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
-50 cm thick. In the storm nothing falls. The landing stops 3 cm short of wall d
-and does not rest on it, though it was meant to; the storm counted it without.
+50 cm thick. In the storm nothing falls. It now
+reaches wall d and is cast to it; until 22 December it stopped 3 cm short.
 Whether shelter, stair and landing hold when the house comes down in the first
-fall is open: the first answer was withdrawn on 22 December, because its files
-counted floors as cast to the walls. He leaves by the short cut from the shelter
+fall is open, see above. He leaves by the short cut from the shelter
 down to floor 5, not over the landing.
 
 ### Mends that are worked out and not drawn
