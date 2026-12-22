@@ -75,6 +75,10 @@ describe('what a mission brings him', () => {
     visit.earner.take({ xp: toNext(4) + 200, coins: 0 }); falls(man()); run(1); expect(haul.level).toBe(5); expect(says()).toContain('Level 5 for this mission'); expect(notes.some((n) => n.type === 'level')).toBe(false);
     ends(visit, 'm4'); run(1); const said = notes.filter((n) => n.type === 'level').map((n) => (n as { level: number }).level); expect(said.length ? said.at(-1) : Number(/\d+/.exec(says().at(-1)!)![0])).toBe(visit.earner.person.level);
   });
+  it('lays the named thing a story pays before him, once, and it is still his after the page has closed', async () => {
+    const s = shelf(), { visit, haul, run } = await open('m3', s); expect(haul.reward('no-such-thing')).toBe(false); expect(haul.reward('steel-shoulder-plate')).toBe(true); expect(haul.reward('steel-shoulder-plate')).toBe(false); run(1);
+    const has = (v: Visit): number => [...Object.values(v.gear.worn), ...v.gear.bag].filter((i) => i?.base === 'steel-shoulder-plate').length; expect(has(visit)).toBe(1); visit.keep(); const again = await open('m3', s); expect(has(again.visit)).toBe(1); expect(again.haul.reward('steel-shoulder-plate')).toBe(false);
+  });
   it('tells him of a level that came with the end of a mission where he stands next, and once', async () => {
     const s = shelf(), v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get('m1')!); void h; ends(v, 'm1'); v.keep(); expect(v.earner.person.level).toBe(2);
     const street = async (): Promise<number[]> => { const after = new Visit(new City(s), s), x = new Haul(after, { ...after.quests.book.get('m1')!, id: 'city', level: 1 }), r = await ring({ level: 1 }), said: number[] = []; x.on((e) => { if (e.type === 'level') said.push(e.level); }); x.free = true; x.joins(r.fight); for (let i = 0; i < 300; i++) x.tick(1 / 60); expect(x.level).toBe(2); after.keep(); return said; };

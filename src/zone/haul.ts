@@ -8,7 +8,7 @@ import { SKILLS, TECHNIQUES } from '../combat/skills';
 import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
 import type { Foe } from '../foes/foe';
-import { better, drop, salvage, slotOf, stow, wear, wornOf, type Gear, type Item, type Slot } from '../game/items';
+import { better, canDiscard, drop, type Gear, type Item, reward, salvage, type Slot, slotOf, stow, wear, wornOf } from '../game/items';
 import { foePay, MAX_LEVEL, toNext } from './pay';
 import beatPart from './parts/beat';
 import type { Quest } from './quest';
@@ -102,6 +102,8 @@ export class Haul {
   }
   /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */
   finds(item: Item, at: Vec): void { const what: Fallen = { id: ++this.ids, item, from: { x: at.x, y: at.y + 1, z: at.z }, at: this.lies(at), t: 0 }; this.fallen.push(what); this.tell({ type: 'fell', what }); }
+  /** the named thing that a story pays (`pays` in its file): before his feet, once and never again. False: there is no such thing yet, or he has had it */
+  reward(name: string): boolean { const { fight, visit: { gear } } = this, item = fight && reward(gear, name); if (!item) return false; this.finds(item, fight.hero.pos); this.soon(); return true; }
   /** a thing for good work, before his feet */
   prize(): void { const { visit: { gear }, fight, rng } = this; if (!fight) return; const { item, parts } = drop(rng, gear, { level: this.shown, rank: 'elite' }, this.shown, false, NOT_YET, true); gear.parts += parts; if (item) this.finds(item, fight.hero.pos); }
   /** for something else than a foe: a contract */
@@ -138,6 +140,6 @@ export class Haul {
   private sweeps(): void { for (const x of [...this.fallen]) this.takes(x); }
   private takes(x: Fallen): void {
     const i = this.fallen.indexOf(x); if (i < 0) return; this.fallen.splice(i, 1); const { gear } = this.visit, { item } = x, bare = !gear.worn[slotOf(item)], is = better(item, gear, this.shown) > 0, bag = stow(gear, item);
-    const on = bag && bare && wear(gear, item.id); if (on) this.dress(); this.soon(); this.tell({ type: 'took', item, how: on ? 'worn' : bag ? 'bag' : 'parts', better: is });
+    const on = bag && bare && wear(gear, item.id); if (on) this.dress(); this.soon(); this.tell({ type: 'took', item, how: on ? 'worn' : bag || !canDiscard(item) ? 'bag' : 'parts', better: is });
   }
 }

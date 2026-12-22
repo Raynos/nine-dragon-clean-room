@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { RULES } from '../../src/combat/data';
-import { newGear, PERKS, perkOf, stow, UNIQUE_REWARDS, wear, wornOf, type RewardId } from '../../src/game/items';
+import { newGear, PERKS, perkOf, stow, UNIQUE_REWARDS, wear, wornOf } from '../../src/game/items';
 import { M } from '../../src/metrics';
 import { ring, type Ring } from './ring';
 
-function wearReward(r: Ring, id: RewardId, usePerk = true): void {
+function wearReward(r: Ring, id: keyof typeof PERKS, usePerk = true): void {
   const gear = newGear(), item = { id: gear.next++, ...UNIQUE_REWARDS[id] };
   expect(stow(gear, item)).toBe(true); expect(perkOf(item)).toBe(PERKS[id].text);
   expect(wear(gear, item.id)).toBe(true);
@@ -66,7 +66,7 @@ it('conducts a charged crossbow bolt through an extra wet target only with the A
 });
 
 it('insulates shock and heat separately and visibly reduces shoves in the Conductor Coat', async () => {
-  const damaged = async (element: 'heat' | 'shock', prize: RewardId) => {
+  const damaged = async (element: 'heat' | 'shock', prize: keyof typeof PERKS) => {
     const r = await ring({ level: 6 }), [f] = r.face(['cleaver_boy'], 1.8);
     wearReward(r, prize);
     const chop = { ...f.kind.attacks.find((a) => a.id === 'chop')!, knock: 7, element };
