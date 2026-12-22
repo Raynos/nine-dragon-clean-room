@@ -32,8 +32,11 @@ const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue
 };
 
 // ---------------------------------------------------------------- 1. the stair street
+const beforehand = (made: Promise<unknown> | undefined): void => { made?.catch((e: unknown) => { console.warn('not made beforehand:', e); }); };
 export const oneStair: Beat = told('one-stair', {
-  async sets({ game, fresh }) { if (fresh) game.put('start'); door(game, 'up'); const folk = Folk.of(game), h = game.hero.pos; folk.only('yun', 'peng'); folk.put('yun', h.x - 1.3, h.z - 0.5, 0.9); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); await street(game); void folk.readies('big', 'left', 'right').catch((e: unknown) => { console.warn('not made beforehand:', e); }); },
+  async sets({ game, fresh }) { if (fresh) game.put('start'); door(game, 'up'); const folk = Folk.of(game), h = game.hero.pos; folk.only('yun', 'peng'); folk.put('yun', h.x - 1.3, h.z - 0.5, 0.9); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); await street(game); 
+    // (while they talk, the bodies of the fight and of the climb are made: all in one picture they are a jolt of a second and a half)
+    const gang: Record<string, number> = {}; for (const [k] of GANG) gang[k] = (gang[k] ?? 0) + 1; beforehand((async () => { await game.readies?.(gang); await folk.readies('big', 'left', 'right'); })()); },
   lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: -1, off: 2.3 }),
   then: (game) => Folk.of(game).after('yun', 2.4, -1.2),
 });
@@ -112,7 +115,7 @@ export const goodEvening: Beat = told('good-evening', {
 /** (his fight brings his own body: the standing one goes) */
 export const alone = (fight: Beat): Beat => async (c) => { const { game } = c; Folk.of(game).only(); door(game, 'up'); await street(game); const p = await fight(c), stop = p.stop.bind(p); return Object.assign(p, { stop() { stop(); } }); };
 export const oneStep: Beat = told('one-step', {
-  async sets({ game, fresh }) { if (fresh) game.put('sill'); stops(game); door(game, 'lies'); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', 0, -0.12, 0, 0); await street(game); if (!fresh && dist(game.hero.pos, at(0, 0)) > 2.6) game.put('sill'); },
+  async sets({ game, fresh }) { if (fresh) game.put('sill'); stops(game); door(game, 'lies'); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', 0, -0.12, 0, 0); await street(game); /* (for the last fight: five at a time) */ beforehand(game.readies?.({ cleaver: 5, docker: 2 })); if (!fresh && dist(game.hero.pos, at(0, 0)) > 2.6) game.put('sill'); },
   lens: ({ game }) => beside(game.hero.pos, at(0, -0.12), { off: 2.4, side: 1, high: 0.9, look: 1.3 }),
 });
 /** past him, over the old door, and through the hall to where it is dark */
