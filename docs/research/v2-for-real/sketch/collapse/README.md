@@ -1,0 +1,182 @@
+# stand
+
+Tests which parts of a city stand and which fall. A city is a list of pieces
+(houses, slabs, stairs, columns, cables, ground) in JSON. The answer says what
+falls, when and why, and how hard everything else works. It is the fast version
+of an older Python tester. macOS on Apple silicon,
+C++, nothing to install but the Xcode command line tools.
+
+```
+./build.sh
+./stand check city.json --report out.json
+./stand blast city.json --at x,y,z --radius 8
+./stand path  city.json piece-id
+```
+
+It runs at background priority on at most 4 threads (`--threads`,
+`--foreground`) and ends with 0 if the city stands, 1 if something falls, 2 if
+the input cannot be read. `./stand --help` lists the rest.
+
+From Python, with the same input as a dict:
+
+```python
+import stand
+r = stand.run(city, blast=((10, 4, 0), 8))
+r.summary()['fell'], r.report(), r.near_miss, r.odd, r.err
+```
+
+An answer is kept in `~/Library/Caches/stand-collapse` under a hash of the
+city, the question and the program, so asking again costs nothing. `--again`
+works it out afresh. The last 60 answers are kept.
+
+## The input
+
+```json
+{"name": "a deck", "base": -10, "wind": 1, "edge": 250,
+ "pieces": [
+  {"id": "rock", "kind": "ground", "mat": "rock",
+   "foot": [0, -10, 0], "size": [100, 10, 100]},
+  {"id": "leg", "kind": "column", "foot": [0, 0, 0], "size": [1, 8, 1]},
+  {"id": "deck", "kind": "slab", "top": [0, 8.4, 0], "size": [4, 0.4, 4]}],
+ "joints": [{"a": "deck", "b": "leg", "type": "fixed"}]}
+```
+
+Metres and kN, y up. `base` is the underside of the world, `wind` 1 a full
+typhoon, `edge` half the width of the world.
+
+- Upright pieces: `foot`, `top` or `mid` (middle of the underside, the top face
+  or the whole), `size` [x, height, z], and `yaw` in degrees.
+- Long pieces: `from`, `to` and `size` [width, depth]. The line is the middle of
+  the top face. A cable has one size, its thickness. An arch also has a `rise`.
+- Kinds: ground, foundation, column, wall, retaining, slab, beam, stair, bridge,
+  truss, arch, cable, shell. A shell is a whole building, mostly air.
+- If wanted: `mat`, `live` (kPa of people), `weight` (kN a cubic metre),
+  `strength`, `cell` (biggest block), `anchor` (bolted to rock).
+- `"firm": true` on ground makes it immovable, to test part of a city alone.
+
+Pieces join if they touch or are within 10 cm:
+
+- same group, or no group: cast together
+- different groups, one on the other: rests, and can lift, slide and tip
+- different groups, side by side: not joined
+- bridge, truss, stair: rests on bearings, pinned where an end meets a side
+- `joints` says otherwise: fixed, pin, rest, none or anchor
+
+To hang one thing from another you must say fixed or pin. `build.py` helps to
+write cities, and `cases.py` and `known.py` are full of small ones.
+
+## How it works
+
+Every piece is cut into stiff blocks joined by springs. Each round finds the
+push in every joint under weight and wind, breaks what is over its limit, drops
+what has no way to the ground, lands the rubble, and goes round again until
+nothing moves. Limits: crushing, tearing, sliding, bending, buckling, tipping,
+swaying over, sagging more than a metre.
+
+What makes it light:
+
+- The ground does not move, so buildings that meet only at the ground are
+  separate sums. Each is solved again only if something in it changed.
+- Limits are looked at again only where the loads changed.
+- One thread a structure. Apple's solver takes every core it can, and burns
+  about twice the time to finish a third sooner.
+- Everything is in one compiled program, with no Python in the rounds.
+
+Tried and dropped, because they cost more than they saved: solving step by step
+with coarser copies of the city (did not settle), and correcting the last exact
+solve instead of making a new one (7 to 20 steps where 1 or 2 would pay).
+
+## Against the old tester
+
+CPU seconds, wall seconds and peak memory on an 18-core M5 Pro. The old tester
+had 12 threads, the new one 4.
+
+| City                      | Old                    | New                    |
+|---------------------------|------------------------|------------------------|
+| 64 frames, one blown up   | 21.5 s, 10.7 s, 0.4 GB | 1.1 s, 0.7 s, 0.2 GB   |
+| Whole game city, plain rc | 89.5 s, 12.7 s, 2.4 GB | 24.0 s, 24.3 s, 2.1 GB |
+| Whole game city, strong   | 333.6 s, 66.8 s, 1.9 GB| not yet rerun          |
+
+- A city of separate buildings needs about 20 times less work, because only the
+  damaged building is solved again.
+- The present game city is one lump of 67,000 blocks, and there the new tester
+  does no less work. It costs less because it uses one thread a structure. Held
+  to 4 threads, the old one took 37.1 s and 13.0 s on the plain rc city. The new
+  one takes longer by the clock on such a lump.
+- An unchanged city is answered from the cache, for nothing.
+
+The answers:
+
+- 65 small cities (planted junk and sound twins, blown-up towers, blocks and
+  streets, 36 frames): the same blocks fall in the same rounds, loads within
+  0.7 per cent.
+- Whole game city, plain rc: the same blocks fall (all of them), first loads the
+  same to 0.01 per cent.
+- 64 frames, one blown up: 1,196 blocks fall instead of 1,195. The old tester
+  solves the whole city as one, so a deck turning on its edge in one building
+  delays the sum in all the others. `--together` copies that and then matches
+  block for block. The new way is right: buildings that do not touch should not
+  affect each other.
+- Whole game city, strong: the same loads at the start, but in a first run 795
+  of 69,202 blocks differed after 60 rounds, with both testers still moving. The
+  cause, traced on a piece of that city, was rubble falling exactly on the line
+  between two blocks: each tester gave it to a different one. Neither was right.
+  The new tester now chooses as the old one does, and that piece matches in
+  every round. The whole city has not been compared again since.
+
+## What is left
+
+- It has not yet been compared on the new city itself: `realcity.py` in the work
+  folder does that, part by part.
+- A lump of tens of thousands of blocks still takes an exact solve of the whole
+  lump every round, about 1 CPU second each. Nothing tried made that cheaper.
+  Fewer, bigger pieces would.
+- 60 rounds are not enough for the strong game city. Use `--rounds 400`.
+- Films were tried on one small tower only.
+
+## Should designers switch now?
+
+Yes for checks of separate buildings, blasts and quick repeats, through
+`stand.py`. Before passing the whole new city on it, run both testers on that
+city once and compare.
+
+## Checks
+
+```
+python check.py          every check, about 10 s; needs numpy
+python check.py stair    only those with "stair" in the name
+```
+
+It plants junk that must fall, each beside a sound twin that must stand: houses
+stepping out past their foot, decks on sticks or on one edge, floating blocks,
+rings of decks that hold up only each other. Then it compares seven results
+with sums done by hand, blows holes in towers, and tests the program itself.
+
+## Pictures
+
+```
+./stand blast city.json --at 10,4,0 --state run.bin
+python film.py city.json run.bin out.jpg --load
+RAPIER=node_modules/@dimforge/rapier3d-compat \
+  python film.py city.json run.bin out.mp4 --blast 10,4,0,8
+```
+
+Only drawn on request. A film costs far more than the test itself.
+
+## What it cannot do
+
+- It is a check for game design, not engineering. Nothing here says a real
+  building is safe.
+- No earthquakes, fire, water or slow settling. Wind is a steady push from four
+  sides.
+- Blocks are stiff and only their joints give, so a thin plate is as good as its
+  blocks are small. `cell` on a piece sets their size.
+- Falling is judged by loads, not by motion. Rubble lands straight below, or to
+  one side of what tips. The films move the pieces, but decide nothing.
+- `--coarse 2` cuts shells into bigger blocks. It is quicker and rougher: use it
+  to look for trouble, not to pass a city. It cannot merge pieces, so a city
+  already made of small cubes gains nothing.
+- Close to a limit a hair's difference decides. Rubble that falls exactly on the
+  line between two blocks goes to one of them by a fixed but arbitrary rule, and
+  in a long collapse that can change which pieces go in the end.
+- It stops after 60 rounds (`--rounds`), and says so if things still moved.

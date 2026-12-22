@@ -164,3 +164,8 @@ a still from a big film, and less painted than the earlier mockups.
   that minute, and Zhen stopped him inside it. He was right, and it would have
   worked. In M20 the city makes that same dark by choice.
 - The market sign stays 市 to the end of the main story.
+
+## Language of the shows (22 December)
+
+- Uncle Shing's shows are in English, because the player must follow them. The jingle
+  "晚安" and the station announcements stay Chinese.

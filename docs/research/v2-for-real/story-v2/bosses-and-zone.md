@@ -404,8 +404,8 @@ nothing beyond his own light, and everything beyond it can see him.
 - **Three. The windows.** No lamps at all. But there is oil in the houses.
   Light a lamp in somebody's window, and he has to go and see. It is his
   street. Each one shows him against it for a moment. By the end five windows
-  are lit, side by side, for the first time in a year. He has stopped fighting,
-  and is looking at them.
+  are lit, side by side, for the first time in nearly a year. He has stopped
+  fighting, and is looking at them.
 
 **What the player learns.** His own light gives him away. Leave it somewhere,
 and it works for him.
@@ -532,9 +532,9 @@ twenty-six voices answer, and then it happens.
 
 | He calls         | What comes, a second later                      |
 |------------------|-------------------------------------------------|
-| 起鑊! Woks!      | fire a metre high, all down the range side      |
-| 滾湯! Behind!    | two men at a run with forty litres of stock     |
-| 上碟! Plates!    | the aisle fills, and he comes through with both |
+| 大火！ Fire!     | fire a metre high, all down the range side      |
+| 熱湯！ Hot soup! | two men at a run with forty litres of stock     |
+| 上菜！ Plates!   | the aisle fills, and he comes through with both |
 |                  | cleavers                                        |
 
 - **One. The orders.** One call at a time. The player learns three words of
@@ -576,7 +576,7 @@ cold dishes in the dark, and nobody sends one back.
 >
 > **Kwok:** She paid for the plates. Both of them. She'd counted.
 
-*Each retry:* "Wipe that down. Woks. Again."
+*Each retry:* "Wipe that down. Fire. Again."
 
 ## Yeung, the Four Towers
 
@@ -1266,7 +1266,8 @@ the way.
 - *Lose:* the padlock. People carry water up from two rings below.
 - *Walk on:* a chalk line down the middle of the landing. It gets repainted.
 
-**3. Last Boat Up** *(7–9, Riverside, before the end of M9).* People say the
+**3. Last Boat Up** *(7–9, Riverside, between M8 and the end of M9).* The way
+down is the burial stair, and it opens at the end of M8. People say the
 riverside is next, so the families on the boats are having their boats winched
 up the rock, one at a time. *Warning:* a hull going past a window. *The
 trouble:* hook men want the engines out of them. Hold the stair and the winch
@@ -1278,10 +1279,16 @@ until the sixth boat is up.
 - *Walk on:* the winch jams. One boat stays half way up, with a ladder to it.
 
 **4. The Lamp Line** *(10–12, Black Streets, after M12).* People from the
-station come up to look for anyone who was left behind. They set down a lamp
-every ten metres, so that they can find the way back. *Warning:* a string of
-small lights in a street that should be black. *The trouble:* hook men and lamp
-breakers want the dark. If three lamps in a row go out, the search turns round.
+station come up to fetch what they couldn't carry, and to look for anyone who
+was left behind. They set down a lamp every ten metres, so that they can find
+the way back. *Warning:* a string of small lights in a street that should be
+black. *The trouble:* hook men and copper thieves are stripping the same street,
+and don't want to be seen. They smash the lamps from a distance. If three lamps
+in a row go out, the search turns round.
+
+*Not to be confused with* Sau and her four in side story 15. They put lamps out
+to save people, by hand, in a bucket, in one lane where the gas burns. They wear
+wet scarves. Nobody in this event does.
 
 - *Win:* a tick in white paint on every door, to the end of the street. They
   found four people and a dog.
@@ -1310,14 +1317,16 @@ take it in the middle, over the drop, with both ends shooting.
 - *Lose:* the price on the posters goes up.
 - *Walk on:* everybody has a new coat.
 
-**7. Runaway** *(19–20, Engine Row).* No fighting. With nothing to drive, a
-wind engine races, and one has torn its brake. *Warning:* a howl that keeps
-climbing. *The trouble:* up the mast in the gusts with a rope, and get it round
-a blade as it comes by. Then help the keepers hold it.
+**7. Runaway** *(19–20, the roof of a rich tower).* No fighting. The storm has
+cut off the four engines on the rich towers. Each had one cable and one switch,
+so now it has nothing to drive, and it races. One has torn its brake.
+*Warning:* a howl that keeps climbing. *The trouble:* up the mast in the gusts
+with a rope, and get it round a blade as it comes by. Then help the keepers hold
+it.
 
 - *Win:* it stands with one blade straight up, like a flagpole. There is a flag
   on it.
-- *Lose:* it has thrown its blades into the lake. A bare mast.
+- *Lose:* it has thrown its blades. A bare mast on the best roof in the city.
 - *Walk on:* it goes on turning, day and night. You can hear it from the
   square.
 
@@ -1400,8 +1409,10 @@ and three in each share take something away from the boss.
 
 Nearly everybody is waiting. Nine thousand people went, and each left someone
 behind. Nobody has noticed because every sign says they arrived: the lift goes
-up full, a new floor lights, shadows move on the curtains (Fei), and letters
-get answers (Hui, in side story 11). And everyone is "next week" themselves.
+up full, a new floor lights, shadows move on the curtains (Fei), and the post
+brings an answer. The company's letter room burns what comes up and sends back a
+printed one, the same for everyone. On one old postman's round it is a real
+letter (Hui, in side story 11). And everyone is "next week" themselves.
 
 *One gap.* This city has telephones. Shing tells people to ring their mothers,
 and in M9 a man says his wife "never even rang". He would have rung her.
@@ -1445,14 +1456,16 @@ fans back as well.)
 **4. How many people are still down there on the last night?**
 
 All of them. Forty thousand live in the lower city. Nobody was ever moved up.
-Nine thousand are at the station, and thirty-one thousand are in the dark
-streets above it, with about a day of air. So when Zhen offers to carry up ten
-thousand more, she is offering to leave thirty thousand. *The player can't do
-that sum, because nobody has said the number.*
+By then the riverside has gone down too, so fourteen thousand are at the
+station. Twenty-six thousand are shut in the dark above it, with less than a day
+of air. So when Zhen offers to carry up ten thousand, she is offering to leave
+sixteen thousand. *The player can't do that sum, because nobody has said the
+number.* The counts are in `FOUNDATIONS.md`, part 2.
 
 **Fix, M20, step 1,** straight after the bottom is shown live:
 
-> **Fei:** Nine thousand here. Thirty-one thousand more in the dark. I counted.
+> **Fei:** Fourteen thousand here. Twenty-six thousand more in the dark. I
+> counted.
 
 **5. Does the climb turn into a hunt for keys?**
 
@@ -1547,8 +1560,8 @@ Zhen's first fight isn't there. It teaches that nothing works yet.
 | UNDER-CITY,  | Between them, two shares each for    | Those two. The         |
 | UPPER        | Red Door, Riverside, Goodnight       | skeleton now has 24    |
 |              | Bridge and Engine Row                | districts, one each    |
-| UPPER        | Goodnight Bridge has a boss at 13    | UPPER. Mine is at 19   |
-|              | and another at 19                    | only                   |
+| UPPER        | Goodnight Bridge has a boss at 13    | Settled. The one at 13 |
+|              | and another at 19                    | goes. Mine is at 19    |
 | M9           | "My wife's gone up. She never even   | M9, one word. See      |
 |              | rang."                               | question 1             |
 | M20          | "The ten engines are still"          | Nobody, if Fung may    |

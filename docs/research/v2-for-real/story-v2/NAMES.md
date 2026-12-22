@@ -1,71 +1,209 @@
 # Names, signs and shouts
 
-Who everyone is in Chinese, how the name is said, and what is written and
-shouted in the missions. The dialogue is recorded in Mandarin. Written Chinese
-is traditional.
+Who everyone is, how to say the name in an English line, how it is written in
+Chinese, and every sign and shout in the missions.
+
+**Which language is used where**
+
+| What                                        | Language               |
+|---------------------------------------------|------------------------|
+| Tapped talk, and captions between people    | English, with Chinese  |
+|                                             | names                  |
+| Shouts, street chatter, announcements       | Mandarin, with small   |
+|                                             | English under them     |
+| Signs and anything written in the world     | Traditional characters |
+| Cantonese                                   | Never spoken           |
+
+Nothing the player needs is only in Chinese.
 
 **Still to do**
 
-- A native speaker has to pass everything marked **(?)**. The questions are in
-  the last list.
-- The mission files still have the old Chinese. Their writers have to change it.
-- The missions are being rewritten. Any new sign, shout or name has to be added
-  here.
-- Most talk in M6 to M20 exists only in English. This file covers signs and
-  shouts, not the full script.
+For this file, `missions/side-stories.md` and `bosses-and-zone.md`.
 
-**How to read it**
+*To decide*
 
-- English credits stay as they are. Some look like Mandarin (Ren, Yun, Fei) and
-  some like Cantonese (Shing, Kwan, Yip). **Actors must say the Mandarin reading
-  here, never the English spelling.**
-- *What others say* is the form of address in the Chinese script. Tao says very
-  little, so he mostly uses the plain form.
-- *Avoid* is a wrong tone, a wrong character, or a form of address that means
-  something else. An empty box means I know of nothing.
+- **Uncle Shing's show: English or Mandarin?** The plan says announcements are
+  Mandarin, but his show carries plot and most of his character. I have taken it
+  as English, and only the city's 晚安 as Mandarin.
+- **Captions.** The plan only says that tapped talk is English. I took captions
+  between named people the same way, and Zhen's one-word calls too.
+
+*For the mission writers*
+
+- M20: the card that says KWAN becomes 關美蘭 KWAN MEI-LAN.
+- Put in the new Chinese from the tables of signs and shouts. The mission files
+  still have the old.
+- Plant what the side stories need. The table is near the end of
+  `side-stories.md`.
+- Add any new sign, shout or name here. The new signs in `FOUNDATIONS.md` are
+  in, but for the tally in M11 (ALL TOLD 812, and IN 3).
+
+*For whoever takes over the side stories*
+
+- When the missions are rewritten, check every "opens" and "choose by" again.
+  They fit the old text.
+- Three are weaker than the rest: nos. 28, 2 and 21.
+
+*For a native speaker*
+
+- Everything marked **(?)**. The questions are in the last list.
+
+# Saying the names in English
+
+**One rule: say the English spelling, in plain English sounds, the same way
+every time.**
+
+- No tones, and no change of accent in the middle of a line.
+- Family name first. Give both words the same weight: REN TAO.
+- Tao and Zhen have to be right in every line. The rest can bend a little.
+- If a voice tool reads the lines, type it the word under *Say*, and listen to
+  every name.
+- In a shout the same person has the Mandarin reading in the tables further
+  down. So Shing is *shing* in talk and *Chéng* in the air. The small English
+  under the shout says who is meant.
+
+## The main names
+
+*Others say* is what people call them in the English lines. Empty means the name
+as it stands.
+
+| Name          | Say           | Like                  | Others say           |
+|---------------|---------------|-----------------------|----------------------|
+| Ren Tao       | ren, tau      | wren; now. Not "dow", | Tao. Kang: Mr Ren.   |
+|               |               | not "tay-oh"          | Guards: Ren Tao      |
+| Ren Zhen      | ren, jen      | Rhymes with wren. Not | Zhen. On the show:   |
+|               |               | "zen"                 | Miss Ren. Kang: miss |
+| Master Ren    | ren           | wren                  |                      |
+| Uncle Shing   | shing         | sing                  |                      |
+| Mrs Fong      | fong          | song                  |                      |
+| Yun           | yoon          | moon                  |                      |
+| Fei           | fay           | day                   |                      |
+| Kang          | kahng         | The a of father. Not  |                      |
+|               |               | "bang"                |                      |
+| Bo            | boh           | go                    |                      |
+| Wen           | wen           | pen                   |                      |
+| Ping          | ping          | sing                  |                      |
+| Mr Tse        | tsay          | day, with the ts of   |                      |
+|               |               | cats                  |                      |
+| Miss Kwan     | kwahn         | swan                  | On the card: Kwan    |
+|               |               |                       | Mei-lan, "may-lahn"  |
+| Lam, her girl | lahm          | The a of father       |                      |
+| Ho            | hoh           | go                    |                      |
+| Mrs Au        | oh            | go. Not "ow"          |                      |
+| Kit           | kit           | sit                   |                      |
+| Lok           | lock          | clock                 |                      |
+| Mrs Peng      | peng          | The start of penguin  |                      |
+| Mr Gao        | gau           | now, with a hard g    |                      |
+| Su Wan        | soo, wahn     | moon; swan            |                      |
+| Mr Pang       | pahng         | The a of father       |                      |
+| Mrs Lam       | lahm          | The a of father       |                      |
+| Eleven        | eleven        | The English word      |                      |
+| Rail King     | as English    |                       |                      |
+| Madam Rain    | as English    |                       |                      |
+| Foreman Wu    | woo           | moon                  |                      |
+| Brother Shek  | sheck         | neck                  |                      |
+| Lady Sung     | soong         | The u of put          |                      |
+| Master Lo     | loh           | go                    |                      |
+| Captain Yip   | yip           | ship                  |                      |
+| Doctor Lin    | lin           | pin                   |                      |
+| Old Sze       | see           | see                   |                      |
+| Siu           | syoo          | few                   |                      |
+| General Mok   | mock          | clock                 |                      |
+
+- **Why "ren" and "jen".** In Mandarin the two are nearer to "run" and "jun".
+  But "Run, Tao!" is a real English sentence, and this is an action game.
+  Brother and sister should also rhyme.
+- **Why "oh" for Au.** The usual way is "ow". She counts out people who may die,
+  and it would sound like a cry of pain.
+- **Wen rhymes with Ren and Zhen.** Don't put Wen and Zhen in one short line.
+
+## All the other names
+
+Say them by their spelling.
+
+| Spelling       | Say it as in           | Names                       |
+|----------------|------------------------|-----------------------------|
+| a              | father                 | Kam, Nam, Tam, Tang, Tsang, |
+|                |                        | Mak, Yat, Tak, Wah, Ngan    |
+| e              | pen                    | Shek, Peng, Wen             |
+| i              | sing, pin              | Ting, Wing, Ching, Ming,    |
+|                |                        | Hin, Nin, Kin               |
+| o              | clock                  | Mok, Kwok, Fok, Lok, Hong,  |
+|                |                        | Tong, Kwong                 |
+| o at the end   | go                     | Bo, Ho, Lo, Ko              |
+| u              | put, never cup         | Sung, Tung, Fung, Chung,    |
+|                |                        | Luk, Yuk, Shum              |
+| u at the end,  | moon                   | Wu, Fu, Chu, Yun, Jun,      |
+| un, oo         |                        | Loong                       |
+| ai             | eye                    | Wai, Tai, Ngai              |
+| ao, au, ow     | now                    | Tao, Gao, Chau, Chow, Kau,  |
+|                |                        | Sau, Hau                    |
+| ei             | day                    | Fei, Lei, Kei               |
+| eu             | her                    | Cheuk, Leung, Cheung, Yeung |
+| iu             | few                    | Siu, Kiu, Chiu, Yiu         |
+| oi             | boy                    | Choi, Hoi                   |
+| ui             | "oo-ee", run together  | Hui, Mui, Tsui, Pui         |
+| ts             | cats                   | Tse, Tsang, Tsui            |
+| zh             | j in jam               | Zhen                        |
+
+**Odd ones.** Ng is "ing". Ngai is "nigh", and Ngan is "nahn". Suen is "soo-en".
+Szeto is "SEE-toh". Chor is "chore". Bik-ha is "bick-hah". Yee and Yim are as
+they look.
+
+**Three to watch.** *Fok* rhymes with "clock", clearly, every time. *Yuk* rhymes
+with "book", never "yuck". *Suet* is "soo-ET", never the beef fat.
+
+**In English some are easy to mix up.** Chau and Chow sound the same. Tung,
+Tong, Tang and Tsang. Kwong, Kwok and Kwan. Yim, Yiu and Yip. Fok, Fung and
+Fong. Keep them out of each other's scenes.
+
+*These are my choices for an English ear. Families with these names may say them
+differently.*
+
+# The people in Chinese
+
+For signs, shouts, chatter and announcements only. Nobody in a tapped talk needs
+these.
+
+- *In the air* is the form a crowd, a guard or a loudspeaker would use. Empty
+  means nobody is likely to call that name.
+- *Avoid* is a wrong tone, a wrong character, or a form that means something
+  else. Empty means I know of nothing.
 - People who are only called by their job, such as the ward sister, the bell man
   or the lifeguard, have no name here on purpose.
 
-# The people
-
 ## The main story
 
-Tao is 34 and Zhen is 35. They were raised as brother and sister, so he calls
-her 姐, "older sister".
-
-| English       | Chinese, reading    | What others say     | Avoid            |
+| English       | Chinese, reading    | In the air          | Avoid            |
 |---------------|---------------------|---------------------|------------------|
-| Ren Tao       | 任濤 Rén Tāo        | Zhen: 阿濤. Kang    | Rèn              |
-|               |                     | and Rain: 任先生    |                  |
-| Ren Zhen      | 任真 Rén Zhēn       | Tao: 姐. Shing:     | Rèn. It turns    |
-|               |                     | 阿真, and 任小姐 on | her name into    |
-|               |                     | screen. Students:   | 認真, "serious"  |
-|               |                     | 師父                |                  |
-| Master Ren    | 任師傅 Rén Shīfu    | Pupils: 師父. Zhen: | Writing 師傅     |
-|               |                     | 爸                  | where a pupil    |
-|               |                     |                     | speaks           |
-| Uncle Shing   | 成叔 Chéng Shū      | Children: 成叔叔.   | shú. It becomes  |
-|               |                     | Mr Tse: 阿成        | 成熟, "ripe".    |
+| Ren Tao       | 任濤 Rén Tāo        | Guards: 任濤        | Rèn              |
+| Ren Zhen      | 任真 Rén Zhēn       | Crowd: 任小姐       | Rèn. It turns    |
+|               |                     |                     | her name into    |
+|               |                     |                     | 認真, "serious"  |
+| Master Ren    | 任師傅 Rén Shīfu    | Street: 任師傅      |                  |
+| Uncle Shing   | 成叔 Chéng Shū      | Everyone: 成叔.     | shú. It becomes  |
+|               |                     | Children: 成叔叔    | 成熟, "ripe".    |
 |               |                     |                     | Also 老成, "old  |
 |               |                     |                     | for his age"     |
 | Mrs Fong      | 方太太 Fāng Tàitai  | Everyone: 方太太    | 方太. It is a    |
 |               |                     |                     | cooker brand     |
-| Yun           | 雲 Yún              | Crew: 小雲. Bo: 姐  | yūn 暈, "dizzy"  |
+| Yun           | 雲 Yún              | Crew: 小雲          | yūn 暈, "dizzy"  |
 | Fei           | 飛 Fēi              | Everyone: 小飛      | 阿飛, "hoodlum". |
 |               |                     |                     | féi 肥, "fat"    |
-| Kang          | 康 Kāng             | Theatre: 老康. Tao: | 康師傅. It is a  |
-|               |                     | 康先生              | noodle brand     |
-| Bo            | 博 Bó               | Yun, Mum: 小博      | 阿博. It sounds  |
+| Kang          | 康 Kāng             | Theatre: 老康       | 康師傅. It is a  |
+|               |                     |                     | noodle brand     |
+| Bo            | 博 Bó               | Family: 小博        | 阿博. It sounds  |
 |               |                     |                     | like 阿伯, "old  |
 |               |                     |                     | man"             |
-| Wen           | 文 Wén              | Shing: 老文.        | wèn 問, "ask"    |
-|               |                     | Station: 文伯       |                  |
-| Ping          | 平 Píng             | Yip, Lin: 阿平      |                  |
-| Mr Tse        | 謝先生 Xiè          | Shing: 老謝         | xié              |
+| Wen           | 文 Wén              | Station: 文伯       | wèn 問, "ask"    |
+| Ping          | 平 Píng             | Station: 阿平       |                  |
+| Mr Tse        | 謝先生 Xiè          |                     | xié              |
 |               | Xiānsheng           |                     |                  |
-| Miss Kwan     | 關小姐 Guān Xiǎojiě | Everyone: 關小姐    | 關 alone on a    |
-|               |                     |                     | card. It also    |
-|               |                     |                     | says "off"       |
+| Miss Kwan     | 關美蘭 (?) Guān     | Staff: 關小姐       | 關 alone. It     |
+|               | Měilán              |                     | also says "off"  |
+| Lam, her girl | 阿嵐 (?) Ā Lán      | Station: 阿嵐       | 林 and 藍. Here  |
+|               |                     |                     | they are         |
+|               |                     |                     | surnames         |
 | Ho            | 何 Hé               | Guards: 小何        | hè               |
 | Mrs Au        | 歐太太 Ōu Tàitai    | Queue: 歐太太       | Writing 區. It   |
 |               |                     |                     | gets read Qū     |
@@ -75,15 +213,13 @@ her 姐, "older sister".
 | Lok           | 阿樂 Ā Lè           | Everyone: 阿樂      | yuè, the other   |
 |               |                     |                     | reading of 樂    |
 | Mrs Peng      | 彭太太 Péng Tàitai  | Gang: 彭太太        | pèng 碰, "bump"  |
-| Mr Gao        | 高先生 Gāo          | Other actors: 老高  |                  |
+| Mr Gao        | 高先生 Gāo          |                     |                  |
 |               | Xiānsheng           |                     |                  |
-| Su Wan        | 蘇婉 Sū Wǎn         | A part in the play. | wán 玩, "play"   |
-|               |                     | Said through the    |                  |
-|               |                     | door                |                  |
-| Mr Pang       | 龐先生 Páng         | Shing: 龐先生       | pàng 胖, "fat"   |
+| Su Wan        | 蘇婉 Sū Wǎn         | A part in the play  | wán 玩, "play"   |
+| Mr Pang       | 龐先生 Páng         |                     | pàng 胖, "fat"   |
 |               | Xiānsheng           |                     |                  |
-| Mrs Lam       | 藍太太 Lán Tàitai   | Only in a sample    | 林. It is Doctor |
-|               |                     | line in the bible   | Lin's            |
+| Mrs Lam       | 藍太太 Lán Tàitai   |                     | 林. It is Doctor |
+|               |                     |                     | Lin's            |
 | Eleven        | 小十一 Xiǎo Shíyī   | Family: 小十一      | 十一 alone is    |
 |               |                     |                     | also a public    |
 |               |                     |                     | holiday          |
@@ -92,7 +228,7 @@ her 姐, "older sister".
 
 Kang is in the table above.
 
-| English       | Chinese, reading    | What others say     | Avoid            |
+| English       | Chinese, reading    | In the air          | Avoid            |
 |---------------|---------------------|---------------------|------------------|
 | Rail King     | 鐵路王 (?) Tiělù    | Everyone: 鐵路王    |                  |
 |               | Wáng                |                     |                  |
@@ -102,7 +238,7 @@ Kang is in the table above.
 |               |                     |                     | "centipede"      |
 | Brother Shek  | 石大哥 Shí Dàgē     | Street: 石大哥      |                  |
 | Lady Sung     | 宋老闆 Sòng Lǎobǎn  | Staff: 老闆         | sōng 鬆, "loose" |
-| Master Lo     | 羅師傅 Luó Shīfu    | Zhen, Tao: 羅師傅   |                  |
+| Master Lo     | 羅師傅 Luó Shīfu    | Foundry: 羅師傅     |                  |
 | Captain Yip   | 葉隊長 Yè Duìzhǎng  | Station: 隊長       | yé 爺, "grandpa" |
 | Doctor Lin    | 林醫生 Lín Yīshēng  | Ward: 林醫生        |                  |
 | Old Sze       | 施婆婆 Shī Pópo     | Village: 施婆婆     | 老施. It sounds  |
@@ -115,7 +251,7 @@ Kang is in the table above.
 
 The number is the story.
 
-| English       | Chinese, reading    | What others say     | Avoid            |
+| English       | Chinese, reading    | In the air          | Avoid            |
 |---------------|---------------------|---------------------|------------------|
 | 1 Tung        | 董 Dǒng             | Debtors: 董老闆     |                  |
 | 1 Old Mr Fu   | 傅老先生 Fù         | Landing: 傅伯       |                  |
@@ -126,16 +262,15 @@ The number is the story.
 | 3 Kam         | 金 Jīn              | Neighbours: 老金    |                  |
 | 4 Cheung      | 張 Zhāng            | Card room: 老張     |                  |
 | 4 Nam         | 阿南 Ā Nán          | Everyone: 阿南      |                  |
-| 5 Auntie Kiu  | 喬姨 Qiáo Yí        | Wah: 阿喬. Tao:     |                  |
-|               |                     | 喬姨                |                  |
-| 5 Wah         | 華叔 Huá Shū        | Kiu: 阿華           | Huà, the reading |
+| 5 Auntie Kiu  | 喬姨 Qiáo Yí        | Street: 喬姨        |                  |
+| 5 Wah         | 華叔 Huá Shū        | Street: 華叔        | Huà, the reading |
 |               |                     |                     | as a surname     |
-| 5 Mr Lau      | 劉先生 Liú          | Kiu: 劉先生         |                  |
+| 5 Mr Lau      | 劉先生 Liú          |                     |                  |
 |               | Xiānsheng           |                     |                  |
-| 5 Miss Lei    | 李小姐 Lǐ Xiǎojiě   | Kiu: 李小姐         |                  |
-| 5 The Ngs     | 伍家 Wǔ Jiā         | Kiu: 伍家的孩子     | 吳. It is Wu's   |
-| 6 Choi        | 蔡 Cài              | Tao: 老蔡. The      | 小蔡. It sounds  |
-|               |                     | crowd: 娘娘         | like 小菜, "side |
+| 5 Miss Lei    | 李小姐 Lǐ Xiǎojiě   |                     |                  |
+| 5 The Ngs     | 伍家 Wǔ Jiā         |                     | 吳. It is Wu's   |
+| 6 Choi        | 蔡 Cài              | Crowd: 娘娘,        | 小蔡. It sounds  |
+|               |                     | "goddess"           | like 小菜, "side |
 |               |                     |                     | dish"            |
 | 6 Keeper Yee  | 余廟祝 Yú Miàozhù   | Crowd: 余廟祝       | Yǔ. It is Madam  |
 |               |                     |                     | Rain's sound     |
@@ -144,7 +279,7 @@ The number is the story.
 |               |                     | 婆婆                |                  |
 | 8 Inspector   | 洪稽查 (?) Hóng     | Families: 洪先生    | 督察. It is a    |
 | Hong          | Jīchá               |                     | police rank      |
-| 9 Leung       | 梁 Liáng            | Old Ming: 老梁      |                  |
+| 9 Leung       | 梁 Liáng            |                     |                  |
 | 9 Old Ming    | 明伯 Míng Bó        | Everyone: 明伯      |                  |
 | 10 Cheuk      | 卓 Zhuó             | Guards: 阿卓        |                  |
 | 11 Mrs Ko     | 葛太太 (?) Gě       | Landing: 葛太太     | gé. And 高,      |
@@ -158,27 +293,27 @@ The number is the story.
 | 16 Shum       | 沈 Shěn             | Bunks: 老沈         | chén 沉, "sink"  |
 | 16 Kau        | 裘 Qiú              | Bunks: 老裘         | It sounds like   |
 |               |                     |                     | 囚, "prisoner"   |
-| 17 The Tongs  | 唐先生 唐太太 Táng  | Tao: the same       | tāng 湯, "soup"  |
-| 18 Wing       | 阿榮 Ā Róng         | Crew, wife: 阿榮    |                  |
+| 17 The Tongs  | 唐先生 唐太太 Táng  |                     | tāng 湯, "soup"  |
+| 18 Wing       | 阿榮 Ā Róng         | Crew: 阿榮          |                  |
 | 19 Guide Ting | 丁導遊 Dīng Dǎoyóu  | Visitors: 丁導遊    |                  |
 | 20 Jun        | 阿俊 Ā Jùn          | Students: 阿俊      | Jūn, as the      |
 |               |                     |                     | English looks    |
-| 21 Mr Suen    | 孫先生 Sūn          | Tao: 孫先生         | 孫子, "grandson" |
+| 21 Mr Suen    | 孫先生 Sūn          |                     | 孫子, "grandson" |
 |               | Xiānsheng           |                     |                  |
 | 22 Director   | 侯董事 Hóu Dǒngshì  | Staff: 侯董事       | It sounds like   |
 | Hau           |                     |                     | 猴, "monkey"     |
-| 22 Bik-ha     | 碧霞 Bìxiá          | Her sister: 阿霞    |                  |
-| 22 Bik-ying   | 碧英 Bìyīng         | Her sister: 阿英    |                  |
+| 22 Bik-ha     | 碧霞 Bìxiá          |                     |                  |
+| 22 Bik-ying   | 碧英 Bìyīng         |                     |                  |
 | 23 Madam Yim  | 嚴夫人 (?) Yán      | Families: 嚴大姐    | The same sound   |
 |               | Fūrén               |                     | as Miss Ngan     |
-| 24 Mui        | 梅 Méi              | The parents: 阿梅.  | mèi. 阿妹 is     |
-|               |                     | Yat: 梅姨           | "little sister"  |
-| 24 Yat        | 小逸 Xiǎo Yì        | Mui: 小逸           | 阿逸. It is      |
+| 24 Mui        | 梅 Méi              | Yat: 梅姨           | mèi. 阿妹 is     |
+|               |                     |                     | "little sister"  |
+| 24 Yat        | 小逸 Xiǎo Yì        |                     | 阿逸. It is      |
 |               |                     |                     | close to 阿姨,   |
 |               |                     |                     | "auntie"         |
-| 24 Nin        | 阿年 (?) Ā Nián     | Mui: 阿年           |                  |
-| 25 Ngai       | 魏 Wèi              | Her teacher: 小魏.  | It sounds like   |
-|               |                     | Tao: 魏小姐         | 喂, "hey"        |
+| 24 Nin        | 阿年 (?) Ā Nián     |                     |                  |
+| 25 Ngai       | 魏 Wèi              |                     | It sounds like   |
+|               |                     |                     | 喂, "hey"        |
 | 26 Mrs Tam    | 譚太太 Tán Tàitai   | Neighbours: 譚太太  |                  |
 | 26 Hin        | 阿軒 Ā Xuān         | Everyone: 阿軒      |                  |
 | 27 Tak        | 阿德 Ā Dé           | Street: 阿德        |                  |
@@ -191,7 +326,7 @@ The number is the story.
 
 ## Bosses in `bosses-and-zone.md`
 
-| English       | Chinese, reading    | What others say     | Avoid            |
+| English       | Chinese, reading    | In the air          | Avoid            |
 |---------------|---------------------|---------------------|------------------|
 | Luk           | 陸 Lù               | Porters: 陸叔       |                  |
 | Tsang         | 曾 Zēng             | The children:       | céng 曾, "once"  |
@@ -203,8 +338,7 @@ The number is the story.
 | Szeto         | 司徒 Sītú           | Her gang: 司徒      | Splitting it.    |
 |               |                     |                     | Both characters  |
 |               |                     |                     | are the surname  |
-| Kwok          | 郭師傅 (?) Guō      | Cooks: 師傅         | It sounds like   |
-|               | Shīfu               |                     | 鍋, "wok"        |
+| Kwok          | 郭師傅 Guō Shīfu    | Cooks: 師傅         |                  |
 | Yeung         | 楊管家 Yáng Guǎnjiā | Staff: 楊管家       |                  |
 | Mak           | 麥師傅 Mài Shīfu    | Fitters: 麥師傅     |                  |
 | Tsui          | 崔 Cuī              | Studio: 崔導        | 徐 Xú. It is     |
@@ -220,7 +354,7 @@ The number is the story.
 
 ## The seven hidden masters
 
-| English       | Chinese, reading    | What others say     | Avoid            |
+| English       | Chinese, reading    | In the air          | Avoid            |
 |---------------|---------------------|---------------------|------------------|
 | Kei           | 祁師傅 Qí Shīfu     | Old men: 祁師傅     |                  |
 | Suet          | 雪姨 (?) Xuě Yí     | Boats: 雪姨         | xuè 血, "blood"  |
@@ -236,7 +370,7 @@ The number is the story.
 ## The fourteen rares
 
 They go by what they do. All fourteen are my drafts, and all need a native
-speaker.
+speaker. In English lines they keep their English names.
 
 | English          | Chinese      | Reading         | Means                    |
 |------------------|--------------|-----------------|--------------------------|
@@ -260,34 +394,17 @@ speaker.
 | The Collector    | 收帳的       | Shōuzhàng de    | the debt collector       |
 | The Reflection   | 倒影         | Dàoyǐng         | reflection               |
 
-## Names that sound alike
-
-- **In Mandarin.** Madam Yim 嚴 and Miss Ngan 顏 are both Yán. They never meet.
-  Hui 許 Xǔ and 徐 Xú would be close, so Tsui is 崔 Cuī.
-- **In English.** Chau and Chow. Tung, Tong, Tang and Tsang. Kwong, Kwok and
-  Kwan. Yim, Yiu and Yip. Hui and Hoi. Fu, Fok, Fung and Fong. In a subtitle
-  these are easy to mix up. The Chinese tells them apart.
-
-## Words that go with names
-
-| Word      | Reading         | Used for                               |
-|-----------|-----------------|----------------------------------------|
-| 師父      | shīfu           | one's own master, like a father        |
-| 師傅      | shīfu           | anyone skilled at a trade. Same sound  |
-| 先生 太太 | xiānsheng tàitai| Mr, Mrs                                |
-| 小姐      | xiǎojiě         | Miss. Some mainland players hear a     |
-|           |                 | rude second meaning                    |
-| 老 小 阿  | lǎo xiǎo ā      | before a name: old, young, familiar    |
-| 伯 叔 姨  | bó shū yí       | older man, uncle, auntie               |
-| 婆婆      | pópo            | old woman, with respect                |
-| 隊長      | duìzhǎng        | captain of a squad                     |
+**Close in Mandarin.** Madam Yim 嚴 and Miss Ngan 顏 are both Yán. They never
+meet. Hui 許 Xǔ and 徐 Xú would be close, so Tsui is 崔 Cuī.
 
 ## Places and things with a name
 
 | English          | Chinese       | Reading        | Means                    |
 |------------------|---------------|----------------|--------------------------|
-| Red Door Theatre | 紅門戲院 (?)  | Hóngmén Xìyuàn | 紅門 alone sounds like   |
-|                  |               |                | 洪門, a secret society   |
+| Red Door         | 紅門大廈 (?)  | Hóngmén Dàshà  | the block                |
+| Red Door Theatre | 紅門戲院 (?)  | Hóngmén Xìyuàn | the theatre in it. 紅門  |
+|                  |               |                | alone sounds like 洪門,  |
+|                  |               |                | a secret society         |
 | Goodnight        | 《晚安》      | Wǎn'ān         | the show, and what       |
 |                  |               |                | everyone says back       |
 | Ladder Street    | 樓梯街        | Lóutī Jiē      | staircase street         |
@@ -295,11 +412,15 @@ speaker.
 |                  |               |                | gone. Not 破帽, "shabby  |
 |                  |               |                | hat"                     |
 
+The Red Door keeps its English name. In Chinese always write the block or the
+theatre in full, never 紅門 alone.
+
 # Signs and writing
 
 *In the file now* is what the mission says today. *Zone* is
-`bosses-and-zone.md`. Where both columns are the same, the Chinese is right as
-it stands.
+`bosses-and-zone.md`. *New* is a sign from the change list in `FOUNDATIONS.md`,
+with its mission. Where both columns are the same, the Chinese is right as it
+stands.
 
 | In   | In the file now   | Use                       | Means                 |
 |------|-------------------|---------------------------|-----------------------|
@@ -331,7 +452,7 @@ it stands.
 | M19  |                   |                           |                       |
 | M13  | Under-the-River   | 河底湯 (?)                | Riverbed soup         |
 |      | Soup              |                           |                       |
-| M16  | 空氣廠 AIR WORKS  | 中央供氣站 (?)            | Central air supply    |
+| M16  | 空氣廠 AIR WORKS  | 中央通風站 (?)            | Central ventilation   |
 |      |                   |                           | station               |
 | M16  | 嚴禁煙火 NO FLAME | 嚴禁煙火                  | No smoking or open    |
 |      |                   |                           | flame                 |
@@ -340,18 +461,49 @@ it stands.
 |      | and 9             | (?)                       | 9                     |
 | M16  | THIS ROOM ONLY    | 本室專用                  | For the use of this   |
 |      |                   |                           | room only             |
-| M17  | 四萬人的新家      | 四萬人的新家              | NEW HOMES FOR 40,000. |
-|      | FORTY THOUSAND    |                           | Change the English    |
-|      | NEW HOMES         |                           |                       |
+| M17  | 四萬人的新家      | 四萬人的新家              | New homes for forty   |
+|      |                   |                           | thousand              |
 | M19  | Card: "Zhen. Move | 阿真：先把人全部接上去。  | Zhen: bring everyone  |
 |      | them all first."  | 辦妥 (?)                  | up first. Settled     |
 |      | done              |                           |                       |
 | M20  | 風機 ENGINES      | 風力發電                  | Wind power            |
-| M20  | Card: KWAN        | 關慧芳 (?)                | A full name. See the  |
-|      |                   |                           | list below            |
+| M20  | Card: KWAN        | 關美蘭 KWAN MEI-LAN (?)   | Her full name. Change |
+|      |                   |                           | both                  |
 | M20  | A girl named      | 十二樓的小女孩，取名小十  | The little girl on    |
 |      | Eleven            | 一。 (?)                  | floor 12 is named     |
 |      |                   |                           | Little Eleven.        |
+| New  | M2, the poster:   | 早上：整條街走貨運道。晚  | Mornings: whole       |
+|      | MORNINGS, YOUR    | 上：四十位幸運兒搭玻璃電  | streets, by the goods |
+|      | WHOLE STREET...   | 梯！ (?)                  | road. Evenings: forty |
+|      |                   |                           | lucky ones ride the   |
+|      |                   |                           | glass lift!           |
+| New  | M4, WARD 9 OF 23  | 第九坊 (共二十三坊) (?)   | Ward 9 (23 wards in   |
+|      |                   |                           | all)                  |
+| New  | M4, No telephones | 樓上尚未接通電話，請寫    | Telephones not        |
+|      | up there yet      | 信。                      | connected upstairs    |
+|      |                   |                           | yet. Please write.    |
+| New  | M5, stamp: NOT AT | 收件人尚未遷入            | Addressee has not     |
+|      | THIS ADDRESS YET  |                           | moved in yet          |
+| New  | M7, the log:      | 玻璃電梯 / 貨梯 一至四號  | Glass lift / goods    |
+|      | GLASS LIFT, and   |                           | lifts, nos. 1 to 4    |
+|      | GOODS LIFTS 1 TO  |                           |                       |
+|      | 4                 |                           |                       |
+| New  | M11, TO THE LIFT  | 往電梯                    | To the lift           |
+| New  | M16, DUST. ONE    | 內有粉塵，遇火即爆 (?)    | Dust inside. Explodes |
+|      | SPARK AND IT IS   |                           | if it meets a flame   |
+|      | GONE              |                           |                       |
+| New  | M16, the switch:  | 本室 / 全城               | This room / the whole |
+|      | THIS ROOM / CITY  |                           | city                  |
+| New  | M18, 10,116       | 門 10,116                 | 10,116 doors, fully   |
+|      | DOORS, FURNISHED. | 扇，傢俱齊全，已簽收。    | furnished, signed     |
+|      | SIGNED FOR        |                           | for.                  |
+| New  | M19, LAMPS and    | 燈 / 閘門                 | Lamps / gates         |
+|      | GATES             |                           |                       |
+| New  | M20, the lever:   | 公司 / 電站               | Company / power       |
+|      | COMPANY / STATION |                           | station               |
+| New  | M20, the two      | 全城供電：風力發電 /      | City supply: wind     |
+|      | pens: POWER TO    | 全城供電：第一發電站      | power / city supply:  |
+|      | THE CITY, FROM... |                           | First Power Station   |
 | Side | The closing       | 本樓住戶不足九戶，即行封  | Under nine homes,     |
 | 5    | notice            | 閉。晚間查驗。 (?)        | this block closes.    |
 |      |                   |                           | Evening inspections.  |
@@ -361,6 +513,8 @@ it stands.
 |      | comes.            |                           |                       |
 | Side | For the company's | 給戲班蓋屋頂 (?)          | To build the troupe a |
 | 7    | roof              |                           | roof                  |
+| Side | The letter room's | 已安頓好，勿念。 (?)      | Settled in. Don't     |
+| 11   | printed answer    |                           | worry about us.       |
 | Side | The dead people's | 已故                      | Deceased              |
 | 12   | cards             |                           |                       |
 | Side | received          | 已收件                    | Item received         |
@@ -373,13 +527,16 @@ it stands.
 **Where I differ from `reviews/lines.md`.** For M1 it gives 禁止攜帶刀具,
 "carrying blades is prohibited". That is right too. I chose 請勿, "please
 don't", because the English says please and the sign has Shing's smile on it.
-For the engines in M16 and M20, see question 14. For M13 it calls 上面！ natural
+For the engines in M16 and M20, see question 12. For M13 it calls 上面！ natural
 and 頭頂！ more urgent, and I took the urgent one.
 
-# Shouts and calls
+# Shouts and chatter
 
-Shouted lines are Mandarin in the air, with small English under them. Use
-full-width marks after Chinese: ！ and not !.
+Mandarin in the air, with small English under it. Use full-width marks after
+Chinese: ！ and not !.
+
+Zhen's one-word calls in M6 and M18 (Under, Still, Listen, Reach) are not here.
+The player has to act on them at once, so I take them as English.
 
 | In   | In the file now   | Use                       | Means                 |
 |------|-------------------|---------------------------|-----------------------|
@@ -421,9 +578,6 @@ full-width marks after Chinese: ！ and not !.
 | M6   | Nobody goes down  | 沒銬住他，誰都不准下樓！  | Till he's cuffed,     |
 |      | till he's in      |                           | nobody goes down!     |
 |      | cuffs!            |                           |                       |
-| M6   | Zhen's calls:     | 鑽！ 定！ 聽！ 探！ (?)   | Duck under! Freeze!   |
-|      | Under. Still.     |                           | Listen! Reach!        |
-|      | Listen. Reach.    |                           |                       |
 | M6   | Again, then.      | 那就再來。快。            | Then again. Quick.    |
 |      | Quickly.          |                           |                       |
 | M8   | No more than      | 同一個地方不准超過五十    | No more than fifty    |
@@ -490,9 +644,9 @@ full-width marks after Chinese: ！ and not !.
 |      |                   |                           | each other!           |
 | Side | 阿梅！            | 梅姨！                    | Auntie Mui!           |
 | 24   |                   |                           |                       |
-| Zone | 起鑊! Woks!       | 大火！ (?)                | High flame!           |
-| Zone | 滾湯! Behind!     | 熱湯，借過！ (?)          | Hot soup, let me by!  |
-| Zone | 上碟! Plates!     | 裝盤！ (?)                | Plate up!             |
+| Zone | 大火！ Fire!      | 大火！ (?)                | High flame!           |
+| Zone | 熱湯！ Hot soup!  | 熱湯！ (?)                | Hot soup!             |
+| Zone | 上菜！ Plates!    | 上菜！ (?)                | Food's going out!     |
 
 # For a native speaker
 
@@ -508,61 +662,65 @@ Each of these is a draft. I would not record or paint any of them yet.
    in the lift would look like husband and wife.
 5. **嚴夫人, Madam Yim.** Is 夫人 too grand for somebody who smuggles families
    out?
-6. **阿年, Nin.** Is it a natural name for a girl of nine? 寧 would be spelt
-   Ning.
+6. **阿年, Nin, and 阿嵐, Lam.** Are they natural names for girls of nine? 寧
+   would be spelt Ning.
 7. **雪姨, Suet, and 堅叔, Kin.** Are they natural? Is the sound of 奸 a
    problem?
-8. **郭師傅, Kwok.** He is a head chef with forty woks, and his name sounds like
-   "wok". The bible bars joke names. Keep it, or give him another surname?
-9. **紅門戲院, the Red Door Theatre.** Said aloud, 紅門 is the same as 洪門, a
-   secret society. Is the full name enough to stop that?
-10. **缺角帽, the cut hat.** Is there a better short word for a straw hat with a
-    slice cut out of the brim?
+8. **紅門大廈, the Red Door block, and 紅門戲院, its theatre.** Said aloud, 紅門
+   is the same as 洪門, a secret society. Is the full name enough to stop that?
+9. **缺角帽, the cut hat.** Is there a better short word for a straw hat with a
+   slice cut out of the brim?
 
 **Signs**
 
-11. **YOU'RE NEXT!** The plain 下一個就是你 sounds like a threat. Is
+10. **YOU'RE NEXT!** The plain 下一個就是你 sounds like a threat. Is
     很快就輪到您！ warm enough for a poster?
-12. **成叔的一點心意.** One ribbon goes on a wreath, a hoarding and a box.
+11. **成叔的一點心意.** One ribbon goes on a wreath, a hoarding and a box.
     Chinese has a set phrase for a gift, 敬贈, and another for a wreath, 敬輓.
     This one tries to serve all three.
-13. **中央供氣站.** The reviewer offers this or 中央通風站. I chose 供氣 because
-    it can also mean gas, which makes NO FLAME believable. Is that heard?
-14. **四號風力發電機.** The reviewer suggests 四號風機. On a wall marked as an
-    air station, 風機 can also be read as a ventilation fan. The player has to
-    understand that a whole wind engine feeds this room.
-15. **The card with KWAN on it.** 關 alone also means "off", on the night
-    everyone is asked to switch off. She needs a full name. 關慧芳, Guān
-    Huìfāng, is only a suggestion, and the writer of M16 to M20 has to agree.
-16. **敬邀參加舞會, 河底湯, the note to Zhen, the notice about Eleven,** and the
-    two pieces of writing in side stories 5 and 7. Are they natural?
+12. **中央通風站 and 四號風力發電機.** The reviewer offers 中央供氣站 or
+    中央通風站. The door now warns of dust, not gas, so I chose 通風,
+    "ventilation". The reviewer suggests 四號風機 for the engine. On a wall
+    marked as a ventilation station, 風機 can also be read as a ventilation fan,
+    and the player has to understand that a whole wind engine feeds this room.
+    Are both heard that way?
+13. **關美蘭, Miss Kwan's full name on the card in M20.** Is it natural for a
+    woman of forty? Does the card now read as a name at first sight? 關 alone
+    also means "off", on the night everyone is asked to switch off.
+14. **敬邀參加舞會, 河底湯, the note to Zhen, the notice about Eleven,** the two
+    pieces of writing in side stories 5 and 7, the printed answer in no. 11, and
+    the new signs marked (?). Are they natural? Is 坊 a good word for a ward of
+    two hundred people?
 
 **Shouts**
 
-17. **鑽！ 定！ 聽！ 探！** Zhen's one-word calls from childhood. Each has to be
-    one syllable and clear in a noise.
-18. **河邊的朋友，晚安。** Would a television host say it like this?
-19. **那是我妹妹！** Chinese has to choose older or younger. I chose younger.
+15. **河邊的朋友，晚安。** Only if Uncle Shing's show is in Mandarin. Would a
+    television host say it like this?
+16. **那是我妹妹！** Chinese has to choose older or younger. I chose younger.
     The writer of M13 may know better.
-20. **大火！ 熱湯，借過！ 裝盤！** The calls in `bosses-and-zone.md` are
-    Cantonese kitchen words. 起鑊 and 上碟 are not said in Mandarin. Which calls
-    does a big Mandarin-speaking kitchen use?
+17. **大火！ 熱湯！ 上菜！** The three kitchen calls in `bosses-and-zone.md`.
+    The old ones were Cantonese kitchen words. Would a big Mandarin-speaking
+    kitchen shout these?
 
 # What I checked, and what I didn't
 
+- **Language.** `DECISIONS.md` and the talk section of `plan/people-and-film.md`
+  settle it. An earlier version of this page assumed a Mandarin script. That was
+  wrong, and what only served one is gone.
 - **Where the characters come from.** Ren Tao, Ren Zhen, Master Ren, Shing,
   Fong, Yip, Mok, Tse, Shek, Kwan, Ho, Au, Lo, Eleven and Yat's 梅姨 are the
   suggestions in `reviews/lines.md`. All the others are mine. The files say
   nothing about which characters were meant, so each is a choice, not a fact.
 - **Readings.** I ran every name through the Chinese converter built into this
-  computer, once with its surname rules and once without. Where it disagreed
-  with me, I looked at each case. 118 readings: 90 matched. 27 differed only
-  because the converter writes a light syllable in full, xiān shēng for
-  xiānsheng. The last is 哭喪, where it gives sàng, "lose". I kept sāng,
-  "funeral". For 星期 I use the mainland xīngqī. Taiwan says xīngqí.
+  computer, once with its surname rules and once without. 119 readings: 91
+  matched. 27 differed only because the converter writes a light syllable in
+  full, xiān shēng for xiānsheng. The last is 哭喪, where it gives sàng, "lose".
+  I kept sāng, "funeral". For 星期 I use the mainland xīngqī. Taiwan says
+  xīngqí.
 - **Traditional characters.** I ran every line through the same converter to
   catch simplified ones. It would change one, 欄杆 to 欄桿. Both are in use, and
   I kept mine.
-- **Not checked.** The Cantonese behind the English spellings. The insults and
-  brand names under *Avoid*, which are from memory. Nothing here has been seen
-  by a native speaker, and nobody has said it aloud.
+- **Not checked.** How the names sound in English: I chose by rule, and nobody
+  has said them aloud. The Cantonese behind the English spellings. The insults
+  and brand names under *Avoid*, which are from memory. Nothing here has been
+  seen by a native speaker.

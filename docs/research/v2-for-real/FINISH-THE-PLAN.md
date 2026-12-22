@@ -1,0 +1,71 @@
+# Finish the plan
+
+For the lead who carries on the planning on the Mac mini, from 22 December, about 02:30.
+
+**Your job is to finish the plan, not to build the game.** No game code. The owner starts
+the build himself, later, with the kick-off message at the end of the build plan. When
+everything below is done, show him the city, ask for his yes, and stop.
+
+## Read first
+
+1. [DECISIONS.md](DECISIONS.md). Later sections win.
+2. [HANDOFF.md](HANDOFF.md), for what is done, the traps, and what the owner likes.
+3. For the city: [ONE-CITY.md](ONE-CITY.md), then `big/city/SKELETON.md`, `UPPER.md` and
+   `UNDER-CITY.md`. Each has a part called "Where this stands".
+4. For the story: `story-v2/FOUNDATIONS.md`, which wins over the bible and the missions,
+   then `story-v2/STORY-FIXES.md`.
+
+## What is left
+
+Run the lanes side by side, one Opus 5.6 helper each at xhigh effort.
+
+| Lane       | Work                                                         |
+|------------|--------------------------------------------------------------|
+| Skeleton   | The main tower with the New Tower on top must stand with its |
+|            | doors, streets and homes. If it can't, make the New Tower    |
+|            | shorter; the story only needs floor 40. Then the Gauge at    |
+|            | twice its load, then the Red Door block's fall without       |
+|            | hitting its neighbours                                       |
+| Upper city | Finish its districts, tested, with their homes on the arch   |
+| Under city | The same. Street level must be bright enough to read         |
+| Join       | After those: one city, one whole-city collapse test, and     |
+|            | every item under "Done means" in ONE-CITY.md                 |
+| Missions   | Four writers, one file each, second drafts from part 7 of    |
+|            | FOUNDATIONS.md. The first line of each file says which       |
+|            | missions are done                                            |
+| Bible      | Match it to FOUNDATIONS.md, if its first lines say it isn't  |
+| Review     | After the missions: Codex Astra reads the whole story again, |
+|            | as a player and for holes. Fix what it finds, once           |
+| Plan       | Last: fold the final city, story and research into the build |
+|            | plan, fill its "FILL IN" gaps, and settle its table of city  |
+|            | against missions. Keep its parser passing                    |
+
+**Research is still running on the other Mac.** It will arrive in
+`docs/research/vertical-cities/` as `gap-*.md` files and `CITY-KIT.md`. Pull often. Don't
+wait for it and don't redo it.
+
+## The city's tools
+
+They are in `big/tools/`. Read its `README.md`, run `setup.sh` once, then draw and test from
+there. Work in that folder and commit it; don't use a copy in a temporary folder. One
+person owns each of `city/`, `upper/` and `under/`.
+
+## Rules
+
+- Show the owner pictures early: the first good one of each thing, opened or sent, with one
+  plain sentence. Say honestly what falls down.
+- Ask with the question tool, one question at a time, with a recommendation.
+- Never stop a running helper unless the owner says so. Prefer plain helpers to workflows.
+- Commit small steps to `main` and push. No force pushes, branches or worktrees.
+- The repository is public: no private names, quotes, machine paths or addresses, and
+  nothing made from Epic's person.
+- Leave the unfinished build files from the earlier lead alone. The build lead needs them.
+
+## Done means
+
+1. The whole city stands in one test, and the owner has said yes to its pictures.
+2. All twenty missions are second drafts that agree with FOUNDATIONS.md, and the second
+   review has nothing left that breaks the story.
+3. The build plan has no gaps, and its first line says stage two is open.
+4. You have told the owner, in three sentences, that he can start the build, and given him
+   the one line to paste.

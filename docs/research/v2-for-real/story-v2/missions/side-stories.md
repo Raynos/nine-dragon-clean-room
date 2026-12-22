@@ -1,13 +1,15 @@
 # Side stories
 
 Thirty, each with a choice. Three are written out in full after the list, as the
-standard for the rest. Facts come from the [bible](../both-hands-bible.md),
-counts and pay from the [zone chapter](../../plan/zone.md), limits on talk from
-the [talk study](../study-text-talk.md). Names and Chinese are in
-[NAMES.md](../NAMES.md).
+standard for the rest. Facts come from [FOUNDATIONS.md](../FOUNDATIONS.md) and
+the [bible](../both-hands-bible.md), counts and pay from the [zone
+chapter](../../plan/zone.md), limits on talk from the [talk
+study](../study-text-talk.md). Names and Chinese are in [NAMES.md](../NAMES.md).
 
 - **Tone.** Two are light (nos. 8 and 30). The rest are played straight. Most
   scenes have no joke, and none has two. Nobody laughs at Tao.
+- **Language.** Tapped talk is English, with Chinese names. Shouts, street
+  chatter and calls are Mandarin, with small English under them.
 - **Play.** One or two actions, and each means something. Nothing is done a
   second time to fill time.
 - **Pay.** Each gives 10% of a level, coins, and the thing named under *Pays*:
@@ -112,9 +114,10 @@ lower stair gets fifty. He lives on neither. His sister lives on the upper.
 and the ten minutes were their rent. *Leave it:* nobody tells the lower stair
 why.
 
-**Later.** In M19 the upper stair's people have to go down through the lower
-one's gate. *Set right,* it's open, with somebody holding a candle. *Left,* it's
-shut. The lower stair has worked it out, and would like to be asked.
+**Later.** In M19 the fans are off, and people have to get out to the open air.
+The upper stair's way out is through the lower one's gate. *Set right,* it's
+open, with somebody holding a candle. *Left,* it's shut. The lower stair has
+worked it out, and would like to be asked.
 
 **Play.** Climb and fight inside the running clock, before the hour turns.
 
@@ -133,16 +136,16 @@ tied, with a page of sums in his shoe.
 
 **Twist.** After M7 you find who tied him. Kam, a neighbour, was promised a
 place in the lift if the clerk missed one day's work. The tank was dry. He meant
-to let him out that night. The water came on early. Kam believes his family went
-up.
+to let him out that night. The water came on early. Kam's wife and two sons were
+living with her mother, in a street that has closed. He believes they went up.
 
-**Choose,** after M13. The station keeps a register, and Kam's wife and two sons
-are in it. They've been asking for him. *Tell the stair:* by morning Kam isn't
-there. At the bottom there's a bowl set for him, and nobody in the place. *Tell
-only him:* he goes down once, and comes back. He carries the stair's water by
-hand, to the end.
+**Choose,** after M13. The station keeps a register, and all three are in it.
+They've been asking for him. *Tell the stair:* by morning Kam isn't there. At
+the bottom there's a bowl set for him, and nobody in the place. *Tell only him:*
+he goes down once, and comes back. He carries the stair's water by hand, to the
+end.
 
-**The page.** One cable takes as much as a district and goes to no street.
+**The page.** One cable carries a whole engine's worth and goes to no street.
 Before M16 a player can follow it up, past the last stair Tao can climb. After
 M16 he knows where it went, and who had noticed first.
 
@@ -169,9 +172,9 @@ end since spring.
 **Choose** who waits at the front. The other curses you.
 
 **Later.** The front is behind the flood doors when the riverside goes dark. It
-isn't Mrs Au's queue. It comes down after M12, when the stair has been pumped
-dry. After M13 the one you sent to the back puts an egg in your hand, and can't
-speak.
+isn't Mrs Au's queue. It comes down in the days after M12, by Mrs Au's lamps,
+when the stair has been pumped dry. After M13 the one you sent to the back puts
+an egg in your hand, and can't speak.
 
 **Play.** Three hands of cards, and one lie to catch. Then his backers on the
 stairs.
@@ -344,11 +347,14 @@ was sacked, the man on that gate is a stranger, and a good one.
 in M20. *Late:* after M9 Hui has already stopped, and is standing outside her
 door. Tao knocks for him, and the two lines are said.
 
-Mrs Ko's son went up to the tower. His letters are lovely. She reads them to the
+Mrs Ko's son had a room in one of the streets that closed. Most families get a
+printed answer from the tower: *Settled in. Don't worry about us.* It's the same
+for everyone. Mrs Ko gets letters, and they're lovely. She reads them to the
 whole landing. Tao knows nobody went up. Postman Hui is 68 and very fast.
 
-**Twist.** Bills sent to the tower come back unopened. Letters from home don't
-come back at all. Hui has seen the furnace. So he answers them. He has carried
+**Twist.** Bills sent to the tower come back unopened. Letters from home go to
+the company's letter room, and Hui has seen its furnace. So on his own round he
+throws the printed answers away, and writes better ones. He has carried
 everyone's handwriting for thirty years.
 
 **Choose.** *Stop:* he tells her himself. "Then who asked about my knees?" "I
@@ -360,7 +366,7 @@ queue on the riverside.
 bad. Send socks." *Kept on:* after M12 you find them at one table. He's reading
 her Hui's letters, and she's watching his face. Then, in M20, while the bottom
 is live on every screen, Hui goes up the last streets with three thousand real
-ones.
+ones. He carried them up that afternoon, before the storm doors shut.
 
 **Play.** Keep up with a postman for one round, four letterboxes.
 
@@ -401,9 +407,9 @@ has seen your face is fooled.
 
 *The seventh landing of a block above the gate.*
 
-**When.** Only the night between M9 and M10. The pumps come through this street
-in the morning, so guards are clearing it. *Late:* it's gone. In M19 there's red
-paper on a door, and nobody behind it.
+**When.** Only the night between M9 and M10. The riverside's pumps come through
+this street tomorrow, so guards are clearing it. *Late:* it's gone. In M19
+there's red paper on a door, and nobody behind it.
 
 Behind the last door, two people are getting married. Her mother asks Tao for
 ten minutes.
@@ -412,11 +418,12 @@ ten minutes.
 you're holding him.
 
 **Play and choose.** One fight on one landing. Behind the door the bows are
-called, and the player hears each one: 「一拜天地！」 「二拜高堂！」
-「夫妻對拜！」 At any of them he can stop, and open the door. *Let them see
-him:* the fighting stops there. The sooner, the fewer are hurt. His sergeant
-watches the last bow, then arrests him. *Keep it shut:* he's married, and he
-heard every friend you hurt.
+called, and the player hears each one: 「一拜天地！」 *First bow, to heaven and
+earth!* 「二拜高堂！」 *Second, to the parents!* 「夫妻對拜！」 *Now to each
+other!* At any of them he can stop, and open the door. *Let them see him:* the
+fighting stops there. The sooner, the fewer are hurt. His sergeant watches the
+last bow, then arrests him. *Keep it shut:* he's married, and he heard every
+friend you hurt.
 
 **Later.** In M19 that squad is in the crowd outside the six lit streets.
 *Shown,* they're lifting the old people to the front, her mother first. *Kept
@@ -451,7 +458,8 @@ chair is in the road where he used to sit, and Tao still has the scarf.
 
 ### 15. Put Out That Light
 
-*A black lane off the riverside, on the way back up from the station.*
+*A black lane between the riverside and Sparrow Town, on the way back up from
+the station.*
 
 **When.** Opens after M12. Choose by M18. *Late:* the lane is bricked up, with a
 lamp painted on the bricks and crossed through.
@@ -460,12 +468,14 @@ On the wall is a painted lamp, crossed through. A wet scarf drops in front of
 Tao. If he keeps walking, a hand comes down from above and puts his lamp out in
 a bucket. It doesn't touch him.
 
-**Twist.** The bad air in this lane burns. Sau lit the lamps here for thirty
-years. Now she and four others put them out. They breathe through wet scarves,
-and have no breath to explain.
+**Twist.** Since the pumps stopped, the drains have backed up, and the gas in
+this lane burns. Sau lit the lamps here for thirty years. Now she and four
+others put them out. They breathe through wet scarves, and have no breath to
+explain.
 
-**Choose.** *Let the air out* through the next lane, whose nine families must
-move in with strangers. *Brick it up,* with Sau's own home inside.
+**Choose.** *Let the gas out* through the next lane, in Sparrow Town. It's dark,
+but nine families still live there, and they must move in with strangers. *Brick
+it up,* with Sau's own home inside.
 
 **Later.** In M19 the five of them walk ahead of the crowds with a caged
 songbird, testing the air.
@@ -554,15 +564,15 @@ widows. They test each other's knots. *Fallen:* he knocks at his own front door.
 
 ### 19. The Dark Tour
 
-*An open street outside the closed wards. The lamps are cut, and the air is
-good.*
+*An open stair street in Sparrow Town. The lamps are cut, and the air is good.*
 
 **When.** Opens after M13. Choose by M15. *Late:* the price on the hat has ended
 the tours. Nobody drops anything on that street now.
 
 Guide Ting sells rich visitors a walk of ten minutes in the dark. Old people who
-wouldn't leave live on what the visitors drop. Now guards are breaking arms. An
-old man in a pressed grey jacket asks Tao to be the thing in the dark.
+wouldn't move in with neighbours live on what the visitors drop. Now guards are
+breaking arms. An old man in a pressed grey jacket asks Tao to be the thing in
+the dark.
 
 **Twist.** One visitor won't run. She holds up a photograph of her driver. He
 took her to school for eleven years, and she has never known where he went home
@@ -611,8 +621,9 @@ grips too hard, and he watches his own hand.
 
 *Any ordinary table. Never one a main mission is using.*
 
-**When.** Opens after M15. Choose by M18. *Late:* nobody is paying any more. Mr
-Suen is eating by himself, and tears up a sheet of paper.
+**When.** Opens after M15. Choose by M18. *Late:* the storm is coming, and the
+pay window has shut. Mr Suen is eating by himself, and tears up a sheet of
+paper.
 
 Mr Suen, sixty, sits down opposite and turns a contract round so that Tao can
 read it. Six names, one fee, shared by those left at the end. Two of the six
@@ -639,16 +650,18 @@ walk:* he still needs the money, so he takes the next name. He won't say whose.
 **When.** Opens after M15. Choose by M18. *Late:* there's a black ribbon on the
 door, and the kitchen boy won't say why.
 
-Director Hau signed the order that shut the riverside. His cook, Bik-ha, had a
-sister there. Tonight she won't let the kitchen boy taste one pot.
+Uncle Shing signs for the streets. Director Hau signs for what is in them. His
+name is on the paper that had the riverside's pumps pulled out. His cook,
+Bik-ha, had a sister there. Tonight she won't let the kitchen boy taste one pot.
 
-**Twist.** Her sister, Bik-ying, is alive. She gave Tao soup at the bottom:
-dried orange peel, and too much ginger. Bik-ha saw the broadcast, and doesn't
-believe a screen.
+**Twist.** Her sister, Bik-ying, is alive. She came down in Mrs Au's queue and
+went straight to the pots. She gave Tao soup: dried orange peel, and too much
+ginger. Bik-ha saw the broadcast, and doesn't believe a screen.
 
 **Choose.** *Cook her sister's soup:* one spoonful, and she pours the other pot
-away. Hau lives to sign the next order, which puts his own servants' floor in
-the dark. *Let her serve:* he dies at his table, and his deputy signs it.
+away. Hau lives to sign the next order. On the night of the storm it puts his
+own servants' floor in the dark. *Let her serve:* he dies at his table, and his
+deputy signs it.
 
 **Later.** After the ending Bik-ying comes up. Bik-ha is on the platform. Or she
 had to run, and her sister waits for three trains.
@@ -719,8 +732,9 @@ the lamp beside Tao and not Tao. Each bullet had a ring filed round it. Now one
 pins a note to a post: a roof, an hour. Ngai has missed him nine times, and
 wants out.
 
-**Twist.** Her teacher is on the next roof. He doesn't answer to General Mok.
-Shing's office pays him by the head, and he has been counting too.
+**Twist.** Her teacher is on the next roof. They were both General Mok's rifles,
+and Mok has stood his men down. Her teacher hasn't stopped. Shing's office pays
+him by the head now, and he has been counting too.
 
 **Choose,** once he's beaten. *Break her rifle:* she walks down with nothing,
 and is left alone. *Ask her to keep it:* she covers you, and never sleeps in one
@@ -746,14 +760,16 @@ lives on a breathing machine. The neighbours have complained about its noise for
 six years.
 
 **Twist.** She knows it can be done by hand. She has practised since he was
-eight. Her arms last twenty minutes, and nobody knows how long the dark will be.
-The clinics have just taught the whole street. She'd have to ask them.
+eight. Her arms last twenty minutes. The streets will come back from the bottom
+up, and hers is near the top. Nobody can tell her how long. The clinics have
+just taught the whole street. She'd have to ask them.
 
 **Play and choose.** She shows Tao how: six squeezes, in time with the boy's
 chest. Then somebody knocks. *Open the door:* on the night the whole stair
-stands in the dark, passing the pump along. *Leave it shut:* Doctor Lin's ward
-has one spare battery, made for this machine. It will see him through. Nobody
-has to be asked, the ward has no spare, and the complaints go on.
+stands in the dark for twenty minutes, passing the pump along. *Leave it shut:*
+Doctor Lin's ward has one spare battery, made for this machine. It will see him
+through. Nobody has to be asked, the ward has no spare, and the complaints go
+on.
 
 **Pays.** Hin's count: parries hold longer.
 
@@ -791,8 +807,8 @@ man's coat on the rail, and a wig.
 
 From M2 on Mr Tai does Uncle Shing's wave outside the station, for noodles.
 Everybody knows him. Close to, he's a head too short, with a gap in his teeth
-and his own grey hair under the wig. Tonight, in the dark and the rain, a crowd
-has seen only the coat. Somebody has brought a rope.
+and his own grey hair under the wig. Tonight, in the rain, with the lights
+flickering, a crowd has seen only the coat. Somebody has brought a rope.
 
 **Twist.** He could have run. Storm water is filling the court, and twenty old
 people inside won't leave until Uncle Shing tells them to. They think the
@@ -1018,10 +1034,10 @@ the sack. The old woman comes first.
 first time in a year. Choi sits on the temple steps with his leg up, fitting new
 locks to thirty doors. He doesn't charge.
 
-**In M20** he has walked up, slowly, to the upper streets. The people there are
-turning off their lights, and some of the homes have nobody in them. Lamps go
-out in those too, one by one. He leans from a window with his hands held up to
-show they're empty.
+**In M20** he is in the upper streets. He walked up that afternoon, slowly,
+before the storm doors shut. The people there are turning off their lights, and
+some of the homes have nobody in them. Lamps go out in those too, one by one. He
+leans from a window with his hands held up to show they're empty.
 
 > **Choi:** Nobody home. I turned it off. I didn't take a thing.
 
@@ -1252,8 +1268,9 @@ shoes against the wall, toes in. Then she goes down ahead of the lamp, faster
 than you can follow, and sits on her own street's bags to wait.
 
 She isn't in Mrs Au's queue, and Tao doesn't count her. Her street comes down
-the ropes the next day. After M12 she has a place on the end of a long table, by
-the steps. She tells the others who is coming before they can see.
+the dry stair in the days after. Mrs Au has a list of people who died waiting,
+and Wah's name is the first on it. Kiu has a place on the end of a long table,
+by the steps. She tells the others who is coming before they can see.
 
 ### The street
 
@@ -1396,10 +1413,10 @@ The doors open on the cool night air. She has left without waking anyone.
 ### 5. The bottom
 
 Either way, a porter from the cliff village meets her at the foot of the tower.
-Since the stair was pumped dry in M12, they've carried people down that way
-every night. On your next visit to the bottom she's ladling soup. A girl with
-short hair stands beside her, very close, not touching. Mui is pretending not to
-notice, so as not to scare her off.
+The village knows the ladder down the pump shaft, and takes her. On your next
+visit to the bottom she's ladling soup. A girl with short hair stands beside
+her, very close, not touching. Mui is pretending not to notice, so as not to
+scare her off.
 
 ### 6. Afterwards
 
@@ -1510,7 +1527,10 @@ Each is one shot, one line or one object.
 | M2   | Mr Tai outside the station, doing Shing's wave    | 28      |
 | M4   | On the queue's notice: rooms go by headcount      | 8       |
 | M4   | "No telephones up there yet. You have to write."  | 11      |
+| M4   | Two letters from the tower with the same sentence | 11      |
+|      | in both: "Settled in. Don't worry about us."      |         |
 | M7   | Half a betting slip among Kang's things           | 7       |
+| M11  | One of the 191 is a cook, Bik-ying                | 22      |
 | M12  | The soup cook is called Bik-ying. She uses dried  | 22      |
 |      | orange peel, and too much ginger                  |         |
 | M12  | Kam's wife and sons, Mrs Ko and her son, at the   | 3, 11   |
@@ -1526,26 +1546,21 @@ Each is one shot, one line or one object.
 
 The line for M4 is from `bosses-and-zone.md`. No. 11 needs it too.
 
-## Lines that wait for `FOUNDATIONS.md`
+## Matched to `FOUNDATIONS.md`
 
-That file did not exist when I finished. These lines touch power, air, numbers,
-Zhen, Shing or the company. I kept their facts as they were, or chose the
-smallest one that closes the hole, and each has to be read again against it.
+All of it, with the rows for this file in part 7.
 
-- **Power.** The clock's two hours (2). The cable that feeds no street (3). Fans
-  cut off for an empty block, and what a hand fan can do (12). The bridge's lamp
-  wire (17). Whether one battery outlasts the changeover (26). No meter turns
-  (29).
-- **Air.** The night the fans stopped (5). Air that burns (15). A dead street
-  with good air (19).
-- **Numbers.** The register at the station (3). How many still wait on the
-  riverside after Mrs Au's 191 (4, 5, 11). Three thousand letters (11). The 611
-  (27). Forty thousand complaints (30).
-- **Zhen.** That she closed the betting (7), and that her students tie one hand
-  (20).
-- **Shing and the company.** Who burns the letters (11). His office paying by
-  the head (21, 25). The order that shut the riverside (22). What is left of the
-  company after the ending (30).
+- **Changed.** Who signs what (22). Who else hears from the tower (11). Where
+  the gas and the open dark street are (15, 19). How people move when the fans
+  stop, and when the storm doors shut (2, 6, 11). Who the riflemen work for
+  (25). How the light comes back (26). A flickering top on the last night (28).
+  Where Kam's family were living (3). How the queue and the nanny get down (4,
+  5, 24).
+- **Already right.** Two hours of light a night (2). The night the fans stopped
+  (5). The betting (7). Students with the left hand tied (20). No meter turns
+  (29). The company's name over a door nobody obeys (30).
+- **Wah is one of Mrs Au's nine** (5). If Tao told Kiu, Wah lives, and the ninth
+  name is a stranger's. The count stays nine.
 
 ## Small facts I added
 
@@ -1554,32 +1569,39 @@ smallest one that closes the hole, and each has to be read again against it.
    queue can be lost (4).
 3. An employer pays for a rigger's death with a staff flat (18).
 4. One water train a week leaves by the edge gate, until the storm (23).
-5. A director signs orders. He is one signature, not a new villain (22).
+5. A director signs for pumps and wires. Only Shing closes a street (22).
 6. Doctor Lin's ward has one spare battery (26).
+7. The letter room's printed answer says "Settled in. Don't worry about us"
+   (11).
+8. One person at a crank can move enough air for sixty people. They breathe out
+   about 1.1 cubic metres of carbon dioxide an hour. To hold it at 1% takes
+   about 110 cubic metres of fresh air an hour, or 30 litres a second (12). The
+   breathing figure is the one in `FOUNDATIONS.md`.
 
 ## Clashes with `bosses-and-zone.md`
 
-I changed my side where I could, and did not touch that file.
+All settled.
 
-| What                                          | Who should act       |
+| What                                          | How                  |
 |-----------------------------------------------|----------------------|
-| Tsang: Zhen shut the betting on Station Road  | Done here. No. 7 is  |
-|                                               | hidden in a cupboard |
-| Yeung opens service doors, as Mui's keys did  | Done here. No. 24    |
-|                                               | pays something else  |
-| Three rewards were quiet steps: 6, 23 and the | Done for 23. The     |
-| Guest's slippers                              | Guest still beats 6  |
-| The Reflection and Jun both fight as a mirror | Done here. Jun's     |
-|                                               | lessons are faults   |
-| Jobs after M6, M8, M12, M15 and M18           | Done here. No. 16    |
-|                                               | waits, 8 comes before|
-| Event 3 is on the riverside from level 7, and | That file. Open it   |
-| the way down opens at the end of M8           | after M8             |
-| Event 4 has lamp breakers who want the dark.  | That file, one word. |
-| In no. 15 they are saving people              | Mine wear wet scarves|
-| Question 1: letters get answers from Hui, for | That file or M4. One |
-| the whole city                                | postman can't do nine|
-|                                               | thousand             |
+| Tsang: Zhen shut the betting on Station Road  | No. 7 is hidden in a |
+|                                               | cupboard             |
+| Yeung opens service doors, as Mui's keys did  | No. 24 pays          |
+|                                               | something else       |
+| Three rewards were quiet steps: 6, 23 and the | No. 23 pays          |
+| Guest's slippers                              | something else. The  |
+|                                               | Guest still beats 6  |
+| The Reflection and Jun both fight as a mirror | Jun's lessons are    |
+|                                               | faults, not moves    |
+| Jobs after M6, M8, M12, M15 and M18           | No. 16 waits, and 8  |
+|                                               | comes before         |
+| Event 3 opened before the way down did        | It opens after M8    |
+| Event 4's lamp breakers were villains, and    | Now they are thieves.|
+| no. 15's are saving people                    | Sau's five are told  |
+|                                               | apart there          |
+| One postman answered nine thousand families   | The letter room sends|
+|                                               | a printed answer. Hui|
+|                                               | does his own round   |
 
 ## What went
 
@@ -1605,7 +1627,8 @@ I changed my side where I could, and did not touch that file.
 
 ## What I checked, and what I didn't
 
-I read the bible, the fixes list, all three reviews, the four mission files and
-`bosses-and-zone.md`. The missions are being rewritten now, so each "opens" and
-"choose by" is right for the old text only. Nobody has played any of this, and
-nobody but me has read this version.
+I read the bible, the fixes list, all three reviews, the four mission files,
+`bosses-and-zone.md` and parts 1 to 6 of `FOUNDATIONS.md`. In its change list I
+read only the rows that touch this file. The missions are being rewritten now,
+so each "opens" and "choose by" is right for the old text only. Nobody has
+played any of this, and nobody but me has read this version.
