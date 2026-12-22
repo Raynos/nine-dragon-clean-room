@@ -1,0 +1,92 @@
+"""Does a group that stands still stand when every weight in it is a thousandth off? A zero that a thousandth can turn over is a knife's edge, not an answer.
+
+    python shake.py GROUP [GROUP ...]      JOIN_DIR: a joined city, or ALL: the folder with teststand.py and pieces.json. NAME=GROUP gives it a name for the table
+    python shake.py file=FILE.json [...]   a group that lifted.py saved
+    python shake.py check                  the cases it must get right
+    python shake.py table FILE.json [...]  the table of what OUT=FILE.json has kept, hardest place first
+CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. RUNS=5, BY=.001.
+
+WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
+    stands 5 of 5    as drawn and in all five
+    OPEN             anything else, with what went wrong. After the first run that doesn't stand a group of more than 60 s a run is not tried further
+HARDEST is the hardest worked place of the run as drawn, in percent of its limit."""
+import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded, see lifted.py
+import json, re, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
+import numpy as np, lifted
+RUNS, BY = int(os.environ.get('RUNS', 5)), float(os.environ.get('BY', .001))
+
+
+def once(c, seed, by=BY):
+    """one run; seed 0 is the city as drawn. Every run starts from the same weights"""
+    if not hasattr(c, 'drawn_weight'): c.drawn_weight = c.dead.copy()
+    c.dead = c.drawn_weight*(1+by*np.random.default_rng(seed).normal(size=len(c.pieces))[c.pc]) if seed else c.drawn_weight.copy()
+    r = lifted.Look(c, log=lambda *a: None).go(); q = lifted.read(r); s = r.summary(); told = q['tester'] or {}
+    return dict(seed=seed, stands=q['say'] == 'KEEPS' and s.get('repeatable') is not False, say=q['say'], fell=q['fell'], of=q['of'], verdict=told.get('verdict'), repeatable=s.get('repeatable'), hardest=round(float(s['hardest'])*100, 1))
+
+
+def shake(fresh, runs=RUNS, by=BY, patience=60.):
+    """fresh(): the city, cut anew for each run, so that no run leaves anything to the next"""
+    rows = []
+    for k in range(runs+1):
+        t = time.time(); rows.append(once(fresh(), k, by)); rows[-1]['s'] = round(time.time()-t, 1)
+        if not rows[-1]['stands'] and (k == 0 or rows[-1]['s'] > patience): break
+    n = sum(q['stands'] for q in rows[1:]); ok = rows[0]['stands'] and n == runs
+    return dict(say=f'stands {runs} of {runs}' if ok else 'OPEN', stood=n, tried=len(rows)-1, asked=runs, hardest=rows[0]['hardest'], of=rows[0]['of'], runs=rows)
+
+
+def why(q):
+    f = lambda x: f"{x['fell']} fell" if x['fell'] else 'no verdict' if not x['verdict'] else 'not repeatable' if x['repeatable'] is False else x['say']
+    return '' if q['say'] != 'OPEN' else ('as drawn: ' if not q['runs'][0]['stands'] else f"{q['stood']} of {q['tried']}: ")+', '.join(dict.fromkeys(f(x) for x in q['runs'] if not x['stands']))
+
+
+def table(files):
+    rows = {}
+    for p in files: rows.update(json.load(open(p)))      # the later file wins
+    out = ['| Group                    | Blocks | Hardest | Shaken       | What went wrong |', '|--------------------------|-------:|--------:|--------------|-----------------|']
+    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {q['hardest']:6.0f}% | {q['say']:12s} | {why(q)[:15]:15s} |")
+    for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}" for q in rows.values()}): out.append('' if not w else '\n'+w)
+    return '\n'.join(out)
+
+
+def main(asked):
+    if asked[:1] == ['table']: return print(table(asked[1:]))
+    J = os.environ.get('JOIN_DIR'); A = os.path.abspath(os.environ.get('ALL') or (J or '.')+'/all'); v = A+'/../versions.json'; V = json.load(open(v)) if os.path.exists(v) else {}; out = os.environ.get('OUT'); rows = json.load(open(out)) if out and os.path.exists(out) else {}; T = None
+    tester = ('fastcore.py' if os.environ.get('FAST') == '1' else 'core.py')+' '+lifted.tested(); out = out and os.path.abspath(out); files = [os.path.abspath(a[5:]) if a.startswith('file=') else None for a in asked]
+    if not all(files): os.environ.setdefault('COLLAPSE', os.environ.get('CORE') or lifted.TOOLS+'/collapse'); os.chdir(A); sys.path.insert(0, A); sys.argv = ['teststand.py']; import teststand as T
+    for a, f in zip(asked, files):
+        name, g = (os.path.basename(f), None) if f else a.split('=', 1) if '=' in a else (a, a); t = time.time()
+        if not f and not T.pick(g): print('NOTHING |', name, flush=True); continue
+        q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; q.update(missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, drawn=V.get('commit', '?'), city=V.get('id', '?')); rows[name] = q
+        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% | {why(q) or 'all stand'}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True)
+        if out: json.dump(rows, open(out, 'w'), indent=0)
+
+
+def check():
+    sys.path.insert(0, HERE); import test_slide as t      # lifted.py has put collapse-fast in front, which has a slide.py of its own
+    bad = 0
+    def ask(what, got, want, more=''): nonlocal bad; bad += got != want; print('ok   ' if got == want else 'WRONG', what+':', got, '' if got == want else f'and it must be {want}', more)
+    def case(pieces): return lambda: lifted.core.City(dict(name='case', base=t.BASE, wind=1., edge=80, pieces=json.loads(json.dumps(pieces)), joints=[]), log=lambda *a: None)
+    good = case([t.flat()]+t.tower(12.)); q = shake(good); ask('a heavy tower stands every time', q['say'], 'stands 5 of 5', f"hardest {q['hardest']:.0f}%")
+    c = good(); w = c.dead.copy(); once(c, 1); a = c.dead/w-1; body = ~c.isground; ask('its weights were really moved, each piece by its own share, by about a thousandth', (bool(3e-4 < np.std(a[np.unique(c.pc, return_index=True)[1]]) < 2e-3), len(np.unique(a[body].round(12))) > 1), (True, True)); once(c, 0); ask('   and are back as drawn afterwards', bool(np.array_equal(c.dead, w)), True)
+    ask('the same seeds give the same runs', [x['fell'] for x in shake(good)['runs']], [x['fell'] for x in q['runs']])
+    P = row(t, 7); q = shake(case(P), runs=25); ask('row 7, the knife\'s edge of 22 December, never passes', q['say'], 'OPEN', why(q)); seen = [once(case(P)(), k)['stands'] for k in range(1, 26)]; print('      shaken on its own, 25 times, it stands', sum(seen), 'times')
+    s = iter([True, True, False, True, True, True]); keep = globals()['once']
+    try: globals()['once'] = lambda c, k, by: dict(seed=k, stands=next(s), say='FELL', fell=3, of=9, verdict=True, repeatable=True, hardest=50.); q = shake(lambda: None)
+    finally: globals()['once'] = keep
+    ask('one fall in five is OPEN, not good enough', (q['say'], q['stood'], why(q)), ('OPEN', 4, '4 of 5: 3 fell'))
+    print(f'\n{bad} wrong'); return bool(bad)
+
+
+def row(t, want):
+    """row number `want` of the sixty random rows of lifted.py"""
+    rng = np.random.default_rng(3)
+    for i in range(want+1):
+        P = [t.flat()]; w = rng.uniform(4, 9); xs = np.cumsum(rng.uniform(3, 8, 4)); hs = rng.uniform(2, 14, 4)
+        for a, x in enumerate(xs):
+            for z in (-3., 3.): P += [t.pad(f'pad{a}{z}', float(x), z, s=1.2, h=.6, g='r', weight=w), dict(id=f'leg{a}{z}', group='r', kind='column', mat='rc', foot=[float(x), .6, z], size=[.7, 3., .7], weight=w)]
+        P += [dict(id='deck', group='r', kind='slab', foot=[float(xs.mean()), 3.6, 0], size=[float(xs[-1]-xs[0]+2), .6, 8.], live=0, weight=w)]+[dict(id=f'room{a}', group='r', kind='shell', foot=[float(x), 4.2, 0], size=[2.6, float(h), 6.], weight=float(rng.uniform(.5, 5)), live=0, gust=[float(rng.uniform(.5, 3))]*2) for a, (x, h) in enumerate(zip(xs, hs))]
+    return P
+
+
+if __name__ == '__main__': sys.exit(check() if sys.argv[1:] == ['check'] else main(sys.argv[1:]))

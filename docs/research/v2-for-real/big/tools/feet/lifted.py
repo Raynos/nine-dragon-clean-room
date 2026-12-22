@@ -79,11 +79,18 @@ def read(r):
     return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and not fell and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
 
 
-def group(T, names):
+def cut(T, names):
+    """a group as teststand.py cuts it and hangs it on what is missing, with its wind: the pieces, the test's own form of them, the city"""
     sel = json.loads(json.dumps(T.pick(names)))
     if not sel: return None
-    d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0); d = T.double(d, 1.); have = {q['id'] for q in sel}
-    c = T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
+    d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0); d = T.double(d, 1.)
+    return sel, d, T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
+
+
+def group(T, names):
+    it = cut(T, names)
+    if not it: return None
+    sel, d, c = it; have = {q['id'] for q in sel}
     keep = os.environ.get('SAVE') or (os.path.join(os.path.dirname(os.path.abspath(os.environ['OUT'])), 'group-'+re.sub(r'\W+', '-', names)[:40]+'.json') if os.environ.get('OUT') and len(sel) < 5000 else '')
     if keep: json.dump(dict(city=d, wx=np.asarray(c.wx).tolist(), wz=np.asarray(c.wz).tolist()), open(keep, 'w'), default=lambda x: x.tolist())
     q = read(Look(c, log=lambda *a: None).go()); q['missing'] = len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}); q['pieces'] = len(sel); return q
@@ -96,10 +103,14 @@ def line(names, q, commits):
 def tested(): return subprocess.run(['git', 'log', '-1', '--format=%h', '--', TOOLS+'/collapse/core.py'], cwd=TOOLS, capture_output=True, text=True).stdout.strip() if not os.environ.get('CORE') else os.path.basename(os.environ['CORE'])
 
 
-def alone(path):
+def saved(path):
+    """a group from a file that SAVE or OUT wrote"""
     d = json.load(open(path)); s = open(TOOLS+'/city/teststand.py').read(); a = s.index('class City('); space = dict(core=core, np=np); exec(s[a:s.index('CAVE=', a)], space); c = space['City'](d['city'], log=lambda *a: None)
     if np.shape(c.wx) != np.shape(d['wx']): raise SystemExit(f'{path} was cut into other blocks: this tester cannot take its wind')
-    c.wx, c.wz = (np.asarray(d[k], float) for k in ('wx', 'wz')); q = read(Look(c, log=lambda *a: None).go()); q.update(missing=0, pieces=len(c.pieces)); return q
+    c.wx, c.wz = (np.asarray(d[k], float) for k in ('wx', 'wz')); return c
+
+
+def alone(path): c = saved(path); q = read(Look(c, log=lambda *a: None).go()); q.update(missing=0, pieces=len(c.pieces)); return q
 
 
 def main():
