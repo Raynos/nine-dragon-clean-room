@@ -4,7 +4,7 @@ import { beforeAll, expect, test } from 'vitest';
 import type { PlaceParts } from '../../pages/one/types';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
-import { HEAP, heapAt } from '../../src/one/m3/fallen';
+import { DUG, HEAP, heapAt } from '../../src/one/m3/fallen';
 import { fallen } from '../../src/one/m3/ground';
 import { roofsFallen } from '../../src/one/m3/roofs';
 import { RUBBLE } from '../../src/one/m6/ground';
@@ -19,9 +19,16 @@ test('what is to be found has its mark there, and nobody falls from it', () => {
   for (const n of names) { const { at, facing } = parts.marks[n]!, h = new Hands(place, at, parts.ground.catches, facing); h.run(0.8); const p = h.hero.pos; expect([n, h.hero.grounded, Math.hypot(p.x - at.x, p.z - at.z) < 0.15, Math.abs(p.y - at.y) < 0.15]).toEqual([n, true, true, true]); h.remove(); }
 });
 test('he walks up from the landing to the top without a jump, and no further than the hill goes', () => {
-  for (const x of [-2.5, 0.5, 1.8]) {
+  for (const x of [-2.5, 0, 3.2]) {
     const { at } = fallen.mark, h = new Hands(place, { ...at, x }, parts.ground.catches); h.run(16, () => { h.stick(0, -1); return h.hero.pos.z < HEAP.back - 2; }); expect([x, h.hero.pos.z < HEAP.back - 1, Math.abs(h.hero.pos.y - HEAP.top) < 0.3]).toEqual([x, true, true]);
     h.run(3, () => { h.stick(0, -1); return false; }); expect(h.hero.pos.z).toBeGreaterThan(HEAP.end - 0.1); h.remove();
+  }
+});
+test('he walks from the landing to the Night Market\'s door and back, down in the way they dug, and nothing lies on the door', () => {
+  const door = fallen.ground.ways!.find((w) => w.to === 'night-market')!.from as { x: number; y: number; z: number }; expect(door.x > DUG.x0 + 0.5 && door.x < DUG.x1 - 0.5).toBe(true);
+  for (const x of [1.4, 1.9, 2.4]) {
+    const h = new Hands(place, { ...fallen.mark.at, x }, parts.ground.catches); h.run(12, () => { h.stick(0, -1); return h.hero.pos.z < 0.9; }); expect([x, h.hero.pos.z < 0.95, Math.abs(h.hero.pos.y) < 0.1, Math.hypot(h.hero.pos.x - door.x, h.hero.pos.z - door.z) < 1.2]).toEqual([x, true, true, true]);
+    h.run(12, () => { h.stick(0, 1); return h.hero.pos.z > 15.5; }); expect([x, h.hero.pos.z > 15.4]).toEqual([x, true]); h.remove();
   }
 });
 test('nobody who fights stands where he comes in, and no contract asks for a gang that is gone', () => {

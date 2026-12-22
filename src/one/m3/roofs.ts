@@ -170,7 +170,7 @@ async function over(down: boolean): Promise<PlaceParts> {
       'find laundry': at(9.9, TOPS.e5, 32.2, -PI / 2), 'find canopy': at(-2.3, 3.9, 0.7, 0), 'find balcony': at(-3.95, 1.56, 13.95, PI / 2), 'find raft': at(0.45, RAFT.y, RAFT.z + 0.4, 0), 'find end': at(4.7, TOPS.end, 51.9, PI), 'find ledge': at(-11.85, LEDGE.y, LEDGE.z - 1.1, 0),
       'find mast': at(MAST.x, MAST.y, MAST.z, -PI / 2), 'find shed': at(7, TOPS.e3 + 2.2, 17.8, -PI / 2), 'find pigeons': at(-10.4, TOPS.w1, 6.9, PI / 2), 'find wing': at(6.4, TOPS.theatre - 0.52, -8.6, 0), 'find arm': at(TOWER.arm + 0.1, TOWER.a, TOWER.z, -PI / 2), 'find crown': at(TOWER.x - 0.45, TOWER.top, TOWER.z - 0.1, 0),
       'find cartons': down ? at(3.85, middle.y, 15.4, -PI / 2) : at(-3.85, middle.y, 18.1, PI / 2),
-      ...(down ? { 'view theatre': hill(0, -9.5), 'view tower': at(-9.4, TOPS.w0, 1.7, 0), 'find canopy': hill(2.4, 4.2), 'find wing': hill(7.6, -6.5), 'find arm': hill(-8, -3.4), 'find crown': hill(-1.2, -12), 'find mast': at(6.2, TOPS.e2, 10.4, -PI / 2) } : {}),
+      ...(down ? { 'view theatre': hill(0, -9.5), 'view tower': at(-9.4, TOPS.w0, 1.7, 0), 'find canopy': hill(-1.2, 5), 'find wing': hill(7.6, -6.5), 'find arm': hill(-8, -3.4), 'find crown': hill(-1.2, -12), 'find mast': at(6.2, TOPS.e2, 10.4, -PI / 2) } : {}),
     },
   };
 }
