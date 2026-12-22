@@ -7,9 +7,10 @@
 # FOLDER is city, upper, under/w, city/proof, under/tests, collapse ... OUT gets the pictures or answers and log.txt.
 # LANE=name gives a lane its own queue, so lanes do not wait for each other: use THREADS=5 with it.
 # THREADS=1..12 (12 if unset). UP and CITY mean what they mean to city.py. The job works on a copy, never in FOLDER.
+# MEM_GB=14 is the most memory a job may take, all it starts together. Above it the job says "stopped at N GB" and ends with 99.
 set -u -o pipefail
 R=$(cd "$(dirname "$0")" && pwd -P); M=$R/mini; PY=$R/collapse/venv/bin/python; CAP=$R/cap.h; [ -f "$CAP" ] || CAP=$M/cap.h
-use() { sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2; }
+use() { sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 2; }
 [ $# -ge 4 ] || use
 kind=$1; lane=${2%/}; case $kind in pic|test) ;; *) use ;; esac
 case "$lane" in ''|/*|*..*|mini*) echo "FOLDER is a folder inside $R"; exit 2 ;; esac
@@ -23,9 +24,11 @@ out=$3; shift 3; T=${THREADS:-12}; case $T in [1-9]|1[0-2]) ;; *) T=12 ;; esac
 export MINI_THREADS=$T LOOK_THREADS=$T VECLIB_MAXIMUM_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
 export PYTHONDONTWRITEBYTECODE=1 IN_GENTLE=1 PATH=$(dirname "$PY"):$PATH
 [ "$lane" = upper ] && export CITY=${CITY:-band,upper}      # what upper/small.sh and upper/test.sh do
-J=$(mktemp -d "$M/work/$kind.XXXXXX") || exit 1; trap 'rm -rf "$J"' EXIT; trap 'exit 130' INT TERM; log=$out/log.txt; start=$SECONDS
+J=$(mktemp -d "$M/work/$kind.XXXXXX") || exit 1; watch=; trap 'kill $watch 2>/dev/null; rm -rf "$J"' EXIT; trap 'exit 130' INT TERM; log=$out/log.txt; start=$SECONDS
 say() { echo "$*" | tee -a "$log"; }
+stopped() { [ ! -f "$J/.stopped" ] || { say "stopped at $(cat "$J/.stopped") GB while $1 (limit ${MEM_GB:-14}, MEM_GB=): this is not a result"; exit 99; }; }
 echo "$(date '+%F %T') $kind $lane $* (up to $T threads)" > "$log"
+"$PY" -I "$R/mini-watch.py" $$ "${MEM_GB:-14}" "$J" > /dev/null 2>> "$log" & watch=$!; disown $watch
 
 # a copy to work in, with the paths written in the scripts pointed at it. Old pictures stay behind, so none can pass for a new one
 top=${lane%%/*}; skip=(--exclude venv --exclude __pycache__ --exclude 'light_*.bin' --exclude '_*.bin' --exclude '*.ppm' --exclude '/collapse/out/*')
@@ -61,7 +64,7 @@ fi
 
 # the city's data, always made afresh from its source, so it can never be out of step
 if [ -f scene.py ]; then
-  s=$SECONDS; { [ ! -f join.py ] || python3 join.py; } >> "$log" 2>&1 && python3 scene.py >> "$log" 2>&1 || { tail -5 "$log"; say "CITY BUILD FAILED"; exit 1; }
+  s=$SECONDS; { [ ! -f join.py ] || python3 join.py; } >> "$log" 2>&1 && python3 scene.py >> "$log" 2>&1 || { stopped building; tail -5 "$log"; say "CITY BUILD FAILED"; exit 1; }
   say "city built in $((SECONDS-s)) s"
 fi
 
@@ -95,6 +98,7 @@ else
   esac 2>&1 | tee -a "$log"
 fi
 code=$?
+stopped "$([ $kind = pic ] && echo drawing || echo testing)"
 if [ $kind = test ]; then find "$W" -type f -newer "$J/.start" ! -name '*.py' ! -name '*.dylib' ! -name '*.pyc' -exec cp {} "$out/" \; ; fi
-say "exit $code, $((SECONDS-s)) s of work, $((SECONDS-start)) s in all"
+say "exit $code, $((SECONDS-s)) s of work, $((SECONDS-start)) s in all, at most $(cat "$J/.peak" 2>/dev/null || echo '?') GB of memory"
 exit $code

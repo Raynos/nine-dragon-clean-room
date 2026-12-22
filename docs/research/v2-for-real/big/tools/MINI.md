@@ -25,6 +25,9 @@ ssh "$MINI" "cd '$PWD' && ./mini-run.sh test city mini/out/lantern lantern -v"
   threads; `THREADS=4` uses fewer.
 - The city is built afresh from its source for every job, about 4 s, in a copy that
   is thrown away. `UP` and `CITY` work as before. `upper` gets `CITY=band,upper`.
+- A job may take 14 GB of memory, all it starts together. Above that it says "stopped at N GB
+  while building" (or testing, drawing) and ends with 99: that is no result. `MEM_GB=30` in
+  front allows more. The last line of `log.txt` says the most it took.
 - Exit 0 means the job ran, not that the city stands. Read `log.txt` in `OUT`.
 - Films are not set up: they need node and rapier, which are not here.
 
