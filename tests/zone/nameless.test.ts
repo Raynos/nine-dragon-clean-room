@@ -10,7 +10,7 @@ import planned from '../../story/planned.json';
 const SRC = resolve(import.meta.dirname, '../../src');
 /** Code that is one mission or one scene, and may say its name: missions 1 to 6 are built by hand, each in its own files (`one/`, or a file called after it). */
 const MISSION = /^(one|film\/scenes)\/|\/m\d+(-[\w-]+)?\.ts$/;
-/** A district's own folder: its card names the districts its ways lead to (src/zone/city/district.ts, `ways`). Nothing shared lies there */
+/** A district's own folder may name places: itself, and those its ways lead to (src/zone/city/district.ts, `ways`). No quest, no mission, no camp and nobody */
 const PLACE = /^districts\//;
 /** Tables and plans that only list by name what is there. Whoever is new here gives the reason. */
 const LISTS: Record<string, { why: string; names: string[] }> = {
@@ -38,9 +38,9 @@ it('the check sees a name when there is one', () => {
   expect(named("// 'm6' in a remark\nconst seven = 'doors', m6 = 'm66';", names())).toEqual([]);
 });
 it('nothing in src/ names a quest, a mission, a camp or a district', () => {
-  const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !MISSION.test(f) && !PLACE.test(f));
+  const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !MISSION.test(f)), places = new Set([...story().quests.map((q) => q.place), ...shares.map((s) => s.id)]);
   expect(files.length).toBeGreaterThan(100);
-  expect(files.flatMap((f) => named(readFileSync(join(SRC, f), 'utf8'), names()).filter(([, name]) => !LISTS[f]?.names.includes(name)).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
+  expect(files.flatMap((f) => named(readFileSync(join(SRC, f), 'utf8'), names()).filter(([, name]) => !LISTS[f]?.names.includes(name) && !(PLACE.test(f) && places.has(name))).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
 });
 it('a mission is one more file: the book holds every file in story/quests/, and no list of them exists', () => {
   const files = readdirSync(resolve(SRC, '../story/quests')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')).sort();
