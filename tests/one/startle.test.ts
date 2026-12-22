@@ -6,7 +6,7 @@ const T = 1 / 60, FAR = { x: 0, y: 0, z: 0 }, run = (s: Startle, secs: number, h
 const apart = (s: Startle): number => { let d = 9; s.people.forEach((a, i) => s.people.forEach((b, k) => { if (k > i) d = Math.min(d, Math.hypot(a.x - b.x, a.z - b.z)); })); return d; };
 describe('the market when he comes through its roof', () => {
   it('talks before, throws up its arms, gasps and stares, and talks again', () => {
-    const s = new Startle(MARKET), all = (): Set<string> => new Set(s.people.map((p) => p.pose)); run(s, 2); expect(all()).toContain('talk'); expect(all()).not.toContain('startled');
+    const s = new Startle(MARKET), all = (): Set<string> => new Set(s.people.map((p) => p.pose ?? 'runs')); run(s, 2); expect(all()).toContain('talk'); expect(all()).not.toContain('startled');
     s.falls(FAR); run(s, 0.9); expect(s.people.filter((p) => p.pose === 'startled').length).toBeGreaterThan(5); expect(s.people.filter((p) => p.pose === 'grips').length).toBeGreaterThan(3);
     run(s, 6); expect(all()).not.toContain('startled'); expect(all()).not.toContain('talk'); expect(all()).toContain('gasps'); expect(all()).toContain('stares');
     run(s, 34); expect(all()).toContain('talk');
@@ -23,11 +23,11 @@ describe('the market when he comes through its roof', () => {
   it('never stands in one another, and moves without a jump', () => {
     const s = new Startle(MARKET); s.falls(FAR); let was = s.people.map((p) => ({ ...p })), most = 0, least = 9;
     run(s, 45, { x: 2, y: 0, z: 1 }, () => { s.people.forEach((p, i) => { most = Math.max(most, Math.hypot(p.x - was[i].x, p.z - was[i].z)); }); was = s.people.map((p) => ({ ...p })); least = Math.min(least, apart(s)); });
-    expect(most).toBeLessThan(STARTLE.flees * T * 1.05); expect(least).toBeGreaterThan(0.3);
+    expect(most).toBeLessThan(STARTLE.runs * 1.1 * T * 1.02); expect(least).toBeGreaterThan(0.3);
   });
-  it('leaves the fight its ground, from two seconds after he has landed (kit/wreck-hall.ts)', () => {
-    const s = new Startle(MARKET); s.falls(FAR); run(s, 2.5);
-    run(s, 40, { x: 4, y: 0, z: 3 }, () => { for (const p of s.people) { expect(p.z > -2.8 && p.z < 1.7).toBe(false); expect(p.z > 2.9 && p.z < 6.1).toBe(false); expect(p.x < -2.1 && p.z > 6.4).toBe(false); expect(p.x > 3.9 && p.x < 5.1 && p.z < -4).toBe(false); expect(Math.hypot(p.x - 8.6, p.z - 5.3)).toBeGreaterThan(1.6); } });
+  it('leaves the fight its ground, from four and a half seconds after he has landed, but for a strip at the eastern shop (kit/wreck-hall.ts)', () => {
+    const s = new Startle(MARKET); s.falls(FAR); run(s, 4.5);
+    run(s, 40, { x: 4, y: 0, z: 3 }, () => { for (const p of s.people) { expect(p.z > -2.8 && p.z < 1.7).toBe(false); expect(p.z > 2.9 && p.z < 6.1 && p.x < 12.9).toBe(false); expect(p.x < -2.1 && p.z > 6.4).toBe(false); expect(p.x > 3.9 && p.x < 5.1 && p.z < -4).toBe(false); expect(Math.hypot(p.x - 8.6, p.z - 5.3)).toBeGreaterThan(1.6); } });
   });
   it('stands still while the lamps are out', () => { const s = new Startle(MARKET); s.still(true); const was = JSON.stringify(s.people); run(s, 5); expect(JSON.stringify(s.people)).toBe(was); expect(was).not.toContain('"talk"'); s.still(false); run(s, 40); expect(s.people.some((p) => p.pose === 'talk')).toBe(true); });
 });

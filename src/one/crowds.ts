@@ -89,6 +89,9 @@ export const MARKET: readonly Place[] = [
   { x: 3.35, z: 8.9, face: 1.57, with: 14, back: [0, 0.6] }, { x: 4.15, z: 9.2, face: -1.57, with: 13, back: [0, 0.6] },
   // two mothers, and their children who have gone too far ahead
   { x: 10.35, z: 6.1, face: N, pulls: 16, back: [0, 0.45] }, { x: 9.9, z: 4.4, face: N, child: true }, { x: 1.75, z: 6.05, face: N, pulls: 18, back: [0, 0.5] }, { x: 1.3, z: 4.5, face: N, child: true },
+  // in the aisle, before his eyes: they run, two through the gap between the shops, three to the lights in the east, from where they watch
+  { x: 6.3, z: -0.7, face: S, leaves: [[6.6, 2.4], [6.5, 7.4], [6, 10.1]] }, { x: 4.9, z: 0.9, face: 1.2, leaves: [[5.7, 2.5], [6.2, 5], [6, 7.6], [4.1, 10.5]] },
+  { x: 8.2, z: 1, face: -1.9, leaves: [[7.5, 2.4], [8.4, 3.7], [10.9, 4], [13.15, 5.2]] }, { x: 10.8, z: -0.8, face: -1.6, leaves: [[10.9, 1.2], [10.9, 3.2], [13.1, 3.95]] }, { x: 12, z: 1.1, face: -2.6, child: true, leaves: [[10.95, 1.6], [10.95, 3], [13.1, 4.5]] },
   // and whoever came to buy
   { x: 0.35, z: 5.9, face: N, back: [0, 0.65] }, { x: 10.65, z: -4.8, face: S, back: [0, -0.7] }, { x: 5.55, z: 8.9, face: N, back: [0, 0.5] }, { x: -2, z: -4.8, face: S, back: [0, -0.7] }, { x: 5.1, z: 10.6, face: N },
 ];

@@ -155,7 +155,7 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     }
     // arms thrown up before the face, the palms out, the back away from it, one foot behind
     case 'startled': {
-      const shake = 0.012 * s(t * 11); d.hips.z -= 0.05; d.hips.y -= 0.05 * tall; d.solve(); feet(d, { L: [0.12, 0, 0.14, 0], R: [-0.13, 0, -0.2 * tall, 0.1] });
+      const shake = 0.012 * s(t * 11); d.hips.z -= 0.05; d.hips.y -= 0.05 * tall; d.solve(); feet(d, { L: [0.12, 0, 0.07, 0], R: [-0.13, 0, -0.13 * tall, 0.1] });
       tip(d, 'spine', -0.16, -0.08); d.solve(); tip(d, 'chest', -0.06, -0.1); d.solve(); roll(d, 'clavL', 0.22); roll(d, 'clavR', -0.22); d.solve(); tip(d, 'neck', 0.1, 0.1); d.solve(); tip(d, 'head', 0.06, 0.14); d.solve();
       const h = d.wp[rig.id.head]; hand(d, 'L', h.x + 0.2, h.y - 0.02 + shake, h.z + 0.3, 0.9, 0); hand(d, 'R', h.x - 0.17, h.y + 0.08 - shake, h.z + 0.26, 0.9, 0); return;
     }
@@ -167,7 +167,7 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     // the neck long, the arms forgotten
     case 'stares': tip(d, 'spine', 0.05); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', -0.12, 0.05 * s(t * 0.5)); d.solve(); d.arm('L', [0.2, -1, 0.04], [0.06, -1, 0.3 + 0.02 * s(t)]); d.arm('R', [0.17, -1, -0.02], [0.05, -1, 0.2]); return;
     // both hands on the edge of the stall, half behind it
-    case 'grips': d.hips.y -= 0.07 * tall; d.hips.z -= 0.04; d.solve(); feet(d, { L: [0.14, 0, 0.08, 0], R: [-0.14, 0, -0.16, 0.1] }); tip(d, 'spine', 0.26); d.solve(); tip(d, 'chest', 0.08); d.solve(); roll(d, 'clavL', 0.2); roll(d, 'clavR', -0.2); d.solve(); tip(d, 'neck', -0.06); d.solve(); tip(d, 'head', -0.16, 0.05 * s(t * 0.6)); d.solve(); hand(d, 'L', 0.27, 0.93 * tall, 0.4, 0.9); hand(d, 'R', -0.25, 0.93 * tall, 0.4, 0.9); return;
+    case 'grips': d.hips.y -= 0.035 * tall; d.hips.z -= 0.04; d.solve(); feet(d, { L: [0.14, 0, 0.08, 0], R: [-0.14, 0, -0.16, 0.1] }); tip(d, 'spine', 0.15); d.solve(); tip(d, 'chest', 0.05); d.solve(); roll(d, 'clavL', 0.2); roll(d, 'clavR', -0.2); d.solve(); tip(d, 'neck', -0.06); d.solve(); tip(d, 'head', -0.16, 0.05 * s(t * 0.6)); d.solve(); hand(d, 'L', 0.27, 0.93 * tall, 0.4, 0.9); hand(d, 'R', -0.25, 0.93 * tall, 0.4, 0.9); return;
     // an arm round the child at their left side, the other hand held out against whatever comes
     case 'shields': tip(d, 'spine', 0.08, 0.3); d.solve(); roll(d, 'spine', -0.08); d.solve(); tip(d, 'chest', 0.04, 0.15); d.solve(); tip(d, 'neck', 0.02, -0.3); d.solve(); hand(d, 'L', 0.3, 0.78 * tall, 0.24, 0.9); hand(d, 'R', -0.12, 1.05 * tall, 0.36, 0.8); return;
     // winding a hose: bent a little, hand over hand round a coil that hangs before the belly
