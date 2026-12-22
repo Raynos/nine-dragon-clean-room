@@ -94,7 +94,7 @@ export function vest(W: Wardrobe) {
   // [height, how far it stands off the coat's cut, how far up the ribs it is (over 1: above them)]
   const rows: [number, number, number][] = [];
   for (let i = 0; i <= n; i++) { const t = i / n; rows.push([lerp(yb, pit, t), i === 0 ? 0.008 : 0.021, t]); }
-  rows.push([lerp(pit, sh, 0.5), 0.017, 2], [sh, 0.013, 2], [lerp(sh, neck, 0.6), 0.012, 2], [neck, 0.011, 2], [neck + 0.002 * s, 0.004, 2]);
+  rows.push([lerp(pit, sh, 0.28), 0.032, 2], [lerp(pit, sh, 0.7), 0.029, 2], [sh, 0.025, 2], [lerp(sh, neck, 0.6), 0.018, 2], [neck, 0.013, 2], [neck + 0.002 * s, 0.004, 2]);
   g.tube(rows.map(([y, ex, t]) => ({ ...coatRing(B, y, ex * s), s: t })), Math.round(34 * B.q), {
     mat: MAT.leather, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
     col: (r, _i, _a, o) => { const k = r.s! > 1 ? 0 : 0.5 + 0.5 * Math.cos(r.s! * ribs * 2 * Math.PI), col = k > 0.8 ? c.rib : c.col; o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; },
