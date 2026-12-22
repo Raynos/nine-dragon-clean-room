@@ -1,10 +1,11 @@
 """What falls first, and what is only pulled down with it.
 
-    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE]
+    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad]
                                                                          ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
     python causes.py check               a table hit by a falling mast must come out as a victim
 
 pins=FILE: the join's list of pins that hold like clamps; their number goes to the head of the table, the list by owner to its foot.
+hold=NAMES: every piece whose name begins so is cast to the rock under it, to see what else falls once these stand. NO VERDICT, and the table says so.
 WIND=0 before it: no wind; what fails then is certain, whatever the wind should be.
 The same command after each join, with the same OUT and the same settings, also says what became of every cause since the run before: gone, better, worse or new.
 Beside each cause stands the hardest whole line through the piece (lines.py): over 100% the overload is real, under it only a peak that grows as blocks shrink.
@@ -203,11 +204,13 @@ def main():
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
     sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); held = dict(b=set(), j=set())
+    if opt.get('hold'):
+        few = tuple(opt['hold'].split(',')); sel = [dict(p, anchor=True) if p['id'].startswith(few) else p for p in sel]; print('  HELD BY HAND, NO VERDICT:', sum(p['id'].startswith(few) for p in sel), 'pieces', few)
     for n in range(1, int(opt.get('layers', 1))+1):
         t = time.time(); Watch.cure = held if n > 1 else None; text = io.StringIO()
         with contextlib.redirect_stdout(text): res = T.run('all', sel=sel, name='all')
         r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of.get(i, 'rock'))]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
-        head = f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
+        head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
         pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
