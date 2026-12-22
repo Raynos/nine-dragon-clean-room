@@ -1,0 +1,59 @@
+// Only for tools/zone/station-road.mjs: the houses along Station Road as the city has them, dressed with the tower kit into one made file. No page loads this.
+// What is dressed is no longer drawn plain: `covers` holds one tight box for each, and card.ts gives them to the city.
+import { clothe, HOMES, loose, PLAIN, FRONTS, type P3, type Piece } from '../../look/towers/clothe';
+import { pack } from '../../look/towers/mesh';
+import { awake, shaded } from '../../look/towers/shade';
+import { joined } from '../../look/towers/shipped';
+import { dice } from '../../look/stand/street';
+import type { Box } from '../../zone/city/district';
+import { EAVES, HOUSES, PLAN, Y } from './plan';
+
+/** a piece of the city's file, as far as this needs it */
+export interface CityBox { kind: string; g: string; shape: string; c: readonly [number, number, number]; size: readonly [number, number, number]; yaw: number; look?: { surface: number; tint?: number } }
+/** `rows` are what hangs on the houses: x, y, z, along, up, across, yaw, colour, surface */
+export interface CityFile { pieces: readonly CityBox[]; rows: readonly (readonly number[])[]; palette: readonly number[] }
+/** the station's own hall (its columns and green roofs stay the city's), houses with open stairs in them, and how far from the road houses are dressed (m) */
+const STATION = '421', STAIRS = new Set(['3402', '3405', '3406', '3407', '2177']), REACH = 62;
+/** surfaces of what hangs on a house: a room, a sign, a lit tube, cloth */
+const ROOM = 1, TRINKETS = new Set([4, 13, 14]);
+/** how far things hang out from a wall (m) */ const OUT = 1.9;
+const EYES: readonly P3[] = PLAN.way.flatMap(({ at: [x, y, z] }): P3[] => [[x, y + 1.7, z]]);
+const away = (x: number, y: number, z: number): number => Math.min(...EYES.map((e) => Math.hypot(e[0] - x, Math.max(0, y - e[1]), e[2] - z)));
+/** metres from a point to the nearest front that the street kit draws */
+const toFront = (x: number, z: number): number => Math.min(...HOUSES.map(({ left: [a, b], right: [c, d] }) => { const dx = c - a, dz = d - b, t = Math.min(1, Math.max(0, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a - dx * t, z - b - dz * t); }));
+const corners = (b: Piece): [number, number][] => [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [1, 0], [-1, 0]].map(([u, v]) => { const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return [b.x + u! * b.hx * c - v! * b.hz * s, b.z + u! * b.hx * s + v! * b.hz * c]; });
+const e2 = (v: number): number => Math.round(v * 100) / 100;
+/** the upright box round a turned one, `more` metres larger along the ground (and never less than its own half sizes: the city compares those as they are) */
+const round = (b: Piece, more: number): Box => { const c = Math.abs(Math.cos(b.yaw ?? 0)), s = Math.abs(Math.sin(b.yaw ?? 0)), ex = Math.max(b.hx, c * b.hx + s * b.hz) + more, ez = Math.max(b.hz, s * b.hx + c * b.hz) + more; return { min: { x: e2(b.x - ex), y: e2(b.y - b.hy - .05), z: e2(b.z - ez) }, max: { x: e2(b.x + ex), y: e2(b.y + b.hy + .05), z: e2(b.z + ez) } }; };
+const within = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] >= b.min[k] && a.max[k] <= b.max[k]);
+
+export function bake({ pieces, rows, palette }: CityFile) {
+  const own: Piece[] = [], low: Piece[] = [], hues = new Map<string, P3>(), r = dice(2401); let covers: Box[] = [];
+  const box = ([x, y, z]: readonly number[], [l, h, w]: readonly number[], yaw: number): Piece => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: -yaw * Math.PI / 180, kind: HOMES });
+  const reached = (b: Piece): boolean => b.y + b.hy > Y && away(b.x, b.y - b.hy, b.z) - Math.hypot(b.hx, b.hz) < REACH;
+  /** behind the street kit's fronts a house begins over their eaves, and what lies below stands back from them */
+  const take = (b: Piece): void => {
+    const kit = Math.min(...corners(b).map(([u, v]) => toFront(u, v))) < 1.6 || toFront(b.x, b.z) < Math.max(b.hx, b.hz); if (!kit || b.y - b.hy > EAVES - .3) { own.push(b); return; }
+    const top = b.y + b.hy, foot = b.y - b.hy; if (top > EAVES + 1.2) own.push({ ...b, y: (EAVES - .3 + top) / 2, hy: (top - EAVES + .3) / 2 }); if (Math.min(b.hx, b.hz) > 2) { const end = Math.min(top, EAVES - .3); low.push({ ...b, y: (foot + end) / 2, hy: (end - foot) / 2, hx: b.hx - .4, hz: b.hz - .4, kind: PLAIN }); }
+  };
+  const walls: Piece[] = [];
+  for (const p of pieces) {
+    if (p.kind !== 'shell' || p.g === STATION) continue; const b = box(p.c, p.size, p.yaw); if (!reached(b)) continue;
+    // (a house and what is hung on it wear one colour, most of the time)
+    if (!hues.has(p.g) || r() < .25) hues.set(p.g, FRONTS[Math.floor(r() * FRONTS.length)]!); b.hue = hues.get(p.g)!; walls.push(b); take(b); covers.push(round(b, STAIRS.has(p.g) ? .05 : OUT));
+  }
+  // what hangs on them: rooms are dressed like houses, signs and cloths come from the kit
+  const near = (b: Piece): Piece | undefined => walls.find((w) => { const c = Math.cos(w.yaw!), s = Math.sin(w.yaw!), dx = b.x - w.x, dz = b.z - w.z; return Math.abs(b.y - w.y) < w.hy + 1 && Math.abs(dx * c + dz * s) < w.hx + OUT && Math.abs(dz * c - dx * s) < w.hz + OUT; });
+  const rest: { b: Piece; tint: number }[] = [];
+  for (const q of rows) {
+    const b = box(q, q.slice(3), q[6]!); if (!reached(b)) continue; const w = near(b); if (!w) continue;
+    if (q[8] === ROOM) { b.hue = r() < .5 ? w.hue! : FRONTS[Math.floor(r() * FRONTS.length)]!; take(b); covers.push(round(b, .05)); } else if (TRINKETS.has(q[8]!)) covers.push(round(b, .05)); else rest.push({ b, tint: q[7]! });
+  }
+  covers = covers.filter((a, i) => !covers.some((b, k) => k !== i && within(a, b) && (k < i || !within(b, a))));
+  // whatever else a cover takes in is drawn here, in its own colour, unless it is thin: it is still solid
+  for (const p of pieces) if (p.kind !== 'shell' && p.shape === 'box' && p.g !== STATION) { const b = box(p.c, p.size, p.yaw); if (reached(b)) rest.push({ b, tint: p.look?.tint ?? 0 }); }
+  // (but not the tin roof of a room that hung before one of the street kit's fronts)
+  for (const { b, tint } of rest) if (!(toFront(b.x, b.z) < 3 && b.y < EAVES + 2 && Math.max(b.hx, b.hz) < 3) && Math.min(b.hx, b.hy, b.hz) > .06 && covers.some((c) => within({ min: { x: b.x - b.hx, y: b.y - b.hy, z: b.z - b.hz }, max: { x: b.x + b.hx, y: b.y + b.hy, z: b.z + b.hz } }, c))) { const n = palette[tint] ?? 0x777777; low.push({ ...b, kind: PLAIN, hue: [16, 8, 0].map((k) => (((n >> k) & 255) / 255) ** 2.2 * 1.2) as unknown as P3 }); }
+  const houses = [...own, ...low], more = clothe(own, EYES, { near: 45, reach: 60, clear: 5, under: 3, over: 6, down: 12, up: 70, seed: 'station road', among: houses }), all = [...houses, ...more], off = new Set(loose(all)), left = shaded(all.filter((b) => !off.has(b)), houses, { sun: [-.6, .5, .3], dull: .2, least: .4 });
+  return { ...joined({ awake: pack(left.filter(awake), EYES, [], 3500), asleep: pack(left.filter((b) => !awake(b)), EYES, [], 3500) }), covers, blocks: left.length, houses: own.length };
+}

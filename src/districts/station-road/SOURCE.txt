@@ -1,0 +1,3 @@
+Made from: our own city plan (its houses) and our own tower kit, src/look/towers. Nobody else's shape or picture is in these files.
+
+towers.bin, towers.json and covers.json are worked out by tools/zone/station-road.mjs. Run it again after every new city.

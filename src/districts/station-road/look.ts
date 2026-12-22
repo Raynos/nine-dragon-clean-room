@@ -1,0 +1,20 @@
+// How Station Road looks: the street kit along the first street, the houses over it, the edge over the drop, and the station's things.
+import type { Solid } from '../../core/place';
+import { streetLook } from '../../look/street/look';
+import { behind } from '../../look/towers/behind';
+import type { Looks } from '../../zone/city/district';
+import { kerb, railing, solids as edges } from './edge';
+import { bigLamp, hall } from './hall';
+import { CUT, PLAN } from './plan';
+import { furniture, lamps as posts, lorriesOf, verge } from './things';
+import towers from './towers.bin?url';
+import list from './towers.json';
+
+/** the city's hour (src/zone/city/open.ts) */
+const CLOCK = 18.64;
+export const load = async (): Promise<Looks> => {
+  const [rails, props, houses] = await Promise.all([railing(), furniture(), behind(towers, list as unknown as Parameters<typeof behind<'awake' | 'asleep'>>[1], { awake: [.75, 1], asleep: [.12, .5] }, CLOCK, 1.6)]);
+  let cars: Solid[] = [];
+  const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null; verge(look.wet, look.shapes[PLAN.id]!);
+  return { look, things: [...things, ...rails.things, ...props.things, ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
+};
