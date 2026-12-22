@@ -164,6 +164,8 @@ export async function readies(game: Game): Promise<void> {
     const all = stockOf(game, role), most = CREW.includes(role) ? 2 : 1;
     if (all.length >= most) continue;
     const body = new FoeBody(nobody, 'npc', role), { group } = body.body; all.push(body);
+    // (the light's cold edge round him changes his shaders: before he is drawn for the first time)
+    game.light?.edge?.on(group);
     group.scale.setScalar(0.001); group.position.copy(eye.getWorldDirection(at).multiplyScalar(4).add(eye.position)); game.scene.add(group);
     await picture(); await picture();
     // (somebody may have him on by now)
