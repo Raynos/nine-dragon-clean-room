@@ -81,8 +81,10 @@ function watch(names, plant, makeClock) {
     };
     const { backend } = renderer, submit = backend.draw;
     backend.draw = function (item, ...args) {
-      const result = submit.call(this, item, ...args), count = draws?.[passes.at(-1)], p = item.drawParams;
-      if (count) { count[0]++; if (p) count[1] += p.vertexCount * p.instanceCount / 3; }
+      // three's own counter: it skips an object with nothing to draw
+      const { render: r } = renderer.info, calls = r.drawCalls, triangles = r.triangles;
+      const result = submit.call(this, item, ...args), count = draws?.[passes.at(-1)];
+      if (count) { count[0] += r.drawCalls - calls; count[1] += r.triangles - triangles; }
       return result;
     };
     const show = view.draw;
@@ -213,7 +215,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
     console.log(shared ? `  TAKEN WHILE OTHERS WORKED (load ${before.toFixed(0)}). Do it again in a quiet hour.` : `  Quiet machine (load ${before.toFixed(1)}).`);
     if (!seen.fine) console.log('  Coarse clock, 0.1 ms: small parts are rough. Give the tool the built folder instead.');
     console.log(table(read));
-    if (read.countsDiffer) console.log(`  three.js counted other draws than these in ${read.countsDiffer} frames`);
+    if (read.countsDiffer) console.log(`  draws outside these passes in ${read.countsDiffer} frames, so a pass is missing from this table`);
     for (const wrong of [...seen.missing.map((m) => `not found, so not timed: ${m}`), ...new Set(seen.errors), ...(seen.route.error ? [JSON.stringify(seen.route.error)] : [])]) console.error(`  ${wrong}`);
     if (!seen.route.done || seen.missing.length || seen.errors.length || !read.frames) process.exitCode = 1;
   }
