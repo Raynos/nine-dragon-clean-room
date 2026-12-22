@@ -36,10 +36,10 @@ export function verge(wet: Shape, s: Shape): void {
 
 const IRON = painted([.03, .07, .055], { wet: .6 }), SHADE = plain([.03, .1, .07], { wet: .9, grime: .8 }), INNER = plain([.95, .74, .48], { glow: .02 }), BULB = plain([1, .74, .42], { glow: .7 });
 /** where a lamp stands: metres along the road */
-export const LAMPS = [6, 19, 33, 46, 60, 74, 88, 102, 114] as const;
+export const LAMPS = [6, 19, 33, 46, 60, 74, 88, 102, 114] as const, /** two more by the cliff, where the railway takes the evening light */ INNER_LAMPS = [83, 110.5] as const;
 /** a yard lamp on a tall iron post at the drop, its enamel shade out over the road */
 export function lamps(s: Shape): void {
-  for (const a of LAMPS) { const { at, turn } = on(a, -3.62); s.at(at, turn + 180, () => {
+  for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? .1 : 0); s.at(at, turn + more, () => {
     turned(s, [0, 0, 0], [[.16, 0], [.16, .06], [.12, .1], [.1, .42], [.06, .5], [.05, 4.4], [.07, 4.44], [.03, 4.7], [0, 4.74]], IRON, 10);
     s.tube([[0, 4.3, 0], [0, 4.62, .5], [0, 4.7, 1.1], [0, 4.55, 1.5]], .024, IRON, 6, true); s.tube([[0, 3.7, 0], [0, 4.2, .3], [0, 4.63, .7]], .014, IRON, 5);
     turned(s, [0, 4.2, 1.5], [[.34, 0], [.35, .012], [.27, .1], [.09, .22], [.06, .34], [0, .35]], SHADE, 16); turned(s, [0, 4.2, 1.5], [[0, .2], [.09, .19], [.265, .085], [.335, .006]], INNER, 16); turned(s, [0, 4.17, 1.5], [[0, 0], [.04, .01], [.06, .06], [.04, .12], [.02, .16]], BULB, 8);
@@ -71,7 +71,7 @@ interface Stands<K> { name: K; along: number; across: number; /** degrees more t
 const ROAD: readonly Stands<StationRoadName>[] = [
   { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 57.5, across: 4.4 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 61.5, across: 7 },
   { name: 'case-stack', along: 55.19, across: 9.06, turn: 12 }, { name: 'dock-truck', along: 56.22, across: 7.8, turn: -35 },
-  { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
+  { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'case-stack', along: 26, across: -3.1, turn: 6 }, { name: 'case-stack', along: 63.6, across: -3.1, turn: -5 }, { name: 'dock-truck', along: 96, across: -3, turn: 95 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
 ];
 const OLD: readonly Stands<StationName>[] = [
   { name: 'ticket-office', along: 39.7, across: 7.26, turn: -24 }, { name: 'news-stand', along: 39.3, across: 5, turn: -10 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
