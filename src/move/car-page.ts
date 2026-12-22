@@ -1,5 +1,6 @@
 // The cable-car page (pages/car/): a fight on the roof of a car on its way, played with the real keys.
 //   ?bot=1 somebody plays it   ?tier=phone six at once in place of ten   ?lv=4 his level   ?foes=20 how many come (0: none)   ?at=roof on the car
+//   ?hints=new he has been told nothing yet   ?hints=0 no prompts
 //   ?still=1 nothing runs by itself: car.go(seconds) steps it
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
@@ -17,6 +18,11 @@ import { Crowd } from '../foes/plain/crowd';
 import { Marks } from '../foes/plain/marks';
 import { M } from '../metrics';
 import { TickClock } from '../render/frames';
+import { apart } from '../life/shelf';
+import { HintBox } from '../play/hint-box';
+import { Hints, toldOn } from '../play/hints';
+import { swordHints } from '../play/sword-hints';
+import { settings } from '../ui/settings';
 import { touchControls } from '../ui/touch';
 import { Back } from './back';
 import { CABLE_CAR, WayBack } from './cars';
@@ -49,6 +55,8 @@ async function boot(): Promise<void> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' }), camera = new THREE.PerspectiveCamera(52, 1, 0.1, 1500), grey = new Grey(phone ? 1024 : 2048), sight = new Sight(hookPicture());
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const input = new Input(canvas), kit = new Kit(fight), framing = new Framing(cam, fight), fall = new FallCam(hero, cam), back = new Back(hero, () => ({ at: yard.start, facing: 0 })), crowd = new Crowd(fight), marks = new Marks(fight), clock = new TickClock(), touch = touchControls(input, phone);
+  const shelf = apart('car'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
+  const hints = new Hints(q.get('hints') === '0' ? [] : swordHints(fight), toldOn(shelf)), box = new HintBox(); input.device = phone ? 'touch' : 'desktop';
   back.aboard = () => way.find(); feel(fight, cam); cam.yaw = Math.PI; if (q.get('bot') === '1') play(true);
   grey.build(yard.geo, yard.catches); grey.scene.add(crowd.group, marks.group, sight.group);
   for (const r of rides.rides) r.cars.forEach((_, i) => grey.mover(`${r.spec.id}-${i}`, yard.boxes.get(r.spec.id)!.map((b) => ({ ...b, tone: r.spec.id === 'train' ? 'fail' as const : 'floor' as const }))));
@@ -64,6 +72,7 @@ async function boot(): Promise<void> {
     // they come once he is on the roof and it goes
     if (total && (guards.came || (all.aboard && hero.grounded && deck.on(hero.pos) && cable.v > 1))) guards.tick();
     back.tick(M.tick / hero.pace);
+    if (!bot) hints.tick(M.tick / hero.pace);
     // beaten by a blade: up again where he was, and those who are left are still there
     down = fight.fighter.down && !hero.dead ? down + M.tick : 0;
     if (down > 1.6) { const to = way.find() ?? back.choose(); fight.fighter.revive(); hero.revive(to.at, to.facing, fight.fighter.maxHp); }
@@ -82,13 +91,14 @@ async function boot(): Promise<void> {
     crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw();
     const near = hooks.near(hero.eye, hero.hookReach + 9);
     sight.update(dt, hero, cam.eye, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
-    grey.update(dt, hero.catches); grey.follow(feet); touch(hero.hook !== null, kit.now());
+    grey.update(dt, hero.catches); grey.follow(feet);
+    const lit = box.draw(hero.dead || fight.fighter.down ? null : hints.now, input.device, settings.keys), now = kit.now(); touch(hero.hook !== null, lit ? { ...now, lit: [...now.lit ?? [], lit] } : now);
     black.style.opacity = `${back.black}`;
     const f = fight.fighter; says.textContent = `Health ${Math.ceil(f.hp)} of ${f.maxHp}.  ${total ? guards.done ? 'All of them are down.' : guards.came ? `${guards.alive} here, ${guards.left} to come.` : 'Up the moving stair and on to the roof of the car.' : ''}  ${cable.v.toFixed(1)} m/s`;
     if (draw) renderer.render(grey.scene, camera);
   }
   await renderer.init(); frame(M.tick); await renderer.compileAsync(grey.scene, camera);
-  Object.assign(window, { car: { fight, hero, cam, rides, guards, deck, back, way, hooks, input, frame, play, async go(secs: number, fps = 60) { for (let i = 0, n = Math.max(1, Math.round(secs * fps)); i < n; i++) { if (i === n - 1) await new Promise(requestAnimationFrame); frame(1 / fps, i === n - 1); } return says.textContent; } } });
+  Object.assign(window, { car: { fight, hero, cam, rides, guards, deck, back, way, hooks, input, hints, frame, play, async go(secs: number, fps = 60) { for (let i = 0, n = Math.max(1, Math.round(secs * fps)); i < n; i++) { if (i === n - 1) await new Promise(requestAnimationFrame); frame(1 / fps, i === n - 1); } return says.textContent; } } });
   document.getElementById('wait')?.remove();
   if (q.get('still') === '1') return;
   let last = performance.now();

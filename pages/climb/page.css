@@ -17,6 +17,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d10; col
 #hud .black { position: absolute; inset: 0; z-index: -1; background: #000; }
 .stations { position: fixed; z-index: 6; right: calc(var(--safe-right) + 12px); top: calc(var(--safe-top) + 12px); display: flex; flex-direction: column; gap: 5px; }
 .stations button { min-height: 34px; padding: 4px 12px; font: inherit; font-size: 14px; text-align: left; color: #f3f1ea; background: #0b0d10b8; border: 1px solid #ffffff30; border-radius: 5px; cursor: pointer; }
+.stations.shut button:not(.places) { display: none; } .stations .places { min-height: 44px; }
 .stations button.on { border-color: #7dffc0; }
 #touch { display: none; } .touch #touch { display: block; position: fixed; inset: 0; z-index: 5; touch-action: none; }
 #touch .ring, #touch .knob, #touch .button { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 50%; }

@@ -96,6 +96,13 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
   };
 }
 
+/** What is not under the resting thumb: the map and the menu in the corner over the buttons, and where the press for something
+ *  to use comes up (play/button.ts), wide enough for two. Nothing here lies on a disc of thumbLayout's */
+export function edgePlaces(w: number, h: number, safe: Insets, left = false): { map: Disc; menu: Disc; ask: Disc & { wide: number } } {
+  const tall = w < h, to = left ? 1 : -1, edge = left ? safe.left : w - safe.right, at = (d: number): Disc => ({ x: edge + to * d, y: safe.top + 32, r: 22 });
+  return { menu: at(32), map: at(84), ask: { x: w / 2, y: h - safe.bottom - (tall ? Math.min(400, h * 0.62) : 62), r: 52, wide: 118 } };
+}
+
 type Use = { for: 'stick' } | { for: 'look' } | { for: ThumbAction; x0: number; y0: number; turning: boolean };
 
 export class Thumbs {

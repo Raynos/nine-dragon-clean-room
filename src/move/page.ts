@@ -3,6 +3,7 @@
 //
 //   ?at=drop250   start at a station (foot, half, roof, drop60, drop120, drop250, step24, step26)
 //   ?bot=1        the bot climbs the tower       ?umbrella=0   before mission 3: the hook only      ?easy=1
+//   ?hints=new    he has been told nothing yet      ?hints=0  no prompts
 //   ?still=1      nothing runs by itself: climb.go(seconds) steps it, for films and tests
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
@@ -13,13 +14,20 @@ import { Input } from '../core/input';
 import { Physics } from '../core/physics';
 import { Place } from '../core/place';
 import { clamp, damp, lerp } from '../core/rng';
+import { press } from '../core/sheet';
 import { create, type Hero } from '../hero/hero';
 import { M } from '../metrics';
 import { TickClock } from '../render/frames';
+import { apart } from '../life/shelf';
+import { HintBox } from '../play/hint-box';
+import { Hints, toldOn } from '../play/hints';
+import { settings } from '../ui/settings';
+import { ALWAYS } from '../ui/thumbs';
 import { touchControls } from '../ui/touch';
 import { Back } from './back';
 import { bodyState } from './body';
 import { ClimbBot, CodePad } from './climb-bot';
+import { climbHints } from './climb-hints';
 import { Climber, type MoveEvent } from './climber';
 import { FallCam } from './fall-cam';
 import { Grey } from './grey';
@@ -53,6 +61,10 @@ class ClimbPage {
   private readonly from: Vec; private readonly at: Vec;
   private readonly turn = { x: 0, y: 0 };
   private readonly marked: (typeof this.yard.geo.anchors)[number][] = [];
+  private readonly moves: ReturnType<typeof climbHints>;
+  readonly hints: Hints;
+  private readonly hintBox = new HintBox();
+  private turned = 0;
   private readonly touch: ReturnType<typeof touchControls>;
   private step = 0; private wind = 0; private time = 0; private aspect = 1;
 
@@ -68,7 +80,10 @@ class ClimbPage {
     this.from = { ...this.hero.pos }; this.at = { ...this.hero.pos };
     this.hero.onMove = (e) => this.heard(e);
     this.grey.build(yard.geo, yard.catches); this.grey.scene.add(this.sight.group);
-    this.touch = touchControls(this.input, phone);
+    this.touch = touchControls(this.input, phone); this.input.device = phone ? 'touch' : 'desktop';
+    const shelf = apart('climb'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
+    this.moves = climbHints(this.hero, () => this.turned);
+    this.hints = new Hints(q.get('hints') === '0' ? [] : this.moves.hints, toldOn(shelf));
     if (!wantsSilence(q, navigator.webdriver)) listenToPage(this.audio, document, window); else this.audio.setMuted(true);
     if (q.get('bot') === '1') { this.bot = new ClimbBot(this.hero); }
     this.stations();
@@ -85,6 +100,8 @@ class ClimbPage {
 
   private stations(): void {
     const box = document.createElement('div'); box.className = 'stations';
+    // (on a phone they would lie over the picture: one button brings them)
+    if (phone) { box.classList.add('shut'); const b = document.createElement('button'); b.className = 'places'; b.textContent = 'Places'; b.addEventListener('click', () => box.classList.toggle('shut')); box.append(b); box.addEventListener('click', (e) => { if (e.target !== b) box.classList.add('shut'); }); }
     const put = (text: string, go: () => void) => { const b = document.createElement('button'); b.textContent = text; b.addEventListener('click', () => { go(); b.blur(); this.input.lock(); }); box.append(b); return b; };
     for (const s of this.yard.stations) put(s.name, () => this.to(s.id));
     const mark = (b: HTMLButtonElement, on: boolean, name: string) => { b.classList.toggle('on', on); b.textContent = `${name}: ${on ? 'yes' : 'no'}`; };
@@ -105,7 +122,7 @@ class ClimbPage {
   }
 
   private heard(e: MoveEvent): void {
-    this.events.push(e); this.hud.tell(e);
+    this.events.push(e); this.hud.tell(e); this.moves.heard(e);
     const a = this.audio, cam = this.cam;
     switch (e.type) {
       case 'land': a.play(e.hurt || e.drop > 4 ? 'land_heavy' : 'land'); cam.shake(clamp(e.drop / 30, 0, 0.7)); break;
@@ -130,6 +147,7 @@ class ClimbPage {
     h.tick(pad, this.cam);
     if (h.zip && !zip) this.audio.play('grapple_fire');
     this.back.tick(M.tick / h.pace);
+    if (!this.bot) { this.moves.tick(); this.hints.tick(M.tick / h.pace); }
     // (put somewhere else: nothing to draw between there and here)
     if (Math.hypot(h.pos.x - this.from.x, h.pos.y - this.from.y, h.pos.z - this.from.z) > 3) Object.assign(this.from, h.pos);
     this.place.phys.step();
@@ -140,7 +158,7 @@ class ClimbPage {
     const h = this.hero, cam = this.cam;
     this.time += dt;
     this.input.update(this.time);
-    this.input.consumeLook(this.turn); cam.turn(this.turn.x, this.turn.y);
+    this.input.consumeLook(this.turn); cam.turn(this.turn.x, this.turn.y); this.turned += Math.abs(this.turn.x) + Math.abs(this.turn.y);
     const slow = h.pace;
     for (let n = this.clock.advance(dt * slow); n > 0; n--) this.tick();
     const k = this.clock.between, at = this.at;
@@ -155,9 +173,11 @@ class ClimbPage {
     if (h.hook && !this.marked.includes(h.hook)) this.marked[0] = h.hook;
     this.sight.update(dt, h, cam.eye, this.hand(at), this.marked);
     this.grey.update(dt, h.catches); this.grey.follow(at);
-    const names = { touch: { hook: 'Hook', jump: 'Jump' }, gamepad: { hook: 'LB', jump: 'A' }, desktop: { hook: 'Q', jump: 'Space' } }[this.input.device];
-    this.hud.update(dt, h, this.back.black, names);
-    this.touch(!!h.hook);
+    const on = this.input.device, say = (id: 'grapple' | 'jump'): string => press(id, on, settings.keys).caps[0];
+    this.hud.update(dt, h, this.back.black, { hook: say('grapple'), jump: say('jump') });
+    // (the last moment has two buttons of its own, and a dead man needs none)
+    const lit = this.hintBox.draw(h.last || h.dead ? null : this.hints.now, on, settings.keys);
+    this.touch(!!h.hook, { shown: ALWAYS, lit: lit ? [lit] : [] });
     this.sounds(dt, level);
     const c = this.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     if (Math.abs(c.fov - cam.fov) > 0.01) { c.fov = cam.fov; c.updateProjectionMatrix(); }

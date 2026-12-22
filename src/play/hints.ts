@@ -1,0 +1,68 @@
+// When a button is shown to him. Only when he has stood for six seconds where a move would help and has not found it, and
+// never twice: what he was shown, or found by himself, is kept in his save (School.shown). One at a time.
+import type { WayId } from '../core/sheet';
+
+/** seconds he is left to find it; how long he may be out of that place before they begin again; the longest it stands; the quiet after one */
+export const FIND = 6, FORGET = 3, STANDS = 12, QUIET = 3;
+
+export interface Hint {
+  id: string;
+  /** its row of the control sheet */
+  way: WayId;
+  /** what it does here, in a few words */
+  say: string;
+  /** would it help him now? Asked ten times a second */
+  can: () => boolean;
+  /** a chance that comes and goes, such as a blow to parry: the six seconds are counted over all of them */
+  brief?: true;
+  /** has he just done it? Asked every tick */
+  did: () => boolean;
+}
+/** what he has been shown: moves/school.ts is one */
+export interface Told { shows(id: string): boolean; shown(id: string): void }
+
+export class Hints {
+  /** the one that is up */
+  now: Hint | null = null;
+  private left: Hint[];
+  private readonly waited = new Map<string, { t: number; out: number }>();
+  private up = 0; private gone = 0; private ask = 0; private quiet = 0;
+  constructor(hints: readonly Hint[], private readonly told: Told) { this.left = hints.filter((h) => told.shows(h.id)); }
+
+  /** once a tick; `dt` in his own seconds */
+  tick(dt: number): void {
+    for (const h of this.left) if (h.did()) { this.told.shown(h.id); this.left = this.left.filter((o) => o !== h); if (this.now === h) this.end(); }
+    if (this.now) this.up += dt;
+    this.ask += dt;
+    if (this.ask < 0.1) return;
+    const since = this.ask; this.ask = 0;
+    if (this.now) {
+      // (it goes when he has left the place, or has read it long enough. It does not come back)
+      this.gone = this.now.can() ? 0 : this.gone + since;
+      if (this.gone > 1 || this.up > STANDS) this.end();
+      return;
+    }
+    this.quiet -= since;
+    for (const h of this.left) {
+      if (!this.told.shows(h.id)) continue;
+      const w = this.waited.get(h.id) ?? { t: 0, out: 0 };
+      this.waited.set(h.id, w);
+      if (h.can()) { w.t += since; w.out = 0; } else if ((w.out += since) > FORGET && !h.brief) w.t = 0;
+      if (w.t < FIND || w.out || this.quiet > 0) continue;
+      this.now = h; this.up = this.gone = 0;
+      this.told.shown(h.id);
+      // (and still listened for: done, it goes at once)
+      return;
+    }
+  }
+  private end(): void { this.now = null; this.quiet = QUIET; }
+  /** the ones still to be found */
+  get open(): string[] { return this.left.filter((h) => this.told.shows(h.id)).map((h) => h.id); }
+}
+
+/** for a page without a School: kept on a shelf of its own, or only while it is open */
+export function toldOn(shelf: { getItem(k: string): string | null; setItem(k: string, v: string): void } | null): Told {
+  let ids: string[] = [];
+  try { const kept: unknown = JSON.parse(shelf?.getItem('shown') ?? '[]'); if (Array.isArray(kept)) ids = kept.filter((x): x is string => typeof x === 'string'); } catch { /* then none */ }
+  return { shows: (id) => !ids.includes(id), shown(id) { if (ids.includes(id)) return; ids.push(id); try { shelf?.setItem('shown', JSON.stringify(ids)); } catch { /* a full shelf: only for now */ } } };
+}

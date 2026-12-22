@@ -2,17 +2,17 @@
 // Game code reads `move`, consumes look deltas and asks about actions.
 
 import { USUAL, type Deed, type Keys } from './keys';
+import { padAction, THUMB_HOLD } from './sheet';
 
 export type Action =
   | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
-  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
+  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'map' | 'menu' | 'bag' | 'character' | 'log';
 
 /** what each deed of the keys is to the game; the four ways to walk are read as they are held */
 const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
   nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
+  map: 'map', bag: 'bag', character: 'character', log: 'log', pause: 'menu',
 };
-const PAD_SKILLS: readonly Action[] = ['rise', 'reversal', 'sweep', 'ultimate'];
-const PAD_BUTTONS: readonly [number, Action][] = [[0, 'jump'], [1, 'dodge'], [2, 'attack'], [3, 'heavy'], [4, 'grapple'], [5, 'holster'], [6, 'parry'], [7, 'fire'], [8, 'map'], [9, 'menu'], [12, 'heal'], [13, 'interact'], [14, 'nextMelee'], [15, 'nextRanged']];
 
 /** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
 export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
@@ -221,6 +221,9 @@ export class Input {
 
   update(time: number) {
     this.now = time;
+    // a thumb kept on the sights asks for a full magazine: there is no disc to spare for it
+    if (this.owners.get('virtual:aim') !== 'aim') this.kept = false;
+    else if (!this.kept && this.heldFor('aim') >= THUMB_HOLD) { this.kept = true; this.tap('reload'); }
     let x = 0, y = 0;
     const b = this.bound;
     if (this.keys.has(b.forward) || this.keys.has('ArrowUp')) y += 1;
@@ -244,7 +247,7 @@ export class Input {
         if (Math.hypot(ax, ay) > 0.18) { x = ax; y = -ay; this.device = 'gamepad'; }
         if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045; this.lookY += ry * 0.035; this.device = 'gamepad'; }
       }
-      for (const [bi, a] of PAD_BUTTONS) {
+      for (let bi = 0; bi < p.buttons.length; bi++) {
         const d = !!p.buttons[bi]?.pressed;
         const was = this.padHeld.has(bi);
         // Hold the left stick button and tap a face button for a technique.
@@ -252,9 +255,9 @@ export class Input {
         if (d && !was) {
           this.padHeld.add(bi);
           if (this.blocked || document.hidden) continue;
-          const action = bi < 4 && p.buttons[10]?.pressed ? PAD_SKILLS[bi] : bi === 6 && this.rangedMode ? 'aim' : this.inHand(a);
           this.device = 'gamepad';
-          this.press(`pad:${bi}`, action);
+          const action = padAction(bi, this.rangedMode, !!p.buttons[10]?.pressed);
+          if (action) this.press(`pad:${bi}`, action);
         } else if (!d && was) { this.padHeld.delete(bi); this.release(`pad:${bi}`); }
       }
     }
@@ -262,6 +265,7 @@ export class Input {
     this.move.y = this.blocked ? 0 : y;
     // sprint: shift held while moving (dodge fires on tap, see player)
   }
+  private kept = false;
   private pad: number | null = null;
   private padHeld = new Set<number>();
 }

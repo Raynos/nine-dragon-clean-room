@@ -1,0 +1,22 @@
+// The prompt on the screen: what is written on the key or the button, and what it does here. On glass the disc itself is
+// lit too. hints.ts says when; the words come from the control sheet, so another key of his own is the one that stands here.
+import type { Keys } from '../core/keys';
+import { discOf, press, type Device } from '../core/sheet';
+import type { ThumbAction } from '../ui/thumbs';
+import type { Hint } from './hints';
+import './hint.css';
+
+export class HintBox {
+  readonly el = document.createElement('div');
+  private was = '';
+  constructor() { this.el.className = 'hint-box'; this.el.setAttribute('role', 'status'); this.el.hidden = true; document.body.append(this.el); }
+  /** once a frame. Gives the disc to light, if he plays on glass */
+  draw(h: Hint | null, on: Device, keys: Keys): ThumbAction | null {
+    const p = h && press(h.way, on, keys), is = h ? [h.id, p!.hold, ...p!.caps].join('|') : '';
+    if (is !== this.was) {
+      this.was = is; this.el.hidden = !h;
+      if (h) this.el.replaceChildren(...(p!.hold ? ['Hold'] : []), ...p!.caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: h.say }));
+    }
+    return h && on === 'touch' ? discOf(h.way) : null;
+  }
+}
