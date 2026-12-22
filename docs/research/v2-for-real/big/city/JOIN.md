@@ -1662,8 +1662,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | The blow on that wall is missing: TOO | README.md |
 | | KIND. So a 0 doesn't show that a house | |
 | | stands when its neighbour topples on it | |
-| whole city | 14 pins hold like clamps, too kind there: 7 on | pins.py, 8f597dc4 |
-| | d.stair.cof0's landings and lane, 5 where | |
+| whole city | 14 pins hold like clamps, too kind there: | pins.py, 8f597dc4 |
+| | 7 on d.stair.cof0's landings and lane, 5 where | |
 | | d.coffin.* lies on d.terwca.*, land.drum | |
 | | E-54.top on way.848b98.end1, u.goldS15 | |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
