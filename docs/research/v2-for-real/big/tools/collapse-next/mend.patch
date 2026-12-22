@@ -1,0 +1,28 @@
+--- a/docs/research/v2-for-real/big/tools/collapse/fast.c
++++ b/docs/research/v2-for-real/big/tools/collapse/fast.c
+@@ -158,11 +158,11 @@
+ // The building under its loads. The equations have all of the give of the blocks; what the ends do to each other comes off in steps (conjugate gradients, what touches together, each load by itself).
+ // What comes off is never more than OWN times what is there, so every step brings it closer, whatever is drawn. Gives the steps it took; open: how many groups times loads were not there after 'most'.
+ int solver_solve(void *S, int nc, const double *k, const double *f, const double *wd, const double *ra, const double *rb, const double *ve, const double *rot, const double *half, const double *ends, const double *b, double *u, double *Q, double tol, int most, int *open) {
+-  const Solver *so = S; const long nj = so->nj; const int ng = so->ng, *grp = so->grp; const int nb = so->nb, *ja = so->ja, *jb = so->jb; const int FRESH = 30; long N = 6*nj, A = nc*N, G = (long)nc*ng; double *w = calloc((size_t)(6*A+1), 8), *r = w, *p = w+A, *s = w+2*A, *y = w+3*A, *n = w+4*A, *e = w+5*A, *rr = calloc((size_t)G, 8); unsigned char *off = calloc((size_t)G, 1); int it = 0, left = 0; Soft z = {S, nc, k, f, wd, ra, rb, ve, rot, half, ends}; if (!nb) { *open = 0; free(w); free(rr); free(off); return 0; }
++  const Solver *so = S; const long nj = so->nj; const int ng = so->ng, *grp = so->grp; const int nb = so->nb, *ja = so->ja, *jb = so->jb; const int FRESH = 30; long N = 6*nj, A = nc*N, G = (long)nc*ng; double *w = calloc((size_t)(6*A+1), 8), *r = w, *p = w+A, *s = w+2*A, *y = w+3*A, *n = w+4*A, *e = w+5*A, *rr = calloc((size_t)G, 8), *du = calloc((size_t)((long)nc*nb*6+1), 8); unsigned char *off = calloc((size_t)G, 1); int it = 0, left = 0; Soft z = {S, nc, k, f, wd, ra, rb, ve, rot, half, ends}; if (!nb) { *open = 0; free(w); free(rr); free(du); free(off); return 0; }
+ #define LESS(from, to) block_give(nc, nj, nb, ja, jb, f, wd, ra, rb, ve, rot, half, ends, from, to, 1)
+   for (;; it++) { int first = it%FRESH == 0;
+     if (first) { if (it) LESS(Q, e); respond(&z, b, e, u, Q); LESS(Q, r); for (long i = 0; i < A; i++) r[i] -= e[i]; memset(off, 0, (size_t)G); }
+-    respond(&z, 0, r, 0, n);      // how the pushes would change by what is still wrong
++    respond(&z, 0, r, it ? 0 : du, n);      // how the pushes would change by what is still wrong
+     PAR(nc, c) { unsigned char *o = off+(long)c*ng; double *R = rr+(long)c*ng, *v = calloc((size_t)ng*3, sizeof(double)), *M = v+ng, *H = M+ng;
+       for (long j = 0; j < nj; j++) { int m = grp[j]; for (int a = 0; a < 6; a++) if (k[6*j+a]) { long i = c*N+6*j+a; v[m] -= r[i]*n[i]; M[m] = fmax(M[m], fabs(n[i])); H[m] = fmax(H[m], fabs(Q[i])); } }
+       for (int m = 0; m < ng; m++) { if (M[m] <= tol*H[m]+1e-3) o[m] |= 1; if (!first && !(v[m] > 0)) o[m] |= 2; M[m] = !first && R[m] > 0 ? v[m]/R[m] : 0; R[m] = v[m]; }
+@@ -173,8 +173,9 @@
+     PAR(nc, c) { unsigned char *o = off+(long)c*ng; double *v = calloc((size_t)ng, sizeof(double)); for (long j = 0; j < nj; j++) for (int a = 0; a < 6; a++) { long i = c*N+6*j+a; y[i] += p[i]; v[grp[j]] += s[i]*y[i]; }
+       for (int m = 0; m < ng; m++) { if (!o[m] && !(v[m] > 0)) o[m] = 2; v[m] = o[m] ? 0 : rr[(long)c*ng+m]/v[m]; }      // 2: waits for the next fresh start
+       for (long j = 0; j < nj; j++) { double L = v[grp[j]]; if (L) for (int a = 0; a < 6; a++) { long i = c*N+6*j+a; r[i] -= L*y[i]; Q[i] -= L*s[i]; } } free(v); }); }
+-  if (it) { LESS(Q, e); respond(&z, b, e, u, Q); }
+-  *open = left; free(w); free(rr); free(off); return it; }
++  if (it) { LESS(Q, e); respond(&z, b, e, u, Q); }      // the movements too: without this what comes off is still in them
++  else { for (long i = 0; i < (long)nc*nb*6; i++) u[i] += du[i]; for (long i = 0; i < A; i++) Q[i] += n[i]; }      // no step was needed, and the first look has it already
++  *open = left; free(w); free(rr); free(du); free(off); return it; }
+ double solver_size(void *p) { Solver *s = p; return (double)s->sym.factorSize_Double; }
+ 
+ // forces in every joint, for each load case: push along the joint, two slides, twist, two bends (on the b side)
