@@ -3,6 +3,7 @@
 //
 //   node tools/open-pages.mjs dist-site/next              every page in the folder
 //   node tools/open-pages.mjs dist-next walk climb        only these
+//   node tools/open-pages.mjs dist-site . 'next/*'        the front page of the whole site, which is the game, and every page below next/
 //   node tools/open-pages.mjs https://raynos.github.io/nine-dragon-clean-room/next/ . looks zone    pages online
 //   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
 //                          skips a page that is online already, byte for byte. Its html names its scripts
@@ -35,8 +36,11 @@ const cut = words.indexOf('--list'), groups = cut < 0 ? 0 : Number(words.splice(
 const [where, ...only] = words;
 if (!where) { console.error('usage: node tools/open-pages.mjs <folder or address> [page ...]'); process.exit(2); }
 const online = /^https?:/.test(where);
-const pages = only.length ? only.map((page) => page.replace(/^\.?\/?$/, '').replace(/^([^?#]*)\/$/, '$1')) : online ? [''] : readdirSync(where, { recursive: true })
-  .filter((file) => /(^|[\\/])index\.html$/.test(file)).map((file) => relative('.', join(file, '..')).replaceAll('\\', '/')).sort();
+const below = (folder) => readdirSync(join(where, folder), { recursive: true }).filter((file) => /(^|[\\/])index\.html$/.test(file)).map((file) => relative('.', join(folder, file, '..')).replaceAll('\\', '/')).sort();
+const pages = only.length ? only.flatMap((page) => (page.endsWith('/*') ? below(page.slice(0, -2)) : [page.replace(/^\.?\/?$/, '').replace(/^([^?#]*)\/$/, '$1')])) : online ? [''] : below('.');
+/** The name a page goes by in the two lists below: without its next/, and the front page of the whole site is the game, `one`. */
+const whole = online ? !/\/next\/?$/.test(where) : existsSync(join(where, 'next'));
+const called = (page) => (whole && /^\.?$/.test(page) ? 'one' : page.replace(/^next(\/|$)/, ''));
 
 function serve(folder) {
   const root = resolve(folder);
@@ -188,7 +192,7 @@ async function open({ send, listeners }, address) {
   listeners.add(listen);
   const started = Date.now();
   let seen = 0, enough = 0, buttons = 0, still = false, drawn = 0;
-  const page = address.slice(base.length).replace(/[/?#].*$/, '');
+  const page = called(address.slice(base.length).replace(/[?#].*$/, '').replace(/\/$/, ''));
   try {
     for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
     if (fingers) { await turn(tab, SHAPES[0]); await tab('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); }
@@ -238,7 +242,7 @@ const SLOW = { cable: 300, film: 200, crowd: 170, city: 55, one: 110, kit: 107, 
   light: 53, 'film/first-frame': 52, water: 46, duel: 45, moving: 45, shows: 45, walk: 39, props: 37, guards: 36, yard: 34, draws: 30, screens: 29, news: 27, side: 26 };
 /** The pages shared out over so many machines, the slowest first and each to the machine with the least to do: the last one done holds back all of publishing. */
 function shareOut(list, machines) {
-  const all = Array.from({ length: Math.min(machines, list.length) }, () => ({ secs: 0, pages: [] })), secs = (page) => SLOW[page] ?? 5;
+  const all = Array.from({ length: Math.min(machines, list.length) }, () => ({ secs: 0, pages: [] })), secs = (page) => SLOW[called(page)] ?? 5;
   for (const page of [...list].sort((a, b) => secs(b) - secs(a))) { const least = all.reduce((a, b) => (b.secs < a.secs ? b : a)); least.pages.push(page); least.secs += secs(page); }
   return all.map((one) => one.pages.join(' '));
 }

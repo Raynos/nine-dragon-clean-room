@@ -61,9 +61,9 @@ jobs:
         with:
           path: dist-site
       - id: changed
-        run: echo "pages=$(node tools/open-pages.mjs dist-site/next --list 16 --unless-online https://raynos.github.io/nine-dragon-clean-room/next/)" >> "$GITHUB_OUTPUT"
+        run: echo "pages=$(node tools/open-pages.mjs dist-site . 'next/*' --list 16 --unless-online https://raynos.github.io/nine-dragon-clean-room/)" >> "$GITHUB_OUTPUT"
 
-  # Every page that is new or changed is opened in Chrome, from the very files that will be published.
+  # The front page, and every page below next/ that is new or changed, is opened in Chrome, from the very files that will be published.
   # These machines have no graphics chip, so each page gets a machine of its own, up to sixteen.
   open:
     needs: build
@@ -83,8 +83,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: github-pages
-      - run: mkdir site && tar -xf artifact.tar -C site ./next
-      - run: node tools/open-pages.mjs site/next $PAGES
+      - run: mkdir site && tar -xf artifact.tar -C site ./index.html ./next
+      - run: node tools/open-pages.mjs site $PAGES
         env:
           PAGES: ${{ matrix.pages }}
 
