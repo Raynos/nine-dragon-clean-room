@@ -23,6 +23,12 @@ function jobs(folder, kind) {
  * before its place in memory. One of that kind and one of today's would wait for each other in the same slots. */
 export const TESTS = 5, TEST_LINE = 'tests-2';
 
+/** How long the last run of this name took, in any of the lines for tests (s); null when it never ran. */
+export function tookLast(what, lines = [TEST_LINE, 'quick']) {
+  const all = lines.flatMap((name) => { try { return readFileSync(join(process.env.SLOTS_DIR ?? join(tmpdir(), 'nine-dragon-slots'), name, 'ended'), 'utf8').trim().split('\n').map((line) => JSON.parse(line)); } catch { return []; } });
+  return all.filter((run) => run.what === what.slice(0, 80)).sort((a, b) => (a.at < b.at ? -1 : 1)).at(-1)?.ran ?? null;
+}
+
 /** How long the last ten took, in the middle (s); null when nothing has ended yet. */
 function lately(folder) {
   let took = [];

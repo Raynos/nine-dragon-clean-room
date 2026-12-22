@@ -21,18 +21,39 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Order of the day, 22 December,** by the run's name: `L16 M1` (mission 1), then the join, then
   `L16 M2` to `L16 M6` (the other missions) and `L16 city page`, then other `L16` (levels 1 to 6), then the checker and
   the rest. When a run of mission 1 has waited three minutes while three or more of the other
-  missions are in, those go two at a time for half an hour. For `try.mjs` and `test.mjs`, which name
+  missions are in, those go two at a time for half an hour. One page run of up to 5 GB of missions 2
+  to 6 goes before mission 1 all the same, one per mission, the oldest first; two while 12 GB are
+  free. Among those missions pages and tests come first, with the New Tower's core and the Red Door,
+  then heads, then other strength runs. For `try.mjs` and `test.mjs`, which name
   their runs themselves: `L16='L16 M1' node tools/try.mjs ...`, or `L16=1`. The rows L16a, L16b and so
   on are the faces' and do not count. Whole-city storms wait until the evening.
 - **The checker's runs** stand before all but those put first by hand, one at a time, because each
   closes a row. Before them goes the join of the next city, whose name is "join". The checker's are
   known by their name, which begins "the checker" or "tests: checker", and ask
   for 3 GB at most.
+- **Small checks have a lane of their own:** types and tests of 2 GB and 3 minutes at most go in two at
+  a time, as soon as they fit, without waiting for the runs ahead: mission 1, then missions 2 to 6,
+  then the rest. Say the minutes in the name only if it takes more than 3.
+- **Type checks do not wait in the line:** `node tools/types.mjs src/kit/house.ts tests/kit` checks the
+  whole working tree in about 5 seconds, one check at a time for all who ask, and prints the faults
+  in your files and folders; a check begun after your last change answers at once. Not
+  `npx tsc` through the line. For your files alone on a clean main: `node tools/try.mjs <your files>`.
+- **One short test file does not wait either:** `node tools/test.mjs tests/kit/house.test.ts` runs at
+  once, three such at a time, when it took under 20 seconds the last time (or never ran) and needs
+  no browser. After a minute it is ended there, and the next time it takes its place in the line.
+- **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
+  puts your wish down and ends when the picture is there. The first to come starts one run for all, and
+  wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2. Steps
+  (`go`, `press`, `js`, `view`) are in the head of the file.
+- **One page server for everybody:** `http://localhost:47353`, the working tree as it is, without live
+  reload. `node tools/pages.mjs` says so, and starts it if it does not run; it ends by itself after
+  half an hour without a question. A server of your own only for another commit or for files outside
+  the repository: start it in your run and end it there.
+- **By day, 22 December,** only strength runs that missions 1 to 6 need today; all others after 20:00.
+  Small ones outside the line: one at a time per helper, with `nice -n 15` in front.
 - **A short test does not wait long:** one of under two minutes that has waited 20 goes before every
   longer run but cities, joins and the checker. The line knows it by its last run under the same
   name; a name that says "2 min" or more does not count.
-- **Types alone do not wait:** `node tools/try.mjs <your files>`, without a test, checks main plus your
-  files in about 7 seconds, beside the line. Do not wrap a type check in a run of pictures.
 - **Starting again:** a run that is ended while it waits, and started again within ten minutes under
   exactly the same name, keeps the time it had already waited. When the rules here change, whoever
   waits takes them over by itself.

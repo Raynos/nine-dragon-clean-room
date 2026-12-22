@@ -19,9 +19,14 @@ name begins "the checker" or "tests: checker", 3 GB at most) stands before all b
 minutes that has waited 20 stands next. Before the checker the join
 of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it "L16 M2" to
 "L16 M6" (the other missions) and "L16 city page" (the grey city for the owner), then other runs with "L16" (levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there.
-When a run of mission 1 has waited three minutes while three or more of the other missions are in, those go two at a time for half an hour. Beside a whole city that asked for 15 GB or more none of them goes in,
+When a run of mission 1 has waited three minutes while three or more of the other missions are in, those go two at a time for half an hour.
+Among the missions 2 to 6 pages and tests go first, with the New Tower's core and the Red Door, then heads, then all other strength runs.
+One page run of up to 5 GB of the missions 2 to 6 goes before mission 1 all the same, the oldest first, one per mission; two while 12 GB are free. Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
-Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
+Small checks (types and tests of 2 GB and 3 minutes at most) also have a lane of their own: two at a time go in as soon as they fit, without waiting for
+the runs ahead, mission 1 first, then missions 2 to 6, then the rest. Not beside a whole city, nor while one waits. When a type check of the whole project
+(tsc --noEmit) goes in, all others that wait to do the same in the same folder take its answer.
+Otherwise only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
 Who ends while waiting and starts again within ten minutes under the same name keeps the time already waited.
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
@@ -60,9 +65,20 @@ def folder():
 
 def programs():
     out = {}
-    for line in subprocess.run(['/bin/ps', '-axo', 'pid=,ppid=,lstart='], capture_output=True, text=True).stdout.splitlines():
-        pid, up, since = line.split(None, 2); out[int(pid)] = (int(up), since.strip())
+    for _ in range(5):                                                                     # (on a very busy Mac ps may fail or miss some: it must at least know this one)
+        for line in subprocess.run(['/bin/ps', '-axo', 'pid=,ppid=,lstart='], capture_output=True, text=True).stdout.splitlines():
+            pid, up, since = line.split(None, 2); out[int(pid)] = (int(up), since.strip())
+        if os.getpid() in out: break
+        time.sleep(.3)
     return out
+
+
+def there(ps, pid, born=None):
+    """is it still running? Only if the system itself knows no such number is one gone that ps did not name"""
+    if pid in ps: return born is None or ps[pid][1] == born
+    try: os.kill(pid, 0); return True
+    except PermissionError: return True
+    except OSError: return False
 
 
 def footprints():
@@ -135,7 +151,7 @@ def entries(at, ps):
         try:
             with open(path) as f: one = json.load(f)
         except (OSError, ValueError): continue
-        if ps.get(one['pid'], (0, ''))[1] != one['born'] or (one['state'] == 'waits' and one['by'] not in ps):
+        if not there(ps, one['pid'], one['born']) or (one['state'] == 'waits' and not there(ps, one['by'])):
             try: os.remove(path)
             except OSError: pass
         else: found.append(one)
@@ -220,6 +236,47 @@ def two(at, some):
     except OSError: return False
 
 
+def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
+
+
+def light(one):
+    """a small check: types or tests of 2 GB and 3 minutes at most, by its name"""
+    said = re.search(r'(\d+) min', one['what']); return of(one) == 'types' and one['gb'] <= 2 and (not said or int(said[1]) <= 3)
+
+
+def lane(some, me):
+    """may it go in by the lane for small checks, if it fits? Two at a time, and those next in it look every 2 s"""
+    if me['state'] != 'waits' or not light(me) or any(of(o) == 'whole' for o in some): return False
+    rank = lambda o: ({'m1': 0, 'm2-6': 1}.get(marked(o), 2), o.get('began', o['came']))
+    return sum(1 for o in some if o['state'] == 'in' and o.get('lane')) + sum(1 for o in some if o['state'] == 'waits' and light(o) and rank(o) < rank(me)) < 2
+
+
+def share(command):
+    """a type check of the whole project: its folder, for it says the same to all who wait for it there"""
+    words = [w for w in command if w not in ('npx', 'pnpm', 'exec', '-p', '.')]
+    return os.getcwd() if len(words) == 2 and os.path.basename(words[0]) == 'tsc' and words[1] == '--noEmit' else None
+
+
+def told(at, pid):
+    """what the type check of process pid said, or None if it ended without a word"""
+    path = os.path.join(at, f'types-{pid}')
+    while True:
+        try: os.kill(pid, 0); gone = False
+        except OSError: gone = True
+        try:
+            with open(path + '.code') as f: code = int(f.read())
+            with open(path + '.out', errors='replace') as f: return f.read(), code
+        except (OSError, ValueError):
+            if gone: return None
+        time.sleep(1)
+
+
+def stand(one, mark):
+    """'came' of a run with a mark: by arrival, and among missions 2 to 6 first what shows most faults"""
+    what = one['what']; late = 0 if mark != 'm2-6' or re.search(r'New Tower|Red Door', what) else .1 if re.search(r'\bhead\b', what) else .2 if of(one) == 'strength' else 0
+    return TURN + MARKS[mark][0] + late + one.get('began', one['came']) % 1e6 * 1e-7
+
+
 def back(at, one):
     one.update(kind=of(one), came=one['began']); [one.pop(k, None) for k in ('turn', 'first', 'was', 'began', 'stuck')]; write(at, one)
 
@@ -233,22 +290,29 @@ def turns(at, some, city):
     now = sorted(o['pid'] for o in some if o['state'] == 'in')
     if known is None: known = now
     for o in some:
-        if o['state'] == 'in' and o['pid'] not in known and not o.get('door') and not checks(o): others = 0 if of(o) == 'types' else others + 1
+        if o['state'] == 'in' and o['pid'] not in known and not o.get('door') and not o.get('lane') and not checks(o): others = 0 if of(o) == 'types' else others + 1
     with open(path + '.new', 'w') as f: json.dump([now, others], f)
     os.replace(path + '.new', path)
     line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
     for o in all_turns:
-        if not joins(o) and o['turn'] not in MARKS and (city or (whole and not checks(o))): back(at, o)
+        if not joins(o) and o['turn'] not in (*MARKS, 'seat') and (city or (whole and not checks(o))): back(at, o)
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
     # the lead's words of 22 December: the join of the next city goes first, one at a time
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN - 1, 'the join of the next city')
+    # a page place is kept for missions 2 to 6, before mission 1
+    theirs = [o for o in some if mission(o) and (o['state'] == 'in' or o.get('turn') == 'seat')]
+    for o in sorted((o for o in line if mission(o) and not named(o) and o.get('turn') != 'seat'), key=lambda o: o.get('began', o['came'])):
+        if len(theirs) >= 2 or (theirs and physical()[0] < 12): break
+        if mission(o) in map(mission, theirs): continue
+        if o.get('turn'): back(at, o)
+        give(o, TURN - 4 + o['came'] % 1e6 * 1e-7, 'the place kept for missions 2 to 6'); o['turn'] = 'seat'; write(at, o); theirs.append(o)
     for o in line:                                                                         # by arrival, as many as fit
-        if (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != TURN + MARKS[mark][0] + o['began'] % 1e6 * 1e-7):
+        if o.get('turn') != 'seat' and (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != stand(o, mark)):
             if o.get('turn'): back(at, o)
-            give(o, TURN + MARKS[mark][0] + o['came'] % 1e6 * 1e-7, MARKS[mark][1]); o['turn'] = mark; write(at, o)
+            give(o, stand(o, mark), MARKS[mark][1]); o['turn'] = mark; write(at, o)
     if city: return
     # the checker closes the rows, so its oldest run stands before all others, one at a time
     if not any(checks(o) for o in some if o['state'] == 'in' or o.get('turn')):
@@ -332,8 +396,8 @@ def far(at, me):
     me = next((o for o in some if o['pid'] == me['pid']), None)
     try: city = open(os.path.join(at, 'city.txt')).read() == '1'
     except OSError: city = os.environ.get('ROOM_CITY') == '1'
-    if not me or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST: return False
-    full = two(at, some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and marked(o) == 'm2-6' and not named(o))]
+    if not me or me['state'] != 'waits' or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST or lane(some, me): return False
+    full = two(at, some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and marked(o) == 'm2-6' and not named(o) and o.get('turn') != 'seat')]
     if len(ahead) < 4: return False
     lead = min(ahead, key=order); return time.time() - (lead.get('stuck') or time.time()) < PASS
 
@@ -412,10 +476,10 @@ def watch(pid):
 
 
 def take(pid, *how, **more):
-    if not wait_in(pid, *how, **more): return
+    if (got := wait_in(pid, *how, **more)) is not True: return got
     sys.stdout.flush(); sys.stderr.flush()
     first = os.fork()                                                                      # (twice, so that it is nobody's child)
-    if first: os.waitpid(first, 0); return
+    if first: os.waitpid(first, 0); return True
     try:
         os.setsid()
         if os.fork(): os._exit(0)
@@ -436,13 +500,14 @@ def renew():
     sys.stdout.flush(); sys.stderr.flush(); os.execv(sys.executable, [sys.executable, '-I', OWN, *sys.argv[1:]])
 
 
-def wait_in(pid, gb, kind, what, small=False, with_starter=False):
-    """waits, and says whether it took a place (False: it is part of a run that has one)"""
+def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
+    """waits, and says whether it took a place (False: it is part of a run that has one). A number: that process does the same type check for it"""
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
     if (more := os.environ.get('L16')) and not re.search(r'\bL16\b', what): what = (f'L16 {m[0]}: ' if (m := re.search(r'M[1-6]\b', more)) else 'L16: ') + what
     one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
+    if shares: one['shares'] = shares
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
@@ -454,22 +519,30 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     def enter(how, **more):
         nonlocal one
         one = {**one, 'state': 'in', 'since': time.time(), **more}; write(at, one)
+        if shares:
+            for end in ('.code', '.out'):
+                try: os.remove(os.path.join(at, f'types-{pid}{end}'))
+                except OSError: pass
+            for o in some:
+                if o['state'] == 'waits' and o.get('shares') == shares and o['pid'] != pid: o.update(state='follows', whom=pid); write(at, o)
         if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
         return True
-    came, ahead, looked = one.get('began', one['came']), 0, 0
+    came, ahead, looked, mine = one.get('began', one['came']), 0, 0, False
     while True:
         renew()
-        while ahead >= 4 and time.time() - looked < 45 and far(at, one): time.sleep(3); renew()
+        while ahead >= 4 and time.time() - looked < 45 and far(at, one): time.sleep(min(10, max(3, ahead / 5))); renew()
         looked = time.time()
         with locked(at):
             ps = programs()
-            if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
-            if with_starter and starter > 1 and ps[pid][0] != starter:
+            if not there(ps, pid, one['born']): sys.exit(1)                     # whoever asked is gone
+            if with_starter and starter > 1 and ps.get(pid, (starter,))[0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left, full = disk(at), two(at, some); held = lambda o: full and marked(o) == 'm2-6' and not named(o); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, full = disk(at), two(at, some); held = lambda o: full and marked(o) == 'm2-6' and not named(o) and o.get('turn') != 'seat'; line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
+            if one['state'] == 'follows': return one['whom']
+            known, mine = mem, not city and lane(some, one)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
@@ -493,6 +566,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
                     with open(count, 'w') as f: f.write(str(free))
                     if not one.get('stuck'): one['stuck'] = time.time(); write(at, one)
                     why = f'you are first; {gb:g} GB do not fit yet, {max(free, 0):.0f} free ({parts})'
+            if why and mine and known is not None and left >= LEAST and not moving(at) and fits(some, ps, known)[0] >= gb: return enter('In by the lane for small checks', lane=True)
             opens = city_runs() or (bool(ahead) and of(lead) == 'whole' and any(not o.get('door') for o in running))
             if why and one['small'] and left >= LEAST and opens and not held(one):
                 free, out = physical(); looks = [l for l in looks if l[1] == out] + [(time.time(), out)]
@@ -504,8 +578,8 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
         if why and (time.time() - said > 60 or (why[:12] != reason and time.time() - said > 5)):
             print(f'Waiting for memory: {why}.' + (' In: ' + '; '.join(f"{o['what']} ({o['gb']:g} GB)" for o in running) if running else ''), flush=True)
             said, reason = time.time(), why[:12]
-        if why: time.sleep(2 if ahead < 4 else min(5 if one['small'] else 12, 2 + ahead / 4))          # (each look holds the lock: 55 waiters looking every 2 s made it 5 s long for the first)
-        mem = None if ahead > 1 or left < LEAST or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
+        if why: time.sleep(2 if ahead < 4 or mine else min(5 if one['small'] else 12, 2 + ahead / 4))          # (each look holds the lock: 55 waiters looking every 2 s made it 5 s long for the first)
+        mem = None if (ahead > 1 and not mine) or left < LEAST or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
 
 
 def drop(pid):
@@ -587,7 +661,7 @@ def show():
     print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
         print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one.get('began', one['came']))) / 60:4.0f} min  {of(one):8s} asked {one['gb']:g} GB"
-              + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")
+              + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else ', by the lane for small checks' if one.get('lane') else ', takes the answer of another' if one['state'] == 'follows' else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")
     held = {one['pid'] for one in some if one['state'] == 'in'}
     for pid, (place, session) in sorted(browsers().items(), key=lambda b: b[1][1]):
         if place in held or pid not in ps: continue
@@ -606,7 +680,13 @@ def main():
     if a.do == 'peaks': return peaks(a.what)
     if a.do == 'run':
         if not command: p.error('run needs -- COMMAND')
-        take(os.getpid(), a.gb, a.kind, a.what or ' '.join(os.path.basename(w) for w in command), a.small)
+        same = share(command) if a.kind == 'types' else None; name = a.what or ' '.join(os.path.basename(w) for w in command)
+        while (got := take(os.getpid(), a.gb, a.kind, name, a.small, shares=same)) and got is not True:
+            answer = told(at := folder(), got); drop(os.getpid())
+            if answer: print(f'The same type check ran just now for process {got}, begun after this one came into the line. It said:\n{answer[0]}', end='', flush=True); sys.exit(answer[1])
+        if same:                                                                          # (its answer is also for those who wait for the same)
+            path = os.path.join(folder(), f'types-{os.getpid()}')
+            command = ['/bin/sh', '-c', 'o=$1; shift; "$@" > "$o.out" 2>&1; c=$?; cat "$o.out"; echo $c > "$o.new"; mv "$o.new" "$o.code"; exit $c', 'sh', path, *command]
         os.environ.setdefault('ROOM_PLACE', str(os.getpid()))
         os.execvp(command[0], command)                                                    # keeps the number, and so the place
     if not a.pid: p.error('which --pid?')

@@ -1,0 +1,23 @@
+// One run that takes everybody's stills (tools/stills.mjs): what is asked for, and who shares an opening of the page.
+import { expect, test } from 'vitest';
+// @ts-expect-error a tool in plain JavaScript
+import { addressOf, rounds, wishOf } from '../../tools/stills.mjs';
+
+const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
+
+test('puts the moments of all who want the same page into one order, and opens it once', () => {
+  const [one, ...more] = rounds([wish('a', 'page=/one/?at=dark', 'go=1', 'shot=/t/a1.png', 'go=2', 'shot=/t/a2.png'), wish('b', 'page=/one/?at=dark', 'go=1.5', 'shot=/t/b.jpg')]);
+  expect(more).toHaveLength(0); expect(one.wishes.map((w: { id: string }) => w.id)).toEqual(['a', 'b']);
+  expect(one.steps.map((s: { what: string; how: unknown }) => s.how)).toEqual([1, '/t/a1.png', .5, '/t/b.jpg', 1.5, '/t/a2.png']);
+});
+
+test('opens it anew for whoever presses or runs something, for another window and for another page', () => {
+  const some = [['a', 'at=dark', 'go=1'], ['b', 'at=dark', 'press=KeyE'], ['c', 'at=dark', 'js=1'], ['d', 'at=dark', 'view=844x390'], ['e', 'at=wreck', 'go=1'], ['f', 'at=dark', 'go=0']];
+  expect(rounds(some.map(([id, page, step]) => wish(id, `page=/one/?${page}`, step, `shot=/t/${id}.png`))).map((o: { wishes: { id: string }[] }) => o.wishes.map((w) => w.id).join())).toEqual(['a,f', 'b', 'c', 'd', 'e']);
+});
+
+test('lets the mission page stand still by itself, leaves other pages and whole addresses alone, and refuses what it does not know', () => {
+  expect(addressOf('/one/?at=dark&new=0', 5)).toBe('http://localhost:5/one/?at=dark&new=0&mute=1&still=1&ratio=1');
+  expect(addressOf('http://localhost:7/walk/?a=1', 5)).toBe('http://localhost:7/walk/?a=1');
+  for (const bad of [['go=1', 'shot=/t/a.png'], ['page=/one/'], ['page=/one/', 'shot=/t/a.gif'], ['page=/one/', 'go=x', 'shot=/t/a.png'], ['page=/one/', 'fly=1', 'shot=/t/a.png']]) expect(() => wishOf(bad)).toThrow();
+});
