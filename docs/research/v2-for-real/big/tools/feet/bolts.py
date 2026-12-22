@@ -4,7 +4,7 @@
     python bolts.py check                              the cases it must get right
 
 ONE BOLT: a 30 mm bar, 500 MPa, 1.5 m deep in sound rock, on a pad of C40. Against loads x 1.4: pull 150 kN, across 120 kN (the concrete round the bar gives way before the steel's 170), together (pull/150)^2 + (across/120)^2 at most 0.85.
-THE ROCK: a row of n bolts s apart lifts one cone of 90 degrees, its face pi x 1.5^2 + 3 (n-1) s; the pull on it at most 35 kPa. That figure is an own assumption, not from a source.
+THE ROCK: a row of n bolts s apart lifts one cone of 90 degrees, its face pi x 1.5^2 + 3 (n-1) s; the pull on it at most 35 kPa. That figure is an own careful assumption, not from a source; kept by the coordinator's word, since the cure is only a longer bar. Where to look for a better one (neither read here): Littlejohn and Bruce, Rock anchors, state of the art, part 1: design (Ground Engineering, 1975); Rock Mechanics and Rock Engineering, 2023, doi 10.1007/s00603-023-03689-2.
 FORCES: the worst load of the first sum, lifted feet let go; friction under a pressed foot is taken off first. Not in it: what changes after something has fallen, and how near the cliff's edge the bolts are.
 HOW MANY: "bars": n on the piece in pieces.json, and "deep": metres if they are longer than 1.5; else the upper city's own count (upper/boltsum.py). What is cast into the rock and not bolted gets "bars": 0 and a sum of its own by hand, in the part's notes.
   A prop's block (stub.X, 2 x 2 m) takes the number of X, a strut's block (pad.X, 1.2 x 1.2 m) that of its strut; there the bars are spread over the block, and the cone starts at its edges.
