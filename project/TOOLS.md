@@ -41,6 +41,10 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   once, three such at a time, when it took under 20 seconds the last time (or never ran) and needs
   no browser. `--minutes` and options after `--` do not matter. After a minute it is ended there, and
   the next time it takes its place in the line.
+- **A page that only plays keeps its browser:** agent-browser closes a browser that got no command for one
+  or two minutes, without an error. The line therefore asks each run's own browsers for their address
+  every 20 s. Never look into another run's browser session from a shell: with other `AGENT_BROWSER_`
+  settings than the run's that starts the browser anew, and the page is gone.
 - **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
   puts your wish down and ends when the picture is there. The first to come starts one run for all, and
   wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2 (missions 2 to 6 share one run). Steps

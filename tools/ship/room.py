@@ -330,6 +330,7 @@ def order(one):
     return (.5 if rank and time.time() - one['came'] > PATIENT else rank), one['came']
 
 
+KEEP = float(os.environ.get('ROOM_KEEP', 20))           # s between two questions to a run's browsers, so that they stay open
 SETTLED = float(os.environ.get('ROOM_SETTLED', 120))    # s after which a run is promised no more than a third above the most it has held
 
 
@@ -446,9 +447,22 @@ def stop(pid, tree, born):
         time.sleep(rest)
 
 
+def keep(pid):
+    """Asks the browsers this run started for their address, over their own sockets. agent-browser closes a browser that got no
+    command for 1 or 2 minutes, also while its page plays or is filmed. A longer limit would not do: whoever then looks into the
+    page from a shell with the usual one starts it anew."""
+    import socket
+    for place, session in browsers().values():
+        if place != pid: continue
+        try:
+            with socket.socket(socket.AF_UNIX) as s:
+                s.settimeout(1); s.connect(os.path.expanduser(f'~/.agent-browser/{session}.sock')); s.sendall(b'{"id":"line","action":"url"}\n'); s.recv(4000)
+        except OSError: pass                                                               # (busy with a long command: that keeps it too)
+
+
 def watch(pid):
     """Beside a run that is in, with its output: says when it holds far more than it asked for, and stops it when it is too much."""
-    at, last, over, told, peak, one = folder(), 0, 0, 0, 0, None
+    at, last, over, told, peak, one, kept = folder(), 0, 0, 0, 0, None, time.time()
     try: queue = select.kqueue(); queue.control([select.kevent(pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD, select.KQ_NOTE_EXIT)], 0)
     except OSError: return
     while not queue.control(None, 1, 3):                                                   # (ends at once with the run, or its output would stay open)
@@ -456,6 +470,7 @@ def watch(pid):
             with open(os.path.join(at, f'{pid}.json')) as f: one = json.load(f)
         except (OSError, ValueError): return
         if one['state'] != 'in': return
+        if of(one) == 'pages' and time.time() - kept > KEEP: kept = time.time(); keep(pid)
         when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
         if when <= last or str(pid) not in holds: continue
         last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0

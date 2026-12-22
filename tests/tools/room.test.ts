@@ -1,7 +1,7 @@
 // The line for heavy runs (tools/ship/room.py), with sleeping stand-ins in a line of their own: 20 GB in all, 6 used by
 // others, 4 always left over, so 10 to give away.
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
@@ -367,3 +367,17 @@ it('lets nobody in while memory is moved to the swap file, and counts nothing of
   const free = (swap: string) => spawnSync('python3', ['-I', ROOM, 'list'], { env: env({ ROOM_SWAP: swap }), encoding: 'utf8' }).stdout.split(' GB')[0];
   expect([free('0'), free('7'), free('9')]).toEqual(['6', '10', '6']);          // 7 / 2 = 3.5 more, and above 8 none
 }, 150_000);
+
+it('asks the browsers of a run that is in for their address, so that they do not close themselves, and nobody else\'s', async () => {
+  const home = mkdtempSync('/tmp/nd-'), at = join(home, '.agent-browser'), fake = join(home, 'agent-browser.cjs'); mkdirSync(at); try {      // (a socket's path is 104 letters at most)
+    writeFileSync(fake, `const [, , at, name] = process.argv, fs = require('node:fs');
+      require('node:net').createServer((s) => s.on('data', (d) => { fs.appendFileSync(at + '/' + name + '.asked', d); s.end('{}\\n'); })).listen(at + '/' + name + '.sock', () => fs.writeFileSync(at + '/' + name + '.pid', String(process.pid)));`);
+    const browser = `"${process.execPath}" "${fake}" "${at}"`, more = { HOME: home, ROOM_KEEP: '1', ROOM_HOLDS: '1' };
+    const run = spawn('python3', ['-I', ROOM, 'run', '--gb', '2', '--kind', 'pages', '--what', 'film', '--', '/bin/sh', '-c', `${browser} own & ROOM_PLACE=1 ${browser} other & wait`], { env: env(more), detached: true });
+    try {
+      expect(await until(() => existsSync(join(at, 'own.asked')), 40)).toBe(true);
+      expect(readFileSync(join(at, 'own.asked'), 'utf8')).toBe('{"id":"line","action":"url"}\n'.repeat(readFileSync(join(at, 'own.asked'), 'utf8').split('\n').length - 1));
+      expect(existsSync(join(at, 'other.pid'))).toBe(true); expect(existsSync(join(at, 'other.asked'))).toBe(false);
+    } finally { process.kill(-run.pid!, 'SIGKILL'); }
+  } finally { rmSync(home, { recursive: true, force: true }); }
+}, 60_000);
