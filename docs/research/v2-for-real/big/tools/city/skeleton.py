@@ -6,7 +6,7 @@ begin('skeleton'); W,S,E=B['W'],B['S'],B['E']
 sn=lambda i,n,ph=0: math.sin(2*math.pi*(i+.5)/n+ph)
 # ==== 1. five hollow towers: middle, levels, rim =======================================================================
 LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3)
-GAU=hollow_new('gauge',[-186]+[82-23*q for q in range(11,-1,-1)],lambda i:106.+23*i/24,24,6.,4.8,tw=2.8,helix=23.,first=1,bare=(17,),baseways=(1,13),windows=(2,3,7,9,13,14,18,20,21),hue=(1.,.12,.55),signs={8:(-150,-70),4:(-130,20),13:(-150,),20:(-140,-60)},fin=(1.8,1.1),tie=(1.4,2.2),belts=(-178.,))
+GAU=hollow_new('gauge',[-186]+[82-23*q for q in range(11,-1,-1)],lambda i:106.+23*i/24,24,6.,4.8,tw=2.8,helix=23.,first=1,bare=(17,),baseways=(1,13),portal=2.6,windows=(2,3,7,9,13,14,18,20,21),hue=(1.,.12,.55),signs={8:(-150,-70),4:(-130,20),13:(-150,),20:(-140,-60)},fin=(1.8,1.1),tie=(1.4,2.2),belts=(-178.,))
 WEL=hollow_new('well',[-186,-168,-150,-130,-108,-86],lambda i:-62.,24,6.,4.8,tw=2.8,first=1,bare=(6,),baseways=(2,3,14,15),fill=.92,windows=(0,4,5,9,11,16,18,22),hue=(.06,.92,.78),signs={21:(-140,),19:(-150,-100),10:(-140,),1:(-120,)})
 DRU=hollow_new('drum',[-186,-147,-124,-100,-80,-54,-28],lambda i:-5.5,32,11.2,6.4,tw=3.4,first=1,bare=(8,),baseways=(10,11,26),fill=.92,windows=(2,3,9,12,13,14,18,20,23,27,29),hue=(1.,.86,.55),signs={19:(-140,-70),24:(-130,),5:(-150,),14:(-60,)},fin=(2.4,2.0),tie=(2.0,4.0),belts=(-166.,))
 # ==== 2. the dam across the head of the gorge; the lake behind it stands at -4 =========================================
@@ -26,7 +26,7 @@ def legs_frame(name,x,z,decks,half=7.6,yaw=90.,base=None,on=None,t=3.2):
     """two tall legs side by side with a beam under every deck; decks = (top of deck, depth of its lattice)"""
     top=max(y-d for y,d in decks); a=math.radians(yaw); ux,uz=math.cos(a),-math.sin(a); tops=[]
     for q in (-1,1):
-        px,pz=x+ux*q*half,z+uz*q*half; g0=base if base is not None else float(min(ground(px+u,pz+v) for u in (-1.5,1.5) for v in (-1.5,1.5))); o=on or 'rock'; H=top-g0; n=max(1,math.ceil(H/22)); f0=t+H/75
+        px,pz=x+ux*q*half,z+uz*q*half; g0=base if base is not None else float(min(ground(px+u,pz+v) for u in (-1.5,1.5) for v in (-1.5,1.5))); o=on or 'rock'; H=top-g0; n=max(1,math.ceil(H/22)); f0=t+H/75; o=on(px,pz) if callable(on) else o
         if base is None: o=add('foundation',f'{name}.foot{q}',(px,g0,pz),(f0+3,4.,f0+3),yaw,on='rock',col=CONC,g=name)
         b0=g0+(2. if base is None else 0)
         for i in range(n): h0,h1=b0+(top-b0)*i/n,b0+(top-b0)*(i+1)/n; f=f0+(t-f0)*(i+.5)/n; o=add('column',f'{name}.leg{q}.{i}',(px,(h0+h1)/2,pz),(f,h1-h0,f),yaw,on=[o],col=CONC,g=name)
@@ -214,15 +214,24 @@ def longarch(z=AZ,deck=ADECK,w=20,home=40.):
     for k,xm,y0,y1 in (('W',-112.,-70.,0.),('E',102.,-58.,0.)): reserve(k,at_z(k,z),16,y0,y1)
     return Y,H
 AY,ATHRUST=longarch(); keep('Long Arch street',-172,161,ADECK,ADECK+5,AZ-3.2,AZ+3.2)
-j_g=next(j for j in range(1,13) if abs(level(GAU,j,6)-ADECK)<.1); GAU['doors'][(j_g,6)]=(3.,3.6,2.2); a_=2*math.pi*6.5/24; arcbridge('arch to gauge',(29.9*math.cos(a_),-140+29.9*math.sin(a_)),(29.9*math.cos(a_),AZ-10.),ADECK,w=5.6,on=(f'gauge.{j_g-1}.6','arch.deck8'),covered=True)
+j_g=next(j for j in range(1,13) if abs(level(GAU,j,6)-ADECK)<.1); GAU['doors'][(j_g,6)]=(3.,3.6,2.2); a_=2*math.pi*6.5/24; a_=(29.9*math.cos(a_),-140+29.9*math.sin(a_)),(29.9*math.cos(a_),AZ-10.)
+truss('arch to gauge',*a_,ADECK,5.6,2.8,(f'gauge.{j_g-1}.6','arch.deck8'),into=1.8)      # a flat steel span: the deck of the great arch has nothing below it for a stone arch to push on
+m_=(a_[0][1]+a_[1][1])/2; add('shell','arch to gauge.hall',(a_[0][0],ADECK+1.8,m_),(abs(a_[1][1]-a_[0][1])-.6,3.6,4.8),-90,on=['arch to gauge'],mat=11,col=WOOD,g='arch to gauge',strong='timber',fix=['arch to gauge']); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
 # ==== 7. the roads at 0: from the start west over the Well's open mouth, and east through the Drum ======================
 RZ=142.; wx,wz,wr,_=TOWER['well']; ch=math.sqrt((wr-1.6)**2-(RZ-wz)**2); ss=at_z('S',RZ,-46); e1=landing('road SW','S',ss,0,8.); e2=landing('road W','W',at_z('W',RZ),0,8.)
-for nm,x in (('E',wx+ch),('W',wx-ch)): fr[x]=legs_frame(f'road.rim{nm}',x,RZ,[(0.,5.)],half=5.4,base=-62.,on=f'well.5.{sector(WEL,x,RZ)}',t=2.)
+for nm,x in (('E',wx+ch),('W',wx-ch)):      # the two legs stand along the wall of the tower, which runs askew under the road here
+    ph=math.atan2(RZ-wz,x-wx); fr[x]=legs_frame(f'road.rim{nm}',x-.25*math.cos(ph),RZ-.25*math.sin(ph),[(0.,5.)],half=4.7,yaw=math.degrees(math.atan2(-math.cos(ph),-math.sin(ph))),base=-62.,on=lambda px,pz:f'well.5.{sector(WEL,px,pz)}',t=2.)
+    for q in (-1,1): P[IX[f'road.rim{nm}.leg{q}.0']]['fix']=['well.5.*']
 RP=[e1,(wx+ch,RZ),(wx-ch,RZ),e2]; RO=['land.road SW.top',fr[wx+ch](0,5.),fr[wx-ch](0,5.),'land.road W.top']
 for i,(a,b_) in enumerate(zip(RP,RP[1:])): truss(f'west road.{i}',a,b_,0.,8.,5.,RO[i:i+2]); SPANS.append((f'west road.{i}',0,round(math.dist(a,b_),1)))
+for i in (0,1): P[IX[f'west road.{i}']]['fix']=[f'west road.{i+1}']      # one length of steel from cliff to cliff
+for i,o in ((0,['road.rimE.beam-5']),(1,['road.rimE.beam-5','road.rimW.beam-5']),(2,['road.rimW.beam-5'])): P[IX[f'west road.{i}']]['pin']=[*(P[IX[f'west road.{i}']].get('pin') or []),*o]
 ES=[]
 for nm,k,sg,zz in (('road SE','S',-1,135.5),('road E','E',1,135.5)):        # on to the Drum's top, round the New Tower's open ground floor, and off again
     s=at_z(k,zz,46) if k=='S' else at_z(k,zz); e=landing(nm,k,s,0,8.); a=(120+sg*46.,e[1]); truss(nm,a,e,0.,8.,5.,[f'drum.deck{16 if sg<0 else 31}',f'land.{nm}.top']); SPANS.append((nm,0,round(math.dist(a,e),1))); span_keep(nm,a,e,8.,0.,6.); keep('west road',-215,-44,-6,6,RZ-5,RZ+5)
+if 'land.drum E-54.top' in IX:
+    for n_ in ('land.drum E-54.top',): P[IX[n_]]['fix']=['land.road E.*']
+    for n_ in ('drum E-54','drum E-54.arch'): P[IX[n_]]['clear']=[*(P[IX[n_]].get('clear') or []),'land.road E.*']
 # ---- the street at 0 along both walls, joined over the dam: one horseshoe
 def zero_street(k,s0,s1,off,w=8.,step=8.):
     b=B[k]; n=int((s1-s0)/step); ids=[]

@@ -334,14 +334,27 @@ load: own weight, full crowds, full typhoon. It does not mean "stands". Both
 testers have known faults (`TESTER-FAULTS.md`), and the repaired one has not run
 yet. Twice the load is a goal and not a gate.
 
-| Part                     | Blocks | Normal load | Twice the load  |
-|--------------------------|-------:|-------------|-----------------|
-| Start hall and ledge,    |  3,687 | passes, 0   | 70 fall, inner  |
-| with the square's houses |        | fall        | beams at -54    |
-| Railway, all its legs,   |  4,179 | passes, 0   | 950 fall, in    |
-| and the main tower       |        | fall        | the main tower  |
+Blocks that fall at normal load. "Big" is the usual cut, up to 25 m, run in both
+testers. "Small" cuts everything to 6 m (`fine=1`, fast tester), because a big
+block is stiff and hides bending. A part is only finished when both say 0.
 
-The other parts are in the older table below until they are done again.
+| Part, with all it carries       | Blocks |    Big |  Small | Twice   |
+|---------------------------------|-------:|-------:|-------:|---------|
+| Start hall, ledge, square       |  3,687 |      0 |      0 | 70 fall |
+| Main tower, railway, 7 bridges  |  4,465 |      0 |      0 | not run |
+| West tower, west road, 4        |  1,952 |      0 |      0 | not run |
+| bridges                         |        |        |        |         |
+| Drum, east roads, 6 bridges     |  4,072 |      0 |      0 | not run |
+| (without the New Tower)         |        |        |        |         |
+| Gauge, great arch, high         |  4,502 |      0 | **84** | not run |
+| bridges, 7 small bridges        |        |        |        |         |
+| Dam                             |    294 |      0 |  **4** | not run |
+| Street at 0 and south ridge     |    494 |      0 |      0 | not run |
+| Cable car stations              |     32 |      0 |      0 | not run |
+| Six stairs up the walls         |  3,093 |**1,362**|**1,999**| not run |
+
+The railway with the main tower alone was run at twice the load: 950 of 4,179
+fall, all but 4 in the main tower.
 
 ### The start hall and ledge
 
@@ -403,7 +416,38 @@ Cut into small blocks (7,924), still nothing falls. By hand:
 | Its own weight bending it | 14,700 kNm, 6.4 MPa | 46 MPa                 |
 | Rock under a tall leg     | 1.5 MPa             | 5 allowed, 15 breaks   |
 
+### The towers, the roads and the small bridges
+
+**What was wrong, and what changed:**
+
+- **Bridges ended on nothing, or were stuck to a swaying tower.** Each end now lies
+  on a concrete seat cast into the wall below the door. The far end is held, the
+  end at the tower is free to slide.
+- **The walkway of an arch bridge** only lay on the arch, and wind tipped it. It is
+  now cast to the arch.
+- **The legs of the west road** stood half off the west tower's wall. They now stand
+  along the wall, askew under the road, and the road is one length of steel.
+- **Floors inside the towers** were tied end to end. Each now lies on two beams.
+- **The Gauge's two street doors** carry the whole tower on their lintels. Each has
+  a gateway in front, 2.6 m deep and 15 m high, with the same opening.
+- **The end of the Gauge's spiral street** had no bracket. It has one.
+
+**Rock anchors.** A tall landing pier hangs from the cliff, so its top is pulled off
+by 11,400 to 13,200 kN. Plain rock bolts give way at about 10,000. The top length of
+each pier now has strand anchors: 8 of 1,650 kN each, 12 m into the rock. The
+tester lets that patch, 8.2 by 2.6 m, pull 21,000 kN before it breaks. **It does not
+check the anchors or the rock behind them.** That is a hand sum only.
+
 ### Changes the halves must know
+
+- **Gateways at the foot of the Gauge**, bays 1 and 13: keep 2.6 m clear in front of
+  the wall there, 7.6 m wide and 15 m high. The way through is as before.
+- **Seats under every small bridge**, at both ends: up to 2.8 m deep below the
+  bridge, 1.4 m out from the wall and as wide as the bridge.
+- **The bridge from the great arch to the Gauge** is a flat steel span, 2.8 m deep,
+  and no longer a stone arch. It leaves more room below.
+- **The legs under the west road** at the west tower have moved up to 4 m. They stay
+  under the road.
 
 - **The hall's open court is clear.** The column in its middle, at x 1, z 114, is
   gone from every floor, with the four beams that met it.
@@ -430,6 +474,13 @@ Cut into small blocks (7,924), still nothing falls. By hand:
 
 **The under and upper city have their own copies of `teststand.py`,** with the
 same faults. Results there may be too kind until these fixes are copied.
+
+- **Small blocks find more.** The floors in the Gauge and the west tower passed in
+  big blocks and 100 of them fell in small ones. They lay on a beam 1.35 m wide that
+  twists; with a seat 0.35 m wide they hold. I thought this was a fault in the
+  tester, but a small case with a known answer did not show one.
+- `forces.py` printed the forces of a different model until this day: it left out
+  the asked-for gaps. The sums for the railway were checked again and did not change.
 
 ### The older table
 

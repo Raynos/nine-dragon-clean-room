@@ -7,6 +7,7 @@ def look(d):
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if '=' not in a]; d,_=T.export([json.loads(json.dumps(q)) for q in T.pick(A[0])],A[0])
     if os.environ.get('FINE')=='1': d=T.fine(d)
+    T.touching(d,core.City(json.loads(json.dumps(d)),log=lambda *a:None))      # the same clean-up as the real test, or these would be the forces of another model
     f,_,_=T.fair_wind(d); d['wind']=f*float(os.environ.get('WIND','1')); d=T.double(d,float(os.environ.get('LOAD','1'))); c,r=look(d); F=r.first
     for a in A[1:]:
         for i,p in enumerate(c.pieces):
