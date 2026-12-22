@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Book, faults, story, storyFiles } from '../../src/zone/book';
+import { Book, story, storyFiles } from '../../src/zone/book';
+import { faults } from '../../src/zone/faults';
 import { foeLevel, type Quest } from '../../src/zone/quest';
 import { newStory, readStory } from '../../src/zone/quests';
 import { SHUTTER } from './shutter';

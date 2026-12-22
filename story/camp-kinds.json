@@ -1,0 +1,15 @@
+{
+  "emptying-crew": { "who": ["street"], "doing": "carrying a home out of its door", "after": "the lamp is back on" },
+  "toll-stair": { "who": ["street"], "doing": "charging to go up", "after": "a stall on the landing" },
+  "water-post": { "who": ["street"], "doing": "a lock on a tap", "after": "a queue, then none" },
+  "company-gate": { "who": ["guards"], "doing": "checking names against a list", "after": "propped open with a chair" },
+  "lock-up": { "who": ["guards", "street"], "doing": "holding people who said no", "after": "they fight beside you, then go home" },
+  "pump-crew": { "who": ["works"], "doing": "draining a street, or flooding one", "after": "the water goes back where it was" },
+  "cable-crew": { "who": ["works"], "doing": "pulling the wires out of the walls", "after": "one lane relit" },
+  "show-flat": { "who": ["guards", "blades"], "doing": "a perfect home, for photographs", "after": "next day a family has moved in" },
+  "nest": { "who": ["cut-off"], "doing": "living off anyone with a lamp", "after": "they trade, and give directions" },
+  "strip-crew": { "who": ["works", "machines"], "doing": "copper, pipes and fans in the dark", "after": "the fan goes back in and turns" },
+  "roost-or-shed": { "who": ["machines"], "doing": "charging, watching", "after": "friendly ones sit there now" },
+  "blades-lodging": { "who": ["blades"], "doing": "your hat, drawn on the wall, and a price", "after": "rooms to let" },
+  "practice-yard": { "who": ["students"], "doing": "one touch, very polite", "after": "they bow. You may use the yard" }
+}
