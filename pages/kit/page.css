@@ -7,6 +7,8 @@ select, button { font: inherit; padding: 6px 10px; border: 0; border-radius: 6px
 #goal, #says, #keys, #live { position: fixed; text-shadow: 0 1px 3px #000c; pointer-events: none; }
 #goal { top: 56px; left: 14px; font-size: 18px; max-width: 24em; }
 #says { bottom: 24%; left: 0; right: 0; text-align: center; font-size: 19px; transition: opacity .3s; }
+/* on glass: clear of every button (src/kit/says.ts) */
+.touch #says { left: var(--says-left); right: var(--says-right); bottom: var(--says-bottom); font-size: var(--says-px); line-height: 1.3; }
 #bars { position: fixed; left: 14px; bottom: 16px; width: 220px; }
 #bars i { display: block; height: 6px; margin-top: 5px; border-radius: 3px; background: #c9493a; width: 100%; }
 #bars #breath { background: #e6d9a8; height: 4px; }

@@ -6,6 +6,7 @@ import { AudioEngine, listenToPage, wantsSilence } from '../../src/audio/engine'
 import { Carrier } from '../../src/kit/carry';
 import { LadenBody } from '../../src/kit/people';
 import { allRooms, type Bot, type Game } from '../../src/kit/room';
+import { saysClear } from '../../src/kit/says';
 import { Sounds } from '../../src/kit/sounds';
 import { M } from '../../src/metrics';
 import { Page } from '../../src/page/engine';
@@ -38,7 +39,7 @@ async function boot(): Promise<void> {
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
   if (q.get('bot')) bot = room.bot(game, hero, q.get('bot')!);
   let shown = 0, sayT = 0, headed = game.heading;
-  const prompt = promptOn(page.input);
+  const prompt = promptOn(page.input); saysClear();
   page.ticks.push(() => { if (!game.ended) game.tick(bot?.pad ?? page.input, page.cam); });
   page.frames.push((dt, feet) => {
     const to = { tilt: 0, boom: 1, rise: 0, side: 0, ...game.shot }, k = 1 - Math.exp(-3 * dt);
