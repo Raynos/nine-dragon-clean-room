@@ -7,6 +7,7 @@
 //   words.enter('roof'); words.cue('first-on-his-line');
 //   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
 //   words.again('again')                what the boss says at every new try, heard before or not
+//   words.close()                       the part he is in is broken off: nothing stays on the screen
 //   words.tick(dt, { fight, busy, far, passer })        once a frame
 import { TalkBox, type Over } from './box';
 import { LINES, TALKS } from './book';
@@ -137,7 +138,13 @@ export class Words {
     han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;
     this.passer.classList.toggle('spoken-han', !!line.han); this.passer.replaceChildren(han, p);
   }
-  remove(): void { this.anew?.remove(); this.anew = null; this.enter(null); this.street(null); this.box?.remove(); this.box = null; this.passer.remove(); }
+  /** Broken off, by a new try or by going to another part: every word and voice is gone at once, and `over` is not told. What he had not heard to its end is said again when its scene is entered anew */
+  close(): void {
+    this.box?.remove(); this.box = null; this.anew?.remove(); this.anew = null; this.early.clear();
+    if (this.shown) { if (this.people) this.had.get(this.people.id)?.delete(this.shown.id); this.o.voices?.stop(); this.shown = null; this.passer.classList.remove('on'); }
+    this.enter(null); this.people = null;
+  }
+  remove(): void { this.close(); this.passer.remove(); }
 
   private scene(id: string): Scene { const s = this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
   private mark(scene: string, line: string): void { let s = this.had.get(scene); if (!s) this.had.set(scene, (s = new Set())); s.add(line); }

@@ -11,7 +11,9 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   const near = (far: number): boolean => fight.foes.some((f) => f.alive && Math.hypot(f.pos.x - h.pos.x, f.pos.z - h.pos.z) < far);
   const coming = (): boolean => fight.foes.some((f) => f.alive && !!f.act && !f.act.tell.struck && Math.hypot(f.pos.x - h.pos.x, f.pos.z - h.pos.z) < 5);
   const from = { ...h.pos };
-  let jumped = false;
+  let jumped = false, stood = false;
+  // (he pulls it standing still. Who walks away from it has not)
+  const pulled = (): boolean => { const on = is('gap') && !!at.handle?.(), gone = stood && !on; stood = on; return gone && Math.hypot(h.vel.x, h.vel.z) < 1; };
   return [
     { id: 'walk', way: 'walk', say: 'Walk', can: () => is('car') && h.grounded, did: () => Math.hypot(h.pos.x - from.x, h.pos.z - from.z) > 1 },
     { id: 'jump', way: 'jump', say: 'Jump, and again in the air', can: () => is('car'), did: () => { if (h.grounded) jumped = false; else if (h.vel.y > 1) jumped = true; return jumped && is('car') && h.pos.y - from.y > 1.6; } },
@@ -19,6 +21,6 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'dash', way: 'dodge', say: 'Dash inside his swing', brief: true, can: () => is('roof') && coming(), did: () => h.st === 'dodge' },
     { id: 'block', way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
     { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), did: () => h.hook !== null },
-    { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: () => false },
+    { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled },
   ];
 }

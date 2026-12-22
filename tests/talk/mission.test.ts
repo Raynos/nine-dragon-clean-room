@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { firstHints } from '../../src/play/first-hints';
 import { FIND, Hints, toldOn, type Hint } from '../../src/play/hints';
 import type { LinesData, Scene } from '../../src/talk/lines';
 import { GAP, retryOf, Street } from '../../src/talk/mission';
@@ -93,4 +94,13 @@ it('a button is shown after six seconds, not before, and never twice', () => {
   const hint: Hint = { id: 'cut', way: 'attack', say: 'Cut', can: () => true, did: () => false }, told = toldOn(null);
   const upAt = (): number => { const h = new Hints([hint], told); for (let t = 0; t < 30; t += DT) { h.tick(DT); if (h.now) return t; } return -1; };
   const first = upAt(); expect(first).toBeGreaterThan(FIND - 0.2); expect(first).toBeLessThan(FIND + 0.5); expect(upAt()).toBe(-1);
+});
+it('the handle has its button until he pulls it, and it goes with the pull; who walks away from it has not pulled it', () => {
+  const at = { part: 'gap' as const, handle: true }, hero = { pos: { x: 0, y: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, hook: null, grounded: true, st: 'run' };
+  const all = () => firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [] } as never, { part: () => at.part, handle: () => at.handle });
+  const stays = (hints: Hint[]): number => { at.handle = true; const h = new Hints(hints, toldOn(null)); for (let t = 0; t < FIND + 1; t += DT) h.tick(DT); expect(h.now?.id).toBe('handle'); at.handle = false; for (let t = 0; t < 5; t += DT) { h.tick(DT); if (!h.now) return t; } return 5; };
+  expect(stays(all())).toBeLessThan(0.05);
+  // (the broken one: nobody noticed the pull)
+  expect(stays(all().map((h) => (h.id === 'handle' ? { ...h, did: () => false } : h)))).toBeGreaterThan(0.8);
+  hero.vel.x = 4; expect(stays(all())).toBeGreaterThan(0.8);
 });
