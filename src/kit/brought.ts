@@ -184,11 +184,11 @@ export class Sandbag extends Thing {
 
 export class Brought {
   private readonly ears: ((e: Fell) => void)[] = [];
-  /** he looks right at a ring of ours: it goes before any man, who may be nearer and in the same line */
-  private meant = false;
+  /** he looks right at this ring of ours: it goes before any man, who may be nearer and in the same line, and before any other hold, whichever way his body faces */
+  private meant: Anchor | null = null;
   constructor(readonly fight: Fight, readonly all: readonly Thing[]) {
     const { hero } = fight, was = hero.canHook;
-    hero.canHook = (a) => (!was || was(a)) && !(this.meant && a.id.startsWith('foe-'));
+    hero.canHook = (a) => (!was || was(a)) && (!this.meant || a.id === this.meant.id);
     for (const t of all) {
       t.begin(fight);
       if (t.ring) { t.ring.take = () => this.loose(t); fight.place.anchors.add([t.ring]); }
@@ -199,9 +199,11 @@ export class Brought {
   /** as his hook or his sword would */
   loose(t: Thing): void { t.loose(this.says(t)); if (t.kind !== 'sandbag') t.ring = null; this.fight.place.anchors.removeBuilding(t.id); }
   private says(t: Thing): Say { return (how, at, foe) => { for (const f of this.ears) f({ what: t.kind, id: t.id, how, at: { ...at }, foe }); }; }
-  private looksAt(look: Look): boolean {
+  private looksAt(look: Look): Anchor | null {
     const { eye, hookReach } = this.fight.hero, c = Math.cos(look.pitch), v = { x: -Math.sin(look.yaw) * c, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * c };
-    return this.all.some(({ ring: a }) => { if (!a) return false; const x = a.x - eye.x, y = a.y - eye.y, z = a.z - eye.z, d = Math.hypot(x, y, z); return d < hookReach && d > M.grappleMin && (x * v.x + y * v.y + z * v.z) / d > BROUGHT.looks; });
+    let best: Anchor | null = null, most: number = BROUGHT.looks;
+    for (const { ring: a } of this.all) { if (!a) continue; const x = a.x - eye.x, y = a.y - eye.y, z = a.z - eye.z, d = Math.hypot(x, y, z), s = (x * v.x + y * v.y + z * v.z) / d; if (d < hookReach && d > M.grappleMin && s > most) { most = s; best = a; } }
+    return best;
   }
-  tick(look?: Look): void { this.meant = !!look && this.looksAt(look); for (const t of this.all) { t.t += DT; t.tick(this.fight, this.says(t)); } }
+  tick(look?: Look): void { this.meant = look ? this.looksAt(look) : null; for (const t of this.all) { t.t += DT; t.tick(this.fight, this.says(t)); } }
 }

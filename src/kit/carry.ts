@@ -68,6 +68,8 @@ export class Carrier extends Climber {
   private kneeT = 0;
   /** a bad leg, 0 to 1: slower, and every other step short (M2 to M3) */
   limp = 0; private limpT = 0;
+  /** He goes there by himself, at so much of his run, and turns that way when he is there: null again (the pillar in M1) */
+  walk: { to: Vec; pace: number; facing: number } | null = null;
   private readonly filter = new Filter();
   /** Yun, in the air between two sets of holds */
   leap: { from: Vec; to: Vec; t: number; hold: HoldFace } | null = null;
@@ -175,16 +177,22 @@ export class Carrier extends Climber {
     this.onCarry?.({ type: 'knee', drop });
   }
 
+  private goes(f: Filter, look: Look): void {
+    const w = this.walk!, x = w.to.x - this.pos.x, z = w.to.z - this.pos.z, d = Math.hypot(x, z);
+    if (d < 0.2) { this.walk = null; this.facing = w.facing; return; }
+    const k = w.pace * Math.min(1, 0.3 + d), s = Math.sin(look.yaw), c = Math.cos(look.yaw), a = (x / d) * k, b = (z / d) * k;
+    f.move.x = c * a - s * b; f.move.y = -s * a - c * b;
+  }
   override tick(c: Controls, look: Look): void {
     if (this.dead) return super.tick(c, look);
     this.busyT = Math.max(0, this.busyT - DT); this.kneeT = Math.max(0, this.kneeT - DT);
     if (this.leap) return this.tickLeap();
     if (this.tied?.has) { this.stT += DT; return this.tied.tick(this, c, look); }
-    const how = this.how, f = this.filter, held = this.busy || this.rooted;
+    const how = this.how, f = this.filter, held = this.busy || this.rooted || this.walk !== null;
     if (this.low) return this.slides(f, c, look);
     if (!how && !held && this.soft !== 'under') return super.tick(c, look);
     if ((how === 'arm' || how === 'arms') && !held && !this.winded && this.goesLow(c, look)) return this.slides(f, c, look);
-    f.of(c, held);
+    f.of(c, held); if (this.walk) this.goes(f, look);
     f.no.clear();
     if (this.soft === 'under') { f.no.add('jump'); f.no.add('dodge'); f.no.add('grapple'); }
     if (held) { f.no.add('jump'); f.no.add('dodge'); f.no.add('grapple'); }
@@ -280,7 +288,7 @@ class Filter implements Controls {
   held = false;
   readonly no = new Set<MoveAction>();
   private readonly still = { x: 0, y: 0 };
-  of(c: Controls, held: boolean): void { this.c = c; this.held = held; }
+  of(c: Controls, held: boolean): void { this.c = c; this.held = held; this.still.x = this.still.y = 0; }
   get move() { return this.held ? this.still : this.c.move; }
   // (a jump he may not begin now, he may still be holding from before: letting go of it cuts it short)
   isHeld(a: MoveAction): boolean { return (a === 'jump' ? !this.held : !this.no.has(a)) && this.c.isHeld(a); }
