@@ -185,6 +185,19 @@ def leaning_pair(t=0):
     return b
 
 
+@case('falls', 'mast', 'its weight and the wind bend it to 147% of what it can take, once its leaning is counted; the heavy block on four cables 150 m away swings back by itself and has nothing to do with it', twin='with half the weight on it')
+def mast_by_hung_weight(t=0):
+    b = flat('a thin mast with a heavy head, and far away a block hung from four cables')
+    for k in (-1, 1):
+        for i in (-1, 1): b.add('foundation', f'pad{i}{k}', foot=(6.5*i, 0, 3*k), size=(5, 2, 5), group=f'f{k}', anchor=True); b.add('column', f'post{i}{k}', foot=(6.5*i, 2, 3*k), size=(4, 18, 4), group=f'f{k}')
+        b.add('beam', f'beam{k}', **{'from': (-8.5, 25, 3*k), 'to': (8.5, 25, 3*k)}, size=(4, 5), group=f'f{k}')
+    b.add('slab', 'floor', top=(0, 10, 0), size=(8, 3, 8), group='floor', weight=300, links=True)
+    for i in (-1, 1):
+        for k in (-1, 1): b.add('cable', f'cable{i}{k}', **{'from': (3*i, 9.9, 3*k), 'to': (3*i, 20.1, 3*k)}, size=(.2,), plate=2.6); b.join(f'cable{i}{k}', 'floor', 'fixed'); b.join(f'cable{i}{k}', f'beam{k}', 'fixed')
+    b.add('column', 'mast', foot=(150, 0, 0), size=(1.5, 30, 1.5), group='mast', anchor=True, cell=[99, 3, 99]); b.add('column', 'masthead', foot=(150, 30, 0), size=(2, 2, 2), group='mast', cell=99, weight=500 if t else 1000)
+    return b
+
+
 # ------------------------------------------------------------------ cases it gets right
 @case('falls', 'b', 'four bridges in a ring, each lying on the next, nothing under any')
 def ring_no_legs(t=0): return ring(0)
@@ -226,7 +239,7 @@ def edge_to_edge(t=0):
 
 # what is true of each twin; the rest have none
 TWIN = dict(rock_creep='falls', rock_skin='falls', fill_turned='falls', fill_gap='falls', wall_let_in='falls', fill_layers='falls', house_behind_wall='stands', anchor_in_soil='falls', sheet_foundation='falls', sheet_wall='falls', one_big_cell='falls', weak_middle='falls', one_block_raft='falls', slender_strut='falls',
-            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
+            shared_name='falls', pendulum='falls', short_bridge='falls', air_gaps='falls', seesaw='falls', post_four_times='falls', lost_shelter='falls', slow_zipper='falls', mast_by_hung_weight='stands', pocket_deck='stands', thin_strut='stands', soil_slope='stands', heel_wall='stands', leaning_pair='stands')
 
 
 def one(q, twin=False, log=None):

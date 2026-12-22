@@ -485,6 +485,18 @@ were done again.
 
 ## What it cannot do
 
+- **One foot sliding by itself.** It adds up the sideways push of all resting
+  feet of a building, so the two feet of an arch or a leaning frame cancel out.
+  Until that is mended, check each resting foot by hand: sideways over 0.6 of
+  down is a fail.
+- **A storm over empty streets.** Wind always comes with the full crowd, whose
+  weight holds feet down. Run windy cases again with `live` at 0.
+- **Half a street full.** Each piece and each building gets a crowd on one half,
+  but a street made of many decks and houses does not. Try the halves of a
+  long street on an arch by hand.
+- **Small blocks in walls and beams.** A joint is judged alone, so a wall with
+  a doorway can fall in 1 m blocks and stand in 3 m ones. Hold it against the
+  whole line through the wall.
 - Reinforcement, welds, cracks, fire, earthquakes, fatigue.
 - **Water.** It ignores water behind walls and under feet. The [foundation
   code][found] halves the pressure soil may take when it is flooded (S). Give

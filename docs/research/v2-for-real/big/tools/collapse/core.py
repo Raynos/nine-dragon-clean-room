@@ -361,7 +361,7 @@ class City:
         """Lines are drawn out by 0.15 m at each end so that they lie on something, but that never lets them reach further than anything else."""
         h = self.half.copy(); h[:, 0] += self.nib; out = C.POINTER(Contact)(); L = lib()
         n = L.contacts(self.nb, P(F(self.pos)), P(F(h)), P(F(self.rot.reshape(-1, 9))), P(B(self.flat)), P(self.pc), C.c_double(NEAR), C.byref(out))
-        c = np.frombuffer(C.string_at(out, n*CDT.itemsize), CDT).copy() if n else np.zeros(0, CDT); L.release(out)
+        c = np.frombuffer((C.c_char*(n*CDT.itemsize)).from_address(C.addressof(out.contents)), CDT).copy() if n else np.zeros(0, CDT); L.release(out)
         air = -c['sink'].copy(); e = np.flatnonzero((self.nib[c['a']] > 0) | (self.nib[c['b']] > 0))
         if len(e): air[e] = self._apart(c['a'][e], c['b'][e])
         m = air <= NEAR; c, air = c[m], air[m]; self.near = c.copy(); named = np.zeros(len(c), bool)
@@ -709,12 +709,21 @@ class Run:
             full = np.zeros((c.nj, 6)); full[jn] = Q[0]; s = self._surcharge(full); d = s-self.sur
             if np.abs(d).max(initial=0) > 1: self.sur = s; f[0] += d; du = F(np.where(live[m][:, None], d[m], 0)[None]); L.solver_solve(C.c_void_p(self.solver), P(du), 1); u[0] += du[0]; Q[0] = forces(u[:1], k)[0]
         # leaning adds to itself
-        t = time.time(); K = self._push_over(Q[0], jn, ja, jb, self.ra, self.rb, len(m)); d0 = F(u[:3]); tot = u.copy(); rad = np.where(cbl, 0, c.half[m].max(1)); size = lambda x: np.sqrt((x[1:, :, :3]**2).sum((0, 2))+(x[1:, :, 3:]**2).sum((0, 2))*rad**2); st, ns = self.st[m], self.ns; s0 = size(d0); ref = np.zeros(ns); np.maximum.at(ref, st, s0); prev = s0; rho = np.zeros(len(m)); wild = False
+        t = time.time(); K = self._push_over(Q[0], jn, ja, jb, self.ra, self.rb, len(m)); d0 = F(u[:3]); tot = u.copy(); rad = np.where(cbl, 0, c.half[m].max(1)); size = lambda x: np.sqrt((x[1:, :, :3]**2).sum((0, 2))+(x[1:, :, 3:]**2).sum((0, 2))*rad**2); st, ns = self.st[m], self.ns; s0 = size(d0); ref = np.zeros(ns); np.maximum.at(ref, st, s0); prev = s0; rho = np.zeros(len(m))
         for it in range(4):
-            r = np.zeros_like(d0); r[:, :, 3:] = np.einsum('nab,qnb->qna', K, d0[:, :, 3:]); r = F(r); L.solver_solve(C.c_void_p(self.solver), P(r), 3); same = np.bincount(st, (r[1:]*d0[1:]).sum((0, 2)), ns)[st]; d0 = r; s1 = size(r); rho = np.where(s1 > 1e-5*ref[st]+1e-7, s1/np.maximum(prev, 1e-12), 0); wild |= bool((rho >= .95).any()); rho = np.where(same < 0, 0, rho); prev = s1; tot[:3] += np.clip(r, -1e3, 1e3)      # a hanging thing is steadied by its load: each step then points back
+            r = np.zeros_like(d0); r[:, :, 3:] = np.einsum('nab,qnb->qna', K, d0[:, :, 3:]); r = F(r); L.solver_solve(C.c_void_p(self.solver), P(r), 3); same = np.bincount(st, (r[1:]*d0[1:]).sum((0, 2)), ns)[st]; d0 = r; s1 = size(r); rho = np.where(s1 > 1e-5*ref[st]+1e-7, s1/np.maximum(prev, 1e-12), 0); raw = rho; rho = np.where(same < 0, 0, rho); prev = s1; tot[:3] += np.clip(r, -1e3, 1e3)      # a hanging thing is steadied by its load: each step then points back
             if it and (s1 <= 1e-3*ref[st]+1e-6).all(): break             # nothing leans enough to matter
         j = jn[on & ~c.earth[jn]]; lab = connected_components(csr_matrix((np.ones(len(j)), (c.ja[j], c.jb[j])), (c.nb, c.nb)), False)[1][m]; peak = np.zeros(c.nb); np.maximum.at(peak, lab, s1); mild = s1 < .05*peak[lab]; self.rho = np.zeros(c.nb); self.rho[m] = np.where(mild, np.minimum(rho, .9), rho); self.sway = np.zeros(c.nb); self.sway[m] = np.where(mild, 0, rho)      # only the part that really moves
-        uu = F(u if wild else tot); Q = forces(uu, k); self.tick('lean', t); self.u = np.zeros((nc, c.nb, 6)); self.u[:, m] = uu; self.f = f; full = np.zeros((nc, c.nj, 6)); full[:, jn] = Q; self.Q = F(full)      # when something is going over, judge the rest as it stood
+        # each building by itself: what is going over, or swings back harder each time, is judged as it stood; the rest gets all of its leaning, not only four steps of it
+        bad = np.zeros(c.nb, bool); bad[lab[(self.rho[m] >= .95) | ((same < 0) & (raw >= .95))]] = True; top = np.zeros(c.nb); np.maximum.at(top, lab, ref[st])
+        for it in range(16):
+            now = np.zeros(c.nb); np.maximum.at(now, lab, s1); more = ~bad & (now > 1e-3*top+1e-6)
+            if not more.any(): break
+            d0 = F(d0*more[lab][None, :, None]); r = np.zeros_like(d0); r[:, :, 3:] = np.einsum('nab,qnb->qna', K, d0[:, :, 3:]); r = F(r); L.solver_solve(C.c_void_p(self.solver), P(r), 3); back = np.bincount(lab, (r[1:]*d0[1:]).sum((0, 2)), c.nb) < 0; d0 = r; s1 = size(r); nxt = np.zeros(c.nb); np.maximum.at(nxt, lab, s1); g = np.where(more, nxt/np.maximum(now, 1e-12), 0); tot[:3] += np.clip(r, -1e3, 1e3)
+            if it == 15:                                                # hardly less each time: add the rest of the row at once, or it is going over after all
+                go = more & (g >= .95) & ~back; z = go[lab] & (s1 >= .05*nxt[lab]); self.rho[m[z]] = self.sway[m[z]] = g[lab[z]]; bad |= more & (g >= .95); tot[:3] += r*np.where(more & ~bad & ~back, g/np.maximum(1-g, .05), 0)[lab][None, :, None]
+        self.unleaned = np.zeros(c.nb, bool); self.unleaned[m] = bad[lab]      # these were judged without the load their leaning adds
+        uu = F(np.where(bad[lab][None, :, None], u, tot)); Q = forces(uu, k); self.tick('lean', t); self.u = np.zeros((nc, c.nb, 6)); self.u[:, m] = uu; self.f = f; full = np.zeros((nc, c.nj, 6)); full[:, jn] = Q; self.Q = F(full)      # when something is going over, judge the rest as it stood
         self.lin = np.zeros((nc, c.nb, 6)); self.lin[:, m] = u
 
     def gusts(self):
@@ -733,9 +742,15 @@ class Run:
                 u = F(f.copy()); L.solver_solve(S, P(u), 1); Q = np.zeros((len(jn), 6)); k0 = self._stiff(jn, np.ones(len(jn), bool), hinge); L.joint_forces(C.c_long(len(jn)), P(ja), P(jb), P(k0), P(fr), P(ra), P(rb), P(u), P(Q)); w = .02*self.W[c.jb[jn]]+.1; rest = (foot if windy[m] else foot | c.bearing[jn]) & (c.jt[jn] == 2); lift = rest & on & (Q[:, 0] < -w); back = rest & ~on & (Q[:, 0] > w) & (it < 5); x = self._rocking(jn, Q[:, 0], Q[:, 4:], hinge, on & rest & ~lift); turnj = x.max(1) > 1
                 if not (lift.any() or back.any() or turnj.any()): break
                 on[lift] = False; on[back] = True; z = np.flatnonzero(turnj); hinge[z, x[z].argmax(1)] = True
-            Q[~on] = 0; K = self._push_over(Q, jn, ja, jb, ra, rb, len(idx)); d0 = u.copy(); tot = u.copy()
-            for _ in range(3): r = np.zeros_like(d0); r[:, 3:] = np.einsum('nab,nb->na', K, d0[:, 3:]); d0 = F(r); L.solver_solve(S, P(d0), 1); tot += np.clip(d0, -1e3, 1e3)
-            size = lambda x: np.linalg.norm(x[:, :3], axis=1)+np.linalg.norm(x[:, 3:], axis=1)*rad; go, lin = size(tot), size(np.einsum('c,cbk->bk', self.mix[m], self.lin)[idx]); l = lab[idx]; far, was = np.zeros(c.nb), np.zeros(c.nb); np.maximum.at(far, l, go*mine); np.maximum.at(was, l, lin); over = (far > np.maximum(1., 4*was+.5))[l] & mine & (go > .3*far[l])
+            Q[~on] = 0; K = self._push_over(Q, jn, ja, jb, ra, rb, len(idx)); d0 = u.copy(); tot = u.copy(); size = lambda x: np.linalg.norm(x[:, :3], axis=1)+np.linalg.norm(x[:, 3:], axis=1)*rad; l = lab[idx]
+            def peak(x): y = np.zeros(c.nb); np.maximum.at(y, l, size(x)); return y
+            now = first = peak(u); more = np.bincount(l, minlength=c.nb) > 0; gone, swings = np.zeros(c.nb, bool), np.zeros(c.nb, bool)
+            for it in range(20):                                        # leaning adds to itself, as in solve(): to the end, each building by itself
+                r = np.zeros_like(d0); r[:, 3:] = np.einsum('nab,nb->na', K, d0[:, 3:]); r = F(r*more[l][:, None]); L.solver_solve(S, P(r), 1); nxt = peak(r); back = np.bincount(l, (r*d0).sum(1), c.nb) < 0; g = np.where(more, nxt/np.maximum(now, 1e-12), 0); tot += np.clip(r, -1e3, 1e3); d0, now = r, nxt; more &= nxt > 1e-3*first+1e-6
+                if it >= 3: swings |= more & back & (g >= .95); gone |= more & ~back & (g >= .95); more &= ~gone & ~swings
+                if not more.any(): break
+            tot += r*np.where(more & ~back, g/np.maximum(1-g, .05), 0)[l][:, None]; tot = np.where(swings[l][:, None], u, tot)
+            go, lin = size(tot), size(np.einsum('c,cbk->bk', self.mix[m], self.lin)[idx]); far, was = np.zeros(c.nb), np.zeros(c.nb); np.maximum.at(far, l, go*mine); np.maximum.at(was, l, lin); over = ((far > np.maximum(1., 4*was+.5)) | gone)[l] & mine & (go > .3*far[l])
             tip[idx[over]] = True; tl[idx[over]] = (tot[over, :3]*[1, 0, 1])/np.maximum(np.linalg.norm(tot[over, :3]*[1, 0, 1], axis=1), 1e-6)[:, None]; fine = mine & ~np.isin(l, np.unique(l[over])); L.joint_forces(C.c_long(len(jn)), P(ja), P(jb), P(F(k)), P(fr), P(ra), P(rb), P(F(tot)), P(Q)); full = np.zeros((1, c.nj, 6)); full[0, jn] = Q; live = np.zeros(c.nj, bool); live[jn] = on & fine[jb]; lb = np.zeros(c.nb, bool); lb[idx] = fine; ex = np.zeros((1, c.nb, 6)); ex[0, idx] = f; one = F([[1.]])
             a, b, _ = self._judge1(live, F(full), None, one, c.fl, windy[m]); p, q = self._inside(lb & ~self.slack, F(full), None, one, F(ex)); p = np.minimum(p, self._straight_down(full, None, one)); a, b, _ = self._soft_sections(a, b, full, None, one)
             z = a > use; use[z], why[z], gov[z] = a[z], b[z], full[0, z]; z = p > cu; cu[z], cw[z] = p[z], q[z]
@@ -832,7 +847,9 @@ class Run:
 
     def _way(self, wind):
         """Which way each building is already going, from its own weight if that says anything, else from the wind."""
-        d = self.u[0, :, :3]*[1, 0, 1]; n = np.linalg.norm(d, axis=1); far = np.zeros(self.ns, int); o = np.argsort(n); far[self.st[o]] = o; v = d[far]; w = self.u[1, :, :3][far]*[1, 0, 1]; l = np.linalg.norm(v, axis=1); v = np.where((l > .01)[:, None] | (wind == 0), v, w); l = np.linalg.norm(v, axis=1); return (v/np.maximum(l, 1e-6)[:, None]*(l > 1e-3)[:, None])[self.st]
+        i = np.arange(self.c.nb)
+        def most(x): far = np.zeros(self.ns, int); o = np.lexsort((-i, self.c.pos[:, 1].round(3), np.linalg.norm(x, axis=1).round(6))); far[self.st[o]] = o; return x[far]      # what moves most; of equals the highest, then the lowest number
+        v, w = most(self.u[0, :, :3]*[1, 0, 1]), most(self.u[1, :, :3]*[1, 0, 1]); l = np.linalg.norm(v, axis=1); v = np.where((l > .01)[:, None] | (wind == 0), v, w); l = np.linalg.norm(v, axis=1); return (v/np.maximum(l, 1e-6)[:, None]*(l > 1e-3)[:, None])[self.st]
 
     def _axis(self, q): c = self.c; return (np.abs(q[:, 5])/c.w1 > np.abs(q[:, 4])/c.w2).astype(int)
 
