@@ -98,6 +98,8 @@ export class Solver {
   private relHand: Record<Side, Quaternion>;
   /** 0 to 1: a hand that nothing asks for and that hangs has its thumb ahead and its palm to the thigh. Without it the forearm's hinge alone turns it, and the back of the hand looks forward */
   readonly hangs: Record<Side, number> = { L: 0, R: 0 };
+  /** a fist round what it holds, whatever the pose says */
+  readonly shuts: Record<Side, boolean> = { L: false, R: false };
   private readonly thumb: Record<Side, Vector3> = { L: new Vector3(), R: new Vector3() };
   private readonly _u = new Vector3(); private readonly _t = new Vector3(); private readonly _w = new Vector3(); private readonly _x = new Vector3(); private readonly _tq = new Quaternion(); private readonly _fq = new Quaternion();
   /** the turn about the forearm, in the forearm's own space, that brings the thumb round to the front; the lower the arm hangs the more of it */
@@ -277,6 +279,7 @@ export class Solver {
         _q2.copy(wq[f]).invert().multiply(h.rot);
         _q3.slerp(_q2, Math.min(1, h.rotW));
       }
+      if (this.shuts[s]) { h.curl = Math.max(h.curl, 1); h.thumb = Math.max(h.thumb, 0.9); }
       if (this.hangs[s] > 0 && h.rotW < 1) this.hang(s, f, hb, _q3, this.hangs[s] * (1 - Math.max(0, h.rotW)), h);
       localQ[hb].copy(_q3); wq[hb].multiplyQuaternions(wq[f], _q3);
       // half the hand's twist about the forearm goes to the twist bone
@@ -367,7 +370,9 @@ export class Solver {
   }
 }
 
-/** a hand with a thing in it holds it as it did: only an empty one turns as it hangs. Before the body's update */
-export function emptyHands({ sockets, anim }: { sockets: Readonly<Record<'gripL' | 'gripR', { children: readonly unknown[] }>>; anim: { S: Solver } }): void {
-  const { hangs } = anim.S; hangs.L = sockets.gripL.children.length ? 0 : 1; hangs.R = sockets.gripR.children.length ? 0 : 1;
+/** A hand with a thing in it holds it as it did: only an empty one turns as it hangs. And it shuts round what is called 'held', or with
+ *  `shuts` round whatever it has (a ticket or a cup wants no fist, so it has to be said). Before the body's update */
+export function emptyHands({ sockets, anim }: { sockets: Readonly<Record<'gripL' | 'gripR', { children: readonly { name: string }[] }>>; anim: { S: Solver } }, shuts = false): void {
+  const { S } = anim;
+  for (const s of ['L', 'R'] as const) { const { children } = sockets[`grip${s}`]; S.hangs[s] = children.length ? 0 : 1; S.shuts[s] = shuts ? children.length > 0 : children.some((c) => c.name === 'held'); }
 }
