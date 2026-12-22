@@ -82,9 +82,10 @@ if __name__=='__main__':
     def building(q):
         p=q['id'].split('.'); b=re.sub(r'^((?:tere|terw|[a-z]+)\d*).*',r'\1',p[1]) if p[0] in ('d','u') and len(p)>1 else ''
         return (f'{p[0]}.'+(p[1] if p[0]=='u' else b)) if b or p[0] in ('d','u') else '.'.join(p[:2]) if p[0]=='rise' else p[0]
+    OWN=collections.Counter()      # homes with a way from their own floor, per District: for later, not for the lock
     for q in P:
         for v,y,k,g in judge(q,*f,home,real):
-            T['below' if y<0 else 'above'][k]+=v; b=building(q); B[b][k]+=v; by[q['own']][k]+=v; at.setdefault(b,[round(t) for t in q['c']])
+            T['below' if y<0 else 'above'][k]+=v; OWN[q['dist']]+=v*(k=='own floor'); b=building(q); B[b][k]+=v; by[q['own']][k]+=v; at.setdefault(b,[round(t) for t in q['c']])
             if g is not None: G[g]+=v
     big=json.load(open(D+'/grounds.json')) if os.path.exists(D+'/grounds.json') else {}; big=[g['ground'] for g in big.get('pieces',())] if big.get('version')==V['id'] else []; lack=lambda c:c['inside']+c['cut off']+c['nothing']
     all_=sum((T[w] for w in T),collections.Counter()); print(NAME); print(f'{sum(all_.values()):.0f} homes; with a way on foot from their own floor to the start: {all_["own floor"]:.0f}')
@@ -125,4 +126,4 @@ if __name__=='__main__':
         if m: t=TS.setdefault(m[1] or m[3],{}).setdefault(int(m[2] or m[4]),[0,0]); t[0]+=q['how']=='reached'; t[1]+=1
     TS.setdefault('u.new',{}); TS={t:dict(storeys=len(s),reached=sum(a>=.5*b for a,b in s.values()),part=[f'{a}/{b}' for _,(a,b) in sorted(s.items())]) for t,s in TS.items()}
     for t,s in TS.items(): print(f"  {t}: {s['reached']} of {s['storeys']} street storeys reached by half or more; floors reached on each, from the lowest: {' '.join(s['part'])}" if s['storeys'] else f'  {t}: no street of its own in the model')
-    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],districts=[[DIST[d_],round(n_),round(g_)] for d_,(n_,g_) in sorted(DS.items(),key=lambda t:-t[1][0])],big=big_,houses=HS,gaps=dict(far),shut=shut[:most],all_shut=[{k:q[k] for k in ('house','own','homes','at','near','along','up')} for q in shut],towers=TS,below=whole(T['below']),above=whole(T['above']),owner={o:whole(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**whole(c)) for b,c in top]),h)
+    with open(D+'/homeways.json','w') as h: json.dump(dict(version=V['id'],districts=[[DIST[d_],round(n_),round(g_),round(OWN[d_])] for d_,(n_,g_) in sorted(DS.items(),key=lambda t:-t[1][0])],big=big_,houses=HS,gaps=dict(far),shut=shut[:most],all_shut=[{k:q[k] for k in ('house','own','homes','at','near','along','up')} for q in shut],towers=TS,below=whole(T['below']),above=whole(T['above']),owner={o:whole(c) for o,c in by.items()},cutoff=dict(large=round(on),small=round(sum(G.values())-on)),buildings=[dict(building=b,at=at[b],**whole(c)) for b,c in top]),h)

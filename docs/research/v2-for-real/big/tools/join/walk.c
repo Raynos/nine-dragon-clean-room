@@ -1,6 +1,8 @@
 // Where can a person stand and walk? The city is cut into upright columns half a metre wide. In each, every solid thing is a stretch from
 // its bottom to its top. A person stands on a top with 1.9 m of air over it, and steps to the next column if that is at most 0.55 m up or down.
 // Water is never ground. What lies more than 0.5 m under a water surface, with nothing solid between, is no place to stand; up to 0.5 m he wades.
+// What is thinner than half a metre can lie between two columns, where neither sees it: a beam across a gate, a rail, a shop front. So every step
+// is looked at as well: anything between 0.5 m and 1.9 m over the higher of the two floors stops it. The steps it stops stand at the end of out.bin.
 //   walk in.bin out.bin       see walk.py for both files
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,6 +48,20 @@ int main(int n, char **v) {
       if (T[k].n != 2 && T[k].b > built) built = T[k].b; if (T[k].b > top) top = T[k].b, narrow = T[k].n;
     }
   }
+  long *et = calloc(2 * N * N + 1, sizeof(long)), *ef = 0; Iv *E = 0;      // thin things between one column and the next, along x (2c) and along z (2c+1)
+  for (int pass = 0; pass < 2; pass++) {
+    for (int k = 0; k < nb; k++) {
+      Box *b = B + k; if (b->t > 1 || fminf(b->hx, b->hz) >= .25f || getenv("THIN0")) continue; float ex = fabsf(b->hx * b->c) + fabsf(b->hz * b->s), ez = fabsf(b->hx * b->s) + fabsf(b->hz * b->c);
+      int i0 = (int)floorf((b->x - ex + 250) / CELL - .5f), i1 = (int)floorf((b->x + ex + 250) / CELL - .5f), j0 = (int)floorf((b->z - ez + 250) / CELL - .5f), j1 = (int)floorf((b->z + ez + 250) / CELL - .5f); if (i0 < 0) i0 = 0; if (j0 < 0) j0 = 0; if (i1 >= N - 1) i1 = N - 2; if (j1 >= N - 1) j1 = N - 2;
+      for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) for (int d = 0; d < 2; d++) {
+        float dx = (i + .5f) * CELL - 250 - b->x, dz = (j + .5f) * CELL - 250 - b->z, p[2] = {dx * b->c - dz * b->s, dx * b->s + dz * b->c}, r[2] = {d ? -b->s * CELL : b->c * CELL, d ? b->c * CELL : b->s * CELL}, h[2] = {b->hx, b->hz}, t0 = 0, t1 = 1;
+        for (int a = 0; a < 2; a++) { if (fabsf(r[a]) < 1e-6f) { if (fabsf(p[a]) > h[a]) t0 = 2; continue; } float x0 = (-h[a] - p[a]) / r[a], x1 = (h[a] - p[a]) / r[a]; if (x0 > x1) { float x = x0; x0 = x1; x1 = x; } if (x0 > t0) t0 = x0; if (x1 < t1) t1 = x1; }
+        if (t0 > t1) continue; float lo = b->y - b->hy, hi = b->y + b->hy, u = p[0] + r[0] * (t0 + t1) / 2; if (b->t == 1 && fabsf(u) < b->p0) { float q = u / b->p0; lo += b->p1 + b->p2 * sqrtf(fmaxf(0, 1 - q * q)); if (lo >= hi - .02f) continue; }
+        long e = 2 * ((long)j * N + i) + d; if (!pass) et[e + 1]++; else E[ef[e]++] = (Iv){lo, hi, 0};
+      }
+    }
+    if (!pass) { for (long e = 0; e < 2 * N * N; e++) et[e + 1] += et[e]; E = malloc(sizeof(Iv) * (et[2 * N * N] + 1)); ef = malloc(sizeof(long) * 2 * N * N); memcpy(ef, et, sizeof(long) * 2 * N * N); }
+  }
   first[N * N] = nn;
   {                                                                      // water runs on into what lies open beside it and lower than its surface, up to 6 m: the foot of a stair that ends in a river is under water too
     long *line = malloc(sizeof(long) * (nn + 1)), h = 0, t = 0, end; for (long k = 0; k < nn; k++) if (Wet[k] > -1e8f) line[t++] = k;
@@ -54,12 +70,16 @@ int main(int n, char **v) {
     drowned = nn - o; nn = o; first[N * N] = nn;
   }
   int *comp = malloc(4 * (nn + 1)), *par = malloc(4 * (nn + 1)), *q = malloc(4 * (nn + 1)); for (long k = 0; k < nn; k++) comp[k] = par[k] = -1;
+  long bans = 0, bcap = 1 << 20; int *ban = malloc(8 * bcap);
   int nc = 0; for (long s = 0; s < nn; s++) if (comp[s] < 0) {
     long h = 0, t = 0; q[t++] = (int)s; comp[s] = nc;
-    while (h < t) { int k = q[h++]; long c = col[k]; int i = c % N, j = c / N; for (int d = 0; d < 4; d++) { int a = i + (d == 0) - (d == 1), b = j + (d == 2) - (d == 3); if (a < 0 || b < 0 || a >= N || b >= N) continue; long e = (long)b * N + a; for (long w = first[e]; w < first[e + 1]; w++) if (comp[w] < 0 && fabsf(Y[w] - Y[k]) <= (Nar[w] || Nar[k] ? flight : step)) { comp[w] = nc; par[w] = k; q[t++] = (int)w; } } }
+    while (h < t) { int k = q[h++]; long c = col[k]; int i = c % N, j = c / N; for (int d = 0; d < 4; d++) { int a = i + (d == 0) - (d == 1), b = j + (d == 2) - (d == 3); if (a < 0 || b < 0 || a >= N || b >= N) continue; long e = (long)b * N + a; for (long w = first[e]; w < first[e + 1]; w++) if (fabsf(Y[w] - Y[k]) <= (Nar[w] || Nar[k] ? flight : step)) {
+          long g = 2 * (d == 1 || d == 3 ? e : c) + (d > 1); float floor_ = fmaxf(Y[w], Y[k]); int stop = 0; for (long m = et[g]; m < et[g + 1] && !stop; m++) stop = E[m].a < floor_ + up - .001f && E[m].b > floor_ + flight;
+          if (stop) { if (k < w) { if (bans == bcap) ban = realloc(ban, 8 * (bcap *= 2)); ban[2 * bans] = k; ban[2 * bans++ + 1] = (int)w; } continue; }
+          if (comp[w] >= 0) continue; comp[w] = nc; par[w] = k; q[t++] = (int)w; } } }
     nc++;
   }
   for (int k = 0; k < nb; k++) if (B[k].t == 8) printf("water %d %ld %.2f %ld\n", k, wn[k], wn[k] ? wsum[k] / wn[k] : 0, wdeep[k]);
   printf("%ld places lie under water, no ground\n", drowned);
-  f = fopen(v[2], "wb"); int h[2] = {(int)nn, nc}; fwrite(h, 4, 2, f); fwrite(col, 4, nn, f); fwrite(Y, 4, nn, f); fwrite(comp, 4, nn, f); fwrite(Nar, 1, nn, f); fclose(f); printf("%ld places to stand, %d separate pieces of ground\n", nn, nc); return 0;
+  f = fopen(v[2], "wb"); int h[2] = {(int)nn, nc}; fwrite(h, 4, 2, f); fwrite(col, 4, nn, f); fwrite(Y, 4, nn, f); fwrite(comp, 4, nn, f); fwrite(Nar, 1, nn, f); h[0] = (int)bans; fwrite(h, 4, 1, f); fwrite(ban, 8, bans, f); fclose(f); printf("%ld steps are stopped by something thin between two places\n", bans); printf("%ld places to stand, %d separate pieces of ground\n", nn, nc); return 0;
 }

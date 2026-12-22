@@ -62,6 +62,7 @@ def places(F,P=(),at=None,every=None):
         if at and r_.get('point'): r_['stand']=r_['point']
         elif at and l:      # the floor nearest the middle of the place, of those he reaches if he reaches any: both walkers go to this one
             l=[q for q in l if q['how']=='reached'] or l; c=np.mean([q['at'] for q in l],axis=0); l=sorted(l,key=lambda q:math.dist(q['at'],c)); r_['stand']=next((s for s in (foot(q['at'],at if ok else every) for q in l[:40]) if s),None)
+            if n=='the start square': r_['stand']=foot((-9.1,0.,75.6),at) or r_['stand']      # where the game begins, not the middle of all streets at 0
             if r_['how']!='reached' and any(planned(q['at']) for q in l[:40]): r_['how']='planned'
             if r_['stand'] is None: r_['fault']='no floor within 1.5 m of the point'
     return out

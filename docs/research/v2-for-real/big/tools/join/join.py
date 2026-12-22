@@ -12,7 +12,7 @@ The sources are never changed. Everything is made in $JOIN_DIR (default: ../mini
     versions.json         a hash and the last commit of every file that went in
 Shared files (kit, skeleton, band, ground, districts, scene, teststand ...) come from city/. The halves bring under.py, places.py, life.py
 and upper_*.py, and their own additions to the drawing, which are put on by their own scripts (patch_ts.py, sync.py). Nobody adds to the export: teststand.py goes in as the skeleton has it."""
-import ast, os, re, sys, shutil, subprocess, hashlib, json, time
+import ast, hashlib, importlib.util, json, os, re, shutil, subprocess, sys, time
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CITY_TOOLS') or os.path.dirname(HERE); GOOD=(os.environ.get('JOIN_DIR') or R+'/mini/join').rstrip('/'); D=GOOD+'.next'      # built beside the last good city, and put in its place only when it builds
 SHARED='ground districts kit skeleton band scene shot sheet check measure sight teststand sun support cams city'.split()
 REPO=subprocess.run(['git','rev-parse','--show-toplevel'],cwd=HERE,capture_output=True,text=True).stdout.strip(); LIVE=R
@@ -22,6 +22,21 @@ def committed(rev):
     at=D+'/source'; os.makedirs(at); a=subprocess.run(['git','archive',full,'--',os.path.relpath(LIVE,REPO)],cwd=REPO,capture_output=True); assert not a.returncode,a.stderr.decode()
     subprocess.run(['tar','-x','-C',at],input=a.stdout,check=True); return full,at+'/'+os.path.relpath(LIVE,REPO)
 def sha(p): return hashlib.sha1(open(p,'rb').read()).hexdigest()[:10]
+def imports(path):
+    """the modules a script asks for, wherever in it they stand"""
+    if not os.path.exists(path): return set()
+    out=set()
+    for q in ast.walk(ast.parse(open(path).read())): out|={v.name.split('.')[0] for v in q.names} if isinstance(q,ast.Import) else {q.module.split('.')[0]} if isinstance(q,ast.ImportFrom) and q.module else set()
+    return out
+def missing(A):
+    """modules that a script of the joined city asks for and nobody has. The build would only find out after minutes"""
+    here={f[:-3] for f in os.listdir(A) if f.endswith('.py')}; seen=set(); out=[]; more=['scene','teststand','city','under','upper','places','life']
+    while more:
+        f=more.pop(); seen.add(f)
+        for m in imports(f'{A}/{f}.py'):
+            if m in here: more+=[m] if m not in seen and m not in more else []
+            elif m not in('core','fastcore','wells','homebays','quick') and m not in sys.stdlib_module_names and importlib.util.find_spec(m) is None: out.append(f'{f}.py asks for {m}')
+    return sorted(set(out))
 def sources():
     s={}
     for f in SHARED: s[f'city/{f}.py']=f'{R}/city/{f}.py'
@@ -31,6 +46,11 @@ def sources():
         for m in need: s[f'city/{m}.py']=f'{R}/city/{m}.py'
     s['city/look.c']=f'{R}/city/look.c'
     for f in ('under','places','life','patch_ts','mycams','wells'): s[f'under/{f}.py']=f'{R}/under/{f}.py'
+    more=['under','places','life','wells']                # and what these import from the under city's own folder, such as terraces.py. A file the skeleton has too stays the skeleton's
+    while more:
+        f=more.pop()
+        for m in imports(f'{R}/under/{f}.py'):
+            if os.path.exists(f'{R}/under/{m}.py') and not os.path.exists(f'{R}/city/{m}.py') and f'under/{m}.py' not in s: s[f'under/{m}.py']=f'{R}/under/{m}.py'; more.append(m)
     for f in sorted(os.listdir(R+'/upper')):
         if f.endswith('.py') and (f.startswith('upper_') and len(f)==10 or f in ('join.py','sync.py','mytest.py','careful.py','mycams.py','morecams.py')): s['upper/'+f]=f'{R}/upper/{f}'
     return {k:v for k,v in s.items() if os.path.exists(v)}
@@ -118,7 +138,7 @@ if __name__=='__main__':
     # 1. the shared files, always the skeleton's own
     for f in os.listdir(D+'/city'): shutil.copy2(f'{D}/city/{f}',A)
     # 2. the halves
-    for f in ('under','places','life','wells'):
+    for f in ['under','places','life','wells']+sorted(f[:-3] for f in os.listdir(D+'/under') if f not in ('under.py','places.py','life.py','wells.py','patch_ts.py','mycams.py')):
         if os.path.exists(f'{D}/under/{f}.py'): shutil.copy2(f'{D}/under/{f}.py',A)
         elif f!='wells': sys.exit(f'under/{f}.py is not in this commit')
         elif 'import wells' in open(D+'/under/under.py').read(): print("NOT IN IT: under/wells.py is not in this commit, so the stairs inside the under city's houses are missing")
@@ -145,6 +165,7 @@ if __name__=='__main__':
     for f in ('collapse','collapse-fast'):
         if not os.path.lexists(f'{D}/{f}'): os.symlink(f'{LIVE}/{f}',f'{D}/{f}')
     # the old tester (city/proof/tester2) is left out on purpose: it was fooled 35 times in 47. A teststand.py that still asks for it stops here, and does not answer wrongly
+    if (lack:=missing(A)): sys.exit('MISSING FILES, nothing was built: '+'; '.join(lack))
     if os.environ.get('DRY'): print('DRY: every script is mended and put together, no city is drawn. '+' | '.join(mended)); sys.exit()
     t1=time.time(); out=run([py,'scene.py'],A,CITY='band,under,upper')
     if words:

@@ -7,14 +7,17 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 N=1000; STEP=.505; HOME=(-9.1,0.,75.6)
-def links(col,Y,nar=None):
-    """steps between places to stand in neighbouring half-metre columns, both ways, as walk.c takes them; dearer beside an edge or a wall"""
+def links(col,Y,nar=None,ban=None,near=None):
+    """steps between places to stand in neighbouring half-metre columns, both ways, as walk.c takes them; dearer beside an edge or a wall, and much dearer close to a rail (near). ban: pairs with something thin between them"""
     o=np.argsort(col,kind='stable'); c,y=col[o],Y[o]; v=np.zeros(len(c),bool) if nar is None else nar[o].astype(bool); first=np.searchsorted(c,np.arange(N*N+1)); A=[]; B=[]; many=int(np.diff(first).max()); deg=np.zeros(len(c),int)
     for d,ok in ((1,c%N<N-1),(N,c//N<N-1)):
         i=np.flatnonzero(ok); e=c[i]+d; lo,hi=first[e],first[e+1]
         for k in range(many):
             m=lo+k<hi; a,b=i[m],(lo+k)[m]; m=np.abs(y[a]-y[b])<=np.where(v[a]|v[b],.55,STEP)+1e-6; A.append(a[m]); B.append(b[m])
-    a,b=np.concatenate(A),np.concatenate(B); np.add.at(deg,a,1); np.add.at(deg,b,1); w=1.+1.5*((deg[a]<4)|(deg[b]<4)); n=len(c); return c,y,csr_matrix((np.r_[w,w],(np.r_[a,b],np.r_[b,a])),shape=(n,n))
+    a,b=np.concatenate(A),np.concatenate(B)
+    if ban is not None and len(ban):
+        r=np.empty(len(c),np.int64); r[o]=np.arange(len(c)); p,q=r[ban[:,0]],r[ban[:,1]]; m=~np.isin(np.minimum(a,b)*len(c)+np.maximum(a,b),np.minimum(p,q)*len(c)+np.maximum(p,q)); a,b=a[m],b[m]
+    np.add.at(deg,a,1); np.add.at(deg,b,1); w=1.+1.5*((deg[a]<4)|(deg[b]<4))+(8.*(near[o][a]|near[o][b]) if near is not None else 0); n=len(c); return c,y,csr_matrix((np.r_[w,w],(np.r_[a,b],np.r_[b,a])),shape=(n,n))
 def trace(c,y,G,start):
     cost,back=dijkstra(G,indices=start,return_predecessors=True); X=np.stack([(c%N)*.5-250+.25,y,(c//N)*.5-250+.25],1)
     def to(k):
@@ -27,8 +30,13 @@ if __name__=='__main__':
         f=lambda x0,x1,y:[(x,z,y(x)) for x in np.arange(x0,x1,.5) for z in np.arange(0,4,.5)]; Q=f(0,10,lambda x:0.)+f(10,20,lambda x:(x-9.5)*.5)+f(20,30,lambda x:5.)+f(40,50,lambda x:5.); col=np.array([int((z+250)/.5)*N+int((x+250)/.5) for x,z,_ in Q]); Y=np.array([q[2] for q in Q])
         c,y,G=links(col,Y); at=lambda x:int(np.argmin(abs((c%N)*.5-250-x)+abs((c//N)*.5-250-2))); cost,X,to=trace(c,y,G,at(1)); p=to(at(28)); ok=np.isfinite(cost[at(28)]) and not np.isfinite(cost[at(45)]) and abs(p[-1][1]-5)<.01 and np.linalg.norm(np.diff(p,axis=0),axis=1).max()<=.76; print('up the ramp:',bool(np.isfinite(cost[at(28)])),'to the floor nothing joins:',bool(np.isfinite(cost[at(45)])),'as it should' if ok else 'WRONG'); sys.exit(not ok)
     from shapes import A, D, V, height
-    raw=open(D+'/walk-out.bin','rb').read(); n,_=np.frombuffer(raw,np.int32,2); col=np.frombuffer(raw,np.int32,n,8).astype(np.int64); Y=np.frombuffer(raw,np.float32,n,8+4*n).astype(float); K=np.frombuffer(raw,np.int32,n,8+8*n); NAR=np.frombuffer(raw,np.int8,n,8+12*n)      # places on a tread of a stair
-    s=np.flatnonzero((abs((col%N)*.5-250-HOME[0])<1)&(abs((col//N)*.5-250-HOME[2])<1)&(abs(Y-HOME[1])<.8)); m=K==np.bincount(K[s]).argmax(); c,y,G=links(col[m],Y[m],NAR[m]); X=np.stack([(c%N)*.5-250,y,(c//N)*.5-250],1); start=int(np.argmin(np.linalg.norm(X-HOME,axis=1))); cost,X,to=trace(c,y,G,start)
+    raw=open(D+'/walk-out.bin','rb').read(); n,_=np.frombuffer(raw,np.int32,2); col=np.frombuffer(raw,np.int32,n,8).astype(np.int64); Y=np.frombuffer(raw,np.float32,n,8+4*n).astype(float); K=np.frombuffer(raw,np.int32,n,8+8*n); NAR=np.frombuffer(raw,np.int8,n,8+12*n); BAN=np.frombuffer(raw,np.int32,2*int(np.frombuffer(raw[8+13*n:12+13*n],np.int32)[0]),12+13*n).reshape(-1,2).astype(np.int64)      # places on a tread of a stair
+    s=np.flatnonzero((abs((col%N)*.5-250-HOME[0])<1)&(abs((col//N)*.5-250-HOME[2])<1)&(abs(Y-HOME[1])<.8)); m=K==np.bincount(K[s]).argmax(); ix=np.cumsum(m)-1; BAN=ix[BAN[m[BAN[:,0]]&m[BAN[:,1]]]]
+    from shapes import boxes; from scipy.spatial import cKDTree
+    RL=np.array([(x,z,lo,hi) for q in json.load(open(A+'/pieces.json')) if q['id'].endswith('rail') for x,z,_,_,_,lo,hi in boxes(q,.25)]); XM=np.stack([(col[m]%N)*.5-249.75,(col[m]//N)*.5-249.75],1); tr=cKDTree(RL[:,:2]); YM=Y[m]; NEAR=np.zeros(len(XM),bool)
+    for i,l in enumerate(tr.query_ball_point(XM,.4)):      # a rail within 0.4 m, at the height of his body: his middle keeps that far from it
+        if l: NEAR[i]=((RL[l,2]<YM[i]+1.8)&(RL[l,3]>YM[i]+.2)).any()
+    c,y,G=links(col[m],YM,NAR[m],BAN,NEAR); X=np.stack([(c%N)*.5-250,y,(c//N)*.5-250],1); start=int(np.argmin(np.linalg.norm(X-HOME,axis=1))); cost,X,to=trace(c,y,G,start)
     W=json.load(open(A+'/walk.json')); F=json.load(open(D+'/floors.json')); T=json.load(open(D+'/walked.json')); assert F['version']==T['version']==V['id']; got=[q for q in T['floors'] if q['how']=='reached']; P=np.array([q['at'] for q in got]); from floors import PLACES
     def near(mask): i=np.flatnonzero(mask&np.isfinite(cost)); return int(i[np.argmin(cost[i])]) if len(i) else None
     bare=abs(y-height(X[:,0],X[:,2],False)[0])<.35; goal=[('the floor of the gorge, beside the open river',near(bare&(y<-180)&(y>-195)))]+[(f'the {k} edge',near(v)) for k,v in (('west',(X[:,0]<-246)&(abs(y)<8)),('east',(X[:,0]>246)&(abs(y)<8)),('north',X[:,2]<-246),('south',X[:,2]>246))]+[('the highest place he reaches',int(np.argmax(np.where(np.isfinite(cost),y,-1e9))))]
