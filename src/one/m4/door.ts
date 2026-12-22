@@ -13,7 +13,7 @@ import { Stand } from '../../kit/stand';
 import { walks } from '../plain';
 import { TAKEN } from './stock';
 import { shot } from '../standing';
-import { Cast, atHim, far, speaks } from './cast';
+import { Cast, atHim, far, pictured, speaks, type Views } from './cast';
 import { Crowd4, type Sits } from './crowd';
 import { Party } from './fights';
 import { COATED, COLD_LADY, GUEST, HO, KANG, LATE, MOTHER, PUBLIC, SERGEANT, YUN } from './folk';
@@ -72,7 +72,9 @@ function counting(game: Game, fresh: boolean, groups: readonly Group[], from: nu
 }
 
 // ---------------------------------------------------------------- the favour
-export const theFavour: Beat = ({ game }) => { const c = Cast.in(game); c.clear('goer'); game.put('steps'); const s = c.put('kang', KANG, { x: 0, z: -0.15, facing: 0 }); s.looks = atHim(game); s.speaks = speaks(game, linesOf(favour), 'kang'); return game.talk('favour'); };
+/** the old man and he on the mat; then a face each, the red house behind the one and the lit street behind the other */
+const FAVOUR: Views = { all: [1.9, 1.5, 3, -0.1, 1.3, 0.5, 38], kang: [0.5, 1.5, 1.5, 0, 1.46, -0.15, 30], tao: [0.5, 1.3, 0.05, 0, 1.48, 1.6, 34] };
+export const theFavour: Beat = ({ game }) => { const c = Cast.in(game); c.clear('goer'); game.put('steps'); const s = c.put('kang', KANG, { x: 0, z: -0.15, facing: 0 }); s.looks = atHim(game); s.speaks = speaks(game, linesOf(favour), 'kang'); return pictured(game, 'favour', linesOf(favour), FAVOUR); };
 export const home: Beat = (c) => { const k = Cast.in(c.game); if (!k.has('kang')) k.put('kang', KANG, { x: 0, z: -1.1, facing: 0 }).looks = atHim(c.game); if (c.fresh) c.game.put('start'); return walks('steps', 'Knock', { within: 1.7 })(c); };
 
 /** he is out of the red coat, and the player's thumb is on the counter */
