@@ -1,6 +1,6 @@
 # Nine Dragon City plans
 
-**[Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) is the plan being built now.** It replaces the city and the story of every other plan here. Start with it and [the handoff](../research/v2-for-real/HANDOFF.md). The rest of this page is kept for the old game, Dead Drop, which stays public at `play/`.
+**[The open zone](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md) is the plan being built now.** One city of 24 districts to walk, with the main quest in it. Start there. [Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) came before it and stays as the reference for its rows, budgets and numbers. The rest of this page is kept for the old game, Dead Drop.
 
 ## The old city's plans
 

@@ -1,9 +1,9 @@
 # Both Hands: the mega build of Nine Dragon
 
-> **State:** stage one open, 2026-12-22: Start on stage one now. Stage two is shut. It
-> opens when nothing in the city falls at normal load, it is clearly denser, and this line
-> says "stage two open". The owner let the lead lock it while he is away. His no still
-> changes it.
+> **State:** replaced, 2026-12-22, by [the open zone](2026-12-22-opus-open-zone-PLAN.md),
+> which is the plan being built. The owner played the game and found no zone in it. This one
+> stays as the reference for its rows, budgets and numbers. Its stages no longer hold
+> anything back.
 
 ## Stage one: start now
 
