@@ -70,4 +70,19 @@ def feet(seed):
         for j in range(m): x, z = (i-(n-1)/2)*sx, (j-(m-1)/2)*sz; dy = float(g.uniform(0, 3)); b.rock(x, z, 5, 5, dy, f'r{i}_{j}'); b.add('foundation', f'pad{i}_{j}', foot=(x, dy, z), size=(4, 1, 4), **k); b.add('column', f'leg{i}_{j}', foot=(x, dy+1, z), size=(w, h-dy-1, w), **k)
     b.add('slab', 'deck', foot=(0, h, 0), size=((n-1)*sx+4, 2.5, (m-1)*sz+4), live=float(g.choice([0, 5])), **k); b.add('shell', 'block', foot=(0, h+2.5, 0), size=((n-1)*sx+2, H, (m-1)*sz+2), mat=str(g.choice(['steel', 'timber', 'rc'])), **k); return b
 for seed in (0, 79, 175, 191): c, r, s = run(feet(seed), debris=False); ok(f'feet that flip in a storm find their rest, city {seed}', s['verdict'] and (s['fell'] == 174 if seed == 79 else s['fell'] == 0 and s['skids'] > 0), f"{s['fell']} fall, {s['skids']} feet slide, no rest {s['norest']}, sunk {s['sunk']}")
+# two leaning legs cast into one frame: the feet push apart, and the pushes cancel out over the building. Each foot must hold by itself
+def frame(x, t, top, how):
+    b = fooled.flat('a frame of two leaning legs', wind=0)
+    for s in (-1, 1): b.add('foundation', f'pad{s}', foot=(s*x, 0, 0), size=(4, 1.5, 4), group='g', cell=99, **({'anchor': True} if how == 'bolted' else {})); b.add('beam', f'leg{s}', **{'from': (s*x, 1.4, 0), 'to': (0, 12, 0)}, size=(t, t), group='g', cell=6)
+    b.add('column', 'weight', foot=(0, 12-t, 0), size=(4, top, 4), group='g', cell=99)
+    if how == 'tied': b.add('beam', 'tie', **{'from': (-x, 1.4, 0), 'to': (x, 1.4, 0)}, size=(1, 1), mat='steel', group='g')
+    return b
+for t, top, how, falls in ((1.3, 14, 'loose', True), (1.3, 14, 'tied', False), (1.3, 14, 'bolted', False), (1.6, 14, 'loose', True), (1.6, 14, 'bolted', False), (1.6, 4, 'loose', False)):
+    c, r, s = run(frame(14, t, top, how)); j = np.flatnonzero(c.earth); q = r.first['Q'][0, j]; share = (np.hypot(q[:, 1], q[:, 2])/np.maximum(q[:, 0], 1e-9)).max(); ok(f'leaning legs {t} m thick under a weight {top} m high, feet {how}', (s['fell'] > 0) == falls and s['verdict'] and (how != 'loose' or share < .63), f"feet pushed sideways by {share:.2f} of their weight, {s['fell']} fall")
+b = fooled.flat('soil', wind=0); b.rock(0, 0, 60, 60, 2, 'top', mat='soil'); up = lambda p: [p[0], p[1]+2, p[2]]
+for p in frame(14, 1.3, 14, 'loose').d['pieces']:
+    if p['kind'] != 'ground': p.update({k: up(p[k]) for k in ('foot', 'from', 'to') if k in p}); b.d['pieces'].append(p)
+for s in (-1, 1): b.join('top', f'pad{s}', 'fixed')
+c, r, s = run(b); ok('a foot "fixed" to soil slides all the same', s['fell'] == s['of'] and s['verdict'], f"{s['fell']} of {s['of']} fall")
+b = fooled.flat('nothing held', wind=0); b.add('column', 'a', foot=(0, 20, 0), size=(3, 6, 3), group='a'); c, r, s = run(b, blast=((0, 20, 0), 2)); ok('a blast where nothing is held', s['fell'] == s['of'] > 0, f"{s['fell']} of {s['of']} fall")
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

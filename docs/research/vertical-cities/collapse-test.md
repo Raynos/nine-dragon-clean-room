@@ -223,8 +223,26 @@ true. It is false when one of these is not zero:
   them. The log names them and the wind that did it.
 - `sunk`: feet that had lifted and end more than 5 mm inside what they stood on.
 
+A verdict also needs every gust sum of the last look to have come to rest.
+`gusts_open` counts those that found no end on the way, out of `gusts`. Nothing
+falls because of them. But when it isn't zero, the number of fallen isn't exact.
+
 `skids` is not a fault. It counts feet that touch and slide in a gust, with no
 more grip than the weight on them gives. Look at a building that leans on many.
+
+### Feet that push sideways
+
+A resting foot holds sideways with 0.6 of the weight on it, and no more. Each
+foot is judged by itself, in weight, crowd and wind. What one lets go, the rest
+of the frame must carry. So the two feet of an arch no longer cancel out.
+
+What holds a foot, tried on one frame whose feet push too hard:
+
+- `"anchor": true` on the pad, or a join of type `anchor`: bolted to rock.
+- A beam or raft cast to both feet: it carries the pull, and is checked for it.
+- `fixed` on rock: holds like cast concrete. Use `anchor`, so bolts are listed.
+- Not `firm`: that only keeps the ground itself from moving.
+- On soil or fill nothing holds, whatever the joint is called.
 
 ## How it decides
 
@@ -516,11 +534,8 @@ were done again.
 
 ## What it cannot do
 
-- **One foot sliding by itself.** In a gust, a foot that has lifted and come
-  back twice slides. Every other resting foot holds, however hard it is pushed
-  sideways: the tool adds up a whole building's feet, so the two feet of an arch
-  or a leaning frame cancel out. Until that is mended, check each resting foot
-  by hand: sideways over 0.6 of down is a fail.
+- **Bolts are taken at your word.** `anchor` holds a foot up to the strength of
+  bolted rock, whether bolts are drawn or not. Keep a hand sum for each one.
 - **Round walls of straight pieces: the wall itself.** Neighbours overlap at
   each corner. What stands or ends there is counted once, but the wedge is still
   part of both pieces: about thickness / (2 x outer radius) too much area and
