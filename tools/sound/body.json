@@ -1,0 +1,101 @@
+{
+  "about": "What body and world sounds are mixed from (mix.py). cc0/rpg: 50 RPG sound effects, Kenney. cc0/steps: Different steps on wood, stone, leaves, gravel and mud, TinyWorlds. cc0/sfx100: 100 CC0 SFX, rubberduck. All three CC0, from opengameart.org. effects: made by effects.py",
+  "sounds": {
+    "step-stone": [
+      { "level": -22, "of": [{ "file": "cc0/rpg/footstep01.ogg" }, { "file": "cc0/steps/stone01.ogg", "gain": -6 }] },
+      { "level": -22.5, "of": [{ "file": "cc0/rpg/footstep03.ogg", "from": 0.07 }, { "file": "cc0/steps/stone01.ogg", "gain": -8, "pitch": 1.08 }] },
+      { "level": -21.5, "of": [{ "file": "cc0/rpg/footstep08.ogg" }, { "file": "cc0/steps/stone01.ogg", "gain": -7, "pitch": 0.94 }] },
+      { "level": -23, "of": [{ "file": "cc0/rpg/footstep07.ogg" }, { "file": "cc0/steps/gravel.ogg", "from": 0.12, "to": 0.4, "gain": -14 }] },
+      { "level": -22, "of": [{ "file": "cc0/rpg/footstep00.ogg" }, { "file": "cc0/steps/stone01.ogg", "gain": -9, "pitch": 1.15 }] }
+    ],
+    "step-wood": [
+      { "level": -21, "of": [{ "file": "cc0/steps/wood03.ogg" }, { "file": "cc0/rpg/footstep05.ogg", "gain": -3 }, { "file": "cc0/sfx100/wooden_01.ogg", "gain": -12, "pitch": 0.8 }] },
+      { "level": -21.5, "of": [{ "file": "cc0/steps/wood01.ogg" }, { "file": "cc0/rpg/footstep06.ogg", "gain": -2 }, { "file": "cc0/sfx100/wooden_01.ogg", "gain": -13, "pitch": 0.72 }] },
+      { "level": -21, "of": [{ "file": "cc0/steps/wood02.ogg" }, { "file": "cc0/rpg/footstep09.ogg", "gain": -3 }, { "file": "cc0/sfx100/wooden_01.ogg", "gain": -11, "pitch": 0.86 }] },
+      { "level": -22, "of": [{ "file": "cc0/steps/wood03.ogg", "pitch": 0.92 }, { "file": "cc0/rpg/footstep04.ogg", "from": 0.07, "gain": -4 }, { "file": "cc0/rpg/creak1.ogg", "at": 0.05, "gain": -20, "to": 0.4 }] }
+    ],
+    "step-metal": [
+      { "level": -21, "of": [{ "file": "cc0/rpg/footstep08.ogg" }, { "file": "cc0/sfx100/metal_07.ogg", "gain": -5 }, { "file": "cc0/sfx100/metal_05.ogg", "gain": -14 }] },
+      { "level": -21.5, "of": [{ "file": "cc0/rpg/footstep01.ogg" }, { "file": "cc0/sfx100/metal_10.ogg", "gain": -4 }, { "file": "cc0/sfx100/metal_04.ogg", "gain": -15 }] },
+      { "level": -21, "of": [{ "file": "cc0/rpg/footstep00.ogg" }, { "file": "cc0/sfx100/metal_07.ogg", "gain": -6, "pitch": 1.12 }, { "file": "cc0/sfx100/metal_03.ogg", "gain": -10 }] },
+      { "level": -22, "of": [{ "file": "cc0/rpg/footstep07.ogg" }, { "file": "cc0/sfx100/metal_10.ogg", "gain": -5, "pitch": 0.9 }, { "file": "cc0/sfx100/metal_06.ogg", "gain": -18 }] }
+    ],
+    "step-tile": [
+      { "level": -22, "of": [{ "file": "cc0/rpg/footstep08.ogg", "pitch": 1.2, "low": 200 }, { "file": "cc0/rpg/metalClick.ogg", "from": 0.26, "gain": -14, "high": 6000 }, { "file": "cc0/sfx100/dishes_01.ogg", "gain": -17, "to": 0.18 }] },
+      { "level": -22.5, "of": [{ "file": "cc0/rpg/footstep03.ogg", "from": 0.07, "pitch": 1.25, "low": 200 }, { "file": "cc0/sfx100/dishes_02.ogg", "gain": -15, "to": 0.18 }] },
+      { "level": -22, "of": [{ "file": "cc0/rpg/footstep01.ogg", "pitch": 1.22, "low": 200 }, { "file": "cc0/sfx100/wooden_02.ogg", "gain": -9, "pitch": 1.3 }] },
+      { "level": -22.5, "of": [{ "file": "cc0/rpg/footstep07.ogg", "pitch": 1.18, "low": 200 }, { "file": "cc0/sfx100/dishes_03.ogg", "gain": -16, "to": 0.2 }] }
+    ],
+    "step-water": [
+      { "level": -21, "of": [{ "file": "cc0/sfx100/splash_01.ogg", "high": 7000 }, { "file": "cc0/rpg/footstep01.ogg", "gain": -7 }] },
+      { "level": -21.5, "of": [{ "file": "cc0/sfx100/splash_02.ogg", "from": 0.06, "high": 6500 }, { "file": "cc0/rpg/footstep08.ogg", "gain": -7 }] },
+      { "level": -21, "of": [{ "file": "cc0/sfx100/splash_01.ogg", "pitch": 0.84, "high": 6000 }, { "file": "cc0/rpg/footstep00.ogg", "gain": -8 }] },
+      { "level": -22, "of": [{ "file": "cc0/sfx100/splash_02.ogg", "from": 0.04, "pitch": 1.12, "high": 7000 }, { "file": "cc0/rpg/footstep07.ogg", "gain": -7 }] }
+    ],
+    "step-dirt": [
+      { "level": -24, "of": [{ "file": "cc0/steps/gravel.ogg", "from": 0.1, "to": 0.5 }, { "file": "cc0/rpg/footstep05.ogg", "gain": -4, "high": 900 }] },
+      { "level": -24.5, "of": [{ "file": "cc0/steps/mud02.ogg" }, { "file": "cc0/rpg/footstep09.ogg", "gain": -3, "high": 900 }] },
+      { "level": -24, "of": [{ "file": "cc0/steps/gravel.ogg", "from": 0.3, "to": 0.65, "pitch": 0.9 }, { "file": "cc0/rpg/footstep06.ogg", "gain": -4, "high": 900 }] },
+      { "level": -24.5, "of": [{ "file": "cc0/steps/leaves01.ogg", "gain": -4 }, { "file": "cc0/rpg/footstep04.ogg", "from": 0.07, "gain": 0, "high": 900 }] }
+    ],
+    "land-stone": [
+      { "level": -12, "of": [{ "file": "cc0/rpg/footstep01.ogg", "pitch": 0.72 }, { "file": "cc0/sfx100/slam_02.ogg", "gain": -5, "high": 900 }, { "file": "cc0/rpg/cloth1.ogg", "from": 0.12, "gain": -10 }] },
+      { "level": -12, "of": [{ "file": "cc0/rpg/footstep08.ogg", "pitch": 0.7 }, { "file": "cc0/sfx100/slam_03.ogg", "from": 0.1, "gain": -6, "high": 900 }, { "file": "cc0/rpg/cloth2.ogg", "from": 0.06, "gain": -10 }, { "file": "cc0/rpg/footstep00.ogg", "at": 0.07, "gain": -6, "pitch": 0.8 }] }
+    ],
+    "hook-throw": [
+      { "level": -15, "of": [{ "file": "cc0/rpg/knifeSlice.ogg", "pitch": 0.7, "high": 5000 }, { "file": "cc0/rpg/cloth4.ogg", "gain": -6 }, { "file": "cc0/sfx100/spring_03.ogg", "gain": -12, "to": 0.3 }] },
+      { "level": -15, "of": [{ "file": "cc0/rpg/knifeSlice.ogg", "pitch": 0.62, "high": 5000 }, { "file": "cc0/rpg/cloth2.ogg", "gain": -7 }, { "file": "cc0/sfx100/spring_04.ogg", "gain": -13, "to": 0.3 }] }
+    ],
+    "hook-bite": [
+      { "level": -11, "of": [{ "file": "cc0/rpg/metalLatch.ogg", "pitch": 0.8 }, { "file": "cc0/sfx100/metal_01.ogg", "gain": -3 }, { "file": "cc0/sfx100/slam_04.ogg", "gain": -8 }] },
+      { "level": -11, "of": [{ "file": "cc0/rpg/metalLatch.ogg", "pitch": 0.72 }, { "file": "cc0/sfx100/metal_03.ogg", "gain": -2 }, { "file": "cc0/sfx100/tools_02.ogg", "gain": -12, "high": 6000 }] }
+    ],
+    "hook-reel": [
+      { "level": -20, "of": [{ "file": "effects/hook-reel.3.wav", "low": 160, "to": 2.6, "fade": 0.3 }] }
+    ],
+    "umbrella-open": [
+      { "level": -13, "of": [{ "file": "cc0/rpg/cloth1.ogg", "from": 0.06, "pitch": 1.2 }, { "file": "cc0/sfx100/slam_02.ogg", "at": 0.09, "gain": -3, "high": 1400, "pitch": 1.3 }, { "file": "cc0/rpg/metalLatch.ogg", "at": 0.12, "gain": -8 }] },
+      { "level": -13, "of": [{ "file": "cc0/rpg/cloth3.ogg", "from": 0.04, "pitch": 1.25 }, { "file": "effects/umbrella-open.3.wav", "at": 0.1, "gain": -4, "low": 60, "to": 0.5 }, { "file": "cc0/rpg/metalClick.ogg", "from": 0.26, "at": 0.12, "gain": -8 }] }
+    ],
+    "umbrella-glide": [
+      { "level": -24, "of": [{ "file": "effects/umbrella-glide.2.wav", "from": 2.3, "low": 90, "fade": 0.6 }] }
+    ],
+    "train-pass": [
+      { "level": -13, "of": [{ "file": "effects/train-pass.1.wav", "low": 40, "fade": 1.5 }] },
+      { "level": -13, "of": [{ "file": "effects/train-pass.2.wav", "low": 40, "fade": 1.5 }] }
+    ],
+    "train-inside": [
+      { "level": -22, "of": [{ "file": "effects/train-inside.1.wav", "low": 45, "fade": 0.5 }] }
+    ],
+    "lift-run": [
+      { "level": -24, "of": [{ "file": "effects/lift-run.2.wav", "low": 45, "fade": 0.6 }] }
+    ],
+    "lift-stop": [
+      { "level": -13, "of": [{ "file": "cc0/sfx100/metal_08.ogg", "pitch": 0.8 }, { "file": "effects/lift-stop.2.wav", "from": 3.2, "gain": -6 }, { "file": "cc0/sfx100/bell_01.ogg", "at": 0.35, "gain": -14 }] }
+    ],
+    "door-wood": [
+      { "level": -14, "of": [{ "file": "cc0/rpg/doorOpen_1.ogg" }] },
+      { "level": -13, "of": [{ "file": "cc0/rpg/doorClose_4.ogg" }, { "file": "cc0/sfx100/slam_03.ogg", "gain": -10, "from": 0.1 }] }
+    ],
+    "door-shutter": [
+      { "level": -13, "of": [{ "file": "cc0/sfx100/metal_12.ogg", "pitch": 0.75 }, { "file": "effects/door-shutter.3.wav", "gain": -4, "low": 90 }, { "file": "cc0/sfx100/metal_09.ogg", "at": 0.85, "gain": -2, "pitch": 0.8 }] }
+    ],
+    "door-steel": [
+      { "level": -11, "of": [{ "file": "cc0/sfx100/metal_09.ogg", "pitch": 0.62 }, { "file": "cc0/sfx100/slam_06.ogg", "gain": -4, "pitch": 0.8 }, { "file": "cc0/rpg/metalLatch.ogg", "at": 0.32, "gain": -9, "pitch": 0.7 }] }
+    ],
+    "menu-move": [{ "level": -27, "of": [{ "file": "cc0/sfx100/switch_02.ogg", "pitch": 1.25, "high": 5000 }] }],
+    "menu-pick": [{ "level": -22, "of": [{ "file": "cc0/sfx100/wooden_01.ogg", "pitch": 1.1 }, { "file": "cc0/sfx100/switch_01.ogg", "gain": -7 }] }],
+    "menu-back": [{ "level": -24, "of": [{ "file": "cc0/sfx100/wooden_01.ogg", "pitch": 0.78 }, { "file": "cc0/sfx100/switch_02.ogg", "gain": -9, "pitch": 0.8 }] }],
+    "wall-crack": [
+      { "level": -14, "of": [{ "file": "effects/wall-crack.2.wav", "from": 0.23, "to": 1 }, { "file": "cc0/sfx100/slam_05.ogg", "gain": -3, "pitch": 0.7 }, { "file": "cc0/steps/gravel.ogg", "at": 0.12, "gain": -9 }] },
+      { "level": -14, "of": [{ "file": "effects/wall-crack.3.wav", "from": 0.14, "to": 0.8 }, { "file": "cc0/sfx100/slam_04.ogg", "gain": -3, "pitch": 0.75 }, { "file": "cc0/steps/gravel.ogg", "at": 0.1, "gain": -8, "pitch": 0.9 }] }
+    ],
+    "wall-fall": [
+      { "level": -10, "of": [{ "file": "effects/wall-fall.2.wav", "from": 1.3, "low": 35, "fade": 1 }, { "file": "cc0/steps/stone01.ogg", "at": 0.28, "gain": -10, "pitch": 0.82 }, { "file": "cc0/sfx100/slam_05.ogg", "at": 0.42, "gain": -11, "pitch": 0.92 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 0.70, "gain": -12, "pitch": 0.91 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 0.85, "gain": -12, "pitch": 0.73 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 1.07, "gain": -14, "pitch": 0.89 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 1.31, "gain": -13, "pitch": 0.80 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 1.57, "gain": -11, "pitch": 0.95 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 1.84, "gain": -13, "pitch": 0.90 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 2.12, "gain": -17, "pitch": 0.89 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 2.35, "gain": -15, "pitch": 0.79 }, { "file": "cc0/steps/stone01.ogg", "at": 2.73, "gain": -16, "pitch": 0.96 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 3.01, "gain": -17, "pitch": 0.87 }] },
+      { "level": -10, "of": [{ "file": "effects/wall-fall.1.wav", "low": 35, "fade": 1 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 0.17, "gain": -6, "pitch": 0.85 }, { "file": "cc0/sfx100/slam_05.ogg", "at": 0.29, "gain": -9, "pitch": 0.81 }, { "file": "cc0/steps/gravel.ogg", "at": 0.52, "gain": -8, "pitch": 0.96 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 0.72, "gain": -9, "pitch": 1.05 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 0.93, "gain": -9, "pitch": 0.94 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 1.20, "gain": -12, "pitch": 0.83 }, { "file": "cc0/steps/gravel.ogg", "at": 1.48, "gain": -9, "pitch": 0.86 }, { "file": "cc0/steps/stone01.ogg", "at": 1.71, "gain": -15, "pitch": 0.77 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 2.03, "gain": -12, "pitch": 0.77 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 2.26, "gain": -16, "pitch": 0.84 }, { "file": "cc0/sfx100/slam_05.ogg", "at": 2.51, "gain": -13, "pitch": 1.07 }, { "file": "cc0/steps/stone01.ogg", "at": 2.92, "gain": -14, "pitch": 0.99 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 3.10, "gain": -18, "pitch": 0.99 }] }
+    ],
+    "tower-fall": [
+      { "level": -8, "of": [{ "file": "effects/tower-fall.2.wav", "from": 2, "low": 30, "fade": 1.5 }, { "file": "cc0/sfx100/metal_12.ogg", "at": 5.2, "gain": -13, "pitch": 0.4 }, { "file": "cc0/rpg/creak2.ogg", "at": 3.6, "gain": -16, "pitch": 0.35 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 6.69, "gain": -9, "pitch": 0.98 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 6.83, "gain": -12, "pitch": 0.89 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 7.06, "gain": -10, "pitch": 0.83 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 7.25, "gain": -12, "pitch": 0.87 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 7.46, "gain": -10, "pitch": 0.86 }, { "file": "cc0/steps/gravel.ogg", "at": 7.76, "gain": -11, "pitch": 0.83 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 8.04, "gain": -11, "pitch": 0.78 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 8.20, "gain": -9, "pitch": 0.93 }, { "file": "cc0/sfx100/slam_05.ogg", "at": 8.59, "gain": -10, "pitch": 0.96 }, { "file": "cc0/sfx100/slam_05.ogg", "at": 8.83, "gain": -13, "pitch": 0.84 }, { "file": "cc0/steps/stone01.ogg", "at": 9.11, "gain": -12, "pitch": 1.00 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 9.40, "gain": -14, "pitch": 0.92 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 9.65, "gain": -13, "pitch": 0.87 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 10.06, "gain": -15, "pitch": 0.86 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 10.27, "gain": -14, "pitch": 0.91 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 10.68, "gain": -14, "pitch": 0.78 }, { "file": "cc0/steps/gravel.ogg", "at": 10.94, "gain": -15, "pitch": 0.84 }, { "file": "cc0/steps/stone01.ogg", "at": 11.30, "gain": -12, "pitch": 0.96 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 11.64, "gain": -18, "pitch": 0.92 }, { "file": "cc0/sfx100/slam_01.ogg", "at": 11.94, "gain": -14, "pitch": 0.85 }, { "file": "cc0/sfx100/slam_04.ogg", "at": 12.30, "gain": -13, "pitch": 0.94 }, { "file": "cc0/sfx100/slam_06.ogg", "at": 12.63, "gain": -14, "pitch": 0.91 }, { "file": "cc0/sfx100/slam_07.ogg", "at": 12.94, "gain": -16, "pitch": 0.82 }, { "file": "cc0/steps/stone01.ogg", "at": 13.37, "gain": -14, "pitch": 0.76 }] }
+    ]
+  }
+}

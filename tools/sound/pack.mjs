@@ -2,6 +2,7 @@
 //   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
 //   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
 //   node tools/sound/pack.mjs effects effects/                  src/sound/files/effects/<name>.<take>.m4a
+//   node tools/sound/pack.mjs mixed   mixed/                  the same, for what mix.py made: its levels stay as they are
 //   node tools/sound/pack.mjs loop    fight.3/ fight            src/sound/files/loops/<name>.<layer>.m4a and <name>.json
 // lines/ holds heard.json from hear.py: a take that was not heard word for word is left out. So is one named in bad.json.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -46,9 +47,14 @@ if (what === 'voices' || what === 'auditions') {
   const [folder] = rest, picks = json(join(import.meta.dirname, 'picks.json'));
   for (const [name, pick] of Object.entries(picks)) pick.takes.forEach((cut, i) => {
     const from = join(folder, `${cut.file}.wav`), to = join(FILES, `effects/${name}.${i + 1}.m4a`), long = cut.to - cut.from;
-    write(from, to, `atrim=${cut.from}:${cut.to},asetpts=PTS-STARTPTS,highpass=f=30,volume=${cut.gain}dB,alimiter=limit=0.89:level=0:attack=1:release=50,afade=t=in:d=0.003,afade=t=out:st=${Math.max(0, long - (cut.fade ?? 0.08)).toFixed(3)}:d=${cut.fade ?? 0.08}`, { kbps: 80 });
+    write(from, to, `atrim=${cut.from}:${cut.to},asetpts=PTS-STARTPTS,highpass=f=${cut.low ?? 30},volume=${cut.gain}dB,alimiter=limit=0.89:level=0:attack=1:release=50,afade=t=in:d=0.003,afade=t=out:st=${Math.max(0, long - (cut.fade ?? 0.08)).toFixed(3)}:d=${cut.fade ?? 0.08}`, { kbps: 80 });
   });
   console.log(`${Object.values(picks).reduce((n, p) => n + p.takes.length, 0)} takes of ${Object.keys(picks).length} effects written.`);
+} else if (what === 'mixed') {
+  const [folder] = rest, files = readdirSync(folder).filter((f) => f.endsWith('.wav'));
+  // (beds and trains are long: fewer bits than a click needs)
+  for (const f of files) write(join(folder, f), join(FILES, `effects/${f.slice(0, -4)}.m4a`), 'anull', { kbps: measure(join(folder, f)).secs > 4 ? 64 : 80 });
+  console.log(`${files.length} mixed sounds written.`);
 } else if (what === 'loop') {
   const [folder, name, lufs = '-18'] = rest, fact = json(join(folder, 'loop.json'));
   const layers = readdirSync(folder).filter((f) => f.endsWith('.wav') && f !== 'whole.wav').map((f) => f.slice(0, -4));
@@ -57,4 +63,4 @@ if (what === 'voices' || what === 'auditions') {
   for (const layer of layers) write(join(folder, `${layer}.wav`), join(FILES, `loops/${name}.${layer}.m4a`), `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=0:attack=2:release=80`, { kbps: 112, channels: 2 });
   save(join(FILES, `loops/${name}.json`), { secs: fact.secs, pad: fact.pad, bpm: fact.bpm, bars: fact.bars, layers });
   console.log(name, fact.secs, 's', layers.join(', '), `lifted ${gain.toFixed(1)} dB`);
-} else { console.error('voices, auditions, effects or loop'); process.exitCode = 1; }
+} else { console.error('voices, auditions, effects, mixed or loop'); process.exitCode = 1; }

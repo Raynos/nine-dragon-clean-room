@@ -18,7 +18,7 @@ args.add_argument('score', type=Path)
 args.add_argument('out', type=Path)
 args.add_argument('pieces', nargs='*')
 args.add_argument('--weights', type=Path, required=True)
-args = args.parse_args()
+args = args.parse_intermixed_args()
 
 import soundfile
 import torch
@@ -54,5 +54,8 @@ for name, piece in json.loads(args.score.read_text()).items():
         began = time.time()
         audio = model.generate(prompt=piece['stable'], duration=piece['seconds'], steps=piece.get('steps', 8), cfg_scale=piece.get('cfg', 1.0), seed=seed)
         audio = audio[0] if audio.dim() == 3 else audio
-        soundfile.write(path, audio.float().cpu().numpy().T, config['sample_rate'], subtype='PCM_24')
+        # (it often goes over full scale: turned down as a whole, or the tops would be cut off flat)
+        audio = audio.float().cpu()
+        audio = audio / max(1.0, float(audio.abs().max()) * 1.05)
+        soundfile.write(path, audio.numpy().T, config['sample_rate'], subtype='PCM_24')
         print(path.name, f'made in {time.time() - began:.0f} s', flush=True)
