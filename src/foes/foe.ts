@@ -195,7 +195,7 @@ export class Foe {
   private grip(): Grip {
     const body = { x: 0, y: 0, z: 0 };
     return {
-      go: (to, speed) => this.follow(to, speed),
+      go: (to, speed) => !this.grounded || this.follow(to, speed),
       step: (x, z, speed) => this.steer(x, z, speed),
       face: (to, rate) => {
         const dx = to.x - this.pos.x, dz = to.z - this.pos.z, most = rate * DT;
@@ -829,6 +829,8 @@ export class Foe {
     }
   }
   private harm(a: Attack): number { return a.mul * this.dmg; }
+  /** what that blow of its own is worth, in plain ones: for a mind that throws it by itself */
+  damageMul(a: Attack): number { return this.harm(a); }
   private raidReach(at: Vec, attack: Attack, slack = 0): boolean {
     return flat(this.pos, at) <= attack.reach - slack && Math.abs(this.pos.y - at.y) < 1.25 &&
       this.fight.clear(this.chest, { ...at, y: at.y + 1.2 });
