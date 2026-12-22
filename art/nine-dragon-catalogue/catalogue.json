@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:59:17.943112+00:00",
+  "updated": "2026-12-22T12:06:56.024376+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12441,10 +12441,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.helical-barber-pole",
@@ -12714,10 +12717,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-field-lashing-shade-frame-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace"
+      ]
     },
     {
       "id": "tea-terrace.nested-harvest-sieves",
@@ -16787,10 +16793,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-verge-parapet-open-gutter-and-downpipe",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.open-slotted-drain",
@@ -16805,10 +16814,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-iron-rain-linear-slotted-catchment-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.double-hood-exhaust",
@@ -17050,10 +17062,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tern-goods-sky-docks-case-stack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.braced-long-cargo-chest",
@@ -20584,10 +20599,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-morrow-cushioned-settee-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.low-curved-tea-table",
@@ -20738,10 +20756,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-green-cicada-quarter-planter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.woven-bamboo-pergola",
@@ -20812,10 +20833,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-cinnabar-climb-vine-trellis-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "tea-terraces-landscape.curved-fan-scenic-screen",
@@ -21539,10 +21563,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-cloud-meridian-route-board-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "cc0-tea-landing.adapted-chinese-tea-table",
@@ -30983,6 +31010,183 @@
     }
   ],
   "packs": [
+    {
+      "name": "Morrow • Cloud Terrace Visitor Settee",
+      "desc": "Original-fit carved walnut and jade visitor bench with separate tailored indigo cushions, embroidered rust bolsters, rounded arms and wave apron. Three validated static GLBs, editable model source, exact archived before-and-after and four native WebGL2 angles in the historic Cloud Terrace stage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-morrow-cushioned-settee-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-morrow-cushioned-settee-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-morrow-cushioned-settee-v2-2.webp",
+        "previews/ultra-cloud-terrace-morrow-cushioned-settee-v2-3.webp",
+        "previews/ultra-cloud-terrace-morrow-cushioned-settee-v2-4.webp",
+        "previews/ultra-cloud-terrace-morrow-cushioned-settee-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Climb • Tea Terraces vine trellis",
+      "desc": "P1 Tea Terraces fixture: fully rooted twin vines, individually curved cinnabar petals and leaves on a tied bamboo lattice, shaped cypress and rimmed ceramic planting pockets. Exact old courtyard footprint, three verified runtime LODs and matched native captures.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-cinnabar-climb-vine-trellis-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/tea-terraces-cinnabar-climb-vine-trellis-v2-1.webp",
+      "morePreviews": [
+        "previews/tea-terraces-cinnabar-climb-vine-trellis-v2-2.webp",
+        "previews/tea-terraces-cinnabar-climb-vine-trellis-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Iron Rain No.17 Roof Catchment · Rooftop Town",
+      "desc": "Exact-fit architectural rooftop grate with 24 cast chevron bars, true open slots and sump floor, rough masonry shoulders, dark green iron rails, weathered brass and register plates. Deterministic editable sources, three validated LODs and native archive-matched rooftop photos; static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-iron-rain-linear-slotted-catchment-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-2.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-3.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-4.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-5.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-6.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-7.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-8.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-9.webp",
+        "previews/ultra-roof-iron-rain-linear-slotted-catchment-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Tern Goods cargo case stack",
+      "desc": "Exact original three-case packing stack redone with identifiable teal freight, madder Air Post and ochre Provisions marks, true brace profiles, a genuinely open skid pallet and three raised rear grips. Contact planes and all geometry tiers checked in native Blender and actual WebGL. Same-camera comparison against independently attributed core archive. No added terrain, collision or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tern-goods-sky-docks-case-stack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tern-goods-sky-docks-case-stack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-2.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-3.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-4.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-5.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-6.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-7.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-8.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-9.webp",
+        "previews/ultra-tern-goods-sky-docks-case-stack-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Lower City • Ren An 09 acrylic clinic lightbox",
+      "desc": "Exact-fit remake of the historic neighborhood clinic lightbox. Both directions independently read 仁安診所 / CLINIC on a selectively emissive pair of faces sitting in new formed jade enamel, real brass corner clips and two properly seated wall standoffs. Three verified geometry levels, editable typography and source, eight native day/night shots and exact archived original comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-2.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-3.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-4.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-5.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-6.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-7.webp",
+        "previews/ultra-lower-city-ren-an-09-acrylic-clinic-sign-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Rooftop Town / Rain Works • Copper Verge No. 91 open parapet gutter",
+      "desc": "Standalone exact historic P1 roof parapet and gutter. Worn rendered parapet and independent coping blocks, physically open double-wall half-round zinc trough with rolled hems, individual cradle fittings and fixed patinated copper downpipe silhouette. Exact original stage placement and native evidence; closed decorative termination, no fluid, simulation, roof engineering or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-verge-parapet-open-gutter-and-downpipe",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-2.webp",
+        "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-3.webp",
+        "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-4.webp",
+        "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-5.webp",
+        "previews/ultra-copper-verge-parapet-open-gutter-and-downpipe-6.webp"
+      ]
+    },
+    {
+      "name": "Field Lashing • Tea Terraces Shade Frame",
+      "desc": "Original-fit bamboo gable with actual tapered culms, natural node geometry, coiled lashings and fitted stone footings. Three compact verified static GLBs, editable source and exact archival matched proof using the unchanged canopy cloth.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-field-lashing-shade-frame-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-field-lashing-shade-frame-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-field-lashing-shade-frame-v2-2.webp",
+        "previews/ultra-tea-terraces-field-lashing-shade-frame-v2-3.webp",
+        "previews/ultra-tea-terraces-field-lashing-shade-frame-v2-4.webp",
+        "previews/ultra-tea-terraces-field-lashing-shade-frame-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Meridian • Spire Foot summit crest",
+      "desc": "P1 Spire Foot fixture: a carved cloud crest with chased bronze, inset bilingual porcelain, separate rear pads and a true open-edged outline. Exact archived mount on the old summit pavilion; three verified runtime LODs and matched WebGL captures.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-cloud-meridian-route-board-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/spire-foot-cloud-meridian-route-board-v2-1.webp",
+      "morePreviews": [
+        "previews/spire-foot-cloud-meridian-route-board-v2-2.webp",
+        "previews/spire-foot-cloud-meridian-route-board-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Green Cicada Tea Planters · Tea Terraces",
+      "desc": "Original-fit tea terrace quarter planter with two actual recessed soil beds, complete masonry returns, carved glaze ornaments, curved jade and ivory capping tiles, and geometric flowering tea shrubs. Three validated tiers, editable recipes and matched sharp native evidence in the authenticated original courtyard. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-green-cicada-quarter-planter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-2.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-3.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-4.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-5.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-6.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-7.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-8.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-9.webp",
+        "previews/ultra-tea-terraces-green-cicada-quarter-planter-v2-10.webp"
+      ]
+    },
     {
       "name": "Lower City • Peony Wash laundry fascia",
       "desc": "Exact original rose laundry wall sign remaster: warm rose and aquamarine glass tubes, a stepped Art Deco pressed-metal rim, authentic wall contact offsets and original baked bilingual graphic. Real wall pads, open standoff space, return housing and labeled comparison against authentic archive bytes. Three verified runtime tiers plus deterministic editable source. Store exterior, wall and lamp in pictures are proof-only. No gameplay integration.",
