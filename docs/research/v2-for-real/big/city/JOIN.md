@@ -1554,8 +1554,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | Coffin Row | 82% | under, e41b4b3c |
 | hung streets | hold only if the rock takes 35 kPa round | under, a hand sum |
 | | each beam; nobody has measured that | |
-| whole city | diagonal wind: not tested. The tester blows | the tester's rules |
-| | along x and along z, both ways | |
+| whole city | diagonal wind isn't tested, only wind along | the tester's rules |
+| | x and along z, both ways | |
 | whole city | 9 pins hold like clamps | pins.py, 910b377b |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
 
