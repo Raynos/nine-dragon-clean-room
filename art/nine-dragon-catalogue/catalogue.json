@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:44:53.643498+00:00",
+  "updated": "2026-12-22T05:48:57.245096+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2271,10 +2271,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-blue-thread-washline-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade"
+      ]
     },
     {
       "id": "sparrow-town.roof-pigeon-perch",
@@ -2306,10 +2309,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-three-sprigs-stall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade"
+      ]
     },
     {
       "id": "sparrow-town.shared-noodle-bench",
@@ -5896,10 +5902,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons-gift-bags-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons"
+      ]
     },
     {
       "id": "glass-market.decorative-suspended-globe",
@@ -12604,10 +12613,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-knot-timber-corbel-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "traditional-roof.ceramic-finial-and-ridge-scroll",
@@ -23026,10 +23038,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-ochre-loops-parking-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift"
+      ]
     },
     {
       "id": "ultra-dawn-shift.oxblood-parcel-cycle",
@@ -25871,10 +25886,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-gallery18-enamel-marker-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs"
+      ]
     },
     {
       "id": "ultra-south-span-shop-stairs.return-corner-bronze-nosing",
@@ -26107,10 +26125,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves-rain-pearl-lotus-finial-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves"
+      ]
     },
     {
       "id": "ultra-tailors-eaves.fragrant-cedar-tie-rail",
@@ -28171,10 +28192,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-moonwater-lotus-quay-medallion-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic"
+      ]
     },
     {
       "id": "ultra-tide-court-mosaic.coin-run-threshold",
@@ -29573,6 +29597,148 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Ochre Loops parking stand",
+      "desc": "Exact-fit streetside parking stand with eight authentic bent wheel arches, locally worn ochre enamel, iron footrails, bronze rings, cast weld shoulders and actual clear space between ribs. Three true LODs; standalone art, not a gameplay feature.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-ochre-loops-parking-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-ochre-loops-parking-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-ochre-loops-parking-v2-2.webp",
+        "previews/ultra-west-market-ochre-loops-parking-v2-3.webp",
+        "previews/ultra-west-market-ochre-loops-parking-v2-4.webp",
+        "previews/ultra-west-market-ochre-loops-parking-v2-5.webp",
+        "previews/ultra-west-market-ochre-loops-parking-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Rain Pearl • lotus porcelain finial",
+      "desc": "Tailor’s Eaves porcelain finial remastered with eight modeled ivory petals, turned collar, cobalt slip and a verified centered blind socket. Three five-draw GLBs preserve the 288 mm silhouette and original pivot. The original Rainfold cap is proof context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves-rain-pearl-lotus-finial-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tailors-eaves-rain-pearl-lotus-finial-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tailors-eaves-rain-pearl-lotus-finial-v2-2.webp",
+        "previews/ultra-tailors-eaves-rain-pearl-lotus-finial-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Three Sprigs 06 birdseed market stall",
+      "desc": "Full Sparrow Arcade booth remaster with original exact floor envelope, cigar-red scalloped double canvas, indigo panelwork, three genuinely hollow bins with separate dark/ochre/pale seed inserts, and fitted hollow bronze scoop. Three cold-imported LODs with 429 visible empty-floor rays and 207 top/underside pairs per tier. Same-camera original and empty native WebGL views. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-three-sprigs-stall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-three-sprigs-stall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-2.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-3.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-4.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-5.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-6.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-7.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-8.webp",
+        "previews/ultra-sparrow-town-three-sprigs-stall-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Blue Thread 07 laundry pulley",
+      "desc": "Original mount depth and footprint retained. Dark cast jade arms, two genuinely open six-spoke wheels on separate pivots, wound rope and a fitted ochre and lapis banded hem. Three cold reimported GLBs, 288 open spoke sector rays per tier and nine real WebGL captures including the matched original. Static art, no simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-blue-thread-washline-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-blue-thread-washline-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-2.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-3.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-4.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-5.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-6.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-7.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-8.webp",
+        "previews/ultra-sparrow-town-blue-thread-washline-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Knot • Pear Garden Timber Corbel",
+      "desc": "Pear Garden original timber bracket remade with six contoured arms, a dark elm saddle, worn red lacquer, gilt terminal inlays and real negative space between arms. Three geometry tiers preserve the column datum, overall envelope and bearing surfaces.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-knot-timber-corbel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-knot-timber-corbel-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-knot-timber-corbel-v2-2.webp",
+        "previews/ultra-sparrow-knot-timber-corbel-v2-3.webp",
+        "previews/ultra-sparrow-knot-timber-corbel-v2-4.webp",
+        "previews/ultra-sparrow-knot-timber-corbel-v2-5.webp"
+      ]
+    },
+    {
+      "name": "South Span — Gallery 18 Enamel Marker",
+      "desc": "Original bilingual wayfinding face over a sealed, shallow-crowned enamel relief. Rolled edges, bronze front fasteners and true rear mounting bores. Exact original V1 envelope and wall plane; three density tiers, native topology and mounting checks, editable source and five actual browser photographs including unchanged authentic donor.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-gallery18-enamel-marker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-span-gallery18-enamel-marker-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-span-gallery18-enamel-marker-v2-2.webp",
+        "previews/ultra-south-span-gallery18-enamel-marker-v2-3.webp",
+        "previews/ultra-south-span-gallery18-enamel-marker-v2-4.webp",
+        "previews/ultra-south-span-gallery18-enamel-marker-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Three Moons Gift Bags • Glass Market shop bags",
+      "desc": "Three decorative shop bags with real paper gussets, thin wall layers, open interiors, pierced grommets, modeled tissue and original ink branding. Three verified tiers, original footprint, no intersecting bag bodies.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-three-moons-gift-bags-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-three-moons-gift-bags-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-three-moons-gift-bags-v2-2.webp",
+        "previews/ultra-glass-market-three-moons-gift-bags-v2-3.webp",
+        "previews/ultra-glass-market-three-moons-gift-bags-v2-4.webp",
+        "previews/ultra-glass-market-three-moons-gift-bags-v2-5.webp",
+        "previews/ultra-glass-market-three-moons-gift-bags-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Moonwater Rosette • lotus-quay floor inlay",
+      "desc": "Lotus Quay’s 1.28 m circular floor medallion remastered with 1,209 unique near tessera caps, independent brass and stone, and a recessed grout plane. Three four-draw LODs keep the exact socket; the original Coin Run threshold is proof context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-moonwater-lotus-quay-medallion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-gate-moonwater-lotus-quay-medallion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-gate-moonwater-lotus-quay-medallion-v2-2.webp",
+        "previews/ultra-dragon-gate-moonwater-lotus-quay-medallion-v2-3.webp"
+      ]
+    },
     {
       "name": "White Tarn — Pearl Court Lotus Ash Vessel",
       "desc": "Fluted sage-glazed ceramic lotus vessel with separate cold ash, sculpted pedestal, fitted bronze collars and open handles. Closed hollow ceramic shells with a measured deep inset ash bed. Three LODs and exact original native placement, source, and five labeled live WebGL proofs including unchanged original V1 comparison. Static environmental art only.",
