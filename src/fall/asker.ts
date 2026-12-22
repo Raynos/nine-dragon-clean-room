@@ -4,7 +4,7 @@
 // as a building does it that creaks before it goes.
 import type { Graph } from './graph';
 import { Judge } from './judge';
-import { Standing, type Measured, type Past } from './measured';
+import { Standing, type Fell, type Measured, type Past } from './measured';
 
 /** a building made of measured pieces, or a plan made by rule */
 export type Building = { measured: Measured } | { graph: Graph };
@@ -12,7 +12,7 @@ export type Ask = { open: string; what: Building; /** what was gone before, from
 /** `gone`: what goes in this round, `ms`: how long the sum took, `by`: the house whose rubble started it. `quiet`: nothing more goes */
 export type Answer = { of: string; ready: number } | { of: string; round: number; gone: number[]; ms: number; by?: string } | { of: string; quiet: true };
 
-interface Judging { without(ids: readonly number[]): void; lose(ids: readonly number[]): Generator<number[]>; past?: Past[]; meets?(p: Past): { top: number; on: number } | null; waits?: () => boolean; calm?: boolean; shook?: boolean; stirred?: boolean; bear?(on: number, p: Past): void; felt?(): boolean }
+interface Judging { without(ids: readonly number[]): void; lose(ids: readonly number[]): Generator<number[]>; past?: Past[]; fell?: Fell[]; pushed?(p: Fell): boolean; meets?(p: Past): { top: number; on: number } | null; waits?: () => boolean; calm?: boolean; shook?: boolean; stirred?: boolean; bear?(on: number, p: Past): void; felt?(): boolean }
 /** The thread's own half: it holds the buildings that were opened, and works on one round at a time, so that a new blast never waits for more than a round */
 export class Court {
   private readonly open = new Map<string, { judge: Judging; run: Generator<number[]> | null; more: number[]; round: number; by?: string; /** rubble has just hit it */ hurt?: boolean }>(); private extra = 3; /** none of them moves any more: now the wind */ private still = false;
@@ -27,17 +27,20 @@ export class Court {
   get busy(): boolean { for (const b of this.open.values()) if (b.run || b.more.length || b.hurt) return true; return false; }
   /** one round of every building that is still coming down */
   step(): void {
-    this.still = true; for (const b of this.open.values()) if (b.more.length || b.hurt || b.run && !b.judge.calm) this.still = false; const fell: [string, Past[]][] = []; for (const [of, b] of this.open) {
+    this.still = true; for (const b of this.open.values()) if (b.more.length || b.hurt || b.run && !b.judge.calm) this.still = false; const fell: [string, Past[], Fell[]][] = []; for (const [of, b] of this.open) {
       if (!b.more.length && !b.hurt && (!b.run || b.judge.calm && !this.still)) continue; const t = this.now(); if (b.more.length || !b.run) { b.judge.calm = false; if (b.more.length) b.by = undefined; b.run = b.judge.lose(b.more); b.more = []; } b.hurt = false;
-      const r = b.run!.next(); if (r.done) { b.run = null; if (!b.more.length) this.say({ of, quiet: true }); } else this.say({ of, round: ++b.round, gone: r.value, ms: this.now() - t, ...(b.by ? { by: b.by } : {}) }); const p = b.judge.past?.splice(0); if (p?.length) fell.push([of, p]);
+      const r = b.run!.next(); if (r.done) { b.run = null; if (!b.more.length) this.say({ of, quiet: true }); } else this.say({ of, round: ++b.round, gone: r.value, ms: this.now() - t, ...(b.by ? { by: b.by } : {}) }); const p = b.judge.past?.splice(0) ?? [], q = b.judge.fell?.splice(0) ?? []; if (p.length || q.length) fell.push([of, p, q]);
     }
     const shook = [...this.open.values()].some((b) => b.judge.shook); for (const b of this.open.values()) { b.judge.shook = false; if (shook && b.run) b.judge.stirred = true; }
-    for (const [of, p] of fell) this.next(of, p); if (!this.busy) for (const b of this.open.values()) b.by = undefined;
+    for (const [of, p, q] of fell) this.next(of, p, q); if (!this.busy) for (const b of this.open.values()) b.by = undefined;
   }
-  /** what fell past one house lands on the one next door, and that one is asked too: three of them, or one on a phone, and no more */
-  private next(from: string, past: readonly Past[]): void {
+  private room(at: string, hit: ReadonlySet<string>): boolean { const b = this.open.get(at)!; if (b.run || b.by || hit.has(at)) return true; let n = 0; for (const [of, q] of this.open) if (q.by || hit.has(of) && !q.run) n++; return n < this.extra; }
+  /** what fell past one house lands on the one next door, and that one is asked too: three of them and no more */
+  private next(from: string, past: readonly Past[], fell: readonly Fell[]): void {
     const hit = new Set<string>(); for (const p of past) { let best: { top: number; on: number } | null = null, at = ''; for (const [of, b] of this.open) { if (of === from) continue; const m = b.judge.meets?.(p); if (m && (!best || m.top > best.top)) { best = m; at = of; } } if (!best || best.on < 0) continue;
-      const b = this.open.get(at)!; if (!b.run && !b.by && !hit.has(at)) { let n = 0; for (const [of, q] of this.open) if (q.by || hit.has(of) && !q.run) n++; if (n >= this.extra) continue; } hit.add(at); b.judge.bear!(best.on, p); }
+      if (!this.room(at, hit)) continue; hit.add(at); this.open.get(at)!.judge.bear!(best.on, p); }
+    // and what it pushes them with from the side
+    for (const [of, b] of this.open) { if (of === from || !b.judge.pushed || !this.room(of, hit)) continue; let any = false; for (const p of fell) any = b.judge.pushed(p) || any; if (any) hit.add(of); }
     for (const of of hit) { const b = this.open.get(of)!; if (b.judge.felt!()) { b.hurt = true; b.by ??= from; } }
   }
 }

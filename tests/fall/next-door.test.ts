@@ -35,10 +35,21 @@ describe('the house next door', () => {
     expect(all).toBe(180); expect(hurt).toBeGreaterThan(100); expect(same / all).toBeGreaterThan(.97); expect(off).toBeLessThan(.15);
   });
   it('and not when the first keeps its rubble to itself', () => { const a = over(cities.get('case-loop-stands')!, 25, 3.29, 120, 1.83), b = cities.get('known-one_side-stands')!, q = takes.find((t) => t.took === 'side2')!; expect(apart({ a, b }, 'a', q.blocks).get('b')!.size).toBeGreaterThan(20); expect(apart({ a, b }, 'a', q.blocks, 0).get('b')!.size).toBe(0); });
+  it('a house that needs a rule the game has not got: no charge can be set there, and neither a blast nor rubble brings it down', { timeout: 60_000 }, async () => {
+    const q = takes.find((t) => t.took === 'side2')!, a = over(cities.get('case-loop-stands')!, 25, 3.29, 40, 1.83), b = cities.get('known-one_side-stands')!, go = async (left: Record<string, number>): Promise<{ falls: Falls; lost: Set<string>; opened: string[] }> => {
+      const phys = await Physics.create(), { asker, run } = hall(), falls = new Falls(phys, asker), opened: string[] = [], lost = new Set<string>(); falls.onOpen = (of) => opened.push(of); falls.collapse.fall = ((f) => (of: string, ...r: [readonly number[]]) => { lost.add(of); f.call(falls.collapse, of, ...r); })(falls.collapse.fall); falls.add('a', { measured: a }); falls.add('b', { measured: { ...b, left } }); falls.charge('a', q.blocks)!.fire(); run(); return { falls, lost, opened }; };
+    for (const rule of ['cable', 'slides', 'bearing', 'walls', 'tops', 'slopes']) { const { falls, lost, opened } = await go({ [rule]: 1 }); expect(falls.refuses('b')).toEqual([rule]); expect(falls.charge('b', [3])).toBeNull(); expect(opened).toEqual(['a']); expect(lost.has('b')).toBe(false); expect(falls.keep('b')).toBe(''); falls.bang({ x: 0, y: 5, z: 0 }, 500); expect(opened).toEqual(['a']); expect([...falls.known()].map(([of]) => of)).toEqual(['a']); }
+    const can = await go({ cable: 0 }); expect(can.falls.refuses('b')).toEqual([]); expect(can.falls.charge('b', [3])).not.toBeNull(); expect(can.lost.has('b')).toBe(true); expect(can.falls.refuses('nobody knows it')).not.toEqual([]); expect(can.falls.charge('nobody knows it', [3])).toBeNull();
+  });
   it('no more houses are taken in than there is time for', () => {
     // three below, side by side, and one above that comes down on all of them
     const q = takes.find((t) => t.took === 'side2')!, a = over(cities.get('case-loop-stands')!, 25, 0, 60, 0), b = cities.get('known-sticks-stands')!, houses = { a, left: over(b, 1, -9, 0, 0), middle: b, right: over(b, 1, 9, 0, 0) }, hit = (n?: number): number => [...apart(houses, 'a', q.blocks, n)].filter(([k, s]) => k !== 'a' && s.size).length;
     expect(hit()).toBeGreaterThan(1); expect(hit(1)).toBe(1);
+  });
+  it('what falls beside a house pushes its walls in, and only within reach of it', () => {
+    // beside, a metre and a half off, not above: no rubble can land on it. Heavy enough to do harm
+    const q = takes.find((t) => t.took === 'side2')!, from = cities.get('case-loop-stands')!, b = cities.get('known-one_side-stands')!, wide = (d: Measured): number => Math.max(...d.held.flatMap((h, i) => h ? [] : [Math.abs(d.pos[3 * i] ?? 0) + Math.hypot(d.half[3 * i] ?? 0, d.half[3 * i + 2] ?? 0)])), off = wide(from) + wide(b) + 1.5, at = (x: number, heavy = 25): number => apart({ a: over(from, heavy, x, 0, 0), b }, 'a', q.blocks).get('b')!.size;
+    const near = at(off), far = at(off + 30), real = Standing.prototype.pushed; let none = -1; try { Standing.prototype.pushed = () => false; none = at(off); } finally { Standing.prototype.pushed = real; } console.log(`pushed from the side: ${near} blocks go near, ${far} far off, ${none} without the push`); expect(near).toBeGreaterThan(0); expect(far).toBe(0); expect(none).toBe(0); expect(at(off, .01)).toBe(0);
   });
   it('the bodies: next door breaks only once the rubble that did it has landed', { timeout: 60_000 }, async () => {
     const q = takes.find((t) => t.took === 'side2')!, a = over(cities.get('case-loop-stands')!, 25, 3.29, 40, 1.83), b = cities.get('known-one_side-stands')!, phys = await Physics.create(), { asker, run } = hall(), falls = new Falls(phys, asker, LIMITS.laptop), opened: string[] = []; phys.addStatic([{ x: 0, y: -6, z: 0, hx: 200, hy: 1, hz: 200 }]);

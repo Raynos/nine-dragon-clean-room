@@ -4,7 +4,6 @@
 //   PIECES=file.json node tools/fall/same.mjs cut       any pieces, as core.City takes them, and a list `seam`: the pieces that are cut all at once
 // It asks core.py afresh each time, so a rule that changes there shows here, with the round and the joint or block where the two part.
 // Cities that need a rule the game has not got are named, never counted as the same. OLD=1 takes the tester's last answers again. ONLY=support: just that one. ROUNDS=40: how many rounds are held against each other number by number (6). RUBBLE=0: what lands weighs nothing, on both sides.
-// TIES=last: where a column's own weight pushes no block of it sideways, they are all equal, and the tester lets its sort pick the one that says which way it goes over: at the foot, that is no way at all. This has it take the last, as the game does. Nothing else changes.
 // A tie: in every round up to where the two part, no number is more than a ten-thousandth apart, so only the last digits chose between two equals. That has to be shown (ONLY=support ROUNDS=200); until it is, it counts as a difference.
 import { createReadStream } from 'node:fs'; import { createInterface } from 'node:readline'; import { spawnSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { createServer } from 'vite';
 const ROOT = `${import.meta.dirname}/../..`, BIG = `${ROOT}/docs/research/v2-for-real/big/tools`, [, , what = 'small', seed = '1'] = process.argv, file = `${process.env.TOLD ?? tmpdir()}/nine-dragon-told-${what}-${seed}.jsonl`;

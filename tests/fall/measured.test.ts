@@ -24,5 +24,9 @@ describe('a building of measured pieces', () => {
     const go = (cut: number): Inside => { const d = cities.get('case-loop-stands')!, s = new Standing(d) as unknown as Inside, i = s.alive.indexOf(1), over = new Uint8Array(d.nb), c = new Float64Array(d.nb); over[i] = 1; c[i] = cut; s.give({ use: new Float64Array(d.nj), why: new Uint8Array(d.nj), cut: c, cutwhy: new Uint8Array(d.nb), gov: () => 0 }, new Uint8Array(d.nb), over); expect(s.alive[i]).toBe(0); return s; };
     expect(go(2).over.includes(1)).toBe(false); expect(go(0).over.includes(1)).toBe(true);
   });
+  it('joints side by side in one stretch of concrete carry together: every joint as loaded as in the tester, and not without that rule', () => {
+    const q = JSON.parse(readFileSync(new URL('./told-sections.json', import.meta.url), 'utf8')) as { d: Measured; blocks: number[]; fell: number[]; use: (number | null)[][] }, off = (d: Measured): { most: number; many: number } => { const s = new Standing(d); let most = 0, many = 0; s.watch = (round, L) => q.use[round - 1]?.forEach((v, j) => { if (!s.on[j]) return; const a = Math.min(L.use[j], 100), b = Math.min(v ?? 100, 100), e = Math.abs(a - b) / Math.max(1, Math.min(a, b)); most = Math.max(most, e); if (e > 1e-3) many++; }); for (const _ of s.lose(q.blocks)); return { most, many }; };
+    expect(q.d.sec!.n).toBeGreaterThan(10); expect(rounds(q.d, q.blocks)).toEqual(q.fell.map((r, i) => q.blocks.includes(i) ? 0 : r)); expect(off(q.d).most).toBeLessThan(1e-5); expect(off({ ...q.d, sec: null }).many).toBeGreaterThan(5);
+  });
   it('says which rules a building needs that it has not got', () => expect(lacks({ ...cities.get('case-loop-stands')!, left: { cable: 2, section: 0 } })).toEqual(['cable']));
 });

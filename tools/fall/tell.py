@@ -8,17 +8,15 @@ HERE=os.path.dirname(os.path.abspath(__file__)); BIG=os.path.normpath(HERE+'/../
 CORE=os.environ.setdefault('COLLAPSE',BIG+'/collapse'); sys.path.insert(0,CORE); outf,what=sys.argv[1:3]; SEED=int(sys.argv[3]) if len(sys.argv)>3 else 1; LOG=int(os.environ.get('ROUNDS','6')); ONLY=os.environ.get('ONLY'); sys.argv=sys.argv[:1]
 import numpy as np, core
 L=lambda a:[None if not np.isfinite(v) else v for v in np.round(np.asarray(a,float),7).ravel().tolist()]; W=lambda a:np.asarray(a,float).ravel().tolist(); I=lambda a:np.asarray(a).astype(int).ravel().tolist(); out=open(outf,'w'); hush=lambda *a:None
+class City(core.City):
+    """The under city's own word for ground, "hill", as its teststand.py has it: posts of rock that stand for the mountain cannot crack, but at their sides and joints they are ordinary rock."""
+    def _names(self): super()._names(); self.phill=np.array([bool(p.get('hill')) and p['kind']=='ground' for p in self.pieces],bool); self.pfirm=self.pfirm|self.phill
+    def _joints(self): self.pfirm=self.pfirm&~self.phill; super()._joints()
 class Knock(core.Run):
     gone=None; logs=None
     def bang(self,at,radius):
         if self.gone is None: return 0,0
         m=self.gone&self.alive; self.blown|=m; self.take(m,'blown out',0); return int(m.sum()),0
-    def _way(self,wind):
-        # TIES=last: of blocks that have moved exactly as far, the last one says which way the building goes. The tester takes whichever its sort leaves last.
-        if os.environ.get('TIES')!='last': return super()._way(wind)
-        old=np.argsort; np.argsort=lambda v,*a,**k: old(v,kind='stable')
-        try: return super()._way(wind)
-        finally: np.argsort=old
     def limits(self,dyn):
         z=super().limits(dyn)
         if self.logs is not None and len(self.logs)<LOG: self.logs.append(dict(use=L(z[0]),why=I(z[1]),cut=L(z[3]),rub=L(self.rub),on=I(self.on),hinge=I(self.hinge)))
@@ -26,9 +24,9 @@ class Knock(core.Run):
 def go(c,gone=None,log=False): r=Knock(c,log=hush,blast=((0,0,0),1),debris=os.environ.get('RUBBLE','1')!='0'); r.gone=gone; r.logs=[] if log else None; r.go(); return r
 def city(name,c,own):
     r=go(c); S=lambda x:0 if x is None else 1; n=lambda k:0 if getattr(c,k,None) is None else len(next(iter(getattr(c,k).values())))
-    left=dict(slides=int(c.slides.sum()),bearing=int(c.bearing.sum()),cable=int(c.cab.sum()),section=0 if c.sec is None else int(c.sec['n']),walls=n('walls'),tops=n('tops'),slopes=n('lines'))
+    left=dict(slides=int(c.slides.sum()),bearing=int(c.bearing.sum()),cable=int(c.cab.sum()),walls=n('walls'),tops=n('tops'),slopes=n('lines'))
     d=dict(nb=c.nb,nj=c.nj,pieces=own,pc=I(c.pc),pos=W(c.pos),half=W(c.half),rot=W(c.rot),dead=L(c.dead),live=L(c.livew),held=I(c.held),daf=L(c.daf),inside=L(c.inside),axes=I(c.axes),ja=I(np.where(c.earth,-1,c.ja)),jb=I(c.jb),jt=I(c.jt),jp=L(c.jp),jf=L(c.jf),k=L(c.k),lim=L(c.lim),fl=I(c.fl),lean=I(c.lean),basal=I(c.basal),
-     ring=None if c.ring is None else {k:(I(v) if k in('j','node','plate') else v if k=='n' else L(np.minimum(v,1e12))) for k,v in c.ring.items() if k in('j','node','plate','n','sign','cap','share')},shade=dict(b=I(c.shade[0]),ax=I(c.shade[1]),area=L(c.shade[2]),o=I(c.shade[3])),face=L(c.face),qz=L(c.qz),gust=L(c.gust),group=I(c.pgroup[c.pc]),wind=float(c.wind),
+     ring=None if c.ring is None else {k:(I(v) if k in('j','node','plate') else v if k=='n' else L(np.minimum(v,1e12))) for k,v in c.ring.items() if k in('j','node','plate','n','sign','cap','share')},shade=dict(b=I(c.shade[0]),ax=I(c.shade[1]),area=L(c.shade[2]),o=I(c.shade[3])),face=L(c.face),qz=L(c.qz),gust=L(c.gust),group=I(c.pgroup[c.pc]),wind=float(c.wind),sec=None if c.sec is None else dict(j=I(c.sec['j']),g=I(c.sec['g']),n=int(c.sec['n']),s1=I(c.sec['s1']),s2=I(c.sec['s2'])),shear=L(c.mat[:,3]),
      bed=None if c.bed is None else {k:(I(v) if k in('j','b','foot') else L(v)) for k,v in c.bed.items() if k!='on'},left=left,fell=int((r.fell>=0).sum()),Q=L(r.first['Q'][0]))
     out.write(json.dumps(dict(city=name,d=d))+'\n'); return r,d
 def supports(c,own,r):
@@ -50,14 +48,14 @@ if what=='small':
     for f in sorted(glob.glob(BIG+'/collapse-fast/in/*.json')):
         name=os.path.basename(f)[:-5]
         if name=='list' or name.endswith('-falls'): continue
-        try: c=core.City(json.load(open(f)),log=hush)
+        try: c=City(json.load(open(f)),log=hush)
         except Exception as e: print('no city:',name,repr(e)[:120]); continue
         own=[p['id'] for p in c.pieces]; r,d=city(name,c,own)
         if d['fell'] or any(d['left'].values()): continue          # does not stand after a blow, or needs rules the game has not got: only counted
         s,load=supports(c,own,r); random.Random(SEED).shuffle(s)
         for w in s[:5]: take(name,c,own,w,load)
 elif what=='cut':
-    q=json.load(open(os.environ.get('PIECES') or sys.exit('cut: say in PIECES which file holds the pieces and the seam'))); c=core.City(q,log=hush); own=[p['id'] for p in c.pieces]; seam=set(q['seam'])
+    q=json.load(open(os.environ.get('PIECES') or sys.exit('cut: say in PIECES which file holds the pieces and the seam'))); c=City(q,log=hush); own=[p['id'] for p in c.pieces]; seam=set(q['seam'])
     r,d=city('cut',c,own); print('stands' if not d['fell'] else f"{d['fell']} blocks fall before anything is cut",'; needs:',{k:v for k,v in d['left'].items() if v} or 'nothing the game has not got'); take('cut',c,['the seam' if o in seam else o for o in own],'the seam')
 else:
     H=os.environ.get('PIECES') or sys.exit('hall: say in PIECES in which folder pieces.json is'); sys.path.insert(0,H)
