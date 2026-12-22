@@ -1,0 +1,42 @@
+// Who lives in the Drowned Market: ring 1 is a busy street, the hall under it quiet. The nearest to where he arrives first: on a phone the end
+// of each list is left out. Data only; an id never changes once it is out. Nobody within 10.6 m of the hall's middle: that is Madam Rain's.
+import type { Vec } from '../../core/hook';
+import type { Does, Goes, People, Stands } from '../../zone/people';
+import { HOMES, RING, facing, isOpen, round, toCity } from './where';
+
+/** hall degrees and metres from the middle; `by`: m aside, to the right of whoever looks out from the middle */
+const on = (floor: number, deg: number, r: number, by = 0): Vec => { const [x, z] = round(deg, r), a = (deg * Math.PI) / 180; return toCity(x - Math.cos(a) * by, floor + 0.03, z + Math.sin(a) * by); };
+const OUT = 0, IN = 180, HALL = 0, WET = ['rubber shoes'] as const;
+const stand = (id: string, at: Vec, deg: number, turn: number, does: Does, role: Stands['role'], more: Partial<Stands> = {}): Stands => ({ id, at, facing: facing(deg + turn), does, role, dry: true, ...more });
+const WORK: readonly Does[] = ['sell', 'calls', 'haggles', 'sell', 'pot', 'calls', 'sell'], BUYS: readonly Does[] = ['over', 'haggles', 'over'];
+/** the open shops, from the bridge round both ways */
+const shops = HOMES.map(([deg], i) => ({ deg, i })).filter(({ i }) => isOpen(i)).sort((a, b) => Math.abs(a.deg) - Math.abs(b.deg));
+const seller = ({ deg, i }: { deg: number; i: number }): Stands => stand(`shop-${i}`, on(RING.y, deg, 29.5, 1.75), deg, IN, WORK[i % WORK.length]!, 'vendor');
+const buyer = ({ deg, i }: { deg: number; i: number }): Stands => stand(`shop-${i}-buys`, on(RING.y, deg, 29.35, -0.35), deg, OUT, BUYS[i % 3]!, 'customer');
+/** a stall in the hall, by its bay */
+const bay = (k: number): number => k * 11.25 + 5.6;
+/** round the ring, a point every 3.5 m */
+const lap = (r: number, way: 1 | -1, from: number): Vec[] => Array.from({ length: 48 }, (_, k) => on(RING.y, from + way * k * 7.5, r));
+const arc = (floor: number, from: number, to: number, r: number): Vec[] => { const n = Math.max(1, Math.round(Math.abs(to - from) / 7)); return Array.from({ length: n + 1 }, (_, i) => on(floor, from + ((to - from) * i) / n, r)); };
+const goes = (id: string, along: Vec[], pace: number, more: Partial<Goes> = {}): Goes => ({ id, along, pace, dry: true, ...more });
+
+export const people: People = {
+  stands: [
+    ...shops.slice(0, 5).flatMap((s) => [seller(s), buyer(s)]),
+    // the net menders under their nets, and two who look down at the water
+    stand('mends-1', on(RING.y, 34, 28.6), 34, 100, 'fold', 'sitter'), stand('mends-2', on(RING.y, 37, 28.7), 37, -90, 'tells', 'sitter'),
+    stand('looks-1', on(RING.y, -24, 25.15), -24, IN, 'rail', 'watcher'), stand('looks-2', on(RING.y, 100, 25.15), 100, IN, 'rail', 'watcher'),
+    ...shops.slice(5, 9).map(seller), ...shops.slice(5, 7).map(buyer),
+    stand('talk-1', on(RING.y, -62, 27.9), -62, 90, 'tells', 'watcher'), stand('talk-2', on(RING.y, -64.4, 27.9), -64.4, -90, 'hears', 'watcher'),
+    // the hall: three stalls that are kept, one at the noodle bar
+    stand('hall-eels', on(HALL, bay(7), 28.1, 1.2), bay(7), IN, 'calls', 'vendor', { wears: WET }), stand('hall-eels-buys', on(HALL, bay(7), 28, -0.5), bay(7), OUT, 'over', 'customer'),
+    stand('hall-shells', on(HALL, bay(25), 28.1, 1.2), bay(25), IN, 'sell', 'vendor', { wears: WET }), stand('hall-shells-buys', on(HALL, bay(25), 28, -0.5), bay(25), OUT, 'haggles', 'customer'),
+    stand('hall-tubs', on(HALL, bay(28), 28, 0.9), bay(28), IN, 'wash', 'vendor', { wears: WET }), stand('hall-guest', toCity(-2.3, 0.03, -12.55), 180, 0, 'eat', 'sitter'),
+  ],
+  rounds: [
+    goes('ring-round', lap(27.4, 1, -20), 1.1, { round: true, stops: [{ at: 9, secs: 7, does: 'phone' }] }), goes('ring-back', lap(26.3, -1, 60), 0.95, { round: true, carries: 'sack' }),
+    goes('from-bridge', [on(RING.y, -5.625, 60), on(RING.y, -5.625, 46), on(RING.y, -5.625, 33), ...arc(RING.y, -8, -60, 28.2)], 1.15, { carries: 'pole', stops: [{ at: 0, secs: 6 }, { at: 10, secs: 14, does: 'strap' }] }),
+    goes('yard', [on(RING.y, 16.9, 37), ...arc(RING.y, 16.9, 30, 27.9)], 1, { carries: 'crate', stops: [{ at: 0, secs: 12, does: 'fold' }, { at: 3, secs: 9 }] }),
+    goes('hall-carries', arc(HALL, bay(9), bay(12), 26), 0.8, { carries: 'crate', wears: WET, stops: [{ at: 0, secs: 10 }, { at: 5, secs: 16, does: 'up' }] }),
+  ],
+};
