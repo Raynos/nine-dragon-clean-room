@@ -397,6 +397,22 @@ export const RECIPES: Record<SfxId, Recipe> = {
   tell_call: { g: 1.4, sp: 0.4, ref: 16, fn: (s) => { // two fingers in the mouth: up, and down again
     s.tone({ f: 1500, f2: 2700, dur: 0.22, a: 0.03, peak: 0.2 }); s.tone({ t: 0.22, f: 2700, f2: 1900, dur: 0.24, a: 0.01, peak: 0.2 });
   } },
+  // ---- a small thing soldered together at home: a relay's tick, a coil's hum. No whine, no even beeps: those are warnings
+  box_listen: { g: 0.9, sp: 0, fn: (s) => { // 0.09 s
+    click(s, 0, 2300, 0.55, 0.012);
+    const coil = s.filter('bandpass', 1150, 2.2);
+    s.tone({ f: 230, dur: 0.08, a: 0.012, peak: 0.34, w: 'sawtooth', to: coil }); s.tone({ f: 233, dur: 0.08, a: 0.012, peak: 0.24, w: 'square', to: coil });
+  } },
+  box_has: { g: 1.1, sp: 0, fn: (s) => { // the relay falls, then two notes up, the second a fifth over the first: 0.32 s
+    click(s, 0, 1700, 0.9, 0.02); click(s, 0.022, 3100, 0.6, 0.014);
+    const coil = s.filter('lowpass', 3400, 1);
+    for (const [t, f, d] of [[0.03, 622, 0.08], [0.115, 932, 0.2]] as const) { s.tone({ t, f, dur: d, a: 0.004, peak: 0.26, w: 'triangle', to: coil }); s.tone({ t, f: f * 1.004, dur: d, a: 0.004, peak: 0.09, w: 'sawtooth', to: coil }); }
+  } },
+  box_lost: { g: 1, sp: 0.3, fn: (s) => { // the hum runs down and the relay lets go: 0.25 s
+    const coil = s.filter('bandpass', 900, 1.2);
+    s.tone({ f: 460, f2: 95, dur: 0.2, a: 0.003, peak: 0.5, w: 'sawtooth', to: coil });
+    crackle(s, 0, 0.12, 0.3, 2600); click(s, 0.2, 1300, 0.7, 0.025);
+  } },
   hop_beat: { g: 0.75, sp: 0, ref: 12, fn: (s) => { // the same every time, so it can be counted: a knock, a small bell
     woodblock(s, 0, 1.6, 620); thump(s, 0, 190, 120, 0.09, 0.35);
     s.ring({ f: 2637, r: [1, 2.76], dur: 0.22, peak: 0.07 });

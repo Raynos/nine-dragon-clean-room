@@ -19,6 +19,8 @@ export const SFX_IDS = [
   'lightning_strike', 'boss_roar', 'boss_slam', 'dragon_roar',
   // a foe is about to: one for each way a blow lands (foes/data.ts, Strike), and the jiangshi's beat
   'tell_arc', 'tell_ring', 'tell_shot', 'tell_pull', 'tell_leap', 'tell_dash', 'tell_smoke', 'tell_mark', 'tell_call', 'hop_beat',
+  // Fei's little box, held towards a machine: it listens (one beat of it: play it again and again, higher as the bar fills), it has it, it lost it
+  'box_listen', 'box_has', 'box_lost',
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui
