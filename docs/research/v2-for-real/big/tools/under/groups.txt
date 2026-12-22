@@ -1,7 +1,7 @@
 Hum Street and the switch hall|d.hum*,d.switch*
-Foundry, west walls, hearth, last street|d.fou*,d.hearth*,d.gate*,d.lip*,line,rail,lantern
+Foundry, west walls, hearth, last street|d.fou*,d.hearth*,d.gate*,d.lip*,line*,rail*,lantern
 Foundry, south walls|d.fos*
-Temple Street, court, Kitchen Line|d.tem*,d.court*,d.kit*,d.line*
+Temple Street, court, Kitchen Line|d.tem*,d.court*,d.kit*,d.line*,zero.W29,zero.W30
 Red Door walls and terrace|d.red*,d.terrace*
 Sparrow Town, east walls|d.spa*
 Sparrow Town, south walls|d.spr*
@@ -11,14 +11,16 @@ Sparrow Town, thin towers|d.tie*,d.pen*
 Lid, Black Streets, shut gates|d.lid*,d.black*,d.shut*
 First Station nave|d.nave*
 Humped bridges|d.arc*
-Road on legs|d.legs*
+Road on legs|d.legs*,rise.Egorge0.0.0.street
 Foundry gate and the cold foundry|d.gate*,d.lip*
 Red Door block and its neighbours|d.block*,d.next*,line.E2
-Drowned Market|d.sump*,d.duck*
+Drowned Market|d.sump*,d.duck*,drum.floor
 Bars and ledges by the fall|d.bars*,d.rest*
 Chimneys and temple props|d.stack*,d.temple*
-Riverside huts and flood doors|d.riv*,d.flood*
+Riverside huts and flood doors|d.riv*,d.flood*,d.bak*
 Pump pit and Auntie Kiu's block|d.pit*,d.kiu*
 Freight yard|d.yard*
 Medicine store yard and cable tunnel mouth|d.medyard*,d.mouth*
 Burial wall and its stair|d.burial*,d.court*
+Terraces|d.ter*
+Stairs in the rock behind the streets|d.stair*

@@ -23,9 +23,13 @@ def ladder(b,u,d,h0,h1,side=1,w=.5,col=RUST):
     """rungs let into the wall, one every 0.4 m"""
     y=h0
     while y<h1: b.rod((u-w/2,y,d),(u+w/2,y,d),.018,3,col); [b.rod((u+e*w/2,y,d),(u+e*w/2,y,d+.14*side),.018,3,col) for e in (-1,1)]; y+=.4
-def tubeshaft(b,h0,h1,L,D,col=BRICK,bands=4.,skip=''):
-    """four walls of an upright shaft, a ring of darker brick every few metres"""
-    H=h1-h0; m=(h0+h1)/2; hole(b,L+.7,h0,h1,-.35,D+.35)
+def tubeshaft(b,h0,h1,L,D,col=BRICK,bands=4.,skip='',pillar=0.):
+    """four walls of an upright shaft, a ring of darker brick every few metres. pillar: the side of a square pillar of rock that stands in its middle"""
+    H=h1-h0; m=(h0+h1)/2
+    if not pillar: hole(b,L+.7,h0,h1,-.35,D+.35)
+    else:                                                                                                                # four strips round the pillar
+        t=(L-pillar)/2; hole(b,L+.7,h0,h1,-.35,t); hole(b,L+.7,h0,h1,D-t,D+.35)
+        for e in (-1,1): hole(Bay(lambda u,d,e=e:b.at(u+e*(L-t+.35)/2,d),b.y,b.yw,b.dd,b.rn),t+.35,h0,h1,t,D-t)
     for k,u,d,s in (('f',0,-.2,(L+.8,H,.4)),('b',0,D+.2,(L+.8,H,.4)),('l',-L/2-.2,D/2,(.4,H,D+.8)),('r',L/2+.2,D/2,(.4,H,D+.8))):
         if k not in skip: b.box(u,m,d,s,0,col)
     y=h0+2.
@@ -50,7 +54,7 @@ def hung(N,at,yw,y,w,reach,face,dd,dr=6.6,steel=(.20,.20,.21),fl=(2,(.17,.165,.1
     d=min(face(u,y-.2) for u in (-w/2,0,w/2)); bm=[]
     for q_,u_ in (('a',-w*.256),('b',w*.256)):
         f0=max(face(u_+e,y-dr) for e in (-1,1)); fd=bed(at,u_,face(u_,y-.9),y-.9); L=reach+2.5+(fd-d); x,z=at(u_,fd+2.5-L/2); bm.append(add('beam',f'{N}.needle{q_}',(x,y-.9,z),(L,.8,.7),yw+90,on='rock',col=steel,g=N,peg=2.5,tm='steel',mat=3,dist=dd)); p0=at(u_,f0+.5); p1=at(u_,d-reach+1.1); x2,z2=at(u_,f0+3.1); xp,zp=at(u_,f0+.65)
-        DR.append((2,(p0[0],y-dr,p0[1]),(p1[0],y-1.4,p1[1]),.33,3,steel,0,(),dd,None)); add('raker',f'{N}.strut{q_}',((p0[0]+p1[0])/2,y-(dr+1.4)/2,(p0[1]+p1[1])/2),(math.dist(p0,p1),.6,.6),yw+90,on='rock',col=steel,g=N,dist=dd,raw=[dict(kind='beam',mat='steel',cell=[2.4,9,9],**{'from':[p0[0],y-dr+.25,p0[1]],'to':[p1[0],y-1.25,p1[1]]},size=[.8,.9]),dict(id=f'pad.{N}{q_}',group=N,kind='wall',mat='rc',mid=[xp,y-dr,zp],size=[1.2,1.2,1.],yaw=yw,bolt=f'rock.{N}{q_}',cell=[9,9,9]),dict(id=f'rock.{N}{q_}',group=f'rock.{N}{q_}',kind='ground',mat='rock',mid=[x2,(y-dr+1.2-262)/2,z2],size=[2.,y-dr+1.2+262,4.],yaw=yw)])
+        DR.append((2,(p0[0],y-dr,p0[1]),(p1[0],y-1.4,p1[1]),.42,3,steel,0,(),dd,None)); add('raker',f'{N}.strut{q_}',((p0[0]+p1[0])/2,y-(dr+1.4)/2,(p0[1]+p1[1])/2),(math.dist(p0,p1),.9,.8),yw+90,on='rock',col=steel,g=N,dist=dd,raw=[dict(kind='beam',mat='steel',cell=[2.4,9,9],**{'from':[p0[0],y-dr+.25,p0[1]],'to':[p1[0],y-1.25,p1[1]]},size=[.8,.9]),dict(id=f'pad.{N}{q_}',group=N,kind='wall',mat='rc',mid=[xp,y-dr,zp],size=[1.2,1.2,1.],yaw=yw,bolt=f'rock.{N}{q_}',cell=[9,9,9]),dict(id=f'rock.{N}{q_}',group=f'rock.{N}{q_}',kind='ground',mat='rock',mid=[x2,(y-dr+1.2-262)/2,z2],size=[2.,y-dr+1.2+262,4.],yaw=yw)])
     x,z=at(0,d-reach/2+.05); add('slab',N+'.deck',(x,y-.25,z),(w-.1,.5,reach-.1),yw,on=bm,mat=fl[0],col=fl[1],g=N,walk=True,dist=dd)
     if rail: x,z=at(0,d-reach+.1); dress((x,y+.55,z),(w,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd)
     return d-reach
@@ -159,7 +163,7 @@ def pump_shaft(s0):
     for u in (-2.2,2.2): b.rod((u,0,.4),(u,41.,.4),.12,3,RUST); b.rod((u,0,5.6),(u,41.,5.6),.12,3,RUST)                       # the guide rails of the hoist, and the rope they left hanging on purpose
     b.rod((.3,.8,3.),(.3,40.4,3.),.035,12,(.44,.36,.22)); ladder(b,-1.4,5.95,0,36.,1); [b.box(1.2,h,5.6,(2.6,.3,.8),0,(.2,.19,.18)) for h in (9.,18.,27.)]      # three ledges to get your breath on
     for h,c in ((2.4,PALE),(12.,WARM),(24.,PALE),(35.,WARM)): b.lamp(1.8,h,4.6,c,8.,18.)
-    t=Bay(lambda u,d:at(u,f+13.2+d),-149.95,yw,dd,random.Random('guard post')); cave(t,9.,4.4,14.,(.20,.19,.18),'f',floor=(2,(.17,.165,.16)))
+    t=Bay(lambda u,d:at(u,f+13.2+d),-149.95,yw,dd,random.Random('guard post')); cave(t,7.6,4.4,14.,(.20,.19,.18),'f',floor=(2,(.17,.165,.16)))
     t.box(0,.06,9.8,(5.6,.10,5.6),7,(.01,.01,.01)); [t.box(e*3.1,.5,9.8,(.12,1.,6.2),3,(.42,.33,.05)) for e in (-1,1)]; t.box(0,.5,12.9,(6.2,1.,.12),3,(.42,.33,.05)); t.box(0,.5,6.7,(6.2,1.,.12),3,(.42,.33,.05)); t.rod((-3.,3.9,9.8),(3.,3.9,9.8),.18,3,(.30,.12,.07)); t.rod((-.5,3.6,9.8),(.5,3.6,9.8),.5,3,(.16,.15,.15))
     t.box(-3.1,.95,2.4,(1.6,.9,.8),12,(.22,.24,.24)); [life.body(t,u,d,turn=a,bag=False) for u,d,a in ((-3.2,3.4,180),(-1.4,5.2,20),(2.9,4.6,200),(3.4,2.2,90),(1.3,2.8,0))]; t.box(0,4.1,5.,(1.4,.06,.12),13,(.85,.93,1.),em=2.6); t.lamp(0,3.5,5.,(.85,.93,1.),9.,16.); t.box(3.,2.4,.35,(2.6,.34,.06),4,PALE)
     b.box(0,3.,-7.7,(3.6,3.1,.12),3,IRON); return dict(foot=at(0,f+12.4),top=at(0,f+14.))
@@ -178,7 +182,7 @@ def burial(s=1260.,u0=-1.,d1=30.):
     f.dress((u0-1.1,u0+1.1) if SHUT else (u0+1.3,u0+3.3),(24.3,24.75) if SHUT else (23.7,24.1),(Y1,Y1+2.65),0,(.17,.165,.155),dist=dd)
     top=Bay(lambda u,d:at(u0+u,24.95+d),Y1,yw,dd,rn); cave(top,2.5,2.8,d1-24.95,WETROCK,'fb'); top.lamp(0,2.3,3.4,WARM,3.,9.); top.ball(0,2.45,3.4,(.07,.10,.07),13,WARM,3.)
     # the shaft and its pillar
-    c=Bay(lambda u,d:at(u0+S_/2+u,d1+d),Y0,yw,dd,rn); T=S_+W; H=Y1-Y0+3.4; tubeshaft(c,-.3,H,T,T,(.20,.185,.165),dy*4,'f'); c.box(W/2+.2,H/2,-.2,(S_+.4,H,.4),0,(.20,.185,.165)); c.box(-S_/2,(2.8+Y1-Y0)/2,-.2,(W,Y1-Y0-2.8,.4),0,(.20,.185,.165)); c.box(0,H/2,T/2,(S_-W,H,S_-W),0,(.185,.17,.15)); c.box(0,H+.2,T/2,(T+.8,.4,T+.8),0,WETROCK)
+    c=Bay(lambda u,d:at(u0+S_/2+u,d1+d),Y0,yw,dd,rn); T=S_+W; H=Y1-Y0+3.4; tubeshaft(c,-.3,H,T,T,(.20,.185,.165),dy*4,'f',S_-W); c.box(W/2+.2,H/2,-.2,(S_+.4,H,.4),0,(.20,.185,.165)); c.box(-S_/2,(2.8+Y1-Y0)/2,-.2,(W,Y1-Y0-2.8,.4),0,(.20,.185,.165)); c.box(0,H/2,T/2,(S_-W,H,S_-W),0,(.185,.17,.15)); c.box(0,H+.2,T/2,(T+.8,.4,T+.8),0,WETROCK)
     C=[(u0,d1+W/2),(u0,d1+W/2+S_),(u0+S_,d1+W/2+S_),(u0+S_,d1+W/2)]; ids=[]
     for k in range(M+1): (u,d),y=C[k%4],Y1-k*dy; ids.append(f.box('slab',f'{g}.land{k}',(u-W/2,u+W/2),(d-W/2,d+W/2),(y-.35,y),on='rock',mat=0,col=(.19,.18,.165),g=g,dist=dd,walk=True))
     for k in range(M):
@@ -236,7 +240,7 @@ def flood_wall(pts,doors,top=-180.7,dd=10,n=0):
 # ---- M13: the climb beside the fall: two ledges to rest on, a drain mouth half way, bars over the top and a door in them with its bolt inside
 def fall_climb():
     dd=11; W=-66.; at=lambda u,d:(W+d,17.-u); b=Bay(at,-240.,90,dd,random.Random('climb'))
-    for q,(h,u,w,out) in enumerate(((18.,.6,4.6,2.1),(36.,-.8,4.2,1.9))): x,z=at(u,1.8/2-out/2); add('beam',f'd.rest{q}.ledge',(x,-240+h-.35,z),(out+1.8,.7,w),180,on='rock',col=WETROCK,g=f'd.rest{q}',dist=dd,peg=1.8,tm='rc',mat=0); b.box(u,h+.02,-out/2,(w-.3,.05,out-.3),2,(.10,.10,.10)); b.ball(u-1.2,h+.5,-.4,(.06,.09,.06),13,WARM,1.6); b.lamp(u-1.,h+.8,-1.,WARM,6.,13.)      # -222 and -204
+    for q,(h,u,w,out) in enumerate(((18.,.6,4.6,2.1),(36.,-.8,4.2,1.9),(2.9,.6,3.4,2.1))): x,z=at(u,1.8/2-out/2); add('beam',f'd.rest{q}.ledge',(x,-240+h-.35,z),(out+1.8,.7,w),180,on='rock',col=WETROCK,g=f'd.rest{q}',dist=dd,peg=1.8,tm='rc',mat=0); b.box(u,h+.02,-out/2,(w-.3,.05,out-.3),2,(.10,.10,.10)); b.ball(u-1.2,h+.5,-.4,(.06,.09,.06),13,WARM,1.6); b.lamp(u-1.,h+.8,-1.,WARM,6.,13.)      # -222 and -204, and one at -237.1, 1.2 m over the river: the only place on 38 m of bare rock where a swimmer gets out
     rn=b.rn; h=1.6
     while h<52: u=rn.uniform(-2.2,2.6); b.box(u,h,-.18,(rn.uniform(.5,1.6),.18,.4),0,(.15,.145,.135),turn=0); h+=rn.uniform(.7,1.3)
     for u in (-2.9,3.4): b.rod((u,0,-.22),(u,53.,-.22),.17,3,RUST); [b.box(u,q,-.2,(.7,.2,.4),3,IRON) for q in range(4,52,6)]
@@ -249,8 +253,8 @@ def fall_climb():
 # ---- M13 and M19: the valve hall, behind the market at -39
 def valve_hall():
     dd=4; b=Bay(lambda u,d:(1.+u,147.6+d),-39.,0,dd,random.Random('valves')); t=Bay(lambda u,d:(1.+u,145.6+d),-39.,0,dd,random.Random('valve door')); cave(t,2.6,3.,2.2,BRICK,'fb'); doorway(t,0,.1,1.5,2.3,(.10,.22,.18))
-    L,D,H=16.,13.,7.6; cave(b,L,H,D,(.19,.125,.095),'f',floor=(2,(.17,.15,.13))); [b.box(e*(L/4+.75),H/2,-.2,(L/2-1.5,H,.4),0,(.19,.125,.095)) for e in (-1,1)]; b.box(0,5.3,-.2,(3.2,4.6,.4),0,(.19,.125,.095))
-    for q in range(4): b.box(0,H-.4-q*.0,1.6+q*3.3,(L,.6,.5),0,(.24,.16,.12)); [b.box(e*(L/2-.25),H/2,1.6+q*3.3,(.5,H,.5),0,(.24,.16,.12)) for e in (-1,1)]      # brick ribs, 3.3 m apart, carry the lining. The rock carries itself
+    L,D,H=16.,7.8,7.6; cave(b,L,H,D,(.19,.125,.095),'f',floor=(2,(.17,.15,.13))); [b.box(e*(L/4+.75),H/2,-.2,(L/2-1.5,H,.4),0,(.19,.125,.095)) for e in (-1,1)]; b.box(0,5.3,-.2,(3.2,4.6,.4),0,(.19,.125,.095))
+    for q in range(4): b.box(0,H-.4-q*.0,1.1+q*1.9,(L,.6,.5),0,(.24,.16,.12)); [b.box(e*(L/2-.25),H/2,1.1+q*1.9,(.5,H,.5),0,(.24,.16,.12)) for e in (-1,1)]      # brick ribs, 1.9 m apart, carry the lining. The rock carries itself: no room cut in it is 8 m wide or more without a roof of its own
     rn=b.rn
     def wheel(u,h,d,r,c,ax):
         n=20; p=lambda a:(u+(r*math.cos(a) if ax=='d' else 0),h+r*math.sin(a),d+(r*math.cos(a) if ax=='u' else 0))
@@ -259,14 +263,14 @@ def valve_hall():
         b.ball(u,h,d,(.13,.13,.13),3,(.45,.34,.12))
     RED=(.42,.05,.03); GRN=(.06,.26,.15)
     for i in range(6): u=-L/2+1.7+i*2.52; r=rn.uniform(.24,.42); b.rod((u,0,D-.5),(u,H,D-.5),r,3,rn.choice([(.22,.12,.08),(.10,.17,.15),(.24,.22,.19)])); b.rod((u,1.5+.4*(i%2),D-.5),(u,1.5+.4*(i%2),D-1.15),.07,3,(.42,.32,.12)); wheel(u,1.5+.4*(i%2),D-1.15,rn.uniform(.55,.8),RED,'d'); [b.box(u,h,D-.5,(r*2.7,.16,r*2.7),3,IRON) for h in (.5,3.3,5.6)]; b.box(u,2.95,D-1.0,(.62,.3,.03),12,(.42,.38,.28))      # red wheels: the lamps, street by street
-    for i in range(4): d=2.7+i*2.75; b.rod((-L/2+.6,0,d),(-L/2+.6,H,d),.3,3,(.10,.17,.15)); wheel(-L/2+1.35,1.5,d,.62,GRN,'u'); b.rod((-L/2+.6,1.5,d),(-L/2+1.35,1.5,d),.06,3,(.42,.32,.12))      # green wheels: the gates
+    for i in range(4): d=1.5+i*1.6; b.rod((-L/2+.6,0,d),(-L/2+.6,H,d),.3,3,(.10,.17,.15)); wheel(-L/2+1.35,1.5,d,.60,GRN,'u'); b.rod((-L/2+.6,1.5,d),(-L/2+1.35,1.5,d),.06,3,(.42,.32,.12))      # green wheels: the gates
     for h in (4.2,5.1,6.): b.rod((-L/2,h,D-1.3),(L/2,h,D-1.3),.16,3,rn.choice([(.24,.12,.08),(.16,.18,.17)]))
-    x_,y_,z_=b.p(-1.8,3.5,D-1.5); dress((x_,y_,z_),(1.,1.,.08),0,4,(1.,.25,.12),dist=dd,seed=10001); x_,y_,z_=b.p(-L/2+1.5,3.2,6.8); dress((x_,y_,z_),(2.,1.,.08),90,4,(.10,.9,.6),dist=dd,seed=10015)
-    for i in range(3): b.box(L/2-.35,1.+i*.9,4.+0*i,(.5,.05,4.4),12,(.20,.12,.07)); [b.box(L/2-.35,1.03+i*.9+.16,2.2+k*.31,(.32,.30,.05+rn.random()*.14),12,rn.choice(life.CARD+[(.10,.14,.20),(.24,.06,.05)])) for k in range(12)]      # her ledgers
-    u,d=1.4,5.2; b.rod((u,.70,d),(u,.74,d),.62,12,(.36,.20,.10)); b.rod((u,0,d),(u,.7,d),.06,12,(.24,.13,.07))              # a small table, laid for two
+    x_,y_,z_=b.p(-1.8,3.5,D-1.5); dress((x_,y_,z_),(1.,1.,.08),0,4,(1.,.25,.12),dist=dd,seed=10001); x_,y_,z_=b.p(-L/2+1.5,3.2,4.2); dress((x_,y_,z_),(2.,1.,.08),90,4,(.10,.9,.6),dist=dd,seed=10015)
+    for i in range(3): b.box(L/2-.35,1.+i*.9,3.6+0*i,(.5,.05,4.4),12,(.20,.12,.07)); [b.box(L/2-.35,1.03+i*.9+.16,1.8+k*.31,(.32,.30,.05+rn.random()*.14),12,rn.choice(life.CARD+[(.10,.14,.20),(.24,.06,.05)])) for k in range(12)]      # her ledgers
+    u,d=1.4,3.6; b.rod((u,.70,d),(u,.74,d),.62,12,(.36,.20,.10)); b.rod((u,0,d),(u,.7,d),.06,12,(.24,.13,.07))              # a small table, laid for two
     for e in (-1,1): b.ball(u+e*.34,.80,d+.05,(.085,.05,.085),12,(.62,.60,.54)); b.ball(u+e*.2,.765,d-.24,(.045,.035,.045),12,(.62,.60,.54)); b.rod((u+e*.42,.76,d-.2),(u+e*.42,.76,d+.16),.008,12,(.25,.12,.06)); life.stool(b,u+e*.95,d)
-    b.ball(u,.86,d+.2,(.13,.11,.13),3,(.46,.38,.16)); b.rod((u+.1,.87,d+.2),(u+.27,.95,d+.2),.02,3,(.46,.38,.16)); b.rod((u,H-.4,d),(u,2.4,d),.012,12,(.03,.03,.03)); b.rod((u,2.2,d),(u,2.4,d),.24,3,(.10,.24,.18)); b.ball(u,2.16,d,(.07,.07,.07),13,WARM,5.); b.lamp(u,2.,d,WARM,9.,14.); b.lamp(-4.6,4.4,8.,WARM,9.,16.); b.lamp(4.6,4.4,8.4,WARM,8.,16.); b.lamp(5.,4.6,3.,(1.,.55,.25),6.,12.); life.sitter(b,u+.95,d)
-    life.bucket(b,-6.4,1.2); life.gas(b,6.6,9.6); life.cat(b,-.6,4.); [b.ball(rn.uniform(-6,6),.004,rn.uniform(8,11),(.8,.022,.5),7,(.02,.02,.02)) for _ in range(3)]
+    b.ball(u,.86,d+.2,(.13,.11,.13),3,(.46,.38,.16)); b.rod((u+.1,.87,d+.2),(u+.27,.95,d+.2),.02,3,(.46,.38,.16)); b.rod((u,H-.4,d),(u,2.4,d),.012,12,(.03,.03,.03)); b.rod((u,2.2,d),(u,2.4,d),.24,3,(.10,.24,.18)); b.ball(u,2.16,d,(.07,.07,.07),13,WARM,5.); b.lamp(u,2.,d,WARM,9.,14.); b.lamp(-4.6,4.4,5.,WARM,9.,16.); b.lamp(4.6,4.4,5.4,WARM,8.,16.); b.lamp(5.,4.6,3.,(1.,.55,.25),6.,12.); life.sitter(b,u+.95,d)
+    life.bucket(b,-6.4,1.2); life.gas(b,6.6,6.4); life.cat(b,-.6,4.); [b.ball(rn.uniform(-6,6),.004,rn.uniform(4.6,6.4),(.8,.022,.5),7,(.02,.02,.02)) for _ in range(3)]
 
 # ---- M5: the mouth of the cable tunnel, high over Red Door; side story 10: the medicine store and its yard
 def cliff_mouth(N,k,s,y,dd,w=5.2,reach=4.6):
@@ -281,9 +285,9 @@ def med_store(s,y):
     dd=8; k='W'; face=None
     for e in (-1,1): at,yw=frame(k,s+e*4.2); hung(f'd.medyard{(e+1)//2}',at,yw,y,8.4,7.6,lambda u,h,e=e:inv(k,s+e*4.2+u,h),dd,fl=(2,(.16,.155,.15)))
     at,yw=frame(k,s); d=inv(k,s,y+1.); yd=Bay(lambda u,v:at(u,d+v),y,yw,dd,random.Random('med yard')); rn=yd.rn; r=Bay(lambda u,v:at(u,d-.4+v),y,yw,dd,random.Random('med store'))
-    cave(r,13.,3.6,8.4,(.25,.27,.26),'f',floor=(0,(.21,.22,.215))); [r.box(e*4.4,1.8,-.2,(4.6,3.6,.4),0,(.24,.26,.25)) for e in (-1,1)]; r.box(0,3.2,-.2,(4.4,.8,.4),0,(.24,.26,.25)); life.shutter(r,1.3,1.7,1.9,2.9,-.1); doorway(r,0,-.35,4.,2.9,(.30,.36,.36))
+    cave(r,13.,3.6,7.2,(.25,.27,.26),'f',floor=(0,(.21,.22,.215))); [r.box(e*4.4,1.8,-.2,(4.6,3.6,.4),0,(.24,.26,.25)) for e in (-1,1)]; r.box(0,3.2,-.2,(4.4,.8,.4),0,(.24,.26,.25)); life.shutter(r,1.3,1.7,1.9,2.9,-.1); doorway(r,0,-.35,4.,2.9,(.30,.36,.36))
     for q in range(5):                                                                                                       # racks in rows, white boxes with a red cross-bar, one lamp
-        for i in range(4): u=-5.4+q*2.7; r.box(u,.3+i*.8,5.2,(.7,.04,5.4),3,(.34,.36,.36)); [r.box(u,.32+i*.8+.17,2.8+v*.42,(.5,.34*rn.uniform(.7,1.),.34),12,rn.choice([(.52,.52,.49),(.48,.50,.48),(.40,.30,.18),(.16,.30,.28)])) for v in range(12) if rn.random()<.82]
+        for i in range(4): u=-5.4+q*2.7; r.box(u,.3+i*.8,4.5,(.7,.04,5.),3,(.34,.36,.36)); [r.box(u,.32+i*.8+.17,2.2+v*.42,(.5,.34*rn.uniform(.7,1.),.34),12,rn.choice([(.52,.52,.49),(.48,.50,.48),(.40,.30,.18),(.16,.30,.28)])) for v in range(12) if rn.random()<.82]
     r.box(-3.6,1.2,-.42,(.5,.5,.04),12,(.5,.05,.04)); r.box(4.4,2.4,-.42,(3.4,.36,.05),13,(.75,.95,.9),em=1.4)
     for u in (-3.,3.): r.box(u,3.4,3.6,(1.3,.06,.12),13,COLD,em=2.4); r.lamp(u,2.9,3.2,COLD,8.,14.)
     [yd.box(e*8.3,.55,-3.7,(.08,1.1,7.2),3,IRON) for e in (-1,1)]; yd.box(0,3.1,-1.5,(9.,.08,2.8),3,(.17,.22,.21)); [yd.box(-7.2+q*.9,1.1,-7.3,(.05,2.2,.05),3,IRON) for q in range(17)]; [yd.rod((-8.2,h,-7.3),(8.2,h,-7.3),.03,3,IRON) for h in (.3,1.2,2.2)]      # the yard: a high fence, a barrow, crates in rows, a brazier, the guard's stool

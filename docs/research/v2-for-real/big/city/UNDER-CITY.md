@@ -21,64 +21,103 @@ positions do not**: read those from `skeleton.py`.
 
 ### Counts in the repaired tester, 22 December, with a verdict beside each
 
-**These replace every other count on this page.** One build, every part tested
-by itself: own weight, full crowd, full typhoon (wind factor 1.00). A house
-drawn as one box counts with 1/1.8 of its strength (timber 1/1.6), a pin that
-holds like a clamp is refused, and every foot that only rests may slide at 0.6
-of its weight. Big blocks only.
+**These replace every other count on this page.** Every part tested by itself:
+own weight, full crowd, full typhoon (wind factor 1.00), `core.py` 30b28315. A
+house drawn as one box counts with 1/1.8 of its strength (timber 1/1.6), a pin
+that holds like a clamp is refused, and every foot that only rests may slide at
+0.6 of its weight. Big blocks only.
 
 **A 0 counts only with the verdict "True"**: every gust found its rest, and no
-lifted foot ended inside what it stood on. All rows below but the last have it.
-Tester A is `core.py` 52602131, tester B the newer 30b28315.
+lifted foot ended inside what it stood on. All rows below have it. "Hardest" is
+the place nearest to breaking; the aim is 85% or less.
 
 **A 0 here holds for that part standing alone.** In the joined city other parts
 can fall on it or take its hold away.
 
-| Part                                | Fell | Of    | Tester |
-|-------------------------------------|------|-------|--------|
-| Foundry south                       | 0    | 3,629 | A, B   |
-| Road on legs                        | 0    | 109   | B      |
-| Arched bridges                      | 0    | 134   | A, B   |
-| Hum Street, switch hall             | 0    | 2,077 | A      |
-| Sparrow Town south                  | 0    | 2,667 | A      |
-| Coffin Row                          | 0    | 2,079 | A      |
-| The Lid, Black Streets, shut gates  | 0    | 1,952 | A      |
-| Burial wall and stair, with court   | 0    | 664   | A      |
-| Riverside huts, flood doors         | 0    | 688   | A      |
-| First Station                       | 0    | 591   | A      |
-| Freight yard                        | 0    | 193   | A      |
-| Foundry gate without the railway    | 0    | 152   | A      |
-| Drowned Market                      | 0    | 60    | A      |
-| Medicine yard, cable tunnel's mouth | 0    | 49    | A      |
-| Chimneys and temples                | 0    | 39    | A      |
-| Pump pit, Auntie Kiu's block        | 0    | 30    | A      |
-| Red Door walls, terrace             | 0    | 968   | A      |
-| Red Door walls, terrace             | 4    | 968   | B      |
-| Sparrow Town east                   | 142  | 4,241 | A      |
-| Sparrow Town east                   | 1    | 4,241 | B      |
-| Temple Street, court, Kitchen Line  | 198  | 3,457 | A      |
-| Foundry west with the railway       | 232  | 8,130 | A      |
-| Thin towers and their small bridges | 35   | 1,019 | A      |
-| Bars over the river's mouth         | 9    | 48    | A, B   |
-| Plank homes                         | 6    | 706   | A      |
-| Red Door block and both neighbours  | refused | seven pins | |
+| Part                                | Fell | Of    | Hardest |
+|-------------------------------------|------|-------|---------|
+| Foundry south                       | 0    | 3,850 | 82%     |
+| Sparrow Town south                  | 0    | 3,368 | 95%     |
+| Sparrow Town east                   | Sparrow Town east                   | 0    | 5,175 | 99%     |
+| Red Door block, both neighbours     | 0    | 2,625 | 86%     |
+| Coffin Row                          | 0    | 2,183 | 82%     |
+| Hum Street, switch hall             | 0    | 2,161 | 86%     |
+| The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
+| Red Door walls, terrace             | 0    | 1,083 | 88%     |
+| Riverside, flood doors, south edge  | Riverside, flood doors, south edge  | 0    | 899   | < 60%   |
+| Burial wall and stair, with court   | 0    | 663   | 92%     |
+| Five terraces of small homes        | 0    | 2,158 | 61%     |
+| First Station                       | 0    | 603   | < 60%   |
+| Freight yard                        | 0    | 193   | 65%     |
+| Foundry gate without the railway    | 0    | 152   | 84%     |
+| Arched bridges                      | 0    | 134   | 80%     |
+| Road on legs                        | Road on legs                        | 0    | 104   | 64%     |
+| Drowned Market                      | 0    | 96    | < 60%   |
+| Medicine yard, cable tunnel's mouth | 0    | 49    | < 60%   |
+| Bars over the river's mouth         | 0    | 49    | 96%     |
+| Chimneys and temples                | 0    | 38    | 64%     |
+| Pump pit, Auntie Kiu's block        | 0    | 30    | 73%     |
+| First stair in the rock             | First stair in the rock             | not  | run yet |        |
+| Plank homes                         | Plank homes                         | 0    | 694   | 67%     |
+| Thin towers and their small bridges | 35   | 1,019 | falls   |
+| Temple Street, court, Kitchen Line  | 220  | 3,773 | falls   |
+| Foundry west with the old railway   | 227  | 8,130 | falls   |
 
 What falls, and why:
 
-- **Red Door walls.** Two boxes of homes in the wall behind the terrace shear
-  through, at 113%. Only in the newer tester.
-- **Sparrow Town east.** One box of homes at the foot of the wall, 124%. In the
-  older tester a hung street at the top let go of the rock too. The hill behind
-  one of its beams isn't whole there.
 - **Temple Street.** One house, `d.tem0`, 15 m long and 70 m high, with no
-  neighbour to lean on along the street.
-- **Foundry west.** The railway's leg E1 breaks first.
+  neighbour to lean on along the street. It takes two houses of the Kitchen
+  Line with it. The mend is worked out and waits for the owner, see below.
+- **Foundry west.** The railway's legs W1 and E1 give way under the track. The
+  railway's own mend is in the joined city; this row has not been run with it.
 - **Thin towers.** Small bridges over gaps of less than about 5 m lose their
-  hold.
-- **Bars.** The outermost bar and its post, which is 20 m high.
-- **Plank homes.** Two stacks three boxes high and only 1.5 to 1.7 m wide.
-- **Red Door block.** Seven floors lay on the lintels of the new windows as if
-  clamped. The block over its cistern has not been tested yet.
+  hold. That mend waits for the owner too.
+
+**One kind of break is harsher than the truth.** With wind or a one-sided crowd
+a dry joint can hand over more push in the first sum than it could really pass
+on. Such a break is written down with its number, and nothing is made thicker
+only for that: a box of homes at the foot of Sparrow Town (124%) and one hung
+street (111%, it carries once at rest). A box of homes
+over 9 m tall is now two houses, one on the other, each with its own floor. No
+such box breaks since then.
+
+**What is drawn is what weighs and holds.** The Lid's arches, the Red Door
+block's walls and floors, the station's trestles, the struts of the two yards
+and the outer bars were tested lighter or stronger than they were drawn. They
+are now tested as drawn. A steel prop is drawn up to its concrete block and no
+further.
+
+**Every bolted foot carries its number of bars**, from the forces of the joined
+city c0908e8c. 14 bars 4.2 m deep behind the props of the switch hall and the
+last street, 11 of 3.5 m in the court and Temple Street's back row, 12 of 3 m in
+the hung Red Door wall, 7 of 3 m behind every other prop, 6 to 8 of 1.5 m under
+a strut. The beams of the hung streets go 3.6 m into the rock. That the rock
+takes 35 kPa on a cone is an assumption of ours.
+
+### Ways to the hung streets
+
+Most homes on the sheer walls could not be reached: the streets hung there and
+nothing led to them. The rule now, tried on one wall first (Sparrow Town, s 742
+to 800):
+
+- **A street climbs and falls by steps of 0.45 m at most**, so that one walks it
+  from end to end. The lengths used to lie up to 5.6 m apart, with ladders.
+- **One stair per wall is cut in the rock behind the streets.** It opens on
+  every street through a passage 1.3 m wide between two homes. Steps are 15 to
+  17 cm high, with a landing at every turn. One home per street gives way: 14 on
+  the first wall, for about 250 that get a way in.
+- **Two passages lead from it to the big wall stairs**, at -100.5 and -48.33,
+  and come out at the back of their landings. They keep 5 m of rock behind the
+  walls of those stairs.
+
+The same is drawn and switched off for 17 more walls (`WAYS=2`). Coffin Row's
+plank roads follow the same step rule already.
+
+### The south edge
+
+The flat floor at -186 along the south edge was bare and showed from outside.
+Low houses of 9 to 24 m stand there now, with lanes, yards, sheds and tanks. On
+the east side the thin towers leave little room, so few of them are there.
 
 **The road on legs is a hollow box**: top 30 cm, bottom 25, two webs of 35, with
 cross walls 11 kN/m3 over its whole outline. As a solid slab 1.8 m thick its
@@ -105,6 +144,16 @@ thick in each of the three gaps. By hand: 20 degrees more make a deck of 32 m
 6 mm longer. Shared by three strips of rubber (5 MPa stiff) that is 3.4 MN more
 push, and with the 2.8 MN about 0.65 MPa on the slab's end. In the test the
 lengths simply touch.
+
+**The link from the road to the gorge stair** stands on one pier between the
+road and the stair's street. Its head reaches out over the street in two steps.
+On four thin posts it swayed over. A steel plate covers the slanted joint.
+
+**The First Station's three wheels** hang on real axles between two rows of
+piers, 1,410 kN each with their paddles. Its roof carries 11 m of rock and 180
+kPa from river, houses and stairs. No other room in the rock is 8 m wide or more
+without a pillar in it: the valve hall is now 7.8 m deep, the guard post 7.6 m
+wide, the medicine store 7.2 m deep.
 
 **The Red Door block with real walls.** Six cross walls and a stair core stand
 on the rock, and the floors lie from wall to wall on a hinge. The fronts carry
@@ -344,14 +393,13 @@ within 25 m of a point.
 
 ### What to do next, in order
 
-1. **All counts again** with the leaning rule of `core.py` 65e525fe, the hardest
-   first. Foundry west together with the railway and the main tower.
-2. **Homes on bare rock.** 610 free places of 8.4 by 7 m were measured on the two
-   walls. `terraces.py` draws streets with small homes there, each block with its
-   own stair, and a block is switched on only when a test has seen it stand.
+1. **Walk the first wall** with its stair in the rock. If it can be walked, the
+   other 17 walls, then Coffin Row's own stairs.
+2. **Everything over 85%** gets a little more hold: Sparrow Town's hung streets
+   and props, the last street's props, the burial court, the outer bars.
 3. **The three mends** above, once they are allowed.
-4. **Small ones:** the outermost bar over the river's mouth, two stacks of plank
-   homes, `d.line1.foot1`, which stands 41% over an edge.
+4. **The station's hall:** the way in from high up, the telephone, and the
+   supper hall behind the wooden wall, whose shell the skeleton draws.
 5. **On foot.** Walk every street with the real body: the burial stair, the quay,
    the ways between the districts.
 6. **Light** at street level, and pictures of every district, looked at.
@@ -470,8 +518,11 @@ of 22 December. A home is counted as the upper city counts it.
 | First Station  | Keyhole | -246 to -187 | 0     | 10–12  | Captain Yip  |
 | Sparrow Town   | Ladder  | -186 to -12  | 1,774 | 13–15  | Szeto        |
 
-That is 7,886 homes by district; counted by who drew them it is 8,056. The rest
-lies on the edges, above -12 m or in places without a district. The Black Streets
+This table is from the morning of 22 December, before the terraces and the
+south edge: 7,886 homes by district, 8,056 by who drew them; the rest lay on the
+edges, above -12 m or in places without a district. **Now it is 8,979 by who
+drew them**, 266 of them on terraces and 162 on the south edge. The table by
+district follows with the next joined city. The Black Streets
 have homes behind their doors that are drawn and not counted, because they are
 cut into the rock.
 
@@ -771,8 +822,9 @@ district, so one word switches it.
 - **The First Station's roof** had to get thicker. The first design (deck 5 m,
   piers 10 m apart) passed at twice its load only when the model was cut into
   big blocks. Cut finer, it fell. The new one (deck 6 m, piers every 8.5 m)
-  stands at twice at every block size tried. The load is 11 m of rock and 120
-  kPa of water or homes. The rock is counted only as weight.
+  stands at twice at every block size tried. That was with 11 m of rock and 120
+  kPa of water or homes. The model of today carries 180 kPa, at normal load. The
+  rock is counted only as weight.
 - **If the station loses a pier,** it stands at normal load every time. At twice
   its load, the first design fell in 18 of 24 tests and the new one in 4 of 9.
   So one lost pier is safe, but it uses up the spare strength.
