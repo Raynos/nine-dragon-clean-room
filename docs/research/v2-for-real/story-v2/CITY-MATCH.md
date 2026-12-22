@@ -1,0 +1,269 @@
+# The missions against the city
+
+Every place in the twenty missions, and where the city puts it.
+
+- **Where** is metres above or below the start, then x and z if the skeleton
+  gives them. The start is 0.
+- **Gave way.** *Mission:* the mission file is already changed. *City:* the
+  model has to add it or move it. *Both:* some of each. *Neither:* they agreed.
+- **The rule.** The city wins on what can stand, on distances and on glides. The
+  mission keeps what the scene means.
+- **A full glide drops about 52 m.** A fall of more than 25 m kills, unless an
+  awning, a net or deep water breaks it.
+
+The positions come from `big/city/SKELETON.md`, `big/city/UPPER.md` and
+`big/city/UNDER-CITY.md`. Where two of them differ on the upper city, UPPER.md
+is the newer. The numbers were read, not measured in the model.
+
+| In    | Place           | District      | Where         | Which gave way     |
+|-------|-----------------|---------------|---------------|--------------------|
+| M1    | The cable car   | over the      | +15 to +20    | Mission. The car   |
+|       |                 | gorge         |               | comes in low over  |
+|       |                 |               |               | the market's roofs |
+| M1    | Tao lands       | Night Market  | -24, hall     | Neither. A fall of |
+|       |                 |               | floor         | about 40 m, broken |
+|       |                 |               |               | by three signs and |
+|       |                 |               |               | a tank             |
+| M1    | The market      | Night Market  | -24 and -39   | Mission. It is on  |
+|       |                 |               |               | a spur of rock     |
+|       |                 |               |               | under the start    |
+| M2    | The wall Yun    | Night Market, | -24 to +28    | Neither            |
+|       | climbs          | east wall     |               |                    |
+| M2    | The station,    | Station Road  | +28, east     | Neither            |
+|       | the 6:10        |               | side          |                    |
+| M2    | The viaduct,    | Kitchen Line  | +28, west     | Neither            |
+|       | the block of    |               | bowl          |                    |
+|       | flats           |               |               |                    |
+| M2    | The long bend   | west cliff    | +28, inside   | Mission. The line  |
+|       |                 |               | the rock      | in the open is     |
+|       |                 |               |               | straight. The bend |
+|       |                 |               |               | is a tunnel        |
+| M2    | The terminus    | Night Market  | in the spur   | City. It needs a   |
+|       |                 |               |               | platform in the    |
+|       |                 |               |               | rock behind the    |
+|       |                 |               |               | market             |
+| M3    | The stair       | Red Door      | -8 to -58;    | Mission. The       |
+|       | street, the red |               | 173, 39       | theatre stands on  |
+|       | door            |               |               | a shelf, not a     |
+|       |                 |               |               | ridge              |
+| M3    | The old stair   | Red Door      | inside the    | City. It needs a   |
+|       |                 |               | east cliff    | stair behind the   |
+|       |                 |               |               | theatre            |
+| M3    | The first       | Black Streets | foot of the   | City. The slot is  |
+|       | sealed gate,    |               | east cliff    | 240 m to the west, |
+|       | one dark street |               |               | so one dark end of |
+|       |                 |               |               | it has to reach    |
+|       |                 |               |               | here               |
+| M4    | The glide to    | Red Door to   | -8 to -147    | Mission. Too deep  |
+|       | the hall        | Drowned       |               | for one glide. Now |
+|       |                 | Market        |               | four, by three     |
+|       |                 |               |               | footbridges        |
+| M4    | The flooded     | Drowned       | -186 to -147; | Neither. It is the |
+|       | hall            | Market        | 120, 140      | foot of the Drum   |
+| M4    | The theatre     | Red Door      | -58           | Neither            |
+|       | door            |               |               |                    |
+| M5    | The cable       | Hum Street    | east gorge    | Neither            |
+|       | galleries, the  |               |               |                    |
+|       | switch hall     |               |               |                    |
+| M5    | The way back to | Red Door      | -30 or        | City. The tunnel's |
+|       | the steps       |               | higher, to    | mouth must be      |
+|       |                 |               | -58           | above -30          |
+| M5    | The roof, and   | Red Door      | -8. Floor 40  | Neither. About 70  |
+|       | the view of     |               | is at +121    | m apart            |
+|       | Bo's window     |               |               |                    |
+| M6    | The block that  | Red Door      | 24 x 14 m, 18 | Mission. It leans  |
+|       | falls           |               | floors        | on its neighbour   |
+|       |                 |               |               | at 14 degrees and  |
+|       |                 |               |               | the last four      |
+|       |                 |               |               | floors make the    |
+|       |                 |               |               | heap               |
+| M7    | The heap        | Red Door      | 10 to 11 m    | Neither            |
+|       |                 |               | high          |                    |
+| M7    | The company     | east cliff    | -50 to +145   | City. It has to    |
+|       | lift            |               |               | stand 12 to 15 m   |
+|       |                 |               |               | from the heap      |
+| M7    | The changing    | east cliff    | +145          | City. A staff room |
+|       | room            |               |               | at the top of the  |
+|       |                 |               |               | lift               |
+| M7    | The way home    | east cliff to | +145 to -58   | Both. Four glides  |
+|       |                 | Red Door      |               | now. The city      |
+|       |                 |               |               | keeps three roofs  |
+|       |                 |               |               | clear, at about    |
+|       |                 |               |               | +95, +44 and -7    |
+| M7 on | Kang's door     | Red Door      | -58, top of   | City. Floor 40     |
+|       | frame           |               | the steps     | must be in sight   |
+|       |                 |               |               | from it            |
+| M8    | Temple Street,  | Temple Street | west bowl,    | Neither            |
+|       | the burial wall |               | -140          |                    |
+| M8    | The show in the | Red Door      | -58           | Neither            |
+|       | street          |               |               |                    |
+| M8    | The burial      | Temple Street | inside the    | Mission. The       |
+|       | stair           |               | west cliff    | sledge goes round  |
+|       |                 |               |               | and round inside   |
+|       |                 |               |               | the rock           |
+| M9    | The last        | Riverside     | -140 to -160  | Neither. It stands |
+|       | street, the cup |               |               | on top of the gate |
+|       |                 |               |               | foundry            |
+| M9    | The balcony     | Riverside     | -140, floor   | Neither            |
+|       |                 |               | at -186       |                    |
+| M10   | The foundry,    | The Foundry   | -186          | Neither            |
+|       | the yard        |               |               |                    |
+| M10   | The gate        | The Foundry   | -101, 24; 20  | Mission. A short   |
+|       |                 |               | x 14 m        | tunnel behind it,  |
+|       |                 |               |               | with a steel door  |
+|       |                 |               |               | at the far end     |
+| M11   | Behind the      | Riverside     | -186          | Neither. The       |
+|       | gate, the pump  |               |               | second foundry is  |
+|       | pit             |               |               | on the lip of the  |
+|       |                 |               |               | fall               |
+| M11   | Auntie Kiu's    | Riverside     | -186          | City. It stands    |
+|       | block           |               |               | between the gate   |
+|       |                 |               |               | and the queue      |
+| M11   | The drains, the | under         | -186 to -240  | City. A shaft of   |
+|       | hoist shaft     | Riverside     |               | 40 m with rungs,   |
+|       |                 |               |               | and one iron door  |
+| M11   | The dry stair   | under         | above -240    | City               |
+|       |                 | Riverside     |               |                    |
+| M12   | The nave, the   | First Station | -203 to -240; | Mission. The piers |
+|       | walkway, the    |               | 106 m long    | are as thick as a  |
+|       | wheels          |               |               | room, not a house  |
+| M12   | The cable shaft | First Station | -240 to the   | City. It has to    |
+|       |                 |               | roof          | come out under the |
+|       |                 |               |               | tower at +240      |
+| M13   | The climb by    | First Station | -240 to -186; | Both. Two ledges,  |
+|       | the fall        |               | -66, 17       | at -222 and -204.  |
+|       |                 |               |               | The bars at the    |
+|       |                 |               |               | top have a door    |
+| M13   | The shaft, the  | Riverside     | -186 up       | City. This shaft   |
+|       | guard post      |               |               | is the only way    |
+|       |                 |               |               | up. The lip is     |
+|       |                 |               |               | shut on every side |
+| M13   | The great       | Goodnight     | +60 to +83    | Neither            |
+|       | screen          | Bridge        |               |                    |
+| M13   | The crowd       | under the     | 0 and -39     | Neither            |
+|       |                 | bridge        |               |                    |
+| M13   | The studio      | Goodnight     | +95           | Neither            |
+|       |                 | Bridge        |               |                    |
+| M13   | The long way    | across the    | +95 to -58    | Mission. 150 m is  |
+|       | down            | valley        |               | four glides: +45,  |
+|       |                 |               |               | 0, -39, -58        |
+| M13   | The valve hall  | Night Market  | behind the    | City. It isn't in  |
+|       |                 |               | market, -39   | the model yet      |
+| M14   | The ring of     | White Wards   | 0 to +129     | Neither            |
+|       | clinics         |               |               |                    |
+| M14   | The white room  | White Wards   | +106 to +129  | Neither            |
+| M14   | Zhen's roof     | across the    | in sight of   | City. One bare     |
+|       |                 | way           | the ward      | roof               |
+| M15   | The square      | Dragon Gate   | 0             | Neither            |
+|       |                 | Square        |               |                    |
+| M15   | The village     | Hanging       | +84 to +140,  | Mission. The       |
+|       |                 | Village       | west cliff    | houses stand on    |
+|       |                 |               |               | ledges and legs,   |
+|       |                 |               |               | and four ropes     |
+|       |                 |               |               | hold the legs      |
+| M15   | The palace      | The Carp      | +75, on       | Neither            |
+|       |                 |               | arches        |                    |
+| M15   | The cold ledge, | under the     | +56, and up   | Mission. The duct  |
+|       | the warm duct   | Carp          | the cliff     | goes up the bare   |
+|       |                 |               |               | cliff, to the      |
+|       |                 |               |               | beach              |
+| M15   | The lift with   | over the      | to +162       | City. A second     |
+|       | Yun and Fei     | valley        |               | wire beside engine |
+|       |                 |               |               | 4's cable          |
+| M16   | The ridge       | Kite Roofs    | +172; 60 x 3  | Neither. Engine 4  |
+|       |                 |               | m             | is at its south    |
+|       |                 |               |               | end, on a mast of  |
+|       |                 |               |               | its own            |
+| M16   | The cable       | Kite Roofs to | 370 m long    | Mission. It runs   |
+|       |                 | the west      |               | down to a bare     |
+|       |                 | cliff         |               | cliff, not to a    |
+|       |                 |               |               | tower              |
+| M16   | The steel door, | west cliff    | +112; 38 x 48 | Both. It is a hall |
+|       | the beach       |               | x 24 m        | in the rock. One   |
+|       |                 |               |               | lamp on four       |
+|       |                 |               |               | chains, with a     |
+|       |                 |               |               | hand wheel. The    |
+|       |                 |               |               | city changes its   |
+|       |                 |               |               | lamps to match     |
+| M16   | Mr Tse's supper | the same hall | +112          | Mission            |
+| M16   | Counting the    | west cliff, a | over the      | Mission. He walks  |
+|       | windows         | ledge         | great bridge  | back to her, over  |
+|       |                 |               |               | the bridge         |
+| M17   | The tower's     | Four Towers   | +80 up; x 150 | Neither            |
+|       | outside         |               |               |                    |
+| M17   | The ballroom    | Four Towers   | +162; 35 m    | Neither            |
+|       |                 |               | across        |                    |
+| M17   | The cells       | Four Towers   | +145          | Neither            |
+| M17   | The footbridge  | Cloud Gardens | +162; 2 x 25  | Mission. Fifty     |
+|       |                 |               | m             | metres, not longer |
+| M17   | The still pool, | Cloud Gardens | +172          | Neither            |
+|       | the last lawn   |               |               |                    |
+| M18   | The New Tower   | New Tower     | 0 to +215, 70 | Neither. Its rooms |
+|       |                 |               | floors        | may repeat, there  |
+|       |                 |               |               | only               |
+| M18   | Bo's room       | New Tower     | floor 40,     | Neither            |
+|       |                 |               | +121          |                    |
+| M19   | The train down  | Station Road  | +28 down      | Mission. It leaves |
+|       |                 | to the market |               | a shed in the east |
+|       |                 |               |               | cliff and ends at  |
+|       |                 |               |               | the terminus       |
+| M19   | The six lit     | Night Market  | -39           | Neither            |
+|       | streets, the    |               |               |                    |
+|       | valve hall      |               |               |                    |
+| M19   | Foreman Wu's    | market to the | long stair,   | Mission. No line   |
+|       | way down        | station       | pump shaft    | runs as low as the |
+|       |                 |               |               | welded gate        |
+| M19   | The water main  | great bridge  | to +88        | Both. The tank is  |
+|       |                 |               |               | above the rim. The |
+|       |                 |               |               | pipe comes down    |
+|       |                 |               |               | inside the cliff   |
+|       |                 |               |               | and past the foot  |
+|       |                 |               |               | of the bridge      |
+| M19   | The storm doors | under the     | just below 0  | City. They aren't  |
+|       |                 | square        |               | in the model yet   |
+| M19   | The stage       | Goodnight     | +95           | Neither            |
+|       |                 | Bridge        |               |                    |
+| M20   | The last street | Last Stair    | +150          | Neither            |
+| M20   | The stairs, the | Last Stair    | +150 to +240  | Neither            |
+|       | two landings    |               |               |                    |
+| M20   | The highest     | Last Stair    | about +240;   | Neither            |
+|       | roof, the       |               | -194, -140    |                    |
+|       | switch house    |               |               |                    |
+| M20   | The ten engines | Engine Row    | +200          | Neither. Engine 4  |
+|       |                 |               |               | stands apart, on   |
+|       |                 |               |               | the kite ridge     |
+
+## What the city still owes
+
+In the order the player meets them.
+
+1. **A platform in the rock behind the market** (M2, M19), a train shed inside
+   the east cliff (M19), and one bend inside the west cliff (M2).
+2. **One shut gate and a dark street** at the foot of the east cliff (M3).
+3. **The company lift by the Red Door,** from about -50 to +145, with a staff
+   room at the top, and three clear roofs under it for the way home (M7).
+4. **A clear line from Kang's door frame to floor 40** (M5 to M15).
+5. **The drains:** a hoist shaft, one iron door and a dry stair (M11).
+6. **One way up from the river, and only one:** the pump shaft. The flood doors
+   and the foundry shut every other side of the lip (M11 to M13).
+7. **The bars at the top of the fall,** with a door in them (M13).
+8. **The valve hall,** with its small table (M13, M19).
+9. **Ropes from the cliff top to the legs of the village** (M15).
+10. **A second wire** beside engine 4's cable, for the lift cars (M15).
+11. **One lamp in the beach hall.** The model has a ring of them. It wants one,
+    as big as a house, on four chains, with a hand wheel to let it down (M16).
+12. **The water main:** a tank above the rim, a shaft in the cliff, a pipe under
+    the street and grilles at the bridge (M19).
+13. **Storm doors** just under the start square (M9, M19, M20).
+
+## Train rides
+
+The line in the open is 404 m long. That is under half a minute at a train's
+speed, and M2 needs about six. Either the ride goes round more than once, or the
+flats go by more slowly than they should. That is for whoever builds it.
+
+## Places in the side stories with no home yet
+
+The freight yard and the edge gate (23), the medicine store (10), the records
+hall (12), the front hall with the complaints desk (30), the gallery of the
+seven doors (1), and the riggers' tower (18). None of them holds up a mission.
