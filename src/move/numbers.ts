@@ -93,6 +93,7 @@ export const MOVES = {
 
   // ---- water
   swimSpeed: start(2.4, 'm/s', 'a man in a coat'),
+  swimOut: start(2, 'm', 'the highest bank over the water he gets out at: he throws himself up it. The city has 1.3 m'),
   swimUnder: start(1.1, 's', 'he stays down after a long fall, before he comes up'),
   swimDeep: start(1.35, 'm', 'feet this far under the top while he swims'),
 

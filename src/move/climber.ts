@@ -269,17 +269,20 @@ export class Climber extends Mover {
       const a = (i * Math.PI) / 8, c = phys.cast(p.x, p.y + y, p.z, Math.sin(a), 0, Math.cos(a), M.bodyRadius + 0.1);
       if (c && c.t < near) { near = c.t; x = -Math.sin(a); z = -Math.cos(a); }
     }
-    if (near === Infinity) return null;
-    const by = M.bodyRadius + 0.04 - near;
+    // (it touched no more than his skin, and nothing is under him: on he falls)
+    if (near === Infinity) return { x: 0, y: 0, z: 0 };
+    const by = Math.max(0.01, M.bodyRadius + 0.04 - near);
     // (no room on the other side: then it is the floor he has)
-    if (by <= 0 || phys.sweepBall(M.bodyRadius - 0.02, p.x, p.y + M.bodyRadius + 0.3, p.z, x, 0, z, by + 0.02) < by) return null;
+    if (phys.sweepBall(M.bodyRadius - 0.02, p.x, p.y + M.bodyRadius + 0.3, p.z, x, 0, z, by + 0.02) < by) return null;
     return { x: x * by, y: 0, z: z * by };
   }
   private slidePast(out: Vec, v: Vec, jumps: number): void {
     const p = this.pos;
     p.x += out.x; p.z += out.z; this.grounded = false; this.coyote = 0; this.airJumps = jumps;
+    // (and down, as far as he falls in a tick: pushed towards it he would hang in the air beside it, set out and pushed in again)
+    const down = -v.y * DT; if (down > 0) p.y -= Math.max(0, freeWay(this.place.phys, p, 0, -1, 0, down) - 0.01);
     // (the speed that would take him back on to it is gone)
-    const l = Math.hypot(out.x, out.z), into = Math.min(0, (v.x * out.x + v.z * out.z) / l);
+    const l = Math.hypot(out.x, out.z) || 1, into = Math.min(0, (v.x * out.x + v.z * out.z) / l);
     this.setVel(v.x - (out.x / l) * into, v.y, v.z - (out.z / l) * into);
     this.place.phys.teleport(this.cap, p.x, p.y + this.middle, p.z);
   }
@@ -853,8 +856,8 @@ export class Climber extends Mover {
     const l = Math.hypot(x, z);
     if (l > 0.1) this.face(x / l, z / l, 6);
     if (l < 0.1 || p.y < w.top - N.swimDeep - 0.5) return;
-    const lip = findLip(this.place.phys, p, x / l, z / l, N.handLow, N.handReach, N.handOut);
-    if (lip?.stand && lip.y > w.top - 0.3) { this.water = null; this.lip = lip; this.facing = Math.atan2(-lip.nx, -lip.nz); this.setVel(0, 0, 0); this.goOver(N.mantleTime * 1.4); this.tell({ type: 'catch', wrench: false }); }
+    const lip = findLip(this.place.phys, p, x / l, z / l, N.handLow, w.top + N.swimOut - p.y, N.handOut);
+    if (lip?.stand && lip.y > w.top - 0.3) { this.water = null; this.lip = lip; this.facing = Math.atan2(-lip.nx, -lip.nz); this.setVel(0, 0, 0); this.goOver(N.mantleTime * (1.4 + 0.5 * Math.max(0, lip.y - w.top - 0.6))); this.tell({ type: 'catch', wrench: false }); }
   }
   private wayOut(w: Water): { x: number; z: number } {
     const p = this.pos;

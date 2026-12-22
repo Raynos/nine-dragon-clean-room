@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { clamp as within } from '../core/rng';
 import { Fn, cameraPosition, float, floor, fract, hash, instanceIndex, length, max, mix, mrt, normalize, positionGeometry, positionWorld, sin, smoothstep, step, uniform, vec2, vec3, vec4 } from '../look/tsl';
+import type { Water } from './catches';
 import type { Climber } from './climber';
 import { N as MOVE } from './numbers';
 
@@ -10,6 +11,8 @@ import { N as MOVE } from './numbers';
 type N = any;
 /** seconds until the last ring is gone, and how fast they run (m/s) */
 const LONG = 4.5, RUNS = 2.6;
+/** so many stretches of water the rings may run over */
+const STRETCHES = 4;
 const DROPS = 620, MIST = 44, BUBBLES = 70;
 
 export class Splash {
@@ -20,6 +23,8 @@ export class Splash {
   private readonly t = uniform(1e3); private readonly hard = uniform(1);
   private readonly at = uniform(new THREE.Vector3(0, -1e4, 0)); private readonly him = uniform(new THREE.Vector2()); private readonly down = uniform(0);
   private seen: Climber['plunge'] = null;
+  /** the waters the rings run on: middle and half sizes, and how each is turned (sine, cosine). They end at the banks */
+  private readonly over = Array.from({ length: STRETCHES }, () => ({ box: uniform(new THREE.Vector4(0, 0, -1, -1)) as N, turn: uniform(new THREE.Vector2(0, 1)) as N }));
   /** drawn a few times where nobody sees it, so that its shaders are there when he hits */
   private warm = 4;
   private readonly speeds = new Map<THREE.Material, N>();
@@ -35,7 +40,7 @@ export class Splash {
   update(dt: number, h: Climber): void {
     const p = h.plunge;
     if (p && p !== this.seen) {
-      const hard = within(p.drop / 60, 0.12, 1); this.t.value = 0; this.hard.value = hard; (this.at.value as THREE.Vector3).set(p.at.x, p.at.y, p.at.z); this.onHit?.(p.at.x, p.at.z, hard);
+      const hard = within(p.drop / 60, 0.12, 1); this.t.value = 0; this.hard.value = hard; (this.at.value as THREE.Vector3).set(p.at.x, p.at.y, p.at.z); this.onHit?.(p.at.x, p.at.z, hard); this.spread(p.at, h.catches.waters);
     } else this.t.value += dt;
     this.seen = p;
     (this.him.value as THREE.Vector2).set(h.pos.x, h.pos.z);
@@ -43,6 +48,11 @@ export class Splash {
     const on = this.t.value < LONG || this.warm-- > 0; for (const m of this.meshes) m.visible = on && !(this.onHit && m.name === 'Splash rings');
   }
 
+  private spread(at: { x: number; y: number; z: number }, waters: readonly Water[]): void {
+    const far = (w: Water) => Math.hypot((w.x0 + w.x1) / 2 - at.x, (w.z0 + w.z1) / 2 - at.z) - Math.hypot(w.x1 - w.x0, w.z1 - w.z0) / 2;
+    const near = waters.filter((w) => Math.abs(w.top - at.y) < 0.3 && far(w) < LONG * RUNS).sort((a, b) => far(a) - far(b));
+    this.over.forEach((o, i) => { const w = near[i]; if (!w) { o.box.value.set(0, 0, -1, -1); return; } o.box.value.set((w.x0 + w.x1) / 2, (w.z0 + w.z1) / 2, (w.x1 - w.x0) / 2, (w.z1 - w.z0) / 2); o.turn.value.set(Math.sin(w.yaw ?? 0), Math.cos(w.yaw ?? 0)); });
+  }
   /** a quad at `p` that faces the lens */
   private facing(p: N, wide: N, high: N): N {
     const off: N = p.sub(cameraPosition), side: N = normalize(vec3(off.z.negate(), 0, off.x).add(vec3(1e-4, 0, 0))), top: N = normalize(vec3(side.z.mul(off.y).negate(), side.z.mul(off.x).sub(side.x.mul(off.z)), side.x.mul(off.y)));
@@ -88,7 +98,9 @@ export class Splash {
       const blot: N = sin(p.x.mul(5.1).add(sin(p.y.mul(3.7)).mul(2))).mul(sin(p.y.mul(6.3).add(sin(p.x.mul(4.3).add(t)).mul(2)))).mul(0.5).add(0.5).mul(sin(p.x.mul(13).add(p.y.mul(9))).mul(0.18).add(0.82));
       const fine: N = sin(p.x.mul(23).add(sin(p.y.mul(17)).mul(1.7))).mul(sin(p.y.mul(29).add(sin(p.x.mul(19)).mul(1.9)))).mul(0.5).add(0.5);
       const foam: N = smoothstep(0, 0.3, blot.mul(0.55).add(fine.mul(0.45)).sub(t.mul(0.24)).sub(r.mul(0.3)).add(0.16)).mul(smoothstep(t.mul(0.7).add(1.3), t.mul(0.5).add(0.5), r)).mul(0.55);
-      return max(ring, foam).mul((this.hard as N).mul(0.7).add(0.3)).mul(step(t, LONG));
+      let on: N = float(0);
+      for (const { box, turn } of this.over) { const d: N = positionWorld.xz.sub(box.xy), x: N = d.x.mul(turn.y).sub(d.y.mul(turn.x)), z: N = d.x.mul(turn.x).add(d.y.mul(turn.y)); on = max(on, step(x.abs(), box.z).mul(step(z.abs(), box.w))); }
+      return max(ring, foam).mul(on).mul((this.hard as N).mul(0.7).add(0.3)).mul(step(t, LONG));
     })();
     return m;
   }

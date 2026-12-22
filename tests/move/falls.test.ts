@@ -2,6 +2,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
+import { Rng } from '../../src/core/rng';
 import { M } from '../../src/metrics';
 import { Back } from '../../src/move/back';
 import { Catches } from '../../src/move/catches';
@@ -148,6 +149,22 @@ describe('what saves him, from 60, 120 and 250 m', () => {
       h.remove();
     }
   });
+  it('nor does one that touches no more than his skin: 500 falls at speed, close by an edge and a corner', async () => {
+    const rng = new Rng(61), place = await bare([floor(0), box(-5, 19, 0, 5, 1, 10), box(12, 19, 0, 3, 1, 3)]), wrong: string[] = [], stuck: number[] = []; let deaths = 0;
+    for (let k = 0; k < 500; k++) {
+      // past the edge at x = 0, or the corner at 9, 3: his side is between 6 cm on it and 6 cm beside it as he passes
+      const vx = rng.range(-8, 8), vz = rng.range(-8, 8), off = M.bodyRadius + rng.range(-0.06, 0.06), a = rng.range(0, 1.57), at = k % 2 ? { x: 9 - Math.cos(a) * off, z: 3 + Math.sin(a) * off } : { x: off, z: 0 };
+      const h = new Hands(place, { x: 40, y: 1, z: 40 }, {}, 0), { hero } = h; hero.umbrella = false;
+      hero.teleport({ x: at.x - vx / 2, y: 35 + rng.range(-0.4, 0.4), z: at.z - vz / 2 }); hero.fall.held(70);
+      const over = () => hero.dead || hero.pos.y < 16 || hero.st === 'hang' || hero.st === 'mantle';
+      for (let i = 0; i < 80 && !over(); i++) { hero.vel.x = vx; hero.vel.z = vz; if (hero.pos.y > 20.5) hero.vel.y = -30; h.tick(); }
+      if (!over()) stuck.push(k);
+      if (hero.dead) { deaths++; const p = hero.pos; if (place.phys.sweepBall(0.24, p.x, p.y + 0.34, p.z, 0, -1, 0, 0.5) >= 0.5) wrong.push(`${k} at ${p.x.toFixed(2)} ${p.y.toFixed(2)} ${p.z.toFixed(2)}`); }
+      h.remove();
+    }
+    if (process.env.SAY) console.log('500 falls close by a rim: died on it', deaths, 'with nothing under them', wrong.length, 'stuck beside it', stuck.length);
+    expect(deaths).toBeGreaterThan(20); expect(wrong).toEqual([]); expect(stuck).toEqual([]);
+  }, 60000);
   it('shallow water is ground', async () => {
     const p = await bare([floor(0), box(0, 20, 0, 3, 20, 3)]);
     const h = new Hands(p, { x: 0, y: 40.03, z: 0 }, { waters: [{ id: 'puddle', x0: -30, x1: 30, z0: 3, z1: 30, top: 1.5, floor: 0 }] }, 0);
@@ -176,6 +193,16 @@ describe('a river of turned stretches', () => {
   });
   it('left alone he makes for a bank, and not for ever to and fro where the stretches meet', async () => {
     for (const x of [-4, 0, 3, 5]) { const h = new Hands(await bare([floor(0)]), { x, y: 9, z: 0.5 }, { waters: [A, B] }, 0); h.run(2, () => h.hero.st === 'swim'); expect(h.run(20, () => h.hero.st !== 'swim'), `from ${x}`).toBe(true); }
+  });
+});
+
+describe('out of the water', () => {
+  it('he gets out at a bank as high as 2 m, by himself and by the stick, and not at one of 2.5 m', async () => {
+    for (const bank of [0.3, 0.9, 1.3, 1.9, 2.5]) for (const stick of [0, 1]) {
+      const top = 2.6, h = new Hands(await bare([floor(0), box(8, (top + bank) / 2, 0, 3, (top + bank) / 2, 20)]), { x: 2, y: 30, z: 0 }, { waters: [{ id: 'river', x0: -5, x1: 5, z0: -20, z1: 20, top, floor: 0 }] }, 0); h.hero.umbrella = false;
+      h.run(4, () => h.hero.st === 'swim'); h.stick(stick, 0);
+      expect(h.run(9, () => h.hero.grounded && h.hero.st === 'move' && h.hero.pos.y > top + bank - 0.1), `bank ${bank}, stick ${stick}`).toBe(bank < 2);
+    }
   });
 });
 
