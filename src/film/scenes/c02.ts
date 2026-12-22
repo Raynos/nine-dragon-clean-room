@@ -12,7 +12,7 @@ const LIP = 2.36, Z = 2.5, HATCH = -4.6;
 /** she drops this far from the pylon, which the roof is running towards: so she comes from in front, at the roof's own speed */
 const HIGH = 5.2, FALLS = Math.sqrt((2 * HIGH) / 9.8), JUMPS = 0.62, LANDS = JUMPS + FALLS;
 /** the cuts */
-const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS + 0.66, HELMET = 4.9, TURN = 7.85;
+const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS + 0.66, HELMET = 4.65, TURN = 7.2;
 
 /** where the pylon stands over the roof at the scene's start, for whoever builds it: she steps off it at JUMPS */
 export const PYLON = { z: Z - 0.3 + ROOF.speed * (FALLS + JUMPS), up: HIGH } as const;
@@ -135,7 +135,7 @@ export const C02: SceneData = {
     { t: WEIGHT, name: 'his weight', frame: [[LIP, 2, Z], [LIP + 0.2, -0.3, Z], [0.9, 0.9, Z], [LIP + 0.9, 0.9, Z]], az: 26, el: 9, fov: 32, fill: 0.84, push: 0.9, track: 0, tall: { frame: [[LIP, 2, Z], [LIP, -0.4, Z], [LIP - 0.8, 0.9, Z], [LIP + 0.7, 0.9, Z]], fov: 44, fill: 0.84 } },
     // 3. she sets him on his feet
     { t: HELMET, name: 'the helmet', frame: ['zhen:top', 'zhen:hips', 'ho:top', 'ho:hips'], az: 131, el: 3, fov: 28, fill: 0.7, push: 0.93, track: 3, tall: { fov: 36, fill: 0.7 } },
-    // 4. behind him. She turns round
-    { t: TURN, name: 'she turns', frame: ['hero:top', 'hero:chest', 'zhen:top', 'zhen:feet'], az: 11, el: 5, fov: 24, fill: 0.74, track: 4, follow: { who: 'hero', into: [2, 2.9] }, tall: { fov: 40, fill: 0.8 } },
+    // 4. behind him. She turns round, and the two of them stand there: the one shot that takes its time (3.5 s), and it is her face that it is for: from far off, so that he is not so much larger than she is
+    { t: TURN, name: 'she turns', frame: ['hero:top', 'hero:chest', 'zhen:top', 'zhen:hips'], az: 9, el: 3, fov: 12, fill: 0.86, push: 0.92, track: 4, follow: { who: 'hero', into: [2.7, 3.55] }, tall: { fov: 20, fill: 0.9 } },
   ],
 };
