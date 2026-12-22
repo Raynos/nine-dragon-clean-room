@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:33:32.478704+00:00",
+  "updated": "2026-12-22T11:36:00.789939+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16029,10 +16029,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-bloom-four-seasons-flower-lightbox",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.peace-clinic",
@@ -19294,10 +19297,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest-silt-ledger-concrete-pier-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.masonry-retaining-block",
@@ -20418,10 +20424,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-silver-heron-costumer-rail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.folding-painted-screen",
@@ -20598,10 +20607,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.portable-service-tray",
@@ -30899,6 +30911,84 @@
     }
   ],
   "packs": [
+    {
+      "name": "Silt Ledger • Pile Forest board-formed concrete pier",
+      "desc": "P1 Pile Forest concrete pier with damp board-formed weathering, true geometric spall relief and visible aggregate, closed cap and a fictional bilingual inspection plaque. Exact legacy footprint and anchor; three verified LODs, native views with unchanged neighboring modules.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest-silt-ledger-concrete-pier-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pile-forest-silt-ledger-concrete-pier-v2-1.webp",
+      "morePreviews": [
+        "previews/pile-forest-silt-ledger-concrete-pier-v2-2.webp",
+        "previews/pile-forest-silt-ledger-concrete-pier-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Last Shower 18 celadon umbrella stand",
+      "desc": "Exact legacy fit of the celadon umbrella holder with three genuinely seated crook-handled umbrellas. Closed pottery shell with a hollow open mouth, three individually pleated folded cloth skins, real wraps, wood handles and metal hardware. Three verified model details and paired actual native WebGL against byte-identical historic source replay. Porch scenery is staging only. No opening animation or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-2.webp",
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-3.webp",
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-4.webp",
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-5.webp",
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-6.webp",
+        "previews/ultra-cloud-terrace-last-shower-18-umbrella-stand-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Silver Heron OP-04 Costumer Rail · Black Lotus",
+      "desc": "Original-fit Black Lotus wardrobe rail in red-brown hardwood, open scroll brackets, copper weighted shoes and celadon pins. Preserves the original floor and center hanger positions. Three validated mesh tiers, editable source, and sharp isolated and in-context comparisons with pinned original geometry. Standalone furnishing only; no clothes, scenery, or game changes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-silver-heron-costumer-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-2.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-3.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-4.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-5.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-6.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-7.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-8.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-9.webp",
+        "previews/ultra-black-lotus-silver-heron-costumer-rail-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Persimmon Bloom No. 44 florist lightbox",
+      "desc": "Standalone exact P1 Four Seasons Flowers lightbox. Genuine shaped brass bezel, painted bottle-green external case, stand-off lettering panel, relief rear louvers and individually modeled mounting tabs. Matched original shipped showroom LOD2 geometry, editable three LODs and native Taiping Ward frontage proof. No animation, lights, collision or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-persimmon-bloom-four-seasons-flower-lightbox",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-1.webp",
+      "morePreviews": [
+        "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-2.webp",
+        "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-3.webp",
+        "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-4.webp",
+        "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-5.webp",
+        "previews/ultra-persimmon-bloom-four-seasons-flower-lightbox-6.webp"
+      ]
+    },
     {
       "name": "Mulberry Consignment | West Market Tied Parcels",
       "desc": "Separate weathered kraft, slate and rose packages with shaped folds, raised cross-wrap ties, and distinctive printed receiving marks. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
@@ -53716,6 +53806,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Rain Works · Ghost Fern Lane",
+      "desc": "Six exact model exports on a rainy frontage: Ghost Fern hood, Siltgate hatch, Reedlock grate, Rainsill shutters, Verdigris shade and Kingfisher pendant. Actual native transmission material and the four verified Rainfilm concrete maps; procedural rain and ripple marks are stage dressing, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/rain-works-ghost-fern-lane-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/rain-works-ghost-fern-lane-lane.webp",
+          "label": "Rainy frontage: two canopies, shutter and access hatch"
+        },
+        {
+          "path": "previews/rain-works-ghost-fern-lane-canopy.webp",
+          "label": "Translucent original GLB panels above the lit entrance"
+        },
+        {
+          "path": "previews/rain-works-ghost-fern-lane-paving.webp",
+          "label": "Recessed grate in the textured wet concrete"
+        }
+      ]
+    },
     {
       "name": "Black Lotus · Twin Thread Wardrobe",
       "desc": "Eight exact near exports arranged backstage: Red Reed and Moonwake embroidery, Night Bloom banners, Peony House chest, Silver Plum cabinet and nine separately exported stage masks, Eight Reeds screen and Ember Ink lamp. This tests actual fabric, fit and light in a standalone art fixture; no gameplay or additional pack count.",
