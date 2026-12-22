@@ -1662,7 +1662,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | The blow on that wall is missing: TOO | README.md |
 | | KIND. So a 0 doesn't show that a house | |
 | | stands when its neighbour topples on it | |
-| whole city | 9 pins hold like clamps | pins.py, 910b377b |
+| whole city | 14 pins hold like clamps, too kind there: 7 on | pins.py, 8f597dc4 |
+| | d.stair.cof0's landings and lane, 5 where | |
+| | d.coffin.* lies on d.terwca.*, land.drum | |
+| | E-54.top on way.848b98.end1, u.goldS15 | |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
 
 ### Not standing yet
@@ -1703,6 +1706,18 @@ by its owner apart from the whole city. The list isn't complete: parts whose own
 no figure are missing.
 
 ## What keeps homes from the start
+
+**Newest walk: city 8f597dc4 (22 December, 14:05): 8,797 of 18,813 homes, 47%, and 37 of 44
+mission places.** Everything below is of the city before it.
+
+- The Red Door block's front door is open and its ground floor is reached. All floors above
+  and the roof are shut by one spot, repeated on 17 storeys: the inner stair is 0.6 m wide
+  at (171.85, -56.62, 39.65) and every 2.74 m above, 0.9 needed. A rail stands there, and
+  the next flight's first step hangs at 1.73 m. Behind it lie 4,700 m2.
+- Coffin Row: 157 of 219 roads reached. 1,320 m2 hang on one spot 0.5 m wide at
+  (-87.65, -100, -76.95), stair d.stair.cof2 among them.
+- The last lawn: the footbridge still runs into the rock at (233, 171.6, -105.8). The bent
+  bridge round it isn't on main.
 
 City a47db13b, both halves, 22 December. The first line is walked. The others are the most it
 can become: gaps and narrow places are opened in the sums, not by drawn pieces.
