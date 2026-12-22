@@ -1,0 +1,45 @@
+// Hum Street as the city calls it when he comes near (src/zone/city/district.ts): its first street, dressed.
+import * as THREE from 'three/webgpu';
+import { openRoofs, type RoofName } from '../../look/catalogue/roofs';
+import { openWorkshop, type WorkshopName } from '../../look/catalogue/workshop';
+import { Green } from '../../look/green/green';
+import { Block } from '../../look/kit/block';
+import { Shape, type V3 } from '../../look/parts/shape';
+import type { Asked, Looks } from '../../zone/city/district';
+import { SIGNS, STOPS, street } from './dressing';
+import { running } from './moving';
+import { printed } from './prints';
+import { BAYS, EDGE, FLOOR, FROM, FRONT, HALVES, LINK, TURN, boxAt } from './where';
+
+const ORIGIN: V3 = [FRONT, FLOOR, FROM], RAD = Math.PI / 180;
+/** from the street's own frame to the city */
+export const INTO_CITY = new THREE.Matrix4().compose(new THREE.Vector3(...ORIGIN), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), TURN * RAD), new THREE.Vector3(1, 1, 1));
+/** the electricians' own gear out of the art catalogue: which, where, how it is turned */
+const GEAR: readonly (readonly [RoofName, V3, number])[] = [['repair-cart', [13.9, 0, 3.05], 172], ['cable-drum', [24.1, 0, 2.85], 90], ['cable-drum', [29.4, 0, 2.6], 60], ['relay-cabinet', [39.9, 0, 3.12], 180], ['spanners', [33.4, .85, 3.2], 160], ['signal', [2.9, 0, 3.3], 180]];
+/** and what they work with, in the workshops themselves. `paint`: another of its colours */
+const TOOLS: readonly (readonly [WorkshopName, V3, number, string?])[] = [
+  ['workbench', [4.1, 0, -2.86], 0], ['receiver', [3.25, .96, -2.9], 12], ['task-lamp', [4.95, .96, -2.95], -15], ['magnifier', [3.9, .96, -2.72], -20], ['parts-tray', [4.25, .96, -2.7], 10], ['wire-spool', [4.55, .96, -2.66], 40], ['repair-stool', [3.7, 0, -2.05], 15], ['pegboard', [6.21, 1.35, -2.3], -90], ['vise', [5.05, .95, -.18], 10], ['parts-tray', [3.65, .95, -.14], -12],
+  ['bench-fan', [8.3, .95, -.3], -12], ['wrench-rack', [9.05, .95, -.2], 8], ['pegboard', [6.39, 1.5, -2.4], 90], ['magnifier', [14.4, .91, -.4], 0], ['wire-spool', [24.35, .91, -.2], 10],
+  ['workbench', [20.75, 0, -2.86], 0], ['task-lamp', [21.7, .96, -2.95], -10, 'red'], ['fuse-drawers', [20.2, .96, -2.8], 4], ['fuse-drawers', [20.42, .96, -2.8], -3], ['receiver', [19.75, .96, -2.9], 10], ['repair-stool', [20.9, 0, -2.1], -30], ['parts-cabinet', [23.01, 1.4, -1.5], -90], ['apron', [18.89, 1.05, -1.3], 90, 'brown'],
+  ['vise', [33, .62, -.3], 0], ['chisel-rack', [31.6, .62, -.8], 0], ['pegboard', [34.91, 1.5, -.95], -90], ['wall-ladder', [34.91, 0, -2], -90], ['repair-stool', [31.5, 0, -1.6], 40], ['wrench-rack', [36.95, .85, -.2], -10],
+  ['receiver', [40.35, .84, -1.05], 20], ['repair-stool', [41.1, 0, -1.75], 180], ['apron', [39.09, 1.05, -1.2], 90], ['parts-cabinet', [43.21, 1.4, -1.5], -90], ['magnifier', [41.35, .84, -.85], 10], ['boots', [44.98, 0, .3], 8], ['boots', [43.68, 0, .32], -14, 'black'],
+];
+/** what they take of the way */
+const TAKES: typeof STOPS = [[13.3, 14.5, .68, 2.75, 3.5], [23.8, 24.4, .56, 2.4, 3.3], [29, 29.8, .56, 2.2, 3], [39.2, 40.6, 1.33, 2.65, 3.6], [2.65, 3.15, 2.4, 3.05, 3.55]];
+
+export async function load(_: Asked): Promise<Looks> {
+  const b = new Block({ ground: 0 }), wet = new Shape(); wet.at(ORIGIN, TURN, () => b.at(ORIGIN, TURN, () => street(b, wet)));
+  const things: THREE.Object3D[] = [], ends: (() => void)[] = []; let draw: ((dt: number) => void) | undefined;
+  if (typeof document !== 'undefined') {
+    const [roofs, shop, signs] = await Promise.all([openRoofs(), openWorkshop(), printed(SIGNS.flatMap(({ name, at, turn, both }) => (both ? [0, 180] : [0]).map((more) => ({ name, at: INTO_CITY.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (turn + more) * RAD), new THREE.Vector3(1, 1, 1))).multiply(new THREE.Matrix4().makeTranslation(0, 0, both ? .012 : 0)) }))))]), g = new Green(), t = new Green();
+    for (const [name, at, turn] of GEAR) g.at(ORIGIN, TURN, () => g.at(at, turn, () => roofs.put(g, name, { dirt: .6 }))); 
+    for (const [name, at, turn, paint] of TOOLS) t.at(ORIGIN, TURN, () => t.at(at, turn, () => shop.put(t, name, { dirt: .55, paint }))); things.push(roofs.mesh(g), shop.mesh(t), signs.mesh); ends.push(signs.end);
+    const fans = running(INTO_CITY); things.push(fans.mesh); ends.push(fans.end); draw = fans.draw;
+  }
+  const solids = [
+    // for the light: decks, the rib above, the back of the workshops, the walls between them and the homes on top
+    ...HALVES.flatMap((h) => [boxAt(h.from, h.to, -.6, 0, -4.2, EDGE), boxAt(h.from, h.to, h.over, h.over + .6, -4.2, 3.3), boxAt(h.from, h.to, 0, h.over, -4.2, -3.3), boxAt(h.from, h.to, 3.25, h.over, -3.3, -.1)]), ...BAYS.map((q) => boxAt(q.from - .05, q.from + .05, 0, 3.25, -3.3, -.05)),
+  ];
+  const feet = [...STOPS, ...TAKES].map(([x0, x1, high, z0, z1]) => ({ tone: 'wall' as const, ...boxAt(x0, x1, 0, high, z0, z1) }));
+  return { look: { shapes: { 'hum-street': b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, things, lamps: b.walls.lamps, solids, ground: { solids: [...feet, { tone: 'wall', ...boxAt(LINK.from - .1, LINK.to + .1, -.3, 0, LINK.near, LINK.far) }] }, draw, end: () => { for (const f of ends) f(); } };
+}
