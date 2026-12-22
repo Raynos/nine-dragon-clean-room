@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { hostname, userInfo } from 'node:os';
 
 const RULES = [
-  ['a machine path', /(?:\/Users\/|\/home\/|[A-Z]:\\+Users\\+)(?!(?:you|me|name|user|runner|shared|node)\b)[A-Za-z0-9][\w.-]*/i],
+  // (pages/home/ is a page of ours, not somebody's folder)
+  ['a machine path', /(?:\/Users\/|(?<!(?<![\w.-])pages)\/home\/|[A-Z]:\\+Users\\+)(?!(?:you|me|name|user|runner|shared|node)\b)[A-Za-z0-9][\w.-]*/i],
   ['a machine path', /\/private\/(?:tmp|var)\/[\w./-]+|\/var\/folders\/\w+/],
   ['an e-mail address', /\b(?!git@|noreply@|no-reply@)[\w.+-]+@(?!example\.|\w+\.example\b)[\w-]+(?:\.[\w-]+)*\.(?!(?:png|jpe?g|webp|gif|svg|glb|mp[34]|js|mjs|ts|json|css)\b)[a-z]{2,}\b/i, /licen[cs]e|notice|credits|\bofl\b/i],
   ['a private network address', /(?<![\d.])(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.\d{1,3}){2})(?![\d.])/, /\.svg$/],
