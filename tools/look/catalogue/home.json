@@ -19,6 +19,6 @@
   {"name": "house-door", "pack": "ultra-camellia-court-apartment-door-v2", "file": "runtime__camellia-08-mid.glb", "triangles": [2400], "most": 256, "wall": true, "pane": [-0.36, 1.42, 0.36, 1.98, 0.0], "paneColour": [0.62, 0.36, 0.13, 1], "glow": "^pane$", "turn": [{"from": [95, 230], "to": 20, "sat": 0.9, "val": 0.75}], "sharp": "seal", "words": {"enamel-seal": [{"clear": [0.02, 0.06, 0.98, 0.94], "like": [0.58, 0.8, 0.8, 0.92]}]}},
   {"name": "double-door", "pack": "ultra-amber-orchid-teak-door-v2", "file": "models__amber-orchid-mid.glb", "triangles": [3500], "most": 384, "wall": true, "drop": ["clear glass"], "pane": [-0.8, 1.08, 0.8, 2.12, 0.0], "paneColour": [0.62, 0.36, 0.13, 1], "glow": "^pane$"},
   {"name": "door-lamp", "pack": "things", "file": "cage_lamp.glb", "triangles": [300], "wall": true, "glow": "_glow$"},
-  {"name": "festival-drum", "pack": "temple-street-four-clouds-06-festival-drum-v1", "file": "models__four-clouds-drum-mid.glb", "triangles": [1800], "most": 256},
+  {"name": "festival-drum", "pack": "temple-street-four-clouds-06-festival-drum-v1", "file": "models__four-clouds-drum-mid.glb", "triangles": [1800], "most": 160, "sharp": "hide faces", "words": {"hide faces": [{"clear": [0.36, 0.595, 0.64, 0.637], "like": [0.42, 0.64, 0.58, 0.665]}]}},
   {"name": "bird-cage", "pack": "ultra-goldfinch-sparrow-town-bamboo-dome-v2", "file": "models__goldfinch-dome.far.glb", "triangles": [2600], "most": 128}
 ] }
