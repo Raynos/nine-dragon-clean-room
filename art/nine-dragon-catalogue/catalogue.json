@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:12:23.844663+00:00",
+  "updated": "2026-12-22T09:14:48.946068+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2888,10 +2888,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-four-rivers-silk-case-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works"
+      ]
     },
     {
       "id": "black-lotus.tea-room-partition",
@@ -3975,10 +3978,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-twill-fort-ward-crate",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow"
+      ]
     },
     {
       "id": "hanging-wall.suspended-facade-module",
@@ -21094,10 +21100,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-first-light-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.summit-route-board",
@@ -25138,10 +25147,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainscript-lotus-basin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework"
+      ]
     },
     {
       "id": "ultra-steam-lane-fixtures.jade-sparrow-rice-jar",
@@ -25244,10 +25256,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/three-moons-seasoned-wok-rail",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures"
+      ]
     },
     {
       "id": "ultra-returning-home.cedar-entry-mail-bank",
@@ -27352,10 +27367,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-four-fords-lacquer-trays-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods"
+      ]
     },
     {
       "id": "ultra-rain-ferry-dry-goods.tide-heron-tin",
@@ -30356,6 +30374,113 @@
     }
   ],
   "packs": [
+    {
+      "name": "Fort Ward • Harbor Twill No. 12 service crate",
+      "desc": "Original-fit linen storage utility crate, individually grained blue cedar staves and genuine gaps, continuous pressed lid bands, wrought handholds and applied brass civic inventory marks. Three verified LODs, editable sources and native same-camera comparison. Static dressing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-twill-fort-ward-crate",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-harbor-twill-fort-ward-crate-1.webp",
+      "morePreviews": [
+        "previews/ultra-harbor-twill-fort-ward-crate-2.webp",
+        "previews/ultra-harbor-twill-fort-ward-crate-3.webp",
+        "previews/ultra-harbor-twill-fort-ward-crate-4.webp",
+        "previews/ultra-harbor-twill-fort-ward-crate-5.webp",
+        "previews/ultra-harbor-twill-fort-ward-crate-6.webp"
+      ]
+    },
+    {
+      "name": "Four Rivers Silk Case · Black Lotus",
+      "desc": "Blackwood and cedar merchant cabinet with sixteen genuinely hollow silk bolts, four authored brocade motifs and loose folded selvages. Three verified metric tiers preserve historic seating and bounds; includes matched archival and native shop views. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-four-rivers-silk-case-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-four-rivers-silk-case-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-2.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-3.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-4.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-5.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-6.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-7.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-8.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-9.webp",
+        "previews/ultra-black-lotus-four-rivers-silk-case-v2-10.webp"
+      ]
+    },
+    {
+      "name": "First Light Bench • Spire Foot 04",
+      "desc": "Spire Foot bench with three sculpted hardwood slats and true drainage gaps, framed by hollow gilt bronze cloud rails and a pair of shaped granite feet. Preserves the pinned source-replay original fit and grade; verified three LODs, sharp native context and archived-source comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-first-light-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-first-light-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-first-light-bench-v2-2.webp",
+        "previews/ultra-spire-foot-first-light-bench-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Moons | Market Wok Rail",
+      "desc": "Three independently seasoned, deeply modeled carbon pans, joined to carved timber grips and open forged hangers. True rolled shells, fitted walnut wall seat, three stable LODs and matched original proof. Static art only; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/three-moons-seasoned-wok-rail",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/three-moons-seasoned-wok-rail-1.webp",
+      "morePreviews": [
+        "previews/three-moons-seasoned-wok-rail-2.webp",
+        "previews/three-moons-seasoned-wok-rail-3.webp",
+        "previews/three-moons-seasoned-wok-rail-4.webp",
+        "previews/three-moons-seasoned-wok-rail-5.webp",
+        "previews/three-moons-seasoned-wok-rail-6.webp",
+        "previews/three-moons-seasoned-wok-rail-7.webp",
+        "previews/three-moons-seasoned-wok-rail-8.webp"
+      ]
+    },
+    {
+      "name": "Rainscript • Cloud Terrace Lotus Basin",
+      "desc": "An open twelve-lobed celadon rain basin on a layered stone footing, with individually formed relief, a separate shallow water surface and submerged lotus inlay. Exact original fit; three verified GLB tiers, editable source and matched historic archived runtime.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainscript-lotus-basin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainscript-lotus-basin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainscript-lotus-basin-v2-2.webp",
+        "previews/ultra-rainscript-lotus-basin-v2-3.webp",
+        "previews/ultra-rainscript-lotus-basin-v2-4.webp",
+        "previews/ultra-rainscript-lotus-basin-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Four Fords Lacquer • Rain Ferry trays",
+      "desc": "Four fitted lacquer trays with sculpted twelve-lobe gilded rims, separately hollow shells, an original pair of gold-and-shell herons over a river and exact old pack sizing. Three runtime GLBs and same-camera native comparisons beside the archived tin and carton.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-four-fords-lacquer-trays-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-ferry-four-fords-lacquer-trays-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-ferry-four-fords-lacquer-trays-v2-2.webp",
+        "previews/ultra-rain-ferry-four-fords-lacquer-trays-v2-3.webp"
+      ]
+    },
     {
       "name": "Verdant Ledger • Pear Garden Tea Nursery Trays",
       "desc": "Seven separately thrown ceramic tea pots with real recessed compost and layered tea shoots, fed into a signed bamboo carrier. Three independently verified GLB tiers preserve the exact historical nursery envelope. Matched proof recreates both byte-verified original runtime parts together.",
