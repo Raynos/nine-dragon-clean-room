@@ -5,13 +5,14 @@ import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
-import { named, threat } from './target';
+import { fights, known, named, threat } from './target';
 
 /** so many names at most, no further than this (m), and one who has not seen him only from near by */
-const NAMES = 8, FAR = 32, ASLEEP = 16;
+const NAMES = 10, FULL = 3, FAR = 32, ASLEEP = 16;
 /** s a number flies */
 const FLIES = 0.95;
-interface Plate { el: HTMLElement; level: HTMLElement; name: HTMLElement; hp: HTMLElement; stagger: HTMLElement; foe: Foe | null; seen: boolean; look: number }
+/** `lift`: so far (px) over his head, for one nearer to him stands before it */
+interface Plate { /** its name is written out */ big: boolean; lift: number; el: HTMLElement; level: HTMLElement; name: HTMLElement; hp: HTMLElement; stagger: HTMLElement; foe: Foe | null; seen: boolean; look: number }
 /** at the edge of the picture: where somebody is who is not in it, and where he has to go */
 interface Pointer { el: HTMLElement; way: HTMLElement; far: HTMLElement }
 const POINTERS = 4;
@@ -43,27 +44,36 @@ export class Over {
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there */
   points(g: Seen, to: Vec | null, comes: Vec | null): void {
-    const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.alive && f.awake && !f.staged).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
+    const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.awake && fights(f) && known(f)).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
     const add = (at: Vec, cls: string, always: boolean): void => { const s = this.find(g, at); if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return; all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text: `${Math.round(far(at))} m` }); };
-    if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true); for (const f of men) add({ x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }, f.act && !f.act.tell.done ? 'foe hot' : 'foe', false); if (comes && !men.length) add(comes, 'foe', true);
+    if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true); // (nobody is here yet: where the first of them comes from, also if it is in the picture, for the haze hides him)
+    const coming = men.length > 0 && Math.min(...men.map((f) => far(f.pos))) > 14 ? men.reduce((a, b) => (far(b.pos) < far(a.pos) ? b : a)) : null;
+    for (const f of men) add({ x: f.pos.x, y: f.pos.y + (f === coming ? 2.6 : 1.2), z: f.pos.z }, f.act && !f.act.tell.done ? 'foe hot' : 'foe', f === coming); if (comes && !men.length) add(comes, 'foe', true);
     while (this.pointers.length < all.length) { const way = h('i'), far = h('span'), el = h('div', 'mmo-pointer', way, far); this.root.append(el); this.pointers.push({ el, way, far }); }
     this.pointers.forEach((p, i) => { const s = all[i]; p.el.hidden = !s; if (!s) return; const cls = `mmo-pointer ${s.cls}`; if (p.el.className !== cls) p.el.className = cls; p.el.style.transform = `translate(-50%, -50%) translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`; put(p.way, 'transform', `rotate(${s.turn.toFixed(2)}rad)`); say(p.far, s.text); });
   }
 
+  /** who has his name written out: whoever strikes just now, then the nearest; and one who has it keeps it a while */
+  private first(f: Foe): number { return f.act && !f.act.tell.done ? 1 : 0; }
+  private keeps(f: Foe): number { return this.plates.find((p) => p.foe === f)?.big ? 2.5 : 0; }
+
   draw(dt: number, g: Seen): void {
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
-    const far = (f: Foe): number => Math.hypot(f.pos.x - hero.pos.x, f.pos.y - hero.pos.y, f.pos.z - hero.pos.z), men = fight.foes.filter((f) => f.alive && !f.staged && far(f) < (f.awake ? FAR : ASLEEP)).sort((a, b) => far(a) - far(b)).slice(0, NAMES);
+    const far = (f: Foe): number => Math.hypot(f.pos.x - hero.pos.x, f.pos.y - hero.pos.y, f.pos.z - hero.pos.z), men = fight.foes.filter((f) => fights(f) && known(f) && far(f) < (f.awake ? FAR : ASLEEP)).sort((a, b) => far(a) - far(b)).slice(0, NAMES), big = new Set(men.filter((f) => f.awake).sort((a, b) => this.first(b) - this.first(a) || far(a) - this.keeps(a) - far(b) + this.keeps(b)).slice(0, FULL));
     for (const p of this.plates) if (p.foe && !men.includes(p.foe)) { p.foe = null; p.el.hidden = true; }
+    const taken: { x: number; y: number; w: number; h: number }[] = [];
     for (const f of men) {
       let p = this.plates.find((x) => x.foe === f) ?? this.plates.find((x) => !x.foe);
-      if (!p) { const level = h('b', 'mmo-level'), name = h('span'), hp = h('i'), stagger = h('i'), el = h('div', 'mmo-plate', h('div', '', level, name), h('div', 'bar', hp), h('div', 'bar thin', stagger)); this.root.append(el); this.plates.push((p = { el, level, name, hp, stagger, foe: null, seen: false, look: 0 })); }
-      if (p.foe !== f) { p.foe = f; p.look = 0; p.seen = false; say(p.name, f.name); p.el.className = `mmo-plate ${f.rank}${named(f) ? ' named' : ''}`; }
+      if (!p) { const level = h('b', 'mmo-level'), name = h('span'), hp = h('i'), stagger = h('i'), el = h('div', 'mmo-plate', h('div', '', level, name), h('div', 'bar', hp), h('div', 'bar thin', stagger)); this.root.append(el); this.plates.push((p = { big: false, lift: 0, el, level, name, hp, stagger, foe: null, seen: false, look: 0 })); }
+      if (p.foe !== f) { p.foe = f; p.look = 0; p.seen = false; p.lift = 0; p.big = false; say(p.name, f.name); p.el.className = `mmo-plate ${f.rank}${named(f) ? ' named' : ''}`; }
       const top = f.pos.y + f.kind.height + 0.28, on = at(f.pos.x, top, f.pos.z) && v.x > -40 && v.x < w + 40 && v.y > 40 && v.y < height - 40;
       // (nobody is given away through a wall: looked for a few times a second)
       if ((p.look -= dt) <= 0) { p.look = 0.18; const c = camera.position, dx = f.pos.x - c.x, dy = top - 0.4 - c.y, dz = f.pos.z - c.z, l = Math.hypot(dx, dy, dz); p.seen = l < 0.5 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.5); }
       p.el.hidden = !on; if (!on) continue; const near = Math.max(0.72, Math.min(1, 1.15 - camera.position.distanceTo(f.pos as Vector3) / 40));
-      p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level);
-      p.el.style.transform = `translate(-50%, -100%) translate(${v.x.toFixed(1)}px, ${v.y.toFixed(1)}px) scale(${near.toFixed(2)})`; put(p.hp, 'transform', `scaleX(${Math.max(0, f.hp / f.maxHp).toFixed(3)})`); put(p.stagger, 'transform', `scaleX(${f.stagger.toFixed(3)})`);
+      p.big = big.has(f) || f.rank !== 'common' || named(f) || (!f.awake && men.length < 5); p.el.classList.toggle('small', !p.big); p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level);
+      // (the names of two who stand close stand one above the other)
+      let up = 0; if (p.seen) { const wide = (p.big ? 122 : 62) * near, tall = (p.big ? 33 : 22) * near; for (let i = 0; i < 16 && taken.some((o) => Math.abs(o.x - v.x) < (o.w + wide) / 2 && v.y - up > o.y - o.h && v.y - up - tall < o.y); i++) up += 6; taken.push({ x: v.x, y: v.y - up, w: wide, h: tall }); } p.lift += (up - p.lift) * Math.min(1, dt * 9);
+      p.el.style.transform = `translate(-50%, -100%) translate(${v.x.toFixed(1)}px, ${(v.y - p.lift).toFixed(1)}px) scale(${near.toFixed(2)})`; put(p.hp, 'transform', `scaleX(${Math.max(0, f.hp / f.maxHp).toFixed(3)})`); put(p.stagger, 'transform', `scaleX(${f.stagger.toFixed(3)})`);
     }
     for (const n of [...this.numbers]) {
       if ((n.t += dt) >= FLIES || !at(n.at.x, n.at.y, n.at.z)) { if (n.t >= FLIES) { this.gone(n); this.numbers.splice(this.numbers.indexOf(n), 1); } else n.el.style.opacity = '0'; continue; }

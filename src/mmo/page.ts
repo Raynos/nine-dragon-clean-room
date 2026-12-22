@@ -10,7 +10,7 @@ interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ re
 export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void }
 
 export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: HTMLElement; menu: () => void; still?: (on: boolean) => void }): MmoPage {
-  const mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still });
+  const mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still, ground: o.mission === 'm1' ? async () => (await import('./hud/gorge')).gorge() : undefined });
   return {
     mmo, hud,
     draw(dt, game, beat, show) {

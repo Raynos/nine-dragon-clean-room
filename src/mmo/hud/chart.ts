@@ -4,7 +4,7 @@ import type { Vec } from '../../core/hook';
 import type { Mark, Mmo } from '../state';
 import type { Seen } from './hud';
 import type { Plan } from './plan';
-import { named } from './target';
+import { fights, known, named } from './target';
 
 export const COLOUR: Record<Mark['kind'], string> = { goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
 export const FOE = '#ff4a35', ASLEEP = '#c9674f';
@@ -14,13 +14,15 @@ const sizes = new WeakMap<HTMLCanvasElement, string>();
 export function sized(c: HTMLCanvasElement): Paper {
   const dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round((c.clientWidth || 150) * dpr)), h = Math.max(1, Math.round((c.clientHeight || 150) * dpr)), is = `${w}x${h}`; if (sizes.get(c) !== is) { sizes.set(c, is); c.width = w; c.height = h; } return { w, h, dpr };
 }
-export interface Chart { /** metres from him to the rim, or to the nearer edge */ reach: number; yaw: number; round: boolean; plan: Plan; now: Seen; mmo: Mmo; to: Vec | null; beat: number }
+/** what lies round the place and is not solid: painted under the plan, in metres of the place. `reach`: how far the round map looks there */
+export interface Ground { reach: number; draw(g: CanvasRenderingContext2D, drift: { gone: number; end?: number | null }): void }
+export interface Chart { ground?: Ground | null; /** metres from him to the rim, or to the nearer edge */ reach: number; yaw: number; round: boolean; plan: Plan; now: Seen; mmo: Mmo; to: Vec | null; beat: number }
 
 export function chart(g: CanvasRenderingContext2D, { w, h, dpr }: Paper, o: Chart): void {
   const { hero, fight } = o.now, p = hero.pos, { yaw, round } = o, mx = w / 2, my = h / 2, r = Math.min(mx, my), k = (r - (round ? 5 * dpr : 0)) / o.reach, c = Math.cos(yaw), s = Math.sin(yaw), u = round ? dpr : dpr * 1.5, inset = 9 * u;
   const on = (at: Vec): { x: number; y: number; out: boolean } => { const x = (at.x - p.x) * k, z = (at.z - p.z) * k, a = x * c - z * s, b = x * s + z * c, over = round ? Math.hypot(a, b) / (r - inset) : Math.max(Math.abs(a) / (mx - inset), Math.abs(b) / (my - inset)), f = over > 1 ? 1 / over : 1; return { x: mx + a * f, y: my + b * f, out: over > 1 }; };
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.save(); if (round) { g.beginPath(); g.arc(mx, my, r - 3 * dpr, 0, 7); g.clip(); } g.fillStyle = '#0c0a0c'; g.fillRect(0, 0, w, h);
-  g.translate(mx, my); g.rotate(yaw); const { picture, at, half, scale } = o.plan, m = k / scale; g.drawImage(picture, (at.x - half - p.x) * k, (at.z - half - p.z) * k, picture.width * m, picture.height * m); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.translate(mx, my); g.rotate(yaw); if (o.ground && o.now.drift) { g.save(); g.scale(k, k); g.translate(-p.x, -p.z); o.ground.draw(g, o.now.drift); g.restore(); } const { picture, at, half, scale } = o.plan, m = k / scale; g.drawImage(picture, (at.x - half - p.x) * k, (at.z - half - p.z) * k, picture.width * m, picture.height * m); g.setTransform(1, 0, 0, 1, 0, 0);
   const shade = g.createRadialGradient(mx, my, r * 0.55, mx, my, round ? r : Math.hypot(mx, my)); shade.addColorStop(0, '#0000'); shade.addColorStop(1, '#000a'); g.fillStyle = shade; g.fillRect(0, 0, w, h); g.restore();
   const dot = (x: number, y: number, z: number, fill: string, square = false): void => { g.beginPath(); if (square) { g.moveTo(x, y - z); g.lineTo(x + z, y); g.lineTo(x, y + z); g.lineTo(x - z, y); g.closePath(); } else g.arc(x, y, z, 0, 7); g.fillStyle = fill; g.strokeStyle = '#0b0809'; g.lineWidth = 1.6 * u; g.stroke(); g.fill(); };
   /** on another storey: a small arrow says up or down */
@@ -28,7 +30,7 @@ export function chart(g: CanvasRenderingContext2D, { w, h, dpr }: Paper, o: Char
   const write = (text: string, x: number, y: number): void => { g.font = `600 ${13 * dpr}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.lineWidth = 3.5 * dpr; g.lineJoin = 'round'; g.strokeStyle = '#0b0809'; g.strokeText(text, x, y); g.fillStyle = '#fff1d6'; g.fillText(text, x, y); };
   const pin = (q: Mark): void => { const { x, y, out } = on(q.at); if (out && !(q.rim ?? q.kind === 'goal')) return; const fill = q.back ? '#8a8178' : COLOUR[q.kind]; dot(x, y, (q.kind === 'goal' ? 5.4 + 0.7 * Math.sin(o.beat * 4) : 4.4) * u, fill, q.kind !== 'friend' && q.kind !== 'loot'); if (!out) storey(x, y, q.at.y - p.y, fill); if (!round && !out && q.name) write(q.level ? `${q.name}, ${q.level}` : q.name, x, y - 9 * u); };
   for (const q of o.mmo.marks) pin(q);
-  for (const f of fight.foes) if (f.alive && !f.staged) { const { x, y, out } = on(f.pos); if (out) continue; const fill = f.awake ? FOE : ASLEEP, big = named(f) || f.rank !== 'common'; g.globalAlpha = f.awake ? 1 : 0.75; dot(x, y, (big ? 5 : 3.5) * u, fill, big); storey(x, y, f.pos.y - p.y, fill); g.globalAlpha = 1; if (!round && big) write(f.name, x, y - 9 * u); }
+  for (const f of fight.foes) if (fights(f) && known(f)) { const { x, y, out } = on(f.pos); if (out) continue; const fill = f.awake ? FOE : ASLEEP, big = named(f) || f.rank !== 'common'; g.globalAlpha = f.awake ? 1 : 0.75; dot(x, y, (big ? 5 : 3.5) * u, fill, big); storey(x, y, f.pos.y - p.y, fill); g.globalAlpha = 1; if (!round && big) write(f.name, x, y - 9 * u); }
   if (o.to) pin({ id: 'to', kind: 'goal', at: o.to });
   // him: an arrow the way his body stands
   const fx = Math.sin(hero.facing), fz = Math.cos(hero.facing), hx = fx * c - fz * s, hz = fx * s + fz * c, a = 7.5 * u; g.beginPath(); g.moveTo(mx + hx * a, my + hz * a); g.lineTo(mx - hx * a * 0.7 - hz * a * 0.62, my - hz * a * 0.7 + hx * a * 0.62); g.lineTo(mx - hx * a * 0.28, my - hz * a * 0.28); g.lineTo(mx - hx * a * 0.7 + hz * a * 0.62, my - hz * a * 0.7 - hx * a * 0.62); g.closePath(); g.strokeStyle = '#0b0809'; g.lineWidth = 2.4 * u; g.stroke(); g.fillStyle = '#fff6e2'; g.fill();

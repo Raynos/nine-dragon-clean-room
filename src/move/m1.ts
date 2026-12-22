@@ -11,7 +11,7 @@ import { comes } from './turns';
 export interface Use { at: Vec; word: string; press(): void }
 /** the lens looks from the other car to his own */
 const HOME = Math.PI / 2;
-type Move = Playing & { use?(): Use | null };
+type Move = Playing & { use?(): Use | null; /** where he has to go: the screen shows the way there */ readonly to?: Vec | null };
 
 /** From his seat: a jump, another in the air, the edge, and up. Done when he stands on the roof; the hatch is shut then, and holds him */
 export const hatch: Beat = ({ game, fresh }): Move => {
@@ -33,6 +33,7 @@ export const gap: Beat = ({ game, fresh }): Move => {
   if (fresh) { two.set(); game.put('roof'); } else two.brake(); // (does nothing if the line has stopped already)
   two.on = (e) => { if (e === 'handle') { pulled = true; turn = comes(game.cam, HOME, () => Math.hypot(hero.vel.x, hero.vel.z) < 1.5); } if (e === 'over') { game.sound('land-hard', hero.pos); game.cam.shake(0.5); } };
   return {
+    get to() { if (pulled) return null; const p = two.far.point(HANDLE.x, HANDLE.z); return { ...p, y: p.y + HANDLE.high }; },
     use: () => { const at = two.prompt; return at && { at: { ...at, y: at.y + HANDLE.high }, word: 'Pull', press: () => { two.use(); } }; },
     tick(dt) {
       two.tick(); turn?.(dt);

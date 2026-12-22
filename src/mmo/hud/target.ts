@@ -11,6 +11,10 @@ import { h, Meter, put, say } from './dom';
 /** somebody of the story, by the name he fights under: he has a face there */
 const FACES: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(people as Record<string, { name: string; portrait?: string }>).filter(([, p]) => p.portrait).map(([id, p]) => [p.name.toLowerCase(), id]));
 export const faceOf = (f: Foe): string | null => { const n = f.name.toLowerCase(), id = FACES[n] ?? Object.entries(FACES).find(([name]) => name.split(' ').at(-1) === n)?.[1]; return id ? portrait(id) : null; };
+/** he is still in the fight: not down, not given up, not hanging on his line for good */
+export const fights = (f: Foe): boolean => f.alive && !f.gone && !f.staged && !f.yielded && !(f.line?.held && !f.line.climbs);
+/** he may see where that one is. (One who is `hidden` has to be found: no name, no dot, no arrow; the frame on top stays) */
+export const known = (f: Foe): boolean => !(f as { hidden?: boolean }).hidden;
 export const named = (f: Foe): boolean => !!f.boss || faceOf(f) !== null;
 /** how hard it is for him: grey, green, white, orange, red */
 export const threat = (foe: number, his: number): string => { const d = foe - his; return d <= -4 ? 'grey' : d <= -2 ? 'green' : d < 2 ? 'even' : d < 4 ? 'hard' : 'deadly'; };
@@ -28,9 +32,9 @@ export class Target {
     if (e.type === 'hit') { this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
   }
   draw(dt: number, fight: Fight, him: Vec): void {
-    this.left -= dt; const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z), men = fight.foes.filter((f) => f.alive && f.awake && !f.staged && far(f) < 40), boss = men.find(named);
+    this.left -= dt; const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z), men = fight.foes.filter((f) => f.awake && fights(f) && far(f) < 40), boss = men.find(named);
     // (one with a name stays up there whoever else is hit; a dead one for a moment, to see the bar run out)
-    const kept = this.foe && fight.foes.includes(this.foe) && (this.foe.alive ? this.left > 0 : this.left > HOLDS - 0.7) ? this.foe : null;
+    const kept = this.foe && fight.foes.includes(this.foe) && (fights(this.foe) ? this.left > 0 : this.left > HOLDS - 0.7) ? this.foe : null;
     const f = boss ?? kept ?? fight.fighter.finish ?? men.filter((m) => far(m) < NEAR).sort((a, b) => far(a) - far(b))[0] ?? null; this.root.hidden = !f; if (!f) { this.of = null; return; }
     if (f !== this.of) {
       this.of = f; const big = named(f), face = faceOf(f); this.root.className = `mmo-target ${big ? 'boss' : ''} ${f.rank}`; this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : '';

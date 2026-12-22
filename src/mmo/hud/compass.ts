@@ -2,30 +2,30 @@
 // under it; then the quest with its goal and how far that is, and what else he has taken on.
 import type { Vec } from '../../core/hook';
 import type { Mmo } from '../state';
-import { chart, sized } from './chart';
+import { chart, sized, type Ground } from './chart';
 import { h, say } from './dom';
 import type { Seen } from './hud';
 import { Plan } from './plan';
-import { named } from './target';
+import { fights, known, named } from './target';
 
 /** metres from the middle to the rim, and how much further the ground is cut out */
 const REACH = 26, MORE = 14, SCALE = 5;
 export class Compass {
   readonly root = h('aside', 'mmo-side'); readonly plan = new Plan(REACH + MORE, SCALE); readonly canvas = h('canvas', 'mmo-round');
-  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private beat = 0;
+  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private beat = 0; ground: Ground | null = null;
   constructor(private readonly mmo: Mmo, o: { quest: string; goal: HTMLElement; opens: () => void }) {
     this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', 'Map of what is round you'); this.quest.textContent = o.quest;
     const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.append(disc, this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.fight, this.tasks));
   }
   draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
-    chart(this.g, sized(this.canvas), { reach: REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
+    chart(this.g, sized(this.canvas), { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
     say(this.zone, mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawFight(now, comes); this.drawTasks(p);
   }
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
   private drawFight(now: Seen, comes: Vec | null): void {
-    const p = now.hero.pos, men = now.fight.foes.filter((f) => f.alive && f.awake && !f.staged), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
-    say(this.fight, men.length === 1 && named(men[0]) ? `Beat ${men[0].name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} on the way, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
+    const p = now.hero.pos, men = now.fight.foes.filter((f) => f.awake && fights(f)), far = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), here = men.filter((f) => !known(f) || far(f.pos) < 14), names = new Set(men.map((f) => f.name)), who = names.size === 1 ? [...names][0] : 'Enemies';
+    say(this.fight, men.length === 1 && named(men[0]) ? `Beat ${men[0].name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
     const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(this.mmo.tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
