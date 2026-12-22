@@ -8,7 +8,8 @@ import { fall } from './fall';
 import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
 import { cart, exchange, free } from './roof';
-import { c7, c8, door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
+import { c7, door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
+import { c8 } from './shutter';
 
 const STARTS: Record<M6Beat, Beat> = {
   door, race, platform: hoist, 'last-scene': film('last-scene', lastScene), 'his-play': hisPlay, supper, wall, exchange, free, cart, c7: film('c7', c7),
@@ -22,7 +23,7 @@ export const mission: Mission = {
   scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': 'quiet-floor', theatre: null, c8: null, 'another-hand': null }, streets: { door: 'street-before' }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
   async opened(game) {
     game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
-    if (game.id === 'block' || game.id === 'street') game.zhen = await herBody();
+    if (game.id === 'block' || game.id === 'theatre' || game.id === 'street') game.zhen = await herBody();
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */
   plain: ['platform', 'last-scene', 'c7', 'c8'] satisfies M6Beat[],

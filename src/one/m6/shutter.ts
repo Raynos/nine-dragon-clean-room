@@ -1,0 +1,64 @@
+// C8 for as long as its film is not there (`film` in index.ts): outside, under the night shutter. He is out with a child at each side, Kang has the steel
+// on his back, and she takes at its edge what the bar cannot. Three clicks, his line, and the bar goes. Then black, and the block falls under it.
+import type { Matrix4 } from 'three/webgpu';
+import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { Shape } from '../../look/parts/shape';
+import { residents, type Residents } from '../residents';
+import { ROLES } from '../m3/folk';
+import { headed, Standing } from '../standing';
+import type { HeroState } from '../../hero/state';
+import { COUNT } from './more';
+
+/** the shutter in the theatre's own frame (src/kit/rooms/seats.ts): the floor before it, and where it hangs. `knees`: how far it is open while he runs up to it */
+export const STEEL = { y: 28 * Math.sin(0.21), z: -28 * Math.cos(0.21) - 4.2, half: 3.8, knees: 1.1, back: 1.66, tall: 2.3 } as const;
+/** how far it is open now (m) */
+export const shutter = { open: STEEL.knees as number };
+/** the steel and the iron bar under it: both go with `shutter.open` */
+export function steel(): { shape: Shape; at(t: number, m: Matrix4): void }[] {
+  const s = new Shape(), bar = new Shape(), { half, tall, y, z } = STEEL;
+  for (let i = 0; i < 12; i++) { const h = i * (tall / 12); s.box([-half, h, i % 2 ? -0.05 : -0.09], [half, h + tall / 12, 0.05], { scan: 'metal-sheet', grime: 0.75, tint: i % 2 ? [0.55, 0.6, 0.62] : [0.7, 0.74, 0.76] }); }
+  s.box([-half, -0.02, -0.12], [half, 0.09, 0.1], { scan: 'metal-sheet', grime: 0.9, tint: [0.4, 0.42, 0.44] }); bar.box([-0.03, 0, -0.03], [0.03, 1, 0.03], { scan: 'metal-sheet', grime: 0.8, tint: [0.5, 0.36, 0.28] });
+  return [{ shape: s, at: (_, m) => { m.makeTranslation(0, y + shutter.open, z); } }, { shape: bar, at: (_, m) => { const k = shutter.open; if (k < 0.6) m.makeRotationZ(1.5).setPosition(2.6, y + 0.03, z - 0.5); else m.makeScale(1, k, 1).setPosition(2.9, y, z); } }];
+}
+
+const kids = new WeakMap<Game, Promise<Residents | null>>();
+/** Lok and his sister as bodies that stand by themselves. Asked for while he is still running, so that they are there in time */
+export const children = (game: Game): Promise<Residents | null> => { let k = kids.get(game); if (!k) kids.set(game, (k = residents(game, ['boy', 'sister']).catch((e: unknown) => { console.warn('the children do not come:', e); return null; }))); return k; };
+
+/** a palm that pushes up, its fingers under the steel (they stand on both sides of it) */
+const UP = { fingers: [0, 0.35, -0.94], back: [0, -0.94, -0.35] } as const;
+/** when what is seen or heard (s): his line, he turns round, the bar goes, black, the block, the end */
+const AT = { line: 2.6, turns: 5.4, goes: 7.5, black: 8.3, falls: 8.6, over: 12 } as const;
+const LATE = "You're late, sir. That's everybody.";
+const shot = (eye: Vec, at: Vec, fov: number): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov });
+export const c8: Beat = ({ game }) => {
+  const at = (x: number, out: number, up = 0.03): Vec => ({ x, y: STEEL.y + up, z: STEEL.z - out }), him = at(1.4, 2.7), was = game.armed; let t = 0, n = 0, over = false, folk: Residents | null = null, gone = false, kang: Standing | null = null, her: HeroState | null = null;
+  const done = new Set<string>(), once = (what: string, from: number, f: () => void): void => { if (t >= from && !done.has(what)) { done.add(what); f(); } };
+  game.hero.empty(); game.armed = false; game.put({ at: him, facing: Math.PI }); shutter.open = STEEL.back; void children(game).then((r) => { if (!gone) folk = r; });
+  const words = typeof document === 'undefined' ? null : document.createElement('div'); if (words) { words.className = 'caption'; const b = document.createElement('b'), p = document.createElement('p'); b.textContent = 'Kang'; p.textContent = LATE; words.append(b, p); document.body.append(words); }
+  return {
+    hands: 'none', get count() { return String(COUNT.all - COUNT.short + n); }, get black() { return t > AT.black ? true as const : undefined; }, skip() { over = true; },
+    tick(dt) {
+      if (over) return 'done'; t += dt; if (n < COUNT.short && t > 0.5 + 0.7 * n) { n++; game.sound('table_tap'); }
+      once('line', AT.line, () => { game.sound('m6/kang.late'); words?.classList.add('on'); }); once('turns', AT.turns, () => { game.hero.facing = -0.35; });
+      once('goes', AT.goes, () => { game.sound('lever', at(0, 0)); words?.classList.remove('on'); }); once('falls', AT.falls, () => game.sound('block_fall'));
+      // (it gives an inch at a time before it goes)
+      shutter.open = t < AT.goes ? STEEL.back - 0.035 * Math.floor(t / 1.3) + 0.006 * Math.sin(t * 41) : Math.max(0, STEEL.back - 0.18 - 9 * (t - AT.goes) ** 2);
+      return t > AT.over ? 'done' : 'on';
+    },
+    draw(dt) {
+      if (!kang) { kang = new Standing(game.scene, ROLES.kang, { ...at(-0.1, -0.3), facing: Math.PI }); const k = kang; k.st.load = { how: 'back', heavy: 1, tired: 0.8, brace: 1 }; k.looks = () => game.hero.pos; k.speaks = () => t > AT.line && t < AT.turns; void headed(k.body, 'kang'); }
+      // (bent under it, both hands flat against the steel; with the bar it is out of his hands)
+      const edge = shutter.open - 0.03, goes = t > AT.goes; kang.st.contact = goes ? undefined : { weight: 1, left: { ...at(-0.55, 0, edge), palm: UP }, right: { ...at(0.35, 0, edge), palm: UP }, lean: 0.3 }; kang.tick(dt); kang.draw(dt);
+      // she has the edge in her right hand; when it comes down she lets go and stands back
+      if (game.zhen) {
+        if (!her) { game.scene.add(game.zhen.group); her = { pos: at(-1.75, 0.5), facing: 0.25, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, tied: true }; }
+        const back = goes ? Math.min(0.45, 1.8 * (t - AT.goes)) : 0; her.pos.z = STEEL.z - 0.5 - back; her.vel.z = back > 0 && back < 0.45 ? -1.8 : 0; her.lookAt = goes ? at(-0.1, 0, 0.9) : at(-0.1, -0.3, 1.35); her.contact = goes ? undefined : { weight: 1, right: { ...at(-2.05, 0.02, edge), palm: UP }, lean: 0.25 }; game.zhen.update(dt, her);
+      }
+      if (folk) { const back = t > AT.turns ? 0 : Math.PI; folk.put('boy', at(0.75, 3.1), back); folk.put('sister', at(2.15, 3), back); folk.tick(dt); folk.draw(dt); }
+    },
+    lens: () => (t < AT.turns ? shot(at(-2.5, 5.9, 0.7), at(0.2, 0.6, 1.12), 40) : shot(at(2.9, 5.6, 1.75), at(-0.2, 0, 1.05), 38)),
+    stop() { gone = true; words?.remove(); game.armed = was; shutter.open = STEEL.knees; kang?.stop(); her && game.zhen?.group.removeFromParent(); folk?.away('boy'); folk?.away('sister'); folk?.draw(0); },
+  } satisfies Playing;
+};

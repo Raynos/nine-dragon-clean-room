@@ -14,8 +14,11 @@ import { Homes } from './homes';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 
 /**
- * Where Ren Tao is safe while the block above shears off: a brick pocket on the landing of the old stair. The building check has not proved it yet, so
- * all of it is said here and nowhere else. Floor 6; `wide` and `deep` are its inside, `door` its opening (m).
+ * Where Ren Tao is safe while the block above shears off: a brick pocket on the landing of the old stair, said here and nowhere else. Floor 6; `wide` and
+ * `deep` are its inside, `door` its opening (m). It holds in the building check (3bf46f22, 22 December). In the city's Red Door, u along the street, v into
+ * the hill, floor n at y -57.3 + 2.739 (n - 1), no rubble comes into: this pocket, u -2.89 to -0.84, v 1.1 to 2.6; the stair on floors 1 to 5, u -2.8 to
+ * 2.9, v -2.57 to 2.57; the well on floor 4 in it, u 0 to 2.9, v -0.5 to 2.5; and the way to the hatch, u -7.1 to -3.45, v -1.5 to 1.5. The landing before the pocket falls:
+ * from here he is cut to the stair on floor 5. Our own house has none of that yet: its old stair stands.
  */
 export const POCKET = { floor: 6, wide: 2, deep: 1.5, door: 1, tall: 2.3, /** the middle of its doorway, in the house's own frame (the landing `e-top`) */ at: { x: 12.6, y: 13, z: 28.4 } } as const;
 
@@ -145,7 +148,7 @@ export const fall = (beat: FallBeat): Beat => async ({ game, fresh }) => {
   await Promise.race([f.homes.come, new Promise<void>((r) => { setTimeout(r, 9000); })]);
   if (beat === 'open-room') game.cue('open-room');
   return {
-    hands: 'all', get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },
+    hands: 'all', /* (the house has stops of its own, and what he fell off is often gone by then) */ fallLoses: true, get count() { return String(f.tally.now); }, get prompt() { return f.house.offer; },
     tick() { const is = f.play(), { house } = f; if (is === 'lost') return is; if (house.ended === 'done') { f.tally.settle(COUNT.all - COUNT.short); return 'done'; } return until && later(house.part, until) ? 'done' : 'on'; },
     // (the house, and who is in it, stay from beat to beat)
     stop() { if (beat === 'old-floors' && f.house.ended === 'done') f.stop(); },

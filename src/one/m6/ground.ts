@@ -17,6 +17,7 @@ import { furnish, roofThings } from './furnish';
 import { papers } from './paper';
 import { POCKET, yard } from './fall';
 import { FLOORS, type Sign, signs } from './signs';
+import { STEEL, steel } from './shutter';
 
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.05, z }, facing });
 const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Solid): V3 => [b.x + b.hx, b.y + b.hy, b.z + b.hz];
@@ -119,11 +120,19 @@ export const house: BuildPlace = async () => {
 export const theatre: BuildPlace = () => {
   const { geo } = rooms[0].built(), s = new Shape(), LACQUER: Paint = { scan: 'plaster-pink', tint: [0.8, 0.2, 0.16], grime: 0.6 }; const [floor, ...walls] = geo.solids;
   // (the floor lies aslant: a box about its own middle)
-  const m = floor.rot!; s.at([floor.x, floor.y, floor.z], 0, () => s.box([-floor.hx, -floor.hy, -floor.hz], [floor.hx, floor.hy, floor.hz], { scan: 'wood-planks', tint: [0.7, 0.5, 0.36], grime: 0.8 }), new Quaternion(m.x, m.y, m.z, m.w));
-  for (const b of walls) if (b.tone !== 'pass') s.box(lo(b), hi(b), b.tone === 'floor' ? { scan: 'wood-planks', tint: [0.7, 0.5, 0.36], grime: 0.8 } : LACQUER); else s.box(lo(b), hi(b), { scan: 'metal-sheet', grime: 0.7 });
+  const m = floor.rot!; s.at([floor.x, floor.y, floor.z], 0, () => s.box([-floor.hx - 0.2, -floor.hy, -floor.hz], [floor.hx + 0.2, floor.hy, floor.hz], { scan: 'wood-planks', tint: [0.7, 0.5, 0.36], grime: 0.8 }), new Quaternion(m.x, m.y, m.z, m.w));
+  for (const b of walls) if (b.tone !== 'pass') s.box(b.tone === 'floor' ? [lo(b)[0] - 0.2, lo(b)[1], lo(b)[2]] : lo(b), b.tone === 'floor' ? [hi(b)[0] + 0.2, hi(b)[1], hi(b)[2]] : hi(b), b.tone === 'floor' ? { scan: 'wood-planks', tint: [0.7, 0.5, 0.36], grime: 0.8 } : LACQUER); 
+  // the house stands on it: a boarded ceiling on beams, a lintel over the shutter, and dark wood along the foot of the walls
+  const roof = STEEL.y + 3.4, BEAM: Paint = { scan: 'wood-planks', tint: [0.3, 0.2, 0.15], grime: 0.9 }; s.box([-3.8, roof, STEEL.z - 0.1], [3.8, roof + 0.3, 5.4], { scan: 'wood-planks', tint: [0.42, 0.24, 0.17], grime: 0.9 }); s.box([-3.8, STEEL.y + 2.02, STEEL.z - 0.36], [3.8, roof + 9, STEEL.z - 0.14], LACQUER);
+  // the wall behind the stage up to that ceiling, its plum curtain, and the terrace's stone outside the shutter
+  s.box([-3.8, 4, 5], [3.8, roof, 5.4], LACQUER); for (let i = 0; i < 24; i++) s.box([-3.6 + i * 0.3, 0, 4.72 + 0.09 * (i % 2)], [-3.3 + i * 0.3, 8.4, 4.96], { scan: 'plain', tint: i % 2 ? [0.2, 0.05, 0.13] : [0.27, 0.07, 0.17] });
+  s.box([-3.6, STEEL.y, STEEL.z - 7], [3.6, STEEL.y + 0.015, STEEL.z - 0.13], PAVE);
+  // (inside the side walls: the sun's shadow begins a hand's breadth behind a face, and without a second one in there a bright strip lies along the foot of the wall)
+  for (const x of [-3.88, 3.76]) s.box([x, -1, STEEL.z - 6.95], [x + 0.12, STEEL.y + 3.35, 5], BEAM);
+  for (let z = 3; z > STEEL.z + 1; z -= 3.1) s.box([-3.6, roof - 0.34, z - 0.13], [3.6, roof, z + 0.13], BEAM);
   for (let i = 0; i < 6; i++) for (const x of [-3.4, 3.4]) { const z = 2 - i * 5.4, y = Math.max(0, -z * 0.213) + 2.5; s.at([x, y, z], 0, () => lantern(s, { size: 0.2, colour: [1, 0.42, 0.14] })); s.lamp({ at: [x * 0.9, y, z], colour: WARM, power: 5, reach: 8, kind: 'lamp' }); }
   return {
-    look: { shapes: { theatre: s } }, ground: { solids: geo.solids }, solids: lights(walls), lamps: s.lamps, lights: { clock: 18.2 },
+    look: { shapes: { theatre: s }, movers: steel() }, ground: { solids: geo.solids }, solids: lights([...walls.filter((b) => b.tone !== 'pass'), block(-3.6, 3.6, STEEL.y + 3.4, STEEL.y + 3.7, STEEL.z, 5.4)]), lamps: s.lamps, lights: { clock: 18.2 },
     marks: { start: { at: { x: 0, y: 0.03, z: 3 }, facing: Math.PI } }, box: { min: { x: -3, y: -0.5, z: 0 }, max: { x: 3, y: 2, z: 4.6 } },
   };
 };

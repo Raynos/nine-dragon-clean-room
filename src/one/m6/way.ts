@@ -11,6 +11,7 @@ import { black, talk, waits } from '../plain';
 import { BLOCK, HOIST } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
+import { children, shutter, STEEL } from './shutter';
 
 const near = (a: Vec, b: Vec, r: number, up = 1.6): boolean => Math.hypot(a.x - b.x, a.z - b.z) < r && Math.abs(a.y - b.y) < up;
 /** somebody who only stands there and looks at him: the people of mission 3 (Kang in his red coat, Yun). Made when first drawn */
@@ -74,7 +75,7 @@ export const c7: Beat = (c) => { const p = black('Inside. Go.', 3.2)(c) as Playi
 // ---------------------------------------------------------------- the way out
 /** Step 14. Lok and his sister on his arms, the sword on his back, and the shutter at his knees */
 export const out: Beat = ({ game, fresh }) => {
-  game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own);
+  shutter.open = STEEL.knees; void children(game); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own);
   return {
     // (his arms are full: the kit's carrying keeps his sword and his hook from him)
     /** the kit's own, for a bot */ theatre: g,
@@ -82,18 +83,6 @@ export const out: Beat = ({ game, fresh }) => {
     tick() { g.tick(); if (g.ended === 'failed') return 'lost'; return g.ended === 'done' ? 'done' : 'on'; },
     draw(dt: number) { view ??= rooms[0].view(g, game.hero, { drawing: { scene: own } } as never); view.draw(dt, game.hero.pos); },
     stop() { game.hero.empty(); game.armed = was; own.removeFromParent(); },
-  } as Playing;
-};
-/** C8: three clicks, and Kang under the lintel. His line is on black for now; the clicks come before it, while the number can still be seen */
-const CLICKS = 2.6;
-export const c8: Beat = (c) => {
-  const p = black("You're late, sir. That's everybody.", 5)(c) as Playing, { game } = c; let t = 0, n = 0, late = false, fell = false;
-  return {
-    hands: 'none', get count() { return String(COUNT.all - COUNT.short + n); }, get black() { return t > CLICKS ? p.black : undefined; }, skip: () => p.skip?.(), stop: () => p.stop(),
-    tick(dt: number) {
-      t += dt; if (n < COUNT.short && t > 0.5 + 0.7 * n) { n++; game.sound('table_tap'); } if (t < CLICKS) return 'on';
-      if (!late) { late = true; game.sound('m6/kang.late'); } if (!fell && t > CLICKS + 3.6) { fell = true; game.sound('block_fall'); } return p.tick(dt);
-    },
   } as Playing;
 };
 /** Step 15. She stands ten metres off and looks at her left hand. There is nothing to press but talk */
