@@ -54,6 +54,10 @@ the city, and names the line it was in. Its head lists the buildings whose feet 
 a gust, how many, and how deep the sum presses such a foot into the ground. A zero does
 not count for them.
 
+A part cut out with `parts=` must hold all it leans on. If not, `causes.py` and
+`pushes.py` name what is missing and stop before the run, without a table. `open=1`
+lets `causes.py` go on, for a look only. `near=` warns and goes on.
+
 Tests which parts of a city stand and which fall. A city is a list of pieces
 (houses, slabs, stairs, columns, cables, ground) in JSON. The answer says what
 falls, when and why, and how hard everything else works. It is the fast version

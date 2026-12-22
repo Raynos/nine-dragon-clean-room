@@ -1,6 +1,6 @@
 """What falls first, and what is only pulled down with it.
 
-    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad] [most=16]
+    python causes.py ALL_FOLDER OUT [layers=1] [parts=all] [fine=1] [pins=FILE] [hold=arch.foot,arch.pad] [most=16] [open=1]
                                                                          ALL_FOLDER holds teststand.py and pieces.json: city/ after a build, or all/ of a join
     python causes.py check               a table hit by a falling mast must come out as a victim
 
@@ -173,6 +173,13 @@ def open_(r):
     return [f"NO VERDICT: {'cut off at the limit on rounds; ' if r.stopped else ''}{s.get('norest', 0)} buildings found no rest in the last look at the gusts"]+[f'   no rest: {x}' for x in list(names)[:20]]
 
 
+def whole(sel, opt):
+    """A part cut out without something it leans on is no result: the run says which piece is missing and stops before it begins."""
+    import pushes; miss = pushes.missing(sel)
+    if miss: print(f'LEANED ON BUT NOT IN THE TEST: {len(miss)} {miss[:6]}')
+    if miss and opt.get('open') != '1': sys.exit('NO RESULT, no table written: take the missing pieces into parts= as well. open=1 goes on all the same, for a look only')
+
+
 def ceiling(most):
     """The run ends itself, and says where, before it takes the machine from everybody else. Looks at what it holds now, also while the city is read."""
     import threading, traceback; main_ = threading.main_thread().ident
@@ -266,7 +273,7 @@ def main():
     of = owners(T.PC); old = None; how = dict(fine=os.environ.get('FINE', '0'), wind=os.environ.get('WIND', '1'), load=os.environ.get('LOAD', '1'), parts=opt.get('parts', 'all'), front=os.environ.get('FRONT', '1'))
     if os.path.exists(out+'/layer1.json'): shutil.copy(out+'/layer1.json', out+'/before.json'); old = json.load(open(out+'/before.json'))
     if old and old.get('how') != how: print(f"the run before had other settings ({old.get('how')}), so nothing is compared with it: use one OUT for each"); old = None
-    sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); held = dict(b=set(), j=set())
+    sel = T.PC if opt.get('parts', 'all') == 'all' else T.pick(opt['parts']); whole(sel, opt); held = dict(b=set(), j=set())
     if opt.get('hold'):
         few = tuple(opt['hold'].split(',')); sel = [dict(p, anchor=True) if p['id'].startswith(few) else p for p in sel]; print('  HELD BY HAND, NO VERDICT:', sum(p['id'].startswith(few) for p in sel), 'pieces', few)
     for n in range(1, int(opt.get('layers', 1))+1):

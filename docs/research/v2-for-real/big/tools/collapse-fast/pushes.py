@@ -41,7 +41,16 @@ def read(where, out, parts='all', near=''):
             tell(f'   {time.strftime("%H:%M:%S")} joints over breaking {int((v["use"] >= 1).sum())}, blocks {int((v["cut"] >= 1).sum())}; most memory so far {gb():.1f} GB')
             keep(r, r.gov, core.WHY, out+'/pushes.npz'); tell(f'   kept in {out}/pushes.npz'); os._exit(0)
     core.Run = One
-    with contextlib.redirect_stdout(io.StringIO()): T.run('near', sel=around(T.PC, near), name='near') if near else T.run(parts, name='pushes') if parts != 'all' else T.run('all', sel=T.PC, name='all')
+    sel = around(T.PC, near) if near else T.PC if parts == 'all' else T.pick(parts); miss = missing(sel)
+    if miss: print(f'LEANED ON BUT NOT IN THE TEST: {len(miss)} {miss[:6]}')
+    if miss and not near: sys.exit('NO RESULT: take the missing pieces into parts= as well')
+    if miss: print('Cut out by near=: forces close to the edge of the cut are not those of the whole city')
+    with contextlib.redirect_stdout(io.StringIO()): T.run('all', sel=sel, name='pushes')
+
+
+def missing(sel):
+    """Pieces that something in a cut-out part leans on, and that are not in it."""
+    have = {p['id'] for p in sel}; return sorted({o for p in sel for o in p['on'] if o != 'rock' and o not in have})
 
 
 def around(ps, near):
