@@ -252,8 +252,6 @@ export class Person {
       for (let i = 0; i < n; i++) this.set(first + i, strip.at[i], strip.at[i + 1].clone().sub(strip.at[i]), chestFwd);
     }
     this.fresh = false;
-    // (the renderer would do this itself, and hand the last frame's to the card: at a cut nobody is there yet)
-    this.mesh.skeleton.update();
   }
   /** her sword is in her hand; and what a blade points at when no clip has it */
   drawn = false;

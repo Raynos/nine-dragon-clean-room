@@ -10,6 +10,7 @@ import { drawn } from '../core/rides';
 import { tellProgress, type Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { TickClock } from '../render/frames';
+import { nextPicture } from '../render/step';
 import { scenePage } from '../scene/page';
 import type { ActorPose } from '../scene/score';
 import type { P3 } from '../scene/data';
@@ -175,7 +176,7 @@ if (scenes.main) {
     frame(): number {
       const ask = scenes.asks;
       if (ask && scenes.main && scenes.main.t - scenes.main.score.press(scenes.main.t)!.t >= api.press) hand.tap(ask.button as Action);
-      clock += 1 / 60; advance(1 / 60); levels.push([game.nums.drums, scenes.pace]); return clock;
+      nextPicture(renderer); clock += 1 / 60; advance(1 / 60); levels.push([game.nums.drums, scenes.pace]); return clock;
     },
     /** what the page has over the picture, for a film of the picture alone */
     paint(x: CanvasRenderingContext2D): void {

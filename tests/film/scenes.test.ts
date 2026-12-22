@@ -138,7 +138,7 @@ describe('scenes in grey', () => {
         if (v >= 0) worst = Math.max(worst, Math.abs(n - v));
         v = n; was = l; by = r.hero.pos.z;
       }
-      expect(worst, `${id}, ${aspect === WIDE ? 'wide' : 'tall'}`).toBeLessThan(0.04); // (the fight's own camera makes steps of up to 0.035 as it plans its way)
+      expect(worst, `${id}, ${aspect === WIDE ? 'wide' : 'tall'}`).toBeLessThan(0.04); // (only to 5 frames after the end: later on the fight's own camera starts and turns within one frame, by up to 0.5)
     }
   });
   it('gives him his stick back before the picture', async () => {
