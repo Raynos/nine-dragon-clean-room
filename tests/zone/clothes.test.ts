@@ -11,7 +11,7 @@ function open(s = shelf()) { const visit = new Visit(new City(s), s); let seen =
 describe('the tailor', () => {
   it('sells a coat once, puts it on, and he can change between those that are his', () => {
     const { shop, p, on, seen } = open(), of = (id: string) => shop.stock.find((o) => o.id === id)!; p.coins = CLOTHS.jade.coins - 1; expect(shop.buy('jade')).toBe(false); expect([on.on, seen()]).toEqual([null, 0]);
-    p.coins++; expect(of('own').not).toBe('You wear it'); expect(shop.buy('jade')).toBe(true); expect([p.coins, on.on, seen()]).toEqual([0, 'jade', 1]); expect(of('jade')).toMatchObject({ not: 'You wear it' }); expect(shop.buy('jade')).toBe(false);
+    p.coins++; expect(of('own').not).toBe('You wear it'); expect(shop.buy('jade')).toBe(true); expect([p.coins, on.on, seen()]).toEqual([0, 'jade', 1]); expect(of('jade')).toMatchObject({ not: 'You wear it', price: 0 }); expect(shop.buy('jade')).toBe(false);
     expect(of('ink').wear).toBeUndefined(); expect(of('own').wear!()).toBe(true); expect(on.on).toBe(null); expect(of('jade').wear!()).toBe(true); expect([on.on, p.coins]).toEqual(['jade', 0]);
   });
   it('keeps what he has and has on, and lets nobody wear what is not his', () => {

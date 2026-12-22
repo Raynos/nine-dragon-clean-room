@@ -13,6 +13,7 @@ const TURNS = 4;
 const TRADES: readonly Trades[] = [
   { id: SMITH.id, name: SMITH.name, word: SMITH.word, keeper: SMITH, ours: SECOND, opens: (who, t) => smith({ ...who, word: 'Buys, sells and improves gear' }, t) },
   { id: 'trader', name: 'Trader', word: 'Trade', opens: (who, t) => smith({ ...who, word: `Buys and sells gear. New goods at ${String(turn(t.visit.city.clock, TURNS).next).padStart(2, '0')}:00` }, t, { mends: false, turns: TURNS }) },
+  { id: 'bench', name: 'Mender', word: 'Repairs', opens: (who, t) => smith({ ...who, word: 'Improves gear, and buys what you find' }, t, { gear: false }) },
 ];
 export default {
   id: 'shops',

@@ -26,7 +26,7 @@ export function tailor(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, visit
   return {
     ...who,
     get stock(): Offer[] {
-      return Object.entries(CLOTHS).map(([id, k]) => ({ id, name: k.name, picture: 'post-coat', price: k.coins, does: k.does, about: 'Looks only: your gear stays as it is', not: on(id) ? 'You wear it' : null, ...(has(id) && !on(id) ? { wear: () => wear(id) } : {}) }));
+      return Object.entries(CLOTHS).map(([id, k]) => ({ id, name: k.name, picture: 'post-coat', price: has(id) ? 0 : k.coins, does: k.does, about: 'Looks only: your gear stays as it is', not: on(id) ? 'You wear it' : null, ...(has(id) && !on(id) ? { wear: () => wear(id) } : {}) }));
     },
     buy(id) { if (!CLOTHS[id] || has(id) || !visit.earner.spend(CLOTHS[id].coins)) return false; c.has = [...c.has, id]; return wear(id); },
   };
