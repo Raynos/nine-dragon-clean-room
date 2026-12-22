@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:50:43.823945+00:00",
+  "updated": "2026-12-22T15:09:14.352573+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -829,12 +829,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-mark-cash-drawer-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tide-mark-no18-market-cash-drawer-lod-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-mark-cash-drawer-v2"
       ]
     },
     {
@@ -31946,9 +31947,733 @@
       "preview": "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-1.webp",
       "scope": "Original first standalone fluted ceramic cup ornament. Decorative only; no fluid simulation or plumbing behavior. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "rooftop-town.enamel-picnic-lunchbox",
+      "name": "Red Finch 12 enamel picnic lunchbox",
+      "pack": "Rooftop Town",
+      "category": "Market and household props",
+      "districts": [
+        "Rooftop Town"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-town-red-finch-12-lunchbox-v1",
+      "preview": "previews/rooftop-town-red-finch-12-lunchbox-v1-1.webp",
+      "scope": "Original first standalone red enamel picnic carry case, separately authored from earlier pantry tins and picnic table. Static closed prop. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "sparrow-town.bicycle-wheel-truing-stand",
+      "name": "Lantern Spoke No. 27 bicycle wheel truing stand",
+      "pack": "Sparrow Town repair-shop fittings",
+      "category": "Prop",
+      "districts": [
+        "Sparrow Town"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-lantern-spoke-27-truing-stand",
+      "preview": "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-1.webp",
+      "scope": "Original first standalone physically modeled bicycle wheel repair fixture for Sparrow Town, distinct from any full bicycle, wheel decoration, place signage, or poster. No archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "cable-cross.first-aid-wall-cabinet",
+      "name": "Willow Cross Aid Cabinet No. 14",
+      "pack": "Cable Cross corridor fittings",
+      "category": "Prop",
+      "districts": [
+        "Cable Cross"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cable-cross-willow-aid-cabinet-14-original",
+      "preview": "previews/cable-cross-willow-aid-cabinet-14-original-1.webp",
+      "scope": "Original first standalone static corridor aid cupboard for Cable Cross, with fixed glass door and stocked shelves; no clinical function. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "sky-docks.railing-lifebuoy",
+      "name": "Whitewake 04 decorative railing lifebuoy",
+      "pack": "Sky Docks railing fittings",
+      "category": "Prop",
+      "districts": [
+        "Sky Docks"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-whitewake-04-railing-lifebuoy-v1",
+      "preview": "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-1.webp",
+      "scope": "Original first standalone decorative ring-and-cradle dock prop, modeled as static environmental art only; no life-safety function. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "sparrow-town.cycle-rubber-patch-roller",
+      "name": "Mulberry Press No. 06 cycle rubber patch roller",
+      "pack": "Sparrow Town repair-shop fittings",
+      "category": "Prop",
+      "districts": [
+        "Sparrow Town"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-mulberry-press-06-patch-roller",
+      "preview": "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-1.webp",
+      "scope": "Original first standalone cycle repair worktop rubber patch roller for Sparrow Town, with no prior archived donor or synonym of the separate wheel truing stand. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "coffin-row.folded-paper-memorial-house",
+      "name": "Twin Courtyard No. 11 folded paper memorial house",
+      "pack": "Coffin Row paper craft props",
+      "category": "Prop",
+      "districts": [
+        "Coffin Row"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/coffin-row-twin-courtyard-paper-house-11-original",
+      "preview": "previews/coffin-row-twin-courtyard-paper-house-11-original-1.webp",
+      "scope": "Original first standalone folded-paper workshop miniature with two swept eaves, scale-model porch and open grilles. No archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "pear-garden.tripod-orchard-ladder",
+      "name": "Golden Bough 23 orchard tripod ladder",
+      "pack": "Pear Garden orchard hand tools",
+      "category": "Prop",
+      "districts": [
+        "Pear Garden"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-golden-bough23-orchard-ladder-v1",
+      "preview": "previews/pear-garden-golden-bough23-orchard-ladder-v1-1.webp",
+      "scope": "Original first standalone portable orchard tripod ladder; separate rear leg and seven actual rungs; static, not climbable. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "through-tower-station.carry-on-fit-gauge",
+      "name": "Moorhen No. 21 baggage fit gauge",
+      "pack": "Through-Tower Station passenger fittings",
+      "category": "Prop",
+      "districts": [
+        "Through-Tower Station"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/moorhen-no21-through-tower-carry-on-fit-gauge-v1",
+      "preview": "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-1.webp",
+      "scope": "Original first standalone station baggage gauge; open outline, floor slats and raised graduation tabs, with no gameplay fitting function. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "eighteen-steps.wall-mounted-landing-bell-register",
+      "name": "Three Echo No. 18 wall-mounted landing bell register",
+      "pack": "Eighteen Steps arrival fittings",
+      "category": "Prop",
+      "districts": [
+        "Eighteen Steps"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-three-echo-18-landing-bell-register",
+      "preview": "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-1.webp",
+      "scope": "Original first standalone civilian three-bell stair landing register, which is distinct from the separate temple bells, landing shelves and doorway modules. No archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "glass-market.folding-bellows-portrait-camera",
+      "name": "Verdigris Portrait 09 folding-bellows camera",
+      "pack": "Glass Market portrait-shop wares",
+      "category": "Prop",
+      "districts": [
+        "Glass Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-verdigris-portrait-09-folding-bellows-camera-v1",
+      "preview": "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-1.webp",
+      "scope": "Original first standalone decorative portrait-shop camera with modeled fold bellows and optical elements, distinct from the cinema dolly; no working optics. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "west-market.eggette-iron",
+      "name": "Gold Bubble No. 05 eggette iron",
+      "pack": "West Market night stall props",
+      "category": "Prop",
+      "districts": [
+        "West Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-gold-bubble-eggette-iron-05-original",
+      "preview": "previews/west-market-gold-bubble-eggette-iron-05-original-1.webp",
+      "scope": "Original first standalone fixed-open eggette iron, West Market catalogue prop proof staged in a separate Night Market style stall. No functional mechanism or archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "studio-nine.cel-registration-lightbox",
+      "name": "Mooncell No. 09 cel-registration lightbox",
+      "pack": "Studio Nine animation workbench",
+      "category": "Prop",
+      "districts": [
+        "Studio Nine"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/mooncell-no09-studio-nine-cel-registration-lightbox-v1",
+      "preview": "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-1.webp",
+      "scope": "Original first standalone cel-registration lightbox with original translucent artwork and modeled pins. No functional gameplay or archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "kite-village.oil-paper-parasol-lacing-jig",
+      "name": "Plum Rain No. 06 parasol lacing jig",
+      "pack": "Kite Village parasol workshop",
+      "category": "Prop",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-plum-rain-parasol-jig-06-original",
+      "preview": "previews/kite-village-plum-rain-parasol-jig-06-original-1.webp",
+      "scope": "Original first standalone half-papered parasol on a spindle, distinct from complete umbrellas; ornament, open ribs and cords are geometrically modeled. Static craft scenery only. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "pump-cathedral.twin-glass-oil-cup-display",
+      "name": "Citrine Drop No. 11 twin glass oil-cup display",
+      "pack": "Pump Cathedral maintenance gallery fittings",
+      "category": "Prop",
+      "districts": [
+        "Pump Cathedral"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups",
+      "preview": "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-1.webp",
+      "scope": "Original first standalone twin glass maintenance-gallery accent; distinct from the existing gauge bank, pumps, casings and pressure fittings. No archived donor or placement. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "cloud-terrace.public-book-exchange",
+      "name": "Cloud Pages 18 public book exchange",
+      "pack": "Cloud Terrace public furnishings",
+      "category": "Prop",
+      "districts": [
+        "Cloud Terrace"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cloud-terrace-cloud-pages18-public-book-exchange-v1",
+      "preview": "previews/cloud-terrace-cloud-pages18-public-book-exchange-v1-1.webp",
+      "scope": "Original first standalone weather-capped public book exchange with fixed glass shutter and two shelves; not a functional game system. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "hanging-wall.woven-wall-slipper-caddy",
+      "name": "Loquat Step 08 woven wall slipper caddy",
+      "pack": "Hanging Wall apartment entry fittings",
+      "category": "Prop",
+      "districts": [
+        "Hanging Wall"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-loquat-step-08-woven-slipper-caddy-v1",
+      "preview": "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-1.webp",
+      "scope": "Original first standalone open woven entrance caddy with two modeled slippers; distinct from earlier loose footwear. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "black-lotus.triple-scallop-footlights",
+      "name": "Golden Scallop No. 22 stage footlights",
+      "pack": "Black Lotus stage dressing",
+      "category": "Prop",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-golden-scallop-footlights-22-original",
+      "preview": "previews/black-lotus-golden-scallop-footlights-22-original-1.webp",
+      "scope": "Original first standalone floor-mounted stage dressing, three scalloped scoops and decorative emissive lenses only. Does not cast gameplay light. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "ghost-station.enamel-sand-pail-stand",
+      "name": "Ember Petal No. 29 enameled pail and stand",
+      "pack": "Ghost Station minor platform furnishings",
+      "category": "Prop",
+      "districts": [
+        "Ghost Station"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-ember-petal-29-enamel-sand-pail",
+      "preview": "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-1.webp",
+      "scope": "Original first standalone enameled pail and separate iron stand; not a debris-pack alias. No archived donor or placement. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "pile-forest.concrete-core-sample-cradle",
+      "name": "River Grain No. 16 concrete sample cradle",
+      "pack": "Pile Forest workshop displays",
+      "category": "Prop",
+      "districts": [
+        "Pile Forest"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1",
+      "preview": "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-1.webp",
+      "scope": "Original first standalone three cast concrete sample cores resting in a fitted cradle; decorative material display, not a structural tool. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Pile Forest • River Grain No.16 sample-core cradle",
+      "desc": "New standalone Pile Forest materials workbench furnishing. Three distinctly fractured aggregate samples, individual real eccentric dark-pocket wells, tight independent curved cast-metal cradles, concrete grain and a bilingual enamel case badge. Native art proof includes separate genuine Pile Forest Silt Index geometry for scale. Three independently authored detail tiers, no reused target or scene placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-1.webp",
+      "morePreviews": [
+        "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-2.webp",
+        "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-3.webp",
+        "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-4.webp",
+        "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-5.webp",
+        "previews/river-grain-no16-pile-forest-concrete-core-sample-cradle-v1-6.webp"
+      ]
+    },
+    {
+      "name": "Ghost Station • Ember Petal No. 29 enameled pail and stand",
+      "desc": "Original first standalone platform dressing: a conical vermilion enamel pail with painted curved station mark, modeled sand below a true rolled rim, blackened bail and three-foot wrought cradle. Blender mouth and rim rays, floor and pivots, branch seat checks; three real LODs and six labeled WebGL views. No archived donor, working safety feature or gameplay placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ghost-station-ember-petal-29-enamel-sand-pail",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-1.webp",
+      "morePreviews": [
+        "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-2.webp",
+        "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-3.webp",
+        "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-4.webp",
+        "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-5.webp",
+        "previews/ultra-ghost-station-ember-petal-29-enamel-sand-pail-6.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Golden Scallop Footlights No. 22",
+      "desc": "Original decorative low-stage piece with three unlike formed brass scallops, shaped frosted lenses, and plum lacquer base with a numbered maker plate. Three validated tiers. Emissive material only; no actual light behavior or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-golden-scallop-footlights-22-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/black-lotus-golden-scallop-footlights-22-original-1.webp",
+      "morePreviews": [
+        "previews/black-lotus-golden-scallop-footlights-22-original-2.webp",
+        "previews/black-lotus-golden-scallop-footlights-22-original-3.webp",
+        "previews/black-lotus-golden-scallop-footlights-22-original-4.webp",
+        "previews/black-lotus-golden-scallop-footlights-22-original-5.webp",
+        "previews/black-lotus-golden-scallop-footlights-22-original-6.webp"
+      ]
+    },
+    {
+      "name": "Loquat Step No. 08 · Hanging Wall",
+      "desc": "First separately authored decorative apartment wall caddy, with open cane geometry, split pockets, original enamel and two independently drawn civilian slippers. True native proof and three checked static tiers. Not an existing catalogue remaster or game-integrated prop.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-wall-loquat-step-08-woven-slipper-caddy-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-1.webp",
+      "morePreviews": [
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-2.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-3.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-4.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-5.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-6.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-7.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-8.webp",
+        "previews/hanging-wall-loquat-step-08-woven-slipper-caddy-v1-9.webp"
+      ]
+    },
+    {
+      "name": "Cloud Pages 18 • Cloud Terrace public book exchange",
+      "desc": "Original stand-alone freestanding civic lending cabinet with sculpted rain cap, original header, separate stocked and measurably recessed shelves, held-open transparent display shutter and a stone-set pedestal. Three verified tiers and native terrace proof. No working door, gameplay, historical donor or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cloud-terrace-cloud-pages18-public-book-exchange-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cloud-terrace-cloud-pages18-public-book-exchange-v1-1.webp",
+      "morePreviews": [
+        "previews/cloud-terrace-cloud-pages18-public-book-exchange-v1-2.webp",
+        "previews/cloud-terrace-cloud-pages18-public-book-exchange-v1-3.webp"
+      ]
+    },
+    {
+      "name": "Pump Cathedral • Citrine Drop No. 11 twin glass cups",
+      "desc": "Original first standalone maintenance-gallery wall dressing. Two formed glass shells with individually modeled amber fills and cast bronze crowns, seated on a spruce enamel fork yoke. Exact Blender glass thickness, independent heights, paired support contacts and four wall checks. Three true LODs and six labeled WebGL proofs. No archived donor, simulation or game placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-1.webp",
+      "morePreviews": [
+        "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-2.webp",
+        "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-3.webp",
+        "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-4.webp",
+        "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-5.webp",
+        "previews/ultra-pump-cathedral-citrine-drop-11-twin-glass-cups-6.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Plum Rain Parasol Jig No. 06",
+      "desc": "Original part-finished workshop parasol. Plum-blossom painted oiled paper covers one continuous arc, leaving six open sectors, with 22 modeled ribs, thread and fixed peg stand. Three validated static visual tiers and native rooftop stage proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village-plum-rain-parasol-jig-06-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/kite-village-plum-rain-parasol-jig-06-original-1.webp",
+      "morePreviews": [
+        "previews/kite-village-plum-rain-parasol-jig-06-original-2.webp",
+        "previews/kite-village-plum-rain-parasol-jig-06-original-3.webp",
+        "previews/kite-village-plum-rain-parasol-jig-06-original-4.webp",
+        "previews/kite-village-plum-rain-parasol-jig-06-original-5.webp",
+        "previews/kite-village-plum-rain-parasol-jig-06-original-6.webp"
+      ]
+    },
+    {
+      "name": "Studio Nine • Mooncell No.09 cel-registration lightbox",
+      "desc": "First standalone animator’s desk lightbox. Separate low-light frosted diffuser, actual translucent illustrated cel with three punched registration holes and facing brass pins, aft slot recess, green enamel cast wedge and four grounded shoe pads. Three independent authored display tiers, same placement envelope. Native context includes authentic Second Take archive film canisters separately, not part of the new artwork. No scene integration, electronics or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/mooncell-no09-studio-nine-cel-registration-lightbox-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-1.webp",
+      "morePreviews": [
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-2.webp",
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-3.webp",
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-4.webp",
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-5.webp",
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-6.webp",
+        "previews/mooncell-no09-studio-nine-cel-registration-lightbox-v1-7.webp"
+      ]
+    },
+    {
+      "name": "Night Market • Gold Bubble Eggette Iron No. 05",
+      "desc": "First original eggette iron model with two worn cast plates, 38 real recessed molds, and two turned handles in a fixed art pose. Three verified tiers, no heat, functional mechanism or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market-gold-bubble-eggette-iron-05-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/west-market-gold-bubble-eggette-iron-05-original-1.webp",
+      "morePreviews": [
+        "previews/west-market-gold-bubble-eggette-iron-05-original-2.webp",
+        "previews/west-market-gold-bubble-eggette-iron-05-original-3.webp",
+        "previews/west-market-gold-bubble-eggette-iron-05-original-4.webp",
+        "previews/west-market-gold-bubble-eggette-iron-05-original-5.webp",
+        "previews/west-market-gold-bubble-eggette-iron-05-original-6.webp"
+      ]
+    },
+    {
+      "name": "Verdigris Portrait 09 · Glass Market",
+      "desc": "Original first standalone decorative Glass Market portrait camera. Real accordion leather casing, curved coated lens, walnut focusing rails and separate ground-glass rear. Three validated static GLBs with native images; not a previous archive remaster, working camera, or integrated game scene.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-verdigris-portrait-09-folding-bellows-camera-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-1.webp",
+      "morePreviews": [
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-2.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-3.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-4.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-5.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-6.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-7.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-8.webp",
+        "previews/glass-market-verdigris-portrait-09-folding-bellows-camera-v1-9.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Three Echo No. 18 landing bells",
+      "desc": "Original first standalone civilian stair landing arrival-bell register. Three hollow cast bronze bells with distinct static clappers, red cords and porcelain pulls, on an indigo mounting board with a bilingual raised plaque. Three actual geometry tiers; native mouth clearance, lip, clapper and wall-contact verification. Six labeled WebGL views. No previous donor, ringing feature, gameplay or integration claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-three-echo-18-landing-bell-register",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-2.webp",
+        "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-3.webp",
+        "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-4.webp",
+        "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-5.webp",
+        "previews/ultra-eighteen-steps-three-echo-18-landing-bell-register-6.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower • Moorhen No.21 baggage fit gauge",
+      "desc": "New independent Through-Tower platform furnishing, not an alias to a fare reader, baggage shelf, merchant scale or crate trolley. Paired curving teal arms and brass joints, true open cavity and six slotted walnut rails, two base feet, nine real projection graduations and a bilingual crest. Actual archive-backed Through-Tower platform strip in native context, not delivered inside asset or integrated. Three newly authored runtimes with identical art envelopes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/moorhen-no21-through-tower-carry-on-fit-gauge-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-1.webp",
+      "morePreviews": [
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-2.webp",
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-3.webp",
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-4.webp",
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-5.webp",
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-6.webp",
+        "previews/moorhen-no21-through-tower-carry-on-fit-gauge-v1-7.webp"
+      ]
+    },
+    {
+      "name": "Golden Bough 23 • Pear Garden tripod harvest ladder",
+      "desc": "Original static orchard scenery with seven actual timber rungs, two tapered weathered front stiles, one single splayed cedar rear support, three seating feet, brass mortise marks and an orchard crew stamp. Three verified tiers and native visual orchard study, no historical donor or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pear-garden-golden-bough23-orchard-ladder-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/pear-garden-golden-bough23-orchard-ladder-v1-1.webp",
+      "morePreviews": [
+        "previews/pear-garden-golden-bough23-orchard-ladder-v1-2.webp",
+        "previews/pear-garden-golden-bough23-orchard-ladder-v1-3.webp"
+      ]
+    },
+    {
+      "name": "Coffin Row • Twin Courtyard Paper House No. 11",
+      "desc": "First original hand-folded paper display miniature. Real swept double eaves, paper ribs, open porch, cutout grille and independent interior. Three validated visual tiers, native screenshots and editable geometry. Art only; no integration or game mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/coffin-row-twin-courtyard-paper-house-11-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/coffin-row-twin-courtyard-paper-house-11-original-1.webp",
+      "morePreviews": [
+        "previews/coffin-row-twin-courtyard-paper-house-11-original-2.webp",
+        "previews/coffin-row-twin-courtyard-paper-house-11-original-3.webp",
+        "previews/coffin-row-twin-courtyard-paper-house-11-original-4.webp",
+        "previews/coffin-row-twin-courtyard-paper-house-11-original-5.webp",
+        "previews/coffin-row-twin-courtyard-paper-house-11-original-6.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Mulberry Press No. 06 patch roller",
+      "desc": "Original first standalone Sparrow Town bicycle repair patch roller. Paired actual nickel drums with an open space and separate static patch coupon, pinned oxblood cast shoulders, bronze axle collars and walnut bench foot. Distinct from the Lantern Spoke truing stand. Three real tiers, native geometry checks and six real labeled WebGL views. Static art, not a mechanism or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-mulberry-press-06-patch-roller",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-2.webp",
+        "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-3.webp",
+        "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-4.webp",
+        "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-5.webp",
+        "previews/ultra-sparrow-town-mulberry-press-06-patch-roller-6.webp"
+      ]
+    },
+    {
+      "name": "Whitewake 04 · Sky Docks",
+      "desc": "Original standalone static decorative dock ring with open railing cradle, worn orange canvas, four proud cream wraps and real outer rope. Three locally checked GLBs and native photos. No historical donor or older standalone remaster; not actual safety equipment or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-whitewake-04-railing-lifebuoy-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-1.webp",
+      "morePreviews": [
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-2.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-3.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-4.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-5.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-6.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-7.webp",
+        "previews/sky-docks-whitewake-04-railing-lifebuoy-v1-8.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Willow Cross Aid Cabinet No. 14",
+      "desc": "Original shared corridor cupboard. Green enamel, fixed partly open transparent door, real hinge hardware, type on a separate plate and three filled shelves. Three verified visual tiers, static art only and not live or playable.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cable-cross-willow-aid-cabinet-14-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cable-cross-willow-aid-cabinet-14-original-1.webp",
+      "morePreviews": [
+        "previews/cable-cross-willow-aid-cabinet-14-original-2.webp",
+        "previews/cable-cross-willow-aid-cabinet-14-original-3.webp",
+        "previews/cable-cross-willow-aid-cabinet-14-original-4.webp",
+        "previews/cable-cross-willow-aid-cabinet-14-original-5.webp",
+        "previews/cable-cross-willow-aid-cabinet-14-original-6.webp"
+      ]
+    },
+    {
+      "name": "Tide Mark No.18 market till V3 • one-draw true far",
+      "desc": "Exact West Market P0 cash drawer. New far retains the genuine fixed-open five-well tray, 12 marked keys, raised number tickets, pierced token faces, curves and usable visual pull opening, but reduces V2 medium geometry by 37.5% and GLB bytes by 48.6%. One atlas material draw with exact medium outer envelope. Official V2 near/mid carry unchanged. No integration or new catalogue target.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tide-mark-no18-market-cash-drawer-lod-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 2,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/tide-mark-no18-market-cash-drawer-lod-v3-1.webp",
+      "morePreviews": [
+        "previews/tide-mark-no18-market-cash-drawer-lod-v3-2.webp",
+        "previews/tide-mark-no18-market-cash-drawer-lod-v3-3.webp",
+        "previews/tide-mark-no18-market-cash-drawer-lod-v3-4.webp",
+        "previews/tide-mark-no18-market-cash-drawer-lod-v3-5.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Lantern Spoke No. 27 truing stand",
+      "desc": "Original first standalone Sparrow Lane repair-shop fixture. True 32-spoke nickel wheel, physically opened rim and balanced axle sleeves, layered cast enamel fork, static gauge and brass repair plaque. All three lean geometry tiers retain all 32 spokes and actual rim contacts. Six labeled WebGL views. No historical donor, adjustment mechanism or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-lantern-spoke-27-truing-stand",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-2.webp",
+        "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-3.webp",
+        "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-4.webp",
+        "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-5.webp",
+        "previews/ultra-sparrow-town-lantern-spoke-27-truing-stand-6.webp"
+      ]
+    },
+    {
+      "name": "Red Finch 12 • Rooftop Town enamel picnic lunchbox",
+      "desc": "Original closed picnic carrier with an enamel-style red shell, authored finch and rooftop lid print, raised badge, visible paired clasps, a genuinely empty carry arch, recessed gasket and four seating feet. Three verified tiers and real WebGL2 picnic-table study; no old donor, interaction or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-town-red-finch-12-lunchbox-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/rooftop-town-red-finch-12-lunchbox-v1-1.webp",
+      "morePreviews": [
+        "previews/rooftop-town-red-finch-12-lunchbox-v1-2.webp",
+        "previews/rooftop-town-red-finch-12-lunchbox-v1-3.webp"
+      ]
+    },
     {
       "name": "Tide Listener stone dragon relief V3 • real openwork far tier",
       "desc": "Existing Dragon Gate Square P0. New 18,174-triangle true far saves 30.9% triangles and 33.6% file bytes vs the original medium, and keeps 148 separate chiseled scales, the open oval, modeled whiskers and antler forks, real moon pearl, bilingual plaque and exact original ground datum. Near and mid are official byte-identical carries. Hundreds of true open rays and same-camera native plaza-stage proof; not integrated.",
