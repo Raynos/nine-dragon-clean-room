@@ -14,7 +14,7 @@ import { ROW_LIGHT, STEAM } from './m5-places';
 import { once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { HALL, WU, WuFight } from './m5-wu';
-import { headed } from './standing';
+import { headed, type Standing } from './standing';
 
 const PI = Math.PI;
 /** what a row says for itself: that it wakes, that it is live, that it is dead, and that it has him */
@@ -37,6 +37,15 @@ class Rows implements Extra {
   stop(): void { this.now = new Hazards([]); this.dark = false; this.glow = 4; }
 }
 export const rowsOf = once((game: Game) => new Rows(game));
+
+/** Behind the black that a place opens with they are drawn below the floor in every size of their heads, and stand where they belong with the first tick.
+ *  A head whose finest size is first wanted at a cut to its face comes a second late, and somebody without a head says the line */
+export const drawnFirst = (game: Game, p: Playing, ...who: Standing[]): Playing => {
+  // (he himself stands where he is, and is only drawn whether the lens has him or not)
+  const his: THREE.Object3D[] = []; game.him?.group?.traverse((o) => { if (o.frustumCulled) { his.push(o); o.frustumCulled = false; } });
+  for (const s of who) s.hide(true); let up = false; const tick = p.tick.bind(p);
+  return Object.assign(p, { tick(dt: number) { if (!up) { up = true; for (const s of who) s.hide(false); for (const o of his) o.frustumCulled = true; } return tick(dt); } });
+};
 
 const HERS = new WeakMap<object, Promise<void>>();
 /** her finished head, once for each of her bodies: the one that talks and the one that fights */
@@ -82,6 +91,8 @@ export const wu: Beat = ({ game, fresh, tries }) => {
   game.wears(fight.foe, fighterOf(game).takes(fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
   fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { rowsOf(game).dark = true; game.light.blackout(); game.sound('blackout_down'); } });
   const playing: Playing = {
+    // (upright on a phone what is said stands over his head, right where she is: the lens looks a little higher, and she stands under it)
+    get shot() { return game.camera.aspect < 1 ? { tilt: 0.14 } : undefined; },
     // (what to do, said once where he stands right for it)
     get prompt() {
       const far = game.hero.pos.z - fight.frontZ, still = fight.state === 'on' && !fight.moving && far > HALL.hz - 0.2 && far < WU.line - 0.5; if (fight.stage === 1) return still ? { press: 'attack' as const, text: 'Stand still, and strike' } : null;
@@ -120,5 +131,5 @@ export const collar: Beat = ({ game, fresh }) => {
     body: () => (caught < 0 ? null : { pos: { x: hero.pos.x, y: hero.pos.y - M.bodySkin, z: hero.pos.z }, facing: PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, blow: null, clip: { name: 'inch', u: Math.min(1.45, caught / 0.22) } }),
     stop() { game.scene.remove(pole); rowsOf(game).stop(); now.stop(); fights.delete(game); },
   };
-  return playing;
+  return fresh ? drawnFirst(game, playing, she) : playing;
 };

@@ -2,7 +2,7 @@
 // ten past one window comes back, because Fei's thumb has moved. `Show` is what happens and when, pure time, hung on the lines of the talk; it
 // stands when they are tapped through fast, and it plays by itself in eight seconds when the talk is skipped. `Nine` puts it on the screen.
 import * as THREE from 'three/webgpu';
-import type { Beat, Extra, Game, Lens } from '../../pages/one/types';
+import type { Beat, Extra, Game, Lens, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clamp } from '../core/rng';
 import { M } from '../metrics';
@@ -10,6 +10,7 @@ import { shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { says } from './cabin';
 import { FEI, YUN } from './m5-folk';
+import { drawnFirst } from './m5-hall';
 import { NEW_TOWER, ROOF, TOWER, TOWER_LIGHT, towers } from './m5-places';
 
 export const NINE = {
@@ -110,11 +111,13 @@ export const nineOf = (game: Game): Nine => Nine.of(game);
 /** The talk on the parapet. Tapped through or skipped, the tower goes dark all the same, and the one window comes back */
 export const nine: Beat = ({ game, fresh }) => {
   const n = Nine.of(game); game.put(fresh ? 'talk' : { at: game.marks.tao.at, facing: game.marks.tao.facing }); if (fresh) game.put('tao'); const talk = game.talk('sixth-window'); let over = false;
-  return {
-    get hands() { return over ? 'walk' as const : 'none' as const; }, skip() { if (!over) talk.skip?.(); },
+  // (no `skip` of its own: the talk has its button, and the film's ring would stand behind it)
+  const p: Playing = {
+    get hands() { return over ? 'walk' as const : 'none' as const; },
     tick(dt) { if (!over && talk.tick(dt) !== 'on') { over = true; /* (the picture is his again, and it still looks up at the window) */ n.looksUp(); } const was = n.show.lit; n.show.tick(dt, over ? null : game.line, over); if (was < 0 && n.show.lit >= 0) game.sound('lantern_pop', n.window); return over && n.show.over ? 'done' : 'on'; },
     draw(dt, between) { if (!over) talk.draw?.(dt, between); }, lens: () => (over ? null : n.lens(game.line)),
     // (he looks up at it as well, but for his own line, which is said to her)
     body() { const p = game.hero.pos, yun = game.marks.yun.at; return over ? null : { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.marks.tao.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, action: null, clip: null, blow: null, lookAt: game.line === 'tell' ? { x: yun.x, y: yun.y + 1.1, z: yun.z } : n.window }; }, stop() { talk.stop(); },
   };
+  return fresh ? drawnFirst(game, p, n.cast.has('yun')!, n.cast.has('fei')!) : p;
 };

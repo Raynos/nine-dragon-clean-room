@@ -15,7 +15,7 @@ import { flat, once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { says } from './cabin';
 import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
-import { fighterOf, wuHead } from './m5-hall';
+import { drawnFirst, fighterOf, wuHead } from './m5-hall';
 import { nineOf } from './m5-nine';
 import { DOOR, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
 import { signs } from './m5-signs';
@@ -44,14 +44,24 @@ const put = (game: Game, name: string, role: ConstructorParameters<typeof Standi
   const m = game.marks[mark], cast = Cast.in(game), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (role === WU_ROLE) void wuHead(s.body); waiting.delete(s); s.hide(false); return s;
 };
 /** Whoever comes in later in this place is made now and drawn under the floor, so that he is there at once when it is his turn */
-const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (Cast.in(game).has(name)) return; const s = put(game, name, role, mark); s.hide(true); waiting.add(s); /* (her head is some time on its way: she is drawn once more when it is there) */ if (role === WU_ROLE) { fighterOf(game); void wuHead(s.body).then(() => { if (waiting.has(s)) s.hide(true); }); } };
+const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (Cast.in(game).has(name)) return; const s = put(game, name, role, mark); s.hide(true); waiting.add(s); if (role === WU_ROLE) fighterOf(game); /* (a head is some time on its way: whoever waits is drawn once more when it is there) */ void Promise.all([Cast.in(game).whole(), role === WU_ROLE && wuHead(s.body)]).then(() => { lit(game, s); if (waiting.has(s)) s.hide(true); }); };
+/** the weak light of a film on a face, from the lens's side (look/light/one.ts): in the switch hall nobody can be read without it. It changes shaders, so it comes with the head */
+const lit = (game: Game, ...who: Standing[]): void => { for (const s of who) game.light.edge?.on(s.body.group); };
+
+/** before anybody sees a place: whoever stands in its first picture is there, with a finished head */
+export async function peopled(game: Game): Promise<void> {
+  const cast = Cast.in(game), names = { home: ['fong', 'yun', 'fei', 'kang'], switch: ['wu'], steps: ['kang'], roof: ['yun', 'fei', 'peng', 'glue'] }[game.id] ?? [];
+  if (game.id === 'home') seated(game); if (game.id === 'roof') { nineOf(game); housemates(game); } if (game.id === 'switch') waitsBelow(game, 'wu', WU_ROLE, 'wu'); if (game.id === 'steps') waitsBelow(game, 'kang', KANG, 'kang');
+  const who = names.map((n) => cast.has(n)!); await Promise.all([cast.whole(), game.id === 'switch' && wuHead(who[0].body)]); lit(game, ...who);
+}
+const seated = (game: Game) => ({ fong: put(game, 'fong', FONG, 'fong'), yun: put(game, 'yun', YUN, 'yun'), fei: put(game, 'fei', FEI, 'fei'), kang: put(game, 'kang', KANG, 'door') });
 
 // ---------------------------------------------------------------- 1. Unopened
 export const unopened: Beat = ({ game }) => {
-  game.put('start'); const fong = put(game, 'fong', FONG, 'fong'), yun = put(game, 'yun', YUN, 'yun'), fei = put(game, 'fei', FEI, 'fei'), kang = put(game, 'kang', KANG, 'door'), at = game.marks.kang; let came = false;
+  game.put('start'); const { fong, yun, fei, kang } = seated(game), at = game.marks.kang; let came = false;
   const comes = (): void => { if (!came) { came = true; kang.goes(at.at.x, at.at.z, at.facing, 1.5); } };
   const paper = (): Lens => shot(V(0.75, 1.75, 0.35), V(-0.25, 0.95, -1.6), 52), table = (): Lens => shot(V(0.35, 1.42, -0.15), V(0.79, 0.93, -0.88), 34);
-  return round(game, 'unopened', { fong, yun, fei, kang }, { cuts: { bills: paper, soles: table }, tick: (_dt, line) => { if (line === 'electricity' || line === 'wu' || line === 'soles') comes(); } });
+  return drawnFirst(game, round(game, 'unopened', { fong, yun, fei, kang }, { cuts: { bills: paper, soles: table }, tick: (_dt, line) => { if (line === 'electricity' || line === 'wu' || line === 'soles') comes(); } }), fong, yun, fei, kang);
 };
 
 // ---------------------------------------------------------------- 2. One gate
@@ -122,18 +132,18 @@ export const gate: Beat = ({ game, fresh }) => {
 // ---------------------------------------------------------------- 3. The hall
 export const hall: Beat = ({ game, fresh }) => {
   if (fresh) game.put('inside'); const wu = put(game, 'wu', WU_ROLE, 'wu'), g = doors(game); g.open = false; const { hero } = game; hero.walk = { to: { ...game.marks.inside.at }, pace: 1.6, facing: PI };
-  return round(game, 'rubber-soles', { 'foreman-wu': wu }, { tick: () => g.tick(game.fight), over() { hero.walk = null; }, cuts: { touch: () => shot(V(-1.7, 0.75, -17.2), V(0.45, 1.05, -19.4), 46) } });
+  const p = round(game, 'rubber-soles', { 'foreman-wu': wu }, { tick: () => g.tick(game.fight), over() { hero.walk = null; }, cuts: { touch: () => shot(V(-1.7, 0.75, -17.2), V(0.45, 1.05, -19.4), 46) } }); return fresh ? drawnFirst(game, p, wu) : p;
 };
 
 // ---------------------------------------------------------------- 5. The strip, and 6. Slow with the lights
 /** twenty of them in the dark, and nobody dares to move */
 const guards = (game: Game, n: number, below = false): void => { const c = Cast.in(game); for (let i = 0; i < n; i++) { const s = c.put(`guard ${i}`, PUBLIC[(i * 2) % PUBLIC.length], { x: -3.2 + 1.3 * (i % 6), y: 0, z: -17.2 - 1.4 * Math.floor(i / 6), facing: PI }); s.looks = null; s.hide(below); } };
-export const strip: Beat = ({ game }) => {
+export const strip: Beat = ({ game, fresh }) => {
   game.light.reset(); const was = { ...game.hero.pos, yaw: game.hero.facing }; game.put('strip'); /* (his feet come along: left where they were, they pull him down to the floor) */ game.him.carried(was, { ...game.hero.pos, yaw: game.hero.facing }); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
   const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => shot(V(-0.75, 1.75, -50.6), V(0.05, 0.62, -52.9), 40);
   const p = round(game, 'strip', { 'foreman-wu': wu }, { side: -1.7, calm: true, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
   // (the grab at her collar ends in a deep bend, and he is two seconds coming up from it: they pass here, before the first picture)
-  for (let i = 0; i < 75; i++) game.him.update(1 / 30, p.body!(0)!); return p;
+  for (let i = 0; i < 75; i++) game.him.update(1 / 30, p.body!(0)!); return fresh ? drawnFirst(game, p, wu) : p;
 };
 const lamps = once((game: Game) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.1), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.25, 1.3, 0.5) }), 12), q = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { const k = i / 11; m.setMatrixAt(i, q.makeTranslation(-0.4 + (TUNNEL.x + 0.1) * k, 0.03, -50.2 - 1 * k)); } m.frustumCulled = false; game.scene.add(m); return m; });
 /** out by the cables, while behind him it goes dark */
@@ -162,24 +172,27 @@ export const glide: Beat = ({ game }) => {
 };
 
 // ---------------------------------------------------------------- 7. The step
-export const step: Beat = ({ game }) => {
+export const step: Beat = ({ game, fresh }) => {
   game.put('step'); const kang = put(game, 'kang', KANG, 'kang'), lift = game.marks.lift.at, sees = (): Lens => shot(V(-3.2, 2.1, DOOR.z + 0.6), V(lift.x, 17, lift.z), 58); let sat = false; const me = game.hero.pos;
   const p = round(game, 'who-is-it', { kang }, { cuts: { birdcage: sees }, tick(_dt, line) { if (line === 'there') { sat = true; kang.goes(-1.1, DOOR.z + 1.5, 0.2, 0.9); } } });
-  return { ...p, tick(dt) { return p.tick(dt); }, lens: (dt) => (sat ? shot(V(1.9, 1.2, DOOR.z + 5.2), V(-0.55, 1.12, DOOR.z + 2), 40) : p.lens!(dt)), body: () => (sat ? { pos: { x: me.x, y: me.y - 0.3, z: me.z + 0.05 }, facing: 0, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.3, armed: false, action: null, clip: null, blow: null } : null) };
+  const all: Playing = { ...p, tick(dt) { return p.tick(dt); }, lens: (dt) => (sat ? shot(V(1.9, 1.2, DOOR.z + 5.2), V(-0.55, 1.12, DOOR.z + 2), 40) : p.lens!(dt)), body: () => (sat ? { pos: { x: me.x, y: me.y - 0.3, z: me.z + 0.05 }, facing: 0, vel: V(0, 0, 0), grounded: true, mode: 'sit', seat: 0.3, armed: false, action: null, clip: null, blow: null } : null) };
+  return fresh ? drawnFirst(game, all, kang) : all;
 };
 
 // ---------------------------------------------------------------- 8. Up through the house, and the goodnights
 const housemates = once((game: Game) => { const peng = put(game, 'peng', PENG, 'peng'), glue = put(game, 'glue', GLUE, 'glue'), look = (s: Standing) => () => (flat(game.hero.pos, s.pos) < 3.4 ? game.hero.pos : null); peng.looks = look(peng); glue.looks = look(glue); return { peng, glue }; });
 export const house: Beat = ({ game, fresh }) => {
-  if (fresh || game.hero.pos.z < 20) game.put('start'); housemates(game); nineOf(game);
+  if (fresh || game.hero.pos.z < 20) game.put('start'); const { peng, glue } = housemates(game), { cast } = nineOf(game);
   // (whoever runs up hears the house out: the next beat's words would cut it off. For so long at the most)
-  let up = false, t = 0; return { hands: 'walk', tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
+  let up = false, t = 0; const p: Playing = { hands: 'walk', tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
+  return drawnFirst(game, p, cast.has('yun')!, cast.has('fei')!, peng, glue);
 };
 /** Shing's last words come from every window. She sits there already; he goes to her. She can be spoken to when the block has said goodnight */
 export const goodnight: Beat = ({ game, fresh }) => {
   if (fresh) game.put('roof'); const { cast } = nineOf(game), yun = cast.has('yun')!, stands = game.marks.talk.at, GOES = 13; let t = 0, done = false;
-  return {
+  const p: Playing = {
     hands: 'walk', use: () => (t > GOES && flat(game.hero.pos, stands) < 3 ? { at: { ...yun.pos, y: yun.pos.y + 1.3 }, word: 'Talk', press() { done = true; } } : null),
     tick(dt) { t += dt; return done || (t > GOES + 1 && flat(game.hero.pos, stands) < 1.1) ? 'done' : 'on'; }, stop() {},
   };
+  return fresh ? drawnFirst(game, p, yun, cast.has('fei')!) : p;
 };

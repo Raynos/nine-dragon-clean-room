@@ -8,16 +8,18 @@ import { FEI, FONG, GUEST, HO, KANG, RAIN_TALKS, YUN } from './folk';
 const HEADS = new Map<GangRole, string>([[FONG, 'mrs-fong'], [KANG, 'kang'], [GUEST, 'kang'], [HO, 'ho'], [YUN, 'yun'], [FEI, 'fei'], [RAIN_TALKS, 'madam-rain']]);
 
 export class Cast implements Extra {
-  private readonly all = new Map<string, Standing>();
+  private readonly all = new Map<string, Standing>(); private readonly heads = new Set<Promise<void>>();
   private static readonly of = new WeakMap<Game, Cast>();
   static in(g: Game): Cast { let c = Cast.of.get(g); if (!c) { Cast.of.set(g, (c = new Cast(g))); g.extras.add(c); } return c; }
   private constructor(private readonly game: Game) {}
   /** him, there: made if he is not here yet, else put there */
   has(name: string): Standing | null { return this.all.get(name) ?? null; }
   put(name: string, role: GangRole, at: Stands, o: { holds?: boolean } = {}): Standing {
-    let s = this.all.get(name); if (!s) { this.all.set(name, (s = new Standing(this.game.scene, role, at, o))); const head = HEADS.get(role); if (head && typeof document !== 'undefined') void headed(s.body, head, head === 'kang'); }
+    let s = this.all.get(name); if (!s) { this.all.set(name, (s = new Standing(this.game.scene, role, at, o))); const head = HEADS.get(role); if (head && typeof document !== 'undefined') this.heads.add(headed(s.body, head, head === 'kang')); }
     s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? 0; s.body.group.visible = true; return s;
   }
+  /** the finished heads of all who are here by now (a place that opens waits for them, or the first picture shows people without one) */
+  async whole(): Promise<void> { await Promise.all(this.heads); }
   away(name: string): void { const s = this.all.get(name); if (s) { s.stop(); this.all.delete(name); } }
   /** all whose names begin so */
   clear(begin = ''): void { for (const n of [...this.all.keys()]) if (n.startsWith(begin)) this.away(n); }
