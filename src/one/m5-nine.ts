@@ -52,6 +52,7 @@ export class Show {
 }
 
 /** the three of them, the phone and the tower */
+const NIGHT = new THREE.Color(0x86a8e0), LAMPS = new THREE.Color(0xffa35a);
 class Nine implements Extra {
   readonly show = new Show(); readonly cast: Cast; private readonly phone: THREE.Mesh; private readonly front: THREE.Light; private readonly cells: THREE.InstancedMesh; private readonly was = new Float32Array(TOWER.all * TOWER.wide).fill(-1); private waves = -1;
   private constructor(readonly game: Game) {
@@ -72,7 +73,7 @@ class Nine implements Extra {
   get window(): Vec { return towers.get(this.game.marks)!.at(TOWER.lit, TOWER.his); }
   /** what has changed since the last picture */
   private paint(): void {
-    this.front.intensity = 1.5 * this.show.tower + (this.show.lit >= 0 ? 0.12 : 0); const t = towers.get(this.game.marks)!, c = new THREE.Color(); let any = false;
+    const still = this.show.tower; /* what is left when it is out is the night over the city, cold, so that a face can still be read */ this.front.color.lerpColors(NIGHT, LAMPS, still); this.front.intensity = 0.5 + still + (this.show.lit >= 0 ? 0.12 : 0); const t = towers.get(this.game.marks)!, c = new THREE.Color(); let any = false;
     for (let f = 1; f <= TOWER.lit; f++) for (let w = 1; w <= TOWER.wide; w++) { const i = (f - 1) * TOWER.wide + w - 1, k = this.show.at(f, w); if (k === this.was[i]) continue; this.was[i] = k; any = true; t.set(f, w, k); if (w % 4 === TOWER.his % 4) this.cells.setColorAt((f - 1) * COLS + Math.floor((w - 1) / 4), c.setRGB(0.05 + 1.95 * k, 0.05 + 0.75 * k, 0.07 + 0.13 * k)); }
     if (any) { t.paint(); this.cells.instanceColor!.needsUpdate = true; }
   }

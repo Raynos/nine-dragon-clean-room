@@ -27,11 +27,11 @@ class Rows implements Extra {
     this.t += dt; const lamp = this.game.scene.getObjectByName(ROW_LIGHT) as THREE.PointLight, { z } = this.game.hero.pos; let row: Row | null = null; for (const h of this.now.all as unknown as readonly Row[]) if (h.state === 'on' && (!row || Math.abs(h.at.z - z) < Math.abs(row.at.z - z))) row = h;
     if (row) lamp.position.set(0.8 * Math.sin(this.t * 31), 0.5, row.at.z); else lamp.position.set(0, 2.6, z - 2.5);
     // (in the dark, between two rows, there is a last glow of it left, enough to see her by)
-    lamp.intensity = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? 4 : 0;
+    lamp.intensity = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? this.glow : 0;
   }
-  /** her lamps are out */ dark = false; private t = 0;
+  /** her lamps are out */ dark = false; /** what is left then between two live rows */ glow = 4; private t = 0;
   draw(dt: number): void { this.lights(dt); this.view.draw(dt, this.game.hero.pos, this.game.camera); }
-  stop(): void { this.now = new Hazards([]); this.dark = false; }
+  stop(): void { this.now = new Hazards([]); this.dark = false; this.glow = 4; }
 }
 export const rowsOf = once((game: Game) => new Rows(game));
 
@@ -86,7 +86,7 @@ export const collar: Beat = ({ game, fresh }) => {
   const now = fights.get(game)!, z0 = fresh ? HALL.rows[4] - 1.6 : now.foe.pos.z, x0 = fresh ? 0 : now.foe.pos.x; if (!now.foe.gone) game.fight.remove(now.foe);
   const { hero } = game, stops = HALL.last + COLLAR.at, she = cast.put('wu', WU_ROLE, { x: x0, y: 0, z: z0, facing: 0 }); she.looks = null;
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 2.2, 12), new THREE.MeshStandardNodeMaterial({ color: 0xb5541c, roughness: 0.55 })); pole.castShadow = true; game.scene.add(pole);
-  let t = 0, caught = -1, sang = false; const from = { x: hero.pos.x, z: hero.pos.z }, hands = { x: 0.1, z: stops + 0.92 };
+  rowsOf(game).glow = 14; let t = 0, caught = -1, sang = false; const from = { x: hero.pos.x, z: hero.pos.z }, hands = { x: 0.1, z: stops + 0.92 };
   const playing: Playing = {
     hands: 'none', get asks() { return t > COLLAR.steps && caught < 0 ? { press: 'attack' as const, done: 0, lasts: Math.max(0, 1 - (t - COLLAR.steps) / (COLLAR.latest - COLLAR.steps)) } : null; },
     tick(dt) {
