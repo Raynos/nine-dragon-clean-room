@@ -283,14 +283,14 @@ def later(one, some):
 
 
 def drawing(some):
-    """is the join's draw of the city in, for which six districts wait? Until it is done two page runs at a time and no heavy run but the join's own go in,
+    """is the join's draw of the city in, for which six districts wait? Until it is done two page runs at a time (three from 16:55, if it takes that long) and no heavy run but the join's own go in,
     so that its one thread gets more of the cores (the lead, 16:28). Whatever runs already goes on"""
     return any(o['state'] == 'in' and of(o) == 'strength' and o['what'].startswith('join of 16:30: the city') for o in some)
 
 
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
-    draws = drawing(some); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2, PAGES) if draws else PAGES)
+    draws = drawing(some); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else PAGES)
     return lambda o: not warm(o) and ((draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
@@ -592,7 +592,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 2                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 3                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
