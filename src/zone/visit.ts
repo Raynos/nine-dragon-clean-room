@@ -96,6 +96,17 @@ export class Visit {
   holdHour(hour: number | null): void { this.file.mine.get(hourPart).held = hour; }
   /** he had a hand in beating it: the city's camp is empty, and his own street is changed for good */
   beatCamp(id: string): void { this.city.beat(id); if (!this.won.camps.includes(id)) this.won.camps.push(id); }
+  private readonly headEars: ((id: string) => void)[] = [];
+  onHead(f: (id: string) => void): void { this.headEars.push(f); }
+  /** A head of a district is beaten (heads.ts calls it). His name is written, then whoever teaches hears of it, then all of it is kept, so that a page
+   *  closed right after loses nothing. False: a rematch */
+  beatHead(id: string): boolean {
+    const first = !this.won.heads.includes(id);
+    if (first) this.won.heads.push(id);
+    for (const f of this.headEars) f(id);
+    this.keep();
+    return first;
+  }
   /** calm ground, or a calm moment on something that moves. In a fight it is not told, so he comes back to where he stood before it */
   stands(on: string | null, at: Vec, shape: string, ride: Spot['ride'] = null): void { Object.assign(this.spot, { on, at: { ...at }, shape, ride }); }
   /** one of the foes a quest sent is down, and stays down */
