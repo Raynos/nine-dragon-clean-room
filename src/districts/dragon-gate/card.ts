@@ -12,19 +12,33 @@
 import type { Card } from '../../zone/city/district';
 import { DECK, FLOOR, RING } from './plan';
 
+const RAD = Math.PI / 180;
 /** `turn` in degrees: 0 looks south to the temple, 90 east */
-const spot = (x: number, z: number, turn: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: FLOOR + .05, z }, facing: turn * Math.PI / 180 });
+const spot = (x: number, z: number, turn: number): { at: { x: number; y: number; z: number }; facing: number } => ({ at: { x, y: FLOOR + .05, z }, facing: turn * RAD });
 export const card: Card = {
   id: 'dragon-gate', number: 1, name: 'Dragon Gate Square',
-  box: { min: { x: DECK[0], y: FLOOR - 1, z: 73 }, max: { x: DECK[1], y: FLOOR + 24, z: DECK[3] } },
+  box: { min: { x: DECK[0], y: 236, z: 73 }, max: { x: DECK[1], y: FLOOR + 24, z: 158 } },
+  // he may go down to the net and up to every roof
+  walk: [{ min: { x: -34.6, y: 236, z: 73 }, max: { x: 35, y: FLOOR + 30, z: 157 } }],
+  // the kiosk before the head of the iron stair
+  gone: [{ min: { x: 7, y: FLOOR - .05, z: 99.8 }, max: { x: 11, y: FLOOR + 3.2, z: 103.8 } }],
+  // sheds, tanks, balconies and parapets above 3 m, which are not drawn here and would still stand in his way: the roofs are flat and free
+  unpainted: [{ min: { x: DECK[0] - 3, y: FLOOR + 3.2, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } }, { min: { x: -32.5, y: FLOOR + 3.2, z: DECK[3] + .1 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } }],
+  // (the lookout in the north leads nowhere)
+  ways: [
+    { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'south' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, to: 'west-market' },
+    { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' }, { at: { x: 13.6, y: FLOOR, z: 90.7 }, facing: 90 * RAD, wide: 3.2, high: 3.4, to: 'night-market' },
+  ],
   // all that the city itself draws on the deck: its plain houses with the shelves, kiosks and lamps painted before them, the temple, the stair's rails
   covers: [{ min: { x: DECK[0] - 3, y: FLOOR - .03, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } },
+    // the houses of the south side
+    { min: { x: -32.5, y: FLOOR - .05, z: 145.3 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } },
     // the lookout before the gate
     { min: { x: -11.8, y: 247.6, z: 73 }, max: { x: -6, y: 249.9, z: 83.1 } },
     // and in the opening: its ring of beams and its four columns, which opening.ts draws
     { min: { x: -14.1, y: 247.1, z: 102.4 }, max: { x: 16.1, y: 249.1, z: 125.6 } }, ...([[-9, 114], [11, 114], [1, 104], [1, 124]] as const).map(([x, z]) => ({ min: { x: x - .7, y: 225.9, z: z - .7 }, max: { x: x + .7, y: 250.1, z: z + .7 } }))],
   // start: where every new player first stands. The temple is in the middle, through the gap between two stalls, under the lanterns
-  spots: { start: spot(-2.6, 88.6, 4), gate: spot(-9.05, 86, 0), ring: spot(RING[0], RING[1], 0), tea: spot(-11.8, 90.45, 0), incense: spot(1, 127.6, 0), noodles: spot(-18.15, 101.92, 270), tailor: spot(20.15, 136.31, 90), smith: spot(20.15, 130.27, 90), 'look down': spot(-9.8, 116.4, 90), stair: spot(12.6, 89, 90), 'south edge': spot(1, 144, 0),
+  spots: { start: spot(-2.6, 88.6, 4), /* where he gets up when he was beaten here: before the temple's steps, the square before him */ rise: spot(2.6, 126.2, 180), gate: spot(-9.05, 86, 0), ring: spot(RING[0], RING[1], 0), tea: spot(-11.8, 90.45, 0), incense: spot(1, 127.6, 0), noodles: spot(-18.15, 101.92, 270), tailor: spot(20.15, 136.31, 90), smith: spot(20.15, 130.27, 90), 'look down': spot(-9.8, 116.4, 90), /* the head of the stair to the market, on its open side; and where he comes out of it, clear of the arch, the square before him */ stair: spot(12.4, 90.7, 90), 'from market': spot(9.8, 91.2, 270), 'south edge': spot(-29.6, 146.4, 300),
     // who sells stands behind the counter, inside the shop's front (the house itself is solid there: nobody walks in)
     'tea-keeper': spot(-11.8, 92, 180), 'noodles-keeper': spot(-19.7, 101.92, 90), 'tailor-keeper': spot(21.7, 136.31, 270), 'smith-keeper': spot(21.7, 130.27, 270) },
 };

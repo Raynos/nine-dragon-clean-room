@@ -1,9 +1,13 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it.
 import type { Looks } from '../../zone/city/district';
+import type { Ground } from '../../zone/grounds';
+import { card } from './card';
 import { streetLook } from '../../look/street/look';
 import { DECK, FLOOR, PLAN, TEMPLE } from './plan';
 import { opening } from './opening';
-import { houses, middle, neck, paving, stops } from './square';
+import { edges, houses, middle, neck, paving, stops } from './square';
+import { south } from './south';
+import { trouble } from './trouble';
 import { gate, temple } from './temple';
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number } => ({ x, y, z, hx, hy, hz, yaw: 0 }), { x, z, hall, low, floor, high, upper } = TEMPLE;
@@ -11,7 +15,12 @@ const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number
 export const SQUARE_SOLIDS = [box((DECK[0] - 9) / 2, FLOOR - .5, 114, (-9 - DECK[0]) / 2, .5, 31), box((DECK[1] + 11) / 2, FLOOR - .5, 114, (DECK[1] - 11) / 2, .5, 31), box(1, FLOOR - .5, 93.4, 10, .5, 10.6), box(1, FLOOR - .5, 134.6, 10, .5, 10.6), box(x, (FLOOR + low) / 2, z, hall[0], (low - FLOOR) / 2, hall[1]), box(x, low + .4, z, 10, .3, 6.5), box(x, (floor + high) / 2, z, upper[0], (high - floor) / 2, upper[1]), box(x, high + .7, z, 7.6, .5, 4.8),
   ...[[-9.8, 114, .8, 11.6], [11.8, 114, .8, 11.6], [1, 103.2, 10, .8], [1, 124.8, 10, .8]].map(([cx, cz, hx, hz]) => box(cx!, 239.7, cz!, hx!, 7.5, hz!))];
 
+/** a place of peace: no camps, no head. Shops, food and contracts begin where there is a zone (src/zone/open) */
+const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], jobs: [], rares: [], spots: card.spots,
+  // (until the market's hall stands in the city under the opening, its door is another place: a word at the head of the stair)
+  ways: [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble };
+
 export const load = async (): Promise<Looks> => {
-  const { look, solids, lamps, things } = streetLook(PLAN, (b) => { opening(b); neck(b); houses(b); temple(b); gate(b); middle(b); }); paving(look.wet);
-  return { look, things, lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: stops() } };
+  const { look, solids, lamps, things } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); }); paving(look.wet);
+  return { look, things, lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: stops() }, zone: ZONE };
 };

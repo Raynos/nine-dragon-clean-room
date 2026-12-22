@@ -18,9 +18,11 @@ export const HALL_OPEN: boolean = false;
 export const STAIRS = [{ from: [-6.75, 237.1, 120.4], to: [-6.75, 242.1, 110] }, { from: [-5, 242.1, 106.25], to: [7.9, FLOOR, 106.25] }] as const;
 const BROAD = 1.3;
 /** the floors at their ends: x0, x1, y, z0, z1 */
-const LANDINGS = [[-7.5, -6.1, 242.1, 108.4, 110.05], [-6.5, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9]] as const;
+const LANDINGS = [[-7.5, -6.1, 242.1, 105.5, 110.05], [-6.1, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9]] as const;
+/** rails along the open edges of the corner between the two stairs: x0, z0 to x1, z1, on the upper gallery's floor; and on the top landing */
+const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 104.1, 9.3, 106.9, FLOOR]] as const;
 /** where the galleries' rails and the deck's leave a way through: on the west side by z, on the north side by x */
-export const GAPS = { west: [108.4, 110.05], north: [-6.5, -4.95], deck: [7.85, 9.3] } as const;
+export const GAPS = { west: [105.5, 110.05], north: [-7.5, -4.95], deck: [7.85, 9.3] } as const;
 /** the galleries' floors: under each two storeys of homes less */ export const GALLERIES = [242.1, 237.1] as const;
 const STAIN: Paint = { scan: 'concrete-stained', tint: [.95, .8, .64], wet: .7, grime: .8 }, DARK: Paint = { scan: 'concrete-dark', tint: [.8, .74, .7], wet: .7, grime: .85 }, RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, GOLD: Paint = { scan: 'plaster-pink', tint: [1.5, .95, .3], wet: .8, grime: .3 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const WARM = [1, .62, .3] as const, TREAD: Paint = { scan: 'metal-sheet', tint: [.62, .5, .42], wet: .7, grime: .7 };
@@ -74,6 +76,7 @@ function stairs(b: Block): void {
       for (let i = 1; i <= n; i++) { const z = long * (i - .5) / n, y = up * i / n; s.box([-w, y - .035, z - long / n * .55], [w, y, z + long / n * .55], TREAD); }
       for (const e of [-1, 1]) { s.tube([[e * w, -.1, 0], [e * w, up - .1, long]], .07, IRON, 5); s.tube([[e * w, 1.05, 0], [e * w, up + 1.05, long]], .025, IRON, 5); s.tube([[e * w, .55, 0], [e * w, up + .55, long]], .016, IRON, 4); for (let k = 0; k <= 7; k++) s.tube([[e * w, up * k / 7 - .1, long * k / 7], [e * w, up * k / 7 + 1.05, long * k / 7]], .02, IRON, 4); }
     }); }
+  for (const [x0, z0, x1, z1, y] of EDGES) { for (const up of [.55, 1.05]) s.tube([[x0, y + up, z0], [x1, y + up, z1]], up > 1 ? .025 : .016, IRON, 5); const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.2)); for (let k = 0; k <= n; k++) s.tube([[x0 + (x1 - x0) * k / n, y, z0 + (z1 - z0) * k / n], [x0 + (x1 - x0) * k / n, y + 1.05, z0 + (z1 - z0) * k / n]], .02, IRON, 4); }
   for (const [x0, x1, y, z0, z1] of LANDINGS) { s.box([x0, y - .06, z0], [x1, y, z1], TREAD); s.box([x0, y - .18, z0], [x1, y - .06, z0 + .1], IRON); s.box([x0, y - .18, z1 - .1], [x1, y - .06, z1], IRON); }
 }
 /** old awnings, laid over each other on a cargo net, with lanterns on it */
@@ -90,7 +93,7 @@ export function openingStops(): Solid[] {
   // (the upper gallery's rail leaves the ways to the stairs free)
   const upper = GALLERIES[0], a = IN - .14, west = (z0: number, z1: number): Solid => box(X0 + a, X0 + IN, upper, upper + 1.05, z0, z1, 'wall'), north = (x0: number, x1: number): Solid => box(x0, x1, upper, upper + 1.05, Z0 + a, Z0 + IN, 'wall'), whole = rail(upper);
   return [...ring(DEEP, 0, HOMES, BEAM[0], 'wall'), ...GALLERIES.flatMap((y) => ring(0, IN, y - .2, y, 'floor')), ...rail(GALLERIES[1]).slice(HALL_OPEN ? 0 : 4),
-    west(Z0 + a, GAPS.west[0]), west(GAPS.west[1], Z1 - a), whole[1]!, north(X0 + IN, GAPS.north[0]), north(GAPS.north[1], X1 - IN), whole[3]!,
+    west(GAPS.west[1], Z1 - a), whole[1]!, north(GAPS.north[1], X1 - IN), whole[3]!, ...EDGES.map(([x0, z0, x1, z1, y]) => box(x0 - .04, x1 + .04, y, y + 1.05, z0 - .04, z1 + .04, 'wall')),
     ...LANDINGS.map(([x0, x1, y, z0, z1]) => box(x0, x1, y - .12, y, z0, z1, 'floor')), ...STAIRS.map(ramp), ...(HALL_OPEN ? [] : [box(X0 + IN, X1 - IN, GALLERIES[1] - .3, GALLERIES[1] - .05, Z0 + IN, Z1 - IN, 'floor')])];
 }
 /** a stair is a smooth slope to his feet, its upper side through the edges of the treads */
