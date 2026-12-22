@@ -57,7 +57,7 @@ if __name__=='__main__':
     run([py,'join.py'],D+'/upper'); shutil.copy2(D+'/upper/upper.py',A)
     for f in ('mytest','careful'): shutil.copy2(f'{D}/upper/{f}.py',A)
     # 3. what the halves add to the shared scripts. The export list first: without it the tests would measure the wrong thing and say nothing
-    put(A+'/scene.py',[("'truss','gap'","'truss','tm','peg','raw','tie','pend','cut','mess','gap'"),("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float)")])
+    put(A+'/scene.py',[("'truss','gap'","'truss','tm','peg','raw','tie','pend','cut','mess','gap'"),("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float); json.dump({q['id']:dict(mat=q['mat'],col=q['col'],em=q['em'],p=q['p'],seed=q.get('seed',(i*7919)%9973),**(dict(open=[q['size'][2]-q['draw'][0][1][2],q['draw'][1][2]]) if len(q.get('draw') or ())==2 else {})) for i,q in enumerate(P)},open('look.json','w'),default=float)")])
     shutil.copy2(D+'/under/patch_ts.py',A); run([py,'patch_ts.py'],A); os.remove(A+'/patch_ts.py')
     u=open(D+'/upper/sync.py').read(); a,b=u.index("t=open(B+'look.c').read(); a=\"b=mul"),u.index('# my own copy of the export'); exec(u[a:b],dict(B=A+'/',A=A+'/'))      # the upper city's dry paving and its low sun
     s=open(A+'/scene.py').read(); assert "q.get('draw')" in s and "'pend','cut'" in s and 'holes.npy' in s

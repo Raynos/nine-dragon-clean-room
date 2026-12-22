@@ -1,0 +1,81 @@
+"""The joined city as one file for the game, piece for piece.   OUTF=out.json python togame.py x [group,group ...]
+Nothing is redrawn or rounded into rules: a piece here is the piece the collapse tester gets. What is not known is left out, never guessed.
+All heights are 0 to 500 (the start square is at 250). x is east, z is south.
+yaw, degrees: 'along' points to (cos yaw, -sin yaw) in x, z, so east at 0 and north at 90; 'across' points to (sin yaw, cos yaw), so south at 0.
+piece:  id, kind, g (building or street), own, dist, c (middle), size (along, up, across), yaw, mat (as the tester has it), look (surface number, colour, glow 0 to 1, seed)
+  shape 'box' solid, or 'homes' a whole house block, solid here: the tester takes it as mostly air. 'arch' a box with an opening right through it in the across direction: arch = half width, straight height, rise, from the
+        bottom of the box; the top of the opening is half an ellipse. 'bar' a leaning piece: ends = its two ends on its centre line, thick = up, across. 'vault' an arch with a solid wall on it: ends = where its centre line springs, rise, thick
+  on    what it rests on: ids, or 'rock'.   ties = what it is joined to in the test, and how: fixed, pin, anchor (bolted to rock), rest, none (a gap on purpose)
+  peg   metres of it that are let into the rock.   weight kN/m3 and live kPa, only where the test uses another figure than its material's
+  homes storey (height of one), first (where the first full storey starts above its bottom), storeys, windows (along, across: in a row on each long and each short side), open (the street front cut out of it: how deep, how high)
+  plan  the owner's own notes, in his heights (0 is the start), names with a star written out as the pieces they touch
+  untested  why the collapse test never sees this piece"""
+import collections, contextlib, io, json, math, os, sys
+from shapes import *
+P,F,_=load(); L=json.load(open(A+'/look.json')); only=sys.argv[2].split(',') if len(sys.argv)>2 else None; ID={q['id'] for q in P}; out=[]; UP=250.
+os.chdir(A); sys.argv=['teststand.py']; import teststand as T
+sys.path.insert(0,D+'/collapse'); import core
+with contextlib.redirect_stdout(io.StringIO()): d,_=T.export([dict(q) for q in T.PC],'all')
+mats=collections.defaultdict(set); extra={}
+for p in d['pieces']:
+    if p['kind']=='ground': continue
+    i=p['id']
+    while i and i not in ID: i=i.rpartition('.')[0] if not i.startswith(('grout.','stub.')) else i.split('.',1)[1]
+    if i and p['id'].split('.',1)[0] not in('grout','stub'): mats[i].add(p.get('mat') or core.KIND[p['kind']]['mat']); extra.setdefault(i,{k:p[k] for k in('weight','live') if k in p})
+bx={q['id']:boxes(q) for q in P}; IDS=sorted(ID); import bisect
+def touches(a,b): return any(depth(u,v)>-.12 for u in bx[a] for v in bx[b])
+def names(a,n):
+    """a name with a star, written out as the pieces it really touches"""
+    if n[-1:]!='*': return [n]
+    n=n[:-1]; i=bisect.bisect_left(IDS,n); o=[]
+    while i<len(IDS) and IDS[i].startswith(n):
+        if IDS[i]!=a and touches(a,IDS[i]): o.append(IDS[i])
+        i+=1
+    return o
+ties=collections.defaultdict(list)
+for j in d['joints']:
+    a=j['a']; [ties[a].append([b,j['type']]) for b in (names(a,j['b']) if a in bx else [j['b']])]
+KEEP_=('fix','pin','lean','clear','hinge','pend','tie','cliff','strong','tm','rho','raw','seg','truss','gap','split')      # as the owner wrote them, for whoever works out the falling
+def hs(a,b,c):
+    m=0xffffffff; h=(a*374761393+b*668265263+c*2147483647+77)&m; h^=h>>16; h=h*0x7feb352d&m; h^=h>>15; h=h*0x846ca68b&m; h^=h>>16; return (h&0xffffff)/16777216      # the picture's own dice, so the windows are the same ones
+up=lambda c:[round(c[0],3),round(c[1]+UP,3),round(c[2],3)]
+for q in P:
+    if only and not any(q['g']==n or q['g'].startswith(n+'.') for n in only): continue
+    k=L[q['id']]; l,h,w=q['size']; r=dict(id=q['id'],kind=q['kind'],g=q['g'],own=q['own'],dist=q['dist'],shape='box',c=up(q['c']),size=[round(v,3) for v in q['size']],yaw=round(q['yaw'],3),on=q['on'],look=dict(surface=k['mat'],colour=[round(v,3) for v in k['col']],glow=k['em'],seed=k['seed']))
+    if q.get('ends3'): r.update(shape='bar',ends=[up(e) for e in q['ends3']],thick=[h,w])
+    elif q.get('seg'): r.update(shape='bar',ends=[up(e) for e in q['seg'][:2]],thick=q['seg'][2:4])
+    elif q.get('ends'): r.update(shape='vault',ends=[[e[0],q['ay']+UP,e[1]] for e in q['ends']],rise=q['rise'],thick=[.9,w])
+    elif q.get('arch'): r.update(shape='arch',arch=q['arch'][:3])
+    elif q['kind']=='shell':
+        r['shape']='homes'
+        if k['mat']==1:
+            p=(list(k['p'])+[0,0])[:2]; sh=p[1] or 3.; pt=2.3+1.3*hs(int(k['seed']),1,1); r['homes']=dict(storey=sh,first=round((sh-p[0]%sh)%sh,3),storeys=max(1,int((h+p[0]%sh)//sh)),windows=[max(1,int(l//pt)),max(1,int(w//pt))])
+    if k.get('open'): r.setdefault('homes',{})['open']=k['open']
+    if q.get('peg'): r['peg']=q['peg']
+    m=mats.get(q['id'])
+    if m: r['mat']=sorted(m)[0]; r.update(extra[q['id']])
+    if m and len(m)>1: r['mats']=sorted(m)
+    if q.get('raw') is not None: r['tested_as']='the prototype building of '+q['g']
+    elif not m: r['untested']='left out by export()'
+    pl={f:([x for n in q[f] for x in names(q['id'],n)] if f in('fix','pin','clear','lean') else q[f]) for f in KEEP_ if q.get(f) not in (None,False)}
+    if pl: r['plan']=pl
+    if q['id'] in ties: r['ties']=ties[q['id']]
+    out.append(r)
+from ground import B,TOPS,FEET,edge,back,G
+def lines():
+    for k in 'WSE':
+        s=np.arange(0,B[k].len,4.)
+        for j,t in enumerate(TOPS[k]):
+            for what,f in (('lip',edge),('foot of the next cliff',back)):
+                xy=[(float(a),float(b)) for a,b in (B[k].at(v,f(k,v,j)) for v in s)]; seg=[]; run=[]
+                for a in xy:
+                    if abs(a[0])<=252 and abs(a[1])<=252: run.append([round(v,2) for v in a])
+                    elif run: seg.append(run); run=[]
+                if run: seg.append(run)
+                for r in seg: yield dict(wall=k,street=t+UP,what=what,line=r)
+holes=np.load(A+'/holes.npy').reshape(-1,8).tolist()
+land=dict(step=2,n=251,order='row by row: first number is the corner x -250, z -250 (north-west); x runs fastest, then z',heights=[[round(float(v)+UP,2) for v in row] for row in G],lean='every cliff leans back 0.06 m for each metre up',lines=list(lines()),
+  rooms=[dict(c=up(h[:3]),half=h[3:6],yaw=round(math.degrees(math.atan2(h[7],h[6])),3)) for h in holes],rooms_note='boxes cut out of the rock: floor = c.y - half.y, ceiling = c.y + half.y. Only rooms the drawing really cuts out are here')
+res=dict(city=V['id'],up=UP,counts=dict(pieces=len(out),by_owner=dict(collections.Counter(r['own'] for r in out)),by_shape=dict(collections.Counter(r['shape'] for r in out)),untested=sum('untested' in r for r in out)),districts='see dist',pieces=out,land=land)
+with open(OUTF:=os.environ['OUTF'],'w') as f: json.dump(res,f,separators=(',',':'))
+print(OUTF,res['counts'],round(os.path.getsize(OUTF)/1e6,1),'MB; lines',len(land['lines']),'rooms',len(holes)); print(json.dumps(next(r for r in out if r['shape']=='homes'))); print('no colour or material:',sum('mat' not in r for r in out))

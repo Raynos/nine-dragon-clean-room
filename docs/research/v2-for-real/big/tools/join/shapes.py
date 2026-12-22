@@ -1,10 +1,12 @@
 """The joined city as plain upright boxes, for the clash and walking checks. A leaning or arched piece becomes a row of small boxes, so that the room under an arch counts as room."""
 import json, math, os, sys
 import numpy as np
-D=os.environ.get('JOIN_DIR') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/mini/join'; A=D+'/all'; sys.path.insert(0,A)
+D=os.environ.get('JOIN_DIR') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/mini/join'; A=D+'/all' if os.path.isdir(D+'/all') else D; sys.path.insert(0,A)      # JOIN_DIR may also be a plain build: a folder where scene.py has run
 from ground import ground, height, G, X, Z  # noqa: the joined copy's own ground
-V=json.load(open(D+'/versions.json')); NAME=f"city {V['id']} (skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']})"
-def load(): return json.load(open(A+'/pieces.json')), json.load(open(A+'/fixed.json')), json.load(open(A+'/walk.json'))
+V=json.load(open(D+'/versions.json')) if os.path.exists(D+'/versions.json') else dict(id='plain',joined='',parts=dict(city='as built',under='?',upper='?')); NAME=f"city {V['id']} (skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']})"
+def load():
+    import pickle; w=A+'/walk.json'
+    return json.load(open(A+'/pieces.json')), json.load(open(A+'/fixed.json')), json.load(open(w)) if os.path.exists(w) else [list(r) for r in pickle.load(open(A+'/walk.pkl','rb'))]
 def boxes(q,step=2.):
     """(x, z, half along, half across, yaw in radians, bottom, top) for each part of a piece"""
     L,H,D_=q['size']; x,y,z=q['c']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a); out=[]
