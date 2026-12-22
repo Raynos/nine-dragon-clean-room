@@ -74,7 +74,7 @@ export const ZINC: Record<string, number> = { 'roof-tin': .8 };
 export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra = {}): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Scanned surfaces';
-  const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2');
+  const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2').max(0); // (at a triangle's rim the card may guess it below 0, and exp of that runs away)
   const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = min(layer, SCANS.length - 1).toInt();
   // What is known of each scan. Every table is a uniform buffer of its own, and a chip may allow no more than 12 in one shader,
   // the lights' among them: so all of it goes into four tables of four numbers, and new numbers find room in these.

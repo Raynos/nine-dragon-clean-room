@@ -148,7 +148,7 @@ export function market(): MarketPlace {
   const prints: Print[] = [], place = new THREE.Matrix4().makeRotationY(TURN * Math.PI / 180).setPosition(...SIGN), hangs = (name: PrintName, x: number, y: number, z: number, turn: number): void => { prints.push({ name, at: new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, y, z) }); };
   for (const f of signFaces(true)) { const at = place.clone().multiply(f.at), lit = f.char === '市', p = new THREE.Vector3(0, 0, .5).applyMatrix4(at); prints.push({ name: lit ? 'market' : 'night', at, burns: lit ? 1 : 0 }); if (lit) s.lamp({ at: [p.x, p.y, p.z], colour: RED, power: 34, reach: 7, kind: 'sign' }); }
   // (from the sign in the north to where he lies: what he dragged along lies in heaps, and little between them)
-  put('iceLoose', -.75, -2.1, 24, { wide: 1.3 }); rubble(s, [[-.7, -2.3, 1.1], [-.35, -1.35, .8], [.75, -.75, .55], [-.95, .35, .7], [1.7, .95, .6]], 9);
+  put('iceLoose', -.4, -.35, 0, { wide: 2.3, high: .05 }); rubble(s, [[-.7, -2.3, 1.1], [-.35, -1.35, .8], [.75, -.75, .55], [-.95, .35, .7], [1.7, .95, .6]], 9);
   // the lamp post with the key, the tank, and what a market leaves lying about
   put('lampPost', POST.x, POST.z, POST.turn, { seed: 2, open: true }); hangs('hour', POST.x - LAMP_POST.board[2] - .004, LAMP_POST.board[1], POST.z, POST.turn);
   // small boards where they are read: on the pillar by the tank, on the stalls' sticks, at the shops' corners
