@@ -93,3 +93,9 @@ describe('steam', () => {
   it('is warm by the pot and pink over the shaded lamp', () => { const [r, g] = litBy([pink, warm], [0, 1.2, .2]), [R, G] = litBy([pink, warm], [0, 3.1, .2]); expect(g / r).toBeGreaterThan(.4); expect(G / R).toBeLessThan(.25); });
   it('would be cream all the way up if the lamp had no shade', () => { const [R, G] = litBy([pink, { ...warm, kind: 'lamp' }], [0, 3.1, .2]); expect(G / R).toBeGreaterThan(.3); });
 });
+describe('a part with a broken size', () => {
+  it('is told at once and by its place, and a sound one goes in', () => {
+    const paint = { scan: 'plain' } as const; expect(() => drawn((s) => s.box([0, 0, 0], [0 / 0, 1, 1], paint))).toThrow(/point without a place/); expect(() => drawn((s) => s.tube([[0, 0, 0], [0, undefined as unknown as number, 0]], .1, paint))).toThrow(/plain/);
+    expect(drawn((s) => s.box([0, 0, 0], [1, 1, 1], paint)).points).toBeGreaterThan(7);
+  });
+});

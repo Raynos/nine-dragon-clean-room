@@ -73,7 +73,7 @@ export class Shape {
   point(at: V3, normal: V3, u: number, v: number, paint: Paint, top = FAR, base = FAR): number {
     const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
     const [x, y, z] = this.move(at), [a, b, c] = this.turn(normal), [r, g, bl] = paint.tint ?? [1, 1, 1];
-    this.p.push(x, y, z); this.n.push(a, b, c);
+    if (Number.isFinite(x + y + z)) this.p.push(x, y, z); else this.broken(at, paint); this.n.push(a, b, c);
     if (paint.turn) this.t.push(v / size, u / size); else this.t.push(u / size, v / size);
     // (tints go to 2, so that a scan can be made lighter as well as darker)
     this.c.push(r / 2, g / 2, bl / 2, paint.wet ?? 0);
@@ -81,6 +81,13 @@ export class Shape {
     this.r.push(Math.min(FAR, Math.max(0, top)), Math.min(FAR, Math.max(0, base)));
     return this.p.length / 3 - 1;
   }
+  /** One point without a place spoils the bounds of everything it is merged with, and then whole streets vanish at the picture's edge. So a test stops at the part that made it; on the
+   *  page the part is named once and the point falls on the one before it, so that nothing is drawn of it */
+  private broken(at: V3, paint: Paint): void {
+    const e = new Error(`a part in ${paint.scan} has a point without a place (${at.join(', ')}): look for a 0/0 or a missing number in its size`); if (typeof document === 'undefined') throw e; if (!this.told) console.error(e); this.told = true;
+    const n = this.p.length; this.p.push(this.p[n - 3] ?? 0, this.p[n - 2] ?? 0, this.p[n - 1] ?? 0);
+  }
+  private told = false;
   tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
 
   /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
