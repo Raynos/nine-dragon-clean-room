@@ -25,6 +25,8 @@ const SPAN = 3.9;
 const STEPS = 0.65;
 /** and how fast one that has landed goes down the rest of the way, ankle and sole together (1/s) */
 const LANDS = 40;
+/** a foot that was up in his stride as a blow began, and is to push him off: how fast it comes down (1/s) */
+const DROPS = 26;
 /** how near the floor a foot has to be to stand on it (m) */
 const LOW = 0.1;
 const AHEAD = new Vector3(0, 0, 1), UP = new Vector3(0, 1, 0), _k = new Quaternion();
@@ -128,7 +130,7 @@ export class Flow {
   reset(): void { this.fresh = true; }
 
   /** before the solve: the hips and the feet, of somebody who stands at (x, y, z). `stands`: which feet hold the floor. `trust`: his feet and hands keep to something in the world, and go with it as fast as it goes */
-  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false): void {
+  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null): void {
     const s = Math.sin(facing), c = Math.cos(facing), { v, at, k, fresh } = this, room = Math.max(1, dt * 60), anew = this.lowNew, held = !dt && !anew, how: How = { fresh, anew, trust, k, dt };
     const one = (r: Carry, sure = trust): Vector3 => {
       if (fresh) { r.rest(v); return v; }
@@ -164,8 +166,10 @@ export class Flow {
         // (a foot that comes down stands where it was seen to come down, it does not go on over the floor to where it was meant)
         if (holds && !this.stood[sd]) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
         foot.ease(k * STEPS, dt);
+        if (!holds && drops?.[sd]) { const fall = Math.exp(-DROPS * dt); foot.off.y *= fall; foot.speed.y *= fall; }
         if (holds) { const down = Math.exp(-LANDS * dt); foot.off.y *= down; foot.speed.y *= down; toe.off.multiplyScalar(down); toe.speed.multiplyScalar(down); }
         v.add(foot.off); foot.show(v, dt);
+        if (holds && dt > 0) foot.went.set(at.x - x, at.y - y, at.z - z).multiplyScalar(1 / dt);
         if (holds) foot.step.set(at.x - x, at.y - y, at.z - z).multiplyScalar(1 / room); // (seen from him it did go: when it is let go it may go on at that)
       }
       f.pos.set(c * v.x - s * v.z, v.y, s * v.x + c * v.z);

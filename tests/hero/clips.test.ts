@@ -58,6 +58,22 @@ function hangs(name: string, m: Move, far: number): string[] {
   }
   return out;
 }
+/** how high both feet may be over the floor (m), and for how many pictures, of somebody who does not jump */
+const HANGS = 0.02, HELD = 3;
+/** ... and until one of them is down, of somebody whom the blow finds in the middle of a stride with both in the air */
+const LANDS = 5;
+/** a blow that steps `far` metres in, `before` pictures into a run at `v` m/s (0: from standing): for how many pictures both feet are up, first until he is down out of his stride, then at any time until the blow has landed */
+function flies(name: string, m: Move, far: number, v = 0, before = 0, old = false): [number, number] {
+  const s = new Stand().rest(0.5), late = Math.max(0, far / RULES.stepSpeed - m.wind), over = m.wind + late, up: boolean[] = [];
+  if (old) { const flow = (s.hero.anim as unknown as { flow: { lower: (...a: unknown[]) => void } }).flow, lower = flow.lower.bind(flow); flow.lower = (...a) => lower(...a.slice(0, 9)); }
+  s.st.sprinting = v > 8;
+  for (let k = 0; k < before; k++) { s.st.vel.z = v; s.tick(); }
+  s.st.sprinting = false;
+  for (let k = 1; k * M.tick < over + m.active; k++) { const t = k * M.tick; s.st.vel.z = stepPace(far, t - M.tick, over); s.st.clip = { name, u: phaseOf(t - late, m.wind, m.active, m.end, late) }; const f = s.tick(); up.push(Math.min(f.up.L, f.up.R) > HANGS); }
+  const down = before ? Math.max(0, up.indexOf(false)) : 0; let n = 0, most = 0;
+  for (const is of up.slice(down)) { n = is ? n + 1 : 0; most = Math.max(most, n); }
+  return [down, most];
+}
 const LIGHT: readonly [BlowName, number][] = [['cut', 0], ['back', 1], ['thrust', 2]];
 describe('the sword', () => {
   it.each(LIGHT)('%s passes the clip test', (name, i) => {
@@ -88,6 +104,15 @@ describe('the sword', () => {
     for (const [name, i] of LIGHT) expect(hangs(name, WEAPONS.jian.lights[i], far), `${name}, ${far} m`).toEqual([]);
     expect(hangs('counter', COUNTER, far), `counter, ${far} m`).toEqual([]);
   });
+  // (no joint jumped and no foot slid, and still he hung over the floor in a crouch for a sixth of a second on his way in)
+  it.each([[0, [0]], [6.3, [60, 63, 69, 87]], [9.6, [60, 66, 69, 87]]] as const)('he does not hang in the air on his way in, out of a run at %s m/s', (v, stride) => {
+    for (const [name, m] of [...LIGHT.map(([n, i]) => [n, WEAPONS.jian.lights[i]] as const), ['cleave', WEAPONS.jian.heavy], ['rise', LIFT], ['counter', COUNTER]] as const) for (const far of [0.6, 1.5, 3]) for (const before of stride) {
+      const [down, most] = flies(name, m, far, v, before);
+      expect(down, `${name}, ${far} m, ${before} pictures into it: until a foot is down`).toBeLessThanOrEqual(LANDS);
+      expect(most, `${name}, ${far} m, ${before} pictures into it: both up`).toBeLessThanOrEqual(HELD);
+    }
+  });
+  it('a rear foot that takes its time to come down is caught', () => { expect(flies('cut', WEAPONS.jian.lights[0], 3, 6.3, 63, true)[0]).toBeGreaterThan(LANDS); });
   it('the steps he had before are caught: the front foot came down with the blade, and the rear one flew', () => {
     MORE['late cut'] = { ...BLOWS.cut, steps: [{ foot: 'L', from: 0.02, to: 0.5, at: [0.17, -0.23, 0.5], near: 0.26 }, { foot: 'R', from: 0.24, to: 0.96, at: [-0.13, 0.62, -0.05], lift: 0.08 }] };
     try { expect(hangs('late cut', WEAPONS.jian.lights[0], 1.5).join()).toMatch(/the front foot is not down before the hit/); } finally { delete MORE['late cut']; }

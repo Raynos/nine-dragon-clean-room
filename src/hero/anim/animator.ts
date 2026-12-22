@@ -657,7 +657,7 @@ export class Animator {
     const keeps = !!st.contact || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle';
     // (and in his stride a foot leaves the floor as fast as in a blow: held back there, the knee goes ahead without it and up through the coat)
     const strides = there && !inBlow && speed > 1 && !st.action;
-    this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps || stiff, strides || (inBlow && !!st.clip));
+    this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps || stiff, strides || (inBlow && !!st.clip), inBlow ? this.drops : null);
     for (const sd of SIDES) if (this.stands[sd]) { const f = this.feet[sd], at = this.flow.set[sd]; f.x += at.x; f.z += at.z; }
     this.settle(p, dt, keeps || stiff || !holds, inBlow);
     this.within(p, dt, stiff || keeps, inBlow, holds);
@@ -892,6 +892,8 @@ export class Animator {
   private sunk = 0;
   /** how far he went over the floor since the last picture (m) */
   private goneX = 0; private goneZ = 0;
+  /** a rear foot whose toe is on the floor and drawn after him, for the spring */
+  private readonly drops: Record<Side, boolean> = { L: false, R: false };
   /** which foot he gives with, and how far into the hit he was */
   private gave: Side | null = null; private gaveT = 0;
   /** a foot in the air goes no further from its hip than the leg is long, and comes to that softly: a leg that snaps straight throws its knee */
@@ -905,6 +907,11 @@ export class Animator {
       const at = p.foot(sd).pos, h = S.wp[this.rig.id['thigh' + sd]], d = at.distanceTo(h), from = (drawn ? 0.95 : 0.92) * L, room = drawn ? (BENT + 0.01 - 0.95) * L : 0.068 * L;
       // (nor closer to it than a knee can fold: up a stair it was drawn right under him)
       if (!stiff && !this.stands[sd] && d < FOLD * L) { at.sub(h).multiplyScalar((FOLD * L) / Math.max(d, 1e-3)).add(h); continue; }
+      // (a toe that is drawn after him stays on the floor: it comes nearer along it)
+      if (drawn && free[sd] > 0 && d > from) {
+        const to = lerp(d, from + room * (1 - Math.exp((from - d) / room)), free[sd]), up = at.y - h.y, flat = Math.hypot(at.x - h.x, at.z - h.z), near = Math.sqrt(Math.max(0, to * to - up * up));
+        if (near > 0.1 * L && flat > near) { at.x = h.x + ((at.x - h.x) * near) / flat; at.z = h.z + ((at.z - h.z) * near) / flat; continue; }
+      }
       if (free[sd] > 0 && d > from) at.sub(h).multiplyScalar(lerp(1, (from + room * (1 - Math.exp((from - d) / room))) / d, free[sd])).add(h);
     }
   }
@@ -954,10 +961,13 @@ export class Animator {
       let last: Step | null = null;
       for (const step of b.clip.steps) if (step.foot === sd && step.from <= b.u) last = step;
       // (one that stands well in front of him has to be lifted back past him: only one behind is drawn)
-      const lift = () => { f.drawn = (f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF < 0.3 * s; f.flew = !f.planted; f.planted = false; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; };
+      const lift = () => { f.drawn = !f.planted || (f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF < 0.3 * s; f.flew = !f.planted; f.planted = false; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; };
       // (one that was left behind before its step was due: see below)
       const early = f.step && f.step.from > b.u && b.clip.steps.includes(f.step);
-      if (last && last !== f.step && !early) {
+      // (the rear foot, as a blow begins in the middle of a stride: it is the one he pushes off from. In the air it comes straight down, on the floor it stays there while the other has not landed)
+      const rear = b.clip.steps.some((step) => step.foot === sd && step.drag), other = this.feet[sd === 'L' ? 'R' : 'L'];
+      if (rear && last && last !== f.step && !early && !last.drag && last.to < 1 && f.planted && !other.planted && other.flew) f.step = last;
+      else if (last && last !== f.step && !early) {
         const [left, on] = this.stepTo(sd, last, st), off = Math.hypot(st.pos.x + (cosF * left + sinF * on) * s - f.x, st.pos.z + (cosF * on - sinF * left) * s - f.z);
         f.step = last; f.catch = 0;
         if (!f.planted || off > (last.near ?? 0.05) * s || (last.drag && (f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF < this.furthest(b.clip) - 0.02 * s)) { lift(); if (last.to <= b.u) f.catch = BLEND.catch; } // (its time is over already, as when he goes straight to a pose he holds: a step all the same)
@@ -984,6 +994,8 @@ export class Animator {
         f.y = lerp(f.fy, ty, e) + (own ? 0.07 * s : f.lift) * Math.sin(Math.PI * u);
         f.yaw = f.fyaw + wrap(st.facing + at[2] - f.fyaw) * e; f.slope = f.fslope * (1 - e);
         // (eased: a quick step is five ticks long, and a sole that tips all at once throws the knee)
+        if (rear && f.flew && !drag && b.u < 1) { f.lift = 0; f.y = ty; }
+        this.drops[sd] = drag || (rear && f.flew && b.u < 1);
         if (drag) { // (its toe never leaves the floor: he has pushed off it, and draws it after him, no further behind than the leg is long)
           const [ahead, low] = hipsOf(b.clip, b.u), up = this.rig.restPos[this.rig.id.hips].y - (low + 0.16) * s; let back = ahead * s - Math.sqrt(Math.max(0.05, (0.93 * this.legMax) ** 2 - up * up)) - ((f.x - st.pos.x) * sinF + (f.z - st.pos.z) * cosF);
           f.lift = 0; f.y = ty;
