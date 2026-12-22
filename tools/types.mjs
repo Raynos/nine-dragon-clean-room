@@ -43,7 +43,7 @@ async function main() {
     if (good()) return; const began = Date.now(), run = spawnSync(process.execPath, [join(ROOT, 'node_modules/typescript/bin/tsc'), '--noEmit'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
     is = { began, code: run.status, out: run.stdout + run.stderr }; if (is.code !== 0 && !faults(is.out).length) { console.error(is.out.trim() || 'The check ended without an answer.'); process.exit(2); }
     writeFileSync(`${kept}.${process.pid}`, JSON.stringify(is)); renameSync(`${kept}.${process.pid}`, kept);
-  }, console.log, 'types for everybody');
+  }, console.log, 'types for everybody', undefined, 'types-all');
   const { own, others } = mine(faults(is.out), files);
   console.log(own.length ? own.join('\n') : files.length ? 'No fault in your files.' : 'No fault.');
   if (others.length) console.log(`Faults in ${others.length} other file${others.length > 1 ? 's' : ''}, perhaps because of yours: ${others.slice(0, 12).join(', ')}`);

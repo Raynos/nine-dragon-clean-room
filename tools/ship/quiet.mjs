@@ -39,10 +39,11 @@ export async function quiet(work, say = console.log, what = '', room = CHECK) {
 }
 
 /** The types of the whole project and nothing else: 3 seconds and 1.2 GB (measured). For so little nobody waits in the line
- *  for memory; they go one at a time beside it. */
-export async function typesOnly(work, say = console.log, what = '', run = quiet) {
+ *  for memory; they go beside it, one at a time, and one more
+ *  under a lock of its own: the check for everybody (tools/types.mjs). */
+export async function typesOnly(work, say = console.log, what = '', run = quiet, lock = 'types') {
   const had = process.env.ROOM_PLACE; process.env.ROOM_PLACE ||= '-1';
-  try { return await withLock('types', () => run(work, say, what), say, { what }); } finally { if (had === undefined) delete process.env.ROOM_PLACE; }
+  try { return await withLock(lock, () => run(work, say, what), say, { what }); } finally { if (had === undefined) delete process.env.ROOM_PLACE; }
 }
 
 /** For a quiet window: it is first in line until it opens. Runs already going finish, new ones wait behind it, and it does

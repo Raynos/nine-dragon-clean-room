@@ -25,7 +25,7 @@ const make = (name: string, word: string) => writeFileSync(join(work, `tests/${n
     appendFileSync('log', '-${name}\\n');
   }, 600000);`);
 const run = (name: string, ...flags: (string | NodeJS.ProcessEnv)[]) => {
-  const env = flags.find((flag) => typeof flag !== 'string') ?? { ...process.env, SLOTS_DIR: work };
+  const env = flags.find((flag) => typeof flag !== 'string') ?? { ...process.env, SLOTS_DIR: work, ROOM_PLACE: '-1' };   // (not in this Mac's line for memory)
   const child = spawn(process.execPath, [TOOL, ...flags.filter((flag) => typeof flag === 'string'), `tests/${name}.test.ts`], { cwd: work, env });
   const it = { child, out: '', done: new Promise<number | null>((done) => child.on('close', done)) };
   child.stdout.on('data', (some) => { it.out += some; });
@@ -61,9 +61,9 @@ test('a short run goes past long ones that wait, one short run at a time, and no
   await until(() => said().split('+').length === 5);
   const waits = run('w', '--minutes', '9');
   await until(() => waits.out.includes('Waiting'));
-  const first = run('s');
+  const first = run('s', '--minutes', '3');
   await until(() => said().includes('+s'));
-  const second = run('n');
+  const second = run('n', '--minutes', '3');
   await until(() => second.out.includes('Waiting'));
   expect(second.out).toMatch(/for the short slot, 0 ahead of you, or one of 4 slots, 1 ahead of you/);
   expect(said()).not.toMatch(/\+[wn]/);
@@ -90,6 +90,20 @@ test.runIf(process.platform === 'darwin')('runs that wait for memory keep no slo
   for (const { child } of four) child.kill('SIGKILL');
 }, 60_000);
 
+test.runIf(process.platform === 'darwin')('one short file goes at once, beside both lines, three at a time; one that took long the last time does not', async () => {
+  for (const name of ['a', 'b', 'c', 'd', 'e']) make(name, 'go');
+  const { ROOM_PLACE: _, ...plain } = process.env, full = { ...plain, SLOTS_DIR: work, ROOM_DIR: work, ROOM_TOTAL: '8', ROOM_OTHERS: '8', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0' };
+  mkdirSync(join(work, 'quick')); writeFileSync(join(work, 'quick/ended'), `${JSON.stringify({ at: '2026-01-01', ran: 60, what: 'e' })}\n`);
+  const three = ['a', 'b', 'c'].map((name) => run(name, full));
+  await until(() => said().split('+').length === 4);
+  const fourth = run('d', full), slow = run('e', full);
+  await until(() => fourth.out.includes('Waiting') && slow.out.includes('Waiting for memory'));
+  expect(fourth.out).toContain('one of 3 slots'); expect(said()).not.toMatch(/\+[de]/);
+  writeFileSync(log, `${said()}go\n`);
+  expect(await Promise.all([...three, fourth].map(({ done }) => done))).toEqual([0, 0, 0, 0]);
+  slow.child.kill('SIGKILL');
+}, 60_000);
+
 test('a run that takes too long is ended', async () => {
   make('slow', 'never');
   const slow = run('slow', '--minutes', '0.15');
@@ -99,10 +113,10 @@ test('a run that takes too long is ended', async () => {
 
 test('a run that says nothing for too long is ended, and so is one whose starter is gone', async () => {
   make('hangs', 'never');
-  const hangs = spawnSync(process.execPath, [TOOL, 'tests/hangs.test.ts'], { cwd: work, env: { ...process.env, SLOTS_DIR: work, SILENT_MINUTES: '0.2' }, encoding: 'utf8' });
+  const hangs = spawnSync(process.execPath, [TOOL, 'tests/hangs.test.ts'], { cwd: work, env: { ...process.env, SLOTS_DIR: work, ROOM_PLACE: '-1', SILENT_MINUTES: '0.2' }, encoding: 'utf8' });
   expect(hangs.status).toBe(124); expect(hangs.stderr).toContain('it had said nothing for 0.2 minutes');
   // A shell that starts it, waits, and is killed. Its output goes to us, not to a file.
-  const shell = spawn('/bin/sh', ['-c', `"${process.execPath}" "${TOOL}" --minutes 9 tests/hangs.test.ts; true`], { cwd: work, env: { ...process.env, SLOTS_DIR: work } });
+  const shell = spawn('/bin/sh', ['-c', `"${process.execPath}" "${TOOL}" --minutes 9 tests/hangs.test.ts; true`], { cwd: work, env: { ...process.env, SLOTS_DIR: work, ROOM_PLACE: '-1' } });
   let out = ''; shell.stdout.on('data', (some) => { out += some; }); shell.stderr.on('data', (some) => { out += some; });
   await until(() => said().split('+hangs').length === 3);
   await new Promise((next) => setTimeout(next, 3500));
