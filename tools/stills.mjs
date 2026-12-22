@@ -93,6 +93,7 @@ const waiting = () => (existsSync(folder) ? readdirSync(folder) : []).filter((n)
 
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
+  const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
   const session = `nine-dragon-stills-${mark.replace(/\W+/g, '').toLowerCase()}`, ab = async (...a) => (await promisify(execFile)('agent-browser', ['--session', session, ...a], { timeout: 120_000, maxBuffer: 1 << 26 })).stdout.trim();
   const start = Date.now(); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
@@ -120,7 +121,7 @@ async function take() {
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); }
     }
-  } finally { await ab('close').catch(() => ''); rmSync(taker, { force: true }); }
+  } finally { await ab('close').catch(() => ''); if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
 }
 
 /** puts the wish down, sees to it that a run is under way, and waits for the pictures */
