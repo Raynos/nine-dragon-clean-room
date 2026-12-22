@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:23:34.614952+00:00",
+  "updated": "2026-12-22T02:24:50.093258+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2039,10 +2039,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-swallows-lanterns-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine"
+      ]
     },
     {
       "id": "temple-street.offering-tray",
@@ -4323,10 +4326,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideglass-water-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water"
+      ]
     },
     {
       "id": "water-tower-village.tap-stand",
@@ -29027,6 +29033,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cinnabar Swallows • paired paper-lantern standards",
+      "desc": "The canonical Temple Street lantern pair, rebuilt as a matched street fixture: lacquered upright posts, bronze cloud curls, rolled mulberry paper with inked swallows, woven red tassels, and carved stone shoes. Three clean LODs preserve the original placement and openings.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-swallows-lanterns-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinnabar-swallows-lanterns-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinnabar-swallows-lanterns-v2-2.webp",
+        "previews/ultra-cinnabar-swallows-lanterns-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Water Tower Village • Tideglass dual-register cabinet",
+      "desc": "Rebuilt rooftop water cabinet with a recessed copper service bay, open grille slots, new bilingual twin dials and folded enamel body. Three static LODs tested in native Blender, matching the old placement to 0.39 mm; not gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideglass-water-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tideglass-water-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tideglass-water-cabinet-v2-2.webp",
+        "previews/ultra-tideglass-water-cabinet-v2-3.webp",
+        "previews/ultra-tideglass-water-cabinet-v2-4.webp"
+      ]
+    },
     {
       "name": "Old Street • plum lather bowl",
       "desc": "Footed plum-transfer ceramic with a measured 50 mm cavity, kiln foot and removable whipped lather, complete in three validated GLB tiers.",
