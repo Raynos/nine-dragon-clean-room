@@ -56,6 +56,10 @@ jobs:
       # Whoever plays while a new version goes out still needs the files of his own.
       - run: node tools/keep-old.mjs dist-site https://raynos.github.io/nine-dragon-clean-room/
         continue-on-error: true
+      # GitHub Pages takes a site of 1 GB. The biggest folders are named, and from 800 MB on it warns.
+      - run: |
+          du -sm dist-site dist-site/* dist-site/next/* | sort -rn | head -12
+          size=$(du -sm dist-site | cut -f1); [ "$size" -lt 800 ] || echo "::warning title=The site is $size MB::GitHub Pages takes 1000. Look at tools/keep-old.mjs first, then at the newest art"
       # What holds back publishing: the types, the site's own tests, and the job after this one.
       # The full tests run beside this in tests.yml, and do not hold it back.
       - run: npx tsc --noEmit
@@ -63,11 +67,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site
+      # The game itself holds back publishing until it has been opened. Every other page is a test page: test-pages.yml opens those afterwards.
       - id: changed
-        run: echo "pages=$(node tools/open-pages.mjs dist-site . 'next/*' --list 16 --unless-online https://raynos.github.io/nine-dragon-clean-room/)" >> "$GITHUB_OUTPUT"
+        run: |
+          online=https://raynos.github.io/nine-dragon-clean-room/
+          echo "pages=$(node tools/open-pages.mjs dist-site . next/one --list 1 --unless-online $online)" >> "$GITHUB_OUTPUT"
+          node tools/open-pages.mjs dist-site 'next/*' --list 16 --unless-online $online > changed-pages.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: changed-pages
+          path: changed-pages.json
+          retention-days: 3
 
-  # The front page, and every page below next/ that is new or changed, is opened in Chrome, from the very files that will be published.
-  # These machines have no graphics chip, so each page gets a machine of its own, up to sixteen.
+  # The game is opened in Chrome, from the very files that will be published.
   open:
     needs: build
     if: needs.build.outputs.pages != '[]'
