@@ -102,6 +102,8 @@ export class Words {
   get talking(): boolean { return !!this.box; }
   /** the line of the open talk that is on the screen, by its id, and null in a silence between two: things in the place may hang on it. A talk that is skipped goes past them all, so `over` has to put everything right as well */
   get line(): string | null { const talk = this.box?.talk; return talk && !talk.silent ? talk.line?.id ?? null : null; }
+  /** the caption that is up, by the name of its voice: 'm2/station.forty'. A screen shows the picture that goes with it */
+  get saying(): string | null { return (this.anew?.talk.caption ?? this.on?.captions.talk.caption)?.said.voice ?? null; }
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
