@@ -60,6 +60,12 @@ export function carried(ground: number, rows = drawn as unknown as Row[]): Row[]
 }
 /** what closes the last street at its far end: old houses across the way, with a gap for the sky */
 export const ACROSS: readonly Row[] = [[37, 1, -6, 9, 34, 11, 4, 0.36, 0.3, 0.25, 'h', 11], [36, -4, 5.5, 8, 26, 9, -3, 0.4, 0.33, 0.24, 'p', 8], [38, -7, 15, 10, 19, 8, 2, 0.3, 0.29, 0.28, 'h', 6], [36, -9, 24, 8, 16, 8, -5, 0.38, 0.27, 0.22, 'c', 5], [50, 6, 1, 11, 46, 10, 7, 0.33, 0.3, 0.29, 'h', 15], [52, 1, 19, 12, 33, 10, -4, 0.35, 0.29, 0.25, 'p', 11], [33.6, 7.6, 5.5, 3, 2.6, 4, -3, 0.3, 0.26, 0.2, 'm', 1], [33, 1.2, -6, 1.2, 0.3, 9, 4, 0.3, 0.2, 0.15, 'm', 0]];
+/** The lower town to the east of the falling house: the cut ends there, and from the open room one looks down over the torn edge. Their roofs lie under his floor, lower the nearer they are, with streets between them; none stands where the drawing has something (m, y 0 at the top of the block) */
+export const EAST: readonly Row[] = [58, 76, 96, 120, 148].flatMap((x, k) => Array.from({ length: 9 + k }, (_, i): Row | null => {
+  const d = (n: number): number => dice(k * 17 + i * 3.1, n), z = (i - (8 + k) / 2) * (11 + 2.2 * k) + 5 * (d(1) - 0.5), px = x + 7 * (d(2) - 0.5), long = 8 + 6 * d(3), wide = 8 + 5 * d(4), top = -17 + 3.4 * k + 9 * (d(5) - 0.5), high = 34 + 10 * d(6), storeys = Math.round(high / 3), warm = 0.27 + 0.13 * d(7);
+  if (FALLEN.some((r) => Math.hypot(r[0] - px, r[2] - z) < (Math.max(r[3], r[5]) + Math.max(long, wide)) / 2 + 1.5 && r[1] + r[4] / 2 > top - high && r[1] - r[4] / 2 < top + 1)) return null;
+  return [px, top - high / 2, z, long, high, wide, 14 * (d(8) - 0.5), warm, warm * 0.87, warm * 0.78, d(9) < 0.6 ? 'h' : 'p', storeys];
+}).filter((r) => r !== null));
 /** the neighbours of the falling house, and the cliff they are bolted to; not under `free`, where the place has its own ground */
 export function neighbours(s: Shape, up: number, free: { x0: number; x1: number; z0: number; z1: number }, rows = FALLEN): void {
   // what stands behind the hole in the stair's wall: three old towers in the evening haze, each leaning its own way, so that he sees how far his own house has gone over

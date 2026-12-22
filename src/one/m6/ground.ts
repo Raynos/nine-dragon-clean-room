@@ -16,7 +16,7 @@ import { front as theatreFront, NAME } from '../m3/stair';
 import { dice as rolls } from '../../look/stand/street';
 import { can } from '../../look/things/make';
 import type { P3 } from '../../look/towers/clothe';
-import { ACROSS, FALLEN, airAt, around, carried, dressed, neighbours, sloping } from './city';
+import { EAST, ACROSS, FALLEN, airAt, around, carried, dressed, neighbours, sloping } from './city';
 import { dress, worn } from './dress';
 import { BROUGHT, ROOM, SAVED } from './after';
 import { furnish, laid, painted, roofThings, supperTable, theatreThings } from './furnish';
@@ -133,7 +133,7 @@ export const house: BuildPlace = async () => {
   for (const b of solids.slice(2)) s.box(lo(b), hi(b), WOOD); nextDoor(s, solids[1]);
   s.lamp({ at: [at.x + 0.7, at.y + 1.9, at.z], colour: WARM, power: 6, reach: 6, kind: 'lamp' });
   // (the roof of the block in the drawing is where this house has its top floor)
-  const drawn = painted(); neighbours(city, 50, FREE, drawn ? sloping(FALLEN) : FALLEN); const round = drawn ? [dressed([[14, 52, 0], [15, 38, 0], [17, 24, 2], [19, 15, 8], [21, 11, 17], [19, 5, 28]], airAt(18.1, 0.45, 0.8, 119), 50, FALLEN)] : []; const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
+  const drawn = painted(); neighbours(city, 50, FREE, drawn ? sloping(FALLEN) : FALLEN); const round = drawn ? [dressed([[14, 52, 0], [15, 38, 0], [17, 24, 2], [19, 15, 8], [21, 11, 17], [19, 5, 28]], airAt(18.1, 0.45, 0.8, 119), 50, [...FALLEN, ...EAST])] : []; const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
   return {
     look: { shapes: { ground: s, city }, movers }, things: [...paper.all, ...stuff.all, ...round], ground: { solids: every }, solids: lights(every), lamps: [...s.lamps, ...LIT.map(([x, y, z, power]) => ({ at: [x, y, z] as V3, colour: WARM, power, reach: 9, kind: 'lamp' as const }))], lights: { clock: 18.1, bearing: 119, open: 0.45 },
     marks: { start: { at: { x: 1, y: 50.03, z: 0 }, facing: -Math.PI / 2 } }, box: { min: { x: -13, y: 45, z: -7 }, max: { x: 15, y: 53, z: 7 } },
