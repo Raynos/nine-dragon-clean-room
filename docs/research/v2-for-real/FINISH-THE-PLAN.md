@@ -50,8 +50,9 @@ wait for it and don't redo it.
 ## The city's tools
 
 They are in `big/tools/`. They are set up and tried on the Mac mini: read `README.md`,
-then draw and test from there. Work in that folder and commit it; don't use a copy in a temporary folder. One
-person owns each of `city/`, `upper/` and `under/`.
+then draw and test from there. Work in that folder and commit it, not in a temporary copy.
+One person owns each of `city/`, `upper/` and `under/`. The tester has changes the under
+city needs, in `under/patch_ts.py` and `under/scene.py`: see UNDER-CITY.md.
 
 **Use the fast collapse tester**, through `stand.py` in `big/tools/collapse-fast/`. It is
 about twice as fast on the new city. Run the old one once more before the final verdict: the
@@ -75,6 +76,7 @@ city, so the Join lane is real work.
 1. The whole city stands in one test, and the owner has said yes to its pictures.
 2. All twenty missions are second drafts that agree with FOUNDATIONS.md, and the second
    review has nothing left that breaks the story.
-3. The build plan has no gaps, and its first line says stage two is open.
+3. The build plan has no gaps, its first line says stage two is open, and HANDOFF.md says
+   lanes 2 and 3 are finished.
 4. You have told the owner, in three sentences, that he can start the build, and given him
    the one line to paste.

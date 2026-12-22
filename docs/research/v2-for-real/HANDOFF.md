@@ -1,7 +1,14 @@
 # Handoff to the new lead
 
-Written at about 2 in the morning on 22 December. Other helpers were still working, so look at
-the files before you believe this page.
+Written on 22 December, brought up to date at 02:35. Every helper of the design session has
+finished and saved. Only the research workflow is still running, on the other Mac.
+
+## Two leads, one after the other
+
+1. **The planning lead** finishes the city and the story: lanes 2 and 3. The brief is
+   [FINISH-THE-PLAN.md](FINISH-THE-PLAN.md). Build no game code.
+2. **The build lead** comes after that. The owner starts it himself, with the kick-off
+   message at the end of the plan. It begins with lane 1.
 
 ## Who has what right now
 
@@ -11,26 +18,20 @@ says otherwise; Epic's stays in reserve for Zhen. The files are in `nine-dragon-
 a folder beside this repository: `free-head/` may be cleaned and used here, `epic/` may
 never be committed.
 
-**Lanes 2 and 3 are still being worked on by the design session** on another Mac:
-the city and the story. It commits each piece here when it is finished
-and says so on this page. Do not start those rows until this section says the design
-session has handed them over. Pull before you start work and often after that.
-**The new lead starts with lane 1.** City tests may run on the build Mac now and then, so
-take timings when it is quiet.
-
-**The planning goes on first (02:30).** [FINISH-THE-PLAN.md](FINISH-THE-PLAN.md) is the
-brief for the lead who finishes lanes 2 and 3 on the Mac mini. The build comes after it, and
-the owner starts it himself.
+**Lanes 2 and 3, the city and the story, are handed over (02:30)** to the planning lead.
+Nobody else is working on them. The build lead does not start those rows until the planning
+lead says here that they are finished.
 
 ## Read in this order
 
 1. [The plan](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md),
-   down to the end of "The one page". Stage one is your work for now.
+   down to the end of "The one page". Stage one is the build lead's first work.
 2. [DECISIONS](DECISIONS.md), then
    [the brief](story-v2/BOTH-HANDS-BRIEF.md) from "The bible rules now" to its end. Later
    sections win.
 3. [The skeleton](big/city/SKELETON.md) and [One city](ONE-CITY.md), before lane 2.
-4. [The story fixes](story-v2/STORY-FIXES.md) and [the reviews](story-v2/reviews/), before
+4. [The story's facts](story-v2/FOUNDATIONS.md), which win over the bible and the missions,
+   then [the story fixes](story-v2/STORY-FIXES.md) and [the reviews](story-v2/reviews/), before
    lane 3.
 5. [Faces](plan/faces.md), before lane 4.
 6. A chapter in [plan/](plan/) when you start its first row.
@@ -40,10 +41,10 @@ the owner starts it himself.
 - The plan and its five chapters agree, and an outside reader has tried to break them.
 - The owner has settled the story, the look, the tone, falls that kill, one merged city,
   and the use of Epic's person for faces.
-- The story bible, first drafts of all twenty missions and the side stories, and one
-  outside review, which gave 8.4 out of 10.
+- The story bible, second drafts of all twenty missions and the side stories, and one
+  outside review of the first drafts, which gave 8.4 out of 10.
 - The city's shape on paper: skeleton, upper half, under half, and 24 district names.
-- A collapse tester. Its notes say how it checks itself; run those checks first.
+- A collapse tester, and a faster one that agrees with it on single structures. Their notes say how they check themselves; run those checks first.
 
 ## Half done
 
@@ -68,7 +69,8 @@ sign and shout.
   at normal load and fail at twice. Read "Where this stands" in `big/city/SKELETON.md`,
   `UPPER.md` and `UNDER-CITY.md` before you touch anything.
 - **The upper city was tested on solid stand-ins**, never on the real skeleton. No district
-  of the under city is finished. The whole city has never been tested as one.
+  of the under city is finished. In a first run of an early draft of the whole city, about
+  three blocks in ten fell.
 - **The city plans and the missions disagree** in about ten places. The table is near the
   end of the plan.
 - **The story's facts are settled** in `story-v2/FOUNDATIONS.md`, but the rewritten

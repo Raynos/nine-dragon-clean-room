@@ -20,7 +20,7 @@ it, and do not make a stand-in city to get round it. Rows that need something to
 use a plain test ground or the test blocks the engine study already has.
 
 **The lanes run side by side.** Take each list in order. **Lane 1 is yours now.** Lanes
-2, 3 and 4 may still be in the hands of the design session.
+2, 3 and 4 may still be in the hands of the planning lead.
 [The handoff](../../research/v2-for-real/HANDOFF.md) says who has what. Do not start their
 rows until it says they are yours. The lead pulls before starting, and often after that.
 
