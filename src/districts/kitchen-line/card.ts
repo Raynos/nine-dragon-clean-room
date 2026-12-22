@@ -31,8 +31,6 @@ export const card: Card = {
     // and the tall house and the high trestle's legs at the northern end
     { min: { x: -178, y: 249.95, z: -64 }, max: { x: -160.5, y: 342, z: -38 } }, { min: { x: -160.5, y: 249.6, z: -78 }, max: { x: -131, y: 336.5, z: -44 } },
   ],
-  // (bicycle racks of the city's: nobody would see them, and everybody would walk into them)
-  unpainted: ([[-179.6, 250, -35.3], [-181.3, 250, -30.1], [-182.3, 250.3, -26.6], [-182.6, 250.3, -24.9], [-179.6, 269.3, -35.2], [-180.9, 269.3, -30.8]] as const).map(([x, y, z]) => ({ min: { x: x - 0.7, y: y - 0.1, z: z - 0.7 }, max: { x: x + 0.7, y: y + 1.2, z: z + 0.7 } })),
   ways: [
     // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
     { at: { x: -142.6, y: FOOT, z: -51.2 }, facing: 2.74, wide: 9, high: 5, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 4, high: 4, to: 'coffin-row' }, { at: { x: -183.4, y: FOOT, z: 18 }, facing: -0.39, wide: 8, high: 5, to: 'kitchen-line-arm' },

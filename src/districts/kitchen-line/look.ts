@@ -61,7 +61,6 @@ function also(b: Block): void {
   for (const [i, [a, c]] of ([[[-173.2, 256.4, 8], [-185.9, 257, 7]], [[-173.2, 257.2, 14], [-185.9, 256.4, 15]], [[-173, 256.6, -5.8], [-185.9, 256.2, -8]]] as const).entries()) b.draw('lanterns', [...a], 0, { seed: 20 + i, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]], open: true });
   for (const [i, [a, c]] of ([[[-173.2, 261, 6], [-185.9, 261.5, 6]], [[-173.2, 264.5, 11], [-185.9, 264, 12]], [[-172, 261.3, 4.4], [-170, 261, -5.8]], [[-190, 262, 4.4], [-190, 262.4, -5.8]], [[-193, 266, 4.4], [-193, 265.6, -5.8]]] as const).entries()) b.draw('line', [...a], 0, { seed: 40 + i, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]] });
   // round the legs of the high trestle: whoever waits there for the evening's first bowl
-  for (const [x, z, turn] of [[-149.4, -47.4, 62], [-139.6, -44.8, 200]] as const) b.draw('lampPost', [x, FOOT, z], turn, { seed: 6, open: true });
   for (const [name, x, z, turn, seed] of [['cart', -156.2, -46.6, 90, 14], ['crates', -153.2, -50, 20, 15], ['pot', -153.4, -48, 0, 16], ['gas', -158.6, -47.2, 0, 17], ['basket', -160.4, -43.6, 0, 18], ['carton', -159.4, -42.4, 30, 19]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
   b.draw('lanterns', [-156, 256, -47.6], 0, { seed: 31, to: [-3, -0.4, 17], open: true });
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
@@ -76,10 +75,12 @@ function also(b: Block): void {
     b.walls.lamp({ at: at(s, 0, 0.9, 2.1), colour: [1, 0.66, 0.34], power: 26, reach: 8, kind: 'lamp' });
     b.draw('gas', at(s, s.wide / 2 + 0.3, 0.3), s.turn, { seed }); b.draw(i % 2 ? 'crates' : 'basket', at(s, -s.wide / 2 - 0.45, 0.45), s.turn + 10, { seed });
   }
-  for (const [x, z, turn] of [[-159.2, -21.9, -118], [-154.6, -29.3, -125], [-186.2, 19.4, 130]] as const) b.draw('lampPost', [x, FOOT, z], turn, { seed: 3, open: true });
+  for (const [x, z, turn, seed] of POSTS) b.draw('lampPost', [x, FOOT, z], turn, { seed, open: true });
   for (const [name, x, z, turn, seed] of [['cart', -162, -36.4, 40, 2], ['cart', -188.2, -1.2, 80, 5], ['crates', -172.2, 1.6, 0, 4], ['crates', -174.6, -19.8, 20, 7], ['pot', -161.9, -19.2, 0, 3], ['pot', -152, -19.2, 0, 6], ['carton', -188.6, 3.4, 30, 9], ['gas', -164.6, 3.7, 0, 8]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
 }
 
+/** lamp posts: x, z, turn, seed */
+const POSTS = [[-149.4, -47.4, 62, 6], [-139.6, -44.8, 200, 6], [-159.2, -21.9, -118, 3], [-154.6, -29.3, -125, 3], [-186.2, 19.4, 130, 3]] as const;
 export async function load({ phone }: Asked): Promise<Looks> {
   const { look, things, solids, lamps } = streetLook(PLAN, also), all = [...things], floor = new Paving(), stood = new Stood();
   look.wet = floor.shape; floor.strip(PLAN.way.map((p) => [p.at[0], p.at[2]] as const), 4.4, 4.4, FOOT);
@@ -103,6 +104,9 @@ export async function load({ phone }: Asked): Promise<Looks> {
   // (what the cooks have behind them, and the tables)
   for (const s of STANDS.slice(0, 4)) { const [x, , z] = at(s, 0.2, -2.1), h = s.turn * RAD / 2; stalls.push({ x, y: FOOT + 0.6, z, hx: 1.4, hy: 0.6, hz: 0.38, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   for (const [x, z] of TABLES) stalls.push({ x, y: FOOT + 0.4, z, hx: 0.36, hy: 0.4, hz: 0.36, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  for (const [x, z] of POSTS) stalls.push({ x, y: FOOT + 1.6, z, hx: 0.14, hy: 1.6, hz: 0.14, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
+  // (the cooks on the roofs)
+  for (const [x, z, turn] of ROOFS) { const h = turn * RAD / 2; stalls.push({ x: x + Math.sin(turn * RAD) * 0.5, y: TOPS.low + 0.52, z: z + Math.cos(turn * RAD) * 0.5, hx: 1.5, hy: 0.5, hz: 0.5, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   // and the cooks' houses, which the city doesn't have
   const houses = PLAN.fronts.filter((f) => /^(cooks|north)/.test(f.id)).map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz), h = Math.atan2(-dz, dx) / 2, o = [dz / l, -dx / l] as const; return { x: (f.left[0] + f.right[0]) / 2 + o[0] * 1, y: (FOOT + f.top) / 2, z: (f.left[1] + f.right[1]) / 2 + o[1] * 1, hx: l / 2, hy: (f.top - FOOT) / 2, hz: 1, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
   // (the gate's east wall stands 1.1 m further in than in the city's file of 910b377b: so it is drawn since then)
