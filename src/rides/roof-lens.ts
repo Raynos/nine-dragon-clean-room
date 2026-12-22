@@ -15,7 +15,7 @@ export const LENS = { steep: -0.2, rise: 0.25, boom: 1.12, side: 0.35, /** and o
   /** A beam that comes is seen: from so long before it (s) the lens looks along the train, no further from it than so (rad), nor than this share of half the picture's width, and is there within about half a second */
   soon: 2.1, along: 0.5, within: 0.5,
   /** on an upright phone it stands so much further off in a bend, or who he fights is beside the picture */
-  bend: 1.22 } as const;
+  bend: 1.22, /** and whoever stands between it and him is so far from its middle, of half its width */ past: 0.42 } as const;
 
 export class RoofLens {
   /** in the frame that goes along (Frame): where he is, the lens, and how it is turned */
@@ -25,7 +25,7 @@ export class RoofLens {
   readonly now = new Into(); readonly mid = new Into();
   private readonly was: Vec; private readonly wasIn = new Into(); private readonly feet: Vec;
   /** One man against one: the lens over his shoulder (combat/framing.ts), so that the big one doesn't stand before him. Not while a beam comes, nor beside the train */
-  duel = false; private quiet = 0;
+  duel = false; private quiet = 0; private past = 0;
   private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0;
   constructor(readonly run: Run, readonly cam: SpringCamera, readonly framing: Framing, readonly rider: Rider | null) {
     const { pos } = run.hero; this.was = { ...pos }; this.feet = { ...pos }; this.here = { x: 0, y: 0, z: 0 }; this.mine = run.frame.now;
@@ -55,8 +55,8 @@ export class RoofLens {
         const back = ride.cars[carAt(ride, feet).i].pose.yaw + Math.PI, off = angDiff(back, cam.yaw);
         // (and it changes sides when he has come round between them, but not twice in a second, nor with the beam at hand)
         let along = 0; { let near = 5, at = -off; for (const f of fight.foes) { const x = f.pos.x - feet.x, z = f.pos.z - feet.z, d = Math.hypot(x, z); if (f.alive && d < near) { near = d; at = angDiff(back, Math.atan2(x, z)); } }
-          // (one who stands close to him and on this side of him: further round, so that they are side by side)
-          const close = near < 2 && Math.abs(at) < 0.9 ? 1 : 0; along = Math.min(LENS.along + 0.12 * close, Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) * (LENS.within + 0.25 * close)); const over = at * this.side > 0 && Math.abs(at) < 0.8 && near < 3.5 && this.kept > 1 && t > 0.7;
+          // (one who stands close to him and on this side of him: further round, so that they are side by side. An upright picture is so narrow that he fills the middle of it from further off)
+          const tall = aspect < 1, close = near < (tall ? 3.5 : 2) && Math.abs(at) < 0.9 ? (tall ? 1.6 : 1) : 0; along = Math.min(LENS.along + 0.12 * close, Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) * (LENS.within + 0.25 * close)); const over = at * this.side > 0 && Math.abs(at) < 0.8 && near < 3.5 && this.kept > 1 && t > 0.7;
           if (!this.side || over) { this.side = over ? -this.side : Math.abs(off) > along && Math.abs(off) < 2 ? Math.sign(off) : at > 0 ? -1 : 1; this.kept = 0; } }
         const to = Math.abs(off) <= along && Math.sign(off) === this.side ? off : this.side * along; // (the fight's own camera would turn it back all the while, and on a tall picture as fast as this turns it: until the beam is by, it may not)
         cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-9 * dt)), -5 * dt, 5 * dt) - turns * clamp((LENS.soon - t) / 0.3, 0, 1));
@@ -75,6 +75,12 @@ export class RoofLens {
     // and between the walls: they are not solid, so nothing else holds it (the arm would put it into the rock on the low side of a bend)
     this.held(own); eye.y += cam.shakes * 0.006 * jolt;
     Object.assign(this.turned, { pitch: cam.look.pitch + this.dip * 0.16, yaw: cam.look.yaw - mine.yaw, roll: cam.roll + this.roll * Math.min(1, cam.shakes) });
+    // (between two walls the lens cannot go round somebody who stands before him, and an upright picture is all middle: so it looks a little past that one, to his side)
+    {
+      const { turned: t } = this, half = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect), own = Math.hypot(here.x - eye.x, here.z - eye.z), his = Math.atan2(eye.x - here.x, eye.z - here.z); let past = 0;
+      if (aspect < 1 && !framing.duel && !passing.slip) for (const f of fight.foes) { if (!f.alive) continue; const q = mid.at(f.pos), d = Math.hypot(q.x - eye.x, q.z - eye.z); if (d > own || d < 0.1) continue; const at = Math.atan2(eye.x - q.x, eye.z - q.z), off = angDiff(at, t.yaw), side = angDiff(at, his) < 0 ? -1 : 1, more = LENS.past * half - off * side; if (more > 0 && Math.abs(off) < LENS.past * half && more > Math.abs(past)) past = more * side; }
+      this.past = damp(this.past, past, 7, dt); t.yaw += this.past;
+    }
     // wherever it had to go, he is in the picture: as he comes to the edge of it, it turns with him. (Beside the train, looking for something to hook, he may be nearer the edge of it, and no further)
     {
       const share = passing.slip ? LENS.beside : LENS.keep;
