@@ -3,14 +3,18 @@ import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
 import type { Visit } from '../zone/visit';
 import { Hud, type Now, type Seen } from './hud/hud';
+import type { Ground } from './hud/chart';
 import { Mmo } from './state';
+
+/** the land under a mission's maps, where its own floor stands still and the world goes by: one file each, called after the mission */
+const grounds = import.meta.glob<{ default: () => Ground | Promise<Ground> }>('./grounds/*.ts');
 
 /** what a beat says of itself (pages/one/types.ts, Playing) */
 interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ readonly to?: Vec | null; /** where the next enemies come from, until they are there */ readonly comes?: Vec | null; use?(): { at: Vec } | null }
 export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void }
 
 export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: HTMLElement; menu: () => void; still?: (on: boolean) => void }): MmoPage {
-  const mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still, ground: o.mission === 'm1' ? async () => (await import('./hud/gorge')).gorge() : undefined });
+  const under = grounds[`./grounds/${o.mission}.ts`], mmo = new Mmo(), hud = new Hud(mmo, o.input, { who: 'tao', name: 'Ren Tao', quest: o.visit.quests.book.get(o.mission)?.name ?? '', goal: o.goal, menu: o.menu, still: o.still, ground: under ? async () => (await under()).default() : undefined });
   return {
     mmo, hud,
     draw(dt, game, beat, show) {
