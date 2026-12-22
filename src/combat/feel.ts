@@ -2,7 +2,18 @@
 // closes in, and time drags for a moment when something has been won. One place for it, so the arena and the city feel alike.
 import type { SpringCamera } from '../actors/camera';
 import { isRanged, RULES } from './data';
+import type { Hit } from './events';
 import type { Fight } from './fight';
+
+/** What a blow of his own does to the lens: the shake (it counts squared: under 0.2 nobody sees it), the nod along the blade (rad), and how far the
+ *  picture closes in (degrees). An ordinary cut is a tap; the last of three, a heavy one, and one that ends a man each say so */
+export const LANDS = {
+  blocked: { shake: 0.14, nod: 0.004, close: 0 }, cut: { shake: 0.24, nod: 0.012, close: 0 }, strong: { shake: 0.32, nod: 0.016, close: -1 },
+  ends: { shake: 0.42, nod: 0.02, close: -2 }, heavy: { shake: 0.42, nod: 0.024, close: -2.8 },
+} as const;
+/** from this hold on (ticks) a cut that is not a heavy one is a strong one: the third of a row */
+const STRONG = 6;
+export const landsAs = (h: Pick<Hit, 'blocked' | 'heavy' | 'killed' | 'crit' | 'stop'>): keyof typeof LANDS => (h.blocked ? 'blocked' : h.heavy ? 'heavy' : h.killed ? 'ends' : h.crit || h.stop >= STRONG ? 'strong' : 'cut');
 
 export function feel(fight: Fight, cam: SpringCamera): void {
   /** along the blow: to the side it turns the lens, away from it that is a nod */
@@ -10,11 +21,10 @@ export function feel(fight: Fight, cam: SpringCamera): void {
   fight.on((e) => {
     switch (e.type) {
       case 'hit': {
-        const { hit: h } = e, bow = isRanged(h.weapon), k = h.blocked ? 0.35 : h.heavy ? 2 : h.crit || h.killed ? 1.3 : 1;
+        const { hit: h } = e, bow = isRanged(h.weapon), l = LANDS[landsAs(h)];
         if (h.stop && h.weapon !== 'drop' && h.move !== 'finisher') {
-          cam.shake((bow ? 0.08 : 0.15) * k);
-          if (!bow) knock(h.dx, h.dz, 0.011 * k);
-          if (h.heavy && !h.blocked && !bow) cam.punch(-2.5);
+          cam.shake(l.shake * (bow ? 0.5 : 1));
+          if (!bow) { knock(h.dx, h.dz, l.nod); if (l.close) cam.punch(l.close); }
         }
         // the last of them
         if (h.killed && !bow && !fight.foes.some((f) => f !== h.foe && f.alive && f.awake)) fight.slow(...RULES.slow.last);
@@ -24,7 +34,14 @@ export function feel(fight: Fight, cam: SpringCamera): void {
       case 'evade': if (e.slip) fight.slow(...RULES.slow.slip); break;
       // (by how he took it: one that puts him down shakes twice as hard as one he only flinches at, and closes the picture in)
       case 'hurt': case 'scathed': cam.shake({ flinch: 0.3, stagger: 0.42, down: 0.6 }[e.how]); knock(e.dx, e.dz, { flinch: 0.006, stagger: 0.014, down: 0.024 }[e.how]); if (e.how !== 'flinch') cam.punch(e.how === 'down' ? -2.5 : -1.2); break;
-      case 'parry': cam.shake(0.3); if (e.near) { cam.punch(3); fight.slow(...RULES.slow.parry); } break;
+      case 'parry': {
+        // (turned aside or stood against: a heavy one goes through his arms)
+        const { tell: t } = e, heavy = !!t.attack.heavy, d = Math.hypot(fight.hero.pos.x - t.foe.pos.x, fight.hero.pos.z - t.foe.pos.z) || 1;
+        cam.shake(heavy ? 0.52 : 0.34); if (e.near) knock((fight.hero.pos.x - t.foe.pos.x) / d, (fight.hero.pos.z - t.foe.pos.z) / d, heavy ? 0.022 : 0.01); if (e.near) { cam.punch(3); fight.slow(...RULES.slow.parry); }
+        break;
+      }
+      // (a cut that rings on iron: his own arm feels it)
+      case 'clang': cam.shake(0.26); break;
       case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;
       case 'finish': cam.shake(0.75); cam.punch(-6); fight.slow(...RULES.slow.finish); break;
       case 'drop_strike': cam.shake(0.6); cam.punch(-4); break;

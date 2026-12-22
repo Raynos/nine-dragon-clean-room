@@ -1,6 +1,7 @@
 // What a fight sounds like: combat/events.ts in, engine.play out. Placeholder sounds, synthesised. The rule it keeps: every
 // telegraph is heard the moment it is shown, from where it will come, and no two at once are heard as one.
 import type { BossCue } from '../combat/boss';
+import { isRanged } from '../combat/data';
 import type { Fight } from '../combat/fight';
 import type { Strike } from '../foes/data';
 import type { PlayOpts, SfxId, Vec3 } from './types';
@@ -29,6 +30,9 @@ const BOSS: Record<BossCue, readonly [SfxId, PlayOpts]> = {
   enter: ['umbrella_open', { pitch: 0.6, volume: 1.4 }], land: ['boss_slam', { volume: 1.3 }], cape: ['umbrella_open', { pitch: 0.75, volume: 1.4 }], glass: ['lightning_strike', { pitch: 1.5, volume: 0.9 }],
   hiss: ['tell_smoke', { pitch: 1.3 }], blow: ['flame_burst', { pitch: 0.8, volume: 1.1 }], caught: ['crit', { pitch: 0.7, volume: 1.2 }], thrown: ['wind_rush', { volume: 1.1 }], over: ['gong', { volume: 1.2 }],
 };
+
+/** three cuts in a row are not one sound three times: the second a little brighter, the thrust lower and fuller */
+const CHAIN: Partial<Record<string, PlayOpts>> = { 'back cut': { pitch: 1.07 }, thrust: { pitch: 0.86, volume: 1.2 } };
 
 export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
 
@@ -95,7 +99,9 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'hit': {
         const h = e.hit;
         if (h.weapon === 'firework' && !h.blocked) break;
-        at(h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' : h.heavy ? 'jian_heavy' : 'jian_hit', h.at);
+        at(h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' : h.heavy ? 'jian_heavy' : 'jian_hit', h.at, CHAIN[h.move] ?? {});
+        // (the one that ends a man has weight under it)
+        if (h.killed && !h.blocked && !h.heavy && !isRanged(h.weapon)) at('jian_heavy', h.at, { pitch: 1.12, volume: 0.7 });
         break;
       }
       case 'clang': at('hit_metal'); break;
