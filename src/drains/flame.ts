@@ -9,7 +9,7 @@ import type { Lamp } from './air';
 
 /** the flame at its tallest, and how wide it is (m). Larger than life: he reads it from four metres behind */
 export const FLAME = { tall: 0.27, wide: 0.05 };
-const YELLOW = { light: new THREE.Color().setRGB(1, 0.55, 0.2), power: 5.5, reach: 13 }, BLUE = { light: new THREE.Color().setRGB(0.12, 0.32, 1), power: 8, reach: 8 };
+const YELLOW = { light: new THREE.Color().setRGB(1, 0.55, 0.2), power: 5.5, reach: 13 }, BLUE = { light: new THREE.Color().setRGB(0.12, 0.32, 1), power: 2.6, reach: 5.2 };
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x2a2622, roughness: 0.6, metalness: 0.5 });
 
 export class LampView {
@@ -54,18 +54,26 @@ export class LampView {
     l.color.copy(YELLOW.light).lerp(BLUE.light, k);
     // (blue has shrunk already: its own power is what is left of it then)
     l.intensity = lamp.lit ? (YELLOW.power * small * (1 - k) + BLUE.power * (0.5 + lamp.tall) * k) * unquiet : 0;
-    l.distance = YELLOW.reach * (0.5 + 0.5 * lamp.tall) * (1 - k) + BLUE.reach * k;
+    // blue, it is a small light round himself, and the dark comes closer with every step
+    l.distance = YELLOW.reach * (0.5 + 0.5 * lamp.tall) * (1 - k) + BLUE.reach * (0.4 + 1.1 * lamp.tall) * k;
   }
 }
+
+const ACROSS = new THREE.Vector3(1, 0, 0);
 
 /** His right arm holds it out, over whatever the rest of him does. */
 export class LampArm {
   private readonly doll: Doll; private readonly turns: THREE.Quaternion[]; private readonly to = new THREE.Vector3(); private readonly bend = new THREE.Vector3(-0.6, -1, -0.2);
-  private up = 1; private t = 0;
+  private up = 1; private t = 0; private readonly nod = new THREE.Quaternion();
   constructor(private readonly hero: Hero) { this.doll = new Doll(hero.rig); this.turns = hero.bones.map((b) => b.quaternion); }
   /** after his body is posed. `free`: his hands have nothing else to do. `narrow`: an upright phone, where it must stay nearer. Gives the place of the lamp's ring */
-  hold(dt: number, free: boolean, ring: THREE.Vector3, narrow = false): THREE.Vector3 {
+  hold(dt: number, free: boolean, ring: THREE.Vector3, narrow = false, cough = 0): THREE.Vector3 {
     const { hero, doll } = this, { id } = hero.rig;
+    if (cough > 0.01) {
+      // bent over his own breath
+      for (const [bone, by] of [['spine', 0.32], ['chest', 0.3], ['neck', 0.28]] as const) hero.bones[id[bone]].quaternion.multiply(this.nod.setFromAxisAngle(ACROSS, by * cough));
+      hero.group.updateMatrixWorld(true);
+    }
     this.t += dt; this.up += ((free ? 1 : 0) - this.up) * (1 - Math.exp(-9 * dt));
     if (this.up > 0.02) {
       doll.set(this.turns, hero.bones[0].position); doll.solve();

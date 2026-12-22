@@ -23,7 +23,7 @@ class Walk {
   get here(): Vec { const p = this.hero.pos; return { x: p.x, y: p.y + HAND, z: p.z }; }
   tick(x: number, z: number): void {
     const { hero, pad, lamp, breath } = this;
-    pad.now += M.tick; this.t += M.tick; pad.world(x * this.speed, z * this.speed, LOOK);
+    pad.now += M.tick; this.t += M.tick; pad.world(x * this.speed * breath.pace, z * this.speed * breath.pace, LOOK);
     hero.tick(pad, LOOK); place.phys.step();
     const now = air.at(this.here); lamp.tick(M.tick, now); breath.tick(M.tick, now.bad);
     this.worst = Math.min(this.worst, breath.left / AIR.breath); if (this.blueAt < 0 && lamp.blue > 0.5) this.blueAt = this.t;
@@ -44,7 +44,7 @@ const mid = (r: { x0: number; x1: number; z0: number; z1: number }) => ({ x: (r.
 /** he plays by the flame, or by something less, until he is at the shaft */
 function byTheFlame(read: (lamp: Lamp) => Seen, secs = 150): { hero: Climber; game: DrainGame; bot: DrainBot; cues: Cue[]; least: number } {
   const hero = new Climber(place, { x: 0, y: TOP + 0.05, z: 2 }, 0, built.catches), game = new DrainGame(hero, (at, facing) => hero.teleport(at, facing)), bot: DrainBot = new DrainBot(game, () => read(game.lamp)), cues: Cue[] = []; let least = 1;
-  for (let t = 0; t < secs && hero.pos.x < SHAFT.x0 - 4; t += M.tick) { bot.think(LOOK); hero.tick(bot.pad, LOOK); game.tick(M.tick, bot.hands); place.phys.step(); cues.push(...game.cues.splice(0)); least = Math.min(least, game.breath.left / AIR.breath); }
+  for (let t = 0; t < secs && hero.pos.x < SHAFT.x0 - 4; t += M.tick) { bot.think(LOOK); hero.tick(game.hands(bot.pad), LOOK); game.tick(M.tick, bot.hands); place.phys.step(); cues.push(...game.cues.splice(0)); least = Math.min(least, game.breath.left / AIR.breath); }
   return { hero, game, bot, cues, least };
 }
 
@@ -62,8 +62,8 @@ describe('the flame', () => {
   });
   it('and somebody who heeds neither runs out of breath, and stands again where the air was good, with the lamp lit', () => {
     const hero = new Climber(place, { x: 0, y: TOP + 0.05, z: 7 }, 0, built.catches), game = new DrainGame(hero, (at, facing) => hero.teleport(at, facing)), pad = new CodePad(), cues: Cue[] = [];
-    for (let t = 0; t < 30 && !cues.includes('fell'); t += M.tick) { pad.now += M.tick; pad.world(-1, 0, LOOK); hero.tick(pad, LOOK); game.tick(M.tick, { held: () => false, hit: () => false }); place.phys.step(); cues.push(...game.cues.splice(0)); }
-    expect(cues[0]).toBe('blue'); expect(cues.at(-1)).toBe('fell');
+    for (let t = 0; t < 30 && !cues.includes('fell'); t += M.tick) { pad.now += M.tick; pad.world(-1, 0, LOOK); hero.tick(game.hands(pad), LOOK); game.tick(M.tick, { held: () => false, hit: () => false }); place.phys.step(); cues.push(...game.cues.splice(0)); }
+    expect(cues[0]).toBe('blue'); expect(cues.filter((c) => c === 'cough').length).toBeGreaterThan(2); expect(cues.at(-1)).toBe('fell');
     expect(air.at({ ...hero.pos, y: hero.pos.y + HAND }).bad).toBeLessThan(AIR.shrinks); expect(game.lamp.lit).toBe(true); expect(game.breath.left).toBe(AIR.breath);
   });
   it('leans at least 30 degrees at each fork, and not at all in a dead end', () => {
@@ -85,6 +85,18 @@ describe('the flame', () => {
       expect(stays.breath.gone).toBe(true);
     });
   }
+  it('slows him and makes him cough while it is blue, and lets him run again in good air', () => {
+    const b = new Breath(); expect(b.pace).toBe(1);
+    let coughs = 0, slowest = 1; for (let t = 0; t < 6; t += M.tick) { b.tick(M.tick, 0.8); if (b.coughs) coughs++; slowest = Math.min(slowest, b.pace); }
+    expect(coughs).toBe(3); expect(slowest).toBeLessThan(0.35);
+    for (let t = 0; t < 3; t += M.tick) { b.tick(M.tick, 0); expect(b.coughs).toBe(false); }
+    expect(b.pace).toBe(1);
+  });
+  it('the air is louder with every step towards where it comes from, and hardly heard at the end of a wrong tunnel', () => {
+    const loud = ([x, z]: readonly number[]) => air.roar({ x, y: TOP + 1, z }), way = [[0, 6.6], [9.5, 7.2], [9.5, 30], [8, 50], [20, 51], [38, 51]].map(loud);
+    for (let i = 1; i < way.length; i++) expect(way[i]).toBeGreaterThan(way[i - 1]);
+    for (const r of [ROOMS.wrong1, ROOMS.north, ROOMS.pit]) expect(loud([r === ROOMS.north ? 8 : r.x0 + 2, r === ROOMS.north ? r.z1 - 2 : 7])).toBeLessThan(0.12);
+  });
   it('is yellow at the way in to the pit, blue half way down, and goes out on the floor', () => {
     const show = (x: number, y: number) => { const l = new Lamp(); for (let t = 0; t < 4; t += M.tick) l.tick(M.tick, air.at({ x, y: y + HAND, z: 51 })); return l; };
     expect(show(1, TOP)).toMatchObject({ lit: true, blue: expect.closeTo(0, 2) });

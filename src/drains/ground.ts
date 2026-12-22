@@ -22,6 +22,8 @@ const room = (x0: number, x1: number, z0: number, z1: number, floor = TOP, ceil 
 const STEPS = 11, RISE = 0.25, TREAD = 0.55, PIT = TOP - STEPS * RISE, EDGE = -10;
 /** the rungs go down the shaft's west wall, in one string */
 export const SHAFT = { x0: 40, x1: 52, z0: 45, z1: 56 }, RUNGS = { x: SHAFT.x0, z: 50.5, half: 0.45 };
+/** the rungs down the shaft, as his hands know them */
+export const LADDER: HoldFace = { id: 'rungs', x: RUNGS.x, z: RUNGS.z, nx: 1, nz: 0, half: RUNGS.half, y0: BOTTOM + 0.6, y1: TOP };
 export const DOOR: Vec = { x: 61, y: BOTTOM, z: 50.5 };
 export const ROOMS = {
   start: room(-5, 5, 0, 10, TOP, TOP + 4),
@@ -79,12 +81,12 @@ export function buildDrains(): Built {
   const solids = cut([sump, ...Object.values(ROOMS), ...steps], { x0: -36, x1: 64, z0: -3, z1: 91, floor: 0, ceil: 0 });
   for (const { y, z0, z1 } of LEDGES) solids.push({ tone: 'floor', x: SHAFT.x0 + 1.4, y: y - 0.2, z: (z0 + z1) / 2, hx: 1.4, hy: 0.2, hz: (z1 - z0) / 2 });
   const anchors: Anchor[] = RINGS.map((r, i) => ({ id: `drain-${i}`, x: r.at.x + 0.5, y: r.stand.y + 4, z: r.at.z, land: { ...r.stand, x: r.stand.x + 0.2 } }) as Anchor);
-  const holds: HoldFace[] = [{ id: 'rungs', x: RUNGS.x, z: RUNGS.z, nx: 1, nz: 0, half: RUNGS.half, y0: BOTTOM + 0.6, y1: TOP }];
+  const holds: HoldFace[] = [LADDER];
   const at = (id: string, name: string, x: number, y: number, z: number, facing: number) => ({ id, name, at: { x, y: y + 0.05, z }, facing });
   return {
     geo: { solids, anchors, updrafts: [], labels: [], spawn: { x: 0, y: TOP + 0.05, z: 2 } },
     land: { height: () => FOOT + 0.5, x0: -48, z0: -16, x1: 80, z1: 112 },
     catches: { holds, waters: [SUMP] },
-    stations: [at('start', 'With the lamp', 0, TOP, 2, 0), at('fork', 'The second fork', 9.5, TOP, 46.5, 0), at('pit', 'Over the pit', 1.2, TOP, 51, -Math.PI / 2), at('shaft', 'The top of the shaft', 37, TOP, 50.5, Math.PI / 2), at('foot', 'The foot of the shaft', 48.4, BOTTOM, 49.2, -Math.PI / 2)],
+    stations: [at('start', 'With the lamp', 0, TOP, 2, 0), at('fork', 'The second fork', 9.5, TOP, 46.5, 0), at('pit', 'Over the pit', 1.2, TOP, 51, -Math.PI / 2), at('shaft', 'The top of the shaft', 37, TOP, 50.5, Math.PI / 2), at('foot', 'The foot of the shaft', 48.2, BOTTOM, 55.2, -Math.PI / 2)],
   };
 }

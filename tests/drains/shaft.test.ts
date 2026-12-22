@@ -23,7 +23,7 @@ describe('the shaft', () => {
     const hero = new Climber(place, built.stations[0].at, built.stations[0].facing, built.catches), game = new DrainGame(hero, (at, facing) => hero.teleport(at, facing)), bot = new DrainBot(game, () => ({ ...game.lamp.lean, tall: game.lamp.tall }));
     const cues: Cue[] = []; let t = 0, most = 0, tied = 0, apart = 99;
     for (; t < 400 && !bot.done; t += M.tick) {
-      bot.think(LOOK); hero.tick(bot.pad, LOOK); game.tick(M.tick, bot.hands); place.phys.step(); cues.push(...game.cues.splice(0));
+      bot.think(LOOK); hero.tick(game.hands(bot.pad), LOOK); game.tick(M.tick, bot.hands); place.phys.step(); cues.push(...game.cues.splice(0));
       if (game.tied.size === 4 && !tied) tied = t;
       most = Math.max(most, game.people.hanging);
       if (game.people.running) for (const p of game.people.people) if (p.phase !== 'waits' && p.phase !== 'through') apart = Math.min(apart, Math.hypot(p.pos.x - hero.pos.x, p.pos.y - hero.pos.y, p.pos.z - hero.pos.z));
@@ -53,6 +53,11 @@ describe('those who come down', () => {
     const was = new Map<number, { x: number; y: number; z: number }>(); let most = 0;
     run((d) => { for (const p of d.people) { const w = was.get(p.n); if (w && p.phase !== 'waits') most = Math.max(most, Math.hypot(p.pos.x - w.x, p.pos.y - w.y, p.pos.z - w.z)); was.set(p.n, { ...p.pos }); } });
     expect(most).toBeLessThan(0.35);
+  });
+  it('do not brush past him who stands and watches at the foot', () => {
+    const at = built.stations.find((s) => s.id === 'foot')!.at; let near = 99;
+    run((d) => { for (const p of d.people) if (p.pos.y < BOTTOM + 2) near = Math.min(near, Math.hypot(p.pos.x - at.x, p.pos.z - at.z)); });
+    expect(near).toBeGreaterThan(1.2);
   });
   it('get down inside the shaft and out by the iron door, not through its walls', () => {
     run((d) => { for (const p of d.people) if (p.phase === 'hangs') { expect(p.pos.x).toBeGreaterThan(SHAFT.x0); expect(p.pos.x).toBeLessThan(SHAFT.x1); } });

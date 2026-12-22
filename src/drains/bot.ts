@@ -24,21 +24,21 @@ export class DrainBot {
   done = false; doing = '';
   private readonly plan: Generator<void>;
   private look!: Look;
-  /** `first`: he goes in here before he looks, for the film to show what is wrong with it */
+  /** `first`: he goes in here before he looks, and does not heed the flame until he has coughed, for the film to show what comes of it */
   constructor(private readonly game: DrainGame, private readonly read: () => Seen, private readonly first: readonly string[] = []) { this.plan = this.go(); }
-  readonly hands: Hands = { held: (b) => b === 'interact' && this.pressing, hit: () => false };
-  private pressing = false;
+  readonly hands: Hands = { held: (b) => b === 'interact' && this.pressing, hit: (b) => b === 'interact' && this.pressing };
+  private pressing = false; private coughs = 0;
 
   /** before each tick */
-  think(look: Look): void { this.pad.now += M.tick; this.look = look; this.pad.world(0, 0, look); this.pressing = false; if (this.plan.next().done) this.done = true; }
+  think(look: Look): void { this.pad.now += M.tick; this.look = look; this.pad.world(0, 0, look); this.pressing = false; if (this.game.breath.coughs) this.coughs++; if (this.plan.next().done) this.done = true; }
 
   private *stand(secs: number): Generator<void> { for (let t = 0; t < secs; t += M.tick) yield; }
   /** true once he is there; false when the flame got small on the way, or he had no more time */
-  private *to([x, z]: readonly [number, number], heed = false, most = 40, near = 0.35): Generator<void, boolean> {
+  private *to([x, z]: readonly [number, number], heed: boolean | 'late' = false, most = 40, near = 0.35): Generator<void, boolean> {
     for (let t = 0; t < most; t += M.tick) {
       const p = this.game.hero.pos, dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz);
       if (d < near) return true;
-      if (heed && this.read().tall < SMALL) return false;
+      if (heed === 'late' ? this.coughs > 0 : heed && this.read().tall < SMALL) return false;
       const k = Math.min(1, Math.max(0.25, d / 1.5)); this.pad.world((dx / d) * k, (dz / d) * k, this.look); yield;
     }
     return false;
@@ -50,7 +50,7 @@ export class DrainBot {
       const s = this.read(), way = (w: Way): number => { const dx = w.door[0] - stand[0], dz = w.door[1] - stand[1]; return this.first.includes(w.name) ? 9 : -(dx * s.x + dz * s.z) / Math.hypot(dx, dz); };
       for (const w of [...ways].sort((a, b) => way(b) - way(a))) {
         this.doing = `goes ${w.name}`; yield* this.to(w.door);
-        if (yield* this.to(w.end, true)) break;
+        if (yield* this.to(w.end, this.first.includes(w.name) ? 'late' : true)) break;
         this.doing = `turns back from ${w.name}`; this.wrong.push(w.name); yield* this.stand(0.5); yield* this.to(w.door); yield* this.to(stand);
       }
     }
@@ -74,12 +74,9 @@ export class DrainBot {
     for (let tries = 0; tries < 4 && !(hero.grounded && Math.abs(hero.pos.y - y) < 0.7); tries++) {
       if (hero.pos.x < SHAFT.x0) {
         // over the lip, and on to the rungs
-        yield* this.to([SHAFT.x0 - 1.2, RUNGS.z], false, 8, 0.15);
-        for (let t = 0; t < 4 && hero.grounded; t += M.tick) { pad.world(0.35, 0, this.look); yield; }
-        // (his hands take the lip by themselves as he pushes back. He stops pushing, lets go of it, and has the rungs)
-        yield* this.stand(0.2);
-        for (let t = 0; t < 0.4 && hero.st === 'move'; t += M.tick) { wall(); yield; }
-        if (hero.st === 'hang') { yield* this.stand(0.2); pad.press('dodge'); yield; pad.release('dodge'); yield* this.stand(0.1); }
+        yield* this.to([SHAFT.x0 - 0.9, RUNGS.z], false, 8, 0.15); yield* this.stand(0.4);
+        for (let t = 0; t < 1 && hero.st === 'move'; t += M.tick) { this.pressing = true; yield; }
+        for (let t = 0; t < 2 && hero.st === 'mantle'; t += M.tick) yield;
       } else {
         // off the ledge's end, close to the wall
         const from = Math.sign(RUNGS.z - hero.pos.z); yield* this.to([SHAFT.x0 + 0.5, RUNGS.z - from * 1.5], false, 6, 0.2);

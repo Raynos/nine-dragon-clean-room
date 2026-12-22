@@ -19,6 +19,10 @@ export const AIR = {
   dies: 0.93, dying: 1.2,
   /** seconds he has once it is blue; and how much faster good air gives them back */
   breath: 10, back: 4,
+  /** with the flame blue he coughs: the first time after so long, then every so often, and each takes so long (s) */
+  cough: { first: 0.5, every: 2.1, takes: 0.6 },
+  /** how fast he goes with no breath left, and in the middle of a cough (1 is as he pleases) */
+  slowest: 0.5, coughing: 0.35,
   /** good air and quiet for this long, and he can strike a match (s) */
   calm: 5,
   /** how far a full draught lays the flame over (radians) */
@@ -44,6 +48,16 @@ export class Air {
     for (const o of this.plan.pockets) if (inside(p, o)) bad = Math.max(bad, clamp((p[o.along] - o.a) / (o.b - o.a), 0, 1) * (o.worst ?? 1));
     const flow = this.flow(p), k = 1 - ease(bad * 2);
     return { bad, x: flow.x * k, z: flow.z * k, wet: !!this.plan.drips?.some((d) => inside(p, d)) };
+  }
+  /** 0 to 1: how loud the air is to him who stands here. It grows all the way to where the air comes in */
+  roar(p: Vec): number {
+    const way = this.plan.draught, long = way.map((b, i) => (i ? Math.hypot(b.x - way[i - 1].x, b.y - way[i - 1].y, b.z - way[i - 1].z) : 0)), all = long.reduce((sum, l) => sum + l, 0); let best = 0, gone = 0;
+    for (let i = 1; i < way.length; gone += long[i++]) {
+      const a = way[i - 1], b = way[i], u = clamp(((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y) + (p.z - a.z) * (b.z - a.z)) / (long[i] * long[i] || 1), 0, 1);
+      const far = Math.hypot(p.x - a.x - (b.x - a.x) * u, p.y - a.y - (b.y - a.y) * u, p.z - a.z - (b.z - a.z) * u);
+      best = Math.max(best, (1 - (0.85 * (gone + long[i] * u)) / all) / (1 + (far / 6) ** 2));
+    }
+    return best;
   }
   /** away from where the good air comes in, along its way; weaker with every metre beside it */
   private flow(p: Vec): { x: number; z: number } {
@@ -94,9 +108,23 @@ export class Lamp {
 export class Breath {
   /** seconds left */
   left: number = AIR.breath;
+  private choke = 0;
+  /** seconds since the last cough began */
+  private since = 99;
+  /** he has just begun to cough */
+  coughs = false;
   get gone(): boolean { return this.left <= 0; }
   /** 0 to 1: how dark the edges of the picture are, and how loud he breathes */
   get dark(): number { return ease(1 - this.left / AIR.breath); }
-  tick(dt: number, bad: number): void { this.left = clamp(this.left + (bad >= AIR.blue ? -dt : dt * AIR.back), 0, AIR.breath); }
-  full(): void { this.left = AIR.breath; }
+  /** 0 to 1 and back: a cough that has him now */
+  get cough(): number { return this.since < AIR.cough.takes ? Math.sin((Math.PI * this.since) / AIR.cough.takes) : 0; }
+  /** how much of his own speed he has. He feels it in his hands before it is too late */
+  get pace(): number { return (AIR.slowest + (1 - AIR.slowest) * (this.left / AIR.breath) ** 0.7) * (1 - (1 - AIR.coughing) * this.cough); }
+  tick(dt: number, bad: number): void {
+    this.since += dt; this.coughs = false;
+    this.choke = bad >= AIR.blue ? this.choke + dt : 0;
+    if (this.choke > AIR.cough.first && this.since > AIR.cough.every) { this.since = 0; this.coughs = true; }
+    this.left = clamp(this.left + (bad >= AIR.blue ? -dt : dt * AIR.back), 0, AIR.breath);
+  }
+  full(): void { this.left = AIR.breath; this.choke = 0; this.since = 99; }
 }
