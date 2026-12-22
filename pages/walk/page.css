@@ -9,7 +9,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #93a4b1; col
 #wait[hidden] { display: none; }
 /* the signs of src/move/hud.ts, as on the climbing page; out of the way of what a frame costs (#live) */
 #hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; font-weight: 600; }
-#hud .bars { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 44px); width: 200px; } .touch #hud .bars { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 14px); }
+#hud .bars { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 44px); width: 200px; }
+/* on a phone the lists fill the top line and the keys wrap at the bottom: his health goes under the lists */
+.touch #hud .bars { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 56px); }
+@media (max-width: 700px) { #hud .bars { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 56px); } #live { top: calc(env(safe-area-inset-top, 0px) + 90px); } }
 #hud .hp, #hud .breath { position: relative; height: 12px; background: #0b0d10cc; border: 1px solid #0b0d10; border-radius: 3px; overflow: hidden; }
 #hud .breath { height: 6px; margin-top: 4px; transition: opacity .3s; } #hud .breath.full { opacity: 0; }
 #hud .bars .is, #hud .was { position: absolute; inset: 0 auto 0 0; } #hud .hp .is { background: #e4e0d4; } #hud .hp .is.low { background: #ff5a43; } #hud .was { background: #ff5a43; transition: width .7s .35s; }

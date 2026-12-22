@@ -7,6 +7,7 @@ import { cellOf } from '../../src/core/space';
 import { joinMesh } from '../../src/page/cells';
 import type { Tri } from '../../src/page/land';
 import { cityOf, landOff, refused, solidsOf, type CityFile, type CityPiece, type Homes } from '../../src/page/pieces';
+import { withDrawn } from '../../src/page/drawn';
 import { RockLand, type Rock, type Room } from '../../src/page/rock';
 import { Bot } from '../bot';
 
@@ -111,6 +112,17 @@ describe('the file of the city', () => {
     const maker = (name: string): Homes => ({ name, takes: (p) => p.id === 'flats', make: () => ({ solids: [{ ...box, tone: 'wall', room: 'flats/0' }], rooms: [{ id: 'flats/0', of: '', boxes: [box], min, max }] }) }), f = file([piece({ id: 'floor', kind: 'slab' }), h]);
     const built = cityOf(f, [maker('one')]); expect(built.rooms).toMatchObject([{ id: 'flats/0', of: 'tower' }]); expect(built.geo.solids[1]).toMatchObject({ room: 'flats/0', of: 'tower', piece: 1 }); expect(cityOf(f).rooms).toEqual([]);
     expect(() => cityOf(f, [maker('one'), maker('two')])).toThrow(/flats is taken by one and by two/);
+  });
+  it('starts him where he fits: beside what stands in the middle of a floor, and never on a full one. The middle itself, as it was, is inside it', async () => {
+    // (turned, all of it: a long thin wall across the middle is only missed if its turn is read the right way round)
+    const deck = piece({ id: 'deck', kind: 'slab', c: [-46, 90, 0], size: [16, 1, 12], yaw: 30 }), wall = piece({ id: 'across', c: [-46, 92, 0], size: [15.8, 3, 0.6], yaw: 30 }), post = piece({ id: 'post', c: [-46, 92, 0], size: [3, 3, 3], yaw: 75 });
+    const full = [piece({ id: 'full', kind: 'slab', c: [40, 90, 0], size: [6, 1, 6] }), piece({ id: 'block', c: [40, 92, 0], size: [6, 3, 6] })], f = file([deck, wall, post, ...full]), built = cityOf(f);
+    expect(built.stations.length).toBe(1); const p = await Physics.create(); p.addStatic(built.geo.solids); p.refreshQueries();
+    // a ball in his place, a little thinner than he is: it can go nowhere from inside a wall
+    const room = (q: { x: number; y: number; z: number }): boolean => [0.45, 1, 1.5].every((up) => p.sweepBall(0.28, q.x, q.y + up, q.z, 0, 1, 0, 0.1) > 0.09); const { at } = built.stations[0];
+    expect(room(at)).toBe(true); expect(room({ x: -46, y: 90.55, z: 0 })).toBe(false); expect(Math.hypot(at.x + 46, at.z)).toBeLessThan(4);
+    // something painted stands where he would have started
+    const more = withDrawn(built, f, { city: f.city, counts: { rows: 1, bars: 0 }, rows: [[at.x, 91.5, at.z, 1, 2, 1, 0, 0, 0, 1]], bars: [] }); expect(Math.hypot(more.stations[0].at.x - at.x, more.stations[0].at.z - at.z)).toBeGreaterThan(0.8);
   });
   it('stops at a file that was cut short', () => { const f = file([piece({ id: 'floor', kind: 'slab' })]); f.counts.pieces = 2; expect(() => cityOf(f)).toThrow(/2 pieces and holds 1/); });
   it('notices when its heights and its formula no longer agree', () => { const f = file([]), land = new RockLand(rock); expect(landOff(f, land)).toEqual([]); f.land.heights[120][160] += 3; expect(landOff(f, land)).toHaveLength(1); });

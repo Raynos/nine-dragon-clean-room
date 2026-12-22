@@ -1,6 +1,7 @@
 // The planned city's measured pieces, one to one, as solids for the cells (B4d). What reads them is the page and the tests; the same
 // file makes the graph for falling, and a piece's number in the file (`piece`) is on every solid made of it. Nothing here is a rule:
 // a piece stands where the file says, and what this script had to guess is said beside it.
+import type { Vec } from '../core/hook';
 import type { Quat } from '../core/physics';
 import type { Solid, Tone } from '../core/place';
 import type { RoomStorey } from '../core/rooms';
@@ -86,6 +87,24 @@ const level = (p: CityPiece, land: RockLand): boolean => {
   if (p.shape === 'bar' || p.shape === 'arch') return false; const a = p.yaw * RAD, top = p.c[1] + p.size[1] / 2, [u, , w] = p.size.map((s) => s * 0.45);
   return [[0, 0], [u, w], [u, -w], [-u, w], [-u, -w]].some(([s, t]) => { const x = p.c[0] + s * Math.cos(a) + t * Math.sin(a), z = p.c[2] - s * Math.sin(a) + t * Math.cos(a); return Math.abs(x) <= 250 && Math.abs(z) <= 250 && Math.abs(land.height(x, z) - top) < 0.006; });
 };
+/** Does he fit here, upright and with a hand's breadth round him? `at`: his feet */
+const fits = (at: Vec, near: readonly Solid[], land: RockLand): boolean => land.height(at.x, at.z) < at.y + 0.1 && !near.some((s) => [0.45, 1, 1.6].some((up) => {
+  const x = at.x - s.x, y = at.y + up - s.y, z = at.z - s.z, q = s.rot ?? { x: 0, y: 0, z: 0, w: 1 };
+  // the point as the box has it: turned back by the box's own turn
+  const tx = 2 * (y * q.z - z * q.y), ty = 2 * (z * q.x - x * q.z), tz = 2 * (x * q.y - y * q.x), u = x + q.w * tx + ty * q.z - tz * q.y, v = y + q.w * ty + tz * q.x - tx * q.z, w = z + q.w * tz + tx * q.y - ty * q.x;
+  return Math.abs(u) < s.hx + 0.42 && Math.abs(v) < s.hy + 0.2 && Math.abs(w) < s.hz + 0.42;
+}));
+/** Where one can start when the file does not say: on up to 24 of the largest floors, 60 m apart, as near to the middle of each as he fits. A floor that is full is passed over */
+export function startsOf(file: CityFile, solids: readonly Solid[], land: RockLand): Station[] {
+  const out: Station[] = [];
+  for (const p of file.pieces.filter((q) => q.kind === 'slab' && q.shape === 'box' && !refused(q)).sort((a, b) => b.size[0] * b.size[2] - a.size[0] * a.size[2])) {
+    if (out.length === 24) break; if (out.some((s) => Math.hypot(s.at.x - p.c[0], s.at.y - p.c[1], s.at.z - p.c[2]) <= 60)) continue;
+    const a = p.yaw * RAD, top = p.c[1] + p.size[1] / 2, r = Math.hypot(p.size[0], p.size[2]) / 2 + 1, near = solids.filter((s) => { const e = Math.hypot(s.hx, s.hy, s.hz); return Math.abs(s.x - p.c[0]) < r + e && Math.abs(s.z - p.c[2]) < r + e && Math.abs(s.y - top - 1) < 1 + e; });
+    const spots: [number, number][] = []; for (let i = -12; i <= 12; i++) for (let k = -12; k <= 12; k++) if (Math.abs(i) < p.size[0] / 2 - 0.6 && Math.abs(k) < p.size[2] / 2 - 0.6) spots.push([i, k]);
+    for (const [i, k] of spots.sort((u, v) => Math.hypot(...u) - Math.hypot(...v))) { const at = { x: p.c[0] + i * Math.cos(a) + k * Math.sin(a), y: top + 0.05, z: p.c[2] - i * Math.sin(a) + k * Math.cos(a) }; if (fits(at, near, land)) { out.push({ id: `s${out.length}`, name: `${p.g}, ${Math.round(p.c[1] - 250)} m`, at, facing: Math.PI }); break; } }
+  }
+  return out;
+}
 /** Who puts rooms and windows into blocks of homes (B7, L23, L24). A block it takes is its alone: it gives the plain blocks that stand in from afar, each marked with the storey it stands for (`room`), and the drawn storeys, which come in near him. Two that take the same block are an error */
 export interface Homes { name: string; takes(p: CityPiece): boolean; make(p: CityPiece, piece: number): { solids: Solid[]; rooms: RoomStorey[] } }
 export function cityOf(file: CityFile, homes: readonly Homes[] = []): CityBuilt {
@@ -99,8 +118,7 @@ export function cityOf(file: CityFile, homes: readonly Homes[] = []): CityBuilt 
     const made = solidsOf(up ? { ...p, c: [p.c[0], p.c[1] + 0.005, p.c[2]], size: [p.size[0], p.size[1] + 0.01, p.size[2]] } : p, n); if (!made.length) dropped.push({ id: p.id, why: 'its opening leaves nothing of it' }); for (const s of made) solids.push(s);
     if (p.steps && !treads(p.steps)) dropped.push({ id: `the steps of ${p.id}`, why: 'they make no stair' });
   });
-  const stations = [...(file.spots ?? [])];
-  if (!stations.length) for (const p of file.pieces.filter((q) => q.kind === 'slab' && q.shape === 'box').sort((a, b) => b.size[0] * b.size[2] - a.size[0] * a.size[2])) if (stations.length < 24 && stations.every((s) => Math.hypot(s.at.x - p.c[0], s.at.y - p.c[1], s.at.z - p.c[2]) > 60)) stations.push({ id: `s${stations.length}`, name: `${p.g}, ${Math.round(p.c[1] - 250)} m`, at: { x: p.c[0], y: p.c[1] + p.size[1] / 2 + 0.05, z: p.c[2] }, facing: Math.PI });
+  const stations = file.spots?.length ? [...file.spots] : startsOf(file, solids, land);
   if (!stations.length) throw new Error('the city has no floor to start on');
   return { geo: { solids, anchors: [], updrafts: [], labels: [], spawn: stations[0].at }, land, rooms, stations, dropped, raised };
 }

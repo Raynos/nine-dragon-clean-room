@@ -10,7 +10,7 @@ import type { CityBuilt, CityFile } from '../../src/page/pieces';
 import { Bot } from '../bot';
 
 const DECK: Solid = { x: 0, y: 59.8, z: 0, hx: 6, hy: 0.2, hz: 6, tone: 'floor' }, FLOOR: Solid = { x: 0, y: 49.5, z: 0, hx: 20, hy: 0.5, hz: 20, tone: 'floor' };
-const file = (rows: number[][], bars: number[][] = []): DrawnFile => ({ city: 'a', counts: { in: rows.length + bars.length }, rows, bars });
+const file = (rows: number[][], bars: number[][] = []): DrawnFile => ({ city: 'a', counts: { rows: rows.length, bars: bars.length }, rows, bars });
 /** he walks this way from the deck's middle for 4 s; where he is then */
 const walk = async (solids: Solid[], x: number, z: number): Promise<{ x: number; y: number; z: number }> => {
   const p = await Physics.create(); p.addCell(cellOf(0, 60, 0), { boxes: [DECK, FLOOR, ...solids] }); p.refreshQueries();
@@ -37,7 +37,7 @@ it('is only near by, belongs to no building, and leaves out what is only seen', 
 });
 
 it('refuses the parts of another city and a file cut short, and says how many rows it could not read', () => {
-  const built = { geo: { solids: [DECK] }, dropped: [] } as unknown as CityBuilt, city = { city: 'a' } as CityFile, rows = [[0, 60, 0, 1, 1, 1, 0, 0, 0, 1], [0, 60, 0, 1, 0, 1, 0, 0, 0, 1], [900, 60, 0, 1, 1, 1, 0, 0, 0, 1], [0, NaN, 0, 1, 1, 1, 0, 0, 0, 1], [0, 60, 0, 3, 3, 1, 0, 0, 0, 2]];
-  expect(() => withDrawn(built, city, { ...file(rows), city: 'b' })).toThrow('of city b'); expect(() => withDrawn(built, city, { ...file(rows), counts: { in: 9 } })).toThrow('says 9 and holds 5');
+  const start = { id: 's', name: 's', at: { x: 0, y: 60, z: 9 }, facing: 0 }, built = { geo: { solids: [DECK] }, stations: [start], dropped: [] } as unknown as CityBuilt, city = { city: 'a', spots: [start] } as unknown as CityFile, rows = [[0, 60, 0, 1, 1, 1, 0, 0, 0, 1], [0, 60, 0, 1, 0, 1, 0, 0, 0, 1], [900, 60, 0, 1, 1, 1, 0, 0, 0, 1], [0, NaN, 0, 1, 1, 1, 0, 0, 0, 1], [0, 60, 0, 3, 3, 1, 0, 0, 0, 2]];
+  expect(() => withDrawn(built, city, { ...file(rows), city: 'b' })).toThrow('of city b'); expect(() => withDrawn(built, city, { ...file(rows), counts: { rows: 9, bars: 0 } })).toThrow('says 9 and 0, and holds 5 and 0');
   const all = withDrawn(built, city, file(rows)); expect(all.geo.solids.length).toBe(2); expect(all.dropped[0].id).toBe('4 painted parts');
 });
