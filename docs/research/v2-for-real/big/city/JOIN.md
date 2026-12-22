@@ -40,6 +40,7 @@ counted. Then, with the same `JOIN_DIR`:
 |               | they are drawn, and which of them the test treats too      |
 |               | kindly: deeper, bigger, stronger or lighter than drawn     |
 | `walk.py`     | which floors he can reach on foot                          |
+| `grounds.py`  | the largest pieces of ground he can't reach, and the gap   |
 | `floors.py`   | the same for streets, places of the missions and homes     |
 |               | apart, and the whole way through the city                  |
 | `way.py`      | which way he goes, point by point, for the game's own body |
@@ -162,17 +163,17 @@ building over 10% is not on the list.
 | `d.slot9`      | z          |      522 |  27% |
 | `d.slot8`      | z          |      483 |  26% |
 | `d.slot0`      | z          |      684 |  24% |
-| `d.coffin`     | z          |    14540 |  23% |
-| `d.bars`       | z          |      744 |  20% |
+| `d.coffin`     | z          |    14543 |  23% |
 | `line.rakers`  | x          |      772 |  19% |
 | `u.carp`       | z          |     5314 |  18% |
 | `d.slot1`      | z          |      853 |  17% |
 | `u.white`      | x          |      940 |  17% |
-| `u.E4f4`       | x          |     1821 |  15% |
+| `d.bars`       | z          |      709 |  16% |
 | `d.fosu1`      | z          |     2583 |  13% |
 | `d.slot10`     | z          |      476 |  13% |
+| `u.E4f4`       | x          |     1848 |  12% |
 
-City `d479c9e3`.
+City `c0908e8c`.
 <!-- /dense -->
 
 ## Left on purpose
@@ -216,50 +217,78 @@ once, on 22 December, and not found. The last column is a proposal:
 
 <!-- lists: written by tools/join/page.py -->
 
-Joined 07:20, city `d479c9e3`: 24017 skeleton, 68 band, 13403 under, 5538 upper pieces.
+Joined 08:23, city `c0908e8c`: 24247 skeleton, 74 band, 13591 under, 8570 upper pieces.
 
-Built from commit `c243f8f3`. The last change of each lane in it:
+Built from commit `82d3bfbe`. The last change of each lane in it:
 
-- skeleton: `c243f8f3` of 07:05, Test towers and bridges as drawn, refuse false pins in
-  rock, add the ring stair; huts fall (plan)
-- stairs: `e00fa24b` of 07:03, Lay small steps along the Gauge's spiral street, with a
-  stair up from its floor (plan)
-- bridges: `cd2770d0` of 06:42, Stand the great arch without its homes, the high bridges
-  and the railway on feet that hold (plan)
-- shared: `c243f8f3` of 07:05, Test towers and bridges as drawn, refuse false pins in
-  rock, add the ring stair; huts fall (plan)
-- under: `2f2020b6` of 06:38, Stand the under city's walls in the mended wind, and clear
-  its houses out of others' feet (plan)
-- upper: `13e4dab3` of 06:24, Hang 68 houses in the village, brace the Carp, and give
-  way where two things share room (plan)
+- skeleton: `7ea3e5cc` of 07:57, Hold up huts, bridges, landing W -150 and street holes;
+  all but the Gauge stands (plan)
+- stairs: `c544f17c` of 07:51, Set the ring stairs on thicker posts, cut rails in short
+  lengths, open joints to neighbours (plan)
+- bridges: `693556a3` of 07:24, Set the great arch on heavier feet that the storm cannot
+  slide, and span the spurs in steel (plan)
+- shared: `7ea3e5cc` of 07:57, Hold up huts, bridges, landing W -150 and street holes;
+  all but the Gauge stands (plan)
+- under: `e54047a7` of 08:00, Raise the lowest Black Street to a quay, stand the Lid,
+  and draw the burial wall and stair (plan)
+- upper: `f72a8a5d` of 07:47, Set the upper city on the newest skeleton: ways on foot,
+  556 cliff homes, a tank on rock (plan)
 
-**First line:** city d479c9e3 of commit c243f8f3: 35136 of 43026 pieces (81%) tested as
-drawn or on the safe side; at least 53 pins hold like clamps; 10 pieces hang from what
-they should carry; 1 feet stand over an edge; sliding feet: NO ANSWER; 5 of 7 ways open
-on foot.
+**First line:** city c0908e8c of commit 82d3bfbe: 40863 of 46482 pieces (87%) tested as
+drawn or on the safe side; at least 15 pins hold like clamps; 5 pieces hang from what
+they should carry; 1 feet stand over an edge; 63 feet would slide, 49 more have no
+result there; 6 of 8 ways open on foot; NOT IN IT: the Red Door's inner stair (switched
+off) and three repairs of the under city; stronger feet for the arch; the Gauge's cure.
+In it for the first time: the quay, the Lid, the burial wall and stair.
 
 The numbers of this join:
 
-- pairs of buildings inside each other: **53**
-- pieces that no test sees: **88** of 43026
-- pieces tested as drawn or on the safe side: **81%** (35136 of 43026); tested kinder
-  than drawn: **7605**
-- streets, galleries, bridges and stairs reached on foot: **1832** of 4662
+- pairs of buildings inside each other: **28**
+- pieces that no test sees: **124** of 46482
+- pieces tested as drawn or on the safe side: **87%** (40863 of 46482); tested kinder
+  than drawn: **5616**
+- streets, galleries, bridges and stairs reached on foot: **1672** of 4886
 - places of the missions reached on foot: **13** of 40
-- house blocks with a reached street at the wall: **1620** of 7437
-- pieces in the air, by what is drawn: **0**; held at one side only: **4**; on too small
-  a seat: **0**; decks too thin if they were concrete: **2**
+- house blocks with a reached street at the wall: **1418** of 7747
+- pieces in the air, by what is drawn: **0**; held at one side only: **7**; on too small
+  a seat: **0**; decks too thin if they were concrete: **29**
 
 The whole way on foot:
 
 - **no**: from the lowest street (d.nave.walk0, -243 m) to the start; he gets down to
   -239 m
+- yes: from the floor of the gorge, beside the open river, to the start; 62852 of 69440
+  m2 of it reached
 - yes: from every ring inside the main tower to the start; 7 of 7 rings
-- **no**: from the start to the highest roof (+240); he gets up to 201 m
+- **no**: from the start to the highest roof (+240); he gets up to 146 m
 - yes: from the start to the west edge of the city
 - yes: from the start to the east edge of the city
 - yes: from the start to the north edge of the city
 - yes: from the start to the south edge of the city
+
+The largest pieces of ground he can't reach, city `c0908e8c`. Walker: rock up to 52
+degrees, single steps up to 0.5 m.
+He reaches 203,631 m2. From and to: the nearest pair a street could join.
+
+| Area m2 |  Heights m | From            | To              | Along | Whose    |
+|--------:|-----------:|-----------------|-----------------|------:|----------|
+|  21,005 |   73,  241 | -172, 75, -50   | -177, 75, -54   |   6.1 | upper    |
+|  10,663 | -186,  -28 | 166, -186, 142  | 144, -186, 141  |  22.5 | skeleton |
+|   7,632 | -185, -185 | -98, -186, 77   | -98, -185, 76   |   0.5 | under    |
+|   2,126 | -173, -173 | 61, -173, -99   | 53, -173, -97   |   8.7 | under    |
+|   1,859 |  -90,  -90 | 3, -90, 51      | 2, -90, 83      |  32.0 | skeleton |
+|   1,814 |  162,  163 | 244, 146, -90   | 228, 162, -117  |  31.6 | upper    |
+|   1,698 | -110, -110 | 3, -110, 51     | 3, -110, 83     |  32.5 | skeleton |
+|   1,696 |  112,  114 | 21, 105, -140   | -192, 112, -183 | 217.8 | upper    |
+|   1,671 | -186, -185 | -47, -186, 139  | -53, -186, 154  |  15.7 | under    |
+|   1,600 |  -54,  -54 | -2, -54, 42     | -2, -54, 83     |  41.0 | skeleton |
+|   1,596 | -150, -150 | 3, -150, 51     | 3, -150, 82     |  31.5 | skeleton |
+|   1,557 |  215,  215 | 249, 146, -1    | 144, 215, 103   | 147.4 | upper    |
+|   1,533 | -168, -168 | -101, -168, 119 | -30, -168, 119  |  71.5 | skeleton |
+|   1,338 |  -36,  -36 | 17, -36, 86     | 12, -36, 54     |  32.9 | skeleton |
+|     977 | -186, -186 | 129, -186, 114  | 129, -186, 122  |   7.5 | skeleton |
+
+1439 smaller pieces have floors on them too.
 
 Mission places still owed, by owner:
 
@@ -267,247 +296,152 @@ Mission places still owed, by owner:
 - [ ] skeleton: the station (M2, 19), no floor to stand on
 - [ ] skeleton: the storm doors (M9, 19, 20), not in the model
 - [ ] skeleton: the terminus in the rock (M2, 19), not in the model
-- [ ] under: the burial wall and stair (M8), not in the model
 - [ ] upper: the New Tower, floor 40 (M18), no floor to stand on
 - [ ] upper: the cells (M17), no floor to stand on
 - [ ] upper: the water main (M19), not in the model
 
 Mission places, cut off: Red Door block, its rooms (M6), Red Door block, its roof (M5),
-Black Streets (M3, 11), the flooded hall (M4), Hum Street, cable galleries (M5), Hum
-Street, switch hall (M5), the changing room (M7), the gate and the hearth (M10), the
-pump pit (M11), First Station, the walkway (M12, 13), Goodnight Bridge, the studio (M13,
-19), the Hanging Village (M15), the Carp (M15), the cold ledge (M15), the beach (M16),
-the ballroom (M17), the footbridge (M17), the last lawn (M17), the highest roof (M20).
+Black Streets (M3, 11), the flooded hall (M4), Hum Street, cable galleries (M5), the
+changing room (M7), the pump pit (M11), First Station, the walkway (M12, 13), Goodnight
+Bridge, the studio (M13, 19), the Hanging Village (M15), the Carp (M15), the cold ledge
+(M15), the beach (M16), the ballroom (M17), the footbridge (M17), the last lawn (M17),
+the last street of all (M20), the stairs with two landings (M20), the highest roof
+(M20), Engine Row (M20).
 
 ### Skeleton
 
 **MUST. In no collapse run** (4)
 
 - [ ] `spur bridge 39.seat`: 2 pieces, such as `spur bridge 39.seat0`
-- [ ] `spur bridge `: 27 pieces, such as `spur bridge 39.arch`
+- [ ] `spur bridge `: 36 pieces, such as `spur bridge 39`
 - [ ] `spur bridge 72.seat`: 2 pieces, such as `spur bridge 72.seat0`
 - [ ] `spur bridge 130.seat`: 2 pieces, such as `spur bridge 130.seat0`
 
 **MUST. Floors that are only drawn: make them real, or put a rail and take them out of
 the walkable list** (5)
 
-- [ ] `lantern.market`: 1, the first at (2, -150, 4)
+- [ ] `lantern.market`: 16, the first at (25, -150, 9)
 - [ ] `lantern.rim.0`: 32, the first at (50, -36, 9)
 - [ ] `gauge.rim.0`: 24, the first at (29, 106, -136)
 - [ ] `well.rim.0`: 24, the first at (-94, -62, 126)
 - [ ] `drum.rim.0`: 32, the first at (163, -5, 144)
 
-**MUST. Pins that hold like clamps** (32)
+**MUST. Pins that hold like clamps** (2)
 
-- [ ] `zero.W34` on `line.W3.foot-1`: 4 joints, 4.6 m, at (-179, 0, 9)
-- [ ] `lantern.st2.9.tip` on `d.wellstair1.flight`: 2 joints, 1.5 m, at (-27, -115, 16)
-- [ ] `lantern.st2.9.f3r1.rail` on `d.wellstair1.flight`: 2 joints, 1.5 m, at (-22,
-  -117, 23)
-- [ ] `lantern.st2.9.f4r1.rail` on `d.wellstair1.flight`: 2 joints, 1.4 m, at (-25,
-  -114, 18)
-- [ ] `lantern.st2.9.f1l0.rail` on `d.wellstair1.flight`: 2 joints, 1.2 m, at (-12,
-  -126, 34)
-- [ ] `lantern.st2.9.l4` on `d.wellstair1.flight`: 2 joints, 0.9 m, at (-24, -117, 22)
-- [ ] `lantern.st2.9.i3.rail` on `d.wellstair1.flight`: 2 joints, 0.9 m, at (-19, -120,
-  25)
-- [ ] `lantern.st2.9.l2` on `d.wellstair1.flight`: 2 joints, 0.8 m, at (-16, -124, 30)
-- [ ] `lantern.st2.9.rock4` on `d.wellstair1.flight`: 2 joints, 0.8 m, at (-27, -115,
-  17)
-- [ ] `lantern.st2.9.arm3` on `d.wellstair1.flight`: 2 joints, 0.7 m, at (-22, -121, 28)
-- [ ] `lantern.st2.9.arm4` on `d.wellstair1.flight`: 2 joints, 0.7 m, at (-27, -118, 23)
-- [ ] `lantern.st2.9.i2.rail` on `d.wellstair1.flight`: 2 joints, 0.6 m, at (-15, -123,
-  29)
-- [ ] `gauge.1.23.lip` on `gauge.2.0.bracket2 + gauge.2.0.lip`: 2 joints, 0.6 m, at (17,
-  -150, -142)
-- [ ] `gauge.2.23.lip` on `gauge.3.0.bracket2 + gauge.3.0.lip`: 2 joints, 0.6 m, at (17,
-  -127, -142)
-- [ ] `gauge.3.23.lip` on `gauge.4.0.bracket2 + gauge.4.0.lip`: 2 joints, 0.6 m, at (17,
-  -104, -142)
-- [ ] `gauge.4.23.lip` on `gauge.5.0.bracket2 + gauge.5.0.lip`: 2 joints, 0.6 m, at (17,
-  -81, -142)
-- [ ] `gauge.5.23.lip` on `gauge.6.0.bracket2 + gauge.6.0.lip`: 2 joints, 0.6 m, at (17,
-  -58, -142)
-- [ ] `gauge.6.23.lip` on `gauge.7.0.bracket2 + gauge.7.0.lip`: 2 joints, 0.6 m, at (17,
-  -35, -142)
-- [ ] `gauge.7.23.lip` on `gauge.8.0.bracket2 + gauge.8.0.lip`: 2 joints, 0.6 m, at (17,
-  -12, -142)
-- [ ] `gauge.8.23.lip` on `gauge.9.0.bracket2 + gauge.9.0.lip`: 2 joints, 0.6 m, at (17,
-  11, -142)
-- [ ] `gauge.9.23.lip` on `gauge.10.0.bracket2 + gauge.10.0.lip`: 2 joints, 0.6 m, at
-  (17, 34, -142)
-- [ ] `gauge.10.23.lip` on `gauge.11.0.bracket2 + gauge.11.0.lip`: 2 joints, 0.6 m, at
-  (17, 57, -142)
-- [ ] `gauge.11.23.lip` on `gauge.12.0.bracket2 + gauge.12.0.lip`: 2 joints, 0.6 m, at
-  (17, 80, -142)
-- [ ] `lantern.st2.9.heel3` on `d.wellstair1.flight`: 2 joints, 0.5 m, at (-24, -118,
-  22)
-- [ ] `zero.W32` on `d.line1.foot-1 + line.W3.foot1`: 2 joints, 0.5 m, at (-172, 0, -5)
-- [ ] `lantern.st2.9.hang3` on `d.wellstair1.flight`: 2 joints, 0.4 m, at (-24, -118,
-  22)
-- [ ] `lantern.st2.9.heel3` on `d.wellstair1.flight + lantern.st2.9.rock3`: 3 joints,
-  0.4 m, at (-24, -118, 22)
-- [ ] `lantern.st2.9.nib4` on `d.wellstair1.flight`: 2 joints, 0.1 m, at (-27, -115, 17)
-- [ ] Stairs: `rise.Wgorge4.0.0.st_foot2` on `u.W4f0l0.base`: 2 joints, 3.8 m, at (-173,
-  74, -176)
-- [ ] Stairs: `rise.Wbowl2.0.0.st_floor` on `arch.shoe0.1`: 2 joints, 1.2 m, at (-127,
-  -70, -43)
-- [ ] Stairs: `rise.Wbowl4.1.3.st_sill` on `rock:rise.Wbowl4.1.3.st_sill:13006~02 +
-  rock:rise.Wbowl4.1.3.st_sill:13006~12 + rock:rise.Wbowl4.1.3.st_sill:13006~22 +
-  u.Ws4o3 + u.Ws4o3.base`: 5 joints, 0.5 m, at (-218, 150, -63)
 - [ ] Stairs: `rise.Egorge4.1.0.st_floor` on `cliff.u_E4f4.0.0~11`: 2 joints, 0.3 m, at
   (165, 80, -110)
+- [ ] Stairs: `rise.Egorge4.1.0.st_floor` on `cliff.u_E4f4.0.0~11 + cliff.u_E4f4.0.0~21
+  + rise.Egorge4.0.0.st_foot1 + rock:rise.Egorge4.1.0.st_floor:20373`: 7 joints, 0.3 m,
+  at (165, 80, -110)
 
-**MUST. Hangs from what it should carry** (2)
+**MUST. Feet drawn into other feet or buildings** (63)
 
-- [ ] `spur bridge 72.seat1` at (-3, -80, 82), from `spur bridge 72.arch`
-- [ ] `spur bridge 130.seat1` at (7, -138, 82), from `spur bridge 130.arch`
-
-**MUST. Feet drawn into other feet or buildings** (78)
-
-- [ ] With another owner: d.switch.b4 in rise.Egorge0.0.0.side001, and 5 like it: 2.16 m
-  deep over 4.8 m2, carrying 7.3 and 0.1 MN, at (67, -183, -95)
+- [ ] With another owner: d.stack0.pad in well.raft16, and 3 like it: 2.7 m deep over
+  26.6 m2, carrying 50.8 and 168.8 MN, at (-138, -189, 90)
 - [ ] With another owner: u.carphall.0 in rise.Wbowl3.1.0.st_fin2: 1.5 m deep over 5.7
-  m2, carrying 161.0 and 23.4 MN, at (-182, 75, -44)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.st_fin0: 1.04 m deep over
-  5.1 m2, carrying 3.2 and 24.3 MN, at (166, 80, -101)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17, and 2 like it: 1.42 m
-  deep over 3.4 m2, carrying 2.5 and 1.1 MN, at (-180, 140, -174)
+  m2, carrying 161.0 and 23.5 MN, at (-182, 75, -44)
+- [ ] With another owner: rise.Wgorge4.1.2.st_heel2 in u.clW45h13, and 6 like it: 1.37 m
+  deep over 4.5 m2, carrying 2.3 and 0.9 MN, at (-179, 112, -174)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_fin0: 2.04 m deep over
+  2.3 m2, carrying 3.2 and 23.2 MN, at (166, 80, -101)
 - [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_fin0, and 2 like it:
-  3.6 m deep over 1.1 m2, carrying 8.1 and 24.3 MN, at (166, 80, -101)
+  3.53 m deep over 1.1 m2, carrying 8.5 and 23.2 MN, at (166, 80, -101)
 - [ ] With another owner: d.duck0 in drum.floor, and 11 like it: 0.2 m deep over 21.6
   m2, carrying 0.9 and 27.4 MN, at (126, -186, 144)
-- [ ] With another owner: d.hearth.b0 in rise.Wbowl0.1.0.side220, and 3 like it: 1.43 m
-  deep over 2.2 m2, carrying 13.4 and 0.1 MN, at (-93, -177, -22)
 - [ ] With another owner: u.rink in rise.Ebowl4.0.0.street, and 1 like it: 0.3 m deep
   over 13.2 m2, carrying 8.3 and 0.6 MN, at (204, 80, -40)
-- [ ] With another owner: d.tem0.0.0.wall in rise.Wbowl1.1.0.side201: 1.03 m deep over
-  3.0 m2, carrying 30.1 and 0.1 MN, at (-112, -137, -30)
-- [ ] With another owner: d.sump.0 in drum.st0.0.f1, and 7 like it: 1.26 m deep over 2.2
-  m2, carrying 4.5 and 0.1 MN, at (141, -184, 146)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.top: 0.8 m deep over 3.2
-  m2, carrying 1.9 and 1.4 MN, at (169, 128, -100)
-- [ ] With another owner: u.E4f4.1.0.wall in rise.Egorge4.0.0.st_f0, and 3 like it: 1.13
-  m deep over 2.2 m2, carrying 7.6 and 0.1 MN, at (166, 82, -102)
-- [ ] With another owner: rise.Egorge4.0.0.st_heel0 in u.E4f4.3.1.wall1, and 5 like it:
-  1.02 m deep over 1.2 m2, carrying 0.6 and 3.7 MN, at (168, 88, -101)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.4.floor, and 3 like it:
-  0.8 m deep over 2.7 m2, carrying 1.9 and 4.5 MN, at (170, 118, -101)
 - [ ] With another owner: u.engine row5 in rise.Wgorge5.0.2.st_sill, and 1 like it: 0.5
   m deep over 4.3 m2, carrying 0.8 and 0.1 MN, at (-226, 200, -186)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.0.0.st_foot2: 0.7 m deep over
-  3.0 m2, carrying 56.5 and 31.9 MN, at (-171, 73, -172)
+  3.0 m2, carrying 56.5 and 29.7 MN, at (-171, 73, -172)
+- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f0, and 2 like it: 1.08
+  m deep over 1.9 m2, carrying 8.5 and 0.1 MN, at (166, 82, -102)
+- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_fin0, and 2 like it:
+  0.5 m deep over 4.1 m2, carrying 6.8 and 23.2 MN, at (166, 80, -100)
 - [ ] With another owner: u.kite row24 in rise.Egorge4.1.3.st_sill, and 1 like it: 0.5 m
   deep over 3.9 m2, carrying 1.1 and 0.1 MN, at (174, 144, -113)
-- [ ] With another owner: d.sump.1 in drum.st0.0.arm4, and 3 like it: 1.4 m deep over
-  1.3 m2, carrying 4.5 and 0.6 MN, at (137, -179, 157)
-- [ ] With another owner: u.E4f4.2.0.wall in rise.Egorge4.0.0.side010, and 2 like it:
-  0.55 m deep over 3.3 m2, carrying 7.0 and 0.1 MN, at (166, 86, -100)
-- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_fin0, and 3 like it:
-  0.5 m deep over 3.3 m2, carrying 3.8 and 24.3 MN, at (165, 80, -100)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17.floor, and 1 like it:
-  0.4 m deep over 3.9 m2, carrying 2.5 and 1.7 MN, at (-180, 140, -174)
+- [ ] With another owner: u.clW45h12.cut in rise.Wgorge4.1.1.st_heel2, and 4 like it:
+  1.05 m deep over 1.7 m2, carrying 2.3 and 1.7 MN, at (-179, 99, -173)
+- [ ] With another owner: land.well S-86.0 in d.lid.deck13.0: 0.93 m deep over 1.9 m2,
+  carrying 75.5 and 3.0 MN, at (-54, -186, 153)
+- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_foot0, and 2 like it:
+  0.3 m deep over 5.5 m2, carrying 6.8 and 23.6 MN, at (166, 79, -101)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_f0, and 1 like it:
+  1.13 m deep over 1.4 m2, carrying 3.2 and 0.1 MN, at (166, 82, -102)
+- [ ] With another owner: rise.Wgorge4.1.1.st_heel2 in u.clW45h12.floor, and 4 like it:
+  0.4 m deep over 3.8 m2, carrying 1.7 and 1.8 MN, at (-178, 100, -173)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.1.0.st_fin2: 0.5 m deep over 2.9
-  m2, carrying 56.5 and 31.6 MN, at (-171, 74, -172)
-- [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_foot0, and 3 like it:
-  0.3 m deep over 4.8 m2, carrying 4.4 and 24.6 MN, at (165, 79, -100)
-- [ ] With another owner: d.sump.1 in drum.floor, and 3 like it: 0.2 m deep over 6.8 m2,
-  carrying 4.5 and 27.4 MN, at (128, -186, 148)
+  m2, carrying 56.5 and 29.3 MN, at (-171, 74, -172)
+- [ ] With another owner: u.clE324h0.cut in arch.post13.-1, and 2 like it: 0.96 m deep
+  over 1.5 m2, carrying 2.2 and 33.3 MN, at (161, 5, -73)
+- [ ] With another owner: d.sump.1 in drum.floor, and 11 like it: 0.2 m deep over 6.8
+  m2, carrying 4.3 and 27.4 MN, at (126, -186, 146)
 - [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_floor, and 2 like it:
-  0.5 m deep over 2.4 m2, carrying 4.4 and 0.7 MN, at (165, 80, -102)
-- [ ] With another owner: d.switch.cab3.8.0.2 in rise.Egorge0.0.1.side020, and 2 like
-  it: 0.87 m deep over 1.3 m2, carrying 0.8 and 0.1 MN, at (65, -160, -94)
+  0.5 m deep over 2.4 m2, carrying 4.6 and 0.7 MN, at (165, 80, -102)
 - [ ] With another owner: u.ledgeN9 in rise.Wbowl3.0.2.st_heel0: 0.45 m deep over 2.5
   m2, carrying 0.1 and 2.2 MN, at (-169, 56, -60)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.side010: 0.55 m deep over
-  1.8 m2, carrying 3.2 and 0.1 MN, at (166, 86, -100)
-- [ ] With another owner: d.sump.1 in drum.st0.0.l4, and 3 like it: 0.4 m deep over 2.3
-  m2, carrying 4.5 and 0.2 MN, at (136, -177, 156)
+- [ ] With another owner: u.E4f4.1.0.wall in rise.Egorge4.0.0.st_l1, and 1 like it: 0.45
+  m deep over 2.4 m2, carrying 7.8 and 0.3 MN, at (166, 82, -102)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_l1: 0.45 m deep over
+  2.3 m2, carrying 3.2 and 0.3 MN, at (166, 82, -103)
+- [ ] With another owner: u.clW45h12.pad-1 in rise.Wgorge4.1.1.st_heel2, and 4 like it:
+  0.89 m deep over 1.1 m2, carrying 0.0 and 1.7 MN, at (-179, 98, -175)
+- [ ] With another owner: rise.Egorge4.0.0.st_heel0 in u.E4f4.2.1.wall, and 5 like it:
+  0.97 m deep over 0.8 m2, carrying 0.6 and 8.1 MN, at (168, 88, -101)
 - [ ] With another owner: u.ledgeN4 in arch.post0.-1: 0.45 m deep over 2.0 m2, carrying
-  0.2 and 36.9 MN, at (-156, 56, -71)
-- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_l1, and 2 like it: 0.45
-  m deep over 2.0 m2, carrying 8.1 and 0.3 MN, at (167, 82, -103)
-- [ ] With another owner: d.sump.1 in drum.st0.0.hang3, and 3 like it: 1.05 m deep over
-  0.8 m2, carrying 4.5 and 0.1 MN, at (136, -178, 155)
-- [ ] With another owner: u.clW45h17.cut in rise.Wgorge4.1.3.st_heel2, and 1 like it:
-  0.91 m deep over 0.9 m2, carrying 2.2 and 2.5 MN, at (-181, 139, -174)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.st_heel0: 0.88 m deep
-  over 0.8 m2, carrying 3.2 and 0.6 MN, at (168, 80, -101)
-- [ ] With another owner: d.sump.2 in drum.st0.0.nib6, and 3 like it: 0.4 m deep over
-  1.7 m2, carrying 4.5 and 0.0 MN, at (125, -172, 161)
+  0.2 and 37.5 MN, at (-156, 56, -71)
+- [ ] With another owner: d.stack0.pad in well.0.16, and 2 like it: 0.1 m deep over 8.2
+  m2, carrying 50.8 and 92.4 MN, at (-139, -186, 89)
 - [ ] With another owner: line.W1.foot1 in d.hearth.f2: 0.74 m deep over 0.7 m2,
-  carrying 188.1 and 7.0 MN, at (-93, -186, -6)
-- [ ] With another owner: d.coffin.4.25.pegb in rise.Wbowl1.0.0.side021: 0.7 m deep over
-  0.7 m2, carrying 0.3 and 0.1 MN, at (-104, -130, -45)
+  carrying 188.7 and 7.0 MN, at (-93, -186, -6)
 - [ ] With another owner: rise.Ebowl1.0.3.st_sill in d.nextlow.homes: 0.34 m deep over
-  1.3 m2, carrying 0.2 and 34.6 MN, at (154, -58, 18)
+  1.3 m2, carrying 0.2 and 36.7 MN, at (154, -58, 18)
 - [ ] With another owner: u.kite row22 in rise.Egorge4.0.3.st_heel0, and 1 like it: 0.65
   m deep over 0.6 m2, carrying 1.2 and 2.3 MN, at (175, 144, -102)
-- [ ] With another owner: d.sump.2 in drum.st0.0.heel6, and 3 like it: 0.43 m deep over
-  0.9 m2, carrying 4.5 and 0.0 MN, at (126, -171, 161)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.4.homes, and 5 like it:
-  0.41 m deep over 0.9 m2, carrying 1.9 and 1.6 MN, at (171, 119, -101)
+- [ ] With another owner: u.E4f4.2.0.wall in rise.Egorge4.0.0.st_heel0: 0.76 m deep over
+  0.5 m2, carrying 9.6 and 0.6 MN, at (168, 80, -100)
+- [ ] With another owner: u.clE324h3.pad-1 in arch.post13.-1, and 2 like it: 0.75 m deep
+  over 0.5 m2, carrying 0.0 and 33.3 MN, at (161, 22, -72)
+- [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_f0, and 1 like it:
+  0.31 m deep over 1.2 m2, carrying 4.6 and 0.1 MN, at (164, 80, -101)
 - [ ] With another owner: line.W2.foot-1 in d.courtup0.2.3.homesa: 0.66 m deep over 0.5
-  m2, carrying 67.3 and 0.7 MN, at (-142, -73, 10)
-- [ ] With another owner: u.clW45h17.pad-1 in rise.Wgorge4.1.3.st_heel2, and 1 like it:
-  0.52 m deep over 0.6 m2, carrying 0.1 and 2.5 MN, at (-180, 136, -175)
-- [ ] With another owner: u.E4f4.1.0.floor in rise.Egorge4.0.0.st_f0, and 1 like it:
-  0.31 m deep over 1.0 m2, carrying 4.1 and 0.1 MN, at (164, 80, -101)
-- [ ] With another owner: d.coffin.4.25.pegb.prop in rise.Wbowl1.0.0.side021: 0.55 m
-  deep over 0.4 m2, carrying 0.0 and 0.1 MN, at (-104, -131, -44)
-- [ ] With another owner: rise.Egorge4.0.1.st_heel0 in u.E4f4.3.3.shops, and 1 like it:
-  0.33 m deep over 0.6 m2, carrying 1.5 and 2.0 MN, at (170, 110, -101)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17.prop-1: 0.43 m deep
-  over 0.4 m2, carrying 2.5 and 0.0 MN, at (-179, 138, -175)
-- [ ] With another owner: zero.W33 in d.line0.pod1, and 1 like it: 0.1 m deep over 1.5
-  m2, carrying 1.8 and 159.1 MN, at (-169, -1, 6)
-- [ ] With another owner: zero.W33 in d.line1.half1, and 2 like it: 0.1 m deep over 1.4
-  m2, carrying 1.8 and 36.9 MN, at (-172, 0, 6)
-- [ ] With another owner: line.W3.foot1 in d.line1.foot-1: 0.46 m deep over 0.3 m2,
-  carrying 27.7 and 24.3 MN, at (-176, -2, -11)
-- [ ] With another owner: d.fou1.0.0.wall in rise.Warm0.1.0.side200: 0.23 m deep over
-  0.6 m2, carrying 18.7 and 0.1 MN, at (-198, -183, 195)
-- [ ] With another owner: d.sump.0 in drum.st0.0.f1r0.rail, and 7 like it: 1.21 m deep
-  over 0.1 m2, carrying 4.5 and 0.0 MN, at (141, -184, 145)
-- [ ] With another owner: d.sump.1 in drum.st0.0.i4.rail, and 3 like it: 1.1 m deep over
-  0.1 m2, carrying 4.5 and 0.0 MN, at (135, -177, 155)
+  m2, carrying 67.9 and 0.7 MN, at (-142, -73, 10)
+- [ ] With another owner: rise.Wgorge4.1.1.st_heel2 in u.clW45h12.prop-1, and 3 like it:
+  0.71 m deep over 0.4 m2, carrying 1.7 and 0.0 MN, at (-178, 98, -175)
+- [ ] With another owner: land.road SW.0 in d.lid.deck11.0: 0.48 m deep over 0.4 m2,
+  carrying 376.2 and 3.0 MN, at (-46, -186, 141)
+- [ ] With another owner: zero.W35 in d.line2.half1, and 1 like it: 0.1 m deep over 1.2
+  m2, carrying 2.3 and 30.6 MN, at (-187, 0, 14)
 - [ ] With another owner: u.Ws4o3.base in rise.Wbowl4.1.3.st_sill: 0.48 m deep over 0.2
   m2, carrying 22.7 and 0.3 MN, at (-219, 150, -67)
-- [ ] With another owner: d.slot2.1.1.pega.prop in rise.Ebowl2.1.0.side231: 0.47 m deep
-  over 0.2 m2, carrying 0.0 and 0.1 MN, at (126, -45, -48)
-- [ ] With another owner: d.sump.2 in drum.st0.0.rock6, and 3 like it: 0.4 m deep over
-  0.2 m2, carrying 4.5 and 0.0 MN, at (126, -171, 161)
+- [ ] With another owner: zero.W33 in d.line0.pod1: 0.1 m deep over 0.9 m2, carrying 1.1
+  and 159.1 MN, at (-169, -1, 6)
+- [ ] With another owner: zero.W33.2 in d.line1.half1, and 1 like it: 0.1 m deep over
+  0.9 m2, carrying 0.0 and 36.9 MN, at (-171, 0, 8)
+- [ ] With another owner: zero.W33.2 in d.line0.pod1, and 1 like it: 0.1 m deep over 0.7
+  m2, carrying 0.0 and 159.1 MN, at (-168, -1, 8)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.1.0.street: 0.21 m deep over 0.3
   m2, carrying 56.5 and 0.5 MN, at (-168, 74, -173)
 - [ ] With another owner: u.engine row6 in rise.Wgorge5.1.2.st_heel1, and 1 like it:
   0.25 m deep over 0.2 m2, carrying 0.7 and 1.9 MN, at (-225, 199, -182)
-- [ ] With another owner: u.bridgehead.pier in arch.landing: 0.32 m deep over 0.1 m2,
-  carrying 1.0 and 2.2 MN, at (175, 85, -74)
 - [ ] With another owner: line.W1.foot1 in d.hearth.b1, and 1 like it: 0.2 m deep over
-  0.1 m2, carrying 188.1 and 14.2 MN, at (-96, -186, -11)
-- [ ] With another owner: d.sump.0 in drum.st0.0.post, and 1 like it: 0.15 m deep over
-  0.1 m2, carrying 4.5 and 0.2 MN, at (141, -186, 145)
-- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f1l0.rail: 0.33 m deep
-  over 0.0 m2, carrying 8.1 and 0.0 MN, at (166, 83, -103)
-- [ ] line.W3.foot-1 in zero.W34, and 1 like it: 0.9 m deep over 38.5 m2, carrying 27.7
-  and 2.3 MN, at (-179, -1, 8)
-- [ ] zero.W0 in dam.endW.5.0, and 3 like it: 0.8 m deep over 26.0 m2, carrying 1.9 and
-  25.5 MN, at (-102, -1, -210)
-- [ ] zero.E61 in dam.endE.5.0, and 3 like it: 0.8 m deep over 24.7 m2, carrying 1.9 and
-  25.5 MN, at (89, -1, -209)
-- [ ] zero.E61 in dam.2.5: 0.8 m deep over 24.3 m2, carrying 1.9 and 76.7 MN, at (86,
-  -1, -211)
-- [ ] zero.W0 in dam.23.5: 0.8 m deep over 19.6 m2, carrying 1.9 and 76.7 MN, at (-99,
-  -1, -211)
-- [ ] zero.W22 in zero.W23, and 61 like it: 0.9 m deep over 11.5 m2, carrying 1.9 and
+  0.1 m2, carrying 188.7 and 14.2 MN, at (-96, -186, -11)
+- [ ] With another owner: rise.Wgorge4.0.2.st_heel0 in u.way.beach: 0.13 m deep over 0.1
+  m2, carrying 1.8 and 0.1 MN, at (-179, 114, -187)
+- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f1l0.rail: 0.25 m deep
+  over 0.0 m2, carrying 8.5 and 0.0 MN, at (166, 83, -103)
+- [ ] zero.W22 in zero.W23, and 53 like it: 0.9 m deep over 11.5 m2, carrying 1.9 and
   1.2 MN, at (-146, -1, -41)
-- [ ] zero.E46 in zero.E47, and 60 like it: 0.9 m deep over 10.2 m2, carrying 2.2 and
+- [ ] zero.E46 in zero.E47, and 55 like it: 0.9 m deep over 10.2 m2, carrying 2.2 and
   2.0 MN, at (92, -1, -94)
-- [ ] rise.Wbowl2.0.0.st_foot0 in arch.shoe0.1: 1.1 m deep over 5.8 m2, carrying 26.4
-  and 282.4 MN, at (-123, -72, -46)
-- [ ] arch.pad11.-1 in zero.E42, and 1 like it: 0.4 m deep over 13.4 m2, carrying 41.3
-  and 2.4 MN, at (120, 0, -72)
-- [ ] arch.pad12.1 in zero.E39, and 1 like it: 0.4 m deep over 12.6 m2, carrying 36.3
-  and 1.9 MN, at (139, 0, -52)
+- [ ] zero.W22 in zero.W21.1, and 6 like it: 0.9 m deep over 9.6 m2, carrying 1.9 and
+  0.6 MN, at (-145, -1, -46)
+- [ ] zero.E15 in zero.E14.1, and 2 like it: 0.9 m deep over 9.6 m2, carrying 2.2 and
+  0.8 MN, at (213, -1, 123)
+- [ ] zero.W20.1 in zero.W21.2, and 1 like it: 0.9 m deep over 7.2 m2, carrying 0.5 and
+  0.3 MN, at (-141, -1, -55)
+- [ ] zero.E38.1 in zero.E39.1, and 1 like it: 0.9 m deep over 3.8 m2, carrying 0.1 and
+  0.2 MN, at (142, -1, -52)
 - [ ] land.gauge E-35.0 in gauge E-35.seat1, and 1 like it: 1.1 m deep over 1.7 m2,
   carrying 157.2 and 11.6 MN, at (70, -41, -167)
 - [ ] well.floor in well.st0.3.l0: 0.4 m deep over 4.2 m2, carrying 18.0 and 0.2 MN, at
@@ -518,76 +452,65 @@ the walkable list** (5)
   (-93, -186, -215)
 - [ ] land.low E.0 in low E.1.seat1: 0.87 m deep over 1.6 m2, carrying 24.8 and 7.7 MN,
   at (116, -116, -8)
-- [ ] 45 more pairs inside this lane; feet.py names them
+- [ ] well.floor in well.st0.3.f0: 0.51 m deep over 2.6 m2, carrying 18.0 and 0.1 MN, at
+  (-120, -186, 129)
+- [ ] land.gauge W-136.0 in gauge W-136.seat1: 0.77 m deep over 1.6 m2, carrying 57.2
+  and 11.8 MN, at (-76, -142, -150)
+- [ ] land.drum E-54.0 in drum E-54.seat1: 0.76 m deep over 1.6 m2, carrying 123.9 and
+  6.7 MN, at (197, -59, 132)
+- [ ] land.cross E.0 in cross E.1.seat1: 0.7 m deep over 1.6 m2, carrying 43.9 and 23.4
+  MN, at (142, -45, -23)
+- [ ] 33 more pairs inside this lane; feet.py names them
 
-**Pieces inside each other** (28)
+**Pieces inside each other** (18)
 
-- [ ] `rise.Egorge4` and `u.E4f4` at (166, 104, -101): 1512 m3, 3.6 m deep
-- [ ] `rise.Wgorge4` and `u.W4f0l0` at (-172, 103, -175): 588 m3, 2.8 m deep
-- [ ] `d.tem0` and `rise.Wbowl1` at (-110, -127, -28): 223 m3, 2.2 m deep
-- [ ] `d.switch` and `rise.Egorge0` at (67, -181, -95): 188 m3, 2.2 m deep
-- [ ] `d.hearth` and `rise.Wbowl0` at (-95, -144, -22): 101 m3, 2.0 m deep
-- [ ] `rise.Wgorge4` and `u.clW45h17` at (-180, 143, -175): 24 m3, 1.4 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r4` at (-26, -114, 18): 10 m3, 1.3 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r1` at (-13, -126, 32): 10 m3, 1.0 m deep
+- [ ] `rise.Egorge4` and `u.E4f4` at (167, 104, -101): 936 m3, 3.5 m deep
+- [ ] `rise.Wgorge4` and `u.W4f0l0` at (-172, 103, -175): 164 m3, 0.7 m deep
+- [ ] `d.stack0` and `well` at (-138, -187, 89): 83 m3, 2.7 m deep
+- [ ] `arch` and `u.clE324h0` at (160, 9, -72): 37 m3, 2.1 m deep
+- [ ] `d.stack2` and `well` at (-115, -187, 87): 31 m3, 2.4 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h13` at (-179, 114, -175): 27 m3, 1.4 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h12` at (-178, 104, -175): 26 m3, 1.3 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h16` at (-180, 142, -175): 23 m3, 1.2 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h14` at (-180, 123, -175): 20 m3, 0.9 m deep
+- [ ] `arch` and `u.clE324h1` at (160, 17, -72): 18 m3, 1.7 m deep
+- [ ] `arch` and `u.clE324h4` at (160, 33, -71): 15 m3, 1.7 m deep
+- [ ] `arch` and `u.clE324h3` at (160, 27, -72): 14 m3, 1.9 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h15` at (-180, 133, -175): 11 m3, 0.7 m deep
 - [ ] `rise.Wbowl3` and `u.carphall` at (-172, 76, -48): 9 m3, 1.5 m deep
 - [ ] `rise.Ebowl4` and `u.rink` at (206, 80, -38): 7 m3, 0.3 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r2` at (-16, -123, 29): 6 m3, 1.3 m deep
+- [ ] `rise.Wbowl3` and `u.way.carp2` at (-171, 66, -49): 6 m3, 0.6 m deep
 - [ ] `d.hearth` and `line.W1` at (-97, -165, -6): 5 m3, 0.9 m deep
-- [ ] `rise.Wgorge4` and `u.clW45h15` at (-180, 129, -175): 5 m3, 0.4 m deep
-- [ ] `d.sump` and `drum.st0.0.g4` at (136, -178, 156): 5 m3, 1.4 m deep
-- [ ] `d.sump` and `drum.st0.16.g4` at (104, -178, 124): 5 m3, 1.4 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r5` at (-28, -113, 15): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.0.r1` at (141, -183, 146): 4 m3, 1.3 m deep
-- [ ] `d.sump` and `drum.st0.16.r1` at (99, -183, 134): 4 m3, 1.3 m deep
-- [ ] `d.nextlow` and `line.E2` at (143, -58, 4): 4 m3, 0.9 m deep
-- [ ] `d.sump` and `drum.st0.0.g7` at (124, -170, 162): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.16.g7` at (116, -170, 118): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.0.r6` at (126, -171, 161): 3 m3, 1.1 m deep
-- [ ] `d.sump` and `drum.st0.16.r6` at (114, -171, 119): 3 m3, 1.1 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.g2` at (-15, -124, 30): 3 m3, 1.0 m deep
-- [ ] `d.sump` and `drum.st0.0.r7` at (123, -170, 162): 3 m3, 1.1 m deep
-- [ ] `d.sump` and `drum.st0.16.r7` at (117, -170, 118): 3 m3, 1.1 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r3` at (-22, -118, 22): 3 m3, 0.9 m deep
-- [ ] Less than 3 m3 each, 25 pairs: `d.wellstair4` with `lantern`, `d.wellstair5` with
-  `lantern`, `d.wellstair3` with `lantern`, `d.wellstair0` with `lantern`,
-  `d.wellstair1` with `lantern`, `d.wellstair2` with `lantern`, `rise.Wgorge5` with
-  `u.engine row5`, `rise.Egorge4` with `u.kite row24`, `d.coffin.4.25` with
-  `rise.Wbowl1`, `d.wellstair1` with `lantern.st2.9.g5`, `d.sump` with `drum.st0.0.g8`,
-  `d.sump` with `drum.st0.16.g8`, `rise.Wgorge5` with `u.engine row6`, `d.court` with
-  `line.W2`, `d.sump` with `drum.st0.0.r4`, `d.sump` with `drum.st0.16.r4`,
-  `rise.Wbowl3` with `u.ledgeN9`, `rise.Egorge4` with `u.kite row23`, `arch` with
-  `u.ledgeN4`, `d.sump` with `drum.st0.0.r3`, `d.sump` with `drum.st0.16.r3`,
-  `d.nextlow` with `rise.Ebowl1`, `d.wellstair1` with `lantern.st2.9.g4`, `d.wellstair1`
-  with `lantern.st2.9.r0`, `d.wellstair1` with `lantern.st2.9.g1`
+- [ ] Less than 3 m3 each, 10 pairs: `rise.Wgorge4` with `u.way.beach`, `d.lid` with
+  `land.well S-86`, `rise.Wgorge5` with `u.engine row5`, `rise.Egorge4` with `u.kite
+  row24`, `rise.Wgorge5` with `u.engine row6`, `d.court` with `line.W2`, `rise.Wbowl3`
+  with `u.ledgeN9`, `rise.Egorge4` with `u.kite row23`, `arch` with `u.ledgeN4`,
+  `d.nextlow` with `rise.Ebowl1`
 
-**Not reached on foot from the start square** (8)
+**Not reached on foot from the start square** (10)
 
-- [ ] `drum`: 367 floors cut off, on 15 separate pieces of ground, and 39 with no room
+- [ ] `drum`: 374 floors cut off, on 14 separate pieces of ground, and 32 with no room
   to stand, y -186 to -5
-- [ ] `prow`: 118 floors cut off, on 6 separate pieces of ground, and 10 with no room to
+- [ ] `prow`: 117 floors cut off, on 6 separate pieces of ground, and 11 with no room to
   stand, y -168 to -54
-- [ ] `lantern`: 53 floors cut off, on 12 separate pieces of ground, and 1 with no room
-  to stand, y -150 to -36
-- [ ] `gauge`: 47 floors cut off, on 36 separate pieces of ground, y -171 to 128
+- [ ] `rise.Wgorge`: 53 floors cut off, on 1 separate pieces of ground, y 75 to 200
+- [ ] `lantern`: 50 floors cut off, on 11 separate pieces of ground, y -150 to -36
+- [ ] `gauge`: 47 floors cut off, on 47 separate pieces of ground, y -171 to 128
 - [ ] `well`: 46 floors cut off, on 9 separate pieces of ground, y -150 to -62
+- [ ] `rise.Wbowl`: 30 floors cut off, on 1 separate pieces of ground, y 75 to 150
 - [ ] `rise.Egorge`: 19 floors cut off, on 16 separate pieces of ground, y 83 to 126
 - [ ] `rail`: 11 floors cut off, on 5 separate pieces of ground, y 28 to 28
 - [ ] `land`: 8 floors cut off, on 3 separate pieces of ground, y -147 to -28
 
-**Streets with less than 1.2 m left** (4)
+**Streets with less than 1.2 m left** (5)
 
-- [ ] `lantern.st2.9.l5` and 1 more at (-27, -113, 16): 0.0 of 3 m left beside
-  `d.wellstair1.flight`
-- [ ] `drum.st0.0.l7` and 1 more at (124, -170, 162): 0.0 of 3 m left beside
-  `d.sump.ring2`
-- [ ] `rise.Egorge4.0.0.st_l1` and 5 more at (167, 83, -104): 0.0 of 2 m left beside
-  `u.E4f4.2.0.homes`
+- [ ] `rise.Egorge4.0.2.st_l3` and 8 more at (169, 121, -105): 0.0 of 5 m left beside
+  `u.E4f4.2.4.homes`
+- [ ] `u.way.carp2` at (-173, 66, -46): 0.0 of 2 m left beside `rise.Wbowl3.1.3.homes`
+- [ ] `zero.W33.2` and 1 more at (-173, 0, 6): 0.3 of 1 m left beside `d.line1.half1`
 - [ ] `u.ledgeN4` at (-156, 56, -72): 0.7 of 3 m left beside `arch.post0.-1`
-
-**No touching way to the rock** (1)
-
-- [ ] `spur bridge 130.seat1` at (7, -138, 82), said to stand on `prow.2.floor3.0`
+- [ ] `u.clW45h12.floor` and 1 more at (-178, 101, -172): 0.7 of 5 m left beside
+  `rise.Wgorge4.1.1.st_heel2`
 
 **Floors inside the rock, with no room cut** (1)
 
@@ -597,90 +520,115 @@ the walkable list** (5)
 
 - [ ] `rise`, `rail`: 1746 pieces, lighter, weight set by hand 0.12 times. Such as
   `rise.Egorge4.0.3.st_edge2.rail`
-- [ ] `drum`, `rail`: 448 pieces, lighter, weight set by hand 0.12 times. Such as
-  `drum.st2.1.o8.rail`
-- [ ] `lantern`, `rail`: 416 pieces, lighter, weight set by hand 0.12 times. Such as
-  `lantern.st5.19.e0.rail`
+- [ ] `drum`, `rail`: 470 pieces, lighter, weight set by hand 0.12 times. Such as
+  `drum.st3.15.f1l0.rail`
+- [ ] `lantern`, `rail`: 438 pieces, lighter, weight set by hand 0.12 times. Such as
+  `lantern.st2.9.f5l1.rail`
 - [ ] `prow`, `rail`: 102 pieces, lighter, weight set by hand 0.12 times. Such as
   `prow.stair.land0.r10.rail`
-- [ ] `well`, `rail`: 85 pieces, lighter, weight set by hand 0.12 times. Such as
-  `well.st4.21.i3.rail`
-- [ ] `gauge`, `rail`: 20 pieces, lighter, weight set by hand 0.12 times. Such as
-  `gauge.st0.16.i9.rail`
-- [ ] `lantern E-`, `l`: 16 pieces, lighter 0.24 times. Such as `lantern E-130.hall.l0`
-- [ ] `lantern E-`, `r`: 16 pieces, lighter 0.24 times. Such as `lantern E-130.hall.r0`
-- [ ] `lantern E-`, `roof`: 16 pieces, lighter 0.24 times. Such as `lantern
-  E-150.hall.roof0`
+- [ ] `well`, `rail`: 94 pieces, lighter, weight set by hand 0.12 times. Such as
+  `well.st2.23.e8.1.rail`
+- [ ] `lantern E-`, `l`: 22 pieces, lighter 0.24 times. Such as `lantern E-150.hall.l9`
+- [ ] `lantern E-`, `r`: 22 pieces, lighter 0.24 times. Such as `lantern E-150.hall.r9`
+- [ ] `lantern E-`, `roof`: 22 pieces, lighter 0.24 times. Such as `lantern
+  E-150.hall.roof9`
+- [ ] `gauge`, `rail`: 21 pieces, lighter, weight set by hand 0.12 times. Such as
+  `gauge.st0.16.i5.0.rail`
 - [ ] `arch`, `deck`: 15 pieces, lighter, weight set by hand 0.50 times. Such as
   `arch.deck4`
-- [ ] `drum E-`, `l`: 10 pieces, lighter 0.24 times. Such as `drum E-54.hall.l2`
-- [ ] `drum E-`, `r`: 10 pieces, lighter 0.24 times. Such as `drum E-54.hall.r2`
-- [ ] `drum E-`, `roof`: 10 pieces, lighter 0.24 times. Such as `drum E-54.hall.roof2`
-- [ ] `gauge E-`, `l`: 7 pieces, lighter 0.24 times. Such as `gauge E-102.hall.l3`
-- [ ] `gauge E-`, `r`: 7 pieces, lighter 0.24 times. Such as `gauge E-102.hall.r3`
-- [ ] `gauge E-`, `roof`: 7 pieces, lighter 0.24 times. Such as `gauge E-102.hall.roof3`
-- [ ] `spur bridge `, `l`: 7 pieces, lighter 0.24 times. Such as `spur bridge
-  72.hall.l3`
-- [ ] `spur bridge `, `r`: 7 pieces, lighter 0.24 times. Such as `spur bridge
-  72.hall.r3`
-- [ ] `spur bridge `, `roof`: 7 pieces, lighter 0.24 times. Such as `spur bridge
-  72.hall.roof3`
-- [ ] `drum S-`, `l`: 5 pieces, lighter 0.24 times. Such as `drum S-80.hall.l2`
-- [ ] `drum S-`, `r`: 5 pieces, lighter 0.24 times. Such as `drum S-80.hall.r2`
-- [ ] `drum S-`, `roof`: 5 pieces, lighter 0.24 times. Such as `drum S-80.hall.roof2`
-- [ ] `well W-`, `l`: 4 pieces, lighter 0.24 times. Such as `well W-108.hall.l2`
-- [ ] `well W-`, `r`: 4 pieces, lighter 0.24 times. Such as `well W-108.hall.r2`
-- [ ] `well W-`, `roof`: 4 pieces, lighter 0.24 times. Such as `well W-108.hall.roof2`
+- [ ] `drum E-`, `l`: 14 pieces, lighter 0.24 times. Such as `drum E-54.hall.l2`
+- [ ] `drum E-`, `r`: 14 pieces, lighter 0.24 times. Such as `drum E-54.hall.r2`
+- [ ] `drum E-`, `roof`: 14 pieces, lighter 0.24 times. Such as `drum E-54.hall.roof2`
+- [ ] `arch to gauge`, `l`: 14 pieces, lighter 0.24 times. Such as `arch to
+  gauge.hall.l3`
+- [ ] `arch to gauge`, `r`: 14 pieces, lighter 0.24 times. Such as `arch to
+  gauge.hall.r3`
+- [ ] `arch to gauge`, `roof`: 14 pieces, lighter 0.24 times. Such as `arch to
+  gauge.hall.roof3`
+- [ ] `gauge E-`, `l`: 11 pieces, lighter 0.24 times. Such as `gauge E-102.hall.l4`
+- [ ] `gauge E-`, `r`: 11 pieces, lighter 0.24 times. Such as `gauge E-102.hall.r4`
+- [ ] `gauge E-`, `roof`: 11 pieces, lighter 0.24 times. Such as `gauge
+  E-102.hall.roof4`
+- [ ] `spur bridge `, `l`: 11 pieces, lighter 0.24 times. Such as `spur bridge
+  72.hall.l4`
+- [ ] `spur bridge `, `r`: 11 pieces, lighter 0.24 times. Such as `spur bridge
+  72.hall.r4`
+- [ ] `spur bridge `, `roof`: 11 pieces, lighter 0.24 times. Such as `spur bridge
+  72.hall.roof4`
+- [ ] `well W-`, `l`: 7 pieces, lighter 0.24 times. Such as `well W-108.hall.l3`
+- [ ] `well W-`, `r`: 7 pieces, lighter 0.24 times. Such as `well W-108.hall.r3`
+- [ ] `well W-`, `roof`: 7 pieces, lighter 0.24 times. Such as `well W-108.hall.roof3`
+- [ ] `drum S-`, `l`: 7 pieces, lighter 0.24 times. Such as `drum S-80.hall.l3`
+- [ ] `drum S-`, `r`: 7 pieces, lighter 0.24 times. Such as `drum S-80.hall.r3`
+- [ ] `drum S-`, `roof`: 7 pieces, lighter 0.24 times. Such as `drum S-80.hall.roof3`
 - [ ] `gauge`, `gate`: 2 pieces, lighter 0.95 times. Such as `gauge.0.13.gate`
-- [ ] `well W-`, `arch`: 1 pieces, lighter 0.94 times. Such as `well W-150.arch`
-- [ ] `drum S-`, `arch`: 1 pieces, lighter 0.92 times. Such as `drum S-124.arch`
-- [ ] `spur bridge `, `arch`: 1 pieces, lighter 0.90 times. Such as `spur bridge
-  39.arch`
 - [ ] `arch`, `landing`: 1 pieces, lighter, weight set by hand 0.50 times. Such as
   `arch.landing`
+
+**Only painted, but over 3 m: make it a measured piece, or take it away. 2085 in all,
+the largest** (12)
+
+- [ ] 53 x 0.5 x 8 m at (-74, 0, 141), surface 2
+- [ ] 51 x 0.5 x 8 m at (-120, 28, -1), surface 2
+- [ ] 51 x 0.5 x 8 m at (120, 28, -1), surface 2
+- [ ] 51 x 0.5 x 8 m at (-126, 0, 142), surface 2
+- [ ] 67 x 0.5 x 6 m at (-63, 70, -148), surface 2
+- [ ] 49 x 0.5 x 8 m at (-71, 28, -1), surface 2
+- [ ] 48 x 0.5 x 8 m at (-117, -39, -11), surface 2
+- [ ] 48 x 0.5 x 8 m at (117, -39, -11), surface 2
+- [ ] 47 x 0.5 x 8 m at (-72, -39, -1), surface 2
+- [ ] 45 x 0.5 x 8 m at (73, 28, -1), surface 2
+- [ ] 44 x 0.5 x 8 m at (-174, 0, 142), surface 2
+- [ ] 58 x 0.5 x 6 m at (58, 81, -148), surface 2
+
+**Hangs or spans over 20 m, and has no street name** (1)
+
+- [ ] `drum.deckN` (32), `arch.deckN` (15), `rail.N` (9), `lantern E-N` (3), `gauge W-N`
+  (3), `gauge E-N` (3), `spur bridge N` (3), `west road.N` (3), `cross W.N` (2), `cross
+  E.N` (2), `low W.N` (2), `lantern W-N` (2), `well S-N` (2), `drum E-N` (2)
 
 **Gaps on foot, the ones that bring most first** (20)
 
 - [ ] `land.drum E-54.top` at (203, -54, 126): 0.0 m along and -4.0 m up to
-  `d.spam3.0.7.deck`; joins 512 floors
-- [ ] `drum.out1.0.1.gallery` at (168, -147, 149): 2.0 m along and +0.4 m up to `drum
-  E-147`; joins 97 floors
+  `d.spam3.0.7.deck`; joins 560 floors
+- [ ] `drum.out2.15.14.gallery` at (71, -124, 149): 2.1 m along and +0.5 m up to `drum
+  S-124`; joins 87 floors
 - [ ] `low W.0` at (-50, -90, 0): 1.0 m along and +0.0 m up to `lantern.4.16.street`;
-  joins 38 floors
+  joins 29 floors
+- [ ] `rise.Egorge4.0.0.st_l1` at (166, 83, -106): 0.0 m along and -2.7 m up to
+  `rise.Egorge4.0.0.street`; joins 28 floors
 - [ ] `gauge.rim.0` at (27, 106, -140): 0.5 m along and -1.2 m up to
   `gauge.12.23.street`; joins 24 floors
+- [ ] `rise.Egorge4.0.0.st_l4` at (162, 91, -101): 2.0 m along and -3.3 m up to
+  `u.E4f4.2.1.street`; joins 23 floors
 - [ ] `gauge.rim.1` at (26, 107, -134): 0.5 m along and -1.0 m up to `gauge.rim.0`;
   joins 23 floors
-- [ ] `gauge.rim.2` at (24, 108, -127): 0.5 m along and -1.0 m up to `gauge.rim.1`;
+- [ ] `gauge.rim.2` at (24, 108, -126): 0.5 m along and -1.0 m up to `gauge.rim.1`;
   joins 22 floors
+- [ ] `rise.Egorge4.0.0.st_l5` at (166, 94, -106): 3.9 m along and -2.0 m up to
+  `rise.Egorge4.0.0.st_l4`; joins 21 floors
 - [ ] `gauge.rim.3` at (20, 109, -121): 0.5 m along and -1.0 m up to `gauge.rim.2`;
   joins 21 floors
-- [ ] `rise.Egorge4.0.2.st_l5` at (167, 126, -104): 0.5 m along and +1.6 m up to
-  `rise.Egorge4.0.3.st_l1`; joins 20 floors
-- [ ] `drum.out2.15.14.gallery` at (72, -124, 149): 2.0 m along and +0.0 m up to `drum
-  S-124`; joins 20 floors
+- [ ] `rise.Egorge4.1.1.street` at (164, 95, -106): 1.5 m along and -1.0 m up to
+  `rise.Egorge4.0.0.st_l5`; joins 20 floors
 - [ ] `gauge.rim.4` at (14, 110, -114): 0.7 m along and -1.0 m up to `gauge.rim.3`;
   joins 20 floors
-- [ ] `rise.Egorge4.0.2.st_l4` at (164, 124, -104): 3.5 m along and +1.9 m up to
-  `rise.Egorge4.0.2.st_l5`; joins 19 floors
 - [ ] `gauge.rim.5` at (8, 111, -110): 0.5 m along and -1.0 m up to `gauge.rim.4`; joins
   19 floors
-- [ ] `rise.Egorge4.0.2.st_l3` at (167, 121, -107): 3.5 m along and +1.5 m up to
-  `rise.Egorge4.0.2.st_l4`; joins 18 floors
 - [ ] `gauge.rim.6` at (0, 112, -110): 0.5 m along and -1.0 m up to `gauge.rim.5`; joins
   18 floors
-- [ ] `rise.Egorge4.0.2.st_l2` at (164, 119, -104): 3.5 m along and +1.7 m up to
-  `rise.Egorge4.0.2.st_l3`; joins 17 floors
 - [ ] `gauge.rim.7` at (-8, 113, -110): 0.5 m along and -1.0 m up to `gauge.rim.6`;
   joins 17 floors
 - [ ] `gauge.rim.8` at (-16, 114, -114): 0.7 m along and -1.0 m up to `gauge.rim.7`;
   joins 16 floors
 - [ ] `well.out2.12.13.gallery` at (-160, -150, 113): 1.6 m along and +0.0 m up to `well
   W-150`; joins 15 floors
-- [ ] `rise.Egorge4.0.0.st_l1` at (168, 82, -104): 0.5 m along and -1.6 m up to
-  `rise.Egorge4.0.0.street`; joins 15 floors
+- [ ] `rise.Egorge4.0.1.st_l2` at (162, 102, -100): 1.1 m along and -3.9 m up to
+  `u.E4f4.2.2.street`; joins 15 floors
 - [ ] `gauge.rim.9` at (-22, 115, -119): 0.7 m along and -1.0 m up to `gauge.rim.8`;
   joins 15 floors
+- [ ] `gauge.rim.10` at (-27, 116, -125): 0.7 m along and -1.0 m up to `gauge.rim.9`;
+  joins 14 floors
 
 ### The band at 0 m (skeleton)
 
@@ -688,182 +636,133 @@ the walkable list** (5)
 
 - [ ] `station.house1` at (194, 18, 12): 6.9 m into the station and its forecourt
 
+**Tested kinder than drawn: deeper, bigger, stronger or lighter** (3)
+
+- [ ] `fooktak`, `N`: 6 pieces, lighter 0.24 times. Such as `fooktak.post0.1`
+- [ ] `fooktak`, `eave`: 2 pieces, lighter 0.24 times. Such as `fooktak.0.eave`
+- [ ] `ferry house`, `eave`: 2 pieces, lighter 0.24 times. Such as `ferry house.1.eave`
+
+**Only painted, but over 3 m: make it a measured piece, or take it away. 341 in all, the
+largest** (12)
+
+- [ ] 11 x 0.4 x 10 m at (-111, 10, -198), surface 3
+- [ ] 10 x 0.4 x 10 m at (26, 7, 99), surface 3
+- [ ] 10 x 0.4 x 10 m at (-24, 19, 109), surface 3
+- [ ] 10 x 0.4 x 10 m at (-24, 16, 119), surface 3
+- [ ] 10 x 0.4 x 10 m at (-24, 22, 129), surface 3
+- [ ] 10 x 0.4 x 10 m at (26, 13, 129), surface 3
+- [ ] 10 x 0.4 x 10 m at (-24, 13, 139), surface 3
+- [ ] 10 x 0.4 x 10 m at (-11, 10, 185), surface 3
+- [ ] 10 x 0.4 x 10 m at (13, 10, 185), surface 3
+- [ ] 10 x 0.4 x 10 m at (-11, 10, 194), surface 3
+- [ ] 10 x 0.4 x 10 m at (-11, 34, 204), surface 3
+- [ ] 10 x 0.4 x 10 m at (-11, 19, 223), surface 3
+
 ### Under city
 
-**MUST. In no collapse run** (1)
+**MUST. Pins that hold like clamps** (3)
 
-- [ ] `d.wellstair`: 6 pieces, such as `d.wellstair0.flight`
-
-**MUST. Left out by the export** (1)
-
-- [ ] `d.legs`: 12 pieces, such as `d.legs.haunch1`
-
-**MUST. Pins that hold like clamps** (9)
-
-- [ ] `d.terrace.top4` on `d.block.raft`: 2 joints, 4.1 m, at (159, -59, 40)
-- [ ] `d.wellstair1.flight` on `lantern.3.14.street + lantern.st2.9.f5 +
-  lantern.st2.9.f5l0.rail + lantern.st2.9.f5l1.rail + lantern.st2.9.f5r0.rail +
-  lantern.st2.9.o5.rail + lantern.st2.9.tip2`: 7 joints, 3.2 m, at (-19, -120, 25)
-- [ ] `d.wellstair1.flight` on `lantern.2.9.street + lantern.st2.9.f0 +
-  lantern.st2.9.hang0 + lantern.st2.9.heel0 + lantern.st2.9.nib0 + lantern.st2.9.post1 +
-  lantern.st2.9.rock0`: 7 joints, 2.7 m, at (-19, -120, 25)
-- [ ] `d.nextlow.homes` on `rise.Ebowl1.0.3.st_sill`: 2 joints, 2.5 m, at (157, -44, 16)
-- [ ] `d.hearth.roof0` on `rise.Wbowl0.1.1.side230`: 2 joints, 1.9 m, at (-92, -161,
-  -17)
 - [ ] `d.redm0.0.0.street` on `cliff.d.red1.1.5.prop`: 2 joints, 1.0 m, at (127, -127,
   12)
-- [ ] `d.fos0.5.0.floor` on `rock.lid19.-1.bank`: 2 joints, 0.5 m, at (-64, -187, 201)
-- [ ] `d.redm0.0.7.prop` on `d.nextlow.raft2 + stub.d.redm0.0.7.prop`: 2 joints, 0.5 m,
-  at (140, -60, 9)
-- [ ] `d.wellstair3.flight` on `lantern.4.23.street + lantern.st3.18.f5l1.rail`: 2
-  joints, 0.4 m, at (14, -81, -23)
+- [ ] `d.lid.deck13.0` on `land.well S-86.0 + rock.lid13.-1.bank`: 3 joints, 0.6 m, at
+  (-59, -186, 153)
+- [ ] `d.lid.deck11.0` on `land.road SW.0 + rock.lid11.-1.bank`: 3 joints, 0.6 m, at
+  (-52, -186, 136)
 
-**MUST. Feet drawn into other feet or buildings** (43)
+**MUST. Feet drawn into other feet or buildings** (30)
 
-- [ ] With another owner: d.switch.b4 in rise.Egorge0.0.0.side001, and 5 like it: 2.16 m
-  deep over 4.8 m2, carrying 7.3 and 0.1 MN, at (67, -183, -95)
+- [ ] With another owner: d.stack0.pad in well.raft16, and 3 like it: 2.7 m deep over
+  26.6 m2, carrying 50.8 and 168.8 MN, at (-138, -189, 90)
 - [ ] With another owner: d.duck0 in drum.floor, and 11 like it: 0.2 m deep over 21.6
   m2, carrying 0.9 and 27.4 MN, at (126, -186, 144)
-- [ ] With another owner: d.hearth.b0 in rise.Wbowl0.1.0.side220, and 3 like it: 1.43 m
-  deep over 2.2 m2, carrying 13.4 and 0.1 MN, at (-93, -177, -22)
-- [ ] With another owner: d.tem0.0.0.wall in rise.Wbowl1.1.0.side201: 1.03 m deep over
-  3.0 m2, carrying 30.1 and 0.1 MN, at (-112, -137, -30)
-- [ ] With another owner: d.sump.0 in drum.st0.0.f1, and 7 like it: 1.26 m deep over 2.2
-  m2, carrying 4.5 and 0.1 MN, at (141, -184, 146)
-- [ ] With another owner: d.sump.1 in drum.st0.0.arm4, and 3 like it: 1.4 m deep over
-  1.3 m2, carrying 4.5 and 0.6 MN, at (137, -179, 157)
-- [ ] With another owner: d.sump.1 in drum.floor, and 3 like it: 0.2 m deep over 6.8 m2,
-  carrying 4.5 and 27.4 MN, at (128, -186, 148)
-- [ ] With another owner: d.switch.cab3.8.0.2 in rise.Egorge0.0.1.side020, and 2 like
-  it: 0.87 m deep over 1.3 m2, carrying 0.8 and 0.1 MN, at (65, -160, -94)
-- [ ] With another owner: d.sump.1 in drum.st0.0.l4, and 3 like it: 0.4 m deep over 2.3
-  m2, carrying 4.5 and 0.2 MN, at (136, -177, 156)
-- [ ] With another owner: d.sump.1 in drum.st0.0.hang3, and 3 like it: 1.05 m deep over
-  0.8 m2, carrying 4.5 and 0.1 MN, at (136, -178, 155)
-- [ ] With another owner: d.sump.2 in drum.st0.0.nib6, and 3 like it: 0.4 m deep over
-  1.7 m2, carrying 4.5 and 0.0 MN, at (125, -172, 161)
+- [ ] With another owner: land.well S-86.0 in d.lid.deck13.0: 0.93 m deep over 1.9 m2,
+  carrying 75.5 and 3.0 MN, at (-54, -186, 153)
+- [ ] With another owner: d.sump.1 in drum.floor, and 11 like it: 0.2 m deep over 6.8
+  m2, carrying 4.3 and 27.4 MN, at (126, -186, 146)
+- [ ] With another owner: d.stack0.pad in well.0.16, and 2 like it: 0.1 m deep over 8.2
+  m2, carrying 50.8 and 92.4 MN, at (-139, -186, 89)
 - [ ] With another owner: line.W1.foot1 in d.hearth.f2: 0.74 m deep over 0.7 m2,
-  carrying 188.1 and 7.0 MN, at (-93, -186, -6)
-- [ ] With another owner: d.coffin.4.25.pegb in rise.Wbowl1.0.0.side021: 0.7 m deep over
-  0.7 m2, carrying 0.3 and 0.1 MN, at (-104, -130, -45)
+  carrying 188.7 and 7.0 MN, at (-93, -186, -6)
 - [ ] With another owner: rise.Ebowl1.0.3.st_sill in d.nextlow.homes: 0.34 m deep over
-  1.3 m2, carrying 0.2 and 34.6 MN, at (154, -58, 18)
-- [ ] With another owner: d.sump.2 in drum.st0.0.heel6, and 3 like it: 0.43 m deep over
-  0.9 m2, carrying 4.5 and 0.0 MN, at (126, -171, 161)
+  1.3 m2, carrying 0.2 and 36.7 MN, at (154, -58, 18)
 - [ ] With another owner: line.W2.foot-1 in d.courtup0.2.3.homesa: 0.66 m deep over 0.5
-  m2, carrying 67.3 and 0.7 MN, at (-142, -73, 10)
-- [ ] With another owner: d.coffin.4.25.pegb.prop in rise.Wbowl1.0.0.side021: 0.55 m
-  deep over 0.4 m2, carrying 0.0 and 0.1 MN, at (-104, -131, -44)
-- [ ] With another owner: zero.W33 in d.line0.pod1, and 1 like it: 0.1 m deep over 1.5
-  m2, carrying 1.8 and 159.1 MN, at (-169, -1, 6)
-- [ ] With another owner: zero.W33 in d.line1.half1, and 2 like it: 0.1 m deep over 1.4
-  m2, carrying 1.8 and 36.9 MN, at (-172, 0, 6)
-- [ ] With another owner: line.W3.foot1 in d.line1.foot-1: 0.46 m deep over 0.3 m2,
-  carrying 27.7 and 24.3 MN, at (-176, -2, -11)
-- [ ] With another owner: d.fou1.0.0.wall in rise.Warm0.1.0.side200: 0.23 m deep over
-  0.6 m2, carrying 18.7 and 0.1 MN, at (-198, -183, 195)
-- [ ] With another owner: d.sump.0 in drum.st0.0.f1r0.rail, and 7 like it: 1.21 m deep
-  over 0.1 m2, carrying 4.5 and 0.0 MN, at (141, -184, 145)
-- [ ] With another owner: d.sump.1 in drum.st0.0.i4.rail, and 3 like it: 1.1 m deep over
-  0.1 m2, carrying 4.5 and 0.0 MN, at (135, -177, 155)
-- [ ] With another owner: d.slot2.1.1.pega.prop in rise.Ebowl2.1.0.side231: 0.47 m deep
-  over 0.2 m2, carrying 0.0 and 0.1 MN, at (126, -45, -48)
-- [ ] With another owner: d.sump.2 in drum.st0.0.rock6, and 3 like it: 0.4 m deep over
-  0.2 m2, carrying 4.5 and 0.0 MN, at (126, -171, 161)
+  m2, carrying 67.9 and 0.7 MN, at (-142, -73, 10)
+- [ ] With another owner: land.road SW.0 in d.lid.deck11.0: 0.48 m deep over 0.4 m2,
+  carrying 376.2 and 3.0 MN, at (-46, -186, 141)
+- [ ] With another owner: zero.W35 in d.line2.half1, and 1 like it: 0.1 m deep over 1.2
+  m2, carrying 2.3 and 30.6 MN, at (-187, 0, 14)
+- [ ] With another owner: zero.W33 in d.line0.pod1: 0.1 m deep over 0.9 m2, carrying 1.1
+  and 159.1 MN, at (-169, -1, 6)
+- [ ] With another owner: zero.W33.2 in d.line1.half1, and 1 like it: 0.1 m deep over
+  0.9 m2, carrying 0.0 and 36.9 MN, at (-171, 0, 8)
+- [ ] With another owner: zero.W33.2 in d.line0.pod1, and 1 like it: 0.1 m deep over 0.7
+  m2, carrying 0.0 and 159.1 MN, at (-168, -1, 8)
 - [ ] With another owner: line.W1.foot1 in d.hearth.b1, and 1 like it: 0.2 m deep over
-  0.1 m2, carrying 188.1 and 14.2 MN, at (-96, -186, -11)
-- [ ] With another owner: d.sump.0 in drum.st0.0.post, and 1 like it: 0.15 m deep over
-  0.1 m2, carrying 4.5 and 0.2 MN, at (141, -186, 145)
+  0.1 m2, carrying 188.7 and 14.2 MN, at (-96, -186, -11)
 - [ ] d.court.b5 in d.temple4, and 3 like it: 2.06 m deep over 4.4 m2, carrying 12.8 and
   1.5 MN, at (-147, -140, 30)
-- [ ] d.block.raft in d.terrace.top4: 0.79 m deep over 6.0 m2, carrying 135.2 and 2.6
+- [ ] d.block.raft in d.terrace.top4: 0.79 m deep over 6.0 m2, carrying 138.3 and 2.6
   MN, at (166, -59, 39)
+- [ ] d.pit.w in d.arc1.arch: 1.4 m deep over 3.1 m2, carrying 7.2 and 9.2 MN, at (-39,
+  -185, -106)
 - [ ] d.pit.w in d.arc1.foot1: 0.7 m deep over 6.2 m2, carrying 7.2 and 5.6 MN, at (-38,
   -187, -106)
-- [ ] d.pit.w in d.arc1.arch: 1.4 m deep over 3.1 m2, carrying 7.2 and 9.3 MN, at (-39,
-  -185, -106)
-- [ ] d.stack2 in d.lip.bx4.4: 1.35 m deep over 3.1 m2, carrying 40.4 and 0.2 MN, at
-  (-115, -168, 83)
 - [ ] d.shut.Wgorge00.footb in d.shut.Wgorge01.foota: 0.96 m deep over 3.4 m2, carrying
   0.4 and 0.4 MN, at (-68, -188, -186)
 - [ ] d.shut.Wbowl00.footb in d.shut.Wbowl01.foota: 0.96 m deep over 3.4 m2, carrying
   0.4 and 0.4 MN, at (-81, -188, -29)
 - [ ] d.shut.Ebowl00.footb in d.shut.Ebowl01.foota: 0.97 m deep over 3.3 m2, carrying
   0.4 and 0.4 MN, at (120, -188, 41)
-- [ ] d.nave.p13.1 in d.nave.wood, and 3 like it: 1.0 m deep over 3.2 m2, carrying 29.1
-  and 14.1 MN, at (-56, -246, -60)
+- [ ] d.nave.p13.1 in d.nave.wooda, and 1 like it: 1.0 m deep over 3.2 m2, carrying 29.1
+  and 8.0 MN, at (-60, -246, -60)
+- [ ] d.nave.p13.2 in d.nave.woodb, and 1 like it: 1.0 m deep over 3.2 m2, carrying 29.1
+  and 5.7 MN, at (-45, -246, -60)
 - [ ] d.shut.Egorge00.footb in d.shut.Egorge01.foota: 0.96 m deep over 3.3 m2, carrying
   0.4 and 0.4 MN, at (55, -188, -103)
-- [ ] d.pit.w in d.arc1: 0.6 m deep over 4.6 m2, carrying 7.2 and 2.8 MN, at (-43, -183,
+- [ ] d.pit.w in d.arc1: 0.6 m deep over 4.6 m2, carrying 7.2 and 2.7 MN, at (-43, -183,
   -106)
-- [ ] d.nave.wood in d.nave.walk13: 0.8 m deep over 2.7 m2, carrying 14.1 and 0.6 MN, at
-  (-52, -244, -59)
-- [ ] d.stack2 in d.lip.roof3.3: 0.4 m deep over 4.5 m2, carrying 40.4 and 0.8 MN, at
-  (-115, -166, 81)
+- [ ] d.stack2.pad in d.flood3.foot, and 1 like it: 0.7 m deep over 3.9 m2, carrying
+  45.9 and 2.1 MN, at (-116, -187, 81)
 - [ ] d.pit.n in d.arc1.foot1: 0.7 m deep over 1.7 m2, carrying 4.5 and 5.6 MN, at (-34,
   -187, -112)
+- [ ] d.flood5.foot in d.lid.deck3.3: 0.3 m deep over 2.9 m2, carrying 2.1 and 3.5 MN,
+  at (-96, -186, 77)
 - [ ] d.lip.c4.4 in d.stack2: 0.95 m deep over 0.8 m2, carrying 0.8 and 40.4 MN, at
   (-114, -186, 83)
-- [ ] 15 more pairs inside this lane; feet.py names them
+- [ ] 22 more pairs inside this lane; feet.py names them
 
-**Pieces inside each other** (23)
+**Pieces inside each other** (5)
 
-- [ ] `d.tem0` and `rise.Wbowl1` at (-110, -127, -28): 223 m3, 2.2 m deep
-- [ ] `d.switch` and `rise.Egorge0` at (67, -181, -95): 188 m3, 2.2 m deep
-- [ ] `d.hearth` and `rise.Wbowl0` at (-95, -144, -22): 101 m3, 2.0 m deep
+- [ ] `d.stack0` and `well` at (-138, -187, 89): 83 m3, 2.7 m deep
 - [ ] `d.line2` and `u.carp` at (-186, 9, -16): 82 m3, 1.4 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r4` at (-26, -114, 18): 10 m3, 1.3 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r1` at (-13, -126, 32): 10 m3, 1.0 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r2` at (-16, -123, 29): 6 m3, 1.3 m deep
+- [ ] `d.stack2` and `well` at (-115, -187, 87): 31 m3, 2.4 m deep
 - [ ] `d.hearth` and `line.W1` at (-97, -165, -6): 5 m3, 0.9 m deep
-- [ ] `d.sump` and `drum.st0.0.g4` at (136, -178, 156): 5 m3, 1.4 m deep
-- [ ] `d.sump` and `drum.st0.16.g4` at (104, -178, 124): 5 m3, 1.4 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r5` at (-28, -113, 15): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.0.r1` at (141, -183, 146): 4 m3, 1.3 m deep
-- [ ] `d.sump` and `drum.st0.16.r1` at (99, -183, 134): 4 m3, 1.3 m deep
-- [ ] `d.nextlow` and `line.E2` at (143, -58, 4): 4 m3, 0.9 m deep
-- [ ] `d.sump` and `drum.st0.0.g7` at (124, -170, 162): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.16.g7` at (116, -170, 118): 4 m3, 0.7 m deep
-- [ ] `d.sump` and `drum.st0.0.r6` at (126, -171, 161): 3 m3, 1.1 m deep
-- [ ] `d.sump` and `drum.st0.16.r6` at (114, -171, 119): 3 m3, 1.1 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.g2` at (-15, -124, 30): 3 m3, 1.0 m deep
-- [ ] `d.sump` and `drum.st0.0.r7` at (123, -170, 162): 3 m3, 1.1 m deep
-- [ ] `d.sump` and `drum.st0.16.r7` at (117, -170, 118): 3 m3, 1.1 m deep
-- [ ] `d.wellstair1` and `lantern.st2.9.r3` at (-22, -118, 22): 3 m3, 0.9 m deep
-- [ ] Less than 3 m3 each, 19 pairs: `d.wellstair4` with `lantern`, `d.wellstair5` with
-  `lantern`, `d.wellstair3` with `lantern`, `d.wellstair0` with `lantern`,
-  `d.wellstair1` with `lantern`, `d.wellstair2` with `lantern`, `d.coffin.4.25` with
-  `rise.Wbowl1`, `d.wellstair1` with `lantern.st2.9.g5`, `d.sump` with `drum.st0.0.g8`,
-  `d.sump` with `drum.st0.16.g8`, `d.court` with `line.W2`, `d.sump` with
-  `drum.st0.0.r4`, `d.sump` with `drum.st0.16.r4`, `d.sump` with `drum.st0.0.r3`,
-  `d.sump` with `drum.st0.16.r3`, `d.nextlow` with `rise.Ebowl1`, `d.wellstair1` with
-  `lantern.st2.9.g4`, `d.wellstair1` with `lantern.st2.9.r0`, `d.wellstair1` with
-  `lantern.st2.9.g1`
+- [ ] Less than 3 m3 each, 3 pairs: `d.lid` with `land.well S-86`, `d.court` with
+  `line.W2`, `d.nextlow` with `rise.Ebowl1`
 
 **Not reached on foot from the start square** (37)
 
-- [ ] `d.black`: 576 floors cut off, on 36 separate pieces of ground, and 96 with no
-  room to stand, y -239 to -199
-- [ ] `d.coffin`: 203 floors cut off, on 88 separate pieces of ground, y -169 to -9
+- [ ] `d.black`: 684 floors cut off, on 63 separate pieces of ground, y -238 to -199
+- [ ] `d.coffin`: 203 floors cut off, on 90 separate pieces of ground, y -169 to -9
+- [ ] `d.lid`: 108 floors cut off, on 1 separate pieces of ground, y -185 to -185
 - [ ] `d.block`: 106 floors cut off, on 41 separate pieces of ground, y -55 to -8
+- [ ] `d.tie`: 78 floors cut off, on 76 separate pieces of ground, y -171 to -137
 - [ ] `d.slot`: 75 floors cut off, on 44 separate pieces of ground, y -176 to -9
-- [ ] `d.spam`: 73 floors cut off, on 47 separate pieces of ground, y -119 to -56
+- [ ] `d.spam`: 74 floors cut off, on 49 separate pieces of ground, y -119 to -56
 - [ ] `d.fos`: 68 floors cut off, on 21 separate pieces of ground, y -186 to -120
-- [ ] `d.tie`: 68 floors cut off, on 68 separate pieces of ground, y -172 to -131
-- [ ] `d.fosm`: 63 floors cut off, on 33 separate pieces of ground, y -110 to -60
-- [ ] `d.spau`: 61 floors cut off, on 46 separate pieces of ground, y -49 to -10
+- [ ] `d.spau`: 65 floors cut off, on 47 separate pieces of ground, y -49 to -10
+- [ ] `d.fosm`: 63 floors cut off, on 34 separate pieces of ground, y -110 to -60
 - [ ] `d.spa`: 60 floors cut off, on 10 separate pieces of ground, y -174 to -126
-- [ ] `d.foum`: 57 floors cut off, on 33 separate pieces of ground, y -133 to -69
+- [ ] `d.foum`: 60 floors cut off, on 35 separate pieces of ground, y -133 to -69
 - [ ] `d.spr`: 54 floors cut off, on 12 separate pieces of ground, y -173 to -120
-- [ ] `d.fosu`: 52 floors cut off, on 35 separate pieces of ground, y -49 to -11
+- [ ] `d.fosu`: 53 floors cut off, on 36 separate pieces of ground, y -49 to -11
 - [ ] `d.humm`: 48 floors cut off, on 42 separate pieces of ground, y -121 to -56
 - [ ] `d.sprm`: 48 floors cut off, on 28 separate pieces of ground, y -114 to -58
 - [ ] `d.fouu`: 43 floors cut off, on 35 separate pieces of ground, y -65 to -11
 - [ ] `d.kit`: 35 floors cut off, on 10 separate pieces of ground, y -59 to -15
 - [ ] `d.temn`: 34 floors cut off, on 18 separate pieces of ground, y -131 to -70
-- [ ] `d.humu`: 32 floors cut off, on 23 separate pieces of ground, y -46 to -11
-- [ ] `d.spru`: 27 floors cut off, on 19 separate pieces of ground, y -51 to -12
-- [ ] `d.lid`: 27 floors cut off, on 1 separate pieces of ground, y -185 to -185
+- [ ] `d.humu`: 32 floors cut off, on 26 separate pieces of ground, y -46 to -11
+- [ ] `d.spru`: 31 floors cut off, on 20 separate pieces of ground, y -51 to -12
 - [ ] `d.red`: 25 floors cut off, on 10 separate pieces of ground, y -175 to -126
 - [ ] `d.temb`: 24 floors cut off, on 4 separate pieces of ground, y -175 to -140
 - [ ] `d.courtup`: 24 floors cut off, on 4 separate pieces of ground, y -97 to -70
@@ -881,16 +780,13 @@ the walkable list** (5)
 - [ ] `d.cofq`: 7 floors cut off, on 2 separate pieces of ground, y -173 to -173
 - [ ] `d.hearth`: 6 floors cut off, on 1 separate pieces of ground, y -160 to -160
 
-**Streets with less than 1.2 m left** (2)
+**Streets with less than 1.2 m left** (1)
 
-- [ ] `lantern.st2.9.l5` and 1 more at (-27, -113, 16): 0.0 of 3 m left beside
-  `d.wellstair1.flight`
-- [ ] `drum.st0.0.l7` and 1 more at (124, -170, 162): 0.0 of 3 m left beside
-  `d.sump.ring2`
+- [ ] `zero.W33.2` and 1 more at (-173, 0, 6): 0.3 of 1 m left beside `d.line1.half1`
 
 **In air that must stay clear** (1)
 
-- [ ] `d.lid.deck0` at (-82, -186, 48), 1.0 m into the fall and its mouth
+- [ ] `d.lid.deck0.2` at (-86, -186, 49), 1.0 m into the fall and its mouth
 
 **No touching way to the rock** (6)
 
@@ -902,175 +798,198 @@ the walkable list** (5)
 - [ ] `d.arc3.arch` at (-66, -185, -36), said to stand on `d.arc3.foot0`, `d.arc3.foot1`
 - [ ] `d.arc3` at (-66, -182, -36), said to stand on `d.arc3.arch`
 
-**In space the skeleton keeps** (18)
+**In space the skeleton keeps** (19)
 
-- [ ] `d.nextlow.homes2` at (148, -44, 0): 9.0 m into line legs 146
-- [ ] `d.nextlow.homes2` at (148, -44, 0): 6.3 m into cross street
+- [ ] `d.lid.post0.11` at (-98, -189, 51): 5.7 m into the gate and its stair
 - [ ] `d.hearth.rib2.0` at (-97, -164, -5): 5.0 m into line legs -95
-- [ ] `d.lid.arch0` at (-97, -192, 51): 4.7 m into the gate and its stair
+- [ ] `d.nextlow.raft2` at (148, -62, 4): 4.4 m into line legs 146
 - [ ] `d.block.posta3` at (182, -56, 41): 3.5 m into Red Door block and its gap
+- [ ] `d.nextlow.homes3` at (153, -44, 2): 2.8 m into cross street
 - [ ] `d.lid.foot0.-1` at (-66, -218, 46): 2.3 m into the open mouth of the buried river
-- [ ] `d.bars.6` at (-79, -187, 41): 2.2 m into the open mouth of the buried river
-- [ ] `d.bars.6` at (-79, -187, 41): 2.0 m into the gate and its stair
-- [ ] `d.line1.foot-1` at (-173, -2, -14): 1.2 m into line legs -179
+- [ ] `d.bars.seat0` at (-95, -189, 17): 2.2 m into the gate and its stair
+- [ ] `d.bars.5` at (-79, -187, 37): 1.5 m into the open mouth of the buried river
 - [ ] `d.courtup0.2.3.prop` at (-142, -79, 9): 1.2 m into line legs -146
 - [ ] `d.legs.pier2.foot` at (49, -186, -142): 1.1 m into landing gauge E-149
 - [ ] `d.humm0.0.7.needlea` at (84, -66, -66): 0.8 m into the great arch, east leg -1
 - [ ] `d.rest0.ledge` at (-66, -222, 16): 0.7 m into the open mouth of the buried river
 - [ ] `d.rest1.ledge` at (-66, -204, 18): 0.7 m into the open mouth of the buried river
-- [ ] `d.lid.deck13` at (-70, -186, 148): 0.7 m into landing well S-86
-- [ ] `d.lid.deck11` at (-63, -186, 133): 0.7 m into landing road SW
+- [ ] `d.lid.deck13.0` at (-59, -186, 153): 0.7 m into landing well S-86
+- [ ] `d.lid.deck11.0` at (-52, -186, 136): 0.7 m into landing road SW
+- [ ] `d.line1.foot-1` at (-173, -2, -15): 0.7 m into line legs -179
 - [ ] `d.gate.head` at (-105, -164, 8): 0.6 m into line legs -95
+- [ ] `d.burial.f9` at (-149, -155, -2): 0.6 m into line legs -146
 - [ ] `d.switch.b0` at (74, -175, -61): 0.6 m into landing lantern E-72
 
 **Tested kinder than drawn: deeper, bigger, stronger or lighter** (30)
 
-- [ ] `d.coffin`, `prop`: 406 pieces, deeper 1.47 times; bigger section 2.60 times. Such
-  as `d.coffin.0.17.pegb.prop`
 - [ ] `d.coffin`, `pega`: 203 pieces, held by a block that is not drawn. Such as
   `d.coffin.2.25.pega`
 - [ ] `d.coffin`, `pegb`: 203 pieces, held by a block that is not drawn. Such as
   `d.coffin.2.25.pegb`
-- [ ] `d.slot`, `prop`: 150 pieces, deeper 1.47 times; bigger section 2.60 times. Such
-  as `d.slot1.3.0.pegb.prop`
 - [ ] `d.spam`, `needlea`: 75 pieces, held by a block that is not drawn. Such as
   `d.spam0.5.3.needlea`
-- [ ] `d.spam`, `struta`: 75 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.spam0.3.0.struta`
 - [ ] `d.spam`, `needleb`: 75 pieces, held by a block that is not drawn. Such as
   `d.spam0.5.3.needleb`
-- [ ] `d.spam`, `strutb`: 75 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.spam0.3.3.strutb`
 - [ ] `d.slot`, `pega`: 75 pieces, held by a block that is not drawn. Such as
   `d.slot4.3.0.pega`
 - [ ] `d.slot`, `pegb`: 75 pieces, held by a block that is not drawn. Such as
   `d.slot4.3.0.pegb`
 - [ ] `d.spa`, `prop`: 70 pieces, lighter 0.86 times; held by a block that is not drawn.
   Such as `d.spa0.6.3.prop`
+- [ ] `d.block`, `floor`: 70 pieces, lighter 0.79 times. Such as `d.block.15.floor0`
 - [ ] `d.spr`, `prop`: 66 pieces, lighter 0.87 times; held by a block that is not drawn.
   Such as `d.spr0.4.4.prop`
 - [ ] `d.spau`, `needlea`: 65 pieces, held by a block that is not drawn. Such as
   `d.spau0.6.1.needlea`
-- [ ] `d.spau`, `struta`: 65 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.spau0.4.5.struta`
 - [ ] `d.spau`, `needleb`: 65 pieces, held by a block that is not drawn. Such as
   `d.spau0.6.1.needleb`
-- [ ] `d.spau`, `strutb`: 65 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.spau0.4.2.strutb`
 - [ ] `d.fosm`, `needlea`: 63 pieces, held by a block that is not drawn. Such as
   `d.fosm0.5.2.needlea`
-- [ ] `d.fosm`, `struta`: 63 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.fosm0.4.1.struta`
 - [ ] `d.fosm`, `needleb`: 63 pieces, held by a block that is not drawn. Such as
   `d.fosm0.5.2.needleb`
-- [ ] `d.fosm`, `strutb`: 63 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.fosm0.4.0.strutb`
 - [ ] `d.foum`, `needlea`: 60 pieces, held by a block that is not drawn. Such as
   `d.foum2.0.7.needlea`
-- [ ] `d.foum`, `struta`: 60 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.foum1.0.7.struta`
 - [ ] `d.foum`, `needleb`: 60 pieces, held by a block that is not drawn. Such as
   `d.foum2.0.7.needleb`
-- [ ] `d.foum`, `strutb`: 60 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.foum1.0.6.strutb`
 - [ ] `d.fosu`, `needlea`: 53 pieces, held by a block that is not drawn. Such as
   `d.fosu0.4.5.needlea`
-- [ ] `d.fosu`, `struta`: 53 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.fosu0.1.2.struta`
 - [ ] `d.fosu`, `needleb`: 53 pieces, held by a block that is not drawn. Such as
   `d.fosu0.4.5.needleb`
-- [ ] `d.fosu`, `strutb`: 53 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.fosu0.2.3.strutb`
 - [ ] `d.humm`, `needlea`: 48 pieces, held by a block that is not drawn. Such as
   `d.humm3.0.2.needlea`
-- [ ] `d.humm`, `struta`: 48 pieces, deeper 1.50 times; bigger section 2.00 times. Such
-  as `d.humm2.0.5.struta`
+- [ ] `d.humm`, `needleb`: 48 pieces, held by a block that is not drawn. Such as
+  `d.humm3.0.2.needleb`
+- [ ] `d.sprm`, `needlea`: 48 pieces, held by a block that is not drawn. Such as
+  `d.sprm0.3.5.needlea`
+- [ ] `d.sprm`, `needleb`: 48 pieces, held by a block that is not drawn. Such as
+  `d.sprm0.3.5.needleb`
+- [ ] `d.fos`, `prop`: 48 pieces, lighter 0.87 times; held by a block that is not drawn.
+  Such as `d.fos0.0.4.prop`
+- [ ] `d.kit`, `prop`: 45 pieces, lighter 0.84 times; held by a block that is not drawn.
+  Such as `d.kit0.3.3.prop`
+- [ ] `d.fouu`, `needlea`: 43 pieces, held by a block that is not drawn. Such as
+  `d.fouu2.0.3.needlea`
+- [ ] `d.fouu`, `needleb`: 43 pieces, held by a block that is not drawn. Such as
+  `d.fouu2.0.3.needleb`
+- [ ] `d.block`, `floor`: 36 pieces, deeper 1.17 times; lighter 0.79 times. Such as
+  `d.block.13.floor4`
+- [ ] `d.red`, `prop`: 35 pieces, lighter 0.85 times; held by a block that is not drawn.
+  Such as `d.red1.1.3.prop`
+- [ ] `d.humu`, `needlea`: 32 pieces, held by a block that is not drawn. Such as
+  `d.humu2.0.2.needlea`
+- [ ] `d.humu`, `needleb`: 32 pieces, held by a block that is not drawn. Such as
+  `d.humu2.0.2.needleb`
+- [ ] `d.spru`, `needlea`: 31 pieces, held by a block that is not drawn. Such as
+  `d.spru0.3.3.needlea`
+
+**Only painted, but over 3 m: make it a measured piece, or take it away. 1679 in all,
+the largest** (12)
+
+- [ ] 27 x 0.9 x 14 m at (154, -26, 10), surface 3
+- [ ] 10 x 0.4 x 35 m at (-169, 59, -1), surface 3
+- [ ] 10 x 0.4 x 35 m at (-190, 51, -1), surface 3
+- [ ] 9 x 0.9 x 34 m at (-157, 46, -1), surface 3
+- [ ] 14 x 0.1 x 18 m at (-30, -186, -101), surface 0
+- [ ] 17 x 0.4 x 14 m at (1, -31, 154), surface 0
+- [ ] 17 x 0.3 x 14 m at (1, -39, 154), surface 2
+- [ ] 16 x 0.1 x 12 m at (185, -2, 60), surface 2
+- [ ] 13 x 0.4 x 13 m at (-148, -136, 3), surface 0
+- [ ] 10 x 0.4 x 15 m at (-108, -145, -15), surface 0
+- [ ] 10 x 0.3 x 15 m at (-108, -150, -15), surface 2
+- [ ] 14 x 0.4 x 9 m at (-96, -40, -159), surface 0
+
+**Hangs or spans over 20 m, and has no street name** (1)
+
+- [ ] `d.legs.spanN` (12), `d.arcN` (1)
 
 **Gaps on foot, the ones that bring most first** (20)
 
-- [ ] `d.black.4.1.1.lane` at (-82, -232, 80): 11.7 m along and -4.3 m up to
-  `d.temb0.0.0.street`; joins 576 floors
-- [ ] `d.black.21.1.1.lane` at (-110, -232, 198): 1.6 m along and +0.0 m up to
-  `d.black.20.1.1`; joins 322 floors
-- [ ] `d.black.21.-1.1.lane` at (-93, -232, 205): 17.6 m along and +0.0 m up to
-  `d.black.21.1.1.lane`; joins 312 floors
-- [ ] `d.black.14.-1.1` at (-68, -232, 164): 1.4 m along and +0.0 m up to
-  `d.black.15.-1.1.lane`; joins 290 floors
-- [ ] `d.black.10.-1.1` at (-53, -232, 131): 4.3 m along and +0.0 m up to
-  `d.black.11.-1.1.lane`; joins 282 floors
-- [ ] `d.black.7.-1.1` at (-54, -232, 104): 3.6 m along and +0.0 m up to
-  `d.black.8.-1.1.lane`; joins 276 floors
+- [ ] `d.black.4.1.0.lane` at (-84, -237, 80): 9.2 m along and -1.1 m up to
+  `d.temb0.0.0.street`; joins 684 floors
+- [ ] `d.black.4.1.1.lane` at (-83, -232, 80): 0.0 m along and -5.3 m up to
+  `d.black.4.1.0.lane`; joins 634 floors
+- [ ] `d.black.6.-1.1` at (-57, -232, 97): 17.2 m along and +0.0 m up to
+  `d.black.7.1.1.lane`; joins 370 floors
 - [ ] `d.black.0.-1.2.lane` at (-69, -224, 44): 0.0 m along and -8.0 m up to
   `d.black.0.-1.1.lane`; joins 260 floors
-- [ ] `d.black.4.1.2.lane` at (-82, -224, 80): 0.0 m along and -8.0 m up to
+- [ ] `d.black.4.1.2.lane` at (-83, -224, 80): 0.0 m along and -8.0 m up to
   `d.black.4.1.1.lane`; joins 220 floors
 - [ ] `d.black.0.-1.3.lane` at (-69, -218, 44): 0.0 m along and -6.0 m up to
   `d.black.0.-1.2.lane`; joins 208 floors
-- [ ] `d.black.4.1.3.lane` at (-82, -218, 80): 0.0 m along and -6.0 m up to
+- [ ] `d.black.4.1.3.lane` at (-83, -218, 80): 0.0 m along and -6.0 m up to
   `d.black.4.1.2.lane`; joins 176 floors
-- [ ] `d.fosu0.6.6.deck` at (-50, -14, 189): 3.0 m along and +0.0 m up to
-  `d.fosu1.0.6.deck`; joins 167 floors
-- [ ] `d.fosu0.5.6.deck` at (-51, -11, 198): 0.5 m along and -2.4 m up to
-  `d.fosu0.6.6.deck`; joins 166 floors
-- [ ] `d.fosu0.3.5.deck` at (-46, -14, 228): 0.5 m along and +2.2 m up to
-  `d.fosu0.2.6.deck`; joins 160 floors
 - [ ] `d.black.0.-1.4.lane` at (-69, -211, 44): 0.0 m along and -7.0 m up to
   `d.black.0.-1.3.lane`; joins 156 floors
-- [ ] `d.fosu0.5.3.deck` at (-50, -23, 214): 0.0 m along and +2.5 m up to
-  `d.fosu0.4.5.deck`; joins 150 floors
-- [ ] `d.fosu0.4.3.deck` at (-52, -32, 206): 0.5 m along and +0.8 m up to
-  `d.fosu0.5.3.deck`; joins 142 floors
-- [ ] `d.black.8.-1.4.lane` at (-53, -211, 108): 3.6 m along and +0.0 m up to
-  `d.black.7.-1.4`; joins 140 floors
-- [ ] `d.fosu0.5.2.deck` at (-46, -34, 206): 1.0 m along and +2.0 m up to
-  `d.fosu0.4.3.deck`; joins 137 floors
-- [ ] `d.black.11.-1.4.lane` at (-54, -211, 135): 4.3 m along and +0.0 m up to
-  `d.black.10.-1.4`; joins 134 floors
-- [ ] `d.black.4.1.4.lane` at (-82, -211, 80): 0.0 m along and -7.0 m up to
+- [ ] `d.black.4.1.4.lane` at (-83, -211, 80): 0.0 m along and -7.0 m up to
   `d.black.4.1.3.lane`; joins 132 floors
+- [ ] `d.block.0.floor4` at (170, -55, 44): 1.5 m along and -2.7 m up to
+  `d.terrace.top3`; joins 106 floors
+- [ ] `d.block.0.floor3` at (167, -55, 38): 1.1 m along and +0.0 m up to
+  `d.block.0.floor4`; joins 105 floors
+- [ ] `d.black.0.-1.5.lane` at (-69, -205, 44): 0.0 m along and -6.0 m up to
+  `d.black.0.-1.4.lane`; joins 104 floors
+- [ ] `d.block.0.floor2` at (168, -55, 32): 0.7 m along and +0.0 m up to
+  `d.block.0.floor3`; joins 103 floors
+- [ ] `d.block.1.floor2` at (168, -52, 27): 0.0 m along and -2.7 m up to
+  `d.block.0.floor2`; joins 102 floors
+- [ ] `d.block.2.floor2` at (169, -49, 27): 0.0 m along and -2.7 m up to
+  `d.block.1.floor2`; joins 96 floors
+- [ ] `d.block.3.floor2` at (168, -46, 28): 0.0 m along and -2.7 m up to
+  `d.block.2.floor2`; joins 90 floors
+- [ ] `d.black.4.1.5.lane` at (-83, -205, 80): 0.0 m along and -6.0 m up to
+  `d.black.4.1.4.lane`; joins 88 floors
+- [ ] `d.spr0.0.5.street` at (69, -130, 166): 6.7 m along and +5.7 m up to
+  `drum.out2.15.13.gallery`; joins 85 floors
+- [ ] `d.block.4.floor2` at (168, -44, 28): 0.0 m along and -2.7 m up to
+  `d.block.3.floor2`; joins 84 floors
+- [ ] `d.block.4.floor3` at (168, -44, 33): 0.7 m along and +0.0 m up to
+  `d.block.4.floor2`; joins 83 floors
 
 ### Upper city
 
 **MUST. In no collapse run** (1)
 
-- [ ] `u.roofwalk`: 37 pieces, such as `u.roofwalk0`
+- [ ] `u.roofwalk`: 82 pieces, such as `u.roofwalk0`
 
 **MUST. Floors that are only drawn: make them real, or put a rail and take them out of
-the walkable list** (9)
+the walkable list** (11)
 
 - [ ] `u.gold21`: 1, the first at (-161, 75, -80)
 - [ ] `u.goldS4`: 9, the first at (-191, 75, -50)
 - [ ] `u.tower road1`: 8, the first at (216, 80, 20)
 - [ ] `u.fan row10`: 4, the first at (-185, 150, -155)
+- [ ] `u.kite row0`: 1, the first at (231, 145, -18)
 - [ ] `u.engine row1`: 1, the first at (-229, 200, -207)
 - [ ] `u.beach.sand`: 1, the first at (-215, 112, -200)
 - [ ] `u.kite0.ridge`: 7, the first at (186, 173, -221)
 - [ ] `u.mover.flight0`: 16, the first at (127, 2, -79)
 - [ ] `u.new.top0`: 32, the first at (154, 181, 143)
+- [ ] `u.watertank.foot`: 1, the first at (230, 145, -22)
 
-**MUST. Pins that hold like clamps** (12)
+**MUST. Pins that hold like clamps** (10)
 
 - [ ] `u.gardenA.f1.1.0` on `u.cloudbridge`: 3 joints, 4.2 m, at (210, 162, -126)
 - [ ] `u.cloudbridge` on `u.gardenA.body1 + u.gardenA.f1.1.0 + u.gardenA.f1.body`: 5
   joints, 2.2 m, at (191, 160, -126)
-- [ ] `u.clW45h15` on `u.roofwalk23`: 2 joints, 1.1 m, at (-180, 130, -171)
 - [ ] `u.footbridge.b` on `u.lastlawn.body2 + u.lastlawn.f2.body`: 2 joints, 1.1 m, at
-  (236, 170, -76)
-- [ ] `u.Ws4o3` on `u.roofwalk25`: 2 joints, 1.0 m, at (-221, 167, -72)
-- [ ] `u.W4e0l0` on `u.roofwalk6`: 2 joints, 0.7 m, at (-178, 99, -225)
-- [ ] `u.roofwalk0` on `u.E4f2.1.6.a + u.E4f2.1.6.shops + u.E4f2.1.6.street`: 3 joints,
+  (237, 170, -76)
+- [ ] `u.clE514h14.prop1` on `u.clE514h14.pad1 + u.clE515h5`: 2 joints, 1.1 m, at (234,
+  196, -227)
+- [ ] `u.roofwalk54` on `u.E4f2.1.6.a + u.E4f2.1.6.shops + u.E4f2.1.6.street`: 3 joints,
   0.7 m, at (200, 93, -71)
-- [ ] `u.tall6` on `u.roofwalk5`: 2 joints, 0.6 m, at (203, 161, -182)
-- [ ] `u.bridgehead.flight0` on `arch.landing + u.bridgehead.pier`: 2 joints, 0.5 m, at
-  (182, 84, -76)
-- [ ] `u.roofwalk20` on `u.E3a0.2.4.over + u.E3a0.2.4.shops + u.E3a0.3.4.a`: 3 joints,
-  0.5 m, at (121, 32, -150)
-- [ ] `u.E4f4.1.0.floor` on `cliff.u_E4f4.1.0~20 + rock:u.E4f4.1.0.floor:7942 +
-  rock:u.E4f4.1.0.floor:7943`: 3 joints, 0.4 m, at (164, 80, -100)
+- [ ] `u.E4f4.1.0.floor` on `cliff.u_E4f4.0.0~20 + rock:u.E4f4.1.0.floor:7489 +
+  rock:u.E4f4.1.0.floor:7490 + rock:u.E4f4.1.0.floor:7491`: 4 joints, 0.4 m, at (164,
+  80, -100)
+- [ ] `u.clE321h13.prop1` on `u.clE321h13.floor + u.clE322h12`: 2 joints, 0.4 m, at
+  (176, 50, -62)
+- [ ] `u.clE321h14.prop1` on `u.clE321h14.pad1 + u.clE322h14`: 2 joints, 0.4 m, at (176,
+  60, -62)
+- [ ] `u.clE322h19.prop-1` on `u.clE321h15.floor + u.clE322h19.pad-1`: 2 joints, 0.4 m,
+  at (177, 71, -60)
 - [ ] `u.carp.0.4.floor` on `cliff.u_carp.0.4~10 + cliff.u_carp.0.4~20`: 2 joints, 0.3
   m, at (-186, 66, -43)
 
-**MUST. Hangs from what it should carry** (8)
+**MUST. Hangs from what it should carry** (5)
 
 - [ ] `u.beach.lamp` at (-213, 130, -201), from `u.beach.chain135`, `u.beach.chain225`,
   `u.beach.chain315`
@@ -1082,82 +1001,75 @@ the walkable list** (9)
   `u.laststair.bv6.0`, `u.laststair.bv6.1`
 - [ ] `u.laststair.c8.1` at (-192, 235, -124), from `u.laststair.bu8.1`,
   `u.laststair.bv8.0`, `u.laststair.bv8.1`
-- [ ] `u.watertank.leg00` at (236, 208, -99), from `u.watertank.bearer0`
-- [ ] `u.watertank.leg01` at (239, 208, -99), from `u.watertank.bearer0`
-- [ ] `u.watertank.leg02` at (242, 208, -100), from `u.watertank.bearer0`
 
-**MUST. Feet drawn into other feet or buildings** (51)
+**MUST. Feet drawn into other feet or buildings** (49)
 
 - [ ] With another owner: u.carphall.0 in rise.Wbowl3.1.0.st_fin2: 1.5 m deep over 5.7
-  m2, carrying 161.0 and 23.4 MN, at (-182, 75, -44)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.st_fin0: 1.04 m deep over
-  5.1 m2, carrying 3.2 and 24.3 MN, at (166, 80, -101)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17, and 2 like it: 1.42 m
-  deep over 3.4 m2, carrying 2.5 and 1.1 MN, at (-180, 140, -174)
+  m2, carrying 161.0 and 23.5 MN, at (-182, 75, -44)
+- [ ] With another owner: rise.Wgorge4.1.2.st_heel2 in u.clW45h13, and 6 like it: 1.37 m
+  deep over 4.5 m2, carrying 2.3 and 0.9 MN, at (-179, 112, -174)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_fin0: 2.04 m deep over
+  2.3 m2, carrying 3.2 and 23.2 MN, at (166, 80, -101)
 - [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_fin0, and 2 like it:
-  3.6 m deep over 1.1 m2, carrying 8.1 and 24.3 MN, at (166, 80, -101)
+  3.53 m deep over 1.1 m2, carrying 8.5 and 23.2 MN, at (166, 80, -101)
 - [ ] With another owner: u.rink in rise.Ebowl4.0.0.street, and 1 like it: 0.3 m deep
   over 13.2 m2, carrying 8.3 and 0.6 MN, at (204, 80, -40)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.top: 0.8 m deep over 3.2
-  m2, carrying 1.9 and 1.4 MN, at (169, 128, -100)
-- [ ] With another owner: u.E4f4.1.0.wall in rise.Egorge4.0.0.st_f0, and 3 like it: 1.13
-  m deep over 2.2 m2, carrying 7.6 and 0.1 MN, at (166, 82, -102)
-- [ ] With another owner: rise.Egorge4.0.0.st_heel0 in u.E4f4.3.1.wall1, and 5 like it:
-  1.02 m deep over 1.2 m2, carrying 0.6 and 3.7 MN, at (168, 88, -101)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.4.floor, and 3 like it:
-  0.8 m deep over 2.7 m2, carrying 1.9 and 4.5 MN, at (170, 118, -101)
 - [ ] With another owner: u.engine row5 in rise.Wgorge5.0.2.st_sill, and 1 like it: 0.5
   m deep over 4.3 m2, carrying 0.8 and 0.1 MN, at (-226, 200, -186)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.0.0.st_foot2: 0.7 m deep over
-  3.0 m2, carrying 56.5 and 31.9 MN, at (-171, 73, -172)
+  3.0 m2, carrying 56.5 and 29.7 MN, at (-171, 73, -172)
+- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f0, and 2 like it: 1.08
+  m deep over 1.9 m2, carrying 8.5 and 0.1 MN, at (166, 82, -102)
+- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_fin0, and 2 like it:
+  0.5 m deep over 4.1 m2, carrying 6.8 and 23.2 MN, at (166, 80, -100)
 - [ ] With another owner: u.kite row24 in rise.Egorge4.1.3.st_sill, and 1 like it: 0.5 m
   deep over 3.9 m2, carrying 1.1 and 0.1 MN, at (174, 144, -113)
-- [ ] With another owner: u.E4f4.2.0.wall in rise.Egorge4.0.0.side010, and 2 like it:
-  0.55 m deep over 3.3 m2, carrying 7.0 and 0.1 MN, at (166, 86, -100)
-- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_fin0, and 3 like it:
-  0.5 m deep over 3.3 m2, carrying 3.8 and 24.3 MN, at (165, 80, -100)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17.floor, and 1 like it:
-  0.4 m deep over 3.9 m2, carrying 2.5 and 1.7 MN, at (-180, 140, -174)
+- [ ] With another owner: u.clW45h12.cut in rise.Wgorge4.1.1.st_heel2, and 4 like it:
+  1.05 m deep over 1.7 m2, carrying 2.3 and 1.7 MN, at (-179, 99, -173)
+- [ ] With another owner: u.E4f4.2.0.floor in rise.Egorge4.0.0.st_foot0, and 2 like it:
+  0.3 m deep over 5.5 m2, carrying 6.8 and 23.6 MN, at (166, 79, -101)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_f0, and 1 like it:
+  1.13 m deep over 1.4 m2, carrying 3.2 and 0.1 MN, at (166, 82, -102)
+- [ ] With another owner: rise.Wgorge4.1.1.st_heel2 in u.clW45h12.floor, and 4 like it:
+  0.4 m deep over 3.8 m2, carrying 1.7 and 1.8 MN, at (-178, 100, -173)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.1.0.st_fin2: 0.5 m deep over 2.9
-  m2, carrying 56.5 and 31.6 MN, at (-171, 74, -172)
-- [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_foot0, and 3 like it:
-  0.3 m deep over 4.8 m2, carrying 4.4 and 24.6 MN, at (165, 79, -100)
+  m2, carrying 56.5 and 29.3 MN, at (-171, 74, -172)
+- [ ] With another owner: u.clE324h0.cut in arch.post13.-1, and 2 like it: 0.96 m deep
+  over 1.5 m2, carrying 2.2 and 33.3 MN, at (161, 5, -73)
 - [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_floor, and 2 like it:
-  0.5 m deep over 2.4 m2, carrying 4.4 and 0.7 MN, at (165, 80, -102)
+  0.5 m deep over 2.4 m2, carrying 4.6 and 0.7 MN, at (165, 80, -102)
 - [ ] With another owner: u.ledgeN9 in rise.Wbowl3.0.2.st_heel0: 0.45 m deep over 2.5
   m2, carrying 0.1 and 2.2 MN, at (-169, 56, -60)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.side010: 0.55 m deep over
-  1.8 m2, carrying 3.2 and 0.1 MN, at (166, 86, -100)
+- [ ] With another owner: u.E4f4.1.0.wall in rise.Egorge4.0.0.st_l1, and 1 like it: 0.45
+  m deep over 2.4 m2, carrying 7.8 and 0.3 MN, at (166, 82, -102)
+- [ ] With another owner: u.E4f4.2.0.wall1 in rise.Egorge4.0.0.st_l1: 0.45 m deep over
+  2.3 m2, carrying 3.2 and 0.3 MN, at (166, 82, -103)
+- [ ] With another owner: u.clW45h12.pad-1 in rise.Wgorge4.1.1.st_heel2, and 4 like it:
+  0.89 m deep over 1.1 m2, carrying 0.0 and 1.7 MN, at (-179, 98, -175)
+- [ ] With another owner: rise.Egorge4.0.0.st_heel0 in u.E4f4.2.1.wall, and 5 like it:
+  0.97 m deep over 0.8 m2, carrying 0.6 and 8.1 MN, at (168, 88, -101)
 - [ ] With another owner: u.ledgeN4 in arch.post0.-1: 0.45 m deep over 2.0 m2, carrying
-  0.2 and 36.9 MN, at (-156, 56, -71)
-- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_l1, and 2 like it: 0.45
-  m deep over 2.0 m2, carrying 8.1 and 0.3 MN, at (167, 82, -103)
-- [ ] With another owner: u.clW45h17.cut in rise.Wgorge4.1.3.st_heel2, and 1 like it:
-  0.91 m deep over 0.9 m2, carrying 2.2 and 2.5 MN, at (-181, 139, -174)
-- [ ] With another owner: u.E4f4.3.0.wall1 in rise.Egorge4.0.0.st_heel0: 0.88 m deep
-  over 0.8 m2, carrying 3.2 and 0.6 MN, at (168, 80, -101)
+  0.2 and 37.5 MN, at (-156, 56, -71)
 - [ ] With another owner: u.kite row22 in rise.Egorge4.0.3.st_heel0, and 1 like it: 0.65
   m deep over 0.6 m2, carrying 1.2 and 2.3 MN, at (175, 144, -102)
-- [ ] With another owner: rise.Egorge4.0.2.st_heel0 in u.E4f4.3.4.homes, and 5 like it:
-  0.41 m deep over 0.9 m2, carrying 1.9 and 1.6 MN, at (171, 119, -101)
-- [ ] With another owner: u.clW45h17.pad-1 in rise.Wgorge4.1.3.st_heel2, and 1 like it:
-  0.52 m deep over 0.6 m2, carrying 0.1 and 2.5 MN, at (-180, 136, -175)
-- [ ] With another owner: u.E4f4.1.0.floor in rise.Egorge4.0.0.st_f0, and 1 like it:
-  0.31 m deep over 1.0 m2, carrying 4.1 and 0.1 MN, at (164, 80, -101)
-- [ ] With another owner: rise.Egorge4.0.1.st_heel0 in u.E4f4.3.3.shops, and 1 like it:
-  0.33 m deep over 0.6 m2, carrying 1.5 and 2.0 MN, at (170, 110, -101)
-- [ ] With another owner: rise.Wgorge4.1.3.st_heel2 in u.clW45h17.prop-1: 0.43 m deep
-  over 0.4 m2, carrying 2.5 and 0.0 MN, at (-179, 138, -175)
+- [ ] With another owner: u.E4f4.2.0.wall in rise.Egorge4.0.0.st_heel0: 0.76 m deep over
+  0.5 m2, carrying 9.6 and 0.6 MN, at (168, 80, -100)
+- [ ] With another owner: u.clE324h3.pad-1 in arch.post13.-1, and 2 like it: 0.75 m deep
+  over 0.5 m2, carrying 0.0 and 33.3 MN, at (161, 22, -72)
+- [ ] With another owner: u.E4f4.0.0.floor in rise.Egorge4.0.0.st_f0, and 1 like it:
+  0.31 m deep over 1.2 m2, carrying 4.6 and 0.1 MN, at (164, 80, -101)
+- [ ] With another owner: rise.Wgorge4.1.1.st_heel2 in u.clW45h12.prop-1, and 3 like it:
+  0.71 m deep over 0.4 m2, carrying 1.7 and 0.0 MN, at (-178, 98, -175)
 - [ ] With another owner: u.Ws4o3.base in rise.Wbowl4.1.3.st_sill: 0.48 m deep over 0.2
   m2, carrying 22.7 and 0.3 MN, at (-219, 150, -67)
 - [ ] With another owner: u.W4f0l0.base in rise.Wgorge4.1.0.street: 0.21 m deep over 0.3
   m2, carrying 56.5 and 0.5 MN, at (-168, 74, -173)
 - [ ] With another owner: u.engine row6 in rise.Wgorge5.1.2.st_heel1, and 1 like it:
   0.25 m deep over 0.2 m2, carrying 0.7 and 1.9 MN, at (-225, 199, -182)
-- [ ] With another owner: u.bridgehead.pier in arch.landing: 0.32 m deep over 0.1 m2,
-  carrying 1.0 and 2.2 MN, at (175, 85, -74)
-- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f1l0.rail: 0.33 m deep
-  over 0.0 m2, carrying 8.1 and 0.0 MN, at (166, 83, -103)
+- [ ] With another owner: rise.Wgorge4.0.2.st_heel0 in u.way.beach: 0.13 m deep over 0.1
+  m2, carrying 1.8 and 0.1 MN, at (-179, 114, -187)
+- [ ] With another owner: u.E4f4.0.0.wall in rise.Egorge4.0.0.st_f1l0.rail: 0.25 m deep
+  over 0.0 m2, carrying 8.5 and 0.0 MN, at (166, 83, -103)
 - [ ] u.richC.raft in u.gap1a.base: 2.2 m deep over 73.7 m2, carrying 426.8 and 25.7 MN,
   at (146, 78, -178)
 - [ ] u.richC.raft in u.gap1b.base: 2.2 m deep over 64.7 m2, carrying 426.8 and 29.5 MN,
@@ -1172,9 +1084,11 @@ the walkable list** (9)
   (146, 80, -178)
 - [ ] u.richC.raft in u.gap1b: 0.6 m deep over 64.7 m2, carrying 426.8 and 23.7 MN, at
   (152, 80, -178)
+- [ ] u.goldlip22.foot in u.clW310h25, and 3 like it: 2.61 m deep over 11.1 m2, carrying
+  18.1 and 0.4 MN, at (-148, 66, -85)
 - [ ] u.richD.raft in u.gap2b.base: 1.68 m deep over 13.7 m2, carrying 382.8 and 36.7
   MN, at (153, 78, -213)
-- [ ] u.anchor3.foot in u.Ws4o2.base: 2.2 m deep over 10.2 m2, carrying 0.9 and 33.6 MN,
+- [ ] u.anchor3.foot in u.Ws4o2.base: 2.2 m deep over 10.2 m2, carrying 0.9 and 33.4 MN,
   at (-208, 148, -81)
 - [ ] u.richC.leg-1-1 in u.gap1a.base: 1.4 m deep over 11.6 m2, carrying 12.5 and 25.7
   MN, at (140, 78, -173)
@@ -1182,193 +1096,348 @@ the walkable list** (9)
   51.3 and 0.8 MN, at (-182, 111, -204)
 - [ ] u.fan row27 in u.fan row33, and 29 like it: 0.75 m deep over 16.3 m2, carrying 1.1
   and 0.7 MN, at (-227, 149, -62)
+- [ ] u.goldlip22.foot in u.clW310h25.cut, and 6 like it: 1.05 m deep over 11.4 m2,
+  carrying 18.1 and 1.4 MN, at (-149, 64, -85)
 - [ ] u.richC.leg-11 in u.gap1b.base, and 1 like it: 1.4 m deep over 7.9 m2, carrying
   5.7 and 29.5 MN, at (157, 78, -173)
-- [ ] u.richD.raft in u.gap2b: 0.6 m deep over 13.7 m2, carrying 382.8 and 30.7 MN, at
-  (153, 80, -213)
-- [ ] u.richC.leg-10 in u.gap1a.base: 1.4 m deep over 5.8 m2, carrying 12.5 and 25.7 MN,
-  at (146, 78, -173)
-- [ ] 219 more pairs inside this lane; feet.py names them
+- [ ] 256 more pairs inside this lane; feet.py names them
 
-**Pieces inside each other** (8)
+**Pieces inside each other** (16)
 
-- [ ] `rise.Egorge4` and `u.E4f4` at (166, 104, -101): 1512 m3, 3.6 m deep
-- [ ] `rise.Wgorge4` and `u.W4f0l0` at (-172, 103, -175): 588 m3, 2.8 m deep
+- [ ] `rise.Egorge4` and `u.E4f4` at (167, 104, -101): 936 m3, 3.5 m deep
+- [ ] `rise.Wgorge4` and `u.W4f0l0` at (-172, 103, -175): 164 m3, 0.7 m deep
 - [ ] `d.line2` and `u.carp` at (-186, 9, -16): 82 m3, 1.4 m deep
-- [ ] `rise.Wgorge4` and `u.clW45h17` at (-180, 143, -175): 24 m3, 1.4 m deep
+- [ ] `arch` and `u.clE324h0` at (160, 9, -72): 37 m3, 2.1 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h13` at (-179, 114, -175): 27 m3, 1.4 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h12` at (-178, 104, -175): 26 m3, 1.3 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h16` at (-180, 142, -175): 23 m3, 1.2 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h14` at (-180, 123, -175): 20 m3, 0.9 m deep
+- [ ] `arch` and `u.clE324h1` at (160, 17, -72): 18 m3, 1.7 m deep
+- [ ] `arch` and `u.clE324h4` at (160, 33, -71): 15 m3, 1.7 m deep
+- [ ] `arch` and `u.clE324h3` at (160, 27, -72): 14 m3, 1.9 m deep
+- [ ] `rise.Wgorge4` and `u.clW45h15` at (-180, 133, -175): 11 m3, 0.7 m deep
 - [ ] `rise.Wbowl3` and `u.carphall` at (-172, 76, -48): 9 m3, 1.5 m deep
 - [ ] `rise.Ebowl4` and `u.rink` at (206, 80, -38): 7 m3, 0.3 m deep
-- [ ] `rise.Wgorge4` and `u.clW45h15` at (-180, 129, -175): 5 m3, 0.4 m deep
-- [ ] Less than 3 m3 each, 6 pairs: `rise.Wgorge5` with `u.engine row5`, `rise.Egorge4`
-  with `u.kite row24`, `rise.Wgorge5` with `u.engine row6`, `rise.Wbowl3` with
-  `u.ledgeN9`, `rise.Egorge4` with `u.kite row23`, `arch` with `u.ledgeN4`
+- [ ] `rise.Wbowl3` and `u.way.carp2` at (-171, 66, -49): 6 m3, 0.6 m deep
+- [ ] Less than 3 m3 each, 7 pairs: `rise.Wgorge4` with `u.way.beach`, `rise.Wgorge5`
+  with `u.engine row5`, `rise.Egorge4` with `u.kite row24`, `rise.Wgorge5` with
+  `u.engine row6`, `rise.Wbowl3` with `u.ledgeN9`, `rise.Egorge4` with `u.kite row23`,
+  `arch` with `u.ledgeN4`
 
-**Not reached on foot from the start square** (55)
+**Not reached on foot from the start square** (119)
 
-- [ ] `u.laststair`: 84 floors cut off, on 7 separate pieces of ground, and 23 with no
-  room to stand, y 160 to 240
-- [ ] `u.vplank`: 94 floors cut off, on 67 separate pieces of ground, and 12 with no
-  room to stand, y 83 to 146
-- [ ] `u.E3a`: 54 floors cut off, on 28 separate pieces of ground, and 21 with no room
+- [ ] `u.laststair`: 116 floors cut off, on 1 separate pieces of ground, and 8 with no
+  room to stand, y 150 to 240
+- [ ] `u.vplank`: 120 floors cut off, on 24 separate pieces of ground, y 83 to 146
+- [ ] `u.roofwalk`: 68 floors cut off, on 65 separate pieces of ground, and 14 with no
+  room to stand, y 10 to 191
+- [ ] `u.E3a`: 54 floors cut off, on 29 separate pieces of ground, and 21 with no room
   to stand, y 6 to 80
-- [ ] `u.v`: 0 floors cut off, on 0 separate pieces of ground, and 68 with no room to
-  stand, y 83 to 146
 - [ ] `u.E3c`: 50 floors cut off, on 21 separate pieces of ground, and 18 with no room
   to stand, y 6 to 80
+- [ ] `u.v`: 67 floors cut off, on 35 separate pieces of ground, y 83 to 146
 - [ ] `u.mover`: 38 floors cut off, on 31 separate pieces of ground, and 20 with no room
   to stand, y 2 to 76
 - [ ] `u.carp`: 43 floors cut off, on 6 separate pieces of ground, and 2 with no room to
   stand, y 19 to 75
 - [ ] `u.W3d`: 32 floors cut off, on 24 separate pieces of ground, and 5 with no room to
   stand, y 7 to 75
-- [ ] `u.roofwalk`: 36 floors cut off, on 34 separate pieces of ground, y 13 to 175
+- [ ] `u.fan row`: 33 floors cut off, on 1 separate pieces of ground, y 150 to 150
 - [ ] `u.new`: 32 floors cut off, on 8 separate pieces of ground, y 169 to 215
-- [ ] `u.W5j`: 26 floors cut off, on 18 separate pieces of ground, and 5 with no room to
+- [ ] `u.W5j`: 26 floors cut off, on 17 separate pieces of ground, and 5 with no room to
   stand, y 155 to 191
 - [ ] `u.W3b`: 15 floors cut off, on 8 separate pieces of ground, and 12 with no room to
   stand, y 8 to 75
-- [ ] `u.E4f`: 23 floors cut off, on 7 separate pieces of ground, and 1 with no room to
-  stand, y 88 to 119
-- [ ] `u.clW42s`: 22 floors cut off, on 22 separate pieces of ground, y 78 to 145
+- [ ] `u.gold`: 24 floors cut off, on 1 separate pieces of ground, y 75 to 75
+- [ ] `u.clW325s`: 24 floors cut off, on 23 separate pieces of ground, y 3 to 75
+- [ ] `u.clW331s`: 24 floors cut off, on 23 separate pieces of ground, y 3 to 75
+- [ ] `u.clW41s`: 24 floors cut off, on 23 separate pieces of ground, y 78 to 150
+- [ ] `u.clW48s`: 24 floors cut off, on 23 separate pieces of ground, y 78 to 150
+- [ ] `u.clE35s`: 24 floors cut off, on 23 separate pieces of ground, y 3 to 77
+- [ ] `u.clE313s`: 23 floors cut off, on 23 separate pieces of ground, y 3 to 74
+- [ ] `u.vstair`: 22 floors cut off, on 20 separate pieces of ground, y 87 to 150
 - [ ] `u.goldlip`: 20 floors cut off, on 5 separate pieces of ground, y 82 to 82
-- [ ] `u.clE417s`: 19 floors cut off, on 17 separate pieces of ground, y 83 to 141
+- [ ] `u.E4f`: 19 floors cut off, on 7 separate pieces of ground, and 1 with no room to
+  stand, y 88 to 119
+- [ ] `u.engine row`: 19 floors cut off, on 1 separate pieces of ground, y 200 to 200
+- [ ] `u.clE425s`: 19 floors cut off, on 17 separate pieces of ground, y 83 to 141
+- [ ] `u.clE432s`: 19 floors cut off, on 19 separate pieces of ground, y 83 to 141
 - [ ] `u.lastlawn`: 16 floors cut off, on 3 separate pieces of ground, and 2 with no
   room to stand, y 154 to 172
+- [ ] `u.clE424s`: 18 floors cut off, on 16 separate pieces of ground, y 86 to 141
 - [ ] `u.richA`: 17 floors cut off, on 2 separate pieces of ground, y 162 to 197
 - [ ] `u.climb`: 16 floors cut off, on 9 separate pieces of ground, y 5 to 75
+- [ ] `u.goldS`: 6 floors cut off, on 1 separate pieces of ground, and 9 with no room to
+  stand, y 75 to 75
 - [ ] `u.W3a`: 15 floors cut off, on 3 separate pieces of ground, y 8 to 22
-- [ ] `u.clW51s`: 14 floors cut off, on 14 separate pieces of ground, y 153 to 195
+- [ ] `u.W5k`: 11 floors cut off, on 11 separate pieces of ground, and 3 with no room to
+  stand, y 158 to 200
 - [ ] `u.studio`: 3 floors cut off, on 3 separate pieces of ground, and 10 with no room
   to stand, y 95 to 107
-- [ ] `u.W5k`: 10 floors cut off, on 10 separate pieces of ground, and 3 with no room to
-  stand, y 158 to 194
-- [ ] `u.clW54s`: 12 floors cut off, on 11 separate pieces of ground, y 153 to 195
-- [ ] `u.ledgeN`: 10 floors cut off, on 1 separate pieces of ground, y 56 to 56
+- [ ] `u.ledgeN`: 10 floors cut off, on 2 separate pieces of ground, y 56 to 56
 - [ ] `u.gardenA`: 9 floors cut off, on 2 separate pieces of ground, and 1 with no room
   to stand, y 153 to 162
-- [ ] `u.goldS`: 0 floors cut off, on 0 separate pieces of ground, and 9 with no room to
-  stand, y 75 to 75
 - [ ] `u.ledge`: 9 floors cut off, on 1 separate pieces of ground, y 56 to 56
-- [ ] `u.kite`: 7 floors cut off, on 1 separate pieces of ground, y 173 to 173
-- [ ] `u.seven`: 6 floors cut off, on 6 separate pieces of ground, and 1 with no room to
-  stand, y 16 to 16
-- [ ] `u.clW319h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
-  to stand, y 10 to 66
-- [ ] `u.clW322h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
-  to stand, y 8 to 67
-- [ ] `u.clW41h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
-  to stand, y 81 to 137
-- [ ] `u.clE37h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+- [ ] `u.vpath`: 6 floors cut off, on 3 separate pieces of ground, and 3 with no room to
+  stand, y 76 to 83
+- [ ] `u.clE310h`: 0 floors cut off, on 0 separate pieces of ground, and 9 with no room
+  to stand, y 6 to 73
+- [ ] `u.clE315h`: 0 floors cut off, on 0 separate pieces of ground, and 9 with no room
+  to stand, y 6 to 69
+- [ ] `u.clE328h`: 0 floors cut off, on 0 separate pieces of ground, and 9 with no room
+  to stand, y 6 to 70
+- [ ] `u.clW31h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 66
+- [ ] `u.clW322h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 63
+- [ ] `u.clW323h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
   to stand, y 6 to 65
-- [ ] `u.clE324h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
-  to stand, y 6 to 68
-- [ ] `u.clE331h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
-  to stand, y 8 to 71
-- [ ] `u.clE332h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+- [ ] `u.clW324h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
   to stand, y 6 to 64
-- [ ] `u.clW318h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
-  to stand, y 6 to 58
-- [ ] `u.clW47h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
-  to stand, y 81 to 141
-- [ ] `u.clW48h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
-  to stand, y 83 to 136
-- [ ] `u.clE32h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
-  to stand, y 24 to 64
-- [ ] `u.clE418h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+- [ ] `u.clW329h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 61
+- [ ] `u.clW330h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 66
+- [ ] `u.clW410h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 81 to 139
+- [ ] `u.clW418h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 81 to 140
+- [ ] `u.clW419h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 81 to 139
+- [ ] `u.clW423h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 81 to 139
+- [ ] `u.clE37h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 67
+- [ ] `u.clE38h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 69
+- [ ] `u.clE312h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 67
+- [ ] `u.clE317h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 13 to 67
+- [ ] `u.clE327h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 67
+- [ ] `u.clE337h`: 0 floors cut off, on 0 separate pieces of ground, and 8 with no room
+  to stand, y 6 to 69
+- [ ] `u.kite`: 7 floors cut off, on 1 separate pieces of ground, y 173 to 173
+- [ ] `u.seven`: 7 floors cut off, on 1 separate pieces of ground, y 52 to 52
+- [ ] `u.clW36h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 21 to 68
+- [ ] `u.clW320h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 6 to 63
+- [ ] `u.clW335h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 6 to 63
+- [ ] `u.clW42h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 86 to 140
+- [ ] `u.clW46h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 102 to 143
+- [ ] `u.clW49h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 83 to 139
+- [ ] `u.clW422h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 81 to 139
+- [ ] `u.clE31h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 22 to 70
+- [ ] `u.clE32h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 22 to 67
+- [ ] `u.clE33h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 29 to 73
+- [ ] `u.clE314h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 16 to 70
+- [ ] `u.clE321h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 16 to 71
+- [ ] `u.clE324h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 6 to 66
+- [ ] `u.clE42h`: 1 floors cut off, on 1 separate pieces of ground, and 6 with no room
+  to stand, y 86 to 137
+- [ ] `u.clE419h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 86 to 137
+- [ ] `u.clE427h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
   to stand, y 86 to 136
-- [ ] `u.clE419h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
-  to stand, y 86 to 133
-- [ ] `u.beach`: 5 floors cut off, on 2 separate pieces of ground, y 112 to 112
-- [ ] `u.clW31h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 11 to 63
-- [ ] `u.clW33h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 27 to 67
-- [ ] `u.clW34h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 26 to 65
-- [ ] `u.clW35h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 27 to 65
-- [ ] `u.clW36h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 26 to 68
-- [ ] `u.clW37h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 26 to 68
-- [ ] `u.clW38h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 21 to 60
-- [ ] `u.clW45h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 101 to 140
-- [ ] `u.clE34h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 30 to 65
-- [ ] `u.clE35h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+- [ ] `u.clE428h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 86 to 134
+- [ ] `u.clE431h`: 0 floors cut off, on 0 separate pieces of ground, and 7 with no room
+  to stand, y 86 to 137
+- [ ] `u.sevenstair`: 6 floors cut off, on 6 separate pieces of ground, y 24 to 40
+- [ ] `u.clW32h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 26 to 66
+- [ ] `u.clW35h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 26 to 67
+- [ ] `u.clW37h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 27 to 68
+- [ ] `u.clW319h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 6 to 64
+- [ ] `u.clW328h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 26 to 67
+- [ ] `u.clW333h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 29 to 67
+- [ ] `u.clW421h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 85 to 137
+- [ ] `u.clW426h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 93 to 138
+- [ ] `u.clW51h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 156 to 191
+- [ ] `u.clE34h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 30 to 71
+- [ ] `u.clE311h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 27 to 71
+- [ ] `u.clE322h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 16 to 72
+- [ ] `u.clE323h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 11 to 65
+- [ ] `u.clE325h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 8 to 68
+- [ ] `u.clE334h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
   to stand, y 29 to 64
-- [ ] `u.clE323h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
-  to stand, y 26 to 65
+- [ ] `u.clE338h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 6 to 67
+- [ ] `u.clE44h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 86 to 132
+- [ ] `u.clE46h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 86 to 131
+- [ ] `u.clE48h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 86 to 138
+- [ ] `u.clE49h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 86 to 130
+- [ ] `u.clE415h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 93 to 131
+- [ ] `u.clE515h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 151 to 192
+- [ ] `u.clE516h`: 0 floors cut off, on 0 separate pieces of ground, and 6 with no room
+  to stand, y 151 to 193
+- [ ] `u.beach`: 5 floors cut off, on 2 separate pieces of ground, y 112 to 112
+- [ ] `u.clW33h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 26 to 60
+- [ ] `u.clW38h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 35 to 65
+- [ ] `u.clW39h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 24 to 63
+- [ ] `u.clW318h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 6 to 62
+- [ ] `u.clW321h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 30 to 66
+- [ ] `u.clW332h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 26 to 59
+- [ ] `u.clW334h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 29 to 62
+- [ ] `u.clW45h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 101 to 139
+- [ ] `u.clW52h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 156 to 190
+- [ ] `u.clW56h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 156 to 190
+- [ ] `u.clW59h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 156 to 193
+- [ ] `u.clE319h`: 2 floors cut off, on 2 separate pieces of ground, and 3 with no room
+  to stand, y 6 to 68
+- [ ] `u.clE331h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 40 to 70
+- [ ] `u.clE332h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 40 to 73
+- [ ] `u.clE414h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 93 to 134
+- [ ] `u.clE417h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 101 to 138
+- [ ] `u.clE514h`: 0 floors cut off, on 0 separate pieces of ground, and 5 with no room
+  to stand, y 167 to 198
 
-**Streets with less than 1.2 m left** (2)
+**Streets with less than 1.2 m left** (4)
 
-- [ ] `rise.Egorge4.0.0.st_l1` and 5 more at (167, 83, -104): 0.0 of 2 m left beside
-  `u.E4f4.2.0.homes`
+- [ ] `rise.Egorge4.0.2.st_l3` and 8 more at (169, 121, -105): 0.0 of 5 m left beside
+  `u.E4f4.2.4.homes`
+- [ ] `u.way.carp2` at (-173, 66, -46): 0.0 of 2 m left beside `rise.Wbowl3.1.3.homes`
 - [ ] `u.ledgeN4` at (-156, 56, -72): 0.7 of 3 m left beside `arch.post0.-1`
+- [ ] `u.clW45h12.floor` and 1 more at (-178, 101, -172): 0.7 of 5 m left beside
+  `rise.Wgorge4.1.1.st_heel2`
 
-**In space the skeleton keeps** (3)
+**Floors inside the rock, with no room cut** (6)
+
+- [ ] `u.clW422h2.floor` at (-236, 90, 30): up to 3.0 m in
+- [ ] `u.clW422h0.floor` at (-235, 81, 30): up to 3.0 m in
+- [ ] `u.clE46h0.floor` at (233, 86, 28): up to 3.0 m in
+- [ ] `u.clE46h1.floor` at (233, 96, 28): up to 3.0 m in
+- [ ] `u.clW322h5.floor` at (-218, 43, 44): up to 3.0 m in
+- [ ] `u.clW322h0.floor` at (-216, 6, 46): up to 2.8 m in
+
+**In space the skeleton keeps** (1)
 
 - [ ] `u.carp.0.0.pier` at (-177, 9, -40): 4.0 m into W gate
-- [ ] `u.seven6` at (199, 18, -5): 1.7 m into the station and its forecourt
-- [ ] `u.footbridge.foot` at (234, 144, -89): 0.7 m into cable top
 
-**Tested kinder than drawn: deeper, bigger, stronger or lighter** (6)
+**Tested kinder than drawn: deeper, bigger, stronger or lighter** (7)
 
-- [ ] `u.new`, `N`: 494 pieces, lighter, weight set by hand 0.84 times. Such as
-  `u.new.5.9`
-- [ ] `u.vpath`, `vpath`: 26 pieces, stronger: looks like timber, tested as rc 1.34
-  times. Such as `u.vpath20`
-- [ ] `u.carp`, `arch`: 25 pieces, lighter 0.44 times. Such as `u.carp.3.4.arch`
-- [ ] `u.E4f`, `arch`: 17 pieces, lighter 0.85 times. Such as `u.E4f4.0.2.arch`
+- [ ] `u.E4f`, `arch`: 13 pieces, lighter 0.83 times. Such as `u.E4f4.1.4.arch`
+- [ ] `u.way`, `carp`: 2 pieces, lighter, weight set by hand 0.90 times. Such as
+  `u.way.carp2`
 - [ ] `u.studio`, `stage`: 1 pieces, lighter, weight set by hand 0.42 times. Such as
   `u.studio.stage`
+- [ ] `u.carp`, `arch`: 1 pieces, lighter 0.96 times. Such as `u.carp.2.1.arch`
 - [ ] `u.richA`, `core`: 1 pieces, stronger: looks like timber, tested as rc 1.34 times.
   Such as `u.richA.core1`
+- [ ] `u.way`, `w`: 1 pieces, lighter, weight set by hand 0.90 times. Such as `u.way.w5`
+- [ ] `u.way`, `beach`: 1 pieces, lighter, weight set by hand 0.90 times. Such as
+  `u.way.beach`
+
+**Only painted, but over 3 m: make it a measured piece, or take it away. 3364 in all,
+the largest** (12)
+
+- [ ] 43 x 0.3 x 33 m at (-193, 84, -40), surface 3
+- [ ] 42 x 0.3 x 32 m at (-193, 79, -40), surface 3
+- [ ] 42 x 0.3 x 32 m at (-193, 85, -40), surface 3
+- [ ] 41 x 0.3 x 31 m at (-193, 80, -40), surface 3
+- [ ] 40 x 0.3 x 31 m at (-193, 85, -40), surface 3
+- [ ] 39 x 0.3 x 30 m at (-193, 85, -40), surface 3
+- [ ] 37 x 0.4 x 29 m at (-205, 112, -201), surface 13
+- [ ] 37 x 0.3 x 28 m at (-193, 92, -40), surface 3
+- [ ] 36 x 0.3 x 27 m at (-193, 88, -40), surface 3
+- [ ] 36 x 0.3 x 27 m at (-193, 93, -40), surface 3
+- [ ] 35 x 0.3 x 26 m at (-193, 88, -40), surface 3
+- [ ] 34 x 0.3 x 26 m at (-193, 93, -40), surface 3
+
+**Hangs or spans over 20 m, and has no street name** (1)
+
+- [ ] `u.richC.deck` (1), `u.cloudbridge` (1), `u.footbridge.a` (1), `u.footbridge.b`
+  (1)
 
 **Gaps on foot, the ones that bring most first** (20)
 
-- [ ] `u.clW54s.13` at (-222, 198, -142): 1.5 m along and +0.4 m up to `u.clW54s.15`;
-  joins 98 floors
-- [ ] `u.clW54s.12` at (-222, 193, -144): 1.5 m along and +2.2 m up to `u.clW54s.13`;
-  joins 97 floors
-- [ ] `u.clW54s.11` at (-222, 190, -146): 0.7 m along and +1.1 m up to `u.clW54s.12`;
-  joins 96 floors
-- [ ] `u.laststair.f3.0` at (-218, 190, -145): 2.5 m along and +0.1 m up to
-  `u.clW54s.11`; joins 94 floors
-- [ ] `u.vplank145.1120.0` at (-180, 146, -111): 5.5 m along and +1.4 m up to `u.fan
-  row15`; joins 65 floors
-- [ ] `u.vplank145.1128.0` at (-178, 146, -105): 5.6 m along and -0.1 m up to
-  `u.vplank145.1120.0`; joins 64 floors
-- [ ] `u.vplank139.1123.0` at (-178, 140, -105): 0.5 m along and +6.2 m up to
-  `u.vplank145.1128.0`; joins 63 floors
-- [ ] `u.vplank139.1138.0` at (-181, 140, -94): 7.0 m along and +0.1 m up to
-  `u.vplank139.1130.0`; joins 61 floors
-- [ ] `u.vplank133.1141.0` at (-182, 134, -92): 1.1 m along and +5.8 m up to
-  `u.vplank139.1138.2`; joins 54 floors
-- [ ] `u.laststair.flight5` at (-207, 204, -132): 0.0 m along and -3.1 m up to
-  `u.laststair.flight4`; joins 49 floors
-- [ ] `u.vplank127.1140.0` at (-182, 128, -92): 0.5 m along and +5.7 m up to
-  `u.vplank133.1141.0`; joins 44 floors
-- [ ] `u.vplank127.1131.1` at (-180, 127, -98): 5.0 m along and +0.0 m up to
-  `u.vplank127.1140.0`; joins 42 floors
-- [ ] `u.vplank120.1136.0` at (-178, 121, -98): 2.0 m along and +5.7 m up to
-  `u.vplank127.1131.0`; joins 39 floors
-- [ ] `u.laststair.f5.2` at (-195, 212, -128): 0.0 m along and -3.1 m up to
-  `u.laststair.flight5`; joins 39 floors
-- [ ] `u.laststair.flight3` at (-194, 188, -128): 0.0 m along and +3.1 m up to
-  `u.laststair.f3.2`; joins 32 floors
-- [ ] `u.gardenA.f1.body` at (235, 162, -122): 12.0 m along and -13.9 m up to `u.kite
-  row12`; joins 31 floors
-- [ ] `u.vplank120.1128.0` at (-178, 121, -103): 1.1 m along and +0.1 m up to
-  `u.vplank120.1136.0`; joins 30 floors
-- [ ] `u.vplank83.1118.0` at (-176, 83, -113): 1.0 m along and -2.5 m up to `u.vpath24`;
-  joins 29 floors
-- [ ] `u.vplank120.1121.0` at (-179, 121, -110): 6.5 m along and +0.0 m up to
-  `u.vplank120.1128.0`; joins 29 floors
-- [ ] `u.vplank114.1116.0` at (-178, 116, -114): 4.0 m along and +5.3 m up to
-  `u.vplank120.1121.0`; joins 28 floors
+- [ ] `u.gold7` at (-138, 73, -181): 0.5 m along and -1.0 m up to
+  `rise.Wgorge3.1.3.st_l5`; joins 610 floors
+- [ ] `u.v65.floor` at (-203, 133, -70): 6.4 m along and +0.9 m up to
+  `rise.Wbowl4.0.3.st_l1`; joins 58 floors
+- [ ] `u.vplank133.1173.0` at (-200, 133, -76): 3.2 m along and +0.1 m up to
+  `u.v65.floor`; joins 57 floors
+- [ ] `u.vplank133.1166.0` at (-192, 133, -78): 3.5 m along and +0.0 m up to
+  `u.v57.floor`; joins 55 floors
+- [ ] `u.vplank133.1152.3` at (-190, 133, -81): 1.8 m along and +0.1 m up to
+  `u.v60.floor`; joins 53 floors
+- [ ] `u.v46.floor` at (-202, 108, -70): 6.4 m along and +0.9 m up to
+  `rise.Wbowl4.0.1.st_l5`; joins 44 floors
+- [ ] `u.vplank108.1170.1` at (-198, 108, -76): 3.2 m along and +0.1 m up to
+  `u.v46.floor`; joins 43 floors
+- [ ] `u.vplank108.1151.5` at (-191, 108, -80): 2.5 m along and +0.0 m up to
+  `u.vplank108.1170.0`; joins 40 floors
+- [ ] `u.vstair.13` at (-178, 129, -126): 1.5 m along and +4.4 m up to `u.vstair.15`;
+  joins 35 floors
+- [ ] `u.v45.floor` at (-202, 90, -68): 5.7 m along and +0.9 m up to
+  `rise.Wbowl4.0.0.st_l5`; joins 33 floors
+- [ ] `u.vplank89.1172.1` at (-200, 90, -72): 1.8 m along and +0.0 m up to
+  `u.v45.floor`; joins 32 floors
+- [ ] `u.gardenA.f1.body` at (235, 162, -144): 0.5 m along and -16.2 m up to `u.kite
+  row27`; joins 31 floors
+- [ ] `u.v31.floor` at (-194, 90, -76): 0.7 m along and -0.1 m up to
+  `u.vplank89.1172.0`; joins 30 floors
+- [ ] `u.vpath3` at (-174, 76, -143): 0.5 m along and -0.8 m up to `u.gold12`; joins 29
+  floors
+- [ ] `u.vplank145.1108.1` at (-180, 146, -118): 0.5 m along and +2.1 m up to `u.fan
+  row15`; joins 29 floors
+- [ ] `u.vplank89.1156.3` at (-191, 90, -78): 2.2 m along and +0.1 m up to
+  `u.v31.floor`; joins 29 floors
+- [ ] `u.clW331s.0` at (-238, 4, 140): 1.0 m along and -1.5 m up to `zero.W49`; joins 28
+  floors
+- [ ] `u.clW331s.1` at (-238, 6, 144): 1.1 m along and -0.9 m up to `u.clW331s.0`; joins
+  27 floors
+- [ ] `u.vpath6` at (-175, 77, -144): 1.0 m along and -0.2 m up to `u.vpath3`; joins 27
+  floors
+- [ ] `u.E4f4.2.1.street` at (162, 88, -99): 1.1 m along and -2.1 m up to
+  `rise.Egorge4.0.0.st_l2`; joins 26 floors
 
 <!-- end of lists -->
 
