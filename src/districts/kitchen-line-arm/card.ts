@@ -19,6 +19,7 @@ const spot = (along: number, out: number, turned: number): Mark => { const p = b
 export const card: Card = {
   id: 'kitchen-line-arm', partOf: 'kitchen-line', number: 3, name: 'Kitchen Line',
   box: { min: { x: -204, y: 248, z: 20 }, max: { x: -168, y: 270, z: 90 } },
+  walk: [{ min: { x: -203, y: 247, z: 18 }, max: { x: -170, y: 262, z: 89 } }],
   ways: [
     { at: { x: -183.4, y: FOOT, z: 18 }, facing: 2.75, wide: 8, high: 5, to: 'kitchen-line' }, { at: { x: -191.5, y: FOOT, z: 38 }, facing: -0.35, wide: 8, high: 5, to: 'west-market' },
     // (the two openings in the walk's railing)
@@ -26,6 +27,6 @@ export const card: Card = {
   ],
   spots: {
     /** where he gets up after he was beaten: on the walk, before the first tables */ rise: spot(6, 2.4, 0), /** the long tables: something to eat */ tables: spot(20, 11.5, 1.57), camp: spot(59, 12, 3.14), side: spot(29, 7, -1.57),
-    view: spot(46, 19, 1.57), activity: spot(28, 15, 0),
+    view: spot(50.5, 19, 1.57), activity: spot(28, 15, 0),
   },
 };

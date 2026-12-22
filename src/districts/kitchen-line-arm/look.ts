@@ -1,9 +1,9 @@
 // What the long tables look like: rows of cooks across the terrace, back to back, with round tables between them and lanterns
 // over them on posts.
-import { openProps, type PropName } from '../../look/catalogue/catalogue';
+import { openProps, PROPS, type PropFacts, type PropName } from '../../look/catalogue/catalogue';
 import { openKitchen, type KitchenName } from '../../look/catalogue/kitchen-line';
 import { openStreet } from '../../look/catalogue/red-door';
-import { openStation, type StationName } from '../../look/catalogue/station';
+import { openStation, STATION, type StationName } from '../../look/catalogue/station';
 import type { Block } from '../../look/kit/block';
 import type { V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
@@ -45,19 +45,23 @@ function also(b: Block): void {
   for (let s = 0; s < 62; s += 6) { const p = beside(s, EDGE + 0.5), q = beside(s + 5.6, EDGE + 0.5), l = Math.hypot(q.x - p.x, q.z - p.z); b.walls.at([(p.x + q.x) / 2, TERRACE, (p.z + q.z) / 2], Math.atan2(-(q.z - p.z), q.x - p.x) * DEG, () => b.walls.box([-l / 2, 0, -0.22], [l / 2, 0.52, 0.22], WALL, { bevel: 0.04 })); }
 }
 
+/** carts, bins, and what one sits on or walks round: name, metres along the walk and to the valley's side, and its turn. All of it is in his way */
+const CARTS: readonly (readonly [PropName, number, number, number])[] = [['noodle-cart', 6.5, 12, -90], ['tea-cart', 6.5, 16, -90], ['dumpling-stall', 9.5, 14, 180], ['bin', 11, 6.6, -90], ['bin', 51, 6.6, -90]];
+const SEATS: readonly (readonly [StationName, number, number, number])[] = [['station-bench', 3.4, 7, -90], ['station-bench', 5.8, 7, -90], ['news-stand', 1.2, 13, 0], ['platform-cart', 3.5, 11.6, 60], ...[16, 27, 37, 47, 57].map((s, i) => [i % 2 ? 'stone-bench' : 'station-bench', s, EDGE - 0.6, -90] as const)];
 export async function load({ phone }: Asked): Promise<Looks> {
   const { look, things, solids, lamps } = streetLook(PLAN, also), all = [...things], floor = new Paving(), stood = new Stood(), way = [[-183.4, 18], ...WALK.slice(0, 3)] as const;
-  look.wet = floor.shape; floor.strip(way, 5.7, 5.6, FOOT); floor.quad([[-192.5, 25], [-184, 25], [-184, 16], [-192.5, 16]], FOOT); for (let s = 0; s < 63; s += 7) { const e = s + 7, c = ([[s, 5.6], [s, EDGE + 1], [e, EDGE + 1], [e, 5.6]] as const).map(([a, o]) => { const p = beside(a, o); return [p.x, p.z] as const; }); floor.quad([...c].reverse(), TERRACE + 0.02); }
+  look.wet = floor.shape; floor.strip(way, 5.7, 5.6, FOOT); /* and along the terrace what lies between West Market's railing, 3.8 m from the walk's middle, and the tables: the road itself is his */ floor.strip(WALK.slice(2, 8), 4.1, -3.8, FOOT); floor.strip(WALK.slice(2, 8), 5.7, -4.1, TERRACE + 0.02); floor.quad([[-192.5, 25], [-184, 25], [-184, 16], [-192.5, 16]], FOOT); for (let s = 0; s < 63; s += 7) { const e = s + 7, c = ([[s, 5.6], [s, EDGE + 1], [e, EDGE + 1], [e, 5.6]] as const).map(([a, o]) => { const p = beside(a, o); return [p.x, p.z] as const; }); floor.quad([...c].reverse(), TERRACE + 0.02); }
   if (typeof document !== 'undefined') {
     const [kitchen, market, street, station] = await Promise.all([openKitchen(), openProps(), openStreet(), openStation()]), row = (along: number): string => `row ${Math.min(4, Math.max(0, Math.floor((along - 9) / 10)))}`;
     for (const s of STANDS) { s.cooks.forEach((name, i) => { const n = s.cooks.length, rail = name === 'wok-rail'; stood.put(row(s.along), kitchen, name, out(s, (i - (n - 1) / 2) * (s.wide / n), rail ? 0.1 : 0.5, rail ? 1.5 : 0.76), s.turn, { dirt: 0.6 }); }); if (s.seed % 2) stood.put(row(s.along), kitchen, 'barrel-stove', out(s, -s.wide / 2 - 0.6, 0.5), s.turn, { dirt: 0.7 }); }
     for (const q of TABLES) { stood.put(row(q.along), street, 'round-table', [q.x, TERRACE + 0.02, q.z], q.seed * 31); for (const [x, z, a] of stoolsOf(q)) stood.put(row(q.along), market, 'stool', [x, TERRACE + 0.02, z], a * DEG); }
-    const put = (name: PropName, s: number, o: number, turn: number): void => { const p = beside(s, o); stood.put(row(s), market, name, [p.x, TERRACE + 0.02, p.z], p.turn * DEG + turn); }; put('noodle-cart', 6.5, 12, -90); put('tea-cart', 6.5, 16, -90); put('dumpling-stall', 9.5, 14, 180); put('bin', 11, 6.6, -90); put('bin', 51, 6.6, -90);
-    const stop = (name: StationName, s: number, o: number, turn: number): void => { const p = beside(s, o); stood.put(row(s), station, name, [p.x, TERRACE + 0.02, p.z], p.turn * DEG + turn); }; stop('station-bench', 3.4, 7, -90); stop('station-bench', 5.8, 7, -90); stop('news-stand', 1.2, 13, 0); stop('platform-cart', 3.5, 11.6, 60); for (const [i, s] of [16, 27, 37, 47, 57].entries()) stop(i % 2 ? 'stone-bench' : 'station-bench', s, EDGE - 0.6, -90);
+    for (const [name, s, o, turn] of CARTS) { const p = beside(s, o); stood.put(row(s), market, name, [p.x, TERRACE + 0.02, p.z], p.turn * DEG + turn); }
+    for (const [name, s, o, turn] of SEATS) { const p = beside(s, o); stood.put(row(s), station, name, [p.x, TERRACE + 0.02, p.z], p.turn * DEG + turn); }
     all.push(stood.done());
   }
   const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number, turn: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot: { x: number; y: number; z: number; w: number }; tone: 'wall' } => ({ x, y, z, hx, hy, hz, rot: { x: 0, y: Math.sin(turn / 2), z: 0, w: Math.cos(turn / 2) }, tone: 'wall' });
-  const own = [
+  const loose = ([[CARTS, PROPS], [SEATS, STATION]] as const).flatMap(([all, facts]) => all.map(([name, s, o, turn]) => { const p = beside(s, o), [wide, high, deep] = (facts as Readonly<Record<string, PropFacts>>)[name]!.size; return box(p.x, TERRACE + high! / 2, p.z, wide! / 2, high! / 2, deep! / 2, p.turn + turn / DEG); }));
+  const own = [ ...loose,
     box(-191.2, FOOT + 4.6, 19.2, 3.7, 4.6, 1.3, Math.atan2(6.4, 3.7)),
     ...STANDS.map((s) => { const [x, , z] = out(s, 0, 0.5); return box(x, TERRACE + 0.5, z, s.wide / 2, 0.5, 0.5, s.turn / DEG); }), ...TABLES.map((q) => box(q.x, TERRACE + 0.4, q.z, 0.36, 0.4, 0.36, 0)),
     ...FRONTS.map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz); return box((f.left[0] + f.right[0]) / 2 + dz / l * 1.8, (FOOT + f.top) / 2, (f.left[1] + f.right[1]) / 2 - dx / l * 1.8, l / 2, (f.top - FOOT) / 2, 1.8, Math.atan2(-dz, dx)); }),

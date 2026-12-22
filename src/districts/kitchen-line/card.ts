@@ -19,7 +19,9 @@ const roof = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 269.
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: FOOT + 0.04, z }, facing });
 export const card: Card = {
   id: 'kitchen-line', number: 3, name: 'Kitchen Line',
-  box: { min: { x: -200, y: 248, z: -56 }, max: { x: -150, y: 290, z: 28 } },
+  box: { min: { x: -200, y: 248, z: -56 }, max: { x: -136, y: 290, z: 28 } },
+  // the street with its roofs, from the cliff's edge in the north to the long tables
+  walk: [{ min: { x: -198, y: 247, z: -52 }, max: { x: -136.5, y: 284, z: 28 } }], stops: { stop: 'Kitchen Line' },
   // the city's plain blocks and what it hangs on them: all four are built anew here, side by side, and so is the gate's middle
   covers: [
     { min: { x: -166, y: 249, z: -22 }, max: { x: -150, y: 276, z: -2 } }, { min: { x: -178, y: 249, z: -22 }, max: { x: -160, y: 276, z: -2 } }, { min: { x: -177.2, y: 249, z: 1 }, max: { x: -160, y: 276, z: 20 } },
@@ -29,6 +31,8 @@ export const card: Card = {
     // and the tall house and the high trestle's legs at the northern end
     { min: { x: -178, y: 249.95, z: -64 }, max: { x: -160.5, y: 342, z: -38 } }, { min: { x: -160.5, y: 249.6, z: -78 }, max: { x: -131, y: 336.5, z: -44 } },
   ],
+  // (bicycle racks of the city's: nobody would see them, and everybody would walk into them)
+  unpainted: ([[-179.6, 250, -35.3], [-181.3, 250, -30.1], [-182.3, 250.3, -26.6], [-182.6, 250.3, -24.9], [-179.6, 269.3, -35.2], [-180.9, 269.3, -30.8]] as const).map(([x, y, z]) => ({ min: { x: x - 0.7, y: y - 0.1, z: z - 0.7 }, max: { x: x + 0.7, y: y + 1.2, z: z + 0.7 } })),
   ways: [
     // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
     { at: { x: -142.6, y: FOOT, z: -51.2 }, facing: 2.74, wide: 9, high: 5, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 4, high: 4, to: 'coffin-row' }, { at: { x: -183.4, y: FOOT, z: 18 }, facing: -0.39, wide: 8, high: 5, to: 'kitchen-line-arm' },
@@ -36,7 +40,7 @@ export const card: Card = {
   spots: {
     start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
     /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-146, -40, -1.1), 'from the tables': spot(-190.4, 35, 2.8),
-    food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** in the yard, between the stalls' backs and the cooks' houses */ camp: spot(-175.2, -27.5, 1.1), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
+    food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** where the lane bends to the long tables: 6 x 5 m of free floor */ camp: spot(-183, 16.8, 2.7), /** at the northern end, under the high trestle: 7 x 6 m */ elite: spot(-151, -37.2, -0.86), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
     view: spot(-158.5, -26, 2.1), /** the kitchens on the roofs, under the rails, and the lift for bowls */ roof: roof(-165.4, -9, 0), lift: roof(-165.6, -7, 0),
     /** six places for something hidden: behind the roof's cistern, on the row's roof, under the high trestle, behind the last cook, in the lane by the station, at the gate's foot */
     'find 1': roof(-172, -8, 1.2), 'find 2': roof(-165.6, 14.6, 3.1), 'find 3': spot(-153, -51.6, 0.5), 'find 4': spot(-175.1, -36.2, 0.9), 'find 5': spot(-188.2, -4.8, 0), 'find 6': spot(-161.9, -6.9, -1.2),
