@@ -127,15 +127,16 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   events: [{ t: LANDS, do: 'zhen lands' }, { t: HELMET, do: 'ho is safe' }, { t: 10.7, do: 'talk', with: 'm01-both-hands' }],
 
   shots: [
-    // 1. an empty ring, and a hand that shuts on air
-    { t: 0, name: 'the empty ring', frame: ['ho:belt', 'hero:handL', 'ho:chest', 'hero:chest'], az: 14, el: 5, fov: 30, fill: 0.66, track: 5, push: 0.94, tall: { frame: ['ho:belt', 'hero:handL'], fov: 34, fill: 0.62 } },
-    // 2. she comes down out of the top of the picture; the edge and the drop are at its foot
-    { t: LANDING, name: 'the landing', frame: [[LIP, 2.3, Z], [LIP + 0.2, -0.5, Z], [0.9, 0.9, Z], [LIP + 1.1, 0.9, Z]], az: 26, el: 9, fov: 34, fill: 0.84, push: 0.88, track: 0, tall: { frame: [[LIP, 2.4, Z], [LIP, -0.6, Z], [LIP - 1.15, 0.9, Z], [LIP + 0.95, 0.9, Z]], fov: 46, fill: 0.84 } },
-    // 2b. her hand takes his shirt
-    { t: FIST, name: 'the collar', frame: ['ho:collar', 'ho:top', 'zhen:brow'], az: -32, el: 20, fov: 26, fill: 0.62, push: 0.9, track: 9, tall: { fov: 40, fill: 0.72 } },
-    { t: WEIGHT, name: 'his weight', frame: [[LIP, 2, Z], [LIP + 0.2, -0.3, Z], [0.9, 0.9, Z], [LIP + 0.9, 0.9, Z]], az: 26, el: 9, fov: 32, fill: 0.84, push: 0.9, track: 0, tall: { frame: [[LIP, 2, Z], [LIP, -0.4, Z], [LIP - 1.2, 0.9, Z], [LIP + 0.8, 0.9, Z]], fov: 44, fill: 0.84 } },
-    // 3. she sets him on his feet
-    { t: HELMET, name: 'the helmet', frame: ['zhen:top', 'zhen:hips', 'ho:top', 'ho:hips'], az: 131, el: 3, fov: 28, fill: 0.7, push: 0.93, track: 3, tall: { fov: 36, fill: 0.7 } },
+    // 1. an empty ring, and a hand that shuts on air: both of them whole from hat to belt, to the last
+    { t: 0, name: 'the empty ring', frame: ['ho:top', 'ho:belt', 'hero:handL', 'hero:chest'], az: 14, el: 5, fov: 30, fill: 0.8, track: 5, tall: { frame: ['ho:top', 'ho:belt', 'hero:handL', 'hero:head'], fov: 58, fill: 0.76 } },
+    // 2. she comes down out of the top of the picture; the edge and the drop are at its foot. From over the roof and close: the beams of the pylon she steps off
+    // go by between the edge and a lens further out, and hid her as she fell
+    { t: LANDING, name: 'the landing', frame: [[LIP, 2.3, Z], [LIP + 0.2, -0.5, Z], [0.9, 0.9, Z], [LIP + 1.1, 0.9, Z]], az: -8, el: -4, fov: 50, fill: 0.84, push: 0.88, track: 0, tall: { frame: [[LIP, 2.4, Z], [LIP, -0.6, Z], [LIP - 1.15, 0.9, Z], [LIP + 0.95, 0.9, Z]], az: -22, el: 5, fov: 54, fill: 0.84 } },
+    // 2b. her hand takes his shirt: her face, her arm, and him at the end of it
+    { t: FIST, name: 'the collar', frame: ['ho:collar', 'ho:top', 'zhen:top', 'zhen:chest'], az: -2, el: 12, fov: 24, fill: 0.8, push: 0.95, track: 9, tall: { fov: 36, fill: 0.86 } },
+    { t: WEIGHT, name: 'his weight', frame: [[LIP, 2, Z], [LIP + 0.2, -0.3, Z], [0.9, 0.9, Z], [LIP + 0.9, 0.9, Z]], az: 14, el: 9, fov: 32, fill: 0.84, push: 0.9, track: 0, tall: { frame: ['hero:top', 'hero:hips', 'ho:top', 'ho:feet'], fov: 40, fill: 0.84 } },
+    // 3. she sets him on his feet. Past the two of them, far off, he still stands with his hand out
+    { t: HELMET, name: 'the helmet', frame: ['zhen:top', 'zhen:hips', 'ho:top', 'ho:hips'], az: 150, el: 3, fov: 28, fill: 0.7, push: 0.93, track: 3, tall: { fov: 36, fill: 0.7 } },
     // 4. behind him. She turns round, and the two of them stand there: the one shot that takes its time (3.5 s), and it is her face that it is for: from far off, so that he is not so much larger than she is
     { t: TURN, name: 'she turns', frame: ['hero:top', 'hero:chest', 'zhen:top', 'zhen:hips'], az: 9, el: 3, fov: 12, fill: 0.86, push: 0.92, track: 4, follow: { who: 'hero', into: [2.7, 3.55] }, tall: { fov: 20, fill: 0.76 } },
   ],
