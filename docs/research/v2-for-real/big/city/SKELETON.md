@@ -396,14 +396,26 @@ bridges and the spur bridges to the bridges helper.
 
 **How much more wind until something falls.** 1.0 is the full typhoon.
 
-| Part                 | 1.0 | 1.0 small | 1.2 small | 1.5 | 2 x load |
-|----------------------|----:|----------:|----------:|----:|---------:|
-| Start hall           |   0 |         0 |         0 |  45 |  not run |
-| Main tower alone     |   0 |         0 |         0 |   0 |        0 |
-| Dam and ferry house  |   0 |         0 |         0 |   0 |  not run |
+| Part                 | 1.0 big | 1.0 small    | 1.5 big | 2 x load, big |
+|----------------------|--------:|-------------:|--------:|--------------:|
+| Start hall           |       0 |   **11,693** |      45 |       not run |
+|                      |         |    of 11,737 |         |               |
+| Main tower alone     |       0 |  0 of 23,755 |       0 |             0 |
+| Dam and ferry house  |       0 | to be redone |       0 |       not run |
 
-"Small" is the same part cut into small blocks. In the dam a few joints crack although
-nothing falls, and the lake is still missing there. So the dam is not ready to lock.
+**A part stands only when small blocks have run too.** A big block is stiff and hides
+what bends inside it. With big blocks a run says "not proved".
+
+**Small runs before 22 December, 05:50 count for nothing.** They set every block to 6 m,
+also those that were already 1 m, so some pieces became coarser. The start hall looked
+sound in one of them (4,270 blocks) and is not. Now a small run uses 3 m on everything
+that carries and 4 m in whole buildings, a block can only shrink, and the run prints
+both counts and stops if any piece became coarser.
+
+**A pinned foot in small blocks.** A pad up to 8 m long under a pinned foot stays one
+block, because four blocks turn one pin into a clamp. Every run names these pads, and
+each kind needs a sum by hand for bending and punching. Fixed feet are cut up like
+everything else. This holds for all lanes.
 
 A run that is cut off at its round limit now stops without a count.
 
@@ -470,8 +482,9 @@ tongue only grazed the column they stand on.
 3,543 blocks. Walls fitted between the columns tore along the seam from plain weight,
 three times. One version passed in big blocks and fell completely in small ones.
 
-**How close it is.** The hardest spot is at 83% of breaking at normal load and 97% at
-1.2 times the wind. The tester also tries the crowd on one half only, eight ways.
+**It does not stand yet.** In big blocks nothing falls and the hardest spot is at 83%. In
+small ones the walls of floors 3 to 6 shear and the whole hall follows. The tester also
+tries the crowd on one half only, eight ways.
 
 **A beam end by hand.** A bare frame with a textbook answer, end moment in kNm:
 
@@ -520,7 +533,7 @@ wrong, in the order it was found:
   was a plain box, so it hung there like a drawer. A home is now two boxes, and the back
   one is wider. This goes for all four towers.
 - **The deeper foundation beside the station hall was drawn up into the ring foundation.**
-  It now ends below it, at -192. Big blocks hid this: they gave 0 while small blocks
+  It now ends below it, at -192. Big blocks hid this: they gave 0 while smaller ones
   lost 7,467 of 9,178.
 - **The ring floor at -198 had no support at its rim** and hung on the columns like the
   cap of a mushroom. Now it lies on a ledge cut in the rock, and on the columns, which

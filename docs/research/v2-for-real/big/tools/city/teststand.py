@@ -256,16 +256,38 @@ def touching(d,c):
         if y.startswith('rock:'): x,y=y,x
         if x.startswith('rock:') and not y.startswith(('rock:','cliff.')) and x.split(':')[1]!=y and x.split(':')[1]!=y.rsplit('.jamb',1)[0] and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1
     return n,k
+FINER=dict(foundation=(1,1,1),column=(2,1,2),wall=(1,1,2),retaining=(1,1,2),slab=(1,1,1),beam=(1,2,2),stair=(1,2,2),bridge=(1,2,2),truss=(1,2,2),shell=(1.35,1.35,1.35))      # small blocks, times the fine size: along the piece, up, across
 def fine(d):
-    """FINE=1: no block bigger than about 6 m and at least two through a deep piece's length, whatever cell was asked for"""
+    """FINE=1: small blocks, 3 m on everything that carries (FINE=2 means 2 m), 4 m in whole buildings. A block only ever gets smaller: a piece that asked for less keeps it. Until 22 December this set 6 m for all, which made pieces of 1 m coarser.
+    One exception, the same in every lane: a pad up to 8 m long that carries a pinned foot stays one block. Split, one pin becomes four and holds like a clamp. Such a pad needs its own sum by hand for bending and punching; the run names it."""
+    f=float(os.environ.get('FINE','1')); f=3. if f==1 else f; I={p['id']:p for p in d['pieces']}; whole=set()
+    for j in d['joints']:
+        for a,b in ((j['a'],j['b']),(j['b'],j['a'])):
+            p=I.get(a); q=I.get(b)
+            if j['type']=='pin' and p and q and p['kind']=='foundation' and q['kind']!='ground' and max(p['size'])<=8.: whole.add(a)
     for p in d['pieces']:
-        if p['kind']=='ground': continue
-        if 'cell' in p or p['kind'] in('foundation','column','wall'): p['cell']=[6,6,6] if p['kind']!='foundation' else [4,4,4]
+        k=p['kind']
+        if k in FINER and p['id'] not in whole:
+            own=p.get('cell',core.KIND[k]['cell']); own=(own,)*3 if isinstance(own,(int,float)) else own; p['cell']=[float(min(o,f*m)) for o,m in zip(own,FINER[k])]
+        elif k=='arch': p['parts']=2*int(p.get('parts',10))
+    fine.whole=sorted(whole); return d
+def blocks(d):
+    """how many blocks the tester makes of every piece"""
+    c=City(json.loads(json.dumps(d)),log=lambda *a:None); return {p['id']:(p['kind'],int(n)) for p,n in zip(c.pieces,np.bincount(c.pc,minlength=len(c.pieces)))}
+def finer(d):
+    """fine(), and the proof that it is finer: both counts for each kind of piece. No result if any piece has fewer blocks than before"""
+    a=blocks(d); d=fine(d); b=blocks(d); n=collections.defaultdict(lambda:[0,0]); less=[]
+    for i,(k,m) in a.items():
+        if k!='ground': n[k][0]+=m; n[k][1]+=b[i][1]; less+=[i] if b[i][1]<m else []
+    print('   SMALL BLOCKS, before and after:',', '.join(f'{k} {x} {y}' for k,(x,y) in sorted(n.items())))
+    if fine.whole: print(f'   KEPT WHOLE under a pin, needs its sum by hand: {len(fine.whole)} {fine.whole[:12]}')
+    if less: raise SystemExit(f'teststand.py: {len(less)} pieces got bigger blocks in the fine run: {less[:8]}. No result')
     return d
 def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     """tester: None for the repaired one, which decides, or the stand module of collapse-fast for a quick look"""
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
-    if os.environ.get('FINE')=='1': d=fine(d)
+    small=os.environ.get('FINE','0') not in ('','0')
+    if small: d=finer(d)
     c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
@@ -275,6 +297,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
     print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
+    if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: a part stands only when small blocks (fine=1) have run too')
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
