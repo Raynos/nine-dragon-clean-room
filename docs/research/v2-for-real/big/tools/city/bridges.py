@@ -40,11 +40,11 @@ def railway(LAN):
     for i in (0,1,2,3,6,7,8,9): P[IX[f'rail.{i}']].setdefault('clear',[]).append(f'rail.{i+1}')
     for i in (0,1,2,3,7,8,9,10): P[IX[f'rail.{i}']]['rho']=round(1.1+24.5*.2/RD,2)      # the steel and the bed of the track, 20 cm of concrete, inside the .5 m that is drawn. In bare steel the empty spans were so light that the storm tipped them on their bearings
     P[IX['rail.0']].setdefault('fix',[]).append('line.endW'); P[IX['rail.10']].setdefault('fix',[]).append('line.endE')
-    for nm,a_,b_ in (('W3',0,1),('W2',1,2),('W1',2,3),('E3',10,9),('E2',9,8),('E1',8,7)):      # under each end of a span two cast shoes, far apart. One is a hinge, the other slides along the track: so the span can neither roll nor pull the shoes apart when the side wind bends it
+    for nm,a_,b_ in (('W3',0,1),('W2',1,2),('W1',2,3),('E3',10,9),('E2',9,8),('E1',8,7)):      # under each end of a span two cast shoes, far apart. One is a hinge, the other a short post with a hinge at both ends: it slides along the track and holds down. So the span can neither roll nor pull the shoes apart when the side wind bends it, and its end can tilt (a flat sliding shoe took 96%)
         x={'W3':-179.,'W2':-146.,'W1':-95.,'E3':186.,'E2':146.,'E1':95.}[nm]; B=P[IX[fr[x](RAIL,RD)]]; B['size']=(B['size'][0],B['size'][1]-.5,B['size'][2]); B['c']=(B['c'][0],B['c'][1]-.25,B['c'][2]); sg=-1 if nm[0]=='W' else 1
         for r,dx in ((a_,sg*.9),(b_,-sg*.9)):
-            for q in (-1,1): add('foundation',f'line.shoe{nm}.{r}.{q}',(x+dx,RAIL-RD-.25,LZ+(-1.9 if q<0 else 2.4)),(1.75,.5,4.2 if q<0 else 3.2),0,on=[B['id']],col=(.17,.10,.08),g=f'line.shoe{nm}.{r}.{q}',strong='steel',fix=[B['id']])
-            R_=P[IX[f'rail.{r}']]; R_['on']=[f'line.shoe{nm}.{r}.{q}' for q in (-1,1)]+[o for o in R_['on'] if o!=B['id']]; R_.setdefault('pin',[]).append(f'line.shoe{nm}.{r}.-1')
+            for q in (-1,1): add('foundation',f'line.shoe{nm}.{r}.{q}',(x+dx,RAIL-RD-.25,LZ+(-1.9 if q<0 else 2.4)),(1.75,.5,4.2) if q<0 else (.6,.5,1.8),0,on=[B['id']],col=(.17,.10,.08),g=f'line.shoe{nm}.{r}.{q}',strong='steel',**{'fix' if q<0 else 'pin':[B['id']]})
+            R_=P[IX[f'rail.{r}']]; R_['on']=[f'line.shoe{nm}.{r}.{q}' for q in (-1,1)]+[o for o in R_['on'] if o!=B['id']]; R_.setdefault('pin',[]).extend(f'line.shoe{nm}.{r}.{q}' for q in (-1,1))
     for n in ('W1','W2','E1'):      # their feet go 3 m deeper into the rock: 4 m sheared under the tall legs in small blocks (147%)
         for q in (-1,1): F_=P[IX[f'line.{n}.foot{q}']]; F_['size']=(F_['size'][0],F_['size'][1]+3.,F_['size'][2]); F_['c']=(F_['c'][0],F_['c'][1]-1.5,F_['c'][2])
     F_=P[IX['line.W2.foot-1']]; F_['c']=(F_['c'][0]-.8,F_['c'][1],F_['c'][2]-.8)      # its south-east corner hung over the cliff, 9% of it. The leg stays where it is
@@ -210,9 +210,21 @@ def hall_on_feet(nm,feet=.3):
         a=math.radians(q['yaw']); c,l=q['c'],q['size'][0]; y=c[1]-q['size'][1]/2; v=-(c[0]-X['c'][0])*math.sin(a)-(c[2]-X['c'][2])*math.cos(a); ids=[q['id'].replace('.hall.','.hall.foot')+f'.{m}' for m in (0,1)]
         for m in (0,1): u=(m-.5)*(l-feet-.3); add('foundation',ids[m],(c[0]+math.cos(a)*u-math.sin(a)*v*.075,y+.15,c[2]-math.sin(a)*u-math.cos(a)*v*.075),(feet,.3,.6),q['yaw'],on=[nm],col=(.17,.10,.08),g=nm,dist=q['dist'],strong='steel',fix=[nm],clear=list(q.get('clear',[])))
         q['size']=(l,q['size'][1]-.3,q['size'][2]); q['c']=(c[0],c[1]+.15,c[2]); q['on']=ids; q['fix']=ids
+FREE_=('O..OOOOOOOOOO','O.OOOOO.OOO..','OOOOOO..OOO..','O...OO...O...','OOOOOOO.OOOOO','O...OO...OO..','O..OOO..OOO..','OO..OO...OO..','OO..OO...OO..','O.OOOOO.OOO..')      # rows from the foot down, 2 m apart, 1.8 m from head to head. A point: homes of the under city hang there (22 December)
+def rock_anchors():
+    """78 strand anchors, 2 MN and 30 m each, level into the face below the arch's east foot 1.1, whose corner stands at the cliff's edge with 267 MN in the storm. Without them the slice of rock in front of the foot must hold together at 0.46 MPa, with them at 0.29 (sum in SKELETON.md). Only their heads show"""
+    f=P[IX['arch.foot1.1']]['c']; n=(-.769,.639); t=(-n[1],n[0]); yw=math.degrees(math.atan2(n[0],n[1])); done=0
+    for r,row in enumerate(FREE_):
+        y=-79.5-2*r
+        for q,ch in enumerate(row):
+            if ch!='O': continue
+            u=-10.8+1.8*q; at=lambda d: (f[0]+d*n[0]+u*t[0],f[2]+d*n[1]+u*t[1]); d=next((d for d in np.arange(0,25,.1) if float(ground(*at(d)))<y),None)
+            if d is None: continue
+            x,z=at(d+.05); dress((x,y,z),(.62,.62,.16),yw,3,(.20,.11,.07)); a,b=at(d+.1),at(d+.42); DR.append((2,(a[0],y,a[1]),(b[0],y,b[1]),.15,3,(.30,.29,.27),0,(),where(x,y,z),None)); done+=1
+    return done
 def great_arch(GAU):
     global AY,ATHRUST
-    AY,ATHRUST=longarch(); keep('Long Arch street',-177,176,ADECK,ADECK+5,AZ-3.2,AZ+3.2)
+    AY,ATHRUST=longarch(); rock_anchors(); keep('Long Arch street',-177,176,ADECK,ADECK+5,AZ-3.2,AZ+3.2)
     j_g=next(j for j in range(1,13) if abs(level(GAU,j,6)-ADECK)<.1); GAU['doors'][(j_g,6)]=(3.,3.6,2.2); a_=2*math.pi*6.5/24; a_=(29.9*math.cos(a_),-140+29.9*math.sin(a_)),(29.9*math.cos(a_),AZ-10.)
     k_g=next(k for k,x in enumerate(ADK) if x>a_[0][0])
     truss('arch to gauge',*a_,ADECK,5.6,2.8,(f'gauge.{j_g-1}.6',f'arch.deck{k_g}'),into=1.8)      # a flat steel span: the deck of the great arch has nothing below it for a stone arch to push on
