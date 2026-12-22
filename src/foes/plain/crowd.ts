@@ -10,6 +10,7 @@ import { FOES } from '../data';
 import { tellProgress, type Foe } from '../foe';
 import { Body, type Doing } from './body';
 import { COURIER, DRESS } from './dress';
+import { figure, HAS, type Figure } from './figure';
 import { Pool } from './pool';
 
 const m = new THREE.Matrix4(), q = new THREE.Quaternion(), a = new THREE.Vector3(), b = new THREE.Vector3(), s = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), NONE = new THREE.Quaternion();
@@ -23,10 +24,12 @@ export class Crowd {
   readonly group = new THREE.Group();
   readonly cloth = new Pool();
   readonly light = new Pool(new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0.92, fog: false }));
-  private readonly bodies = new Map<Foe, Body>();
+  private readonly bodies = new Map<Foe, Figure>();
   private readonly hero = new Body(COURIER);
   private readonly struck = new Map<Foe, number>();
   private hurt = 9;
+  private readonly tint = new THREE.Color();
+  private readonly red = new THREE.Color(0xff3a1e);
   private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false };
   constructor(private readonly fight: Fight) {
     this.group.add(this.cloth.group, this.light.group);
@@ -67,15 +70,15 @@ export class Crowd {
   }
 
   private foe(f: Foe, dt: number, eye: Vec, bars: boolean): void {
-    const { cloth, light, do: d, fight } = this, kind = f.kind.id as string, dress = DRESS[kind];
-    if (!dress) return;
+    const { cloth, light, do: d, fight } = this, kind = f.kind.id as string;
+    if (!HAS(kind)) return;
     let body = this.bodies.get(f);
-    if (!body) this.bodies.set(f, body = new Body(dress));
+    if (!body) this.bodies.set(f, body = figure(kind));
     const since = (this.struck.get(f) ?? 9) + dt, look = f.mind?.look;
     this.struck.set(f, since);
     const c = Math.cos(f.facing), n = Math.sin(f.facing), low = f.st === 'down' || f.st === 'fallen' || f.st === 'dead';
     Object.assign(d, { x: f.pos.x, y: f.pos.y, z: f.pos.z, facing: f.facing, ahead: f.vel.x * n + f.vel.z * c, aside: f.vel.x * c - f.vel.z * n, grounded: f.grounded || low || look?.stance === 'prone',
-      stance: look?.stance && look.stance in dress.stances ? look.stance : 'ready', blow: null, spent: !!look?.spent || f.yielded,
+      stance: look?.stance && (!DRESS[kind] || look.stance in DRESS[kind].stances) ? look.stance : 'ready', blow: null, spent: !!look?.spent || f.yielded,
       reel: low ? 0 : f.st === 'stagger' || f.st === 'broken' ? 0.55 + 0.45 * Math.max(0, 1 - since / 0.3) : Math.max(0, 1 - since / 0.28) * 0.8, lie: low ? (f.st === 'down' ? clamp((FOES.down - f.stT) / 0.5, 0, 1) : 1) : f.st === 'air' ? 0.45 : 0 });
     if (kind === 'shield' && look?.k === 0 && !f.act) d.stance = 'wide';
     const act = f.act;
@@ -95,6 +98,12 @@ export class Crowd {
       const k = clamp(g.t / g.air, 0, 1), left = act ? act.tell.strikeAt - fight.time : 0, lit = k < 1 || Math.sin(18 / Math.max(0.12, left)) > 0;
       const at = { x: g.from.x + (g.to.x - g.from.x) * k, y: g.from.y + (g.to.y + 0.09 - g.from.y) * k + Math.sin(k * Math.PI) * 2.2, z: g.from.z + (g.to.z - g.from.z) * k };
       this.ball(at, 0.17, 0xc2a24a, cloth); this.ball({ ...at, y: at.y + 0.09 }, lit ? 0.12 : 0.05, lit ? 0xff3a1e : 0x5a1208);
+    }
+    // the watcher's lamp: the beam, and the round of light it makes, which reddens as it is getting sure
+    if (look?.spot) {
+      const hot = look.hot ?? 0, hue = this.tint.set(0xfff0b8).lerp(this.red, hot).getHex(), at = look.spot;
+      this.line(body.tip, at, 0.03 + hot * 0.03, hue);
+      for (let i = 0; i < 24; i++) { const u = (i / 24) * Math.PI * 2, v = ((i + 1) / 24) * Math.PI * 2, r = 1.5; this.line({ x: at.x + Math.cos(u) * r, y: at.y + 0.05, z: at.z + Math.sin(u) * r }, { x: at.x + Math.cos(v) * r, y: at.y + 0.05, z: at.z + Math.sin(v) * r }, i / 24 < hot ? 0.13 : 0.06, i / 24 < hot ? 0xff3a1e : hue); }
     }
     // ---- how much of him is left
     if (!bars || !f.awake || !f.alive || f.yielded || f.hp >= f.maxHp) return;
