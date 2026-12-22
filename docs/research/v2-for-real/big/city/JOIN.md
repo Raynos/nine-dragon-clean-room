@@ -1506,6 +1506,16 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | gauge E-102 | 84% in its span, 89% in its landing, | bridges |
 | | 82% in the bracket on the Gauge | |
 | the great arch | falls at just over 1.5 times all loads | bridges, d6a7da11 |
+| high bridge W | 97% on its shoe high.W.shoe1.-1, small | bridges, 796301fd |
+| | blocks, the Gauge as one solid block | |
+| arch to gauge, | halls on a span that bends: nothing falls | bridges; the new |
+| gauge E-102 | when it is cut every 3 m or finer, 96% and | arch to gauge |
+| | 94% used. In blocks of 5.6 to 6 m they fell | isn't on main |
+| | in 6 of 8 and 1 of 4 cuts, because one foot | yet: 992822e3 |
+| | then takes all the bending. If the whole | stood in its own |
+| | city's storm cuts coarser than 3 m and they | cuts only |
+| | fall, that is a fall until a finer run of | |
+| | the same storm shows otherwise | |
 | railway, span 1 | 96% on its shoe line.shoeW2.1.1 | bridges, 77b3cb67 |
 | railway, span 8 | 88% on its shoe line.shoeE2.8.1; 98% | bridges, 77b3cb67 |
 | | when its half is tested alone | |
@@ -1515,6 +1525,9 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | both high | gauge.0.1 95%; gauge.1.0.street.room 94%; | |
 | bridges and the | gauge.out4.11.13.gallery and 12.23.end0 to | |
 | great arch | end2 91%. Storm in big blocks, not in small | |
+| the Red Door | passes the strict test: 0 of 2,734, five | under, 639264f0 |
+| block, both | times shaken, 81% at most, big blocks | |
+| neighbours | | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
 | porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
@@ -1554,8 +1567,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | towers' bridges | | |
 | Foundry, west | 227 of 8,130 fell under the old railway; | under, e41b4b3c |
 | | not run with the new one yet | |
-| the Red Door's | 86 to 88% in five houses, 85% allowed | under, e41b4b3c |
-| neighbours | (strict test) | |
+| the Red Door's | 88% in the wall d.red1.1.0.homesb2, 85% | under, 639264f0 |
+| walls, terrace | allowed there. 0 of 1,083 fell | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
 whether they are gone. Each part was tested
