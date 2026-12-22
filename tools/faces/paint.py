@@ -201,7 +201,7 @@ if person.get('cards') and person['style'] == 'swept':  # fine hairs of its own 
     dim = beside_ * step(.92, .68, gaussian_filter(colour @ [.3, .59, .11], 2) / (tone['front'] @ [.3, .59, .11]))
     dim = gaussian_filter(dim.astype(np.float32), 6)[..., None]
     colour = colour * (1 - dim) + plain * dim
-if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
+if person.get('style') in ('tied', 'back', 'parted', 'short', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
     lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .06
     edge = behind(pos, line)
     if person['style'] == 'tied':  # in fingers, not along a line
@@ -210,7 +210,7 @@ if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the
     scalp = step(0, 12, edge) * ~lug
     if person.get('cards'):  # its own fine hairs make the edge, so the ground darkens late and softly
         fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 9)
-        scalp = .8 * step(7, 34, behind(pos, line) + fingers / fingers.std() * 3) * ~lug
+        scalp = .8 * step(*person.get('ground', [7, 34]), behind(pos, line) + fingers / fingers.std() * 3) * ~lug
     # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
     plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
     dim = lug * np.maximum(step(-12, -24, y), step(12, 20, y)) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
@@ -223,6 +223,8 @@ if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the
     colour = colour * (1 - smear) + plain * smear
 if person.get('style') in ('cropped', 'sides'):  # so short that the painting's own hair is the scalp; ours only where no painting reaches
     scalp = (scalp if person['style'] == 'cropped' else scalp * step(78, 22, y) * step(-92, -104, pos[..., 2])) * (1 - gaussian_filter(known.astype(np.float32), 26))
+if person.get('style') == 'bald':  # nothing grows there, and nothing darkens it
+    scalp = np.zeros_like(scalp)
 scalp = gaussian_filter(scalp.astype(np.float32), 3)
 root = np.array(person.get('root', [.0085, .0068, .0062]), np.float32)
 if person.get('style') in ('cropped', 'sides'):  # the same stubble goes on where no painting reaches: its tone and its grain

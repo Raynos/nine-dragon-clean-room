@@ -167,10 +167,12 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   const glint = mix(texel.g, shade, thread);
   const fibre = mix(mix(texel.b, shade, thread), .7, solid);
   const colour = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
-  const depth = mix(float(.52).add(shade.mul(.48)), .32, fill);
-  const bright = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid);
+  // white hair passes the light on: less dark between the locks, and its fine hairs are white as well
+  const [r, g, b] = look.root ?? [0, 0, 0], pale = Math.max(0, Math.min(1, (r * .3 + g * .59 + b * .11 - .15) / .4));
+  const deep = mix(float(.52).add(shade.mul(.48)), .32, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;
+  const black = mix(value.mul(value).mul(.98).add(.17).mul(depth), .4765, solid), bright = pale ? mix(black, mix(value.mul(.55).add(.38).mul(depth), .75, solid), pale) : black;
   const strand = mix(colour.mul(bright), colour.mul(.41), thread);
-  const fine = vec3(.039, .020, .014).mul(shade.mul(.8).add(.6));
+  const fine = (pale ? mix(vec3(.039, .020, .014), vec3(r, g, b).mul(.62), pale) : vec3(.039, .020, .014)).mul(shade.mul(.8).add(.6));
   const tips = play ? float(0) : smoothstep(.38, .98, strip.y).mul(lock.add(is(10)));
   m.colorNode = mix(mix(strand, fine, baby), fine.mul(1.4), tips);
   m.aoNode = mix(depth, 1, solid.add(baby));

@@ -98,5 +98,14 @@
   "plait": 430
  },
  "hair_height": 6,
- "hair_seed": 21
+ "hair_seed": 21,
+ "ground": [
+  -3,
+  12
+ ],
+ "root": [
+  0.36,
+  0.35,
+  0.33
+ ]
 }
