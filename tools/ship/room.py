@@ -75,15 +75,15 @@ def swapped():
 
 
 def browsers():
-    """{agent-browser's program: the place it was started in}. It leaves its starter, but keeps what ROOM_PLACE said."""
+    """{agent-browser's program: (the place it was started in, or 0; its session)}. It leaves its starter, but keeps what ROOM_PLACE said."""
     home, out = os.path.expanduser('~/.agent-browser'), {}
-    try: pids = [open(os.path.join(home, f)).read().strip() for f in os.listdir(home) if f.endswith('.pid')]
+    try: pids = {open(os.path.join(home, f)).read().strip(): f[:-4] for f in os.listdir(home) if f.endswith('.pid')}
     except OSError: return out
-    pids = [p for p in pids if p.isdigit()]
+    pids = {p: session for p, session in pids.items() if p.isdigit()}
     if not pids: return out
     for line in subprocess.run(['/bin/ps', '-E', '-ww', '-o', 'pid=,command=', '-p', ','.join(pids)], capture_output=True, text=True, errors='replace').stdout.splitlines():
         place = re.search(r' ROOM_PLACE=(\d+)(?: |$)', line)
-        if place: out[int(line.split()[0])] = int(place[1])
+        if 'agent-browser' in line: out[int(line.split()[0])] = (int(place[1]) if place else 0, pids[line.split()[0]])   # (an old number may be somebody else's by now)
     return out
 
 
@@ -112,7 +112,7 @@ def fits(some, ps, mem):
     """(GB free for a new run, and what it is made of)"""
     kids, taken, claimed = {}, set(), 0
     for pid, (up, _) in ps.items(): kids.setdefault(up, []).append(pid)
-    for pid, place in browsers().items(): kids.setdefault(place, []).append(pid)
+    for pid, (place, _) in browsers().items(): kids.setdefault(place, []).append(pid)
     for one in some:
         if one['state'] != 'in': continue
         tree, todo = {one['pid']}, [one['pid']]
@@ -224,14 +224,26 @@ def go_first(pid, why):
     print(f"{one['what']} is first in line now.")
 
 
+def under(pid, top, ps):
+    while pid in ps and pid > 1:
+        if pid == top: return True
+        pid = ps[pid][0]
+    return False
+
+
 def show():
     at = folder()
     with locked(at): ps = programs(); some = entries(at, ps)
-    free, parts = fits(some, ps, footprints()); left = disk(at)
+    mem = footprints(); free, parts = fits(some, ps, mem); left = disk(at)
     print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {DISK}: nobody new gets in' if left < DISK else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
         print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one['came'])) / 60 if one['came'] > 1e6 or one['state'] == 'in' else 0:4.0f} min  {one['kind']:8s} asked {one['gb']:g} GB"
               + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")
+    held = {one['pid'] for one in some if one['state'] == 'in'}
+    for pid, (place, session) in sorted(browsers().items(), key=lambda b: b[1][1]):
+        if place in held or pid not in ps: continue
+        gb = sum(mem.get(p, 0) for p in ps if under(p, pid, ps))
+        if gb >= .3: print(f'  a browser outside the line: session {session}, holds {gb:.1f} GB, process {pid}')
 
 
 def main():
