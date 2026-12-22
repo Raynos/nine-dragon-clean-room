@@ -32,7 +32,7 @@ const from = (s0: number, q0: number, s1: number, q1: number): number => { const
 export const card: Card = {
   ...(OPEN ? { open: true as const } : {}),
   walk: [...strip(spot, -11, 32, .3, 9.5), ...strip(spot, 32, 43, 4.8, 8), ...strip(spot, -23, -11, -3, 11), ...strip(spot, -30, -14, 8, 14), ...strip(spot, -29, -21, -7.2, 8), /* the passage beside the theatre to the lane, and the gap at its other side */ ...strip(spot, -8.5, 0, -18.5, 0.5), ...strip(spot, 23, 29, -6.5, 5), ...strip(inLane, -6, 30, 0, 3)],
-  id: 'red-door', number: 4, name: 'Red Door', box: { min: { x: 138, y: 186, z: -10 }, max: { x: 190, y: 250, z: 74 } }, /* (tools/zone/red-door.mjs) */ covers,
+  id: 'red-door', number: 4, name: 'Red Door', box: { min: { x: 138, y: 186, z: -10 }, max: { x: 190, y: 243, z: 74 } }, /* (over it, at 243.8, lies a hall of Station Road) */ /* (tools/zone/red-door.mjs) */ covers,
   // what lies behind these is not dressed yet: the south steps' end, the tower's far side and the stair down inside it, the back of the neighbour's house from both sides
   ways: [way(42.2, 7.2, SOUTH, 6), way(-29.2, 10, NORTH, 7), { ...way(-26.8, 7.7, DOWN, 2.8), high: 2.6 }, way(-26.4, -7.4, NORTH_EAST, 4), way(-33, -25.2, LANE_END, 6)],
   spots: {
