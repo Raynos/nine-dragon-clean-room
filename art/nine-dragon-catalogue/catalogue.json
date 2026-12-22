@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:55:28.993362+00:00",
+  "updated": "2026-12-22T06:00:56.177384+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2420,10 +2420,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3"
+      ]
     },
     {
       "id": "sparrow-town.balcony-rail-planter",
@@ -2827,10 +2830,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-lantern-theatre",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonlotus-theatre-grille-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-lantern-theatre"
+      ]
     },
     {
       "id": "black-lotus.silk-bolt-display",
@@ -5301,10 +5307,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-seven-bells-marker-light-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-kite-canonical"
+      ]
     },
     {
       "id": "sky-docks.storage-rack",
@@ -19390,10 +19399,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-plum-lantern-gate-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.octagonal-lattice-paper-lamp",
@@ -29633,6 +29645,79 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cedar Finch House 17 • Sparrow Town threshold",
+      "desc": "Open pedestrian doorway with glazed clay rain eyebrow, amber cedar jambs, real folded door hardware, warm opal lantern and original porcelain and finch enamel. Exact donor placement retained; three validated geometry tiers and proof of a clear right-hand passage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-2.webp",
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-3.webp",
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-4.webp",
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-5.webp",
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-6.webp",
+        "previews/ultra-sparrow-town-cedar-finch-house-17-dwelling-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Plum Lantern Gate",
+      "desc": "Original scale paired lantern landmark: honed stone feet, carved plum-lacquer frame with aged bronze, two independent ribbed silk lanterns and actual hanging cords and tassels. Three real LODs and no embedded lights, integration or walkability claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-plum-lantern-gate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-plum-lantern-gate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-plum-lantern-gate-v2-2.webp",
+        "previews/ultra-black-lotus-plum-lantern-gate-v2-3.webp",
+        "previews/ultra-black-lotus-plum-lantern-gate-v2-4.webp",
+        "previews/ultra-black-lotus-plum-lantern-gate-v2-5.webp",
+        "previews/ultra-black-lotus-plum-lantern-gate-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Seven Bells • Sky Docks 07 berth marker",
+      "desc": "Weathered numbered Sky Docks marker recast with a bolted foundation, six brass guards and a prismatic glass sleeve around a separate amber light. Three LODs preserve its exact old mount; the inspection barrier is existing context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-seven-bells-marker-light-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-seven-bells-marker-light-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-seven-bells-marker-light-v2-2.webp",
+        "previews/ultra-sky-docks-seven-bells-marker-light-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Moonlotus 04 theatre grille",
+      "desc": "Original-sized wrought theatre grille with strong five-petal bronze silhouette, open diamond friezes, raised oval braces and seated front/back seedpod. Actual clear apertures in three native-reimported GLBs. Exact archive donor compared at identical full and close cameras. Nine authentic labeled WebGL shots. Static exterior art, no installation or operating door.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonlotus-theatre-grille-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-2.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-3.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-4.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-5.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-6.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-7.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-8.webp",
+        "previews/ultra-black-lotus-moonlotus-theatre-grille-v2-9.webp"
+      ]
+    },
     {
       "name": "Verdigris Six • Pump Cathedral Cast Housing",
       "desc": "A twin-foot decorative Pump Cathedral housing with asymmetric cast contours, truly blind exterior caps, seated bolts and aged green patina. Three standalone static tiers preserve the exact ground datum and donor dimensions.",
