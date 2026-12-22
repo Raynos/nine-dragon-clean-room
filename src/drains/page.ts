@@ -23,10 +23,13 @@ import { DrainGame, type Cue } from './game';
 import { BOTTOM, buildDrains, DOOR, GRATE, RAGS, RINGS, ROOMS, RUNGS, SHAFT, SUMP, TOP } from './ground';
 import { Rags } from './rag';
 import { Rope } from './rope';
+import { Round } from './round';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 const phone = q.get('tier') === 'phone' || (q.get('tier') !== 'desktop' && matchMedia('(pointer: coarse)').matches);
 const TELLS: Partial<Record<Cue, string>> = { out: 'The lamp is out.', fell: 'Bad air. He wakes where it was good.', come: 'Three bangs on the pipe.', air: 'Air\'s coming in. Flame leans away.', blows: 'Into the wind, then.' };
+
+const THUMBS = 'Left thumb walks, right thumb looks.';
 
 /** where the dust hangs: everywhere but in the rock */
 const DRY = Object.values(ROOMS);
@@ -118,7 +121,7 @@ async function boot(): Promise<void> {
       else if (c === 'cough') { audio.play('hurt', { volume: 0.55, pitch: 0.82 }); audio.play('hurt', { volume: 0.4, pitch: 0.72, delay: 0.24 }); } else if (c === 'blue') audio.play('low_hp_beat');
     }
   });
-  let clock = 0;
+  let clock = 0, walked = 0; const round = new Round(), keys = $('keys');
   page.frames.push((dt, feet) => {
     clock += dt;
     const p = hero.pos, here = game.air.at({ x: p.x, y: p.y + 1.3, z: p.z }), gust = 1 + 0.35 * Math.sin(clock * 1.9) + 0.2 * Math.sin(clock * 4.7);
@@ -126,6 +129,8 @@ async function boot(): Promise<void> {
     blows += (game.air.roar(p) * (1 - here.bad) - blows) * Math.min(1, dt * 2.5); audio.loop('wind', 0.5 * blows ** 1.6, 0.62 + 0.2 * blows);
     // on the rungs the lens stands out in the shaft, behind his back, unless he looks about himself. It gets there over his head, not through the wall
     if ((hero.st === 'climb' || hero.st === 'hang' || hero.st === 'mantle') && p.x > SHAFT.x0 - 1.2 && page.cam.handsOff > 0.3) { const d = Math.atan2(Math.sin(hero.facing + Math.PI - page.cam.yaw), Math.cos(hero.facing + Math.PI - page.cam.yaw)); page.cam.yaw += d * Math.min(1, dt * 6); page.cam.pitch += ((Math.abs(d) > 0.5 ? -1.05 : -0.22) - page.cam.pitch) * Math.min(1, dt * (Math.abs(d) > 0.5 ? 9 : 2.5)); }
+    const wide = round.tick(dt, p, Math.hypot(hero.vel.x, hero.vel.z), page.cam.handsOff, camera.aspect < 0.8); page.cam.shot.boom = wide.boom; page.cam.ease(wide.turn);
+    if (page.input.device === 'touch' || phone) { if (keys.textContent !== THUMBS) keys.textContent = THUMBS; keys.classList.toggle('thumbs', true); keys.hidden = walked > 2; walked += Math.hypot(hero.vel.x, hero.vel.z) * dt; }
     // before the grating the lens looks along the wall: the hole at one side of the flame, and the flame blown to the other
     if ((game.grate || seen > 0) && page.cam.handsOff > 0.3) { const d = Math.atan2(Math.sin(Math.PI - page.cam.yaw), Math.cos(Math.PI - page.cam.yaw)); page.cam.yaw += d * Math.min(1, dt * 3); page.cam.pitch += (-0.04 - page.cam.pitch) * Math.min(1, dt * 2); } seen -= dt;
     arm.hold(dt, (hero.st === 'move' || hero.st === 'stun') && !hero.dead, ring, camera.aspect < 0.8, game.breath.cough); lamp.draw(game.lamp, ring, dt); iron.draw(game, dt, feet); const shine = game.lamp.lit ? 0.35 + 0.65 * game.lamp.tall : 0; rags.draw(dt, ring, shine, game.lamp.blue); drift.draw(dt, ring, shine, game.lamp.blue, page.cam.eye);

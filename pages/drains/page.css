@@ -11,7 +11,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #050607; col
 #places { position: fixed; right: var(--right); top: var(--top); display: flex; gap: 6px; z-index: 9; }
 #places select, #places button { font: inherit; min-height: 44px; max-width: 44vw; padding: 6px 10px; border: 1px solid #ffffff2e; border-radius: 6px; background: #14181de0; color: inherit; }
 #keys { position: fixed; left: var(--left); bottom: var(--bottom); margin: 0; font-size: 14px; opacity: .75; text-shadow: 0 1px 3px #000; }
-.touch #keys { display: none; }
+.touch #keys:not(.thumbs) { display: none; }
+#keys.thumbs { right: var(--right); bottom: 24%; text-align: center; font-size: 17px; opacity: 1; }
+#keys[hidden] { display: none; }
 #wait { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; background: #050607; font-size: 20px; z-index: 10; }
 #wait[hidden] { display: none; }
 @media (max-width: 560px) { #goal { top: calc(var(--top) + 54px); max-width: 88vw; font-size: 17px; } }
