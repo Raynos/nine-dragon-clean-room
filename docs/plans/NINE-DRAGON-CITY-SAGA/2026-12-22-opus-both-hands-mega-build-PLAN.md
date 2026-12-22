@@ -1118,7 +1118,7 @@ room, then used wherever a mission names it.
 | K27b | The ballroom, and Miss Kwan       | K27a, K16a, L17   | –    | Waits  |
 | K28  | The train: crossings, bends, dark | P8                | –    | Open   |
 | K29  | Five seconds: board, paper, lever | K10, K13          | –    | Open   |
-| K30a | Big doors and pumps that move     | –                 | –    | Open   |
+| K30a | Big doors and pumps that move     | –                 | –    | Done   |
 | K30b | They push him, and a crowd        | K30a, P8, K16a    | –    | Open   |
 
 **Proof**
