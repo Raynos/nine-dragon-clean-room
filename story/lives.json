@@ -1,0 +1,20 @@
+{
+  "note": "How the passers-by of the city spend a day. from: the hour they set out, 0 to 24. at: a kind of place. stands: goes round from there, and stands so many seconds at each stop. of: how many of each kind there are, among all of them. pace: metres a second. First guesses, all of them. Whoever stands higher in the list finds a place first. Whoever lives in a room that was designed is written by hand, and not here.",
+  "lives": {
+    "watchman": { "of": 1, "voices": ["porter"], "pace": 0.9, "day": [
+      { "from": 7, "at": "home", "do": "sleeps" }, { "from": 16, "at": "corner", "do": "listens" }, { "from": 21, "at": "street", "do": "keeps watch", "stands": 40 } ] },
+    "child": { "of": 5, "voices": [], "child": true, "pace": 1.3, "day": [
+      { "from": 8, "at": "works", "do": "is at school" }, { "from": 14.5, "at": "corner", "do": "listens" }, { "from": 18, "at": "home", "do": "is at home" }, { "from": 20.5, "at": "home", "do": "sleeps" } ] },
+    "sweeper": { "of": 4, "voices": ["granny", "porter"], "pace": 0.8, "day": [
+      { "from": 4.5, "at": "street", "do": "sweeps", "stands": 8 }, { "from": 8, "at": "food", "do": "eats" }, { "from": 9, "at": "home", "do": "sleeps" },
+      { "from": 15, "at": "corner", "do": "talks" }, { "from": 17, "at": "home", "do": "is at home" }, { "from": 20, "at": "home", "do": "sleeps" } ] },
+    "trader": { "of": 5, "voices": ["shop", "bun", "tiles"], "pace": 1.2, "day": [
+      { "from": 6.5, "at": "stall", "do": "sells" }, { "from": 18.5, "at": "food", "do": "eats" }, { "from": 19.5, "at": "mahjong", "do": "plays mahjong" }, { "from": 23, "at": "home", "do": "sleeps" } ] },
+    "porter": { "of": 6, "voices": ["porter"], "pace": 1.3, "day": [
+      { "from": 7, "at": "store", "do": "carries", "stands": 6 }, { "from": 12, "at": "food", "do": "eats" }, { "from": 13, "at": "store", "do": "carries", "stands": 6 }, { "from": 18, "at": "home", "do": "is at home" }, { "from": 20, "at": "food", "do": "eats" }, { "from": 21.5, "at": "home", "do": "sleeps" } ] },
+    "shopper": { "of": 10, "voices": ["shop", "granny", "tiles"], "pace": 1.1, "day": [
+      { "from": 9, "at": "street", "do": "buys", "stands": 20 }, { "from": 11, "at": "home", "do": "is at home" }, { "from": 15.5, "at": "corner", "do": "talks" }, { "from": 17, "at": "home", "do": "is at home" }, { "from": 19, "at": "food", "do": "eats" }, { "from": 20.5, "at": "home", "do": "is at home" }, { "from": 22, "at": "home", "do": "sleeps" } ] },
+    "worker": { "of": 14, "voices": ["shop", "porter", "tiles"], "pace": 1.4, "day": [
+      { "from": 7.5, "at": "works", "do": "works" }, { "from": 18, "at": "home", "do": "is at home" }, { "from": 19.5, "at": "street", "do": "buys", "stands": 10 }, { "from": 21, "at": "mahjong", "do": "plays mahjong" }, { "from": 23.8, "at": "home", "do": "sleeps" } ] }
+  }
+}

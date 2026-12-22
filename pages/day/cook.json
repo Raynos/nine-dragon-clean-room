@@ -1,0 +1,14 @@
+{
+  "id": "the noodle cook", "voice": "skewer", "body": "skewer 5", "role": "doer", "seed": 4021, "pace": 1.25,
+  "day": [
+    { "from": 4.25, "at": "store", "do": "works" },
+    { "from": 5.5, "at": "kitchen", "spot": 0, "do": "cooks" },
+    { "from": 10.5, "at": "stall 2", "spot": 1, "do": "buys" },
+    { "from": 11.25, "at": "kitchen", "spot": 0, "do": "cooks" },
+    { "from": 14.5, "at": "eating 1", "spot": 2, "do": "eats" },
+    { "from": 15.25, "at": "upstairs 5", "do": "sleeps" },
+    { "from": 17, "at": "kitchen", "spot": 0, "do": "cooks" },
+    { "from": 21.5, "at": "table 2", "spot": 1, "do": "plays mahjong" },
+    { "from": 23.9, "at": "upstairs 5", "do": "sleeps" }
+  ]
+}
