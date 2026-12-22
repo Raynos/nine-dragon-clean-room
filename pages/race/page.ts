@@ -72,7 +72,7 @@ void stage.run((dt) => {
   for (let n = clock.advance(dt); n > 0; n--) tick();
   for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * clock.between;
   cam.update(dt, feet, stage.camera.aspect, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
-  const c = stage.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.updateProjectionMatrix();
+  const c = stage.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; c.updateProjectionMatrix();
   const r = race!, t = ready > 0 ? 0 : r.t, a = r.rival(t), b = r.rival(t + 0.1), vx = (b.x - a.x) / 0.1, vz = (b.z - a.z) / 0.1, v = Math.hypot(vx, vz);
   Object.assign(hers, { x: a.x, y: a.y, z: a.z, ahead: v, grounded: Math.abs(b.y - a.y) < 0.05, stance: v > 1 ? 'run' : 'ready' }); if (v > 1) hers.facing = Math.atan2(vx, vz);
   const mv = Math.hypot(hero.vel.x, hero.vel.z);

@@ -180,7 +180,7 @@ class ClimbPage {
     this.touch(!!h.hook, { shown: ALWAYS, lit: lit ? [lit] : [] });
     this.sounds(dt, level);
     const c = this.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
-    if (Math.abs(c.fov - cam.fov) > 0.01) { c.fov = cam.fov; c.updateProjectionMatrix(); }
+    if (Math.abs(c.fov - cam.fov) > 0.01 || c.near !== cam.near) { c.fov = cam.fov; c.near = cam.near; c.updateProjectionMatrix(); }
     if (this.beside) { const b = this.beside; c.position.set(at.x + b.x, at.y + 1 + b.y, at.z + b.z); c.lookAt(at.x, at.y + 1.1, at.z); c.fov = 40; c.updateProjectionMatrix(); if (this.body) this.body.group.visible = true; }
     if (draw) this.renderer.render(this.grey.scene, c);
   }

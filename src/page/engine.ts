@@ -209,7 +209,7 @@ export class Page {
     });
     parts.time('logic', () => { for (const f of this.frames) f(dt, feet); });
     parts.time('load', () => this.far.look(cam.eye));
-    drawing.look(cam.eye, cam.look.yaw, cam.look.pitch, cam.roll, cam.fov); drawing.light(feet);
+    drawing.look(cam.eye, cam.look.yaw, cam.look.pitch, cam.roll, cam.fov, cam.near); drawing.light(feet);
     parts.time('draw', () => drawing.draw());
     this.drawTouch(hero.hook !== null, this.thumbs);
     parts.end(drawing.renderer.info.render as unknown as { drawCalls: number; triangles: number });

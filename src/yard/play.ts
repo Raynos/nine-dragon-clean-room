@@ -74,7 +74,7 @@ export async function play(stage: Stage, q: URLSearchParams): Promise<Record<str
       const f = [...fight.foes].sort((a, b) => Math.hypot(a.pos.x - feet.x, a.pos.z - feet.z) - Math.hypot(b.pos.x - feet.x, b.pos.z - feet.z))[0]?.pos ?? feet, k2 = 1 - Math.exp(-3 * dt);
       mid.x += ((feet.x + f.x) / 2 - mid.x) * k2; mid.z += ((feet.z + f.z) / 2 - mid.z) * k2;
       c.position.set(mid.x - 7.4, 1.4, mid.z); c.fov = 30; c.lookAt(mid.x, 1.0, mid.z);
-    } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; }
+    } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
     c.updateProjectionMatrix();
     const edge = body.edge(); blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world);
     stage.follow(feet); stage.draw();

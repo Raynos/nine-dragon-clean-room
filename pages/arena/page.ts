@@ -79,7 +79,7 @@ void stage.run((dt) => {
   for (let n = clock.advance(fight.pace(dt)); n > 0; n--) tick();
   for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * clock.between;
   framing.update(dt, feet, stage.camera.aspect); cam.update(dt, feet, stage.camera.aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
-  const c = stage.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.updateProjectionMatrix();
+  const c = stage.camera; c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; c.updateProjectionMatrix();
   crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw(); heard.update(dt); audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) }); audio.update(dt); stage.shine(feet); touch(hero.hook !== null, kit.now()); say();
 });
 Object.assign(window, { arena: { fight, visit, get bout() { return bout; }, tick, say } });

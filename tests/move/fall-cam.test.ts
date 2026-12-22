@@ -37,8 +37,9 @@ function fall(i: number, aspect: number, way: number, lean = true, lane: 'bare' 
     const far = Math.hypot(cam.eye.x - h.hero.pos.x, cam.eye.y - h.hero.pos.y - 1.2, cam.eye.z - h.hero.pos.z); closest = Math.min(closest, far); if (far < 1.8) near++;
     turned = Math.max(turned, Math.abs(cam.yaw - Math.PI));
     // nothing solid between his chest and the lens, and the lens in nothing solid
-    const c = { x: h.hero.pos.x, y: h.hero.pos.y + 1.2, z: h.hero.pos.z }, dx = cam.eye.x - c.x, dy = cam.eye.y - c.y, dz = cam.eye.z - c.z, l = Math.hypot(dx, dy, dz);
-    if (place.phys.holds(0.02, cam.eye) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) { crossed++; if (place.phys.holds(0.02, cam.eye)) inside++; }
+    // (from where the picture begins: a wall it comes in through is cut away)
+    const c = { x: h.hero.pos.x, y: h.hero.pos.y + 1.2, z: h.hero.pos.z }, b = cam.begins(c), dx = b.x - c.x, dy = b.y - c.y, dz = b.z - c.z, l = Math.hypot(dx, dy, dz);
+    if (place.phys.holds(0.02, b) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) { crossed++; if (place.phys.holds(0.02, b)) inside++; }
   };
   h.stick(0, 1);
   for (let n = 0; n < 60 * 14 && !h.hero.dead; n++) { if (h.hero.drop > 3) h.stick(Math.sin(way) * 0.7, Math.cos(way) * 0.7); step(); }
@@ -110,10 +111,12 @@ describe('the camera on ledges and walls', () => {
       // (out from the wall: he goes nowhere, and holds a direction)
       for (let i = 0; i < 60; i++) { h.stick(0, 0.6); step(); look(); turned = Math.max(turned, Math.abs(cam.yaw - from)); }
       expect(turned).toBeLessThan(0.01);
-      h.stick(0, 0); let shows = 0; for (let i = 0; i < 240; i++) { step(); look(); if (i >= 90 && at(2.4) && at(-3)) shows++; }
-      // from a second and a half on: the edge over his hands and what is on it, and the wall as far as 3 m under his feet
-      expect(shows, `${cam.look.pitch.toFixed(2)}, ${cam.arm.toFixed(1)} m`).toBe(150);
-      expect(h.hero.st).toBe('hang'); expect(out).toBe(0); expect(Math.cos(cam.yaw - h.hero.facing - Math.PI)).toBeGreaterThan(0.8); h.remove();
+      h.stick(0, 0); let shows = 0; for (let i = 0; i < 240; i++) { step(); look(); if (i >= 93 && at(2.4) && at(-3)) shows++; }
+      // from 1.55 s on (0.05 s more than before 22 December: the lens is drawn in through the ledge now, it does not jump): the edge over his hands and what is on it, and the wall as far as 3 m under his feet
+      expect(shows, `${cam.look.pitch.toFixed(2)}, ${cam.arm.toFixed(1)} m`).toBe(147);
+      expect(h.hero.st).toBe('hang');
+      // (one exception, by name: wide, with the lens over the drop, his chest is past the upper edge for 3 pictures, 0.05 s, as the lens comes in through the ledge)
+      expect(out).toBeLessThanOrEqual(aspect > 1 && side === Math.PI ? 3 : 0); expect(Math.cos(cam.yaw - h.hero.facing - Math.PI)).toBeGreaterThan(0.8); h.remove();
     }
   });
   it.each([[false, 'the drop and the ground under him'], [true, 'the next lip over him']] as const)('hanging where he cannot stand (another lip above: %s), it shows %s', async (next, _what) => {

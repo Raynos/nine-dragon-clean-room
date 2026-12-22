@@ -1,6 +1,6 @@
 // The side stories, played from their first word to their last on bare ground: their real talks and lines, and the game each of them has
 // (src/side). ?story=<id> begins with that one   &end=2 the bot takes the second answer   ?bot=1 somebody plays it   &quiet no voices
-import { SpringCamera } from '../../src/actors/camera';
+import { NEAR, SpringCamera } from '../../src/actors/camera';
 import { Mover } from '../../src/actors/mover';
 import { feel } from '../../src/combat/feel';
 import { Fight } from '../../src/combat/fight';
@@ -165,7 +165,7 @@ void stage.run((dt) => {
   for (let n = clock.advance(s.fight.pace(dt)); n > 0; n--) tick();
   for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * clock.between;
   s.framing.update(dt, feet, c.aspect); s.cam.update(dt, feet, c.aspect, s.fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
-  c.position.set(s.cam.eye.x, s.cam.eye.y, s.cam.eye.z); c.rotation.set(s.cam.look.pitch, s.cam.look.yaw, s.cam.roll, 'YXZ'); c.fov = s.cam.fov; const v = s.game.view; if (v) { c.position.set(v.from.x, v.from.y, v.from.z); c.lookAt(v.to.x, v.to.y, v.to.z); c.fov = c.aspect < 1 ? 74 : 50; }
+  c.position.set(s.cam.eye.x, s.cam.eye.y, s.cam.eye.z); c.rotation.set(s.cam.look.pitch, s.cam.look.yaw, s.cam.roll, 'YXZ'); c.fov = s.cam.fov; c.near = s.game.view ? NEAR : s.cam.near; const v = s.game.view; if (v) { c.position.set(v.from.x, v.from.y, v.from.z); c.lookAt(v.to.x, v.to.y, v.to.z); c.fov = c.aspect < 1 ? 74 : 50; }
   c.updateProjectionMatrix();
   s.crowd.draw(s.fight.slowed(dt), feet, s.cam.eye); s.marks.draw(); s.drawn.draw(s.game.show(), dt, feet); stage.shine(feet);
   touch(hero.hook !== null, s.fight.fighting ? s.kit.now() : undefined); picture.draw(s.game.asking, heard.splice(0), input.device !== 'desktop'); table.draw(s.game.table);

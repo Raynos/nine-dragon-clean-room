@@ -104,7 +104,7 @@ export async function stage<E extends { type: string }>(open: (o: { seed: string
     const at = { ...cam.eye }, lean = own.keeps?.(at) ?? 0, eye = new Into().set(mine).at(at); sway = damp(sway, -lean * 0.45, 4, dt); const jolt = lean && v > 1 ? Math.sin(tools.time * 41) * 0.006 * fast * cam.shakes : 0;
     camera.position.set(eye.x, eye.y + jolt, eye.z); camera.rotation.set(cam.look.pitch, cam.look.yaw - mine.yaw, cam.roll + sway * Math.min(1, cam.shakes), 'YXZ'); camera.fov = cam.fov;
     if (own.from) { const into = new Into().set(mine), e = into.at(own.from.eye), a2 = into.at(own.from.at); camera.position.set(e.x, e.y, e.z); camera.lookAt(a2.x, a2.y, a2.z); camera.fov = own.from.fov; }
-    camera.updateProjectionMatrix();
+    camera.near = own.from || lean ? 0.1 : cam.near; camera.updateProjectionMatrix();
     const inFrame = new Into().set(mine), d = inFrame.dir({ x: SUN.x, y: SUN.y, z: SUN.z }); sun.target.position.set(here.x, here.y, here.z); sun.position.set(here.x + d.x * 40, here.y + d.y * 40, here.z + d.z * 40); rim.position.set(here.x - d.x * 9, here.y + 6, here.z - d.z * 9); rim.target.position.copy(sun.target.position);
     const near = view.near(feet, 3); lamps.forEach((l, i) => { const lamp = near[i]; if (!lamp) { l.intensity = 0; return; } l.position.copy(lamp.at).applyMatrix4(inverse); l.color.setHex(lamp.c); l.intensity = 34 * lamp.k; });
     own.each?.(world, tools);

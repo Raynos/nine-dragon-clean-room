@@ -3,13 +3,15 @@
 // boom with the shake already in it. So it cannot end in a solid or behind a wall, however tight the alley,
 // and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
 import type { Vec } from '../core/hook';
-import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../core/physics';
+import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, groups, type Physics } from '../core/physics';
 import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
 import { M } from '../metrics';
 import { STEADY, SteadyLens } from './steady';
 
 /** the near plane: M.lensRadius must hold all of it, at any window shape (tests/camera.test.ts) */
 export const NEAR = 0.1;
+/** and at the least, when the lens brushes along a wall on its way in. Nearer to one than M.lensRadius the picture begins closer in proportion, so that none of its corners cuts that wall open */
+const CLOSEST = 0.003;
 export const FOV_WIDE = 52;
 export const FOV_TALL = 74;
 /** highest point of the hero's capsule axis: a lens ball here is always inside the body */
@@ -34,6 +36,11 @@ export class SpringCamera {
   pitch = -0.08;
   roll = 0;
   fov = FOV_WIDE;
+  /** The picture begins this far before the lens (m), and whoever draws must set it, as they set fov. It is NEAR, but for the few pictures in
+   *  which a wall has come between: then it lies just behind that wall, so that he is seen through it while the lens comes in. Or closer, right beside a wall. */
+  near = NEAR;
+  /** something stands between him and the lens in this picture */
+  behind = false;
   /** the lens */
   readonly eye: Vec = { x: 0, y: 0, z: 0 };
   /** where it looks, shake and all */
@@ -80,10 +87,8 @@ export class SpringCamera {
   private readonly thumb = { yaw: 0, pitch: 0 };
   private readonly to: Vec = { x: 0, y: 0, z: 0 };
   private readonly going = { x: 0, y: 0, z: 0, yaw: 0, was: 0, pitch: 0, wasPitch: 0 };
-  private holds = false;
   /** he was in the picture in the last one */
   private clear = false;
-  private readonly from: Vec = { x: 0, y: 0, z: 0 };
   private readonly tried2: Vec = { x: 0, y: 0, z: 0 };
 
   constructor(private phys: Physics) {}
@@ -215,6 +220,44 @@ export class SpringCamera {
     return least;
   }
 
+  private get solid(): number { return G_WORLD | G_SHELL | (this.riding ? 0 : G_PLATFORM | G_VEIL); }
+  /** where the picture towards a point begins: at the lens, or behind what is cut away. What is drawn of the way there is from here on */
+  begins(p: Vec): Vec {
+    const e = this.eye, { yaw, pitch } = this.look, x = p.x - e.x, y = p.y - e.y, z = p.z - e.z, ahead = Math.sin(pitch) * y - Math.cos(pitch) * (Math.sin(yaw) * x + Math.cos(yaw) * z);
+    const u = this.behind && ahead > 1e-3 ? Math.min(1, this.near / ahead) : 0;
+    return { x: e.x + x * u, y: e.y + y * u, z: e.z + z * u };
+  }
+  /** the nearest place where a lens that touches a wall is clear of it, on the side that the shoulder sees; null: there is none so near */
+  private outOf(at: Vec): Vec | null {
+    const hit = this.phys.world.projectPoint(at, false, undefined, groups(0xffff, this.solid));
+    if (!hit) return null;
+    const { point: p } = hit, s = this.shoulder, x = at.x - p.x, y = at.y - p.y, z = at.z - p.z, d = Math.hypot(x, y, z);
+    if (d < 1e-4 || d > M.lensRadius + STEADY.brush) return null;
+    const k = ((x * (s.x - p.x) + y * (s.y - p.y) + z * (s.z - p.z) < 0 ? -1 : 1) * (M.lensRadius + GAP)) / d, to = { x: p.x + x * k, y: p.y + y * k, z: p.z + z * k };
+    return this.open(s, to) >= 1 ? to : null;
+  }
+  /** what stands between him and the lens is cut away: the picture begins behind it. (Beside him, a wall he is seen past stays as it is.) */
+  private cutAway(feet: Vec): void {
+    const e = this.eye, { yaw, pitch } = this.look, cp = Math.cos(pitch), ax = -Math.sin(yaw) * cp, ay = Math.sin(pitch), az = -Math.cos(yaw) * cp;
+    /** how far before the lens the last thing between it and there ends (m); null: nothing is */
+    const last = (p: Vec): number | null => {
+      const x = e.x - p.x, y = e.y - p.y, z = e.z - p.z, l = Math.hypot(x, y, z);
+      const hit = l < 1e-3 ? null : this.phys.cast(p.x, p.y, p.z, x / l, y / l, z / l, l, this.solid);
+      // (who stands in a wall himself sees nothing)
+      return hit && hit.t > 0.02 ? Math.max(0, -(x * ax + y * ay + z * az) * (1 - hit.t / l)) : null;
+    };
+    this.near = NEAR;
+    const wall = this.phys.holds(M.lensRadius, e, this.solid) ? this.phys.world.projectPoint(e, false, undefined, groups(0xffff, this.solid)) : null;
+    // (while it hurries in, his chest alone is enough: a ledge that goes past in a fall hides that first)
+    const hub = last(this.hub), side = last(this.shoulder), chest = this.steady.hurried ? last({ x: feet.x, y: feet.y + 1.2, z: feet.z }) : null;
+    this.behind = this.phys.holds(0.002, e, this.solid) || (hub !== null && side !== null) || chest !== null;
+    if (!this.behind) { if (wall) this.near = NEAR * clamp(Math.hypot(e.x - wall.point.x, e.y - wall.point.y, e.z - wall.point.z) / M.lensRadius, CLOSEST / NEAR, 1); return; }
+    let far = Math.max(hub ?? 0, chest ?? 0);
+    for (const up of [0.35, 0.9, 1.5]) far = Math.max(far, last({ x: feet.x, y: feet.y + up, z: feet.z }) ?? 0);
+    // (never into him: a wall may be as near to him as his own radius)
+    const him = (feet.x - e.x) * ax + (feet.y + 0.9 - e.y) * ay + (feet.z - e.z) * az;
+    this.near = Math.max(NEAR, Math.min(far + 0.05, him - M.bodyRadius + 0.02));
+  }
   /** how much of the way from one place to another is open to the lens, 0 to 1 */
   private open(from: Vec, to: Vec): number {
     const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z, l = Math.hypot(dx, dy, dz);
@@ -374,30 +417,15 @@ export class SpringCamera {
     this.arm = Math.min(free, opening);
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
     const lens = this.steady;
-    // (the shoulder may be elsewhere at once. No wall is between while the place by him where it was still sees the lens)
-    const from = this.from, now = { x: this.shoulder.x - feet.x, y: this.shoulder.y - feet.y, z: this.shoulder.z - feet.z }, off = Math.hypot(now.x - from.x, now.y - from.y, now.z - from.z);
-    // (once the lens is nearly where it should be, that place goes over to the shoulder)
-    const near = Math.hypot(lens.eye.x - e.x, lens.eye.y - e.y, lens.eye.z - e.z) < 1, k = Math.min(1, (0.4 * dt) / Math.max(off, 1e-6));
-    const spot = (u: number): Vec => ({ x: feet.x + lerp(from.x, now.x, u), y: feet.y + lerp(from.y, now.y, u), z: feet.z + lerp(from.z, now.z, u) });
-    const places = off > 1 || off < 1e-4 ? [1] : [1, ...(near ? [k] : []), 0].filter((u) => u === 1 || this.open(this.hub, spot(u)) >= 1);
-    let used = 1;
-    // (blocked from the shoulder, it holds to that place until the lens is near, though the shoulder may see it for a moment on the way)
-    const late = this.open(this.shoulder, lens.eye) < 1, old = places.includes(0) && this.open(spot(0), lens.eye) >= 1;
-    this.holds = old && !near && (late || this.holds);
-    if (this.holds) places.reverse();
-    const sees = (p: Vec): number => { let first = -1; for (const u of places) { const o = this.open(spot(u), p); if (o >= 1) { used = u; return 1; } if (u === 1) first = o; } used = 1; return first; };
-    // (and it comes in towards that place)
-    if (this.holds || (late && old)) { e.x += from.x - now.x; e.y += from.y - now.y; e.z += from.z - now.z; }
     // (where it should be he is seen: on its way there it does not slip into his coat, which would take him out of the picture)
     const least = CLEAR + 0.01, shown = this.clear && this.off(e, feet) > least;
-    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, sees, late || free < len - 0.05, (at) => {
+    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, (p) => this.open(this.shoulder, p), this.behind || free < len - 0.05, (at) => {
       const d = this.off(at, feet);
       if (!shown || d >= least || d < 1e-3) return null;
       const y = clamp(at.y, feet.y + M.bodyRadius, feet.y + NECK), k = least / d, p = { x: feet.x + (at.x - feet.x) * k, y: y + (at.y - y) * k, z: feet.z + (at.z - feet.z) * k };
       return this.open(at, p) >= 1 ? p : null;
-    });
+    }, (at) => this.outOf(at));
     this.clear = this.off(lens.eye, feet) >= CLEAR;
-    if (lens.pulled || used === 1) Object.assign(from, now); else { const at = spot(used); from.x = at.x - feet.x; from.y = at.y - feet.y; from.z = at.z - feet.z; }
     this.thumb.yaw = this.thumb.pitch = 0;
     Object.assign(this.eye, lens.eye);
     // (a shake is no jolt, it is meant: it comes on top, and keeps out of the walls as well)
@@ -406,6 +434,7 @@ export class SpringCamera {
       for (const a of ['x', 'y', 'z'] as const) this.eye[a] = lerp(lens.eye[a], p[a], k);
     }
     this.armCrowded = recover && (this.armCrowded || eased >= free) && !this.heroShown;
+    this.cutAway(feet);
 
     const gone = Math.exp(-11 * dt);
     this.kicked.yaw *= gone; this.kicked.pitch *= gone; this.punched *= Math.exp(-8 * dt);

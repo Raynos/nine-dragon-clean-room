@@ -1,8 +1,8 @@
 // One steady camera: play, fights, falls, climbs and talks. The rule: the lens's speed changes by no more than 1.5 m/s in a sixtieth
-// of a second (at speed: by what stops it within 2 m; with a wall about to come between: 3.5 times that), and the speed it turns
+// of a second (at speed: by what stops it within 2 m; with a wall between or about to be: 3.5 times that), and the speed it turns
 // by 0.4 rad/s. That holds in every picture of whole fights, climbs, falls and talks, on both shapes of screen, at 60 and at 30
-// pictures a second. Outside it are what the player's thumb turns, a cut, and a wall that has come between: how many of those
-// there may be is a rule of its own.
+// pictures a second. Outside it are only what the player's thumb turns, and a cut that is asked for. A wall pulls it in by no more
+// than 25 cm in a picture; as long as that takes the wall is cut away, he is seen, and it is over within `THROUGH`.
 import { describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { pushAt, STEADY, SteadyLens } from '../../src/actors/steady';
@@ -12,14 +12,21 @@ import { climb, fall, fight, FIGHT_IDS, TALL, talk, TIGHT, WIDE } from './runs';
 import { Watch } from './watch';
 
 const SCREENS = [['wide', WIDE, 60], ['wide', WIDE, 30], ['tall', TALL, 60], ['tall', TALL, 30]] as const;
-/** what is wrong with a run. `walls`: how often in a minute a wall may come between; `cuts`: how often in all it may do so in one step of over 25 cm, which is a cut to whoever watches */
-function wrong(w: Watch, fps: number, walls: number, cuts: number): string[] {
+/** no wall is cut away for longer than this at a time (s), at 60 and at 30 pictures a second */
+const THROUGH = { 60: 0.6, 30: 1 } as const;
+/** where he himself goes so far in a picture, in a fall or a vault, it may be more than 25 cm, but never more than this (m) */
+const PULL = { 60: 0.35, 30: 0.7 } as const;
+/** what is wrong with a run. `cuts`: how often it may be pulled more than 25 cm in one picture. What is wanted is never; where it is not 0, that is what is left today */
+function wrong(w: Watch, fps: 60 | 30, cuts = 0, pull: number = PULL[fps], hid = 0): string[] {
   const out: string[] = [], dt = 1 / fps, moved = w.jolts.filter((j) => !j.wall && j.move > pushAt(j.speed, dt, j.hurry) * 1.03 + 0.02), turned = w.jolts.filter((j) => j.turn > STEADY.spin * dt * 1.03 + 0.01);
   const worst = (l: typeof moved, k: 'move' | 'turn') => { const j = l.reduce((a, b) => (b[k] > a[k] ? b : a)); return `${j[k].toFixed(2)} at ${j.t.toFixed(2)} s, "${j.what}"`; };
   if (moved.length) out.push(`${moved.length} jolts, the worst ${worst(moved, 'move')}`);
   if (turned.length) out.push(`${turned.length} jerks of the look, the worst ${worst(turned, 'turn')}`);
-  if (w.walls > Math.max(1, (walls * w.frames) / fps / 60)) out.push(`a wall comes between ${w.walls} times in ${(w.frames / fps).toFixed(0)} s`);
   if (w.cuts > cuts) out.push(`${w.cuts} times a wall pulls it in so far that it is a cut`);
+  const far = Math.max(0, ...w.jolts.filter((j) => j.hurry).map((j) => j.step));
+  if (far > pull) out.push(`it is pulled ${far.toFixed(2)} m in one picture`);
+  if (w.longest > THROUGH[fps]) out.push(`a wall is cut away for ${w.longest.toFixed(2)} s`);
+  if (w.hid > hid) out.push(`he is behind a wall in ${w.hid} pictures`);
   if (w.rattles > w.frames * 0.06) out.push(`it rattles ${w.rattles} times`);
   if (w.inside) out.push(`the lens is in a wall in ${w.inside} pictures`);
   if (process.env.SAY) { console.log(`SAY ${w.frames} pictures, most ${Math.max(...w.jolts.filter((j) => !j.wall && !j.hurry).map((j) => j.move)).toFixed(1)}, in a hurry ${Math.max(0, ...w.jolts.filter((j) => j.hurry && !j.wall).map((j) => j.move)).toFixed(1)}, turn ${Math.max(...w.jolts.map((j) => j.turn)).toFixed(2)}, walls ${w.walls} up to ${Math.max(0, ...w.jolts.filter((j) => j.wall).map((j) => j.step)).toFixed(2)} m, cuts ${w.cuts}, rattles ${w.rattles} ${out.join('; ')}`); }
@@ -27,10 +34,11 @@ function wrong(w: Watch, fps: number, walls: number, cuts: number): string[] {
 }
 
 describe.each(SCREENS)('the lens never starts, turns back or stops in one picture: %s', (_, aspect, fps) => {
-  // (a lane 1.5 m wide has a wall at every turn of the head. The cuts are what is left today, 1 to 4 in a fight, with room for fights that go another way; what is wanted is none)
-  it.each(FIGHT_IDS)(`a whole fight, ${fps} a second: %s`, async (id) => { for (const seed of [1, 2]) expect(wrong(await fight(id, aspect, fps, seed), fps, id === 'lane' || id === 'wall' ? 90 : 5, id === 'lane' || id === 'wall' ? 6 : 1)).toEqual([]); }, 60_000);
-  it(`the whole climb, ${fps} a second`, async () => expect(wrong(await climb(aspect, fps), fps, 12, 7)).toEqual([]), 60_000);
-  it.each([[1, 'bare', 0], [1, 'bare', Math.PI], [1, 'net', 0], [2, 'bare', 1], [2, 'water', 0]] as const)(`a whole fall, ${fps} a second: %i, %s, steering %f`, async (drop, lane, way) => expect(wrong(await fall(drop, lane, aspect, fps, way), fps, 30, 1)).toEqual([]), 60_000);
+  // (one exception, by name: an upright phone in the lane, 30 a second, the second fight: he is behind a wall for 3 pictures, 0.1 s)
+  it.each(FIGHT_IDS)(`a whole fight, ${fps} a second: %s`, async (id) => { for (const seed of [1, 2, 3, 4, 5]) expect(wrong(await fight(id, aspect, fps, seed), fps, id === 'wall' || (id === 'lane' && fps === 30) ? 1 : 0, undefined, id === 'lane' && fps === 30 && aspect < 1 && seed === 2 ? 3 : 0), `seed ${seed}`).toEqual([]); }, 120_000);
+  it(`the whole climb, ${fps} a second`, async () => expect(wrong(await climb(aspect, fps), fps)).toEqual([]), 60_000);
+  // (1, net, 1 ends in the water at 43 m/s, and the lens brakes as hard as it may: 0.36 m in one picture. And 0.29 m once as he steps out of there)
+  it.each([[1, 'bare', 0], [1, 'bare', Math.PI], [1, 'bare', 2], [1, 'net', 0], [1, 'net', 1], [2, 'bare', 1], [2, 'bare', 4], [2, 'water', 0]] as const)(`a whole fall, ${fps} a second: %i, %s, steering %f`, async (drop, lane, way) => expect(wrong(await fall(drop, lane, aspect, fps, way), fps, lane === 'net' && way === 1 ? 1 : 0, lane === 'net' && way === 1 && fps === 60 ? 0.37 : undefined)).toEqual([]), 60_000);
   it(`the first three seconds of the fight after a scene, ${fps} a second`, async () => {
     const r = await FilmRig.make('hook', aspect); r.waits = SCENES.hook; r.hand.tap('grapple');
     for (let n = 0; n < 1200 && (r.waits || r.scenes.main); n++) r.step();
@@ -41,21 +49,34 @@ describe.each(SCREENS)('the lens never starts, turns back or stops in one pictur
       r.hand.now += 1 / 60; r.tick(r.hand);
       if (n % every === every - 1) { r.view(every / 60, r.hero.pos, aspect); w.see(every / 60, r.cam.hub, 'after the scene', r.phys); }
     }
-    expect(wrong(w, fps, 0, 0)).toEqual([]);
+    expect(wrong(w, fps)).toEqual([]);
   }, 60_000);
-  it.each(Object.keys(TIGHT))(`a talk, ${fps} a second: %s`, async (place) => expect(wrong(await talk(place, aspect, fps), fps, 20, 0)).toEqual([]));
+  it.each(Object.keys(TIGHT))(`a talk, ${fps} a second: %s`, async (place) => expect(wrong(await talk(place, aspect, fps), fps)).toEqual([]));
 });
 
 describe('the rule sees what is broken', () => {
   /** the camera as it was: there at once, wherever it is wanted */
   async function without(run: () => Promise<Watch>): Promise<Watch> {
     const lens = SteadyLens.prototype as unknown as { step: unknown; put(...a: unknown[]): void }, cam = SpringCamera.prototype as unknown as { foresee: unknown }, was = [lens.step, cam.foresee];
-    lens.step = function (this: typeof lens & { pulled: boolean; hurried: boolean }, _dt: number, to: unknown, yaw: number, pitch: number, feet: unknown) { this.pulled = this.hurried = false; this.put(to, yaw, pitch, feet, feet); };
+    lens.step = function (this: typeof lens & { hurried: boolean }, _dt: number, to: unknown, yaw: number, pitch: number, feet: unknown) { this.hurried = false; this.put(to, yaw, pitch, feet, feet); };
     cam.foresee = (_f: unknown, _a: unknown, _p: unknown, len: number) => len;
     try { return await run(); } finally { [lens.step, cam.foresee] = was; }
   }
   it.each([['a fight', () => fight('open', WIDE, 60)], ['a climb', () => climb(TALL, 60)], ['a fall', () => fall(1, 'bare', WIDE, 60)], ['a talk', () => talk('over a counter', TALL, 60)]] as const)('%s without the last step', async (_, run) => {
-    expect(wrong(await without(run), 60, 12, 0).join()).toMatch(/jolts/);
+    expect(wrong(await without(run), 60).join()).toMatch(/jolts/);
+  }, 60_000);
+  it('a wall that pulls it in at once, as it did until 22 December', async () => {
+    const lens = SteadyLens.prototype as unknown as { step(...a: unknown[]): void }, step = lens.step;
+    lens.step = function (this: SteadyLens, ...a: unknown[]) {
+      step.apply(this, a); const pivot = a[5] as { x: number; y: number; z: number }, k = (a[8] as (p: unknown) => number)(this.eye);
+      if (k < 1) { this.hurried = true; for (const c of ['x', 'y', 'z'] as const) this.eye[c] = pivot[c] + (this.eye[c] - pivot[c]) * k; }
+    };
+    try { expect(wrong(await fight('lane', TALL, 60, 3), 60).join()).toMatch(/so far that it is a cut/); } finally { lens.step = step; }
+  }, 60_000);
+  it('a wall that is not cut away', async () => {
+    const cam = SpringCamera.prototype as unknown as { cutAway(f: unknown): void }, cut = cam.cutAway;
+    cam.cutAway = function (this: SpringCamera, f: unknown) { cut.call(this, f); this.near = 0.1; };
+    try { expect(wrong(await fight('lane', TALL, 60, 3), 60).join()).toMatch(/he is behind a wall/); } finally { cam.cutAway = cut; }
   }, 60_000);
 });
 

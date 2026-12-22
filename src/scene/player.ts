@@ -9,7 +9,7 @@
 //    them puts them where it says, in the air too, and safe.ts (faults) checks the way before anyone plays it.
 //  - a press is never needed: without it the scene goes on by itself, to the same end. Only what it `keeps` differs, and a
 //    scene never ends without having kept one of the two.
-import type { SpringCamera } from '../actors/camera';
+import { NEAR as BEGINS, type SpringCamera } from '../actors/camera';
 import type { Controls, Mover } from '../actors/mover';
 import type { Speaking } from '../audio/speech';
 import { Asking, type Hands, type Heard } from '../play/ask';
@@ -56,7 +56,7 @@ export type Refusal = 'seen' | 'busy' | 'not now' | null;
 export interface SceneSave { seen: string[]; did: string[]; plays: Partial<Record<string, number>>; /** on when it was saved: play it again from its start, its events will not repeat */ on: string | null }
 /** a line on screen: what subtitles.ts needs */
 export interface Said { id: string; s: Spoken; t: number; words: readonly number[]; /** m from the hero */ far: number }
-export interface SceneLens { eye: P3; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean }
+export interface SceneLens { eye: P3; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean; /** the picture begins so far before the lens (m), where the play camera cuts a wall away; NEAR if left out */ near?: number }
 
 const RANK: Record<SceneKind, number> = { bark: 0, around: 1, talk: 2, framed: 3 };
 const LEASH: Record<SceneKind, number> = { bark: 30, around: 14, talk: 5, framed: Infinity };
@@ -475,7 +475,7 @@ export class ScenePlayer {
     const { cam, phys, hero } = this.w;
     this.aspect = aspect;
     this.dip = Math.max(0, this.dip - dt / BACK);
-    const play = this.playPose(), out = (p: Pose, heroShown: boolean): SceneLens => ({ eye: p.eye, look: { yaw: p.yaw, pitch: p.pitch }, roll: p.roll, fov: p.fov, heroShown });
+    const play = this.playPose(), out = (p: Pose, heroShown: boolean, near = BEGINS): SceneLens => ({ eye: p.eye, look: { yaw: p.yaw, pitch: p.pitch }, roll: p.roll, fov: p.fov, heroShown, near });
     const run = this.main;
     if (!run || !this.framed) {
       if (this.exit) {
@@ -484,8 +484,8 @@ export class ScenePlayer {
         if (e < 1) return out(between(this.exit.from, play, e), true);
         this.exit = null;
       }
-      if (run) return out(this.lean(run, play, dt), cam.heroShown);
-      return out(play, cam.heroShown);
+      if (run) return out(this.lean(run, play, dt), cam.heroShown, cam.near);
+      return out(play, cam.heroShown, cam.near);
     }
     if (run.swing?.tall !== isTall(aspect)) { run.swing = null; run.swing = { tall: isTall(aspect), by: swings(phys, run.score, this.live(run)) }; run.through.clear(); }
     const t = this.drawn(run, k), live = this.live(run, k), shot = run.score.lens(t, live), i = run.score.shotAt(t);

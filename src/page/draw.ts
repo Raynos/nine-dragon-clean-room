@@ -152,9 +152,9 @@ export class Drawing implements CellMeshes {
     const step = (SHADE * 2) / this.sun.shadow.mapSize.x * 8, snap = (v: number) => Math.round(v / step) * step;
     this.sun.target.position.set(snap(at.x), snap(at.y), snap(at.z)); this.sun.position.copy(this.sun.target.position).add(this.sunFrom);
   }
-  look(eye: Vec, yaw: number, pitch: number, roll: number, fov: number): void {
+  look(eye: Vec, yaw: number, pitch: number, roll: number, fov: number, near = NEAR): void {
     const c = this.camera; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(pitch, yaw, roll, 'YXZ');
-    if (c.fov !== fov) { c.fov = fov; c.updateProjectionMatrix(); }
+    if (c.fov !== fov || c.near !== near) { c.fov = fov; c.near = near; c.updateProjectionMatrix(); }
   }
   draw(): void { if (this.own.draw) this.own.draw(this.renderer, this.scene, this.camera); else this.renderer.render(this.scene, this.camera); }
 }

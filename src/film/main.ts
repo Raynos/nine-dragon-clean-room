@@ -2,6 +2,7 @@
 //   ?scene=c02|hook|answer   begins that one     ?press=1.2   in a film: the lit button is pressed so long after it lights
 //   ?film=1&w=1280&h=720     nothing runs by itself: window.film.frame() goes on by a sixtieth of a second and draws it
 import * as THREE from 'three/webgpu';
+import { NEAR } from '../actors/camera';
 import { Hand } from '../combat/bot';
 import { phaseOf } from '../hero/anim/blows';
 import { Input, type Action } from '../core/input';
@@ -152,7 +153,7 @@ if (scenes.main) {
       p.drawn = true; p.show(a, world, air);
     }
     for (const [f, p] of foes) if (!fight.foes.includes(f)) { scene.remove(p.mesh); p.mesh.geometry.dispose(); foes.delete(f); }
-    camera.position.set(lens.eye.x, lens.eye.y, lens.eye.z); camera.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll, 'YXZ'); camera.fov = lens.fov; camera.updateProjectionMatrix();
+    camera.position.set(lens.eye.x, lens.eye.y, lens.eye.z); camera.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll, 'YXZ'); camera.fov = lens.fov; camera.near = lens.near ?? NEAR; camera.updateProjectionMatrix();
     const at = scenes.staged(k)?.centre ?? feet;
     sun.target.position.set(at.x, at.y, at.z); sun.position.set(at.x - 9, at.y + 15, at.z + 8);
     layer.draw(dt);

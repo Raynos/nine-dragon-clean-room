@@ -2,8 +2,9 @@
 // like a thing with weight. It may move as fast as it likes, but its speed changes only so much from one picture to the next:
 // it never starts, turns back or stops in one. The way it looks is held to the same rule.
 //
-// Not held to it: what the player's own thumb turns (at once, always), a cut, and a wall that comes between (at once, or the lens
-// would be in it: `forced` counts those). Plain numbers, no three.js. Tests: tests/steady/.
+// Not held to it: what the player's own thumb turns (at once, always), and a cut. A wall that comes between does not pull it in at
+// once either: it comes in fast, over a few pictures, and what stands between is cut away as long (`near` in camera.ts).
+// Plain numbers, no three.js. Tests: tests/steady/.
 import type { Vec } from '../core/hook';
 import { angDiff, clamp } from '../core/rng';
 
@@ -20,6 +21,10 @@ export const STEADY = {
   close: 12, face: 16,
   /** and never faster than this on top of how fast he goes himself (m/s): coming in before a wall while he runs, and catching up when he flies */
   gain: [20, 9],
+  /** and coming in because of a wall, no farther than this in one picture (m), over how far he goes himself */
+  reel: 0.23,
+  /** out of a wall it only brushes it goes by itself, from so near (m) */
+  brush: 0.4,
   /** so near to him (m) it takes care not to run past its place */
   coat: 1.2,
   /** nobody moves so fast (m/s): he was put somewhere else, and that is a cut */
@@ -34,9 +39,6 @@ const take = (to: Vec, from: Vec): void => { to.x = from.x; to.y = from.y; to.z 
 export class SteadyLens {
   readonly eye: Vec = { x: 0, y: 0, z: 0 };
   yaw = 0; pitch = 0;
-  /** how often a wall has pulled it in at once, and whether one did in this picture */
-  forced = 0;
-  pulled = false;
   /** it is on its way in before a wall that is coming */
   hurried = false;
   private readonly v: Vec = { x: 0, y: 0, z: 0 };
@@ -57,11 +59,13 @@ export class SteadyLens {
    * @param pivot what the arm hangs from: the shoulder; `hub`: what the thumb turns it all about, the look point over him
    * @param thumb what the player turned since the last picture
    * @param free how far a lens may go from the look point towards a place, as a share of the way (1: all of it)
+   * @param wall one is coming, or there already
    * @param coat where it has to be instead, if from there it would see nothing but the inside of his coat
+   * @param off the shortest way out of a wall it touches
    */
-  step(dt: number, to: Vec, yaw: number, pitch: number, feet: Vec, pivot: Vec, hub: Vec, thumb: { yaw: number; pitch: number }, free: (to: Vec) => number, wall = false, coat?: (at: Vec) => Vec | null): void {
+  step(dt: number, to: Vec, yaw: number, pitch: number, feet: Vec, pivot: Vec, hub: Vec, thumb: { yaw: number; pitch: number }, free: (to: Vec) => number, wall = false, coat?: (at: Vec) => Vec | null, off?: (at: Vec) => Vec | null): void {
     const had = this.hurried;
-    this.pulled = this.hurried = false;
+    this.hurried = false;
     const gone = Math.hypot(feet.x - this.feet.x, feet.y - this.feet.y, feet.z - this.feet.z);
     if (dt <= 0 && !this.fresh) return;
     if (this.fresh || gone > Math.max(1.5, STEADY.jump * dt) || Math.abs(angDiff(this.wantYaw, yaw) - thumb.yaw) > 0.7) return this.put(to, yaw, pitch, feet, hub);
@@ -78,11 +82,12 @@ export class SteadyLens {
     // (a wall is coming, and it is farther out than it may be; once in a hurry it is so until it is there and at rest, or it would run past and come back)
     const stop = Math.hypot(to.x - pivot.x, to.y - pivot.y, to.z - pivot.z), over = Math.hypot(eye.x - pivot.x, eye.y - pivot.y, eye.z - pivot.z) - stop;
     const hurry = this.hurried = (wall && over > 0.25) || (had && (over > 0.05 || Math.hypot(v.x - f.x, v.y - f.y, v.z - f.z) > 3)), push = STEADY.push * (hurry ? STEADY.hurry : 1);
-    const gain = hurry ? 40 : clamp(STEADY.gain[0] - 0.5 * Math.hypot(f.x, f.y, f.z), STEADY.gain[1], STEADY.gain[0]);
+    const gain = hurry ? Math.min(STEADY.gain[0], STEADY.reel / dt) : clamp(STEADY.gain[0] - 0.5 * Math.hypot(f.x, f.y, f.z), STEADY.gain[1], STEADY.gain[0]);
     for (let i = 1; i <= n; i++) {
       const u = i / n, ex = want.x + (to.x - want.x) * u - eye.x, ey = want.y + (to.y - want.y) * u - eye.y, ez = want.z + (to.z - want.z) * u - eye.z;
       const most = pushAt(Math.hypot(v.x, v.y, v.z), h, hurry), e = Math.hypot(ex, ey, ez), s = e > 1e-6 ? Math.min(STEADY.close * e, gain, Math.sqrt(0.8 * push * e)) / e : 0;
       const aim = { x: g.x * k + ex * s, y: g.y * k + ey * s, z: g.z * k + ez * s };
+      if (hurry) { const l = Math.hypot(aim.x, aim.y, aim.z), q = l > gain ? gain / l : 1; aim.x *= q; aim.y *= q; aim.z *= q; }
       // (towards him never faster than it can stop where it should be: a hand's breadth farther and it is in his coat)
       const ix = pivot.x - eye.x, iy = pivot.y - eye.y, iz = pivot.z - eye.z, il = Math.hypot(ix, iy, iz);
       if (il > 1e-3) {
@@ -101,7 +106,7 @@ export class SteadyLens {
     take(want, to); take(this.feet, feet); take(this.hub, hub); this.wantYaw = yaw; this.wantPitch = pitch;
     // (near enough is there)
     if (Math.hypot(angDiff(this.yaw, yaw), this.pitch - pitch) < 1e-4 && Math.hypot(this.yv, this.pv) < 0.01) this.face(yaw, pitch);
-    // a wall between: there at once, and going with him from there
+    // it touches a wall: along it, if that is no more than it may do by itself. Otherwise it goes on as it was, through it
     const open = free(eye);
     if (open < 1) {
       let x = pivot.x + (eye.x - pivot.x) * open, y = pivot.y + (eye.y - pivot.y) * open, z = pivot.z + (eye.z - pivot.z) * open;
@@ -109,18 +114,21 @@ export class SteadyLens {
       const out = Math.hypot(eye.x - pivot.x, eye.y - pivot.y, eye.z - pivot.z), far = Math.hypot(to.x - pivot.x, to.y - pivot.y, to.z - pivot.z), u = far > 1e-6 ? Math.min(1, out / far) : 1;
       const x2 = pivot.x + (to.x - pivot.x) * u, y2 = pivot.y + (to.y - pivot.y) * u, z2 = pivot.z + (to.z - pivot.z) * u;
       if (Math.hypot(x2 - eye.x, y2 - eye.y, z2 - eye.z) < Math.hypot(x - eye.x, y - eye.y, z - eye.z)) { x = x2; y = y2; z = z2; }
-      // (if that is no more than it may do by itself, it is no jolt: it slides along)
-      const s = { x: (x - old.x) / dt, y: (y - old.y) / dt, z: (z - old.z) / dt };
-      if (Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z) > pushAt(Math.hypot(was.x, was.y, was.z), dt, hurry)) { this.forced++; this.pulled = true; take(v, f); } else take(v, s);
-      eye.x = x; eye.y = y; eye.z = z;
+      // (or straight out of the wall: it slides along one a hand's breadth deep, and the way to him is long)
+      const o = off?.(eye);
+      if (o && Math.hypot(o.x - eye.x, o.y - eye.y, o.z - eye.z) < Math.hypot(x - eye.x, y - eye.y, z - eye.z)) ({ x, y, z } = o);
+      if (Math.hypot(x - eye.x, y - eye.y, z - eye.z) < STEADY.brush) this.over({ x, y, z }, old, was, f, dt, hurry);
     }
-    // (out of his coat, as far as it may go without a jolt. It was put there at once, on top of its own braking, when he stepped into a cut towards it)
-    const out = this.pulled ? null : coat?.(eye);
-    if (out) {
-      const s = { x: (out.x - old.x) / dt, y: (out.y - old.y) / dt, z: (out.z - old.z) / dt }, change = Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z), most = pushAt(Math.hypot(was.x, was.y, was.z), dt, hurry), c = change > most ? most / change : 1;
-      for (const a of ['x', 'y', 'z'] as const) { v[a] = was[a] + (s[a] - was[a]) * c; eye[a] = old[a] + v[a] * dt; }
-    }
-    for (const a of ['x', 'y', 'z'] as const) this.seen[a] = this.pulled ? v[a] : (eye[a] - old[a]) / dt;
+    const out = coat?.(eye);
+    if (out) this.over(out, old, was, f, dt, hurry);
+    for (const a of ['x', 'y', 'z'] as const) this.seen[a] = (eye[a] - old[a]) / dt;
+  }
+  /** over to there in this picture, or as far that way as it may go without a jolt, and against him (`f`: how he goes) no farther than a wall may pull it */
+  private over(to: Vec, old: Vec, was: Vec, f: Vec, dt: number, hurry: boolean): void {
+    const s = { x: (to.x - old.x) / dt, y: (to.y - old.y) / dt, z: (to.z - old.z) / dt }, own = Math.hypot(s.x - f.x, s.y - f.y, s.z - f.z), slow = own > STEADY.reel / dt ? STEADY.reel / dt / own : 1;
+    for (const a of ['x', 'y', 'z'] as const) s[a] = f[a] + (s[a] - f[a]) * slow;
+    const change = Math.hypot(s.x - was.x, s.y - was.y, s.z - was.z), most = pushAt(Math.hypot(was.x, was.y, was.z), dt, hurry), c = change > most ? most / change : 1;
+    for (const a of ['x', 'y', 'z'] as const) { this.v[a] = was[a] + (s[a] - was[a]) * c; this.eye[a] = old[a] + this.v[a] * dt; }
   }
   /** it looks just so, from now */
   face(yaw: number, pitch: number): void { this.yaw = this.wantYaw = yaw; this.pitch = this.wantPitch = pitch; this.yv = this.pv = 0; }

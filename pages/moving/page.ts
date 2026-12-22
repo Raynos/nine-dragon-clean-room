@@ -110,7 +110,7 @@ async function boot(): Promise<Record<string, unknown>> {
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     framing.update(dt, feet, camera.aspect);
     cam.update(dt, feet, camera.aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
-    camera.position.set(cam.eye.x, cam.eye.y, cam.eye.z); camera.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); camera.fov = cam.fov; camera.updateProjectionMatrix();
+    camera.position.set(cam.eye.x, cam.eye.y, cam.eye.z); camera.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); camera.fov = cam.fov; camera.near = cam.near; camera.updateProjectionMatrix();
     crowd.draw(gone, feet, cam.eye); marks.draw();
     const c = Math.cos(yun.facing), n = Math.sin(yun.facing);
     pool.begin(); body.draw({ x: yun.x, y: 0, z: yun.z, facing: yun.facing, ahead: yun.vx * n + yun.vz * c, aside: yun.vx * c - yun.vz * n, grounded: true, stance: 'ready', blow: null, reel: 0, lie: 0, spent: false }, gone, pool); pool.end();

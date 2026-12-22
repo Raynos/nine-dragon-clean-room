@@ -16,10 +16,14 @@ const WIDE = 1440 / 900, TALL = 402 / 874;
 /** the whole near plane, plus a hair: anything closer than this shows through the lens */
 const SEEN = M.lensRadius - 0.005;
 
-/** what is wrong with this lens, if anything */
-function fault(phys: Physics, eye: Vec, feet: Vec): string | null {
+/** what is wrong with this lens, if anything. (While it comes in through a wall, that wall is cut away: then he must be seen from where the picture begins.) */
+function wrongWith(phys: Physics, cam: SpringCamera, feet: Vec): string | null {
+  const neck = { x: feet.x, y: feet.y + M.bodyRadius + 2 * M.bodyHalfHeight, z: feet.z };
+  return cam.behind ? (lineClear(RAPIER, phys.world, neck, cam.begins(neck), SOLID, new Set()) ? null : 'behind a wall') : fault(phys, cam.eye, feet, cam.near);
+}
+function fault(phys: Physics, eye: Vec, feet: Vec, near = NEAR): string | null {
   const w = phys.world;
-  if (w.intersectionWithShape(eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(SEEN), undefined, SOLID)) return 'in a solid';
+  if (w.intersectionWithShape(eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball((SEEN * near) / NEAR), undefined, SOLID)) return 'in a solid';
   if (insideMesh(RAPIER, w, eye.x, eye.y, eye.z, SOLID)) return 'inside a mesh';
   // and it sees the hero: from the neck to the shoulder to the lens there is no wall (the path is bent, so
   // judge from the point beside the hero at the lens's own side)
@@ -78,7 +82,7 @@ describe('in the course alleys', () => {
         cam.turn(Math.sin(i * 0.031) * 0.16 * skip, Math.cos(i * 0.047) * 0.04 * skip);
         cam.update(M.tick * skip, p, aspect, { facing: b.hero.facing, speed: Math.hypot(b.hero.vel.x, b.hero.vel.z) });
         frames++;
-        expect(fault(place.phys, cam.eye, p)).toBeNull();
+        expect(wrongWith(place.phys, cam, p)).toBeNull();
       }
       expect(b.hero.pos.x).toBeGreaterThan(to.x - 0.5); // it did run the whole alley
       expect(frames).toBe(600 / skip);

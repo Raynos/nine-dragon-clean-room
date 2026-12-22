@@ -29,7 +29,8 @@ export function seen(cam: SpringCamera, phys: Physics, aspect: number, hero: Vec
     const ahead = -sy * cp * x + sp * y - cy * cp * z, right = cy * x - sy * z, above = sy * sp * x + cp * y + cy * sp * z;
     if (ahead < 0.1 || Math.abs(right) > ahead * tv * aspect || Math.abs(above) > ahead * tv) { if (why) why.off++; continue; }
     const d = Math.hypot(x, y, z);
-    if (phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.02)) { if (why) why.wall++; continue; }
+    const o = cam.behind ? cam.near * d / ahead : 0; // (the picture begins there)
+    if (phys.cast(e.x + x / d * o, e.y + y / d * o, e.z + z / d * o, x / d, y / d, z / d, d - o - 0.02)) { if (why) why.wall++; continue; }
     if (cam.heroShown && covered(e, p, hero, M.bodyRadius, 2 * (M.bodyRadius + M.bodyHalfHeight))) { if (why) why.hero++; continue; }
     ok++;
   }
@@ -65,7 +66,8 @@ export function heroIn(cam: SpringCamera, phys: Physics, aspect: number, feet: V
   for (const up of [0.8, 1.25, 1.65]) {
     const x = feet.x - e.x, y = feet.y + up - e.y, z = feet.z - e.z, ahead = -sy * cp * x + sp * y - cy * cp * z, d = Math.hypot(x, y, z);
     if (ahead < 0.1 || Math.abs(cy * x - sy * z) > ahead * tv * aspect || Math.abs(sy * sp * x + cp * y + cy * sp * z) > ahead * tv) continue;
-    if (!phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_VEIL)) ok++;
+    const o = cam.behind ? cam.near * d / ahead : 0;
+    if (!phys.cast(e.x + x / d * o, e.y + y / d * o, e.z + z / d * o, x / d, y / d, z / d, Math.max(0, d - o - M.bodyRadius), G_WORLD | G_PLATFORM | G_VEIL)) ok++;
   }
   return ok / 3;
 }
