@@ -1653,19 +1653,20 @@ no figure are missing.
 
 ## What keeps homes from the start
 
-City 8b115fed, both halves, worked out from the gaps on 22 December; not walked.
+City a47db13b, both halves, 22 December. The first line is walked. The others are the most it
+can become: gaps and narrow places are opened in the sums, not by drawn pieces.
 
-| Homes | How many |
-|---|---|
-| reached on foot | 7,950 |
-| behind a gap in a street or a stair, 1,094 gaps | 4,930 |
-| New Tower, no core with a lift and a stair drawn | 4,327 |
-| a street at the wall, but too high without a lift | 942 |
-| no street at the wall | 718 |
-| in all | 18,867 |
+| Homes | How many | Of all |
+|---|---|---|
+| reached on foot today | 8,104 | 43% |
+| with all 1,135 known gaps opened at once | 10,292 | 55% |
+| with every place under 0.9 m behind them widened too | 12,888 | 68% |
+| with the New Tower's core, a lift and a stair | 17,215 | 91% |
+| in all | 18,863 | |
 
-- All gaps closed make 68%. With the New Tower's core it's 91%, and 90% are needed. So
-  the lock can't be reached without that core.
+- 90% are needed, 16,977 homes. So the lock can't be reached without the New Tower's core,
+  and there's little to spare without lifts in the houses that are too high for a stair.
+- 36 of the 1,135 gaps end where nobody can stand. They are left shut in these sums.
 - **Open: doors.** A home counts as reached when there's ground he can walk to at its
   house's wall. Nobody has counted yet how many of those houses have a door there. For a
   player a house without a door isn't reached, so these numbers may still fall.
