@@ -2,9 +2,10 @@
 
 Random bodies and joints go through what core.py does to them, in any order: joints change, break, come back, bodies fall, a few are worked out apart (a gust), the same question is asked twice,
 the same place in the memory is asked something else, the order of elimination is made afresh in the middle. After every step the answer is compared with fast.c, which starts from nothing each time.
-`breaks` puts nine faults into copies of keep.c, one at a time, and asks whether this test notices. Then two faults in how fastcore.py is used."""
-import ctypes as C, os, subprocess, sys, tempfile
-sys.dont_write_bytecode = True
+`breaks` puts nine faults into copies of keep.c, one at a time, and asks whether this test notices. Then two faults in how fastcore.py is used,
+and a core.py that reads the wind and the crowd too early: fastcore.py must say that it was never compared, and must still give that core.py's own answer."""
+import ctypes as C, json, os, shutil, subprocess, sys, tempfile
+sys.dont_write_bytecode = True; os.environ['FASTCORE_COMPARING'] = '1'
 import numpy as np, fastcore
 core = fastcore.core; P, F, I, B = core.P, core.F, core.I, core.B; PLAIN = fastcore._lib.plain
 FAULTS = {
@@ -61,6 +62,36 @@ def go(K, seed, steps=40):
     K.keep_free(p); return worst
 
 
+EARLY = ("N = Q[0, :, 0]; w = ", "N = Q[:, :, 0].min(0); w = ")      # what only rests now lifts if ANY load case pulls it up: a rule that needs all of them at once
+ASK = """import sys, json; sys.path[:0] = [sys.argv[1]+'/collapse-fast', sys.argv[1]+'/collapse', sys.argv[2]]; import numpy as np, core, fastcore, own
+assert core.__file__.startswith(sys.argv[1]) and fastcore.HERE.startswith(sys.argv[1]), 'not the copies'
+q = lambda *a: None; out = []
+for n, d, k in own.cities():
+    row = []
+    for m in (core, fastcore):
+        c = m.City(json.loads(json.dumps(d)), log=q)
+        try: r = m.Run(c, log=q).go(); row.append([r.fell.tolist(), [round(float(x), 6) for x in np.minimum(r.view['use'], 9)], [e for e in c.err if 'NOT COMPARED' in e]])
+        except RuntimeError as e: row.append(['error', str(e), []])
+    out.append(row)
+print(json.dumps(out))"""
+
+
+def early():
+    """In a copy of both folders, with the fingerprint of today's files beside a core.py that has since been changed."""
+    top = os.path.dirname(fastcore.HERE); bad = 0
+    with tempfile.TemporaryDirectory() as t:
+        for d in ('collapse', 'collapse-fast', 'city'): os.mkdir(f'{t}/{d}')
+        for f in ('collapse/fast.c', 'collapse/build.py', 'collapse-fast/fastcore.py', 'collapse-fast/keep.c', 'city/teststand.py'): shutil.copy(f'{top}/{f}', f'{t}/{f}')
+        json.dump(dict(files=fastcore.prints()), open(t+'/collapse-fast/passed.json', 'w')); src = open(top+'/collapse/core.py').read(); assert src.count(EARLY[0]) == 1
+        for what, text in (('core.py as it was', src), ('core.py that reads the loads too early', src.replace(*EARLY))):
+            open(t+'/collapse/core.py', 'w').write(text)
+            for how in ('0', '1'):
+                p = subprocess.run([sys.executable, '-B', '-c', ASK, t, fastcore.HERE], env=dict(os.environ, FASTCORE_COMPARING=how), capture_output=True, text=True); assert not p.returncode, p.stderr[-2000:]
+                L = json.loads(p.stdout.splitlines()[-1]); same = sum(a[:2] == b[:2] for a, b in L); said = sum(bool(b[2]) for a, b in L); new = text != src; ok = (same == len(L) and said == (len(L) if new else 0)) if how == '0' else (same < len(L)) == new; bad += not ok
+                print(f"{'right ' if ok else 'WRONG '} {what}, {'as both.py runs it, short cuts on' if how == '1' else 'as anybody runs it'}: {same} of {len(L)} the same as that core.py, {said} marked NOT COMPARED")
+    return bad
+
+
 def notices(K, rounds): return next(((s, w) for s in range(rounds) for w in [go(K, s)] if not w < 1e-6), None)
 
 
@@ -79,4 +110,6 @@ if __name__ == '__main__':
         undo(); bad += not ok; print('refused ' if ok else 'ACCEPTED', what)
     def nan(r): c = r.c; c.jf = c.jf.copy(); c.jf[-1] = np.nan; return lambda: None
     def forgets(r): r._push_over = lambda *a: core.Run._push_over(r, *a); return lambda: None
-    refused('a joint whose direction is not a number', nan); refused('core.py no longer comes by the place where the wind and the crowd are worked out', forgets); sys.exit(bad > 0)
+    refused('a joint whose direction is not a number', nan); refused('core.py no longer comes by the place where the wind and the crowd are worked out', forgets)
+    if 'breaks' in sys.argv: bad += early()
+    sys.exit(bad > 0)

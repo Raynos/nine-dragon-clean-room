@@ -28,6 +28,10 @@ differ are ties: the repaired tester itself gives more than one order for them. 
 whole city took 333 s, and 1,459 s in the repaired tester (5 threads, taken while others
 worked). A small part gains little.
 
+`passed.json` holds the fingerprint of the files that `both.py` last found the same. If
+one has changed since, every answer carries "NOT COMPARED" among its input errors, and
+no short cut that leans on how `core.py` is written is taken. Run `both.py` then.
+
 A run stopped by its limit on rounds has "NOT FINISHED" among its input errors and is no
 verdict. `keep.c` is the solver. `both.py` ends with 1 if anything differs: run it after
 every change to `keep.c`, `fastcore.py` or `core.py`.

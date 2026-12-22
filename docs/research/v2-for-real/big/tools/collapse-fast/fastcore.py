@@ -8,9 +8,20 @@ equations exactly but keeps its work, and redoes only what changed since the las
 both.py compares the two. To run any program that says "import core" with this one instead, change nothing in it:
 
     python fastcore.py PROGRAM.py its own words...       e.g. python ../collapse-fast/fastcore.py teststand.py prow"""
-import ctypes as C, importlib.util, os, subprocess, sys, tempfile, time
+import ctypes as C, hashlib, importlib.util, json, os, subprocess, sys, tempfile, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+
+
+def prints():
+    """What an answer rests on: the rules, their library, the solver, and this file."""
+    return {f: hashlib.sha256(open(f'{ROOT}/{f}', 'rb').read()).hexdigest()[:16] for f in ('collapse/core.py', 'collapse/fast.c', 'collapse-fast/keep.c', 'collapse-fast/fastcore.py')}
+
+
+PASSED = HERE+'/passed.json'      # written by both.py when it has found the two testers the same
+CHANGED = sorted(f for f, h in prints().items() if h != (json.load(open(PASSED))['files'] if os.path.exists(PASSED) else {}).get(f))
+COMPARING = os.environ.get('FASTCORE_COMPARING') == '1'      # both.py is at work: every short cut is on, as that is what it has to judge
+SHORT = COMPARING or not CHANGED      # short cuts that lean on how core.py is written are taken only with a core.py that both.py has passed
 # Lines of core.py that say the same in less time: it looks through every contact for each joint that is asked for, two minutes in a city with 130,000 joints. If core.py no longer has them, it runs as it is.
 QUICKER = [("z = key == min(x, y)*n_+max(x, y); ty = q['type']", "z = _order[np.searchsorted(_sorted, min(x, y)*n_+max(x, y)):np.searchsorted(_sorted, min(x, y)*n_+max(x, y), 'right')]; ty = q['type']"),
            ("if not z.any(): self.err.append(f\"joint between", "if not len(z): self.err.append(f\"joint between"),
@@ -21,7 +32,8 @@ QUICKER = [("z = key == min(x, y)*n_+max(x, y); ty = q['type']", "z = _order[np.
 def _core():
     """A copy of core.py of its own, so that the plain one can be used beside it."""
     f = ROOT+'/collapse/core.py'; m = importlib.util.module_from_spec(importlib.util.spec_from_file_location('core_kept', f)); src = open(f).read()
-    if all(src.count(a) == 1 for a, _ in QUICKER):
+    if not SHORT: pass
+    elif all(src.count(a) == 1 for a, _ in QUICKER):
         for a, b in QUICKER: src = src.replace(a, b)
     else: print('fastcore.py: core.py has changed, so a big city is read slowly. Look at QUICKER', file=sys.stderr)
     exec(compile(src, f, 'exec'), m.__dict__); return m
@@ -90,12 +102,12 @@ class Lib:
 
     def solver_solve(self, s, x, m):
         run, idx, jn, whole = self.open[s.value]; q = run.kept; place = -1
-        if whole and m > 3 and not self.put_off:                                                  # core.py asks for every load case each time it lets something lift, and looks at the first alone until nothing lifts any more: the rest is worked out then, once
+        if SHORT and whole and m > 3 and not self.put_off:                                                  # core.py asks for every load case each time it lets something lift, and looks at the first alone until nothing lifts any more: the rest is worked out then, once
             f = sys._getframe(1).f_locals; u = f.get('u')
-            if u is not None and u.shape == (m, len(idx), 6) and u.ctypes.data == x.value: run.later = (s, u, u[1:].copy()); u[1:] = 0; m = 1; place = 0
+            if u is not None and u.shape == (m, len(idx), 6) and u.ctypes.data == x.value: run.later = (s, u, u[1:].copy()); u[1:] = np.nan; m = 1; place = 0      # not a number until they are worked out, so that nothing can take them for no load
         elif whole: q.step = 1 if self.put_off else q.step+1; place = q.step if q.step < 8 else -1      # each question of a round has its own place in the memory
         if K.keep_solve(q.p, len(idx), P(idx), x, m, place): raise RuntimeError('solve failed')
-        if len(idx) and m and not np.isfinite(np.ctypeslib.as_array(C.cast(x, C.POINTER(C.c_double)), (m*len(idx)*6,)).sum()): raise RuntimeError('the solver gave something that is not a number')      # it would count as not over any limit
+        if len(idx) and not np.isfinite(np.ctypeslib.as_array(C.cast(x, C.POINTER(C.c_double)), (m*len(idx)*6,)).sum()): raise RuntimeError('the solver gave something that is not a number')      # it would count as not over any limit
 
     def solver_size(self, s): return self.open[s.value][0].kept.facts()['bytes']/8
 
@@ -127,6 +139,7 @@ class Run(core.Run):
     def go(self):
         """A run that is cut short by the limit on rounds never reads as "stands": it is an error, and the lanes print those."""
         r = super().go()
+        if CHANGED and not COMPARING: self.c.err.append(f'NOT COMPARED: {", ".join(CHANGED)} changed since both.py last found this tester the same as the repaired one. Run both.py'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
         if self.stopped: self.c.err.append(f'NOT FINISHED: things still gave way after {self.max_rounds} rounds, so this is no verdict'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
         return r
 

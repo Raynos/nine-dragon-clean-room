@@ -4,11 +4,14 @@ python both.py [set ...] [--with stand|fast] [--city FOLDER] [--limit SECONDS] [
   sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand)
   --with stand   the old C++ program, judged piece by piece
   --with fast    fastcore.py, judged block by block (the default when it is there)
-The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs."""
+The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs.
+A "tie" is a city where the same blocks fall, only in another round, and where the repaired tester itself gives more than one order in 40 runs: it counts as the same.
+When fooled, sweep, cases and own all come out the same, the fingerprint of core.py, fast.c, keep.c and fastcore.py goes into passed.json. Without it fastcore.py says NOT COMPARED on every answer."""
 import copy, glob, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT+'/collapse')
 import numpy as np
+os.environ['FASTCORE_COMPARING'] = '1'
 import core, fastcore
 TRUE = fastcore.hilly(core)      # the repaired tester with the word "hill", as teststand.py uses it
 quiet = lambda *a: None
@@ -94,6 +97,7 @@ def show(sets, other, folder=None, verbose=False, tol=.01):
             t2 = time.time(); ta += t1-t; tb += t2-t1; n += 1
             if b is None: print(f'NO ANSWER {s} {name}: {word}', flush=True); kind += 1; wrong += 1; continue
             q = differ(a, b, tol); same += q['same']; kind += q['kinder']; wrong += q['verdict'][0] != q['verdict'][1]
+            if not q['same'] and not (q['only_a'] or q['only_b'] or q['load']) and q['blocks'] and q['blocks'][:2] == (0, 0) and q['verdict'][0] == q['verdict'][1] and any((repaired(d, run)['blocks'] != a['blocks']).any() for _ in range(40)): q['same'] = True; same += 1; print(f'tie    {s} {name}: the same blocks fall, and the repaired tester itself does not always give one order')
             if q['same'] and not verbose and s != 'city': continue
             print(f"{'same  ' if q['same'] else 'KINDER' if q['kinder'] else 'differ'} {s} {name}: {q['verdict'][0]} / {q['verdict'][1]}, fell {a['fell']} / {b['fell']} of {a['of']} / {b['of']}, hardest {100*a['hardest']:.0f}% / {100*b['hardest']:.0f}%, rounds {a['rounds']} / {b['rounds']}, {t1-t:.1f} s / {t2-t1:.1f} s"+(f", blocks down only there {q['blocks'][0]}, only here {q['blocks'][1]}, in another round {q['blocks'][2]}" if q['blocks'] else ''), flush=True)
             if q['same']: continue
@@ -110,4 +114,6 @@ if __name__ == '__main__':
     for k in ('--with', '--city', '--tol'):
         if k in A: i = A.index(k); opt[k] = A[i+1]; del A[i:i+2]
     v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])
-    w = opt.get('--with') or ("fast" if os.path.exists(HERE+'/fastcore.py') else 'stand'); t = show(sets, dict(stand=stand_, fast=fast_)[w], opt.get('--city'), v, float(opt.get('--tol', .01))); sys.exit(t['same'] != t['n'])
+    w = opt.get('--with') or ("fast" if os.path.exists(HERE+'/fastcore.py') else 'stand'); t = show(sets, dict(stand=stand_, fast=fast_)[w], opt.get('--city'), v, float(opt.get('--tol', .01))); 
+    if w == 'fast' and t['same'] == t['n'] and {'fooled', 'sweep', 'cases', 'own'} <= set(sets) and '--tol' not in opt: json.dump(dict(files=fastcore.prints(), day=time.strftime('%Y-%m-%d'), cities=t['n']), open(fastcore.PASSED, 'w'), indent=1); print('passed.json written: fastcore.py may be used with this core.py')
+    sys.exit(t['same'] != t['n'])
