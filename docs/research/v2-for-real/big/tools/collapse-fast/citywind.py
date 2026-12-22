@@ -60,11 +60,10 @@ def arrived(c, city):
 def main(folder, run, parts):
     run = os.path.abspath(run); city = forces(run); os.chdir(folder); sys.path.insert(0, os.getcwd()); sys.argv = ['teststand.py']; import teststand as T
     if json.load(open('../versions.json')).get('id') not in os.path.basename(run): print('LOOK: the name of the run does not hold the id of this city. The forces of another drawing would be wrong')
-    keep = T.set_wind; Base = core.Run; seen = {}
+    keep, go, seen = T.set_wind, core.Run.go, {}
 
-    class Run(Base):
-        def go(self): r = super().go(); seen['r'] = r; return r
-    core.Run = Run
+    def look(self): r = go(self); seen['r'] = self; return r
+    core.Run.go = look      # on the class itself: teststand.py has made its own Run from it when it was loaded
     for q in parts:
         for own in (True, False):
             note = {}
@@ -78,11 +77,15 @@ def main(folder, run, parts):
                 with contextlib.redirect_stdout(text): T.run(q, name='x')
             except SystemExit as e: note['end'] = str(e)
             r = seen.get('r')
-            if r is None: print(f'{q}: NOT RUN: {note.get("end", text.getvalue()[-300:])}', flush=True); continue
+            if r is None: sys.exit(f'{q}: NOT RUN: {note.get("end", text.getvalue()[-300:])}')
             c, v = r.c, r.view; ids = [p['id'] for p in c.pieces]; k = max(('use', 'cut', 'tip'), key=lambda n: v[n].max(initial=0)); i = int(v[k].argmax()); on = 'the rock' if k == 'use' and c.earth[i] else ids[c.pc[c.ja[i]]] if k == 'use' else ''
             at = f'{ids[c.pc[c.jb[i]]]} on {on}' if k == 'use' else ids[c.pc[i]]+(' inside' if k == 'cut' else ', its body tips or slides'); f = (r.fell >= 0) & ~c.held; off = arrived(c, city)
             print(f"{q[:60]} | {'its own wind   ' if own else 'the wind it gets in the city'} | {int(f.sum())} of {c.nb} fall, {r.rounds} rounds, verdict {r.verdict}, repeatable {r.summary().get('repeatable')} | hardest {v[k].max():.0%}, {at} | off the city's wind by at most {off[0]:.1f} kN, {off[1]}", flush=True)
             if f.any(): b = np.flatnonzero(f); print('     first down:', '; '.join(f'{ids[c.pc[x]]} in round {r.fell[x]}, {r.why[x]}' for x in b[np.argsort(r.fell[b], kind='stable')][:6]))
+            z = r.last; ok = r.alive & ~c.held; j = np.flatnonzero(r.on & ok[c.jb] & (z['use'] >= .95)); b = np.flatnonzero(ok & (z['cut'] >= .95)); st = c.structures(r.on)[1]; turned = np.zeros(st.max()+1, bool); m = np.flatnonzero(r.hinge.any(1) | r.slip | r.slid); turned[st[c.jb[m]]] = True; near = {}
+            for x, u, w in [(c.jb[q], z['use'][q], f"{ids[c.pc[c.jb[q]]]} on {'the rock' if c.earth[q] else ids[c.pc[c.ja[q]]]}") for q in j]+[(q, z['cut'][q], ids[c.pc[q]]+' inside') for q in b]:
+                if u > near.get(w, (0,))[0]: near[w] = float(u), bool(turned[st[x]])
+            if near: print(f'     THIN, standing at the end at 95% or more: {len(near)}, in bodies where a joint has turned or slid: {sum(t for _, t in near.values())}:', '; '.join(f"{w} {u:.1%}{' (turned)' if t else ''}" for w, (u, t) in sorted(near.items(), key=lambda q: -q[1][0])[:14]))
             if note.get('new') or note.get('bare'): print(f"     without a force from the city: {len(note['new'])} {note['new'][:4]}; with no free face for it: {len(note['bare'])} {note['bare'][:4]}")
 
 

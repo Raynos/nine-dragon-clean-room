@@ -10,6 +10,7 @@ errors, and the names of the pieces on air. Then a reading known to be wrong, wi
 everywhere, and a second reading that loses touches of a piece with rock, are put through the same comparison; if no part shows a difference in either, the comparison proves nothing.
 With out=DIR each part leaves own-N.txt, light-N.txt and wrong-N.txt there: a line for each block, each joint with its
 area, each error and each piece on air, with every digit, so that anyone can put them side by side with diff.
+A quick case is 'u.clW51h*', five houses on the cliff: 11 s. In city 910b377b none of its pieces is on air, so there the list of names is empty.
 """
 import contextlib, io, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
@@ -21,7 +22,7 @@ def watch(most):
     import resource, threading
     def look():
         while resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30 < most: time.sleep(.1)
-        print(f'STOPPED BY ITSELF above {most:g} GB: no result for this part', flush=True); os._exit(2)
+        print(f'STOPPED BY ITSELF above {most:g} GB: no result for this part', file=sys.__stderr__, flush=True); os._exit(2)      # not to stdout: that is caught while teststand.py reads
     threading.Thread(target=look, daemon=True).start()
 
 
