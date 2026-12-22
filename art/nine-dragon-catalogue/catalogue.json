@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:43:35.611748+00:00",
+  "updated": "2026-12-22T12:49:35.050306+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3804,10 +3804,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-kingfisher-silt-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico"
+      ]
     },
     {
       "id": "fort-ward.fortified-entry-frame",
@@ -3852,10 +3855,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellquill-fort-ward-watch-desk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico"
+      ]
     },
     {
       "id": "fort-ward.reinforced-shutter",
@@ -4991,10 +4997,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-amber-lotus-covered-reservoir-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office"
+      ]
     },
     {
       "id": "rain-works.overflow-spillway",
@@ -6327,10 +6336,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities"
+      ]
     },
     {
       "id": "visor-barracks.duty-roster",
@@ -6410,10 +6422,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-second-sitting-canteen-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess"
+      ]
     },
     {
       "id": "visor-barracks.corridor-wall-protection",
@@ -6962,10 +6977,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-horizon-spire-foot-61-observation-ledge-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works"
+      ]
     },
     {
       "id": "spire-foot.ceremonial-stair",
@@ -6994,10 +7012,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-cirrus-ridge-wind-shield-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works"
+      ]
     },
     {
       "id": "spire-foot.metal-fin-cladding",
@@ -31139,6 +31160,151 @@
     }
   ],
   "packs": [
+    {
+      "name": "Spire Foot • Jade Horizon No. 61 observation ledge",
+      "desc": "Remaster of the exact archived Cloud Spine overlook. Genuine radial pavers, blue-slate cantilever, reflective glaze on rounded ceramic posts, eight open patterned rail bays and an independent enamel marker. Same historical envelope, pivot and approach height, actual landscaped native proof with matched donor. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-horizon-spire-foot-61-observation-ledge-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/jade-horizon-spire-foot-61-observation-ledge-v2-1.webp",
+      "morePreviews": [
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-2.webp",
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-3.webp",
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-4.webp",
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-5.webp",
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-6.webp",
+        "previews/jade-horizon-spire-foot-61-observation-ledge-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Silt • Pile Forest Waterbank",
+      "desc": "Original-fit weathered Pile Forest terrain insert: fractured slate, wet sediment, sculpted reed fans, a half-submerged root and thin discarded celadon beside a quiet green pool. Three verified static GLBs, editable source and native five-angle proof with the exact original beside it.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-kingfisher-silt-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-kingfisher-silt-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-kingfisher-silt-v2-2.webp",
+        "previews/ultra-pile-forest-kingfisher-silt-v2-3.webp",
+        "previews/ultra-pile-forest-kingfisher-silt-v2-4.webp",
+        "previews/ultra-pile-forest-kingfisher-silt-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Second Sitting • Visor Barracks canteen tray",
+      "desc": "P2 Visor Barracks pressed enamel still life with three real recessed sections, rolled garnet rim, North Watch Mess service printing and cushioned feet. Exact original standalone fit and three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-second-sitting-canteen-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/visor-barracks-second-sitting-canteen-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/visor-barracks-second-sitting-canteen-tray-v2-2.webp",
+        "previews/visor-barracks-second-sitting-canteen-tray-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Amber Lotus RW/07 · Rain Works",
+      "desc": "Exact Rain Works covered reservoir remastered with glazed jade barrel, turned brass bands, oxidized copper lotus lid, four open-base basalt contacts and a fictional RW/07 unit plate. Three validated native LODs and matched archives; original donor additionally rebuilt from source byte-for-byte. Not operational; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-amber-lotus-covered-reservoir-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-2.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-3.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-4.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-5.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-6.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-7.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-8.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-9.webp",
+        "previews/ultra-rain-works-amber-lotus-covered-reservoir-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Fort Ward • Bellquill watch desk",
+      "desc": "Exact Fort Ward watch-desk remaster with lacquered cedar cabinetry, open pigeonholes and knee space, original hand-ruled curved folio, tucked paper stock, and actual recessed ink pot. Near geometry 83.9% lighter than the exact archived original. Three validated tiers, native side-by-side evidence, editable; no integration or game changes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellquill-fort-ward-watch-desk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bellquill-fort-ward-watch-desk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-2.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-3.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-4.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-5.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-6.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-7.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-8.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-9.webp",
+        "previews/ultra-bellquill-fort-ward-watch-desk-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Visor Barracks • Kestrel Ledger 27 inspection desk",
+      "desc": "Exact fixed municipal desk remaster, with walnut edge, restored blue-green enamel, real ledger leaves, bowed metal lamp with hollow shade, and period stationery. Three static native-tested LODs and nine WebGL evidence boards with exact archived mesh comparators; far batches into four draws. No interactions, lights, placement or collision.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-2.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-3.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-4.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-5.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-6.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-7.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-8.webp",
+        "previews/ultra-visor-barracks-kestrel-ledger-27-inspection-desk-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Cirrus Ridge 19 · Spire Foot",
+      "desc": "Exact-fit Spire Foot decorative wind shield: six individually bowed 18 mm optical glass panes, bronze frame, aged celadon, subtle etched swallows and three genuine slate plinths. Verified pixel transmission and three native LODs. Exact archived comparison and optional stage evidence; no integration or collision.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-cirrus-ridge-wind-shield-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-2.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-3.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-4.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-5.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-6.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-7.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-8.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-9.webp",
+        "previews/ultra-spire-foot-cirrus-ridge-wind-shield-v2-10.webp"
+      ]
+    },
     {
       "name": "Evening Corolla • Black Lotus Table Lantern",
       "desc": "Original-fit Black Lotus tabletop lantern with cast ruby and celadon petals, turned ebony plinth, a ribbed emissive paper shade and a genuinely open finial. Three verified static GLBs, editable source and native WebGL proof with the exact archive donor beside it.",
@@ -55554,6 +55720,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Black Lotus · Moonwater Tea Room",
+      "desc": "Five verified near-detail GLBs in a lit tea room: Night Peony booth, Moonwater brocade divider, Evening Corolla lantern, Cupped Moon table and Snowfinch tea service. Fifteen native rays put the tray on the actual inset tabletop. Room architecture, lighting and the lamp stand are proof dressing, not gameplay or a new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/black-lotus-moonwater-tea-room-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/black-lotus-moonwater-tea-room-room.webp",
+          "label": "Room view: brocade, booth, tea service and lotus lantern"
+        },
+        {
+          "path": "previews/black-lotus-moonwater-tea-room-threshold.webp",
+          "label": "Opposite angle from the tea room entrance"
+        },
+        {
+          "path": "previews/black-lotus-moonwater-tea-room-service.webp",
+          "label": "Fitted ceramic tea service on the jade-inset tabletop"
+        }
+      ]
+    },
     {
       "name": "Sky Docks · Quay Four Passenger Terminal",
       "desc": "Five verified near-detail GLBs on a new passenger concourse: Wind Ledger canopy, Quay Four arrivals, Cloud Jack crane, Harbor Gull stores and Tern Goods freight. Shared deck placement and 15 open sightlines beneath the canopy were measured in the art stage. Not gameplay or a new pack count.",
