@@ -141,9 +141,9 @@ export const queue = (wishes, names, turn) => [...wishes].sort((a, b) => (turn ?
  *  if it says itself where he stands (put) before its first picture: a mission's page has played on, and another helper's changes are not to be seen in it. `alone=1` forbids it. */
 export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && last.who === whose(w) && last.view === w.view && last.url === addressOf(w.page) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
-/** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare. One holds
+/** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare (the line lets a page run in from 50 % and its 3 GB: they go before a third browser). One holds
  *  about 3.5 GB, so the third begins under 9 and the fourth under 12, and what is `up` goes on until all hold 16: at 20 the line would stop the run */
-export const helps = (n, wait, free, held, up = false) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 55 && held < (up ? 16 : [9, 12][n - 2])));
+export const helps = (n, wait, free, held, up = false) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= (up ? 59 : 64) && held < (up ? 16 : [9, 12][n - 2])));
 /** the folder the shared page server stands on, '' while none runs. A run begun from a copy of the repository has another folder than that, and once waited for its own until it died */
 export const home = async () => { try { return await (await fetch(`http://localhost:${PORT}/__shared`, { signal: AbortSignal.timeout(20_000) })).text(); } catch { return ''; } };
 /** per cent of the memory free, by the Mac itself */
