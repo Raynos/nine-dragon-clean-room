@@ -44,6 +44,8 @@ export interface BodyParams {
   pallor?: number;
   /** Shoulder breadth against what sex, age and muscle make of it (1 when it is left out). */
   shoulders?: number;
+  /** The shoulders so much higher, as a share of his height: a shorter neck (guards 0.018, which is where people have them). */
+  neck?: number;
   /** The waist, and with it the belt, so much higher (m). */
   waist?: number;
 }
@@ -95,7 +97,7 @@ export function resolveParams(p: Partial<Omit<BodyParams, 'face'>> & { face?: Pa
     skin: p.skin ?? clamp(0.3 + bell(r) * 0.3, 0, 1),
     legRatio: p.legRatio ?? bell(r) * 0.7,
     headScale: p.headScale ?? 1 + bell(r) * 0.03,
-    ...(p.pallor ? { pallor: p.pallor } : {}), ...(p.shoulders ? { shoulders: p.shoulders } : {}), ...(p.waist ? { waist: p.waist } : {}),
+    ...(p.pallor ? { pallor: p.pallor } : {}), ...(p.shoulders ? { shoulders: p.shoulders } : {}), ...(p.waist ? { waist: p.waist } : {}), ...(p.neck ? { neck: p.neck } : {}),
   };
 }
 
