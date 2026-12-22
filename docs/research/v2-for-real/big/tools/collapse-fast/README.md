@@ -348,3 +348,13 @@ core.py itself runs each group twice, with its own wind and with the city's. The
 forces come from the pushes.npz of a storm run of the same city. `file` writes them
 out for other scripts, and `onto()` puts them on a group that is already cut. What
 leans on a group and what falls on it is still missing.
+
+## Feet over a cliff (`cliffs.py`)
+
+The tester leaves out the rock under the part of a foot that is over air and
+takes the rest as firm. It does not know that a rock edge can break away.
+`python cliffs.py ALL_FOLDER [OUT.json] [storm=RUN]` lists every foot on rock
+with a part over air, and every foot too near an edge for its load. It needs no
+tester: 360 MB, one to three minutes for a whole city. It finds the west feet of
+the high bridges as they were in 37b419c1, a third over air. How near is too
+near rests on a guess of 35 kPa for the rock; the head of the file says how.
