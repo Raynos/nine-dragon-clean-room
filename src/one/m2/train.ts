@@ -5,6 +5,7 @@
 import * as THREE from 'three/webgpu';
 import type { Game, Host, Lens, Mark, PlayedGame, Playing } from '../../../pages/one/types';
 import { SpringCamera } from '../../actors/camera';
+import { HisSounds } from '../../audio/his-sounds';
 import { feel } from '../../combat/feel';
 import type { FightControls } from '../../combat/fighter';
 import { Framing } from '../../combat/framing';
@@ -118,6 +119,8 @@ export class TrainGame implements PlayedGame {
     hemi.color.setHex(w.sky); hemi.groundColor.setHex(w.ground); hemi.intensity = w.hemi; fog.color.setHex(w.fog); fog.near = w.near; fog.far = w.far; sun.color.setHex(w.sun); sun.intensity = w.bright; rim.intensity = 0.25 + 0.4 * w.hemi * (rock ? 0.5 : 1);
     const d = mid.dir({ x: SUN.x, y: SUN.y, z: SUN.z }); sun.target.position.set(here.x, here.y, here.z); sun.position.set(here.x + d.x * 30, here.y + d.y * 30, here.z + d.z * 30); rim.target.position.copy(sun.target.position); rim.position.set(here.x - d.x * 9, here.y + 6, here.z - d.z * 9);
     this.hangs(dt);
+    // (what is heard has its place in the world, and the picture is made in the frame of his car: so the ear is at his head)
+    const { x, y, z } = hero.pos; this.steps.update(world, { eye: { x, y: y + 1.7, z }, look: { yaw: cam.yaw } });
     const near = view.near(s, 3); lamps.forEach((l, i) => { const lamp = near[i]; if (!lamp) { l.intensity = 0; return; } l.position.copy(lamp.at).applyMatrix4(inverse); l.intensity = 40 * lamp.k * clamp(1.5 - Math.hypot(l.position.x - here.x, l.position.z - here.z) / 16, 0, 1); });
     for (const x of view.shut(s, dt)) { void x; this.play('door', 0.9, 0.8 + 0.3 * Math.random()); } this.sparks.update(world, brake.glow, cars[carAt(ride, hero.pos).i], v);
     wind.z = -clamp(v * 0.62, 0, 13) * (rock ? 0.8 : 1); wind.x = Math.sin(this.time * 1.7) * 1.4 * fast; wind.y = 0.6 * fast;
@@ -133,8 +136,9 @@ export class TrainGame implements PlayedGame {
   get beam(): number | null { const { run } = this, due = run.hero.dead || !run.hero.grounded ? null : run.passing.due(run.hero.pos); return due && due.t < 1.3 && due.t > 0.1 && !run.passing.duck.run ? due.t : null; }
   private air() { const at = this.run.stretch; return at.sort === 'rock' ? AIR.rock : [AIR.before, AIR.gold, AIR.full][(at.crossing ?? 1) - 1]; }
   private play(id: Parameters<Host['told']['audio']['play']>[0], volume: number, pitch = 1): void { this.host.told.audio.play(id, { volume, pitch }); }
+  /** his steps on the tin, his landings and his hook */ private steps!: HisSounds;
   private sounds(): void {
-    const { run, cam } = this, play = this.play.bind(this);
+    const { run, cam } = this, play = this.play.bind(this); this.steps = new HisSounds(run.hero, this.host.told.audio);
     run.passing.on((e) => { if (e.type === 'beam') { play('wind_rush', 1.3, 1.25); play('monorail_pass', 0.5, 1.6); cam.shake(0.16); } if (e.type === 'struck') play('hit_metal', 1.4, 0.5); if (e.type === 'thrown') play('wind_rush', 1.2, 0.8); if (e.type === 'back') play('land', 1); });
     run.on((e) => { if (e.type === 'squeal') play('squeal', 1.5, 0.8); if (e.type === 'stretch') play('wind_rush', 1.5, e.to.sort === 'rock' ? 0.5 : 0.7); if (e.type === 'up') this.behind(); });
     run.fight.on((e) => { switch (e.type) { case 'swing': play('jian_swing', 0.8, e.heavy ? 0.85 : 1); break; case 'hit': play(e.hit.blocked ? 'block' : e.hit.heavy ? 'jian_heavy' : 'jian_hit', 0.9); break; case 'parry': play('parry', 1); break; case 'clang': play('block', 0.9, 0.7); break; case 'hurt': play('guandao_hit', 1); break; case 'kill': play('enemy_die', 0.8); break; } });
