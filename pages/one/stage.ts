@@ -1,6 +1,7 @@
 // What the first mission is drawn with: one renderer for the whole page and a scene for each of its places, in the city's own surfaces, light
 // and dark picture. The pieces are those of pages/parts/stage.ts, which opens a renderer of its own for every place and so cannot hold two.
 import * as THREE from 'three/webgpu';
+import { seen } from '../../src/core/breath';
 import { SharedMeshes } from '../../src/draw/shared';
 import { goodsMaterial, goodsSheets } from '../../src/look/green/goods';
 import { rockMaterial, rockSheets } from '../../src/look/green/cliff';
@@ -36,10 +37,11 @@ export class Screen {
     const screen = this;
     const { renderer, camera, wear: { scans, dirt, rooms } } = this, scene = new THREE.Scene(), look = p.look ?? { shapes: {} }, all = [...Object.values(look.shapes), ...(look.movers ?? []).map((m) => m.shape)];
     const light = await oneLight(renderer, scene, camera, { place: 'market', ...p.lights, solids: p.solids, lamps: p.lamps, wet: p.wet, bulb: p.bulb, phone }), { now, mirror } = light;
+    /** whoever has stood in this scene, also those who have gone out of it since (spare bodies): their shapes go with the place */ const stood = new Set<WeakRef<THREE.Object3D>>(); scene.addEventListener('childadded', (e) => { stood.add(new WeakRef(e.child)); });
     const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }), m = new THREE.Matrix4(); scene.add(pieces.group);
     // (the market is made while Ho talks: four milliseconds of it in a picture and no more. The first place of all has nobody to wait for)
-    const behind = screen.pictures > 0; let since = performance.now();
-    const breath = async (): Promise<void> => { if (!behind || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
+    let since = performance.now();
+    const breath = async (): Promise<void> => { if (!seen() || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), new THREE.Matrix4()); await breath(); }
     /** what only this place has, and goes with it */ const own: { dispose(): void }[] = [pieces, skin];
     const movers = (look.movers ?? []).map((v, i) => { const name = `mover ${i}`; v.at(0, m); pieces.add(name, v.shape.build(), m); return { v, name }; });
@@ -79,7 +81,7 @@ export class Screen {
       }).catch((e: unknown) => { console.warn('not made beforehand:', e); })); },
       /** drawn whole again: what is only drawn when it is asked for was drawn while shaders were still missing */ anew() { light.air.hours.sun.shadow.needsUpdate = true; light.dark.anew(); },
       // (what is shared between places stays: the scans, the dirt, the rooms and the painted sheets, look/sheet.ts)
-      stop() { light.dispose(); scene.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); for (const x of own) x.dispose(); scene.clear(); },
+      stop() { light.dispose(); for (const x of [scene, ...[...stood].map((r) => r.deref())]) x?.traverse((o) => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; g?.dispose(); }); stood.clear(); for (const x of own) x.dispose(); scene.clear(); },
     };
   }
 }

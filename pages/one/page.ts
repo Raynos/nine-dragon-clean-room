@@ -59,8 +59,8 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
 const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed/i.test(String(e)) || !!(window as { fileGone?: string }).fileGone) && !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(String(e));
-/** bytes on the graphics card from which the next change of place opens the page again */
-const FULL = 9e8;
+/** bytes that places he has left may have forgotten on the graphics card. With more, the next one opens in a fresh page. The same after so many changes: the page's own memory grows with each, and nothing here can read it */
+const FULL = 7e8, OFTEN = 6;
 /** where he goes: a place of the city, or a mission. `fresh`: from its first beat, `at`: from that one */
 interface Goes { place?: string; mission?: string; fresh?: boolean; at?: string }
 /** One stay: a mission, or a place of the city, from the moment he comes in until he leaves. Its fights, words, screen and places are its own. What all of them
@@ -92,17 +92,19 @@ async function boot(): Promise<void> {
   const film = (): Scenes => now?.film ?? NO_SCENES, films = {} as Scenes;
   for (const k of Object.keys(NO_SCENES) as (keyof Scenes)[]) Object.defineProperty(films, k, { get: () => { const s = film(), v = s[k]; /* (a film with a talk in it: the talk has its own Skip and its own Enter, in the same corner) */ if (now?.talking && k === 'skips') return false; if (now?.talking && k === 'hold') return (_on: boolean, dt: number) => s.hold(false, dt); return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(s) : v; }, set: (v) => { const s = film(); if (s !== NO_SCENES) (s as unknown as Record<string, unknown>)[k] = v; } });
   const layer = scenePage(films, undefined, { name: (b, glass) => press(b as Action, glass ? 'touch' : input.device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' '), down: (b) => input.set(b as Action, true), up: (b) => input.set(b as Action, false) });
-  const touch = touchControls(input, coarse), lasts = new Set(document.body.children), been = new Set<string>();
+  const touch = touchControls(input, coarse), lasts = new Set(document.body.children), been = new Set<string>(); let changed = 0;
   /** the page opens again, without its address's questions */
   const again = (): void => { /* (the picture he leaves stands there until the next one is drawn) */ if (now?.there) { now.frame(0); goes(still(canvas)); } else goes(null); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
+  /** the same way, but by a page load: where to is on the shelf by now, and only `fresh` is not */
+  const opens = (goes: Goes): void => { if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); again(); };
   /** From one stay to the next in the same page: his last picture stays, the next place's first one comes over it, and the game goes on in that. False: this has to
-   *  be done by opening the page again. That is so on a phone, which has no memory to spare, for mission 1 a second time (its file remembers the first), and when the graphics card has filled up: what a place leaves behind is not all given back yet */
+   *  be done by opening the page again. That is so on a phone, which has no memory to spare, and for mission 1 a second time (its file remembers the first). When the graphics card has filled up, the page opens again too, but that is known only after he has left: what a place leaves behind is not all given back yet */
   const changes = (goes: Goes): boolean => {
-    if (coarse || q.has('load') || !now || goes.mission === 'm1' && been.has('m1') || (screen.renderer.info.memory as { total?: number }).total! > FULL) return false; const old = now; pause.shuts(); input.letGo(); input.blocked = true; now = null; if (location.search) history.replaceState(null, '', location.pathname);
+    if (coarse || q.has('load') || !now || goes.mission === 'm1' && been.has('m1')) return false; const old = now; pause.shuts(); input.letGo(); input.blocked = true; now = null; if (location.search) history.replaceState(null, '', location.pathname);
     void (async () => {
       const first = stands(goes); wait.textContent = 'Loading'; document.body.classList.add('loading'); await new Promise((r) => setTimeout(r, 700)); if (goes.mission) been.add(goes.mission);
-      old.leave(); document.body.classList.add('loading'); if (!first.isConnected) document.body.append(first); dark(true); pause.begins(); await comesIn(goes, null); input.blocked = false;
-    })().catch((e: unknown) => { console.error(e); again(); });
+      old.leave(); if ((screen.renderer.info.memory as { total?: number }).total! > FULL || ++changed >= OFTEN) { opens(goes); return; } document.body.classList.add('loading'); if (!first.isConnected) document.body.append(first); dark(true); pause.begins(); await comesIn(goes, null); input.blocked = false;
+    })().catch((e: unknown) => { console.error(e); opens(goes); });
     return true;
   };
   if (first.mission) been.add(first.mission);
@@ -135,7 +137,7 @@ async function boot(): Promise<void> {
   const open = async (id: string, own?: Free['open']): Promise<PlayedGame> => {
     const is = own ? { open: own } : mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start'); if (gone) { g.stop(); throw new Error('he has left'); }
     for (const [k, v] of Object.entries({ ...told.story, says: told.says, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
-    g.fight.ease = EASE[visit.ease]; fights.push(g.fight); step(`place ${id}`); if (!own) await mission.opened?.(g as Game); step(`people ${id}`); return g;
+    g.fight.ease = EASE[visit.ease]; fights.push(g.fight); step(`place ${id}`); if (!own) await mission.opened?.(g as Game); /* (he left while it was being furnished: the runner has forgotten it) */ if (gone) { g.stop(); throw new Error('he has left'); } step(`people ${id}`); return g;
   };
   /** what this beat needs ready before he sees anything of it: the cover stays on so long */ let warm: Promise<void> | null = null;
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)

@@ -3,7 +3,8 @@
 //   between(work())       a few milliseconds a picture while the game is on the screen; at once while the page still loads, when nobody sees a jerk
 /** ms of a picture that such work may take */
 const SHARE = 4;
-const seen = (): boolean => typeof document !== 'undefined' && document.documentElement?.dataset?.shown === 'yes';
+/** he sees the game. Not while the page loads, nor on the way from one place to the next: the page says so (pages/one/page.ts) */
+export const seen = (): boolean => typeof document !== 'undefined' && document.documentElement?.dataset?.shown === 'yes';
 const picture = (): Promise<void> => new Promise((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); });
 
 export function atOnce<T>(work: Generator<undefined, T>): T { for (let is = work.next(); ; is = work.next()) if (is.done) return is.value; }

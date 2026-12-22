@@ -156,7 +156,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   // On a phone nothing smooths over time and swallows what is left, so there it is cut lower)
   tone.cap!.value = steady ? 176 : 64; light = vec4(min(max(light.rgb, 0), tone.cap), 1);
   let still: N = light;
-  if (steady) { const over: N = traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera); made.push(over); still = over.getTextureNode(); }
+  if (steady) { /* (three would make this picture itself, with a depth nobody reads, and keep it on the card when the place is gone) */ const now: N = rtt(light, null as never, null as never, { depthBuffer: false, type: THREE.HalfFloatType } as never); made.push(now); const over: N = traa(now, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera); made.push(over); still = over.getTextureNode(); }
   else if (o.haze) made.push(still = rtt(light));
   const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
   // (in the sun every wall is brighter than `glowFrom`, and the glow of all of them is a veil: such a place starts it higher)
