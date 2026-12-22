@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:19:20.004369+00:00",
+  "updated": "2026-12-22T11:24:18.247280+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16721,10 +16721,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/seabird-condenser-water-tower-twin",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.raised-air-duct",
@@ -17633,10 +17636,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat-fold-and-ferry-counter-and-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.tiled-shop-shell",
@@ -19795,10 +19801,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.two-tier-pagoda-display-kiosk",
@@ -20230,10 +20239,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-bloom-black-lotus-cloth-calligraphy-banners",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.reflective-lotus-offering-bowl",
@@ -20363,10 +20375,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonwake-midnight-brocade-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.widened-costume-rack",
@@ -30857,6 +30872,107 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moonwake Midnight Brocade · Black Lotus",
+      "desc": "A static midnight blue opera robe with independently drawn moon and chrysanthemum goldwork, true folded and lined cuffs, contoured lapel, raised trim, worn metal hook and no mannequin. Three close-to-far mesh tiers match the old hanging silhouette and rail position. Native historical old-vs-new comparisons, context and textile closeups included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-moonwake-midnight-brocade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-2.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-3.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-4.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-5.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-6.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-7.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-8.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-9.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-10.webp",
+        "previews/ultra-black-lotus-moonwake-midnight-brocade-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Night Bloom No. 07 cloth calligraphy banners",
+      "desc": "Standalone exact P1 Black Lotus banner duet. Fixed physically doubled deep-plum and wine silk panels with individual dimensional folds, true open brass suspension loops, landed lacquer-and-stone frames, and individually suspended tasseled cords. Original archived geometry comparison, editable three native LODs and native night-market proof. Static art only; no animation or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-bloom-black-lotus-cloth-calligraphy-banners",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-2.webp",
+        "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-3.webp",
+        "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-4.webp",
+        "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-5.webp",
+        "previews/ultra-night-bloom-black-lotus-cloth-calligraphy-banners-6.webp"
+      ]
+    },
+    {
+      "name": "Fort Ward • Vermilion Passage 12 timber paifang",
+      "desc": "Exact-fit standalone remaster of the original civil ceremonial timber arch. Open three-bay layout, four stone plinths and redwood columns, twelve seated outer and ridge supports, closed curled lapis hip roof and original bilingual Four Seasons Gate inscription. Three verified runtime detail tiers, editable source, and paired native WebGL against the verified archived source replay. Staged surroundings do not ship; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-2.webp",
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-3.webp",
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-4.webp",
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-5.webp",
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-6.webp",
+        "previews/ultra-fort-ward-vermilion-passage-12-timber-paifang-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Seabird 36 | Water Tower Village Twin Condenser",
+      "desc": "Rust-red guard, two recessed fan housings, genuine grilles, back louvers and four grounded foot pads. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/seabird-condenser-water-tower-twin",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/seabird-condenser-water-tower-twin-1.webp",
+      "morePreviews": [
+        "previews/seabird-condenser-water-tower-twin-2.webp",
+        "previews/seabird-condenser-water-tower-twin-3.webp",
+        "previews/seabird-condenser-water-tower-twin-4.webp",
+        "previews/seabird-condenser-water-tower-twin-5.webp",
+        "previews/seabird-condenser-water-tower-twin-6.webp",
+        "previews/seabird-condenser-water-tower-twin-7.webp",
+        "previews/seabird-condenser-water-tower-twin-8.webp",
+        "previews/seabird-condenser-water-tower-twin-9.webp"
+      ]
+    },
+    {
+      "name": "Fold & Ferry • Eighteen Steps laundry counter and signs",
+      "desc": "P1 laundromat furnishings: fitted teak folding counter, open slatted shelf, individually shaped laundry and two framed bilingual service boards. Both local origins and archived R1B envelopes preserved across three verified LODs; native room and matched comparison images.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat-fold-and-ferry-counter-and-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/laundromat-fold-and-ferry-counter-and-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/laundromat-fold-and-ferry-counter-and-sign-v2-2.webp",
+        "previews/laundromat-fold-and-ferry-counter-and-sign-v2-3.webp"
+      ]
+    },
     {
       "name": "Red Reed | Black Lotus Hanging Brocade",
       "desc": "Independently patterned red brocade with raised clasps, an open hem, true rounded and lined sleeves, and its own hanger. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
