@@ -34,7 +34,7 @@ async function openCloth(): Promise<void> {
   beam.people = has('people') ? all.map((p) => p.mesh) : [];
   // (the yard's lamps burn with the cloth as they do with a screen)
   const as = new Screens(channel.picture, [AS_SCREEN], glass); let t = Number(ask.get('t') ?? 0), stop = ask.has('t'), told = -1, quiet = 0; const wind = { x: 0.7, y: 0, z: 0.5 };
-  const place = (dt: number): void => { for (const k of ['tao', 'right', 'left'] as const) men[k].show(poseAt(k, t, [LENS[0], BOARDS, LENS[2]]), dt, wind); };
+  const place = (dt: number): void => { for (const k of ['tao', 'right', 'left'] as const) { const p = poseAt(k, t, [LENS[0], BOARDS, LENS[2]]); men[k].mesh.visible = Math.abs(p.pos.x) < 3; men[k].show(p, dt, wind); /* (out of the light he waits out of sight for the loop to need him) */ } };
   stage.each.push((dt) => {
     const was = t % LOOP; if (!stop) t += dt; const now = t % LOOP; place(stop ? 0 : dt); if (now < was) told = -1;
     // a little blood on the glass, from the first cut on

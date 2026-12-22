@@ -125,17 +125,17 @@ export function cloth(beam: Beam, o: { over?: number; sheet?: number; air?: (p: 
   const mesh = new THREE.Mesh(g, m); mesh.name = 'Beam • cloth'; mesh.position.copy(beam.from).addScaledVector(beam.way, beam.far); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), beam.way); mesh.frustumCulled = false; return mesh;
 }
 
-/** The light in the air between the lens and the cloth, with the shadows of whoever stands in it streaming out behind them. See-through: hand it to dark.clear(). */
+/** The light in the air between the lens and the cloth (it stops a metre short, for the cloth swings), with the shadows of whoever stands in it streaming out behind them. See-through: hand it to dark.clear(). */
 export function shaft(beam: Beam, o: { strength?: number; steps?: number } = {}): THREE.Mesh {
-  const { strength = 0.011, steps = 18 } = o, d = beam.far, w = beam.wide / 2, h = beam.tall / 2, k = 0.012, g = new THREE.BufferGeometry(), v: number[] = [];
-  for (const [z, q] of [[d * k, k], [d * 0.995, 0.995]]) for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) v.push(x * w * q, y * h * q, -z);
+  const { strength = 0.011, steps = 18 } = o, d = beam.far, w = beam.wide / 2, h = beam.tall / 2, k = 0.012, end = 1 - 1.1 / d, g = new THREE.BufferGeometry(), v: number[] = [];
+  for (const [z, q] of [[d * k, k], [d * end, end]]) for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) v.push(x * w * q, y * h * q, -z);
   g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex([0, 5, 1, 0, 4, 5, 1, 6, 2, 1, 5, 6, 2, 7, 3, 2, 6, 7, 3, 4, 0, 3, 7, 4, 0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6]);
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide }), into = uniform(beam.lens.matrixWorldInverse);
   m.colorNode = Fn(() => {
     const local = (p: N, one: number): N => (into as N).mul(vec4(p, one)).xyz, a: N = local(cameraPosition, 1), way: N = normalize(local(positionWorld, 1).sub(a)), enter: N = length(local(positionWorld, 1).sub(a));
     // where the ray leaves: the nearest of the four sides and the cloth that it goes out through
     let out: N = float(200); const side = (n: N): void => { const f: N = dot(way, n), at: N = dot(a, n).negate().div(f); out = min(out, f.greaterThan(1e-5).select(at, float(200))); };
-    const sx = w / d, sy = h / d; side(vec3(1, 0, sx)); side(vec3(-1, 0, sx)); side(vec3(0, 1, sy)); side(vec3(0, -1, sy)); { const at: N = float(-d * 0.995).sub(a.z).div(way.z); out = min(out, way.z.lessThan(-1e-5).select(at, float(200))); }
+    const sx = w / d, sy = h / d; side(vec3(1, 0, sx)); side(vec3(-1, 0, sx)); side(vec3(0, 1, sy)); side(vec3(0, -1, sy)); { const at: N = float(-d * end).sub(a.z).div(way.z); out = min(out, way.z.lessThan(-1e-5).select(at, float(200))); }
     const long: N = max(out.sub(enter), 0), jit: N = fract((interleavedGradientNoise(screenCoordinate.xy as N) as N).add(floor(beam.time.mul(60)).mod(64).mul(0.618))), dir: N = normalize(positionWorld.sub(cameraPosition)), one: N = long.div(steps); let sum: N = vec3(0);
     for (let i = 0; i < steps; i++) { const p: N = positionWorld.add(dir.mul(one.mul(jit.add(i)))), far: N = max(length(p.sub(vec3(...beam.from.toArray() as [number, number, number]))), 1.4), smoke: N = mx_noise_float(p.mul(0.55).add(vec3(0, beam.time.mul(-0.12), beam.time.mul(0.2)))).mul(0.45).add(0.75); sum = sum.add(beam.haze(p).mul(smoke).div(far.mul(far))); }
     return sum.mul(one).mul(strength * d * d).mul(exp(enter.mul(-0.012)));

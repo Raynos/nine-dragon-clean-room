@@ -17,7 +17,7 @@ import type { Ground } from '../screens/stage';
 export const BOARDS = 13.55, LENS: V3 = [0, BOARDS + 0.95, -28], CLOTH: V3 = [0, BOARDS + 0.95, 0];
 export const THROW: BeamOpts = { from: LENS, to: CLOTH, wide: 39, behind: true, bright: 2.3, astray: 0.028 };
 /** for the lamps of the cloth's light on the yard: the numbers of a screen of its size */
-export const AS_SCREEN: Screen = { id: 'cloth', kind: 'lamps', at: [0, 5, 6], turn: 0, lean: 20, wide: 40, tall: 22, bright: 0.7 };
+export const AS_SCREEN: Screen = { id: 'cloth', kind: 'lamps', at: [0, 2.6, 5], turn: 0, lean: 10, wide: 40, tall: 22, bright: 0.7 };
 export interface Yard extends Ground { beams: Glow[]; seats: V3[] }
 
 export function yard(): Yard {
