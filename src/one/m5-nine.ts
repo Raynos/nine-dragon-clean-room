@@ -9,7 +9,7 @@ import { shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { says } from './cabin';
 import { FEI, YUN } from './m5-folk';
-import { NEW_TOWER, ROOF, TOWER, towers } from './m5-places';
+import { NEW_TOWER, ROOF, TOWER, TOWER_LIGHT, towers } from './m5-places';
 
 export const NINE = {
   /** s from "Watch." to the first floor that goes; from the first to the last; and how long one floor takes */ waits: 1.5, sweep: 4, floor: 0.22,
@@ -23,6 +23,8 @@ const COLS = Math.ceil(TOWER.wide / 4);
 const behind = (): Lens => shot({ x: 1.15, y: 0.5, z: ROOF.edge + 3.7 }, { x: NEW_TOWER.x * 0.72, y: 62, z: NEW_TOWER.z + 30 }, 78);
 
 export class Show {
+  /** how much of the tower is lit, 1 to 0: it is their light too */
+  get tower(): number { return this.out < 0 ? 1 : clamp(1 - this.out / NINE.sweep, 0, 1); }
   /** since the tower began to go; since her thumb moved; since the window came back (s). Below 0: not yet */
   out = -1; thumb = -1; lit = -1;
   private watched = 0; private quiet = -1; private readonly said = new Set<string>();
@@ -50,11 +52,12 @@ export class Show {
 
 /** the three of them, the phone and the tower */
 class Nine implements Extra {
-  readonly show = new Show(); readonly cast: Cast; private readonly phone: THREE.Mesh; private readonly cells: THREE.InstancedMesh; private readonly was = new Float32Array(TOWER.all * TOWER.wide).fill(-1); private waves = -1;
+  readonly show = new Show(); readonly cast: Cast; private readonly phone: THREE.Mesh; private readonly front: THREE.Light; private readonly cells: THREE.InstancedMesh; private readonly was = new Float32Array(TOWER.all * TOWER.wide).fill(-1); private waves = -1;
   private constructor(readonly game: Game) {
     const { marks } = game, cast = this.cast = Cast.in(game), look = (id: string) => () => says('m5/sixth-window', game.line) === id;
     const y = marks.yun, yun = cast.put('yun', YUN, { ...y.at, facing: y.facing }), f = marks.fei, fei = cast.put('fei', FEI, { ...f.at, facing: f.facing });
     yun.st.mode = 'sit'; yun.st.seat = 0.42; yun.looks = () => { const w = this.window; return { ...w, y: w.y - 1.5 }; }; yun.speaks = look('yun'); fei.speaks = look('fei'); fei.looks = () => (this.show.out < 0 ? this.game.hero.pos : { x: f.at.x - 0.2, y: f.at.y - 0.7, z: f.at.z - 0.7 });
+    this.front = game.scene.getObjectByName(TOWER_LIGHT) as THREE.Light;
     // her phone, with the plan of the tower on it: forty floors, orange, and of every four windows one, his among them
     this.phone = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.16, 0.009), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.02, 0.022, 0.03) }));
     this.cells = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.0062, 0.0027), new THREE.MeshBasicNodeMaterial({ color: 0xffffff }), TOWER.lit * COLS); const m = new THREE.Matrix4();
@@ -66,7 +69,7 @@ class Nine implements Extra {
   get window(): Vec { return towers.get(this.game.marks)!.at(TOWER.lit, TOWER.his); }
   /** what has changed since the last picture */
   private paint(): void {
-    const t = towers.get(this.game.marks)!, c = new THREE.Color(); let any = false;
+    this.front.intensity = 1.5 * this.show.tower + (this.show.lit >= 0 ? 0.12 : 0); const t = towers.get(this.game.marks)!, c = new THREE.Color(); let any = false;
     for (let f = 1; f <= TOWER.lit; f++) for (let w = 1; w <= TOWER.wide; w++) { const i = (f - 1) * TOWER.wide + w - 1, k = this.show.at(f, w); if (k === this.was[i]) continue; this.was[i] = k; any = true; t.set(f, w, k); if (w % 4 === TOWER.his % 4) this.cells.setColorAt((f - 1) * COLS + Math.floor((w - 1) / 4), c.setRGB(0.05 + 1.95 * k, 0.05 + 0.75 * k, 0.07 + 0.13 * k)); }
     if (any) { t.paint(); this.cells.instanceColor!.needsUpdate = true; }
   }

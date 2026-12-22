@@ -1,10 +1,11 @@
 // The painted signs, plates and stamps of mission 5 (src/screens/art/m5-*.webp), as flat boards in the scene.
 import * as THREE from 'three/webgpu';
 
-const urls = import.meta.glob('../screens/art/m5-*.webp', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const urls = import.meta.glob(['../screens/art/m5-*.webp', '../screens/art/work-{live,wet,washing}.webp'], { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const PLATE = [0.5, 0.118] as const;
 /** m */
 export const SIZES = {
+  /** home-made, by the electricians */ 'work-live': [0.4, 0.27], 'work-wet': [0.4, 0.27], 'work-washing': [0.4, 0.27],
   dial: [1, 1], danger: [0.4, 0.6], rubber: [0.6, 0.4], line: [0.6, 0.4], lift: [1.8, 0.6], stamp: [0.12, 0.042], 'plate-new-tower': [0.72, 0.17], 'plate-full': [0.42, 0.1],
   'plate-first-station': PLATE, 'plate-night-market': PLATE, 'plate-ladder-street': PLATE, 'plate-ward-9': PLATE,
 } as const;
@@ -16,7 +17,7 @@ export interface Hung { at: readonly [number, number, number]; yaw?: number; fla
 const paints = new Map<SignId, THREE.MeshStandardNodeMaterial>();
 const paint = (id: SignId): THREE.MeshStandardNodeMaterial => {
   let m = paints.get(id); if (m) return m; const brass = id === 'dial' || id.startsWith('plate'), ink = id === 'stamp';
-  m = new THREE.MeshStandardNodeMaterial({ roughness: brass ? 0.4 : 0.62, metalness: brass ? 0.35 : 0, side: THREE.DoubleSide, ...(ink ? { transparent: true, depthWrite: false } : { alphaTest: 0.5 }) }); paints.set(id, m); const url = urls[`../screens/art/m5-${id}.webp`]; if (!url) throw new Error(`there is no sign m5-${id}`);
+  m = new THREE.MeshStandardNodeMaterial({ roughness: brass ? 0.4 : 0.62, metalness: brass ? 0.35 : 0, side: THREE.DoubleSide, ...(ink ? { transparent: true, depthWrite: false } : { alphaTest: 0.5 }) }); paints.set(id, m); const url = urls[`../screens/art/${id.startsWith('work') ? '' : 'm5-'}${id}.webp`]; if (!url) throw new Error(`there is no sign m5-${id}`);
   // (no pictures in a test: then it stays plain)
   if (typeof document !== 'undefined' && typeof Image !== 'undefined') { const t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; }
   return m;

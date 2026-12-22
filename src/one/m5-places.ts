@@ -77,6 +77,9 @@ function around(s: Set4): void {
 export const GATE = { x: 0, y: 1.5, z: -12.2, hx: 1.3, hy: 1.5, hz: 0.12 } as const, LOCK = V(1.75, 1.2, -8.5), POST = V(2.6, 4.5, -12.5);
 /** the hall's end, with the strip's box under the board; and the way out by the cables */
 export const STRIP = V(0, 1.1, -52.6), TUNNEL = V(4.4, 0, -51.2), END = -53;
+/** a light of ours for the bodies and the walls, made with its place: nothing waits for a shader when a beat turns it up */
+const ours = (name: string, light: THREE.Light): THREE.Light => { light.name = name; light.castShadow = false; return light; };
+export const ROW_LIGHT = 'the live row', TOWER_LIGHT = 'the lit tower';
 export const switchHall: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(52), { hx, hz } = HALL;
   // the gallery, cables on both walls
@@ -84,33 +87,53 @@ export const switchHall: BuildPlace = () => {
   for (const side of [-1, 1]) for (let i = 0; i < 6; i++) shape.tube([[side * 1.9, 0.6 + i * 0.32, 33.8], [side * 1.86, 0.55 + i * 0.32, 22], [side * 1.9, 0.6 + i * 0.32, 10]], 0.06 + 0.03 * (i % 3), P.black); for (const z of [31, 24, 17, 11.5]) s.lamp([0, 3, z], WARM, 4, 7);
   // the pit, and the bridge over it
   s.box(-14, 14, -15, -14, -12, 10, P.dark); s.box(-14.5, -14, -15, 14, -15, 10, P.stone); s.box(14, 14.5, -15, 14, -15, 10, P.stone); s.box(-14, -2.4, -15, 14, 10, 10.5, P.stone); s.box(2.4, 14, -15, 14, 10, 10.5, P.stone); s.box(-2.4, 2.4, 3.5, 14, 10, 10.5, P.stone); s.box(-2.4, 2.4, -15, -0.4, 10, 10.5, P.stone);
+  s.box(-14.5, 14.5, 14, 14.5, -15.4, 10.5, P.dark); s.box(-14.5, 14.5, 9, 14, -15.4, -15, P.stone); for (const z of [7.5, 1.5, -5]) { shape.tube([[-0.9, 14, z], [-0.9, 5.4, z]], 0.02, P.black); s.lamp([-0.9, 5.2, z], WARM, 20, 15); } for (const x of [-9, 9]) for (const y of [2, 8]) s.lamp([x, y, -11.6], COLD, 14, 14); s.lamp([1.7, 3.3, -11.8], WARM, 9, 8);
   s.floor(-4, 4, 0, 5, 10, P.iron, 0.4); s.floor(-2.2, 2.2, 0, -12, 5, P.iron, 0.35); for (const x of [-2.15, 2.15]) for (const y of [0.55, 1.05]) shape.tube([[x, y, 5], [x, y, -12]], 0.03, P.iron); for (const x of [-2.15, 2.15]) for (let z = 5; z > -12; z -= 2.1) shape.box([x - 0.03, 0, z - 0.03], [x + 0.03, 1.05, z + 0.03], P.iron);
   // cover on it, and the post with the lock
   for (const [a, b, c, d] of [[0.5, 2, 0.8, 1.3], [-2, -0.5, -5.6, -5.1]]) s.box(a, b, 0, 2.2, c, d, CABINET, { bevel: 0.03 }); s.box(1.85, 2.1, 0, 1.5, -8.7, -8.3, CABINET); shape.box([1.78, 1.05, -8.62], [1.86, 1.35, -8.38], BRASS);
   // the gatehouse
-  for (const [a, b, c, d] of [[-14, -1.3, -15, 4.5], [1.3, 14, -15, 4.5], [-1.3, 1.3, 3, 4.5]]) s.box(a, b, c, d, -15, -12, P.stone); s.floor(-1.3, 1.3, 0, -15, -12, P.iron, 1); s.box(-14, 14, 4.5, 4.52, -15, -12, P.iron, { tone: 'pass' }); s.lamp([-1.9, 3.6, -11.8], COLD, 5, 8);
+  for (const [a, b, c, d] of [[-14, -1.3, -15, 4.5], [1.3, 14, -15, 4.5], [-1.3, 1.3, 3, 4.5]]) s.box(a, b, c, d, -15, -12, P.stone); s.floor(-1.3, 1.3, 0, -15, -12, P.iron, 1); s.box(-14, 14, 4.5, 4.52, -15, -12, P.iron, { tone: 'pass' }); s.lamp([-1.9, 3.6, -11.8], COLD, 9, 9);
   // the hall: cabinets up into the dark, and between the last of them the end wall
   const W = 6.4, TOP = 9; s.floor(-W, W, 0, -56, -15, P.paving, 0.6); s.box(-W - 0.4, -W, 0, TOP, -56, -15, P.stone); s.box(W, W + 0.4, 0, TOP, -56, -15, P.stone); s.box(-W, W, TOP, TOP + 0.4, -56, -15, P.dark); s.box(-14, -W, 4.5, TOP, -15.4, -15, P.stone); s.box(W, 14, 4.5, TOP, -15.4, -15, P.stone); s.box(-W, W, 4.5, TOP, -15.3, -15, P.stone);
-  for (const side of [-1, 1]) for (let z = -17; z > -50; z -= 1.62) {
-    const a = side * (hx + 0.15), b = side * W, high = 4.6 + 3 * r(); s.box(Math.min(a, b), Math.max(a, b), 0, high, z - 1.58, z, CABINET, { bevel: 0.02 });
-    const face = a - side * 0.02; shape.box([Math.min(face, a), 0.3, z - 1.5], [Math.max(face, a), 1.9, z - 0.8], { ...CABINET, tint: [0.36, 0.39, 0.41] }); for (let k = 0; k < 3; k++) if (r() < 0.7) shape.box([face - 0.012, 2.15 + k * 0.32, z - 0.5 - 0.3 * r()], [face + 0.012, 2.2 + k * 0.32, z - 0.42 - 0.3 * r()], dyed((r() < 0.6 ? [0.1, 0.9, 0.3] as const : [1, 0.42, 0.05] as const), 0.7));
+  // tall cabinets shoulder to shoulder, each with its door, its slits, a small dial and its lamps; porcelain on top, and from there a cable up to the tray
+  const CREAM: Paint = { scan: 'plain', tint: [0.72, 0.7, 0.62], wet: 0.8 }, DARK = flat(0.012, 0.013, 0.015), coats: readonly Paint[] = [[0.2, 0.27, 0.25], [0.25, 0.28, 0.29], [0.17, 0.23, 0.25]].map((tint): Paint => ({ scan: 'metal-flaking', tint: tint as [number, number, number], wet: 0.45, grime: 0.55 }));
+  for (const side of [-1, 1]) for (let z = -16.2, n = 0; z > -52; z -= 1.62, n++) {
+    const a = side * (hx + 0.15), b = side * W, high = n % 5 === 3 ? 3.9 : 3.1 + 0.25 * (n % 3), out = (d: number): number => a - side * d, bit = (d0: number, d1: number, y0: number, y1: number, z0: number, z1: number, paint: Paint): void => { const p = out(d0), q = out(d1); shape.box([Math.min(p, q), y0, z0], [Math.max(p, q), y1, z1], paint); };
+    s.box(Math.min(a, b), Math.max(a, b), 0, high, z - 1.52, z, coats[(n * 2 + (side > 0 ? 1 : 0)) % 3], { bevel: 0.03 }); bit(0, 0.05, 0, 0.22, z - 1.52, z, DARK);
+    bit(0, 0.045, 0.32, high - 0.85, z - 1.4, z - 0.12, coats[(n + 1) % 3]); bit(0.045, 0.1, 1.2, 1.42, z - 0.3, z - 0.24, BRASS); for (let k = 0; k < 5; k++) bit(0.045, 0.055, 0.5 + k * 0.09, 0.545 + k * 0.09, z - 1.22, z - 0.3, DARK);
+    const y = high - 0.5, zd = z - 0.42; shape.tube([[a, y, zd], [out(0.07), y, zd]], 0.17, BRASS, 16, true); shape.tube([[out(0.07), y, zd], [out(0.075), y, zd]], 0.14, PAPER, 16, true); bit(0.076, 0.08, y, y + 0.11, zd - 0.008, zd + 0.008, DARK);
+    for (let k = 0; k < 3; k++) if (r() < 0.75) bit(0, 0.035, y - 0.03, y + 0.03, z - 0.86 - k * 0.2, z - 0.8 - k * 0.2, dyed(r() < 0.6 ? [0.1, 0.9, 0.3] : [1, 0.42, 0.05], 0.7));
+    for (const dz of [0.35, 0.78, 1.2]) { const x = side * (hx + 0.7); for (let k = 0; k < 4; k++) shape.tube([[x, high + 0.02 + k * 0.1, z - dz], [x, high + 0.08 + k * 0.1, z - dz]], k % 2 ? 0.07 : 0.12, CREAM, 12, true); }
+    const x = side * (hx + 0.7), fat = 0.055 + 0.02 * (n % 3); shape.tube([[x, high + 0.42, z - 0.78], [x + side * 0.1, high + 0.95, z - 0.8], [side * (hx + 0.35), 5.35, z - 0.95 - 0.4 * r()]], fat, P.black);
   }
-  s.box(-W, W, 0, TOP, -56, END - 0.4, P.stone); for (const x of [-2.6, 2.6]) for (const z of [-19.5, -24.5, -29.5, -34.5, -39.5, -44.8, -50.5]) s.lamp([x, 5.4, z], COLD, 6, 9);
+  // the trays the cables lie in, thick as arms, on both sides; and over them a walk of iron, with two ways across
+  for (const side of [-1, 1]) {
+    for (let k = 0; k < 4; k++) { const x = side * (hx - 0.05 + k * 0.2), sag = (z: number): number => 5.42 + 0.03 * Math.sin(z * 1.7 + k); shape.tube([-16, -21, -26, -31, -36, -41, -46, -52.6].map((z): [number, number, number] => [x, sag(z), z]), 0.075 + 0.02 * (k % 2), P.black); }
+    for (let z = -18; z > -52; z -= 3.24) { shape.box([Math.min(side * (hx - 0.25), side * W), 5.24, z - 0.05], [Math.max(side * (hx - 0.25), side * W), 5.32, z + 0.05], P.iron); shape.box([side * (hx - 0.2) - 0.03, 5.3, z - 0.03], [side * (hx - 0.2) + 0.03, TOP, z + 0.03], P.iron); }
+    s.box(Math.min(side * 4.9, side * W), Math.max(side * 4.9, side * W), 6.1, 6.18, -52.6, -15.6, P.iron); for (const y of [6.7, 7.2]) shape.tube([[side * 4.92, y, -15.6], [side * 4.92, y, -52.6]], 0.025, P.iron);
+  }
+  for (const z of [-24.5, -39.5]) { s.box(-4.9, 4.9, 6.1, 6.18, z - 0.55, z + 0.55, P.iron); for (const e of [-0.55, 0.55]) for (const y of [6.7, 7.2]) shape.tube([[-4.9, y, z + e], [4.9, y, z + e]], 0.025, P.iron); for (const x of [-4.2, 4.2]) shape.box([x - 0.05, 6.18, z - 0.05], [x + 0.05, TOP, z + 0.05], P.iron); }
+  // black rubber down the middle, and an iron lid over the trench on either side of it
+  for (const z of [-17.9, -24.5, -29.5, -34.5, -39.5, -44.75, -50.4]) { const l = z === -17.9 ? 2.4 : 1.55; shape.box([-1.15, 0, z - l], [1.15, 0.014, z + l], { scan: 'plain', tint: [0.02, 0.021, 0.023], wet: 0.35, grime: 0.6 }); } for (const x of [-3.3, 3.3]) shape.box([x - 0.35, 0, -52.6], [x + 0.35, 0.01, -15.6], { ...P.iron, tint: [0.3, 0.3, 0.32] });
+  s.box(-W, W, 0, TOP, -56, END - 0.4, P.stone); for (const z of [-19.5, -29.5, -34.5, -44.8, -50.5]) for (const x of [-2.2, 2.2]) { shape.tube([[x, TOP, z], [x, 5.5, z]], 0.012, P.black); shape.tube([[x, 5.52, z], [x, 5.42, z]], 0.3, CABINET, 16, true); s.lamp([x, 5.3, z], [1, 0.86, 0.66], 7, 9); } for (const z of [-24.5, -39.5]) for (const x of [-2.2, 2.2]) s.lamp([x, 5.95, z], [1, 0.86, 0.66], 7, 9);
   // the main cable, down the middle under the roof and into the box
-  shape.tube([[0, 7.6, -15.4], [0.1, 7.3, -30], [0, 7.5, -44], [0, 6.6, -51], [0, 1.7, END + 0.2]], 0.16, P.black); s.box(-0.35, 0.35, 0.8, 1.6, END - 0.4, END + 0.15, BRASS, { bevel: 0.03 }); shape.box([-0.05, 0.3, END + 0.16], [0.05, 0.95, END + 0.17], PAPER);
+  shape.tube([[0, 7.6, -15.4], [0.1, 7.3, -30], [0, 7.5, -44], [0, 6.6, -51], [0, 1.7, END + 0.2]], 0.16, P.black); s.box(-0.35, 0.35, 0.8, 1.6, END - 0.4, END + 0.15, { scan: 'plain', tint: [0.3, 0.2, 0.08], metal: 0.3, wet: 0.5 }, { bevel: 0.03 }); shape.box([-0.07, 0.3, END + 0.16], [0.07, 0.95, END + 0.17], PAPER);
+  // what it has written, an hour to a line: lamps at breakfast, lamps till nine
+  for (let h = 0; h < 24; h++) { const y = 0.92 - h * 0.025, on = h === 7 || (h > 17 && h < 21); shape.box([-0.055, y, END + 0.17], [on ? 0.045 : -0.045, y + (on ? 0.009 : 0.004), END + 0.1715], P.black); }
   // the board, a dial for every district; the New Tower's in the middle of it
   s.box(-2.95, 2.95, 2.7, 5.3, END - 0.42, END - 0.32, P.wood); const faces: Hung[] = []; const dial = (x: number, y: number, R: number, turned: number): void => { faces.push({ at: [x, y, END - 0.24], k: 2 * R }); shape.at([x, y, END - 0.3], 0, () => { shape.tube([[0, 0, 0], [0, 0, 0.05]], R, BRASS, 28, true); const a = SCALE.nothing + (SCALE.full - SCALE.nothing) * turned, n = R * 0.78; shape.tube([[-Math.cos(a) * R * 0.15, -Math.sin(a) * R * 0.15, 0.075], [Math.cos(a) * n, Math.sin(a) * n, 0.075]], R * 0.03, flat(0.03, 0.02, 0.02)); }); };
   dial(0, 4, 0.65, 1); const spots = Array.from({ length: 10 }, (_, i): [number, number] => { const k = i % 5; return [(i < 5 ? -1 : 1) * (1.3 + 0.62 * (k >> 1)), k === 4 ? 4 : k % 2 ? 4.72 : 3.35]; }); spots.forEach(([x, y], i) => dial(x, y, 0.27, i === 7 ? 0 : 0.3 + 0.4 * r()));
-  const under = (i: number): Hung[] => [{ at: [spots[i][0], spots[i][1] - 0.36, END - 0.31] }], face = hx + 0.12;
+  const under = (i: number): Hung[] => [{ at: [spots[i][0], spots[i][1] - 0.36, END - 0.31] }], face = hx + 0.09;
   const hung = [signs('dial', faces), signs('plate-new-tower', [{ at: [0, 3.2, END - 0.31] }]), signs('plate-full', [{ at: [0.72, 3.52, END - 0.22] }]), signs('plate-first-station', under(7)), signs('plate-night-market', under(1)), signs('plate-ladder-street', under(5)), signs('plate-ward-9', under(3)),
-    signs('rubber', [{ at: [-2.4, 1.5, -15.03], yaw: PI }, { at: [1.75, 1.7, -11.97] }]), signs('line', [-1, 1].flatMap((side) => HALL.rows.map((z): Hung => ({ at: [side * face, 1.55, z + 1.9], yaw: (-side * PI) / 2 })))), signs('danger', [-1, 1].map((side): Hung => ({ at: [side * face, 1.6, HALL.last + 2.2], yaw: (-side * PI) / 2 })))];
+    signs('rubber', [{ at: [-2.4, 1.5, -15.03], yaw: PI }, { at: [1.75, 1.7, -11.97] }]), signs('line', [-1, 1].flatMap((side) => HALL.rows.map((z): Hung => ({ at: [side * face, 1.55, z + 1.9], yaw: (-side * PI) / 2 })))), signs('work-live', [-1, 1].map((side): Hung => ({ at: [side * face, 1.62, HALL.last + 0.95], yaw: (-side * PI) / 2 }))), signs('work-wet', [{ at: [1.975, 2.65, 26], yaw: -PI / 2 }]), signs('work-washing', [{ at: [-1.975, 2.65, 18.5], yaw: PI / 2 }]),
+    signs('danger', [-1, 1].map((side): Hung => ({ at: [side * face, 1.6, HALL.last + 2.2], yaw: (-side * PI) / 2 })))];
   // the boots of those before him, in a row by the door
   for (let i = 0; i < 9; i++) for (const x of [0, 0.13]) shape.box([-3.9 + i * 0.36 + x, 0, -15.62], [-3.8 + i * 0.36 + x, 0.24 + 0.05 * (i % 3), -15.4], flat(0.02 + 0.01 * (i % 2), 0.018, 0.016));
   // the way out: a low door on the right, and a few steps of tunnel
   shape.box([hx + 0.1, 0, TUNNEL.z - 0.9], [hx + 0.16, 2.2, TUNNEL.z - 0.8], YELLOW); shape.box([hx + 0.1, 0, TUNNEL.z + 0.8], [hx + 0.16, 2.2, TUNNEL.z + 0.9], YELLOW); shape.box([hx + 0.1, 2.2, TUNNEL.z - 0.9], [hx + 0.16, 2.3, TUNNEL.z + 0.9], YELLOW);
   return parts(s, {
-    things: hung, marks: { start: mark(0, 0, 31.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
-    lights: { clock: 14 }, box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
+    things: [...hung, ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
+    box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
   });
 };
 
@@ -120,8 +143,12 @@ export const valley: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(53), coats: readonly Paint[] = [P.plaster, P.pink, P.teal, P.cast, P.brick];
   // the hole in the cliff, and a sill to run along
   s.floor(-2.4, 2.4, LEDGE, -5, 14, P.stone, 2); s.box(-60, -2.4, -20, LEDGE + 30, -1, 16, P.stone); s.box(2.4, 60, -20, LEDGE + 30, -1, 16, P.stone); s.box(-2.4, 2.4, LEDGE + 3, LEDGE + 30, -1, 16, P.stone); s.box(-2.4, 2.4, LEDGE, LEDGE + 3, 14, 14.4, P.dark); s.box(-2.4, 2.4, -20, LEDGE - 2, -1, 16, P.stone);
+  s.lamp([1.9, LEDGE + 2.5, 8.5], WARM, 6, 9);
   // roofs under him all the way, lower and lower, and the street's two rows of houses
   for (let z = -16; z > TERRACE + 6; z -= 13) for (let i = -4; i <= 4; i++) { const x = i * 14 + 5 * (r() - 0.5), way = 34 - 0.2 * -z - 9 * r() + (Math.abs(i) > 1 ? 16 * r() : 0) + Math.abs(i) * 4, a = 5.4 + r(), b = 5 + r(), y0 = -24, lit = r(); s.box(x - a, x + a, y0, way, z - b, z + b, coats[Math.floor(r() * 5)]); s.box(x - a - 0.2, x + a + 0.2, way, way + 0.2, z - b - 0.2, z + b + 0.2, r() < 0.6 ? P.roof : P.tiles, { tone: 'floor' }); for (let y = way - 2.4; y > way - 9; y -= 3) for (const w of [-3, 0, 3]) shape.at([x + w, y, z + b + 0.02], 0, () => shape.pane({ at: [-0.6, 0, 0], wide: 1.2, tall: 1.3, room: Math.floor(r() * 8), lit: r() < 0.4 ? 0.8 : 0.06 })); if (lit < 0.2) shape.lamp({ at: [x, way - 2, z + b + 1], colour: WARM, power: 7, reach: 9, kind: 'room' }); }
+  // the city he comes out into: towers on both sides as far as one sees, a gap down the middle, washing and wires across it
+  for (let i = 0; i < 44; i++) { const side = i % 2 ? 1 : -1, z = -14 - 6.2 * i - 5 * r(), wide = 5 + 4 * r(), x = side * (15 + wide + 9 * r() + (i % 6 > 3 ? 16 : 0)), top = LEDGE - 12 + 44 * r() - (z < -110 ? 14 : 0); if (z < TERRACE + 8) { if (z < -330) continue; } const far = z < TERRACE - 40, xx = far ? (i % 5 - 2) * 26 + 8 * r() : x, zz = far ? z - 10 : z; s.box(xx - wide, xx + wide, -24, top, zz - 5, zz + 5, coats[i % 5]); for (let y = top - 2.2; y > top - 46; y -= 3) for (let w = -wide + 1.2; w < wide - 1; w += 2.6) if (r() < 0.62) shape.pane({ at: [xx + w - 0.5, y, zz + 5.02], wide: 1.1, tall: 1.3, room: Math.floor(r() * 8), lit: r() < 0.65 ? 0.9 : 0.06 }); if (!far) for (let y = top - 2.2; y > top - 34; y -= 3) for (const w of [-3, 0, 3]) if (r() < 0.6) shape.at([xx - side * (wide + 0.02), y, zz + w], -side * 90, () => shape.pane({ at: [-0.55, 0, 0], wide: 1.1, tall: 1.3, room: Math.floor(r() * 8), lit: r() < 0.6 ? 0.9 : 0.06 })); }
+  for (const [z, y] of [[-22, LEDGE + 9], [-41, LEDGE + 2], [-60, LEDGE + 6], [-84, LEDGE - 6]]) { shape.tube([[-20, y + 1.5, z], [0, y, z], [20, y + 1.2, z + 3]], 0.05, P.black); for (let k = 0; k < 7; k++) { const x = -9 + k * 2.6 + r(), w = y + 0.012 * x * x; shape.box([x, w - 1.3, z - 0.02], [x + 1, w - 0.1, z + 0.02], dyed(([[0.5, 0.42, 0.3], [0.1, 0.2, 0.34], [0.5, 0.1, 0.08], [0.5, 0.42, 0.16]] as const)[k % 4])); } }
   // the terrace, the steps, the theatre with its red door
   s.floor(-16, 16, 0, DOOR.z - 1, TERRACE, P.paving, 24); for (let i = 0; i < 5; i++) s.box(-3.4, 3.4, 0, 0.15 * (i + 1), DOOR.z - 1, DOOR.z + 3.6 - 0.45 * i, P.stone, { tone: 'floor' });
   s.box(-16, 16, 0, 34, DOOR.z - 12, DOOR.z - 1, P.plaster); s.box(-1.5, 1.5, 0.75, 3.7, DOOR.z - 1.05, DOOR.z - 0.92, P.red); for (const x of [-1.7, 1.5]) s.box(x, x + 0.2, 0.75, 3.9, DOOR.z - 1.1, DOOR.z - 0.8, BRASS); s.box(-3.6, 3.6, 4.2, 4.45, DOOR.z - 1, DOOR.z + 1.8, P.roof, { tone: 'pass' }); for (const x of [-2.4, 2.4]) s.lamp([x, 3.7, DOOR.z + 0.4], [1, 0.5, 0.26], 10, 10);
@@ -131,7 +158,7 @@ export const valley: BuildPlace = () => {
   const car = new THREE.Group(), glass = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.6, 2.7), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(1.5, 1.05, 0.55) })), man = new THREE.MeshBasicNodeMaterial({ color: 0x17120e }); glass.position.y = 1.4; car.add(glass); for (const [x, y] of [[-1, 0], [-0.45, 0.06], [0.1, -0.05], [0.6, 0.08], [1.05, 0]]) for (const [dx, dz] of [[x, 1.37], [1.37, x], [-1.37, x]]) { const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 1.1, 3, 8), man); p.position.set(dx, 0.95 + y, dz); p.scale.set(Math.abs(dx) > 1.3 ? 0.1 : 1, 1, Math.abs(dz) > 1.3 ? 0.1 : 1); car.add(p); } for (const o of car.children) o.frustumCulled = false; car.position.set(L.x, 0, L.z);
   let t = 0;
   return parts(s, {
-    things: [car, signs('lift', [{ at: [L.x, 3.6, L.z - 1.65], yaw: PI }])], lights: { clock: 18.7 }, marks: { start: mark(0, LEDGE, 9), ledge: mark(0, LEDGE, 1.5), terrace: mark(0, 0, TERRACE - 8), kang: mark(0.9, 0.75, DOOR.z + 0.9, 0), step: mark(-0.3, 0.45, DOOR.z + 2.5), lift: mark(L.x, 20, L.z) }, box: { min: V(-15, -0.5, DOOR.z), max: V(15, 2, TERRACE - 0.5) },
+    things: [car, signs('lift', [{ at: [L.x, 3.6, L.z - 1.65], yaw: PI }])], lights: { clock: 19.05 }, marks: { start: mark(0, LEDGE, 9), ledge: mark(0, LEDGE, 1.5), terrace: mark(0, 0, TERRACE - 8), kang: mark(0.9, 0.75, DOOR.z + 0.9, 0), step: mark(-0.3, 0.45, DOOR.z + 2.5), lift: mark(L.x, 20, L.z) }, box: { min: V(-15, -0.5, DOOR.z), max: V(15, 2, TERRACE - 0.5) },
     draw(dt) { t += dt; const u = (t % 26) / 26; car.position.y = 1 + 72 * u; },
   });
 };
@@ -145,9 +172,9 @@ export const towers = new WeakMap<object, Tower>();
 export const theatreRoof: BuildPlace = () => {
   const s = new Set4(), { shape } = s, r = dice(54), { edge, high, mouth, deep } = ROOF, W = 1.35, N = 12, rise = -deep / 2 / N, run = 0.36, A = 27.5, one = N * run, L1 = A - one, L2 = L1 - 4.4, L3 = L2 - one;
   // up through the house: a landing, a flight, Mrs Peng's floor, a flight, the man with the glue
-  s.floor(-W, W, deep, A, 33, P.planks, 0.4); s.stair(-W, W, deep, A, -1, N, rise, run, P.wood, 0.5); s.floor(-W, W + 1.9, deep / 2, L2, L1 + 0.01, P.planks, 0.3); s.stair(-W, W, deep / 2, L2, -1, N, rise, run, P.wood, 0.5); s.floor(-W, W, 0, mouth - 0.2, L3 + 0.01, P.planks, 0.3);
-  s.box(-W - 0.3, -W, deep - 1, 2.8, mouth, 33, P.pink); s.box(W, W + 0.3, deep - 1, 2.8, L1, 33, P.teal); s.box(W, W + 0.3, deep - 1, 2.8, mouth, L2, P.teal); s.box(-W, W, deep, 2.8, 33, 33.3, P.plaster); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L1, L1 + 0.3, P.teal); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L2 - 0.3, L2, P.teal); s.box(W + 1.9, W + 2.2, deep - 1, 2.8, L2, L1, P.plaster);
-  s.box(-W - 0.3, W + 2.2, 2.8, 3, mouth, 33.3, P.cast); s.lamp([0, deep + 2.7, 30], WARM, 5, 7); s.lamp([1.6, deep / 2 + 2.6, (L1 + L2) / 2], WARM, 6, 7); s.lamp([0, 2.5, (L3 + mouth) / 2], WARM, 5, 6);
+  s.floor(-W, W, deep, A, 38, P.planks, 0.4); s.stair(-W, W, deep, A, -1, N, rise, run, P.wood, 0.5); s.floor(-W, W + 1.9, deep / 2, L2, L1 + 0.01, P.planks, 0.3); s.stair(-W, W, deep / 2, L2, -1, N, rise, run, P.wood, 0.5); s.floor(-W, W, 0, mouth - 0.2, L3 + 0.01, P.planks, 0.3);
+  s.box(-W - 0.3, -W, deep - 1, 2.8, mouth, 38, P.pink); s.box(W, W + 0.3, deep - 1, 2.8, L1, 38, P.teal); s.box(W, W + 0.3, deep - 1, 2.8, mouth, L2, P.teal); s.box(-W, W, deep, 2.8, 38, 38.3, P.plaster); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L1, L1 + 0.3, P.teal); s.box(W + 0.3, W + 2.2, deep - 1, 2.8, L2 - 0.3, L2, P.teal); s.box(W + 1.9, W + 2.2, deep - 1, 2.8, L2, L1, P.plaster);
+  s.box(-W - 0.3, W + 2.2, 2.8, 3, mouth, 38.3, P.cast); s.lamp([0, deep + 3.4, 31], WARM, 10, 9); s.lamp([1.1, deep / 2 + 2.6, (L1 + L2) / 2], WARM, 10, 9); s.lamp([0, 2.5, (L3 + mouth) / 2], WARM, 8, 8);
   // the wardrobe: half in her room, half in the corridor
   const wz = (L1 + L2) / 2; s.box(W - 0.55, W + 0.75, deep / 2, deep / 2 + 2.05, wz - 0.95, wz + 0.05, P.wood, { bevel: 0.03 }); shape.box([W - 0.57, deep / 2 + 0.1, wz - 0.46], [W - 0.55, deep / 2 + 1.95, wz - 0.44], P.black);
   // the crack, and the strips across it: all torn but the last
@@ -155,12 +182,13 @@ export const theatreRoof: BuildPlace = () => {
   // the roof
   s.floor(-11, 11, 0, edge - 0.15, mouth, P.paving, 0.6); s.box(-11, 11, -40, -0.6, edge - 0.15, mouth, P.plaster); s.box(-11, -W - 0.3, 0, 1, mouth - 0.3, mouth, P.cast); s.box(W + 0.3, 11, 0, 1, mouth - 0.3, mouth, P.cast); s.box(-11, 11, 0, high, edge - 0.15, edge + 0.25, P.cast, { bevel: 0.03 }); for (const x of [-11, 10.7]) s.box(x, x + 0.3, 0, 1, edge, mouth, P.cast);
   for (const [x, z] of [[-7.6, 2.6], [7.2, -1.4]]) { for (const [a, b] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) s.box(x + a - 0.08, x + a + 0.08, 0, 1.5, z + b - 0.08, z + b + 0.08, P.iron, { clear: true }); shape.tube([[x, 1.5, z], [x, 3.9, z]], 1.25, P.roof, 20, true); s.box(x - 0.9, x + 0.9, 1.5, 3.9, z - 0.9, z + 0.9, P.roof, { unseen: true }); }
-  for (const [z, x0] of [[4.6, -7.5], [2.6, 3.6]]) { shape.tube([[x0, 2.25, z], [x0 + 2.4, 2.12, z], [x0 + 4.8, 2.25, z]], 0.012, P.black); for (const e of [x0, x0 + 4.8]) s.box(e - 0.04, e + 0.04, 0, 2.3, z - 0.04, z + 0.04, P.iron, { clear: true }); for (let i = 0; i < 5; i++) { const x = x0 + 0.3 + i * 0.86; shape.box([x, 1.25 - 0.1 * (i % 2), z - 0.01], [x + 0.66, 2.13, z + 0.01], dyed(([[0.42, 0.36, 0.28], [0.1, 0.18, 0.3], [0.4, 0.1, 0.08], [0.45, 0.4, 0.2]] as const)[i % 4])); } }
-  s.lamp([W + 0.6, 2.4, mouth - 0.4], WARM, 7, 9); s.lamp([-9.5, 1.9, -6.5], WARM, 4, 7);
+  for (const [z, x0] of [[4.6, -7.5], [-4.4, 3.6]]) { shape.tube([[x0, 2.25, z], [x0 + 2.4, 2.12, z], [x0 + 4.8, 2.25, z]], 0.012, P.black); for (const e of [x0, x0 + 4.8]) s.box(e - 0.04, e + 0.04, 0, 2.3, z - 0.04, z + 0.04, P.iron, { clear: true }); for (let i = 0; i < 5; i++) { const x = x0 + 0.3 + i * 0.86; shape.box([x, 1.25 - 0.1 * (i % 2), z - 0.01], [x + 0.66, 2.13, z + 0.01], dyed(([[0.42, 0.36, 0.28], [0.1, 0.18, 0.3], [0.4, 0.1, 0.08], [0.45, 0.4, 0.2]] as const)[i % 4])); } }
+  s.lamp([W + 0.6, 2.4, mouth - 0.4], WARM, 7, 9); s.lamp([3.5, 2.2, -4.4], WARM, 6, 8); /* her phone, from below */ shape.lamp({ at: [1.65, 1.05, edge + 2.1], colour: COLD, power: 1.6, reach: 2.2, kind: 'lamp' });
   around(s);
+  const front = ours(TOWER_LIGHT, new THREE.DirectionalLight(0xffa35a, 1)); front.position.set(NEW_TOWER.x * 0.7, 70, NEW_TOWER.z);
   const t = tower({ ...NEW_TOWER, lit: 1 }), made = parts(s, {
-    things: [t.group], lights: { clock: 20.9 }, box: { min: V(-10.6, -0.5, edge + 0.3), max: V(10.6, 2, mouth - 0.4) },
-    marks: { start: mark(0, deep, 32), peng: mark(W - 0.1, deep / 2, wz + 0.75, -2.4), glue: mark(-W + 0.55, 0, cz + 0.75, -2.5), roof: mark(0, 0, 7), yun: mark(-1.1, high - 0.42, edge + 0.05), tao: mark(0.15, 0, edge + 1.15), fei: mark(1.75, 0, edge + 2.7), talk: mark(0.15, 0, edge + 1.6) },
+    things: [t.group, front], lights: { clock: 20.9 }, box: { min: V(-10.6, -0.5, edge + 0.3), max: V(10.6, 2, mouth - 0.4) },
+    marks: { start: mark(0, deep, 31.5), peng: mark(W - 0.1, deep / 2, wz + 0.75, -2.4), glue: mark(-W + 0.55, 0, cz + 0.75, -2.5), roof: mark(0, 0, 7), yun: mark(-1.1, high - 0.42, edge + 0.05), tao: mark(0.15, 0, edge + 1.15), fei: mark(1.75, 0, edge + 2.7), talk: mark(0.15, 0, edge + 1.6) },
   });
   towers.set(made.marks, t); return made;
 };

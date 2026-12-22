@@ -8,6 +8,7 @@ import { Hazards, type Cue, type Row } from '../kit/hazards';
 import { M } from '../metrics';
 import { FoeBody } from '../yard/bodies';
 import { WU_ROLE } from './m5-folk';
+import { ROW_LIGHT } from './m5-places';
 import { once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { HALL, WU, WuFight } from './m5-wu';
@@ -21,8 +22,16 @@ class Rows implements Extra {
   now: Hazards = new Hazards([]); private readonly view: HazardView;
   constructor(private readonly game: Game) { const self = this; this.view = new HazardView({ get all() { return self.now.all; }, onCue() {} } as unknown as Hazards, game.scene, game.fight); game.extras.add(this); }
   wears(h: Hazards): void { this.now = h; h.onCue((c) => { for (const id of HEARD[c.what] ?? []) this.game.sound(id, c.at); }); }
-  draw(dt: number): void { this.view.draw(dt, this.game.hero.pos, this.game.camera); }
-  stop(): void { this.now = new Hazards([]); }
+  /** a live row is the light of the hall, once the lamps are out: the one nearest to him, and it flickers */
+  private lights(dt: number): void {
+    this.t += dt; const lamp = this.game.scene.getObjectByName(ROW_LIGHT) as THREE.PointLight, { z } = this.game.hero.pos; let row: Row | null = null; for (const h of this.now.all as unknown as readonly Row[]) if (h.state === 'on' && (!row || Math.abs(h.at.z - z) < Math.abs(row.at.z - z))) row = h;
+    if (row) lamp.position.set(0.8 * Math.sin(this.t * 31), 0.5, row.at.z); else lamp.position.set(0, 2.6, z - 2.5);
+    // (in the dark, between two rows, there is a last glow of it left, enough to see her by)
+    lamp.intensity = row ? 13 + 6 * Math.sin(this.t * 47) * Math.sin(this.t * 17.3) : this.dark ? 4 : 0;
+  }
+  /** her lamps are out */ dark = false; private t = 0;
+  draw(dt: number): void { this.lights(dt); this.view.draw(dt, this.game.hero.pos, this.game.camera); }
+  stop(): void { this.now = new Hazards([]); this.dark = false; }
 }
 export const rowsOf = once((game: Game) => new Rows(game));
 
@@ -49,11 +58,11 @@ class Handle {
 const fights = new WeakMap<Game, WuFight>();
 
 export const wu: Beat = ({ game, fresh, tries }) => {
-  if (fresh) { game.put('row'); game.light.reset(); fights.get(game)?.stop(); }
+  if (fresh) { rowsOf(game).dark = false; game.put('row'); game.light.reset(); fights.get(game)?.stop(); }
   const cast = Cast.in(game), stood = cast.has('wu'), from = !fresh && stood ? { ...stood.pos } : undefined; cast.away('wu'); cast.away('yun');
   const fight = new WuFight(game.fight, { tries, level: game.fight.fighter.level, cue: (c) => game.cue(c), from }); fights.set(game, fight);
   game.wears(fight.foe, new WuBody(fight.foe, fight)); game.wears(fight.handle, new Handle(fight.handle, fight)); rowsOf(game).wears(fight.hazards); let won = 0;
-  fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { game.light.blackout(); game.sound('blackout_down'); } });
+  fight.on((e) => { if (e === 'handle') game.sound('lever', fight.handle.pos); if (e === 'inch') game.sound('hit_metal', fight.foe.pos); if (e === 'back') game.sound('enemy_swing', game.hero.pos); if (e === 'dark') { rowsOf(game).dark = true; game.light.blackout(); game.sound('blackout_down'); } });
   const playing: Playing = {
     // (what to do, said once where he stands right for it)
     get prompt() {

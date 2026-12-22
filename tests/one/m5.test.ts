@@ -26,7 +26,8 @@ import { City, Visit } from '../../src/zone/visit';
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
 
-const NONE = new Hand(), DRIFT = { gone: 0, speed: 0, to: 0 };
+/** a place is built once for all tests: that is what takes the time */
+const BUILT = new Map<string, PlaceParts>(), NONE = new Hand(), DRIFT = { gone: 0, speed: 0, to: 0 };
 /** whoever holds the buttons just now */
 class Desk {
   hand: Hand = NONE; look = { yaw: 0, pitch: 0 }; talks = 0; t = 0; game: PlayedGame | null = null; playing: Playing | null = null; readonly events: RunEvent[] = []; readonly run: Run<PlayedGame>; readonly visit = new Visit(new City(null), null); private readonly bots = new WeakMap<Playing, { think(): void }>(); private way = 0; private next = 0; private asked = false; private of: Playing | null = null;
@@ -39,7 +40,7 @@ class Desk {
     this.run = new Run<PlayedGame>('m5', mission.beats, { visit: this.visit, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => this.opens(id)])) }); this.run.on((e) => { this.events.push(e); if (e.type === 'broken') throw e.error; });
   }
   private async opens(id: string): Promise<PlayedGame> {
-    const is = mission.places[id]; if (!('build' in is)) throw new Error(id); const parts = await is.build(DRIFT), g = await bare(id, parts, parts.marks[is.mark ?? 'start'], this);
+    const is = mission.places[id]; if (!('build' in is)) throw new Error(id); let parts = BUILT.get(id); if (!parts) BUILT.set(id, (parts = await is.build(DRIFT))); const g = await bare(id, parts, parts.marks[is.mark ?? 'start'], this);
     await mission.opened?.(g as Game); return g;
   }
   /** one tick of the page */
@@ -76,7 +77,7 @@ class Desk {
 async function bare(id: string, parts: PlaceParts, start: Mark, desk: Desk): Promise<PlayedGame> {
   const phys = await Physics.create(), { ground, marks } = parts, place = new Place(phys, { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn: { ...start.at } }), hero = new Carrier(place, { ...start.at }, start.facing, ground.catches); hero.umbrella = false;
   const ways = new Ways(phys); ways.look(parts.box); const cam = new SpringCamera(phys), fight = new Fight({ place, hero, level: 5, seed: id, nav: ways as never, aboard: () => false, moved: () => {} }), f = fight.fighter; hero.vital = { get hp() { return f.hp; }, set hp(v: number) { f.hp = v; }, get max() { return f.maxHp; } } as Carrier['vital']; f.drawn = 'melee';
-  const body = new HeroBody(fight), back = new Back(hero, () => start), scene = new THREE.Scene(); scene.add(body.body.group); cam.yaw = start.facing + Math.PI;
+  const body = new HeroBody(fight), back = new Back(hero, () => start), scene = new THREE.Scene(); scene.add(body.body.group, ...(parts.things ?? [])); cam.yaw = start.facing + Math.PI;
   const whole = (m: Mark): void => { hero.revive(m.at, m.facing, f.maxHp); f.revive(); }, g = {
     id, scene, place, marks, hero, fight, cam, drift: DRIFT, camera: new THREE.PerspectiveCamera(), light: { dusk() {}, blackout() {}, back() {}, reset() {} }, rides: null, deck: null, him: body.body, armed: true, line: null, extras: new Set(), feet: hero.pos, kit: null,
     get hand(): FightControls { return desk.hand; }, get lost() { return f.down && !hero.dead; }, talk: desk.told.talk, cue() {}, sound() {}, show: () => false, wears() {}, stop() {}, draw() {},

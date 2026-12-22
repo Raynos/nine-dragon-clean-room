@@ -1,4 +1,5 @@
 // What is played in the fifth mission, beat by beat, but for Foreman Wu's fight and her collar (m5-hall.ts) and nine o'clock (m5-nine.ts).
+import { abs, dot, normalView, normalize, positionView, pow, smoothstep, uv } from 'three/tsl';
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
@@ -16,7 +17,7 @@ import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
 import { nineOf } from './m5-nine';
 import { DOOR, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
 import { signs } from './m5-signs';
-import type { Standing } from './standing';
+import { headed, type Standing } from './standing';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 /** he turns to somebody */
@@ -35,14 +36,18 @@ export function round(game: Game, id: string, who: Readonly<Record<string, Stand
     },
   };
 }
-const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => { const m = game.marks[mark]; return Cast.in(game).put(name, role, { ...m.at, facing: m.facing }); };
+/** whose finished heads are there by now, by the name of the head */
+const HEADS: Readonly<Record<string, string>> = { fong: 'mrs-fong', kang: 'kang' };
+const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => {
+  const m = game.marks[mark], cast = Cast.in(game), is = cast.has(name), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (!is && HEADS[name]) void headed(s.body, HEADS[name]); return s;
+};
 
 // ---------------------------------------------------------------- 1. Unopened
 export const unopened: Beat = ({ game }) => {
   game.put('start'); const fong = put(game, 'fong', FONG, 'fong'), yun = put(game, 'yun', YUN, 'yun'), fei = put(game, 'fei', FEI, 'fei'), kang = put(game, 'kang', KANG, 'door'), at = game.marks.kang; let came = false;
   const comes = (): void => { if (!came) { came = true; kang.goes(at.at.x, at.at.z, at.facing, 1.5); } };
-  const paper = (): Lens => shot(V(0.75, 1.75, 0.35), V(-0.25, 0.95, -1.6), 52), table = (): Lens => shot(V(0.35, 1.42, -0.15), V(0.79, 0.93, -0.88), 34), five = (): Lens => shot(V(0.6, 1.62, -1.5), V(14, 9, -80), 44);
-  return round(game, 'unopened', { fong, yun, fei, kang }, { cuts: { bills: paper, five, soles: table }, tick: (_dt, line) => { if (line === 'electricity' || line === 'wu' || line === 'soles') comes(); } });
+  const paper = (): Lens => shot(V(0.75, 1.75, 0.35), V(-0.25, 0.95, -1.6), 52), table = (): Lens => shot(V(0.35, 1.42, -0.15), V(0.79, 0.93, -0.88), 34);
+  return round(game, 'unopened', { fong, yun, fei, kang }, { cuts: { bills: paper, soles: table }, tick: (_dt, line) => { if (line === 'electricity' || line === 'wu' || line === 'soles') comes(); } });
 };
 
 // ---------------------------------------------------------------- 2. One gate
@@ -57,8 +62,11 @@ const doors = once((game: Game) => {
   game.scene.add(mesh); const draw = (): void => { mesh.position.set(GATE.x, GATE.y + g.far * 2.7, GATE.z); }; draw(); game.extras.add({ draw, stop() { game.scene.remove(mesh); } }); return g;
 });
 const lamp = once((game: Game) => {
-  const light = new THREE.MeshBasicNodeMaterial({ color: 0xfff0c8, transparent: true, opacity: 0.1, depthWrite: false }), beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.9, 1, 24, 1, true).translate(0, -0.5, 0).rotateX(-PI / 2), light);
-  const pool = new THREE.Mesh(new THREE.CircleGeometry(1.9, 40).rotateX(-PI / 2), new THREE.MeshBasicNodeMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.35, depthWrite: false })), hers = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.5), new THREE.MeshStandardNodeMaterial({ color: 0xc8641f, roughness: 0.6 })), all = [beam, pool, hers];
+  const soft = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide } as const, light = new THREE.MeshBasicNodeMaterial({ color: 0xffe9bd, ...soft });
+  // (thick in the middle and nothing at its edge, and thinner the farther it comes)
+  light.opacityNode = pow(abs(dot(normalize(normalView), normalize(positionView))), 2.5).mul(uv().y.mul(0.07).add(0.012)); const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.9, 1, 40, 1, true).translate(0, -0.5, 0).rotateX(-PI / 2), light);
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(1.9, 40).rotateX(-PI / 2), new THREE.MeshBasicNodeMaterial({ color: 0xffe9b0, ...soft })), hers = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.5), new THREE.MeshStandardNodeMaterial({ color: 0xc8641f, roughness: 0.6 })), all = [beam, pool, hers];
+  (pool.material as THREE.MeshBasicNodeMaterial).opacityNode = smoothstep(1, 0.72, uv().sub(0.5).length().mul(2)).mul(0.2);
   for (const o of all) { o.frustumCulled = false; o.visible = false; game.scene.add(o); }
   return { hide() { for (const o of all) o.visible = false; }, draw(s: Sweep, t: number) {
     const a = s.plan.from(), b = s.spot(), l = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), on = s.on; beam.visible = pool.visible = on; hers.visible = s.blocked > 0;
