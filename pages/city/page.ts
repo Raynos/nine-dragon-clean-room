@@ -1,4 +1,4 @@
-// The whole planned city, grey, to walk through: the newest one the join has made, from the file named in now.json (tools/city-page.mjs).
+// The whole planned city, in plain colours, to walk through: the newest one the join has made, from the file named in now.json (tools/city-page.mjs).
 //   ?at=bottom     where to start (places.json)   ?live=1   what a frame costs, in the corner (or the key T)
 //   ?far=all       every far cell, not only those on the list of what shows     ?gl=1  WebGL2    ?tier=phone   as a phone has it
 //   ?from=/@fs/…   on a development server: the folder the city's file lies in
@@ -12,13 +12,13 @@ import { PARTS } from '../../src/page/parts';
 import { cityOf, type CityFile } from '../../src/page/pieces';
 import { waterSheet, watersOf } from '../../src/page/water';
 import { settings } from '../../src/ui/settings';
-import { brighter, lightGrey } from './look';
+import { brighter, cityLook } from './look';
 import { FloorMap } from './map';
 import now from './now.json';
 import places from './places.json';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search), wait = $('wait');
-interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null }
+interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[] }
 
 /** The file, unpacked. It says how far it is, for whoever waits on a slow line */
 async function fetched(): Promise<Packed> {
@@ -36,7 +36,7 @@ async function boot(): Promise<void> {
   const wet = (file.city.land as { water?: Parameters<typeof waterSheet>[0] }).water ?? [], built = withDrawn({ ...cityOf(file.city), catches: { waters: watersOf(wet) } }, file.city, file.drawn);
   if (built.dropped.length) console.warn(`${built.dropped.length} pieces are not in it`, built.dropped.slice(0, 5));
   const seen = file.seen && q.get('far') !== 'all' ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
-  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, sounds: true, look: lightGrey, ...(seen ? { seen } : {}) }); page.drawing.scene.add(waterSheet(wet)); brighter(page.drawing.fill);
+  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, sounds: true, look: cityLook(file.palette), ...(seen ? { seen } : {}) }); page.drawing.scene.add(waterSheet(wet)); brighter(page.drawing.fill);
   Object.assign(window, { __page: page });
 
   const pick = $<HTMLSelectElement>('place'); for (const s of built.stations) pick.add(new Option(s.name, s.id, false, s.id === q.get('at')));
