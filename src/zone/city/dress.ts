@@ -26,7 +26,7 @@ import { MANY } from '../../look/kit/blocks';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
-import { CARDS, FAR, NEAR, away, inside, looksOf, spread, type Asked, type Card, type Looks, type Way } from './district';
+import { CARDS, FAR, NEAR, away, inside, looksOf, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
 import { Stale } from './stale';
 import type { Ground } from '../grounds';
@@ -83,10 +83,10 @@ export class Dress {
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
   }
   private readonly stale = new Stale();
-  /** The ground of the district he is in, the smallest box if there are several. At an edge he stays in the one he was in for 3 m */
+  /** The ground of the district he is in */
   zoneAt(p: Vec): Ground | null {
-    const size = ({ box: { min, max } }: Card): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z), on = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone && away(p, q.card.box) <= (q.card.id === this.zone ? 3 : 0)).sort((a, b) => size(a.card) - size(b.card))[0];
-    this.zone = on?.card.id ?? null; return on?.looks.zone ?? null;
+    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone), on = whose(p, this.zone, all.map((q) => q.card));
+    this.zone = on?.id ?? null; return all.find((q) => q.card === on)?.looks.zone ?? null;
   }
   private zone: string | null = null;
   /** those near a spot, all in, before he is put there; one that is on its way already is waited for */

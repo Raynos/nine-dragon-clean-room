@@ -65,6 +65,13 @@ export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(m
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 export const CARDS: readonly Card[] = Object.values(cards);
+/** m he may be out of a box and still be there, so that nothing flickers at an edge */
+const KEEPS = 3;
+const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z);
+/** The district he is in, for its name and for all that goes on in it: of the boxes round him an open district's before one's that is still shut
+ *  (its box may lie across an open street), and then the smallest. `was`: the id of the one he was in a moment ago */
+export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
+  all.filter((c) => away(p, c.box) <= (c.id === was ? KEEPS : 0)).sort((a, b) => Number(!!b.open) - Number(!!a.open) || size(a.box) - size(b.box))[0] ?? null;
 const kept = new Map<string, Looks>();
 export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
   const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
