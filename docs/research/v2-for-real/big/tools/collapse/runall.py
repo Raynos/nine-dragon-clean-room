@@ -1,8 +1,8 @@
 import sys, numpy as np, cases, core
 def one(f, must, stay, good, log=lambda *a: 0):
-    b = f(good); c = core.City(b.d, log=print); r = core.Run(c, log=log).go(); s = r.summary(); rep = {q['id']: q['fell'] for q in r.report()}
+    b = f(good); c = core.City(b.d, log=print); r = core.Run(c, log=log).go(); s = r.summary(); rep = {q['id']: q['fell'] for q in r.report()}; kind = {q['id']: q['kind'] for q in r.report()}      # a footing may well stay in the ground
     if good: ok = s['fell'] == 0 and s['hardest'] < 1 and s['broke'] == 0
-    else: ok = all(v > 0 for k, v in rep.items() if k.startswith(must)) and all(v == 0 for k, v in rep.items() if stay and k.startswith(tuple(stay.split())))
+    else: ok = all(v > 0 for k, v in rep.items() if k.startswith(must) and kind[k] != 'foundation') and all(v == 0 for k, v in rep.items() if stay and k.startswith(tuple(stay.split())))
     return ok, c, r, s
 if __name__ == '__main__':
     pick = sys.argv[1:]

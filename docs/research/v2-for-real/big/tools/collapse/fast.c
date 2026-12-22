@@ -137,36 +137,69 @@ static inline double bend(double N, double A, double w, double fc, double ft) { 
 static inline double both(double N, double M1, double w1, double M2, double w2, double A, double fc, double ft) {
   double c = (fc+ft)*A, x = ft/(fc+ft), n = N/c, m = hypot(M1/(w1*.5*c), M2/(w2*.5*c)); if (m < 1e-12) return 0;
   double b = m-n*(1-2*x), q = x*(1-x), l = fabs(n) < 1e-9 ? q/m : 2*q/(b+sqrt(b*b+4*n*n*q)); return l > 1e-6 ? 1/l : 1e6; }
-// lim: fc, ft, v, mu, area, w1, w2. flag: 1 hinge (no bend check), 2 sits on something (cannot pull), 4 foot of a building (wind lift is checked for the whole building)
-static double judge(const double *q, const double *l, int flag, int wind, int *why) {
-  double N = q[0], A = l[4], u = 0; *why = 0;
-  if (N >= 0) { u = N/(l[0]*A); *why = 1; } else if (l[1] > 0) { u = -N/(l[1]*A); *why = 2; } else if (!(flag&4 && wind)) { u = 9; *why = 2; } else return 0;
-  double V = hypot(q[1], q[2]) + (flag&1 ? 0 : fabs(q[3])/(flag&2 ? .25*hypot(l[5], l[6]) : .4*fmin(l[5], l[6]))); double vc = l[2]*A + l[3]*fmax(N, 0); if (!(flag&4 && wind)) { double x = V/(vc+1e-6); if (x > u) { u = x; *why = 3; } }
-  if (!(flag&1) && !(flag&4 && wind)) { double x; if (l[1] > 0) x = both(N, q[4], l[6], q[5], l[5], A, l[0], l[1]); else { double c1 = bend(N, A, l[6], l[0], 0), c2 = bend(N, A, l[5], l[0], 0); x = c1 > 0 && c2 > 0 ? hypot(q[4]/c1, q[5]/c2) : 0; } if (x > u) { u = x; *why = 4; } }
+void both_many(long n, const double *a, double *out) { for (long i = 0; i < n; i++) { const double *q = a+8*i; out[i] = both(q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]); } }
+// lim: fc, ft, v, mu, area, w1, w2. flag: 1 hinge (no bend check), 2 sits on something (cannot pull), 4 foot of a building.
+// A foot that lifts is not broken: the whole building is looked at again with that foot off the ground. But the pressure under its edge counts. Sliding is a matter for the whole building too.
+static double judge(const double *q, const double *l, int flag, int *why) {
+  double N = q[0], A = l[4], u = 0; *why = 0; int foot = flag&4;
+  if (N < 0 && foot) return 0;
+  if (N >= 0) { u = N/(l[0]*A); *why = 1; } else if (l[1] > 0) { u = -N/(l[1]*A); *why = 2; } else { u = 9; *why = 2; }
+  if (foot) { if (!(flag&1) && u > .02) { double a = fmax(l[6]-2*fabs(q[4])/N, 0)*fmax(l[5]-2*fabs(q[5])/N, 0), x = a > 1e-9 ? fmin(N/(l[0]*a), 9) : 9; if (x > u) { u = x; *why = 4; } } return u; }
+  double V = hypot(q[1], q[2]) + (flag&1 ? 0 : fabs(q[3])/(flag&2 ? .25*hypot(l[5], l[6]) : .4*fmin(l[5], l[6]))); double vc = l[2]*A + l[3]*fmax(N, 0); { double x = V/(vc+1e-6); if (x > u) { u = x; *why = 3; } }
+  if (!(flag&1)) { double x; if (l[1] > 0) x = both(N, q[4], l[6], q[5], l[5], A, l[0], l[1]); else { double c1 = bend(N, A, l[6], l[0], 0), c2 = bend(N, A, l[5], l[0], 0); x = c1 > 0 && c2 > 0 ? hypot(q[4]/c1, q[5]/c2) : 0; } if (x > u) { u = x; *why = 4; } }
   return u; }
-// Q: 3 cases x nj x 6 (weight, wind along x, wind along z). ws: how much wind. Q0: weight case of the round before, daf: how hard a sudden loss hits.
-void check_joints(long nj, const unsigned char *on, const double *Q, const double *Q0, double daf, const double *lim, const unsigned char *flag, double ws, double *use, unsigned char *why, unsigned char *kase) {
-  PAR((nj+2047)/2048, ch) { for (long j = ch*2048; j < nj && j < (long)(ch+1)*2048; j++) { use[j] = 0; why[j] = kase[j] = 0; if (!on[j]) continue; const double *g = Q+6*j; double b[6]; for (int m = 0; m < 6; m++) b[m] = Q0 ? Q0[6*j+m]+daf*(g[m]-Q0[6*j+m]) : g[m];
-    for (int c = 0; c < 5; c++) { double q[6]; const double *w = c ? Q+6*nj*(c < 3 ? 1 : 2)+6*j : 0; double s = c ? (c&1 ? ws : -ws) : 0; if (c && ws <= 0) break; for (int m = 0; m < 6; m++) q[m] = c ? b[m]+s*w[m] : b[m]; int y; double u = judge(q, lim+7*j, flag[j], c > 0, &y); if (u > use[j]) { use[j] = u; why[j] = y; kase[j] = c; } } } }); }
+// Q: nc cases x nj x 6. mix: nm x nc, how much of each case is in each mixture; mixture 0 is weight alone. Q0: weight case of the round before, daf: how hard a sudden loss hits, one a joint.
+void check_joints(long nj, const unsigned char *on, int nc, int nm, const double *mix, const double *Q, const double *Q0, const double *daf, const double *lim, const unsigned char *flag, double *use, unsigned char *why, unsigned char *kase) {
+  PAR((nj+2047)/2048, ch) { for (long j = ch*2048; j < nj && j < (long)(ch+1)*2048; j++) { use[j] = 0; why[j] = kase[j] = 0; if (!on[j]) continue; const double *g = Q+6*j; double b[6]; for (int m = 0; m < 6; m++) b[m] = Q0 ? Q0[6*j+m]+daf[j]*(g[m]-Q0[6*j+m]) : g[m]; if (Q0 && flag[j]&2 && b[0] <= .1*g[0] && g[0] > 0) for (int m = 0; m < 6; m++) b[m] = g[m];      // what only rests may lift for a moment when its load goes: it is judged as it settles
+   
+    for (int c = 0; c < nm; c++) { double q[6]; const double *x = mix+c*nc; for (int m = 0; m < 6; m++) q[m] = b[m]; for (int k = 1; k < nc; k++) if (x[k]) { const double *w = Q+6*nj*k+6*j; for (int m = 0; m < 6; m++) q[m] += x[k]*w[m]; }
+      int y; double u = judge(q, lim+7*j, flag[j], &y); if (u > use[j]) { use[j] = u; why[j] = y; kase[j] = c; } } } }); }
 
-// Cut every body at nine places along its length and compare what must pass through the cut with what the section can take.
-void check_cuts(int nb, const unsigned char *on, const unsigned char *axes, const double *rot, const double *half, const double *lim, const double *ext, const int *adj0, const long *adj, const double *side,
-                long nj, const double *Q, const double *Q0, double daf, const double *fr, const double *ra, const double *rb, const double *w12, double ws, double *use, unsigned char *why) {   // lim: nb x 3 (fc along, ft, v); ext: 3 x nb x 3
-  PAR((nb+255)/256, ch) { for (int i = ch*256; i < nb && i < (int)(ch+1)*256; i++) { use[i] = 0; why[i] = 0; if (!on[i] || !axes[i]) continue; const double *R = rot+9*i, *h = half+3*i, *l = lim+3*i; int na = adj0[i+1]-adj0[i];
-    for (int c = 0; c < (ws > 0 ? 5 : 1); c++) { double s = c ? (c&1 ? ws : -ws) : 0; int wc = c < 3 ? 1 : 2;
+// Cut every body at nine places along each asked-for direction and compare what must pass through the cut with what the section can take.
+// lim, nb x 10: crush along each axis with slenderness counted (3), crush, pull, shear, the stress at which it would buckle along each axis (3), depth of a slab (0 if it is not one). ext: nc x nb x 6, loads put straight on the body.
+void check_cuts(int nb, const unsigned char *on, const unsigned char *axes, const double *rot, const double *half, const double *lim, int nc, int nm, const double *mix, const double *ext, const int *adj0, const long *adj, const double *side,
+                long nj, const double *Q, const double *Q0, const double *daf, const double *fr, const double *ra, const double *rb, const double *w12, double *use, unsigned char *why) {
+  PAR((nb+255)/256, ch) { double (*g)[6] = malloc(sizeof(double)*6*4096); for (int i = ch*256; i < nb && i < (int)(ch+1)*256; i++) { use[i] = 0; why[i] = 0; if (!on[i] || !axes[i]) continue; const double *R = rot+9*i, *h = half+3*i, *l = lim+10*i; int na = adj0[i+1]-adj0[i]; if (na > 4096) { g = realloc(g, sizeof(double)*6*na); }
+    for (int c = 0; c < nm; c++) { const double *mx = mix+c*nc; double e[6]; for (int m = 0; m < 6; m++) { e[m] = ext[6*(long)i+m]; for (int k = 1; k < nc; k++) if (mx[k]) e[m] += mx[k]*ext[6*(k*(long)nb+i)+m]; }
+      for (int q = 0; q < na; q++) { long j = adj[adj0[i]+q]; for (int m = 0; m < 6; m++) { double z = Q0 ? Q0[6*j+m]+daf[i]*(Q[6*j+m]-Q0[6*j+m]) : Q[6*j+m]; for (int k = 1; k < nc; k++) if (mx[k]) z += mx[k]*Q[6*nj*k+6*j+m]; g[q][m] = z; } }
       for (int a = 0; a < 3; a++) { if (!(axes[i]>>a&1)) continue; int bx = (a+1)%3, cx = (a+2)%3; double ea[3] = {R[a],R[3+a],R[6+a]}, eb[3] = {R[bx],R[3+bx],R[6+bx]}, ec[3] = {R[cx],R[3+cx],R[6+cx]}; double L = 2*h[a], wb = 2*h[bx], wd = 2*h[cx], A = wb*wd;
+        double Vs[9], Mmax = 0, us[9]; int ys[9];
         for (int kx = 0; kx < 9; kx++) { double cut = -h[a]+L*(kx+.5)/9, F[3] = {0}, M[3] = {0}, part = (cut+h[a])/L;                  // everything on the low side of the cut
-          for (int m = 0; m < 3; m++) F[m] = part*(ext[3*i+m]+(c ? s*ext[3*(wc*(long)nb+i)+m] : 0)); { double r[3], x[3]; for (int m = 0; m < 3; m++) r[m] = -ea[m]*L*part*.5; /* the low part's centre is this far below the cut */ cross3(r, F, x); for (int m = 0; m < 3; m++) M[m] += x[m]; }
-          for (int q = 0; q < na; q++) { long j = adj[adj0[i]+q]; double sg = side[adj0[i]+q]; const double *g = Q+6*j, *f = fr+9*j, *arm = sg > 0 ? rb+3*j : ra+3*j; double v[3] = {0}, t[3] = {0};
-            for (int m = 0; m < 6; m++) { double z = Q0 ? Q0[6*j+m]+daf*(g[m]-Q0[6*j+m]) : g[m]; if (c) z += s*Q[6*nj*wc+6*j+m]; for (int x = 0; x < 3; x++) (m < 3 ? v : t)[x] += sg*z*f[3*(m%3)+x]; }
+          for (int m = 0; m < 3; m++) F[m] = part*e[m]; { double r[3], x[3]; for (int m = 0; m < 3; m++) r[m] = -ea[m]*L*part*.5; /* the low part's centre is this far below the cut */ cross3(r, F, x); for (int m = 0; m < 3; m++) M[m] += x[m]+part*e[3+m]; }
+          for (int q = 0; q < na; q++) { long j = adj[adj0[i]+q]; double sg = side[adj0[i]+q]; const double *f = fr+9*j, *arm = sg > 0 ? rb+3*j : ra+3*j; double v[3] = {0}, t[3] = {0};
+            for (int m = 0; m < 6; m++) for (int x = 0; x < 3; x++) (m < 3 ? v : t)[x] += sg*g[q][m]*f[3*(m%3)+x];
             double pa = dot3(arm, ea), hw = .5*(fabs(dot3(f+3, ea))*w12[2*j]+fabs(dot3(f+6, ea))*w12[2*j+1]); double fz, dz;                          // the patch may straddle the cut: take the share below it
             if (hw < 1e-3) { fz = pa < cut ? 1 : 0; dz = pa; } else { double y = (cut-pa)/hw; if (y <= -1) fz = 0, dz = pa; else if (y >= 1) fz = 1, dz = pa; else { fz = (y+1)*.5; dz = pa+hw*(y-1)*.5; } }
             if (fz <= 0) continue; double r[3], x[3]; for (int m = 0; m < 3; m++) r[m] = arm[m]-ea[m]*pa+ea[m]*(dz-cut); cross3(r, v, x); double tz = fz*fz*(3-2*fz); for (int m = 0; m < 3; m++) { F[m] += fz*v[m]; M[m] += fz*x[m]+tz*t[m]; }
+            if (hw >= 1e-3 && fz < 1) { double an = dot3(f, ea), z[3]; if (fabs(an) < .7) { cross3(ea, f, z); double g_ = -6*fz*(1-fz)*dot3(t, z)/(2*hw); for (int m = 0; m < 3; m++) F[m] += g_*f[m]; } }      // a patch that is pressed harder on one side: the low share of it is not its mean
             }
           double N = dot3(F, ea), V = hypot(dot3(F, eb), dot3(F, ec)), Mb = dot3(M, eb), Mc = dot3(M, ec), u, x; int y;           // push from below is squeeze
-          if (N >= 0) { u = N/(l[0]*A); y = 1; } else { u = -N/(l[1]*A+1e-6); y = 2; } x = V/(l[2]*A); if (x > u) { u = x; y = 3; }
-          x = both(N, Mb, wd, Mc, wb, A, l[0], l[1]); if (x > u) { u = x; y = 4; }
-          if (u > use[i]) { use[i] = u; why[i] = y; } } } } } }); }
+          if (N >= 0) { u = N/(l[a]*A); y = l[a] < .5*l[3] ? 7 : 1; } else { u = -N/(l[4]*A+1e-6); y = 2; } Vs[kx] = V; if (hypot(Mb, Mc) > Mmax) Mmax = hypot(Mb, Mc);
+          double grow = N > 0 ? 1/(1-fmin(N/(l[6+a]*A), .95)) : 1; x = both(N, Mb*grow, wd, Mc*grow, wb, A, l[3], l[4]); if (x > u) { u = x; y = 4; }           // a bent post that is squeezed bends further
+          us[kx] = u; ys[kx] = y; }
+        for (int kx = 0; kx < 9; kx++) { double u = us[kx], x = Vs[kx]/(l[5]*A); int y = ys[kx]; if (l[9] > 0) x /= fmin(fmax(2*l[9]*Vs[kx]/(Mmax+1e-9), 1), 2);      // a load close to a support goes straight down to it
+          if (x > u) { u = x; y = 3; } if (u > use[i]) { use[i] = u; why[i] = y; } } } } } free(g); }); }
+
+// ---------------------------------------------------------------- straight lines through boxes: what is in the way, for how long, and what it weighs
+typedef struct { double a, b, r; } Span;
+static int cmps(const void *x, const void *y) { double a = ((const Span*)x)->a, b = ((const Span*)y)->a; return a < b ? -1 : a > b; }
+// From each origin along dir (unit) for tmax: run = how far the line stays inside boxes without a break wider than tol; mass = weight along that run;
+// gap = longest stretch in the open, gapat = where it starts. ok: which boxes count. skip: one box to leave out, or -1.
+void rays(void *tp, const double *pos, const double *half, const double *rot, const double *rho, const unsigned char *ok, long nq, const double *org, const double *dir, const double *tmax, double tol, const int *skip, double *run, double *mass, double *gap, double *gapat) { Tree *t = tp;
+  PAR((nq+255)/256, ch) { Span *S = malloc(sizeof(Span)*2048); for (long i = ch*256; i < nq && i < (long)(ch+1)*256; i++) { const double *o = org+3*i, *d = dir+3*i; double T = tmax[i]; int st[128], sp = 0, n = 0; if (t->n) st[sp++] = 0;
+    while (sp) { int m = st[--sp]; const Node *q = t->nd+m; double a = 0, b = T; int hit = 1; for (int k = 0; k < 3 && hit; k++) { double l = q->lo[k]-1e-3, h = q->hi[k]+1e-3; if (fabs(d[k]) < 1e-9) { if (o[k] < l || o[k] > h) hit = 0; } else { double x = (l-o[k])/d[k], y = (h-o[k])/d[k]; if (x > y) { double z = x; x = y; y = z; } if (x > a) a = x; if (y < b) b = y; if (a > b) hit = 0; } } if (!hit) continue;
+      if (q->right >= 0) { st[sp++] = q->right; st[sp++] = m+1; continue; }
+      for (int e = q->first; e < q->first+q->count; e++) { int j = t->ord[e]; if (!ok[j] || (skip && skip[i] == j)) continue; const double *R = rot+9*j, *h = half+3*j, *p = pos+3*j; double r[3] = {o[0]-p[0], o[1]-p[1], o[2]-p[2]}, t0 = -1e18, t1 = 1e18; int in = 1;
+        for (int k = 0; k < 3 && in; k++) { double lo = R[k]*r[0]+R[3+k]*r[1]+R[6+k]*r[2], ld = R[k]*d[0]+R[3+k]*d[1]+R[6+k]*d[2]; if (fabs(ld) < 1e-9) { if (fabs(lo) > h[k]+1e-4) in = 0; } else { double x = (-h[k]-lo)/ld, y = (h[k]-lo)/ld; if (x > y) { double z = x; x = y; y = z; } if (x > t0) t0 = x; if (y < t1) t1 = y; if (t0 > t1) in = 0; } }
+        if (in && t1 > 0 && t0 < T && n < 2048) { S[n].a = t0 > 0 ? t0 : 0; S[n].b = t1 < T ? t1 : T; S[n++].r = rho ? rho[j] : 0; } } }
+    qsort(S, n, sizeof(Span), cmps); double cur = 0, w = 0, r = 0, g = 0, ga = 0; int broken = 0;
+    for (int k = 0; k < n; k++) { if (S[k].a > cur+tol && !broken) { broken = 1; r = cur; } if (S[k].a-cur > g) { g = S[k].a-cur; ga = cur; } if (S[k].b > cur) { if (!broken) w += S[k].r*(S[k].b-fmax(S[k].a, cur)); cur = S[k].b; } }
+    if (!broken) r = cur; if (T-cur > g) { g = T-cur; ga = cur; } if (run) run[i] = r; if (mass) mass[i] = w; if (gap) gap[i] = g; if (gapat) gapat[i] = ga; } free(S); }); }
+// the box a point lies in (or within tol of), -1 for none
+void who(void *tp, const double *pos, const double *half, const double *rot, const unsigned char *ok, long nq, const double *q, double tol, int *out) { Tree *t = tp;
+  PAR((nq+255)/256, ch) { for (long i = ch*256; i < nq && i < (long)(ch+1)*256; i++) { const double *p = q+3*i; int st[128], sp = 0; out[i] = -1; double best = 1e18; if (t->n) st[sp++] = 0;
+    while (sp) { int m = st[--sp]; const Node *d = t->nd+m; int hit = 1; for (int k = 0; k < 3; k++) if (p[k] < d->lo[k]-tol-1e-3 || p[k] > d->hi[k]+tol+1e-3) hit = 0; if (!hit) continue; if (d->right >= 0) { st[sp++] = d->right; st[sp++] = m+1; continue; }
+      for (int e = d->first; e < d->first+d->count; e++) { int j = t->ord[e]; if (!ok[j]) continue; const double *R = rot+9*j, *h = half+3*j, *c = pos+3*j; double r[3] = {p[0]-c[0], p[1]-c[1], p[2]-c[2]}, x = -1e18; for (int k = 0; k < 3; k++) { double z = fabs(R[k]*r[0]+R[3+k]*r[1]+R[6+k]*r[2])-h[k]; if (z > x) x = z; } if (x <= tol && x < best) { best = x; out[i] = j; } } } } }); }
 
 // ---------------------------------------------------------------- pictures: a small ray tracer over boxes
 typedef struct { float o[3], d[3], id[3]; } Ray;

@@ -1,14 +1,26 @@
 """python test_collapse.py : everything the tool claims, checked. Exit 1 if anything is wrong."""
-import sys, numpy as np, core, cases, runall, verify, contact_test, sizes, scale
+import sys, numpy as np, core, cases, fooled, runall, verify, contact_test, sizes, scale
 from build import Build
-quiet = lambda *a: None; bad = 0
+quiet = lambda *a: None; bad = n_ = 0
 def ok(name, good, note=''):
-    global bad; bad += not good; print('ok  ' if good else 'BAD ', name, note)
+    global bad, n_; bad += not good; n_ += 1; print('ok  ' if good else 'BAD ', name, note)
 def run(b, **k): c = core.City(b.d); r = core.Run(c, log=quiet, **k).go(); return c, r, r.summary()
 for n, (f, must, stay) in cases.ALL.items():
     for good in (False, True): g, c, r, s = runall.one(f, must, stay, good); ok(('stands: ' if good else 'falls:  ')+c.name, g, f"{s['fell']} of {s['of']} blocks fall")
+for q in fooled.CASES:
+    for twin in (False, True) if q['twin'] else (False,): g, c, r, s, hot = fooled.one(q, twin); truth = fooled.TWIN.get(q['name']) if twin else q['truth']; ok(f"{(truth+':').ljust(7) if truth else 'any:   '} {c.name}{', but: '+q['twin'] if twin else ''}", g and not s['stopped'], f"{100*s['share']:.0f}% lost, hardest {100*s['hardest']:.0f}%")
+# things that must come out the same however they are drawn
+h = lambda n, twin=False: fooled.one([q for q in fooled.CASES if q['name'] == n][0], twin)
+a, b = h('fill_layers')[4], h('fill_layers', True)[4]; ok('six layers of fill push as hard as one', abs(a/b-1) < .02, f'{a:.0f}% and {b:.0f}%')
+a, b = h('house_behind_wall')[4], h('house_behind_wall', True)[4]; ok('a house behind a wall adds to the push', a > 1.5*b, f'{a:.0f}% with, {b:.0f}% without')
+a, b = h('lost_shelter')[2], h('lost_shelter', True)[2]; m = lambda r: r.wx[r.c.pc == r.c.index['mid']].sum(); ok('a block that has lost its neighbours feels the whole wind', abs(m(a)/m(b)-1) < .01, f'{m(a):,.0f} kN')
+a, b = h('long_drop')[3], h('long_drop', True)[3]; ok('rubble from 100 m does more harm than from 1 m', a['fell'] > b['fell'], f"{a['fell']} blocks and {b['fell']}")
+q = [q for q in fooled.CASES if q['name'] == 'slow_zipper'][0]; c, r, s = run(q['f'](0), max_rounds=20, **q['run']); ok('says so when it stops too soon', s['stopped'])
 for name, tool, hand, unit, e, good in verify.out: ok('hand sum: '+name, good, f'{100*e:+.1f}%')
 e = contact_test.worst(); ok('turned boxes touch over the right area', e < .01, f'worst {100*e:.2f}%')
+# a light wall slides before it tips: push 0.3 x 20 x 6^2/2 = 108 kN a metre against 0.6 of its weight, 6 x 6 kN for each metre of thickness
+for t, good in ((4.5, False), (8, True)):
+    b = fooled.flat('w', wind=0); b.rock(-20, 0, 40, 30, 6, 'fill', mat='fill', bottom=0); b.rock(-50, 0, 20, 30, 6, 'bk', bottom=0); [b.rock(-20, q*20, 40, 10, 6, f's{q}', bottom=0) for q in (-1, 1)]; b.add('retaining', 'wall', mat='timber', foot=(t/2+.01, 0, 0), size=(t, 6, 30), group='w'); c, r, s = run(b); ok(f'timber crib {t} m thick {"holds" if good else "is pushed away by"} 6 m of fill', (s['fell'] == 0) == good and (good or 'slides away' in r.why), f"{100*s['hardest']:.0f}%, by hand {10800/(t*36*.6):.0f}%")
 # weight in equals push on the ground out, on a city of many pieces
 c, r, s = run(scale.frames(6, 20)); up = r.first['Q'][0]; j = np.flatnonzero(c.earth); G = np.einsum('jm,jmk->jk', up[j, :3], c.jf[j])[:, 1].sum(); W = r.first['W'][r.first['alive']].sum(); ok('ground carries exactly the weight above it', abs(G/W-1) < .01, f'{100*(G/W-1):+.3f}%'); ok('36 frame buildings stand', s['fell'] == 0)
 # knock-out: a sound building loses a part, one on four legs is lost
@@ -19,4 +31,11 @@ c, r, s = run(scale.frames(8, 8)); ok('64 frames of 8 floors keep to the working
 # a rod in pull is steadied by its load, and a short bridge between buildings does not roll
 b = sizes.flat(); b.house('a', -14, 1, 0, 12, 40, 12); b.house('b', 14, 1, 0, 12, 40, 12); b.add('bridge', 'br', **{'from': (-8, 30, 0), 'to': (8, 30, 0)}, size=(3, .8)); c, r, s = run(b); ok('bridge pinned between two buildings', s['fell'] == 0)
 b.add('column', 'rod', mat='steel', foot=(0, 9.2, 0), size=(.2, 20, .2)); b.add('slab', 'lamp', mat='steel', top=(0, 9.2, 0), size=(2, .2, 2), live=0); c, r, s = run(b); ok('a rod that only touches the bridge from below falls', s['fell'] == 4); b.join('rod', 'br', 'fixed'); c, r, s = run(b); ok('steel rod hanging from the bridge', s['fell'] == 0, f"hardest {s['hardest']:.2f}")
-print('all good' if not bad else f'{bad} wrong'); sys.exit(bool(bad))
+# "gust": each piece's own share of the wind
+def tall(g=None): b = sizes.flat(); b.house('h', 0, 1, 0, 7, 90, 90); [p.update(gust=g) for p in b.d['pieces'] if g is not None and p['kind'] != 'ground']; return b
+on = lambda c: (c.wx[~c.isground], c.wz[~c.isground])      # the wind on the tower, not on the ground
+c0, r, s0 = run(tall()); c1, r, s1 = run(tall([1, 1])); ok('gust left out is the same as 1', np.array_equal(c0.wx, c1.wx) and s0['fell'] == s1['fell'] and s0['hardest'] == s1['hardest'])
+c1, r, s1 = run(tall([.5, .25])); ok('gust scales the push, each way by itself', np.allclose(on(c1)[0], .5*on(c0)[0]) and np.allclose(on(c1)[1], .25*on(c0)[1]) and min(on(c0)[0].sum(), on(c0)[1].sum()) > 0, f'{on(c0)[0].sum():,.0f} kN and {on(c1)[0].sum():,.0f}')
+c1, r, s1 = run(tall([.1, .1])); ok('a tower the wind tips stands in a tenth of it', s0['fell'] > 0 and s1['fell'] == 0, f"{s0['fell']} blocks fall and {s1['fell']}")
+c1, r, s1 = run(tall([0, 0])); ok('gust 0 is still air', on(c1)[0].sum() == 0 and on(c1)[1].sum() == 0 and s1['fell'] == 0)
+print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

@@ -62,7 +62,8 @@ def push(ps):
         G=outer+inner*keep[bi]; np.add.at(F[:,ax],c[:,5].astype(int),G); whole[ax]=float(G.sum())
     return F,whole
 def put(c):
-    """the shares onto the blocks of the old tester"""
+    """the shares onto the blocks of a tester that does not read "gust" itself. The repaired one does, so it is left alone"""
+    if hasattr(c,'gust'): return c
     g=np.array([p.get('gust',(1.,1.)) for p in c.pieces],float); c.wx=c.wx*g[c.pc,0]; c.wz=c.wz*g[c.pc,1]; return c
 def apply(d,c):
     """c: the old tester's City made from d with wind 1. Returns the whole push wanted, what could not be placed, both in MN"""

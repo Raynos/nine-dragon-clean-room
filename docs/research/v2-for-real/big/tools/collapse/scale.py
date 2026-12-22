@@ -18,6 +18,6 @@ def frames(n, floors, solid=False):
     return b
 def go(n, floors, blast=None):
     t=time.time(); b=frames(n,floors); t1=time.time(); c=core.City(b.d,log=print); t2=time.time(); r=core.Run(c,log=lambda s: print(s) if len(s)<400 else 0,blast=blast).go(); t3=time.time(); s=r.summary(); rep=time.time(); r.report(); rep=time.time()-rep
-    gb=core.lib().solver_size(core.C.c_void_p(r.solver))*8/1e9 if r.solver else 0; print(f"{len(c.pieces)} pieces {c.nb} blocks {c.nj} joints | read {t2-t1:.1f} s, check {t3-t2:.1f} s in {len(r.history)} rounds, report {rep:.1f} s | solver {gb:.1f} GB | fell {s['fell']} ({100*s['share']:.2f}%) hardest {s['hardest']:.2f}", {k:round(v,1) for k,v in r.t.items()},flush=True); core.lib().solver_free(core.C.c_void_p(r.solver)) if r.solver else 0; return c,r
+    import resource; gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e9; print(f"{len(c.pieces)} pieces {c.nb} blocks {c.nj} joints | read {t2-t1:.1f} s, check {t3-t2:.1f} s in {len(r.history)} rounds, report {rep:.1f} s | memory at most {gb:.1f} GB | fell {s['fell']} ({100*s['share']:.2f}%) hardest {s['hardest']:.2f}", {k:round(v,1) for k,v in r.t.items()},flush=True); core.lib().solver_free(core.C.c_void_p(r.solver)) if r.solver else 0; return c,r
 if __name__=='__main__':
     n,f=int(sys.argv[1]),int(sys.argv[2]); go(n,f); go(n,f,((-12,5,-3),8))

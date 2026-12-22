@@ -37,7 +37,7 @@ def legs(n, w, H=50, top=3.0, W=24, leg=14):
     b = flat(); b.add('foundation', 'raft', foot=(0, 0, 0), size=(W+2, 2, W+2), group='t'); xs = np.linspace(-(W/2-w/2), W/2-w/2, n)
     pts = [(x, z) for x in xs for z in xs if n < 3 or abs(x) == xs[-1] or abs(z) == xs[-1]]
     for i, (x, z) in enumerate(pts): b.add('column', f'leg{i}', foot=(x, 2, z), size=(w, leg, w), group='t')
-    b.add('slab', 'transfer', top=(0, 2+leg+top, 0), size=(W, top, W), group='t'); b.add('shell', 'body', foot=(0, 2+leg+top, 0), size=(W, H, W), group='t'); return b, len(pts)
+    b.add('slab', 'transfer', top=(0, 2+leg+top, 0), size=(W, top, W), group='t', links=True); b.add('shell', 'body', foot=(0, 2+leg+top, 0), size=(W, H, W), group='t'); return b, len(pts)
 def knock():
     for n, w in ((2, 3.2), (3, 2.4), (3, 3.2), (4, 1.8), (4, 2.4), (5, 1.6), (5, 2.2)):
         b, k = legs(n, w); a = run(b); res = []

@@ -105,7 +105,7 @@ def stays(good):
     b.add('beam', 'cross', mid=(0, 53, 0), size=(2, 2, 6), group='mast'); b.add('beam', 'seat', mid=(0, 17.7, 0), size=(2, 2, 6), group='mast'); b.add('bridge', 'deck', **{'from': (-52, 20, 0), 'to': (52, 20, 0)}, size=(5, 1.3))
     for i in range(3):
         for s in (-1, 1):
-            for e in (-1, 1) if good else (1,): b.add('cable', f'stay{i}.{s}.{e}', **{'from': (e*1.4, 52-i*3, s*3.6), 'to': (e*(13+13*i), 19.8, s*2.3)}, size=[.12])
+            for e in (-1, 1) if good else (1,): b.add('cable', f'stay{i}.{s}.{e}', **{'from': (e*1.4, 52-i*3, s*3.6), 'to': (e*(13+13*i), 19.8, s*2.3)}, size=[.12], plate=.8)
     return b
 
 

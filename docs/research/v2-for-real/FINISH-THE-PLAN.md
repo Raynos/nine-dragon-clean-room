@@ -54,15 +54,9 @@ then draw and test from there. Work in that folder and commit it, not in a tempo
 One person owns each of `city/`, `upper/` and `under/`. The tester has changes the under
 city needs, in `under/patch_ts.py` and `under/scene.py`: see UNDER-CITY.md.
 
-**Read [TESTER-FAULTS.md](big/TESTER-FAULTS.md) before you trust any test.** Both testers
-pass some junk that should fall. A repair is under way. No part counts as standing until it
-passes the repaired tester.
-
-**Use the fast collapse tester**, through `stand.py` in `big/tools/collapse-fast/`. It is
-about twice as fast on the new city. Run the old one once more before the final verdict: the
-two count differently on the whole city (10,997 blocks fall in the new, 12,511 in the old).
-The README there says why. That is about three blocks in ten of an early draft of the whole
-city, so the Join lane is real work.
+**Read [TESTER-FAULTS.md](big/TESTER-FAULTS.md) before you trust any test.** The repaired
+tester is in `big/tools/collapse/`, and only it decides whether something stands. The fast one
+in `big/tools/collapse-fast/` still passes some junk until someone brings it into line.
 
 ## Small things still open
 

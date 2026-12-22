@@ -1,25 +1,37 @@
-# The collapse tester can be fooled
+# The collapse tester was fooled, and is repaired
 
-22 December, 02:35. A checker built 47 cases to trick the tester. It gave the wrong answer on
-35: it passed 29 pieces of junk and condemned 6 sound things. **"Falls" is usually right.
-"Stands" is not proof yet.** The fast tester gives the same answers as the old one, so expect
-the same faults in it.
+22 December, 04:40. A checker built 47 cities to trick the old tester, and it was wrong on 35.
+All 30 faults below were real. **They are fixed in `tools/collapse/`.** Its own tests: 134 of
+134 right, and 214 of 214 when the same cities are drawn other ways.
+[collapse-test.md](../../vertical-cities/collapse-test.md) describes the repaired tool.
 
-A helper on the other Mac is repairing the old tester now. When it is done, the repaired
-tester comes here, and the fast one has to be brought into line with it.
+It was repaired against these same cities, so passing them proves less than it looks. "Falls"
+is still safer to trust than "stands".
 
-## Until then
+## What the city's owners must do
 
-- Give every building its own group name. A shared name hides tipping and buckling.
-- Never use rock as a beam, a needle or an overhang. The tester never breaks rock. **The start
-  ledge and the arch's seats sit in rock, so check those by hand.**
-- Draw fill as one block, square to the map, not in layers.
-- Leave "cell" alone, except to cut rafts at 2 m.
-- Never draw decks as foundations or walls. Cut slim struts at 1 m.
-- Look twice where a building's sheltering neighbour falls: its wind is not put back.
-- Keep fixing what falls. Don't call any part finished on this tester's word.
+0. **Load the repaired tester.** `teststand.py` in `city/` and `under/` still loads the frozen
+   old copy in `proof/tester2/`. Point it at `../collapse` instead.
+1. **Mark the stand-in rock as firm.** `teststand.py` draws thin rock posts under feet to stand
+   for the hill. Give them `"firm": true`, or they snap as needles. Never do that to rock that
+   is really in the design, such as an overhang.
+2. **Bring the fast tester into line.** `tools/collapse-fast/` still has every fault. Until it
+   agrees with `fooled.py` and `sweep.py` in `tools/collapse/`, only the repaired one decides.
+3. **Test everything again.** With the rock firm, parts of the city read worse than before, old
+   then new, by share lost: the dam 0.1% then 0.8%; `d.W5.1` with `d.W5.2` 40% then 98%;
+   `u.E8.3` with `u.E8.4` 0.1% then 10.6%. The great arch loses nothing in either. These were
+   early drafts, with the old wind rule.
+4. **Allow time for the whole city.** On the repaired tester it ran past 500 seconds and was
+   stopped, so nobody has that answer yet.
 
-## Every fault found
+**The wind share works here too.** A piece can carry `"gust": [x, z]`, as in the fast tester,
+and `put()` in `city/wind.py` now leaves the repaired tester alone, because it reads the shares
+itself. A piece given 0 gets no wind, even after the thing that sheltered it has fallen.
+
+**Not covered:** water, crosswind, twisting and diagonal wind, and dampers. Rock that leans
+out 2 m in 10 is judged too strictly.
+
+## Every fault that was found, in the old tester
 
 1. Rock never breaks, bends or buckles. rock\_plank: 1 m thick over a 200 m gap reads 4%; by
    hand the stress is 780 MPa against the tool's own 0.5 MPa pull limit for rock.

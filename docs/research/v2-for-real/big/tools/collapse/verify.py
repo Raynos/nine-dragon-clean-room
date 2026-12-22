@@ -16,7 +16,7 @@ c, r = run([dict(id='h', kind='wall', mat='rc', foot=[0, 0, 0], size=[2, 12, 6])
 # 4 arch thrust
 c, r = run([dict(id='l', kind='ground', mat='rock', foot=[-22, 0, 0], size=[20, 14, 14]), dict(id='r', kind='ground', mat='rock', foot=[22, 0, 0], size=[20, 14, 14]), {'id': 'arch', 'kind': 'arch', 'mat': 'stone', 'from': [-12, 6, 0], 'to': [12, 6, 0], 'rise': 6, 'size': [5, 1.1], 'parts': 20}]); L = 24; W = r.first['W'][c.pc == 3].sum(); q = np.flatnonzero(~c.earth); mid = q[np.abs(c.jp[q, 0]).argmin()]; row('24 m stone arch: sideways thrust', r.first['Q'][0, mid, 0], W*L/(8*6), 'kN', .12)
 # 5 tipping in wind: height at which a free-standing block 9 m square goes over
-def tips(H): c, r = run([dict(id='t', kind='shell', mat='mega', foot=[0, 0, 0], size=[9, H, 9])], wind=1.); return r.first['tip'].max()
+def tips(H): c, r = run([dict(id='t', kind='shell', mat='mega', foot=[0, 0, 0], size=[9, H, 9])], wind=1., gusts=False); return r.first['tip'].max()
 lo, hi = 60, 200
 for _ in range(12):
     H = (lo+hi)/2; lo, hi = (H, hi) if tips(H) < 1 else (lo, H)
@@ -25,6 +25,15 @@ a, b = 60, 300
 for _ in range(40):
     H = (a+b)/2; a, b = (H, b) if hand(H) < 1 else (a, H)
 row('9 m square tower: height at which wind tips it *', lo, a, 'm', .10)
+# 5b the same block really goes sooner: its toe is crushed. Weight on the strip that is left under it = what the building's foot can take
+def toe(H): c, r = run([dict(id='t', kind='shell', mat='mega', foot=[0, 0, 0], size=[9, H, 9])], wind=1.); return (r.fell[~c.held] >= 0).any()
+lo, hi = 60, 200
+for _ in range(10):
+    H = (lo+hi)/2; lo, hi = (H, hi) if not toe(H) else (lo, H)
+a, b = 60, 300
+for _ in range(40):
+    H = (a+b)/2; a, b = (H, b) if H*6.5/max(1-hand(H), 1e-6) < 4300 else (a, H)
+row('the same tower: height at which wind crushes its toe *', lo, a, 'm', .10)
 # 6 buckling of a post fixed at the foot
 def sway(H): c, r = run([dict(id='f', kind='foundation', foot=[0, -1, 0], size=[4, 1, 4], anchor=True), dict(id='p', kind='column', foot=[0, 0, 0], size=[.5, H, .5], cell=[1, H/8, 1]), dict(id='w', kind='foundation', foot=[0, H, 0], size=[2.5, 2.5, 2.5])]); return r.first['rho'].max()
 lo, hi = 10, 80

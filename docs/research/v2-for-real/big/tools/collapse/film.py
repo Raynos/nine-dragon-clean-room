@@ -31,7 +31,7 @@ def colours(run, how='natural'):
 
 def load_of(run):
     """Hardest-worked joint or cut of each block, as a share of breaking."""
-    c = run.c; f = run.view; u = f['cut'].copy(); np.maximum.at(u, c.jb, f['use']); e = ~c.earth; np.maximum.at(u, c.ja[e], f['use'][e]); t = f['tip'][c.st]; b = np.zeros(c.nb, bool); b[c.jb[c.basal]] = True; u[b] = np.maximum(u[b], t[b]); return u
+    c = run.c; f = run.view; u = f['cut'].copy(); np.maximum.at(u, c.jb, f['use']); e = ~c.earth; np.maximum.at(u, c.ja[e], f['use'][e]); t = f['tip']; b = np.zeros(c.nb, bool); b[c.jb[c.basal]] = True; u[b] = np.maximum(u[b], t[b]); return u
 
 
 def camera(run, eye=None, look=None, fov=42, turn=35, up=20, zoom=1.0, focus=None):
