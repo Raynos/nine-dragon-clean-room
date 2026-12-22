@@ -45,10 +45,32 @@ def railway(LAN):
 HIGH_B={}
 def high_bridge(GAU,nm,k,a,px,w=6.,dep=6.):                  # from the Gauge out to a high shelf, with one pair of legs on the lip of the shelf at 0
     s_=int(a/360*24); j=min(range(1,len(GAU['TL'])),key=lambda q:abs(level(GAU,q,s_)-(71 if k=='W' else 82))); y=level(GAU,j,s_); t=2*math.pi*(s_+.5)/24; u=(math.cos(t),math.sin(t)); A=(30*u[0],-140+30*u[1]); p=(px,-140+u[1]/u[0]*px); GAU['doors'][(j,s_)]=(w/2+.1,3.6,2.2)
-    fr[px]=legs_frame(f'high.{k}',px,p[1],[(y,dep)],half=6.); b=B[k]
-    if k=='W': s=min(np.arange(0,b.len,.5),key=lambda s:(lambda e:abs(e[1]+140-u[1]/u[0]*e[0])+(1e6 if e[0]*u[0]<0 else 0)+.02*math.hypot(e[0],e[1]+140))(b.at(s,front(k,s,y)))); E_=landing(nm,k,s,y,8.); on=f'land.{nm}.top'
-    else: E_=(127.5,-140+u[1]/u[0]*127.5); on='rock'
-    truss(f'{nm}.0',A,p,y,w,dep,[f'gauge.{j-1}.{s_}',fr[px](y,dep)]); truss(f'{nm}.1',p,E_,y,w,dep,[fr[px](y,dep),on]); P[IX[f'{nm}.0']]['street']=P[IX[f'{nm}.1']]['street']=nm; SPANS.extend([(f'{nm}.0',round(y,1),round(math.dist(A,p),1)),(f'{nm}.1',round(y,1),round(math.dist(p,E_),1))]); HIGH_B[nm]=(A,p,E_,y); span_keep(nm,A,E_,w,y,8.); keep(f'{nm} legs',px-4,px+4,-1,y,p[1]-10,p[1]+10)
+    fr[px]=legs_frame(f'high.{k}',px,p[1],[(y,dep)],half=6.); b=B[k]; at=lambda x:(x,-140+u[1]/u[0]*x); sg=1 if u[0]>0 else -1; yw=-math.degrees(math.atan2(u[1],u[0]))
+    if k=='W': s=min(np.arange(0,b.len,.5),key=lambda s:(lambda e:abs(e[1]+140-u[1]/u[0]*e[0])+(1e6 if e[0]*u[0]<0 else 0)+.02*math.hypot(e[0],e[1]+140))(b.at(s,front(k,s,y)))); F_=landing(nm,k,s,y,8.); q_=5/math.dist(p,F_); E_=(F_[0]+(F_[0]-p[0])*q_,F_[1]+(F_[1]-p[1])*q_); on=f'land.{nm}.top'
+    else:      # it runs 6.5 m into the shelf, onto a block of concrete let into the rock and bolted down. Before, there was nothing under this end; 2.5 m deep it sheared (156%)
+        E_=at(127.5+6.5*u[0]); on=f'high.{k}.end'; e=at(127.5+2.6*u[0]+2.5); add('foundation',on,(e[0],y-dep-1.25,e[1]),(8.4,2.5,w+1.),yw,on='rock',col=CONC,g=on,anchor=True); P[-1]['bars']=24
+        for q in range(24): v=-3.85+.7*(q//2); o=(w/2+.25)*(1 if q%2 else -1); dress((e[0]+u[0]*v-u[1]*o,y-dep+.06,e[1]+u[1]*v+u[0]*o),(.22,.12,.22),yw,2,(.17,.10,.08))
+    truss(f'{nm}.0',A,p,y,w,dep,[f'gauge.{j-1}.{s_}',fr[px](y,dep)]); truss(f'{nm}.1',p,E_,y,w,dep,[fr[px](y,dep),on]); X=[P[IX[f'{nm}.{e}']] for e in (0,1)]; X[0]['street']=X[1]['street']=nm
+    q=P[IX[f'{nm}.0.seat0']]; q['size']=(q['size'][0],3.,q['size'][2]); q['c']=(q['c'][0],q['c'][1]-.6,q['c'][2])      # the bracket on the Gauge, 3 m deep: 1.8 m sheared (110%)
+    if k=='W':      # the front 5.6 m of the fin end lower, under a cap, and the span lies 5 m deep on that cap. Before, it hung on the face of the fin and pulled at it with 3.7 MN (179%)
+        T_=P[IX[f'land.{nm}.top']]; F=P[IX[T_['on'][0]]]; a=math.radians(F['yaw']); d=(math.cos(a),-math.sin(a)); d=d if d[0]*sg<0 else (-d[0],-d[1]); bot=y-dep-1.6; f0=F['c'][1]-F['size'][1]/2; f1=F['c'][1]+F['size'][1]/2; LF=F['size'][0]; fx,fz=F['c'][0]+d[0]*LF/2,F['c'][2]+d[1]*LF/2; back=(fx-d[0]*(LF+5.6)/2,fz-d[1]*(LF+5.6)/2); n=int(F['id'].split('.')[-1])+1
+        P[IX[f'land.{nm}.0']]['size']=(LF,P[IX[f'land.{nm}.0']]['size'][1],3.2); F['size']=(LF,bot-f0,F['size'][2]); F['c']=(F['c'][0],(f0+bot)/2,F['c'][2]); add('wall',f'land.{nm}.{n}',(back[0],(bot+f1)/2,back[1]),(LF-5.6,f1-bot,3.4),F['yaw'],on=[F['id']],col=CONC,g=f'land.{nm}'); P[-1]['bars']=0; T_['size']=(T_['size'][0],T_['size'][1],LF-5.); T_['c']=(back[0]+d[0]*.3,T_['c'][1],back[1]+d[1]*.3); T_['on']=[f'land.{nm}.{n}']
+        q=P[IX[f'{nm}.1.seat1']]; q.update(kind='foundation',c=(fx-d[0]*2.7,y-dep-.8,fz-d[1]*2.7),size=(5.4,1.6,w+.6),yaw=F['yaw'],on=[F['id']],fix=[F['id']],clear=[f'land.{nm}.{n}'],strong=None); X[1]['on']=[X[1]['on'][0],q['id']]; X[1]['pin']=[]
+    B_=P[IX[fr[px](y,dep)]]; tw=B_['size'][2]; top=y-dep; add('beam',B_['id']+'.1',(px+sg*tw/4,top-.5-1.05,p[1]),(B_['size'][0],2.1,tw/2-.06),90,on=list(B_['on']),col=(.17,.10,.08),g=f'high.{k}',strong='steel',clear=[B_['id']])      # two beams on top of the legs, one for each span: if one goes, the other span stays up
+    B_['size']=(B_['size'][0],2.1,tw/2-.06); B_['c']=(px-sg*tw/4,top-.5-1.05,p[1]); B_.setdefault('clear',[]).append(B_['id']+'.1')
+    for e,o in ((0,B_['id']),(1,B_['id']+'.1')):      # each span lies there on two cast shoes, far apart: one is a hinge, the other slides along the bridge and is short, so that the end of the span can turn on it. So a span can neither roll nor pull at its shoes when the side wind bends it
+        for q,wd,dz in ((-1,2.7,-1.65),(1,1.8,2.1)): add('foundation',f'high.{k}.shoe{e}.{q}',(px+sg*tw/4*(1 if e else -1),top-.25,p[1]+dz),(tw/2-.05 if q<0 else .9,.5,wd),0,on=[o],col=(.17,.10,.08),g=f'high.{k}.shoe{e}.{q}',strong='steel',fix=[o],clear=[B_['id'] if e else B_['id']+'.1'])
+        X[e]['on']=[f'high.{k}.shoe{e}.{q}' for q in (-1,1)]+[c for c in X[e]['on'] if c!=B_['id']]; X[e]['pin']=[f'high.{k}.shoe{e}.-1']; X[e].setdefault('clear',[]).extend([f'high.{k}.shoe{1-e}.*',f'{nm}.{1-e}'])      # and a gap between the two spans
+        X[e]['rho']=round(1.1+24.5*.2/dep,2)      # the steel and its paving, 20 cm of concrete, inside the .5 m that is drawn. In bare steel the storm all but tipped the empty spans off their bearings (1.27 by hand, 2.1 with it)
+    X[1].setdefault('fix',[]).append(f'{nm}.1.seat1' if k=='W' else on)      # the outer end is cast in: there the ground takes the wind along the bridge. At the Gauge the bridge slides, for the tower sinks
+    lg=[c for c in P if c['id'].startswith(f'high.{k}.leg1.')]; b0=next(c for c in P if c['id'].startswith(f'high.{k}.beam') and c['c'][1]<top-10); y1=b0['c'][1]; y2=(y1+top-1.8)/2+1.
+    for n_,yy in enumerate((y1,y2)):      # two braces between the legs, from face to face and cast in: one alone sheared (203%), and without it the pair swayed
+        l=next(c for c in lg if abs(c['c'][1]-yy)<=c['size'][1]/2); on2=[l['id'],l['id'].replace('.leg1.','.leg-1.')]
+        if n_: add('beam',f'high.{k}.beam{round(yy)}',(px,yy,p[1]),(12-l['size'][0],3.2,2.8),90,on=on2,col=(.17,.10,.08),g=f'high.{k}',strong='steel',fix=on2)
+        else: b0.update(size=(12-l['size'][0],3.2,2.8),on=on2,fix=on2)
+    for q in (-1,1):      # 7.2 x 4 m pressed too hard on one edge (160%). The wider foot lies wholly under the ground and the leg goes down to it: standing 2 m out of it, it narrowed a lane to under 0.9 m
+        f=P[IX[f'high.{k}.foot{q}']]; l=P[IX[f'high.{k}.leg{q}.0']]; g_=f['c'][1]; f['c']=(f['c'][0],g_-.05-1.7,f['c'][2]); f['size']=(9.5,3.4,9.5); t1=l['c'][1]+l['size'][1]/2; l['c']=(l['c'][0],(g_-.05+t1)/2,l['c'][2]); l['size']=(l['size'][0],t1-g_+.05,l['size'][2])
+    SPANS.extend([(f'{nm}.0',round(y,1),round(math.dist(A,p),1)),(f'{nm}.1',round(y,1),round(math.dist(p,E_),1))]); HIGH_B[nm]=(A,p,E_,y); span_keep(nm,A,E_,w,y,8.); keep(f'{nm} legs',px-4,px+4,-1,y,p[1]-10,p[1]+10)
 def high_bridges(GAU):
     high_bridge(GAU,'high bridge W','W',187,-96.,dep=7.); high_bridge(GAU,'high bridge E','E',352,87.)
 # ==== the three bridges from the start hall to the Lantern ==============================================================
