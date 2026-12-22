@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:31:43.777383+00:00",
+  "updated": "2026-12-22T05:35:00.065360+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1825,10 +1825,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-bellmouth-riser-07-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works"
+      ]
     },
     {
       "id": "throats-foot.wet-rock-wall-kit",
@@ -1988,10 +1991,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-jade-stride-cable-cover-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works"
+      ]
     },
     {
       "id": "temple-street.ancestral-shrine",
@@ -16973,10 +16979,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-cycle-open-washer-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.closed-washer-dryer-stack",
@@ -17219,10 +17228,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-russet-rail-cage-balcony-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.clear-shop-window-with-display",
@@ -17257,10 +17269,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-heron-arch-sash-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.hinged-transom",
@@ -23577,10 +23592,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-blue-ash-indigogate-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures"
+      ]
     },
     {
       "id": "ultra-cloud-step-timber.cloud-step-tea-list",
@@ -25203,10 +25221,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-thawbird-tied-winter-quilts-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles"
+      ]
     },
     {
       "id": "ultra-mercer-court-textiles.button-merchant-tray",
@@ -29501,6 +29522,129 @@
     }
   ],
   "packs": [
+    {
+      "name": "Blue Ash • double-swing shopfront",
+      "desc": "Old Street’s indigo shopfront rebuilt with pressed steel, rubbed brass pulls and independent pinned leaves. Three GLBs sit on the original mount. Authored 88° outward animation delivers a verified open doorway; the exact adjacent ochre lattice is proof context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-blue-ash-indigogate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-blue-ash-indigogate-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-blue-ash-indigogate-v2-2.webp",
+        "previews/ultra-west-market-blue-ash-indigogate-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Jade Stride TF07 floor cable cover",
+      "desc": "True original Bellmouth floor crossing footprint and 4-mm mount datum with a removable-in-preview inspection cap, molded treads, actual open-ended colored cable bays and raised TF07 lettering. Three native reimported LODs, 462 open-channel rays, matched archive comparison. Static art, not electrical/traction or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-jade-stride-cable-cover-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-jade-stride-cable-cover-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-2.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-3.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-4.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-5.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-6.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-7.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-8.webp",
+        "previews/ultra-throats-foot-jade-stride-cable-cover-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Bellmouth Riser 07 • Throat’s Foot wall brace",
+      "desc": "Oxidized enamel riser with open bore, paired graphite-backed saddle slots, cast jade clamps, aged bronze fasteners and original maintenance badge. Three verified tiers preserve wall position and original assembly envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-bellmouth-riser-07-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-bellmouth-riser-07-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-bellmouth-riser-07-v2-2.webp",
+        "previews/ultra-throats-foot-bellmouth-riser-07-v2-3.webp",
+        "previews/ultra-throats-foot-bellmouth-riser-07-v2-4.webp",
+        "previews/ultra-throats-foot-bellmouth-riser-07-v2-5.webp",
+        "previews/ultra-throats-foot-bellmouth-riser-07-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Thawbird — Three Tied Winter Quilts",
+      "desc": "Three watertight puffed textile shells with separately modeled stitches, bound edges and wrapped cloth ties with bows. Original river-bloom, rush-leaf and red windowpane material artwork. v2.1 contoured, watertight strips with zero native textile/trim overlaps across all tiers. Original mount envelope, native shell and binding proof, byte-identical rebuild and five labeled 3D browser boards with unchanged donor comparison. Static, not cloth-simulated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-thawbird-tied-winter-quilts-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-thawbird-tied-winter-quilts-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-thawbird-tied-winter-quilts-v2-2.webp",
+        "previews/ultra-thawbird-tied-winter-quilts-v2-3.webp",
+        "previews/ultra-thawbird-tied-winter-quilts-v2-4.webp",
+        "previews/ultra-thawbird-tied-winter-quilts-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Heron Arch masonry sash",
+      "desc": "An exact-fit Taiping residential bay: hand-fired voussoirs with recessed mortar, aged jade-painted timber, six separate translucent glass panes, pleated flax curtains and miniature brass hardware. Three true LODs; standalone, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-heron-arch-sash-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-heron-arch-sash-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-heron-arch-sash-v2-2.webp",
+        "previews/ultra-taiping-heron-arch-sash-v2-3.webp",
+        "previews/ultra-taiping-heron-arch-sash-v2-4.webp",
+        "previews/ultra-taiping-heron-arch-sash-v2-5.webp",
+        "previews/ultra-taiping-heron-arch-sash-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Russet Rail • Taiping Cage Balcony",
+      "desc": "The original Taiping cage balcony remade with forged russet bars, aged masonry returns, laid floor tiles, two seated aluminium sash tracks and a genuine right-hand opening. Three static tiers preserve the wall datum, aperture orientation and bay envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-russet-rail-cage-balcony-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-russet-rail-cage-balcony-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-russet-rail-cage-balcony-v2-2.webp",
+        "previews/ultra-russet-rail-cage-balcony-v2-3.webp",
+        "previews/ultra-russet-rail-cage-balcony-v2-4.webp",
+        "previews/ultra-russet-rail-cage-balcony-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Pearl Cycle • Taiping Public Laundry",
+      "desc": "Taiping self-service washer remaster with rolled enamel, an embossed control panel, fixed-open porthole, and through-punched stainless basket. Three standalone geometry tiers preserve the donor origin, full envelope, and fixed hinge pose.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-cycle-open-washer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-cycle-open-washer-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-cycle-open-washer-v2-2.webp",
+        "previews/ultra-pearl-cycle-open-washer-v2-3.webp",
+        "previews/ultra-pearl-cycle-open-washer-v2-4.webp",
+        "previews/ultra-pearl-cycle-open-washer-v2-5.webp"
+      ]
+    },
     {
       "name": "Saffron Flight • market pennant",
       "desc": "Windward’s wayfinding pennant remastered as a hanging indigo textile with 3 embroidered swallow motifs, shaped folds, a genuine open ring and separate reverse weave. Near/mid/far preserve the original envelope; an evaluated 4 s morph clip moves the hem without shifting the fixed mount. The original lantern is context only.",
