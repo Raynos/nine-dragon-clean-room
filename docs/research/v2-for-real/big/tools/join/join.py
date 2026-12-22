@@ -67,6 +67,7 @@ SEAMS=[('line.rimE.leg-1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.0'],cl
        ('line.rimE.leg1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.30'],clear=['lantern.6.31']),W),
        ('line.rimW.leg-1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.15'],clear=['lantern.6.16','lantern.6.16.fin']),W),
        ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W),
+       ('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
        ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft']),'one common foot: the raft under d.nextlow carries the railway leg too')]
 WHOLE={'line.E2.foot-1'}      # these must lie on the new support with their whole underside, level with its top. Until that is drawn the seam waits, and is named
 def seams(P,shapes):
@@ -121,8 +122,11 @@ if __name__=='__main__':
     V=dict(joined=time.strftime('%Y-%m-%d %H:%M:%S'),commit=COMMIT[:8] if COMMIT else 'working folders',pieces=n,files={k:dict(sha=h[k],saved=time.strftime('%H:%M:%S',time.localtime(os.path.getmtime(v))),commit=git('log','-1','--format=%h',COMMIT or 'HEAD','--',f'{LIVE}/{os.path.relpath(v,R)}').strip(),not_committed=any(x.endswith('/'+k) for x in dirty)) for k,v in S.items()})
     V['id']=hashlib.sha1(json.dumps(h,sort_keys=True).encode()).hexdigest()[:8]; part=lambda w:hashlib.sha1(json.dumps({k:v for k,v in h.items() if k.startswith(w)},sort_keys=True).encode()).hexdigest()[:6]
     V['tester']={f:hashlib.sha1(open(f'{LIVE}/collapse/{f}','rb').read()).hexdigest()[:8] for f in ('core.py','fast.c')}
+    lanes=dict(skeleton=['skeleton','band','kit','districts','ground'],stairs=['stairs'],bridges=['bridges'],shared=['teststand','wind','scene'],under=None,upper=None)      # whose last change is in this city: the newest commit of the lane's own files
+    V['lanes']={w:git('log','-1','--format=%h of %cd, %s','--date=format:%H:%M',COMMIT or 'HEAD','--',*(sorted(f'{LIVE}/{k}' for k in S if k.startswith(w+'/')) if fs is None else [f'{LIVE}/city/{f}.py' for f in fs])).strip() for w,fs in lanes.items()}
     V['mended_here']=mended; V['parts']={w:part(w+'/') for w in ('city','under','upper')}
     with open(D+'/versions.json','w') as f: json.dump(V,f,indent=1)
+    for w,c in V['lanes'].items(): print(f'   {w:9s} last changed in {c}')
     for m in mended: print('MENDED IN THE JOINED COPY ONLY:',m)
     print(out[-900:]); shutil.rmtree(D+'/source',ignore_errors=True); print(f"joined city {V['id']} of commit {V['commit']} at {V['joined'][11:]}: skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']}; {len(P)} pieces {n}; {t1-t0:.0f} s to join, {time.time()-t1:.0f} s to build")
     shutil.rmtree(GOOD,ignore_errors=True); os.rename(D,GOOD)

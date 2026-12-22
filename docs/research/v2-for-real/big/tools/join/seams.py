@@ -47,8 +47,9 @@ if __name__=='__main__':
         return i
     if ARG:
         for l in open(ARG[0]):
-            m=re.match(r'\s+(\d+) \| x([\d.]+)\s*\| r(\d+)\s*\| (.*?) joint (.+?) on (.+?) \|',l)
-            if m and own(m[5]) and own(m[6]) and body(own(m[5]))!=body(own(m[6])): T[tuple(sorted((own(m[5]),own(m[6]))))]=(int(m[1]),float(m[2]),m[4])
+            m=re.match(r'\s+(\d+) \| x([\d.]+)\s*\|(?:.*\| )?([a-z ]+?) joint (.+?) on (.+?)\s*(?:\||$)',l)      # blocks | times breaking | ... | sheared joint A on B
+            if m and own(m[4]) and own(m[5]) and body(own(m[4]))!=body(own(m[5])): T[tuple(sorted((own(m[4]),own(m[5]))))]=(int(m[1]),float(m[2]),m[3])
+        if not T: sys.exit(f'{ARG[0]} names no joint between two buildings: has the form of the table changed?')
     R=find(P,T if ARG else None); [q.update(falls=T.get(tuple(sorted((q['a'],q['b']))))) for q in R]
     with open(D+'/seams.json','w') as f: json.dump(dict(version=V['id'],pairs=R),f)
     print(NAME); print(len(R),'pairs of pieces of two buildings that meet and do not name each other as a support:',dict(collections.Counter(q['kind'] for q in R)),'; between two lanes:',dict(collections.Counter(q['kind'] for q in R if len(set(q['owners']))>1)))

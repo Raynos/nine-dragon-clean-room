@@ -58,7 +58,7 @@ for o,k in rest.items(): L[o][FEET].append(f'{k} more pairs inside this lane; fe
 n=sum(S['total'].values()); dr,ho=S['total'].get('as drawn',0),S['total'].get('hollow box',0); none=sum(len(l) for k in 'AB' for l in U[k].values()); walked=sum(q['how']=='reached' for q in K['floors'])
 four=['Four numbers of this join:','',f"- pairs of buildings inside each other: **{len(C['inside'])}**",f"- pieces that no test sees: **{none}** of {n}",f"- floors reached on foot: **{walked}** of {len(K['floors'])}",f"- pieces tested as they are drawn: **{dr/n*100:.0f}%** ({dr} of {n}). Another {ho/n*100:.0f}% are houses: one box in the drawing, one hollow box in the test",'']
 print('\n'.join(four))
-out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','',*four]
+out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','',*([f"Built from commit `{V['commit']}`. The last change of each lane in it:",'']+[f"- {w}: `{c.split(' ',1)[0]}` {c.split(' ',1)[1]}" for w,c in V['lanes'].items()]+[''] if V.get('lanes') else []),*four]
 MUST=('Feet drawn into','In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
 for o in ('skeleton','band','under','upper'):
     out+=[f'### {WHO[o]}','']
