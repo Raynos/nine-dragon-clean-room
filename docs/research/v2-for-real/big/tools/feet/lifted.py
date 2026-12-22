@@ -128,15 +128,19 @@ def check():
     def ask(what, got, want, more=''): nonlocal bad; bad += got != want; print('ok   ' if got == want else 'WRONG', what+':', got, '' if got == want else f'and it must be {want}', more)
     F = [t.flat()]; q = go(F+t.tower(12.)); ask('a heavy tower keeps its zero', (q['say'], len(q['off'])), ('KEEPS', 0))
     q = go(F+t.tower(5., 8., leg=3.)); ask('a light tower whose feet lift: they are counted, and the zero is the tester\'s to call', (q['say'], len(q['off']) > 0), ('KEEPS', True), f"{len(q['off'])} of {q['feet']} feet off, sunk {q['sunk'][:1]}")
-    rng = np.random.default_rng(3); n = collections.Counter(); worst = None; apart = 0; cut = [0, 0]
+    rng = np.random.default_rng(3); n = collections.Counter(); again = []; worst = None; apart = 0; cut = [0, 0]
     for i in range(60):
         P = list(F); w = rng.uniform(4, 9); xs = np.cumsum(rng.uniform(3, 8, 4)); hs = rng.uniform(2, 14, 4)      # a row of light rooms of unlike height on one deck: gusts lift some feet and set others down again
         for a, x in enumerate(xs):
             for z in (-3., 3.): P += [t.pad(f'pad{a}{z}', float(x), z, s=1.2, h=.6, g='r', weight=w), dict(id=f'leg{a}{z}', group='r', kind='column', mat='rc', foot=[float(x), .6, z], size=[.7, 3., .7], weight=w)]
         P += [dict(id='deck', group='r', kind='slab', foot=[float(xs.mean()), 3.6, 0], size=[float(xs[-1]-xs[0]+2), .6, 8.], live=0, weight=w)]+[dict(id=f'room{a}', group='r', kind='shell', foot=[float(x), 4.2, 0], size=[2.6, float(h), 6.], weight=float(rng.uniform(.5, 5)), live=0, gust=[float(rng.uniform(.5, 3))]*2) for a, (x, h) in enumerate(zip(xs, hs))]
+        if i in (7, 9): again.append(P)
         q = go(P, tries=2); cut[0] += bool(q['late'] or any(x[0] > SUNK for x in q['sunk']+q['inner'])); cut[1] += not q['tester']['verdict']; q = go(P); apart += q['disagree'] and q['tester']['verdict']; n[q['say'], bool(q['sunk'] or q['late'])] += 1
         if q['say'] == 'OPEN' and q['sunk'] and (worst is None or q['sunk'][0][0] > worst[1]['sunk'][0][0]): worst = (i, q)
     ask('a sum that is stopped too soon is found out', cut[0] > 0, True, f'{cut[0]} of 60 random rows, stopped after 2 passes; the tester finds {cut[1]}'); print('      60 random rows, to the end:', dict(n)); ask('to the end no zero among them has a foot below the rock', worst is None, True, 'with core.py up to 3168421b: 6 had, up to 7 mm'); ask('and no zero that the tester calls good is doubted here', apart, 0)      # the other way round is no fault: the tester is stricter about feet that slide, and one row changes its answer from run to run
+    for i, P in zip((7, 9), again):      # with 52602131 row 7 fell in 9 runs of 12 and stood in 3, the same building every time
+        z = collections.Counter(); [z.update([(s['fell'], s['verdict'], s.get('skids'))]) for s in (core.Run(core.City(json.loads(json.dumps(dict(name='row', base=t.BASE, wind=1., edge=80, pieces=P, joints=[]))), log=lambda *a: None), log=lambda *a: None).go().summary() for _ in range(12))]
+        ask(f'row {i} twelve times: the same answer every time (fell, verdict, feet that slide)', len(z), 1, str(dict(z)))
     print(f'\n{bad} wrong'); return bool(bad)
 
 
