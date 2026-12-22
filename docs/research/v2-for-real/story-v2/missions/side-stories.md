@@ -4265,7 +4265,7 @@ knees. There's a ticket in one of them, with a number on it.
 *If skipped:* "The fee pays for his daughter's bed. Mr Suen would take another
 name."
 
-- **[Held]** "I can't let you go on."
+- **[Held]** "I can't let you live, Mr Suen."
 - **[Held]** "They're calling you."
 
 ### 4a. I'm sorry
