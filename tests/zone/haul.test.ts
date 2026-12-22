@@ -27,7 +27,7 @@ describe('what a mission brings him', () => {
     falls(all[18]); run(1);
     expect(haul.level).toBe(2); expect(r.fighter.level).toBe(2); expect(r.fighter.hp).toBe(r.fighter.maxHp);
     expect(log.filter((e) => e.type === 'level')).toEqual([{ type: 'level', level: 2, learns: ['Rising Cut'] }]);
-    expect(mmo.level).toBe(2); expect(notes.some((n) => n.type === 'level' && n.level === 2)).toBe(true); expect(notes.filter((n) => n.type === 'xp').reduce((n, x) => n + (x as { amount: number }).amount, 0)).toBe(600);
+    expect(mmo.level).toBe(2); expect(notes.some((n) => n.type === 'level' && n.level === 2)).toBe(true); expect(notes.filter((n) => n.type === 'xp').reduce((n, x) => n + (x as { amount: number }).amount, 0)).toBe(600 + 3 * 5);
   });
   it('drops the first thing with the third man, lets him walk up to it, puts it on, and has it still when the page opens again', async () => {
     const { s, r, visit, haul, log, run, man, falls } = await open(), stays = man(-14);
