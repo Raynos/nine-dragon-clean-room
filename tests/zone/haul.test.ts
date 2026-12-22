@@ -39,9 +39,17 @@ describe('what a mission brings him', () => {
     visit.keep(); const again = await open('m1', s); expect(again.visit.gear).toEqual(visit.gear); expect(again.haul.xp).toEqual(haul.xp);
     expect(again.r.fighter.worn).toEqual(r.fighter.worn);
   });
+  it('lays nothing nearer to an edge than 0.8 m, nor off it, wherever the man went over', async () => {
+    const { r, haul, visit, run } = await open(), { phys } = r.fight; phys.movePlatform(phys.platform([{ x: 0, y: 200, z: 0, hx: 2, hy: 0.5, hz: 5 }]), 0, 0, 0);
+    phys.step(); r.hero.teleport({ x: 1.6, y: 200.55, z: 4 }); run(0.3);
+    for (const p of [[6, 190, 0], [1.9, 200.5, 4.9], [-1.95, 200.5, -4.8], [0, 200.5, 0], [-9, 180, -9]] as const) {
+      const at = (haul as unknown as { lies(p: object): { x: number; y: number; z: number } }).lies({ x: p[0], y: p[1], z: p[2] }); expect(Math.abs(at.x)).toBeLessThanOrEqual(1.21); expect(Math.abs(at.z)).toBeLessThanOrEqual(4.21); expect(at.y).toBeCloseTo(200.5, 1);
+    }
+    expect(visit.gear.dry).toBe(0);
+  });
   it('never lets a bow fall, and never leaves anything behind', async () => {
     const { visit, haul, run, man, falls } = await open('m3'); for (let i = 0; i < 30; i++) falls(man(-6 - (i % 5)));
-    run(0.1); const n = haul.fallen.length; expect(n).toBeGreaterThan(2); haul.settles(); expect(haul.fallen).toEqual([]);
+    run(0.1); const n = haul.fallen.length; expect(n).toBeGreaterThan(2); haul.leaves(); expect(haul.fallen).toEqual([]);
     const all = [...Object.values(visit.gear.worn), ...visit.gear.bag]; expect(all.length).toBe(n); expect(all.some((i) => i!.base === 'tram-bow' || i!.base === 'visor-bow')).toBe(false);
   });
   it('holds him to the mission\'s own level in the fight, or one over it', async () => {

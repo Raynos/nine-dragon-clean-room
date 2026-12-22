@@ -30,6 +30,7 @@ import { HaulView } from '../../src/zone/haul-view';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 import { press } from '../../src/core/sheet';
+import { gearPage } from '../../src/menu/pages/gear';
 import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
 import { SKIP_HOLD } from '../../src/scene/player';
@@ -128,10 +129,11 @@ async function boot(): Promise<void> {
   });
   /** opens the page again without its address's questions: at that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); if (anew) shelf?.setItem(ANEW, anew); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
-  const pause: Pause = new Pause(input, () => paused({ shelf, here: mission.id, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all') }),
-    (on) => { if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
+  const pause: Pause = new Pause(input, () => paused({ shelf, here: mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all') }),
+    (on) => { /* (he may have put something on) */ if (!on) haul.refits(); if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
+  addEventListener('pagehide', () => { haul.leaves(); keeper.now(); });
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !e.repeat) pause.stop(); }); // (a film is left with Enter held, a talk with its own button)
   // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
   // (a film that is no scene of the player's, as the first one: the same button and the same hold, and no thumb controls over it)

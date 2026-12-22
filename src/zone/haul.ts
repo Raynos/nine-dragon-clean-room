@@ -28,6 +28,7 @@ export type HaulEvent =
 const RULES = {
   /** he takes it as he walks by, this near (m) */ near: 1.5,
   /** and once nobody fights any more it comes to him after so long (s) */ comes: 4,
+  /** and it lies this far from any edge (m) */ edge: 0.8,
   /** the first thing of all falls from the third man, so that nobody plays a mission without having seen one */ first: 3,
   /** a level waits until the fight has been over for so long (s) */ calm: 0.35,
 } as const;
@@ -87,13 +88,16 @@ export class Haul {
   }
   /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */
   private little(f: Foe): { xp: number; coins: number } { const p = foePay(f.rank, Math.max(this.quest.level, f.level), this.shown); return { xp: Math.ceil(p.xp / 4), coins: 1 }; }
-  /** On the floor under the man; and if there is none, for he went over an edge, two steps from the hero on that side */
+  /** On the floor under the man, or as near to him as there is floor for `edge` metres round it: one never has to step to an edge for it. On a roof too
+   *  narrow for that, where it is furthest from both */
   private lies(p: Vec): Vec {
     const { phys, heroGround: h } = this.fight!, high = (x: number, z: number, y: number): number | null => { const hit = phys.cast(x, y + 1, z, 0, -1, 0, 3.2); return hit && Math.abs(y + 1 - hit.t - h.y) < 2.2 ? y + 1 - hit.t : null; };
-    // (and not half over the edge: there is floor round it as well)
-    const floor = (x: number, z: number, y: number): Vec | null => { const is = high(x, z, y); return is !== null && [[0.55, 0], [-0.55, 0], [0, 0.55], [0, -0.55]].every(([a, b]) => Math.abs((high(x + a, z + b, is) ?? 1e9) - is) < 0.4) ? { x, y: is, z } : null; };
-    const d = Math.hypot(p.x - h.x, p.z - h.z) || 1; for (const far of [d, d - 0.6, d - 1.2, 1.8, 1.2, 0.7]) if (far <= d && far > 0) { const is = floor(h.x + (p.x - h.x) / d * far, h.z + (p.z - h.z) / d * far, far > d - 1.3 ? p.y : h.y); if (is) return is; }
-    return { ...h };
+    const room = (at: Vec): number => { let free: number = RULES.edge; for (let i = 0; i < 8; i++) for (const r of [0.3, 0.55, RULES.edge]) { if (r > free) break; const a = i * Math.PI / 4, is = high(at.x + Math.sin(a) * r, at.z + Math.cos(a) * r, at.y); if (is === null || Math.abs(is - at.y) > 0.45) { free = Math.min(free, r - 0.3); break; } } return free; };
+    const dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz) || 1, steps = Math.min(24, Math.ceil(d / 0.4)); let best: Vec = { ...h }, most = -1;
+    // (from where he fell to the hero, and then round the hero)
+    const spots = [...Array.from({ length: steps + 1 }, (_, i) => ({ x: p.x - dx * i / steps, z: p.z - dz * i / steps, y: p.y + (h.y - p.y) * i / steps })), ...Array.from({ length: 16 }, (_, i) => { const a = Math.atan2(dx, dz) + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 4, r = i < 8 ? 1.1 : 2; return { x: h.x + Math.sin(a) * r, z: h.z + Math.cos(a) * r, y: h.y }; })];
+    for (const s of spots) { const y = high(s.x, s.z, s.y); if (y === null) continue; const at = { x: s.x, y, z: s.z }, free = room(at); if (free >= RULES.edge) return at; if (free > most) { most = free; best = at; } }
+    return best;
   }
 
   /** after the fight's own tick. `still`: he looks on, at a film or a talk, and a new level would be lost on him */
@@ -108,6 +112,8 @@ export class Haul {
   /** he has played it to its end, or goes to another place: what is his by then is his now */
   settles(): void { this.sweeps(); while (this.shown < this.visit.earner.person.level) this.rises(); }
   private rises(): void { this.shown++; this.dress(); this.soon(); this.tell({ type: 'level', level: this.shown, learns: TECHNIQUES.filter((id) => SKILLS[id].level === this.shown).map((id) => SKILLS[id].name) }); }
+  /** the page goes away: what still lies there is his */
+  leaves(): void { this.sweeps(); }
   /** nothing is left behind */
   private sweeps(): void { for (const x of [...this.fallen]) this.takes(x); }
   private takes(x: Fallen): void {

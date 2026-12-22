@@ -20,11 +20,12 @@ export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 
-export interface Does { shelf: Shelf | null; here: string; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
+export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
+    ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
     { go: 'Missions', note: TITLES[o.here], open: () => missions(o) },
     { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
     { go: 'Settings', open: settingsPage },
