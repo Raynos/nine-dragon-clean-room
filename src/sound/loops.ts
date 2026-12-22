@@ -3,7 +3,7 @@
 // the ends is never heard. Every layer starts on the same tick; turning one up never moves it.
 
 /** what tools/sound/pack.mjs writes beside the sound files */
-export interface Loop { secs: number; pad: number; bpm?: number; bars?: number; layers: readonly string[] }
+export interface Loop { secs: number; pad: number; bpm?: number; bars?: number; /** such as 'A': loops of one key and one bpm may be heard together (deck.ts) */ key?: string; layers: readonly string[] }
 
 export class Loops {
   readonly out: GainNode;
@@ -72,7 +72,7 @@ export class Loops {
 
 const decoded = new Map<string, Promise<AudioBuffer>>();
 /** a clip, fetched and decoded once */
-export function clip(ctx: AudioContext, url: string): Promise<AudioBuffer> {
+export function clip(ctx: BaseAudioContext, url: string): Promise<AudioBuffer> {
   let it = decoded.get(url);
   if (!it) {
     it = fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b));

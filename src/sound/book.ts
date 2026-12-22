@@ -5,11 +5,15 @@ const LOOPS = import.meta.glob<Loop>('./files/loops/*.json', { eager: true, impo
 const URLS = import.meta.glob<string>('./files/**/*.m4a', { eager: true, query: '?url', import: 'default' });
 
 export const loopNames = (): string[] => Object.keys(LOOPS).map((p) => p.split('/').at(-1)!.slice(0, -5)).sort();
-export async function openLoop(ctx: AudioContext, name: string, out: AudioNode): Promise<Loops> {
+/** a loop's layers, fetched and decoded */
+export async function loopClips(ctx: BaseAudioContext, name: string): Promise<{ loop: Loop; clips: ReadonlyMap<string, AudioBuffer> }> {
   const loop = LOOPS[`./files/loops/${name}.json`];
   if (!loop) throw new Error(`there is no loop called ${name}`);
-  const clips = await Promise.all(loop.layers.map(async (l) => [l, await clip(ctx, URLS[`./files/loops/${name}.${l}.m4a`])] as const));
-  return new Loops(ctx, loop, new Map(clips), out);
+  return { loop, clips: new Map(await Promise.all(loop.layers.map(async (l) => [l, await clip(ctx, URLS[`./files/loops/${name}.${l}.m4a`])] as const))) };
+}
+export async function openLoop(ctx: AudioContext, name: string, out: AudioNode): Promise<Loops> {
+  const { loop, clips } = await loopClips(ctx, name);
+  return new Loops(ctx, loop, clips, out);
 }
 
 /** the takes of a sound, best first */
