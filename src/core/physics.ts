@@ -254,7 +254,7 @@ export class Physics {
     if (!floor || floor.normal1.y < steep) return false;
     const up = this.sweepThin(t.x, t.y, t.z, 0, 1, 0, LIFT, filter), lift = up ? Math.max(0, up.time_of_impact - 0.01) : LIFT;
     if (lift < 0.02) return false;
-    let x = 0, y = lift, z = 0, wx = dx, wz = dz, back = 0; const { x: fx, y: fy, z: fz } = floor.normal1;
+    let x = 0, y = lift, z = 0, wx = dx, wz = dz, back = 0, free = 0; const { x: fx, y: fy, z: fz } = floor.normal1;
     for (let i = 0; i < 3; i++) {
       const l = Math.hypot(wx, wz); if (l < 1e-6) break;
       // (as Rapier has it: the speed is over the ground, so a climb is slower seen from above)
@@ -264,7 +264,7 @@ export class Physics {
       const n = hit?.normal1, h = n ? Math.hypot(n.x, n.z) : 0, into = n ? -(ux * n.x + uy * n.y + uz * n.z) : 0;
       const go = hit && into > 1e-3 ? Math.min(far, Math.max(0, hit.time_of_impact - (i ? gap - 0.003 : gap) / into)) : far;
       x += ux * go; y += uy * go; z += uz * go;
-      if (go >= far - 1e-6) { if (!i) return false; break; } // (nothing in the way after all)
+      if (go >= far - 1e-6) { if (!i) free = k; break; }
       if (!n || h < 0.2) break; // a roof or a floor: Rapier's business
       // (Rapier leaves a body nearer to a wall than it likes, and it would creep in: a little way back out)
       const nx = n.x / h, nz = n.z / h, near = Math.min(0.01, Math.max(0, gap - 0.004 - hit!.time_of_impact * into));
@@ -273,14 +273,28 @@ export class Physics {
       wx = ax - nx * against; wz = az - nz * against;
       if (wx * dx + wz * dz <= 0) break; // the second wall would turn them round: a corner
     }
+    if (free) {
+      // Nothing in the way after all. Uphill Rapier takes a climb off his step twice, and is left to it. When he gets less than that
+      // he is stuck on nothing: nearer to the floor or to a wall than Rapier likes, it lets nobody start, nor go along a wall that he
+      // leans on by a degree or two. Then he goes, and what lies beside him, which no sweep ahead can see, holds him off as it should.
+      if (out.x * dx + out.z * dz > 0.9 * free * free * (dx * dx + dz * dz) && !this.inside(t.x + out.x, t.y + out.y, t.z + out.z, filter)) return false;
+      const l = Math.hypot(dx, dz);
+      for (const side of [1, -1]) {
+        const sx = (-dz / l) * side, sz = (dx / l) * side, hit = this.sweepThin(t.x + x, t.y + y, t.z + z, sx, 0, sz, gap, filter), n = hit?.normal1, h = n ? Math.hypot(n.x, n.z) : 0;
+        if (!n || h < 0.2) continue;
+        const off = Math.min(0.01, Math.max(0, gap - 0.003 + hit!.time_of_impact * (sx * n.x + sz * n.z)));
+        x += (n.x / h) * off; z += (n.z / h) * off;
+      }
+    }
     const down = this.sweepThin(t.x + x, t.y + y, t.z + z, 0, -1, 0, lift + M.groundSnap, filter);
     if (!down || down.normal1.y < steep) return false;
     // (as far off the ground as they were: Rapier lets a walker down a hair, and two centimetres more would be a higher step climbed)
     y -= down.time_of_impact - Math.min(gap / down.normal1.y, Math.max(0.025, floor.time_of_impact));
     // Rapier's is kept only when it got clearly farther the way they push: it went up a step
     const mine = x * dx + z * dz - back, theirs = out.x * dx + out.z * dz, all = dx * dx + dz * dz;
-    if (theirs > mine + all * 0.1 && !this.inside(t.x + out.x, t.y + out.y, t.z + out.z, filter)) return false;
-    if (this.inside(t.x + x, t.y + y, t.z + z, filter) && !this.inside(t.x, t.y, t.z, filter)) return false;
+    if (!free && theirs > mine + all * 0.1 && !this.inside(t.x + out.x, t.y + out.y, t.z + out.z, filter)) return false;
+    // (asked from a little higher: the sweep down has seen to the floor, and right over a slab as long as a street, on a slope, Rapier says "inside" of a body that is not)
+    const over = Math.min(0.03, lift); if (this.inside(t.x + x, t.y + y + over, t.z + z, filter) && !this.inside(t.x, t.y + over, t.z, filter)) return false;
     out.x = x; out.y = y; out.z = z;
     return true;
   }

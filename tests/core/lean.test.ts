@@ -21,7 +21,31 @@ describe.each([['slabs', false], ['triangles', true]] as const)('beside a wall, 
   }, 60000);
 });
 
+const rad = (deg: number): number => (deg * Math.PI) / 180;
+
+// The checker found him dead still with the stick a degree or two into the wall of a lane that climbs and leans to it (B6)
+describe.each([['smooth', 0], ['of blocks 2 cm out of line', 0.02], ['of blocks 5 cm out of line', 0.05]] as const)('along a wall %s, with the stick 0.5 to 15 degrees into it', (_, rough) => {
+  it.each([false, true])('he keeps his speed on every slope (triangles: %s)', async (tris) => {
+    for (const across of [0, 0.03, 0.1, 0.3]) for (const along of [0, 0.1, 0.3]) {
+      const l = { across, along, tris, rough }, p = await leaning(l);
+      for (const up of [1, -1] as const) for (const deg of [0.5, 1, 2, 3, 4, 7, 9, 15]) {
+        const w = walk(p, l, rad(deg), 1, up, 1.5, 0.36 + rough), what = `leans ${across}, climbs ${along}, ${up > 0 ? 'up' : 'down'}, ${deg} degrees`;
+        expect(w.stuck, what).toBeLessThan(0.05); expect(w.pace, what).toBeGreaterThan(0.85); expect(w.air, what).toBe(0);
+        if (!rough) expect(w.in, what).toBeLessThan(0.02); expect(w.under, what).toBeLessThan(0.01);
+      }
+    }
+  }, 60000);
+});
+
 describe('what the check is worth', () => {
+  it('it fails the slide as it was, which left him to Rapier when nothing was in the way ahead: stuck at 1 degree, and not at 7', async () => {
+    const l = { across: 0.1, along: 0.1, tris: false }, p = await leaning(l);
+    type Any = (...a: never[]) => unknown; const phys = p.phys as unknown as Record<'slide' | 'sweepThin', Any>, slide = phys.slide.bind(phys), sweep = phys.sweepThin.bind(phys);
+    let aside = false; // (only with nothing in the way ahead does it feel level and a hand's width to its sides)
+    phys.sweepThin = (...a) => { const [, , , , vy, , max] = a as number[]; if (vy === 0 && max < 0.06) aside = true; return sweep(...a); };
+    phys.slide = (...a) => { const out = a[3] as object, was = { ...out }; aside = false; const did = slide(...a); if (!aside) return did; Object.assign(out, was); return false; };
+    expect(walk(p, l, rad(1), 1, 1, 1.5, 0.36).stuck).toBeGreaterThan(0.5); expect(walk(p, l, rad(7), 1, 1, 1.5, 0.36).stuck).toBeLessThan(0.05);
+  });
   it('it fails the controller as it was: stuck on a lean of 10%', async () => {
     const l = { across: 0.1, along: 0.1, tris: false }, p = await leaning(l);
     (p.phys as unknown as { slide: () => boolean }).slide = () => false;
