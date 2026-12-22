@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:38:37.426144+00:00",
+  "updated": "2026-12-22T09:41:50.708274+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3151,10 +3151,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype source; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cinder-archive-furnace-ward-casing",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.heat-shielding-panels",
@@ -25086,10 +25089,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-first-rain-lotus-water-dish-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture"
+      ]
     },
     {
       "id": "ultra-cloud-terrace-stonework.double-whorl-lotus-finial",
@@ -25491,10 +25497,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-bobbins-taiping-workshop-shelf",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry"
+      ]
     },
     {
       "id": "ultra-rainworks-vessels.cloudbank-shoulder-jar",
@@ -27401,10 +27410,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-nine-ferries-noodle-carton-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods"
+      ]
     },
     {
       "id": "ultra-rain-ferry-dry-goods.scallop-enamel-holder",
@@ -27464,10 +27476,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-tide-heron-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods"
+      ]
     },
     {
       "id": "ultra-rain-ferry-dry-goods.two-bottle-wire-carrier",
@@ -29190,10 +29205,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "shader effect",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "scope": "Remastered standalone runtime effect, prior source preserved; native rendered replay and controls; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-bamboo-breath-volumetric-v2",
       "preview": null,
-      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx"
+      ]
     },
     {
       "id": "ultra-rainworks-vfx.illuminated-dust",
@@ -30464,6 +30482,111 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Bamboo Breath steam effect",
+      "desc": "Transparent animated local density volume with no image sprite or added render pass, quality-tested at the actual Bamboo Morn rack. Matched enabled/disabled, two phases, and opposite-angle native WebGL2 proof. One GLSL effect, no new models or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-bamboo-breath-volumetric-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 1,
+      "preview": "previews/ultra-steam-lane-bamboo-breath-volumetric-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-steam-lane-bamboo-breath-volumetric-v2-2.webp",
+        "previews/ultra-steam-lane-bamboo-breath-volumetric-v2-3.webp",
+        "previews/ultra-steam-lane-bamboo-breath-volumetric-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Willow Bobbins No. 06 shelf",
+      "desc": "Legacy P0 original-fit wall shelf for carpentry supplies: handmade walnut brackets, five genuine open wooden bobbins with coloured helical thread, and eight individually shaped dowel ends in the open caddy. Three verified geometric LODs, deterministic source and native exact comparator. Standalone dressing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-bobbins-taiping-workshop-shelf",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-bobbins-taiping-workshop-shelf-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-bobbins-taiping-workshop-shelf-2.webp",
+        "previews/ultra-willow-bobbins-taiping-workshop-shelf-3.webp",
+        "previews/ultra-willow-bobbins-taiping-workshop-shelf-4.webp",
+        "previews/ultra-willow-bobbins-taiping-workshop-shelf-5.webp",
+        "previews/ultra-willow-bobbins-taiping-workshop-shelf-6.webp"
+      ]
+    },
+    {
+      "name": "Silver Reed • Rain Ferry Tide Heron Tin",
+      "desc": "Pressed merchant tin with a true rolled lip and rear crimp, UV-mapped original heron lithography and a physical lot stamp. Retains the original enclosure and base pivot with three verified mesh tiers. Standalone art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silver-reed-tide-heron-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-silver-reed-tide-heron-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silver-reed-tide-heron-v2-2.webp",
+        "previews/ultra-silver-reed-tide-heron-v2-3.webp",
+        "previews/ultra-silver-reed-tide-heron-v2-4.webp",
+        "previews/ultra-silver-reed-tide-heron-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • First Rain 04 lotus water dish",
+      "desc": "Exact-envelope Skycourt remaster: a hollow, glazed celadon vessel with open notches in five floating lotus leaves, composed flower and bud, and adjustable independent water and flower pivots. Three validated runtime tiers, editable source, and matched original 3D captures. Stone plinth and yard are not shipped with the asset.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-first-rain-lotus-water-dish-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-2.webp",
+        "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-3.webp",
+        "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-4.webp",
+        "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-5.webp",
+        "previews/ultra-tea-terraces-first-rain-lotus-water-dish-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Nine Ferries • Rain Ferry noodle carton",
+      "desc": "P0 Rain Ferry market packaging with original bilingual hand-cut ferry lithograph, separate back/end print, physically laminated open carry handle and overlapped closure flaps. Three sharp native-tested LODs preserve exact archived sizing, staged with authentic original dry goods.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-nine-ferries-noodle-carton-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-ferry-nine-ferries-noodle-carton-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-ferry-nine-ferries-noodle-carton-v2-2.webp",
+        "previews/ultra-rain-ferry-nine-ferries-noodle-carton-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinder Archive | Sealed Kiln Casing",
+      "desc": "A decommissioned casting-court façade with glazed firebrick bond, brass fittings, new enamel nameplate and fixed iron leaves seated behind a real recessed arch. Three verified LODs and same-camera comparison to the archived original FW01. Static art only, no operational or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cinder-archive-furnace-ward-casing",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cinder-archive-furnace-ward-casing-1.webp",
+      "morePreviews": [
+        "previews/cinder-archive-furnace-ward-casing-2.webp",
+        "previews/cinder-archive-furnace-ward-casing-3.webp",
+        "previews/cinder-archive-furnace-ward-casing-4.webp",
+        "previews/cinder-archive-furnace-ward-casing-5.webp",
+        "previews/cinder-archive-furnace-ward-casing-6.webp",
+        "previews/cinder-archive-furnace-ward-casing-7.webp",
+        "previews/cinder-archive-furnace-ward-casing-8.webp",
+        "previews/cinder-archive-furnace-ward-casing-9.webp"
+      ]
+    },
     {
       "name": "Morning Queue 18 Curved Waiting Bench · Eighteen Steps",
       "desc": "Five independently beveled, bent chestnut slats over sculpted dark patinated castings, curved forged tie and peened bronze hardware. Three metric tiers preserve original floor measurements and both seated sockets; actual Lower Stair Landing WebGL2 mockup and same-camera exact archived original. Art only.",

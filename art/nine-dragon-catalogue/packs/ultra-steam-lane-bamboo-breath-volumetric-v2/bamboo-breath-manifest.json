@@ -1,0 +1,26 @@
+{
+  "exactTarget": "ultra-rainworks-vfx.market-steam",
+  "actualGLBCount": 0,
+  "runtimeFXCount": 1,
+  "historicalEffectSource": {
+    "commit": "795f9f63828246d1cf7406a401b9245b35cdd384",
+    "path": "art/nine-dragon-catalogue/packs/ultra-rainworks-vfx/rainworks-effects-source.zip",
+    "gitBlob": "2ea8e8d2f6c3095d602b975d2e0841b126291eca"
+  },
+  "replayOnlyDependencies": {
+    "rack": {
+      "commit": "795f9f63828246d1cf7406a401b9245b35cdd384",
+      "path": "art/nine-dragon-catalogue/packs/ultra-steam-lane-bamboo-morn-steamer-shelf-v2/bamboo-morn-steamer-shelf-runtime.zip",
+      "gitBlob": "8c4aff77d821016ebf730879da1e3e1c4c17f666",
+      "member": "models/bamboo-morn-steamer-shelf.near.glb",
+      "memberSHA256": "c148cddb51da2eaa7a511b4c4c550906eaddfd4080aff5f3598bb7b6599b0e2a"
+    },
+    "washstand": {
+      "commit": "795f9f63828246d1cf7406a401b9245b35cdd384",
+      "path": "art/nine-dragon-catalogue/packs/ultra-west-market-lau-no23-washstand-v2/lau-washstand-runtime.zip",
+      "gitBlob": "0deddd3c4e858a29071384a981f9d04626c885fd",
+      "member": "models/lau-washstand.near.glb",
+      "memberSHA256": "eddc39df4528b5a5b602d3cd981b651a7113178222f8b7e68d3cec65f6fcf506"
+    }
+  }
+}
