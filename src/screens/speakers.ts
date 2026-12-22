@@ -10,6 +10,11 @@ const HEARD = 4, LEAST = 0.4;
 export const loudness = (wide: number, far: number): number => { const own = 0.7 + wide * 1.1; return Math.min(1, own / Math.max(own, far)) ** 1.25 * Math.min(1, 0.55 + wide * 0.05); };
 export const lateness = (far: number): number => far / SOUND;
 
+/** the screens that are heard from a place, the loudest first; `level` is how much each is on */
+export function heardFrom(list: readonly Screen[], eye: THREE.Vector3, level: (i: number) => number = () => 1): { screen: number; far: number; loud: number; at: [number, number, number] }[] {
+  return list.map((s, screen) => { const p = new THREE.Vector3().setFromMatrixPosition(frameOf(s)), far = p.distanceTo(eye); return { screen, far, loud: s.wide < LEAST ? 0 : loudness(s.wide, far) * level(screen), at: p.toArray() }; }).filter((q) => q.loud > 0.012).sort((a, b) => b.loud - a.loud).slice(0, HEARD);
+}
+
 interface Strip { screen: number; delay: DelayNode; dull: BiquadFilterNode; gain: GainNode; side: StereoPannerNode; echo: GainNode; /** silent until then, while it changes screens */ until: number }
 
 export class Speakers {
@@ -22,7 +27,7 @@ export class Speakers {
     for (let i = 0; i < HEARD; i++) { const delay = ctx.createDelay(1.2), dull = ctx.createBiquadFilter(), gain = ctx.createGain(), side = ctx.createStereoPanner(), echo = ctx.createGain(); dull.type = 'lowpass'; gain.gain.value = 0; echo.gain.value = 0; this.in.connect(delay); delay.connect(dull).connect(gain).connect(side).connect(this.out); gain.connect(echo).connect(hall); this.strips.push({ screen: -1, delay, dull, gain, side, echo, until: 0 }); }
   }
   /** what is heard now, the loudest first: for tests, and for whoever writes captions */
-  heard(eye: THREE.Vector3): { screen: number; far: number; loud: number }[] { return this.list.map((s, screen) => { const far = this.at[screen].distanceTo(eye); return { screen, far, loud: s.wide < LEAST ? 0 : loudness(s.wide, far) * this.level(screen) }; }).filter((q) => q.loud > 0.012).sort((a, b) => b.loud - a.loud).slice(0, HEARD); }
+  heard(eye: THREE.Vector3): ReturnType<typeof heardFrom> { return heardFrom(this.list, eye, this.level); }
   /** a few times a second is enough */
   follow(camera: THREE.Camera): void {
     const { ctx } = this, t = ctx.currentTime, eye = this.way.setFromMatrixPosition(camera.matrixWorld).clone(), all = this.heard(eye); this.right.setFromMatrixColumn(camera.matrixWorld, 0);

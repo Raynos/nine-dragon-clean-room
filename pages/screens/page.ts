@@ -3,10 +3,10 @@
 import * as THREE from 'three/webgpu';
 import { Card, Channel, Live } from '../../src/screens/channel';
 import { burn } from '../../src/screens/lamps';
-import { FILMS } from '../../src/screens/on';
+import { FILMS, MADE } from '../../src/screens/on';
 import { Screens, glassPictures } from '../../src/screens/screens';
 import { Show } from '../../src/screens/show';
-import { Speakers } from '../../src/screens/speakers';
+import { Speakers, heardFrom } from '../../src/screens/speakers';
 import { CAST } from '../../src/hero/cast';
 import { create } from '../../src/hero/hero';
 import { idleState } from '../../src/hero/state';
@@ -41,9 +41,9 @@ async function open(): Promise<void> {
   button(buttons, 'Live street camera', () => { if (live) { live = null; channel.put(show); return 'Live street camera'; } channel.put(watch()); return 'Back to the show'; });
   show.said = (line) => { caption.textContent = LINES.get(line.line) ?? ''; clearTimeout(quiet); quiet = window.setTimeout(() => { caption.textContent = ''; }, (line.lasts + 0.6) * 1000); }; let quiet = 0;
 
-  Object.assign(window, { THREE, __stage: stage, __screens: { ...stage, stage, channel, screens, show, films, eye2, siuLing, stands, live: () => live, ground, turn, still, pictures, light, power, speakers: () => speakers, info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles, screens: SCREENS.length, glass: (screens.mesh.geometry.index!.count) / 3, lamps: light.lamps.length, mine: ground.beams.length, dropped: light.near.dropped, drawn: channel.drawn, light: [...channel.light].map((v) => +v.toFixed(3)) }) },
+  Object.assign(window, { THREE, __stage: stage, __screens: { ...stage, stage, channel, screens, show, films, eye2, siuLing, stands, live: () => live, ground, turn, still, pictures, light, power, speakers: () => speakers, heardAt: () => heardFrom(SCREENS, camera.position, (i) => screens.level(i)), info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles, screens: SCREENS.length, glass: (screens.mesh.geometry.index!.count) / 3, lamps: light.lamps.length, mine: ground.beams.length, dropped: light.near.dropped, drawn: channel.drawn, light: [...channel.light].map((v) => +v.toFixed(3)) }) },
     __camera: { spots: Object.keys(spots), hold: async (s: Spot) => { aim(s); await stage.ready(); }, go: async (name: string) => { aim(spots[name]); await stage.ready(); } } });
-  say.innerHTML = `${SCREENS.length} screens, one picture. ${Object.keys(spots).map((k) => `<a href="?spot=${k}">${k}</a>`).join('')}`;
+  say.innerHTML = `${SCREENS.length} screens, one picture. ${films.length ? `${MADE} ` : ''}${Object.keys(spots).map((k) => `<a href="?spot=${k}">${k}</a>`).join('')}`;
   if (ask.has('live')) channel.put(watch()); await stage.ready(); document.body.dataset.ready = 'yes';
 }
 import { LINES as BOOK } from '../../src/talk/book';

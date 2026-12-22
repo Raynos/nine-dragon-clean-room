@@ -1,0 +1,5 @@
+Uncle Shing's show, for src/screens/on.ts.
+picture  the painted stills in ../art (see its SOURCE.txt), from this game's own approved picture of him
+motion   our own code: it moves the still itself, his eyes, his head and his mouth
+voice    made from a line of words, with no recording put in, by VoxCPM 2, spoken by Drama 3. Built with Fish Audio
+words    the story's own lines (story/lines); said.json says which line lies where

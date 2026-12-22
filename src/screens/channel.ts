@@ -36,6 +36,13 @@ export class Card implements Source {
   fresh(): boolean { const was = this.is; this.is = false; return was; }
 }
 
+/** A channel with nobody on it: dim snow. For whoever speaks and has no picture yet, so that nobody else's stands in for theirs. */
+export function snow(): Card {
+  const c = document.createElement('canvas'); c.width = 192; c.height = 108; const g = c.getContext('2d')!, d = g.createImageData(192, 108); let r = 7;
+  for (let i = 0; i < d.data.length; i += 4) { r = (r * 16807) % 2147483647; const v = 26 + (r % 61) + 14 * Math.sin(i / 4 / 192 * 0.35); d.data[i] = v * 0.86; d.data[i + 1] = v * 0.97; d.data[i + 2] = v * 1.1; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new Card(t);
+}
+
 /** how bright the middle of a finished picture should be: a face in it is then neither burnt out nor lost in the dark */
 export const MIDDLE = 0.12;
 /** One step of a camera's own exposure towards that: quick, and never past three stops up, where

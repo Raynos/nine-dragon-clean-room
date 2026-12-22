@@ -1,4 +1,4 @@
 Seven people of a street who call goodnight, two takes each, for src/screens/answer.ts.
-Nobody was recorded and nobody was copied: each voice was invented from a line of words (an old woman of seventy-five calling
+No recording went in: each voice was made from a line of words (an old woman of seventy-five calling
 fondly from her window) by VoxCPM 2, and spoke 晚安！ with Drama 3. Built with Fish Audio.
 Not yet heard by anybody who speaks Cantonese.

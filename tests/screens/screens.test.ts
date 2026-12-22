@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { SCREENS } from '../../pages/screens/corner';
 import { Card, Channel, COLUMNS } from '../../src/screens/channel';
 import { burn, lampsOf, mean, USUAL } from '../../src/screens/lamps';
-import { cropOf, frameOf, Screens, type Screen } from '../../src/screens/screens';
+import { CABINET, cropOf, FACE, frameOf, mended, Screens, type Screen } from '../../src/screens/screens';
 import { lateness, loudness } from '../../src/screens/speakers';
 
 /** a renderer that only counts what it is asked to draw */
@@ -73,4 +73,30 @@ describe('the live camera\'s exposure', () => {
   it('brings a dim face and a glaring one to the same middle, and stays there', () => { for (const light of [0.06, 0.3, 1.5]) expect(after(light, expose)).toBeCloseTo(MIDDLE, 2); });
   it('would leave the glaring one burnt out without it, as it was', () => { expect(after(1.5, (now) => now)).toBeGreaterThan(0.85); });
   it('never runs away in the dark', () => { expect(expose(8, 0)).toBe(8); expect(expose(1 / 64, 1)).toBe(1 / 64); });
+});
+
+describe('what is dead on a screen', () => {
+  // his eyes and his mouth in each painted picture, in points of 1672 by 941 from the left top: desk, lift, close, supper
+  const HIS = [[757, 899, 215, 236], [795, 885, 318, 342], [764, 885, 212, 240], [810, 884, 300, 325], [594, 836, 262, 318], [686, 834, 455, 500], [765, 835, 250, 268], [770, 830, 292, 312]] as const;
+  const inPicture = HIS.map(([a, b, top, foot]) => [a / 1672, 1 - foot / 941, b / 1672, 1 - top / 941] as const);
+  /** the cabinets, of all that a wall has, which may die and yet touch his eyes or his mouth */
+  const blinding = (s: Screen, whole: readonly number[]): number => {
+    const c = cropOf(s.wide, s.tall); let n = 0;
+    for (let y = 0; y * CABINET < s.tall; y++) for (let x = 0; x * CABINET < s.wide; x++) {
+      const box = [x * CABINET / s.wide, y * CABINET / s.tall, (x + 1) * CABINET / s.wide, (y + 1) * CABINET / s.tall] as const, mid = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] as const;
+      if (mid[0] > whole[0]! && mid[0] < whole[2]! && mid[1] > whole[1]! && mid[1] < whole[3]!) continue;
+      const on = [(box[0] - 0.5) * c[0] + 0.5, (box[1] - 0.5) * c[1] + 0.5, (box[2] - 0.5) * c[0] + 0.5, (box[3] - 0.5) * c[1] + 0.5] as const;
+      if (inPicture.some((h) => on[0] < h[2] && on[2] > h[0] && on[1] < h[3] && on[3] > h[1])) n++;
+    }
+    return n;
+  };
+  const walls = SCREENS.filter((s) => s.kind === 'lamps');
+  it('never lies on his eyes or his mouth, on any screen', () => {
+    for (const [a, b, c, d] of inPicture) { expect(a).toBeGreaterThan(FACE[0]); expect(b).toBeGreaterThan(FACE[1]); expect(c).toBeLessThan(FACE[2]); expect(d).toBeLessThan(FACE[3]); }
+    expect(walls.length).toBeGreaterThan(5); for (const s of walls) expect(blinding(s, mended(s)), s.id).toBe(0);
+  });
+  it('and it did, on the tall sign, when any cabinet could die, or any but the middle ones', () => {
+    const tall = SCREENS.find((s) => s.id === 'over')!; expect(blinding(tall, [0, 0, 0, 0])).toBeGreaterThan(0);
+    expect(walls.some((s) => blinding(s, [0.2, 0.2, 0.8, 0.8]) > 0)).toBe(true);
+  });
 });

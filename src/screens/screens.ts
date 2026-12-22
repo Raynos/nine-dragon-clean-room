@@ -35,7 +35,8 @@ export const MOST = 64;
 /** how bright white is, by kind, beside the 5.5 of a lit window */
 const SHINE: Record<Kind, number> = { lamps: 6.5, set: 5.5, panel: 6 };
 /** the size of one lamp in a wall of them, and of one cabinet, m */
-const PITCH = 0.016, CABINET = 0.96;
+export const CABINET = 0.96;
+const PITCH = 0.016;
 /** seconds to go off or come on */
 const SWITCH = 0.55;
 
@@ -55,23 +56,31 @@ export function frameOf(s: Pick<Screen, 'at' | 'turn' | 'lean'>): THREE.Matrix4 
 export const leanOf = (lean = 0): THREE.Quaternion => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), lean * Math.PI / 180);
 /** how much of the picture a screen shows, across and up: it fills the glass, and what hangs over is cut */
 export function cropOf(wide: number, tall: number): [number, number] { const r = wide / tall / (WIDE / HIGH); return r < 1 ? [r, 1] : [1, 1 / r]; }
+/** Where a face's eyes and mouth are in the show's pictures: left, foot, right, top. Whoever paints him elsewhere widens this */
+export const FACE = [0.33, 0.44, 0.57, 0.81] as const;
+/** The part of a screen on which nothing may be dead, from its left foot, 0 to 1: a wall of lamps is mended by the whole cabinet */
+export function mended(s: Pick<Screen, 'kind' | 'wide' | 'tall'>): [number, number, number, number] {
+  const c = cropOf(s.wide, s.tall), at = (v: number, i: number): number => (v - 0.5) / c[i]! + 0.5, [a, b, d, e] = [at(FACE[0], 0), at(FACE[1], 1), at(FACE[2], 0), at(FACE[3], 1)];
+  if (s.kind !== 'lamps') return [a, b, d, e];
+  const n = [s.wide / CABINET, s.tall / CABINET] as const; return [Math.floor(a * n[0]) / n[0], Math.floor(b * n[1]) / n[1], Math.ceil(d * n[0]) / n[0], Math.ceil(e * n[1]) / n[1]];
+}
 /** how bright white is on it */
 export const shineOf = (s: Screen): number => SHINE[s.kind] * (s.bright ?? 1) * (1 - 0.35 * (s.age ?? 0));
 
 function glassMesh(list: readonly Screen[]): THREE.BufferGeometry {
-  const p: number[] = [], n: number[] = [], t: number[] = [], size: number[] = [], glass: number[] = [], tint: number[] = [], crop: number[] = [], index: number[] = [], v = new THREE.Vector3();
+  const p: number[] = [], n: number[] = [], t: number[] = [], size: number[] = [], glass: number[] = [], tint: number[] = [], crop: number[] = [], whole: number[] = [], index: number[] = [], v = new THREE.Vector3();
   list.forEach((s, i) => {
-    const m = frameOf(s), old = s.kind === 'set', nx = old ? 8 : 1, ny = old ? 6 : 1, first = p.length / 3, bulge = old ? s.wide * 0.055 : 0, c = cropOf(s.wide, s.tall), k = s.tint ?? [1, 1, 1];
+    const m = frameOf(s), old = s.kind === 'set', nx = old ? 8 : 1, ny = old ? 6 : 1, first = p.length / 3, bulge = old ? s.wide * 0.055 : 0, c = cropOf(s.wide, s.tall), k = s.tint ?? [1, 1, 1], w4 = mended(s);
     for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) {
       const a = x / nx, b = y / ny, u = a * 2 - 1, w = b * 2 - 1;
       v.set(u * s.wide / 2, w * s.tall / 2, bulge * (1 - u * u * 0.6) * (1 - w * w * 0.6) - bulge * 0.16).applyMatrix4(m); p.push(v.x, v.y, v.z);
       v.set(old ? u * 0.13 : 0, old ? w * 0.1 : 0, 1).normalize().transformDirection(m); n.push(v.x, v.y, v.z);
-      t.push(a, b); size.push(i, s.wide, s.tall, KINDS.indexOf(s.kind)); glass.push(s.age ?? 0, s.dirt ?? 0, s.crack ?? 0, s.roll ?? 0); tint.push(k[0], k[1], k[2], shineOf(s)); crop.push(...c);
+      t.push(a, b); size.push(i, s.wide, s.tall, KINDS.indexOf(s.kind)); glass.push(s.age ?? 0, s.dirt ?? 0, s.crack ?? 0, s.roll ?? 0); tint.push(k[0], k[1], k[2], shineOf(s)); crop.push(...c); whole.push(...w4);
     }
     for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const q = first + y * (nx + 1) + x; index.push(q, q + 1, q + nx + 2, q, q + nx + 2, q + nx + 1); }
   });
   const g = new THREE.BufferGeometry(), put = (name: string, a: number[], w: number): void => { g.setAttribute(name, new THREE.Float32BufferAttribute(a, w)); };
-  put('position', p, 3); put('normal', n, 3); put('uv', t, 2); put('aScreen', size, 4); put('aGlass', glass, 4); put('aTint', tint, 4); put('aCrop', crop, 2); g.setIndex(index); return g;
+  put('position', p, 3); put('normal', n, 3); put('uv', t, 2); put('aScreen', size, 4); put('aGlass', glass, 4); put('aTint', tint, 4); put('aCrop', crop, 2); put('aMended', whole, 4); g.setIndex(index); return g;
 }
 
 export class Screens {
@@ -98,14 +107,14 @@ export class Screens {
     const s: N = uv(), it: N = attribute('aScreen', 'vec4'), g: N = attribute('aGlass', 'vec4'), dye: N = attribute('aTint', 'vec4'), crop: N = attribute('aCrop', 'vec2'), t: N = this.time;
     const index: N = floor(it.x.add(0.5)), wide: N = it.yz, kind: N = floor(it.w.add(0.5)), lamps: N = step(kind, 0.5), old: N = step(0.5, kind).mul(step(kind, 1.5)), { age, dirt, crack, roll } = { age: g.x, dirt: g.y, crack: g.z, roll: g.w };
     const on: N = (uniformArray(this.state) as N).element(index.toInt()).x, die = (q: N, k: number): N => fract(sin(dot(q, vec2(127.1, 311.7)).add(index.mul(7.13)).add(k)).mul(43758.5453));
-    const flat: N = s.sub(0.5).mul(crop).add(0.5);
+    const flat: N = s.sub(0.5).mul(crop).add(0.5), sound: N = attribute('aMended', 'vec4'), face: N = step(sound.x, s.x).mul(step(s.x, sound.z)).mul(step(sound.y, s.y)).mul(step(s.y, sound.w));
 
     // an old set: it closes to a line when it goes off, its picture slips and shivers, and lines tear
     const closing: N = old.mul(float(1).sub(on)), shut: N = float(1).sub(smoothstep(0, 0.6, closing)).mul(0.985).add(0.015), narrow: N = float(1).sub(smoothstep(0.6, 1, closing).mul(0.96));
     const mid: N = s.sub(0.5), inside: N = step(abs(mid.y), shut.mul(0.5)).mul(step(abs(mid.x), narrow.mul(0.5)));
     const jump: N = floor(t.mul(0.31)), slip: N = fract(t.mul(roll).mul(0.21).add(sin(t.mul(0.7)).mul(roll).mul(0.12)).add(sin(jump.mul(3.7)).mul(roll).mul(0.2))), rolled: N = fract(mid.y.div(shut).add(0.5).sub(slip).add(1)), row: N = floor(s.y.mul(120)), tear: N = sin(row.mul(0.21).add(t.mul(9))).mul(0.004).add(die(vec2(row, floor(t.mul(12))), 3).sub(0.5).mul(0.006)).mul(roll);
     // cracked glass: every shard shows the picture a little off, and some show nothing
-    const hit: N = s.sub(vec2(0.642, 0.322)), far: N = length(hit), way: N = floor(atan(hit.y, hit.x).div(6.2832).add(0.5).mul(11).add(sin(far.mul(9)).mul(0.35))), shard: N = vec2(die(vec2(way, 1), 5), die(vec2(way, 2), 9)).sub(0.5).mul(0.11).mul(crack), dead: N = step(0.82, die(vec2(way, 4), 1)).mul(smoothstep(0.3, 0.16, far)).mul(crack), dim: N = die(vec2(way, 6), 2).mul(0.45).mul(crack).oneMinus();
+    const hit: N = s.sub(vec2(0.642, 0.322)), far: N = length(hit), way: N = floor(atan(hit.y, hit.x).div(6.2832).add(0.5).mul(11).add(sin(far.mul(9)).mul(0.35))), shard: N = vec2(die(vec2(way, 1), 5), die(vec2(way, 2), 9)).sub(0.5).mul(0.11).mul(crack), dead: N = step(0.82, die(vec2(way, 4), 1)).mul(smoothstep(0.3, 0.16, far)).mul(crack).mul(face.oneMinus()), dim: N = die(vec2(way, 6), 2).mul(0.45).mul(crack).oneMinus();
     // a wall of lamps: near by, one sees each lamp; farther off they run together
     const count: N = wide.div(PITCH), foot: N = max(fwidth(s.x).mul(count.x), fwidth(s.y).mul(count.y)), near: N = smoothstep(0.42, 0.16, foot).mul(lamps), cell: N = floor(s.mul(count)).add(0.5).div(count), dot2: N = fract(s.mul(count)).sub(0.5), bead: N = smoothstep(0.44, 0.24, length(dot2)).mul(3.1);
 
@@ -121,8 +130,8 @@ export class Screens {
     const snow: N = die(floor(s.mul(vec2(220, 160))).add(floor(t.mul(24)).mul(0.37)), 2).sub(0.5).mul(age.mul(0.05).add(roll.mul(0.07)));
     const tube: N = c.mul(float(1).add(scan)).mul(mask.add(1)).add(snow).add(vec3(0.012, 0.016, 0.02).mul(age)).mul(bar.mul(0.93).oneMinus()).mul(edge).mul(inside).mul(on.oneMinus().mul(2.2).mul(step(0.02, on)).add(1));
 
-    // cabinets: one a shade off, one gone, a seam between; they go out one by one
-    const box: N = floor(s.mul(wide).div(CABINET)), in2: N = fract(s.mul(wide).div(CABINET)), seamWide: N = fwidth(s.x).mul(wide.x).div(CABINET), seam: N = smoothstep(seamWide.add(0.012), 0, min(min(in2.x, in2.x.oneMinus()), min(in2.y, in2.y.oneMinus()))).mul(min(float(0.012).div(seamWide.add(0.001)), 1)), shade: N = die(box, 1), gone: N = step(shade, age.mul(0.045)), stuck: N = step(die(vec2(floor(s.x.mul(count.x).div(4)), box.y), 6), age.sub(0.6).max(0).mul(0.004));
+    // cabinets: one a shade off, one gone, a seam between; they go out one by one.
+    const box: N = floor(s.mul(wide).div(CABINET)), in2: N = fract(s.mul(wide).div(CABINET)), seamWide: N = fwidth(s.x).mul(wide.x).div(CABINET), seam: N = smoothstep(seamWide.add(0.012), 0, min(min(in2.x, in2.x.oneMinus()), min(in2.y, in2.y.oneMinus()))).mul(min(float(0.012).div(seamWide.add(0.001)), 1)), shade: N = die(box, 1), gone: N = step(shade, age.mul(0.045)).mul(face.oneMinus()), stuck: N = step(die(vec2(floor(s.x.mul(count.x).div(4)), box.y), 6), age.sub(0.6).max(0).mul(0.004));
     const warm: N = vec3(die(box, 7), die(box, 8), die(box, 9)).sub(0.5).mul(age.mul(0.26).add(0.03)).add(1), awake: N = step(die(box, 4).mul(0.97), on.sub(0.001)), board: N = c.mul(mix(float(1), bead, near)).mul(warm).mul(shade.mul(age).mul(0.2).oneMinus()).mul(seam.mul(0.55).oneMinus()).mul(gone.oneMinus()).add(vec3(0.02, 0.35, 0.3).mul(stuck).mul(0.5)).mul(awake);
 
     const panel: N = c.add(vec3(0.004, 0.005, 0.008)).mul(on);
