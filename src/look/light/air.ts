@@ -1,0 +1,64 @@
+// All of the city's light in one object, for a page to stand its things in: grids and lamps, hour and weather, haze, rain, the
+// one mirror and the power. Each part can be left out. The order of the calls matters, so they are numbered.
+//
+//   1  const air = new CityAir(renderer, scene, { solids, lamps, clock: 17.6, weather: 'rain' })
+//   2  Object.assign(now, air.weather()) before any material is made of `now` (scans/material.ts `weather()`)
+//   3  the wet floor, a mesh of its own:  scanMaterial(scans, dirt, now, air.mirror ? { mirror: air.mirror.read } : {})
+//   4  const dark = darkPicture(renderer, scene, camera, { ..., haze: air.haze?.apply });  air.dress(dark)
+//   5  once a frame, before dark.render():  air.follow(camera, dt)
+import * as THREE from 'three/webgpu';
+import { mix, positionWorld, uniform } from '../tsl';
+import type { Turned } from './boxes';
+import { Haze } from './haze';
+import { HourLight } from './hour-light';
+import { CityLight, type Source } from './light';
+import { Mirror } from './mirror';
+import { Power, type District } from './power';
+import { Rain } from './rain';
+import { Storm, WEATHER, leanOf } from './storm';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+type P3 = readonly [number, number, number];
+// (`gain` in light.ts is 0.4: the baked light of lamps on walls, held down so that shadows stay dark. Set by eye against 02b.)
+export type AirPart = 'grid' | 'near' | 'haze' | 'sun' | 'rain' | 'mirror';
+export interface AirOpts {
+  solids: readonly Turned[]; lamps: readonly Source[]; districts?: readonly District[]; clock?: number; weather?: keyof typeof WEATHER; phone?: boolean; without?: ReadonlySet<string>;
+  /** the height of the wet floor to mirror for an eye at this height, or null */
+  floor?: (eye: number) => number | null;
+}
+/** boxes given as [low corner, high corner] */
+export const solidsOf = (boxes: readonly (readonly [P3, P3])[]): Turned[] => boxes.map(([a, b]) => ({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: (b[0] - a[0]) / 2, hy: (b[1] - a[1]) / 2, hz: (b[2] - a[2]) / 2 }));
+
+export class CityAir {
+  readonly light: CityLight; readonly haze: Haze | null; readonly hours: HourLight; readonly power: Power; readonly storm = new Storm(); readonly rain: Rain | null; readonly mirror: Mirror | null;
+  private readonly wet = uniform(1); private readonly floor: (eye: number) => number | null;
+
+  constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
+    const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, o.lamps, { phone, parts: { grid: has('grid'), near: has('near') } }));
+    scene.add(light); this.floor = o.floor ?? (() => 0);
+    this.power = new Power(renderer, o.districts ?? []); light.power = this.power.now;
+    this.haze = has('haze') ? new Haze(light.grids, { power: (p) => this.power.at(p) }) : null;
+    this.hours = new HourLight(scene, light, this.haze, has('sun') && !phone ? 2048 : 0);
+    this.mirror = has('mirror') && !phone ? new Mirror(scene) : null; const { mirror, haze } = this;
+    if (mirror) { light.mirrored = (p) => mirror.covers(p); if (haze) mirror.veil = (p, way, long) => haze.veil(p, way, long); }
+    this.storm.turn(WEATHER[o.weather ?? 'dry'], true); this.hours.set(o.clock ?? 20, this.storm.now);
+    this.rain = has('rain') ? new Rain(scene, light.grids, (x, y, z, lean) => light.roofs(x, y, z, lean)) : null; light.roofed = (m) => this.rain?.take(m);
+  }
+  /** TSL: how wet and how lit each place is, for the materials. Under a roof a third of the wet stays. */
+  weather(): { wet: N; power: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld) }; }
+  /** After darkPicture: the hour leans its lens, and rain writes no slopes or speeds. */
+  dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void }): void { this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); }
+
+  /** Once a frame, before it is drawn. */
+  follow(camera: THREE.PerspectiveCamera, dt: number): void {
+    const { light, haze, hours, power, storm, rain, mirror } = this, eye = camera.position;
+    power.tick(dt); if (power.changed && !power.busy) { power.changed = false; light.again(); }
+    storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
+    if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
+    if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }
+    hours.follow(eye); haze?.follow(camera, dt); light.follow(eye, dt);
+  }
+  /** Are both grids in, and wholly written? No photograph before that. */
+  get ready(): boolean { const { fine, coarse } = this.light.grids; return fine.low !== null && coarse.low !== null && !fine.busy && !coarse.busy; }
+}

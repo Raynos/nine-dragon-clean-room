@@ -1,0 +1,64 @@
+// The power of each district (row L7): one number, 0 to 1, that every lamp, sign, window and patch of haze hangs on.
+//
+// A district is a list of streets, and a street is a circuit: what a lamp names. Switched off, its streets drop out one after
+// another over six seconds, each with a stutter. What is drawn asks a coarse picture of the city how much power there is at a
+// place, so nothing on a mesh has to know its street, and a change writes only the cells of that street.
+import * as THREE from 'three/webgpu';
+import { texture3D } from 'three/tsl';
+import { vec3 } from '../tsl';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+/** a street: its circuit's number, and the space whose lamps hang on it, m */
+export interface Street { circuit: number; lo: readonly [number, number, number]; hi: readonly [number, number, number] }
+export interface District { id: string; streets: readonly Street[] }
+/** seconds from the first street to the last */
+export const FALL = 6;
+const CELL = 5.4, SIDE = 96, HALF = (SIDE * CELL) / 2;
+/** seconds one street takes to go, and to come back */
+const GO = 0.45;
+
+/** One street's power, `t` seconds after its switch was thrown: it dips, catches, and is gone. */
+export function dying(t: number): number { if (t <= 0) return 1; if (t >= GO) return 0; const k = t / GO; return k < 0.18 ? 1 - k / 0.18 * 0.85 : k < 0.3 ? 0.15 : k < 0.45 ? 0.7 : k < 0.6 ? 0.1 : k < 0.72 ? 0.4 : 0.4 * (1 - (k - 0.72) / 0.28); }
+
+export class Power {
+  /** by circuit */
+  readonly now: Float32Array;
+  readonly picture: THREE.Data3DTexture;
+  private readonly data: Uint8Array;
+  private readonly cells = new Map<number, Uint32Array>();
+  private readonly jobs: { circuit: number; at: number; to: 0 | 1 }[] = [];
+  private time = 0;
+  /** streets that changed since somebody last looked */
+  changed = false;
+  constructor(private readonly renderer: THREE.WebGPURenderer | null, readonly districts: readonly District[]) {
+    const all = districts.flatMap((d) => d.streets); this.now = new Float32Array(Math.max(256, ...all.map((s) => s.circuit + 1))).fill(1);
+    this.data = new Uint8Array(SIDE ** 3).fill(255); const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL)));
+    for (const s of all) { const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
+    const t = this.picture = new THREE.Data3DTexture(this.data as Uint8Array<ArrayBuffer>, SIDE, SIDE, SIDE); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.name = 'Light • power'; t.needsUpdate = true;
+    renderer?.initTexture(t);
+  }
+  /** Throw a district's switch. Its streets go in a steady order, each district its own. */
+  turn(id: string, on: boolean, seconds = FALL): void {
+    const d = this.districts.find((q) => q.id === id); if (!d) throw new Error(`no district ${id}`);
+    const n = d.streets.length, last = Math.max(0, seconds - GO);
+    d.streets.forEach((s, i) => { for (let j = this.jobs.length - 1; j >= 0; j--) if (this.jobs[j].circuit === s.circuit) this.jobs.splice(j, 1); this.jobs.push({ circuit: s.circuit, at: this.time + (n > 1 ? (i / (n - 1)) * last : 0), to: on ? 1 : 0 }); });
+  }
+  /** the mean of a district, 0 to 1 */
+  of(id: string): number { const d = this.districts.find((q) => q.id === id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
+  get busy(): boolean { return this.jobs.length > 0; }
+  tick(dt: number): void {
+    this.time += dt;
+    for (let i = this.jobs.length - 1; i >= 0; i--) { const j = this.jobs[i], t = this.time - j.at; if (t < 0) continue; const v = j.to ? 1 - dying(t) : dying(t); if (t >= GO) this.jobs.splice(i, 1); if (v !== this.now[j.circuit]) { this.now[j.circuit] = v; this.write(j.circuit, v); this.changed = true; } }
+  }
+  private write(circuit: number, v: number): void {
+    const list = this.cells.get(circuit); if (!list) return; const byte = Math.round(v * 255); let lo = SIDE, hi = -1;
+    for (const c of list) { this.data[c] = byte; const k = Math.floor(c / (SIDE * SIDE)); if (k < lo) lo = k; if (k > hi) hi = k; }
+    if (hi < 0 || !this.renderer) return;
+    const backend = this.renderer.backend as N, held = backend.get(this.picture);
+    if (backend.isWebGPUBackend) backend.device.queue.writeTexture({ texture: held.texture, origin: { x: 0, y: 0, z: lo } }, this.data, { offset: lo * SIDE * SIDE, bytesPerRow: SIDE, rowsPerImage: SIDE }, { width: SIDE, height: SIDE, depthOrArrayLayers: hi - lo + 1 });
+    else this.picture.needsUpdate = true;
+  }
+  /** TSL: how much power there is at a place */
+  at(p: N): N { return (texture3D(this.picture, p.add(HALF).div(vec3(HALF * 2)) as N) as N).level(0).r; }
+}

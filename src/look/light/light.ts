@@ -43,7 +43,7 @@ export class CityLight extends THREE.Light {
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
   private readonly quick: Worker;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
-  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(1); readonly shine = uniform(0.4);
+  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); readonly shine = uniform(0.4);
   readonly parts: Record<'grid' | 'near', boolean>;
   /** TSL: 1 where a true mirror shows what a face mirrors (mirror.ts). Set it before the first frame. */
   mirrored?: (p: N) => N;

@@ -1,0 +1,40 @@
+// Weather over the hour (row L9): how much it rains, how wet things are, how hard the wind blows, and lightning. Rain takes the
+// sun away and lays a pale lid of cloud over the city, which is the light of the approved pictures 01, 02, 02b and 04.
+import type { Hour, RGB } from './hours';
+
+export interface Weather { /** 0 dry, 1 a wet evening, 2 a storm */ rain: number; /** m/s, and the way it blows (radians, 0 is +x) */ wind: number; from: number }
+export const WEATHER = { dry: { rain: 0, wind: 1.5, from: 0.6 }, rain: { rain: 1, wind: 2.2, from: 0.6 }, storm: { rain: 2, wind: 11, from: 0.4 } } as const satisfies Record<string, Weather>;
+
+const mix = (a: number, b: number, k: number): number => a + (b - a) * k, grey = (c: RGB): number => c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15;
+/** The hour with this weather over it. */
+export function under(h: Hour, w: Weather): Hour {
+  const k = Math.min(1, w.rain), s = Math.max(0, w.rain - 1), day = grey(h.sun) * Math.sin(h.height * Math.PI / 180) + grey(h.sky);
+  // the cloud takes the sun's light and gives part of it back from everywhere, blue and grey
+  // (by night the cloud hangs over a city of neon: it is violet, and never black)
+  const lit = day * 0.82, city = 0.3, lid = Math.max(lit, city) * (1 - 0.45 * s), v = Math.min(1, Math.max(0, 1 - lit / city)), c = (x: RGB, y: RGB, q = k): RGB => [mix(x[0], y[0], q), mix(x[1], y[1], q), mix(x[2], y[2], q)], cloud = (a: number, b: number, d: number, q = 1): RGB => [lid * a * q, lid * b * q, lid * d * q];
+  return { ...h, sun: [h.sun[0] * (1 - k), h.sun[1] * (1 - k), h.sun[2] * (1 - k)], sky: c(h.sky, cloud(mix(0.7, 0.86, v), mix(1, 0.9, v), 1.36, 0.27)), ground: c(h.ground, cloud(0.10, 0.11, 0.13, 0.5)), zenith: c(h.zenith, cloud(mix(0.36, 0.42, v), mix(0.5, 0.42, v), 0.66, 2.6)), skyline: c(h.skyline, cloud(mix(0.32, 0.4, v), mix(0.44, 0.38, v), 0.6, 2.6)), glow: c(h.glow, [0, 0, 0]), haze: h.haze * mix(1, 9, k) * mix(1, 1.4, s), tint: h.tint, lamps: Math.max(h.lamps, 0.85 * k), lens: [h.lens[0] * mix(1, 0.66, k), h.lens[1] * mix(1, 1.18, k), h.lens[2] * mix(1, 1.3, k)], air: h.air * mix(1, 3.4, k) };
+}
+/** how far the rain leans: metres sideways for each it falls */
+export const leanOf = (w: Weather): [number, number] => { const s = Math.min(0.75, w.wind / 14); return [Math.cos(w.from) * s, Math.sin(w.from) * s]; };
+
+/** How bright the sky is, `t` seconds after a stroke: it jumps, stutters twice and fades. Peak 1. */
+export function stroke(t: number): number { if (t < 0 || t > 0.9) return 0; const at = (s: number, f: number): number => (t < s ? 0 : Math.exp(-(t - s) / f)); return Math.min(1, at(0, 0.045) + 0.75 * at(0.11, 0.05) + 0.5 * at(0.24, 0.16)); }
+
+/** Wind, wetness and strokes as they go on. `flash` is for the sky, `thunder` tells sound how far off it struck (m). */
+export class Storm {
+  now: Weather = { ...WEATHER.dry }; wet = 0; flash = 0; gust = 1; time = 0;
+  thunder?: (metres: number) => void;
+  private next = 6; private struck = -9; private to: Weather = WEATHER.dry; private strong = 1;
+  /** seconds a change of weather takes */
+  constructor(private readonly random: () => number = Math.random, readonly slow = 20) {}
+  turn(to: Weather, at_once = false): void { this.to = to; if (at_once) { this.now = { ...to }; this.wet = Math.min(1, to.rain); } }
+  strike(strong = 1): void { this.struck = this.time; this.strong = strong; this.thunder?.(300 + (1 - strong) * 2500); }
+  tick(dt: number): void {
+    this.time += dt; const k = 1 - Math.exp(-dt / (this.slow / 3)), n = this.now; n.rain += (this.to.rain - n.rain) * k; n.wind += (this.to.wind - n.wind) * k; n.from = this.to.from;
+    // wet in a minute, dry in five
+    this.wet += (Math.min(1, n.rain * 1.4) - this.wet) * (1 - Math.exp(-dt / (n.rain * 1.4 > this.wet ? 20 : 110)));
+    this.gust = 1 + 0.35 * Math.sin(this.time * 0.7) * Math.sin(this.time * 0.31 + 1) + 0.2 * Math.sin(this.time * 2.3);
+    if (n.rain > 1.4) { this.next -= dt; if (this.next <= 0) { this.next = 5 + this.random() * 14; this.strike(0.35 + this.random() * 0.65); } }
+    this.flash = stroke(this.time - this.struck) * this.strong;
+  }
+}

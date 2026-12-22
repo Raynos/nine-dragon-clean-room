@@ -1,0 +1,50 @@
+// The four hours of the city and all between them (row L8). Each is a handful of numbers: where the sun stands and its light,
+// the sky's light, the colours of the sky itself, the haze, and how many lamps are lit. The clock (src/zone/clock.ts) gives the
+// hour; this only reads it. How much of any of it reaches a place is the light grid's business: there the depth comes from.
+//
+// The lamps are the measure: a shop's lamp puts about 2 on the street under it. In the open the sun puts 26 at noon.
+import type { Sun } from './bake';
+
+export type RGB = readonly [number, number, number];
+export interface Hour {
+  /** degrees clockwise from north (-z), and above the skyline */
+  bearing: number; height: number; sun: RGB;
+  /** light on a face turned up under the whole sky, and what comes back from below */
+  sky: RGB; ground: RGB;
+  /** the sky as seen: overhead, at the skyline, and round the sun */
+  zenith: RGB; skyline: RGB; glow: RGB;
+  /** haze: how much there is, and its own faint light */
+  haze: number; tint: RGB;
+  /** how many of the lamps are lit */
+  lamps: number;
+  /** how the hour leans the picture step (dark.ts): times its exposure, its saturation and its contrast */
+  lens: RGB;
+  /** the light in the haze against the light on the walls: over 1 where cloud and wet air glow by themselves */
+  air: number;
+}
+/** by the clock, 0 to 24. Night runs from the last to the first. Pictures: 16; 03b; 03, 05 and 18; 01, 02 and 17. */
+export const HOURS: readonly (Omit<Hour, 'lens' | 'air'> & { at: number; name: string })[] = [
+  { at: 4.6, name: 'late night', bearing: 95, height: 2, sun: [0, 0, 0], sky: [.05, .085, .15], ground: [.012, .012, .02], zenith: [.006, .011, .022], skyline: [.03, .045, .07], glow: [0, 0, 0], haze: 1.15, tint: [.02, .03, .045], lamps: 1 },
+  { at: 6.3, name: 'dawn', bearing: 100, height: 11, sun: [6.4, 4.1, 2.3], sky: [.62, .72, .92], ground: [.10, .10, .11], zenith: [.16, .22, .34], skyline: [.72, .60, .50], glow: [1.0, .62, .34], haze: 2.1, tint: [.05, .05, .055], lamps: .9 },
+  { at: 9.5, name: 'morning', bearing: 135, height: 42, sun: [19, 17, 14], sky: [2.4, 3.1, 4.4], ground: [.5, .5, .46], zenith: [.20, .40, .85], skyline: [.85, .98, 1.15], glow: [.6, .5, .4], haze: .9, tint: [0, 0, 0], lamps: .45 },
+  { at: 12.5, name: 'noon', bearing: 200, height: 64, sun: [26, 24, 21], sky: [2.9, 3.8, 5.4], ground: [.7, .7, .64], zenith: [.18, .42, .95], skyline: [.95, 1.12, 1.35], glow: [.6, .55, .45], haze: .8, tint: [0, 0, 0], lamps: .4 },
+  { at: 16.2, name: 'afternoon', bearing: 245, height: 34, sun: [20, 16.5, 12], sky: [2.1, 2.7, 3.8], ground: [.5, .46, .4], zenith: [.18, .36, .78], skyline: [.92, .94, 1.0], glow: [.8, .55, .35], haze: .9, tint: [0, 0, 0], lamps: .5 },
+  { at: 18.5, name: 'dusk', bearing: 268, height: 7, sun: [9.5, 4.6, 1.7], sky: [.52, .60, .92], ground: [.09, .08, .09], zenith: [.055, .085, .19], skyline: [.58, .38, .30], glow: [1.1, .48, .16], haze: 1.1, tint: [.02, .025, .04], lamps: 1 },
+  { at: 20, name: 'night', bearing: 275, height: 2, sun: [0, 0, 0], sky: [.085, .135, .235], ground: [.015, .015, .024], zenith: [.010, .018, .036], skyline: [.045, .055, .085], glow: [.03, .015, .01], haze: 1.1, tint: [.02, .03, .045], lamps: 1 },
+];
+const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
+
+/** The city's light at an hour. */
+export function hourAt(clock: number): Hour {
+  const h = ((clock % 24) + 24) % 24, n = HOURS.length; let i = n - 1; for (let j = 0; j < n; j++) if (HOURS[j].at <= h) i = j;
+  if (h < HOURS[0].at) i = n - 1;
+  const a = HOURS[i], b = HOURS[(i + 1) % n], long = (b.at - a.at + 24) % 24, t = ((h - a.at + 24) % 24) / long, k = t * t * (3 - 2 * t), c = (x: RGB, y: RGB): RGB => [mix(x[0], y[0], k), mix(x[1], y[1], k), mix(x[2], y[2], k)];
+  // (the sun does not cross under the city at night: it stands still, unlit, and moves over while nobody can see it)
+  const turn = i === n - 1 ? (t < 0.5 ? a.bearing : b.bearing) : mix(a.bearing, b.bearing, t);
+  return { bearing: turn, height: mix(a.height, b.height, t), sun: c(a.sun, b.sun), sky: c(a.sky, b.sky), ground: c(a.ground, b.ground), zenith: c(a.zenith, b.zenith), skyline: c(a.skyline, b.skyline), glow: c(a.glow, b.glow), haze: mix(a.haze, b.haze, k), tint: c(a.tint, b.tint), lamps: mix(a.lamps, b.lamps, k), lens: [1, 1, 1], air: 1 };
+}
+/** towards the sun */
+export function toSun(h: Pick<Hour, 'bearing' | 'height'>): [number, number, number] { const b = h.bearing * Math.PI / 180, e = h.height * Math.PI / 180; return [Math.sin(b) * Math.cos(e), Math.sin(e), -Math.cos(b) * Math.cos(e)]; }
+export const sunOf = (h: Hour): Sun => ({ dir: toSun(h), colour: h.sun });
+/** would the grids look different enough to be made again? Two degrees of sun, or a tenth of its light. */
+export function another(a: Sun, b: Sun): boolean { const [x, y] = [a, b].map((s) => s.colour[0] + s.colour[1] + s.colour[2]); if (x < 0.05 && y < 0.05) return false; return a.dir[0] * b.dir[0] + a.dir[1] * b.dir[1] + a.dir[2] * b.dir[2] < Math.cos(2 * Math.PI / 180) || Math.abs(x - y) > 0.1 * Math.max(x, y); }
