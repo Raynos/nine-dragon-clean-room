@@ -1,0 +1,3 @@
+second-fall.bin: zipped JSON (gallery.ts, Baked). The Red Door's second fall as the game's own sum and bodies made it once, in the laptop's settings,
+the drawn city as the Drum's gallery sees it, its ground, and the heap that is left.
+Made from: our own city plan (docs/research/v2-for-real/big) and our own formulas (src/look/towers/clothe.ts). Nothing from anybody else.
