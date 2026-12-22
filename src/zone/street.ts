@@ -10,11 +10,18 @@ export class Streets {
   constructor(private readonly quests: Quests) { for (const at of this.places()) this.shown.set(at, this.due(at).shows); }
   onChange(f: (at: string, shows: readonly string[]) => void): void { this.ears.push(f); }
 
-  places(): string[] { return [...new Set(this.quests.book.quests.flatMap((q) => (q.street ?? []).map((s) => s.at)))]; }
+  /** every place that changes: by one quest, and by the story as a whole */
+  private get all() { const { quests, leaves } = this.quests.book; return [...quests.flatMap((q) => q.street ?? []), ...leaves.streets]; }
+  places(): string[] { return [...new Set(this.all.map((s) => s.at))]; }
   /** what his story says should stand there */
   private due(at: string): { shows: readonly string[]; now: boolean } {
-    const looks = this.quests.book.quests.flatMap((q) => (q.street ?? []).filter((s) => s.at === at).flatMap((s) => s.looks.find((l) => this.quests.holds(l.when)) ?? []));
+    const looks = this.all.filter((s) => s.at === at).flatMap((s) => s.looks.find((l) => this.quests.holds(l.when)) ?? []);
     return { shows: [...new Set(looks.flatMap((l) => l.shows))].sort(), now: looks.some((l) => l.now) };
+  }
+  /** what somebody wears by now, that they did not at the start: a cut sleeve, a scar */
+  wears(who: string): string[] {
+    const on = (this.quests.book.leaves.people[who] ?? []).filter((x) => this.quests.holds(x.when));
+    return on.filter((x) => !on.some((y) => y.over === x.wears)).map((x) => x.wears);
   }
   /** what stands there now */
   at(place: string): readonly string[] { return this.shown.get(place) ?? []; }

@@ -1,0 +1,52 @@
+{
+  "streets": [
+    { "at": "market-stalls", "looks": [
+      { "when": { "done": "m4" }, "shows": [] },
+      { "when": { "done": "m3" }, "shows": ["stall-gap-9", "stall-gap-10", "stall-gap-11"] },
+      { "when": { "done": "m2" }, "shows": ["stall-gap-6", "stall-gap-7", "stall-gap-8", "stall-gap-9", "stall-gap-10", "stall-gap-11"] },
+      { "when": { "done": "m1" }, "shows": ["stall-gap-3", "stall-gap-4", "stall-gap-5", "stall-gap-6", "stall-gap-7", "stall-gap-8", "stall-gap-9", "stall-gap-10", "stall-gap-11"] },
+      { "when": { "flag": "stalls-broken" }, "now": true, "shows": ["stall-gap-1", "stall-gap-2", "stall-gap-3", "stall-gap-4", "stall-gap-5", "stall-gap-6", "stall-gap-7", "stall-gap-8", "stall-gap-9", "stall-gap-10", "stall-gap-11"] }
+    ] },
+    { "at": "market-sign", "looks": [
+      { "when": { "done": "m1" }, "shows": ["sign-half-lit", "reward-notice"] },
+      { "when": { "flag": "stalls-broken" }, "now": true, "shows": ["sign-down"] }
+    ] },
+    { "at": "theatre-stair", "looks": [
+      { "when": { "done": "m6" }, "shows": ["theatre-rubble"] },
+      { "when": { "done": "m5" }, "shows": ["chalk-round-shoe", "strips-on-three-floors"] },
+      { "when": { "done": "m3" }, "shows": ["chalk-round-shoe"] }
+    ] },
+    { "at": "gap-wall", "looks": [
+      { "when": { "done": "m8" }, "shows": ["red-door-frame", "key-stone"] },
+      { "when": { "done": "m7" }, "shows": ["red-door-frame"] }
+    ] },
+    { "at": "kang-door-frame", "looks": [
+      { "when": { "all": [{ "done": "m13" }, { "chose": ["m13", "gift", "door"] }] }, "shows": ["gift-painted-hoarding"] },
+      { "when": { "all": [{ "done": "m13" }, { "chose": ["m13", "gift", "kang"] }] }, "shows": ["gift-tall-wreath"] },
+      { "when": { "all": [{ "done": "m13" }, { "chose": ["m13", "gift", "nothing"] }] }, "shows": ["gift-empty-box"] }
+    ] },
+    { "at": "temple-yard", "looks": [{ "when": { "done": "m8" }, "shows": ["ash-with-a-circle"] }] },
+    { "at": "river-gate", "looks": [
+      { "when": { "done": "m10" }, "shows": ["gate-welded"] },
+      { "when": { "done": "m9" }, "shows": ["gate-shut", "candle-sellers"] }
+    ] },
+    { "at": "smith-door", "looks": [{ "when": { "done": "m10" }, "shows": ["two-halves-of-a-sword"] }] },
+    { "at": "ward-door", "looks": [{ "when": { "done": "m14" }, "shows": ["cut-hat"] }] },
+    { "at": "ladder-street", "looks": [{ "when": { "done": "m19" }, "shows": ["street-dark"] }, { "when": { "done": "m15" }, "shows": ["new-lamps", "street-gates"] }] }
+  ],
+  "people": {
+    "zhen": [
+      { "wears": "sleeve-cut", "when": { "any": [{ "flag": "zhen-sleeve-cut" }, { "done": "m6" }] } },
+      { "wears": "sash-torn", "when": { "any": [{ "flag": "zhen-sash-torn" }, { "done": "m6" }] } },
+      { "wears": "sash-half", "over": "sash-torn", "when": { "any": [{ "flag": "zhen-sash-half" }, { "done": "m10" }] } },
+      { "wears": "cheek-scar", "when": { "any": [{ "flag": "zhen-cheek-cut" }, { "done": "m10" }] } }
+    ],
+    "tao": [
+      { "wears": "sword-cracked", "when": { "any": [{ "flag": "tao-sword-cracked" }, { "done": "m6" }] } },
+      { "wears": "sword-new", "over": "sword-cracked", "when": { "any": [{ "flag": "tao-sword-new" }, { "done": "m10" }] } },
+      { "wears": "palm-scar", "when": { "any": [{ "flag": "tao-palm-cut" }, { "done": "m14" }] } }
+    ],
+    "kang": [{ "wears": "hat-notched", "when": { "done": "m3" } }]
+  },
+  "counter": { "all": "All told", "in": "In", "out": "Out" }
+}

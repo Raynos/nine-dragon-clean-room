@@ -15,6 +15,8 @@ export interface Step {
   id: string;
   /** what the player is told, in a few words */
   text: string;
+  /** false: the screen names no goal while it is on, and `text` is empty. For a stretch where the player has to find out himself */
+  shown?: false;
   goal: Goal;
   /** left out for good unless this holds when it is reached: how a choice changes what comes next */
   only?: When;
@@ -40,6 +42,14 @@ export interface Look {
   shows: readonly string[];
   /** changes before the hero's eyes. Without it the street changes once he has gone */
   now?: boolean;
+}
+/** what the whole story leaves in the city and on its people, over many missions (story/leaves.json) */
+export interface Leaves {
+  streets: readonly { at: string; looks: readonly Look[] }[];
+  /** by person: each thing they wear or carry from then on. `over`: it takes the place of that one */
+  people: Readonly<Record<string, readonly { wears: string; when: When; over?: string }[]>>;
+  /** the lines of the counter, in order, and what is engraved beside each */
+  counter: Readonly<Record<string, string>>;
 }
 export type QuestKind = 'main' | 'side' | 'job';
 export interface Quest {

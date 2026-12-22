@@ -81,6 +81,12 @@ export class Quests implements Known {
   standing(): { quest: Quest; step: Step }[] {
     return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest?.stands && step ? [{ quest, step }] : []; });
   }
+  /** What the screen says to do: the goals that stand over the story, and the one he follows. Never the same words twice, and
+   *  nothing for a step that shows none */
+  says(): { standing: string[]; now: string | null } {
+    const now = this.tracked()?.step.text || null;
+    return { standing: this.standing().map((l) => l.step.text).filter((x) => x !== now), now };
+  }
   track(id: string | null): void { this.save.tracked = id; }
 
   // ---------------------------------------------------------------- moving on

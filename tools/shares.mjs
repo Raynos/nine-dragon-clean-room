@@ -28,7 +28,7 @@ export async function look(folder = HOME) {
   const goals = new Map();
   for (const file of files(join(HOME, 'src/zone/goals'), '.ts')) { const { default: kind } = await import(file); goals.set(kind.do, kind); }
   const quests = files(join(folder, 'story/quests'), '.json').map(json), soon = Object.keys(json(own('planned.json')));
-  const book = { quests, soon, goals, get: (id) => quests.find((q) => q.id === id) };
+  const book = { quests, soon, goals, leaves: json(own('leaves.json')), get: (id) => quests.find((q) => q.id === id) };
   const shares = existsSync(districts) ? readdirSync(districts).sort().map((name) => join(districts, name, 'share.json')).filter(existsSync).map(json) : [];
   const known = { quests, foes: json(own('foes.json')), camps: json(own('camp-kinds.json')), rooms: shares.some((s) => s.rooms?.length) ? await drawn() : [] };
   return { shares, known, wrong: [...faults(book), ...shares.flatMap((s) => refused(s, known)), ...clashes(shares)] };

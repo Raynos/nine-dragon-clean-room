@@ -3,17 +3,49 @@
 // name and nothing that a browser build has to put together.
 import { askFaults } from '../play/ask.ts';
 import type { GoalKind } from './goals.ts';
-import { optionsOf, type Quest, type Step } from './quest.ts';
+import { optionsOf, type Leaves, type Quest, type Step } from './quest.ts';
 import { parts, type When } from './when.ts';
 
 /** a book, or anything that can be asked as one */
-export interface Shelf { quests: readonly Quest[]; soon: readonly string[]; goals: ReadonlyMap<string, GoalKind>; get(id: string): Quest | undefined }
+export interface Shelf { leaves?: Leaves; quests: readonly Quest[]; soon: readonly string[]; goals: ReadonlyMap<string, GoalKind>; get(id: string): Quest | undefined }
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** What a condition asks about has to exist. `before`: the step of `q` it is asked at, which cannot wait for something that comes later */
+function asks(book: Shelf, bad: (why: string) => void, w: When | undefined, where: string, q?: Quest, before = Infinity): void {
+  if (!w) return;
+  for (const p of parts(w, (why) => bad(`${where}: ${why}`))) {
+    if ('level' in p || 'flag' in p) continue;
+    const id = 'done' in p ? p.done : 'on' in p ? p.on : 'late' in p ? p.late : 'past' in p ? p.past[0] : p.chose[0];
+    const other = book.get(id);
+    if (!other) { if (!book.soon.includes(id)) bad(`${where}: there is no quest "${id}"`); continue; }
+    if (!('past' in p) && !('chose' in p)) continue;
+    const mark = 'chose' in p ? other.marks?.find((m) => m.id === p.chose[1]) : undefined;
+    if (mark && 'chose' in p) { if (!mark.options.includes(p.chose[2])) bad(`${where}: "${mark.id}" in "${id}" is never "${p.chose[2]}"`); continue; }
+    const name = 'past' in p ? p.past[1] : p.chose[1], n = other.steps.findIndex((s) => s.id === name);
+    if (n < 0) { bad(`${where}: "${id}" has no step "${name}"`); continue; }
+    if ('chose' in p && !optionsOf(other.steps[n]).some((o) => o.id === p.chose[2])) bad(`${where}: "${name}" in "${id}" has no option "${p.chose[2]}"`);
+    if (other === q && n >= before) bad(`${where}: it asks about "${name}", which comes later`);
+  }
+}
+/** the same of what the whole story leaves behind */
+function leftovers(book: Shelf, out: string[]): void {
+  const bad = (why: string): void => { out.push(`leaves: ${why}`); }, { streets = [], people = {} } = book.leaves ?? {};
+  for (const place of streets) {
+    if (!place.at || !place.looks?.length) bad('a street needs a place and at least one look');
+    for (const l of place.looks ?? []) { asks(book, bad, l.when, `the street at "${place.at}"`); if (!Array.isArray(l.shows)) bad(`the street at "${place.at}": a look has a list of what it shows`); }
+  }
+  for (const [who, list] of Object.entries(people)) for (const x of list) {
+    asks(book, bad, x.when, `what ${who} wears`);
+    if (!x.wears || !x.when) bad(`what ${who} wears needs a name and a "when"`);
+    if (x.over && !list.some((y) => y.wears === x.over)) bad(`${who}: "${x.wears}" takes the place of "${x.over}", which is never worn`);
+  }
+}
 
 /** what is wrong, in plain words. An empty list: it may be played */
 export function faults(book: Shelf): string[] {
   const out: string[] = [], seen = new Set<string>();
+  leftovers(book, out);
   for (const q of book.quests) {
     const bad = (why: string): void => { out.push(`${q.id}: ${why}`); };
     if (!ID.test(q.id)) bad('the id is small letters, numbers and dashes');
@@ -26,23 +58,7 @@ export function faults(book: Shelf): string[] {
 
     const at = new Map<string, number>();
     q.steps.forEach((s, n) => { if (!ID.test(s.id ?? '')) bad(`step ${n + 1} needs an id`); if (at.has(s.id)) bad(`two steps are called "${s.id}"`); at.set(s.id, n); });
-    /** `before`: the step it is asked at. It cannot wait for something that comes later */
-    const ask = (w: When | undefined, where: string, before = Infinity): void => {
-      if (!w) return;
-      for (const p of parts(w, (why) => bad(`${where}: ${why}`))) {
-        if ('level' in p || 'flag' in p) continue;
-        const id = 'done' in p ? p.done : 'on' in p ? p.on : 'late' in p ? p.late : 'past' in p ? p.past[0] : p.chose[0];
-        const other = book.get(id);
-        if (!other) { if (!book.soon.includes(id)) bad(`${where}: there is no quest "${id}"`); continue; }
-        if (!('past' in p) && !('chose' in p)) continue;
-        const mark = 'chose' in p ? other.marks?.find((m) => m.id === p.chose[1]) : undefined;
-        if (mark && 'chose' in p) { if (!mark.options.includes(p.chose[2])) bad(`${where}: "${mark.id}" in "${id}" is never "${p.chose[2]}"`); continue; }
-        const name = 'past' in p ? p.past[1] : p.chose[1], n = other.steps.findIndex((s) => s.id === name);
-        if (n < 0) { bad(`${where}: "${id}" has no step "${name}"`); continue; }
-        if ('chose' in p && !optionsOf(other.steps[n]).some((o) => o.id === p.chose[2])) bad(`${where}: "${name}" in "${id}" has no option "${p.chose[2]}"`);
-        if (other === q && n >= before) bad(`${where}: it asks about "${name}", which comes later`);
-      }
-    };
+    const ask = (w: When | undefined, where: string, before = Infinity): void => asks(book, bad, w, where, q, before);
     ask(q.opens, 'opens'); ask(q.stands, 'stands');
     if (q.stands && (q.kind !== 'main' || q.steps.length !== 1)) bad('a goal that stands over the story is "main", and has one step');
     for (const m of q.marks ?? []) {
@@ -54,7 +70,9 @@ export function faults(book: Shelf): string[] {
     else if (q.kind !== 'side') bad('only a side story says "never"');
     q.steps.forEach((s, n) => {
       const where = `step "${s.id}"`, kind = book.goals.get(s.goal?.do);
-      if (!s.text) bad(`${where} tells the player nothing`);
+      if (s.shown !== undefined && s.shown !== false) bad(`${where}: "shown" is false, or left out`);
+      if (!s.text && s.shown !== false) bad(`${where} tells the player nothing`);
+      if (s.text && s.shown === false) bad(`${where} has words, and says they are not shown`);
       ask(s.only, where, n); ask(s.waits, where, n);
       for (const c of s.counts ?? []) { ask(c.when, where); if (!c.line || (c.to === undefined && c.by === undefined && c.pencil === undefined)) bad(`${where}: a count needs a "line", and "to", "by" or "pencil"`); }
       if (!kind) { bad(`${where}: there is no goal "${s.goal?.do}". There are ${[...book.goals.keys()].sort().join(', ')}`); return; }
