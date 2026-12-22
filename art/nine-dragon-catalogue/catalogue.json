@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:50:30.438771+00:00",
+  "updated": "2026-12-22T07:54:03.322646+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16670,10 +16670,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-ferry-tension-tarp-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.bamboo-cane-reed-roof",
@@ -17156,10 +17159,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-compositor-six-sorting-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.stationery-counter",
@@ -23442,10 +23448,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-red-kite-parcel-cycle-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift"
+      ]
     },
     {
       "id": "ultra-municipal-wireworks.jade-petticoat-chain",
@@ -26534,10 +26543,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfold-tailors-enamel-eave-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves"
+      ]
     },
     {
       "id": "ultra-tailors-eaves.lotus-porcelain-finial",
@@ -27244,10 +27256,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-marigold-compass-lattice-plaque-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor"
+      ]
     },
     {
       "id": "ultra-night-stair-books.foldaway-bamboo-reading-easel",
@@ -30065,6 +30080,101 @@
     }
   ],
   "packs": [
+    {
+      "name": "Dragon Gate • Red Kite Courier 14 parcel bicycle",
+      "desc": "Original-fit static Dawn Shift parcel bicycle: Oxblood frame, two genuinely open spoked wheels, old waxed parcel and mounted brass-gray detail. Direct archived GLB paired in close, whole figure and staged Dragon Gate courier bay setups. Three independently reimported rigid LODs; no animation, physics or level integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-red-kite-parcel-cycle-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-2.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-3.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-4.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-5.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-6.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-7.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-8.webp",
+        "previews/ultra-dragon-gate-red-kite-parcel-cycle-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Marigold Compass • Windward Market pierced plaque",
+      "desc": "Original-fit suspended lacquered camphor plaque with eight carved stems, sixteen genuinely pierced almond lanes, octagonal gilded ring, through-bored hardware, and a doubled silk hanger. Verified LODs, same-camera original, and placed between the exact original bell and lantern.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-marigold-compass-lattice-plaque-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-windward-market-marigold-compass-lattice-plaque-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-windward-market-marigold-compass-lattice-plaque-v2-2.webp",
+        "previews/ultra-windward-market-marigold-compass-lattice-plaque-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Juniper Ferry • West Market Tension Tarp",
+      "desc": "Weathered sagged moss canvas, a visibly hand-basted patch, 18 real laced bronze openings and curved cast stays. Same archived weather-kit mount with three validated static GLB levels and an honest source-replayed comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-juniper-ferry-tension-tarp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-juniper-ferry-tension-tarp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-juniper-ferry-tension-tarp-v2-2.webp",
+        "previews/ultra-juniper-ferry-tension-tarp-v2-3.webp",
+        "previews/ultra-juniper-ferry-tension-tarp-v2-4.webp",
+        "previews/ultra-juniper-ferry-tension-tarp-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Compositor Six Type Case · Eighteen Steps",
+      "desc": "A real letterpress compositor case: six boxed drawer faces, aged brass pulls, a slightly pulled drawer on runners, 24 physical type pockets and authored raised reversed characters. Preserves the pinned original metric envelope and foot pads. Three verified LODs, matching original and native shop context. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-compositor-six-sorting-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-compositor-six-sorting-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-compositor-six-sorting-cabinet-v2-2.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-3.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-4.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-5.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-6.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-7.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-8.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-9.webp",
+        "previews/ultra-compositor-six-sorting-cabinet-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Rainfold | Tailor’s Enamel Eave",
+      "desc": "Blue-green rolled enamel over a truly open underside, real stamped rain scrolls, nickel seams and an oxblood lip. Three verified LODs preserve the exact wall socket and 500 mm repeat. Authentic donor WebGL comparison and triple-unit dry fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfold-tailors-enamel-eave-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainfold-tailors-enamel-eave-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-2.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-3.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-4.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-5.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-6.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-7.webp",
+        "previews/ultra-rainfold-tailors-enamel-eave-v2-8.webp"
+      ]
+    },
     {
       "name": "Plover Rest • West Market crossbrace stool",
       "desc": "Original-fit West Market seat with seven open-seam crown-planed oak slats, a staggered lacquer and hardwood crossframe, four flat floorblocks, an etched brass maker plate and actual curved pin hardware. Three verified LODs and exact matched original and adjacent furniture proof.",
