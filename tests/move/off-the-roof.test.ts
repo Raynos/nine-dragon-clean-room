@@ -31,7 +31,7 @@ async function car(seed: number) {
   const men = (): Foe[] => fight.foes.filter((f) => f.alive && !f.gone && !f.yielded && !f.line?.held);
   all = new DeckFight(fight, deck); const way = new WayBack(hero, rides.rides), back = new Back(hero, () => ({ at: deck.point(0, 0), facing: 0 })); back.aboard = () => way.find(); way.fight = fight;
   hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Climber['vital'];
-  const ring = new Ring(fight), game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, him: undefined, zhen: undefined, put: (m?: unknown) => { const p = m && typeof m === 'object' ? (m as { at: { x: number; y: number; z: number } }).at : deck.point(0, 0); hero.teleport({ ...p, y: p.y + 0.05 }, 0); }, cue: () => {}, sound: () => {}, wears: () => {} } as unknown as Game;
+  const ring = new Ring(fight), game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, him: { carries: () => {} }, zhen: undefined, put: (m?: unknown) => { const p = m && typeof m === 'object' ? (m as { at: { x: number; y: number; z: number } }).at : deck.point(0, 0); hero.teleport({ ...p, y: p.y + 0.05 }, 0); }, cue: () => {}, sound: () => {}, wears: () => {} } as unknown as Game;
   ring.run(0.3);
   return { ring, fight, hero, deck, back, men, game, cue: { place: game, game, fresh: true } as unknown as Cue, on: () => toCar(deck.pose, hero.pos), far: () => toCar(rides.get('far')!.cars[0].pose, hero.pos) };
 }
