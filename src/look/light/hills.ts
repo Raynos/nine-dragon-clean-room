@@ -9,7 +9,9 @@ type N = any;
 export const DOWN = 250;
 /** TSL: how far the two rows of hills cover the sky along `d`, 0 to 1: the far one and the near one */
 export function ridges(d: N): { far: N; near: N } {
-  const n: N = normalize(d.xz), row = (a: number, b: number, wide: number, seed: number): N => (mx_noise_float(n.mul(wide).add(seed)) as N).mul(b).add((mx_noise_float(n.mul(wide * 3.7).add(seed + 5)) as N).mul(b * 0.36)).add(a), over = (h: N): N => smoothstep(h.add(0.0014), h.sub(0.0014), d.y);
+  const n: N = normalize(d.xz), fold = (wide: number, seed: number): N => float(1).sub(abs(mx_noise_float(n.mul(wide).add(seed)) as N).mul(2)),
+    // (long backs, on them ribs that come to an edge, and the small teeth of woods and rocks)
+    row = (a: number, b: number, wide: number, seed: number): N => (mx_noise_float(n.mul(wide).add(seed)) as N).mul(b).add(fold(wide * 4.3, seed + 5).mul(b * 0.3)).add(fold(wide * 17, seed + 9).mul(b * 0.09)).add((mx_noise_float(n.mul(wide * 90)) as N).mul(b * 0.045)).add(a), over = (h: N): N => smoothstep(h.add(0.0014), h.sub(0.0014), d.y);
   return { far: over(row(0.05, 0.045, 2.6, 4)), near: over(row(0.012, 0.034, 1.9, 21)) };
 }
 /** TSL: the sky `open` with the hills before it: `under` is the air below the skyline, `low` the sky at it */
@@ -23,14 +25,17 @@ export function lowCity(d: N, gone: N, on: N, low: N): N {
   // the river, and how closely people live beside it
   const bank: N = abs(P.x.add(1050).add((mx_noise_float(vec2(P.y.div(900), 3)) as N).mul(420))), river: N = smoothstep(135, 118, bank), quarter: N = clamp((mx_noise_float(P.div(310)) as N).mul(1.7).add(0.3), 0.02, 1);
   // (streets: every seventh row of lamps stands close, and the quays)
-  const line = (v: N): N => smoothstep(9, 4, abs(fract(v.div(96)).sub(0.5)).mul(96)), street: N = max(line(P.x.add(P.y.mul(0.22))), line(P.y.sub(P.x.mul(0.22)))), quay: N = smoothstep(26, 8, abs(bank.sub(150))), crowd: N = max(quarter.mul(street.mul(0.9).add(0.28)), quay).mul(river.oneMinus());
+  const line = (v: N): N => smoothstep(9, 4, abs(fract(v.div(74)).sub(0.5)).mul(74)), street: N = max(line(P.x.add(P.y.mul(0.22))), line(P.y.sub(P.x.mul(0.22)))), quay: N = smoothstep(26, 8, abs(bank.sub(150))), crowd: N = max(quarter.mul(street.mul(1.3).add(0.09)), quay).mul(river.oneMinus());
   // (further off one lamp stands for a block, and then for a quarter: each doubling of the way doubles the cells)
   const cell: N = exp2(floor(log2(max(t.div(420), 1)))).mul(10), q: N = P.div(cell), id: N = floor(q), dice = (k: number): N => hash(dot(id.add(2000), vec2(1, 4099)).add(k)), a: N = dice(1), b: N = dice(77);
   // (a dot of the picture covers more ground the flatter one looks; where it covers a whole cell there is the mean, or the lamps would swim)
   // (they are balls of light, not spots on the ground: seen flat they keep their height)
   const flat: N = clamp(d.y.negate(), 0.22, 1), dotted: N = t.mul(0.0011).div(max(d.y.negate(), 0.05)).div(cell), r: N = max(t.mul(0.0015).div(cell), 0.07), ahead: N = normalize(d.xz), e: N = fract(q).sub(vec2(a, b).mul(0.5).add(0.25)), lamp: N = smoothstep(r, r.mul(0.3), length(vec2(dot(e, ahead).mul(flat), e.x.mul(ahead.y).sub(e.y.mul(ahead.x))))), some: N = crowd.mul(0.9);
   const hue: N = mix(mix(vec3(1, 0.62, 0.3), vec3(1, 0.24, 0.42), step(0.72, b)), vec3(0.45, 0.7, 1), step(0.88, b)), mean: N = vec3(0.95, 0.52, 0.36).mul(some).mul(r.mul(r).mul(1.4).div(flat));
-  // the river holds a little of the sky, and long smears of the lamps on its banks
-  const smear: N = (mx_noise_float(vec2(P.y.div(7), P.x.div(90))) as N).mul(0.5).add(0.5).pow(3).mul(river), water: N = low.mul(0.5).mul(river).add(vec3(1, 0.5, 0.3).mul(smear).mul(0.9).mul(on));
-  return mix(hue.mul(lamp).mul(step(some.oneMinus(), a)), mean, smoothstep(0.6, 1.6, dotted)).mul(b.mul(b).mul(9).add(3.4)).mul(on).add(water).mul(away);
+  // the river: smooth, a little of the sky, darker in the middle, and here and there the long reflection of a lamp on the far bank, toward the eye
+  const side: N = d.x.div(max(d.z.abs(), 0.05)).atan().mul(150), lane: N = floor(side), one: N = hash(lane.add(900)), long: N = smoothstep(0.5, 0.1, abs(fract(side).sub(0.5))).mul(step(0.72, one)).mul(smoothstep(135, 60, bank)).mul(fract(one.mul(57)).mul(0.6).add(0.4));
+  const water: N = low.mul(mix(float(0.17), float(0.3), smoothstep(20, 130, bank))).add(mix(vec3(1, 0.55, 0.28), vec3(1, 0.25, 0.4), step(0.9, one)).mul(long).mul(0.55).mul(on)).mul(river);
+  // a few homes on the slopes, up to two thirds of the near ridge
+  const S: N = vec2(normalize(d.xz).x.mul(330), d.y.mul(420)), sid: N = floor(S), sa: N = hash(dot(sid.add(900), vec2(1, 613))), sb: N = fract(sa.mul(97)), slope: N = smoothstep(0.34, 0.1, length(fract(S).sub(vec2(sa, sb).mul(0.4).add(0.3)))).mul(step(0.955, sa)).mul(smoothstep(0.012, 0.0, d.y)).mul(smoothstep(-0.075, -0.05, d.y)).mul(vec3(1, 0.6, 0.32)).mul(1.1).mul(on);
+  return mix(hue.mul(lamp).mul(step(some.oneMinus(), a)), mean, smoothstep(0.6, 1.6, dotted)).mul(b.mul(b).mul(9).add(3.4)).mul(on).add(water).mul(away).add(slope);
 }

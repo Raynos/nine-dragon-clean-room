@@ -51,7 +51,7 @@ export class OneLight {
   /** Is a film shot on? Then those before the lens get a weak warm light from its side, as on a film set: against the last sun a face is black without it. On bodies that have `edge` only; the place stays as it is. */
   film = false;
   private readonly ahead = new THREE.Vector3();
-  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); edge.soft.value = this.film ? (o.place === 'car' ? .8 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
+  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
   /** is the light in? The first picture should wait for it, two or three seconds */
   get ready(): boolean { return this.air.ready; }
   /** how much of the place's light is on just now, 0 to 1, with the flutter of a blackout: for signs and panes that have a material of their own. The bulb isn't in it */
