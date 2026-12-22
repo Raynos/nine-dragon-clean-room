@@ -93,10 +93,16 @@ export class Fall implements Extra {
   }
   /** once a tick, by the beat that is on, after the fight's own */
   play(): 'on' | 'lost' {
-    const { house: h, game, tally } = this; h.tick(game.hand); this.through();
+    const { house: h, game, tally } = this; h.tick(game.hand); this.through(); this.rid();
     if (h.part !== this.was) { this.heard(h.part); this.was = h.part; }
     if (tally.tick(Tally.goal(h, tally.stair), M.tick)) game.sound('table_tap');
     return h.ended === 'failed' ? 'lost' : 'on';
+  }
+  /** Whoever he has left behind far above or a long way back goes with the house, and from the quiet floor on nobody is after him. (The page takes a beat for lost
+   *  when the last men in it have been out of reach for twenty seconds, pages/one/alone.ts: on 22 December one guard with some life in him did that) */
+  private rid(): void {
+    const { game, house: { part } } = this, p = game.hero.pos; if (!later(part, 'well')) return; const calm = later(part, 'quiet');
+    for (const f of game.fight.foes) if (f.alive && (calm || f.pos.y > p.y + 8 || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 26)) f.overboard();
   }
   private heard(p: Part): void {
     const { game } = this;

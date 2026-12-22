@@ -2,6 +2,7 @@
 // the forty seconds nobody gets round, the stair and the cart each by itself, and the count that ends at 611.
 import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
+import { alone } from '../../pages/one/alone';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
 import { Fight } from '../../src/combat/fight';
 import type { Vec } from '../../src/core/hook';
@@ -97,10 +98,13 @@ async function plays(how: Ways2, o: { at?: string; until?: string; secs?: number
   const run = new Run('m6', M6, { visit, starts: starts as never, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, async () => { const g = await Bare.open(id, visit); g.fight.fighter.grow(6, 2); all.push(g); return g as never; }])) });
   run.on((e) => { if (e.type === 'broken') throw e.error; if (e.type === 'lost') lost.push(e.id); });
   run.begin(o.at); let t = 0;
+  let net = { id: '', left: alone(false) };
   for (; t < (o.secs ?? 900) && !run.over && run.beat.id !== o.until; t += M.tick) {
     if (run.phase !== 'on') { await new Promise((r) => setTimeout(r)); run.tick(M.tick); continue; }
     const now = on!, { g, p } = now; now.act(); g.fight.shield = (p.hands ?? 'all') !== 'all'; g.fight.tick((p.hands ?? 'all') === 'none' ? NONE : g.hand, g.look); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick);
     now.t += M.tick; times[now.id] = now.t; o.each?.(g, now.id, p, now.t); const c = (p as { count?: string }).count; if (c && counts.at(-1) !== Number(c)) counts.push(Number(c)); run.tick(M.tick);
+    // (the page begins a beat again when its last men have been out of his reach for too long: that must never be why)
+    if (now.id !== net.id) net = { id: now.id, left: alone(false) }; if (net.left(M.tick, g.hero.pos, g.fight.foes)) throw new Error(`${now.id}: left alone with a man he cannot reach`);
     if (now.t > (o.stuck ?? 230) || (process.env.TELL && Math.floor(now.t * 60) % 60 === 0)) { const h = g.hero.pos; console.log(`${now.id} ${now.t.toFixed(0)} at ${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)} ${g.hero.st} hook ${JSON.stringify(g.hero.hook && { x: g.hero.hook.x, y: g.hero.hook.y, z: g.hero.hook.z })} hp ${Math.round(g.fight.fighter.hp)} foes ${g.fight.foes.map((f) => `${f.pos.x.toFixed(1)},${f.pos.y.toFixed(1)},${f.pos.z.toFixed(1)}:${Math.round(f.hp)}`).join(' ')} ${now.id in { 'open-room': 1, well: 1, corridor: 1, 'one-stair': 1, 'old-floors': 1 } ? Fall.of(g as unknown as Game, now.id as 'well', false).house.part : ''}`); if (now.t > (o.stuck ?? 230)) break; }
   }
   return { run, visit, times, counts, lost, t, all: () => visit.counter.of('all'), log: all.flatMap((g) => g.log), on: () => on };
@@ -128,6 +132,10 @@ describe('One More Cut', () => {
   it('lets nobody stand on the lid over the old stair: it gives way, and the house goes on', { timeout: 200_000 }, async () => {
     let up = false; const r = await plays({}, { at: 'old-floors', until: 'theatre', secs: 200, each: (g) => { const { house } = Fall.of(g as unknown as Game, 'old-floors', false); expect(house.lamps.length).toBe(LAMPS); if (!up && house.part === 'seam' && g.hero.pos.z > 12) { up = true; g.hero.teleport({ x: 11.1, y: 16.12, z: 26.9 }, 0); } } });
     expect(up).toBe(true); expect(r.run.beat.id).toBe('theatre'); expect(r.lost).toEqual([]);
+  });
+  it('leaves nobody behind who could end the quiet floor for him', { timeout: 200_000 }, async () => {
+    let sent = 0; const r = await plays({}, { at: 'old-floors', until: 'theatre', secs: 200, each: (g) => { const { house } = Fall.of(g as unknown as Game, 'old-floors', false); if (!sent && house.part === 'quiet') { sent = 1; g.fight.spawn('cleaver_boy', 8, { x: 0.2, y: 17.9, z: -3.1 }, { facing: 0, committed: true }); } } });
+    expect(sent).toBe(1); expect(r.run.beat.id).toBe('theatre'); expect(r.lost).toEqual([]);
   });
   it('counts both ways to the same number before the well', () => { const h = (part: string, tabled: boolean, open: boolean) => ({ part, tabled, jams: [{ open }] }) as never; for (const s of ['clear', 'blocked'] as const) { expect(Tally.goal(h('down', true, true), s)).toBe(582); expect(Tally.goal(h('quiet', true, true), s)).toBe(608); } });
   it('has nobody where the rubble lies when it is over', async () => {
