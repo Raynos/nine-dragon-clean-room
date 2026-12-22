@@ -1,5 +1,6 @@
 // Luk in his yard (story-v2/bosses-and-zone.md): he stands by his scale until somebody speaks to him, and then it is about the bill. Beaten, he sets
 // the pole down, his name goes into the save and with it the Yoke (story/forms.json). A place without his mark has no Luk.
+import crews from '../../../story/crews.json';
 import { layLuggage } from '../../look/catalogue/luggage';
 import { lukIn, Rice, type Luk } from '../../foes/bosses/luk';
 import { LUK } from '../../foes/bosses/bodies';
@@ -18,9 +19,10 @@ const ID = 'luk', NEAR = 40, GONE = 55;
 const LEVELS = [2, 4] as const;
 /** further from the middle than this (m) for so long (s) he has left, and Luk is whole again */
 const LEFT = { m: 14, s: 3 } as const;
-/** the crews that have something of his (the story's Camps): who has beaten one once has made Luk weaker, or himself safer */
-const CREWS = { /** they stole his good rope */ rope: 'west-market.loads', /** they hold back the water: his cans are half full */ water: 'west-market.cans' } as const;
-const markOf = (o: Zone): Mark | undefined => o.game.marks[ID] ?? o.game.marks[`west-market/${ID}`];
+/** The camps that have something of his (the story's Camps, story/crews.json): who has beaten one once has made Luk weaker. `rope`: they stole his good rope. `water`: they hold it back, and his cans are half full */
+const CREWS = crews.luk;
+/** his mark, by its own name: he belongs to the district he stands in, and the city round it, which has the mark by its long name, begins no second one */
+const markOf = (o: Zone): Mark | undefined => o.game.marks[ID];
 
 class Yard {
   private foe: Foe | null = null; private luk: Luk | null = null; private view: LukView | null = null; private rice: Rice | null = null; private sacks: RiceView | null = null;
