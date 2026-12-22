@@ -1,0 +1,143 @@
+# The tools, and how to run each one
+
+Checked on 22 December 2026 (row B0). Each tool below was run that day, except where it says so.
+`$T` is `~/.cache/nine-dragon-tools`, on the build Mac. The test files are in `$T/proof/b0`.
+Nothing in `$T` belongs in this repository.
+
+Big jobs wait their turn: put `node tools/timing.mjs --busy --` in front of the command.
+
+## The game
+
+| Tool             | Version       | Licence      | Test                       |
+|------------------|---------------|--------------|----------------------------|
+| Node             | 24.18.1       | MIT          | The site and its tests     |
+| pnpm             | 10.34.9       | MIT          | A frozen install           |
+| Chrome           | 157.0.8103    | Free to use  | Walked the old city twice  |
+| agent-browser    | 0.37.1        | Apache-2.0   | Opened `play/` and `next/` |
+| ffmpeg           | 9.0.2         | GPL          | Measured the sounds here   |
+
+- Node 24 comes from nvm: `nvm use 24`. The publishing machine uses 24.24.0 exactly, because
+  the old game must come out byte for byte the same (`tools/dead-drop.ts`).
+- **Only Chrome can be driven so far.** Firefox 162 and WebKit 27.2 are installed through
+  Playwright 1.66.1, in `$T/browsers/npm`, and neither starts from a helper's session. Firefox
+  stops at "Could not find profile folder". The likely reason: the session may not make a
+  folder in `~/Library/Application Support`. WebKit hangs, and nobody knows why yet. B11c needs
+  both.
+- Safari 27.0 is on the Mac. Nothing here drives it. `tools/bench/safari.mjs` is for the
+  iPhone simulator.
+
+## The two games to match
+
+`showcase-zone-clean-room` and `signal-dunes-clean-room` sit beside this folder. Read them,
+never change them. Both open from the `dist/` they already have:
+
+```sh
+python3 -m http.server 47351 --bind 127.0.0.1 --directory ../showcase-zone-clean-room/dist
+python3 -m http.server 47352 --bind 127.0.0.1 --directory ../signal-dunes-clean-room/dist
+```
+
+## Bodies and heads
+
+| Tool             | Version       | Licence            | Test                  |
+|------------------|---------------|--------------------|-----------------------|
+| Blender          | 5.3.0         | GPL. What you make | A person, drawn and   |
+|                  |               | is yours           | exported as GLB       |
+| MPFB             | 2.0.18        | GPL 3 or later,    | The same person,      |
+|                  |               | for the code       | 19,158 points         |
+
+MPFB is installed apart from the owner's own Blender settings:
+
+```sh
+export BLENDER_USER_RESOURCES=$T/blender
+blender -b --python your-script.py
+```
+
+The MPFB download does not state terms for the people it makes. Settle that before one is
+published. The faces chapter was made with Blender 5.2.2. Compare one head before trusting 5.3.
+
+## The city's own tools
+
+Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0.0 and Apple clang 21. All free licences.
+In `docs/research/v2-for-real/big/tools`:
+
+```sh
+LANE=mine THREADS=3 ./mini-run.sh pic city <out> start
+LANE=mine THREADS=3 ./mini-run.sh test collapse-fast <out> stand check in/case-arch-stands.json
+```
+
+It drew the start in 24 s, and the stone arch stands.
+
+## Voice, music and effects
+
+| Tool               | Where      | Licence and what it asks             |
+|--------------------|------------|--------------------------------------|
+| VoxCPM2, bf16      | Build Mac  | Apache-2.0. Nothing                  |
+| Drama 3, 8-bit     | Second Mac | Fish Audio Community. Show "Built    |
+|                    |            | with Fish Audio". Free below         |
+|                    |            | $500,000 a year. Never copy a real   |
+|                    |            | person's voice                       |
+| MiniMax Music 3,   | Build Mac  | MiniMax Community. Show              |
+| mxfp8              |            | "MiniMax-Music3" in the game. Say    |
+|                    |            | publicly that it is machine-made     |
+| MOSS-SoundEffect 2,| Build Mac  | Apache-2.0. Nothing                  |
+| bf16               |            |                                      |
+| Stable Audio 3     | Second Mac | **Not tried yet.** Stability         |
+| Medium             |            | Community. Register before selling.  |
+|                    |            | Free below $1M a year. Show "Powered |
+|                    |            | by Stability AI"                     |
+| Demucs 4.1.0,      | Build Mac  | Code MIT. The model's own terms are  |
+| htdemucs           |            | not stated                           |
+
+What each made, on a Mac that others were using:
+
+| Tool          | Test file                | Length | Took  |
+|---------------|--------------------------|-------:|------:|
+| VoxCPM2       | `voxcpm2_000.wav`        |  4.5 s |  27 s |
+| Drama 3       | `b0_line__t1.wav`        |  6.2 s |  11 s |
+| Music 3       | `music3.wav`             |  9.0 s | 108 s |
+| MOSS          | `moss-sword.wav`         |  3.0 s | 137 s |
+| Demucs        | `stems/`, four layers    |  9.0 s |  19 s |
+
+Nobody has listened to them. They are the right length and not silent, and that is all that
+was checked. Music 3 was asked for 15 s and stopped at 9.
+
+**Effects are made with MOSS-SoundEffect 2.** Stable Audio 3 has not made a file. Its official
+download needs an account. A copy is on the second Mac, but on 22 December other people's jobs
+filled that Mac's memory each time it was tried. The sound rows may still try it for music.
+
+Two things the sound rows found the same day: one MOSS clip in four was silent, and Music 3
+often stops well short of the length asked for. Make several takes and measure each one.
+
+**On the build Mac.** The models are in `$T/models`, from `mlx-community` on Hugging Face:
+VoxCPM2 at `a7fb80d9`, Music 3 at `d00a12c3`, MOSS at `71a08a42`. They run on mlx 0.33.0 and
+mlx-audio 0.6.13. MOSS also needs `xocialize/moss-soundeffect-mlx` at `4e8e3e36`, in `$T/src`,
+and the `ftfy` package, which is now in `$T/audio`.
+
+```sh
+export HF_HOME=$T/hf HF_HUB_OFFLINE=1
+$T/audio/bin/python -m mlx_audio.tts.generate --model $T/models/VoxCPM2-bf16 \
+  --instruct "A tired man of about forty, low and dry" --text "Keep your lamp low." \
+  --output_path out --file_prefix line --audio_format wav
+$T/audio/bin/python -m mlx_audio.music.generate --model $T/models/MiniMax-Music3-mxfp8 \
+  --caption "Slow solo violin, D minor, 70 BPM" --lyrics "[instrumental]" \
+  --duration 15 --steps 20 --seed 7 --output music.wav
+PYTHONPATH=$T/src/moss-soundeffect-mlx $T/audio/bin/python \
+  $T/src/moss-soundeffect-mlx/scripts/generate.py --model-dir $T/models/MOSS-SoundEffect-v2.0-bf16 \
+  --prompt "a heavy steel sword is drawn" --seconds 3 --steps 40 --out sword.wav
+$T/stems/bin/python -m demucs -n htdemucs --out stems music.wav
+```
+
+**On the second Mac.** Drama 3 was too big for the build Mac's disk and was already there. Other people's agents work on that Mac, so:
+
+- One job at a time, at low priority, in your own folder under `~/.cache`. Change nothing else.
+- Always go through its memory gate and its model lock. Its own notes say how. If either says
+  no, wait and try again.
+- Its notes on speech list the traps: one speaker a clip, level every clip, give a voice to
+  copy that one of these tools made.
+
+## Not here
+
+- **VSCO 2**, the free orchestra (CC0) the sound chapter names. B0 does not ask for it. S rows
+  that need it fetch it.
+- **A working Firefox and Safari.** See above.
+- **Epic's person.** It stays outside this repository, always.
