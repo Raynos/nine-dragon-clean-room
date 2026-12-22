@@ -17,6 +17,8 @@ export const KING = {
   wind: 1.3, again: 0.85, spent: 1.7, rest: 1.9,
   /** half of Tao's health, clean */
   bite: 0.5,
+  /** whoever has fallen once, twice or oftener: so much of that bite is left, and so much longer is he spent, and rests. The first try is as hard as it ever was */
+  eases: { bite: [1, 0.65, 0.45], waits: [1, 1.2, 1.5] },
   /** he bows this long before a beam (s) */
   bow: 1,
   /** with the beams: the blow lands this long before one (s) */
@@ -42,11 +44,16 @@ export class King implements Mind {
   spent = 0;
   /** seconds he has been on his way round */
   private rounds = 0;
-  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground) {}
+  /** for which try his blows are made */
+  private eased = 0;
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly passing: Passing, private readonly ground: () => Ground, private readonly falls: () => number = () => 0) {}
+  /** which try it is: 0 the first, 2 the third and all after it */
+  get easy(): number { return Math.min(this.falls(), KING.eases.bite.length - 1); }
   /** seconds until he is under a beam */
   get due(): number { return this.passing.due(this.f.pos)?.t ?? Infinity; }
   tick(): void {
     this.spent -= M.tick;
+    if (this.eased !== this.easy && !this.f.act) { this.eased = this.easy; this.f.change(blows(this.f.level, this.eased), this.f.kind.speed, 0); }
     const bows = this.due < KING.bow && !(this.f.act && !this.f.act.tell.struck);
     this.look.k = clamp((this.look.k ?? 0) + (bows || this.due < 0.3 ? M.tick / 0.22 : -M.tick / 0.3), 0, 1);
     this.look.stance = this.spent > 0 ? 'spent' : 'drag'; this.look.side = this.side;
@@ -79,7 +86,7 @@ export class King implements Mind {
     if (act.t <= 0) {
       this.swings++;
       const last = act.a.id === 'backhand' || !this.ground().twice;
-      if (last) this.spent = KING.spent; else act.a = { ...act.a, then: 'backhand', recover: 0.12 };
+      if (last) this.spent = KING.spent * KING.eases.waits[this.easy]; else act.a = { ...act.a, then: 'backhand', recover: 0.12 };
       this.side = -this.side;
     }
     return false;
@@ -96,12 +103,17 @@ export class King implements Mind {
   out(): void { this.look.stance = 'knee'; this.b.face(this.f.fight.hero.pos, 2); this.b.move(); }
 }
 const blade = (id: string, o: Partial<Attack>): Attack => ({ id, name: 'The rail', strike: 'arc', from: [0, 3.5], wind: KING.wind, recover: 1.1, cd: KING.rest, mul: 1, reach: 3.5, arc: 250, knock: 9, heavy: true, lock: 0.3, ...o });
-export function kingKind(level: number, passing: Passing, ground: () => Ground): OwnKind {
-  const mul = (KING.bite * heroHp(level)) / foeHit(level, level, 1);
+/** his two swings, for somebody who has fallen so often */
+export function blows(level: number, easy = 0): Attack[] {
+  const mul = (KING.bite * KING.eases.bite[easy]! * heroHp(level)) / foeHit(level, level, 1), cd = KING.rest * KING.eases.waits[easy]!;
+  return [blade('slash', { mul, cd }), blade('backhand', { mul: mul * 0.8, cd, wind: KING.again, chained: true })];
+}
+/** `falls`: how often he has thrown him off, or down */
+export function kingKind(level: number, passing: Passing, ground: () => Ground, falls?: () => number): OwnKind {
   return {
     id: 'red_pole', family: 'works', name: 'The Rail King', zh: '', levels: [1, 20], outline: '', asks: 'Under it. Not over, not round.', hp: 6.5, speed: 3.6, keep: 2.4, poise: 99, radius: 0.5, height: 2, elite: true,
-    attacks: [blade('slash', { mul }), blade('backhand', { mul: mul * 0.8, wind: KING.again, chained: true })],
-    mind: (f, b) => new King(f, b, passing, ground),
+    attacks: blows(level),
+    mind: (f, b) => new King(f, b, passing, ground, falls),
   } as OwnKind;
 }
 export const kingOf = (f: Foe | null | undefined): King | null => (f?.mind instanceof King ? f.mind : null);

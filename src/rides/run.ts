@@ -79,7 +79,7 @@ export class Run {
     this.hooks.add(ride, IRONS); this.hooks.give(hero);
     this.here = about(course, this.at).stretch;
     if (o.against === 'blade') {
-      const p = this.roofs.point(NINE, 0, 4); this.king = this.fight.spawn('red_pole', level, p, { nav: this.roofs, facing: ride.cars[NINE].pose.yaw + Math.PI, own: kingKind(level, this.passing, () => this.ground) }); this.king.wake();
+      const p = this.roofs.point(NINE, 0, 4); this.king = this.fight.spawn('red_pole', level, p, { nav: this.roofs, facing: ride.cars[NINE].pose.yaw + Math.PI, own: kingKind(level, this.passing, () => this.ground, () => this.falls) }); this.king.wake();
     }
   }
   static async open(o: RunOptions = {}): Promise<Run> {
