@@ -1531,7 +1531,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | land.low W.2 | 142% in small blocks (94% before the | bridges, halves |
 | | streets got shoes), 90% or less otherwise | |
 | rail.4, rail.6 | mended, shoes on the rim: 0 of 11,089 fell | bridges, the |
-| on the main | fell at 3 m cuts, no joint gave (4 of 5 | same run |
+| on the main | at 3 m cuts, no joint gave (4 of 5 | same run |
 | tower's rim | before). Hinges on W3 and E3 at 92% | |
 | the great | with the anchors the rock must hold | bridges, 3dd0dba1, |
 | arch's east | together at 0.29 MPa (0.46 without; limit | a hand sum |
