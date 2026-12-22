@@ -38,7 +38,7 @@ const NONE = new Hand(), DRIFT = { gone: 0, speed: 0, to: 0 };
 /** whoever holds the buttons just now */
 class Desk {
   hand: Hand = NONE; look = { yaw: 0, pitch: 0 }; talks = 0; t = 0; game: PlayedGame | null = null; playing: Playing | null = null; readonly events: RunEvent[] = []; readonly run: Run<PlayedGame>; readonly visit = new Visit(new City(null), null); private readonly bots = new WeakMap<Playing, { think(): void }>(); private way = 0; private of: Playing | null = null;
-  readonly told = { level: 2, phone: false, line: null, cue() {}, sound() {}, audio: { play() {}, loop() {}, setListener() {} }, talk: (id: string): Playing => { this.talks++; expect(typeof id).toBe('string'); let n = 0; return { hands: 'none', tick: () => (++n > 20 ? 'done' : 'on'), stop() {} }; } } as unknown as Host['told'];
+  readonly told = { level: 2, phone: false, line: null, cue() {}, sound() {}, audio: { play() {}, loop() {}, setListener() {}, update() {} }, talk: (id: string): Playing => { this.talks++; expect(typeof id).toBe('string'); let n = 0; return { hands: 'none', tick: () => (++n > 20 ? 'done' : 'on'), stop() {} }; } } as unknown as Host['told'];
   constructor() {
     const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: PlayedGame; fresh: boolean; other(id: string): PlayedGame | null; tries: number }) => {
       const g = c.place; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, DRIFT); const p = await mission.starts[b.id]({ ...c, game: g } as unknown as Cue); this.game = g; this.playing = p; const tick = p.tick.bind(p); return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && g.lost ? 'lost' as const : is; } });
