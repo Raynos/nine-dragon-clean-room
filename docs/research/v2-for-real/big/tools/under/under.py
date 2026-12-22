@@ -40,6 +40,11 @@ def tubes(at,yw,w,y,d,dd,rn,h=3.7,i=4.6,r=15.):
         em=0 if k<.14 else .7 if k<.26 else 2.4; L_=rn.choice((.9,1.2,1.2)); dress((x,y+h+.05,z),(L_+.1,.05,.14),yw+turn,3,(.30,.30,.29),dist=dd); pipe_=(math.cos(math.radians(yw+turn))*L_/2,-math.sin(math.radians(yw+turn))*L_/2)
         DR.append((2,(x-pipe_[0],y+h-.03,z-pipe_[1]),(x+pipe_[0],y+h-.03,z+pipe_[1]),.03,13 if em else 12,c if em else (.30,.30,.28),em,(),dd,None))      # one in seven is dead, one in eight is failing
         if em: lamp(x,y+h-.35,z,c,i*(1.1 if em>1 else .35),dd,r)
+def sock(at,u,d,y,half,dep,most=3.):
+    """how deep a foot must be let in before the rock behind it is whole: the hill is at least y high under all of a block 2*half wide and dep deep. The rock face is rough, so a foot set at its first touch may have air under a corner"""
+    e=d
+    while e<d+most and min(float(ground(*at(u+a*half,e+dep*b))) for a in (-.92,0,.92) for b in (.04,.5,.96))<y: e+=.1
+    return e
 def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32,shopw=1.,pw=1.5,first_on='rock',open=False,grp=None,mid=True,tm_=.55,lip=None):
     """b: a Bank. lv: street heights. dout: where the outer piers stand. face(s,y): where the rock behind is. style(i,j) picks the bay's front.
     It stands free of the cliff behind it, a slit off, so it can settle. lip: how far behind the foot its own rock begins; in front of that the roof of the street below is its ground"""
@@ -48,7 +53,7 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
         if int(N.rsplit('.',1)[1])%PROP: return
         for e_,u_,s_ in ends:
             u=u_+(.75 if not e_ else -.75); d1=face(s_,y)-df(s_)+.35
-            if d1-D<6: x,z=at(u,(D-.02+d1)/2); add('beam',f'{N}.prop{e_ or ""}',(x,y-.4,z),(d1-D+.02,.5,1.9),yw-90,on=[to,'rock'],mat=3,col=(.20,.12,.09),g=g,dist=dist,pend=to,tm='steel')
+            if d1-D<6: d1=sock(at,u,d1,y-.3,1.2,4.); x,z=at(u,(D-.02+d1)/2); add('beam',f'{N}.prop{e_ or ""}',(x,y-.4,z),(d1-D+.02,.5,1.9),yw-90,on=[to,'rock'],mat=3,col=(.20,.12,.09),g=g,dist=dist,pend=to,tm='steel')
     B1={}; FM1={}
     for i in range(n):
         a=s0+(s1-s0)*i/n; c=s0+(s1-s0)*(i+1)/n; m=(a+c)/2; A=b.at(a,df(a)); C=b.at(c,df(c)); w=math.hypot(C[0]-A[0],C[1]-A[1]); tx,tz=(C[0]-A[0])/w,(C[1]-A[1])/w; yw=math.degrees(math.atan2(-tz,tx)); nx,nz=-tz,tx; mx_,mz_=(A[0]+C[0])/2,(A[1]+C[1])/2
@@ -232,7 +237,7 @@ def portal(tag,k,s0,n,y0,y1,t=2.6,col=STONE,deck=1.2,rib=6.,bolt=True,bm=2.):
     for i in range(n+1):
         yw=bk.yaw(S[i]); d0=front(k,S[i],y0+1)
         for nm,d in (('f',0),('b',9.5)): x,z=bk.at(S[i],d0+d); gy=float(ground(x,z)); add('column',f'{g}.{nm}{i}',(x,(min(gy,y0)+y1-deck-rib)/2,z),(t,y1-deck-rib-min(gy,y0),t),yw,on='rock',col=col,g=g)
-        x,z=bk.at(S[i],d0+(dep-t/2)/2); add('wall',f'{g}.rib{i}.0',(x,y1-deck-rib/2,z),(dep+t/2,rib,1.4),yw+90,on=[f'{g}.f{i}',f'{g}.b{i}'],col=col,g=g,**(dict(tie=k) if bolt else {}))
+        de=dep if not bolt else max(dep,1.+sock(lambda u,d,s=S[i]:bk.at(s+u,d),0,d0+dep-1.,y1-deck-1.5,2.5,8.,12.)-d0); x,z=bk.at(S[i],d0+(de-t/2)/2); add('wall',f'{g}.rib{i}.0',(x,y1-deck-rib/2,z),(de+t/2,rib,1.4),yw+90,on=[f'{g}.f{i}',f'{g}.b{i}'],col=col,g=g,**(dict(tie=k) if bolt else {}))
     for i in range(n):
         (ax,az),(bx,bz)=F[i],F[i+1]; w=math.hypot(bx-ax,bz-az); yw=math.degrees(math.atan2(-(bz-az),bx-ax)); r=math.radians(yw); mx_,mz_=(ax+bx)/2,(az+bz)/2; at=lambda u,d,mx_=mx_,mz_=mz_,r=r:(mx_+u*math.cos(r)+d*math.sin(r),mz_-u*math.sin(r)+d*math.cos(r))
         for nm,d in ((('f',0),('b',9.5)) if bm<3 else (('f',0),('m',4.8),('b',9.5))): x,z=at(0,d); add('beam',f'{g}.{nm}b{i}',(x,y1-deck-bm/2,z),(w,bm,1.5 if bm<3 else 2.),yw,on=[f'{g}.rib{i}.0',f'{g}.rib{i+1}.0'],col=col,g=g)
@@ -280,7 +285,7 @@ def pegs(tag,k,z0,z1,ys,bay=6.,reach=4.6,din=2.5,ends=None):
                
                 wd=min(bay,math.dist(b.at(s-bay/2,d-reach),b.at(s+bay/2,d-reach)),math.dist(b.at(s-bay/2,d),b.at(s+bay/2,d)))-.12
                 for u in (-wd*.36,wd*.36):
-                    e_=bed(at,u,d,y-.62,.5)-d; x,z=at(u,d+(e_+din-reach)/2); m=f'{me}.peg{"a" if u<0 else "b"}'; bm.append(add('beam',m,(x,y-.62,z),(reach+din+e_,.7,.36),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,peg=din,tm='steel')); x0,z0_=at(u,d-.1); x1,z1_=at(u,d-reach*.72); xr,zr=at(u,d+1.4); DR.append((2,(x0,y-4.4,z0_),(x1,y-1.05,z1_),.17,3,(.20,.11,.07),0,(),DD if DD else where(x0,y,z0_),None))
+                    e_=bed(at,u,d,y-.62,.5)-d; x,z=at(u,d+(e_+din-reach)/2); m=f'{me}.peg{"a" if u<0 else "b"}'; bm.append(add('beam',m,(x,y-.62,z),(reach+din+e_,.7,.36),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,peg=din,tm='steel')); f_=sock(at,u,d-.1,y-4.5,.8,3.); x0,z0_=at(u,f_); x1,z1_=at(u,d-reach*.72); xr,zr=at(u,f_+1.5); DR.append((2,(x0,y-4.4,z0_),(x1,y-1.05,z1_),.17,3,(.20,.11,.07),0,(),DD if DD else where(x0,y,z0_),None))
                     add('raker',m+'.prop',((x0+x1)/2,y-2.72,(z0_+z1_)/2),(math.hypot(math.dist((x0,z0_),(x1,z1_)),3.35),.34,.34),yw+90,on='rock',col=(.20,.11,.07),g=me,dist=DD,raw=[dict(kind='beam',mat='steel',anchor=True,**{'from':[x0,y-4.4,z0_],'to':[x1,y-.97,z1_]},size=[.6,.5]),dict(id=f'rock.{m}',group=f'rock.{m}',kind='ground',mat='rock',mid=[xr,y-5.2,zr],size=[1.6,3.,3.],yaw=yw)])
                 x,z=at(0,d-reach/2); rd=add('slab',f'{me}.road',(x,y-.14,z),(wd,.28,reach),yw,on=bm,mat=2,col=(.21,.15,.10),g=me,dist=DD,walk=True,tm='timber'); x,z=at(0,d-reach+.06); dress((x,y+.5,z),(wd,1.,.07),yw,3,(.16,.10,.07),t=3,p=(1.5,0),dist=DD)
                 if rn.random()<.90:

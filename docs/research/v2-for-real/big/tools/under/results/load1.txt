@@ -1,264 +1,152 @@
-city built in 12 s
-   4 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-== d.hum*,d.switch*: 1799 pieces, 2976 blocks, 5127 joints; feet not fully on ground: 0 []; input errors 3 ['d.switch.bb0 is drawn in the same place as d.switch.rib0.0: what they share is counted once', 'd.switch.bb1 is drawn in the same place as d.switch.rib1.0: what they share is counted once', 'd.switch.bb2 is drawn in the sa
-   wind 19.9 and 12.4 MN on the outline (the tester alone would push 227), each surface its own, factor 1.00, not placed 0.0, really pushed 20.2 and 13.9 MN (and 190.2 and 37.6 on the hill itself, which cannot move), load x1
-   fell 5 of 2520 blocks (0.0% by volume), blown 0, rounds 8, repaired tester, 0 s
-   fallen by group: [('d_switchup', 4), ('stub', 1)]
-     r 1 stub.d.switchup.1.3.prop 286 joint sheared | hardly held: sags or swings more than a metre
-     r 3 d.switchup.3.0.arch 31 bent too far | sheared
-     r 4 d.switchup.2.1.prop 131 joint bent too far | hardly held: sags or swings more than a metre
-     r 4 d.switchup.0.1.prop 82 joint pulled apart | lost what held it
+city built in 56 s
+== d.hum*,d.switch*: 1767 pieces, 2944 blocks, 5125 joints; feet not fully on ground: 0 []; input errors 3 ['d.switch.bb0 is drawn in the same place as d.switch.rib0.0: what they share is counted once', 'd.switch.bb1 is drawn in the same place as d.switch.rib1.0: what they share is counted once', 'd.switch.bb2 is drawn in the sa
+   wind 19.9 and 12.3 MN on the outline (the tester alone would push 229), each surface its own, factor 1.00, not placed 0.0, really pushed 20.2 and 13.9 MN (and 192.3 and 46.0 on the hill itself, which cannot move), load x1
+   fell 7 of 2520 blocks (0.0% by volume), blown 0, rounds 9, repaired tester, 2 s
+   fallen by group: [('d_switchup', 7)]
+     r 1 d.switchup.3.0.arch 31 bent too far | sheared
+     r 3 d.switchup.0.1.prop 82 joint pulled apart | lost what held it
+     r 4 d.switchup.3.1.prop 129 joint bent too far | hardly held: sags or swings more than a metre
+     r 4 d.switchup.0.2.prop 4 joint crushed | lost what held it
      r 6 d.switchup.4.1.prop 128 joint bent too far | hardly held: sags or swings more than a metre
+     r 6 d.switchup.3.2.prop 83 joint bent too far | hardly held: sags or swings more than a metre
+     r 7 d.switchup.2.2.prop 84 joint bent too far | hardly held: sags or swings more than a metre
    near misses: 0 []
-   over the working limit (60%): 580 over 100%: 516 [('stub.d.switchup.1.3.prop', 286, 'joint sheared'), ('d.humm0.3.8.needlea', 135, 'sliding away'), ('grout.d.humm0.3.8.needlea', 135, 'sliding away'), ('d.humm0.3.8.struta', 135, 'sliding away'), ('pad.d.humm0.3.8a', 135, 'sliding away')]
-   13 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.fou0.1.4.prop1 should be cast to cliff.d.fou0.1.4.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fou1.2.4.prop1 should be cast to cliff.d.fou1.2.4.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.last.1.2.prop should be cast to cliff.d.last.1.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.last.2.2.prop should be cast to cliff.d.last.2.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.last.2.2.prop1 should be cast to cliff.d.last.2.2.prop1~* and touches none of them
-   NOT TOUCHING: d.hearth.rib0.0 should be cast to cliff.d.hearth.rib0~* and touches none of them
-   NOT TOUCHING: d.hearth.rib1.0 should be cast to cliff.d.hearth.rib1~* and touches none of them
-   NOT TOUCHING: d.hearth.rib2.0 should be cast to cliff.d.hearth.rib2~* and touches none of them
-   NOT TOUCHING: d.hearth.rib3.0 should be cast to cliff.d.hearth.rib3~* and touches none of them
-== d.fou*,d.hearth*: 2374 pieces, 3762 blocks, 6074 joints; feet not fully on ground: 0 []; input errors 13 ['pad.d.fouu2.1.0b is drawn in the same place as d.foum2.1.7.needleb: what they share is counted once', 'pad.d.fouu3.1.0a is drawn in the same place as d.foum3.1.7.needlea: what they share is counted once', 'pad.d.fouu3.1.
-   wind 32.0 and 24.2 MN on the outline (the tester alone would push 218), each surface its own, factor 1.00, not placed 0.0, really pushed 32.5 and 26.1 MN (and 170.3 and 114.9 on the hill itself, which cannot move), load x1
-   fell 20 of 3051 blocks (0.1% by volume), blown 0, rounds 7, repaired tester, 1 s
-   fallen by group: [('d_fou0', 7), ('stub', 6), ('d_last', 6), ('d_fou1', 1)]
-     r 1 d.fou1.2.4.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 1 d.last.2.2.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 1 stub.d.fou1.2.4.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 1 stub.d.last.2.2.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 1 stub.d.last.1.2.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 1 stub.d.last.2.2.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 1 stub.d.fou0.1.4.prop1 2 sheared | hardly held: sags or swings more than a metre
-     r 1 d.fou0.1.4.prop1 0 joint sheared | hardly held: sags or swings more than a metre
-     r 3 d.fou0.1.3.prop 151 joint pulled apart | lost what held it
-     r 3 d.fou0.1.2.prop 131 joint pulled apart | lost what held it
-     r 3 d.fou0.1.3.prop1 127 joint pulled apart | lost what held it
-     r 4 stub.d.last.0.2.prop 250 joint bent too far | hardly held: sags or swings more than a metre
-     r 4 d.fou0.1.4.prop 69 joint pulled apart | lost what held it
-     r 4 d.last.0.2.prop 1 joint crushed | hardly held: sags or swings more than a metre
+   over the working limit (60%): 574 over 100%: 514 [('d.humm0.3.8.needlea', 135, 'sliding away'), ('grout.d.humm0.3.8.needlea', 135, 'sliding away'), ('d.humm0.3.8.struta', 135, 'sliding away'), ('pad.d.humm0.3.8a', 135, 'sliding away'), ('d.humm0.3.8.needleb', 135, 'sliding away')]
+   2 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+== d.fou*,d.hearth*: 2286 pieces, 3678 blocks, 6093 joints; feet not fully on ground: 0 []; input errors 4 ['pad.d.fouu2.1.0b is drawn in the same place as d.foum2.1.7.needleb: what they share is counted once', 'pad.d.fouu3.1.0a is drawn in the same place as d.foum3.1.7.needlea: what they share is counted once', 'pad.d.fouu3.1.0
+   wind 32.0 and 24.2 MN on the outline (the tester alone would push 228), each surface its own, factor 1.00, not placed 0.0, really pushed 32.5 and 26.1 MN (and 180.3 and 123.6 on the hill itself, which cannot move), load x1
+   fell 10 of 3055 blocks (0.1% by volume), blown 0, rounds 9, repaired tester, 2 s
+   fallen by group: [('d_last', 5), ('d_fou0', 4), ('d_hearth', 1)]
+     r 2 d.fou0.1.3.prop 157 joint pulled apart | lost what held it
+     r 2 d.fou0.1.4.prop 133 joint pulled apart | lost what held it
+     r 2 d.fou0.1.2.prop 126 joint pulled apart | lost what held it
+     r 4 d.fou0.1.1.prop 70 joint pulled apart | lost what held it
+     r 5 d.last.1.1.prop 89 joint bent too far | hardly held: sags or swings more than a metre
+     r 5 d.last.0.1.prop 61 joint pulled apart | lost what held it
+     r 6 d.last.2.1.prop 96 joint bent too far | hardly held: sags or swings more than a metre
+     r 6 d.hearth.bb1 96 joint punched through | sheared
+     r 7 d.last.2.1.prop1 51 joint pulled apart | lost what held it
+     r 8 d.last.2.2.prop 55 joint bent too far | hardly held: sags or swings more than a metre
    near misses: 0 []
-   over the working limit (60%): 587 over 100%: 417 [('d.foum3.1.7.deck', 1316, 'joint sheared'), ('d.fouu3.1.0.struta', 1316, 'joint sheared'), ('d.fouu3.1.0.strutb', 1305, 'joint sheared'), ('d.fou1.2.4.prop1', 911, 'swaying over under its own weight'), ('d.last.2.2.prop1', 911, 'swaying over under its own weight')]
-   36 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.fos0.0.1.prop should be cast to cliff.d.fos0.0.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.0.2.prop should be cast to cliff.d.fos0.0.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.0.6.prop should be cast to cliff.d.fos0.0.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.1.1.prop should be cast to cliff.d.fos0.1.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.1.6.prop should be cast to cliff.d.fos0.1.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.2.6.prop should be cast to cliff.d.fos0.2.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.1.prop should be cast to cliff.d.fos0.6.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.1.prop1 should be cast to cliff.d.fos0.6.1.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.2.prop should be cast to cliff.d.fos0.6.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.2.prop1 should be cast to cliff.d.fos0.6.2.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.3.prop should be cast to cliff.d.fos0.6.3.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos0.6.6.prop1 should be cast to cliff.d.fos0.6.6.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.0.1.prop should be cast to cliff.d.fos1.0.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.0.2.prop should be cast to cliff.d.fos1.0.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.0.6.prop should be cast to cliff.d.fos1.0.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.3.1.prop1 should be cast to cliff.d.fos1.3.1.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.3.2.prop1 should be cast to cliff.d.fos1.3.2.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.3.3.prop1 should be cast to cliff.d.fos1.3.3.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.3.6.prop should be cast to cliff.d.fos1.3.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.fos1.3.6.prop1 should be cast to cliff.d.fos1.3.6.prop1~* and touches none of them
-== d.fos*: 3275 pieces, 4924 blocks, 8341 joints; feet not fully on ground: 2 [('d.fos1.3.0.wall1', -186.0, -240.0, -186.0), ('d.fos1.3.0.mid', -186.0, -240.0, -186.0)]; input errors 20 ['stub.d.fos0.0.1.prop should be cast to cliff.d.fos0.0.1.prop~* and touches none of them', 'stub.d.fos0.0.2.prop should be cast to cliff.d.fos0
-   wind 31.2 and 10.5 MN on the outline (the tester alone would push 334), each surface its own, factor 1.00, not placed 0.0, really pushed 31.6 and 13.2 MN (and 276.9 and 61.7 on the hill itself, which cannot move), load x1
-   fell 456 of 3841 blocks (23.6% by volume), blown 0, rounds 18, repaired tester, 2 s
-   fallen by group: [('prop', 70), ('wall', 30), ('pier', 30), ('floor', 24), ('street', 24), ('mid', 24), ('homesa', 23), ('homesb', 23)]
-     r 0 d.fos0.0.6.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.fos0.6.6.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.0.6.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.6.6.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.fos0.6.2.prop1 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.fos1.0.1.prop 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.fos1.0.2.prop 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.6.2.prop1 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos1.0.1.prop 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos1.0.2.prop 910 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.1.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.1.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.2.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.fos0.6.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
+   over the working limit (60%): 596 over 100%: 411 [('d.foum3.1.7.deck', 1317, 'joint sheared'), ('d.fouu3.1.0.struta', 1317, 'joint sheared'), ('d.fouu3.1.0.strutb', 1306, 'joint sheared'), ('d.fou1.0.3.floor', 295, 'joint sheared'), ('d.fou1.1.3.prop', 295, 'joint sheared')]
+   11 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+== d.fos*: 3075 pieces, 4724 blocks, 8360 joints; feet not fully on ground: 2 [('d.fos1.3.0.wall1', -186.0, -240.0, -186.0), ('d.fos1.3.0.mid', -186.0, -240.0, -186.0)]; input errors 0 []; 0 asked-for gaps were gaps already, 340 leanings on the rock of another foot taken away
+   wind 31.2 and 10.5 MN on the outline (the tester alone would push 340), each surface its own, factor 1.00, not placed 0.0, really pushed 31.6 and 13.2 MN (and 282.9 and 62.2 on the hill itself, which cannot move), load x1
+   fell 417 of 3841 blocks (23.3% by volume), blown 0, rounds 28, repaired tester, 7 s
+   fallen by group: [('prop', 33), ('pier', 30), ('wall', 29), ('floor', 24), ('street', 24), ('mid', 23), ('homesa', 23), ('homesb', 23)]
+     r 1 d.fos1.3.0.floor 900 pressure under its edge | sheared
+     r 1 d.fos1.3.1.street 177 sheared | sheared
+     r 1 d.fos1.2.1.street 138 sheared | sheared
+     r 2 d.fos1.2.3.floor 74 sheared | snaps: too long or too thin for its load
+     r 2 d.fos1.3.0.homesa 31 joint bent too far | hardly held: sags or swings more than a metre
+     r 2 d.fos1.3.0.homesb 24 tipping over | lost what held it
+     r 3 d.fos1.3.1.floor 124 joint punched through | snaps: too long or too thin for its load
+     r 3 d.fos1.3.3.floor 43 joint pulled apart | snaps: too long or too thin for its load
+     r 4 d.fos1.3.1.prop1 94 joint pulled apart | lost what held it
+     r 4 d.fos1.3.2.floor 69 sheared | sheared
+     r 4 d.fos1.2.2.floor 68 sheared | sheared
+     r 4 d.fos1.2.5.floor 67 joint bent too far | sheared
+     r 4 d.fos1.2.4.floor 65 joint bent too far | sheared
+     r 4 d.fos1.2.top 45 joint bent too far | sheared
    near misses: 0 []
-   over the working limit (60%): 472 over 100%: 374 [('d.fos0.0.6.prop', 911, 'swaying over under its own weight'), ('d.fos0.6.6.prop1', 911, 'swaying over under its own weight'), ('stub.d.fos0.0.6.prop', 911, 'swaying over under its own weight'), ('stub.d.fos0.6.6.prop1', 911, 'swaying over under its own weight'), ('d.fos0.6.2.
-   25 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.temb0.0.4.prop should be cast to cliff.d.temb0.0.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.temb0.1.4.prop should be cast to cliff.d.temb0.1.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.temb0.2.4.prop should be cast to cliff.d.temb0.2.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.temb0.3.4.prop should be cast to cliff.d.temb0.3.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.temb0.4.4.prop should be cast to cliff.d.temb0.4.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.temb0.5.4.prop should be cast to cliff.d.temb0.5.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.tem0.1.7.prop should be cast to cliff.d.tem0.1.7.prop~* and touches none of them
-   NOT TOUCHING: stub.d.tem0.1.7.prop1 should be cast to cliff.d.tem0.1.7.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.courtup0.0.4.prop should be cast to cliff.d.courtup0.0.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.courtup0.2.4.prop should be cast to cliff.d.courtup0.2.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.courtup0.3.4.prop should be cast to cliff.d.courtup0.3.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.courtup0.5.4.prop should be cast to cliff.d.courtup0.5.4.prop~* and touches none of them
-   NOT TOUCHING: stub.d.courtup0.5.4.prop1 should be cast to cliff.d.courtup0.5.4.prop1~* and touches none of them
-== d.tem*,d.court*,d.kit*,d.line*: 2792 pieces, 4497 blocks, 9214 joints; feet not fully on ground: 0 []; input errors 69 ['d.kit0.4.0.fw1.0 is drawn in the same place as d.kit1.0.0.fw.0: what they share is counted once', 'd.kit1.0.0.fw.0 is drawn in the same place as d.kit0.4.0.fw1.0: what they share is counted once', 'd.kit0.4
-   wind 55.8 and 41.4 MN on the outline (the tester alone would push 441), each surface its own, factor 1.00, not placed 0.0, really pushed 56.8 and 42.8 MN (and 322.5 and 323.1 on the hill itself, which cannot move), load x1
-   fell 703 of 3631 blocks (14.5% by volume), blown 0, rounds 66, repaired tester, 5 s
-   fallen by group: [('d_temn0', 258), ('d_tem0', 163), ('stub', 22), ('d_courtup0', 18), ('d_temb0', 13), ('d_kit0', 4), ('d_kit1', 3)]
-     r 0 d.temb0.0.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.temb0.1.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.temb0.2.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.temb0.3.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.temb0.4.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.tem0.1.7.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.courtup0.0.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.courtup0.5.4.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.temb0.0.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.temb0.1.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.temb0.2.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.temb0.3.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.temb0.4.4.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.tem0.1.7.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
+   over the working limit (60%): 457 over 100%: 355 [('d.fos1.3.0.floor', 900, 'pressure under its edge'), ('d.fos1.3.1.street', 177, 'sheared'), ('d.fos0.2.top', 148, 'joint sheared'), ('d.fos0.3.6.prop', 148, 'joint sheared'), ('d.fos0.0.5.floor', 139, 'joint sheared')]
+   3 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+== d.tem*,d.court*,d.kit*,d.line*: 2616 pieces, 4321 blocks, 9202 joints; feet not fully on ground: 0 []; input errors 56 ['d.kit0.4.0.fw1.0 is drawn in the same place as d.kit1.0.0.fw.0: what they share is counted once', 'd.kit1.0.0.fw.0 is drawn in the same place as d.kit0.4.0.fw1.0: what they share is counted once', 'd.kit0.4
+   wind 55.8 and 41.4 MN on the outline (the tester alone would push 464), each surface its own, factor 1.00, not placed 0.0, really pushed 56.8 and 42.9 MN (and 323.7 and 346.2 on the hill itself, which cannot move), load x1
+   fell 1481 of 3631 blocks (25.2% by volume), blown 0, rounds 129, repaired tester, 20 s
+   fallen by group: [('d_temn0', 301), ('d_kit0', 271), ('d_tem0', 162), ('d_temn1', 83), ('pad', 21), ('grout', 18), ('stub', 17), ('d_kit1', 15)]
+     r 1 d.temn0.0.2.mid 186 joint punched through | snaps: too long or too thin for its load
+     r 1 d.temn0.2.6.prop 147 joint pulled apart | lost what held it
+     r 1 d.temn0.2.5.prop 143 joint pulled apart | lost what held it
+     r 1 d.temn0.2.4.prop 132 joint pulled apart | lost what held it
+     r 1 d.temn0.2.6.prop1 128 joint pulled apart | lost what held it
+     r 1 d.temn0.2.5.prop1 110 joint pulled apart | hardly held: sags or swings more than a metre
+     r 1 d.temn0.2.3.street 60 sheared | sheared
+     r 1 d.temn0.1.3.street 52 sheared | sheared
+     r 2 d.temn0.2.7.prop 89 joint pulled apart | lost what held it
+     r 2 d.temn0.2.3.prop 76 joint pulled apart | lost what held it
+     r 2 d.temn0.2.7.prop1 67 joint pulled apart | hardly held: sags or swings more than a metre
+     r 2 d.temn0.2.3.prop1 50 joint pulled apart | lost what held it
+     r 2 d.temn0.0.3.street 47 sheared | sheared
+     r 3 d.kit1.1.6.prop 533 joint sheared | hardly held: sags or swings more than a metre
    near misses: 0 []
-   over the working limit (60%): 359 over 100%: 263 [('d.line0.raft-1', 3194, 'joint sheared'), ('d.line1.pass1', 3194, 'joint sheared'), ('d.line0.pod-1', 1296, 'joint sheared'), ('d.line1.foot1', 1296, 'joint sheared'), ('d.temb0.0.4.prop', 911, 'swaying over under its own weight')]
-   16 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.red0.0.5.prop should be cast to cliff.d.red0.0.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.red0.1.5.prop should be cast to cliff.d.red0.1.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.red1.0.5.prop should be cast to cliff.d.red1.0.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.red1.1.5.prop should be cast to cliff.d.red1.1.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.red1.2.5.prop should be cast to cliff.d.red1.2.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.red1.2.5.prop1 should be cast to cliff.d.red1.2.5.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.redm0.0.7.prop should be cast to cliff.d.redm0.0.7.prop~* and touches none of them
-   NOT TOUCHING: stub.d.redm0.1.7.prop should be cast to cliff.d.redm0.1.7.prop~* and touches none of them
-== d.red*,d.terrace*: 979 pieces, 1339 blocks, 2492 joints; feet not fully on ground: 0 []; input errors 10 ['d.red1.1.0.arch is drawn in the same place as d.red1.0.0.arch: what they share is counted once', 'd.red1.1.1.arch is drawn in the same place as d.red1.0.1.arch: what they share is counted once', 'stub.d.red0.0.5.prop sho
-   wind 18.6 and 18.8 MN on the outline (the tester alone would push 143), each surface its own, factor 1.00, not placed 0.0, really pushed 18.9 and 19.2 MN (and 107.8 and 108.7 on the hill itself, which cannot move), load x1
-   fell 302 of 959 blocks (23.4% by volume), blown 0, rounds 22, repaired tester, 1 s
-   fallen by group: [('d_redm0', 196), ('stub', 10), ('d_red0', 5), ('d_red1', 2)]
-     r 0 d.red0.0.5.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.red1.0.5.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.red1.2.5.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.red0.0.5.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.red1.0.5.prop 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.red1.2.5.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.red0.1.5.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.red1.1.5.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.red1.2.5.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.redm0.1.7.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.redm0.0.7.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 d.redm0.0.7.prop 0 joint sheared | hardly held: sags or swings more than a metre
-     r 2 d.redm0.0.2.floor 70 joint bent too far | sheared
-     r 2 d.redm0.0.1.homesb 61 joint sheared | sheared
+   over the working limit (60%): 347 over 100%: 240 [('d.line0.raft-1', 3208, 'joint sheared'), ('d.line1.pass1', 3208, 'joint sheared'), ('d.line0.pod-1', 1311, 'joint sheared'), ('d.line1.foot1', 1311, 'joint sheared'), ('d.line1.foot-1', 900, 'pressure under its edge')]
+   6 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+== d.red*,d.terrace*: 899 pieces, 1259 blocks, 2503 joints; feet not fully on ground: 0 []; input errors 2 ['d.red1.1.0.arch is drawn in the same place as d.red1.0.0.arch: what they share is counted once', 'd.red1.1.1.arch is drawn in the same place as d.red1.0.1.arch: what they share is counted once']; 0 asked-for gaps were gap
+   wind 18.6 and 18.8 MN on the outline (the tester alone would push 151), each surface its own, factor 1.00, not placed 0.0, really pushed 18.9 and 19.2 MN (and 109.0 and 116.8 on the hill itself, which cannot move), load x1
+   fell 294 of 959 blocks (23.4% by volume), blown 0, rounds 16, repaired tester, 1 s
+   fallen by group: [('d_redm0', 191), ('stub', 8), ('d_red0', 6)]
+     r 1 d.redm0.0.2.floor 71 joint bent too far | sheared
+     r 1 d.redm0.0.1.homesb 61 joint sheared | sheared
+     r 1 d.redm0.1.2.floor 26 sheared | sheared
+     r 2 d.red0.1.4.prop 575 joint sheared | lost what held it
+     r 2 d.red0.1.3.prop 488 joint sheared | lost what held it
+     r 2 d.redm0.0.1.mid 210 joint punched through | lost what held it
+     r 2 d.redm0.1.1.mid 196 joint punched through | lost what held it
+     r 2 d.redm0.1.2.prop 71 joint bent too far | hardly held: sags or swings more than a metre
+     r 2 d.redm0.1.1.wall 61 joint sheared | snaps: too long or too thin for its load
+     r 2 d.red0.1.4.prop1 44 joint pulled apart | lost what held it
+     r 2 d.redm0.0.3.street 30 sheared | sheared
+     r 2 d.redm0.0.2.street 26 sheared | sheared
+     r 2 d.redm0.1.2.street 26 joint sheared | sheared
+     r 2 d.redm0.1.4.street 26 sheared | sheared
    near misses: 0 []
-   over the working limit (60%): 48 over 100%: 34 [('d.red0.0.5.prop', 911, 'swaying over under its own weight'), ('d.red1.0.5.prop', 911, 'swaying over under its own weight'), ('d.red1.2.5.prop1', 911, 'swaying over under its own weight'), ('stub.d.red0.0.5.prop', 911, 'swaying over under its own weight'), ('stub.d.red1.0.5.pro
-   15 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.spa0.0.1.prop should be cast to cliff.d.spa0.0.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.0.2.prop should be cast to cliff.d.spa0.0.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.1.1.prop should be cast to cliff.d.spa0.1.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.1.2.prop should be cast to cliff.d.spa0.1.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.6.1.prop should be cast to cliff.d.spa0.6.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.6.1.prop1 should be cast to cliff.d.spa0.6.1.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.spa0.6.2.prop1 should be cast to cliff.d.spa0.6.2.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.spa1.0.5.prop should be cast to cliff.d.spa1.0.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa1.1.5.prop should be cast to cliff.d.spa1.1.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa1.4.5.prop should be cast to cliff.d.spa1.4.5.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spa1.4.5.prop1 should be cast to cliff.d.spa1.4.5.prop1~* and touches none of them
-== d.spa*: 3604 pieces, 5567 blocks, 9319 joints; feet not fully on ground: 0 []; input errors 11 ['stub.d.spa0.0.1.prop should be cast to cliff.d.spa0.0.1.prop~* and touches none of them', 'stub.d.spa0.0.2.prop should be cast to cliff.d.spa0.0.2.prop~* and touches none of them', 'stub.d.spa0.1.1.prop should be cast to cliff.d.s
-   wind 40.0 and 21.1 MN on the outline (the tester alone would push 376), each surface its own, factor 1.00, not placed 0.0, really pushed 40.7 and 23.8 MN (and 309.6 and 124.7 on the hill itself, which cannot move), load x1
-   fell 25 of 4526 blocks (0.1% by volume), blown 0, rounds 23, repaired tester, 1 s
-   fallen by group: [('prop', 25)]
-     r 0 stub.d.spa0.1.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.1.2.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.6.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.0.1.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.0.2.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.6.1.prop1 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa0.6.2.prop1 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa1.0.5.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa1.1.5.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa1.4.5.prop 2 sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spa1.4.5.prop1 2 sheared | hardly held: sags or swings more than a metre
-     r 0 d.spa0.0.1.prop 0 joint sheared | hardly held: sags or swings more than a metre
-     r 0 d.spa0.0.2.prop 0 joint sheared | hardly held: sags or swings more than a metre
-     r 0 d.spa0.6.1.prop1 0 joint sheared | hardly held: sags or swings more than a metre
+   over the working limit (60%): 42 over 100%: 24 [('d.red0.0.4.floor', 575, 'joint sheared'), ('d.red0.1.4.prop', 575, 'joint sheared'), ('d.red0.0.3.floor', 488, 'joint sheared'), ('d.red0.1.3.prop', 488, 'joint sheared'), ('d.red0.0.2.floor', 362, 'joint sheared')]
+   2 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+== d.spa*: 3500 pieces, 5463 blocks, 9330 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 269 leanings on the rock of another foot taken away
+   wind 40.0 and 21.1 MN on the outline (the tester alone would push 385), each surface its own, factor 1.00, not placed 0.0, really pushed 40.7 and 23.8 MN (and 319.1 and 137.6 on the hill itself, which cannot move), load x1
+   fell 6 of 4526 blocks (0.0% by volume), blown 0, rounds 8, repaired tester, 2 s
+   fallen by group: [('prop', 6)]
+     r 2 d.spa1.4.3.prop 1183 joint sheared | hardly held: sags or swings more than a metre
+     r 2 d.spa1.4.4.prop1 88 joint pulled apart | lost what held it
+     r 2 d.spa1.4.4.prop 76 joint pulled apart | lost what held it
+     r 2 d.spa1.4.3.prop1 66 joint pulled apart | lost what held it
+     r 3 d.spa1.4.2.prop 711 joint sheared | lost what held it
+     r 3 d.spa1.4.2.prop1 72 joint pulled apart | lost what held it
    near misses: 0 []
-   over the working limit (60%): 447 over 100%: 327 [('d.spa1.3.3.floor', 1198, 'joint sheared'), ('d.spa1.4.3.prop', 1198, 'joint sheared'), ('d.spa1.3.2.floor', 713, 'joint sheared'), ('d.spa1.4.2.prop', 713, 'joint sheared'), ('d.spa0.5.1.floor', 566, 'joint sheared')]
-   15 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-   NOT TOUCHING: stub.d.spr0.0.1.prop should be cast to cliff.d.spr0.0.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.0.2.prop should be cast to cliff.d.spr0.0.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.0.6.prop should be cast to cliff.d.spr0.0.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.2.1.prop should be cast to cliff.d.spr0.2.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.2.6.prop should be cast to cliff.d.spr0.2.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.3.1.prop should be cast to cliff.d.spr0.3.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.3.2.prop should be cast to cliff.d.spr0.3.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.3.6.prop should be cast to cliff.d.spr0.3.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.4.1.prop should be cast to cliff.d.spr0.4.1.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.4.2.prop should be cast to cliff.d.spr0.4.2.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr0.4.3.prop should be cast to cliff.d.spr0.4.3.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr1.1.6.prop should be cast to cliff.d.spr1.1.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr1.2.1.prop1 should be cast to cliff.d.spr1.2.1.prop1~* and touches none of them
-   NOT TOUCHING: stub.d.spr1.2.6.prop should be cast to cliff.d.spr1.2.6.prop~* and touches none of them
-   NOT TOUCHING: stub.d.spr1.2.6.prop1 should be cast to cliff.d.spr1.2.6.prop1~* and touches none of them
-== d.spr*: 2377 pieces, 3500 blocks, 5953 joints; feet not fully on ground: 0 []; input errors 15 ['stub.d.spr0.0.1.prop should be cast to cliff.d.spr0.0.1.prop~* and touches none of them', 'stub.d.spr0.0.2.prop should be cast to cliff.d.spr0.0.2.prop~* and touches none of them', 'stub.d.spr0.0.6.prop should be cast to cliff.d.s
-   wind 23.1 and 9.4 MN on the outline (the tester alone would push 221), each surface its own, factor 1.00, not placed 0.0, really pushed 23.3 and 11.1 MN (and 182.8 and 78.8 on the hill itself, which cannot move), load x1
-   fell 729 of 2784 blocks (45.2% by volume), blown 0, rounds 33, repaired tester, 2 s
-   fallen by group: [('bracket', 90), ('prop', 74), ('wall', 42), ('floor', 36), ('street', 36), ('mid', 36), ('homesa', 36), ('homesb', 36)]
-     r 0 d.spr1.2.6.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr1.2.6.prop1 911 swaying over under its own weight | hardly held: sags or swings more than a metre
-     r 0 d.spru0.0.5.home-4 134 joint bent too far | snaps: too long or too thin for its load
-     r 0 stub.d.spr0.2.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.2.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.3.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.3.2.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.3.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.4.1.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.4.2.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.4.3.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr1.1.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr1.2.6.prop 2 joint sheared | hardly held: sags or swings more than a metre
-     r 0 stub.d.spr0.0.1.prop 2 sheared | hardly held: sags or swings more than a metre
+   over the working limit (60%): 446 over 100%: 321 [('d.spa1.3.3.floor', 1183, 'joint sheared'), ('d.spa1.4.3.prop', 1183, 'joint sheared'), ('d.spa1.3.2.floor', 711, 'joint sheared'), ('d.spa1.4.2.prop', 711, 'joint sheared'), ('d.spa1.2.1.floor', 313, 'joint sheared')]
+== d.spr*: 2257 pieces, 3380 blocks, 5968 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 250 leanings on the rock of another foot taken away
+   wind 23.1 and 9.4 MN on the outline (the tester alone would push 220), each surface its own, factor 1.00, not placed 0.0, really pushed 23.3 and 11.2 MN (and 182.1 and 78.2 on the hill itself, which cannot move), load x1
+   fell 404 of 2784 blocks (25.7% by volume), blown 0, rounds 28, repaired tester, 3 s
+   fallen by group: [('prop', 56), ('bracket', 36), ('homesb', 27), ('homesa', 24), ('street', 23), ('floor', 22), ('mid', 21), ('wall', 20)]
+     r 0 d.spru0.0.5.home-4 135 joint bent too far | snaps: too long or too thin for its load
+     r 1 d.spru0.0.1.home-4 157 joint sheared | snaps: too long or too thin for its load
+     r 1 d.spr0.5.1.floor 123 joint punched through | snaps: too long or too thin for its load
+     r 1 d.spr0.4.1.floor 104 joint punched through | snaps: too long or too thin for its load
+     r 1 d.spr0.3.1.floor 100 joint punched through | snaps: too long or too thin for its load
+     r 1 d.spr0.4.2.floor 56 joint bent too far | snaps: too long or too thin for its load
+     r 1 d.spr0.3.2.floor 38 sheared | snaps: too long or too thin for its load
+     r 1 d.spr0.5.2.floor 36 sheared | snaps: too long or too thin for its load
+     r 2 d.spr0.5.2.prop 56 joint bent too far | hardly held: sags or swings more than a metre
+     r 2 d.spr0.4.2.prop 35 joint bent too far | hardly held: sags or swings more than a metre
+     r 2 d.spr0.3.1.homesa 26 tipping over | lost what held it
+     r 2 d.spr0.3.2.homesa 26 tipping over | hardly held: sags or swings more than a metre
+     r 2 d.spr0.4.1.prop 26 tipping over | hardly held: sags or swings more than a metre
+     r 2 d.spr0.4.1.homesa 26 tipping over | lost what held it
    near misses: 0 []
-   over the working limit (60%): 264 over 100%: 181 [('d.spr1.2.6.prop1', 911, 'swaying over under its own weight'), ('stub.d.spr1.2.6.prop1', 911, 'swaying over under its own weight'), ('d.spr1.1.top', 568, 'joint sheared'), ('d.spr1.2.6.prop', 568, 'joint sheared'), ('d.spr1.0.top', 564, 'joint sheared')]
-   63 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
+   over the working limit (60%): 263 over 100%: 179 [('d.spr1.1.4.floor', 228, 'joint sheared'), ('d.spr1.2.4.prop', 228, 'joint sheared'), ('d.spr1.1.5.floor', 226, 'joint sheared'), ('d.spr1.2.5.prop', 226, 'joint sheared'), ('d.spr1.0.top', 221, 'joint sheared')]
    NOT TESTED: 21 posts of rock go down through the buried hall: ['rock:d.cofq0.0.0.street:10', 'rock:d.cofq0.0.0.street:13', 'rock:d.cofq0.0.0.street:16', 'rock:d.cofq0.0.0.fp.0:23', 'rock:d.cofq0.1.0.street:35', 'rock:d.cofq0.1.0.street:38']
-== d.cof*: 3462 pieces, 3523 blocks, 3201 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 239 leanings on the rock of another foot taken away
-   wind 15.0 and 9.4 MN on the outline (the tester alone would push 77), each surface its own, factor 1.00, not placed 0.0, really pushed 15.1 and 16.0 MN (and 43.6 and 49.4 on the hill itself, which cannot move), load x1
-   fell 881 of 2140 blocks (31.3% by volume), blown 0, rounds 33, repaired tester, 1 s
-   fallen by group: [('prop', 221), ('pega', 151), ('pegb', 142), ('boxa', 131), ('boxb', 125), ('road', 111)]
-     r 1 d.coffin.0.6.pegb 170 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.0.6.pega 170 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.0.5.pega 169 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.0.5.pegb 169 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.9.pega 137 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.9.pegb 137 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.5.pega 136 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.5.pegb 136 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.7.pega 136 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.7.pegb 136 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.8.pega 134 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.9.8.pegb 134 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.0.9.pega 121 joint bent too far | hardly held: sags or swings more than a metre
-     r 1 d.coffin.0.9.pegb 121 joint bent too far | hardly held: sags or swings more than a metre
+== d.cof*: 3099 pieces, 3160 blocks, 3259 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 239 leanings on the rock of another foot taken away
+   wind 15.0 and 9.4 MN on the outline (the tester alone would push 78), each surface its own, factor 1.00, not placed 0.0, really pushed 15.2 and 16.1 MN (and 43.6 and 50.0 on the hill itself, which cannot move), load x1
+   fell 0 of 2140 blocks (0.0% by volume), blown 0, rounds 1, repaired tester, 0 s
+   fallen by group: []
    near misses: 0 []
-   over the working limit (60%): 401 over 100%: 60 [('d.coffin.6.18.pegb.prop', 520, 'joint sheared'), ('d.coffin.4.20.pegb.prop', 512, 'joint sheared'), ('d.coffin.0.12.pega.prop', 467, 'joint sheared'), ('d.coffin.2.24.pegb.prop', 220, 'joint sheared'), ('d.coffin.6.20.road', 184, 'joint pulled apart')]
-   91 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-== d.hut*,d.slot*: 1884 pieces, 1884 blocks, 1361 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 0 leanings on the rock of another foot taken away
-   wind 6.5 and 7.7 MN on the outline (the tester alone would push 26), each surface its own, factor 1.00, not placed 0.0, really pushed 6.8 and 9.4 MN (and 10.7 and 12.1 on the hill itself, which cannot move), load x1
-   fell 308 of 1001 blocks (39.3% by volume), blown 0, rounds 21, repaired tester, 0 s
-   fallen by group: [('d_slot2', 65), ('d_slot13', 48), ('d_slot6', 44), ('d_slot4', 43), ('d_slot11', 39), ('d_slot5', 27), ('d_slot7', 21), ('grout', 15)]
-     r 2 d.slot4.0.1.pegb 156 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot4.0.1.pega 156 joint bent too far | hardly held: sags or swings more than a metre
+   over the working limit (60%): 415 over 100%: 0 [('d.coffin.4.20.road', 90, 'joint pulled apart'), ('d.coffin.7.25.road', 89, 'joint pulled apart'), ('d.coffin.8.25.road', 85, 'joint pulled apart'), ('d.coffin.11.17.pega.prop', 84, 'joint sheared'), ('d.coffin.8.13.pega.prop', 83, 'joint sheared')]
+== d.hut*,d.slot*: 1425 pieces, 1425 blocks, 1432 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 0 leanings on the rock of another foot taken away
+   wind 6.6 and 7.8 MN on the outline (the tester alone would push 26), each surface its own, factor 1.00, not placed 0.0, really pushed 6.8 and 9.6 MN (and 10.9 and 12.7 on the hill itself, which cannot move), load x1
+   fell 6 of 1001 blocks (0.6% by volume), blown 0, rounds 4, repaired tester, 0 s
+   fallen by group: [('d_slot12', 6)]
      r 2 d.slot12.3.1.boxb0 154 joint bent too far | snaps: too long or too thin for its load
-     r 2 d.slot5.0.0.pegb 145 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot5.0.0.pega 145 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot5.0.1.pegb 140 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot5.0.1.pega 140 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot4.0.0.pega 139 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot4.0.0.pegb 139 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot5.1.1.pega 130 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot5.1.1.pegb 129 joint bent too far | hardly held: sags or swings more than a metre
+     r 2 d.slot12.1.1.boxb0 148 joint bent too far | snaps: too long or too thin for its load
      r 2 d.slot12.2.1.boxb0 126 joint bent too far | snaps: too long or too thin for its load
-     r 2 d.slot6.2.1.pegb 122 joint bent too far | hardly held: sags or swings more than a metre
-     r 2 d.slot6.2.1.pega 121 joint bent too far | hardly held: sags or swings more than a metre
+     r 3 d.slot12.1.1.boxb1 52 joint bent too far | lost what held it
+     r 3 d.slot12.3.1.boxb1 47 joint bent too far | lost what held it
+     r 3 d.slot12.2.1.boxb1 40 joint sheared | lost what held it
    near misses: 0 []
-   over the working limit (60%): 250 over 100%: 97 [('grout.d.slot12.2.0.pegb', 10000, 'joint sheared'), ('d.slot12.2.1.boxa0', 10000, 'joint sheared'), ('grout.d.slot12.1.0.pegb', 10000, 'joint sheared'), ('d.slot12.1.1.boxa0', 10000, 'joint sheared'), ('grout.d.slot12.3.0.pegb', 1379, 'joint sheared')]
+   over the working limit (60%): 146 over 100%: 39 [('grout.d.slot12.2.0.pegb', 10000, 'joint sheared'), ('d.slot12.2.1.boxa0', 10000, 'joint sheared'), ('grout.d.slot12.1.0.pegb', 10000, 'joint sheared'), ('d.slot12.1.1.boxa0', 10000, 'joint sheared'), ('grout.d.slot12.3.0.pegb', 1467, 'joint sheared')]
 == d.tie*,d.pen*: 264 pieces, 1039 blocks, 2006 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 0 leanings on the rock of another foot taken away
    wind 17.8 and 24.7 MN on the outline (the tester alone would push 109), each surface its own, factor 1.00, not placed 0.0, really pushed 17.8 and 24.7 MN (and 64.1 and 64.1 on the hill itself, which cannot move), load x1
-   fell 4 of 1012 blocks (0.0% by volume), blown 0, rounds 3, repaired tester, 0 s
+   fell 4 of 1012 blocks (0.0% by volume), blown 0, rounds 3, repaired tester, 1 s
    fallen by group: [('d_tie5', 2), ('d_tie12', 2)]
      r 0 d.tie12.13.164 34435 swaying over under its own weight | hardly held: sags or swings more than a metre
      r 0 d.tie12.13.149 34435 swaying over under its own weight | hardly held: sags or swings more than a metre
@@ -268,8 +156,9 @@ city built in 12 s
    over the working limit (60%): 18 over 100%: 2 [('d.tie12.13.164', 34435, 'swaying over under its own weight'), ('d.tie12.13.149', 34435, 'swaying over under its own weight'), ('d.pen17', 89, 'joint sheared'), ('d.tie14.17.137.shelf-1', 89, 'joint sheared'), ('d.pen11', 86, 'joint sheared')]
    52 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
 == d.lid*,d.black*,d.shut*: 1778 pieces, 2916 blocks, 5483 joints; feet not fully on ground: 0 []; input errors 58 ['d.lid.deck3 is drawn in the same place as d.lid.deck2: what they share is counted once', 'd.black.3.-1.0 is drawn in the same place as d.black.2.-1.0: what they share is counted once', 'd.black.3.-1.1 is drawn in 
+   ON AIR: 97 pieces lose their rock when it is cut to the hill: ['d.black.0.-1.6', 'd.black.10.1.6', 'd.black.11.-1.6', 'd.black.11.1.4', 'd.black.11.1.5', 'd.black.11.1.6', 'd.black.12.-1.6', 'd.black.12.1.3']
    wind 12.5 and 9.6 MN on the outline (the tester alone would push 158), each surface its own, factor 1.00, not placed 0.0, really pushed 13.2 and 9.9 MN (and 104.4 and 95.5 on the hill itself, which cannot move), load x1
-   fell 448 of 1894 blocks (18.5% by volume), blown 0, rounds 55, repaired tester, 2 s
+   fell 448 of 1894 blocks (18.5% by volume), blown 0, rounds 55, repaired tester, 6 s
    fallen by group: [('d_lid', 136), ('d_black', 59), ('d_shut', 6)]
      r 0 d.lid.post5.7 348 bent too far | snaps: too long or too thin for its load
      r 0 d.lid.post7.7 168 bent too far | snaps: too long or too thin for its load
@@ -301,6 +190,7 @@ city built in 12 s
    fallen by group: []
    near misses: 0 []
    over the working limit (60%): 3 over 100%: 0 [('d.arc1.foot0', 65, 'joint sheared'), ('d.arc1.arch', 65, 'joint sheared'), ('d.arc1.foot1', 63, 'joint sheared')]
+   12 haunches are drawn only: their decks are tested without them
 == d.legs*: 64 pieces, 110 blocks, 144 joints; feet not fully on ground: 0 []; input errors 0 []; 0 asked-for gaps were gaps already, 0 leanings on the rock of another foot taken away
    wind 4.7 and 2.4 MN on the outline (the tester alone would push 33), each surface its own, factor 1.00, not placed 0.0, really pushed 4.7 and 2.4 MN (and 24.8 and 27.6 on the hill itself, which cannot move), load x1
    fell 0 of 97 blocks (0.0% by volume), blown 0, rounds 0, repaired tester, 0 s
@@ -371,24 +261,24 @@ city built in 12 s
    near misses: 0 []
    over the working limit (60%): 0 over 100%: 0 []
    5 posts of rock are not wholly in the hill and were cut to it; 0 of them reach their full height nowhere: []
-== line,rail,lantern,d.wellstair*: 3000 pieces, 4338 blocks, 11216 joints; feet not fully on ground: 2 [('rail.0', 22.0, 0.0, 38.2), ('rail.10', 22.0, 0.0, 58.0)]; input errors 21 ['line.W1.beam-152 is drawn in the same place as line.W1.leg-1.1: what they share is counted once', 'line.W1.beam-116 is drawn in the same place as li
-   wind 82.2 and 102.4 MN on the outline (the tester alone would push 524), each surface its own, factor 1.00, not placed 0.0, really pushed 83.2 and 103.4 MN (and 145.7 and 145.8 on the hill itself, which cannot move), load x1
-   fell 1264 of 4215 blocks (19.7% by volume), blown 0, rounds 76, repaired tester, 7 s
-   fallen by group: [('lantern', 312), ('line', 70), ('rail', 11), ('d_wellstair0', 1), ('d_wellstair2', 1), ('d_wellstair4', 1)]
-     r 0 line.E1.beam-115 382 bent too far | snaps: too long or too thin for its load
+== line,rail,lantern,d.wellstair*: 3018 pieces, 4383 blocks, 11496 joints; feet not fully on ground: 2 [('rail.0', 22.0, 0.0, 38.2), ('rail.10', 22.0, 0.0, 58.0)]; input errors 21 ['line.W1.beam-152 is drawn in the same place as line.W1.leg-1.1: what they share is counted once', 'line.W1.beam-116 is drawn in the same place as li
+   wind 81.0 and 101.5 MN on the outline (the tester alone would push 524), each surface its own, factor 1.00, not placed 0.0, really pushed 81.6 and 102.2 MN (and 137.1 and 135.3 on the hill itself, which cannot move), load x1
+   fell 1199 of 4251 blocks (16.4% by volume), blown 0, rounds 97, repaired tester, 31 s
+   fallen by group: [('lantern', 301), ('line', 80), ('rail', 11), ('d_wellstair0', 1), ('d_wellstair2', 1), ('d_wellstair4', 1)]
+     r 0 line.E1.beam-115 383 bent too far | snaps: too long or too thin for its load
      r 0 line.W1.beam-152 227 bent too far | snaps: too long or too thin for its load
      r 0 line.E1.beam-152 216 bent too far | snaps: too long or too thin for its load
      r 0 line.W1.beam-116 191 bent too far | snaps: too long or too thin for its load
-     r 0 line.W1.beam-95 188 bent too far | snaps: too long or too thin for its load
-     r 0 line.rimE.beam-5 146 bent too far | snaps: too long or too thin for its load
-     r 0 line.rimW.beam-5 142 bent too far | snaps: too long or too thin for its load
-     r 0 lantern.1.7.bracket1 139 sheared | sheared
-     r 0 lantern.1.8.bracket1 138 sheared | sheared
-     r 0 lantern.1.24.bracket1 138 sheared | sheared
-     r 0 lantern.1.23.bracket1 137 sheared | sheared
-     r 0 lantern.1.6.bracket1 137 sheared | sheared
-     r 0 lantern.1.9.bracket1 137 sheared | sheared
+     r 0 line.W1.beam-95 187 bent too far | snaps: too long or too thin for its load
+     r 0 line.rimE.beam-5 147 bent too far | snaps: too long or too thin for its load
+     r 0 line.rimW.beam-5 143 bent too far | snaps: too long or too thin for its load
+     r 0 lantern.1.7.bracket1 136 sheared | sheared
+     r 0 line.E2.beam-24 136 bent too far | snaps: too long or too thin for its load
+     r 0 lantern.1.8.bracket1 136 sheared | sheared
      r 0 lantern.1.25.bracket1 136 sheared | sheared
+     r 0 lantern.1.14.bracket1 136 sheared | sheared
+     r 0 lantern.1.13.bracket1 135 sheared | sheared
+     r 0 lantern.1.6.bracket1 135 sheared | sheared
    near misses: 0 []
-   over the working limit (60%): 333 over 100%: 94 [('line.rimW.leg1.0', 1232, 'joint sheared'), ('lantern.6.16', 1232, 'joint sheared'), ('line.E1.beam22', 855, 'joint bent too far'), ('rail.8', 855, 'joint bent too far'), ('line.rimE.leg1.0', 849, 'joint sheared')]
-exit 0, 31 s of work, 43 s in all
+   over the working limit (60%): 333 over 100%: 92 [('line.rimW.leg1.0', 10000, 'joint sheared'), ('line.rimE.leg-1.0', 10000, 'joint sheared'), ('line.rimE.leg1.0', 10000, 'joint sheared'), ('lantern.6.0.fin', 10000, 'joint sheared'), ('lantern.6.16', 10000, 'joint sheared')]
+exit 0, 120 s of work, 178 s in all

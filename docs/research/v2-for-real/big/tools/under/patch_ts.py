@@ -3,7 +3,7 @@ A='if q.get(\'tm\'): r[\'mat\']=q[\'tm\']\n        if q.get(\'raw\') is not None
 B="    ties={}\n    for q in sel:                                                               # fins bolted to the cliff behind them\n        if q.get('tie'): ties.setdefault(q['id'].rsplit('.',1)[0],[]).append(q)\n    for nm,qs in ties.items():\n        q=max(qs,key=lambda q:q['c'][1]); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); L,H,D=q['size']; hi=q['c'][1]+H/2-.6; out.append(dict(id=f'cliff.{nm}',kind='ground',mat='rock',mid=[q['c'][0]-tx*(L/2+3.),(hi-262)/2,q['c'][2]-tz*(L/2+3.)],size=[8.,hi+262,5.],yaw=q['yaw'])); J+=[dict(a=p['id'],b=f'cliff.{nm}',type='pin') for p in qs]\n"
 t=open("teststand.py").read()
 if "peg." not in t:
-    assert "if k in('x-haunch'" in t; t=t.replace("if k in('x-haunch'",A+"if k in('x-haunch'",1)
+    assert "if k=='x-haunch'" in t; t=t.replace("if k=='x-haunch'",A+"if k=='x-haunch'",1)
     m=re.search(r"    for q in sel:\n        i=SP\(q\['id'\]\)\n        if i\[0\] in LV",t); assert m; t=t[:m.start()]+B+t[m.start():]; open("teststand.py","w").write(t)
 
 t=open("teststand.py").read(); t=t.replace("else y+.4","else y-.4"); open("teststand.py","w").write(t)      # the top street sits in a notch cut in the ledge, not held by its edge
@@ -17,8 +17,8 @@ C="""if q.get('pend'):                                                       # w
             out.append(dict(id=ns,group=ns,kind='wall',mat='rc',mid=[a2[0],y,a2[1]],size=[S0,2.,2.],yaw=q['yaw'],cell=[9,9,9])); out.append(dict(id=nr,kind='ground',mat='rock',mid=[x+tx*(L/2+2.),(y+1.05-262)/2,z+tz*(L/2+2.)],size=[4.,y+1.05+262,2.4],yaw=q['yaw'])); J+=[dict(a=ns,b=nr,type='anchor'),dict(a=q['id'],b=ns,type='pin')]+([dict(a=q['id'],b=q['pend'],type='pin')] if q['pend'] in have else []); continue
         """
 t=open("teststand.py").read()
-if "q.get('pend')" in t: t=t[:t.index("if q.get('pend')")]+t[t.index("if k in('x-haunch'"):]
-if 1: assert "if k in('x-haunch'" in t; t=t.replace("if k in('x-haunch'",C+"if k in('x-haunch'",1)
+if "q.get('pend')" in t: t=t[:t.index("if q.get('pend')")]+t[t.index("if k=='x-haunch'"):]
+if 1: assert "if k=='x-haunch'" in t; t=t.replace("if k=='x-haunch'",C+"if k=='x-haunch'",1)
 if "q.get('cut')" not in t: a="            box(r,k,q['c'],q['size'],q['yaw'],**p)"; assert a in t; t=t.replace(a,"            if q.get('cut'): p['cell']=q['cut']\n"+a)      # the size of its blocks, so that no raft or post is one block
 open("teststand.py","w").write(t)
 

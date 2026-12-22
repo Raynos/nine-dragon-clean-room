@@ -21,43 +21,49 @@ notes still hold. **Its positions do not**: read those from `skeleton.py`. It
 has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
 Town have no sheet yet, and the other sheets need their new places.
 
-### First counts in the repaired tester, 22 December
+### Counts in the repaired tester, 22 December
 
 **These replace every other count on this page.** All other counts came from
-older testers and are void. Used here: the repaired tester, the stricter rock
-rule of commit e1f8bf37, the one wind (`wind.py`, factor 1.00) and normal load.
-The full output is in `tools/under/results/load1.txt`.
+older testers and are void. Used here: the repaired tester, the test bridge of
+commit d3e9cf12, the one wind (`wind.py`, factor 1.00) and normal load. The
+full output is in `tools/under/results/load1.txt`.
 
 | Part                               | Fell  | Of    |
 |------------------------------------|-------|-------|
-| Hum Street                         | 5     | 2,520 |
-| Foundry west                       | 20    | 3,051 |
-| Foundry south                      | 456   | 3,841 |
-| Temple Street, Kitchen Line        | 703   | 3,631 |
-| Red Door walls                     | 302   | 959   |
-| Sparrow Town east                  | 25    | 4,526 |
-| Sparrow Town south                 | 729   | 2,784 |
-| Coffin Row                         | 881   | 2,140 |
-| Plank homes                        | 308   | 1,001 |
+| Hum Street                         | 7     | 2,520 |
+| Foundry west                       | 10    | 3,055 |
+| Foundry south                      | 417   | 3,841 |
+| Temple Street, Kitchen Line        | 1,481 | 3,631 |
+| Red Door walls                     | 294   | 959   |
+| Sparrow Town east                  | 6     | 4,526 |
+| Sparrow Town south                 | 404   | 2,784 |
+| Coffin Row                         | 0     | 2,140 |
+| Plank homes                        | 6     | 1,001 |
 | Thin towers                        | 4     | 1,012 |
 | The Lid, Black Streets             | 448   | 1,894 |
 | Bars at the drain                  | 9     | 65    |
 | Chimneys                           | 11    | 32    |
-| Well stairs, railway, tower        | 1,264 | 4,215 |
+| Well stairs, railway, tower        | 1,199 | 4,251 |
 
 Nothing fell in the station nave, the humped bridges, the road on legs, the
 foundry gate, the Red Door block with its neighbours (storey shells, not real
 homes), the Drowned Market, the riverside, the pump pit, the freight yard and
-the medicine store. The nave's rock roof is **not** in that test.
+the medicine store. The nave's rock roof is **not** in that test. The Lid's
+count means little yet: 97 of its pieces have no sound rock under them.
 
-Part of the falls may be joints that lose their rock when the test bridge cuts
-a post to the hill. That is being checked. Until then no district is finished.
+Coffin Row fell to 881 on the way and is back at 0. Its struts ended at a rough
+corner of the face with no sound hill behind it. Every foot is now let in until
+the rock behind it is whole. No district is finished.
 
 **The cliff streets at -140 and -70 hang on beams in the face, not on the thin
 shelf at the lip.** Measured level into the hill at each beam's height, every
-one of 1,742 beams has over 36 m of rock behind it. The worst pull on one beam
-is 874 kN, from before the stricter rule. The rock in the test cannot crack, so
-the hold needs a sum by hand, also for beams that share their rock.
+one of 1,742 beams has over 36 m of rock behind it. The rock in the test cannot
+crack, so the hold is a sum by hand (`tools/under/cone.py`): a cone 2.5 m deep
+at 45 degrees, rock shared by two beams counted once, no cone where there is no
+rock over the beam. The largest pull is 874 kN, held 3.0 times. The worst beam
+is in Temple Street, 684 kN, held 2.8 times. This is for pull only, at normal
+load. **The strength used, 0.14 MPa on the cone's base, is an assumption made
+for this page. It has no source and must be checked.**
 
 ### Districts
 
