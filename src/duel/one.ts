@@ -69,6 +69,8 @@ const RIM = 0.3;
 
 /** they have fought in one place for so long (s): with the end of her phrase, or as he goes down, she goes somewhere else. Another place is so far off (m), or so much of a turn round him (rad): a step back and in again is none; round him she keeps so far from him, on the way and at its end (m); and this is how long she takes at most (s) */
 const STAYS = 7, ELSEWHERE = 3, TURNED = 1.1, ROUND = { beside: 1.5, ends: 2.3 } as const, WALKS = 3.6;
+/** and so much roof beside her all the way round, on the side where he does not hide her (m) */
+const OPEN_WAY = 0.6;
 
 /** the water her point rests in: a ring runs out from it as it lifts, for a player to see at the edge of his eye */
 class Rings {
@@ -181,10 +183,13 @@ export class OneOnOne {
     const { fight, foe, ground, her } = this, h = fight.hero.pos, p = foe.pos, now = Math.atan2(p.x - h.x, p.z - h.z), d = Math.hypot(p.x - h.x, p.z - h.z);
     const at = (turn: number, far: number) => ({ x: h.x + Math.sin(now + turn) * far, z: h.z + Math.cos(now + turn) * far }), free = (q: { x: number; z: number }) => ground.spare?.({ ...q, y: h.y }) ?? 9;
     let round: { x: number; z: number }[] | null = null, room = 0;
+    const goes = (n: number, s: number): { way: { x: number; z: number }[]; least: number; stops: number } => { const way = Array.from({ length: n }, (_, i) => at(s * (i + 1) * (Math.PI / 6), i === n - 1 ? ROUND.ends : ROUND.beside)); return { way, least: Math.min(...way.map(free)), stops: free(way[n - 1]) }; };
+    // (first the way on which she does not cross the line from the lens through him: it stands on her open side, and he would hide her there. He comes after her at a run, so only where there is roof enough beside it)
+    for (let n = 6; n >= 4 && !round; n--) { const { way, least, stops } = goes(n, -1); if (least > OPEN_WAY && stops > NEAR_EDGE) round = way; }
     for (let n = 6; n >= 2 && !round; n--) for (const s of [1, -1]) {
-      const way = Array.from({ length: n }, (_, i) => at(s * (i + 1) * (Math.PI / 6), i === n - 1 ? ROUND.ends : ROUND.beside)), least = Math.min(...way.map(free));
+      const { way, least, stops } = goes(n, s);
       // (he comes after her: where she stops there has to be roof for two)
-      if (least > Math.max(0.35, room) && free(way[n - 1]) > NEAR_EDGE) { round = way; room = least; }
+      if (least > Math.max(0.35, room) && stops > NEAR_EDGE) { round = way; room = least; }
     }
     const far = at(0, d + 3), back = free(far) > NEAR_EDGE, way = round && (this.turns % 2 === 0 || !back) ? round : back ? [far] : null;
     if (!way) return false;

@@ -16,13 +16,13 @@ const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
 /**
  * A duel's own: how short the boom is, how much lower it looks (m), so that their feet are in the picture; how steeply it looks down (rad), and what it costs to look steeper; how far to the side of
  * the line it stands, what it costs to stand nearer to it, and the places it tries; where he will be in so long (s), so that it
- * begins to turn as he begins to dash past; how often it looks (s), and how hard it may turn; what a turn costs (a radian), so that he may dash past
+ * begins to turn as he begins to dash past, and `walks` where she will be: as she goes round him the lens goes round before her, and he does not hide her; how often it looks (s), and how hard it may turn; what a turn costs (a radian), so that he may dash past
  * her and it stays where it is, at the side of them both, and what it costs to be so far to the side; what it is worth to stay on the
  * side it is on; `far`: the boom once they are 4 m apart; `most`: no further to the side than this (rad); and how far from him toward the other the lens hangs, (`middle`: once
  * they are 4 m apart), `front`: what it costs to look at the back of somebody who stands half turned (`open` of her mind); how much longer the boom is while it swings round them, and how fast that goes with them (1/s).
  */
 const SWING = { off: [0.34, 0.6, 0.9, 1.2, 1.45], turn: 0.3, most: 9, beside: 0.08, aside: 0.5, hold: 0.25 } as const;
-const SAME = { boom: 0.85, level: 0.6, line: 0.35, ahead: 0.2, every: 0.05, push: 60, swing: 0.4, follow: 6 } as const;
+const SAME = { boom: 0.85, level: 0.6, line: 0.35, ahead: 0.2, walks: 0.4, every: 0.05, push: 60, swing: 0.4, follow: 6 } as const;
 /** a wide picture: behind his shoulder, with the skyline in its upper third. An upright one is narrow, and shows both of them from there only if it stands further off */
 const WIDE = { ...SAME, far: 1, rise: -0.58, pitch: -0.14, off: [0.35, 0.48, 0.6], turn: 0.12, most: 0.55, beside: 2, aside: 0.3, hold: 0.15, between: 0.3, middle: 0.42, front: 0.7 } as const;
 const TALL = { ...SAME, ...SWING, far: 1.12, rise: -0.5, pitch: -0.1, between: 0.38, middle: 0.52, front: 0.1 } as const;
@@ -195,7 +195,7 @@ export class Framing {
   }
 
   /** where a foe who runs will be in a moment: one who comes past with his blow is followed as he passes, not once he is gone */
-  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
+  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : this.duel ? this.own.walks : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return over > 0.3 ? FRAME.steepOver : FRAME.steep; }
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
     const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);

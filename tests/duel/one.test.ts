@@ -2,8 +2,10 @@
 // takes him over the edge, and what a scene waits for is said.
 import { Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
+import { SpringCamera } from '../../src/actors/camera';
 import { Mover } from '../../src/actors/mover';
 import { Fight } from '../../src/combat/fight';
+import { Framing } from '../../src/combat/framing';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { DuelBot, type Style } from '../../src/duel/bots';
@@ -93,5 +95,15 @@ describe('fight one, as a page starts it', () => {
     const at = (t: string) => r.log.find((e) => e.type === t)?.t ?? NaN, left = r.log.filter((e) => e.type === 'left');
     expect(left.length).toBe(1); expect(left[0]).toMatchObject({ tried: false }); expect(left[0].t).toBeGreaterThan(at('means')); expect(at('over') - left[0].t).toBeGreaterThan(5);
     expect(r.log.filter((e) => e.type === 'opens').length).toBeLessThanOrEqual(1);
+  }, 60000);
+  // (she is the picture. When the lens followed her walk round him, and did not go before it, he stood before her for 7 % of the fight and 1.5 s together)
+  it.each([['middling', 1, 16 / 9], ['late', 1, 390 / 844]] as const)('he hardly ever hides her from the lens (%s %i, %f)', async (style, seed, aspect) => {
+    const r = await roof(style, seed), f = r.one.foe, tick = r.one.tick.bind(r.one), cam = new SpringCamera(r.fight.phys), framing = Object.assign(new Framing(cam, r.fight), { duel: true }), h = r.hero.pos; let n = 0, hid = 0, row = 0, most = 0;
+    r.one.tick = () => {
+      tick(); framing.update(M.tick, h, aspect); cam.update(M.tick, framing.hangs(h, M.tick), aspect); n++;
+      const e = cam.eye, x = h.x - e.x, z = h.z - e.z, a = f.pos.x - e.x, b = f.pos.z - e.z, d = Math.hypot(x, z), off = Math.atan2(x * b - z * a, x * a + z * b);
+      if (d < Math.hypot(a, b) && Math.abs(off) * d < 0.28) { hid++; most = Math.max(most, ++row); } else row = 0;
+    };
+    r.run(100); console.info('hidden', style, aspect.toFixed(1), (100 * hid / n).toFixed(1), '%, longest', (most / 60).toFixed(2)); expect(hid / n).toBeLessThan(0.025); expect(most / 60).toBeLessThan(1);
   }, 60000);
 });
