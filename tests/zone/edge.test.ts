@@ -46,3 +46,8 @@ test('the cells to bake are those a box touches, and two boxes in one column mak
   expect(columns([square, deep]).sort((a, b) => a.i - b.i || a.k - b.k)).toEqual([{ i: 3, k: 5, lo: 3, hi: 3 }, { i: 3, k: 6, lo: 3, hi: 3 }, { i: 4, k: 5, lo: 1, hi: 3 }, { i: 4, k: 6, lo: 3, hi: 3 }]);
 });
 test('a gate has an unseen wall above it only where the card asks for one', () => { const g = { ...way('b'), high: 4 }, top = (o: object): number => { const s = gateSolid({ ...g, ...o }); return s.y + s.hy - g.at.y; }; expect(top({})).toBeCloseTo(4); expect(top({ over: 3 })).toBeCloseTo(7); });
+test('who falls below all that is open is fetched before he lands', () => {
+  const e = new Edge([card('a', 0, { open: true })]), box = card('a', 0).box, x = box.min.x, z = box.min.z; e.tick({ pos: { x, y: box.min.y, z }, facing: 0, grounded: true, dead: false }, 0.1);
+  let y = box.min.y, v = 0, t = 0; for (; t < 5; t += 1 / 60) { v += 20 / 60; y -= v / 60; if (e.tick({ pos: { x: x - 5, y, z }, facing: 0, grounded: false, dead: false }, 1 / 60)) break; }
+  expect(t).toBeLessThan(0.8); expect(box.min.y - y).toBeLessThan(8);
+});
