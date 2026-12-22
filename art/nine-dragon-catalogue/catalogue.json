@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:32:11.648579+00:00",
+  "updated": "2026-12-22T04:32:56.167418+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16595,10 +16595,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-evening-tide-tea-society-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room"
+      ]
     },
     {
       "id": "print-stationery.decorative-antique-letterpress",
@@ -29225,6 +29228,24 @@
     }
   ],
   "packs": [
+    {
+      "name": "Evening Tide • tea-society architecture",
+      "desc": "Taiping’s existing tea-room architecture remastered with fitted oxblood timber, gilded bilingual frontage, ceramic wainscot, a real pierced window and a fully modelled neighbouring residence. Exact donor envelope and room pivot retained in all three standalone tiers; tabletop fixtures in contextual photos ship separately.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-evening-tide-tea-society-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-evening-tide-tea-society-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-evening-tide-tea-society-v2-2.webp",
+        "previews/ultra-evening-tide-tea-society-v2-3.webp",
+        "previews/ultra-evening-tide-tea-society-v2-4.webp",
+        "previews/ultra-evening-tide-tea-society-v2-5.webp",
+        "previews/ultra-evening-tide-tea-society-v2-6.webp"
+      ]
+    },
     {
       "name": "Osmanthus Joinery • No. 016 carpenter bench",
       "desc": "Coffin Row’s original workbench rebuilt with oak trestles, wedged joinery, a 74 mm deep tool well, five through-bored dog sockets and a front vise with separately poseable jaw and handle. Exact original rest footprint; a 48 mm fixture checks 49 travel positions per tier. Three LODs retain at least 99.8% of the matched photo silhouette. Standalone workshop assembly; no city integration.",
