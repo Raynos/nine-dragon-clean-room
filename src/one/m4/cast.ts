@@ -42,7 +42,7 @@ const FIRST = 1.8;
 export function pictured(game: Game, id: string, lines: Readonly<Record<string, readonly string[]>>, views: Views): Playing {
   let on = 'all', t = 0;
   return Object.assign(game.talk(id), { lens(dt: number) {
-    t += dt; if (t > FIRST) on = Object.keys(lines).find((w) => views[w] && !!game.line && lines[w].includes(game.line)) ?? on; const [x, y, z, ax, ay, az, fov] = views[on];
+    /* (not while the place is still covered: nobody has said anything yet) */ if (game.line) t += dt; if (t > FIRST) on = Object.keys(lines).find((w) => views[w] && !!game.line && lines[w].includes(game.line)) ?? on; const [x, y, z, ax, ay, az, fov] = views[on];
     return { ...shot({ x, y, z }, { x: ax, y: ay, z: az }, fov, game.camera.aspect), hero: true };
   } });
 }
