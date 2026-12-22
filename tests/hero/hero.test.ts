@@ -1,7 +1,7 @@
 // The hero's maths: the same seed makes the same person, planted feet do not
 // slide, joints stay inside what a body can do, and the build fits its budget.
 import { describe, expect, it } from 'vitest';
-import { Vector3 } from 'three';
+import { Matrix4, Quaternion, Vector3 } from 'three';
 import { create, type Hero } from '../../src/hero/hero';
 import { resolveParams, type Tier } from '../../src/hero/params';
 import { analyseSpeech, sampleMouth } from '../../src/hero/anim/lipsync';
@@ -13,6 +13,8 @@ import { ground } from '../../tools/hero/stage';
 const positions = (h: Hero) => h.meshes.flatMap((m: any) => (m.geometry ? Array.from(m.geometry.getAttribute('position').array as Float32Array) : []));
 /** How far a planted foot may creep between two frames. The toe settles a few millimetres on the frame after it lands. */
 const SLIDE_MM = 12;
+/** What one update may cost at most, in yards (see yard() below). On the Mac this was set on, a yard is 0.055 ms and so this is the old limit, 0.5 ms; the dearest update there costs 4.6. */
+const MOST_YARDS = 9;
 const sum = (a: number[]) => a.reduce((s, x, i) => s + x * ((i % 97) + 1), 0);
 
 describe('a person from numbers', () => {
@@ -85,6 +87,22 @@ describe('the animator', () => {
   }
   // (once unmeasured: whatever comes first is timed while its code is still warming up, a tenth slower than all after it)
   measure('idle', 5);
+  /**
+   * A fixed piece of the same kind of work (bones turned and multiplied), timed on this machine at this moment (ms). GitHub's
+   * machines differ by more than half from one another, so an update is held to this and not to the clock.
+   */
+  const yard = () => {
+    const a = new Matrix4(), b = new Matrix4(), p = new Vector3(), one = new Vector3(1, 1, 1), q = new Quaternion(), to = new Quaternion(0.5, 0.5, 0.5, 0.5), took: number[] = [];
+    for (let i = 0; i < 400; i++) {
+      const from = performance.now(); a.identity();
+      for (let k = 0; k < 1000; k++) { q.set(0, 0, 0, 1).slerp(to, k / 1000); b.compose(p.set(k, 0, 0), q, one); a.multiply(b).setPosition(0, 0, 0); }
+      took.push(performance.now() - from);
+    }
+    expect(Number.isFinite(a.elements[0])).toBe(true);
+    return took.sort((x, y) => x - y)[took.length >> 1];
+  };
+  yard();
+  const yards = [yard()];
   const all = Object.fromEntries(SCENARIOS.map((sc) => [sc, measure(sc, 5)])) as Record<Scenario, ReturnType<typeof measure>>;
 
   it('keeps a planted foot where it was planted', () => {
@@ -100,12 +118,15 @@ describe('the animator', () => {
     for (const sc of SCENARIOS) expect(all[sc].finite, sc).toBe(true);
   });
 
+  yards.push(yard());
+  const yardstick = (yards[0] + yards[1]) / 2;
+
   it('updates well inside its time', () => {
-    for (const sc of SCENARIOS) expect(all[sc].ms, sc).toBeLessThan(0.5);
+    for (const sc of SCENARIOS) expect(all[sc].ms / yardstick, sc).toBeLessThan(MOST_YARDS);
   });
 
   it('prints its numbers', () => {
-    console.log(SCENARIOS.map((sc) => `${sc.padEnd(10)} slide ${(all[sc].slid * 1000).toFixed(1).padStart(6)} mm  knee ${all[sc].knee.toFixed(2)}  elbow ${all[sc].elbow.toFixed(2)}  ${all[sc].ms.toFixed(3)} ms`).join('\n'));
+    console.log(SCENARIOS.map((sc) => `${sc.padEnd(10)} slide ${(all[sc].slid * 1000).toFixed(1).padStart(6)} mm  knee ${all[sc].knee.toFixed(2)}  elbow ${all[sc].elbow.toFixed(2)}  ${all[sc].ms.toFixed(3)} ms  ${(all[sc].ms / yardstick).toFixed(2)} yards`).join('\n') + `\na yard: ${yards.map((ms) => ms.toFixed(3)).join(' and ')} ms`);
   });
 });
 
