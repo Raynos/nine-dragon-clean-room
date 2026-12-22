@@ -46,6 +46,7 @@ export class Hero {
   readonly uniforms: HeroUniforms[] = [];
   clothGPU: ClothGPU | null = null;
   clothRows: number[] = [];
+  private laid = false;
   sword: THREE.Mesh | null = null;
   umbrella: THREE.Mesh | null = null;
   /** The head mesh; its morphTargetInfluences are the face (MORPHS order). */
@@ -180,7 +181,7 @@ export class Hero {
       // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
       this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
       this.lastPos.copy(this.group.position);
-      this.sim.update(dt, (bone) => {
+      const steps = this.sim.update(dt, (bone) => {
         let f = this.frames.get(bone);
         if (!f) { f = { pos: new THREE.Vector3(), q: new THREE.Quaternion() }; this.frames.set(bone, f); }
         this.bones[bone].matrixWorld.decompose(f.pos, f.q, _s);
@@ -188,8 +189,10 @@ export class Hero {
         f.q.multiply(_q.copy(this.rig.restQ[bone]).invert());
         return f;
       }, this.wind, floorY, jumped);
+      // (a picture between two steps of the cloth, as on a fast screen or in slow motion: it stays as it lay on him, or he would run out of his coat)
+      const lay = steps || jumped || !this.laid; this.laid = true;
       _q.copy(this.group.quaternion).invert();
-      for (const sh of this.sheets) this.clothGPU.write(this.sim.patches[sh.patch], this.clothRows[sh.slot], this.group.position, _q);
+      if (lay) for (const sh of this.sheets) this.clothGPU.write(this.sim.patches[sh.patch], this.clothRows[sh.slot], this.group.position, _q);
     }
     this.lastMs = performance.now() - t0;
   }

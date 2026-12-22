@@ -2,9 +2,10 @@
 // front and not round the back, nothing goes through the floor, a planted foot stays where it is, and no joint jumps.
 // The two cuts and the overhead the game had before are kept here as what it has to catch.
 import { describe, expect, it } from 'vitest';
-import { WEAPONS } from '../../src/combat/data';
+import { COUNTER, RULES, WEAPONS, type Move } from '../../src/combat/data';
+import { stepPace } from '../../src/combat/fighter';
 import { ACTIONS } from '../../src/hero/anim/clips';
-import { phaseOf, type BlowName } from '../../src/hero/anim/blows';
+import { BLOWS, MORE, phaseOf, type BlowName } from '../../src/hero/anim/blows';
 import { LIFT } from '../../src/combat/techniques';
 import { M } from '../../src/metrics';
 import { aimOf, jumps, lowest, offMan, Stand, type Frame } from './clip-check';
@@ -23,7 +24,8 @@ function judge(move: { wind: number; active: number; end: number; reach: number 
     at(s, t);
     const f = s.tick(); watch();
     if (!hit && t >= move.wind - 1e-6) hit = f;
-    if (t > move.wind * 0.7 && t < move.wind + move.active + 1e-6) strike.push(f);
+    // (held up over his head a blade has no way round)
+    if (t > move.wind * 0.7 && t < move.wind + move.active + 1e-6 && f.tip.y - f.hilt.y < 0.5) strike.push(f);
   }
   s.st.clip = s.st.action = null;
   for (let i = 0; i < 60; i++) { s.tick(); watch(); }
@@ -45,18 +47,50 @@ function faults(v: Verdict): string[] {
   return out;
 }
 
+/** what is wrong with how he stands when a blow that steps `far` metres in arrives; nothing, if he stands */
+function hangs(name: string, m: Move, far: number): string[] {
+  const s = new Stand().rest(0.8), late = Math.max(0, far / RULES.stepSpeed - m.wind), over = m.wind + late, hit = Math.round(over / M.tick), out: string[] = [], { feet } = s.hero.anim;
+  for (let k = 1; k <= hit; k++) {
+    const t = k * M.tick; s.st.vel.z = stepPace(far, t - M.tick, over); s.st.clip = { name, u: phaseOf(t - late, m.wind, m.active, m.end, late) };
+    const f = s.tick();
+    if (k === hit - 1 && !feet.R.planted) out.push('the front foot is not down before the hit');
+    if (k === hit) for (const sd of ['L', 'R'] as const) if (f.up[sd] > (sd === 'R' ? 0.01 : 0.03)) out.push(`his foot ${sd} is ${(f.up[sd] * 100).toFixed(1)} cm over the floor at the hit`);
+  }
+  return out;
+}
 const LIGHT: readonly [BlowName, number][] = [['cut', 0], ['back', 1], ['thrust', 2]];
 describe('the sword', () => {
   it.each(LIGHT)('%s passes the clip test', (name, i) => {
     const m = WEAPONS.jian.lights[i];
     expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
   });
-  it.each([['sweep', WEAPONS.jian.heavy], ['rise', LIFT]] as const)('and so does %s, one of the two heavy ones', (name, m) => {
+  it.each([['cleave', WEAPONS.jian.heavy], ['rise', LIFT], ['counter', COUNTER]] as const)('and so does %s, one of the heavy ones', (name, m) => {
     expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
   });
   it('a front foot that is picked up again and again while he stands on it is caught: so it was in the thrust', () => {
-    const m = WEAPONS.jian.lights[2], bad = (s: Stand) => { (s.hero.anim as unknown as { reaches: () => number }).reaches = () => 0.74; };
+    const m = WEAPONS.jian.lights[2], bad = (s: Stand) => { (s.hero.anim as unknown as { reaches: () => number }).reaches = () => 0.3; };
     expect(faults(judge(m, (s, t) => { bad(s); s.st.clip = { name: 'thrust', u: phaseOf(t, m.wind, m.active, m.end) }; })).join()).toMatch(/his feet leave the floor \d+ times/);
+  });
+  it.each([1.2, 2, 3])('stepping %s m in to him, each still lands, his hips go no lower than the clip has them, and no joint jumps', (far) => {
+    for (const [name, i] of LIGHT) {
+      const m = WEAPONS.jian.lights[i], s = new Stand().rest(0.8), late = Math.max(0, far / RULES.stepSpeed - m.wind), over = m.wind + late, from = s.frames.length - 3, still = new Stand().rest(0.8);
+      const go = (who: Stand, t: number) => { who.st.clip = t < late + m.end ? { name, u: phaseOf(t - late, m.wind, m.active, m.end, late) } : null; }, lower: number[] = [];
+      for (let k = 1; k < 80; k++) { const t = k * M.tick; s.st.vel.z = stepPace(far, t - M.tick, over); go(s, t); go(still, t); lower.push(still.tick().joints.hips.y - s.tick().joints.hips.y); }
+      const own = s.frames.slice(from);
+      expect(jumps(own), `${name}, ${far} m`).toEqual([]);
+      expect(Math.max(...lower), `${name}, ${far} m: dragged down (m)`).toBeLessThan(0.1);
+      expect(Math.max(...own.map((f) => f.slide)), `${name}, ${far} m: slides`).toBeLessThan(0.03);
+    }
+  });
+  // (three people who did not know which game was which all saw the same fault: at the hit of a light cut both feet hung clear of
+  // the floor, and the pause held him there)
+  it.each([0.6, 1.5, 3])('stepping %s m in, his front foot is down before the blade is there, and he stands on the floor at the hit', (far) => {
+    for (const [name, i] of LIGHT) expect(hangs(name, WEAPONS.jian.lights[i], far), `${name}, ${far} m`).toEqual([]);
+    expect(hangs('counter', COUNTER, far), `counter, ${far} m`).toEqual([]);
+  });
+  it('the steps he had before are caught: the front foot came down with the blade, and the rear one flew', () => {
+    MORE['late cut'] = { ...BLOWS.cut, steps: [{ foot: 'L', from: 0.02, to: 0.5, at: [0.17, -0.23, 0.5], near: 0.26 }, { foot: 'R', from: 0.24, to: 0.96, at: [-0.13, 0.62, -0.05], lift: 0.08 }] };
+    try { expect(hangs('late cut', WEAPONS.jian.lights[0], 1.5).join()).toMatch(/the front foot is not down before the hit/); } finally { delete MORE['late cut']; }
   });
   it('so does the whole chain, one out of the other, and the blade is fastest at the hit or just after', () => {
     const s = new Stand().rest(0.8);

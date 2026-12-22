@@ -279,6 +279,48 @@ export class Solver {
     }
   }
 
+  private readonly relQ = new Quaternion(); private readonly relP = new Vector3();
+  private readonly was = [new Quaternion(), new Quaternion(), new Quaternion()]; private readonly want = new Quaternion(); private readonly to = new Vector3(); private readonly pole = new Vector3();
+  private readonly near = new Vector3(); private readonly held = new Quaternion();
+  /**
+   * After solve(): how the left hand lies on what the right one holds, for `regrasp`. Returns how surely it holds it: 1 with its
+   * palm on the shaft, 0 from a hand's breadth away.
+   */
+  grasp(): number {
+    const { id, wq, wp, gripAt } = this, l = id.handL, r = id.handR;
+    _q.copy(wq[r]).invert();
+    this.relQ.multiplyQuaternions(_q, wq[l]); this.relP.subVectors(wp[l], wp[r]).applyQuaternion(_q);
+    _u.copy(gripAt.L).applyQuaternion(this.relQ).add(this.relP).sub(gripAt.R);
+    _d.set(0, 1, 0).applyQuaternion(this.gripLocal.R);
+    const off = _u.addScaledVector(_d, -_u.dot(_d)).length(), x = clamp((off - 0.03) / 0.05, 0, 1);
+    return 1 - x * x * (3 - 2 * x);
+  }
+  /** The bones above the hips have been turned since the solve: where they are now, and the left hand laid back on the shaft in the right, by `w` */
+  regrasp(w: number): void {
+    const { id, rig, wq, wp, localQ } = this, a = id.armL, f = id.foreL, l = id.handL, r = id.handR;
+    const walk = (bone: number, par: number) => { wq[bone].multiplyQuaternions(wq[par], localQ[bone]); wp[bone].copy(rig.localPos[bone]).applyQuaternion(wq[par]).add(wp[par]); };
+    walk(id.spine, id.hips); walk(id.chest, id.spine); walk(id.neck, id.chest); walk(id.head, id.neck);
+    for (const s of SIDES) { walk(id['clav' + s], id.chest); walk(id['arm' + s], id['clav' + s]); walk(id['fore' + s], id['arm' + s]); walk(id['hand' + s], id['fore' + s]); }
+    if (w <= 0) return;
+    const { was, want, to, pole } = this;
+    was[0].copy(localQ[a]); was[1].copy(localQ[f]); was[2].copy(localQ[l]); want.multiplyQuaternions(wq[r], this.relQ);
+    to.copy(this.relP).applyQuaternion(wq[r]).add(wp[r]);
+    // (further out than the left arm is long: the shaft comes in to it, and the right hand with the shaft)
+    const far = to.distanceTo(wp[a]), most = (this.upper + this.fore) * 0.995;
+    if (far > most) {
+      const ar = id.armR, fr = id.foreR, { near, held } = this;
+      held.copy(wq[r]); near.subVectors(to, wp[a]).multiplyScalar((most / far - 1) * w).add(wp[r]);
+      this.ik(ar, fr, wp[ar], near, pole.subVectors(wp[fr], wp[ar]), this.upper, this.fore, wq[id.clavR]);
+      localQ[r].copy(wq[fr]).invert().multiply(held); walk(ar, id.clavR); walk(fr, ar); walk(r, fr);
+      to.copy(this.relP).applyQuaternion(wq[r]).add(wp[r]);
+    }
+    pole.subVectors(wp[f], wp[a]);
+    this.ik(a, f, wp[a], to, pole, this.upper, this.fore, wq[id.clavL]);
+    localQ[l].copy(wq[f]).invert().multiply(want);
+    if (w < 1) { localQ[a].copy(was[0].slerp(localQ[a], w)); localQ[f].copy(was[1].slerp(localQ[f], w)); localQ[l].copy(was[2].slerp(localQ[l], w)); }
+    walk(a, id.clavL); walk(f, a); walk(l, f);
+  }
+
   private fingers(s: Side, h: Limb) {
     const { rig, localQ } = this;
     for (let f = 0; f < 5; f++) {

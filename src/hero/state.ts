@@ -146,7 +146,7 @@ export interface HeroState {
   hookTarget?: Vec3Like | null;
   action?: { name: HeroActionName; t: number } | null;
   /** A blow of the one clip format (anim/blows.ts): which, and where in it, 0 to 3 (1 is the hit). It has the whole body, feet and all. */
-  clip?: { name: BlowName; u: number } | null;
+  clip?: { name: BlowName | (string & {}); u: number } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
   opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string; burstTime?: number };
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */
@@ -164,6 +164,8 @@ export interface HeroState {
    * Courier's sword.
    */
   carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern' | 'claws';
+  /** the left arm is bound behind the small of the back, whatever the rest of the body does */
+  tied?: boolean;
   /**
    * With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down).
    * Not `grounded`: it is thrown, and tumbles the way it flies until it lands; `turn` (rad) is how far it has gone head over
