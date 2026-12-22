@@ -66,7 +66,14 @@ SKIN=dict(
  plain=dict(step=(.40,.39,.37),wall=(.36,.35,.33),hand=(.12,.25,.20),rail='bars',nose=(.55,.42,.08)),
  iron=dict(step=(.27,.27,.27),wall=(.2,.2,.2),hand=(.10,.10,.10),rail='bars'),
  red=dict(step=(.35,.30,.26),wall=(.36,.07,.05),hand=(.40,.06,.05),rail='bars'),
- tile=dict(step=(.42,.44,.41),wall=(.16,.30,.25),hand=(.35,.24,.10),rail='solid',nose=(.20,.10,.08)))
+ tile=dict(step=(.42,.44,.41),wall=(.16,.30,.25),hand=(.35,.24,.10),rail='solid',nose=(.20,.10,.08)),
+ plaster=dict(step=(.50,.47,.41),wall=(.55,.50,.40),hand=(.14,.25,.24),rail='solid',fin=(.52,.47,.38)))
+SKIN['stone'].update(fin=(.33,.31,.27)); SKIN['plain'].update(fin=(.37,.36,.34)); SKIN['iron'].update(fin=(.30,.28,.26)); SKIN['red'].update(fin=(.42,.36,.30)); SKIN['tile'].update(fin=(.34,.37,.34))
+TIERS=((-100,('stone','tile','iron')),(-20,('tile','iron','plain')),(70,('plain','red','tile')),(999,('plaster','red','plain')))       # what a stair wears, by the height it stands at
+STAIRS6=('Wgorge','Wbowl','Warm','Egorge','Ebowl','Earm')
+def face_of(st,before):
+    nm=st[5:-1]; S=ST[st]; mid=(S.lv[0]+S.lv[-1])/2; kinds=next(k for y,k in TIERS if mid<y); i=STAIRS6.index(nm)+int(st[-1]); return next(k for k in (kinds[(i+q)%3] for q in range(3)) if k!=before)
+RIGHT=('Warm','Wgorge3','Wgorge5','Wbowl1','Ebowl1','Earm3','Egorge3')       # the stairwell is the right one of the two openings
 # ------------------------------------------------------------------ changing what the skeleton drew
 def drop(test):
     gone={q['id'] for q in P if test(q['id'])}; P[:]=[q for q in P if q['id'] not in gone]; IX.clear(); IX.update({q['id']:i for i,q in enumerate(P)}); WALK[:]=[w for w in WALK if w[7] not in gone]; return len(gone)
@@ -112,9 +119,10 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
         want=first+grow*j if up is None else max(first+grow*j,first+(up+.1)*(j+1)/n); was=F[-1] if F else ARR[st][0] if S.hung else None; hb=h if F or not S.hung else (lv[0]-ST[BELOW[st]].lv[-2])/6; fj=min(fmax,max(want,was or 0),was+(2*hb-3.13)/.76-.35 if was is not None else 99); nr,t=run_of(h,deep-fj,.265); F.append(fj); pl.append((h,nr,t,fj+(nr-1)*t)); SHORT.append((st,j,round(fj,2))) if fj<5.3 else None
     # the fins, each in one piece, with a heel to the rock at every storey
     y0,yt=lv[0],lv[-1]; d1=min(S.rock(0,W,lv[0]+2.,False),14.)
+    tall=any(b==st for b in BELOW.values())                # it carries one or two more stacks
     for k,(u0,u1) in enumerate(U):
-        dk=far(st,'heel',k,max(9.,min(S.rock(u0,u1,y0+3.,False),14.))); at0=k in FULL.get(st,{}).get('foot',()); e0=0. if at0 else .6; on=[f'{BELOW[st]}.{wi_(BELOW[st],k)}.0.st_fin{k}'] if S.hung else [f'{st}.0.0.st_foot{k}']
-        if not S.hung: gmin=min(float(ground(*f.at(u,d))) for u in (u0-.6,u0,u1,u1+.6) for d in np.arange(STREET-.6,dk+.6,1.)); f.box('foundation',on[0],(u0-(e0 if k else 0),u1+(.6 if k<2 else 0)),(STREET-.6,dk+e0),(min(y0-1.6,gmin-.05),y0-.5),on='rock',col=CONC,**kw)
+        dk=far(st,'heel',k,max(9.,min(S.rock(u0,u1,y0+3.,False),14.))); at0=k in FULL.get(st,{}).get('foot',()); e0=0. if at0 else (1.5 if k==1 else 2.1) if tall else .6; on=[f'{BELOW[st]}.{wi_(BELOW[st],k)}.0.st_fin{k}'] if S.hung else [f'{st}.0.0.st_foot{k}']
+        if not S.hung: gmin=min(float(ground(*f.at(u,d))) for u in (max(0,u0-e0),u0,u1,min(W,u1+e0)) for d in np.arange(STREET-.6,dk+e0,1.)); f.box('foundation',on[0],(u0-(e0 if k else 0),u1+((e0 if tall else .6) if k<2 else 0)),(STREET-.6,dk+min(e0,1.5)),(min(y0-(3.8 if tall else 1.6),gmin-.05),y0-.5),on='rock',col=CONC,**kw)
         f.box('wall',fin[k],(u0,u1),(STREET,dk),(y0-(0 if S.hung else .5),yt+(1.5 if up is None else 0)),on=on,col=sk.get('fin',OLD),**kw)
         for j in range(n):                               # the heel: at every storey the fin goes on into a slot cut 2 m deep in the cliff, stands on the rock there and is bolted to it
             y=lv[j]; r=S.rock(u0,u1,y+(1. if j==0 else 0.))+TOE; rk=r-TOE; r=far(st,'heel',k,min(r,17.6) if r<18.6 else r)
@@ -136,7 +144,7 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
             r=S.rock(u0,u1,y+2.)+.3 if ground_ else S.rock(u0,u1,y-SLAB,False)-.08; r=far(st,'back',int(b!=wi),min(r,17.35 if top and y==0 else 18.5 if ground_ or (top and st!='rise.Egorge5') else 14.))
             if hf is None or ground_: f.box('slab',nm(b,'st_floor'),(u0-.01,u1+.01),(STREET,r),(y-(.6 if b==oi else SLAB),y),on='rock' if ground_ else [fin[b],fin[b+1]]+low,mat=2,col=PAVE,**(dict(clear=fin,lean=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw)
             if top and b==oi and st not in NOSILL:                             # a sill on the edge of the hill, so that one walks from the top shelf on to the rock terrace
-                e=min(S.rock(u0,u1,y-.06)+.5,r+4.,17.35 if y==0 else 99.)
+                e=min(S.rock(u0,u1,y-.06)+.5,r+4.,17.35 if y==0 else 99.)-SILL.get(st,0)
                 if e>r+.6: f.box('slab',f'{st}.{b}.{j-1}.st_sill',(u0+.05,u1-.05),(r+.1,e),(y-SLAB,y),on='rock',mat=2,col=PAVE,clear=fin,**kw)
             if not (hf is None or ground_):               # the hole, a deep beam in front of it, a piece of floor for the way on up, and a ledge at the rock
                 nxt=F[j] if j<n else hf; inf=min(nxt+.3,pl[j-1][3]-.5) if j and nxt>hf+.05 else (nxt+.3 if nxt>hf+.05 else hf); fa=max(STREET,hf)
@@ -162,14 +170,56 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
             rail(f,f'{id}f',(e0+.02,e1-.02),(d0,d0+.1),y,S.g,S.dist,[id],sk)
         for q in range(flights):
             s=-1 if q%2==0 else 1; a,c=((uc(s),fj),(uc(s),dl)) if q%2==0 else ((uc(s),dl),(uc(s),fj)); flight(f,f'{k0}.st_f{q}',a,c,y0+h*q,y0+h*(q+1),lw,nr,S.g,S.dist,[f'{k0}.st_l{q}' if q else fin[wi],f'{k0}.st_l{q+1}' if q<flights-1 else fin[wi]],sk,rails=(-m,))
-    S.fin=fin; S.wi=wi; S.cell=cell; S.pl=pl; return S
+    S.fin=fin; S.wi=wi; S.cell=cell; S.pl=pl; S.U=U; S.skin=skin; return S
+def right(st): return any(st[5:].startswith(q) for q in RIGHT)
 def wi_(st,k): return int(ST[st].fin[k].split('.')[2])
 def walk_(S,u0,u1,d0,d1,y,id): x,z=S.f.at((u0+u1)/2,(d0+d1)/2); WALK.append((x,y,z,(u1-u0)/2,(d1-d0)/2,S.f.yaw,S.dist,id))
 def edge_rail(S,id,u0,u1,d,y,sk,on,g,dist): rail(S.f,id,(u0+.02,u1-.02),(d+.02,d+.12),y,g,dist,on,sk)
-SIDE={'rise.Ebowl3':1.6,'rise.Ebowl0':-.16,'rise.Egorge4':-1.85,'rise.Wbowl4':1.6,'rise.Wgorge4':1.8}                                  # moved along the wall (m), away from a leg of the elevated line, the cliff street and the houses of the upper city
-FULL={'rise.Wbowl3':dict(heel={1:11.1},foot=(1,),back=(11.9,11.1)),'rise.Wbowl2':dict(heel={0:15.3},foot=(0,)),'rise.Ebowl2':dict(heel={0:16.7}),'rise.Ebowl3':dict(foot=(0,)),'rise.Egorge2':dict(heel={0:17.,1:17.,2:17.},back=(17.,17.)),'rise.Earm2':dict(heel={0:17.2,1:17.2,2:17.2},back=(17.2,17.2))}     # places taken by the old bridge's piers and foot: how far back a fin, the stairwell and the other half may go
+SIDE={'rise.Wbowl2':2.6,'rise.Ebowl3':1.6,'rise.Ebowl0':-.16,'rise.Egorge4':-1.85,'rise.Wbowl4':1.6,'rise.Wgorge4':1.8}                                  # moved along the wall (m), away from a leg of the elevated line, the cliff street and the houses of the upper city
+FULL={'rise.Wbowl3':dict(heel={1:11.1},foot=(1,),back=(11.9,11.1)),'rise.Ebowl2':dict(heel={0:16.7}),'rise.Ebowl3':dict(foot=(0,)),'rise.Egorge2':dict(heel={0:17.,1:17.,2:17.},back=(17.,17.)),'rise.Earm2':dict(heel={0:17.2,1:17.2,2:17.2},back=(17.2,17.2))}     # places taken by the old bridge's piers and foot: how far back a fin, the stairwell and the other half may go
+SILL={'rise.Wgorge3':.45}                                # a sill made shorter, in front of the upper city's feet
 NOSILL=('rise.Wbowl3','rise.Egorge5')
-LATER=('rise.Egorge5',)                                  # still the old drawing: a house and a garden of the upper city stand where it would need its room
+LATER=('rise.Egorge5',)                                  # taken out: above +145 in the east one walks up through the gardens of the upper city
+# ------------------------------------------------------------------ homes in the stair houses
+TOWNC=[(.10,.30,.28),(.46,.20,.24),(.14,.24,.32),(.44,.36,.16),(.32,.12,.10),(.38,.42,.38),(.50,.46,.38),(.30,.28,.26)]      # painted tin and plaster
+SKIPH=set()                                               # homes left out, because something of another builder stands there
+def shell(S,id,u,d,y,on,rn,lit=.5,**kw):
+    if id in SKIPH or u[1]-u[0]<1.6 or d[1]-d[0]<1.4: return None
+    S.f.box('shell',id,u,d,y,on=on,mat=1,col=rn.choice(TOWNC+HOME[:5]),em=lit,seed=rn.randrange(9999),g=S.g,dist=S.dist,strong='rc',**kw); return id
+def homes(S,up):
+    """people live here: in the opening beside the stair, pushed out over the street, along both outer faces of the fins, and on the top shelf"""
+    st,f,lv,n,U=S.st,S.f,S.lv,len(S.lv)-1,S.U; oi=1-S.wi; b0,b1=S.cell[oi]; bm=(b0+b1)/2; bw=b1-b0; rn=random.Random(st+'homes'); dd=S.dist; fo=[S.fin[oi],S.fin[oi+1]]
+    side=lambda sg,u:(lambda a,d:f.at(u+sg*d,a))           # a wall that faces sideways: a runs into the hill, d into the wall
+    for j in range(n):
+        y,y1=lv[j],lv[j+1]; ce=y1-SLAB-.35; nf=(ce-y)/5; back=next((q['c'],q['size']) for q in (P[IX[f'{st}.{oi}.{j}.st_floor']],)); r=f.loc(back[0][0],back[0][2])[1]+back[1][2]/2
+        q=shell(S,f'{st}.{oi}.{j}.homes',(b0-.01,b1+.01),(STREET+.35,r-.1),(y+.0,ce),fo+[f'{st}.{oi}.{j}.st_floor'],rn); at=lambda u,d:f.at(bm+u,d)
+        if q:
+            f.dress((b0+.1,b1-.1),(STREET+.12,STREET+.3),(y,y+3.2),8,WOOD,dist=dd,seed=rn.randrange(999)); f.dress((b0,b1),(STREET-1.3,STREET+.3),(y+3.3,y+3.4),14,rn.choice(((.40,.06,.05),(.10,.17,.22),(.33,.20,.06),(.13,.20,.14))),dist=dd)
+            c=rn.choice(NEON); x,z=f.at(b1-.5 if oi else b0+.5,STREET-1.2); dress((x,y+5.6,z),(1.3,3.4,.2),f.yaw+90,4,c,dist=dd,seed=rn.randrange(999)) if y<100 else None; x,z=f.at(bm,STREET-1.6); lamp(x,y+3.,z,c if y<0 and rn.random()<.5 else (1.,.62,.3),2.6,dd)
+            h=y+4.; k=0                                    # rooms pushed out over the street, one on top of the other, none alike
+            while h+2.9<y1-1.3:
+                hh=2.95 if rn.random()<.6 or h+6>y1-1.3 else 5.9; a=rn.uniform(0,max(0,bw-3.2))*rn.random(); e=rn.uniform(0,max(0,bw-3.2-a))*rn.random(); dp=rn.uniform(1.5,3.7)
+                if rn.random()<.88: shell(S,f'{st}.{oi}.{j}.out{k}',(b0+a,b1-e),(STREET+.36-dp,STREET+.36),(h,h+hh),[q],rn); f.dress((b0+a-.2,b1-e+.2),(STREET-dp,STREET+.3),(h+hh,h+hh+.12),3,rn.choice((TIN,(.24,.12,.08),(.14,.15,.15))),dist=dd); wash(at,(a-e)/2,h+hh-.4,STREET-dp-.1,f.yaw,dd,rn) if rn.random()<.4 else None
+                h+=hh+.12; k+=1
+        for k,sg,u in ((0,1,0.),(2,-1,S.W)):               # along the outer faces of the outer fins
+            b=0 if k==0 else 1; w=[P[IX[S.fin[k]]]]; dk=f.loc(w[0]['c'][0],w[0]['c'][2])[1]+w[0]['size'][2]/2; h=y+(.6 if S.hung or j else 3.2)
+            row=0
+            while h+2.9<y1+.3 and (j<n-1 or up is not None or h+2.9<y1):
+                a=STREET+rn.uniform(.05,.5); c=0
+                while a+2.6<dk-.1:
+                    L=min(rn.uniform(2.7,4.6),dk-.1-a); free=int(ROOM.get(f'{st[5:]}.{k}','9999')[j])/3; out=min(rn.uniform(1.5,3.0),free if free<3 else 3.); id=f'{st}.{b}.{j}.side{k}{row}{c}'
+                    if rn.random()<HANG:
+                        uu=(u-out,u+.01) if k==0 else (u-.01,u+out)
+                        if shell(S,id,uu,(a,a+L),(h,h+2.8),[S.fin[k]],rn):
+                            f.dress((uu[0]-.2,uu[1]) if k==0 else (uu[0],uu[1]+.2),(a-.2,a+L+.1),(h+2.8,h+2.9),3,rn.choice((TIN,(.24,.12,.08),(.14,.15,.15))),dist=dd)
+                            for e in (a+.3,a+L-.3): A_,B_=f.at(u,e),f.at(u-sg*(out-.2),e); pipe((A_[0],h-1.2,A_[1]),(B_[0],h+.02,B_[1]),.06,(.12,.12,.12))
+                    a+=L+rn.uniform(.15,.5); c+=1
+                h+=2.95; row+=1
+    if up is None:                                         # a house on the top shelf, with the way to the hill kept beside it
+        y=lv[-1]; q=P[IX[f'{st}.{oi}.st_topfloor']]; r=f.loc(q['c'][0],q['c'][2])[1]+q['size'][2]/2; way=2.; u=(b0+way,b1+.01) if oi else (b0-.01,b1-way)
+        if bw-way>1.8: shell(S,f'{st}.{oi}.st_roofhouse',u,(STREET+1.5,min(r-1.6,STREET+9)),(y,y+5.9),[f'{st}.{oi}.st_topfloor',S.fin[oi+1] if oi else S.fin[oi]],rn)
+ROOM={'Earm0.2':'2229','Earm1.2':'2221','Earm2.2':'3339','Ebowl0.0':'0009','Ebowl0.2':'0009','Ebowl1.0':'0000','Ebowl1.2':'0000','Ebowl2.2':'8889','Ebowl3.0':'0009','Ebowl4.0':'0009','Ebowl4.2':'5559','Egorge0.0':'8879','Egorge1.0':'6666','Egorge1.2':'9998','Egorge2.0':'4449','Egorge2.2':'8889','Egorge3.0':'4444','Egorge3.2':'8777','Egorge4.2':'0004','Wbowl0.0':'7779','Wbowl1.0':'8888','Wbowl2.2':'0000','Wbowl3.0':'9900','Wbowl3.2':'0000','Wbowl4.0':'1133','Wgorge0.2':'0009','Wgorge1.2':'0000','Wgorge2.2':'1699','Wgorge3.2':'6669','Wgorge4.0':'9009','Wgorge5.0':'8899','Wgorge5.2':'5599'}      # room beside the outer fins, storey by storey, in thirds of a metre (9 = 3 m or more): what the neighbours leave free
+HANG=.62
 ST={}; BELOW={}; ARR={}; SHORT=[]; MOVED=[]; LOOSE=[]
 def build(K):
     if os.environ.get('STAIRS')=='0': return
@@ -178,12 +228,14 @@ def build(K):
     for st in names: ST[st]=Stack(st)
     UP={}
     for st in names:
-        if ST[st].hung: b=st[:-1]+str(int(st[-1])-1); BELOW[st]=b; UP[b]=ST[b].f.loc(ST[st].f.x,ST[st].f.z)[1]-max(0,5.75-min(latest(ST[st],j,FIN,FIN+WELLW,6)[3] for j in range(len(ST[st].lv)-1)))
-    drop(lambda i:any(i.startswith(st+'.') for st in names))
+        if ST[st].hung: b=st[:-1]+str(int(st[-1])-1); BELOW[st]=b; UP[b]=ST[b].f.loc(ST[st].f.x,ST[st].f.z)[1]-(.5 if st=='rise.Warm2' else 0)-max(0,5.75-min(latest(ST[st],j,*(((ST[st].W-FIN-WELLW,ST[st].W-FIN)) if right(st) else (FIN,FIN+WELLW)),6)[3] for j in range(len(ST[st].lv)-1)))
+    drop(lambda i:any(i.startswith(st+'.') for st in (*names,*LATER)))
+    for st in LATER: STK.pop(st,None)
     n=sweep([(S.f,-.9,S.W+.9,-3.,19.,S.lv[0]-1.,S.lv[-1]+1.4) for S in ST.values()])
+    was=nm_=None
     for st in names:
         S=ST[st]
-        house_A(st,up=UP.get(st))
+        skin=face_of(st,was); was=skin if st[5:-1]==nm_ or not nm_ else skin; nm_=st[5:-1]; house_A(st,skin=skin,left=not right(st),up=UP.get(st)); homes(ST[st],UP.get(st))
     OWNER[0]=own; print(f'stairs: {len(LOG)} flights, {sum(l[4] for l in LOG)} steps, {n} painted things taken out'); print('   fins with no hill behind them:',LOOSE) if LOOSE else None; print('   moved forward on their shelves (m):',MOVED); [print('   starts too near the front:',*x) for x in SHORT]
 # ------------------------------------------------------------------ python stairs.py: builds the city and measures every step
 def measure(LOG,P,DR):
