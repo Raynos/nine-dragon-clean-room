@@ -10,11 +10,18 @@ import type { Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 
 export interface Box { min: Vec; max: Vec }
+/** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
+export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** the district behind it, by its folder */ to: string }
 export interface Card {
+  /** its first street is dressed and may be walked by players. Left out: only whoever builds it comes in */ open?: true;
+  /** where he may be while it is open, if that is less than its `box`: the dressed street with its roofs, and not the bare one behind it */ walk?: readonly Box[];
+  /** every way on foot out of `walk` */ ways?: readonly Way[];
   /** its folder */ id: string; /** the plan's: 1 for D1 */ number: number; name: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];
+  /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
+   *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
 }
 export interface Asked { readonly phone: boolean }
@@ -23,7 +30,8 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
-  /** before its things go */ end?(): void;
+  /** He went away, or left the city: frees what `load` made, above all the pictures painted for it. Then `load` is asked again when he comes
+   *  back. Without `end` it is loaded once and kept, pictures and all */ end?(): void;
 }
 /** m from a district's box: nearer than NEAR it comes, further than FAR it goes */
 export const NEAR = 90, FAR = 130;
@@ -32,6 +40,10 @@ export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(m
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 export const CARDS: readonly Card[] = Object.values(cards);
-export const looksOf = async (id: string, o: Asked): Promise<Looks> => { const get = looks[`../../districts/${id}/look.ts`]; if (!get) throw new Error(`src/districts/${id} has no look.ts`); return (await get())(o); };
+const kept = new Map<string, Looks>();
+export const looksOf = async (id: string, o: Asked): Promise<Looks> => {
+  const was = kept.get(id), get = looks[`../../districts/${id}/look.ts`]; if (was) return was; if (!get) throw new Error(`src/districts/${id} has no look.ts`);
+  const made = await (await get())(o); if (!made.end) kept.set(id, made); return made;
+};
 /** every spot of every district, by '<id>/<name>' */
 export const SPOTS: Readonly<Record<string, Mark>> = Object.fromEntries(CARDS.flatMap((c) => Object.entries(c.spots).map(([k, m]) => [`${c.id}/${k}`, m])));
