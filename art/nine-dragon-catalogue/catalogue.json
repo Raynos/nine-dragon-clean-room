@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T02:19:11.254402+00:00",
+  "updated": "2026-12-22T02:21:51.680131+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -19572,10 +19572,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-keeper-stores-cabinet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.suspended-cable-bundle-sculpture",
@@ -27287,10 +27290,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spiral-pole-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber"
+      ]
     },
     {
       "id": "ultra-night-heron-mechanic.glazed-fitting-rack",
@@ -29018,6 +29024,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reed Keeper • Ward 04 stores cabinet",
+      "desc": "Folded jade enamel service cabinet with a real diamond grille, 92° opening door, 3 ticketed stock shelves, rubbed enamel and bilingual registers. Native swept clearances verified over 34 frames and 3 detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-keeper-stores-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reed-keeper-stores-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-reed-keeper-stores-cabinet-v2-2.webp",
+        "previews/ultra-reed-keeper-stores-cabinet-v2-3.webp",
+        "previews/ultra-reed-keeper-stores-cabinet-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Old Street • Jade Ring barber pole",
+      "desc": "Fired enamel drum with a four-second native rotation, forged stationary yoke, original envelope and three validated GLB detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-spiral-pole-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-spiral-pole-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-spiral-pole-v2-2.webp",
+        "previews/ultra-jade-spiral-pole-v2-3.webp"
+      ]
+    },
     {
       "name": "Larkspur • split-cane harvest basket",
       "desc": "Pear Garden original rebuilt with open split-cane weave, printed orchard tag, removable picking tray and six seated pears. Three native detail tiers.",
