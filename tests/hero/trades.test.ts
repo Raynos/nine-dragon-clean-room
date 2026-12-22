@@ -92,7 +92,8 @@ describe('Chief Engineer Ma', () => {
     // her hands are free, and hang where they are seen: outside the skirt
     expect(ma.anim.carry).toBeNull();
     expect(ma.anim.armOut).toBeGreaterThan(0.05);
-    expect(make('pang').anim.armOut).toBe(0);
+    // so do Pang's beside his short jacket, but not spread like wings
+    const beside = make('pang').anim.armOut; expect(beside).toBeGreaterThan(0.05); expect(beside).toBeLessThan(0.2);
   });
 
   it('carries her drawings in a tube across her back, from the right hip to over the left shoulder', () => {
