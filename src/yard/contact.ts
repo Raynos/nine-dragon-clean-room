@@ -14,11 +14,12 @@ const PICTURES = 3, FAR = 4.5, BRIGHT = 3;
 export class Contact {
   readonly group = new THREE.Group();
   readonly bits = new Bits();
-  private readonly light = new THREE.PointLight(0xffd9a0, 0, FAR, 2);
+  /** the lamp of the flash, for a place that wants it in its scene before anybody fights there: one lamp more, and three.js writes every shader of the scene again */ static lamp(): THREE.PointLight { return new THREE.PointLight(0xffd9a0, 0, FAR, 2); }
   private pictures = 0; private readonly flying: Flying;
-  constructor(fight: Fight) {
+  /** `light`: Contact.lamp(), which stands in the scene already */
+  constructor(fight: Fight, private readonly light: THREE.PointLight = Contact.lamp()) {
     // (always in the scene and dark: a light that comes and goes would have every material made anew)
-    this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.light, this.flying.group);
+    this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.flying.group); if (!light.parent) this.group.add(light);
     const { bits } = this, hero = fight.hero;
     fight.on((e) => {
       const me = hero.pos;

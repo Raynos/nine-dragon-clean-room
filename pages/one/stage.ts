@@ -7,6 +7,8 @@ import { goodsMaterial, goodsSheets } from '../../src/look/green/goods';
 import { rockMaterial, rockSheets } from '../../src/look/green/cliff';
 import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../src/look/green/leaf-material';
 import { oneLight } from '../../src/look/light/one';
+import { SameLamps } from '../../src/look/light/same-lamps';
+import { Contact } from '../../src/yard/contact';
 import { inBackground, type Ready } from '../../src/look/ready';
 import { toSun } from '../../src/look/light/hours';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../src/look/parts/boards';
@@ -15,7 +17,7 @@ import { dirtPictures, scanMaterial } from '../../src/look/scans/material';
 import { SCANS, Scans } from '../../src/look/scans/scans';
 import type { OneLight, PlaceParts } from './types';
 
-export interface Scenery { /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
+export interface Scenery { /** the flash of steel on steel (src/yard/contact.ts), there from the start: a lamp that comes in with him would have every shader of the place written again */ flash?: THREE.PointLight; /** the shaders of something that is not in the picture yet, made between the pictures and not in one: it stands there at once when it is wanted. Give it its cold edge first */ makes(o: THREE.Object3D): Promise<void>; anew(): void; scene: THREE.Scene; light: OneLight; readonly ready: boolean; draw(dt: number): void; stop(): void }
 
 export interface Wear { readonly scans: Scans; readonly dirt: Awaited<ReturnType<typeof dirtPictures>>; readonly rooms: Awaited<ReturnType<typeof roomPictures>> }
 export class Screen {
@@ -59,12 +61,13 @@ export class Screen {
     if (bills.length) flat(billMesh(bills), await billMaterial(dirt.noise, now));
     await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; own.push(x.material as THREE.Material); light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
     for (const t of p.things ?? []) scene.add(t);
-    let seconds = 0, drawn = 0;
+    const flash = Contact.lamp(); scene.add(flash);
+    let seconds = 0, drawn = 0; const lamps = new SameLamps();
     return {
-      scene, light, get ready() { return light.ready; },
+      flash, scene, light, get ready() { return light.ready; },
       draw(dt) {
         seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
-        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++;
+        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++; lamps.look((renderer.lighting as unknown as { getNode(s: THREE.Scene): { getLights(): THREE.Light[] } }).getNode(scene).getLights());
       },
       // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
       // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
