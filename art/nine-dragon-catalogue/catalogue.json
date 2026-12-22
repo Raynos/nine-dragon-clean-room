@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:58:32.522782+00:00",
+  "updated": "2026-12-22T11:02:34.956796+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12397,10 +12397,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lower-city-first-rain-07-pharmacy-capsule-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.rose-neon-laundry-sign",
@@ -17189,10 +17192,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-red-chess-social-room-stools-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room"
+      ]
     },
     {
       "id": "social-tea-room.decorative-mahjong-tile-set",
@@ -18498,10 +18504,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-finch-west-market-storage-bins",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "ceramics-v1.celadon-rice-bowl",
@@ -18957,10 +18966,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.open-steel-stringer-stairs",
@@ -19251,10 +19263,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sump-swallow-pile-forest-salvage-brace",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.corrugated-utility-bunker",
@@ -30785,6 +30800,109 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sump Swallow 27 | Pile Forest Salvage Brace",
+      "desc": "Glazed yard registry, rolled jade flanges, recessed iron web, independent grounded plinths and a real inspection eye. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sump-swallow-pile-forest-salvage-brace",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/sump-swallow-pile-forest-salvage-brace-1.webp",
+      "morePreviews": [
+        "previews/sump-swallow-pile-forest-salvage-brace-2.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-3.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-4.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-5.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-6.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-7.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-8.webp",
+        "previews/sump-swallow-pile-forest-salvage-brace-9.webp"
+      ]
+    },
+    {
+      "name": "Red Chess • Taiping Social-Room Stools",
+      "desc": "Four original-fit oxblood vinyl seats with shaped double welt, enamel steel tube legs, rubber boots, pressed signage and open side braces. Three verified static GLBs plus editable source and genuinely native matched proof from the original Taiping room.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-red-chess-social-room-stools-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-red-chess-social-room-stools-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-red-chess-social-room-stools-v2-2.webp",
+        "previews/ultra-taiping-red-chess-social-room-stools-v2-3.webp",
+        "previews/ultra-taiping-red-chess-social-room-stools-v2-4.webp",
+        "previews/ultra-taiping-red-chess-social-room-stools-v2-5.webp"
+      ]
+    },
+    {
+      "name": "West Market • Market Finch No. 08 stock bins",
+      "desc": "Exact original legacy West Market P1 remaster: three independently modeled oxide-red, peacock and honey-oak crates with true open hand gaps and slatted bottoms, plus a closed folded flax sack with real tied cord. Authored native LODs, exact original source replay, matching floor context and editable source. Decorative art only, no game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-finch-west-market-storage-bins",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-market-finch-west-market-storage-bins-1.webp",
+      "morePreviews": [
+        "previews/ultra-market-finch-west-market-storage-bins-2.webp",
+        "previews/ultra-market-finch-west-market-storage-bins-3.webp",
+        "previews/ultra-market-finch-west-market-storage-bins-4.webp",
+        "previews/ultra-market-finch-west-market-storage-bins-5.webp",
+        "previews/ultra-market-finch-west-market-storage-bins-6.webp"
+      ]
+    },
+    {
+      "name": "Hanging Wall • Treadlock 19 slotted grate landing",
+      "desc": "Exact structural footprint of the legacy permanent grated landing: 23 individually milled closed galvanized treads above 22 genuine slots, dressed oxide enclosure, fixed keyed bronze corners, three lower span beams and three crossbars. Three verified detail tiers retain every opening; matched staged native WebGL from a physical archived-source replay. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-2.webp",
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-3.webp",
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-4.webp",
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-5.webp",
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-6.webp",
+        "previews/ultra-hanging-wall-treadlock-19-slotted-grate-landing-v2-7.webp"
+      ]
+    },
+    {
+      "name": "First Rain 07 Pharmacy Capsule · West Market",
+      "desc": "A two-sided retro pharmacy capsule with original Traditional Chinese and English artwork fired onto ivory enamel, a rolled oxblood shell, cast wall pads and diagonal arm brackets. Three true metric LODs preserve the original footprint and have independently right-reading faces. Native matched historical evidence and West Market placement from both approaches. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lower-city-first-rain-07-pharmacy-capsule-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-2.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-3.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-4.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-5.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-6.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-7.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-8.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-9.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-10.webp",
+        "previews/ultra-lower-city-first-rain-07-pharmacy-capsule-v2-11.webp"
+      ]
+    },
     {
       "name": "Vesper Press • Sealed print shop exhibit",
       "desc": "P1 Studio Nine static enclosed print-shop display. Patinated cast enamel, three cherry drawers, bilingual exhibit badge and a fixed paper sample on the sealed prop. Exact PS02 archive fit and three native verified LODs; no operational parts.",
@@ -52829,6 +52947,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Sparrow Town · Listening Library",
+      "desc": "Six exact near-detail GLBs in a warm record shop: Copper Needle shelves, Blue Dawn turntable, SleeveNote crates, Amber Harmonics guitars, Sable Tone monitors and the Clear String waiting bench. Static review scene, no gameplay or audio integration and no new pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/sparrow-town-listening-library-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/sparrow-town-listening-library-wide.webp",
+          "label": "Room-wide selection: bench, crate browse and listening stations"
+        },
+        {
+          "path": "previews/sparrow-town-listening-library-sleeves.webp",
+          "label": "Album artwork and acoustic guitars under the warm pendants"
+        },
+        {
+          "path": "previews/sparrow-town-listening-library-playing-side.webp",
+          "label": "Analog player console and distinct open-driver monitors"
+        }
+      ]
+    },
     {
       "name": "Tea Terraces · First Pick Yard",
       "desc": "Seven actual near-detail GLBs in one stepped terrace: shaded Mistbreak pavilion, Hearthgrain sorting bench, Four Dawns woven sieves, North Seep wall, First Flush hedge, Witherwheel drying tray and First Pick tea sack. Static review stage, not gameplay or a new pack count.",
