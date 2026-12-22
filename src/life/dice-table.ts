@@ -1,0 +1,63 @@
+// What he can do at a table where they play for coins, as a window of its own at the foot of the picture: the stake, what to bet on, and getting up. By mouse,
+// finger, keys and pad. It asks the house (house.ts) and pays nothing itself.
+import './dice-table.css';
+import { GAMES, LEAST, type Game, type House, type No } from './house';
+
+const STAKES = [5, 10, 20, 50, 100, 200, 500];
+type Thrown = readonly [number, number, number] | { readonly heap: number; readonly left: number };
+/** a game at a table, in words. `goes`: said while the cup is on; `shows`: what lay under it */
+export interface Spec { id: 'dice' | 'beads'; picks: readonly (readonly [id: string, name: string, pays: string])[]; asks: string; goes: string; shows(t: Thrown): string }
+export const SPECS: Readonly<Record<Spec['id'], Spec>> = {
+  dice: {
+    id: 'dice', picks: [['small', 'Small', '4 to 10, pays 1 to 1'], ['big', 'Big', '11 to 17, pays 1 to 1'], ['three-alike', 'Three alike', 'pays 30 to 1']], asks: 'What will the three dice show?', goes: 'The cup goes over the dice.',
+    shows(t) { const d = t as readonly [number, number, number], sum = d[0] + d[1] + d[2]; return `${d.join(', ')}: ${d[0] === d[1] && d[1] === d[2] ? 'three alike' : `${sum}, ${sum <= 10 ? 'small' : 'big'}`}`; },
+  },
+  beads: {
+    id: 'beads', picks: [1, 2, 3, 4].map((n) => [String(n), `${['', 'One', 'Two', 'Three', 'Four'][n]} left`, 'pays 2.85 to 1']), asks: 'The beads are drawn off by fours. How many are left?', goes: 'He takes a handful of beads.',
+    shows(t) { const { heap, left } = t as { heap: number; left: number }; return `${heap} beads, ${left} left`; },
+  },
+};
+const WHY: Readonly<Record<No, string>> = { short: 'You have too few coins for this table.', 'lost enough': 'The dealer shakes his head. Enough for tonight.', 'won enough': 'You have won all this table pays in one night.', 'too much': 'That is too much for this table.', 'a hand is open': 'Another game of yours is still open.' };
+export const why = (no: No): string => WHY[no];
+export interface Round { pick: string; stake: number; thrown: Thrown; net: number }
+
+export class DiceTable {
+  private readonly root = Object.assign(document.createElement('div'), { className: 'dice', hidden: true }); private readonly says = Object.assign(document.createElement('p'), { className: 'says' }); private readonly line = document.createElement('p');
+  private readonly stakes = document.createElement('b'); private readonly less = document.createElement('button'); private readonly more = document.createElement('button'); private readonly picks: HTMLButtonElement[]; private readonly up = document.createElement('button');
+  private stake = 10; private busy = false; private at = 2;
+  private readonly game: Game;
+  constructor(private readonly spec: Spec, private readonly house: House, private readonly coins: () => number, private readonly did: { bet(r: Round): void; leaves(): void; turns(): void }) {
+    this.game = GAMES.get(spec.id)!; const button = (b: HTMLButtonElement, html: string, name: string, on: () => void): HTMLButtonElement => { b.type = 'button'; b.innerHTML = html; b.setAttribute('aria-label', name); b.onclick = on; return b; }, row = (c: string, ...all: HTMLElement[]): HTMLElement => { const d = Object.assign(document.createElement('div'), { className: c }); d.append(...all); return d; };
+    button(this.less, '<kbd>←</kbd>Less', 'Stake less', () => this.steps(-1)); button(this.more, '<kbd>→</kbd>More', 'Stake more', () => this.steps(1)); button(this.up, '<kbd>E</kbd>Get up', 'Get up', () => did.leaves());
+    this.picks = spec.picks.map(([id, name, pays], i) => button(document.createElement('button'), `<kbd>${i + 1}</kbd>${name}<small>${pays}</small>`, `${name}, ${pays}`, () => this.bets(id))); this.says.setAttribute('role', 'status');
+    this.root.append(this.says, row('stake', this.less, this.stakes, this.more), row('picks', ...this.picks), row('foot', this.line, this.up)); document.body.append(this.root);
+  }
+  private get can(): number { return this.house.no() ? 0 : this.house.most(1); }
+  private steps(by: number): void { const all = STAKES.filter((s) => s <= this.can), i = Math.max(0, all.filter((s) => s <= this.stake).length - 1); if (!all.length || this.busy) return; this.stake = all[Math.max(0, Math.min(all.length - 1, i + by))]!; this.did.turns(); this.shows(); }
+  private bets(pick: string): void {
+    if (this.busy || this.house.no()) return; const r = this.house.bet(this.game, pick, this.stake); if (typeof r === 'string') { this.tell(why(r)); return; }
+    this.busy = true; this.tell(this.spec.goes); this.did.bet({ pick, stake: this.stake, thrown: r.thrown as Round['thrown'], net: r.net }); this.shows();
+  }
+  /** the cup is off */
+  settled(r: Round): void {
+    this.busy = false; this.tell(`${this.spec.shows(r.thrown)}. ${r.net > 0 ? `You win ${r.net}.` : `You lose ${-r.net}.`}`, r.net > 0 ? 'won' : 'lost'); this.shows();
+  }
+  tell(text: string, how = ''): void { this.says.textContent = text; this.says.className = `says ${how}`; }
+  opens(): void { this.busy = false; const no = this.house.no(); this.tell(no ? why(no) : this.spec.asks); this.root.hidden = false; document.body.classList.add('at-dice'); this.shows(); }
+  shuts(): void { this.root.hidden = true; document.body.classList.remove('at-dice'); }
+  stop(): void { this.shuts(); this.root.remove(); }
+  shows(): void {
+    // (while the cup is shaken the purse must not say how it ends)
+    const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(); this.line.textContent = `You have ${this.coins()} coins.${no ? '' : ` Tonight you can lose ${this.loses()} more at most.`}`; if (no && this.says.className === 'says ') this.tell(why(no)); }
+    this.stakes.textContent = `Stake ${this.stake}`; const off = this.busy || most < LEAST; this.less.disabled = off || this.stake <= STAKES[0]!; this.more.disabled = off || !STAKES.some((s) => s > this.stake && s <= most);
+    this.picks.forEach((b, i) => { b.disabled = off || this.stake > this.house.most(this.game.best(this.spec.picks[i]![0])); }); this.up.disabled = this.busy;
+  }
+  private loses(): number { return this.house.left; }
+  /** a key, by its place on the board. True: it was for the table */
+  key(code: string): boolean {
+    const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(code); if (i >= 0 && this.picks[i]) { this.picks[i]!.click(); return true; }
+    if (code === 'ArrowLeft' || code === 'KeyA') { this.less.click(); return true; } if (code === 'ArrowRight' || code === 'KeyD') { this.more.click(); return true; } if (code === 'KeyE') { this.up.click(); return true; } return false;
+  }
+  /** a pad: to the next button (so many), or press it */
+  pad(by: number): void { const all = [this.less, this.more, ...this.picks, this.up]; if (!by) { all[this.at]!.click(); return; } this.at = (this.at + by + all.length) % all.length; all.forEach((b, i) => b.classList.toggle('on', i === this.at)); }
+}

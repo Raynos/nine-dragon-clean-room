@@ -19,6 +19,7 @@ import { camp, his, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
 import type { RaceAt } from '../life/race-posts';
+import type { Gambling } from '../life/table-look';
 import type { Visit } from './visit';
 
 export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
@@ -37,7 +38,7 @@ export interface Ground {
   /** Middles of quiet ground, as round a town's shops: within ten metres nobody waits for him, and nobody follows him in */ quiet?: readonly Vec[]; /** where its smith buys and sells */ smith?: Vec;
   rares: readonly Rare[]; /** room for somebody in trouble (src/zone/open/trouble.ts) */ trouble?: TroubleAt; /** its ways out to other places, on foot (src/zone/open/ways.ts) */ ways?: readonly WayOut[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
-  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[];
+  /** its races over the roofs (src/zone/open/races.ts) */ races?: readonly RaceAt[]; /** where they play for coins (src/zone/open/tables.ts) */ tables?: readonly Gambling[];
   /** who lives there (src/zone/open/people.ts) */ people?: People;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }

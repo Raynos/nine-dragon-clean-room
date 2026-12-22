@@ -38,6 +38,8 @@ export class House {
     return n;
   }
   private get limit(): number { return Math.floor(this.night.came * NIGHT); }
+  /** what he can still lose tonight */
+  get left(): number { return Math.max(0, Math.min(this.earner.person.coins, this.limit + this.tonight().net)); }
   /** the most he may stake now on something that can cost `times` the stake and pay `best` */
   most(best = 1, times = 1): number {
     const n = this.tonight();
