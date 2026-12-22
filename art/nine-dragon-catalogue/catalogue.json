@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:02:34.956796+00:00",
+  "updated": "2026-12-22T11:06:34.896814+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12868,10 +12868,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-rainwake-jade-hip-roof-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "traditional-roof.terracotta-gable-tile-roof",
@@ -16422,10 +16425,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-tonsure-wing-kee-wall-shelves",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop"
+      ]
     },
     {
       "id": "barber-shop.mirror-frame-assembly",
@@ -17234,10 +17240,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room-jasmine-hour-tea-service-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room"
+      ]
     },
     {
       "id": "social-tea-room.community-room-wall-and-window",
@@ -17825,10 +17834,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-jade-air-36-hinged-transom-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "civic-maintenance.closed-decorative-cast-pump-housing",
@@ -18408,10 +18420,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-gull-west-market-flat-digital-scale",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.sack-platform-scale",
@@ -30800,6 +30815,107 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade Tonsure | Wing Kee Wall Shelves",
+      "desc": "Three-tier fitted red elm shelves, six individual pottery labels, brass rails and clear sightlines around the original Wing Kee mirror. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-tonsure-wing-kee-wall-shelves",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/jade-tonsure-wing-kee-wall-shelves-1.webp",
+      "morePreviews": [
+        "previews/jade-tonsure-wing-kee-wall-shelves-2.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-3.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-4.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-5.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-6.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-7.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-8.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-9.webp",
+        "previews/jade-tonsure-wing-kee-wall-shelves-10.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Jade Air 36 hinged transom",
+      "desc": "Exact-fit remaster of the original 3.20 × 3.00 m outward-opening twin transom bay. Separately glazed upper vents and lower panes, real air slots, seated stays and fixed hinges, split-cane privacy shades and celadon drip sill. Three runtime model detail tiers; actual same-camera WebGL from verified source replay and replacement. No game integration; contextual architecture is proof staging.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-jade-air-36-hinged-transom-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-jade-air-36-hinged-transom-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-2.webp",
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-3.webp",
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-4.webp",
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-5.webp",
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-6.webp",
+        "previews/ultra-taiping-jade-air-36-hinged-transom-v2-7.webp"
+      ]
+    },
+    {
+      "name": "West Market • Blue Gull No. 24 flat digital scale",
+      "desc": "Exact legacy art remaster: a satin teal West Market checkout scale with a genuinely separate brushed deck and visible air gap, slightly tilted static display, ordinary grounded rubber feet and sealed decorative controls. Original independently hashed source comparison, actual native staged proof, procedural editable and real three tiers. No working electronics, weighing or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-gull-west-market-flat-digital-scale",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-gull-west-market-flat-digital-scale-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-gull-west-market-flat-digital-scale-2.webp",
+        "previews/ultra-blue-gull-west-market-flat-digital-scale-3.webp",
+        "previews/ultra-blue-gull-west-market-flat-digital-scale-4.webp",
+        "previews/ultra-blue-gull-west-market-flat-digital-scale-5.webp",
+        "previews/ultra-blue-gull-west-market-flat-digital-scale-6.webp"
+      ]
+    },
+    {
+      "name": "Rainwake Jade Pavilion Roof · Pear Garden",
+      "desc": "A distinct four-hip pavilion roof with individually lapped jade ceramic courses, split ceramic cloud crests, pressed gold drip mouths and true cedar rafters underneath. Three metric models preserve the original eave datum, mount and envelope. Matched native photos use the historical roof and original pavilion frame, hall wall and terracotta neighbor. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-rainwake-jade-hip-roof-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-2.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-3.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-4.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-5.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-6.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-7.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-8.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-9.webp",
+        "previews/ultra-pear-garden-rainwake-jade-hip-roof-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Jasmine Hour • Taiping community tea service",
+      "desc": "P1 community tea service in the Taiping social room: warm teak table, redware tea pot, five genuinely open tea cups and a decorated jasmine tin. Exact bounds of a pinned archived source replay; proven native studio and original context comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room-jasmine-hour-tea-service-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/social-tea-room-jasmine-hour-tea-service-v2-1.webp",
+      "morePreviews": [
+        "previews/social-tea-room-jasmine-hour-tea-service-v2-2.webp",
+        "previews/social-tea-room-jasmine-hour-tea-service-v2-3.webp"
+      ]
+    },
     {
       "name": "Sump Swallow 27 | Pile Forest Salvage Brace",
       "desc": "Glazed yard registry, rolled jade flanges, recessed iron web, independent grounded plinths and a real inspection eye. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
