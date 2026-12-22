@@ -302,7 +302,7 @@ export class ScenePlayer {
     }
     if (run.again) { const { pos, car } = run.again, c = car?.pose ?? { x: 0, y: 0, z: 0 }; hero.teleport({ x: pos.x + c.x, y: pos.y + c.y, z: pos.z + c.z }, run.again.facing); cam.yaw = run.again.yaw; cam.pitch = run.again.pitch; }
     // (in one that has given them back already, a skip leaves them where the player has them)
-    else if (framed && run.score.moves(run.score.hero) && run.t < run.score.liveAt && (why === 'skip' || (why === 'end' && run.data.holds))) this.release(run);
+    else if (framed && run.score.moves(run.score.hero) && run.t < run.score.liveAt && (why === 'skip' || (why === 'end' && run.data.holds && run.score.aloft(run.score.hero, run.score.length - 1e-4)))) this.release(run); // (seen to its end on the ground, they stand there already)
     if (framed && done) this.calm = GRACE;
     // the place's numbers: those that stay are there now, the rest go home
     const stay = done ? run.score.staying() : new Map<string, number>();
@@ -324,12 +324,11 @@ export class ScenePlayer {
     this.want();
   }
 
-  /** where this one stands when the scene is over, seen or skipped: for whoever takes them over, such as a fight */
-  ends(who: string): { pos: P3; facing: number } | null {
+  /** how this one is when the scene is over, seen or skipped: for whoever takes them over, such as a talk or a fight */
+  ends(who: string): ActorPose | null {
     const run = this.main;
     if (!run || !(who in run.data.cast)) return null;
-    const { pos, facing } = run.score.actor(who, run.score.length, this.live(run));
-    return { pos, facing };
+    return run.score.actor(who, run.score.length, this.live(run));
   }
 
   /** once a frame: is the skip button or key down? Returns how far the hold has come, 0 to 1. */

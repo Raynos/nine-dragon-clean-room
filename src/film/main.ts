@@ -59,7 +59,7 @@ async function boot(): Promise<void> {
   scene.add(roof);
   for (const x of [-0.05]) scene.add(box(0.07, 0.07, 2400, line, x, HIGH + 6.5, 1200));
   const pylons = new THREE.Group();
-  for (let i = -3; i < 12; i++) { const z = i * 72; pylons.add(box(0.9, HIGH - LOW + 8, 0.9, dark, 4.3, (LOW - HIGH) / 2 + 3.4, z), box(5.4, 0.3, 0.9, dark, 1.9, PYLON.up - 0.15, z), box(5, 0.25, 0.4, dark, 1.8, 7, z)); }
+  for (let i = -3; i < 12; i++) { const z = i * 72; pylons.add(box(0.9, HIGH - LOW + 8, 0.9, dark, -4.3, (LOW - HIGH) / 2 + 3.4, z), box(6.9, 0.3, 0.9, dark, -0.95, PYLON.up - 0.15, z), box(4.6, 0.25, 0.4, dark, -2.1, 7, z)); }
   scene.add(pylons);
   const hook = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 24), grey(0xc08a3a, 0.4)); hook.position.set(BRACKET.x, BRACKET.y, BRACKET.z); scene.add(hook);
   const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 6).translate(0, 0.5, 0), line); rope.visible = false; scene.add(rope);
@@ -92,7 +92,7 @@ async function boot(): Promise<void> {
   // hook. The roof meets the pylon she waits on at the moment the scene needs it.
   let soon: { id: string; left: number } | null = null, time = 0;
   const meet = (id: string, after: number) => { if (id === 'c02') pylons.position.set(0, HIGH, game.rides.get(ROOF.id).cars[0].pose.z + PYLON.z + ROOF.speed * after); };
-  const start = (id: string) => { if (!SCENES[id]) throw new Error(`no scene ${id}`); game.ready(id); meet(id, 0.5); soon = { id, left: 0.5 }; };
+  const start = (id: string) => { if (!SCENES[id]) throw new Error(`no scene ${id}`); game.ready(id); stayed.clear(); meet(id, 0.5); soon = { id, left: 0.5 }; };
   const again = (id: string) => { meet(id, 0); return game.play(id, true); };
   const tick = () => {
     time += M.tick; input.update(time); hand.now = time;
@@ -104,23 +104,34 @@ async function boot(): Promise<void> {
   const strike = (a: { t: number; move: { id: string; wind: number; active: number; end: number }; late?: number } | null): ActorPose['strike'] => (a ? { clip: a.move.id === 'thrust' ? 'thrust' : a.move.id === 'back cut' || a.move.id === 'launch' ? 'back' : 'cut', u: phaseOf(a.t, a.move.wind, a.move.active, a.move.end, a.late as never) } : undefined);
   const plain = (pos: P3, facing: number, vel: P3, lookAt: P3 | null): ActorPose => ({ pos, facing, vel, lookAt, gaze: null, action: null, face: {}, line: null });
   const still = { x: 0, y: 0, z: 0 };
-  let ms = 0;
+  const stayed = new Map<string, { a: ActorPose; on: P3 | null }>();
+  let ms = 0, lately = -1;
   const show = (dt: number, k: number) => {
     const t0 = performance.now(), aspect = camera.aspect, world = dt * (scenes.main ? scenes.pace : 1);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
-    cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
-    const lens = scenes.lens(dt, aspect, k), acting = scenes.actors(k), seen = new Set<string>();
+    const lens = game.view(dt, feet, aspect, k, input.move), acting = scenes.actors(k), seen = new Set<string>();
     const car = game.rides.get(ROOF.id).cars[0], c = drawn(car, k);
     roof.position.set(c.x, c.y, c.z); roof.rotation.set(0, c.yaw, (-game.nums.dip * Math.PI) / 180);
     const onRoof = Math.abs(feet.x) < 20, air = onRoof ? { x: 0.8, y: 0, z: -ROOF.speed * 1.2 } : { x: 0.7, y: 0, z: 0.5 };
     rope.visible = false; bucket.visible = false;
+    const shot = scenes.staged(k)?.i ?? -1, fresh = shot >= 0 && shot !== lately; lately = shot;
     const lined = (from: THREE.Vector3, to: P3) => { const d = new THREE.Vector3(to.x, to.y, to.z).sub(from); rope.visible = true; rope.position.copy(from); rope.scale.set(1, d.length(), 1); rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
+    // who was in it stays there afterwards, as they will for the talk that comes next; not those who fight now
+if (scenes.main) {
+      // (as the scene leaves them, not as a skip finds them)
+      stayed.clear();
+      if (!scenes.main.again) for (const [who, x] of Object.entries(scenes.main.data.cast)) {
+        const a = who === 'hero' || x.role === 'foe' ? null : scenes.ends(who);
+        if (a) stayed.set(who, { a, on: scenes.main.data.aboard ? { x: a.pos.x - car.pose.x, y: a.pos.y - car.pose.y, z: a.pos.z - car.pose.z } : null });
+      }
+    }
+    else for (const [who, s] of stayed) acting.set(who, { ...s.a, vel: still, landed: undefined, talk: 0, pos: s.on ? { x: s.on.x + c.x, y: s.on.y + c.y, z: s.on.z + c.z } : s.a.pos });
     for (const [who, a] of acting) {
       if (who === 'bucket') { bucket.visible = true; bucket.position.set(a.pos.x, a.pos.y + 0.16, a.pos.z); bucket.rotation.z = -(a.pos.x - c.x) / 0.16; continue; }
-      const kind = KINDS[who]; if (!kind || (who === 'hero' && a.own)) continue;
+      const kind = KINDS[who]; if (!kind || (who === 'hero' && a.own) || game.taken.has(who)) continue;
       const p = person(who, kind); seen.add(who); p.mesh.visible = true;
       if (who === 'ho') p.askew = game.nums.helmet;
-      p.drawn = who !== 'zhen'; p.show(a, world, air);
+      p.drawn = who !== 'zhen'; p.show(a, world, air, fresh);
       if (a.air?.hook && a.air.how === 'haul') lined(p.blade.grip, a.air.hook);
     }
     if (!seen.has('hero')) {

@@ -113,7 +113,6 @@ export class Person {
       skirt.computeVertexNormals();
       add('waist', c.cloth, skirt, { other: B.hem, share: (v) => -v.y });
       add('pelvis', 0x3a2233, at(new THREE.CylinderGeometry(0.168, 0.172, 0.11, 20), 0, 0.09, 0));
-      chain(5, 0.13, () => 0.08, 0.012, 0x3a2233, 3, 7, () => this.place({ up: 1.05, fwd: -0.16, left: 0.03 }));
       this.tassel = chain(5, 0.1, (i) => 0.022 + i * 0.006, 0.022, RED, 1.3, 9.8, () => this.place({ up: 1.05, fwd: 0.14, left: 0.24 }));
       jian(true);
     }
@@ -159,9 +158,9 @@ export class Person {
   }
 
   /** `air`: how the wind blows here (m/s). `dt` 0 draws the same moment again */
-  show(a: ActorPose, dt: number, air: P3): void {
+  show(a: ActorPose, dt: number, air: P3, shot = false): void {
     const k = this.tall / 1.75, damp = (r: number) => (this.fresh ? 1 : 1 - Math.exp(-r * dt));
-    const jumped = this.fresh || this.feet.distanceToSquared(V(a.pos.x, a.pos.y, a.pos.z)) > 1.5;
+    const jumped = this.fresh || shot || this.feet.distanceToSquared(V(a.pos.x, a.pos.y, a.pos.z)) > 1.5;
     this.feet.set(a.pos.x, a.pos.y, a.pos.z);
     // what the scene no longer says is let go of, not dropped
     this.held = a.held ?? ((h: Held, r: number): Held => ({ ...h, lean: { x: h.lean.x * r, z: h.lean.z * r }, crouch: h.crouch * r, bend: h.bend * r, twist: h.twist * r, right: h.right && { ...h.right, k: h.right.k * r }, left: h.left && { ...h.left, k: h.left.k * r }, footR: null, footL: null, fistR: h.fistR * r, fistL: h.fistL * r }))(this.held, 1 - damp(7));
@@ -186,7 +185,7 @@ export class Person {
     const neck = this.place({ up: 1.545 }), eyes = this.place({ up: 1.65 });
     let wantYaw = 0, wantPitch = 0;
     const to = a.gaze ?? a.lookAt;
-    if (to) { const d = V(to.x, to.y, to.z).sub(eyes); wantYaw = Math.max(-1.25, Math.min(1.25, Math.atan2(d.dot(left), d.dot(fwd)) - t)); wantPitch = Math.max(-0.9, Math.min(0.75, Math.atan2(d.y, Math.hypot(d.x, d.z)))); }
+    if (to) { const d = V(to.x, to.y, to.z).sub(eyes); wantYaw = Math.max(-1.25, Math.min(1.25, Math.atan2(d.dot(left), d.dot(fwd)) - t)); wantPitch = Math.max(-0.62, Math.min(0.75, Math.atan2(d.y, Math.hypot(d.x, d.z)))); }
     const turn = jumped ? 1 : damp(9);
     this.head.yaw += (wantYaw - this.head.yaw) * turn; this.head.pitch += (wantPitch - this.head.pitch) * turn;
     const face = chestFwd.clone().applyAxisAngle(UP, this.head.yaw), nod = V(face.x * Math.cos(this.head.pitch), Math.sin(this.head.pitch), face.z * Math.cos(this.head.pitch));
@@ -247,10 +246,14 @@ export class Person {
     }
     const wind = V(air.x, air.y, air.z);
     for (const { strip, first, n, root } of this.strips) {
+      // (what hangs on them has hung there a while when a shot begins)
+      if (jumped) for (let i = 0; i < 90; i++) strip.update(root(), wind, 1 / 60);
       strip.update(root(), wind, dt);
       for (let i = 0; i < n; i++) this.set(first + i, strip.at[i], strip.at[i + 1].clone().sub(strip.at[i]), chestFwd);
     }
     this.fresh = false;
+    // (the renderer would do this itself, and hand the last frame's to the card: at a cut nobody is there yet)
+    this.mesh.skeleton.update();
   }
   /** her sword is in her hand; and what a blade points at when no clip has it */
   drawn = false;

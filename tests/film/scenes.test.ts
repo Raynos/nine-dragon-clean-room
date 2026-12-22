@@ -3,10 +3,13 @@
 import { describe, expect, it } from 'vitest';
 import { SCENES } from '../../src/film/scenes';
 import { SOUNDS } from '../../src/film/noise';
+import { Physics } from '../../src/core/physics';
 import { M } from '../../src/metrics';
 import { GRACE } from '../../src/scene/player';
+import type { SceneData } from '../../src/scene/data';
+import { faults, sides } from '../../src/scene/safe';
 import { Score } from '../../src/scene/score';
-import { FilmRig } from './rig';
+import { FilmRig, stillAt, TALL, WIDE } from './rig';
 
 const TAKES = { take: () => 1, length: () => 0 };
 const make = async (id: string) => { const r = await FilmRig.make(id); return r; };
@@ -18,11 +21,41 @@ describe('scenes in grey', () => {
     for (const d of Object.values(SCENES)) for (const s of d.sounds ?? []) expect(SOUNDS, d.id).toContain(s.sound);
   });
 
+  it('has nothing wrong with any of them, wide or tall', async () => {
+    const r = await make('c02');
+    for (const d of Object.values(SCENES)) for (const aspect of [WIDE, TALL]) {
+      const score = new Score(d, TAKES), live = stillAt(r, d, aspect);
+      expect([...faults(r.phys, score, live), ...sides(score, live)], `${d.id}, ${aspect}`).toEqual([]);
+    }
+  });
+  it('sees two people change sides at a cut, and a hand that does not reach', async () => {
+    const r = await make('c02'), take = (d: SceneData) => new Score(d, TAKES);
+    // (as the press scene once was)
+    const flipped = { ...SCENES.answer, shots: SCENES.answer.shots!.map((s, i) => (i === 1 ? { ...s, az: 72 } : s)) };
+    expect(sides(take(flipped), stillAt(r, flipped, WIDE)).join()).toMatch(/hero and club change sides as "he looks up at it"/);
+    const c02 = SCENES.c02, far = { ...c02, marks: { ...c02.marks, zhen: { ...c02.marks!.zhen, x: c02.marks!.zhen.x - 0.5 } } };
+    expect(faults(r.phys, take(far), stillAt(r, far, WIDE)).join()).toMatch(/zhen's hand is .* short/);
+  });
   it('refuses a scene that moves the hero through the air without holding him', () => {
     expect(() => new Score({ ...SCENES.hook, holds: undefined }, TAKES)).toThrow(/must hold him/);
   });
   it('refuses a press that does not end on a cut', () => {
     expect(() => new Score({ ...SCENES.answer, presses: [{ t: 1.7, button: 'attack', wait: 2.5 }] }, TAKES)).toThrow(/no cut/);
+  });
+
+  // (it once looked where they had been before the cut, for one frame: an empty roof)
+  it('looks at the right place from the first frame of every shot', async () => {
+    const r = await make('c02');
+    for (const d of Object.values(SCENES)) for (const aspect of [WIDE, TALL]) {
+      const score = new Score(d, TAKES), live = stillAt(r, d, aspect);
+      for (const shot of score.shots) {
+        const first = score.lens(shot.t, live).eye;
+        for (let i = 1; i < 400; i++) {
+          const e = score.lens(shot.t + i * 4.1e-5, live).eye;
+          expect(Math.hypot(e.x - first.x, e.y - first.y, e.z - first.z), `${d.id}, "${shot.name}", ${i}`).toBeLessThan(0.35);
+        }
+      }
+    }
   });
 
   it('C2: every event once and in order, and he is on the riding roof afterwards', async () => {
@@ -35,9 +68,17 @@ describe('scenes in grey', () => {
     expect(r.nums.dip).toBeCloseTo(0, 2);
     expect(r.nums.helmet).toBe(0);
   });
+  // (skipped in the first shot, Ho once stayed hanging over the edge)
+  it('C2: whoever is still there stands where the scene leaves him, though it was skipped at once', async () => {
+    const r = await make('c02');
+    r.play('c02'); r.run(0.3);
+    const c = r.rides.get('roof').cars[0].pose, ho = r.scenes.ends('ho')!;
+    expect(ho.pos.x - c.x).toBeCloseTo(0.62, 1);
+    expect(Math.hypot(ho.held!.lean.x, ho.held!.lean.z)).toBeLessThan(1);
+  });
   it('C2: a skip at any moment leaves the same game as watching it', async () => {
     const whole = await make('c02'); whole.play('c02'); whole.finish(); whole.run(1.5);
-    for (let at = 0; at < 9.5; at += 0.7) {
+    for (let at = 0; at < 10.6; at += 0.7) {
       const r = await make('c02');
       r.play('c02'); r.run(at); r.scenes.stop('skip');
       expect(r.scenes.main, `skipped at ${at}`).toBeNull();
@@ -66,8 +107,9 @@ describe('scenes in grey', () => {
     r.finish();
     expect(r.fight.foes).toHaveLength(2);
     expect(r.hero.grounded).toBe(true);
-    // nothing hurts him for a second, and then somebody does
-    const hp = r.fight.fighter.hp;
+    // (they are foes as soon as he has his stick, and may not strike yet) nothing hurts him for a second, and then somebody does
+    const hp = r.fight.fighter.maxHp;
+    expect(r.fight.fighter.hp).toBe(hp);
     r.run(GRACE - 0.05);
     expect(r.fight.fighter.hp).toBe(hp);
     expect(r.fight.director.tells).toHaveLength(0);
@@ -79,6 +121,25 @@ describe('scenes in grey', () => {
     r.run(0.4); r.scenes.stop('skip'); r.run(0.5);
     expect(r.fight.foes).toHaveLength(2);
     expect(r.hero.pos.y).toBeCloseTo(100, 1);
+  });
+  // The last shot ends in the very camera the game goes on with. What the eye takes for a jump is not speed but a change of
+  // speed: no more than so many metres a frame, a frame. (It found 1.8 m on a phone, and the fight's camera setting off late.)
+  it('hands the picture over without a jolt', async () => {
+    for (const id of Object.keys(SCENES)) for (const aspect of [WIDE, TALL]) {
+      const r = new FilmRig(await Physics.create(), aspect); r.ready(id); r.run(0.6);
+      if (id === 'hook') { r.waits = SCENES.hook; r.hand.tap('grapple'); while (!r.scenes.main) r.step(); } else r.play(id);
+      const last = r.scenes.main!.score.shots.at(-1)!;
+      while (r.scenes.main!.t < last.t + last.follow!.into![0] - 0.1) r.step();
+      let was = r.lens, by = r.hero.pos.z, v = -1, worst = 0, over = 0;
+      while (over < 5) {
+        r.step();
+        if (!r.scenes.main) over++;
+        const l = r.lens, n = Math.hypot(l.eye.x - was.eye.x, l.eye.y - was.eye.y, l.eye.z - was.eye.z - (r.hero.pos.z - by));
+        if (v >= 0) worst = Math.max(worst, Math.abs(n - v));
+        v = n; was = l; by = r.hero.pos.z;
+      }
+      expect(worst, `${id}, ${aspect === WIDE ? 'wide' : 'tall'}`).toBeLessThan(0.04); // (the fight's own camera makes steps of up to 0.035 as it plans its way)
+    }
   });
   it('gives him his stick back before the picture', async () => {
     const r = await onHook();

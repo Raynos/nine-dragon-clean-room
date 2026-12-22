@@ -29,7 +29,8 @@ export function filmGround(): PlaceGeo {
       box('floor', 0, LOW - 1, FAR / 2, 260, 1, FAR / 2 + 200),
       // the near side, where he starts; the far side, lower than the bracket
       box('floor', Y.x, HIGH - 2, Y.z - 10, 7, 2, 7), box('floor', Y.x, HIGH - 2, Y.z + 13, 8, 2, 10),
-      box('wall', Y.x - 3.4, HIGH + 3.2, Y.z + 6.6, 0.18, 3.2, 0.18), box('wall', Y.x + 3.4, HIGH + 3.2, Y.z + 6.6, 0.18, 3.2, 0.18), box('wall', Y.x, HIGH + 6.6, Y.z + 6.6, 3.6, 0.18, 0.18),
+      // (its posts well out to the sides: the lens stands behind him here)
+      box('wall', Y.x - 7.4, HIGH + 3.2, Y.z + 6.6, 0.18, 3.2, 0.18), box('wall', Y.x + 7.4, HIGH + 3.2, Y.z + 6.6, 0.18, 3.2, 0.18), box('wall', Y.x, HIGH + 6.6, Y.z + 6.6, 7.6, 0.18, 0.18),
     ],
     anchors: [{ id: 'bracket', ...BRACKET, land: { x: Y.x, y: HIGH, z: Y.z + 9.5 } }],
     updrafts: [], labels: [], rides: [cable], spawn: { x: 0, y: HIGH + 0.05, z: 40 },

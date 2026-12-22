@@ -1,10 +1,10 @@
 // Films a scene in grey, frame by frame, however slow the machine is: every frame is a sixtieth of a second.
 //   node tools/film/shoot.mjs c02 --out <folder> [--w 1280 --h 720] [--press 1.2] [--skip 4] [--more 2] [--port 47487]
 // Writes <scene>-<w>x<h>.mp4 with its sound, and <...>-sheet.jpg, a sheet of stills. The page is pages/film/.
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseArgs } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 import { createServer } from 'vite';
 
 const text = (value) => ({ type: 'string', ...(value === undefined ? {} : { default: value }) });
@@ -43,7 +43,8 @@ const server = await createServer({
   plugins: [{ name: 'frames', configureServer(s) { s.middlewares.use('/__film', receive); } }],
 });
 await server.listen();
-const browser = (...args) => execFileSync('agent-browser', ['--session', v.session, ...args], { encoding: 'utf8', timeout: 60_000 });
+// (never waited for in one go: the page it opens is served from this very process)
+const browser = (...args) => promisify(execFile)('agent-browser', ['--session', v.session, ...args], { timeout: 90_000 });
 
 /** runs in the page. What it draws over the picture (names, buttons, black) is painted in, for a film of the canvas alone */
 async function shoot({ w, h, skip, more }) {
@@ -75,10 +76,10 @@ async function shoot({ w, h, skip, more }) {
 
 try {
   const query = new URLSearchParams({ film: '1', scene, w: v.w, h: v.h, ...(v.press ? { press: v.press } : {}) });
-  browser('set', 'viewport', v.w, v.h);
-  browser('open', `http://127.0.0.1:${v.port}/film/?${query}`);
+  await browser('set', 'viewport', v.w, v.h);
+  await browser('open', `http://127.0.0.1:${v.port}/film/?${query}`);
   const told = JSON.stringify({ w: Number(v.w), h: Number(v.h), skip: Number(v.skip ?? -1), more: Number(v.more) });
-  browser('eval', `void (${shoot})(${told}); 'filming'`);
+  await browser('eval', `void (${shoot})(${told}); 'filming'`);
   const said = await done;
   console.log(JSON.stringify(said));
   encoder.stdin.end();

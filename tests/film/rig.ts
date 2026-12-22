@@ -17,8 +17,7 @@ export class FilmRig extends FilmGame {
   step(): void {
     this.hand.now += M.tick;
     this.tick(this.hand);
-    this.cam.update(M.tick, this.hero.pos, this.aspect, { facing: this.hero.facing, speed: Math.hypot(this.hero.vel.x, this.hero.vel.z) });
-    this.lens = this.scenes.lens(M.tick, this.aspect);
+    this.lens = this.view(M.tick, this.hero.pos, this.aspect);
   }
   run(s: number, each?: () => void): void { for (let i = 0; i < Math.round(s / M.tick); i++) { this.step(); each?.(); } }
   /** until the scene is over; how long that took in its own time (s) */

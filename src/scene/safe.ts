@@ -5,7 +5,7 @@ import { bodyBlocked, groundUnder, insideSolidMesh } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { P3, SceneData, Where } from './data';
 import type { Live, Score } from './score';
-import { inFrame } from './shot';
+import { inFrame, wrap } from './shot';
 
 /** Where a body sent to `p` can be: there, or lifted clear of the stair it stands on by a step at most; null when it is in something. */
 export function footing(phys: Physics, p: P3): P3 | null {
@@ -61,11 +61,14 @@ const BODY = 0.3, ROOMY = 0.5;
 /** half a head: all of it must show */
 const HEAD = 0.17;
 /** does the body standing at `feet` hide `at` from `eye`, or crowd the lens? */
+/** closer than this to who is looked at, a body is with them (m) */
+const TOUCH = 0.5;
 function inTheWay(feet: P3, tall: number, at: P3, eye: P3): boolean {
   const near = (p: P3, r: number) => p.y > feet.y && p.y < feet.y + tall + 0.1 && Math.hypot(p.x - feet.x, p.z - feet.z) < r;
   if (near(eye, ROOMY)) return true;
   const n = Math.ceil(Math.hypot(at.x - eye.x, at.z - eye.z) / 0.1);
-  for (let i = 1; i < n; i++) { const k = i / n; if (near({ x: eye.x + (at.x - eye.x) * k, y: eye.y + (at.y - eye.y) * k, z: eye.z + (at.z - eye.z) * k }, BODY + HEAD * k)) return true; }
+  // (who holds him by the collar is beside him, not before him: the last arm's length does not count)
+  for (let i = 1; i < n - TOUCH * 10; i++) { const k = i / n; if (near({ x: eye.x + (at.x - eye.x) * k, y: eye.y + (at.y - eye.y) * k, z: eye.z + (at.z - eye.z) * k }, BODY + HEAD * k)) return true; }
   return false;
 }
 
@@ -135,6 +138,21 @@ export function faults(phys: Physics, score: Score, live: Live): string[] {
       if (score.aloft(who, t)) continue;
       const { pos } = score.actor(who, t, live);
       if (!score.data.aboard && !score.data.deck && !footing(phys, pos)) { out.push(`${who} has no clear ground to stand on at ${t.toFixed(2)} s`); break; }
+    }
+  }
+  return out;
+}
+
+/** Left stays left: who changes sides from one shot to the next, though both shots have the two of them. */
+export function sides(score: Score, live: Live): string[] {
+  const out: string[] = [], pair = (i: number) => [...new Set(score.shot(i, live.aspect).frame.flatMap((f) => (typeof f === 'string' ? [f.split(':')[0]] : [])))];
+  /** how far right of the middle of the picture, by the way the lens looks (rad) */
+  const right = (who: string, t: number) => { const l = score.lens(t, live), p = score.point(`${who}:chest`, t, live); return wrap(l.yaw - Math.atan2(l.eye.x - p.x, l.eye.z - p.z)); };
+  for (let i = 1; i < score.shots.length; i++) {
+    const s = score.shots[i], both = pair(i - 1).filter((who) => pair(i).includes(who));
+    for (const [n, a] of both.entries()) for (const b of both.slice(n + 1)) {
+      const was = right(a, s.t - 0.03) - right(b, s.t - 0.03), now = right(a, s.t) - right(b, s.t);
+      if (was * now < 0 && Math.min(Math.abs(was), Math.abs(now)) > 0.06) out.push(`${a} and ${b} change sides as "${s.name}" begins`);
     }
   }
   return out;
