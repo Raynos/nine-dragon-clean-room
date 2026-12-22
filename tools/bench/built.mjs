@@ -10,10 +10,10 @@ const git = (...args) => { const r = spawnSync('git', args, { cwd: ROOT, encodin
 
 export const named = (commit) => git('log', '-1', '--format=%h', commit, '--');
 
-/** the commit's code, without the spoken lines: they are big, and no page here needs them */
+/** the commit's code and story texts, nothing from public/: that is big, and no page here needs it */
 export function unpack(commit, folder) {
   const tar = join(folder, 'it.tar'); mkdirSync(folder, { recursive: true });
-  git('archive', '-o', tar, commit, 'src', 'pages', 'package.json', 'tsconfig.json');
+  git('archive', '-o', tar, commit, ...git('ls-tree', '--name-only', commit, 'src', 'pages', 'story', 'package.json', 'tsconfig.json').split('\n'));
   if (spawnSync('tar', ['-xf', tar, '-C', folder]).status) throw new Error(`${commit} could not be unpacked`);
   rmSync(tar); mkdirSync(join(folder, 'site')); symlinkSync(join(ROOT, 'node_modules'), join(folder, 'node_modules'));
 }
