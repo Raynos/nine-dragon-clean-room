@@ -104,6 +104,8 @@ export function house(): SectionSpec[] {
   ];
 }
 
+/** the least time between two touches of the live cable (s) */
+const SHOCK = 1.6;
 export type Part = 'fight' | 'table' | 'down' | 'well' | 'doors' | 'dust' | 'peng' | 'cable' | 'stair' | 'seam' | 'quiet' | 'old' | 'out';
 /** a door that has jammed: one heavy blow, or three light ones */
 export interface Jam { section: 'flat' | 'hall'; at: Vec; left: number; people: number; open: boolean; says: string }
@@ -122,6 +124,7 @@ const NEXT = { x: 11.5, y: TOP - 0.85 } as const;
 export class House implements Game, Shows {
   readonly goal = 'Down'; readonly said: string[] = []; ended: Game['ended'] = null;
   readonly apart: Apart; readonly ears: Ears; readonly moves: Moves; readonly cable: Row; readonly ways: Ways;
+  private shocked = -1;
   readonly lamps = LAMPS;
   part: Part = 'fight'; t = 0; private partT = 0;
   /** who has been got out */ saved = 0; /** and how long each rescue took, from his first touch (s) */ readonly rescues: number[] = [];
@@ -313,7 +316,10 @@ export class House implements Game, Shows {
       }
       case 'cable': {
         Object.assign(this.cable.at, this.inHall(1.2, 4, 0)); this.cable.tick(DT, [], () => {});
-        const me = heroOf(fight), hit = this.cable.touches(me); if (hit) me.struck({ ...hit, share: 0.15, dx: -1, dz: 0, how: 'stagger' });
+        // (a touch costs him a sixth, throws him clear on the side he is nearer to, and then lets go of him for `SHOCK`: he can
+        // step on it by mistake, twice even, and is never held there till he dies)
+        const me = heroOf(fight), hit = this.t > this.shocked ? this.cable.touches(me) : null;
+        if (hit && me.struck({ ...hit, share: 0.15, dx: h.x < this.cable.at.x ? -1 : 1, dz: 0, knock: clamp((this.cable.hx - Math.abs(h.x - this.cable.at.x) + 0.55) / 0.16, 5, 13), how: 'stagger' })) this.shocked = this.t + SHOCK;
         if (this.cable.state !== 'off' && a && a.t > a.move.wind && flat(this.inHall(3, 4, 0), h) < 3.35 && Math.sin(hero.facing) > 0.7) { this.cable.kill(); this.cable.tick(DT, [], () => {}); this.say('Off.'); }
         if (this.cable.state === 'off') this.opens(4);
         if (h.y < 20.4 && hero.grounded) { this.say('They are on the only stair.'); this.to('stair'); }

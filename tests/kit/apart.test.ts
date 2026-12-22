@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
 import { APART, Apart, type Happened, type Rider, type SectionSpec } from '../../src/kit/apart';
-import { play, type Bout } from '../../src/kit/bout';
+import { open, play, type Bout } from '../../src/kit/bout';
 import { bouts as cliffs, CLIFF, type Cliff } from '../../src/kit/bouts/cliff';
 import { bouts as heaps, type Heap } from '../../src/kit/bouts/heap';
 import { bouts as houses, COMES, house, QUIET, type House } from '../../src/kit/bouts/house';
 import type { Dress } from '../../src/foes/plain/body';
 import { DRESS } from '../../src/foes/plain/dress';
 import { RESIDENTS } from '../../src/kit/apart-view';
+import type { Look } from '../../src/actors/mover';
 import { M } from '../../src/metrics';
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number) => ({ x, y, z, hx, hy, hz });
@@ -105,6 +106,18 @@ describe('a house he fights his way down through (M6)', () => {
         if (!from) { from = t; h.teleport({ x: 11, y, z: 22.4 }, 0); (g as unknown as { stop: Vec }).stop = { x: 11, y: 13, z: 20 }; } if (t - from < 1.5) h.vel.z = 5;
       } });
       expect(from).toBeGreaterThan(0); expect(r.fight.hero.pos.y, `from ${y} m`).toBeCloseTo(13, 0); expect(r.fight.hero.pos.z).toBeGreaterThan(23.9);
+    }
+  });
+  it('the live cable throws him clear and lets go, wherever he steps on it; it never holds him till he dies', { timeout: 100_000 }, async () => {
+    for (const x of [0, 0.6, 1.2, 1.8, 2.4]) for (const on of [0, 1, -1]) {
+      const s = await open(houses[0], 1), k = houses[0].begin(s) as House, bot = houses[0].bot(k, s, 'idle'), h = s.fight.hero, f = s.fight.fighter; let touched = 0; s.fight.on((e) => { if (e.type === 'scathed' && e.what === 'row') touched++; });
+      for (let t = 0; t < (on ? 3 : 7); t += M.tick) {
+// (it's live before he steps on it: its second of warning is over)
+        if (!t) { k.part = 'cable'; k.cable.wake(); } if (t < 1.5 && t + M.tick >= 1.5) { const at = k.inHall(x, 4, 0); h.teleport({ ...at, y: at.y + 0.05 }, 0); }
+        // (`on`: he leans on the stick towards the switch, or away from it)
+        bot.think(); if (t > 1.5) (bot.hand as unknown as { world(x: number, z: number, look: Look): void }).world(on, 0, bot.look); s.fight.tick(bot.hand, bot.look); k.tick(bot.hand);
+      }
+      const how = `${x} m along, ${on}`; expect(touched, how).toBeGreaterThan(0); expect(touched, how).toBeLessThan(on ? 3 : 2); expect(f.hp / f.maxHp, how).toBeGreaterThan(0.5);
     }
   });
   it('a miss in the run costs health and never the way on', { timeout: 200_000 }, async () => { const r = await go<House>(houses[0], 'stumbles', 300); expect(r.g.falls).toBeGreaterThan(0); expect(r.g.ended).toBe('done'); expect(r.g.saved).toBe(18); });
