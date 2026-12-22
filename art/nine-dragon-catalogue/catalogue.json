@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:44:51.834386+00:00",
+  "updated": "2026-12-22T04:46:26.641737+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -19819,10 +19819,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upper-stone-tiered-masonry-niches-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.ornamental-utility-medallion",
@@ -29267,6 +29270,27 @@
     }
   ],
   "packs": [
+    {
+      "name": "Upper Stone • tiered masonry niches",
+      "desc": "Dragon Vein’s original stone alcove remastered in hand-chipped basalt, layered limestone arches, glazed dado and two genuinely hollow celadon vessels. All six pockets are open-front and solid-backed, with measured recess depth of about 29 cm. Keeps the exact donor envelope and at least 99.9% matched-camera silhouette across three tiers. Standalone architectural insert, no city integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upper-stone-tiered-masonry-niches-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-upper-stone-tiered-masonry-niches-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-2.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-3.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-4.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-5.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-6.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-7.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-8.webp",
+        "previews/ultra-upper-stone-tiered-masonry-niches-v2-9.webp"
+      ]
+    },
     {
       "name": "Blue Koi Kiln • glazed gable roof",
       "desc": "The Pear Garden kit’s steep blue gable remastered with individual rolled ceramic lips, layered cobalt glaze, eave mouth relief, and original rounded ridge finials. Original balcony eave socket and full ornamental envelope preserved across three real standalone tiers.",
