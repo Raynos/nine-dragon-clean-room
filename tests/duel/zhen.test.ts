@@ -76,7 +76,7 @@ describe('the second fight is a fight and not a trick', () => {
 describe('the first fight', () => {
   it('she waits, shows him three times, and comes; his health is never under a tenth; it is over at the first swing after a minute', async () => {
     const d = await duel('first', 'front', 1);
-    expect(d.log.filter((e) => e.type !== 'lifts').map((e) => e.type)).toEqual(['touch', 'touch', 'touch', 'comes', 'over']);
+    expect(d.log.filter((e) => e.type !== 'lifts').map((e) => e.type)).toEqual(['touch', 'touch', 'touch', 'comes', 'rolls', 'means', 'left', 'means', 'over']); // (he turns nothing: she makes up her mind by herself)
     expect(d.log.findIndex((e) => e.type === 'lifts')).toBeGreaterThan(d.log.findIndex((e) => e.type === 'comes'));
     expect(d.through).toBe(0); expect(d.down).toBe(false); expect(d.least).toBeGreaterThanOrEqual(0.1);
     expect(d.secs).toBeGreaterThan(58); expect(d.secs).toBeLessThan(66);
@@ -87,6 +87,14 @@ describe('the first fight', () => {
     expect(off.t - on.t).toBeGreaterThan(19); expect(off.t - on.t).toBeLessThan(25); // (on the fight's clock: a hold stops hers and not that)
     expect(d.over).toBe(true); expect(d.secs).toBeGreaterThan(85);
   });
+  it('nobody is stuck with her: whoever he is, she comes, makes up her mind, and it is over', async () => {
+    for (const style of ['middling', 'late', 'still'] as const) for (const seed of [1, 2, 3]) {
+      const d = await duel('first', style, seed, 130), first = (t: string, n?: number) => { const e = d.log.find((x) => x.type === t && (n === undefined || (x as { n: number }).n === n)); return e ? +(e.t - d.log[0].t).toFixed(1) : null; };
+      console.info('stuck', style, seed, { comes: first('comes'), good: first('clean', 1), third: first('clean', 3), means: first('means'), left: first('left'), over: first('over'), secs: +d.secs.toFixed(1), least: +d.least.toFixed(2) });
+      expect(d.over).toBe(true); expect(d.down).toBe(false); expect(d.secs).toBeLessThan(115); expect(d.log.filter((e) => e.type === 'means').length).toBe(2); expect(d.log.filter((e) => e.type === 'left').length).toBe(1);
+      if (style === 'middling') { expect(first('clean', 1)).not.toBeNull(); expect(first('means')!).toBeLessThan(45); }
+    }
+  }, 120000);
   it('who goes for her left finds the sword there, and hears so once', async () => {
     const d = await duel('first', 'left', 1);
     expect(d.log.filter((e) => e.type === 'left').length).toBe(1); expect(d.through).toBe(0);

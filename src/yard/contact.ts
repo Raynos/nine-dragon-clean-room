@@ -8,7 +8,7 @@ import { cuts } from '../combat/hurt';
 import { Bits } from './effects';
 
 /** the light of steel on steel: so many pictures long, falling off by `FAR` metres (candela at its first picture) */
-const PICTURES = 3, FAR = 4.5, BRIGHT = 9;
+const PICTURES = 3, FAR = 4.5, BRIGHT = 3;
 
 export class Contact {
   readonly group = new THREE.Group();

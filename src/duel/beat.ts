@@ -17,7 +17,7 @@ export const fightOne: Beat = async ({ game, fresh }) => {
     if (e.type === 'lifts') { one.body.point(tip); game.sound(SOUNDS.point, tip); if (e.stroke === 'long') game.sound(SOUNDS.breath, one.foe.chest); }
     if (e.type === 'touch') game.sound(SOUNDS.touch, hero.pos);
     if (e.type === 'clean' && e.n === 1) game.cue('first-clean-block');
-    if (e.type === 'clean' && e.n === 3) game.sound(SOUNDS.roll, one.foe.chest);
+    if (e.type === 'rolls') game.sound(SOUNDS.roll, one.foe.chest);
     if (e.type === 'means') { if (e.on) game.cue('third-clean-block'); game.cue(e.on ? 'duel-edge' : 'duel-calm'); }
     if (e.type === 'left') game.cue('left-side');
   };

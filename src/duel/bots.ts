@@ -9,11 +9,14 @@ import { M } from '../metrics';
 import type { OneHand } from './zhen';
 
 /** `front`: attack, attack, attack. `left`: wait, then commit, every time the same. `learns`: that, and what she does about it. `person`: the same, but he sees everything 0.3 s late, gets one thing in five wrong, has to be caught by each of her answers before he knows it, and draws breath. `any`: the same dash, whenever he feels like it. `round`: in a ring round her to her left, and cut */
-export type Style = 'front' | 'left' | 'learns' | 'person' | 'any' | 'round' | 'parry';
+/** (`middling`: turns what he can, some 0.12 s off, and three in ten far off; `late`: always too late; `still`: does nothing at all, ever) */
+export type Style = 'front' | 'left' | 'learns' | 'person' | 'any' | 'round' | 'parry' | 'middling' | 'late' | 'still';
 export class DuelBot {
   readonly hand = new Hand(); look: Look = { yaw: 0, pitch: 0 };
   /** the way he is dashing, until he is off */
   private way: { x: number; z: number } | null = null;
+  /** the middle of the floor: when she stands back from him he walks in to it, as anybody would who has the edge behind him */
+  home: (() => { x: number; z: number }) | null = null;
   private rng: Rng; private go = 0; private rest = 0; private cuts = 0; private seen: unknown = null; private late = 0; private wait = 1;
   /** his last dash past her met her sword: she steps round with him now, so he stands off, and lets her come with the long one */
   private stands = false;
@@ -31,7 +34,7 @@ export class DuelBot {
   private stick(x: number, z: number): void { const s = Math.sin(this.look.yaw), c = Math.cos(this.look.yaw); this.hand.move.x = c * x - s * z; this.hand.move.y = -s * x - c * z; }
   think(): void {
     const { hand, her, fight, style, rng } = this, p = fight.hero.pos, x = her.pos.x - p.x, z = her.pos.z - p.z, d = Math.hypot(x, z) || 1, ux = x / d, uz = z / d;
-    hand.now += M.tick; hand.move.x = hand.move.y = 0;
+    hand.now += M.tick; hand.move.x = hand.move.y = 0; if (style === 'still') return;
     this.look = { yaw: Math.atan2(-ux, -uz), pitch: -0.1 };
     this.rest -= M.tick; this.wait -= M.tick;
     const swing = () => { if (this.rest <= 0) { hand.tap('attack'); this.rest = 0.12; } };
@@ -63,10 +66,10 @@ export class DuelBot {
     if (style === 'any') { if (d > 2.6) this.stick(ux, uz); else if (this.wait <= 0 && !act) { dash(); this.wait = rng.range(1, 2.4); } return; }
     // he keeps her at the reach of her sword, and watches the point
     if (tell && !tell.struck) {
-      if (this.seen !== tell) { this.seen = tell; this.late = this.wrong() ? (rng.next() < 0.5 ? 0.3 : -0.2) : rng.range(-1, 1) * (style === 'person' ? 0.05 : 0.03); }
+      if (this.seen !== tell) { this.seen = tell; this.late = style === 'late' ? -0.2 : style === 'middling' ? (rng.next() < 0.3 ? (rng.next() < 0.5 ? 0.45 : -0.25) : rng.range(-0.12, 0.12) * 1.5) : this.wrong() ? (rng.next() < 0.5 ? 0.3 : -0.2) : rng.range(-1, 1) * (style === 'person' ? 0.05 : 0.03); }
       const left = tell.strikeAt - fight.time;
       // (what no blade turns he goes past, on the side where her arm is tied)
-      if (tell.attack.heavy) { if (left < 0.14 + this.late && d < 4.4) { this.seen = null; if (style === 'parry') { this.way = { x: lx, z: lz }; this.go = 0.5; this.cuts = 0; hand.tap('dodge'); } else dash(); } } else if (left < 0.1 + this.late) hand.tap('parry');
+      if (tell.attack.heavy) { if (left < 0.14 + this.late && d < 4.4) { this.seen = null; if (style === 'parry' || style === 'middling' || style === 'late') { this.way = { x: lx, z: lz }; this.go = 0.5; this.cuts = 0; hand.tap('dodge'); } else dash(); } } else if (left < 0.1 + this.late) hand.tap('parry');
       return;
     }
     // her blow has gone. Her point on its way down: she has finished, and he goes
@@ -80,6 +83,8 @@ export class DuelBot {
       this.open = -1; this.seen = null; if (!this.stands && !this.wrong()) dash();
       return;
     }
+    const m = this.home?.(), hx = m ? m.x - p.x : 0, hz = m ? m.z - p.z : 0, hl = Math.hypot(hx, hz);
+    if (d > 3 && hl > 1.2) { this.stick(hx / hl, hz / hl); return; }
     const keep = this.stands ? 3.7 : 2.7;
     if (d > keep) this.stick(ux, uz); else if (this.stands && d < keep - 0.4) this.stick(-ux, -uz);
   }

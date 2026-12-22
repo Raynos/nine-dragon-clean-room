@@ -74,7 +74,7 @@ export class Bits {
   }
   /** metal on metal at `at`, thrown mostly along (dx, dz): two or three bright pictures */
   sparks(at: Vec, dx: number, dz: number, n: number, floor: number): void {
-    for (let i = 0; i < n; i++) { const s = this.dice(3, 9); this.add('spark', at, dx * s + this.dice(-3.5, 3.5), this.dice(-0.5, 4.5), dz * s + this.dice(-3.5, 3.5), this.dice(0.05, 0.11), this.dice(0.008, 0.016), floor); }
+    for (let i = 0; i < n; i++) { const s = this.dice(3, 9); this.add('spark', at, dx * s + this.dice(-3.5, 3.5), this.dice(-0.5, 4.5), dz * s + this.dice(-3.5, 3.5), this.dice(0.05, 0.11), this.dice(0.005, 0.01), floor); }
   }
   /** a cut on a man: thrown the way the blade was going, a fan of drops and never a cloud */
   blood(at: Vec, dx: number, dz: number, n: number, floor: number): void {

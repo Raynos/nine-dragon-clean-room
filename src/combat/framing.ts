@@ -80,11 +80,23 @@ export class Framing {
   /** what the lens hangs on: him, and in a duel a place between the two, so that his dash does not carry the picture off with him (with a wall between them there is no such place). For cam.update() */
   hangs(feet: Vec, dt: number): Vec {
     const { foe, hub } = this;
-    if (!this.duel) { hub.on = false; return feet; }
-    const d = foe ? Math.hypot(foe.pos.x - feet.x, foe.pos.z - feet.z) : 0, k = foe && d < 7 && this.fight.clear({ x: feet.x, y: feet.y + 1.1, z: feet.z }, foe.chest) ? DUEL.between + (DUEL.middle - DUEL.between) * clamp((d - 2.4) / 1.6, 0, 1) : 0;
-    const x = feet.x + (foe ? (foe.pos.x - feet.x) * k : 0), z = feet.z + (foe ? (foe.pos.z - feet.z) * k : 0), e = hub.on && Math.hypot(hub.x - x, hub.z - z) < 4 ? 1 - Math.exp(-DUEL.follow * dt) : 1;
+    if (!this.duel) { hub.on = false; this.bring = 0; return feet; }
+    // (he is never lost out of the picture: rather a piece of the other)
+    const out = hub.on && dt > 0 && !this.keeps(feet); this.bring = damp(this.bring, out ? 1 : 0, out ? 14 : 2, dt);
+    const d = foe ? Math.hypot(foe.pos.x - feet.x, foe.pos.z - feet.z) : 0, k = foe && d < 7 && this.fight.clear({ x: feet.x, y: feet.y + 1.1, z: feet.z }, foe.chest) ? (DUEL.between + (DUEL.middle - DUEL.between) * clamp((d - 2.4) / 1.6, 0, 1)) * (1 - this.bring) : 0;
+    const x = feet.x + (foe ? (foe.pos.x - feet.x) * k : 0), z = feet.z + (foe ? (foe.pos.z - feet.z) * k : 0), e = hub.on && Math.hypot(hub.x - x, hub.z - z) < 4 ? 1 - Math.exp(-(DUEL.follow + 16 * this.bring) * dt) : 1;
     hub.on = true; hub.x += (x - hub.x) * e; hub.z += (z - hub.z) * e;
+    // (an upright phone is so narrow that his dash is out of it before the lens has come after him: there it hangs no further from him than the picture is wide)
+    if (this.aspect < 1) { const { eye } = this.cam, most = 0.6 * this.aspect * Math.tan((this.cam.fov * Math.PI) / 360) * Math.hypot(feet.x - eye.x, feet.z - eye.z), a = hub.x - feet.x, b = hub.z - feet.z, l = Math.hypot(a, b); if (l > most) { hub.x = feet.x + (a / l) * most; hub.z = feet.z + (b / l) * most; } }
     return { x: hub.x, y: feet.y, z: hub.z };
+  }
+  /** how far the lens has gone over to him alone (0 to 1), and how wide the picture is */
+  private bring = 0;
+  private aspect = 16 / 9;
+  /** he was in the last picture, from his knees to his hat, and not at the very edge of it */
+  private keeps(feet: Vec): boolean {
+    const { eye, look, fov } = this.cam, dx = feet.x - eye.x, dz = feet.z - eye.z, sy = Math.sin(look.yaw), cy = Math.cos(look.yaw), sp = Math.sin(look.pitch), cp = Math.cos(look.pitch), tv = Math.tan((fov * Math.PI) / 360) * (this.aspect < 1 ? 0.78 : 0.92); // (an upright phone is narrow: it has to begin sooner)
+    return [0.45, 1.8].every((up) => { const dy = feet.y + up - eye.y, ahead = -sy * cp * dx + sp * dy - cy * cp * dz; return ahead > 0.1 && Math.abs(cy * dx - sy * dz) < ahead * tv * this.aspect && Math.abs(sy * sp * dx + cp * dy + cy * sp * dz) < ahead * tv; });
   }
   /** (that place goes after them and not with them: a dash past her would take the lens right by her) */
   private readonly hub = { x: 0, z: 0, on: false };
@@ -92,7 +104,7 @@ export class Framing {
 
   /** before cam.update() */
   update(dt: number, feet: Vec, aspect: number): void {
-    const { cam, fight } = this, { shot } = cam;
+    const { cam, fight } = this, { shot } = cam; this.aspect = aspect;
     fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05;
     this.choose(dt);
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
