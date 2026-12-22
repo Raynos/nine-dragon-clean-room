@@ -55,8 +55,8 @@ export function dip(u: number): number {
 /** half a stack (m): shoulder high, so that a blow at somebody behind it goes into the rice */
 export const STACK = { hx: 0.55, hy: 0.69, hz: 0.38 } as const;
 export interface Stack { readonly at: Vec; readonly yaw: number; /** it stands */ up: boolean; /** which way it went over (unit) */ dx: number; dz: number }
-/** two rows, a lane between them and one behind each; the middle is the scale's (m: across, and along the yard) */
-export const SPOTS = [[-2.6, -4], [-2.6, 0], [-2.6, 4], [2.6, -4], [2.6, 0], [2.6, 4]] as const;
+/** Two rows with a lane between them, and room behind each (m: across, and along the yard). Where the player comes in, before him, none stands in the way */
+export const SPOTS = [[-2.6, -4], [-2.6, 0], [-2.6, 4], [2.6, -4], [2.6, 4], [0.3, -5.1]] as const;
 export class Rice {
   readonly stacks: readonly Stack[]; private readonly bodies: (RAPIER.RigidBody | null)[]; private readonly ears: ((s: Stack) => void)[] = [];
   /** `middle`: of the yard, on its floor; `yaw`: which way its long side runs */
@@ -85,6 +85,7 @@ export interface LukSetup {
 export class Luk implements Mind {
   readonly look: Shown & { side?: number } = { stance: 'cans', k: 0 };
   readonly dogged = true;
+  /** a man with a pole across his neck is not overlooked: he strikes whichever way the lens is turned */ readonly looms = 2.6;
   part: 1 | 2 | 3 = 1;
   /** which shoulder the heavy end is on: 1 his left, -1 his right */
   side: 1 | -1 = 1;
