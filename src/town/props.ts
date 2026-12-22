@@ -2,7 +2,7 @@
 // figure that folds away when it is not used (figures.ts), so it costs no draw there. Furniture stays where it stands.
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { STALL } from './ground';
+import { STALL } from './stall';
 import { LOOP, SEAT, type Doll, type Job } from './jobs';
 
 export type Prop = 'pole' | 'parcel' | 'pan' | 'ladle' | 'sticks';

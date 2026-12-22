@@ -3,23 +3,28 @@
 // positions. One draw a look, however many wear it; a figure costs its place, its moment in the walk and three colours.
 import * as THREE from 'three/webgpu';
 import { givesWay } from './clearing';
-import { attribute, cos, float, int, ivec2, mix, normalize, sin, textureLoad, transformNormalToView, vec3, vec4 } from 'three/tsl';
+import { attribute, cameraWorldMatrix, cos, float, int, ivec2, mix, normalize, sin, textureLoad, transformNormalToView, vec3, vec4 } from 'three/tsl';
 import type { Dye } from './clothes';
 import { rides, type Job } from './jobs';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
 
 const MOST = 48, STRIDE = 18;
+/** A body near by takes its shadow from a figure. So that it is not dark under its own, that figure lies so far inside its skin,
+ * and is moved so far along the light (m): on the ground its shadow stays where it was */
+const INSET = 0.02, BEHIND = 0.14;
 let worn: THREE.Material | null = null;
 
 /** Everybody far off who looks like this. */
 export class Figures {
   readonly mesh: THREE.Mesh;
-  private readonly data = new Float32Array(MOST * STRIDE);
-  private readonly buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1);
+  private readonly data: Float32Array;
+  private readonly buf: THREE.InstancedInterleavedBuffer;
   private readonly geo = new THREE.InstancedBufferGeometry();
   private n = 0;
 
-  constructor(private readonly f: Figure) {
+  /** `most`: how many there may be. `casts`: they throw shadows, and so may somebody who has a body of their own */
+  constructor(private readonly f: Figure, private readonly most = MOST, casts = false) {
+    this.data = new Float32Array(most * STRIDE); this.buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1);
     const { geo, buf } = this, pic = new THREE.DataTexture(f.pic, f.wide, FRAMES, THREE.RGBAFormat, THREE.FloatType);
     pic.minFilter = pic.magFilter = THREE.NearestFilter; pic.needsUpdate = true;
     for (const [k, a] of Object.entries(f.parts)) geo.setAttribute(k, new THREE.BufferAttribute(a, 3));
@@ -29,16 +34,16 @@ export class Figures {
     geo.instanceCount = 0;
     this.mesh = new THREE.Mesh(geo, (worn ??= material(pic)));
     this.mesh.userData.pic = pic;
-    this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'figures';
+    this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'figures'; this.mesh.castShadow = casts;
   }
   get tall(): number { return this.f.tall; }
 
   begin(): void { this.n = 0; }
-  /** `phase`: rounds of the clip since it began */
-  add(x: number, y: number, z: number, facing: number, scale: number, clip: Clip, phase: number, dye: Dye): void {
-    if (this.n >= MOST) return;
+  /** `phase`: rounds of the clip since it began. `shadow`: only that is drawn of them */
+  add(x: number, y: number, z: number, facing: number, scale: number, clip: Clip, phase: number, dye: Dye, shadow = false): void {
+    if (this.n >= this.most) return;
     const o = this.n++ * STRIDE, d = this.data, { n } = CLIPS[clip];
-    d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = facing; d[o + 4] = START[clip] + Math.floor((phase - Math.floor(phase)) * n); d[o + 5] = scale;
+    d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = facing; d[o + 4] = START[clip] + Math.floor((phase - Math.floor(phase)) * n); d[o + 5] = scale; d[o + 6] = shadow ? 1 : 0;
     d.set(dye.coat, o + 8); d.set(dye.trim, o + 11); d.set(dye.legs, o + 14);
   }
   end(): void { this.geo.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.n * STRIDE); this.buf.needsUpdate = true; } }
@@ -53,7 +58,10 @@ function material(first: THREE.DataTexture): THREE.Material {
   const cell = (b: any, k: number): any => (textureLoad(first, ivec2(int(b.add(0.5)).mul(3).add(k), row)) as any).onObjectUpdate(({ object }: { object: THREE.Object3D }) => object.userData.pic ?? first);
   const r = (k: number): any => mix(cell(bone.y, k), cell(bone.x, k), bone.z), r0 = r(0), r1 = r(1), r2 = r(2), p = vec4(attribute('position', 'vec3'), 1), n: any = attribute('normal', 'vec3');
   const s = sin(at.w), c = cos(at.w), turn = (v: any): any => vec3(v.x.mul(c).add(v.z.mul(s)), v.y, v.z.mul(c).sub(v.x.mul(s)));
-  m.positionNode = turn(vec3(r0.dot(p), r1.dot(p), r2.dot(p)).mul(how.y)).add(at.xyz);
+  const set = (q: any, size: any): any => turn(vec3(r0.dot(q), r1.dot(q), r2.dot(q)).mul(size)).add(at.xyz);
+  m.positionNode = set(p, how.y.mul(float(1).sub(how.z)));
+  // (the camera of the shadow's own picture looks along the light)
+  m.castShadowPositionNode = set(vec4(p.xyz.sub(n.mul(INSET)), 1), how.y).sub((cameraWorldMatrix as any).mul(vec4(0, 0, 1, 0)).xyz.mul(how.z.mul(BEHIND)));
   m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();
   const own = float(1).sub(dye.x).sub(dye.y).sub(dye.z).max(0);
   m.colorNode = (attribute('color', 'vec3') as any).mul(own).add((attribute('iCoat', 'vec3') as any).mul(dye.x)).add((attribute('iTrim', 'vec3') as any).mul(dye.y)).add((attribute('iLegs', 'vec3') as any).mul(dye.z)).toVarying();

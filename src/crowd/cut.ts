@@ -1,0 +1,127 @@
+// Cuts a whole resident as ONE piece: body, clothes, head and the coat's skirt in one mesh, so that somebody near by costs one
+// draw and not four. It is the hero kit's own body and tailoring (hero/, town/portrait.ts), with a second, shorter list of
+// triangles over the same points for whoever is past ten metres. The skirt is no simulated cloth here: it is cut in its hanging shape and turns with the thighs under it.
+// All of it is numbers, made in a worker (worker.ts). No drawing here.
+import { MeshoptSimplifier as fewer } from 'meshoptimizer/simplifier';
+import { ClothGeo } from '../hero/cloth';
+import { ClothSim } from '../hero/clothsim';
+import { buildHand, buildLimb, makeBody } from '../hero/body';
+import { gangPieces } from '../hero/gang';
+import * as wear from '../hero/garments';
+import { Geo } from '../hero/geo';
+import { resolveParams, TIERS } from '../hero/params';
+import { buildRig, type Rig } from '../hero/skeleton';
+import { tradePieces } from '../hero/trades';
+import { cut as clothes } from '../town/clothes';
+import { dyed } from '../town/clothes';
+import type { Figure } from '../town/clips';
+import { LOOKS, type LookId, type LookSpec } from '../town/looks';
+import { ornaments, portrait } from '../town/portrait';
+import { tailor, type Order } from '../town/tailor';
+
+/** who it is: town/tailor.ts's order, and which of the street's looks it is */
+export interface Wanted extends Order { look: LookId; variation: number }
+/** how many triangles each may have: close by, past ten metres, and as a figure far off */
+export const MOST = { near: 12_000, far: 6_000, figure: 320 } as const;
+/** ... of which its head */
+const HEAD = 100;
+/** one mesh. `idx` close by, `far` past ten metres. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
+export interface Cut { pos: Float32Array; nrm: Float32Array; uv: Float32Array; uv1: Float32Array; col: Float32Array; mat: Float32Array; bones: Uint16Array; weights: Float32Array; idx: Uint32Array; far: Uint32Array; dye: Float32Array }
+export interface Cast { key: string; body: Cut; face: ImageBitmap | null; figure: Figure | null; /** how closed its lids are at rest (hero/head.ts) */ lidClose: number; /** ms the worker took */ ms: number }
+
+/** the bodies of a full street, 24 on a laptop: about as many of each look as walk there */
+export const ROSTER: readonly LookId[] = [
+  'porter', 'shop', 'granny', 'tiles', 'bun', 'skewer', 'child', 'shop', 'porter', 'child', 'granny', 'tiles', 'shop', 'porter', 'child', 'skewer',
+  'shop', 'porter', 'tiles', 'shop', 'porter', 'bun', 'granny', 'skewer',
+];
+/** the first sixteen have faces drawn for them (portrait.ts); the rest are whoever their seed makes them */
+export function wanted(slot: number): Wanted {
+  const look = ROSTER[slot], role: LookSpec = LOOKS[look], variation = ROSTER.slice(0, slot).filter((l) => l === look).length, key = `${look} ${slot}`;
+  if (slot < 16) return { key, look, tier: 'npc', ...portrait('desktop', slot), variation, ...(variation === 0 && { figure: [] }) };
+  const seed = role.seed + 1000 * slot, age = look === 'child' ? role.age : role.age + ((slot * 7) % 11) - 5;
+  const params = { sex: role.sex, age, ...(role.height ? { height: role.height } : {}), ...role.more };
+  return { key, look, tier: 'npc', seed, variation, params, outfit: clothes(seed, age, { ...role, work: look }) };
+}
+
+/** all of one person, in one geometry */
+function whole(rig: Rig, o: Wanted, head: Geo): Cut {
+  const B = makeBody(rig, resolveParams(o.params, o.seed), TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit };
+  for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
+  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); wear.skirt(W);
+  if (o.outfit.hat) wear.hat(W);
+  gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
+  const s = hung(W), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
+  const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), dye: new Float32Array(0) };
+  let v = 0, i = 0;
+  const put = (p: { pos: ArrayLike<number>; nrm: ArrayLike<number>; uv: ArrayLike<number>; uv1?: ArrayLike<number>; col: ArrayLike<number>; mat: ArrayLike<number>; si: ArrayLike<number>; sw: ArrayLike<number>; idx: ArrayLike<number> }): void => {
+    out.pos.set(p.pos, v * 3); out.nrm.set(p.nrm, v * 3); out.uv.set(p.uv, v * 2); if (p.uv1) out.uv1.set(p.uv1, v * 2);
+    out.col.set(p.col, v * 4); out.mat.set(p.mat, v); out.bones.set(p.si, v * 4); out.weights.set(p.sw, v * 4);
+    for (let k = 0; k < p.idx.length; k++) out.idx[i++] = p.idx[k] + v;
+    v += p.mat.length;
+  };
+  put(g); put(head); put(s);
+  // (a head's own colours are never dyed, whatever they are)
+  const dye: number[] = [];
+  for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...d); }
+  out.dye = new Float32Array(dye);
+  return out;
+}
+
+/** the skirt as it hangs at rest, with the pleats the simulated one gets in its shader (hero/cloth.ts), riding on hips and thighs */
+function hung({ sim, cloth, sheets }: wear.Wardrobe) {
+  const n = cloth.mat.length, pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+  for (const { slot, patch } of sheets) {
+    const p = sim.patches[patch], { cols, rows, rest, bone, ride } = p.spec, row0 = cloth.row0[slot];
+    p.pos.set(rest); p.normals();
+    const at = (a: ArrayLike<number>, size: number, cu: number, rv: number, k: number): number => {
+      const c = Math.min(cols - 2, Math.floor(cu)), r = Math.min(rows - 2, Math.floor(rv)), x = cu - c, y = rv - r, g = (i: number, j: number): number => a[(j * cols + i) * size + k];
+      return (g(c, r) * (1 - x) + g(c + 1, r) * x) * (1 - y) + (g(c, r + 1) * (1 - x) + g(c + 1, r + 1) * x) * y;
+    };
+    for (let i = 0; i < n; i++) {
+      const cu = cloth.aCloth[i * 4], rv = cloth.aCloth[i * 4 + 1] - row0;
+      if (rv < 0 || rv > rows - 1) continue;
+      const off = cloth.aCloth[i * 4 + 2], [su, sv, side] = [cloth.aSlope[i * 3], cloth.aSlope[i * 3 + 1], cloth.aSlope[i * 3 + 2]], e = 0.02;
+      const point = [0, 1, 2].map((k) => at(rest, 3, cu, rv, k)), N = unit([0, 1, 2].map((k) => at(p.nrm, 3, cu, rv, k)));
+      const u = unit([0, 1, 2].map((k) => at(rest, 3, Math.min(cols - 1.001, cu + e), rv, k) - at(rest, 3, Math.max(0, cu - e), rv, k)));
+      const d = unit([0, 1, 2].map((k) => at(rest, 3, cu, Math.min(rows - 1.001, rv + e), k) - at(rest, 3, cu, Math.max(0, rv - e), k)));
+      const m = unit([0, 1, 2].map((k) => N[k] - u[k] * su - d[k] * sv));
+      for (let k = 0; k < 3; k++) { pos[i * 3 + k] = point[k] + N[k] * off; nrm[i * 3 + k] = m[k] * side; }
+      // (not quite all of the thigh's turn: cloth lags behind a leg, but the knee must not come through it)
+      const w = (ride ?? []).map((r) => at(r.w, 1, cu, rv, 0) * 0.92), rest0 = Math.max(0.05, 1 - w.reduce((a, b) => a + b, 0)), sum = rest0 + w.reduce((a, b) => a + b, 0);
+      si[i * 4] = bone; sw[i * 4] = rest0 / sum;
+      (ride ?? []).forEach((r, k) => { si[i * 4 + k + 1] = r.bone; sw[i * 4 + k + 1] = w[k] / sum; });
+    }
+  }
+  return { pos, nrm, uv: cloth.uv, col: cloth.col, mat: cloth.mat, si, sw, idx: cloth.idx };
+}
+const unit = (v: number[]): number[] => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+
+/** the same points with fewer triangles: where colours, folds and materials meet, the edge between them is kept longest */
+function thin(idx: Uint32Array, pos: Float32Array, parts: readonly (readonly [ArrayLike<number>, size: number, weight: number])[], most: number): Uint32Array {
+  if (idx.length / 3 <= most) return idx;
+  const n = pos.length / 3, wide = parts.reduce((a, [, size]) => a + size, 0), all = new Float32Array(n * wide);
+  let at = 0;
+  for (const [a, size] of parts) { for (let i = 0; i < n; i++) for (let k = 0; k < size; k++) all[i * wide + at + k] = a[i * size + k]; at += size; }
+  // (it stops a few triangles short or over: ask again for a little less)
+  for (let want = most; ; want = Math.floor(want * 0.94)) {
+    const [out] = fewer.simplifyWithAttributes(idx, pos, 3, all, wide, parts.flatMap(([, size, weight]) => Array<number>(size).fill(weight)), null, want * 3, 1, ['Prune']);
+    if (out.length / 3 <= most || want < most / 2) return out;
+  }
+}
+
+export async function make(o: Wanted): Promise<Cast> {
+  await fewer.ready;
+  const from = performance.now(), m = tailor(o), p = resolveParams(o.params, o.seed), rig = buildRig(p, o.outfit.boots.sole, false);
+  const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
+  const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
+  body.idx = thin(all, body.pos, how, MOST.near); body.far = thin(all, body.pos, how, MOST.far);
+  if (figure) {
+    const { parts } = figure;
+    // (a head has a share of its own, or its hair is the first thing to go)
+    const how = [[parts.normal, 3, 0.5], [parts.aDye, 3, 0.25], [parts.color, 3, 0.25]] as const, tip = rig.restPos[rig.id.head].y, head: number[] = [], rest: number[] = [];
+    for (let t = 0; t < figure.index.length; t += 3) { const v = [...figure.index.subarray(t, t + 3)]; (v.every((i) => parts.position[i * 3 + 1] > tip - 0.02) ? head : rest).push(...v); }
+    const top = thin(Uint32Array.from(head), parts.position, how, HEAD);
+    figure.index = Uint32Array.from([...top, ...thin(Uint32Array.from(rest), parts.position, how, MOST.figure - top.length / 3)]); figure.tris = figure.index.length / 3;
+  }
+  return { key: o.key, body, face: m.face, figure, lidClose: m.head.marks.lidClose ?? 0.8, ms: performance.now() - from };
+}

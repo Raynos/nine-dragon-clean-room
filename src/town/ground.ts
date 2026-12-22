@@ -12,6 +12,7 @@ import type { Nav } from '../foes/nav';
 import { DENS } from '../game/dens';
 import { pointOf } from '../game/where';
 import { COL, colOf, mid, STOREY, type Columns } from '../world/columns';
+import { STALL } from './stall';
 
 /**
  * - stall: the middle of a stall's back, facing its customers
@@ -36,8 +37,7 @@ export interface Mark {
 
 /** open paving left before anybody who stands, and before a stall with its customers (m) */
 export const LANE = 2.2;
-/** a stall, from the back out: the counter's front, its length, its height, the canopy, and how far its customers reach */
-export const STALL = { deep: 1.3, long: 1.7, high: 0.95, canopy: 2.35, reach: 2.3 } as const;
+export { STALL };
 /** more than this falling on you (audio/place.ts, falls) is being out in the rain */
 const WET = 0.12;
 /** nobody stops this near a ride's door, a place's middle (quests like those) or a den (m) */

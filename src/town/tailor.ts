@@ -106,7 +106,7 @@ function figure(rig: Rig, p: BodyParams, out: wear.Outfit, bones: number[], prop
   const skirt = W.sim.patches.find((x) => x.spec.name === 'skirt')?.spec;
   if (skirt) {
     const { cols, rows, rest, ride } = skirt, u = (n: number, m: number, c: number): number => Math.round((n * (c - 1)) / m);
-    g.grid(10, 3, (i, j) => { const at = u(i, 3, rows) * cols + u(j, 10, cols), w = ride?.map((r) => r.w[at] * 0.75) ?? [0, 0]; sk.clear(); sk.add(skirt.bone, Math.max(0.05, 1 - w[0] - w[1])); ride?.forEach((r, n) => { if (w[n] > 0) sk.add(r.bone, w[n]); }); return g.vert(v.set(rest[at * 3], rest[at * 3 + 1], rest[at * 3 + 2]), sk, 0, 0, 0, i === 3 ? out.coat.trim : out.coat.col); });
+    g.grid(10, 3, (i, j) => { const at = u(i, 3, rows) * cols + u(j, 10, cols), w = ride?.map((r) => r.w[at] * 0.75) ?? [0, 0]; sk.clear(); sk.add(skirt.bone, Math.max(0.05, 1 - w[0] - w[1])); ride?.forEach((r, n) => { if (w[n] > 0) sk.add(r.bone, w[n]); }); return g.vert(v.set(rest[at * 3], rest[at * 3 + 1], rest[at * 3 + 2]), sk, 0, 0, 0, i === 3 ? out.coat.trim : out.coat.col); }, true);
   }
   const held = g.verts, own = Math.max(...bones) + 1;
   props.forEach((p, n) => { const made = PROPS[p].make(), at = made.attributes.position, c = made.attributes.color, b = g.verts; sk.clear(); sk.add(0, 1); for (let i = 0; i < at.count; i++) g.vert(v.fromBufferAttribute(at, i), sk, n, 0, 0, [c.getX(i), c.getY(i), c.getZ(i)]); for (let i = 0; i < at.count; i += 3) g.tri(b + i, b + i + 1, b + i + 2); });

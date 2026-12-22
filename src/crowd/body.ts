@@ -1,0 +1,149 @@
+// Somebody near by, whole, in one draw. The hero kit's animator moves them and the street's jobs bend their arms (town/jobs.ts);
+// every bone of everybody goes into one picture, a row each, which one shader reads. Cheaper than a skeleton of three.js's
+// own: nothing is walked through and nothing is uploaded one by one.
+import * as THREE from 'three/webgpu';
+import { attribute, Fn, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
+import { Animator } from '../hero/anim/animator';
+import { heroMaterial } from '../hero/materials';
+import { resolveParams } from '../hero/params';
+import { buildRig, sockets, type Rig } from '../hero/skeleton';
+import type { GroundProbe, HeroState } from '../hero/state';
+import { givesWay } from '../town/clearing';
+import { armRoom, mannerOf, type Dye } from '../town/clothes';
+import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
+import type { LookId } from '../town/looks';
+import { tailorLight, threads } from '../town/stitching';
+import type { Cast, Cut, Wanted } from './cut';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/** s from one job to the next */
+const TURN = 0.45;
+
+/** the bones of everybody who has a body: three texels a bone, a row a person */
+export class Bones {
+  readonly data: Float32Array;
+  readonly picture: THREE.DataTexture;
+  constructor(readonly wide: number, rows: number) {
+    this.data = new Float32Array(wide * 3 * rows * 4);
+    this.picture = new THREE.DataTexture(this.data, wide * 3, rows, THREE.RGBAFormat, THREE.FloatType);
+    this.picture.minFilter = this.picture.magFilter = THREE.NearestFilter;
+  }
+  /** a bone's turn and place, away from its rest */
+  set(row: number, bone: number, q: THREE.Quaternion, x: number, y: number, z: number): void {
+    const o = (row * this.wide + bone) * 12, d = this.data, { x: a, y: b, z: c, w } = q;
+    d[o] = 1 - 2 * (b * b + c * c); d[o + 1] = 2 * (a * b - c * w); d[o + 2] = 2 * (a * c + b * w); d[o + 3] = x;
+    d[o + 4] = 2 * (a * b + c * w); d[o + 5] = 1 - 2 * (a * a + c * c); d[o + 6] = 2 * (b * c - a * w); d[o + 7] = y;
+    d[o + 8] = 2 * (a * c - b * w); d[o + 9] = 2 * (b * c + a * w); d[o + 10] = 1 - 2 * (a * a + b * b); d[o + 11] = z;
+  }
+}
+
+/** what the one shader reads from whoever is being drawn */
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number }
+const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
+interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
+
+/** one material for all of them. `face`: any one of their faces */
+export function skinOf(bones: Bones, face: THREE.Texture): THREE.Material {
+  const { material: m, uniforms: u } = heroMaterial({ face, hair: true });
+  tailorLight(m);
+  const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
+  const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
+  const one = (b: any, k: number): any => textureLoad(bones.picture, ivec2(int(b).mul(3).add(k), row));
+  const at = (k: number): any => one(bone.x, k).mul(weight.x).add(one(bone.y, k).mul(weight.y)).add(one(bone.z, k).mul(weight.z)).add(one(bone.w, k).mul(weight.w));
+  m.positionNode = Fn(() => {
+    const a = at(0).toVar(), b = at(1).toVar(), c = at(2).toVar(), n: any = normalGeometry, p: any = vec4(positionGeometry, 1);
+    (normalLocal as any).assign(normalize(vec3(a.xyz.dot(n), b.xyz.dot(n), c.xyz.dot(n))));
+    return vec3(a.dot(p), b.dot(p), c.dot(p));
+  })();
+  const own = u as unknown as Record<'age' | 'skinWet', Asked>;
+  own.age.onObjectUpdate(({ object }) => of(object)?.age ?? 0);
+  own.skinWet.onObjectUpdate(({ object }) => of(object)?.skinWet ?? 1);
+  for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) part.traverse((n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); });
+  return givesWay(m, 'body');
+}
+
+function geometry(c: Cut, idx: THREE.BufferAttribute, colour: THREE.BufferAttribute, parts: Record<string, THREE.BufferAttribute>): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  for (const [name, a] of Object.entries(parts)) g.setAttribute(name, a);
+  g.setAttribute('color', colour); g.setIndex(idx);
+  // (arms out, and somebody sitting on a low wall)
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 1.3);
+  return g;
+}
+
+export class Body {
+  readonly group = new THREE.Group();
+  readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
+  who: string | null = null;
+  /** seconds since they were last moved */
+  due = 0;
+  job: Job | null = null;
+  fresh = true;
+  readonly look: LookId;
+  private readonly near: THREE.Mesh; private readonly far: THREE.Mesh;
+  private readonly rig: Rig; private readonly anim: Animator; private readonly doll: Doll; private readonly inverse: THREE.Quaternion[];
+  private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
+  private now: Job | null = null; private full = 0; private t = 0;
+
+  constructor(o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, material: THREE.Material) {
+    const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
+    this.look = o.look; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
+    this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
+    this.anim.armOut = armRoom(o.outfit); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
+    this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
+    const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
+    const parts = { position: f(b.pos, 3), normal: f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: f(b.bones, 4), aWeights: f(b.weights, 4) };
+    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row };
+    const mesh = (idx: Uint32Array, name: string): THREE.Mesh => {
+      const m = new THREE.Mesh(geometry(b, new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
+      m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
+      return m;
+    };
+    this.near = mesh(b.idx, 'resident'); this.far = mesh(b.far, 'resident far');
+    this.group.visible = false;
+  }
+  /** the triangles they are drawn with now */
+  get triangles(): number { return (this.near.visible ? this.near : this.far).geometry.index!.count / 3; }
+
+  /** what they wear, in somebody's colours */
+  dye(d: Dye): void {
+    const { dyes, colour } = this, to = colour.array as Float32Array;
+    for (let i = 0; i < dyes.length; i += 4) {
+      const v = dyes[i] * 4, c = dyes[i + 1], t = dyes[i + 2], l = dyes[i + 3];
+      for (let k = 0; k < 3; k++) to[v + k] = d.coat[k] * c + d.trim[k] * t + d.legs[k] * l;
+    }
+    colour.needsUpdate = true;
+  }
+  /** handed to somebody else: they are already at whatever that person does */
+  give(who: string, job: Job | null, dye: Dye): void { this.who = who; this.job = this.now = job; this.full = 1; this.fresh = true; this.due = 0; this.dye(dye); }
+  /** who is close is cut finer */
+  close(yes: boolean): void { this.near.visible = yes; this.far.visible = !yes; }
+  put(x: number, y: number, z: number, facing: number): void { this.group.position.set(x, y, z); this.group.rotation.y = facing; }
+
+  /** a step of their pose, and its bones into the picture */
+  update(dt: number, ground: GroundProbe | null): void {
+    const { st, anim, doll, rig, bones, row } = this;
+    st.mode = modeOf(this.job);
+    // (whoever is handed a body stands, walks or sits there already: nobody settles down as they come into sight)
+    if (this.fresh) { for (let i = 0; i < 12; i++) anim.update(0.05, st, ground); this.fresh = false; }
+    anim.update(dt, st, ground);
+    this.t += dt;
+    if (this.now !== this.job && (this.full = Math.max(0, this.full - dt / TURN)) === 0) this.now = this.job;
+    else if (this.now === this.job) this.full = Math.min(1, this.full + dt / TURN);
+    const { S } = anim;
+    doll.set(S.localQ, S.hipsPos);
+    if (this.now) {
+      const k = this.full * this.full * (3 - 2 * this.full);
+      doll.solve(); work(doll, this.now, this.t % LOOP);
+      if (k < 1) for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(S.localQ[i]).slerp(doll.q[i], k));
+      if (k < 1) doll.hips.copy(_v.copy(S.hipsPos).lerp(doll.hips, k));
+    }
+    doll.solve();
+    for (let i = 0; i < doll.wq.length; i++) {
+      _q.copy(doll.wq[i]).multiply(this.inverse[i]);
+      _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
+      bones.set(row, i, _q, _v.x, _v.y, _v.z);
+    }
+  }
+}
+const _q = new THREE.Quaternion(), _v = new THREE.Vector3();

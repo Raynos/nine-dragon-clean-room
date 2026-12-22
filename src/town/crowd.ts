@@ -242,6 +242,23 @@ export class Crowd {
       this.up.add(a);
     }
   }
+  /** Everybody within `reach` who is not awake, where the clock has them just now: to be seen from far off, not to be met. Nobody is thought about */
+  *dozing(eye: Vec, reach: number): Generator<Live> {
+    for (const a of this.all) {
+      if (a.awake) continue;
+      const { who } = a, way = this.way, home = a.spot;
+      if (Math.hypot(home.x - eye.x, home.z - eye.z) > reach + 60) continue;
+      a.by(this.clock);
+      this.place(a, a.pos, way);
+      if ((a.far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z)) > reach) continue;
+      const on = !!a.walk;
+      a.facing = on ? Math.atan2(way.x, way.z) : a.spot.face;
+      a.vel.x = on ? way.x * who.pace : 0; a.vel.z = on ? way.z * who.pace : 0;
+      a.job = on ? who.carries ?? null : a.spot.job ?? (a.spot.kind === 'sit' ? 'sit' : null);
+      a.doing = on ? 'walk' : a.spot.kind === 'sit' ? 'sit' : 'stand';
+      yield a;
+    }
+  }
   private sleep(a: Person): void {
     this.up.delete(a);
     a.awake = false;

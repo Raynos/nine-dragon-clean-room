@@ -1,0 +1,163 @@
+// Draws a street full of people in three rings: whoever is near in a body of their own, one draw each; everybody else out to
+// 140 m as a figure, one draw for all who look alike; and shapes in the windows and on the bridges, one draw for all of them.
+// The shadows of all of them, those with a body too, are the figures'. Who they are and what they do is town/crowd.ts's.
+import * as THREE from 'three/webgpu';
+import { angDiff, hash2 } from '../core/rng';
+import type { Vec } from '../core/hook';
+import type { GroundProbe } from '../hero/state';
+import { dyeOf, type Dye } from '../town/clothes';
+import type { Live } from '../town/crowd';
+import { Figures, clipOf } from '../town/figures';
+import { LOOP, SEAT } from '../town/jobs';
+import { like, lookOf, type LookId } from '../town/looks';
+import { Body, Bones, skinOf } from './body';
+import { ROSTER, wanted } from './cut';
+import { cast } from './making';
+import { Shapes, type Shape } from './shapes';
+
+/** a body goes no farther off than this, it is cut finer nearer than this, and nobody is a figure beyond this (m) */
+export const REACH = 50, FINE = 10, FAR = 140;
+/** who has a body keeps it until somebody else is this much nearer; and nobody nearer than that is a figure, if anybody farther off has a body like them (m) */
+const KEEP = 4, ANY = 12;
+/** bodies farther off than these move on every second frame, and on every third (m) */
+const HALF = 9, THIRD = 17;
+/** how many are cut finer at most: the budget's six */
+const FINEST = 6;
+
+interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; far: number; rank: number; inSight: boolean }
+interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
+
+export class CrowdView {
+  readonly group = new THREE.Group();
+  /** what the last frame drew, and ms it took to say so */
+  readonly seen = { bodies: 0, fine: 0, figures: 0, shapes: 0, ms: 0 };
+  /** ms the longest of the bodies took to put together here, once cut; and how long the workers cut (ms) */
+  slowest = 0; cut = 0;
+  shapes: Shapes | null = null;
+  private readonly bones: Bones;
+  private readonly pool: Body[] = [];
+  private readonly figures = new Map<LookId, Figures>();
+  private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
+  private readonly shown = new Map<string, Shown>();
+  private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
+  private frame = 0; private skin: THREE.Material | null = null;
+
+  /** `bodies`: how many of the roster */
+  constructor(scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly bodies = ROSTER.length, private readonly most = 90) {
+    this.bones = new Bones(64, Math.max(1, bodies));
+    scene.add(this.group);
+  }
+  /** cuts everybody. The figures come from the first of each look, so there is somebody to see before all bodies are there */
+  async make(workers = 2): Promise<void> {
+    // (with no bodies wanted, the first of each look is cut all the same: the figures are made from them)
+    const n = Math.max(this.bodies, 7);
+    await cast(Array.from({ length: n }, (_, i) => wanted(i)), (c, i) => {
+      const from = performance.now(), o = wanted(i);
+      this.cut += c.ms;
+      if (c.figure) { const f = new Figures(c.figure, this.most, true); f.mesh.receiveShadow = true; this.figures.set(o.look, f); this.group.add(f.mesh); }
+      if (i < this.bodies) {
+        const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
+        face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
+        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face)));
+        this.pool.push(b); this.group.add(b.group);
+      }
+      this.slowest = Math.max(this.slowest, performance.now() - from);
+    }, workers);
+  }
+  fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); this.group.add(this.shapes.mesh); }
+
+  private is(a: Live): { look: LookId; dye: Dye; seed: number } {
+    let w = this.who.get(a.who.id);
+    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: dyeOf(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed }));
+    return w;
+  }
+  private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
+
+  /** Once a frame. `eye`: where nearness is counted from */
+  draw(dt: number, seconds: number, eye: Vec, street: Iterable<Live>, ground: GroundProbe | null = null): void {
+    const from = performance.now(), { pool, seen } = this;
+    this.frame++;
+    this.shapes?.frame(seconds);
+    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
+    const has = new Set(pool.map((b) => b.who)), all: One[] = [];
+    for (const a of street) {
+      const far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z);
+      if (far > FAR) continue;
+      // (4 m round them: a long evening shadow comes into the picture before its owner does)
+      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4);
+      all.push({ a, key: a.who.id, ...this.is(a), far, inSight, rank: far - (has.has(a.who.id) ? KEEP : 0) + (inSight ? 0 : REACH + 10) });   // (whoever is in the picture comes first)
+    }
+    all.sort((p, q) => p.rank - q.rank);
+    const got = this.hand(all.filter((x) => x.far < REACH));
+
+    for (const f of this.figures.values()) f.begin();
+    let bodies = 0, fine = 0, figures = 0;
+    for (const x of all) {
+      const { a } = x, s = this.place(x, dt), b = got.get(x.key), kit = this.figures.get(x.look), pace = Math.hypot(a.vel.x, a.vel.z);
+      const clip = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), tall = 0.97 + 0.06 * hash2(x.seed, 5), run = pace > 0.25;
+      s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
+      if (b) {
+        const close = x.inSight && x.far < FINE && fine < FINEST;
+        b.group.visible = x.inSight;
+        this.move(b, s, a, dt, x.far, x.inSight, ground);
+        b.close(close);
+        if (x.inSight) { bodies++; if (close) fine++; }
+      }
+      if (!x.inSight || !kit) continue;
+      kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
+      if (!b) figures++;
+    }
+    for (const f of this.figures.values()) f.end();
+    for (const b of pool) if (!b.who) b.group.visible = false;
+    if (bodies) this.bones.picture.needsUpdate = true;
+    if (!(this.frame % 120)) for (const [k, s] of this.shown) if (this.frame - s.frame > 60) this.shown.delete(k);
+    Object.assign(seen, { bodies, fine, figures, shapes: this.shapes?.mesh.visible ? this.shapes.count : 0, ms: performance.now() - from });
+  }
+
+  /** Who gets which body: whoever has one keeps it, then the nearest first. Those left over go to people who are nearly right for them (town/looks.ts, like) */
+  private hand(want: readonly One[]): Map<string, Body> {
+    const got = new Map<string, Body>(), free = new Set(this.pool);
+    for (const x of want) { const b = this.pool.find((k) => k.who === x.key); if (b) { got.set(x.key, b); free.delete(b); } }
+    const give = (x: One, b: Body): void => { free.delete(b); b.give(x.key, x.a.job, x.dye); got.set(x.key, b); };
+    for (const x of want) {
+      if (got.has(x.key)) continue;
+      let b = [...free].find((k) => k.look === x.look);
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look) { b = h; got.delete(want[i].key); break; } }
+      if (b) give(x, b);
+    }
+    for (const x of want) {
+      if (got.has(x.key)) continue;
+      let b = [...free].find((k) => like(k.look, x.look));
+      // (whoever is behind the camera can do without)
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && like(h.look, x.look) && (x.far < ANY || (x.inSight && !want[i].inSight))) { b = h; got.delete(want[i].key); break; } }
+      if (b) give(x, b);
+    }
+    for (const b of free) b.who = null;
+    return got;
+  }
+  /** between two thoughts they go on as they were going: the far ones think only now and then */
+  private place({ a, key }: One, dt: number): Shown {
+    let s = this.shown.get(key);
+    const { pos } = a, pace = Math.hypot(a.vel.x, a.vel.z);
+    if (!s || Math.hypot(s.x - pos.x, s.y - pos.y, s.z - pos.z) > 4) this.shown.set(key, (s = { ...pos, facing: a.facing, vx: 0, vz: 0, round: s?.round ?? 0, frame: 0 }));
+    s.frame = this.frame;
+    const k = 1 - Math.exp(-11 * dt), { x, z } = s;
+    s.x += Math.sin(a.facing) * pace * dt * 0.92; s.z += Math.cos(a.facing) * pace * dt * 0.92;
+    s.x += (pos.x - s.x) * k; s.y += (pos.y - s.y) * k; s.z += (pos.z - s.z) * k;
+    s.facing += angDiff(s.facing, a.facing) * (a.stare ? 1 - Math.exp(-4 * dt) : k);
+    if (dt > 0) { const e = 1 - Math.exp(-14 * dt); s.vx += ((s.x - x) / dt - s.vx) * e; s.vz += ((s.z - z) / dt - s.vz) * e; }
+    return s;
+  }
+  private move(b: Body, s: Shown, a: Live, dt: number, far: number, inSight: boolean, ground: GroundProbe | null): void {
+    const { st } = b, pace = Math.hypot(a.vel.x, a.vel.z), walks = pace > 0.2 && !b.fresh, every = !inSight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    b.due += dt;
+    b.put(s.x, s.y, s.z, s.facing);
+    if (!b.fresh && (this.frame + b.row) % every) return;
+    st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
+    st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
+    st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;
+    b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
+    b.update(Math.min(0.1, b.due), ground);
+    b.due = 0;
+  }
+}
