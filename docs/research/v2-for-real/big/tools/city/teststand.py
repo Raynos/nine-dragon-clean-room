@@ -1,5 +1,6 @@
 """Send the city, or part of it, to the collapse tester.   python teststand.py part[,part] [-v] [--blast x,y,z,r]"""
-import re, json, sys, os, math, time, collections
+import os; os.environ['VECLIB_MAXIMUM_THREADS']='1'      # before numpy is loaded, or core.py gives another last digit each time. Set outright: mini-run.sh exports a higher number
+import re, json, sys, math, time, collections
 sys.dont_write_bytecode=True
 HERE=os.path.dirname(os.path.abspath(__file__))
 TESTER=next((p for p in (os.environ.get('COLLAPSE',''),HERE+'/../collapse',HERE+'/../../collapse') if p and os.path.exists(p+'/fooled.py')),None)      # the repaired tester of 22 December. The frozen copy in proof/tester2 was fooled 35 times in 47 and is never used
@@ -77,7 +78,7 @@ own_names()
 def feet(r):
     """for the line beside each number: feet that lift in a gust, how deep the deepest foot goes, gusts without an end, and core.py's own word on whether the run is an answer"""
     w=getattr(r,'seen_gusts',[]); c=r.c; f=np.flatnonzero(c.basal&c.earth&r.on); N=np.einsum('mc,cj->mj',r.mix,r.Q[:,f,0]) if len(f) else np.zeros((1,1)); d=(np.maximum(N,0)/np.maximum(c.k[f,0],1e-6)).max(0) if len(f) else np.zeros(1); m=int(d.argmax()); s=r.summary()
-    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],most=max([len(e['off']) for e in w] or [0]),deep=deep,noend=sum(not e['end'] or not e['tried'] for e in w),gusts=len(w),verdict=r.verdict,**{k:s.get(k,'not told') for k in ('norest','sunk','skids','gusts_open')})
+    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],most=max([len(e['off']) for e in w] or [0]),deep=deep,noend=sum(not e['end'] or not e['tried'] for e in w),gusts=len(w),verdict=r.verdict,**{k:s.get(k,'not told') for k in ('repeatable','norest','sunk','skids','gusts_open')})
 RING=re.compile(r'(lantern|gauge|well|drum)\.\d+\.\d+(\.low\d+)?|u\.new\.(sill\d+|\d+\.\d+)')      # the pieces of the round walls
 def strips(c):
     """short upright seams between the walls of a round tower: what 0.1 to 2.5 m of height holds together tears first, and a drawing should have an open joint there. Named, not judged"""
@@ -93,7 +94,7 @@ def heard(sel,out):
     for q in sel:
         ps=by.get(q['id'],[])
         for w,k in (('rho','weight'),('strong','mat'),('cut','cell'),('links','links'),('anchor','anchor'),('live','home')):
-            if not q.get(w): continue
+            if not q.get(w) or w=='strong' and not ps and q.get('raw') is not None: continue      # a house tested wall by wall has no piece of its own name
             want=q[w]-(q['live']/q['size'][1] if w=='rho' and q.get('live') else 0) if w=='rho' else q[w]
             if w=='rho': v=W.setdefault(q['kind'],[0,0.,0.]); v[0]+=1; v[1]+=want; v[2]+=sum(p.get(k,0.) for p in ps)/max(1,len(ps))
             if not ps or any(k not in p or w=='rho' and abs(p[k]-want)>.02*want or w=='strong' and p[k]!=want for p in ps): bad.append(f"{q['id']} ({q['kind']}): {w}")
@@ -135,7 +136,7 @@ def export(sel,name,wind=1.):
                 wd=D if top-ya<1.6 else .5; [box(dict(id=f"{q['id']}.fill{m+n*e}",group=g),'wall',(ax+(bx-ax)*t+tz*(2*e-1)*(D-wd)/2,(ya+top)/2,az+(bz-az)*t-tx*(2*e-1)*(D-wd)/2),(L/n,top-ya,wd),q['yaw'],cell=[9,99,99]) for e in ((0,1) if wd<D else (0,)) if top-ya>.5]
         elif k=='arch': LEFT.append(q['id']); continue
         elif k=='truss': out.append(dict(r,kind='truss',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H],**(dict(weight=q['rho']) if q.get('rho') else {})))
-        elif k=='bridge': out.append(dict(r,kind='bridge',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H]))
+        elif k=='bridge': out.append(dict(r,kind='bridge',**{'from':[x-tx*L/2,y+H/2,z-tz*L/2],'to':[x+tx*L/2,y+H/2,z+tz*L/2]},size=[D,H],**(dict(weight=q['rho']) if q.get('rho') else {})))
         elif k=='beam' and ar: h=max(.8,H-ar[2]-ar[1]); box(r,'beam',(x,y+H/2-h/2,z),(L,h,D),q['yaw'])
         elif k=='wall' and ar and g in TOW:                                     # a doorway: two jambs and what is left above
             hw,sp,ri=ar[:3]; op=sp+ri*.8; j=L/2-hw

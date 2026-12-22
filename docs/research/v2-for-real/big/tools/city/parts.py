@@ -2,8 +2,8 @@
 parts.py run [name ...] [fine=1] [fast=1] [load=2] [empty=1] [wind=1.2] [-v] : make those runs (all of them if none is named), one line each. The repaired tester decides; fast=1 is the quick one, for a first look only.
 parts.py margin [name ...] [fine=1] : each run at 1.0, 1.2, 1.5 and 2.0 times the wind, until something falls.
 RUNS is the one list. A part that is added to the drawing and to no run shows up here by itself."""
+import quick      # first: it sets the number of threads before numpy is loaded
 import os, sys, io, tempfile, contextlib, collections
-import quick
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 RUNS={
  'hall':      'prow,square*,fooktak*',
@@ -14,13 +14,14 @@ RUNS={
  'drum':      'drum*,land.drum*,road SE,road E,land.road SE,land.road E',
  'new tower': 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*',
  'dam':       'dam*,ferry house*',
- 'zero':      'zero*,ridge*,station*',
+ 'zero':      'zero*,ridge*,station*,terminus*',
+ 'storm':     'prow*,storm*',
  'cable':     'cable*',
  'stairs':    'rise*'}
 def said(f):
     """a zero in the storm counts only if core.py says that the run is an answer"""
     if not f: return ''
-    return f"  VERDICT {f['verdict']}{'' if f['verdict'] else ', SO NO NUMBER OF THIS RUN COUNTS'}: no rest {f['norest']}, sunk {f['sunk']}, skids {f['skids']}, gusts without an end in all rounds {f['gusts_open']}; feet that lift in a gust, in any round: {len(f['up'])}, at most {f['most']} at once {f['up'][:4]}, deepest {f['deep'][0]*1000:.0f} mm at {f['deep'][1]}"+(f", no end in {f['noend']} of {f['gusts']} gusts" if f['noend'] else '')+' '
+    return f"  VERDICT {f['verdict']}{'' if f['verdict'] else ', SO NO NUMBER OF THIS RUN COUNTS'}, repeatable {f.get('repeatable','not told')}{', TOO LATE FOR ONE THREAD, SO THIS RUN DOES NOT COUNT' if f.get('repeatable') is False else ''}: no rest {f['norest']}, sunk {f['sunk']}, skids {f['skids']}, gusts without an end in all rounds {f['gusts_open']}; feet that lift in a gust, in any round: {len(f['up'])}, at most {f['most']} at once {f['up'][:4]}, deepest {f['deep'][0]*1000:.0f} mm at {f['deep'][1]}"+(f", no end in {f['noend']} of {f['gusts']} gusts" if f['noend'] else '')+' '
 def hit(g,names): return any(g==n or g.startswith(n+'.') or (n.endswith('*') and g.startswith(n[:-1])) for n in names.split(','))      # the same rule as teststand.pick
 def cover(pieces):
     c=collections.Counter(q['g'] for q in pieces); top=collections.defaultdict(lambda:[0,set(),0])

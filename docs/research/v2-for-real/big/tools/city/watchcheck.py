@@ -2,7 +2,8 @@
 1. The old great arch in a gust (watch-arch.json.gz) must fall, through the runner just as through core.py alone. With a counter that wrote over core.py's limit of tries, a gust got no try at all.
 2. A run whose gusts get no try must not say that it is an answer.
 3. teststand.py must stop if core.py takes one of the watcher's names."""
-import sys, os, json, gzip, tempfile, io, contextlib; sys.dont_write_bytecode=True
+import os; os.environ['VECLIB_MAXIMUM_THREADS']='1'
+import sys, json, gzip, tempfile, io, contextlib; sys.dont_write_bytecode=True
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); tmp=tempfile.TemporaryDirectory(); json.dump([],open(tmp.name+'/pieces.json','w')); os.environ['PIECES']=tmp.name
 import numpy as np, teststand as T, core
 D=json.load(gzip.open(HERE+'/watch-arch.json.gz','rt')); q=lambda *a:None; bad=0

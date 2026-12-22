@@ -2,7 +2,8 @@
 Builds the city from this folder in a throwaway copy and tests parts of it with the fast tester (collapse-fast), a few seconds a part.
 city=none (the default) builds the skeleton alone; city=band,under,upper or city=all builds more. city=newtower builds only the bones of the New Tower. real=1 uses the repaired tester in ../collapse: slower, and it alone decides.
 fine=1 cuts every big block small, so that none can hide its own bending. -v shows what goes first, -vv the hardest worked pieces too."""
-import os, sys, time, shutil, subprocess, tempfile
+import os; os.environ['VECLIB_MAXIMUM_THREADS']='1'      # before numpy is loaded, or core.py gives another last digit each time. Set outright: mini-run.sh exports a higher number
+import sys, time, shutil, subprocess, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 def words():
     """every word teststand.py asks a piece for must be on the list that the drawing passes on, in both files that write it. 'frame' once was not: the temple's timber posts were tested as concrete"""
