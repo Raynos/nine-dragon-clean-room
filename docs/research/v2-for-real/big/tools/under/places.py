@@ -63,26 +63,34 @@ def hung(N,at,yw,y,w,reach,face,dd,dr=6.6,steel=(.20,.20,.21),fl=(2,(.17,.165,.1
 def first_gate(rd,RY):
     dd=26; rn=random.Random('first gate'); o=Bay(lambda u,d:rd(u,11.5+d),-58.,RY,dd,rn); H=-108.
     tubeshaft(o,H+4.3,-.1,9.,5.); switchback(o,-.1,H,9.,5.); [o.box(e*4.6,.55,2.5,(.12,1.1,5.4),3,IRON) for e in (-1,1)]; o.box(0,.55,5.2,(9.2,1.1,.12),3,IRON)      # a hole in the floor behind the theatre, with a rail round it
+    lob=Bay(lambda u,d:rd(u,7.32+d),-58.,RY,dd,rn); cave(Bay(lambda u,d:lob.at(u-2.4,d),-58.,RY,dd,rn),4.2,3.,4.1,BRICK,'fb'); top=Bay(o.at,-58.,RY,dd,rn)      # the back door's lobby, 4.2 m wide, and the head of the shaft with a roof over it
+    top.box(0,3.2,2.5,(9.8,.4,5.8),0,BRICK); [top.box(e*4.7,1.5,2.5,(.4,3.,5.8),0,BRICK) for e in (-1,1)]; top.box(0,1.5,5.2,(9.8,3.,.4),0,BRICK); top.box(2.2,1.5,-.2,(5.4,3.,.4),0,BRICK); hole(top,9.7,-.3,3.35,-.35,5.35); a_,_,b_=top.p(0,0,2.5); rock(a_-5,a_+5,-58.,-55.,b_-5,b_+5)
+    [lob.box(-1.25,.35-(q+1)*.175,.02+(q+.5)*.3,(1.5,.7,.3),0,(.17,.16,.15)) for q in range(3)]; top.box(-3.95,-.22,1.25,(1.3,.24,2.5),0,(.16,.15,.14)); top.rod((-4.5,.85,2.5),(-3.3,.85,2.5),.03,3,IRON); top.box(-1.3,.5,.06,(1.9,1.,.06),3,IRON); lob.lamp(-3.,2.6,2.,WARM,2.4,8.)      # three steps down from the theatre's floor, and the landing the first flight starts from
     hall=Bay(lambda u,d:rd(u,11.5+d),-58.+H,RY,dd,rn); cave(hall,9.,4.3,5.,BRICK,'ft')      # the only light is the one they bring
-    fr_=Bay(lambda u,d:rd(u,6.2+d),-58.+H,RY,dd,rn); cave(fr_,6.8,5.4,5.3,(.16,.13,.11),'fb'); fr_.lamp(-2.2,1.5,3.6,WARM,8.,16.); fr_.ball(-2.5,1.2,4.,(.08,.11,.08),13,WARM,4.); life.body(fr_,-2.1,3.6,turn=200,bag=False); life.body(fr_,-.9,4.3,turn=190,bag=False)      # the only light is the one they bring
-    s=Bay(lambda u,d:rd(u,7.4-d),-58.+H,RY,dd,random.Random('dark street')); W=6.4; L=34.; F=16.
+    [hall.box(e*4.25,2.15,-.2,(1.1,4.3,.4),0,BRICK) for e in (-1,1)]
+    fr_=Bay(lambda u,d:rd(u,2.6+d),-58.+H,RY,dd,rn); cave(fr_,6.8,5.4,8.9,(.16,.13,.11),'br'); fr_.box(3.6,2.7,8.05,(.4,5.4,2.1),0,(.16,.13,.11)); fr_.lamp(.3,.75,5.2,WARM,7.,16.); fr_.box(.3,.03,5.2,(.24,.06,.24),3,IRON); fr_.box(.3,.17,5.2,(.13,.20,.13),13,WARM,em=1.2); fr_.box(.3,.30,5.2,(.24,.05,.24),3,IRON); [fr_.rod((.3+a_*.1,.05,5.2+b_*.1),(.3+a_*.1,.30,5.2+b_*.1),.012,3,IRON) for a_ in (-1,1) for b_ in (-1,1)]; fr_.rod((.22,.42,5.2),(.38,.42,5.2),.012,3,IRON); [fr_.rod((.3+e*.08,.32,5.2),(.3+e*.08,.42,5.2),.010,3,IRON) for e in (-1,1)]; life.body(fr_,1.7,4.4,turn=95,bag=False); life.body(fr_,1.3,5.5,turn=85,bag=False)
+    s=Bay(lambda u,d:rd(2.2+d,6.2-u),-58.+H,RY+90,dd,random.Random('dark street')); W=6.4; N=10; ST_=3.; FL_=5.; D0=4.; L=N*(ST_+FL_); F=16.; r_=F/N/10      # it runs along the cliff, inside the hill: straight ahead the cliff's face is only 30 m away. 80 m long, and 16 m down in ten flights of ten steps, 16 cm high and 30 deep, with 5 m of level street and a house on either side between them
     new=(.42,.45,.47); s.box(0,2.6,1.2,(W+.4,5.2,.35),3,new); [s.box(u,2.6,.98,(.16,5.2,.10),3,(.34,.37,.39)) for u in (-2.6,-1.3,0,1.3,2.6)]; [s.ball(u+e*.22,h,.99,(.035,.035,.02),3,(.5,.52,.54)) for u in (-2.6,-1.3,0,1.3,2.6) for h in np.arange(.3,5.1,.5) for e in (-1,1)]
-    s.ball(.65,1.42,1.0,(.34,.24,.035),3,(.92,.94,.95)); s.box(-2.,4.2,.96,(1.9,.42,.04),12,(.62,.60,.52),em=0)                                        # one patch at the height of a shoulder, polished bright by hands
-    n=17
-    for i in range(n):                                                                                                       # the street goes on down in broad steps
-        d=1.6+(i+.5)*L/n; h=-(i+1)*F/n; s.box(0,h-.4,d,(W,.8,L/n+.05),2 if i%3 else 0,(.12,.12,.12) if i%2 else (.10,.10,.105)); s.box(0,h+7.4,d,(W+1,.5,L/n+.05),0,WETROCK)
-        for e in (-1,1): s.box(e*(W/2+.2),h+3.4,d,(.4,8.4,L/n+.05),0,(.12,.10,.09) if (i//3+(e>0))%2 else (.09,.10,.10))
-    x,_,z=s.p(0,0,L/2); rock(x-18,x+18,-58+H-F,-58+H+6,z-18,z+18)
-    for q in range(6):                                                                                                       # both sides: doors shut, washing still on the line, tables laid. The third door on the left is blue
-        d=3.6+q*5.4; h=-round((d-1.6)/L*n)*F/n
+    s.ball(-.65,1.42,1.0,(.34,.24,.035),3,(.92,.94,.95)); s.box(2.,4.2,.96,(1.9,.42,.04),12,(.62,.60,.52),em=0)                                        # one patch at the height of a shoulder, polished bright by hands
+    def tube(d0,d1,h,h1):
+        """a length of the street: roof and two walls, and the rock taken away. h: its lower floor, h1: its upper one"""
+        m,l=(d0+d1)/2,d1-d0+.05; s.box(0,h1+7.4,m,(W+1,.5,l),0,WETROCK); [s.box(e*(W/2+.2),(h+h1)/2+3.4,m,(.4,8.4+h1-h,l),0,rn.choice([(.12,.10,.09),(.09,.10,.10)])) for e in (-1,1)]
+        if h1>h: s.box(0,(h+h1)/2+7.4,d1+.1,(W+1,h1-h+.5,.2),0,WETROCK)      # where the roof steps down with the stairs
+        hole(Bay(s.at,s.y+h,RY+90,dd,rn),W+.7,-.5,h1-h+7.3,d0-.05,d1+.05); x,_,z=s.p(0,0,m); rock(x-7,x+7,s.y+h-.4,s.y+h1+7.,z-7,z+7)
+    s.box(0,-.25,(D0+.9)/2,(W,.5,D0-.9+.02),2,(.10,.10,.105)); tube(.9,D0,0,0); s.box(0,6.4,.95,(W+1,2.5,.2),0,WETROCK)
+    for q in range(N):                                                                                                       # both sides: doors shut, washing still on the line, tables laid. The third door on the left is blue
+        d0=D0+q*(ST_+FL_); h1=-q*F/N; h=-(q+1)*F/N; d=d0+ST_+FL_/2; tube(d0,d0+ST_,h,h1); tube(d0+ST_,d0+ST_+FL_,h,h)
+        [s.box(0,h1-(i+1)*r_-.25,d0+(i+.5)*ST_/10,(W,.5,ST_/10+.02),0,(.13,.13,.125) if i%2 else (.105,.105,.105)) for i in range(10)]; s.box(0,h-.25,d,(W,.5,FL_+.02),2,(.10,.10,.105)); s.rod((W/2-.25,h1+.95,d0),(W/2-.25,h+.95,d0+ST_),.03,3,IRON)
         for e in (-1,1):
-            b=Bay(lambda u,v,d=d,e=e:s.at(e*(W/2-v),d-e*u),s.y+h,RY-90*e,dd,random.Random(f'dark{q}{e}')); blue=e<0 and q==2; b.box(-.9,1.05,.04,(1.1,2.1,.10),12,(.05,.16,.42) if blue else rn.choice([(.12,.09,.07),(.10,.12,.11),(.13,.07,.06)])); b.box(-.9,2.2,.05,(1.4,.14,.12),0,(.13,.12,.11))
+            b=Bay(lambda u,v,d=d,e=e:s.at(e*(W/2-v),d+e*u),s.y+h,RY+90-90*e,dd,random.Random(f'dark{q}{e}')); blue=e>0 and q==2; b.box(-.9,1.05,.04,(1.1,2.1,.10),12,(.05,.16,.42) if blue else rn.choice([(.12,.09,.07),(.10,.12,.11),(.13,.07,.06)])); b.box(-.9,2.2,.05,(1.4,.14,.12),0,(.13,.12,.11)); b.box(0,2.85,.5,(4.6,.07,1.),3,rn.choice([(.16,.17,.17),(.17,.12,.09),(.12,.15,.14)]))
             if rn.random()<.5: life.shutter(b,1.2,1.9,.1,2.5,.06)
             else: b.box(1.2,1.6,.05,(1.5,1.3,.08),12,(.035,.04,.05)); [b.rod((1.2+k*.3,.95,.12),(1.2+k*.3,2.25,.12),.014,3,IRON) for k in range(-2,3)]
             rn.choice((life.plant,life.bucket,life.crates,life.stool,life.bike))(b,.2 if not blue else 2.,.55)
             b.box(.2,3.6,.35,(.7,1.4,.12),12,rn.choice([(.16,.05,.05),(.05,.13,.12),(.15,.12,.05)]))                       # signs, all dead
         if q%2: s.wire((-W/2,h+3.8,d+1),(W/2,h+3.9,d+1),.01,.25); [s.box(-W/2+.8+k*.62,h+3.2-rn.random()*.12,d+1,(.44,.8,.03),14,rn.choice(life.RAG)) for k in range(8)]
-    e_=Bay(s.at,s.y-F,RY,dd,rn); e_.box(0,3.2,1.6+L+.2,(W,7.6,.4),3,IRON); e_.ball(1.2,2.6,L-1.,(.10,.14,.10),13,PALE,1.5); e_.lamp(1.2,2.6,L-1.,PALE,9.,26.); g_=Bay(s.at,s.y-F*.45,RY,dd,rn); g_.ball(-2.4,3.2,L*.45,(.10,.14,.10),13,PALE,2.); g_.lamp(-2.2,3.0,L*.45,PALE,7.,18.); s.lamp(1.,2.2,3.4,WARM,5.,14.)      # a ghost lamp at the far end, by the second gate
+    e_=Bay(s.at,s.y-F,RY+90,dd,rn); m=D0+L; e_.box(0,3.2,m+.2,(W+.8,8.,.4),3,IRON); e_.box(0,.03,m-2.,(W,.04,4.),7,(.02,.02,.025)); e_.ball(-1.2,2.6,m-1.6,(.10,.14,.10),13,PALE,1.5); e_.lamp(-1.2,2.6,m-1.6,PALE,9.,26.)      # black water at the bottom, and a ghost lamp over it, by the second gate
+    g_=Bay(s.at,s.y-F*.5,RY+90,dd,rn); m=D0+4*(ST_+FL_)+ST_+2.5; g_.rod((.5,7.1,m),(.5,4.6,m),.012,12,IRON); g_.ball(.5,4.45,m,(.10,.14,.10),13,PALE,1.5); g_.lamp(.5,4.2,m,PALE,6.,18.);      # from the roof, over the middle: beside a wall it lit one sign so brightly that nobody saw the stair
+    s.lamp(-1.,2.2,3.,WARM,5.,14.)
 
 # ---- M11: the pump pit, the hatch, the hoist shaft with four rings, nine metres of floor, one iron door and a dry stair down to the station
 PIT_=(-30.,-101.); PIT_S=(14.,18.)

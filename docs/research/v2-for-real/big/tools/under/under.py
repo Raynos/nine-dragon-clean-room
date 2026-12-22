@@ -703,9 +703,9 @@ def block_walls(g):
             v0,v1=(v0+.12 if a!=5 else v0),(v1-.12 if a!=4 else v1); thick=.28 if a>3 else BF
             q=Q(f'floor{a}'); q['raw']=[]; piece(q,'one','slab','rc' if old or a>3 else 'rc_old',(u0+u1)/2,(v0+v1)/2,y+H-thick,y+H,u1-u0,v1-v0); join_(q,'one','none',*(f'{g}.{f}.{n_}.*' for n_ in 'nscd')); join_(q,'one','pin',*(f'{g}.{f}.{n_}*' for n_ in (('w.',A_),(A_,'p.'),('b.','e.'),('q.','b.'),('p.','q.'),('p.','q.'))[a]))
             if a>3 and not BC: q['raw'][-1]['weight']=24.5+1.45/.28
-        for nm,u0,u1,v0,v1,yt,to in (('stS',-2.86,2.86,-.5,2.57,H,('p.','q.')),('stW',-2.86,-1.05,-2.57,-.5,H,('p.',)),('stH',1.15,2.86,-2.57,-.52,H/2,('q.','c.'))) if INNER else ():      # the landings lie between the core's walls on hinges; the small one at the top of a storey is cast to the strip
+        for nm,u0,u1,v0,v1,yt,to in (('stS',-3.2+tp/2,3.2-tp/2,-.5,2.57,H,('p.','q.')),('stW',-3.2+tp/2,-1.05,-2.57,-.5,H,('p.',)),('stH',1.15,3.2-tp/2,-2.6,-.52,H/2,('q.','c.'))) if INNER else ():      # the landings lie between the core's walls on hinges; the small one at the top of a storey is cast to the strip
             q=Q(nm); q['raw']=[]; piece(q,'one','slab','rc',(u0+u1)/2,(v0+v1)/2,y+yt-.2,y+yt,u1-u0,v1-v0); join_(q,'one','none',*(f'{g}.{f}.{n_}.*' for n_ in 'nscdpq' if n_+'.' not in to)); join_(q,'one','pin',*(f'{g}.{f}.{n_}*' for n_ in to)); nm=='stW' and join_(q,'one','fixed',f'{g}.{f}.stS.one')
-INNER=os.environ.get('INNER','0')=='1'      # the Red Door's stair from the ground to the roof: off, its landings don't reach the walls of the core yet and it falls
+INNER=os.environ.get('INNER','1')=='1'      # the Red Door's stair from the ground to the roof. Its landings go to the inner face of the core's walls. INNER=0 leaves it out, only to compare
 REAL=os.environ.get('REAL','1')=='1'; REALN=os.environ.get('REALN','1')=='1'; BS=int(os.environ.get('BS','3')); BC=float(os.environ.get('BC','1')); BQ=float(os.environ.get('BQ','.35')); BM=os.environ.get('BM','rc_old'); BT=[float(v) for v in os.environ.get('BT','.62,.22').split(',')]; BP=[float(v) for v in os.environ.get('BP','2.4,2.0').split(',')]; BF=float(os.environ.get('BF','.24'));      # wall and pier widths, old and new; floor thickness
 SOLID='Red Door block' in IX                                                                                              # the skeleton's stand-in box: while it is there, the floors stay out
 def block():
@@ -727,8 +727,8 @@ def block():
     import stairs as ST
     fr=ST.Fr(*rd(0,0),RY,(math.sin(RA),math.cos(RA))); H_=49.3/18; sk=dict(step=(.20,.19,.17),rail='iron',hand=(.16,.05,.04)); k_=dict(g=g,dist=15,mat=2,col=(.17,.165,.155),walk=True,tm='rc')
     for f in range(18) if INNER else ():
-        y=-57.3+H_*f; lo=f'{g}.{f-1}.stW' if f else g+'.raft'
-        fr.box('slab',f'{g}.{f}.stS',(-2.86,2.86),(-.5,2.57),(y+H_-.2,y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.q'],**k_); fr.box('slab',f'{g}.{f}.stW',(-2.86,-1.05),(-2.57,-.5),(y+H_-.2,y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.stS'],**k_); fr.box('slab',f'{g}.{f}.stH',(1.15,2.86),(-2.57,-.52),(y+H_/2-.2,y+H_/2),on=[f'{g}.{f}.q',f'{g}.{f}.c'],**k_)
+        y=-57.3+H_*f; lo=f'{g}.{f-1}.stW' if f else g+'.raft'; eu=3.2-(BT[0] if f<6 else BQ)/2                            # the inner face of walls p and q
+        fr.box('slab',f'{g}.{f}.stS',(-eu,eu),(-.5,2.57),(y+H_-.2,y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.q'],**k_); fr.box('slab',f'{g}.{f}.stW',(-eu,-1.05),(-2.57,-.5),(y+H_-.2,y+H_),on=[f'{g}.{f}.p',f'{g}.{f}.stS'],**k_); fr.box('slab',f'{g}.{f}.stH',(1.15,eu),(-2.6,-.52),(y+H_/2-.2,y+H_/2),on=[f'{g}.{f}.q',f'{g}.{f}.c'],**k_)
         ST.flight(fr,f'{g}.{f}.stA',(-1.05,-1.03),(1.15,-1.03),y,y+H_/2,1.,8,g,15,[lo,f'{g}.{f}.stH'],sk,rails=(1,),clear=[f'{g}.{f}.stS*']); ST.flight(fr,f'{g}.{f}.stB',(1.15,-2.06),(-1.05,-2.06),y+H_/2,y+H_,1.,8,g,15,[f'{g}.{f}.stH',f'{g}.{f}.stW'],sk,clear=[f'{g}.{f}.c*'])
         if f%3==1: x,z=rd(2.2,-1.6); glow(x,y+2.3,z,(1.,.62,.28),2.2,7.,15)
     if INNER: P[IX[g+'.raft']]['walk']=True; ST.flight(fr,g+'.doorstep',(-6.,-9.25),(-6.,-7.35),-58.,-57.3,3.,5,g,15,[g+'.raft'],dict(step=(.28,.26,.23),rail='iron',hand=(.2,.2,.2)),lean=['d.terrace.top*'])
@@ -746,9 +746,15 @@ def block():
                 if not q: continue
                 L_,_,T_=q['size']; q['c']=(q['c'][0],-57.3+H_*(f+.5),q['c'][2]); q['size']=(L_,H_,T_); V_=lambda r:r['size'][0]*r['size'][1]*r['size'][2]; lack=24.5*L_*H_*T_-sum(V_(r)*r.get('weight',24.5) for r in q['raw']); R_=[r for r in q['raw'] if 'band' not in r['id'] and 'lintel' not in r['id']]
                 if lack>0: v_=sum(map(V_,R_)); [r.update(weight=r.get('weight',24.5)+lack/v_) for r in R_]
+            for nm in 'wepqba':                                                                                           # the inner walls are drawn as the pieces that are tested, so that one can walk through their doors
+                q=P[IX[f'{g}.{f}.{nm}']] if f'{g}.{f}.{nm}' in IX else None
+                if q and len(q['raw'])>1: q['draw']=[(tuple(r['mid']),tuple(r['size']),0.) for r in q['raw']]
             for a in range(6):
                 q=P[IX[f'{g}.{f}.floor{a}']] if f'{g}.{f}.floor{a}' in IX else None
                 if q: q['c']=tuple(q['raw'][0]['mid']); q['size']=tuple(q['raw'][0]['size'])
+    if INNER:                                                                                                            # two doors to the outside, each between two piers and under the lintel: Kang's door on the street, and one at the back to the old stair
+        for nm,v_,u0,u1 in (('n',-6.7,-6.3,-4.4),('s',6.7,-2.,-.5)):
+            q=P[IX[f'{g}.0.{nm}']]; T_=q['size'][2]; q['draw']=[((*rd((a_+b_)/2,v_)[:1],(y0_+y1_)/2,rd((a_+b_)/2,v_)[1]),(b_-a_,y1_-y0_,T_),0.) for a_,b_,y0_,y1_ in ((-12.,u0,-57.3,-57.3+H_),(u1,12.,-57.3,-57.3+H_),(u0,u1,-57.3+H_-.4,-57.3+H_))]
     if REAL:                                                                                                             # the raft bridges the cistern: it lies on rock only round it, on nothing over the drain and its shaft, and on the cistern's two columns. A hole of 2.6 x 4 m behind the front door
         q=P[IX[g+'.raft']]; q['raw']=[]; q['rawj']=[]; bx=lambda nm,kind,mat,u0,u1,v0,v1,y0,y1:q['raw'].append(dict(id=nm,kind=kind,mat=mat,mid=[rd((u0+u1)/2,0)[0]+(v0+v1)/2*math.sin(RA),(y0+y1)/2,rd((u0+u1)/2,0)[1]+(v0+v1)/2*math.cos(RA)],size=[u1-u0,y1-y0,v1-v0],yaw=RY,**(dict(group=nm) if kind=='ground' else {})))
         parts_=(('west',-12.3,-6.9,-7.3,7.3),('east',-4.3,12.3,-7.3,7.3),('front',-6.9,-4.3,-7.3,-4.4),('back',-6.9,-4.3,-.4,7.3)); k_=0
@@ -762,7 +768,7 @@ def block():
     sb=life.Bay(lambda a_,d_:rd(a_,d_),-58.,RY,15,random.Random('kang'))                                                 # Kang's door: five worn steps up from the street, a red frame, two leaves, one of them open
     for q_ in range(5): sb.box(-6,.07+q_*.14,-9.1+q_*.36,(6.4-q_*.5,.14,.5),0,(.30-.015*q_,.28-.015*q_,.25-.012*q_))
     for e_ in (-1,1): sb.box(-6+e_*1.75,2.5,-7.35,(.5,3.8,.6),0,(.42,.045,.03)); sb.ball(-6+e_*1.75,3.2,-7.95,(.30,.38,.30),13,life.REDL,2.2); sb.lamp(-6+e_*1.75,3.,-8.3,life.REDL,3.4,10.); sb.box(-6+e_*2.55,1.6,-7.25,(.9,2.0,.10),12,(.33,.29,.21))
-    sb.box(-6,4.55,-7.4,(4.6,.5,.8),0,(.42,.045,.03)); sb.box(-6-.75,2.45,-7.1,(1.45,3.7,.12),0,(.34,.035,.025)); sb.box(-6+1.35,2.45,-7.75,(.12,3.7,1.35),0,(.34,.035,.025)); sb.box(-6+.7,2.45,-7.05,(1.5,3.7,.05),13,life.WARM,em=.9); sb.lamp(-6+.6,2.4,-8.0,life.WARM,4.,11.); [sb.ball(-6-.75+a_*.36,1.2+b_*.5,-7.18,(.045,.045,.04),3,(.45,.34,.12)) for a_ in (-1,0,1) for b_ in range(5)]
+    sb.box(-6,4.55,-7.4,(4.6,.5,.8),0,(.42,.045,.03)); sb.box(-6-.75,2.45,-7.1,(1.45,3.7,.12),0,(.34,.035,.025)); sb.box(-6+1.35,2.45,-7.75,(.12,3.7,1.35),0,(.34,.035,.025)); None if INNER else sb.box(-6+.7,2.45,-7.05,(1.5,3.7,.05),13,life.WARM,em=.9); sb.lamp(-6+.6,2.4,-8.0,life.WARM,4.,11.); [sb.ball(-6-.75+a_*.36,1.2+b_*.5,-7.18,(.045,.045,.04),3,(.45,.34,.12)) for a_ in (-1,0,1) for b_ in range(5)]
     red_front(sb)
     if not INNER: x,z=rd(0,0); dress((x,-6.6,z),(5,2.8,4),RY,1,(.36,.17,.12),em=.4,dist=15)
     [f_() for f_ in ((lambda:([fr.dress(u_,v_,(-8.,-5.3),1,(.36,.17,.12),em=.4,dist=15) for u_,v_ in (((-3.05,3.05),(-2.8,-2.62)),((-3.05,-2.88),(-2.8,2.6)),((2.88,3.05),(-2.8,2.6)),((-3.05,-.8),(2.6,2.78)),((.8,3.05),(2.6,2.78)))],fr.dress((-3.3,3.3),(-3.,3.),(-5.3,-5.12),3,(.24,.12,.08),dist=15))),) if INNER]; x,z=rd(7,2); pipe((x,-8,z),(x,-4.6,z),1.3,(.36,.17,.12)); x,z=rd(-8,-2); dress((x,-6.9,z),(4,2.2,3),RY,3,(.4,.35,.25),t=3,p=(.5,.5),dist=15)
@@ -799,9 +805,9 @@ def red_front(sb):
     x,z=rd(-6,-7.6); dress((x,-50.7,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=10007); x,z=rd(-6,-9.5); glow(x,-52.,z,(1.,.2,.12),7,18.,15)      # the theatre's own name, and the block's down its corner
     x,z=rd(11.3,-7.9); dress((x,-45.,z),(1.5,6.4,.25),RY+90,4,(1.,.30,.10),dist=15,seed=10008); glow(x,-45,z,(1.,.3,.12),4,14.,15)
 if not SOLID: block(); live(lambda a_,d_:rd(a_+6.6,-14.6+d_),10.2,-57.98,6.6,12.,RY,15,random.Random('before the door'))
-def house_walls(q,at0,yaw,U,D,Y,wide,hole=None,mat='rc_old',thick=(.35,.30),party=None,core=1,long=(),wins=None):
+def house_walls(q,at0,yaw,U,D,Y,wide,hole=None,mat='rc_old',thick=(.35,.30),party=None,core=1,long=(),wins=None,heavy=(0,.35)):
     """real walls for a house, for the tester, on piece q, built like the Red Door block: cross walls at U (along the house), a stair core of sound concrete between U[core] and the next one, two fronts of piers and lintels with windows between, floors that lie on the cross walls on a hinge and stay clear of the fronts. A door in every inner wall on every floor, none in the two long walls of the core.
-    Y: floor heights from the raft up. hole: (u0,u1,v) no floor and no front between two cross walls as far back as v. party: a solid end wall of its own at that end, which carries the first floor edge there. long: bays beside the core where its two long walls run on, with a door in each, so that a push on the end wall has a wall to go down"""
+    Y: floor heights from the raft up. hole: (u0,u1,v) no floor and no front between two cross walls as far back as v. party: a solid end wall of its own at that end, which carries the first floor edge there. long: bays beside the core where its two long walls run on, with a door in each, so that a push on the end wall has a wall to go down. heavy: (floors, thickness), how thick the core's two long walls are on the lowest floors. They grow into the rooms, the stair between them keeps its width"""
     g=q['id']; R=[]; J=[]; n=len(Y)-1; put=lambda nm,kind,u,v,y0,y1,L_,T,r=0,m=mat,**k:R.append(dict(id=f'{g}.{nm}',kind=kind,mat=m,mid=[at0(u,v)[0],(y0+y1)/2,at0(u,v)[1]],size=[L_,y1-y0,T],yaw=yaw+r,**k)); pin=lambda a,*to,ty='pin':J.extend(dict(a=f'{g}.{a}',b=b_,type=ty) for b_ in to)
     vi=D/2-thick[0]; tc=.35; vc=2.4; pw=lambda f:[q['g']+f'.party.{f}.p{k_}' for k_ in range(len(wins.get(f,()))+1)] if wins else [q['g']+'.party*']; N=len(U)-1
     for f in range(n):
@@ -815,7 +821,8 @@ def house_walls(q,at0,yaw,U,D,Y,wide,hole=None,mat='rc_old',thick=(.35,.30),part
                 put(f'{f}.x{a}l{k}','wall',u,d_,y0+2.1,y1,1.,tw(a),90,m=m)
                 if not C: pin(f'{f}.x{a}l{k}',f'{g}.{f}.x{a}{"abc"[k]}',f'{g}.{f}.x{a}{"abc"[k+1]}')
         cu0,cu1=U[core]+tw(core)/2,U[core+1]-tw(core+1)/2
-        for s_,v in (('c',-vc),('d',vc)): put(f'{f}.{s_}','wall',(cu0+cu1)/2,v,y0,y1,cu1-cu0,tc,m='rc')
+        ht=heavy[1] if f<heavy[0] else tc; vo=vc-tc/2+ht
+        for s_,v in (('c',-1),('d',1)): put(f'{f}.{s_}','wall',(cu0+cu1)/2,v*(vo-ht/2),y0,y1,cu1-cu0,ht,m='rc')
         for a in long:                                                                                                    # two lengths and a lintel over the door between them
             l0,l1=U[a]+tw(a)/2,U[a+1]-tw(a+1)/2; lm=(l0+l1)/2
             for s_,v in (('c',-vc),('d',vc)):
@@ -832,15 +839,15 @@ def house_walls(q,at0,yaw,U,D,Y,wide,hole=None,mat='rc_old',thick=(.35,.30),part
                 put(f'{f}.{s_}p{a}','wall',(e0+e1)/2,v,y0,y1,e1-e0,t_)
             for a in range(N):
                 if s_=='n' and in_(a): put(f'{f}.nh{a}','wall',(U[a]+U[a+1])/2,hole[2]+t_/2,y1-.4,y1,U[a+1]-U[a]-t_,t_,weight=24.5*2.6); pin(f'{f}.nh{a}',f'{g}.{f}.x{a}*',f'{g}.{f}.x{a+1}*'); continue
-                u0,u1=(U[a] if party==a else E[a][1]),(U[a+1] if party==a+1 else E[a+1][0]); put(f'{f}.{s_}b{a}','wall',(u0+u1)/2,v,y1-.4,y1,u1-u0,t_,weight=24.5*(2.6 if f<n-1 else 1.)); pin(f'{f}.{s_}b{a}',*(n_ for b_ in (a,a+1) for n_ in ([f'{g}.{f}.{s_}p{b_}'] if party!=b_ else pw(f)[:1] if s_=='n' else pw(f)[-1:])))
+                u0,u1=(U[a] if party==a else E[a][1]),(U[a+1] if party==a+1 else E[a+1][0]); put(f'{f}.{s_}b{a}','wall',(u0+u1)/2,v,y1-.44,y1,u1-u0,t_,weight=24.5*(1.+1.6*.4/.44 if f<n-1 else 1.)); pin(f'{f}.{s_}b{a}',*(n_ for b_ in (a,a+1) for n_ in ([f'{g}.{f}.{s_}p{b_}'] if party!=b_ else pw(f)[:1] if s_=='n' else pw(f)[-1:])))
         for a in range(N):
-            for k,(v0,v1) in enumerate(((-vi+.12,-vc-tc/2-.03),(vc+tc/2+.03,vi-.12)) if a==core else ((-vi+.12,-vc-tc/2-.03),(-vc+tc/2+.03,vc-tc/2-.03),(vc+tc/2+.03,vi-.12)) if a in long else ((hole[2]+t_+.12 if in_(a) else -vi+.12,vi-.12),)):
+            for k,(v0,v1) in enumerate(((-vi+.12,-vo-.03),(vo+.03,vi-.12)) if a==core else ((-vi+.12,-vc-tc/2-.03),(-vc+tc/2+.03,vc-tc/2-.03),(vc+tc/2+.03,vi-.12)) if a in long else ((hole[2]+t_+.12 if in_(a) else -vi+.12,vi-.12),)):
                 fid=f'{f}.floor{a}{"abm"[k] if a not in long else "amb"[k]}'; u0,u1=U[a]+tw(a)/2,U[a+1]-tw(a+1)/2; put(fid,'slab',(u0+u1)/2,(v0+v1)/2,y1-.25,y1,u1-u0,v1-v0); pin(fid,*(n_ for b_ in (a,a+1) for n_ in ([f'{g}.{f}.x{b_}*'] if party!=b_ else pw(f)))); pin(fid,*(f'{g}.{f}.{s_}*' for s_ in 'ns'),ty='none')
                 if wins and party in (a,a+1): pin(fid,*(q['g']+f'.party.{f}.head{k_}' for k_ in range(len(wins.get(f,())))),ty='none')      # over a window in the end wall the floor lies on the wall beside it, with a joint over the window's own lintel
                 if a==core: pin(fid,f'{g}.{f}.c',f'{g}.{f}.d',ty='none')
                 if a in long: pin(fid,*(f'{g}.{f}.{s_}{a}{k_}' for s_ in 'cd' for k_ in 'abl'),ty='none')
     q['raw']=R; q['rawj']=J
-def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2,land=False,cross=(),court=None,long=(),wins=None):
+def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2,land=False,cross=(),court=None,long=(),wins=None,heavy=(0,.35)):
     """a thick old block beside it, its feet let into the rock, with a bare party wall on the side that faces the fall"""
     yw=RY-turn; r=math.radians(yw); o=rd(u,v); at0=lambda a,b_:(o[0]+a*math.cos(r)+b_*math.sin(r),o[1]-a*math.sin(r)+b_*math.cos(r)); g='d.'+tag; y0=-57.4
     if court:                                                                                                             # the railway's leg stands in this house: one raft for both, and an open court round the leg from the ground to the sky
@@ -850,7 +857,7 @@ def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2,land=False,cross=(),
         x,z=at0(8.5,-5.0); glow(x,-52.,z,(1.,.6,.28),6.,18.,15)
     else: add('foundation',g+'.raft',(o[0],y0-(feet+.6)/2,o[1]),(L+.6,feet+.6,D+.6),yw,on='rock',col=STONE,g=g,dist=15); x,z=at0(-face*wall/2,0); add('shell',g+'.homes',(x,(y0+top)/2,z),(L-wall,top-y0,D),yw,on=[g+'.raft'],mat=1,col=(.33,.29,.25),em=.5,g=g,dist=15,strong='mega')
     n_=max(3,round((top-y0)/2.76)); Y=[y0+(top-y0)*i_/n_ for i_ in range(n_+1)]; U=cross; q_=P[IX[g+'.homes']]
-    if REALN: q_.pop('strong',None); house_walls(q_,at0,yw,U,D,Y,2.2,court,party=0 if face<0 else len(U)-1,long=long,wins=wins)
+    if REALN: q_.pop('strong',None); house_walls(q_,at0,yw,U,D,Y,2.2,court,party=0 if face<0 else len(U)-1,long=long,wins=wins,heavy=heavy)
     else: [P[IX[g+nm]].pop('raw',None) for nm in ('.homes','.homes2','.homes3') if g+nm in IX]                             # REALN=0, only to compare: closed boxes, no proof
     px,pz=at0(face*(L/2-wall/2),0); add('wall',g+'.party',(px,(y0+top)/2,pz),(D,top-y0,wall),yw+90,on=[g+'.raft'],mat=0,col=(.34,.24,.19),g=g,dist=15)
     if wins:                                                                                                             # windows one can climb through in the end wall, only where mission 6 needs them: two on each of the two floors where the plank and the guards come in, one frame for the lines at each stop further down. All else stays shut for what the block leaves on it
@@ -870,8 +877,8 @@ def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2,land=False,cross=(),
         a_=-L/2+4.5+k_*4.6; x,z=fr(a_,-2.2); glow(x,-54.4,z,rs.choice((GOLD,NEON[0],NEON[1])),6.,15.,15); person(x,-57.4,z,rs)
         if k_%2==0: x,z=fr(a_+2.2,-1.1); h=rs.uniform(4,8); dress((x,-51.5+h/2,z),(1.3,h,.22),yw+90,4,rs.choice(NEON),dist=15,seed=rs.randrange(99))
     # what is left on its wall once the block is gone is drawn with the fall (big/tools of the building check): a strip 3.4 m wide on the tall one, 4 m on the low one. No window goes there
-TW=math.radians(12.); neighbour('nextlow',17.5+15*math.cos(TW),2.55+15*math.sin(TW),30.,14.,-27.,-1,12.,cross=(-12.8,-9.2,-5.6,-1.2,3.1,7.,10.9,14.87),court=(3.1,14.87,.6),long=(0,2))                   # it leans on this one: low enough that the lean is the fourteen degrees the story asks for
-neighbour('nexttall',-(12+GAP+8),-5.5,16.,12.,-1.5,1,wall=1.4,land=True,cross=(-7.87,-3.1,1.75,6.6),wins={16:(-.15,5.25),15:(-.15,5.25),11:(-.15,),9:(-.15,),8:(-.15,),7:(-.15,),6:(-.15,)})                                                             # the tall one, with the hill behind it: the plank, the lines, the bare wall with other people's wallpaper
+TW=math.radians(12.); neighbour('nextlow',17.5+15*math.cos(TW),2.55+15*math.sin(TW),30.,14.,-27.,-1,12.,cross=(-12.8,-9.2,-5.6,-1.2,3.1,7.,10.9,14.87),court=(3.1,14.87,.6),long=(0,2),heavy=(3,.7))                   # it leans on this one: low enough that the lean is the fourteen degrees the story asks for
+neighbour('nexttall',-(12+GAP+8),-5.5,16.,12.,-1.5,1,wall=1.4,land=True,cross=(-7.87,-3.1,1.75,6.6),wins={16:(-.15,5.25),15:(-.15,5.25),11:(-.15,),9:(-.15,),8:(-.15,),7:(-.15,),6:(-.15,)})                                                             # its core walls stay at 35 cm: at 1 m they draw so much load that a floor strip on the lowest storey falls in a plain storm (tester's session, 22 December). The tall one, with the hill behind it: the plank, the lines, the bare wall with other people's wallpaper
 VOID.append((166,180,-64.5,-59.5,32,46,.6,.3,.2))                                                                          # the scenery store: a cellar six metres deep that swallows part of the heap
 for i in range(6):                                                                                                       # the terrace: five giant arches up the bare cliff, so that the street before the door is nine metres wide
     s=SR-20+8*i; b=B['E']; d1=inv('E',s,-60.)+1.2; d0=edge('E',s,1)-6.; o='rock'; yw=b.yaw(s); lo=TOPS['E'][0]

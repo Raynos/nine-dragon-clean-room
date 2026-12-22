@@ -39,7 +39,7 @@ can fall on it or take its hold away.
 | Foundry south                       | 0    | 3,850 | 82%     |
 | Sparrow Town south                  | 0    | 3,368 | 95%     |
 | Sparrow Town east                   | 0    | 5,175 | 99%     |
-| Red Door block, both neighbours     | 0    | 2,625 | 86%     |
+| Red Door block, both neighbours     | 0    | 2,734 | 81%     |
 | Coffin Row                          | 0    | 2,183 | 82%     |
 | Hum Street, switch hall             | 0    | 2,161 | 86%     |
 | The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
@@ -62,6 +62,12 @@ can fall on it or take its hold away.
 | Thin towers and their small bridges | 35   | 1,019 | falls   |
 | Temple Street, court, Kitchen Line  | 220  | 3,773 | falls   |
 | Foundry west with the old railway   | 227  | 8,130 | falls   |
+
+**Red Door and its neighbours have a stricter test**, because the story brings
+that house down: shaken five times, nothing falls, hardest place 85% or less.
+The block meets it with its open doors and its stair: 5 of 5 at 81% (a lintel on
+floor 11 of the low house). The wall of streets beside it does not yet: nothing
+falls, but its hardest place is at 88%. So the wall and its terrace stay shut.
 
 What falls, and why:
 
@@ -124,13 +130,6 @@ cross walls 11 kN/m3 over its whole outline. As a solid slab 1.8 m thick its
 ends sheared at 140%. Before 22 December it was drawn solid and tested hollow by
 mistake, so the older 0 did not count.
 
-**Every bolted foot carries its number of bars**, from the forces of the joined
-city c0908e8c. 14 bars 4.2 m deep behind the props of the switch hall and the
-last street, 11 of 3.5 m in the court and Temple Street's back row, 12 of 3 m in
-the hung Red Door wall, 7 of 3 m behind every other prop, 6 to 8 of 1.5 m under
-a strut. The beams of the hung streets go 3.6 m into the rock. That the rock
-takes 35 kPa on a cone is an assumption of ours.
-
 **The Lid** fell at 233 and then, after a wrong mend, at 1,178. Four causes, one
 behind the other: a slab of the lowest Black Street was cast to two arch feet
 that sink under their load; the ends of the arches stood only partly on rock;
@@ -164,15 +163,16 @@ load, 0 of 973 fell; the hardest place at load 1.0 was a floor in bending at
 1.5 its older drawing lost 181 of 906; the drawing of today has been run at
 normal load only.
 
+**One stair goes from the ground to the roof** (M5, M6), inside the core. Its
+landings are cast between the core's walls: 2.89 m from the middle on floors 1
+to 6, 3.025 m above, and to wall c. Before, they ended short of the walls, and
+108 of 2,506 blocks fell. Doors in the inner walls are 1.0 m wide.
+The front door is open 1.9 m wide between two piers, the back door 1.5 m.
+
 ### Mends that are worked out and not drawn
 
 These wait for the owner's yes. Nothing of them is in the model.
 
-1. **The Red Door's one stair**, ground to roof, inside the core. It is drawn
-   and switched off (`INNER=1` turns it on), because it falls: 108 of 2,506
-   blocks. Its landings `d.block.N.stS`, `.stW` and `.stH` end short of the walls
-   that carry them. Draw them to the inner face of walls p and q: 2.89 m from
-   the middle on floors 1 to 6, 3.025 m above, and `.stH` to 2.60 m at wall c.
 2. **A back wall for `d.tem0`.** Concrete, 0.5 m thick, 7 storeys, between its
    cross walls at the back edge of the lowest storey, two pieces a bay, each on
    the one below. It takes the push along the street. The homes end in front of
@@ -230,8 +230,7 @@ district is finished: none has its forty rooms, its boss place or its full mess.
 | First Station  | shape     | tables, grain store, switchboard, three |
 |           | streets, front door behind the fall     |
 | Black Streets  | shape     | first pass only; too dark to judge      |
-| Red Door       | half done | gully or lower heap, old stair, steel   |
-|           | wall with its slit, inside of theatre   |
+| Red Door       | half done | gully or lower heap, inside of theatre  |
 | Hum Street     | half done | many gaps became plank homes; pit       |
 |           | bridge, cable tunnel to the cliff       |
 | Kitchen Line   | half done | street life on the podium               |
@@ -324,11 +323,21 @@ been run at that load. Do not call the walls strong; they stand at normal load.
   the low neighbour at 14.3 degrees and rests at 14.8. If its thin floors
   crumple the push is 41 MN. The worst cases are 43 to the west and 31 to the
   east.
-- **Neighbours.** The low one is 30 m long, with feet 5 m into the rock and an
-  end wall 2.2 m thick. It stands at 43 and 60 MN and falls at 86. The tall one
-  stands at 31 and 37. If the floors were good concrete the push would be 53 to
-  74 MN, more than either was shown to hold. The neighbours were tested as
-  simple straight models, not as the turned ones in the city.
+- **Neighbours, with real walls.** The tester's session ran both falls on the
+  drawing of 22 December, 07:59 (`core.py` 30b28315, floors and beams cut in
+  four). With the game's own blow nothing falls next door, but the low house's
+  core wall `d` is at 100% afterwards. With 1.65 times that blow, 3.1 MN, the
+  tall house came down whole: 1,319 of 1,330 blocks, from its core wall on the
+  lowest floor. The hardest of 16 test falls was 2.8 times the average, so that
+  can happen.
+- **The low house's core is thicker now**: its two long walls went from 0.35 to
+  0.7 m on the three lowest floors, into the rooms. *Not run through the falls
+  yet.* The tall house stays as it was. With 1 m walls up to floor 16 it held the
+  hardest fall, but then a floor strip on its lowest storey fell in a plain full
+  storm: stiff walls draw more load. A version that holds both is being looked
+  for.
+- **An older line here was wrong.** It said the neighbours hold 43 to 86 MN. That
+  was for straight, solid models; real walls hold about a tenth of it.
 - **The old cistern** is under the theatre: a room 6.6 by 9 m and 6.1 m high in
   the rock, floor at -66, with two columns 1.1 m thick and a double brick vault.
   Behind the front door the raft has a hole of 2.6 by 4 m, now covered with
@@ -339,6 +348,14 @@ been run at that load. Do not call the walls strong; they stand at normal load.
   down a shaft 6 by 5 m, with a stair of 24 flights beside the water, and comes
   out at the foot of the cliff at -126. People go on by the Red Door's streets.
   The water goes on in the rock and is not drawn.
+- **The old stair (M3).** A back door 1.5 m wide, three steps down, a small
+  lobby, then the stair in the rock, 108 m down to the shut gate at -166. The
+  rooms in the rock are only drawn, not tested.
+- **The dark street behind that gate** is 80 m long and 6.4 m wide, and goes down
+  16 m: ten flights of ten steps, 16 cm high, with 5 m of level street and a
+  house on either side between them. The third door on the left is blue. It ends
+  in black water at -182, at a second gate. It runs along the cliff, inside the
+  hill, because straight ahead the open air is 30 m away.
 - **Kerb.** 1 m high and 0.5 m thick, along the outer edge of the terrace, from
   the old foundation walls. It is there to hold a metre of rubble.
 - **Windows for mission 6.** The tall neighbour's end wall is shut but for nine
