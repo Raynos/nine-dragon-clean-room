@@ -14,12 +14,15 @@ export class Pace extends Director {
   private readonly close = new Set<Foe>();
   private granting = false;
   constructor(private readonly ease: () => Ease, private readonly seen: (f: Foe) => boolean) { super(); }
+  /** s between the blows of two different men, over what the director asks: a place sets it for whoever has just begun */
+  apart: (() => number) | null = null;
+  private blow: { foe: Foe; at: number } | null = null;
   /** a blow has landed on him */
   landed(now: number): void { this.until = Math.max(this.until, now + this.ease().lets); }
 
   override ask(foe: Foe, attack: Attack, wind: number, now: number): void {
     const e = this.ease();
-    if (now < this.until) return;
+    if (now < this.until) return; const gap = this.apart?.() ?? 0; if (gap && this.blow && this.blow.foe !== foe && now + wind < this.blow.at + gap) return;
     if (e.unseen === 'never' && !this.seen(foe)) { this.behind ??= foe; return; }
     if (!afar(attack)) this.close.add(foe); else this.close.delete(foe);
     // (one who can only strike from out of the picture has a warning of his own, foes/idle.ts: hard does not shorten that)
@@ -41,11 +44,11 @@ export class Pace extends Director {
     const e = this.ease();
     // (a shot from out of the picture is still not fired up to level 6: nobody could know of it)
     this.granting = true;
-    super.grant(now, e.pace(level), start, e.unseen === 'strikes' ? (f) => this.close.has(f) || inView(f) : inView);
+    super.grant(now, e.pace(level), (foe, a, at) => { this.blow = { foe, at }; start(foe, a, at); }, e.unseen === 'strikes' ? (f) => this.close.has(f) || inView(f) : inView);
     this.granting = false;
     // the camera still goes to find whoever waits out there
     this.waiting ??= this.behind;
     this.behind = null;
   }
-  override clear(): void { super.clear(); this.until = -Infinity; this.behind = null; this.close.clear(); }
+  override clear(): void { super.clear(); this.until = -Infinity; this.behind = null; this.blow = null; this.close.clear(); }
 }

@@ -38,7 +38,7 @@ export class Trouble {
   /** the nearest first */
   private near(): number[] { const { z } = this.on(this.o.game.hero.pos); return this.t.from ? [...this.t.spots].sort((a, b) => Math.abs(a - z) - Math.abs(b - z)) : [...this.t.spots]; }
   private falls(): boolean {
-    const { o, n } = this, level = Math.min(3, o.haul.level), z = this.near().find((s) => this.free(this.at(0, s))); if (z === undefined) return false; const spot = this.at(0, z), den = `${o.place}.trouble.${n}`;
+    /* (two at once are too many for whoever has just begun: he gets the thief) */ if (this.o.haul.level < 2) return false; const { o, n } = this, level = Math.min(3, o.haul.level), z = this.near().find((s) => this.free(this.at(0, s))); if (z === undefined) return false; const spot = this.at(0, z), den = `${o.place}.trouble.${n}`;
     const { yaw } = this.way, s = Math.abs(Math.sin(yaw)), c = Math.abs(Math.cos(yaw)), wide = this.t.half * c + 5 * s, long = this.t.half * s + 5 * c; this.shows(this.man, this.at(-1.8, z), Math.PI / 2);
     o.fight.dens.add({ id: den, name: 'Two against one', level, once: true, box: { min: { x: spot.x - wide, y: spot.y - 2.5, z: spot.z - long }, max: { x: spot.x + wide, y: spot.y + 3, z: spot.z + long } }, foes: [-0.9, 0.9].map((d) => ({ kind: 'cleaver_boy' as const, own: OWN.cleaver, at: this.at(0.1, z + d), facing: yaw - Math.PI / 2 })) });
     this.now = { what: 'two', den, spot }; this.tells('Two against one', 'Help the man', spot); return true;

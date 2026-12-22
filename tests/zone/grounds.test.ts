@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { OWN } from '../../src/foes/kinds';
+import type { Vec } from '../../src/core/hook';
 import type { Den, DenFoe } from '../../src/foes/dens';
 import type { Foe } from '../../src/foes/foe';
 import { Mmo, type Note } from '../../src/mmo/state';
 import { GROUND } from '../../src/one/m3/ground';
-import { eliteOf, Grounds, type Ground } from '../../src/zone/grounds';
+import { eliteOf, Grounds, QUIET, type Ground } from '../../src/zone/grounds';
 import { Haul } from '../../src/zone/haul';
 import { board } from '../../src/zone/haul-board';
 import type { Shelf } from '../../src/zone/saves';
@@ -104,6 +105,35 @@ describe('the street once its mission is over', () => {
   });
   it('lets a new hero meet nobody before his level', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), haul = new Haul(visit, visit.quests.book.get('m1')!); new Grounds(GROUND, r.fight, visit, haul, new Mmo());
-    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver', 'cleaver', 'cleaver']);
+    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver']);
+  });
+  it('has fifteen metres of free ground where he gets up, and nobody who fights on quiet ground', () => {
+    const men = [...GROUND.camps.flatMap((c) => c.bands.flat().map((f) => f.at)), ...GROUND.rares.flatMap((r) => Object.values(r.spots))], d = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); expect(GROUND.quiet!.length).toBe(4);
+    for (const m of men) { expect(d(m, GROUND.spots!['red-door'].at), JSON.stringify(m)).toBeGreaterThan(15); for (const q of GROUND.quiet!) expect(d(m, q), `${JSON.stringify(m)} ${JSON.stringify(q)}`).toBeGreaterThan(QUIET); }
+  });
+  it('sends a gang two and two to whoever has just begun, the second two soon after, and nobody hard and no rare', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); }, den = (id: string): Den => (r.fight.dens as unknown as { live: Map<string, { den: Den }> }).live.get(id)!.den;
+    step(); const { bands: [first] } = GROUND.camps[0]; expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(0, 2).map((f) => f.at)); expect(den('stair-street.patrol').waits!()).toBe(true); expect(mmo.marks.map((m) => m.id)).not.toContain('stair-street.patrol'); expect(mmo.marks.some((m) => m.kind === 'rare')).toBe(false);
+    visit.city.beat('stair-street.landing'); step(); expect(den('stair-street.landing').foes.map((f) => f.at)).toEqual(first.slice(2).map((f) => f.at)); expect(visit.city.campBack('stair-street.landing', 40)).toBeLessThanOrEqual(12); expect(r.fight.director.apart!()).toBe(1.5);
+    g.end(); expect(r.fight.director.apart).toBe(null); expect(r.fight.dens.quiet).toBe(null); Object.assign(visit.earner.person, { level: 2, told: 2 }); new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo); expect(r.fight.director.apart!()).toBe(0); expect(den('stair-street.patrol').foes.length).toBe(3); expect(den('stair-street.landing').foes.length).toBe(4);
+  });
+  it('tells him once, after his first gang, that the smith buys what he found', async () => {
+    const s = shelf(), visit = new Visit(new City(s), s), r = await ring({ level: 1 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), mmo), step = (): void => { for (let i = 0; i < 20; i++) g.tick(1 / 60); }, line = (): boolean => mmo.tasks.some((t) => t.id === 'sell'), beaten = (): void => { r.fight.emit({ type: 'kill', foe: { den: 'stair-street.landing', rank: 'common', place: -1 } as never, cause: 'hero', credited: true, xp: 0 }); step(); };
+    beaten(); expect(line(), 'he has nothing yet').toBe(false); visit.gear.bag.push({ id: 1, base: 'reed-hat', grade: 0, level: 1 }); beaten(); expect(line()).toBe(true); expect(mmo.tasks[0].id).not.toBe('sell'); Object.assign(r.hero.pos, GROUND.smith); step(); expect(line()).toBe(false); expect(visit.file.hero.get(jobsPart).sells).toBe(true); Object.assign(r.hero.pos, { z: 0 }); beaten(); expect(line()).toBe(false);
+  });
+  it('lets go of him on quiet ground, and wakes nobody while he stands there', async () => {
+    const one = await open(); const { r, camp } = one; one.run(0.5); const [a] = camp(); r.fight.dens.quiet = () => true; a.wake(); one.run(1.2); expect(a.awake).toBe(false); Object.assign(r.hero.pos, { z: a.pos.z + 1.5 }); one.run(0.5); expect(camp().some((f) => f.awake)).toBe(false);
+    r.fight.dens.quiet = null; one.run(4); Object.assign(r.hero.pos, { z: a.pos.z + 1.5 }); one.run(0.5); expect(camp().every((f) => f.awake)).toBe(true);
+  });
+  it('two gangs on one ground take turns, and the next come while he looks away', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), p = { ...r.hero.pos }, G = at(p), more = { ...G.camps[0], id: 'g.other', name: 'Others' }, g = new Grounds({ ...G, camps: [G.camps[0], more], rares: [] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()), of = (id: string): readonly Foe[] => r.fight.dens.of(id);
+    let sees = true; r.fight.seesAt = () => sees; const run = (s: number): void => { r.run(s, () => { r.fighter.hp = r.fighter.maxHp; visit.city.tick(1 / 60); g.tick(1 / 60); return false; }); }; run(0.5); expect([of('g.camp').length, of('g.other').length]).toEqual([2, 0]);
+    for (const f of [...of('g.camp')]) f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); run(1); expect(of('g.other').length, 'he looks').toBe(0); sees = false; Object.assign(r.hero.pos, { z: p.z + 6 }); run(1); expect(of('g.other').length).toBe(2); run(25); expect(of('g.camp').length).toBe(0);
+  });
+  it('leaves a beginner a second and a half between the blows of two men', async () => {
+    for (const gap of [0, 1.5]) {
+      const r = await ring({ level: 1 }); r.fight.director.apart = () => gap; r.face(['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], 3, 1); const blows: { foe: unknown; at: number }[] = []; r.fight.on((e) => { if (e.type === 'tell') blows.push({ foe: e.tell.foe, at: e.tell.strikeAt }); }); r.run(60, () => { r.fighter.hp = r.fighter.maxHp; return false; });
+      const least = Math.min(...blows.slice(1).map((b, i) => (b.foe === blows[i].foe ? Infinity : b.at - blows[i].at))); expect(blows.length).toBeGreaterThan(5); if (gap) expect(least).toBeGreaterThanOrEqual(1.49); else expect(least).toBeLessThan(1.5);
+    }
   });
 });

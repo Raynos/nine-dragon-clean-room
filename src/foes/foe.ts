@@ -632,6 +632,7 @@ export class Foe {
     // who was sent for this fight goes after the hero as far as it takes, and waits a while where no foot can follow;
     // nobody else turns round either while there are blows
     if (this.boss || this.raid || this.committed || this.mind?.dogged) return false;
+    if (this.fight.dens.quiet?.(h)) { this.fight.emit({ type: 'give_up', foe: this }); this.goHome(); return true; }
     const sent = this.fight.dens.keeps(this.den), fresh = this.fight.time - this.hurtAt < FOES.hot;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
     // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
