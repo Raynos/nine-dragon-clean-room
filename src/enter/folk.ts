@@ -61,10 +61,12 @@ export class Folk implements Live {
   leave(outside: readonly Flat[], quick = 1, then: (() => void) | null = null): void { this.go({ at: outside[0], face: 0 }, quick, () => { this.here = this.leaving = false; then?.(); }); this.leaving = true; this.path.push(...outside.slice(1)); }
   /** would he be in their way? */
   stuck(outside: Flat, him: Flat): boolean { return blocked(route(this.way, this.at, outside, this.by), this.at, him); }
-  /** gets up from where they sit or lie: a step back from it, into the room */
+  /** stops where they are */
+  halt(): void { this.path = []; this.then = this.spot = null; this.stand(); }
+  /** gets up from where they sit or lie: a step back from it, into the room; or on the spot, where the way out of the seat is a longer one */
   rise(job: Live['job'] = null): void {
     if (this.walks) return;
-    if (this.seat !== undefined) { const back = this.by; this.at = back ?? [this.at[0] - Math.sin(this.to) * 0.45, this.at[1] - Math.cos(this.to) * 0.45]; }
+    if (this.seat !== undefined) { const back = this.by; this.at = back ? (far(back, this.at) < 0.7 ? back : this.at) : [this.at[0] - Math.sin(this.to) * 0.45, this.at[1] - Math.cos(this.to) * 0.45]; }
     this.stand(); this.job = job;
   }
   private stand(): void { this.seat = undefined; this.pose = null; this.job = null; this.holds = []; this.asleep = this.hidden = false; }

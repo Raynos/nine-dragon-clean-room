@@ -97,6 +97,19 @@ describe('all four answers to walking into a home', () => {
     // whoever walks up and down in there gets nothing but a guard
     const bad = new Visit('radio girl', EVENING).enter(); while (!bad.has('guards') && bad.t < 40) { bad.walk([1.7, 1.2]); bad.walk([1.75, 0.4]); } expect(bad.has('secret')).toBeUndefined(); expect(bad.has('guards')).toBeTruthy();
   });
+  it('hides from him wherever he stops, and if he stands in her only way the words do not say that she is gone', () => {
+    const GONE = ['She puts a finger to her lips, turns one dial down, and is gone behind the bed.', 'Somebody behind the bed is holding her breath.'];
+    // as far in as one walks without a thought: she goes round him
+    const v = new Visit('radio girl', EVENING).enter().walk([1.72, 1.65]); v.until(() => v.house.folk[0].hidden, 4); expect(v.says('cornered')).toBe(false); v.until(() => !!v.has('secret'), 6);
+    // the way she had before led through him: she stood at her table, and the words said she was behind the bed
+    const girl = HOMES['radio girl'], old: Home = { ...girl, people: girl.people.map((p) => ({ ...p, work: { ...p.work, by: undefined } })) }, was = new Visit('radio girl', EVENING, {}, { home: old }).enter().walk([1.72, 1.65]).wait(2.5); expect(was.house.folk[0].hidden).toBe(false);
+    const c = new Visit('radio girl', EVENING).enter(3).walk([1.62, 2.28], 3).wait(1); expect(c.says('cornered')).toBe(true); expect(c.house.folk[0].hidden).toBe(false); c.until(() => !!c.has('secret'), 8); expect(c.says('found')).toBe(true); for (const t of GONE) expect(c.words).not.toContain(t); expect(c.has('guards')).toBeUndefined();
+  });
+  it('lets nobody jump when they get up from where they sat', () => {
+    /** the longest way anybody is moved in one tick, from the theft on (m) */
+    const jump = (id: string, thing: string): number => { const v = new Visit(id, EVENING).enter().wait(1); let most = 0, was = v.house.folk.map((f) => f.at); const see = v.house.tick.bind(v.house); v.house.tick = (dt, him) => { see(dt, him); v.house.folk.forEach((f, i) => { if (f.here) most = Math.max(most, Math.hypot(f.at[0] - was[i][0], f.at[1] - was[i][1])); }); was = v.house.folk.map((f) => f.at); }; v.take(thing).wait(3); return most; };
+    expect(jump('noodle shop', 'tin')).toBeLessThan(0.7); expect(jump('radio girl', 'valves')).toBeLessThan(0.7);
+  });
   it('fought: four stand up, he wins, and what is on the table is his for a day', () => {
     const v = new Visit('mah-jong den', EVENING).enter(); v.until(() => !!v.has('fight'), 4); const f = v.has('fight') as Extract<Happened, { type: 'fight' }>; expect(f.foes).toHaveLength(4); expect(v.house.all).toHaveLength(0);
     v.wait(3).house.won(); v.wait(1).take('stakes'); expect(v.purse.coins).toBe(80); expect(owed(v.house.memory)).toBe(0); v.leave().wait(5); expect(v.house.all).toHaveLength(0);

@@ -105,12 +105,14 @@ export class House {
     this.noticed = true; this.tell({ type: 'answer', answer: a }); for (const f of this.awake) f.watch = this.step;
     const caught = k.caught && m.taken.some((t) => t.at >= this.now - this.gone);
     if (caught) { this.saw(); return; }
-    const word = theirs ? 'thief' : lost ? 'missed' : k.caught ? 'back' : k.asleep ? 'woken' : a === 'out' && wary(m, this.now) ? 'wary' : knocked && this.home.temper === 'out' ? null : 'enter'; if (word) this.say(word);
+    const word = theirs ? 'thief' : lost ? 'missed' : k.caught ? 'back' : k.asleep ? 'woken' : a === 'out' && wary(m, this.now) ? 'wary' : knocked && this.home.temper === 'out' ? null : a === 'hide' && this.cornered ? 'cornered' : 'enter'; if (word) this.say(word);
     if (a === 'fight') { this.become('fight'); return; }
     if (theirs) { this.become('caught'); this.call(false); return; }
     if (a === 'hide' && k.caught) { this.become('caught'); this.call(false); return; }
     this.become(a); if (a === 'hide') this.hides();
   }
+  /** he stands between them and where they hide */
+  private get cornered(): boolean { return this.folk.some((f, i) => { const h = this.home.people[i].hide; return !!h && f.here && !f.away && !f.asleep && f.stuck(h.at, this.him!); }); }
   private hides(): void { this.folk.forEach((f, i) => { const h = this.home.people[i].hide; if (h && f.here && !f.away && !f.asleep) f.go(h, 1.6, () => { f.hidden = true; f.job = 'duck'; }); }); }
   /** somebody has come home, and he is in the room */
   private returns(f: Folk, p: Owner): void {
@@ -216,15 +218,16 @@ export class House {
       this.noise += (him.speed > M.walkSpeed * 1.05 ? G.running * Math.min(1.4, him.speed / M.runSpeed) : G.walking * Math.min(1, him.speed / M.walkSpeed)) * dt + (him.struck ? 1 : 0);
       if (this.noise >= G.wakes) { const f = this.folk.filter((q) => q.here && q.asleep).sort((a, b) => far(a.at, at) - far(b.at, at))[0]; if (f) this.woken(f); if (this.memory.taken.some((t) => t.at >= this.now - this.gone)) { this.saw(); return; } this.answer({ asleep: true }); }
     } else if (mood === 'out' || mood === 'hide') {
-      if (!this.warned && this.t > G.warns) { this.warned = true; this.say('warn'); if (mood === 'out') for (const f of this.awake) { f.rise('point'); f.watch = at; } }
+      if (!this.warned && this.t > G.warns) { this.warned = true; if (mood === 'out' || this.folk.some((f) => f.hidden)) this.say('warn'); if (mood === 'out') for (const f of this.awake) { f.rise('point'); f.watch = at; } }
       if (this.t > G.unwanted) { this.call(); this.mood = 'caught'; return; }
-      if (mood === 'hide') { const h = this.folk.find((f) => f.hidden); if (h && (far(h.at, at) < G.found || (this.still > G.calm && this.t > G.calm))) this.finds(h); }
+      // (whoever never got past him to hide speaks up as well, once he has stood still)
+      if (mood === 'hide') { const h = this.folk.find((f) => f.hidden) ?? (this.t > G.calm ? this.folk.find((f) => f.here && f.walks && !f.away) : undefined); if (h && (far(h.at, at) < G.found || (this.still > G.calm && this.t > G.calm))) this.finds(h); }
     } else if (mood === 'tea') {
       if (this.seat) { this.poured += dt; if (him.moves && this.poured > 0.6) { this.seat = null; if (this.gives === null) { this.become('calm'); this.settle(); } else this.gives = 'cup'; } }
     } else if (mood === 'fight' && this.t > G.rises) this.stands();
   }
   private finds(h: Folk): void {
-    const cold = wary(this.memory, this.now) || owed(this.memory) > 0; this.say(cold ? 'wary' : 'found', true); h.hidden = false; h.rise(); h.watch = this.him; this.become(cold ? 'out' : 'calm');
+    const cold = wary(this.memory, this.now) || owed(this.memory) > 0; this.say(cold ? 'wary' : 'found', true); h.halt(); h.rise(); h.watch = this.him; this.become(cold ? 'out' : 'calm');
     if (!cold) { this.say('secret'); this.tell({ type: 'secret' }); this.settle(); for (const f of this.awake) f.watch = this.him; }
   }
   private stands(): void {

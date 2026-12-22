@@ -55,7 +55,7 @@ export const peopleOf = (h: Home): Person[] => h.people.map((p) => ({ id: p.id, 
 /** what every home has to have words for, by what its people are like */
 const WORDS: Record<Answer, readonly string[]> = {
   out: ['enter', 'knock', 'tea', 'drunk', 'warn', 'guards', 'left', 'woken', 'wary'], tea: ['enter', 'knock', 'tea', 'drunk', 'warn', 'guards', 'left', 'woken', 'wary'],
-  hide: ['enter', 'knock', 'found', 'secret', 'warn', 'guards', 'left', 'woken', 'wary'], fight: ['enter', 'knock', 'rise', 'beaten'],
+  hide: ['enter', 'cornered', 'knock', 'found', 'secret', 'warn', 'guards', 'left', 'woken', 'wary'], fight: ['enter', 'knock', 'rise', 'beaten'],
 }, ALL = ['back', 'theft', 'gave', 'paid', 'thief', 'missed', 'honest'];
 /** What is wrong with a home's data, in plain words. `foes`: the kinds there are */
 export function faults(id: string, h: Home, foes?: readonly string[]): string[] {

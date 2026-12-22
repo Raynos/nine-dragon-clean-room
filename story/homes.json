@@ -111,7 +111,7 @@
       "people": [
         { "id": "girl", "name": "The girl", "voice": "bun", "seed": 431, "pace": 1.7, "kind": "child",
           "day": [{ "from": 7.8, "at": "west", "do": "is at school" }, { "from": 15, "at": "radio girl", "do": "listens" }, { "from": 23, "at": "radio girl", "do": "sleeps" }],
-          "work": { "at": [0.92, 1.75], "face": -90, "seat": 0.45, "pose": "wash" }, "sleep": { "at": [1.1, 3.27], "face": 90, "high": 0.55, "lie": true }, "hide": { "at": [2.2, 3.0], "face": 180 } }
+          "work": { "at": [0.92, 1.75], "face": -90, "seat": 0.45, "pose": "wash", "by": [0.95, 2.3] }, "sleep": { "at": [1.1, 3.27], "face": 90, "high": 0.55, "lie": true }, "hide": { "at": [2.2, 3.0], "face": 180 } }
       ],
       "owned": [
         { "id": "ninth", "name": "the ninth radio", "look": "radio", "at": [0.36, 0.78, 1.32], "worth": 60 },
@@ -120,6 +120,7 @@
       "says": [
         { "on": "enter", "who": "girl", "text": "She puts a finger to her lips, turns one dial down, and is gone behind the bed.", "deed": true },
         { "on": "enter", "who": "girl", "text": "A dial clicks. The stool is still turning.", "deed": true },
+        { "on": "cornered", "who": "girl", "text": "She looks at the bed, and at you, who are standing in front of it.", "deed": true },
         { "on": "knock", "who": "girl", "text": "Nobody's in!", "voice": true },
         { "on": "found", "who": "girl", "text": "You're no guard. Guards wipe their boots.", "voice": true },
         { "on": "secret", "who": "girl", "text": "They change at ten. For four minutes nobody's on the back stair.", "voice": true },
