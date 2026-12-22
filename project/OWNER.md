@@ -4,7 +4,7 @@ go
 
 ## What works
 
-You can fight on a moving train, climb, fall and talk, in plain grey. One street has its real look.
+Fight on a moving train, climb, fall, talk, learn twelve bosses' moves, in plain grey. One street has its real look.
 
 ## Open this
 
@@ -16,7 +16,7 @@ Zhen's duel, the whole city in grey, then mission 1.
 
 ## What went wrong
 
-The city is not safe yet. In a typhoon the railway's legs and some homes still break.
+The planned city still breaks in a typhoon. A tool ended some helpers' runs; mended.
 
 ## Notes from you
 
