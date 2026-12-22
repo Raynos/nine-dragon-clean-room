@@ -3,7 +3,7 @@
 //   node tools/film.mjs <film.mp4> <name>        such as: node tools/film.mjs /my/scratch/fall.mp4 b10c-tower-falls
 //
 // It takes the film's notes off (they can hold machine paths), makes it start playing before it has
-// all arrived, uploads it, fetches it back to compare, and prints the address for project/looks.json.
+// all arrived, uploads it, fetches it back to compare, and prints the address for a file in project/looks/.
 // Anyone can open that address. Nothing made from Epic's person may go up this way.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

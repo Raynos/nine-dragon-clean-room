@@ -14,7 +14,6 @@ on:
       - 'index.html'
       - 'pages/**'
       - 'story/**'
-      - 'project/looks.json'
       - 'project/looks/**'
       - 'vite.pages.config.ts'
       - 'vite.config.ts'

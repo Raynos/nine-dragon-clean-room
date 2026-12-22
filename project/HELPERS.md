@@ -83,9 +83,11 @@ lead:
   need the old city, and the pages. The publish job runs the types and the site's own tests and
   opens every changed page, and publishes nothing if one fails. All the other tests run beside
   it (`tests.yml`) and do not hold it back. Whoever broke it fixes it first.
-- **A look** is one entry in `project/looks.json`, with pictures in `project/looks/`. It shows
-  at [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/). Its state is
-  `waiting` with a question (at most three), `try` for something to play with, or `shown`. `ship` wants [OWNER.md](OWNER.md) brought up to date in the same commit.
+- **A look** is one small file, `project/looks/<row>-<name>.json`, with its pictures beside it.
+  Copy one that is there. It shows at
+  [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/), and the owner's
+  page lists it by itself. Its state is `waiting` with a question (at most three), `try` for
+  something to play with, or `shown`. Nobody else's file needs a change.
 - **The owner's page** is [OWNER.md](OWNER.md), shown at
   [next/owner/](https://raynos.github.io/nine-dragon-clean-room/next/owner/): what works, one
   link, what is next, what went wrong, under 150 words. It changes there as soon as it is

@@ -1,5 +1,6 @@
-// The two pages the owner reads: project/looks.json (next/looks/) and project/OWNER.md (next/owner/).
-const LOOKS = 'project/looks.json', OWNER = 'project/OWNER.md';
+// The two pages the owner reads: project/looks/ (next/looks/, one file for each look) and
+// project/OWNER.md (next/owner/).
+const LOOKS = 'project/looks/', OWNER = 'project/OWNER.md';
 // waiting, yes, no: a question for the owner. try: something to play with. shown: neither.
 const STATES = ['waiting', 'yes', 'no', 'try', 'shown'];
 const ASKS = ['waiting', 'yes', 'no'];
@@ -9,11 +10,11 @@ const FILM = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/film
 const words = (text) => text.replace(/\]\([^)]*\)/g, ']').match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu)?.length ?? 0;
 
 export function faultsInLooks(looks, hasFile) {
-  const wrong = [], seen = new Set();
+  const wrong = [];
   for (const look of looks) {
-    const say = (what) => wrong.push(`${LOOKS}: ${look.id ?? look.title}: ${what}`);
-    if (!/^[a-z]+\d+[a-z]?-[a-z0-9-]+$/.test(look.id ?? '') || seen.has(look.id)) say('needs an id of its own, such as p2-sword.');
-    seen.add(look.id);
+    const say = (what) => wrong.push(`${LOOKS}${look.id}.json: ${what}`);
+    if (!/^[a-z]+\d+[a-z]?-[a-z0-9-]+$/.test(look.id)) say('its name starts with its row, such as p2-sword.json.');
+    if (!/^20\d\d-\d\d-\d\d \d\d:\d\d$/.test(look.on ?? '')) say('needs "on", such as "2026-12-22 04:10". The newest is shown first.');
     if (!look.title || !look.row) say('needs a title and a row.');
     if (!STATES.includes(look.state)) say(`its state is one of ${STATES.join(', ')}.`);
     if (ASKS.includes(look.state) && !/\?$/.test(look.question ?? '')) say('needs one question, ending in a question mark.');
@@ -26,7 +27,7 @@ export function faultsInLooks(looks, hasFile) {
     if ((look.pictures?.length ?? 0) > 6) say('shows six pictures at most.');
     for (const picture of look.pictures ?? []) if (!hasFile(pathOf(picture.file))) say(`the picture ${pathOf(picture.file)} is missing.`);
   }
-  if (looks.filter((look) => look.state === 'waiting').length > 3) wrong.push(`${LOOKS}: at most three looks may wait for the owner at a time.`);
+  if (looks.filter((look) => look.state === 'waiting').length > 3) wrong.push(`${LOOKS}: at most three looks may wait for the owner at a time. Give yours the state "shown", or ask the lead which one goes.`);
   return wrong;
 }
 
@@ -40,20 +41,27 @@ export function faultsInOwnerPage(text, looks = []) {
   // The page adds the names of the looks that wait and of the things to try.
   const names = looks.filter(({ state }) => ['waiting', 'try'].includes(state)).map(({ title }) => title).join(' ');
   const count = words(shown) + words(names);
-  if (count >= 150) wrong.push(`${OWNER}: ${count} words, the names of ${LOOKS} counted in. Keep it under 150.`);
+  if (count >= 150) wrong.push(`${OWNER}: ${count} words, counting the names of the looks that wait or can be tried. Keep it under 150, or give the oldest look to try the state "shown".`);
   const links = shown.split('## Open this')[1]?.split('\n## ')[0].match(/\]\(/g)?.length ?? 0;
   if (links > 1) wrong.push(`${OWNER}: one link to open, not ${links}.`);
   return wrong;
 }
 
 export default function owner(changed, { base, tree, git }) {
-  const looks = changed.find(({ path }) => path === LOOKS), page = changed.find(({ path }) => path === OWNER), wrong = [];
+  const page = changed.find(({ path }) => path === OWNER), wrong = [];
+  const moved = changed.some(({ path }) => path.startsWith(LOOKS));
+  if (changed.some(({ path, to }) => to && path === 'project/looks.json')) wrong.push('project/looks.json is gone. Give each look a file of its own, project/looks/<row>-<name>.json.');
+  if (!moved && !page) return wrong;
   const files = new Set(git(['ls-tree', '-r', '--name-only', tree, '--', 'project/', 'docs/mockups/both-hands/cast/sheets/']).split('\n'));
-  if (looks?.to) {
-    try { wrong.push(...faultsInLooks(JSON.parse(looks.text), (path) => files.has(path))); } catch (error) { wrong.push(`${LOOKS}: ${error.message}`); }
-    if (!page && files.has(OWNER)) wrong.push(`${LOOKS}: a look changed, so bring ${OWNER} up to date and ship both together.`);
+  const looks = [];
+  for (const path of files) {
+    if (!path.startsWith(LOOKS) || !path.endsWith('.json')) continue;
+    try { looks.push({ ...JSON.parse(git(['show', `${tree}:${path}`])), id: path.slice(LOOKS.length, -5) }); } catch (error) { wrong.push(`${path}: ${error.message}`); }
   }
-  // The owner may write what they like. This is for what helpers write.
-  if (page?.to && git(['rev-parse', `${base}:${OWNER}`]) !== page.to.sha) wrong.push(...faultsInOwnerPage(page.text, files.has(LOOKS) ? JSON.parse(git(['show', `${tree}:${LOOKS}`])) : []));
+  if (moved) wrong.push(...faultsInLooks(looks, (path) => files.has(path)));
+  if (!files.has(OWNER)) return wrong;
+  // The page lists the looks by itself, so a new look can make it too long. What the owner writes is theirs.
+  const text = git(['show', `${tree}:${OWNER}`]);
+  if (moved || (page?.to && git(['rev-parse', `${base}:${OWNER}`]) !== page.to.sha)) wrong.push(...faultsInOwnerPage(text, looks));
   return wrong;
 }

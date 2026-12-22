@@ -4,12 +4,13 @@
 //
 // Safari will not play a film straight from a GitHub release, because GitHub sends it as a plain
 // download. Films still never enter the repository: they are fetched each time the site is published.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 
 const out = process.argv[2];
 if (!out) throw new Error('usage: node tools/films.mjs <folder>');
-const looks = JSON.parse(readFileSync(resolve(import.meta.dirname, '../project/looks.json'), 'utf8'));
+const folder = resolve(import.meta.dirname, '../project/looks');
+const looks = readdirSync(folder).filter((name) => name.endsWith('.json')).map((name) => JSON.parse(readFileSync(join(folder, name), 'utf8')));
 mkdirSync(out, { recursive: true });
 for (const film of new Set(looks.flatMap((look) => look.film ?? []))) {
   const answer = await fetch(film);

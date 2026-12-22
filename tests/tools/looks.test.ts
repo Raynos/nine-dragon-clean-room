@@ -1,16 +1,16 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a plain script without types
 import { faultsInLooks, faultsInOwnerPage } from '../../tools/ship/checks/looks.mjs';
 
 const file = (path: string) => readFileSync(resolve(import.meta.dirname, '../..', path), 'utf8');
-const good = { id: 'p2-sword', row: 'P2', title: 'The sword', state: 'waiting', question: 'Does it feel right?', commit: 'abc1234', link: '../sword/' };
+const good = { id: 'p2-sword', on: '2026-12-22 04:10', row: 'P2', title: 'The sword', state: 'waiting', question: 'Does it feel right?', commit: 'abc1234', link: '../sword/' };
 
 test('a proper look passes, and each broken one is refused with its reason', () => {
   expect(faultsInLooks([good], () => true)).toEqual([]);
   const refused: [object, string][] = [
-    [{ id: 'sword' }, 'an id of its own'], [{ question: 'It is good' }, 'one question'], [{ commit: '' }, 'the commit'],
+    [{ id: 'sword' }, 'starts with its row'], [{ on: 'today' }, 'needs "on"'], [{ question: 'It is good' }, 'one question'], [{ commit: '' }, 'the commit'],
     [{ state: 'done' }, 'its state'], [{ state: 'try', link: undefined, film: 'x' }, 'to try needs a link'], [{ state: 'yes' }, 'what was answered'], [{ link: undefined }, 'a link, a film or a picture'],
     [{ film: 'https://example.com/a.mp4' }, 'tools/film.mjs'], [{ pictures: Array(7).fill({ file: 'a.jpg' }) }, 'six pictures'],
   ];
@@ -22,7 +22,9 @@ test('a proper look passes, and each broken one is refused with its reason', () 
 test('the owner\'s page is short, has every part and one link', () => {
   const page = file('project/OWNER.md').replace(/^\w+/, 'go');
   expect(faultsInOwnerPage(page)).toEqual([]);
-  const looks = JSON.parse(file('project/looks.json'));
+  const looks = readdirSync(resolve(import.meta.dirname, '../../project/looks')).filter((name) => name.endsWith('.json'))
+    .map((name) => ({ ...JSON.parse(file(`project/looks/${name}`)), id: name.replace('.json', '') }));
+  expect(looks.length).toBeGreaterThan(0);
   expect(faultsInOwnerPage(page, looks)).toEqual([]);
   expect(faultsInLooks(looks, (path: string) => existsSync(resolve(import.meta.dirname, '../..', path)))).toEqual([]);
   expect(faultsInOwnerPage(page, [{ state: 'try', title: 'word '.repeat(150) }]).join()).toContain('under 150');

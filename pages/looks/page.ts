@@ -1,14 +1,5 @@
-import built from '../../project/looks.json';
-import { el, newest, safe } from '../read';
-
-/** One entry of project/looks.json. tools/ship/checks/looks.mjs holds the rules. */
-export interface Look {
-  id: string; row: string; title: string;
-  state: 'waiting' | 'yes' | 'no' | 'try' | 'shown';
-  says?: string; question?: string; commit?: string;
-  link?: string; film?: string; pictures?: { file: string; says: string }[];
-  answer?: string; changes?: string;
-}
+import { el, safe } from '../read';
+import { type Look, looks } from './all';
 
 const pictures = import.meta.glob<string>(['../../project/looks/*.{jpg,png,webp}', '../../docs/mockups/both-hands/cast/sheets/*.jpg'], { query: '?url', import: 'default', eager: true });
 
@@ -35,11 +26,11 @@ function card(look: Look) {
   return el('article', { id: look.id }, ...parts);
 }
 
-function show(looks: Look[]) {
+function show() {
   // What waits comes first, then things to try, then the rest. The newest is first in each.
-  const newestFirst = [...looks].reverse(), some = (state: string) => newestFirst.filter((look) => look.state === state);
+  const some = (state: string) => looks.filter((look) => look.state === state);
   const tries = some('try').map((look) => el('li', { id: look.id }, el('a', { href: safe(look.link!), textContent: look.title }), `. ${look.says ?? ''}`));
-  const rest = newestFirst.filter(({ state }) => state !== 'waiting' && state !== 'try');
+  const rest = looks.filter(({ state }) => state !== 'waiting' && state !== 'try');
   const parts: Node[] = some('waiting').map(card);
   if (tries.length) parts.push(el('article', {}, el('h2', { textContent: 'To try' }), el('ul', {}, ...tries)));
   parts.push(...rest.map(card));
@@ -47,6 +38,4 @@ function show(looks: Look[]) {
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-show(built as Look[]);
-// An answer shows at once. A new picture has to wait until the site is published.
-void newest('project/looks.json').then((text) => { if (text && text.trim() !== JSON.stringify(built)) show(JSON.parse(text)); }).catch(() => {});
+show();

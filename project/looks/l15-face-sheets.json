@@ -1,0 +1,23 @@
+{
+  "row": "L15",
+  "title": "Faces of the main three",
+  "state": "waiting",
+  "on": "2026-12-22 03:20",
+  "commit": "d588d5fc",
+  "question": "Are these the right faces for Ren Tao, Zhen and the Rail King?",
+  "says": "Painted from the approved pictures, for the modelling to follow. Ren Tao's cheekbones came out sharper and Zhen's lower face longer. The Rail King never had an approved close-up.",
+  "pictures": [
+    {
+      "file": "docs/mockups/both-hands/cast/sheets/ren-tao-sheet.jpg",
+      "says": "Ren Tao"
+    },
+    {
+      "file": "docs/mockups/both-hands/cast/sheets/zhen-sheet.jpg",
+      "says": "Zhen"
+    },
+    {
+      "file": "docs/mockups/both-hands/cast/sheets/rail-king-sheet.jpg",
+      "says": "The Rail King"
+    }
+  ]
+}
