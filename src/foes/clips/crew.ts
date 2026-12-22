@@ -4,34 +4,37 @@
 import * as THREE from 'three/webgpu';
 import type { GangRole } from '../../hero/gang';
 import type { Outfit, RGB } from '../../hero/garments';
+import type { Guard } from '../../hero/guard';
 import type { Hero } from '../../hero/hero';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 // (the company is slate blue with pale bands on chest, back and sleeves: they fight at dusk on a dark roof, and have to be seen at 20 m)
 const SLATE = hex(0x748a9c), NAVY = hex(0x5c7088), DUSK = hex(0x596775), PITCH = hex(0x17181b), CARGO = hex(0x454c56), HAIR = hex(0x15130f), BRASS = hex(0x9a7b3f), YELLOW = hex(0xd9a520);
 const GEAR = { shell: hex(0x434a52), web: hex(0x26292e), edge: hex(0x969ca0), band: hex(0xf2f6f6), glass: hex(0x45565f), line: YELLOW, knit: hex(0x1b1d20) };
-const uniform = (coat: RGB, more: Partial<Outfit> = {}, up = false): Outfit => ({
+const uniform = (coat: RGB, kit: Partial<Guard> = {}, more: Partial<Outfit> = {}): Outfit => ({
   coat: { col: coat, trim: CARGO, hem: 0.92, flare: 0.012, sleeve: 1.93, wide: 0.5, sash: null, belt: null }, trousers: CARGO, boots: { col: PITCH, top: 1.7, sole: 0.032 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
-  hair: { col: HAIR, style: 'short' }, gloves: PITCH, guard: { ...GEAR, up }, held: null, ...more,
+  hair: { col: HAIR, style: 'short' }, gloves: PITCH, guard: { ...GEAR, ...kit }, held: null, ...more,
 });
+/** the sergeant's coat, to the knee: he is known by it from afar */
+const LONG = { col: DUSK, trim: CARGO, hem: 0.6, flare: 0.05, sleeve: 1.93, wide: 0.6, sash: null, belt: null };
 /** where people have their shoulders (params.ts) */
 const NECK = 0.008;
 
 /** the crew: nobody has the face or the build of the man before him */
 export const CREW: readonly GangRole[] = [
-  { seed: 811, params: { sex: 0, age: 31, neck: NECK, height: 1.77, build: 0.3, muscle: 0.7, skin: 0.4, legRatio: 0, face: { jawWidth: 0.6, chin: 0.2, brow: 0.4, browTilt: 0.4, fat: 0.1, noseWidth: 0.4 } }, outfit: uniform(SLATE) },
-  { seed: 822, params: { sex: 0, age: 24, neck: NECK, height: 1.72, build: -0.2, muscle: 0.6, skin: 0.34, legRatio: 0.2, face: { jawWidth: 0, chin: 0.4, cheek: 0.4, brow: 0.1, browTilt: 0.5, fat: -0.4, eyeTilt: 0.3 } }, outfit: uniform(NAVY) },
-  { seed: 833, params: { sex: 0, age: 44, neck: NECK, height: 1.8, build: 0.7, muscle: 0.6, skin: 0.46, legRatio: -0.2, face: { jawWidth: 0.9, chin: 0, brow: 0.7, browTilt: 0.3, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(DUSK, {}, true) },
-  { seed: 844, params: { sex: 1, age: 29, neck: NECK, height: 1.74, build: 0, muscle: 0.6, skin: 0.36, legRatio: 0.2, face: { jawWidth: 0.1, chin: 0.2, cheek: 0.5, brow: 0.1, browTilt: 0.4, fat: -0.2 } }, outfit: uniform(NAVY) },
-  { seed: 855, params: { sex: 0, age: 37, neck: NECK, height: 1.84, build: 0.1, muscle: 0.8, skin: 0.42, legRatio: 0.3, face: { jawWidth: 0.4, chin: 0.6, cheek: 0.3, brow: 0.5, browTilt: 0.6, fat: -0.3, noseLen: 0.4 } }, outfit: uniform(NAVY, {}, true) },
+  { seed: 811, params: { sex: 0, age: 31, neck: NECK, height: 1.77, build: 0.3, muscle: 0.7, skin: 0.4, legRatio: 0, face: { jawWidth: 0.6, chin: 0.2, brow: 0.4, browTilt: 0.4, fat: 0.1, noseWidth: 0.4 } }, outfit: uniform(SLATE, { scuffed: 1.3 }) },
+  { seed: 822, params: { sex: 0, age: 24, neck: NECK, height: 1.69, build: -0.45, muscle: 0.6, skin: 0.34, legRatio: 0.2, face: { jawWidth: 0, chin: 0.4, cheek: 0.4, brow: 0.1, browTilt: 0.5, fat: -0.4, eyeTilt: 0.3 } }, outfit: uniform(NAVY, { pouches: 2, mute: true }) },
+  { seed: 833, params: { sex: 0, age: 44, neck: NECK, height: 1.8, build: 0.95, muscle: 0.6, skin: 0.46, legRatio: -0.2, face: { jawWidth: 0.9, chin: 0, brow: 0.7, browTilt: 0.3, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(DUSK, { up: true, pouches: 4, scuffed: 1.7 }) },
+  { seed: 844, params: { sex: 1, age: 29, neck: NECK, height: 1.71, build: -0.15, muscle: 0.6, skin: 0.36, legRatio: 0.2, face: { jawWidth: 0.1, chin: 0.2, cheek: 0.5, brow: 0.1, browTilt: 0.4, fat: -0.2 } }, outfit: uniform(NAVY, { kneeless: true }) },
+  { seed: 855, params: { sex: 0, age: 37, neck: NECK, height: 1.87, build: 0.1, muscle: 0.8, skin: 0.42, legRatio: 0.3, face: { jawWidth: 0.4, chin: 0.6, cheek: 0.3, brow: 0.5, browTilt: 0.6, fat: -0.3, noseLen: 0.4 } }, outfit: uniform(NAVY, { up: true, pouches: 2, scuffed: 1.4 }) },
 ];
 /** he threw the brake, and he is better than the five: broad, a lighter coat */
 export const BRAKE: GangRole = { seed: 866, params: { sex: 0, age: 41, neck: NECK, height: 1.86, build: 0.6, muscle: 0.95, skin: 0.45, legRatio: 0, face: { jawWidth: 0.8, chin: 0.5, brow: 0.8, browTilt: 0.7, fat: 0, noseWidth: 0.5 } }, outfit: uniform(hex(0x6d747a)) };
 /** the second man from the pylon, with a red wool band round his right wrist */
 export const BAND: GangRole = { ...CREW[4] };
 /** first week. His helmet is `lid` below: nobody had one in his size */
-export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, neck: NECK, height: 1.68, build: -0.5, muscle: 0.3, skin: 0.36, legRatio: 0.2, headScale: 1.03, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.1, fat: 0.1, eyeSize: 0.4, noseLen: -0.2 } }, outfit: uniform(hex(0x66727d), { guard: { ...GEAR, bare: true } }) };
-export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, neck: NECK, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(DUSK, { guard: { ...GEAR, bare: true }, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
+export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, neck: NECK, height: 1.68, build: -0.5, muscle: 0.3, skin: 0.36, legRatio: 0.2, headScale: 1.03, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.1, fat: 0.1, eyeSize: 0.4, noseLen: -0.2 } }, outfit: uniform(hex(0x8494a0), { bare: true, soft: true, kneeless: true, mute: true, pouches: 2, shell: hex(0xb98a1c), scuffed: 0.3 }) };
+export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, neck: NECK, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(DUSK, { bare: true, long: true, pouches: 2, band: hex(0xe0b45a) }, { coat: { ...LONG }, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
 
 const STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xb9c0c6, roughness: 0.32, metalness: 0.85 }), PAIL = new THREE.MeshStandardNodeMaterial({ color: 0x8f979d, roughness: 0.42, metalness: 0.75, side: THREE.DoubleSide }), WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x4a2f1c, roughness: 0.7 }), WOOL = new THREE.MeshStandardNodeMaterial({ color: 0xb3202a, roughness: 0.95 }), SHELL = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(...YELLOW), roughness: 0.42, side: THREE.DoubleSide });
 const GASH = new THREE.MeshStandardNodeMaterial({ color: 0x5a0505, roughness: 0.18, side: THREE.DoubleSide }), BLOOD = new THREE.MeshStandardNodeMaterial({ color: 0x7c0f0d, roughness: 0.3, side: THREE.DoubleSide });

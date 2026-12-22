@@ -119,6 +119,18 @@ const fold = (u: number, v: number, seed: number) => 1 - 2 * Math.pow(Math.min(1
  */
 const SEAT = 0.005;
 
+/** Heavy work cloth, trouser leg or sleeve: how high it stands at a place, -1 in the bottom of a crease .. 1 on a roll. It breaks where
+ * the limb bends and where it lands on boot or glove, in rolls with sharp valleys that run slantwise and never quite round. */
+const breaks = (t: number, a: number, seed: number, at: readonly (readonly [number, number, number, number])[]): number => {
+  let h = 0;
+  for (const [mid, wide, much, lean] of at) h += much * gauss(t, mid, wide) * (2 * Math.abs(Math.sin(t * 19 + lean * Math.sin(a + seed + mid) + 0.6 * Math.sin(a * 2 + seed))) - 1.27);
+  return h;
+};
+/** where its rings lie: close together where it breaks */
+const LEG = [0.04, 0.1, 0.16, 0.22, 0.29, 0.38, 0.5, 0.64, 0.77, 0.85, 0.91, 0.96, 1, 1.04, 1.09, 1.15, 1.23, 1.35, 1.46, 1.53, 1.58, 1.63, 1.68, 1.73, 1.78, 1.84, 1.89];
+const ARM = [0.1, 0.18, 0.28, 0.44, 0.6, 0.74, 0.83, 0.89, 0.95, 1, 1.05, 1.11, 1.18, 1.3, 1.44, 1.56, 1.65, 1.72, 1.78, 1.84, 1.89, 1.93];
+const DUST: RGB = [0.2, 0.17, 0.13];
+
 export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
@@ -131,23 +143,30 @@ export function trousers(W: Wardrobe) {
   g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
   g.smooth(m0);
   // (into a boot they are tucked; over a low shoe they hang, with an even hem that turns in: tucked into it, their folds came through its edge in spikes)
+  // (under a long coat the thighs are slim and smooth, or they come through it)
+  const full = W.out.guard?.long ? [0.75, 0.95] as const : [0.1, 0.5] as const, thigh = W.out.guard?.long ? 0 : 1;
   const low = W.out.boots.top > 1.5, end = low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = stations(0.04, end, work ? 15 : Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(0.1, 0.5, t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
+    const rs = (work && low ? LEG : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
     if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
-    g.tube(rs, phone ? 10 : work ? 14 : Math.round(18 * B.q), {
+    const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.17, 0.12, thigh * 0.45 + thigh * 0.5 * ss(0, 0.9, sd === 'L' ? -Math.sin(a) : Math.sin(a)), 2.4], [1.02, 0.13, 0.35 + 0.65 * ss(0.3, -0.7, Math.cos(a)), 1.3], [1.7, 0.13, 1, 1.5]]);
+    g.tube(rs, phone ? 10 : work ? 16 : Math.round(18 * B.q), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       col: (r, _i, a, out) => {
         const wear = gauss(r.s!, 1, 0.16) * ss(0, 0.8, Math.cos(a));
         const k = 0.88 + 0.27 * wear + 0.11 * Math.sin(3 * a + r.s! * 3);
         out[0] = c[0] * k; out[1] = c[1] * k; out[2] = c[2] * k;
+        if (!work) return;
+        // knees gone pale, dust up from the boots, dark in the creases
+        const dust = clamp(0.62 * ss(1.35, 1.86, r.s!) + 0.4 * wear, 0, 1) * clamp(0.55 + 1.5 * fbm(a * 1.4, r.s! * 7, seed, 2, 4), 0.1, 1);
+        for (let j = 0; j < 3; j++) out[j] = lerp(out[j], DUST[j], dust * 0.6);
+        out[3] = clamp(1 + 0.75 * Math.min(0, rolls(r.s!, a)), 0.2, 1);
       },
       disp: (r, _i, a) => {
         const t = r.s!, bend = gauss(t, 1, 0.22);
-        // (heavy work cloth breaks in rings over the boot and behind the knee)
-        const deep = work ? 0.0055 * (gauss(t, 1.68, 0.16) + 0.6 * bend * ss(0.2, -0.8, Math.cos(a))) * Math.sin(t * 46 + 2.2 * Math.sin(a + seed)) : 0;
-        return (deep + (0.004 + 0.005 * bend) * (work ? 1.5 : 1) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
+        if (work) return (0.0085 * (rolls(t, a) + 0.5 * thigh * gauss(t, 0.17, 0.14)) + 0.005 * (thigh ? ss(0.04, 0.3, t) : ss(0.75, 0.95, t)) * fold(a * 1.3, t * 5, seed)) * ss(1.9, 1.84, t);
+        return ((0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
       },
     });
     g.smooth(m1);
@@ -381,7 +400,9 @@ export function coatUpper(W: Wardrobe) {
 export const FULL = 0.1;
 /** a sleeve's head is round from over the joint down to where it is as wide as the sleeve, and has these rings: all in shares of the upper arm */
 const CROWN = -0.058, HEAD = [-0.0575, -0.05, -0.034, -0.008, 0.028, 0.065];
-export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => HEAD.map((t) => { const r = B.limbRing('arm', sd, t, grow), k = Math.sqrt(1 - ((FULL - t) / (FULL - CROWN)) ** 2); r.rx *= k; r.rz *= k; return r; });
+/** how much of its width a sleeve has at a place on its head */
+export const headAt = (t: number): number => (t >= FULL ? 1 : Math.sqrt(Math.max(0, 1 - ((FULL - t) / (FULL - CROWN)) ** 2)));
+export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => HEAD.map((t) => { const r = B.limbRing('arm', sd, t, grow), k = headAt(t); r.rx *= k; r.rz *= k; return r; });
 export function sleeves(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
   for (const sd of ['L', 'R'] as const) {
@@ -390,23 +411,31 @@ export function sleeves(W: Wardrobe) {
     const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.015], [0.85, 0.019], [1.05, 0.023], [end - 0.22, 0.029], [end - 0.08, 0.026]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
     // (a dome, whose outline goes on where the coat's shoulder ends)
-    const dome = W.courier ? [] : sleeveHead(B, sd, 0.013 * s);
-    const sts = [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
+    const dome = W.courier ? [] : sleeveHead(B, sd, 0.013 * s), work = !!W.out.guard && end > 1.9;
+    const sts = work ? ARM : [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
+    const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.98, 0.14, 0.4 + 0.6 * ss(-0.4, 0.6, Math.cos(a)), 1.4], [1.76, 0.09, 0.9, 1.2], [0.3, 0.14, 0.35, 2.6]]);
     const rings = [...dome, ...sts.map((t) => B.limbRing('arm', sd, t, grow(t)))];
     // the cuff turns in
     rings.push({ ...B.limbRing('arm', sd, end, 0.006 * s), s: end }, { ...B.limbRing('arm', sd, end - 0.05, 0.006 * s), s: end - 0.05 });
     const last = rings.length - 2;
-    g.tube(rings, Math.round(18 * B.q), {
+    g.tube(rings, work ? 14 : Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
       col: (r, i, a, o) => {
         const t = r.s!, tr = i >= last - 1 || t > end - 0.035 ? c.cuffs ?? c.trim : c.cuffs && t > end - 0.13 ? c.cuffs : c.sleeves ?? c.col;
         const k = i >= last ? 0.48 : 0.92 + 0.17 * fold(a * 1.1, t * 6.5, seed) - 0.15 * gauss(t, 0.94, 0.12);
         o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; o[3] = Math.max(0, (k - 0.4) / 0.6);
+        if (work && i < last) {
+          // elbows and cuffs rubbed and dirty
+          const dirt = clamp(0.5 * ss(1.55, 1.93, t) + 0.35 * gauss(t, 1, 0.12) * ss(0, -0.8, Math.cos(a)), 0, 1) * clamp(0.55 + 1.5 * fbm(a * 1.4, t * 7, seed, 2, 4), 0.1, 1);
+          for (let j = 0; j < 3; j++) o[j] = lerp(o[j], DUST[j], dirt * 0.6);
+          o[3] = clamp(1 + 0.75 * Math.min(0, rolls(t, a)), 0.2, 1);
+        }
       },
       disp: (r, i, a) => {
         if (i >= last) return 0;
         const t = r.s!;
         if (end < 0.6) return 0.002 * s * fold(a * 1.1, t * 6.5, seed) * ss(0, 0.1, t);
+        if (work) return s * ss(0, 0.2, t) * (0.0075 * rolls(t, a) + 0.004 * fold(a * 1.1, t * 5, seed));
         const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16), arm = ss(0, 0.2, t);
         // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
         const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));
