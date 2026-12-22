@@ -53,6 +53,8 @@ export const wreck: Beat = async ({ game }) => {
   const { fight, cam } = game, [market, { crew, chief, smash }] = await Promise.all([marketOf(game), readies(game)]), worn = new WeakSet<Foe>();
   // (the page counts the seconds before it shows a button)
   const from = again.get(game) ?? null, w = new Wreck(game, HALL, 0, from), { forty } = market; let men = 0, last = 0, slid = 0;
+  // (whoever still lies there after three seconds is told how to get up, until he is up: an offer would come once and go)
+  const stays = (): boolean => !!w.offer?.now || (w.part === 'lies' && w.t > 3);
   w.stalls.forEach((q, i) => game.show(`stall ${i + 1}`, q.broken ? 'broken' : 'whole')); for (const r of HALL.roofs) game.show(`roof ${r.id}`, from?.roofs.includes(r.id) ? 'down' : 'up'); game.show('grille', 'up');
   limps(game.him); bleeds(game.him).value = 1; forty.gone(); if (!from) market.falls(HALL.lies.at); smash.clear(); cam.yaw = HALL.lies.facing + Math.PI; cam.pitch = -0.1; cam.cut();
   w.on((e) => {
@@ -91,6 +93,6 @@ export const wreck: Beat = async ({ game }) => {
     rules: w,
   }, {
     // (nothing to hook and nobody to cut before he is up; his presses are read all the same)
-    hands: { get: () => (w.part === 'lies' ? 'none' : 'all') }, offer: { get: () => (w.offer?.now ? null : w.offer) }, prompt: { get: () => (w.offer?.now ? w.offer : null) },
+    hands: { get: () => (w.part === 'lies' ? 'none' : 'all') }, offer: { get: () => (stays() ? null : w.offer) }, prompt: { get: () => (stays() ? w.offer : null) },
   });
 };

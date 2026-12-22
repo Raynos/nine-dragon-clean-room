@@ -37,7 +37,7 @@ describe('the wreck of a market (M1)', () => {
   it('lets him get up with half his health', async () => { const r = await go('idle', 1, 5); expect(r.fight.fighter.hp / r.fight.fighter.maxHp).toBeCloseTo(WRECK.hurt, 2); });
   it('can be won without the hook, and it comes to eleven all the same', { timeout: 200_000 }, async () => { const r = await go('plain', 2); expect(r.g.ended).toBe('done'); expect(r.g.broken).toBe(WRECK.stalls); expect(r.hooked).toBe(false); });
   it('waits for him: he lies there until something is pressed, and is lost if he only stands', { timeout: 200_000 }, async () => {
-    const idle = await go('idle', 1, 20); expect(idle.g.part).toBe('lies'); expect(idle.g.ended).toBeNull(); expect(idle.fight.fighter.floored).not.toBeNull(); expect(idle.g.offer?.press).toBe('jump');
+    expect(await go('idle', 1, 14).then((r) => r.g.part)).toBe('guards'); const idle = await go('idle', 1, 9); expect(idle.g.part).toBe('lies'); expect(idle.g.ended).toBeNull(); expect(idle.fight.fighter.floored).not.toBeNull(); expect(idle.g.offer?.press).toBe('jump');
     const stands = await go('stands'); expect(stands.g.ended).toBe('failed');
   });
   it('lays the sergeant down only after his big one has been blocked', { timeout: 200_000 }, async () => {

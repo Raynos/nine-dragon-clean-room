@@ -37,7 +37,7 @@ export const WRECK = {
   /** he may go where he likes for so long before he goes to the pillar (s) */ free: 7,
   /** two together hold under a striped roof for so long while he is this far off (s, m) */ holds: 4.5, off: 3.2, /** the pole's button comes when they have stood there so long (s) */ shown: 1.6,
   /** his hook finds the sergeant's legs from this near on, where it takes nothing else (m) */ legs: 9,
-  /** a button is shown when he has not found it for so long (s), and never twice */ hint: 6,
+  /** a button is shown when he has not found it for so long (s), and never twice */ hint: 6, /** he gets up by himself when nothing has been pressed for so long (s) */ alone: 10,
 } as const;
 
 /** what is left standing when he is beaten by the sergeant, and how often he has been: whoever begins with this begins there */
@@ -170,8 +170,8 @@ export class Wreck implements Game {
       case 'lies': {
         const down = fight.fighter.floored, me = fight.fighter; me.hp = Math.min(me.hp, me.maxHp * WRECK.hurt);
         if (!down) { this.to('guards'); break; }
-        // he lies there until something is pressed, and gets up more slowly than he will ever again
-        if (!this.known.has('up')) { down.t = 0.5; if (Math.hypot(c.move.x, c.move.y) > 0.3 || ANY.some((a) => c.isHeld(a) || c.consume(a))) { this.known.add('up'); down.t = HURT.down - HURT.rise; this.emit({ type: 'up', at: h }); } }
+        // he lies there until something is pressed, or until he can by himself, and gets up more slowly than he will ever again
+        if (!this.known.has('up')) { down.t = 0.5; if (this.partT > WRECK.alone || Math.hypot(c.move.x, c.move.y) > 0.3 || ANY.some((a) => c.isHeld(a) || c.consume(a))) { this.known.add('up'); down.t = HURT.down - HURT.rise; this.emit({ type: 'up', at: h }); } }
         else down.t = Math.min(down.t, HURT.down) - DT * 0.55;
         break;
       }
