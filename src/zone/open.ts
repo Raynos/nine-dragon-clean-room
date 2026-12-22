@@ -1,0 +1,106 @@
+// The open zone: he is in a place, free, and everything there is to do in it is a part of its own, found by folder. A file in src/zone/open/ whose
+// default export is a Part is one; adding it edits nothing else. A part that breaks is put out and named in the console, and the rest goes on.
+//
+//   import type { Part } from '../open';
+//   export default { id: 'noodles', places: ['stair-street'], begin(o) {
+//     o.marks([{ id: 'noodles', kind: 'shop', at: STALL, name: 'Noodles' }]);
+//     o.offers([{ id: 'eat', at: STALL, word: 'Eat', press: () => o.menu((shut) => page(shut)) }]);
+//     return { tick(dt) {}, draw(dt) {}, end() {} };
+//   } } satisfies Part;
+import type { Game, Playing } from '../../pages/one/types';
+import type { Fight } from '../combat/fight';
+import type { Vec } from '../core/hook';
+import type { Input } from '../core/input';
+import type { Page } from '../menu/data';
+import type { Mark, Mmo, Task } from '../mmo/state';
+import type { Clock } from './clock';
+import type { Ground } from './grounds';
+import type { Haul } from './haul';
+import type { Visit } from './visit';
+
+/** something he can press the use button for, when he is near it and nobody fights him */
+export interface Offer { id: string; at: Vec; /** m; 2 without it */ reach?: number; word: string; press(): void; /** s the button is to be held; without it one press does */ hold?: number; /** in a fight too */ always?: boolean }
+/** what the page gives; `Zone` adds what is a part's own */
+export interface Base {
+  /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
+  /** its scene, his body, marks, sounds, talks: game.scene, game.hero.pos, game.sound('coin'), game.talk('m3/knock'), game.extras */ readonly game: Game;
+  readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
+  /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
+  /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
+  /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;
+  /** into that mission ('m2'). He comes back to the city from its end */ mission(id: string): void;
+  /** to another place of the city, by its name */ goes(place: string): void;
+}
+export interface Zone extends Base {
+  /** all pins of this part, each time they change (the round map, the big one, over heads) */ marks(all: readonly Mark[]): void;
+  /** all its lines in the tracker */ tasks(all: readonly Task[]): void;
+  /** all he can press here */ offers(all: readonly Offer[]): void;
+  /** This is played now, as a beat of a mission is: a talk, a small game, a film. It has his hands and the lens as it says, until its tick says 'done' or
+   *  'lost'; then `then`. False: something else has them */ plays(p: Playing, then?: (how: 'done' | 'lost') => void): boolean;
+  /** nobody fights him and nothing is played */ readonly calm: boolean;
+  near(at: Vec, r: number): boolean;
+  /** places by the names the quests' goals use ({ do: 'go', at: 'red-door-steps' }): he is there when he is near */ knows(places: Readonly<Record<string, Vec>>): void;
+}
+export interface Running { /** once a tick of the game, not under a menu */ tick?(dt: number): void; /** once a picture */ draw?(dt: number): void; /** he leaves the place: what it put into the scene goes */ end?(): void }
+export interface Part { id: string; /** left out: everywhere */ places?: readonly string[]; begin(o: Zone): Running | void | Promise<Running | void> }
+
+const files = import.meta.glob<{ default?: Part }>('./open/*.ts');
+export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(async ([path, get]) => {
+  try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
+}))).filter((p) => p !== null);
+
+interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonly Task[]; offers: readonly Offer[]; out: boolean }
+
+export class Open {
+  private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
+  private constructor(private readonly base: Base) {}
+  static async begin(base: Base, parts?: readonly Part[]): Promise<Open> {
+    const open = new Open(base), mine = (parts ?? await partsOf()).filter((p) => !p.places || p.places.includes(base.place));
+    for (const part of mine) {
+      const one: One = { part, run: {}, marks: [], tasks: [], offers: [], out: false }; open.all.push(one);
+      try { one.run = await part.begin(open.zone(one)) ?? {}; } catch (e) { open.puts(one, e); }
+    }
+    return open;
+  }
+  private zone(one: One): Zone {
+    const { base } = this, own = {
+      marks: (all: readonly Mark[]) => { one.marks = all; this.changed = true; }, tasks: (all: readonly Task[]) => { one.tasks = all; this.changed = true; }, offers: (all: readonly Offer[]) => { one.offers = all; },
+      plays: (p: Playing, then?: (how: 'done' | 'lost') => void) => { if (this.now || one.out) return false; this.now = { p, then }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
+      knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
+    };
+    return Object.defineProperty(Object.assign(Object.create(base) as Base, own), 'calm', { get: () => this.calm }) as Zone;
+  }
+  /** it broke: out with it, and nobody else notices */
+  private puts(one: One, e: unknown): void { if (one.out) return; one.out = true; one.marks = []; one.tasks = []; one.offers = []; this.changed = true; console.warn(`the city goes on without ${one.part.id}:`, e); try { one.run.end?.(); } catch { /* (it is out already) */ } }
+  private each(what: (r: Running) => void): void { for (const one of this.all) if (!one.out) try { what(one.run); } catch (e) { this.puts(one, e); } }
+  private far(at: Vec): number { const h = this.base.game.hero.pos; return Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z); }
+  get calm(): boolean { return !this.now && !this.base.fight.fighting; }
+  private offer(): Offer | null {
+    let best: Offer | null = null, d = Infinity; if (this.now) return null; const fights = this.base.fight.fighting;
+    for (const one of this.all) for (const o of one.offers) { const f = this.far(o.at); if (f <= (o.reach ?? 2) && f < d && (!fights || o.always)) { d = f; best = o; } }
+    return best;
+  }
+  private press(o: Offer): void { try { o.press(); } catch (e) { const one = this.all.find((x) => x.offers.includes(o)); if (one) this.puts(one, e); } }
+  private readonly walk: Playing = ((open: Open): Playing => ({
+    hands: 'all', tick: () => 'on', stop() {}, use: () => { const o = open.offer(); return o && !o.hold ? { at: o.at, word: o.word, press: () => open.press(o) } : null; },
+    get prompt() { const o = open.offer(); return o?.hold ? { press: 'interact' as const, text: o.word, hold: o.hold, far: Math.min(1, open.held / o.hold) } : null; },
+  }))(this);
+  /** what is to be held, and is */
+  private hand(dt: number): void {
+    const o = this.offer(), on = o?.hold && this.base.game.hand.isHeld('interact'); if (o !== this.holds) { this.holds = o; this.held = 0; } if (!on) { this.held = 0; return; }
+    const was = this.held; this.held += dt; if (was < o.hold! && this.held >= o.hold!) this.press(o);
+  }
+  /** what the page plays now: he walks, or what a part has asked for */
+  get playing(): Playing { return this.now?.p ?? this.walk; }
+  skip(): void { this.now?.p.skip?.(); }
+  tick(dt: number): void {
+    const { base: { mmo, visit }, now } = this; visit.city.tick(dt); this.hand(dt);
+    visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
+    if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
+    if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => o.marks), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);
+  }
+  draw(dt: number): void { this.each((r) => r.draw?.(dt)); }
+  /** he is beaten: what was played is over */
+  falls(): void { const { now } = this; if (!now) return; this.now = null; now.p.stop(); now.then?.('lost'); }
+  end(): void { this.falls(); this.each((r) => r.end?.()); }
+}

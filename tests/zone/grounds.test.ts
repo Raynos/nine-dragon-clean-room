@@ -22,7 +22,7 @@ const at = (p: { x: number; y: number; z: number }): Ground => ({
 async function open(s = shelf()) {
   const visit = new Visit(new City(s), s), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 3 }), writes = board(haul, mmo); mmo.on((n) => notes.push(n));
   const g = new Grounds(at({ ...r.hero.pos }), r.fight, visit, haul, mmo); haul.joins(r.fight);
-  const run = (secs: number) => r.run(secs, () => { r.fighter.hp = r.fighter.maxHp; haul.tick(1 / 60); g.tick(1 / 60); writes(); return false; }), camp = (): readonly Foe[] => r.fight.dens.of('g.camp');
+  const run = (secs: number) => r.run(secs, () => { r.fighter.hp = r.fighter.maxHp; haul.tick(1 / 60); visit.city.tick(1 / 60); g.tick(1 / 60); writes(); return false; }), camp = (): readonly Foe[] => r.fight.dens.of('g.camp');
   const falls = (f: Foe): void => { f.hit({ amount: 99999, poise: 0, knock: 0, heavy: true, dx: 0, dz: -1 } as never); };
   return { s, visit, haul, mmo, notes, r, g, run, camp, falls };
 }
