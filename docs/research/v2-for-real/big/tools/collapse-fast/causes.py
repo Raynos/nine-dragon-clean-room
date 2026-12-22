@@ -27,7 +27,7 @@ Writes OUT/first-causes.txt (the table), OUT/layerN.json (one entry a spot) and 
 import collections, contextlib, io, json, os, re, resource, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, HERE)
 os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')      # before numpy: see README.md
-import numpy as np, fastcore, leaning, lines, pushes, slide, strikes
+import numpy as np, fastcore, leaning, lines, pushes, slide, stars, strikes
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
@@ -39,7 +39,7 @@ def core_at():
     return t+(', fastcore.py NOT COMPARED with it' if fastcore.CHANGED else '. core.py itself has not run this city: the two agree on the small cities of both.py')
 
 
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By fastcore.py, on the rules of core.py '+core_at()
+core = fastcore.use(); stars.guard(core); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By fastcore.py, on the rules of core.py '+core_at()
 
 
 class Watch(slide.Feet, BASE):

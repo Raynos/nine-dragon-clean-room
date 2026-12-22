@@ -380,3 +380,18 @@ closed solutions.
   out, because it only reads joints that still hold at the end.
 - `first85.tsv`: every piece over 85% in the first sum, by district. That is the
   bar for the Red Door and its neighbours.
+
+## Stars in a joint's name (`stars.py`)
+
+core.py can't read `floor2.one on d.block.6.b.*`: the line does nothing, and the
+contact counts as cast. `teststand.py` writes such lines and works them out in
+`touching()`; whoever skips that gets a stiffer building than drawn. Before every
+storm on a file: `python stars.py FILE.json`, which ends with an error if there is
+one. In a program: `import stars; stars.guard(core)`. `causes.py` has it.
+
+## The rock round the shaft in three dimensions (`ring3.py`)
+
+ring.py's sum with the supper hall on one side only. NO RESULT FOR THE TOWER YET.
+Coarse blocks make the rock look stronger: a wall 20 m high needs 41 kPa in blocks
+of 2.5 m, 50 in 1.25 m, 59 drawn on to none; the textbook says 57. So always run
+two sizes (`fine=1` and `fine=1.5`) and draw the line on.
