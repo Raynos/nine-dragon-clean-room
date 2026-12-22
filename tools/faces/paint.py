@@ -104,7 +104,8 @@ def lay(view, turned, sheet, raw):
     # the grey wall behind the head is no skin, where an ear of ours reaches past the painted one
     wall = np.abs(a - np.median(a[:30, :30].reshape(-1, 3), 0)).max(2) < .045
     part, _ = label(wall)
-    wall = gaussian_filter(np.isin(part, np.unique(np.r_[part[0], part[:, 0], part[:, -1]])[1:]).astype(np.float32), 4)
+    round_ = np.unique(np.r_[part[0], part[:, 0], part[:, -1]])
+    wall = gaussian_filter(np.isin(part, round_[round_ > 0]).astype(np.float32), 4)
     clear = step(.35, .05, sample(wall, xy))
     trust = clear * step(.25, .8, facing) ** 1.5 * step(6, 2, np.abs(d - p[:, 2])) * step(4, 40, edge)
     return a, xy.reshape(S, S, 2), trust.reshape(S, S)
@@ -162,6 +163,17 @@ if len(some_):
     w_ = 1 / (far_ + 12) ** 2
     run[band_] = (jaw_[some_[:, 0], some_[:, 1]][i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)
     known = np.where(band_, 0, known)
+# and towards it the face runs into that same tone, or the seam shows as a line under the jaw
+near_ = np.argwhere(inside & ~band_ & (pos[..., 1] < -45) & (pos[..., 2] < 0))
+if len(some_) and len(near_):
+    way_ = cKDTree(pos[band_ & inside][::7]).query(pos[near_[:, 0], near_[:, 1]], distance_upper_bound=26, workers=2)[0]
+    near_, way_ = near_[way_ < 26], way_[way_ < 26]
+    far_, i_ = cKDTree(pos[some_[:, 0], some_[:, 1]]).query(pos[near_[:, 0], near_[:, 1]], k=24, workers=2)
+    w_ = 1 / (far_ + 12) ** 2
+    same_ = (jaw_[some_[:, 0], some_[:, 1]][i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)
+    on_ = step(24, 2, way_)
+    run[near_[:, 0], near_[:, 1]] += (same_ - run[near_[:, 0], near_[:, 1]]) * on_[:, None]
+    known[near_[:, 0], near_[:, 1]] *= 1 - on_
 grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(*((.86, 1.14) if person.get('style') == 'sides' else (.6, 1.5)))
 gum = step(1.35, 1.7, free[..., 0] / free[..., 1].clip(.01) / np.median(free[cheek][:, 0] / free[cheek][:, 1]))[..., None]
 free = run * grain * (1 - gum) + free * .6 * gum
@@ -180,9 +192,21 @@ if person.get('style') == 'swept':  # the skin darkens in fingers, not along a l
     scalp = np.maximum(.88 * step(2, 17, swept(pos) + fingers / fingers.std() * 3), step(-92, -104, pos[..., 2]) * step(-58, -34, y + fingers / fingers.std() * 7))
     nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known)  # no painting shows it: plain skin
     colour = colour + (tone['front'] * np.array([.92, .82, .78], np.float32) * grain - colour) * gaussian_filter(nape.astype(np.float32), 4)[..., None]
+if person.get('cards'):  # fine hairs of its own at the hairline, so the ground there darkens late and softly; no painted hair on ears and cheeks
+    lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .06
+    scalp = np.maximum(.8 * step(7, 34, swept(pos) + fingers / fingers.std() * 3), step(-94, -112, pos[..., 2]) * step(-52, -24, y + fingers / fingers.std() * 7) * .8) * ~lug
+    plain = tone['front'] * np.array([.93, .84, .80], np.float32) * grain
+    beside_ = lug | (x > 52) & (y > -50) & (y < 34) & (pos[..., 2] < -14) & (pos[..., 2] > -84)
+    dim = beside_ * step(.92, .68, gaussian_filter(colour @ [.3, .59, .11], 2) / (tone['front'] @ [.3, .59, .11]))
+    dim = gaussian_filter(dim.astype(np.float32), 6)[..., None]
+    colour = colour * (1 - dim) + plain * dim
 if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
     lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .06
-    scalp = step(0, 12, behind(pos, line)) * ~lug
+    edge = behind(pos, line)
+    if person['style'] == 'tied':  # in fingers, not along a line
+        fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 7)
+        edge = edge - wavy(pos[..., 0]) + fingers / fingers.std() * 3 - 4
+    scalp = step(0, 12, edge) * ~lug
     # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
     plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
     dim = lug * np.maximum(step(-12, -24, y), step(12, 20, y)) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))

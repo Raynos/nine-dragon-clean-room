@@ -139,6 +139,11 @@ def behind(p, line, crown=None):
 SOFT = np.array([(-69, -8), (-67, 6), (-65, 17), (-58, 32), (-49, 46), (-38, 55), (-27, 59), (-17, 62), (-11, 63.5), (-4, 63.5), (9, 63), (22, 60), (35, 55), (46, 46), (56, 31), (64, 16), (66, 5), (68, -8)], float)
 
 
+def wavy(x):
+    """a young woman's hairline is no arc: how much farther back it lies here and there, in mm"""
+    return 3.6 * np.sin(x * .125 + .7) + 2.4 * np.sin(x * .33 + 2.1) + 1.2 * np.sin(x * .8)
+
+
 def swept(p):
     """how far places lie behind the hairline of hair combed back from a parting, in mm: a soft curve read off the approved picture"""
     from scipy.spatial import cKDTree
