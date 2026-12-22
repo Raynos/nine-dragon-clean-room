@@ -34,6 +34,8 @@ export class Sight {
   private readonly low = { x: 0, y: 0, k: 0 };
   private readonly turned = new THREE.Quaternion(); private readonly flat = new THREE.Quaternion();
   private t = 0;
+  /** so many pictures every mark is drawn too small to see: the graphics card has it ready then, and the first one he needs is there at once */
+  private warm = 40;
 
   readonly splash: Splash;
 
@@ -91,6 +93,13 @@ export class Sight {
     if (z) {
       const out = clamp(z.t / 0.14, 0, 1), d = new THREE.Vector3(z.a.x - hand.x, z.a.y - hand.y, z.a.z - hand.z), len = d.length();
       this.rope.position.set(hand.x, hand.y, hand.z); this.rope.scale.set(1, Math.max(0.05, len * out), 1); this.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    }
+    if (this.warm > 0 && this.group.visible) {
+      this.warm--;
+      for (const o of [...Object.values(this.marks), ...this.hooks.slice(0, 4), this.ledge, this.rope]) {
+        o.traverse((m) => { m.frustumCulled = this.warm === 0; });
+        if (!o.visible && this.warm > 0) { o.visible = true; o.scale.setScalar(1e-4); }
+      }
     }
   }
 }

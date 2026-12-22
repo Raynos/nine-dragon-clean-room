@@ -31,7 +31,7 @@ async function atHandle() {
   return c;
 }
 async function apart() {
-  const c = await atHandle(); c.go(1); c.gap.guard!.hurl(22, 0, 4); expect(c.go(4, 0, 0, () => c.gap.guardDown)).toBe(true);
+  const c = await atHandle(); c.go(1); c.gap.guard!.hurl(22, 0, 4); expect(c.go(4, 0, 0, () => c.gap.guardDown)).toBe(true); c.go(0.5); expect(c.fight.fighting).toBe(false); expect(c.gap.guard!.line!.held).toBe(true);
   expect(c.go(4, 0, -1, () => c.there().z > HANDLE.z - 0.8)).toBe(true); const at = c.go(3, 0.8, 0, () => c.gap.prompt !== null || c.there().x < -1); if (process.env.SAY && !at) console.log('no handle', c.hero.st, c.there(), c.gap.state, c.gap.over, c.gap.guardDown, c.gap.guard?.st, c.gap.guard?.line?.held, c.back.deaths, c.said.join(' ')); expect(at).toBe(true); expect(c.gap.use()).toBe(true); expect(c.go(2, 0, 0, () => c.gap.state === 'apart')).toBe(true);
   return c;
 }

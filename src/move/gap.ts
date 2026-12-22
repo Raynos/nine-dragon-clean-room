@@ -166,7 +166,9 @@ export class TwoCars {
     const { over } = this;
     if (this.guard) {
       if (this.guard.line) this.guard.line.climbs = false;
-      if (over && this.guard.alive && !this.guard.awake) this.guard.wake();
+      // (on his line he is out of it: else the fight would go on, and the view with it, for a man who only hangs there)
+      if (this.guard.line?.held) { this.guard.yielded = true; this.guard.awake = false; }
+      if (over && this.guard.alive && !this.guard.awake && !this.guard.yielded) this.guard.wake();
     }
     // (they came over the plank: from now on this roof is their ground, and carries them)
     for (const f of this.o.fight.foes) if (f.nav === this.bridge && this.own.on(f.pos)) { (f as { nav: Nav }).nav = this.own; f.line ??= clip(this.own, f.pos); }
