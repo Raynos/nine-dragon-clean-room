@@ -38,6 +38,8 @@ page, a film or a full type check) may go past the line, two at a time, if the M
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
 While a run is in, it is watched: when it holds more than twice what it asked for, it is told so in its own output. Above
 three times (never under 4 GB), or above 20 GB if it did not ask for more, it is stopped, also with a line in its own output.
+A page run is ended after three minutes, with a line in its own output, and three are in at most: a fourth waits while
+others go past it. The stills for everybody (tools/stills.mjs, one browser that stays open) stand beside them and before all others.
 Nothing else is ever ended or paused here. A run inside a place (ROOM_PLACE) does not queue again.
 mini-run.sh and tools/ship/quiet.mjs use this. Commits do not: they are over in seconds.
 """
@@ -95,6 +97,10 @@ def city_runs():
     """is a run on the whole city going, in the line or past it? (with parts= it is a piece of the city)"""
     if 'ROOM_CITY' in os.environ: return os.environ['ROOM_CITY'] == '1'                    # (for the test)
     return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
+
+
+PAGES = int(os.environ.get('ROOM_PAGES', 3))            # page runs in at once, beside the stills for everybody: more only crawl (22 December: load 46 on 18 cores with five)
+LIMIT = float(os.environ.get('ROOM_LIMIT', 180))        # s after which a page run is ended; the stills for everybody stay
 
 
 STEADY = 120                            # s without a page moved to the swap file, after which the Mac's own count of free memory holds
@@ -232,6 +238,17 @@ def two(some):
     return sum(1 for o in some if o['state'] == 'in' and ones(o)) >= 2
 
 
+def warm(one):
+    """the one browser that stays open and takes everybody's stills (tools/stills.mjs)"""
+    return of(one) == 'pages' and one['what'] == 'stills for everybody, kept open'
+
+
+def shut(some):
+    """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
+    full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= PAGES
+    return lambda o: not named(o) and not warm(o) and ((full and ones(o)) or (packed and of(o) == 'pages'))
+
+
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
 
 
@@ -296,12 +313,14 @@ def turns(at, some, city):
     for o in all_turns:
         if not joins(o) and o['turn'] not in (*MARKS, 'seat') and (city or (whole and not checks(o))): back(at, o)
     give = lambda o, came, why: (o.update(was=of(o), began=o['came'], kind='whole', came=came, turn=True, first=why), write(at, o))
+    for o in line:
+        if warm(o) and not o.get('first'): give(o, TURN - 5, 'it takes the stills for everybody'); o['turn'] = 'seat'; write(at, o)
     # the lead's words of 22 December: the join of the next city goes first, one at a time
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN - 1, 'the join of the next city')
     # pages of mission 1 and of missions 2 to 6 by turns
-    seat = [o for o in line if o.get('turn') == 'seat']; theirs = {mission(o) for o in some if mission(o) and o['state'] == 'in'}
+    seat = [o for o in line if o.get('turn') == 'seat' and not warm(o)]; theirs = {mission(o) for o in some if mission(o) and o['state'] == 'in'}
     if last == 'm1' and not seat:
         free = [o for o in line if mission(o) and not named(o) and mission(o) not in theirs]; o = min(free, key=lambda o: o.get('turn') and o['came'] or stand(o, 'm2-6'), default=None)
         if o:
@@ -396,7 +415,7 @@ def far(at, me):
     try: city = open(os.path.join(at, 'city.txt')).read() == '1'
     except OSError: city = os.environ.get('ROOM_CITY') == '1'
     if not me or me['state'] != 'waits' or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST or lane(some, me): return False
-    full = two(some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and ones(o) and not named(o))]
+    held = shut(some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not held(o)]
     if len(ahead) < 4: return False
     lead = min(ahead, key=order); return time.time() - (lead.get('stuck') or time.time()) < PASS
 
@@ -462,7 +481,7 @@ def keep(pid):
 
 def watch(pid):
     """Beside a run that is in, with its output: says when it holds far more than it asked for, and stops it when it is too much."""
-    at, last, over, told, peak, one, kept = folder(), 0, 0, 0, 0, None, time.time()
+    at, last, over, told, peak, one, kept, went, tree = folder(), 0, 0, 0, 0, None, time.time(), 0, []; looked = time.time()
     try: queue = select.kqueue(); queue.control([select.kevent(pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD, select.KQ_NOTE_EXIT)], 0)
     except OSError: return
     while not queue.control(None, 1, 3):                                                   # (ends at once with the run, or its output would stay open)
@@ -471,6 +490,13 @@ def watch(pid):
         except (OSError, ValueError): return
         if one['state'] != 'in': return
         if of(one) == 'pages' and time.time() - kept > KEEP: kept = time.time(); keep(pid)
+        # (not counted: the minutes in which a quiet window lets it stand still)
+        still = 'T' in subprocess.run(['/bin/ps', '-o', 'state=', '-p', ','.join(map(str, [pid, *tree]))], capture_output=True, text=True).stdout; went += 0 if still else time.time() - looked; looked = time.time()
+        if of(one) == 'pages' and not warm(one) and went > LIMIT:
+            print(f"ENDED BY THE LINE: a page run has {LIMIT / 60:g} minutes, and others wait. Show one place or one beat; for stills: node tools/stills.mjs", file=sys.stderr, flush=True)
+            with open(os.path.join(at, 'stopped.log'), 'a') as f: f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: over {LIMIT:g} s\n")
+            with locked(at): fits(some := entries(at, programs()), ps := programs(), {}); tree = next((o['tree'] for o in some if o['pid'] == pid), [])
+            return stop(pid, tree, one['born'])
         when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
         if when <= last or str(pid) not in holds: continue
         last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0
@@ -552,14 +578,14 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left, full = disk(at), two(some); held = lambda o: full and ones(o) and not named(o); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, held = disk(at), shut(some); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             if one['state'] == 'follows': return one['whom']
             known, mine = mem, not city and lane(some, one)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
-            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once', None
+            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0

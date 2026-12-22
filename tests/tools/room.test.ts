@@ -9,7 +9,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ROOM_SETTLED: '999', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ROOM_SETTLED: '999', ROOM_PAGES: '99', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); });   // (its watch still writes the peak)
 
@@ -227,6 +227,20 @@ it('takes pages of mission 1 and of missions 2 to 6 by turns, one per mission, a
   expect(isIn().slice(1)).toEqual(['L16 M2 x', 'L16 M1 x', 'L16 M4 x', 'L16 M1 y', 'L16 M2 y', 'other']);   // the third of mission 1 waits, and all others go past it
   runs[1].kill('SIGKILL'); expect(await until(() => isIn().length > 7, 60)).toBe(true); expect(isIn()[7]).toBe('L16 M1 z');
 }, 200_000);
+
+it('lets three page runs in at most, others past the fourth, and the stills for everybody beside them', async () => {
+  const three = { ROOM_PAGES: '3' };
+  for (const name of ['a', 'b', 'c', 'd']) { start(name, 'pages', 1, three); await wait(.4); }
+  expect(await until(() => isIn().length === 3)).toBe(true); start('strong', 'strength', 1, three); start('stills for everybody, kept open', 'pages', 1, three);
+  expect(await until(() => isIn().length === 5)).toBe(true); expect(isIn()).not.toContain('d'); expect(await until(() => log.some((line) => /3 page runs are in, and more would only crawl/.test(line)))).toBe(true);
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('d'))).toBe(true);
+}, 60_000);
+
+it('ends a page run after its time and says why, but not the stills for everybody', async () => {
+  const short = { ROOM_LIMIT: '5' }; start('stills for everybody, kept open', 'pages', 1, short); start('long page', 'pages', 1, short); start('strong', 'strength', 1, short);
+  expect(await until(() => isIn().length === 3)).toBe(true); expect(await until(() => log.some((line) => /ENDED BY THE LINE: a page run has/.test(line)), 30)).toBe(true);
+  expect(await until(() => !/long page/.test(list()))).toBe(true); expect(list()).toMatch(/in .*kept open/); expect(list()).toMatch(/in .*strong/);
+}, 60_000);
 
 it('lets two small checks at a time in past the page runs, mission 1 first, and none beside or before a whole city', async () => {
   start('a', 'strength', 6); expect(await until(() => isIn().length === 1)).toBe(true);

@@ -9,11 +9,12 @@
 // It writes main plus the files you name into a throwaway folder, once its turn has come, and removes it
 // afterwards, also when it is killed. Pictures and films in docs/ and project/ are left out: no test reads
 // them, and they are three quarters of the project. At most four such folders exist at once.
-import { rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { basename, join } from 'node:path';
 import { goesWithMe, mine } from './ship/goes.mjs';
 import { CHECK, quiet, typesOnly, withRoom } from './ship/quiet.mjs';
-import { Refused, buildTree, named, root, tip, writeOut } from './ship/repo.mjs';
+import { Refused, buildTree, git, named, root, tip, writeOut } from './ship/repo.mjs';
 import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
 import { watched } from './ship/watched.mjs';
 
@@ -25,6 +26,12 @@ const PICTURES = ['docs', 'project'].flatMap((top) => ['jpg', 'jpeg', 'png', 'we
 
 process.on('exit', () => clear());
 const clear = () => { for (const path of [folder, `${folder}.index`]) rmSync(path, { recursive: true, force: true }); };
+/** Have the types of this very tree passed already? Only what the check reads counts: words and pictures of main may have changed. `yes` writes it down. */
+const checked = (tree, yes = false) => {
+  const reads = git(['ls-tree', tree]).split('\n').filter((line) => /\t(?:src|pages|tests|tools|story|package\.json|pnpm-lock\.yaml|tsconfig[^/]*|vite[^/]*)$/.test(line)).join('\n');
+  const mark = join(root, '.vite/types-ok', createHash('sha1').update(reads).digest('hex')); if (yes) { mkdirSync(join(root, '.vite/types-ok'), { recursive: true }); writeFileSync(mark, ''); }
+  return existsSync(mark);
+};
 const step = async (minutes, what, script, ...rest) => {
   const started = Date.now();
   const code = await watched(join(root, 'node_modules', script), rest, { cwd: folder, minutes, why: 'Name fewer tests, or give it more --minutes.' });
@@ -41,9 +48,10 @@ try {
   const work = async (quick) => {
     if (!alone) while (mine(join(root, '.vite/try')).length >= 4) await new Promise((next) => setTimeout(next, 1000));
     goesWithMe(folder, `${folder}.index`);
-    writeOut(buildTree(commit, paths).tree, folder, PICTURES);
+    const { tree } = buildTree(commit, paths); if (!tests.length && checked(tree)) { console.log('Types: passed before, on exactly these files and this main'); process.exitCode = 0; return; }
+    writeOut(tree, folder, PICTURES);
     symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
-    const passed = await step(5, 'Types', 'typescript/bin/tsc', '--noEmit') && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
+    const types = checked(tree) || await step(5, 'Types', 'typescript/bin/tsc', '--noEmit'); if (types) checked(tree, true); const passed = types && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
     process.exitCode = passed ? 0 : 1;
   };
   await (alone ? typesOnly(work, console.log, what.replace(/^try/, 'types with')) : withRoom(() => inLine(TEST_LINE, TESTS, what, (quick) => quiet(() => work(quick), console.log, what), { short }), what, CHECK));

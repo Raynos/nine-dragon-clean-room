@@ -1,12 +1,11 @@
 // Stills of a page, taken for everybody by one run: it opens the browser once, and a page once for all who want the same one.
 //
 //   node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/tmp/a.png go=2 shot=/tmp/b.png
-//   L16='L16 M2' node tools/stills.mjs page='/one/?m=2' go=1 shot=/tmp/c.png       for mission 2 (missions 2 to 6 share a run)
 //
 // The steps are done in their order:
 //   page=/one/?at=dark     the page, on the server for everybody (tools/pages.mjs: the working tree as it is); a whole address goes to a server of yours.
 //                          The mission page gets new, mute, still and ratio by itself, so it moves only by `go`, however busy the Mac is
-//   view=1280x720          the window (1600x900 without it), before the first picture
+//   view=1280x720          the window (1280x720 without it), before the first picture
 //   go=2.5                 so many seconds of the game, frame by frame (`window.one.go`; on other pages it waits so long)
 //   wait=2                 so many seconds of the clock
 //   press=KeyE             a key          js='one.run.beat.id'   something to do there; what it gives back is printed
@@ -14,10 +13,10 @@
 //
 // A picture is taken only when the page has uncovered itself; if a beat holds it dark on purpose, that is said.
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
-// `press` and `js` for the same page and window share one opening of it. The first to come starts the run; those who come while it
-// waits or runs are served by it too. One run and one browser for mission 1, one for missions 2 to 6.
+// `press` and `js` for the same page and window share one opening of it. One browser takes them all and stays open: the first to come
+// starts it, it stands before all others in the line, and closes when nobody has asked for ten minutes. A wish has 100 s: one place, one look.
 import { execFile, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -29,16 +28,13 @@ const read = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } 
 const write = (path, what) => { writeFileSync(`${path}.new`, JSON.stringify(what)); renameSync(`${path}.new`, path); };
 // (the same folder for everybody on this Mac, whatever their TMPDIR says; elsewhere there is only the plain one)
 const temp = process.platform === 'darwin' ? (await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim() : tmpdir();
-const mark = markOf(process.env.L16);
-const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), mark.replace(/\W+/g, '-')), taker = join(folder, 'taker.json');
+const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), 'everybody'), taker = join(folder, 'taker.json');
+/** s without a wish after which the browser closes */ const IDLE = Number(process.env.STILLS_IDLE ?? 600);
 const PLAIN = new Set(['go', 'shot']);
-
-/** whose run it is: missions 2 to 6 share one, for they stand in the line together */
-export function markOf(said) { return !said ? 'L16 M1' : /^L16 M[2-6]\b/.test(said) ? 'L16 M2 to M6' : said === '1' ? 'L16' : said; }
 
 /** what is asked for, from the words of the command */
 export function wishOf(words) {
-  const wish = { page: null, view: '1600x900', steps: [] };
+  const wish = { page: null, view: '1280x720', steps: [] };
   for (const word of words) {
     const at = word.indexOf('='), what = word.slice(0, at), how = word.slice(at + 1);
     if (what === 'page') wish.page = how; else if (what === 'view') wish.view = how;
@@ -83,9 +79,9 @@ export async function uncovered(ab, seconds, wait = pause) {
   try {
     do {
       is = (await ab('eval', SHOWS)).replace(/"/g, ''); if (is === 'clear') return is;
-      if (/not start/.test(await ab('eval', 'document.getElementById("wait")?.textContent||""'))) throw new Error('the page says that it could not start');
-      if (is === 'dark' && ++dark > 4) return is; if (is !== 'dark') dark = 0;   // (a beat may be played behind the black on purpose)
-      await wait(.5);
+      const says = await ab('eval', 'document.getElementById("wait")?.textContent||""'); if (/not start/.test(says)) throw new Error(`the page says that it could not start: ${says}`);
+      if (is === 'dark' && ++dark > 10) return is; if (is !== 'dark') dark = 0;   // (a beat may be played behind the black on purpose)
+      await wait(.2);
     } while (Date.now() < end);
     return is;
   } finally { await ab('eval', 'clearInterval(window.__p);1').catch(() => ''); }
@@ -100,23 +96,66 @@ export async function answered(url, seconds = 180) {
   try { const r = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000) }); await r.text(); return r.ok; } catch { return false; }
 }
 
+const KEYS = { Enter: 13, Escape: 27, Space: 32, Tab: 9, ShiftLeft: 16, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
+/** One Chrome of its own, spoken to directly: the words are agent-browser's, but each of those was a program of its own and took 1 to 3 s on a full
+ *  Mac, ten times a still. Its folder stays, so what was made of the shaders is there the next time. Started at the first word after a `close`. */
+async function browser() {
+  let chrome = null, ws = null, tab = null, id = 0, load = null; const PORT = 47990; const open = new Map(), wrong = [];
+  const end = () => { try { chrome?.kill(); } catch { /* gone */ } chrome = ws = null; for (const no of open.values()) no({ error: { message: 'the browser ended' } }); open.clear(); };
+  process.on('exit', end);
+  const send = (method, params = {}, ms = 100_000) => new Promise((yes, no) => { const n = ++id, late = setTimeout(() => { open.delete(n); no(new Error(`${method}: no answer after ${ms / 1000} s`)); }, ms); open.set(n, (d) => { clearTimeout(late); if (d.error) no(new Error(d.error.message)); else yes(d.result); }); ws.send(JSON.stringify({ id: n, method, params })); });
+  const start = async () => {
+    const dir = join(folder, 'chrome'), port = PORT; rmSync(join(dir, 'SingletonLock'), { force: true });
+    chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
+    let page = null; for (let i = 0; i < 150 && !page; i++) { await pause(.2); page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); } if (!page) { end(); throw new Error('Chrome did not start'); }
+    await speak(page);
+  };
+  /** the tab it speaks to */ const speak = async (page) => {
+    tab = page.id; ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = () => no(new Error('Chrome does not answer')); }); const me = ws; ws.onclose = () => { if (ws === me) end(); };
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { open.get(d.id)?.(d); open.delete(d.id); return; }
+      if (d.method === 'Page.loadEventFired') load?.(); if (d.method === 'Page.javascriptDialogOpening') void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => 0);
+      if (d.method === 'Runtime.exceptionThrown') wrong.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text); };
+    await send('Runtime.enable'); await send('Page.enable');
+  };
+  const DO = {
+    async set(_, w, h) { await send('Emulation.setDeviceMetricsOverride', { width: Number(w), height: Number(h), deviceScaleFactor: 1, mobile: false }); return ''; },
+    async open(url) { const done = new Promise((yes) => { load = yes; }), is = await send('Page.navigate', { url }); if (is.errorText) throw new Error(`${url}: ${is.errorText}`); await Promise.race([done, pause(60)]); return ''; },
+    async eval(code) { const is = await send('Runtime.evaluate', { expression: code, returnByValue: true, awaitPromise: true, userGesture: true }); if (is.exceptionDetails) throw new Error(is.exceptionDetails.exception?.description ?? is.exceptionDetails.text); return JSON.stringify(is.result?.value) ?? ''; },
+    async press(code) { const key = /^Key[A-Z]$/.test(code) ? code[3].toLowerCase() : /^Digit\d$/.test(code) ? code[5] : code === 'Space' ? ' ' : code.length === 1 ? code : code.replace(/(Left|Right)$/, (x) => (/^Arrow/.test(code) ? x : '')), word = code.length === 1 && /[a-z]/i.test(code) ? `Key${code.toUpperCase()}` : code, windowsVirtualKeyCode = KEYS[code] ?? key.toUpperCase().charCodeAt(0);
+      for (const type of ['keyDown', 'keyUp']) { await send('Input.dispatchKeyEvent', { type, key, code: word, windowsVirtualKeyCode, ...(type === 'keyDown' && key.length === 1 ? { text: key } : {}) }); if (type === 'keyDown') await pause(.06); } return ''; },
+    async screenshot(path) { const is = await send('Page.captureScreenshot', { ...(/\.jpe?g$/.test(path) ? { format: 'jpeg', quality: 88 } : { format: 'png' }) }); writeFileSync(path, Buffer.from(is.data, 'base64')); return path; },
+    async errors(clear) { const said = wrong.join('\n'); if (clear) wrong.length = 0; return said; },
+  };
+  /** a new empty tab instead of the one just used: what that held goes back, on the graphics chip too */
+  const fresh = async () => { if (!ws) return; const was = tab, old = ws, page = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json(); await speak(page); old.close(); await fetch(`http://127.0.0.1:${PORT}/json/close/${was}`).catch(() => 0); };
+  return async (what, ...how) => { if (what === 'fresh') { try { await fresh(); } catch { end(); } return ''; } if (what === 'close') { end(); await pause(.5); return ''; } if (!ws) await start(); return DO[what](...how); };
+}
+
+/** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
+const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
+
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
   write(taker, { pid: process.pid, in: true });
-  const session = `nine-dragon-stills-${mark.replace(/\W+/g, '').toLowerCase()}`, ab = async (...a) => (await promisify(execFile)('agent-browser', ['--session', session, ...a], { timeout: 120_000, maxBuffer: 1 << 26 })).stdout.trim();
-  const start = Date.now(); for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
+  const ab = await browser();
+  let opened = 0, bare = true; /* (a changed tool is taken over by the next run) */ const ends = Date.now() + 3 * 3600_000, own = statSync(import.meta.filename).mtimeMs; for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => process.exit(130));
   try {
-    for (let idle = 0; idle < 4 && Date.now() - start < 8 * 60_000;) {
-      const some = waiting(); if (!some.length) { idle++; await pause(1); continue; } idle = 0;
+    for (let last = Date.now(); Date.now() - last < IDLE * 1000;) {
+      if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break; const some = waiting(); if (!some.length) {
+        // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
+        if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
+        await pause(.4); continue;
+      } bare = false; if (++opened > 25 || holds() > 5) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page))) await shared(PORT);
       const round = rounds(some)[0], said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url); await ab('open', round.url);
-        const mission = /\/one\/?\?/.test(round.url), opened = Date.now();
-        if (mission) { const is = await uncovered(ab, 100); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 100 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
-        all(`open after ${((Date.now() - opened) / 1000).toFixed(0)} s: ${round.url}`);
+        const mission = /\/one\/?\?/.test(round.url), from = Date.now();
+        if (mission) { const is = await uncovered(ab, 60); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 60 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
+        all(`open after ${((Date.now() - from) / 1000).toFixed(0)} s: ${round.url}`);
         for (const s of round.steps) {
+          if (Date.now() - from > 100_000) throw new Error('over 100 s: others wait. Ask for one place and one look at a time');
           if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(s.how); }
           else if (s.what === 'wait') await pause(s.how); else if (s.what === 'press') await ab('press', s.how);
           else if (s.what === 'js') said[s.for].push(await ab('eval', s.how));
@@ -132,6 +171,7 @@ async function take() {
         ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); }
+      last = Date.now(); await ab('fresh');
     }
   } finally { await ab('close').catch(() => ''); if (read(taker)?.pid === process.pid) rmSync(taker, { force: true }); }
 }
@@ -151,7 +191,7 @@ async function ask(words) {
       // (only one starts the run: the file is made whole or not at all)
       rmSync(taker, { force: true });
       try { writeFileSync(taker, JSON.stringify({ pid: process.pid }), { flag: 'wx' }); } catch { await pause(1); continue; }
-      tries++; const run = spawn(process.execPath, [join(ROOT, 'tools/timing.mjs'), '--busy', '--label', `${mark}: stills for everybody, 3 min`, '--', process.execPath, import.meta.filename, '--take'], { cwd: ROOT, stdio: 'ignore', detached: true });
+      tries++; const run = /* (not through the timing lock: a run that stays would keep every timing out) */ spawn('/usr/bin/python3', ['-I', join(ROOT, 'tools/ship/room.py'), 'run', '--gb', '4', '--kind', 'pages', '--what', 'stills for everybody, kept open', '--', process.execPath, import.meta.filename, '--take'], { cwd: ROOT, stdio: 'ignore', detached: true, env: { ...process.env, L16: undefined, ROOM_PLACE: undefined, AGENT_BROWSER_IDLE_TIMEOUT_MS: '1200000' } });
       write(taker, { pid: run.pid }); run.unref();
     }
     if (Date.now() - told > 60_000) { told = Date.now(); const now = read(taker); console.log(now?.in ? 'The run is at it.' : `Waiting for its place in the line: ${waiting().length} wishes so far. No need to start anything else.`); }
@@ -159,4 +199,4 @@ async function ask(words) {
   }
 }
 
-if (import.meta.main) await (process.argv[2] === '--take' ? take() : ask(process.argv.slice(2)));
+if (import.meta.main) await (process.argv[2] === '--take' ? take().then(() => process.exit(0)) : ask(process.argv.slice(2)));

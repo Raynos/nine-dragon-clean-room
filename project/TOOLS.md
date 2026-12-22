@@ -36,7 +36,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Type checks do not wait in the line:** `node tools/types.mjs src/kit/house.ts tests/kit` checks the
   whole working tree in about 5 seconds, one check at a time for all who ask, and prints the faults
   in your files and folders; a check begun after your last change answers at once. Not
-  `npx tsc` through the line. For your files alone on a clean main: `node tools/try.mjs <your files>`.
+  `npx tsc` through the line. For your files alone on a clean main: `node tools/try.mjs <your files>`; what has
+  passed once is answered at once.
 - **One short test file does not wait either:** `node tools/test.mjs tests/kit/house.test.ts` runs at
   once, three such at a time, when it took under 20 seconds the last time (or never ran) and needs
   no browser. `--minutes` and options after `--` do not matter. After a minute it is ended there, and
@@ -48,10 +49,13 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **For a true picture rate ask for 60:** agent-browser may be set to draw 30 pictures a second at most
   (`window.__agentFpsCap` in the page says so). 33 ms between pictures is then that limit, not the page.
   Set `AGENT_BROWSER_INIT_SCRIPTS` to the script for 60, for that measurement only.
-- **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
-  puts your wish down and ends when the picture is there. The first to come starts one run for all, and
-  wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2 (missions 2 to 6 share one run). Steps
-  (`go`, `press`, `js`, `view`) are in the head of the file.
+- **One browser for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
+  puts your wish down and ends when the picture is there. One browser stays open for all missions, stands
+  before everybody in the line, and takes the wishes one after another. A picture is 1280x720 unless
+  `view=` says otherwise, and a wish has 100 s. Wishes for the same page share one opening of it. Steps (`go`, `press`, `js`, `view`) are in
+  the head of the file.
+- **Three page runs at once, three minutes each:** a fourth waits while others go past it, and after three
+  minutes a page run is ended, with a line in its own output. More at once only crawl.
 - **One page server for everybody:** `http://localhost:47353`, the working tree as it is, without live
   reload. `node tools/pages.mjs` says so, and starts it if it does not run; it ends by itself after
   half an hour without a question. A server of your own only for another commit or for files outside
