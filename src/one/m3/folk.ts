@@ -41,7 +41,7 @@ export const ROLES = {
 } satisfies Record<string, GangRole>;
 export type Who = keyof typeof ROLES;
 /** whose finished head is whose (src/faces/heads). The skin tones above are theirs, for the hands */
-const HEADS: Partial<Record<Who, string>> = { kang: 'kang', yun: 'yun', peng: 'tea-seller', mother: 'carrier', big: 'watchman', right: 'cook' };
+const HEADS: Partial<Record<Who, string>> = { kang: 'kang', yun: 'yun', peng: 'tea-seller', mother: 'carrier', father: 'father', big: 'watchman', right: 'cook' };
 
 // ---------------------------------------------------------------- what Kang has in his hands
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 }), CLOTH = new THREE.MeshStandardNodeMaterial({ color: 0x0d0d10, roughness: 0.8 }), CANE = new THREE.MeshStandardNodeMaterial({ color: 0x3a2417, roughness: 0.55 });
