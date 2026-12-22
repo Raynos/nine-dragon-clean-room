@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Dash, medalOf, nextOf } from '../../src/life/dash';
+import { Dash, IDLE, medalOf, nextOf } from '../../src/life/dash';
 import { CodePad } from '../../src/move/climb-bot';
 import { hooksOf, leads } from '../../src/life/race-posts';
 import { COURSE, RACE, STANDS } from '../../src/one/m3/roof-race';
@@ -30,6 +30,11 @@ describe('the race over the stair street', () => {
       }
     }
     leads(RACE, null); expect(hooksOf(RACE).some((q) => q.first)).toBe(false);
+  });
+  it('is over by itself when he does something else for half a minute, before the first hoop and after it', () => {
+    const go = (): Dash => new Dash(COURSE, racesPart.fresh(), new Earner(personPart.fresh()), new Clock({ t: 0, seed: 1 } as never)), away = { x: 0, y: -2, z: 6 }, d = go(), e = go();
+    d.tick(IDLE - 1, away); expect(d.left).toBe(false); d.tick(2, away); expect(d.left).toBe(true); expect(d.over).toBeNull();
+    const a = COURSE.gates[0]!; e.tick(20, { ...a.at, y: a.at.y - 0.95 }); e.tick(20, away); expect(e.left).toBe(false); e.tick(11, away); expect(e.left).toBe(true);
   });
   it('goes on when he flies past a hoop, and takes three seconds for it', () => {
     const d = new Dash(COURSE, racesPart.fresh(), new Earner(personPart.fresh()), new Clock({ t: 0, seed: 1 } as never)), [a, b, c] = COURSE.gates; d.tick(0.1, { ...a!.at, y: a!.at.y - 0.95 });

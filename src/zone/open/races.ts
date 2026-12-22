@@ -24,7 +24,10 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
   const { course: COURSE, stands: STANDS, prize } = r, ID = `race ${COURSE.id}`;
   const { game, visit, mmo, haul } = o, saved = visit.file.hero.get(racesPart), clock = new DashClock(), start = COURSE.start, place = o.fight.place as Place, look = raceLook(r); putUp(place, r); game.scene.add(look.group);
   const hoops = new Hoops(COURSE.gates.map((g): HoopAt => (g.flown ? { at: g.at, yaw: g.yaw, wide: WIDE * 1.3, wire: 4.6 } : { at: g.at, yaw: g.yaw, wide: WIDE, foot: g.at.y - STANDS }))); game.scene.add(hoops.group); hoops.show(null);
-  let dash: Dash | null = null, shown = -1, /** s that a missed hoop is still said */ miss = 0;
+  let dash: Dash | null = null, shown = -1, blows = 0, /** s that a missed hoop is still said */ miss = 0;
+  // (a fight and a race don't go together: he needs his enemies' names and health in the picture)
+  o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
+  const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const marks = (): void => {
     const best = saved.best[COURSE.id], medal = medalOf(COURSE, best), all: Mark[] = [{ id: ID, kind: 'activity', at: start, name: medal ? `${COURSE.name}: ${NAMES[medal]}, ${secs(best!)} s` : COURSE.name, done: medal === 'gold' }];
     if (dash?.gate) all.push({ id: `${ID}.next`, kind: 'goal', at: dash.gate.at, name: `Hoop ${dash.next + 1}`, rim: true, over: null }); shows(ID, all);
@@ -34,7 +37,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
     const playing: Playing = {
       hands: 'all', stop() { place.setDraft(ID, null); clock.hide(); dash = null; hoops.show(null); leads(r, null); look.next(null); marks(); },
       tick(dt) {
-        if (stops || d.left) return 'lost'; if (d.over) { rest += dt; return rest > REST ? 'done' : 'on'; }
+        if (stops) return 'lost'; if (d.left) return off('Too long without a hoop. The race is off.'); if (blows && !d.over) return off('You are in a fight. The race is off.'); if (d.over) { rest += dt; return rest > REST ? 'done' : 'on'; }
         const at = game.hero.pos; still = Math.hypot(at.x - was.x, at.y - was.y, at.z - was.z) < 0.4 ? still + dt : 0; if (!still) was = { ...at };
         const came = d.tick(dt, at); if (came) { game.sound(d.over ? 'gong' : came === 'miss' ? 'dry_fire' : 'bell'); miss = came === 'miss' ? 2 : 0; if (d.over) o.soon(); }
         miss = Math.max(0, miss - dt); return 'on';
@@ -43,7 +46,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
     };
     let again = false;
     if (!o.plays(playing, () => { if (d.over) result(d.over, d); else if (again) race(); })) return;
-    dash = d; shown = -1; place.setDraft(ID, r.air ?? null); game.put({ at: start, facing: COURSE.facing }); clock.begins(d); marks();
+    dash = d; shown = -1; blows = 0; place.setDraft(ID, r.air ?? null); game.put({ at: start, facing: COURSE.facing }); clock.begins(d); marks();
   };
   const result = (r: DashEnd, d: Dash): void => {
     if (r.xp || r.coins) haul.gives({ xp: r.xp, coins: r.coins }, 'race');

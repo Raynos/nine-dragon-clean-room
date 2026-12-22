@@ -17,8 +17,8 @@ export interface DashEnd { time: number; medal: Medal | null; /** his best befor
 const OFF = 0.6;
 /** a hoop he flew past costs this (s), and so far behind it he has missed it (m) */
 export const MISS = 3; const PAST = 2.5;
-/** and after so many times the bronze time it is over by itself */
-const LONG = 4;
+/** so long without a hoop (s), and he does something else: it is over by itself */
+export const IDLE = 30;
 const PRIZE = guesses.coins.race;
 /** (his middle, not his feet) */
 const MIDDLE = 0.95;
@@ -27,7 +27,7 @@ export const medalOf = (d: DashData, time: number | undefined): Medal | null => 
 export const nextOf = (d: DashData, time: number | undefined): { medal: Medal; time: number } | null => { const m = MEDALS.find((x) => time === undefined || time > d.medals[x]); return m ? { medal: m, time: d.medals[m] } : null; };
 
 export class Dash {
-  t = 0; next = 0; missed = 0; over: DashEnd | null = null; going = false; /** he has stopped, or taken far too long: no time */ left = false;
+  t = 0; next = 0; missed = 0; over: DashEnd | null = null; going = false; /** he has done something else for too long: no time */ left = false;
   /** when he came to each gate (s) */ readonly splits: number[] = []; private readonly had: readonly number[];
   constructor(readonly data: DashData, private readonly saved: Races, private readonly earner: Earner, private readonly clock: Clock) { this.had = saved.splits[data.id] ?? []; }
   /** s behind his own best at the last gate, below nought ahead of it; null: there is no best yet */
@@ -39,7 +39,7 @@ export class Dash {
     if (!this.going) { if (Math.hypot(feet.x - data.start.x, feet.y - data.start.y, feet.z - data.start.z) < OFF) return null; this.going = true; }
     this.t += dt; const g = this.gate!;
     const x = feet.x - g.at.x, z = feet.z - g.at.z, is = Math.hypot(x, feet.y + MIDDLE - g.at.y, z) <= g.r, missed = !is && !!g.flown && x * Math.sin(g.yaw) + z * Math.cos(g.yaw) > PAST;
-    if (!is && !missed) { if (this.t > data.medals.bronze * LONG) this.left = true; return null; }
+    if (!is && !missed) { if (this.t - (this.splits.at(-1) ?? 0) > IDLE) this.left = true; return null; }
     if (missed) { this.t += MISS; this.missed++; }
     this.splits.push(this.t); this.next++; if (this.next === data.gates.length) this.ends(); return missed ? 'miss' : 'gate';
   }
