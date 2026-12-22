@@ -10,7 +10,7 @@ than the carrier is thick (half a metre at least). Some part, not the middle: a 
 Slabs that lie on beams do not count as a load: every floor does that.
 CUT. A span, that is a bridge or anything longer than 6 m: 2 m whole at each end (a sixth of a short one), so that no hinge lies on two blocks, and 3 m or finer between. The bridges found that the answer no longer changes from there on.
 A shorter piece: four blocks along its length. A floor is cut both ways, across its shorter side no narrower than it is thick. What is finer already stays.
-BEARINGS. No cut under or over a bearing (the coordinator, 22 December): where a beam, stair or bridge lies on the piece, or where the piece itself is held up. The cut goes to the edge of the bearing. A bearing wider than 3 m can't be
+BEARINGS. No cut under or over a bearing (the coordinator, 22 December): where a beam, stair or bridge lies on the piece, or where the piece itself is held up. The cut goes to the edge of the bearing. A bearing wider than 4.5 m can't be
 spared in a long piece; a short stout one (under four times as long as thick) is then left whole there. Walls, houses and the feet of halls are no bearings: a wall that stands only because no cut lies under it is what the moved cuts are to find.
 MOVED. by=.5 moves the cuts of spans by half a block, coarse (the tester's own blocks, four at least) or fine (3 m).
 A pin over several blocks holds like a clamp, which is kinder than the truth. A carrier whose pins the cut would turn into clamps gets the unmoved fine cut, and if that clamps too its own, and is named."""
@@ -19,7 +19,7 @@ import json, math, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True
 CARRY, LOAD, N = ('slab', 'beam', 'stair', 'bridge', 'truss'), ('column', 'wall', 'retaining', 'shell', 'foundation', 'beam', 'stair', 'bridge', 'truss'), 4
-LONG, FINE, END, LEAST = 6., 3., 2., .3      # metres: from where a piece is a span, the longest block in one, the whole ends, the shortest block
+LONG, FINE, END, LEAST, WIDE = 6., 3., 2., .3, 4.5      # metres: from where a piece is a span, the longest block in one, the whole ends, the shortest block, the widest bearing that is spared in a span
 
 
 def touches(c):
@@ -72,7 +72,7 @@ def edges(L, how, by, bear, stout):
     """where one side of a piece is cut, from 0 to L. how: 'fine', or a number of equal blocks"""
     if how == 'fine': e = min(END, L/6); n = max(1, math.ceil((L-2*e)/FINE-1e-9)); w = (L-2*e)/n; cuts = [e]+[e+(j+by)*w for j in range(n) if j+by > 0]+[L-e]
     else: cuts = [(j+by)*L/how for j in range(how) if j+by > 0]
-    spare = [(lo, hi) for lo, hi in bear if hi-lo <= FINE or stout]; under = lambda x: next(((lo, hi) for lo, hi in spare if lo-.01 < x < hi+.01), None); new = []
+    spare = [(lo, hi) for lo, hi in bear if hi-lo <= WIDE or stout]; under = lambda x: next(((lo, hi) for lo, hi in spare if lo-.01 < x < hi+.01), None); new = []
     for x in cuts:
         for _ in range(3):      # to the nearer edge of the bearing; if another bearing begins there, on
             b = under(x)
@@ -149,6 +149,7 @@ def check():
     d = case(0., long=24.); q = f(d); ask('a span gets 2 m whole at each end and 3 m or finer between', long_(d), [2.]+[2.86]*7+[2.]); ask('   and is named as one', q['spans'], ['deck'])
     d = case(0., long=24.); f(d, by=.5); ask('   moved by half', long_(d), [2., 1.43]+[2.86]*6+[1.43, 2.]); d = case(0., long=24.); f(d, by=.5, fine=False); ask('   moved coarse: the tester\'s own four blocks of 6 m, by half', long_(d), [3., 6., 6., 6., 3.])
     d = case(4.86, long=24., on='beam', size=(.8, .5, 3.)); f(d); L = np.cumsum(long_(d)); ask('no cut under a beam that lies on it, between 16.46 and 17.26 m', [x for x in L if 16.4 < x < 17.3], []); ask('   and no block has become longer than that costs', max(long_(d)) < 3.5, True)
+    d = case(0., long=24.); [q.update(size=[8., 4., .6]) for q in d['pieces'] if q['id'].startswith('leg')]; f(d); ask('nor over a leg that holds it for 4.3 m, as the railway\'s do', [x for x in np.cumsum(long_(d))[:-1] if x < 4.3 or x > 19.7], [])
     d = case(4.86, long=24., on='wall', size=(.8, .5, 3.)); f(d); L = np.cumsum(long_(d)); ask('but a wall is no bearing: the cut at 16.29 m, moved to 16.29+1.43, still runs where it runs', bool(any(abs(x-16.29) < .02 for x in L)), True)
     d = case(0., long=5., thick=1.8, wide=2., on='truss', size=(4.8, 1., 12.)); d['pieces'][-1].update(yaw=0); q = f(d); ask('a stout seat under the whole width of a bridge stays whole', long_(d), [5.])
     def turned(d):      # the whole case along the other axis, as the railway's cross beams and seats lie
