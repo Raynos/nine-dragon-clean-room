@@ -14,7 +14,6 @@ on:
       - 'index.html'
       - 'pages/**'
       - 'story/**'
-      - 'tests/**'
       - 'project/looks.json'
       - 'project/looks/**'
       - 'vite.pages.config.ts'
@@ -41,21 +40,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Nothing is published unless this passes: types, and every test that does not need the old city.
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: node tools/green.mjs --here
-
   build:
     # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
     # and tools/site.mjs then refuses to publish.
@@ -70,14 +54,24 @@ jobs:
           node-version: 24.24.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The old game is the same every time. site.mjs still compares it with its fingerprints.
+      - uses: actions/cache@v4
+        with:
+          path: .vite/frozen
+          key: dead-drop-${{ hashFiles('tools/dead-drop.ts') }}
       - run: node tools/site.mjs dist-site
       - run: node tools/films.mjs dist-site/next/films
+      # What holds back publishing: the types, the site's own tests, and every page opened in Chrome.
+      # The full tests run beside this in tests.yml, and do not hold it back.
+      - run: npx tsc --noEmit
+      - run: npx vitest run tests/site.test.ts tests/tools/looks.test.ts
+      - run: node tools/open-pages.mjs dist-site/next
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-site
 
   deploy:
-    needs: [check, build]
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
