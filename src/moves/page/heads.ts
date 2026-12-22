@@ -14,6 +14,25 @@ const all = (m: Moves) => m.fight.foes.map((f) => f.mind as unknown as Person);
 /** it goes home only if he is still standing there */
 const there = (p: Person, reach: number) => p.to.d < reach && !p.f.fight.fighter.safe;
 
+/** Out of a light cut by one long step, where anybody can see it, and what he has in his hands comes after it: cutting on costs something */
+const backs = (p: Person): boolean => {
+  if (p.bare > 0 || p.f.st === 'air') return false;
+  if (p.run) return true;
+  const { x, z } = p.to, c = p.f.chest, [ax, az] = ([[-x, -z], [-z, x], [z, -x]] as const).find(([u, v]) => !p.f.fight.phys.cast(c.x, c.y, c.z, u, 0, v, 2)) ?? [-x, -z];
+  p.run = { x: (ax * 1.4) / 0.2, z: (az * 1.4) / 0.2, left: 0.2 }; p.wants = 'slash';
+  p.f.fight.emit({ type: 'slipped', foe: p.f });
+  return true;
+};
+/** That blow. And a line round him does not make him helpless: he turns inside the pull, comes down on his feet with his face to it, and strikes */
+const answers = (p: Person): void => {
+  const { f, b } = p;
+  if (f.hookRest > 0 && f.st === 'air') { p.pulled = true; p.wants = 'slash'; }
+  if (p.pulled) { f.facing = p.to.yaw; if (f.grounded && f.st !== 'air') { p.pulled = false; b.enter('fight'); } }
+  if (f.act?.a.id === 'slash') p.wants = null;
+  else if (p.wants && !p.run && !f.act && f.st === 'fight') { b.rest('slash', 0); b.ask('slash', { blind: true, far: true }); }
+};
+const ANSWER = cut({ name: 'His answer', wind: 0.5, recover: 0.45, chained: true, from: [0, 9], reach: 3.1, knock: 4 });
+
 export const HEADS: Record<string, (m: Moves) => OwnKind> = {
   /** once all the way round, and whoever is near goes back */
   yoke: (m) => person(m, 'Luk', [cut({ id: 'slam', from: [0, 3], wind: 0.9, recover: 1.3, reach: 3, arc: 360, heavy: true, knock: 9 })], { takes: 2, shows: 1, covers: (p) => !p.f.act?.tell.struck, strike(p) { p.times++; } }),
@@ -59,7 +78,9 @@ const struck = new WeakMap<Moves, { t: number; who: Set<Person> }>();
 export const WALL = 4;
 /** One of the shield wall. They come round him, and each holds the next one up: struck one or two at a time, nobody moves. All of them at once, and there is no wall */
 const wall = (i: number) => (m: Moves): OwnKind => person(m, 'A shield wall', [cut({ wind: 0.9, recover: 0.6, cd: 3.4 + i * 0.4, from: [0, 2.6], mul: 0.4 })], { stays: true, takes: 1, sure: true,
-  covers(p) {
+  covers(p, b) {
+    // (it takes a blow with weight in it. What falls on them from above falls on what they hold up)
+    if (b.drop || !b.heavy) return true;
     let s = struck.get(m);
     if (!s || m.fight.time - s.t > 0.2) struck.set(m, s = { t: m.fight.time, who: new Set() });
     s.who.add(p);
@@ -87,14 +108,15 @@ export const TAKERS: Record<string, (m: Moves) => OwnKind> = {
   wedge: (m) => person(m, 'A loader', [cut({ id: 'slam', wind: 0.8, recover: 0.35, cd: 0.9, heavy: true, knock: 8 })], { stays: true, takes: 3, sure: true, covers: (p) => p.bare <= 0 && doing(m) !== 'wedge' }),
   /** he comes in until there is no room to swing, and leans on him with a tray before his chest */
   short: (m) => person(m, 'A man with a tray', [cut({ id: 'shove', from: [0, 1.4], wind: 0.9, recover: 0.4, cd: 1.6, reach: 1.7, arc: 140, heavy: true, knock: 7 })], { takes: 2, sure: true, covers: (p) => p.bare <= 0 }, { keep: 0.85, speed: 4.4 }),
-  /** no blade goes through what he carries; a thing with a man's arm behind it does */
-  toss: (m) => person(m, 'A man with a mattress', [cut({ wind: 0.8, recover: 0.5, cd: 2.6 })], { stays: true, takes: 2, sure: true, covers: (_p, b) => !b.bolt }),
+  /** no blade goes through what he carries, nor a bottle that has only bounced off one; a bottle with a man's arm behind it does */
+  toss: (m) => person(m, 'A man with a mattress', [cut({ wind: 0.8, recover: 0.5, cd: 2.6 })], { stays: true, takes: 2, sure: true, covers: (p, b) => !(b.bolt && p.bare > 0) }),
   /** plate from his neck to his knees, and slow */
   joint: (m) => person(m, 'A man in plate', [cut({ id: 'slam', wind: 0.9, recover: 0.8, cd: 0.8, heavy: true, knock: 8 })], { takes: 2, sure: true, covers: (p) => p.bare <= 0 }),
-  /** a hook that goes round at the height of his shins. While it is on its way back, and no longer, he is open */
-  'half-step': (m) => person(m, 'A man with a boat hook', [cut({ id: 'chop', low: true, wind: 0.75, recover: 0.42, cd: 0.7, heavy: true, reach: 3.1, arc: 170, knock: 9 })], { stays: true, takes: 2, sure: true, covers: (p) => !p.f.act?.tell.struck }),
-  /** he strikes at nobody, until somebody lifts his arm for a heavy blow */
-  swerve: (m) => person(m, 'A man who waits', [cut({ id: 'lunge', from: [9, 10], wind: 0.35, recover: 0.3, cd: 0.3, heavy: true, reach: 3.4, arc: 50, knock: 8 })], { takes: 2, sure: true, covers: (p, b) => p.bare <= 0 && p.front(b, 1.9), tick(p) {
+  /** a hook that goes round at the height of his shins. Out of a cut he steps back, a heavy one he takes on the shaft, and then it is his turn. Only somebody who has not gone away from the hook gets to him before he is back */
+  'half-step': (m) => person(m, 'A man with a boat hook', [cut({ id: 'chop', low: true, wind: 0.75, recover: 0.42, cd: 0.7, heavy: true, reach: 3.1, arc: 170, knock: 9 }), ANSWER], { takes: 2, sure: true, covers: (p) => p.bare <= 0, slips: backs, tick: answers }),
+  /** he strikes at nobody, until somebody lifts his arm for a heavy blow, or a line round him */
+  swerve: (m) => person(m, 'A man who waits', [cut({ id: 'lunge', from: [9, 10], wind: 0.35, recover: 0.3, cd: 0.3, heavy: true, reach: 3.4, arc: 50, knock: 8 }), ANSWER], { takes: 2, sure: true, covers: (p, b) => p.bare <= 0 && p.front(b, 1.9), tick(p) {
+    answers(p);
     const a = m.fight.fighter.act;
     if (p.f.st === 'fight' && !p.f.act && a?.move.heavy && a.t < a.move.wind && p.to.d < 3.6) p.b.ask('lunge', { far: true });
   } }),

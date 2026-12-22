@@ -1,9 +1,10 @@
 // Who stands on the lessons' practice ground. Each lesson has two: a stand-in for the boss who teaches it, and does it to him
 // first; and somebody after that whom nothing else gets past. The real bosses are other rows' (P7 to P13); of them only the
-// one thing is here that the lesson is about. None of them dies: beaten, they step out of it.
+// one thing is here that the lesson is about. None of them dies: beaten, they stay down.
 import { angDiff } from '../../core/rng';
 import type { Attack } from '../../foes/data';
 import type { Blow, Foe } from '../../foes/foe';
+import { FOES } from '../../foes/data';
 import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../../foes/mind';
 import type { Moves } from '../moves';
 
@@ -48,7 +49,12 @@ export class Person implements Mind {
   get bare(): number { return this.bareTo - this.f.fight.time; }
   bared(secs: number): void { this.bareTo = this.f.fight.time + secs; }
   /** up he goes, whatever he weighs */
-  lifted(): void { const { x, z } = this.to; this.bared(1.3); this.b.shove(-x * 1.4, -z * 1.4, 6.5); }
+  lifted(): void { const { x, z } = this.to; this.bared(1.3); this.b.drop(); this.b.enter('air'); this.b.shove(-x * 1.4, -z * 1.4, 6.5); this.up = true; }
+  /** ... and comes down on his back, not on his feet */
+  private up = false;
+  land(): void { if (!this.up) return; this.up = false; if (this.f.st === 'air') this.b.enter('down'); }
+  /** the blow he owes for the last one, and whether a line is bringing him over */
+  wants: string | null = null; pulled = false;
   /** when a blow last met his sword */
   metAt = -9;
   before: Act | null = null;
@@ -83,12 +89,18 @@ export class Person implements Mind {
     this.way.met?.(this, b);
     return { amount: 0, poise: 0, knock: 0, blocked: true };
   }
-  struck(_b: Blow, blocked: boolean): void { if (!blocked && this.times >= (this.way.shows ?? 0) && ++this.taken >= this.way.takes && !this.f.yielded) quits(this.f); }
+  struck(_b: Blow, blocked: boolean): void {
+    if (blocked || this.times < (this.way.shows ?? 0) || ++this.taken < this.way.takes || this.f.yielded) return;
+    // (who lies there already does not fall down again)
+    const { f } = this, lay = f.st === 'down' ? f.stT : 0;
+    quits(f); f.stT = lay;
+  }
   /** which blow of his was the last to go */
   went = '';
   parried(): void { this.way.parried?.(this); }
   last(): boolean { quits(this.f); return true; }
-  out(): void { this.b.face(this.hero, 4); this.look.stance = this.f.stT < 2 ? 'bow' : 'stand'; this.b.move(); }
+  /** beaten, he stays where he fell: on his feet again he would look as if he had not lost */
+  out(): void { this.f.stT = Math.min(this.f.stT, FOES.down - 0.6); this.b.move(); }
 }
 export const person = (m: Moves, name: string, attacks: Attack[], way: Way, o: Partial<OwnKind> = {}): OwnKind => ({
   id: 'lesson', family: 'gang', name, zh: '', levels: [1, 20], outline: '', asks: '', hp: 600, speed: 3, keep: 2, poise: 60, // (he stops when he has shown it and been cut for it, and not because he has bled enough)

@@ -78,7 +78,7 @@ export class Toss implements Art {
     const s = o.shot, yaw = p.stick!, foe = this.m.pick(0, TOSS.far, yaw, TOSS.aim), c = foe?.chest, d = c ? { x: c.x - s.p.x, y: c.y - s.p.y, z: c.z - s.p.z } : { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) }, l = Math.hypot(d.x, d.y, d.z) || 1;
     s.d = { x: d.x / l, y: d.y / l, z: d.z / l }; s.speed = TOSS.speed; s.far = s.went + TOSS.far;
     const flat = Math.hypot(d.x, d.z) || 1;
-    s.onFoe = (f, at) => { fight.fighter.land(f, { weapon: 'crossbow', move: 'tossed', base: WEAPONS.jian.base, mul: 2.6, poise: 5, knock: 5, heavy: true, stop: 7, dx: d.x / flat, dz: d.z / flat, at }); mindOf(f).bared?.(0.8); };
+    s.onFoe = (f, at) => { mindOf(f).bared?.(0.8); fight.fighter.land(f, { weapon: 'crossbow', move: 'tossed', base: WEAPONS.jian.base, mul: 2.6, poise: 5, knock: 5, heavy: true, stop: 7, dx: d.x / flat, dz: d.z / flat, at }); };
     fight.fighter.parrying = 0; this.m.swing(TOSS.move, yaw);
     for (const f of fight.foes) fight.fighter.act!.hit.add(f);
     this.m.did('toss', foe);
@@ -120,12 +120,16 @@ export class HalfStep implements Art {
   constructor(private readonly m: Moves) { this.round = new Round(m); }
   get busy(): boolean { return this.round.busy; }
   private get blow(): Tell | null { return this.m.coming((t, left) => left > 0 && left < HALF.before && t.attack.strike !== 'shot' && this.m.to(t.foe).d < HALF.near); }
-  chance(): boolean { return this.m.ready && this.blow !== null; }
+  /** (out of a cut of his own as well, but for the part of it that he cannot take back) */
+  private get free(): boolean {
+    const { hero: h, fighter: f } = this.m.fight, a = f.act;
+    return f.alive && h.st === 'move' && h.grounded && !f.floored && !f.plunge && !f.paired && h.stamina >= h.dodgeCost / 2 && !(a?.move.commit && a.t >= a.move.commit[0] && a.t < a.move.commit[1]);
+  }
+  chance(): boolean { return this.free && this.blow !== null; }
   hands(p: Press): void {
     if (this.round.busy) return this.round.hands();
-    const { fight } = this.m, { hero: h, fighter: f } = fight, a = f.act;
-    if (!this.m.knows.does('half-step') || !f.alive || h.st !== 'move' || !h.grounded || f.floored || f.plunge || f.paired || h.stamina < h.dodgeCost / 2) return;
-    if (a?.move.commit && a.t >= a.move.commit[0] && a.t < a.move.commit[1]) return;
+    const { hero: h } = this.m.fight;
+    if (!this.m.knows.does('half-step') || !this.free) return;
     const tell = this.blow, by = tell && this.round.way(tell.foe, HALF.step, p.stick);
     if (!tell || by === null || !this.m.pressed(p.c, 'dodge')) return;
     h.stamina -= h.dodgeCost / 2;

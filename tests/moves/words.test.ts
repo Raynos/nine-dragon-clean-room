@@ -25,11 +25,11 @@ it('and those of the second forms and the finishers', () => {
   expect(Object.keys(FORM_LINES).sort()).toEqual(BOOK.forms.map((f) => f.id).filter((id) => id !== 'sink').sort());
   for (const l of Object.values(FORM_LINES)) { expect(wrong((on) => words(l.next, on, USUAL))).toEqual([]); for (const on of DEVICES) for (const w of l.ways) expect(press(w, on, USUAL).caps.join()).not.toBe(''); }
 });
-it('and what the game says, once, after six seconds', async () => {
+it('and what the game says, once, of every lesson, second form and finisher', async () => {
   const g = await ground(knowing()), m = new Moves(g.fight, knowing());
   let on: Device = 'desktop';
   const hints = moveHints(m, () => ({ on, keys: USUAL }));
-  expect(hints).toHaveLength(12);
+  expect(hints.map((h) => h.id).sort()).toEqual([...BOOK.lessons, ...BOOK.forms].map((l) => l.id).filter((id) => id !== 'sink').sort());
   for (const h of hints) expect(wrong((d) => { on = d; return h.say; }), h.id).toEqual([]);
 });
 it('with his own keys, if he has changed them', () => {

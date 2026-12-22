@@ -24,8 +24,9 @@ const dragged = drags(fight, hints);       // both from src/moves/hints.ts
 - **In the middle of a fight** (Lady Sung and Siu are beaten with their own lesson):
   `school.teach('false-cut')`. Doing the step afterwards changes nothing.
 - **A district's head:** `headFight(fight, visit, foe, id)` in `src/zone/heads.ts`.
-- **The button** is shown by the hints: after six seconds in which he could have used it, once
-  in his life. Say nothing else about it. The line at the foot of `/moves/` is for that page only.
+- **The button** is shown by the hints: after six seconds in which he could have used it, or at
+  the next chance once he has been hit twice where it would have spared him that. Once in his
+  life, for second forms and finishers too. Say nothing else about it. The line at the foot of `/moves/` is for that page only.
 
 ## What comes back
 
@@ -116,12 +117,19 @@ On the page: `?lesson=yoke&part=next`. The people are in `src/moves/page/heads.t
 Two more things in the mind: `bared(s)`, nothing guards them for so long, and `lifted()`, the
 Rise has them off the floor. Without `bared`, somebody with a mind of their own still guards.
 
+**Nobody is safe for no reason.** What does not work on somebody is answered, where he can see
+it. The man with the boat hook steps back out of a cut, takes a heavy blow on the shaft, and
+strikes back half a second later. The man who waits turns inside the hook's pull and strikes.
+Who is beaten stays where he fell, the head himself included.
+
 ## How to know that it works
 
 `tests/moves/needs.test.ts` puts six players into each lesson: one who has the move and uses it,
 the same hands without it, one who fights well and never uses it, two who only step out of every
 blow (one always to his right, one to his left) and cut, and one who mashes. The first must win, and the others must need twice as long at least. If a move makes no difference, change
-what the other one does, not the numbers.
+what the other one does, not the numbers. `forms-needs.test.ts` plays fifteen more ways against
+the second forms and the finishers, none of them with a pause for breath: a new way that somebody
+finds goes into its list, `WAYS`.
 
 That is about one blow of Zhen's at a time. That a whole duel can be won with parry and dodge
 alone is promised by the plan and proven by P21, which waits for P5. It is not proven here.

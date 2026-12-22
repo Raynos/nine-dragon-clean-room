@@ -8,7 +8,7 @@ import { Climber } from '../src/move/climber';
 import { buildClimbYard, type Yard } from '../src/move/yard';
 import { BOOK } from '../src/moves/school';
 import { swordHints } from '../src/play/sword-hints';
-import { FIND, Hints, STANDS, toldOn, type Hint } from '../src/play/hints';
+import { FAILS, FIND, Hints, STANDS, toldOn, type Hint } from '../src/play/hints';
 import { car } from './move/deck-rig';
 
 const shelf = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
@@ -23,6 +23,14 @@ describe('when a prompt comes', () => {
     for (let i = 0; i < 60 * (STANDS + 1); i++) h.tick(1 / 60);
     expect(h.now).toBe(null); expect(until(h, 60)).toBe(-1);
     expect(until(new Hints([one()], toldOn(s)), 60)).toBe(-1);
+  });
+  it('at once when he has failed twice where it would have helped, and that was the once', () => {
+    const s = shelf(); let fails = 0, near = true; const h = new Hints([one({ fails: () => fails, can: () => near })], toldOn(s));
+    expect(until(h, 1)).toBe(-1); fails = FAILS - 1; expect(until(h, 1)).toBe(-1);
+    near = false; fails = FAILS; expect(until(h, 3)).toBe(-1); // (not before there is a chance for it)
+    near = true; expect(until(h, 1)).toBeLessThan(0.3); expect(until(h, 1)).toBeGreaterThan(0);
+    near = false; for (let i = 0; i < 60 * (STANDS + 1); i++) h.tick(1 / 60);
+    near = true; fails = 9; expect(h.now).toBe(null); expect(until(h, 60)).toBe(-1); expect(until(new Hints([one({ fails: () => 9 })], toldOn(s)), 60)).toBe(-1);
   });
   it('not at all once he has found it, now or the last time he played', () => {
     const s = shelf(); let did = false; const h = new Hints([one({ did: () => did })], toldOn(s));

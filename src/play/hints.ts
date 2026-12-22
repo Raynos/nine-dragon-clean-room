@@ -1,9 +1,11 @@
 // When a button is shown to him. Only when he has stood for six seconds where a move would help and has not found it, and
 // never twice: what he was shown, or found by himself, is kept in his save (School.shown). One at a time.
+// There is a second way in, for the lessons of the sword: who has been hit twice where the move would have spared him it is
+// shown the button at the next chance, without the six seconds. That is the once as well.
 import type { WayId } from '../core/sheet';
 
 /** seconds he is left to find it; how long he may be out of that place before they begin again; the longest it stands; the quiet after one */
-export const FIND = 6, FORGET = 3, STANDS = 12, QUIET = 3;
+export const FIND = 6, FORGET = 3, STANDS = 12, QUIET = 3, FAILS = 2;
 
 export interface Hint {
   id: string;
@@ -17,6 +19,8 @@ export interface Hint {
   brief?: true;
   /** has he just done it? Asked every tick */
   did: () => boolean;
+  /** how often he has come off badly where it would have helped. After `FAILS` of these he need not wait for the six seconds */
+  fails?: () => number;
 }
 /** what he has been shown: moves/school.ts is one */
 export interface Told { shows(id: string): boolean; shown(id: string): void }
@@ -48,7 +52,7 @@ export class Hints {
       const w = this.waited.get(h.id) ?? { t: 0, out: 0 };
       this.waited.set(h.id, w);
       if (h.can()) { w.t += since; w.out = 0; } else if ((w.out += since) > FORGET && !h.brief) w.t = 0;
-      if (w.t < FIND || w.out || this.quiet > 0) continue;
+      if ((w.t < FIND && (h.fails?.() ?? 0) < FAILS) || w.out || this.quiet > 0) continue;
       this.now = h; this.up = this.gone = 0;
       this.told.shown(h.id);
       // (and still listened for: done, it goes at once)
