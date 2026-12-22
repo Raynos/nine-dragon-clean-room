@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:34:12.285916+00:00",
+  "updated": "2026-12-22T06:38:24.059712+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1847,10 +1847,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-gloamstone-wet-rock-wall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway"
+      ]
     },
     {
       "id": "throats-foot.retractable-platform",
@@ -2718,10 +2721,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-night-plum-lacquer-cabinet-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting"
+      ]
     },
     {
       "id": "black-lotus.arched-screen-divider",
@@ -3586,10 +3592,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-sluice-link-p17-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.rusted-steel-beam",
@@ -20590,10 +20599,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nimbus-armillary-spire-foot-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.elliptical-lookout-pavilion",
@@ -26963,10 +26975,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-kilns-glaze-chain-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor"
+      ]
     },
     {
       "id": "ultra-windward-market-decor.05-pierced-lattice-plaque",
@@ -29780,6 +29795,97 @@
     }
   ],
   "packs": [
+    {
+      "name": "Black Lotus • Night Plum 08 lacquer tea cabinet",
+      "desc": "Original-fit black-plum lacquer furniture with carved feet, relief shell swallows, physically open cast door/drawer pulls, gilded trim and discrete plum blossoms. Exact First Sitting original compared at three shared WebGL setups: full, close and furnished tea-parlor context. Three independently reimported static LODs; furnishings do not ship, no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-night-plum-lacquer-cabinet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-2.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-3.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-4.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-5.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-6.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-7.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-8.webp",
+        "previews/ultra-black-lotus-night-plum-lacquer-cabinet-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Nimbus | Spire Foot Armillary",
+      "desc": "Four independently crafted bronze and charcoal bands with six physically seated trunnions, numbered decorative scales, azurite globe, and a fluted stone-and-bronze mount. Exact source donor footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nimbus-armillary-spire-foot-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-nimbus-armillary-spire-foot-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-nimbus-armillary-spire-foot-v2-2.webp",
+        "previews/ultra-nimbus-armillary-spire-foot-v2-3.webp",
+        "previews/ultra-nimbus-armillary-spire-foot-v2-4.webp",
+        "previews/ultra-nimbus-armillary-spire-foot-v2-5.webp",
+        "previews/ultra-nimbus-armillary-spire-foot-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Gloamstone • Throat’s Foot wet rock wall",
+      "desc": "Throat’s Foot’s public dripway: fractured slate, true recessed seams, ochre mineral bands and a polished runoff trace. Three metrically matched LODs, with a 2.4 m repeat pitch and exact old lamp as context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-gloamstone-wet-rock-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-gloamstone-wet-rock-wall-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-gloamstone-wet-rock-wall-v2-2.webp",
+        "previews/ultra-throats-foot-gloamstone-wet-rock-wall-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Sluice Link P17 • Pile Forest boardwalk",
+      "desc": "Original open zinc tread grate with punched oxblood stringers, backed deck receivers, forged drain-side pipe guard, and a two-sided ceramic service identifier. Three true LODs retain the donor clearance and entry/exit/foot anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-sluice-link-p17-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-sluice-link-p17-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-sluice-link-p17-v2-2.webp",
+        "previews/ultra-pile-forest-sluice-link-p17-v2-3.webp",
+        "previews/ultra-pile-forest-sluice-link-p17-v2-4.webp",
+        "previews/ultra-pile-forest-sluice-link-p17-v2-5.webp",
+        "previews/ultra-pile-forest-sluice-link-p17-v2-6.webp",
+        "previews/ultra-pile-forest-sluice-link-p17-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Four Kilns • Windward Market Glaze Chain",
+      "desc": "A remastered shopfront glaze display with ten individually drilled ceramic beads, three truly open pendants, aged brass edging and a tactile braided cord. Retains the original overhead mount and narrow envelope, with a separately staged market eave for proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-kilns-glaze-chain-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-four-kilns-glaze-chain-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-four-kilns-glaze-chain-v2-2.webp",
+        "previews/ultra-four-kilns-glaze-chain-v2-3.webp",
+        "previews/ultra-four-kilns-glaze-chain-v2-4.webp",
+        "previews/ultra-four-kilns-glaze-chain-v2-5.webp",
+        "previews/ultra-four-kilns-glaze-chain-v2-6.webp"
+      ]
+    },
     {
       "name": "Last Departure • Route Boards and Clock",
       "desc": "A Ghost Station closure notice and inactive route schematic, paired with a formed-metal analog clock featuring raised hands frozen at 02:54. Three static tiers keep the original mount, silhouette and intervening clearance.",
