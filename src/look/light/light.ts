@@ -65,6 +65,8 @@ export class CityLight extends THREE.Light {
   }
   /** ms of the last bake of each grid, in the worker, and of the slowest write here */
   readonly took = { fine: 0, coarse: 0, write: 0, bakes: 0 };
+  /** which list of lamps this is: an answer says which one it is about */
+  private age = 0;
   private readonly mid: number; private busy = false; private stale = { fine: true, coarse: true }; private want: [number, number, number] = [0, 0, 0]; private waiting: (() => void)[] = [];
 
   constructor(renderer: THREE.WebGPURenderer, public solids: readonly Turned[], public lamps: readonly Source[], o: LightOpts = {}) {
@@ -75,11 +77,13 @@ export class CityLight extends THREE.Light {
     this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.quick = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = this.quick.onmessage = ({ data }) => {
+      // (worked out for the lamps before these: it would leave some of them without a number, and what they light black)
+      if (data.age !== this.age && data.did !== 'roofs') { if (data.did === 'bake') this.busy = false; return; }
       if (data.did === 'roofs') this.roofed?.(data);
       else if (data.did === 'round') this.near.saw(data.lamp, data.map);
       else { this.busy = false; this.took[data.which as 'fine' | 'coarse'] = data.ms; this.took.bakes++; this.grids[data.which as 'fine' | 'coarse'].take(data); if (data.airy) this.airy = { sky: data.airy, low: data.low }; if (data.open) { this.open = data.open; this.settle(); } }
     };
-    const boxes = upright(solids); this.worker.postMessage({ do: 'open', ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', ...size, boxes, lamps: list, quick: true } satisfies Ask);
+    const boxes = upright(solids); this.worker.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, ...size, boxes, lamps: list, quick: true } satisfies Ask);
   }
   /** the rain's map: ask for it, and who takes it (rain.ts) */
   roofed?: (r: Roofs) => void;
@@ -88,7 +92,7 @@ export class CityLight extends THREE.Light {
   /** the hour, the power or the walls changed: both grids are made again, one after the other */
   again(): void { this.stale = { fine: true, coarse: true }; }
   /** other lamps, and other things in their way: a part of the city has come in or gone. Both grids are made again */
-  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.open = null; this.near.set(list); this.worker.postMessage({ do: 'open', fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
+  relit(solids: readonly Turned[], lamps: readonly Source[]): void { const list = pack(lamps), boxes = upright(solids), { fine: { block: fine }, coarse: { block: coarse } } = this.grids; this.solids = solids; this.lamps = lamps; this.burns = new Float32Array(lamps.length).fill(1); this.open = null; this.age++; this.near.set(list); this.worker.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list } satisfies Ask); this.quick.postMessage({ do: 'open', age: this.age, fine, coarse, boxes, lamps: list, quick: true } satisfies Ask); this.again(); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void { this.solids = solids; this.send({ do: 'boxes', boxes: upright(solids), where }); this.near.forget(where); this.again(); }
 
