@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:21:26.546372+00:00",
+  "updated": "2026-12-22T13:27:17.719733+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1910,10 +1910,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-eighth-bell-counterweight-shroud-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access"
+      ]
     },
     {
       "id": "throats-foot.warning-stripe-plate",
@@ -4166,10 +4169,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/petrel-landing-14-hanging-wall-external-maintenance-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access"
+      ]
     },
     {
       "id": "hanging-wall.anchor-plate-module",
@@ -7234,10 +7240,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-azure-loom-spire-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural"
+      ]
     },
     {
       "id": "micro-apartments.folded-quilt",
@@ -20843,10 +20852,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-alder-costume-studio-shell-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "visitor-hospitality.cushioned-visitor-bench",
@@ -31277,6 +31289,85 @@
     }
   ],
   "packs": [
+    {
+      "name": "Hanging Wall • Petrel Landing No. 14",
+      "desc": "Exact Lift Access independently authored cantilevered platform remaster. Pierced cobalt webs with visible negative space, forged feather-pattern outer rail, individual galvanized tread strips and a mineral enamel district plate. Portable archive envelope and deck datum preserved at the exact upper sample slot; matched captures preserve all neighboring archive structures. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/petrel-landing-14-hanging-wall-external-maintenance-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-1.webp",
+      "morePreviews": [
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-2.webp",
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-3.webp",
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-4.webp",
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-5.webp",
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-6.webp",
+        "previews/petrel-landing-14-hanging-wall-external-maintenance-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Eighth Bell 08 · Throat’s Foot",
+      "desc": "Restored exact historical 3.2 m static decorative enclosure. Open front and rear bars, individually separated castings, muted worn enamel collars and custom fired plaque. Actual old archived lift-yard comparison at the precise source slot, three tested LODs, no gameplay or operation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-eighth-bell-counterweight-shroud-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-2.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-3.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-4.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-5.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-6.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-7.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-8.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-9.webp",
+        "previews/ultra-throats-foot-eighth-bell-counterweight-shroud-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus · Alder Costume Studio shell",
+      "desc": "The Black Lotus costume shop’s original viewer-authored architecture rebuilt as an independent, openly accessible visual room shell: elm boards, real west sash, layer-built timber ceiling, shade geometry, brocade wall bays and a bilingual crest. Matched native archive-stage comparison, three verified LODs. Four scene props remain independent context. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-alder-costume-studio-shell-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-alder-costume-studio-shell-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-2.webp",
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-3.webp",
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-4.webp",
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-5.webp",
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-6.webp",
+        "previews/ultra-black-lotus-alder-costume-studio-shell-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Azure Loom • Spire Foot tower",
+      "desc": "Standalone P2 Spire Foot landmark with eight open tapered jade-coated ribs, cast-charcoal plinth, three open-axis cast bronze collars and an opal ornament. Exact archived 18.8 m fit, three verified LODs and native matched context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-azure-loom-spire-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/spire-foot-azure-loom-spire-v2-1.webp",
+      "morePreviews": [
+        "previews/spire-foot-azure-loom-spire-v2-2.webp",
+        "previews/spire-foot-azure-loom-spire-v2-3.webp"
+      ]
+    },
     {
       "name": "Fort Ward • Crimson Clover No. 27",
       "desc": "Exact historic Fort Ward Pile & Portico stationary set-dressing remaster. Three actual open graphite leaves, cast fluted oxblood enamel, bronze inlays, dark stone footing and a porcelain foundry plate. Exact portable dimensions and original archive photo placement, with unchanged archive gate and watch desk. Matched native renders; no gameplay integration.",
