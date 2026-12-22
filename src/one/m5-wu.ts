@@ -37,6 +37,7 @@ export const WU = {
   /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.8, /** and for the second in a row, and every one after it, till he has answered one: cuts alone do not beat her */ again: 0.6, /** both, once he has lost to her twice */ mild: [1, 0.66] as readonly number[],
   /** a thrust turned aside leaves her open for so long (s) */ turned: 1.7,
   /** her push (m/s for 0.16 s: 1.8 m), and what it takes (against an ordinary blow) */ push: 11, mul: 0.36,
+  /** after a live row has had him, none does it again for so long (s) */ spares: 2.6,
   /** so far from the middle of the row (m) a cut with still feet is an Inch */ line: 2.7,
 } as const;
 const mix = ([a, b]: readonly [number, number], k: number): number => a + (b - a) * k;
@@ -129,6 +130,8 @@ export class WuFight {
     this.hit = (o.tries ?? 0) >= 2 ? WU.mild : [WU.hit, WU.again];
     const { y } = fight.hero.pos, row = (z: number): Row => new Row({ at: { x: 0, y: Math.round(y * 10) / 10, z }, hx: HALL.hx, hz: HALL.hz });
     this.rows = HALL.rows.map(row); this.last = row(HALL.last); this.hazards = new Hazards([...this.rows, this.last]); this.him = heroOf(fight, 2 + Math.min(3, o.tries ?? 0));
+    // (two in a second and a half took two thirds of him: a row that has just had him gives him time to get off it)
+    const { struck } = this.him; let last = -9; this.him.struck = (b) => { if (b.what === 'row' && fight.time - last < WU.spares) return false; const did = struck(b); if (did && b.what === 'row') last = fight.time; return did; };
     this.thrust = { id: 'thrust', name: 'A push', strike: 'arc', from: [0, 9], wind: WU.wind[0], lock: 0.16, recover: WU.open[0], cd: 0.1, mul: WU.mul, reach: WU.pole + 1.2, arc: 20, knock: WU.push };
     this.foe = fight.spawn('cleaver_boy', o.level ?? 5, o.from ? { ...o.from, y } : { x: 0, y, z: HALL.rows[1] - WU.home }, { own: kindOf({ id: 'spear', name: 'Foreman Wu', attacks: [this.thrust], mind: (f, b) => (this.mind = new WuMind(f, b, this)) }), facing: 0, committed: true }); this.foe.wake();
     this.handle = fight.spawn('cleaver_boy', 1, { x: HALL.handle.x, y, z: HALL.rows[1] - HALL.handle.z }, { own: handleOf(() => { if (fight.fighter.act?.move.id === INCH.id) this.pulled(); }), facing: 0, committed: true }); this.handle.wake(); /* (a thing, not an enemy: no name over it, and not one of those that are left) */ this.handle.staged = true;
