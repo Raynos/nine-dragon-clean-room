@@ -110,8 +110,8 @@ export class Catches {
       const hit = this.phys.world.castShape(from, NO_TURN, { x: dx / l, y: dy / l, z: dz / l }, shape, 0, l, false, undefined, groups(0xffff, G_WORLD | G_PLATFORM),
         undefined, undefined, (c) => { const s = this.softOf(c); return !s || !through.includes(s); });
       const k = hit ? Math.max(0, hit.time_of_impact) / l : 1;
-      // (water is no solid: he meets its top on the way)
-      const y = at.y + dy * k, wet = this.waters.find((w) => Catches.deep(w) && at.y >= w.top - 0.01 && y <= w.top && at.x + dx * k > w.x0 && at.x + dx * k < w.x1 && at.z + dz * k > w.z0 && at.z + dz * k < w.z1);
+      // (water is no solid: he meets its top on the way, or is just under it and does not swim yet)
+      const y = at.y + dy * k, wet = this.waters.find((w) => Catches.deep(w) && at.y > w.floor && y <= w.top && at.x + dx * k > w.x0 && at.x + dx * k < w.x1 && at.z + dz * k > w.z0 && at.z + dz * k < w.z1);
       if (wet) return { at: { x: at.x + dx * k, y: wet.top, z: at.z + dz * k }, on: 'water', drop: 0, what: 'clean', t: t + dt * k, through };
       at.x += dx * k; at.y = y; at.z += dz * k; t += dt * k;
       if (at.y > top) top = at.y;

@@ -117,6 +117,14 @@ describe('what saves him, from 60, 120 and 250 m', () => {
     expect(h.saw('airdash')).toBe(false); expect(h.hero.dead).toBe(true);
     h.remove();
   });
+  it('water that saves him says so to the end: no mark of death and no last moment as he goes under', () => {
+    for (const d of yard.drops) {
+      const h = over(d, 'water'), wrong: string[] = []; let sure = false;
+      h.hero.onMove = (e) => { if (e.type === 'last' && sure) wrong.push('last'); };
+      jumpOff(h, d, (m) => { keep(m, d, 9); const e = m.hero.ending; if (e?.on === 'water') sure = true; else if (sure && e) wrong.push(`${e.what} at ${m.hero.pos.y.toFixed(1)} m`); });
+      expect(h.hero.st, `${d.height}`).toBe('swim'); expect(sure).toBe(true); expect(wrong, `${d.height}`).toEqual([]);
+    }
+  });
   it('shallow water is ground', async () => {
     const p = await bare([floor(0), box(0, 20, 0, 3, 20, 3)]);
     const h = new Hands(p, { x: 0, y: 40.03, z: 0 }, { waters: [{ id: 'puddle', x0: -30, x1: 30, z0: 3, z1: 30, top: 1.5, floor: 0 }] }, 0);
