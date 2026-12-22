@@ -110,8 +110,9 @@ export class Haul {
   reward(name: string): boolean { const { fight, visit: { gear } } = this, item = fight && reward(gear, name); if (!item) return false; this.finds(item, fight.hero.pos); this.soon(); return true; }
   /** a thing for good work, before his feet */
   prize(): void { const { visit: { gear }, fight, rng } = this; if (!fight) return; const { item, parts } = drop(rng, gear, { level: this.shown, rank: 'elite' }, this.shown, false, NOT_YET, true); gear.parts += parts; if (item) this.finds(item, fight.hero.pos); }
+  /** who wants to know of deeds that are no fights */ readonly deeds = new Set<(what: string) => void>();
   /** for something else than a foe: a contract */
-  gives(p: { xp: number; coins: number }, from: string): void { this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }
+  gives(p: { xp: number; coins: number }, from: string, /** what he has done, for a contract that waits for it */ deed?: string): void { if (deed) for (const f of [...this.deeds]) f(deed); this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }
   /** the mission's purse is empty, for he had to begin a fight again: each still gives a little */
   private little(f: Foe): { xp: number; coins: number } { const p = foePay(f.rank, Math.max(this.quest.level, f.level), this.shown); return { xp: Math.ceil(p.xp / 4), coins: 1 }; }
   /** On the floor under the man, or as near to him as there is floor for `edge` metres round it: one never has to step to an edge for it. On a roof too

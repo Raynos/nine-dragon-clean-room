@@ -5,23 +5,34 @@ import { OWN } from '../../foes/kinds';
 import { Standing } from '../../one/standing';
 import type { GangRole } from '../../hero/gang';
 import type { RGB } from '../../hero/garments';
+import { partsOf, type Parts } from '../../yard/parts';
 import type { Part, Zone } from '../open';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
  *  how many metres along it */
 export interface TroubleAt { from?: { x: number; z: number; yaw: number }; /** z of the places where two can fall upon one */ spots: readonly number[]; /** between these a thief runs up and down */ ends: readonly [number, number]; floor(z: number): number; /** how far from the middle the walls are */ half: number; man: GangRole; thief: GangRole }
 /** s of quiet before the first, and between two; how long a thief is about; how fast he runs (the hero runs 6.3 m/s) */
-export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9 } as const;
+export const TROUBLE = { first: 15, pause: 40, thief: 45, pace: 5.1, far: 9, /** so long before he may come his head is ordered, and so much longer nobody waits for it */ heads: 6, waits: 8 } as const;
 export const /** m round it without anybody who fights: two are enough for one who has just come. (The camps' own men stand six and more from every spot) */ ROOM = 5.5, /** m: so far off somebody may come before his eyes, and further than that from the street nothing begins */ DISTANT = 48, BESIDE = 14;
 /** somebody from the street, for places that have nobody of their own for it: plain clothes, grey hair from 45 on */
 export const passer = (seed: number, coat: RGB, age: number): GangRole => ({ seed, params: { height: 1.7, build: age > 40 ? 0.2 : -0.3, muscle: 0.2, sex: 0, age, skin: 0.42 }, outfit: { coat: { col: coat, trim: coat.map((v) => v * 0.6) as RGB, hem: 0.72, flare: 0.08, sleeve: 1.8, sash: null, belt: null }, trousers: [0.04, 0.045, 0.06], boots: { col: [0.04, 0.03, 0.025], top: 1.2, sole: 0.016 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: age > 44 ? [0.2, 0.2, 0.21] : [0.014, 0.012, 0.012], style: 'short' }, held: null } });
 type Now = { what: 'two'; den: string; spot: Vec } | { what: 'thief'; left: number; to: number } | { what: 'over'; left: number; who: Standing };
 
 export class Trouble {
-  now: Now | null = null; private wait: number = TROUBLE.first; private n = 0; private readonly man: Standing; private readonly thief: Standing;
-  constructor(private readonly o: Zone, private readonly t: TroubleAt) {
-    const make = (role: GangRole): Standing => { const s = new Standing(o.game.scene, role, { ...this.at(0, t.spots[0] ?? 0), facing: 0 }); s.hide(true); o.game.light.edge?.on(s.body.group); o.game.extras.add(s); return s; };
-    this.man = make(t.man); this.thief = make(t.thief); this.man.looks = () => o.game.hero.pos;
+  now: Now | null = null; private wait: number = TROUBLE.first; private n = 0; private over = false;
+  /** Their heads take the page half a second: they are made elsewhere beforehand, and nobody stands here before he is needed */
+  private heads: { man?: Parts; thief?: Parts } | null = null; private asked = false; private late: number = TROUBLE.waits; private readonly made: { man?: Standing; thief?: Standing } = {};
+  constructor(private readonly o: Zone, private readonly t: TroubleAt) {}
+  private who(is: 'man' | 'thief'): Standing {
+    const { o, t, made, heads } = this; let s = made[is]; if (s) return s; const parts = heads?.[is];
+    s = made[is] = new Standing(o.game.scene, t[is], { ...this.at(0, t.spots[0] ?? 0), facing: 0 }, parts ? { parts } : {}); s.hide(true); o.game.light.edge?.on(s.body.group); o.game.extras.add(s); if (is === 'man') s.looks = () => o.game.hero.pos; return s;
+  }
+  private get man(): Standing { return this.who('man'); }
+  private get thief(): Standing { return this.who('thief'); }
+  /** true once their heads are there, or he has waited long enough for them */
+  private ready(dt: number): boolean {
+    if (!this.asked) { this.asked = true; void Promise.all([partsOf(this.t.man), partsOf(this.t.thief)]).then(([man, thief]) => { if (!this.over) this.heads = { man, thief }; }, () => { this.heads = {}; }); }
+    return !!this.heads || (this.wait <= 0 && (this.late -= dt) <= 0);
   }
   private get way(): { x: number; z: number; yaw: number } { return this.t.from ?? { x: 0, z: 0, yaw: 0 }; }
   /** a place on the street: so far right of its middle, so far along it. And the other way round */
@@ -53,11 +64,11 @@ export class Trouble {
   private ends(won: boolean): void {
     const { o, now } = this; if (!now || now.what === 'over') return; const who = now.what === 'two' ? this.man : this.thief, name = now.what === 'two' ? 'Two against one' : 'Stop, thief';
     who.put(who.pos.x, who.pos.z, who.facing); o.marks([]); o.tasks([]); o.offers([]); this.now = { what: 'over', left: 3, who }; this.wait = TROUBLE.pause; this.n++;
-    if (won) { o.haul.gives(o.visit.earner.errand('event'), name); o.soon(); }
+    if (won) { o.haul.gives(o.visit.earner.errand('event'), name, now.what); o.soon(); }
   }
   tick(dt: number): void {
-    const { o, now } = this; for (const s of [this.man, this.thief]) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
-    if (!now) { if (o.calm && (this.wait -= dt) <= 0 && !this.begins()) this.wait = 1; return; }
+    const { o, now } = this; for (const s of Object.values(this.made)) { s.tick(dt); s.pos.y += (this.t.floor(this.on(s.pos).z) - s.pos.y) * Math.min(1, dt * 14); }
+    if (!now) { if (o.calm) { this.wait -= dt; const ready = (this.wait < TROUBLE.heads && this.here && this.ready(dt)); if (this.wait <= 0 && ready && !this.begins()) this.wait = 1; } return; }
     if (now.what === 'two') { const { fight } = o; if (fight.dens.cleared(now.den)) this.ends(true); return; }
     if (now.what === 'thief') {
       if (!this.thief.walking) { now.to = now.to === this.t.ends[0] ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, now.to, TROUBLE.pace); }
@@ -66,6 +77,6 @@ export class Trouble {
     if (now.left > 0) { if ((now.left -= dt) <= 0) { const is = this.on(now.who.pos); this.sends(now.who, is.x, is.z < (this.t.ends[0] + this.t.ends[1]) / 2 ? this.t.ends[0] : this.t.ends[1]); } }
     else if (this.unseen(now.who.pos)) { now.who.hide(true); this.now = null; o.fight.dens.remove(`${o.place}.trouble.${this.n - 1}`); }
   }
-  end(): void { for (const s of [this.man, this.thief]) { this.o.game.extras.delete(s); s.stop(); } }
+  end(): void { this.over = true; for (const s of Object.values(this.made)) { this.o.game.extras.delete(s); s.stop(); } }
 }
 export default { id: 'trouble', begin(o) { const t = o.ground.trouble; if (t) return new Trouble(o, t); } } satisfies Part;

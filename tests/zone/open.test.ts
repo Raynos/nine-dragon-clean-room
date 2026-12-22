@@ -20,6 +20,8 @@ async function zone(parts?: readonly Part[], { level = 1, ...more }: Partial<Bas
   const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
 }
 
+/** (the heads for whoever is in trouble come from elsewhere) */
+const heads = (): Promise<void> => new Promise((done) => setTimeout(done, 20));
 describe('the open zone', () => {
   it('finds its parts by folder, and holds the camps to a new hero\'s level', async () => {
     expect((await partsOf()).map((p) => p.id)).toEqual(expect.arrayContaining(['camps', 'missions'])); const { open, mmo, haul, visit } = await zone(); open.tick(1 / 60);
@@ -38,13 +40,13 @@ describe('the open zone', () => {
     o.middle({ ...p, x: p.x + 5 }); expect(word()).toBeUndefined(); o.middle({ ...p, x: p.x + 7 }); expect(word()).toBe('Begin'); o.middle(null); expect(word()).toBe('Begin');
   });
   it('has somebody in trouble in a quiet minute: two who fall upon one, then a thief, and each pays once', async () => {
-    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }], { level: 2 }), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
-    run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
+    let t!: Trouble; const { open, mmo, r, visit } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, GROUND.trouble!)) }], { level: 2 }), xp = () => visit.earner.person.xp; r.fight.seesAt = () => false; const all = (): object => (t as unknown as { made: object }).made, run = (s: number, till: () => boolean): void => { for (let i = 0; i < s * 60 && !till(); i++) open.tick(1 / 60); };
+    run(TROUBLE.first - 1, () => !!t.now); expect(t.now).toBe(null); expect(all(), 'nobody is made before he is needed').toEqual({}); await heads(); run(3, () => !!t.now); expect(t.now!.what).toBe('two'); expect(mmo.tasks[0].name).toBe('Two against one'); let was = xp(); r.fight.dens.cleared = () => true; open.tick(1 / 60); expect(xp()).toBeGreaterThan(was); expect(mmo.marks).toEqual([]);
     run(TROUBLE.pause + 30, () => t.now?.what === 'thief'); Object.assign(r.hero.pos, { y: groundAt(24), z: 24 }); run(5, () => t.now?.what === 'thief'); expect(t.now?.what).toBe('thief'); was = xp(); run(12, () => !!open.playing.use!()); const u = open.playing.use!()!; expect(u.word).toBe('Stop him'); u.press(); expect(xp()).toBeGreaterThan(was); expect(open.playing.use!()).toBe(null);
   });
   it('knows a street that runs another way, as the bridge to the west, and begins nothing for somebody far from it', async () => {
     let t!: Trouble; const { open, mmo, r } = await zone([{ id: 'trouble', begin: (o) => (t = new Trouble(o, BRIDGE)) }], { level: 2 }), run = (s: number): void => { for (let i = 0; i < s * 60 && !t.now; i++) open.tick(1 / 60); }; Object.defineProperty(r.fight, 'fighting', { value: false });
-    Object.assign(r.hero.pos, { x: 0, y: 250, z: 100 }); run(40); expect(t.now).toBe(null); Object.assign(r.hero.pos, { x: -44, y: 250, z: 141 }); run(3); expect(t.now!.what).toBe('two');
+    Object.assign(r.hero.pos, { x: 0, y: 250, z: 100 }); run(40); expect(t.now).toBe(null); Object.assign(r.hero.pos, { x: -44, y: 250, z: 141 }); run(1); await heads(); run(3); expect(t.now!.what).toBe('two');
     const { x, y, z } = mmo.marks[0].at; expect([x, y, z].map(Math.round)).toEqual([-100, 250, 142]); const { box, foes } = (r.fight.dens as unknown as { live: Map<string, { den: { box: { min: { x: number; z: number }; max: { x: number; z: number } }; foes: { at: { x: number; z: number } }[] } }> }).live.get('stair-street.trouble.0')!.den; for (const f of foes) { expect(f.at.x).toBeGreaterThan(box.min.x); expect(f.at.x).toBeLessThan(box.max.x); expect(Math.abs(f.at.z - 141.6)).toBeLessThan(2); } expect(box.max.x - box.min.x).toBeCloseTo(10, 0);
   });
   it('sends only a pickpocket over the square that is his home', async () => {
