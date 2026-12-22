@@ -1,57 +1,66 @@
-This table decides what stands, not a designer's own run. A group counts only if it stood here with the city's wind (Wind: city), with beams and floors under posts cut finer (Cut: fine), and again with their cuts moved by half a block (Moved: ok, or none to move).
-'old' is the old cut: its percentages can be too low. No percentage is settled: the road on legs reads 39 with the old cut, 71 with the finer one and 40 with its cuts moved. 'own' is the wind of the group standing alone. A number under Moved: so many blocks fell with the cuts moved; that is a question, not yet a proof. '-': not asked yet.
+0 of 33 groups open: nothing falls in one full storm (the owner's rule). By the stricter rule, with the cuts moved too, 0 of 33 stand. This table decides, not a designer's own run.
+Opens: '-' is a pass still missing, 'no' that something falls. Bridges with a hall, a house or a street on them (*) need the pass with moved cuts too; the Red Door and its neighbours (**) also five shaken ones and nothing over 85%.
+Look closer: falls only with moved cuts, or worked over 85%. It stops nobody but those two. Moved: ok, none to move, how many blocks fell, clamp (no result), - (not asked). A fall there is a question, not yet a proof.
+Still old: had only its own wind, or the old cut. Its percentage can be too low. No percentage is settled: the road on legs reads 39 with the old cut, 71 with the finer one and 40 with its cuts moved.
 
-| Group                    | Worst | Stood  | Wind | Cut  | Moved  | Remark    |
-|--------------------------|------:|--------|------|------|--------|-----------|
-| thin towers              |  fell | OPEN   | own  | old  | -      | 35 fell   |
-| Gauge, high bridges      |  fell | OPEN   | own  | old  | -      | 4311 fell |
-| Temple Street, Kitchen   |  fell | OPEN   | own  | old  | -      | 188 fell  |
-| Red Door walls           |  fell | OPEN   | own  | old  | -      | 4 fell    |
-| plank homes              |  fell | OPEN   | own  | old  | -      | 6 fell    |
-| bars and ledges by fall  |  fell | OPEN   | own  | old  | -      | 9 fell    |
-| Sparrow Town east        |  fell | OPEN   | own  | old  | -      | 1 fell    |
-| start block, hall, doors |  100% | 5 of 5 | own  | old  | -      | but close |
-| Drum                     |   98% | 5 of 5 | own  | old  | -      | but close |
-| Hum Street               |   96% | 5 of 5 | city | old  | -      | but close |
-| Well and west side       |   96% | 5 of 5 | own  | old  | -      | but close |
-| Red Door block           |   96% | 5 of 5 | city | old  | -      | but close |
-| main tower               |   96% | 5 of 5 | own  | old  | -      | but close |
-| Foundry west             |   96% | 5 of 5 | own  | old  | -      | but close |
-| railway and station      |   96% | 5 of 5 | own  | old  | -      | but close |
-| burial wall, court       |   94% | 5 of 5 | own  | old  | -      | but close |
-| Coffin Row               |   94% | 5 of 5 | own  | old  | -      | but close |
-| spur bridges             |   94% | 5 of 5 | own  | old  | -      | but close |
-| chimneys, temple props   |   88% | 5 of 5 | own  | old  | -      |           |
-| arched bridges           |   82% | 5 of 5 | own  | old  | -      |           |
-| station and terminus     |   80% | 5 of 5 | own  | old  | -      |           |
-| Sparrow Town south       |   80% | 5 of 5 | own  | old  | -      |           |
-| Foundry south            |   79% | 5 of 5 | own  | old  | -      |           |
-| Black Streets lid        |   77% | 5 of 5 | own  | old  | -      |           |
-| wall stairs              |   74% | 5 of 5 | own  | old  | -      |           |
-| pump pit, Kiu block      |   73% | 5 of 5 | own  | old  | -      |           |
-| freight yard             |   65% | 5 of 5 | own  | old  | -      |           |
-| dam                      |   57% | 5 of 5 | city | old  | -      |           |
-| medicine yard, mouth     |   48% | 5 of 5 | own  | old  | -      |           |
-| First Station nave       |   44% | 5 of 5 | own  | old  | -      |           |
-| road on legs             |   39% | 5 of 5 | city | old  | -      |           |
-| Drowned Market           |   37% | 5 of 5 | own  | old  | -      |           |
-| riverside huts, doors    |   36% | 5 of 5 | own  | old  | -      |           |
+| Group                    | Opens | Look closer | Worst | Moved  | Still old |
+|--------------------------|-------|-------------|------:|--------|-----------|
+| thin towers              | no    |             |  fell | -      | wind, cut |
+| Gauge, high bridges *    | no    |             |  fell | -      | wind, cut |
+| Temple Street, Kitchen   | no    |             |  fell | -      | wind, cut |
+| Red Door walls **        | no    |             |  fell | -      | wind, cut |
+| plank homes              | no    |             |  fell | -      | wind, cut |
+| bars and ledges by fal   | no    |             |  fell | -      | wind, cut |
+| Sparrow Town east        | no    |             |  fell | -      | wind, cut |
+| start block, hall, doo   | -     | over 85%    |  100% | -      | wind, cut |
+| Drum *                   | -     | over 85%    |   98% | -      | wind, cut |
+| Hum Street               | -     | over 85%    |   96% | -      | cut       |
+| Well and west side *     | -     | over 85%    |   96% | -      | wind, cut |
+| Red Door block **        | -     | over 85%    |   96% | -      | cut       |
+| main tower *             | -     | over 85%    |   96% | -      | wind, cut |
+| Foundry west *           | -     | over 85%    |   96% | -      | wind, cut |
+| railway and station *    | -     | over 85%    |   96% | -      | wind, cut |
+| burial wall, court       | -     | over 85%    |   94% | -      | wind, cut |
+| Coffin Row               | -     | over 85%    |   94% | -      | wind, cut |
+| spur bridges *           | -     | over 85%    |   94% | -      | wind, cut |
+| chimneys, temple props   | -     | over 85%    |   88% | -      | wind, cut |
+| arched bridges *         | -     |             |   82% | -      | wind, cut |
+| station and terminus     | -     |             |   80% | -      | wind, cut |
+| Sparrow Town south       | -     |             |   80% | -      | wind, cut |
+| Foundry south            | -     |             |   79% | -      | wind, cut |
+| Black Streets lid *      | -     |             |   77% | -      | wind, cut |
+| wall stairs              | -     |             |   74% | -      | wind, cut |
+| pump pit, Kiu block      | -     |             |   73% | -      | wind, cut |
+| freight yard             | -     |             |   65% | -      | wind, cut |
+| dam                      | -     |             |   57% | -      | cut       |
+| medicine yard, mouth     | -     |             |   48% | -      | wind, cut |
+| First Station nave       | -     |             |   44% | -      | wind, cut |
+| road on legs             | -     |             |   39% | -      | cut       |
+| Drowned Market           | -     |             |   37% | -      | wind, cut |
+| riverside huts, doors    | -     |             |   36% | -      | wind, cut |
 
-0 of 33 groups count as standing, 26 stood but still need a pass (city's wind, finer cut or cuts moved): Black Streets lid; Coffin Row; Drowned Market; Drum; First Station nave; Foundry south; Foundry west; Hum Street; Red Door block; Sparrow Town south; Well and west side; arched bridges; burial wall, court; chimneys, temple props; dam; freight yard; main tower; medicine yard, mouth; pump pit, Kiu block; railway and station; riverside huts, doors; road on legs; spur bridges; start block, hall, doors; station and terminus; wall stairs.
+Doesn't open:
+- thin towers: as drawn: 35 fell
+- Gauge, high bridges: as drawn: 4311 fell
+- Temple Street, Kitchen: as drawn: 188 fell
+- Red Door walls: as drawn: 4 fell
+- plank homes: as drawn: 6 fell
+- bars and ledges by fall: as drawn: 9 fell
+- Sparrow Town east: as drawn: 1 fell
 
-Stands, but close: a place over 90% of its limit. Hardest places over 85%:
-- start block, hall, doors: 100%, CLOSE, prow.7.bx3.1 on prow.7.3.1: sheared
-- Drum: 98%, CLOSE, drum.2.16 on drum.2.15.jamb-1: sheared
-- Hum Street: 96%, CLOSE, grout.d.humm0.0.1.needleb on peg.d.humm0.0.1.needleb: bent too far
-- Well and west side: 96%, CLOSE, well.0.3.fin on well.0.2: sheared
-- Red Door block: 96%, CLOSE, d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
-- main tower: 96%, CLOSE, d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
-- Foundry west: 96%, CLOSE, d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
-- railway and station: 96%, CLOSE, d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
-- burial wall, court: 94%, CLOSE, d.court.bb0 on d.court.rib0.0: sheared
-- Coffin Row: 94%, CLOSE, d.coffin.7.24.road on peg.d.coffin.7.23.pegb: pulled apart
-- spur bridges: 94%, CLOSE, prow.4.bx3.0 on prow.4.3.0: sheared
-- chimneys, temple props: 88%, d.stack0 on d.stack0.pad: bent too far
+Look closer:
+- start block, hall, doors: 100% prow.7.bx3.1 on prow.7.3.1: sheared
+- Drum: 98% drum.2.16 on drum.2.15.jamb-1: sheared
+- Hum Street: 96% grout.d.humm0.0.1.needleb on peg.d.humm0.0.1.needleb: bent too far
+- Well and west side: 96% well.0.3.fin on well.0.2: sheared
+- Red Door block: 96% d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
+- main tower: 96% d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
+- Foundry west: 96% d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
+- railway and station: 96% d.nexttall.homes.0.sp2 on d.nexttall.raft: bent too far
+- burial wall, court: 94% d.court.bb0 on d.court.rib0.0: sheared
+- Coffin Row: 94% d.coffin.7.24.road on peg.d.coffin.7.23.pegb: pulled apart
+- spur bridges: 94% prow.4.bx3.0 on prow.4.3.0: sheared
+- chimneys, temple props: 88% d.stack0 on d.stack0.pad: bent too far
 
 Drawn at 22222be9, city 910b377b, tester core.py core-30b28315, wind as in the whole city, beams under posts as the tester cuts them
 
