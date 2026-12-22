@@ -1,6 +1,7 @@
 // What stands about on the roofs and in the switch hall of the fifth mission, out of the art catalogue (look/catalogue/roofs.ts): one draw a
 // place. Their solids are plain boxes of their own size, so the game goes on the same where nothing can be drawn, or if they do not come.
 import * as THREE from 'three/webgpu';
+import { openHomes, type HomesName } from '../look/catalogue/red-door';
 import { openRoofs, ROOFS, type RoofName } from '../look/catalogue/roofs';
 import { Green } from '../look/green/green';
 import type { V3 } from '../look/parts/shape';
@@ -40,3 +41,15 @@ export const UNDER_THE_GLIDE = (tops: readonly V3[]): Put[] => {
   const kinds: readonly RoofName[] = ['tank', 'stair-house', 'chimney', 'turbine', 'cistern', 'duct-bend', 'vent-cowl', 'tea-umbrella'];
   return tops.flatMap(([x, y, z], i) => [0, 1, 2].map((k): Put => ({ name: kinds[(i * 3 + k * 5) % 8], at: [x + [-3, 2.6, 0.4][k], y, z + [1.6, -2.4, 2.8][(k + i) % 3]], turn: ((i * 7 + k * 5) % 8) * 45, size: k ? 1 : 1.4, far: true })));
 };
+/** the flat: a home that somebody lives in, along its walls and out of the way of the talk at the table */
+const AT_HOME: readonly (readonly [name: HomesName, at: V3, turn: number, size?: number])[] = [
+  ['wardrobe', [-3.68, 0, 1.5], 90, 1.15], ['house-chest', [-3.6, 0, 0.25], 90], ['alarm-clock', [-3.6, 0.61, 0.25], 70], ['cabinet', [3.64, 0, -0.7], -90], ['radio', [3.68, 1.07, -1], -80], ['fan', [3.62, 1.07, -0.35], -115],
+  ['sofa', [3.55, 0, 1.55], -90, 0.92], ['front-door', [2.2, 0, 3.52], 180], ['bunk-bed', [-0.4, 0, 3.02], 90, 0.95], ['paper-lamp', [-1.75, 0.9, -3.38], 10], ['newspapers', [1.35, 0.9, -3.38], 14], ['wood-stool', [-1.5, 0, -0.2], 25], ['wood-stool', [0.25, 0, -2.25], -10], ['ceiling-airer', [-2.4, 2.26, 1.2], 90],
+];
+export async function furnished(): Promise<THREE.Object3D[]> {
+  if (typeof document === 'undefined') return [];
+  try {
+    const props = await openHomes(), g = new Green(); for (const [name, at, turn, size = 1] of AT_HOME) g.at(at, turn, () => { if (size !== 1) (g as unknown as { m: THREE.Matrix4 }).m.scale(new THREE.Vector3(size, size, size)); props.put(g, name, { dirt: 0.4 }); });
+    const m = props.mesh(g); m.frustumCulled = false; return [m];
+  } catch (e) { console.warn('the furniture of the flat does not come:', e); return []; }
+}
