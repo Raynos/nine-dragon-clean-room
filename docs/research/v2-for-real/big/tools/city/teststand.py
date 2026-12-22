@@ -58,6 +58,8 @@ def export(sel,name,wind=1.):
     def box(r,k,c,s,yaw,**k2): out.append(dict(r,kind=k,mid=[float(v) for v in c],size=[float(v) for v in s],yaw=yaw,**k2))
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
+        for n_,(m_,s_,w_) in enumerate(q.get('bolts') or ()): out.append(dict(id=f"bolt.{q['id']}{'#%d'%n_ if n_ else ''}",kind='ground',mat='rock',mid=list(m_),size=list(s_),yaw=w_)); J.append(dict(a=q['id'],b=out[-1]['id'],type='anchor'))
+        if q.get('rawj') is not None: out+=[dict(r,**w) for w in q['raw']]; J+=[dict(j) for j in q['rawj']]; continue
         if k=='x-haunch': LEFT.append(q['id']); continue                         # the curved underside of a deck: drawn only, and its deck is tested without it
         if k=='flight': a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat=q.get('strong') or 'rc',**{'from':list(a_),'to':list(b_)},size=[q['size'][2],q['size'][1]],weight=q.get('rho') or 24.5,live=0. if q['id'].endswith('rail') else 5.)); continue      # a sloping flight of stairs with a full crowd, or its rail. Its line is the top face
         if q.get('ends3'):                                                      # drawn round its middle line; the tester's line is the middle of the top face, so it goes up by half the thickness
@@ -95,6 +97,7 @@ def export(sel,name,wind=1.):
             p={}
             if q.get('strong') and (k=='shell' or q['strong']=='steel'): p['mat']=q['strong']
             if q.get('rho'): p['weight']=q['rho']
+            if q.get('anchor'): p['anchor']=True         # bolted to the rock, 1,000 kPa. Only with a sum by hand for the bolts in SKELETON.md; every run names these pieces
             if k=='shell' and g in TOW and H>15: p['cell']=[25,25,25]            # a slice of the New Tower is one block
             if k=='wall': p['cell']=[20,20,20] if g in TOW+('dam',) else [12,9,99]
             box(r,k,q['c'],q['size'],q['yaw'],**p)
@@ -151,6 +154,13 @@ def export(sel,name,wind=1.):
     lost=[i for i in LEFT if '.haunch' not in i]
     if lost: raise SystemExit(f'teststand.py: {len(lost)} pieces are drawn and would not be tested: {lost[:8]}')
     if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
+    bolted=sorted({p['id'] for p in out if p.get('anchor')})
+    if bolted: print(f'   BOLTED to the rock, needs its sum by hand: {len(bolted)} {bolted[:12]}')
+    ties=sorted({j['a'] for j in J if j['type']=='anchor' and str(j['b']).startswith('bolt.')}); own=[q['id'] for q in sel if q.get('rawj') is not None]
+    if ties: print(f'   BOLTED to a block of rock of their own ("bolts"), needs its sum by hand: {len(ties)} {ties[:12]}')
+    if own: print(f'   TESTED AS OTHER PIECES than the drawn one ("raw"): {len(own)} {own[:12]}')
+    sham=[p['id'] for p in out if p.get('firm') or p.get('hill')]
+    if sham: raise SystemExit(f'teststand.py: only hills() may say what cannot move: {sham[:8]}')
     export.uncut=[dict(p) for p in out]; out,cut,over=hills(out,J); none=[k for k,n in cut.items() if not n]
     if cut: print(f'   {len(cut)} posts of rock are not wholly in the hill and were cut to it; {len(none)} of them reach their full height nowhere: {none[:6]}')
     if over: print(f'   NOT TESTED: {len(over)} posts of rock go down through the buried hall: {over[:6]}')
@@ -164,12 +174,24 @@ def double(d,f):
         for p in d['pieces']:
             if p['kind']!='ground': K=core.KIND[p['kind']]; p['weight']=p.get('weight',(core.SHELL if p['kind']=='shell' else core.MAT)[p.get('mat',K['mat'])]['rho'])*f; p['live']=p.get('live',K['live'])*f
     return d
+def hung(d,c0):
+    """signs on arms, awnings, balconies, washing and roof huts are only drawn, but the wind finds them: their push ("sail", kN along x and z) goes on the piece that carries them"""
+    got=np.zeros((len(d['pieces']),2)); np.add.at(got[:,0],c0.pc,c0.wx); np.add.at(got[:,1],c0.pc,c0.wz); tot=0.; no=0
+    for i,p in enumerate(d['pieces']):
+        s=(PID.get(p['id']) or {}).get('sail')
+        if not s: continue
+        g=list(p.get('gust',(1.,1.)))
+        for a in (0,1):
+            if got[i,a]>1e-3: g[a]+=s[a]/got[i,a]; tot+=s[a]
+            else: no+=1
+        p['gust']=g
+    if tot or no: print(f'   wind on what hangs outside: {tot/1000:.1f} MN both ways together, {no} times no free face to put it on')
 def set_wind(d,c0):
     """GUST=group: the wind before 22 December, one share for the whole run. RAW=1: the tester's own, on every free face. Otherwise each surface its own pressure (wind.py). WIND=1.2 is a fifth more."""
     k=float(os.environ.get('WIND','1')); got=[float(np.abs(c0.wx).sum()),float(np.abs(c0.wz).sum())]
     if os.environ.get('RAW')=='1': d['wind']=k; return 1.,got,got,[0,0]
     if os.environ.get('GUST')=='group': f,want,got=fair_wind(d); d['wind']=f*k; return f,want,got,[0,0]
-    want,lost=wind.apply(d,c0); d['wind']=k; return 1.,[w*1000 for w in want],got,lost
+    want,lost=wind.apply(d,c0); hung(d,c0); d['wind']=k; return 1.,[w*1000 for w in want],got,lost
 def fair_wind(d):
     """The tester blows on every face nothing touches, also inside rooms and behind walls. This returns the factor that makes the whole push equal to full pressure on the outline seen from that side: 3.7 kPa at 500 m, a little less lower down, times the tester's own 1.3 or so for shape."""
     c=City(d,log=lambda *a:None); got=[float(np.abs(c.wx).sum()),float(np.abs(c.wz).sum())]; want=[0.,0.]; bands={}

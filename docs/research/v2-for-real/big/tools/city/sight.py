@@ -4,7 +4,7 @@ import city
 from kit import *
 import skeleton as K
 json.dump(dict(keep=KEEP,keepo=KEEPO,caps=CAPS,land=LAND,spans=SPANS,rooms=ROOMS),open('fixed.json','w'),default=float)
-json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','own','cliff','rho','truss','gap','split','clear','fix','pin','lean')) for q in P],open('pieces.json','w'),default=float)
+json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','anchor','own','cliff','rho','truss','gap','split','clear','fix','pin','lean')) for q in P],open('pieces.json','w'),default=float)
 Q=[q for q in P if q['kind'] not in ('truss','x-haunch') and not q.get('seg') and not q.get('ends') and not q.get('ends3')]
 C=np.array([q['c'] for q in Q]); H=np.array([q['size'] for q in Q])/2; A=np.radians([q['yaw'] for q in Q]); ca,sa=np.cos(A),np.sin(A)
 def first(eye,to):

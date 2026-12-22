@@ -361,38 +361,44 @@ answer as before, bit for bit.
 
 ### What is proved
 
-"Passes" means: no block falls in the old tester **and** the fast one, at normal
-load: own weight, full crowds, full typhoon. It does not mean "stands". Both
-testers have known faults (`TESTER-FAULTS.md`), and the repaired one has not run
-yet. Twice the load is a goal and not a gate.
+Only the repaired tester (`tools/collapse`) decides. The fast one is for a first
+look. A part is ready to lock when no block falls at normal load (own weight, full
+crowds, full typhoon with its own wind), in big blocks **and** in small ones
+(`fine=1`, 6 m), and it does not fall just above that either. Twice the load is a
+goal and not a gate.
 
-Blocks that fall at normal load. "Big" is the usual cut, up to 25 m. "Small" cuts
-everything to 6 m (`fine=1`), because a big block is stiff and hides bending. A part
-is finished only when both say 0 **with its own wind**.
+**The old zeros proved less than they seemed to.** They came from the old testers, with
+a wind too weak for small things and with posts of rock where there is only air. They
+are kept in the last column to show that, and no part is locked on them.
 
-| Part, with all it carries      | Blocks | Shared, big | small  | Own, big |
-|--------------------------------|-------:|------------:|-------:|---------:|
-| Start hall, ledge, square      |  3,543 |           0 |      0 |        0 |
-| Main tower, railway, 7 bridges |  4,465 |           0 |      0 |  **264** |
-| Gauge, great arch, high        |  4,503 |           0 |      0 |   **15** |
-| bridges, 7 small bridges       |        |             |        |          |
-| West tower, west road, 4       |  1,952 |           0 |      0 |   **74** |
-| bridges                        |        |             |        |          |
-| Drum, east roads, 6 bridges    |  4,052 |           0 |      0 |   **36** |
-| Drum with the New Tower        | 12,530 |           0 |      0 |   **36** |
-| Dam (without the lake's push)  |    630 |           0 |      0 |        0 |
-| Street at 0 and south ridge    |    494 |           0 |      0 |        0 |
-| Cable car stations             |     32 |           0 |      0 |        0 |
-| Six stairs up the walls        |  3,615 |           0 |      0 |        0 |
+Blocks that fall at normal load, 22 December, repaired tester, hill cut to its real
+shape, big blocks:
 
-"Shared wind" is the old rule and was too weak for anything small. The shared-wind
-runs were made in both testers. Own wind has so far been run in the fast one only,
-with big blocks. **What falls with its own wind:** the railway's four leaning legs,
-the span from the great arch to the Gauge, the west road, the south-east road, and
-the Drum's covered bridge at -80. The towers themselves lose nothing.
+| Part, with all it carries     | Blocks | Falls     | Old zero from       |
+|-------------------------------|-------:|----------:|---------------------|
+| Start hall, ledge, square     |  3,499 |     **0** | old tester          |
+| Main tower with the railway   |  4,501 | **1,154** | old, weak wind: 0   |
+| Main tower without it         |  3,630 |   **492** | not run             |
+| Gauge, great arch, high       |  4,517 |   **692** | old, weak wind: 0   |
+| bridges                       |        |           |                     |
+| West tower, west road         |  1,952 |    **70** | old, weak wind: 0   |
+| Drum, east roads              |  4,052 |    **54** | old, weak wind: 0   |
+| Six stairs up the walls       |  3,510 | **1,145** | old, false rock: 0  |
+| Street at 0, ridge, station   |  1,000 |   **252** | old, false rock: 0  |
+| Dam, with no lake behind it   |    630 |         0 | old: 0              |
+| Ferry house on the dam        |     16 |    **16** | not run             |
+| Cable car stations            |     32 |         0 | old: 0              |
+| Spur bridges                  |      - |   not run | not run             |
+| Drum with the New Tower       |      - |   not run | old, weak wind: 0   |
 
-The three spur bridges between the hall and the main tower are not in this table yet.
-Twice the load has not been run with this wind.
+The stairs now belong to the stairs helper, and the great arch, the railway, the high
+bridges and the spur bridges to the bridges helper.
+
+**How much more wind until something falls.** 1.0 is the full typhoon.
+
+| Part       | 1.0 | 1.2 | 1.2, small blocks | 1.5             |
+|------------|----:|----:|------------------:|-----------------|
+| Start hall |   0 |   0 |                 0 | 45, shops first |
 
 ### The start hall and ledge
 
@@ -403,14 +409,39 @@ tongue only grazed the column they stand on.
 
 **What changed, all inside the old outline:**
 
-- Every column is as thick as its share of the load asks: 4.5 MPa in each, 1.2 m
-  thick at the top and up to 4.4 m at the bottom. All sink about 50 mm together.
-- Columns run through the floors. A floor is cast to the sides of its column.
-- All columns go down to -186. The back ones stand in sleeved shafts in the hill,
-  tied to each other by a strut at every floor. Nothing leans on the hill.
-- Each column has its own concrete pad, 3 m deep.
-- The struts stand on a corbel, 4.4 by 2.6 by 1.6 m, on the front column.
-- The top beams, under the houses, are 1.8 m wide.
+- **Eight walls carry the storm**, two in each corner of the middle, each cast in one
+  piece from the top floor to the rock at -186, 1.2 m thick or more. They stand in
+  place of columns, not between them. Every bay keeps a doorway 3.4 m wide and 4.6 m
+  high.
+- Every column and wall is as thick as its share of the load asks: 3.6 MPa in each. All
+  sink alike, about 50 mm. Floors are cast to the sides of what carries them.
+- All stand on -186. The back ones are in sleeved shafts in the hill, tied to each
+  other by a strut at every floor. Nothing leans on the hill.
+- Each has its own concrete pad, 3 m deep.
+- The struts of the tongue stand on a corbel on the front wall.
+- Beams are 1.8 m wide, 3.0 m under the houses on top and where a beam ties one wall
+  to the next.
+- Round the columns halfway between two walls the floor has a gap and lies on the beams.
+
+**What failed first, so nobody tries it again.** Before the walls the hall lost 3,540 of
+3,543 blocks. Walls fitted between the columns tore along the seam from plain weight,
+three times. One version passed in big blocks and fell completely in small ones.
+
+**How close it is.** The hardest spot is at 83% of breaking at normal load and 97% at
+1.2 times the wind. The tester also tries the crowd on one half only, eight ways.
+
+**A beam end by hand.** A bare frame with a textbook answer, end moment in kNm:
+
+| Frame, height by span, section | Load     | By hand | Tester |
+|--------------------------------|----------|--------:|-------:|
+| 20 by 20 m, 1.0 m              | weight   |     431 |    450 |
+| 20 by 20 m, 1.0 m              | sideways |     9.5 |   10.2 |
+| 16 by 24 m, 1.2 m              | weight   |   1,035 |  1,055 |
+| 16 by 24 m, 1.2 m              | sideways |    13.8 |   13.4 |
+
+In the hall itself the shear at a beam's end agrees (280 kN by hand, 263 to 303 in the
+tester). The bending there does not follow from that formula, because the floor is cast
+to the beam along its whole length and takes most of it.
 
 **By hand.** The tester never breaks rock, so these were worked out apart.
 

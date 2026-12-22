@@ -45,7 +45,7 @@ for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0)
 high_bridges(GAU)      # bridges.py
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
-STRESS=4500.; FLOORT=1.; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; what the square's houses weigh on the top floor
+STRESS=3600.; FLOORT=1.; TIE=1.2; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; how much wider the beams are that tie one wall to the next; what the square's houses weigh on the top floor
 def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
     """an arcaded hall: rows of piers under vaults, floor by floor"""
     nx=round((x1-x0)/bay); nz=round((z1-z0)/bay); bx,bz=(x1-x0)/nx,(z1-z0)/nz; g=name; N=len(lv)-1
@@ -69,9 +69,9 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
                 FN[j,i,k]=F_; t=0. if (i,k) in node else max(1.2,math.sqrt(F_/STRESS)); F_+=t*t*(lv[j+1]-lv[j])*24.5; SZ[j,i,k]=max(1.2,math.sqrt(F_/STRESS))
     for w in brace:                                     # as thick as its load asks, so that walls and columns are pressed alike and sink alike
         G_=0.
-        for j in range(N-1,-1,-1): L_=WL[w][1]-WL[w][0]; f=sum(FN[j,i,k] for (i,k),v in node.items() if v==w); t=max(.9,(f+G_)/L_/STRESS); G_+=t*L_*(lv[j+1]-lv[j])*24.5; WT[w,j]=round(max(.9,(f+G_)/L_/STRESS),2)
+        for j in range(N-1,-1,-1): L_=WL[w][1]-WL[w][0]; f=sum(FN[j,i,k] for (i,k),v in node.items() if v==w); t=max(1.2,(f+G_)/L_/STRESS); G_+=t*L_*(lv[j+1]-lv[j])*24.5; WT[w,j]=round(max(1.2,(f+G_)/L_/STRESS),2)
     for j in range(N):
-        y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=1.8 if j==N-1 else 1.1; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
+        y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=3.0 if j==N-1 else 1.8; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
         for i in range(nx+1):
             for k in range(nz+1):
                 if mid(i,k) or (i,k) in node: continue
@@ -83,6 +83,8 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
             for q,(o,s_) in enumerate(((a,1),(b,-1))):      # up to the face of the other wall
                 v=node[(o,l) if ax=='x' else (l,o)]
                 if v!=w: u0,u1=(u0+WT[v,j]/2,u1) if s_>0 else (u0,u1-WT[v,j]/2)
+                for v in brace:                          # and the first ends flush with the far side of the second, so that no floor is pinched on its end
+                    if v!=w and v[0]!=ax and v[3]==o and l in (v[1],v[2]) and node[(o,l) if ax=='x' else (l,o)]==w: u0,u1=(o*d-WT[v,j]/2,u1) if s_>0 else (u0,o*d+WT[v,j]/2)
             if not j: below=add('foundation',f'{name}.pad.core{n_}',(at((u0+u1)/2)[0],y0-1.5,at((u0+u1)/2)[1]),(u1-u0,3.,t+.8),yw,on='rock',col=CONC,g=name,dist=dist)
             else: below=f'{name}.{j-1}.core{n_}'
             cuts=[u0]+[v for q in range(a,b) for v in ((q+.5)*d-dw/2,(q+.5)*d+dw/2)]+[u1]; J_=[add('wall',f'{nm}.jamb{q//2}',(at((c0+c1)/2)[0],y0+dh/2,at((c0+c1)/2)[1]),(c1-c0,dh,t),yw,on=[below],col=STONE,g=g,dist=dist) for q,(c0,c1) in enumerate(zip(cuts,cuts[1:])) if q%2==0]
@@ -91,18 +93,18 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
         for i in range(nx):
             for k in range(nz+1):
                 x,z=x0+(i+.5)*bx,z0+k*bz
-                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw+TIE*(bool(brace) and j<N-1 and i in (nx//2-1,nx//2) and 0<k<nz)),0,on=on(C(i,k),C(i+1,k)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i+1) for b in (k-1,k)],col=STONE,g=g,dist=dist)
                 if k in (0,nz) and float(ground(x,z))<y1-4: dress((x,y1-1.-bx*.27,z),(bx,bx*.54,1.5),0,0,STONE,t=1,p=(bx/2-1.,0,bx*.46),dist=dist)
         for k in range(nz):
             for i in range(nx+1):
                 x,z=x0+i*bx,z0+(k+.5)*bz
-                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw+TIE*(bool(brace) and j<N-1 and k in (nz//2-1,nz//2) and 0<i<nx)),90,on=on(C(i,k),C(i,k+1)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i) for b in (k-1,k+1)],col=STONE,g=g,dist=dist)
                 if i in (0,nx) and float(ground(x,z))<y1-4: dress((x,y1-1.-bz*.27,z),(bz,bz*.54,1.5),90,0,STONE,t=1,p=(bz/2-1.,0,bz*.46),dist=dist)
         for i in range(nx):
             for k in range(nz):
                 if (i,k) in hole or not out(j,(i,k),(i+1,k),(i,k+1),(i+1,k+1)): continue
                 x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; ex=[1.2*(i==nx-1)-1.2*(i==0),1.2*(k==nz-1)-1.2*(k==0)]; c0_,c1_,d0_,d1_=[WT[bays[b],j]/2 if b in bays and j<N-1 else 0. for b in (('z',i,k),('z',i+1,k),('x',i,k),('x',i,k+1))]      # a wall runs through the floor; the floor is cast to its side
-                add('slab',f'{name}.{j}.floor{i}.{k}',(x+(ex[0]+c0_-c1_)/2,y1-th/2,z+(ex[1]+d0_-d1_)/2),(bx+abs(ex[0])-c0_-c1_,th,bz+abs(ex[1])-d0_-d1_),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor
+                add('slab',f'{name}.{j}.floor{i}.{k}',(x+(ex[0]+c0_-c1_)/2,y1-th/2,z+(ex[1]+d0_-d1_)/2),(bx+abs(ex[0])-c0_-c1_,th,bz+abs(ex[1])-d0_-d1_),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)]+[f'{name}.{j}.{a}.{b}' for a in (i,i+1) for b in (k,k+1) if brace and (a==nx//2 or b==nz//2)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor. Round the columns halfway between two walls there is a gap: the floor lies on the beams there, and the push from wall to wall does not go through the column
 
         hx=[i for i,_ in hole]; hzz=[k for _,k in hole]; a0,a1,c0,c1=x0+min(hx)*bx,x0+(max(hx)+1)*bx,z0+min(hzz)*bz,z0+(max(hzz)+1)*bz
         for (cx,cz,l,yw) in (((a0+a1)/2,c0,a1-a0,0),((a0+a1)/2,c1,a1-a0,0),(a0,(c0+c1)/2,c1-c0,90),(a1,(c0+c1)/2,c1-c0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
