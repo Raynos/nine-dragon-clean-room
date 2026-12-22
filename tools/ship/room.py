@@ -25,8 +25,8 @@ Who ends while waiting and starts again within ten minutes under the same name k
 It fits when the Mac's memory, less the system, less every program outside the line, less what those in it hold or asked
 for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
-nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city unless it stands first), and the
-others pass it; under 12 nobody does: memory that does not fit goes there.
+nobody new gets in. Under 14 GB of free disk no film gets in (its name says "film"), and when the disk has fallen by more than 2 GB within ten
+minutes, no page, film or join under 15 (a join that stands first may); the others pass them. Under 12 nobody gets in: memory that does not fit goes there.
 The small door: while the whole city runs, or waits for others than small runs to end, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
@@ -40,7 +40,7 @@ import argparse, fcntl, json, os, re, select, shutil, signal, subprocess, sys, t
 KINDS = ['whole', 'strength', 'pages', 'types']
 LARGE = 15                              # GB from which on a run of the whole city keeps tests out beside it
 FULL = 8                                # GB in the swap file above which none of it counts as free
-DISK, LEAST, SPARE = 15, 12, 4          # GB of free disk below which nothing that writes much gets in, and nobody; GB of memory always left over
+DISK, FILM, LEAST, SPARE = 15, 14, 12, 4    # GB of free disk below which nothing that writes much gets in while the disk fills fast, no film ever, and nobody; GB of memory always left over
 PATIENT = 10 * 60                       # s after which a waiter goes before all but the whole city, or tests would never get on
 LONG = float(os.environ.get('ROOM_LONG', 25 * 60))       # s after which a waiter also goes before the tests' turn
 TURN = 1e5                              # 'came' of the one whose turn it is: after those put first by hand, before all others
@@ -164,7 +164,24 @@ def steady():
 def named(one): return bool(one.get('first')) and not one.get('turn')                       # put first by hand
 
 
-def needs(one): return LEAST if one.get('low') and of(one) != 'pages' and (one.get('first') or not re.match(r'join\b', one['what'])) else DISK   # (`low`: its own room.py knows of LEAST)
+def fell(at):
+    """has the free disk fallen by more than 2 GB within ten minutes? Then pages, films and joins wait for 15 GB again."""
+    if 'ROOM_DISK' in os.environ: return float(os.environ.get('ROOM_FELL', 0)) > 2
+    path, now, left = os.path.join(at, 'disk.txt'), time.time(), disk(at)
+    try:
+        with open(path) as f: seen = [s for s in json.load(f) if now - s[0] < 600]
+    except (OSError, ValueError): seen = []
+    if not seen or now - seen[-1][0] > 15:
+        seen.append([now, left])
+        with open(f'{path}.{os.getpid()}', 'w') as f: json.dump(seen, f)
+        os.replace(f'{path}.{os.getpid()}', path)
+    return max(s[1] for s in seen) - left > 2
+
+
+def needs(one, fast=False):
+    """GB of free disk this one needs to get in"""
+    if of(one) != 'pages' and (one.get('first') or not re.match(r'join\b', one['what'])): return LEAST
+    return DISK if fast else FILM if of(one) == 'pages' and re.search(r'\bfilm', one['what'], re.I) else LEAST
 
 
 def of(one): return one.get('was', one['kind'])
@@ -421,11 +438,11 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left = disk(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, fast = disk(at), fell(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o, fast))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
-            least = needs(one)
+            least = needs(one, fast)
             if left < least: why = f"{'nobody new gets in' if least == LEAST else 'nothing new gets in that writes much'}: {left:.1f} GB of disk free, under {least}"
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
@@ -457,7 +474,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
         if why and (time.time() - said > 60 or (why[:12] != reason and time.time() - said > 5)):
             print(f'Waiting for memory: {why}.' + (' In: ' + '; '.join(f"{o['what']} ({o['gb']:g} GB)" for o in running) if running else ''), flush=True)
             said, reason = time.time(), why[:12]
-        if why: time.sleep(2)
+        if why: time.sleep(2 if ahead < 4 else min(5 if one['small'] else 12, 2 + ahead / 4))          # (each look holds the lock: 55 waiters looking every 2 s made it 5 s long for the first)
         mem = None if ahead or left < least or (city and kind == 'types') else {} if 'ROOM_OTHERS' in os.environ else footprints()                               # (a second's work, so outside the lock)
 
 
@@ -537,7 +554,7 @@ def show():
     at = folder()
     with locked(at): ps = programs(); some = entries(at, ps)
     mem = footprints(); free, parts = fits(some, ps, mem); left = disk(at)
-    print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else f', under {DISK}: no pages, films or joins get in' if left < DISK else ''))
+    print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else ', and it fell by more than 2 GB in ten minutes: no pages, films or joins get in under 15' if left < DISK and fell(at) else f', under {FILM}: no films get in' if left < FILM else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
         print(f"  {'in   ' if one['state'] == 'in' else 'waits'} {(time.time() - one.get('since', one.get('began', one['came']))) / 60:4.0f} min  {of(one):8s} asked {one['gb']:g} GB"
               + (f", holds {one['holds']:.1f}" if 'holds' in one else '') + (', by the small door' if one.get('door') else '') + (f", put first: {one['first']}" if one.get('first') else '') + f"  {one['what']}, process {one['pid']}")

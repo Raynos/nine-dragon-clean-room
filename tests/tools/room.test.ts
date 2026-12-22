@@ -41,15 +41,18 @@ it('lets in what fits, then goes by rank and not by arrival, and overtakes nobod
   expect(isIn().slice(3)).toEqual(['types', 'strong', 'page']);              // three others went in before: the types' turn
 }, 90_000);
 
-it('lets no pages and no join in when the disk is nearly full, but others past them, and nobody when it is worse', async () => {
-  start('film', 'pages', 1, { ROOM_DISK: '14.2' });
-  expect(await until(() => log.some((line) => /nothing new gets in that writes much: 14\.2 GB of disk free, under 15/.test(line)))).toBe(true);
-  start('join of an old city', 'strength', 1, { ROOM_DISK: '14.2' }); start('piece', 'strength', 1, { ROOM_DISK: '14.2' });
-  expect(await until(() => isIn().includes('piece'))).toBe(true);
+it('lets no film in under 14 GB of free disk, no pages and no join under 15 while the disk fills fast, and nobody under 12', async () => {
+  start('three films', 'pages', 1, { ROOM_DISK: '13.8' });
+  expect(await until(() => log.some((line) => /nothing new gets in that writes much: 13\.8 GB of disk free, under 14/.test(line)))).toBe(true);
+  start('stills', 'pages', 1, { ROOM_DISK: '13.8' }); expect(await until(() => isIn().includes('stills'))).toBe(true);
+  const fast = { ROOM_DISK: '14.2', ROOM_FELL: '2.4' };
+  start('more stills', 'pages', 1, fast); start('join of an old city', 'strength', 1, fast);
+  expect(await until(() => log.filter((line) => /writes much: 14\.2 GB of disk free, under 15/.test(line)).length === 2)).toBe(true);
+  start('piece', 'strength', 1, fast); expect(await until(() => isIn().includes('piece'))).toBe(true);
   start('late', 'whole', 1, { ROOM_DISK: '11.9' });
   expect(await until(() => log.some((line) => /nobody new gets in: 11\.9 GB of disk free, under 12/.test(line)))).toBe(true);
-  expect(isIn()).toEqual(['piece']);
-  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[1].pid), '--what', 'named'], { env: env() });
+  expect(isIn()).toEqual(['stills', 'piece']); runs[5].kill('SIGKILL');
+  spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[3].pid), '--what', 'named'], { env: env() });
   expect(await until(() => isIn().includes('join of an old city'))).toBe(true);
 }, 60_000);
 

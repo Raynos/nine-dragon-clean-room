@@ -69,7 +69,7 @@ Read this first, then your row in
   capture, so that it waits for a timing to end.
 - Heavy runs wait in one line until they fit into this Mac's memory, the whole city first, then
   strength runs, pages and films, type checks and tests; `mini-run.sh`, `try.mjs`, `test.mjs` and
-  `timing.mjs` do it by themselves, and under 15 GB of free disk no pages or films get in. Start any
+  `timing.mjs` do it by themselves, and with little free disk films and then pages wait. Start any
   other run over 2 GB with `python3 tools/ship/room.py run --gb 4 --kind strength -- <command>`
   (`whole`, `strength`, `pages` or `types`), and see who is in with `python3 tools/ship/room.py list`.
   Ask for what the run needs: far above that it is stopped. All the rules are in `project/TOOLS.md`.
