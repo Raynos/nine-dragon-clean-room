@@ -42,7 +42,7 @@ if __name__=='__main__':
             try:
                 with contextlib.redirect_stdout(b): r=T.run(RUNS[n],v=int(v),tester=stand if opt.get('fast') else None)
             except SystemExit as e: print(b.getvalue()); print(f'{n:10} wind x{w}  NO RESULT: {e}',flush=True); return None
-            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'leaning load' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT T' in l or 'BOLTED' in l or 'SMALL BL' in l or 'KEPT WH' in l or 'NOT PINS' in l or 'slivers' in l or 'TIED TO' in l or 'TOO STRICT' in l or 'SHEAR BARS' in l or 'ON AIR' in l or 'over the working' in l)]
+            [print('  ',l.strip()[:400]) for l in b.getvalue().split('\n') if not v and ('really pushed' in l or 'leaning load' in l or 'slender,' in l or 'posts of rock' in l or 'WRONG CHOICE' in l or 'NOT T' in l or 'BOLTED' in l or 'SMALL BL' in l or 'KEPT WH' in l or 'NOT PINS' in l or 'slivers' in l or 'TIED TO' in l or 'TOO STRICT' in l or 'SHEAR BARS' in l or 'ON AIR' in l or 'over the working' in l)]
             if v: print(b.getvalue())
             return r
         for n in which:
