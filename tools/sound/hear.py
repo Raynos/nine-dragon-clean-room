@@ -31,11 +31,11 @@ def number(n):
 
 
 NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, '640': 'six forty', '610': 'six ten', '610s': 'six tens', 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
-SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
+SAME = {'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighbours', 'neighbor': 'neighbour', '6th': 'sixth', 'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'fays': 'feis', 'wail': 'whale', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'foong': 'fong', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
 def words(text):
-    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000')
+    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('ive a ', 'i have a ')
     out = []
     for word in re.findall(r"[a-z0-9']+", text):
         out += NUMBERS.get(word, SAME.get(word, word)).split()
