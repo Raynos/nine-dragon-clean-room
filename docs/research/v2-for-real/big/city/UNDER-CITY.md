@@ -69,8 +69,9 @@ but the walls stand square to the front of their bay. Where a street bends, 38
 walls stood partly or wholly beside their strips. The tester did not notice: the
 walls found their hold on the floor and the rock. The cliff check found it on 22
 December. In the drawing every strip now lies under its wall, and those of
-Kitchen Line and Temple Street are 2.6 and 3.2 m wide. So far the wall
-beside the Red Door, Kitchen Line and Temple Street have stood a storm like that.
+Kitchen Line and Temple Street are 2.6 and 3.2 m wide. So far the
+wall beside the Red Door, Kitchen Line and Temple Street have stood a storm like
+that.
 
 | District                     | Lowest walls | Beside their strip |
 |------------------------------|--------------|--------------------|
@@ -219,9 +220,10 @@ the usual 0.80 m it bent at 90%; now nothing there is over 85%.
 
 **The shelter on floor 6** (M6) is a small room of concrete beside the stair,
 2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
-50 cm thick. In the storm nothing falls. The two falls of the house on this drawing
-are still to be run.
-The front door is open 1.9 m wide between two piers, the back door 1.5 m.
+50 cm thick. In the storm nothing falls. When the house comes down in the first
+fall, the shelter stays whole but the landing before its door goes. So no way
+leads out over that landing: he leaves by the short cut from the shelter down to
+floor 5 (building check, 22 December).
 
 ### Mends that are worked out and not drawn
 

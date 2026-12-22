@@ -13,7 +13,8 @@ def cave(b,L,H,D,col=WETROCK,skip='',mat=0,floor=(2,(.15,.145,.135))):
     """the inside of a room in the rock: u -L/2..L/2, height 0..H, d 0..D. skip: sides left open (f front, b back, l left, r right, t top; B: back, drawn by the caller, because every wall runs 0.4 m past the room and this one stood 0.4 m into a doorway)"""
     b.box(0,-.15,D/2,(L+.6,.3,D+.6),*floor); hole(b,L+.7,-.3,H+.35,-.35-(2.6 if 'f' in skip else 0),D+.35+(2.6 if 'b' in skip else 0))
     if 't' not in skip: b.box(0,H+.2,D/2,(L+.8,.4,D+.8),mat,col)
-    for k,u,d,s in (('f',0,-.2,(L+.8,H,.4)),('b',0,D+.2,(L+.8,H,.4)),('l',-L/2-.2,D/2,(.4,H,D+.8)),('r',L/2+.2,D/2,(.4,H,D+.8))):
+    l_,r_,f_,b_=(0. if k in skip else .4 for k in 'lrfb')      # a wall runs on past the corner only where the side beside it is closed. Where that one is open its end stood 0.4 m in the doorway, on every storey of the shafts
+    for k,u,d,s in (('f',(r_-l_)/2,-.2,(L+l_+r_,H,.4)),('b',(r_-l_)/2,D+.2,(L+l_+r_,H,.4)),('l',-L/2-.2,(D+b_-f_)/2,(.4,H,D+f_+b_)),('r',L/2+.2,(D+b_-f_)/2,(.4,H,D+f_+b_))):
         if k not in skip and not (k=='b' and 'B' in skip): b.box(u,H/2,d,s,mat,col)
     x,_,z=b.p(0,0,D/2); r=max(L,D)/2+.4; rock(x-r,x+r,b.y,b.y+H,z-r,z+r)
 def doorway(b,u,d,w=1.6,h=2.4,col=STEEL,t=.3,turn=0):
