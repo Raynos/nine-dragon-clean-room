@@ -10,7 +10,7 @@
 **Three stages.** The State cell of every row says which it is in.
 
 1. **Now.** Every row marked **Open**, once the rows it needs have passed. That is
-   174 rows. None of them needs the final city.
+   177 rows. None of them needs the final city.
 2. **When the city is locked.** Its data, the whole city in grey, the laptop
    test, mission 1 in grey and the first real street: B4d, B4c, B7, B20, B11a, M1a, L4, Z5,
    Z7.
@@ -295,11 +295,11 @@ back.
 | 5 First district finished. A stranger      | Z1–Z7, B16, B20, T1–T7, L5–L9,|
 | plays an hour unaided                      | L23, L24, R2, R3, S4, D4, B11c|
 | 6 Levels 1 to 6 in one go. The block falls | D1–D3, D5–D7, D24, M1–M6,     |
-|                                            | K1–K13, K15, K18, K20, K21,   |
-|                                            | K22a, K23, F1–F6, F8a, F8b,   |
-|                                            | S8, Z17, B18                  |
-| 7 Down to the power station. Lights go out | D8–D13, M7–M12, K14, K16, K17,|
-|                                            | Z13a, F8e, F8f                |
+|                                            | K1–K13, K15, K16a, K18, K20,  |
+|                                            | K21, K22a, K23, K28, F1–F6,   |
+|                                            | F8a, F8b, S8, Z17, B18        |
+| 7 Down to the power station. Lights go out | D8–D13, M7–M12, K14, K16b,    |
+|                                            | K17, K29, K30, Z13a, F8e, F8f |
 | 8 The climb, the last duel, the ending     | D14–D23, M13–M20, K19,        |
 |                                            | K22b–K27b, P21, F7, F8c, F8d, |
 |                                            | F8g                           |
@@ -409,7 +409,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **301 rows, about 596 sittings.** Most rows are one sitting. P7 and B4b are
+- **304 rows, about 599 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen.
 - **Needs** names rows that must have passed their proof.
 - **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
@@ -899,15 +899,15 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | F3   | The Rail King's entrance, finish  | F2, P8, L19       | 12   | Open   |
 | F4   | C3: the first defeat              | F3, L18, P22      | 12   | Waits  |
 | F5   | Fall recorder                     | F1, B10a          | –    | Open   |
-| F6   | C7 and C8: the block              | F4, F5, K8        | 12   | Waits  |
+| F6   | C7 and C8: the block              | F4, F5, K8, L20a  | 12   | Waits  |
 | F7   | C10 and C11: the last duel        | F4, P21, L9       | 12   | Waits  |
 | F8a  | C1: over the valley               | F1, L11           | 12   | Waits  |
 | F8b  | C2: Zhen lands                    | F4                | 12   | Waits  |
-| F8c  | C4: the master dies               | F2, L18, L20f, B7 | 12   | Waits  |
-| F8d  | C5: Zhen kills Shing              | F2, L20c, R7, B7  | 12   | Waits  |
-| F8e  | C6: the riverside goes dark       | F1, L11, R5       | 12   | Waits  |
-| F8f  | C9: the station runs up           | F1, Z13a          | 12   | Waits  |
-| F8g  | C12: the city answers             | F7, L11, R5       | 12   | Waits  |
+| F8c  | C4: the master dies               | F4, L20f, K29, B7 | 12   | Waits  |
+| F8d  | C5: Zhen kills Shing              | F4, L20c, R7, B7  | 12   | Waits  |
+| F8e  | C6: the riverside goes dark       | F1, L11, R5, K30  | 12   | Waits  |
+| F8f  | C9: the station runs up           | F1, Z13a, K16b    | 12   | Waits  |
+| F8g  | C12: the city answers             | F7, L11, R5, K29  | 12   | Waits  |
 
 C1 to C12 are the twelve cutscenes in the story bible.
 
@@ -948,7 +948,15 @@ C1 to C12 are the twelve cutscenes in the story bible.
 - **F2** Three exchanges, with blades meeting within 5 cm.
 - **F5** The same heap ten times out of ten.
 - **F3, F4, F6 to F8g** Each passes the bar in the people chapter. One repair is
-  allowed. A second failure deletes the scene.
+  allowed. A second failure deletes the scene. The missions have the shots: C1 to C3 in M1,
+  C4 in M18, C5 in M19, C6 in M9, C7 and C8 in M6, C9 in M12, and C10 to C12 in M20. No
+  other mission has one.
+- **F8c** carries the ending, so a second failure goes to the lead before anything is
+  deleted. Its fifth shot is three seconds with no cut in it. A viewer who has played M12
+  counts two between the knock and the blow. Tao's face leaves the slot only after Master
+  Ren has turned his back.
+- **F8g** has one shot for each of the three endings. The pen goes on from where it
+  stopped, through the stain.
 
 ## Main missions
 
@@ -966,13 +974,13 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 |------|---------------------------|--------------------------|------|--------|
 | M1a  | One Hand                  | P5, P8, K1               | –    | Waits  |
 | M1b  | One Hand, finished        | M1a, F4, F8a, F8b        | –    | Waits  |
-| M2a  | The Rent                  | P8, K7                   | –    | Waits  |
+| M2a  | The Rent                  | P15, K7, K28             | –    | Waits  |
 | M2b  | The Rent, finished        | M2a, F3                  | –    | Waits  |
-| M3a  | The Door                  | K2, K3, K15              | –    | Waits  |
+| M3a  | The Door                  | K1, K2, K3, K15          | –    | Waits  |
 | M3b  | The Door, finished        | M3a, L20a                | –    | Waits  |
-| M4a  | The Show                  | K2, K15                  | –    | Waits  |
+| M4a  | The Show                  | K1, K2, K4, K15, K16a    | –    | Waits  |
 | M4b  | The Show, finished        | M4a                      | –    | Waits  |
-| M5a  | Nine O'Clock              | K3, K5                   | –    | Waits  |
+| M5a  | Nine O'Clock              | K3, K5, P17              | –    | Waits  |
 | M5b  | Nine O'Clock, finished    | M5a, K21                 | –    | Waits  |
 | M6a  | One More Cut              | P15, K1–K8               | –    | Waits  |
 | M6b  | One More Cut, finished    | M6a, F6, P23             | –    | Waits  |
@@ -980,30 +988,30 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 | M7b  | Six Eleven, finished      | M7a, M6b                 | –    | Waits  |
 | M8a  | The Burying               | K4, K7, K16a, K17        | –    | Waits  |
 | M8b  | The Burying, finished     | M8a                      | –    | Waits  |
-| M9a  | Goodnight                 | K6, K16a                 | –    | Waits  |
+| M9a  | Goodnight                 | K6, K7, K16a, K30        | –    | Waits  |
 | M9b  | Goodnight, finished       | M9a, R5, F8e             | –    | Waits  |
-| M10a | The Gate                  | K4, K5                   | –    | Waits  |
+| M10a | The Gate                  | P16, K4, K5, K30         | –    | Waits  |
 | M10b | The Gate, finished        | M10a, P24                | –    | Waits  |
 | M11a | The Count                 | K2, K4, K14, K15, K16a   | –    | Waits  |
 | M11b | The Count, finished       | M11a                     | –    | Waits  |
-| M12a | The First Station         | Z13a, K5, K6             | –    | Waits  |
+| M12a | The First Station         | Z13a, K5, K6, K29        | –    | Waits  |
 | M12b | First Station, finished   | M12a, K16b, F8f          | –    | Waits  |
-| M13a | Nobody Believes a Screen  | K16a, K19                | –    | Waits  |
+| M13a | Nobody Believes a Screen  | K15, K16a, K19, Z8       | –    | Waits  |
 | M13b | The Screen, finished      | M13a, R7, L20c           | –    | Waits  |
-| M14a | Left Arm                  | K4, K16a                 | –    | Waits  |
+| M14a | Left Arm                  | K4, K16a, Z8             | –    | Waits  |
 | M14b | Left Arm, finished        | M14a                     | –    | Waits  |
-| M15a | Supper                    | Z13b, K1, K17            | –    | Waits  |
+| M15a | Supper                    | Z13b, K1, K8, K17        | –    | Waits  |
 | M15b | Supper, finished          | M15a, L20b, L20d, L20e   | –    | Waits  |
 | M16a | Their Windows             | K5–K6, K15, K25–K26      | –    | Waits  |
 | M16b | Their Windows, finished   | M16a, K19                | –    | Waits  |
 | M17a | The Cut                   | K2, K7, K15, K27a        | –    | Waits  |
 | M17b | The Cut, finished         | M17a, K27b               | –    | Waits  |
-| M18a | Quiet                     | P16, K3, K4              | –    | Waits  |
+| M18a | Quiet                     | P16, K3, K4, K6          | –    | Waits  |
 | M18b | Quiet, finished           | M18a, P25, F8c, K21      | –    | Waits  |
-| M19a | The Last Day              | K5, K6, K16a             | –    | Waits  |
+| M19a | The Last Day              | K5, K16a, K28, K30       | –    | Waits  |
 | M19b | The Last Day, finished    | M19a, F8d                | –    | Waits  |
-| M20a | Both Hands                | P21, Z13c, K15           | –    | Waits  |
-| M20b | Both Hands, finished      | M20a, P26, F7, F8g       | –    | Waits  |
+| M20a | Both Hands                | P21, Z13c, K15, K29, K30 | –    | Waits  |
+| M20b | Both Hands, finished      | M20a, P26, F7, F8g, K26  | –    | Waits  |
 
 **Proof for a.** A bot finishes it, and its run joins the hourly checks. A stranger gets from
 the first goal to the last without help.
@@ -1019,7 +1027,7 @@ room, then used wherever a mission names it.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| K1   | Lines that catch a thrown man     | P4, P7            | –    | Open   |
+| K1   | Lines: men, stalls and sandbags   | P4, P7            | –    | Open   |
 | K2   | Hold one spot: door, stair, deck  | P4                | –    | Open   |
 | K3   | A friend who fights beside you    | P5, K2            | –    | Open   |
 | K4a  | One arm, one breath, no sword     | P4                | –    | Open   |
@@ -1029,11 +1037,11 @@ room, then used wherever a mission names it.
 | K7   | Carrying people, and a coffin     | P7                | –    | Open   |
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
 | K9   | Live presses inside a scene       | F1                | –    | Open   |
-| K10  | Story buttons: click, knock, hold | T1                | –    | Open   |
+| K10  | Buttons: click, knock, hold, wind | T1                | –    | Open   |
 | K11  | Goals, and Kang's counter         | T1                | –    | Open   |
 | K12  | Looking and counting              | T1                | –    | Open   |
 | K13  | Lights that follow the story      | R5, Z3            | 11   | Open   |
-| K14  | The lamp, bad air and the dark    | L5                | –    | Open   |
+| K14  | The drains: lamp, bad air, ropes  | L5                | –    | Open   |
 | K15  | Water that rises and tells        | B6, L9            | –    | Open   |
 | K16a | Crowds with one job               | R1, L13           | –    | Open   |
 | K16b | Nine thousand at supper           | K16a, B11a        | –    | Waits  |
@@ -1050,47 +1058,58 @@ room, then used wherever a mission names it.
 | K24b | Side-story games, levels 7 to 13  | Z2, K7, W3        | –    | Open   |
 | K24c | Side-story games, levels 14 to 20 | Z2, K7, W3        | –    | Open   |
 | K25  | The private beach, a sealed hall  | G8, B8c, L9, L23  | –    | Waits  |
-| K26  | Its sun, which sets on a rail     | K25, L7           | –    | Waits  |
+| K26  | Its sun, let down by a hand wheel | K25, L7           | –    | Waits  |
 | K27a | A duel on the beat, in grey       | S3, P4            | 17   | Open   |
 | K27b | The ballroom, and Miss Kwan       | K27a, K16a, L17   | –    | Waits  |
+| K28  | The train: crossings, bends, dark | P8                | –    | Open   |
+| K29  | Five seconds: board, paper, lever | K10, K13          | –    | Open   |
+| K30  | Big doors and pumps that move     | P8, K16a          | –    | Open   |
 
 **Proof**
 
-- **K1** (M1, M6, M15) A man thrown off a roof drops 2 m, hangs on his line,
-  swings and climbs back. Two fighters can share one rope.
+- **K1** (M1, M3, M4, M6, M15) A man thrown off a roof drops 2 m, hangs on his line,
+  swings and climbs back. Two fighters can share one rope. The hook or the sword also
+  brings things down: a striped stall, a loaded cart, a painted street, a sandbag.
 - **K2** (M3, M4, M6, M11, M17) He holds a doorway alone, holds nine metres of floor,
-  and is pushed back a step at a time without sliding.
+  and is pushed back a step at a time without sliding. In M6 he holds one step against
+  Zhen for forty seconds, and nobody can skip it.
 - **K3** (M3, M5, M6, M18) Two men in one doorway, neither in the other's way. Zhen
   helps, calls moves and never steals the last blow. Yun climbs ahead and never waits.
 - **K4a** (M8, M10, M11, M14) One arm, half a sword, no sword, ten seconds of breath. A
   bot can win each.
-- **K4b** (M4, M6, M11, M18) Pitch black by ear, without a sound, and with a child on
-  each arm.
+- **K4b** (M4, M6, M11, M14, M18) Pitch black by ear, without a sound, and with a child on
+  each arm. In M14 a step is hidden under the click of the breathing machines.
 - **K5** (M5, M6, M10, M12, M16, M19) Live rows, steam, hot plates, turning wheels,
   glass string. Each warns by sight and by sound.
-- **K6** (M6, M7, M9, M12, M16, M18, M19) A stage cloud, a rising lift, a coffin sledge,
-  a water wheel, a cable, a counterweight, a dead train. Nobody slips through any.
-- **K7** (M2, M6, M8, M17) Yun climbs with him on her back. He carries children, an old woman
-  and one corner of a coffin.
+- **K6** (M6, M7, M9, M12, M16, M18) A stage cloud, a rising lift, a coffin sledge, a
+  water wheel, a cable, a counterweight. Nobody slips through any.
+- **K7** (M2, M6, M8, M9, M17) Yun climbs with him on her back. He carries children, an
+  old woman and one corner of a coffin.
 - **K8** (M6, M7) Four tilted sections, 50 m down, in 8 minutes. Dust warns 2 s before
   anything drops, lamps hang straight, furniture slides, and a rescue takes under 5 s.
-  Nobody is left in the air. It is a rescue and a fight at once.
-- **K9** (M1, M6, M16 to M18, M20) A button works inside a scene. If nobody
-  presses it, the scene goes on.
+  Nobody is left in the air. It is a rescue and a fight at once. In M15 a whole cliff of
+  houses drops half a metre, stops, and is wound back up with people in it.
+- **K9** (M1, M6, M20) A button works inside a scene. If nobody presses it, the scene goes
+  on.
 - **K10** (all) Click, knock, hold for 1.5 s, hold two at once, one button that moves by
-  itself, and a press Tao refuses while the game shows it heard.
+  itself, squeeze in time (M14), and a press Tao refuses while the game shows it heard.
+  One wheel to wind serves the gate (M9), the water gate (M12), the ropes (M15), the sun
+  (M16) and the valves (M19). A ratchet keeps what he has won.
 - **K11** (all) One goal stays unticked from M1 to M20. The counter runs 88, 611, 612,
-  811, 812.
+  811, 812, and then "in 3", "out 1" and "out 3". A clear stair in M6 starts it at 578,
+  a blocked one at 566.
 - **K12** (M7, M9, M15, M16, M20) The game knows what he looked at for a full second, and
   ticks floors as his eye passes them.
 - **K13** (all) The New Tower goes dark at nine, and one window comes back at ten past.
-  Engines stop one by one, from nine to none. A district blinks for its yes. One lamp
-  or one shop can go out alone.
-- **K14** (M11) A flame leans to good air, turns blue in bad air and can be put out.
+  Engines stop one by one, from nine to none, and in M19 three throw their blades. A
+  district blinks for its yes. One lamp or one shop can go out alone.
+- **K14** (M11) A flame leans to good air, turns blue in bad air and can be put out. In
+  the 40 m shaft he ties a rope at four rings. Then 28 people come down at once, in
+  slings and on the rungs, and he can stand and watch.
 - **K15** (M3, M4, M11, M13, M16, M17, M20) Water that runs, rises and shows a blow first, by
   reflection and by rings. He can walk through a fall.
-- **K16a** (M4, M6 to M11, M13, M19) People queue, stream past his back, lean out of a
-  fight, and shout when a shadow lifts its arm behind him.
+- **K16a** (M4, M6 to M11, M13 to M15, M19, M20) People queue, stream past his back, lean
+  out of a fight, and shout when a shadow lifts its arm behind him.
 - **K16b** (M12) Nine thousand at supper, all quiet at once, inside the people budget. Far
   diners have 20 triangles each.
 - **K17** (M7, M8, M15) A door opens in the middle of a fight and lets him out
@@ -1104,20 +1123,41 @@ room, then used wherever a mission names it.
   them opened. This is the one place where rooms repeat on purpose.
 - **K22a–K22c** The likeness check from the look chapter, children included.
 - **K23** (all) Eleven gaps heal in the stalls, the sign stays broken, and Zhen keeps her
-  cut sleeve, torn sash and scar. All of it survives a reload.
-- **K24a–K24c** ([side stories][missions]) Listening, cooking, sneaking, racing, losing
-  on purpose, matching faces, pumping air, a 250 m catch. Each is learned in 30 s.
-- **K25** (M16) Sand, a small wave, forty beds and one steel door that a clash breaks
-  in. The lamp's rail is 100 m long, so this is the biggest room in the game. Its water
-  and roof are visibly held up, and it passes B4a.
-- **K26** (M16) The player turns a hand wheel for 20 s, and the sun goes down: white,
-  yellow, red, black. Every shadow follows. Then a fight in the dark on wet sand, and it
-  can be wound back up.
+  cut sleeve, torn sash and scar. The game keeps his choices apart: in M6 the stair and
+  the cart, in M7 the forty, in M8 the door and the flowers, and the later ones. Each
+  changes the line or the picture its mission names. All of it survives a reload.
+- **K24a–K24c** ([side stories][missions]) Listening, cooking, sneaking, racing, helping
+  unseen, matching faces, pumping air, one long catch. Each is learned in 30 s.
+- **K25** (M16) Sand, a small wave, forty beds, painted hills in the water, and one
+  steel door that falls in with both of them on it. The hall is 38 by 48 m, and 24 m high.
+  Its water and roof are visibly held up, and it passes B4a. No fight.
+- **K26** (M16, M20) One lamp as big as a house, on four chains. The player turns a hand
+  wheel for 20 s and lets it down behind the hills: white, yellow, orange, red, black. Let
+  go, and it stops. Every shadow follows. Mr Tse winds it up again. In M20 it goes down
+  once more, seen from the highest roof through the hole where the door was.
 - **K27a** (M17) A bot wins on the beat and loses off it. Blows, parries and steps follow
   the music as it slows from 0.7 to 1.2 s a beat, with sound on or off.
 - **K27b** (M17) Two hundred guests, dancers passing between the two of them, and heads
   that turn when he makes a mistake. Miss Kwan passes the likeness check. She is not one
   of the 24 district heads, so no D row makes her.
+- **K28** (M2, M19) The 6:10 crosses the open valley three times, 3 to 4 minutes in all,
+  and turns inside the rock behind each wall. The roof tilts one way in the west bend and
+  the other way in the east. Beams pass at head height, a block of flats goes by at arm's
+  length, and the light changes each time. In M19 it runs once, downhill, with no power,
+  and only the brake's sparks show who is on the roof.
+- **K29** (M12, M18, M20) One table of seconds, copied from part 5 of FOUNDATIONS, runs
+  all three. In M12 he works a brass handle and forty lamps. With the lamps on, it throws
+  itself back up. With them off, he holds it, and light comes five seconds after it
+  touches. Let go early, and it starts again. C4 uses the same clock: touch, cut two
+  seconds later. So does the lever in M20: the pen climbs at the touch, it catches at two,
+  light at five, and the engines run down after that. The paper is ruled in seconds, and a
+  stranger can read the "two" on it.
+- **K30** (M9 to M11, M19, M20) Doors and pumps with their own speed, which push people
+  and never crush them. The gate he winds up and the steel door that shuts behind it (M9).
+  Eleven pumps as big as buses rolling through a duel (M10). One iron door in the drains
+  (M11). The storm doors, heard shutting from the water main (M19). Their small leaf, wound
+  open by four guards, with a line of people coming out one at a time and crossing to the
+  New Tower. All of that can be read from the last street, 150 m up (M20).
 
 ## District shares
 
@@ -1321,8 +1361,7 @@ Each chapter lists its own smaller risks, with their tests.
 > [the upper city](../../research/v2-for-real/big/city/UPPER.md) and
 > [the under city](../../research/v2-for-real/big/city/UNDER-CITY.md).
 
-> **FILL IN 3: the missions (W5).** [Missions][missions], checked against the M and K
-> tables, the twelve cutscenes, the talk limits and the tone rules.
+> **Filled in 3: the missions (W5).** Done: the M, K and F rows match them, 22 December.
 
 > **Filled in 4: the head (L16d).** The owner chose the free head for Ren Tao on
 > 22 December. Epic's stays in reserve, above all for Zhen. See [faces][faces].
@@ -1373,7 +1412,7 @@ So that nobody opens these again:
   hideouts (Z18), the script as data (T5), city screens (R7) and the main missions (M1
   to M20).
 - **B20, B21, B11c, P30, T6, T7, S8 and S9** come from the outside reader.
-- **The story kit, K1 to K27b,** from reading every mission and side story.
+- **The story kit, K1 to K30,** from reading every mission and side story.
 - **The umbrella** costs double, so one bar crosses 230 m. The upper city's plan still
   uses today's 460.
 

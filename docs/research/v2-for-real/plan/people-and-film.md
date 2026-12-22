@@ -183,7 +183,7 @@ Twelve, under five minutes in all. The list follows the
 | C9  | M12, the first power station runs up        |      20 |
 | C10 | M20, **both hands**                         |      30 |
 | C11 | M20, **the last clash**                     |      10 |
-| C12 | M20, the city answers; one for each choice  |      50 |
+| C12 | M20, the city answers; one for each choice  |      40 |
 
 Bosses shout their names in play. An entrance (10 s) and finish (5 s) must pass
 the bar below. First sights of the hollow tower, the bottom and the top are
