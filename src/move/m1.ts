@@ -40,7 +40,7 @@ export const gap: Beat = ({ game, fresh }): Move => {
 /** The cars run apart: back with the hook, or, too late, hard against the end of his own car. Done when he stands on its roof */
 export const over: Beat = ({ game, fresh }): Move => {
   const two = twoCars(game), { hero, fight } = game; let home = false;
-  if (fresh) { two.set(true); game.put({ at: two.far.point(HANDLE.x + 1, HANDLE.z), facing: -Math.PI / 2 }); }
+  if (fresh) { two.set(true); game.put({ at: two.far.point(HANDLE.x, HANDLE.z - 1), facing: -Math.PI / 2 }); }
   two.on = (e) => { if (e === 'home') home = true; if (e === 'slammed') { game.sound('land-hard', hero.pos); game.cam.shake(0.8); } };
   return {
     tick() { two.tick(); return fight.fighter.down || hero.dead ? 'lost' : home ? 'done' : 'on'; },

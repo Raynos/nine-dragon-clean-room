@@ -24,7 +24,7 @@ const { hx, hz, roof } = CABLE_CAR;
 export const APART = 12 + 2 * hx;
 /** in a car's own frame: the posts whose lamps he hooks on to, on the side of the other car; the handle; and the plank's middle line */
 export const LAMPS = { own: [0, -6], far: [0], x: hx - 0.2, up: roof + 1.9 } as const;
-export const HANDLE = { x: -1.2, z: 5.5, high: 1.3 } as const;
+export const HANDLE = { x: 1, z: 5.5, high: 1.3 } as const;
 export const PLANK = { z: 3, half: 0.45, thick: 0.05 } as const;
 /** where the other car waits in the haze until the line stops, and how much line there is each way (m) */
 const HAZE = 360, LINE = 420;
@@ -33,7 +33,7 @@ const END = { x: 0, y: 0.05, z: PLATFORM.z1 - 0.1 }, FAR = 60;
 /** they never run further apart than this while he is on the wrong one (m) */
 const WAITS = 28;
 /** how hard each pulls away while he has to get back (m/s2): that is what makes it six seconds. And how fast the line runs again */
-const CREEP = 0.26, RUNS = 4;
+const CREEP = 0.18, RUNS = 4;
 /** the other one comes out of the haze: at this speed (m/s), from so far (m), and brakes to a stop beside him (m/s2) */
 const COMES = 11, LEAD = 70, BRAKE = 2.3;
 
@@ -145,11 +145,11 @@ export class TwoCars {
   }
   /** he stands with his back to the handle */
   private man(): void {
-    const { fight, level, kind = 'baton' } = this.o, p = this.far.point(HANDLE.x + 0.9, HANDLE.z - 0.3), g = this.guard = send(fight, kind, level, p, { nav: this.far, facing: this.far.pose.yaw + Math.PI / 2 });
+    const { fight, level, kind = 'baton' } = this.o, p = this.far.point(HANDLE.x, HANDLE.z - 0.9), g = this.guard = send(fight, kind, level, p, { nav: this.far, facing: this.far.pose.yaw + Math.PI });
     g.falls = 'his'; g.line = clip(this.far, p); g.line.climbs = false;
   }
   /** he pulls the handle */
-  use(): boolean { if (!this.prompt) return false; this.pulled = 1e-6; this.on?.('handle'); return true; }
+  use(): boolean { if (!this.prompt) return false; this.pulled = 1e-6; const h = this.o.hero, q = this.own.pose; h.facing = Math.atan2(q.x - h.pos.x, 0); this.on?.('handle'); return true; }
 
   /** once a tick, after the fight's own */
   tick(): void {
@@ -189,12 +189,14 @@ export class TwoCars {
   private back(hero: Climber, hooks: CarHooks): void {
     if (this.own.on(hero.pos) && hero.grounded) { this.state = 'home'; this.missing = false; this.on?.('home'); return; }
     if (hero.dead) { this.missing = false; return; }
-    const ring = hooks.get('own-end')!, flies = hero.st === 'zip' || hero.st === 'vault', low = toCar(this.own.pose, hero.pos).y;
+    const ring = hooks.get('own-end')!, flies = hero.st === 'zip' || hero.st === 'vault', l = toCar(this.own.pose, hero.pos), low = l.y;
+    // (over the end platform he jumps for the roof: that is no fall)
+    const home = Math.abs(l.x) < hx + 0.5 && l.z > PLATFORM.z1 - 0.6 && l.z < hz + 0.5 && low > -0.4;
     this.left -= M.tick;
     if (!flies) {
       this.missing = false;
       // he has let the lamps go by and falls: his hook takes the end of the car by itself, as soon as it sees it
-      if (!hero.grounded && hero.holdsOn === null && low < roof - 2 && this.left <= 0) { this.left = 0.1; if (this.sees(hero.eye, ring)) hero.hookTo(ring); }
+      if (!hero.grounded && hero.holdsOn === null && !home && low < roof - 2 && this.left <= 0) { this.left = 0.1; if (this.sees(hero.eye, ring)) hero.hookTo(ring); }
       return;
     }
     if (!this.missing && hero.ropeTo === ring) { this.missing = true; this.on?.('missed'); }
