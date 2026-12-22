@@ -29,6 +29,8 @@ export class FallSounds {
     this.groans.push({ at: { ...at }, t: this.t }); if (this.groans.length > 8) this.groans.shift();
     this.out.play('groan', { pos: { ...at }, pitch: Math.min(1.4, Math.max(0.7, 0.7 / secs)) }); this.out.play('wall_crack', { pos: { ...at }, delay: secs * 0.55, volume: 0.9 });
   }
+  /** Steel gives way: every one is heard, however near the last, for they are counted. `size`: 0.45 is one post, 1.5 a storey of walls */
+  snap(at: Vec3, size = 1): void { this.out.play('steel_snap', { pos: { ...at }, volume: Math.min(1.4, 0.8 + 0.4 * size), pitch: 1.15 - 0.25 * Math.min(1.5, size) }); }
   /** a piece of so many kg lands at so many m/s */
   land(at: Vec3, kg: number, speed: number): void { const force = 0.5 * kg * speed * speed; if (force > LEAST) this.landed.push({ at, force }); }
   /** once a tick, after all of it */

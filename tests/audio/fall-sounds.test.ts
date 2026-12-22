@@ -35,6 +35,11 @@ describe('the sound of a fall', () => {
     expect(of('groan').length).toBe(1); expect(of('wall_crack')[0].o!.delay!).toBeLessThan(0.8);
     fall.warn({ x: 30, y: 3, z: 0 }, 0.8); expect(of('groan').length).toBe(2);
   });
+  it('lets four posts be counted, one beside the other and 0.4 s apart', () => {
+    const { fall, of } = site();
+    for (let i = 0; i < 4; i++) { fall.snap({ x: i * 3.7, y: 3, z: 0 }, 0.45); for (let k = 0; k < 24; k++) fall.tick(DT); }
+    expect(of('steel_snap').map((h) => h.o!.pos!.x)).toEqual([0, 3.7, 7.4, 3.7 * 3]); expect(of('groan', 'wall_crack', 'blast')).toEqual([]);
+  });
   it('lets the rubble run out within ten seconds', () => {
     const { fall, of } = site();
     fall.land(HERE, 30_000, 14); for (let i = 0; i < 600; i++) fall.tick(DT);
