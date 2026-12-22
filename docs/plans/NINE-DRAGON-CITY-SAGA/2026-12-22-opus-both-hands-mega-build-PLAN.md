@@ -692,7 +692,7 @@ every argument.
 | P15  | First six lessons, M2 to M9       | P6, P14           | –    | Done   |
 | P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Done   |
 | P16b | Second forms and finishers        | P14, P16          | –    | Open   |
-| P17  | Hacking                           | P4                | –    | Open   |
+| P17  | Hacking                           | P4                | –    | Done   |
 | P18  | Easy, normal, hard                | P4                | –    | Open   |
 | P19a | Enemy clips: street gangs         | P3                | –    | Open   |
 | P19b | Enemy clips: company guards       | P3                | –    | Open   |
@@ -1086,7 +1086,7 @@ room, then used wherever a mission names it.
 | K2   | Hold one spot: door, stair, deck  | P4                | –    | Done   |
 | K3   | A friend who fights beside you    | P5, K2            | –    | Open   |
 | K4a  | One arm, one breath, no sword     | P4                | –    | Done   |
-| K4b  | Dark, silence, arms full          | K4a               | –    | Open   |
+| K4b  | Dark, silence, arms full          | K4a               | –    | Done   |
 | K5   | Floors and walls that hurt        | P4                | –    | Done   |
 | K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Open   |
 | K7   | Carrying people, and a coffin     | P7                | –    | Done   |
