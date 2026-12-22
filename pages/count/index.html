@@ -11,7 +11,7 @@
   body { overflow: hidden; } #gl { display: block; width: 100vw; height: 100dvh; touch-action: none; }
   #box { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); max-width: min(31rem, 62vw); padding: 10px 14px; background: #14171be6; } #box p { margin: 0; } #more { color: #b9b3a6; }
   #acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  #mid { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0008; pointer-events: none; } #ask { position: fixed; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); display: grid; place-items: center; pointer-events: none; } #ask button { pointer-events: auto; }
+  #mid { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0008; pointer-events: none; } #ask, #box { z-index: 30; } #touch :is(.ring, .knob) { display: none; } #ask { position: fixed; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); display: grid; place-items: center; pointer-events: none; } #ask button { pointer-events: auto; }
 </style>
 </head>
 <body>

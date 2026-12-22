@@ -9,11 +9,12 @@ import { apart } from '../../src/life/shelf';
 import { Stage } from '../../src/life/stage';
 import { M } from '../../src/metrics';
 import { TickClock } from '../../src/render/frames';
+import { touchControls } from '../../src/ui/touch';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, stage = new Stage($('gl') as HTMLCanvasElement, 0x141a26, 1600), { scene, camera } = stage;
-const shelf = apart('count'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), input = new Input(stage.canvas), clock = new TickClock(), touch = matchMedia('(pointer: coarse)').matches;
+const shelf = apart('count'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), input = new Input(stage.canvas), clock = new TickClock(), touch = matchMedia('(pointer: coarse)').matches, thumbs = touchControls(input, touch);
 camera.far = 2000; stage.sun.intensity = 0.7;
 
 // ---- a round table, and three things on it that nobody points at
@@ -53,6 +54,8 @@ const button = (text: string, act: () => void): HTMLButtonElement => { const b =
 function go(there: boolean): void { counting = there; [yaw, pitch] = toward(there ? floorAt(66) : { x: 0, y: 0.6, z: -4 }); if (there) hold.start(); else hold.stop(); }
 $('acts').append(button('The table', () => go(false)), button('The tower', () => go(true)), button('Forget all', () => { visit.looked.save.at.length = 0; floors.had.clear(); last = ''; keeper.now(); }));
 
+/** on glass he only looks here: no button of the fight */
+const LOOKS = { shown: [] };
 let time = 0;
 const bot = q.get('bot') === '1';
 function tick(): void {
@@ -79,11 +82,11 @@ void stage.run((dt) => {
   yaw -= turned.x * slow; pitch = Math.max(-1.2, Math.min(1.2, pitch - turned.y * slow));
   for (let n = clock.advance(dt); n > 0; n--) tick();
   camera.fov += ((counting ? 24 : 52) - camera.fov) * Math.min(1, dt * 5); camera.position.set(HOME.x, HOME.y, HOME.z); camera.rotation.set(pitch, yaw, 0, 'YXZ'); camera.updateProjectionMatrix();
-  stage.shine(HOME); light(); picture.draw(counting ? hold : null, [] as Heard[], touch);
+  stage.shine(HOME); light(); thumbs(false, LOOKS); picture.draw(counting ? hold : null, [] as Heard[], input.device === 'touch' || touch);
   THINGS.forEach((t, n) => { seen[n].emissiveIntensity = visit.looked.has(t.id) ? 0.55 : look.share(t.id) * 0.4; });
   const has = THINGS.filter((t) => visit.looked.has(t.id)).map((t) => t.name), skip = floors.skipped, eye = eyeOf(HOME, yaw, pitch), near = THINGS.find((t) => aside(eye, t).off < 0.09);
   const says = counting ? (floors.done ? `They meet at floor ${tower.meet}. He has ${floors.count}.` : floors.his ? `${last} She is at ${floors.hers}.` : 'Hold the button, find the highest light, and look slowly down.') : has.length ? `He has looked at ${has.join(', ')}.` : 'Nobody points at anything. Look at a thing for a full second.';
-  const more = counting ? (skip.length ? `Too fast: he skipped ${skip.length > 6 ? `${skip.length} floors` : skip.join(', ')}. Look up again.` : 'White: his floors. Blue: hers, coming up.') : near ? `He is looking at ${near.name}.` : 'It is kept: open the page again, and he still knows.';
+  const more = counting ? (skip.length && !floors.done ? `Too fast: he skipped ${skip.length > 6 ? `${skip.length} floors` : skip.join(', ')}. Look up again.` : 'White: his floors. Blue: hers, coming up.') : near ? `He is looking at ${near.name}.` : 'It is kept: open the page again, and he still knows.';
   if ($('says').textContent !== says) $('says').textContent = says;
   if ($('more').textContent !== more) $('more').textContent = more;
 });
