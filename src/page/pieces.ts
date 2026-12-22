@@ -1,0 +1,102 @@
+// The planned city's measured pieces, one to one, as solids for the cells (B4d). What reads them is the page and the tests; the same
+// file makes the graph for falling, and a piece's number in the file (`piece`) is on every solid made of it. Nothing here is a rule:
+// a piece stands where the file says, and what this script had to guess is said beside it.
+import type { Quat } from '../core/physics';
+import type { Solid, Tone } from '../core/place';
+import type { RoomStorey } from '../core/rooms';
+import type { Built, Station } from './ground';
+import { RockLand, type Rock, type Room } from './rock';
+
+type P3 = readonly [number, number, number];
+/** The fields read here; the whole list is at the top of tools/join/togame.py. Heights are 0 to 500 */
+export interface CityPiece {
+  id: string; kind: string; /** its building or street */ g: string; dist: number; shape: 'box' | 'homes' | 'arch' | 'bar';
+  /** its middle, and its full lengths along, up and across. Along points to (cos yaw, -sin yaw) in x and z */ c: P3; size: P3; yaw: number;
+  /** half width, straight height, rise */ arch?: P3; /** a leaning piece, along its middle */ ends?: readonly [P3, P3]; /** up, across */ thick?: readonly [number, number];
+}
+export interface CityFile {
+  city: string; counts: { pieces: number }; pieces: CityPiece[]; /** where one can start. Left out: on the largest floors */ spots?: Station[];
+  land: { step: number; n: number; /** row by row, x fastest, from the corner (-250, -250) */ heights: number[][]; /** the ground as its designer defines it */ rock: Rock; rooms?: Room[] };
+}
+
+const RAD = Math.PI / 180, SLICES = 8;
+const TONE: Record<string, Tone> = { slab: 'floor', bridge: 'floor', truss: 'floor', shell: 'wall' };
+const yawed = (deg: number): Quat | undefined => { const a = (deg * RAD) / 2; return Math.abs(Math.sin(a)) < 1e-6 ? undefined : { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }; };
+
+/** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */
+function slice(p: CityPiece, x0: number, x1: number, b0: number, b1: number, top: number, hz: number): Omit<Solid, 'tone'> {
+  const mid = (x0 + x1) / 2, low = Math.min(b0, b1), hx = (x1 - x0) / 2, hy = (top - low) / 2, my = (top + low) / 2, a = p.yaw * RAD;
+  const at = { x: p.c[0] + mid * Math.cos(a), y: p.c[1] + my, z: p.c[2] - mid * Math.sin(a), hx, hy, hz };
+  // eight corners, x first, then y, then z, as cells.ts and physics.ts count them
+  const hull: number[] = []; for (const z of [-hz, hz]) for (const up of [0, 1]) for (const x of [-hx, hx]) hull.push(x, (up ? top : x < 0 ? b0 : b1) - my, z);
+  return Math.abs(b0 - b1) < 1e-4 ? at : { ...at, hull };
+}
+
+export function solidsOf(p: CityPiece, piece: number): Solid[] {
+  const tone = TONE[p.kind] ?? 'wall', own = { tone, of: p.g, piece }, [l, h, w] = p.size, rot = yawed(p.yaw), turned = rot ? { rot } : {};
+  if (p.shape === 'bar' && p.ends && p.thick) {
+    const [a, b] = p.ends, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]);
+    // turned about the upright, then tilted along itself. One that stands straight up keeps the yaw it was given
+    const y = flat > 1e-3 ? Math.atan2(-d[2], d[0]) / 2 : (p.yaw * RAD) / 2, t = Math.atan2(d[1], flat) / 2;
+    return [{ ...own, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: long / 2, hy: p.thick[0] / 2, hz: p.thick[1] / 2, rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } }];
+  }
+  if (p.shape === 'arch' && p.arch) {
+    const half = Math.min(p.arch[0], l / 2), [, straight, rise] = p.arch, under = (x: number): number => -h / 2 + straight + rise * Math.sqrt(Math.max(0, 1 - (x / half) ** 2)), out: Solid[] = [];
+    if (l / 2 - half > 0.01) for (const s of [-1, 1]) out.push({ ...own, ...slice(p, s < 0 ? -l / 2 : half, s < 0 ? -half : l / 2, -h / 2, -h / 2, h / 2, w / 2), ...turned });
+    // (even steps round the curve, not along the floor, so that the steep ends are as smooth as the top)
+    for (let i = 0; i < SLICES; i++) {
+      const x0 = -half * Math.cos((i * Math.PI) / SLICES), x1 = -half * Math.cos(((i + 1) * Math.PI) / SLICES), b0 = Math.min(h / 2 - 0.02, under(x0)), b1 = Math.min(h / 2 - 0.02, under(x1));
+      if (h / 2 - Math.min(b0, b1) > 0.03) out.push({ ...own, ...slice(p, x0, x1, b0, b1, h / 2, w / 2), ...turned });
+    }
+    return out;
+  }
+  return [{ ...own, x: p.c[0], y: p.c[1], z: p.c[2], hx: l / 2, hy: h / 2, hz: w / 2, ...turned }];
+}
+
+const fine = (v: unknown, n: number): boolean => Array.isArray(v) && v.length === n && v.every((x) => Number.isFinite(x));
+/** why a piece cannot be built, or null */
+export function refused(p: CityPiece): string | null {
+  if (!fine(p.c, 3) || !fine(p.size, 3) || !Number.isFinite(p.yaw)) return 'its middle, size or yaw is missing';
+  if (Math.min(...p.size) <= 0) return `it has no thickness: ${p.size.join(' x ')} m`;
+  if (Math.abs(p.c[0]) > 256 || Math.abs(p.c[2]) > 256 || p.c[1] < 0 || p.c[1] > 512) return 'it is outside the 500 m cube';
+  if (p.shape === 'bar') return p.ends?.length === 2 && p.ends.every((e) => fine(e, 3)) && fine(p.thick, 2) && Math.min(...p.thick!) > 0 ? null : 'a bar without two ends and a thickness';
+  if (p.shape === 'arch') return fine(p.arch, 3) && p.arch![0] > 0 ? null : 'an arch without its opening';
+  return p.shape === 'box' || p.shape === 'homes' ? null : `a shape nobody has taught the loader: ${String(p.shape)}`;
+}
+
+export interface CityBuilt extends Built { /** every piece that is not in it, and why. No piece goes missing without a word */ dropped: { id: string; why: string }[]; /** names of the pieces changed by a hand's breadth or less, and how: only `level` */ raised: string[]; land: RockLand }
+/** Its top lies in the very plane of the ground, so that each shows through the other: then the top is raised by 1 cm, drawn and solid alike */
+const level = (p: CityPiece, land: RockLand): boolean => {
+  if (p.shape === 'bar' || p.shape === 'arch') return false; const a = p.yaw * RAD, top = p.c[1] + p.size[1] / 2, [u, , w] = p.size.map((s) => s * 0.45);
+  return [[0, 0], [u, w], [u, -w], [-u, w], [-u, -w]].some(([s, t]) => { const x = p.c[0] + s * Math.cos(a) + t * Math.sin(a), z = p.c[2] - s * Math.sin(a) + t * Math.cos(a); return Math.abs(x) <= 250 && Math.abs(z) <= 250 && Math.abs(land.height(x, z) - top) < 0.006; });
+};
+/** Who puts rooms and windows into blocks of homes (B7, L23, L24). A block it takes is its alone: it gives the plain blocks that stand in from afar, each marked with the storey it stands for (`room`), and the drawn storeys, which come in near him. Two that take the same block are an error */
+export interface Homes { name: string; takes(p: CityPiece): boolean; make(p: CityPiece, piece: number): { solids: Solid[]; rooms: RoomStorey[] } }
+export function cityOf(file: CityFile, homes: readonly Homes[] = []): CityBuilt {
+  if (file.pieces.length !== file.counts.pieces) throw new Error(`the city's file says ${file.counts.pieces} pieces and holds ${file.pieces.length}`);
+  const land = new RockLand(file.land.rock, file.land.rooms), raised: string[] = [], rooms: RoomStorey[] = [], dropped: CityBuilt['dropped'] = [], solids: Solid[] = [], ids = new Set<string>();
+  file.pieces.forEach((p, n) => {
+    const why = ids.has(p.id) ? 'a second piece of the same name' : refused(p); ids.add(p.id); if (why) { dropped.push({ id: p.id, why }); return; }
+    const own = p.shape === 'homes' ? homes.filter((h) => h.takes(p)) : []; if (own.length > 1) throw new Error(`${p.id} is taken by ${own.map((h) => h.name).join(' and by ')}: one block, one owner`);
+    if (own.length) { const m = own[0].make(p, n); for (const s of m.solids) solids.push({ ...s, of: p.g, piece: n }); for (const r of m.rooms) rooms.push({ ...r, of: p.g }); return; }
+    const up = level(p, land); if (up) raised.push(p.id);
+    const made = solidsOf(up ? { ...p, c: [p.c[0], p.c[1] + 0.005, p.c[2]], size: [p.size[0], p.size[1] + 0.01, p.size[2]] } : p, n); if (!made.length) dropped.push({ id: p.id, why: 'its opening leaves nothing of it' }); for (const s of made) solids.push(s);
+  });
+  const stations = [...(file.spots ?? [])];
+  if (!stations.length) for (const p of file.pieces.filter((q) => q.kind === 'slab' && q.shape === 'box').sort((a, b) => b.size[0] * b.size[2] - a.size[0] * a.size[2])) if (stations.length < 24 && stations.every((s) => Math.hypot(s.at.x - p.c[0], s.at.y - p.c[1], s.at.z - p.c[2]) > 60)) stations.push({ id: `s${stations.length}`, name: `${p.g}, ${Math.round(p.c[1] - 250)} m`, at: { x: p.c[0], y: p.c[1] + p.size[1] / 2 + 0.05, z: p.c[2] }, facing: Math.PI });
+  if (!stations.length) throw new Error('the city has no floor to start on');
+  return { geo: { solids, anchors: [], updrafts: [], labels: [], spawn: stations[0].at }, land, rooms, stations, dropped, raised };
+}
+
+export interface Off { x: number; z: number; file: number; here: number }
+/** The points of the file's own 2 m grid of heights that the land made here does not agree with: none, or the designer's formula has changed. For scripts and tests, 0.5 s: the page does not ask */
+export function landOff(file: CityFile, land: RockLand): Off[] {
+  const out: Off[] = [];
+  // (a cliff is steep, and the file's heights are measured to the nearest of points a metre apart: so a point counts as off only when nothing within half a metre has its height)
+  const { n, step, heights } = file.land, from = -((n - 1) * step) / 2;
+  for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) {
+    const x = from + i * step, z = from + k * step, want = heights[k][i], here = land.height(x, z); if (Math.abs(want - here) < 0.3) continue;
+    const round = [0, 1, 2, 3, 4, 5, 6, 7].map((a) => land.height(x + 0.5 * Math.cos((a * Math.PI) / 4), z + 0.5 * Math.sin((a * Math.PI) / 4))); if (want < Math.min(here, ...round) - 0.3 || want > Math.max(here, ...round) + 0.3) out.push({ x, z, file: want, here });
+  }
+  return out;
+}

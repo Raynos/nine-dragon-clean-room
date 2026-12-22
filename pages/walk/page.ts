@@ -3,6 +3,7 @@
 //   ?live=1        what a frame costs, in the corner
 //   ?to=top        shows the way to one of its starts, found again twice a second (grounds with a file in ways/)
 //   ?far=all      every far cell, not only those on the list of what shows (grounds with a file in seen/)
+//   ?file=/@fs/…   the planned city from its file (src/page/pieces.ts), on a development server only; its list of what shows lies beside it
 //   ?gl=1          WebGL2    ?tier=phone   as a phone has it
 import { Seen } from '../../src/far/seen';
 import { Page } from '../../src/page/engine';
@@ -19,9 +20,13 @@ const SEEN = import.meta.glob<string>('./seen/*.seen', { query: '?url', import: 
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 async function boot(): Promise<void> {
-  const grounds = await allGrounds(), ground = grounds.find((g) => g.id === q.get('on')) ?? grounds.find((g) => g.id === 'slopes')!, built = await ground.make();
+  const grounds = await allGrounds();
+  // (a city's file on this machine, for whoever measures it: never in what is published)
+  const city = import.meta.env.DEV ? q.get('file') : null;
+  if (city) { const { cityOf } = await import('../../src/page/pieces'); grounds.push({ id: 'file', name: 'The city, from a file', load: true, make: async () => cityOf(await (await fetch(city)).json()) }); }
+  const ground = grounds.find((g) => g.id === (city ? 'file' : q.get('on'))) ?? grounds.find((g) => g.id === 'slopes')!, built = await ground.make();
   const file = WAYS[`./ways/${ground.id}.ways`], ways = file && new Ways(await (await fetch(await file())).arrayBuffer());
-  const list = q.get('far') === 'all' ? undefined : SEEN[`./seen/${ground.id}.seen`], seen = list && new Seen(new Uint8Array(await (await fetch(await list())).arrayBuffer()));
+  const list = q.get('far') === 'all' ? undefined : city ? async () => city.replace(/\.json$/, '.seen') : SEEN[`./seen/${ground.id}.seen`], seen = list && new Seen(new Uint8Array(await (await fetch(await list())).arrayBuffer()));
   const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, ...(ways ? { ways } : {}), ...(seen ? { seen } : {}) });
   (window as unknown as { __page: Page }).__page = page;
   const pick = $<HTMLSelectElement>('ground'), spot = $<HTMLSelectElement>('station');
@@ -31,7 +36,7 @@ async function boot(): Promise<void> {
   pick.onchange = () => { const to = new URL(location.href); to.searchParams.set('on', pick.value); to.searchParams.delete('at'); location.href = to.href; };
   spot.onchange = () => { go(); spot.blur(); };
   page.ticks.push(() => { if (page.input.consume('reload')) go(); });
-  if (ground.load) $('keys').textContent = `A load test, not a place: its streets hang between the towers. ${$('keys').textContent}`;
+  if (ground.load) $('keys').textContent = `${city ? 'The city’s measured pieces, plain.' : 'A load test, not a place: its streets hang between the towers.'} ${$('keys').textContent}`;
   const black = $('black'); page.frames.push(() => { black.style.opacity = String(page.back.black); });
   const goal = built.stations.find((s) => s.id === q.get('to')); if (goal && ways) showWay(page, goal.at, ways);
   page.run();

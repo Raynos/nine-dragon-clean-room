@@ -18,7 +18,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -76,7 +76,8 @@ export class Physics {
 
   private addBoxes(body: RAPIER.RigidBody, boxes: readonly Veil[], g: number) { for (const b of boxes) this.addBox(body, b, g); }
   private addBox(body: RAPIER.RigidBody, b: Veil, g: number) {
-    const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z)
+    // (a hull with no body to it comes back as null: then the box it fits in)
+    const d = ((b.hull && RAPIER.ColliderDesc.convexHull(new Float32Array(b.hull))) ?? RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz))).setTranslation(b.x, b.y, b.z)
       .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
     this.world.createCollider(d, body);

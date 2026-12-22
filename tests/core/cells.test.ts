@@ -19,7 +19,7 @@ const turn = () => new Promise<void>((r) => { setImmediate(r); });
 async function world() {
   const place = new Place(await Physics.create()), meshes = new Set<CellId>();
   const stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cells.solid(id) }, { add: (id) => { meshes.add(id); }, remove: (id) => { meshes.delete(id); } });
-  const tick = async (p: Vec, v: Vec = { x: 0, y: 0, z: 0 }, off = false) => { stream.tick(p, v, off); const held = stream.holds(p, v); await turn(); return held; };
+  const tick = async (p: Vec, v: Vec = { x: 0, y: 0, z: 0 }, off = false) => { stream.tick(p, v, { grounded: !off }); const held = stream.holds(p, v); await turn(); return held; };
   return { place, phys: place.phys, meshes, stream, tick };
 }
 
@@ -66,26 +66,29 @@ describe('cells that come and go', () => {
 });
 
 describe('a long fall', () => {
-  /** he steps off the deck at 450 m; `tells`: the stream is told that he is in the air */
-  const fall = async (tells: boolean) => {
+  /** he steps off the deck at 450 m; `tells`: the stream is told that he is in the air. `lies`: he does not get up from it for a second, and the stream is told so or not */
+  const fall = async (tells: boolean, lies?: 'told' | 'not told') => {
     const { place, phys, stream } = await world(), from = built.stations.find((s) => s.id === 'top')!.at, spot = cellOf(from.x, from.y - 1, from.z);
     for (let i = 0; i < 600; i++) { stream.tick(from, { x: 0, y: 0, z: 0 }); stream.holds(from, { x: 0, y: 0, z: 0 }); await turn(); phys.step(); }
     const bot = new Bot(place, from, 0); bot.stick(0, 1);
     let feet = 0; const log = { gone: 0, lowest: Infinity, held: 0, fell: 0 };
     for (let i = 0; i < 60 * 40; i++) {
-      const h = bot.hero; stream.tick(h.pos, h.vel, tells && !h.grounded);
+      const h = bot.hero; stream.tick(h.pos, h.vel, tells ? h : undefined);
       if (stream.holds(h.pos, h.vel)) { log.held++; await turn(); phys.step(); continue; }
       bot.tick(); await turn();
       log.lowest = Math.min(log.lowest, h.pos.y); if (!h.grounded && !phys.hasCell(spot)) log.gone++;
       if (h.pos.y < from.y - 5) bot.stick(0, 0);
-      feet = h.grounded ? feet + 1 : 0; if (feet > 30 && h.pos.y < from.y - 20) break;
+      feet = h.grounded ? feet + 1 : 0; if (feet > (lies ? 0 : 30) && h.pos.y < from.y - 20) break; // (who dies, dies as he lands)
     }
     log.fell = from.y - bot.hero.pos.y; const last = bot.hero.pos;
-    for (let i = 0; i < 60; i++) { stream.tick(last, { x: 0, y: 0, z: 0 }); await turn(); }
-    return { ...log, after: phys.hasCell(spot), deep: cellMid(spot).y };
+    const still = async (at: Vec, dead: boolean) => { for (let i = 0; i < 60; i++) { stream.tick(at, { x: 0, y: 0, z: 0 }, { grounded: true, dead }); await turn(); phys.step(); } };
+    if (lies) { await still(last, lies === 'told'); const kept = phys.hasCell(spot); return { ...log, kept, after: kept, deep: 0 }; }
+    await still(last, false);
+    const after = phys.hasCell(spot); return { ...log, kept: after, after, deep: cellMid(spot).y };
   };
   it('the place he fell from stays in until he lands, and goes when he has', async () => {
     const f = await fall(true); expect(f.fell).toBeGreaterThan(180); expect(f.gone).toBe(0); expect(f.after).toBe(false); expect(f.held).toBeLessThan(3);
   });
+  it('and while he lies dead below, until he is put back on it', async () => { expect((await fall(true, 'told')).kept).toBe(true); expect((await fall(true, 'not told')).kept).toBe(false); });
   it('(and without being told so it was gone half way)', async () => { const f = await fall(false); expect(f.gone).toBeGreaterThan(30); });
 });

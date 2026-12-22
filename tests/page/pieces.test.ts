@@ -1,0 +1,103 @@
+// The planned city's pieces and its ground, on a valley and a few pieces made up here (B4d): what is drawn is what is solid, he walks
+// through what is open, and nothing goes missing without a word. The city's own file is checked by its loader.
+import { describe, expect, it } from 'vitest';
+import { Physics, type TriCol } from '../../src/core/physics';
+import { Place, type Solid } from '../../src/core/place';
+import { cellOf } from '../../src/core/space';
+import { joinMesh } from '../../src/page/cells';
+import type { Tri } from '../../src/page/land';
+import { cityOf, landOff, refused, solidsOf, type CityFile, type CityPiece, type Homes } from '../../src/page/pieces';
+import { RockLand, type Rock, type Room } from '../../src/page/rock';
+import { Bot } from '../bot';
+
+const piece = (o: Partial<CityPiece>): CityPiece => ({ id: 'a', kind: 'wall', g: 'house', dist: 1, shape: 'box', c: [0, 60, 0], size: [4, 4, 2], yaw: 0, ...o });
+/** a gate one can just walk through: what is left over the opening is low at its sides */
+const gate = piece({ id: 'gate', shape: 'arch', c: [3, 61.6, -2], size: [2.4, 3.2, 1.4], yaw: 35, arch: [0.75, 0.9, 1.6] });
+const A = (gate.yaw * Math.PI) / 180, IN = [Math.sin(A), Math.cos(A)], SIDE = [Math.cos(A), -Math.sin(A)];
+
+describe('an arch', () => {
+  const FLOOR: Solid = { x: 3, y: 59.5, z: -2, hx: 20, hy: 0.5, hz: 20, tone: 'floor' };
+  /** he sets off so far to the side of its middle; true: he came out behind it */
+  const through = async (solids: Solid[], aside: number): Promise<boolean> => {
+    const p = await Physics.create(); p.addCell(cellOf(3, 61, -2), { boxes: [...solids, FLOOR] }); p.refreshQueries();
+    const b = new Bot(new Place(p), { x: 3 - IN[0] * 3 + SIDE[0] * aside, y: 60.05, z: -2 - IN[1] * 3 + SIDE[1] * aside });
+    b.run(0.2); b.stick(IN[0], IN[1]); b.run(2.5); const on = (b.hero.pos.x - 3) * IN[0] + (b.hero.pos.z + 2) * IN[1]; p.world.free(); return on > 2;
+  };
+  it('lets him through its opening and past it, and not through its leg', async () => {
+    expect(await through(solidsOf(gate, 0), 0)).toBe(true); expect(await through(solidsOf(gate, 0), 1.7)).toBe(true); expect(await through(solidsOf(gate, 0), 0.98)).toBe(false);
+  });
+  it('is solid where it is drawn. The box round each stone, as it was, is not', async () => {
+    const miss = async (solids: Solid[]): Promise<number> => {
+      // the drawn triangles as a world of their own, and the same rays through both
+      const m = joinMesh(solidsOf(gate, 0), undefined, [0, 0, 0]), drawn = await Physics.create(), solid = await Physics.create(); let bad = 0;
+      drawn.addStatic([], { verts: m.pos, idx: m.idx } as TriCol); drawn.refreshQueries(); solid.addStatic(solids); solid.refreshQueries();
+      for (let u = -1.17; u < 1.2; u += 0.031) for (let y = 60.02; y < 63.2; y += 0.043) { const at = [3 - IN[0] * 3 + SIDE[0] * u, y, -2 - IN[1] * 3 + SIDE[1] * u, IN[0], 0, IN[1], 6] as const; if (!!drawn.cast(...at) !== !!solid.cast(...at)) bad++; }
+      drawn.world.free(); solid.world.free(); return bad;
+    };
+    const right = solidsOf(gate, 0); expect(await miss(right)).toBeLessThan(6); expect(await miss(right.map(({ hull: _, ...box }) => box))).toBeGreaterThan(60);
+  });
+});
+
+/** a cliff in two steps along a bent line, a river, a gorge with a stair, a shaft and a room */
+const line = (n: number, at: (t: number) => [number, number]): [number, number][] => Array.from({ length: n + 1 }, (_, i) => at(i / n));
+const foot = line(130, (t) => [-18 + 6 * Math.sin(t * 5), -70 + 140 * t]), far = line(20, (t) => [130, 70 - 140 * t]);
+const rock: Rock = {
+  floor: 40, lean: 0.09, banks: [{ foot, tops: [52, 70], lips: foot.map((_, i) => [2 + Math.sin(i / 9), 11 + Math.sin(i / 14)]) }, { foot: far, tops: [60], lips: far.map(() => [3]) }],
+  river: { line: [[20, -80], [14, 0]], half: 5, bed: 35, north: 1.3 }, gorge: { line: [[14, 0], [14, 80]], half: 6, bed: 25, south: 0.7, stair: { wide: 3, long: 26, from: 2, to: 24 } }, shaft: { x: 10, z: 3, r: 9, bed: 12 },
+};
+const HALF = 48, room: Room = { c: [-21, 41.9, 20], half: [9, 2.2, 3], yaw: 8 };
+const tris = (l: RockLand): Tri[] => { const out: Tri[] = []; l.mesh((t) => out.push(t)); return out; };
+const solid = async (list: Tri[]): Promise<Physics> => { const p = await Physics.create(); p.addStatic([], { verts: list.flat(2), idx: list.flatMap((_, i) => [i * 3, i * 3 + 1, i * 3 + 2]) }); p.refreshQueries(); return p; };
+/** what they cover seen from above, less what they cover seen from below: a closed ground covers its square once */
+const cover = (list: Tri[]): number => list.reduce((s, [a, b, c]) => s + ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])) / 2, 0);
+
+describe('the ground from its formula', () => {
+  it('has both sides of the cliff, the river, the gorge, its stair and the shaft', () => {
+    const land = new RockLand(rock, [], HALF), at = (x: number, z: number): number => land.height(x, z);
+    expect([at(-46, 0), at(40, 0), at(18, -30), at(14, 40), at(10, 3)]).toEqual([70, 40, 35, 25, 12]); expect(Math.min(at(21.5, 14), at(6.5, 14))).toBeGreaterThan(25); expect(Math.min(at(21.5, 14), at(6.5, 14))).toBeLessThan(40);
+  });
+  it('is made as high as the formula says, a hand from every lip, foot and quay', async () => {
+    const land = new RockLand(rock, [], HALF), p = await solid(tris(land)); let bad = 0, all = 0;
+    for (let x = -46.3; x < 46; x += 0.71) for (let z = -46.1; z < 46; z += 0.77) {
+      const y = land.height(x, z), near = [[0.12, 0], [-0.12, 0], [0, 0.12], [0, -0.12]].map(([a, b]) => land.height(x + a, z + b)); if (Math.max(...near) - Math.min(...near) > 0.3) continue; // (a cliff's face: there a hand is 2 m)
+      all++; const hit = p.cast(x, 100, z, 0, -1, 0, 100); if (!hit || Math.abs(100 - hit.t - y) > 0.12) bad++;
+    }
+    p.world.free(); expect(all).toBeGreaterThan(9000); expect(bad).toBe(0);
+  });
+  it('is closed, with and without a room', () => {
+    const all = 4 * HALF * HALF; expect(cover(tris(new RockLand(rock, [], HALF)))).toBeCloseTo(all, 1); expect(Math.abs(cover(tris(new RockLand(rock, [room], HALF))) - all)).toBeLessThan(0.15);
+    // (and it would notice: a room cut out and left without its walls)
+    const open = new RockLand(rock, [room], HALF); (open as unknown as { roomFaces(): void }).roomFaces = () => {}; expect(Math.abs(cover(tris(open)) - all)).toBeGreaterThan(5);
+  });
+  it('lets him into a room in the cliff, and no further than its back wall', async () => {
+    const a = (room.yaw * Math.PI) / 180, go = async (rooms: Room[]): Promise<number> => {
+      const p = await solid(tris(new RockLand(rock, rooms, HALF))), b = new Bot(new Place(p), { x: -21 + 13 * Math.cos(a), y: 40.1, z: 20 - 13 * Math.sin(a) });
+      b.run(0.3); b.stick(-Math.cos(a), Math.sin(a)); b.run(6); const on = (b.hero.pos.x + 21) * Math.cos(a) - (b.hero.pos.z - 20) * Math.sin(a); p.world.free(); return on;
+    };
+    expect(await go([room])).toBeCloseTo(-8.7, 0); expect(await go([])).toBeGreaterThan(0);
+  });
+});
+
+describe('the file of the city', () => {
+  const file = (pieces: CityPiece[]): CityFile => {
+    const n = 251, land = new RockLand(rock), heights = Array.from({ length: n }, (_, k) => Array.from({ length: n }, (__, i) => land.height(-250 + i * 2, -250 + k * 2)));
+    return { city: 'made up', counts: { pieces: pieces.length }, pieces, land: { step: 2, n, heights, rock } };
+  };
+  it('says by name what it cannot build, and builds the rest', () => {
+    const bad = [piece({ id: 'flat', size: [4, 0, 2] }), piece({ id: 'lost', c: [900, 60, 0] }), piece({ id: 'odd', shape: 'vault' as never }), piece({ id: 'half', c: [0, NaN, 0] }), piece({ id: 'stick', shape: 'bar' }), piece({ id: 'hole', shape: 'arch' })], good = piece({ id: 'floor', kind: 'slab', size: [9, 1, 9] });
+    const built = cityOf(file([good, ...bad, { ...good }, gate])); expect(built.dropped.map((d) => d.id)).toEqual(['flat', 'lost', 'odd', 'half', 'stick', 'hole', 'floor']);
+    expect(new Set(built.geo.solids.map((s) => s.piece))).toEqual(new Set([0, 8])); expect(refused(gate)).toBeNull(); expect(built.stations.length).toBe(1);
+  });
+  it('raises a top that lies in the plane of the ground by a centimetre, and says which', () => {
+    const at = (id: string, top: number): CityPiece => piece({ id, kind: 'slab', c: [40, top - 0.5, 0], size: [3, 1, 3] }), built = cityOf(file([at('in it', 40), at('over it', 40.1), at('under it', 39.9)]));
+    expect(built.raised).toEqual(['in it']); expect(built.geo.solids.map((s) => +(s.y + s.hy).toFixed(3))).toEqual([40.01, 40.1, 39.9]);
+  });
+  it('gives a block of homes to one maker of rooms, and to one only', () => {
+    const h = piece({ id: 'flats', g: 'tower', shape: 'homes', c: [40, 60, 0] }), box = { x: 40, y: 60, z: 0, hx: 2, hy: 2, hz: 1 }, min = { x: 38, y: 58, z: -1 }, max = { x: 42, y: 62, z: 1 };
+    const maker = (name: string): Homes => ({ name, takes: (p) => p.id === 'flats', make: () => ({ solids: [{ ...box, tone: 'wall', room: 'flats/0' }], rooms: [{ id: 'flats/0', of: '', boxes: [box], min, max }] }) }), f = file([piece({ id: 'floor', kind: 'slab' }), h]);
+    const built = cityOf(f, [maker('one')]); expect(built.rooms).toMatchObject([{ id: 'flats/0', of: 'tower' }]); expect(built.geo.solids[1]).toMatchObject({ room: 'flats/0', of: 'tower', piece: 1 }); expect(cityOf(f).rooms).toEqual([]);
+    expect(() => cityOf(f, [maker('one'), maker('two')])).toThrow(/flats is taken by one and by two/);
+  });
+  it('stops at a file that was cut short', () => { const f = file([piece({ id: 'floor', kind: 'slab' })]); f.counts.pieces = 2; expect(() => cityOf(f)).toThrow(/2 pieces and holds 1/); });
+  it('notices when its heights and its formula no longer agree', () => { const f = file([]), land = new RockLand(rock); expect(landOff(f, land)).toEqual([]); f.land.heights[120][160] += 3; expect(landOff(f, land)).toHaveLength(1); });
+});

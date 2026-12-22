@@ -7,7 +7,10 @@ import type { RideSpec } from './rides';
 import { boxesByCell, cellOf, cellsNear, type CellId } from './space';
 
 export type Tone = 'floor' | 'wall' | 'pass' | 'fail';
-export interface Solid extends BoxCol { tone: Tone }
+export interface Solid extends BoxCol {
+  tone: Tone;
+  /** its number in the city's file (page/pieces.ts) */ piece?: number;
+}
 /** an upright column of rising air. `keeps`: so thick that it holds an open umbrella near its middle until this far (m) under its top: nobody has to circle in it */
 export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }
 /** `turn`: about y; without it a label reads from +z */

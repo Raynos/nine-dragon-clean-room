@@ -155,7 +155,7 @@ export class Page {
     this.time += M.tick;
     this.input.update(this.time);
     Object.assign(this.was, hero.pos);
-    parts.time('cells', () => stream.tick(hero.pos, hero.vel, !hero.grounded));
+    parts.time('cells', () => stream.tick(hero.pos, hero.vel, hero));
     const late = parts.time('rooms', () => this.rooms.tick(hero.pos));
     if (this.stale.size) parts.time('load', () => this.redraw(late));
     // (the ground he could touch is not in yet: time stands still)

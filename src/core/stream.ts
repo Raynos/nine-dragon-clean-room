@@ -85,10 +85,10 @@ export class CellStream {
     return moved > Math.hypot(v.x, v.y, v.z) && moved <= M.topSpeed * 1.5 ? m : v; // (more than that was a teleport)
   }
 
-  /** One tick, before the hero moves: their feet, and the speed they have of their own. `off`: they are off the ground.
-   *  Then the place they left stays in until they stand again, there or anywhere: a rope up, or a fall that kills, brings them back to it. */
-  tick(p: Vec, own: Vec, off = false): void {
-    this.n++;
+  /** One tick, before the hero moves: their feet, the speed they have of their own, and whether they stand. While they are off the
+   *  ground, or lie dead on it, the place they left stays in until they stand again, there or anywhere: a rope up, or a fall that kills, brings them back to it. */
+  tick(p: Vec, own: Vec, him: { grounded: boolean; dead?: boolean } = { grounded: true }): void {
+    const off = !him.grounded || !!him.dead; this.n++;
     this.feet = off ? 0 : this.feet + M.tick;
     if (this.feet >= STANDS || !this.stood) { this.stood = { ...p }; this.left = null; } else if (off) this.left ??= this.stood;
     const v = this.going(p, own), want = [...this.wanted(p, v)].sort((a, b) => a[1] - b[1]);

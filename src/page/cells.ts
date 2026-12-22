@@ -2,7 +2,7 @@
 // renderer here: the arrays are plain, so a worker or a build step can make them and the tests can count them.
 //
 // Cost: one draw a cell a pass. Joining 1,000 boxes takes about 0.7 ms, and 1 to 3 the first time (measured on a fast Mac while others worked).
-import { cutPlace, type CellData, type PlaceGeo, type Tone } from '../core/place';
+import { cutPlace, type CellData, type PlaceGeo, type Solid, type Tone } from '../core/place';
 import { cellOf, type CellId } from '../core/space';
 import type { BoxCol, TriCol } from '../core/physics';
 import { M } from '../metrics';
@@ -46,7 +46,7 @@ export function landByCell(l: Land): Map<CellId, { verts: number[]; idx: number[
     let c = cells.get(id); if (!c) cells.set(id, (c = { verts: [], idx: [], seen: new Map() }));
     for (const p of t) { const key = `${p[0]},${p[1].toFixed(3)},${p[2]}`; let n = c.seen.get(key); if (n === undefined) { c.seen.set(key, (n = c.verts.length / 3)); c.verts.push(p[0], p[1], p[2]); } c.idx.push(n); }
   };
-  landTris(l, (t) => { for (const u of cutLevels(t)) put(u); });
+  const cut = (t: Tri): void => { for (const u of cutLevels(t)) put(u); }; if (l.mesh) l.mesh(cut); else landTris(l, cut);
   return new Map([...cells].map(([id, c]) => [id, { verts: c.verts, idx: c.idx }]));
 }
 
@@ -56,8 +56,11 @@ const FACES = ([[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]] as const).map
   return { n: corner(0, 0), c: sign > 0 ? [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)] : [corner(-1, -1), corner(-1, 1), corner(1, 1), corner(1, -1)] };
 });
 
+/** a hull's corner on this side of its middle (each -1 or 1) */
+const corner = (hull: readonly number[], [x, y, z]: readonly number[]): readonly number[] => { const i = ((x > 0 ? 1 : 0) + (y > 0 ? 2 : 0) + (z > 0 ? 4 : 0)) * 3; return [hull[i], hull[i + 1], hull[i + 2]]; };
+
 /** boxes and land as one mesh about `at` */
-export function joinMesh(boxes: readonly (BoxCol & { tone?: Tone })[], land: TriCol | undefined, at: [number, number, number]): Mesh {
+export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
   let v = 0, t = 0;
   for (const b of boxes) {
@@ -65,9 +68,14 @@ export function joinMesh(boxes: readonly (BoxCol & { tone?: Tone })[], land: Tri
     // the box's own axes, turned
     const ax = [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy + qw * qz), 2 * (qx * qz - qw * qy), 2 * (qx * qy - qw * qz), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz + qw * qx), 2 * (qx * qz + qw * qy), 2 * (qy * qz - qw * qx), 1 - 2 * (qx * qx + qy * qy)];
     for (const f of FACES) {
-      const nx = f.n[0] * ax[0] + f.n[1] * ax[3] + f.n[2] * ax[6], ny = f.n[0] * ax[1] + f.n[1] * ax[4] + f.n[2] * ax[7], nz = f.n[0] * ax[2] + f.n[1] * ax[5] + f.n[2] * ax[8];
+      let fn = f.n;
+      if (b.hull) { // (its sides may lean: from three of their corners)
+        const [p, q, r] = f.c.map((c) => corner(b.hull!, c)), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(c[0], c[1], c[2]);
+        if (l > 1e-9) fn = [c[0] / l, c[1] / l, c[2] / l];
+      }
+      const nx = fn[0] * ax[0] + fn[1] * ax[3] + fn[2] * ax[6], ny = fn[0] * ax[1] + fn[1] * ax[4] + fn[2] * ax[7], nz = fn[0] * ax[2] + fn[1] * ax[5] + fn[2] * ax[8];
       for (let i = 0; i < 4; i++) {
-        const p = f.c[i], x = p[0] * b.hx, y = p[1] * b.hy, z = p[2] * b.hz, o = (v + i) * 3;
+        const p = f.c[i], [x, y, z] = b.hull ? corner(b.hull, p) : [p[0] * b.hx, p[1] * b.hy, p[2] * b.hz], o = (v + i) * 3;
         pos[o] = b.x + x * ax[0] + y * ax[3] + z * ax[6] - at[0]; pos[o + 1] = b.y + x * ax[1] + y * ax[4] + z * ax[7] - at[1]; pos[o + 2] = b.z + x * ax[2] + y * ax[5] + z * ax[8] - at[2];
         nrm[(v + i) * 4] = Math.round(nx * 127); nrm[(v + i) * 4 + 1] = Math.round(ny * 127); nrm[(v + i) * 4 + 2] = Math.round(nz * 127); nrm[(v + i) * 4 + 3] = kind;
       }
