@@ -28,13 +28,13 @@ const strip = (of: typeof spot, from: number, to: number, near: number, far: num
 /** a way out that is shut: across the terrace's own frame, like everything here */
 const way = (s: number, q: number, facing: number, wide: number): Way => { const [x, y, z] = spot(s, q); return { at: { x, y, z }, facing, wide, high: 3.4, to: 'red-door-behind' }; };
 /** from one point of the frame to another */
-const from = (s0: number, q0: number, s1: number, q1: number): number => { const a = spot(s0, q0), b = spot(s1, q1); return Math.atan2(b[0] - a[0], b[2] - a[2]); }, NORTH_EAST = from(-26.7, -6.7, -25, -14.5), LANE_END = from(-22.2, -22.8, -33.7, -25.2);
+const from = (s0: number, q0: number, s1: number, q1: number): number => { const a = spot(s0, q0), b = spot(s1, q1); return Math.atan2(b[0] - a[0], b[2] - a[2]); }, NORTH_EAST = from(-26.7, -6.7, -25, -14.5), LANE_END = from(-22.2, -22.8, -33.7, -25.2), /* (the first flight, from its uppermost step) */ DOWN = from(-26.6, 7.6, -25.6, 2.5);
 export const card: Card = {
   ...(OPEN ? { open: true as const } : {}),
-  walk: [...strip(spot, -11, 32, .3, 9.5), ...strip(spot, 32, 43, 4.8, 8), ...strip(spot, -23, -11, -3, 11), ...strip(spot, -30, -14, 8, 14), ...strip(inLane, -6, 30, 0, 3)],
+  walk: [...strip(spot, -11, 32, .3, 9.5), ...strip(spot, 32, 43, 4.8, 8), ...strip(spot, -23, -11, -3, 11), ...strip(spot, -30, -14, 8, 14), ...strip(spot, -29, -21, -7.2, 8), /* the passage beside the theatre to the lane, and the gap at its other side */ ...strip(spot, -8.5, 0, -18.5, 0.5), ...strip(spot, 23, 29, -6.5, 5), ...strip(inLane, -6, 30, 0, 3)],
   id: 'red-door', number: 4, name: 'Red Door', box: { min: { x: 138, y: 186, z: -10 }, max: { x: 190, y: 250, z: 74 } }, /* (tools/zone/red-door.mjs) */ covers,
-  // what lies behind these is not dressed yet: the south steps' end, the tower's far side, the back of the neighbour's house from both sides
-  ways: [way(42.2, 7.2, SOUTH, 6), way(-29.2, 10, NORTH, 7), way(-26.4, -7.4, NORTH_EAST, 4), way(-33, -25.2, LANE_END, 6)],
+  // what lies behind these is not dressed yet: the south steps' end, the tower's far side and the stair down inside it, the back of the neighbour's house from both sides
+  ways: [way(42.2, 7.2, SOUTH, 6), way(-29.2, 10, NORTH, 7), { ...way(-26.8, 7.7, DOWN, 2.8), high: 2.6 }, way(-26.4, -7.4, NORTH_EAST, 4), way(-33, -25.2, LANE_END, 6)],
   spots: {
     /** where he gets up, and where he comes in */ rise: at(13.4, 4.6, IN), /** before the house over the stair street */ stair: at(18.6, 6.7, IN), /** at the south steps, where mission 3 begins */ foot: at(27.6, 6.6, NORTH),
     /** before the theatre's steps */ door: at(16.3, 4.4, IN), /** where one stops and looks: the gorge, the railway, the far wall */ view: at(24.4, 9.6, OUT), noodles: at(10.4, 5.2, OUT),
