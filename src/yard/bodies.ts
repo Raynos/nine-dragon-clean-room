@@ -11,8 +11,8 @@ import { MORE, phaseOf, type BlowName } from '../hero/anim/blows';
 import { finisherOf, setPiece } from '../hero/anim/clips';
 import type { FacePose } from '../hero/anim/face';
 import { COURIER_OUTFIT } from '../hero/garments';
-import { GANG, type GangKind } from '../hero/gang';
-import { create, type Hero } from '../hero/hero';
+import { GANG, type GangKind, type GangRole } from '../hero/gang';
+import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Tier } from '../hero/params';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
@@ -52,7 +52,8 @@ export class HeroBody {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
-    st.facing = h.facing; st.vel = h.vel; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
+    const wet = h.grounded ? (h as { wade?: number }).wade ?? 1 : 1; // (in water he strides as far as he gets; only move/climber.ts knows water)
+    st.facing = h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
     // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends
     const floored = fighter.down ? null : fighter.floored;
     st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;
@@ -87,9 +88,11 @@ export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
-  constructor(readonly foe: Foe, tier: Tier = 'npc') {
+  /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
+  constructor(readonly foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>) {
     const roles = GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
-    this.body = create(role.params, role.seed, tier, { outfit: role.outfit });
+    const { params, seed, outfit } = who ?? role;
+    this.body = create(params, seed, tier, { outfit: { ...outfit, held: role.outfit.held }, fittings: who?.fittings });
     this.st.carry = this.body.anim.carry ?? undefined;
   }
   /** struck: he is lit for three pictures */
@@ -106,7 +109,8 @@ export class FoeBody {
     st.pos.x = f.pos.x; st.pos.y = f.pos.y - M.bodySkin; st.pos.z = f.pos.z; st.facing = f.facing;
     // (stepping in to strike he strides; else what is done to him moves him, not his legs)
     const steps = f.st === 'attack' && Math.hypot(f.vel.x, f.vel.z) > 0.5, still = busy && !steps;
-    st.vel.x = still ? 0 : f.vel.x; st.vel.z = still ? 0 : f.vel.z; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
+    const wet = f.grounded ? f.wade : 1;
+    st.vel.x = still ? 0 : f.vel.x * wet; st.vel.z = still ? 0 : f.vel.z * wet; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: 'back' } : lying && !fin ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : undefined, way: 'back' } : null;
     st.blow = hit ? b : null; st.action = null; st.face = f.awake ? FACES.fight : null;
