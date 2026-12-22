@@ -17,6 +17,7 @@ const MODES = Object.keys(IN) as Mode[];
 export class CityMoves {
   private readonly w: Record<Mode, number> = { wallrun: 0, hang: 0, mantle: 0, airdash: 0, swim: 0 };
   private wEdge = 0;
+  private wFall = 0;
   private t = 0;
   /** the stride on a wall, the hands along a lip (turns) */
   private stride = 0; private along = 0;
@@ -44,7 +45,11 @@ export class CityMoves {
     }
     this.wEdge = damp(this.wEdge, m === 'move' && st.grounded && st.teeter ? 1 : 0, st.teeter ? 9 : 6, dt);
 
+    // a long fall: the faster and longer, the more it throws him about
+    this.wFall = damp(this.wFall, m === 'move' && !st.grounded && st.vel.y < -17 ? 1 : 0, st.vel.y < -17 ? 2.2 : 12, dt);
+
     const w = this.w, q = this.tmp;
+    if (this.wFall > 0.01) { this.fall(q.copy(p), st); p.lerp(q, this.wFall); }
     if (this.wEdge > 0.01) { this.edge(q.copy(p)); p.lerp(q, this.wEdge); }
     if (w.airdash > 0.002) { this.dash(q); p.lerp(q, w.airdash); }
     if (w.wallrun > 0.002) { if (this.up) this.runUp(q); else this.runAlong(q); p.lerp(q, w.wallrun); }
@@ -162,6 +167,19 @@ export class CityMoves {
       S.arm(p, sd, 0.95 + 0.35 * Math.sin(t) + 0.3 * go + 1.2 * sink, 0.55 + 0.3 * Math.cos(t), 0.7 - 0.25 * Math.sin(t), 0.6); p.hand(sd).curl = 0.12; p.hand(sd).spread = 0.05;
       S.leg(p, sd, 0.35 + 0.35 * Math.sin(a) - 0.2 * go, 0.1, 0.7 + 0.4 * Math.cos(a)); p.foot(sd).pitch = 0.7; p.foot(sd).yaw = 0; p.foot(sd).spread = 0;
     }
+  }
+
+  /** Falling far: chest to the ground, coat and limbs in the wind, arms and legs always correcting. */
+  private fall(p: Pose, st: HeroState): void {
+    const S = this.S, s = this.s, t = this.t, go = clamp(Math.hypot(st.vel.x, st.vel.z) / 6, 0, 1), a = Math.sin(t * 7.3), b = Math.sin(t * 5.1 + 1.3), c = Math.sin(t * 9.7 + 0.4);
+    p.hips.set(0.012 * c * s, 0.05 * s, 0);
+    p.hipsRot.set(0.75 + 0.2 * go + 0.05 * b, 0.1 * b, 0.09 * a); p.spine.set(-0.12, 0.05 * a, 0); p.chest.set(-0.16 + 0.04 * c, 0.08 * b, 0.05 * a);
+    p.neck.set(-0.05, 0, 0); p.head.set(0.02 - 0.1 * go, 0.06 * b, 0); p.shrugL = 0.16 + 0.06 * a; p.shrugR = 0.16 - 0.06 * a;
+    S.trunk(p);
+    S.arm(p, 'L', 0.35 + 0.22 * a, 1.35 + 0.16 * b, 0.55 + 0.16 * c, 0.4); S.arm(p, 'R', 0.2 + 0.22 * b, 1.3 - 0.16 * a, 0.6 - 0.16 * c, 0.4);
+    p.handL.curl = p.handR.curl = 0.12; p.handL.spread = p.handR.spread = 0.75;
+    S.leg(p, 'L', -0.05 + 0.2 * b, 0.3, 0.75 + 0.22 * a); S.leg(p, 'R', 0.3 - 0.2 * a, 0.26, 1.0 + 0.22 * b);
+    p.footL.pitch = p.footR.pitch = 0.8; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
   }
 
   /** At the edge of a drop that would kill him: weight back, one arm out over it, the other behind. */

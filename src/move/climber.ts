@@ -244,12 +244,19 @@ export class Climber extends Mover {
     const ahead = N.edgeAhead + s * DT, bad = (x: number, z: number) => this.catches.deadly(p.x + x * ahead, p.y, p.z + z * ahead);
     if (!bad(use.x, use.z)) return;
     this.edge = { x: use.x, z: use.z, t: (was?.t ?? 0) + DT };
-    // along the edge if he comes at it from the side; else no further
-    for (const a of [0.5, -0.5, 0.95, -0.95, 1.35, -1.35]) {
-      const x = use.x * Math.cos(a) + use.z * Math.sin(a), z = use.z * Math.cos(a) - use.x * Math.sin(a);
-      if (!bad(x, z)) { const k = Math.abs(a) > 1.2 ? 0 : s * Math.cos(a); v.x = x * k; v.z = z * k; return; }
+    // which way it drops: the middle of all the ways that do
+    let nx = 0, nz = 0;
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6, x = use.x * Math.cos(a) + use.z * Math.sin(a), z = use.z * Math.cos(a) - use.x * Math.sin(a);
+      if (bad(x, z)) { nx += x; nz += z; }
     }
+    const nl = Math.hypot(nx, nz);
     v.x = v.z = 0;
+    // along it if he goes along it; straight at it, no further
+    if (nl < 0.1 || pl < 0.1) return;
+    nx /= nl; nz /= nl;
+    const side = (this.push.x * nz - this.push.z * nx) / pl;
+    if (Math.abs(side) > 0.4 && !bad(nz * Math.sign(side), -nx * Math.sign(side))) { v.x = nz * side * s; v.z = -nx * side * s; }
   }
 
   // ---------------------------------------------------------------- a lip

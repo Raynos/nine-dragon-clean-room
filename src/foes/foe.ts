@@ -11,6 +11,8 @@ import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/phys
 import { angDiff, clamp, TAU } from '../core/rng';
 import { KILL_Y } from '../core/safe-ground';
 import { BODY_C, M } from '../metrics';
+import { hurtBy, landing } from '../move/falls';
+import type { SafetyLine } from '../move/line';
 import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import type { Grip, Mind, OwnKind } from './mind';
 import { pathLength, type Nav, type Way } from './nav';
@@ -153,6 +155,10 @@ export class Foe {
   private strafeT = 0;
   private side = 0;
   private peak = 0;
+  /** 'his': a fall does to it what it does to the hero (src/move/falls.ts). Old: the old game's rule */
+  falls: 'old' | 'his' = 'old';
+  /** clipped to a line: thrown off an edge it hangs, and climbs back */
+  line: SafetyLine | null = null;
   private fetched = false;
   private fleeT = 0;
   private hopped = false;
@@ -1093,6 +1099,15 @@ export class Foe {
     if (v.y > 0 && o.y < dy * 0.5 - 1e-4) v.y = 0;
     this.grounded = touch && v.y <= 0.5;
     if (this.grounded) { if (!was) this.land(); v.y = -2; } else this.peak = Math.max(was ? this.pos.y : this.peak, this.pos.y);
+    if (this.line && this.alive) {
+      const had = this.line.held, now = this.line.tick(this.pos, v, this.grounded);
+      if (now !== 'free') {
+        if (!had) this.cancel('air');
+        this.grounded = false; this.hurled = false; this.peak = this.pos.y;
+        f.phys.teleport(this.cap, this.pos.x, this.pos.y + BODY_C, this.pos.z);
+        if (now === 'up') { this.thrown = false; this.enter('stagger'); }
+      }
+    }
     if (this.pos.y < KILL_Y && this.alive) this.die('lost');
     this.watch(w);
   }
@@ -1132,7 +1147,13 @@ export class Foe {
     if (this.st === 'air') {
       this.vel.x *= 0.3; this.vel.z *= 0.3;
       if (this.boss && !this.thrown) { this.way = null; this.peak = this.pos.y; return this.enter('fight'); } // (he meant to)
-      if (fall > RULES.fallKill) return this.die('fall');
+      if (this.falls === 'his') {
+        const what = landing(fall);
+        if (what === 'dead') return this.die('fall');
+        if (what === 'hurt') this.hp = Math.max(Math.min(this.hp, 1), this.hp - this.maxHp * hurtBy(fall));
+        this.enter(what === 'hurt' || this.thrown ? 'down' : 'stagger');
+      } else if (fall > RULES.fallKill) return this.die('fall');
+      else
       if (fall > RULES.fallFrom) {
         this.hp -= this.maxHp * RULES.fallPerMetre * fall;
         if (this.hp <= 0) return this.die('fall');

@@ -95,6 +95,7 @@ export const MOVES = {
 
   // ---- the camera in a fall
   camFrom: start(4, 'm', 'plan: after this much of it'),
+  camFromDeadly: start(0.4, 'm', 'and off a deadly edge, so that it is over the edge before the edge is in its way'),
   camTurn: start(0.5, 's', 'plan'),
   camLeast: start(40, 'deg', 'plan: down'),
   camMost: start(68, 'deg', 'far enough to have the landing in the picture under him'),

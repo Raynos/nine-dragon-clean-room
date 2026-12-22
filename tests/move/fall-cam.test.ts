@@ -1,0 +1,73 @@
+// P7: all the way down a 250 m drop the place he will land on is in the picture, and the lens never goes through a wall.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { SpringCamera } from '../../src/actors/camera';
+import { G_PLATFORM, G_WORLD, Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { M } from '../../src/metrics';
+import { Catches } from '../../src/move/catches';
+import { FallCam } from '../../src/move/fall-cam';
+import { buildClimbYard, type Yard } from '../../src/move/yard';
+import { Hands } from './hands';
+
+let yard: Yard, place: Place, catches: Catches;
+beforeAll(async () => { yard = buildClimbYard(); place = new Place(await Physics.create(), yard.geo); catches = new Catches(place.phys, yard.catches); });
+
+/** where a point is in the picture: -1 to 1 across and up; null: behind the lens */
+function seen(cam: SpringCamera, p: { x: number; y: number; z: number }, aspect: number): { x: number; y: number } | null {
+  const e = cam.eye, dx = p.x - e.x, dy = p.y - e.y, dz = p.z - e.z, sy = Math.sin(cam.look.yaw), cy = Math.cos(cam.look.yaw), sp = Math.sin(cam.look.pitch), cp = Math.cos(cam.look.pitch);
+  const right = cy * dx - sy * dz, ahead = -sy * cp * dx + sp * dy - cy * cp * dz, up = sy * sp * dx + cp * dy + cy * sp * dz, t = Math.tan((cam.fov * Math.PI) / 360);
+  return ahead <= 0.05 ? null : { x: right / (ahead * t * aspect), y: up / (ahead * t) };
+}
+function fall(i: number, aspect: number, way: number, lean = true) {
+  const d = yard.drops[i], h = new Hands(place, { x: d.x.bare, y: d.height + 0.05, z: d.edge - 6 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
+  h.hero.umbrella = false; cam.yaw = Math.PI;
+  let near = 0, frames = 0, shown = 0, crossed = 0, held = 0;
+  const step = () => {
+    const pace = h.hero.pace; h.tick();
+    if (lean) over.update(M.tick / pace, aspect);
+    cam.update(M.tick / pace, h.hero.pos, aspect);
+    const e = h.hero.ending;
+    if (!e || h.hero.dead || h.hero.drop < 5) return;
+    frames++; held = Math.max(held, h.hero.drop);
+    const s = seen(cam, e.at, aspect), me = seen(cam, { x: h.hero.pos.x, y: h.hero.pos.y + 1, z: h.hero.pos.z }, aspect);
+    if (s && me && Math.abs(s.x) < 0.97 && Math.abs(s.y) < 0.97 && Math.abs(me.x) < 1 && Math.abs(me.y) < 1) shown++;
+    if (cam.arm < 1.5) near++;
+    // nothing solid between his chest and the lens, and the lens in nothing solid
+    const c = { x: h.hero.pos.x, y: h.hero.pos.y + 1.2, z: h.hero.pos.z }, dx = cam.eye.x - c.x, dy = cam.eye.y - c.y, dz = cam.eye.z - c.z, l = Math.hypot(dx, dy, dz);
+    if (place.phys.holds(0.02, cam.eye) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) crossed++;
+  };
+  h.stick(0, 1);
+  for (let n = 0; n < 60 * 14 && !h.hero.dead; n++) { if (h.hero.drop > 3) h.stick(Math.sin(way) * 0.7, Math.cos(way) * 0.7); step(); }
+  h.remove();
+  return { frames, shown, crossed, near, held, dead: h.hero.dead };
+}
+
+describe('the camera on the way down', () => {
+  for (const [name, aspect] of [['wide', 16 / 9], ['a phone held up', 9 / 19.5]] as const) it(`${name}: 250 m with the landing in view, whichever way he steers, and no wall crossed`, () => {
+    for (const way of [0, 1, -1, 2.4, Math.PI]) {
+      const r = fall(2, aspect, way);
+      if (process.env.SAY) console.log(name, way, JSON.stringify(r));
+      expect(r.held).toBeGreaterThan(200);
+      expect(r.shown / r.frames, `steering ${way}`).toBeGreaterThan(0.98);
+      expect(r.crossed, `steering ${way}`).toBe(0);
+      // and the lens is not pushed into his coat by a wall at his back
+      expect(r.near / r.frames, `steering ${way}`).toBeLessThan(0.1);
+    }
+  });
+  it('the broken one: without the lean it is not seen', () => { const r = fall(2, 16 / 9, 0, false); expect(r.shown / r.frames).toBeLessThan(0.2); });
+  it('the look stick wins, for 1.1 s, and then the camera takes over again', () => {
+    const d = yard.drops[2], h = new Hands(place, { x: d.x.bare, y: 250.05, z: d.edge - 6 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
+    h.hero.umbrella = false; cam.yaw = Math.PI; h.stick(0, 1);
+    const step = () => { h.tick(); over.update(M.tick); cam.update(M.tick, h.hero.pos, 1.6); };
+    for (let n = 0; n < 600 && h.hero.drop < 30; n++) step();
+    expect(cam.look.pitch).toBeLessThan(-0.6);
+    const was = cam.look.pitch;
+    for (let n = 0; n < 12; n++) { cam.turn(0, -0.06); step(); }
+    const up = cam.look.pitch; expect(up).toBeGreaterThan(was + 0.55);
+    for (let n = 0; n < 55; n++) step();
+    expect(Math.abs(cam.look.pitch - up)).toBeLessThan(0.05);
+    for (let n = 0; n < 70; n++) step();
+    expect(cam.look.pitch).toBeLessThan(up - 0.4);
+    h.remove();
+  });
+});

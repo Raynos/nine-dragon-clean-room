@@ -180,6 +180,12 @@ describe('the edge', () => {
     // a jump, from standing at it
     h = at(3); h.stick(0, 0.4); h.run(3); h.stick(0, 1); h.pad.tap('jump'); h.run(1.5); expect(h.hero.pos.y).toBeLessThan(59); h.remove();
   });
+  it('straight at it he stands still; along it he walks on', () => {
+    const d = yard.drops[0], h = over(d, 'bare'); h.stick(0, 0.4); h.run(4);
+    const x = h.hero.pos.x; h.run(3); expect(Math.abs(h.hero.pos.x - x)).toBeLessThan(0.05);
+    h.stick(0.35, 0.2); h.run(2); expect(h.hero.pos.x - x).toBeGreaterThan(1.5); expect(h.hero.pos.y).toBeGreaterThan(59.9);
+    h.remove();
+  });
   it('does not stop him where the drop would not kill', async () => {
     const p = await bare([floor(0), box(0, 6, 0, 3, 6, 3)]), h = new Hands(p, { x: 0, y: 12.03, z: 0 });
     h.stick(0, -0.4); h.run(4);
