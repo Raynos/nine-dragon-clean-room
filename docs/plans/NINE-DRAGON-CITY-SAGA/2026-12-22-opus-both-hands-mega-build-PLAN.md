@@ -939,7 +939,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 |------|-----------------------------------|-------------------|------|--------|
 | R1   | Crowd in one grey street          | –                 | –    | Open   |
 | R2   | Homes, jobs and daily routes      | R1, Z3            | –    | Done   |
-| R3   | Entering and stealing             | R2, B8c, B16      | –    | Open   |
+| R3   | Entering and stealing             | R2, B8c, B16      | –    | Done   |
 | R4   | Guards who chase                  | R3, B8b           | –    | Open   |
 | R5   | The power switch                  | R2, L7            | 11   | Open   |
 | R6   | News and cut hats                 | R3                | –    | Open   |
