@@ -6,8 +6,11 @@
 //   2. or between two such, along one of its own axes, within its material's span (and a second row may lie across the first);
 //   3. or out past one, as far as its material reaches.
 // Side reach is carried upward and added up from the ground (`used`, 1 = all of it), so a stair of small steps is one big step.
+// A deck is held only along the strip where its piers or walls are. What stands beside that strip has spent the way there too (`rim`),
+// and so has the deck's own edge (`edge`).
 
-import { SHELF } from './materials';
+import { LIP, SHELF } from './materials';
+export { LIP };
 
 export type Kind = 'bay' | 'deck' | 'post' | 'arch' | 'rock';
 /** how much of a piece's foot lies on what is under it (m²), how far each of its corners is from there, and the outline of what does lie
@@ -23,12 +26,16 @@ export interface Piece {
   /** stands on solid ground, which carries `bed` t/m² */ ground: boolean; bed: number;
   on: number[]; grip?: (Grip | null)[]; /** a frame's legs share their load out by leverage, not by contact */ share?: number[];
   /** its neighbours along its own x, z, -x, -z, or -1. A deck's end has the wall it is let into */ side: [number, number, number, number];
+  /** a deck: the strip of it that is really held, across it. A place (x, z) is in it when x ax + z az lies between lo and hi */ zone?: { ax: number; az: number; lo: number; hi: number; /** a shelf: judged whole, not support by support */ whole?: boolean };
+  /** what lies on a deck beside its middle, a street: tonne-metres across it */ off?: number;
+  /** the share of its reach that a deck's own edges spend, past that strip */ edge?: number;
+  /** by the number of what carries it: how far past the strip of that one it stands, as a share of that one's reach, and in metres */ rim?: Record<number, [u: number, m: number]>;
   /** what holds the earth it stands on: a wall, or bolts. Without them the ground goes */ ties?: number[];
   i: number; k: number; s: number; layer: number;
   /** an arch or a pair of leaning legs: they stand all together or not at all */ frame: number;
 }
 /** `ids` must all be there and `seats` must all stand. Lose any one and the whole frame comes down */
-export interface Frame { owner: string; ids: number[]; seats: number[]; /** tonnes it can take in all */ max: number; /** metres its seats let it stick out, as a shelf does: that is reach too */ out?: number }
+export interface Frame { owner: string; ids: number[]; seats: number[]; /** tonnes it can take in all */ max: number; /** metres its seats let it stick out, as a shelf does: that is reach too */ out?: number; /** as for a piece */ rim?: Record<number, [u: number, m: number]>; /** a mast on a deck: what the wind turns it with, from any side (tonne-metres) */ blow?: number }
 export interface Graph {
   pieces: Piece[]; /** layers in the order in which each only rests on earlier ones */ layers: number[][]; frames: Frame[];
   /** what each piece, and each frame, breaks at (t): sized from the everyday load */ cap: Float32Array; frameCap: Float32Array;
@@ -50,8 +57,6 @@ export interface State {
 }
 const fresh = (g: Graph): State => { const n = g.pieces.length; return { stands: new Uint8Array(n), mode: new Uint8Array(n), load: new Float32Array(n), used: new Float32Array(n), past: new Float32Array(n), gap: new Float32Array(n), by: new Int32Array(n * 4).fill(-1), share: new Float32Array(n * 4), over: [], overFrames: [], frameLoad: new Float32Array(g.frames.length) }; };
 export const copy = (s: State): State => ({ stands: s.stands.slice(), mode: s.mode.slice(), load: s.load.slice(), used: s.used.slice(), past: s.past.slice(), gap: s.gap.slice(), by: s.by.slice(), share: s.share.slice(), over: [...s.over], overFrames: [...s.overFrames], frameLoad: s.frameLoad.slice() });
-/** a cornice (m). Even what may reach nothing may stick out this far, once: every step is added to the total from the ground, however small */
-export const LIP = .15;
 /** a foot must be this much on what is under it. A sliver is no support */
 export const HOLD = .25;
 const EPS = 1e-4;
@@ -91,37 +96,38 @@ const weight = (p: Piece, c: number): number => p.share ? p.share[c] : p.grip?.[
 
 function bears(g: Graph, dead: Uint8Array, st: State, i: number): boolean {
   const p = g.pieces[i];
-  if (p.frame >= 0) { const f = g.frames[p.frame]; if (f.ids.some((q) => dead[q]) || f.seats.some((q) => !st.stands[q])) return false; let u = 0, m = 0; for (const q of f.seats) { u = Math.max(u, st.used[q]); m = Math.max(m, st.past[q]); } if (f.out) { u += f.out / SHELF; m += f.out; if (!(u <= 1 + EPS)) return false; } st.used[i] = u; st.past[i] = m; return true; }
+  if (p.frame >= 0) { const f = g.frames[p.frame]; if (f.ids.some((q) => dead[q]) || f.seats.some((q) => !st.stands[q])) return false; let u = 0, m = 0; for (const q of f.seats) { u = Math.max(u, st.used[q] + (f.rim?.[q]?.[0] ?? 0)); m = Math.max(m, st.past[q] + (f.rim?.[q]?.[1] ?? 0)); } if (!(u <= 1 + EPS)) return false; if (f.out) { u += f.out / SHELF; m += f.out; if (!(u <= 1 + EPS)) return false; } st.used[i] = u; st.past[i] = m; return true; }
   if (p.ground) return !p.ties || p.ties.every((q) => st.stands[q]);
   let any = false, whole = false, area = 0, u = 0, m = 0; const far = [Infinity, Infinity, Infinity, Infinity];
   for (let c = 0; c < p.on.length; c++) {
-    const q = p.on[c]; if (!st.stands[q]) continue; any = true; u = Math.max(u, st.used[q]); m = Math.max(m, st.past[q]);
+    const q = p.on[c]; if (!st.stands[q]) continue; any = true; u = Math.max(u, st.used[q] + (p.rim?.[q]?.[0] ?? 0)); m = Math.max(m, st.past[q] + (p.rim?.[q]?.[1] ?? 0));
     const h = p.grip?.[c]; if (!h) { whole = true; continue; } area += h.area; for (let e = 0; e < 4; e++) far[e] = Math.min(far[e], h.far[e]);
   }
   if (!any) return false;
   if (!whole) { // part of its foot is over nothing: that is reach too
     if (area < HOLD * 4 * p.hx * p.hz) return false;
-    const lip = Math.max(...far); if (lip > 0) { u += lip / Math.max(p.over, LIP); m += lip; if (!(u <= 1 + EPS)) return false; }
+    const lip = Math.max(...far); if (lip > 0) { u += lip / Math.max(p.over, LIP); m += lip; }
   }
+  if (!(u + (p.edge ?? 0) <= 1 + EPS)) return false;
   st.used[i] = u; st.past[i] = m; return true;
 }
 const half = (p: Piece, s: number): number => s % 2 ? p.hz : p.hx;
 /** the first piece along a side that stands in one of the ways up to `upTo`, and the clear metres to it from the middle of this one */
-function reach(g: Graph, dead: Uint8Array, st: State, i: number, s: number, upTo: number, far: number): { q: number; d: number } | null {
+function reach(g: Graph, dead: Uint8Array, st: State, i: number, s: number, upTo: number, far: number): { q: number; d: number; u: number; m: number } | null {
   const P = g.pieces; let d = half(P[i], s), q = i;
-  for (;;) { const r = P[q].side[s]; if (r < 0 || r === i || dead[r]) return null; if (P[r].layer !== P[i].layer) return st.stands[r] ? { q: r, d } : null; if (st.mode[r] && st.mode[r] <= upTo) return { q: r, d }; d += 2 * half(P[r], s); if (d > far) return null; q = r; }
+  for (;;) { const r = P[q].side[s]; if (r < 0 || r === i || dead[r]) return null; if (P[r].layer !== P[i].layer) return st.stands[r] ? { q: r, d, u: st.used[r] + (P[q].rim?.[r]?.[0] ?? 0), m: st.past[r] + (P[q].rim?.[r]?.[1] ?? 0) } : null; if (st.mode[r] && st.mode[r] <= upTo) return { q: r, d, u: st.used[r], m: st.past[r] }; d += 2 * half(P[r], s); if (d > far) return null; q = r; }
 }
 function between(g: Graph, dead: Uint8Array, st: State, i: number, upTo: number): boolean {
-  const p = g.pieces[i], found: { a: number; b: number; da: number; db: number }[] = [];
-  for (const ax of [0, 1]) { const a = reach(g, dead, st, i, ax, upTo, p.span), b = a && reach(g, dead, st, i, ax + 2, upTo, p.span); if (a && b && a.d + b.d <= p.span + EPS) found.push({ a: a.q, b: b.q, da: a.d, db: b.d }); }
+  const p = g.pieces[i], found: { a: number; b: number; da: number; db: number; u: number; m: number }[] = [];
+  for (const ax of [0, 1]) { const a = reach(g, dead, st, i, ax, upTo, p.span), b = a && reach(g, dead, st, i, ax + 2, upTo, p.span); if (a && b && a.d + b.d <= p.span + EPS && Math.max(a.u, b.u) + (p.edge ?? 0) <= 1 + EPS) found.push({ a: a.q, b: b.q, da: a.d, db: b.d, u: Math.max(a.u, b.u), m: Math.max(a.m, b.m) }); }
   if (!found.length) return false;
   let c = i * 4, gap = Infinity; const part = 1 / found.length;
-  for (const f of found) { const w = f.da + f.db; st.by[c] = f.a; st.share[c++] = part * f.db / w; st.by[c] = f.b; st.share[c++] = part * f.da / w; gap = Math.min(gap, w); for (const q of [f.a, f.b]) { st.used[i] = Math.max(st.used[i], st.used[q]); st.past[i] = Math.max(st.past[i], st.past[q]); } }
+  for (const f of found) { const w = f.da + f.db; st.by[c] = f.a; st.share[c++] = part * f.db / w; st.by[c] = f.b; st.share[c++] = part * f.da / w; gap = Math.min(gap, w); st.used[i] = Math.max(st.used[i], f.u); st.past[i] = Math.max(st.past[i], f.m); }
   st.gap[i] = gap; return true;
 }
 function hangs(g: Graph, dead: Uint8Array, st: State, i: number): boolean {
   const p = g.pieces[i]; let best = -1, u = 1 + EPS, m = 0; if (!(p.over > 0)) return false;
-  for (let s = 0; s < 4; s++) { const r = reach(g, dead, st, i, s, Mode.Bears, p.over); if (!r) continue; const out = r.d + half(p, s), n = st.used[r.q] + out / p.over; if (n <= u) { best = r.q; u = n; m = st.past[r.q] + out; } }
+  for (let s = 0; s < 4; s++) { const r = reach(g, dead, st, i, s, Mode.Bears, p.over); if (!r) continue; const out = r.d + half(p, s), n = r.u + out / p.over; if (n + (p.edge ?? 0) <= 1 + EPS && n <= u) { best = r.q; u = n; m = r.m + out; } }
   if (best < 0) return false;
   st.by[i * 4] = best; st.share[i * 4] = 1; st.used[i] = u; st.past[i] = m; return true;
 }

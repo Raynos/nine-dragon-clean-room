@@ -1,10 +1,11 @@
 // The plan, made into pieces that each name what holds them up, and refused with a reason when it would not stand.
-import { ARCH, ARCHES, CONCRETE, DECKS, EARTH, MATS, NEEDLE, POST, PUNCH, RAKE, ROCK, SPARE, STREET, type Mat } from '../fall/materials';
+import { ARCH, ARCHES, CONCRETE, DECKS, EARTH, MATS, NEEDLE, PILLAR, POST, PUNCH, RAKE, ROCK, SPARE, STREET, TIE, type Earth, type Mat } from '../fall/materials';
 import { LIP, Mode, solve, type Graph, type Grip, type Piece } from '../fall/graph';
 import { corners as cornersOf, edges, hull, nearest, overlap, within, type Foot, type P2 } from '../fall/shape';
 import { steady } from '../fall/steady';
 import { cliffs, type Host } from './cliff';
 import type { Arch, Building, Hall, Piers, Plan, Rakers, Span, Spring } from './plan';
+import { firm, sane } from './sane';
 
 export type Rule = 'number' | 'name' | 'rest' | 'circle' | 'size' | 'cube' | 'street' | 'door' | 'lift' | 'end' | 'steep' | 'earth' | 'shared' | 'air' | 'reach' | 'load' | 'bend' | 'post' | 'tips' | 'slim' | 'ground' | 'arch' | 'lean' | 'hall' | 'shelf' | 'wall' | 'brow';
 export interface Fault { what: string; rule: Rule; why: string }
@@ -21,26 +22,39 @@ export function forGame(plan: Plan): Graph {
 }
 
 interface Built { b: Building; m: Mat; base: number; storey: number; n: number; /** storeys under its first, where its floors climb round */ low: number; top: number; ni: number; nk: number; at: (i: number, k: number, s: number) => number; cells: Foot[] }
-interface Laid { s: Span; ids: number[]; cuts: number[]; a: P2; ux: number; uz: number; len: number; deep: number; y: (t: number) => number; piers: { at: number; id: number; tall: number }[] }
+interface Laid { s: Span; ids: number[]; cuts: number[]; a: P2; ux: number; uz: number; len: number; deep: number; y: (t: number) => number; piers: { at: number; id: number; tall: number; foot: Foot }[] }
 interface Arched { a: Arch; ids: number[]; from: P2; ux: number; uz: number; len: number; y: (t: number) => number }
 /** a hall: the blocks of its roof, and the solid rock round them */
 interface Cut { h: Hall; ceiling: number; roof: number[]; rim: number[]; cells: Foot[]; area: number }
 interface Plot { ni: number; nk: number; cells: Foot[]; wrap: boolean; spread: number }
 const TALL = 3.5, BAY = 5, DECK = 5, ROOF = 8;
+/** more bays than this in one house, or blocks in one hall, or piers under one deck, are a slip of the pen, and would take all the memory there is */
+const MOST = { bays: 60000, piers: 400 };
+/** a street on the ground may be filled up this far (m): along its middle, and at its edges on a slope */
+const FILL = { middle: 1.5, edge: 2.5 };
 /** ground samples are at most this far apart, so that no gully hides between them */
 const FEEL = 2.5;
 
-export function compile(plan: Plan, o: Options = {}): Made {
+export function compile(given: Plan, o: Options = {}): Made {
   const faults: Fault[] = [], bad = (what: string, rule: Rule, why: string): void => { faults.push({ what, rule, why }); };
   const pieces: Piece[] = [], raw: { ids: number[]; needs: Set<number> }[] = [], graph: Graph = { pieces, layers: [], frames: [], cap: new Float32Array(0), frameCap: new Float32Array(0), levels: new Map(), owners: new Map(), near: new Map(), storeys: [], sunk: new Map(), pulls: [], refused: false };
-  if (!sound(plan, bad)) return { graph: { ...graph, refused: true }, faults };
+  if (!sane(given, bad)) return { graph: { ...graph, refused: true }, faults };
+  const plan = firm(given, bad);
 
   const built = new Map<string, Built>(), laid = new Map<string, Laid>(), rows: { y: number; ids: number[] }[] = [], pushes: { i: number; on: number; by: number }[] = [], shoves: { frame: number; q: number; x: number; z: number; y: number; by: number }[] = [];
   const layer = (): number => raw.push({ ids: [], needs: new Set() }) - 1;
   const add = (p: Omit<Piece, 'on' | 'side' | 'frame'>): number => { const n = pieces.push({ ...p, on: [], side: [-1, -1, -1, -1], frame: -1 }) - 1; raw[p.layer].ids.push(n); return n; };
-  const rests = (i: number, on: { q: number; grip: Grip | null }[]): void => { const p = pieces[i]; for (const { q, grip } of on) { p.on.push(q); if (grip || p.grip) (p.grip ??= p.on.slice(1).map(() => null))[p.on.length - 1] = grip; raw[p.layer].needs.add(pieces[q].layer); } };
+  const rests = (i: number, on: { q: number; grip: Grip | null }[]): void => { const p = pieces[i]; for (const { q, grip } of on) { p.on.push(q); if (grip || p.grip) (p.grip ??= p.on.slice(1).map(() => null))[p.on.length - 1] = grip; raw[p.layer].needs.add(pieces[q].layer); if (p.frame < 0) { const r = rimOf(p, q); if (r) (p.rim ??= {})[q] = r; } } };
+  /** how far a foot stands past the strip that holds a deck, as a share of what that deck reaches, and in metres */
+  function rimOf(f: Foot, q: number): [u: number, m: number] | null { const z = pieces[q].zone; if (!z) return null; let past = 0; for (const [x, y] of overlap(f, pieces[q])?.on ?? cornersOf(f)) { const c = x * z.ax + y * z.az; past = Math.max(past, c - z.hi, z.lo - c); } return past > 1e-6 ? [past / Math.max(MATS[pieces[q].mat].over, LIP), past] : null; }
+  /** what the earth is at this very place, or null in the air or in a hall */
+  const earthAt = (x: number, y: number, z: number): Earth | null => { let low = plan.ground(x, z); if (y > low + .01 || cuts.some((c) => y > c.h.floor && y < c.ceiling && c.cells.some((q) => within(q, [x, z])))) return null; const all = plan.earth?.(x, z); if (!all) return 'rock'; for (const l of all) { low -= l.deep; if (y >= low) return l.is; } return all[all.length - 1].is; };
+  /** all that pulls or pushes sideways on one bay */
+  const tugs = new Map<number, { t: number; who: Set<string> }>(), tug = (q: number, t: number, who: string): void => { const e = tugs.get(q) ?? tugs.set(q, { t: 0, who: new Set() }).get(q)!; e.t += t; e.who.add(who); };
   /** which of these pieces lie under a foot, and how much of it */
   const under = (f: Foot, ids: Iterable<number>): { q: number; grip: Grip | null }[] => { const out: { q: number; grip: Grip | null }[] = []; for (const q of ids) { const g = overlap(f, pieces[q]); if (g && g.area > .05) out.push({ q, grip: g.far.every((v) => v < 1e-6) && g.area > (1 - 1e-6) * 4 * f.hx * f.hz ? null : { area: g.area, far: g.far, on: g.on } }); } return out; };
+  /** is all of a foot on these? A single leg may not have so much as a corner in the air */
+  const whole = (f: Foot, got: { grip: Grip | null }[]): boolean => got.some((q) => !q.grip) || got.reduce((v, q) => v + q.grip!.area, 0) > .999 * 4 * f.hx * f.hz;
   const topOf = (q: number): number => pieces[q].y + pieces[q].hy;
   const storeyOf = (h: Built, s: number): number[] => { const out: number[] = []; for (let k = 0; k < h.nk; k++) for (let i = 0; i < h.ni; i++) { const q = h.at(i, k, s); if (q >= 0) out.push(q); } return out; };
   const bed = (x: number, z: number, dug: number, wide: number): number => { // the weakest of what is under a foot, which spreads its load one in two as it goes down
@@ -56,17 +70,21 @@ export function compile(plan: Plan, o: Options = {}): Made {
   };
   /** what a roof, a floor, a deck or a shelf offers to stand on */
   function hostOf(on: string): Host | null {
-    if (on.includes(' + ')) { const all = on.split(' + ').map(hostOf); return all.some((h) => !h || Math.abs(h.y - all[0]!.y) > .3) ? null : { y: Math.max(...all.map((h) => h!.y)), ids: all.flatMap((h) => h!.ids), uneven: all.some((h) => h!.uneven) }; }
+    if (on.includes(' + ')) { const all = on.split(' + ').map(hostOf); return all.some((h) => !h || Math.abs(h.y - all[0]!.y) > .1) ? null : { y: Math.max(...all.map((h) => h!.y)), ids: all.flatMap((h) => h!.ids), uneven: all.some((h) => h!.uneven) }; }
     const m = /^(roof|floor|span|shelf):([^@]+)(?:@(\d+))?$/.exec(on); if (!m) return null;
     if (m[1] === 'span') { const d = laid.get(m[2]); return d ? { y: d.y(d.len / 2), ids: d.ids, uneven: Math.abs(d.y(d.len) - d.y(0)) > .3 } : null; }
     if (m[1] === 'shelf') { const q = cliff.shelves.get(m[2]); return q ? { y: q.y, ids: q.ids, uneven: false } : null; }
     const h = built.get(m[2]); if (!h) return null; const s = m[1] === 'roof' ? h.n : Number(m[3]); return s >= 1 && s <= h.n ? { y: h.base + s * h.storey, ids: storeyOf(h, s - 1), uneven: h.low > 0 } : null;
   }
   const cliff = cliffs({
-    plan, graph, pieces, bad, layer, add, rests, isRock, bed, hostOf, tie: (i, to) => { (pieces[i].ties ??= []).includes(to) || pieces[i].ties!.push(to); raw[home[i] ?? pieces[i].layer].needs.add(home[to] ?? pieces[to].layer); },
+    plan, graph, pieces, bad, layer, add, rests, isRock, bed, hostOf, tug, rimOf, rockAt: (x, y, z) => earthAt(x, y, z) === 'rock',
+    beneath: (on, f) => {
+      const m = /^floor:([^@]+)@(\d+)$/.exec(on), h = m && built.get(m[1]), ids = m ? h && Number(m[2]) < h.n ? storeyOf(h, Number(m[2])) : null : hostOf(on)?.ids; if (!ids) return null;
+      const got = under(f, ids); return { on: got, y: Math.min(...got.map((q) => pieces[q.q].y - pieces[q.q].hy)) };
+    }, tie: (i, to) => { (pieces[i].ties ??= []).includes(to) || pieces[i].ties!.push(to); raw[home[i] ?? pieces[i].layer].needs.add(home[to] ?? pieces[to].layer); },
     footing: (on, f, who, wide = 2) => {
       if (on === 'ground') { const y = Math.min(...under5(f)), roof = rockUnder(f, y + .1); return { y, on: roof.length ? roof.map((q) => q.q) : [add({ id: `${who}/seat ${f.x.toFixed(1)},${f.z.toFixed(1)}`, kind: 'post', owner: who, mat: 'concrete', layer: layer(), x: f.x, y: y - 1, z: f.z, hx: f.hx + wide / 2, hy: 1, hz: f.hz + wide / 2, yaw: f.yaw, tilt: 0, dead: CONCRETE * 2 * (2 * f.hx + wide) * (2 * f.hz + wide), live: 0, max: Infinity, span: 0, over: 0, ground: true, bed: bed(f.x, f.z, 0, 2 * f.hx + wide), i: 0, k: 0, s: 0 })] }; }
-      const h = hostOf(on), got = h ? under(f, h.ids) : []; if (!h || got.reduce((v, q) => v + (q.grip?.area ?? 4 * f.hx * f.hz), 0) < .9 * 4 * f.hx * f.hz) return null; return { y: h.uneven ? Math.max(...got.map((q) => topOf(q.q))) : h.y, on: got.map((q) => q.q) };
+      const h = hostOf(on), got = h ? under(f, h.ids) : []; if (!h || !whole(f, got)) return null; return { y: h.uneven ? Math.max(...got.map((q) => topOf(q.q))) : h.y, on: got.map((q) => q.q) };
     },
     grab: (end, to) => { const [id, st] = end.split('@'), h = built.get(id), f = st === 'roof' ? h?.n ?? 0 : Number(st); if (!h || !(f >= 0 && f <= h.n && f === Math.floor(f))) return null; let best = -1, d = Infinity; for (const q of storeyOf(h, Math.max(0, f - 1))) { const v = Math.hypot(pieces[q].x - to[0], pieces[q].z - to[1]); if (v < d) { d = v; best = q; } } return best < 0 ? null : { x: pieces[best].x, z: pieces[best].z, y: f ? topOf(best) : h.base, q: best }; },
     ceiling: (id, at) => { const c = cuts.find((q) => q.h.id === id), q = c?.roof.find((r) => within(pieces[r], at)); return c && q !== undefined ? { y: c.ceiling, q } : null; },
@@ -89,7 +107,7 @@ export function compile(plan: Plan, o: Options = {}): Made {
   for (const s of plan.spans) waiting.set(s.id, { needs: [...[s.from, s.to].flatMap((e) => /^(shelf|span):/.test(e) ? hold(e) : e.split('@')[0]), ...pierRows(s).flatMap((r) => hold(r.on)), ...(plan.rakers ?? []).filter((r) => r.under === s.id).flatMap((r) => hold(r.on)), ...(plan.arches ?? []).filter((a) => a.under === s.id).flatMap((a) => a.feet.flatMap((f) => Array.isArray(f) ? '' : hold(f.on)))].filter((q) => q !== s.id), make: () => lay(s) });
   for (let moved = true; moved;) { moved = false; for (const [id, w] of waiting) if (!w.needs.some((q) => waiting.has(q))) { waiting.delete(id); w.make(); moved = true; } }
   if (waiting.size) bad([...waiting.keys()][0], 'circle', `holds itself up in a circle: ${[...waiting].map(([id, w]) => `${id} on ${w.needs.filter((q) => waiting.has(q)).join(' and ')}`).join(', ')}`);
-  for (const c of plan.cables ?? []) cliff.cable(c); for (const h of plan.hung ?? []) cliff.hang(h); cliff.stout();
+  for (const c of plan.cables ?? []) cliff.cable(c); for (const h of plan.hung ?? []) cliff.hang(h); for (const p of plan.pods ?? []) cliff.pod(p); cliff.stout();
 
   function found(b: Building): void {
     const air = o.keep && b.on.startsWith('air:') ? Number(b.on.slice(4)) : null, host = hostOf(b.on), hall = cuts.find((c) => `hall:${c.h.id}` === b.on);
@@ -139,12 +157,12 @@ export function compile(plan: Plan, o: Options = {}): Made {
     const want = b.bay ?? BAY, cells: Foot[] = []; if (!b.foot === !b.ring) return 'it needs a foot or a ring, and only one of them';
     if (b.ring) {
       const { mid, in: r0, out: r1, around: ni } = b.ring; if (!(r0 >= 0 && r1 > r0 && ni >= 6 && ni === Math.floor(ni))) return 'its ring makes no sense';
-      const nk = Math.max(1, Math.round((r1 - r0) / want)), hz = (r1 - r0) / nk / 2;
+      const nk = Math.max(1, Math.round((r1 - r0) / want)); if (ni * nk * (b.storeys ?? 1) > MOST.bays) return `it has ${ni * nk} bays on ${b.storeys ?? 1} storeys: over ${MOST.bays} in all`; const hz = (r1 - r0) / nk / 2;
       for (let k = 0; k < nk; k++) for (let i = 0; i < ni; i++) { const r = r0 + (2 * k + 1) * hz, a = -2 * Math.PI * (i + .5) / ni; cells.push({ x: mid[0] + r * Math.cos(a), z: mid[1] + r * Math.sin(a), hx: Math.PI * r / ni, hz, yaw: Math.PI / 2 - a }); }
       return { ni, nk, cells, wrap: true, spread: r1 - r0 };
     }
     const [x0, z0, x1, z1] = b.foot!, w = x1 - x0, d = z1 - z0; if (!(w > 0 && d > 0)) return 'its foot is the wrong way round';
-    const ni = Math.max(1, Math.round(w / want)), nk = Math.max(1, Math.round(d / want)), hx = w / ni / 2, hz = d / nk / 2, yaw = (b.turn ?? 0) * Math.PI / 180, c = Math.cos(yaw), q = Math.sin(yaw), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+    const ni = Math.max(1, Math.round(w / want)), nk = Math.max(1, Math.round(d / want)); if (ni * nk * (b.storeys ?? 1) > MOST.bays) return `it has ${ni * nk} bays on ${b.storeys ?? 1} storeys: over ${MOST.bays} in all`; const hx = w / ni / 2, hz = d / nk / 2, yaw = (b.turn ?? 0) * Math.PI / 180, c = Math.cos(yaw), q = Math.sin(yaw), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
     for (let k = 0; k < nk; k++) for (let i = 0; i < ni; i++) { const u = (2 * i + 1) * hx - w / 2, v = (2 * k + 1) * hz - d / 2; cells.push({ x: mx + u * c + v * q, z: mz - u * q + v * c, hx, hz, yaw }); }
     return { ni, nk, cells, wrap: false, spread: Math.min(w, d) };
   }
@@ -158,7 +176,7 @@ export function compile(plan: Plan, o: Options = {}): Made {
   function dig(h: Hall): void {
     if (!h.foot === !h.round) return bad(h.id, 'size', 'it needs a foot or a round, and only one of them');
     const box = h.foot ?? [h.round!.mid[0] - h.round!.r, h.round!.mid[1] - h.round!.r, h.round!.mid[0] + h.round!.r, h.round!.mid[1] + h.round!.r], w = box[2] - box[0], d = box[3] - box[1], want = h.bay ?? ROOF, ceiling = h.floor + h.high; if (!(w > 0 && d > 0 && h.high > 2)) return bad(h.id, 'size', 'it is no hall');
-    const ni = Math.max(1, Math.round(w / want)), nk = Math.max(1, Math.round(d / want)), hx = w / ni / 2, hz = d / nk / 2, l0 = layer(), l1 = layer(), at = new Map<string, number>(), me: Cut = { h, ceiling, roof: [], rim: [], cells: [], area: 4 * hx * hz };
+    const ni = Math.max(1, Math.round(w / want)), nk = Math.max(1, Math.round(d / want)); if (ni * nk > MOST.bays) return bad(h.id, 'size', `its roof is ${ni * nk} blocks`); const hx = w / ni / 2, hz = d / nk / 2, l0 = layer(), l1 = layer(), at = new Map<string, number>(), me: Cut = { h, ceiling, roof: [], rim: [], cells: [], area: 4 * hx * hz };
     if (Math.max(hx, hz) * 2 > 12) return bad(h.id, 'size', 'its roof is asked in blocks of 12 m or less');
     const open = (i: number, k: number): boolean => i >= 0 && k >= 0 && i < ni && k < nk && (!h.round || Math.hypot(box[0] + (2 * i + 1) * hx - h.round.mid[0], box[1] + (2 * k + 1) * hz - h.round.mid[1]) < h.round.r);
     for (const c of cuts) { // side by side: a wall of rock between them, half as wide as the wider
@@ -214,36 +232,51 @@ export function compile(plan: Plan, o: Options = {}): Made {
   function lay(s: Span): void {
     const m = MATS[s.mat], [a, z] = s.line, whole = Math.hypot(z[0] - a[0], z[1] - a[1]), deep = s.deep ?? 1; if (whole < 1) return bad(s.id, 'size', 'it has no length');
     const ux = (z[0] - a[0]) / whole, uz = (z[1] - a[1]) / whole, yaw = Math.atan2(-uz, ux), point = (t: number): P2 => [a[0] + ux * t, a[1] + uz * t];
-    const end = (e: string, last: boolean): { t: number; y: number; on: number[]; bed: number; free?: boolean } | null => {
+    /** how much of its width is really held at a place along it: from its middle outward for as long as there is something there */
+    const across = (t: number, is: (p: P2) => boolean): [number, number] => { const [x, y] = point(t), at = (v: number): boolean => is([x - uz * v, y + ux * v]); if (!at(0)) return [0, 0]; const go = (d: number): number => { let v = 0; while (v < s.wide / 2 - .01 && at(d * Math.min(s.wide / 2 - .01, v + .25))) v = Math.min(s.wide / 2 - .01, v + .25); return v >= s.wide / 2 - .02 ? s.wide / 2 : v; }; return [-go(-1), go(1)]; };
+    const end = (e: string, last: boolean): { t: number; y: number; on: number[]; bed: number; free?: boolean; strip: [number, number] } | null => {
       const p = last ? z : a;
       if (e.startsWith('street:')) {
         const q = plan.streets.find((r) => r.id === e.slice(7)); if (!q || q.on !== 'ground') { bad(s.id, 'end', `end ${e} is no street on the ground`); return null; }
         const c = nearest(q.line as unknown as number[][], p), h = (i: number): number => q.line[i][2] ?? plan.ground(q.line[i][0], q.line[i][1]); if (c.d > q.wide / 2 + .1) { bad(s.id, 'end', `ends ${(c.d - q.wide / 2).toFixed(2)} m short of ${e}`); return null; }
-        return { t: last ? whole : 0, y: h(c.i) + (c.t ? (h(c.i + 1) - h(c.i)) * c.t : 0), on: [], bed: bed(c.x, c.z, 0, s.wide) };
+        // its last metre lies on the ground, just before the edge of a drop or just behind it
+        const y = h(c.i) + (c.t ? (h(c.i + 1) - h(c.i)) * c.t : 0), t = last ? whole : 0, d = last ? 1 : -1, there = (p: P2): boolean => plan.ground(...p) >= y - FILL.middle, on = (a: number, b: number): [number, number] => { const l = across(t + d * a, there), r = across(t + d * b, there); return [Math.max(l[0], r[0]), Math.min(l[1], r[1])]; }, strips = [on(-.95, -.05), on(.05, .95)], strip = strips[0][1] - strips[0][0] > strips[1][1] - strips[1][0] ? strips[0] : strips[1];
+        if (strip[1] - strip[0] < .5) { bad(s.id, 'end', `end ${e} starts from the air: there is no ground under it at ${p[0].toFixed(0)}, ${p[1].toFixed(0)}`); return null; }
+        return { t, y, on: [], bed: bed(c.x, c.z, 0, s.wide), strip };
       }
-      const [id, st] = e.split('@'), h = built.get(id), f = st === 'roof' ? h?.n ?? 0 : Number(st), shelf = /^(shelf|span):/.test(e) ? hostOf(e) : null, own = /^pier@(\d+(?:\.\d+)?)$/.exec(e); if (own) return { t: last ? whole : 0, y: Number(own[1]), on: [], bed: 0, free: true }; if (!shelf && (!h || !(f >= 0 && f <= h.n && f === Math.floor(f)))) { bad(s.id, 'end', `end ${e} is not there`); return null; }
+      const [id, st] = e.split('@'), h = built.get(id), f = st === 'roof' ? h?.n ?? 0 : Number(st), shelf = /^(shelf|span):/.test(e) ? hostOf(e) : null, own = /^pier@(\d+(?:\.\d+)?)$/.exec(e); if (own) return { t: last ? whole : 0, y: Number(own[1]), on: [], bed: 0, free: true, strip: [-s.wide / 2, s.wide / 2] }; if (!shelf && (!h || !(f >= 0 && f <= h.n && f === Math.floor(f)))) { bad(s.id, 'end', `end ${e} is not there`); return null; }
       const walls = shelf?.ids ?? storeyOf(h!, Math.max(0, f - 1));
       // the first wall it meets on its way out from the middle
       let best = Infinity, q = -1; for (const r of walls) { const t = enters(pieces[r], point(whole / 2), last ? [ux, uz] : [-ux, -uz]); if (t !== null && t < best) { best = t; q = r; } }
       if (q < 0 || best > whole / 2 + .1) { bad(s.id, 'end', q < 0 ? `end ${e} meets no wall there` : `ends ${(best - whole / 2).toFixed(2)} m short of ${e}`); return null; }
       const t = last ? whole / 2 + best : whole / 2 - best, inside = [-.35, .35].filter((v) => { const [x, y] = point(t + (last ? .2 : -.2)); return walls.some((r) => within(pieces[r], [x - uz * v * s.wide, y + ux * v * s.wide], .05)); });
       if (inside.length < 2) { bad(s.id, 'end', `end ${e} hangs past the corner of the wall`); return null; }
-      return { t, y: shelf || f ? topOf(q) : pieces[q].y - pieces[q].hy, on: [q], bed: 0 };
+      return { t, y: shelf || f ? topOf(q) : pieces[q].y - pieces[q].hy, on: [q], bed: 0, strip: across(t + (last ? .15 : -.15), (p) => walls.some((r) => within(pieces[r], p, .01))) };
     };
     const e0 = end(s.from, false), e1 = end(s.to, true); if (!e0 || !e1) return;
     const len = e1.t - e0.t; if (len < .5) return bad(s.id, 'size', 'its ends meet');
     if (Math.abs(e1.y - e0.y) / len > .4) bad(s.id, 'steep', `too steep: ${(100 * Math.abs(e1.y - e0.y) / len).toFixed(0)}%`);
     // cut at the faces of its piers and at its footings on the ground, so that every gap is measured from what really holds it
-    const from = point(e0.t), y = (t: number): number => e0.y + (e1.y - e0.y) * t / len, l = layer(), ids: number[] = [], span = Math.min(m.span, m.thin * deep), tilt = Math.atan2(e1.y - e0.y, len), foot = Math.min(1, len / 3), stood = pierRows(s).map((r) => ({ r, at: pierLine(r, len, e0.t) })), rake = (plan.rakers ?? []).filter((r) => r.under === s.id);
+    const from = point(e0.t), y = (t: number): number => e0.y + (e1.y - e0.y) * t / len, l = layer(), ids: number[] = [], span = Math.min(m.span, m.thin * deep), tilt = Math.atan2(e1.y - e0.y, len), foot = Math.min(1, len / 3), stood = pierRows(s).map((r) => ({ r, at: r.every && len / r.every > MOST.piers ? [] : pierLine(r, len, e0.t) })), rake = (plan.rakers ?? []).filter((r) => r.under === s.id);
+    if (pierRows(s).some((r) => r.every && len / r.every > MOST.piers)) return bad(s.id, 'size', `more than ${MOST.piers} piers`);
     const held: [number, number][] = []; if (!e0.on.length && !e0.free) held.push([0, foot]); if (!e1.on.length && !e1.free) held.push([len - foot, len]); for (const { t, w } of [...stood.flatMap(({ r, at }) => at.map((t) => ({ t, w: r.wide ?? 2 }))), ...rake.flatMap((r) => r.legs.map((g) => ({ t: g.head - e0.t, w: r.wide })))]) if (t > 0 && t < len) held.push([Math.max(0, t - w / 2), Math.min(len, t + w / 2)]);
     const cuts: number[] = [0]; for (const [p, q] of held.sort((p, q) => p[0] - q[0])) for (const t of [p, q]) { const last = cuts[cuts.length - 1]; if (t - last > .05) slice(cuts, last, t); } if (len - cuts[cuts.length - 1] > .05) slice(cuts, cuts[cuts.length - 1], len); else cuts[cuts.length - 1] = len;
     for (let i = 0; i + 1 < cuts.length; i++) { const t = (cuts[i] + cuts[i + 1]) / 2, step = cuts[i + 1] - cuts[i]; ids.push(add({ id: `${s.id}/${i}`, kind: 'deck', owner: s.id, mat: s.mat, layer: l, x: from[0] + ux * t, y: y(t) - deep / 2, z: from[1] + uz * t, hx: step / 2, hy: deep / 2, hz: s.wide / 2, yaw, tilt, dead: m.dead * step * s.wide, live: .5 * step * s.wide, max: m.max * s.wide * (held.some(([p, q]) => t > p && t < q) ? Math.max(step, Math.min(3, step + ((cuts[i] - (cuts[i - 1] ?? 0)) + ((cuts[i + 2] ?? len) - cuts[i + 1])) / 2)) : step), span, over: Math.min(m.over, span / 4), ground: false, bed: 0, i, k: 0, s: 0 })); }
     ids.forEach((p, i) => { pieces[p].side = [ids[i + 1] ?? e1.on[0] ?? -1, -1, ids[i - 1] ?? e0.on[0] ?? -1, -1]; });
+    // the strip of it that is held: as wide as the narrower of what holds it before and after. What lies past that has only its own reach
+    const props: { t0: number; t1: number; lo: number; hi: number }[] = [...(e0.free ? [] : [{ t0: 0, t1: e0.on.length ? 0 : foot, lo: e0.strip[0], hi: e0.strip[1] }]), ...stood.flatMap(({ r, at }) => at.filter((t) => t > 0 && t < len).map((t) => { const v = Math.min(s.wide, acrossOf(r, s)) / 2, w = (r.wide ?? 2) / 2; return { t0: t - w, t1: t + w, lo: -v, hi: v }; })), ...rake.flatMap((r) => r.legs.map((g) => ({ t0: g.head - e0.t - r.wide / 2, t1: g.head - e0.t + r.wide / 2, lo: -r.wide / 2, hi: r.wide / 2 }))), ...(e1.free ? [] : [{ t0: e1.on.length ? len : len - foot, t1: len, lo: e1.strip[0], hi: e1.strip[1] }])].sort((p, q) => p.t0 - q.t0), mid = -from[0] * uz + from[1] * ux; let worst = 0;
+    ids.forEach((p, i) => { const t = (cuts[i] + cuts[i + 1]) / 2, at = props.filter((q) => t >= q.t0 && t <= q.t1), hold = at.length ? at : [props.filter((q) => q.t1 < t).pop(), props.find((q) => q.t0 > t)].filter((q) => q !== undefined), lo = Math.max(-s.wide / 2, ...hold.map((q) => q.lo)), hi = Math.min(s.wide / 2, ...hold.map((q) => q.hi)), past = Math.max(lo + s.wide / 2, s.wide / 2 - hi); worst = Math.max(worst, past); pieces[p].zone = { ax: -uz, az: ux, lo: mid + lo, hi: mid + hi }; if (past > 1e-6) pieces[p].edge = past / Math.max(m.over, LIP); });
+    if (worst > m.over + 1e-6) bad(s.id, 'reach', `its deck hangs ${worst.toFixed(1)} m past the side of what holds it: ${s.mat} reaches ${m.over}`);
+    for (const [p, e, t] of [[ids[0], e0, 0], [ids[ids.length - 1], e1, len]] as const) if (e.on.length) { const v = e.strip, x = from[0] + ux * t, z = from[1] + uz * t, r = rimOf({ x: x - uz * (v[0] + v[1]) / 2, z: z + ux * (v[0] + v[1]) / 2, hx: .01, hz: (v[1] - v[0]) / 2, yaw }, e.on[0]); if (r) (pieces[p].rim ??= {})[e.on[0]] = r; }
     for (const [p, e] of [[ids[0], e0], [ids[ids.length - 1], e1]] as const) if (e.on.length) raw[l].needs.add(pieces[e.on[0]].layer); else if (!e.free) { pieces[p].ground = true; pieces[p].bed = e.bed; }
     const me: Laid = { s, ids, cuts, a: from, ux, uz, len, deep, y, piers: [] }; laid.set(s.id, me);
     for (const a of (plan.arches ?? []).filter((q) => q.under === s.id)) spring(a, me);
     for (const { r, at } of stood) stand(me, r, at, e0.t);
     for (const r of rake) lean(r, me, e0.t);
+    if (s.haunch) { // drawn under each length between two supports, and as heavy as it is drawn
+      const { rise, wide = .7 * s.wide } = s.haunch, l2 = layer(); if (wide > s.wide) return bad(s.id, 'size', 'its haunch is wider than its deck');
+      ids.forEach((p, i) => { const t = (cuts[i] + cuts[i + 1]) / 2, before = props.filter((q) => q.t1 <= t).pop(), after = props.find((q) => q.t0 >= t); if (!before || !after || props.some((q) => t > q.t0 && t < q.t1)) return; const u = 2 * (t - before.t1) / (after.t0 - before.t1) - 1, h = rise * u * u; if (h < .15) return; const q = pieces[p]; rests(add({ id: `${s.id}/haunch/${i}`, kind: 'arch', owner: s.id, mat: s.mat, layer: l2, x: q.x, y: y(t) - deep - h / 2, z: q.z, hx: q.hx, hy: h / 2, hz: wide / 2, yaw, tilt, dead: weightOf(s.mat) * h * wide * 2 * q.hx, live: 0, max: Infinity, span: 0, over: 0, ground: false, bed: 0, i, k: 0, s: 0 }), [{ q: p, grip: null }]); });
+    }
   }
   function slice(cuts: number[], a: number, b: number): void { const n = Math.max(1, Math.ceil((b - a) / DECK - .01)); for (let i = 1; i <= n; i++) cuts.push(a + (b - a) * i / n); }
   function pierLine(r: Piers, len: number, cut: number): number[] { const at = r.at?.map((v) => v - cut) ?? []; if (r.every) for (let t = r.every; t < len - 1; t += r.every) at.push(t); return at; }
@@ -254,29 +287,30 @@ export function compile(plan: Plan, o: Options = {}): Made {
     return t0 <= t1 ? t0 : null;
   }
 
+  function acrossOf(r: Piers, s: Span): number { return r.across ?? Math.max(r.wide ?? 2, s.wide / 2); }
   /** the piece of a deck at a place along it */
   function deckAt(d: Laid, t: number): number { let i = 0; while (i < d.ids.length - 1 && d.cuts[i + 1] < t) i++; return d.ids[i]; }
   function stand(d: Laid, r: Piers, at: number[], cut: number): void {
-    const { s } = d, along = r.wide ?? 2, across = r.across ?? Math.max(along, s.wide / 2), mat = r.mat ?? 'concrete', m = MATS[mat];
+    const { s } = d, along = r.wide ?? 2, across = acrossOf(r, s), mat = r.mat ?? 'concrete', m = MATS[mat];
     if (!(along >= .1 && across >= .1)) return bad(s.id, 'post', 'its piers have no width');
-    if ((s.wide - across) / 2 > MATS[s.mat].over) bad(s.id, 'reach', `its deck hangs ${((s.wide - across) / 2).toFixed(1)} m past each side of its piers`);
     for (const t of at) {
       if (!(t > 0 && t < d.len)) { bad(s.id, 'post', `a pier at ${(t + cut).toFixed(1)} m is not under it`); continue; }
       const x = d.a[0] + d.ux * t, z = d.a[1] + d.uz * t, f: Foot = { x, z, hx: along / 2, hz: across / 2, yaw: Math.atan2(-d.uz, d.ux) }, deck = deckAt(d, t), top = d.y(t) - d.deep, name = `${s.id}/pier${d.piers.length}`;
-      let foot = 0, on: { q: number; grip: Grip | null }[] = [], tall = 0; let ground = r.on === 'ground'; const host = r.on.startsWith('pier:') ? null : hostOf(r.on), arch = arched.get(/^arch:(.+)$/.exec(r.on)?.[1] ?? '');
+      let foot = 0, on: { q: number; grip: Grip | null }[] = [], tall = 0, aside = 0; let ground = r.on === 'ground'; const host = r.on.startsWith('pier:') ? null : hostOf(r.on), arch = arched.get(/^arch:(.+)$/.exec(r.on)?.[1] ?? '');
       if (arch) { // on the arch where that is out of the ground, on the ground past its feet
         const v = (x - arch.from[0]) * arch.ux + (z - arch.from[1]) * arch.uz; ground = !(v > 0 && v < arch.len && arch.y(v) > plan.ground(x, z));
-        if (!ground) { if (Math.abs((x - arch.from[0]) * arch.uz - (z - arch.from[1]) * arch.ux) > arch.a.wide / 2) { bad(s.id, 'rest', `${name} misses ${arch.a.id}`); continue; } on = [{ q: arch.ids[Math.min(arch.ids.length - 1, Math.floor(v / arch.len * arch.ids.length))], grip: null }]; foot = arch.y(v) + arch.a.deep / 2; }
+        if (!ground) { if (cornersOf(f).some(([a, b]) => Math.abs((a - arch.from[0]) * arch.uz - (b - arch.from[1]) * arch.ux) > arch.a.wide / 2 + LIP)) { bad(s.id, 'rest', `${name} misses ${arch.a.id}`); continue; } on = [{ q: arch.ids[Math.min(arch.ids.length - 1, Math.floor(v / arch.len * arch.ids.length))], grip: null }]; foot = arch.y(v) + arch.a.deep / 2; }
       }
-      if (ground) { foot = Math.min(...under5(f)); on = rockUnder(f, foot + .1).map(({ q }) => ({ q, grip: null })); if (on.length) ground = false; } else if (arch) { /* found above */ } else if (host) { on = under(f, host.ids); foot = host.uneven && on.length ? Math.max(...on.map((q) => topOf(q.q))) : host.y; if (on.reduce((a, q) => a + (q.grip?.area ?? 4 * f.hx * f.hz), 0) < .9 * 4 * f.hx * f.hz) on = []; }
-      else { const low = laid.get(/^pier:(.+)$/.exec(r.on)?.[1] ?? ''), v = low && low.piers.map((q) => ({ q, t: (x - low.a[0]) * low.ux + (z - low.a[1]) * low.uz })).find(({ q, t }) => { const px = low.a[0] + low.ux * q.at, pz = low.a[1] + low.uz * q.at; return Math.abs(t - q.at) < .6 && Math.hypot(px - x, pz - z) < .6; }); if (low && v) { on = [{ q: deckAt(low, v.q.at), grip: null }]; foot = low.y(v.q.at); tall = v.q.tall + low.deep; } }
+      if (ground) { foot = Math.min(...under5(f)); on = rockUnder(f, foot + .1).map(({ q }) => ({ q, grip: null })); if (on.length) ground = false; } else if (arch) { /* found above */ } else if (host) { on = under(f, host.ids); foot = host.uneven && on.length ? Math.max(...on.map((q) => topOf(q.q))) : host.y; if (on.reduce((a, q) => a + (q.grip?.area ?? 4 * f.hx * f.hz), 0) < .9 * 4 * f.hx * f.hz) on = []; aside = r.legs && !whole(f, on) ? Infinity : 0; }
+      else { const low = laid.get(/^pier:(.+)$/.exec(r.on)?.[1] ?? ''), v = low && low.piers.map((q) => ({ q, t: (x - low.a[0]) * low.ux + (z - low.a[1]) * low.uz })).find(({ q, t }) => { const px = low.a[0] + low.ux * q.at, pz = low.a[1] + low.uz * q.at; return Math.abs(t - q.at) < .6 && Math.hypot(px - x, pz - z) < .6; }); if (low && v) { // over the pier below: how far beside it, and how far past what that one's head spreads to through the deck. Both are steps out, and are added up
+        const p = v.q.foot, d = Math.hypot(p.x - x, p.z - z), head = overlap(f, { ...p, hx: p.hx + low.deep, hz: p.hz + low.deep }); aside = d + (head ? Math.max(...head.far) : Infinity); if (aside < 1e-6) aside = 0; on = [{ q: deckAt(low, v.q.at), grip: aside ? { area: 4 * f.hx * f.hz, far: [aside, aside, aside, aside], on: cornersOf(f) } : null }]; foot = low.y(v.q.at); tall = v.q.tall + low.deep; } }
       if (!ground && !on.length) { bad(s.id, 'rest', `${name} finds nothing under it on ${r.on}`); continue; }
-      if (r.legs) { trestle(d, r, { t, x, z, foot, on: on.map((q) => q.q), ground, tall, top, name, deck, along, across, m, mat }); continue; }
+      if (r.legs) { if (aside > LIP) { bad(s.id, 'rest', `${name} does not stand square on ${r.on}`); continue; } trestle(d, r, { t, x, z, foot, on: on.map((q) => q.q), ground, tall, top, name, deck, along, across, m, mat }); continue; }
       const h = top - foot; if (h < .3) { bad(s.id, 'post', `${name} has no height: the ground is at its deck`); continue; }
       tall += h; const thin = Math.min(along, across), ratio = tall / thin, area = along * across;
       if (ratio > POST.stop) bad(s.id, 'post', `${name} is ${tall.toFixed(0)} m long and ${thin.toFixed(1)} m thick: ${ratio.toFixed(0)} to 1, over ${POST.stop}`);
       const own = m === MATS.steel || m === MATS.truss ? .8 : 2.5, p = add({ id: name, kind: 'post', owner: s.id, mat, layer: layer(), x, y: foot + h / 2, z, hx: f.hx, hy: h / 2, hz: f.hz, yaw: f.yaw, tilt: 0, dead: own * area * h, live: 0, max: m.post * area * Math.min(1, (POST.stout / ratio) ** 2), span: 0, over: 0, ground, bed: ground ? bed(x, z, 0, thin) : 0, i: d.piers.length, k: 0, s: 0 });
-      rests(p, on.map((q) => ({ q: q.q, grip: null }))); rests(deck, [{ q: p, grip: null }]); d.piers.push({ at: t, id: p, tall });
+      rests(p, on); rests(deck, [{ q: p, grip: null }]); d.piers.push({ at: t, id: p, tall, foot: f });
     }
   }
 
@@ -291,7 +325,8 @@ export function compile(plan: Plan, o: Options = {}): Made {
     const list = [...seats], frame = graph.frames.push({ owner: id, ids: [], seats: list, max: legs.length * a.m.post * thick * thick * Math.min(1, (POST.stout / ratio) ** 2) }) - 1, put = (p: Omit<Piece, 'on' | 'side' | 'frame'>): number => { const i = add(p); graph.frames[frame].ids.push(i); pieces[i].frame = frame; pieces[i].share = list.map(() => 1 / list.length); rests(i, list.map((q) => ({ q, grip: null }))); return i; }; let last = -1;
     for (const [i, [u, v]] of legs.entries()) for (let k = 0; k < n; k++) { const [x, z] = at(u, v); last = put(box(`leg${i}/${k}`, x, a.foot + (k + .5) * step, z, thick / 2, step / 2, thick / 2, k)); if (k === n - 1) rests(a.deck, [{ q: last, grip: null }]); }
     for (let k = 1; k <= n; k++) { const y = a.foot + k * step - .4; for (const u of out) put(box(`beam${k}/${u}`, ...((q: P2): [number, number, number] => [q[0], y, q[1]])(at(u * u0, 0)), .4, .4, v0 - thick / 2, k)); if (!two) for (const v of [-1, 1]) put(box(`side${k}/${v}`, ...((q: P2): [number, number, number] => [q[0], y, q[1]])(at(0, v * v0)), u0 - thick / 2, .4, .4, k)); }
-    d.piers.push({ at: a.t, id: last, tall });
+    for (const q of a.on) { const r = rimOf({ x: a.x, z: a.z, hx: a.along / 2, hz: a.across / 2, yaw }, q); if (r) (graph.frames[frame].rim ??= {})[q] = r; }
+    d.piers.push({ at: a.t, id: last, tall, foot: { x: a.x, z: a.z, hx: a.along / 2, hz: a.across / 2, yaw } });
   }
 
   function weightOf(mat: string): number { return mat === 'steel' || mat === 'truss' ? .8 : CONCRETE; }
@@ -331,7 +366,7 @@ export function compile(plan: Plan, o: Options = {}): Made {
       const t = heads[i], x = g.foot[0], z = g.foot[1]; if (!(t > 0 && t < d.len)) { bad(r.id, 'lean', `the head of leg ${i} is not under ${r.under}`); return; }
       const f: Foot = { x, z, hx: r.wide / 2, hz: r.wide / 2, yaw: 0 }, host = hostOf(r.on); let foot = 0, on: number[] = [];
       if (r.on === 'ground') { foot = Math.min(...under5(f)); on = rockUnder(f, foot + .1).map((q) => q.q); if (!on.length) on = [add({ id: `${r.id}/seat${i}`, kind: 'post', owner: r.id, mat: 'concrete', layer: l0, x, y: foot - 1, z, hx: r.wide / 2 + 1, hy: 1, hz: r.wide / 2 + 1, yaw: 0, tilt: 0, dead: CONCRETE * 2 * (r.wide + 2) ** 2, live: 0, max: Infinity, span: 0, over: 0, ground: true, bed: bed(x, z, 0, r.wide + 2), i, k: 0, s: 0 })]; }
-      else if (host) { foot = host.y; on = under(f, host.ids).sort((a, b) => (b.grip?.area ?? 1e9) - (a.grip?.area ?? 1e9)).slice(0, 1).map((q) => q.q); }
+      else if (host) { foot = host.y; const got = under(f, host.ids); if (!whole(f, got)) got.length = 0; for (const { q } of got) { const e = rimOf(f, q); if (e) (graph.frames[frame].rim ??= {})[q] = e; } on = got.sort((a, b) => (b.grip?.area ?? 1e9) - (a.grip?.area ?? 1e9)).slice(0, 1).map((q) => q.q); }
       if (!on.length) { bad(r.id, 'rest', `leg ${i} finds nothing under it on ${r.on}`); return; }
       const dx = d.a[0] + d.ux * t - x, dz = d.a[1] + d.uz * t - z, run = Math.hypot(dx, dz), rise = d.y(t) - d.deep - foot, long = Math.hypot(run, rise); if (rise < 1) { bad(r.id, 'lean', `leg ${i} does not rise`); return; }
       if (run / rise > RAKE.lean) bad(r.id, 'lean', `leg ${i} leans ${(Math.atan2(run, rise) * 180 / Math.PI).toFixed(0)} degrees: 45 is the most`);
@@ -347,18 +382,19 @@ export function compile(plan: Plan, o: Options = {}): Made {
   }
 
   // ---- streets: each lies on something all the way along
+  const pods = new Set((plan.pods ?? []).map((p) => p.id));
   for (const s of plan.streets) {
     const y = levelOf(s.id); if (y === null) { bad(s.id, 'rest', `lies on '${s.on}', which is not there`); continue; }
     graph.levels.set(s.id, y); const walk = along(s.line as unknown as number[][]);
-    if (s.on === 'ground') { const h = (j: number): number => s.line[j][2] ?? plan.ground(s.line[j][0], s.line[j][1]), shut = pieces.find((q) => q.kind === 'bay' && walk.some(({ x, z, dx, dz, i, t }) => { const v = h(i) + (h(i + 1) - h(i)) * t; return q.y - q.hy < v + 2.2 && q.y + q.hy > v + .5 && [-.4, 0, .4].some((o) => within(q, [x - dz * o * s.wide, z + dx * o * s.wide])); })); if (shut) bad(s.id, 'street', `runs into ${shut.id}`); }
-    if (s.on === 'ground') { for (let i = 0; i < s.line.length; i++) { const [x, z, h] = s.line[i], g = plan.ground(x, z); if (h !== undefined && h > g + 1) { bad(s.id, 'air', `${(h - g).toFixed(1)} m over the ground at ${x}, ${z}`); break; } } let gap = 0; for (const { x, z, i, t } of walk) { const h = (j: number): number => s.line[j][2] ?? plan.ground(s.line[j][0], s.line[j][1]), v = h(i) + (t ? (h(i + 1) - h(i)) * t : 0) - plan.ground(x, z); gap = Math.max(gap, v); } if (gap > 1.5 && !faults.some((f) => f.what === s.id)) bad(s.id, 'air', `${gap.toFixed(1)} m over the ground between two of its points`); continue; }
+    if (s.on === 'ground') { const h = (j: number): number => s.line[j][2] ?? plan.ground(s.line[j][0], s.line[j][1]), shut = pieces.find((q) => (q.kind === 'bay' || pods.has(q.owner)) && walk.some(({ x, z, dx, dz, i, t }) => { const v = h(i) + (h(i + 1) - h(i)) * t; return q.y - q.hy < v + 2.2 && q.y + q.hy > v + .5 && [-.4, 0, .4].some((o) => within(q, [x - dz * o * s.wide, z + dx * o * s.wide])); })); if (shut) bad(s.id, 'street', `runs into ${shut.id}`); }
+    if (s.on === 'ground') { for (let i = 0; i < s.line.length; i++) { const [x, z, h] = s.line[i], g = plan.ground(x, z); if (h !== undefined && h > g + 1) { bad(s.id, 'air', `${(h - g).toFixed(1)} m over the ground at ${x}, ${z}`); break; } } let gap = 0, edge = 0; for (const { x, z, dx, dz, i, t } of walk) { const h = (j: number): number => s.line[j][2] ?? plan.ground(s.line[j][0], s.line[j][1]), v = h(i) + (t ? (h(i + 1) - h(i)) * t : 0) - plan.ground(x, z); gap = Math.max(gap, v); for (let w = 0; w <= s.wide / 2; w += Math.min(2, Math.max(.5, s.wide / 2 - .1))) for (const o of [-w, w]) edge = Math.max(edge, v + plan.ground(x, z) - plan.ground(x - dz * Math.sign(o) * Math.min(w, s.wide / 2 - .1), z + dx * Math.sign(o) * Math.min(w, s.wide / 2 - .1))); } if (edge > FILL.edge && !faults.some((f) => f.what === s.id)) bad(s.id, 'air', `an edge of it is ${edge.toFixed(1)} m over the ground: it is ${s.wide} m wide, and the ground is not`); if (gap > FILL.middle && !faults.some((f) => f.what === s.id)) bad(s.id, 'air', `${gap.toFixed(1)} m over the ground between two of its points`); continue; }
     if (s.on.startsWith('hall:')) { const c = cuts.find((q) => `hall:${q.h.id}` === s.on)!; if (walk.some(({ x, z }) => !c.cells.some((q) => within(q, [x, z], .01)))) bad(s.id, 'air', `leaves ${c.h.id}`); const shut = pieces.find((q) => q.kind !== 'rock' && q.y - q.hy < y + 2.2 && q.y + q.hy > y + .5 && walk.some(({ x, z, dx, dz }) => [-.4, 0, .4].some((v) => within(q, [x - dz * v * s.wide, z + dx * v * s.wide])))); if (shut) bad(s.id, 'street', `runs into ${shut.id}`); continue; }
     if (s.line.some((q) => q[2] !== undefined)) bad(s.id, 'street', 'says its own height. Only a street on the ground may');
-    const host = hostOf(s.on)!, carry = host.ids, deck = pieces[carry[0]]?.kind === 'deck', high = ([x, z]: P2): number => { const q = host.uneven ? carry.find((r) => within(pieces[r], [x, z], .3)) : undefined; return q === undefined ? y : topOf(q); }, got = new Map<number, number>(); let off = 0;
-    for (const { x, z, dx, dz } of walk) for (const v of [-.5, -.17, .17, .5]) { const p: P2 = [x - dz * v * (s.wide - .2), z + dx * v * (s.wide - .2)], q = carry.find((r) => within(pieces[r], p, .3)); if (q === undefined) off++; else got.set(q, (got.get(q) ?? 0) + 1); }
-    const shut = pieces.find((q) => q.kind === 'bay' && q.y + q.hy > y && walk.some(({ x, z, dx, dz }) => ((v) => q.y - q.hy > v - .5 && q.y - q.hy < v + 2.2)(high([x, z])) && [-.4, 0, .4].some((v) => within(q, [x - dz * v * s.wide, z + dx * v * s.wide])))); if (shut) bad(s.id, 'street', `runs into ${shut.id}`);
+    const host = hostOf(s.on)!, carry = host.ids, deck = pieces[carry[0]]?.kind === 'deck', high = ([x, z]: P2): number => { const q = host.uneven ? carry.find((r) => within(pieces[r], [x, z], .3)) : undefined; return q === undefined ? y : topOf(q); }, got = new Map<number, number>(), aside = new Map<number, number>(); let off = 0;
+    for (const { x, z, dx, dz } of walk) for (const v of [-.5, -.17, .17, .5]) { const p: P2 = [x - dz * v * (s.wide - .2), z + dx * v * (s.wide - .2)], q = carry.find((r) => within(pieces[r], p, .3)); if (q === undefined) off++; else { got.set(q, (got.get(q) ?? 0) + 1); const e = pieces[q].zone; if (e) aside.set(q, (aside.get(q) ?? 0) + (p[0] - pieces[q].x) * e.ax + (p[1] - pieces[q].z) * e.az); } }
+    const shut = pieces.find((q) => (q.kind === 'bay' || pods.has(q.owner)) && q.y + q.hy > y && walk.some(({ x, z, dx, dz }) => ((v) => q.y - q.hy > v - .5 && q.y - q.hy < v + 2.2)(high([x, z])) && [-.4, 0, .4].some((v) => within(q, [x - dz * v * s.wide, z + dx * v * s.wide])))); if (shut) bad(s.id, 'street', `runs into ${shut.id}`);
     if (off) bad(s.id, 'air', `${Math.ceil(off / 4)} m of it lie beside ${s.on}, over nothing`);
-    for (const [q, c] of got) { const area = Math.min(c * s.wide / 4, 4 * pieces[q].hx * pieces[q].hz); pieces[q].dead += (deck ? .5 : 1) * STREET.dead * area; if (!deck) pieces[q].live += STREET.live * area; }
+    for (const [q, c] of got) { const area = Math.min(c * s.wide / 4, 4 * pieces[q].hx * pieces[q].hz); const paved = (deck ? .5 : 1) * STREET.dead * area; pieces[q].dead += paved; if (aside.has(q)) pieces[q].off = (pieces[q].off ?? 0) + paved * aside.get(q)! / c; if (!deck) pieces[q].live += STREET.live * area; }
   }
   function along(line: number[][]): { x: number; z: number; dx: number; dz: number; i: number; t: number }[] { const out: { x: number; z: number; dx: number; dz: number; i: number; t: number }[] = []; for (let i = 0; i + 1 < line.length; i++) { const [ax, az] = line[i], [bx, bz] = line[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(l)); if (l) for (let j = 0; j < n; j++) { const t = (j + .5) / n; out.push({ x: ax + (bx - ax) * t, z: az + (bz - az) * t, dx: (bx - ax) / l, dz: (bz - az) / l, i, t }); } } return out; }
 
@@ -393,7 +429,7 @@ export function compile(plan: Plan, o: Options = {}): Made {
     graph.storeys = rows.filter((r) => r.ids.length).sort((a, b) => b.y - a.y).map((r) => r.ids);
     graph.cap = new Float32Array(n).fill(Infinity); graph.frameCap = new Float32Array(graph.frames.length).fill(Infinity);
     const out = pieces.find((p) => p.y - p.hy < -.01 || p.y + p.hy > 500.01); if (out) bad(out.owner, 'cube', `${out.id} is outside 0 to 500 m`);
-    shared(); needles();
+    shared(); needles(); strung();
 
     // does it stand, and how big must everything be?
     let st = solve(graph, new Uint8Array(n)); if (cliff.brow(st)) { if (!sort()) return; for (const p of pieces) for (const q of p.ties ?? []) meet(p.owner, pieces[q].owner); st = solve(graph, new Uint8Array(n)); }
@@ -415,11 +451,17 @@ export function compile(plan: Plan, o: Options = {}): Made {
       if (st.gap[i] > 0 && p.kind === 'bay') { const m = load / area * st.gap[i] ** 2 / 8; if (m > MATS[p.mat].bend) once(p, 'bend', `${p.id} carries ${(load / area).toFixed(0)} t/m² across ${st.gap[i].toFixed(0)} m: ${m.toFixed(0)} tonne-metres a metre, over ${MATS[p.mat].bend}`); }
       if (st.gap[i] > 0 && p.kind === 'deck') { const m = load / area * st.gap[i] ** 2 / 8, take = DECKS[p.mat](2 * p.hy); if (m > take) once(p, 'bend', `${p.id} carries ${(load / area).toFixed(1)} t/m² across ${st.gap[i].toFixed(0)} m: ${m.toFixed(0)} tonne-metres a metre, over the ${take.toFixed(0)} of a ${p.mat} deck ${(2 * p.hy).toFixed(1)} m deep`); }
       if (st.mode[i] === Mode.Bears && p.on.length && p.kind === 'bay' && pieces[p.on[0]].owner !== p.owner) { const a = p.on.reduce((v, q, c) => st.stands[q] ? v + (p.grip?.[c]?.area ?? area) : v, 0), take = Math.min(MATS[p.mat].max, ...p.on.map((q) => MATS[pieces[q].mat]?.max ?? EARTH.rock.bed)); if (load / a * by > take) once(p, 'load', `${p.id} stands on ${a.toFixed(1)} m² and crushes it: ${(load / a * by).toFixed(0)} t/m² with its spare, over ${take}`); }
-      if (p.kind === 'post') for (const q of p.on) if (pieces[q].kind === 'bay' && !within(p, [pieces[q].x, pieces[q].z], .2)) { const v = 2 * (2 * p.hx + 2 * p.hz + 2 * PUNCH.deep) * PUNCH.deep * PUNCH.shear; if (load > v) once(p, 'post', `${p.id} brings ${load.toFixed(0)} t down on the middle of a slab, which breaks at ${v.toFixed(0)}. Put it over a column`); }
+      if (p.kind === 'post') for (const q of p.on) if (pieces[q].kind === 'bay' && pieces[q].y < p.y && !within(p, [pieces[q].x, pieces[q].z], .2)) { const v = 2 * (2 * p.hx + 2 * p.hz + 2 * PUNCH.deep) * PUNCH.deep * PUNCH.shear; if (load > v) once(p, 'post', `${p.id} brings ${load.toFixed(0)} t down on the middle of a slab, which breaks at ${v.toFixed(0)}. Put it over a column`); }
     });
     // an arch that springs from a building shoves its floors outward: the bay it stands on and the two beside it take that
-    for (const { frame, q, x, z, y, by } of shoves) { const p = pieces[q], v = st.frameLoad[frame] * by, take = 3 * RAKE.push * 4 * p.hx * p.hz; graph.pulls.push({ on: q, frame, x: x * v, z: z * v, y }); if (v * SPARE > take) once(pieces[graph.frames[frame].ids[0]], 'arch', `shoves ${p.id} outward with ${v.toFixed(0)} t. With ${SPARE} times to spare that is over the ${take.toFixed(0)} its floor takes`); }
-    for (const { i, on, by } of pushes) { const p = pieces[on], v = st.load[i] * by * SPARE, take = RAKE.push * 4 * p.hx * p.hz; if (p.kind === 'bay' && v > take) once(pieces[i], 'lean', `${pieces[i].id} kicks ${p.id} outward with ${v.toFixed(0)} t, over the ${take.toFixed(0)} it takes`); }
+    for (const { frame, q, x, z, y, by } of shoves) { const p = pieces[q], v = st.frameLoad[frame] * by, take = 3 * TIE * 4 * p.hx * p.hz, c = Math.cos(p.yaw), e = Math.sin(p.yaw), along = Math.abs(x * c - z * e) > Math.abs(x * e + z * c) ? 1 : 0; for (const r of [q, p.side[along], p.side[along + 2]]) tug(r < 0 || pieces[r].owner !== p.owner ? q : r, v / 3, graph.frames[frame].owner); graph.pulls.push({ on: q, frame, x: x * v, z: z * v, y }); if (v * SPARE > take) once(pieces[graph.frames[frame].ids[0]], 'arch', `shoves ${p.id} outward with ${v.toFixed(0)} t. With ${SPARE} times to spare that is over the ${take.toFixed(0)} its floor takes`); }
+    for (const { i, on, by } of pushes) { const p = pieces[on], v = st.load[i] * by * SPARE, take = TIE * 4 * p.hx * p.hz; if (p.kind === 'bay') tug(on, v / SPARE, pieces[i].owner); if (p.kind === 'bay' && v > take) once(pieces[i], 'lean', `${pieces[i].id} kicks ${p.id} outward with ${v.toFixed(0)} t, over the ${take.toFixed(0)} it takes`); }
+    // ropes, leaning legs, arches and shelves: all that takes hold of one bay, added up
+    for (const [q, { t, who }] of tugs) { const p = pieces[q], take = TIE * 4 * p.hx * p.hz; if (who.size && t * SPARE > take * (1 + 1e-6)) once(p, 'end', `${p.id} is pulled and pushed sideways with ${t.toFixed(0)} t in all, by ${[...who].slice(0, 4).join(', ')}${who.size > 4 ? ` and ${who.size - 4} more` : ''}: it holds ${(take / SPARE).toFixed(0)}`); }
+    // posts on one slab, added up as well: each uses a part of what it can take before they go through it. (A post three quarters as
+    // thick as the bay it stands on, in a house of thick walls, stands on the wall)
+    const punched = new Map<number, { part: number; n: number }>(); pieces.forEach((p, i) => { if (p.kind !== 'post' || !st.stands[i] || rope(p)) return; const w = 2 * (p.frame >= 0 ? p.hz : p.hx), v = 2 * (w + 2 * p.hz + 2 * PUNCH.deep) * PUNCH.deep * PUNCH.shear; p.on.forEach((q, c) => { const b = pieces[q]; if (b.kind !== 'bay' || !st.stands[q] || b.y > p.y || p.frame < 0 && within(p, [b.x, b.z], .2) || b.mat === 'walled' && 2 * Math.min(p.hz, p.frame >= 0 ? p.hz : p.hx) > 1.5 * Math.min(b.hx, b.hz)) return; let sum = 0; p.on.forEach((r, j) => { if (st.stands[r]) sum += p.share ? p.share[j] : p.grip?.[j]?.area ?? 1; }); const e = punched.get(q) ?? punched.set(q, { part: 0, n: 0 }).get(q)!; e.part += st.load[i] * (p.share ? p.share[c] : p.grip?.[c]?.area ?? 1) / sum / v; e.n++; }); });
+    for (const [q, { part, n }] of punched) if (part > 1 && n > 1) once(pieces[q], 'post', `${pieces[q].id}: the posts on the middle of this slab bring down ${part.toFixed(1)} times what breaks it, all together`);
     graph.frames.forEach((f, j) => { const w = st.frameLoad[j]; graph.frameCap[j] = Math.max(1, w * SPARE); if (w * SPARE > f.max) once(pieces[f.ids[0]], 'load', `carries ${w.toFixed(0)} t in all. With ${SPARE} times to spare that is over the ${f.max.toFixed(0)} t that it, and the rock at its feet, can take`); });
     for (const c of cuts) for (const i of c.roof) if (st.stands[i]) {
       const p = pieces[i], cover = 2 * p.hy, q = st.load[i] / c.area, foot = p.on.reduce((a, r) => a + 4 * pieces[r].hx * pieces[r].hz, 0), press = st.gap[i] > 0 ? 2 * (q * st.gap[i] ** 2 / (8 * .7 * cover)) / (.3 * cover) : foot ? st.load[i] / foot : 0; // (a flat arch in the rock, or the head of a pier)
@@ -460,34 +502,46 @@ export function compile(plan: Plan, o: Options = {}): Made {
   }
   /** on the floor of a hall: the ground over its head is none of its business */
   function inside(p: Piece): boolean { return cuts.some((c) => Math.abs(p.y - p.hy - c.h.floor) < .1 && c.cells.some((q) => within(q, [p.x, p.z]))); }
-  /** rock breaks too: a foot on a pillar of it that is over 8 times as tall as it is wide is refused */
+  /** rock breaks too: whatever stands on, or is let into, a pillar or a blade of it that is over 8 times as tall as it is thin is refused */
   function needles(): void {
-    const done = new Set<string>(); for (const p of pieces) if (p.ground && p.kind !== 'rock' && !done.has(p.owner) && !inside(p)) for (let a = 0; a < 4; a++) {
-      const y = plan.ground(p.x, p.z), ux = Math.cos(a * Math.PI / 4), uz = Math.sin(a * Math.PI / 4), drop = (r: number): number => y - plan.ground(p.x + ux * r, p.z + uz * r); if (Math.min(drop(12), drop(-12)) < 16) continue;
-      for (let w = 1; w <= 24; w++) { let tall = 0; for (let r = 0; r <= w; r += .5) tall = Math.max(tall, Math.min(drop(r), drop(r - w))); if (tall > 8 * w) { done.add(p.owner); bad(p.owner, 'earth', `stands on a pillar of rock ${w} m wide and ${tall.toFixed(0)} m tall`); break; } } if (done.has(p.owner)) break;
+    const done = new Set<string>(), halls_ = new Set((plan.halls ?? []).map((h) => h.id)), feel = [1, 2, 4, 7, 11, 16, 23, 31, 40];
+    for (const p of pieces) if (p.ground && !(p.kind === 'rock' && halls_.has(p.owner)) && !done.has(p.owner) && !inside(p)) for (let a = 0; a < 8; a++) {
+      const y = plan.ground(p.x, p.z), ux = Math.cos(a * Math.PI / 8), uz = Math.sin(a * Math.PI / 8), drop = (r: number): number => y - plan.ground(p.x + ux * r, p.z + uz * r); if (Math.min(Math.max(...feel.map(drop)), Math.max(...feel.map((r) => drop(-r)))) < PILLAR) continue;
+      // how low the ground lies within so many metres, on either side; then the thinnest place for each height
+      const low: number[][] = [[], []]; for (const [n, d] of [1, -1].entries()) { let most = 0; for (let r = 0; r <= 40; r += .25) low[n].push(most = Math.max(most, drop(d * r))); }
+      for (let w = 2; w <= 160; w++) { let tall = 0; for (let i = Math.max(0, w - 160); i <= Math.min(160, w); i++) tall = Math.max(tall, Math.min(low[0][i], low[1][w - i])); if (tall > PILLAR * (w - 1) / 4) { // (felt every quarter of a metre: it may be that much thinner)
+        done.add(p.owner); bad(p.owner, 'earth', `${p.kind === 'rock' ? 'is let into' : 'stands on'} a pillar of rock ${(w / 4).toFixed(1)} m wide and ${tall.toFixed(0)} m tall`); break; } } if (done.has(p.owner)) break;
     }
+  }
+  /** ropes and cables run through the air: past every piece but those they are tied to. (The rock they start in is asked in cliff.ts) */
+  function strung(): void {
+    const grid = new Map<number, number[]>(), S = 12, key = (a: number, b: number, c: number): number => ((a + 4096) * 8192 + b + 4096) * 1024 + c + 512, cells = (x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, f: (k: number) => void): void => { for (let a = Math.floor(x0 / S); a <= Math.floor(x1 / S); a++) for (let b = Math.floor(z0 / S); b <= Math.floor(z1 / S); b++) for (let c = Math.floor(y0 / S); c <= Math.floor(y1 / S); c++) f(key(a, b, c)); };
+    const ropes = graph.frames.filter((f) => f.ids.length && pieces[f.ids[0]].kind === 'post' && rope(pieces[f.ids[0]])); if (!ropes.length) return;
+    pieces.forEach((p, i) => { if (rope(p) || p.kind === 'rock' && p.ground) return; const r = Math.hypot(p.hx, p.hz), h = p.hy + (p.tilt ? p.hx * Math.abs(Math.sin(p.tilt)) : 0); cells(p.x - r, p.x + r, p.z - r, p.z + r, p.y - h, p.y + h, (k) => { const l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }); });
+    for (const f of ropes) {
+      const ends = f.seats.map((q) => pieces[q]); let hit = -1;
+      for (const i of f.ids) if (rope(pieces[i]) && hit < 0) {
+        const p = pieces[i], up = p.hy > p.hx, l = up ? p.hy : p.hx, ct = Math.cos(p.tilt), d = up ? [0, 1, 0] : [Math.cos(p.yaw) * ct, Math.sin(p.tilt), -Math.sin(p.yaw) * ct], a = [p.x - d[0] * l, p.y - d[1] * l, p.z - d[2] * l], b = [p.x + d[0] * l, p.y + d[1] * l, p.z + d[2] * l], met = new Set<number>();
+        cells(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[2], b[2]), Math.max(a[2], b[2]), Math.min(a[1], b[1]), Math.max(a[1], b[1]), (k) => { for (const q of grid.get(k) ?? []) met.add(q); });
+        for (const q of met) { const o2 = pieces[q]; if (o2.owner === p.owner || f.seats.includes(q) || o2.kind === 'arch' && ends.some((e) => e.kind === 'rock' && e.owner === o2.owner)) continue; // (a lamp in a hall hangs from its ribs as well)
+          const got = through(o2, a, b); if (!got) continue;
+          // it leaves from the middle of a bay: the wall of its own house, up to there, is where it is let in
+          if (ends.some((e) => e.owner === o2.owner && got.every((t) => Math.hypot(a[0] + (b[0] - a[0]) * t - e.x, a[2] + (b[2] - a[2]) * t - e.z) <= Math.hypot(e.hx, e.hz) + .5))) continue; hit = q; break; }
+      }
+      if (hit >= 0) bad(f.owner, 'shared', `runs through ${pieces[hit].id}`);
+    }
+  }
+  /** where a line from a to b goes into a box and where it comes out, as parts of the line, or null */
+  function through(p: Piece, a: number[], b: number[]): [number, number] | null {
+    const c = Math.cos(p.yaw), s = Math.sin(p.yaw), ct = Math.cos(p.tilt), st = Math.sin(p.tilt), at = (v: number[]): number[] => { const x = v[0] - p.x, y = v[1] - p.y, z = v[2] - p.z, u = x * c - z * s, w = x * s + z * c; return [u * ct + y * st, -u * st + y * ct, w]; }, u = at(a), v = at(b), h = [p.hx, p.hy, p.hz]; let t0 = 0, t1 = 1;
+    for (let i = 0; i < 3; i++) { const d = v[i] - u[i], e = h[i] - .02; if (e <= 0) return null; if (Math.abs(d) < 1e-9) { if (Math.abs(u[i]) >= e) return null; continue; } const p0 = (-e - u[i]) / d, p1 = (e - u[i]) / d; t0 = Math.max(t0, Math.min(p0, p1)); t1 = Math.min(t1, Math.max(p0, p1)); if (t0 >= t1) return null; }
+    return [t0, t1];
   }
   /** soil and fill lie at their own slope. A face steeper than that is refused, however it is cut, unless a wall stands in it: then what is on that ground needs the wall */
   function faces(): void {
     if (!plan.earth) return; const done = new Set<string>();
-    const look = (what: string, p: number | null, x: number, z: number): void => { if (done.has(what)) return; const y = plan.ground(x, z), top = plan.earth!(x, z)[0]; if (top.is === 'rock') return; for (const r of [4, 8, 16]) for (let a = 0; a < 16; a++) { const drop = y - plan.ground(x + r * Math.cos(a * Math.PI / 8), z + r * Math.sin(a * Math.PI / 8)); if (Math.min(drop, top.deep) - 2 > r * Math.tan(EARTH[top.is].lean * Math.PI / 180) && !cliff.held(p, [x, z], [x + r * Math.cos(a * Math.PI / 8), z + r * Math.sin(a * Math.PI / 8)])) { done.add(what); bad(what, 'earth', `beside a ${drop.toFixed(0)} m face of ${top.is}, steeper than the ${EARTH[top.is].lean} degrees it lies at`); return; } } };
+    const look = (what: string, p: number | null, x: number, z: number): void => { if (done.has(what)) return; const y = plan.ground(x, z), top = plan.earth!(x, z)[0]; if (top.is === 'rock') return; for (const r of [4, 8, 16]) for (let a = 0; a < 16; a++) { const drop = y - plan.ground(x + r * Math.cos(a * Math.PI / 8), z + r * Math.sin(a * Math.PI / 8)); if (Math.min(drop, top.deep) - 2 > r * Math.tan(EARTH[top.is].lean * Math.PI / 180) && !cliff.held(p, [x, z], [x + (r + 1.5) * Math.cos(a * Math.PI / 8), z + (r + 1.5) * Math.sin(a * Math.PI / 8)])) { done.add(what); bad(what, 'earth', `beside a ${drop.toFixed(0)} m face of ${top.is}, steeper than the ${EARTH[top.is].lean} degrees it lies at`); return; } } };
     const walls = new Set((plan.walls ?? []).map((w) => w.id)); for (const [n, p] of pieces.entries()) if (p.ground && !walls.has(p.owner) && !inside(p)) { const r = Math.max(p.hx, p.hz); for (let u = -r - 12; u <= r + 12; u += 4) for (let v = -r - 12; v <= r + 12; v += 4) look(p.owner, n, p.x + u, p.z + v); }
     for (const s of plan.streets) if (s.on === 'ground') for (const q of along(s.line as unknown as number[][])) for (let v = -s.wide / 2 - 4; v <= s.wide / 2 + 4; v += 4) look(s.id, null, q.x - q.dz * v, q.z + q.dx * v);
   }
-}
-
-/** numbers that are numbers, names used once, stuff that exists. Anything else could slip past a comparison */
-function sound(plan: Plan, bad: (what: string, rule: Rule, why: string) => void): boolean {
-  let ok = true; const say = (what: string, rule: Rule, why: string): void => { ok = false; bad(what, rule, why); }, ids = new Set<string>();
-  const walk = (what: string, v: unknown, at: string): void => { if (typeof v === 'number') { if (!Number.isFinite(v)) say(what, 'number', `${at} is ${v}`); } else if (v && typeof v === 'object') for (const [k, q] of Object.entries(v)) walk(what, q, at ? `${at}.${k}` : k); };
-  for (const [kind, list] of Object.entries(plan)) if (Array.isArray(list)) for (const t of list as { id: string; mat?: string; wide?: number }[]) {
-    walk(t.id, t, ''); if (!t.id || /[@:/|]/.test(t.id)) say(t.id || '?', 'name', `the ${kind} need plain names`);
-    const name = kind === 'streets' ? `street ${t.id}` : t.id; if (ids.has(name)) say(t.id, 'name', 'there are two of that name'); ids.add(name);
-    if (t.mat !== undefined && (!MATS[t.mat] || kind === 'buildings' && !MATS[t.mat].bay)) say(t.id, 'size', `${t.mat} is nothing a ${kind.slice(0, -1)} is made of`);
-    if (t.wide !== undefined && !(t.wide > 0)) say(t.id, 'size', 'it has no width');
-  }
-  for (const a of plan.arches ?? []) if (!(a.deep > 0) || !ARCH[a.mat] || a.solid !== undefined && !(a.solid > 0 && a.solid <= 1) || !plan.spans.some((s) => s.id === a.under)) say(a.id, 'arch', `needs a depth, a material that arches, and a span over it: '${a.under}'`);
-  for (const r of plan.rakers ?? []) if (!r.legs.length || !plan.spans.some((s) => s.id === r.under)) say(r.id, 'lean', `needs legs, and a span over them: '${r.under}'`);
-  for (const b of plan.buildings) if (b.spare !== undefined && !(b.spare >= 1)) say(b.id, 'size', 'spare strength under 1 falls by itself');
-  return ok;
 }

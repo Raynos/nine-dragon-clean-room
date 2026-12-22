@@ -54,7 +54,7 @@ describe('the shapes broken one way at a time', () => {
     'an arch of nothing much': ['load', 'the rock at its feet', edit('great arch', (p) => { p.arches![0].solid = .1; })],
     'one leaning leg': ['lean', 'nothing leaning back', edit('train', (p) => { p.rakers![0].legs.length = 1; })],
     'two legs that lean the same way': ['lean', 'nothing leaning back', edit('train', (p) => { p.rakers![0].legs.length = 2; })],
-    'legs that lean too far': ['lean', '45 is the most', edit('train', (p) => { for (const l of p.rakers![0].legs) l.head = 203 + 2 + Math.sign(l.head - 205) * -40; })],
+    'legs that lean too far': ['lean', '45 is the most', edit('train', (p) => { for (const l of p.rakers![0].legs) l.head = 204 + 2 + Math.sign(l.head - 206) * -40; })],
     'a leaning leg as thin as a stick': ['post', 'to 1', edit('train', (p) => { p.rakers![0].wide = 1; })],
     'the train without its leaning legs': ['reach', 'no two supports', edit('train', (p) => { p.rakers = []; })],
     'a ring whose walls stop in the air': ['reach', 'past the last foot', edit('main tower', (p) => { p.buildings[0].voids!.push({ bays: [0, 0, 36, 5], from: 0, to: 4, why: 'one foot too few' }); })],

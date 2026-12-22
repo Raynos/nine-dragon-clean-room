@@ -18,7 +18,8 @@ export interface Building {
   /** give storeys, or the street its roof meets; never a height */ storeys?: number; meets?: string;
   mat: string; /** about how wide a bay and how high a storey is (5 and 3.5 m) */ bay?: number; storey?: number;
   voids?: Void[]; doors?: { street: string }[];
-  /** a weak building for the story: 1.2 falls when it loses a corner. Left out: 2 */ spare?: number;
+  /** how many times its load it is built for. Left out: 2, and that is the least, except in the building that comes apart in the story: 1.2 falls
+   *  when it loses a corner. That one says so in `story`, and nothing else may */ spare?: number; /** what happens to it */ story?: string;
   /** metres its foot is let into rock. A needle needs it, and only rock will do */ sunk?: number;
 }
 /** `line`: x, z and, on the ground only, y. Below the ground it is a tunnel's mouth. `on`: what carries it all along */
@@ -30,6 +31,7 @@ export interface Span {
    *  on a pier of its own there. A road that bends is such lengths, one from the end of the other */ from: string; to: string;
   /** from inside, or up against, the one to the other. It is cut off at their walls */ line: [[x: number, z: number], [x: number, z: number]];
   wide: number; mat: string; /** how thick the deck is (1 m) */ deep?: number; piers?: Piers | Piers[];
+  /** it is drawn as a flat arch from pier to pier: so much deeper at the piers, and how wide that is (seven tenths of the deck). It weighs, and carries nothing */ haunch?: { rise: number; wide?: number };
 }
 /** it rises from rock to rock under a span, whose posts stand on it. Its feet are where the rock is; its crown follows the deck */
 /** where an arch springs from: the ground there, a height cut in a cliff's face, or a floor of a building, which takes its push */
@@ -60,6 +62,8 @@ export interface Mast { id: string; at: At; on: Rest; high: number; wide: number
 export interface Cable { id: string; from: string | [x: number, z: number, y: number]; to: string | [x: number, z: number, y: number]; ropes: number; thick: number; /** how deep it hangs in the middle (a 20th of its length) */ sag?: number; load?: number }
 /** a lamp, a sign, a bell: hung by ropes or chains under a floor, a deck or a hall's roof */
 export interface Hung { id: string; under: Rest | `hall:${string}`; at: At; /** metres of rope */ drop: number; size: [wide: number, high: number, deep: number]; weight: number; ropes: number }
+/** a room that grew downward: hung tight under a deck, a shelf, or a floor of a building ('floor:<building>@<storey>': under that storey, 0 the lowest) */
+export interface Pod { id: string; under: Rest; at: At; /** degrees */ turn?: number; wide: number; deep: number; high: number; mat: string }
 export interface Lift { id: string; in: string; bay: [number, number]; stops: string[] }
 /** the ground at a place, from the top down. The last goes on for ever */
 export type Layers = { is: Earth; deep: number }[];
@@ -67,13 +71,13 @@ export interface Plan {
   ground: (x: number, z: number) => number; /** left out: sound rock everywhere */ earth?: (x: number, z: number) => Layers;
   buildings: Building[]; streets: Street[]; spans: Span[]; lifts: Lift[];
   arches?: Arch[]; rakers?: Rakers[]; halls?: Hall[];
-  shelves?: Shelf[]; walls?: Wall[]; masts?: Mast[]; cables?: Cable[]; hung?: Hung[];
+  shelves?: Shelf[]; walls?: Wall[]; masts?: Mast[]; cables?: Cable[]; hung?: Hung[]; pods?: Pod[];
 }
 type Parts = Omit<Plan, 'ground' | 'earth'>;
 /** each district is its own file; this joins them on one ground */
 export function join(ground: Plan['ground'], parts: Partial<Parts>[], earth?: Plan['earth']): Plan {
   const all = <K extends keyof Parts>(k: K): NonNullable<Parts[K]> => parts.flatMap((p) => (p[k] ?? []) as unknown[]) as NonNullable<Parts[K]>;
-  return { ground, earth, buildings: all('buildings'), streets: all('streets'), spans: all('spans'), lifts: all('lifts'), arches: all('arches'), rakers: all('rakers'), halls: all('halls'), shelves: all('shelves'), walls: all('walls'), masts: all('masts'), cables: all('cables'), hung: all('hung') };
+  return { ground, earth, buildings: all('buildings'), streets: all('streets'), spans: all('spans'), lifts: all('lifts'), arches: all('arches'), rakers: all('rakers'), halls: all('halls'), shelves: all('shelves'), walls: all('walls'), masts: all('masts'), cables: all('cables'), hung: all('hung'), pods: all('pods') };
 }
 /** a street round a ring, as a line of points */
 export const circle = (mid: At, r: number, n = 64): At[] => Array.from({ length: n + 1 }, (_, i) => [mid[0] + r * Math.cos(2 * Math.PI * i / n), mid[1] - r * Math.sin(2 * Math.PI * i / n)]);

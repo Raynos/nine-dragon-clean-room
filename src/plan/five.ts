@@ -50,19 +50,19 @@ export const five: Record<'main tower' | 'great arch' | 'train' | 'Red Door' | '
 
   // wall to wall at z -61 and +87.8, 20 m wide, on two trussed ribs that spring from the shelves at -70 and -58
   'great arch': () => join(steps([-172, 87.8], [-150, 75], [-124, 0], [-88, -70], [88, -186], [110, -58], [140, 0], [161, 80], [999, 87.8]), [{
-    streets: [{ id: 'west wall', line: [[-174, -90, up(87.8)], [-174, -30, up(87.8)]], wide: 6, on: 'ground' }, { id: 'east wall', line: [[163, -90, up(87.8)], [163, -30, up(87.8)]], wide: 6, on: 'ground' }, { id: 'Goodnight Bridge', line: [[-170, -61], [160, -61]], wide: 16, on: 'span:arch deck' }],
-    spans: [{ id: 'arch deck', from: 'street:west wall', to: 'street:east wall', line: [[-172, -61], [161, -61]], wide: 20, mat: 'steel', deep: 2.8, piers: { every: 23, on: 'arch:great arch', wide: 3.6, across: 16, mat: 'steel' } }],
+    streets: [{ id: 'west wall', line: [[-175.5, -90, up(87.8)], [-175.5, -30, up(87.8)]], wide: 6, on: 'ground' }, { id: 'east wall', line: [[164.5, -90, up(87.8)], [164.5, -30, up(87.8)]], wide: 6, on: 'ground' }, { id: 'Goodnight Bridge', line: [[-170, -61], [160, -61]], wide: 16, on: 'span:arch deck' }],
+    spans: [{ id: 'arch deck', from: 'street:west wall', to: 'street:east wall', line: [[-173, -61], [162, -61]], wide: 20, mat: 'steel', deep: 2.8, piers: { every: 23, on: 'arch:great arch', wide: 3.6, across: 16, mat: 'steel' } }],
     arches: [{ id: 'great arch', under: 'arch deck', feet: [[-122, -61], [106, -61]], clear: 4, wide: 18.8, deep: 4.5, solid: .38, mat: 'truss' }],
   }]),
 
   // tunnel to tunnel at +28 along z -0.7. Legs at the x given; over the tower's mouth four legs lean in from its rim
   train: () => join((x, z) => Math.abs(x) < 80 ? valley(x, z) : steps([-203, 75], [-165, 0], [-115, -70], [115, -186], [165, -58], [201, 0], [999, 80])(x), [mainTower(), {
-    streets: [{ id: 'west tunnel', line: [[-204, -5, up(28)], [-204, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'east tunnel', line: [[202, -5, up(28)], [202, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'rails', line: [[-200, -.7], [198, -.7]], wide: 7, on: 'span:railway' }],
+    streets: [{ id: 'west tunnel', line: [[-206.5, -5, up(28)], [-206.5, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'east tunnel', line: [[204.5, -5, up(28)], [204.5, 4, up(28)]], wide: 6, on: 'ground' }, { id: 'rails', line: [[-200, -.7], [198, -.7]], wide: 7, on: 'span:railway' }],
     spans: [{
-      id: 'railway', from: 'street:west tunnel', to: 'street:east tunnel', line: [[-203, -.7], [201, -.7]], wide: 8, mat: 'truss', deep: 6,
-      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 203), on: 'ground', wide: 10, across: 14, mat: 'concrete', legs: { thick: 3, every: 20 } }, { at: [-46.1, 50.1].map((x) => x + 203), on: 'roof:main rim', wide: 2.4, across: 4, mat: 'steel' }],
+      id: 'railway', from: 'street:west tunnel', to: 'street:east tunnel', line: [[-204, -.7], [202, -.7]], wide: 8, mat: 'truss', deep: 6,
+      piers: [{ at: [-179, -146, -95, 95, 146, 186].map((x) => x + 204), on: 'ground', wide: 10, across: 14, mat: 'concrete', legs: { thick: 3, every: 20 } }, { at: [-46.1, 50.1].map((x) => x + 204), on: 'roof:main rim', wide: 2.4, across: 4, mat: 'steel' }],
     }],
-    rakers: [{ id: 'leaning legs', under: 'railway', on: 'roof:main rim', wide: 2.4, mat: 'steel', legs: [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([e, n]) => ({ foot: [2 + e * 46, -.7 + n * 6.6] as [number, number], head: 203 + 2 + e * 17 })) }],
+    rakers: [{ id: 'leaning legs', under: 'railway', on: 'roof:main rim', wide: 2.4, mat: 'steel', legs: [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([e, n]) => ({ foot: [2 + e * 46, -.7 + n * 6.6] as [number, number], head: 204 + 2 + e * 17 })) }],
   }]),
 
   // 24 by 14 m from -58 to -8, alone on its shelf, with a theatre two storeys high in its west end

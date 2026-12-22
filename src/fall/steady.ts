@@ -3,31 +3,36 @@
 // that stands on it, so a slim tower cannot hide on a wide podium. How the blocks are cut makes no difference: the foot is judged whole.
 import type { Graph, State } from './graph';
 import { Mode } from './graph';
-import { EARTH, MATS, NEEDLE, SOCKET, TIP, WIND } from './materials';
+import { DECKS, EARTH, HELD, MATS, NEEDLE, SOCKET, TIP, WIND } from './materials';
 import { corners, edges, hull, type P2 } from './shape';
 
-export interface Tip { /** all that goes over */ ids: number[]; at: number; rule: 'tips' | 'slim' | 'ground'; why: string }
-interface Lump { ids: number[]; top: number; /** its weight, and where that is */ w: number; wx: number; wz: number; /** the crowd on it, and the farthest any of it stands from the middle of the map's own x and z */ live: number; x0: number; x1: number; z0: number; z1: number; tall: number }
+export interface Tip { /** all that goes over */ ids: number[]; at: number; rule: 'tips' | 'slim' | 'ground' | 'bend'; why: string }
+interface Lump { ids: number[]; top: number; /** its weight, and where that is */ w: number; wx: number; wz: number; /** the crowd on it */ live: number }
 
 /** `building`: the build's own margins, and slimness and ground pressure too. Without it: only what would really go over, now */
-export function steady(g: Graph, st: State, building = true, only?: ReadonlySet<string>): Tip[] {
-  const { pieces: P } = g, out: Tip[] = [], n = P.length, root = new Int32Array(n).fill(-1), lumps = new Map<number, Lump>(), ups: (number[] | undefined)[] = [], extra = new Float32Array(n);
+export function steady(g: Graph, st: State, building = true): Tip[] {
+  const { pieces: P } = g, out: Tip[] = [], n = P.length, root = new Int32Array(n).fill(-1), lumps = new Map<number, Lump>(), ups: (number[] | undefined)[] = [], extra = new Float32Array(n), blown: { q: number; by: number }[] = [];
   const find = (i: number): number => { while (root[i] !== i) i = root[i] = root[root[i]]; return i; };
   for (let i = 0; i < n; i++) { const p = P[i]; if (!st.stands[i]) continue; if (p.kind !== 'bay') for (let c = i * 4; c < i * 4 + 4; c++) if (st.by[c] >= 0 && P[st.by[c]].kind === 'bay') extra[st.by[c]] += st.load[i] * st.share[c]; if (st.mode[i] !== Mode.Bears) continue; if (p.kind === 'bay') { for (const q of p.on) if (P[q].kind === 'bay') (ups[q] ??= []).push(i); } else { let live = 0; for (const q of p.on) if (st.stands[q]) live++; for (let c = 0; c < p.on.length; c++) if (st.stands[p.on[c]]) extra[p.on[c]] += st.load[i] * (p.share ? p.share[c] : 1 / live); } }
-  const join = (a: number, b: number): void => { a = find(a); b = find(b); if (a === b) return; let x = lumps.get(a)!, y = lumps.get(b)!; if (x.ids.length < y.ids.length) { [a, b] = [b, a]; [x, y] = [y, x]; } for (const i of y.ids) x.ids.push(i); x.top = Math.max(x.top, y.top); x.w += y.w; x.wx += y.wx; x.wz += y.wz; x.live += y.live; x.x0 = Math.min(x.x0, y.x0); x.x1 = Math.max(x.x1, y.x1); x.z0 = Math.min(x.z0, y.z0); x.z1 = Math.max(x.z1, y.z1); lumps.delete(b); root[b] = a; };
-  const asked = only && new Set([...only].flatMap((o) => [...stacks(g).get(o) ?? [o]]));
+  const join = (a: number, b: number): void => { a = find(a); b = find(b); if (a === b) return; let x = lumps.get(a)!, y = lumps.get(b)!; if (x.ids.length < y.ids.length) { [a, b] = [b, a]; [x, y] = [y, x]; } for (const i of y.ids) x.ids.push(i); x.top = Math.max(x.top, y.top); x.w += y.w; x.wx += y.wx; x.wz += y.wz; x.live += y.live; lumps.delete(b); root[b] = a; };
   for (const storey of g.storeys) {
-    if (asked && !asked.has(P[storey[0]].owner)) continue;
     const here = storey.filter((i) => st.stands[i]); if (!here.length) continue;
-    for (const i of here) { const p = P[i], w = p.dead + p.live + extra[i]; root[i] = i; const r = Math.hypot(p.hx, p.hz); lumps.set(i, { ids: [i], top: p.y + p.hy, w, wx: w * p.x, wz: w * p.z, live: p.live, x0: p.x - r, x1: p.x + r, z0: p.z - r, z1: p.z + r, tall: 0 }); }
+    for (const i of here) { const p = P[i], w = p.dead + p.live + extra[i]; root[i] = i; lumps.set(i, { ids: [i], top: p.y + p.hy, w, wx: w * p.x, wz: w * p.z, live: p.live }); }
     for (const i of here) { for (const q of P[i].side) if (q >= 0 && st.stands[q]) join(i, q); for (const q of ups[i] ?? []) join(i, q); }
     const feet = new Map<number, number[]>(); for (const i of here) if (st.mode[i] === Mode.Bears) { const r = find(i), l = feet.get(r); if (l) l.push(i); else feet.set(r, [i]); }
     // what is joined over its head stands on its other feet too: the second gate house under a room across a street, or the first
     // bays of a round house whose floors climb. (A low house next door helps nobody: the storeys over it are asked by themselves)
     for (const [r, foot] of feet) for (const q of lumps.get(r)!.ids) if (st.mode[q] === Mode.Bears && root[q] >= 0 && P[q].layer !== P[foot[0]].layer && (P[q].ground || P[q].on.some((o) => st.stands[o] && (root[o] < 0 || find(o) !== r)))) foot.push(q);
-    for (const [r, foot] of feet) judge(lumps.get(r)!, foot);
+    for (const [r, foot] of feet) { gust(lumps.get(r)!, foot); judge(lumps.get(r)!, foot); }
   }
-  return out;
+  return [...out, ...turns(g, st, blown, building)];
+
+  /** the wind on a house that stands on a deck: the house is tied down, so it is the deck that has to hold it */
+  function gust(lump: Lump, foot: number[]): void {
+    const feet = foot.flatMap((i) => P[i].on.filter((q) => P[q].zone && st.stands[q]).map((q) => ({ i, q }))); if (!feet.length) return;
+    const storeys = new Map<string, number[]>(); for (const i of lump.ids) { const k = `${P[i].owner}/${P[i].s}`, l = storeys.get(k); if (l) l.push(i); else storeys.set(k, [i]); }
+    for (const { q } of feet) { const { ax, az } = P[q].zone!; let by = 0; for (const l of storeys.values()) { let lo = Infinity, hi = -Infinity; for (const i of l) for (const [x, z] of corners(P[i])) { const d = x * az - z * ax; lo = Math.min(lo, d); hi = Math.max(hi, d); } by += WIND * (hi - lo) * 2 * P[l[0]].hy * Math.max(0, P[l[0]].y - P[q].y); } blown.push({ q, by: by / feet.length }); }
+  }
 
   /** the outline of what of a foot really lies on something that stands. What sticks out holds nothing up */
   function sole(i: number): P2[] { const p = P[i]; if (p.ground || !p.grip) return corners(p); const pts: P2[] = []; for (let c = 0; c < p.on.length; c++) if (st.stands[p.on[c]]) { const h = p.grip[c]; if (!h) return corners(p); pts.push(...h.on); } return pts; }
@@ -42,12 +47,8 @@ export function steady(g: Graph, st: State, building = true, only?: ReadonlySet<
     // inside one house the floors tie it together: only its weight must be over its foot. The full sum is for its seat
     if (!seat) { if (sides.some((e) => lump.wx * e.nx + lump.wz * e.nz > e.at * lump.w + 1e-6)) out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: 'its weight is not over its own foot' }); return; }
     const top = find(foot[0]), pulled = g.pulls.filter((q) => root[q.on] >= 0 && find(q.on) === top && st.stands[g.frames[q.frame].ids[0]]);
-    // most towers are far from going over. A sum that is worse than the truth, and takes no time, says so: the crowd stands where it
-    // does most harm, and the wind blows on the whole of its outline, once for each house in it
-    if (!building && !pulled.length) {
-      const wideAll = Math.hypot(lump.x1 - lump.x0, lump.z1 - lump.z0), houses = asked?.size ?? stacks(g).get(a.owner)?.size ?? 1, blow = onEarth ? WIND * wideAll * tall * tall / 2 * houses : 0;
-      if (sides.length && sides.every(({ nx, nz, at }) => { const out = Math.max(0, Math.max(lump.x0 * nx, lump.x1 * nx) + Math.max(lump.z0 * nz, lump.z1 * nz) - at); return lump.w * at - lump.wx * nx - lump.wz * nz - lump.live * (out + wideAll) >= blow; })) return;
-    }
+    // what pulls on it sideways, all of it together, must not drag it along either
+    let sx = 0, sz = 0; for (const q of pulled) if (q.y !== undefined) { sx += q.x; sz += q.z; } if (Math.hypot(sx, sz) * (building ? HELD.spare : 1) > HELD.slides * (lump.w - lump.live)) { out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'tips', why: `is pulled along with ${Math.hypot(sx, sz).toFixed(0)} t, and its weight holds ${(HELD.slides * (lump.w - lump.live)).toFixed(0)}` }); return; }
     const slices = new Map<string, number[]>(); if (onEarth) for (const i of lump.ids) { const k = `${P[i].owner}/${P[i].s}`, l = slices.get(k); if (l) l.push(i); else slices.set(k, [i]); }
     let area = 0; for (const i of foot) area += 4 * P[i].hx * P[i].hz;
     let worst: Tip | null = null, press = 0, bed = Infinity; for (const i of foot) if (earth(i)) bed = Math.min(bed, P[i].ground ? P[i].bed : EARTH.rock.bed);
@@ -64,13 +65,48 @@ export function steady(g: Graph, st: State, building = true, only?: ReadonlySet<
     if (worst) out.push(worst); else if (press > bed * 1.25) out.push({ ids: lump.ids.slice(), at: foot[0], rule: 'ground', why: `presses ${press.toFixed(0)} t/m² on its edge in a typhoon, over ${(bed * 1.25).toFixed(0)} for that ground` });
   }
 }
-const known = new WeakMap<Graph, Map<string, Set<string>>>();
-/** the houses that stand on each other, by each of their names */
-function stacks(g: Graph): Map<string, Set<string>> {
-  let all = known.get(g); if (all) return all; all = new Map(); known.set(g, all); for (const [o, ids] of g.owners) { if (g.pieces[ids[0]].kind !== 'bay') continue; const mine = all.get(o) ?? new Set([o]); all.set(o, mine);
-    for (const i of ids) for (const q of g.pieces[i].on) { const p = g.pieces[q]; if (p.kind !== 'bay' || mine.has(p.owner)) continue; for (const n of all.get(p.owner) ?? [p.owner]) mine.add(n); for (const n of mine) all.set(n, mine); } }
+/** decks, and what brings its load down on each */
+const decked = new WeakMap<Graph, { decks: number[]; on: { i: number; q: number; c: number; end: boolean }[] }>();
+function decksOf(g: Graph): { decks: number[]; on: { i: number; q: number; c: number; end: boolean }[] } {
+  let all = decked.get(g); if (all) return all; all = { decks: [], on: [] }; decked.set(g, all); const P = g.pieces, at = (q: number, x: number, z: number): number => x * P[q].zone!.ax + z * P[q].zone!.az;
+  for (const [i, p] of P.entries()) {
+    if (p.zone) all.decks.push(i);
+    p.on.forEach((q, c) => { if (!P[q].zone) return; const h = p.frame < 0 && p.grip?.[c]?.on; let x = p.x, z = p.z; if (h) { x = z = 0; for (const [a, b] of h) { x += a / h.length; z += b / h.length; } } all.on.push({ i, q, c: at(q, x, z), end: false }); });
+    // the end of a deck, let into the side of another: where it touches
+    if (p.kind === 'deck') p.side.forEach((q, s) => { if (q < 0 || P[q].owner === p.owner || !P[q].zone) return; const h = s % 2 ? p.hz : p.hx, a = p.yaw + (s % 2 ? -Math.PI / 2 : 0), v = s < 2 ? h : -h; all.on.push({ i, q, c: at(q, p.x + v * Math.cos(a), p.z - v * Math.sin(a)), end: true }); });
+  }
   return all;
 }
-/** what goes over by itself, for settle(). In the everyday wind and crowd of the build's own check: a blast changes no load.
- *  `only`: these houses, and all that stand on them or under them */
-export const tips = (g: Graph, st: State, only?: ReadonlySet<string>): number[] => steady(g, st, false, only).flatMap((t) => t.ids);
+/**
+ * Does a deck turn over sideways on its supports? What lies past the strip that holds it, on either side, against what lies
+ * inside. Asked of each support for all that comes down there: one end of a bridge does not hold up the edge of the other.
+ */
+function turns(g: Graph, st: State, blown: readonly { q: number; by: number }[], building: boolean): Tip[] {
+  const { decks, on } = decksOf(g), P = g.pieces, out: Tip[] = [], more = building ? TIP : 1; if (!decks.length) return out;
+  // tonne-metres that hold it, less those that turn it, about the hi side and the lo side; then what bends its edges
+  const hold = new Map<number, [hi: number, lo: number, bend: number, bendLo: number]>();
+  for (const i of decks) if (st.stands[i]) {
+    const p = P[i], { ax, az, lo, hi } = p.zone!, c = p.x * ax + p.z * az; let b = 0; for (const [x, z] of corners(p)) b = Math.max(b, x * ax + z * az - c);
+    const past = [Math.max(0, c + b - hi), Math.max(0, lo - c + b)].map((e) => e * e / (4 * b)), off = p.off ?? 0; hold.set(i, [p.dead * (hi - c) - off - p.live * past[0] * more, p.dead * (c - lo) + off - p.live * past[1] * more, (p.dead + p.live) * past[0], (p.dead + p.live) * past[1]]);
+  }
+  for (const { i, q, c, end } of on) {
+    const h = hold.get(q); if (!h || !st.stands[i]) continue; const p = P[i], { lo, hi } = P[q].zone!; let w = 0;
+    if (end) { for (let k = i * 4; k < i * 4 + 4; k++) if (st.by[k] === q) w += st.load[i] * st.share[k]; } else if (st.mode[i] === Mode.Bears) { let sum = 0, mine = 0; p.on.forEach((r, k) => { if (!st.stands[r]) return; const v = p.share ? p.share[k] : p.grip?.[k]?.area ?? 1; sum += v; if (r === q) mine = v; }); w = sum ? st.load[i] * mine / sum : 0; }
+    if (!w) continue; const sure = p.dead + p.live > 0 ? p.dead / (p.dead + p.live) : 1, worse = sure + (1 - sure) * more;
+    for (const [e, a] of [hi - c, c - lo].entries()) { h[e] += w * a * (a > 0 ? sure : worse); if (a < 0) h[e + 2] -= w * a; }
+  }
+  for (const { q, by } of blown) { const h = hold.get(q); if (h) { h[0] -= by * more; h[1] -= by * more; } }
+  for (const v of g.pulls) { const h = hold.get(v.on); if (!h || v.y === undefined || !st.stands[g.frames[v.frame].ids[0]]) continue; const { ax, az } = P[v.on].zone!, m = (v.x * ax + v.z * az) * (v.y - P[v.on].y) * more; if (m > 0) h[0] -= m; else h[1] += m; }
+  for (const f of g.frames) if (f.blow && st.stands[f.ids[0]]) { const h = hold.get(f.seats[0]); if (h) { h[0] -= f.blow * more; h[1] -= f.blow * more; } }
+  const props = new Map<string, { ids: number[]; hi: number; lo: number }>(), bring = (k: string, i: number, hi: number, lo: number): void => { const s = props.get(k); if (s) { s.ids.push(i); s.hi += hi; s.lo += lo; } else props.set(k, { ids: [i], hi, lo }); }, seen = new Set<number>();
+  for (const [i, [hi, lo, bend, bendLo]] of hold) {
+    const p = P[i]; if (building) { let l = 0; for (const [x, z] of corners(p)) l = Math.max(l, 2 * Math.abs((x - p.x) * p.zone!.az - (z - p.z) * p.zone!.ax)); const m = Math.max(bend, bendLo) / l, take = DECKS[p.mat](2 * p.hy); if (m > take) out.push({ ids: [i], at: i, rule: 'bend', why: `what stands past the strip that holds it bends its edge with ${m.toFixed(0)} tonne-metres a metre, over the ${take.toFixed(0)} of a ${p.mat} deck ${(2 * p.hy).toFixed(1)} m deep` }); }
+    if (p.zone!.whole) { if (seen.has(i)) continue; seen.add(i); const row = [i]; for (const a of row) for (const q of P[a].side) if (q >= 0 && P[q].owner === p.owner && hold.has(q) && !seen.has(q)) { seen.add(q); row.push(q); } for (const q of row) bring(`${i}`, q, hold.get(q)![0], hold.get(q)![1]); continue; }
+    if (st.mode[i] === Mode.Bears) { bring(`${i}`, i, hi, lo); continue; }
+    for (let k = i * 4; k < i * 4 + 4; k++) if (st.by[k] >= 0) bring(P[st.by[k]].owner === p.owner ? `${st.by[k]}` : `${p.owner} in ${st.by[k]}`, i, hi * st.share[k], lo * st.share[k]);
+  }
+  for (const { ids, hi, lo } of props.values()) if (Math.min(hi, lo) < -1e-3) out.push({ ids, at: ids[0], rule: 'tips', why: `the deck turns over sideways on what holds it there: ${(-Math.min(hi, lo)).toFixed(0)} tonne-metres more than its weight can hold` });
+  return out;
+}
+/** what goes over by itself, for settle(). In the everyday wind and crowd of the build's own check: a blast changes no load */
+export const tips = (g: Graph, st: State): number[] => steady(g, st, false).flatMap((t) => t.ids);

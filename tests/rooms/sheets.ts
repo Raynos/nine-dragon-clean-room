@@ -4,7 +4,7 @@ import type { Plan } from '../../src/plan/plan';
 import type { Sheet } from '../../src/plan/rooms/sheet';
 
 export const block = (): Plan => ({
-  ground: (_, z) => z < -14 ? 7.2 : 0, buildings: [{ id: 'block', foot: [-10, -10, 10, 10], on: 'ground', storeys: 8, storey: 3.6, mat: 'concrete' }], spans: [], lifts: [],
+  ground: (_, z) => z < -12.9 ? 7.2 : 0, buildings: [{ id: 'block', foot: [-10, -10, 10, 10], on: 'ground', storeys: 8, storey: 3.6, mat: 'concrete' }], spans: [], lifts: [],
   streets: [{ id: 'low lane', line: [[-30, 14, 0], [30, 14, 0]], wide: 7, on: 'ground' }, { id: 'hill street', line: [[-30, -15, 7.2], [30, -15, 7.2]], wide: 4, on: 'ground' }, { id: 'side alley', line: [[13, -30, 0], [13, 30, 0]], wide: 5, on: 'ground' }],
 });
 const rows = (...r: string[]): string => r.join('\n');

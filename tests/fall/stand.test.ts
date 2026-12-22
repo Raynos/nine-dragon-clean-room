@@ -39,7 +39,7 @@ describe('honest things pass', () => { for (const [name, p] of Object.entries(go
 describe('broken plans are refused, each with its reason', () => { for (const [name, [rule, p]] of Object.entries(broken)) it(name, () => { const m = compile(p()); expect(m.faults.map((f) => f.rule)).toContain(rule); expect(m.faults.every((f) => f.why.length > 10)).toBe(true); expect(() => forGame(p())).toThrow(/does not stand/); }); });
 
 describe('spare strength', () => {
-  const block = (spare?: number): Graph => compile(plan({ buildings: [house({ id: 'h', storeys: 16, spare })] })).graph;
+  const block = (spare?: number): Graph => compile(plan({ buildings: [house({ id: 'h', storeys: 16, spare, story: spare ? 'it comes apart' : undefined })] })).graph;
   const corner = (id: string): boolean => id === 'h/0/0,0', middle = (id: string): boolean => id === 'h/0/1,1', side = (id: string): boolean => /^h\/0\/\d,0$/.test(id), halfOf = (id: string): boolean => /^h\/0\/\d,[01]$/.test(id);
   it('is 2: a small blast scars a 16-storey house, half its foot brings it down', () => {
     expect(SPARE).toBe(2); const g = block();
@@ -62,12 +62,12 @@ describe('the quick answer and the slow one', () => {
   /** the rule again, written plainly from its three lines and asked until nothing changes */
   function slow(g: Graph, dead: Uint8Array): Uint8Array {
     const P = g.pieces, n = P.length, used = new Float64Array(n).fill(Infinity), way = new Uint8Array(n), w = (i: number, s: number): number => 2 * (s % 2 ? P[i].hz : P[i].hx);
-    const look = (i: number, s: number, ok: (q: number) => boolean): [number, number] | null => { let d = 0, q = P[i].side[s]; for (let c = 0; c < 200; c++) { if (q < 0 || dead[q]) return null; if (P[q].owner !== P[i].owner) return way[q] ? [q, d] : null; if (ok(q)) return [q, d]; d += w(q, s); q = P[q].side[s]; } return null; };
+    const look = (i: number, s: number, ok: (q: number) => boolean): [number, number, number] | null => { let d = 0, last = i, q = P[i].side[s]; for (let c = 0; c < 200; c++) { if (q < 0 || dead[q]) return null; if (P[q].owner !== P[i].owner) return way[q] ? [q, d, P[last].rim?.[q]?.[0] ?? 0] : null; if (ok(q)) return [q, d, 0]; d += w(q, s); last = q; q = P[q].side[s]; } return null; };
     for (const layer of g.layers) {
       const live = layer.filter((i) => !dead[i]);
-      for (const i of live) { const p = P[i], on = p.on.filter((q) => way[q]); if (p.ground) { way[i] = 1; used[i] = 0; continue; } if (!on.length) continue; const base = Math.max(...on.map((q) => used[q])); let lip = 0; if (on.every((q) => p.grip?.[p.on.indexOf(q)])) { const gs = on.map((q) => p.grip![p.on.indexOf(q)]!); if (gs.reduce((a, b) => a + b.area, 0) < p.hx * p.hz) continue; lip = Math.max(...[0, 1, 2, 3].map((c) => Math.min(...gs.map((b) => b.far[c])))); } const u = base + (lip > .15 ? lip / p.over : 0); if (u <= 1.0001) { way[i] = 1; used[i] = u; } }
-      for (const [up, mark] of [[1, 2], [2, 3]]) { const was = way.slice(); for (const i of live) if (!was[i]) for (const ax of [0, 1]) { const ok = (q: number): boolean => was[q] > 0 && was[q] <= up, a = look(i, ax, ok), b = look(i, ax + 2, ok); if (a && b && a[1] + b[1] + w(i, ax) <= P[i].span + 1e-3) { way[i] = mark; used[i] = Math.max(Number.isFinite(used[i]) ? used[i] : 0, used[a[0]], used[b[0]]); } } }
-      const was = way.slice(); for (const i of live) if (!was[i]) for (let s = 0; s < 4; s++) { const a = look(i, s, (q) => was[q] === 1); if (a) { const u = used[a[0]] + (a[1] + w(i, s)) / P[i].over; if (u <= 1.0001 && u < used[i] + 1e-9) { way[i] = 4; used[i] = u; } } }
+      for (const i of live) { const p = P[i], on = p.on.filter((q) => way[q]); if (p.ground) { way[i] = 1; used[i] = 0; continue; } if (!on.length) continue; const base = Math.max(...on.map((q) => used[q] + (p.rim?.[q]?.[0] ?? 0))); let lip = 0; if (on.every((q) => p.grip?.[p.on.indexOf(q)])) { const gs = on.map((q) => p.grip![p.on.indexOf(q)]!); if (gs.reduce((a, b) => a + b.area, 0) < p.hx * p.hz) continue; lip = Math.max(...[0, 1, 2, 3].map((c) => Math.min(...gs.map((b) => b.far[c])))); } const u = base + lip / Math.max(p.over, .15); if (u + (p.edge ?? 0) <= 1.0001) { way[i] = 1; used[i] = u; } }
+      for (const [up, mark] of [[1, 2], [2, 3]]) { const was = way.slice(); for (const i of live) if (!was[i]) for (const ax of [0, 1]) { const ok = (q: number): boolean => was[q] > 0 && was[q] <= up, a = look(i, ax, ok), b = look(i, ax + 2, ok); if (a && b && a[1] + b[1] + w(i, ax) <= P[i].span + 1e-3) { const u = Math.max(used[a[0]] + a[2], used[b[0]] + b[2]); if (u + (P[i].edge ?? 0) > 1.0001) continue; way[i] = mark; used[i] = Math.max(Number.isFinite(used[i]) ? used[i] : 0, u); } } }
+      const was = way.slice(); for (const i of live) if (!was[i]) for (let s = 0; s < 4; s++) { const a = look(i, s, (q) => was[q] === 1); if (a) { const u = used[a[0]] + a[2] + (a[1] + w(i, s)) / P[i].over; if (u + (P[i].edge ?? 0) <= 1.0001 && u < used[i] + 1e-9) { way[i] = 4; used[i] = u; } } }
     }
     return way;
   }
