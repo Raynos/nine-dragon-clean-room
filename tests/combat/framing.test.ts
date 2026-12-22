@@ -6,7 +6,9 @@ import { Framing, Glide, spin } from '../../src/combat/framing';
 import { angDiff, clamp, damp } from '../../src/core/rng';
 import { GridNav } from '../../src/foes/nav';
 import { Climber } from '../../src/move/climber';
-import { stair } from '../../src/one/m3/stair';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { groundAt, stair } from '../../src/one/m3/stair';
 import { yard } from '../move/hands';
 import { Hand } from '../../src/combat/bot';
 import { Fight } from '../../src/combat/fight';
@@ -88,3 +90,12 @@ it.each([['wide', 16 / 9, 1.6, 0], ['wide', 16 / 9, 0, 1.6], ['upright', 390 / 8
   }
   expect(out / n).toBeLessThan(0.01); expect(most * dt).toBeLessThan(0.2);
 }, 60_000);
+// (his place in the checker's picture: close to the west wall of the stair, the foe 4 m off. The camera's own way out of a corner went the other way round, and for as long as he stood there
+//  neither won: the picture was of the paving)
+it.each([[45, 5], [135, 4]] as const)('comes round to them out of a corner, though the camera itself would go the other way (foe at %i degrees)', async (deg, yaw) => {
+  const parts = await stair({ gone: 0, speed: 0, to: 0 }), phys = await Physics.create(), place = new Place(phys, { solids: parts.ground.solids, veils: parts.lens ?? [], anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0.05, z: 2 } }), x = -4.05, z = 11.34, w = (deg * Math.PI) / 180;
+  const fx = x + Math.sin(w) * 4, fz = z + Math.cos(w) * 4, hero = new Climber(place, { x, y: groundAt(z) + 0.05, z }, w), fight = new Fight({ level: 3, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -4, y: -6, z: 6 }, max: { x: 4, y: 2, z: 17 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: fx, y: groundAt(fz) + 0.05, z: fz }, { committed: true });
+  foe.wake(); foe.begin = () => {}; foe.hold(Infinity); const cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(), look = { yaw: 0, pitch: 0 }; cam.yaw = yaw; cam.pitch = -0.12; cam.cut();
+  for (let i = 0; i < 150; i++) { hand.now += 1 / 60; look.yaw = cam.yaw; fight.tick(hand, look); framing.update(1 / 60, hero.pos, 1.6); cam.update(1 / 60, hero.pos, 1.6); }
+  expect(cam.heroShown).toBe(true); expect(Math.abs(angDiff(cam.look.yaw, Math.atan2(cam.eye.x - foe.pos.x, cam.eye.z - foe.pos.z))), 'the foe is in the picture').toBeLessThan(fight.halfView);
+}, 30_000);

@@ -105,6 +105,8 @@ export class SpringCamera {
   }
   /** turned by the game, not by the player */
   ease(dyaw: number): void { this.yaw += dyaw; }
+  /** ... by whoever has chosen the shot: its own way out of a corner waits meanwhile. Two that turn it against each other hold it where it is, looking at the ground */
+  leads(dyaw: number): void { this.yaw += dyaw; this.out.round = 0; this.orbitWait = Math.max(this.orbitWait, 2 * CRAMPED.every); }
   /** seconds since the player last turned it */
   get handsOff(): number { return this.idle; }
   shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount * this.shakes); }

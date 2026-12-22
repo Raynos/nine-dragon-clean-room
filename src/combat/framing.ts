@@ -151,7 +151,7 @@ export class Framing {
     if (dt <= 0) return;
     const on = foe && free && this.turning, d = on ? angDiff(cam.yaw, this.wantYaw) : 0, far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far;
     this.rate = spin(this.rate, d, max, dt, !free ? FRAME.turnDrop : this.duel ? this.own.push : FRAME.turnPush);
-    if (this.rate) cam.ease(this.rate * dt);
+    if (this.rate) cam.leads(this.rate * dt);
     if (on && Math.abs(d) < 0.02) this.turning = false;
   }
 
