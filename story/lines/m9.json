@@ -2,6 +2,10 @@
   "quest": "m9",
   "from": "missions/m06-m10.md, M9",
   "scenes": [
+    { "id": "company-lift", "from": "2. The last street / M7, step 6", "hears": "around", "lines": [
+      { "note": "The company lift goes up in the distance as ever. The man with the beard lifts his hat to Tao, once.", "if": { "chose": [ "m7", "forty", "wave" ] } },
+      { "note": "The company lift goes up in the distance. Forty guards in it, in fishermen's hats. None of them smiles.", "if": { "chose": [ "m7", "forty", "home" ] } }
+    ] },
     { "id": "last-stair", "from": "At the gate", "hears": "near", "lines": [
       { "id": "residents", "who": "m9-collector", "how": "moving", "text": "Residents only. And you belong to Lady Sung.", "tone": "smooth" }
     ] },

@@ -3,6 +3,9 @@
   "from": "missions/m16-m20.md, M19",
   "scenes": [
     { "id": "frame", "from": "", "lines": [
+      { "note": "The painted hoarding from M13, its face still to the wall. The gold band is on it.", "if": { "chose": [ "m13", "gift", "door" ] } },
+      { "note": "The wreath from M13, taller than the door frame, its face still to the wall. The gold band is on it.", "if": { "chose": [ "m13", "gift", "kang" ] } },
+      { "note": "The big empty box from M13, its face still to the wall. The gold band is on it.", "if": { "chose": [ "m13", "gift", "nothing" ] } },
       { "id": "gift", "sign": true, "text": "LOVE FROM UNCLE SHING" }
     ] },
     { "id": "by-the-hour", "from": "B. By the hour", "hears": "around", "lines": [
