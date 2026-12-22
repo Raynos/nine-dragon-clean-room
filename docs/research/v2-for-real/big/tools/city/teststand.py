@@ -182,7 +182,13 @@ def export(sel,name,wind=1.):
             gs=[float(ground(*c)) for c in corners(q)]; ok=sum(v>=bot-1.6 for v in gs)
             if ok<5: notes.append((q['id'],round(bot,1),round(min(gs),1),round(max(gs),1)))
             if ok==9: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[x,(bot-262)/2,z],size=[L*.98,bot+262,D*.98],yaw=q['yaw']))
-            elif ok:                                                            # only partly on the hill: rock under that part of the foot and no more
+            elif ok and min(L,D)>3:                                                         # only partly on the hill: rock under that part of the foot and no more, in squares of 3 m or less that touch each other. In ninths with gaps between them the railway's feet had 85% where the hill lies under 96%
+                nu,nv=(max(3,math.ceil(w/3)) for w in (L,D)); ca,sa=math.cos(a),math.sin(a)
+                for u in ((i+.5)/nu-.5 for i in range(nu)):
+                    for v in ((i+.5)/nv-.5 for i in range(nv)):
+                        cx,cz=x+u*L*ca+v*D*sa,z-u*L*sa+v*D*ca
+                        if max(float(ground(cx+e*L/nu/3*ca+f*D/nv/3*sa,cz-e*L/nu/3*sa+f*D/nv/3*ca)) for e in (-1,0,1) for f in (-1,0,1))>=bot-1.: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/nu,bot+262,D/nv],yaw=q['yaw']))      # hills() cuts off what still hangs out
+            elif ok:                                                            # the same for small ones, such as the heels of the wall stairs, in ninths
                 for u in (-1,0,1):
                     for v in (-1,0,1):
                         cx,cz=x+u*L/3*math.cos(a)+v*D/3*math.sin(a),z-u*L/3*math.sin(a)+v*D/3*math.cos(a)
