@@ -96,6 +96,47 @@ export const DRESS: Record<string, Dress> = {
     stances: { ...COMMON, ready: {}, throw: { hip: [0, -0.1, -0.06], trunk: [-8, -30, 0], nod: [4, 0], R: [-0.5, 0.2, -0.26], L: [0.3, 0.12, 0.42], tool: [180, 70], fR: [-0.26, -0.26], fL: [0.22, 0.26] }, throw_done: { trunk: [24, 26, 0], R: [0.16, -0.3, 0.4], L: [0.36, -0.2, -0.2] } },
     swings: { lob: LOB, feet: [LOB[1], LOB[1], LOB[2]] },
   },
+  hookman: {
+    tall: 1.82, wide: 0.5, deep: 0.3, limb: 1.14, skin: SKIN, top: 0x8a8f86, legs: 0x4a4f4a, boots: DARK, bare: true,
+    gear: [{ on: 'head', s: 'ball', at: [0, 0.2, 0], size: [0.21, 0.18, 0.24], hue: 0xd9a02e }, { on: 'head', s: 'rod', at: [0, 0.17, 0.02], size: [0.25, 0.3, 0.02], hue: 0xd9a02e, turn: [-H, 0, 0] },
+      // the drum of line, across his back
+      { on: 'chest', s: 'rod', at: [0, -0.1, -0.33], size: [0.62, 0.62, 0.34], hue: 0x5a4a35, turn: [0, H, 0] }, { on: 'chest', s: 'rod', at: [0.2, -0.1, -0.33], size: [0.78, 0.78, 0.05], hue: STEEL, turn: [0, H, 0] }, { on: 'chest', s: 'rod', at: [-0.2, -0.1, -0.33], size: [0.78, 0.78, 0.05], hue: STEEL, turn: [0, H, 0] },
+      rod('off', 0.42, 0.05, STEEL, -0.08), { on: 'off', s: 'box', at: [0, 0, 0.36], size: [0.14, 0.05, 0.12], hue: STEEL },
+      { ...rod('tool', 0.5, 0.02, 0x2c2a26, 0), when: 'whole' }, { on: 'tool', s: 'box', at: [0, 0.05, 0.54], size: [0.05, 0.2, 0.05], hue: STEEL, when: 'whole' }, { on: 'tool', s: 'box', at: [0, 0.14, 0.47], size: [0.05, 0.05, 0.17], hue: STEEL, when: 'whole' }],
+    stances: { ...COMMON, ready: {}, coil: { hip: [0, -0.1, 0], trunk: [10, -14, 0], R: [-0.44, -0.1, 0.16], L: [0.36, -0.36, 0.2], tool: [-30, -78], off: [20, 40], fR: [-0.26, -0.16], fL: [0.24, 0.18] }, rag: { hip: [0, -0.08, -0.04], trunk: [-2, -30, 0], R: [-0.42, 0.38, -0.05], L: [0.36, -0.2, 0.34], tool: [-40, 20], off: [10, 50], fR: [-0.26, -0.22], fL: [0.24, 0.22] } },
+    swings: { hook: [{ hip: [0, -0.08, -0.12], trunk: [-10, -48, 0], R: [-0.44, 0.36, -0.36], L: [0.24, 0, 0.44], tool: [-150, 20] }, { hip: [0, -0.16, 0.18], trunk: [22, 22, 0], R: [-0.06, 0.06, 0.68], L: [0.4, -0.3, 0], tool: [0, 0] }, { hip: [0, -0.2, -0.1], trunk: [-6, -6, 0], R: [-0.16, -0.16, 0.42], L: [0.16, -0.2, 0.4], tool: [0, 0] }], wrench: [{ trunk: [2, 40, 0], L: [0.56, 0.24, -0.2], off: [140, 50] }, { trunk: [16, -18, 0], L: [0.08, -0.06, 0.6], off: [-6, 0], hip: [0, -0.14, 0.12] }, { trunk: [16, -42, 0], L: [-0.32, -0.2, 0.36], off: [-100, -10], hip: [0, -0.14, 0.1] }] },
+  },
+  torch: {
+    tall: 1.84, wide: 0.52, deep: 0.32, limb: 1.18, skin: SKIN, top: 0x4b3a2c, legs: 0x3a3632, boots: DARK, grip: 0.46,
+    gear: [{ on: 'head', s: 'box', at: [0, 0.16, 0.07], size: [0.25, 0.33, 0.2], hue: 0x2b3036 }, { on: 'head', s: 'box', at: [0, 0.21, 0.175], size: [0.17, 0.08, 0.02], hue: 0xe2a53a }, { on: 'head', s: 'ball', at: [0, 0.2, -0.03], size: [0.24, 0.24, 0.26], hue: 0x2b3036 }, skirt(0x5d4633, 0.56, 0.6, 0.08),
+      // the bottle: taller than his head
+      { on: 'chest', s: 'rod', at: [0.02, 0.08, -0.3], size: [0.3, 0.3, 0.92], hue: 0xb0392a, turn: [-H, 0, 0], when: 'whole' }, { on: 'chest', s: 'ball', at: [0.02, 0.54, -0.3], size: [0.28, 0.28, 0.28], hue: 0xb0392a, when: 'whole' }, { on: 'chest', s: 'rod', at: [0.02, 0.72, -0.3], size: [0.08, 0.08, 0.14], hue: STEEL, turn: [-H, 0, 0], when: 'whole' },
+      rod('tool', 1.3, 0.05, STEEL, -0.2), { on: 'tool', s: 'rod', at: [0, 0, 1.1], size: [0.11, 0.11, 0.14], hue: 0xc08a3a }],
+    stances: { ...COMMON, ready: {}, torch: { hip: [0, -0.1, 0], trunk: [10, -24, 0], R: [-0.32, -0.34, 0.04], tool: [10, 6], fR: [-0.26, -0.2], fL: [0.22, 0.2] }, bare: { hip: [0, -0.08, 0], trunk: [-2, 0, 0], R: [-0.3, -0.06, 0.34], tool: [80, -50], fR: [-0.24, -0.12], fL: [0.22, 0.1] } },
+    swings: { flame: [{ hip: [0, -0.12, -0.08], trunk: [4, -30, 0], R: [-0.34, -0.24, -0.06], tool: [4, 10] }, { hip: [0, -0.2, 0.06], trunk: [18, -22, 0], R: [-0.26, -0.22, 0.16], tool: [2, -2] }, { hip: [0, -0.2, 0.04], trunk: [16, -22, 0], R: [-0.27, -0.22, 0.12], tool: [2, 0] }], shove: HEAVE },
+  },
+  dropper: {
+    tall: 1.66, wide: 0.34, deep: 0.2, limb: 0.78, skin: 0xa9805f, top: 0x3c4a44, legs: 0x2d3330, boots: 0x4a4038, bare: true,
+    gear: [{ on: 'head', s: 'ball', at: [0, 0.19, -0.01], size: [0.2, 0.22, 0.23], hue: 0x2a332f }, { on: 'chest', s: 'rod', at: [0, -0.14, -0.13], size: [0.34, 0.34, 0.09], hue: 0xc4a368 },
+      ...(['tool', 'off'] as const).flatMap((on): Piece[] => [rod(on, 0.12, 0.035, WOOD, -0.06), { on, s: 'box', at: [0, 0, 0.17], size: [0.014, 0.05, 0.22], hue: STEEL }, { on, s: 'box', at: [0, 0.06, 0.29], size: [0.014, 0.15, 0.045], hue: STEEL }])],
+    stances: { ...COMMON, ready: {}, hang: { hip: [0, -0.52, 0], trunk: [34, 0, 0], nod: [10, 0], R: [-0.2, 0.0, 0.32], L: [0.2, 0.0, 0.32], tool: [0, 80], off: [0, 80], fR: [-0.18, 0.08], fL: [0.18, 0.12] }, low: { hip: [0, -0.3, 0.02], trunk: [46, 0, 0], nod: [-22, 0], R: [-0.44, -0.2, 0.18], L: [0.44, -0.2, 0.18], tool: [-60, 30], off: [60, 30], fR: [-0.28, -0.28], fL: [0.26, 0.24] }, fall: { hip: [0, 0.06, 0], trunk: [18, 0, 0], R: [-0.4, 0.4, 0.1], L: [0.4, 0.4, 0.1], tool: [0, -60], off: [0, -60], fR: [-0.16, -0.2], fL: [0.16, 0.24] } },
+    swings: { drop: [{ hip: [0, -0.5, 0], trunk: [40, 0, 0], R: [-0.3, 0.3, 0.1], L: [0.3, 0.3, 0.1] }, { hip: [0, -0.46, 0.05], trunk: [54, 0, 0], R: [-0.14, -0.4, 0.42], L: [0.14, -0.4, 0.42], tool: [0, -80], off: [0, -80] }, { hip: [0, -0.4, 0.05], trunk: [46, 0, 0], R: [-0.2, -0.4, 0.4], L: [0.2, -0.4, 0.4], tool: [0, -60], off: [0, -60] }], stab: [{ hip: [0, -0.28, -0.06], trunk: [30, -30, 0], R: [-0.4, 0.1, -0.24], L: [0.24, -0.1, 0.34], tool: [0, 20] }, { hip: [0, -0.3, 0.2], trunk: [40, 20, 0], R: [-0.06, -0.04, 0.62], L: [0.36, -0.1, -0.1], tool: [0, 0] }, { hip: [0, -0.3, 0.16], trunk: [38, 34, 0], R: [0.2, -0.1, 0.4], L: [0.36, 0, -0.1], tool: [60, 0] }] },
+  },
+  slinger: {
+    tall: 1.7, wide: 0.36, deep: 0.21, limb: 0.82, skin: 0xb07f5c, top: 0xd8cfae, legs: 0x5e6b50, boots: 0x4a4038, bare: true,
+    gear: [hair(), { on: 'head', s: 'rod', at: [0, 0.2, 0], size: [0.2, 0.23, 0.045], hue: 0xb0392a, turn: [-H, 0, 0] }, skirt(0x5e6b50, 0.44, 0.27, 0.06), { on: 'hips', s: 'ball', at: [0.27, -0.12, -0.02], size: [0.24, 0.3, 0.28], hue: 0x6b5134 },
+      // the strap, out to its stone
+      { on: 'tool', s: 'box', at: [0, 0, 0.36], size: [0.03, 0.03, 0.72], hue: 0x5a3d22 }, { on: 'tool', s: 'ball', at: [0, 0, 0.74], size: [0.13, 0.13, 0.13], hue: DARK }],
+    stances: { ...COMMON, ready: {}, sling: { hip: [0, 0, 0], trunk: [-4, -20, 0], R: [-0.2, 0.52, -0.04], L: [0.3, 0.06, 0.38], tool: [-70, 24], fR: [-0.2, -0.18], fL: [0.18, 0.22] } },
+    swings: { bolts: [{ trunk: [-12, -40, 0], R: [-0.36, 0.48, -0.2], L: [0.2, 0.16, 0.48], tool: [-160, 10] }, { hip: [0, -0.08, 0.14], trunk: [20, 20, 0], R: [-0.06, 0.26, 0.56], L: [0.36, -0.2, -0.1], tool: [0, 10] }, { trunk: [8, 0, 0], R: [-0.22, 0.44, 0.1], L: [0.32, -0.06, 0.2], tool: [60, 30] }] },
+  },
+  lampbreaker: {
+    tall: 1.76, wide: 0.42, deep: 0.25, limb: 0.94, skin: 0x9c7657, top: 0x33363d, legs: 0x26282d, boots: DARK,
+    gear: [{ on: 'head', s: 'ball', at: [0, 0.17, -0.03], size: [0.27, 0.31, 0.3], hue: 0x33363d }, skirt(0x33363d, 0.54, 0.5, 0.1),
+      rod('tool', 3.1, 0.045, WOOD, -1.1), { on: 'tool', s: 'box', at: [0.1, 0, 1.96], size: [0.24, 0.035, 0.05], hue: STEEL }, { on: 'tool', s: 'box', at: [0.21, 0, 1.87], size: [0.035, 0.035, 0.2], hue: STEEL }],
+    stances: { ...COMMON, ready: {}, pole: { hip: [0, -0.05, 0], trunk: [10, 8, 7], nod: [8, 0], R: [-0.34, -0.12, 0.2], L: [0.24, -0.42, 0.14], tool: [0, 86], fR: [-0.18, -0.1], fL: [0.16, 0.14] }, stalk: { hip: [0, -0.22, 0], trunk: [32, -20, 0], nod: [-12, 0], R: [-0.32, -0.2, 0.12], L: [0.1, -0.14, 0.42], tool: [14, 18], fR: [-0.22, -0.26], fL: [0.2, 0.24] } },
+    swings: { smash: [{ trunk: [-14, 0, 0], R: [-0.2, 0.42, -0.1], tool: [0, 104] }, { trunk: [14, 0, 0], R: [-0.12, 0.34, 0.3], tool: [0, 66] }, { trunk: [18, 0, 0], R: [-0.16, 0.0, 0.34], tool: [0, 50] }], pole: FELL },
+  },
 };
 /** the player, for the test ground only: a long coat's hem, a straight sword, a hook at the wrist */
 export const COURIER: Dress = {

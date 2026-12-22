@@ -8,14 +8,37 @@ import type { Foe } from './foe';
 export interface Perch { at: Vec; foot: Vec }
 export interface Lamp { at: Vec; /** its light reaches so far (m) */ r: number; lit: boolean }
 
+/** seconds to light a lamp again; how late a warning shows in the dark */
+const RELIGHT = 5, LATE = 0.6;
+
 export class Field {
   perches: Perch[] = [];
   /** where a man who has had enough leaves, and where help comes in */
   exits: Vec[] = [];
   lamps: Lamp[] = [];
+  /** 0..1, how far each dead lamp is on its way back: somebody stands under it and nobody strikes at him */
+  private readonly mending = new Map<Lamp, number>();
+  private tended = 0;
+  /** Call it once a tick, more often does no harm. A lamp that was put out is lit again by whoever stands under it, unstruck, for five seconds. */
+  tend(): void {
+    const { fight } = this, dt = Math.min(0.1, fight.time - this.tended), h = fight.heroGround;
+    this.tended = fight.time;
+    if (dt <= 0) return;
+    const busy = fight.foes.some((f) => f.act && !f.act.tell.done && Math.hypot(f.pos.x - h.x, f.pos.z - h.z) < 6) || fight.time - this.hurtAt < 1;
+    for (const l of this.lamps) {
+      if (l.lit) { this.mending.delete(l); continue; }
+      const near = Math.hypot(l.at.x - h.x, l.at.z - h.z) < 1.8 && Math.abs(l.at.y - h.y) < 6, k = near ? (this.mending.get(l) ?? 0) + (busy ? 0 : dt / RELIGHT) : 0;
+      this.mending.set(l, k);
+      if (k >= 1) { l.lit = true; this.mending.delete(l); }
+    }
+  }
+  mended(l: Lamp): number { return this.mending.get(l) ?? 0; }
+  /** In the dark a warning is seen only when the blow is close: so long before it lands (s), never less than the fight's own least. In the light, all of it. */
+  seenFor(at: Vec): number { return this.dark(at) ? LATE : Infinity; }
   /** who sits on which perch */
   private readonly held = new Map<Perch, Foe>();
-  constructor(readonly fight: Fight) {}
+  private hurtAt = -9;
+  constructor(readonly fight: Fight) { fight.on((e) => { if (e.type === 'hurt') this.hurtAt = fight.time; }); }
 
   /** no lamp reaches here, and there were lamps: the dark somebody made */
   dark(p: Vec): boolean {

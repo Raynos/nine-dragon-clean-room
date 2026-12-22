@@ -3,12 +3,13 @@
 // answer at all to somebody standing beside him, and says so with both hands.
 import { angDiff, clamp } from '../../core/rng';
 import { fieldOf, flat, way } from '../field';
+import { ledge, Ropes } from '../ropes';
 import type { Foe } from '../foe';
 import type { Vec } from '../../core/hook';
 import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../mind';
 
 /** how fast the line follows (rad/s), and up and down */
-const TRACK = 0.42, TILT = 0.6, CLIMB = 4.2;
+const TRACK = 0.42, TILT = 0.6;
 
 class Marksman implements Mind {
   readonly look: Shown = { stance: 'prone' };
@@ -16,20 +17,18 @@ class Marksman implements Mind {
   private yaw: number | null = null;
   private pitch = 0;
   private found = false;
-  /** on his way: down a rope to the ground, along it, and up another */
-  private legs: { to: Vec; air: boolean }[] = [];
-  constructor(private f: Foe, private b: Grip) {}
+  private readonly ropes: Ropes;
+  constructor(private f: Foe, private b: Grip) { this.ropes = new Ropes(f, b); }
   private get h(): Vec { return this.f.fight.hero.pos; }
   private get beside(): boolean { const { f, h } = this; return flat(f.pos, h) < 5 && Math.abs(f.pos.y - h.y) < 1.8; }
 
   fight(): boolean {
-    const { f, b, h } = this, field = fieldOf(f.fight);
-    if (this.legs.length) return this.travel();
+    const { f, b, h } = this;
+    if (this.ropes.busy) { this.look.stance = this.ropes.up ? 'climb' : 'run_low'; this.ropes.go(); return true; }
+    ledge(f);
     if (this.found) { this.found = false; if (this.flees()) return true; }
     b.face(h, 1.6);
     this.look.stance = 'prone';
-    const here = field.perchOf(f) ?? field.perches.find((p) => flat(p.at, f.pos) < 1.2 && Math.abs(p.at.y - f.pos.y) < 1.2) ?? null;
-    if (here && field.perchOf(f) !== here) field.take(here, f);
     if (this.beside) {
       if (f.stT < 0.5 || this.flees()) return true;
       if (f.hp < f.maxHp * 0.7 || f.stT > 2.5) quits(f);
@@ -44,26 +43,11 @@ class Marksman implements Mind {
     const { f, h } = this, field = fieldOf(f.fight), old = field.perchOf(f);
     const next = field.pick(f, (p) => (p === old || flat(p.at, h) < 8 ? null : -Math.abs(flat(p.at, h) - 18) * 0.4 - flat(p.at, f.pos) * 0.3 + (f.fight.clear({ ...p.at, y: p.at.y + 0.6 }, { ...h, y: h.y + 1.2 }) ? 5 : 0)));
     if (!next) return false;
-    this.legs = [...(old ? [{ to: old.foot, air: true }] : []), { to: next.foot, air: false }, { to: { ...next.foot, y: next.at.y + 0.1 }, air: true }, { to: next.at, air: true }];
-    field.take(next, f);
+    this.ropes.to(next);
     this.yaw = null;
     return true;
   }
-  private travel(): boolean {
-    const { f, b } = this, leg = this.legs[0];
-    this.look.stance = leg.air ? 'climb' : 'run_low';
-    b.face(leg.to, 8);
-    if (!leg.air) { if (flat(f.pos, leg.to) < 0.5 || !b.go(leg.to, f.kind.speed)) this.legs.shift(); return true; }
-    return true;
-  }
-  move(): boolean {
-    const leg = this.legs[0], { f } = this;
-    if (!leg?.air || f.st !== 'fight') return false;
-    const x = leg.to.x - f.pos.x, y = leg.to.y - f.pos.y, z = leg.to.z - f.pos.z, d = Math.hypot(x, y, z), s = CLIMB / 60;
-    if (d <= s) { this.b.put(leg.to); this.legs.shift(); if (!this.legs.length) f.home = { ...leg.to }; }
-    else this.b.put({ x: f.pos.x + (x / d) * s, y: f.pos.y + (y / d) * s, z: f.pos.z + (z / d) * s });
-    return true;
-  }
+  move(): boolean { return this.ropes.move(); }
   aim(act: Act): boolean {
     if (act.a.id !== 'shot') return false;
     const { f, h } = this, { tell, dir } = act, from = { x: f.pos.x, y: f.pos.y + 0.55, z: f.pos.z };
@@ -90,8 +74,7 @@ class Marksman implements Mind {
     return true;
   }
   struck(): void { this.found = true; this.look.line = null; }
-  /** pulled off his ledge: he is down here now */
-  land(): void { if (this.f.st === 'air') { this.legs = []; fieldOf(this.f.fight).leave(this.f); } }
+  land(): void { this.ropes.fell(); }
   out(): void { this.look.stance = 'hands_up'; this.look.line = null; this.b.face(this.h, 5); }
 }
 

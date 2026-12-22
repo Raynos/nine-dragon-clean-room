@@ -13,7 +13,10 @@ export const GROUND: Solid[] = [
   wall(-5, 0.6, -4, 1.8, 0.6, 0.35), wall(6.5, 0.6, 2, 0.35, 0.6, 1.8), wall(9, 1.5, -10, 1.2, 1.5, 0.4),
   wall(-13, 2, -17, 2.4, 2, 1.2), wall(13, 2, -17, 2.4, 2, 1.2), wall(-20, 1.8, 2, 1.2, 1.8, 2.4),
 ];
-export function furnish(field: Field): void {
+/** four lamps on posts, and night: for the one who puts them out */
+export const LAMPS = [[-7, -9], [7, -9], [-7, 5], [7, 5]] as const;
+export function furnish(field: Field, night: boolean): void {
+  if (night) for (const [x, z] of LAMPS) field.lamps.push({ at: { x, y: 3.6, z }, r: 7.5, lit: true });
   field.perches.push({ at: { x: -13, y: 4, z: -16.4 }, foot: { x: -13, y: 0, z: -15.2 } }, { at: { x: 13, y: 4, z: -16.4 }, foot: { x: 13, y: 0, z: -15.2 } }, { at: { x: -19.4, y: 3.6, z: 2 }, foot: { x: -18.2, y: 0, z: 2 } });
   field.exits.push({ x: -22, y: 0, z: -23 }, { x: 22, y: 0, z: 22 });
 }

@@ -1,6 +1,7 @@
 // The page for foes (pages/foes/), on plain test ground with plain bodies.
 //   ?kind=shield&n=2       that kind, so many of them; again when they are beaten
 //   ?pack=baton:3,rifle    a mixed group                    &lv=6  the level of everybody
+//   &night=1               dark, with four lamps (by itself when a lamp breaker is there)
 //   ?line=1                all of them in a row, 20 m off   &ink=1 as black outlines   &from=20 how far
 //   ?bot=1                 an ordinary player has the buttons
 //   ?film=1&w=1280&h=720   nothing runs by itself: window.foes.step(ticks) goes on so many ticks and draws once
@@ -59,9 +60,12 @@ async function boot(): Promise<Record<string, unknown>> {
   const phys = await Physics.create(), spawn = { x: 0, y: M.bodySkin, z: 8 }, place = new Place(phys, { solids: GROUND, anchors: [], updrafts: [], labels: [], spawn });
   const nav = new GridNav(phys, { min: { x: -HALF, y: -1, z: GAP.far }, max: { x: HALF, y: 6, z: HALF } });
   const ids = wanted(), level = num('lv', Math.max(...ids.map((id) => OWN[id].levels[0]), 1)), seed = q.get('seed') ?? 'foes';
-  const hero = new Mover(place, spawn), fight = new Fight({ place, hero, nav, level, seed }), field = fieldOf(fight), crowd = new Crowd(fight), marks = new Marks(fight);
-  furnish(field); scene.add(crowd.group, marks.group);
-  const film = on('film'), line = on('line'), size = (w: number, h: number, r: number) => { renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const hero = new Mover(place, spawn), line = on('line'), fight = new Fight({ place, hero, nav, level, seed }), field = fieldOf(fight), crowd = new Crowd(fight), marks = new Marks(fight);
+  const night = !line && (on('night') || ids.includes('lampbreaker'));
+  furnish(field, night);
+  const lights = night ? field.lamps.map((l) => { const p = new THREE.PointLight(0xffc987, 90, 13, 1.6); p.position.copy(l.at); scene.add(p); return p; }) : [];
+  if (night) { sun.intensity = 0.25; for (const o of scene.children) if (o instanceof THREE.HemisphereLight) o.intensity = 0.42; (scene.background as THREE.Color).set(0x11161d); scene.fog!.color.set(0x11161d); } scene.add(crowd.group, marks.group);
+  const film = on('film'), size = (w: number, h: number, r: number) => { renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   const look = (eye: THREE.Vector3Like, at: THREE.Vector3Like, fov: number) => { camera.position.copy(eye); camera.lookAt(at.x, at.y, at.z); camera.fov = fov; camera.updateProjectionMatrix(); };
   const shine = (p: THREE.Vector3Like) => { sun.target.position.copy(p); sun.position.set(p.x - 12, p.y + 20, p.z + 12); };
 
@@ -83,6 +87,7 @@ async function boot(): Promise<Record<string, unknown>> {
   const tick = () => {
     time += M.tick; hand.now += M.tick; input.update(time); input.rangedMode = fight.fighter.drawn === 'ranged'; fight.thumb = input.device !== 'desktop';
     if (bot) { bot.think(); fight.tick(bot.hand, bot.look); } else fight.tick(film ? hand : input, cam);
+    field.tend();
     if (fight.foes.some(up)) wait = 0; else if ((wait += M.tick) > (wave ? 2.2 : 0.3)) call();
   };
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 }, spent: number[] = [];
@@ -93,7 +98,7 @@ async function boot(): Promise<Record<string, unknown>> {
     cam.update(dt, feet, camera.aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     camera.position.set(cam.eye.x, cam.eye.y, cam.eye.z); camera.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); camera.fov = cam.fov; camera.updateProjectionMatrix();
     const t = performance.now();
-    crowd.draw(gone, feet, cam.eye); marks.draw();
+    crowd.draw(gone, feet, cam.eye); marks.draw(); field.lamps.forEach((l, i) => { lights[i].intensity = l.lit ? 90 : field.mended(l) * 25; });
     spent.push(performance.now() - t); if (spent.length > 240) spent.shift();
     shine(feet); renderer.render(scene, camera);
   };

@@ -7,6 +7,7 @@ import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import { FOES } from '../data';
+import { fieldOf, type Field } from '../field';
 import { tellProgress, type Foe } from '../foe';
 import { Body, type Doing } from './body';
 import { COURIER, DRESS } from './dress';
@@ -27,11 +28,13 @@ export class Crowd {
   private readonly bodies = new Map<Foe, Figure>();
   private readonly hero = new Body(COURIER);
   private readonly struck = new Map<Foe, number>();
+  private readonly field: Field;
   private hurt = 9;
   private readonly tint = new THREE.Color();
   private readonly red = new THREE.Color(0xff3a1e);
   private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false };
   constructor(private readonly fight: Fight) {
+    this.field = fieldOf(fight);
     this.group.add(this.cloth.group, this.light.group);
     fight.on((e) => { if (e.type === 'hit') this.struck.set(e.hit.foe, 0); if (e.type === 'hurt') this.hurt = 0; });
   }
@@ -61,6 +64,7 @@ export class Crowd {
     // ---- the others
     for (const f of fight.foes) this.foe(f, dt, eye, bars);
     for (const f of this.bodies.keys()) if (!fight.foes.includes(f)) { this.bodies.delete(f); this.struck.delete(f); }
+    for (const l of this.field.lamps) { this.line({ x: l.at.x, y: l.at.y - 3.6, z: l.at.z }, l.at, 0.09, 0x3a3f45, cloth); this.ball(l.at, 0.34, l.lit ? 0xffe2b0 : 0x1a1c20, l.lit ? light : cloth); }
     for (const x of fight.shots.live) {
       const big = x.r > 0.14 ? 0.1 : 0.075, mine = x.by === 'hero';
       this.line({ x: x.p.x - x.d.x * 0.5, y: x.p.y - x.d.y * 0.5, z: x.p.z - x.d.z * 0.5 }, x.p, big, mine ? 0x9fe8ff : 0xffa14a);
@@ -99,6 +103,15 @@ export class Crowd {
       const at = { x: g.from.x + (g.to.x - g.from.x) * k, y: g.from.y + (g.to.y + 0.09 - g.from.y) * k + Math.sin(k * Math.PI) * 2.2, z: g.from.z + (g.to.z - g.from.z) * k };
       this.ball(at, 0.17, 0xc2a24a, cloth); this.ball({ ...at, y: at.y + 0.09 }, lit ? 0.12 : 0.05, lit ? 0xff3a1e : 0x5a1208);
     }
+    // a flame: from the end of the lance as far as it burns, wider and redder as it goes
+    if (kind === 'torch' && look?.k) for (let i = 0; i < 90; i++) {
+      // streaks, not smoke: thin and blue-white where they leave the lance, wide apart and red where they end
+      const h = Math.sin(i * 78.2) * 43758.5, a = (h - Math.floor(h) - 0.5) * 0.62, u = (i * 0.381 + fight.time * 3.1) % 1, l = 1.35 + u * 2.7, long = 0.35 + u * 0.75, dx = n * Math.cos(a) + c * Math.sin(a), dz = c * Math.cos(a) - n * Math.sin(a), y = f.pos.y + 0.98 + Math.sin(i * 5.3) * 0.34 * u + u * u * 0.22;
+      this.line({ x: f.pos.x + dx * l, y, z: f.pos.z + dz * l }, { x: f.pos.x + dx * (l + long), y: y + 0.05 * u, z: f.pos.z + dz * (l + long) }, 0.02 + u * (1 - u) * 0.13, u < 0.18 ? 0xcfe6ff : u < 0.45 ? 0xffe08a : u < 0.75 ? 0xffa03a : 0xe04a1a);
+    }
+    // the hook on its line
+    if (kind === 'hookman' && look?.spent) for (const x of fight.shots.live) if (x.by === f) this.line(body.tip, x.p, 0.03, 0x2c2a26, cloth);
+    if (kind === 'hookman' && look?.stance === 'rag') this.ball({ x: body.tip.x, y: body.tip.y - 0.12, z: body.tip.z }, 0.2, 0xff2a1c);
     // the watcher's lamp: the beam, and the round of light it makes, which reddens as it is getting sure
     if (look?.spot) {
       const hot = look.hot ?? 0, hue = this.tint.set(0xfff0b8).lerp(this.red, hot).getHex(), at = look.spot;

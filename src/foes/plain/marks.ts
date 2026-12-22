@@ -5,6 +5,7 @@ import type { Tell } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import { advancingRing, dashField, extent, fillRing, onSpot, outlineOf, sector, warningInk } from '../../combat/warning';
 import type { Vec } from '../../core/hook';
+import { fieldOf } from '../field';
 import { tellProgress } from '../foe';
 
 interface Mark { base: THREE.Mesh; fill: THREE.Mesh; edges: THREE.Mesh[] }
@@ -35,7 +36,7 @@ export class Marks {
   /** three draws for each blow that is on its way: at most two or three at once (foes/director.ts) */
   draw(): void {
     for (const [t, m] of this.live) {
-      const a = t.attack, dash = a.strike === 'dash', c = onSpot(a) ? t.spot : t.at, on = !t.cancelled && (dash ? !!t.to && !t.done : !t.struck && !!c) && t.foe.alive;
+      const a = t.attack, dash = a.strike === 'dash', c = onSpot(a) ? t.spot : t.at, on = !t.cancelled && (dash ? !!t.to && !t.done : !t.struck && !!c) && t.foe.alive && (t.struck || t.strikeAt - this.fight.time < fieldOf(this.fight).seenFor(this.fight.heroGround));
       m.base.visible = m.fill.visible = on;
       m.edges.forEach((e, i) => { e.visible = on && i === Number(t.locked); });
       if (!on) { if (t.cancelled || t.struck || t.done || !t.foe.alive) { this.live.delete(t); const k = this.key(t); this.spare.set(k, [...(this.spare.get(k) ?? []), m]); } continue; }
