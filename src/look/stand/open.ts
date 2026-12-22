@@ -70,7 +70,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
   // the sun wants another film than the deep: open shade, honest colours, no dark corners
   // (and hardly a glow: in the sun it was a grey veil over the whole street, blacks at 32 of 255 where the target has 21)
-  if (day) { const t = dark.tone; t.exposure.value *= 1.26; if (t.glow) { t.glow.value *= .45; t.glowFrom.value = 6; } t.contrast.value *= .67; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
+  if (day) { const t = dark.tone; t.exposure.value *= .926; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
   air?.dress(dark);
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 

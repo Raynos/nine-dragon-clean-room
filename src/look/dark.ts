@@ -31,7 +31,7 @@ export const EYE = 1.5;
 export const KEY = .057;
 
 export const DARK = {
-  exposure: .97, contrast: .6, saturation: 1.0, glow: .26, glowFrom: 1.15, corners: .46, grain: 1, eye: .86,
+  exposure: 1.32, contrast: .63, saturation: 1.0, glow: .156, glowFrom: 2, corners: .46, grain: 1, eye: .86,
   shadow: [.8, 1.0, 1.16] as const, light: [1.04, 1.0, .95] as const,
 };
 
