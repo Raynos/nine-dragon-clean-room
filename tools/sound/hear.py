@@ -35,7 +35,7 @@ SAME = {'xings': 'shings', 'wus': 'woos', 'heals': 'heels', 'neighbors': 'neighb
 
 
 def words(text):
-    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('ive a ', 'i have a ')
+    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000').replace('any more', 'anymore').replace('hundred and ', 'hundred ').replace('ive a ', 'i have a ')
     out = []
     for word in re.findall(r"[a-z0-9']+", text):
         out += NUMBERS.get(word, SAME.get(word, word)).split()
