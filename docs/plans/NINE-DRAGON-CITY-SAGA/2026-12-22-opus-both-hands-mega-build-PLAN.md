@@ -441,7 +441,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |------|-----------------------------------|-------------------|------|--------|
 | B0   | The machine: every tool, tested   | –                 | –    | Open   |
 | B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
-| B2   | Commit and test tools, looks page | –                 | –    | Open   |
+| B2   | Commit and test tools, looks page | –                 | –    | Done   |
 | B3   | Delete the two older cities       | B1, B6, B12       | –    | Open   |
 | B4a  | Fix the stand-or-fall check       | –                 | –    | Open   |
 | B4b  | Plan file: round, arched, in rock | B4a               | –    | Open   |
@@ -471,7 +471,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B13  | The moving room: play as it falls | B10a, P5          | 17   | Open   |
 | B14  | Delete the last old city, story   | B3                | –    | Open   |
 | B15  | Switch the public game over       | all but parked    | 18   | Waits  |
-| B16  | Room sheets and their checker     | B4b               | –    | Open   |
+| B16  | Room sheets and their checker     | B4b               | –    | Done   |
 | B17  | Fix code that sees only x and z   | B6                | –    | Open   |
 | B18  | Outside review, levels 1 to 6     | M6, Z17           | –    | Waits  |
 | B19  | Epic's files, credit and terms    | B2                | –    | Open   |
@@ -648,7 +648,7 @@ every argument.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| P1   | Blade: clip format, three cuts    | –                 | –    | Open   |
+| P1   | Blade: clip format, three cuts    | –                 | –    | Done   |
 | P2   | Body: feet, step-in, turns, heavy | P1                | 2    | Open   |
 | P3   | Blends, and the stuck hand        | P2                | –    | Open   |
 | P4   | Being hit                         | P2                | –    | Open   |
@@ -827,7 +827,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z3   | Three saves and a clock           | –                 | –    | Done   |
 | Z4   | Nine kinds of foe, levels 1 to 6  | –                 | 10   | Open   |
 | Z5   | The stair street, 15 minutes      | Z2, Z4, B7, B17   | 10   | Waits  |
-| Z6   | A share as data; refuses gaps     | Z2                | –    | Open   |
+| Z6   | A share as data; refuses gaps     | Z2                | –    | Done   |
 | Z7   | Red Door in grey, steps a to d    | Z1, Z5–Z6, B20    | 13   | Waits  |
 | Z8   | Machines that fly, chase, crush   | Z4                | 16   | Open   |
 | Z9a  | Ten other kinds, first five       | Z4                | –    | Open   |
@@ -907,7 +907,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| F1   | Scene player gaps                 | –                 | –    | Open   |
+| F1   | Scene player gaps                 | –                 | –    | Done   |
 | F2   | Fights inside scenes              | F1, P3            | –    | Open   |
 | F3   | The Rail King's entrance, finish  | F2, P8, L19       | 12   | Open   |
 | F4   | C3: the first defeat              | F3, L18, P22      | 12   | Waits  |
