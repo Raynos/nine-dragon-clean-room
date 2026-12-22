@@ -77,7 +77,9 @@ export async function compare(screen: number): Promise<void> {
   const [name, aspect, fps] = SCREENS[screen], rows: string[] = [], pc = (a: number, b: number) => `${((100 * a) / b).toFixed(0)}%`.padStart(4);
   const sum = { near: [0, 0], nearMostly: [0, 0], all: 0, solid: 0 };
   for (const place of PLACE_IDS) {
-    const was = await film(place, aspect, fps, [1, 2, 3, 4, 5, 6], false), now = await film(place, aspect, fps, [1, 2, 3, 4, 5, 6], true);
+    // (in the open the plain camera does well too: six fights are too few to tell the two apart, twenty-four are enough)
+    const seeds = Array.from({ length: place === 'open' ? 24 : 6 }, (_, i) => i + 1);
+    const was = await film(place, aspect, fps, seeds, false), now = await film(place, aspect, fps, seeds, true);
     rows.push(`${name.padEnd(9)} ${place.padEnd(6)} near ${pc(was.nearMostly, was.near)} -> ${pc(now.nearMostly, now.near)}   all ${pc(was.mostly, was.frames)} -> ${pc(now.mostly, now.frames)}   hero too big or not drawn ${pc(was.big + was.ghost, was.frames)} -> ${pc(now.big + now.ghost, now.frames)}   in a solid ${now.solid} of ${now.all}`);
     expect((now.big + now.ghost) / now.frames, `${place}: the hero fills the picture`).toBeLessThan(0.09); // (a blow steps in to its foe: in a lane his back is at the wall a little more often)
     sum.near[0] += was.near; sum.near[1] += now.near; sum.nearMostly[0] += was.nearMostly; sum.nearMostly[1] += now.nearMostly; sum.all += now.all; sum.solid += now.solid;

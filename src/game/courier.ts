@@ -8,6 +8,7 @@ import type { CarriageSeat } from '../chapter/carriage';
 import { floor } from '../chapter/passengers';
 import { angDiff } from '../core/rng';
 import { BLOW } from '../hero/anim/animator';
+import { phaseOf, type BlowName } from '../hero/anim/blows';
 import { ACTIONS, finisherOf, setPiece } from '../hero/anim/clips';
 import type { Hero } from '../hero/hero';
 import { Rack } from '../hero/weapons/rack';
@@ -22,26 +23,14 @@ import { drawn, type Ride, type Rides } from '../core/rides';
 const RISES = 1.2;
 /** the blade stays out this long after a fight (s) */
 const OUT = 4;
-/** which of the body's three swings a move is */
-const SWING: Record<string, HeroActionName> = {
-  cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3',
-  left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3',
-  'rising cut': 'slash2', 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam',
-  launch: 'slash2', 'sky cut': 'slash1', 'sky fall': 'plunge', 'hook throw': 'shove',
+/** which of the body's blows a move is (hero/anim/blows.ts) */
+const BLOW_OF: Record<string, BlowName> = {
+  cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cut', left: 'cut', right: 'back', 'left again': 'cut', scissor: 'thrust', 'slip cut': 'thrust',
+  'rising cut': 'back', launch: 'back', 'sky cut': 'cut',
 };
-
-/** how much of the blade's way is behind it when the blow counts: that moment is the one the hit-stop holds, and there the
- *  blade is in the body it hits, not over the shoulder */
-const MET = 0.62;
-/** a swing's time on the body's clip: the wind-up, and the blade down to where it meets somebody just as the blow counts */
-export function onClip(name: HeroActionName, t: number, wind: number, active: number, end: number): number {
-  const c = ACTIONS[name], live = wind + active;
-  const met = c.windup + MET * (c.strike - c.windup), down = Math.min(wind * 0.5, 0.06);
-  if (t < wind - down) return (t / (wind - down)) * c.windup;
-  if (t < wind) return c.windup + ((t - wind + down) / down) * (met - c.windup);
-  if (t < live) return met + ((t - wind) / active) * (c.strike - met);
-  return c.strike + ((t - live) / Math.max(0.01, end - live)) * (c.cancel - c.strike);
-}
+/** and those that are still one of the old clips, on a foe's clock (hero/state.ts) */
+const OLD: Record<string, HeroActionName> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };
+const oldClock = (u: number): number => u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2);
 
 /** The talk on the screen, for the Courier's body: where the eyes of whoever he talks with are, and whether the line now is his own. */
 export interface Talking { eyes: Vec; mine: boolean }
@@ -77,12 +66,15 @@ export class CourierBody {
     if (this.posed !== null) return { pos: feet, facing: this.posed, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, hookTarget: null, armed: false, travelling: true, action: null, ...PLAIN };
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
     const over = this.over(), talk = acted || a ? null : this.talking();
-    let action: HeroState['action'] = null;
+    let action: HeroState['action'] = null, clip: HeroState['clip'] = null;
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
     // (a finisher is one of two, the same one the foe's body plays its half of; it and the counter say themselves when they land)
     else if (a?.kill) { const name = finisherOf(a.kill.id).hero; action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a?.move.id === 'counter') action = { name: 'counter', t: setPiece('counter', a.t, a.move.wind, a.move.end) };
-    else if (a && !a.move.id.startsWith('guandao-')) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; }
+    else if (a && !a.move.id.startsWith('guandao-')) {
+      const u = phaseOf(a.t, a.move.wind, a.move.active, a.move.end, a.late), old = OLD[a.move.id];
+      if (old) action = { name: old, t: oldClock(u) }; else clip = { name: BLOW_OF[a.move.id] ?? 'cut', u };
+    }
     // (the blade up across his face, for as long as he holds it there)
     else if (fighter.parrying > 0) action = { name: 'parry', t: Math.min(0.28, this.wards) };
     else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
@@ -92,7 +84,7 @@ export class CourierBody {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : acted?.low ? 'cower' : acted?.seat ? 'sit' : h.st, seat: acted?.seat, contact: acted?.contact, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       down: beaten ? { t: this.lain, up: this.up, knee: true } : null,
       travelling: !acted && !beaten && h.st === 'move',
-      armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
+      armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action, clip,
       // (struck, he goes with the blow, away from whoever struck it)
       blow: !acted && this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: 0.75 } : null,
       ...PLAIN,

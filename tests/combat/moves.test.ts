@@ -16,13 +16,14 @@ const dummy = (r: Ring, d: number, kind: Parameters<Ring['face']>[0][number] = '
 };
 
 describe('melee', () => {
-  it('a light cut lands a tenth of a second after the press, and says so once', async () => {
+  it('a light cut lands 0.15 s after the press, and says so once', async () => {
     const r = await ring(), f = dummy(r, 1.8), t0 = r.fight.time;
     r.hand.tap('attack');
     r.run(0.4);
     const hits = r.of('hit');
     expect(hits.length).toBe(1);
-    expect(hits[0].t - t0).toBeLessThan(0.14);
+    expect(hits[0].t - t0).toBeGreaterThan(0.14); // (time enough to see the blade go up)
+    expect(hits[0].t - t0).toBeLessThan(0.17);
     expect(hits[0].hit).toMatchObject({ foe: f, weapon: 'jian', blocked: false });
     expect(f.hp).toBe(f.maxHp - hits[0].hit.amount);
   });

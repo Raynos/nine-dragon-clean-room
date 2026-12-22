@@ -1,0 +1,80 @@
+// Every clip of the one format (hero/anim/blows.ts): the blade is on the man when the blow lands, it comes at him across the
+// front and not round the back, nothing goes through the floor, a planted foot stays where it is, and no joint jumps.
+// The two cuts and the overhead the game had before are kept here as what it has to catch.
+import { describe, expect, it } from 'vitest';
+import { WEAPONS } from '../../src/combat/data';
+import { ACTIONS } from '../../src/hero/anim/clips';
+import { phaseOf, type BlowName } from '../../src/hero/anim/blows';
+import { M } from '../../src/metrics';
+import { aimOf, jumps, lowest, offMan, Stand, type Frame } from './clip-check';
+
+const RADIUS = 0.4;
+interface Verdict { off: number; aim: number; low: number; sole: number; slide: number; jumps: ReturnType<typeof jumps>; ahead: number }
+/** plays one blow of `move`'s timing over a body at rest and measures it; the man stands where the step in leaves him */
+function judge(move: { wind: number; active: number; end: number; reach: number }, at: (stand: Stand, t: number) => void): Verdict {
+  const s = new Stand().rest(0.8), gap = RADIUS + move.reach * 0.55, from = s.frames.length - 3; // (with the last of his rest: the way in may not jump either)
+  let hit: Frame | null = null;
+  const strike: Frame[] = [];
+  for (let i = 1; i * M.tick < move.end + 1e-6; i++) {
+    const t = i * M.tick;
+    at(s, t);
+    const f = s.tick();
+    if (!hit && t >= move.wind - 1e-6) hit = f;
+    if (t > move.wind * 0.7 && t < move.wind + move.active + 1e-6) strike.push(f);
+  }
+  s.st.clip = s.st.action = null; s.rest(0.6);
+  const own = s.frames.slice(from);
+  return { off: offMan(hit!, gap), aim: Math.abs(aimOf(hit!)), low: lowest(own), sole: Math.min(...own.map((f) => f.sole)), slide: Math.max(...own.map((f) => f.slide)), jumps: jumps(own), ahead: Math.max(...strike.map((f) => Math.abs(aimOf(f)))) };
+}
+/** what is wrong with a clip, in words; none is a pass */
+function faults(v: Verdict): string[] {
+  const out: string[] = [];
+  if (v.off > RADIUS + 0.25) out.push(`the blade is ${v.off.toFixed(2)} m from the man at the hit`);
+  if (v.aim > 20) out.push(`the point is ${v.aim.toFixed(0)} degrees off him at the hit`);
+  if (v.ahead > 135) out.push(`the strike goes round the back, ${v.ahead.toFixed(0)} degrees`);
+  if (v.low < 0) out.push(`the blade is ${(-v.low).toFixed(2)} m under the floor`);
+  if (v.sole < -0.02) out.push(`a sole is ${(-v.sole * 100).toFixed(1)} cm under the floor`);
+  if (v.slide > 0.03) out.push(`a planted foot slides ${(v.slide * 100).toFixed(1)} cm`);
+  for (const j of v.jumps) out.push(`the ${j.joint} jumps ${j.m.toFixed(2)} m`);
+  return out;
+}
+
+const LIGHT: readonly [BlowName, number][] = [['cut', 0], ['back', 1], ['thrust', 2]];
+describe('the sword', () => {
+  it.each(LIGHT)('%s passes the clip test', (name, i) => {
+    const m = WEAPONS.jian.lights[i];
+    expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
+  });
+  it('so does the whole chain, one out of the other, and the blade is fastest at the hit or just after', () => {
+    const s = new Stand().rest(0.8);
+    for (let round = 0; round < 2; round++) for (const [name, i] of LIGHT) {
+      const m = WEAPONS.jian.lights[i], from = s.frames.length;
+      for (let k = 1; k * M.tick < m.next + 1e-6; k++) { s.st.clip = { name, u: phaseOf(k * M.tick, m.wind, m.active, m.end) }; s.tick(); }
+      const own = s.frames.slice(from), speed = own.map((f, k) => (k ? f.tip.distanceTo(own[k - 1].tip) : 0)), hit = Math.round(m.wind / M.tick) - 1;
+      const fast = speed.slice(Math.floor(hit * 0.6)).reduce((best, v, k, all) => (v > all[best] ? k : best), 0) + Math.floor(hit * 0.6);
+      expect(fast - hit, `${name}: fastest ${fast - hit} ticks from the hit`).toBeGreaterThanOrEqual(-1);
+      expect(fast - hit).toBeLessThanOrEqual(2);
+      expect(aimOf(own[hit]), name).toBeLessThan(20); expect(aimOf(own[hit]), name).toBeGreaterThan(-20);
+    }
+    s.st.clip = null; s.rest(0.5);
+    expect(jumps(s.frames)).toEqual([]);
+    expect(lowest(s.frames)).toBeGreaterThan(0);
+    expect(Math.max(...s.frames.map((f) => f.slide))).toBeLessThan(0.03);
+  });
+});
+
+/** how the old clips were fitted to a blow: where the blade was to meet somebody, 0.62 of the way from raised to spent */
+function oldTime(name: 'slash1' | 'slash2' | 'slash3', t: number, wind: number, active: number, end: number): number {
+  const c = ACTIONS[name], met = c.windup + 0.62 * (c.strike - c.windup), down = Math.min(wind * 0.5, 0.06);
+  if (t < wind - down) return (t / (wind - down)) * c.windup;
+  if (t < wind) return c.windup + ((t - wind + down) / down) * (met - c.windup);
+  if (t < wind + active) return met + ((t - wind) / active) * (c.strike - met);
+  return c.strike + ((t - wind - active) / (end - wind - active)) * (c.cancel - c.strike);
+}
+describe('the old cuts are what this test is for', () => {
+  it.each([['slash1', 0.1, 0.07, 0.44, 2.4], ['slash2', 0.1, 0.07, 0.44, 2.4], ['slash3', 0.17, 0.08, 0.6, 3]] as const)('%s fails it', (name, wind, active, end, reach) => {
+    const wrong = faults(judge({ wind, active, end, reach }, (s, t) => { s.st.action = { name, t: oldTime(name, t, wind, active, end) }; }));
+    expect(wrong.join('; ')).toMatch(/off him at the hit/);
+    expect(wrong.join('; ')).toMatch(name === 'slash3' ? /under the floor/ : /from the man at the hit/);
+  });
+});

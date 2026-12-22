@@ -64,9 +64,9 @@ export const WEAPONS = {
   jian: {
     kind: 'melee', id: 'jian', name: 'Vibro-jian', zh: '顫刃劍', unlock: 1, base: 10,
     lights: [
-      { id: 'cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
-      { id: 'back cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
-      { id: 'thrust', wind: 0.17, active: 0.08, next: 0.5, end: 0.6, reach: 3, arc: 60, mul: 1.6, poise: 2, lunge: 2.2, knock: 6, stop: 6 },
+      { id: 'cut', wind: 0.15, active: 0.07, next: 0.33, end: 0.5, reach: 2.6, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
+      { id: 'back cut', wind: 0.15, active: 0.07, next: 0.33, end: 0.5, reach: 2.6, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
+      { id: 'thrust', wind: 0.24, active: 0.08, next: 0.5, end: 0.66, reach: 3, arc: 60, mul: 1.6, poise: 2, lunge: 2.2, knock: 6, stop: 6 },
     ],
     heavy: { id: 'draw cut', wind: 0.36, active: 0.1, next: 0.7, end: 0.8, commit: [0.26, 0.46], reach: 3.2, arc: 170, mul: 2.4, poise: 4, lunge: 2, knock: 8, stop: 9, heavy: true, stamina: 26, wide: true },
   },

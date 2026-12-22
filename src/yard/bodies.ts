@@ -1,0 +1,93 @@
+// The bodies of a fight in the yard, from what the fight says: the hero's and the foes', on their own rigs, with nothing of
+// the city's in them. A body reads the fight and keeps nothing the fight does not know.
+import type { Fight } from '../combat/fight';
+import type { Vec } from '../core/hook';
+import { FOES } from '../foes/data';
+import { tellProgress, type Foe } from '../foes/foe';
+import { BLOW } from '../hero/anim/animator';
+import { phaseOf, type BlowName } from '../hero/anim/blows';
+import { finisherOf, setPiece } from '../hero/anim/clips';
+import type { FacePose } from '../hero/anim/face';
+import { COURIER_OUTFIT } from '../hero/garments';
+import { GANG, type GangKind } from '../hero/gang';
+import { create, type Hero } from '../hero/hero';
+import type { HeroActionName, HeroState } from '../hero/state';
+import { M } from '../metrics';
+
+/** which blow of the one clip format each of the sword's moves is (hero/anim/blows.ts) */
+export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cut', launch: 'back', 'sky cut': 'cut' };
+/** those still one of the old clips, on a foe's clock (hero/state.ts) */
+const OLD: Readonly<Record<string, HeroActionName>> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };
+const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2));
+
+export class HeroBody {
+  readonly body: Hero = create({}, 1, 'hero', { outfit: COURIER_OUTFIT });
+  readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
+  private hurt = Infinity; private from = 0; private wards = 0; private lain = 0;
+  constructor(private readonly fight: Fight) {
+    fight.on((e) => { if (e.type === 'hurt') { const p = e.tell.foe.pos, me = fight.hero.pos; this.hurt = 0; this.from = Math.atan2(p.x - me.x, p.z - me.z); } });
+  }
+  draw(dt: number, feet: Vec): void {
+    const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
+    this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
+    Object.assign(st.pos, feet);
+    st.facing = h.facing; st.vel = h.vel; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
+    st.mode = fighter.down ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : null;
+    st.travelling = !fighter.down && h.st === 'move';
+    st.action = null; st.clip = null;
+    if (a?.kill) { const name = finisherOf(a.kill.id).hero; st.action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
+    else if (a?.move.id === 'counter') st.action = { name: 'counter', t: setPiece('counter', a.t, a.move.wind, a.move.end) };
+    else if (a) {
+      const u = phaseOf(a.t, a.move.wind, a.move.active, a.move.end, a.late), old = OLD[a.move.id];
+      if (old) st.action = { name: old, t: oldClock(u) }; else st.clip = { name: SWORD[a.move.id] ?? 'cut', u };
+    }
+    else if (fighter.parrying > 0) st.action = { name: 'parry', t: Math.min(0.28, this.wards) };
+    else if (h.zip && h.zip.t < M.grappleWindup) st.action = { name: 'hookFire', t: h.zip.t };
+    st.blow = this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: 0.75 } : null;
+    this.body.update(dt, st);
+  }
+}
+
+/** which clip a foe's blow is; what is not here is a chop, a shot or a shove (as combat/bodies.ts has them) */
+const CLIP: Readonly<Record<string, HeroActionName>> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam', slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
+/** where the hero's blows come from and land: round from his right (1) or left (-1), and how high */
+const CUTS: Readonly<Record<string, { side: number; high: number }>> = { cut: { side: 0.9, high: 0.6 }, 'back cut': { side: -0.9, high: 0.3 }, thrust: { side: 0, high: 0.4 }, 'draw cut': { side: 0.7, high: 0.4 }, counter: { side: -0.9, high: 0.7 } };
+const FACES = {
+  wind: { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.2 }, blow: { browDown: 1, jaw: 0.7, wide: 0.6, upper: 0.6, lower: 0.5 }, hurt: { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 }, dead: { shut: 1, jaw: 0.35 }, fight: { browDown: 0.55, squint: 0.2 },
+} satisfies Record<string, FacePose>;
+
+export class FoeBody {
+  readonly body: Hero;
+  readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
+  private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
+  constructor(readonly foe: Foe) {
+    const roles = GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
+    this.body = create(role.params, role.seed, 'npc', { outfit: role.outfit });
+    this.st.carry = this.body.anim.carry ?? undefined;
+  }
+  draw(dt: number, hero: Vec, move: string): void {
+    const { foe: f, st, blow: b } = this, { act } = f, dead = f.st === 'dead', thrown = f.st === 'air', lying = f.st === 'down' || f.st === 'fallen' || dead;
+    if (f.struck !== this.last) {
+      this.last = f.struck;
+      if (f.struck) { const c = CUTS[move] ?? { side: 0, high: 0.2 }, { x, z, hard } = f.struck; b.from = Math.atan2(-x - c.side * z, -z + c.side * x); b.t = 0; b.high = c.high; b.power = hard ? 1.15 : 0.8; }
+    } else b.t += dt;
+    const hit = b.t < BLOW.dur && !lying, busy = lying || hit || thrown || f.st === 'attack' || f.st === 'stagger' || f.st === 'broken', fin = f.fight.fighter.act?.kill === f ? f.fight.fighter.act : null;
+    Object.assign(st.pos, f.pos); st.facing = f.facing;
+    st.vel.x = busy ? 0 : f.vel.x; st.vel.z = busy ? 0 : f.vel.z; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
+    st.mode = (lying && !fin) || thrown ? 'down' : 'move';
+    st.down = thrown ? { t: 0, way: 'back' } : lying && !fin ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : undefined, way: 'back' } : null;
+    st.blow = hit ? b : null; st.action = null; st.face = f.awake ? FACES.fight : null;
+    st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
+    if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }
+    else if (lying) st.face = FACES.dead;
+    else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; st.face = FACES.hurt; }
+    else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.face = FACES.hurt; }
+    else if (act) {
+      const a = act.a, told = !act.tell.struck;
+      st.action = { name: CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : 'shove'), t: told ? tellProgress(act.tell, f.fight.time) : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
+      st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };
+      st.face = told ? FACES.wind : FACES.blow;
+    }
+    this.body.update(dt, st);
+  }
+}

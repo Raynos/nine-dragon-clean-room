@@ -141,7 +141,7 @@ const LIST = [
   {
     id: 'red_pole', family: 'carp', name: 'Red Pole', zh: '紅棍', brain: 'brawl', elite: true, heavy: true,
     asks: 'His chrome arm shrugs off light cuts. Do not trade: dodge the hook, jump the slam, punish the long rest after it.',
-    hp: 6.65, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
+    hp: 7.6, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
     attacks: [
       { id: 'hook', name: 'Chrome hook', strike: 'arc', from: [0, 2.8], wind: 0.75, recover: 0.35, cd: 1.6, mul: 1.5, reach: 2.4, arc: 110, lunge: 1, knock: 6, then: 'backhand' },
       { id: 'backhand', name: 'Backhand', strike: 'arc', from: [0, 3.4], wind: 0.6, recover: 0.9, cd: 2.2, mul: 1.5, reach: 2.5, arc: 150, lunge: 1, knock: 7, chained: true },
@@ -199,7 +199,7 @@ const LIST = [
   {
     id: 'visor_blade', family: 'visors', name: 'Visor Blade', zh: '霓虹刀手', brain: 'brawl',
     asks: 'He parries light cuts from the front. Get behind him, break his guard with a heavy, or land on him.',
-    hp: 1.15, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
+    hp: 1.27, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
     guard: { arc: 130, through: 0.15 },
     rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0xfb469c,
       asks: 'Circle outside the bright guard, then punish the long recovery after the rising cut.',
