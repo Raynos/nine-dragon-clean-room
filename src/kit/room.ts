@@ -1,6 +1,9 @@
 // The kit's test rooms (pages/kit): one grey room for each thing the missions need. A room is found by folder: a file in
 // rooms/ that exports `rooms`. Its game is plain numbers with no renderer, so the tests, a bot and the page all play the
 // same one; its view draws it.
+//
+// Cost of the ward and the theatre (K4b), measured as in bout.ts: a whole frame with its tick 1.4 and 1.8 ms in the middle, 2.4 and
+// 3.0 one in twenty, 35 to 37 draws.
 import type { ThumbKit } from '../ui/touch';
 import type { Look } from '../actors/mover';
 import type { Action } from '../core/input';
