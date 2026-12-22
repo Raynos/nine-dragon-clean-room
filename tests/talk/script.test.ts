@@ -74,7 +74,7 @@ describe('the mission files and the data', () => {
   });
 
   it('a line changed in the mission', () => {
-    expect(broken(['It won\'t fit.', 'It will never fit.'])).toEqual(['the mission says "Tao: It will never fit.", and the data says "It won\'t fit."']);
+    expect(broken(['It won\'t fit.', 'It will never fit.'])).toEqual(['the mission says "Tao: It will never fit. Tell Zhen I\'ll be on the roof.", and the data says "It won\'t fit. Tell Zhen I\'ll be on the roof."']);
   });
   it('a line changed in the data, by one word or by one mark', () => {
     expect(broken(null, ['It won\'t fit.', 'It won\'t fit in.'])).toHaveLength(1);

@@ -27,7 +27,7 @@ describe('a talk, tapped through', () => {
     h.tap();
     expect(h.talk.line?.id).toBe('fit');
     h.wait(1); h.tap(); h.wait(1); h.tap();
-    expect(h.ends).toEqual([{ skipped: false, chosen: {}, next: 'Get up to the roof.' }]);
+    expect(h.ends).toEqual([{ skipped: false, chosen: {}, next: bucket.skip }]);
   });
   it('is deaf at first, for a player who arrives mid-swing', () => {
     const h = had(bucket);
@@ -164,7 +164,7 @@ describe('skipping', () => {
   it('is one hold of half a second', () => {
     const h = had(bucket);
     h.wait(1); h.talk.press(h.now()); h.wait(SKIP + 0.02);
-    expect(h.ends).toEqual([{ skipped: true, chosen: {}, next: 'Get up to the roof.' }]);
+    expect(h.ends).toEqual([{ skipped: true, chosen: {}, next: bucket.skip }]);
     // nothing is lost: all of it is in the log
     expect(h.talk.said.map((s) => s.voice)).toEqual(['m1/bucket.evening', 'm1/bucket.fit', 'm1/bucket.other']);
   });
