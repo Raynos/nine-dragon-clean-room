@@ -7,7 +7,7 @@ import type { Pool, Shape } from './pool';
 
 type V3 = readonly [number, number, number];
 /** anything the crowd can draw */
-export interface Figure { draw(d: Doing, dt: number, pool: Pool): void; readonly tip: THREE.Vector3 }
+export interface Figure { draw(d: Doing, dt: number, pool: Pool): void; readonly tip: THREE.Vector3; /** where fire shows through it, two ends to a slot */ readonly fire?: readonly THREE.Vector3[] }
 const PALE = 0xb4bbbe, PLATE = 0x7d878d, DARK = 0x23282d, AMBER = 0xe0982e, GLASS = 0x57c4d8, RED = 0xff4a2a;
 const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
 
@@ -84,10 +84,11 @@ class Hound extends Machine {
 class Loader extends Machine {
   /** the arms: 0 hanging, 1 over its head, -1 in the floor */
   private arms = 0;
+  readonly fire = Array.from({ length: 6 }, () => new THREE.Vector3());
   protected pose(d: Doing, dt: number): void {
     const press = d.blow?.id === 'press', v = this.u, to = d.stance === 'stuck' ? -1 : press ? (v < 1 ? clamp(v * 1.5, 0, 1) : -1) : 0;
     this.arms += (to - this.arms) * (1 - Math.exp(-dt * (to < 0 ? 26 : 6)));
-    const a = this.arms, turn = d.blow?.id === 'swing' ? (v < 1 ? -0.9 * clamp(v * 1.4, 0, 1) : -0.9 + clamp((v - 1) * 5, 0, 1) * 5.4) : 0, k = this.step * 1.9, sw = Math.sin(k);
+    const a = this.arms, turn = d.blow?.id === 'swing' ? (v < 1 ? -0.9 * clamp(v * 1.4, 0, 1) : -0.9 + clamp((v - 1) * 5, 0, 1) * (Math.PI * 2 + 0.9)) : 0, k = this.step * 1.9, sw = Math.sin(k);
     this.frame(d, Math.abs(Math.cos(k)) * 0.05 * clamp(Math.hypot(d.ahead, d.aside), 0, 1), this.lie * -0.5 - a * 0.05 * (a > 0 ? 1 : 0), sw * 0.03);
     for (const x of [-1, 1]) {
       const g = x * sw * 0.28, lift = Math.max(0, x * Math.cos(k)) * 0.12, foot: V3 = [x * 0.5, 0.14 + lift, g];
@@ -98,7 +99,10 @@ class Loader extends Machine {
     this.put('box', [0, 0.62, 0.08], [1.5, 1.06, 0.82], PALE, [0, 0, 0], top); this.put('box', [0, 0.62, 0.5], [1.34, 0.9, 0.08], PLATE, [0, 0, 0], top); this.put('box', [0, 0.2, 0.55], [1.5, 0.14, 0.03], AMBER, [0, 0, 0], top);
     this.put('box', [0, 0.98, 0.55], [0.46, 0.1, 0.03], d.blow ? RED : GLASS, [0, 0, 0], top);
     // the engine, behind: a red grille, and the pipe
-    this.put('box', [0, 0.55, -0.46], [0.86, 0.72, 0.34], DARK, [0, 0, 0], top); this.put('box', [0, 0.55, -0.65], [0.62, 0.5, 0.05], d.spent ? RED : 0x8c2f1c, [0, 0, 0], top); this.bar([0.55, 0.6, -0.42], [0.55, 1.62, -0.5], 0.17, DARK, 'rod', top);
+    this.put('box', [0, 0.55, -0.46], [0.86, 0.72, 0.34], DARK, [0, 0, 0], top); this.put('box', [0, 0.55, -0.62], [0.7, 0.56, 0.05], 0x5a1a10, [0, 0, 0], top); for (const y of [0.36, 0.55, 0.74]) this.put('box', [0, y, -0.69], [0.74, 0.05, 0.05], DARK, [0, 0, 0], top);
+    // the fire behind the bars: three slots, end to end (whoever draws light draws it, crowd.ts)
+    for (let i = 0; i < 3; i++) for (const k of [0, 1]) this.fire[i * 2 + k].set(k ? 0.34 : -0.34, [0.27, 0.455, 0.645][i], -0.66).applyMatrix4(top);
+    this.bar([0.55, 0.6, -0.42], [0.55, 1.62, -0.5], 0.17, DARK, 'rod', top);
     for (const x of [-1, 1]) {
       const sh: V3 = [x * 0.92, 0.86, 0.05], el: V3 = a > 0 ? [x * 1.08, 0.5 + a * 0.75, 0.5 - a * 0.35] : [x * 1.02, 0.4 + a * 0.05, 0.42 + a * -0.3], hand: V3 = a > 0 ? [x * 0.72, 0.02 + a * 1.75, 0.86 - a * 0.75] : [x * 0.62, 0.02 + a * 0.55, 0.86 + a * -0.55], far = a > 0 ? 1 - a * 0.7 : 1, tip: V3 = [hand[0], hand[1] + (a > 0 ? a * 0.75 : a * 0.35), hand[2] + 1.05 * far];
       this.put('ball', sh, [0.5, 0.5, 0.5], PLATE, [0, 0, 0], top); this.bar(sh, el, 0.3, PALE, 'rod', top); this.bar(el, hand, 0.26, DARK, 'rod', top); this.bar(hand, tip, 0.13, AMBER, 'box', top);

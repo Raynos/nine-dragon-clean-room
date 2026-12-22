@@ -32,6 +32,7 @@ export class Crowd {
   private hurt = 9;
   private readonly tint = new THREE.Color();
   private readonly red = new THREE.Color(0xff3a1e);
+  private readonly amber = new THREE.Color(0xffd27a);
   private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false };
   constructor(private readonly fight: Fight) {
     this.field = fieldOf(fight);
@@ -108,6 +109,15 @@ export class Crowd {
       // streaks, not smoke: thin and blue-white where they leave the lance, wide apart and red where they end
       const h = Math.sin(i * 78.2) * 43758.5, a = (h - Math.floor(h) - 0.5) * 0.62, u = (i * 0.381 + fight.time * 3.1) % 1, l = 1.35 + u * 2.7, long = 0.35 + u * 0.75, dx = n * Math.cos(a) + c * Math.sin(a), dz = c * Math.cos(a) - n * Math.sin(a), y = f.pos.y + 0.98 + Math.sin(i * 5.3) * 0.34 * u + u * u * 0.22;
       this.line({ x: f.pos.x + dx * l, y, z: f.pos.z + dz * l }, { x: f.pos.x + dx * (l + long), y: y + 0.05 * u, z: f.pos.z + dz * (l + long) }, 0.02 + u * (1 - u) * 0.13, u < 0.18 ? 0xcfe6ff : u < 0.45 ? 0xffe08a : u < 0.75 ? 0xffa03a : 0xe04a1a);
+    }
+    // an engine behind its bars, white where it is hottest, and the steam when it has to blow
+    if (body.fire && f.alive) {
+      const hot = Math.min(1, (look?.hot ?? 0.3) + (look?.spent ? Math.sin(fight.time * 15) * 0.14 : 0)), hue = this.tint.set(0x8c2410).lerp(this.amber, Math.max(0, hot)).getHex();
+      for (let i = 0; i < 6; i += 2) this.line(body.fire[i], body.fire[i + 1], 0.09 + hot * 0.05, hue);
+      if (look?.spent) for (let i = 0; i < 30; i++) {
+        const u = (i * 0.381 + fight.time * 1.15) % 1, at = body.fire[2 + (i & 1)], a = Math.sin(i * 12.7) * 0.5, l = 0.12 + Math.sqrt(u) * 1.25, big = (0.1 + u * 0.5) * (u > 0.72 ? (1 - u) / 0.28 : 1) * (0.8 + 0.3 * Math.sin(i * 3.3));
+        this.ball({ x: at.x + (c * Math.sin(a) - n * Math.cos(a)) * l, y: at.y + u * u * 1.9 + Math.sin(i * 5.1) * 0.16, z: at.z - (n * Math.sin(a) + c * Math.cos(a)) * l }, big, u < 0.16 ? 0xffdcae : i % 3 ? 0xe3e7e8 : 0xd2d8da);
+      }
     }
     // the hook on its line
     if (kind === 'hookman' && look?.spent) for (const x of fight.shots.live) if (x.by === f) this.line(body.tip, x.p, 0.03, 0x2c2a26, cloth);

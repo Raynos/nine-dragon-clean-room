@@ -1,5 +1,6 @@
 // The machines: what flies goes where nobody can walk, and each of the four has its own weak place.
 import { expect, it } from 'vitest';
+import { ORDINARY } from '../../src/combat/bot';
 import { angDiff } from '../../src/core/rng';
 import { box } from '../bot';
 import { yard } from './yard';
@@ -80,4 +81,20 @@ lesson({ id: 'loader', level: 11, says: 'its forks stick, and only then is there
   const was = f.hp;
   cut(y, f, { from: 'behind' });
   return Math.abs(angDiff(f.facing, a)) < 0.05 && was - f.hp > plain;
+} });
+
+lesson({ id: 'loader', level: 11, says: 'whoever only ever cuts the front is shown the engine, near enough to cut, before he is beaten', play: (y) => {
+  // an ordinary player who knows nothing about it: walks up and cuts, dodges some of what it does, and never thinks of going round
+  const f = y.add('loader', 0, -5), plain = f.maxHp / f.kind.hp / 8;
+  y.play(ORDINARY, 1, { ranged: false, hook: false, heavy: true });
+  let shown = 0, was = false;
+  const hits: number[] = [];
+  y.fight.on((e) => { if (e.type === 'hit' && e.hit.foe === f) hits.push(e.hit.amount); });
+  y.run(40, () => {
+    const w = Math.atan2(y.hero.pos.x - f.pos.x, y.hero.pos.z - f.pos.z), open = f.mind?.look?.spent === true && Math.abs(angDiff(f.facing + Math.PI, w)) < 0.7 && y.at(f) < 6;
+    if (open && !was) shown++;
+    was = open;
+    return y.fighter.down || !f.alive;
+  });
+  return shown >= 2 && hits.filter((h) => h > plain * 0.8).length >= 3 && hits.some((h) => h < plain * 0.3);
 } });
