@@ -31,6 +31,8 @@ export interface Shows {
   /** a beam that comes down across the way: its middle, its half sizes and how it lies */ readonly beam?: { at: Vec; hx: number; hy: number; hz: number; lean: number } | null;
   /** a door that has jammed, in that section */ readonly jams?: readonly { section: string; at: Vec; open: boolean }[];
 }
+/** `bare`: floors, walls, loads, doors and the table are drawn by somebody else. `shards`: what a floor breaks into; plain concrete if nobody says */
+export interface ApartLook { readonly bare?: boolean; readonly shards?: THREE.Color }
 interface Shard { p: THREE.Vector3; v: THREE.Vector3; q: THREE.Quaternion; w: THREE.Vector3; s: THREE.Vector3; t: number; span: number }
 interface Puff { x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number; span: number; size: number }
 
@@ -53,7 +55,7 @@ export class ApartView {
   private readonly fog: THREE.Fog; private readonly clear: [number, number]; private readonly glow: THREE.PointLight;
   private dirty = true; private jolt = 0; private spill = 0; private t = 0; private readonly tapped = new Set<object>();
 
-  constructor(private readonly g: Shows, private readonly scene: THREE.Scene) {
+  constructor(private readonly g: Shows, private readonly scene: THREE.Scene, private readonly o: ApartLook = {}) {
     const grey = new THREE.MeshStandardNodeMaterial({ roughness: 0.9 }), cube = new THREE.BoxGeometry(1, 1, 1), soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
     soft.opacityNode = smoothstep(0.5, 0.0, uv().sub(0.5).length()).mul(0.2);
     const n = g.apart.sections.reduce((k, x) => k + x.pieces.length + (x.spec.frame?.length ?? 0), 0);
@@ -61,7 +63,7 @@ export class ApartView {
     this.rings = new Many(new THREE.RingGeometry(0.9, 1, 36), new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }), 16);
     this.puffs = new Many(new THREE.PlaneGeometry(1, 1), soft, 420);
     this.glow = new THREE.PointLight(0xff8a2a, 14, 7, 1.6);
-    scene.add(this.solid.mesh, this.loose.mesh, this.bright.mesh, this.rings.mesh, this.puffs.mesh, this.crowd.group, this.glow);
+    scene.add(...(o.bare ? [] : [this.solid.mesh]), this.loose.mesh, this.bright.mesh, this.rings.mesh, this.puffs.mesh, this.crowd.group, this.glow);
     this.sway = g.lamps.map(() => ({ x: 0, z: 0, vx: 0, vz: 0, at: null }));
     if (!(scene.fog instanceof THREE.Fog)) scene.fog = new THREE.Fog(scene.background instanceof THREE.Color ? scene.background : 0x7a7f86, 60, 260);
     this.fog = scene.fog as THREE.Fog; this.clear = [this.fog.near, this.fog.far];
@@ -99,7 +101,7 @@ export class ApartView {
 
   draw(dt: number, _feet: Vec, eye: THREE.Camera): void {
     const { g, q, e, c } = this, { apart } = g; this.t += dt;
-    if (apart.moving || this.dirty) this.places();
+    if (!this.o.bare && (apart.moving || this.dirty)) this.places();
     this.loose.begin(); this.bright.begin(); this.rings.begin(); this.puffs.begin();
 
     // what pours dust: a crack round its edge that gets whiter, and dust out of its underside
@@ -120,7 +122,7 @@ export class ApartView {
         if (pours) for (let i = 0; i < 3; i++) { const a = s.world({ x: p.at.x + this.rng.range(-hx, hx), y: p.at.y - hy, z: p.at.z + this.rng.range(-hz, hz) }); this.cloud(a, 0.1, 0.1); this.dust[this.dust.length - 1].vy = -1.6 - u; }
         if (pours && this.rng.chance(0.5)) this.cloud(p.top, Math.min(hx, hz), 0.5);
       }
-      for (const l of s.loads) {
+      if (!this.o.bare) for (const l of s.loads) {
         if (l.state === 'over' && l.t > 2.5) continue;
         const at = l.state === 'over' ? l.fell : s.world(l.mid); this.put(this.loose, at.x, at.y, at.z, 2 * l.spec.hx, 2 * l.spec.hy, 2 * l.spec.hz, q, WOOD);
       }
@@ -128,7 +130,7 @@ export class ApartView {
     for (let i = this.shards.length - 1; i >= 0; i--) {
       const h = this.shards[i]; h.t += dt; if (h.t > h.span) { this.shards.splice(i, 1); continue; }
       h.v.y -= APART.falls * dt; h.p.addScaledVector(h.v, dt); this.e.set(h.w.x * dt, h.w.y * dt, h.w.z * dt); h.q.premultiply(q.setFromEuler(e));
-      this.put(this.loose, h.p.x, h.p.y, h.p.z, h.s.x, h.s.y, h.s.z, h.q, FLOOR);
+      this.put(this.loose, h.p.x, h.p.y, h.p.z, h.s.x, h.s.y, h.s.z, h.q, this.o.shards ?? FLOOR);
     }
 
     this.hangs(dt); this.doors(); this.turned(eye);
@@ -170,6 +172,7 @@ export class ApartView {
   private doors(): void {
     const { g, q } = this;
     if (g.beam) { const b = g.beam; this.put(this.loose, b.at.x, b.at.y, b.at.z, 2 * b.hx, 2 * b.hy, 2 * b.hz, q.setFromEuler(this.e.set(0, 0, b.lean)), WOOD); }
+    if (this.o.bare) return;
     for (const j of g.jams ?? []) {
       // (on the wall, and on his side of it)
       const s = g.apart.section(j.section); q.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
