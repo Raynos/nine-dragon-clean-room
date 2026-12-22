@@ -8,5 +8,5 @@
     { "id": "send", "who": "tao", "text": "Shing didn't send me.", "tone": "plain" },
     { "id": "back", "who": "yip", "text": "Tell him the wheels are turning. You've seen them. Now go back.", "tone": "reciting it, wanting him gone" }
   ],
-  "skip": "She thinks you're company. Get past her."
+  "skip": "Get past Captain Yip. She thinks the company sent you."
 }

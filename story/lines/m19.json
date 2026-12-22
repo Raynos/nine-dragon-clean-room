@@ -29,7 +29,7 @@
     { "id": "desk", "from": "9. Three", "lines": [
       { "id": "general", "sign": true, "text": "TO GENERAL MOK. WHEN THE STORM DOORS SHUT, TAKE THE OLD BOARD. KEEP THE SIX WHO RUN IT." },
       { "id": "midnight", "sign": true, "text": "UPPER CITY ONLY. ALL OFF AT MIDNIGHT, THEN A STREET AT A TIME, FROM THE BOARD." },
-      { "id": "four-rooms", "sign": true, "text": "THE FOUR ROOMS TO THE CITY LINE UNTIL THEN. NEW HANDLES. KEEP THEM LOW." },
+      { "id": "four-rooms", "sign": true, "text": "UNTIL THEN, THE FOUR ROOMS RUN OFF THE CITY LINE. TURN THEM DOWN LOW." },
       { "id": "done", "sign": true, "han": "辦妥", "text": "done" },
       { "id": "bring", "sign": true, "han": "阿真：先把人全部接上去。", "text": "Zhen: bring everyone up first.", "cue": "the-spike" },
       { "id": "first-street", "sign": true, "text": "First street: fetch them up in the morning.", "cue": "the-spike" }

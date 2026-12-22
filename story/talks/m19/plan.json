@@ -8,7 +8,7 @@
     { "id": "except", "who": "fei", "text": "Every lower district's agreed. Except six streets.", "tone": "careful" },
     { "note": "Nobody says whose. Far below, one patch of neon." },
     { "id": "desk", "who": "fei", "text": "Then I need Shing's desk. One plug, and I've got every screen.", "tone": "quick, sure" },
-    { "id": "top", "who": "fei", "text": "We ask the top tonight. Mr Gao's coming. He said yes at once.", "tone": "hopeful" },
+    { "id": "top", "who": "fei", "text": "We ask the top tonight. Mr Gao's coming, from the lift. He said yes at once.", "tone": "hopeful" },
     { "note": "Four pictures: Doctor Lin teaching a row of nurses to squeeze a bag. A timetable with a line ruled under 11:30. Master Lo letting the furnace down. The man from the dye works, with his hand on a grey box." },
     { "id": "dial", "who": "foreman-wu", "text": "I'm going down to the board. I'll read you the dial.", "tone": "brisk" },
     { "id": "downhill", "who": "rail-king", "text": "I'll take you. There's no power, but it's downhill.", "tone": "dry" }

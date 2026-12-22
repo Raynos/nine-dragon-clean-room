@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "id": "first", "who": "wen", "text": "It's the first switch the city had. They built the company on top.", "tone": "proud, amused" },
-    { "id": "himself", "who": "wen", "text": "He can't take it out. He'll want her himself, one day, when we've gone.", "tone": "a worry" }
+    { "id": "himself", "who": "wen", "text": "Shing can't take it out. He'll want this place himself, one day, when we've gone.", "tone": "a worry" }
   ],
   "skip": "The switch is on the highest roof. First, the whole city must switch off."
 }

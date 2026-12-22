@@ -4,7 +4,7 @@
   "steps": [
     { "id": "glide", "text": "Glide from the roof to the old ward", "goal": { "do": "go", "at": "old-ward" }, "from": "1. Addresses" },
     { "id": "hall", "text": "Get into the hall", "goal": { "do": "go", "at": "rain-hall" }, "from": "2. The queue" },
-    { "id": "rain", "text": "Find her. Look down", "goal": { "do": "beat", "foes": "madam-rain" }, "from": "3. The hall" },
+    { "id": "rain", "text": "Find Madam Rain. Look down", "goal": { "do": "beat", "foes": "madam-rain" }, "from": "3. The hall" },
     { "id": "home", "text": "Go home", "goal": { "do": "go", "at": "red-door-steps" }, "from": "5. The list" },
     { "id": "in", "text": "Mind the door. Count everyone in", "goal": { "do": "count", "line": "all", "to": 88 }, "from": "6. The favour" },
     { "id": "stage", "text": "Keep them off the stage", "goal": { "do": "beat", "foes": "squad-behind-the-stage" }, "from": "7. Minding the door" },

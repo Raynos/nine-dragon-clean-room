@@ -5,9 +5,10 @@
   "hears": "near",
   "steps": [
     { "id": "stopped", "who": "sung", "text": "The house stopped the game. The house pays.", "tone": "a rule, kept" },
-    { "id": "noon", "who": "sung", "text": "Noon tomorrow, at the foundry gate. They want their pumps back.", "tone": "low, quick" },
+    { "id": "way", "who": "tao", "text": "Is there another way in?", "tone": "at once" },
+    { "id": "noon", "who": "sung", "text": "The foundry gate opens at noon tomorrow, once. They want their pumps back.", "tone": "low, quick" },
     { "id": "air", "who": "tao", "text": "The pumps move the air.", "tone": "taken aback" },
-    { "id": "roller", "who": "sung", "text": "Same motor turns the fan. Go behind the third roller. The crew can't see there.", "tone": "businesslike" },
+    { "id": "roller", "who": "sung", "text": "Same motor turns the fan. Hide behind the third roller. The crew can't see there.", "tone": "businesslike" },
     { "id": "cracked", "who": "sung", "text": "That sword's cracked. Take it to Lo. She's by the gate.", "tone": "noticing, almost kind" },
     { "note": "Shouting, from the stair. She pushes the handle at him." }
   ],

@@ -18,7 +18,7 @@
     ] },
     { "id": "bites", "from": "6. Finish your fish", "hears": "near", "lines": [
       { "id": "kids", "who": "yun", "how": "moving", "text": "Kids first.", "tone": "without moving her lips", "cue": "bite-1" },
-      { "id": "hat", "who": "fong", "how": "moving", "text": "He wants her machines, and the other one's stairs. He only wants your hat.", "tone": "buttoning her coat", "cue": "bite-2" }
+      { "id": "hat", "who": "fong", "how": "moving", "text": "He wants Fei's machines and Yun's stairs. From you, only the hat.", "tone": "buttoning her coat", "cue": "bite-2" }
     ] },
     { "id": "dining-room", "from": "7. The dining room", "hears": "around", "lines": [
       { "id": "two", "who": "m15-officer", "how": "shout", "han": "那兩個帶上去。戴帽子的歸你們。", "text": "Take those two up. The one in the hat is yours.", "tone": "an order" },

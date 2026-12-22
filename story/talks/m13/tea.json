@@ -6,12 +6,12 @@
   "steps": [
     { "id": "towel", "who": "shing", "text": "Tao! There's a towel on the pipe. It's warm.", "tone": "all warmth" },
     { "id": "alive", "who": "tao", "text": "They're alive. The first nine thousand, and Riverside.", "tone": "blunt" },
-    { "id": "clever", "who": "shing", "text": "She got right into that hall, didn't she? Clever girl.", "tone": "delighted" },
+    { "id": "clever", "who": "shing", "text": "Fei got right into that hall, didn't she? She always was clever.", "tone": "delighted" },
     { "id": "ate", "who": "tao", "text": "I ate with them.", "tone": "insisting" },
     { "id": "wheels", "who": "shing", "text": "And the wheels? How did they sound?", "tone": "interested for the first time" },
     { "id": "people", "who": "tao", "text": "I said people.", "tone": "low" },
     { "id": "look", "who": "shing", "text": "Then I'll have somebody go and look. Done.", "tone": "soothing" },
     { "note": "He writes that one down too." }
   ],
-  "skip": "He thinks Fei painted them. Ask him to switch off the city."
+  "skip": "Ask Shing to switch off the city. He thinks Fei painted the people."
 }

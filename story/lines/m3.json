@@ -33,7 +33,7 @@
       { "note": "It runs back down the queue, and they are all laughing. Tao says nothing." }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
-      { "id": "never", "who": "street", "how": "street", "text": "Twenty-two years, and he's never moved. People have tried." },
+      { "id": "never", "who": "street", "how": "street", "text": "He's never once left that step. People have tried." },
       { "id": "odds", "who": "street", "how": "street", "text": "Ten on the doorman. Nobody? Nobody ever." },
       { "id": "early", "who": "street", "how": "street", "text": "They empty the houses early now. Paid by the room." },
       { "id": "name", "who": "street", "how": "street", "text": "He asked my name. He's known me since I was four." }

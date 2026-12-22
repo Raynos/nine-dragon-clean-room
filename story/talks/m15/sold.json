@@ -18,5 +18,5 @@
     { "id": "give", "who": "fong", "text": "You were going to give it away, dear.", "tone": "almost sorry for him" },
     { "id": "fish", "who": "fong", "text": "Finish your fish. I paid for it.", "tone": "kind, and final" }
   ],
-  "skip": "Mrs Fong has sold you. Put the chopsticks down when you're ready."
+  "skip": "Put the chopsticks down when you're ready. Mrs Fong has sold you."
 }

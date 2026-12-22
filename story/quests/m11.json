@@ -2,7 +2,7 @@
   "id": "m11", "kind": "main", "name": "The Count", "level": 11, "place": "behind-the-gate",
   "opens": { "done": "m10" },
   "steps": [
-    { "id": "hatch", "text": "There's air under the pump pit. Open the hatch", "goal": { "do": "go", "at": "pump-pit" }, "from": "1. Behind the gate" },
+    { "id": "hatch", "text": "Open the hatch in the pump pit. There's air under it", "goal": { "do": "go", "at": "pump-pit" }, "from": "1. Behind the gate" },
     { "id": "pit", "text": "Open the hatch they're sitting on", "goal": { "do": "beat", "foes": "masks-on-the-hatch" }, "from": "2. The pump pit" },
     { "id": "ahead", "text": "Go ahead of them. Follow the flame down", "goal": { "do": "go", "at": "hoist-shaft" }, "from": "2. The pump pit" },
     { "id": "rings", "text": "Tie a rope at each of the four rings, all the way down", "goal": { "do": "count", "line": "all", "to": 811 }, "from": "4. The drop" },

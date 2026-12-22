@@ -9,8 +9,8 @@
       { "id": "last-part", "who": "fei", "how": "moving", "text": "Tell her I could try the last part myself.", "tone": "to him, not to her", "cue": "climbing" },
       { "id": "hear", "who": "tao", "how": "moving", "text": "She can hear you.", "tone": "dry", "cue": "climbing" },
       { "id": "fall", "who": "yun", "how": "moving", "text": "She'd fall. Tell her to hold on.", "tone": "stiff, not unkind", "cue": "climbing" },
-      { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says they had a dark minute, once a year. For a test.", "tone": "thinking aloud", "cue": "climbing" },
-      { "id": "clock", "who": "fei", "how": "moving", "text": "A clock did it. They took it out, after your master.", "tone": "an idea starting", "cue": "climbing" },
+      { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says the city had one dark minute, every year. For a test.", "tone": "thinking aloud", "cue": "climbing" },
+      { "id": "clock", "who": "fei", "how": "moving", "text": "A clock did it. They took it out when your master died.", "tone": "an idea starting", "cue": "climbing" },
       { "id": "stayed", "who": "tao", "how": "moving", "text": "You could have stayed with him.", "tone": "gentle", "hears": "near", "cue": "fei-out-of-hearing" },
       { "id": "window", "who": "yun", "how": "moving", "text": "He wants a window. They haven't got any.", "tone": "tired, stubborn", "hears": "near", "cue": "fei-out-of-hearing" }
     ] },
@@ -56,7 +56,7 @@
       { "id": "all", "who": "m13-valley", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "all together", "hears": "around", "cue": "last-bridge" }
     ] },
     { "id": "ten-past", "from": "8. Done", "hears": "near", "lines": [
-      { "id": "do", "who": "yun", "how": "moving", "text": "Do it. If it stops tonight, he'll know we've found Bo.", "tone": "forcing it out" },
+      { "id": "do", "who": "yun", "how": "moving", "text": "Do it. If Bo's lamp stops tonight, somebody up there will ask why.", "tone": "forcing it out" },
       { "id": "never", "who": "fei", "how": "moving", "text": "Till your brother's out. Then never again.", "tone": "ashamed" }
     ] },
     { "id": "bowls", "from": "What changes", "lines": [

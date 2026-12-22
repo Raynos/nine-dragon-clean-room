@@ -21,8 +21,8 @@ Nothing the player needs is only in Chinese.
 - **Uncle Shing's shows are in English.** They carry plot, and most of him. Only
   the city's 晚安 and the station announcements are Mandarin.
 - **Zhen's four calls in M6 are shouted in Chinese,** with the English big in
-  the middle of the picture, because the player has to act on it: 鑽！ UNDER,
-  定！ STILL, 聽！ LISTEN, 探！ REACH. In M18 she only shapes the words.
+  the middle of the picture, because the player has to act on it: 鑽！ SLIDE,
+  定！ STOP, 聽！ LISTEN, 探！ REACH. In M18 she only shapes the words.
 - **The Chinese in the mission files is the same as in the lists here.** A new
   sign, shout or name goes into the lists too.
 - **The last part of this page, *For the Chinese speaker,*** is the only list of
@@ -607,9 +607,9 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           | 電掣板逐街開燈。負責人： (?)   | midnight, then a street at a    |
 |           |                                | time, from the board. In        |
 |           |                                | charge: (left empty). An order  |
-| M19       | 在此之前，四間私室改接全城線。 | Until then, the four rooms go   |
-|           | 換新手柄，電力調低。辦妥 (?)   | on the city line. New handles.  |
-|           |                                | Keep them low. Done. An order   |
+| M19       | 在此之前，四間私室改接全城線， | Until then, the four rooms run  |
+|           | 電力調低。辦妥 (?)             | off the city line. Turn them    |
+|           |                                | down low. Done. An order        |
 | M19       | 第一條街：明早派人去接。 (?)   | First street: send someone to   |
 |           |                                | fetch them in the morning. A    |
 |           |                                | card on the spike, with no      |
@@ -662,11 +662,11 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M4        | 拜託，下一個就是我們。         | Please. We're next              |
 | M4        | 任濤！出來！                   | Ren Tao! Step out of there!     |
 | M4        | 我在上班。                     | I'm working                     |
-| M5        | 只准用橡膠彈！她的命令！       | Stoppers only! Her orders!      |
+| M5        | 只准用橡膠彈！她的命令！       | Rubber rounds only! Her orders! |
 |           |                                | Rubber bullets                  |
 | M5 to M20 | 晚安！                         | Goodnight! The whole city says  |
 |           |                                | it back to the screen           |
-| M6        | 鑽！ 定！ 聽！ 探！ (?)        | Under! Still! Listen! Reach!    |
+| M6        | 鑽！ 定！ 聽！ 探！ (?)        | Slide! Stop! Listen! Reach!     |
 |           |                                | One breath each                 |
 | M6        | 那就再來。快。                 | Again, then. Quickly            |
 | M6        | 誰銬住他，誰就先上去！全家一   | Whoever cuffs him goes up       |

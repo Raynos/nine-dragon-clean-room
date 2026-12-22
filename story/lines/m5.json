@@ -3,8 +3,8 @@
   "from": "missions/m01-m05.md, M5",
   "scenes": [
     { "id": "bridge", "from": "2. One gate", "hears": "around", "lines": [
-      { "id": "stoppers", "who": "m1-guard", "how": "shout", "han": "只准用橡膠彈！她的命令！", "text": "Stoppers only! Her orders!", "tone": "an order" },
-      { "id": "drones", "who": "fei", "how": "moving", "text": "My drones can take the lamp. Four seconds each. I've got three.", "tone": "tense, quick", "hears": "ear", "cue": "lamp-crosses" },
+      { "id": "stoppers", "who": "m1-guard", "how": "shout", "han": "只准用橡膠彈！她的命令！", "text": "Rubber rounds only! Her orders!", "tone": "an order" },
+      { "id": "drones", "who": "fei", "how": "moving", "text": "I can block that lamp. Three drones, four seconds each.", "tone": "tense, quick", "hears": "ear", "cue": "lamp-crosses" },
       { "id": "got", "who": "yun", "how": "moving", "text": "I've got it. Through.", "tone": "straining, glad", "hears": "near", "cue": "gate-too-heavy" }
     ] },
     { "id": "hall", "from": "", "lines": [
@@ -13,7 +13,7 @@
       { "id": "full", "sign": true, "text": "FULL" }
     ] },
     { "id": "wu-fight", "from": "The boss: Foreman Wu", "hears": "near", "lines": [
-      { "id": "start", "who": "foreman-wu", "how": "moving", "text": "It takes one to start one.", "tone": "teaching", "cue": "stage-1" },
+      { "id": "start", "who": "foreman-wu", "how": "moving", "text": "It takes a live one to start a dead one.", "tone": "teaching", "cue": "stage-1" },
       { "id": "heel", "who": "foreman-wu", "how": "moving", "text": "There. That heel's off the floor again.", "tone": "tutting", "cue": "stage-2" },
       { "id": "lean", "who": "foreman-wu", "how": "moving", "text": "Stand where it can't get you. Then lean.", "tone": "teaching", "cue": "stage-2-again" },
       { "id": "print", "who": "foreman-wu", "how": "moving", "text": "That's what they print. This is what goes in.", "tone": "bitter", "cue": "strip-seen" },

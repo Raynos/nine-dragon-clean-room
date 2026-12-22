@@ -13,7 +13,8 @@
       { "note": "The bottom, live. People look up from their bowls. In front, a girl of nine is holding up a card with her mother's whole name on it. An aunt stands behind her with a hand on each shoulder. She hasn't told her yet." },
       { "id": "card", "sign": true, "han": "關美蘭", "text": "KWAN MEI-LAN" },
       { "id": "on", "who": "kit", "how": "screen", "text": "Is it on?", "tone": "loud, close" },
-      { "id": "count", "who": "mrs-au", "how": "screen", "text": "Riverside, four thousand, six hundred and ninety-one. Nine dead. Three hundred more today.", "tone": "reading a list, steady" },
+      { "id": "count", "who": "mrs-au", "how": "screen", "text": "Riverside, four thousand, six hundred and ninety-one. Nine dead.", "tone": "reading a list, steady" },
+      { "id": "today", "who": "mrs-au", "how": "screen", "text": "Three hundred came down today.", "tone": "reading a list, steady" },
       { "id": "here", "who": "fei", "how": "screen", "text": "Nearly fourteen thousand here. Twenty-six thousand more in the dark.", "tone": "steady, for once" },
       { "note": "The street looks back with its arms folded. One woman walks up to the screen." },
       { "id": "teapot", "who": "m20-sister-above", "how": "shout", "han": "家裡的茶壺是誰打破的？", "text": "Who broke the teapot at home?", "tone": "testing her", "hears": "around" },
@@ -29,7 +30,7 @@
       { "id": "stopped", "who": "rail-king", "how": "moving", "text": "All stopped. Every one in a station.", "tone": "proud", "cue": "first-windows" },
       { "id": "tables", "who": "sung", "how": "moving", "text": "I've closed the tables. My mother never did.", "tone": "light, moved", "cue": "first-windows" },
       { "id": "temple", "who": "shek", "how": "moving", "text": "That's the last of the temple lamps. I did them myself.", "tone": "plain", "cue": "first-windows" },
-      { "id": "letter", "who": "yip", "how": "moving", "text": "The lamp girl told me. She gave him my letter.", "tone": "grave", "cue": "first-windows" },
+      { "id": "letter", "who": "yip", "how": "moving", "text": "The lamp girl told me. Zhen gave him my letter.", "tone": "grave", "cue": "first-windows" },
       { "id": "furnace", "who": "lo", "how": "moving", "text": "Furnace is down. Go on.", "tone": "gruff", "cue": "second-windows" },
       { "id": "hand", "who": "lin", "how": "moving", "text": "We're pumping by hand. Forty of them. Be quick.", "tone": "short of time", "cue": "second-windows" },
       { "id": "knots", "who": "sze", "how": "moving", "text": "Every knot on here. Lamps out.", "tone": "dry, pleased", "cue": "second-windows" },
@@ -37,7 +38,7 @@
       { "id": "flickering", "who": "m20-stair-woman", "how": "moving", "text": "We're flickering. They're not.", "tone": "to nobody", "hears": "near", "cue": "at-a-window" },
       { "id": "rich", "who": "mok", "how": "moving", "text": "My guards are dark. I can't order the rich.", "tone": "formal, tired", "cue": "last-flight" },
       { "id": "body", "who": "mok", "how": "moving", "text": "I've washed one body from that roof. I'd rather not again.", "tone": "grave", "cue": "last-flight" },
-      { "id": "keepers", "who": "foreman-wu", "how": "moving", "text": "The keepers will hold those three on the brake till morning.", "tone": "plain", "cue": "last-flight" },
+      { "id": "keepers", "who": "foreman-wu", "how": "moving", "text": "The keepers will hold the last three engines on the brake till morning.", "tone": "plain", "cue": "last-flight" },
       { "id": "night", "who": "foreman-wu", "how": "moving", "text": "So you've got all night. The people down there haven't.", "tone": "plain, and hard", "cue": "last-flight" }
     ] },
     { "id": "landings", "from": "D. The students", "hears": "near", "lines": [

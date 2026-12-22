@@ -4,7 +4,7 @@
   "steps": [
     { "id": "meter", "text": "Read the tower's meter in the switch hall", "goal": { "do": "go", "at": "switch-gallery" }, "from": "1. Unopened" },
     { "id": "gate", "text": "Get through the gate", "goal": { "do": "press", "at": "switch-gate", "ask": { "button": "interact", "how": "hold", "secs": 5 } }, "from": "2. One gate" },
-    { "id": "strip", "text": "Read the strip on the main cable", "goal": { "do": "beat", "foes": "foreman-wu" }, "from": "3. The hall" },
+    { "id": "strip", "text": "Get past Foreman Wu. Read the strip on the main cable", "goal": { "do": "beat", "foes": "foreman-wu" }, "from": "3. The hall" },
     { "id": "tunnel", "text": "Go home by the cable tunnel", "goal": { "do": "go", "at": "red-door-steps" }, "from": "5. The strip" },
     { "id": "roof", "text": "Go up to the roof. It's nearly nine", "goal": { "do": "talk", "to": "yun-parapet", "talk": "m5/sixth-window" }, "from": "7. The step" }
   ]

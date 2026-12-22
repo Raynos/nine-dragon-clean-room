@@ -4,7 +4,7 @@
   "from": "missions/m11-m15.md, M13, 6. Tea / The player picks",
   "hears": "near",
   "steps": [
-    { "id": "dark", "who": "tao", "text": "One night, dark. Then it lights everyone.", "tone": "asking, plainly" },
+    { "id": "dark", "who": "tao", "text": "One night, all dark. Then the old station lights everyone.", "tone": "asking, plainly" },
     { "id": "nothing", "who": "shing", "text": "For nothing?", "tone": "stopped short" },
     { "note": "It is the first thing he hasn't said yes to." },
     { "id": "lovely", "who": "shing", "text": "Lovely. Say when. And what can I send you? You've lost such a lot.", "tone": "all warmth again" },
@@ -19,5 +19,5 @@
     { "note": "Boots in the corridor. Tao opens the window. Shing finds him Kang's umbrella, and gives it to him handle first." },
     { "id": "umbrella", "who": "shing", "text": "Your umbrella, Tao. Look at that rain.", "tone": "anxious for him" }
   ],
-  "skip": "Out of the window."
+  "skip": "Get out by the window."
 }

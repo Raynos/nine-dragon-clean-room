@@ -9,5 +9,5 @@
     { "id": "what", "who": "kit", "text": "No. What is it?", "tone": "hungry, suspicious" },
     { "id": "child", "who": "m12-old-woman", "text": "Soup. Sit down, child.", "tone": "kind" }
   ],
-  "skip": "She thinks you're company. Get past her."
+  "skip": "Get past Captain Yip. She thinks the company sent you."
 }

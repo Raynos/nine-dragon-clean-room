@@ -9,7 +9,7 @@
     { "id": "stair", "who": "zhen", "text": "And one stair. Ten thousand more up it, by noon.", "tone": "the same" },
     { "id": "there", "who": "tao", "text": "There are twenty-six thousand down there.", "tone": "plain" },
     { "id": "know", "who": "zhen", "text": "I know how many there are.", "tone": "the first crack" },
-    { "id": "pull", "who": "zhen", "text": "Pull that, and those three stop. It takes one to start one.", "tone": "explaining it" },
+    { "id": "pull", "who": "zhen", "text": "Pull that, and those three stop. It takes a live one to start a dead one.", "tone": "explaining it" },
     { "id": "ten", "who": "foreman-wu", "text": "Ten on the dial, miss. You only need six.", "tone": "certain", "hears": "ear" },
     { "note": "She looks at the drone. She believes Wu. She has one doubt left." },
     { "id": "look", "who": "zhen", "text": "They laughed at him. They'll never do it. Look.", "tone": "bitter, for her father" },

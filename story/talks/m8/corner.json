@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "id": "carry", "who": "shek", "text": "He isn't in it. Carry it as if he is.", "tone": "low, giving the work" },
-    { "id": "short", "who": "yun", "text": "A hundred and twenty. It's sixty short.", "tone": "knowing his weight" },
+    { "id": "short", "who": "yun", "text": "A hundred and twenty kilos. It's sixty short.", "tone": "knowing his weight" },
     { "id": "ground", "who": "shek", "text": "It doesn't touch the ground before the wall.", "tone": "a rule" },
     { "id": "runs", "who": "rail-king", "text": "Nothing runs until he's in. I've stopped the lot.", "tone": "rough, grieving" }
   ],

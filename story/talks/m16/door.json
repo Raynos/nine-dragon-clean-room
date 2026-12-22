@@ -11,7 +11,7 @@
     { "id": "behind", "who": "tao", "text": "What's behind the door?", "tone": "plain" },
     { "id": "air", "who": "zhen", "text": "The air. Everyone's, top and bottom. One spark and it's gone.", "tone": "certain, reciting it" },
     { "id": "looked", "who": "tao", "text": "Have you looked?", "tone": "quiet" },
-    { "id": "book", "who": "zhen", "text": "I read the book every week.", "tone": "stiff" },
+    { "id": "book", "who": "zhen", "text": "I read their log every week.", "tone": "stiff" },
     { "note": "She draws." }
   ],
   "skip": "Get through the door."

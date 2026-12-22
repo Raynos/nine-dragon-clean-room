@@ -12,7 +12,7 @@
     { "id": "moved", "who": "wen", "text": "It moved, that night. I had my hand on it.", "tone": "what he has carried" },
     { "note": "He takes off his hat." },
     { "id": "mad", "who": "tao", "text": "He wasn't mad.", "tone": "hardly out loud" },
-    { "id": "catch", "who": "wen", "text": "No. She can carry the city. What she can't do is catch it.", "tone": "certain" },
+    { "id": "catch", "who": "wen", "text": "No. She can carry the city. But she has to start with nothing on her.", "tone": "certain" },
     { "id": "everyone", "who": "fei", "text": "I could tell everyone. Every screen. All off, one night.", "tone": "small, offering" },
     { "note": "At the far side." },
     { "id": "believed", "who": "yun", "text": "They believed your lamps.", "tone": "cold" }

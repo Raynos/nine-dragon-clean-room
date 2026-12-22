@@ -250,8 +250,8 @@ minutes.
 
 **Why the last three engines can't be started again.** An engine that size can't
 start itself. It needs a push down the line from one that is already running.
-*It takes one to start one.* When the last one stops, there is nothing left to
-push with. The station needs no push. It has the river.
+*It takes a live one to start a dead one.* When the last one stops, there is
+nothing left to push with. The station needs no push. It has the river.
 
 **But a big wheel doesn't stop at once.** Cut off from the line, an engine
 coasts for about twenty seconds. If the lever comes back up inside that, it
@@ -327,10 +327,11 @@ until the engineers handed it over, a street at a time. It would have worked.
 |                          |                 | fan."                           |
 | Screens have batteries   | M9, the         | Every lamp goes out. The screen |
 |                          | blackout        | doesn't                         |
-| It takes one to start    | M5, Wu's hall   | Wu wakes a dead row off a live  |
-| one                      |                 | one, and says it                |
-| Carry, not catch         | M12, by the     | "She can carry the city. What   |
-|                          | cable           | she can't do is catch it."      |
+| It takes a live one to   | M5, Wu's hall   | Wu wakes a dead row off a live  |
+| start a dead one         |                 | one, and says it                |
+| Carry, not catch         | M12, by the     | "She can carry the city. But    |
+|                          | cable           | she has to start with nothing   |
+|                          |                 | on her."                        |
 | Five seconds             | M12, the old    | The player holds the handle     |
 |                          | board           | down, and counts                |
 | Nobody can cut you off   | M12, the old    | "Let them count it. They can't  |
@@ -455,7 +456,7 @@ as they ran. *One picture, and the player understands the whole trick.*
 |               |        | beds                     | 26,300                   |
 
 - **Rain's ward is part of Riverside.** Its two hundred have floor 41 almost to
-  themselves. "Forty-one is ours."
+  themselves. "Floor forty-one is ours."
 - **On M9's night three floors light: 41, 42 and 43.** Three or four more light
   each night after. By M16 it is lit to 61. Floors 62 to 70 are furnished and
   dark.
@@ -1143,8 +1144,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **2. One gate** (4.23). The Spear is a gate contractor: grey coat, a number, a
   net on his belt. "Hired blades" are kept for M15.
 - **2. One gate** (4.24). Marksmen and gun drones fire **stoppers,** hard
-  rubber, to put a man down for arrest. A guard says so: "Stoppers only. Her
-  orders." From M15 the hired men use the real thing, and the sound is
+  rubber, to put a man down for arrest. A guard says so: "Rubber rounds
+  only! Her orders!" From M15 the hired men use the real thing, and the sound is
   different.
 - **3. The hall** (4.25). Wu points at a second pair, by the wall: "Those were
   the last inspector's. He walked home." It's a joke with a warning in it.
@@ -1152,7 +1153,7 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   comes off the main cable itself. "That's what they print. This is what goes
   in."
 - **6. Slow with the lights** (1.35). Waking the hall, Wu can't start a dead row
-  until she joins it to a live one. "It takes one to start one."
+  until she joins it to a live one. "It takes a live one to start a dead one."
 - **7. The step** (3.7). Kang has noticed one man only: "The gentleman with the
   birdcage, sir. He went up on Tuesday as well."
 - **9. Nine o'clock** (1.6). Ten thousand squares, the bottom forty floors of
@@ -1265,8 +1266,9 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 
 ### M10
 
-- **Talk 10.1** (9.20). Lo: "I gave her my word. No swords in the street. She
-  gave me hers." One line, and it's the deal every boss made after the fires.
+- **Talk 10.1** (9.20). Lo: "I promised her: no swords in the street. She
+  made me a promise back." One line, and it's the deal every boss made after the
+  fires.
 - **4. The yard** (5.31). There are two doors. This one lets out machines.
   Behind it the pump tunnel has its own steel door to the streets, bolted on
   this side. The people are at the far end, in front of a door marked TO THE
@@ -1349,9 +1351,9 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   sitting up with a sock and a needle. She looks at Yun. She moves over.
 - **7. One lamp** (6.19). Yip already has a book for every street. Fei only
   photographs the pages. Twelve lines have no tick.
-- **8. The cable** (1.32, 1.33). "They can carry the city. They can't catch it."
-  Each district has one big handle. The lamps are how you know that somebody has
-  pulled it.
+- **8. The cable** (1.32, 1.33). She can carry the city, but she has to start
+  with nothing on her. Each district has one big handle. The lamps are how you
+  know that somebody has pulled it.
 - **8. The cable** (1.34). The station's own streets hang off the wheels by
   hand-laid wire. They don't count against it.
 - **8. The cable** (1.37, 6.23). Wen puts Tao's hand on the old board. "Older
@@ -1704,8 +1706,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **4, talk E** (1.36, 8.24). Two doubts, answered one at a time. *Will it
   hold?* Wu, by drone: "Ten on the dial, miss. You only need six." *Will they do
   it?* The towers go dark.
-- **4, talk E** (1.35). "It takes one to start one. When those stop, there's
-  nothing to start them with." It was planted in M5.
+- **4, talk E** (1.35). "Pull that, and those three stop. It takes a live one to
+  start a dead one." It was planted in M5.
 - **5. The paper** (8.22). The drum stopped because it jammed. It's still wound.
   In step 8 the live pen pulls free at the first touch, and the drum turns.
 - **5. The paper** (8.23). The labels: POWER TO THE CITY, FROM THE ENGINES.

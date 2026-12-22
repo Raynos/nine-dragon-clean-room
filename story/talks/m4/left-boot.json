@@ -6,7 +6,7 @@
   "steps": [
     { "id": "boot", "who": "madam-rain", "text": "Your left boot leaks.", "tone": "from no direction, dry" },
     { "id": "thank", "who": "madam-rain", "text": "You took the fight off my stairs. Thank you.", "tone": "a nod in the voice", "if": { "chose": [ "m4", "stair", "kept" ] } },
-    { "id": "lost", "who": "madam-rain", "text": "You fought on my stairs. They've lost their places.", "tone": "cold", "if": { "chose": [ "m4", "stair", "lost" ] } },
+    { "id": "lost", "who": "madam-rain", "text": "You fought on my stairs. The whole queue has lost its place.", "tone": "cold", "if": { "chose": [ "m4", "stair", "lost" ] } },
     { "id": "bo", "who": "tao", "text": "A boy called Bo. He's ten.", "tone": "plain" },
     { "id": "forty", "who": "madam-rain", "text": "Floor forty, sixth window. He had a blue door before.", "tone": "from memory, at once" },
     { "id": "seen", "who": "tao", "text": "Has anyone seen him there?", "tone": "pressing" },
@@ -14,5 +14,5 @@
     { "id": "wont", "who": "madam-rain", "text": "You won't ask it, Mr Ren.", "tone": "certain" },
     { "note": "A step in the water, behind him." }
   ],
-  "skip": "Find her. Look down."
+  "skip": "Find Madam Rain. Look down."
 }

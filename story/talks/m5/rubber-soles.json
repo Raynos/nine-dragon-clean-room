@@ -8,5 +8,5 @@
     { "id": "meter", "who": "tao", "text": "I only want to read a meter.", "tone": "mild" },
     { "id": "boots", "who": "foreman-wu", "text": "So did the last inspector. Those are his boots.", "tone": "dry" }
   ],
-  "skip": "Read the strip on the main cable."
+  "skip": "Get past Foreman Wu. Read the strip on the main cable."
 }

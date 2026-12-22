@@ -12,5 +12,5 @@
     { "note": "They both look up. There is nobody on the path. High above them, a saw starts." },
     { "id": "go", "who": "sze", "text": "He was told to cut if it emptied. Go. Under the houses. Go!", "tone": "an order" }
   ],
-  "skip": "The path is empty, so he's cutting. Go under the houses. Stop the saw."
+  "skip": "Stop the saw! Go under the houses."
 }

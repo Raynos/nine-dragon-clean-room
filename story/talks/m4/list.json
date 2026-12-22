@@ -5,11 +5,11 @@
   "hears": "near",
   "steps": [
     { "id": "still", "who": "madam-rain", "text": "You stood still. That's Kang.", "tone": "grudging" },
-    { "id": "lungs", "who": "madam-rain", "text": "Forty-one is ours. Bad lungs first, then the babies, and me last.", "tone": "reciting" },
+    { "id": "lungs", "who": "madam-rain", "text": "Floor forty-one is ours. Bad lungs first, then the babies, and me last.", "tone": "reciting" },
     { "id": "look", "who": "madam-rain", "text": "Go and look, then. Quietly.", "tone": "giving way" },
     { "id": "all", "who": "tao", "text": "I need all nine thousand.", "tone": "quiet, stubborn" },
     { "note": "She takes a small songbook out of her sleeve. It is a funeral song. Every family is one line of it." },
-    { "id": "sing", "who": "madam-rain", "text": "Six of us hold it between us. It takes three nights to sing.", "tone": "solemn" }
+    { "id": "sing", "who": "madam-rain", "text": "Every family is a line. Six of us hold it. It takes three nights to sing.", "tone": "solemn" }
   ],
   "skip": "Everyone has a window in the tower."
 }

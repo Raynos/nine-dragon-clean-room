@@ -4,7 +4,7 @@
   "from": "missions/m11-m15.md, M11, 4. The drop",
   "hears": "near",
   "steps": [
-    { "id": "head", "who": "yun", "text": "Mind your head! She's all right. She's had her eyes shut since the top.", "tone": "loud, glad to see him" },
+    { "id": "head", "who": "yun", "text": "Mind your head! Fei's all right. She's had her eyes shut since the top.", "tone": "loud, glad to see him" },
     { "id": "down", "who": "fei", "text": "Are we down?", "tone": "eyes shut" },
     { "id": "up", "who": "yun", "text": "Nearly. Tao, up's no good. Ten minutes each, that's a day and a half.", "tone": "quick, a sum" },
     { "note": "Tao drops a burning rag. It falls, slows, and comes back up past his face." },

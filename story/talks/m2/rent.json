@@ -10,7 +10,7 @@
     { "id": "moved", "who": "tao", "text": "They moved to the tower.", "tone": "flat" },
     { "id": "argue", "who": "fong", "text": "People who move still argue about the bill. Not one has.", "tone": "sharp" },
     { "id": "tailor", "who": "fong", "text": "There's a tailor's bag in the railway's lost property. He was mine.", "tone": "careless, on purpose" },
-    { "id": "want", "who": "fong", "text": "I want my rent. It'll be in there.", "tone": "final" }
+    { "id": "want", "who": "fong", "text": "I want my rent. If he left it, it's in that bag.", "tone": "final" }
   ],
   "skip": "Get the tailor's bag off the 6:10 train."
 }

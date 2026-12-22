@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "id": "gun", "who": "yip", "text": "One man with a gun in the wheel hall, and it's over.", "tone": "flat, what she has lived with" },
-    { "id": "nearly", "who": "tao", "text": "She nearly said goodnight.", "tone": "shaken" },
+    { "id": "nearly", "who": "tao", "text": "Kit nearly said goodnight.", "tone": "shaken" },
     { "id": "first", "who": "yip", "text": "They all do, the first time.", "tone": "softer" },
     { "note": "The queue is coming in. Mrs Au stops dead in front of the old woman." },
     { "id": "twelve", "who": "mrs-au", "text": "You're on floor twelve! I wave at your curtains.", "tone": "astonished" },
@@ -15,7 +15,7 @@
     { "id": "list", "who": "mrs-au", "text": "They're on my list.", "tone": "harder" },
     { "note": "Somebody moves along a bench." },
     { "id": "streets", "who": "wen", "text": "There'll be whole streets behind you, and that stair's flooded.", "tone": "practical" },
-    { "id": "gate", "who": "wen", "text": "The gate wants two people who can climb. We're all past seventy.", "tone": "regretful" }
+    { "id": "gate", "who": "wen", "text": "The water gate wants two people who can climb. We're all past seventy.", "tone": "regretful" }
   ],
   "skip": "Open the water gate, high over the wheels. It'll pump the stair dry."
 }

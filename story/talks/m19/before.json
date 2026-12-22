@@ -7,9 +7,9 @@
     { "note": "She finishes her tea first." },
     { "id": "tank", "who": "fong", "text": "Mind the tank, dear. It's paid for this time.", "tone": "gracious" },
     { "id": "open", "who": "tao", "text": "Turn it all off. Open the gates.", "tone": "hard" },
-    { "id": "offering", "who": "fong", "text": "He offered me for ever. What are you offering?", "tone": "reasonable" },
+    { "id": "offering", "who": "fong", "text": "Shing offered me for ever. What are you offering?", "tone": "reasonable" },
     { "id": "free", "who": "tao", "text": "It'll be free.", "tone": "plain" },
     { "id": "wrong", "who": "fong", "text": "That's what's wrong with it.", "tone": "sure of it" }
   ],
-  "skip": "Get past Mrs Fong. The valves are behind her."
+  "skip": "Get past Mrs Fong. Open the six valves behind her."
 }

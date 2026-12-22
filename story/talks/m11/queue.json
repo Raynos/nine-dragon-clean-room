@@ -19,5 +19,5 @@
     { "id": "tao", "who": "tao", "text": "Ren Tao.", "tone": "flat" },
     { "id": "know", "who": "mrs-au", "text": "I know. You kept them off our stairs.", "tone": "not looking up from her list", "if": { "chose": [ "m4", "stair", "kept" ] } }
   ],
-  "skip": "There's air under the pump pit. Open the hatch."
+  "skip": "Open the hatch in the pump pit. There's air under it."
 }

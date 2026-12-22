@@ -4,12 +4,12 @@
   "steps": [
     { "id": "ride", "text": "Ride down to the river streets", "goal": { "do": "ride", "on": "coffin-sledge" }, "from": "The play" },
     { "id": "stair", "text": "Get down the last stair", "goal": { "do": "beat", "foes": "sung-collectors" }, "from": "The play" },
-    { "id": "cup", "text": "How many are left over?", "goal": { "do": "play", "what": "m9-cup" }, "from": "The play" },
-    { "id": "handle", "text": "Win the handle", "goal": { "do": "play", "what": "m9-first-bet" }, "from": "The play" },
+    { "id": "cup", "text": "Count the buttons. They go in fours. How many are left over?", "goal": { "do": "play", "what": "m9-cup" }, "from": "The play" },
+    { "id": "handle", "text": "Win the handle to the stair gate", "goal": { "do": "play", "what": "m9-first-bet" }, "from": "The play" },
     { "id": "himself", "text": "Win yourself back", "goal": { "do": "play", "what": "m9-second-bet" }, "from": "The play" },
     { "id": "take", "text": "Take the handle", "goal": { "do": "talk", "to": "sung-table", "talk": "m9/house-pays" }, "gives": "gate-handle", "from": "The play" },
-    { "id": "out", "text": "Get them out", "goal": { "do": "play", "what": "m9-winding-gate" }, "takes": "gate-handle", "from": "The play" },
-    { "id": "leave", "text": "Leave", "goal": { "do": "go", "at": "sung-balcony" }, "from": "The play" }
+    { "id": "out", "text": "Open the stair gate. Get them out", "goal": { "do": "play", "what": "m9-winding-gate" }, "takes": "gate-handle", "from": "The play" },
+    { "id": "leave", "text": "Go out on the balcony", "goal": { "do": "go", "at": "sung-balcony" }, "from": "The play" }
   ],
   "marks": [ { "id": "family", "options": [ "home", "tables" ], "by": "what he tells the family of five, in the talk m9/family" } ]
 }

@@ -19,5 +19,5 @@
     { "id": "behind", "who": "tao", "text": "You think she cut him from behind.", "tone": "low" },
     { "id": "ask", "who": "mok", "text": "I wasn't there. Ask her.", "tone": "honest" }
   ],
-  "skip": "Tonight. The New Tower, before nine."
+  "skip": "Get to the New Tower before nine tonight."
 }

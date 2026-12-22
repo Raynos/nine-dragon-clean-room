@@ -14,5 +14,5 @@
     { "note": "She stands up with her, and stops. She is lighter than she was." },
     { "id": "eat", "who": "yun", "text": "Did they give you anything to eat?", "tone": "worried, forgetting to be angry" }
   ],
-  "skip": "General Mok has the key. Go to the pool."
+  "skip": "Go to the pool. General Mok has the key."
 }

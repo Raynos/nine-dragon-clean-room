@@ -515,7 +515,7 @@ way her streets go dark with the rest. If she lives, she sells lamps after M20.
 | M4     | "Nobody gets left inside at closing"       | M6, M11          |
 | M4     | Kang misses the end of the show            | M8, Tao sees it  |
 | M5     | The lamp at ten past nine                  | M12, M16, M18    |
-| M5     | "It takes one to start one"                | M20              |
+| M5     | "It takes a live one to start a dead one"  | M20              |
 | M6     | Zhen's left hand, one second late          | M20, the choice  |
 | M6     | "Is it nice up there?" "I'm told."         | M10, M18         |
 | M9     | A great storm is forecast. The storm doors | M19              |

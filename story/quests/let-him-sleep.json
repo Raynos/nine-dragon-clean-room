@@ -2,7 +2,7 @@
   "id": "let-him-sleep", "kind": "side", "name": "Let Him Sleep", "level": 16, "place": "rich-tower-face",
   "opens": { "past": [ "m16", "ridge" ] }, "until": { "done": "m16" },
   "steps": [
-    { "id": "window", "text": "A small window opens a hand's width", "goal": { "do": "talk", "to": "mui-window", "talk": "let-him-sleep/window" }, "from": "The window" },
+    { "id": "window", "text": "See who is calling from the small window", "goal": { "do": "talk", "to": "mui-window", "talk": "let-him-sleep/window" }, "from": "The window" },
     { "id": "flat", "text": "Get into the flat and unlock the nanny's door. Don't be seen", "goal": { "do": "use", "at": "nanny-door", "verb": "Turn the key" }, "from": "The window" },
     { "id": "room", "text": "", "goal": { "do": "talk", "to": "mui-room", "talk": "let-him-sleep/her-room" }, "shown": false, "from": "Inside" },
     { "id": "bag", "text": "", "goal": { "do": "look", "at": "packed-bag" }, "shown": false, "from": "The nursery" },

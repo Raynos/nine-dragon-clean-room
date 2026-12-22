@@ -911,6 +911,8 @@ round the wall.
 
 ### 1. The queue
 
+*Goal:* Ask Keeper Yee about the voice in the net.
+
 > **Keeper Yee:** Nine homes were robbed. Now the goddess tells them where to
 > look.
 >
@@ -935,6 +937,8 @@ People at the front pray upwards. Captions, as Tao walks past:
 > **The net:** Take her to the clinic. Don't ask me that.
 
 ### 2. The climb
+
+*Goal:* Climb the well and see who's in the net.
 
 Five floors of window cages round the well. Through the bars, things have come
 home: a radio with a knot of aerial wire still on it, a clock on a wet string.
@@ -973,6 +977,8 @@ Eleven of the dates have a line through them. One of the others is today's.
 box."
 
 ### 4. The man in the good coat
+
+*Goal:* Keep them off the net. Seven men want the red box.
 
 Below, the queue has opened. He stands in the gap with his face turned up.
 Captions:
@@ -1056,6 +1062,8 @@ leans from a window with his hands held up to show they're empty.
 
 > **Choi,** *through the funnel:* The goddess is tired. Come back tomorrow.
 
+*Goal:* Go down and tell Keeper Yee.
+
 At the foot of the well Keeper Yee is sweeping up. There is blood on the steps,
 and the good coat is hanging on a nail.
 
@@ -1112,6 +1120,8 @@ gone up.
 
 ### 1. The shop
 
+*Goal:* Get your umbrella mended at Auntie Kiu's.
+
 One rib of Tao's umbrella is bent. That's why he is here.
 
 > **Kiu:** New feet. And a nail in your left boot.
@@ -1129,6 +1139,8 @@ One rib of Tao's umbrella is bent. That's why he is here.
 *If skipped:* "Sit by the door with Auntie Kiu. Listen for Mr Lau."
 
 ### 2. Listening
+
+*Goal:* Listen for Mr Lau.
 
 The player sits. Under the cloth, only shoes go by. Kiu names each one without
 lifting her head from the umbrella. Captions:
@@ -1203,6 +1215,8 @@ No music, no crash of sound. Only the bulb, ticking.
 > **Wah:** My own shoes wore through. His were my size.
 
 *If skipped:* "It's the caretaker, in the neighbours' shoes. Follow him down."
+
+*Goal:* Follow him down.
 
 The bulb goes out, and for the first time it isn't frightening. He starts down
 ahead of you, in the dark, without the drag. On the third stair he stops anyway,
@@ -1309,6 +1323,8 @@ and this tower is the way up.
 
 ### 1. The window
 
+*Goal:* See who is calling from the small window.
+
 Tao is crossing the face of the tower on the window cleaners' rail. A small
 window opens a hand's width, and stops at its catch.
 
@@ -1325,6 +1341,8 @@ window opens a hand's width, and stops at its catch.
 > **Mui:** My daughter was in it, behind the soup. Somebody's cut her hair.
 
 *If skipped:* "Get into the flat and unlock the nanny's door. Don't be seen."
+
+*Goal:* Get into the flat and unlock the nanny's door. Don't be seen.
 
 ### 2. Inside
 

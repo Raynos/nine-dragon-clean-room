@@ -8,5 +8,5 @@
     { "id": "opened", "who": "tao", "text": "She opened every door in that tower.", "tone": "trying" },
     { "id": "late", "who": "yun", "text": "Ten months late. Don't bring her down to me.", "tone": "hard, tired" }
   ],
-  "skip": "Up the tower. The whole city has to be off."
+  "skip": "Climb the tower. The whole city has to be off."
 }

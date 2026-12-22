@@ -23,5 +23,5 @@
     { "id": "back", "who": "lin", "text": "Tell them the power's back.", "tone": "brisk" },
     { "id": "did", "who": "ping", "text": "I did.", "tone": "wondering at it" }
   ],
-  "skip": "The twelfth climber is the nurse. Go to the ward."
+  "skip": "Go to the ward. The twelfth climber is the nurse."
 }

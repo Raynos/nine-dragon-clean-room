@@ -10,7 +10,7 @@
     { "id": "slip", "who": "yun", "text": "Mum. And Bo, he's ten. They're fine. They left the slip.", "tone": "bright, sure" },
     { "note": "It is the company's, printed. The escort tucked it into the hinge. She keeps it under the tape on her wrist." },
     { "id": "up", "who": "tao", "text": "You've been up.", "tone": "seeing it" },
-    { "id": "three", "who": "yun", "text": "Three times. It's all glass, and the general's men have the inside key.", "tone": "dry" },
+    { "id": "three", "who": "yun", "text": "Three times. It's all glass, and General Mok's men have the inside key.", "tone": "dry" },
     { "id": "wave", "who": "yun", "text": "So I wave. He never waves back. He'll be reading.", "tone": "fond, making light of it" }
   ],
   "skip": "Look through the slit in the wall."

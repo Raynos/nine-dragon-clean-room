@@ -3,7 +3,7 @@
   "opens": { "done": "m19" },
   "steps": [
     { "id": "street", "text": "Get the street to switch off. The station can only start in the dark", "goal": { "do": "play", "what": "m20-the-click" }, "from": "1. Nobody believes a screen" },
-    { "id": "tower", "text": "Up the tower. The whole city has to be off", "goal": { "do": "talk", "to": "zhen-tower-roof", "talk": "m20/roof" }, "from": "2. The click" },
+    { "id": "tower", "text": "Climb the tower. The whole city has to be off", "goal": { "do": "talk", "to": "zhen-tower-roof", "talk": "m20/roof" }, "from": "2. The click" },
     { "id": "lamp", "text": "Turn off the last lamp", "goal": { "do": "press", "at": "switch-house-lamp", "ask": { "button": "interact", "how": "click" } }, "from": "4. The four towers" },
     { "id": "paper", "text": "", "goal": { "do": "play", "what": "m20-the-paper" }, "shown": false, "from": "C10. Both hands" },
     { "id": "duel", "text": "", "goal": { "do": "beat", "foes": "zhen-both-hands" }, "shown": false, "from": "3. The boss: fight five" },

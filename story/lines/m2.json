@@ -5,7 +5,7 @@
     { "id": "wall", "from": "1. The wall", "hears": "near", "lines": [
       { "id": "kilos", "who": "yun", "how": "moving", "text": "Seventy-one kilos. Seventy-three with the sword.", "tone": "cheerful, not out of breath" },
       { "id": "legs", "who": "yun", "how": "moving", "text": "You throw the hook. I'll be the legs.", "tone": "brisk" },
-      { "id": "left", "who": "yun", "how": "moving", "text": "You left the night after. Where to?", "tone": "asking lightly" },
+      { "id": "left", "who": "yun", "how": "moving", "text": "You left the night after he died. Where to?", "tone": "asking lightly" },
       { "id": "trains", "who": "tao", "how": "moving", "text": "The water trains. Loading.", "tone": "short" },
       { "id": "back", "who": "yun", "how": "moving", "text": "So why come back?", "tone": "curious" },
       { "id": "street", "who": "tao", "how": "moving", "text": "Someone said a street had shut.", "tone": "flat" }

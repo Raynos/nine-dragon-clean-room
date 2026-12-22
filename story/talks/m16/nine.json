@@ -8,7 +8,7 @@
     { "note": "Nine. Dark, top to bottom." },
     { "id": "where", "who": "tao", "text": "Where are Yun and Fei?", "tone": "hard to ask" },
     { "id": "mok", "who": "zhen", "text": "With General Mok. They've eaten. I asked.", "tone": "sure she did right" },
-    { "id": "paper", "who": "zhen", "text": "They're on the company's paper. He can't let them go on my word.", "tone": "unhappy" },
+    { "id": "paper", "who": "zhen", "text": "The company signed for them. My word won't get them out.", "tone": "unhappy" },
     { "id": "sunrise", "who": "zhen", "text": "At sunrise they go to Shing's men.", "tone": "ashamed", "quiet": 3 },
     { "note": "Ten past. Nothing. She leans forward a little." },
     { "id": "always", "who": "zhen", "text": "He's always up by ten past.", "tone": "fond, waiting", "quiet": 3 },
@@ -22,5 +22,5 @@
     { "note": "He puts his hat on." },
     { "id": "once", "who": "zhen", "text": "Mok only cuts once. Don't go first.", "tone": "a warning, all she can give him" }
   ],
-  "skip": "Yun and Fei have until sunrise. Climb."
+  "skip": "Climb to the cells. Yun and Fei have until sunrise."
 }

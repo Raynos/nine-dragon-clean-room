@@ -10,5 +10,5 @@
     { "note": "She tips her head at the top of the cliff." },
     { "id": "saw", "who": "sze", "text": "He's got a saw, and he's watching this path. You pass, he cuts.", "tone": "quiet, so it doesn't carry" }
   ],
-  "skip": "If you pass her, the company cuts the village loose. Beat Old Sze."
+  "skip": "Beat Old Sze. Don't go past her, or the company cuts the ropes."
 }

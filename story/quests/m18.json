@@ -2,7 +2,7 @@
   "id": "m18", "kind": "main", "name": "Quiet", "level": 18, "place": "new-tower",
   "opens": { "done": "m17" },
   "steps": [
-    { "id": "forty", "text": "Floor forty. Sixth door", "goal": { "do": "play", "what": "m18-quiet-tower" }, "from": "2. Forty floors" },
-    { "id": "home", "text": "Go home. She'll come when she's finished", "goal": { "do": "go", "at": "red-door-frame" }, "from": "7. The next one" }
+    { "id": "forty", "text": "Go up to floor forty. Sixth door", "goal": { "do": "play", "what": "m18-quiet-tower" }, "from": "2. Forty floors" },
+    { "id": "home", "text": "Go home. Zhen will come when she's finished", "goal": { "do": "go", "at": "red-door-frame" }, "from": "7. The next one" }
   ]
 }

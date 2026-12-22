@@ -12,5 +12,5 @@
     { "note": "It is very quiet. Not one door has opened. Tao looks at her." },
     { "id": "dont", "who": "zhen", "text": "Don't.", "tone": "whispered, pleading" }
   ],
-  "skip": "Floor forty. Sixth door."
+  "skip": "Go up to floor forty. Sixth door."
 }

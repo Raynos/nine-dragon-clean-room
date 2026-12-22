@@ -9,11 +9,11 @@
     { "id": "burning", "who": "yun", "text": "What's that burning for, at breakfast?", "tone": "squinting at it" },
     { "id": "beach", "who": "tao", "text": "A beach. I put it out last night.", "tone": "dry" },
     { "id": "and", "who": "yun", "text": "And?", "tone": "waiting" },
-    { "id": "them", "who": "tao", "text": "It has to be them.", "tone": "what he has learned" },
+    { "id": "them", "who": "tao", "text": "They have to put it out themselves.", "tone": "what he has learned" },
     { "note": "Ho has brought Fei her phone, in a paper bag with a number on it. She turns it on." },
     { "id": "thumb", "who": "fei", "text": "I could put Bo's lamp back on. One thumb.", "tone": "offering, ashamed" },
     { "id": "off", "who": "tao", "text": "She saw it stay off. If it's dark tonight, she'll knock.", "tone": "heavy" },
     { "id": "leave", "who": "yun", "text": "Leave it off.", "tone": "hard for her, decided" }
   ],
-  "skip": "Tonight. The New Tower, before nine."
+  "skip": "Get to the New Tower before nine tonight."
 }

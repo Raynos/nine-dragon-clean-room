@@ -9,7 +9,7 @@
     { "id": "wired", "who": "yun", "text": "You wired that tower, Fei. Get us in.", "tone": "an appeal" },
     { "id": "lamps", "who": "fei", "text": "I wired the lamps. The locks aren't mine.", "tone": "quick, dodging" },
     { "note": "Fifty metres from the glass, two company watchers close on the drone. A small flash." },
-    { "id": "five", "who": "fei", "text": "That was five. That's a month's rent.", "tone": "sore" },
+    { "id": "five", "who": "fei", "text": "That was drone five. That's a month's rent.", "tone": "sore" },
     { "id": "electricity", "who": "fong", "text": "Then go and see how much electricity they're using.", "tone": "the practical answer" },
     { "id": "wu", "who": "fei", "text": "I can get you inside the switch hall. Wu's still on duty.", "tone": "making up for it" },
     { "note": "Kang has come up two flights to put something on the table. A pair of rubber boots, plain, black, very old and very clean." },

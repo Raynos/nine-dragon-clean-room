@@ -4,7 +4,7 @@
   "scenes": [
     { "id": "guards", "from": "8.1. The corner", "hears": "around", "lines": [
       { "id": "fifty", "who": "m8-officer", "how": "moving", "han": "同一個地方不准超過五十人！", "text": "No more than fifty in one place!", "tone": "through a loudhailer", "cue": "line-of-guards" },
-      { "id": "one", "who": "shek", "how": "moving", "text": "There's one. The rest of us are with him.", "tone": "mild, not stopping", "cue": "line-of-guards" }
+      { "id": "one", "who": "shek", "how": "moving", "text": "There's only one. The rest of us are seeing him home.", "tone": "mild, not stopping", "cue": "line-of-guards" }
     ] },
     { "id": "show", "from": "8.3. The show / 3. The show", "hears": "around", "lines": [
       { "id": "front", "who": "leading-lady", "how": "moving", "text": "Front row's his. You sit next to it.", "tone": "brisk, gentle", "hears": "near", "cue": "before" },
