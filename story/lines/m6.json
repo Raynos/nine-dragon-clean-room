@@ -59,7 +59,7 @@
       { "id": "left", "who": "zhen", "how": "moving", "text": "You still go left.", "tone": "almost smiling" },
       { "id": "open", "who": "tao", "how": "moving", "text": "You still leave it open.", "tone": "the same" },
       { "note": "Then the first floor goes." },
-      { "id": "three", "who": "kang", "how": "moving", "text": "Three short. The boy, his sister, and you, sir.", "tone": "calm, exact, up the well" }
+      { "id": "three", "who": "kang", "how": "moving", "text": "Three short. The boy, his sister, and you, sir.", "tone": "calm, exact, up the well", "cue": "three-short" }
     ] },
     { "id": "kang", "from": "C8. Kang", "hears": "near", "film": "c08", "lines": [
       { "id": "late", "who": "kang", "how": "scene", "text": "You're late, sir. That's everybody.", "tone": "strained, perfectly polite" }
