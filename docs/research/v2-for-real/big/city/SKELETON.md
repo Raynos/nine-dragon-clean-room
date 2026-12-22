@@ -379,18 +379,18 @@ shape, big blocks:
 | Main tower with the railway   |  4,489 |   **591** | old, weak wind: 0   |
 | Gauge, great arch, high       |  4,766 |   **691** | old, weak wind: 0   |
 | bridges                       |        |           |                     |
-| West tower, west road         |  2,087 |    **68** | old, weak wind: 0   |
-| Drum, east roads              |  4,122 |    **40** | old, weak wind: 0   |
-| Stairs up the walls, new      |  7,725 |    **63** | old, false rock: 0  |
-| Street at 0, ridge, station   |    896 |     **0** | old, false rock: 0  |
+| West tower, west road         |  2,083 |     **0** | old, weak wind: 0   |
+| Drum, east roads              |  4,081 |     **0** | old, weak wind: 0   |
+| Stairs up the walls, new      |  9,178 |     **0** | old, false rock: 0  |
+| Street at 0, ridge, station   |    918 |     **0** | old, false rock: 0  |
 | Dam and ferry house, no lake  |    646 |     **0** | old: 0              |
 | Cable car stations            |     32 |     **0** | old: 0              |
 | Spur bridges, with hall and   |  7,061 |    **87** | not run             |
 | main tower                    |        |           |                     |
-| Drum with the New Tower       |      - |   not run | old, weak wind: 0   |
+| Drum with the New Tower       | 12,559 |     **0** | old, weak wind: 0   |
 
-Of the 63 on the stairs, 62 are the one old stack that is left, the top of the east gorge
-stair. The stairs belong to the stairs helper; the great arch, the railway, the high
+All zeros here are big blocks, which prove nothing by themselves; see below. They were run
+again with the wind as it is since `c1e6a32e`. The stairs belong to the stairs helper; the great arch, the railway, the high
 bridges and the spur bridges to the bridges helper.
 
 **How much more wind until something falls.** 1.0 is the full typhoon.
@@ -400,7 +400,12 @@ bridges and the spur bridges to the bridges helper.
 | Start hall           |       0 |   **11,693** |      45 |       not run |
 |                      |         |    of 11,737 |         |               |
 | Main tower alone     |       0 |  0 of 23,755 |       0 |             0 |
-| Dam and ferry house  |       0 | to be redone |       0 |       not run |
+| West tower, its road |       0 |      not run |      69 |       not run |
+| Drum, east roads     |       0 |      not run | not run |       not run |
+| Dam and ferry house  |       0 | 69 of 23,575 |       0 |       not run |
+
+At 1.2 times the wind, big blocks, the west tower loses nothing and the Drum one hut on a
+balcony (4 blocks).
 
 **Big blocks are too kind, small ones too strict.** A big block is stiff and hides what
 bends inside it. With small ones a sound wall looks weak: the outermost joint breaks
@@ -422,7 +427,8 @@ pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall 
 
 - The run counts the joints of every pin, in big blocks too, and stops if one lies on
   several blocks and not along its axis. None of the skeleton's own parts has one left;
-  the seats of the small arch bridge at the Drum were the last.
+  the seats of the small arch bridge at the Drum were the last. The main tower has 960
+  pins and none of them is false, in big blocks and in small ones.
 - A pad stays one block if it reaches out no more than its own depth past the leg. A
   wider pad is cut up and needs a stout plinth of one block under the pin.
 - By hand for every pinned pad: the pressure under it, bearing and bursting under the pin.
@@ -517,6 +523,10 @@ whole lines, worst of the tester's 13 cases:
 | the door on its two edges             |                 |                    |
 | `prow.5.core1`, upright, 19.3 m2      | 8.4 MN          | shear 22%, bent 8% |
 
+**No foot can lift.** The storm turns the hall with 6,934 MNm (64.5 MN, 108 m up); its 3,725
+MN hold back with 111,579 MNm, 16 times as much. The windward cores keep at least 81% of
+their load, the worst column 76%.
+
 No upright line in any of the hall's walls is over 22%. Each doorway needs 6.5 MN of steel
 across its top, 4.7 for the weight and 1.8 for the wind: some 19 bars of 32 mm. They lie
 inside the wall, which stays one casting. A beam of its own over the door draws the load
@@ -609,6 +619,21 @@ them, most of them the line's own.
   a gateway in front, 2.6 m deep and 15 m high, with the same opening.
 - **The end of the Gauge's spiral street** had no bracket. It has one.
 
+- **The west road was held fast at both cliffs.** It is 148 m of steel in one length and
+  grows and shrinks by some 15 cm in a year. It is now held at the start's side and slides
+  at the west wall. The seats there are 4.4 m deep and 3 m out, the walls under both
+  landings 4.4 m thick, and each road end lies on a steel bearing at the tower's rim.
+- **The Drum's bridges at -80 and -147 were arches** between a tower that sways and rock
+  that does not. The gap opens and the arch has nothing to push against. They are flat steel
+  spans now, 2.8 m deep, and keep their timber halls.
+- **The south-east road's landing stood in the corner of the hall** on every floor. It has
+  moved south, between the landings of the Drum's bridges at -80 and -124.
+- **Huts on the balconies** rubbed on the floor below and on each other. They have gaps.
+
+**Heat.** Steel grows about 1 mm per metre over a year. Every bridge over 40 m from a tower
+to a wall is held at the rock and slides at the tower: main tower W -150, W -110 and E -72,
+Gauge W -136, W -91, W -44 and E -35, west tower S -130 and S -86.
+
 **Rock anchors.** A tall landing pier hangs from the cliff, so its top is pulled off
 by 11,400 to 13,200 kN. Plain rock bolts give way at about 10,000. The top length of
 each pier now has strand anchors: 8 of 1,650 kN each, 12 m into the rock. The
@@ -686,14 +711,18 @@ seat, 11.2 by 7.2 m:
 ### The stairs
 
 Drawn by the stairs helper in `tools/city/stairs.py`, called from `finish()` in
-`skeleton.py`. The old stacks of the skeleton are taken out, all but the top one of the
-east gorge stair, which still falls (62 blocks). `STAIRS=0` leaves the new ones out.
+`skeleton.py`. The old stacks of the skeleton are taken out. `STAIRS=0` leaves the new ones out.
 
 ### Changes the halves must know
 
 - **The station is one red gatehouse** on rock behind the street, and the train runs in
   through its upper part. x 190.3 to 196.8, z -10.2 to 18.8, 42 m high, its tower 49 m.
   Kept free: x 182 to 197.2, z -10.6 to 19.2, y 0 to 50. The two halls are gone.
+- **The road from the start to the Drum** runs along z 143.6 and no longer z 132.8, from x 49
+  to 74. Its landing stands at (42, 148), 4.4 m thick, from -186 to 0, under a street 8 m
+  wide and 17 m long that ends on the hill beside the square.
+- **Two bridges of the Drum are flat**: E -147 and S -80, 2.8 m deep. Room below them grows.
+- **The seats of the west road** reach 3 m out and down to -9.4 at both landings.
 - **The ferry house stands on the dam**, on the lake side, x -8 to 5, z -243 to -237. The
   road has 4 m beside it on the valley side.
 - **Under the main tower's vault** there is a corbel on every inside wall, down to -168,

@@ -236,7 +236,7 @@ def feet_lost(d,c,uncut):
     return sorted(f(City(dict(d,pieces=[dict(p) for p in uncut],joints=[]),log=lambda *a:None))-f(c))
 def touching(d,c):
     """Two things only the real contacts can tell. (1) Asked-for gaps ("none") between pieces that do not touch say nothing, and the tester counts each as an input error: they are taken out, so that an error that is left is a real one.
-    (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice."""
+    (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice. The same for the blocks of rock that hold bolts."""
     for j in d['joints']:
         if j['b'][-1]=='*' and j['b'] not in c.index: j['wild']=1
     con=c.con; ids=[p['id'] for p in c.pieces]; t={(min(x,y),max(x,y)) for x,y in zip(c.pc[con['a']].tolist(),c.pc[con['b']].tolist())}; n=len(d['joints'])
@@ -253,7 +253,8 @@ def touching(d,c):
     d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; n-=len(d['joints']); said={(j['a'],j['b']) for j in d['joints']}|{(j['b'],j['a']) for j in d['joints']}; k=0
     for x,y in t:
         x,y=ids[x],ids[y]
-        if y.startswith('rock:'): x,y=y,x
+        if y.startswith(('rock:','bolt.')): x,y=y,x
+        if x.startswith('bolt.') and not y.startswith(('rock:','cliff.','bolt.')) and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1; continue      # a block of rock for bolts holds only the piece it was asked for
         if x.startswith('rock:') and not y.startswith(('rock:','cliff.')) and x.split(':')[1]!=y and x.split(':')[1]!=y.rsplit('.jamb',1)[0] and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1
     return n,k
 FINER=dict(foundation=(1,1,1),column=(2,1,2),wall=(1,1,2),retaining=(1,1,2),slab=(1,1,1),beam=(1,2,2),stair=(1,2,2),bridge=(1,2,2),truss=(1,2,2),shell=(1.35,1.35,1.35))      # small blocks, times the fine size: along the piece, up, across
@@ -326,6 +327,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); pincheck(d,City(json.loads(json.dumps(d)),log=lambda *a:None)); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
     else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
+    if os.environ.get('LOOK')=='1': print('   FIRST LOADS ONLY, for a readout (lines.py). No verdict'); return None
     if getattr(r,'stopped',False) or (tester and any('NOT FINISHED' in str(e) for e in err)): raise SystemExit(f'NOT FINISHED: {name or names} was cut off at its round limit. No verdict, and no count')
     if not tester: s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)

@@ -41,7 +41,7 @@ LAN['doors'].update({(7,16):(4.2,4,2),(7,31):(4.2,4,2),(4,16):(3.3,3.6,2.4),(3,3
 for a,k,y,c in ((214,'W',-150,1),(224,'W',-110,0),(332,'E',-150,1),(318,'E',-72,0),(343,'E',-130,1)): hop(LAN,k,y,a,bool(c))
 for a,k,y,c in ((188,'W',-137,1),(172,'W',-92,0),(200,'W',-46,1),(352,'E',-148,0),(8,'E',-102,1),(340,'E',-45,0)): hop(GAU,k,y,a,bool(c))
 for a,k,y,c,f in ((187,'W',-150,0,None),(202,'W',-108,1,None),(2,'S',-130,0,-3.5),(20,'S',-86,1,-3.5)): hop(WEL,k,y,a,bool(c),face=f)
-for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c),flat=y==-28)
+for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c),flat=y in (-28,-80,-147))
 high_bridges(GAU)      # bridges.py
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
@@ -163,17 +163,21 @@ spur_bridges(LAN,PL,PX,PZ)      # bridges.py
 # ==== 6. the great arch, and its span to the Gauge ====================================================================
 great_arch(GAU)      # bridges.py
 # ==== 7. the roads at 0: from the start west over the Well's open mouth, and east through the Drum ======================
-RZ=142.; wx,wz,wr,_=TOWER['well']; ch=math.sqrt((wr-1.6)**2-(RZ-wz)**2); ss=at_z('S',RZ,-46); e1=landing('road SW','S',ss,0,8.); e2=landing('road W','W',at_z('W',RZ),0,8.)
+RZ=142.; ROADT,ROADS,ROADE=4.4,(4.4,3.),(2.8,2.)      # the fins under the roads' landings are 4.4 m thick, the seats in the west 4.4 m deep and 3 m out: the storm pushes 50 m of road sideways on each
+wx,wz,wr,_=TOWER['well']; ch=math.sqrt((wr-1.6)**2-(RZ-wz)**2); ss=at_z('S',RZ,-46); e1=landing('road SW','S',ss,0,8.,t=ROADT); e2=landing('road W','W',at_z('W',RZ),0,8.,t=ROADT)
 for nm,x in (('E',wx+ch),('W',wx-ch)):      # the two legs stand along the wall of the tower, which runs askew under the road here
     ph=math.atan2(RZ-wz,x-wx); fr[x]=legs_frame(f'road.rim{nm}',x-.25*math.cos(ph),RZ-.25*math.sin(ph),[(0.,5.)],half=4.7,yaw=math.degrees(math.atan2(-math.cos(ph),-math.sin(ph))),base=-62.,on=lambda px,pz:f'well.5.{sector(WEL,px,pz)}',t=2.)
+    q_=P[IX[f'road.rim{nm}.beam-5']]; q_['c']=(q_['c'][0],-6.6,q_['c'][2]); q_['size']=(q_['size'][0],2.2,4.8)      # wide enough for the ends of two lengths of road, each on a bearing of its own, so that it can turn
+    for q in (-1,1): l_=P[IX[f'road.rim{nm}.leg{q}.2']]; l_['c']=(l_['c'][0],l_['c'][1]-.25,l_['c'][2]); l_['size']=(l_['size'][0],l_['size'][1]-.5,l_['size'][2]); add('beam',f'road.rim{nm}.shoe{q}',(x+q*.9,-5.25,RZ),(3.2,.5,1.4),90,on=[f'road.rim{nm}.beam-5'],col=(.2,.2,.2),strong='steel',g=f'road.rim{nm}')
     for q in (-1,1): P[IX[f'road.rim{nm}.leg{q}.0']]['fix']=['well.5.*']
-RP=[e1,(wx+ch,RZ),(wx-ch,RZ),e2]; RO=['land.road SW.top',fr[wx+ch](0,5.),fr[wx-ch](0,5.),'land.road W.top']
-for i,(a,b_) in enumerate(zip(RP,RP[1:])): truss(f'west road.{i}',a,b_,0.,8.,5.,RO[i:i+2]); SPANS.append((f'west road.{i}',0,round(math.dist(a,b_),1)))
+RP=[e1,(wx+ch,RZ),(wx-ch,RZ),e2]; RO=[('land.road SW.top','road.rimE.shoe1'),('road.rimE.shoe-1','road.rimW.shoe1'),('road.rimW.shoe-1','land.road W.top')]
+for i,(a,b_) in enumerate(zip(RP,RP[1:])): truss(f'west road.{i}',a,b_,0.,8.,5.,RO[i],big=ROADS); SPANS.append((f'west road.{i}',0,round(math.dist(a,b_),1)))
 for i in (0,1): P[IX[f'west road.{i}']]['fix']=[f'west road.{i+1}']      # one length of steel from cliff to cliff
-for i,o in ((0,['road.rimE.beam-5']),(1,['road.rimE.beam-5','road.rimW.beam-5']),(2,['road.rimW.beam-5'])): P[IX[f'west road.{i}']]['pin']=[*(P[IX[f'west road.{i}']].get('pin') or []),*o]
+for i,o in ((0,['road.rimE.shoe1']),(1,['road.rimE.shoe-1','road.rimW.shoe1']),(2,['road.rimW.shoe-1'])): P[IX[f'west road.{i}']]['pin']=[*(P[IX[f'west road.{i}']].get('pin') or []),*o]
+P[IX['west road.2']]['pin'].remove('west road.2.seat1')      # 148 m of steel grow and shrink by some 15 cm in a year: held at the start's side, free to slide at the west wall
 ES=[]
-for nm,k,sg,zz in (('road SE','S',-1,135.5),('road E','E',1,135.5)):        # on to the Drum's top, round the New Tower's open ground floor, and off again
-    s=at_z(k,zz,46) if k=='S' else at_z(k,zz); e=landing(nm,k,s,0,8.); a=(120+sg*46.,e[1]); truss(nm,a,e,0.,8.,5.,[f'drum.deck{16 if sg<0 else 31}',f'land.{nm}.top']); SPANS.append((nm,0,round(math.dist(a,e),1))); span_keep(nm,a,e,8.,0.,6.); keep('west road',-215,-44,-6,6,RZ-5,RZ+5)
+for nm,k,sg,zz in (('road SE','S',-1,145.2),('road E','E',1,135.5)):        # on to the Drum's top, round the New Tower's open ground floor, and off again. The south-east landing stands between those of the Drum's bridges at -80 and -124, clear of the hall's corner
+    s=at_z(k,zz,46) if k=='S' else at_z(k,zz); e=landing(nm,k,s,0,8.,t=ROADT); a=(120+sg*46.,e[1]); truss(nm,a,e,0.,8.,5.,[f'drum.deck{16 if sg<0 else 31}',f'land.{nm}.top'],big=ROADE); P[IX[f'{nm}.seat0']]['fix']=['drum.deck15','drum.deck16'] if sg<0 else ['drum.deck31','drum.deck0']; SPANS.append((nm,0,round(math.dist(a,e),1))); span_keep(nm,a,e,8.,0.,6.); keep('west road',-215,-44,-6,6,RZ-5,RZ+5)
 if 'land.drum E-54.top' in IX:
     for n_ in ('land.drum E-54.top',): P[IX[n_]]['fix']=['land.road E.*']
     for n_ in ('drum E-54','drum E-54.arch'): P[IX[n_]]['clear']=[*(P[IX[n_]].get('clear') or []),'land.road E.*']
