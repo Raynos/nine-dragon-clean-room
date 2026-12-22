@@ -42,12 +42,15 @@ export async function galleryFall({ phone = false, clock = 18.25 }: { phone?: bo
   const street = (x: number, z: number): number => { const dx = x - HOUSE.x, dz = z - HOUSE.z, c = Math.cos(HOUSE.turn), s = Math.sin(HOUSE.turn), u = dx * c - dz * s, v = dx * s + dz * c; return u > -21 && u < 21 && v < 9 && v > -19 + (u + 16) * 0.2 ? HOUSE.street : g(x, z); };
   const replay = new Replay('block', baked.take, { mound: baked.mound, way: [...steps(baked.mound), ...passage(baked.mound)] }), { skins, hung } = homes({ pieces: baked.take.pieces, pc: baked.take.pc }, replay.stood, HOUSE, HOUSE.turn), row = spot(0, -14);
   const house = new Dressed('block', replay.stood, skins, hung, { air, far, much: phone ? 0.45 : 1, ground: street, lamps: { x: row.x, y: HOUSE.street + 3, z: row.z } }, replay); group.add(house.group);
-  const e = spot(-50, -59.8), a = spot(-2, -7), eye = { ...e, y: -52.3 }, aim = { ...a, y: -33 }, dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z; let t = 0, rest = 0, on = false, veiled = false; house.without(baked.take.gone); replay.begin(); house.tick(); house.frame(20); // (20 s: the dust of what lies there already is long gone)
+  const e = spot(-50, -59.8), a = spot(-2, -7), eye = { ...e, y: -52.3 }, aim = { ...a, y: -33 }, dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z; let t = 0, rest = 0, on = false, veiled = false, more = 0; house.without(baked.take.gone); replay.begin(); house.tick(); house.frame(20); // (20 s: the dust of what lies there already is long gone)
  
   away.push(() => house.dispose(), () => { for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); });
   return {
     group, lens: { eye, aim, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }, fov: 50 }, get at() { return t - CUT; }, get over() { return replay.over; }, begin() { on = true; },
-    tick(dt) { if (!on) return; t += dt; if (!veiled && t >= CUT) { veiled = true; house.veil(-46, -8, phone ? 190 : 290, 14); } for (rest += dt; rest > 1 / 120; rest -= 1 / 60) { replay.tick(); house.tick(); } }, frame(dt) { if (on) house.frame(dt); },
+    tick(dt) { if (!on) return; t += dt; if (!veiled && t >= CUT) { veiled = true; house.veil(-46, -8, phone ? 190 : 290, 14); }
+      // (what lands heaviest, 4 to 6.5 s after the cut, throws up more: behind it the last pieces settle)
+      for (const s = t - CUT; s > 4 && s < 6.5 && more < (s - 4) * (phone ? 24 : 40); more++) house.veil(-52, -38, 1, 9);
+      for (rest += dt; rest > 1 / 120; rest -= 1 / 60) { replay.tick(); house.tick(); } }, frame(dt) { if (on) house.frame(dt); },
     stop() { on = false; group.removeFromParent(); for (const f of away.splice(0)) f(); group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (m.material as THREE.Material).dispose(); }); },
   };
 }

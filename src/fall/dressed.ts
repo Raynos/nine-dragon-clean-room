@@ -29,7 +29,7 @@ export class Dressed {
     for (let i = most; i-- > nb + hung.length;) { this.mesh.setMatrixAt(i, NONE); this.free.push(i); } for (let i = 0; i < nb; i++) this.by.push([]); hung.forEach((h, k) => this.by[h.on]!.push(k));
     what.blocks.forEach((b, i) => { const k = skins[i]!; if (!what.solid[i]) { this.mesh.setMatrixAt(i, NONE); return; } this.mesh.setMatrixAt(i, M.compose(at.set(b.x, b.y, b.z), q.copy(b.q as THREE.Quaternion), s.set(b.hx, b.hy, b.hz))); this.dress(i, b.hx, b.hy, b.hz, k.kind, k.hue, k.seed, b.x + b.z, b.y); });
     hung.forEach((h, k) => { const b = what.blocks[h.on]!; q.copy(b.q as THREE.Quaternion); this.hang(nb + k, h, at.set(b.x, b.y, b.z), q); this.dress(nb + k, h.hx, h.hy, h.hz, h.kind, h.hue, h.seed, 0, 0); });
-    this.dust = new Dust(look, Math.round(640 * look.much)); this.high = new Dust(look, Math.round(300 * Math.max(0.65, look.much)), 2.8, 1.1); this.sparks = new Sparks(look, Math.round(420 * look.much)); this.group.add(this.mesh, this.high.sprite, this.dust.sprite, this.sparks.mesh);
+    this.dust = new Dust(look, Math.round(640 * look.much)); this.high = new Dust(look, Math.round(400 * Math.max(0.65, look.much)), 2.8, 1.1); this.sparks = new Sparks(look, Math.round(420 * look.much)); this.group.add(this.mesh, this.high.sprite, this.dust.sprite, this.sparks.mesh);
     collapse.onBody = (l, here) => { if (l.of === of) { if (here) this.come(l); else this.go(l); } }; collapse.onMove = (l) => { const b = this.rides.get(l.id); if (b) b.done = false; }; collapse.onClear = (l) => { if (l.of === of) this.cover(l); };
     collapse.onGone = (o, ids, blown) => { if (o === of) this.leave(ids, blown); }; collapse.onMound = (o, grown, m, way) => { if (o === of) this.heap(grown, m, way); };
   }
@@ -72,7 +72,7 @@ export class Dressed {
   /** these give way next: dust runs out of the cracks, and their lamps flicker out */
   warn(ids: readonly number[]): void { const nb = this.what.blocks.length, n = Math.max(1, Math.floor(ids.length / 40)); ids.forEach((i, k) => { for (const h of this.by[i]!) if (Math.random() < 0.6) this.out(nb + h); if (k % n) return; const b = this.what.blocks[i]!; this.dust.puff(b.x, b.y - b.hy, b.z, 1.6, 3, -2.5, 0.6, 5); if (k % (3 * n) === 0) this.sparks.burst(b.x, b.y, b.z, 3, 4); }); }
   /** dust as high as the house once was, from `low` to `high` (m), over its whole ground: nobody counts floors in it */
-  veil(low: number, high: number, n: number, secs: number): void { const b = this.what.blocks; for (let k = 0; k < n; k++) { const o = b[Math.floor(Math.random() * b.length)]!, y = low + (high - low) * ((k + Math.random()) / n); if (Math.abs(o.x - this.look.lamps.x) + Math.abs(o.z - this.look.lamps.z) > 44) continue; this.high.puff(o.x, y, o.z, 5 + Math.random() * 3.5, 1.5, -1.4, 0.85, secs); } }
+  veil(low: number, high: number, n: number, secs: number): void { const b = this.what.blocks, m = (this.middle ??= this.centre()); for (let k = 0; k < n; k++) { const o = b[Math.floor(Math.random() * b.length)]!, y = low + (high - low) * ((k + Math.random()) / n); if (Math.hypot(o.x - m.x, o.z - m.z) > 13) { k--; continue; } this.high.puff(o.x, y, o.z, 5 + Math.random() * 3.5, 1.5, -1.4, 0.85, secs); } }
   private mound?: THREE.Group;
   /** the heap that stays, and the way over it: it comes up out of the ground while the dust stands */
   private heap(grown: number, m: Mound, way: readonly Step[]): void {
