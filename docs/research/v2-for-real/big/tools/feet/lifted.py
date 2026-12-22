@@ -2,11 +2,11 @@
 
     python lifted.py GROUP [GROUP ...]      JOIN_DIR: a city with all/ in it, or ALL: the folder with teststand.py and pieces.json. A group is written as for teststand.py: d.lid*,d.black*
     python lifted.py file=FILE.json         a finished drawing by itself, {city, wx, wz}: the tester's input and the wind on each block. Needs no city and little memory
-    python lifted.py check                  the cases it must get right.   FAST=1: with the quick tester. CORE=FOLDER: with another core.py, to hold an old verdict against a new one
+    python lifted.py check                  the cases it must get right.   FAST=1: with the quick tester. CORE=FOLDER: with another core.py, to hold an old verdict against a new one.   SAVE=FILE.json: the last group as one file, with its wind, for file=
 
 WHY. Until 3168421b core.py's gusts() worked a gust out again 14 times at most, and a foot could only come back to the ground in the first 5. After that it stayed off even where the sum pressed it into the rock: nothing held it there, and the run
 could still say that 0 fell. From 406a8f9e on feet touch, carry and slide, and the tester says itself whether a run is an answer (verdict, norest, sunk, skids). This reads the feet by its own sum and holds that against the tester's word.
-WHAT. Each group is tested as teststand.py tests it, by the tester itself, to the end. Of its last look at the gusts this reads, for every load, which feet are off, how far the sum puts them below the rock (SUNK, more than DEEP), and whether
+WHAT. Each group is tested as teststand.py tests it, by the tester itself, to the end. Of its last look at the gusts this reads, for every load, which feet are off, how far the sum puts them below the rock (SUNK, more than DEEP), the same for seams that were open before the gust, and whether
 its last pass still wanted to change a foot (NOT AT REST). It changes nothing in the tester.
     KEEPS   0 fell, the tester calls it a verdict, and no foot is below the rock or still changing. With a tester that has no verdict: only if no foot is off the ground at all
     OPEN    0 fell, but it is no answer, or not proved to be one
@@ -59,6 +59,14 @@ def read(r):
             i = ids[c.pc[c.jb[x]]]
             if d > DEEP and d > sunk.get(i, (0,))[0]: sunk[i] = (float(d), name[s['load']], bool(c.isground[c.ja[x]]), [round(float(v), 1) for v in c.jp[x]])
         if s['late'].any(): late[name[s['load']]] += int(s['late'].sum())
+    there = np.asarray(r.alive); x = np.flatnonzero((c.jt == 2) & c.outer & ~r.on & ~r.broke & there[c.jb] & (c.earth | there[c.ja]) & ~c.lean)      # seams that had already opened under weight alone: do the two press into each other when the wind blows?
+    if len(x):
+        a, b = c.ja[x], c.jb[x]; at = lambda u, k, arm: u[k, :3]+np.cross(u[k, 3:], arm)
+        for m, w in enumerate(r.mix):
+            u = np.einsum('c,cbk->bk', w, r.u); d = at(u, b, c.arm_b[x]); e = ~c.earth[x]; d[e] -= at(u, a[e], c.arm_a[x][e]); d = -np.einsum('jk,jk->j', d, c.jf[x, 0])
+            for k in np.flatnonzero(d > DEEP):
+                i = ids[c.pc[b[k]]]
+                if d[k] > sunk.get(i, (0,))[0]: sunk[i] = (float(d[k]), name[m], bool(c.isground[a[k]]), [round(float(v), 1) for v in c.jp[x[k]]])
     fell = r.summary()['fell']; deep = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if g), reverse=True); inner = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if not g), reverse=True)
     own = r.summary().get('verdict'); mine = not late and not any(x[0] > SUNK for x in deep+inner); say = 'NOT FINISHED' if getattr(r, 'stopped', False) else 'FELL' if fell else 'KEEPS' if (own and mine if own is not None else not (off or seats or late)) else 'OPEN'
     told = dict(verdict=own, norest={k: v[:3] for k, v in list(r.norest.items())[:5]}, sunk=len(r.sunk), skids=sorted({ids[c.pc[c.jb[x]]] for x in np.flatnonzero(np.asarray(r.skids).any(0))}) if len(r.skids) else []) if own is not None else None
@@ -69,7 +77,9 @@ def group(T, names):
     sel = json.loads(json.dumps(T.pick(names)))
     if not sel: return None
     d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0); d = T.double(d, 1.); have = {q['id'] for q in sel}
-    c = T.wind.put(T.City(d, log=lambda *a: None)); q = read(Look(c, log=lambda *a: None).go()); q['missing'] = len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}); q['pieces'] = len(sel); return q
+    c = T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
+    if os.environ.get('SAVE'): json.dump(dict(city=d, wx=np.asarray(c.wx).tolist(), wz=np.asarray(c.wz).tolist()), open(os.environ['SAVE'], 'w'), default=lambda x: x.tolist())
+    q = read(Look(c, log=lambda *a: None).go()); q['missing'] = len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}); q['pieces'] = len(sel); return q
 
 
 def line(names, q, commits):
