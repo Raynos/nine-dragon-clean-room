@@ -1,7 +1,7 @@
 // One run that takes everybody's stills (tools/stills.mjs): what is asked for, and who shares an opening of the page.
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, rounds, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, rounds, wishOf, markOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -26,4 +26,7 @@ test('waits until the page has uncovered itself, and says when a beat holds it d
   const slow = page('no game', 'covered', 'dark', 'fading', 'clear'); expect(await uncovered(slow.ab, 10, async () => {})).toBe('clear'); expect(slow.asked).toHaveLength(5);
   expect(await uncovered(page('dark').ab, 10, async () => {})).toBe('dark');
   expect(await uncovered(page('covered').ab, .02, async () => { await new Promise((next) => setTimeout(next, 5)); })).toBe('covered');
+});
+test('gives missions 2 to 6 one run together, and mission 1 its own', () => {
+  expect([undefined, 'L16 M1', 'L16 M2', 'L16 M6', '1'].map((said) => markOf(said))).toEqual(['L16 M1', 'L16 M1', 'L16 M2 to M6', 'L16 M2 to M6', 'L16']);
 });

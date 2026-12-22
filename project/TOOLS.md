@@ -42,7 +42,7 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   no browser. After a minute it is ended there, and the next time it takes its place in the line.
 - **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
   puts your wish down and ends when the picture is there. The first to come starts one run for all, and
-  wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2. Steps
+  wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2 (missions 2 to 6 share one run). Steps
   (`go`, `press`, `js`, `view`) are in the head of the file.
 - **One page server for everybody:** `http://localhost:47353`, the working tree as it is, without live
   reload. `node tools/pages.mjs` says so, and starts it if it does not run; it ends by itself after

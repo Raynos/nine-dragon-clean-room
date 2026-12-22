@@ -1,7 +1,7 @@
 // Stills of a page, taken for everybody by one run: it opens the browser once, and a page once for all who want the same one.
 //
 //   node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/tmp/a.png go=2 shot=/tmp/b.png
-//   L16='L16 M2' node tools/stills.mjs page='/one/?m=2' go=1 shot=/tmp/c.png       for mission 2 (its own run in the line)
+//   L16='L16 M2' node tools/stills.mjs page='/one/?m=2' go=1 shot=/tmp/c.png       for mission 2 (missions 2 to 6 share a run)
 //
 // The steps are done in their order:
 //   page=/one/?at=dark     the page, on the server for everybody (tools/pages.mjs: the working tree as it is); a whole address goes to a server of yours.
@@ -15,7 +15,7 @@
 // A picture is taken only when the page has uncovered itself; if a beat holds it dark on purpose, that is said.
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
 // `press` and `js` for the same page and window share one opening of it. The first to come starts the run; those who come while it
-// waits or runs are served by it too. One run and one browser for each mark (L16 M1 without one).
+// waits or runs are served by it too. One run and one browser for mission 1, one for missions 2 to 6.
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -27,9 +27,12 @@ const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { retu
 const read = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
 const write = (path, what) => { writeFileSync(`${path}.new`, JSON.stringify(what)); renameSync(`${path}.new`, path); };
 const temp = (await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim();
-const mark = process.env.L16 && process.env.L16 !== '1' ? process.env.L16 : process.env.L16 ? 'L16' : 'L16 M1';
+const mark = markOf(process.env.L16);
 const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), mark.replace(/\W+/g, '-')), taker = join(folder, 'taker.json');
 const PLAIN = new Set(['go', 'shot']);
+
+/** whose run it is: missions 2 to 6 share one, for they stand in the line together */
+export function markOf(said) { return !said ? 'L16 M1' : /^L16 M[2-6]\b/.test(said) ? 'L16 M2 to M6' : said === '1' ? 'L16' : said; }
 
 /** what is asked for, from the words of the command */
 export function wishOf(words) {
