@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:22:33.507847+00:00",
+  "updated": "2026-12-22T04:25:17.897774+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2532,10 +2532,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-light-candle-stand-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-joiner"
+      ]
     },
     {
       "id": "coffin-row.paper-flower-wreath",
@@ -4553,10 +4556,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallowwalk-service-catwalk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower"
+      ]
     },
     {
       "id": "water-tower-village.overflow-spout",
@@ -26953,10 +26959,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quayside-ledger-shoe-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating"
+      ]
     },
     {
       "id": "ultra-river-reed-seating.crossbrace-market-stool",
@@ -29174,6 +29183,59 @@
     }
   ],
   "packs": [
+    {
+      "name": "Quiet Light • copper memorial candle stand",
+      "desc": "Rebuilds Coffin Row’s original candle stand as a patinated copper plinth and S-scroll arms under four scalloped drip cups. Each independently removable wax candle has a snuffed wick and real cooled drips. Native reimport verifies open recesses, the exact original footprint and at least 97.8% matched-camera silhouette overlap across three detail tiers. Standalone static prop, not in-game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-light-candle-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-quiet-light-candle-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-quiet-light-candle-stand-v2-2.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-3.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-4.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-5.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-6.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-7.webp",
+        "previews/ultra-quiet-light-candle-stand-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Quayside Ledger • threshold shoe bench",
+      "desc": "River Reed’s original double drying bench remastered with warm saddle-cut timber, shaped lacquer frame, raised brass carry grips and a stamped Taiping plate. Exact original width and floor pivot; real shelf gaps preserved at three native detail tiers, with 82% fewer triangles in far.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quayside-ledger-shoe-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-quayside-ledger-shoe-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-quayside-ledger-shoe-bench-v2-2.webp",
+        "previews/ultra-quayside-ledger-shoe-bench-v2-3.webp",
+        "previews/ultra-quayside-ledger-shoe-bench-v2-4.webp",
+        "previews/ultra-quayside-ledger-shoe-bench-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Water Tower Village • Swallowwalk service catwalk",
+      "desc": "Rounded separate rungs, powder-coated guard rails and a true cut-through grate preserve the original water-tower cage envelope. Three tested runtime tiers. Scenery only; no traversal or collision claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallowwalk-service-catwalk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-swallowwalk-service-catwalk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallowwalk-service-catwalk-v2-2.webp",
+        "previews/ultra-swallowwalk-service-catwalk-v2-3.webp",
+        "previews/ultra-swallowwalk-service-catwalk-v2-4.webp"
+      ]
+    },
     {
       "name": "Osmanthus Joinery • cedar polishing rack",
       "desc": "Coffin Row’s original polishing rack rebuilt around lapped cedar framing and separate indigo, madder and wax-linen cloths. Each cloth wraps onto a real rail with independently checked clearance, individual selvedges and original printwork. Three near/mid/far detail tiers retain the original footprint and at least 97.8% matched-camera silhouette overlap. Static prop; standalone verification stage.",
