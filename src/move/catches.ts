@@ -1,0 +1,124 @@
+// What a place has for him beside its solids and its hook points: marked holds to climb by, awnings, signs and nets that
+// break a fall, and deep water. And what a fall from anywhere ends on, by the same rules that end it.
+import RAPIER from '@dimforge/rapier3d-compat';
+import type { Vec } from '../core/hook';
+import { G_PLATFORM, G_WORLD, groups, type BoxCol, type Physics } from '../core/physics';
+import { M } from '../metrics';
+import { landing, throughAwning, type Landing } from './falls';
+import { N } from './numbers';
+
+/** an upright face with holds on it: its middle on the wall, the way out of the wall, half its width, and from where to where */
+export interface HoldFace { id: string; x: number; z: number; nx: number; nz: number; half: number; y0: number; y1: number }
+/** awning: also a stall roof. sign: a big one. Both break under a long fall and carry him else. net: takes any fall and holds */
+export interface Soft extends BoxCol { id: string; kind: 'awning' | 'sign' | 'net' }
+/** deep enough (N.waterDeep) it takes any fall; else it is ground with water on it. `outs`: where he climbs out, if not at its nearest side */
+export interface Water { id: string; x0: number; x1: number; z0: number; z1: number; top: number; floor: number; outs?: readonly Vec[] }
+export interface CatchGeo { holds?: readonly HoldFace[]; softs?: readonly Soft[]; waters?: readonly Water[] }
+
+/** where a fall ends */
+export interface Ending {
+  /** the feet then */
+  at: Vec;
+  on: 'ground' | 'net' | 'water';
+  /** the fall as it is counted there, after what broke it on the way */
+  drop: number;
+  what: Landing;
+  /** seconds from now */
+  t: number;
+  /** what he goes through on the way */
+  through: Soft[];
+}
+
+const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
+const BALL = 0.24, ball = new RAPIER.Ball(BALL);
+
+export class Catches {
+  readonly holds: readonly HoldFace[];
+  readonly waters: readonly Water[];
+  readonly softs: { s: Soft; body: RAPIER.RigidBody; broken: boolean }[];
+  private readonly byBody = new Map<number, { s: Soft; body: RAPIER.RigidBody; broken: boolean }>();
+
+  constructor(readonly phys: Physics, geo: CatchGeo = {}) {
+    this.holds = geo.holds ?? [];
+    this.waters = geo.waters ?? [];
+    this.softs = (geo.softs ?? []).map((s) => ({ s, body: phys.addStatic([s]), broken: false }));
+    for (const x of this.softs) this.byBody.set(x.body.handle, x);
+    phys.refreshQueries();
+  }
+
+  softOf(c: RAPIER.Collider | null | undefined): Soft | null { const b = c?.parent(); return (b && this.byBody.get(b.handle)?.s) || null; }
+  breakIt(s: Soft): void {
+    const x = this.softs.find((o) => o.s === s);
+    if (!x || x.broken) return;
+    x.broken = true;
+    for (let i = 0; i < x.body.numColliders(); i++) x.body.collider(i).setEnabled(false);
+  }
+  /** all of them whole again */
+  mend(): void {
+    for (const x of this.softs) if (x.broken) { x.broken = false; for (let i = 0; i < x.body.numColliders(); i++) x.body.collider(i).setEnabled(true); }
+  }
+
+  /** the water these feet are over or in: under `top` by no more than its depth */
+  water(p: Vec): Water | null {
+    for (const w of this.waters) if (p.x > w.x0 && p.x < w.x1 && p.z > w.z0 && p.z < w.z1 && p.y > w.floor - 1 && p.y < w.top + 0.5) return w;
+    return null;
+  }
+  static deep(w: Water): boolean { return w.top - w.floor >= N.waterDeep - 1e-6; }
+
+  /** the holds in front of him: near enough to take, at this height */
+  holdAt(p: Vec, out: number): HoldFace | null {
+    for (const h of this.holds) {
+      const dx = p.x - h.x, dz = p.z - h.z, off = dx * h.nx + dz * h.nz, side = dx * h.nz - dz * h.nx;
+      if (off > 0 && off < M.bodyRadius + out && Math.abs(side) < h.half && p.y > h.y0 - 0.6 && p.y < h.y1 - 1.4) return h;
+    }
+    return null;
+  }
+
+  /**
+   * Where he comes down when nothing saves him: from `p` at `v`, with `drop` metres behind him already. It goes the way he
+   * goes, as if he kept this level speed. Null: there is nothing under him for `far` metres.
+   */
+  foresee(p: Vec, v: Vec, drop: number, far = 520): Ending | null {
+    const at = { ...p }, vel = { ...v }, through: Soft[] = [];
+    let top = p.y + drop, t = 0;
+    for (let i = 0; i < 90 && p.y - at.y < far; i++) {
+      // short steps while the way still bends, one long one when it is straight
+      const straight = vel.y <= -M.freefallCap + 0.5, dt = straight ? 0.6 : 0.1;
+      const vy = straight ? vel.y : Math.max(-M.freefallCap, vel.y - (vel.y > 0 ? M.gravityUp : M.gravityDown) * dt);
+      const dx = vel.x * dt, dy = ((vel.y + vy) / 2) * dt, dz = vel.z * dt, l = Math.hypot(dx, dy, dz);
+      if (l < 1e-6) { vel.y = vy; t += dt; continue; }
+      const from = { x: at.x, y: at.y + BALL + 0.02, z: at.z };
+      const hit = this.phys.world.castShape(from, NO_TURN, { x: dx / l, y: dy / l, z: dz / l }, ball, 0, l, false, undefined, groups(0xffff, G_WORLD | G_PLATFORM),
+        undefined, undefined, (c) => { const s = this.softOf(c); return !s || !through.includes(s); });
+      const k = hit ? Math.max(0, hit.time_of_impact) / l : 1;
+      // (water is no solid: he meets its top on the way)
+      const y = at.y + dy * k, wet = this.waters.find((w) => Catches.deep(w) && at.y >= w.top - 0.01 && y <= w.top && at.x + dx * k > w.x0 && at.x + dx * k < w.x1 && at.z + dz * k > w.z0 && at.z + dz * k < w.z1);
+      if (wet) return { at: { x: at.x + dx * k, y: wet.top, z: at.z + dz * k }, on: 'water', drop: 0, what: 'clean', t: t + dt * k, through };
+      at.x += dx * k; at.y = y; at.z += dz * k; t += dt * k;
+      if (at.y > top) top = at.y;
+      if (!hit) { vel.y = vy; continue; }
+      vel.y += (vy - vel.y) * k;
+      const s = this.softOf(hit.collider), fell = top - at.y;
+      if (s?.kind === 'net') return { at, on: 'net', drop: 0, what: 'clean', t, through };
+      if (hit.normal1.y > 0.5) {
+        if (s && landing(fell) !== 'clean') { through.push(s); top = at.y + throughAwning(fell); vel.y *= N.awningSlows; continue; }
+        return { at, on: 'ground', drop: fell, what: landing(fell), t, through };
+      }
+      // a wall or a ceiling: down along it
+      if (hit.normal1.y < -0.3) vel.y = Math.min(0, vel.y); else {
+        const n = hit.normal1, into = vel.x * n.x + vel.z * n.z;
+        if (into < 0) { vel.x -= n.x * into; vel.z -= n.z * into; }
+        at.x += n.x * 0.02; at.z += n.z * 0.02;
+      }
+    }
+    return null;
+  }
+
+  /** would he die, stepping off here with his feet at `y`? */
+  deadly(x: number, y: number, z: number): boolean {
+    const floor = this.phys.cast(x, y + 0.4, z, 0, -1, 0, 3);
+    if (floor && floor.t > 1e-3) return false;
+    const end = this.foresee({ x, y, z }, { x: 0, y: 0, z: 0 }, 0, N.fallDeadly + 60);
+    return !end || end.what === 'dead';
+  }
+}
