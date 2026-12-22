@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:16:08.520035+00:00",
+  "updated": "2026-12-22T04:17:03.456190+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4136,10 +4136,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-crested-myna-cabin04-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line"
+      ]
     },
     {
       "id": "cable-cross.station-roof-truss",
@@ -24641,10 +24644,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-heron-at-ko-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court"
+      ]
     },
     {
       "id": "ultra-cloudstep-roof-exchange.folding-counter",
@@ -29144,6 +29150,37 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron at Ko • thirteen-line game stand",
+      "desc": "A carved neighbourhood weiqi stand with woven rush stools, an inlaid thirteen-line board, two stone bowls and 19 separately selectable slate or shell pieces. Blender checks cover contact and placement; the exported 55 mm stone-lift clip was exercised in Three.js.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court-heron-at-ko-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-court-heron-at-ko-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-court-heron-at-ko-v2-2.webp",
+        "previews/ultra-pearl-court-heron-at-ko-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Crested Myna cabin 04",
+      "desc": "Two tailored gondola seats with an original woven bird-and-lotus jacquard, six physical tuft depressions, real cord welts, curved brass end frames and a bilingual cartouche. The three standalone tiers match the original measured envelope and four floor sockets, and support reverse viewing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-crested-myna-cabin04-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-crested-myna-cabin04-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-crested-myna-cabin04-v2-2.webp",
+        "previews/ultra-cable-cross-crested-myna-cabin04-v2-3.webp",
+        "previews/ultra-cable-cross-crested-myna-cabin04-v2-4.webp"
+      ]
+    },
     {
       "name": "Lotus Window • morning service hatch",
       "desc": "Taiping Ward’s carp-painted serving hatch with seven working enamel ventilation leaves, a linked jamb lever and woven steam baskets. Every standalone GLB keeps the original wall socket and counter heights. Native 103-frame movement check and independent WebGL2 clip playback on all three tiers.",
