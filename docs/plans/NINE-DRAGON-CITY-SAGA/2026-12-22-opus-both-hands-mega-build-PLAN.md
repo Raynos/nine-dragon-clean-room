@@ -519,6 +519,8 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   redraws them as rules, or the game would hold a city that was never tested. For these
   pieces the city's own repaired tester decides, before the lock. B4a decides for whatever is
   added later by rule. Twenty supports taken away in both must bring down the same things.
+  The game's own sum gets the three rules it still lacks: cables, sliding bearings and loose
+  ground. Until then no charge can be set on a house that needs one of them.
   Its page calls `roundHim` (`src/page/round.ts`) before the first lamp is hung. That one call
   switches on what B17 built: floors that stop the light, a field of light and a map of the
   rain that go with him. `tests/core/levels.test.ts` notices when a page forgets it.
@@ -538,13 +540,20 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 - **B10a–B10c** 300 random blasts match the slow check. Standing under a fall hurts.
   The player's build holds no trace of the weapon.
   B10a is not done while any of this is open:
-  - What lands breaks the houses next door too, at most three on a laptop and one on a
-    phone. That works for houses made of measured pieces and is tried on small ones only.
-    A house made by rule, like the grey Red Door, does not feel it. The Red Door with its
-    real walls and its two neighbours still has to show it.
-  - Rules the city's tester has and the game does not: concrete joints judged together as
-    one section, cables, loose ground and sliding bearings.
-  - The time on a quiet laptop has not been measured, and a fall makes no sound.
+  - The Red Door with its real walls, its two neighbours and the stair beside it falls on
+    cue on its page, in two falls as M6 has it: first floors 7 to 18, then floors 1 to 6.
+    In the end it is a heap 10 to 11 m high that he can climb, and nothing hangs in the air.
+  - What the fall does to the houses next door is worked out once, from falling mass, height
+    and share per storey, and is the same on every device. The falling pieces are only the
+    picture; a phone may show fewer of them. Proof: the same seed gives the same list of
+    fallen blocks in the laptop's and the phone's settings.
+  - The game's sum has the rules of `core.py` as committed on the day B10a is closed, and
+    brings down the same blocks in the start hall, in the small test cities and in the Red
+    Door with its neighbours. It does not have cables, sliding bearings and loose ground.
+    The comparison names every house that needs one. In the game no charge can be set on
+    such a house until B4d brings those rules. The story brings down one house, the Red
+    Door in M6, and that needs none of the three.
+  - The time on a quiet laptop is measured, and somebody has heard the fall.
 - **B11a** Ten minutes on a laptop at half speed, with a crowd, 40 rooms and a falling
   tower: 60 frames a second in quiet play, 30 while it falls, no frame over 100 ms, last
   minute as good as the first. Then once at the phone's settings, for an estimate.
