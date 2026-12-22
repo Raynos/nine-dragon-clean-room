@@ -28,7 +28,7 @@ async function open(): Promise<void> {
   const wanted = ask.get('picture') as keyof typeof pictures | null;
   if (wanted || !films.length) channel.put(await still(pictures[wanted ?? 'desk'])); else { channel.put(show); show.play(films); }
   const watch = (): Live => (live = new Live(scene, eye2, 1 / 12, [screens.mesh])); let live: Live | null = null; // the live camera hangs over the counter and looks at whoever orders: Siu Ling, in her yellow jacket
-  const eye2 = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 300); eye2.position.set(-4.5, 1.95, -4.2); eye2.lookAt(-2.4, 1.2, -5.4); const role = CAST.girl, siuLing = create(role.params, role.seed, 'npc', { outfit: role.outfit }), stands = idleState(); Object.assign(stands.pos, { x: -2.4, z: -5.4 }); stands.facing = Math.atan2(-2.1, 1.2); stands.lookAt = eye2.position; if (has('people')) { scene.add(siuLing.group); stage.each.push((dt) => siuLing.update(dt, stands)); }
+  const eye2 = new THREE.PerspectiveCamera(17, 16 / 9, 0.1, 300); eye2.position.set(-4.5, 1.75, -4.2); eye2.lookAt(-2.4, 1.24, -5.4); const role = CAST.girl, siuLing = create(role.params, role.seed, 'npc', { outfit: role.outfit }), stands = idleState(); Object.assign(stands.pos, { x: -2.4, z: -5.4 }); stands.facing = Math.atan2(-2.1, 1.2); stands.lookAt = eye2.position; if (has('people')) { scene.add(siuLing.group); stage.each.push((dt) => siuLing.update(dt, stands)); }
 
   let speakers: Speakers | null = null, frames = 0;
   if (has('screens')) stage.each.push((dt) => { channel.tick(renderer); screens.tick(dt); burn(screens, ground.beams, channel.light, ground.first, (l, r, g, b) => light.near.tint(l, r, g, b)); if (speakers && frames++ % 6 === 0) speakers.follow(camera); });

@@ -14,6 +14,7 @@ function counter(): { draws: () => number; renderer: THREE.WebGPURenderer } {
   return { draws: () => n, renderer: new Proxy(o, { get }) as unknown as THREE.WebGPURenderer };
 }
 const glass = { cracks: new THREE.Texture(), dirt: new THREE.Texture() };
+import { MIDDLE, expose } from '../../src/screens/channel';
 
 describe('one picture', () => {
   it('is drawn once for thirty screens, and not again until it changes', () => {
@@ -64,4 +65,12 @@ describe('his voice', () => {
     for (const w of [0.5, 1.4, 12]) for (let d = 1; d < 200; d *= 1.3) expect(loudness(w, d * 1.3)).toBeLessThanOrEqual(loudness(w, d));
     expect(loudness(12, 130)).toBeGreaterThan(0.012); expect(loudness(0.5, 130)).toBeLessThan(0.012);
   });
+});
+
+describe('the live camera\'s exposure', () => {
+  // a face as bright as `light`, through the film's curve, as Channel draws it
+  const film = (x: number): number => Math.min(1, Math.max(0, (x * (x * 2.51 + 0.03)) / (x * (x * 2.43 + 0.59) + 0.14))), after = (light: number, step: (now: number, middle: number) => number): number => { let e = 1; for (let i = 0; i < 40; i++) e = step(e, film(light * e)); return film(light * e); };
+  it('brings a dim face and a glaring one to the same middle, and stays there', () => { for (const light of [0.06, 0.3, 1.5]) expect(after(light, expose)).toBeCloseTo(MIDDLE, 2); });
+  it('would leave the glaring one burnt out without it, as it was', () => { expect(after(1.5, (now) => now)).toBeGreaterThan(0.85); });
+  it('never runs away in the dark', () => { expect(expose(8, 0)).toBe(8); expect(expose(1 / 64, 1)).toBe(1 / 64); });
 });
