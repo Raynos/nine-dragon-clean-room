@@ -1,10 +1,13 @@
 // Things that move and carry him (row P8): a cable car, the hook points and lips on what moves, and the way back on to it
 // after a deadly fall. The cars themselves are core/rides.ts.
 import type { Mover } from '../actors/mover';
+import type { Fight } from '../combat/fight';
 import type { Anchor, Vec } from '../core/hook';
 import { fromCar, toCar, type CarShape, type Ride, type RideSpec, type RideStop } from '../core/rides';
 import { clamp } from '../core/rng';
 import type { BoxCol } from '../core/physics';
+import type { Foe } from '../foes/foe';
+import { M } from '../metrics';
 import { fits } from './feel-walls';
 import { N } from './numbers';
 
@@ -56,33 +59,73 @@ export class CarHooks {
   moved(): void { for (const { h, ride, a } of this.all) { const { pose } = ride.cars[h.car]; Object.assign(a, fromCar(pose, h.at)); Object.assign(a.land, fromCar(pose, h.land)); } }
 }
 
+/** Seconds he has been on the small platform at the car's end, or has hung from an edge of it or of the roof: after two of them the page says how he gets up */
+export class Below {
+  secs = 0;
+  constructor(private readonly hero: Mover, private readonly ride: Ride) {}
+  tick(dt: number): void {
+    const h = this.hero, l = toCar(this.ride.cars[0].pose, h.pos), { hx } = this.ride.spec.car;
+    const low = l.y < CABLE_CAR.roof - 1 && Math.abs(l.x) < hx + 1 && Math.abs(l.z) < -PLATFORM.z1 + 1;
+    this.secs = h.st !== 'dead' && low && (h.st === 'hang' || (h.grounded && l.z < PLATFORM.z0)) ? this.secs + dt : 0;
+  }
+  /** what the page shows then */
+  get prompt(): { press: 'jump'; text: string } | null { return this.secs > 2 ? { press: 'jump', text: 'Up' } : null; }
+}
+
 /** He fell off something that moves: he comes back on to it; and if there is no room for him there now, at its next stop. */
 export class WayBack {
   private left: { ride: Ride; car: number; at: Vec; turn: number } | null = null;
+  /** whose men leave him room when he is back: set by whoever has a fight on it */
+  fight: Fight | null = null;
+  /** seconds they still hold off */
+  private calm = 0;
   constructor(private readonly hero: Mover, private readonly rides: readonly Ride[]) {}
+  private men(): Foe[] { return this.fight?.foes.filter((f) => f.alive && !f.gone && !f.yielded && !f.line?.held) ?? []; }
+  /** Nobody strikes for a moment, and who stands close takes a step back: he sees where he is before the first blow comes */
+  private room(): void {
+    const h = this.hero.pos, first = this.calm === N.roomTime; this.calm = Math.max(0, this.calm - M.tick);
+    for (const f of this.men()) {
+      if (!f.awake || !f.grounded || (f.st !== 'fight' && f.st !== 'attack')) continue;
+      const dx = f.pos.x - h.x, dz = f.pos.z - h.z, d = Math.hypot(dx, dz) || 1; if (Math.abs(f.pos.y - h.y) > 1.5) continue;
+      if (first || f.act) f.hold(this.calm);
+      if (d < N.room && N.roomTime - this.calm < N.roomStep) { f.vel.x = (dx / d) * 2.6; f.vel.z = (dz / d) * 2.6; }
+    }
+  }
   /** once a tick, after the rides */
   tick(): void {
     const h = this.hero;
-    if (!h.grounded || h.st === 'dead') return;
+    if (h.st === 'dead') return;
+    if (this.calm > 0) this.room();
+    if (!h.grounded) return;
     const ride = this.rides.find((r) => r.aboard !== null);
-    if (!ride) { this.left = null; return; }
+    // (at the very edge his middle is out over the drop, and no car carries him: he still leaves from it. Only other ground is another place)
+    if (!ride) { if (this.hero.place.phys.cast(h.pos.x, h.pos.y + 0.3, h.pos.z, 0, -1, 0, 0.9)) this.left = null; return; }
     const car = ride.aboard!, { pose } = ride.cars[car];
     this.left = { ride, car, at: toCar(pose, h.pos), turn: h.facing - pose.yaw };
+  }
+  /** the car he left, unless the crowd is on another one: the fight is there. (One man more is no crowd: the guard at the brake may not fetch him over the gap) */
+  private where(left: { ride: Ride; car: number; at: Vec }): { ride: Ride; car: number } {
+    const men = this.men(), on = (ride: Ride, car: number): number => { const { hx, hz } = ride.spec.car; return men.filter((f) => { const q = toCar(ride.cars[car].pose, f.pos); return Math.abs(q.x) < hx + 0.5 && Math.abs(q.z) < hz + 0.5 && Math.abs(q.y - left.at.y) < 1.5; }).length; };
+    let best = left, most = on(left.ride, left.car) + 1;
+    for (const ride of this.rides) ride.cars.forEach((_, car) => { const n = on(ride, car); if (n > most) { most = n; best = { ride, car, at: left.at }; } });
+    return best;
   }
   /** what src/move/back.ts asks; null: he did not leave from a ride */
   find(): { at: Vec; facing: number } | null {
     if (!this.left) return null;
-    const { ride, car, at, turn } = this.left, { pose } = ride.cars[car], { hx, hz } = ride.spec.car;
-    // (well in from the edge he went over; if something stands there, the nearest place that is free on the same floor)
-    const room = 1.3, mx = Math.max(0, hx - room), mz = Math.max(0, hz - room), x = clamp(at.x, -mx, mx), z = clamp(at.z, -mz, mz), { phys } = this.hero.place;
-    const spots = [{ x, z }]; for (let i = -2; i <= 2; i++) for (let k = -6; k <= 6; k++) spots.push({ x: (i / 2) * mx, z: (k / 6) * mz });
-    spots.sort((p, q) => Math.hypot(p.x - x, p.z - z) - Math.hypot(q.x - x, q.z - z));
+    const { at, turn } = this.left, { ride, car } = this.where(this.left), { pose } = ride.cars[car], { hx, hz } = ride.spec.car;
+    // Clear of the edges and of the men, then near where he left: the middle line if it is narrow, and well in from both ends. If the men
+    // leave no such place, the one farthest from them
+    const mx = Math.max(0, hx - N.room), mz = Math.max(0, hz - N.room), { phys } = this.hero.place, men = this.men().map((f) => toCar(pose, f.pos)).filter((q) => Math.abs(q.y - at.y) < 1.5);
+    const spots: { x: number; z: number; far: number; off: number }[] = [], wide = mx > 0 ? [-mx, 0, mx] : [0];
+    for (const x of wide) for (let k = -8; k <= 8; k++) { const z = (k / 8) * mz; spots.push({ x, z, far: Math.min(N.room, ...men.map((q) => Math.hypot(q.x - x, q.z - z))), off: Math.hypot(at.x - x, at.z - z) }); }
+    spots.sort((p, q) => q.far - p.far || p.off - q.off);
     for (const s of spots) {
       // (the floor itself is asked: at the edge his foot had sunk below it, and that height would put him into the roof)
       const from = fromCar(pose, { x: s.x, y: at.y + 0.6, z: s.z }), floor = phys.cast(from.x, from.y, from.z, 0, -1, 0, 1.1);
       if (!floor || floor.t < 1e-3 || floor.ny < 0.7) continue;
       const p = { x: from.x, y: from.y - floor.t + 0.04, z: from.z };
-      if (fits(phys, p.x, p.y, p.z)) return { at: p, facing: pose.yaw + turn };
+      if (fits(phys, p.x, p.y, p.z)) { this.calm = N.roomTime; return { at: p, facing: pose.yaw + turn }; }
     }
     const stop = ride.spec.stops[ride.to ?? ride.at ?? 0], w = stop.street ?? stop.at;
     return { at: { x: w.x, y: w.y + 0.04, z: w.z }, facing: pose.yaw };

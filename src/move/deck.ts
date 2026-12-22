@@ -50,6 +50,8 @@ export class DeckFight {
   /** right after the rides have moved */
   moved(): void {
     const { fight, deck } = this, car = deck.ride.cars[deck.car];
+    // (once he stands on it its hatch is shut for good: else it opened under the men each time he fell)
+    if (!deck.ride.lidKept && fight.hero.grounded && deck.on(fight.hero.pos)) deck.ride.lidKept = true;
     if (car.prev === car.pose) return;
     const move = (p: Vec): Vec => fromCar(car.pose, toCar(car.prev, p)), yaw = angDiff(car.prev.yaw, car.pose.yaw);
     if (this.aboard) {

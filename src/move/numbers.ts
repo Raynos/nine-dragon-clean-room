@@ -105,6 +105,9 @@ export const MOVES = {
   backHealth: start(0.5, 'x', 'plan: at least this'),
   backSteady: start(1, 's', 'just back from the dead he stops at an edge, even with sprint still held'),
   backCalm: start(2, 's', 'plan: foes hold off'),
+  room: start(3, 'm', 'the lead, 2026-12-22: back on a roof, so far from its edges and from every man'),
+  roomTime: start(1.5, 's', 'the lead, 2026-12-22: and so long nobody strikes'),
+  roomStep: start(0.45, 's', 'guess: who is close walks back for so long, about a step'),
 
   // ---- the camera in a fall
   // ---- what moves (P8)

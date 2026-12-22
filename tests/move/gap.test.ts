@@ -4,9 +4,11 @@ import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { M } from '../../src/metrics';
 import { Back } from '../../src/move/back';
-import { cableLine, CABLE_CAR, HATCH, openingCar, WayBack } from '../../src/move/cars';
+import { Below, cableLine, CABLE_CAR, HATCH, openingCar, WayBack } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
+import { findLip } from '../../src/move/feel-walls';
 import { farCar, HANDLE, twoCars, type GapEvent } from '../../src/move/gap';
+import { N } from '../../src/move/numbers';
 import { Ring } from '../combat/ring';
 import { floor, yard } from './hands';
 
@@ -57,6 +59,28 @@ describe('he runs off the roof of a car that stands', () => {
       const at = { ...c.on() }; c.go(1); const l = c.on(); if (process.env.SAY) console.log('off the roof', _, whole, at, l, c.hero.st);
       expect(at.y).toBeGreaterThan(roof - 0.05); expect(l.y).toBeCloseTo(roof, 1); expect(c.hero.grounded).toBe(true); expect(c.hero.dead).toBe(false); expect(Math.abs(l.x)).toBeLessThan(CABLE_CAR.hx - 0.8);
     }
+  }, 60000);
+});
+
+describe('he runs off the end where the platform is', () => {
+  it.each([[0, false], [0.9, false], [1.8, false], [0, true], [0.9, true]])('from x %d, sprinting %s: wherever he ends, up and jump take him to the roof, or the fall does', async (x, sprint) => {
+    const c = await cars(); c.go(0.5); c.hero.teleport({ x, y: roof + 0.05, z: -5.6 }, 0); c.go(0.2); if (sprint) c.ring.hand.press('sprint');
+    const seen: string[] = []; const look = (w: string): void => { const l = c.on(); seen.push(`${w}: ${c.hero.st} ${l.x.toFixed(1)} ${l.y.toFixed(1)} ${l.z.toFixed(1)}`); };
+    c.go(3, 0, -1, () => c.on().y < roof - 0.5); c.ring.hand.release('sprint'); look('off');
+    // (the page ends a fall 17 m under the roof)
+    const on = (secs: number, z = 0): boolean => c.go(secs, 0, z, () => { if (!c.hero.dead && !c.hero.grounded && !c.hero.hook && c.on().y < roof - 17) c.hero.die(c.hero.drop); return c.hero.grounded && c.on().y > roof - 0.1; });
+    let up = on(2.5); look('after 2.5 s'); let t = 0;
+    for (; !up && t < 12; t += 0.5) { c.tap('jump'); up = on(0.5, 1); if (t % 2 === 0) look(`${t} s of up and jump`); }
+    if (process.env.SAY) console.log('the platform end', x, sprint, up, t, seen.join(' | ')); expect(up).toBe(true); expect(t).toBeLessThan(6);
+  }, 60000);
+});
+
+describe('he hangs under the platform at the end of the car', () => {
+  it.each([[0, 1], [-1, 1], [1, 1], [0, 0]])('from x %d, stick %d: up and jump take him on to it, and on to the roof', async (x, z) => {
+    const c = await cars(); c.go(0.5); const lip = findLip(c.place.phys, { x, y: -1.6, z: -9.06 }, 0, 1, N.handLow, N.handReach, N.handOut)!; expect(lip).toBeTruthy(); c.hero.reviveOn(lip, 100); c.go(0.2); expect(c.hero.st).toBe('hang'); const l = c.on(); expect(l.y).toBeLessThan(-1);
+    const below = new Below(c.hero, c.own); let hint = -1; for (let i = 0; i < 60 * 20; i++) { c.go(1 / 60); below.tick(1 / 60); if (hint < 0 && below.prompt) hint = i / 60; } expect(c.hero.st).toBe('hang'); expect(hint).toBeGreaterThan(1.9); expect(hint).toBeLessThan(2.2);
+    let t = 0, floor = -1; for (; t < 12 && !(c.hero.grounded && c.on().y > roof - 0.1); t += 0.5) { c.tap('jump'); c.go(0.5, 0, z, () => c.hero.grounded && c.on().y > roof - 0.1); if (floor < 0 && c.on().y > -0.05) floor = t; }
+    if (process.env.SAY) console.log('under the platform', x, 'stick', z, 'hung at', l, 'on the platform after', floor, 'on the roof after', t, c.on(), c.hero.st); if (z) { expect(t).toBeLessThan(6); expect(c.on().y).toBeGreaterThan(roof - 0.1); }
   }, 60000);
 });
 
