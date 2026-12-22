@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:12:08.508315+00:00",
+  "updated": "2026-12-22T12:18:58.023090+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12371,10 +12371,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.carved-tailor-plank",
@@ -16122,10 +16125,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spring-mandarin-west-market-cedar-plaque",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.harmony-repair",
@@ -16233,10 +16239,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.tai-yuen-tools",
@@ -16254,10 +16263,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-brass-measure-tai-yuen-tools-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.lucky-laundry",
@@ -18631,10 +18643,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-spring-water-celadon-rice-bowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.blue-floral-porcelain-bowl",
@@ -20141,10 +20156,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-celadon-shift-visor-resident-seat",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "canonical-furniture-v2.canonical-barber-chair",
@@ -20914,10 +20932,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-chorus-tea-terraces-curved-seating-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape"
+      ]
     },
     {
       "id": "dragon-vein-cable-cross.decorative-tray-support",
@@ -31031,6 +31052,146 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Spring Mandarin No. 08 fruit storefront plaque",
+      "desc": "Exact historical Spring Fruit cedar painted signage remaster. Distinct carved crown, gilded profile, raised clustered tangerines and leaves, genuine turned tacks and slotted rear relief. Traditional Chinese and English identity preserved. Tracked showroom transform preserved. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spring-mandarin-west-market-cedar-plaque",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spring-mandarin-west-market-cedar-plaque-1.webp",
+      "morePreviews": [
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-2.webp",
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-3.webp",
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-4.webp",
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-5.webp",
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-6.webp",
+        "previews/ultra-spring-mandarin-west-market-cedar-plaque-7.webp"
+      ]
+    },
+    {
+      "name": "Lower City • Wing Hing 04 black enamel pawn blade",
+      "desc": "Exact legacy wall blade, with real stepped black enamel housing, rubbed gold edging and twin selectively emissive 永興押 / PAWN face panels. True closed decorative links and forged scrolled wall hanger with brace. Three verified authored details, editable baking recipe and eight matched native day/night photos. Static art only and no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-2.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-3.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-4.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-5.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-6.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-7.webp",
+        "previews/ultra-west-market-wing-hing-04-stepped-pawn-blade-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Brass Measure • Tai Yuen Hardware",
+      "desc": "P1 Furnace Ward storefront plaque: shallow domed amber porcelain with traditional Chinese and English lettering, actual stepped bronze/copper surround and four raised rear fasteners. Exact published LOD2 mount envelope and three native-validated LODs, with matched native before/after.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward-brass-measure-tai-yuen-tools-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/furnace-ward-brass-measure-tai-yuen-tools-v2-1.webp",
+      "morePreviews": [
+        "previews/furnace-ward-brass-measure-tai-yuen-tools-v2-2.webp",
+        "previews/furnace-ward-brass-measure-tai-yuen-tools-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Spring Water • Pear Garden Celadon Rice Bowl",
+      "desc": "Lobed celadon rice bowl with a true open cavity, rolled break-glaze rim, physically incised petal arcs and an unglazed turned clay foot. Three compact verified static GLBs, editable procedural source, and matched native WebGL proof amid original archive wares.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-spring-water-celadon-rice-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-spring-water-celadon-rice-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-spring-water-celadon-rice-bowl-v2-2.webp",
+        "previews/ultra-pear-garden-spring-water-celadon-rice-bowl-v2-3.webp",
+        "previews/ultra-pear-garden-spring-water-celadon-rice-bowl-v2-4.webp",
+        "previews/ultra-pear-garden-spring-water-celadon-rice-bowl-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Crescent Chorus amphitheater",
+      "desc": "Exact original public quarter seating remaster: three historic seat levels, individual ash slats and real grounded limestone courses, full dark celadon/crescent bands and keyed inner-face masonry. Interior quarter space remains clear. Three validated editable/reproducible tiers and labeled same-camera WebGL evidence compared with archived original. Court, rails, scale and hills are proof staging only. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crescent-chorus-tea-terraces-curved-seating-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-2.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-3.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-4.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-5.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-6.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-7.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-8.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-9.webp",
+        "previews/ultra-crescent-chorus-tea-terraces-curved-seating-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Cloud Lark Sparrow Lane Birds · Sparrow Town",
+      "desc": "Bespoke exact-fit Sparrow Lane Birds sign keeps the Chinese and English shop name on smoky green elm, with modeled gilt fliers, brass edges and a recessed back. Three validated LODs, editable paint and mesh generators, actual WebGL against the pinned original published LOD2. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-2.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-3.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-4.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-5.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-6.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-7.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-8.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-9.webp",
+        "previews/ultra-sparrow-cloud-lark-bilingual-shop-sign-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Visor Barracks • Celadon Shift No. 16 residential bench",
+      "desc": "Exact standalone P1 Visor resident bench remaster. Three separately shaped oiled ash slats with real clear gaps, celadon pressed saddle frames, off-center curved stretcher profile and small inset brass fastening details. Original resident room scale and exact archived slot in matched native proof. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-celadon-shift-visor-resident-seat",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-celadon-shift-visor-resident-seat-1.webp",
+      "morePreviews": [
+        "previews/ultra-celadon-shift-visor-resident-seat-2.webp",
+        "previews/ultra-celadon-shift-visor-resident-seat-3.webp",
+        "previews/ultra-celadon-shift-visor-resident-seat-4.webp",
+        "previews/ultra-celadon-shift-visor-resident-seat-5.webp",
+        "previews/ultra-celadon-shift-visor-resident-seat-6.webp"
+      ]
+    },
     {
       "name": "Water Tower Village • Tricolor Nine 09 decorative pipe rack",
       "desc": "Exact rooftop legacy module with three genuinely closed colored curved shapes, seated bronze ferrules, three sculpted open spoke wheels, backed ceramic plaque and two fitted stone pad supports. Three verified geometry levels, deterministic editable source and seven actual native WebGL images, matched to exact archived pool source replay. Nonfunctional static art only.",
