@@ -1,8 +1,9 @@
 # Both Hands: the mega build of Nine Dragon
 
 > **State:** stage one open, 2026-12-22: Start on stage one now. Stage two is shut. It
-> opens only when the owner has said yes to the finished city and this line says
-> "stage two open".
+> opens when nothing in the city falls at normal load, it is clearly denser, and this line
+> says "stage two open". The owner let the lead lock it while he is away. His no still
+> changes it.
 
 ## Stage one: start now
 
@@ -10,7 +11,7 @@
 
 1. **Now.** Every row marked **Open**, once the rows it needs have passed. That is
    174 rows. None of them needs the final city.
-2. **When the owner says yes to the city.** Its data, the whole city in grey, the laptop
+2. **When the city is locked.** Its data, the whole city in grey, the laptop
    test, mission 1 in grey and the first real street: B4d, B4c, B7, B20, B11a, M1a, L4, Z5,
    Z7.
 3. **After that, to release:** districts, missions and the rest.
@@ -47,8 +48,8 @@ rows until it says they are yours. The lead pulls before starting, and often aft
 **Rules for tonight**
 
 - **Never stop a running helper.** Message it, or add one beside it.
-- **Twelve helpers at once at most.** When lanes 2 to 4 become yours, fill lane 2 first,
-  because the owner's yes depends on it. They write no game code, so they need not wait
+- **As many helpers as the work needs.** When lanes 2 to 4 become yours, fill lane 2 first,
+  because stage two depends on it. They write no game code, so they need not wait
   for B2.
 - **Timing needs a quiet machine.** Do B9a before the first city test, or between two.
 - **B3 and B14 are one job in one quiet hour,** after B6 and B12, while no other helper is
@@ -81,10 +82,10 @@ everything else is about 29 more.
   weight or it falls.
 - The look: the approved pictures, moving.
 - The tone: realistic, cool and serious, with a joke only now and then.
-- Big falls kill. The hook, the umbrella or a ledge saves him.
+- Big falls kill. The hook, the umbrella, a ledge, an awning, a net or deep water saves him.
 - About 1,000 rooms you can enter, each designed on purpose.
-- The build waits for one answer only: your yes to the city. Otherwise it pushes on, and
-  redoes the work after a no.
+- The build waits for no answer. The lead locks the city and the story when they pass, and
+  redoes the work after a no. Only fully finished districts wait for your yes to the city.
 
 **The order of work**
 
@@ -200,9 +201,10 @@ These are the owner's. The full list is in
 - **Player.** Many weapons, hacking, and leg implants for dash and double jump.
   Grapple, climb, wall-run, glide and ride. Bosses and hidden masters teach moves.
   Easy, normal and hard. The bar is Showcase and Signal Dunes, two sister games.
-- **Falls.** A long fall with no hook, umbrella or ledge kills, and he starts again
-  from the last safe spot. Short falls hurt. The heights are in
-  [the player chapter][player].
+- **Falls.** A fall over 25 m kills, unless the hook, the umbrella, a ledge, an awning, a
+  net or deep water saves him. He starts again from the last safe spot. From 7 m it hurts.
+- **From the opening** he has the hook, dash and double jump. Kang gives him the umbrella
+  in mission 3. Ordinary people cannot be hurt.
 - **Story.** Both Hands is approved, with Foreman Wu, with Yun and Fei as women, and
   with the player choosing what happens to Mrs Fong. The block at level 6 is a rescue
   and a fight down through a building coming apart, both at once.
@@ -225,39 +227,35 @@ These are the owner's. The full list is in
   public-domain one wins if it is good enough. Files made from Epic's person ship only
   inside the built game, never in this repository.
 - **Voices.** The free voice tool may be used.
+- **Speed.** 60 frames a second with the full look, on an ordinary laptop too. There is no
+  fallback to 30. If the build gets stuck, Codex Astra 6.3 helps.
 - **Machines.** The laptop comes first, at full power. There are no phones to test on
   for now, so every phone figure is an estimate. A phone version is still the aim: the
   same city and story, with fewer people, less detail and less collapse.
 - **Pace.** The whole zone in rough grey first. Then districts are finished one at a
   time, every room included, starting with the ones the first missions use.
 - **Model.** Opus 5.6 does all the work. Never start a Fable helper, even if an older
-  document says to. The one exception is W4, the outside review by Codex Astra.
-- **Waiting.** Levels and finished districts wait for the owner's yes to the city. Nothing
-  else waits, and the build never stops for any other answer.
+  document says to. Codex CLI makes the art and the mockups. Codex Astra 6.3 does the
+  outside review (W4), and may help where a look or the speed proves hard.
+- **Waiting.** Levels wait until the city is locked, and finished districts until the owner
+  has said yes to it. Nothing else waits, and the build never stops for an answer.
+- **The start square** has no boss of its own. Beaten bosses come there for rematches.
+- **The beach's sun** is one giant lamp on four chains.
+- **The empty tower** may repeat its rooms, with doors he can only knock on. Only there.
+- **Ren Tao's head** is the free one. Epic's stays in reserve, above all for Zhen.
 
 ## Defaults the owner can overrule
 
-These are **not** the owner's decisions. They are the chapters' own answers, used
+These are **not** the owner's decisions. The ones he has answered have moved up to
+[Settled decisions](#settled-decisions). They are the chapters' own answers, used
 until the owner says otherwise.
 
 | Question                                   | We go with             | From   |
 |--------------------------------------------|------------------------|--------|
-| From what height does a fall kill?         | Over 25 m. From 7 m it | player |
-|                                            | hurts                  |        |
-| Do awnings, nets and deep water also save  | Yes                    | player |
-| him?                                       |                        |        |
-| May the empty tower repeat its rooms, with | Yes, there only. The   | story  |
-| doors he can only knock on?                | story needs it         |        |
-| If the draw cost cannot be cut enough, do  | Yes, and the build     | build  |
-| plain laptops run at 30 frames a second?   | goes on                |        |
 | Does the start get two shares of content,  | Yes                    | zone   |
 | and Engine Row one?                        |                        |        |
-| Does Kang give him the umbrella in mission | Yes. Before that, hook | story  |
-| 3?                                         | only                   |        |
 | May the hook reach 25 m, not 15, in a fast | Yes, only then         | player |
 | fall?                                      |                        |        |
-| Does he have dash and double jump from the | Yes                    | player |
-| opening?                                   |                        |        |
 | Are the firework launcher and the rail     | Yes, parked            | player |
 | rifle left out?                            |                        |        |
 | Does the crossbow lose its jumping spark?  | Yes. A heavy bolt that | editor |
@@ -272,7 +270,6 @@ until the owner says otherwise.
 |                                            | rares                  |        |
 | Does the player keep the whole city after  | Yes                    | zone   |
 | any ending?                                |                        |        |
-| Can he hurt ordinary people?               | No. They duck and run  | people |
 | Do five newcomers judge finished scenes?   | Yes, twice             | people |
 | Does only the build machine write to       | Yes                    | build  |
 | `main`?                                    |                        |        |
@@ -324,7 +321,7 @@ Rows not named here fit in beside these as soon as their needs are met.
 - **K8 before M6.** The coming-apart building is a grey room first.
 - **P1 to P3 before any filmed fight.** Today the sword cuts behind him.
 - **W1 before any mission file is changed,** and W5 before any K row or T5.
-- **G8 before B4d.** No city data goes into the game until the owner has said yes.
+- **G7 before B4d.** No city data goes into the game until the city is locked.
 - **M1a as soon as it can be played.** Stand-in bodies, and captions in place of films. It
   shows early whether the parts make a game.
 - **D4 before every other share is dressed.** Time it, then re-plan the other 23 from it.
@@ -595,8 +592,9 @@ wind on.
 - **G7** Done if one report covers the whole city with nothing fallen, or with every
   failure listed and mended; otherwise run it. Then remove twenty supports one by one:
   what they held must fall.
-- **G8** Done if DECISIONS holds the owner's yes; otherwise show the pictures ONE-CITY asks
-  for and a short film, and ask one question. A no goes back to the row it names.
+- **G8** Done if DECISIONS says the city is locked; otherwise make the pictures ONE-CITY asks
+  for and a short film, put them on the owner's page, and lock it if G7 passes and it is
+  clearly denser. The owner looks afterwards. A no goes back to the row it names.
 - **G9** Done if all 24 districts have a sheet and every mission place has a home;
   otherwise write the start, Sparrow Town and Coffin Row. Every marked climb has a ledge,
   floor or net at most 24 m below each hold.
@@ -1387,7 +1385,7 @@ So that nobody opens these again:
 - **Six weapon families,** not five, in the sound list.
 - **Rooms load at about 30 m,** not 16 m.
 - **240 street counters,** ten a share. 72 of them sell food.
-- **Portraits come from the game's own heads.** No new pictures unless the owner asks.
+- **Portraits come from the game's own heads.** Other art comes from Codex CLI.
 - **Closed routes need 9 m of bare wall,** because a wall-run adds to the ledge catch.
 - **Shares run ahead side by side, and are finished one district at a time.**
 - **New rows for work no chapter had:** room sheets and their checker (B16), mistakes
