@@ -808,14 +808,22 @@ off the rock in a full storm and closes again: the push lands 10.6 m off the mid
 20.2 m would tip it. This is the arch alone with its houses, not yet in the whole city.
 At 1.2 times the wind it stands, at twice the load it falls.
 
+The press on the rock is worked out for a stiff block that can push but not pull, off its
+middle both ways, streets empty. In the worst gust 68 to 73% of a whole end stays on the
+rock (the windward foot by itself lets go over up to 91%). The south-east corner of the
+east end hangs over the cliff's edge: there the sum leaves out all rock less than 3 m from
+the edge. The test itself shows up to 9 MPa on spots of 0.3 m2 there, because it draws
+less rock under that corner than there is.
+
 | Check                          | Needs         | Has              |
 |--------------------------------|---------------|------------------|
 | Sliding, both blocks and tie   | 0.20          | 0.45 allowed     |
 | Least weight on one end        | above 0       | 486 MN           |
 | Sliding, the ten post pads     | 0.09          | 0.45 allowed     |
 | Least weight on a pad          | above 0       | 6.5 MN           |
-| Rock at the pressed edge       | 1.7 MPa       | 5 allowed        |
-| the same at 1.2 times the wind | 2.1 MPa       | 5 allowed        |
+| Rock, hardest spot, west end   | 1.9 MPa       | 5 allowed        |
+| Rock, hardest spot, east end   | 2.7 MPa       | 5 allowed        |
+| the same at 1.2 times the wind | 4.2 MPa       | 5 allowed        |
 | Block, shear right through     | 0.7 MPa       | 2.0 with bars    |
 | Tie, bending where it is cast  | 0.9 MPa       | 5.0 with bars    |
 | Tie, shear there               | 0.14 MPa      | 2.0 with bars    |
