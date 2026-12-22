@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:12:07.752342+00:00",
+  "updated": "2026-12-22T07:16:13.292447+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17958,10 +17958,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-counter-apothecary-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.checkout-and-packing-desk",
@@ -20483,10 +20486,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-drip-l06-corridor-lamp-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.decorative-protective-rail",
@@ -20499,10 +20505,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-juniper-loop-passage-rail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.raised-tactile-paving",
@@ -25885,10 +25894,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-lattice-station-screen-v2",
       "preview": "previews/ultra-crane-court-diamond-weave-screen.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby"
+      ]
     },
     {
       "id": "ultra-crane-court-lobby.double-rib-court-handrail",
@@ -26281,10 +26293,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-kingfisher-estuary-flight-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs"
+      ]
     },
     {
       "id": "ultra-through-tower-carriage.swan-latch",
@@ -29921,6 +29936,101 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ginkgo Counter | West Market Herb Cabinet",
+      "desc": "Camphor shop cabinet with four stock shelves, twenty-four individually shaped inventory containers, fixed glazed doors, and vintage bronze joinery. Actual jar glass, separate artwork and solid shelves, matched archived comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ginkgo-counter-apothecary-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ginkgo-counter-apothecary-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ginkgo-counter-apothecary-v2-2.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-3.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-4.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-5.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-6.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-7.webp",
+        "previews/ultra-ginkgo-counter-apothecary-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Crane Lattice • Station Weave Screen",
+      "desc": "A fixed open lift-lobby screen with alternating three-dimensional metal bands, glazed side rails and a cast station crest. Real see-through diamond apertures, original local envelope and three reviewed mesh tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-lattice-station-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crane-lattice-station-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crane-lattice-station-screen-v2-2.webp",
+        "previews/ultra-crane-lattice-station-screen-v2-3.webp",
+        "previews/ultra-crane-lattice-station-screen-v2-4.webp",
+        "previews/ultra-crane-lattice-station-screen-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Throat’s Foot • Juniper Loop 04 passage rail",
+      "desc": "Original-fit Throat’s Foot ornamental passage rail with glazed continuous curve, independently seated open spindlework, bronze floor hardware and fired enamel plaque. Exact original isolated kit mesh compared at three real matched setups: full, close and underpass stairs. Three validated static LODs, no gameplay integration or safety rating.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-juniper-loop-passage-rail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-2.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-3.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-4.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-5.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-6.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-7.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-8.webp",
+        "previews/ultra-throats-foot-juniper-loop-passage-rail-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Estuary Flight • South Span kingfisher bullnose riser",
+      "desc": "Independently authored Eighteen Steps stair fascia with rounded honed limestone, real recessed grip grooves, and a three-tile slip-painted kingfisher mural. Three exact-fit LODs with matched original and same-kit landing/railing proofs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-kingfisher-estuary-flight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-south-span-kingfisher-estuary-flight-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-span-kingfisher-estuary-flight-v2-2.webp",
+        "previews/ultra-south-span-kingfisher-estuary-flight-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Drip L06 · Corridor Lamp",
+      "desc": "Sheltered transit fixture remastered with actual thick reeded glass, raised bronze guard, green enamel and opal core. Drawable wall assembly is separate from the optional ceramic witness and preserves original local envelope. Includes matched-original WebGL proof plus host light on/off on a separate native test corridor. Art only; not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-drip-l06-corridor-lamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-drip-l06-corridor-lamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-2.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-3.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-4.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-5.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-6.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-7.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-8.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-9.webp",
+        "previews/ultra-jade-drip-l06-corridor-lamp-v2-10.webp"
+      ]
+    },
     {
       "name": "Indigo Traverse Six • West Market Striped Awning",
       "desc": "Remasters the exact pedestrian storefront awning with ten linen panels on a continuous solid textile roof, bound valance and Chinese/English sewn badge, hand-basted repair, and paired genuine fold-arm geometry. Retains historical mount and local envelope; actual West Market storefront context and same-camera donor.",
