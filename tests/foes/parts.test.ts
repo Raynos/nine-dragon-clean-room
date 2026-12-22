@@ -1,0 +1,27 @@
+// A head made beforehand in a worker (src/yard/parts.ts) is the one create() would have made.
+import { describe, expect, it } from 'vitest';
+import { CREW, HO } from '../../src/foes/clips/crew';
+import { COURIER_OUTFIT } from '../../src/hero/garments';
+import { create, type Hero } from '../../src/hero/hero';
+import type { Tier } from '../../src/hero/params';
+import { headOf } from '../../src/town/shared';
+import { tailor } from '../../src/town/tailor';
+import { orderOf, partsOf, type Whose } from '../../src/yard/parts';
+import * as THREE from 'three/webgpu';
+
+const HIM: Whose = { params: {}, seed: 1, outfit: COURIER_OUTFIT };
+const meshes = (h: Hero): [string, number[]][] => (h.meshes as THREE.Mesh[]).filter((m) => m.name === 'head' || m.name === 'eyeShade').map((m) => [m.name, Array.from(m.geometry.attributes.position.array as Float32Array)]);
+
+describe('a head made beforehand', () => {
+  it.each<[string, Whose, Tier]>([['a guard', CREW[0], 'npc'], ['Ho', HO, 'npc'], ['the hero', HIM, 'heroPhone']])('of %s is the one the body would have made', (_n, who, tier) => {
+    // (what crosses to a worker is a copy without functions)
+    const m = structuredClone(tailor(structuredClone(orderOf(who, tier)))), own = create(who.params, who.seed, tier, { outfit: who.outfit }), given = create(who.params, who.seed, tier, { outfit: who.outfit, head: headOf(m), face: new THREE.Texture() });
+    expect(given.marks?.lidClose).toBe(own.marks?.lidClose); expect(given.marks?.thin).toBe(own.marks?.thin);
+    const a = meshes(given).find(([n]) => n === 'head')!, b = meshes(own).find(([n]) => n === 'head')!;
+    expect(a[1].length).toBeGreaterThan(1000); expect(a[1]).toEqual(b[1]);
+  });
+  it("the hero's is his own, and no townsman's with his numbers", () => {
+    const o = orderOf(HIM, 'heroPhone'); expect(o.courier).toBe(true); expect(tailor({ ...o, courier: false }).head.geo.pos).not.toEqual(tailor(o).head.geo.pos);
+  });
+  it('without a worker there are none, and the body makes its own', async () => { expect(await partsOf(CREW[0])).toBeUndefined(); });
+});

@@ -29,7 +29,7 @@ let one: Tailoring | null = null;
 /** there is one for the page. It works while other things load. */
 export const tailoring = (): Tailoring => (one ??= new Tailoring());
 
-class Tailoring {
+export class Tailoring {
   private readonly waiting = new Map<string, { o: Order; done(m: Made): void }>();
   private worker: Worker | null = null;
   constructor() {

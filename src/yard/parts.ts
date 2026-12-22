@@ -1,0 +1,50 @@
+// A body's head and its painted face are three quarters of what making the body costs: 150 of 200 ms for a guard, over a second
+// for the hero. Here workers make them (town/tailoring.ts), so that a picture only has to put the rest together:
+//
+//   new FoeBody(foe, 'npc', role, await partsOf(role, 'npc'))
+//
+// Parts are for one body: create() goes on working on the head it is given.
+import * as THREE from 'three/webgpu';
+import { COURIER_OUTFIT } from '../hero/garments';
+import type { GangRole } from '../hero/gang';
+import type { HeadBuild } from '../hero/head';
+import type { Tier } from '../hero/params';
+import { headOf } from '../town/shared';
+import type { Made, Order } from '../town/tailor';
+import { Tailoring } from '../town/tailoring';
+
+export type Whose = Pick<GangRole, 'params' | 'seed' | 'outfit'>;
+/** as create() takes them */
+export interface Parts { head: HeadBuild; face: THREE.Texture }
+
+/** the hero as yard/bodies.ts makes him */
+const HIM: Whose = { params: {}, seed: 1, outfit: COURIER_OUTFIT };
+/** what the worker is asked for. `covered`: he gets a finished head (src/faces) over this one, so its face is only painted in case that never comes */
+export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = false): Order {
+  const { boots, hair } = outfit, near = tier === 'hero' || tier === 'heroPhone';
+  // (of his clothes a head needs the soles it stands on and the hair)
+  const o = { params, seed, tier, outfit: { boots, hair }, courier: near && outfit === COURIER_OUTFIT, covered } as unknown as Omit<Order, 'key'>;
+  return { ...o, key: JSON.stringify(o) };
+}
+
+let hands: Tailoring[] | null = null, turn = 0;
+const made = new Map<string, Promise<{ m: Made; face: THREE.Texture } | undefined>>();
+/** Undefined: there is no worker here, or it could not. create() then makes them itself, as it always has */
+export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): Promise<Parts | undefined> {
+  if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return undefined;
+  const o = orderOf(who, tier, covered); let had = made.get(o.key);
+  if (!had) {
+    hands ??= Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
+    made.set(o.key, had = hands[turn++ % hands.length].make(o).then((m) => {
+      if (!m.face) return undefined;
+      const face = new THREE.Texture(m.face as unknown as HTMLImageElement); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = true;
+      return { m, face };
+    }).catch((e: unknown) => { console.warn('a head is made on the page, not in a worker:', e); return undefined; }));
+  }
+  const all = await had; if (!all) return undefined;
+  // (two men of one role share the painted face, and each has his own head)
+  const { head } = all.m, cut = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).slice()])) as T;
+  return { face: all.face, head: headOf({ ...all.m, head: { ...head, geo: cut(head.geo), shade: head.shade && cut(head.shade), morphs: head.morphs.map((x) => x.slice()), normals: head.normals?.map((x) => x.slice()), marks: { ...head.marks } } }) };
+}
+/** the hero's own. `covered`: he gets his finished head afterwards */
+export const heroParts = (tier: Tier = 'hero', covered = true): Promise<Parts | undefined> => partsOf(HIM, tier, covered);

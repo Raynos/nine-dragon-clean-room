@@ -19,6 +19,7 @@ import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Tier } from '../hero/params';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
+import type { Parts } from './parts';
 
 /** which blow of the one clip format each of the sword's moves is (hero/anim/blows.ts) */
 export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cleave', launch: 'rise', 'sky cut': 'cut', counter: 'counter' };
@@ -42,8 +43,9 @@ export class HeroBody {
     grip.updateWorldMatrix(true, false);
     return [this.near.set(0, 0.42, 0).applyMatrix4(grip.matrixWorld), this.far.set(0, 0.825, 0).applyMatrix4(grip.matrixWorld)];
   }
-  constructor(private readonly fight: Fight, tier: Tier = 'hero') {
-    this.body = create({}, 1, tier, { outfit: COURIER_OUTFIT });
+  /** `parts`: his head and face, made beforehand (parts.ts) */
+  constructor(private readonly fight: Fight, tier: Tier = 'hero', parts?: Parts) {
+    this.body = create({}, 1, tier, { outfit: COURIER_OUTFIT, ...parts });
     fight.on((e) => {
       if (e.type !== 'hurt' && e.type !== 'scathed') return;
       const me = fight.hero.pos, p = e.type === 'hurt' ? e.tell.foe.pos : { x: me.x - e.dx, z: me.z - e.dz }, far = Math.hypot(p.x - me.x, p.z - me.z);
@@ -94,10 +96,10 @@ export class FoeBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
-  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>) {
+  constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>, parts?: Parts) {
     const own = foe.kind.id in FOE_CLIPS ? bodiesOf(foe.kind.id) : null, roles = own?.roles ?? GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
     const { params, seed, outfit } = who ?? role, fittings = who?.fittings;
-    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings });
+    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;
     worn(who ?? role, this.body);
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
