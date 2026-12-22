@@ -16,7 +16,7 @@ import { Standing } from '../standing';
 import { ClimbWords } from './climb-words';
 import { once } from './talks';
 import { TOWER } from './valley';
-import { beam } from './wall-look';
+import { beam, washing } from './wall-look';
 
 /** where each piece begins again, and how high he has to stand for the next (m) */
 const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' } as const, UP = { carried: 19.5, burnt: 30.5 } as const;
@@ -26,7 +26,7 @@ const PACE = { up: 2.5, side: 2.2 };
 
 class Climb implements Extra {
   /** she waves at somebody across the gap: for so long already (s), or not */ waves = -1; /** the guards' torches are drawn: not while one looks at the city */ torch = true; pair!: Pair; readonly yun: Hero = bodyOf('yun'); private reach = 0; private state: HeroState | null = null; private readonly rider: Hero;
-  private readonly beams: ReturnType<typeof beam>[] = []; private readonly sheets: { l: Line; all: THREE.Mesh[] }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
+  private readonly beams: ReturnType<typeof beam>[] = []; private readonly sheets: { l: Line; w: ReturnType<typeof washing>; /** which torch shines on them */ by: number; /** 1, or less while they hang between the lens and him */ thick: number }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
   constructor(private readonly game: Game) {
     const { him } = game, { group } = this; this.words = new ClimbWords(game); game.scene.add(this.yun.group, group); this.begins();
     // (the page draws him; so what the seat says about him is kept, and handed to it)
@@ -36,8 +36,7 @@ class Climb implements Extra {
       const b = beam(t.half); group.add(b.group); this.beams.push(b);
       this.guards.push(new Standing(group, GANG.cleaver_boy[0], { x: t.from.x, y: t.from.y - 1.6, z: t.from.z, facing: Math.PI }));
     }
-    const cloth = new THREE.MeshStandardNodeMaterial({ color: 0xd8dde0, roughness: 0.9, side: THREE.DoubleSide }), rope = new THREE.MeshStandardNodeMaterial({ color: 0x3a342c });
-    for (const l of torches.lines) { const w = l.b.x - l.a.x, r = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, 0.03), rope); r.position.set((l.a.x + l.b.x) / 2, l.a.y, l.a.z); group.add(r); this.sheets.push({ l, all: Array.from({ length: 4 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w / 4 - 0.06, 1), cloth); m.castShadow = true; m.position.set(l.a.x + (w / 4) * (i + 0.5), l.a.y, l.a.z); group.add(m); return m; }) }); }
+    for (const l of torches.lines) { const w = washing(l); group.add(w.group); this.sheets.push({ l, w, thick: 1, by: Math.max(0, torches.torches.findIndex((t) => t.id === (l.id === 'one' ? 'low' : 'high'))) }); }
     game.extras.add(this);
   }
   /** what they say on the way up */ readonly words: ClimbWords;
@@ -56,8 +55,13 @@ class Climb implements Extra {
     const { torches: T, yun } = this.pair, { hero } = this.game;
     for (const b of this.beams) b.group.visible = this.torch;
     T.torches.forEach((t, i) => { const a = T.aim[i]; this.beams[i].draw(t.from, a); const g = this.guards[i]; g.facing = Math.atan2(a.x - t.from.x, a.z - t.from.z); if (Math.abs(g.pos.y - hero.pos.y) < 16) g.draw(dt); });
-    for (const { l, all } of this.sheets) { const left = T.down.get(l.id), open = left === undefined ? 0.28 : left > 0 ? 1 : 0; all.forEach((m, j) => { const to = l.drop * open; m.scale.y += (to - m.scale.y) * (1 - Math.exp(-(6 + j) * dt)); m.visible = m.scale.y > 0.05; m.position.y = l.a.y - m.scale.y / 2; m.rotation.x = 0.05 * Math.sin(T.t * 1.7 + j); }); }
+    for (const s of this.sheets) { const { l, by } = s, left = T.down.get(l.id), open = left === undefined ? 0.28 : left > 0 ? 1 : 0, { from, half } = T.torches[by]; s.thick += ((this.hides(l, l.drop * open) ? 0.2 : 1) - s.thick) * (1 - Math.exp(-8 * dt)); s.w.draw(dt, open, T.t, { from, to: T.aim[by], half }, s.thick); }
     if (yun) { lendHat(this.game.him, null); setDown(this.yun, yun.at, yun.facing); const p = hero.pos; this.yun.update(dt, { pos: yun.at, facing: yun.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? { x: TOWER.x, y: 40, z: TOWER.z } : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
+  }
+  /** Does this line's washing hang between the lens and him? It hides him from the torches, not from the player */
+  private hides(l: Line, long: number): boolean {
+    const { cam: { eye: e }, hero: { pos: p } } = this.game, z = l.a.z, k = (z - e.z) / (p.z - e.z); if (!(k > 0 && k < 1)) return false;
+    return [0.2, 1, 1.8].some((up) => { const x = e.x + (p.x - e.x) * k, y = e.y + (p.y + up - e.y) * k; return x > Math.min(l.a.x, l.b.x) - 0.5 && x < Math.max(l.a.x, l.b.x) + 0.5 && y < l.a.y + 0.2 && y > l.a.y - long - 0.3; });
   }
   /** her body under him, and how he sits on it */
   carried(dt: number): HeroState | null {
