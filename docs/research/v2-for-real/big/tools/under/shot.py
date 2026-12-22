@@ -13,7 +13,8 @@ GENTLE=(_ROOT+'/gentle')
 def glyphs():
     from PIL import ImageDraw, ImageFont
     out=b''; F=ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc',30)
-    for c in '茶樓酒食麵館旅社夜市藥當金龍城火鍋理髮牙醫雀館香燭棺木海鮮粥飯燒臘書店鐘錶電器水井廟街九天地人和平安福祿壽喜東西南北中發財來客滿堂紅花生果麻雀': im=Image.new('L',(32,32)); ImageDraw.Draw(im).text((16,16),c,font=F,fill=255,anchor='mm'); out+=im.tobytes()
+    for c in '市燈夜市晚安樓梯街河底湯即將開幕紅門戲院紅門大廈第一發電站非工作人員禁止入內貨梯後門往電梯請勿攜帶刀具'.ljust(96):                                          # real words
+        im=Image.new('L',(32,32)); ImageDraw.Draw(im).text((16,16),c,font=F,fill=255,anchor='mm'); out+=im.tobytes()
     return out
 def scene(path,look,off=(),cut=None,axis=2,haze=1,seg=None,ex=None,far=1.):
     a=np.load('prims.npy') if seg is None else seg; l=np.load('lamps.npy'); v=np.load('voids.npy') if cut is not None else np.zeros((0,9),np.float32); from ground import G

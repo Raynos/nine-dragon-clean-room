@@ -112,13 +112,20 @@ same kit runs everywhere; it isn't made for one view.
 - **The floor** changes every few metres, with patches, a barred drain, covers,
   steps and puddles.
 - **Overhead:** wires, pipes, awnings, washing, cooling boxes, lanterns, and
-  signs at different heights.
+  signs at different heights. Most lamp tubes hang across the street. One in
+  seven is dead.
+- **Signs** say only words from `story-v2/NAMES.md`. That list has very few words
+  a shop would use, so 夜市, 晚安 and 樓梯街 come round often. About twenty plain
+  shop words (tea house, noodles, barber, chemist) would mend it.
 
 The mess is only drawn. The tester counts it as part of the 5 kPa of crowd on
 every deck. A shop front is cut out of the picture of its building, but the
 building is still tested as one whole shell.
 
-**Kang's door** is at the top of five steps, on the street at -58. Straight
+**Kang's door** is at the top of five worn steps, on the street at -58. The
+theatre's name, 紅門戲院, is over it. There is a mat, a brass sill, a tin canopy,
+a ticket window, bills, bicycles and a noodle stall, and people are going in.
+The mission speaks of thirty steps; the rest are the stair street below. Straight
 lines from the top step to floor 40 of the New Tower (+121) are clear at all
 seven points tried across the tower. The rest of the upper city was a stand-in
 in that check, so it has to be run again with the real one.

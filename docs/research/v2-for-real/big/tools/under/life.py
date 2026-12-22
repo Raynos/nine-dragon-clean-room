@@ -110,7 +110,7 @@ def shop(b,u0,u1,f,R,rn):
         b.box(q+.72,.34,f+.2,(.26,.4,.2),13,REDL,em=.8)
         for i in range(3): b.box(q-.55+i*.13,.17,f+.12,(.09,.07,.24),12,rn.choice([DARK,(.30,.05,.05),(.35,.33,.30)]))
         return
-    b.box(m,H-.16,f+R*.55,(w*.55,.06,.10),13,light,em=4.); b.lamp(m,H-.5,f+R*.45,light,3.6,8.); shelf=rn.choice([(.20,.12,.07),IRON,(.14,.20,.20)])
+    b.box(m+rn.uniform(-.2,.2)*w,H-.16,f+R*.5,(min(1.2,w*.45),.06,.08),13,light,turn=rn.choice((0,90,90)),em=2.6); b.lamp(m,H-.5,f+R*.45,light,3.6,8.); shelf=rn.choice([(.20,.12,.07),IRON,(.14,.20,.20)])
     for i in range(4):                                                                             # shelves right up the back, all full
         h=.62+i*.58; b.box(m,h,f+R-.24,(w-.2,.035,.38),12,shelf); v=u0+.18
         while v<u1-.2:
@@ -139,14 +139,16 @@ def ground_(b,w,f,rn):
     """nobody ever laid this floor in one go: patches, a drain with bars, a cover, steps"""
     for _ in range(rn.randint(4,7)):
         s=(rn.uniform(.5,2.4),.014+rn.random()*.012,rn.uniform(.4,min(1.7,f*.5))); m=rn.random(); u=rn.uniform(-w/2+s[0]/2,w/2-s[0]/2); d=rn.uniform(.1+s[2]/2,f-.05-s[2]/2)
-        b.box(u,s[1]/2,d,s,2 if m<.35 else 0 if m<.8 else 3,rn.choice([(.20,.195,.18),(.14,.14,.14),(.23,.215,.19),(.17,.13,.11),(.13,.155,.15)]) if m<.8 else (.20,.20,.20))
-    for _ in range(rn.randint(2,5)): b.ball(rn.uniform(-w*.46,w*.46),0,rn.uniform(.3,f-.2),(rn.uniform(.25,1.1),.012,rn.uniform(.15,.5)),7,DARK)                                # puddles
+        b.box(u,s[1]/2,d,s,2 if m<.35 else 0 if m<.8 else 3,rn.choice([(.15,.145,.135),(.11,.11,.11),(.17,.16,.14),(.14,.11,.09),(.10,.12,.115)]) if m<.8 else (.20,.20,.20))
+    for _ in range(rn.randint(2,4)):                                                               # water lies along the drain and runs to it. The drawing tool tears the edges (patch_ts.py)
+        u=rn.uniform(-w*.42,w*.42); d=f-.34-rn.uniform(.1,.5); k=rn.uniform(.5,1.3); b.ball(u,.004,d,(k,.022,k*rn.uniform(.35,.6)),7,DARK)
+        if rn.random()<.6: b.ball(u+rn.uniform(-.5,.5),.004,max(.5,d-rn.uniform(.5,1.4)),(rn.uniform(.3,.6),.022,rn.uniform(.5,1.)),7,DARK)
     for _ in range(rn.randint(4,10)): s=rn.uniform(.05,.16); b.box(rn.uniform(-w*.48,w*.48),.03,rn.choice((rn.uniform(.1,.5),f-rn.uniform(.05,.5),rn.uniform(.1,f-.1))),(s*1.6,.012,s),12,rn.choice([(.34,.32,.27),(.22,.17,.10),(.28,.06,.04)]),turn=rn.uniform(0,90))      # litter
     b.box(0,.013,f-.34,(w,.026,.26),12,(.015,.015,.015))
     for i in range(int(w/.34)): b.box(-w/2+.17+i*.34,.026,f-.34,(.05,.03,.27),3,(.24,.24,.24))
     if rn.random()<.4: u=rn.uniform(-w*.35,w*.35); b.rod((u,0,f*.45),(u,.03,f*.45),.34,3,(.17,.17,.17))
-    if rn.random()<.55: s=rn.uniform(1.2,2.6); b.box(rn.uniform(-w/2+s/2,w/2-s/2),.08,f-.12,(s,.16,.5),0,(.30,.29,.27))
-    if rn.random()<.5: b.box(rn.uniform(-.2,.2)*w,.06,.3,(w*rn.uniform(.3,.6),.12,.36),0,(.28,.27,.25))
+    if rn.random()<.55: s=rn.uniform(1.2,2.6); b.box(rn.uniform(-w/2+s/2,w/2-s/2),.08,f-.12,(s,.16,.5),0,(.20,.19,.175))
+    if rn.random()<.5: b.box(rn.uniform(-.2,.2)*w,.06,.3,(w*rn.uniform(.3,.6),.12,.36),0,(.18,.17,.155))
 def ceiling(b,w,f,H,rn,shops):
     """over your head: wires, pipes, awnings, washing, cooling boxes, and signs that stick out at every height"""
     top=max(3.,min(H-.25,7.5))

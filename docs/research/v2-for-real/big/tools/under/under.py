@@ -14,7 +14,7 @@ def grow(at,w,y0,y1,f,yw,dd,rn,dens=1.,reach=2.1):
         else: o.append(q)
     DR[n:]=o
 def facade_things(at,w,y0,y1,f,yw,dd,rn): return grow(at,w,y0,y1,f,yw,dd,rn,.8)
-FLOORS=[(2,(.20,.20,.205)),(0,(.25,.24,.23)),(0,(.19,.185,.18)),(2,(.24,.20,.17)),(0,(.29,.27,.24)),(3,(.17,.17,.175))]
+FLOORS=[(2,(.20,.20,.205)),(2,(.17,.165,.16)),(0,(.13,.127,.122)),(2,(.24,.20,.17)),(0,(.15,.138,.122)),(3,(.13,.13,.135))]
 begin('under')
 keep('the great arch, west leg, through the under city',-124,-98,-70,0,-73,-49); keep('the great arch, east leg, through the under city',88,110,-58,0,-73,-49)
 HOME0=list(HOME)
@@ -36,8 +36,10 @@ def footing(id,b,s,d0,d1,y,wd,g,step=2.6):
 def tubes(at,yw,w,y,d,dd,rn,h=3.7,i=4.6,r=15.):
     """the street's own light: tubes on the ceiling, white, warm or green, one every four metres"""
     for u in (-w/4,w/4):
-        if rn.random()<.12: continue                                                                                      # now and then one is dead
-        c=rn.choice((PALEW,PALEW,WARMW,WARMW,GREENW)); x,z=at(u,d); dress((x,y+h,z),(1.5,.10,.16),yw,13,c,em=3.2,dist=dd); lamp(x,y+h-.35,z,c,i,dd,r)
+        c=rn.choice((PALEW,PALEW,WARMW,WARMW,GREENW)); k=rn.random(); q=rn.random(); v=d+rn.uniform(-.7,.7); x,z=at(u+rn.uniform(-.6,.6),v); turn=90+rn.uniform(-8,8) if q<.62 else rn.uniform(-30,30) if q<.8 else rn.uniform(50,75)      # most hang across the street, so that few point at you
+        em=0 if k<.14 else .7 if k<.26 else 2.4; L_=rn.choice((.9,1.2,1.2)); dress((x,y+h+.05,z),(L_+.1,.05,.14),yw+turn,3,(.30,.30,.29),dist=dd); pipe_=(math.cos(math.radians(yw+turn))*L_/2,-math.sin(math.radians(yw+turn))*L_/2)
+        DR.append((2,(x-pipe_[0],y+h-.03,z-pipe_[1]),(x+pipe_[0],y+h-.03,z+pipe_[1]),.03,13 if em else 12,c if em else (.30,.30,.28),em,(),dd,None))      # one in seven is dead, one in eight is failing
+        if em: lamp(x,y+h-.35,z,c,i*(1.1 if em>1 else .35),dd,r)
 def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32,shopw=1.,pw=1.5,first_on='rock',open=False,grp=None,mid=True,tm_=.55,lip=None):
     """b: a Bank. lv: street heights. dout: where the outer piers stand. face(s,y): where the rock behind is. style(i,j) picks the bay's front.
     It stands free of the cliff behind it, a slit off, so it can settle. lip: how far behind the foot its own rock begins; in front of that the roof of the street below is its ground"""
@@ -507,9 +509,40 @@ def block():
     for q_ in range(5): sb.box(-6,.07+q_*.14,-9.1+q_*.36,(6.4-q_*.5,.14,.5),0,(.30-.015*q_,.28-.015*q_,.25-.012*q_))
     for e_ in (-1,1): sb.box(-6+e_*1.75,2.5,-7.35,(.5,3.8,.6),0,(.42,.045,.03)); sb.ball(-6+e_*1.75,3.2,-7.95,(.30,.38,.30),13,life.REDL,2.2); sb.lamp(-6+e_*1.75,3.,-8.3,life.REDL,3.4,10.); sb.box(-6+e_*2.55,1.6,-7.25,(.9,2.0,.10),12,(.33,.29,.21))
     sb.box(-6,4.55,-7.4,(4.6,.5,.8),0,(.42,.045,.03)); sb.box(-6-.75,2.45,-7.1,(1.45,3.7,.12),0,(.34,.035,.025)); sb.box(-6+1.35,2.45,-7.75,(.12,3.7,1.35),0,(.34,.035,.025)); sb.box(-6+.7,2.45,-7.05,(1.5,3.7,.05),13,life.WARM,em=.9); sb.lamp(-6+.6,2.4,-8.0,life.WARM,4.,11.); [sb.ball(-6-.75+a_*.36,1.2+b_*.5,-7.18,(.045,.045,.04),3,(.45,.34,.12)) for a_ in (-1,0,1) for b_ in range(5)]
-    for a_,d_,t_ in ((-9.2,-8.2,160),(-3.1,-8.6,200),(-4.6,-9.9,20)): life.body(sb,a_,d_,turn=t_)
-    x,z=rd(-6,-7.6); dress((x,-51.6,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=41); glow(*[rd(-6,-9.5)[0],-52.,rd(-6,-9.5)[1]],(1.,.2,.12),9,18.,15)
+    red_front(sb)
     x,z=rd(0,0); dress((x,-6.6,z),(5,2.8,4),RY,1,(.36,.17,.12),em=.4,dist=15); x,z=rd(7,2); pipe((x,-8,z),(x,-4.6,z),1.3,(.36,.17,.12)); x,z=rd(-8,-2); dress((x,-6.9,z),(4,2.2,3),RY,3,(.4,.35,.25),t=3,p=(.5,.5),dist=15)
+def red_front(sb):
+    """what twenty-two years of evenings have left before the door: worn steps, a mat, a ticket window, bills, bikes, people going in"""
+    rn=sb.rn; R_=(.40,.045,.03); up=lambda h: life.Bay(sb.at,sb.y+h,sb.yw,sb.dd,rn)
+    for q_ in range(5):                                                                                                  # each step is hollow in the middle, chipped along its edge, and has a strip of brass left at the ends
+        w_=6.4-q_*.5; d_=-9.1+q_*.36; h_=.145+q_*.14; sb.box(-5.4,h_,d_-.02,(1.5+q_*.12,.012,.40),0,(.155,.14,.12)); sb.box(-5.4,h_-.01,d_-.245,(1.7,.05,.03),0,(.13,.115,.10))
+        for e_ in (-1,1): sb.box(-6+e_*(w_/2-.55),h_+.004,d_-.21,(.9,.016,.05),3,(.42,.31,.11))
+        for _ in range(3): sb.box(-6+rn.uniform(-.45,.45)*w_,h_-.02,d_-.235,(rn.uniform(.08,.3),.06,.05),0,(.12,.11,.10),turn=rn.uniform(-9,9))
+    sb.box(-5.3,.76,-7.25,(1.5,.03,1.0),12,(.34,.05,.04)); sb.box(-5.3,.775,-7.25,(1.2,.03,.7),12,(.24,.03,.03)); sb.box(-5.3,.80,-6.98,(1.6,.05,.10),3,(.50,.37,.13))      # the mat, and the brass sill
+    sb.box(-6,5.02,-8.35,(5.6,.10,2.2),3,(.20,.05,.04)); sb.box(-6,4.88,-9.45,(5.6,.34,.06),12,R_)                          # a tin canopy: the only dry step in the street
+    for q_ in range(12): sb.ball(-8.6+q_*.473,4.68,-9.47,(.055,.055,.055),13,life.WARM,3. if q_ not in (4,9) else 0)
+    for e_ in (-1,1): sb.lamp(-6+e_*1.8,4.4,-9.3,life.WARM,1.6,8.); sb.rod((-6+e_*2.7,6.2,-7.05),(-6+e_*2.7,5.05,-9.4),.03,3,(.2,.2,.2))
+    # the ticket window: a hatch in the wall at the street, a brass grille, a price board, the woman inside
+    sb.box(-11.2,1.75,-7.02,(2.7,2.1,.10),0,(.17,.05,.04)); sb.box(-11.2,1.85,-7.06,(1.9,1.3,.06),13,life.WARM,em=.55); sb.box(-11.2,1.12,-7.28,(2.3,.08,.52),12,(.26,.14,.07)); sb.lamp(-11.2,2.1,-7.9,life.WARM,2.,7.); sb.box(-11.2,2.95,-7.45,(2.9,.05,.9),3,(.20,.05,.04))
+    for q_ in range(9): sb.rod((-12.05+q_*.21,1.2,-7.14),(-12.05+q_*.21,2.5,-7.14),.013,3,(.50,.37,.13))
+    sb.ball(-11.0,1.78,-7.12,(.10,.13,.05),12,life.SKIN[1]); sb.ball(-11.0,1.86,-7.11,(.12,.10,.05),12,(.2,.2,.19)); sb.box(-11.0,1.42,-7.11,(.46,.42,.05),12,(.10,.15,.14))
+    for q_ in range(3): sb.box(-13.2,2.2-q_*.36,-7.05,(.9,.28,.03),12,((.30,.27,.19),(.24,.05,.04),(.28,.25,.15))[q_])
+    # bills, one over another, and frames with tonight's faces
+    for a_,h_ in ((-9.55,1.8),(-8.95,1.65),(-2.6,1.8),(-1.9,1.7),(1.6,1.9),(2.3,1.75),(3.,1.85)):
+        sb.box(a_,h_,-7.05,(.56,.82,.03),12,rn.choice([(.36,.31,.20),(.34,.07,.05),(.12,.17,.24),(.34,.26,.08)]),turn=0); sb.ball(a_,h_+.12,-7.08,(.13,.17,.02),12,life.SKIN[rn.randrange(3)]); sb.box(a_,h_-.3,-7.08,(.42,.08,.02),12,(.08,.05,.05))
+    for q_ in range(6): life.bike(sb,-.9+q_*1.35,-7.75-(q_%2)*.35)
+    for a_ in (-9.3,-2.7): sb.rod((a_,0,-7.5),(a_,.62,-7.5),.17,3,(.18,.12,.07)); [sb.rod((a_+rn.uniform(-.1,.1),.2,-7.5+rn.uniform(-.1,.1)),(a_+rn.uniform(-.2,.2),1.02,-7.5+rn.uniform(-.15,.15)),.028,12,rn.choice(life.RAG+[(.03,.03,.03)])) for _ in range(6)]      # wet umbrellas
+    # an evening crowd: some on the steps going in, some buying a ticket, two on the way past
+    for a_,d_,h_,t_ in ((-5.0,-7.6,.70,8),(-6.6,-8.3,.42,-14),(-4.7,-8.75,.28,6),(-6.1,-9.9,0,3),(-5.1,-10.5,0,-8),(-11.1,-8.4,0,0),(-11.6,-9.2,0,12),(-10.7,-9.9,0,-6),(-8.7,-11.6,0,70),(-2.6,-9.4,0,215),(-1.9,-9.0,0,150)): life.body(up(h_),a_,d_,turn=t_)
+    # the floor: laid, dug up and laid again, and it falls to a drain across the foot of the steps
+    f_=life.Bay(lambda u_,v_:rd(u_-6.4,-15.6+v_),sb.y+.02,sb.yw,sb.dd,random.Random('red floor'))
+    for q_ in range(3): life.ground_(life.Bay(lambda u_,v_,o=(q_-1)*5.6:rd(u_-6.4+o,-15.6+v_),sb.y+.02+q_*.004,sb.yw,sb.dd,random.Random(f'red floor{q_}')),5.8,6.2,f_.rn)
+    # a noodle stall at the edge of the terrace, with its tables, facing the door
+    n_=life.Bay(lambda u_,v_:rd(-14.2+u_,-15.4+v_),sb.y+.02,sb.yw,sb.dd,random.Random('noodles')); life.cart(n_,0,.8); life.table(n_,2.3,.8); life.table(n_,4.5,.6); life.crates(n_,-1.7,.7); life.gas(n_,-1.3,1.3); life.bucket(n_,1.2,1.5)
+    for h_,s_ in ((4.4,.5),(4.9,.7)):                                                                                   # bulbs on a wire from the wall out over the street
+        for a_ in (-9.4,-2.4): sb.wire((a_,h_,-7.),(a_-1.,h_-.6,-14.8),.010,s_,6); [sb.ball(a_-k_/7,h_-.6*k_/7-s_*4*(k_/7)*(1-k_/7)-.05,-7.-7.8*k_/7,(.05,.06,.05),13,life.WARM,2.2) for k_ in range(1,7)]
+    x,z=rd(-6,-7.6); dress((x,-50.7,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=10007); x,z=rd(-6,-9.5); glow(x,-52.,z,(1.,.2,.12),7,18.,15)      # the theatre's own name, and the block's down its corner
+    x,z=rd(11.3,-7.9); dress((x,-45.,z),(1.5,6.4,.25),RY+90,4,(1.,.30,.10),dist=15,seed=10008); glow(x,-45,z,(1.,.3,.12),4,14.,15)
 if not SOLID: block(); live(lambda a_,d_:rd(a_+6.6,-14.6+d_),10.2,-57.98,6.6,12.,RY,15,random.Random('before the door'))
 def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2):
     """a thick old block beside it, its feet let into the rock, with a bare party wall on the side that faces the fall"""

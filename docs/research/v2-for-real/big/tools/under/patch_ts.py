@@ -38,3 +38,22 @@ if a in t: open("teststand.py","w").write(t.replace(a,"out+=[dict(r,**{k_:v_ for
 t=open("scene.py").read(); a="        if q.get('truss'): continue\n"
 if "q.get('draw')" not in t:
     assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"))
+
+# signs say real words, all of them from story-v2/NAMES.md. A sign picks a word that fits it, and a seed of 10000+k asks for word k: the order is WORDS below
+WORDS=['市','燈','夜市','晚安','樓梯街','河底湯','即將開幕','紅門戲院','紅門大廈','第一發電站','非工作人員禁止入內','貨梯','後門','往電梯','請勿攜帶刀具']      # the first seven can hang anywhere, the rest only where they are asked for
+t=open("shot.py").read(); a="    for c in '"
+if '# real words' not in t:
+    i=t.index(a); j=t.index(": im=Image.new('L'",i); s=''.join(WORDS); assert len(s)<96; open("shot.py","w").write(t[:i]+f"    for c in '{s}'.ljust(96):                                          # real words\n        im=Image.new('L'"+t[j+len(": im=Image.new('L'"):])
+t=open("look.c").read()
+if 'wglyph' not in t:
+    st=[]; n=0
+    for w in WORDS: st.append('{%d,%d}'%(n,len(w))); n+=len(w)
+    F="static const int WD[%d][2]={%s}; "%(len(WORDS),','.join(st))+"I int word(int sd,int n){ if(sd>=10000)return (sd-10000)%%%d; int k[7],c=0; for(int i=0;i<7;i++)if(WD[i][1]==n)k[c++]=i; if(!c)for(int i=0;i<7;i++)if(WD[i][1]<=n)k[c++]=i; return k[(int)(hs(sd,n,77)*c)%%c]; } I float wglyph(int sd,int i,int n,float a,float b){ int w=word(sd,n),L=WD[w][1],r=(n+1)/(L+1); if(r<1)r=1; int all=r*(L+1)-1,o=i-(n-all)/2; if(o<0||o>=all||o%%(L+1)==L)return 0; return glyph(WD[w][0]+o%%(L+1),a,b);} "%len(WORDS)
+    a=" static V SUN,SC,SKT,SKH;"; assert t.count(a)==1; t=t.replace(a,' '+F+a,1)
+    for a,b in (("glyph(un*7+gi_+sd,ga,gb)","wglyph((un*7+sd)%9973,gi_,cnt,ga,gb)"),("glyph(id*5+sd,(a-.08f)","wglyph(sd,id,nc,(a-.08f)"),("int nc=(int)fmaxf(1,roundf(lng/sml));","int nc=sd>=10000?WD[word(sd,1)][1]:(int)fmaxf(1,roundf(lng/sml));")): assert t.count(a)==1,a; t=t.replace(a,b)
+    # a puddle is a flat ball of water with a ragged edge. You see the wet floor through it
+    a=" if((int)p->mat==6){V w=add(o,mul(d,t));"; assert t.count(a)==1
+    t=t.replace(a," if((int)p->mat==7&&p->h[1]<.05f){V w=add(o,mul(d,t)); float r=sqrtf(q.x*q.x+q.z*q.z),e2=.62f*vn(w.x*1.7f,p->seed,w.z*1.7f)+.28f*vn(w.x*5.3f,p->seed,w.z*5.3f)+.10f*vn(w.x*17,p->seed,w.z*17); if(r>.25f+1.05f*e2)return 0;}\n"+a)
+    a="if(m==7){ wet=1; b=v(.012f,.02f,.022f); }"; assert t.count(a)==1
+    t=t.replace(a,"if(m==7){ wet=1; b=v(.012f,.02f,.022f); if((int)q->t==4&&q->h[1]<.05f){ wet=.75f; b=mul(v(.075f,.072f,.066f),.8f+.4f*vn(p.x*2.3f,1,p.z*2.3f)); } }")
+    open("look.c","w").write(t)
