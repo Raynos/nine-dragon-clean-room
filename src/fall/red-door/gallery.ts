@@ -73,7 +73,7 @@ export async function seamBursts({ phone = false, clock = 18.25 }: { phone?: boo
  *  Nothing falls any more: `frame(dt)` moves the dust, `stop()` takes it out and frees it. In the same coordinates, and with the same light, as the fall */
 export async function overTheGap({ phone = false, clock = 18.25 }: { phone?: boolean; clock?: number } = {}): Promise<Pick<GalleryFall, 'group' | 'lens' | 'frame' | 'stop'>> {
   const [baked, sheets] = await Promise.all([unzipped<Scene>(gap), rockSheets()]), { air, far, sky } = evening(clock), group = new THREE.Group(), l = spot(0, -14), dust = new Dust({ air, far, much: 1, ground: () => -40, lamps: { x: l.x, y: HOUSE.street + 3, z: l.z } }, phone ? 60 : 110, 0.1, 1.6); group.name = 'over the gap'; group.add(sky, city(baked, air, far), cliff(baked.land, ground(baked.land), air, far, sheets), dust.sprite);
-  for (let i = 0; i < (phone ? 60 : 110); i++) { const c = spot(-17 + 32 * Math.random(), -9 + 15 * Math.random()); dust.puff(c.x, -34 + 33 * Math.random() ** 1.3, c.z, 4 + 5 * Math.random(), 0.8, 1.6, 0.45, 40); } dust.frame(1);
+  for (let i = 0; i < (phone ? 60 : 110); i++) { const c = spot(-17 + 32 * Math.random(), -9 + 15 * Math.random()); dust.puff(c.x, -34 + 30 * Math.random() ** 1.7, c.z, 4 + 5 * Math.random(), 0.8, 1.6, 0.4, 40); } dust.frame(1);
   return { group, lens: lensOf({ ...spot(-2, 10.4), y: 2.8 }, { ...spot(-30, -107), y: 15 }, 62), frame: (dt) => dust.frame(dt), stop() { dust.dispose(); for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); free(group); } };
 }
 
