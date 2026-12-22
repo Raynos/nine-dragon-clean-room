@@ -70,8 +70,8 @@ receipt, repair shop signage, workshop fan, cable coil, cable rack, horizontal
 conduit run, utility junction box, outdoor junction housing, electrical meter
 cabinet, disabled utility cabinet, vented utility door, wall socket plate,
 door buzzer, telephone line, utility pole, power cable span, draped exterior
-cable assembly, emergency illumination unit, overhead industrial lamp, wall-
-mounted cage light.
+cable assembly, emergency illumination unit, overhead industrial lamp,
+wall-mounted cage light.
 
 **Wishes, to be made new:** the switch hall itself: tall switchboards with
 knife switches, a big fuse, a transformer, insulators; and the breaker of each
@@ -105,16 +105,16 @@ Iron, soot and melt on a sheer wall.
 90-degree ventilation duct elbow, air vent pipe, cast-iron pipe elbow, pipe
 mounting clamp, pipe insulation sleeve, pressure dial housing, water shutoff
 valve casing, service catwalk, inspection ladder, utility ladder, metal stair
-flight, steel X-truss footbridge module, overhead industrial lamp, wall-
-mounted cage light, wood repair workbench, desk vise, wrench peg rack, hand
-truck, push trolley, work glove pair, work apron, plain work boots, toolbelt,
-metal food tray, tea thermos, worn corner bumper, oily floor smear, crate drag
-gouges, worn wheel track, rust streak decal, rust seam spread, weathered
-concrete PBR, aged galvanized iron PBR.
+flight, steel X-truss footbridge module, overhead industrial lamp,
+wall-mounted cage light, wood repair workbench, desk vise, wrench peg rack,
+hand truck, push trolley, work glove pair, work apron, plain work boots,
+toolbelt, metal food tray, tea thermos, worn corner bumper, oily floor smear,
+crate drag gouges, worn wheel track, rust streak decal, rust seam spread,
+weathered concrete PBR, aged galvanized iron PBR.
 
 **Wishes, to be made new:** a crucible with its melt, a casting pit with
 moulds, an anvil, a drop hammer, tongs, a sword in the making, and a chain
-hoist.
+hoist (look at the rescue hoist first).
 
 The wishes were checked against the names in the catalogue only. A pack may
 hold more than its name says, so search it once more before making one.
