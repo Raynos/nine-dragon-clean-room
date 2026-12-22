@@ -775,7 +775,7 @@ every argument.
 | L9   | Wet ground, water, rain, storm    | L5                | –    | Open   |
 | L10  | Near-to-far hand-over             | L2, B8d           | –    | Open   |
 | L11  | Far city, pictures 05 and 06      | L7, B7            | 15   | Waits  |
-| L12  | Leaves, rock, cloth in wind       | L2                | –    | Open   |
+| L12  | Leaves, rock, cloth in wind       | L2                | –    | Done   |
 | L13  | Far crowds                        | R1                | –    | Open   |
 | L14a | Picture 02                        | L6–L13            | 15   | Waits  |
 | L14b | Picture 02b                       | L6–L13            | 15   | Waits  |
