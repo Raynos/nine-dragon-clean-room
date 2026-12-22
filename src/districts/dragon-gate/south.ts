@@ -17,6 +17,8 @@ const WARM = [1, .62, .3] as const, RAD = Math.PI / 180;
 /** the wall between the bridge to the west and the first house: from, to */ const WALL = [[-29, 151.7], [-35.4, 153]] as const;
 /** the wall between the last house of the row and the slanted one: x0, x1, z0, z1 */ const NOOK = [17.1, 18.9, 155.1, 155.4] as const;
 
+/** the slanted house's end that looks at the tower's bridge, as one sees it: left, right */ const END = [[34.62, 155.22], [30.62, 148.29]] as const;
+
 /** The barrier before the bridge to the west, as long as nobody may go over: its middle, half its length and its turn (it looks at the square). The city's shutter stands 0.9 m behind it */
 const BARRIER = { at: [-32.57, 150.32], half: 3.1, turn: 54.3 } as const, shut = (): boolean => !CARDS.some((c) => c.id === 'west-market' && c.open);
 function barrier(b: Block): void {
@@ -59,6 +61,15 @@ export function south(b: Block): void {
     b.draw('crates', on(3.2, 0, .8), turn, { seed: 7 }); b.draw('pot', on(.7, 0, .55), 20, { seed: 31, high: .8 }); b.draw('pot', on(5.9, 0, .5), 80, { seed: 34, high: .6 }); }
   // and one in the cleft beside the slanted house, through which he would get behind the row
   s.box([NOOK[0], y - .1, NOOK[2]], [NOOK[1], y + 3.4, NOOK[3]], STONE, { skip: 'y' }); s.box([NOOK[0], y + 3.4, NOOK[2] - .12], [NOOK[1], y + 3.55, NOOK[3] + .12], RED);
+  // the slanted house's end towards the tower's bridge, and the ground before it up to the gate south
+  for (const q of [[[34.12, 151.55], [32.42, 151.55], [34.57, 155.25], [36.7, 155.87]], [[36.7, 155.87], [34.57, 155.25], [34.57, 156.3], [36.7, 156.3]]] as const) s.quad([q[0][0], y + .015, q[0][1]], [q[1][0], y + .015, q[1][1]], [q[2][0], y + .015, q[2][1]], [q[3][0], y + .015, q[3][1]], { ...KERB, scan: 'paving-slabs' });
+  const [[ex, ez], [fx, fz]] = END, wide = Math.hypot(fx - ex, fz - ez), way = Math.atan2(-(fz - ez), fx - ex) / RAD;
+  s.at([ex, y, ez], way, () => { s.box([0, -.1, -.02], [wide, 3.2, .1], { scan: 'tile-worn', tint: [.8, .84, .74], wet: .8, grime: .7 }, { skip: 'y' }); s.box([-.04, 3.2, -.02], [wide + .04, 3.36, .34], RED, { bevel: .03 }); s.box([0, -.1, .1], [wide, .32, .16], KERB, { bevel: .02 });
+    for (const x of [2.1, 5.9]) { s.tube([[x, 3.1, .1], [x, 3.16, .62]], .02, { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 }, 5); s.lamp({ at: [x, 2.9, .75], colour: WARM, power: 30, reach: 7, kind: 'lamp' }); } });
+  facade(b, { left: [ex, ez], right: [fx, fz], from: y + 3.36, top: 257.3, seed: 1213, reach: .8 });
+  { const on = (d: number, up: number, out: number): V3 => { const c = Math.cos(way * RAD), n = Math.sin(way * RAD); return [ex + c * d + n * out, y + up, ez - n * d + c * out]; };
+    b.draw('board', on(2.1, 1.8, .14), way, { seed: 83, wide: 2, high: 1.1, sign: 'pharmacy', open: true }); b.draw('board', on(5.9, 1.8, .14), way, { seed: 86, wide: 2.2, high: 1.1, sign: 'tea', open: true });
+    b.draw('crates', on(3.9, 0, .62), way, { seed: 9 }); b.draw('pot', on(.5, 0, .5), 40, { seed: 37, high: .8 }); b.draw('pot', on(7.5, 0, .5), 10, { seed: 39, high: .7 }); }
   if (shut()) barrier(b);
   // rails where the terrace ends over the drop, beside the two bridges
   b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [32.3, y, 147], 84, { seed: 22, wide: 3.7 });
