@@ -37,7 +37,7 @@ export const oneStair: Beat = told('one-stair', {
   async sets({ game, fresh }) { if (fresh) game.put('start'); door(game, 'up'); const folk = Folk.of(game), h = game.hero.pos; folk.only('yun', 'peng'); folk.put('yun', h.x - 1.3, h.z - 0.5, 0.9); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); await street(game); 
     // (while they talk, the bodies of the fight and of the climb are made: all in one picture they are a jolt of a second and a half)
     const gang: Record<string, number> = {}; for (const [k] of GANG) gang[k] = (gang[k] ?? 0) + 1; beforehand((async () => { await game.readies?.(gang); await folk.readies('big', 'left', 'right'); })()); },
-  lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: -1, off: 2.3 }),
+  lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: -1, off: 2.3 }),
   then: (game) => Folk.of(game).after('yun', 2.4, -1.2),
 });
 
@@ -109,14 +109,14 @@ export const climb: Beat = async ({ game, fresh }) => {
 // ---------------------------------------------------------------- 2. to 4. the red door
 export const goodEvening: Beat = told('good-evening', {
   async sets({ game }) { door(game, 'up'); game.put('before-kang'); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', 0, 0.62, 0); await street(game); },
-  lens: ({ game }) => beside(game.hero.pos, at(0, 0.62), { off: 2.7, side: 1, high: 1.25, look: 1.35 }),
+  lens: ({ game }) => beside(game.hero.pos, at(0, 0.62), { aspect: game.camera.aspect, off: 2.7, side: 1, high: 1.25, look: 1.35 }),
   then: (game) => Folk.of(game).only(),
 });
 /** (his fight brings his own body: the standing one goes) */
 export const alone = (fight: Beat): Beat => async (c) => { const { game } = c; Folk.of(game).only(); door(game, 'up'); await street(game); const p = await fight(c), stop = p.stop.bind(p); return Object.assign(p, { stop() { stop(); } }); };
 export const oneStep: Beat = told('one-step', {
   async sets({ game, fresh }) { if (fresh) game.put('sill'); stops(game); door(game, 'lies'); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', 0, -0.12, 0, 0); await street(game); /* (for the last fight: five at a time) */ beforehand(game.readies?.({ cleaver: 5, docker: 2 })); if (!fresh && dist(game.hero.pos, at(0, 0)) > 2.6) game.put('sill'); },
-  lens: ({ game }) => beside(game.hero.pos, at(0, -0.12), { off: 2.4, side: 1, high: 0.9, look: 1.3 }),
+  lens: ({ game }) => beside(game.hero.pos, at(0, -0.12), { aspect: game.camera.aspect, off: 2.4, side: 1, high: 0.9, look: 1.3 }),
 });
 /** past him, over the old door, and through the hall to where it is dark */
 export const down: Beat = async ({ game, fresh }) => {
@@ -134,7 +134,7 @@ export const familyGoes: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const folk = atGate(game); family(folk); let t = 0, left = false, went = 0; const all = ['boy', 'mother', 'father'] as const; for (const w of all) folk.get(w).looks = () => folk.get('yun').pos;
   return { hands: 'walk', tick(dt) { t += dt; while (went < 3 && t > 9.5 + went * 0.8) { const w = all[went++]; folk.get(w).goes(-1 + went * 0.35, GATE.foot + 6.6, 0, 1.5); } return left || t > 16 ? 'done' : 'on'; }, skip() { left = true; }, stop() { folk.only('yun'); } };
 };
-export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: 1, off: 1.8, high: 1.5, fov: 52 }) });
+export const blueDoor: Beat = told('blue-door', { sets({ game }) { const folk = atGate(game); folk.only('yun'); folk.put('yun', WAITS.x, WAITS.z, 0.6); game.put('foot'); }, lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { aspect: game.camera.aspect, side: 1, off: 1.8, high: 1.5, fov: 52 }) });
 /** the paper under the tape on her wrist */
 export const slip: Beat = ({ game, fresh }) => {
   if (fresh) game.put('foot'); const y = atGate(game).get('yun').pos, p = [y.x + 0.34, 1.22, y.z + 0.3] as const, paper = sign('slip', p, 0.6, 0.5); game.scene.add(paper); let t = 0, left = false; const far = (): number => 0.2 - 0.03 * ease(t / 4);
@@ -155,7 +155,7 @@ export const slit: Beat = ({ game, fresh }) => {
     use: () => (t < 0 && dist(hero.pos, { x: s.x, z: 0 }) < 1.5 ? { at: { x: eye.x, y: s.y, z: 0 }, word: 'Look', press: use } : null),
     skip() { if (t < 0) use(); else left = true; },
     lens(dt) {
-      void dt; if (t < 0 || t > OUT) return t > OUT ? beside(at(0.35, 0.7), at(-0.55, 0.75), { side: 1, off: 1.6, high: 1.5, fov: 42 }) : null;
+      void dt; if (t < 0 || t > OUT) return t > OUT ? beside(at(0.35, 0.7), at(-0.55, 0.75), { aspect: game.camera.aspect, side: 1, off: 1.6, high: 1.5, fov: 42 }) : null;
       // up to the slit, and through it: the edge of the steel stays in the picture until he has it right at his eye
       const k = ease(t / IN), z = 0.5 - 0.66 * k, look = ease((t - LAMP + 1) / 3), yaw0 = 0, to = { x: lamp.x - s.x, y: lamp.y - s.y, z: lamp.z - z }, yaw = yaw0 + (Math.atan2(-to.x, -to.z) - yaw0) * (0.15 + 0.85 * look), pitch = -0.12 * k + (Math.atan2(to.y, Math.hypot(to.x, to.z)) + 0.12) * look;
       return { eye: { x: s.x, y: s.y, z }, look: { yaw, pitch }, fov: 48 - 18 * look, near: 0.03, hero: false };
@@ -183,7 +183,7 @@ export const queue: Beat = async ({ game, fresh }) => {
 };
 export const uniform: Beat = told('uniform', {
   async sets({ game, fresh }) { if (fresh || dist(game.hero.pos, at(0.5, 1)) > 2) game.put('sill'); stops(game); door(game, 'lies'); await street(game); const folk = Folk.of(game); folk.only('kang'); folk.put('kang', -0.7, 0.9, PI / 2, 0).looks = () => game.hero.pos; },
-  lens: ({ game }) => beside(game.hero.pos, at(-0.7, 0.9), { off: 2.2, side: -1, high: 1.35, look: 1.35 }),
+  lens: ({ game }) => beside(game.hero.pos, at(-0.7, 0.9), { aspect: game.camera.aspect, off: 2.2, side: -1, high: 1.35, look: 1.35 }),
   // his ticket, and somebody's umbrella
   line(game, line) { const folk = Folk.of(game); folk.holds('kang', line === 'sword' ? 'ticket' : null, 'gripL'); if (line === 'lost') folk.holds('kang', 'umbrella'); if (line === 'still') folk.holds('kang', null); },
   then: (game) => { Folk.of(game).holds('kang', null, 'gripL'); Folk.of(game).holds('kang', 'bar'); },

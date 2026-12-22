@@ -105,11 +105,23 @@ export class Folk implements Extra {
 }
 const folks = new WeakMap<Game, Folk>();
 
-/** The lens beside two who talk: `from` metres off the line between them, on that side, so high */
-export function beside(a: Vec, b: Vec, o: { off?: number; side?: 1 | -1; high?: number; look?: number; fov?: number } = {}): Lens {
-  const { off = 2.5, side = 1, high = 1.45, look = 1.4, fov = 40 } = o, dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 };
+/** On an upright screen: how wide the lens is, how far from the middle between the two, how much lower it looks (their words stand at the foot of the picture), and how far round it may go (rad) */
+const TALL = { fov: 50, off: 2.9, lower: 0.32, round: 1.25 } as const;
+/** The lens beside two who talk: `off` metres off the line between them, on that side, so high. In a picture that is higher than wide the two would stand outside on either
+ *  side of it: there the lens goes round behind the first one's shoulder until both are in it */
+export function beside(a: Vec, b: Vec, o: { off?: number; side?: 1 | -1; high?: number; look?: number; fov?: number; aspect?: number } = {}): Lens {
+  const { off = 2.5, side = 1, high = 1.45, look = 1.4, fov = 40, aspect = 16 / 9 } = o; if (aspect < 1) return over(a, b, { side, high, look, aspect });
+  const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 };
   const eye = { x: m.x + (dz / d) * off * side - (dx / d) * 0.5, y: m.y + high, z: m.z - (dx / d) * off * side - (dz / d) * 0.5 }, x = m.x - eye.x, z = m.z - eye.z;
   return { eye, look: { yaw: Math.atan2(-x, -z), pitch: Math.atan2(m.y + look - eye.y, Math.hypot(x, z)) }, fov, near: 0.08 };
+}
+
+function over(a: Vec, b: Vec, { side, high, look, aspect }: { side: number; high: number; look: number; aspect: number }): Lens {
+  const { fov, off } = TALL, dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, wide = Math.tan(fov * Math.PI / 360) * aspect; let round = 0;
+  // (the nearer one may be cut a little at his far shoulder)
+  for (const fits = (): boolean => { const x = d / 2 * Math.cos(round), z = d / 2 * Math.sin(round); return x + 0.16 < (off - z) * wide && x + 0.24 < (off + z) * wide; }; round < TALL.round && !fits();) round += 0.05;
+  const c = Math.cos(round) * off * side, s = Math.sin(round) * off, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }, eye = { x: m.x + uz * c - ux * s, y: m.y + high + 0.1, z: m.z - ux * c - uz * s }, x = m.x - eye.x, z = m.z - eye.z;
+  return { eye, look: { yaw: Math.atan2(-x, -z), pitch: Math.atan2(m.y + look - TALL.lower - eye.y, Math.hypot(x, z)) }, fov, near: 0.08 };
 }
 
 // ---------------------------------------------------------------- the street
