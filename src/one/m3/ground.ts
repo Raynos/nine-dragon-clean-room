@@ -51,6 +51,7 @@ export const GROUND: Ground = {
   ways: [{ id: 'to-night-market', from: { x: 1.9, y: 0.05, z: 0.6 }, name: 'Night Market', to: 'night-market', spot: 'west' },
     ...(OPEN ? [{ id: 'to-terrace', from: { x: 3.7, y: 0.05, z: 1.8 }, name: 'the terrace', to: 'city', spot: 'red-door/stair' }] : [])],
   trouble: { spots: [8.6, 23, 29.4], ends: [5, 42], floor: groundAt, half: 4.4, man: ROLES.right, thief: ROLES.left },
+  board: at(-3.5, 29.1),
   missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
