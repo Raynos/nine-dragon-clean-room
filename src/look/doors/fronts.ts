@@ -85,7 +85,7 @@ export function signStack(s: Shape, ids: readonly { id: string; tall: number; wi
 /** One great character over a front, on a board of planks in a steel tray, with its transformer and wires. Its lower middle is the origin. */
 export function bigNeon(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; seed: number; lean?: number }): void {
   const r = dice(o.seed + 41), W = o.size * [...text].length + o.size * .4; for (const x of [-W * .32, W * .32]) for (const y of [.15, o.size * 1.2]) s.box([x - .03, y, 0], [x + .03, y + .06, .3], STEEL);
-  s.at([0, 0, .3], o.lean ?? 0, () => neonSign(s, text, { size: o.size, colour: o.colour, edge: o.edge, power: 20, glow: .7, board: p('wood-planks', [.62, .24, .18], { wet: .9, grime: 1 }), stand: .07 })); if (least(s)) return;
+  s.at([0, 0, .3], o.lean ?? 0, () => neonSign(s, text, { size: o.size, colour: o.colour, edge: o.edge, power: 17, glow: .5, board: p('wood-planks', [.62, .24, .18], { wet: .9, grime: 1 }), stand: .07 })); if (least(s)) return;
   s.box([W * .5 + .06, .2, 0], [W * .5 + .3, .55, .2], painted([.16, .18, .17]), { bevel: .012 }); for (let i = 0; i < 3; i++) wire(s, [W * .5 + .1 + i * .06, .55, .1], [W * between(r, .1, .45), o.size * 1.4 + .02, .28], -.12, .009); wire(s, [W * .5 + .18, .2, .1], [W * .5 + .24, -.7, .02], .02, .011);
 }
 /** A long cloth with a painted board's word, hung from a pole that stands out from the wall. Draws the pole; the cloth swings. */
