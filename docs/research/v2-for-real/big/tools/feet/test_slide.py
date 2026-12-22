@@ -1,5 +1,6 @@
 """What slide.py must call sliding and what it must let stand, before anybody believes a list of it.   python test_slide.py
 Every case is small enough for a sum by hand, and the pairs differ in one thing only. After each: what core.py's own sum over the whole building says, to show what it misses."""
+import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded: with more threads the tester's last digits, and now and then its answer, change from run to run. Set outright, whatever the shell says
 import json, math, sys
 import numpy as np
 sys.dont_write_bytecode = True

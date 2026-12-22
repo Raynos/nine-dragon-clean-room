@@ -13,7 +13,8 @@ its last pass still wanted to change a foot (NOT AT REST). It changes nothing in
     DISAGREE  behind either: the tester's verdict on a zero and this check do not say the same
     FELL    there is no zero to keep
 Seats are the same thing between two pieces: one that rests on another and lifts off it."""
-import collections, json, os, re, subprocess, sys, time
+import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded: with more threads the tester's last digits, and now and then its answer, change from run to run. Set outright, whatever the shell says
+import collections, json, re, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path[:0] = [TOOLS+'/collapse-fast', os.environ.get('CORE') or TOOLS+'/collapse']
 if os.environ.get('FAST') == '1': import fastcore; core = fastcore.use()      # quicker, but only core.py itself decides
@@ -74,7 +75,7 @@ def read(r):
                 if d[k] > sunk.get(i, (0,))[0]: sunk[i] = (float(d[k]), name[m], bool(c.isground[a[k]]), [round(float(v), 1) for v in c.jp[x[k]]])
     fell = r.summary()['fell']; deep = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if g), reverse=True); inner = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if not g), reverse=True)
     own = r.summary().get('verdict'); mine = not late and not any(x[0] > SUNK for x in deep+inner); say = 'NOT FINISHED' if getattr(r, 'stopped', False) else 'FELL' if fell else 'KEEPS' if (own and mine if own is not None else not (off or seats or late)) else 'OPEN'
-    told = dict(verdict=own, norest={k: v[:3] for k, v in list(r.norest.items())[:5]}, sunk=len(r.sunk), skids=sorted({ids[c.pc[c.jb[x]]] for x in np.flatnonzero(np.asarray(r.skids).any(0))}) if len(r.skids) else []) if own is not None else None
+    told = dict(verdict=own, repeatable=r.summary().get('repeatable'), norest={k: v[:3] for k, v in list(r.norest.items())[:5]}, sunk=len(r.sunk), skids=sorted({ids[c.pc[c.jb[x]]] for x in np.flatnonzero(np.asarray(r.skids).any(0))}) if len(r.skids) else []) if own is not None else None
     return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and not fell and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
 
 
@@ -89,7 +90,7 @@ def group(T, names):
 
 
 def line(names, q, commits):
-    top = q['sunk'][:1] or q['inner'][:1]; return f"{q['say']:6s}{' DISAGREE' if q['disagree'] else ''}| {'verdict '+str(q['tester']['verdict'])+', norest '+(', '.join(q['tester']['norest']) or 'none')+', sunk '+str(q['tester']['sunk'])+', skids '+str(len(q['tester']['skids'])) if q['tester'] else 'no verdict in this core.py'} | {names[:60]} | {commits} | feet {q['feet']} | off {len(q['off'])}{', of them '+str(sum(v > .99 for v in q['part'].values()))+' whole' if q['off'] else ''}{', at most '+str(q['most'][0])+' of '+str(q['most'][1])+' joints ('+q['most'][2]+')' if q['off'] else ''}{' + '+str(len(q['seats']))+' seats' if q['seats'] else ''} | {'deepest '+format(top[0][0]*1000, '.0f')+' mm '+('below the rock' if q['sunk'] else 'into a seat')+': '+top[0][1]+' at '+str(top[0][3])+', '+top[0][2] if top else 'none sunk'}{' | NOT AT REST in '+', '.join(list(q['late'])[:3]) if q['late'] else ''}{' | fell '+str(q['fell'])+' of '+str(q['of']) if q['fell'] else ''}{' | off: '+', '.join(f'{i} {q["part"][i]*100:.0f}%' for i in sorted(q['off'], key=lambda i: -q['part'][i])[:4]) if q['off'] else ''}{' | '+str(q['missing'])+' pieces it leans on are not in the test' if q['missing'] else ''}"
+    top = q['sunk'][:1] or q['inner'][:1]; return f"{q['say']:6s}{' DISAGREE' if q['disagree'] else ''}| {'verdict '+str(q['tester']['verdict'])+', norest '+(', '.join(q['tester']['norest']) or 'none')+', sunk '+str(q['tester']['sunk'])+', skids '+str(len(q['tester']['skids']))+(', NOT REPEATABLE' if q['tester']['repeatable'] is False else '') if q['tester'] else 'no verdict in this core.py'} | {names[:60]} | {commits} | feet {q['feet']} | off {len(q['off'])}{', of them '+str(sum(v > .99 for v in q['part'].values()))+' whole' if q['off'] else ''}{', at most '+str(q['most'][0])+' of '+str(q['most'][1])+' joints ('+q['most'][2]+')' if q['off'] else ''}{' + '+str(len(q['seats']))+' seats' if q['seats'] else ''} | {'deepest '+format(top[0][0]*1000, '.0f')+' mm '+('below the rock' if q['sunk'] else 'into a seat')+': '+top[0][1]+' at '+str(top[0][3])+', '+top[0][2] if top else 'none sunk'}{' | NOT AT REST in '+', '.join(list(q['late'])[:3]) if q['late'] else ''}{' | fell '+str(q['fell'])+' of '+str(q['of']) if q['fell'] else ''}{' | off: '+', '.join(f'{i} {q["part"][i]*100:.0f}%' for i in sorted(q['off'], key=lambda i: -q['part'][i])[:4]) if q['off'] else ''}{' | '+str(q['missing'])+' pieces it leans on are not in the test' if q['missing'] else ''}"
 
 
 def tested(): return subprocess.run(['git', 'log', '-1', '--format=%h', '--', TOOLS+'/collapse/core.py'], cwd=TOOLS, capture_output=True, text=True).stdout.strip() if not os.environ.get('CORE') else os.path.basename(os.environ['CORE'])

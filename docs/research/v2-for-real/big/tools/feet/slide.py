@@ -21,7 +21,8 @@ KEY. A foot that friction does not hold may still stand if it is drawn sunk into
 HELD. Everything the tester ties to rock by more than friction (anchored, cast or pinned) is listed by itself, with the pull and the push its bolts must take. core.py allows 1,000 kPa for that and never asks
 whether anything is drawn there. Here it counts as drawn only where the piece goes INTO the drawn rock, rock on both sides of it, and BOND kPa of that skin is enough. No script of the city draws a bolt, so a bolt can't be found.
 NOT IN IT: what had no way to the ground before the first sum, what gives way later, rock that breaks away as a wedge, water under a foot, earthquakes."""
-import collections, json, math, os, re, sys, time
+import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded: with more threads the tester's last digits, and now and then its answer, change from run to run. Set outright, whatever the shell says
+import collections, json, math, re, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path.insert(0, TOOLS+'/collapse-fast')
 import fastcore
