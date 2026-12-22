@@ -158,3 +158,11 @@ describe('the ground under a runner', () => {
     expect(b.hero.pos.y).toBeGreaterThan(51.5);
   });
 });
+
+it.each([0.1, M.bodyHalfHeight])('a body on the ground stays on it, however low it makes itself (half height %f): along a wall, under a shutter and out again', async (half) => {
+  const p = await Physics.create(), low = half < 0.2; p.addCell(cellOf(5, 5, 5), { boxes: [box(20, 4.5, 20, 15, 0.5, 15), box(20, 6, 18.9, 15, 1, 0.5), ...(low ? [box(12, 6.9, 20, 0.2, 0.9, 3)] : [])] });
+  const c = p.capsule(8, 5 + half + M.bodyRadius + M.bodySkin, 19.8, half, M.bodyRadius, 2, 1), out = { x: 0, y: 0, z: 0 }; p.step(); let most = 0, on = 0;
+  const feet = (): number => c.body.translation().y - half - M.bodyRadius;
+  for (let i = 0; i < 120; i++) { if (p.move(c, 0.08, 0, -0.002, out)) on++; const t = c.body.translation(); c.body.setNextKinematicTranslation({ x: t.x + out.x, y: t.y + out.y, z: t.z + out.z }); p.step(); most = Math.max(most, Math.abs(feet() - 5)); }
+  expect(most).toBeLessThan(0.05); expect(on).toBeGreaterThan(115); expect(c.body.translation().x).toBeGreaterThan(16);
+});

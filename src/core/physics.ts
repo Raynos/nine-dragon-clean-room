@@ -210,7 +210,7 @@ export class Physics {
   private mv = { x: 0, y: 0, z: 0 };
   /** move a kinematic capsule with collide-and-slide. Returns grounded. Result delta in out. */
   move(c: Capsule, dx: number, dy: number, dz: number, out: { x: number; y: number; z: number }, filter = groups(G_PLAYER, G_WORLD | G_PLATFORM)): boolean {
-    this.mv.x = dx; this.mv.y = dy; this.mv.z = dz;
+    this.mv.x = dx; this.mv.y = dy; this.mv.z = dz; this.feelAs(c);
     this.cc.computeColliderMovement(c.collider, this.mv, undefined, filter);
     const m = this.cc.computedMovement(), grounded = this.cc.computedGrounded();
     const t = c.body.translation();
@@ -299,13 +299,14 @@ export class Physics {
     out.x = x; out.y = y; out.z = z;
     return true;
   }
+  private readonly near = new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - 0.004);
+  private readonly thin = new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - THIN);
+  /** the two shapes that feel the way are as tall as this body is now (one that slides under a shutter is low: a tall one would find the floor in him) */
+  private feelAs(c: Capsule): void { this.near.halfHeight = this.thin.halfHeight = c.halfH; }
   private inside(x: number, y: number, z: number, filter: number): boolean {
-    this.near ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - 0.004);
     return !!this.world.intersectionWithShape({ x, y, z }, NO_TURN, this.near, undefined, groups(0xffff, filter));
   }
-  private near: RAPIER.Capsule | null = null;
   private sweepThin(x: number, y: number, z: number, vx: number, vy: number, vz: number, max: number, filter: number): RAPIER.ColliderShapeCastHit | null {
-    this.thin ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - THIN);
     return this.world.castShape({ x, y, z }, NO_TURN, { x: vx, y: vy, z: vz }, this.thin, 0, max, false, undefined, groups(0xffff, filter));
   }
   /**
@@ -337,7 +338,7 @@ export class Physics {
    * slope too steep to climb leaves that room), and down onto it. True, with the move in `out`, when it is there.
    */
   stepUp(c: Capsule, dx: number, dz: number, out: { x: number; y: number; z: number }, filter = G_WORLD | G_PLATFORM): boolean {
-    const t = c.body.translation(), lift = M.stepHeight + M.bodySkin, room = M.bodyRadius + M.stepDepth;
+    const t = c.body.translation(), lift = M.stepHeight + M.bodySkin, room = M.bodyRadius + M.stepDepth; this.feelAs(c);
     if (this.sweepThin(t.x, t.y, t.z, 0, 1, 0, lift, filter)) return false;
     const wall = this.sweepThin(t.x, t.y + lift, t.z, dx, 0, dz, room, filter);
     if (wall) {
@@ -356,7 +357,6 @@ export class Physics {
     this.aim(c, out);
     return true;
   }
-  private thin: RAPIER.Capsule | null = null;
   /** where the capsule is by the next step, from where it is now (move() does this itself) */
   private aim(c: Capsule, by: { x: number; y: number; z: number }) {
     const t = c.body.translation();
