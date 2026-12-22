@@ -21,8 +21,8 @@ export async function roof(seed = 1) {
   const fight = new Fight({ level: 1, seed, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); all.moved(); } });
   all = new DeckFight(fight, deck);
   const ring = new Ring(fight), cues: string[] = [], worn: unknown[] = [], sounds: string[] = [];
-  // (who goes over the edge is put back, as the page does it; and a bot does not know how to climb up from the platform at the car's end)
-  let low = 0; const back = (): void => { low = hero.grounded && hero.pos.y < 1.5 ? low + M.tick : 0; if (hero.dead || hero.pos.y < -4 || low > 2) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
+  // (who goes over the edge is put back, as the page does it; and a bot does not know how to climb up from the platform at the car's end, nor from an edge it hangs at)
+  let low = 0; const back = (): void => { low = (hero.grounded || hero.st === 'hang') && hero.pos.y < 1.5 ? low + M.tick : 0; if (hero.dead || hero.pos.y < -4 || low > 2) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
   const game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
   const cue = { place: game, game, fresh: true } as unknown as Cue;
   ring.run(0.3);
@@ -116,6 +116,15 @@ it('ten drop from the pylon within three seconds, ten hooks go on, and none of t
   const r = await roof(4); let there = Infinity, gaveUp = false; r.ring.play();
   const end = await r.play(ten, 240, (t) => { r.whole(); if (r.sounds.filter((s) => s === 'clack').length >= 10) there = Math.min(there, t); gaveUp ||= r.fight.foes.some((f) => f.yielded && !f.line?.held); });
   expect(r.worn.length).toBe(10); expect(there).toBeLessThan(4.2); expect(gaveUp).toBe(false); expect(end.s).toBe('done'); expect(r.fight.fighting).toBe(false);
+}, 90_000);
+it('the ten fight him as three, three, two and two: whoever waits strikes nobody, and a cut in passing does not bring him in', async () => {
+  const r = await roof(2); r.ring.play(); const foes = r.worn as { alive: boolean; gone: boolean; yielded: boolean; act: unknown; line: { held: boolean; climbs: boolean } | null }[], lots = ROOF.waves.map((n, w) => { const from = ROOF.waves.slice(0, w).reduce((s, x) => s + x, 0); return Array.from({ length: n }, (_, i) => from + i); });
+  const first = new Map<number, number>(), gone = new Map<number, number>();
+  const end = await r.play(ten, 240, (t) => { r.whole(); foes.forEach((f, i) => { if (f.act && !first.has(i)) first.set(i, t); if (!f.alive || f.gone || f.yielded || (f.line?.held && !f.line.climbs)) { if (!gone.has(i)) gone.set(i, t); } }); });
+  expect(end.s).toBe('done'); expect(end.t).toBeGreaterThan(50); expect(end.t).toBeLessThan(110);
+  // (one man of ten may come early: a shot or a finisher brings him in)
+  let early = 0; for (let w = 1; w < lots.length; w++) { const before = Math.max(...lots[w - 1].map((i) => gone.get(i) ?? Infinity)); for (const i of lots[w]) if ((first.get(i) ?? Infinity) < before) early++; }
+  expect(early, JSON.stringify([[...first], [...gone]])).toBeLessThanOrEqual(1);
 }, 90_000);
 it.each(['stands', 'cuts', 'steps aside'])('Ho goes over the side by himself, whatever he does: he %s', async (does) => {
   const r = await roof(5), away = () => { if (does === 'cuts') r.ring.hand.tap('attack'); if (does === 'steps aside') r.ring.hand.move.x = 1; };
