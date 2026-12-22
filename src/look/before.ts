@@ -14,5 +14,7 @@ export const placed = (now: () => any, before?: () => any): any => (Fn as any)((
   if (builder.needsPreviousData()) (positionPrevious as any).assign(before ? before() : at);
   return at;
 })();
-/** the same for a finished material: `steady(m)` after its `positionNode` is set */
+/** The same for a finished material: `steady(m)` after its `positionNode` is set. ONLY for what moves little in one picture. It says that a point stood
+ *  still, and of a thing that flies that is worse than saying nothing: the scarf in a fast turn was further from a clean picture with it than without.
+ *  Such a thing keeps its last places and gives them as `before` (src/hero/cloth.ts). */
 export function steady<M extends THREE.Material>(m: M): M { const own = m as unknown as { positionNode: any }, now = own.positionNode; own.positionNode = placed(() => now); return m; }
