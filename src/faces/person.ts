@@ -12,7 +12,7 @@ import { Ground, Sway, type Chain } from './sway';
 import type { RIGS } from './light';
 
 export interface Look { /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
-  /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
+  /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; /** wears his body's cap always: no hair is drawn inside it, or it would come out through the cloth */ cap?: boolean; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
   zhen: { grain: 1, eyes: { iris: [.030, .0135, .0065], ring: [.007, .0038, .0024] }, lips: [.80, .66, .84], tired: .7, rest: { browDownLeft: .12, browDownRight: .12, eyeSquintLeft: .10, eyeSquintRight: .10, mouthPressLeft: .06, mouthPressRight: .06 }, up: .045, drops: 1, dirt: .10, wet: .22, sun: 0, round: 'collar', light: 'lantern', comb: true, hair: { root: [.0095, .0070, .0074], tip: [.0155, .0108, .0110], bound: [[0, 18, -88], [80, -20, -95]] } },
@@ -28,7 +28,7 @@ export const LOOKS: Record<string, Look> = {
   ho: { grain: .8, dirt: .12, wet: .20, sun: .12, round: 'scarf', light: 'lamp', rest: { browInnerUp: .12 } },
   'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.36, .345, .325], tip: [.70, .685, .655], bound: [[0, 18, -88], [0, -52, -140]] } },
   // the bosses and friends of missions 2 to 6
-  kang: { grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.090, .087, .085], tip: [.40, .39, .38] } },
+  kang: { cap: true, grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.115, .112, .108], tip: [.52, .51, .495] } },
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
   yun: { grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
@@ -45,7 +45,7 @@ export function neck(file: HeadFile, left: number, down: number, to: THREE.Matri
   return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
 }
 
-export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; /** its chest, seen from the front */ chest?: Ground | null; bare?: boolean; clay?: boolean }
+export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; /** its chest, seen from the front */ chest?: Ground | null; /** no hair above this height (m, in the head's space): a cap is there */ top?: number; bare?: boolean; clay?: boolean }
 
 export class Person {
   readonly group = new THREE.Group();
@@ -84,7 +84,9 @@ export class Person {
     round.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.group.add(round);
     round.traverse((m) => { if ((m as THREE.Mesh).isMesh && (m as THREE.Mesh).geometry.index) cloth.push(m as THREE.Mesh); });
     const lies = cloth.filter((m) => m.name === 'shoulders');
-    add('hair', geometry(head, `hair${size}`, false), hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
+    const hair = geometry(head, `hair${size}`, false);
+    if (o.top !== undefined) { const p = hair.attributes.position, from = hair.index!.array, to: number[] = []; for (let i = 0; i < from.length; i += 3) if (Math.max(p.getY(from[i]), p.getY(from[i + 1]), p.getY(from[i + 2])) < o.top) to.push(from[i], from[i + 1], from[i + 2]); hair.setIndex(to); }
+    add('hair', hair, hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       // both hats are there from the start, in one material: changing them costs nothing

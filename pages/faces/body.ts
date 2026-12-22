@@ -5,7 +5,12 @@ import { create, type Hero } from '../../src/hero/hero';
 import type { Outfit } from '../../src/hero/garments';
 import type { HeroState } from '../../src/hero/state';
 import { Worn } from '../../src/faces/worn';
+import type { GangRole } from '../../src/hero/gang';
 import { FONG } from '../../src/one/folk';
+import { FEI, RAIL_KING } from '../../src/one/m2/folk';
+import { KANG } from '../../src/one/m3/kang-look';
+import { RAIN, YUN } from '../../src/one/m4/folk';
+import { WU_ROLE } from '../../src/one/m5-folk';
 import { Lights, RIGS } from '../../src/faces/light';
 import { darkPicture } from '../../src/look/dark';
 
@@ -19,6 +24,8 @@ const HO: typeof HER = {
   params: { sex: 0, age: 19, height: 1.68, build: -.6, muscle: .15, skin: .3 },
   outfit: { coat: { col: [.13, .15, .17], trim: [.32, .23, .03], hem: .44, flare: .03, sleeve: 1.8, sash: null, belt: [.03, .025, .02] }, trousers: [.035, .045, .06], boots: { col: [.025, .022, .02], top: .55, sole: .03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: [.014, .012, .012], style: 'short' } },
 };
+/** the others as the missions dress them */
+const ROLES: Record<string, GangRole> = { 'mrs-fong': FONG, fei: FEI, yun: YUN, kang: KANG, 'rail-king': RAIL_KING, 'madam-rain': RAIN, 'foreman-wu': WU_ROLE };
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
 const DOES: Record<string, Partial<HeroState> & { speed: number }> = {
@@ -30,7 +37,7 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   renderer.toneMapping = THREE.AgXToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 60), lights = new Lights(renderer, scene, 1024);
-  const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const h = ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : ask.get('who') === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : ask.get('who') === 'mrs-fong' ? create(FONG.params, 921, 'hero', { outfit: FONG.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
+  const people: Hero[] = Array.from({ length: Number(ask.get('many') ?? 1) }, (_, i) => { const role = ROLES[ask.get('who') ?? '']; const h = role ? create(role.params, role.seed, 'hero', { outfit: { ...role.outfit, held: null } }) : ask.get('who') === 'zhen' ? create(HER.params, 701, 'hero', { outfit: HER.outfit }) : ask.get('who') === 'ho' ? create(HO.params, 31, 'hero', { outfit: HO.outfit }) : create({}, 1, ask.has('phone') ? 'heroPhone' : 'hero'); h.group.name = `him ${i}`; scene.add(h.group); return h; });
   const worn = ask.has('old') ? [] : await Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close') })));
   const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** his hat before the cut */ whole: !ask.has('cut') };
   const light = (): void => { const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };

@@ -87,8 +87,11 @@ hat have to lose about a third in F5. Each person is about 4.3 MB of files.
 
 Ho, the young guard of mission 1 (19), is made the same way: 52,600 triangles close,
 12,000 play, 3,100 far. He wears a helmet; bare, his shorn head is two shades of brown.
-Mrs Fong (72) has 66,800, 13,500 and 3,950. Her plait swings, and on a body it slides
-down her back. It belongs to the head: her body needs none of its own.
+Mrs Fong (72) has 66,800, 13,500 and 3,950. Her grey braid comes
+forward over her left shoulder, as in the approved picture, and slides over coat and
+chest. It belongs to the head: her body needs none of its own.
+Kang, the doorman (68,000, 13,800 and 3,800), wears his body's cap: his look says `cap`,
+and no hair is drawn above the cap's edge, or it would come out through the cloth.
 
 A porter (43), a tea seller (66) and a roofer (76), made the same way from
 paintings of people who don't exist. A fourth, a carrier (27), is being mended:

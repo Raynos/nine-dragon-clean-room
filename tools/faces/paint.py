@@ -16,7 +16,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from scipy.spatial import cKDTree
 
-from mesh import behind, ears, swept, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
+from mesh import behind, ears, swept, wavy, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
 from points import points
 from shape import LINES, Cams, Head, at
 
@@ -53,6 +53,7 @@ near = distance_transform_edt(~inside, return_distances=False, return_indices=Tr
 pos = spread(P, T, tri, bary)[near[0], near[1]]
 nor = spread(N, T, tri, bary)[near[0], near[1]]
 nor /= np.linalg.norm(nor, axis=2, keepdims=True) + 1e-9
+pos, nor = pos.astype(np.float32), nor.astype(np.float32)  # (half the memory: many fields of this size live at once)
 texel = np.sqrt(np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1).sum() / 2 / inside.sum())
 at_face = inside & (pos[..., 2] > 0) & (np.abs(pos[..., 0]) < 50) & (pos[..., 1] > -110) & (pos[..., 1] < 50)
 stretch = np.linalg.norm(np.cross(np.gradient(pos, axis=1), np.gradient(pos, axis=0)), axis=2)
@@ -108,7 +109,7 @@ def lay(view, turned, sheet, raw):
     wall = gaussian_filter(np.isin(part, round_[round_ > 0]).astype(np.float32), 4)
     clear = step(.35, .05, sample(wall, xy))
     trust = clear * step(.25, .8, facing) ** 1.5 * step(6, 2, np.abs(d - p[:, 2])) * step(4, 40, edge)
-    return a, xy.reshape(S, S, 2), trust.reshape(S, S)
+    return a, xy.reshape(S, S, 2).astype(np.float32), trust.reshape(S, S).astype(np.float32)
 
 
 raw_f, raw_q = z['raw_front'][:468], z['raw_quarter'][:468]
@@ -123,10 +124,10 @@ weight = np.zeros((S, S), np.float32)
 tone = {}
 cheek = (np.abs(np.abs(pos[..., 0]) - 38) < 12) & (np.abs(pos[..., 1] + 32) < 12) & (nor[..., 2] > .3) & inside
 for k, (a, xy, trust) in views.items():
-    c = sample(a, xy)
+    c = sample(a, xy).astype(np.float32)
     half = cheek & (trust > .3)
     tone[k] = np.median(c[half], 0)
-    c = c * (tone['front'] / tone[k])
+    c = (c * (tone['front'] / tone[k])).astype(np.float32)
     w = trust * {'front': 1.6, 'quarter': 1., 'left': 1.}[k]
     if k != 'front':  # the eyes, nose and mouth come from the front alone, so nothing is seen twice
         middle = np.exp(-((pos[..., 0] / 46) ** 4)) * step(-75, -40, pos[..., 2])
@@ -143,7 +144,8 @@ known = step(.03, .5, known) * step(.0001, .01, weight)
 free = load(os.path.join(os.environ['MPFB_DATA'], 'skins', person['skin'], person['skin_file']))
 old = spread(OLD, T, tri, bary)[near[0], near[1]]
 free = sample(free, np.stack([old[..., 0] * free.shape[1], (1 - old[..., 1]) * free.shape[0]], -1)).astype(np.float32)
-free = free * (tone['front'] / np.median(free[cheek], 0))
+free = (free * (tone['front'] / np.median(free[cheek], 0))).astype(np.float32)
+del views, old
 # its grain only: the tone runs on from the nearest painted skin, so there is no border. The mouth keeps its own red
 bare = known * inside * step(.35, .6, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
 run, left_ = np.zeros_like(colour), np.ones((S, S), np.float32)
@@ -159,18 +161,25 @@ band_[int(.943 * S):, int(.29 * S):] = True
 some_ = np.argwhere(inside & ~band_ & (pos[..., 1] < -60) & (known > .5))[::97]
 if len(some_):
     jaw_ = np.stack([gaussian_filter((run[..., i]).astype(np.float32), 8) for i in range(3)], 2)
-    far_, i_ = cKDTree(pos[some_[:, 0], some_[:, 1]]).query(pos[band_], k=24)
-    w_ = 1 / (far_ + 12) ** 2
-    run[band_] = (jaw_[some_[:, 0], some_[:, 1]][i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)
+    around, tones = cKDTree(pos[some_[:, 0], some_[:, 1]]), jaw_[some_[:, 0], some_[:, 1]]
+
+    def jaw_tone(places):
+        """the tone of the nearest jaw, a piece at a time: all at once takes gigabytes"""
+        got = []
+        for q in np.array_split(places, max(1, len(places) // 60000)):
+            far_, i_ = around.query(q, k=24, workers=2)
+            w_ = 1 / (far_ + 12) ** 2
+            got.append(((tones[i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)).astype(np.float32))
+        return np.concatenate(got)
+
+    run[band_] = jaw_tone(pos[band_])
     known = np.where(band_, 0, known)
 # and towards it the face runs into that same tone, or the seam shows as a line under the jaw
 near_ = np.argwhere(inside & ~band_ & (pos[..., 1] < -45) & (pos[..., 2] < 0))
 if len(some_) and len(near_):
     way_ = cKDTree(pos[band_ & inside][::7]).query(pos[near_[:, 0], near_[:, 1]], distance_upper_bound=26, workers=2)[0]
     near_, way_ = near_[way_ < 26], way_[way_ < 26]
-    far_, i_ = cKDTree(pos[some_[:, 0], some_[:, 1]]).query(pos[near_[:, 0], near_[:, 1]], k=24, workers=2)
-    w_ = 1 / (far_ + 12) ** 2
-    same_ = (jaw_[some_[:, 0], some_[:, 1]][i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)
+    same_ = jaw_tone(pos[near_[:, 0], near_[:, 1]])
     on_ = step(24, 2, way_)
     run[near_[:, 0], near_[:, 1]] += (same_ - run[near_[:, 0], near_[:, 1]]) * on_[:, None]
     known[near_[:, 0], near_[:, 1]] *= 1 - on_
@@ -178,7 +187,7 @@ grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 
 gum = step(1.35, 1.7, free[..., 0] / free[..., 1].clip(.01) / np.median(free[cheek][:, 0] / free[cheek][:, 1]))[..., None]
 free = run * grain * (1 - gum) + free * .6 * gum
 shot = colour
-colour = colour * known[..., None] + free * (1 - known[..., None])
+colour = (colour * known[..., None] + free * (1 - known[..., None])).astype(np.float32)
 
 # ---- hair on the sheet's temples and skull is not skin: our own strips grow there
 y, x = pos[..., 1], np.abs(pos[..., 0])
