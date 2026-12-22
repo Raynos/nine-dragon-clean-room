@@ -45,6 +45,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   or two minutes, without an error. The line therefore asks each run's own browsers for their address
   every 20 s. Never look into another run's browser session from a shell: with other `AGENT_BROWSER_`
   settings than the run's that starts the browser anew, and the page is gone.
+- **For a true picture rate ask for 60:** agent-browser may be set to draw 30 pictures a second at most
+  (`window.__agentFpsCap` in the page says so). 33 ms between pictures is then that limit, not the page.
+  Set `AGENT_BROWSER_INIT_SCRIPTS` to the script for 60, for that measurement only.
 - **One run for everybody's stills:** `node tools/stills.mjs page='/one/?at=wreck' go=3 shot=/path/a.png`
   puts your wish down and ends when the picture is there. The first to come starts one run for all, and
   wishes for the same page share one opening of it. `L16='L16 M2'` in front for mission 2 (missions 2 to 6 share one run). Steps
