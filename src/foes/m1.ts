@@ -232,6 +232,8 @@ export async function readies(game: Game): Promise<void> {
     // (the light's cold edge round him changes his shaders: before he is drawn for the first time)
     game.light?.edge?.on(group);
     if (role === BAND) bleeds(body);
+    // (his shaders between the pictures, a few milliseconds at a time: all in the one that first shows him, they are a jolt)
+    await (game as { view?: { makes?(o: THREE.Object3D): Promise<void> } }).view?.makes?.(group); if (body.foe !== nobody) continue;
     group.scale.setScalar(0.001); group.position.copy(eye.getWorldDirection(at).multiplyScalar(4).add(eye.position)); game.scene.add(group);
     await picture(); await picture();
     // (somebody may have him on by now)
