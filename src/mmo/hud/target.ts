@@ -3,6 +3,8 @@
 import type { FightEvent } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
+import type { Attack } from '../../foes/data';
+import { Moves } from '../../moves/moves';
 import type { Foe } from '../../foes/foe';
 import people from '../../../story/people.json';
 import { portrait } from '../../talk/book';
@@ -21,6 +23,18 @@ export const known = (f: Foe): boolean => !(f as { hidden?: boolean }).hidden;
 export const named = (f: Foe): boolean => !!f.boss || faceOf(f) !== null;
 /** how hard it is for him: grey, green, white, orange, red */
 export const threat = (foe: number, his: number): string => { const d = foe - his; return d <= -4 ? 'grey' : d <= -2 ? 'green' : d < 2 ? 'even' : d < 4 ? 'hard' : 'deadly'; };
+/** What a stroke is, and what he does against it, as the fight has it (combat/fighter.ts): nothing heavy can be parried, what is low passes under a
+ *  jump, `inside` does not touch who stands close, a taut line can be cut. A feint looks like the blow it pretends to be */
+export function advice(a: Attack): readonly [what: string, does: string] {
+  if (a.strike === 'call') return ['Calls for help', '']; if (a.strike === 'smoke') return ['Smoke', '']; if (a.strike === 'mark') return ['Marks you', 'get out of sight'];
+  if (a.sever) return ['A taut line', 'cut it']; if (a.low) return [a.heavy ? 'Heavy sweep' : 'Low sweep', a.heavy ? 'jump' : 'jump or parry'];
+  if (a.heavy && a.inside) return ['Heavy blow', 'dodge or step in close'];
+  if (a.heavy) return a.strike === 'shot' ? ['Heavy shot', 'dodge'] : ['Heavy blow', a.ground || a.strike === 'ring' || a.strike === 'leap' ? 'get clear' : 'dodge'];
+  return a.strike === 'shot' ? ['Shot', 'parry or dodge'] : a.strike === 'pull' ? ['Hook', 'parry or dodge'] : a.ground || a.strike === 'ring' || a.strike === 'leap' ? ['Blow', 'parry or get clear'] : ['Blow', 'parry'];
+}
+/** for the bar. Somebody of the story has names of his own for his strokes. Where a scene answers blows by rules of its own (any layer but the plain taught
+ *  moves) the advice may be untrue: there only the stroke's name */
+const calls = (fight: Fight, f: Foe, a: Attack): string => { if (fight.moves && !(fight.moves instanceof Moves)) return a.name; const [what, does] = advice(a), name = named(f) && does ? a.name : what; return does ? `${name}: ${does}!` : name; };
 const RANK = { common: '', elite: 'Elite', rare: 'Rare', boss: 'Boss' } as const;
 /** s the last one he hit stays up there, and how near somebody has to be to come up by himself (m) */
 const HOLDS = 5, NEAR = 14;
@@ -46,6 +60,6 @@ export class Target {
     const act = f.act, open = f.broken, k = act && !act.tell.done ? Math.max(0, Math.min(1, (fight.time - act.tell.t0) / Math.max(0.05, act.tell.strikeAt - act.tell.t0))) : 0;
     say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? (endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
     put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
-    this.cast.classList.toggle('on', open || (!!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act?.a.name ?? '');
+    this.cast.classList.toggle('on', open || (!!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act ? calls(fight, f, act.a) : ''); this.cast.classList.toggle('heavy', !open && !!act?.a.heavy);
   }
 }
