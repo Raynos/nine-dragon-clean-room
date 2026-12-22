@@ -1,4 +1,4 @@
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -67,5 +67,17 @@ test('a waiting timing names every job that is running, and lets new ones in aft
   expect(timing.said).toContain('the two job');
   expect(await Promise.all([...long, run('late', '--busy'), timing].map(({ done }) => done))).toEqual([0, 0, 0, 0]);
   expect(readFileSync(log, 'utf8').trim().split('\n').slice(-2)).toEqual(['+T', '-T']);
+  rmSync(work, { recursive: true });
+});
+
+test('a timing that never ends is ended, with what it started, and others go on', () => {
+  const work = mkdtempSync(join(tmpdir(), 'timing-'));
+  execFileSync('git', ['init', '-q'], { cwd: work });
+  const pid = join(work, 'pid');
+  const slow = spawnSync(process.execPath, [TOOL, '--minutes', '0.05', '--', '/bin/sh', '-c', `sleep 600 & echo $! > '${pid}'; wait`], { cwd: work, encoding: 'utf8' });
+  expect(slow.status).not.toBe(0);
+  expect(slow.stderr).toContain('Ended after 0.05 minutes');
+  expect(spawnSync('ps', ['-p', readFileSync(pid, 'utf8').trim()]).status).toBe(1);
+  expect(execFileSync(process.execPath, [TOOL, '--', process.execPath, '-e', 'console.log(7)'], { cwd: work, encoding: 'utf8' })).toContain('7');
   rmSync(work, { recursive: true });
 });
