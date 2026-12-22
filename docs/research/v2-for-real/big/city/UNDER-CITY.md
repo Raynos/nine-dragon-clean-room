@@ -231,10 +231,15 @@ top bars fixed into it (26% of that joint in the storm). Cast to the lower one, 
 wrenched it off its walls. In the first fall at 1.5 times the blow the stair up to
 storey 4 and the shelter now stay whole in the game's own sum and in the tester's,
 with the floors uncut and cut in three, four and five.
-**Not firm yet.** With three flights 10 cm wider they stand too, but for a moment a
-flight is asked for 182% of what it can take. If all four charges went off at once,
-the raft would break over the drain (104%); 2.1 s apart, as planned, it holds. And
-where the rubble comes to lie is still to be shown by the falling bodies.
+**Closed on 22 December** with 5ad080dd: twelve strict runs passed, at rest and at 1 and
+1.5 times the blow, uncut and in cuts three, four and five. Neighbours and terrace lose
+nothing, the shelter and the stair to storey 4 stay whole. The raft has shear bars now,
+yet up to three of its blocks still break late, under the ruin (0, 1, 3 and 0 in the four
+runs; in cut four that is all of `d.block.raft.east`). Nothing that must stay hangs on
+them. Small changes move that number.
+**The falling bodies** (first fall, one run each as on a laptop and a phone) left the
+shelter, the stair of floors 1 to 5 and the way to the hatch empty. What would have
+lain there goes in dust, by rule. The second fall is not measured that way.
 **The street slab beside it** (`d.terrace.top4`) and the top of its wall end 11 cm
 before the block's raft. They stood 0.8 m in it, and whatever fell on the raft
 pressed on them: up to 4 blocks of the terrace fell in the second fall.

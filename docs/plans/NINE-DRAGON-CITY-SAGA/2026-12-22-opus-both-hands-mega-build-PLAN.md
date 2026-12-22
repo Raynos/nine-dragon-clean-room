@@ -546,6 +546,9 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   - The Red Door with its real walls, its two neighbours and the stair beside it falls on
     cue on its page, in two falls as M6 has it: first floors 7 to 18, then floors 1 to 6.
     In the end it is a heap 10 to 11 m high that he can climb, and nothing hangs in the air.
+    (Its structure is closed with 5ad080dd, 2026-12-22: twelve strict runs passed; neighbours
+    and terrace lose nothing, shelter and stair to storey 4 stay whole. Still open: how the
+    fall looks from the gallery across the valley.)
   - What the fall does to the houses next door is worked out once, from falling mass, height
     and share per storey, and is the same on every device. The falling pieces are only the
     picture; a phone may show fewer of them. Proof: the same seed gives the same list of
