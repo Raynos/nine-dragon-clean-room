@@ -70,8 +70,8 @@ export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
   const k = 1 + 0.035 * p.legRatio;
   const hk = p.headScale * (0.35 + 0.65 * s);
   const ankleY = 0.04 * H + sole, kneeY = ankleY + 0.246 * H * k, hipY = kneeY + 0.245 * H * k;
-  const hipsY = hipY + 0.035 * H, shY = 0.8 * H + sole, T = shY - hipsY;
-  const neckY = 0.847 * H + sole, headY = H + sole - 0.166 * hk;
+  const hipsY = hipY + 0.035 * H, shY = (0.8 + (p.neck ?? 0)) * H + sole, T = shY - hipsY;
+  const neckY = (0.847 + 0.6 * (p.neck ?? 0)) * H + sole, headY = H + sole - 0.166 * hk;
   // shoulders: narrower on women, on the young and on the old; build and muscle widen them
   const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
   const sw = (p.shoulders ?? 1) * H * (0.106 + 0.008 * p.muscle + 0.012 * ss(0.75, 1, p.muscle) - 0.009 * p.sex + 0.007 * p.build - 0.008 * young - 0.005 * aged);

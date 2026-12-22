@@ -7,6 +7,7 @@ import { stations, type Body } from './body';
 import { ClothGeo, type SheetOpts } from './cloth';
 import { ClothSim, type PatchSpec } from './clothsim';
 import { fbm, lerp, spl, ss, clamp, gauss } from './rng';
+import type { Guard } from './guard';
 import type { Riot } from './riot';
 import { basis, type Side } from './skeleton';
 
@@ -43,6 +44,10 @@ export interface Outfit {
   helmet?: { col: RGB; glow: RGB; /** down over the ears and the jaw's corner too: only a face is left open */ full?: boolean } | null;
   /** The company's crews: a round helmet with its shield up, plates on shoulders and forearms (riot.ts). */
   riot?: Riot | null;
+  /** A guard's working gear: carrier, caps, belt, helmet (guard.ts); wider trousers with it. */
+  guard?: Guard | null;
+  /** Gloves of this leather, to the wrist. */
+  gloves?: RGB | null;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
   vest?: { col: RGB; rib: RGB; glow: RGB } | null;
   /** Rings of light round both upper arms and both thighs. */
@@ -117,7 +122,7 @@ const SEAT = 0.005;
 export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
-  const phone = W.courier && B.q < .9;
+  const phone = W.courier && B.q < .9, work = !!W.out.guard;
   const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
@@ -129,9 +134,9 @@ export function trousers(W: Wardrobe) {
   const low = W.out.boots.top > 1.5, end = low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t)));
+    const rs = stations(0.04, end, work ? 15 : Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(0.1, 0.5, t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
     if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
-    g.tube(rs, phone ? 10 : Math.round(18 * B.q), {
+    g.tube(rs, phone ? 10 : work ? 14 : Math.round(18 * B.q), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       col: (r, _i, a, out) => {
         const wear = gauss(r.s!, 1, 0.16) * ss(0, 0.8, Math.cos(a));
@@ -140,7 +145,9 @@ export function trousers(W: Wardrobe) {
       },
       disp: (r, _i, a) => {
         const t = r.s!, bend = gauss(t, 1, 0.22);
-        return ((0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
+        // (heavy work cloth breaks in rings over the boot and behind the knee)
+        const deep = work ? 0.0055 * (gauss(t, 1.68, 0.16) + 0.6 * bend * ss(0.2, -0.8, Math.cos(a))) * Math.sin(t * 46 + 2.2 * Math.sin(a + seed)) : 0;
+        return (deep + (0.004 + 0.005 * bend) * (work ? 1.5 : 1) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
       },
     });
     g.smooth(m1);
@@ -389,7 +396,7 @@ export function sleeves(W: Wardrobe) {
         // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
         const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));
         const hang = gauss(t, 1.3, 0.22) * ss(-0.2, 0.9, -Math.cos(a));
-        return arm * s * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t) + 0.0065 * crook + 0.012 * hang);
+        return arm * s * Math.min(1, (c.wide ?? 1) * 0.9 + 0.1) * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t) + 0.0065 * crook + 0.012 * hang);
       },
     });
     g.smooth(m0);
