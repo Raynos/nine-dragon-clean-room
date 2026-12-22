@@ -1,0 +1,46 @@
+{
+  "quest": "m9",
+  "from": "missions/m06-m10.md, M9",
+  "scenes": [
+    { "id": "last-stair", "from": "At the gate", "hears": "near", "lines": [
+      { "id": "residents", "who": "m9-collector", "how": "moving", "text": "Residents only. And you belong to Lady Sung.", "tone": "smooth" }
+    ] },
+    { "id": "entrance", "from": "Entrance", "hears": "near", "lines": [
+      { "id": "sung", "who": "sung", "how": "scene", "text": "Lady Sung. You can leave the sword out.", "tone": "dry, courteous" }
+    ] },
+    { "id": "show", "from": "Goodnight", "hears": "city", "lines": [
+      { "id": "evening", "who": "shing", "how": "screen", "text": "Good evening. Is everyone in? Then we'll start.", "tone": "warm, settling in", "cue": "first-bet" },
+      { "id": "kind", "who": "shing", "how": "screen", "text": "Red Door have given up their places. Aren't they kind?", "tone": "touched", "cue": "first-bet" },
+      { "id": "storm", "who": "shing", "how": "screen", "text": "There's a great storm coming up from the sea. Not tonight.", "tone": "easy, a promise", "cue": "second-bet" },
+      { "id": "sheet", "who": "shing", "how": "screen", "text": "Tonight you could dry a sheet in an hour.", "tone": "charmed by it", "cue": "second-bet" },
+      { "id": "riverside", "who": "shing", "how": "screen", "text": "So, riverside. You've been so patient. Turn your kettles off.", "tone": "tender, close to the glass", "cue": "second-touch" }
+    ] },
+    { "id": "again", "from": "Goodnight", "hears": "near", "lines": [
+      { "id": "again", "who": "sung", "how": "retry", "han": "再來。耗掉的是你的時間。", "text": "Again. It's your hour you're losing.", "tone": "dry" }
+    ] },
+    { "id": "dark", "from": "C6. The riverside goes dark", "hears": "city", "film": "c06", "lines": [
+      { "id": "riverside", "who": "shing", "how": "scene", "text": "Goodnight, riverside.", "tone": "very gentle" },
+      { "id": "room", "who": "m9-room", "how": "scene", "han": "晚安！", "text": "Goodnight!", "tone": "all together, out of habit", "hears": "around" },
+      { "id": "battery", "who": "m9-boy", "how": "scene", "han": "它有電池。", "text": "It's got a battery.", "tone": "working it out", "hears": "near" }
+    ] },
+    { "id": "gate", "from": "Play", "hears": "around", "lines": [
+      { "id": "inside", "who": "street", "how": "shout", "text": "Only people inside get the lift!", "tone": "shouting up from the candles", "cue": "steel-at-head-height" }
+    ] },
+    { "id": "rail", "from": "9.5. The rail", "hears": "ear", "lines": [
+      { "id": "set", "who": "fei", "how": "moving", "text": "Three new floors. That's my set. They only have to press a button.", "tone": "sick" },
+      { "id": "lamps", "who": "fei", "how": "moving", "text": "I can turn the lamps off. That's all.", "tone": "helpless" }
+    ] },
+    { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "any", "who": "street", "how": "street", "text": "Any night now. That's what the letter says. Any night." },
+      { "id": "packed", "who": "street", "how": "street", "text": "I've been packed so long I've forgotten what's in it." },
+      { "id": "purple", "who": "street", "how": "street", "text": "Purple robe? She played here once. Can't bluff. It's all in her eyes." },
+      { "id": "weather", "who": "street", "how": "street", "han": "快點，他出來了！在報天氣了！", "text": "Hurry up, he's on! He's doing the weather!" }
+    ] },
+    { "id": "street-after", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "floors", "who": "street", "how": "street", "han": "三層！看見沒有？那是我們！", "text": "Three floors! Did you see? That's us!" },
+      { "id": "wrote", "who": "street", "how": "street", "text": "My wife's gone up. She never even wrote." },
+      { "id": "flood", "who": "street", "how": "street", "text": "They've dropped the flood doors. There isn't a flood." },
+      { "id": "storm", "who": "street", "how": "street", "text": "The big ones under the square? They always shut for a storm." }
+    ] }
+  ]
+}

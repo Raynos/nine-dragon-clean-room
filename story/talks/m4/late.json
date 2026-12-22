@@ -1,0 +1,16 @@
+{
+  "id": "m4/late",
+  "kind": "side",
+  "from": "missions/m01-m05.md, M4, 7. Minding the door",
+  "hears": "near",
+  "steps": [
+    { "id": "late", "who": "m4-late-man", "text": "Am I too late?", "tone": "out of breath" },
+    { "choice": "late", "replies": [
+        { "id": "go-in", "text": "Go in.", "tone": "kind", "then": [ { "note": "He pats Tao's arm." } ] },
+        { "id": "yes", "text": "Yes.", "tone": "flat", "then": [
+          { "note": "He sits down on the wet step to listen through the wall, until the squad comes and the player has to let him in." }
+        ] }
+    ] }
+  ],
+  "skip": "Mind the door. Count everyone in."
+}

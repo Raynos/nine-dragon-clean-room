@@ -35,6 +35,11 @@ export function look(folder = HOME, only = []) {
         const [home_, id] = w.at ? (/^(\S+?)\.(.+)$/.exec(w.at)?.slice(1) ?? [w.at.split(' ')[0], '']) : [], where = home_ && at.find(([name]) => name.endsWith(`${home_}.json`) || name === `story/lines/${home_.split('/')[0]}.json`);
         const row = where && id ? text(where[1]).split('\n').findIndex((r) => r.includes(`"${id.split('.').at(-1)}"`)) + 1 : 0;
         wrong.push(`${m.id}: ${[w.row && `${file}:${w.row}`, where && `${where[0]}${row ? `:${row}` : ''} (${w.at})`].filter(Boolean).join(' and ')}${w.row || where ? ': ' : ''}${w.why}`);
+        if (w.moved && where) {
+          // (a talk may run over several scenes: the one that the mission does not have any more is the one with the new name)
+          const parts = w.moved.from.replace(/^missions\/\S+, M\d+, /, '').split(' / '), gone = parts.filter((p) => !m.units.some((u) => u.scene === p));
+          if (gone.length === 1) takes.push({ path: where[1], from: gone[0], to: w.moved.to, at: w.at, scene: true });
+        }
         if (w.take && where) takes.push({ path: where[1], from: w.take[0], to: w.take[1], at: w.at });
       }
     });
@@ -46,7 +51,12 @@ if (import.meta.main) {
   const { values, positionals } = parseArgs({ options: { in: { type: 'string' }, take: { type: 'boolean' } }, allowPositionals: true });
   let { wrong, missing, held, moved, takes } = look(values.in, positionals);
   if (values.take && takes.length) {
-    for (const { path, from, to, at } of takes) {
+    for (const { path, from, to, at, scene } of takes) {
+      if (scene) {
+        const was = text(path), now = was.replace(/"from": "(?:[^"\\]|\\.)*"/g, (s) => s.replace(JSON.stringify(from).slice(1, -1), () => JSON.stringify(to).slice(1, -1)));
+        if (now !== was) { writeFileSync(path, now); console.log(`${at}: its scene "${from}" is now "${to}".`); }
+        continue;
+      }
       const was = text(path), key = `"text": ${JSON.stringify(from)}`;
       if (was.split(key).length !== 2) { console.log(`${at}: its words are there more than once. Change it by hand.`); continue; }
       writeFileSync(path, was.replace(key, () => `"text": ${JSON.stringify(to)}`));

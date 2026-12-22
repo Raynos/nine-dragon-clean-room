@@ -1,0 +1,15 @@
+{
+  "id": "m8/lamp",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M8, 8.4. The old stair",
+  "hears": "near",
+  "steps": [
+    { "id": "all", "who": "shek", "text": "That was everything I had. You can go.", "tone": "out of breath, honest" },
+    { "note": "He takes the lamp from the foot of the empty bier." },
+    { "id": "feet", "who": "shek", "text": "This goes at their feet, to show them the way.", "tone": "explaining the custom" },
+    { "id": "dead", "who": "tao", "text": "I'm not dead.", "tone": "dry" },
+    { "id": "same", "who": "shek", "text": "It's the same lamp.", "tone": "dry too" },
+    { "id": "short", "who": "shek", "text": "You'll come out one street short. That's Lady Sung's.", "tone": "practical" }
+  ],
+  "skip": "The stair ends at Lady Sung's street, above the riverside gate."
+}

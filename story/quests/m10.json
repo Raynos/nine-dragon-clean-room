@@ -1,0 +1,14 @@
+{
+  "id": "m10", "kind": "main", "name": "The Gate", "level": 10, "place": "gate-foundry",
+  "opens": { "done": "m9" },
+  "steps": [
+    { "id": "find", "text": "Find Master Lo", "goal": { "do": "go", "at": "lo-bench" }, "from": "The play" },
+    { "id": "bench", "text": "Get a better sword", "goal": { "do": "talk", "to": "lo-bench", "talk": "m10/bench" }, "from": "The play" },
+    { "id": "lo", "text": "Take the sword from Master Lo", "goal": { "do": "beat", "foes": "master-lo" }, "gives": "lo-sword", "from": "The play" },
+    { "id": "yard", "text": "Get to the gate", "goal": { "do": "go", "at": "gate-yard" }, "from": "The play" },
+    { "id": "wall", "text": "Get past Zhen", "goal": { "do": "play", "what": "m10-first-part" }, "from": "The play" },
+    { "id": "pump", "text": "Get past Zhen", "goal": { "do": "play", "what": "m10-second-part" }, "refuses": { "press": "attack", "shows": "the point of his sword sinks a little lower, until it is on the floor: while she has the man on the lip" }, "from": "The play" },
+    { "id": "cheek", "text": "Get past Zhen", "goal": { "do": "play", "what": "m10-last-part" }, "from": "The play" },
+    { "id": "under", "text": "Under the gate!", "goal": { "do": "press", "at": "foundry-gate", "ask": { "button": "dodge" } }, "from": "The play" }
+  ]
+}

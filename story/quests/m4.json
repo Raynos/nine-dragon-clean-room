@@ -1,0 +1,14 @@
+{
+  "id": "m4", "kind": "main", "name": "The Show", "level": 4, "place": "theatre-table",
+  "opens": { "done": "m3" },
+  "steps": [
+    { "id": "glide", "text": "Glide from the roof to the old ward", "goal": { "do": "go", "at": "old-ward" }, "from": "1. Addresses" },
+    { "id": "hall", "text": "Get into the hall", "goal": { "do": "go", "at": "rain-hall" }, "from": "2. The queue" },
+    { "id": "rain", "text": "Find her. Look down", "goal": { "do": "beat", "foes": "madam-rain" }, "from": "3. The hall" },
+    { "id": "home", "text": "Go home", "goal": { "do": "go", "at": "red-door-steps" }, "from": "5. The list" },
+    { "id": "in", "text": "Mind the door. Count everyone in", "goal": { "do": "count", "line": "all", "to": 88 }, "from": "6. The favour" },
+    { "id": "stage", "text": "Keep them off the stage", "goal": { "do": "beat", "foes": "squad-behind-the-stage" }, "from": "7. Minding the door" },
+    { "id": "out", "text": "Count everyone out", "goal": { "do": "count", "line": "out", "to": 88 }, "counts": [ { "line": "out", "to": 0 } ], "from": "8. The coat" }
+  ],
+  "marks": [ { "id": "stair", "options": [ "kept", "lost" ], "by": "where the four guards are fought: kept, if he leads them off the stair" } ]
+}

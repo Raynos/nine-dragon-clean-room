@@ -1,0 +1,14 @@
+{
+  "id": "m9/after-first",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M9, 9.3. After the first bet",
+  "hears": "near",
+  "steps": [
+    { "id": "shuts", "who": "sung", "text": "It shuts tonight, for good. When he says goodnight.", "tone": "low, meant to be heard once" },
+    { "id": "thousands", "who": "tao", "text": "There are thousands of people down there.", "tone": "shocked" },
+    { "id": "know", "who": "sung", "text": "Four thousand seven hundred. Five of us in this room know.", "tone": "exact, ashamed of it" },
+    { "note": "She doesn't lift her fingers from the handle." },
+    { "id": "now-you", "who": "sung", "text": "That's the handle. Now you.", "tone": "pleasant" }
+  ],
+  "skip": "The gate shuts when the show ends. Win yourself back."
+}

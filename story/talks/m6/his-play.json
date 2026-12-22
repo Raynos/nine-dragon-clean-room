@@ -1,0 +1,14 @@
+{
+  "id": "m6/his-play",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M6, 6.3. The end of the show",
+  "hears": "near",
+  "steps": [
+    { "note": "The house is empty. Kang is sweeping his step." },
+    { "id": "play", "who": "kang", "text": "It's in the play, sir. She knocks, and I ask.", "tone": "explaining" },
+    { "id": "finished", "who": "kang", "text": "And when I open, it's just finished. Every night.", "tone": "no complaint" },
+    { "id": "thats", "who": "tao", "text": "Kang. That's the...", "tone": "working it out" },
+    { "id": "saving", "who": "kang", "text": "No, sir. I'm saving it.", "tone": "quick, kind, stopping him" }
+  ],
+  "skip": "Supper's on the steps."
+}

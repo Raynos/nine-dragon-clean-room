@@ -1,0 +1,21 @@
+{
+  "id": "m10/before",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M10, 10.3. Before the fight",
+  "hears": "near",
+  "steps": [
+    { "id": "air", "who": "zhen", "text": "There's no air down there. You'd last a day.", "tone": "a warning, tired" },
+    { "id": "they", "who": "tao", "text": "So would they.", "tone": "hard" },
+    { "id": "returns", "who": "zhen", "text": "They went up this morning. I've got the returns.", "tone": "reciting it" },
+    { "note": "He takes the page out of his belt." },
+    { "press": "show", "text": "Show her." },
+    { "note": "She looks at it once. She sees what it is. Then she looks at the gate, and goes on looking at the gate until he puts his arm down." },
+    { "id": "knock", "who": "tao", "text": "So go in and knock.", "tone": "quiet" },
+    { "id": "last", "who": "zhen", "text": "I'm the last person they want at the door.", "tone": "bitter" },
+    { "id": "lamp", "who": "zhen", "text": "One lamp comes back on after the others. Every night.", "tone": "holding on to it" },
+    { "id": "blankets", "who": "tao", "text": "Did anyone order blankets?", "tone": "level" },
+    { "id": "heated", "who": "zhen", "text": "It's heated. I asked.", "tone": "too quick" },
+    { "id": "find", "who": "zhen", "text": "Who do you think you'll find?", "tone": "nearly asking" }
+  ],
+  "skip": "Get past Zhen and through the gate."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "m4/addresses",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M4, 1. Addresses",
+  "hears": "near",
+  "steps": [
+    { "id": "bill", "who": "fong", "text": "A floor and a window for every family. Then I can bill them.", "tone": "businesslike" },
+    { "id": "list", "who": "fei", "text": "Madam Rain has the list. In her ward, she says who's next.", "tone": "quick, certain" },
+    { "id": "sang", "who": "yun", "text": "They cut her hall's lights, and she stayed. She used to sing.", "tone": "admiring" },
+    { "id": "ask", "who": "tao", "text": "I'll go and ask her.", "tone": "decided" },
+    { "id": "knife", "who": "fei", "text": "She put a knife through my last drone.", "tone": "aggrieved" }
+  ],
+  "skip": "Glide from the roof to the old ward."
+}

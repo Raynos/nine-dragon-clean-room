@@ -1,0 +1,27 @@
+{
+  "id": "m5/who-is-it",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M5, 7. The step",
+  "hears": "near",
+  "steps": [
+    { "id": "who", "who": "kang", "text": "Who is it?", "tone": "formal, fond of it" },
+    { "choice": "who", "replies": [
+        { "id": "tao", "text": "Ren Tao.", "tone": "flat", "then": [
+          { "id": "so", "who": "kang", "text": "So it is. Good evening, sir.", "tone": "satisfied" }
+        ] },
+        { "id": "know", "text": "You know who it is.", "tone": "tired", "then": [
+          { "id": "asked", "who": "kang", "text": "I do, sir. That isn't what I asked.", "tone": "kind, exact" }
+        ] },
+        { "id": "silent", "text": "(say nothing)", "silent": true, "then": [
+          { "id": "time", "who": "kang", "text": "Take your time, sir.", "tone": "patient" }
+        ] }
+    ] },
+    { "note": "The door opens. He looks at the soles of the boots, then at Tao's sleeve, and nods. Across the street the company lift goes up, lit and full. People wave at it." },
+    { "id": "birdcage", "who": "kang", "text": "The gentleman with the birdcage, sir. He went up on Tuesday as well.", "tone": "noticing, careful" },
+    { "note": "Tao watches it out of sight. Then he sits on the step. Kang doesn't sit. He moves a little, so the wind is on him." },
+    { "id": "there", "who": "kang", "text": "Were you there, sir? The night your sister fought Master Ren?", "tone": "gently" },
+    { "id": "late", "who": "tao", "text": "I was there. I was late.", "tone": "very quiet" },
+    { "id": "always", "who": "kang", "text": "People are always late. I let them in.", "tone": "simply, meaning it" }
+  ],
+  "skip": "Go up to the roof. It's nearly nine."
+}

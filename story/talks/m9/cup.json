@@ -1,0 +1,13 @@
+{
+  "id": "m9/cup",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M9, 9.2. The table",
+  "hears": "near",
+  "steps": [
+    { "id": "debt", "who": "sung", "text": "Mrs Fong sold me your debt this morning. She wanted cash.", "tone": "reading him the terms" },
+    { "id": "handle", "who": "tao", "text": "I need that handle.", "tone": "plain" },
+    { "id": "pays", "who": "sung", "text": "If you go through, who pays me?", "tone": "reasonable" },
+    { "id": "touches", "who": "sung", "text": "Three touches for the handle. Three more for you. Both, or neither.", "tone": "setting the bet" }
+  ],
+  "skip": "Win the handle, then win yourself. You need both."
+}

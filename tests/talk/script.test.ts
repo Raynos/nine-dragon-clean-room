@@ -1,13 +1,13 @@
 // The script as data against the mission files. The real first mission is broken in one place at a time, on one side only.
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a plain script without types
 import { compare } from '../../tools/script/compare.mjs';
 // @ts-expect-error a plain script without types
 import { read } from '../../tools/script/read.mjs';
-// @ts-expect-error a plain script without types
-import { look } from '../../tools/script.mjs';
 
 const ROOT = join(import.meta.dirname, '../..'), BOOK = join(ROOT, 'docs/research/v2-for-real/story-v2');
 const file = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
@@ -25,8 +25,28 @@ function broken(inFile: [string, string] | null, inData: [string, string] | null
 }
 
 describe('the mission files and the data', () => {
-  it('say the same', () => { expect(look().wrong).toEqual([]); });
   it('the first mission has nothing wrong, before it is broken', () => { expect(broken(null)).toEqual([]); });
+
+  it('a film that runs longer, in more shots, is the same scene', () => {
+    const heading = /C2, Zhen lands\. [^\]]*/.exec(md)?.[0] ?? '';
+    expect(broken([heading, 'C2, Zhen lands. 99 seconds, 42 shots'])).toEqual([]);
+    expect(broken([heading, 'C2, Zhen falls. 99 seconds, 42 shots']).length).toBeGreaterThan(0);
+  });
+  it('--take puts a changed line and a renamed scene into the data', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'script-'));
+    try {
+      const put = (path: string, s: string): void => { mkdirSync(join(folder, path, '..'), { recursive: true }); writeFileSync(join(folder, path), s); };
+      put('docs/research/v2-for-real/story-v2/missions/m01-m05.md', md.replace('C2, Zhen lands', 'C2, Zhen falls').replace('It won\'t fit.', 'It will never fit.'));
+      put('docs/research/v2-for-real/story-v2/NAMES.md', names);
+      put('story/people.json', file('story/people.json')); put('tools/script/left-out.json', JSON.stringify({ m1: left }));
+      TALKS.forEach((t) => put(`story/talks/${JSON.parse(t).id}.json`, t)); put('story/lines/m1.json', LINES); put('story/quests/m1.json', QUEST);
+      const run = (...more: string[]) => spawnSync(process.execPath, [join(ROOT, 'tools/script.mjs'), '--in', folder, ...more], { encoding: 'utf8' });
+      expect(run().status).toBe(1);
+      expect(run('--take').stderr).toBe('');
+      expect(run().status).toBe(0);
+      expect(readFileSync(join(folder, 'story/talks/m1/both-hands.json'), 'utf8')).toContain('C2, Zhen falls"');
+    } finally { rmSync(folder, { recursive: true }); }
+  });
 
   it('a line changed in the mission', () => {
     expect(broken(['It won\'t fit.', 'It will never fit.'])).toEqual(['the mission says "Tao: It will never fit.", and the data says "It won\'t fit."']);

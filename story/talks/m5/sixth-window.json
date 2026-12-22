@@ -1,0 +1,18 @@
+{
+  "id": "m5/sixth-window",
+  "kind": "turn",
+  "from": "missions/m01-m05.md, M5, 9. Nine o'clock",
+  "hears": "near",
+  "steps": [
+    { "id": "brother", "who": "yun", "text": "Floor forty, sixth window. That's my brother.", "tone": "proud" },
+    { "id": "tell", "who": "tao", "text": "How can you tell?", "tone": "careful" },
+    { "id": "watch", "who": "yun", "text": "Lamp goes off at nine. Mum's rule. Watch.", "tone": "sure" },
+    { "note": "The window goes dark. So does every floor, top to bottom, in four seconds. Yun is looking at one window and doesn't see it. Fei looks at the clock on her phone, and at the plan of the tower under it." },
+    { "id": "ten-past", "who": "yun", "text": "Ten past, he sneaks it back on to read. He always did.", "tone": "fond", "quiet": 3 },
+    { "note": "The sky moves. Ten past. Nothing. Yun is still smiling, and it is starting to take work. Tao draws breath to speak. Fei looks at Yun's face. Her thumb moves, as it did on the landing. One window lights up." },
+    { "id": "there", "who": "yun", "text": "Ha! There he is. Can your drone go and wave at him?", "tone": "overjoyed" },
+    { "note": "Tao folds the strip very small and puts it away in his belt." },
+    { "id": "tonight", "who": "fei", "text": "Not tonight.", "tone": "barely said" }
+  ],
+  "skip": "Go up to the roof. It's nearly nine."
+}

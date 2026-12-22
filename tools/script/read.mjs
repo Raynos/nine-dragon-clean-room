@@ -51,6 +51,9 @@ function blocks(md) {
   return out;
 }
 
+/** a scene by its name alone: how long a film runs, and in how many shots, changes while it is made */
+const sceneOf = (name) => plain(name).replace(/^(?:Step |Cutscene )/, '').replace(/[.,]? (?:(?:one|\d+) (?:shots?|seconds?)\b[^.]*)\.?$/, '').replace(/ \([^)]*\)\.?$/, '').replace(/[\].,:]+$/, '');
+
 const label = (raw) => {
   const [, first, rest] = /^([A-Z][a-z]+), (.+)$/.exec(raw) ?? [];
   return first in HOW ? { how: HOW[first], who: rest } : { who: raw };
@@ -71,6 +74,8 @@ export function read(md) {
   const loose = (raw, row) => {
     const s = plain(raw).replace(/[「」]/g, '');
     for (const q of s.matchAll(/"([^"]+)"/g)) if (!HAN.test(q[1])) add('quoted', row, { text: q[1].trim() });
+    // (a call told in slanted letters, with no marks round it: somebody says that too)
+    for (const q of raw.replace(/["“][^"”]*["”]/g, '').matchAll(/(?<!\*)\*([A-Z][^*]{12,}[!?])\*(?!\*)/g)) if (!HAN.test(q[1])) add('quoted', row, { text: plain(q[1]) });
     for (const h of s.matchAll(HAN_RUN)) add('han', row, { han: h[0].trim().replace(/[，、：]$/, ''), after: s.slice(h.index + h[0].length).trim().slice(0, 60) });
   };
   const table = (b) => {
@@ -96,7 +101,7 @@ export function read(md) {
   };
   const telling = (b) => {
     let raw = b.raw;
-    const marks = /After a skip and Goal:\*{1,2}|\*After a skip:\*|After a skip:\*{1,2}|Skip line:\*|\*{1,2}Goal:\*{1,2}/g;
+    const marks = /After a skip and Goal:\*{1,2}|\*After a skip:\*|After a skip:\*{1,2}|Skip line:\*|\*{1,2}Goal:\*{1,2}|\bGoal:\*/g;
     for (const x of [...raw.matchAll(marks)]) {
       const rest = raw.slice(x.index + x[0].length).trim(), marked = /^"([^"]*)"|^\*([^*]+)\*/.exec(rest), whole = !!marked;
       const text = plain(marked ? marked[1] ?? marked[2] : rest);
@@ -112,7 +117,7 @@ export function read(md) {
       const start = /^M(\d+)\. (.*)$/.exec(b.text);
       if (start) { m = { id: `m${start[1]}`, name: start[2], units: [] }; missions.push(m); off = false; }
       else if (/^(?:For the editor|Read back)$/.test(b.text)) off = true;
-      scene = b.text.replace(/^\d+\. /, '');
+      scene = sceneOf(b.text.replace(/^\d+\. /, ''));
       street = /^(?:In the street|The street|What the street says)$/.test(scene);
       continue;
     }
@@ -122,7 +127,7 @@ export function read(md) {
     if (street && b.kind === 'item') { inStreet(b); continue; }
     // a scene is numbered (1., 6.1., Step 3., C8., A.), or has a short name of its own that ends in a point or a colon
     const named = b.kind === 'text' && !street && /^\*{2}(?:\[)?((?:Step )?(?:\d+(?:\.\d+)?|[A-H]|C\d+)[.,][^*]*|If [^*]*[.:]|(?:[\w',-]+ ?){1,5}[.:])\*\*/.exec(b.raw);
-    if (named) scene = plain(named[1]).replace(/^Step /, '').replace(/ \([^)]*\)\.?$/, '').replace(/[\].,:]+$/, '');
+    if (named) scene = sceneOf(named[1]);
     telling(b);
   }
   return missions;

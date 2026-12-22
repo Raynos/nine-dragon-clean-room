@@ -1,0 +1,13 @@
+{
+  "id": "m2/one-minute",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 3. Car nine",
+  "hears": "near",
+  "steps": [
+    { "id": "stays", "who": "rail-king", "text": "This one stays. He said he'd be one minute.", "tone": "low, slow" },
+    { "id": "when", "who": "tao", "text": "When was that?", "tone": "flat" },
+    { "id": "night", "who": "rail-king", "text": "The night they shut his street. I said I'd watch it.", "tone": "heavy" },
+    { "id": "not-here", "who": "rail-king", "text": "Not in here. These are people's things.", "tone": "gentle, a warning" }
+  ],
+  "skip": "Beat the Rail King."
+}

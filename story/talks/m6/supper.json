@@ -1,0 +1,18 @@
+{
+  "id": "m6/supper",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M6, 6.4. Supper",
+  "hears": "near",
+  "steps": [
+    { "note": "Four bowls." },
+    { "id": "paid", "who": "fei", "text": "I've paid. For everybody.", "tone": "too bright" },
+    { "id": "why", "who": "yun", "text": "Why? What have you done?", "tone": "teasing" },
+    { "id": "eat", "who": "fei", "text": "Nothing. Eat.", "tone": "shutting it off" },
+    { "id": "before", "who": "yun", "text": "Kang, what did you do before the door?", "tone": "friendly" },
+    { "id": "stood", "who": "kang", "text": "Nothing much, miss. I stood about.", "tone": "modest" },
+    { "note": "The bowls slide. The whistle. The plum robe on the roof." },
+    { "id": "warm", "who": "kang", "text": "Shall I keep that warm for you, sir?", "tone": "as if nothing were wrong" },
+    { "note": "Tao has already gone." }
+  ],
+  "skip": "Zhen is on your roof. Go up the outside."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "m7/good-news",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M7, 7.3. Good news",
+  "hears": "near",
+  "steps": [
+    { "note": "The street is laughing and crying. Fei has Tao by the sleeve." },
+    { "id": "stop", "who": "fei", "text": "Stop them. I know what's behind those curtains.", "tone": "fast, low" },
+    { "id": "set", "who": "fei", "text": "I made one set. Lamps, shadows, a cough. They copied it.", "tone": "ashamed" },
+    { "note": "Tao takes a strip of paper out of his belt and lays it flat. The line on it is flat too." },
+    { "id": "long", "who": "yun", "text": "How long have you had that?", "tone": "quiet" },
+    { "id": "roof", "who": "tao", "text": "Since the roof.", "tone": "flat" },
+    { "id": "wave", "who": "yun", "text": "You stood there and let me wave.", "tone": "hurt" },
+    { "note": "Nobody has anything to say to that." },
+    { "id": "not-bo", "who": "yun", "text": "Not Bo's, though. He's got his lamp.", "tone": "holding on" },
+    { "id": "lamp", "who": "fei", "text": "He's got his lamp.", "tone": "barely said" },
+    { "id": "birdcage", "who": "tao", "text": "The birdcage man. Kang saw him twice.", "tone": "working it out" }
+  ],
+  "skip": "Some tower floors are fake. Jump on the lift and count."
+}

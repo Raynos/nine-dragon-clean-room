@@ -1,0 +1,12 @@
+{
+  "id": "m8/my-word",
+  "kind": "boss",
+  "from": "missions/m06-m10.md, M8, Brother Shek, before the fight",
+  "hears": "near",
+  "steps": [
+    { "id": "word", "who": "shek", "text": "I gave Zhen my word. Nobody living goes down that stair.", "tone": "regretful" },
+    { "id": "thousand", "who": "tao", "text": "Nine thousand are down there.", "tone": "plain" },
+    { "id": "properly", "who": "shek", "text": "Then I had better do this properly.", "tone": "accepting it" }
+  ],
+  "skip": "Shek promised Zhen he'd stop you. Get past him."
+}

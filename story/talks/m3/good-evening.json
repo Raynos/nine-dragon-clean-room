@@ -1,0 +1,14 @@
+{
+  "id": "m3/good-evening",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M3, 2. The red door",
+  "hears": "near",
+  "steps": [
+    { "id": "evening", "who": "kang", "text": "Good evening, sir. The show's at eight.", "tone": "perfectly polite" },
+    { "id": "stair", "who": "tao", "text": "I want the stair behind you.", "tone": "blunt" },
+    { "id": "ticket", "who": "kang", "text": "Certainly, sir. The sword goes in the cloakroom. You get a ticket.", "tone": "polite, immovable" },
+    { "id": "ends", "who": "tao", "text": "I've seen how that ends.", "tone": "flat" },
+    { "note": "Kang doesn't ask. He moves one foot a little to the left. Everybody on the top ten steps gets out of the way." }
+  ],
+  "skip": "Move him one step."
+}

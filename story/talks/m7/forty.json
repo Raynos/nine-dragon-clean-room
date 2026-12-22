@@ -1,0 +1,26 @@
+{
+  "id": "m7/forty",
+  "kind": "turn",
+  "from": "missions/m06-m10.md, M7, 7.4. The changing room / 6. The changing room",
+  "hears": "near",
+  "steps": [
+    { "id": "sent", "who": "gao", "text": "You're bleeding. Who sent you?", "tone": "startled, kind" },
+    { "id": "up-forty", "who": "tao", "text": "Up forty. Down forty. Every night.", "tone": "hard" },
+    { "id": "advertisement", "who": "gao", "text": "It's an advertisement. The real ones go in the mornings, they said.", "tone": "explaining, less sure as he goes" },
+    { "note": "Tao puts his hand on a paper seal." },
+    { "id": "opened", "who": "tao", "text": "These have never been opened.", "tone": "quiet" },
+    { "note": "Forty people stop taking off their hats." },
+    { "id": "packed", "who": "woman-in-green", "text": "I waved at a little girl tonight. She had her bag packed.", "tone": "horrified" },
+    { "id": "hats", "who": "gao", "text": "Those hats are for the next lot. That's the riverside, isn't it?", "tone": "slowly" },
+    { "choice": "forty", "changes": 1, "replies": [
+        { "id": "wave", "text": "Keep waving. I'll need you.", "tone": "level", "then": [
+          { "id": "smile", "who": "gao", "text": "Same hats, then. Same smile. God help us.", "tone": "sick at heart" }
+        ] },
+        { "id": "home", "text": "Go home. All of you.", "tone": "rough", "then": [
+          { "id": "find", "who": "gao", "text": "They'll only find another forty, you know.", "tone": "gently" }
+        ] }
+    ] },
+    { "id": "number", "who": "fei", "text": "Get his number. In case anyone ever believes me.", "tone": "dry, unhappy", "hears": "ear" }
+  ],
+  "skip": "They're actors. Nobody went up. Glide home."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "m10/bench",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M10, 10.1. Lo's bench",
+  "hears": "near",
+  "steps": [
+    { "note": "She taps his sword with a small hammer. It sounds like a cup with a crack in it." },
+    { "id": "cracked", "who": "lo", "text": "Cracked. What did you hit?", "tone": "curt" },
+    { "id": "building", "who": "tao", "text": "A building.", "tone": "flat" },
+    { "id": "boy", "who": "lo", "text": "I made this for a boy. He said you'd grow.", "tone": "gruff, remembering" },
+    { "id": "hers", "who": "tao", "text": "I need one that won't break on hers.", "tone": "plain" },
+    { "id": "two", "who": "lo", "text": "On which of hers? I made her two.", "tone": "sharp" },
+    { "note": "Tao says nothing. Lo looks at him, and lets it go." },
+    { "id": "blankets", "who": "lo", "text": "Forty thousand bed frames. That's the whole order. No blankets.", "tone": "troubled by the number" },
+    { "note": "He looks at the sword on the wall." },
+    { "id": "word", "who": "lo", "text": "I gave her my word. No swords in the street. She gave me hers.", "tone": "stiff" },
+    { "id": "take", "who": "lo", "text": "So I can't give it you. You'd have to take it.", "tone": "almost asking" }
+  ],
+  "skip": "Take the sword on the wall from Master Lo."
+}

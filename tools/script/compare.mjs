@@ -61,7 +61,8 @@ export function flat({ talks = [], lines, quest }) {
 export function compare(mission, data, { people, left = {}, names = '', telling = '' }) {
   const wrong = [], items = flat(data), used = new Set(), needed = new Set(), told = bare(telling), known = han(names);
   const sameWords = (u, d) => exact(u.text) === exact(d.text) && han(u.han) === han(d.han);
-  const take = (fits) => { const d = items.find((x) => !used.has(x) && fits(x)); if (d) used.add(d); return d; };
+  // ("No." is said more than once in a mission: the one in the same scene first)
+  const take = (fits, scene) => { const all = items.filter((x) => !used.has(x) && fits(x)), d = all.find((x) => x.scene?.includes(scene)) ?? all[0]; if (d) used.add(d); return d; };
   const open = [];
   let held = 0;
 
@@ -69,10 +70,17 @@ export function compare(mission, data, { people, left = {}, names = '', telling 
   for (const u of mission.units) {
     if (u.kind !== 'said' && u.kind !== 'reply' && u.kind !== 'street') continue;
     held++;
-    const d = take((x) => (u.kind === 'street' ? x.kind === 'street' : x.kind === 'said' && isHim(people[x.who], u.who)) && sameWords(u, x));
-    if (!d) { open.push(u); continue; }
-    if (u.scene && d.scene && !d.scene.includes(u.scene)) wrong.push({ row: u.row, at: d.at, why: `it stands under "${u.scene}", and the data says "${d.scene}"` });
-    if ((u.cond || / if /.test(u.who ?? '')) && !d.asked) wrong.push({ row: u.row, at: d.at, why: `it is only said ${u.cond ?? u.who.split(', ')[1]}, and the data always says it` });
+    const fits = (x) => (u.kind === 'street' ? x.kind === 'street' : x.kind === 'said' && isHim(people[x.who], u.who)) && sameWords(u, x);
+    const d = take(fits, u.scene);
+    if (!d) {
+      // (told in one part of the file and given again under "The talk" is one line, not two)
+      if (!mission.units.some((v) => v !== u && v.scene !== u.scene && v.kind === u.kind && called(v.who ?? '') === called(u.who ?? '') && sameWords(u, v)) || !items.some(fits)) open.push(u);
+      continue;
+    }
+    if (u.scene && d.scene && !d.scene.includes(u.scene) && !mission.units.some((v) => v !== u && v.kind === u.kind && sameWords(u, v) && d.scene.includes(v.scene))) wrong.push({ row: u.row, at: d.at, why: `it stands under "${u.scene}", and the data says "${d.scene}"`, moved: { from: d.scene, to: u.scene } });
+    // ("if he ..." and "the stair is clear" ask something. "Quietly" and "behind them" only say how)
+    const only = [u.cond, (u.who ?? '').split(', ')[1]].find((c) => /^(?:only )?(?:if|the stair is) /.test(c ?? ''));
+    if (only && !d.asked) wrong.push({ row: u.row, at: d.at, why: `it is only said (${only}), and the data always says it` });
   }
   // goals, and the line after a skip. One may serve several times
   for (const u of mission.units) {

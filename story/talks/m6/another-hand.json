@@ -1,0 +1,11 @@
+{
+  "id": "m6/another-hand",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M6, 6.8. The street",
+  "hears": "near",
+  "steps": [
+    { "id": "hand", "who": "tao", "text": "You had another hand.", "tone": "empty" },
+    { "id": "know", "who": "zhen", "text": "I know.", "tone": "barely" }
+  ],
+  "skip": "Make her use both hands"
+}

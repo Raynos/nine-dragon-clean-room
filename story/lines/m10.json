@@ -1,0 +1,37 @@
+{
+  "quest": "m10",
+  "from": "missions/m06-m10.md, M10",
+  "scenes": [
+    { "id": "entrance", "from": "Entrance", "hears": "near", "lines": [
+      { "id": "lo", "who": "lo", "how": "scene", "text": "Lo. Pick your feet up.", "tone": "curt" }
+    ] },
+    { "id": "again", "from": "Zhen, fight three", "hears": "near", "lines": [
+      { "id": "again", "who": "zhen", "how": "retry", "han": "起來，阿濤。時間快沒了。", "text": "Get up, Tao. The hour's going.", "tone": "the older sister" }
+    ] },
+    { "id": "locked", "from": "10.5. Blades locked", "hears": "near", "lines": [
+      { "id": "elbow", "who": "zhen", "how": "moving", "text": "Elbow in. He'd have made you hold the book.", "tone": "teaching, out of habit", "cue": "second-part" },
+      { "id": "dropped", "who": "tao", "how": "moving", "text": "You dropped it more than I did.", "tone": "giving it back", "cue": "second-part" },
+      { "id": "waiting", "who": "zhen", "how": "moving", "text": "We kept people waiting on that stair, Tao.", "tone": "ashamed, both of them", "cue": "after-the-lip" },
+      { "id": "know", "who": "tao", "how": "moving", "text": "I know.", "tone": "low", "cue": "after-the-lip" }
+    ] },
+    { "id": "backwards", "from": "10.6. Walked backwards", "hears": "around", "lines": [
+      { "id": "crew", "who": "zhen", "how": "moving", "text": "There's a crew in there! Stop it!", "tone": "shouting past him" },
+      { "id": "clock", "who": "m10-foreman", "how": "moving", "han": "停不了，是鐘控的！", "text": "It won't stop! It's on the clock!", "tone": "shouting back, frightened" },
+      { "note": "Her blade doesn't move. Her eyes do." },
+      { "id": "goods", "who": "zhen", "how": "moving", "text": "They've the goods road. They'll be all right.", "tone": "telling herself", "hears": "near" },
+      { "id": "windows", "who": "zhen", "how": "moving", "text": "Come one night. I'll show you their windows.", "tone": "an invitation, meant", "hears": "near" }
+    ] },
+    { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "gloves", "who": "street", "how": "street", "text": "They're melting pumps today. Wear your good gloves." },
+      { "id": "bench", "who": "street", "how": "street", "text": "Don't put a sword on her bench unless you mean it." },
+      { "id": "noon", "who": "street", "how": "street", "text": "Noon till one. Then it's shut for good." },
+      { "id": "purple", "who": "street", "how": "street", "text": "Purple, by the gate. She's stood there since it got light." }
+    ] },
+    { "id": "street-after", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "under", "who": "street", "how": "street", "text": "She had him pushed right back, and he still got under." },
+      { "id": "waited", "who": "street", "how": "street", "text": "When our lad slipped, he just waited. Sword down. He waited." },
+      { "id": "blood", "who": "street", "how": "street", "text": "There's blood on her face. She won't let anyone wipe it." },
+      { "id": "lamp", "who": "street", "how": "street", "text": "She gave him his lamp back. I saw her do it." }
+    ] }
+  ]
+}

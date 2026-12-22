@@ -1,0 +1,14 @@
+{
+  "id": "m7/frame",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M7, 7.5. The frame",
+  "hears": "near",
+  "steps": [
+    { "id": "went", "who": "yun", "text": "Bo went up. Bo went before all this. You've seen his lamp.", "tone": "insisting" },
+    { "note": "Fei is mending drone seven. Her phone buzzes. Ten past nine. She doesn't look up. Her thumb moves. Far off, one window comes on." },
+    { "id": "down", "who": "tao", "text": "They're down. And the riverside's next.", "tone": "plain" },
+    { "id": "shut", "who": "fong", "text": "Every stair to the river's been shut since noon.", "tone": "brisk" },
+    { "id": "bury", "who": "tao", "text": "An old one, then. After we bury him.", "tone": "quiet" }
+  ],
+  "skip": "Nobody moved up. They're below, and every stair is shut."
+}

@@ -2,7 +2,7 @@
   "quest": "m1",
   "from": "missions/m01-m05.md, M1",
   "scenes": [
-    { "id": "valley", "from": "C1, the valley. 12 seconds, 3 shots", "film": "c01", "lines": [
+    { "id": "valley", "from": "C1, the valley", "film": "c01", "lines": [
       { "id": "no-blades", "sign": true, "han": "請勿攜帶刀具", "text": "NO BLADES, PLEASE" }
     ] },
     { "id": "roof", "from": "2. Three on the roof", "hears": "around", "lines": [
@@ -22,7 +22,7 @@
       { "id": "left", "who": "zhen", "how": "moving", "text": "You always went left.", "tone": "fond", "cue": "left-side" },
       { "id": "let", "who": "tao", "how": "moving", "text": "You always let me.", "tone": "short of breath", "cue": "left-side" }
     ] },
-    { "id": "defeat", "from": "C3, the first defeat. 28 seconds, 6 shots", "hears": "near", "film": "c03", "lines": [
+    { "id": "defeat", "from": "C3, the first defeat", "hears": "near", "film": "c03", "lines": [
       { "id": "place", "who": "zhen", "how": "scene", "text": "I kept your place. Second post, next to mine.", "tone": "tender" },
       { "id": "come-back", "who": "zhen", "how": "scene", "text": "You can still come back.", "tone": "asking" },
       { "id": "night-market", "sign": true, "han": "夜市", "text": "night market" },

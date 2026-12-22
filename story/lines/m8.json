@@ -1,0 +1,38 @@
+{
+  "quest": "m8",
+  "from": "missions/m06-m10.md, M8",
+  "scenes": [
+    { "id": "guards", "from": "8.1. The corner", "hears": "around", "lines": [
+      { "id": "fifty", "who": "m8-officer", "how": "moving", "han": "同一個地方不准超過五十人！", "text": "No more than fifty in one place!", "tone": "through a loudhailer", "cue": "line-of-guards" },
+      { "id": "one", "who": "shek", "how": "moving", "text": "There's one. The rest of us are with him.", "tone": "mild, not stopping", "cue": "line-of-guards" }
+    ] },
+    { "id": "show", "from": "8.3. The show / 3. The show", "hears": "around", "lines": [
+      { "id": "front", "who": "leading-lady", "how": "moving", "text": "Front row's his. You sit next to it.", "tone": "brisk, gentle", "hears": "near", "cue": "before" },
+      { "id": "thirty", "who": "leading-lady", "how": "moving", "text": "Thirty years in this house. Nobody asked who I was.", "tone": "played, and meant", "cue": "last-scene" },
+      { "id": "who", "who": "tao", "how": "moving", "text": "Who is it?", "tone": "the way Kang said it", "cue": "on-the-mat" },
+      { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "played, close to tears", "cue": "asked" }
+    ] },
+    { "id": "hats", "from": "In the street", "hears": "around", "lines": [
+      { "id": "offence", "who": "m8-officer", "how": "moving", "han": "戴缺角帽犯法！脫帽！", "text": "Cut hats are an offence! Hats off!", "tone": "through a loudhailer" },
+      { "id": "funeral", "who": "noodle-man", "how": "moving", "text": "It's a funeral.", "tone": "flat, not looking up" }
+    ] },
+    { "id": "entrance", "from": "Entrance", "hears": "near", "lines": [
+      { "id": "shek", "who": "shek", "how": "scene", "text": "Brother Shek. Temple Street.", "tone": "formal" }
+    ] },
+    { "id": "again", "from": "Brother Shek, before the fight", "hears": "near", "lines": [
+      { "id": "again", "who": "shek", "how": "retry", "han": "別起來了。我埋的人夠多了。", "text": "Stay down. I've buried enough people.", "tone": "tired, kind" }
+    ] },
+    { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "trains", "who": "street", "how": "street", "text": "Listen. No trains. When did you ever hear no trains?" },
+      { "id": "key", "who": "street", "how": "street", "text": "Bring your key. No, only the key." },
+      { "id": "chair", "who": "street", "how": "street", "text": "Not that chair. That one's his." },
+      { "id": "lights", "who": "street", "how": "street", "text": "Wu turned our lights off. She asked first. I said yes." }
+    ] },
+    { "id": "street-after", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "nine", "who": "street", "how": "street", "text": "I've seen it nine times. I never knew that was Kang." },
+      { "id": "off", "who": "street", "how": "street", "text": "They told me to take it off. I said no. I've never said no." },
+      { "id": "folding", "who": "street", "how": "street", "text": "Shek's folding and folding. He only does that when he's lost." },
+      { "id": "wind", "who": "street", "how": "street", "text": "There's a wind behind the altar. It smells of river." }
+    ] }
+  ]
+}

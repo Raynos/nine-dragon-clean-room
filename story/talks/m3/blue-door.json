@@ -1,0 +1,17 @@
+{
+  "id": "m3/blue-door",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M3, 5. The gate",
+  "hears": "near",
+  "steps": [
+    { "id": "third", "who": "yun", "text": "That's my street, behind that. Third door. It's blue.", "tone": "matter of fact" },
+    { "id": "home", "who": "yun", "text": "I was out, carrying somebody's little girl. I came home to this.", "tone": "flat, holding on" },
+    { "id": "who", "who": "tao", "text": "Who was in?", "tone": "quiet" },
+    { "id": "slip", "who": "yun", "text": "Mum. And Bo, he's ten. They're fine. They left the slip.", "tone": "bright, sure" },
+    { "note": "It is the company's, printed. The escort tucked it into the hinge. She keeps it under the tape on her wrist." },
+    { "id": "up", "who": "tao", "text": "You've been up.", "tone": "seeing it" },
+    { "id": "three", "who": "yun", "text": "Three times. It's all glass, and the general's men have the inside key.", "tone": "dry" },
+    { "id": "wave", "who": "yun", "text": "So I wave. He never waves back. He'll be reading.", "tone": "fond, making light of it" }
+  ],
+  "skip": "Look through the slit in the wall."
+}

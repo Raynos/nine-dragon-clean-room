@@ -1,0 +1,14 @@
+{
+  "id": "m3/knock",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M3, 7. A uniform",
+  "hears": "near",
+  "steps": [
+    { "id": "who", "who": "kang", "text": "Who is it?", "tone": "through the wood, formal" },
+    { "id": "tao", "who": "tao", "text": "Ren Tao.", "tone": "flat" },
+    { "id": "relation", "who": "kang", "text": "Any relation to Ren Zhen, sir?", "tone": "formal, careful" },
+    { "id": "sister", "who": "tao", "text": "My sister.", "tone": "quiet" },
+    { "id": "good", "who": "kang", "text": "Good evening, Mr Ren.", "tone": "warm, giving him his name" }
+  ],
+  "skip": "Knock."
+}

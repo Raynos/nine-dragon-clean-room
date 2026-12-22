@@ -1,7 +1,7 @@
 {
   "id": "m1/both-hands",
   "kind": "boss",
-  "from": "missions/m01-m05.md, M1, C2, Zhen lands. 14 seconds, 6 shots",
+  "from": "missions/m01-m05.md, M1, C2, Zhen lands",
   "hears": "near",
   "steps": [
     { "note": "Ho is on his knees by the hatch, holding on to it. Zhen keeps ten metres off." },

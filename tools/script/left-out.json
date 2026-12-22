@@ -1,5 +1,32 @@
 {
   "m1": {
     "The boss": "the name of a part of the mission file"
+  },
+  "m2": {
+    "The boss": "the name of a part of the mission file"
+  },
+  "m3": {
+    "The boss": "the name of a part of the mission file"
+  },
+  "m4": {
+    "The boss": "the name of a part of the mission file"
+  },
+  "m5": {
+    "The boss": "the name of a part of the mission file"
+  },
+  "m6": {
+    "save Kang": "what the screen never says"
+  },
+  "m12": {
+    "The boss": "the name of a part of the mission file",
+    "碧英": "a cook's name: she says nothing",
+    "the first nine thousand": "what people call them from here on"
+  },
+  "m14": {
+    "The boss": "the name of a part of the mission file",
+    "out": "the sound of a machine"
+  },
+  "m15": {
+    "The boss": "the name of a part of the mission file"
   }
 }

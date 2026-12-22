@@ -1,0 +1,17 @@
+{
+  "id": "m2/six-forty",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 5. The bag",
+  "hears": "near",
+  "steps": [
+    { "id": "on-time", "who": "rail-king", "text": "Six-forty. On time.", "tone": "satisfied" },
+    { "id": "under", "who": "rail-king", "text": "You went under. Good.", "tone": "a nod" },
+    { "id": "cut", "who": "rail-king", "text": "That's her cut, in your hat. She beat me too.", "tone": "dry" },
+    { "id": "stand", "who": "rail-king", "text": "At first she'll only stand there. She waits for you to swing.", "tone": "giving it away" },
+    { "id": "did-you", "who": "tao", "text": "Did you?", "tone": "short" },
+    { "id": "tired", "who": "rail-king", "text": "I did. I got tired of waiting.", "tone": "ashamed" },
+    { "id": "shame", "who": "rail-king", "text": "She beat your master. There's no shame in it.", "tone": "kind" },
+    { "note": "Tao looks at the clock." }
+  ],
+  "skip": "Open the bag."
+}

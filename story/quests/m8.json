@@ -1,0 +1,14 @@
+{
+  "id": "m8", "kind": "main", "name": "The Burying", "level": 8, "place": "temple-street",
+  "opens": { "done": "m7" },
+  "steps": [
+    { "id": "carry", "text": "Carry Kang to the wall", "goal": { "do": "go", "at": "burial-wall" }, "from": "The play" },
+    { "id": "flowers", "text": "Say goodbye", "goal": { "do": "choose", "at": "white-flowers", "options": [ { "id": "kept", "text": "Put them back." }, { "id": "thrown", "text": "Go on, then." } ], "talk": "m8/flowers" }, "from": "The play" },
+    { "id": "sit", "text": "Sit down", "goal": { "do": "play", "what": "m8-last-scene" }, "from": "The play" },
+    { "id": "hats", "text": "Get the street indoors", "goal": { "do": "beat", "foes": "hats-off-squad" }, "from": "The play" },
+    { "id": "temple", "text": "Reach the temple before dark", "goal": { "do": "go", "at": "temple-courtyard" }, "from": "The play" },
+    { "id": "shek", "text": "Beat Brother Shek", "goal": { "do": "beat", "foes": "brother-shek" }, "from": "The play" },
+    { "id": "lamp", "text": "Take the lamp", "goal": { "do": "talk", "to": "shek-stair-wall", "talk": "m8/lamp" }, "gives": "bier-lamp", "from": "The play" }
+  ],
+  "marks": [ { "id": "door", "options": [ "tao", "lok" ], "by": "who asks at the red door: lok, if nobody has after 12 seconds" } ]
+}

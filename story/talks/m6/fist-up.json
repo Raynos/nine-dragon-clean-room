@@ -1,0 +1,17 @@
+{
+  "id": "m6/fist-up",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M6, 6.1. The door",
+  "hears": "near",
+  "steps": [
+    { "note": "Tao's fist is still up." },
+    { "id": "ask", "who": "tao", "text": "You didn't ask who it was.", "tone": "caught out" },
+    { "id": "heel", "who": "kang", "text": "You come down on your left heel, sir. Nobody else does.", "tone": "modest, exact" },
+    { "id": "baby", "who": "kang", "text": "We've had a baby. Floor twelve, ten past four this morning.", "tone": "proud, as if it were his" },
+    { "id": "number", "who": "kang", "text": "I've put her down as six hundred and eleven.", "tone": "formal joy" },
+    { "id": "name", "who": "tao", "text": "Has she got a name?", "tone": "softer" },
+    { "id": "month", "who": "kang", "text": "Not for a month, sir. It's bad luck.", "tone": "respectful" },
+    { "id": "count", "who": "kang", "text": "Mrs Fong's book says six hundred and twelve. I'll count again.", "tone": "bothered by it" }
+  ],
+  "skip": "Race Yun to the roof. She's already on the stair."
+}

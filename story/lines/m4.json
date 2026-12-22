@@ -1,0 +1,72 @@
+{
+  "quest": "m4",
+  "from": "missions/m01-m05.md, M4",
+  "scenes": [
+    { "id": "landing", "from": "1. Addresses", "hears": "near", "lines": [
+      { "id": "home", "who": "fei", "how": "moving", "text": "He works away. The lamp says he's home.", "tone": "casual, kind" },
+      { "id": "empty", "who": "fei", "how": "moving", "text": "If the company thinks a flat's empty, they take it.", "tone": "matter of fact" },
+      { "id": "never", "who": "fei", "how": "moving", "text": "I went through the film again. That hand never moves.", "tone": "puzzled" },
+      { "note": "On her phone is a plan of the flat, one orange square. Her thumb moves. The lamp goes off. Her thumb moves. It comes on." }
+    ] },
+    { "id": "queue", "from": "2. The queue", "hears": "around", "lines": [
+      { "id": "ward", "sign": true, "text": "WARD 9 OF 23" },
+      { "id": "telephones", "sign": true, "text": "No telephones up there yet. You have to write." },
+      { "id": "letters", "sign": true, "han": "已安頓好，勿念。", "text": "Settled in. Don't worry about us." },
+      { "id": "same", "who": "woman", "how": "shout", "text": "Yours says the same as mine! They must be neighbours.", "tone": "pleased, laughing" },
+      { "id": "queue", "who": "man", "how": "shout", "han": "要排隊的！", "text": "There's a queue, you know.", "tone": "cross" },
+      { "id": "next", "who": "m4-another", "how": "shout", "han": "拜託，下一個就是我們。", "text": "Please. We're next.", "tone": "pleading" }
+    ] },
+    { "id": "hall-fight", "from": "The boss: Madam Rain", "hears": "near", "lines": [
+      { "id": "breath", "who": "madam-rain", "how": "moving", "text": "I heard that breath across the hall, Mr Ren.", "tone": "out of the dark, impressed", "cue": "she-hears-him-listen" },
+      { "id": "again", "who": "madam-rain", "how": "retry", "text": "I can still hear you.", "tone": "soft, amused" }
+    ] },
+    { "id": "coat-off", "from": "6. The favour", "hears": "near", "lines": [
+      { "id": "key", "who": "kang", "how": "moving", "text": "Company key.", "tone": "a warning, low" },
+      { "id": "work", "who": "kang", "how": "moving", "text": "Not me, sir. I work here.", "tone": "gently setting him right", "cue": "kang-clicked" }
+    ] },
+    { "id": "regulars", "from": "7. Minding the door", "hears": "near", "lines": [
+      { "id": "two", "who": "ho", "how": "moving", "text": "Two, please. This is my mother.", "tone": "proud, shy", "cue": "ho-at-the-door" },
+      { "id": "threw", "who": "ho-mother", "how": "moving", "text": "Is this the one who threw you off the cable car?", "tone": "sharp" },
+      { "id": "told", "who": "ho", "how": "moving", "text": "He did tell me to go inside, Mum.", "tone": "mortified" },
+      { "id": "in", "who": "tao", "how": "moving", "text": "Two. Go in.", "tone": "dry, letting them pass" }
+    ] },
+    { "id": "lift", "from": "7. Minding the door", "hears": "city", "lines": [
+      { "id": "man", "who": "shing", "how": "screen", "text": "I said I'd send a man to mend this lift. I'm the man.", "tone": "a clown, warm" },
+      { "note": "He hits it. Nothing happens." },
+      { "id": "good", "who": "shing", "how": "screen", "text": "The man isn't very good.", "tone": "perfectly timed" },
+      { "note": "Behind him Zhen comes up the stairs with a sick old man over her shoulder and her one arm round him. She doesn't look at the camera." },
+      { "id": "floor", "who": "shing", "how": "screen", "text": "Which floor, Miss Ren?", "tone": "gallant" },
+      { "id": "thirty-one", "who": "zhen", "how": "screen", "text": "Thirty-one.", "tone": "flat, busy" },
+      { "id": "keep", "who": "shing", "how": "screen", "text": "I'll keep at it.", "tone": "cheerful, beaten" },
+      { "note": "He goes on hitting it. The lift lights up. The whole street cheers, and he looks more surprised than anyone." }
+    ] },
+    { "id": "squad", "from": "7. Minding the door", "hears": "around", "lines": [
+      { "id": "out", "who": "m4-sergeant", "how": "shout", "han": "任濤！出來！", "text": "Ren Tao! Step out of there!", "tone": "an order" },
+      { "id": "working", "who": "tao", "how": "shout", "han": "我在上班。", "text": "I'm working.", "tone": "level, polite" },
+      { "id": "round", "who": "fei", "how": "moving", "text": "They're going round to the cable stair. Behind the stage.", "tone": "urgent", "hears": "ear", "cue": "squad-leaves" },
+      { "id": "front", "who": "yun", "how": "moving", "text": "Go. I've got the front.", "tone": "cheerful, at once", "hears": "near" }
+    ] },
+    { "id": "coat", "from": "8. The coat", "hears": "near", "lines": [
+      { "note": "Three knocks, from the inside. He steps on to the mat before he has thought about it." },
+      { "id": "who", "who": "kang", "how": "moving", "text": "Who is it?", "tone": "formal, out of habit" },
+      { "id": "su-wan", "who": "su-wan", "how": "moving", "text": "Su Wan.", "tone": "an actress, through a door" },
+      { "note": "He reaches for the handle, to let her out. The clapping starts. It goes on for a long time." },
+      { "id": "end", "who": "woman", "how": "moving", "text": "Oh, Kang. The end!", "tone": "in tears", "cue": "doors-open" },
+      { "id": "seat", "who": "kang", "how": "moving", "text": "Don't tell me, madam. I've a seat for it one day.", "tone": "quick, courteous" },
+      { "id": "more", "who": "kang", "how": "moving", "text": "One more, sir.", "tone": "in earnest", "cue": "eighty-seven" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "mother", "who": "street", "how": "street", "text": "Madam Rain put my mother ahead of herself." },
+      { "id": "beds", "who": "street", "how": "street", "text": "I carried beds up there for two years. Lovely beds. Nobody in them yet." },
+      { "id": "dark", "who": "street", "how": "street", "text": "She doesn't sing any more. You can't sing in the dark." },
+      { "id": "list", "who": "street", "how": "street", "text": "If it's not on the list, it doesn't move." }
+    ] },
+    { "id": "street-after", "from": "In the street / What changes", "hears": "near", "lines": [
+      { "id": "sat", "who": "street", "how": "street", "text": "Kang sat down. I saw him." },
+      { "id": "floors", "who": "street", "how": "street", "text": "Thirty-one floors, on one arm. She doesn't even get tired." },
+      { "id": "lift", "who": "street", "how": "street", "text": "He mended our lift, you know. Uncle Shing. Himself." },
+      { "id": "singing", "who": "street", "how": "street", "text": "Did you hear? She's singing again." },
+      { "id": "evening", "who": "street", "how": "moving", "text": "Evening", "tone": "a nod, the way Kang does it", "cue": "passes-the-red-door" }
+    ] }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "quest": "m5",
+  "from": "missions/m01-m05.md, M5",
+  "scenes": [
+    { "id": "bridge", "from": "2. One gate", "hears": "around", "lines": [
+      { "id": "stoppers", "who": "m1-guard", "how": "shout", "han": "只准用橡膠彈！她的命令！", "text": "Stoppers only! Her orders!", "tone": "an order" },
+      { "id": "drones", "who": "fei", "how": "moving", "text": "My drones can take the lamp. Four seconds each. I've got three.", "tone": "tense, quick", "hears": "ear", "cue": "lamp-crosses" },
+      { "id": "got", "who": "yun", "how": "moving", "text": "I've got it. Through.", "tone": "straining, glad", "hears": "near", "cue": "gate-too-heavy" }
+    ] },
+    { "id": "hall", "from": "", "lines": [
+      { "id": "not-yet", "sign": true, "text": "NOT AT THIS ADDRESS YET" },
+      { "id": "tower", "sign": true, "text": "THE NEW TOWER" },
+      { "id": "full", "sign": true, "text": "FULL" }
+    ] },
+    { "id": "wu-fight", "from": "The boss: Foreman Wu", "hears": "near", "lines": [
+      { "id": "start", "who": "foreman-wu", "how": "moving", "text": "It takes one to start one.", "tone": "teaching", "cue": "stage-1" },
+      { "id": "heel", "who": "foreman-wu", "how": "moving", "text": "There. That heel's off the floor again.", "tone": "tutting", "cue": "stage-2" },
+      { "id": "lean", "who": "foreman-wu", "how": "moving", "text": "Stand where it can't get you. Then lean.", "tone": "teaching", "cue": "stage-2-again" },
+      { "id": "print", "who": "foreman-wu", "how": "moving", "text": "That's what they print. This is what goes in.", "tone": "bitter", "cue": "strip-seen" },
+      { "id": "again", "who": "foreman-wu", "how": "retry", "text": "Again. Mind the yellow.", "tone": "patient" }
+    ] },
+    { "id": "house", "from": "8. Up through the house", "hears": "near", "lines": [
+      { "id": "fits", "who": "peng", "how": "moving", "text": "It fits. It nearly fits.", "tone": "triumphant, nearly" },
+      { "id": "tears", "who": "man", "how": "moving", "text": "If it tears, the wall's moved. It always tears.", "tone": "calm, used to it" }
+    ] },
+    { "id": "nine", "from": "9. Nine o'clock", "hears": "city", "lines": [
+      { "id": "ring", "who": "shing", "how": "screen", "text": "That's all from me. Check the stove. Ring your mother.", "tone": "warm, winding down" },
+      { "id": "goodnight", "who": "shing", "how": "screen", "text": "Goodnight.", "tone": "tender, to each of them" },
+      { "id": "all", "who": "whole-block", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "happy, all together", "hears": "around" },
+      { "note": "Tao has Wu's strip in his hand. He has come up here to tell Yun something. She doesn't turn round." },
+      { "id": "carrying", "who": "yun", "how": "moving", "text": "First night I've sat down at nine. I'm always carrying somebody.", "tone": "content, tired", "hears": "near" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "boots", "who": "street", "how": "street", "text": "Those are Kang's boots. He doesn't lend things." },
+      { "id": "wired", "who": "street", "how": "street", "text": "Foreman Wu wired this street. Before there was a street." },
+      { "id": "letter", "who": "street", "how": "street", "text": "No letter from my sister yet. It's a big move." },
+      { "id": "year", "who": "street", "how": "street", "text": "Uncle Shing's paying their first year. All of them." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "off", "who": "street", "how": "street", "text": "All our lights went off! And on. Then off." },
+      { "id": "nine", "who": "street", "how": "street", "text": "Nine o'clock. There they go. Lovely and regular." },
+      { "id": "reading", "who": "street", "how": "street", "text": "There's always one, isn't there? Up reading." },
+      { "id": "night", "who": "street", "how": "street", "text": "Night. Check the stove." }
+    ] }
+  ]
+}

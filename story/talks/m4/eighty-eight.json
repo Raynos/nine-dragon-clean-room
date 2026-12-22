@@ -1,0 +1,14 @@
+{
+  "id": "m4/eighty-eight",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M4, 8. The coat",
+  "hears": "near",
+  "steps": [
+    { "id": "end", "who": "m4-late-man", "text": "What happened at the end?", "tone": "just awake" },
+    { "id": "ask", "who": "tao", "text": "Ask him. He saw it.", "tone": "dry" },
+    { "id": "cold", "who": "kang", "text": "A lady was cold. I went for her coat.", "tone": "embarrassed" },
+    { "note": "Tao looks at him." },
+    { "id": "very", "who": "kang", "text": "She was very cold, sir.", "tone": "dignified" }
+  ],
+  "skip": "Count everyone out."
+}

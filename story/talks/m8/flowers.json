@@ -1,0 +1,28 @@
+{
+  "id": "m8/flowers",
+  "kind": "turn",
+  "from": "missions/m06-m10.md, M8, 8.2. The wall",
+  "hears": "near",
+  "steps": [
+    { "note": "Yun, at the white flowers." },
+    { "id": "fifty-eight", "who": "shek", "text": "Fifty-eight, from the fires. No names. Company order. I've got a list.", "tone": "plain, in order" },
+    { "note": "Yun picks up the small bunch at the end." },
+    { "id": "tied", "who": "tao", "text": "That was tied with one hand.", "tone": "recognising it" },
+    { "id": "dawn", "who": "shek", "text": "She came before dawn. Took her time tying those.", "tone": "even" },
+    { "note": "Yun holds the bunch out over the edge." },
+    { "choice": "flowers", "changes": 1, "replies": [
+        { "id": "kept", "text": "Put them back.", "tone": "quiet", "then": [
+          { "id": "end", "who": "yun", "text": "At the end. Not next to him.", "tone": "giving way, not forgiving" }
+        ] },
+        { "id": "thrown", "text": "Go on, then.", "tone": "quiet", "then": [
+          { "id": "back", "who": "yun", "text": "She can have them back.", "tone": "hard" }
+        ] }
+    ] },
+    { "note": "Tao is standing on the grooves in the floor." },
+    { "id": "stair", "who": "shek", "text": "That's the coffin stair. It runs to the river.", "tone": "matter of fact" },
+    { "id": "whistling", "who": "shek", "text": "Your master went down this way, a year ago. He came back up whistling.", "tone": "fond of him" },
+    { "id": "open", "who": "tao", "text": "Open it.", "tone": "at once" },
+    { "id": "dusk", "who": "shek", "text": "Not while I'm burying a man. Ask me at dusk.", "tone": "kind, not moving" }
+  ],
+  "skip": "An old coffin stair runs to the river. Ask Shek at dusk."
+}

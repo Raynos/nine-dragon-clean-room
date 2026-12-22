@@ -1,0 +1,15 @@
+{
+  "id": "m9/house-pays",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M9, 9.4. The house pays",
+  "hears": "near",
+  "steps": [
+    { "id": "stopped", "who": "sung", "text": "The house stopped the game. The house pays.", "tone": "a rule, kept" },
+    { "id": "noon", "who": "sung", "text": "Noon tomorrow, at the foundry gate. They want their pumps back.", "tone": "low, quick" },
+    { "id": "air", "who": "tao", "text": "The pumps move the air.", "tone": "taken aback" },
+    { "id": "roller", "who": "sung", "text": "Same motor turns the fan. Go behind the third roller. The crew can't see there.", "tone": "businesslike" },
+    { "id": "cracked", "who": "sung", "text": "That sword's cracked. Take it to Lo. She's by the gate.", "tone": "noticing, almost kind" },
+    { "note": "Shouting, from the stair. She pushes the handle at him." }
+  ],
+  "skip": "Take the handle. There are people at the gate."
+}

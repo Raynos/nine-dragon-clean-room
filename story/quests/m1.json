@@ -1,9 +1,9 @@
 {
   "id": "m1", "kind": "main", "name": "One Hand", "level": 1, "place": "valley-car",
   "steps": [
-    { "id": "roof", "text": "Get up to the roof", "goal": { "do": "go", "at": "valley-car-roof" } },
-    { "id": "car", "text": "Get the car moving", "goal": { "do": "use", "at": "far-car-brake", "verb": "Pull the handle" } },
-    { "id": "zhen", "text": "Make her use both hands", "goal": { "do": "play", "what": "m1-fight-one" } },
-    { "id": "stand", "text": "Stay on your feet", "goal": { "do": "beat", "foes": "market-sergeant" } }
+    { "id": "roof", "text": "Get up to the roof", "goal": { "do": "go", "at": "valley-car-roof" }, "from": "1. The bucket" },
+    { "id": "car", "text": "Get the car moving", "goal": { "do": "use", "at": "far-car-brake", "verb": "Pull the handle" }, "from": "4. The gap" },
+    { "id": "zhen", "text": "Make her use both hands", "goal": { "do": "play", "what": "m1-fight-one" }, "from": "C2, Zhen lands" },
+    { "id": "stand", "text": "Stay on your feet", "goal": { "do": "talk", "to": "fong-lamp-post", "talk": "m1/wreck" }, "from": "8. The wreck" }
   ]
 }

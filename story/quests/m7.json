@@ -1,0 +1,14 @@
+{
+  "id": "m7", "kind": "main", "name": "Six Hundred and Eleven", "level": 7, "place": "the-heap",
+  "opens": { "done": "m6" },
+  "steps": [
+    { "id": "lift", "text": "Lift", "goal": { "do": "press", "at": "heap-slab", "ask": { "button": "interact", "how": "squeeze", "times": 2, "say": "Lift" } }, "from": "The play" },
+    { "id": "knocking", "text": "Follow the knocking", "goal": { "do": "go", "at": "heap-bottom" }, "from": "The play" },
+    { "id": "missing", "text": "Find who is missing", "goal": { "do": "press", "at": "roll-call-line", "ask": { "button": "interact", "say": "" } }, "counts": [ { "line": "all", "to": 612 } ], "from": "The play" },
+    { "id": "fei", "text": "Talk to Fei", "goal": { "do": "talk", "to": "fei-by-the-screen", "talk": "m7/good-news" }, "from": "The play" },
+    { "id": "faces", "text": "Count the faces in the lift", "goal": { "do": "ride", "on": "glass-lift" }, "from": "The play" },
+    { "id": "forty", "text": "Find out who they are", "goal": { "do": "choose", "at": "changing-room", "options": [ { "id": "wave", "text": "Keep waving. I'll need you." }, { "id": "home", "text": "Go home. All of you." } ], "talk": "m7/forty" }, "from": "The play" },
+    { "id": "glide", "text": "Glide back to the gap", "goal": { "do": "go", "at": "red-door-frame" }, "from": "The play" },
+    { "id": "knock", "text": "Knock", "goal": { "do": "talk", "to": "red-door-frame", "talk": "m7/frame" }, "from": "The play" }
+  ]
+}

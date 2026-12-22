@@ -1,0 +1,16 @@
+{
+  "id": "m2/rent",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 2. The station",
+  "hears": "near",
+  "steps": [
+    { "id": "paid", "who": "tao", "text": "He says the stalls are paid for.", "tone": "wary" },
+    { "id": "everybody", "who": "fong", "text": "He says yes to everybody. I'm still owed.", "tone": "dry" },
+    { "id": "engine", "who": "fong", "text": "One wind engine stops, and nine thousand people stop paying me.", "tone": "plain, a sum" },
+    { "id": "moved", "who": "tao", "text": "They moved to the tower.", "tone": "flat" },
+    { "id": "argue", "who": "fong", "text": "People who move still argue about the bill. Not one has.", "tone": "sharp" },
+    { "id": "tailor", "who": "fong", "text": "There's a tailor's bag in the railway's lost property. He was mine.", "tone": "careless, on purpose" },
+    { "id": "want", "who": "fong", "text": "I want my rent. It'll be in there.", "tone": "final" }
+  ],
+  "skip": "Get the tailor's bag off the 6:10 train."
+}

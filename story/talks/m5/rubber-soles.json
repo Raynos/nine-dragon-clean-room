@@ -1,0 +1,12 @@
+{
+  "id": "m5/rubber-soles",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M5, 3. The hall",
+  "hears": "near",
+  "steps": [
+    { "id": "touch", "who": "foreman-wu", "text": "Don't touch that. Or that.", "tone": "brisk, not looking up" },
+    { "id": "meter", "who": "tao", "text": "I only want to read a meter.", "tone": "mild" },
+    { "id": "boots", "who": "foreman-wu", "text": "So did the last inspector. Those are his boots.", "tone": "dry" }
+  ],
+  "skip": "Read the strip on the main cable."
+}

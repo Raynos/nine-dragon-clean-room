@@ -1,0 +1,18 @@
+{
+  "id": "m5/strip",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M5, 5. The strip",
+  "hears": "near",
+  "steps": [
+    { "id": "lamps", "who": "foreman-wu", "text": "Lamps at breakfast. Lamps till nine. Nothing else.", "tone": "reading it out" },
+    { "id": "kettle", "who": "foreman-wu", "text": "Nine thousand people, and nobody's boiled a kettle.", "tone": "puzzled at it" },
+    { "id": "cooks", "who": "tao", "text": "Maybe somebody cooks for them.", "tone": "not believing it" },
+    { "id": "tea", "who": "foreman-wu", "text": "You'd still want your own tea.", "tone": "certain" },
+    { "note": "On the board there is one brass dial with no dust on it. Its needle lies at nothing." },
+    { "id": "polish", "who": "tao", "text": "You polish that one.", "tone": "noticing" },
+    { "id": "first", "who": "foreman-wu", "text": "The First Station. Mum worked there. They told us it drowned.", "tone": "quiet, proud" },
+    { "note": "Fists on the door." },
+    { "id": "slow", "who": "foreman-wu", "text": "Go out by the cables. I'll be slow with the lights.", "tone": "dry, on his side" }
+  ],
+  "skip": "Go home by the cable tunnel."
+}

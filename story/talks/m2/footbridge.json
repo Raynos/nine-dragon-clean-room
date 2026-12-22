@@ -1,0 +1,14 @@
+{
+  "id": "m2/footbridge",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 2. The station",
+  "hears": "near",
+  "steps": [
+    { "id": "sold", "who": "fei", "text": "I sold Shing the film of you falling. I'm sorry.", "tone": "small, to the floor" },
+    { "id": "hand", "who": "tao", "text": "Did you film her other hand?", "tone": "at once" },
+    { "id": "tied", "who": "fei", "text": "The tied one? It never moved. I went through every frame.", "tone": "quick, sure of her work" },
+    { "id": "again", "who": "tao", "text": "Go through them again.", "tone": "quiet" },
+    { "id": "car-nine", "who": "fei", "text": "The bag's in car nine. I checked while you watched her.", "tone": "a little proud" }
+  ],
+  "skip": "Drop on to the train."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m9/family",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M9, 9.1. The family / 2. The last street",
+  "hears": "near",
+  "steps": [
+    { "id": "now", "who": "m9-father", "text": "Any night now! We're on the list. All five of us.", "tone": "thrilled" },
+    { "id": "packed", "who": "m9-grandmother", "text": "I've had this bag packed since spring.", "tone": "proud, impatient" },
+    { "choice": "family", "changes": 1, "replies": [
+        { "id": "home", "text": "Nobody goes up. It's a trick.", "tone": "urgent", "then": [
+          { "id": "him", "who": "m9-father", "text": "You're him. They said you'd say that.", "tone": "cheerful, not listening" },
+          { "id": "tables", "who": "tao", "text": "Then stay and see the tables.", "tone": "trying again" },
+          { "id": "another", "who": "m9-grandmother", "text": "Another night.", "tone": "putting him off" }
+        ] },
+        { "id": "tables", "text": "Stay up here tonight. I'm paying.", "tone": "gruff", "then": [
+          { "id": "coat", "who": "m9-grandmother", "text": "I've never seen the tables. Get the boy's coat.", "tone": "delighted" }
+        ] }
+    ] }
+  ],
+  "skip": "Get down the last stair"
+}

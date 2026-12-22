@@ -1,0 +1,78 @@
+{
+  "quest": "m6",
+  "from": "missions/m06-m10.md, M6",
+  "scenes": [
+    { "id": "way-up", "from": "6.2. On the way up", "hears": "near", "lines": [
+      { "id": "fits", "who": "peng", "how": "moving", "text": "It fits! I told you it would fit!", "tone": "delighted", "cue": "floor-9" },
+      { "id": "stuck", "who": "m6-father", "how": "moving", "text": "It's never stuck before. They're both in there!", "tone": "frightened", "cue": "floor-12" },
+      { "id": "back", "who": "lok", "how": "moving", "text": "Get back! See that dust? It's coming down!", "tone": "sharp, saving him", "cue": "roof-edge" },
+      { "id": "thirty", "who": "leading-lady", "how": "moving", "text": "Thirty years in this house. Nobody asked who I was.", "tone": "on the stage, tired and grand", "hears": "around", "cue": "platform" }
+    ] },
+    { "id": "last-scene", "from": "3. The platform", "hears": "around", "lines": [
+      { "note": "She walks down through the seats, stops at the red door, which is shut, and knocks on it from the inside." },
+      { "id": "who", "who": "kang", "how": "moving", "text": "Who is it?", "tone": "through the wood, formal" },
+      { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "played to the back row" }
+    ] },
+    { "id": "stair-head", "from": "6.5. The roof / 8. One more cut", "hears": "near", "lines": [
+      { "id": "clear", "who": "zhen", "how": "moving", "text": "Tao, I need that stair clear. Now.", "tone": "busy, not turning round" },
+      { "id": "move", "who": "tao", "how": "moving", "text": "So move me.", "tone": "hard" },
+      { "note": "The exchange. The clicking has stopped." },
+      { "id": "nobody", "who": "kang", "how": "moving", "text": "Nobody's coming down, sir. Is something wrong?", "tone": "polite, worried, from far down", "cue": "exchange-over" },
+      { "id": "gone", "who": "zhen", "how": "moving", "text": "The east side's gone. There's no floor behind that door.", "tone": "flat, bad news" },
+      { "note": "He looks." },
+      { "id": "through", "who": "ho", "how": "moving", "text": "Let us through, sir! She said top floors first!", "tone": "begging", "cue": "stays-in-the-doorway" },
+      { "id": "today", "who": "zhen", "how": "moving", "text": "Not today, Tao.", "tone": "weary", "cue": "draws" },
+      { "id": "people", "who": "zhen", "how": "moving", "text": "People first. Cages last.", "tone": "an order, not to him", "cue": "fighting" },
+      { "id": "hip", "who": "zhen", "how": "moving", "text": "Mind his hip. Lift from the other side.", "tone": "an order, not to him", "cue": "fighting" },
+      { "id": "again", "who": "zhen", "how": "retry", "han": "那就再來。快。", "text": "Again, then. Quickly.", "tone": "clipped" },
+      { "id": "blocked", "who": "zhen", "how": "moving", "text": "Six hundred people. One stair. Get off it.", "tone": "low, furious", "cue": "crack", "if": { "chose": [ "m6", "stair", "blocked" ] } },
+      { "id": "going", "who": "zhen", "how": "shout", "text": "It's going! Leave the bags. Don't stop till the street.", "tone": "at the top of her voice", "hears": "around", "cue": "crack", "if": { "chose": [ "m6", "stair", "clear" ] } },
+      { "id": "please", "who": "zhen", "how": "moving", "text": "Tao. Please.", "tone": "asking, for once", "cue": "does-nothing" },
+      { "id": "up", "who": "zhen", "how": "moving", "text": "Thank you. Up.", "tone": "short, surprised", "cue": "takes-the-cart" }
+    ] },
+    { "id": "roof-drops", "from": "C7. The roof drops", "hears": "near", "film": "c07", "lines": [
+      { "id": "inside", "who": "zhen", "how": "scene", "text": "Inside. Go.", "tone": "an order" }
+    ] },
+    { "id": "calls", "from": "", "hears": "near", "lines": [
+      { "id": "under", "who": "zhen", "how": "shout", "han": "鑽！", "text": "Under", "tone": "one word, from when they were children", "cue": "slide" },
+      { "id": "still", "who": "zhen", "how": "shout", "han": "定！", "text": "Still", "tone": "one word", "cue": "stop" },
+      { "id": "listen", "who": "zhen", "how": "shout", "han": "聽！", "text": "Listen", "tone": "one word", "cue": "listen" },
+      { "id": "reach", "who": "zhen", "how": "shout", "han": "探！", "text": "Reach", "tone": "one word", "cue": "inch" }
+    ] },
+    { "id": "fall", "from": "6.6. In the fall", "hears": "near", "lines": [
+      { "id": "cuffs", "who": "m6-sergeant", "how": "shout", "han": "誰銬住他，誰就先上去！全家一起！", "text": "Whoever cuffs him goes up first! Family and all!", "tone": "hoarse, a promise", "hears": "around", "cue": "open-room" },
+      { "id": "carry", "who": "zhen", "how": "moving", "text": "Put those down and carry somebody.", "tone": "an order", "cue": "open-room" },
+      { "id": "orange", "who": "fei", "how": "moving", "text": "Orange is out! Seven, stay with Kang. Light the door.", "tone": "fast, in charge", "hears": "ear", "cue": "open-room" },
+      { "id": "four", "who": "yun", "how": "moving", "text": "Four by the plank, Kang!", "tone": "calling down", "hears": "around", "cue": "open-room" },
+      { "id": "peeked", "who": "zhen", "how": "moving", "text": "Shut your eyes. You always peeked.", "tone": "a tease, out of breath", "cue": "dust" },
+      { "id": "did-you", "who": "tao", "how": "moving", "text": "So did you.", "tone": "the same", "cue": "dust" },
+      { "id": "hold", "who": "m6-mother", "how": "moving", "text": "Hold her. One second.", "tone": "steady, no choice", "cue": "second-door" },
+      { "id": "past", "who": "peng", "how": "moving", "text": "Let them get past first.", "tone": "calm", "cue": "wardrobe" },
+      { "id": "nobody", "who": "m6-sergeant", "how": "shout", "han": "沒銬住他，誰都不准下樓！", "text": "Nobody goes down till he's in cuffs!", "tone": "desperate", "hears": "around", "cue": "one-stair" }
+    ] },
+    { "id": "quiet-floor", "from": "6.7. The quiet floor", "hears": "near", "lines": [
+      { "id": "nice", "who": "m6-old-lady", "how": "moving", "text": "Is it nice up there, miss?", "tone": "making conversation" },
+      { "id": "told", "who": "zhen", "how": "moving", "text": "I'm told.", "tone": "flat" },
+      { "note": "She looks at the next step, and not at the old lady." },
+      { "id": "left", "who": "zhen", "how": "moving", "text": "You still go left.", "tone": "almost smiling" },
+      { "id": "open", "who": "tao", "how": "moving", "text": "You still leave it open.", "tone": "the same" },
+      { "note": "Then the first floor goes." },
+      { "id": "three", "who": "kang", "how": "moving", "text": "Three short. The boy, his sister, and you, sir.", "tone": "calm, exact, up the well" }
+    ] },
+    { "id": "kang", "from": "C8. Kang", "hears": "near", "film": "c08", "lines": [
+      { "id": "late", "who": "kang", "how": "scene", "text": "You're late, sir. That's everybody.", "tone": "strained, perfectly polite" }
+    ] },
+    { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "door", "who": "street", "how": "street", "text": "Does your door stick? Our floor's taken them all off." },
+      { "id": "floors", "who": "street", "how": "street", "text": "Six floors, my father built. Now look at it." },
+      { "id": "eleven", "who": "street", "how": "street", "text": "She's a number eleven. That's a good number." },
+      { "id": "ends", "who": "street", "how": "street", "text": "Don't tell Kang how it ends. Nobody tell him!" }
+    ] },
+    { "id": "street-after", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "counting", "who": "street", "how": "street", "text": "He was still counting. I could hear him all the way down." },
+      { "id": "shoulder", "who": "street", "how": "street", "text": "Zhen had her shoulder under it. I was there. I saw." },
+      { "id": "key", "who": "street", "how": "street", "text": "I locked my door. I've got the key here. Look." },
+      { "id": "nine", "who": "street", "how": "street", "text": "What floor were you? Nine? Nine's over here. Sit with us." }
+    ] }
+  ]
+}

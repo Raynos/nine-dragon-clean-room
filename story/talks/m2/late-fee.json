@@ -1,0 +1,15 @@
+{
+  "id": "m2/late-fee",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 6. The rent",
+  "hears": "near",
+  "steps": [
+    { "id": "fee", "who": "fong", "text": "He paid the late fee.", "tone": "surprised, and hiding it" },
+    { "id": "running", "who": "fong", "text": "So he wasn't running.", "tone": "thinking" },
+    { "id": "where", "who": "tao", "text": "So where is he?", "tone": "pressing" },
+    { "id": "find", "who": "fong", "text": "Find them, and you owe me nothing.", "tone": "a bargain" },
+    { "id": "trust", "who": "tao", "text": "Can I trust you?", "tone": "straight" },
+    { "id": "for-sale", "who": "fong", "text": "No, dear. I'm for sale.", "tone": "cheerful, true" }
+  ],
+  "skip": "Find the nine thousand, and the debt is paid."
+}

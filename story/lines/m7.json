@@ -1,0 +1,47 @@
+{
+  "quest": "m7",
+  "from": "missions/m06-m10.md, M7",
+  "scenes": [
+    { "id": "bottom", "from": "7.2. At the bottom, and after", "hears": "ear", "lines": [
+      { "id": "someone", "who": "fei", "how": "moving", "text": "Is it someone? Tao? Is it someone?", "tone": "begging it to be true" },
+      { "id": "seven", "who": "tao", "how": "moving", "text": "It's your drone. Seven.", "tone": "gentle" },
+      { "id": "stay", "who": "fei", "how": "moving", "text": "I told it to stay with him.", "tone": "small" }
+    ] },
+    { "id": "above", "from": "7.2. At the bottom, and after", "hears": "near", "lines": [
+      { "id": "water", "who": "fong", "how": "moving", "text": "He's under the water, dear. Nobody can.", "tone": "soft, and final", "cue": "comes-up-wet" },
+      { "id": "clear-lifted", "who": "cart-man", "how": "moving", "text": "You moved over. Then you lifted. Thank you.", "tone": "grateful", "cue": "roll-call", "if": { "all": [ { "chose": [ "m6", "stair", "clear" ] }, { "chose": [ "m6", "cart", "lifted" ] } ] } },
+      { "id": "clear-cut", "who": "cart-man", "how": "moving", "text": "You moved over for us. Then you cut her.", "tone": "puzzled, cold", "cue": "roll-call", "if": { "all": [ { "chose": [ "m6", "stair", "clear" ] }, { "chose": [ "m6", "cart", "cut" ] } ] } },
+      { "id": "blocked-lifted", "who": "cart-man", "how": "moving", "text": "You kept us up there. Then you lifted.", "tone": "weighing it", "cue": "roll-call", "if": { "all": [ { "chose": [ "m6", "stair", "blocked" ] }, { "chose": [ "m6", "cart", "lifted" ] } ] } },
+      { "id": "blocked-cut", "who": "cart-man", "how": "moving", "text": "She was lifting my cart. You cut her.", "tone": "flat, a verdict", "cue": "roll-call", "if": { "all": [ { "chose": [ "m6", "stair", "blocked" ] }, { "chose": [ "m6", "cart", "cut" ] } ] } },
+      { "id": "rent", "who": "fong", "how": "moving", "text": "I've still got a week's rent of his.", "tone": "gruff, close to tears", "cue": "after-the-click" }
+    ] },
+    { "id": "screen", "from": "7.3. Good news", "hears": "city", "lines": [
+      { "id": "doorman", "sign": true, "text": "Red Door, ground floor. The doorman. 1." },
+      { "id": "knew", "who": "shing", "how": "screen", "text": "Those of you at Red Door, I knew Kang.", "tone": "quiet, no jokes" },
+      { "id": "ticket", "who": "shing", "how": "screen", "text": "He turned me away once. I'd forgotten my ticket. He was right.", "tone": "smiling at it" },
+      { "id": "next", "who": "shing", "how": "screen", "text": "So you go to the top of the list. You're next.", "tone": "warm, a gift" }
+    ] },
+    { "id": "lift", "from": "On the lift", "hears": "around", "lines": [
+      { "id": "hopeful", "who": "m7-slate-man", "how": "moving", "text": "Bridge. Look hopeful.", "tone": "bored", "cue": "every-bell" },
+      { "id": "man", "who": "m7-girl", "how": "moving", "text": "There's a man on top. He's bleeding.", "tone": "clear, high", "cue": "bridge" },
+      { "id": "others", "who": "m7-girls-father", "how": "moving", "text": "Wave to the others.", "tone": "cheerful, not listening", "cue": "bridge" }
+    ] },
+    { "id": "changing-room", "from": "6. The changing room", "lines": [
+      { "id": "staff-only", "sign": true, "han": "非工作人員禁止入內", "text": "staff only" },
+      { "id": "log", "sign": true, "text": "GLASS LIFT: UP 40, DOWN 40" },
+      { "id": "goods", "sign": true, "text": "GOODS 1 TO 4" }
+    ] },
+    { "id": "street-before", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "beds", "who": "street", "how": "street", "text": "Red Door people? We've got two beds and half a floor." },
+      { "id": "asked", "who": "street", "how": "street", "text": "He asked me who it was every night for nine years." },
+      { "id": "paid", "who": "street", "how": "street", "text": "Eat. It's paid for. I'm not to say who by." },
+      { "id": "cut", "who": "street", "how": "street", "text": "I cut mine badly. I'm wearing it anyway." }
+    ] },
+    { "id": "street-after", "from": "What the street says", "hears": "near", "lines": [
+      { "id": "counting", "who": "street", "how": "street", "text": "Did you see him, on top of the lift? What was he counting?" },
+      { "id": "sister", "who": "street", "how": "street", "text": "You got my mother out. We can't find her sister." },
+      { "id": "door", "who": "street", "how": "street", "text": "There's a cut hat on that door. Knock. They'll have you in." },
+      { "id": "feet", "who": "street", "how": "street", "text": "I went to walk round it. My feet wouldn't." }
+    ] }
+  ]
+}

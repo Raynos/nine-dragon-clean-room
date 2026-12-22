@@ -1,0 +1,21 @@
+{
+  "id": "m5/unopened",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M5, 1. Unopened",
+  "hears": "near",
+  "steps": [
+    { "id": "bills", "who": "fong", "text": "Nine thousand bills. They all came back, unopened.", "tone": "put out" },
+    { "id": "year", "who": "yun", "text": "Uncle Shing's paying their first year. It was on the show.", "tone": "sure, repeating the show" },
+    { "id": "wired", "who": "yun", "text": "You wired that tower, Fei. Get us in.", "tone": "an appeal" },
+    { "id": "lamps", "who": "fei", "text": "I wired the lamps. The locks aren't mine.", "tone": "quick, dodging" },
+    { "note": "Fifty metres from the glass, two company watchers close on the drone. A small flash." },
+    { "id": "five", "who": "fei", "text": "That was five. That's a month's rent.", "tone": "sore" },
+    { "id": "electricity", "who": "fong", "text": "Then go and see how much electricity they're using.", "tone": "the practical answer" },
+    { "id": "wu", "who": "fei", "text": "I can get you inside the switch hall. Wu's still on duty.", "tone": "making up for it" },
+    { "note": "Kang has come up two flights to put something on the table. A pair of rubber boots, plain, black, very old and very clean." },
+    { "id": "soles", "who": "kang", "text": "Rubber soles, sir. For the electrics. They're my own.", "tone": "formal, shy" },
+    { "id": "back", "who": "tao", "text": "I'll bring them back.", "tone": "a promise" },
+    { "id": "please", "who": "kang", "text": "Yes, sir. Please do.", "tone": "in earnest" }
+  ],
+  "skip": "Read the tower's meter in the switch hall."
+}

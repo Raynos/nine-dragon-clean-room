@@ -1,0 +1,13 @@
+{
+  "id": "m3/one-step",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M3, 4. One step",
+  "hears": "near",
+  "steps": [
+    { "id": "side", "who": "kang", "text": "So that's what this side looks like.", "tone": "mild wonder" },
+    { "id": "never", "who": "tao", "text": "You've never been in?", "tone": "surprised" },
+    { "id": "someone", "who": "kang", "text": "Someone has to stay out here, sir.", "tone": "simply" },
+    { "id": "yours", "who": "kang", "text": "The stair's yours. There's only a gate at the bottom.", "tone": "gentle" }
+  ],
+  "skip": "Go down the old stair."
+}

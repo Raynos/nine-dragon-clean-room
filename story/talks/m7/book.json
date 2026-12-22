@@ -1,0 +1,13 @@
+{
+  "id": "m7/book",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M7, 7.1. The book",
+  "hears": "near",
+  "steps": [
+    { "id": "out", "who": "fong", "text": "Six hundred and twelve, dear. I'm never out.", "tone": "certain, reading her book" },
+    { "id": "eleven", "who": "yun", "text": "Kang said eleven, and Kang was there.", "tone": "sharp" },
+    { "note": "Everyone stops. Tap. Tap. Tap." },
+    { "id": "person", "who": "yun", "text": "That's a person. That's a person!", "tone": "a whisper, then a shout" }
+  ],
+  "skip": "Someone is knocking inside the heap. Go."
+}

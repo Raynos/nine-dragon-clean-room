@@ -1,0 +1,14 @@
+{
+  "id": "m2/envelope",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M2, 5. The bag",
+  "hears": "near",
+  "steps": [
+    { "id": "extra", "who": "rail-king", "text": "\"Mrs Fong. One day late, so I've put in extra.\"", "tone": "reading aloud, slowly" },
+    { "id": "forty", "who": "rail-king", "text": "I offered forty trains for moving day. Shing said the lift would do.", "tone": "puzzled still" },
+    { "note": "Tao takes the envelope. He folds the shirt and puts everything back as it was, kettle last." },
+    { "id": "watching", "who": "tao", "text": "Keep watching it.", "tone": "quiet, respect" },
+    { "note": "The Rail King puts the bag on its rack and ties it on." }
+  ],
+  "skip": "Take the rent to Mrs Fong."
+}

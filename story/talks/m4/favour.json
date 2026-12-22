@@ -1,0 +1,20 @@
+{
+  "id": "m4/favour",
+  "kind": "turn",
+  "from": "missions/m01-m05.md, M4, 6. The favour",
+  "hears": "near",
+  "steps": [
+    { "id": "who", "who": "kang", "text": "Who is it?", "tone": "formal" },
+    { "id": "tao", "who": "tao", "text": "Ren Tao.", "tone": "flat" },
+    { "note": "He opens it. Behind him, people are finding their seats. He doesn't look round at them. He never does." },
+    { "id": "show", "who": "kang", "text": "Twenty-two years on this door. I've never seen the show.", "tone": "lightly, a confession" },
+    { "id": "about", "who": "tao", "text": "What's it about?", "tone": "curious" },
+    { "id": "crying", "who": "kang", "text": "People come out crying. That's all I know.", "tone": "wondering" },
+    { "id": "mind", "who": "tao", "text": "Go in. I'll mind the door.", "tone": "plain, a gift" },
+    { "id": "broke", "who": "kang", "text": "You? You broke my last one.", "tone": "alarmed" },
+    { "id": "still", "who": "tao", "text": "I'll stand very still.", "tone": "solemn" },
+    { "id": "breathe", "who": "kang", "text": "Feet first. Then your back. Then breathe.", "tone": "teaching" },
+    { "id": "count", "who": "kang", "text": "And count them. Nobody gets left inside at closing.", "tone": "in earnest" }
+  ],
+  "skip": "Mind the door. Count everyone in."
+}

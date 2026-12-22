@@ -1,0 +1,13 @@
+{
+  "id": "m3/one-stair",
+  "kind": "main",
+  "from": "missions/m01-m05.md, M3, 1. The stair street",
+  "hears": "near",
+  "steps": [
+    { "id": "up", "who": "yun", "text": "To go down, you go up. There's one stair left.", "tone": "brisk, out of the rain" },
+    { "id": "doorman", "who": "yun", "text": "The doorman's on it. Twenty-two years, and he's never been moved.", "tone": "a warning, half admiring" },
+    { "id": "beat", "who": "tao", "text": "Zhen beat him.", "tone": "flat" },
+    { "id": "street", "who": "yun", "text": "Out in the street. Not on his step.", "tone": "setting him right" }
+  ],
+  "skip": "Climb to the red door."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "m2", "kind": "main", "name": "The Rent", "level": 2, "place": "east-wall",
+  "opens": { "done": "m1" },
+  "steps": [
+    { "id": "climb", "text": "Climb to the station", "goal": { "do": "go", "at": "east-station" }, "from": "1. The wall" },
+    { "id": "tea", "text": "Find Mrs Fong", "goal": { "do": "talk", "to": "fong-tea-table", "talk": "m2/rent" }, "from": "2. The station" },
+    { "id": "footbridge", "text": "Get the tailor's bag off the 6:10 train", "goal": { "do": "talk", "to": "fei-footbridge", "talk": "m2/footbridge" }, "from": "2. The station" },
+    { "id": "train", "text": "Drop on to the train", "goal": { "do": "ride", "on": "car-nine" }, "from": "2. The station" },
+    { "id": "king", "text": "Beat the Rail King", "goal": { "do": "beat", "foes": "the-rail-king" }, "from": "3. Car nine" },
+    { "id": "bag", "text": "Open the bag", "goal": { "do": "press", "at": "tailor-bag", "ask": { "button": "interact", "say": "Open" } }, "from": "5. The bag" },
+    { "id": "carried-home", "text": "Take the rent to Mrs Fong", "goal": { "do": "talk", "to": "fong-market-seat", "talk": "m2/late-fee" }, "from": "6. The rent" }
+  ]
+}

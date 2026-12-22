@@ -1,0 +1,11 @@
+{
+  "id": "m10/yard",
+  "kind": "main",
+  "from": "missions/m06-m10.md, M10, 10.2. The yard",
+  "hears": "near",
+  "steps": [
+    { "id": "eleven", "who": "fei", "text": "Eleven pumps. They're melting them. Nobody's starting that up again.", "tone": "shaken", "hears": "ear" },
+    { "id": "busy", "who": "yun", "text": "Keep her busy. I'll get us round the outside.", "tone": "quick, sure" }
+  ],
+  "skip": "The gate shuts at one. Zhen is in front of it."
+}
