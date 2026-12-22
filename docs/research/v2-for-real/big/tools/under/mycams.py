@@ -23,5 +23,7 @@ def street(want,turn=1,side=0.,back=.35,down=2.,far=26.,fov=74,mode='dusk',**kw)
     import fnmatch; q=next((p for p in _P if fnmatch.fnmatch(p['id'],want)),None)
     if q is None: return ((0,0,0),(1,0,0),fov,mode,kw,16,9)
     a=math.radians(q['yaw']); L,H,D=q['size']; t=(math.cos(a)*turn,-math.sin(a)*turn); n=(math.sin(a),math.cos(a)); y=q['c'][1]+H/2+1.7; e=[q['c'][k]-t[i]*L*back+n[i]*side for i,k in ((0,0),(1,2))]; return ((e[0],y,e[1]),(e[0]+t[0]*far,y-down,e[1]+t[1]*far),fov,mode,kw,16,9)
-for k_,w_ in dict(s_hum='d.humm2.1.3.deck',s_spa='d.spam0.2.3.deck',s_spr='d.sprm0.2.2.deck',s_fos='d.fosm0.3.3.deck',s_fou='d.foum3.2.3.deck',s_red='d.redu0.1.2.street',s_tem='d.tem0.1.2.street',s_kit='d.kit1.2.2.street').items(): J[k_]=street(w_,side=-1.4)
-J['s_fosb']=street('d.fosm0.2.4.deck',turn=-1,side=-1.6)
+for k_,w_,t_,b_ in (('s_hum','d.humm2.1.3.deck',1,.1),('s_spa','d.spam0.2.3.deck',1,.1),('s_spr','d.sprm0.*.2.deck',1,.1),('s_fos','d.fosm0.3.3.deck',1,.0),('s_fou','d.foum3.2.3.deck',-1,.1),('s_red','d.redu0.1.2.street',1,.02),('s_red2','d.red0.1.3.street',-1,.2),('s_tem','d.temb0.1.1.street',1,.2),('s_kit','d.kit1.1.2.street',1,.2),('s_spa0','d.spa0.1.2.street',1,.2)):
+    J[k_]=street(w_,turn=t_,side=-2.2 if w_.endswith('deck') else .1,back=b_)
+
+J['kang']=(rd(-.6,-14.2,-56.25),rd(-7.2,-7,-54.9),76,'dusk',{},16,9); J['fromdoor']=(rd(-6,-8.6,-55.6),(120,60,140),88,'dusk',{},16,9)

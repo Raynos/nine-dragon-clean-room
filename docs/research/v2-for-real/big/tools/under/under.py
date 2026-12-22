@@ -4,7 +4,17 @@ arches, Red Door is brick and stairs, Riverside is quays and a road on legs, the
 Order: 1 main streets, 2 story places, 3 what makes each district itself. tm = the tester's material, peg = metres of a beam that sit in the rock."""
 import os
 from kit import *
-import skeleton as K
+import skeleton as K, life, kit as KIT_
+from life import bay as live, carve
+_grow=grow
+def grow(at,w,y0,y1,f,yw,dd,rn,dens=1.,reach=2.1):
+    n=len(DR); _grow(at,w,y0,y1,f,yw,dd,rn,dens,reach); o=[]
+    for q in DR[n:]:
+        if q[0]==4 and q[4]==6: o+=[(4,(q[1][0]+rn.uniform(-.5,.5),q[1][1]+rn.uniform(-.7,.3),q[1][2]+rn.uniform(-.25,.25)),(rn.uniform(.08,.2),.06,rn.uniform(.08,.16)),0,12,rn.choice(life.GREEN),0,(),q[8],None) for _ in range(9)]      # a bush is leaves, not a ball
+        else: o.append(q)
+    DR[n:]=o
+def facade_things(at,w,y0,y1,f,yw,dd,rn): return grow(at,w,y0,y1,f,yw,dd,rn,.8)
+FLOORS=[(2,(.20,.20,.205)),(0,(.25,.24,.23)),(0,(.19,.185,.18)),(2,(.24,.20,.17)),(0,(.29,.27,.24)),(3,(.17,.17,.175))]
 begin('under')
 keep('the great arch, west leg, through the under city',-124,-98,-70,0,-73,-49); keep('the great arch, east leg, through the under city',88,110,-58,0,-73,-49)
 HOME0=list(HOME)
@@ -43,7 +53,7 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
         for j in range(len(lv)-1):
             y0,y1=lv[j],lv[j+1]; H=y1-y0; D=min(face(q_,y0)-df(q_) for q_ in (a,m,c))-SLIT; st=style(i,j) if style else 'L'; st=dict(F='L',B='H').get(st,st) if open else st; k=len(lv)-1-j; pt=pw+.13*k; tp=.85+.10*k; tm=tm_+.07*k; N=f'{name}.{i}.{j}'; M=f'{name}.{i}.{j-1}'
             d0_=ledge if lip is None or j else max(ledge,max(lip(q_)-df(q_) for q_ in (a,m,c))+.15); x,z=at(0,(d0_+D)/2); fl=add('slab',N+'.floor',(x,y0-.4,z),(w+.05,.8,D-d0_),yw,on=[M+'.wall',M+'.mid'] if j and mid else [M+'.wall'] if j else [first_on],mat=2,col=PAVE,g=g,dist=dist) if j or rock else first_on; dd=P[-1]['dist'] if j or rock else dist if dist is not None else where(*at(0,2)[:1],y0+1,at(0,2)[1])
-            x,z=at(0,ledge/2); ts=.8+max(0,w-9)*.3 if j else 1.3; sl=add('slab',N+'.street',(x,y0-ts/2,z),(w+.05,ts,ledge),yw,on=([M+'.pier'] if not open else [N+'.bracket2'])+[fl] if j else [first_on],mat=2,col=PAVE,g=g,dist=dd,hinge=None if open else True) if j or (rock and lip is None) else fl; WALK.append((x,y0,z,w/2,ledge/2,yw,dd,sl))
+            FM=random.Random(f'{name}{(i+j)//2}.{j}').choice(FLOORS); x,z=at(0,ledge/2); ts=.8+max(0,w-9)*.3 if j else 1.3; sl=add('slab',N+'.street',(x,y0-ts/2,z),(w+.05,ts,ledge),yw,on=([M+'.pier'] if not open else [N+'.bracket2'])+[fl] if j else [first_on],mat=FM[0],col=FM[1],g=g,dist=dd,hinge=None if open else True) if j or (rock and lip is None) else fl; WALK.append((x,y0,z,w/2,ledge/2,yw,dd,sl))
             f0=max(ledge+.02,d0_); f1=max(f0+3,D-.1); f=dict(L=max(ledge,d0_),F=0,H=ledge+3.5,B=ledge+3.2)[st]; hb=min(7.,H*.4) if st=='F' else 0; seed=rn.randrange(9999); hw=H-.8
             if j==0 and rock:
                 if mid: footing(N+'.fm',b,m,df(m)+max(ledge,f),df(m)+D-.1,y0,tm+.9,g)
@@ -76,7 +86,8 @@ def stack(name,b,s0,s1,lv,dout,face,bay=7.,ledge=5.,style=None,dist=None,lit=.32
                 for e_,u_,wn in [(('','e')[e_],u_,f'wall{e_ or ""}') for e_,u_,_ in ends]+([('m',0,'mid')] if mid else []):
                     for q_,(f1_,h0,h1) in enumerate(((.40,-6.2,-4.4),(.70,-4.4,-2.6),(.97,-2.6,-.8))): L_=ledge*f1_; x,z=at(u_,ledge-L_/2); add('beam',N+f'.bracket{q_}{e_}',(x,y0+(h0+h1)/2,z),(.8 if e_=='m' else 1.2,h1-h0,L_),yw,on=[f'{M}.{wn}'],col=CONC,g=g,dist=dd)
             x,z=at(0,.12); dress((x,y0+.55,z),(w-(0 if open else pt),1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); tubes(at,yw,w,y0,ledge*.45,dd,rn,min(3.7,H-1.4))
-            if st!='B' and rn.random()<shopw: x,z=at(0,(ledge if st in 'LF' else f)-.14); dress((x,y0+1.8,z),(w-.3,3.6,.3),yw,8,WOOD,p=(w/2,),dist=dd,seed=seed); street_things(at,w,y0,ledge if st in 'LF' else f,H,yw,dd,rn)
+            sf=max(ledge,d0_) if st in 'LF' else f; tg='shops' if st=='F' else 'homes'; ww=(w-tp-tm)/2-.05; op_=[(e*(tm/2+.025+ww/2)-ww/2,e*(tm/2+.025+ww/2)+ww/2) for e,nm in ((-1,'a'),(1,'b')) if st!='B' and mid and rn.random()<shopw+.001 and carve(N+f'.{tg}{nm}')]
+            live(at,w-.3,y0,sf,hb if st=='F' else H,yw,dd,rn,op_)
             facade_things(at,w,y0+(hb if st=='F' else 4.4),y1-.8,0 if st=='F' else f,yw,dd,rn)
         y=lv[-1]; D=min(face(q_,y)-df(q_) for q_ in (a,m,c))-SLIT; props(f'{name}.{i}.{len(lv)-1}',ends,y,D,f'{name}.{i}.top'); x,z=at(0,D/2); add('slab',f'{name}.{i}.top',(x,y-.4,z),(w+.05,.8,D),yw,on=[f'{name}.{i}.{len(lv)-2}.wall'],mat=2,col=PAVE,g=g,dist=dist,walk=True); x,z=at(0,.12); dress((x,y+.55,z),(w,1.1,.1),yw,3,(.12,.12,.12),t=3,p=(1.7,0))
     return g
@@ -167,7 +178,7 @@ def galleries(tag,k,S0,S1,lv,lit,look):
             for i in range(q,q+m):
                 s=S0+(i+.5)*BAY; at,yw=frame(k,s); d=min(inv(k,q_,y-.2) for q_ in (s-BAY/2,s,s+BAY/2)); reach=8.-(.9 if (j+i//3)%3==0 else 0); up=min([RO.get(i_,1e9) for i_ in (i-1,i,i+1)]); NOW[i]=y
                 if up-y<5.2 or blocked(k,s,BAY/2,y-8,y+5) or kept(k,s,BAY/2,d-reach,d,y-8,y+4.6) or not free(*at(0,d-reach/2),3.4,y-6,y+4.6): NOW.pop(i); RO.get(i) and NOW.setdefault(i,RO[i]); continue
-                N=f'{g}.{i}.{j}'; dr=min([7.4]+[y-YY[j_,i]-.75 for j_ in range(j) if (j_,i) in YY and y-YY[j_,i]>4]); own=f'{g}.'
+                N=f'{g}.{i}.{j}'; FM=random.Random(f'{tag}{j}{q}').choice(FLOORS+[(2,deck)]); dr=min([7.4]+[y-YY[j_,i]-.75 for j_ in range(j) if (j_,i) in YY and y-YY[j_,i]>4]); own=f'{g}.'
                 if solid([(at(u,v)[0],y+h_,at(u,v)[1]) for u in (-3.9,-2,0,2,3.9) for v in (d-reach,d-reach/2,d-2,d-.2) for h_ in (-1.2,-.3,1.2,3.)],own): NOW.pop(i); RO.get(i) and NOW.setdefault(i,RO[i]); continue
                 while dr>4.2 and solid([(at(u,v)[0],y+h_,at(u,v)[1]) for u in (-2.8,-2.15,-1.5,1.5,2.15,2.8) for v,h_ in ((d-.4,-dr-1.5),(d-.4,-dr-.9),(d-.4,-dr-.4),(d-.4,-dr),(d-.4,-dr+.5),(d-.4,-dr+1.),(d+.4,-dr),(d-reach*.3,-dr*.75),(d-reach*.5,-dr*.55),(d-reach*.7,-dr*.35))],own): dr-=.6
                 if dr<=4.2: NOW.pop(i); RO.get(i) and NOW.setdefault(i,RO[i]); continue
@@ -175,12 +186,12 @@ def galleries(tag,k,S0,S1,lv,lit,look):
                 for q_,u_ in (('a',-2.15),('b',2.15)):
                     f0=max(inv(k,s_,y-dr) for s_ in (s+u_-1,s+u_+1)); fd=inv(k,s+u_,y-.9); x,z=at(u_,fd+(2.5-(fd-d)-reach)/2+0); L=reach+2.5+(fd-d); x,z=at(u_,fd+2.5-L/2); bm.append(add('beam',f'{N}.needle{q_}',(x,y-.9,z),(L,.8,.7),yw+90,on='rock',col=steel,g=N,peg=2.5,tm='steel',mat=3)); p0=at(u_,f0+.5); p1=at(u_,d-reach+1.1); x2,z2=at(u_,f0+3.1); xp,zp=at(u_,f0+.65)
                     pipe((p0[0],y-dr,p0[1]),(p1[0],y-1.4,p1[1]),.33,steel,3); add('raker',f'{N}.strut{q_}',((p0[0]+p1[0])/2,y-(dr+1.4)/2,(p0[1]+p1[1])/2),(math.dist(p0,p1),.6,.6),yw+90,on='rock',col=steel,g=N,raw=[dict(kind='beam',mat='steel',cell=[2.4,9,9],**{'from':[p0[0],y-dr+.25,p0[1]],'to':[p1[0],y-1.25,p1[1]]},size=[.8,.9]),dict(id=f'pad.{N}{q_}',group=N,kind='wall',mat='rc',mid=[xp,y-dr,zp],size=[1.2,1.2,1.],yaw=yw,bolt=f'rock.{N}{q_}',cell=[9,9,9]),dict(id=f'rock.{N}{q_}',group=f'rock.{N}{q_}',kind='ground',mat='rock',mid=[x2,(y-dr+1.2-262)/2,z2],size=[2.,y-dr+1.2+262,4.],yaw=yw)])
-                x,z=at(0,d-reach/2+.05); fl=add('slab',N+'.deck',(x,y-.25,z),(wd,.5,reach-.1),yw,on=bm,mat=2,col=deck,g=N,walk=True); dd=P[-1]['dist']; x,z=at(0,d-reach+.1); dress((x,y+.55,z),(wd,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); HD=4.2 if rn.random()<.75 else 3.4; hs=min(up-y-1.6,rn.choice((3.2,6.1,8.6,8.6)))
+                x,z=at(0,d-reach/2+.05); fl=add('slab',N+'.deck',(x,y-.25,z),(wd,.5,reach-.1),yw,on=bm,mat=FM[0],col=FM[1],g=N,walk=True); dd=P[-1]['dist']; x,z=at(0,d-reach+.1); dress((x,y+.55,z),(wd,1.1,.08),yw,3,(.10,.10,.11),t=3,p=(1.7,0),dist=dd); HD=4.2 if rn.random()<.75 else 3.4; hs=min(up-y-1.6,rn.choice((3.2,6.1,8.6,8.6)))
+                op_=[]
                 for u0,u1 in ((-1.75,1.75),(-wd/2,-2.55),(2.55,wd/2)):                                                    # homes between the struts of the street above, so they can be tall
-                    h=max(2.7,hs*rn.choice((1,1,.72))); x,z=at((u0+u1)/2,d-HD/2-.05); add('shell',f'{N}.home{u0:.0f}',(x,y+h/2,z),(u1-u0,h,HD-.1),yw,on=[fl],mat=1,col=rn.choice(cols),em=lit,g=N,dist=dd,strong=strong,seed=rn.randrange(9999)); x,z=at((u0+u1)/2,d-HD/2-.3); dress((x,y+h+.07,z),(u1-u0+.3,.14,HD+.5),yw,3,rn.choice((TIN,(.24,.12,.08))),dist=dd)
+                    h=max(2.7,hs*rn.choice((1,1,.72))); x,z=at((u0+u1)/2,d-HD/2-.05); add('shell',f'{N}.home{u0:.0f}',(x,y+h/2,z),(u1-u0,h,HD-.1),yw,on=[fl],mat=1,col=rn.choice(cols),em=lit,g=N,dist=dd,strong=strong,seed=rn.randrange(9999)); carve(f'{N}.home{u0:.0f}') and op_.append((u0,u1)); x,z=at((u0+u1)/2,d-HD/2-.3); dress((x,y+h+.07,z),(u1-u0+.3,.14,HD+.5),yw,3,rn.choice((TIN,(.24,.12,.08))),dist=dd)
                 f=lambda u,v,at=at,d=d,reach=reach:at(u,d-reach+v); sf=reach-HD
-                if rn.random()<.62: x,z=f(0,sf-.12); dress((x,y+1.6,z),(wd-.3,3.1,.25),yw,8,WOOD,p=(wd/2,),dist=dd,seed=rn.randrange(999)); street_things(f,wd,y,sf,min(up-y,12),yw,dd,rn)
-                else: x,z=f(rn.uniform(-2,2),sf-.9); lamp(x,y+2.8,z,WARMW,4.,dd,14.); [person(*f(rn.uniform(-3,3),rn.uniform(1,sf-1))[:1],y,f(0,rn.uniform(1,sf-1))[1],rn) for _ in range(rn.random()<.4)]
+                live(f,wd-.2,y,sf,min(up-y,12.),yw,dd,rn,op_)
                 if hs>5: grow(f,wd,y+3.4,y+hs-.2,sf,yw,dd,rn,.9,1.5)
                 if up-y<14: tubes(f,yw,wd,y,sf*.5,dd,rn,min(3.6,up-y-1.6),4.2,14.)
                 if i==q and i: x,z=f(-BAY/2+.2,1.2); dress((x,y,z),(.8,6.5,.12),yw,3,(.35,.26,.16),t=3,p=(.8,.35),dist=dd)      # a ladder to the next length
@@ -492,17 +503,22 @@ def block():
         for f in range(18): q=P[IX[f'{g}.{f}.n']]; x,z=rd(0,0); q['raw']=[dict(kind='shell',mat='brick' if f<6 else 'rc_old',mid=[x,-57.3+(49.3/18)*(f+.5),z],size=[24.,49.3/18,14.],yaw=RY)]
         P[IX[g+'.raft']].pop('raw')
     for e in (-1,1): grow(lambda u,d,e=e:rd(u*-e,(d-7.)*-e*-1 if e>0 else (d-7.)),23,-50,-9,0,RY,15,random.Random(f'rdg{e}'),1.3,1.9)
-    x,z=rd(-6,-7.3); dress((x,-55.6,z),(3.,4.4,.3),RY,13,(.75,.05,.03),em=.5,dist=15); x,z=rd(-6,-7.6); dress((x,-51.6,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=41); glow(*[rd(-6,-9.5)[0],-52.,rd(-6,-9.5)[1]],(1.,.2,.12),9,18.,15)
+    sb=life.Bay(lambda a_,d_:rd(a_,d_),-58.,RY,15,random.Random('kang'))                                                 # Kang's door: five worn steps up from the street, a red frame, two leaves, one of them open
+    for q_ in range(5): sb.box(-6,.07+q_*.14,-9.1+q_*.36,(6.4-q_*.5,.14,.5),0,(.30-.015*q_,.28-.015*q_,.25-.012*q_))
+    for e_ in (-1,1): sb.box(-6+e_*1.75,2.5,-7.35,(.5,3.8,.6),0,(.42,.045,.03)); sb.ball(-6+e_*1.75,3.2,-7.95,(.30,.38,.30),13,life.REDL,2.2); sb.lamp(-6+e_*1.75,3.,-8.3,life.REDL,3.4,10.); sb.box(-6+e_*2.55,1.6,-7.25,(.9,2.0,.10),12,(.33,.29,.21))
+    sb.box(-6,4.55,-7.4,(4.6,.5,.8),0,(.42,.045,.03)); sb.box(-6-.75,2.45,-7.1,(1.45,3.7,.12),0,(.34,.035,.025)); sb.box(-6+1.35,2.45,-7.75,(.12,3.7,1.35),0,(.34,.035,.025)); sb.box(-6+.7,2.45,-7.05,(1.5,3.7,.05),13,life.WARM,em=.9); sb.lamp(-6+.6,2.4,-8.0,life.WARM,4.,11.); [sb.ball(-6-.75+a_*.36,1.2+b_*.5,-7.18,(.045,.045,.04),3,(.45,.34,.12)) for a_ in (-1,0,1) for b_ in range(5)]
+    for a_,d_,t_ in ((-9.2,-8.2,160),(-3.1,-8.6,200),(-4.6,-9.9,20)): life.body(sb,a_,d_,turn=t_)
+    x,z=rd(-6,-7.6); dress((x,-51.6,z),(7.,1.8,.4),RY,4,(1.,.12,.10),dist=15,seed=41); glow(*[rd(-6,-9.5)[0],-52.,rd(-6,-9.5)[1]],(1.,.2,.12),9,18.,15)
     x,z=rd(0,0); dress((x,-6.6,z),(5,2.8,4),RY,1,(.36,.17,.12),em=.4,dist=15); x,z=rd(7,2); pipe((x,-8,z),(x,-4.6,z),1.3,(.36,.17,.12)); x,z=rd(-8,-2); dress((x,-6.9,z),(4,2.2,3),RY,3,(.4,.35,.25),t=3,p=(.5,.5),dist=15)
-if not SOLID: block()
+if not SOLID: block(); live(lambda a_,d_:rd(a_+6.6,-14.6+d_),10.2,-57.98,6.6,12.,RY,15,random.Random('before the door'))
 def neighbour(tag,u,v,L,D,top,face,turn=0.,feet=5.,wall=2.2):
     """a thick old block beside it, its feet let into the rock, with a bare party wall on the side that faces the fall"""
     yw=RY-turn; r=math.radians(yw); o=rd(u,v); at0=lambda a,b_:(o[0]+a*math.cos(r)+b_*math.sin(r),o[1]-a*math.sin(r)+b_*math.cos(r)); g='d.'+tag; y0=-57.4
     add('foundation',g+'.raft',(o[0],y0-(feet+.6)/2,o[1]),(L+.6,feet+.6,D+.6),yw,on='rock',col=STONE,g=g,dist=15); x,z=at0(-face*wall/2,0); add('shell',g+'.homes',(x,(y0+top)/2,z),(L-wall,top-y0,D),yw,on=[g+'.raft'],mat=1,col=(.33,.29,.25),em=.5,g=g,dist=15,strong='mega')
     px,pz=at0(face*(L/2-wall/2),0); add('wall',g+'.party',(px,(y0+top)/2,pz),(D,top-y0,wall),yw+90,on=[g+'.raft'],mat=0,col=(.34,.24,.19),g=g,dist=15); at=lambda a,d:at0(a-face*1.5,d-D/2); grow(at,L-4,-52,top-1,0,yw,15,random.Random(tag),1.3); roof(at,L-3,top,0,D,yw,15,random.Random(tag),9)
-    rs=random.Random(tag+'shop'); fr=lambda a_,d_:at0(a_,-D/2+d_)
+    rs=random.Random(tag+'shop'); fr=lambda a_,d_:at0(a_,-D/2+d_); cz=-face*wall/2; n_=max(2,int((L-wall)/4.6)); wq=(L-wall)/n_; op_=[(cz-(L-wall)/2+q_*wq+.12,cz-(L-wall)/2+(q_+1)*wq-.12) for q_ in range(n_)] if carve(g+'.homes') else []; live(lambda a_,d_:at0(a_,-D/2-5.2+d_),L-1.,-57.95,5.2,14.,yw,15,rs,op_)
     for k_ in range(max(2,int((L-5)/4.6))):                                                                              # shops along its foot, signs out over the terrace
-        a_=-L/2+4.5+k_*4.6; x,z=fr(a_,-.2); dress((x,-55.6,z),(4.2,3.4,.35),yw,8,WOOD,p=(2.1,),dist=15,seed=rs.randrange(99)); x,z=fr(a_,-1.3); dress((x,-53.6,z),(4.,.1,2.2),yw,14,rs.choice(CLOTH),dist=15); x,z=fr(a_,-2.2); glow(x,-54.4,z,rs.choice((GOLD,NEON[0],NEON[1])),6.,15.,15); person(x,-57.4,z,rs)
+        a_=-L/2+4.5+k_*4.6; x,z=fr(a_,-2.2); glow(x,-54.4,z,rs.choice((GOLD,NEON[0],NEON[1])),6.,15.,15); person(x,-57.4,z,rs)
         if k_%2==0: x,z=fr(a_+2.2,-1.1); h=rs.uniform(4,8); dress((x,-51.5+h/2,z),(1.3,h,.22),yw+90,4,rs.choice(NEON),dist=15,seed=rs.randrange(99))
     for f in range(18):                                                                                                   # what is left on its wall once the block is gone: wallpaper, floor by floor
         y=-57.3+(49.3/18)*(f+.5)

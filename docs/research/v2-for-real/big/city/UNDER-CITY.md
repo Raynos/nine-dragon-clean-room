@@ -98,7 +98,41 @@ tester has seen none of this, so nothing here is proved.
   shells. Drawn wall by wall, the block falls.
 - **Taken as firm:** the rock right round each beam's hole.
 
-First picture: `shots/un-red-door.jpg`. It is too clean and too empty.
+### What every street has now
+
+`life.py` dresses every length of street on the cliffs, in every district. The
+same kit runs everywhere; it isn't made for one view.
+
+- **Shops are open rooms** 2.2 m deep, with shelves, a counter, goods on hooks
+  and somebody working. Some have the shutter half down, some are shut, and some
+  are homes with a grille and a red shrine.
+- **On the ground:** food carts, tables, stools, crates, buckets, gas bottles,
+  plants, bicycles, hoses, litter and now and then a cat.
+- **A line to walk,** 1.5 to 2.1 m wide. People keep to its sides.
+- **The floor** changes every few metres, with patches, a barred drain, covers,
+  steps and puddles.
+- **Overhead:** wires, pipes, awnings, washing, cooling boxes, lanterns, and
+  signs at different heights.
+
+The mess is only drawn. The tester counts it as part of the 5 kPa of crowd on
+every deck. A shop front is cut out of the picture of its building, but the
+building is still tested as one whole shell.
+
+**Kang's door** is at the top of five steps, on the street at -58. Straight
+lines from the top step to floor 40 of the New Tower (+121) are clear at all
+seven points tried across the tower. The rest of the upper city was a stand-in
+in that check, so it has to be run again with the real one.
+
+| Picture in `shots/`         | What it shows                          |
+|-----------------------------|----------------------------------------|
+| `un-red-door.jpg`           | a street, from standing height         |
+| `un-red-door-steps.jpg`     | Kang's door and its steps              |
+| `un-sparrow-town.jpg`       | a street at the foot of the wall       |
+| `un-temple-street.jpg`      | a covered street                       |
+| `un-foundry.jpg`            | a hung street, high on the south wall  |
+
+Coffin Row, the quays, the Black Streets, the station and the two markets don't
+have the kit yet.
 
 ### Test results of the first model, kept for the record
 

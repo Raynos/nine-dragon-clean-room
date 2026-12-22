@@ -14,6 +14,8 @@ def rows():
                 f=(k+.5)/n; x=a[0]+(b[0]-a[0])*f; y=a[1]+(b[1]-a[1])*f; sl=abs(math.tan(math.radians(q['tilt']))); dx=abs(b[0]-a[0])/n; out.append(rec(0,(x,y,a[2]),(dx/2+.02,t/2*math.sqrt(1+sl*sl)*.96+dx*sl/2,w/2),0,q['mat'],q['col'],0,sd,q['dist'],()))
             continue
         if q.get('truss'): continue
+        if q.get('draw'):
+            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue
         if q.get('ends3'): (a,b)=q['ends3']; out.append([2,*a,*b,q['size'][1]/2,0,q['mat'],*q['col'],0,sd,q['dist']]+[0]*6); continue
         if q['arch'] and q['kind']!='x': out.append(rec(1,q['c'],[v/2 for v in s],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],q['arch']))
         else: out.append(rec(0,q['c'],[v/2 for v in s],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],q['p']))

@@ -33,3 +33,8 @@ if "grout." not in t:
 # a raw piece with bolt=<rock> is bolted to that rock by a named joint: the tester drops the plain anchor mark on a wall
 t=open("teststand.py").read(); a="out+=[dict(r,**w) for w in q['raw']]; continue"
 if a in t: open("teststand.py","w").write(t.replace(a,"out+=[dict(r,**{k_:v_ for k_,v_ in w.items() if k_!='bolt'}) for w in q['raw']]; J+=[dict(a=w['id'],b=w['bolt'],type='anchor') for w in q['raw'] if w.get('bolt')]; continue"))
+
+# a shell may be drawn with its shop front cut out: only the picture changes, never what is tested
+t=open("scene.py").read(); a="        if q.get('truss'): continue\n"
+if "q.get('draw')" not in t:
+    assert t.count(a)==1; open("scene.py","w").write(t.replace(a,a+"        if q.get('draw'):\n            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue\n"))
