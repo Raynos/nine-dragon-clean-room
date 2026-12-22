@@ -7,6 +7,7 @@ import '../../src/talk/caption.css';
 import * as THREE from 'three/webgpu';
 import { listenToPage, wantsSilence, AudioEngine } from '../../src/audio/engine';
 import { EASE, type EaseId } from '../../src/combat/ease';
+import { picturesCome } from '../../src/look/plain';
 import { headsRest } from '../../src/faces/file';
 import { Input } from '../../src/core/input';
 import { apart } from '../../src/life/shelf';
@@ -60,8 +61,10 @@ const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 const step = (name: string): void => { document.documentElement.dataset.step = name; };
 /** a file that did not come: the page opens once more, if it has not done so already. True: it does */
-const openAgain = (e: unknown): boolean => !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(String(e));
-const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed|network|cannot be decoded/i.test(String(e)) || !navigator.onLine || !!(window as { fileGone?: string }).fileGone) && openAgain(e);
+/** a picture that does not come says so with a bare event, and only its element knows which */
+const why = (e: unknown): string => (e instanceof Event ? `This file did not come: ${(e.target as Partial<HTMLImageElement> | null)?.src ?? 'a picture'}` : String(e));
+const openAgain = (e: unknown): boolean => !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(why(e));
+const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed|network|cannot be decoded|did not come/i.test(why(e)) || !navigator.onLine || !!(window as { fileGone?: string }).fileGone) && openAgain(e);
 /** where he stood in the city when the page was closed */
 interface Stood { place: string; at: { x: number; y: number; z: number }; facing: number }
 /** the same place to stand on, if there is still a floor there and no wall */
@@ -170,8 +173,8 @@ async function boot(): Promise<void> {
     covers++; dark(true); try { await new Promise((r) => setTimeout(r, 400)); if (!gone) await work(); const t = time; while (!gone && time === t) await new Promise((r) => setTimeout(r, 16)); } finally { covers--; if (!gone && !covers) dark(false); }
   };
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
-    const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); shelf?.removeItem('spot'); await f.opens?.(g as Game); /* (the page opened again: where he stood, or the nearest place by it that is good to stand on) */ const last = stood; stood = null; const before = last && last.place === goes.place ? f.rise?.(last.at) ?? footing(g, last) : null; g.put((spot && f.spot?.(spot)) || before || f.mark); game = g; haul.free = true; pays(g);
-    town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: ZONES, places: Object.keys(PLACES), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot), covered }); playing = town.playing;
+    const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); shelf?.removeItem('spot'); step('made'); await f.opens?.(g as Game); step('opened'); /* (the page opened again: where he stood, or the nearest place by it that is good to stand on) */ const last = stood; stood = null; const before = last && last.place === goes.place ? f.rise?.(last.at) ?? footing(g, last) : null; g.put((spot && f.spot?.(spot)) || before || f.mark); game = g; haul.free = true; pays(g);
+    town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, zones: ZONES, places: Object.keys(PLACES), mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot), covered, audio }); playing = town.playing;
     one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ try { words.street(f.street ?? (!f.sounds && visit.quests.done(mission.id) ? mission.after ?? null : null)); } catch (e) { /* (a scene that is not there yet: nobody speaks, and he can walk all the same) */ console.warn('nobody speaks here:', e); } step('free'); cover();
   };
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
@@ -258,7 +261,7 @@ async function boot(): Promise<void> {
     get game() { return game; }, get talking() { return words.talking; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
     paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all'), enters, place: free?.ground.name ?? null, at: where ? shelf?.getItem(STAY) ?? HOME : null }), refits: () => haul.refits(), ease(id) { for (const f of fights) f.ease = EASE[id]; }, saves,
     leave() {
-      if (gone) return; gone = true; saves(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
+      if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) game?.stop(); round.stop();
       for (const e of [...document.body.children]) if (!lasts.has(e) && e.id !== 'first') e.remove(); document.body.classList.remove('over', 'behind', 'watches', 'hurt', 'loading');
     },
@@ -272,4 +275,5 @@ async function boot(): Promise<void> {
   let last = 0; const loop = (at: number): void => { const dt = last ? Math.min(0.1, (at - last) / 1000) : 0; last = at; if (now && !pause.holds()) now.frame(dt); };
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
-boot().catch((e: unknown) => { console.error(e); if (anew(e)) return; step('waits'); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });
+picturesCome();
+boot().catch((e: unknown) => { console.error(e); if (anew(e)) return; step('waits'); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : why(e)}`; wait.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); });
