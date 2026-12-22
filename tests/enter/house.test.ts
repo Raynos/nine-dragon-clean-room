@@ -5,6 +5,8 @@ import { answerOf, faults, G, HOMES, owed, temperOf, type Answer, type Flat, typ
 import { blocked, into, out, route } from '../../src/enter/folk';
 import { House, type Happened, type Him } from '../../src/enter/house';
 import { OWN_IDS } from '../../src/foes/kinds';
+import { Shape } from '../../src/look/parts/shape';
+import { dressRoom } from '../../src/look/things/room';
 import { M } from '../../src/metrics';
 import { THINGS } from '../../src/plan/rooms/things';
 import { things } from '../../src/plan/rooms/sheet';
@@ -60,6 +62,9 @@ describe('the homes, as data', () => {
     expect(faults('dentist', bad)).toEqual(['dentist: nobody has a word for "theft"', 'dentist: "nobody" does not live here', 'dentist: "Hello." is either spoken or done', 'dentist: dentist needs a place to sleep, exactly if they sleep here', 'dentist: there is no seat to offer him']);
   });
   it('lets them live their day in the lane', () => { const all = Object.values(HOMES).flatMap((h) => h.people.map((p) => ({ id: p.id, seed: p.seed, pace: p.pace, late: 0, day: p.day }))); expect(days.faults(all)).toEqual([]); });
+  it('names the room\'s own pieces where the room has them', () => {
+    let n = 0; for (const [id, h] of Object.entries(HOMES)) { const { small } = plotOf(id), { takes } = dressRoom(new Shape(), small.sheet, { windows: small.windows, high: small.high, view: small.view }); for (const x of h.owned) if (x.mark) { n++; const t = takes.find((y) => y.mark === x.mark); expect(t, `${id} has ${x.mark}`).toBeTruthy(); expect(Math.hypot(...x.at.map((v, i) => v - t!.at[i])), `${x.id} is where the room has it`).toBeLessThan(0.05); } } expect(n).toBe(2);
+  });
   it('has a way to every place that does not lead through the furniture', () => {
     /** how far the way goes through things, more than half a metre from where it ends (m) */
     const through = (id: string, h: Home): number => { const boxes = things(plotOf(id).small.sheet.things, THINGS).all.filter((t) => t.high > 0.5); let n = 0;

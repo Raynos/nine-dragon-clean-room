@@ -40,7 +40,7 @@
           "work": { "at": [1.05, 1.9], "face": -90, "seat": 0.45, "pose": "wash" }, "sleep": { "at": [1.15, 4.42], "face": 90, "high": 0.55, "lie": true } }
       ],
       "owned": [
-        { "id": "silk", "name": "the oiled silk umbrella", "look": "umbrella", "at": [1.35, 1.35, 0.45], "worth": 90 },
+        { "id": "silk", "name": "the oiled silk umbrella", "look": "umbrella", "mark": "the oiled silk", "at": [0.7, 2.55, 1.31], "worth": 90 },
         { "id": "rent", "name": "the rent, in a tin", "look": "tin", "at": [2.62, 1.02, 4.05], "worth": 30, "coins": true }
       ],
       "says": [
@@ -114,7 +114,7 @@
           "work": { "at": [0.92, 1.75], "face": -90, "seat": 0.45, "pose": "wash", "by": [0.95, 2.3] }, "sleep": { "at": [1.1, 3.27], "face": 90, "high": 0.55, "lie": true }, "hide": { "at": [2.2, 3.0], "face": 180 } }
       ],
       "owned": [
-        { "id": "ninth", "name": "the ninth radio", "look": "radio", "at": [0.36, 0.78, 1.32], "worth": 60 },
+        { "id": "ninth", "name": "the ninth radio", "look": "radio", "mark": "a dial on the patrol", "at": [0.3, 0.75, 2.11], "worth": 60 },
         { "id": "valves", "name": "a box of valves", "look": "box", "at": [2.6, 0.93, 1.35], "worth": 20 }
       ],
       "says": [

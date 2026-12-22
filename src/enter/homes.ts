@@ -21,7 +21,7 @@ export interface Owner {
   work: Spot; sleep?: Spot; hide?: Spot;
   /** blind: hears within so many metres what others see */ hears?: number;
 }
-export interface Owned { id: string; name: string; /** what it is to look at */ look: string; at: readonly [x: number, y: number, z: number]; worth: number; /** it is money: it goes into his purse */ coins?: boolean }
+export interface Owned { id: string; name: string; /** what it is to look at */ look: string; /** the room's own piece, by its mark (look/things/room.ts: takes): the room leaves it out, and it is drawn by itself */ mark?: string; at: readonly [x: number, y: number, z: number]; worth: number; /** it is money: it goes into his purse */ coins?: boolean }
 export interface Say { on: string; who: string; text: string; /** it is spoken, and needs a voice */ voice?: boolean; /** what somebody does: nobody says it */ deed?: boolean }
 export interface Home {
   name: string; temper: Answer;

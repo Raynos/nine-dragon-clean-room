@@ -33,11 +33,13 @@ const hole = (q: Plot, at: string): Hole | null => { const w = way({ at, to: 'wi
 
 export interface Built { place: Place; solids: BoxCol[]; triangles: number }
 export function build(taken: (home: string, thing: Owned) => boolean, homes: Readonly<Record<string, { owned: readonly Owned[] }>>, hour: number): Built {
+  /** what the room would have drawn itself */ const pieces = new Map<Owned, ReturnType<typeof dressRoom>['takes'][number]>();
   const lane = new Shape(), wet = new Shape(), shapes: Record<string, Shape> = { lane }, stops: Box[] = [], hard: Box[] = [], movers: Mover[] = [], [x0, x1] = ENDS;
   for (const q of PLOTS) {
     const s = (shapes[q.id] = new Shape()), { small, frame } = q;
     s.at([frame.x, 0, frame.z], frame.turn, () => {
-      const d = dressRoom(s, small.sheet, { windows: small.windows, high: small.high, view: small.view });
+      const d = dressRoom(s, small.sheet, { windows: small.windows, high: small.high, view: small.view, without: homes[q.id].owned.flatMap((x) => x.mark ?? []) });
+      for (const x of homes[q.id].owned) { const own = d.takes.find((t) => t.mark === x.mark); if (own) pieces.set(x, own); }
       for (const b of d.solids) { stops.push(moved(frame, b)); hard.push(moved(frame, b)); } for (const b of d.over) hard.push(moved(frame, b));
       for (const { thing: t } of d.placed) hard.push(moved(frame, [[t.x - t.hx, 0, t.z - t.hz], [t.x + t.hx, t.high, t.z + t.hz]]));
       for (const at of small.windows ?? []) { const w = way({ at, to: 'window' })!, a = w.line < .3 ? -.05 : w.line, b = w.line < .3 ? 0 : w.line + .05; hard.push(moved(frame, w.ax === 'x' ? [[a, 0, w.lo], [b, small.high, w.hi]] : [[w.lo, 0, a], [w.hi, small.high, b]])); }
@@ -45,7 +47,7 @@ export function build(taken: (home: string, thing: Owned) => boolean, homes: Rea
       for (const e of small.sheet.doors.slice(1)) { const w = way(e)!; s.at([w.line, 0, (w.lo + w.hi) / 2], 90, () => doorway(s, { seed: 77, open: false, wide: w.hi - w.lo, high: 2.4, thick: .1 })); hard.push(moved(frame, [[w.line - .1, 0, w.lo], [w.line, 2.6, w.hi]])); stops.push(moved(frame, [[w.line - .1, 0, w.lo], [w.line, 2.6, w.hi]])); }
     });
     const lid = moved(frame, [[-.1, small.high, -.1], [q.wide + .1, small.high + .25, q.deep + .1]]); stops.push(lid); hard.push(lid);
-    for (const x of homes[q.id].owned) { const shape = new Shape(), at = out(frame, x.at[0], x.at[2], x.at[1]), here = new THREE.Matrix4().makeRotationY((frame.turn + (q.id === 'radio girl' || q.id === 'umbrella mender' ? 90 : 0)) * Math.PI / 180).setPosition(at.x, at.y, at.z); LOOKS[x.look](shape); movers.push({ shape, at: (_s, m) => { if (taken(q.id, x)) m.makeScale(0, 0, 0); else m.copy(here); } }); }
+    for (const x of homes[q.id].owned) { const shape = new Shape(), own = pieces.get(x), [px, py, pz] = own?.at ?? x.at, at = out(frame, px, pz, py), here = new THREE.Matrix4().makeRotationY((frame.turn + (own ? own.turn : q.id === 'radio girl' || q.id === 'umbrella mender' ? 90 : 0)) * Math.PI / 180).setPosition(at.x, at.y, at.z); if (own) own.draw(shape); else LOOKS[x.look](shape); movers.push({ shape, at: (_s, m) => { if (taken(q.id, x)) m.makeScale(0, 0, 0); else m.copy(here); } }); }
   }
   // the lane's two walls, with a hole for each door and each window on to it
   for (const south of [false, true]) {
