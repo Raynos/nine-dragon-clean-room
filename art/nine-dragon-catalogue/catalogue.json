@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:57:20.716518+00:00",
+  "updated": "2026-12-22T04:58:05.101520+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -18495,10 +18495,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rivermark-pipe-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.concrete-rubble-cluster",
@@ -29324,6 +29327,23 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rivermark Pipe Rack • Pile Forest",
+      "desc": "Existing five-piece pipe salvage stack remastered with worn zinc and oxide, genuinely hollow chamfered mouths, dark interior faces, retained timber cradle and freshly painted bilingual yard mark. Exact standalone donor envelope, three tested mesh tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rivermark-pipe-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rivermark-pipe-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rivermark-pipe-rack-v2-2.webp",
+        "previews/ultra-rivermark-pipe-rack-v2-3.webp",
+        "previews/ultra-rivermark-pipe-rack-v2-4.webp",
+        "previews/ultra-rivermark-pipe-rack-v2-5.webp"
+      ]
+    },
     {
       "name": "Red Weir • Bellwater service catwalk",
       "desc": "Pump Cathedral’s 3.60 m catwalk remastered as an open-grated steel and brass service crossing. Preserves original deck height and mounting datums. Actual Three.js proof shows the original spillway below and a separate two-module seam test. Three runtime tiers; fixture scenery is not included.",
