@@ -610,8 +610,8 @@ for n_,(x,z,yw) in enumerate(near_line(RIVER,11.,-184,-2)):
         rn=random.Random(f'fish{n_}{e}')
         for u in (-3.4,0,3.4): sx,sz=f(u,RIVW+3.6); dress((sx,-185.2,sz),(2.6,1.2,1.4),yw,11,WOOD,dist=10); dress((sx,-182.9,sz),(3.3,.1,2.4),yw,14,rn.choice(((.5,.06,.05),(.1,.2,.28),(.4,.26,.06))),em=.2,dist=10); person(sx,-186,sz+1.2,rn)
 for q,(xa,xb,z) in enumerate(((-55.5,-37.,-160.),(-56.5,-38.,-112.),(-59.,-41.,-82.),(-76.,-55.,-36.))):
-    bed=lambda x_:min(-188.7,min(float(ground(x_+u*.17,z+v*.22)) for u in range(-10,11) for v in range(-10,11))-.1)      # down to the lowest point of the river bed under them: at -188.7 two of the feet hung over water with a quarter and two fifths of their bed
-    fe=[add('foundation',f'd.arc{q}.foot{e_}',(x_,(-186.1+bed(x_))/2,z),(3.4,-186.1-bed(x_),4.4),0,on='rock',col=STONE,g=f'd.arc{q}',dist=10) for e_,x_ in enumerate((xa,xb))]; arcbridge(f'd.arc{q}',(xa,z),(xb,z),-182.2,3.6,3.2,.8,fe,covered=q==1,dist=10)
+    arc_bed=lambda x_:min(-188.7,min(float(ground(x_+u*.17,z+v*.22)) for u in range(-10,11) for v in range(-10,11))-.1)      # down to the lowest point of the river bed under them: at -188.7 two of the feet hung over water with a quarter and two fifths of their bed
+    fe=[add('foundation',f'd.arc{q}.foot{e_}',(x_,(-186.1+arc_bed(x_))/2,z),(3.4,-186.1-arc_bed(x_),4.4),0,on='rock',col=STONE,g=f'd.arc{q}',dist=10) for e_,x_ in enumerate((xa,xb))]; arcbridge(f'd.arc{q}',(xa,z),(xb,z),-182.2,3.6,3.2,.8,fe,covered=q==1,dist=10)
 ROAD=[(45,-196),(45,-168),(49,-142),(48,-112),(51,-84),(60,-56),(71,-24),(80,6),(93,34),(103,62),(98,84),(76,86),(58,96)]
 for x,z in ROAD: PLACED.append((x,z,4.5,-176.5,-160))
 viaduct('d.legs',ROAD,-173.,6.4,dist=10,th=1.8)
