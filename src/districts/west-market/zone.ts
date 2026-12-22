@@ -5,6 +5,7 @@ import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
+import { finds } from './finds';
 import { ROAD } from './where';
 
 const TOLL = 'west-market.toll', LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
@@ -35,7 +36,7 @@ export const zone: Ground = {
     { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 90, mark: at(beat, 0, 0), walks: { by: BY, pace: 1.25, notices: 7.5 }, box: { min: { x: -211, y: ROAD - 1.5, z: 45 }, max: { x: -192.5, y: ROAD + 2.5, z: 81 } },
       bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(beat, 0, 0), facing: NORTH }, p('baton', -1.4, 1.6), p('baton', 1.2, 1.9)]] },
   ],
-  rares: [],
+  rares: [], finds,
   jobs: [
     { id: 'west-market.free-bridge', name: 'Nobody pays here', text: 'Beat the gang at the bridge', of: 3, counts: from(TOLL), at: at(toll, 0, 0) },
     { id: 'west-market.whole-loads', name: 'Hands off the loads', text: 'Beat the men who empty them', of: 3, counts: from(LOADS), at: at(loads, 0, 0) },

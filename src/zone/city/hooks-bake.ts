@@ -3,7 +3,7 @@
 // A district adds some or takes some away in its own file, src/districts/<id>/hooks.ts.
 import places from '../../../pages/city/places.json';
 import { builtCity, type Packed } from '../../page/city-file';
-import { rowOf, type Hook, type Row } from '../hooks';
+import { hookOf, rowOf, type Hook, type Row } from '../hooks';
 import { CARDS, type Box } from './district';
 import { undress } from './undress';
 
@@ -56,13 +56,13 @@ function iron(all: Solids, b: Block, side: number, along: number): Omit<Hook, 'i
   if (from < 3) return null; const n = (v: number): number => Math.round(v * 100) / 100; return { at: [n(x), n(y), n(z)], turn: Math.round(Math.atan2(-ox, -oz) * 180 / Math.PI), floor: n(top), in: n(back + out) };
 }
 /** all of them inside these boxes, the largest tops first, none too near to another at about its height */
-export function findHooks(blocks: readonly Block[], boxes: readonly Box[], more: readonly Block[] = []): Hook[] {
+export function findHooks(blocks: readonly Block[], boxes: readonly Box[], more: readonly Block[] = [], /** there already */ had: readonly Hook[] = []): Hook[] {
   const all = new Solids([...blocks, ...more]), out: Hook[] = [], { every, apart, least } = RULE, tops = blocks.filter((b) => Math.min(b.hx, b.hz) * 2 >= least && within(b.x, Math.min(b.y + b.hy, 1e4), b.z, boxes) && (!b.rot || Math.hypot(b.rot.x, b.rot.z) < 0.01)).sort((a, b) => b.hx * b.hz - a.hx * a.hz || a.x - b.x || a.z - b.z || a.y - b.y);
   for (const b of tops) for (let side = 0; side < 4; side++) {
     const long = 2 * (side % 2 ? b.hx : b.hz), n = Math.max(1, Math.round(long / every)); if (long < 1.6) continue;
     for (let i = 0; i < n; i++) { const mid = ((i + 0.5) / n - 0.5) * long; for (const shift of [0, 1.5, -1.5, 3, -3]) {
       const q = mid + shift; if (Math.abs(q) > long / 2 - 0.7) continue; const h = iron(all, b, side, q); if (!h || !within(h.at[0], h.floor, h.at[2], boxes) || !within(h.at[0] + Math.sin(h.turn * Math.PI / 180) * h.in!, h.floor + 0.1, h.at[2] + Math.cos(h.turn * Math.PI / 180) * h.in!, boxes)) continue;
-      if (!out.some((o) => Math.hypot(o.at[0] - h.at[0], (o.at[1] - h.at[1]) * 2.2, o.at[2] - h.at[2]) < apart)) out.push({ id: `${out.length}`, ...h }); break;
+      if (![...had, ...out].some((o) => Math.hypot(o.at[0] - h.at[0], (o.at[1] - h.at[1]) * 2.2, o.at[2] - h.at[2]) < apart)) out.push({ id: `${out.length}`, ...h }); break;
     } }
   }
   return out;
@@ -70,6 +70,6 @@ export function findHooks(blocks: readonly Block[], boxes: readonly Box[], more:
 /** those of every district that has a card, only where he may walk there */
 export function bakeHooks(file: Packed): { rows: Row[]; each: Record<string, number> } {
   undress(file); const { solids } = builtCity(file, places).geo, rows: Row[] = [], each: Record<string, number> = {};
-  for (const { id, walk, box } of CARDS) { const found = findHooks(solids, walk ?? [box]); each[id] = found.length; rows.push(...found.map(rowOf)); }
+  for (const { id, walk, box } of CARDS) { const found = findHooks(solids, walk ?? [box], [], rows.map(hookOf)); each[id] = found.length; rows.push(...found.map(rowOf)); }
   return { rows, each };
 }
