@@ -96,18 +96,20 @@ export async function answered(url, seconds = 180) {
   try { const r = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000) }); await r.text(); return r.ok; } catch { return false; }
 }
 
+/** the port a Chrome chose for itself, from the file it writes into its folder; 0 while there is none */
+export const portOf = (file) => { try { return Number(readFileSync(file, 'utf8').split('\n')[0]) || 0; } catch { return 0; } };
 const KEYS = { Enter: 13, Escape: 27, Space: 32, Tab: 9, ShiftLeft: 16, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
 /** One Chrome of its own, spoken to directly: the words are agent-browser's, but each of those was a program of its own and took 1 to 3 s on a full
  *  Mac, ten times a still. Its folder stays, so what was made of the shaders is there the next time. Started at the first word after a `close`. */
 async function browser(n = 0) {
-  let chrome = null, ws = null, tab = null, id = 0, load = null; const PORT = (process.env.STILLS_DIR ? 47980 : 47990) + n; const open = new Map(), wrong = [];
+  let chrome = null, ws = null, tab = null, id = 0, load = null, port = 0; const open = new Map(), wrong = [];
   const end = () => { try { chrome?.kill(); } catch { /* gone */ } chrome = ws = null; for (const no of open.values()) no({ error: { message: 'the browser ended' } }); open.clear(); };
   process.on('exit', end);
   const send = (method, params = {}, ms = 100_000) => new Promise((yes, no) => { const n = ++id, late = setTimeout(() => { open.delete(n); no(new Error(`${method}: no answer after ${ms / 1000} s`)); }, ms); open.set(n, (d) => { clearTimeout(late); if (d.error) no(new Error(d.error.message)); else yes(d.result); }); ws.send(JSON.stringify({ id: n, method, params })); });
   const start = async () => {
-    const dir = join(folder, `chrome${n || ''}`), port = PORT; rmSync(join(dir, 'SingletonLock'), { force: true });
-    chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
-    let page = null; for (let i = 0; i < 150 && !page; i++) { await pause(.2); page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); } if (!page) { end(); throw new Error('Chrome did not start'); }
+    const dir = join(folder, `chrome${n || ''}`), said = join(dir, 'DevToolsActivePort'); port = 0; for (const old of [said, join(dir, 'SingletonLock')]) rmSync(old, { force: true });
+    chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0' /* (a free one of its own choice, written into its folder: a helper's run once took hold of the fixed one) */, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--hide-scrollbars', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
+    let page = null; for (let i = 0; i < 150 && !page; i++) { await pause(.2); port = portOf(said); if (port) page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); } if (!page) { end(); throw new Error('Chrome did not start'); }
     await speak(page);
   };
   /** the tab it speaks to */ const speak = async (page) => {
@@ -127,7 +129,7 @@ async function browser(n = 0) {
     async errors(clear) { const said = wrong.join('\n'); if (clear) wrong.length = 0; return said; },
   };
   /** a new empty tab instead of the one just used: what that held goes back, on the graphics chip too */
-  const fresh = async () => { if (!ws) return; const was = tab, old = ws, page = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json(); await speak(page); old.close(); await fetch(`http://127.0.0.1:${PORT}/json/close/${was}`).catch(() => 0); };
+  const fresh = async () => { if (!ws) return; const was = tab, old = ws, page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json(); await speak(page); old.close(); await fetch(`http://127.0.0.1:${port}/json/close/${was}`).catch(() => 0); };
   return async (what, ...how) => { if (what === 'fresh') { try { await fresh(); } catch { end(); } return ''; } if (what === 'close') { end(); await pause(.5); return ''; } if (!ws) await start(); return DO[what](...how); };
 }
 

@@ -1,9 +1,12 @@
 // One run that takes everybody's stills (tools/stills.mjs): what is asked for, and who shares an opening of the page.
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, follows, helps, home, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, follows, helps, home, portOf, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -56,3 +59,6 @@ test('goes on in the open page only for the same helper and city page, and only 
     follows({ ...last, ok: false }, of('/one/?city=city', put)), follows({ ...last, url: addressOf('/one/?m=5') }, of('/one/?m=5', put))]).toEqual([true, false, false, false, false, false, false]);
 });
 test('can ask whose page server is running, which every run does first', async () => { expect(typeof (await home())).toBe('string'); });
+test('reads the port its browser chose for itself', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'nd-port-')), 'DevToolsActivePort'); expect(portOf(file)).toBe(0); writeFileSync(file, '51234\n/devtools/browser/x'); expect(portOf(file)).toBe(51234);
+});
