@@ -1,0 +1,29 @@
+// What stands in a street because of what this hero did. It is worked out from his story and never saved, so after a
+// reload it is the same street. While he looks on, a place keeps its old face until he has gone.
+import type { Facts } from './goals';
+import { AWAY, type Quests } from './quests';
+
+export class Streets {
+  private readonly shown = new Map<string, readonly string[]>();
+  private ears: ((at: string, shows: readonly string[]) => void)[] = [];
+  /** as he finds the city when he comes in */
+  constructor(private readonly quests: Quests) { for (const at of this.places()) this.shown.set(at, this.due(at).shows); }
+  onChange(f: (at: string, shows: readonly string[]) => void): void { this.ears.push(f); }
+
+  places(): string[] { return [...new Set(this.quests.book.quests.flatMap((q) => (q.street ?? []).map((s) => s.at)))]; }
+  /** what his story says should stand there */
+  private due(at: string): { shows: readonly string[]; now: boolean } {
+    const looks = this.quests.book.quests.flatMap((q) => (q.street ?? []).filter((s) => s.at === at).flatMap((s) => s.looks.find((l) => this.quests.holds(l.when)) ?? []));
+    return { shows: [...new Set(looks.flatMap((l) => l.shows))].sort(), now: looks.some((l) => l.now) };
+  }
+  /** what stands there now */
+  at(place: string): readonly string[] { return this.shown.get(place) ?? []; }
+  tick(f: Pick<Facts, 'near'>): void {
+    for (const at of this.places()) {
+      const { shows, now } = this.due(at);
+      if (shows.join() === this.at(at).join() || (!now && f.near(at, AWAY, AWAY))) continue;
+      this.shown.set(at, shows);
+      for (const ear of this.ears) ear(at, shows);
+    }
+  }
+}

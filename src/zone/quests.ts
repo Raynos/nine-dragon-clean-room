@@ -1,0 +1,176 @@
+// The quest engine: which quests are open, which step each is at, and what was chosen. It is told facts once a tick
+// and answers with events. It never touches the world, the screen or a save file, and it knows no quest by name.
+import type { Book } from './book';
+import type { Facts } from './goals';
+import { optionsOf, type Quest, type Step } from './quest';
+import { holds, type Known, type When } from './when';
+
+/** one hero's story: part of "my version of the city" */
+export interface StorySave {
+  /** quests begun: the step each is at */
+  on: Record<string, string>;
+  /** in the order they ended */
+  over: { id: string; how: 'done' | 'late' }[];
+  /** steps done, for each quest, in order. A step left out is not here */
+  past: Record<string, string[]>;
+  /** "quest/choice": option */
+  chose: Record<string, string>;
+  flags: string[];
+  carry: string[];
+  /** the one on the screen */
+  tracked: string | null;
+}
+export const newStory = (): StorySave => ({ on: {}, over: [], past: {}, chose: {}, flags: [], carry: [], tracked: null });
+
+export type QuestEvent =
+  | { type: 'begun'; quest: Quest }
+  | { type: 'step'; quest: Quest; step: Step }
+  | { type: 'step_done'; quest: Quest; step: Step }
+  | { type: 'chosen'; quest: Quest; step: Step; option: string }
+  | { type: 'over'; quest: Quest; how: 'done' | 'late' };
+
+/** a hero this near keeps an undecided story, and an old street, as they are (m) */
+export const AWAY = 45;
+
+export class Quests implements Known {
+  private ears: ((e: QuestEvent) => void)[] = [];
+  private readonly memo = new Map<string, { t: number }>();
+  private hero = 1;
+
+  constructor(readonly book: Book, readonly save: StorySave = newStory()) {}
+  onEvent(f: (e: QuestEvent) => void): void { this.ears.push(f); }
+  private emit(e: QuestEvent): void { for (const f of this.ears) f(e); }
+
+  // ---------------------------------------------------------------- what is known
+  private how(id: string): string | null { return this.save.over.find((o) => o.id === id)?.how ?? null; }
+  done(id: string): boolean { return this.how(id) === 'done'; }
+  on(id: string): boolean { return id in this.save.on && !!this.book.get(id); }
+  past(id: string, step: string): boolean { return !!this.save.past[id]?.includes(step); }
+  chose(id: string, choice: string): string | null { return this.save.chose[`${id}/${choice}`] ?? null; }
+  late(id: string): boolean {
+    const q = this.book.get(id);
+    return this.how(id) === 'late' || (!!q && !this.on(id) && !this.done(id) && this.tooLate(q));
+  }
+  level(): number { return this.hero; }
+  flag(name: string): boolean { return this.save.flags.includes(name); }
+  raise(name: string): void { if (!this.flag(name)) this.save.flags.push(name); }
+  holds(w: When | undefined): boolean { return holds(w, this); }
+
+  private tooLate(q: Quest): boolean { return !!q.until && q.until !== 'never' && this.holds(q.until); }
+  /** no choice lies ahead: from here it plays to its end, however late */
+  private decided(q: Quest): boolean {
+    const here = q.steps.findIndex((s) => s.id === this.save.on[q.id]);
+    return q.steps.slice(here).every((s) => s.goal.do !== 'choose' || !this.holds(s.only));
+  }
+
+  /** may it begin now? */
+  open(q: Quest): boolean { return !this.on(q.id) && !this.how(q.id) && this.holds(q.opens) && !this.tooLate(q); }
+  /** the ones that wait to be found */
+  offers(): Quest[] { return this.book.quests.filter((q) => q.kind !== 'main' && this.open(q)); }
+  step(id: string): Step | null { return this.book.get(id)?.steps.find((s) => s.id === this.save.on[id]) ?? null; }
+  /** begun, and not waiting for a later stage */
+  live(): { quest: Quest; step: Step }[] {
+    return Object.keys(this.save.on).flatMap((id) => { const quest = this.book.get(id), step = this.step(id); return quest && step && this.holds(step.waits) ? [{ quest, step }] : []; });
+  }
+  /** what the screen shows: the one picked, else the main line */
+  tracked(): { quest: Quest; step: Step } | null {
+    const live = this.live();
+    return live.find((l) => l.quest.id === this.save.tracked) ?? live.find((l) => l.quest.kind === 'main') ?? live[0] ?? null;
+  }
+  track(id: string | null): void { this.save.tracked = id; }
+
+  // ---------------------------------------------------------------- moving on
+  start(id: string): boolean {
+    const q = this.book.get(id);
+    if (!q || !this.open(q)) return false;
+    this.save.past[id] = [];
+    this.emit({ type: 'begun', quest: q });
+    this.reach(q, 0);
+    return true;
+  }
+  /** the first step from the nth that is not left out; none: it is over */
+  private reach(q: Quest, n: number): void {
+    const next = q.steps.slice(n).find((s) => this.holds(s.only));
+    this.memo.delete(q.id);
+    if (!next) return this.end(q, 'done');
+    this.save.on[q.id] = next.id;
+    this.emit({ type: 'step', quest: q, step: next });
+  }
+  private end(q: Quest, how: 'done' | 'late'): void {
+    delete this.save.on[q.id];
+    this.save.over.push({ id: q.id, how });
+    if (this.save.tracked === q.id) this.save.tracked = null;
+    // (nothing of a story that came to nothing stays in his hands)
+    if (how === 'late') this.save.carry = this.save.carry.filter((x) => !q.steps.some((s) => s.gives === x));
+    this.emit({ type: 'over', quest: q, how });
+  }
+  private finish(q: Quest, s: Step): void {
+    const { save } = this;
+    (save.past[q.id] ??= []).push(s.id);
+    for (const f of s.flags ?? []) this.raise(f);
+    if (s.gives && !save.carry.includes(s.gives)) save.carry.push(s.gives);
+    if (s.takes) save.carry = save.carry.filter((x) => x !== s.takes);
+    this.emit({ type: 'step_done', quest: q, step: s });
+    this.reach(q, q.steps.indexOf(s) + 1);
+  }
+  private now(id: string, step: string): { quest: Quest; step: Step } | null { return this.live().find((l) => l.quest.id === id && l.step.id === step) ?? null; }
+
+  /** the game says that step was done: a talk heard, a thing used, a scene over. False: it was not that step's turn */
+  did(id: string, step: string): boolean {
+    const l = this.now(id, step);
+    if (!l || l.step.goal.do === 'choose' || this.book.goals.get(l.step.goal.do)?.holds) return false;
+    this.finish(l.quest, l.step);
+    return true;
+  }
+  /** a choice is made once, and kept for good */
+  choose(id: string, step: string, option: string): boolean {
+    const l = this.now(id, step);
+    if (!l || !optionsOf(l.step).some((o) => o.id === option)) return false;
+    this.save.chose[`${id}/${step}`] = option;
+    this.emit({ type: 'chosen', quest: l.quest, step: l.step, option });
+    this.finish(l.quest, l.step);
+    return true;
+  }
+  /** once a tick: the main line begins by itself, what is plainly true is done, and what is too late closes */
+  tick(f: Facts): void {
+    this.hero = f.level;
+    for (const q of this.book.quests) if (q.kind === 'main' && this.open(q)) this.start(q.id);
+    for (const { quest, step } of this.live()) {
+      const memo = this.memo.get(quest.id) ?? { t: 0 };
+      this.memo.set(quest.id, memo);
+      if (this.book.goals.get(step.goal.do)?.holds?.(step.goal, f, memo)) this.finish(quest, step);
+    }
+    // not while he stands in it: a stage that has begun waits for him to go
+    for (const id of Object.keys(this.save.on)) {
+      const q = this.book.get(id);
+      if (q && this.tooLate(q) && !this.decided(q) && !f.near(q.place, AWAY, AWAY)) this.end(q, 'late');
+    }
+  }
+}
+
+type Bag = Record<string, unknown>;
+const bag = (x: unknown): Bag => (x && typeof x === 'object' && !Array.isArray(x) ? x as Bag : {});
+const strings = (x: unknown): string[] => [...new Set(Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string') : [])];
+
+/** What was kept, as far as it can be true. A quest that has gone from the book is kept untouched: its file may come
+ *  back. A step that has gone puts the hero at the first one after what he has done. */
+export function readStory(raw: unknown, book: Book): StorySave {
+  const o = bag(raw), out = newStory();
+  for (const x of Array.isArray(o.over) ? o.over.map(bag) : []) {
+    if (typeof x.id === 'string' && (x.how === 'done' || x.how === 'late') && !out.over.some((y) => y.id === x.id)) out.over.push({ id: x.id, how: x.how });
+  }
+  for (const [id, steps] of Object.entries(bag(o.past))) out.past[id] = strings(steps);
+  for (const [key, option] of Object.entries(bag(o.chose))) if (typeof option === 'string') out.chose[key] = option;
+  out.flags = strings(o.flags);
+  out.carry = strings(o.carry);
+  out.tracked = typeof o.tracked === 'string' ? o.tracked : null;
+  for (const [id, step] of Object.entries(bag(o.on))) {
+    if (typeof step !== 'string' || out.over.some((y) => y.id === id)) continue;
+    const q = book.get(id);
+    if (!q || q.steps.some((s) => s.id === step)) { out.on[id] = step; continue; }
+    const last = Math.max(-1, ...(out.past[id] ?? []).map((p) => q.steps.findIndex((s) => s.id === p)));
+    const next = q.steps.slice(last + 1).find((s) => holds(s.only, new Quests(book, out)));
+    if (next) out.on[id] = next.id; else out.over.push({ id, how: 'done' });
+  }
+  return out;
+}
