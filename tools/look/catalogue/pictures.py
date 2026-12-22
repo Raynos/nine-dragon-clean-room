@@ -1,7 +1,8 @@
 """The pictures of catalogue props, for make.mjs.
   python3 -I pictures.py out <folder> <glb>...     every picture inside each glb, as raw RGBA: <folder>/<glb's number>-<picture's number>.rgba
   python3 -I pictures.py words <picture.rgba> <json>  other words on a sign: {"clear": [l,t,r,b], "like": [l,t,r,b]} covers them with a clean part
-                                                   of the same picture; {"write", "at": [x,y], "high", "colour", "gap"} writes. In parts of the picture
+                                                   of the same picture; {"write", "at": [x,y], "high", "colour", "gap"} writes, about that
+                                                   middle or, with "left", from there on. In parts of the picture
   python3 -I pictures.py in <raw> <wide> <high> <file.webp> [quality]"""
 import json, os, struct, sys
 from io import BytesIO
@@ -38,7 +39,7 @@ elif sys.argv[1] == 'words':
             song = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/look/letters/song.woff2')
             font, gap = ImageFont.truetype(song, round(o['high'] * h)), o.get('gap', 0) * o['high'] * h
             wide = sum(font.getlength(c) + gap for c in o['write']) - gap
-            x, y, draw = o['at'][0] * w - wide / 2, o['at'][1] * h, ImageDraw.Draw(p)
+            x, y, draw = o['at'][0] * w - (0 if o.get('left') else wide / 2), o['at'][1] * h, ImageDraw.Draw(p)
             for c in o['write']:
                 if c != ' ' and font.getmask(c).getbbox() is None:
                     raise SystemExit(f'the song letters have no {c}')
