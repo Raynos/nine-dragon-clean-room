@@ -3,6 +3,7 @@
 // Nothing stands in the free way (tests/look/by-hand.test.ts holds that), and what is large stops feet and light.
 import * as THREE from 'three/webgpu';
 import { PROPS, openProps, type PropName, type Props } from '../catalogue/catalogue';
+import { LANE_PROPS, openLane, type LaneName } from '../catalogue/lane';
 import { HOMES, STREET, THEATRE, openHomes, openStreet, openTheatre, type HomesName, type StreetName, type TheatreName } from '../catalogue/red-door';
 import { Green } from '../green/green';
 import type { Block } from '../kit/block';
@@ -13,10 +14,10 @@ import { ALONG, LANE, LANE_TURN, TERRACE, inLane, spot } from './where';
 
 type V3 = readonly [number, number, number];
 /** `turn` in degrees: 0 faces +z, 90 faces +x. `small`: it hangs, lies on something or is thin, and nothing stops at it */
-export type HandName = StreetName | TheatreName | HomesName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
+export type HandName = LaneName | StreetName | TheatreName | HomesName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
 /** `deck`: the piece of ground it stands on may break away (mission 6): it is in a group of that name, which can be left out or fall */
 export interface Placed { name: HandName; at: V3; turn: number; small?: boolean; deck?: string }
-export const sizeOf = (name: HandName): readonly [number, number, number] => ((STREET as Record<string, { size: number[] }>)[name] ?? (THEATRE as Record<string, { size: number[] }>)[name] ?? (HOMES as Record<string, { size: number[] }>)[name] ?? PROPS[name as PropName]).size as [number, number, number];
+export const sizeOf = (name: HandName): readonly [number, number, number] => ((STREET as Record<string, { size: number[] }>)[name] ?? (THEATRE as Record<string, { size: number[] }>)[name] ?? (HOMES as Record<string, { size: number[] }>)[name] ?? (LANE_PROPS as Record<string, { size: readonly number[] }>)[name] ?? PROPS[name as PropName]).size as [number, number, number];
 /** things along a walkway that runs in x: which, at what x, on which side, how far in from that side's rail, turned off the view inwards (degrees), how high over the boards */
 const walk = (y: number, rails: readonly [number, number], list: readonly (readonly [HandName, number, 1 | -1, number, number?, number?])[]): Placed[] => list.map(([name, x, side, off, turn = 0, up]) => ({ name, at: [x, y + (up ?? 0), side > 0 ? rails[0] - off : rails[1] + off], turn: (side > 0 ? 180 : 0) + turn, small: up !== undefined || name === 'wood-stool' || name === 'folding-chair' || name === 'stool' }));
 /** pots of green along its rails, close together as people put them who have no garden */
@@ -27,11 +28,19 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
   // mission 3's stair, from its foot: he starts at z 41 and looks up towards z 0
   'stair-street': [
     // the barber's, on the left
-    { name: 'barber-pole', at: [-WALL + .02, FOOT + 1.5, 34.2], turn: 90, small: true },
+    { name: 'barber-pole', at: [-WALL + .02, FOOT + 1.5, 34.95], turn: 90, small: true },
     // tonight's plays: a stand at the foot of the steps, and bills beside the doors
     { name: 'poster-stand', at: [-WALL + .28, FOOT, 29.1], turn: 84 }, { name: 'opera-poster', at: [WALL - .02, FOOT + 1.15, 38.3], turn: -90, small: true }, { name: 'opera-poster', at: [WALL - .02, FOOT + 1.2, 33.4], turn: -90, small: true }, { name: 'opera-poster', at: [-WALL + .02, FOOT + 1.15, 44.6], turn: 90, small: true },
     // behind him, where the way ends: somebody's table with the tea still on it, and their washing
-    { name: 'round-table', at: [2.75, FOOT, 45.5], turn: 20 }, { name: 'teapot', at: [2.62, FOOT + .798, 45.42], turn: -40, small: true }, { name: 'carved-stool', at: [1.95, FOOT, 46.05], turn: 35, small: true }, { name: 'carved-stool', at: [3.55, FOOT, 44.85], turn: -20, small: true }, { name: 'washing-line', at: [-2.7, FOOT, 46.4], turn: 4 },
+    { name: 'round-table', at: [-1.75, FOOT, 45.95], turn: 20 }, { name: 'teapot', at: [-1.88, FOOT + .798, 45.87], turn: -40, small: true }, { name: 'carved-stool', at: [-2.55, FOOT, 45.6], turn: 35, small: true }, { name: 'carved-stool', at: [-1.9, FOOT, 46.65], turn: -20, small: true }, { name: 'washing-line', at: [-3.2, FOOT, 46.4], turn: 4 },
+    // three whole shops in gaps of the walls: noodles, provisions, and the post at the lower end
+    { name: 'noodle-front', at: [-WALL - .72, FOOT, 32.9], turn: 90 }, { name: 'provisions-front', at: [-WALL - .72, FOOT, 39.9], turn: 90 }, { name: 'post-front', at: [2.3, FOOT, 47.72], turn: 180 },
+    { name: 'camellia-pot', at: [WALL - .5, FOOT, 39.4], turn: 40 }, { name: 'tricycle', at: [WALL - .55, FOOT, 37.2], turn: 92 },
+    { name: 'bicycle', at: [-WALL + .34, FOOT, 45], turn: 90 }, { name: 'wheel-sign', at: [-WALL + .02, FOOT + 2.65, 45.55], turn: 90, small: true }, { name: 'meter', at: [WALL - .02, FOOT + 1.5, 38.35], turn: -90, small: true },
+    // a stall by the wall of the landing, shut for the rain, and what was left at the foot of the wall across from it
+    { name: 'stall', at: [-WALL + .5, -5.1, 19.45], turn: 90 }, { name: 'meter', at: [-WALL + .02, -5.1 + 1.45, 18.2], turn: 90, small: true }, { name: 'freight-crate', at: [WALL - .3, -5.1, 20], turn: -84, small: true }, { name: 'baskets', at: [WALL - .3, -5.1 + .41, 20], turn: -70, small: true },
+    // the red door's two guardians, an altar on the left of its landing and the letter boxes of the houses on the right
+    { name: 'guardian', at: [-3.3, 0, .95], turn: 12 }, { name: 'guardian', at: [3.3, 0, .95], turn: -12 }, { name: 'altar', at: [-WALL + .24, 0, 2.45], turn: 90 }, { name: 'letter-boxes', at: [WALL - .02, 1.15, 2.5], turn: -90, small: true },
   ],
   // the dark street: what they had in their hands when they went, and what was on the table
   [DARK_STREET.id]: ([
@@ -90,7 +99,7 @@ export async function handMesh(plan: string): Promise<THREE.Group | null> {
     const mine = list.filter((q) => q.name in facts); if (!mine.length) return; const props = await open() as Props<string>;
     for (const deck of new Set(mine.map((q) => q.deck ?? ''))) { const g = new Green(); for (const q of mine) if ((q.deck ?? '') === deck) g.at(q.at, q.turn, () => { props.put(g, q.name); }); const m = props.mesh(g); m.name = 'ByHand'; if (deck) { const own = new THREE.Group(); own.name = `on ${deck}`; own.add(m); all.add(own); } else all.add(m); }
   };
-  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(HOMES, openHomes), from(PROPS, openProps)]); return all;
+  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(HOMES, openHomes), from(LANE_PROPS, openLane), from(PROPS, openProps)]); return all;
 }
 /** The same for whoever can't wait */
 export function byHand(plan: string): THREE.Group { const g = new THREE.Group(); g.name = 'ByHand'; void handMesh(plan).then((m) => { if (m) g.add(m); }); return g; }

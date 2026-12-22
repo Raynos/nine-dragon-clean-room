@@ -131,15 +131,20 @@ function over(a: Vec, b: Vec, { side, high, look, aspect }: { side: number; high
 }
 
 // ---------------------------------------------------------------- the street
-interface Stands { x: number; z: number; pose: Pose; holds: readonly Thing[]; who: StreetVoiceId; child: boolean }
+interface Stands { x: number; z: number; pose: Pose; holds: readonly Thing[]; who: StreetVoiceId; child: boolean; /** whom he talks to: he stands turned half to them, half to the door */ to?: { x: number; z: number } }
 const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
-/** along both walls of the upper flight, and nobody in the middle: they know what happens to people up there */
-const ROW: readonly Stands[] = Array.from({ length: 22 }, (_, i) => { const side = i % 2 ? 1 : -1, z = 4 + Math.floor(i / 2) * 0.86 + 0.3 * hash2(i, 2), k = hash2(i, 7); return { x: side * (2.45 + 0.95 * hash2(i, 3)), z, pose: k < 0.72 ? 'umbrella' : k < 0.86 ? 'fold' : 'talk', holds: k < 0.72 ? ['umbrella'] : [], who: VOICES[i % VOICES.length], child: i % 11 === 6 }; });
+/** On the upper flight, along both walls, and nobody in the middle: they know what happens to people up there. They stand as people wait: by twos and threes under one
+ *  umbrella or close about it, somebody alone against the wall, and steps with nobody. [x, z, pose, whom he turns to (his place in the list), a child] */
+const WAIT: readonly (readonly [number, number, Pose, number?, true?])[] = [
+  [-3.5, 4.1, 'umbrella', 1], [-2.75, 4.65, 'listen', 0], [-3.55, 5.35, 'fold', 0], [-3.85, 7.9, 'pockets'], [-3.2, 9.35, 'umbrella', 5], [-3.75, 10.1, 'talk', 4], [-2.65, 10.2, 'umbrella', 5, true], [-3.8, 12.3, 'umbrella'], [-3.0, 12.95, 'phone'],
+  [3.7, 3.9, 'fold'], [3.1, 5.7, 'umbrella', 11], [3.75, 6.35, 'talk', 10], [2.7, 6.75, 'hip', 11], [3.85, 8.6, 'cup'], [3.3, 9.9, 'umbrella'], [3.8, 11.35, 'listen', 16], [3.05, 11.7, 'umbrella', 15], [2.6, 12.75, 'pockets', 16, true], [3.7, 13.1, 'umbrella'],
+];
+const ROW: readonly Stands[] = WAIT.map(([x, z, pose, to, child], i) => ({ x, z, pose, holds: pose === 'umbrella' ? ['umbrella'] : [], who: VOICES[i % VOICES.length], child: !!child, to: to === undefined ? undefined : { x: WAIT[to]![0], z: WAIT[to]![1] } }));
 class One implements Live {
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; pose: Pose | null; holds: readonly Thing[]; own: RGB;
   constructor(i: number, s: Stands) {
     this.who = { id: `stair/${i}`, role: 'watcher', kind: s.child ? 'child' : undefined, voice: s.who, seed: 1210 + i * 17, pace: 0, stops: [], walks: [] };
-    this.pos = { x: s.x, y: groundAt(s.z), z: s.z }; this.facing = Math.atan2(-s.x, -1.2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
+    this.pos = { x: s.x, y: groundAt(s.z), z: s.z }; const n = s.to ? Math.hypot(s.to.x - s.x, s.to.z - s.z) || 1 : 1; this.facing = s.to ? Math.atan2((s.to.x - s.x) / n - s.x * 0.1, (s.to.z - s.z) / n - 0.35) : Math.atan2(-s.x * (0.5 + hash2(i, 9)), -1.2 - hash2(i, 4) * 2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
   }
 }
 export interface Street extends Extra { /** the queue goes in; or they are all there again */ gone(yes: boolean): void }
@@ -157,7 +162,7 @@ export function street(game: Game): Promise<Street> {
     };
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },
-      tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) p.look = hash2(i, 5) < 0.75 ? him : { x: 0, y: 1.2, z: 0.6 }; },
+      tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = ROW[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: groundAt(to.z) + 1.5, z: to.z } : { x: 0, y: 1.2, z: 0.6 }; } },
       draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : seen(), null); },
       nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
       stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); },

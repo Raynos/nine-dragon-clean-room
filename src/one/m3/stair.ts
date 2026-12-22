@@ -44,6 +44,8 @@ const W = 4.4, { upper, middle, lower, foot, shelf } = STAIR;
 const house = (id: string, side: -1 | 1, z0: number, z1: number, y0: number, y1: number, top: number, ground: Front['ground'], doors: Front['doors'] = []): Front =>
   side < 0 ? { id, left: [-W, z1], right: [-W, z0], foot: [y1, y0], top, deep: 7, doors, ground } : { id, left: [W, z0], right: [W, z1], foot: [y0, y1], top, deep: 7, doors, ground };
 const shut = (id: string, at: number, y: number) => ({ id, at, y, wide: 1.2, high: 2.5, open: false });
+/** a hole for one of the catalogue's whole shop fronts, which has its own room behind the glass (by-hand.ts puts it there) */
+const whole = (id: string, at: number, wide: number, high: number) => ({ id, at, y: foot.y, wide, high, open: false, through: true });
 export const PLAN: StreetPlan = {
   id: 'stair-street', seed: 31,
   way: [{ at: [0, foot.y, 45.6], free: 2 }, { at: [0, foot.y, 43.4], free: 7.6 }, { at: [0, foot.y, foot.z], free: 7.6, steps: lower.n }, { at: [0, middle.y, middle.to], free: 7.6 }, { at: [0, middle.y, middle.z], free: 7.6, steps: upper.n }, { at: [0, 0, shelf], free: 7.6 }, { at: [0, 0, 1], free: 1.8 }],
@@ -56,9 +58,9 @@ export const PLAN: StreetPlan = {
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
     house('w3', -1, middle.z, middle.to, middle.y, middle.y, 5.2, 'homes', [shut('the emptied house', 3.4, middle.y)]), house('e3', 1, middle.z, middle.to, middle.y, middle.y, 3.8, 'shops', [shut('e3 door', 5.8, middle.y)]),
     house('w4', -1, middle.to, foot.z, middle.y, foot.y, 4.6, 'homes'), house('e4', 1, middle.to, foot.z, middle.y, foot.y, 5.6, 'homes'),
-    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.2, 'shops', [shut('w5 door', 1.6, foot.y)]), { ...house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]), sells: ['hardware'], tidy: true },
-    house('w6', -1, 37, 46, foot.y, foot.y, 5.4, 'homes', [shut('w6 door', 4.2, foot.y)]), house('e6', 1, 36, 46, foot.y, foot.y, 4.4, 'shops', [shut('e6 door', 3.4, foot.y)]),
-    { id: 'behind him', left: [6, 47], right: [-6, 47], foot: [foot.y, foot.y], top: 3, deep: 6, ground: 'homes', doors: [] },
+    house('w5', -1, foot.z, 37, foot.y, foot.y, 3.186, 'shops', [shut('w5 door', 1.05, foot.y), whole('noodle front', 4.1, 3.36, 3.34)]), { ...house('e5', 1, foot.z, 36, foot.y, foot.y, 2.2, 'shops', [shut('e5 door', 6.2, foot.y)]), sells: ['hardware'], tidy: true },
+    house('w6', -1, 37, 46, foot.y, foot.y, 5.253, 'homes', [shut('w6 door', 2.4, foot.y), whole('provisions front', 6.1, 4.78, 4.32)]), { ...house('e6', 1, 36, 46, foot.y, foot.y, 4.4, 'shops', [shut('e6 door', 3.4, foot.y)]), sells: ['roast'] },
+    { id: 'behind him', left: [6, 47], right: [-6, 47], foot: [foot.y, foot.y], top: 3, deep: 6, ground: 'homes', doors: [whole('post front', 3.7, 3.86, 4.5)] },
   ],
 };
 
@@ -118,6 +120,13 @@ function theatre(b: Block): void {
     for (const y of [0.45, 1.75]) s.box([-0.6, y, 0.02], [0.6, y + 0.12, 0.05], DARK, { bevel: 0.006 }); s.tube([[0.42, 1, 0.05], [0.42, 1, 0.1], [0.42, 1.22, 0.1], [0.42, 1.22, 0.05]], 0.011, BRASS, 6);
     s.box([-0.64, 2.45, -0.06], [0.64, 2.6, 0.06], DARK, { bevel: 0.01 });
   });
+  // the whole shops of the catalogue bring no light of their own: bulbs under their awnings and over their counters, and a green shade over each name
+  const bulb = (x: number, y: number, z: number, up: number, colour: readonly [number, number, number], power: number, reach: number): void => { s.tube([[x, y + up, z], [x, y + 0.1, z]], 0.007, DARK, 4); s.tube([[x, y + 0.1, z], [x, y + 0.03, z]], 0.024, BRASS, 7); s.box([x - 0.035, y - 0.06, z - 0.035], [x + 0.035, y + 0.03, z + 0.035], { scan: 'plain', tint: [...colour], glow: 0.95 }, { bevel: 0.03 }); s.lamp({ at: [x, y - 0.08, z], colour: [...colour], power, reach, kind: 'lamp' }); };
+  const WARM = [1, 0.7, 0.4] as const, PALE = [1, 0.84, 0.6] as const;
+  for (const a of [-0.95, 0.75]) bulb(-W - 0.28, foot.y + 2.3, 32.9 + a, 0.35, WARM, 16, 5);
+  bulb(-W + 0.75, foot.y + 2.75, 32.9, 0.9, WARM, 15, 6); 
+  for (const a of [-1.2, -0.1, 1.1]) bulb(-W + 0.05, foot.y + 2.35, 39.9 + a, 0.4, WARM, 12, 5); bulb(-W + 0.9, foot.y + 3.75, 39.9, 0.8, PALE, 14, 6);
+  for (const [x, power] of [[1.45, 20], [3.2, 26]] as const) bulb(x, foot.y + 2.75, 46.62, 0.5, PALE, power, 7); // (inside the body that stops his feet, which stops light too)
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }

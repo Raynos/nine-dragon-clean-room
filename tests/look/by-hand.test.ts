@@ -9,7 +9,7 @@ const plan: StreetPlan = withTheatre({ id: TERRACE, seed: 5, way: [{ at: [175.38
   fronts: [{ id: 'house', left: [160.05, 35.56], right: [173.98, 50.6], foot: [192.56, 192.7], top: 242, deep: .62, doors: [] }] });
 /** which pieces reach into the free way below his head, or stand before a door he can use. `pass`: on a wide terrace a thing may stand in it, if so many metres stay free on one side */
 function wrong(plan: StreetPlan, list: readonly Placed[], pass = Infinity): string[] {
-  return list.filter(({ name, at, turn }) => {
+  return list.filter((q) => !q.name.endsWith('-front') /* (a whole shop fills the hole made for it) */).filter(({ name, at, turn }) => {
     const [w, h, d] = sizeOf(name), t = turn * Math.PI / 180, flat = name === 'opera-poster' || name === 'barber-pole', offs: number[] = []; let in_ = false, before = false;
     for (const a of [-1, 1]) for (const b of flat ? [0, 1] : [-.5, .5]) {
       const u = a * w / 2, v = b * d, x = at[0] + u * Math.cos(t) + v * Math.sin(t), z = at[2] - u * Math.sin(t) + v * Math.cos(t), q = onWay(plan.way, x, z); if (at[1] > q.y + HEAD || at[1] + h < q.y) continue;
@@ -34,7 +34,7 @@ describe('what a street gets by hand', () => {
     for (const { name, at, turn } of BY_HAND[LANE]!) { const [w, , d] = sizeOf(name), t = (turn - 120.82) * Math.PI / 180, [x0, , z0] = inLane(0, 0), q = (at[0] - x0) * .8588 - (at[2] - z0) * .5123; expect(q - Math.abs(Math.sin(t)) * w / 2 - Math.abs(Math.cos(t)) * d / 2, name).toBeGreaterThan(-.02); }
   });
   it('leaves the free way free, and a table in its middle would be told', () => {
-    const list = BY_HAND[STAIR.id]!; expect(list.length).toBeGreaterThan(8); expect(wrong(STAIR, list)).toEqual([]); expect(wrong(STAIR, [{ name: 'round-table', at: [1, -7.82, 35], turn: 0 }])).toHaveLength(1);
+    const list = BY_HAND[STAIR.id]!; expect(list.length).toBeGreaterThan(8); /* (the lane is 7.6 m wide: what stands by its walls may take from that as long as 6 m stay) */ expect(wrong(STAIR, list, 6)).toEqual([]); expect(wrong(STAIR, [{ name: 'round-table', at: [1, -7.82, 35], turn: 0 }], 6)).toHaveLength(1);
   });
   it('leaves 3 m free on the terrace, and nothing before the red door; a cart in the middle would be told', () => {
     expect(wrong(plan, BY_HAND[TERRACE]!, 3)).toEqual([]); expect(wrong(plan, [{ name: 'noodle-cart', at: spot(10.4, 4.3), turn: 133 }, { name: 'drum', at: spot(16.3, .6), turn: 0 }], 3)).toHaveLength(2);
