@@ -39,7 +39,7 @@ export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
 
 /** the times of those whose rules are somebody else's file, for the clips' own page and test */
 export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number; recover: number; reach: number; lunge?: number; then?: string }[]>> = {
-  sergeant: [{ id: 'over', wind: 1.1, recover: 1.4, reach: 2.4, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 1.2, reach: 2.4, lunge: 0.7 }],
+  sergeant: [{ id: 'over', wind: 1.1, recover: 1, reach: 2.7, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 0.8, reach: 2.6, lunge: 0.7 }],
 };
 
 /** The blow itself is the last fifth of the wind-up in every clip, and takes this long (s) whatever the warning takes: a

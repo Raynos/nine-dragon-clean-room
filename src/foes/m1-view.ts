@@ -5,7 +5,7 @@ import type { Vec } from '../core/hook';
 import { clamp, lerp } from '../core/rng';
 import type { Foe } from './foe';
 
-const PARTS = 6, MOST = 16, UP = new THREE.Vector3(0, 1, 0);
+const PARTS = 6, MOST = 20, UP = new THREE.Vector3(0, 1, 0);
 export class Lines {
   readonly mesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 6), new THREE.MeshStandardNodeMaterial({ color: 0xa9a294, roughness: 0.6, metalness: 0.15 }), PARTS * MOST);
   private t = 0; private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly a = new THREE.Vector3(); private readonly b = new THREE.Vector3(); private readonly d = new THREE.Vector3();

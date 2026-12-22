@@ -7,12 +7,13 @@ import { stations, type Body } from './body';
 import { ClothGeo, type SheetOpts } from './cloth';
 import { ClothSim, type PatchSpec } from './clothsim';
 import { fbm, lerp, spl, ss, clamp, gauss } from './rng';
+import type { Riot } from './riot';
 import { basis, type Side } from './skeleton';
 
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
   boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
   bracers: RGB | null;
@@ -40,6 +41,8 @@ export interface Outfit {
   visor?: { glow: RGB; frame: RGB } | null;
   /** A hard shell over the skull, down over the ears and the nape, a line of light over its crown. */
   helmet?: { col: RGB; glow: RGB; /** down over the ears and the jaw's corner too: only a face is left open */ full?: boolean } | null;
+  /** The company's crews: a round helmet with its shield up, plates on shoulders and forearms (riot.ts). */
+  riot?: Riot | null;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
   vest?: { col: RGB; rib: RGB; glow: RGB } | null;
   /** Rings of light round both upper arms and both thighs. */
@@ -281,7 +284,7 @@ export function coatUpper(W: Wardrobe) {
     r.c.y = r.s = r.v = neckTop + dy * s;
     return r;
   };
-  if (!W.courier) rings.push(band(0.012, 0.004), band(0.014, -0.002), band(-0.01, -0.043));
+  if (!W.courier) { const up = c.collar ?? 0; rings.push(band(0.012 + up, 0.004), band(0.014 + up, -0.002), band(-0.01, -0.043)); }
   W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
   // how far the cloth stands off its cut: over the belt it blouses out in pleats; down the back it hangs in two or three long folds
   const puff = (y: number, a: number): number => {
@@ -309,7 +312,7 @@ export function coatUpper(W: Wardrobe) {
     const start = g.mark(), n = Math.round(B.q * 36);
     const rows = [[-0.006, 0.008, 0.4], [0.003, 0.007, 0.84], [0.016, 0.007, 0.94], [0.019, 0.006, 1],
       [0.0205, 0.005, 1], [0.0215, 0.003, 1], [0.021, -0.001, 0.54], [0.016, -0.01, 0.38], [-0.017, -0.032, 0.17]];
-    const collar = rows.map(([dy, dr]) => band(dy, dr));
+    const up = c.collar ?? 0, collar = rows.map(([dy, dr], i) => band(dy + (i > 0 && i < 8 ? up : 0), dr));
     g.tube(collar, n, { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
       col: (_r, i, _a, o) => {
         const col = i === 4 || i === 5 ? c.trim : c.col;

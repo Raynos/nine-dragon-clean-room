@@ -13,6 +13,7 @@ import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
 import { livery } from './livery';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
+import { riot } from './riot';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
@@ -258,6 +259,7 @@ export function gangPieces(W: Wardrobe) {
   if (o.vest) vest(W);
   if (o.neon) neon(W);
   if (o.helmet) helmet(W);
+  if (o.riot) riot(W);
   if (o.visor) visor(W);
   if (o.held === 'vibro') hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s));
   if (o.held === 'smg') hold(W, smgGeo(o.visor?.glow ?? NEON.light, s));

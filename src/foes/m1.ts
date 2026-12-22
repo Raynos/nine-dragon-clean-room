@@ -12,7 +12,7 @@ import { Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
 import type { Deck } from '../move/deck';
 import { FoeBody } from '../yard/bodies';
-import { BAND, bucketIn, CREW, HO } from './clips/crew';
+import { BAND, BRAKE, bucketIn, CREW, HO } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
 import { Lines } from './m1-view';
@@ -109,7 +109,7 @@ export class Crew {
   get left(): number { return this.men.filter((f) => !out(f)).length; }
   tick(): void { this.rail.tick(); }
   /** whoever is still here goes; `all`: those who lie or hang as well */
-  clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); }
+  clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); for (let i = this.men.length; i--;) if (this.men[i].gone) this.men.splice(i, 1); }
 }
 const crews = new WeakMap<Game, Crew>();
 const crewOf = (g: Game): Crew => { let c = crews.get(g); if (!c) { if (!g.deck) throw new Error('there is no roof here'); crews.set(g, c = new Crew(g, g.deck)); } return c; };
@@ -123,13 +123,20 @@ export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
   return body;
 }
 
+/** The man at the brake of the other car, for move/gap.ts: he takes twice the cuts, swings sooner, and lifts it over his head as
+ *  often as not. He waits for nobody's turn. Asleep until somebody wakes him; his line is gap.ts's */
+export function brakeGuard(game: Game, deck: Deck, at: Vec, facing: number): Foe {
+  const { baton } = OWN, own: OwnKind = { ...baton, name: 'Brake guard', hp: baton.hp * 2, poise: baton.poise + 1, attacks: baton.attacks.map((a) => (a.id === 'high' ? { ...a, wind: 0.95, cd: 2.2 } : { ...a, wind: 0.72, recover: 0.75, cd: 1.1 })) };
+  const f = game.fight.spawn('cleaver_boy', 1, at, { own, nav: deck, facing, committed: true }); f.falls = 'his'; dressed(game, f, BRAKE); return f;
+}
+
 // ---------------------------------------------------------------- the beats
 /** a fight: over when nobody is left, lost when he is down */
-function wave(c: Cue, start: (crew: Crew) => void, tick?: (crew: Crew, t: number) => void): Playing {
-  const { game } = c, crew = crewOf(game); let t = 0, quiet = 0;
-  crew.clear(c.fresh); crew.men.length = c.fresh ? 0 : crew.men.length; start(crew);
+function wave(c: Cue, start: (crew: Crew) => void, alone = false): Playing {
+  const { game } = c, crew = crewOf(game); let quiet = 0;
+  crew.clear(c.fresh || alone); start(crew);
   return {
-    tick(dt) { t += dt; crew.tick(); tick?.(crew, t); if (game.fight.fighter.down || game.hero.dead) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > 1 ? 'done' : 'on'; },
+    tick(dt) { crew.tick(); if (game.fight.fighter.down || game.hero.dead) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > 1 ? 'done' : 'on'; },
     draw(dt) { crew.lines.draw(dt, crew.men); },
     stop() { crew.clear(false); },
   };
@@ -170,7 +177,8 @@ export const ten: Beat = (c) => {
     const spots = Array.from({ length: 14 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (deck.hx - 0.9), z: (Math.floor(i / 2) / 6 - 0.5) * 2 * (deck.hz - 1.2) })).filter((s) => Math.hypot(s.x - him.x, s.z - him.z) > 2.6).slice(0, 10);
     const turns: Turn[] = Array.from({ length: ROOF.press }, () => ({ by: null, since: 0, free: 0 }));
     spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
-  });
+    // (whoever still hung there from before has been pulled in: ten men are what a frame can carry)
+  }, true);
 };
 
 // ---------------------------------------------------------------- Ho

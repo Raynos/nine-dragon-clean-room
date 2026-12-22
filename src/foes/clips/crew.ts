@@ -10,9 +10,10 @@ const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v
 const COAL = hex(0x2a2e35), NAVY = hex(0x333b47), PITCH = hex(0x17191d), RIB = hex(0x3d434c), HAIR = hex(0x15130f), BRASS = hex(0x9a7b3f), YELLOW = hex(0xd9a520);
 /** (the line over the helmet's crown and round the vest's foot is a strip of dull tape: nothing on them shines but the stick) */
 const TAPE = hex(0x565d66);
+const PLATE = { col: hex(0x3a3f47), edge: hex(0x7d7a72), glass: hex(0x26384f) };
 const uniform = (coat: RGB, more: Partial<Outfit> = {}): Outfit => ({
   coat: { col: coat, trim: PITCH, hem: 0.74, flare: 0.05, sleeve: 1.9, sash: null, belt: PITCH }, trousers: PITCH, boots: { col: PITCH, top: 1.5, sole: 0.03 }, bracers: PITCH, scarf: null, hat: null, sword: false, hook: false,
-  hair: { col: HAIR, style: 'short' }, helmet: { col: PITCH, glow: TAPE, full: true }, vest: { col: PITCH, rib: RIB, glow: TAPE }, held: null, ...more,
+  hair: { col: HAIR, style: 'short' }, riot: PLATE, vest: { col: PITCH, rib: RIB, glow: TAPE }, held: null, ...more,
 });
 
 /** the crew: nobody has the face or the build of the man before him */
@@ -28,8 +29,8 @@ export const BRAKE: GangRole = { seed: 866, params: { sex: 0, age: 41, height: 1
 /** the second man from the pylon, with a red wool band round his right wrist */
 export const BAND: GangRole = { ...CREW[4] };
 /** first week. His helmet is `lid` below: nobody had one in his size */
-export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, height: 1.68, build: -0.5, muscle: 0.3, skin: 0.36, legRatio: 0.2, headScale: 1.03, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.1, fat: 0.1, eyeSize: 0.4, noseLen: -0.2 } }, outfit: uniform(hex(0x5a626c), { helmet: null }) };
-export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(NAVY, { helmet: null, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
+export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, height: 1.68, build: -0.5, muscle: 0.3, skin: 0.36, legRatio: 0.2, headScale: 1.03, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.1, fat: 0.1, eyeSize: 0.4, noseLen: -0.2 } }, outfit: uniform(hex(0x5a626c), { riot: null }) };
+export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(NAVY, { riot: { ...PLATE, bare: true }, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
 
 const STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xb9c0c6, roughness: 0.32, metalness: 0.85 }), PAIL = new THREE.MeshStandardNodeMaterial({ color: 0x8f979d, roughness: 0.42, metalness: 0.75, side: THREE.DoubleSide }), WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x4a2f1c, roughness: 0.7 }), WOOL = new THREE.MeshStandardNodeMaterial({ color: 0xb3202a, roughness: 0.95 }), SHELL = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(...YELLOW), roughness: 0.42, side: THREE.DoubleSide });
 const hang = (body: Hero, bone: number, g: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; body.bones[bone].add(mesh); return mesh; };

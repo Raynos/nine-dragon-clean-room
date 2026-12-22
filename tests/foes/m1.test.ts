@@ -70,6 +70,18 @@ it('the line stops, five come over the plank, and the first lifts his stick for 
   expect(his.length).toBeGreaterThan(0);
   for (const e of his) { expect(e.tell.attack.id).toBe('high'); expect(e.tell.strikeAt - e.tell.t0).toBeGreaterThan(0.95); }
 }, 90_000);
+it('he is beaten, and the same beat begins again with nobody left over from before', async () => {
+  const r = await roof(6), cue = { place: r.game, game: r.game, fresh: true } as unknown as Cue;
+  for (const [beat, men] of [[three, 3], [ten, 10], [ho, 1]] as const) {
+    const p = await beat(cue); let s = 'on';
+    for (let t = 0; t < 7 && s === 'on'; t += M.tick) { r.ring.tick(); if (t > 5 && beat !== ho) r.fight.fighter.alive = false; s = p.tick(M.tick); }
+    p.stop(); const again = await beat(cue);
+    expect(r.fight.foes.filter((f) => !f.gone).length).toBe(men); if (beat !== ho) expect(s).toBe('lost');
+    r.fight.fighter.revive(); r.fight.fighter.hp = r.fight.fighter.maxHp;
+    for (let t = 0; t < 1; t += M.tick) { r.ring.tick(); expect(again.tick(M.tick)).toBe('on'); }
+    again.stop(); expect(r.fight.foes.filter((f) => !f.gone && f.alive).length).toBe(0);
+  }
+}, 60_000);
 it('ten drop from the pylon within three seconds, ten hooks go on, and none of them gives up', async () => {
   const r = await roof(4); let there = Infinity, gaveUp = false; r.ring.play();
   const end = await r.play(ten, 240, (t) => { r.whole(); if (r.sounds.length >= 10) there = Math.min(there, t); gaveUp ||= r.fight.foes.some((f) => f.yielded); });
