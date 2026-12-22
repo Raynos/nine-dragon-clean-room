@@ -72,9 +72,12 @@ export function patch(s: Shape, x: number, y: number, z: number, w: number, h: n
 }
 
 /** One far wall. `toEye` is the end of the wall (-1 or 1 along x) that faces those who walk up the street. */
-export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean } = {}): void {
+export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** in the sun: things hang on every bay, and awnings are hung by whoever asks */ day?: boolean; /** far off in the sun: what the near walls carry, at a tenth of the detail */ dots?: boolean; /** the skin of the house at the end that faces the eye */ end?: Skin } = {}): void {
   const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins), paint = row[0].paint, h = wide / 2;
+  if (o.end) row[toEye < 0 ? 0 : row.length - 1].paint = { scan: o.end[0], tint: o.end[1].map((c) => c * 2) as unknown as RGB, wet: .9, grime: .75 };
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
+  // a tower in the sun is a house first, and boxes hung on it second: two or three bays in a row share one flat wall
+  const calm = new Set<Stack>(); if (o.dots) for (let i = 0; i < row.length;) { const m = 1 + Math.floor(r() * 2.4), of = row.slice(i, i + m); if (m > 1) for (const k of of) { calm.add(k); k.paint = of[0].paint; k.floor = of[0].floor; k.from = of[0].from; k.high = of[0].high; k.steps = of[0].steps.length > 2 ? [{ y0: k.from, y1: of[0].steps[of[0].steps.length >> 1].y0, out: .9 }, { y0: of[0].steps[of[0].steps.length >> 1].y0, y1: k.high, out: .4 }] : [{ y0: k.from, y1: k.high, out: .6 }]; } i += m; }
   // (what is far must shine through more air)
   const through = o.day ? .35 : seed >= 700 ? 3.2 : near ? 1.1 : 1.9;
   // (cheap ones from 45 m on)
@@ -122,6 +125,12 @@ export function farWall(s: Shape, wide: number, high: number, seed: number, near
       for (let y = q.y0, f = 0; y < q.y1 - 1; y += k.floor, f++) {
         const z = q.out, tall = k.floor, way = r(), sill = y + .5 + r() * .35;
         const what = r(), mid = (k.x0 + k.x1) / 2;
+        if (calm.has(k)) { // rows of windows, floor over floor, with a ledge under each; every other floor somebody has built something on
+          if (r() < .5) { dots(k, z, y, i * 9 + f, at); continue; }
+          for (let q = 0; q < 2; q++) { const x = k.x0 + W * r() * .8, w = W * (.05 + r() * .16), c = .4 + r() * .35; s.quad([x, y + r(), z + .006], [x + w * .6, y + r(), z + .006], [x + w, y + tall, z + .006], [x, y + tall, z + .006], { ...k.paint, tint: k.paint.tint!.map((v) => v * c) as unknown as RGB, grime: 1 }); }
+          const n = Math.max(2, Math.round(W / 1.15)), trim: Paint = { ...k.paint, tint: k.paint.tint!.map((c) => Math.min(2, c * 1.25)) as unknown as RGB }; for (let c = 0; c < n; c++) { const x = k.x0 + W * (c + .24) / n, w = W / n * .52; s.pane({ at: [x, y + .85, z + .012], wide: w, tall: 1.2, room: Math.floor(r() * 8), lit: 0 }); s.box([x - .1, y + .72, z], [x + w + .1, y + .83, z + .16], trim, { skip: 'z' }); if (r() < .2) s.box([x, y + .1, z], [x + .7, y + .62, z + .42], { scan: 'concrete-stained', tint: [1.4, 1.38, 1.3], grime: 1 }, { skip: 'z' }); if (r() < .16) s.box([x - .15, y + 2.12, z], [x + w + .15, y + 2.18, z + .7], TIN, { skip: 'z' }); }
+          continue;
+        }
         if (way < .26) { const wd = W * (.55 + r() * .25), tl = 1.15 + r() * .4; windowAt(k.x0 + W * .1, sill, z + .012, wd, tl); s.at([k.x0 + W * .1 + wd / 2, what < .55 ? sill : sill + tl + .22, z], 0, () => { if (what < .55) cage(s, { wide: wd, tall: tl, seed: ++one, far }); else leanTo(s, { wide: wd + .4, seed: ++one, far }); }); }
         else if (way < .5) { const a = W * (.2 + r() * .16), b = W * (.16 + r() * .2); windowAt(k.x0 + W * .1, sill, z + .012, a, .8 + r() * .7); windowAt(k.x1 - W * .1 - b, sill + r() * .35, z + .012, b, .6 + r() * .8); }
         else if (way < .72) {
