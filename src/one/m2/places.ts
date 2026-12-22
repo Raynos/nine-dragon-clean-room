@@ -1,7 +1,9 @@
 // The places of the second mission that stand still: the wall Yun climbs with him, the station with its footbridge, and car nine inside.
 // All are built here from boxes in the city's own surfaces: `solid` is what one stands on and hits, `shape` what is seen, and both come from one list.
+import poster from '../../screens/art/m2-poster.webp?url';
 import { layLuggage, LUGGAGE } from '../../look/catalogue/luggage';
 import { marketProps } from '../../look/catalogue/market-props';
+import { openRoofs } from '../../look/catalogue/roofs';
 import { openStation, STATION, type StationName } from '../../look/catalogue/station';
 import { Green } from '../../look/green/green';
 import * as THREE from 'three/webgpu';
@@ -20,6 +22,7 @@ import { CAR, CARS, PITCH } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
 import { stillPeople } from '../stills';
 import { type Sign, signs } from './prints';
+import { bulbs, floor, sideOf, steams, torn, walls } from './station-dress';
 import { valley } from './valley';
 
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.05, z }, facing });
@@ -79,6 +82,7 @@ const SIGNS: readonly Sign[] = [
   ...[-11, -8, -3, 2, 4].map((x): Sign => ({ name: 'poster', at: [x, 2, 11.98], turn: 180, size: [0.8, 1.2] })), { name: 'poster', at: [12.98, 1.9, 4.4], turn: -90, size: [0.8, 1.2] },
   { name: 'station', at: [-1, 3.2, 11.97], turn: 180, size: [2, 0.5] }, { name: 'station', at: [12.97, 3.2, 6], turn: -90, size: [2, 0.5] }, { name: 'departures', at: [2, 3.4, 7.36], turn: 180, size: [1.5, 1] }, { name: 'platform', at: [9, 3.1, 7.37], turn: 180, size: [0.5, 0.5] },
   // behind Mrs Fong's table: the great timetable, and the line's map
+  ...[2, 3.7].map((x): Sign => ({ name: 'poster', at: [x, 2.05, 3.6], turn: 0, size: [0.8, 1.2] })),
   { name: 'departures', at: [-12.97, 2.2, 5.9], turn: 90, size: [2.1, 1.4] }, { name: 'line', at: [-12.97, 1.75, 7.9], turn: 90, size: [1, 0.5] }, { name: 'poster', at: [-12.97, 1.8, 1.5], turn: 90, size: [0.8, 1.2] }, { name: 'soup', at: [6.2, 2.4, 11.97], turn: 180, size: [0.6, 0.4] },
   ...[-9, 9].map((x): Sign => ({ name: 'line', at: [x, 1.7, 1.18], turn: 180, size: [0.6, 0.3] })), ...[-9, 9].map((x): Sign => ({ name: 'line', at: [x, 1.7, 2.02], turn: 0, size: [0.6, 0.3] })),
 ];
@@ -89,6 +93,8 @@ const THINGS: readonly { name: StationName; at: V3; turn: number }[] = [
 ];
 /** what stops his feet there: they stand along the walls, or nearly */
 const stops = ({ name, at: [x, , z], turn }: (typeof THINGS)[number]): Solid => { const [w, h, d] = STATION[name].size, side = Math.abs(turn) === 90, a = (side ? d : w) / 2, b = (side ? w : d) / 2; return { ...block(x - a, x + a, 0, h, z - b, z + b), tone: 'wall' }; };
+/** old ones of Shing's posters, between those that are still whole */
+const TORN = [{ wall: 'back', along: -9.95, y: 2, tilt: 0.05 }, { wall: 'back', along: -4.2, y: 2.2, tilt: -0.04 }, { wall: 'back', along: 3.05, y: 1.95, tilt: 0.03 }, { wall: 'back', along: 11, y: 2.15, tilt: -0.05 }, { wall: 'west', along: 10.6, y: 2, tilt: 0.04 }, { wall: 'east', along: 2.3, y: 2.05, tilt: -0.03 }, { wall: 'east', along: 6.6, y: 1.95, tilt: 0.05 }] as const;
 export const station: BuildPlace = async () => {
   const LACQUER: Paint = { scan: 'plaster-pink', tint: [0.95, 0.4, 0.34], grime: 0.7 }, POST: Paint = { scan: 'wood-dark', tint: [1.5, 0.5, 0.4], grime: 0.6 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6, wet: 0.35 }, STONE: Paint = { scan: 'rock-dark', grime: 0.8, wet: 0.5 }, HIGH = 7.2;
   const flights = steps(-3.18, 0, 2.6, 'x', 24, BRIDGE / 24, 0.32, 0.95), floors: [Solid, Paint][] = [
@@ -98,32 +104,43 @@ export const station: BuildPlace = async () => {
     // the bridge: a landing over the platform, and out across the track to the rock. Its rail has a gap on the side the train goes to
     [block(4.5, 7, BRIDGE - 0.2, BRIDGE, -4.4, 3.6, 'floor'), { scan: 'wood-planks', grime: 0.8, wet: 0.3 }], [block(4.5, 4.58, BRIDGE, BRIDGE + 1.05, -4.4, 1.6), IRON], [block(6.92, 7, BRIDGE, BRIDGE + 1.05, -0.8, 3.6), IRON], [block(6.92, 7, BRIDGE, BRIDGE + 1.05, -4.4, -3.1), IRON], [block(4.5, 7, BRIDGE, BRIDGE + 1.05, 3.52, 3.6), IRON],
     ...[-9, 9].map((x): [Solid, Paint] => [block(x - 0.4, x + 0.4, 0, HIGH, 1.2, 2), POST]), ...[-9, -3, 3, 9].map((x): [Solid, Paint] => [block(x - 0.4, x + 0.4, 0, HIGH, 7.4, 8.2), POST]),
-    ...flights.map((b): [Solid, Paint] => [b, PAVE]),
+    ...flights.map((b): [Solid, Paint] => [b, LACQUER]),
   ];
   // Mrs Fong's table
-  const TABLE = { x: -9.4, z: 5 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 };
-  floors.push([block(TABLE.x - 0.5, TABLE.x + 0.5, 0.68, 0.74, TABLE.z - 0.5, TABLE.z + 0.5), WOOD]);
+  const TABLE = { x: -9.4, z: 5 }, /** where others eat, under the umbrella */ MORE = { x: -10.9, z: 7.9 }, WOOD: Paint = { scan: 'wood-planks', tint: [0.8, 0.6, 0.45], grime: 0.6 };
+  floors.push([block(TABLE.x - 0.5, TABLE.x + 0.5, 0.68, 0.74, TABLE.z - 0.5, TABLE.z + 0.5), WOOD], [block(MORE.x - 0.5, MORE.x + 0.5, 0.68, 0.74, MORE.z - 0.5, MORE.z + 0.5), WOOD], [block(-12.7, -12, 0, 0.45, 6.2, 6.95), WOOD]);
   const props = await openStation(), g = new Green(); for (const { name, at, turn } of THINGS) g.at(at, turn, () => props.put(g, name));
-  const s = new Shape(); for (const [b, paint] of floors) s.box(lo(b), hi(b), paint, b.hx < 0.6 && b.hy > 2 ? { bevel: 0.05 } : {});
+  // (what lies on top comes first: then nothing is worked out twice where it covers the plain floor and walls)
+  const s = new Shape(); walls(s, HIGH); floor(s); for (const [b, paint] of floors) s.box(lo(b), hi(b), paint, flights.includes(b) ? { top: PAVE } : b.hx < 0.6 && b.hy > 2 ? { bevel: 0.05 } : {});
+  // the stair's side is a wall of the hall too, with the same tiles
+  sideOf(s, flights);
+  // Inside the walls and over the ceiling, never seen: the sun's shadow begins at the far face of what stands in its way, and along the walls' own faces a line of morning light came through
+  for (const [a, b] of [[[-13.5, -1, 12.2], [13.5, HIGH + 0.35, 12.5]], [[-13.5, -1, 0.05], [-13.2, HIGH + 0.35, 12.5]], [[13.2, -1, 0.05], [13.5, HIGH + 0.35, 12.5]], [[-13.5, HIGH + 0.15, -0.3], [13.5, HIGH + 0.35, 12.5]]] as [V3, V3][]) s.box(a, b, { scan: 'concrete-dark' });
   s.box([TABLE.x - 0.06, 0, TABLE.z - 0.06], [TABLE.x + 0.06, 0.68, TABLE.z + 0.06], WOOD); small(s, 'kettle', [TABLE.x - 0.2, 0.74, TABLE.z - 0.24], 35, 5); small(s, 'teapot and cups', [TABLE.x + 0.08, 0.74, TABLE.z + 0.12], -20, 6); small(s, 'thermos', [TABLE.x + 0.33, 0.74, TABLE.z - 0.32], 0, 7);
   hanging(s, TABLE.x - 1, 2.6, TABLE.z - 0.75, HIGH, 20); hanging(s, TABLE.x + 0.35, 2.6, TABLE.z + 0.8, HIGH, 20);
+  // the second table with its bowls, the soup on its crate, what came in this morning, and bulbs from post to post
+  s.box([MORE.x - 0.06, 0, MORE.z - 0.06], [MORE.x + 0.06, 0.68, MORE.z + 0.06], WOOD); small(s, 'bowls and chopsticks', [MORE.x + 0.18, 0.74, MORE.z - 0.15], 20, 11); small(s, 'bowls and chopsticks', [MORE.x - 0.22, 0.74, MORE.z + 0.2], 130, 12); small(s, 'bottles and a glass', [MORE.x - 0.25, 0.74, MORE.z - 0.28], 0, 13);
+  s.at([-12.55, 0, 1.55], 8, () => plasticCrate(s, { seed: 91 })); s.at([-12.5, 0.33, 1.6], -6, () => plasticCrate(s, { seed: 92 })); s.at([-11.95, 0, 1.35], 24, () => carton(s, { seed: 93 })); s.at([-12.5, 0, 5.7], 40, () => basket(s, { seed: 94 }));
+  bulbs(s, [-9, 3, 7.36], [-9, 3, 2.04], 0.35, 10); bulbs(s, [-9.42, 2.95, 7.8], [-12.88, 3.05, 8.75], 0.22, 9);
+  const steam = steams([{ at: [-12.35, 1.06, 6.58], high: 1.7, wide: 0.4, thick: 0.5 }, { at: [TABLE.x - 0.2, 0.95, TABLE.z - 0.24], high: 0.6, wide: 0.13, thick: 0.35 }], s), shade = await openRoofs(), over = new Green(), POLE = { x: -11.85, z: 8.5 }; over.at([POLE.x, 0, POLE.z], 25, () => shade.put(over, 'tea-umbrella'));
   // her tea cart at the wall behind her, and chairs at the table
-  const tea = await marketProps([{ name: 'tea-cart', at: [-12.3, 0, 3.1], turn: 90, paint: 'red' }, { name: 'folding-chair', at: [TABLE.x + 0.1, 0, TABLE.z - 0.95], turn: 8, small: true }, { name: 'folding-chair', at: [TABLE.x - 0.15, 0, TABLE.z + 1], turn: 172, small: true }, { name: 'stool', at: [-12.3, 0, 4.4], turn: 15, paint: 'green', small: true }]);
-  // the platform's yellow edge, the rails, and lamps along both
-  s.box([-13, 0, 0.02], [13, 0.012, 0.3], { scan: 'paving-slabs', tint: [1.7, 1.2, 0.3], grime: 0.7 }); for (const z of [TRACK - 0.72, TRACK + 0.72]) s.box([-34, DEEP, z - 0.04], [34, DEEP + 0.14, z + 0.04], { scan: 'plain', tint: [0.4, 0.38, 0.36], metal: 0.9, wet: 0.6 });
+  const tea = await marketProps([{ name: 'tea-cart', at: [-12.3, 0, 3.1], turn: 90, paint: 'red' }, { name: 'folding-chair', at: [TABLE.x + 0.1, 0, TABLE.z - 0.95], turn: 8, small: true }, { name: 'folding-chair', at: [TABLE.x - 0.15, 0, TABLE.z + 1], turn: 172, small: true }, { name: 'stool', at: [-12.3, 0, 4.4], turn: 15, paint: 'green', small: true }, { name: 'soup-boiler', at: [-12.35, 0.45, 6.58], turn: 90, small: true },
+    ...([[0, 0.72, 5], [0, -0.72, 40], [-0.74, 0, 70], [0.74, 0.1, 20]] as const).map(([x, z, turn], i) => ({ name: 'stool' as const, at: [MORE.x + x, 0, MORE.z + z] as V3, turn, ...(i % 2 ? { paint: 'green' } : {}), small: true }))]);
+  // the rails, and lamps along them and the platform
+  for (const z of [TRACK - 0.72, TRACK + 0.72]) s.box([-34, DEEP, z - 0.04], [34, DEEP + 0.14, z + 0.04], { scan: 'plain', tint: [0.4, 0.38, 0.36], metal: 0.9, wet: 0.6 });
   // (the first one over the platform hangs nearer, or it would cross the great screen)
   for (const post of [-10.5, -5.5, -0.5, 5, 10.5]) for (const z of [4.4, 9.6]) { const x = post === -10.5 && z === 4.4 ? -8 : post; s.box([x - 0.5, 5.6, z - 0.09], [x + 0.5, 5.72, z + 0.09], { scan: 'plain', tint: [1, 0.86, 0.62], glow: 0.9 }); s.lamp({ at: [x, 5.4, z], colour: [1, 0.74, 0.46], power: 42, reach: 11, kind: 'lamp' }); }
   for (const x of [-28, -20, 20, 28]) { s.box([x - 0.1, 3, -4.4], [x + 0.1, 3.3, -4.25], { scan: 'plain', tint: [1, 0.7, 0.4], glow: 0.7 }); s.lamp({ at: [x, 3.1, -4], colour: WARM, power: 8, reach: 9, kind: 'lamp' }); }
   // people's packed bags
   [[2.4, 10.4], [-2, 9.8], [8.2, 10.6], [12.7, 4.6], [-6.8, 9.6], [11, 2.4]].forEach(([x, z], i) => s.at([x, 0, z], i * 67, () => { if (i % 3 === 0) stack(s, 'cartons', { seed: 60 + i }); else if (i % 3 === 1) handcart(s, { seed: 70 + i, load: 'sacks' }); else { carton(s, { seed: 80 + i }); s.at([0.7, 0, 0.1], 20, () => basket(s, { seed: 81 + i })); } }));
   const train = new TrainView(), m = CAR_AT.map(() => new THREE.Matrix4()), turn = new THREE.Matrix4().makeRotationY(Math.PI / 2);
-  const solids = [...floors.map(([b]) => b), ...tea.solids.map((b): Solid => ({ ...b, tone: 'wall' })), ...THINGS.map(stops)];
+  const solids = [...floors.map(([b]) => b), ...tea.solids.map((b): Solid => ({ ...b, tone: 'wall' })), ...THINGS.map(stops), block(POLE.x - 0.2, POLE.x + 0.2, 0, 1.2, POLE.z - 0.2, POLE.z + 0.2), block(-12.9, -11.7, 0, 0.7, 1.2, 1.9)];
   // What falls out of its windows on to the platform while it goes by. (Not window by window: at this pace that would be ten flashes a second)
   const glows = [-9, -2.5, 4, 10.5].map((x) => { const l = new THREE.PointLight(0xffc27a, 0, 9, 1.6); l.position.set(x, 1.7, 0.4); l.castShadow = false; return l; });
   return {
-    things: [train.group, tea.mesh, props.mesh(g), ...glows, ...await signs(SIGNS)], look: { shapes: { station: s } }, ground: { solids }, solids: lights(solids.filter((b) => b.hy > 0.08 && b.hx > 0.3)), lamps: s.lamps, lights: { clock: 5.9 },
+    things: [train.group, tea.mesh, props.mesh(g), shade.mesh(over), steam.mesh, await torn(poster, TORN), ...glows, ...await signs(SIGNS)], look: { shapes: { station: s } }, ground: { solids }, solids: lights(solids.filter((b) => b.hy > 0.08 && b.hx > 0.3)), lamps: s.lamps, lights: { clock: 5.9 },
     // (its cars stand on their own rails' height: train.ts, CAR.rails)
-    tick(dt) { clock.t += dt; }, draw(dt) { const { first, last } = trainAt(clock.t); for (const l of glows) { const on = first + CAR.hz > l.position.x && last - CAR.hz < l.position.x ? 16 : 0; l.intensity += (on - l.intensity) * (1 - Math.exp(-7 * dt)); } m.forEach((x, i) => { x.copy(turn).setPosition(first - i * PITCH, FLOOR, TRACK); }); train.group.visible = first < HALF * 2 + 60; train.draw(m); },
+    tick(dt) { clock.t += dt; }, draw(dt) { steam.tick(dt); const { first, last } = trainAt(clock.t); for (const l of glows) { const on = first + CAR.hz > l.position.x && last - CAR.hz < l.position.x ? 16 : 0; l.intensity += (on - l.intensity) * (1 - Math.exp(-7 * dt)); } m.forEach((x, i) => { x.copy(turn).setPosition(first - i * PITCH, FLOOR, TRACK); }); train.group.visible = first < HALF * 2 + 60; train.draw(m); },
     // (he begins where the lens has room behind him: Mrs Fong's table and the great screen are straight ahead)
     marks: { start: mark(7.4, 0, 5.4, -Math.PI / 2), fong: mark(TABLE.x - 0.9, 0, TABLE.z, Math.PI / 2), tea: mark(TABLE.x + 1.4, 0, TABLE.z, -Math.PI / 2), soup: mark(5.4, 0, 6, Math.PI / 2), stair: mark(-4, 0, 2.6, Math.PI / 2), fei: mark(5.1, BRIDGE, -3.7, 0), bridge: mark(5.7, BRIDGE, 0.2, Math.PI), gap: mark(6.4, BRIDGE, TRACK, Math.PI / 2) },
     box: { min: { x: -12, y: -0.5, z: 0.4 }, max: { x: 12, y: 1.5, z: 11.6 } },

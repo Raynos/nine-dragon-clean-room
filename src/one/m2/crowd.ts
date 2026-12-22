@@ -21,6 +21,8 @@ const SPOTS: readonly Spot[] = [
   { at: [10.6, 3.3], face: N + 0.3, who: 'shop', pose: 'bag', holds: ['bag'] }, { at: [10, 2.7], face: N, who: 'shop', child: true }, { at: [11.4, 3.3], face: W, who: 'granny', pose: 'talk' },
   { at: [0.2, 7], face: W, who: 'porter', pose: 'strap', holds: ['pack'] }, { at: [-0.7, 6.8], face: E, who: 'bun', pose: 'listen' }, { at: [-0.1, 6.1], face: S, who: 'shop', child: true },
   { at: [8.1, 9.5], face: W, who: 'skewer', pose: 'pockets' }, { at: [3.9, 9.9], face: E, who: 'tiles', pose: 'eat' }, { at: [4.8, 10.2], face: W, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'] },
+  // who eats at the second table, by Mrs Fong's
+  { at: [-10.9, 8.62], face: N, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks'], seat: 0.42 }, { at: [-10.9, 7.18], face: S, who: 'tiles', pose: 'eat', seat: 0.42 }, { at: [-11.64, 7.9], face: E, who: 'granny', seat: 0.42 }, { at: [-10.16, 8], face: W, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'], seat: 0.42 },
   // the porters on the stair, and the oldest of them looks at him
   { at: [12.3, 7.9], face: W, who: 'porter', pose: 'fold' }, { at: [12.4, 7.1], face: W, who: 'porter', pose: 'strap' }, { at: [10.9, 10.3], face: W, who: 'porter', pose: 'pockets' },
   { at: [-4.1, 6.9], face: W, who: 'bun', pose: 'fold' }, { at: [-4.7, 8.9], face: W, who: 'shop', pose: 'phone', holds: ['phone'] }, { at: [-12.2, 9.9], face: E, who: 'skewer', pose: 'hip' }, { at: [-6.1, 1.6], face: N, who: 'porter', pose: 'pockets' },
@@ -30,7 +32,7 @@ class One implements Live {
   constructor(i: number, s: Spot) { this.who = { id: `platform/${i}`, role: 'watcher', kind: s.child ? 'child' : undefined, voice: s.who, seed: 1210 + i * 17, pace: 0, stops: [], walks: [] }; this.pos = { x: s.at[0], y: 0, z: s.at[1] }; this.facing = s.face; this.pose = s.pose ?? null; this.holds = s.holds ?? []; this.seat = s.seat; if (s.seat) this.job = 'sit'; }
 }
 export async function platformCrowd(game: Game): Promise<Extra> {
-  const view = new CrowdView(game.scene, game.camera, { bodies: 14, roster: nightRoster(24).filter((o) => o.key !== HER), most: 24, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(32) }), all = SPOTS.map((s, i) => new One(i, s)); let clock = 0; await view.make();
+  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 28, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(32) }), all = SPOTS.map((s, i) => new One(i, s)); let clock = 0; await view.make();
   const off = (p: One): number => Math.hypot(p.pos.x - game.hero.pos.x, p.pos.z - game.hero.pos.z);
   return {
     tick(dt) { clock += dt; const h = game.hero.pos; all.forEach((p, i) => { const d = off(p); p.look = d < 6 && hash2(i, 3) < 0.75 ? { x: h.x, y: h.y + 1.45, z: h.z } : null; }); },

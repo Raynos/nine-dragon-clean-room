@@ -1,4 +1,5 @@
 // What several of this mission's beats share: a talk with a lens of its own, a walk to somebody.
+import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { says } from '../cabin';
@@ -9,10 +10,14 @@ export const shot = (eye: Vec, at: Vec, fov = 42): Lens => ({ eye, look: { yaw: 
 export const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** A talk between him and somebody who stands there: whoever has the word is in the picture, past the other's shoulder */
 export function talkWith(game: Game, id: string, them: Standing, who: string, o: { high?: number; stands?: number } = {}): Playing {
-  const talk = game.talk(id), quest = `m2/${id}`, y = o.high ?? 1.5;
+  const talk = game.talk(id), quest = `m2/${id}`, y = o.high ?? 1.5, light = under(game);
   them.looks = () => game.hero.pos; them.speaks = () => says(quest, game.line) === who; let last = who;
   return {
-    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { them.speaks = null; talk.stop(); },
+    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), stop() { them.speaks = null; light.intensity = 0; talk.stop(); },
+    draw(dt, k) {
+      const h = game.hero.pos, d = Math.max(0.8, flat(h, them.pos)); light.position.set(h.x + ((them.pos.x - h.x) / d) * 0.95, h.y + 1.12, h.z + ((them.pos.z - h.z) / d) * 0.95);
+      light.intensity += ((last === 'tao' ? 1.5 : 0) - light.intensity) * (1 - Math.exp(-9 * dt)); talk.draw?.(dt, k);
+    },
     tick(dt) { const { hero } = game, to = Math.atan2(them.pos.x - hero.pos.x, them.pos.z - hero.pos.z), off = Math.atan2(Math.sin(to - hero.facing), Math.cos(to - hero.facing)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt); },
     lens() {
       const word = says(quest, game.line); if (word) last = word; const his = last === 'tao', a = his ? game.hero.pos : them.pos, b = his ? them.pos : game.hero.pos, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, high = his ? 1.5 : y;
@@ -32,4 +37,7 @@ export function walkTo(game: Game, them: Standing, word: string, o: { near?: num
 }
 /** the same thing once for each place: made when it is first asked for */
 export function once<T>(make: (game: Game) => T): (game: Game) => T { const all = new WeakMap<Game, T>(); return (game) => { let t = all.get(game); if (!t) all.set(game, (t = make(game))); return t; }; }
+/** His face lies in the shade of his hat: while he has the word a little warm light comes up from before him. A place makes it as it opens, dark, so that no
+ * talk has to wait for new shaders */
+export const under = once((game) => { const l = new THREE.PointLight(0xffc68e, 0, 3.2, 1.6); l.castShadow = false; l.name = 'light under his hat'; game.scene.add(l); return l; });
 export type { Beat, Game, Lens, Playing };
