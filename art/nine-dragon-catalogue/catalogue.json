@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:27:47.114020+00:00",
+  "updated": "2026-12-22T08:32:20.120816+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14104,10 +14104,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ambercurl-joiners-sweep-kit-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry"
+      ]
     },
     {
       "id": "bookshop.loaded-modular-bookshelf",
@@ -15717,10 +15720,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-millet-dry-goods-bins",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts"
+      ]
     },
     {
       "id": "shop-signs-v2.wing-kee-barber",
@@ -16529,10 +16535,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ripple-07-roof-cradle-tank-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.double-caged-condenser",
@@ -20687,10 +20696,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-turnstile-bore-09-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "kite-village.swallow-kite",
@@ -26132,10 +26144,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-petal-line-indicator-v2",
       "preview": "previews/ultra-crane-court-five-petals-indicator.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby"
+      ]
     },
     {
       "id": "ultra-crane-court-lobby.kingfisher-call-medallion",
@@ -28564,10 +28579,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+      ]
     },
     {
       "id": "ultra-plum-thread-alley.persimmon-stitch-bag",
@@ -30185,6 +30203,116 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ambercurl | Joiner’s Sweep Kit",
+      "desc": "A formed, genuinely open green enamel dustpan with a turned grip, independently curled wood shavings, and paired folded finishing linens on a worn alder crate. Exact original kit envelope and pivot, three verified visual LODs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ambercurl-joiners-sweep-kit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ambercurl-joiners-sweep-kit-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-2.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-3.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-4.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-5.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-6.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-7.webp",
+        "previews/ultra-ambercurl-joiners-sweep-kit-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Petal Line • Crane Court five-stop indicator",
+      "desc": "Original-fit Through-Tower Station lift indicator with physically bezeled domed ordinal lenses, an amber center, fluted bronze and decorative petrol enamel. Three verified LODs; same-camera comparison and placement above the exact archived portal and next to the original call medallion.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-petal-line-indicator-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-crane-court-petal-line-indicator-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-crane-court-petal-line-indicator-v2-2.webp",
+        "previews/ultra-crane-court-petal-line-indicator-v2-3.webp"
+      ]
+    },
+    {
+      "name": "West Market • Red Millet No. 07 dry-goods bins",
+      "desc": "Six open stoneware grain vessels, fitted geometric grain kernels, fitted pine counter and two jute sacks. Original fit, editable source, three verified LODs and six native proofs. Context scenery not packaged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-red-millet-dry-goods-bins",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-red-millet-dry-goods-bins-1.webp",
+      "morePreviews": [
+        "previews/ultra-red-millet-dry-goods-bins-2.webp",
+        "previews/ultra-red-millet-dry-goods-bins-3.webp",
+        "previews/ultra-red-millet-dry-goods-bins-4.webp",
+        "previews/ultra-red-millet-dry-goods-bins-5.webp",
+        "previews/ultra-red-millet-dry-goods-bins-6.webp"
+      ]
+    },
+    {
+      "name": "Ripple 07 • Water Tower Village Cradle Cistern",
+      "desc": "Pressed elliptical metal ends, rolled bands, a curved enamel mark and shaped twin bolted cradle saddles under a sealed civic reservoir. Original exact rooftop fit with three verified GLB tiers, editable source and a matched donor-source replay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ripple-07-roof-cradle-tank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ripple-07-roof-cradle-tank-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ripple-07-roof-cradle-tank-v2-2.webp",
+        "previews/ultra-ripple-07-roof-cradle-tank-v2-3.webp",
+        "previews/ultra-ripple-07-roof-cradle-tank-v2-4.webp",
+        "previews/ultra-ripple-07-roof-cradle-tank-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Turnstile Bore 09 · Throat’s Foot",
+      "desc": "Throat’s Foot wall vent in fired oxblood ceramic, glazed celadon and thick cast bronze. Eleven independently modeled swept baffles with physically recessed openings and a bronze-framed transit crest. Three editable metric LODs, exact original slot, matched old/new and native concourse proof. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-turnstile-bore-09-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-turnstile-bore-09-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-turnstile-bore-09-v2-2.webp",
+        "previews/ultra-turnstile-bore-09-v2-3.webp",
+        "previews/ultra-turnstile-bore-09-v2-4.webp",
+        "previews/ultra-turnstile-bore-09-v2-5.webp",
+        "previews/ultra-turnstile-bore-09-v2-6.webp",
+        "previews/ultra-turnstile-bore-09-v2-7.webp",
+        "previews/ultra-turnstile-bore-09-v2-8.webp",
+        "previews/ultra-turnstile-bore-09-v2-9.webp",
+        "previews/ultra-turnstile-bore-09-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Town • Mulberry Loop 17 sewing casket",
+      "desc": "Original-fit compact reed sewing box with eleven physically divided side coils, indigo repair ties, twisted lid handle, and an actual lined open interior under separate static crown. Matched detail and tailor worktop images use the direct original Plum Thread Alley GLB. Three verified independent LODs, native maker evidence only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-2.webp",
+        "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-3.webp",
+        "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-4.webp",
+        "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-5.webp",
+        "previews/ultra-sparrow-town-mulberry-loop-coiled-sewing-casket-v2-6.webp"
+      ]
+    },
     {
       "name": "Cloudseal | Decorative Courtyard Wall",
       "desc": "Five stepped ceramic caps with a real jointed glazed coping course, double-sided pressed celadon rosettes and tendrils, and wrapped limestone piers. Preserves exact original module shape, dimensions and pivot. Three verified visual LODs; decorative art only.",
