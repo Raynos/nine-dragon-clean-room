@@ -36,6 +36,7 @@ def deck_line(name,pts,y,w,ons):
     for i,(a,b_) in enumerate(zip(pts,pts[1:])):        # the deck runs through over the trestle, which it holds upright in the storm: some 5 MN sideways go into the cliff at its end. So that seat is longer and the wall under its landing thicker than elsewhere
         truss(f'{name}.{i}',a,b_,y,w,CD,[ons[i],ons[i+1]],big=(2.8,2.2)); SPANS.append((f'{name}.{i}',y,round(math.dist(a,b_),1)))
 deck_line('cross W',[(TX-ro,LZ),(-95.,LZ),xl],CROSS,8.,['lantern.6.16',fr[-95.](CROSS,CD),'land.cross W.top']); deck_line('cross E',[(TX+ro,LZ),(95.,LZ),xr],CROSS,8.,['lantern.6.31',fr[95.](CROSS,CD),'land.cross E.top'])
+P[IX['cross E.1']].setdefault('clear',[]).append('way.*')      # the way beside the landing lay 12 cm deep in its end, and the test took that for a clamp
 deck_line('low W',[(TX-ro-.6,LZ),(-95.,LZ),yl],LOWW,6.4,['lantern.3.16',fr[-95.](LOWW,CD),'land.low W.top']); deck_line('low E',[(TX+ro+.6,LZ),(95.,LZ),yr],LOWE,6.4,['lantern.2.31',fr[95.](LOWE,CD),'land.low E.top'])
 LAN['doors'].update({(7,16):(4.2,4,2),(7,31):(4.2,4,2),(4,16):(3.3,3.6,2.4),(3,31):(3.3,3.6,2.4)}); keep('cross street',-150,150,CROSS-6,CROSS+6,LZ-5,LZ+5)
 # ==== 4. bridges from tower to wall ====================================================================================
