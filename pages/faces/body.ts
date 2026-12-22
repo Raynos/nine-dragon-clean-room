@@ -37,6 +37,8 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   renderer.setAnimationLoop(draw);
   const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 10)); };
   Object.assign(window, { __faces: { people, renderer, scene, camera, now, triangles: { all: 0 }, step,
+    /** a flash, 0 to 1, and how far he is gone, 0 to 1 */
+    hit: async (lit: number, gone: number): Promise<void> => { for (const h of people) { h.lit.setScalar(lit); h.fade(gone); } await settle(20); },
     show: async (o: Partial<typeof now>): Promise<void> => { Object.assign(now, o); light(); await settle(50); },
     /** milliseconds of drawing on the graphics card and of moving him, the middle one of `n` frames */
     time: async (n = 120): Promise<{ card: number; moving: number; draws: number; triangles: number }> => {

@@ -2,6 +2,7 @@
 // head, the eyes and the moves of the mouth from them and gives them to the head, which has its own names for them.
 import * as THREE from 'three/webgpu';
 import { Person } from './person';
+import { t, type N } from './tsl';
 import { MORPHS } from '../hero/head';
 import type { Hero } from '../hero/hero';
 
@@ -19,12 +20,26 @@ const JAW = .24, OPEN = .55;
 /** from this many pixels of picture between chin and crown on, the finer size is drawn */
 const NEAR = 105;
 
+const DARK = new THREE.Color(0, 0, 0);
+/** as the body does (hero/materials.ts): a flash of its own, and going dark and out of the picture grain by grain */
+const LIT = t.uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }: { object?: THREE.Object3D }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
+const GONE = t.uniform(0).onObjectUpdate(({ object }: { object?: THREE.Object3D }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
+function goes(m: THREE.NodeMaterial & { colorNode: N; emissiveNode?: N; maskNode: N }): void {
+  if (m.userData.goes) return; m.userData.goes = true;
+  if (m.colorNode) m.colorNode = m.colorNode.mul(GONE.mul(.85).oneMinus());
+  m.emissiveNode = m.emissiveNode ? m.emissiveNode.add(LIT) : LIT;
+  const here = t.float(52.9829189).mul(t.dot(t.screenCoordinate.xy, t.vec2(.06711056, .00583715)).fract()).fract().mul(.98).add(.01).greaterThan(GONE);
+  m.maskNode = m.maskNode ? m.maskNode.and(here) : here;
+}
+
 export class Worn {
   private readonly play: Person;
   private readonly far: Person;
   private readonly rest = { neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
   private readonly at = new THREE.Vector3();
   private tall = 0;
+  /** every piece of it, and whether it throws a shadow */
+  private readonly pieces: [THREE.Mesh, boolean][] = [];
   private readonly now: Record<string, number> = {};
 
   private constructor(readonly body: Hero, people: Person[]) {
@@ -35,7 +50,11 @@ export class Worn {
     for (const bone of ['neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
     for (const p of people) {
       p.group.position.copy(place); body.group.add(p.group);
-      p.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.onBeforeRender = (r, _s, camera): void => this.seen(r as unknown as THREE.WebGPURenderer, camera); });
+      p.group.traverse((o) => {
+        const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
+        mesh.userData.lit = body.lit; mesh.userData.gone = body.gone; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
+        mesh.onBeforeRender = (r, _s, camera): void => this.seen(r as unknown as THREE.WebGPURenderer, camera);
+      });
     }
     this.takeOff(); this.follow(0); for (const p of people) p.settle();
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };
@@ -71,7 +90,9 @@ export class Worn {
 
   /** once a frame, after the body has moved */
   follow(dt: number): void {
-    const near = this.tall > NEAR * (this.play.group.visible ? .9 : 1), { face } = this.body.anim, here = this.body.gone.value <= .5;
+    const near = this.tall > NEAR * (this.play.group.visible ? .9 : 1), { face } = this.body.anim, here = this.body.gone.value < .99, skin = this.body.meshes[0];
+    // it is drawn for the same cameras and throws its shadow as long as the body does
+    for (const [m, casts] of this.pieces) { m.layers.mask = skin.layers.mask; m.castShadow = casts && skin.castShadow; }
     this.play.group.visible = near && here; this.far.group.visible = !near && here;
     const p = near ? this.play : this.far, { x, y, z } = p.group.position;
     for (const [bone, to] of [['neck', p.trunk], ['head', p.skull]] as const) {
