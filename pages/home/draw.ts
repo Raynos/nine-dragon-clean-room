@@ -31,7 +31,7 @@ const DOOR: Readonly<Record<string, { seed: number; high: number }>> = { 'noodle
 /** a room's own hole in the lane's wall, as wallWith wants it: x along the lane as seen from it */
 const hole = (q: Plot, at: string): Hole | null => { const w = way({ at, to: 'window' })!, a = w.ax === 'x' ? out(q.frame, w.line, w.lo) : out(q.frame, w.lo, w.line), b = w.ax === 'x' ? out(q.frame, w.line, w.hi) : out(q.frame, w.hi, w.line); if (Math.abs(a.z - b.z) > .1 || Math.min(Math.abs(a.z + THICK), Math.abs(a.z - WIDE - THICK)) > .1) return null; const x = [a.x, b.x].sort((c, d) => c - d) as [number, number]; return [x[0], .95, x[1], 2.05]; };
 
-export interface Built { place: Place; solids: BoxCol[]; triangles: number }
+export interface Built { place: Place; solids: BoxCol[]; /** the same without the two unseen walls that keep him in the lane: guards come round its ends */ open: BoxCol[]; triangles: number }
 export function build(taken: (home: string, thing: Owned) => boolean, homes: Readonly<Record<string, { owned: readonly Owned[] }>>, hour: number): Built {
   /** what the room would have drawn itself */ const pieces = new Map<Owned, ReturnType<typeof dressRoom>['takes'][number]>();
   const lane = new Shape(), wet = new Shape(), shapes: Record<string, Shape> = { lane }, stops: Box[] = [], hard: Box[] = [], movers: Mover[] = [], [x0, x1] = ENDS;
@@ -61,10 +61,11 @@ export function build(taken: (home: string, thing: Owned) => boolean, homes: Rea
     const z0 = south ? WIDE : -THICK, z1 = z0 + THICK; let x = x0 as number; for (const q of [...mine].sort((a, b) => a.door.x - b.door.x)) { hard.push([[x, 0, z0], [q.door.x - q.door.half, HIGH, z1]]); hard.push([[q.door.x - q.door.half, DOOR[q.id].high, z0], [q.door.x + q.door.half, HIGH, z1]]); x = q.door.x + q.door.half; } hard.push([[x, 0, z0], [x1, HIGH, z1]]);
   }
   stops.push(...hard.filter((b) => b[1][1] === HIGH));
+  const ends: Box[] = [];
   // its ends: a turn, and a lit wall beyond it
   for (const [x, side] of [[x0, -1], [x1, 1]] as const) {
     lane.at([x + side * 2.4, 0, WIDE / 2], side < 0 ? 90 : -90, () => { wallWith(lane, [-6, 0, 6, HIGH], [], p('concrete-boards', [.6, .64, .7], { wet: .6, grime: 1 }), .3); for (const [X, Y] of [[-1.2, 1.4], [.4, 4], [-1.6, 4.4]] as const) lane.pane({ at: [X, Y, .02], wide: 1.1, tall: 1.3, lit: .8, room: 3 }); });
-    stops.push([[x + side * 2.4 - .2, 0, -4], [x + side * 2.4 + .2, HIGH, WIDE + 4]]); hard.push([[x + (side < 0 ? -.3 : 0), 0, -1], [x + (side < 0 ? 0 : .3), 4, WIDE + 1]]);
+    stops.push([[x + side * 2.4 - .2, 0, -4], [x + side * 2.4 + .2, HIGH, WIDE + 4]]); const end: Box = [[x + (side < 0 ? -.3 : 0), 0, -1], [x + (side < 0 ? 0 : .3), 4, WIDE + 1]]; ends.push(end); hard.push(end);
     lane.lamp({ at: [x + side * 1.2, 2.9, WIDE / 2], colour: [1, .42, .3], power: 40, reach: 9, kind: 'sign' });
   }
   for (let i = 0; i < 3; i++) lane.lamp({ at: [-5.4 + i * 5.2, 3.3, i % 2 ? .5 : WIDE - .5], colour: i % 2 ? [.55, .85, 1] : [1, .66, .36], power: 46, reach: 8, kind: 'lamp' });
@@ -73,6 +74,6 @@ export function build(taken: (home: string, thing: Owned) => boolean, homes: Rea
   const floor: Box = [[-60, -1, -60], [60, 0, 60]], b = before(PLOTS[1]);
   return {
     place: { shapes, movers, wet, solids: [[[-60, -1, -60], [60, -.02, 60]], ...stops], hour, exposure: 1.5, sky: .35, spots: { lane: { eye: [b.x - 5, 1.7, WIDE / 2], at: [b.x, 1.4, WIDE / 2], fov: 70 } } },
-    solids: [floor, ...hard].map(col), triangles: Object.values(shapes).reduce((n, s) => n + s.triangles, 0),
+    solids: [floor, ...hard].map(col), open: [floor, ...hard.filter((b) => !ends.includes(b)), ...stops.filter((b) => !hard.includes(b))].map(col), triangles: Object.values(shapes).reduce((n, s) => n + s.triangles, 0),
   };
 }
