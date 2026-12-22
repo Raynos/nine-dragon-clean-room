@@ -1,6 +1,7 @@
 // What the big doors and the pumps look like in their grey rooms: weight, edges and marks one can read them by, not the city.
 // Cost: a room is two or three baked meshes, a door one or two, a pump two; the crank, its drum and the rollers turn by themselves.
 import * as THREE from 'three/webgpu';
+import { cameraPosition, color, float, fract, fwidth, length, mix, mx_noise_float, positionLocal, positionWorld, smoothstep, vec3 } from 'three/tsl';
 import { clamp } from '../core/rng';
 import { ball, bar, disc, GroundView, I, person, pipe, put, about, v } from './ground-view';
 import { crankOf, GATE, HEAVY, IRON, PUMP, STORM, type HeavyId, type HeavyRun } from './heavy';
@@ -84,9 +85,11 @@ export class HeavyView extends GroundView {
   // ---------------------------------------------------------------- the storm doors
   private storm(): void {
     const { half: w, tall, thick, small } = STORM, b = new Bake(), glow = new Bake(), metal = new Bake(), { rng } = this, [l, r, tiny] = this.run.rides.rides, hx = w / 2 - 0.02;
-    this.ground(b, (s) => (s.tone === 'floor' ? rgb(0x5a5e62) : rgb(0x6e7276))); for (let x = -30; x < 30; x += 3) b.box(I, x, 0.004, 0, 0.02, 0.004, 30, rgb(0x474b4f)); b.box(I, 0, 0.008, 0, w, 0.008, 0.42, BLACK); for (const e of [-1, 1]) for (let i = 0; i < 40; i++) b.box(I, -w + 0.2 + i * 0.4, 0.01, e * 0.62, 0.2, 0.008, 0.1, i % 2 ? YELLOW : BLACK);
+    this.square(); this.ground(b, (s) => (s.tone === 'floor' ? null : rgb(0x6e7276))); b.box(I, 0, 0.008, 0, w, 0.008, 0.42, BLACK); for (const e of [-1, 1]) for (let i = 0; i < 40; i++) b.box(I, -w + 0.2 + i * 0.4, 0.01, e * 0.62, 0.2, 0.008, 0.1, i % 2 ? YELLOW : BLACK);
     // lamps on his side, cold; behind the doors warm light, which is all one sees of them from high up
     for (const x of [-6, 0, 6]) this.strung(b, glow, x, 5.6, -8, 0.9, 0xcfe0f4); for (const x of [-4, small.x, 7]) this.strung(b, glow, x, 4.2, 6, 2.2, 0xffa850); this.lamp(v(small.x, 1.6, 1.8), 0xffb060, 2.4);
+    // the two gate houses: an edge round each roof, and one window with a light in it
+    for (const e of [-1, 1]) { const x = e * (w + 4.5), edge = rgb(0x8d9498); for (const z of [-5.6, 5.6]) { for (const q of [-1, 1]) { b.box(I, x + q * 4.55, 12.12, z, 0.16, 0.2, 5.1, edge); b.box(I, x, 12.12, z + q * 5.05, 4.7, 0.2, 0.16, edge); } b.box(I, x, 12.01, z, 4.4, 0.01, 4.9, rgb(0x4c5054)); } const at = x - e * (e > 0 ? 2.1 : 0.6), y = e > 0 ? 8.3 : 6.4; glow.box(I, at, y, -10.62, 0.62, 0.8, 0.03, rgb(0xffb469, 2.6)); for (const q of [-1, 0, 1]) b.box(I, at + q * 0.64, y, -10.67, 0.05, 0.88, 0.05, IRONS); b.box(I, at, y - 0.9, -10.74, 0.8, 0.06, 0.16, edge); }
     glow.box(I, small.x, 0.02, 2.4, small.half, 0.01, 1.9, rgb(0xffa850, 1.2)); this.bake(this.group, b, this.solid);
     // four of them wind the small leaf: a crank with two long bars, on the far side of it and to one side
     const cx = small.x + 2.3; metal.box(I, cx, 0.45, 2.1, 0.34, 0.45, 0.3, IRONS); bar(metal, v(cx, 1.1, 2.1), v(small.x, small.tall + 1.1, 0.5), 0.02, BLACK); for (const [x, z] of [[-1.05, 1.75], [-1.05, 2.45], [1.05, 1.75], [1.05, 2.45]]) { const c = new Bake(); person(c, 0, 0, 0, rng, false, 0x3f5a86); const g = new THREE.Group(); this.bake(g, c, this.solid); g.position.set(cx + x, 0, z); this.group.add(g); const way = x > 0 ? 1 : -1; this.spins.push({ mesh: g, axis: 'x', by: () => (this.winding ? 0.16 * Math.sin(this.time * 9 + (way > 0 ? 0 : Math.PI)) : 0) }); }
@@ -97,10 +100,21 @@ export class HeavyView extends GroundView {
     const lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), this.glow, 26), one = new Bake(); person(one, 0, 0, 0, rng, false, 0x6a5a50); const coats = new THREE.InstancedMesh(one.geometry(), this.solid, 26), hue = new Float32Array(lamps.geometry.attributes.position.count * 3).fill(0); for (let i = 0; i < hue.length; i += 3) { hue[i] = 6; hue[i + 1] = 3.2; hue[i + 2] = 1.2; } lamps.geometry.setAttribute('color', new THREE.BufferAttribute(hue, 3)); lamps.frustumCulled = coats.frustumCulled = false; this.group.add(lamps, coats);
     // what one sees of it from high up: the light that falls out of it on the square, wider and further as it opens, and a pool round every lamp
     const light = new THREE.MeshBasicNodeMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), at: number[] = [], c: number[] = [], idx: number[] = [], N = 14;
-    for (let i = 0; i <= N; i++) { const t = i / N, half = small.half + 3.6 * t, k = 1.7 * (1 - t) ** 1.6; for (const [e, q] of [[-1, 0], [-0.72, 1], [0.72, 1], [1, 0]]) { at.push(e * half, 0, -t); c.push(1.5 * k * q, 0.74 * k * q, 0.26 * k * q); } if (i < N) for (let j = 0; j < 3; j++) { const o = i * 4 + j; idx.push(o, o + 1, o + 5, o, o + 5, o + 4); } }
-    const fan = new THREE.BufferGeometry(); fan.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); fan.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); fan.setIndex(idx); const fallen = new THREE.Mesh(fan, light); fallen.position.set(small.x, 0.03, -thick - 0.02); fallen.frustumCulled = false; this.group.add(fallen); this.fan = fallen;
-    const pool = new THREE.CircleGeometry(1.25, 20).rotateX(-Math.PI / 2), pc = new Float32Array(pool.attributes.position.count * 3); pc.set([1.1, 0.56, 0.2], 0); pool.setAttribute('color', new THREE.BufferAttribute(pc, 3)); this.pools = new THREE.InstancedMesh(pool, light, 26); this.pools.frustumCulled = false; this.group.add(this.pools); this.walkers = { mesh: lamps, n: 26 }; this.coats = coats;
+    for (let i = 0; i <= N; i++) { const t = i / N, half = small.half + 4.6 * t, k = 2.3 * (1 - t) ** 1.5; for (const [e, q] of [[-1, 0], [-0.72, 1], [0.72, 1], [1, 0]]) { at.push(e * half, 0, -t); c.push(1.5 * k * q, 0.74 * k * q, 0.26 * k * q); } if (i < N) for (let j = 0; j < 3; j++) { const o = i * 4 + j; idx.push(o, o + 1, o + 5, o, o + 5, o + 4); } }
+    const fan = new THREE.BufferGeometry(); fan.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); fan.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); fan.setIndex(idx); const wetLight = new THREE.MeshBasicNodeMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), w2 = positionWorld.xz; wetLight.colorNode = vec3(mix(float(0.5), float(1.9), smoothstep(-0.15, 0.4, mx_noise_float(vec3(w2.x.mul(0.55), 3, w2.y.mul(0.3))))).mul(mx_noise_float(vec3(w2.x.mul(2.6), 9, w2.y.mul(0.7))).mul(0.45).add(1)).mul(mix(float(0.16), float(1), smoothstep(18, 95, length(positionWorld.sub(cameraPosition)))))); /* (strong from high up; to somebody who stands in it a shine on wet ground, not a white carpet) */ const fallen = new THREE.Mesh(fan, wetLight); fallen.position.set(small.x, 0.03, -thick - 0.02); fallen.frustumCulled = false; this.group.add(fallen); this.fan = fallen;
+    const pool = new THREE.CircleGeometry(1.25, 20).rotateX(-Math.PI / 2), pc = new Float32Array(pool.attributes.position.count * 3); pc.set([1.1, 0.56, 0.2], 0); pool.setAttribute('color', new THREE.BufferAttribute(pc, 3)); this.pools = new THREE.InstancedMesh(pool, light, 26); this.pools.frustumCulled = false; this.group.add(this.pools); { let at = 0; for (let i = 0; i < 26; i++) { this.goes.push({ at, pace: i === 7 ? 0.98 : 1.25 + rng.next() * 0.05, off: (rng.next() - 0.5) * 0.9, sway: rng.next() * 6, size: 0.82 + rng.next() * 0.34 }); at += i === 7 ? 5.2 : [2, 3, 9, 14, 15, 20].includes(i) ? 0.75 + rng.next() * 0.3 : 1.9 + rng.next() * 2; } } this.walkers = { mesh: lamps, n: 26 }; this.coats = coats;
   }
+  /** The square before them: wet slabs that go off into the haze. It has no edge, from the ground nor from 150 m up */
+  private square(): void {
+    const m = new THREE.MeshStandardNodeMaterial({ metalness: 0.02 }), p = positionLocal.xz, wet = smoothstep(-0.6, 0.7, mx_noise_float(vec3(p.x.mul(0.09), 0, p.y.mul(0.09)))), here = smoothstep(96, 14, length(p)), big = mx_noise_float(vec3(p.x.mul(0.035), 7, p.y.mul(0.035))).mul(0.3).add(1);
+    // (joints: a dark line every three metres one way and six the other, gone where they are finer than a dot)
+    const joint = (at: ReturnType<typeof float>, every: number) => { const u = at.div(every), d = fract(u).sub(0.5).abs().mul(every), w = fwidth(at).max(0.02); return smoothstep(w.mul(1.5).add(0.02), 0.02, float(every / 2).sub(d)).mul(smoothstep(0.5, 0.08, w)); };
+    const lines = joint(p.x as never, 3).max(joint(p.y as never, 6)).mul(0.3).oneMinus();
+    m.colorNode = color(0x5a5e62).mul(big).mul(mix(float(1.05), float(0.72), wet)).mul(lines).mul(here); m.roughnessNode = mix(float(0.86), float(0.34), wet.mul(here)); m.emissiveNode = color(this.air.fog).mul(here.oneMinus());
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(240, 64).rotateX(-Math.PI / 2), m); disc.receiveShadow = true; this.group.add(disc);
+  }
+  /** who comes through it: when, how fast, how far beside the others; two or three keep together, and one falls behind */
+  private readonly goes: { at: number; pace: number; off: number; sway: number; size: number }[] = [];
   private coats: THREE.InstancedMesh | null = null; private pools: THREE.InstancedMesh | null = null; private fan: THREE.Mesh | null = null; private since = 0;
   /** the four are at their crank */
   private get winding(): boolean { const t = this.run.rides.rides[2]; return t.to === 2; }
@@ -109,8 +123,12 @@ export class HeavyView extends GroundView {
     super.update(dt, k); this.time += dt; for (const s of this.spins) s.mesh.rotation[s.axis] = s.by();
     if (!this.walkers || !this.coats) return;
     const { mesh, n } = this.walkers, open = this.run.rides.rides[2].at === 2, m = new THREE.Matrix4(); this.since = open ? this.since + dt : 0;
-    { const up = clamp((this.run.rides.rides[2].s - STORM.half) / STORM.small.tall, 0, 1); if (this.fan) { this.fan.visible = up > 0.01; this.fan.scale.set(1, 1, 1 + 15 * up); } }
-    for (let i = 0; i < n; i++) { const walked = clamp((this.since - i * 2.1) * 1.25, 0, 40), on = walked > 0 && walked < 40, z = 3 - walked, x = STORM.small.x - 4 * clamp((walked - 5) / 30, 0, 1), y = on ? 0 : -50; mesh.setMatrixAt(i, m.makeTranslation(x + 0.3, y + 1.05, z)); this.pools!.setMatrixAt(i, m.makeTranslation(x + 0.3, y + 0.045, z)); this.coats.setMatrixAt(i, m.makeRotationY(Math.PI).setPosition(x, y + Math.abs(Math.sin(walked * 3)) * 0.03, z)); }
+    { const up = clamp((this.run.rides.rides[2].s - STORM.half) / STORM.small.tall, 0, 1); if (this.fan) { this.fan.visible = up > 0.01; this.fan.scale.set(1, 1, 1 + 25 * up); } }
+    for (let i = 0; i < n; i++) {
+      const g = this.goes[i], walked = clamp((this.since - g.at) * g.pace, 0, 44), on = walked > 0 && walked < 44, z = 3 - walked, out = clamp((walked - 3.2) / 4, 0, 1), step = walked * 3 + g.sway, x = STORM.small.x - 5 * clamp((walked - 5) / 34, 0, 1) ** 1.3 + out * (g.off + 0.25 * Math.sin(walked * 0.35 + g.sway)), y = on ? 0 : -50;
+      const swing = 0.11 * Math.sin(step), lx = x + 0.3 + swing, lz = z + 0.07 * Math.cos(step * 0.5);
+      mesh.setMatrixAt(i, m.makeTranslation(lx, y + 1.05 + 0.04 * Math.abs(Math.sin(step)), lz)); this.pools!.setMatrixAt(i, m.makeScale(g.size, 1, g.size).setPosition(lx + swing, y + 0.045 + i * 0.0004, lz)); this.coats.setMatrixAt(i, m.makeRotationY(Math.PI).setPosition(x, y + Math.abs(Math.sin(step)) * 0.03, z));
+    }
     mesh.instanceMatrix.needsUpdate = this.coats.instanceMatrix.needsUpdate = this.pools!.instanceMatrix.needsUpdate = true;
   }
 }
