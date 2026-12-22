@@ -52,6 +52,7 @@ class Eye extends THREE.Node {
   private readonly rate = uniform(new THREE.Vector2(1, 1)); private readonly before: N = texture(this.last.texture); private readonly result: N = passTexture(this as N, this.next.texture);
   private readonly read = new THREE.NodeMaterial(); private readonly follow = new THREE.NodeMaterial(); private readonly quad = new THREE.QuadMesh(this.read);
   private readonly clock = new ExposureClock(); private state: N; private first = true; held = 0;
+  anew(): void { this.first = true; }
   constructor(private readonly scene: N, private readonly base: N) { super('vec4'); this.updateBeforeType = THREE.NodeUpdateType.FRAME; }
   override setup(builder: N): N {
     this.read.fragmentNode = Fn(() => {
@@ -113,7 +114,9 @@ export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>;
   /** Keeps the eye as open as it is, when a light goes out: else it opens and gives the light back. 1 holds it, 0 lets it go, and
    *  between them it follows slowly, as eyes get used to the dark. Whoever holds it lets it go. Not before the place is
    *  loaded and has been looked at: held on a half-made, dark picture it stays wide open and all burns out. */
-  hold(much: number): void }
+  hold(much: number): void;
+  /** The next reading is taken whole, like the first. For when what the eye saw until now was no picture: half a place, or none. */
+  anew(): void }
 
 export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, o: DarkOpts = {}): Dark {
   const pipeline = new THREE.RenderPipeline(renderer);
@@ -163,7 +166,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     if (!steady) seen = grained((fxaa(rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never) as N) as N).rgb);
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }

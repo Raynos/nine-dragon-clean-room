@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { darkPicture } from '../../src/look/dark';
+import { inBackground } from '../../src/look/ready';
 import { CityAir } from '../../src/look/light/air';
 import { rockMaterial, rockSheets, type Rock } from '../../src/look/green/cliff';
 import { goodsMaterial, goodsSheets } from '../../src/look/green/goods';
@@ -35,7 +36,7 @@ export interface Stage { aim(s: Spot): void; settle(frames?: number): Promise<vo
 export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: URLSearchParams): Promise<Stage> {
   const without = `${ask.get('without') ?? ''},${place.without ?? ''}`.split(','), has = (what: string): boolean => !without.includes(what);
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
-  renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; await renderer.init();
+  renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; await renderer.init(); const ready = inBackground(renderer);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .05, 400), all = [...Object.values(place.shapes), ...(place.movers ?? []).map((m) => m.shape)], boards = all.flatMap((s) => s.boards), lamps = Object.values(place.shapes).flatMap((s) => s.lamps) as Lamp[];
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id)), dirtPictures(), roomPictures(), boardAtlas(boards)]), now = weather();
   const solids = place.solids.map(([a, b]) => ({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: (b[0] - a[0]) / 2, hy: (b[1] - a[1]) / 2, hz: (b[2] - a[2]) / 2 }));
@@ -61,10 +62,11 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
   if (place.sky !== undefined) (light.sky.value as THREE.Color).multiplyScalar(place.sky);
   const size = (): void => { renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
   const aim = (s: Spot): void => { camera.fov = s.fov ?? 50; camera.position.set(...s.eye as [number, number, number]); camera.lookAt(...s.at as [number, number, number]); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); };
-  let frames = 0, last = performance.now(), seconds = 0;
+  let frames = 0, last = performance.now(), seconds = 0, byHand = false;
   const each: Stage['each'] = [];
   const draw = (by?: number): void => { const t = performance.now(), dt = by ?? Math.min(.05, (t - last) / 1000); last = t; if (!ask.has('frozen')) seconds += dt; for (const f of each) f(dt); place.tick?.(seconds); for (const b of blown) b.wind(air?.storm ?? { now: WEATHER.dry, gust: 1, time: seconds }); (place.movers ?? []).forEach((v, i) => { v.at(seconds, m); pieces.move(`mover ${i}`, m); }); if (air) air.follow(camera, dt); else hours.follow(camera.position); if (place.movers?.length) hours.sun.shadow.needsUpdate = false; if (mirror && !air) mirror.time.value += dt; if (!air) light.follow(camera.position, dt); dark.render(); frames++; }; const run = (): void => draw(); renderer.setAnimationLoop(run);
-  const settle = async (n = 60): Promise<void> => { while (!light.grids.fine.low || light.grids.fine.busy || light.grids.coarse.busy) await new Promise((r) => setTimeout(r, 30)); const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
+  // (while shaders are on their way, pieces are missing from the picture: the sun's shadow and the eye's first reading are taken again after it)
+  const settle = async (n = 60): Promise<void> => { if (!byHand) { await ready.all(() => frames); hours.sun.shadow.needsUpdate = true; dark.anew(); } while (!light.grids.fine.low || light.grids.fine.busy || light.grids.coarse.busy) await new Promise((r) => setTimeout(r, 30)); const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
   /** One picture at a time: draw it and wait until the chip says that it is done (as src/look/stand/open.ts `alone`): the middle, a low and a high reading in ms */
   const alone = async (n: number): Promise<{ ms: number; low: number; high: number }> => {
     const queue = (renderer.backend as unknown as { device?: GPUDevice }).device?.queue; if (!queue) throw new Error('only WebGPU can say when a picture is done');
@@ -72,6 +74,6 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
     await new Promise<void>((done) => { void renderer.setAnimationLoop(() => { if (waits || all.length >= n) return; waits = true; const t = performance.now(); draw(); void queue.onSubmittedWorkDone().then(() => { waits = false; all.push(performance.now() - t); if (all.length >= n) done(); }); }); });
     renderer.setAnimationLoop(run); all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)]; return { ms: at(.5), low: at(.1), high: at(.9) };
   };
-  let byHand = false; const step = async (dt: number): Promise<void> => { if (!byHand) { byHand = true; await renderer.setAnimationLoop(null); } renderer.info.reset(); draw(dt); await (renderer.backend as unknown as { device?: GPUDevice }).device?.queue.onSubmittedWorkDone(); };
+  const step = async (dt: number): Promise<void> => { if (!byHand) { byHand = true; await renderer.setAnimationLoop(null); } renderer.info.reset(); draw(dt); await (renderer.backend as unknown as { device?: GPUDevice }).device?.queue.onSubmittedWorkDone(); };
   return { aim, settle, alone, step, surfaces: { scans, dirt, now, rooms }, scene, renderer, light, hours, each, camera, frames: () => frames, info: () => ({ draws: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, built: all.reduce((n, s) => n + s.triangles, 0), pieces: pieces.stats, lamps: lamps.length, leaves: place.green?.leaves ?? 0, green: place.green?.triangles ?? 0, cloth: place.cloth?.triangles ?? 0, awnings: place.awnings?.triangles ?? 0, rock: place.rock?.triangles ?? 0, goods: place.goods?.triangles ?? 0 }) };
 }
