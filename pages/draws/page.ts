@@ -1,16 +1,21 @@
-// What a draw costs the processor (row B9b): the same 395 draws, given to three.js in three ways. Plain shapes, no city.
+// What a draw costs the processor (row B9b): the same 395 draws, given to three.js in three ways. Plain shapes, or
+// the plan's own test shapes.
 //
 //   ?way=own        every piece has its own material and buffers
 //   ?way=material   one material for all the walls and one for all that moves; every piece has its own buffers
 //   ?way=shared     the same two materials, and shared buffers (src/draw/shared.ts)
 //   ?still=280 &cast=45 &move=35    pieces that stand, how many of those throw a shadow, and pieces that move (all do)
 //   ?stream=1       four pieces go and four come in every tenth frame, as when he runs through the city
+//   ?on=five        the plan's five test shapes (src/plan/five.ts) in place of the blocks, cut into cells &cut=16 metres wide
 //   ?gl=1           WebGL2      ?sort=1  near pieces first
 //
 // 280 + 45 + 35 + 35 = 395, with the shadow pass counted. Tools read window.__draws.read().
 import * as THREE from 'three/webgpu';
 import { float, mix, normalWorld, positionWorld, texture, uniform, vec3 } from 'three/tsl';
 import { SharedMeshes } from '../../src/draw/shared';
+import type { BoxCol } from '../../src/core/physics';
+import { joinMesh } from '../../src/page/cells';
+import { buildCase } from '../../src/page/grounds/five';
 
 const q = new URLSearchParams(location.search), num = (k: string, or: number): number => Number(q.get(k) ?? or);
 const WAYS = ['own', 'material', 'shared'] as const, way = WAYS.find((w) => w === q.get('way')) ?? 'shared';
@@ -49,8 +54,24 @@ const HUES = [0xa1998c, 0x8d938f, 0xb08a70, 0x7f8f98, 0x9c8f74];
 function block(): THREE.BufferGeometry { const cuts = 10 + Math.floor(rnd() * 12), g = new THREE.BoxGeometry(5 + rnd() * 3, 8 + rnd() * 18, 5 + rnd() * 3, cuts, cuts, cuts); g.computeBoundingSphere(); return g; }
 function body(): THREE.BufferGeometry { const g = new THREE.CapsuleGeometry(0.9, 3.2, 12, 40, 24); g.computeBoundingSphere(); return g; }
 function thing(geometry: THREE.BufferGeometry, x: number, y: number, z: number): Thing { const at = new THREE.Vector3(x, y, z); return { geometry, at, turn: rnd() * 6, matrix: new THREE.Matrix4().makeTranslation(x, y, z) }; }
-const COLUMNS = 20, still = Array.from({ length: STILL }, (_, n) => thing(block(), (n % COLUMNS - (COLUMNS - 1) / 2) * 9.5, 0, -40 - Math.floor(n / COLUMNS) * 12));
-const moving = Array.from({ length: MOVE }, (_, n) => thing(body(), (n - (MOVE - 1) / 2) * 1.5, -2, -22 - (n % 5)));
+/** the plan's shapes where they stand, one mesh for each cell of each shape: the nearest first, so that those throw the shadows */
+function real(from: THREE.Vector3): Thing[] {
+  const cut = num('cut', 16), cells = new Map<string, BoxCol[]>();
+  // (the train's shape has the main tower in it)
+  for (const id of ['train', 'great arch', 'Red Door', 'station hall'] as const) for (const b of buildCase(id).geo.solids) {
+    const key = `${id} ${[b.x, b.y, b.z].map((v) => Math.floor(v / cut)).join()}`, list = cells.get(key); if (list) list.push(b); else cells.set(key, [b]);
+  }
+  return [...cells.values()].map((list) => {
+    const at = ([0, 1, 2] as const).map((a) => (Math.floor([list[0].x, list[0].y, list[0].z][a] / cut) + 0.5) * cut) as [number, number, number], m = joinMesh(list, undefined, at), g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(m.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(m.nrm, 4, true)); g.setIndex(new THREE.BufferAttribute(m.idx, 1)); g.computeBoundingSphere();
+    return thing(g, ...at);
+  }).sort((a, b) => a.at.distanceTo(from) - b.at.distanceTo(from));
+}
+const REAL = q.get('on') === 'five', EYE = REAL ? new THREE.Vector3(-90, 330, 330) : new THREE.Vector3(0, 26, 34), TO = REAL ? new THREE.Vector3(0, 165, -20) : new THREE.Vector3(0, 0, -70);
+const COLUMNS = 20, still = REAL ? real(EYE) : Array.from({ length: STILL }, (_, n) => thing(block(), (n % COLUMNS - (COLUMNS - 1) / 2) * 9.5, 0, -40 - Math.floor(n / COLUMNS) * 12));
+// (in front of the eye, whichever way it looks)
+const ahead = TO.clone().sub(EYE).normalize(), moving = Array.from({ length: MOVE }, (_, n) => thing(body(), EYE.x + ahead.x * 60 + (n - (MOVE - 1) / 2) * 1.5, REAL ? EYE.y + ahead.y * 60 - 12 : -2, REAL ? EYE.z + ahead.z * 60 + (n % 5) : -22 - (n % 5)));
+if (REAL) { sun.position.set(-160, 480, 380); sun.target.position.copy(TO); Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, far: 900 }); camera.far = 1200; (scene.fog as THREE.Fog).far = 1200; }
 
 /** the three ways, behind the same four words */
 interface Holder { add(id: string, t: Thing): void; move(id: string, m: THREE.Matrix4): void; remove(id: string): void }
@@ -78,14 +99,14 @@ moving.forEach((t, n) => bodies.add(`moving ${n}`, t));
 
 const rows: { cpu: number; stream: number; draws: number; triangles: number; gap: number }[] = [], matrix = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0);
 let frames = 0, last = 0;
-camera.position.set(0, 26, 34); camera.lookAt(0, 0, -70);
+camera.position.copy(EYE); camera.lookAt(TO);
 renderer.setAnimationLoop((now: number) => {
   const began = performance.now();
   wet.value = 0.4 + 0.2 * Math.sin(now / 900);
-  camera.position.x = Math.sin(now / 1500) * 1.5; camera.updateMatrixWorld();
+  camera.position.x = EYE.x + Math.sin(now / 1500) * 1.5; camera.updateMatrixWorld();
   moving.forEach((t, n) => { matrix.makeRotationAxis(up, now / 700 + t.turn).setPosition(t.at.x, t.at.y + Math.abs(Math.sin(now / 300 + t.turn)) * 0.4, t.at.z); bodies.move(`moving ${n}`, matrix); });
   const before = performance.now();
-  if (q.get('stream') === '1' && frames % 10 === 0) for (let i = 0; i < 4; i++) { const n = (frames / 10 * 4 + i) % STILL, h = holds(n); h.remove(`still ${n}`); h.add(`still ${n}`, still[n]); }
+  if (q.get('stream') === '1' && frames % 10 === 0) for (let i = 0; i < 4; i++) { const n = (frames / 10 * 4 + i) % still.length, h = holds(n); h.remove(`still ${n}`); h.add(`still ${n}`, still[n]); }
   const stream = performance.now() - before;
   renderer.render(scene, camera);
   frames++;
@@ -97,7 +118,7 @@ renderer.setAnimationLoop((now: number) => {
 const at = (v: number[], k: number): number => [...v].sort((a, b) => a - b)[Math.floor((v.length - 1) * k)] ?? 0;
 function read(): object {
   const cpu = rows.map((r) => r.cpu), draws = at(rows.map((r) => r.draws), .5);
-  return { way, backend: (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU', frames: rows.length, draws, triangles: at(rows.map((r) => r.triangles), .5),
+  return { way, pieces: still.length, backend: (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU', frames: rows.length, draws, triangles: at(rows.map((r) => r.triangles), .5),
     middle: +at(cpu, .5).toFixed(3), busy: +at(cpu, .95).toFixed(3), worst: +at(cpu, 1).toFixed(3), stream: +at(rows.filter((r) => r.stream > 0.02).map((r) => r.stream), .5).toFixed(3), gap: +at(rows.map((r) => r.gap), .5).toFixed(2), held: shared.map((s) => s.stats) };
 }
 Object.assign(window, { __draws: { read, reset: () => { rows.length = 0; } } });

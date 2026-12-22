@@ -1,7 +1,7 @@
 // What a draw costs the processor, for each way of giving three.js the same 395 draws (row B9b; the page is pages/draws).
 //
 //   pnpm next --port 47361
-//   node tools/timing.mjs -- node tools/bench/draws.mjs http://localhost:47361/draws/ [--slow 2] [--rounds 3] [--gl] [--stream]
+//   node tools/timing.mjs -- node tools/bench/draws.mjs http://localhost:47361/draws/ [--slow 2] [--rounds 3] [--gl] [--stream] [--five] [--cut 16]
 //
 // Each way is run in turn, round after round, so that a busy minute on the Mac falls on all of them. The numbers are the
 // middle of the rounds. A run on a busy machine says so.
@@ -45,6 +45,7 @@ const load = loadavg()[0], seen = Object.fromEntries(ways.map((w) => [w, []]));
 for (let n = 0; n < rounds; n++) for (const way of ways) {
   const to = new URL(url); to.searchParams.set('way', way);
   if (process.argv.includes('--gl')) to.searchParams.set('gl', '1'); if (process.argv.includes('--stream')) to.searchParams.set('stream', '1');
+  if (process.argv.includes('--five')) { to.searchParams.set('on', 'five'); to.searchParams.set('cut', arg('cut', 16)); }
   seen[way].push(await run(to.href));
 }
 const mid = (list, k) => list.map((r) => r[k]).sort((a, b) => a - b)[Math.floor(list.length / 2)];
