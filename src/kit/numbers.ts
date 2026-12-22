@@ -27,8 +27,8 @@ export const KIT = {
   letDownTime: start(0.45, 's', 'to set them down'),
   liftReach: start(1.7, 'm', 'how near he must be'),
   // Yun, who does it for a living
-  yunUp: start(5.2, 'm/s', 'M2: "faster than he ever will", which is 2.2'),
-  yunSide: start(3.8, 'm/s', 'across'),
+  yunUp: start(3.5, 'm/s', 'M2: "faster than he ever will", which is 2.2'),
+  yunSide: start(2.7, 'm/s', 'across'),
   yunLeap: start(3, 'm', 'M2: "she jumps the gaps she can make": bare wall between one set of holds and the next, up or across'),
   yunLeapTime: start(0.32, 's', 'gathers, and is over; a longer one takes a little more'),
   yunSlow: start(0.1, 'x', 'all the speed 73 kg take off her on foot'),

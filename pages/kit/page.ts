@@ -27,7 +27,7 @@ async function boot(): Promise<void> {
   let bot: Bot | null = null, game!: Game;
   const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, mover: (place, at, facing) => new Carrier(place, at, facing, built.catches) });
   const hero = page.hero as Carrier, own = hero.tick.bind(hero);
-  hero.tick = (c, look) => { if (bot) { bot.pad.now += M.tick; bot.think(look); } own(bot?.pad ?? c, look); };
+  hero.tick = (c, look) => { if (bot) { bot.pad.now += M.tick; if (game.ended) { bot.pad.move.x = bot.pad.move.y = 0; for (const a of ['jump', 'dodge', 'interact', 'parry', 'attack'] as const) bot.pad.release(a); } else bot.think(look); } own(bot?.pad ?? c, look); };
   // (the page makes Ren Tao's own body; here the body also has people on it)
   page.drawing.scene.remove(page.body.group);
   const body = new LadenBody(page.tier.name === 'phone', room.legs); page.drawing.scene.add(body.group, body.waiting); Object.assign(page, { body });

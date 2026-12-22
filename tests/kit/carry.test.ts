@@ -62,7 +62,7 @@ it('Yun climbs with a grown man on her back, faster than he does alone, and leap
   const wall = [floor(0, 40), box(0, 30, -3, 8, 30, 2)], holds: CatchGeo['holds'] = [{ id: 'a', x: 0, z: -1, nx: 0, nz: 1, half: 2, y0: 0, y1: 8 }, { id: 'b', x: 0, z: -1, nx: 0, nz: 1, half: 2, y0: 10.5, y1: 20 }, { id: 'c', x: 0, z: -1, nx: 0, nz: 1, half: 2, y0: 26, y1: 40 }];
   const height = async (yun: boolean, secs: number) => { const m = await man([], wall, { x: 0, y: 0, z: 0 }, { holds }); if (yun) { m.hero.trade = YUN; m.hero.take({ id: 'tao', kilos: 73, how: 'back' }, true); } m.pad.world(0, -1, m.look); m.run(secs); return { y: m.hero.pos.y, breath: m.hero.stamina, leapt: m.seen.filter((e) => e.type === 'leapt').length }; };
   const tao = await height(false, 1.4), yun = await height(true, 1.4), long = await height(true, 12);
-  expect(yun.y).toBeGreaterThan(tao.y * 1.6); expect(yun.breath).toBe(100);
+  expect(yun.y).toBeGreaterThan(tao.y * 1.3); expect(yun.breath).toBe(100);
   expect(long.leapt).toBe(1); // the 2.5 m gap is hers, the 6 m one is not
   expect(long.y).toBeGreaterThan(17); expect(long.y).toBeLessThan(20);
 });

@@ -56,6 +56,8 @@ export class Carrier extends Climber {
   /** a corner of something heavier than anybody has on his shoulder: the coffin says how it is (coffin.ts) */
   corner: LoadPose | null = null;
   private kneeT = 0;
+  /** a bad leg, 0 to 1: slower, and every other step short (M2 to M3) */
+  limp = 0; private limpT = 0;
   private readonly filter = new Filter();
   /** Yun, in the air between two sets of holds */
   leap: { from: Vec; to: Vec; t: number; hold: HoldFace } | null = null;
@@ -99,6 +101,10 @@ export class Carrier extends Climber {
     for (const p of put) this.onCarry?.({ type: 'putDown', ...p });
     return put;
   }
+  /** something got him and not whoever he carries: never the end of him by itself */
+  hurt(pts: number): void { this.vital.hp = Math.max(1, this.vital.hp - pts); }
+  /** on these holds, but there: she drops down them */
+  teleportHold(y: number): void { this.pos.y = y; this.setVel(0, 0, 0); this.place.phys.teleport(this.cap, this.pos.x, y + M.bodyRadius + M.bodyHalfHeight, this.pos.z); }
   /** nobody on him, at once, with no word about it: a cutscene has them */
   empty(): void { this.people.length = 0; this.busyT = 0; this.winded = false; }
   private begin(t: number, lifting: boolean): void { this.busyT = this.busyFor = t; this.lifting = lifting; }
@@ -136,6 +142,7 @@ export class Carrier extends Climber {
   }
   protected override steer(wx: number, wz: number, speed: number, rate: number): void {
     const h = this.heavy;
+    if (this.limp) { this.limpT += DT * Math.min(1, speed / M.walkSpeed) * 1.55; speed *= (1 - K.limpSlow * this.limp) * (1 - 0.16 * this.limp * Math.max(0, Math.sin(this.limpT * Math.PI * 2))); }
     if (!h) return super.steer(wx, wz, speed, rate);
     let v = Math.min(speed, M.runSpeed * K.loadHurry) * (1 - this.trade.slow * h);
     if (this.winded) v = Math.min(v, M.walkSpeed * 0.8);
