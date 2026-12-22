@@ -18,6 +18,7 @@
 // waits or runs are served by it too. One run and one browser for mission 1, one for missions 2 to 6.
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { shared } from './pages.mjs';
@@ -26,7 +27,8 @@ const ROOT = resolve(import.meta.dirname, '..'), PORT = Number(process.env.PAGES
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 const read = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
 const write = (path, what) => { writeFileSync(`${path}.new`, JSON.stringify(what)); renameSync(`${path}.new`, path); };
-const temp = (await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim();
+// (the same folder for everybody on this Mac, whatever their TMPDIR says; elsewhere there is only the plain one)
+const temp = process.platform === 'darwin' ? (await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim() : tmpdir();
 const mark = markOf(process.env.L16);
 const folder = join(process.env.STILLS_DIR ?? join(temp, 'nine-dragon-stills'), mark.replace(/\W+/g, '-')), taker = join(folder, 'taker.json');
 const PLAIN = new Set(['go', 'shot']);
@@ -91,6 +93,13 @@ export async function uncovered(ab, seconds, wait = pause) {
 
 const waiting = () => (existsSync(folder) ? readdirSync(folder) : []).filter((n) => /^wish-.*\.json$/.test(n)).map((n) => read(join(folder, n))).filter((w) => w && alive(w.pid)).sort((a, b) => a.at - b.at);
 
+class Late extends Error {}
+
+/** Waits until the server has given the page once: under load that took 97 s, and the page's own 100 s ran meanwhile. */
+export async function answered(url, seconds = 180) {
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(seconds * 1000) }); await r.text(); return r.ok; } catch { return false; }
+}
+
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
 async function take() {
   const other = read(taker); if (other?.in && other.pid !== process.pid && alive(other.pid)) return;   // (two at once would share one browser)
@@ -103,9 +112,9 @@ async function take() {
       if (some.some((w) => !/^https?:/.test(w.page))) await shared(PORT);
       const round = rounds(some)[0], said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
-        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await ab('open', round.url);
+        const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await answered(round.url); await ab('open', round.url);
         const mission = /\/one\/?\?/.test(round.url), opened = Date.now();
-        if (mission) { const is = await uncovered(ab, 100); if (is === 'no game' || is === 'covered') throw new Error(`the page had not uncovered itself after 100 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
+        if (mission) { const is = await uncovered(ab, 100); if (is === 'no game' || is === 'covered') throw new Late(`the page had not uncovered itself after 100 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         all(`open after ${((Date.now() - opened) / 1000).toFixed(0)} s: ${round.url}`);
         for (const s of round.steps) {
           if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(s.how); }
@@ -117,7 +126,10 @@ async function take() {
             await ab('screenshot', s.how); said[s.for].push(s.how);
           }
         }
-      } catch (e) { ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
+      } catch (e) {
+        // (on a full machine a page may need longer than that: such wishes come once more, behind the others)
+        if (e instanceof Late && round.wishes.every((w) => !w.again)) { for (const w of round.wishes) write(join(folder, `wish-${w.id}.json`), { ...w, at: Date.now(), again: true }); continue; }
+        ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);
       for (const w of round.wishes) { rmSync(join(folder, `wish-${w.id}.json`), { force: true }); write(join(folder, `done-${w.id}.json`), { ok, said: said[w.id], shared: round.wishes.length }); }
     }
