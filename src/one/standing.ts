@@ -1,0 +1,42 @@
+// Somebody with a part in the first mission who does not fight just now: stands, turns, walks a few steps and looks at someone.
+import type * as THREE from 'three/webgpu';
+import type { Extra } from '../../pages/one/types';
+import type { Vec } from '../core/hook';
+import { angDiff } from '../core/rng';
+import { bucketIn, worn } from '../foes/clips/crew';
+import type { GangRole } from '../hero/gang';
+import { create, type Hero } from '../hero/hero';
+import type { HeroState } from '../hero/state';
+
+export interface Stands { x: number; z: number; y?: number; /** (sin, cos) */ facing: number }
+const TURN = 5, PACE = 1.35;
+
+export class Standing implements Extra {
+  readonly body: Hero; readonly st: HeroState;
+  readonly pos: Vec; facing: number;
+  private to: { x: number; z: number } | null = null; private turns: number; private speed = PACE; private readonly level: (() => void) | null;
+  /** whom he looks at */
+  looks: (() => Vec | null) | null = null;
+  /** has the word just now: his hands go with it */
+  speaks: (() => boolean) | null = null;
+  constructor(private readonly scene: THREE.Object3D, role: GangRole, at: Stands, o: { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean } = {}) {
+    this.body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null } }); worn(role, this.body);
+    this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
+    this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
+  }
+  /** goes there, straight, and turns that way when he has come */
+  goes(x: number, z: number, facing: number, speed = PACE): void { this.to = { x, z }; this.turns = facing; this.speed = speed; }
+  /** is there already */
+  put(x: number, z: number, facing: number): void { this.to = null; this.pos.x = x; this.pos.z = z; this.facing = this.turns = facing; this.st.vel = { x: 0, y: 0, z: 0 }; }
+  get walking(): boolean { return !!this.to; }
+  tick(dt: number): void {
+    const { pos, to, st } = this; let want = this.turns; st.vel.x = st.vel.z = 0;
+    if (to) { const dx = to.x - pos.x, dz = to.z - pos.z, d = Math.hypot(dx, dz), s = this.speed * dt; if (d <= s) { pos.x = to.x; pos.z = to.z; this.to = null; } else { pos.x += dx / d * s; pos.z += dz / d * s; st.vel.x = dx / d * this.speed; st.vel.z = dz / d * this.speed; if (d > 0.6) want = Math.atan2(dx, dz); } }
+    const off = angDiff(this.facing, want); this.facing += Math.sign(off) * Math.min(Math.abs(off), TURN * dt);
+  }
+  draw(dt: number): void {
+    const { st, pos } = this; Object.assign(st.pos, pos); st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0;
+    this.body.update(dt, st); if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
+  }
+  stop(): void { this.scene.remove(this.body.group); }
+}

@@ -1,0 +1,90 @@
+// Mission 1, the first beat: inside the cable car (missions/m01-m05.md, "1. The bucket"). Ho asks for his knives, the sergeant says who
+// he is, the whole car goes quiet and presses back against the walls, and one path is left, to the hatch. The passengers are crowds.ts's,
+// the climb is move/m1.ts's; `leaves` keeps everybody in the car until he stands on its roof.
+//
+// In the car's own frame, as pages/one/README.md has it: floor y 0, his seat z 3.4, the hatch over z -4.6, side doors at x +-2.5, z 0.
+import * as THREE from 'three/webgpu';
+import type { Beat, Extra, Game } from '../../pages/one/types';
+import { clamp } from '../core/rng';
+import { CREW, HO, SERGEANT } from '../foes/clips/crew';
+import { passengers } from './crowds';
+import { CABLE_CAR } from '../move/cars';
+import { TALKS } from '../talk/book';
+import { isLine } from '../talk/data';
+import { Standing } from './standing';
+
+export const PLACES = {
+  /** during the talk, and after it */
+  ho: [{ x: 0, z: 1.9, facing: 0 }, { x: 1.2, z: 2.3, facing: -Math.PI / 2 }], sergeant: [{ x: -1.15, z: 0.9, facing: 0.7 }, { x: -1.3, z: 0.7, facing: Math.PI / 2 }],
+  doors: [{ x: -1.95, z: 0, facing: Math.PI / 2 }, { x: 1.95, z: 0, facing: -Math.PI / 2 }],
+  /** half the path they leave him (m): beyond it people stand, and he does not walk through them. Over so much of his height he is past them */
+  path: 0.62, over: 0.9,
+} as const;
+/** who has the line that is on the screen */
+export const says = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk].steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
+
+class Cabin implements Extra {
+  readonly ho: Standing; readonly all: Standing[]; private open = false;
+  private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>) {
+    const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
+    this.ho = new Standing(scene, HO, ho, { bucket: true }); this.all = [this.ho, new Standing(scene, SERGEANT, boss), ...PLACES.doors.map((d, i) => new Standing(scene, CREW[[0, 3][i]], d, { holds: true }))]; for (const s of this.all) s.looks = him;
+    for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
+    game.extras.add(this);
+  }
+  static async of(game: Game): Promise<Cabin> { let c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, await passengers(game)))); return c; }
+  /** the talk is over: everybody makes room. `now`: they have already */
+  room(now = false): void {
+    if (this.open && !now) return; this.open = true; this.people.back(now); const { ho, sergeant } = PLACES;
+    for (const [s, to] of [[this.ho, ho[1]], [this.all[1], sergeant[1]]] as const) if (now) s.put(to.x, to.z, to.facing); else s.goes(to.x, to.z, to.facing);
+  }
+  /** (he stands on the roof: nobody sees them any more, and they are gone) */
+  tick(dt: number): void {
+    if (this.open && this.game.hero.grounded && this.game.hero.pos.y > CABLE_CAR.roof - 0.3) { this.stop(); return; }
+    this.people.tick(dt); for (const s of this.all) s.tick(dt); const { hero } = this.game, p = hero.pos;
+    // (he does not walk through people: along the path he goes as he likes, and beside it they stand shoulder to shoulder)
+    if (this.open && p.y < PLACES.over && Math.abs(p.x) > PLACES.path) hero.carry({ x: clamp(p.x, -PLACES.path, PLACES.path), y: p.y, z: p.z }, 0);
+  }
+  /** from him to the next of the passengers (m), for what is said round him */
+  nearest(): number | null { return this.people.nearest(); }
+  draw(dt: number): void { this.people.draw(dt); for (const s of this.all) s.draw(dt); }
+  stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
+}
+const cabins = new WeakMap<Game, Cabin>();
+
+/** The talk. Done when it is over or skipped; they make room for him while he already has his legs back */
+export const bucket: Beat = async ({ game, fresh }) => {
+  const cabin = await Cabin.of(game); if (fresh) game.put('seat'); wrap(game); const talk = game.talk('bucket');
+  return {
+    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}),
+    tick(dt) { const is = talk.tick(dt); if (is === 'done') cabin.room(); return is; },
+    draw(dt, between) { talk.draw?.(dt, between); },
+    stop() { talk.stop(); },
+  };
+};
+/** the way out: all of them are still there, also when he begins here again */
+export const leaves = (hatch: Beat): Beat => async (c) => { const cabin = await Cabin.of(c.game); wrap(c.game); cabin.room(c.fresh); return hatch(c); };
+
+// ---------------------------------------------------------------- the cloth on his sword
+/** Wrapped as long as he is in the car. The first cut on the roof is the draw: the cloth tears off, and is gone */
+export function wrap(game: Game): void { if (![...game.extras].some((e) => e instanceof Cloth)) game.extras.add(new Cloth(game, game.him.sockets.sheath)); }
+class Cloth implements Extra {
+  private readonly cloth = new THREE.Group(); private t = -1; private readonly v = new THREE.Vector3();
+  constructor(private readonly game: Game, on: THREE.Object3D) {
+    const s = game.him.body.s, stuff = new THREE.MeshStandardNodeMaterial({ color: 0x7a6a52, roughness: 0.95, side: THREE.DoubleSide }), cord = new THREE.MeshStandardNodeMaterial({ color: 0x3a2417, roughness: 0.9 });
+    // (from over the pommel to under the scabbard's foot; the socket's y runs down the scabbard. Nothing wound by hand is round)
+    const g = new THREE.CylinderGeometry(0.036 * s, 0.05 * s, 1.08 * s, 14, 22), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), k = 1 + 0.1 * Math.sin(a * 3 + y * 21) + 0.07 * Math.sin(y * 47 + a); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.computeVertexNormals();
+    const tube = new THREE.Mesh(g, stuff); tube.castShadow = tube.receiveShadow = true; this.cloth.add(tube); for (const y of [-0.4, -0.12, 0.2, 0.43]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.05 * s, 0.005 * s, 6, 18), cord); r.rotation.x = Math.PI / 2; r.position.y = y * s; this.cloth.add(r); }
+    this.cloth.position.y = 0.3 * s; on.add(this.cloth); game.armed = false;
+  }
+  draw(dt: number): void {
+    const { game, cloth, v } = this, { hero, fight } = game;
+    if (this.t < 0) {
+      if (!fight.fighter.act) return;
+      // the draw
+      game.armed = true; this.t = 0; game.scene.attach(cloth); game.sound('cloth', hero.pos); v.set(-Math.sin(hero.facing) * 2.6 + 1.1, 3.1, -Math.cos(hero.facing) * 2.6);
+    }
+    this.t += dt; v.y -= 7 * dt; v.multiplyScalar(1 - 0.9 * dt); cloth.position.addScaledVector(v, dt); cloth.rotation.x += 7 * dt; cloth.rotation.z += 4.5 * dt; cloth.scale.set(1 + this.t * 1.6, Math.max(0.3, 1 - this.t * 0.6), 1 + this.t * 0.9);
+    if (this.t > 1.6) this.stop();
+  }
+  stop(): void { this.cloth.removeFromParent(); this.game.armed = true; this.game.extras.delete(this); }
+}
