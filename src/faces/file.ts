@@ -20,6 +20,8 @@ export interface HeadFile {
   eyes: [number, number, number][]; radius: number; moves: string[]; parts: Record<string, Piece>;
   /** the edge of each lid from corner to corner: his right eye's upper and lower, then his left's */
   lids: [number, number, number][][];
+  /** a strip of cloth tied round the head: rows of points, the upper edge first (mm) */
+  band?: [number, number, number][][];
   lips: Record<'seam' | 'under nose' | 'chin', [number, number, number]>; crown: number;
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
   chains: { joints: [number, number, number][]; fat: number[]; swing?: number[]; front?: number }[];

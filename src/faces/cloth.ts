@@ -28,6 +28,18 @@ function cloth(colour: [number, number, number], threads: [number, number], shin
   return m;
 }
 
+/** a strip of cloth tied round the head, over the hair; it lies in folds along its length */
+export function band(rows: [number, number, number][][], colour: [number, number, number]): THREE.Mesh {
+  const many = rows[0].length, last = rows.length - 1, mid = (a: number[], b: number[], k: number): number[] => a.map((x, i) => x + (b[i] - x) * k);
+  const g = sheet(8, many, (v, u) => {
+    const c = Math.round(u * many) % many, r = Math.min(last - .001, v * last), i = Math.floor(r), p = mid(rows[i][c], rows[i + 1][c], r - i), a = u * 2 * Math.PI;
+    // the edges are turned in under it, and two or three soft folds run round between them
+    const off = -3 * Math.pow(Math.abs(v * 2 - 1), 6) + 1.1 * Math.sin(v * 17 + 1.4 * Math.sin(a * 2 + 1) + .8 * Math.sin(a * 5)), way = Math.hypot(p[0], p[2] + 75);
+    return new THREE.Vector3(p[0] + p[0] / way * off, p[1] + .8 * Math.sin(a * 3 + 2), p[2] + (p[2] + 75) / way * off).divideScalar(1000);
+  }), mesh = new THREE.Mesh(g, cloth(colour, [26, 420], .7));
+  mesh.castShadow = mesh.receiveShadow = true; return mesh;
+}
+
 /** three loose turns of scarf over a dark coat */
 export function scarf(chin: number): THREE.Group {
   const g = new THREE.Group(), red = cloth([.030, .0085, .0115], [150, 900], .8), dark = cloth([.012, .013, .017], [260, 420], .8);

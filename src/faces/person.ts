@@ -6,12 +6,12 @@ import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
 import { hairMaterial, type HairLook } from './hair';
 import { HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from './hat';
-import { collar, scarf } from './cloth';
+import { band, collar, scarf } from './cloth';
 import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
 import type { RIGS } from './light';
 
-export interface Look { /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
+export interface Look { /** the colour of the strip of cloth tied round the head */ band?: [number, number, number]; /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; /** wears his body's cap always: no hair is drawn inside it, or it would come out through the cloth */ cap?: boolean; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
 export const LOOKS: Record<string, Look> = {
   'ren-tao': { rest: { browDownLeft: .4, browDownRight: .4 }, drops: 1, dirt: .75, wet: .62, sun: .8, round: 'scarf', light: 'picture', eyes: { iris: [.040, .018, .008], ring: [.009, .005, .003] }, hat: { up: .050, back: -.078, tilt: .05 } },
@@ -30,7 +30,7 @@ export const LOOKS: Record<string, Look> = {
   // the bosses and friends of missions 2 to 6
   kang: { cap: true, grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.18, .176, .17], tip: [.68, .67, .65] } },
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
-  yun: { grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
+  yun: { band: [.034, .088, .093], grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
   'madam-rain': { grain: .8, dirt: .05, wet: .45, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.012, .011, .011], tip: [.24, .235, .23], bound: [[0, 18, -88], [0, -48, -142]] } },
   'foreman-wu': { grain: .85, dirt: .15, wet: .10, sun: .35, round: 'collar', light: 'lamp', hair: { root: [.045, .043, .042], tip: [.30, .29, .28] } },
@@ -87,6 +87,7 @@ export class Person {
     const hair = geometry(head, `hair${size}`, false);
     if (o.top !== undefined) { const p = hair.attributes.position, from = hair.index!.array, to: number[] = []; for (let i = 0; i < from.length; i += 3) if (Math.max(p.getY(from[i]), p.getY(from[i + 1]), p.getY(from[i + 2])) < o.top) to.push(from[i], from[i + 1], from[i + 2]); hair.setIndex(to); }
     add('hair', hair, hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, cut === 'play'));
+    if (look.band && head.file.band) this.skull.add(band(head.file.band, look.band));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       // both hats are there from the start, in one material: changing them costs nothing

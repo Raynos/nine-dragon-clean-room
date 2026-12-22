@@ -45,7 +45,7 @@ def scalp(points):
     return project
 
 
-def comb(hairline, centre, messy=False):
+def comb(hairline, centre, messy=False, peak=0):
     """Each guide goes from the edge, over the head, to the base of the knot."""
     h = hairline - 71
     low = 0 if messy else np.clip((90 - centre[1]) / 125, 0, 1)
@@ -81,6 +81,8 @@ def comb(hairline, centre, messy=False):
         drift = 1.65 * np.sin(39 * u + .6) + 1.25 * np.sin(72 * u) + .75 * np.sin(115 * u - .2)
         free = np.clip((abs(abs(u) - .6) - .09) / .1, 0, 1)
         shift = bay + drift * free * np.clip((1 - abs(u)) * 19, 0, 1)
+        if peak:
+            shift -= peak * np.exp(-(u / .036) ** 2)
         return root + inward * shift[..., None], mid
 
     def path(u, t):
@@ -107,10 +109,12 @@ def grow(strips, person, skin, used, tree):
     depth = knot.get('depth', 50) / 2
     height = person.get('hair_height', 5.3)
     project = scalp(skin[used])
-    path, boundary = comb(person.get('hairline', 69), centre, messy)
+    path, boundary = comb(person.get('hairline', 69), centre, messy, knot.get('peak', 0))
     edge, _ = project(boundary(np.linspace(-1, 1, 1025))[0])
     border = cKDTree(edge)
     scatter = np.random.default_rng([seed, 1]).uniform
+
+    grey = knot.get('grey', 0)
 
     def append(p, n, v, kind, play=0, far=0, fade=1., width=None):
         rows, cols = p.shape[:2]
@@ -120,10 +124,23 @@ def grow(strips, person, skin, used, tree):
         if kind == STRAY:
             uv[..., 0] = (128 + width[:, None] * [-320, 320]) / 255
         ids = used[tree.query(p if kind == FILL else p[0, cols // 2])[1]]
+        shade = rand(.05, 1)
+        if grey:
+            # Keep the thick locks dark. Select whole wisps by their roots,
+            # favouring the rim above the brow and the temples.
+            x, _, z = p[0].mean(0)
+            rim = np.clip((z + 73) / 43, 0, 1)
+            temple = rim * np.clip((abs(x) - 32) / 20, 0, 1)
+            chance = grey * (.055 + .59 * rim + .36 * temple)
+            if kind in (FULL, BODY, FILL, CORD):
+                chance = 0
+            elif kind in (FINE, LOOSE, WISP):
+                chance *= .17
+            shade = .92 + .08 * shade if shade > 1 - chance else .025 + .15 * shade
         strips.append(dict(many=np.array([[0, rows]]), across=[[cols, play, far, 0]],
                            pos=p.reshape(-1, 3), nrm=n.reshape(-1, 3),
                            tan=unit(np.gradient(p, axis=0)).reshape(-1, 3),
-                           uv=uv.reshape(-1, 2), kind=np.tile([kind, rand(.05, 1)], (rows * cols, 1)),
+                           uv=uv.reshape(-1, 2), kind=np.tile([kind, shade], (rows * cols, 1)),
                            tri=grid(np.arange(rows) * cols, np.arange(cols)),
                            fade=np.broadcast_to(fade, (rows, cols)).ravel(),
                            root=np.broadcast_to(ids, (rows, cols)).ravel()))
@@ -192,6 +209,7 @@ def grow(strips, person, skin, used, tree):
         else:
             loft = lift + .58 * np.cos(41 * u + v * 6) + .42 * np.sin(rate * v + phase)
         if messy:
+            rise *= .45 + .55 * np.clip((d - 12) / 38, 0, 1)
             loft += 2.1 * np.sin(44 * u + 14 * v) + 1.55 * np.sin(71 * u - 18 * v)
         if layer != 3:
             # Bury the tips where a loose card ends on the exposed sweep.
@@ -334,9 +352,24 @@ def grow(strips, person, skin, used, tree):
         p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 26, 0, 1))[:, None]
         ribbon(p, n, rand(.12, .19), STRAY)
 
+    if grey:
+        # Narrow streaks run from the fringe into the top layer of the sweep.
+        for j in range(66):
+            u = (1 if j % 2 else -1) * rand(.005, .43)
+            v = np.linspace(.005, rand(.28, .59), 11)
+            q = path(u, v)
+            across = unit(np.cross(np.gradient(q, axis=0), q - MID))
+            drift = np.sin(9 * v) * rand(-6, 6) + np.sin(21 * v) * rand(-1, 1)
+            p, n = project(q + across * drift[:, None])
+            rise = np.clip(border.query(p)[0] / 31, 0, 1)
+            loft = height + 2.8 + 1.25 * np.sin(18 * v + j)
+            p += n * (sides(p) * rise * loft)[:, None]
+            ribbon(p, n, rand(1.1, 2.75), LOOSE, 2 if j % 4 == 0 else 0)
+            strips[-1]['kind'][:, 1] = rand(.93, 1)
+
     if messy:
         # Loops lift away from the same comb paths as the larger locks.
-        for j in range(105):
+        for j in range(160):
             u = rand(-1, 1)
             t = np.linspace(0, 1, 12)
             v = rand(.09, .64) + t * rand(.12, .32)
@@ -345,9 +378,9 @@ def grow(strips, person, skin, used, tree):
             wave = np.sin(np.pi * t)
             wiggle = wave * (rand(-10, 10) + 4 * np.sin(10 * t + j))
             p, n = project(q + across * wiggle[:, None])
-            lift = height - 5 + wave * (rand(6, 13) + 3 * np.sin(11 * t + j))
+            lift = height - 5 + wave * (rand(9, 17) + 4 * np.sin(11 * t + j))
             p += n * (sides(p) * lift * np.clip(border.query(p)[0] / 30, 0, 1))[:, None]
-            ribbon(p, n, rand(.09, .18), STRAY)
+            ribbon(p, n, rand(.12, .19), STRAY)
 
     if 'plait' in knot:
         first = len(strips)
@@ -389,7 +422,7 @@ def tail_path(knot, t):
                            [2, -28, -56], [-2, -70, -46]], bc_type='natural')
         return centre + arc(t) * (length / 120)
     drop = t * length
-    back = np.interp(drop, [0, 28, 75, 145, 235, 350, 420], [0, 11, 22, 43, 55, 62, 65])
+    back = CubicSpline([0, 28, 75, 145, 235, 350, 420], [0, 7, 16, 35, 47, 54, 57], bc_type="natural")(drop)
     return centre + np.stack([3 * np.sin(5 * t), -drop, -back], -1)
 
 
@@ -437,7 +470,7 @@ def ponytail(knot, rng, append, ribbon, strips):
     t = np.linspace(0, .9, steps + 1)
     p, up = frame(t)
     shell(p, up, radius * np.interp(t, [0, .12, .4, .68, .9],
-                                  [.87, .84, .86, .51, .02] if high else [.87, .91, .91, .77, .02]),
+                                  [.87, .84, .86, .51, .02] if high else [.71, .81, .86, .67, .02]),
           FILL, 2, 4)
 
     for layer, count in enumerate([68, 66, 42, 96]):
@@ -450,14 +483,14 @@ def ponytail(knot, rng, append, ribbon, strips):
             a = tau * (j + rand(.1, .9)) / count + t * rand(-.48, .48)
             a += rand(.025, .12) * np.sin(t * rand(6, 12) + j)
             n = right * np.cos(a[:, None]) + up * np.sin(a[:, None])
-            spread = np.clip((t - .025) / (.27 if high else .16), 0, 1)
+            spread = np.clip((t - .025) / .27 if high else t / .095, 0, 1)
             root = rand(.35, .76)
             outer = rand(*[(.64, 1.12), (.94, 1.34), (1.14, 1.52), (1.12, 1.62)][layer])
             loft = root + spread * (outer - root + .07 * np.sin(12 * t + j))
             if high:
                 loft *= 1.0 + .17 * np.sin(np.pi * t) - .58 * t ** 2
             else:
-                loft *= 1 - .24 * t ** 3
+                loft *= 1 - .31 * t ** 3
             p += n * (loft * radius)[:, None]
             p += s[:, None] ** 3 * rand(-1, 1, 3) * ([7, 5, 11] if high else [13, 6, 8])
             if high and layer >= 2:
@@ -472,6 +505,9 @@ def ponytail(knot, rng, append, ribbon, strips):
                 play = 2 if (layer == 0 and j % 2 == 0) or (layer == 1 and j % 4 == 0) else 0
                 far = 4 if layer == 0 and j % 3 == 0 else 0
                 ribbon(p, n, width, [FULL, BODY, FINE][layer], play, far, taper[:, None], bend=.12)
+                if not high:
+                    # The start of each lock is hidden inside the band.
+                    strips[-1]['uv'][:, 1] = .09 + .91 * strips[-1]['uv'][:, 1]
     for strip in strips[first:]:
         strip['across'][0][3] = TAIL
 
@@ -667,23 +703,23 @@ def wind(centre, radius, depth, rng, append, ribbon, messy):
         for j in range(27):
             t = np.linspace(0, 1, 10)
             p = centre + (t * rand(-14, 14) + rand(-6, 6))[:, None] * right
-            p += (radius * (.46 + t * rand(.9, 1.42)))[:, None] * up
-            p += (depth * (-.8 + t ** 2 * rand(.48, 1.36)))[:, None] * axis
+            p += (radius * (.39 + t * rand(.76, 1.24)))[:, None] * up
+            p += (depth * (.05 + t ** 2 * rand(1.06, 1.69)))[:, None] * axis
             if j % 3:
                 ribbon(p, np.broadcast_to(axis, p.shape), rand(.1, .17), STRAY)
             else:
-                ribbon(p, np.broadcast_to(axis, p.shape), 8 * (1 - .95 * t), FINE, 3)
+                ribbon(p, np.broadcast_to(axis, p.shape), 9 * (1 - .9 * t), BODY, 3)
         # Ends slip out together at the top and sides of the turn.
         for j in range(7):
             angle = j * .94
             for k in range(10):
                 t = np.linspace(0, 1, 10)
                 a = angle + rand(-.15, .15) + t * rand(.34, .91)
-                b = 2.5 - rand(.87, 1.56) * t
+                b = 2.16 - rand(.93, 1.74) * t
                 p, n = oval(a, b, -5 + t * rand(10, 19) + 3 * np.sin(4 * t))
                 p += (t ** 2)[:, None] * rand(-6, 6, 3)
                 if k < 4:
-                    ribbon(p, n, (1 - .95 * t) * rand(7, 12), FINE if k == 0 else LOOSE,
+                    ribbon(p, n, (1 - .95 * t) * rand(7, 12), BODY if k == 0 else FINE,
                            2 if k == 0 else 0)
                 else:
                     ribbon(p, n, rand(.1, .17), STRAY)

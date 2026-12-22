@@ -146,7 +146,7 @@ p = p[rng.random(len(p)) < w * 1.5]
 if len(p):
     t = np.clip((np.abs(p[:, 0]) - 12) / 40, 0, 1)
     way = np.stack([np.sign(p[:, 0]) * (.35 + 1.1 * t), 1.0 - 1.35 * t, t * 0], 1) + rng.normal(0, .16, (len(p), 3))
-    grow(p, unit(way), rng.uniform(4., 7.5, len(p)) * hairs.get('brow length', 1), rng.uniform(.10, .17, len(p)), SOLID, 2, off=.12, lift=.22, curl=.35, tip=.1)
+    grow(p, unit(way), rng.uniform(4., 7.5, len(p)) * hairs.get('brow length', 1), rng.uniform(.10, .17, len(p)) * hairs.get('brow width', 1), SOLID, 2, off=.12, lift=.22, curl=.35, tip=.1)
 if hairs.get('beard'):
     lip = at((z['pin_tri'], z['pin_bary']), P)
     seam, nose, chin = lip[13], lip[2], lip[152]
@@ -191,6 +191,7 @@ crown = P[used][:, 1].max()
 line = person.get('hairline', 55)
 plain = person.get('style') in ('tied', 'back', 'cropped', 'sides')  # people in the street
 tied_cards = person.get('cards') and person.get('style') in ('tied', 'back')
+bearded = person.get('cards') and person.get('style') == 'bald'
 short_cards = person.get('cards') and person.get('style') == 'parted'
 ear = ears(Head(f'{work}/out/{name}-body.npz').P) if plain and not tied_cards else np.zeros(len(P), bool)
 
@@ -562,6 +563,9 @@ if person.get('style') == 'swept' and not person.get('cards'):  # a dark shell u
 if short_cards:
     import short
     short.grow(strips, person, P, used, tree)
+elif bearded:
+    import beard
+    beard.grow(strips, P, T, used, tree, at((z['pin_tri'], z['pin_bary']), P))
 elif tied_cards:
     import tied
     tied.grow(strips, person, P, used, tree)
@@ -577,7 +581,7 @@ if person.get('cards'):
     whole['across'] = np.concatenate([s.get('across', np.tile([2, 0, 0, 0], (len(s['many']), 1))) for s in strips])
     for key in ('pos', 'nrm', 'tan', 'uv', 'kind'):
         whole[key] = whole[key].astype(np.float32)
-if tied_cards or short_cards:
+if tied_cards or short_cards or bearded:
     whole['fade'] = np.concatenate([s.get('fade', np.ones(len(s['pos']))) for s in strips])
 if cap:  # comes last and is no strip; an even number of points, as the strips have
     odd = len(cap['pos']) % 2

@@ -37,6 +37,9 @@ k = (k * k * (3 - 2 * k))[:, None]
 slim = np.where(wide > 1, (1 + (wide - 1) * .05) / wide, 1)[:, None]
 P = P.copy()
 P[:, [0, 2]] = centre + off * (1 + (slim - 1) * k)
+# a heavy man's neck widens from the jaw down, and his body's own neck has room inside it
+bull = person.get('bull', 1.)
+P[:, [0, 2]] = centre + (P[:, [0, 2]] - centre) * (1 + (bull - 1) * np.clip((chin[1] + 12 - P[:, 1]) / 44, 0, 1) * (P[:, 2] < chin[2] - 28))[:, None]
 print('neck', (half * 2).round(), 'mm wide and deep, its middle', centre.round())
 mid = P[T].mean(1)
 T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90)) & (wide[T].max(1) < 2.6)]  # the clothes begin there
@@ -53,7 +56,7 @@ edge = np.unique(rim)
 at, last = np.full(len(P), -1), edge
 at[edge] = np.arange(len(edge))
 axis, low = np.array([centre[0], 0., centre[1]]), P[edge][:, 1].min()
-for down, close in ((14, .94), (34, .88), (62, .84)):
+for down, close in ((14, .94), (34, .88), (62, .84)) if bull == 1 else ((14, 1), (34, 1), (62, .97)):
     more = P[edge].copy()
     more[:, [0, 2]] = axis[[0, 2]] + (more[:, [0, 2]] - axis[[0, 2]]) * close
     more[:, 1] = low - down
@@ -129,7 +132,9 @@ c = P[T].mean(1)
 front = (c[:, 2] > -55) & (c[:, 1] > -128) & (c[:, 1] < 45)
 eye = np.min([np.linalg.norm(c - e, axis=1) for e in z['eyes']], 0) < 27
 got = simplify(P, N, {'eye': T[eye & front], 'face': T[front & ~eye], 'rest': T[~front]},
-               ['close=eye:6000,face:10000,rest:4000', 'play=eye:1900,face:2900,rest:1100', 'far=eye:560,face:820,rest:520'])
+               ['close=eye:6000,face:10000,rest:4000', 'play=eye:1900,face:2900,rest:1100', 'far=eye:560,face:820,rest:520'] if person.get('style') != 'bald' else
+               # no hair covers this skull: it needs a rounder outline
+               ['close=eye:5400,face:9000,rest:5600', 'play=eye:1700,face:2300,rest:1900', 'far=eye:470,face:730,rest:700'])
 shade = {'shade': shade_}
 for k, t in got.items():
     into = k
@@ -141,7 +146,8 @@ spots = {k: np.unique(t) for k, t in got.items()}
 cards = person.get('cards', False)
 short_cards = cards and person.get('style') == 'parted'
 swept = person.get('style') == 'swept'
-plait = cards and 'plait' in person.get('knot', {})
+bearded = cards and person.get('style') == 'bald'
+plait = bearded or (cards and 'plait' in person.get('knot', {}))
 tail = cards and 'tail' in person.get('knot', {})
 if plait or tail:
     from tied import over, PLAIT, spine, TAIL, tail_path
@@ -189,6 +195,8 @@ def samples(count, stride):
 def reduced_cards(size):
     pos, uv = hair['pos'].copy(), strip.copy()
     triangles = []
+    if bearded:
+        from beard import MOUSTACHE
     if short_cards:
         from short import reduce
         directions = hair['nrm']
@@ -208,13 +216,17 @@ def reduced_cards(size):
         if plait and group == PLAIT:
             across = 4 if cols > 9 and step == 4 else 2
             # With most outer cards gone, the round bundles carry the hair colour.
-            if size == 'far' and kind[start] == FILL:
+            if size == 'far' and kind[start] == FILL and not (bearded and cols == 17):
                 uv[start:end, 2] = (16 * SOLID + 15) / 255
-        elif (plait or tail) and group == 0 and size == 'far' and kind[start] <= FILL:
+        elif bearded and size == 'far' and kind[start] == FILL:
+            # The jaw lining is exposed between the last few chin locks.
+            uv[start:end, 2] = (16 * SOLID + 15) / 255
+            uv[start:end, 3] = .18 + .65 * np.clip(1 - abs(p[:,:,0].ravel()) / 48, 0, 1)
+        elif not bearded and (plait or tail) and group == 0 and size == 'far' and kind[start] <= FILL:
             # Keep the longer chords outside the simplified crown.
             lift = np.clip((p[:, :, 1] - 10) / 50, 0, 1)
             p += 2.8 * hair['nrm'][start:end].reshape(p.shape) * lift[:, :, None]
-        elif (plait or tail) and step == 1:
+        elif not bearded and (plait or tail) and step == 1:
             across = 2
             overlap = .58 * np.sin(np.linspace(0, np.pi, rows))
             p += (p - p.mean(1, keepdims=True)) * overlap[:, None, None]
@@ -240,7 +252,8 @@ def reduced_cards(size):
             uv[start:end, 0] = .5 + (uv[start:end, 0] - .5) * (.93 if size == 'play' else .64)
         triangles.append(tri)
         if group < 2 and kind[start] <= LOOSE:
-            p += (p - p.mean(1, keepdims=True)) * (.17 if size == 'play' else .28)
+            if not bearded or group != MOUSTACHE:
+                p += (p - p.mean(1, keepdims=True)) * (.17 if size == 'play' else .28)
             fuller = max(0, kind[start] - (1 if size == 'play' else 2))
             if kind[start] == LOOSE:
                 fuller = FINE
@@ -332,11 +345,15 @@ hang = {'bone': np.repeat(bone, widths, 0), 'share': np.repeat(share, widths)}
 hanging = len(long) + sum(map(len, sweeps))
 fronts = {}
 if plait:
-    knot = person['knot']
-    count = 14 if 'over' in knot else 8
-    drop = np.r_[np.linspace(0, knot['plait'], count), knot['plait'] + 50]
-    joints = over(knot, drop)[0] if 'over' in knot else spine(knot, drop)
-    fat = np.r_[np.linspace(knot['width'] / 2, 10, count), 6]
+    if bearded:
+        from beard import chain
+        knot, (drop, joints, fat) = {}, chain(chin)
+    else:
+        knot = person['knot']
+        count = 14 if 'over' in knot else 8
+        drop = np.r_[np.linspace(0, knot['plait'], count), knot['plait'] + 50]
+        joints = over(knot, drop)[0] if 'over' in knot else spine(knot, drop)
+        fat = np.r_[np.linspace(knot['width'] / 2, 10, count), 6]
     chains.append((joints, fat))
     hanging += int((layout[:, 3] == PLAIT).sum())
     # A single weight field keeps the crossing locks together even where
@@ -348,6 +365,8 @@ if plait:
         fronts[len(chains) - 1] = int(np.argmax((joints[:, 1] < -215) & (joints[:, 2] > 0)))
     else:
         heights = joints[0, 1] - hair['pos'][braid, 1]
+    if bearded:
+        fronts[len(chains) - 1] = int(np.argmax(joints[:, 1] < -215))
     f = np.interp(heights, np.r_[-18, drop], np.arange(len(drop) + 1))
     low = np.minimum(f.astype(int), len(drop) - 1)
     hang['bone'][braid] = np.stack([low, low + 1], 1)
@@ -381,6 +400,25 @@ for index, limit in limits.items():
     head['chains'][index]['swing'] = limit
 for index, first_ in fronts.items():  # from this joint on it lies on the chest
     head['chains'][index]['front'] = first_
+if 'band' in person:  # a strip of cloth tied round the head, over the hair: rows of points from its upper edge to its lower one
+    from strands import STRAY
+    b = person['band']  # the middle of its height in front and behind, how wide it is, and how far off the hair (mm)
+    round_, rows, cols = np.linspace(-np.pi, np.pi, 73)[:-1], 5, 72
+    lies = np.concatenate([P[np.unique(T)], hair['pos'][(group == 0) & (kind != STRAY)]])
+    lies = lies[lies[:, 1] > -20]
+    a = np.arctan2(lies[:, 0], lies[:, 2] + 75)
+    out, high = np.hypot(lies[:, 0], lies[:, 2] + 75), lies[:, 1]
+    band = np.zeros((rows, cols, 3))
+    for r in range(rows):
+        level = b['front'] + (b['back'] - b['front']) * (1 - np.cos(round_)) / 2 + (.5 - r / (rows - 1)) * b['width']
+        far_ = np.zeros(cols)
+        for c in range(cols):
+            near_ = (np.abs((a - round_[c] + np.pi) % (2 * np.pi) - np.pi) < .07) & (np.abs(high - level[c]) < 5)
+            far_[c] = np.percentile(out[near_], 97)
+        far_ = np.array([np.sort(np.roll(far_, 3 - c)[:7])[3] for c in range(cols)])  # one lock that stands out makes no dent
+        far_ = np.real(np.fft.ifft(np.fft.fft(far_) * (np.minimum(np.arange(cols), cols - np.arange(cols)) < 9))) + b['off']
+        band[r] = np.stack([np.sin(round_) * far_, level, np.cos(round_) * far_ - 75], 1)
+    head['band'] = band.round(1).tolist()
 print('chains', [len(j) for j, _ in chains], 'locks on them', hanging, 'of', len(many))
 
 for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
@@ -390,7 +428,7 @@ for k, (t, at, strands) in {'hair': (hair['tri'], hair['pos'], strip), 'hair pla
     if cards and swept:
         fit_forehead(at, normals_, along, strands, hair['many'], layout, P[got[skin_part]], skin_part)
     head['parts'][k], u = part(at, normals_, None, t, {}, {'strip': strands, 'along': along * .999 - 1e-6})
-    if short_cards:
+    if short_cards or bearded:
         assert len(t) <= {'hair': 45000, 'hair play': 6500, 'hair far': 1800}[k], (k, len(t))
         assert len(u) <= 55000
     elif cards:
@@ -437,7 +475,7 @@ head['crown'] = round(float(P[:, 1].max()), 1)
 (to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
 for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
     image = Image.open(work / f'out/{name}/{f}.png')
-    if cards and not short_cards and f == 'color':
+    if cards and not short_cards and not bearded and f == 'color':
         if person.get('style') in ('tied', 'back'):
             from tied import clear_ears
             image = clear_ears(image, z['pos'], skin['tri'], skin['uv'])

@@ -147,6 +147,9 @@ free = sample(free, np.stack([old[..., 0] * free.shape[1], (1 - old[..., 1]) * f
 free = (free * (tone['front'] / np.median(free[cheek], 0))).astype(np.float32)
 del views, old
 # its grain only: the tone runs on from the nearest painted skin, so there is no border. The mouth keeps its own red
+if person.get('style') == 'bald':  # at the edge of the skull the painting shows its lamp and its grey wall, not skin
+    pale = step(.90, .74, gaussian_filter(colour[..., 0], 3) / gaussian_filter(colour[..., 2], 3).clip(.004) / (tone['front'][0] / tone['front'][2])) * step(46, 66, pos[..., 1])
+    known = known * (1 - step(.02, .3, gaussian_filter(pale.astype(np.float32), 7)))
 bare = known * inside * step(.35, .6, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
 run, left_ = np.zeros_like(colour), np.ones((S, S), np.float32)
 for sigma in (3, 7, 16, 36, 80, 180):
@@ -162,6 +165,8 @@ some_ = np.argwhere(inside & ~band_ & (pos[..., 1] < -60) & (known > .5))[::97]
 if len(some_):
     jaw_ = np.stack([gaussian_filter((run[..., i]).astype(np.float32), 8) for i in range(3)], 2)
     around, tones = cKDTree(pos[some_[:, 0], some_[:, 1]]), jaw_[some_[:, 0], some_[:, 1]]
+    if person.get('style') == 'bald':  # his jaw is dark with stubble, his neck is not
+        tones[:] = tone['front'] * np.array([.885, .955, .953], np.float32)
 
     def jaw_tone(places):
         """the tone of the nearest jaw, a piece at a time: all at once takes gigabytes"""
@@ -183,7 +188,7 @@ if len(some_) and len(near_):
     on_ = step(24, 2, way_)
     run[near_[:, 0], near_[:, 1]] += (same_ - run[near_[:, 0], near_[:, 1]]) * on_[:, None]
     known[near_[:, 0], near_[:, 1]] *= 1 - on_
-grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(*((.86, 1.14) if person.get('style') == 'sides' else (.6, 1.5)))
+grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(*((.86, 1.14) if person.get('style') in ('sides', 'bald') else (.6, 1.5)))
 gum = step(1.35, 1.7, free[..., 0] / free[..., 1].clip(.01) / np.median(free[cheek][:, 0] / free[cheek][:, 1]))[..., None]
 free = run * grain * (1 - gum) + free * .6 * gum
 shot = colour
