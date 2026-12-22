@@ -161,6 +161,7 @@ async function boot(): Promise<void> {
     (on) => { /* (he may have put something on) */ if (!on) haul.refits(); if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
+  $('menu').onclick = () => pause.stop();
   addEventListener('pagehide', () => { haul.leaves(); keeper.now(); });
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !e.repeat) pause.stop(); }); // (a film is left with Enter held, a talk with its own button)
   // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
