@@ -275,12 +275,12 @@ function floorBox(q: Strip): Turned[] {
   const x = q.b.at[0] - q.a.at[0], z = q.b.at[2] - q.a.at[2], long = Math.hypot(x, z), s = q.a.steps ?? 0, n = s ? Math.ceil(s / 2) : Math.max(1, Math.round(long / 4)), turn = Math.atan2(-z, x) * 180 / Math.PI, up = s ? (q.b.at[1] - q.a.at[1]) / s : 0, half = Math.max(q.a.free, q.b.free) / 2 + PAVED;
   return Array.from({ length: n }, (_, i) => (i + .5) / n).flatMap((t) => { const i = Math.round(t * n - .5), y = !s ? q.a.at[1] + (q.b.at[1] - q.a.at[1]) * t : up > 0 ? q.a.at[1] + up * (Math.floor(i / n * s + 1e-6) + 1) : q.b.at[1] - up * (s - Math.ceil((i + 1) / n * s - 1e-6)), at = (Y: number): Turned => ({ x: q.a.at[0] + x * t, y: Y, z: q.a.at[2] + z * t, hx: long / n / 2, hy: .5, hz: half, rot: turned(turn) }); return q.a.over === undefined ? [at(y - .5)] : [at(y - .5), at(y + q.a.over + .5)]; });
 }
-/** What sticks out over the way low enough to come between a lens and him: awnings, tin roofs, balconies, cages, signs. For the lens alone, nobody walks into them. */
+/** What sticks out over the way low enough to come between a lens and him: awnings, tin roofs, the roofs and boards of shops, balconies, cages, signs. For the lens alone, nobody walks into them. */
 export function inTheLens(plan: StreetPlan, pieces: readonly Piece[]): Turned[] {
   const out: Turned[] = [];
   for (const q of pieces.flatMap((p) => p.hung)) {
     let w = 0, d = 0, down = 0, up = 0; const a = q.ask;
-    if (q.part === 'awning') { w = a.wide ?? 3.9; d = a.reach ?? 2.6; down = 1.4; } else if (q.part === 'roof') { w = a.wide ?? 2.4; d = 1; down = .5; } else if (q.part === 'balcony') { w = a.wide ?? 2.6; d = 1.1; down = .2; up = 1.1; } else if (q.part === 'cage') { w = a.wide ?? 1.6; d = .55; up = a.high ?? 1.5; } else if (q.part === 'cooler') { w = .85; d = .45; up = .6; }
+    if (q.part === 'awning') { w = a.wide ?? 3.9; d = a.reach ?? 2.6; down = 1.4; } else if (q.part === 'roof') { w = a.wide ?? 2.4; d = 1; down = .5; } else if (q.part === 'shop') { w = (a.wide ?? 3.6) + .5; d = 1.4; down = -2.45; up = 3.35; } else if (q.part === 'balcony') { w = a.wide ?? 2.6; d = 1.1; down = .2; up = 1.1; } else if (q.part === 'cage') { w = a.wide ?? 1.6; d = .55; up = a.high ?? 1.5; } else if (q.part === 'cooler') { w = .85; d = .45; up = .6; }
     else if (q.part === 'painted' && q.out) { const [wide, high] = CUT[q.sign!].size; w = .12; d = wide + .4; down = up = high / 2; } else if (q.part === 'neon') { w = d = a.high! * 1.2; down = up = a.high! / 2; } else continue;
     if (q.at[1] - down - onWay(plan.way, q.at[0], q.at[2]).y > 5.5) continue; const t = q.turn * Math.PI / 180;
     out.push({ x: q.at[0] + Math.sin(t) * d / 2, y: q.at[1] + (up - down) / 2, z: q.at[2] + Math.cos(t) * d / 2, hx: w / 2, hy: (up + down) / 2, hz: d / 2, rot: turned(q.turn) });

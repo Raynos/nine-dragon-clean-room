@@ -9,7 +9,7 @@ import { Moves } from '../../moves/moves';
 import { beside, Folk, street } from './folk';
 import { GATE } from './gate';
 import { sign } from './signs';
-import { groundAt, STAIR } from './stair';
+import { CHEST, groundAt, STAIR } from './stair';
 
 const PI = Math.PI, dist = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z), ease = (k: number): number => { const t = Math.min(1, Math.max(0, k)); return t * t * (3 - 2 * t); };
 const at = (x: number, z: number, y = 0): Vec => ({ x, y, z });
@@ -22,7 +22,12 @@ export function door(game: Game, how: 'up' | 'lies' | 'new'): void {
   game.fight.phys.movePlatform(w, 0, how === 'lies' ? -900 : 0, 0); game.show('door', how === 'new' ? 'gone' : how); game.show('new door', how === 'new' ? '1' : 'none');
 }
 const CARRY = { stands: STAIR.wardrobe, /** where she sets it down: beside the first steps of the upper flight */ to: { x: -3.1, z: 13.9 } } as const;
-const wardrobe = (game: Game, x: number, y: number, z: number, yaw: number): void => { game.show('wardrobe', [x, y, z, yaw].join()); };
+const chests = new WeakMap<Game, ReturnType<Game['fight']['phys']['platform']>>();
+/** the wardrobe there. `rests`: it stands there for good and nobody walks through it; in the fight on the landing it is in nobody's way */
+export function wardrobe(game: Game, x: number, y: number, z: number, yaw: number, rests = false): void {
+  game.show('wardrobe', [x, y, z, yaw].join()); const { phys } = game.fight; let b = chests.get(game); if (!b && !rests) return;
+  if (!b) chests.set(game, (b = phys.platform([{ x: 0, y: CHEST[2] / 2, z: 0, hx: CHEST[0] / 2, hy: CHEST[2] / 2, hz: CHEST[1] / 2 }]))); phys.movePlatform(b, x, rests ? y : -900, z, { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) });
+}
 const stops = (game: Game): void => { game.fight.moves ??= new Moves(game.fight, { does: (id) => id === 'stop' }); };
 
 /** A talk of the script, seen from beside the two who have it */
@@ -102,7 +107,7 @@ export const climb: Beat = async ({ game, fresh }) => {
       three.tick(dt); if (hero.pos.z < 1.55) hero.carry({ x: hero.pos.x, y: hero.pos.y, z: 1.55 }, 0);
       if (hero.dead) return 'lost'; return hero.grounded && hero.pos.z < shelf - 0.5 && hero.pos.y > -0.2 ? 'done' : 'on';
     },
-    stop() { three.stop(); wardrobe(game, CARRY.to.x, middle.y, CARRY.to.z, w.yaw); },
+    stop() { three.stop(); wardrobe(game, CARRY.to.x, middle.y, CARRY.to.z, w.yaw, true); },
   };
 };
 

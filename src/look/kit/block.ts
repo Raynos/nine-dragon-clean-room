@@ -47,9 +47,9 @@ export const PARTS = {
   shop: { from: 'lower middle of the hole', size: [3.6, 1.4, 2.6], wide: [2, 6], draw: (b, o) => front(b.walls, { seed: o.seed, open: !!o.open, wide: o.wide, high: o.high, trade: o.trade }) },
   window: { from: 'lower middle of the hole, which is .16 m deep', size: [1.4, .3, 1.3], wide: [.6, 3], draw: (b, o) => { const r = dice(o.seed * 31 + 7), tall = o.high ?? 1.3; window(b.walls, { at: [-o.wide / 2, 0], wide: o.wide, tall, lit: o.open ? between(r, .5, 1.6) : 0, room: Math.floor(r() * 4), tint: pick(r, [[1.2, 1.25, 1.15], [.9, 1.3, 1.1], [1.6, 1.5, 1.35], [.7, .9, 1.1]] as const) }); } },
   // on the wall
-  cage: { from: 'lower middle of the window it is before', size: [1.6, .55, 1.5], wide: [.8, 3], draw: (b, o) => cage(b.walls, { seed: o.seed, wide: o.wide, tall: o.high ?? 1.5 }) },
-  roof: { from: 'middle of its upper edge', size: [2.4, 1, .5], wide: [1, 5], draw: (b, o) => leanTo(b.walls, { seed: o.seed, wide: o.wide }) },
-  balcony: { from: 'middle of its floor at the wall', size: [2.6, 1.1, 2.2], wide: [1.4, 5], draw: (b, o) => homeBalcony(b.walls, { seed: o.seed, wide: o.wide }) },
+  cage: { from: 'lower middle of the window it is before', size: [1.6, .55, 1.5], wide: [.8, 3], draw: (b, o) => cage(b.walls, { seed: o.seed, wide: o.wide, tall: o.high ?? 1.5, leaves: b.leaves }) },
+  roof: { from: 'middle of its upper edge', size: [2.4, 1, .5], wide: [1, 5], draw: (b, o) => leanTo(b.walls, { seed: o.seed, wide: o.wide, leaves: b.leaves }) },
+  balcony: { from: 'middle of its floor at the wall', size: [2.6, 1.1, 2.2], wide: [1.4, 5], draw: (b, o) => homeBalcony(b.walls, { seed: o.seed, wide: o.wide, leaves: b.leaves }) },
   cooler: { from: 'lower middle', size: [.85, .45, .6], draw: (b, o) => airBox(b.walls, { seed: o.seed }) },
   pipes: { from: 'its lower end', size: [.4, .15, 3], draw: (b, o) => { const r = dice(o.seed * 17 + 3); pipes(b.walls, { from: 0, to: o.high ?? 3, count: 1 + Math.floor(r() * 3), radius: between(r, .035, .07) }); } },
   board: { from: 'lower middle', size: [3.6, .15, .66], wide: [1.5, 6], draw: (b, o) => shopBoard(b.walls, o.sign ?? SELLS[o.trade ?? TRADES[(o.seed * 3) % TRADES.length]!].word, { wide: o.wide, seed: o.seed, tall: o.high ?? .66, lit: !!o.open }) },

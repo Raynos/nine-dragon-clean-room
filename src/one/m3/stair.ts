@@ -13,7 +13,7 @@ import type { Block } from '../../look/kit/block';
 import { lanterns } from '../../look/doors/fronts';
 import { wallWith } from '../../look/parts/parts';
 import { Shape, type Paint } from '../../look/parts/shape';
-import { dress } from '../../look/street/dress';
+import { handSolids } from '../../look/street/by-hand';
 import { streetLook } from '../../look/street/look';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { looksOf, piece, sizeOf } from '../../look/things/all';
@@ -141,11 +141,8 @@ function loaded(): Shape {
   for (const z of [0.42, -0.3]) s.tube([[-0.64, 0.6, z], [-0.6, 1.02, z], [-0.3, 1.13, z + 0.03], [0.25, 1.12, z], [0.6, 1, z - 0.02], [0.64, 0.6, z]], 0.011, HEMP, 5);
   return s;
 }
-/** a shop's tin roof and the board over it, for the lens: it went above the roof, and that hid him and whoever he fought */
-const roofs = () => dress(PLAN).pieces.flatMap((p) => p.hung).filter((q) => q.part === 'shop').map((q) => {
-  const yaw = q.turn * Math.PI / 180, n = Math.sin(yaw), m = Math.cos(yaw), out = 1.4;
-  return { x: q.at[0] + n * out / 2, y: q.at[1] + 2.9, z: q.at[2] + m * out / 2, hx: (q.ask.wide ?? 3.6) / 2 + 0.25, hy: 0.45, hz: out / 2, yaw, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } };
-});
+/** the wardrobe she carries: how wide, how deep and how high it is */
+export const CHEST = sizeOf(looksOf('wardrobe')[0]);
 export const stair: BuildPlace = async () => {
   // (the city over the roofs: city-bake.ts)
   const beyond = await behind(bin, list, { awake: [1.1, 1], asleep: [0.08, 0.5] }, 18.95, 1.6);
@@ -168,8 +165,10 @@ export const stair: BuildPlace = async () => {
   return {
     things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5 },
-    lens: [...lens, ...roofs()].map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
+    lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
+      // the table at the lower end and the stand with tonight's plays: whoever walks here must not walk through them
+      ...handSolids(PLAN.id).map((b) => ({ ...b, tone: 'wall' as const })),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 45.6, 46.6),
       // the theatre's front, and its hall
