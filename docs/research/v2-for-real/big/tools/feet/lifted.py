@@ -2,7 +2,7 @@
 
     python lifted.py GROUP [GROUP ...]      JOIN_DIR: a city with all/ in it, or ALL: the folder with teststand.py and pieces.json. A group is written as for teststand.py: d.lid*,d.black*
     python lifted.py file=FILE.json         a finished drawing by itself, {city, wx, wz}: the tester's input and the wind on each block. Needs no city and little memory
-    python lifted.py check                  the cases it must get right.   FAST=1: with the quick tester. CORE=FOLDER: with another core.py, to hold an old verdict against a new one.   SAVE=FILE.json: the last group as one file, with its wind, for file=
+    python lifted.py check                  the cases it must get right.   FAST=1: with the quick tester. CORE=FOLDER: with another core.py, to hold an old verdict against a new one.   SAVE=FILE.json: the last group as one file, with its wind, for file=. With OUT each group under 5,000 pieces gets such a file beside it
 
 WHY. Until 3168421b core.py's gusts() worked a gust out again 14 times at most, and a foot could only come back to the ground in the first 5. After that it stayed off even where the sum pressed it into the rock: nothing held it there, and the run
 could still say that 0 fell. From 406a8f9e on feet touch, carry and slide, and the tester says itself whether a run is an answer (verdict, norest, sunk, skids). This reads the feet by its own sum and holds that against the tester's word.
@@ -10,10 +10,10 @@ WHAT. Each group is tested as teststand.py tests it, by the tester itself, to th
 its last pass still wanted to change a foot (NOT AT REST). It changes nothing in the tester.
     KEEPS   0 fell, the tester calls it a verdict, and no foot is below the rock or still changing. With a tester that has no verdict: only if no foot is off the ground at all
     OPEN    0 fell, but it is no answer, or not proved to be one
-    DISAGREE  behind either: the tester's verdict and this check do not say the same
+    DISAGREE  behind either: the tester's verdict on a zero and this check do not say the same
     FELL    there is no zero to keep
 Seats are the same thing between two pieces: one that rests on another and lifts off it."""
-import collections, json, os, subprocess, sys, time
+import collections, json, os, re, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path[:0] = [TOOLS+'/collapse-fast', os.environ.get('CORE') or TOOLS+'/collapse']
 if os.environ.get('FAST') == '1': import fastcore; core = fastcore.use()      # quicker, but only core.py itself decides
@@ -34,10 +34,14 @@ class Look(core.Run):
 
     def _see(self, f):
         """the state in which gusts() left its last pass for this load, before leaning was added"""
-        c = self.c; jn, on, hinge, m = f['jn'], f['on'], f['hinge'], int(f['m']); k0 = self._stiff(jn, np.ones(len(jn), bool), hinge); q = np.zeros((len(jn), 6)); P = core.P
+        c = self.c; jn, on, hinge, m = f['jn'], f['on'], f['hinge'], int(f['m']); k0 = self._stiff(jn, np.ones(len(jn), bool), hinge, *([f['grip']] if 'grip' in core.Run._stiff.__code__.co_varnames else []));      # from 4da7a57e on every foot has its own grip
+        q = np.zeros((len(jn), 6)); P = core.P
         core.lib().joint_forces(core.C.c_long(len(jn)), P(f['ja']), P(f['jb']), P(k0), P(f['fr']), P(f['ra']), P(f['rb']), P(f['u']), P(q)); w = .02*self.W[c.jb[jn]]+.1; mine = f['mine'][f['jb']]
-        rest = (f['foot'] if f['windy'][m] else f['foot'] | c.bearing[jn]) & (c.jt[jn] == 2) & mine; lift = rest & on & (q[:, 0] < -w); turn = self._rocking(jn, q[:, 0], q[:, 4:], hinge, on & rest & ~lift).max(1) > 1; deep = np.where(rest & ~on & (q[:, 0] > 0), q[:, 0]/np.maximum(k0[:, 0], 1e-9), 0)
-        self.seen.append(dict(load=m, joints=jn[rest], off=~on[rest], deep=deep[rest], late=(lift | turn)[rest], size=np.maximum(c.area[jn], 1e-9)[rest]))
+        rest = (f['foot'] if f['windy'][m] else f['foot'] | c.bearing[jn]) & (c.jt[jn] == 2) & mine
+        if 'gap' in f: rest |= f['gap'][jn] & mine      # from 52602131 on a seam that weight alone has opened may close again in a gust
+        lift = rest & on & (q[:, 0] < -w); turn = self._rocking(jn, q[:, 0], q[:, 4:], hinge, on & rest & ~lift).max(1) > 1; deep = np.where(rest & ~on & (q[:, 0] > 0), q[:, 0]/np.maximum(k0[:, 0], 1e-9), 0)
+        slip = on & rest & c.loose[jn] & (np.hypot(q[:, 1], q[:, 2]) > 1.1*c.lim[jn, 3]*np.maximum(q[:, 0], 0)+w) if hasattr(c, 'loose') else np.zeros(len(jn), bool)      # a foot that still holds more sideways than its weight allows
+        self.seen.append(dict(load=m, joints=jn[rest], off=~on[rest], deep=deep[rest], late=(lift | turn | slip)[rest], size=np.maximum(c.area[jn], 1e-9)[rest]))
 
 
 def loads(c, w):
@@ -62,15 +66,16 @@ def read(r):
     there = np.asarray(r.alive); x = np.flatnonzero((c.jt == 2) & c.outer & ~r.on & ~r.broke & there[c.jb] & (c.earth | there[c.ja]) & ~c.lean)      # seams that had already opened under weight alone: do the two press into each other when the wind blows?
     if len(x):
         a, b = c.ja[x], c.jb[x]; at = lambda u, k, arm: u[k, :3]+np.cross(u[k, 3:], arm)
+        looked = {s['load']: s['joints'] for s in r.seen} if hasattr(r, '_open') else {}      # where the gust itself looked at such a seam, _see() has read it
         for m, w in enumerate(r.mix):
             u = np.einsum('c,cbk->bk', w, r.u); d = at(u, b, c.arm_b[x]); e = ~c.earth[x]; d[e] -= at(u, a[e], c.arm_a[x][e]); d = -np.einsum('jk,jk->j', d, c.jf[x, 0])
-            for k in np.flatnonzero(d > DEEP):
+            for k in np.flatnonzero((d > DEEP) & ~np.isin(x, looked.get(m, ()))):
                 i = ids[c.pc[b[k]]]
                 if d[k] > sunk.get(i, (0,))[0]: sunk[i] = (float(d[k]), name[m], bool(c.isground[a[k]]), [round(float(v), 1) for v in c.jp[x[k]]])
     fell = r.summary()['fell']; deep = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if g), reverse=True); inner = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if not g), reverse=True)
     own = r.summary().get('verdict'); mine = not late and not any(x[0] > SUNK for x in deep+inner); say = 'NOT FINISHED' if getattr(r, 'stopped', False) else 'FELL' if fell else 'KEEPS' if (own and mine if own is not None else not (off or seats or late)) else 'OPEN'
     told = dict(verdict=own, norest={k: v[:3] for k, v in list(r.norest.items())[:5]}, sunk=len(r.sunk), skids=sorted({ids[c.pc[c.jb[x]]] for x in np.flatnonzero(np.asarray(r.skids).any(0))}) if len(r.skids) else []) if own is not None else None
-    return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
+    return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and not fell and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
 
 
 def group(T, names):
@@ -78,7 +83,8 @@ def group(T, names):
     if not sel: return None
     d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0); d = T.double(d, 1.); have = {q['id'] for q in sel}
     c = T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
-    if os.environ.get('SAVE'): json.dump(dict(city=d, wx=np.asarray(c.wx).tolist(), wz=np.asarray(c.wz).tolist()), open(os.environ['SAVE'], 'w'), default=lambda x: x.tolist())
+    keep = os.environ.get('SAVE') or (os.path.join(os.path.dirname(os.path.abspath(os.environ['OUT'])), 'group-'+re.sub(r'\W+', '-', names)[:40]+'.json') if os.environ.get('OUT') and len(sel) < 5000 else '')
+    if keep: json.dump(dict(city=d, wx=np.asarray(c.wx).tolist(), wz=np.asarray(c.wz).tolist()), open(keep, 'w'), default=lambda x: x.tolist())
     q = read(Look(c, log=lambda *a: None).go()); q['missing'] = len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}); q['pieces'] = len(sel); return q
 
 
@@ -110,12 +116,18 @@ def main():
 
 
 def check():
-    import test_slide as t
-    def go(pieces, joints=(), wind=1., tries=None): d = dict(name='case', base=t.BASE, wind=wind, edge=80, pieces=json.loads(json.dumps(pieces)), joints=list(joints)); r = Look(core.City(d, log=lambda *a: None), log=lambda *a: None); r.tries = tries or r.tries; return read(r.go())
+    sys.path.insert(0, HERE); import test_slide as t      # collapse-fast has a slide.py of its own
+    def go(pieces, joints=(), wind=1., tries=None):
+        d = dict(name='case', base=t.BASE, wind=wind, edge=80, pieces=json.loads(json.dumps(pieces)), joints=list(joints)); r = Look(core.City(d, log=lambda *a: None), log=lambda *a: None); was = getattr(core, 'GUST_TRIES', None)
+        if tries and was: core.GUST_TRIES = tries
+        elif tries: r.tries = tries
+        try: return read(r.go())
+        finally:
+            if was: core.GUST_TRIES = was
     bad = 0
     def ask(what, got, want, more=''): nonlocal bad; bad += got != want; print('ok   ' if got == want else 'WRONG', what+':', got, '' if got == want else f'and it must be {want}', more)
     F = [t.flat()]; q = go(F+t.tower(12.)); ask('a heavy tower keeps its zero', (q['say'], len(q['off'])), ('KEEPS', 0))
-    q = go(F+t.tower(5., 7.3, leg=3.)); ask('a light tower whose feet lift: they are counted, and the zero is the tester\'s to call', (q['say'], len(q['off']) > 0), ('KEEPS', True), f"{len(q['off'])} of {q['feet']} feet off, sunk {q['sunk'][:1]}")
+    q = go(F+t.tower(5., 8., leg=3.)); ask('a light tower whose feet lift: they are counted, and the zero is the tester\'s to call', (q['say'], len(q['off']) > 0), ('KEEPS', True), f"{len(q['off'])} of {q['feet']} feet off, sunk {q['sunk'][:1]}")
     rng = np.random.default_rng(3); n = collections.Counter(); worst = None; apart = 0; cut = [0, 0]
     for i in range(60):
         P = list(F); w = rng.uniform(4, 9); xs = np.cumsum(rng.uniform(3, 8, 4)); hs = rng.uniform(2, 14, 4)      # a row of light rooms of unlike height on one deck: gusts lift some feet and set others down again
