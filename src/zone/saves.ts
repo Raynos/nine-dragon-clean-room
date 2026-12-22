@@ -1,6 +1,8 @@
 // Three saves. "hero" is the person: level, purse, gear. "mine" is his own version of the city: what he chose, took
 // and won. "city" is the one everybody shares: the time, the camps, the rares. A system keeps its own part in one of
 // them, and no list here names it. What this build cannot read it leaves as it found it.
+import { Sure, vault } from './sure';
+
 export type Whose = 'hero' | 'mine' | 'city';
 export interface Part<T> {
   /** its name in the save, for good */
@@ -17,7 +19,8 @@ export type AnyPart = Part<any>;
 
 /** where saves lie: the browser's own store now, a server for the city one day */
 export interface Shelf { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
-export const browser = (): Shelf | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+let sure: Sure | null = null;
+export const browser = (): Sure | null => { try { const plain = globalThis.localStorage ?? null; return plain && (sure ??= new Sure(plain, vault())); } catch { return null; } };
 
 export const VERSION = 1;
 /** a new name: the old game's saves are left alone */

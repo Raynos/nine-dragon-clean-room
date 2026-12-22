@@ -6,6 +6,8 @@ import { PLACES, Yard } from './yard';
 
 const LINE = line as unknown as Quest, sides = story().quests.filter((q) => q.kind === 'side'), SIDE = sides[0];
 const slot = new URLSearchParams(location.search).get('hero') === '2' ? '2' : '1';
+// (what the browser lost when it was killed is put back first)
+await browser()?.caughtUp();
 /** saves of this page alone: the game's own are left be */
 const shelf = (() => { const s = browser(); return s && { getItem: (k: string) => s.getItem(`zone-test.${k}`), setItem: (k: string, v: string) => s.setItem(`zone-test.${k}`, v), removeItem: (k: string) => s.removeItem(`zone-test.${k}`) }; })();
 // (a story of the middle of the game opens here at once, so that both its endings can be seen)
