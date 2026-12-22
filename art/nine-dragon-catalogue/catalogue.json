@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:06:22.010714+00:00",
+  "updated": "2026-12-22T08:09:49.849029+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17991,10 +17991,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-orchards-grocer-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.horizontal-sliding-lid-freezer",
@@ -27174,10 +27177,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods-twin-plum-return-carrier-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods"
+      ]
     },
     {
       "id": "ultra-windward-market-decor.01-copper-wind-bell",
@@ -28027,10 +28033,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-moth-at-dawn-orchid-v2",
       "preview": "previews/ultra-window-garden-nine-moon-mouth-moth-orchid.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+      ]
     },
     {
       "id": "ultra-willow-hour.cloud-step-house-slippers",
@@ -30113,6 +30122,59 @@
     }
   ],
   "packs": [
+    {
+      "name": "Eighteen Steps • Moth at Dawn 12 doorstep orchid",
+      "desc": "Original-fit decorative potted orchid: nine physically sculpted blooms and ochre throats, leathery curled leaves, roots, open celadon and real rim. Correct direct Window Garden Nine donor paired in whole, detail and staged doorstep cameras; three independent rigid LODs; not integrated in the city.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-moth-at-dawn-orchid-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-2.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-3.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-4.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-5.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-6.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-7.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-8.webp",
+        "previews/ultra-eighteen-steps-moth-at-dawn-orchid-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Three Orchards • West Market Grocery Rack",
+      "desc": "A stocked jade display with true crate finger holds, three individually modeled kinds of orchard fruit, fictional bilingual groceries and dimensional steel-and-timber shelving. Exact old floor fit with three verified GLB tiers, editable parts and same-camera native proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-orchards-grocer-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-orchards-grocer-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-orchards-grocer-rack-v2-2.webp",
+        "previews/ultra-three-orchards-grocer-rack-v2-3.webp",
+        "previews/ultra-three-orchards-grocer-rack-v2-4.webp",
+        "previews/ultra-three-orchards-grocer-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Twin Plum Return • West Market bottle carrier",
+      "desc": "Original-fit two-bottle galvanized carrier with physical glass transmission and separate fill, pressed crown caps, two original letterpress wraps and real carry openings. Verified three runtime LODs and exact original comparison beside the same-kit tin and carton.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-ferry-dry-goods-twin-plum-return-carrier-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-ferry-dry-goods-twin-plum-return-carrier-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-ferry-dry-goods-twin-plum-return-carrier-v2-2.webp",
+        "previews/ultra-rain-ferry-dry-goods-twin-plum-return-carrier-v2-3.webp"
+      ]
+    },
     {
       "name": "West Market • Reed Blossom celadon rosette table",
       "desc": "Original-fit small walnut tea table with three carved feet, real turned flutes and reed lashings, and a continuous eight-petal ceramic surface with physically chased rosette grooves. Three editable and verified native tiers; market-side context is preview-only.",
