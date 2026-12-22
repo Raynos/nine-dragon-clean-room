@@ -1237,13 +1237,13 @@ default: the owner can overrule it. It makes about 1,120 places, where he asked 
 |-------------------------|------:|--------------:|------:|-------------:|
 | Places to enter         |   520 |           320 |   160 |          480 |
 | Camps                   |    48 |            30 |    14 |           44 |
-| Jobs and side stories   |    44 |            31 |     9 |           40 |
+| Jobs and side stories   |    45 |            30 |     8 |           38 |
 | Hidden climbs           |    13 |             8 |     5 |           13 |
 | Secret rooms and finds  |   143 |            88 |    44 |          132 |
 | Dungeon rooms           |     8 |            16 |     8 |           24 |
 | Heads, by the story     |    13 |             9 |     – |            9 |
 | Mission minutes         |   175 |           135 |     – |          135 |
-| Hours of play, estimate |    16 |            12 |    3½ |          15½ |
+| Hours of play, estimate |   16½ |            12 |     3 |           15 |
 
 | Rows                    | What is added                    | More sittings |
 |-------------------------|----------------------------------|--------------:|
