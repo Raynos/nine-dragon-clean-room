@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Rng } from '../../src/core/rng';
 import { DISHES } from '../../src/life/meal';
 import { foePay } from '../../src/zone/pay';
+import { eyeOf } from '../../src/zone/open/food';
 import type { Shelf } from '../../src/zone/saves';
 import { buffs, gives, lucky, mealOf, stall } from '../../src/zone/shops/food';
 import { City, Visit } from '../../src/zone/visit';
@@ -29,5 +30,11 @@ describe('the food stall', () => {
   it('gives more finds only to him who ate for luck, and about as often as it says', () => {
     const { opens, p, visit } = open(), dish = ALL.find((id) => DISHES[id].gives.found)!, rng = new Rng('luck'), tries = (): number => { let n = 0; for (let i = 0; i < 4000; i++) if (lucky(rng, visit, 3, 3)) n++; return n / 4000; };
     expect(tries()).toBe(0); p.coins = 99; opens().buy(dish); const often = tries(), says = DISHES[dish].gives.found!; expect(often).toBeGreaterThan(says * 0.7); expect(often).toBeLessThan(says * 1.3);
+  });
+  it('is looked at from the first side with a free view, and never through a wall', () => {
+    // a wall along x = 3
+    const cast = (f: { x: number }, d: { x: number }, max: number): number | null => { const t = (3 - f.x) / d.x; return Number.isFinite(t) && t > 0 && t < max ? t : null; }, him = { x: 0, y: 1.3, z: 0 }, at = (x: number, z = 0) => ({ x, y: 1.6, z });
+    expect(eyeOf(cast, [at(-2), at(2)], him)).toBe(0); expect(eyeOf(cast, [at(4), at(2)], him)).toBe(1); // behind it: no
+    expect(eyeOf(cast, [at(2.6, -2), at(-2)], { ...him, x: 2.4 })).toBe(1); // along it, a hand away
   });
 });

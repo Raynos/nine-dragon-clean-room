@@ -71,9 +71,9 @@ describe('the smith', () => {
     const lies = [0, 6, 12, 18].map((h) => goods('trader', 7, at(h).day, 3, wears(3)).map((p) => titleOf(p.item)).join()); expect(new Set(lies).size).toBeGreaterThan(2);
     const { visit, haul, p } = open(), who = { visit, haul, mmo: new Mmo(), soon: () => {} }, shop = () => smith({ id: 'trader', name: 'Trader' }, who, { turns: 4 }), one = shop().stock.find((o) => o.left === 1)!; p.coins = 9999; expect(shop().buy(one.id)).toBe(true); expect(shop().stock.some((o) => o.id === one.id)).toBe(false);
   });
-  it('is found in a place by its spots: he stands on one, and the keeper on the other or across the counter', () => {
+  it('is found in a place by its spots: he stands on one and the keeper on the other, and nobody there means no shop', () => {
     const at = { x: 1, y: 0, z: 2 }, zone = (spots: object): Zone => ({ ground: { spots }, game: { marks: {} } }) as unknown as Zone; expect(counter(zone({}), 'tea')).toBe(null);
-    expect(counter(zone({ tea: { at, facing: Math.PI / 2 } }), 'tea')).toMatchObject({ at, by: { x: 2.6, y: 0, z: 2 }, stand: null }); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at: { x: 1, y: 0, z: 4 }, facing: Math.PI } }), 'tea')).toMatchObject({ at, by: { x: 1, z: 4 }, stand: null });
+    expect(counter(zone({ tea: { at, facing: Math.PI / 2 } }), 'tea')).toBe(null); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at: { x: 1, y: 0, z: 4 }, facing: Math.PI } }), 'tea')).toMatchObject({ at, by: { x: 1, z: 4 }, stand: null });
   });
   it('cannot be milked: improving a thing only to sell it loses coins', () => { for (let l = 1; l < 20; l++) for (const grade of [0, 1, 2, 3] as const) { const i = thing(1, { grade, level: l }), c = rework(i, 20)!; expect(price({ ...i, level: 20 }) - price(i)).toBeLessThan(c.coins); } });
 });

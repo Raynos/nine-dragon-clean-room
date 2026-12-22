@@ -10,7 +10,7 @@ import { M } from '../../metrics';
 import { shot } from '../../one/standing';
 import type { Part, Zone } from '../open';
 import { buffs, lucky, mealOf, stall } from '../shops/food';
-import { counter, faces, plain, type Counter, type Keeper } from '../shops/stand';
+import { counter, faces, ours, plain, type Counter, type Keeper } from '../shops/stand';
 
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
 const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412 };
@@ -37,18 +37,36 @@ const NOODLES: Keeper = { id: 'noodles', name: 'Noodles', word: 'Eat', head: 'ca
 const TEA: Keeper = { id: 'tea', name: 'Tea', word: 'Eat', head: 'fishmonger', reach: 2.9, role: { seed: 1373, params: { height: 1.58, build: 0.45, muscle: 0.1, sex: 1, age: 62, skin: 0.4 }, outfit: plain([0.06, 0.13, 0.13], { apron: { col: [0.36, 0.33, 0.27], edge: [0.05, 0.16, 0.15] } }) } };
 /** whose stomach it is: one of these parts looks after it, however many places of the city have a stall (each begins its own) */
 const FED = new WeakSet<object>();
-interface Stall { id: string; name: string; dishes: readonly string[]; /** none: the place has people there, but for these places, where somebody of ours serves */ keeper?: Keeper; mine?: Readonly<Record<string, Keeper>> }
+interface Stall { id: string; name: string; dishes: readonly string[]; /** he stands on the mark itself */ keeper?: Keeper; /** who serves where the place has a counter and nobody behind it (Ground.keepers) */ ours?: Keeper }
 const STALLS: readonly Stall[] = [
   { id: COOK.id, name: COOK.name, keeper: COOK, dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'rice-porridge', 'fried-dough'] },
-  { id: 'noodles', name: 'Noodle counter', dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'fried-dough'], mine: { 'dragon-gate': NOODLES } },
-  { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], mine: { 'dragon-gate': TEA } },
+  { id: 'noodles', name: 'Noodle counter', dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'fried-dough'], ours: NOODLES },
+  { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], ours: TEA },
 ];
+/** Where the lens may stand while he eats: so far to his left (or, below nought, to his right) and behind him (m). The first is the one we like: nothing
+ *  hangs before the cook, and the bowl shows. The others are for a counter in a corner, where a wall would fill half the picture */
+const EYES = [[1.9, 0.9], [1.45, 1.55], [-1.9, 0.9], [-1.45, 1.55]] as const;
+/** over the breadth of its picture (radians): how far it sees at the least and at the most (m) */
+const SEES = { near: 2, far: 14, turns: [-0.5, -0.25, 0, 0.25, 0.5] } as const;
+type Cast = (from: Vec, dir: Vec, max: number) => number | null;
+/** which of these eyes: the first that has a free view, or else the one that sees most. Never one behind a wall, if there is another */
+export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): number {
+  const all = eyes.map((e) => {
+    const d = { x: him.x - e.x, y: him.y - e.y, z: him.z - e.z }, l = Math.hypot(d.x, d.y, d.z) || 1, yaw = Math.atan2(d.x, d.z);
+    // (from him to the eye: a ray that begins inside a wall says nothing)
+    if (cast(him, { x: -d.x / l, y: -d.y / l, z: -d.z / l }, l) !== null) return { free: false, sum: 0 };
+    const far = SEES.turns.map((a) => cast(e, { x: Math.sin(yaw + a), y: 0, z: Math.cos(yaw + a) }, SEES.far) ?? SEES.far); return { free: Math.min(...far) > SEES.near, sum: far.reduce((a, b) => a + b, 0) };
+  }), free = all.findIndex((a) => a.free);
+  return free >= 0 ? free : all.reduce((best, a, n) => (a.sum > all[best].sum ? n : best), 0);
+}
 /** s: he takes it, so many mouthfuls, and is done */
 const TAKES = 0.5, BITE = 1.25, BITES = 3, LASTS = TAKES + BITE * BITES + 0.35;
 function eats(o: Zone, id: string, from: Counter): Playing {
   const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
   const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id), { him } = game, bowl = id in FILLED; let t = 0, up = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
+  const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
+  const stands = EYES[eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0))];
   // Before his fist and level, whatever the fist does: a bowl under the chin, tipped a little to the mouth as it comes up; dough and a bun at the lips
   const carries = { draw(): void {
     const { s } = him.body, out = bowl ? 0.085 : 0.06; him.sockets.gripR.getWorldPosition(thing.position); thing.position.x += Math.sin(facing) * out * s; thing.position.z += Math.cos(facing) * out * s; thing.position.y += (bowl ? 0.01 + 0.035 * up : 0.08) * s;
@@ -64,15 +82,15 @@ function eats(o: Zone, id: string, from: Counter): Playing {
       const bite = on ? lifts * (0.17 + 0.13 * up) : null;
       return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, lookAt: bite === null ? { x: cook.x, y: cook.y + 1.5, z: cook.z } : null, action: bite === null ? null : { name: 'cough', t: bite } };
     },
-    // (from his left, where nothing hangs before the cook; upright on a phone there is only room for him)
-    lens() { const a = game.camera.aspect, m = mid(a < 1 ? 0.12 : 0.35); return shot({ x: m.x + side.x * 1.9 - Math.sin(facing) * 0.9, y: p.y + 1.6, z: m.z + side.z * 1.9 - Math.cos(facing) * 0.9 }, m, 40, a); },
+    // (upright on a phone there is only room for him)
+    lens() { const a = game.camera.aspect, m = mid(a < 1 ? 0.12 : 0.35); return shot(eye(stands, m), m, 40, a); },
   };
 }
 
 export default {
   id: 'food',
   begin(o) {
-    const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? s.mine?.[o.place]); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
+    const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? ours(o, s.id, s.ours)); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
     const his = !FED.has(fight); let over = false;
     if (his) { FED.add(fight); fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
     const opens = ({ s, c }: (typeof here)[number]): void => { faces(o, c.by); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; o.soon(); }); };

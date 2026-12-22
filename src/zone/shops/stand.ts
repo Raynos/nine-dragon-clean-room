@@ -32,13 +32,15 @@ export class Stand {
 
 /** A counter: `at` is where one can press, `by` whoever serves there, `stand` their body if the place has nobody of its own */
 export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null }
-const SPOT = { reach: 1.7, ahead: 1.6 } as const;
-/** A place names a counter in one of two ways. With `<id>-keeper` (or without a keeper of ours) `<id>` is where he stands and looks over it, and the other
- *  one is who serves. Otherwise `<id>` is the keeper's own place, and he comes as near as he can. Null: there is none here */
+/** somebody of ours, if the place says that nobody of its own stands there */
+export const ours = ({ ground }: Zone, id: string, who?: Keeper): Keeper | undefined => (ground.keepers?.includes(id) ? who : undefined);
+const REACH = 1.7;
+/** A place names a counter in one of two ways. With `<id>-keeper`, `<id>` is where he stands and looks over it, and the other one is who serves. With a
+ *  keeper of ours alone, `<id>` is that keeper's own place, and he comes as near as he can. Null: nobody serves here, so there is none */
 export function counter(o: Zone, id: string, keeper?: Keeper): Counter | null {
-  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`); if (!m) return null; const { at, facing } = m;
-  if (keeper && !k) return { id, at, reach: keeper.reach, by: at, stand: new Stand(o, keeper, m) };
-  return { id, at, reach: SPOT.reach, by: k?.at ?? { x: at.x + Math.sin(facing) * SPOT.ahead, y: at.y, z: at.z + Math.cos(facing) * SPOT.ahead }, stand: keeper && k ? new Stand(o, keeper, k) : null };
+  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`); if (!m) return null;
+  if (k) return { id, at: m.at, reach: REACH, by: k.at, stand: keeper ? new Stand(o, keeper, k) : null };
+  return keeper ? { id, at: m.at, reach: keeper.reach, by: m.at, stand: new Stand(o, keeper, m) } : null;
 }
 /** he turns to whoever serves, and the lens with him: the window opens over the shop, and not over whatever he came past */
 export function faces({ game }: Zone, by: Vec): void { const p = game.hero.pos; game.hero.facing = Math.atan2(by.x - p.x, by.z - p.z); game.cam.yaw = game.hero.facing + Math.PI; game.cam.pitch = -0.1; game.cam.cut(); }
