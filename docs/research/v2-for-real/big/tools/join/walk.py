@@ -1,12 +1,15 @@
 """Can he walk it?   python walk.py [try]
 JOIN_DIR says which city: a joined one, or a folder with one plain build in it (where scene.py has run).
-A walker half a metre wide, who steps 0.55 m up or down and needs 1.9 m of air, goes over everything that is drawn, dressing and all (walk.c). He uses no lift, no ladder, no glide and no climbing.
+A walker half a metre wide, who steps 0.5 m up or down and needs 1.9 m of air (the game's own body: src/metrics.ts), goes over everything that is drawn, dressing and all (walk.c). He uses no lift, no ladder, no glide and no climbing.
+On a stair two or three treads lie in one half-metre column, so there 0.55 m between two columns is several small steps, not one high one.
+Bare rock steeper than the hero can walk, 52 degrees over the 2 m of the hill's grid, is no place to stand. SLOPE=0.839 (rise per run) asks the same for 40 degrees.
 Water (water.py) is never ground: what lies more than 0.5 m below it is no place to stand, up to 0.5 m he wades.
-Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below. "try" makes a street on each side of a river 2.7 m deep, and of a ford: only the ford may be crossed."""
+Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below. "try" makes a street on each side of a river 2.7 m deep, and of a ford: only the ford may be crossed; and two hillsides, of 48 and 54 degrees: only the first may be climbed."""
 import collections, json, os, struct, subprocess, sys
 from shapes import *
 import water
 HERE_=os.path.dirname(os.path.abspath(__file__))
+SLOPE=float(os.environ.setdefault('SLOPE','1.28')); STEPUP=float(os.environ.setdefault('STEPUP','.505'))      # half a metre and a hair, so that a step of just 0.5 m counts
 def tread(B,G,tmp):
     with open(tmp+'/walk-in.bin','wb') as f: f.write(struct.pack('i',len(B))); f.write(np.asarray(B,np.float32).tobytes()); f.write(np.asarray(G,np.float32).tobytes())
     exe=tmp+'/walk'; subprocess.run(['clang','-O3','-o',exe,HERE_+'/walk.c'],check=True); return subprocess.run([exe,tmp+'/walk-in.bin',tmp+'/walk-out.bin'],capture_output=True,text=True,check=True).stdout.strip()
@@ -21,7 +24,20 @@ if sys.argv[1:]==['try']:
         with tempfile.TemporaryDirectory() as t:
             tread(np.array(B,float),G,t); n,nc,c,y,k=read(t); at=lambda x:{int(k[i]) for i in range(n) if abs((c[i]%1000)*.5-250-x)<.3 and abs((c[i]//1000)*.5-250)<.3 and y[i]>-60}; return bool(at(-20.)&at(20.)),bool((np.abs(y+.3)<.01).any())
     dry,_=cross(-3.,False); ford,a=cross(-.7,True); deep,b=cross(-3.,True); edge,_=cross(-3.,True,.7); chest,_=cross(-1.5,True)
-    ok=dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
+    def climb(deg):
+        """a bare hillside that falls to the north-west: does he get from the bottom to 40 m further up?"""
+        s=math.tan(math.radians(deg))/2**.5; g=np.arange(251)*2.-250; G=np.clip((g[None,:]+g[:,None])*s,-90,90)
+        with tempfile.TemporaryDirectory() as t:
+            tread(np.array([bx(0,200,150,200,1,1,1)],float),G,t); n,nc,c,y,k=read(t); at=lambda v:{int(k[i]) for i in np.flatnonzero((np.abs((c%1000)*.5-250-v)<.3)&(np.abs((c//1000)*.5-250-v)<.3))}; return bool(at(-15.)&at(15.))
+    def flight(tread,rise):
+        """two floors 10 m apart in plan with a flight between them, treads this deep and this high"""
+        k=int(10/tread); B=[bx(0,-10,-1,0,5,1,2),bx(0,10,k*rise-1,0,5,1,2)]+[bx(0,-5+(i+.5)*tread,(i+1)*rise-.5,0,tread/2,.5,2) for i in range(k)]
+        with tempfile.TemporaryDirectory() as t:
+            tread_(np.array(B,float),np.full((251,251),-200.),t); n,nc,c,y,k=read(t); at=lambda x:{int(k[i]) for i in range(n) if abs((c[i]%1000)*.5-250-x)<.3 and abs((c[i]//1000)*.5-250)<.3 and y[i]>-60}; return bool(at(-10.)&at(12.))
+    tread_=tread; small,high,low=flight(.25,.26),flight(1.,.52),flight(1.,.48); print(f'a flight of steps 0.25 m deep and 0.26 m high: {small}; steps 1 m deep and 0.52 m high: {high}; 0.48 m high: {low}')
+    soft,hard=climb(48),climb(54); os.environ['SLOPE']='99'; loose=climb(54); os.environ['SLOPE']='0.839'; mild=climb(48)
+    print(f'hillside of 48 degrees: {soft}; of 54: {hard}; 54 without the limit, as before: {loose}; 48 with a limit of 40: {mild}'); ok_=small and low and not high and soft and loose and not hard and not mild
+    ok=ok_ and dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
 P,F,W=load(); R=np.load(A+'/prims.npy',mmap_mode='r'); t=np.array(R[:,0]); near=np.array(R[:,15])!=22
 wet=water.mask(R); m=np.isin(t,(0,1))&near&~wet; Q=np.array(R[m],np.float32); B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]
 H=(np.load(A+'/holes.npy') if os.path.exists(A+'/holes.npy') else np.zeros(0)).reshape(-1,8); O=np.load(A+'/voids.npy').reshape(-1,9); C=np.zeros((len(H)+len(O),12),np.float32); C[:,0]=7; C[:len(H),1:9]=H
@@ -59,4 +75,4 @@ for T in ('lantern','gauge','well','drum'):
 print('the six wall stairs: does one shelf lead to the next on foot?')
 g=collections.defaultdict(list); [g[o['id'].split('.')[1]].append(o) for o in out if o['id'].startswith('rise.')]
 for k,l in sorted(g.items()): lv=sorted({round(o['at'][1]) for o in l}); s=[{o['ground'] for o in l if round(o['at'][1])==v and o['ground'] is not None} for v in lv]; print(f'   {k:9s} shelves at {lv}; joined to the one below:',[bool(a&b) for a,b in zip(s,s[1:])])
-with open(D+'/walked.json','w') as f: json.dump(dict(version=V['id'],floors=out),f,default=float)
+with open(D+'/walked.json','w') as f: json.dump(dict(version=V['id'],steep=dict(degrees=round(math.degrees(math.atan(SLOPE))),step=STEPUP),floors=out),f,default=float)

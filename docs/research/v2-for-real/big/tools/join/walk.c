@@ -9,13 +9,13 @@
 #define N 1000
 #define CELL .5f
 typedef struct { float t, x, y, z, hx, hy, hz, c, s, p0, p1, p2; } Box;       // t 0 solid, 1 arch (p0 half width, p1 straight, p2 rise), 7 room cut in the rock, 8 water (p0: how far it is taken to reach past its drawn edge)
-typedef struct { float a, b; } Iv;
+typedef struct { float a, b; int n; } Iv;      // n: a tread less than half a metre deep
 typedef struct { float y; int k, inner; } Wa;
 #define DEEP .5f
 static int cmp(const void *p, const void *q) { float a = ((const Iv *)p)->a, b = ((const Iv *)q)->a; return a < b ? -1 : a > b; }
 int main(int n, char **v) {
   if (n < 3) return 2;
-  FILE *f = fopen(v[1], "rb"); int nb, start[2]; float up = 1.9f, step = .55f; if (!f || fread(&nb, 4, 1, f) != 1) return 2;
+  FILE *f = fopen(v[1], "rb"); int nb, start[2]; float up = 1.9f, step = getenv("STEPUP") ? atof(getenv("STEPUP")) : .505f, flight = .55f, limit = getenv("SLOPE") ? atof(getenv("SLOPE")) : 1.28f; if (!f || fread(&nb, 4, 1, f) != 1) return 2;
   Box *B = malloc(sizeof(Box) * (size_t)(nb + 1)); static float G[251][251]; if (fread(B, sizeof(Box), nb, f) != (size_t)nb || fread(G, 4, 251 * 251, f) != 251 * 251) return 2; fclose(f); (void)start;
   long *at = calloc(N * N + 1, sizeof(long)); Iv *I = 0; long *fill = 0; Iv *R = 0; long *rat = calloc(N * N + 1, sizeof(long)), *rfill = 0;      // I: solid stretches; R: rooms cut in rock
   long *wat = calloc(N * N + 1, sizeof(long)), *wfill = 0; Wa *WA = 0; double *wsum = calloc(nb + 1, 8); long *wn = calloc(nb + 1, 8), *wdeep = calloc(nb + 1, 8), drowned = 0;
@@ -27,38 +27,39 @@ int main(int n, char **v) {
         float dx = (i + .5f) * CELL - 250 - b->x, dz = (j + .5f) * CELL - 250 - b->z, u = dx * b->c - dz * b->s, w = dx * b->s + dz * b->c; if (fabsf(u) > b->hx || fabsf(w) > b->hz) continue;
         float lo = b->y - b->hy, hi = b->y + b->hy; if (b->t == 1 && fabsf(u) < b->p0) { float q = u / b->p0; lo += b->p1 + b->p2 * sqrtf(fmaxf(0, 1 - q * q)); if (lo >= hi - .02f) continue; }
         long c = (long)j * N + i; if (water) { if (!pass) wat[c + 1]++; else WA[wfill[c]++] = (Wa){hi, k, fabsf(u) <= b->hx - more && fabsf(w) <= b->hz - more}; continue; }
-        if (!pass) (room ? rat : at)[c + 1]++; else if (room) R[rfill[c]++] = (Iv){lo, hi}; else I[fill[c]++] = (Iv){lo, hi};
+        if (!pass) (room ? rat : at)[c + 1]++; else if (room) R[rfill[c]++] = (Iv){lo, hi}; else I[fill[c]++] = (Iv){lo, hi, fminf(b->hx, b->hz) < .25f};
       }
       b->hx -= more, b->hz -= more;
     }
     if (!pass) { for (long c = 0; c < N * N; c++) wat[c + 1] += wat[c]; WA = malloc(sizeof(Wa) * (wat[N * N] + 1)); wfill = malloc(sizeof(long) * N * N); memcpy(wfill, wat, sizeof(long) * N * N); for (long c = 0; c < N * N; c++) at[c + 1] += at[c], rat[c + 1] += rat[c]; I = malloc(sizeof(Iv) * (at[N * N] + 1)); fill = malloc(sizeof(long) * N * N); memcpy(fill, at, sizeof(long) * N * N); R = malloc(sizeof(Iv) * (rat[N * N] + 1)); rfill = malloc(sizeof(long) * N * N); memcpy(rfill, rat, sizeof(long) * N * N); }
   }
-  long cap = 1 << 24, nn = 0; float *Y = malloc(4 * cap), *Air = malloc(4 * cap), *Wet = malloc(4 * cap); int *col = malloc(4 * cap); long *first = malloc(sizeof(long) * (N * N + 1)); Iv *T = malloc(sizeof(Iv) * 400000);
+  long cap = 1 << 24, nn = 0; float *Y = malloc(4 * cap), *Air = malloc(4 * cap), *Wet = malloc(4 * cap); char *Nar = malloc(cap); int *col = malloc(4 * cap); long *first = malloc(sizeof(long) * (N * N + 1)); Iv *T = malloc(sizeof(Iv) * 400000);
   for (long c = 0; c < N * N; c++) {
     first[c] = nn; long m = at[c + 1] - at[c]; if (m > 390000) m = 390000; memcpy(T, I + at[c], sizeof(Iv) * m);
     float gx = ((c % N + .5f) * CELL) / 2, gz = ((c / N + .5f) * CELL) / 2; int a = (int)gx, b = (int)gz; float fa = gx - a, fb = gz - b, g = (G[b][a] * (1 - fa) + G[b][a + 1] * fa) * (1 - fb) + (G[b + 1][a] * (1 - fa) + G[b + 1][a + 1] * fa) * fb;
     long r = rat[c + 1] - rat[c]; Iv *Q = R + rat[c]; qsort(Q, r, sizeof(Iv), cmp); float lo = -400; for (long k = 0; k < r; k++) { if (Q[k].a > g) break; if (Q[k].a > lo) T[m++] = (Iv){lo, Q[k].a}; if (Q[k].b > lo) lo = Q[k].b; } if (lo < g) T[m++] = (Iv){lo, g};
-    qsort(T, m, sizeof(Iv), cmp); float top = T[0].b;
+    qsort(T, m, sizeof(Iv), cmp); float top = T[0].b; int narrow = T[0].n;
+    float sx = ((G[b][a + 1] - G[b][a]) * (1 - fb) + (G[b + 1][a + 1] - G[b + 1][a]) * fb) / 2, sz = ((G[b + 1][a] - G[b][a]) * (1 - fa) + (G[b + 1][a + 1] - G[b][a + 1]) * fa) / 2; int steep = sx * sx + sz * sz > limit * limit;      // the hill's slope over the 2 m of its grid. Bare rock steeper than the hero can walk is no place to stand
     for (long k = 1; k <= m; k++) {
       float under = -1e9f; if (k == m || T[k].a > top) for (long w = wat[c]; w < wat[c + 1]; w++) if (WA[w].y > top && (k == m || WA[w].y <= T[k].a)) { float d = WA[w].y - top; if (WA[w].inner) wn[WA[w].k]++, wsum[WA[w].k] += d, wdeep[WA[w].k] += d > DEEP; if (d > DEEP && WA[w].y > under) under = WA[w].y; }
-      if (k == m || T[k].a > top + up) { if (nn < cap) { Wet[nn] = under; Air[nn] = k == m ? 1e9f : T[k].a; Y[nn] = top; col[nn++] = (int)c; } if (k == m) break; }
-      if (T[k].b > top) top = T[k].b;
+      if (k == m || T[k].a > top + up) { if (nn < cap && !(steep && fabsf(top - g) < .03f)) { Wet[nn] = under; Air[nn] = k == m ? 1e9f : T[k].a; Y[nn] = top; Nar[nn] = narrow; col[nn++] = (int)c; } if (k == m) break; }
+      if (T[k].b > top) top = T[k].b, narrow = T[k].n;
     }
   }
   first[N * N] = nn;
   {                                                                      // water runs on into what lies open beside it and lower than its surface, up to 6 m: the foot of a stair that ends in a river is under water too
     long *line = malloc(sizeof(long) * (nn + 1)), h = 0, t = 0, end; for (long k = 0; k < nn; k++) if (Wet[k] > -1e8f) line[t++] = k;
     for (int far = 0; far < 12; far++) for (end = t; h < end; h++) { long k = line[h], c = col[k]; int i = c % N, j = c / N; for (int d = 0; d < 4; d++) { int a = i + (d == 0) - (d == 1), b = j + (d == 2) - (d == 3); if (a < 0 || b < 0 || a >= N || b >= N) continue; long e = (long)b * N + a; for (long w = first[e]; w < first[e + 1]; w++) if (Wet[w] < -1e8f && Y[w] < Wet[k] - DEEP && Air[w] >= Wet[k]) { Wet[w] = Wet[k]; line[t++] = w; } } }
-    long o = 0; for (long c = 0; c < N * N; c++) { long from = first[c], to = first[c + 1]; first[c] = o; for (long k = from; k < to; k++) if (Wet[k] < -1e8f) { Y[o] = Y[k]; col[o++] = col[k]; } }
+    long o = 0; for (long c = 0; c < N * N; c++) { long from = first[c], to = first[c + 1]; first[c] = o; for (long k = from; k < to; k++) if (Wet[k] < -1e8f) { Y[o] = Y[k]; Nar[o] = Nar[k]; col[o++] = col[k]; } }
     drowned = nn - o; nn = o; first[N * N] = nn;
   }
   int *comp = malloc(4 * (nn + 1)), *par = malloc(4 * (nn + 1)), *q = malloc(4 * (nn + 1)); for (long k = 0; k < nn; k++) comp[k] = par[k] = -1;
   int nc = 0; for (long s = 0; s < nn; s++) if (comp[s] < 0) {
     long h = 0, t = 0; q[t++] = (int)s; comp[s] = nc;
-    while (h < t) { int k = q[h++]; long c = col[k]; int i = c % N, j = c / N; for (int d = 0; d < 4; d++) { int a = i + (d == 0) - (d == 1), b = j + (d == 2) - (d == 3); if (a < 0 || b < 0 || a >= N || b >= N) continue; long e = (long)b * N + a; for (long w = first[e]; w < first[e + 1]; w++) if (comp[w] < 0 && fabsf(Y[w] - Y[k]) <= step) { comp[w] = nc; par[w] = k; q[t++] = (int)w; } } }
+    while (h < t) { int k = q[h++]; long c = col[k]; int i = c % N, j = c / N; for (int d = 0; d < 4; d++) { int a = i + (d == 0) - (d == 1), b = j + (d == 2) - (d == 3); if (a < 0 || b < 0 || a >= N || b >= N) continue; long e = (long)b * N + a; for (long w = first[e]; w < first[e + 1]; w++) if (comp[w] < 0 && fabsf(Y[w] - Y[k]) <= (Nar[w] || Nar[k] ? flight : step)) { comp[w] = nc; par[w] = k; q[t++] = (int)w; } } }
     nc++;
   }
   for (int k = 0; k < nb; k++) if (B[k].t == 8) printf("water %d %ld %.2f %ld\n", k, wn[k], wn[k] ? wsum[k] / wn[k] : 0, wdeep[k]);
   printf("%ld places lie under water, no ground\n", drowned);
-  f = fopen(v[2], "wb"); int h[2] = {(int)nn, nc}; fwrite(h, 4, 2, f); fwrite(col, 4, nn, f); fwrite(Y, 4, nn, f); fwrite(comp, 4, nn, f); fclose(f); printf("%ld places to stand, %d separate pieces of ground\n", nn, nc); return 0;
+  f = fopen(v[2], "wb"); int h[2] = {(int)nn, nc}; fwrite(h, 4, 2, f); fwrite(col, 4, nn, f); fwrite(Y, 4, nn, f); fwrite(comp, 4, nn, f); fwrite(Nar, 1, nn, f); fclose(f); printf("%ld places to stand, %d separate pieces of ground\n", nn, nc); return 0;
 }

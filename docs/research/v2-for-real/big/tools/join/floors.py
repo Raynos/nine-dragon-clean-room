@@ -4,7 +4,7 @@ walk.py counts every floor alike. What the game needs is less and stricter:
   missions   every place of the twenty missions, too (story-v2/CITY-MATCH.md). A place counts as reached when he can stand on one of its floors; a hall on bare ground (HALLS) when half of the ground under its roofs is joined to the start
   homes      a house needs a door to a reached street, not a walk through each room: he can stand within 1.3 m of its wall, at the height of one of its storeys
   ways       five walks through the whole city must work: from the lowest street to the start, from the gorge's floor to the start, from inside the main tower to the start, from the start to the highest roof, and from the start to the edge of the city on all four sides
-One limit: painted boxes stop him, but round rails and sloping bars don't. Where a way goes through one, only the game's own body will notice.
+Bare rock steeper than 52 degrees is no way (walk.py). One limit: painted boxes stop him, but round rails and sloping bars don't. Where a way goes through one, only the game's own body will notice.
 Rooms and roofs are counted apart. Writes floors.json. Ends with 1 as long as one of the ways is missing.
 "try" checks the kinds on known names and the door on a made-up street with three houses."""
 import collections, json, math, re, struct, sys
@@ -88,7 +88,7 @@ if __name__=='__main__':
         if 'ground' in p: print(f"   {p['place']}: judged by the bare ground under its {p['roofs']} roofs, not by a floor: {p['ground'][0]} of {p['ground'][1]} half-metre cells joined to the start, half are needed")
     y=Y[m]; x=(col[m]%1000)*.5-250; z=(col[m]//1000)*.5-250; reach=lambda r,lo,hi:any(q['how']=='reached' and re.search(r,q['id']) and lo<=q['at'][1]<=hi for q in F); low=min((q for q in F if kind(q['id'])=='street' and q['how']!='blocked'),key=lambda q:q['at'][1])
     ring=[f'lantern.{j}' for j in range(1,8) if reach(rf'^lantern\.{j}\.\d+\.street$',-200,0)]
-    X_,Z_=(col%1000)*.5-250,(col//1000)*.5-250; dry=np.abs(Y-height(X_,Z_,False)[0])<.35; deep=dry&(Y<-180)&(Y>-195); on=deep&m; area=[on.sum()*.25,deep.sum()*.25]      # bare rock beside the open river: water is no ground, so what is under it isn't in here
+    deep=(Y<-180)&(Y>-195); i_=np.flatnonzero(deep); deep[i_]=np.abs(Y[i_]-height((col[i_]%1000)*.5-250,(col[i_]//1000)*.5-250,False)[0])<.35; on=deep&m; area=[on.sum()*.25,deep.sum()*.25]      # bare rock beside the open river: water is no ground, so what is under it isn't in here
     W=[(f"from the lowest street ({low['id']}, {low['at'][1]:.0f} m) to the start",low['how']=='reached',f'he gets down to {y.min():.0f} m'),('from the floor of the gorge, beside the open river, to the start',bool(area[0]>=100),f'{area[0]:.0f} of {area[1]:.0f} m2 of it reached'),('from every ring inside the main tower to the start',len(ring)==7,f'{len(ring)} of 7 rings'),('from the start to the highest roof (+240)',reach(r'^u\.laststair',235,250),f'he gets up to {y.max():.0f} m')]+[(f'from the start to the {n_} edge of the city',bool(b.any()),'') for n_,b in (('west',(x<-246)&(abs(y)<8)),('east',(x>246)&(abs(y)<8)),('north',z<-246),('south',z>246))]
     print('the whole way on foot'+('' if WK.get('steep') else ' ('+UNSURE+')')+':'); [print(f"   {'yes' if ok else 'NO '} {t}{'; '+d if d else ''}") for t,ok,d in W]; res.update(ways=[[t,bool(ok),d] for t,ok,d in W],version=V['id'],steep=WK.get('steep'))
     with open(D+'/floors.json','w') as f: json.dump(res,f)
