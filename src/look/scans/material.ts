@@ -116,7 +116,9 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16);
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1));
 
-  const own: N = tint.mul(surf.z).mul(BRIGHTEST).mul(sky.power);
+  // a tube is coloured glass round a hot core: nearly white where one looks straight into it, deep colour at its edge
+  const into: N = clamp(dot(normalWorldGeometry, cameraPosition.sub(P).normalize()), 0, 1), core: N = into.mul(into).mul(into).mul(step(.35, surf.z));
+  const own: N = mix(tint, mix(tint, vec3(1), .07), core).mul(mix(float(1), float(.62).add(core.mul(.5)), step(.35, surf.z))).mul(surf.z).mul(BRIGHTEST).mul(sky.power);
   mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
   mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
   mat.metalnessNode = surf.w;

@@ -1,8 +1,9 @@
 // A deep street for judging depth, haze and light, framed like the approved picture 02b: shops near, then a dozen layers of
 // walls, windows and bridges, each farther back and higher. A test ground: not the city, and not a plan of it.
 import { ROOMS } from '../parts/panes';
-import { GOLD, GREEN, PINK, RED, TEAL, VIOLET, WARM, arch, awning, balcony, coveredBridge, farPerson, hangSign, lantern, neonSign, rail, shop, stool } from '../parts/parts';
+import { GOLD, GREEN, PINK, RED, TEAL, VIOLET, WARM, arch, awning, balcony, coveredBridge, hangSign, lantern, neonSign, rail, shop, stool } from '../parts/parts';
 import type { Paint, Shape, V3 } from '../parts/shape';
+import type { Steam } from '../parts/steam';
 import { BAY, dice, house, type Kind, type RGB, type Spot } from './street';
 
 export type Box = readonly [low: V3, high: V3];
@@ -74,13 +75,12 @@ function farWall(s: Shape, wide: number, high: number, seed: number, near: boole
   for (let i = 0; i < 3; i++) { const x = -h + wide * (.1 + r() * .7), t = 1.6 + r() * 4; s.box([x, high, -3], [x + 1.2 + r() * 2, high + t, -.6], { scan: ['metal-sheet', 'concrete-dark', 'roof-tin'][i], tint: [.7, .7, .7], wet: .8, grime: .8 }, { skip: 'y' }); if (i) s.tube([[x + .4, high + t, -1.4], [x + .4, high + t + 2 + r() * 2.5, -1.4]], .03, { scan: 'metal-flaking', tint: [.5, .5, .5] }, 4); }
 }
 
-/** An arched bridge from wall to wall, its deck at y = 0: rails, a warm edge of light under the deck, and people crossing. */
+/** An arched bridge from wall to wall, its deck at y = 0: rails, and a warm edge of light under the deck. */
 function crossing(s: Shape, span: number, seed: number, near: boolean): void {
   const r = dice(seed + 60), rise = Math.min(4.4, span * .2), top = rise + .55, half = span / 2;
   s.at([0, -top, 0], 0, () => arch(s, { span: span - .4, rise, deep: 2.2, over: .55, foot: .4, steps: near ? 20 : 14 }));
   for (const z of [-1.05, 1.05]) rail(s, [[-half, .22, z], [half, .22, z]], { every: near ? 1.5 : 2.4, paint: { scan: 'metal-flaking', tint: [.6, .62, .66], wet: 1, grime: .5 } });
   s.box([-half, .02, 1.25], [half, .055, 1.29], { scan: 'plain', tint: [1, .66, .34], glow: .1 });
-  for (let i = 0; i < 6; i++) s.at([-half + span * (.08 + r() * .84), .22, -.6 + r() * 1.2], r() * 360, () => farPerson(s, { tall: 1.55 + r() * .25, umbrella: r() < .4, coat: ([[.03, .032, .04], [.08, .07, .055], [.05, .02, .02]] as RGB[])[Math.floor(r() * 3)] }));
 }
 
 export function gorge(s: Shape, wet: Shape = s): void {
@@ -120,3 +120,9 @@ export function gorge(s: Shape, wet: Shape = s): void {
   const r = dice(12);
   for (let i = 0; i < 4; i++) { const z = -7 - i * 4, y = 6.2 + r() * 4, n = 14, p = (k: number): V3 => [-HALF + HALF * 2 * k / n, y - Math.sin(k / n * Math.PI) * .7, z + k * .05]; s.tube(Array.from({ length: n + 1 }, (_, k) => p(k)), .012, { scan: 'plain', tint: [.02, .02, .02] }, 4); if (i % 2 === 0) for (const k of [2, 5, 9, 12]) { const q = p(k); s.at([q[0], q[1] - .62, q[2]], 0, () => lantern(s, { size: .26 })); } }
 }
+
+/** Pots that boil in the open fronts, and drains that breathe. */
+export const GORGE_STEAM: Steam[] = [
+  { at: [-6.05, 1.2, -4.1], high: 2.4, wide: .8, thick: 1 }, { at: [-6.35, 1.15, -5.7], high: 2.2, wide: .5, thick: .7 }, { at: [6.3, 1.15, -4.6], high: 2.3, wide: .5, thick: .6 }, { at: [6.3, 1.15, -9.6], high: 2.4, wide: .55, thick: .7 },
+  { at: [-6.3, 1.15, -14.6], high: 2.6, wide: .6, thick: .7 }, { at: [3.6, .05, -12], high: 3, wide: .7, thick: .45 }, { at: [-3.4, .05, -20], high: 3.6, wide: .9, thick: .5 }, { at: [5.4, .05, -30], high: 5, wide: 1.5, thick: .55 }, { at: [-5.5, .05, -44], high: 6, wide: 1.9, thick: .5 },
+];

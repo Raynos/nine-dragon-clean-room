@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Shape } from '../../src/look/parts/shape';
-import { DOOR, arch, balcony, coveredBridge, door, farPerson, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
+import { DOOR, arch, balcony, coveredBridge, door, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
 import { GORGE_BOXES, GORGE_SPOT, gorge } from '../../src/look/stand/gorge';
 import { lane } from '../../src/look/stand/street';
+import { litBy } from '../../src/look/parts/steam';
 import words from '../../src/look/parts/words.json';
 import { SIGNS } from '../../src/look/signs';
 
@@ -23,6 +24,7 @@ describe('doors', () => {
   it('that are open have a lamp and a hall behind', () => expect(looksOpen(drawn((s) => door(s, { open: true })))).toBe(true));
   it('that are shut have neither', () => { const s = drawn((q) => door(q, { open: false })); expect(s.lamps).toHaveLength(0); expect(s.build().boundingBox!.min.z).toBeGreaterThan(-DOOR.thick); });
   it('with only a lamp over a shut leaf do not pass for open', () => expect(looksOpen(drawn((s) => { door(s, { open: false }); s.lamp({ at: [0, 2.3, .3], colour: [1, 1, 1], power: 30, reach: 6, kind: 'lamp' }); }))).toBe(false));
+  it('of a shop stand on a floor, all the way to the room behind', () => { const s = drawn((q) => shop(q, { wide: 3.5, high: 2.75, room: 8 })), g = s.build(), at = g.getAttribute('position'), n = g.getAttribute('normal'); let far = 0; for (let i = 0; i < at.count; i++) if (Math.abs(at.getY(i)) < 1e-6 && n.getY(i) > .9) far = Math.min(far, at.getZ(i)); expect(far).toBeLessThanOrEqual(-.75); });
   it('hold for shops: a shut front is dark, an open one is lit', () => { expect(drawn((s) => shutFront(s, { wide: 3.5, high: 2.75 })).lamps).toHaveLength(0); expect(drawn((s) => shop(s, { wide: 3.5, high: 2.75, room: 8 })).lamps.length).toBeGreaterThan(0); });
 });
 
@@ -30,7 +32,7 @@ describe('every part', () => {
   const parts: Record<string, (s: Shape) => void> = {
     pier: (s) => pier(s, { high: 9 }), arch: (s) => arch(s, { span: 8, rise: 3, deep: 2 }), rail: (s) => rail(s, [[0, 0, 0], [6, 0, 0], [6, 0, 5]]), bridge: (s) => coveredBridge(s, { long: 10 }),
     ring: (s) => towerRing(s, { radius: 20 }), open: (s) => door(s, { open: true }), shut: (s) => door(s, { open: false }), front: (s) => shutFront(s, { wide: 3, high: 2.6 }), shop: (s) => shop(s, { wide: 3.5, high: 2.75, room: 8, stools: 2 }), neon: (s) => { neonSign(s, '茶館', { size: 1, colour: [1, 0, 0], both: true }); },
-    'great sign': (s) => hangSign(s, '麵', { size: 1.7, colour: [1, 0, 0], turn: 52 }), 'railed balcony': (s) => balcony(s, { wide: 3, kind: 'rail' }), 'walled balcony': (s) => balcony(s, { wide: 3, kind: 'wall' }), person: (s) => farPerson(s), kitchen: (s) => shop(s, { wide: 3.9, high: 2.75, room: 13, stand: .9 }),
+    'great sign': (s) => hangSign(s, '麵', { size: 1.7, colour: [1, 0, 0], turn: 52 }), 'railed balcony': (s) => balcony(s, { wide: 3, kind: 'rail' }), 'walled balcony': (s) => balcony(s, { wide: 3, kind: 'wall' }), kitchen: (s) => shop(s, { wide: 3.9, high: 2.75, room: 13, stand: .9 }),
   };
   for (const [name, draw] of Object.entries(parts)) it(`${name} faces outwards`, () => expect(inside(drawn(draw))).toBeLessThan(.01));
   it('turned inside out would be caught', () => expect(inside(drawn((s) => s.quad([0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], { scan: 'plain' }, { normal: [0, 0, -1] })))).toBe(1));
@@ -53,4 +55,10 @@ describe('the test street', () => {
   // a mirror leaves out everything that wears the mirroring material: with walls in it, the street mirrored sky through them
   it('keeps the wet ground apart from all that it mirrors', () => { for (const place of [lane, gorge]) { const wet = new Shape(); place(new Shape(), wet); const box = wet.build().boundingBox!; expect(wet.triangles).toBeGreaterThan(0); expect(box.min.y).toBe(0); expect(box.max.y).toBe(0); } });
   it('leaves its camera and the way up the street free of boxes', () => { const [x, y] = GORGE_SPOT.eye; for (let z = GORGE_SPOT.eye[2]; z > -60; z -= .5) for (const [low, high] of GORGE_BOXES) expect(low[0] < x && x < high[0] && low[1] < y && y < high[1] && low[2] < z && z < high[2]).toBe(false); });
+});
+
+describe('steam', () => {
+  const pink = { at: [0, 2.4, .3], colour: [1, .1, .6], power: 18, reach: 6, kind: 'sign' } as const, warm = { at: [0, 2, 0], colour: [1, .7, .4], power: 34, reach: 7.5, kind: 'room' } as const;
+  it('is warm by the pot and pink over the shaded lamp', () => { const [r, g] = litBy([pink, warm], [0, 1.2, .2]), [R, G] = litBy([pink, warm], [0, 3.1, .2]); expect(g / r).toBeGreaterThan(.4); expect(G / R).toBeLessThan(.25); });
+  it('would be cream all the way up if the lamp had no shade', () => { const [R, G] = litBy([pink, { ...warm, kind: 'lamp' }], [0, 3.1, .2]); expect(G / R).toBeGreaterThan(.3); });
 });

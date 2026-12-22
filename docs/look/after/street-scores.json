@@ -1,0 +1,119 @@
+{
+ "about": "The test street against approved picture 02b, 22 December 2026. The middle of three fresh judges, out of 20; the plan promised 12, and today's game got 2. Five things: neon tubes, pink steam, twenty people, arches up to a pale sky, wet slabs.",
+ "street": {
+  "without steam and people": {
+   "middle": 8,
+   "judges": [
+    {
+     "marks": [
+      2,
+      1,
+      0,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "The empty street and flat glowing lettering destroy the bustling photographic realism."
+    },
+    {
+     "marks": [
+      2,
+      1,
+      1,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Nearly empty street and flat glowing lettering destroy the crowded, lived-in realism."
+    },
+    {
+     "marks": [
+      2,
+      1,
+      0,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Empty street and flat glowing lettering make the market feel like a game environment."
+    }
+   ]
+  },
+  "with steam": {
+   "middle": 9,
+   "judges": [
+    {
+     "marks": [
+      2,
+      3,
+      0,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "The completely deserted street and flat neon lettering break the illusion."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      0,
+      2,
+      2
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "The deserted street, flat neon lettering and overly smooth reflections give away the game."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      0,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Empty street, flat neon lettering and oversized rectangular signs expose the game environment."
+    }
+   ]
+  },
+  "with steam and people": {
+   "middle": 13,
+   "judges": [
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Dark, stiff pedestrians lack the target\u2019s detailed faces, clothing and natural movement."
+    },
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Flat glowing lettering and stiff, indistinct pedestrians betray the game rendering."
+    },
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      2,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Uniform glowing signboards and indistinct pedestrians lack the target\u2019s close-up detail."
+    }
+   ]
+  }
+ }
+}

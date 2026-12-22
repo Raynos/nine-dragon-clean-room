@@ -34,7 +34,8 @@ export function house(s: Shape, bays: number, floors: number, seed: number, kind
       wallWith(s, [-h, 0, h, GROUND], kind === 'blank' ? [] : [hole, ...extra], base, kind === 'shop' ? (o.kitchen === b ? 1.43 : .76) : .3);
       if (kind !== 'shop' && r() < .8) for (let i = 0, n = 2 + Math.floor(r() * 5), x = kind === 'shut' ? -h + .04 : -h + .12; i < n; i++) s.bill(Math.floor(r() * 12), [kind === 'shut' && i % 2 ? h - .5 : x + (kind === 'shut' ? 0 : (i % 3) * .3), .9 + Math.floor(i / 2) * .42 + r() * .2, .006 + i * .002], .36 + r() * .1);
       if (kind === 'shop') {
-        shop(s, { wide, high, stand: o.kitchen === b ? .9 : undefined, room: o.kitchen === b ? ROOMS.noodleShop : rooms[(b * 3 + seed) % rooms.length], tube: r() < .4 ? [PINK, o.rich ? PINK : TEAL, COLD][Math.floor(r() * 3)] : undefined, stools: r() < .6 ? 3 : 0, front: ['tile-white', 'tile-brown', 'wood-dark', 'metal-green'][Math.floor(r() * 4)] });
+        const tube = r() < .4 ? [PINK, o.rich ? PINK : TEAL, COLD][Math.floor(r() * 3)] : undefined;
+        shop(s, { wide, high, stand: o.kitchen === b ? .9 : undefined, room: o.kitchen === b ? ROOMS.noodleShop : rooms[(b * 3 + seed) % rooms.length], tube: o.kitchen === b ? PINK : tube, stools: r() < .6 ? 3 : 0, front: ['tile-white', 'tile-brown', 'wood-dark', 'metal-green'][Math.floor(r() * 4)] });
         const tint = ([[.8, .22, .18], [.5, .55, .5], [.35, .5, .42], [.9, .5, .3]] as RGB[])[Math.floor(r() * 4)];
         s.at([0, high + .5, .02], 0, () => awning(s, { wide: wide + .3, out: 1 + r() * .5, drop: .42, tint, tin: r() < .35 }));
       } else if (kind === 'shut') shutFront(s, { wide, high, tint: ([[.6, .64, .66], [.45, .6, .55], [.7, .5, .42]] as RGB[])[Math.floor(r() * 3)] });

@@ -213,7 +213,8 @@ export function shutFront(s: Shape, o: { wide: number; high: number; tint?: RGB 
 /** An open shop with its counter: the goods and the keeper's wall behind are painted, everything within reach is real. */
 export function shop(s: Shape, o: { wide: number; high: number; room: number; lit?: number; front?: string; tube?: RGB; stools?: number; /** metres of real floor behind the counter, for somebody to stand on. The wall must be as thick: .52 more */ stand?: number }): void {
   const back = o.stand ? -.52 - o.stand : -.75, w = o.wide / 2, h = o.high, lit = o.lit ?? 1, top: Paint = { scan: 'plain', tint: [.5, .5, .5], metal: 1, wet: .75 }, front = p(o.front ?? 'tile-white', [.8, .75, .68], { wet: .5, grime: .8 }), wood = p('wood-dark', [1, .85, .75], { wet: .1 });
-  if (o.stand) { s.quad([-w, 0, 0], [w, 0, 0], [w, 0, back], [-w, 0, back], p('tile-worn', [.8, .8, .8], { wet: .3, grime: .8 })); s.lamp({ at: [0, 1.95, -.36], colour: WARM, power: 16 * lit, reach: 4, kind: 'room' }); }
+  s.quad([-w, 0, .02], [w, 0, .02], [w, 0, back], [-w, 0, back], p('tile-worn', [.8, .8, .8], { wet: .3, grime: .8 }));
+  if (o.stand) { s.lamp({ at: [0, 1.95, -.36], colour: WARM, power: 16 * lit, reach: 4, kind: 'room' }); }
   s.pane({ at: [-w, .0, back], wide: o.wide, tall: h, room: o.room, lit });
   for (const x of [-w, w - .09]) s.box([x, 0, -.14], [x + .09, h, .02], wood, { bevel: .012, skip: 'y' });
   s.box([-w, h - .16, -.14], [w, h, .02], wood, { bevel: .012 });
@@ -293,7 +294,7 @@ const strokes = neon as unknown as Record<string, readonly (readonly (readonly [
 /** A neon sign: a steel box, and in front of it the characters bent in glass tube, once in white fire and with a border. */
 export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB; edge?: RGB; upright?: boolean; both?: boolean; power?: number; glow?: number; /** what the box behind the tubes wears */ board?: Paint; /** metres the tubes stand off it */ stand?: number }): { wide: number; tall: number } {
   const chars = [...text], z = o.size, pad = z * .2, wide = (o.upright ? z : z * chars.length) + pad * 2, tall = (o.upright ? z * chars.length : z) + pad * 2, glow = o.glow ?? .8;
-  const tube: Paint = { scan: 'plain', tint: o.colour, glow }, rim: Paint = { scan: 'plain', tint: o.edge ?? o.colour, glow: glow * .8 }, r = Math.max(.012, z * (z > 1.2 ? .027 : .021)), d = .13;
+  const tube: Paint = { scan: 'plain', tint: o.colour, glow }, rim: Paint = { scan: 'plain', tint: o.edge ?? o.colour, glow: glow * .8 }, r = Math.max(.012, z * (z > 1.2 ? .024 : .021)), d = .13;
   s.box([-wide / 2, 0, -d], [wide / 2, tall, d], o.board ?? p('metal-flaking', [.36, .33, .35], { wet: .8, grime: .6 }), { bevel: .02 });
   // (a painted board has a steel frame round it)
   if (o.board) for (const side of [-1, 1]) { s.box([side * wide / 2 - .05, -.05, -d - .02], [side * wide / 2 + .05, tall + .05, d + .05], STEEL, { bevel: .012 }); const y = side > 0 ? tall : 0; s.box([-wide / 2, y - .05, -d - .02], [wide / 2, y + .05, d + .05], STEEL, { bevel: .012 }); }
@@ -303,7 +304,7 @@ export function neonSign(s: Shape, text: string, o: { size: number; colour: RGB;
     chars.forEach((char, i) => {
       const ox = o.upright ? -z / 2 : -wide / 2 + pad + i * z, oy = o.upright ? tall - pad - (i + 1) * z : pad;
       const lines = strokes[char]; if (!lines) throw new Error(`${char} has not been bent: add its word to words.json and run tools/look/neon.py`);
-      for (const run of lines) s.tube(run.map(([x, y]) => [ox + x * z, oy + y * z, f]), r, tube, z > 1.2 ? 7 : 5, true);
+      for (const run of lines) s.tube(run.map(([x, y]) => [ox + x * z, oy + y * z, f]), r, tube, z > 1.2 ? 10 : 6, true);
     });
     s.lamp({ at: [0, tall / 2, d + .7], colour: o.colour, power: (o.power ?? 30) * Math.sqrt(wide * tall), reach: 6 + Math.max(wide, tall) * 2.2, kind: 'sign' });
   });
@@ -317,14 +318,6 @@ export function hangSign(s: Shape, text: string, o: { size: number; colour: RGB;
   s.at([0, 0, off], -turn, () => { neonSign(s, text, { size: o.size, colour: o.colour, edge: o.edge, upright: true, both: Math.abs(turn) > 80, power: o.power ?? 15, glow: .5, board: o.board ?? p('wood-planks', [.5, .2, .16], { wet: .9, grime: 1 }), stand: .1 }); });
   for (const y of [.12, tall - .12]) for (const x of [-.5, .5]) s.tube([[x * wide * .7, y, 0], [x * wide * .5 * Math.cos(dir), y, far - .1]], .032, STEEL, 6);
   for (const x of [-.6, .6]) s.tube([[x, tall + .9, 0], [x * .4, tall, off]], .01, STEEL, 4);
-}
-
-/** Somebody seen from afar: a coat, a head, and perhaps an umbrella. Not for near the camera. */
-export function farPerson(s: Shape, o: { tall?: number; coat?: RGB; umbrella?: boolean } = {}): void {
-  const t = o.tall ?? 1.68, coat = p('plain', o.coat ?? [.03, .032, .04]);
-  s.tube([[-.09, 0, 0], [-.08, t * .48, 0]], .075, coat, 5); s.tube([[.09, 0, .05], [.08, t * .48, 0]], .075, coat, 5);
-  s.tube([[0, t * .3, 0], [0, t * .6, 0], [0, t * .83, 0]], .2, coat, 7, true); s.tube([[0, t * .85, 0], [0, t, 0]], .1, p('plain', [.05, .035, .028]), 6, true);
-  if (o.umbrella) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, b = (i + 1) / 8 * Math.PI * 2, r = .58, y = t + .12; s.quad([Math.cos(b) * r, y, Math.sin(b) * r], [Math.cos(a) * r, y, Math.sin(a) * r], [0, y + .24, 0], [0, y + .24, 0], coat); }
 }
 
 /** A balcony on the wall at z = 0: a slab, rails or a low wall, and what people keep on it. */

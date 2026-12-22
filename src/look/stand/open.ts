@@ -10,16 +10,20 @@ import { paneMaterial, paneMesh, roomPictures } from '../parts/panes';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../parts/boards';
 import { darkPicture } from '../dark';
 import { SPOTS, WALL, lane, tower, wall, type Spot } from './street';
-import { GORGE_SPOT, gorge } from './gorge';
+import { GORGE_SPOT, GORGE_STEAM, gorge } from './gorge';
+import { steamMesh } from '../parts/steam';
 import { Lamps, mist, rain, sky, streetMirror, surroundings } from './light';
 
 export interface Stand { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
   /** called before every picture, with the seconds since the last one and since the start */
   ticks: ((dt: number, seconds: number) => void)[];
+  /** see-through things: they must not write slopes or speeds */
+  clear(m: THREE.Material): void;
   /** how the still shadows are drawn: `moving(true)` when something that throws a shadow moves. It costs a lot, see page.ts */
   moving(on: boolean): void; aim(s: Spot): void; settle(frames: number): Promise<void> }
 
-export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchParams(location.search)): Promise<Stand> {
+/** `first` puts more into the street before the page says that it is ready, so that no photograph is taken without it. */
+export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchParams(location.search), first?: (stand: Stand) => Promise<void>): Promise<Stand> {
   const without = new Set((ask.get('without') ?? '').split(',')), has = (what: string): boolean => !without.has(what);
   const place = ask.get('place') ?? 'lane', phone = ask.has('phone');
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') });
@@ -46,9 +50,10 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now), false);
   if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now), false);
   const wet = has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
+  const steam = has('steam') && place === 'gorge' ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise) : null; if (steam) scene.add(steam.mesh);
   if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? fog.apply : undefined });
-  if (wet) dark.clear(wet.mesh.material as THREE.Material);
+  for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 
   const fixed = ask.get('size')?.split('x').map(Number);
   const size = (): void => { const [w, h] = fixed ?? [innerWidth, innerHeight]; renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -59,7 +64,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   let reading: (() => void) | null = null;
   let moving = true, last = performance.now(), frames = 0, busy: number[] | null = null;
   const ticks: Stand['ticks'] = []; let seconds = 0;
-  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (wet && moving) wet.time.value += dt; lamps.follow(camera.position); fog.follow(camera, shape.lamps); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
+  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (moving) for (const m of [wet, steam]) if (m) m.time.value += dt; lamps.follow(camera.position); fog.follow(camera, shape.lamps); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
   renderer.setAnimationLoop(draw);
   const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
   /** the chip's own clock over `n` frames: the middle reading, drawing and light grid together */
@@ -82,6 +87,8 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   // nothing here moves, so its shadows are drawn once. Else they are drawn anew for the eye and again for the mirror
   const shadows = (on: boolean): void => { for (const l of [light.slit, ...light.spots]) { l.shadow.autoUpdate = on; l.shadow.needsUpdate = true; } };
   shadows(ask.has('crowd'));
+  const stand: Stand = { renderer, scene, camera, ticks, clear: (m) => dark.clear(m), moving: shadows, aim, settle };
+  await first?.(stand);
   await settle(30); document.body.dataset.ready = 'yes';
-  return { renderer, scene, camera, ticks, moving: shadows, aim, settle };
+  return stand;
 }
