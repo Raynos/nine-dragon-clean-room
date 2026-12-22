@@ -28,9 +28,11 @@ const CSS = `
 #scene .name.middle { bottom: auto; top: 50%; transform: translateY(-50%); text-align: center; }
 #scene .name.middle i { font-size: clamp(72px, 25vmin, 240px); text-indent: .12em; }
 #scene .name.middle b { margin-top: .5em; font-size: clamp(26px, 7.5vmin, 76px); letter-spacing: .22em; text-indent: .22em; }
-#scene .asks { position: absolute; display: none; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 6%); flex-direction: column; align-items: center; gap: 4px; }
+#scene .asks { position: absolute; display: none; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 13%); flex-direction: column; align-items: center; gap: 4px; }
 /* (it lights up over a picture nobody is looking at the foot of) */
 #scene .asks .ask-disc { pointer-events: auto; transform: scale(.7); transform-origin: bottom; box-shadow: 0 0 0 3px #ffcf8a, 0 0 38px 4px rgba(255, 207, 138, .6); }
+/* (over the caption, which may still stand there: two lines of it on an upright phone) */
+@media (orientation: portrait) { #scene .asks { bottom: calc(var(--safe-bottom) + 18%); } }
 #scene .asks i { width: 96px; height: 4px; border-radius: 2px; background: rgba(10, 12, 15, .6); overflow: hidden; }
 #scene .asks i::after { content: ''; display: block; height: 100%; background: #f6f2e8; transform-origin: left; transform: scaleX(var(--left, 1)); }
 .scene-framed:not(.scene-live) #touch { opacity: 0; }
