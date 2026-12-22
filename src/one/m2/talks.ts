@@ -1,0 +1,35 @@
+// What several of this mission's beats share: a talk with a lens of its own, a walk to somebody.
+import type { Beat, Game, Lens, Playing } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import { says } from '../cabin';
+import type { Standing } from '../standing';
+
+/** the lens at a point, looking at another */
+export const shot = (eye: Vec, at: Vec, fov = 42): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov });
+export const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
+/** A talk between him and somebody who stands there: whoever has the word is in the picture, past the other's shoulder */
+export function talkWith(game: Game, id: string, them: Standing, who: string, o: { high?: number; stands?: number } = {}): Playing {
+  const talk = game.talk(id), quest = `m2/${id}`, y = o.high ?? 1.5;
+  them.looks = () => game.hero.pos; them.speaks = () => says(quest, game.line) === who; let last = who;
+  return {
+    hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), draw: (dt, k) => talk.draw?.(dt, k), stop() { them.speaks = null; talk.stop(); },
+    tick(dt) { const { hero } = game, to = Math.atan2(them.pos.x - hero.pos.x, them.pos.z - hero.pos.z), off = Math.atan2(Math.sin(to - hero.facing), Math.cos(to - hero.facing)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt); },
+    lens() {
+      const word = says(quest, game.line); if (word) last = word; const his = last === 'tao', a = his ? game.hero.pos : them.pos, b = his ? them.pos : game.hero.pos, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, high = his ? 1.5 : y;
+      // (never so near the listener that he stands in it)
+      const far = Math.min(1.9, d * 0.8);
+      return shot({ x: a.x + x * far + z * 0.55, y: a.y + high + 0.06, z: a.z + z * far - x * 0.55 }, { x: a.x, y: a.y + high - 0.06, z: a.z }, 40);
+    },
+  };
+}
+/** He walks to somebody, and has to say so: the use key, or a step nearer still */
+export function walkTo(game: Game, them: Standing, word: string, o: { near?: number; tick?(dt: number): void; draw?(dt: number): void; stop?(): void } = {}): Playing {
+  const near = o.near ?? 2.4; let on = false; them.looks = () => (flat(game.hero.pos, them.pos) < 9 ? game.hero.pos : null);
+  return {
+    hands: 'walk', use: () => (flat(game.hero.pos, them.pos) < near + 0.8 && Math.abs(game.hero.pos.y - them.pos.y) < 1.5 ? { at: { ...them.pos, y: them.pos.y + 1.6 }, word, press() { on = true; } } : null),
+    tick(dt) { o.tick?.(dt); return on || (flat(game.hero.pos, them.pos) < near * 0.7 && game.hero.grounded && Math.abs(game.hero.pos.y - them.pos.y) < 1) ? 'done' : 'on'; }, draw: (dt) => o.draw?.(dt), stop: () => o.stop?.(),
+  };
+}
+/** the same thing once for each place: made when it is first asked for */
+export function once<T>(make: (game: Game) => T): (game: Game) => T { const all = new WeakMap<Game, T>(); return (game) => { let t = all.get(game); if (!t) all.set(game, (t = make(game))); return t; }; }
+export type { Beat, Game, Lens, Playing };
