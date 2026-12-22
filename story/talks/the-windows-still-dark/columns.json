@@ -1,0 +1,13 @@
+{
+  "id": "the-windows-still-dark/columns",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Windows Still Dark, The rail",
+  "hears": "near",
+  "steps": [
+    { "note": "They aren't bad people, and they let go when they're made to. The book has fallen open. Look. There are two columns. In the first it says 312, 207, 188. In the second, in the same hand: 90, 60, 40." },
+    { "id": "write", "who": "tao", "text": "You write them low.", "tone": "low" },
+    { "id": "hundred", "who": "mr-chiu", "text": "My eyes aren't good. Three hundred and twelve. Call it ninety.", "tone": "mild, reading" },
+    { "id": "somebody", "who": "mr-chiu", "text": "I'd sooner you didn't tell them. Somebody would tell somebody.", "tone": "low, asking it" }
+  ],
+  "skip": ""
+}

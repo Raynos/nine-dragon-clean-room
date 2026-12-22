@@ -1,0 +1,12 @@
+{
+  "id": "the-odds/friday",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Odds, Friday",
+  "hears": "near",
+  "steps": [
+    { "note": "After M6. It's Friday. At the end of the counter is a cup of tea, poured, with a red napkin under it. Nobody is sitting there. The cupboard is wide open. Under the number she has pinned a slip of paper, torn down one side: 康，看門的。押一個月工錢。不論 (K., doorman. One month's wages. Whenever)" },
+    { "id": "keeping", "who": "miss-chau", "text": "He never asked how it was going. He only asked if I was keeping well.", "tone": "fond" },
+    { "id": "cupboard", "who": "miss-chau", "text": "They're coming for my cupboard tonight. I've sold them tea for six years.", "tone": "level" }
+  ],
+  "skip": ""
+}

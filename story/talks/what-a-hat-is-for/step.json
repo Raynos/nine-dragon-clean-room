@@ -1,0 +1,16 @@
+{
+  "id": "what-a-hat-is-for/step",
+  "kind": "side",
+  "from": "missions/side-stories.md, What a Hat Is For, The step",
+  "hears": "near",
+  "steps": [
+    { "note": "She's taking a hat down off a nail. It has a piece cut from its brim, like Tao's." },
+    { "id": "knocking", "who": "step-woman", "text": "Don't knock. There's no knocking on this street.", "tone": "low" },
+    { "id": "homes", "who": "step-woman", "text": "Nine homes. He had the hat on, so we let him in.", "tone": "counting" },
+    { "id": "goodnight", "who": "step-woman", "text": "I gave him soup. Goodnight, Mr Pang.", "tone": "hurt, then a goodnight" },
+    { "note": "A man going by lifts his hand. Further down somebody with two children is walking from door to door, looking at the nails, and not stopping." },
+    { "id": "which", "who": "tao", "text": "Which is the tenth?", "tone": "low" },
+    { "id": "mine", "who": "step-woman", "text": "Mine. Go and sit in it.", "tone": "offering it" }
+  ],
+  "skip": "Somebody in a cut hat is robbing this street. Wait for him inside."
+}

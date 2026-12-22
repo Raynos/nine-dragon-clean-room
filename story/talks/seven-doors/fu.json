@@ -1,0 +1,16 @@
+{
+  "id": "seven-doors/fu",
+  "kind": "side",
+  "from": "missions/side-stories.md, Seven Doors, The last door",
+  "hears": "near",
+  "steps": [
+    { "note": "It fills the player's back. In the wind it's a sail. Past the end of the rail somebody has tied a string across the gap, with a saucepan hanging on it. Miss Fu has her coat on, and her lunch tin under her arm. Her father sits on the bed behind her in a pressed jacket and pyjama trousers." },
+    { "id": "outside", "who": "miss-fu", "text": "It goes on the other way. The bolt's for outside.", "tone": "practical, coat on" },
+    { "id": "slippers", "who": "tao", "text": "His slippers are wet.", "tone": "noticing" },
+    { "id": "stopped", "who": "miss-fu", "text": "I stopped home last night. Ten past three, he was four floors down.", "tone": "exact, worn out" },
+    { "id": "gloves", "who": "mr-fu", "text": "Is that the new man? He'll want gloves.", "tone": "kindly, to nobody there" },
+    { "id": "asleep", "who": "miss-fu", "text": "He's asleep. He'll talk like that till five.", "tone": "used to it" },
+    { "id": "start", "who": "miss-fu", "text": "I start at nine, over the river. I'm back at half past six.", "tone": "watching the clock" }
+  ],
+  "skip": "Mr Fu walks in his sleep, and there's no rail. Hang the door."
+}

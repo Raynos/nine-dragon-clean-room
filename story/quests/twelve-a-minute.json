@@ -1,0 +1,23 @@
+{
+  "id": "twelve-a-minute", "kind": "side", "name": "Twelve a Minute", "level": 18, "place": "yes-street",
+  "opens": { "done": "m17" }, "until": { "past": [ "m20", "street" ] },
+  "steps": [
+    { "id": "sheet", "text": "Ask the man downstairs about the last flat", "goal": { "do": "talk", "to": "man-downstairs", "talk": "twelve-a-minute/sheet" }, "from": "The sheet of paper" },
+    { "id": "flat", "text": "Knock at the door with the notes on it", "goal": { "do": "talk", "to": "tam-flat", "talk": "twelve-a-minute/flat" }, "from": "The sheet of paper" },
+    { "id": "bag", "text": "Squeeze when his chest falls. Six times", "goal": { "do": "press", "at": "hin-bed", "ask": { "button": "interact", "how": "squeeze", "times": 6 } }, "from": "The bag" },
+    { "id": "door", "text": "", "goal": { "do": "choose", "at": "tam-flat", "talk": "twelve-a-minute/knock", "options": [ { "id": "open", "text": "Open the door." }, { "id": "shut", "text": "Leave it shut. I'll ask the clinic." } ] }, "shown": false, "from": "The bag" },
+    { "id": "open", "text": "", "goal": { "do": "talk", "to": "tam-flat", "talk": "twelve-a-minute/open" }, "shown": false, "only": { "chose": [ "twelve-a-minute", "door", "open" ] }, "from": "The bag" },
+    { "id": "shut", "text": "", "goal": { "do": "talk", "to": "tam-flat", "talk": "twelve-a-minute/shut" }, "shown": false, "only": { "chose": [ "twelve-a-minute", "door", "shut" ] }, "from": "The bag" },
+    { "id": "clinic", "text": "Ask at the clinic for a battery that fits", "goal": { "do": "use", "at": "clinic-last-bed", "verb": "Lift" }, "only": { "chose": [ "twelve-a-minute", "door", "shut" ] }, "gives": "clinic-battery", "from": "4b. Leave it shut" },
+    { "id": "battery", "text": "", "goal": { "do": "talk", "to": "tam-flat", "talk": "twelve-a-minute/battery" }, "shown": false, "only": { "chose": [ "twelve-a-minute", "door", "shut" ] }, "takes": "clinic-battery", "from": "4b. Leave it shut" }
+  ],
+  "street": [
+    { "at": "yes-street", "looks": [
+      { "when": { "late": "twelve-a-minute" }, "shows": [ "last-tick", "six-names" ] },
+      { "when": { "chose": [ "twelve-a-minute", "door", "open" ] }, "shows": [ "last-tick", "six-names" ] },
+      { "when": { "chose": [ "twelve-a-minute", "door", "shut" ] }, "shows": [ "last-tick", "new-note" ] },
+      { "when": { "not": { "done": "twelve-a-minute" } }, "shows": [ "one-flat-no-tick", "notes-on-the-door" ] }
+    ] }
+  ],
+  "pays": "hins-count"
+}

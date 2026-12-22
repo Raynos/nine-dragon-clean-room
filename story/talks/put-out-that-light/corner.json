@@ -1,0 +1,20 @@
+{
+  "id": "put-out-that-light/corner",
+  "kind": "side",
+  "from": "missions/side-stories.md, Put Out That Light, The corner",
+  "hears": "near",
+  "steps": [
+    { "note": "At the end of the lane there's wind. She pulls the scarf down, and breathes in to the bottom." },
+    { "id": "thirty", "who": "sau", "text": "Thirty years I went down there with a pole and a flame.", "tone": "a full breath at last, talking" },
+    { "id": "husband", "who": "sau", "text": "You could set your clock by me. My husband did. We were the green door.", "tone": "fond" },
+    { "id": "peoples", "who": "sau", "text": "It's rising a brick a day. By Sunday it's in people's kitchens.", "tone": "quicker" },
+    { "id": "can", "who": "tao", "text": "Can it be let out?", "tone": "practical" },
+    { "id": "families", "who": "sau", "text": "Through that wall. That's Sparrow Town. There's nine families in it yet.", "tone": "plain" },
+    { "id": "wallpaper", "who": "sau", "text": "Or brick this end up, and it can sit there. With my wallpaper.", "tone": "as if it were nothing" },
+    { "choice": "gas", "changes": 1, "replies": [
+        { "id": "out", "text": "Let it out.", "tone": "reluctant" },
+        { "id": "brick", "text": "Brick it up.", "tone": "gentle" }
+    ] }
+  ],
+  "skip": "Let the gas out through nine families' street, or brick up Sau's home."
+}

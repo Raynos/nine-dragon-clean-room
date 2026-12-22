@@ -1,0 +1,34 @@
+{
+  "quest": "half-a-house",
+  "from": "missions/side-stories.md, Half a House",
+  "scenes": [
+    { "id": "wire", "from": "Under the bridge", "hears": "around", "lines": [
+      { "note": "The wind comes straight up the gorge. The bridge has a lamp wire of its own for the walkway, still live, with enough in it for one lamp and a kettle. It has parted in the middle. He's lying on his front at one end of it, and she's lying on hers at the other, with their arms through the boards, and Tao hangs between. The two ends swing together, and apart." },
+      { "id": "tell", "who": "mrs-tong", "how": "shout", "han": "告訴他，拉緊！", "text": "Tell him to pull!", "tone": "shouting down the bridge", "cue": "wind-takes-the-ends" },
+      { "id": "pulling", "who": "mr-tong", "how": "shout", "han": "告訴她，我在拉！", "text": "Tell her I am pulling!", "tone": "shouting back, hurt", "cue": "wind-takes-the-ends" }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Told. There's wet paint on both sides.", "if": { "chose": [ "half-a-house", "tongs", "told" ] } },
+      { "id": "thirteen", "who": "mr-tong", "how": "moving", "text": "Tell her that's thirteen. It's my turn on Friday.", "tone": "proud", "cue": "passing-by", "if": { "chose": [ "half-a-house", "tongs", "told" ] } },
+      { "note": "Not told. He's on the chair, with his knees together. It has two legs in each half.", "if": { "chose": [ "half-a-house", "tongs", "kept" ] } },
+      { "id": "wobbles", "who": "mrs-tong", "how": "moving", "text": "Ask him if it wobbles.", "tone": "not turning round", "cue": "passing-by", "if": { "chose": [ "half-a-house", "tongs", "kept" ] } },
+      { "id": "doesnt", "who": "mr-tong", "how": "moving", "text": "Tell her it doesn't.", "tone": "loyal to the chair", "cue": "passing-by", "if": { "chose": [ "half-a-house", "tongs", "kept" ] } }
+    ] },
+    { "id": "after-the-ending", "from": "A week later", "hears": "near", "lines": [
+      { "note": "It does. After the ending there's no line. The boards have been scrubbed white, from wall to wall.", "if": { "done": "m20" } },
+      { "id": "kettle", "who": "mrs-tong", "how": "moving", "text": "Put the kettle on, would you?", "tone": "light", "cue": "sits-down", "if": { "done": "m20" } },
+      { "note": "Tao gets up.", "if": { "done": "m20" } },
+      { "id": "not", "who": "mrs-tong", "how": "moving", "text": "Not you.", "tone": "lighter", "cue": "sits-down", "if": { "done": "m20" }, "quiet": 2 }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "doorway", "who": "street", "how": "street", "text": "Don't stand in that doorway. They'll use you." },
+      { "id": "remembers", "who": "street", "how": "street", "text": "He was in the right, I think. Nobody remembers about what." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "painting", "who": "street", "how": "street", "han": "她昨晚在漆地板。", "text": "She was painting the floor last night.", "if": { "chose": [ "half-a-house", "tongs", "told" ] } },
+      { "id": "used", "who": "street", "how": "street", "text": "They used two pots this week.", "if": { "chose": [ "half-a-house", "tongs", "told" ] } },
+      { "id": "chair", "who": "street", "how": "street", "text": "She's lent him a chair! It's not on the good side, mind.", "if": { "chose": [ "half-a-house", "tongs", "kept" ] } },
+      { "id": "minutes", "who": "street", "how": "street", "text": "Eleven years. My wife and I can't do eleven minutes.", "if": { "chose": [ "half-a-house", "tongs", "kept" ] } }
+    ] }
+  ]
+}

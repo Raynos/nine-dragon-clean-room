@@ -1,0 +1,15 @@
+{
+  "id": "the-wall/bricks",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wall, The wire",
+  "hears": "near",
+  "steps": [
+    { "note": "After M7, on a roof. Every aerial on it has a wire, and every wire goes down to a window. One doesn't. The player follows it, hand over hand, down a drain and along a ledge, to a blank wall. It goes in between two bricks. Behind them a radio is playing, turned low." },
+    { "id": "rain", "who": "leung", "text": "Is that rain on a hat?", "tone": "through the wall, low" },
+    { "id": "whos", "who": "tao", "text": "Who's in there?", "tone": "startled" },
+    { "id": "nobody", "who": "leung", "text": "Nobody. What's the river doing? It sounds high.", "tone": "hungry for news" },
+    { "id": "calling", "who": "leung", "text": "Can you hear a man calling noodles? That's his son, now.", "tone": "low, ashamed" },
+    { "id": "killed", "who": "leung", "text": "I killed the father. With a bottle. He'd given me short change.", "tone": "flat" }
+  ],
+  "skip": "A man has walled himself in. He says he killed a noodle seller called Ming."
+}

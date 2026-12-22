@@ -1,0 +1,13 @@
+{
+  "id": "half-a-house/chair",
+  "kind": "side",
+  "from": "missions/side-stories.md, Half a House, 4b. A good mat",
+  "hears": "near",
+  "steps": [
+    { "note": "She turns round with two cups. She looks at the two of them standing there, and at his half." },
+    { "id": "sits", "who": "mrs-tong", "text": "Ask him where he sits.", "tone": "noticing" },
+    { "id": "manage", "who": "mr-tong", "text": "Tell her I manage.", "tone": "polite" },
+    { "id": "borrow", "who": "mrs-tong", "text": "Tell him he can borrow a chair. It's to come back.", "tone": "giving way, and hiding it" }
+  ],
+  "skip": ""
+}

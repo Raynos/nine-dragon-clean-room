@@ -1,0 +1,12 @@
+{
+  "id": "complaint-number-one/hanging",
+  "kind": "side",
+  "from": "missions/side-stories.md, Complaint Number One, The sign",
+  "hears": "near",
+  "steps": [
+    { "note": "The list is in the square, on the back of a very large poster of Uncle Shing. The top line has been crossed out, and so has another one. The market sign has hung half dark since the first night. 市. Market. The other half is in the player's arms." },
+    { "id": "thousand", "who": "miss-ngan", "text": "Left. Left. Number thirty-eight thousand and four.", "tone": "directing him, then quoting" },
+    { "id": "somebody", "who": "miss-ngan", "text": "\"Somebody has broken our sign.\" There. That's straight.", "tone": "quoting, then pleased" }
+  ],
+  "skip": ""
+}

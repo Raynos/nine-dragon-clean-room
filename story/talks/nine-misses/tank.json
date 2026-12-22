@@ -1,0 +1,16 @@
+{
+  "id": "nine-misses/tank",
+  "kind": "side",
+  "from": "missions/side-stories.md, Nine Misses, The post",
+  "hears": "near",
+  "steps": [
+    { "note": "A shot, and a post beside Tao's head has a piece of paper on it. The bullet that's holding it has a ring filed round it. 鐘樓頂。五點。帽子別戴。 Clock tower roof. Five o'clock. Not in the hat. On the way there are six more, on roofs he crossed weeks ago. One's in a chimney, at the height of his ear. One's in a shutter. One is in a water tank, with a rag in the hole." },
+    { "id": "theres", "who": "ngai", "text": "Keep behind the tank. There's a man hanging out shirts.", "tone": "through the sight" },
+    { "id": "nine", "who": "tao", "text": "Nine.", "tone": "level" },
+    { "id": "chimney", "who": "ngai", "text": "You turned your head at the chimney. That one was close.", "tone": "through the sight" },
+    { "id": "why", "who": "tao", "text": "Why?", "tone": "asking" },
+    { "id": "hanging", "who": "ngai", "text": "She's hanging them for him now. He was doing it wrong.", "tone": "through the sight, not answering" },
+    { "id": "blanket", "who": "ngai", "text": "Next roof but two. Grey blanket. He's putting down his cup.", "tone": "through the sight, tight" }
+  ],
+  "skip": "Ngai has missed you nine times on purpose. Her teacher won't miss."
+}

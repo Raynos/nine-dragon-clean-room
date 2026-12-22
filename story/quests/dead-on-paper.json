@@ -1,0 +1,26 @@
+{
+  "id": "dead-on-paper", "kind": "side", "name": "Dead on Paper", "level": 8, "place": "dead-stair",
+  "opens": { "done": "m8" }, "until": { "done": "m13" },
+  "steps": [
+    { "id": "stair", "text": "Ask why the whole stair is eating in the dark", "goal": { "do": "talk", "to": "cards-woman", "talk": "dead-on-paper/stair" }, "from": "The stair" },
+    { "id": "hall", "text": "Get the stair's cards out of the records hall", "goal": { "do": "play", "what": "five-that-dont-fit" }, "gives": "sixty-cards", "from": "The stair" },
+    { "id": "out", "text": "Get out with the cards", "goal": { "do": "beat", "foes": "records-guards" }, "from": "The hall" },
+    { "id": "cards", "text": "Take the cards back to the stair", "goal": { "do": "choose", "at": "cards-woman", "talk": "dead-on-paper/cards", "options": [ { "id": "back", "text": "Bring them all back." }, { "id": "dead", "text": "Stay dead." } ] }, "takes": "sixty-cards", "from": "Before midnight" },
+    { "id": "fan", "text": "Turn the fan until somebody takes over", "goal": { "do": "press", "at": "cellar-fan", "ask": { "button": "interact", "how": "wind" } }, "only": { "chose": [ "dead-on-paper", "cards", "dead" ] }, "from": "4b. Stay dead" }
+  ],
+  "street": [
+    { "at": "dead-stair", "looks": [
+      { "when": { "chose": [ "dead-on-paper", "cards", "back" ] }, "shows": [ "fans-run", "open-window", "empty-chair" ] },
+      { "when": { "chose": [ "dead-on-paper", "cards", "dead" ] }, "shows": [ "supper-by-candles", "cellar-fan-turns" ] },
+      { "when": { "not": { "done": "dead-on-paper" } }, "shows": [ "supper-by-candles", "six-cups" ] }
+    ] },
+    { "at": "records-hall", "looks": [
+      { "when": { "late": "dead-on-paper" }, "shows": [ "hall-open", "cards-on-the-floor" ] }
+    ] },
+    { "at": "clinic-ring-ward", "looks": [
+      { "when": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "back" ] } ] }, "shows": [ "girl-in-a-bed", "father-adds-up" ] },
+      { "when": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "dead" ] } ] }, "shows": [ "father-at-the-desk" ] }
+    ] }
+  ],
+  "pays": "own-death-certificate"
+}

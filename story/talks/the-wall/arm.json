@@ -1,0 +1,11 @@
+{
+  "id": "the-wall/arm",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wall, The flat",
+  "hears": "near",
+  "steps": [
+    { "note": "She moves the soup so he won't knock it. She doesn't take the hand. She sees Tao looking at her left arm. It was broken once, above the wrist, and it has set crooked. So has the other." },
+    { "id": "anything", "who": "mrs-leung", "text": "Have you never broken anything?", "tone": "asked too lightly" }
+  ],
+  "skip": ""
+}

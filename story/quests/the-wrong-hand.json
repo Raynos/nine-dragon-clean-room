@@ -1,0 +1,30 @@
+{
+  "id": "the-wrong-hand", "kind": "side", "name": "The Wrong Hand", "level": 15, "place": "dusk-training-roof",
+  "opens": { "done": "m15" }, "until": { "done": "m19" },
+  "steps": [
+    { "id": "first", "text": "See what a student of Zhen's wants with you", "goal": { "do": "talk", "to": "jun-on-the-roof", "talk": "the-wrong-hand/first" }, "from": "The first lesson" },
+    { "id": "waits", "text": "Make Jun wait. He moves before he looks", "goal": { "do": "play", "what": "jun-moves-too-soon" }, "from": "The first lesson" },
+    { "id": "beds", "text": "", "goal": { "do": "talk", "to": "jun-on-the-roof", "talk": "the-wrong-hand/beds" }, "shown": false, "from": "The first lesson" },
+    { "id": "grip", "text": "Tap Jun's sword loose. He grips too hard", "goal": { "do": "play", "what": "jun-grips-too-hard" }, "from": "The second lesson" },
+    { "id": "warm", "text": "", "goal": { "do": "talk", "to": "jun-on-the-roof", "talk": "the-wrong-hand/warm" }, "shown": false, "from": "The second lesson" },
+    { "id": "watches", "text": "Hit Jun where he isn't looking. He watches his own hand", "goal": { "do": "play", "what": "jun-watches-his-hand" }, "from": "The third lesson" },
+    { "id": "hand", "text": "", "goal": { "do": "choose", "at": "jun-on-the-roof", "talk": "the-wrong-hand/trial", "options": [ { "id": "left", "text": "Untie it." }, { "id": "right", "text": "Right hand, then. Again." } ] }, "shown": false, "from": "The third lesson" },
+    { "id": "bout", "text": "", "goal": { "do": "play", "what": "juns-left-hand-bout" }, "shown": false, "only": { "chose": [ "the-wrong-hand", "hand", "left" ] }, "from": "The third lesson" },
+    { "id": "right", "text": "", "goal": { "do": "talk", "to": "jun-on-the-roof", "talk": "the-wrong-hand/right" }, "shown": false, "only": { "chose": [ "the-wrong-hand", "hand", "right" ] }, "from": "The third lesson" }
+  ],
+  "street": [
+    { "at": "dusk-training-roof", "looks": [
+      { "when": { "late": "the-wrong-hand" }, "shows": [ "empty-roof", "cord-on-the-rack" ] },
+      { "when": { "chose": [ "the-wrong-hand", "hand", "left" ] }, "shows": [ "cord-on-the-floor" ] },
+      { "when": { "chose": [ "the-wrong-hand", "hand", "right" ] }, "shows": [ "students-train" ] },
+      { "when": { "not": { "done": "the-wrong-hand" } }, "shows": [ "jun-waits" ] }
+    ] },
+    { "at": "last-street-doorway", "looks": [
+      { "when": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "left" ] } ] }, "shows": [ "jun-in-the-doorway" ] }
+    ] },
+    { "at": "tower-last-landing", "looks": [
+      { "when": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "right" ] } ] }, "shows": [ "jun-is-a-senior" ] }
+    ] }
+  ],
+  "pays": "left-hand-grip"
+}

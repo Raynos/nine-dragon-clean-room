@@ -1,0 +1,15 @@
+{
+  "id": "the-polite-man/queue",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Polite Man, The queue",
+  "hears": "near",
+  "steps": [
+    { "id": "wanted", "who": "mr-suen", "text": "Do go in front of me. I'm not wanted till four.", "tone": "courteous" },
+    { "id": "something", "who": "mr-suen", "text": "Might I ask you to read something? I'd hate you to be surprised.", "tone": "courteous, holding it out" },
+    { "note": "He holds the paper by its edges, so that it won't crease. A fee, with a great many noughts. To be shared by those remaining. Six names. Two have a neat line through them. Over the top of it all is Tao's." },
+    { "id": "they", "who": "tao", "text": "They were by my bed.", "tone": "reading" },
+    { "id": "together", "who": "mr-suen", "text": "I'm afraid so. I put their feet together. It looked so careless.", "tone": "regretful" },
+    { "id": "waiting", "who": "mr-suen", "text": "Would the waiting room suit you? The light's better.", "tone": "asking leave" }
+  ],
+  "skip": "Mr Suen has been paid to kill you. He'd like to do it upstairs."
+}

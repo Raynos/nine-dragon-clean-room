@@ -1,0 +1,21 @@
+{
+  "id": "half-a-house", "kind": "side", "name": "Half a House", "level": 13, "place": "covered-bridge-house",
+  "opens": { "done": "m12" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "messages", "text": "Carry messages for Mr and Mrs Tong", "goal": { "do": "talk", "to": "tongs-line", "talk": "half-a-house/messages" }, "from": "Three metres" },
+    { "id": "wire", "text": "Join the wire under the bridge", "goal": { "do": "press", "at": "bridge-lamp-wire", "ask": { "button": "interact", "how": "click" } }, "from": "Three metres" },
+    { "id": "tongs", "text": "", "goal": { "do": "choose", "at": "tongs-mat", "talk": "half-a-house/mat", "options": [ { "id": "told", "text": "Mrs Tong. Look at this." }, { "id": "kept", "text": "It's a good mat." } ] }, "shown": false, "from": "Three metres" },
+    { "id": "told", "text": "", "goal": { "do": "talk", "to": "tongs-line", "talk": "half-a-house/told" }, "shown": false, "only": { "chose": [ "half-a-house", "tongs", "told" ] }, "from": "Three metres" },
+    { "id": "chair", "text": "", "goal": { "do": "talk", "to": "tongs-line", "talk": "half-a-house/chair" }, "shown": false, "only": { "chose": [ "half-a-house", "tongs", "kept" ] }, "from": "Three metres" }
+  ],
+  "street": [
+    { "at": "covered-bridge-house", "looks": [
+      { "when": { "late": "half-a-house" }, "shows": [ "both-halves-dark", "side-by-side" ] },
+      { "when": { "all": [ { "done": "m20" }, { "done": "half-a-house" } ] }, "shows": [ "no-line", "own-bed" ] },
+      { "when": { "chose": [ "half-a-house", "tongs", "told" ] }, "shows": [ "twelfth-line", "wet-paint-both-sides", "own-bed" ] },
+      { "when": { "chose": [ "half-a-house", "tongs", "kept" ] }, "shows": [ "chair-on-the-line", "own-bed" ] },
+      { "when": { "not": { "done": "half-a-house" } }, "shows": [ "her-half-dark" ] }
+    ] }
+  ],
+  "pays": "bridge-bed"
+}

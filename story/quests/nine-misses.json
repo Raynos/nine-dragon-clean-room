@@ -1,0 +1,24 @@
+{
+  "id": "nine-misses", "kind": "side", "name": "Nine Misses", "level": 17, "place": "clock-tower-roof",
+  "opens": { "done": "m17" }, "until": { "done": "m19" },
+  "steps": [
+    { "id": "rings", "text": "Go to the clock tower at five. Look for the rings", "goal": { "do": "go", "at": "clock-tower-roof" }, "from": "The post" },
+    { "id": "tank", "text": "", "goal": { "do": "talk", "to": "ngai-tank", "talk": "nine-misses/tank" }, "shown": false, "from": "The post" },
+    { "id": "blanket", "text": "Cross the roofs to the grey blanket", "goal": { "do": "play", "what": "between-two-rifles" }, "from": "The post" },
+    { "id": "teacher", "text": "", "goal": { "do": "beat", "foes": "ngais-old-teacher" }, "shown": false, "from": "The post" },
+    { "id": "rifle", "text": "", "goal": { "do": "choose", "at": "grey-blanket", "talk": "nine-misses/blanket", "options": [ { "id": "break", "text": "Break it." }, { "id": "keep", "text": "Keep it. I'll need you." } ] }, "shown": false, "from": "The post" },
+    { "id": "barrel", "text": "Hold the barrel", "goal": { "do": "press", "at": "grey-blanket", "ask": { "button": "interact", "how": "hold", "secs": 3 } }, "only": { "chose": [ "nine-misses", "rifle", "break" ] }, "from": "4a. Break it" }
+  ],
+  "street": [
+    { "at": "clock-tower-roof", "looks": [
+      { "when": { "late": "nine-misses" }, "shows": [ "rifle-without-bolt", "nine-cases" ] },
+      { "when": { "chose": [ "nine-misses", "rifle", "break" ] }, "shows": [ "barrel-in-the-gutter" ] },
+      { "when": { "chose": [ "nine-misses", "rifle", "keep" ] }, "shows": [ "bullet-on-the-sill" ] }
+    ] },
+    { "at": "last-street-searchlights", "looks": [
+      { "when": { "all": [ { "on": "m20" }, { "chose": [ "nine-misses", "rifle", "keep" ] } ] }, "shows": [ "searchlights-go-out" ] },
+      { "when": { "on": "m20" }, "shows": [ "searchlights-on" ] }
+    ] }
+  ],
+  "pays": "ngais-sight"
+}

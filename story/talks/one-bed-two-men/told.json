@@ -1,0 +1,14 @@
+{
+  "id": "one-bed-two-men/told",
+  "kind": "side",
+  "from": "missions/side-stories.md, One Bed, Two Men, 4a. In your seat",
+  "hears": "near",
+  "steps": [
+    { "note": "Shum turns round. Kau has heard. He's stopped chewing. The great wheel goes round behind the wall, and nobody says anything for five seconds." },
+    { "id": "thought", "who": "kau", "text": "I thought you'd be bigger.", "tone": "after a long silence", "quiet": 3 },
+    { "note": "Five more. Shum looks at the biscuit. Then he looks up at the clock." },
+    { "id": "nine", "who": "shum", "text": "Is it nine?", "tone": "careful", "quiet": 3 },
+    { "id": "gone", "who": "kau", "text": "No. It's gone nine.", "tone": "gruff, making room" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,49 @@
+{
+  "quest": "four-families-one-grandmother",
+  "from": "missions/side-stories.md, Four Families, One Grandmother",
+  "scenes": [
+    { "id": "four-flats", "from": "Four flats", "hears": "near", "lines": [
+      { "note": "Inspector Hong takes the stairs, with his case. The player takes the roofs, with her on his back, and she weighs nothing and steers by his ears. A jump that's too long for her isn't there. The way that looks slower has washing across it, and she knows whose." },
+      { "id": "sheets", "who": "mrs-kwong", "how": "moving", "text": "Left. I've hung sheets here since before you were born.", "tone": "an order, on his back", "cue": "over-the-roofs" },
+      { "id": "remind", "who": "mrs-kwong", "how": "moving", "text": "In the next one I'm deaf. Remind me.", "tone": "looking forward to it", "cue": "over-the-roofs" },
+      { "note": "Each flat is a few seconds, seen from the window as Tao gets his breath. The first. She has a shawl on, and somebody's baby." },
+      { "id": "household", "who": "inspector-hong", "how": "moving", "text": "Relation to the head of the household?", "tone": "reading", "cue": "first-flat" },
+      { "id": "mother", "who": "mrs-kwong", "how": "moving", "text": "I'm his mother. Look at the state of him.", "tone": "disgusted", "cue": "first-flat" },
+      { "note": "The second. The shawl is inside out. There's another baby." },
+      { "id": "grandmother", "who": "inspector-hong", "how": "moving", "text": "Grandmother. Hard of hearing.", "tone": "reading, too evenly", "cue": "second-flat" },
+      { "note": "He writes it down. Then he looks at her shoes for a moment, and at the window. The third. She's wearing glasses, and holding a newspaper." },
+      { "id": "afternoon", "who": "inspector-hong", "how": "moving", "text": "Good afternoon, madam. We haven't met.", "tone": "courteous", "cue": "third-flat" }
+    ] },
+    { "id": "signs-one", "from": "4a. One", "hears": "near", "lines": [
+      { "id": "child", "who": "mrs-kwong", "how": "moving", "text": "This one. That child can't do a cuff.", "tone": "decided", "cue": "he-signs", "if": { "chose": [ "four-families-one-grandmother", "forms", "one" ] } }
+    ] },
+    { "id": "signs-four", "from": "4b. All four", "hears": "near", "lines": [
+      { "note": "He signs four times, and presses hard. Then he screws the top back on his pen.", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } },
+      { "id": "full", "who": "inspector-hong", "how": "moving", "text": "She's had a full life.", "tone": "dry, pleased with himself", "cue": "he-signs-four-times", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "One. The headcount is finished. Nobody asks for forms now. She's at the widower's window with the boy's coat on her knee, sewing a button on.", "if": { "chose": [ "four-families-one-grandmother", "forms", "one" ] } },
+      { "id": "himself", "who": "mrs-kwong", "how": "moving", "text": "He can do them himself now. I loosen them.", "tone": "sly", "cue": "passing-by", "if": { "chose": [ "four-families-one-grandmother", "forms", "one" ] } },
+      { "note": "All four. The table is on the landing, and it's supper.", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } },
+      { "id": "soups", "who": "mrs-kwong", "how": "moving", "text": "Sit. There are four soups. You like all of them.", "tone": "an order", "cue": "passing-by", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } },
+      { "note": "On a Sunday, either way, there's a leather case by the door. One: it has forms in it. All four: somebody checked. It's full of brushes, and he sells them from stair to stair.", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } },
+      { "id": "brushes", "who": "inspector-hong", "how": "moving", "text": "Brushes. Two sizes. It doesn't say what for.", "tone": "reading the box", "cue": "passing-by", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } }
+    ] },
+    { "id": "last-day", "from": "A week later", "hears": "around", "lines": [
+      { "note": "In M19, in the dark. One: the boy goes in front with a lamp that isn't lit, and his father has her on his back.", "if": { "all": [ { "on": "m19" }, { "chose": [ "four-families-one-grandmother", "forms", "one" ] } ] } },
+      { "id": "other", "who": "mrs-kwong", "how": "moving", "han": "左邊！另一個左邊！", "text": "Left! The other left!", "tone": "from his back, shouting", "cue": "carried-down", "if": { "all": [ { "on": "m19" }, { "chose": [ "four-families-one-grandmother", "forms", "one" ] } ] } },
+      { "note": "All four: she comes down the stair in one of the chairs, with a man on each leg of it.", "if": { "all": [ { "on": "m19" }, { "chose": [ "four-families-one-grandmother", "forms", "four" ] } ] } },
+      { "id": "corners", "who": "mrs-kwong", "how": "moving", "text": "Change over. This corner's too tall.", "tone": "an order", "cue": "carried-down", "if": { "all": [ { "on": "m19" }, { "chose": [ "four-families-one-grandmother", "forms", "four" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "grandmother", "who": "street", "how": "street", "text": "Has anybody got a grandmother till four?" },
+      { "id": "counted", "who": "street", "how": "street", "text": "He's counted my brother twice. I'm not saying a word." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "chairs", "who": "street", "how": "street", "text": "She went to the one with two chairs.", "if": { "chose": [ "four-families-one-grandmother", "forms", "one" ] } },
+      { "id": "aired", "who": "street", "how": "street", "text": "I'd aired the bed for her.", "if": { "chose": [ "four-families-one-grandmother", "forms", "one" ] } },
+      { "id": "granny", "who": "street", "how": "street", "han": "今晚誰坐婆婆旁邊？", "text": "Whose turn is it to sit by Granny?", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } },
+      { "id": "somebody", "who": "street", "how": "street", "text": "I laid for sixteen. Somebody brought a leather case.", "if": { "chose": [ "four-families-one-grandmother", "forms", "four" ] } }
+    ] }
+  ]
+}

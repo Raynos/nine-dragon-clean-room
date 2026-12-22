@@ -1,0 +1,19 @@
+{
+  "id": "dead-on-paper/cards",
+  "kind": "side",
+  "from": "missions/side-stories.md, Dead on Paper, Before midnight",
+  "hears": "near",
+  "steps": [
+    { "note": "She has all sixty on the step beside her, and an inkpad. She has put one on its own." },
+    { "id": "hoping", "who": "cards-woman", "text": "I was hoping you'd say that one was wrong as well.", "tone": "low" },
+    { "id": "somebody", "who": "cards-woman", "text": "Alive, we owe a year. And somebody has to tell his son.", "tone": "practical, low" },
+    { "id": "theres", "who": "cards-woman", "text": "Or there's a hand fan in the cellar. It wants one man, all night.", "tone": "practical" },
+    { "id": "every", "who": "tao", "text": "Every night.", "tone": "doubtful" },
+    { "id": "sixty", "who": "cards-woman", "text": "There were sixty of us. Fifty-nine.", "tone": "steady until the number" },
+    { "choice": "cards", "changes": 1, "replies": [
+        { "id": "back", "text": "Bring them all back.", "tone": "gentle" },
+        { "id": "dead", "text": "Stay dead.", "tone": "level" }
+    ] }
+  ],
+  "skip": "Alive, they owe a year of bills. Dead, they turn a hand fan all night."
+}

@@ -1,0 +1,39 @@
+{
+  "quest": "nine-misses",
+  "from": "missions/side-stories.md, Nine Misses",
+  "scenes": [
+    { "id": "post", "from": "The post", "hears": "near", "lines": [
+      { "id": "note", "sign": true, "han": "鐘樓頂。五點。帽子別戴。", "text": "Clock tower roof. Five o'clock. Not in the hat." }
+    ] },
+    { "id": "rifles", "from": "Two rifles", "hears": "around", "lines": [
+      { "note": "One shoots at him, and one shoots near him. He has to learn which is which. His come one at a time, four seconds apart, where the player is going to be. Hers hit whatever the teacher is about to use: his lamp, his mirror, the string of his blind. When one of hers lands, he has to wipe his glasses. That's when to run." },
+      { "id": "breathe", "who": "ngais-teacher", "how": "shout", "han": "吐氣！你又急了！", "text": "Breathe out! You're rushing it again!", "tone": "shouting a correction", "cue": "her-shot-lands" }
+    ] },
+    { "id": "breaks", "from": "4a. Break it", "hears": "near", "lines": [
+      { "id": "hold", "who": "ngai", "how": "moving", "text": "Hold that end.", "tone": "practical", "cue": "takes-the-bolt-out", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "note": "The bolt goes into a gutter, and they listen to it go all the way down. She unscrews the sight, and gives it to Tao. She looks at the street without it.", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "id": "theres", "who": "ngai", "how": "moving", "text": "There's a woman. I can't see what she's got.", "tone": "without the sight, lost", "cue": "looks-without-it", "if": { "chose": [ "nine-misses", "rifle", "break" ] } }
+    ] },
+    { "id": "keeps", "from": "4b. Keep it", "hears": "near", "lines": [
+      { "note": "She puts it on her back again, and does up the strap. She gives Tao the sight. She's got another.", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } },
+      { "id": "windows", "who": "ngai", "how": "moving", "text": "A window's just gone on, under the clock. They can see us. I've got to go.", "tone": "hurried", "cue": "straps-it-on", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } },
+      { "note": "She's gone over the ridge before her teacher has found his other lens.", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } },
+      { "id": "thats", "who": "ngais-teacher", "how": "moving", "text": "Not one tile moved. That's very good.", "tone": "correct, proud", "cue": "straps-it-on", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Broken. She's in a street, by a stall, with an orange in each hand.", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "id": "nobodys", "who": "ngai", "how": "moving", "text": "I've been here an hour. Nobody's looked at me.", "tone": "hardly believing it", "cue": "passing-by", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "id": "shutter", "sign": true, "han": "左邊的窗關不緊。", "text": "Your left-hand window doesn't shut.", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "somebody", "who": "street", "how": "street", "text": "Somebody shot my water tank. Only the once." },
+      { "id": "theres", "who": "street", "how": "street", "text": "There's a teacher comes up here to mark his books." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "somebody", "who": "street", "how": "street", "han": "有人在水溝撿到一根鐵。", "text": "Somebody found a bit of iron in the gutter.", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "id": "orange", "who": "street", "how": "street", "text": "She took an hour to buy an orange.", "if": { "chose": [ "nine-misses", "rifle", "break" ] } },
+      { "id": "night", "who": "street", "how": "street", "text": "I let the room for a week. She was here one night.", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } },
+      { "id": "shed", "who": "street", "how": "street", "text": "She paid, and she'd made the bed.", "if": { "chose": [ "nine-misses", "rifle", "keep" ] } }
+    ] }
+  ]
+}

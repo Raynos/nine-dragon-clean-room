@@ -1,0 +1,50 @@
+{
+  "quest": "dead-on-paper",
+  "from": "missions/side-stories.md, Dead on Paper",
+  "scenes": [
+    { "id": "tray", "from": "The stair", "hears": "near", "lines": [
+      { "note": "A young man comes past with a tray, going up. One big cup, with a lid." },
+      { "id": "thats", "who": "cards-son", "how": "moving", "text": "That's Dad's. He has two spoons. He won't come down for it.", "tone": "easy, going up", "cue": "tray-goes-by" }
+    ] },
+    { "id": "records", "from": "The hall", "hears": "near", "lines": [
+      { "id": "deceased", "sign": true, "han": "已故", "text": "Deceased" }
+    ] },
+    { "id": "stamped", "from": "4a. Bring them back", "hears": "near", "lines": [
+      { "note": "The stamp goes down fifty-nine times. Overhead the fans change their note, and go on.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "bookkeeper", "who": "cards-woman", "how": "moving", "text": "I am a bookkeeper.", "tone": "trying it", "cue": "last-stamp", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "note": "She says it again, more quietly, to see. On the stair above them the son is coming down with the tray. He's got seven cups on it.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "spoons", "who": "cards-son", "how": "moving", "text": "He has two spoons.", "tone": "the same as ever", "cue": "seven-cups", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } }
+    ] },
+    { "id": "fan", "from": "4b. Stay dead", "hears": "near", "lines": [
+      { "note": "At midnight the hum stops. In the cellar there's an iron wheel, taller than a man, with a handle worn bright by somebody a hundred years ago. It's heavy for three turns, and then it isn't.", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } },
+      { "id": "sleeping", "who": "cards-son", "how": "moving", "text": "I'll do that. I'll do Dad's as well. He's not been sleeping.", "tone": "eager", "cue": "turns-by-itself", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } }
+    ] },
+    { "id": "clinic", "from": "In M14", "hears": "near", "lines": [
+      { "note": "Brought back. There's a girl from that stair in one of the clinic's beds. Her father is on the floor beside it, with a bill, and the stub of a pencil.", "if": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "back" ] } ] } },
+      { "id": "months", "who": "cards-father", "how": "moving", "text": "Forty-one months, if I leave off lunch.", "tone": "adding up", "cue": "clinic-bed", "if": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "back" ] } ] } },
+      { "note": "Stayed dead. He's at the desk with her in his arms.", "if": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "dead" ] } ] } },
+      { "id": "april", "who": "clinic-clerk", "how": "moving", "text": "It says here she died in April.", "tone": "reading", "cue": "clinic-desk", "if": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "dead" ] } ] } },
+      { "id": "light", "who": "cards-father", "how": "moving", "text": "That was for the light bill.", "tone": "ashamed", "cue": "clinic-desk", "if": { "all": [ { "on": "m14" }, { "chose": [ "dead-on-paper", "cards", "dead" ] } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Brought back.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "anything", "who": "cards-woman", "how": "moving", "text": "I am eleven months behind. I have never owed anything.", "tone": "proud of it", "cue": "passing-by", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "note": "She sounds quite proud of it. On the third floor the window is open, and the chair is empty. Stayed dead. She's on the cellar steps, with a rag round each hand.", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } },
+      { "id": "handwriting", "who": "cards-woman", "how": "moving", "text": "I had very good handwriting.", "tone": "looking at her hands", "cue": "passing-by", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If the player comes late, the hall is open to the street, and there are cards all over the floor. People are on their hands and knees among them.", "if": { "late": "dead-on-paper" } },
+      { "id": "here", "who": "cards-woman", "how": "moving", "text": "Here. This was me.", "tone": "pleased to find it", "cue": "cards-on-the-floor", "if": { "late": "dead-on-paper" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "cooking", "who": "street", "how": "street", "text": "Nobody lives there. It says so on the map. Who's cooking?" },
+      { "id": "neighbours", "who": "street", "how": "street", "text": "They were lovely neighbours." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "years", "who": "street", "how": "street", "han": "活過來，先欠一年電費。", "text": "Come back to life, and owe a year's light.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "funeral", "who": "street", "how": "street", "text": "There was a funeral at that block. Just the one.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "night", "who": "street", "how": "street", "text": "You can hear it at night. Round and round.", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } },
+      { "id": "always", "who": "street", "how": "street", "text": "They were always very quiet, after April.", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } }
+    ] }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "quest": "the-polite-man",
+  "from": "missions/side-stories.md, The Polite Man",
+  "scenes": [
+    { "id": "room", "from": "The waiting room", "hears": "around", "lines": [
+      { "id": "waiting", "who": "mr-suen", "how": "moving", "text": "Would you all mind very much waiting on the stairs?", "tone": "to the whole room, courteous", "cue": "opens-the-door" }
+    ] },
+    { "id": "window", "from": "The duel", "hears": "around", "lines": [
+      { "note": "- He says May I? before he throws anything. - He won't fight with his back to the glass, and he won't let Tao either. - He gets tired, but his feet stay neat. When one of them drags, that's the end of it. When he's down, he gets up as far as a chair. He sits with his hands on his knees. There's a ticket in one of them, with a number on it." },
+      { "id": "oclock", "who": "pay-clerk", "how": "moving", "text": "Four o'clock. Forty-seven? Is there a forty-seven?", "tone": "through the window, bored", "cue": "drags-a-foot" }
+    ] },
+    { "id": "forty-eight", "from": "4a. I'm sorry", "hears": "around", "lines": [
+      { "note": "He nods. He does up his top button. The queue on the stair, from behind. There's one short sound. They all look at their feet. When they're let in again there's a man on a chair, with his jacket round his shoulders. Somebody has put his feet together.", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } },
+      { "id": "forty", "who": "pay-clerk", "how": "moving", "text": "Forty-eight.", "tone": "bored", "cue": "let-in-again", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Finished. There's somebody new in the third bed from the window. The slippers are anyhow.", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } },
+      { "id": "friday", "who": "pay-clerk", "how": "moving", "text": "The lady? Friday. They had to have the bed.", "tone": "not looking up", "cue": "passing-by", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } },
+      { "note": "Let go. He's on the stair, with a flask.", "if": { "chose": [ "the-polite-man", "suen", "go" ] } },
+      { "id": "little", "who": "mr-suen", "how": "moving", "text": "She took a little soup. Would you excuse me? It's nearly four.", "tone": "courteous, tired", "cue": "passing-by", "if": { "chose": [ "the-polite-man", "suen", "go" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "In M19, if he lived, one stall in the market is shut. The player has bought something there every night of the game. The cloth is folded, and the stool's on the counter. Under it a pair of shoes stands side by side. If the player comes late, the storm shutters are down over the pay window, and he's by himself on the stair. He tears a sheet of paper in half, and in half again, and looks round for somewhere to put it.", "if": { "late": "the-polite-man" } },
+      { "id": "theres", "who": "mr-suen", "how": "moving", "text": "I'm told there's no office to pay me. Would you mind if I didn't?", "tone": "courteous", "cue": "on-the-stair", "if": { "late": "the-polite-man" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "sunday", "who": "street", "how": "street", "text": "Two more this week. Laid out like Sunday suits." },
+      { "id": "theres", "who": "street", "how": "street", "text": "There's a very nice man in that queue. He holds the door." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "theyve", "who": "street", "how": "street", "text": "They've got a chair missing in that waiting room.", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } },
+      { "id": "somebody", "who": "street", "how": "street", "han": "第三張床換人了。", "text": "There's somebody new in the third bed.", "if": { "chose": [ "the-polite-man", "suen", "finish" ] } },
+      { "id": "manners", "who": "street", "how": "street", "text": "He gave me his place again. Such manners.", "if": { "chose": [ "the-polite-man", "suen", "go" ] } },
+      { "id": "anybody", "who": "street", "how": "street", "text": "Has anybody seen her from the stall?", "if": { "chose": [ "the-polite-man", "suen", "go" ] } }
+    ] }
+  ]
+}

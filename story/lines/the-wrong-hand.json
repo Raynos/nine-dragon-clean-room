@@ -1,0 +1,40 @@
+{
+  "quest": "the-wrong-hand",
+  "from": "missions/side-stories.md, The Wrong Hand",
+  "scenes": [
+    { "id": "lessons", "from": "The first lesson", "hears": "near", "lines": [
+      { "note": "He turns round, so that Tao can see the knot. It's his own, and it's perfect. A bout. The player doesn't hit him. He steps the other way, each time, until Jun stops falling over his own feet and watches Tao's." },
+      { "id": "please", "who": "jun", "how": "moving", "text": "Again, please.", "tone": "getting up", "cue": "knocked-down" }
+    ] },
+    { "id": "sleeve", "from": "The second lesson", "hears": "near", "lines": [
+      { "note": "This time it's a wooden sword against the flat of Tao's. If Jun's knuckles are white, a tap puts it out of his hand. If they aren't, it stays." },
+      { "id": "somebodys", "who": "tao", "how": "moving", "text": "Like somebody's sleeve.", "tone": "showing him", "cue": "knuckles-white" }
+    ] },
+    { "id": "left", "from": "4a. Untie it", "hears": "near", "lines": [
+      { "note": "The cord drops. He moves the sword across, and looks at it there. Then there's one more bout. The player can use everything he has. It's not a lesson. Jun gets in under the third cut, and stops with the point against the hat.", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } },
+      { "id": "oh", "who": "jun", "how": "moving", "text": "Oh.", "tone": "astonished", "cue": "point-at-the-hat", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Untied. He's carrying sacks on a stair, on his left shoulder.", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } },
+      { "id": "mother", "who": "jun", "how": "moving", "text": "My mother says hello. She's got the bed. I've got the floor.", "tone": "cheerful, loaded", "cue": "passing-by", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } },
+      { "note": "Trained. Six students come down a street, and the people get out of the way. He's in front, with a senior's sash on.", "if": { "chose": [ "the-wrong-hand", "hand", "right" ] } },
+      { "id": "make", "who": "jun", "how": "moving", "han": "讓開。", "text": "Make way.", "tone": "cold, ears red", "hears": "around", "cue": "passing-by", "if": { "chose": [ "the-wrong-hand", "hand", "right" ] } }
+    ] },
+    { "id": "last-night", "from": "In M20", "hears": "near", "lines": [
+      { "note": "He doesn't turn his head. His ears are red. In M20. Trained, he's on the landing, one of the two. He knows which way Tao steps.", "if": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "right" ] } ] } },
+      { "id": "please", "who": "jun", "how": "moving", "text": "Again, please.", "tone": "formal, facing him", "cue": "on-the-landing", "if": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "right" ] } ] } },
+      { "note": "Untied, he isn't there. Down in the street, behind Tao, twenty guards are coming up at a run. There's a doorway, and a boy standing in it with one sword, in his left hand.", "if": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "left" ] } ] } },
+      { "id": "theres", "who": "jun", "how": "moving", "han": "這裡沒有人。回去。", "text": "There's nobody here. Go back.", "tone": "level, to the guards", "hears": "around", "cue": "in-the-doorway", "if": { "all": [ { "on": "m20" }, { "chose": [ "the-wrong-hand", "hand", "left" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "theyve", "who": "street", "how": "street", "text": "They've raided the dyer's now. What's he ever done?" },
+      { "id": "sleeves", "who": "street", "how": "street", "text": "You can tell her lot. One sleeve's never dirty." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "friday", "who": "street", "how": "street", "text": "They put a boy out on Friday. With his bag.", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } },
+      { "id": "carries", "who": "street", "how": "street", "text": "He's the best porter I've had, that lad. Carries on the left.", "if": { "chose": [ "the-wrong-hand", "hand", "left" ] } },
+      { "id": "senior", "who": "street", "how": "street", "han": "新來的師兄不會笑。", "text": "That new senior never smiles.", "if": { "chose": [ "the-wrong-hand", "hand", "right" ] } },
+      { "id": "mothers", "who": "street", "how": "street", "text": "His mother's got a window.", "if": { "chose": [ "the-wrong-hand", "hand", "right" ] } }
+    ] }
+  ]
+}

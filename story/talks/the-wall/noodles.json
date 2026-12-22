@@ -1,0 +1,12 @@
+{
+  "id": "the-wall/noodles",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wall, The noodles",
+  "hears": "near",
+  "steps": [
+    { "id": "fathers", "who": "tao", "text": "Is this your father's stall?", "tone": "puzzled" },
+    { "id": "somebodys", "who": "old-ming", "text": "Mine! Forty years! Do I look like somebody's son?", "tone": "shouting, offended" },
+    { "id": "bottle", "who": "old-ming", "text": "How's Leung? He hit me with a bottle, and never came for his change!", "tone": "shouting, cheerful" }
+  ],
+  "skip": ""
+}

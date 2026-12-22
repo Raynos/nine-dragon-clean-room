@@ -32,7 +32,7 @@
     { "id": "board", "from": "8. The old board / What changes", "hears": "near", "lines": [
       { "id": "older", "who": "wen", "how": "moving", "text": "Older than the company, this. They can count it. They can't cut it off.", "tone": "satisfied", "cue": "lamps-lit" },
       { "id": "dont-touch", "sign": true, "han": "勿碰", "text": "don't touch" },
-      { "id": "this-one", "sign": true, "han": "這個也別碰", "text": "or this one" }
+      { "id": "this-one", "sign": true, "han": "這個也別碰", "text": "nor this one" }
     ] },
     { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
       { "id": "stove", "who": "street", "how": "street", "han": "靠著像靠爐子一樣。", "text": "It's like leaning on a stove." },

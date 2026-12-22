@@ -1,0 +1,22 @@
+{
+  "id": "the-other-uncle/court",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Uncle, The court",
+  "hears": "near",
+  "steps": [
+    { "note": "Mr Tai doesn't run. He goes to the rail, and points down. His trousers are already wet to the thigh." },
+    { "id": "corner", "who": "mr-tai", "text": "I got as far as the corner.", "tone": "out of breath" },
+    { "note": "Twenty old people are sitting on the benches with their umbrellas up and their feet in the water, looking at the screen." },
+    { "id": "minute", "who": "court-old-woman", "text": "Sit down, young man, we can't see. He'll be back on in a minute.", "tone": "patient" },
+    { "id": "come", "who": "tao", "text": "You have to come up.", "tone": "urgent" },
+    { "id": "bedtime", "who": "court-old-woman", "text": "He'll say when. He always says when it's bedtime.", "tone": "sure of him" },
+    { "note": "The fourth step goes under." },
+    { "id": "told", "who": "mr-tai", "text": "I only told them once. They said, who are you?", "tone": "wretched" },
+    { "id": "theyre", "who": "mr-tai", "text": "I could do him. I'd be doing him every night till they're dead.", "tone": "low, frightened of it" },
+    { "choice": "voice", "changes": 1, "replies": [
+        { "id": "shing", "text": "Do the voice.", "tone": "low" },
+        { "id": "own", "text": "Do your own.", "tone": "low" }
+    ] }
+  ],
+  "skip": "They'll only move for Uncle Shing. Mr Tai can do the voice."
+}

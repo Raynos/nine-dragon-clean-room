@@ -1,0 +1,17 @@
+{
+  "id": "the-man-in-the-tank/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Man in the Tank, The register",
+  "hears": "near",
+  "steps": [
+    { "note": "The stair is quieter than it was. There are bolts on doors that never had them. The woman with the kettle is on the landing, rinsing a cup that looks clean." },
+    { "id": "count", "who": "kettle-woman", "text": "It was one of us. I count the cups when they go.", "tone": "tight" },
+    { "id": "youve", "who": "kettle-woman", "text": "You've been asking. Which door?", "tone": "hard" },
+    { "note": "Below them, somebody is coming up with two buckets, one step at a time." },
+    { "choice": "stair", "changes": 1, "replies": [
+        { "id": "told", "text": "Third floor.", "tone": "heavy" },
+        { "id": "kept", "text": "I'll tell you if I know.", "tone": "steady" }
+    ] }
+  ],
+  "skip": ""
+}

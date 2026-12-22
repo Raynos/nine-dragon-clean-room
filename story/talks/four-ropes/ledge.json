@@ -1,0 +1,22 @@
+{
+  "id": "four-ropes/ledge",
+  "kind": "side",
+  "from": "missions/side-stories.md, Four Ropes, The ledge",
+  "hears": "near",
+  "steps": [
+    { "note": "Wing's sitting with his legs over the edge. The lights of the street are a long way down. He has a knife beside him, and a tin with four matches in it, one of them short." },
+    { "id": "checked", "who": "wing", "text": "That ring's good. I checked it. I checked it twice.", "tone": "easy" },
+    { "id": "knifes", "who": "tao", "text": "Your knife's out.", "tone": "easy" },
+    { "id": "family", "who": "wing", "text": "If it's at work, they house the family. It's a staff flat. It's got a bath.", "tone": "reasonable" },
+    { "id": "matches", "who": "wing", "text": "We drew for it. That's fair. I checked the matches.", "tone": "reasonable" },
+    { "id": "families", "who": "wing", "text": "Say one word, and three families are on the stair by morning.", "tone": "pleading, quietly" },
+    { "note": "A window lights, two floors down. He leans out to see who it is." },
+    { "id": "showing", "who": "tao", "text": "Your boy's six. He'll need showing again.", "tone": "plain" },
+    { "note": "Wing picks up the knife. He puts it down." },
+    { "choice": "wing", "changes": 1, "replies": [
+        { "id": "down", "text": "Come down. I'll tell them why.", "tone": "plain" },
+        { "id": "fall", "text": "Cut it. I'll be underneath.", "tone": "low" }
+    ] }
+  ],
+  "skip": "The crew cut their own ropes, so the company will house their families."
+}

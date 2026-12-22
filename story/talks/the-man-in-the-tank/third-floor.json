@@ -1,0 +1,17 @@
+{
+  "id": "the-man-in-the-tank/third-floor",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Man in the Tank, The third floor",
+  "hears": "near",
+  "steps": [
+    { "note": "After M7. His door isn't locked. The player searches one room. On a hook, a coil of washing line with a fresh end. Under the lamp, a company slip: Four places. Lift 3. When the clerk has missed one day. On the stove, a dish with a plate over it, gone hard. By one bed a small pair of rubber boots. Kam comes in backwards, with two full buckets, and sees the drawer open." },
+    { "id": "make", "who": "kam", "text": "I'll make some tea.", "tone": "false, bright" },
+    { "id": "looked", "who": "kam", "text": "It was dry, that tank. I looked. It's been dry since New Year.", "tone": "low" },
+    { "id": "letting", "who": "kam", "text": "I was letting him out at ten. That's his supper.", "tone": "ashamed" },
+    { "id": "water", "who": "tao", "text": "When did the water come on?", "tone": "gentle" },
+    { "id": "nine", "who": "kam", "text": "Nine.", "tone": "barely" },
+    { "note": "He puts the buckets down without spilling any." },
+    { "id": "places", "who": "kam", "text": "They got their places, though. My wife's street went up. All three of them.", "tone": "holding on to it" }
+  ],
+  "skip": "It was Kam. He meant no harm. Kam thinks his family went up."
+}

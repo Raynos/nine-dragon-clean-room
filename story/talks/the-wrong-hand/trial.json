@@ -1,0 +1,21 @@
+{
+  "id": "the-wrong-hand/trial",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wrong Hand, The third lesson",
+  "hears": "near",
+  "steps": [
+    { "note": "The player has to hit him, lightly, on the side he isn't looking at. It's always the same side. After the fourth time Jun sits down." },
+    { "id": "which", "who": "tao", "text": "Which roof did you give them?", "tone": "low" },
+    { "id": "anybody", "who": "jun", "text": "The dyer's. I went and looked first. There wasn't anybody on it.", "tone": "honest" },
+    { "id": "theyve", "who": "jun", "text": "They've started asking why there never is.", "tone": "honest" },
+    { "id": "trials", "who": "jun", "text": "The trial's on Friday. If I'm a senior, my mother gets a room.", "tone": "looking at his arm" },
+    { "note": "He's rubbing his left arm where the cord goes. It has made a groove." },
+    { "id": "youd", "who": "tao", "text": "You'd be good with that one.", "tone": "plain" },
+    { "id": "theyd", "who": "jun", "text": "I know. They'd throw me out.", "tone": "quiet" },
+    { "choice": "hand", "changes": 1, "replies": [
+        { "id": "left", "text": "Untie it.", "tone": "plain" },
+        { "id": "right", "text": "Right hand, then. Again.", "tone": "after a moment" }
+    ] }
+  ],
+  "skip": "Jun was sent to find your bed, and lies to them. His trial's on Friday."
+}

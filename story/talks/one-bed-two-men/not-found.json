@@ -1,0 +1,10 @@
+{
+  "id": "one-bed-two-men/not-found",
+  "kind": "side",
+  "from": "missions/side-stories.md, One Bed, Two Men, 4b. Never found him",
+  "hears": "near",
+  "steps": [
+    { "id": "hed", "who": "shum", "text": "No. Well. He'd have a bed of his own now.", "tone": "taking it well" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,49 @@
+{
+  "quest": "the-wall",
+  "from": "missions/side-stories.md, The Wall",
+  "scenes": [
+    { "id": "noodle-call", "from": "The noodles", "hears": "around", "lines": [
+      { "note": "After M8, when Shek has opened the stair." },
+      { "id": "noodles", "who": "old-ming", "how": "moving", "han": "麵！熱麵！", "text": "Noodles! Hot noodles!", "tone": "a street call", "cue": "near-the-stall" }
+    ] },
+    { "id": "clearing", "from": "The flat", "hears": "around", "lines": [
+      { "note": "The door is open, and four men are inside. The company is clearing the block, and nobody has told them about the wall. Mrs Leung is standing with her back to the bowl-sized hole, and her arms out. One room, one table, one stove, and none of it can be broken without her noticing." },
+      { "id": "clear", "who": "clearing-foreman", "how": "shout", "han": "都搬走！連牆也拆！", "text": "Clear it all! Take the wall down too!", "tone": "shouting orders", "cue": "winds-up-the-crew" }
+    ] },
+    { "id": "after", "from": "The flat", "hears": "near", "lines": [
+      { "note": "When they've gone, it's very quiet. A hand has come out of the hole, a big one, and is feeling along the edge of the table." },
+      { "id": "something", "who": "leung", "how": "moving", "text": "Are you hurt? Is anyone hurt? Say something.", "tone": "through the wall, frightened for her", "cue": "they-have-gone" }
+    ] },
+    { "id": "told", "from": "4a. Ming's alive", "hears": "near", "lines": [
+      { "note": "There's a long wait. The radio goes off. One brick moves, and falls on the table. Then another. He comes out sideways, holding on to the wall. He's a very big man, and he can't stand up straight.", "if": { "chose": [ "the-wall", "leung", "told" ] } },
+      { "id": "stove", "who": "leung", "how": "moving", "text": "Is that the stove?", "tone": "bewildered by the room", "cue": "comes-out-sideways", "if": { "chose": [ "the-wall", "leung", "told" ] } }
+    ] },
+    { "id": "yellow-door", "from": "4a. Ming's alive", "hears": "near", "lines": [
+      { "note": "It is still lit. Her coat isn't on its hook. After M9 she has a room above the gate, with a yellow door.", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m9" } ] } },
+      { "id": "did", "who": "mrs-leung", "how": "moving", "text": "Did he ask you where I was?", "tone": "through the gap of the door", "cue": "passing-by", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m9" } ] } },
+      { "id": "no", "who": "tao", "how": "moving", "text": "No.", "tone": "plain", "cue": "passing-by", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m9" } ] } }
+    ] },
+    { "id": "bottom", "from": "At the bottom", "hears": "near", "lines": [
+      { "note": "After M12. If he was told, he's at Old Ming's table, with his back bent and a bowl in front of him.", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m12" } ] } },
+      { "id": "fourteen", "who": "old-ming", "how": "moving", "text": "Fourteen years of change! I'd kept it in a sock!", "tone": "shouting, delighted", "cue": "mings-table", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m12" } ] } },
+      { "id": "whats", "who": "leung", "how": "moving", "text": "What's that noise? Is that the wheels?", "tone": "not asking", "cue": "mings-table", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m12" } ] } },
+      { "note": "He doesn't ask anything else. If he wasn't, she's at one table and he's at the next.", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } },
+      { "id": "lights", "who": "mrs-leung", "how": "moving", "text": "When the lights went, who else was going to do it?", "tone": "defending it", "cue": "two-tables", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } },
+      { "id": "minutes", "who": "mrs-leung", "how": "moving", "text": "It took eleven minutes. It took me a week to put up.", "tone": "dry", "cue": "two-tables", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } }
+    ] },
+    { "id": "late", "from": "At the bottom", "hears": "near", "lines": [
+      { "note": "He's reading a newspaper aloud, an old one, with all the voices, to nobody. She has her back to him. She hasn't moved to a table further off. If the player comes late, he is there by himself.", "if": { "late": "the-wall" } },
+      { "id": "hammer", "who": "leung", "how": "moving", "text": "My wife took a wall down, you know. In the dark. With a hammer.", "tone": "proud, to a stranger", "cue": "at-the-bottom", "if": { "late": "the-wall" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "woman", "who": "street", "how": "street", "text": "She buys for two, that woman." },
+      { "id": "anywhere", "who": "street", "how": "street", "text": "There's a wire up there that doesn't go anywhere." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "noodles", "who": "street", "how": "street", "han": "他自己下來買麵了。", "text": "He came down for his own noodles.", "if": { "chose": [ "the-wall", "leung", "told" ] } },
+      { "id": "thats", "who": "street", "how": "street", "text": "She left the stove on. That's not like her.", "if": { "chose": [ "the-wall", "leung", "told" ] } },
+      { "id": "talks", "who": "street", "how": "street", "text": "She talks to that wall, poor thing.", "if": { "chose": [ "the-wall", "leung", "kept" ] } },
+      { "id": "beautifully", "who": "street", "how": "street", "text": "The wall reads beautifully.", "if": { "chose": [ "the-wall", "leung", "kept" ] } }
+    ] }
+  ]
+}

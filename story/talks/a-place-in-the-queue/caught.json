@@ -1,0 +1,14 @@
+{
+  "id": "a-place-in-the-queue/caught",
+  "kind": "side",
+  "from": "missions/side-stories.md, A Place in the Queue, Three hands",
+  "hears": "near",
+  "steps": [
+    { "note": "In the middle of the third hand it stops. That's the moment. The player takes hold of his wrist. A second too early, and there's nothing in it, and they deal again." },
+    { "id": "stopped", "who": "tao", "text": "Your foot stopped.", "tone": "quiet" },
+    { "note": "There's a card in the sleeve. Nobody at the table breathes. Nam doesn't look at the card. He looks at Cheung." },
+    { "id": "without", "who": "nam", "text": "He'd have lost it without that, boss. Ask him about the water money.", "tone": "not to him, to Cheung" },
+    { "id": "tuesday", "who": "cheung", "text": "I was ahead on Tuesday.", "tone": "to the table" }
+  ],
+  "skip": ""
+}

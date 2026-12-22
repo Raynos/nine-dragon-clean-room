@@ -1,0 +1,12 @@
+{
+  "id": "the-red-scarf/told",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Red Scarf, 4a. Tell them",
+  "hears": "near",
+  "steps": [
+    { "note": "Tao comes round the barrel with his hat on. It's quiet from one end of the lane to the other. The neighbours look at him. Then they look at what they're holding. They put the poles back where they came from." },
+    { "id": "better", "who": "mr-chor", "text": "Two, the scarf was. You'd better have it.", "tone": "holding it out" },
+    { "id": "getting", "who": "chor-daughter", "text": "Come in now, Dad. Please. It's getting cold.", "tone": "to him, soft" }
+  ],
+  "skip": ""
+}

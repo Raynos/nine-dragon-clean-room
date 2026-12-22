@@ -1,0 +1,19 @@
+{
+  "id": "the-wall/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wall, The flat",
+  "hears": "near",
+  "steps": [
+    { "note": "She goes out onto the landing, and he goes after her. She talks low." },
+    { "id": "downstairs", "who": "tao", "text": "Ming's downstairs. He's well.", "tone": "low" },
+    { "id": "noodles", "who": "mrs-leung", "text": "Who do you think I buy the noodles from?", "tone": "low, dry" },
+    { "id": "voices", "who": "mrs-leung", "text": "He reads me the paper in there. He does all the voices.", "tone": "low, fond" },
+    { "id": "first", "who": "mrs-leung", "text": "Would you take the first brick out?", "tone": "low, level" },
+    { "note": "Through the wall. Leung: I say sorry to him every morning. When he calls." },
+    { "choice": "leung", "changes": 1, "replies": [
+        { "id": "told", "text": "Leung. Ming's alive.", "tone": "to the wall" },
+        { "id": "kept", "text": "I'll say nothing to him.", "tone": "low" }
+    ] }
+  ],
+  "skip": "Ming's alive, and his wife always knew. Leung used to hit her."
+}

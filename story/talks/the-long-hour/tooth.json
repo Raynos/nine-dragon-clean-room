@@ -1,0 +1,21 @@
+{
+  "id": "the-long-hour/tooth",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Long Hour, The tooth",
+  "hears": "near",
+  "steps": [
+    { "note": "Chu sits on a rung and gets his breath. He takes a fold of paper out of his waistcoat, and opens it. There is a new brass tooth in it." },
+    { "id": "ones", "who": "tao", "text": "That one's been filed.", "tone": "low" },
+    { "id": "minutes", "who": "old-chu", "text": "It's ten minutes. The upper stair has them. Two women sew up there.", "tone": "exact" },
+    { "id": "cuffs", "who": "old-chu", "text": "Ten minutes is four cuffs. Four cuffs is the rent.", "tone": "reasoning" },
+    { "id": "window", "who": "tao", "text": "Who's in the third window?", "tone": "noticing" },
+    { "id": "doesnt", "who": "old-chu", "text": "My sister. She doesn't sew.", "tone": "caught" },
+    { "note": "On the lower stair a child is reading aloud, one word at a time, with a finger on the page." },
+    { "id": "light", "who": "old-chu", "text": "He's slow, that one. The light goes, and I hear him stop.", "tone": "listening, unhappy" },
+    { "choice": "tooth", "changes": 1, "replies": [
+        { "id": "set", "text": "Put the new one in.", "tone": "plain" },
+        { "id": "left", "text": "Leave her as she is.", "tone": "reluctant" }
+    ] }
+  ],
+  "skip": "Old Chu filed a tooth. The upper stair gets ten minutes of the lower's."
+}

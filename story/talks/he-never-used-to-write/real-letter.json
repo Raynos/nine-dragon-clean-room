@@ -1,0 +1,13 @@
+{
+  "id": "he-never-used-to-write/real-letter",
+  "kind": "side",
+  "from": "missions/side-stories.md, He Never Used to Write, The bottom",
+  "hears": "near",
+  "steps": [
+    { "note": "After M12, told. The player can ask at the long tables for a young man called Ko. He tears the corner off a sheet, and writes standing up. After M13 you bring it to the landing." },
+    { "id": "socks", "who": "mrs-ko", "text": "Food bad. Send socks.", "tone": "reading aloud, slowly" },
+    { "note": "She reads it again, to herself." },
+    { "id": "thats", "who": "mrs-ko", "text": "That's him.", "tone": "certain" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,30 @@
+{
+  "quest": "the-red-scarf",
+  "from": "missions/side-stories.md, The Red Scarf",
+  "scenes": [
+    { "id": "swings", "from": "Three swings", "hears": "around", "lines": [
+      { "note": "A miss, and he takes a blow on the arm, and doesn't sit down. The player gets another swing. Then nobody moves. On the steps a man looks at his broom, and gets up. So does the woman next to him." },
+      { "id": "chor", "who": "lane-neighbour", "how": "shout", "han": "楚伯！等等我們！", "text": "Mr Chor! Wait for us!", "tone": "shouting, getting up", "cue": "two-left" }
+    ] },
+    { "id": "hidden", "from": "4b. Never here", "hears": "near", "lines": [
+      { "note": "Tao goes up a drainpipe. Below him they're coming back with brooms.", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } },
+      { "id": "thats", "who": "mr-chor", "how": "moving", "text": "Mind the glass. That's four a pane.", "tone": "happy, cross", "cue": "they-bring-brooms", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Told. The daughter is at the door, with a string bag.", "if": { "chose": [ "the-red-scarf", "chor", "told" ] } },
+      { "id": "please", "who": "chor-daughter", "how": "moving", "text": "Please don't knock. He's gone back to bed.", "tone": "at the door, low", "cue": "passing-by", "if": { "chose": [ "the-red-scarf", "chor", "told" ] } },
+      { "note": "Not told. Six chairs are in the road, in a row. Mr Chor is on the end one, with the scarf on, handing out poles.", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } },
+      { "id": "these", "who": "mr-chor", "how": "moving", "text": "Four each, these were. I got him down to three.", "tone": "a bargain", "cue": "passing-by", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "bought", "who": "street", "how": "street", "text": "He's bought a sword. At his age." },
+      { "id": "somebody", "who": "street", "how": "street", "text": "Somebody ought to go and stand with him." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "wasnt", "who": "street", "how": "street", "han": "原來不是他。", "text": "So it wasn't him.", "if": { "chose": [ "the-red-scarf", "chor", "told" ] } },
+      { "id": "broom", "who": "street", "how": "street", "text": "I gave that broom back.", "if": { "chose": [ "the-red-scarf", "chor", "told" ] } },
+      { "id": "swings", "who": "street", "how": "street", "text": "Three swings! I was there. I was right behind him.", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } },
+      { "id": "chairs", "who": "street", "how": "street", "text": "It's my night on the chairs.", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } }
+    ] }
+  ]
+}

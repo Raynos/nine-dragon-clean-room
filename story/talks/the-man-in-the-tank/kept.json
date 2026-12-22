@@ -1,0 +1,13 @@
+{
+  "id": "the-man-in-the-tank/kept",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Man in the Tank, 5b. If I know",
+  "hears": "near",
+  "steps": [
+    { "note": "She goes in, and there's the sound of a bolt. The player waits for him." },
+    { "id": "theyre", "who": "tao", "text": "They never went up. They're at the bottom, all three.", "tone": "low" },
+    { "id": "water", "who": "kam", "text": "Is it far? I'll take them some water.", "tone": "already offering" },
+    { "id": "theres", "who": "tao", "text": "There's water. They're asking for you.", "tone": "gentle" }
+  ],
+  "skip": ""
+}

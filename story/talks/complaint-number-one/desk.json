@@ -1,0 +1,15 @@
+{
+  "id": "complaint-number-one/desk",
+  "kind": "side",
+  "from": "missions/side-stories.md, Complaint Number One, The desk",
+  "hears": "near",
+  "steps": [
+    { "id": "theres", "who": "miss-ngan", "text": "Take a number, please. There's nobody in front of you.", "tone": "official" },
+    { "id": "those", "who": "tao", "text": "What are all those?", "tone": "low" },
+    { "id": "thousand", "who": "miss-ngan", "text": "Forty thousand, one hundred and eight. I've read them all.", "tone": "official, proud" },
+    { "id": "received", "who": "miss-ngan", "text": "I had a stamp for \"received\". They never gave me another one.", "tone": "apologetic" },
+    { "note": "She has a coat on over her uniform, and a bag of tools on the desk. The price is still on it." },
+    { "id": "number", "who": "miss-ngan", "text": "Number one. \"My tap drips.\" It's thirty-one years old.", "tone": "quoting it" }
+  ],
+  "skip": "Go and mend number one: a tap that has dripped for thirty-one years."
+}

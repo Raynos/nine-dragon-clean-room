@@ -1,28 +1,28 @@
 {
   "id": "seven-doors", "kind": "side", "name": "Seven Doors", "level": 2, "place": "door-gallery",
-  "opens": { "past": ["m2", "carried-home"] }, "until": { "done": "m18" },
+  "opens": { "past": [ "m2", "carried-home" ] }, "until": { "done": "m18" },
   "steps": [
-    { "id": "ask", "text": "Ask why nobody up here has a front door", "goal": { "do": "talk", "to": "gallery-neighbour", "talk": "seven-doors/ask" } },
-    { "id": "stair", "text": "Fight up the stair. They are using the doors as shields", "goal": { "do": "beat", "foes": "seven-doors-lenders" } },
-    { "id": "door", "text": "Carry the last door up to Mr Fu's", "goal": { "do": "use", "at": "fu-door", "verb": "Lift the door" }, "gives": "fu-door-panel" },
-    { "id": "fu", "text": "Ask why the bolt is on the outside", "goal": { "do": "talk", "to": "fu-daughter", "talk": "seven-doors/bolt" } },
-    { "id": "bolt", "text": "Hang the door, with the bolt or without it",
-      "goal": { "do": "choose", "at": "fu-door", "options": [ { "id": "bolted", "text": "Hang it with the bolt" }, { "id": "open", "text": "Take the bolt off" } ] }, "takes": "fu-door-panel" },
-    { "id": "goodnight", "text": "Wait while she says goodnight through the door", "only": { "chose": ["seven-doors", "bolt", "bolted"] }, "goal": { "do": "stay", "at": "fu-door", "secs": 4 } },
-    { "id": "ribbon", "text": "Hold still while she ties his wrist to hers", "only": { "chose": ["seven-doors", "bolt", "open"] }, "goal": { "do": "use", "at": "fu-door", "verb": "Hold the ribbon" } }
+    { "id": "ask", "text": "Ask the neighbour where her front door is", "goal": { "do": "talk", "to": "gallery-neighbour", "talk": "seven-doors/ask" }, "from": "The gallery" },
+    { "id": "stair", "text": "Fight up the stair. They are using the doors as shields", "goal": { "do": "beat", "foes": "seven-doors-lenders" }, "from": "The gallery" },
+    { "id": "door", "text": "Carry the last door up to Mr Fu's", "goal": { "do": "use", "at": "fu-door", "verb": "Lift" }, "gives": "fu-door-panel", "from": "The stair" },
+    { "id": "fu", "text": "Ask why the bolt is on the outside", "goal": { "do": "talk", "to": "fu-daughter", "talk": "seven-doors/fu" }, "from": "The last door" },
+    { "id": "hang", "text": "Hang the door, with the bolt or without it", "goal": { "do": "press", "at": "fu-door", "ask": { "button": "interact", "how": "hold", "secs": 3 } }, "takes": "fu-door-panel", "from": "The last door" },
+    { "id": "bolt", "text": "", "goal": { "do": "choose", "at": "fu-door", "talk": "seven-doors/bolt", "options": [ { "id": "bolted", "text": "Put it on. He'll be safe." }, { "id": "open", "text": "Leave it off." } ] }, "shown": false, "from": "The last door" },
+    { "id": "goodnight", "text": "Wait while she says goodnight through the door", "goal": { "do": "talk", "to": "fu-door", "talk": "seven-doors/goodnight" }, "only": { "chose": [ "seven-doors", "bolt", "bolted" ] }, "from": "4a. With the bolt" },
+    { "id": "ribbon", "text": "Hold still while she ties his wrist to hers", "goal": { "do": "press", "at": "fu-door", "ask": { "button": "interact", "how": "hold", "secs": 3 } }, "only": { "chose": [ "seven-doors", "bolt", "open" ] }, "from": "4b. Without it" }
   ],
   "street": [
     { "at": "fu-door", "looks": [
-      { "when": { "late": "seven-doors" }, "shows": ["door", "daughter-home", "ribbon"] },
-      { "when": { "all": [ { "done": "m19" }, { "chose": ["seven-doors", "bolt", "open"] } ] }, "shows": ["door-ajar"] },
-      { "when": { "chose": ["seven-doors", "bolt", "bolted"] }, "shows": ["door", "bolt-outside", "knocking-at-night"], "now": true },
-      { "when": { "chose": ["seven-doors", "bolt", "open"] }, "shows": ["daughter-home", "door", "ribbon"], "now": true },
-      { "when": { "not": { "done": "seven-doors" } }, "shows": ["chair-across-gap"] }
+      { "when": { "late": "seven-doors" }, "shows": [ "door", "daughter-home", "ribbon" ] },
+      { "when": { "all": [ { "done": "m19" }, { "chose": [ "seven-doors", "bolt", "open" ] } ] }, "shows": [ "door-ajar" ] },
+      { "when": { "chose": [ "seven-doors", "bolt", "bolted" ] }, "shows": [ "door", "bolt-outside", "knocking-at-night" ], "now": true },
+      { "when": { "chose": [ "seven-doors", "bolt", "open" ] }, "shows": [ "daughter-home", "door", "ribbon-on-the-line" ], "now": true },
+      { "when": { "not": { "done": "seven-doors" } }, "shows": [ "chair-across-gap" ] }
     ] },
     { "at": "door-gallery", "looks": [
-      { "when": { "late": "seven-doors" }, "shows": ["doors-stacked"] },
-      { "when": { "past": ["seven-doors", "stair"] }, "shows": ["six-doors-hung"] },
-      { "when": { "not": { "done": "seven-doors" } }, "shows": ["six-chairs"] }
+      { "when": { "late": "seven-doors" }, "shows": [ "doors-stacked" ] },
+      { "when": { "past": [ "seven-doors", "stair" ] }, "shows": [ "six-doors-hung" ] },
+      { "when": { "not": { "done": "seven-doors" } }, "shows": [ "six-chairs" ] }
     ] }
   ],
   "pays": "steel-shoulder-plate"

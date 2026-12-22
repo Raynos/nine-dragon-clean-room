@@ -1,0 +1,13 @@
+{
+  "id": "the-other-pot/bell",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Pot, 3b. It's nearly eight",
+  "hears": "near",
+  "steps": [
+    { "note": "She wipes the rim of the bowl with a cloth, puts the lid on, and slides up the door of the little lift." },
+    { "id": "shall", "who": "kitchen-boy", "text": "Shall I ring, Cook?", "tone": "uneasy" },
+    { "id": "knife", "who": "bik-ha", "text": "Go home. Take the good knife, it's yours.", "tone": "gentle for the first time" },
+    { "id": "home", "who": "kitchen-boy", "text": "\"Go home. Take the good knife.\"", "tone": "repeating it, close to tears" }
+  ],
+  "skip": ""
+}

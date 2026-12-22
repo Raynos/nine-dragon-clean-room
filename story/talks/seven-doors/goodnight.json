@@ -1,0 +1,13 @@
+{
+  "id": "seven-doors/goodnight",
+  "kind": "side",
+  "from": "missions/side-stories.md, Seven Doors, 4a. With the bolt",
+  "hears": "near",
+  "steps": [
+    { "note": "She slides it across, and tries the door twice with her shoulder. Then she stands with her mouth close to the wood." },
+    { "id": "goodnight", "who": "miss-fu", "text": "Goodnight, Dad. The rice is in the pot.", "tone": "close to the wood, light" },
+    { "id": "tonight", "who": "mr-fu", "text": "Who's taking them down tonight?", "tone": "through the door, brisk and kind" },
+    { "id": "know", "who": "miss-fu", "text": "They know the way, Dad.", "tone": "as every night" }
+  ],
+  "skip": ""
+}

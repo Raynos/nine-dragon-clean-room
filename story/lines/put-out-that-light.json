@@ -1,0 +1,39 @@
+{
+  "quest": "put-out-that-light",
+  "from": "missions/side-stories.md, Put Out That Light",
+  "scenes": [
+    { "id": "lamps", "from": "Three lamps", "hears": "around", "lines": [
+      { "id": "light", "who": "copper-thief", "how": "shout", "han": "點燈！我什麼都看不見！", "text": "Light it again! I can't see a thing!", "tone": "shouting", "cue": "first-lamp-out" }
+    ] },
+    { "id": "hole", "from": "4a. Let it out", "hears": "near", "lines": [
+      { "note": "By morning there's a hole in the wall, as big as a cart, and a warm bad wind through it. The nine families go by with their beds. They had said they'd never move in with strangers. One of them stops.", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "id": "decided", "who": "mattress-man", "how": "moving", "text": "Who decided this?", "tone": "tired, level", "cue": "beds-go-by", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "note": "The four look at their feet. Sau pulls her scarf up. She has a lot of breath, and she doesn't use it.", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "id": "did", "who": "tao", "how": "moving", "text": "I did.", "tone": "plain", "cue": "beds-go-by", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } }
+    ] },
+    { "id": "last-row", "from": "4b. Brick it up", "hears": "near", "lines": [
+      { "note": "The four mix the mortar. When the wall's as high as her chest she goes back in, and they wait. She comes out with nothing.", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } },
+      { "id": "pattern", "who": "sau", "how": "moving", "text": "It wanted doing again anyway. He never could match a pattern.", "tone": "lightly", "cue": "comes-out-with-nothing", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Let out. The green door is open, and there's a line of washing across the lane. She's sitting outside.", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "id": "stoves", "who": "sau", "how": "moving", "text": "I can smell their stoves going cold. Isn't that silly? You can't.", "tone": "talking, unhappy", "cue": "passing-by", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "note": "Bricked up. She's at a cousin's, by a window, with the bird in its cage.", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } },
+      { "id": "brackets", "who": "sau", "how": "moving", "text": "I still count the brackets when I can't sleep. It's forty to the corner.", "tone": "dry", "cue": "passing-by", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } }
+    ] },
+    { "id": "last-day", "from": "A week later", "hears": "around", "lines": [
+      { "note": "In M19 five people in wet scarves are walking ahead of a crowd, in the dark, holding up a cage. They stop, and four hundred people stop. The bird sings.", "if": { "on": "m19" } },
+      { "id": "good", "who": "sau", "how": "moving", "text": "Good. Walk.", "tone": "through the scarf", "cue": "the-bird-sings", "if": { "on": "m19" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "somebody", "who": "street", "how": "street", "text": "Somebody took my lamp off me. They didn't even want it." },
+      { "id": "breathes", "who": "street", "how": "street", "text": "Don't go down there. It breathes." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "somebodys", "who": "street", "how": "street", "han": "我們的床在人家客廳。", "text": "Our bed's in somebody's front room.", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "id": "doesnt", "who": "street", "how": "street", "text": "It doesn't smell now. Nobody lives there to smell it.", "if": { "chose": [ "put-out-that-light", "gas", "out" ] } },
+      { "id": "lighting", "who": "street", "how": "street", "text": "She walks past it every night at lighting-up time.", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } },
+      { "id": "theyve", "who": "street", "how": "street", "text": "They've bricked it. Good. I never liked it.", "if": { "chose": [ "put-out-that-light", "gas", "brick" ] } }
+    ] }
+  ]
+}

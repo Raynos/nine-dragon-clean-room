@@ -1,0 +1,15 @@
+{
+  "id": "put-out-that-light/dark",
+  "kind": "side",
+  "from": "missions/side-stories.md, Put Out That Light, The lane",
+  "hears": "near",
+  "steps": [
+    { "note": "On the wall is a painted lamp, crossed through. A few steps on there's another, bigger. Something wet falls on the road in front of Tao: a scarf. If he keeps walking, a hand comes down out of the dark over his head, takes his lamp by its ring, and puts it in a bucket. Hiss. There's no more than that. It doesn't touch him. He can hear breathing, above him, on both sides. It's coming through cloth." },
+    { "id": "scarf", "who": "sau", "text": "Scarf.", "tone": "one breath" },
+    { "id": "whos", "who": "tao", "text": "Who's there?", "tone": "low, to the dark" },
+    { "id": "drains", "who": "sau", "text": "Gas. Drains. Listen.", "tone": "one breath a word" },
+    { "note": "It's bubbling, all down the gutter. Then he sees lamps, three of them, coming in at the far end, and men behind them with sacks of copper wire." },
+    { "id": "lamps", "who": "sau", "text": "No. Lamps.", "tone": "one breath a word, urgent" }
+  ],
+  "skip": "The lane's full of gas. Put out the thieves' lamps before anything else."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "the-other-pot/shelf",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Pot, The third kitchen",
+  "hears": "near",
+  "steps": [
+    { "note": "The knife stops." },
+    { "id": "morning", "who": "bik-ha", "text": "I feed those studio people. I've seen them build a river in a morning.", "tone": "scornful, shaken" },
+    { "id": "screen", "who": "bik-ha", "text": "So don't tell me what was on a screen.", "tone": "scornful" },
+    { "note": "On the shelf over the stove there's a sheet of paper under the flour tin, with a space at the bottom." },
+    { "id": "streets", "who": "bik-ha", "text": "He signs that with his fruit. It's some more streets.", "tone": "nodding at the shelf" },
+    { "choice": "pot", "changes": 1, "replies": [
+        { "id": "cook", "text": "Give me a pan.", "tone": "asking for it" },
+        { "id": "serve", "text": "It's nearly eight.", "tone": "quiet" }
+    ] }
+  ],
+  "skip": "Bik-ha thinks her sister drowned. The blue pot's poison, and goes up at eight."
+}

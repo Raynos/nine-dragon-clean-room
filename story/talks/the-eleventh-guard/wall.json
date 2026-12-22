@@ -1,0 +1,20 @@
+{
+  "id": "the-eleventh-guard/wall",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Eleventh Guard, The wall",
+  "hears": "near",
+  "steps": [
+    { "note": "Ten to two. A pram comes over the wall on a rope. Then two boys, and then a nurse, who gets down backwards, feeling for the crate with her foot. It's where she expects it." },
+    { "id": "there", "who": "pram-nurse", "text": "There we are. Oh. You're not him.", "tone": "soft, then surprised" },
+    { "id": "bootlace", "who": "pram-nurse", "text": "He does his bootlace up about now. It takes him a good while.", "tone": "matter of fact" },
+    { "id": "theres", "who": "tao", "text": "There's a man on the balcony.", "tone": "low" },
+    { "note": "She doesn't look up. One of the boys has started to cough, and she puts her hand on his back." },
+    { "id": "eleven", "who": "pram-nurse", "text": "I've eleven at home worse than this one. It's up to you.", "tone": "gentle, not pushing" },
+    { "note": "The lamp on the balcony has stopped moving." },
+    { "choice": "nurse", "changes": 1, "replies": [
+        { "id": "back", "text": "Go back. He's watching.", "tone": "low" },
+        { "id": "through", "text": "My lace has come undone.", "tone": "mild, not looking" }
+    ] }
+  ],
+  "skip": "The nurse steals for sick children. If the sergeant sees, Cheuk loses his home."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "complaint-number-one", "kind": "side", "name": "Complaint Number One", "level": 20, "place": "company-front-hall",
+  "opens": { "done": "m20" }, "until": "never",
+  "steps": [
+    { "id": "desk", "text": "Take a number from Miss Ngan", "goal": { "do": "talk", "to": "miss-ngan", "talk": "complaint-number-one/desk" }, "from": "The desk" },
+    { "id": "tap", "text": "Mend complaint number one", "goal": { "do": "go", "at": "orchid-room" }, "from": "The desk" },
+    { "id": "back", "text": "Go back and tell Miss Ngan", "goal": { "do": "go", "at": "company-front-hall" }, "from": "Withdrawn" },
+    { "id": "first", "text": "", "goal": { "do": "choose", "at": "miss-ngan", "talk": "complaint-number-one/withdrawn", "options": [ { "id": "oldest", "text": "Start with the oldest." }, { "id": "worst", "text": "Start with the worst." } ] }, "shown": false, "from": "Withdrawn" },
+    { "id": "rail", "text": "Mend the stair rail", "goal": { "do": "press", "at": "stair-rail", "ask": { "button": "interact", "how": "hold", "secs": 4 } }, "only": { "chose": [ "complaint-number-one", "first", "oldest" ] }, "from": "4a. The oldest" },
+    { "id": "fan", "text": "Mend the fan", "goal": { "do": "press", "at": "dead-stair-fan", "ask": { "button": "interact", "how": "wind" } }, "only": { "chose": [ "complaint-number-one", "first", "worst" ] }, "from": "4b. The worst" },
+    { "id": "sign", "text": "Hang the other half of the sign", "goal": { "do": "press", "at": "market-half-sign", "ask": { "button": "interact", "how": "hold", "secs": 4 } }, "from": "The sign" }
+  ],
+  "street": [
+    { "at": "company-front-hall", "looks": [
+      { "when": { "past": [ "complaint-number-one", "first" ] }, "shows": [ "drawers-emptying" ] },
+      { "when": { "done": "m20" }, "shows": [ "ngan-at-the-desk" ] }
+    ] },
+    { "at": "list-square", "looks": [
+      { "when": { "chose": [ "complaint-number-one", "first", "oldest" ] }, "shows": [ "list-gets-shorter", "knocks-at-old-doors" ] },
+      { "when": { "chose": [ "complaint-number-one", "first", "worst" ] }, "shows": [ "list-gets-shorter", "fans-mended" ] }
+    ] },
+    { "at": "market-sign-top", "looks": [
+      { "when": { "done": "complaint-number-one" }, "shows": [ "sign-whole", "own-name-in-neon" ] }
+    ] }
+  ],
+  "pays": "own-name-neon"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "the-dark-tour/door-under-stair",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Dark Tour, 4b. Behind you",
+  "hears": "near",
+  "steps": [
+    { "note": "She turns round with the match held up. He straightens his cuffs." },
+    { "id": "youll", "who": "grey-driver", "text": "You'll catch cold, miss.", "tone": "formal, gentle" },
+    { "id": "doors", "who": "lone-visitor", "text": "Which door's yours?", "tone": "quiet" },
+    { "note": "It burns down to her fingers. She doesn't drop it." },
+    { "id": "theres", "who": "grey-driver", "text": "There's a step just there. It's the one under the stair.", "tone": "giving in" }
+  ],
+  "skip": ""
+}

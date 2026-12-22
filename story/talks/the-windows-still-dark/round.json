@@ -1,0 +1,12 @@
+{
+  "id": "the-windows-still-dark/round",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Windows Still Dark, Three doors",
+  "hears": "near",
+  "steps": [
+    { "note": "After the ending. There's no charge for anything, and every meter in the city has stopped. He still does his round. He looks at each one, and writes down what it says, which is the same as yesterday." },
+    { "id": "switched", "who": "mr-chiu", "text": "Nought, nought, nought. There's four who've never switched on.", "tone": "reading" },
+    { "id": "listened", "who": "mr-chiu", "text": "They're all in. I've listened. I don't like to knock.", "tone": "low, shy" }
+  ],
+  "skip": ""
+}

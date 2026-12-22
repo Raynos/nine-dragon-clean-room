@@ -1,0 +1,52 @@
+{
+  "quest": "three-bows",
+  "from": "missions/side-stories.md, Three Bows",
+  "scenes": [
+    { "id": "red-paper", "from": "Place", "hears": "near", "lines": [
+      { "id": "double-joy", "sign": true, "han": "囍", "text": "Double joy" }
+    ] },
+    { "id": "bows", "from": "The bows", "hears": "around", "lines": [
+      { "id": "coming", "who": "sergeant", "how": "shout", "han": "撐住！我們來了！", "text": "Hold on in there! We're coming!", "tone": "shouting, frightened for him", "cue": "winds-up-the-squad" },
+      { "note": "They fight for him the way people fight for somebody. A man who goes down gets up. One of them throws his own helmet. Behind the door it's quiet, and then an old man's voice sings out:" },
+      { "id": "heaven", "who": "bows-old-man", "how": "moving", "han": "一拜天地！", "text": "First bow, to heaven and earth!", "tone": "singing it out", "cue": "first-bow" },
+      { "note": "Cloth on a floor. A child is told to stand still. The landing is a turn of the stair six metres wide, with one lamp. The player's back is never more than two steps from the door, and the handle is always there." },
+      { "id": "parents", "who": "bows-old-man", "how": "moving", "han": "二拜高堂！", "text": "Second, to the parents!", "tone": "singing it out", "cue": "second-bow" },
+      { "note": "Her mother's sniff, close to the wood. The sergeant has lost his cap. He's bleeding over one eye, and he comes on again." },
+      { "id": "other", "who": "bows-old-man", "how": "moving", "han": "夫妻對拜！", "text": "Now to each other!", "tone": "singing it out", "cue": "third-bow" }
+    ] },
+    { "id": "open-door", "from": "3a. The open door", "hears": "near", "lines": [
+      { "note": "A red room, eleven people, candles. Two of them are holding a length of red ribbon, one at each end. He has his guard's trousers on, and somebody else's shirt. The sergeant stops with his arm in the air.", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "nearly", "who": "groom", "how": "moving", "text": "I'm nearly done, Sarge.", "tone": "not letting go of the ribbon", "cue": "they-see-him", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "well", "who": "sergeant", "how": "moving", "text": "Well, get on with it.", "tone": "out of breath", "cue": "they-see-him", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "note": "He takes hold of a chair back. The rest of the squad come up behind him, those who can. The last bow is very slow. Then he looks for his cap, and remembers he hasn't got one.", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "arrest", "who": "sergeant", "how": "moving", "text": "Boots on, son. You're under arrest.", "tone": "kind, official", "cue": "they-see-him", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "hasnt", "who": "brides-mother", "how": "moving", "text": "He hasn't eaten.", "tone": "to nobody who can help", "cue": "they-see-him", "if": { "chose": [ "three-bows", "door", "open" ] } }
+    ] },
+    { "id": "shut-door", "from": "3b. The shut door", "hears": "near", "lines": [
+      { "note": "It opens by itself. They're both in the doorway, in red. There are nine men on the landing and the stairs, sitting, or lying down. He goes to them, one after another, and says their names. When he gets to the sergeant he takes the ribbon off his own shoulder, and ties up the man's arm with it.", "if": { "chose": [ "three-bows", "door", "shut" ] } },
+      { "id": "congratulations", "who": "sergeant", "how": "moving", "text": "Congratulations.", "tone": "meaning it, in pain", "cue": "ties-up-his-arm", "if": { "chose": [ "three-bows", "door", "shut" ] } }
+    ] },
+    { "id": "last-day", "from": "In M19", "hears": "around", "lines": [
+      { "note": "Shown. In the crowd outside the six lit streets, eight guards have made a chain, and they're passing old people along it over everyone's heads.", "if": { "all": [ { "on": "m19" }, { "chose": [ "three-bows", "door", "open" ] } ] } },
+      { "id": "mother", "who": "sergeant", "how": "moving", "han": "岳母先走！", "text": "His mother-in-law first!", "tone": "calling, over the crowd", "cue": "chain-of-hands", "if": { "all": [ { "on": "m19" }, { "chose": [ "three-bows", "door", "open" ] } ] } },
+      { "note": "Kept out. It's the same crowd, and the same squad. They aren't lifting anybody.", "if": { "all": [ { "on": "m19" }, { "chose": [ "three-bows", "door", "shut" ] } ] } },
+      { "id": "thats", "who": "sergeant", "how": "shout", "han": "就是那頂帽子！", "text": "That's the hat!", "tone": "shouting", "cue": "sees-the-hat", "if": { "all": [ { "on": "m19" }, { "chose": [ "three-bows", "door", "shut" ] } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Shown. Her mother is sitting outside the guardhouse, on a chair she has brought, with a dish in her lap.", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "thursday", "who": "brides-mother", "how": "moving", "text": "Thursday, they say. I've told them there'll be ten of us.", "tone": "settled, waiting", "cue": "passing-by", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "note": "Kept out. The groom is in the lane, in a cook's apron. He's putting plates on a tray. He sees the hat.", "if": { "chose": [ "three-bows", "door", "shut" ] } },
+      { "id": "knew", "who": "groom", "how": "moving", "text": "I knew them by the way they fell.", "tone": "level", "cue": "passing-by", "if": { "chose": [ "three-bows", "door", "shut" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "clearing", "who": "street", "how": "street", "text": "They're clearing this stair by morning." },
+      { "id": "somebody", "who": "street", "how": "street", "text": "Is somebody cooking fish?" }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "arrested", "who": "street", "how": "street", "text": "They arrested him with a cake under his arm.", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "sergeant", "who": "street", "how": "street", "han": "那隊長哭了，我看見的。", "text": "That sergeant cried. I saw him.", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "married", "who": "street", "how": "street", "text": "She got married, that girl. I heard it from the street.", "if": { "chose": [ "three-bows", "door", "shut" ] } },
+      { "id": "counting", "who": "street", "how": "street", "text": "They carried nine down. I stopped counting the blood.", "if": { "chose": [ "three-bows", "door", "shut" ] } }
+    ] }
+  ]
+}

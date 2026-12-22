@@ -1,0 +1,15 @@
+{
+  "id": "the-red-scarf/barrel",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Red Scarf, The rain barrel",
+  "hears": "near",
+  "steps": [
+    { "id": "please", "who": "chor-daughter", "text": "Don't go out there. Please. He'd see you.", "tone": "whispering, begging" },
+    { "id": "nine", "who": "tao", "text": "There are nine of them.", "tone": "low" },
+    { "id": "ironing", "who": "chor-daughter", "text": "He was up at five, ironing that scarf.", "tone": "helpless" },
+    { "id": "never", "who": "chor-daughter", "text": "Please don't help him. He'd never go out for bread again.", "tone": "begging" },
+    { "note": "Mr Chor stands up from the chair, and moves it to one side, so that nobody will fall over it." },
+    { "id": "lanes", "who": "mr-chor", "text": "This lane's shut. I paid eight for this sword.", "tone": "loud and level, to the guards" }
+  ],
+  "skip": "Make sure he wins. Don't let anybody see you."
+}

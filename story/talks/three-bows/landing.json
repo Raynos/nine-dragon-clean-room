@@ -1,0 +1,16 @@
+{
+  "id": "three-bows/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, Three Bows, The landing",
+  "hears": "near",
+  "steps": [
+    { "note": "Shoes stand in a row outside the door. Eleven pairs of slippers, a child's sandals, and one pair of guard's boots, polished that day." },
+    { "id": "coming", "who": "brides-mother", "text": "Shoes off if you're coming in. We're just about to start.", "tone": "a hostess" },
+    { "id": "oclock", "who": "brides-mother", "text": "Those can't be guests. I said nine o'clock.", "tone": "put out" },
+    { "note": "Below, boots, a lot of them, two steps at a time." },
+    { "id": "whose", "who": "tao", "text": "Whose are these?", "tone": "noticing the boots" },
+    { "id": "minutes", "who": "brides-mother", "text": "Those are his. Isn't he neat? I need ten minutes.", "tone": "proud of him" },
+    { "id": "sergeants", "who": "groom", "text": "That's my sergeant's voice. He lent me this shirt.", "tone": "through the door, unhappy" }
+  ],
+  "skip": "The groom's a guard, and that's his squad. Hold them off, or show them."
+}

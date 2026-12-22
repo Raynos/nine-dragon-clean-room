@@ -1,0 +1,15 @@
+{
+  "id": "he-never-used-to-write/tell",
+  "kind": "side",
+  "from": "missions/side-stories.md, He Never Used to Write, 3a. Tell her",
+  "hears": "near",
+  "steps": [
+    { "note": "He gets as far as her mat, and stops on it. His bag is on his front, held with both arms." },
+    { "id": "letters", "who": "postman-hui", "text": "Third floor left. It's me. The letters.", "tone": "formal, terrified" },
+    { "id": "asked", "who": "mrs-ko", "text": "Then who asked about my knees?", "tone": "slowly" },
+    { "id": "did", "who": "postman-hui", "text": "I did.", "tone": "small" },
+    { "note": "She puts down the cup. The kettle goes on boiling. Somebody on the landing goes in and shuts the door." },
+    { "id": "wheres", "who": "mrs-ko", "text": "So where's my boy?", "tone": "quite calm" }
+  ],
+  "skip": ""
+}

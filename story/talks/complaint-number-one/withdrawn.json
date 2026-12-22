@@ -1,0 +1,17 @@
+{
+  "id": "complaint-number-one/withdrawn",
+  "kind": "side",
+  "from": "missions/side-stories.md, Complaint Number One, Withdrawn",
+  "hears": "near",
+  "steps": [
+    { "id": "withdrawn", "who": "miss-ngan", "text": "Withdrawn? I haven't got anything for \"withdrawn\".", "tone": "at a loss" },
+    { "note": "She thinks. She draws a line through it, with a pen. She looks at the line, and sits up straighter." },
+    { "id": "thousand", "who": "miss-ngan", "text": "Number two's a stair rail. Number nine thousand is bad air.", "tone": "official again" },
+    { "id": "havent", "who": "miss-ngan", "text": "Some of the old ones haven't long. Nor have some of the bad ones.", "tone": "worried" },
+    { "choice": "first", "changes": 1, "replies": [
+        { "id": "oldest", "text": "Start with the oldest.", "tone": "plain" },
+        { "id": "worst", "text": "Start with the worst.", "tone": "plain" }
+    ] }
+  ],
+  "skip": "Miss Ngan has forty thousand to do. Say where she starts."
+}

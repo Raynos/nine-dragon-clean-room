@@ -1,0 +1,47 @@
+{
+  "quest": "complaint-number-one",
+  "from": "missions/side-stories.md, Complaint Number One",
+  "scenes": [
+    { "id": "drawers", "from": "Place", "hears": "near", "lines": [
+      { "id": "received", "sign": true, "han": "已收件", "text": "Received" }
+    ] },
+    { "id": "tap", "from": "Number one", "hears": "near", "lines": [
+      { "note": "It's a small room, very warm and very green. A tap is dripping onto a shelf. All down the wall, under it, there are orchids. The player reaches for the tap." },
+      { "id": "complain", "who": "orchid-man", "how": "moving", "text": "Touch that, and I'll complain.", "tone": "sharp", "cue": "reaches-for-the-tap" },
+      { "note": "A drop falls. It goes from leaf to leaf, all the way down." },
+      { "id": "cross", "who": "orchid-man", "how": "moving", "text": "I was very cross at the time. I'd only got the tap.", "tone": "ashamed of it", "cue": "reaches-for-the-tap" }
+    ] },
+    { "id": "rail", "from": "4a. The oldest", "hears": "near", "lines": [
+      { "note": "A stair, and a rail that has come away from the wall. An old woman holds the screws.", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } },
+      { "id": "mother", "who": "rail-woman", "how": "moving", "text": "I wrote that for my mother. She'd have used it.", "tone": "quiet", "cue": "last-screw", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } }
+    ] },
+    { "id": "fan", "from": "4b. The worst", "hears": "near", "lines": [
+      { "note": "A stair with a dead fan at the top of it. People sit on the lower steps, because that's where the air is.", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } },
+      { "id": "stand", "who": "fan-man", "how": "moving", "text": "Stand there. No, there. You get it on your neck.", "tone": "bossy, happy", "cue": "fan-turns", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } }
+    ] },
+    { "id": "sign", "from": "The sign", "hears": "near", "lines": [
+      { "id": "half", "sign": true, "han": "市", "text": "Market" }
+    ] },
+    { "id": "market-sign-lit", "from": "The sign", "hears": "near", "lines": [
+      { "id": "night-market", "sign": true, "han": "夜市", "text": "Night Market" }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "The oldest.", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } },
+      { "id": "forgotten", "who": "miss-ngan", "how": "moving", "text": "Number sixty. He'd forgotten what it was about. We had tea.", "tone": "pleased", "cue": "passing-by", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } },
+      { "note": "The worst.", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } },
+      { "id": "started", "who": "miss-ngan", "how": "moving", "text": "The bad ones are half done. People have started on the weather.", "tone": "brisk", "cue": "passing-by", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } },
+      { "note": "And, either way:" },
+      { "id": "thousand", "who": "miss-ngan", "how": "moving", "text": "Forty thousand, one hundred and nine. \"His hat drips on the stairs.\"", "tone": "quoting it, straight-faced", "cue": "passing-by" }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "twenties", "who": "street", "how": "street", "text": "I wrote in about that. In my twenties." },
+      { "id": "somebody", "who": "street", "how": "street", "text": "She's still in there! Somebody ought to tell her." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "grandads", "who": "street", "how": "street", "han": "她敲門問我爺爺的事。", "text": "She knocked, and asked about my grandad's complaint.", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } },
+      { "id": "apologised", "who": "street", "how": "street", "text": "Thirty years late, and she apologised.", "if": { "chose": [ "complaint-number-one", "first", "oldest" ] } },
+      { "id": "complained", "who": "street", "how": "street", "text": "They did our air first. I'd only complained about the noise.", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } },
+      { "id": "thousand", "who": "street", "how": "street", "text": "What number are you? I'm eleven thousand.", "if": { "chose": [ "complaint-number-one", "first", "worst" ] } }
+    ] }
+  ]
+}

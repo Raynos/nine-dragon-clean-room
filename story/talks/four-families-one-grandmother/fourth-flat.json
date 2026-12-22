@@ -1,0 +1,15 @@
+{
+  "id": "four-families-one-grandmother/fourth-flat",
+  "kind": "side",
+  "from": "missions/side-stories.md, Four Families, One Grandmother, Four flats",
+  "hears": "near",
+  "steps": [
+    { "note": "The fourth is a man and a small boy, two chairs, and a lot of washing-up. She sits down on one of the chairs, because by now she has to. The boy comes over and holds out his cuffs, and she does them up. She doesn't seem to notice." },
+    { "id": "name", "who": "inspector-hong", "text": "Name?", "tone": "reading" },
+    { "id": "slippers", "who": "mrs-kwong", "text": "Kwong. I've got nothing on my feet but slippers. You knew.", "tone": "giving up on it" },
+    { "id": "second", "who": "inspector-hong", "text": "Since the second flat, madam.", "tone": "quiet" },
+    { "note": "He turns the form over. The back of it is blank." },
+    { "id": "sundays", "who": "inspector-hong", "text": "Are you at home on Sundays?", "tone": "shy" }
+  ],
+  "skip": ""
+}

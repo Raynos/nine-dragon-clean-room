@@ -1,0 +1,20 @@
+{
+  "id": "what-a-hat-is-for", "kind": "side", "name": "What a Hat Is For", "level": 19, "place": "hatless-street",
+  "opens": { "on": "m19" }, "until": { "past": [ "m19", "valves" ] },
+  "steps": [
+    { "id": "step", "text": "Ask why the hats are coming down", "goal": { "do": "talk", "to": "step-woman", "talk": "what-a-hat-is-for/step" }, "from": "The step" },
+    { "id": "dark", "text": "Sit in the dark, and wait for one sound", "goal": { "do": "stay", "at": "tenth-home", "secs": 20 }, "from": "The step" },
+    { "id": "chase", "text": "Catch the man in the hat", "goal": { "do": "play", "what": "over-black-roofs" }, "from": "One sound" },
+    { "id": "tak", "text": "", "goal": { "do": "choose", "at": "black-ridge", "talk": "what-a-hat-is-for/sack", "options": [ { "id": "take", "text": "Take it off. Down there." }, { "id": "keep", "text": "Keep it. Take those back." } ] }, "shown": false, "from": "One sound" },
+    { "id": "soup", "text": "", "goal": { "do": "talk", "to": "step-woman", "talk": "what-a-hat-is-for/soup" }, "shown": false, "only": { "chose": [ "what-a-hat-is-for", "tak", "take" ] }, "from": "One sound" }
+  ],
+  "street": [
+    { "at": "hatless-street", "looks": [
+      { "when": { "late": "what-a-hat-is-for" }, "shows": [ "hats-on-doors", "ten-blankets" ] },
+      { "when": { "chose": [ "what-a-hat-is-for", "tak", "take" ] }, "shows": [ "hats-on-doors", "name-first", "new-nail" ] },
+      { "when": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] }, "shows": [ "hats-on-doors", "ten-dry-blankets", "tak-in-the-hat" ] },
+      { "when": { "not": { "done": "what-a-hat-is-for" } }, "shows": [ "bare-nails", "people-on-steps" ] }
+    ] }
+  ],
+  "pays": "quiet-hook"
+}

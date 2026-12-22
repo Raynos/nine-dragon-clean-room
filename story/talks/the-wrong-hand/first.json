@@ -1,0 +1,14 @@
+{
+  "id": "the-wrong-hand/first",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wrong Hand, The first lesson",
+  "hears": "near",
+  "steps": [
+    { "note": "After M15." },
+    { "id": "always", "who": "jun", "text": "I always lose. I'd like to lose by less.", "tone": "formal" },
+    { "id": "which", "who": "tao", "text": "Which hand do you eat with?", "tone": "noticing" },
+    { "id": "morning", "who": "jun", "text": "At home, this one. We tie it at six in the morning.", "tone": "honest" },
+    { "id": "quite", "who": "jun", "text": "I do my own. I've got quite quick at it.", "tone": "a little proud" }
+  ],
+  "skip": "Jun is one of Zhen's students. He wants you to teach him."
+}

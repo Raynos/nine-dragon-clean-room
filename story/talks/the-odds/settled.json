@@ -1,0 +1,19 @@
+{
+  "id": "the-odds/settled",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Odds, Two hundred months",
+  "hears": "near",
+  "steps": [
+    { "note": "After M18. The slate has been wiped. The tin is on the counter, with the lid off. It's a big one, and it's full, and every coin in it is in a twist of paper with somebody's name on." },
+    { "id": "machine", "who": "miss-chau", "text": "Miss Fei's machine was up in the well. I've seen the picture.", "tone": "exact" },
+    { "id": "hundred", "who": "miss-chau", "text": "So that's two hundred months I owe him.", "tone": "working it out" },
+    { "id": "yours", "who": "tao", "text": "Is that yours, in the tin?", "tone": "seeing it" },
+    { "id": "stairs", "who": "miss-chau", "text": "It's the whole stair's. They don't trust the bank.", "tone": "plain" },
+    { "id": "never", "who": "miss-chau", "text": "I've never not paid. I'd like that said.", "tone": "on her dignity" },
+    { "choice": "pay", "changes": 1, "replies": [
+        { "id": "roof", "text": "It's for a roof. Pay it.", "tone": "gentle" },
+        { "id": "lid", "text": "Put the lid back on.", "tone": "low" }
+    ] }
+  ],
+  "skip": "Miss Chau owes Kang two hundred months' wages. All she has is her stair's savings."
+}

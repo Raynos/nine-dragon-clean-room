@@ -1,0 +1,16 @@
+{
+  "id": "four-families-one-grandmother/forms",
+  "kind": "side",
+  "from": "missions/side-stories.md, Four Families, One Grandmother, Four forms",
+  "hears": "near",
+  "steps": [
+    { "note": "Everyone has come. They're standing in the door, and down the stair. He has laid the four forms on the table, in a row." },
+    { "id": "somebody", "who": "inspector-hong", "text": "One of these is allowed. If I sign four, somebody will check.", "tone": "troubled" },
+    { "id": "walking", "who": "mrs-kwong", "text": "Ask him. He's done the walking.", "tone": "an order" },
+    { "choice": "forms", "changes": 1, "replies": [
+        { "id": "one", "text": "Sign one. She can pick.", "tone": "fair" },
+        { "id": "four", "text": "Sign all four.", "tone": "at once" }
+    ] }
+  ],
+  "skip": "One family can have her. Or he signs all four, and risks his job."
+}

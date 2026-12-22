@@ -1,0 +1,18 @@
+{
+  "id": "half-a-house/mat",
+  "kind": "side",
+  "from": "missions/side-stories.md, Half a House, The mat",
+  "hears": "near",
+  "steps": [
+    { "note": "Look. The floor under the mat has eleven more lines on it, one beside another, each fainter than the last. They go away from his wall by a hand's width at a time, to the middle of the room. Mr Tong puts his foot on the corner of the mat, and then the other foot." },
+    { "id": "painting", "who": "mr-tong", "text": "It wants painting every year. It's the damp.", "tone": "too easily" },
+    { "id": "years", "who": "tao", "text": "Four more years, you're in the river.", "tone": "looking at the wall" },
+    { "id": "chairs", "who": "mr-tong", "text": "She's got the four chairs. I've only the one coat.", "tone": "polite about it" },
+    { "id": "shed", "who": "mr-tong", "text": "If she knew, she'd have to thank me. We'd never get over it.", "tone": "low, frightened of it" },
+    { "choice": "tongs", "changes": 1, "replies": [
+        { "id": "told", "text": "Mrs Tong. Look at this.", "tone": "calling her" },
+        { "id": "kept", "text": "It's a good mat.", "tone": "kind" }
+    ] }
+  ],
+  "skip": "Every year Mr Tong moves the line towards his own wall. Mrs Tong doesn't know."
+}

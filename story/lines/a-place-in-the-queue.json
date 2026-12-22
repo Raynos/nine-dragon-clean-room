@@ -1,0 +1,46 @@
+{
+  "quest": "a-place-in-the-queue",
+  "from": "missions/side-stories.md, A Place in the Queue",
+  "scenes": [
+    { "id": "hands", "from": "Three hands", "hears": "near", "lines": [
+      { "id": "three", "who": "nam", "how": "moving", "text": "Sit down, boss. Three hands, for the bag.", "tone": "quick, bright", "cue": "deals" },
+      { "note": "Tap, tap, tap. There's a foot going under the table all the time he deals. It goes through the first hand, which the player wins, and most of the second." },
+      { "id": "keeps", "who": "nam", "how": "moving", "text": "Nice hat, boss. Keeps the rain off, does it?", "tone": "dealing", "cue": "second-hand" },
+      { "id": "hundred", "who": "nam", "how": "moving", "text": "I've been at four hundred since spring. You stop feeling your feet.", "tone": "not bright", "cue": "second-hand" }
+    ] },
+    { "id": "backers", "from": "Three hands", "hears": "around", "lines": [
+      { "id": "leave-it", "who": "nams-backer", "how": "shout", "han": "袋子留下。", "text": "The bag stays here.", "if": { "past": [ "a-place-in-the-queue", "hands" ] } }
+    ] },
+    { "id": "cheung-has-it", "from": "4a. Cheung", "hears": "near", "lines": [
+      { "note": "The eldest girl takes it out of Tao's hand before her father can. Nam puts 412 on his shoulder.", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } },
+      { "id": "sunday", "who": "nam", "how": "moving", "text": "He'll have lost it by Sunday. I hope your hat leaks, boss.", "tone": "bitter, light", "cue": "shoulders-his-bag", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } }
+    ] },
+    { "id": "nam-has-it", "from": "4b. Nam", "hears": "near", "lines": [
+      { "note": "Nam takes it, and goes, quickly, before anyone can change his mind.", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "id": "theyre", "who": "cheung", "how": "moving", "text": "You tell them, then. Go on. They're just there.", "tone": "rough", "cue": "the-girls", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "id": "anywhere", "who": "eldest-girl", "how": "moving", "text": "We heard. Is there anywhere to sit, at four hundred?", "tone": "polite", "cue": "the-girls", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If Cheung has it, the three girls are under the roof, on bag forty-one. There is nobody with them.", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } },
+      { "id": "dads", "who": "eldest-girl", "how": "moving", "text": "Dad's just gone to see a man.", "tone": "covering for him", "cue": "passing-by", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } },
+      { "note": "At the wet end Nam has made a tent out of his bag. He sees the hat, and turns over. If Nam has it, he's sitting on forty-one with dry feet, and a space on both sides of him.", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "id": "talk", "who": "nam", "how": "moving", "text": "They don't talk to you up this end, boss.", "tone": "lonely, light", "cue": "passing-by", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "note": "At the wet end the girls are asleep sitting up. Cheung is holding the coat over them with both arms. His arms are shaking.", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "id": "havent", "who": "cheung", "how": "moving", "text": "I'm ahead. I haven't played since Monday.", "tone": "shaking", "cue": "passing-by", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If the player comes late, Cheung is at the bottom, with all three, and bag forty-one between his feet.", "if": { "late": "a-place-in-the-queue" } },
+      { "id": "back", "who": "cheung", "how": "moving", "text": "I got it back. I don't want to talk about how.", "tone": "short", "cue": "at-the-bottom", "if": { "late": "a-place-in-the-queue" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "changed", "who": "street", "how": "street", "text": "Forty-one's changed hands again." },
+      { "id": "sleeve", "who": "street", "how": "street", "text": "That boy never loses. I'd like a look up his sleeve." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "mans", "who": "street", "how": "street", "text": "The rice man's back under the roof. I give it a week.", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } },
+      { "id": "minds", "who": "street", "how": "street", "text": "Who minds those girls?", "if": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } },
+      { "id": "children", "who": "street", "how": "street", "han": "三個小孩還在雨裡。", "text": "Those three children are still out in the rain.", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } },
+      { "id": "nobodyll", "who": "street", "how": "street", "text": "He's got forty-one, and nobody'll lend him a match.", "if": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } }
+    ] }
+  ]
+}

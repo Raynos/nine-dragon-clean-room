@@ -1,0 +1,42 @@
+{
+  "quest": "the-eleventh-guard",
+  "from": "missions/side-stories.md, The Eleventh Guard",
+  "scenes": [
+    { "id": "yard", "from": "Ten till two", "hears": "around", "lines": [
+      { "note": "The hat hangs on a nail. Somebody stands on the balcony with a lamp." },
+      { "id": "lively", "who": "sergeant", "how": "shout", "han": "阿卓！走快一點！", "text": "Cheuk! Look lively!", "tone": "bored, from the balcony", "cue": "first-round" },
+      { "id": "who-there", "who": "tao", "how": "shout", "han": "誰在那裡？", "text": "Who's there?" }
+    ] },
+    { "id": "goes-back", "from": "4a. Go back", "hears": "near", "lines": [
+      { "id": "fingers", "who": "pram-nurse", "how": "moving", "text": "All right. Up we go. Mind your fingers.", "tone": "gentle, to the boys", "cue": "over-the-wall-again", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } }
+    ] },
+    { "id": "lace", "from": "4b. The lace", "hears": "around", "lines": [
+      { "note": "Tao goes down on one knee, with his back to the store. Behind him wheels go one way, and then, slower, they come back.", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } },
+      { "id": "cheuk", "who": "sergeant", "how": "shout", "han": "阿卓！你瞎了嗎？", "text": "Cheuk! Are you blind?", "tone": "furious, from the balcony", "cue": "doing-up-the-lace", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Turned back. He's on the gate of the yard, in the jacket.", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } },
+      { "id": "talk", "who": "cheuk", "how": "moving", "text": "I'm not to talk on duty.", "tone": "not moving his lips", "cue": "passing-by", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } },
+      { "note": "He looks down. So does Tao. The company has given out new boots. They have buckles. Let through. A stall, one pot, one ladle, on a cold corner.", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } },
+      { "id": "works", "who": "cheuk", "how": "moving", "text": "Hold your own bowl. I've only the one that works.", "tone": "practical", "cue": "passing-by", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } }
+    ] },
+    { "id": "ridge", "from": "A week later", "hears": "near", "lines": [
+      { "note": "The small girl is sitting on the suitcase, knitting. It's red. In M16, if he kept his place, he's on the lower gate of the kite ridge. He sees the hat, and lifts the bar with his left hand. It takes him a while.", "if": { "all": [ { "on": "m16" }, { "chose": [ "the-eleventh-guard", "nurse", "back" ] } ] } },
+      { "id": "theres", "who": "cheuk", "how": "moving", "text": "There's nothing in the book about hats.", "tone": "to the air in front of him", "cue": "lower-gate-of-the-ridge", "if": { "all": [ { "on": "m16" }, { "chose": [ "the-eleventh-guard", "nurse", "back" ] } ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If he was sacked, the man on that gate is a stranger, and he's good. If the player comes late, he has the stall. The nurse is in front of it.", "if": { "late": "the-eleventh-guard" } },
+      { "id": "worried", "who": "pram-nurse", "how": "moving", "text": "Two bowls. There we are. Don't look so worried.", "tone": "gentle", "cue": "at-the-stall", "if": { "late": "the-eleventh-guard" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "dropped", "who": "street", "how": "street", "text": "They dropped off a cable car, half of them. On to a pylon." },
+      { "id": "medicine", "who": "street", "how": "street", "text": "There isn't any fever medicine. There's a store full of it." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "medicines", "who": "street", "how": "street", "han": "藥又漲價了。", "text": "Medicine's gone up again.", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } },
+      { "id": "stripe", "who": "street", "how": "street", "text": "It's been a quiet week at the store. He'll get a stripe.", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } },
+      { "id": "someone", "who": "street", "how": "street", "text": "Someone left a bottle on my step. In a sock.", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } },
+      { "id": "ladle", "who": "street", "how": "street", "text": "He's slow with a ladle. We wait.", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } }
+    ] }
+  ]
+}

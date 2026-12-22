@@ -1,0 +1,27 @@
+{
+  "id": "the-eleventh-guard", "kind": "side", "name": "The Eleventh Guard", "level": 7, "place": "medicine-yard",
+  "opens": { "done": "m7" }, "until": { "done": "m15" },
+  "steps": [
+    { "id": "stair", "text": "See what Cheuk wants, on the back stair", "goal": { "do": "talk", "to": "cheuk-back-stair", "talk": "the-eleventh-guard/back-stair" }, "gives": "cheuks-jacket", "from": "The back stair" },
+    { "id": "yard", "text": "Walk the yard until two, in Cheuk's jacket", "goal": { "do": "play", "what": "cheuks-night-shift" }, "from": "The back stair" },
+    { "id": "nurse", "text": "", "goal": { "do": "choose", "at": "medicine-yard", "talk": "the-eleventh-guard/wall", "options": [ { "id": "back", "text": "Go back. He's watching." }, { "id": "through", "text": "My lace has come undone." } ] }, "shown": false, "from": "The back stair" },
+    { "id": "lace", "text": "Do up the bootlace. Take a good while", "goal": { "do": "press", "at": "medicine-yard", "ask": { "button": "interact", "how": "hold", "secs": 6 } }, "only": { "chose": [ "the-eleventh-guard", "nurse", "through" ] }, "from": "4b. The lace" },
+    { "id": "they-came", "text": "", "goal": { "do": "talk", "to": "cheuk-back-stair", "talk": "the-eleventh-guard/they-came" }, "shown": false, "only": { "chose": [ "the-eleventh-guard", "nurse", "back" ] }, "takes": "cheuks-jacket", "from": "4b. The lace" },
+    { "id": "keep-it", "text": "", "goal": { "do": "talk", "to": "cheuk-back-stair", "talk": "the-eleventh-guard/keep-it" }, "shown": false, "only": { "chose": [ "the-eleventh-guard", "nurse", "through" ] }, "from": "4b. The lace" }
+  ],
+  "street": [
+    { "at": "medicine-yard", "looks": [
+      { "when": { "chose": [ "the-eleventh-guard", "nurse", "back" ] }, "shows": [ "cheuk-on-the-gate", "boots-with-buckles" ] },
+      { "when": { "chose": [ "the-eleventh-guard", "nurse", "through" ] }, "shows": [ "stranger-on-the-gate" ] }
+    ] },
+    { "at": "cold-corner-stall", "looks": [
+      { "when": { "late": "the-eleventh-guard" }, "shows": [ "cheuks-soup", "nurse-at-the-stall" ] },
+      { "when": { "chose": [ "the-eleventh-guard", "nurse", "through" ] }, "shows": [ "cheuks-soup", "girl-knits-red" ] }
+    ] },
+    { "at": "kite-ridge-lower-gate", "looks": [
+      { "when": { "chose": [ "the-eleventh-guard", "nurse", "back" ] }, "shows": [ "cheuk-lifts-the-bar" ] },
+      { "when": { "done": "the-eleventh-guard" }, "shows": [ "stranger-on-the-bar" ] }
+    ] }
+  ],
+  "pays": "cheuks-jacket-coat"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "the-other-uncle", "kind": "side", "name": "The Other Uncle", "level": 19, "place": "sunken-court",
+  "opens": { "past": [ "m19", "studio" ] }, "until": { "past": [ "m20", "street" ] },
+  "steps": [
+    { "id": "jacket", "text": "See who's in the gold jacket", "goal": { "do": "go", "at": "gold-jacket-crowd" }, "from": "The rope" },
+    { "id": "rope", "text": "", "goal": { "do": "talk", "to": "mr-tai-crowd", "talk": "the-other-uncle/rope" }, "shown": false, "from": "The rope" },
+    { "id": "crowd", "text": "Get Mr Tai through the crowd. Hurt nobody", "goal": { "do": "play", "what": "through-a-crowd-unhurt" }, "from": "The rope" },
+    { "id": "court", "text": "Follow Mr Tai down to the sunken court", "goal": { "do": "go", "at": "sunken-court" }, "from": "The court" },
+    { "id": "voice", "text": "", "goal": { "do": "choose", "at": "sunken-court", "talk": "the-other-uncle/court", "options": [ { "id": "shing", "text": "Do the voice." }, { "id": "own", "text": "Do your own." } ] }, "shown": false, "from": "The court" },
+    { "id": "porch", "text": "Carry the old woman up to the porch", "goal": { "do": "go", "at": "tower-front-porch" }, "from": "The front door" }
+  ],
+  "street": [
+    { "at": "sunken-court", "looks": [
+      { "when": { "late": "the-other-uncle" }, "shows": [ "court-full-of-water", "gold-coat-on-the-rail" ] },
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-other-uncle", "voice", "shing" ] } ] }, "shows": [ "tai-in-the-jacket", "twenty-and-some-new" ] },
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-other-uncle", "voice", "own" ] } ] }, "shows": [ "empty-benches" ] },
+      { "when": { "chose": [ "the-other-uncle", "voice", "shing" ] }, "shows": [ "court-full-of-water" ] },
+      { "when": { "chose": [ "the-other-uncle", "voice", "own" ] }, "shows": [ "court-full-of-water", "wig-on-the-rail" ] }
+    ] },
+    { "at": "station-noodle-stools", "looks": [
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-other-uncle", "voice", "own" ] } ] }, "shows": [ "tai-in-a-jersey" ] }
+    ] }
+  ],
+  "pays": "grip-boots"
+}

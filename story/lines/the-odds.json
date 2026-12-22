@@ -1,0 +1,45 @@
+{
+  "quest": "the-odds",
+  "from": "missions/side-stories.md, The Odds",
+  "scenes": [
+    { "id": "slate", "from": "The sugar cupboard", "hears": "near", "lines": [
+      { "id": "odds", "sign": true, "han": "任濤勝任真。二百。", "text": "Ren Tao to beat Ren Zhen. Two hundred." }
+    ] },
+    { "id": "pinned-slip", "from": "Friday", "hears": "near", "lines": [
+      { "id": "slip", "sign": true, "han": "康，看門的。押一個月工錢。不論", "text": "K., doorman. One month's wages. Whenever", "if": { "done": "m6" } }
+    ] },
+    { "id": "night", "from": "Friday", "hears": "around", "lines": [
+      { "note": "Six guards come down the station stairs. Everything on the counter is hot. They don't want to hurt her, and two of them say good evening. They want the door off its hinges." },
+      { "id": "leave", "who": "guard", "how": "shout", "han": "拆門！別碰杯子！", "text": "Get the door off! Leave the cups!", "tone": "awkward, shouting", "cue": "six-guards" }
+    ] },
+    { "id": "other-half", "from": "Friday", "hears": "near", "lines": [
+      { "id": "comes", "sign": true, "han": "哪一天。", "text": "it comes", "if": { "done": "m7" } },
+      { "id": "roof", "sign": true, "han": "給戲班蓋屋頂。", "text": "For the company's roof.", "if": { "done": "m7" } }
+    ] },
+    { "id": "ending", "from": "4a. Pay it / 4b. The lid", "hears": "near", "lines": [
+      { "note": "She unwraps every twist, and puts the names in a pile. The player can stay, or go. She counts either way. After the ending the theatre company has a roof over its stage: new tin, and new beams. It stops a metre short of the red door. She's sitting under the last sheet of it, tearing tickets.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "roof" ] } ] } },
+      { "id": "till", "who": "miss-chau", "how": "moving", "text": "Row F. I'm here till I've paid them back.", "tone": "brisk", "cue": "under-the-last-sheet", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "roof" ] } ] } },
+      { "id": "thats", "who": "miss-chau", "how": "moving", "text": "That's nine years. I've worked it out in spoons.", "tone": "dry", "cue": "under-the-last-sheet", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "roof" ] } ] } },
+      { "note": "She doesn't answer. She takes a photograph of somebody out of its frame. After the ending the stage has no roof, and it's raining on it. Over the middle hangs a frame, with a slip of paper in it, in two halves.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "lid" ] } ] } },
+      { "id": "glass", "who": "miss-chau", "how": "moving", "text": "I put glass on it. It's the only dry thing in the place.", "tone": "proud of it, wet", "cue": "frame-over-the-stage", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-odds", "pay", "lid" ] } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Paid. The stools are empty. A woman goes past the counter and doesn't look at it.", "if": { "chose": [ "the-odds", "pay", "roof" ] } },
+      { "id": "getting", "who": "miss-chau", "how": "moving", "text": "I'm not getting much call for tea.", "tone": "light, untrue", "cue": "passing-by", "if": { "chose": [ "the-odds", "pay", "roof" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Not paid. All eight stools are taken. There's a cup at the end, on a red napkin. It's Friday. If the player comes late, after M19, there's no slate and no cupboard, and the slip is in a frame. The tin is on the counter with its lid on.", "if": { "late": "the-odds" } },
+      { "id": "myself", "who": "miss-chau", "how": "moving", "text": "I've given up sugar. I tore it up myself.", "tone": "brisk", "cue": "no-slate", "if": { "late": "the-odds" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "sugar", "who": "street", "how": "street", "text": "Ask her for sugar. No, ask her." },
+      { "id": "hundred", "who": "street", "how": "street", "text": "Two hundred to one? I'd want more." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "eleven", "who": "street", "how": "street", "text": "Eleven years I had in that tin.", "if": { "chose": [ "the-odds", "pay", "roof" ] } },
+      { "id": "lovely", "who": "street", "how": "street", "text": "It's a lovely roof. I can't look at it.", "if": { "chose": [ "the-odds", "pay", "roof" ] } },
+      { "id": "cupboard", "who": "street", "how": "street", "han": "鄒小姐的櫃子空了。", "text": "Miss Chau's cupboard is empty.", "if": { "chose": [ "the-odds", "pay", "lid" ] } },
+      { "id": "ironed", "who": "street", "how": "street", "text": "She paid me out, every coin. She'd ironed the paper.", "if": { "chose": [ "the-odds", "pay", "lid" ] } }
+    ] }
+  ]
+}

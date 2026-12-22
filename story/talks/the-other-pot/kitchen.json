@@ -1,0 +1,16 @@
+{
+  "id": "the-other-pot/kitchen",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Pot, The third kitchen",
+  "hears": "near",
+  "steps": [
+    { "note": "She doesn't turn round. There are two pots on the stove. The one at the back is big and black, for the staff. The one at the front is small and blue." },
+    { "id": "kitchen", "who": "bik-ha", "text": "Out. Two of salt. Out of my kitchen, whoever you are.", "tone": "not turning round" },
+    { "id": "whats", "who": "tao", "text": "What's in the blue one?", "tone": "low" },
+    { "id": "between", "who": "bik-ha", "text": "Duck. A thumb of ginger. The rest is between me and him.", "tone": "flat" },
+    { "id": "signed", "who": "bik-ha", "text": "He signed a paper about some pumps. My sister lived by the river.", "tone": "flat, stirring" },
+    { "note": "Tao looks at the ginger on the board." },
+    { "id": "orange", "who": "tao", "text": "Hers has too much of that. And orange peel.", "tone": "noticing" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,44 @@
+{
+  "quest": "he-never-used-to-write",
+  "from": "missions/side-stories.md, He Never Used to Write",
+  "scenes": [
+    { "id": "doors", "from": "Place", "hears": "near", "lines": [
+      { "id": "card", "sign": true, "han": "已安頓好，勿念。", "text": "Settled in. Don't worry about us." }
+    ] },
+    { "id": "round", "from": "The round", "hears": "near", "lines": [
+      { "note": "He doesn't run. He just doesn't stop, and he knows every short way there is. Four letterboxes, on four streets, one above another." },
+      { "id": "skylight", "who": "postman-hui", "how": "moving", "text": "Morning, broken skylight. Fourth floor front. Nothing for her, again.", "tone": "not slowing", "cue": "on-the-run" },
+      { "id": "breathe", "who": "postman-hui", "how": "moving", "text": "Second floor back, gas. You breathe very loudly, broken skylight.", "tone": "not slowing", "cue": "on-the-run" }
+    ] },
+    { "id": "writes", "from": "3b. Keep writing", "hears": "near", "lines": [
+      { "id": "third", "who": "postman-hui", "how": "moving", "text": "Third floor left. One. It's a thick one.", "tone": "brisk, false", "cue": "thick-one", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } },
+      { "id": "stairs", "who": "mrs-ko", "how": "moving", "text": "Don't come yet, Mum. The stairs would kill you.", "tone": "reading aloud", "cue": "thick-one", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } },
+      { "id": "misses", "who": "mrs-ko", "how": "moving", "text": "That means he misses me.", "tone": "sure of it", "cue": "thick-one", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } }
+    ] },
+    { "id": "long-table", "from": "The bottom", "hears": "near", "lines": [
+      { "note": "After M12, not told, they're at one table. He has forty blue envelopes in front of him, and he's reading them to her, with his finger under the words.", "if": { "all": [ { "done": "m12" }, { "chose": [ "he-never-used-to-write", "hui", "write" ] } ] } },
+      { "id": "theres", "who": "ko-son", "how": "moving", "text": "There's a bath. Mum, there isn't a bath.", "tone": "reading, then not", "cue": "reading-to-her", "if": { "all": [ { "done": "m12" }, { "chose": [ "he-never-used-to-write", "hui", "write" ] } ] } },
+      { "id": "know", "who": "mrs-ko", "how": "moving", "text": "I know. What else do you say?", "tone": "easy", "cue": "reading-to-her", "if": { "all": [ { "done": "m12" }, { "chose": [ "he-never-used-to-write", "hui", "write" ] } ] } }
+    ] },
+    { "id": "last-round", "from": "The last round", "hears": "near", "lines": [
+      { "note": "In M20, while the bottom is live on every screen, he goes up the last streets, at that same pace, with three bags. He brought them up that afternoon, before the storm doors shut. A woman is standing at her door in the dark.", "if": { "on": "m20" } },
+      { "id": "terrible", "who": "postman-hui", "how": "moving", "text": "Fourth floor front. It's from her. She's a terrible speller.", "tone": "going by", "cue": "last-streets", "if": { "on": "m20" } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Told. He's sitting on Mrs Ko's stool, with a cup, and one knee going up and down.", "if": { "chose": [ "he-never-used-to-write", "hui", "tell" ] } },
+      { "id": "strong", "who": "postman-hui", "how": "moving", "text": "Third floor left makes it too strong. I've told her.", "tone": "grumbling, happy", "cue": "passing-by", "if": { "chose": [ "he-never-used-to-write", "hui", "tell" ] } },
+      { "note": "Not told. There's nobody on the third floor. He stops at her door for as long as it takes to put a letter through a flap. He hasn't got one.", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } },
+      { "id": "third", "who": "postman-hui", "how": "moving", "text": "Third floor left. No.", "tone": "at her door, low", "cue": "passing-by", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "everyones", "who": "street", "how": "street", "text": "Settled in. Don't worry about us. Same as everyone's." },
+      { "id": "listen", "who": "street", "how": "street", "text": "Listen to her. A bath!" }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "missing", "who": "street", "how": "street", "han": "可憐，想兒子想瘋了。", "text": "Poor thing. Missing him has turned her head.", "if": { "chose": [ "he-never-used-to-write", "hui", "tell" ] } },
+      { "id": "he", "who": "street", "how": "street", "text": "He sat down. Hui. I saw it.", "if": { "chose": [ "he-never-used-to-write", "hui", "tell" ] } },
+      { "id": "suitcase", "who": "street", "how": "street", "text": "She went off with a suitcase and a saucepan.", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } },
+      { "id": "lovely", "who": "street", "how": "street", "text": "Ours came today. It's a lovely letter. I read it twice.", "if": { "chose": [ "he-never-used-to-write", "hui", "write" ] } }
+    ] }
+  ]
+}

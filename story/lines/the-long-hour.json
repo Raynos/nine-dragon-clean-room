@@ -1,0 +1,48 @@
+{
+  "quest": "the-long-hour",
+  "from": "missions/side-stories.md, The Long Hour",
+  "scenes": [
+    { "id": "strikes-eight", "from": "Inside the clock", "hears": "near", "lines": [
+      { "note": "One tooth on it is brighter than the others. It's a hand's width from Tao's face. It is shorter than its neighbours, and somebody has rounded it off, and oiled it. The clock strikes eight. The switch doesn't move. Far below, a man in a grey hat looks up from his own watch. Chu's head comes up through the floor." },
+      { "id": "please", "who": "old-chu", "how": "moving", "text": "Push her over. Now, please.", "tone": "out of breath, polite", "cue": "clock-strikes-eight" }
+    ] },
+    { "id": "pinned", "from": "4a. The new tooth", "hears": "near", "lines": [
+      { "note": "It goes in with two pins. Tao holds the wheel still, and Chu's hammer hardly makes a sound.", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "id": "sister", "who": "old-chu", "how": "moving", "text": "Sixty, and sixty. My sister won't thank me.", "tone": "rueful", "cue": "last-pin", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } }
+    ] },
+    { "id": "last-day", "from": "4a. The new tooth", "hears": "around", "lines": [
+      { "note": "He's looking at the third window. In M19 the fans have stopped, and the upper stair has to come down through the lower one's gate. It's open. A woman is standing in it with a candle, and her hand round the flame.", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "set" ] } ] } },
+      { "id": "first", "who": "candle-woman", "how": "moving", "han": "走這邊！小心第一級。", "text": "This way! Mind the first step.", "tone": "calling, kind", "cue": "at-the-gate", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "set" ] } ] } }
+    ] },
+    { "id": "as-she-is", "from": "4b. As she is", "hears": "near", "lines": [
+      { "note": "He folds the paper up again, small, and puts it back in his waistcoat.", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } },
+      { "id": "anyone", "who": "old-chu", "how": "moving", "text": "If anyone asks, she runs slow. She's old.", "tone": "shifty", "cue": "folds-the-paper", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } },
+      { "note": "In M19 the gate at the bottom is shut. Forty people from the upper stair are standing at it, in the dark, with their children. A man is on the other side, with the key in his hand.", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "left" ] } ] } },
+      { "id": "minutes", "who": "lower-gate-man", "how": "moving", "text": "Ten minutes a night. My boy worked it out.", "tone": "even, tired", "cue": "shut-gate", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "left" ] } ] } },
+      { "id": "somebody", "who": "lower-gate-man", "how": "moving", "text": "I'd have said yes, you know. If somebody had asked.", "tone": "hurt", "cue": "shut-gate", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "left" ] } ] } },
+      { "id": "asking", "who": "tao", "how": "moving", "text": "I'm asking.", "tone": "plain", "cue": "shut-gate", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "left" ] } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Set right. Chu is oiling the hinge of the clock's door.", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "id": "brother", "who": "old-chu", "how": "moving", "text": "One of the two who sewed has moved in with her brother.", "tone": "not looking up", "cue": "passing-by", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "id": "keeping", "who": "old-chu", "how": "moving", "text": "She's keeping perfect time.", "tone": "proud, a little sad", "cue": "passing-by", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "note": "Left. He's on the bottom rung of his ladder, with the door shut behind him.", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } },
+      { "id": "inside", "who": "old-chu", "how": "moving", "text": "The boy from down there wants to see inside her. I said she's locked.", "tone": "ashamed", "cue": "passing-by", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If the player comes late, the clock has stopped at five to eight, with the paper lying open on its sill.", "if": { "late": "the-long-hour" } },
+      { "id": "minutes", "who": "old-chu", "how": "moving", "text": "I took ten minutes off one stair and gave them to the other.", "tone": "confessing", "cue": "stopped-clock", "if": { "late": "the-long-hour" } },
+      { "id": "which", "who": "old-chu", "how": "moving", "text": "Which would you have given them to?", "tone": "really asking", "cue": "stopped-clock", "if": { "late": "the-long-hour" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "eight", "who": "street", "how": "street", "text": "Is it eight? Quick, get the pan on." },
+      { "id": "hours", "who": "street", "how": "street", "text": "Our hour's always short." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "stopped", "who": "street", "how": "street", "text": "She's stopped sewing. You don't hear the machine now.", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "id": "whole", "who": "street", "how": "street", "text": "He read me a whole page last night.", "if": { "chose": [ "the-long-hour", "tooth", "set" ] } },
+      { "id": "already", "who": "street", "how": "street", "han": "又停了？我才剛開火。", "text": "Off already? I'd only just lit the stove.", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } },
+      { "id": "theyve", "who": "street", "how": "street", "text": "They've got a good clock up there. It likes them.", "if": { "chose": [ "the-long-hour", "tooth", "left" ] } }
+    ] }
+  ]
+}

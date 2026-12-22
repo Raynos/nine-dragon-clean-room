@@ -1,0 +1,13 @@
+{
+  "id": "the-polite-man/paid",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Polite Man, 4b. They're calling you",
+  "hears": "near",
+  "steps": [
+    { "note": "He has to hold on to the chairs as far as the window. He counts it out, and asks for a receipt. Then he opens his case, and unfolds a different paper." },
+    { "id": "afraid", "who": "mr-suen", "text": "That was very good of you. I'm afraid I'll need the work.", "tone": "moved, and ashamed" },
+    { "id": "who", "who": "tao", "text": "Who is it?", "tone": "low" },
+    { "id": "another", "who": "mr-suen", "text": "I'd so much rather not say. You nod to one another.", "tone": "sincerely sorry" }
+  ],
+  "skip": ""
+}

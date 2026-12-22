@@ -1,0 +1,16 @@
+{
+  "id": "a-place-in-the-queue/step",
+  "kind": "side",
+  "from": "missions/side-stories.md, A Place in the Queue, The step",
+  "hears": "near",
+  "steps": [
+    { "id": "going", "who": "eldest-girl", "text": "Are you going in? Tell Dad it's gone ten.", "tone": "grown up" },
+    { "note": "Inside, Cheung is standing behind a chair he has just lost." },
+    { "id": "ahead", "who": "cheung", "text": "I was ahead at nine. Ask any of them.", "tone": "brisk, losing" },
+    { "id": "forty", "who": "cheung", "text": "It's only a bag. It's got forty-one on it, in chalk.", "tone": "making light of it" },
+    { "id": "whats", "who": "tao", "text": "What's forty-one?", "tone": "plain" },
+    { "id": "hundred", "who": "cheung", "text": "Where we wait. Forty-one's under the roof. Four hundred isn't.", "tone": "as if anyone knew" },
+    { "id": "stake", "who": "cheung", "text": "Lend me a stake. I've got the feel of him now.", "tone": "sure" }
+  ],
+  "skip": "Win back bag forty-one. Watch the boy who's dealing."
+}

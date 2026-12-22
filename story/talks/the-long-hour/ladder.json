@@ -1,0 +1,13 @@
+{
+  "id": "the-long-hour/ladder",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Long Hour, The foot of the ladder",
+  "hears": "near",
+  "steps": [
+    { "id": "changes", "who": "old-chu", "text": "She changes at eight. An hour for them, then an hour for them.", "tone": "proud of her" },
+    { "id": "auditors", "who": "old-chu", "text": "The auditor's timing her tonight. He's put two men up my ladder.", "tone": "put out" },
+    { "id": "need", "who": "tao", "text": "Does he need two?", "tone": "dry" },
+    { "id": "shell", "who": "old-chu", "text": "One's got his boot in her. She'll stop, and that's both stairs dark.", "tone": "alarmed for her" }
+  ],
+  "skip": "Get the auditor's men out of the clock before it strikes eight."
+}

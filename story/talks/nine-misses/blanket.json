@@ -1,0 +1,23 @@
+{
+  "id": "nine-misses/blanket",
+  "kind": "side",
+  "from": "missions/side-stories.md, Nine Misses, The grey blanket",
+  "hears": "near",
+  "steps": [
+    { "note": "He's sitting behind it, with his glasses in two pieces. He's an old man in a cardigan. He has a flask, and a school notebook with a pencil on a string. Ngai has come over the roofs with her rifle on her back." },
+    { "id": "which", "who": "ngais-teacher", "text": "Which way did you allow for the wind?", "tone": "a teacher" },
+    { "id": "four", "who": "ngai", "text": "Four to the left.", "tone": "like a pupil" },
+    { "id": "thats", "who": "ngais-teacher", "text": "That's very good. That's just what I'd have done.", "tone": "delighted" },
+    { "note": "He holds out the notebook. There are nine neat marks in it, and a date by each. He's never shown it to the office." },
+    { "id": "general", "who": "ngais-teacher", "text": "They pay by the head now. It was by the month, with the general.", "tone": "apologetic" },
+    { "note": "She isn't looking at him. She has the rifle in her hands, and she's looking down at the street through the sight." },
+    { "id": "choosing", "who": "ngai", "text": "There's a woman choosing a cabbage. She's put it back.", "tone": "through the sight" },
+    { "id": "somebody", "who": "ngai", "text": "Somebody comes and asks for this every week. They always will.", "tone": "through the sight" },
+    { "id": "searchlights", "who": "ngai", "text": "There's eleven searchlights over your last street. I counted.", "tone": "to Tao, not looking" },
+    { "choice": "rifle", "changes": 1, "replies": [
+        { "id": "break", "text": "Break it.", "tone": "gentle" },
+        { "id": "keep", "text": "Keep it. I'll need you.", "tone": "straight" }
+    ] }
+  ],
+  "skip": "With her rifle Ngai can cover you. She'll never sleep in one room twice."
+}

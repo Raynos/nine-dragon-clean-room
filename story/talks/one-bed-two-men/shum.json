@@ -1,0 +1,17 @@
+{
+  "id": "one-bed-two-men/shum",
+  "kind": "side",
+  "from": "missions/side-stories.md, One Bed, Two Men, The warm seat",
+  "hears": "near",
+  "steps": [
+    { "note": "The clock goes round to nine. Shum gets up. Kau sits down. Neither looks at the other. On the arm of the bench there is half a biscuit on a piece of paper. Kau eats it. Shum has gone to the end of a table, with his hands round an empty cup." },
+    { "id": "somebody", "who": "shum", "text": "I'm sorry to ask. Could you look for somebody? I don't know his name.", "tone": "shy" },
+    { "id": "look", "who": "tao", "text": "What does he look like?", "tone": "plain" },
+    { "id": "never", "who": "shum", "text": "I never saw him. We had the same bed, nine years.", "tone": "as if it were usual" },
+    { "id": "morning", "who": "shum", "text": "I had it from eight in the morning. He had it from eight at night.", "tone": "exact" },
+    { "id": "peppermint", "who": "shum", "text": "He folded the blanket in three. There was peppermint on the pillow.", "tone": "fond of it" },
+    { "id": "youve", "who": "tao", "text": "You've got your own bed now.", "tone": "plain" },
+    { "id": "good", "who": "shum", "text": "Oh, it's a very good one. It's cold when I get in.", "tone": "polite, not complaining" }
+  ],
+  "skip": "Find a man who folds his blanket in three and smells of peppermint."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "the-windows-still-dark/fourth",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Windows Still Dark, The fourth",
+  "hears": "near",
+  "steps": [
+    { "note": "It's nearly at the rim. Mr Chiu has the key. It's one room, with a bed, a book, and thirty-one older books on a shelf. Two cups are on the sill. It's almost dark. He doesn't do anything about it." },
+    { "id": "every", "who": "mr-chiu", "text": "I know what every lamp on this stair cost.", "tone": "mild" },
+    { "id": "stairs", "who": "mr-chiu", "text": "I shut off a house once. The number was right. The stair's fan was on it.", "tone": "low" },
+    { "id": "something", "who": "mr-chiu", "text": "So I started calling it something else.", "tone": "low" },
+    { "note": "His hand has gone out to the switch, and stopped." },
+    { "choice": "window", "changes": 1, "replies": [
+        { "id": "on", "text": "I'll do it.", "tone": "kind" },
+        { "id": "dark", "text": "Move over.", "tone": "easy" }
+    ] }
+  ],
+  "skip": "The fourth window is Mr Chiu's own. He has never switched it on."
+}

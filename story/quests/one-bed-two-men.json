@@ -1,0 +1,24 @@
+{
+  "id": "one-bed-two-men", "kind": "side", "name": "One Bed, Two Men", "level": 12, "place": "wheel-bench",
+  "opens": { "done": "m12" }, "until": { "past": [ "m19", "valves" ] },
+  "steps": [
+    { "id": "shum", "text": "Talk to the man at the end of the table", "goal": { "do": "talk", "to": "shum-table", "talk": "one-bed-two-men/shum" }, "from": "The warm seat" },
+    { "id": "bunks", "text": "Look at the bunks. A blanket in three, and peppermint", "goal": { "do": "look", "at": "three-folds-bunk" }, "from": "The warm seat" },
+    { "id": "kau", "text": "", "goal": { "do": "talk", "to": "kau-bunk", "talk": "one-bed-two-men/kau" }, "shown": false, "from": "The warm seat" },
+    { "id": "men", "text": "Go back to Shum", "goal": { "do": "choose", "at": "shum-table", "talk": "one-bed-two-men/table", "options": [ { "id": "told", "text": "He's sitting in your seat." }, { "id": "not-found", "text": "No. I never found him." } ] }, "from": "Three bunks" },
+    { "id": "told", "text": "", "goal": { "do": "talk", "to": "kau-bench", "talk": "one-bed-two-men/told" }, "shown": false, "only": { "chose": [ "one-bed-two-men", "men", "told" ] }, "from": "Three bunks" },
+    { "id": "not-found", "text": "", "goal": { "do": "talk", "to": "shum-table", "talk": "one-bed-two-men/not-found" }, "shown": false, "only": { "chose": [ "one-bed-two-men", "men", "not-found" ] }, "from": "Three bunks" }
+  ],
+  "street": [
+    { "at": "bunk-rows", "looks": [
+      { "when": { "chose": [ "one-bed-two-men", "men", "told" ] }, "shows": [ "two-tins-one-shelf", "bed-with-its-paper-band" ] },
+      { "when": { "chose": [ "one-bed-two-men", "men", "not-found" ] }, "shows": [ "bed-with-its-paper-band", "half-a-biscuit" ] },
+      { "when": { "not": { "done": "one-bed-two-men" } }, "shows": [ "bed-with-its-paper-band" ] }
+    ] },
+    { "at": "lower-front-doors", "looks": [
+      { "when": { "all": [ { "done": "m19" }, { "any": [ { "late": "one-bed-two-men" }, { "chose": [ "one-bed-two-men", "men", "told" ] } ] } ] }, "shows": [ "one-door-two-names" ] },
+      { "when": { "all": [ { "done": "m19" }, { "chose": [ "one-bed-two-men", "men", "not-found" ] } ] }, "shows": [ "two-doors-one-name-each" ] }
+    ] }
+  ],
+  "pays": "own-bunk"
+}

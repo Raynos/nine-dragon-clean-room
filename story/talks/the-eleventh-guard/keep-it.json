@@ -1,0 +1,11 @@
+{
+  "id": "the-eleventh-guard/keep-it",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Eleventh Guard, 4b. The lace",
+  "hears": "near",
+  "steps": [
+    { "note": "At two there's a woman on the back stair, tying up a mattress. A small girl is sitting on a suitcase. Cheuk holds out his hand for the jacket, and folds it, and gives it back." },
+    { "id": "return", "who": "cheuk", "text": "Book says I return it clean. You'd better keep it.", "tone": "even, folding it" }
+  ],
+  "skip": ""
+}

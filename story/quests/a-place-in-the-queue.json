@@ -1,0 +1,31 @@
+{
+  "id": "a-place-in-the-queue", "kind": "side", "name": "A Place in the Queue", "level": 3, "place": "rice-shop-cards",
+  "opens": { "done": "m3" }, "until": { "done": "m9" },
+  "steps": [
+    { "id": "step", "text": "Go into the card room behind the rice shop", "goal": { "do": "talk", "to": "rice-shop-table", "talk": "a-place-in-the-queue/step" }, "from": "The step" },
+    { "id": "hands", "text": "Play three hands with the boy who has the bag", "goal": { "do": "play", "what": "three-hands-of-cards" }, "from": "The step" },
+    { "id": "caught", "text": "", "goal": { "do": "talk", "to": "rice-shop-table", "talk": "a-place-in-the-queue/caught" }, "shown": false, "from": "The step" },
+    { "id": "stairs", "text": "Get the bag down the stairs", "goal": { "do": "beat", "foes": "card-room-backers" }, "from": "Three hands" },
+    { "id": "bag", "text": "", "goal": { "do": "choose", "at": "rice-shop-step", "talk": "a-place-in-the-queue/bag", "options": [ { "id": "cheung", "text": "It goes back to Cheung." }, { "id": "nam", "text": "Nam won it." } ] }, "shown": false, "from": "Three hands" }
+  ],
+  "street": [
+    { "at": "queue-front", "looks": [
+      { "when": { "done": "m9" }, "shows": [] },
+      { "when": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] }, "shows": [ "three-girls-on-bag-41" ] },
+      { "when": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] }, "shows": [ "nam-on-bag-41" ] }
+    ] },
+    { "at": "queue-wet-end", "looks": [
+      { "when": { "done": "m9" }, "shows": [] },
+      { "when": { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] }, "shows": [ "nam-under-his-bag" ] },
+      { "when": { "chose": [ "a-place-in-the-queue", "bag", "nam" ] }, "shows": [ "cheung-holds-the-coat" ] }
+    ] },
+    { "at": "egg-square", "looks": [
+      { "when": { "all": [ { "done": "m13" }, { "chose": [ "a-place-in-the-queue", "bag", "cheung" ] } ] }, "shows": [ "nam-with-an-egg" ] },
+      { "when": { "all": [ { "done": "m13" }, { "chose": [ "a-place-in-the-queue", "bag", "nam" ] } ] }, "shows": [ "cheung-with-an-egg" ] }
+    ] },
+    { "at": "station-long-tables", "looks": [
+      { "when": { "all": [ { "done": "m12" }, { "late": "a-place-in-the-queue" } ] }, "shows": [ "cheung-and-three-girls" ] }
+    ] }
+  ],
+  "pays": "marked-cards"
+}

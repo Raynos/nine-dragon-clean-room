@@ -1,0 +1,16 @@
+{
+  "id": "one-bed-two-men/table",
+  "kind": "side",
+  "from": "missions/side-stories.md, One Bed, Two Men, The end of the table",
+  "hears": "near",
+  "steps": [
+    { "note": "Shum has washed his cup and is still holding it. Behind him, three metres away, Kau is back on the bench." },
+    { "id": "place", "who": "shum", "text": "It's a big place. I'm sorry to have sent you round it.", "tone": "sorry" },
+    { "id": "find", "who": "shum", "text": "Did you find him?", "tone": "trying not to hope" },
+    { "choice": "men", "changes": 1, "replies": [
+        { "id": "told", "text": "He's sitting in your seat.", "tone": "quiet" },
+        { "id": "not-found", "text": "No. I never found him.", "tone": "steady" }
+    ] }
+  ],
+  "skip": ""
+}

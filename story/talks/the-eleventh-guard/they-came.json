@@ -1,0 +1,12 @@
+{
+  "id": "the-eleventh-guard/they-came",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Eleventh Guard, 4a. Go back",
+  "hears": "near",
+  "steps": [
+    { "note": "The pram goes up the wall empty. At two Cheuk is waiting on the back stair, with his boots already on." },
+    { "id": "anybody", "who": "cheuk", "text": "Anybody?", "tone": "careful" },
+    { "id": "came", "who": "tao", "text": "They came.", "tone": "plain" }
+  ],
+  "skip": ""
+}

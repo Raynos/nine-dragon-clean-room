@@ -1,0 +1,16 @@
+{
+  "id": "seven-doors/ask",
+  "kind": "side",
+  "from": "missions/side-stories.md, Seven Doors, The gallery",
+  "hears": "near",
+  "steps": [
+    { "note": "In the first gap a man in a vest is asleep on the chair, with his arms folded. Two children step over him to get in." },
+    { "id": "thats", "who": "gallery-neighbour", "text": "Mind the chair. That's my front door.", "tone": "brisk" },
+    { "id": "wheres", "who": "tao", "text": "Where's the real one?", "tone": "curious" },
+    { "id": "unscrews", "who": "gallery-neighbour", "text": "Tung unscrews it when you're late. He keeps the screws, too.", "tone": "as if from a list" },
+    { "id": "seven", "who": "gallery-neighbour", "text": "Seven homes, seven doors. We take turns to sit up.", "tone": "tired, still brisk" },
+    { "id": "which", "who": "tao", "text": "Which way did he go?", "tone": "ready" },
+    { "id": "mines", "who": "gallery-neighbour", "text": "Up. They can't have got far. Mine's teak.", "tone": "pointing, proud of the door" }
+  ],
+  "skip": "Tung's men are on the stair with seven front doors. Get them back."
+}

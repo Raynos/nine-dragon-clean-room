@@ -1,0 +1,11 @@
+{
+  "id": "the-wrong-hand/right",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wrong Hand, 4b. Right hand",
+  "hears": "near",
+  "steps": [
+    { "note": "They go on until they can't see. By the end the wooden sword is quiet, and he isn't looking at his hand. He's looking past Tao, at a place on the wall, the way the seniors do." },
+    { "id": "shant", "who": "jun", "text": "Thank you. I shan't come again.", "tone": "formal, past him" }
+  ],
+  "skip": ""
+}

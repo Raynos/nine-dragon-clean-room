@@ -1,0 +1,13 @@
+{
+  "id": "the-windows-still-dark/drawer",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Windows Still Dark, Three doors",
+  "hears": "near",
+  "steps": [
+    { "note": "The first is at the bottom. An old woman is sitting by a candle, with her hand over a light switch, to keep it off." },
+    { "id": "bill", "who": "drawer-woman", "text": "And when does the bill come?", "tone": "suspicious" },
+    { "id": "doesnt", "who": "tao", "text": "It doesn't.", "tone": "plain" },
+    { "id": "thats", "who": "drawer-woman", "text": "That's what it says on it. That's how it starts.", "tone": "she has heard that before" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,22 @@
+{
+  "id": "what-a-hat-is-for/sack",
+  "kind": "side",
+  "from": "missions/side-stories.md, What a Hat Is For, The sack",
+  "hears": "near",
+  "steps": [
+    { "note": "He's sitting on a ridge with his arms round it." },
+    { "id": "havent", "who": "tak", "text": "That's Miss Lei's clock. The pan's number four's. I haven't mixed them up.", "tone": "exact" },
+    { "id": "doorman", "who": "tak", "text": "Your doorman clicked me. On the stair, the night it came down.", "tone": "working himself up to it" },
+    { "id": "number", "who": "tao", "text": "What number?", "tone": "low" },
+    { "id": "hundred", "who": "tak", "text": "Four hundred and eight.", "tone": "exact" },
+    { "note": "Tao looks at the hat. It has plaster dust in the band. The cut is an old one." },
+    { "id": "slippers", "who": "tak", "text": "They gave me a bed. It had a man's name on it. He'd left his slippers.", "tone": "ashamed" },
+    { "id": "came", "who": "tak", "text": "I came out with this. This is what I came out with.", "tone": "stubborn" },
+    { "note": "Down in the street the one with the two children has got to the end. She has turned round, and is starting back up the other side." },
+    { "choice": "tak", "changes": 1, "replies": [
+        { "id": "take", "text": "Take it off. Down there.", "tone": "not unkind" },
+        { "id": "keep", "text": "Keep it. Take those back.", "tone": "low" }
+    ] }
+  ],
+  "skip": "Tak is one of the 611. The hat's all he has. No door will open."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "the-windows-still-dark/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Windows Still Dark, The landing",
+  "hears": "near",
+  "steps": [
+    { "note": "After M9. It's another stair. Five men have been sent for the book, and they've got it by one corner. He's got it by the other. When it's over he counts the pages. His lip is bleeding down his collar." },
+    { "id": "five", "who": "mr-chiu", "text": "Five of them. Call it two.", "tone": "mild, bleeding" },
+    { "id": "let", "who": "tao", "text": "Let me see that.", "tone": "worried" },
+    { "id": "nothing", "who": "mr-chiu", "text": "Call it nothing.", "tone": "mild" }
+  ],
+  "skip": "Mr Chiu writes every meter low. The company has found out. His book is safe."
+}

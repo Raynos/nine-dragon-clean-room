@@ -1,0 +1,36 @@
+{
+  "quest": "one-bed-two-men",
+  "from": "missions/side-stories.md, One Bed, Two Men",
+  "scenes": [
+    { "id": "bench", "from": "The warm seat", "hears": "near", "lines": [
+      { "note": "Shum is on the bench. Kau is standing in front of him, looking at the clock. Captions, as the player comes near:" },
+      { "id": "night", "who": "kau", "how": "moving", "text": "You were in it last night.", "tone": "grumbling", "cue": "coming-near" },
+      { "id": "sorry", "who": "shum", "how": "moving", "text": "Only till nine. Sorry. It isn't nine.", "tone": "sorry", "cue": "coming-near" },
+      { "id": "clocks", "who": "kau", "how": "moving", "text": "That clock's slow.", "tone": "sure of it", "cue": "coming-near" }
+    ] },
+    { "id": "bunks", "from": "Three bunks", "hears": "near", "lines": [
+      { "note": "- The first. The folds are as sharp as paper. Under the pillow is a guard's cap, pushed well down. It smells of boot polish. - The second. Peppermint, a lot of it. There's a bag of sweets inside the blanket, and a small hand comes down from the bunk above and takes it away. - The third. A flat tin of hair oil. On the shelf is a clean saucer with nothing on it. The bed is quite smooth. The paper band the station puts on a new blanket hasn't been broken." },
+      { "id": "wont", "who": "bunk-woman", "how": "moving", "text": "He won't get in it. He says it's damp.", "tone": "matter of fact", "cue": "looks-at-the-third" },
+      { "id": "isnt", "who": "bunk-woman", "how": "moving", "text": "It isn't damp.", "tone": "the same", "cue": "looks-at-the-third" }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If they were told, it's eight in the morning by the bunks. Kau is sitting on the edge of the bed, putting on his shoes. Shum is waiting with a towel.", "if": { "chose": [ "one-bed-two-men", "men", "told" ] } },
+      { "id": "snores", "who": "kau", "how": "moving", "text": "He snores. Nine years, and nobody told me.", "tone": "wondering at it", "cue": "eight-in-the-morning", "if": { "chose": [ "one-bed-two-men", "men", "told" ] } },
+      { "note": "Shum gets in where Kau got out. He's asleep before Kau has tied the second lace. If they weren't, Shum is at the end of the table.", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } },
+      { "id": "peppermint", "who": "shum", "how": "moving", "text": "Sorry. If you do hear of anyone. Peppermint.", "tone": "sorry to trouble him", "cue": "passing-by", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } },
+      { "note": "And Kau is on the bench:", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } },
+      { "id": "somebody", "who": "kau", "how": "moving", "text": "Somebody keeps leaving biscuits here. It isn't my business who.", "tone": "puzzled, not displeased", "cue": "passing-by", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } },
+      { "id": "two-names", "sign": true, "han": "沈 裘", "text": "Shum. Kau.", "if": { "done": "m19" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "theyre", "who": "street", "how": "street", "text": "They're at it again by the wheel." },
+      { "id": "oclock", "who": "street", "how": "street", "text": "Those two? Nine o'clock, every night. You can set your watch." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "whos", "who": "street", "how": "street", "text": "Who's in that bunk? It's never empty.", "if": { "chose": [ "one-bed-two-men", "men", "told" ] } },
+      { "id": "havent", "who": "street", "how": "street", "text": "I haven't heard those two argue all week. Is one of them ill?", "if": { "chose": [ "one-bed-two-men", "men", "told" ] } },
+      { "id": "nobodys", "who": "street", "how": "street", "text": "Kau says that seat's his. It's got nobody's name on it.", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } },
+      { "id": "hours", "who": "street", "how": "street", "text": "Old Shum sits up till all hours.", "if": { "chose": [ "one-bed-two-men", "men", "not-found" ] } }
+    ] }
+  ]
+}

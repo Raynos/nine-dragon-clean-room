@@ -1,0 +1,40 @@
+{
+  "quest": "what-a-hat-is-for",
+  "from": "missions/side-stories.md, What a Hat Is For",
+  "scenes": [
+    { "id": "knock", "from": "One sound", "hears": "near", "lines": [
+      { "note": "There's nothing to look at. A tap. A stove going cold. The street outside, not talking. The player's thumb is on one button, and there are sounds that aren't it: a cat, a gutter, a neighbour's cough. Then: Three knocks. Quite polite." },
+      { "id": "anyone", "who": "tak", "how": "moving", "text": "Is anyone at home? I've got the hat.", "tone": "through the door, polite", "cue": "third-knock" }
+    ] },
+    { "id": "name-first", "from": "4a. Down there", "hears": "around", "lines": [
+      { "note": "She takes the hat from him, and looks at the cut, and hangs it on a nail. It's somebody else's nail. What changes. Within the hour there's a hat on every door. The one with the children knocks at the first.", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } },
+      { "id": "first", "who": "behind-a-door", "how": "shout", "han": "誰啊？先報名字！", "text": "Who is it? Say your name first!", "tone": "suspicious", "cue": "knocks-at-the-first", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } }
+    ] },
+    { "id": "keeps", "from": "4b. Keep it", "hears": "near", "lines": [
+      { "note": "He looks at Tao for a moment. He's gone, with the sack. Ten minutes later there are only nine nails without a complaint, and then ten homes have been robbed.", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "id": "blankets", "who": "step-woman", "how": "moving", "text": "You sat in there all that time, and he had my blankets.", "tone": "reproachful", "cue": "ten-minutes-later", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "note": "When the storm breaks there's a knock at every door on the street. He's wet through. He has the sack, and a pile of blankets up to his chin.", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "id": "number", "who": "tak", "how": "moving", "text": "Number four. That's yours, and that's your pan. It's dry in the middle.", "tone": "out of breath, exact", "cue": "storm-breaks", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "id": "goodnight", "who": "step-woman", "how": "moving", "text": "Goodnight, Tak.", "tone": "as to everyone", "cue": "storm-breaks", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "In the street. He's mending a step, with nothing on his head.", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } },
+      { "id": "theres", "who": "tak", "how": "moving", "text": "She's put a nail in for me. By her door. There's nothing on it yet.", "tone": "shy, pleased", "cue": "passing-by", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } },
+      { "note": "Kept. He's going up the street, in the hat, with a kettle in each hand.", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "id": "handles", "who": "tak", "how": "moving", "text": "That's number two's. That's Miss Lei's. I said I'd do the handles.", "tone": "busy", "cue": "passing-by", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "asked", "who": "street", "how": "street", "text": "I don't want to be asked in. I don't want to ask." },
+      { "id": "take", "who": "street", "how": "street", "han": "帽子收起來。", "text": "Take the hat in." }
+    ] },
+    { "id": "street-hat", "from": "", "hears": "near", "lines": [
+
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "never", "who": "street", "how": "street", "text": "I ask who it is now. I never used to.", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } },
+      { "id": "didnt", "who": "street", "how": "street", "text": "He stood there. He didn't run.", "if": { "chose": [ "what-a-hat-is-for", "tak", "take" ] } },
+      { "id": "came", "who": "street", "how": "street", "text": "It came back dry. Out of that!", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } },
+      { "id": "goodnight", "who": "street", "how": "street", "text": "She says goodnight to him and all.", "if": { "chose": [ "what-a-hat-is-for", "tak", "keep" ] } }
+    ] }
+  ]
+}

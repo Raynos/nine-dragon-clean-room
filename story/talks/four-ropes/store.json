@@ -1,0 +1,14 @@
+{
+  "id": "four-ropes/store",
+  "kind": "side",
+  "from": "missions/side-stories.md, Four Ropes, The rope store",
+  "hears": "near",
+  "steps": [
+    { "id": "morning", "who": "wings-wife", "text": "He taught our boy to shave this morning. He's six.", "tone": "smiling at it, uneasy" },
+    { "id": "tonight", "who": "wings-wife", "text": "That's three men since spring, and every rope cut. He's on tonight.", "tone": "low" },
+    { "id": "finds", "who": "tao", "text": "Who finds them?", "tone": "listening" },
+    { "id": "theyre", "who": "wings-wife", "text": "The ropes? The crew do. They're always so quick.", "tone": "grateful to them" },
+    { "id": "before", "who": "wings-wife", "text": "He ate both his eggs. He never eats before a climb.", "tone": "puzzled" }
+  ],
+  "skip": "Three riggers' ropes were cut. Wing's climbing tonight. Go up after him."
+}

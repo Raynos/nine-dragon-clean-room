@@ -1,0 +1,12 @@
+{
+  "id": "twelve-a-minute/open",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, 4a. Open the door",
+  "hears": "near",
+  "steps": [
+    { "note": "He's in his vest, with his shoes in his hand. There are five more people behind him on the stair. Nobody comes in." },
+    { "id": "twelve", "who": "mrs-tam", "text": "He has to have twelve a minute.", "tone": "testing him" },
+    { "id": "listened", "who": "man-downstairs", "text": "I know. I've listened to it for six years.", "tone": "simply" }
+  ],
+  "skip": ""
+}

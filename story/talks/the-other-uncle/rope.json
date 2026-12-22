@@ -1,0 +1,10 @@
+{
+  "id": "the-other-uncle/rope",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Uncle, The rope",
+  "hears": "near",
+  "steps": [
+    { "id": "noodles", "who": "mr-tai", "text": "I only do the wave. I do it for noodles. Ask anybody.", "tone": "pleading" }
+  ],
+  "skip": "It's Mr Tai, who does the wave. Get him through. Don't hurt anyone."
+}

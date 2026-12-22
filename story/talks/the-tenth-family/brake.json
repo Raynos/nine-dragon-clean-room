@@ -1,0 +1,21 @@
+{
+  "id": "the-tenth-family/brake",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Tenth Family, The gate house",
+  "hears": "near",
+  "steps": [
+    { "note": "The yard is quiet. Four guards are in the gate house, playing dominoes. They aren't watching the train at all. One of them looks at the clock. On the slate behind him, where the orders go, there's one thing written: 七. Seven." },
+    { "id": "theyve", "who": "tao", "text": "They've got seven on their slate.", "tone": "level" },
+    { "id": "find", "who": "madam-yim", "text": "They have to find one. Then they don't look at the rest.", "tone": "patient" },
+    { "id": "picks", "who": "tao", "text": "Who picks?", "tone": "low" },
+    { "id": "manage", "who": "madam-yim", "text": "I look for the ones who'd manage.", "tone": "without looking up" },
+    { "note": "She takes her sleeve off the book. There are thirty-one pages. On each, ten lines, and one of them is underlined with a ruler." },
+    { "id": "sevens", "who": "madam-yim", "text": "If seven's empty, they open the other nine.", "tone": "level" },
+    { "id": "another", "who": "madam-yim", "text": "That's the brake. The gate shuts for the storm. There won't be another.", "tone": "level" },
+    { "choice": "train", "changes": 1, "replies": [
+        { "id": "stop", "text": "Stop the train.", "tone": "low" },
+        { "id": "go", "text": "Let it go.", "tone": "hardly said" }
+    ] }
+  ],
+  "skip": "Nine get through because Madam Yim hands over the tenth. Stop the train, or don't."
+}

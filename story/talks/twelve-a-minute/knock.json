@@ -1,0 +1,17 @@
+{
+  "id": "twelve-a-minute/knock",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, The bag",
+  "hears": "near",
+  "steps": [
+    { "note": "Knocking. Two, and then one more. She stands up." },
+    { "id": "stopped", "who": "man-downstairs", "text": "It's stopped. Mrs Tam? It's stopped.", "tone": "anxious, through the door" },
+    { "note": "She doesn't move. She's looking at Tao, because he has the bag, and she can't send him to the door." },
+    { "id": "tell", "who": "mrs-tam", "text": "Tell him it's the plug.", "tone": "low, to Tao" },
+    { "choice": "door", "changes": 1, "replies": [
+        { "id": "open", "text": "Open the door.", "tone": "gentle" },
+        { "id": "shut", "text": "Leave it shut. I'll ask the clinic.", "tone": "low" }
+    ] }
+  ],
+  "skip": ""
+}

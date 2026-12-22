@@ -1,0 +1,18 @@
+{
+  "id": "twelve-a-minute/flat",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, The flat",
+  "hears": "near",
+  "steps": [
+    { "note": "One room. A bed by the window, with a boy sitting up in it, and a tube from his collar to a machine as big as a stove. It thumps, waits, and hisses. The switch has been taped down. On the wall over it is a pencil mark for every day it has run." },
+    { "id": "tell", "who": "mrs-tam", "text": "No. You can tell them it's no.", "tone": "shut, before he can ask" },
+    { "note": "The player can look at the machine, or at the boy. Tao says nothing." },
+    { "id": "long", "who": "mrs-tam", "text": "How long will it be off?", "tone": "flat" },
+    { "id": "know", "who": "tao", "text": "I don't know.", "tone": "honest" },
+    { "id": "minutes", "who": "mrs-tam", "text": "I can do it by hand. I can do twenty minutes.", "tone": "exact, proud of nothing" },
+    { "id": "hundred", "who": "hin", "text": "Two hundred … and forty. Then her arms go.", "tone": "between two breaths" },
+    { "id": "doesnt", "who": "mrs-tam", "text": "He doesn't need to know that, Hin.", "tone": "sharp, low" },
+    { "id": "show", "who": "tao", "text": "Show me how.", "tone": "low" }
+  ],
+  "skip": "Hin can't breathe without the machine. His mother can pump for twenty minutes."
+}

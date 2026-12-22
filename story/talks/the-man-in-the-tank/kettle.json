@@ -1,0 +1,14 @@
+{
+  "id": "the-man-in-the-tank/kettle",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Man in the Tank, The kettle",
+  "hears": "near",
+  "steps": [
+    { "id": "smell", "who": "kettle-woman", "text": "Smell that. Don't drink it.", "tone": "disgusted" },
+    { "id": "itll", "who": "kam", "text": "It'll be a rat, sir. I'll see to it. You get on.", "tone": "too quick" },
+    { "id": "seeing", "who": "kettle-woman", "text": "You were seeing to it on Monday.", "tone": "dry" },
+    { "id": "ladders", "who": "kam", "text": "The ladder's bad. I'll carry some up from the street.", "tone": "quicker still" },
+    { "id": "tastes", "who": "kettle-woman", "text": "It tastes of boots.", "tone": "flat" }
+  ],
+  "skip": "Something is in the roof tank. Go up and look."
+}

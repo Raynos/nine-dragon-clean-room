@@ -1,0 +1,41 @@
+{
+  "quest": "the-other-pot",
+  "from": "missions/side-stories.md, The Other Pot",
+  "scenes": [
+    { "id": "wrong-jars", "from": "3a. Give me a pan", "hears": "near", "lines": [
+      { "note": "No label can be read. The jars are what they are: roots, seeds, bark, things like buttons. Orange peel, dried and curled. Ginger, and then more of it. The third is the one the player has to think about. Take the lid off the black pot at the back, the one for the staff, and it's there as well: red dates. The two of them had the same mother. Wrong, and the boy tastes it, and shakes his head.", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "id": "anything", "who": "kitchen-boy", "how": "moving", "text": "That isn't anything.", "tone": "tasting, sorry", "cue": "wrong-soup", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } }
+    ] },
+    { "id": "right-jars", "from": "3a. Give me a pan", "hears": "near", "lines": [
+      { "note": "Right, and he looks at the spoon. Then he gives it to her. She puts it in her mouth. The clock over the door goes from four minutes to eight, to three.", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "id": "measure", "who": "bik-ha", "how": "moving", "text": "She never could measure.", "tone": "almost steady", "cue": "right-soup", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Cooked. The boy's on the bins, with his spoon.", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "id": "everything", "who": "kitchen-boy", "how": "moving", "text": "\"Stir it the other way.\" He had two bowls. He's signed everything.", "tone": "repeating it, happy", "cue": "passing-by", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "note": "Served. There's a black ribbon on the front door.", "if": { "chose": [ "the-other-pot", "pot", "serve" ] } },
+      { "id": "theres", "who": "kitchen-boy", "how": "moving", "text": "There's a new cook. She lets me taste all of them.", "tone": "not sure it is good news", "cue": "passing-by", "if": { "chose": [ "the-other-pot", "pot", "serve" ] } }
+    ] },
+    { "id": "platform", "from": "A week later", "hears": "near", "lines": [
+      { "note": "On the night of the storm the paper has come into force. Cooked, it's the servants' own floors that go dark, because Hau wrote the list. Served, they do as well. It's in a different hand. After the ending the first train comes up. Bik-ying gets out of it, with her ladle in her belt. Cooked. Bik-ha is on the platform, in her good hat.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-other-pot", "pot", "cook" ] } ] } },
+      { "id": "soup", "who": "bik-ying", "how": "moving", "text": "Was that my soup he gave you?", "tone": "light, not sure of her", "cue": "off-the-train", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-other-pot", "pot", "cook" ] } ] } },
+      { "id": "ginger", "who": "bik-ha", "how": "moving", "text": "Far too much ginger.", "tone": "severe, close to tears", "cue": "off-the-train", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-other-pot", "pot", "cook" ] } ] } },
+      { "note": "Served. There's nobody on it. She sits down on her bundle. A train comes in, and goes out, and another one.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-other-pot", "pot", "serve" ] } ] } },
+      { "id": "shell", "who": "bik-ying", "how": "moving", "text": "She'll have been held up. She'll be on the next.", "tone": "cheerful, watching the line", "cue": "third-train", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-other-pot", "pot", "serve" ] } ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If the player comes late, there's a ribbon on the door, and the boy is on the bins without his spoon.", "if": { "late": "the-other-pot" } },
+      { "id": "thats", "who": "kitchen-boy", "how": "moving", "text": "\"You never saw me.\" That's what she said to say.", "tone": "repeating it", "cue": "boy-on-the-bins", "if": { "late": "the-other-pot" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "tonight", "who": "street", "how": "street", "text": "He's having the duck tonight. Lucky thing." },
+      { "id": "signs", "who": "street", "how": "street", "text": "Hau? He only signs what he's given." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "bowls", "who": "street", "how": "street", "han": "老闆今天連喝兩碗。", "text": "The boss had two bowls of it today.", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "id": "thursday", "who": "street", "how": "street", "text": "One to four go dark on Thursday. That's our floors.", "if": { "chose": [ "the-other-pot", "pot", "cook" ] } },
+      { "id": "heart", "who": "street", "how": "street", "text": "His heart, they say. At table.", "if": { "chose": [ "the-other-pot", "pot", "serve" ] } },
+      { "id": "theres", "who": "street", "how": "street", "text": "There's a new man at the desk. Same pen.", "if": { "chose": [ "the-other-pot", "pot", "serve" ] } }
+    ] }
+  ]
+}

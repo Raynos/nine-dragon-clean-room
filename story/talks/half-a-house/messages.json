@@ -1,0 +1,15 @@
+{
+  "id": "half-a-house/messages",
+  "kind": "side",
+  "from": "missions/side-stories.md, Half a House, Three metres",
+  "hears": "near",
+  "steps": [
+    { "id": "lights", "who": "mrs-tong", "text": "Tell him my light's gone.", "tone": "short" },
+    { "id": "tuesday", "who": "mr-tong", "text": "Tell her I saw. On Tuesday.", "tone": "polite, past him" },
+    { "id": "candle", "who": "mrs-tong", "text": "Ask him if he's got a candle he isn't using.", "tone": "short" },
+    { "id": "second", "who": "mr-tong", "text": "Tell her second drawer. Behind the string.", "tone": "polite" },
+    { "note": "She opens her own second drawer, moves the string, and takes out a candle. She shuts the drawer again quite hard." },
+    { "id": "somebodyll", "who": "mrs-tong", "text": "Tell him the wire's down under the bridge. Somebody'll have to hold it.", "tone": "shorter" }
+  ],
+  "skip": "Join the wire under the bridge. Each of them will hold one end."
+}

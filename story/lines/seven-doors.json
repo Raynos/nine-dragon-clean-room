@@ -1,0 +1,46 @@
+{
+  "quest": "seven-doors",
+  "from": "missions/side-stories.md, Seven Doors",
+  "scenes": [
+    { "id": "stair", "from": "The stair", "hears": "around", "lines": [
+      { "note": "Six men, one door each, held by the letterbox. The street numbers are still on them. One has a child's height marked up its edge in pencil. A sword only sticks in a door. Kick it low and it tips, and there are the man's shins. A heavy blow would split it, and the first time the player winds one up there is a scream from the landing below:" },
+      { "id": "careful", "who": "woman", "how": "shout", "han": "輕一點！那是我家的門！", "text": "Careful! That's my door!", "tone": "a scream from below", "cue": "winds-up-a-heavy-blow" }
+    ] },
+    { "id": "tung", "from": "The stair", "hears": "near", "lines": [
+      { "note": "When a man goes down, his door is left standing against the wall. Hands come up the stair behind Tao and take it away. Tung is at the top, sitting on the seventh, writing in a book. He gets up when he sees there's nobody left in front of him. He holds out a jam jar full of screws." },
+      { "id": "scratched", "who": "tung", "how": "moving", "text": "You've scratched two of them. That comes off the price.", "tone": "pricing it", "cue": "nobody-left-in-front" },
+      { "id": "ones", "who": "tung", "how": "moving", "text": "And this one's no use to me. Look where the bolt is.", "tone": "puzzled by it", "cue": "nobody-left-in-front" }
+    ] },
+    { "id": "ribbon", "from": "4b. Without it", "hears": "near", "lines": [
+      { "note": "She drops the bolt in the jam jar. She takes the ribbon off a cake box, and ties one end round his wrist and one round her own. That wakes him.", "if": { "chose": [ "seven-doors", "bolt", "open" ] } },
+      { "id": "finger", "who": "miss-fu", "how": "moving", "text": "Finger there. No. On the knot.", "tone": "busy", "cue": "ties-the-ribbon", "if": { "chose": [ "seven-doors", "bolt", "open" ] } },
+      { "id": "whats", "who": "mr-fu", "how": "moving", "text": "What's this for?", "tone": "interested, awake", "cue": "ties-the-ribbon", "if": { "chose": [ "seven-doors", "bolt", "open" ] } },
+      { "id": "lost", "who": "miss-fu", "how": "moving", "text": "So I don't get lost.", "tone": "light, not looking at him", "cue": "ties-the-ribbon", "if": { "chose": [ "seven-doors", "bolt", "open" ] } }
+    ] },
+    { "id": "last-day", "from": "With the bolt / Without it", "hears": "near", "lines": [
+      { "note": "With the bolt. The landing is empty. The other six doors are standing open. Behind the last there are two knocks, a wait, and two more. The player can go by. Or he can slide the bolt. Mr Fu is on the other side, jacket buttoned, lunch tin in his hand.", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "bolted" ] } ] } },
+      { "id": "late", "who": "mr-fu", "how": "moving", "text": "Am I late?", "tone": "worried about the time", "cue": "slides-the-bolt", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "bolted" ] } ] } },
+      { "id": "keep", "who": "tao", "how": "moving", "text": "No. Keep to the wall.", "tone": "low", "cue": "slides-the-bolt", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "bolted" ] } ] } },
+      { "id": "know", "who": "mr-fu", "how": "moving", "text": "I know where the wall is, son.", "tone": "a little offended", "cue": "slides-the-bolt", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "bolted" ] } ] } },
+      { "note": "Without it. Seven homes are on the stair in the black, and none of them will take the first step down. Then somebody small goes past them with a ribbon on his wrist, and his daughter on the end of it.", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "open" ] } ] } },
+      { "id": "night", "who": "mr-fu", "how": "moving", "han": "夜班的！跟我走！", "text": "Night shift! With me!", "tone": "calling a shift, sure", "hears": "around", "cue": "seven-homes-on-the-stair", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "open" ] } ] } },
+      { "id": "steps", "who": "mr-fu", "how": "moving", "text": "Left hand on the wall. The ninth step's short.", "tone": "brisk, kind", "cue": "seven-homes-on-the-stair", "if": { "all": [ { "on": "m19" }, { "chose": [ "seven-doors", "bolt", "open" ] } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "With the bolt, Miss Fu passes him on the stair at twenty to nine, going down.", "if": { "chose": [ "seven-doors", "bolt", "bolted" ] } },
+      { "id": "supper", "who": "miss-fu", "how": "moving", "text": "He's had his supper. I can't stop.", "tone": "hurrying", "cue": "passing-by", "if": { "chose": [ "seven-doors", "bolt", "bolted" ] } },
+      { "note": "Without it, she's on the gallery in the sun, unpicking a coat for somebody else. The ribbon has been washed. It's pegged on the line.", "if": { "chose": [ "seven-doors", "bolt", "open" ] } },
+      { "id": "market", "who": "miss-fu", "how": "moving", "text": "We got as far as the fish market. He bought me a bun.", "tone": "sleepy, amused", "cue": "passing-by", "if": { "chose": [ "seven-doors", "bolt", "open" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "straight", "who": "street", "how": "street", "text": "Ask him to sit up straight. He's meant to be a door." },
+      { "id": "friday", "who": "street", "how": "street", "text": "I pay Friday. I get my door back Friday." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "thats", "who": "street", "how": "street", "text": "That's only old Fu. He knocks.", "if": { "chose": [ "seven-doors", "bolt", "bolted" ] } },
+      { "id": "quietly", "who": "street", "how": "street", "han": "小聲點，傅伯醒著。", "text": "Quietly. Old Fu's awake.", "if": { "chose": [ "seven-doors", "bolt", "bolted" ] } },
+      { "id": "morning", "who": "street", "how": "street", "text": "I met the two of them at three this morning. He said good evening.", "if": { "chose": [ "seven-doors", "bolt", "open" ] } },
+      { "id": "night", "who": "street", "how": "street", "text": "She gave up the night work. That was good money.", "if": { "chose": [ "seven-doors", "bolt", "open" ] } }
+    ] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "the-dark-tour", "kind": "side", "name": "The Dark Tour", "level": 14, "place": "sparrow-dark-stair",
+  "opens": { "done": "m13" }, "until": { "done": "m15" },
+  "steps": [
+    { "id": "cord", "text": "Follow the tour up the dark street", "goal": { "do": "go", "at": "sparrow-dark-stair" }, "from": "The red cord" },
+    { "id": "door", "text": "", "goal": { "do": "talk", "to": "grey-driver", "talk": "the-dark-tour/door" }, "shown": false, "from": "The red cord" },
+    { "id": "hunt", "text": "Hunt the guards from above, one lamp at a time", "goal": { "do": "beat", "foes": "tour-guards" }, "from": "The red cord" },
+    { "id": "visitor", "text": "", "goal": { "do": "choose", "at": "lone-visitor", "talk": "the-dark-tour/visitor", "options": [ { "id": "home", "text": "Go home, miss. It isn't safe." }, { "id": "behind", "text": "He's behind you." } ] }, "shown": false, "from": "The red cord" },
+    { "id": "found", "text": "", "goal": { "do": "talk", "to": "lone-visitor", "talk": "the-dark-tour/door-under-stair" }, "shown": false, "only": { "chose": [ "the-dark-tour", "visitor", "behind" ] }, "from": "The red cord" }
+  ],
+  "street": [
+    { "at": "sparrow-dark-stair", "looks": [
+      { "when": { "late": "the-dark-tour" }, "shows": [ "red-cord-across", "empty-steps" ] },
+      { "when": { "chose": [ "the-dark-tour", "visitor", "home" ] }, "shows": [ "two-parties", "full-bags" ] },
+      { "when": { "chose": [ "the-dark-tour", "visitor", "behind" ] }, "shows": [ "cart-with-a-bad-wheel", "no-red-cord" ] },
+      { "when": { "not": { "done": "the-dark-tour" } }, "shows": [ "red-cord", "old-people-with-bags" ] }
+    ] },
+    { "at": "rich-side-gate", "looks": [
+      { "when": { "all": [ { "done": "m15" }, { "chose": [ "the-dark-tour", "visitor", "behind" ] } ] }, "shows": [ "gate-held-open" ] },
+      { "when": { "done": "m15" }, "shows": [ "gate-locked" ] }
+    ] }
+  ],
+  "pays": "grey-hood"
+}

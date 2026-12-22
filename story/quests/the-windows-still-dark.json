@@ -1,0 +1,29 @@
+{
+  "id": "the-windows-still-dark", "kind": "side", "name": "The Windows Still Dark", "level": 3, "place": "meter-stair",
+  "opens": { "done": "m2" }, "until": "never",
+  "steps": [
+    { "id": "rail", "text": "Get the meter reader away from the rail", "goal": { "do": "beat", "foes": "rail-crowd" }, "from": "The rail" },
+    { "id": "columns", "text": "", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/columns" }, "shown": false, "from": "The rail" },
+    { "id": "book", "text": "Keep his book out of their hands", "goal": { "do": "beat", "foes": "book-takers" }, "waits": { "done": "m9" }, "from": "The landing" },
+    { "id": "landing", "text": "", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/landing" }, "shown": false, "from": "The landing" },
+    { "id": "round", "text": "Go on the round with Mr Chiu", "goal": { "do": "talk", "to": "mr-chiu", "talk": "the-windows-still-dark/round" }, "waits": { "done": "m20" }, "from": "Three doors" },
+    { "id": "doors", "text": "Knock at three doors. Find out what each one needs", "goal": { "do": "play", "what": "three-front-doors" }, "from": "Three doors" },
+    { "id": "drawer", "text": "", "goal": { "do": "talk", "to": "drawer-woman", "talk": "the-windows-still-dark/drawer" }, "shown": false, "from": "Three doors" },
+    { "id": "own", "text": "Go up to Mr Chiu's own window", "goal": { "do": "go", "at": "chiu-own-room" }, "from": "The fourth" },
+    { "id": "window", "text": "", "goal": { "do": "choose", "at": "chiu-own-room", "talk": "the-windows-still-dark/fourth", "options": [ { "id": "on", "text": "I'll do it." }, { "id": "dark", "text": "Move over." } ] }, "shown": false, "from": "The fourth" }
+  ],
+  "street": [
+    { "at": "meter-stair", "looks": [
+      { "when": { "past": [ "the-windows-still-dark", "landing" ] }, "shows": [ "chiu-lip-healed" ] },
+      { "when": { "past": [ "the-windows-still-dark", "columns" ] }, "shows": [ "chiu-on-his-round" ] }
+    ] },
+    { "at": "chiu-own-window", "looks": [
+      { "when": { "chose": [ "the-windows-still-dark", "window", "on" ] }, "shows": [ "window-lit" ] },
+      { "when": { "chose": [ "the-windows-still-dark", "window", "dark" ] }, "shows": [ "window-dark", "two-cups" ] }
+    ] },
+    { "at": "three-dark-windows", "looks": [
+      { "when": { "past": [ "the-windows-still-dark", "doors" ] }, "shows": [ "three-windows-lit" ] }
+    ] }
+  ],
+  "pays": "all-homes-map"
+}

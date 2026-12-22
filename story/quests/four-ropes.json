@@ -1,0 +1,24 @@
+{
+  "id": "four-ropes", "kind": "side", "name": "Four Ropes", "level": 14, "place": "rope-store",
+  "opens": { "done": "m13" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "store", "text": "Ask Wing's wife about the cut ropes", "goal": { "do": "talk", "to": "wings-wife", "talk": "four-ropes/store" }, "from": "The rope store" },
+    { "id": "climb", "text": "Climb the outside after Wing", "goal": { "do": "go", "at": "riggers-ledge" }, "from": "The rope store" },
+    { "id": "wing", "text": "", "goal": { "do": "choose", "at": "riggers-ledge", "talk": "four-ropes/ledge", "options": [ { "id": "down", "text": "Come down. I'll tell them why." }, { "id": "fall", "text": "Cut it. I'll be underneath." } ] }, "shown": false, "from": "The rope store" },
+    { "id": "catch", "text": "Catch Wing", "goal": { "do": "play", "what": "one-long-catch" }, "only": { "chose": [ "four-ropes", "wing", "fall" ] }, "from": "4b. Underneath" }
+  ],
+  "street": [
+    { "at": "rope-store", "looks": [
+      { "when": { "late": "four-ropes" }, "shows": [ "four-names" ] },
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "down" ] } ] }, "shows": [ "painted-board", "widows-test-knots" ] },
+      { "when": { "chose": [ "four-ropes", "wing", "down" ] }, "shows": [ "three-names", "kettles-and-bedding" ] },
+      { "when": { "chose": [ "four-ropes", "wing", "fall" ] }, "shows": [ "four-names" ] },
+      { "when": { "not": { "done": "four-ropes" } }, "shows": [ "three-names" ] }
+    ] },
+    { "at": "ninth-floor-window", "looks": [
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "fall" ] } ] }, "shows": [ "wing-at-the-door" ] },
+      { "when": { "chose": [ "four-ropes", "wing", "fall" ] }, "shows": [ "boy-at-the-window", "window-cleaned-twice" ] }
+    ] }
+  ],
+  "pays": "riggers-gloves"
+}

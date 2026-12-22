@@ -1,0 +1,14 @@
+{
+  "id": "four-families-one-grandmother/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, Four Families, One Grandmother, The landing",
+  "hears": "near",
+  "steps": [
+    { "id": "grandmothers", "who": "mother-of-five", "text": "Rooms go by headcount. A grandmother's worth a window.", "tone": "in a hurry" },
+    { "id": "doing", "who": "mother-of-five", "text": "He's doing all four of us today, and we've got one.", "tone": "counting" },
+    { "id": "round", "who": "mrs-kwong", "text": "You. Turn round. Bend your knees.", "tone": "an order" },
+    { "id": "grandmother", "who": "tao", "text": "Whose grandmother are you?", "tone": "mild" },
+    { "id": "everybodys", "who": "mrs-kwong", "text": "Everybody's, till four. Not that shoulder. The other one.", "tone": "settling in" }
+  ],
+  "skip": "Get Mrs Kwong to each flat before the inspector. Go by the roofs."
+}

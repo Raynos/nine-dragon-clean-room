@@ -1,0 +1,48 @@
+{
+  "quest": "the-man-in-the-tank",
+  "from": "missions/side-stories.md, The Man in the Tank",
+  "scenes": [
+    { "id": "tank", "from": "The tank", "hears": "near", "lines": [
+      { "note": "A lamp shines down through the hatch. Three guards have come for the same page. They drop into the water. In it nobody is quick. A swing drags, a kick makes a wave, and a man who goes over takes his time getting up. The wave tells the player who is moving, before he can see." },
+      { "id": "give", "who": "guard", "how": "shout", "han": "鞋子給我！", "text": "Give me the shoe!", "tone": "shouting, wet", "cue": "drops-into-the-water" }
+    ] },
+    { "id": "roof", "from": "The tank", "hears": "near", "lines": [
+      { "note": "Afterwards the stair stands on the roof, with a blanket. Kam has brought it. He is at the back." },
+      { "id": "meter", "who": "kettle-woman", "how": "moving", "text": "He read our meter in March. He had a cold.", "tone": "low", "cue": "the-blanket" },
+      { "id": "everyones", "who": "kam", "how": "moving", "text": "I'll bring everyone's water up. Till it's clean. I don't mind.", "tone": "from the back, eager", "cue": "the-blanket" }
+    ] },
+    { "id": "register", "from": "The register", "hears": "near", "lines": [
+      { "note": "After M13. The station keeps a book of everyone who has come down. A clerk runs a finger along a line of it." },
+      { "id": "theres", "who": "register-clerk", "how": "moving", "text": "Kam. A wife and two boys. They ask if there's a fourth.", "tone": "reading, kind", "cue": "finger-on-the-line" }
+    ] },
+    { "id": "told", "from": "5a. The third floor", "hears": "near", "lines": [
+      { "note": "She puts the cup down. Kam reaches the landing. He looks at her, and at Tao, and at her door, which she has shut.", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "id": "leave", "who": "kam", "how": "moving", "text": "I'll leave yours here, then.", "tone": "carefully ordinary", "cue": "her-shut-door", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "note": "What changes. By morning nobody is on the third floor. Two buckets stand upside down on the landing, washed. At the bottom, on your next visit, there's a long table with four bowls at the end of it. Three people are eating.", "if": { "all": [ { "chose": [ "the-man-in-the-tank", "stair", "told" ] }, { "done": "m13" } ] } },
+      { "id": "thats", "who": "kam-boy", "how": "moving", "text": "You can't sit there. That's Dad's.", "tone": "guarding it", "cue": "four-bowls", "if": { "all": [ { "chose": [ "the-man-in-the-tank", "stair", "told" ] }, { "done": "m13" } ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Told. The woman with the kettle is going down for water, a step at a time.", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "id": "buckets", "who": "kettle-woman", "how": "moving", "text": "We all fetch our own. His buckets are still there.", "tone": "flat", "cue": "passing-by", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "note": "Not told. Kam is on the stair, going up.", "if": { "chose": [ "the-man-in-the-tank", "stair", "kept" ] } },
+      { "id": "came", "who": "tao", "how": "moving", "text": "You came back.", "tone": "surprised", "cue": "passing-by", "if": { "chose": [ "the-man-in-the-tank", "stair", "kept" ] } },
+      { "id": "floors", "who": "kam", "how": "moving", "text": "The fifth floor's out. Mind your sleeve.", "tone": "going on up", "cue": "passing-by", "if": { "chose": [ "the-man-in-the-tank", "stair", "kept" ] } }
+    ] },
+    { "id": "late", "from": "A week later", "hears": "near", "lines": [
+      { "note": "If the player comes late, the bolts are off, and the doors are open. The stair watches Kam go by with his buckets, and nobody helps him.", "if": { "late": "the-man-in-the-tank" } },
+      { "id": "buckets", "who": "kettle-woman", "how": "moving", "text": "We know. He knows we know. Two buckets a floor.", "tone": "worn out", "cue": "kam-goes-by", "if": { "late": "the-man-in-the-tank" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "twice", "who": "street", "how": "street", "text": "Boil it twice." },
+      { "id": "company", "who": "street", "how": "street", "text": "The company says it's our pipes." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "tied", "who": "street", "how": "street", "text": "Tied up in a bow. Who ties a man up in a bow?", "if": { "past": [ "the-man-in-the-tank", "tank" ] } },
+      { "id": "leave", "who": "street", "how": "street", "text": "I don't leave my door open now.", "if": { "past": [ "the-man-in-the-tank", "tank" ] } },
+      { "id": "buckets", "who": "street", "how": "street", "han": "三樓的桶子，別動。", "text": "Leave those buckets on the third floor alone.", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "id": "mothers", "who": "street", "how": "street", "text": "He did my mother's shopping for nine years.", "if": { "chose": [ "the-man-in-the-tank", "stair", "told" ] } },
+      { "id": "hed", "who": "street", "how": "street", "text": "Kam? He'd give you his arm.", "if": { "chose": [ "the-man-in-the-tank", "stair", "kept" ] } },
+      { "id": "somebody", "who": "street", "how": "street", "text": "It's somebody on that stair. I'd move.", "if": { "chose": [ "the-man-in-the-tank", "stair", "kept" ] } }
+    ] }
+  ]
+}

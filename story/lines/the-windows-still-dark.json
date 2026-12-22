@@ -1,0 +1,46 @@
+{
+  "quest": "the-windows-still-dark",
+  "from": "missions/side-stories.md, The Windows Still Dark",
+  "scenes": [
+    { "id": "rail", "from": "The rail", "hears": "around", "lines": [
+      { "note": "After M2. A crowd has a small man bent back over a stair rail. He's holding a book against his chest." },
+      { "id": "meters", "who": "man", "how": "shout", "han": "就是他抄的表！", "text": "He's the one who reads the meters!", "tone": "shouting", "cue": "over-the-rail" }
+    ] },
+    { "id": "bulb", "from": "Three doors", "hears": "near", "lines": [
+      { "note": "The player unscrews the meter from the wall, and gives it to her. She turns it over. She shuts it in a drawer, and holds the drawer shut, and tries the switch. The second is half way up. It has four people in it, and four empty sockets." },
+      { "id": "weeks", "who": "bulbs-father", "how": "moving", "text": "We sold them. We had a week's rice off those bulbs.", "tone": "plain, ashamed", "cue": "bulb-goes-in" },
+      { "note": "Bring one. There's a stall on the corner. He lifts the girl up to screw it in." },
+      { "id": "cross", "who": "bulbs-girl", "how": "moving", "text": "It's hot. Is it cross?", "tone": "a little frightened", "cue": "bulb-goes-in" }
+    ] },
+    { "id": "chair", "from": "Three doors", "hears": "near", "lines": [
+      { "note": "The third. A man with a stick has put a chair under the lamp, in the middle of the room, by itself." },
+      { "id": "first", "who": "stick-man", "how": "moving", "text": "You first. Sit there. I'll watch.", "tone": "ordering", "cue": "sits-under-it" },
+      { "note": "Sit down. Five seconds, in the light, being looked at." },
+      { "id": "is", "who": "stick-man", "how": "moving", "text": "Is that all it does?", "tone": "disappointed, and relieved", "cue": "sits-under-it" }
+    ] },
+    { "id": "on", "from": "4a. I'll do it", "hears": "near", "lines": [
+      { "note": "Click. There's not much to see. A bed, a table. He's looking at his hands, front and back. They're blue to the wrist with ink.", "if": { "chose": [ "the-windows-still-dark", "window", "on" ] } },
+      { "id": "look", "who": "mr-chiu", "how": "moving", "text": "Would you look at that.", "tone": "quiet", "cue": "looks-at-his-hands", "if": { "chose": [ "the-windows-still-dark", "window", "on" ] } }
+    ] },
+    { "id": "dark", "from": "4b. Move over", "hears": "near", "lines": [
+      { "note": "There's room for two on the bed. The tea's still warm. All the way down, from the rim to the river, the windows are on.", "if": { "chose": [ "the-windows-still-dark", "window", "dark" ] } },
+      { "id": "thousand", "who": "mr-chiu", "how": "moving", "text": "Eleven thousand and six. I'd call it all of them.", "tone": "content", "cue": "all-the-way-down", "if": { "chose": [ "the-windows-still-dark", "window", "dark" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "On. He's at his table, under the lamp, with a pencil. He's sharpened it.", "if": { "chose": [ "the-windows-still-dark", "window", "on" ] } },
+      { "id": "putting", "who": "mr-chiu", "how": "moving", "text": "I'm putting the right numbers in. Thirty-one years of them.", "tone": "brisk", "cue": "passing-by", "if": { "chose": [ "the-windows-still-dark", "window", "on" ] } },
+      { "note": "Dark. There are two cups on the sill.", "if": { "chose": [ "the-windows-still-dark", "window", "dark" ] } },
+      { "id": "eight", "who": "mr-chiu", "how": "moving", "text": "You said eight. Call it ten past.", "tone": "mild, pleased", "cue": "passing-by", "if": { "chose": [ "the-windows-still-dark", "window", "dark" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "comes", "who": "street", "how": "street", "text": "Here he comes. Smile. Then spit." },
+      { "id": "thought", "who": "street", "how": "street", "text": "He said ninety. I'd have thought more." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "chius", "who": "street", "how": "street", "han": "老趙的簿子，誰都別說。", "text": "Old Chiu's book. Not a word to anyone.", "if": { "done": "m9" } },
+      { "id": "tooth", "who": "street", "how": "street", "text": "He's got a tooth out. He says it's an old one.", "if": { "done": "m9" } },
+      { "id": "still", "who": "street", "how": "street", "text": "He still comes. He looks at it, and he says thank you.", "if": { "done": "m20" } },
+      { "id": "somebody", "who": "street", "how": "street", "text": "That top one's never lit. Somebody must live there.", "if": { "done": "m20" } }
+    ] }
+  ]
+}

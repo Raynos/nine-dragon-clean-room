@@ -1,0 +1,39 @@
+{
+  "quest": "four-ropes",
+  "from": "missions/side-stories.md, Four Ropes",
+  "scenes": [
+    { "id": "told", "from": "4a. Come down", "hears": "near", "lines": [
+      { "note": "He checks the knot, and checks it again, and they go down. By morning there are three women at the foot of the tower, with kettles and rolled bedding, and children sitting on it. One of them has a curtain over her arm.", "if": { "chose": [ "four-ropes", "wing", "down" ] } },
+      { "id": "straight", "who": "riggers-widow", "how": "moving", "text": "I'd only just got these to hang straight.", "tone": "to nobody", "cue": "foot-of-the-tower", "if": { "chose": [ "four-ropes", "wing", "down" ] } }
+    ] },
+    { "id": "fall", "from": "4b. Underneath", "hears": "around", "lines": [
+      { "note": "The player picks his own place: a rail on the dark side, where no window looks. He hangs from his hook by one arm. Then a rope goes slack, somewhere above him. One long second. The catch pulls the hook half out of the wall. They swing in under a ledge, and Wing holds on to him with his arms and his legs, like a child.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "id": "ropes", "who": "rigger", "how": "shout", "han": "繩子斷了！阿榮！", "text": "The rope's gone! Wing!", "tone": "screaming down", "cue": "rope-goes-slack", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "note": "Down in the street a door opens. They both hear her come out.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "id": "coat", "who": "wing", "how": "moving", "text": "Has she got a coat on?", "tone": "holding on, in his ear", "hears": "near", "cue": "caught", "if": { "chose": [ "four-ropes", "wing", "fall" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Stopped. He's on the wall, low down, with three people looking up at him.", "if": { "chose": [ "four-ropes", "wing", "down" ] } },
+      { "id": "morning", "who": "wing", "how": "moving", "text": "They check mine now. They don't say good morning.", "tone": "from the wall, matter of fact", "cue": "passing-by", "if": { "chose": [ "four-ropes", "wing", "down" ] } },
+      { "note": "Fallen. His wife is in a flat with a bath, on the ninth floor. She has a rubber plant and a new kettle. The boy's at the window.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "id": "theres", "who": "wings-wife", "how": "moving", "text": "There's a man who does these windows. He does ours twice.", "tone": "idly, folding something", "cue": "passing-by", "if": { "chose": [ "four-ropes", "wing", "fall" ] } }
+    ] },
+    { "id": "after-the-ending", "from": "After the ending", "hears": "near", "lines": [
+      { "id": "board", "sign": true, "han": "四人繩索。", "text": "Four Ropes", "if": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "down" ] } ] } },
+      { "note": "After the ending. Stopped: there's a painted board over the rope store: 四人繩索。 Four Ropes. The widow is leaning back on a new line, with all her weight, over nothing.", "if": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "down" ] } ] } },
+      { "id": "thatll", "who": "riggers-widow", "how": "moving", "text": "That'll do. Now you do mine.", "tone": "brisk", "cue": "tests-the-line", "if": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "down" ] } ] } },
+      { "note": "Fallen: he's on the ninth floor, in a clean shirt, with his cap in his hand. He knocks. The boy opens the door. He has soap all over his face.", "if": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "fall" ] } ] } },
+      { "id": "window", "who": "wings-boy", "how": "moving", "text": "Mum. It's the window man.", "tone": "calling back into the flat", "cue": "the-door-opens", "if": { "all": [ { "done": "m20" }, { "chose": [ "four-ropes", "wing", "fall" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "thats", "who": "street", "how": "street", "text": "That's a bad tower. I walk round it." },
+      { "id": "always", "who": "street", "how": "street", "text": "Three men, and it's always the rope." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "children", "who": "street", "how": "street", "text": "Out by Friday, all three. With the children.", "if": { "chose": [ "four-ropes", "wing", "down" ] } },
+      { "id": "themselves", "who": "street", "how": "street", "han": "自己割的？自己？", "text": "They cut them themselves? Themselves?", "if": { "chose": [ "four-ropes", "wing", "down" ] } },
+      { "id": "fourth", "who": "street", "how": "street", "text": "Fourth one. They ought to shut that tower.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "id": "company", "who": "street", "how": "street", "text": "The company did right by her, I'll say that.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } }
+    ] }
+  ]
+}

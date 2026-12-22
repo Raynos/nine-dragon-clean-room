@@ -1,0 +1,46 @@
+{
+  "quest": "the-other-uncle",
+  "from": "missions/side-stories.md, The Other Uncle",
+  "scenes": [
+    { "id": "crowd", "from": "The rope", "hears": "around", "lines": [
+      { "note": "A gold jacket, a grey wig, and forty people round it." },
+      { "id": "isnt", "who": "rope-man", "how": "shout", "han": "是他！他沒死！", "text": "It's him! He isn't dead!", "tone": "shouting", "cue": "round-the-coat" },
+      { "id": "drowned", "who": "woman", "how": "shout", "han": "他開大壩的水淹我們！", "text": "He'd have drowned the lot of us!", "tone": "shouting", "cue": "round-the-coat" }
+    ] },
+    { "id": "as-shing", "from": "3a. The voice", "hears": "around", "lines": [
+      { "note": "He puts the wig straight, and goes down two steps, and lifts one hand.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "evening", "who": "mr-tai", "how": "moving", "text": "Good evening, Mrs Pang! Is that your good coat?", "tone": "warm and quick, another man", "cue": "lifts-one-hand", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "tonight", "who": "mr-tai", "how": "moving", "text": "That's all for tonight. Up you get. Mind Mr Lau's foot.", "tone": "warm and quick", "cue": "lifts-one-hand", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } }
+    ] },
+    { "id": "as-himself", "from": "3b. His own", "hears": "around", "lines": [
+      { "note": "He takes off the wig. He goes down five steps, and has to hold on to the rail.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "station", "who": "mr-tai", "how": "moving", "text": "I'm Tai. I do the wave. By the station.", "tone": "hardly heard", "cue": "takes-off-the-wig", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "waters", "who": "mr-tai", "how": "moving", "text": "He's dead. I'm sorry. The water's coming in. I can't swim.", "tone": "hardly heard, then plain", "cue": "takes-off-the-wig", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } }
+    ] },
+    { "id": "carried", "from": "The front door", "hears": "near", "lines": [
+      { "note": "The last one is the old woman, and she can't do steps. The player takes her on his back. The water's at his chest, and then the wall of the court goes, and it's up nine steps, up a street that's a river, over a cart, and on to a porch. It's the front door of the tower. The voice:", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "remembered", "who": "court-old-woman", "how": "moving", "text": "He remembered my coat.", "tone": "delighted", "cue": "on-his-back", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "note": "His own:", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "others", "who": "court-old-woman", "how": "moving", "text": "Put me down by the others. Who was that little man?", "tone": "brisk", "cue": "on-his-back", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "The voice. Nine o'clock, in the court, in front of a dead screen. He has the jacket on. There are twenty of them, and some new ones.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "goodnight", "who": "mr-tai", "how": "moving", "text": "Goodnight, Mrs Pang. Goodnight, Mr Lau.", "tone": "warm and quick, tired", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "meant", "who": "mr-tai", "how": "moving", "text": "I only meant it for the once.", "tone": "himself, low", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "note": "His own. He's outside the station, in a jersey, with a bowl.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "noodles", "who": "mr-tai", "how": "moving", "text": "I only said I was hungry. She gave me the noodles.", "tone": "surprised by it", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "note": "The old woman's on the next stool. She has moved his bowl nearer to him.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "thats", "who": "court-old-woman", "how": "moving", "text": "That's Tai. He can't swim.", "tone": "proud of him", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "steps", "who": "street", "how": "street", "text": "I saw him! He was by the steps!" },
+      { "id": "programme", "who": "street", "how": "street", "text": "They say it was all part of the programme." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "goodnight", "who": "street", "how": "street", "han": "九點了，去聽成叔說晚安。", "text": "Nine o'clock. Let's go and hear Uncle say goodnight.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "isnt", "who": "street", "how": "street", "text": "It isn't him. I know it isn't. Shh.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "nineteen", "who": "street", "how": "street", "text": "Nineteen got through the night. He'd have been ninety.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
+      { "id": "stopped", "who": "street", "how": "street", "text": "He's stopped doing the wave. He just nods.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } }
+    ] }
+  ]
+}

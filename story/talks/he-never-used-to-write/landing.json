@@ -1,0 +1,15 @@
+{
+  "id": "he-never-used-to-write/landing",
+  "kind": "side",
+  "from": "missions/side-stories.md, He Never Used to Write, The landing",
+  "hears": "near",
+  "steps": [
+    { "note": "Mrs Ko has a stool, and the landing has come out to listen." },
+    { "id": "outwards", "who": "mrs-ko", "text": "The windows open outwards, Mum. How are your knees?", "tone": "reading aloud, proud" },
+    { "id": "theres", "who": "mrs-ko", "text": "My son says there's a bath. Has anyone else's got a bath?", "tone": "to the whole landing" },
+    { "id": "never", "who": "mrs-ko", "text": "He never asked about my knees when he lived here.", "tone": "puzzled, pleased" },
+    { "id": "brings", "who": "tao", "text": "Who brings them?", "tone": "idly" },
+    { "id": "postman", "who": "mrs-ko", "text": "Hui. My son says he hopes that postman stops for a cup of tea.", "tone": "fond of being cross with him" }
+  ],
+  "skip": "Nobody went up. So who is writing to Mrs Ko? Follow the postman."
+}

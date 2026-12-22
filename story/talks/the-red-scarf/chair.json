@@ -1,0 +1,19 @@
+{
+  "id": "the-red-scarf/chair",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Red Scarf, The chair",
+  "hears": "near",
+  "steps": [
+    { "note": "He's back in it. People keep touching his shoulder. When they've gone for the brooms, he speaks, to the road in front of him." },
+    { "id": "before", "who": "mr-chor", "text": "The first one fell before I'd swung.", "tone": "to the road, dry" },
+    { "id": "theyre", "who": "mr-chor", "text": "That's a good tile, that. They're three for one.", "tone": "to the road, approving" },
+    { "id": "therell", "who": "tao", "text": "There'll be more of them next time.", "tone": "from behind the barrel" },
+    { "id": "eleven", "who": "mr-chor", "text": "There were eleven of us, by the end.", "tone": "holding on to it" },
+    { "note": "His hand is on his knee, and it won't keep still. He puts the other one over it." },
+    { "choice": "chor", "changes": 1, "replies": [
+        { "id": "told", "text": "Tell them it was me, sir.", "tone": "low" },
+        { "id": "hidden", "text": "I was never here.", "tone": "low" }
+    ] }
+  ],
+  "skip": "If the lane finds out, he's safe, and nobody will stand up again."
+}

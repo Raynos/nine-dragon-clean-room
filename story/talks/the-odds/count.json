@@ -1,0 +1,10 @@
+{
+  "id": "the-odds/count",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Odds, 4a. Pay it",
+  "hears": "near",
+  "steps": [
+    { "id": "somebody", "who": "miss-chau", "text": "Then sit down, please. I want somebody to see me count.", "tone": "formal" }
+  ],
+  "skip": ""
+}

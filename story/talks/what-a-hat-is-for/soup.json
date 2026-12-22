@@ -1,0 +1,12 @@
+{
+  "id": "what-a-hat-is-for/soup",
+  "kind": "side",
+  "from": "missions/side-stories.md, What a Hat Is For, 4a. Down there",
+  "hears": "near",
+  "steps": [
+    { "note": "He stands in the middle of the street, with the sack in front of him. They've all got up. He takes it off. He doesn't know what to do with his hands after that." },
+    { "id": "bowls", "who": "step-woman", "text": "You had two bowls.", "tone": "taking a good look at him" },
+    { "id": "good", "who": "tak", "text": "It was good soup.", "tone": "meaning it" }
+  ],
+  "skip": ""
+}

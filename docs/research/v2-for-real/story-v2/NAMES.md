@@ -236,6 +236,8 @@ The number is the story.
 | 1 Tung        | 董 Dǒng             | Debtors: 董老闆     |                  |
 | 1 Old Mr Fu   | 傅老先生 Fù         | Landing: 傅伯       |                  |
 |               | Lǎoxiānsheng        |                     |                  |
+| 1 Miss Fu     | 傅小姐 (?)          |                     |                  |
+|               | Fù Xiǎojiě          |                     |                  |
 | 2 Old Chu     | 朱師傅 Zhū Shīfu    | Street: 朱師傅      | 老朱. It sounds  |
 |               |                     |                     | like 老豬, "old  |
 |               |                     |                     | pig"             |
@@ -574,7 +576,7 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M11       | 總數 812 / 在內 3 (?)          | All told 812 / in 3. Two lines  |
 |           |                                | on a hand counter's screen      |
 | M12       | 後門                           | Back door                       |
-| M12, M20  | 勿碰 / 這個也別碰              | Don't touch / or that           |
+| M12, M20  | 勿碰 / 這個也別碰              | Don't touch / nor this one      |
 | M13, M20  | 第一發電站                     | First Power Station             |
 | M13, M19  | 辦妥                           | Done. Uncle Shing's stamp       |
 | M13, M15  | 敬邀參加舞會 (?)               | An evening of dancing. A        |
@@ -639,6 +641,15 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | Side 30   | 已收件                         | Received                        |
 | Zone      | 全勝 / 四十一勝一負            | Undefeated / forty-one won, one |
 |           |                                | lost. A boxer's poster          |
+| Side 7    | 任濤勝任真。二百。 (?)         | Ren Tao to beat Ren Zhen. Two   |
+|           |                                | hundred.                        |
+| Side 13   | 囍 (?)                         | Double joy                      |
+| Side 18   | 四人繩索。 (?)                 | Four Ropes                      |
+| Side 25   | 鐘樓頂。五點。帽子別戴。 (?)   | Clock tower roof. Five o'clock. |
+|           |                                | Not in the hat.                 |
+| Side 25   | 左邊的窗關不緊。 (?)           | Your left-hand window doesn't   |
+|           |                                | shut.                           |
+| Side 26   | 請小聲一點。 (?)               | Quieter, please.                |
 
 ## Every shout
 
@@ -725,6 +736,40 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | his nanny                       |
 | Zone      | 大火！ 熱湯！ 上菜！ (?)       | Fire! Hot soup! Plates! A head  |
 |           |                                | chef's calls                    |
+| Side 1    | 輕一點！那是我家的門！ (?)     | Careful! That's my door!        |
+| Side 1    | 夜班的！跟我走！ (?)           | Night shift! With me!           |
+| Side 2    | 走這邊！小心第一級。 (?)       | This way! Mind the first step.  |
+| Side 3    | 鞋子給我！ (?)                 | Give me the shoe!               |
+| Side 4    | 袋子留下。 (?)                 | The bag stays here.             |
+| Side 7    | 拆門！別碰杯子！ (?)           | Get the door off! Leave the     |
+|           |                                | cups!                           |
+| Side 8    | 左邊！另一個左邊！ (?)         | Left! The other left!           |
+| Side 9    | 麵！熱麵！ (?)                 | Noodles! Hot noodles!           |
+| Side 9    | 都搬走！連牆也拆！ (?)         | Clear it all! Take the wall     |
+|           |                                | down too!                       |
+| Side 10   | 阿卓！走快一點！ (?)           | Cheuk! Look lively!             |
+| Side 10   | 誰在那裡？ (?)                 | Who's there?                    |
+| Side 10   | 阿卓！你瞎了嗎？ (?)           | Cheuk! Are you blind?           |
+| Side 13   | 撐住！我們來了！ (?)           | Hold on in there! We're coming! |
+| Side 13   | 岳母先走！ (?)                 | His mother-in-law first!        |
+| Side 13   | 就是那頂帽子！ (?)             | That's the hat!                 |
+| Side 14   | 楚伯！等等我們！ (?)           | Mr Chor! Wait for us!           |
+| Side 15   | 點燈！我什麼都看不見！ (?)     | Light it again! I can't see a   |
+|           |                                | thing!                          |
+| Side 17   | 告訴他，拉緊！ (?)             | Tell him to pull!               |
+| Side 17   | 告訴她，我在拉！ (?)           | Tell her I am pulling!          |
+| Side 18   | 繩子斷了！阿榮！ (?)           | The rope's gone! Wing!          |
+| Side 19   | 老六？別鬧了。 (?)             | Six? Stop messing about.        |
+| Side 20   | 讓開。 (?)                     | Make way.                       |
+| Side 20   | 這裡沒有人。回去。 (?)         | There's nobody here. Go back.   |
+| Side 25   | 吐氣！你又急了！ (?)           | Breathe out! You're rushing it  |
+|           |                                | again!                          |
+| Side 27   | 誰啊？先報名字！ (?)           | Who is it? Say your name first! |
+| Side 28   | 是他！他沒死！ (?)             | It's him! He isn't dead!        |
+| Side 28   | 他開大壩的水淹我們！ (?)       | He'd have drowned the lot of    |
+|           |                                | us!                             |
+| Side 29   | 就是他抄的表！ (?)             | He's the one who reads the      |
+|           |                                | meters!                         |
 
 ## What people say in the street
 
@@ -793,3 +838,46 @@ Ordinary talk between neighbours, heard in passing.
 |           | 面。                           | Street's one                    |
 | M15       | 換了我，起碼要八條。           | I'd have held out for eight     |
 | M15       | 噓，那是她的人。               | Shh. That's one of hers         |
+| Side 1    | 小聲點，傅伯醒著。 (?)         | Quietly. Old Fu's awake.        |
+| Side 2    | 又停了？我才剛開火。 (?)       | Off already? I'd only just lit  |
+|           |                                | the stove.                      |
+| Side 3    | 三樓的桶子，別動。 (?)         | Leave those buckets on the      |
+|           |                                | third floor alone.              |
+| Side 4    | 三個小孩還在雨裡。 (?)         | Those three children are still  |
+|           |                                | out in the rain.                |
+| Side 7    | 鄒小姐的櫃子空了。 (?)         | Miss Chau's cupboard is empty.  |
+| Side 8    | 今晚誰坐婆婆旁邊？ (?)         | Whose turn is it to sit by      |
+|           |                                | Granny?                         |
+| Side 9    | 他自己下來買麵了。 (?)         | He came down for his own        |
+|           |                                | noodles.                        |
+| Side 10   | 藥又漲價了。 (?)               | Medicine's gone up again.       |
+| Side 11   | 可憐，想兒子想瘋了。 (?)       | Poor thing. Missing him has     |
+|           |                                | turned her head.                |
+| Side 12   | 活過來，先欠一年電費。 (?)     | Come back to life, and owe a    |
+|           |                                | year's light.                   |
+| Side 13   | 那隊長哭了，我看見的。 (?)     | That sergeant cried. I saw him. |
+| Side 14   | 原來不是他。 (?)               | So it wasn't him.               |
+| Side 15   | 我們的床在人家客廳。 (?)       | Our bed's in somebody's front   |
+|           |                                | room.                           |
+| Side 17   | 她昨晚在漆地板。 (?)           | She was painting the floor last |
+|           |                                | night.                          |
+| Side 18   | 自己割的？自己？ (?)           | They cut them themselves?       |
+|           |                                | Themselves?                     |
+| Side 19   | 昨天掉了一條圍巾。真羊毛。 (?) | Somebody dropped a scarf        |
+|           |                                | yesterday. Real wool.           |
+| Side 20   | 新來的師兄不會笑。 (?)         | That new senior never smiles.   |
+| Side 21   | 第三張床換人了。 (?)           | There's somebody new in the     |
+|           |                                | third bed.                      |
+| Side 22   | 老闆今天連喝兩碗。 (?)         | The boss had two bowls of it    |
+|           |                                | today.                          |
+| Side 23   | 閘門要關了，沒下一班了。 (?)   | The gate's closing. There isn't |
+|           |                                | another one.                    |
+| Side 25   | 有人在水溝撿到一根鐵。 (?)     | Somebody found a bit of iron in |
+|           |                                | the gutter.                     |
+| Side 27   | 帽子收起來。 (?)               | Take the hat in.                |
+| Side 28   | 九點了，去聽成叔說晚安。 (?)   | Nine o'clock. Let's go and hear |
+|           |                                | Uncle say goodnight.            |
+| Side 29   | 老趙的簿子，誰都別說。 (?)     | Old Chiu's book. Not a word to  |
+|           |                                | anyone.                         |
+| Side 30   | 她敲門問我爺爺的事。 (?)       | She knocked, and asked about my |
+|           |                                | grandad's complaint.            |

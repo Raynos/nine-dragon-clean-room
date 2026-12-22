@@ -1,0 +1,11 @@
+{
+  "id": "the-wrong-hand/warm",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wrong Hand, The second lesson",
+  "hears": "near",
+  "steps": [
+    { "id": "holds", "who": "jun", "text": "Miss Ren holds hers as if she's cross with it.", "tone": "thinking about it" },
+    { "id": "warm", "who": "jun", "text": "Is it warm, where you are now?", "tone": "ears red, not looking" }
+  ],
+  "skip": ""
+}

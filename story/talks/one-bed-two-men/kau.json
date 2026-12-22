@@ -1,0 +1,17 @@
+{
+  "id": "one-bed-two-men/kau",
+  "kind": "side",
+  "from": "missions/side-stories.md, One Bed, Two Men, Three bunks",
+  "hears": "near",
+  "steps": [
+    { "note": "Kau comes down the row with a towel round his neck, and takes the tin out of Tao's hand." },
+    { "id": "wrong", "who": "kau", "text": "Wrong bunk.", "tone": "cross" },
+    { "id": "saucer", "who": "tao", "text": "Who's the saucer for?", "tone": "mild" },
+    { "id": "biscuit", "who": "kau", "text": "Nobody. The day man used to leave me half a biscuit.", "tone": "offhand" },
+    { "id": "never", "who": "kau", "text": "Never a whole one. Nine years.", "tone": "a grievance" },
+    { "id": "what", "who": "tao", "text": "What was he like?", "tone": "curious" },
+    { "id": "lived", "who": "kau", "text": "Best man I ever lived with. Never said a word.", "tone": "meaning it" },
+    { "id": "fellow", "who": "kau", "text": "Big fellow. You could tell from the dent.", "tone": "sure" }
+  ],
+  "skip": "It's Kau, from the warm seat. Go back to Shum."
+}

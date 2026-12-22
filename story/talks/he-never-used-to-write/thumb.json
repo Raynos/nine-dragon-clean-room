@@ -1,0 +1,21 @@
+{
+  "id": "he-never-used-to-write/thumb",
+  "kind": "side",
+  "from": "missions/side-stories.md, He Never Used to Write, The round",
+  "hears": "near",
+  "steps": [
+    { "note": "At the third he takes a white card out of his bag, looks at the door, and puts the card in his own pocket. He puts a blue envelope through instead. At the fourth the strap breaks. Blue envelopes go all over the roof, forty or fifty of them, every one in a different hand. The player can help pick them up. The ink is still wet on some." },
+    { "id": "thumbs", "who": "tao", "text": "Your thumb's blue.", "tone": "noticing" },
+    { "id": "towers", "who": "postman-hui", "text": "I took a parcel up to the tower's letter room. They've a furnace.", "tone": "walking on the spot" },
+    { "id": "everything", "who": "postman-hui", "text": "Everything anybody writes to them. So what do I put through the door? That card?", "tone": "heated" },
+    { "id": "lighting", "who": "postman-hui", "text": "Third floor left had stopped lighting her stove, before.", "tone": "low" },
+    { "id": "and", "who": "tao", "text": "And now?", "tone": "gentle" },
+    { "id": "suitcase", "who": "postman-hui", "text": "Now she's bought a suitcase.", "tone": "wretched" },
+    { "note": "He's walking on the spot. He doesn't know he's doing it." },
+    { "choice": "hui", "changes": 1, "replies": [
+        { "id": "tell", "text": "Tell her who writes them.", "tone": "gentle" },
+        { "id": "write", "text": "Keep writing.", "tone": "low" }
+    ] }
+  ],
+  "skip": "Hui writes them all himself. Mrs Ko has started packing to join her son."
+}

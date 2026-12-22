@@ -1,0 +1,24 @@
+{
+  "id": "the-long-hour", "kind": "side", "name": "The Long Hour", "level": 3, "place": "two-stairs-clock",
+  "opens": { "done": "m2" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "ladder", "text": "Ask Old Chu what's wrong with the clock", "goal": { "do": "talk", "to": "old-chu", "talk": "the-long-hour/ladder" }, "from": "The foot of the ladder" },
+    { "id": "clear", "text": "Clear the clock before the hour turns", "goal": { "do": "beat", "foes": "clock-guards" }, "from": "The foot of the ladder" },
+    { "id": "strike", "text": "Hold the wheel over until the light changes stairs", "goal": { "do": "press", "at": "clock-wheel", "ask": { "button": "interact", "how": "hold", "secs": 4 } }, "from": "Inside the clock" },
+    { "id": "tooth", "text": "", "goal": { "do": "choose", "at": "clock-wheel", "talk": "the-long-hour/tooth", "options": [ { "id": "set", "text": "Put the new one in." }, { "id": "left", "text": "Leave her as she is." } ] }, "shown": false, "from": "Inside the clock" },
+    { "id": "pin", "text": "Hold the wheel while he pins the tooth", "goal": { "do": "press", "at": "clock-wheel", "ask": { "button": "interact", "how": "hold", "secs": 3 } }, "only": { "chose": [ "the-long-hour", "tooth", "set" ] }, "from": "4a. The new tooth" }
+  ],
+  "street": [
+    { "at": "two-stairs-clock", "looks": [
+      { "when": { "late": "the-long-hour" }, "shows": [ "clock-stopped", "tooth-in-paper" ] },
+      { "when": { "chose": [ "the-long-hour", "tooth", "set" ] }, "shows": [ "sixty-each" ] },
+      { "when": { "chose": [ "the-long-hour", "tooth", "left" ] }, "shows": [ "seventy-and-fifty" ] },
+      { "when": { "not": { "done": "the-long-hour" } }, "shows": [ "seventy-and-fifty" ] }
+    ] },
+    { "at": "lower-stair-gate", "looks": [
+      { "when": { "all": [ { "on": "m19" }, { "chose": [ "the-long-hour", "tooth", "set" ] } ] }, "shows": [ "gate-open", "candle" ] },
+      { "when": { "on": "m19" }, "shows": [ "gate-shut" ] }
+    ] }
+  ],
+  "pays": "slow-watch"
+}

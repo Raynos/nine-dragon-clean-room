@@ -1,0 +1,20 @@
+{
+  "id": "four-families-one-grandmother", "kind": "side", "name": "Four Families, One Grandmother", "level": 6, "place": "four-flats",
+  "opens": { "on": "m6" }, "until": { "past": [ "m6", "roof" ] },
+  "steps": [
+    { "id": "landing", "text": "Ask the four families what they're arguing about", "goal": { "do": "talk", "to": "mrs-kwong-landing", "talk": "four-families-one-grandmother/landing" }, "from": "The landing" },
+    { "id": "race", "text": "Carry her to all four flats before the inspector", "goal": { "do": "play", "what": "four-flats-race" }, "from": "The landing" },
+    { "id": "fourth", "text": "", "goal": { "do": "talk", "to": "inspector-hong", "talk": "four-families-one-grandmother/fourth-flat" }, "shown": false, "from": "The landing" },
+    { "id": "forms", "text": "", "goal": { "do": "choose", "at": "widowers-table", "talk": "four-families-one-grandmother/forms", "options": [ { "id": "one", "text": "Sign one. She can pick." }, { "id": "four", "text": "Sign all four." } ] }, "shown": false, "from": "The landing" }
+  ],
+  "street": [
+    { "at": "four-flats", "looks": [
+      { "when": { "all": [ { "done": "m6" }, { "chose": [ "four-families-one-grandmother", "forms", "one" ] } ] }, "shows": [ "kwong-at-the-window" ] },
+      { "when": { "all": [ { "done": "m6" }, { "chose": [ "four-families-one-grandmother", "forms", "four" ] } ] }, "shows": [ "long-table", "case-of-brushes" ] },
+      { "when": { "chose": [ "four-families-one-grandmother", "forms", "one" ] }, "shows": [ "three-doors-shut" ] },
+      { "when": { "chose": [ "four-families-one-grandmother", "forms", "four" ] }, "shows": [ "long-table" ] },
+      { "when": { "not": { "done": "four-families-one-grandmother" } }, "shows": [ "washing-between" ] }
+    ] }
+  ],
+  "pays": "army-coat"
+}

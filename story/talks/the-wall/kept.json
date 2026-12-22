@@ -1,0 +1,11 @@
+{
+  "id": "the-wall/kept",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wall, 4b. Say nothing",
+  "hears": "near",
+  "steps": [
+    { "id": "love", "who": "leung", "text": "Who was that, love?", "tone": "through the wall" },
+    { "id": "wall", "who": "mrs-leung", "text": "Who would it be? It was the man about the wall.", "tone": "light, to the wall" }
+  ],
+  "skip": ""
+}

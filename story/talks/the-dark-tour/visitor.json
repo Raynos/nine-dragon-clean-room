@@ -1,0 +1,20 @@
+{
+  "id": "the-dark-tour/visitor",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Dark Tour, The one who stays",
+  "hears": "near",
+  "steps": [
+    { "note": "She's by herself in the middle of the stair, with her hands in the pockets of somebody else's coat. She takes out a photograph, and a match." },
+    { "id": "looking", "who": "lone-visitor", "text": "I don't want the tour. I'm looking for this man.", "tone": "steady" },
+    { "id": "bridge", "who": "lone-visitor", "text": "Over the bridge, second left. He drove me to school for eleven years.", "tone": "remembering the way" },
+    { "id": "different", "who": "lone-visitor", "text": "Then one Friday there was a different man. I never knew his name.", "tone": "steady" },
+    { "note": "She strikes it. It's him, younger, beside a small company car, holding its door. There's a badge on the front of his jacket. Three metres behind her, against the wall, he looks at Tao and shakes his head." },
+    { "id": "light", "who": "guide-ting", "text": "Get that light out! If it isn't dark, it isn't a tour.", "tone": "hissing" },
+    { "id": "suppers", "who": "guide-ting", "text": "That's forty suppers. On your left. Look at them.", "tone": "hissing, pointing" },
+    { "choice": "visitor", "changes": 1, "replies": [
+        { "id": "home", "text": "Go home, miss. It isn't safe.", "tone": "low, from the dark" },
+        { "id": "behind", "text": "He's behind you.", "tone": "low" }
+    ] }
+  ],
+  "skip": "The visitor's old driver is standing behind her. He's shaking his head."
+}

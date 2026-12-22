@@ -1,0 +1,13 @@
+{
+  "id": "twelve-a-minute/sheet",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, The sheet of paper",
+  "hears": "near",
+  "steps": [
+    { "id": "weve", "who": "man-downstairs", "text": "We've all said yes. Every flat but the one over me.", "tone": "put out" },
+    { "id": "written", "who": "man-downstairs", "text": "You ask her. I'm not the right person. I've written.", "tone": "awkward" },
+    { "id": "what", "who": "tao", "text": "What does she say?", "tone": "mild" },
+    { "id": "night", "who": "man-downstairs", "text": "She says no. It goes all night, that thing. Thump. Thump.", "tone": "aggrieved" }
+  ],
+  "skip": "One flat has said no to the switch-off. Knock."
+}

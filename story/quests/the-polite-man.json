@@ -1,0 +1,23 @@
+{
+  "id": "the-polite-man", "kind": "side", "name": "The Polite Man", "level": 15, "place": "clinic-queue-stair",
+  "opens": { "done": "m15" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "queue", "text": "Join the queue on the clinic stair", "goal": { "do": "talk", "to": "mr-suen-queue", "talk": "the-polite-man/queue" }, "from": "The queue" },
+    { "id": "room", "text": "Go up to the waiting room with Mr Suen", "goal": { "do": "go", "at": "clinic-waiting-room" }, "from": "The queue" },
+    { "id": "duel", "text": "", "goal": { "do": "beat", "foes": "polite-man" }, "shown": false, "from": "The queue" },
+    { "id": "suen", "text": "", "goal": { "do": "choose", "at": "mr-suen-chair", "talk": "the-polite-man/forty-seven", "options": [ { "id": "finish", "text": "I'm sorry, Mr Suen." }, { "id": "go", "text": "They're calling you." } ] }, "shown": false, "from": "The queue" },
+    { "id": "paid", "text": "", "goal": { "do": "talk", "to": "mr-suen-chair", "talk": "the-polite-man/paid" }, "shown": false, "only": { "chose": [ "the-polite-man", "suen", "go" ] }, "from": "The queue" }
+  ],
+  "street": [
+    { "at": "clinic-queue-stair", "looks": [
+      { "when": { "late": "the-polite-man" }, "shows": [ "pay-window-shut", "torn-paper" ] },
+      { "when": { "chose": [ "the-polite-man", "suen", "finish" ] }, "shows": [ "one-chair-missing", "somebody-new-third-bed" ] },
+      { "when": { "chose": [ "the-polite-man", "suen", "go" ] }, "shows": [ "suen-with-a-flask", "slippers-side-by-side" ] },
+      { "when": { "not": { "done": "the-polite-man" } }, "shows": [ "suen-in-the-queue" ] }
+    ] },
+    { "at": "nodding-stall", "looks": [
+      { "when": { "all": [ { "done": "m18" }, { "chose": [ "the-polite-man", "suen", "go" ] } ] }, "shows": [ "stall-shut", "shoes-side-by-side" ] }
+    ] }
+  ],
+  "pays": "short-blade"
+}

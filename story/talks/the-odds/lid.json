@@ -1,0 +1,12 @@
+{
+  "id": "the-odds/lid",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Odds, 4b. The lid",
+  "hears": "near",
+  "steps": [
+    { "note": "She puts it on, and leans on it with both hands." },
+    { "id": "minded", "who": "miss-chau", "text": "Would he have minded?", "tone": "after a while" },
+    { "id": "evening", "who": "tao", "text": "He'd have said good evening.", "tone": "sure of it" }
+  ],
+  "skip": ""
+}

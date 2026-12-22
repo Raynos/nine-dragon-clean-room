@@ -1,0 +1,17 @@
+{
+  "id": "a-place-in-the-queue/bag",
+  "kind": "side",
+  "from": "missions/side-stories.md, A Place in the Queue, The bag",
+  "hears": "near",
+  "steps": [
+    { "note": "The bag is on the bottom step, with its number still dry. The girls are on one side of the door, and Nam is on the other. He has his own bag. It says 412." },
+    { "id": "never", "who": "cheung", "text": "I'll never touch a card again. You can write that down.", "tone": "swearing it" },
+    { "id": "written", "who": "eldest-girl", "text": "He's got it written down. It's on the wall at home.", "tone": "tired of it" },
+    { "id": "theres", "who": "nam", "text": "There's nobody waiting for me, boss. I don't take up much room.", "tone": "shrugging" },
+    { "choice": "bag", "changes": 1, "replies": [
+        { "id": "cheung", "text": "It goes back to Cheung.", "tone": "plain" },
+        { "id": "nam", "text": "Nam won it.", "tone": "plain" }
+    ] }
+  ],
+  "skip": "One of them waits under the roof. The other goes back in the rain."
+}

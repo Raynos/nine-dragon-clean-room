@@ -1,0 +1,12 @@
+{
+  "id": "the-wrong-hand/beds",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Wrong Hand, The first lesson",
+  "hears": "near",
+  "steps": [
+    { "note": "Afterwards he puts both swords back in the rack, and asks the rack:" },
+    { "id": "sleeping", "who": "jun", "text": "Where are you sleeping, these days?", "tone": "to the sword rack, ears red" },
+    { "id": "here", "who": "tao", "text": "Here and there.", "tone": "easy" }
+  ],
+  "skip": ""
+}

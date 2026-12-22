@@ -1,0 +1,12 @@
+{
+  "id": "twelve-a-minute/battery",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, 4b. Leave it shut",
+  "hears": "near",
+  "steps": [
+    { "note": "It weighs as much as a child, and the player carries it up." },
+    { "id": "did", "who": "mrs-tam", "text": "Did you have to say who it was for?", "tone": "wary" },
+    { "id": "no", "who": "tao", "text": "No.", "tone": "plain" }
+  ],
+  "skip": ""
+}

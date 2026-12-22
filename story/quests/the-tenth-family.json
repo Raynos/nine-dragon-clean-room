@@ -1,0 +1,22 @@
+{
+  "id": "the-tenth-family", "kind": "side", "name": "The Tenth Family", "level": 16, "place": "edge-gate-yard",
+  "opens": { "done": "m15" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "box", "text": "Climb to the signal box and see Madam Yim", "goal": { "do": "talk", "to": "madam-yim", "talk": "the-tenth-family/box" }, "from": "The signal box" },
+    { "id": "yard", "text": "Clear the yard of guards. Nobody may shout", "goal": { "do": "play", "what": "unseen-between-the-cars" }, "from": "The signal box" },
+    { "id": "back", "text": "Go back up to the signal box", "goal": { "do": "go", "at": "signal-box" }, "from": "The gate house" },
+    { "id": "train", "text": "", "goal": { "do": "choose", "at": "signal-box", "talk": "the-tenth-family/brake", "options": [ { "id": "stop", "text": "Stop the train." }, { "id": "go", "text": "Let it go." } ] }, "shown": false, "from": "The gate house" },
+    { "id": "lamp", "text": "Hold the lamp", "goal": { "do": "press", "at": "signal-box", "ask": { "button": "interact", "how": "hold", "secs": 4 } }, "only": { "chose": [ "the-tenth-family", "train", "go" ] }, "from": "4b. Let it go" }
+  ],
+  "street": [
+    { "at": "edge-gate-yard", "looks": [
+      { "when": { "late": "the-tenth-family" }, "shows": [ "gate-shut", "yard-empty", "book-on-the-desk" ] },
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "stop" ] } ] }, "shows": [ "gate-open", "ten-families-walk-out" ] },
+      { "when": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] }, "shows": [ "gate-open", "nine-come-home", "tenth-on-the-platform" ] },
+      { "when": { "chose": [ "the-tenth-family", "train", "stop" ] }, "shows": [ "cake-on-the-desk" ] },
+      { "when": { "chose": [ "the-tenth-family", "train", "go" ] }, "shows": [ "car-in-the-siding", "postcard" ] },
+      { "when": { "not": { "done": "the-tenth-family" } }, "shows": [ "ten-water-cars" ] }
+    ] }
+  ],
+  "pays": "signalmans-coat"
+}

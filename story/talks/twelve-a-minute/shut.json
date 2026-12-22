@@ -1,0 +1,14 @@
+{
+  "id": "twelve-a-minute/shut",
+  "kind": "side",
+  "from": "missions/side-stories.md, Twelve a Minute, 4b. Leave it shut",
+  "hears": "near",
+  "steps": [
+    { "id": "plug", "who": "mrs-tam", "text": "It's the plug. He's fine.", "tone": "bright, false" },
+    { "id": "goodnight", "who": "man-downstairs", "text": "Right. Well. Goodnight, then.", "tone": "clumsy, through the door" },
+    { "note": "His feet go down four steps, and stop. She turns the machine on again and tapes the switch." },
+    { "id": "still", "who": "hin", "text": "He's still … on the stair.", "tone": "between two breaths, listening" },
+    { "id": "late", "who": "mrs-tam", "text": "It's late.", "tone": "closing it" }
+  ],
+  "skip": ""
+}

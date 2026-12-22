@@ -1,0 +1,15 @@
+{
+  "id": "seven-doors/bolt",
+  "kind": "side",
+  "from": "missions/side-stories.md, Seven Doors, The last door",
+  "hears": "near",
+  "steps": [
+    { "note": "Tao holds the door in the gap, and the button with it. She puts in the screws from the jar. When the last one is in, only the bolt is left on the floor. She picks it up." },
+    { "id": "knocks", "who": "miss-fu", "text": "When it's on, he knocks. When it's off, I can't go.", "tone": "flat, not looking up" },
+    { "choice": "bolt", "changes": 1, "replies": [
+        { "id": "bolted", "text": "Put it on. He'll be safe.", "tone": "gentle" },
+        { "id": "open", "text": "Leave it off.", "tone": "quiet" }
+    ] }
+  ],
+  "skip": ""
+}

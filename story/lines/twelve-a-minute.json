@@ -1,0 +1,42 @@
+{
+  "quest": "twelve-a-minute",
+  "from": "missions/side-stories.md, Twelve a Minute",
+  "scenes": [
+    { "id": "door-notes", "from": "Place", "hears": "near", "lines": [
+      { "id": "notes", "sign": true, "han": "請小聲一點。", "text": "Quieter, please." }
+    ] },
+    { "id": "bag", "from": "The bag", "hears": "near", "lines": [
+      { "note": "She unhooks a rubber bag from the bedhead. It's worn smooth where her hands go. She pulls the tape off the switch. The thump stops. For the first time since the player came into the street it is quiet. Six squeezes. There is no bar and no number, only the boy's chest, and his eyes on Tao's hands. Too quick, and he shakes his head. It can't be failed: her hand comes over Tao's, and goes away again." },
+      { "id": "slower", "who": "hin", "how": "moving", "text": "Slower. I'm not … a tyre.", "tone": "between two breaths, dry", "cue": "squeezes-too-fast" },
+      { "note": "Mrs Tam has sat down on the end of the bed. She's rubbing her left arm, and doesn't seem to know she is." },
+      { "id": "thats", "who": "hin", "how": "moving", "text": "That's six. That's … half a minute.", "tone": "between two breaths, satisfied", "cue": "six-squeezes" }
+    ] },
+    { "id": "in-time", "from": "4a. Open the door", "hears": "near", "lines": [
+      { "note": "He puts his shoes down, wipes his hands on his vest, and holds them out for the bag. He doesn't look at the boy's chest, or at a clock. He's exactly in time.", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "id": "good", "who": "hin", "how": "moving", "text": "He's good.", "tone": "between two breaths, pleased", "cue": "takes-the-bag", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "note": "What changes. The last tick is on the sheet. Under it is a second list, in the same bad handwriting: six names, twenty minutes each. In M20, when the city goes off, the stair is full of people, standing in the dark, not talking. One voice is counting, a few numbers at a time.", "if": { "all": [ { "on": "m20" }, { "chose": [ "twelve-a-minute", "door", "open" ] } ] } },
+      { "id": "hundred", "who": "hin", "how": "moving", "text": "Two hundred … and forty. Next.", "tone": "counting, between two breaths", "cue": "dark-stair", "if": { "all": [ { "on": "m20" }, { "chose": [ "twelve-a-minute", "door", "open" ] } ] } }
+    ] },
+    { "id": "clinic", "from": "4b. Leave it shut", "hears": "near", "lines": [
+      { "note": "At the clinic a nurse looks at the number Tao has written on his hand, and goes to a bed with a patient in it. She reaches underneath.", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } },
+      { "id": "spare", "who": "clinic-nurse", "how": "moving", "text": "That was the spare.", "tone": "tired", "cue": "under-the-bed", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Open. Mrs Tam is coming up the stair in a hat, with a cabbage.", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "id": "market", "who": "mrs-tam", "how": "moving", "text": "I've been to the market. I went to both ends of it.", "tone": "hardly believing it", "cue": "passing-by", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "note": "From her window there are two voices, arguing about a radio. Shut. She opens the door as far as the chain.", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } },
+      { "id": "managed", "who": "mrs-tam", "how": "moving", "text": "We managed. Thank you.", "tone": "polite, through the chain", "cue": "passing-by", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } },
+      { "id": "who", "who": "hin", "how": "moving", "text": "Who … was it?", "tone": "from inside", "cue": "passing-by", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "everybody", "who": "street", "how": "street", "text": "There's one no on this street. Everybody knows whose." },
+      { "id": "years", "who": "street", "how": "street", "text": "Six years of that thump. My cat's gone grey." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "third", "who": "street", "how": "street", "text": "I'm third. After the man with the vest.", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "id": "couldnt", "who": "street", "how": "street", "text": "I did my twenty minutes. I couldn't lift a cup.", "if": { "chose": [ "twelve-a-minute", "door", "open" ] } },
+      { "id": "listened", "who": "street", "how": "street", "text": "It never stopped all night. I lay there and listened.", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } },
+      { "id": "somebodys", "who": "street", "how": "street", "text": "Somebody's written to her again.", "if": { "chose": [ "twelve-a-minute", "door", "shut" ] } }
+    ] }
+  ]
+}

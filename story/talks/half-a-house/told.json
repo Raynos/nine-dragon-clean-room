@@ -1,0 +1,11 @@
+{
+  "id": "half-a-house/told",
+  "kind": "side",
+  "from": "missions/side-stories.md, Half a House, 4a. Look at this",
+  "hears": "near",
+  "steps": [
+    { "note": "She comes to the line, and stands with her toes against it. He has to get off the mat. She counts them. It takes her a long time to count to eleven." },
+    { "id": "kettles", "who": "mrs-tong", "text": "Tell him the kettle's boiled.", "tone": "after a long count" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,47 @@
+{
+  "quest": "the-tenth-family",
+  "from": "missions/side-stories.md, The Tenth Family",
+  "scenes": [
+    { "id": "yard", "from": "The yard", "hears": "near", "lines": [
+      { "note": "In the side of each water car there's a slot at the top. In the fourth somebody is humming, one note, very low. Out of the seventh comes a hand. It's small. It waves." },
+      { "id": "can", "who": "car-seven-boy", "how": "moving", "text": "I can see you. Is it far?", "tone": "whispering, thrilled", "cue": "hand-in-the-slot" },
+      { "id": "shh", "who": "tao", "how": "moving", "text": "Shh.", "tone": "low", "cue": "hand-in-the-slot" },
+      { "id": "first", "who": "car-seven-boy", "how": "moving", "text": "My dad says it's the first left.", "tone": "whispering", "cue": "hand-in-the-slot" }
+    ] },
+    { "id": "slate", "from": "The gate house", "hears": "near", "lines": [
+      { "id": "seven", "sign": true, "han": "七", "text": "Seven" }
+    ] },
+    { "id": "stopped", "from": "4a. Stop the train", "hears": "near", "lines": [
+      { "note": "The lever takes both hands. All down the line the cars run into one another, one bang after the next. Then ten hatches open, and people climb out with their bundles, and look up at the sky over the gate.", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } },
+      { "id": "is", "who": "car-four-man", "how": "moving", "text": "Is this it? Are we there?", "tone": "blinking, hopeful", "cue": "hatches-open", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } }
+    ] },
+    { "id": "lamp", "from": "4b. Let it go", "hears": "near", "lines": [
+      { "note": "It goes at a quarter to three. At the gate somebody uncouples the seventh car, without hurrying, and pushes it into a siding by hand. The other nine close up. There's a hand out of the slot. It can see the signal box from there. It waves.", "if": { "chose": [ "the-tenth-family", "train", "go" ] } },
+      { "id": "cant", "who": "madam-yim", "how": "moving", "text": "Would you hold the lamp? I can't see to write.", "tone": "steady, not looking at him", "cue": "picks-up-the-pen", "if": { "chose": [ "the-tenth-family", "train", "go" ] } }
+    ] },
+    { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
+      { "note": "Stopped. She's in the signal box, with a cake on the desk, and a slice out of it.", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } },
+      { "id": "brought", "who": "madam-yim", "how": "moving", "text": "Car seven brought it. To say thank you for trying.", "tone": "looking at the cake", "cue": "passing-by", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } },
+      { "note": "Ran. She has a postcard, with a picture of a road on it.", "if": { "chose": [ "the-tenth-family", "train", "go" ] } },
+      { "id": "car", "who": "madam-yim", "how": "moving", "text": "Car two has got a cat.", "tone": "reading the postcard", "cue": "passing-by", "if": { "chose": [ "the-tenth-family", "train", "go" ] } }
+    ] },
+    { "id": "after-the-ending", "from": "A week later", "hears": "near", "lines": [
+      { "note": "After the ending the gate stands open. Stopped, all ten families walked out through it together, to see what was there. Seven came back.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "stop" ] } ] } },
+      { "id": "theres", "who": "car-four-man", "how": "moving", "text": "It's a road. It goes round a hill. Then there's a road.", "tone": "baffled", "cue": "open-gate", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "stop" ] } ] } },
+      { "note": "Ran, the gate house is open too. The nine are getting down from a train, with better luggage. The tenth is on the platform. They're thinner. They know most of the others by sight.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
+      { "id": "happened", "who": "car-four-man", "how": "moving", "text": "Seven. We waited for you. What happened? Who chose?", "tone": "glad, then not", "cue": "on-the-platform", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
+      { "note": "Nobody answers. The boy has seen the hat.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
+      { "id": "waved", "who": "car-seven-boy", "how": "moving", "text": "He was there. I waved.", "tone": "pleased to see him", "cue": "on-the-platform", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "tuesday", "who": "street", "how": "street", "text": "They went on Tuesday, all five. Don't ask where." },
+      { "id": "thats", "who": "street", "how": "street", "text": "It only takes water out. That's what it says on it." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "sleeping", "who": "street", "how": "street", "text": "They'd sold the beds. They're sleeping on the doors.", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } },
+      { "id": "closing", "who": "street", "how": "street", "han": "閘門要關了，沒下一班了。", "text": "The gate's closing. There isn't another one.", "if": { "chose": [ "the-tenth-family", "train", "stop" ] } },
+      { "id": "somebody", "who": "street", "how": "street", "text": "Nine went, I heard. Somebody said ten.", "if": { "chose": [ "the-tenth-family", "train", "go" ] } },
+      { "id": "thought", "who": "street", "how": "street", "text": "She never takes any money. I always thought that was odd.", "if": { "chose": [ "the-tenth-family", "train", "go" ] } }
+    ] }
+  ]
+}

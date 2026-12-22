@@ -1,0 +1,14 @@
+{
+  "id": "the-other-pot/bins",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Other Pot, The back stair",
+  "hears": "near",
+  "steps": [
+    { "note": "A boy is sitting on the bins, with his spoon in his hand." },
+    { "id": "everything", "who": "kitchen-boy", "text": "I taste everything. That's my job. I'm not to taste the blue one.", "tone": "offended" },
+    { "id": "did", "who": "tao", "text": "Did she say why?", "tone": "mild" },
+    { "id": "washed", "who": "kitchen-boy", "text": "\"Not the blue one.\" She's washed her hands five times.", "tone": "repeating it exactly" },
+    { "id": "director", "who": "kitchen-boy", "text": "It's for the Director. It's to go up at eight.", "tone": "repeating it" }
+  ],
+  "skip": "The cook won't let anyone taste one pot. Find out why, before eight."
+}

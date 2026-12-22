@@ -1,0 +1,13 @@
+{
+  "id": "the-tenth-family/box",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Tenth Family, The signal box",
+  "hears": "near",
+  "steps": [
+    { "id": "weighed", "who": "madam-yim", "text": "Each car's weighed, so it's one family to a car. No more.", "tone": "practical" },
+    { "id": "asked", "who": "madam-yim", "text": "Car four has a baby. I've asked them to feed it at two.", "tone": "practical, kind" },
+    { "id": "need", "who": "tao", "text": "What do you need?", "tone": "low" },
+    { "id": "quarter", "who": "madam-yim", "text": "Six guards who don't shout. She goes at a quarter to three.", "tone": "dry" }
+  ],
+  "skip": "Clear the yard for one train. If a guard shouts, it's over."
+}
