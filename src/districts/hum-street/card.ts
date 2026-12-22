@@ -19,8 +19,8 @@ const mark = (s: number, out: number, turn: number) => { const [x, y, z] = spot(
 export const card: Card = {
   id: 'hum-street', number: 6, name: 'Hum Street',
   box: { min: { x: 68, y: FLOOR - 4, z: -164 }, max: { x: 84, y: FLOOR + 9, z: -110 } },
-  // the city's plain decks, needles and homes of this one rib (it measures a piece as if it had no turn: hence a metre and a half more at both ends)
-  covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -162 }, max: { x: 86, y: FLOOR + 6.7, z: -112.9 } }],
+  // the city's plain decks, needles, struts and homes of this one rib. (The struts reach 6.92 m up, the needles of the rib above begin to count at 7.4)
+  covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -160.4 }, max: { x: 86, y: FLOOR + 7.1, z: -114 } }],
   spots: {
     bridge: mark(1, 2, 0), stair: mark(44.4, 2, 180), bench: mark(4.2, 1.1, 90), meter: mark(20.9, 1.1, 90), shop: mark(37, 1.1, 90), food: mark(16.7, 1.4, 90), wu: mark(43.6, 1.3, 90),
     camp: mark(33.5, 1.9, 180), patrol: mark(12, 1.9, 0), gap: mark(26.8, 1.8, 0), overlook: mark(20, EDGE - .8, -90),
