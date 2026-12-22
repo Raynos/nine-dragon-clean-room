@@ -23,7 +23,7 @@ export interface Loop {
   /** ms a frame when ten are drawn in a row and waited for: the quickest, the tenth and the half of `n` tries. Others share the chip and can only add to it */ batch(n?: number): Promise<number[]>;
   /** ms of our own work in each of the last 600 frames */ own: number[];
 }
-export interface Stage extends Loop { air: CityAir; dark: Dark; has(what: string): boolean }
+export interface Stage extends Loop { air: CityAir; dark: Dark; has(what: string): boolean; /** the glass of all windows, if there are any */ panes: THREE.MeshStandardNodeMaterial | null }
 
 export async function openRenderer(canvas: HTMLCanvasElement, ask: URLSearchParams): Promise<THREE.WebGPURenderer> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, trackTimestamp: ask.has('time') }); renderer.toneMapping = THREE.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; await renderer.init(); return renderer;
@@ -51,11 +51,11 @@ export async function openStage(canvas: HTMLCanvasElement, ground: Ground, o: { 
   const air = new CityAir(renderer, scene, { solids: ground.solids, lamps: has('screens') ? ground.sources : ground.sources.slice(0, ground.first), districts: ground.districts, clock: Number(ask.get('hour') ?? o.clock ?? 20), weather: (ask.get('weather') ?? o.weather ?? 'rain') as 'rain', phone, without, floor: () => 0 }), { mirror, haze } = air;
   Object.assign(now, air.weather());
   const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = false): void => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.castShadow = mesh.receiveShadow = shade; scene.add(mesh); };
-  add(shape.build(), scanMaterial(scans, dirt, now), true); add(ground.street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}), true); if (shape.panes.length) add(paneMesh(shape.panes), paneMaterial(rooms, dirt.noise, now));
+  add(shape.build(), scanMaterial(scans, dirt, now), true); add(ground.street.build(), scanMaterial(scans, dirt, now, mirror ? { mirror: mirror.read } : {}), true); const panes = shape.panes.length ? paneMaterial(rooms, dirt.noise, now) : null; if (panes) add(paneMesh(shape.panes), panes);
   if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now)); if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now));
   const dark = darkPicture(renderer, scene, camera, { phone, haze: haze?.apply }); air.dress(dark);
 
-  const loop = openLoop({ renderer, scene, camera, ask, spots, draw: (dt) => { air.follow(camera, dt); dark.render(); }, done: () => air.ready }); return Object.assign(loop, { air, dark, has });
+  const loop = openLoop({ renderer, scene, camera, ask, spots, draw: (dt) => { air.follow(camera, dt); dark.render(); }, done: () => air.ready }); return Object.assign(loop, { air, dark, has, panes });
 }
 /** a button under the picture; `act` gives its next words, or nothing */
 export function button(into: HTMLElement, label: string, act: () => string | void): void { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { b.textContent = act() ?? b.textContent; }; into.append(b); }
