@@ -32,6 +32,8 @@ export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; ha
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
+/** a capsule this much thinner than the body feels its way about, so what the body brushes does not count; and it is lifted this far off the ground */
+const THIN = 0.02, LIFT = 0.1;
 
 // Concurrent init calls can each install a different Wasm instance. Objects
 // allocated in the first instance must never be freed through the second.
@@ -158,8 +160,78 @@ export class Physics {
       const in_ = 0.02, free = this.sweepBall(c.radius - in_, t.x + m.x, t.y - c.halfH, t.z + m.z, 0, -1, 0, in_ - m.y, filter & 0xffff);
       out.y = -Math.min(-m.y, Math.max(0, free - in_));
     }
+    const want = Math.hypot(dx, dz), mask = filter & 0xffff, gap = M.bodySkin + THIN;
+    let on = grounded, mine = false;
+    if (dy === 0 && want > 1e-5) {
+      // Something is in the way of a body on the ground. Rapier stops dead, or creeps, where a wall meets ground that leans
+      // into it, so the way along the wall is worked out here as well, and the better of the two is taken.
+      if ((Math.hypot(out.x - dx, out.z - dz) > want * 0.02 || this.inside(t.x + out.x, t.y + out.y, t.z + out.z, mask)) && this.slide(c, dx, dz, out, mask)) mine = on = true;
+      // Running downhill it loses the ground for a tick or two, and a body that is not on the ground cannot jump or turn.
+      if (!on) {
+        const r = c.radius - THIN, under = this.ballDown(r, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, M.groundSnap, mask);
+        if (under && under.normal1.y >= Math.cos(rad(M.slopeClimb))) { out.y -= Math.max(0, under.time_of_impact - gap / under.normal1.y); on = true; }
+      }
+    }
+    // Come to rest on the edge of a step it may say "in the air" for ever: what stops a fall and can be stood on is ground
+    else if (dy < 0 && out.y > dy * 0.5) on = true;
+    // It also ends inside a wall now and then, by a hand's width. Then only as far as the wall.
+    if (!mine && Math.hypot(out.x, out.z) > 1e-5 && this.inside(t.x + out.x, t.y + out.y, t.z + out.z, mask) && !this.inside(t.x, t.y, t.z, mask)) {
+      const l = Math.hypot(out.x, out.z), hit = this.sweepThin(t.x, t.y, t.z, out.x / l, 0, out.z / l, l, mask), n = hit?.normal1,
+        k = n ? Math.max(0, hit!.time_of_impact - gap / Math.max(0.1, -(out.x * n.x + out.z * n.z) / l)) / l : 1;
+      out.x *= k; out.z *= k;
+    }
     this.aim(c, out);
-    return grounded && this.held(c.radius, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, filter & 0xffff);
+    return on && this.held(c.radius, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, mask);
+  }
+  /**
+   * Along the walls that stop a body on the ground, over the ground as it leans. A little lifted, so that the ground
+   * itself is never in the way; along each wall in turn, two at most; and down again. True, with the move in `out`, when
+   * it gets on better than what `out` held, or that ended inside a wall.
+   */
+  private slide(c: Capsule, dx: number, dz: number, out: { x: number; y: number; z: number }, filter: number): boolean {
+    const t = c.body.translation(), steep = Math.cos(rad(M.slopeClimb)), gap = M.bodySkin + THIN;
+    const floor = this.ballDown(c.radius - THIN, t.x, t.y - c.halfH, t.z, M.groundSnap, filter);
+    if (!floor || floor.normal1.y < steep) return false;
+    const up = this.sweepThin(t.x, t.y, t.z, 0, 1, 0, LIFT, filter), lift = up ? Math.max(0, up.time_of_impact - 0.01) : LIFT;
+    if (lift < 0.02) return false;
+    let x = 0, y = lift, z = 0, wx = dx, wz = dz, back = 0; const { x: fx, y: fy, z: fz } = floor.normal1;
+    for (let i = 0; i < 3; i++) {
+      const l = Math.hypot(wx, wz); if (l < 1e-6) break;
+      // (as Rapier has it: the speed is over the ground, so a climb is slower seen from above)
+      const rise = -(fx * wx + fz * wz) / fy, k = i ? 1 : 1 / Math.hypot(1, rise / l), far = Math.hypot(wx * k, rise * k, wz * k), ux = (wx * k) / far, uy = (rise * k) / far, uz = (wz * k) / far;
+      const hit = this.sweepThin(t.x + x, t.y + y, t.z + z, ux, uy, uz, far + 1, filter);
+      // how far to where the gap to the wall is the usual one, or, on the way along it, a hair less
+      const n = hit?.normal1, h = n ? Math.hypot(n.x, n.z) : 0, into = n ? -(ux * n.x + uy * n.y + uz * n.z) : 0;
+      const go = hit && into > 1e-3 ? Math.min(far, Math.max(0, hit.time_of_impact - (i ? gap - 0.003 : gap) / into)) : far;
+      x += ux * go; y += uy * go; z += uz * go;
+      if (go >= far - 1e-6) { if (!i) return false; break; } // (nothing in the way after all)
+      if (!n || h < 0.2) break; // a roof or a floor: Rapier's business
+      // (Rapier leaves a body nearer to a wall than it likes, and it would creep in: a little way back out)
+      const nx = n.x / h, nz = n.z / h, near = Math.min(0.01, Math.max(0, gap - 0.004 - hit!.time_of_impact * into));
+      x += nx * near; z += nz * near; back += near * (nx * dx + nz * dz);
+      const left = 1 - go / far, ax = wx * k * left, az = wz * k * left, against = ax * nx + az * nz;
+      wx = ax - nx * against; wz = az - nz * against;
+      if (wx * dx + wz * dz <= 0) break; // the second wall would turn them round: a corner
+    }
+    const down = this.sweepThin(t.x + x, t.y + y, t.z + z, 0, -1, 0, lift + M.groundSnap, filter);
+    if (!down || down.normal1.y < steep) return false;
+    // (as far off the ground as they were: Rapier lets a walker down a hair, and two centimetres more would be a higher step climbed)
+    y -= down.time_of_impact - Math.min(gap / down.normal1.y, Math.max(0.025, floor.time_of_impact));
+    // Rapier's is kept only when it got clearly farther the way they push: it went up a step
+    const mine = x * dx + z * dz - back, theirs = out.x * dx + out.z * dz, all = dx * dx + dz * dz;
+    if (theirs > mine + all * 0.1 && !this.inside(t.x + out.x, t.y + out.y, t.z + out.z, filter)) return false;
+    if (this.inside(t.x + x, t.y + y, t.z + z, filter) && !this.inside(t.x, t.y, t.z, filter)) return false;
+    out.x = x; out.y = y; out.z = z;
+    return true;
+  }
+  private inside(x: number, y: number, z: number, filter: number): boolean {
+    this.near ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - 0.004);
+    return !!this.world.intersectionWithShape({ x, y, z }, NO_TURN, this.near, undefined, groups(0xffff, filter));
+  }
+  private near: RAPIER.Capsule | null = null;
+  private sweepThin(x: number, y: number, z: number, vx: number, vy: number, vz: number, max: number, filter: number): RAPIER.ColliderShapeCastHit | null {
+    this.thin ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - THIN);
+    return this.world.castShape({ x, y, z }, NO_TURN, { x: vx, y: vy, z: vz }, this.thin, 0, max, false, undefined, groups(0xffff, filter));
   }
   /**
    * Rapier says "grounded" of a body pressed flat against a wall or wedged between two, and would hold it there
@@ -170,12 +242,15 @@ export class Physics {
     const flat = Math.cos(rad(M.slopeSlide)), up = M.stepHeight;
     const under = this.ballDown(r - 0.02, x, y, z, 0.2, filter);
     if (under && under.normal1.y >= flat) return true;
-    const lip = this.ballDown(r + M.bodySkin + 0.02, x, y + up, z, up + 0.2, filter);
-    if (!lip) return false;
     // is there a top to it, a hand in from where it touches? (a ray that starts in a wall says 0)
-    const dx = lip.witness1.x - x, dz = lip.witness1.z - z, k = 1 + 0.05 / Math.max(0.01, Math.hypot(dx, dz));
-    const top = this.cast(x + dx * k, y + up, z + dz * k, 0, -1, 0, up + r + 0.1, filter);
-    return top !== null && top.t > 1e-3 && top.ny >= flat;
+    const topped = (lip: RAPIER.ColliderShapeCastHit | null): boolean => {
+      if (!lip) return false;
+      const dx = lip.witness1.x - x, dz = lip.witness1.z - z, k = 1 + 0.05 / Math.max(0.01, Math.hypot(dx, dz));
+      const top = this.cast(x + dx * k, y + up, z + dz * k, 0, -1, 0, up + r + 0.1, filter);
+      return top !== null && top.t > 1e-3 && top.ny >= flat;
+    };
+    // (the wide ball finds nothing but the wall for somebody on the edge of a stair beside one: the thin one has the edge)
+    return topped(this.ballDown(r + M.bodySkin + 0.02, x, y + up, z, up + 0.2, filter)) || topped(under);
   }
   private ballDown(r: number, x: number, y: number, z: number, max: number, filter: number): RAPIER.ColliderShapeCastHit | null {
     return this.world.castShape({ x, y, z }, NO_TURN, { x: 0, y: -1, z: 0 }, this.ball(r), 0, max, false, undefined, groups(0xffff, filter));
@@ -187,17 +262,20 @@ export class Physics {
    * slope too steep to climb leaves that room), and down onto it. True, with the move in `out`, when it is there.
    */
   stepUp(c: Capsule, dx: number, dz: number, out: { x: number; y: number; z: number }, filter = G_WORLD | G_PLATFORM): boolean {
-    const t = c.body.translation(), g = groups(0xffff, filter), lift = M.stepHeight + M.bodySkin;
-    // a hair thin, so the walls it brushes do not count
-    this.thin ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - 0.02);
-    const free = (x: number, y: number, z: number, vx: number, vy: number, vz: number, max: number) =>
-      this.world.castShape({ x, y, z }, NO_TURN, { x: vx, y: vy, z: vz }, this.thin!, 0, max, false, undefined, g)?.time_of_impact ?? max;
-    if (free(t.x, t.y, t.z, 0, 1, 0, lift) < lift) return false;
-    const room = M.bodyRadius + M.stepDepth;
-    if (free(t.x, t.y + lift, t.z, dx, 0, dz, room) < room) return false;
+    const t = c.body.translation(), lift = M.stepHeight + M.bodySkin, room = M.bodyRadius + M.stepDepth;
+    if (this.sweepThin(t.x, t.y, t.z, 0, 1, 0, lift, filter)) return false;
+    const wall = this.sweepThin(t.x, t.y + lift, t.z, dx, 0, dz, room, filter);
+    if (wall) {
+      // held against a wall beside the stair: up along the wall, then
+      const n = wall.normal1, h = Math.hypot(n.x, n.z); if (h < 0.7) return false;
+      const by = (dx * n.x + dz * n.z) / h, ax = dx - (n.x / h) * by, az = dz - (n.z / h) * by, l = Math.hypot(ax, az);
+      if (l < 0.3) return false;
+      dx = ax / l; dz = az / l;
+      if (this.sweepThin(t.x, t.y + lift, t.z, dx, 0, dz, room, filter)) return false;
+    }
     const x = dx * M.stepDepth, z = dz * M.stepDepth;
     // (the thin capsule's foot is 2 cm up inside the real one)
-    const rise = lift - free(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift) + 0.02;
+    const rise = lift - (this.sweepThin(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift, filter)?.time_of_impact ?? lift) + THIN;
     if (rise < 0.05) return false;
     out.x = x; out.y = rise; out.z = z;
     this.aim(c, out);
