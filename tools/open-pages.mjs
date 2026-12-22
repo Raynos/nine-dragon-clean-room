@@ -22,7 +22,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, relative, resolve } from 'node:path';
 
-const PATIENCE = Number(process.env.PATIENCE ?? 180_000), TABS = 3, SILENCE = Math.max(PATIENCE, 60_000);
+const PATIENCE = Number(process.env.PATIENCE ?? 180_000), TABS = 3, SILENCE = Math.max(PATIENCE, 60_000), STILL = 60_000;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -187,7 +187,7 @@ async function open({ send, listeners }, address) {
   };
   listeners.add(listen);
   const started = Date.now();
-  let seen = 0, enough = 0, buttons = 0;
+  let seen = 0, enough = 0, buttons = 0, still = false, drawn = 0;
   const page = address.slice(base.length).replace(/[/?#].*$/, '');
   try {
     for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
@@ -206,8 +206,12 @@ async function open({ send, listeners }, address) {
       const counter = (await send('Target.attachToTarget', { targetId: blank, flatten: true })).sessionId;
       seen = (await send('Runtime.evaluate', { expression: `(${colours})("${data}")`, awaitPromise: true, returnByValue: true }, counter)).result.value ?? 0;
       await send('Target.closeTarget', { targetId: blank });
+      // (a page may show a still, or a word on black, until its first real picture: it says so itself with <html data-shown="no">, and "yes" from then on.
+      // Without a graphics chip that takes minutes, and holds back all of publishing: there the still will do)
+      still = (await tab('Runtime.evaluate', { expression: 'document.documentElement.dataset.shown === "no"', returnByValue: true })).result.value;
+      if (still && !process.env.CI && Date.now() - started < STILL) continue;
       // Drawn. Give it a moment more to go wrong.
-      if (seen >= enough) { await rest(2000); break; }
+      if (seen >= enough) { drawn = Date.now(); await rest(2000); break; }
     }
     if (bytes / 1e6 > (MOST_MB[page] ?? Infinity)) wrong.push(`it downloads ${(bytes / 1e6).toFixed(1)} MB, more than ${MOST_MB[page]}`);
     if (!wrong.length && seen < enough) wrong.push(loaded ? `nothing to see after ${PATIENCE / 1000} s: ${seen} colours, and a drawn page has ${enough}` : 'never finished loading');
@@ -218,7 +222,7 @@ async function open({ send, listeners }, address) {
     listeners.delete(listen);
     await send('Target.closeTarget', { targetId });
   }
-  return { wrong, seen, asked: buttons, megabytes: bytes / 1e6, seconds: (Date.now() - started) / 1000 };
+  return { wrong, seen, asked: buttons, megabytes: bytes / 1e6, still, seconds: ((drawn || Date.now()) - started) / 1000 };
 }
 
 /** Is this very page online already? It was opened before it went there. */
@@ -253,9 +257,9 @@ let broken = 0;
 await Promise.all(Array.from({ length: fingers ? 1 : TABS }, async () => {
   for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
     if (await isOnline(page)) { console.log(`online ${page || '(front page)'}, the same`); continue; }
-    const { wrong, seen, asked, megabytes, seconds } = await open(browser, `${base}${!page || /[?#]/.test(page) ? page : `${page}/`}`);
+    const { wrong, seen, asked, megabytes, seconds, still } = await open(browser, `${base}${!page || /[?#]/.test(page) ? page : `${page}/`}`);
     if (wrong.length) broken++;
-    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${megabytes.toFixed(1)} MB, ${seen} colours${fingers ? `, ${asked} times asked` : ''}`);
+    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${megabytes.toFixed(1)} MB, ${seen} colours${still ? ', only its still picture so far' : ''}${fingers ? `, ${asked} times asked` : ''}`);
     for (const line of new Set(wrong.slice(0, fingers ? 40 : 6))) console.log(`    ${String(line).slice(0, 400).replaceAll('\n', '\n    ')}`);
   }
 }));

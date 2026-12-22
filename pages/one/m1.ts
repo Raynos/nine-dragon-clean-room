@@ -15,6 +15,8 @@ import type { Beat, Game, Mission, Playing } from './types';
 /** the films, if they are here. Until then each is a short black, so that nobody sees Zhen appear out of nothing */
 const films = import.meta.glob('../../src/film/one.ts')['../../src/film/one.ts'] as (() => Promise<Partial<Record<'c1' | 'c2' | 'c3', Beat>> & { people(): Promise<Map<string, { body: Hero }>> }>) | undefined;
 const plays = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => film(id, async (c) => { const f = (await films?.())?.[id]; if (!f) throw new Error('it is not made yet'); return f(c); }, secs);
+// (the first of them is what the page opens with: its files come beside everything else, and not after the car)
+void films?.().catch(() => undefined);
 /** her body, one for the film before the duel, the duel and the film after it */
 const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) { game.light.edge?.on(zhen.body.group); game.zhen ??= zhen.body; } };
 const withHer = (beat: Beat): Beat => async (c) => { await zhenOf(c.game); return beat(c); };

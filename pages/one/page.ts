@@ -25,6 +25,7 @@ import { GoalLine } from '../../src/zone/goal-line';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 import { press } from '../../src/core/sheet';
+import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
@@ -46,8 +47,9 @@ const warned = (): Promise<void> => new Promise((go) => {
 async function boot(): Promise<void> {
   if (coarse) await warned();
   document.body.classList.add('loading');
-  const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), screen = await Screen.open(canvas, q), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
-  const mission = await missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1'), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (SEEN.includes(mission.id)) shelf?.setItem('mission', mission.id);
+  const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
+  // (both at once: the one waits for the graphics chip and the surfaces, the other for its files)
+  const [screen, mission] = await Promise.all([Screen.open(canvas, q), missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1')]), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (SEEN.includes(mission.id)) shelf?.setItem('mission', mission.id);
   if (!SEEN.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { void ctx!.resume(); }); }
   if (q.has('new') || q.has('at')) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
@@ -76,26 +78,32 @@ async function boot(): Promise<void> {
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
-  const hints = new Map<PlayedGame, Hints>(), box = new HintBox(), more = new More(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);
+  const hints = new WeakMap<PlayedGame, Hints>(), box = new HintBox(), more = new More(), shown = toldOn(shelf), use = Object.assign(document.createElement('div'), { className: 'hint-box' }); use.setAttribute('role', 'status'); use.hidden = true; document.body.append(use);
   // (on glass the box is the button itself: there is no other for what one takes hold of)
   const hold = (on: boolean) => (e: Event): void => { if (input.device !== 'touch') return; e.preventDefault(); input.set('interact', on); };
   use.addEventListener('pointerdown', hold(true)); for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) use.addEventListener(up, hold(false));
-  const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), hooks: () => g.hero.moreHooks(g.hero.eye).length > 0 }), shown))); return h; };
+  const hintsOf = (g: PlayedGame): Hints => { let h = hints.get(g); if (!h) hints.set(g, (h = new Hints(firstHints(g.fight, { part: () => mission.parts?.[run.beat.id] ?? null, handle: () => !!playing?.use?.(), /* (only when Q would catch) */ hooks: () => g.hero.hook !== null }), shown))); return h; };
+  /** he hangs from the car's edge, or stands on the platform behind it: after two seconds the page says how he gets up */
+  const belows = new WeakMap<PlayedGame, Below>(), belowOf = (g: PlayedGame): Below | null => { const own = g.deck && g.rides.get('roof'); if (!own) return null; let b = belows.get(g); if (!b) belows.set(g, (b = new Below(g.hero, own))); return b; };
   const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false, onBlack = '';
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
     veiled = true; dark(true); const whole = async (): Promise<void> => { await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
-    void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(() => { veiled = false; document.body.classList.remove('loading'); if (!behind) dark(false); });
+    void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(() => {
+      veiled = false; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
+      // (straight from the still into the picture, with no black in between)
+      const first = document.getElementById('first'); if (first && !first.classList.contains('gone')) { if (!behind) { black.style.transition = 'none'; void black.offsetWidth; black.style.transition = ''; } first.classList.add('gone'); setTimeout(() => first.remove(), 900); }
+    });
   };
   run.on((e) => {
     events.push({ type: e.type, id: 'id' in e ? e.id : undefined, t: time });
     if (e.type === 'opens') dark(true);
-    if (e.type === 'beat') { if (mission.id === 'm1') one.beat(e.id as M1Beat); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; }
+    if (e.type === 'beat') { if (mission.id === 'm1') one.beat(e.id as M1Beat); const scene = mission.scenes?.[e.id]; if (scene !== undefined) words.enter(scene); words.street(mission.streets?.[e.id] ?? null); if (!document.body.classList.contains('loading')) wait.textContent = ''; const here = run.beat.place; if (here !== seen) { seen = here; cover(); } else dark(false); offer = 0; }
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
     if (e.type === 'over') { playing = null; if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); }
-    if (e.type === 'broken') { console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
+    if (e.type === 'broken') { document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !words.talking) run.skip(); });
   // (the film's own layer: its black, its title, its words and its press. Between films it has nothing to show)
@@ -109,7 +117,7 @@ async function boot(): Promise<void> {
     game?.tick(run.phase === 'on' ? playing : null, words.talking || run.phase !== 'on');
     const u = run.phase === 'on' ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') playing = null;
-    if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); keeper.tick(M.tick);
+    if (game && run.phase === 'on') hintsOf(game).tick(M.tick / game.hero.pace); keeper.tick(M.tick); if (game) belowOf(game)?.tick(M.tick);
   };
   const frame = (dt: number): void => {
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
@@ -124,7 +132,7 @@ async function boot(): Promise<void> {
     const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
-    offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);
+    offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact'); if (says) { const caps = press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, is = `${caps.join()} ${says.text} ${!!pr?.hold}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), ...caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
     document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
@@ -141,4 +149,4 @@ async function boot(): Promise<void> {
     async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } } });
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
-boot().catch((e: unknown) => { console.error(e); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });
+boot().catch((e: unknown) => { console.error(e); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : String(e)}`; });
