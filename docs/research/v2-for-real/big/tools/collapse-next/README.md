@@ -48,7 +48,7 @@ too long, and the worst:
 in one or two blocks are too stiff to sag over the gap. The posts beside it then
 get too little load: 218 kN in place of 333 in building 36. On the five I cut in
 steps, four blocks a beam brought the frozen one within 15% of its fine cut. The
-new one still came out up to 33% too low there, which is the safe side.
+new one was still between 33% too low and 19% too high there.
 
 "Fine" is the best I have, not a hand sum. Two of the five (34 and 60) still
 jump about between 4 blocks, 6 blocks and the fine cut.
