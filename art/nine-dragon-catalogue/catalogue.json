@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:01:51.547250+00:00",
+  "updated": "2026-12-22T14:06:07.115807+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5282,7 +5282,7 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "scope": "First original standalone storage rack for this target. Historical horizontal stock table and kite display remain separate. Not gameplay tested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-kestrel-32-kite-village-upright-stock-rack-v1",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
@@ -11623,10 +11623,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "wearable or groom",
-      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms"
+      ]
     },
     {
       "id": "people-wardrobe.messy-short-hair",
@@ -31401,6 +31404,31 @@
   ],
   "packs": [
     {
+      "name": "Lantern House • Willowsheen 21 shoulder-length cut",
+      "desc": "Exact P1 Lantern House layered shoulder-length hair. Off-centre part, tactile chestnut directional fibres, swept geometric locks, and separate feathered tips over modeled shoulders. Original 53-joint head bind. Five genuine yaw samples at each detail tier on the exact unshipped neutral avatar, and actual shoulder clearance. Three verified GLBs, editable source and 12 labeled native WebGL proof frames, including exact byte-replayed archived match. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-2.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-3.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-4.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-5.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-6.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-7.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-8.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-9.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-10.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-11.webp",
+        "previews/ultra-lantern-house-willowsheen-21-shoulder-length-cut-v2-12.webp"
+      ]
+    },
+    {
       "name": "Eighteen Steps • Wing Kee Gilt Pair fascia",
       "desc": "Exact independent Wing Kee painted shop board, not the pole, mirror or chair. Newly lettered oxblood timber with shaped iron edges, cast brass ornaments with true open loops and physical rear straps. Three compact deterministic tiers, unchanged exact envelope and matched native WebGL archive/doorway proof. Non-emissive static art only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-wing-kee-gilt-pair-v2",
@@ -31427,8 +31455,8 @@
       "name": "Kite Village • Copper Kestrel No. 32 upright stock rack",
       "desc": "First authored standalone upright cotton stock rack for the exact Kite Village catalogue row. Three independent shelves take nine differently wound, actually through-bored reels. Carved alder, pressed metal feet, copper diagonal bracing and a legible inventory plate. The matched native proof changes only this new sample slot with exact archived neighboring furniture visible. Not a duplicate of the horizontal low spool tray or West Market winder; no game integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/copper-kestrel-32-kite-village-upright-stock-rack-v1",
-      "status": "V2 revision / existing target, earlier source preserved",
-      "metricMode": "revision",
+      "status": "First standalone artwork / previously proposed target",
+      "metricMode": "original",
       "actualGLBCount": 3,
       "materialCarrierGLBs": 0,
       "materialTargetCount": 0,
@@ -57663,6 +57691,29 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Water Tower Village · Lotus Rainwell",
+      "desc": "Four untouched source-pinned GLBs shown at real scale: Rainbell cistern, Swallowwalk catwalk, Lotus Spout wash point and Rain Pear tray. Native rays check roof, riser and bench datums. Rooftop and skyline are demo scenery; no added asset pack or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/lotus-rainwell-rooftop-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/lotus-rainwell-roof-court.webp",
+          "label": "The cistern, wash point and nursery roof from above"
+        },
+        {
+          "path": "previews/lotus-rainwell-roof-cistern.webp",
+          "label": "Tank plinth and elevated access from the courtyard"
+        },
+        {
+          "path": "previews/lotus-rainwell-roof-wash.webp",
+          "label": "Glazed catch basin and two brass spouts at ground level"
+        },
+        {
+          "path": "previews/lotus-rainwell-roof-nursery.webp",
+          "label": "Rain Pear tray on the communal bench"
+        }
+      ]
+    },
     {
       "name": "The Balance · Cloud Observatory",
       "desc": "Five verified GLBs: Daymark compass terrace, Equinox Twin Pavilion, Double Fan rail, Pearl Ascent and Azure Loom. Real native rays recover the six original stair heights and actual compass recess. Geometry skyline, mountains and clouds are verification scenery. Standalone art; not a new pack count.",
