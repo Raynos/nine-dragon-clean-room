@@ -201,6 +201,13 @@ export class Score {
     for (let i = 0; i < n; i++) sum += d / this.pace(from + (i + 0.5) * d);
     return sum;
   }
+  /** when something hits: a blow that lands, or a shock through the lens */
+  get hits(): number[] { return [...this.shaken.map((x) => x.t), ...[...this.keyed.blows.values()].flat().map((b) => b.t + (b.parts?.[0] ?? 0))]; }
+  /** when the first thing happens in it: a step, a leap, a blow, a word or a change; null: nothing does */
+  get first(): number | null {
+    const t = [...[...this.ways.values()].flatMap((w) => w.legs.map((l) => l.t)), ...[...this.keyed.blows.values(), ...this.keyed.stances.values()].flat().map((b) => b.t), ...this.lines.map((l) => l.t), ...this.events.map((e) => e.t), ...this.setting.map((x) => x.t)];
+    return t.length ? Math.max(0, Math.min(...t)) : null;
+  }
   /** the press it waits for now */
   press(t: number): Score['presses'][number] | null { return this.presses.find((p) => t >= p.t && t < p.end) ?? null; }
   title(t: number): (Timed<Item<'titles'>> & { k: number }) | null {
