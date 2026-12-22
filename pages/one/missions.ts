@@ -14,6 +14,12 @@ export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'T
 /** the places of the open city: each comes with the mission that is played there (Mission.free), or is a file of its own (src/zone/places). `HOME`: where he enters it the first time */
 const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
 export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
+/** what a place is called before it is open: by its id, `night-market` is Night Market */
+const CALLED: Readonly<Record<string, string>> = { [HOME]: 'Stair street' };
+export const placeName = (id: string): string => CALLED[id] ?? id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+/** the place he stands in when he goes into the city at that mission's end: where it left him, if that is a place of the city already */
+const ENDS: Readonly<Record<string, string>> = { m1: 'night-market' };
+export const outOf = (mission: string): string => (ENDS[mission] in PLACES ? ENDS[mission] : HOME);
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

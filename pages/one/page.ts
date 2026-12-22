@@ -37,7 +37,7 @@ import { mmoPage } from '../../src/mmo/page';
 import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
-import { after, FINISHED, HOME, missionOf, PLACES, SEEN } from './missions';
+import { after, FINISHED, HOME, missionOf, outOf, PLACES, SEEN } from './missions';
 import { OneGame } from './game';
 import { More } from './more';
 import { ANEW, arrived, FROM, Pause, paused, wipe, STAY } from './pause';
@@ -115,7 +115,7 @@ async function boot(): Promise<void> {
   const roam = async (f: NonNullable<typeof free>): Promise<void> => {
     const g = await open(f.place, f.open), spot = shelf?.getItem('spot'); shelf?.removeItem('spot'); await f.opens?.(g as Game); g.put((spot && f.spot?.(spot)) || f.mark); game = g; haul.free = true; pays(g);
     town = await Open.begin({ place: f.ground.id, game: g as Game, ground: f.ground, visit, fight: g.fight, input, clock: visit.city.clock, mmo, haul, soon: () => keeper.soon(), menu: (page) => pause.shows(() => page(() => pause.resume())), window: (on) => pause.aside(on), missions: SEEN, mission: (id) => to(id, visit.quests.done(id) ? id : null), goes: (place, spot) => enters(place, spot) }); playing = town.playing;
-    one.at(mission.id, run.beats.at(-1)!.id, f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ words.street(visit.quests.done(mission.id) ? mission.after ?? null : null); step('free'); cover();
+    one.at(f.sounds?.mission ?? mission.id, run.beats.at(-1)!.id, f.sounds?.place ?? f.place); words.enter(null); /* (what they say after the mission, nobody says before it) */ words.street(!f.sounds && visit.quests.done(mission.id) ? mission.after ?? null : null); step('free'); cover();
   };
   /** one tick of it. Beaten, he gets up where he came in; who is down stays down */
   const walks = (g: PlayedGame): void => {
@@ -157,7 +157,7 @@ async function boot(): Promise<void> {
   /** into the city, to that place of it */
   const enters = (place: string, spot?: string): void => { keeper.now(); if (!where) shelf?.setItem(FROM, mission.id); if (spot) shelf?.setItem('spot', spot); else shelf?.removeItem('spot'); shelf?.setItem(STAY, place in PLACES ? place : HOME); again(); };
   const again = (): void => { /* (the picture he leaves stands there until the next one is drawn) */ if (game && !veiled) { game.draw(0, clock.between, playing); goes(still(canvas)); } else goes(null); const at = new URL(location.href); at.search = ''; if (location.search) location.replace(at); else location.reload(); };
-  const pause: Pause = new Pause(input, () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all'), enters, place: free?.ground.name ?? null }),
+  const pause: Pause = new Pause(input, () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, done: (id) => visit.quests.done(id), go: (id, fresh) => to(id, fresh ? id : null), whole: () => to('m1', 'all'), enters, place: free?.ground.name ?? null, at: where ? shelf?.getItem(STAY) ?? HOME : null }),
     (on) => { /* (he may have put something on) */ if (!on) haul.refits(); if (on) { audio.suspend(); void ctx?.suspend(); } else { audio.resume(); void ctx?.resume(); } });
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
@@ -205,7 +205,7 @@ async function boot(): Promise<void> {
 
   $('again').onclick = () => to(mission.id, mission.id);
   if (next) { const on = $('next'); on.hidden = false; on.onclick = () => to(next, null); }
-  $('stay').onclick = () => enters(HOME);
+  $('stay').onclick = () => enters(outOf(mission.id));
   if (!free && (q.has('new') || ask === mission.id)) run.forget();
   if (free) roam(free).catch((e: unknown) => { shelf?.removeItem(STAY); throw e; }); else run.begin(q.get('at') ?? undefined);
   let last = 0; const loop = (now: number): void => { const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; frame(dt); };

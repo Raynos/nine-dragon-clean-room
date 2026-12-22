@@ -99,7 +99,7 @@ export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>
 export interface Free {
   /** one of the mission's places; with `open` only its name */ place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground;
   /** a place that belongs to no mission: src/zone/places/<id>.ts exports it as `free`, and `?city=<id>` opens it */ open?(host: Host): Promise<PlayedGame>;
-  /** once, before he sees it */ opens?(game: Game): Promise<void>;
+  /** once, before he sees it */ opens?(game: Game): Promise<void>; /** whose sounds and music it has (src/one/sound.ts), if not those of the mission it comes with. Then that mission's street lines are not said there either */ sounds?: { mission: string; place: string };
   /** beaten there: where he gets up, if not at `mark` */ rise?(at: Vec): Mark; /** where he stands when he has travelled to that spot of it (Base.goes) */ spot?(name: string): Mark | null;
 }
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */

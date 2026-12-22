@@ -8,7 +8,7 @@ import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
 import { forget } from '../../src/menu/slots';
 import { CityFile, type Shelf } from '../../src/zone/saves';
-import { HOME, SEEN, TITLES } from './missions';
+import { HOME, placeName, PLACES, SEEN, TITLES } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
 /** the missions he has been in, in order: those the game leads into, up to the furthest */
@@ -24,17 +24,21 @@ export const STAY = 'stay';
 /** the mission he came into the city from: he stands at its door */
 export const FROM = 'from';
 
-export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the city; `place`: where he is in it now */ enters?: (place: string) => void; place?: string | null; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
+export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the city; `place`: where he is in it now */ enters?: (place: string) => void; place?: string | null; /** and that place's id */ at?: string | null; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
     ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
     ...(o.enters && !o.place ? [{ act: 'Enter the city', note: 'Leave the mission for now', do: () => o.enters!(HOME) }] : []),
+    ...(o.enters && Object.keys(PLACES).length > 1 ? [{ go: 'Places', note: o.place ?? undefined, open: () => places(o) }] : []),
     { go: 'Missions', note: o.place ?? TITLES[o.here], open: () => missions(o) },
     { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
     { go: 'Settings', open: settingsPage },
   ] satisfies Row[],
+});
+const places = (o: Does): Page => ({
+  id: 'places', title: 'Places', rows: () => Object.keys(PLACES).map((id): Row => ({ act: placeName(id), note: id === o.at ? 'You are here' : undefined, do: () => (id === o.at ? o.resume() : o.enters!(id)) })),
 });
 const missions = (o: Does): Page => {
   const can = reached(o.shelf, o.here);
