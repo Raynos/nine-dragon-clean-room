@@ -62,6 +62,10 @@ Read this first, then your row in
 - Do not trust a timing taken while others are working. Take it under the timing lock:
   `node tools/timing.mjs -- <command>`. Put `--busy` before the `--` for a long build, test or
   capture, so that it waits for a timing to end.
+- To time the graphics chip, take a quiet window of five minutes at most:
+  `node tools/quiet-window.mjs --label "what (row)" --keep <your browser session> -- <command>`.
+  It holds everybody's browsers, tests and testers where they are, then lets them go on. If your
+  browser stands still for a few minutes, that is why: wait, and do not end it.
 - Scratch files go in your own scratch folder, never in the repository.
 
 ## Code
