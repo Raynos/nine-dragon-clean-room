@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:40:06.418184+00:00",
+  "updated": "2026-12-22T06:46:14.876872+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3914,10 +3914,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-rain-swallow-lantern-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow"
+      ]
     },
     {
       "id": "fort-ward.service-storage-crate",
@@ -6594,10 +6597,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-garden",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-first-light-fine-dining-table-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-garden"
+      ]
     },
     {
       "id": "cloud-terrace.garden-stone-sculpture",
@@ -13705,10 +13711,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-copper-lark-sp17",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop"
+      ]
     },
     {
       "id": "birdshop.rectangular-wire-birdcage",
@@ -17355,10 +17364,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ripple-sill-washroom-awning-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.jalousie-louver-window",
@@ -18542,10 +18554,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-guzheng-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.twin-hexagonal-erhu-and-bows",
@@ -20467,10 +20482,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-golden-current-koi-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.butterfly-kite",
@@ -29807,6 +29825,116 @@
     }
   ],
   "packs": [
+    {
+      "name": "Copper Lark SP17 • Sparrow Town Metal Cage",
+      "desc": "Remasters the exact Sparrow Town suspended metal cage: open blued-steel ribs and compound bonnet, inset arched gate and real bronze details, independent crossed hanger links, copper catch tray, perch and two recessed glazed crocks. Preserves the original metric origin and hanging envelope; actual fast WebGL views plus the rebuilt V2D donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-copper-lark-sp17",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-copper-lark-sp17-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-copper-lark-sp17-2.webp",
+        "previews/ultra-sparrow-copper-lark-sp17-3.webp",
+        "previews/ultra-sparrow-copper-lark-sp17-4.webp",
+        "previews/ultra-sparrow-copper-lark-sp17-5.webp",
+        "previews/ultra-sparrow-copper-lark-sp17-6.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Golden Current 03 painted silk koi",
+      "desc": "Original physical KV03 footprint with shaped indigo and vermilion painted silk, cambered bamboo rib cage, stitched bindings and folded streamer. Exact original official digest matched at three shared WebGL setups: full, close and rooftop terrace. Three independently reimported static LODs; no level integration or flight simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-golden-current-koi-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-golden-current-koi-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-golden-current-koi-v2-2.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-3.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-4.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-5.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-6.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-7.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-8.webp",
+        "previews/ultra-kite-village-golden-current-koi-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Rain Swallow Lantern • Fort Ward courtyard",
+      "desc": "Original glazed Fort Ward courtyard lamp with sculpted patinated body, pressed copper hex hood, cast stone foot, six thick reeded panes, and separate opal core. Three native-verified tiers preserve both donor guide anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-rain-swallow-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-rain-swallow-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-2.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-3.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-4.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-5.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-6.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-7.webp",
+        "previews/ultra-fort-ward-rain-swallow-lantern-v2-8.webp"
+      ]
+    },
+    {
+      "name": "First Rain • Arched Guzheng",
+      "desc": "A workshop guzheng with a genuinely cambered paulownia soundboard, rosewood trestles, gilt floral inlay and 21 individually modeled strings and bridges. Three static mesh tiers preserve the original workshop placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-guzheng-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-first-rain-guzheng-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-first-rain-guzheng-v2-2.webp",
+        "previews/ultra-first-rain-guzheng-v2-3.webp",
+        "previews/ultra-first-rain-guzheng-v2-4.webp",
+        "previews/ultra-first-rain-guzheng-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Table • First Light dining setting",
+      "desc": "Cloud Terrace fine dining table with walnut legs, goldwork, celadon, a woven runner and two places set. Three fitted LODs. Original parasol and sculpted stone shown only as context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-first-light-fine-dining-table-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-first-light-fine-dining-table-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-first-light-fine-dining-table-v2-2.webp",
+        "previews/ultra-cloud-terrace-first-light-fine-dining-table-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Ripple Sill | Frosted Washroom Awning",
+      "desc": "Rain-marked celadon and limewash bay with three fixed pressed-glass panels and a genuinely open angled sash, paired hinges and stays, and real internal latch. Matched original and controlled glass reimport proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ripple-sill-washroom-awning-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ripple-sill-washroom-awning-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ripple-sill-washroom-awning-v2-2.webp",
+        "previews/ultra-ripple-sill-washroom-awning-v2-3.webp",
+        "previews/ultra-ripple-sill-washroom-awning-v2-4.webp",
+        "previews/ultra-ripple-sill-washroom-awning-v2-5.webp",
+        "previews/ultra-ripple-sill-washroom-awning-v2-6.webp",
+        "previews/ultra-ripple-sill-washroom-awning-v2-7.webp"
+      ]
+    },
     {
       "name": "Cloudstep Gate • Cloud Terrace stair entry",
       "desc": "Original limestone voussoirs, celadon curved ceramic eaves, cedar brackets, bronze cloud scrolls and two amber lanterns. Three physically validated tiers preserve the original open keyhole, matched tread levels, and metric envelope.",
