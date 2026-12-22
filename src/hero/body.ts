@@ -169,6 +169,9 @@ export function buildLimb(g: Geo, B: Body, kind: 'arm' | 'leg', side: Side, a: n
 
 /** Skin of the body sits under no painted map, so it is this much darker than the tone the face starts from. */
 export const BODY_TINT = 0.76;
+/** ... and where much of it is seen beside the face it is warmer by this, or the head looks put on from another man (measured in the picture, head and arm
+ * equally bright). A body that has it says so: `userData.tone` of its skin mesh */
+export const BARE_TONE: readonly [number, number, number] = [1, 0.9, 0.79];
 
 export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];

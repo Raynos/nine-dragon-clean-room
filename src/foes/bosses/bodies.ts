@@ -1,5 +1,5 @@
 // The district bosses as bodies, and what each has with him as things of their own, for the fight to move and to hide.
-// Luk, head of the stair porters, 52: big, heavy in the shoulders, a singlet, trousers rolled over rubber shoes, a callus like a
+// Luk, head of the stair porters, 52: big, heavy in the shoulders, a singlet, trousers rolled over flat cloth shoes, a callus like a
 // fist where the pole lies. Tsang, 38, forty-one fights: lean, bare to the waist, shorts, gloves, wrapped wrists.
 import * as THREE from 'three/webgpu';
 import { band, overShoulder, singlet, trunkRing } from '../../hero/chest';
@@ -9,33 +9,22 @@ import type { GangRole } from '../../hero/gang';
 import { pad } from '../../hero/guard';
 import type { CreateOptions, Hero } from '../../hero/hero';
 import { tinCan } from './cans';
-import { BODY_TINT } from '../../hero/body';
 
 export type Boss = GangRole & Pick<CreateOptions, 'fittings'>;
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const GREY = hex(0x85817b), INK: RGB = [0.014, 0.012, 0.012], RUBBER = hex(0x20211f), INDIGO = hex(0x3a4148), COTTON = hex(0xb9ad95), RUST = hex(0x7d3420), CLOTH = hex(0xaea68f), STRIPE = hex(0x2d4f74);
+const GREY = hex(0x85817b), INK: RGB = [0.014, 0.012, 0.012], BLACKCLOTH = hex(0x23221f), INDIGO = hex(0x3a4148), COTTON = hex(0xb9ad95), RUST = hex(0x7d3420), CLOTH = hex(0xaea68f), STRIPE = hex(0x2d4f74);
 const RED = hex(0xa81f1c), CREAM = hex(0xe2d9c4), GLOVE = hex(0x8d1a16), GOLD = hex(0xb98a35), BLACK = hex(0x1a1a1c);
 const bare: Outfit = {
-  coat: { col: COTTON, trim: COTTON, hem: 0.9, flare: 0, sleeve: 0.2, sash: null, belt: null }, stripped: true, trousers: INDIGO, boots: { col: RUBBER, top: 1.8, sole: 0.02, soleCol: hex(0x6d6a5e) },
+  coat: { col: COTTON, trim: COTTON, hem: 0.9, flare: 0, sleeve: 0.2, sash: null, belt: null }, stripped: true, trousers: INDIGO, boots: { col: BLACKCLOTH, top: 1.96, sole: 0.009, soleCol: hex(0x4f4130) },
   bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: GREY, style: 'short' }, held: null,
 };
 
-/** where the pole has lain for thirty years: a cushion of hard skin on top of each shoulder, the left one like a fist */
+/** where the pole has lain for thirty years: a cushion of hard skin on top of each shoulder, the left one like a fist (chest.ts grows it) */
 const CALLUS = { L: 1, R: 0.55 } as const, CARRY = 0.125;
-function callus(W: Wardrobe): void {
-  const { B, gear: g } = W, s = B.s, tone = B.skinTone.map((v, i) => v * BODY_TINT * [1.12, 0.93, 0.84][i]) as RGB;
-  for (const [side, k] of Object.entries(CALLUS)) {
-    const x0 = (side === 'L' ? 1 : -1) * CARRY, line = overShoulder(B, x0, 0.3, 0.3, -0.004, 6), mid = (line.length - 1) / 2;
-    // (laid along the line over the shoulder: `y` goes from front to back)
-    const at = (y: number): THREE.Vector3 => { const u = Math.min(line.length - 1.001, Math.max(0, mid + y / (0.022 * s))), i = Math.floor(u); return line[i].clone().lerp(line[i + 1], u - i); };
-    pad(g, (x, y, lift, o) => { const p = at(y); return o.set(p.x + x, p.y + lift - 6 * x * x / s, p.z); }, { w: 0.036 * s * (0.7 + 0.3 * k), h: 0.046 * s * (0.7 + 0.3 * k), n: 2.3, thick: 0.007 * s * k, crown: 0.015 * s * k, mat: MAT.skin, col: tone, skin: (p, o) => { B.torsoSkin(p, o); }, seg: 14 });
-  }
-}
-
 export const LUK: Boss = {
   seed: 1201, params: { sex: 0, age: 52, neck: 0.012, height: 1.84, build: 0.72, muscle: 0.92, skin: 0.56, legRatio: -0.25, headScale: 0.98, face: { jawWidth: 0.85, chin: 0.1, cheek: 0.1, brow: 0.65, browTilt: 0.1, noseWidth: 0.6, noseLen: 0.2, eyeSize: -0.25, lips: 0.1, fat: 0.25 } },
-  outfit: { ...bare, coat: { ...bare.coat, sash: RUST }, legs: { end: 1.36, wide: 0.012, roll: true } },
-  fittings: (W) => { singlet(W, COTTON); callus(W); },
+  outfit: { ...bare, stripped: CALLUS, coat: { ...bare.coat, sash: RUST }, legs: { end: 1.36, wide: 0.012, roll: true } },
+  fittings: (W) => { singlet(W, COTTON); },
 };
 
 /** the end of his forearms: tape to a hand above the wrist, and over it the glove, laced, with its own thumb */
@@ -43,7 +32,7 @@ function gloves(W: Wardrobe): void {
   const { B, gear: g } = W, s = B.s, { restPos, id } = B.rig;
   for (const sd of ['L', 'R'] as const) {
     const m = g.mark(), sx = sd === 'L' ? 1 : -1;
-    g.tube([1.62, 1.64, 1.7, 1.76, 1.82, 1.88, 1.9].map((t, i) => B.limbRing('arm', sd, t, (i ? 0.005 : -0.002) * s)), 14, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o), disp: (r, _i, a) => 0.0016 * s * Math.sin(r.s! * 110 + a), col: (r, _i, a, o) => { const k = 0.88 + 0.12 * Math.sin(r.s! * 110 + a); for (let i = 0; i < 3; i++) o[i] = CREAM[i] * k; } });
+    g.tube([1.62, 1.64, 1.7, 1.76, 1.82, 1.88, 1.9].map((t, i) => B.limbRing('arm', sd, t, (i ? 0.0125 : -0.002) * s)), 14, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o), disp: (r, _i, a) => 0.0016 * s * Math.sin(r.s! * 110 + a), col: (r, _i, a, o) => { const k = 0.88 + 0.12 * Math.sin(r.s! * 110 + a); for (let i = 0; i < 3; i++) o[i] = CREAM[i] * k; } });
     g.smooth(m);
     // the glove goes on from the wrist: cuff, throat, the padded fist, rounded off
     const wrist = B.limbRing('arm', sd, 2), dir = restPos[id[`hand${sd}`]].clone().sub(restPos[id[`fore${sd}`]]).normalize(), m2 = g.mark(), hand = id[`hand${sd}`];

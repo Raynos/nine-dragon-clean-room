@@ -19,9 +19,9 @@ function kit(shirt: RGB): (W: Wardrobe) => void {
     for (const [x, lift, w, k] of [[0.128, 0.017, 0.074, 0.82], [0.122, 0.038, 0.066, 1]] as const) band(g, B, overShoulder(B, x, 0.3 - 0.05 * k, 0.2, lift, 6), w, 0.0105, 12, trunk, (v, a) => { const seam = v < 0.035 || v > 0.965 || Math.abs(Math.sin(a)) > 0.97; return (seam ? SEAM : HESSIAN).map((c) => c * k * (0.92 + 0.1 * Math.sin(v * 90 + a * 7))) as RGB; });
     // a broad belt under the sash, and the hook that hangs from it on his right
     const y = yb - 0.055 * s, m = g.mark();
-    g.tube([[-0.024, 0.016], [-0.024, 0.029], [0, 0.0315], [0.024, 0.029], [0.024, 0.016]].map(([d, e]) => ({ ...trunkRing(B, y + d * s, e * s), s: d })), 20, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => trunk(p, o), col: (r, _i, a, o) => { const k = 0.9 + 0.25 * Math.sin(a * 5), c = Math.abs(r.s!) > 0.02 ? RUBBED : HIDE; for (let i = 0; i < 3; i++) o[i] = c[i] * k; } });
+    g.tube([[-0.024, 0.016], [-0.024, 0.033], [0, 0.0355], [0.024, 0.033], [0.024, 0.016]].map(([d, e]) => ({ ...trunkRing(B, y + d * s, e * s), s: d })), 20, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => trunk(p, o), col: (r, _i, a, o) => { const k = 0.9 + 0.25 * Math.sin(a * 5), c = Math.abs(r.s!) > 0.02 ? RUBBED : HIDE; for (let i = 0; i < 3; i++) o[i] = c[i] * k; } });
     g.smooth(m);
-    pad(g, waist(0, y, 0.032 * s), { w: 0.034 * s, h: 0.03 * s, n: 5, thick: 0.007 * s, mat: MAT.metal, col: BRASS, skin: trunk, seg: 10 });
+    pad(g, waist(0, y, 0.036 * s), { w: 0.034 * s, h: 0.03 * s, n: 5, thick: 0.007 * s, mat: MAT.metal, col: BRASS, skin: trunk, seg: 10 });
     const on = waist(-0.62, y, 0.034 * s), at = (x: number, up: number, lift: number): Vector3 => on(x * s, up * s, lift * s, new Vector3());
     pad(g, waist(-0.62, y - 0.012 * s, 0.032 * s), { w: 0.022 * s, h: 0.04 * s, n: 4, thick: 0.007 * s, mat: MAT.leather, col: OX, edge: RUBBED, skin: trunk, seg: 8 });
     cord(g, [-0.055, -0.02, 0.02, 0.055].map((x) => at(x, 0.012, 0.012)), 0.0125 * s, MAT.leather, WOOD, trunk, 7);

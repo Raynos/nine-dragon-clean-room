@@ -47,7 +47,7 @@ export interface Outfit {
   /** A guard's working gear: carrier, caps, belt, helmet (guard.ts); wider trousers with it. */
   guard?: Guard | null;
   /** No coat: chest, back and arms are bare (chest.ts). `coat` still says how he carries his arms. */
-  stripped?: boolean;
+  stripped?: boolean | /** and how thick the hard skin is on top of each shoulder, for one who carries */ { L: number; R: number };
   /** His hands are inside something of his own that has their shape (a boxer's gloves): they are not made. */
   mitts?: boolean;
   /** Trousers that end higher: at this station of the leg (1 the knee, 2 the ankle), so much wider there (m), turned up into a roll or not. Below them the leg is bare. */
@@ -157,6 +157,8 @@ export function trousers(W: Wardrobe) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
     const rs = (work ? [...LEG.filter((t, i) => t < end - 0.02 && (W.out.guard || i % 3 !== 1)), end] : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
     if (cut) { for (const r of rs) { const k = (cut.wide ?? 0) * B.s * ss(0.1, end, r.s!); r.rx += k; r.rz += k; } const e = (d: number, o: number): Ring => B.limbRing('leg', sd, end + d, (0.016 + (cut.wide ?? 0) + o) * B.s); rs.push(e(0.004, -0.004), e(-0.06, -0.006)); if (cut.roll) { const m = g.mark(); g.tube([e(-0.1, 0.003), e(-0.092, 0.012), e(-0.05, 0.015), e(0.006, 0.013), e(0.016, 0.006), e(-0.02, -0.002)], 14, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o), disp: (r, i, a) => (i && i < 5 ? 0.002 * B.s * Math.sin(a * 3 + r.s! * 30 + seed) : 0), col: (_r, i, a, o) => { const k = (i > 4 ? 0.5 : 1.16) + 0.06 * Math.sin(a * 5); for (let j = 0; j < 3; j++) o[j] = c[j] * k; } }); g.smooth(m); } }
+    // (no coat hangs over his hips: the leg goes up into the seat, or daylight shows between them at the outer side)
+    if (W.out.stripped) rs.unshift(B.limbRing('leg', sd, -0.16, SEAT - 0.02 * B.s), B.limbRing('leg', sd, -0.06, SEAT - 0.002 * B.s));
     if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
     const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.17, 0.12, thigh * 0.45 + thigh * 0.5 * ss(0, 0.9, sd === 'L' ? -Math.sin(a) : Math.sin(a)), 2.4], [1.02, 0.13, 0.35 + 0.65 * ss(0.3, -0.7, Math.cos(a)), 1.3], [low ? 1.7 : end - 0.1, 0.13, 1, 1.5]]);
     g.tube(rs, phone ? 10 : W.out.guard ? 16 : work ? 12 : Math.round(18 * B.q), {
@@ -181,6 +183,28 @@ export function trousers(W: Wardrobe) {
   }
 }
 
+/** a flat cloth shoe: his bare foot, and over it cloth cut low along one line from the heel over the ankle to the instep, with a bound edge */
+function slipper(g: Geo, B: Body, foot: readonly Ring[], skin: (z: number, o: Skin) => void, col: RGB): void {
+  const s = B.s, tone = B.skinTone.map((v) => v * 0.76), m0 = g.mark(), p = new Vector3(), sk = new Skin();
+  g.tube(foot.slice(1, 9).map((r) => ({ ...r, rx: r.rx * 0.92, rz: r.rz * lerp(0.62, 0.97, ss(-0.07, 0, r.s!)), n: 2.2 })), 12, { mat: MAT.skin, skin: (r, _i, _a, _p, o) => skin(r.s!, o), cap0: true, col: (_r, _i, _a, c) => { for (let i = 0; i < 3; i++) c[i] = tone[i]; } });
+  g.smooth(m0);
+  // how far up from the sole the cloth goes (radians from straight down): all round at the toes
+  const up = (z: number): number => Math.PI * spl([[-0.072, 1], [-0.064, 0.76], [-0.045, 0.6], [-0.01, 0.53], [0.035, 0.55], [0.07, 0.66], [0.092, 0.85], [0.101, 1], [0.209, 1]], z), n = 14, m = g.mark(), base = g.verts;
+  // (closer together where the opening ends)
+  const rings: Ring[] = []; foot.forEach((r, i) => { const e = foot[i - 1]; if (e && r.s! > 0.05 && r.s! < 0.13) rings.push({ ...r, c: e.c.clone().lerp(r.c, 0.5), rx: (e.rx + r.rx) / 2, rz: (e.rz + r.rz) / 2, rzb: (e.rzb! + r.rzb!) / 2, v: (e.v + r.v) / 2, s: (e.s! + r.s!) / 2 }); rings.push(r); });
+  for (const r of rings) {
+    const A = Math.min(Math.PI, up(r.s!)), shut = A > Math.PI * 0.985;
+    for (let j = -1; j <= n + 1; j++) {
+      const edge = j < 0 || j > n, u = Math.min(n, Math.max(0, j)) / n, bound = j <= 0 || j >= n; g.ringPoint(r, Math.PI + (shut ? Math.PI : A) * (2 * u - 1), (edge && !shut ? -0.004 : bound && !shut ? 0.0042 : 0.003 * Math.min(1, 3 * Math.abs(2 * u - 1))) * s, p); skin(r.s!, sk.clear());
+      const k = bound && !shut ? 1.7 : 1 + 0.25 * ss(0.12, 0.2, r.s!); g.vert(p, sk, u * 0.25, r.v, MAT.cloth, [col[0] * k, col[1] * k, col[2] * k, edge ? 0.5 : 1]);
+    }
+  }
+  const w = n + 3; for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j + 1 < w; j++) { const a = base + i * w + j; g.quad(a, a + 1, a + w + 1, a + w); }
+  // (the heel is closed)
+  sk.clear(); skin(rings[0].s!, sk); const heel = g.vert(rings[0].c, sk, 0, 0, MAT.cloth, [col[0], col[1], col[2], 1]); for (let j = 1; j + 2 < w; j++) g.tri(heel, base + j + 1, base + j);
+  const end = foot[foot.length - 1], last = base + (rings.length - 1) * w; sk.clear(); skin(end.s!, sk); const tip = g.vert(end.c, sk, 0, 0, MAT.cloth, [col[0], col[1], col[2], 1]); for (let j = 1; j + 2 < w; j++) g.tri(tip, last + j, last + j + 1);
+  g.smooth(m);
+}
 export function boots(W: Wardrobe) {
   const { B, gear: g } = W, rig = B.rig, s = B.s, o = W.out.boots, top = o.top;
   for (const sd of ['L', 'R'] as const) {
@@ -190,14 +214,15 @@ export function boots(W: Wardrobe) {
     // (a short boot's cuff starts above the fixed keys: only those past it are kept, so the keys stay in order)
     const keys: [number, number][] = [[top, 0.02], [top + 0.12, 0.014], ...([[1.6, 0.012], [1.85, 0.014], [1.96, 0.016]] as [number, number][]).filter((k) => k[0] > top + 0.14)];
     const grow = (t: number) => (spl(keys, t) + (W.courier ? 0.011 + 0.004 * Math.sin(t * 34) : 0)) * s;
-    const sts = stations(top, 1.96, Math.round(12 * B.q), 9);
+    // (over a bare leg it goes on down round the ankle: there are no trousers to hide where it meets the shoe)
+    const sts = stations(top, W.out.legs ? 2.1 : 1.96, Math.round(12 * B.q), 9), slip = top >= 1.95;
     const rings: Ring[] = [
       { ...B.limbRing('leg', sd, top + 0.07, grow(top) - 0.008 * s), s: top + 0.07 },
       { ...B.limbRing('leg', sd, top, grow(top) - 0.007 * s), s: top },
       ...sts.map((t) => B.limbRing('leg', sd, t, grow(t))),
     ];
     const strap = (t: number) => Math.max(gauss(t, 1.84, 0.022), gauss(t, top + 0.16, 0.02));
-    g.tube(rings, Math.round(18 * B.q), {
+    if (!slip) g.tube(rings, Math.round(18 * B.q), {
       mat: MAT.leather, uScale: W.courier ? 1.51 : 1, skin: (r, _i, _a, _p, sk) => B.limbSkin('leg', sd, r.s!, sk),
       col: (r, _i, a, c) => {
         const t = r.s!;
@@ -227,7 +252,8 @@ export function boots(W: Wardrobe) {
       const bot = soleT(z) * s - 0.004, tp = soleT(z) * s + th(z) * s, cy = bot + 0.42 * (tp - bot);
       return { c: at(z, cy), q, rx: hw(z) * s * (W.courier ? 1.15 : 1), rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
     });
-    g.tube(upper, Math.round(14 * B.q), {
+    if (slip) slipper(g, B, upper, (z, sk) => skinFoot(z, sk), o.col);
+    else g.tube(upper, Math.round(14 * B.q), {
       mat: o.polished ? MAT.polish : MAT.leather, uScale: W.courier ? 1.69 : 1, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
       col: (r, _i, a, c) => {
         const toe = ss(.15, .19, r.s!) * ss(.2, .8, Math.cos(a));

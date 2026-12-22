@@ -8,6 +8,7 @@ import {
   positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
+import armUrl from './arm.webp';
 import { brocade } from './brocade';
 import type { ClothGPU } from './cloth';
 
@@ -58,7 +59,7 @@ const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
-export interface MaterialOpts { cloth?: ClothGPU; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
+export interface MaterialOpts { cloth?: ClothGPU; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -73,9 +74,19 @@ function perturb(N: any, st: any, mapXY: any, strength: any) {
 /** the darkest a cloth or a wool is, as the share of light it sends back: materials' own floor, whatever colour a garment asks
  * for, down to half of this (below that it is raised to twice what it asked) */
 export const CLOTH_FLOOR = 0.04;
+/** how far the map of an arm goes from its lowest to its highest (m), and how dark a hair is */
+const ARM = { high: 0.012, hair: 0.5 } as const;
 /** cloth's nap, seen along the surface: this much of its own colour more (of a cloth at the floor; less of a brighter one),
  * this much of white, and how late it comes on */
 export const NAP = [0.9, 0.012, 1.5];
+
+/** The skin of a worker's arm laid flat (bare.ts says how): red how high it stands (veins, creases), green its hair, blue how red it is. `there` is 0 until it has come */
+let armMap: { map: THREE.Texture; there: { value: number } } | null = null;
+function armSkin(): { map: THREE.Texture; there: { value: number } } {
+  if (armMap) return armMap;
+  const there = uniform(0), map = typeof document === 'undefined' ? new THREE.Texture() : new THREE.TextureLoader().load(armUrl, () => { there.value = 1; });
+  map.wrapS = THREE.RepeatWrapping; map.colorSpace = THREE.NoColorSpace; map.anisotropy = 4; return (armMap = { map, there });
+}
 
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
   const m = new THREE.MeshPhysicalNodeMaterial();
@@ -185,7 +196,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const edge = seam.x.sub(2.8).abs().sub(0.8).abs();
     const edgeAA: any = fwidth(edge).mul(0.5).add(0.005);
     const ink = smoothstep(edgeAA.add(0.039), float(0.032).sub(edgeAA), edge)
-      .mul(smoothstep(0.45, 0.23, seam.y.fract().sub(0.5).abs())).mul(smoothstep(0.88, 0.23, fwidth(seam.y)));
+      .mul(smoothstep(0.45, 0.23, seam.y.fract().sub(0.5).abs())).mul(smoothstep(0.88, 0.23, fwidth(seam.y))).mul(isSkin.oneMinus());
     base = mix(base, base.mul(1.6).add(vec3(0.09, 0.07, 0.044)), ink);
     // The negative half of this UV set belongs to the fingers. A shallow
     // oval at the tip catches the light, with a fine rim and a darker fold.
@@ -249,7 +260,17 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const shade = smoothstep(o.brim - 0.105, o.brim + 0.021, P0.y);
     base = base.mul(shade.mul(-0.39).add(1));
   }
-  const Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
+  let Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump')), sweat: any = float(0);
+  if (o.arm) {
+    const { map, there } = armSkin(), at: any = attribute('uv1', 'vec2'), on: any = smoothstep(0.4, 0.6, at.x).mul(isSkin).mul(there as any), look = (du: number, dv: number): any => texture(map, vec2(at.x.add(du), at.y.oneMinus().sub(dv)));
+    // (once round the arm is 35 cm, its length 60; a vein stands out two millimetres)
+    const e = 1 / 512, flat: any = look(0, 0), hu = look(e, 0).r.sub(flat.r).mul(ARM.high / (e * 0.35)), hv = look(0, e).r.sub(flat.r).mul(ARM.high / (e * 0.6));
+    Nf = perturb(Nf, at.mul(vec2(0.35, 0.6)), vec2(hu.negate(), hv.negate()).mul(on), float(1));
+    const sun: any = flat.b.sub(0.5).mul(2).mul(on), vein: any = smoothstep(0.55, 0.75, flat.r).mul(on);
+    base = base.mul(vec3(0.16, -0.12, -0.2).mul(sun).add(1)).mul(vec3(-0.11, -0.02, 0.03).mul(vein).add(1)).mul(flat.g.mul(on).mul(ARM.hair).oneMinus());
+    // sweat: a film in patches, thickest where it is hottest
+    sweat = smoothstep(0.05, 0.5, mx_noise_float(P0.mul(vec3(13, 7, 13)))).mul(smoothstep(-0.3, 0.35, mx_noise_float(P0.mul(vec3(320, 150, 320)))).mul(0.6).add(0.4)).mul(isSkin);
+  }
   const turn: any = dot(Nf, positionViewDirection).abs().oneMinus().clamp(0, 1);
   if (o.face) {
     // Side bounce from the shop window. Keep the half of the head that
@@ -281,7 +302,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.043).add(fine.mul(0.037)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
-  m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
+  m.roughnessNode = mix(float(1), mix(mix(r0.sub(sweat.mul(0.2)), float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');
   // Keep broad reflected light on dry cheeks below the eye glints. Bring
   // some of that response back on the wet lower lip and in beaded rain.

@@ -1,11 +1,12 @@
 // A man without a coat: trunk and shoulders in skin, with what lies under it (breast, belly, shoulder blades, spine), and what
 // such a man wears instead: a singlet, a cloth over one shoulder. The coat's own cut (garments.ts), drawn in until it lies on him.
 import { Vector3 } from 'three/webgpu';
-import { BODY_TINT, buildLimb, stations, type Body } from './body';
+import { bareArm, wristLight } from './bare';
+import { BODY_TINT, type Body } from './body';
 import { MAT, Skin, type Geo, type Ring } from './geo';
-import { beltY, coatRing, FULL, overlap, sleeveHead, type RGB, type Wardrobe } from './garments';
+import { beltY, coatRing, overlap, type RGB, type Wardrobe } from './garments';
 import { clamp, gauss, lerp, spl, ss } from './rng';
-import { basis } from './skeleton';
+import { basis, type Side } from './skeleton';
 
 /** how much a coat stands off him, from the hip up: taken away again. `extra`: what he wears instead */
 export function trunkRing(B: Body, y: number, extra = 0): Ring {
@@ -28,28 +29,50 @@ function relief(B: Body, x: number, y: number, front: boolean, cut: number): num
   return s * strong * ((0.0085 + 0.004 * cut) * blade - 0.009 * spine + 0.006 * side);
 }
 
-/** his trunk from the belt to the neck, and both arms from the round of the shoulder down */
-export function bareChest(g: Geo, B: Body): void {
+/** corners round his trunk, and the rows between which an arm comes out of it */
+const COLS = 32, HOLE = [14, 20] as const;
+/** his trunk from the belt to the neck, and both arms out of it */
+export function bareChest(g: Geo, B: Body, hard: { L: number; R: number } | null = null): void {
   const M = B.rig.m, s = B.s, tone = B.skinTone.map((v) => v * BODY_TINT) as RGB, cut = clamp(B.p.muscle - 0.7 * Math.max(0, B.p.build) - 0.012 * Math.max(0, B.p.age - 40), 0, 1);
   const low = beltY(B) - 0.04 * s, sh = M.shY + 0.03 * s, top = M.neckY + 0.034 * s, m0 = g.mark(), rings: Ring[] = [];
-  for (let i = 0; i <= 19; i++) rings.push(trunkRing(B, lerp(low, sh, i / 19))); for (let i = 1; i <= 5; i++) rings.push(trunkRing(B, lerp(sh, top, i / 5)));
+  // (the rows of the arm holes lie at the armpit and over the joint; HOLE[1] - HOLE[0] rows and 4 columns make a rim of ROUND corners)
+  const pit = M.shY - 0.105 * s, over = M.shY + 0.05 * s, rows: number[] = [];
+  for (let i = 0; i < HOLE[0]; i++) rows.push(lerp(low, pit, i / HOLE[0])); for (let i = HOLE[0]; i < HOLE[1]; i++) rows.push(lerp(pit, over, (i - HOLE[0]) / (HOLE[1] - HOLE[0]))); for (let i = 0; i <= 4; i++) rows.push(lerp(over, top, i / 4));
+  // (the top closes into the neck: ended beside it, it stood round it like a collar)
+  for (const y of rows) {
+    const r = trunkRing(B, y), k = ss(M.neckY - 0.012 * s, top, y); if (!k) { rings.push(r); continue; }
+    const front = lerp(r.c.z + r.rz, 0.015 * s, k), back = lerp(r.c.z - (r.rzb ?? r.rz), -0.035 * s, k), mid = lerp(r.c.z, (front + back) / 2, k);
+    rings.push({ ...r, c: new Vector3(r.c.x, y, mid), rx: lerp(r.rx, 0.04 * s, k), rz: front - mid, rzb: mid - back, wing: (r.wing ?? 0) * (1 - k) });
+  }
   const at = (r: Ring, a: number): number => relief(B, r.rx * Math.sin(a), r.s!, Math.cos(a) > 0, cut) * ss(0.05, 0.3, Math.abs(Math.cos(a))) * ss(top, sh, r.s!);
-  g.tube(rings, 32, {
-    mat: MAT.skin, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), disp: (r, _i, a) => at(r, a),
+  // (hard skin on top of the shoulder, where a pole has lain for years)
+  const pole = (r: Ring, a: number): number => { if (!hard) return 0; const x = ((r.rx + (r.wing ?? 0)) * Math.sin(a)) / s; return (x > 0 ? hard.L : hard.R) * gauss(Math.abs(x), 0.135, 0.028) * gauss((r.s! - M.shY) / s, 0.066, 0.022) * ss(1, 0.4, Math.abs(Math.cos(a))); };
+  const base = g.tube(rings, COLS, {
+    mat: MAT.skin, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), disp: (r, _i, a) => at(r, a) + 0.017 * s * pole(r, a),
     col: (r, _i, a, o) => {
-      const d = at(r, a) / s, x = r.rx * Math.sin(a) / s, h = (r.s! - B.chestY) / s, sun = 0.96 + 0.08 * ss(-0.05, 0.12, h), k = sun * (1 + clamp(d * 16, -0.22, 0.06) - 0.16 * cut * (Math.cos(a) > 0 ? gauss(h, -0.052 + 0.1 * Math.max(0, Math.abs(x) - 0.07), 0.012) * gauss(Math.abs(x), 0.08, 0.05) : 0)), navel = Math.cos(a) > 0 ? gauss(x, 0, 0.012) * gauss(h, -0.205, 0.012) : 0;
-      for (let i = 0; i < 3; i++) o[i] = tone[i] * k * (1 - 0.55 * navel) * (i ? 1 - 0.05 * ss(0.05, 0.13, h) : 1); o[3] = clamp(1 + 60 * Math.min(0, d), 0.35, 1);
+      const d = at(r, a) / s, x = r.rx * Math.sin(a) / s, h = (r.s! - B.chestY) / s, k = 1 + clamp(d * 16, -0.22, 0.06) - 0.16 * cut * (Math.cos(a) > 0 ? gauss(h, -0.052 + 0.1 * Math.max(0, Math.abs(x) - 0.07), 0.012) * gauss(Math.abs(x), 0.08, 0.05) : 0), navel = Math.cos(a) > 0 ? gauss(x, 0, 0.012) * gauss(h, -0.205, 0.012) : 0;
+      const h2 = pole(r, a); for (let i = 0; i < 3; i++) o[i] = tone[i] * k * (1 - 0.55 * navel) * (1 + [0.06, -0.05, -0.1][i] * h2); o[3] = clamp(1 + 60 * Math.min(0, d), 0.35, 1);
     },
   });
-  g.smooth(m0);
+  // the arm holes: their faces go, their rim is where the arm starts
+  const w = COLS + 1, [lo, hi] = HOLE, ends: [Side, number][] = [];
+  const inside = (i: number, j: number): boolean => i >= lo && i < hi && ((j >= COLS / 4 - 2 && j < COLS / 4 + 2) || (j >= (COLS * 3) / 4 - 2 && j < (COLS * 3) / 4 + 2));
+  const kept: number[] = []; for (let k = m0.i, i = 0; i < rings.length - 1; i++) for (let j = 0; j < COLS; j++, k += 6) if (!inside(i, j)) for (let h = 0; h < 6; h++) kept.push(g.idx[k + h]);
+  g.idx.length = m0.i; for (const i of kept) g.idx.push(i);
   for (const sd of ['L', 'R'] as const) {
-    const m = g.mark();
-    // (one piece from the round of the shoulder to the forearm: a joint in it showed as a doll's)
-    const back = sd === 'L' ? -1 : 1, meat = (t: number, a: number): number => s * clamp(0.4 + 0.7 * B.p.muscle, 0, 1.1) * (0.006 * gauss(t, 0.16, 0.15) * (0.6 + 0.4 * Math.abs(Math.sin(a))) + 0.0055 * gauss(t, 0.52, 0.2) * Math.cos(a) ** 2 - 0.004 * cut * gauss(t, 0.36, 0.05) * Math.abs(Math.sin(a + 0.4 * back)));
-    g.tube([...sleeveHead(B, sd, 0), ...stations(FULL, 1.86, 15).map((k) => B.limbRing('arm', sd, k)), B.limbRing('arm', sd, 1.93, -0.0025 * s)], 14, { mat: MAT.skin, cap0: true, disp: (r, _i, a) => meat(r.s!, a) * ss(0, 0.12, r.s!), skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o), col: (_r, _i, _a, o) => { for (let i = 0; i < 3; i++) o[i] = tone[i]; } });
-    g.smooth(m);
-    buildLimb(g, B, 'arm', sd, 1.84, 2);
+    // (columns run from the front over his left side to the back, and up again over his right)
+    const mid = sd === 'L' ? COLS / 4 : (COLS * 3) / 4, f = sd === 'L' ? -1 : 1, rim: [number, number, number, number][] = [];
+    rim.push([hi, mid, 1, 0], [hi, mid + f, 1, 0], [hi, mid + 2 * f, 0.7, f * 0.7]); for (let i = hi - 1; i > lo; i--) rim.push([i, mid + 2 * f, 0, f]);
+    rim.push([lo, mid + 2 * f, -0.4, f * 0.9], [lo, mid + f, -1, 0], [lo, mid, -1, 0], [lo, mid - f, -1, 0], [lo, mid - 2 * f, -0.4, -f * 0.9]); for (let i = lo + 1; i < hi; i++) rim.push([i, mid - 2 * f, 0, -f]); rim.push([hi, mid - 2 * f, 0.7, -f * 0.7], [hi, mid - f, 1, 0]);
+    const point = (i: number, j: number): Vector3 => new Vector3().fromArray(g.pos, (base + i * w + ((j + COLS) % COLS)) * 3), side = new Vector3(sd === 'L' ? 1 : -1, 0, 0);
+    const spot = rim.map(([i, j]) => point(i, j)), way = rim.map(([i, j, up, along], k) => {
+      const here = spot[k], out = new Vector3(); if (up) out.addScaledVector(here.clone().sub(point(i + Math.sign(up), j)).normalize(), Math.abs(up)); if (along) out.addScaledVector(here.clone().sub(point(i, j + Math.sign(along))).normalize(), Math.abs(along));
+      // (in the armpit it turns outwards at once)
+      return up < 0 ? out.normalize().lerp(side, 0.75 * Math.min(1, -up * 1.6)).normalize() : out.normalize();
+    });
+    bareArm(g, B, sd, tone, { at: spot, way, col: rim.map(([i, j]) => { const v = (base + i * w + j) * 4; return g.col.slice(v, v + 4); }), skin: (p, o) => B.torsoSkin(p, o) }); ends.push([sd, g.verts]);
   }
+  g.smooth(m0); for (const [sd, end] of ends) wristLight(g, B, sd, end);
 }
 
 /** a line over one shoulder, x to his left (m, for somebody of 1.75 m), from `from` in front to `to` behind, both heights over the belt; `lift` off his skin */
@@ -89,7 +112,7 @@ export function singlet(W: Wardrobe, col: RGB): void {
   all.forEach((c, i) => {
     const ax = Math.abs(c.x), mid = ax < 0.057, foot = mid ? B.chestY + (c.back ? 0.095 : 0.045) * s : arm, edge = c.k ? lerp(foot, crest(Math.min(0.108, Math.max(0.058, ax))) + 0.004 * s, c.k) : foot;
     for (let j = 0; j <= rows + 1; j++) {
-      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0055 + 0.014 * gauss(h, 0.05, 0.05) + 0.006 * ss(arm, M.shY + 0.02 * s, y)) * s, r = trunkRing(B, y, off);
+      const hem = j > rows, y = lerp(low, edge, Math.min(1, j / rows)), h = (y - yb) / s, off = (hem ? 0.001 : 0.0075 + 0.013 * gauss(h, 0.05, 0.05) + 0.006 * ss(arm, M.shY + 0.02 * s, y)) * s, r = trunkRing(B, y, off);
       const a = y <= arm ? c.a : (c.back ? Math.PI * Math.sign(c.a || 1) : 0) + (c.back ? -1 : 1) * overlap(r, 0, 0, Math.min(ax, 0.156) * s) * Math.sign(c.x || 1);
       const crease = 0.0032 * s * Math.sin(a * 6 + 2 * Math.sin(h * 25)) * ss(0.17, 0, h) + 0.0022 * s * Math.sin(a * 4 + h * 60) * ss(0.02, 0.2, h);
       g.ringPoint(r, a, hem ? 0 : Math.max(0, relief(B, r.rx * Math.sin(a), y, !c.back, 0)) * ss(0.05, 0.3, Math.abs(Math.cos(a))) + crease, p);

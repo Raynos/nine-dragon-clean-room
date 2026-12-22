@@ -4,8 +4,9 @@ import * as THREE from 'three/webgpu';
 import { roadKit } from './road-kit';
 import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
-import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
+import { BARE_TONE, BODY_TINT, makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
 import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
+import { bareArm, bareLeg } from './bare';
 import { bareChest } from './chest';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
@@ -272,9 +273,11 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     buildTorso(skin, body);
     for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
   } else {
-    if (out.legs) for (const sd of ['L', 'R'] as const) buildLimb(skin, body, 'leg', sd, out.legs.end - 0.12, 2);
-    if (out.stripped) bareChest(skin, body);
-    else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, out.gloves ? MAT.leather : MAT.skin, out.gloves ?? undefined); }
+    if (out.legs) for (const sd of ['L', 'R'] as const) bareLeg(skin, body, sd, out.legs.end - 0.12, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number]);
+    // (sleeves torn off at the shoulder: the whole arm is seen)
+    const torn = !courier && !out.gloves && out.coat.sleeve < 0.6;
+    if (out.stripped) bareChest(skin, body, out.stripped === true ? null : out.stripped);
+    else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else if (torn) bareArm(skin, body, sd, body.skinTone.map((v) => v * BODY_TINT) as [number, number, number], null, out.coat.sleeve - 0.12, 12, 12); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, out.gloves ? MAT.leather : MAT.skin, out.gloves ?? undefined); }
     const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
       const a = gear.verts, b = cloth.col.length / 4;
       draw();
@@ -312,7 +315,11 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const wornGeo = gear.tris ? gear : skin;
   const maskStart = wornGeo.idx.length - maskIndices;
   if (opts.fittings) opts.fittings({ ...W, gear: wornGeo });
-  const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
+  // (a man with his arms bare to the shoulder has the skin of them painted: veins, hair, sun)
+  const armsBare = !opts.bare && !opts.oneBody && (!!out.stripped || (!courier && !out.gloves && out.coat.sleeve < 0.6)), bareMat = armsBare ? heroMaterial({ arm: true }) : mats;
+  if (armsBare) { hero.uniforms.push(bareMat.uniforms); for (const g of [skin, gear]) for (let v = 0; v < g.verts; v++) if (g.mat[v] === MAT.skin) for (let i = 0; i < 3; i++) g.col[v * 4 + i] *= BARE_TONE[i]; }
+  const bodyMesh = hero.addSkinned(skin, bareMat.material, 'skin');
+  if (armsBare) bodyMesh.userData.tone = BARE_TONE;
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
   const hm = face ? heroMaterial({ face, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
