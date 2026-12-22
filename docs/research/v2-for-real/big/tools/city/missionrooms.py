@@ -12,7 +12,7 @@ def db(x,y,z,mat=0,col=CONC,dist=5,**k): dress(((x[0]+x[1])/2,(y[0]+y[1])/2,(z[0
 TERM=dict(x=(-15.,7.),z=(148.6,222.6),y=-24.,track=(-6.6,-1.4),way=(-7.6,-.4))
 def terminus():
     g='terminus'; X0,X1=TERM['x']; Z0,Z1=TERM['z']; y=TERM['y']; a,b=TERM['track']; w0,w1=TERM['way']; bed=y-1.1; n=8; Zs=[151.6+(Z1-151.6)*q/n for q in range(n+1)]
-    VOID.extend([(X0-.9,X1+.9,bed-.5,y+10.2,Z0-.6,Z1,.9,.55,.25),(w0-.6,w1+.6,y-.02,y+5.,126.6,Z0,.9,.5,.2),(a-.8,b+.8,bed-.5,y+5.6,Z1,250.,.4,.25,.12)])
+    hole(X0-.9,X1+.9,bed-.5,y+10.2,Z0-.6,Z1,(.9,.55,.25)); hole(w0-.6,w1+.6,y-.02,y+5.,126.6,Z0,(.9,.5,.2)); hole(a-.8,b+.8,bed-.5,y+5.6,Z1,250.,(.4,.25,.12))
     # the way's cut begins 7.4 m inside the market: from z 128 on the hill still slopes up through the market's back row
     for q in range(2): z0,z1=134.+7.3*q,134.+7.3*(q+1); bx('slab',f'{g}.way{q}',(w0-.5,w1+.5),(y-.6,y),(z0+.02,z1),g=g+'.way',mat=2,col=PAVE,walk=True); ws=[bx('wall',f'{g}.way{q}.wall{e}',(w0-.5,w0) if e==0 else (w1,w1+.5),(y,y+4.4),(z0+.02,z1),on=[f'{g}.way{q}'],col=STONE,g=g+'.way') for e in (0,1)]; bx('slab',f'{g}.way{q}.roof',(w0-.5,w1+.5),(y+4.4,y+4.85),(z0+.02,z1),on=ws,g=g+'.way'); lamp((w0+w1)/2,y+3.7,(z0+z1)/2,(1.,.6,.28),6,5)
     bx('slab',f'{g}.head',(X0,X1),(bed,y),(Z0,151.58),g=g+'.head',mat=2,col=PAVE,walk=True)      # the end of the platforms, round the end of the track
@@ -53,6 +53,21 @@ def station(x0,x1,z0,z1,rail):
     [lamp(x,y,z,(1.,.55,.25),7,3) for x,y,z in ((193.5,6.5,9.),(193.5,6.5,15.),(193.5,33.6,8.),(193.5,33.6,15.))]; [db((x0+.1,x0+.18),(P_+.95,P_+1.05),(z0+.7,z1-.5),3,(.36,.02,.02),dist=3)]; [db((x0+.1,x0+.18),(P_,P_+1.),(z,z+.08),3,(.36,.02,.02),dist=3) for z in np.arange(z0+1.6,z1-.6,1.2)]; [db((192.2,192.7),(y0+.38,y0+.46),(z,z+2.2),11,WOOD,dist=3) for z in (6.6,)]; [db((x1-1.3,x1-.8),(P_+.38,P_+.46),(z,z+2.2),11,WOOD,dist=3) for z in (6.4,14.6)]
     ROOMS.append(dict(name='station platform',owner='skeleton',at=((x0+x1)/2,P_,(z0+z1)/2),size=(x1-x0,5.8,z1-z0),why='M2: a crowd, porters, the 6:10'))
     zm=(z0+z1)/2; STARTS.append(('station, foot of the porters\' stair',x1+.4,1.4,zm,f'a stair from the hall\'s back door (2.4 m wide) up to the platform\'s back door at y {P_:.1f}, same x and z')); STARTS.append(('station, head of the porters\' stair',x1+.4,P_,zm,'its upper end'))
+# ---- the west and the east gate: two road tunnels from the street at 0 to the edge of the city
+def tunnel(k,sg,zc,xs,road):
+    """from x = xs (the mouth, sg says on which side) to 250, 10 m wide and 9 m high inside. Lining: a floor, two walls of 1 m, a roof of 1.6 m that carries itself and 3 m of loose rock (a quarter of its width: Terzaghi, rock in blocks), sum in SKELETON.md. road: from here the street's floor runs to the mouth"""
+    g=f'tunnel.{k}'; X=lambda a,b:tuple(sorted((sg*a,sg*b))); n=max(1,round((250-xs)/9.5)); L=(250-xs)/n; hole(*X(xs,250.),-.65,10.65,zc-6.05,zc+6.05)
+    m=max(1,round((xs-road)/10.)); r=(xs-road)/m
+    for q in range(m): bx('slab',f'{g}.road{q}',X(road+r*q+.02,road+r*(q+1)),(-.6,0.),(zc-5.,zc+5.),g=f'{g}.road{q}',mat=2,col=PAVE,dist=2,walk=True); lamp(sg*(road+r*(q+.5)),4.5,zc+(4. if q%2 else -4.),(1.,.68,.36),5,2)
+    for q in range(n):
+        x=X(xs+L*q+.02,xs+L*(q+1)); h=f'{g}.{q}'; f=bx('slab',f'{h}.floor',x,(-.6,0.),(zc-6.,zc+6.),g=h,mat=2,col=PAVE,dist=2,walk=True)
+        w=[bx('wall',f'{h}.wall{e}',x,(0.,9.),(zc-6.,zc-5.) if e==0 else (zc+5.,zc+6.),on=[f],col=STONE,g=h,dist=2) for e in (0,1)]; bx('slab',f'{h}.roof',x,(9.,10.6),(zc-6.,zc+6.),on=w,g=h,dist=2,rho=73.)
+        xm=sum(x)/2; lamp(xm,7.6,zc,(1.,.66,.34),9,2,26.); db((xm-1.1,xm+1.1),(8.86,8.98),(zc-.2,zc+.2),13,(1.,.72,.40),dist=2,em=2.4); [db(x,(0.,.22),(zc+e*4.98-.35,zc+e*4.98+.35),0,(.36,.35,.33),dist=2) for e in (-1,1)]; [db(x,(3.2,3.5),(zc+e*4.9-.12,zc+e*4.9+.12),3,(.30,.10,.07),dist=2) for e in (-1,1)]
+    for nm,u in (('in',xs),('out',250.)):                # the mouths: two stone piers and a beam over them, red lacquer and gold like every gate of the city
+        x=X(u-1.6,u-.02) if nm=='out' else X(u-3.2,u); z=(zc-7.4,zc-6.02),(zc+6.02,zc+7.4)
+        if nm=='in': ps=[bx('wall',f'{g}.{nm}.pier{e}',x,(-.6,10.6),z[e],g=f'{g}.{nm}',col=STONE,dist=2) for e in (0,1)]; bx('beam',f'{g}.{nm}.beam',x,(10.6,12.4),(zc-7.4,zc+7.4),on=ps,col=(.46,.05,.035),g=f'{g}.{nm}',dist=2); db((x[0]-.1,x[1]+.1),(12.4,12.7),(zc-8.,zc+8.),3,(.07,.20,.15),dist=2); db((x[0]-.06,x[1]+.06),(10.5,10.62),(zc-6.,zc+6.),13,(.95,.62,.18),dist=2,em=1.4); [lamp(sg*(u-4.8),6.5,zc+e*6.4,(1.,.40,.14),7,2) for e in (-1,1)]; [DR.append((4,(sg*(u-3.5),7.6,zc+e*6.7),(.45,.6,.45),0,13,(1.,.25,.08),2.2,(),2,None)) for e in (-1,1)]
+        else: [db(x,(0.,9.),(zc+e*4.6-.4,zc+e*4.6+.4),0,(.46,.05,.035),dist=2) for e in (-1,1)]; db(x,(8.2,9.),(zc-5.,zc+5.),0,(.46,.05,.035),dist=2); db((x[0]-.05,x[1]+.05),(8.05,8.22),(zc-4.2,zc+4.2),13,(.95,.62,.18),dist=2,em=1.4); lamp(sg*247.,6.5,zc,(.62,.80,1.),12,2,20.)      # the way out of the city: a red frame against the light of the sky
+    keep(f'the {"west" if sg<0 else "east"} gate and its road',*X(road,250.),-.6,12.7,zc-7.4,zc+7.4); ROOMS.append(dict(name=f'{"west" if sg<0 else "east"} gate',owner='skeleton',at=(sg*(xs+250)/2,0.,zc),size=(250-xs,9.,10.),why='the road out of the city'))
 # ---- the storm doors: two steel leaves over the stair that comes up to the start square. They stand open; shut, they lie over the well, level with the square. One small leaf in the south one is wound by hand
 def stormdoors():
     g='storm'; X=(13.5,19.4); y=0.

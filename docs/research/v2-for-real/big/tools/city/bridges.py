@@ -37,7 +37,7 @@ def railway(LAN):
     # a gap between two spans over a pair of legs. Joined, they were one long beam on two bearings 1.8 m apart, and one was pressed while the other tore up, at 8 to 12 times its strength. Only over the start tower the track goes through: there it holds the leaning legs together
     for i in (0,1,2,3,6,7,8,9): P[IX[f'rail.{i}']].setdefault('clear',[]).append(f'rail.{i+1}')
     for i,x in ((1,-179.),(2,-95.),(8,95.),(9,186.)): P[IX[f'rail.{i}']].setdefault('pin',[]).append(fr[x](RAIL,RD))      # a hinge at this end: the legs may sway along the track without bending the span
-    for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); VOID.append((min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-4,LZ+4,.7,.4,.2))
+    for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); hole(min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-4,LZ+4,(.7,.4,.2))
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
     for x in (146.,161.4,176.8): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)

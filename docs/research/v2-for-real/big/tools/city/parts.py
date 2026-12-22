@@ -14,7 +14,7 @@ RUNS={
  'drum':      'drum*,land.drum*,road SE,road E,land.road SE,land.road E',
  'new tower': 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*',
  'dam':       'dam*,ferry house*',
- 'zero':      'zero*,ridge*,station*,terminus*',
+ 'zero':      'zero*,ridge*,station*,terminus*,tunnel*',
  'storm':     'prow*,storm*',
  'cable':     'cable*',
  'stairs':    'rise*'}
