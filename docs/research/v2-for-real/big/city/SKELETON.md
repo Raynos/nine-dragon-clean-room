@@ -369,34 +369,45 @@ own wind. It must not fall just above that either. Twice the load is a goal, not
 a wind too weak for small things and with posts of rock where there is only air. They
 are kept in the last column to show that, and no part is locked on them.
 
-Blocks that fall at normal load, 22 December, repaired tester, hill cut to its real
-shape, big blocks:
+Blocks that fall at normal load, 22 December, 08:00, repaired tester, hill cut to its real
+shape, full typhoon, big blocks. Every part is run twice: with the full crowd, and with empty
+streets, which is worse for feet that lift or slide. It stands only if both are 0.
 
-| Part, with all it carries     | Blocks | Falls     | What falls             |
-|-------------------------------|-------:|----------:|------------------------|
-| Start hall, square, new stair |  3,639 |     **0** | mended at 07:50       |
-| Main tower with the railway   |  5,461 |    **62** | bridge E -130          |
-| Gauge, great arch, high       |  7,318 |    **33** | huts, homes, one wall  |
-| bridges                       |        |           | piece at the foot      |
-| West tower, west road         |  2,645 |     **8** | 2 huts                 |
-| Drum, east roads              |  5,810 |    **16** | 4 huts                 |
-| Drum with the New Tower       | 14,288 |    **16** | the same 4 huts        |
-| Stairs up the walls           |  9,178 |     **0** |                        |
-| Street at 0, ridge, station   |    918 |     **0** |                        |
-| Dam and ferry house, no lake  |    646 |     **0** |                        |
-| Cable car stations            |     32 |     **0** |                        |
+| Part, with all it carries     | Blocks | Full   | Empty  | Hardest place |
+|-------------------------------|-------:|-------:|-------:|--------------:|
+| Start hall, square, new stair |  3,639 |      0 |      0 |          81%  |
+| Main tower, stairs, railway   |  5,499 |      0 |      0 |          95%  |
+| Main tower, hall, spurs       |  8,156 |      0 |      0 |          95%  |
+| West tower, west road         |  2,689 |      0 |      0 |          91%  |
+| Drum, east roads              |  5,818 |      0 |      0 |          91%  |
+| Drum with the New Tower       | 14,296 |      0 |      0 |          97%  |
+| Stairs up the walls           |  9,167 |      0 |      0 |          91%  |
+| Street at 0, ridge, station   |    928 |      0 |      0 |          98%  |
+| Dam and ferry house, no lake  |    646 |      0 |      0 |          85%  |
+| Cable car stations            |     32 |      0 |      0 |               |
+| Gauge, great arch, high       |  7,418 | **24** | **72** |     over 700% |
+| bridges                       |        |        |        |               |
 
-Run on 22 December, 07:05, the hall at 07:50. The hall also stands at 1.2 times the wind; its
-hardest place is at 81%. The Gauge's number is no result: eleven edge beams at the steps of its
-spiral street are pinned at two heights, and the run now refuses that.
+The Gauge is not proved: about a thousand of its pieces are over 100%, and nobody has said yet
+why. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
+holds like a clamp any more (the run refuses that), and the leaning load was counted in every
+last round.
 
-**No zero here is final yet.** When a tall thing leans, its weight pushes it over further. The
-tester can drop that extra load for every building in a round, as soon as one block anywhere is
-close to buckling. Until the run prints that the leaning load was counted in its last round, a
-zero says only that the thing stands without it.
+What was mended for this:
 
-Before 07:05 the test was kinder than the drawing in four ways, and
-the zeros from then are void:
+- **Huts on the balconies** are held to the wall behind them by two short steel links under the
+  roof, hinged at both ends. Bolted along their height they were torn by the tower's own
+  sinking; standing free they fell.
+- **Bridges on the Drum are all flat steel spans.** The New Tower presses the Drum down, and an
+  arch between it and the rock is squeezed. Bridge E -130 of the main tower is flat too.
+- **Halls on bridges** come in lengths under 3 m. At 4 m they bent with the bridge and sheared.
+- **Brackets under the ring streets** stand on the inside walls alone, clear of the homes.
+- **The landing of W -150** ended 0.4 m inside the one beside it and was caught there (188%).
+- **What stands in the street at 0 stands in a hole**: railway feet, arch feet, the dam's ends.
+- **The pool at -150 in the main tower is gone**: under its grating there are 95 m of air.
+
+Before 07:05 the test was kinder than the drawing in four ways, and the zeros from then are
+void:
 
 - The edge beams of the ring streets weighed 11 kN/m3 and not 24.5.
 - The body of an arched bridge was a panel 1 m thick. It is now hollow in the design, with
@@ -406,6 +417,11 @@ the zeros from then are void:
   huts. The temple has six heavy timber posts under its lowest eaves now, and eaves of
   timber and no longer 1.2 m of solid concrete.
 - The beams under the west road ended 0.4 m above their legs and hung from the road.
+
+**When is a zero final?** When a tall thing leans, its weight pushes it over further. The tester
+can drop that extra load for every building in a round, as soon as one block anywhere is close
+to buckling. Every run now prints whether it was counted, and lists what is slender. Over a
+growth figure of 0.6 a thing is too slender for a real building.
 
 All zeros here are big blocks, which prove nothing by themselves; see below. The stairs
 belong to the stairs helper; the great arch, the railway, the high bridges and the spur

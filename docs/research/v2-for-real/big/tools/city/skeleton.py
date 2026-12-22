@@ -38,10 +38,11 @@ deck_line('cross W',[(TX-ro,LZ),(-95.,LZ),xl],CROSS,8.,['lantern.6.16',fr[-95.](
 deck_line('low W',[(TX-ro-.6,LZ),(-95.,LZ),yl],LOWW,6.4,['lantern.3.16',fr[-95.](LOWW,CD),'land.low W.top']); deck_line('low E',[(TX+ro+.6,LZ),(95.,LZ),yr],LOWE,6.4,['lantern.2.31',fr[95.](LOWE,CD),'land.low E.top'])
 LAN['doors'].update({(7,16):(4.2,4,2),(7,31):(4.2,4,2),(4,16):(3.3,3.6,2.4),(3,31):(3.3,3.6,2.4)}); keep('cross street',-150,150,CROSS-6,CROSS+6,LZ-5,LZ+5)
 # ==== 4. bridges from tower to wall ====================================================================================
-for a,k,y,c in ((214,'W',-150,1),(224,'W',-110,0),(332,'E',-150,1),(318,'E',-72,0),(343,'E',-130,1)): hop(LAN,k,y,a,bool(c))
+for a,k,y,c in ((214,'W',-150,1),(224,'W',-110,0),(332,'E',-150,1),(318,'E',-72,0),(343,'E',-130,1)): hop(LAN,k,y,a,bool(c),flat=y==-130)      # E -130 as an arch lost its thrust when the tower swayed: a flat steel span, held at the rock and sliding at the tower
 for a,k,y,c in ((188,'W',-137,1),(172,'W',-92,0),(200,'W',-46,1),(352,'E',-148,0),(8,'E',-102,1),(340,'E',-45,0)): hop(GAU,k,y,a,bool(c))
 for a,k,y,c,f in ((187,'W',-150,0,None),(202,'W',-108,1,None),(2,'S',-130,0,-3.5),(20,'S',-86,1,-3.5)): hop(WEL,k,y,a,bool(c),face=f)
-for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c),flat=y in (-28,-80,-147))
+for a,k,y,c in ((8,'E',-147,1),(330,'E',-100,0),(352,'E',-54,1),(172,'S',-124,0),(190,'S',-80,1),(166,'S',-28,0)): hop(DRU,k,y,a,bool(c),flat=True)      # all flat: the New Tower stands on the Drum and presses it down, and an arch between it and the rock is squeezed (E -54 fell, S -124 stood at 154%)
+q_=P[IX['land.lantern W-150.top']]; a_=math.radians(q_['yaw']); q_['c']=(q_['c'][0]+.25*math.cos(a_),q_['c'][1],q_['c'][2]-.25*math.sin(a_)); q_['size']=(6.5,*q_['size'][1:])      # its edge ran 0.4 m into the fin of the landing at -110, was caught there and sheared at 188%: it ends 10 cm short of it
 high_bridges(GAU)      # bridges.py
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
@@ -183,15 +184,54 @@ for nm,k,sg,zz in (('road SE','S',-1,145.2),('road E','E',1,135.5)):        # on
     s=at_z(k,zz,46) if k=='S' else at_z(k,zz); e=landing(nm,k,s,0,8.,t=ROADT); a=(120+sg*46.,e[1]); truss(nm,a,e,0.,8.,5.,[f'drum.deck{16 if sg<0 else 31}',f'land.{nm}.top'],big=ROADE); P[IX[f'{nm}.seat0']]['fix']=['drum.deck15','drum.deck16'] if sg<0 else ['drum.deck31','drum.deck0']; SPANS.append((nm,0,round(math.dist(a,e),1))); span_keep(nm,a,e,8.,0.,6.); keep('west road',-215,-44,-6,6,RZ-5,RZ+5)
 if 'land.drum E-54.top' in IX:
     for n_ in ('land.drum E-54.top',): P[IX[n_]]['fix']=['land.road E.*']
-    for n_ in ('drum E-54','drum E-54.arch'): P[IX[n_]]['clear']=[*(P[IX[n_]].get('clear') or []),'land.road E.*']
+    for n_ in [q['id'] for q in P if (q['id']+'.').startswith('drum E-54.')]: P[IX[n_]]['clear']=[*(P[IX[n_]].get('clear') or []),'land.road E.*']
 # ---- the street at 0 along both walls, joined over the dam: one horseshoe
 def zero_street(k,s0,s1,off,w=8.,step=8.):
     b=B[k]; n=int((s1-s0)/step); ids=[]
     for i in range(n):
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; pa,pc=(b.at(s,edge(k,s,2)+off(s)+w/2) for s in (a,c)); L=math.dist(pa,pc); m=((pa[0]+pc[0])/2,(pa[1]+pc[1])/2)
         if max(abs(m[0]),abs(m[1]))>249: continue
-        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True,clear=[f'zero.{k}{i-1}',f'zero.{k}{i+1}']); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
+        yw=math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])); add('slab',f'zero.{k}{i}',(m[0],-.35,m[1]),(L+1.2,.9,w),yw,on='rock',mat=2,col=PAVE,g=f'zero.{k}{i}',walk=True,clear=[f'zero.{k}{i-1}',f'zero.{k}{i-1}.*',f'zero.{k}{i+1}',f'zero.{k}{i+1}.*']); keep(f'0 m street {k}{i}',min(pa[0],pc[0])-w/2,max(pa[0],pc[0])+w/2,-.3,5.,min(pa[1],pc[1])-w/2,max(pa[1],pc[1])+w/2)
         if i%2: lamp(m[0],4.2,m[1],i=3.4)
+def holes_in_street():
+    """what stands in the street at 0 stands in a hole of its own, 5 cm wider all round: the feet of the railway and of the great arch, the ends of the dam, the landings of the roads. A slab that lay on them was held like a clamp, and sank with them"""
+    big=[q for q in P if q['kind'] in ('foundation','column','wall','slab') and not q['id'].startswith(('zero.','rise.','square','stair')) and q['id'].split('.')[0] in ('line','arch','dam','land','d') and q['c'][1]-q['size'][1]/2<.05 and q['c'][1]+q['size'][1]/2>-.75]
+    for s in [q for q in P if q['id'].startswith('zero.') and q['kind']=='slab']:
+        a=math.radians(s['yaw']); ux,uz,vx,vz=math.cos(a),-math.sin(a),math.sin(a),math.cos(a); L,H,W=s['size']; x0,y0,z0=s['c']; cuts=[]
+        for q in big:
+            if math.hypot(q['c'][0]-x0,q['c'][2]-z0)>(L+W+q['size'][0]+q['size'][2])/2: continue
+            b=math.radians(q['yaw']); c=[((q['c'][0]+e*q['size'][0]/2*math.cos(b)+f*q['size'][2]/2*math.sin(b)-x0),(q['c'][2]-e*q['size'][0]/2*math.sin(b)+f*q['size'][2]/2*math.cos(b)-z0)) for e,f in ((-1,-1),(1,-1),(1,1),(-1,1))]; c=[(x*ux+z*uz,x*vx+z*vz) for x,z in c]; e,f=zip(*c); cuts.append(c if q['kind']=='wall' else [(min(e),min(f)),(max(e),min(f)),(max(e),max(f)),(min(e),max(f))])      # round a foot the hole is square to the street; along the dam's slanting ends it follows them
+        def span(poly,u0,u1):      # how far the thing reaches across the slab between u0 and u1
+            v=[]
+            for (a0,b0),(a1,b1) in zip(poly,poly[1:]+poly[:1]):
+                for t in (0.,1.,*(((u-a0)/(a1-a0)) for u in (u0,u1) if abs(a1-a0)>1e-9)):
+                    if -1e-9<=t<=1+1e-9 and u0-1e-6<=a0+(a1-a0)*t<=u1+1e-6: v.append(b0+(b1-b0)*t)
+            return (min(v)-.05,max(v)+.05) if v else None
+        cuts=[c for c in cuts if (lambda r:r and r[1]>-W/2 and r[0]<W/2)(span(c,-L/2-.05,L/2+.05))]
+        if not cuts: continue
+        us=sorted({-L/2,L/2,*(min(max(u+e,-L/2),L/2) for c in cuts for e,u in ((-.05,min(p[0] for p in c)),(.05,max(p[0] for p in c))))}); parts_=[]
+        for u0,u1 in zip(us,us[1:]):
+            if u1-u0<.02: continue
+            askew=any(span(c,u0,u1) and len({round(p[0],2) for p in c})>2 for c in cuts); n=max(1,math.ceil((u1-u0)/.8)) if askew else 1
+            for i in range(n):
+                p,r=u0+(u1-u0)*i/n,u0+(u1-u0)*(i+1)/n; free=[(-W/2,W/2)]
+                for c in cuts:
+                    h=span(c,p,r)
+                    if h: free=[g for lo,hi in free for g in ((lo,min(hi,h[0])),(max(lo,h[1]),hi)) if g[1]-g[0]>.02]
+                parts_+=[[p,r,*g] for g in free]
+        out=[]
+        for p in parts_:      # strips of the same width side by side are one piece
+            m=next((o for o in out if abs(o[1]-p[0])<1e-6 and abs(o[2]-p[2])<1e-3 and abs(o[3]-p[3])<1e-3),None)
+            if m: m[1]=p[1]
+            else: out.append(list(p))
+        out=sorted((o for o in out if min(o[1]-o[0],o[3]-o[2])>.6),key=lambda o:-(o[1]-o[0])*(o[3]-o[2])); base=json.loads(json.dumps({k:v for k,v in s.items()}))
+        for i,(p,r,lo,hi) in enumerate(out):
+            q=s if not i else json.loads(json.dumps(base)); u,v=(p+r)/2,(lo+hi)/2; q['c']=type(s['c'])((x0+ux*u+vx*v,y0,z0+uz*u+vz*v)); q['size']=type(s['size'])((r-p,H,hi-lo)); q['clear']=[*base['clear'],base['id'],base['id']+'.*']
+            if i: q['id']=f"{base['id']}.{i}"; IX[q['id']]=len(P); P.append(q)
+        if not out: s['c']=(x0,y0-1000.,z0)      # nothing is left of it; taken away below
+        w=[r for r in WALK if r[7]==base['id']]; WALK[:]=[r for r in WALK if r[7]!=base['id']]+[(q['c'][0],r[1],q['c'][2],q['size'][0]/2,q['size'][2]/2,*r[5:7],q['id']) for r in w for q in P if out and (q['id']==base['id'] or q['id'].startswith(base['id']+'.'))]
+    gone=[q['id'] for q in P if q['id'].startswith('zero.') and q['c'][1]<-500]
+    if gone: P[:]=[q for q in P if q['id'] not in gone]; IX.clear(); IX.update({q['id']:i for i,q in enumerate(P)})
 offs=lambda k:(lambda s:1.+11.*math.exp(-((B[k].at(s,0)[1]-AZ)/26.)**4)+11.*math.exp(-((B[k].at(s,0)[1]+150.)/24.)**4))      # it steps back behind the feet of the Long Arch and of the high bridges
 sw0,sw1=at_z('W',-214),at_z('W',250); zero_street('W',sw0,sw1,offs('W')); se0,se1=at_z('E',250),at_z('E',-214); zero_street('E',se0,se1,offs('E'))
 for i,z in enumerate(np.arange(150,246,12)): add('slab',f'ridge.{i}',(1,-.4,z+6),(12,1.,12.1),0,on='rock',mat=2,col=PAVE,g=f'ridge.{i}',dist=1,walk=True); lamp(-3,4,z+6,i=3.5,d=1)
@@ -255,7 +295,9 @@ for i in range(32):
     a=2*math.pi*i/32
     for q,(r0,y0,y1) in enumerate(((34.4,-161.,-155.5),(36.4,-168.,-161.))): r1=38.85; add('beam',f'lantern.vault.corbel{i}'+('.low' if q else ''),(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(1.45,y1-y0,r1-r0),90-math.degrees(a),on=[f'lantern.0.{i}.fin'],col=CONC,g='lantern',dist=6)
 for q in range(-4,5): h=math.sqrt(14.4**2-(q*3.1)**2); [dress((TX+(q*3.1 if v else 0),-150.5,TZ+(0 if v else q*3.1)),(2*h,1.,.35),90 if v else 0,3,(.09,.08,.07),dist=6) for v in (0,1)]
-dress((TX,-150.9,TZ),(20,.1,20),0,7,(.012,.02,.022),dist=6); WALK.append((TX,-150,TZ,30,30,0,5,'lantern.market')); keep('the Lantern: open middle',TX-14,TX+14,-246,250,TZ-14,TZ+14)
+# no water here: under the grating there are 95 m of air
+for i_ in range(16): a=2*math.pi*(i_+.5)/16; WALK.append((TX+math.cos(a)*23.4,-150.,TZ+math.sin(a)*23.4,14.*math.tan(math.pi/16)*1.02,9.3,90-math.degrees(a),5,'lantern.market'))      # the market's floor is a ring, 14 to 33 m from the middle
+keep('the Lantern: open middle',TX-14,TX+14,-246,250,TZ-14,TZ+14)
 cap('the station hall is under here: six storeys at most',-70,-36,-175,-45,FLOOR+19)
 for T_,a0,a1 in ((GAU,128,238),(LAN,170,275)):           # on the side by the station hall the towers' feet go on down, so that they do not push on it
     rb=T_['Ro']-T_['tw']; n=T_['n']
@@ -296,3 +338,4 @@ def finish():
         a=2*math.pi*(i*2+1.2)/32; x,z=TX+42*math.cos(a),TZ+42*math.sin(a)
         if abs(z-LZ)<9 or (z>40 and abs(x-6)<8): continue
         dress((x,-37.7,z),(3.6,2.6,2.6),math.degrees(-a)+90,8,WOOD,p=(1.8,),dist=5,seed=i); dress((x,-36.1,z),(4.8,.14,4.),math.degrees(-a)+90,14,[(.5,.05,.04),(.1,.2,.26),(.45,.25,.06)][i%3],em=.2,dist=5); lamp(x,-35.6,z,i=7,d=5); [person(x+R.uniform(-3,3),-39,z+R.uniform(-3,3)) for _ in range(3)]
+    holes_in_street()
