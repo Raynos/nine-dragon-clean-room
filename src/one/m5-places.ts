@@ -143,7 +143,11 @@ export const switchHall: BuildPlace = async () => {
   for (const z of [-24.5, -39.5]) { s.box(-4.9, 4.9, 6.1, 6.18, z - 0.55, z + 0.55, P.iron); for (const e of [-0.55, 0.55]) for (const y of [6.7, 7.2]) shape.tube([[-4.9, y, z + e], [4.9, y, z + e]], 0.025, P.iron); for (const x of [-4.2, 4.2]) shape.box([x - 0.05, 6.18, z - 0.05], [x + 0.05, TOP, z + 0.05], P.iron); }
   // black rubber down the middle, and an iron lid over the trench on either side of it
   for (const z of [-17.9, -24.5, -29.5, -34.5, -39.5, -44.75, -50.4]) { const l = z === -17.9 ? 2.4 : 1.55; shape.box([-1.15, 0, z - l], [1.15, 0.014, z + l], { scan: 'plain', tint: [0.02, 0.021, 0.023], wet: 0.35, grime: 0.6 }); } for (const x of [-3.3, 3.3]) shape.box([x - 0.35, 0, -52.6], [x + 0.35, 0.01, -15.6], { ...P.iron, tint: [0.3, 0.3, 0.32] });
-  s.box(-W, W, 0, TOP, -56, END - 0.4, P.stone); for (const z of [-19.5, -29.5, -34.5, -44.8, -50.5]) for (const x of [-2.2, 2.2]) { shape.tube([[x, TOP, z], [x, 5.5, z]], 0.012, P.black); shape.tube([[x, 5.52, z], [x, 5.42, z]], 0.3, CABINET, 16, true); s.lamp([x, 5.3, z], [1, 0.86, 0.66], 7, 9); } for (const z of [-24.5, -39.5]) for (const x of [-2.2, 2.2]) s.lamp([x, 5.95, z], [1, 0.86, 0.66], 7, 9);
+  s.box(-W, W, 0, TOP, -56, END - 0.4, P.stone); for (const z of [-19.5, -29.5, -34.5, -44.8, -50.5]) for (const x of [-2.2, 2.2]) { shape.tube([[x, TOP, z], [x, 5.5, z]], 0.012, P.black); shape.tube([[x, 5.52, z], [x, 5.42, z]], 0.3, CABINET, 16, true); s.lamp([x, 5.3, z], [1, 0.86, 0.66], 13, 10); } for (const z of [-24.5, -39.5]) for (const x of [-2.2, 2.2]) s.lamp([x, 5.95, z], [1, 0.86, 0.66], 13, 10);
+  // whoever reads the dials needs light on them: an enamel lamp on an arm over every third cabinet, and two in brass on the board, the brightest place in the hall
+  const over = (x: number, y: number, z: number, dx: number, dz: number, paint: Paint, power: number): void => { shape.tube([[x, y, z], [x + dx * 0.5, y + 0.22, z + dz * 0.5], [x + dx, y + 0.16, z + dz]], 0.018, paint, 8); shape.tube([[x + dx, y + 0.17, z + dz], [x + dx, y + 0.1, z + dz]], 0.06, paint, 14, true); shape.tube([[x + dx, y + 0.1, z + dz], [x + dx, y + 0.04, z + dz]], 0.15, paint, 18, true); s.lamp([x + dx, y - 0.02, z + dz], [1, 0.84, 0.6], power, 5.5); };
+  for (const side of [-1, 1]) for (let z = side > 0 ? -18.6 : -21; z > -51; z -= 4.86) over(side * (hx + 0.2), 4.1, z, -side * 0.55, 0, { scan: 'plain', tint: [0.05, 0.13, 0.1], wet: 0.85 }, 5);
+  for (const x of [-1.5, 1.5]) over(x, 5.3, END - 0.32, 0, 0.75, BRASS, 9);
   // the main cable, down the middle under the roof and into the box
   shape.tube([[0, 7.6, -15.4], [0.1, 7.3, -30], [0, 7.5, -44], [0, 6.6, -51], [0, 1.7, END + 0.2]], 0.16, P.black); s.box(-0.35, 0.35, 0.8, 1.6, END - 0.4, END + 0.15, { scan: 'plain', tint: [0.3, 0.2, 0.08], metal: 0.3, wet: 0.5 }, { bevel: 0.03 }); shape.box([-0.07, 0.3, END + 0.16], [0.07, 0.95, END + 0.17], PAPER);
   // what it has written, an hour to a line: lamps at breakfast, lamps till nine
@@ -160,13 +164,13 @@ export const switchHall: BuildPlace = async () => {
   // the boots of those before him, in a row by the door
   for (let i = 0; i < 9; i++) for (const x of [0, 0.13]) shape.box([-3.9 + i * 0.36 + x, 0, -15.62], [-3.8 + i * 0.36 + x, 0.24 + 0.05 * (i % 3), -15.4], flat(0.02 + 0.01 * (i % 2), 0.018, 0.016));
   // the way out: a low door on the right, and a few steps of tunnel
-  shape.box([hx + 0.1, 0, TUNNEL.z - 0.9], [hx + 0.16, 2.2, TUNNEL.z - 0.8], YELLOW); shape.box([hx + 0.1, 0, TUNNEL.z + 0.8], [hx + 0.16, 2.2, TUNNEL.z + 0.9], YELLOW); shape.box([hx + 0.1, 2.2, TUNNEL.z - 0.9], [hx + 0.16, 2.3, TUNNEL.z + 0.9], YELLOW);
+  shape.box([hx - 0.02, 2.48, TUNNEL.z - 0.2], [hx + 0.16, 2.8, TUNNEL.z + 0.2], P.iron, { bevel: 0.02 }); shape.box([hx + 0.1, 0, TUNNEL.z - 0.9], [hx + 0.16, 2.2, TUNNEL.z - 0.8], YELLOW); shape.box([hx + 0.1, 0, TUNNEL.z + 0.8], [hx + 0.16, 2.2, TUNNEL.z + 0.9], YELLOW); shape.box([hx + 0.1, 2.2, TUNNEL.z - 0.9], [hx + 0.16, 2.3, TUNNEL.z + 0.9], YELLOW);
   // steam from the joints at the feet of the cabinets, out of the way of the fight, and from the pit under the bridge
   const leaks: Steam[] = [[1, -19.3], [-1, -27.4], [1, -35.5], [-1, -43.6], [1, -50]].map(([side, z]) => ({ at: [side * (hx - 0.1), 0.15, z], high: 2.6, wide: 0.5, thick: 0.4 })); for (const x of [-3.4, 3.6]) leaks.push({ at: [x, -4, -3], high: 5, wide: 1.1, thick: 0.3 });
   const light = uniform(1), steam = steamMesh(leaks, shape.lamps, clouds(), undefined, () => light); STEAM.time = steam.time; STEAM.light = light;
   return parts(s, {
     things: [...hung, ...(await stand(s, IN_THE_HALL)), steam.mesh, ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
-    box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
+    /* a battery lamp over the way out: it comes on by itself when all the others are gone (look/light/one.ts) */ bulb: [hx - 0.12, 2.62, TUNNEL.z], box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
   });
 };
 
