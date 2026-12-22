@@ -423,13 +423,21 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 
 | Part                          | Blocks | Falls | Hardest | Shaken |
 |-------------------------------|-------:|------:|--------:|--------|
-| Main tower, railway, cross    |  9,991 |     0 |     94% | 5 of 5 |
+| Main tower, railway, cross    |  9,878 |     0 |     88% | 5 of 5 |
 | streets, start hall, spurs    |        |       |         |        |
-| Street at 0, ridge, station,  |  1,263 |     0 |     80% | not yet|
+| Start hall, square, stair     |  4,047 |     0 |     80% | 5 of 5 |
+| house, storm doors, fooktak   |        |       |         |        |
+| Street at 0, ridge, station,  |  1,263 |     0 |     80% | 5 of 5 |
 | terminus, both road tunnels   |        |       |         |        |
 
-- The 94% are in the start hall (`prow.4.bx3.0`), not in the tower. The tower's own hardest
-  wall is at 89% (`lantern.4.8`). The 16 short sills no longer lift.
+- The hardest places are a tower wall (`lantern.4.8`) and the seat of spur bridge 72. The 16
+  short sills no longer lift.
+- **The start hall was at 99% and is at 80% now, with no more concrete.** Every beam was drawn
+  from column middle to column middle, so two beams met inside the column and the tester shared
+  one face of it between them. Now a beam goes from face to face, as it is built. The landing
+  beams of the stair house are 0.95 m high instead of 1.2.
+- **The room of the First Station's nave is cut in this ground.** But the tester takes the rock
+  round a foundation as firm. It does not compute the rock between a room and a foundation.
 - **The spur bridges are in this run**: 39, 72 with its hall, and 130, with their seats.
 - **The cross streets carry about 5 MN sideways into the cliff**, because they hold up the
   railway's trestles. Their landing walls are 4.4 m thick now instead of 2.6, their seats

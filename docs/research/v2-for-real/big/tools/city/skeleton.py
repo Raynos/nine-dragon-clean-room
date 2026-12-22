@@ -95,15 +95,24 @@ def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=(),brace=()):
                 for u in (c0-.3,c1+.3): p=at(u); dress((p[0],y0+dh/2,p[1]),(.6,dh,t+.3),yw,0,(.46,.05,.035),dist=2)
             add('wall',nm,(at((u0+u1)/2)[0],(y0+dh+top)/2,at((u0+u1)/2)[1]),(u1-u0,top-y0-dh,t),yw,on=J_,col=STONE,g=g,dist=dist)
         C=lambda i,k:f'{name}.{j}.core{brace.index(node[i,k])}' if (i,k) in node else f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
+        def span(p,q,ax):                                # a beam goes from face to face of what carries it, 1 cm let in. Drawn from middle to middle, two beams met inside the column, and the tester shared one face of it between them (a quarter of the end was counted)
+            f=[]
+            for c,s_,a0 in ((C(*p),1,p),(C(*q),-1,q)):
+                m=a0[0]*bx+x0 if ax=='x' else a0[1]*bz+z0
+                if c in IX: v=P[IX[c]]; L_,_,W_=v['size']; h=(L_ if (abs(math.cos(math.radians(v.get('yaw') or 0)))>.7)==(ax=='x') else W_)/2; m=v['c'][0 if ax=='x' else 2]+s_*(h-.01)
+                f.append(m)
+            return (f[0]+f[1])/2,f[1]-f[0]
         for i in range(nx):
             for k in range(nz+1):
                 x,z=x0+(i+.5)*bx,z0+k*bz
-                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw+TIE*(bool(brace) and j<N-1 and i in (nx//2-1,nx//2) and 0<k<nz)),0,on=on(C(i,k),C(i+1,k)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i+1) for b in (k-1,k)],col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i+1,k) and ('x',i,k) not in bays:
+                    xm,lx=span((i,k),(i+1,k),'x'); add('beam',f'{name}.{j}.bx{i}.{k}',(xm,y1-th-.9,z),(lx,1.8,bw+TIE*(bool(brace) and j<N-1 and i in (nx//2-1,nx//2) and 0<k<nz)),0,on=on(C(i,k),C(i+1,k)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i+1) for b in (k-1,k)],col=STONE,g=g,dist=dist)
                 if k in (0,nz) and float(ground(x,z))<y1-4: dress((x,y1-1.-bx*.27,z),(bx,bx*.54,1.5),0,0,STONE,t=1,p=(bx/2-1.,0,bx*.46),dist=dist)
         for k in range(nz):
             for i in range(nx+1):
                 x,z=x0+i*bx,z0+(k+.5)*bz
-                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw+TIE*(bool(brace) and j<N-1 and k in (nz//2-1,nz//2) and 0<i<nx)),90,on=on(C(i,k),C(i,k+1)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i) for b in (k-1,k+1)],col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i,k+1) and ('z',i,k) not in bays:
+                    zm,lz=span((i,k),(i,k+1),'z'); add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,zm),(lz,1.8,bw+TIE*(bool(brace) and j<N-1 and k in (nz//2-1,nz//2) and 0<i<nx)),90,on=on(C(i,k),C(i,k+1)),clear=[f'{name}.{j}.floor{a}.{b}' for a in (i-1,i) for b in (k-1,k+1)],col=STONE,g=g,dist=dist)
                 if i in (0,nx) and float(ground(x,z))<y1-4: dress((x,y1-1.-bz*.27,z),(bz,bz*.54,1.5),90,0,STONE,t=1,p=(bz/2-1.,0,bz*.46),dist=dist)
         for i in range(nx):
             for k in range(nz):
