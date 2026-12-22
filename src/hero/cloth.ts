@@ -19,6 +19,8 @@ export interface SheetOpts {
   /** Part of the panel cut away at this column, measured up from the hem. */
   cut?: (u: number) => number;
   embroidered?: boolean;
+  /** Where a colour ends in a sharp line: that row and that column get two edges, a hair apart. */
+  line?: { rv: number; cu: number };
 }
 
 /** Builds the render mesh of every patch of one person. */
@@ -68,9 +70,14 @@ export class ClothGeo {
       return this.pos.length / 3 - 1;
     };
     const w = o.nu + 1;
+    const grid = (n: number, end: number, line?: number): number[] => {
+      const all = Array.from({ length: n + 1 }, (_, i) => (i / n) * end); if (line === undefined) return all;
+      const i = Math.min(n - 2, Math.max(1, Math.floor((line / end) * n))); all[i] = line - 1e-3; all[i + 1] = line + 1e-3; return all;
+    };
+    const down = grid(o.nv, rows - 1, o.line?.rv), across = grid(o.nu, cols - 1, o.line?.cu);
     for (const side of [1, -1]) {
       const base = this.pos.length / 3;
-      for (let i = 0; i <= o.nv; i++) for (let j = 0; j <= o.nu; j++) push((j / o.nu) * (cols - 1), (i / o.nv) * (rows - 1), side);
+      for (let i = 0; i <= o.nv; i++) for (let j = 0; j <= o.nu; j++) push(across[j], down[i], side);
       for (let i = 0; i < o.nv; i++) for (let j = 0; j < o.nu; j++) {
         const p0 = base + i * w + j, p1 = p0 + 1, p2 = p0 + w + 1, p3 = p0 + w;
         if (side > 0) this.idx.push(p0, p3, p2, p0, p2, p1); else this.idx.push(p0, p2, p3, p0, p1, p2);
@@ -82,9 +89,9 @@ export class ClothGeo {
       for (let i = 0; i <= n; i++) { const [cu, rv] = f(i / n); push(cu, rv, 1); push(cu, rv, -1); }
       for (let i = 0; i < n; i++) { const p0 = base + i * 2; this.idx.push(p0, p0 + 1, p0 + 3, p0, p0 + 3, p0 + 2, p0, p0 + 3, p0 + 1, p0, p0 + 2, p0 + 3); }
     };
-    edge(o.nu, (t) => [t * (cols - 1), rows - 1]);
-    edge(o.nv, (t) => [0, t * (rows - 1)]);
-    edge(o.nv, (t) => [cols - 1, t * (rows - 1)]);
+    edge(o.nu, (t) => [across[Math.round(t * o.nu)], rows - 1]);
+    edge(o.nv, (t) => [0, down[Math.round(t * o.nv)]]);
+    edge(o.nv, (t) => [cols - 1, down[Math.round(t * o.nv)]]);
     if (o.fringe) {
       const [count, len, wd] = o.fringe;
       for (let k = 0; k < count; k++) {

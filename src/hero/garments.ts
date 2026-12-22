@@ -13,9 +13,9 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** a small meter with a dial and a ring of keys hang from the belt */ meter?: boolean; /** how wide the sleeves hang (1 when it is left out) */ wide?: number; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** pressed: few even folds, and the trim ends in a sharp line */ pressed?: boolean; /** a small meter with a dial and a ring of keys hang from the belt */ meter?: boolean; /** how wide the sleeves hang (1 when it is left out) */ wide?: number; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
-  boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
+  boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB; /** brushed until they shine: the shoe, not the shaft */ polished?: boolean };
   bracers: RGB | null;
   scarf: { col: RGB; tail: number } | null;
   hat: { col: RGB; radius: number; height: number; tilt?: number } | null;
@@ -192,7 +192,7 @@ export function boots(W: Wardrobe) {
       return { c: at(z, cy), q, rx: hw(z) * s * (W.courier ? 1.15 : 1), rz: tp - cy, rzb: cy - bot, n: 2.5, v: z * s, s: z };
     });
     g.tube(upper, Math.round(14 * B.q), {
-      mat: MAT.leather, uScale: W.courier ? 1.69 : 1, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
+      mat: o.polished ? MAT.polish : MAT.leather, uScale: W.courier ? 1.69 : 1, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), cap0: true, cap1: true,
       col: (r, _i, a, c) => {
         const toe = ss(.15, .19, r.s!) * ss(.2, .8, Math.cos(a));
         const worn = W.courier ? .16 * Math.cos(7*a + seed) * gauss(r.s!, .146, .056) : 0;
@@ -561,7 +561,7 @@ export function skirt(W: Wardrobe) {
   const pleat = (cu: number, rv: number) => {
     const t = cu / (cols - 1), d = rv / (rows - 1);
     const A = (0.003 + (W.courier ? 0.038 : 0.026) * Math.pow(d, 1.25)) * s;
-    const w = 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
+    const w = c.pressed ? 0.45 * Math.sin(t * Math.PI * 2 * 6) : 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
     // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
     const out = ss(0.5, 0.12, d);
     // (and where one edge lies over the other there are no folds at all: one would come through the other)
@@ -572,7 +572,8 @@ export function skirt(W: Wardrobe) {
   const o: SheetOpts = {
     // The travelling coat has twice the vertical samples of its simulation.
     // Omitting intermediate rows leaves the actual drape and contacts intact.
-    nu: W.courier ? (hero ? 80 : 28) : hero ? 88 : 36, nv: W.courier ? (hero ? 14 : 10) : hero ? 26 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat, embroidered: W.courier,
+    line: c.pressed ? { rv: trimRow, cu: trimCol } : undefined,
+    nu: W.courier ? (hero ? 80 : 28) : hero ? 88 : c.pressed ? 64 : 36, nv: W.courier ? (hero ? 14 : 10) : hero ? 26 : c.pressed ? 18 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat, embroidered: W.courier,
     cut: W.courier ? u => 0.012 + 0.27 * gauss(u, 0.5, 0.014) + 0.08 * gauss(u, 0.013, 0.047) +
       0.13 * gauss(u, 0.23, 0.014) + 0.12 * gauss(u, 0.77, 0.014) + 0.012 * Math.sin(u * 42) : undefined,
     col: (cu, rv, out) => {

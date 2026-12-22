@@ -3,7 +3,7 @@
 import { BufferGeometry, Float32BufferAttribute, Uint16BufferAttribute, Quaternion, Vector3 } from 'three/webgpu';
 
 /** Material ids, read by the shader through the `mat` attribute. */
-export const MAT = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, eye: 6, hair: 7, sole: 8, glow: 9, face: 10 } as const;
+export const MAT = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, eye: 6, hair: 7, sole: 8, glow: 9, face: 10, polish: 11 } as const;
 
 /** Collects bone weights for one vertex; keeps the four largest. */
 export class Skin {

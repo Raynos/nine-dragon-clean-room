@@ -11,21 +11,21 @@ import { LAYER, detailTextures } from './textures';
 import { brocade } from './brocade';
 import type { ClothGPU } from './cloth';
 
-//                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face
+//                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather
 const T = {
-  layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin],
-  tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20],
-  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535],
-  roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
-  metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
-  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154],
-  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15],
-  colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
-  cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
-  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
-  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47],
+  layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin, LAYER.rough],
+  tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20, 1],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535, 0.13],
+  roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14, 0],
+  metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0, 0],
+  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154, 0],
+  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15, 0],
+  colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05, 0],
+  cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12, 0],
+  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03, 0],
+  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47, 0.1],
   // how deeply it folds when it hangs: heavy cloth much, knit less, hide a little
-  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0],
+  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0, 0],
 };
 
 export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
@@ -88,8 +88,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const vc = vertexColor();
   const st: any = uv().mul(tab('tiles'));
   const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(tab('layer')));
-  const isFace = smoothstep(9.5, 9.9, attribute('mat', 'float'));
-  const isGlow = smoothstep(8.5, 8.9, attribute('mat', 'float')).mul(isFace.oneMinus());
+  const isFace = smoothstep(9.5, 9.9, attribute('mat', 'float')).mul(smoothstep(10.9, 10.5, attribute('mat', 'float')));
+  const isGlow = smoothstep(8.5, 8.9, attribute('mat', 'float')).mul(smoothstep(9.9, 9.5, attribute('mat', 'float')));
   const matF = attribute('mat', 'float');
   /** skin of the body and of the face */
   const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
