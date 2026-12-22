@@ -728,7 +728,8 @@ every argument.
   stranger plays the sword and climbing test pages without help.
 - **P15, P16** Each lesson beats the attack of Zhen's that it answers. Her point lifts
   before every blow, and nothing makes her step back before the last duel.
-- **P16b** The ten second forms and finishers that have no move behind them yet. Until a
+- **P16b** Eleven second forms and finishers: ten have no move yet, and Stoop does no more than
+  the Drop. Until a
   form's move is in, it can't be worn. Each does what its lesson's first move can't, shown
   as in P15: he wins with it, and not without it.
 - **P17** Gate, lift and drone in one yard, with foes near and a rifle's lamp on the lock. The
