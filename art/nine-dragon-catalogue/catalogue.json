@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:43:47.969685+00:00",
+  "updated": "2026-12-22T04:44:51.834386+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12436,10 +12436,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-koi-kiln-gable-roof-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "traditional-roof.profiled-carved-timber-corbel",
@@ -29264,6 +29267,23 @@
     }
   ],
   "packs": [
+    {
+      "name": "Blue Koi Kiln • glazed gable roof",
+      "desc": "The Pear Garden kit’s steep blue gable remastered with individual rolled ceramic lips, layered cobalt glaze, eave mouth relief, and original rounded ridge finials. Original balcony eave socket and full ornamental envelope preserved across three real standalone tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-koi-kiln-gable-roof-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-koi-kiln-gable-roof-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-koi-kiln-gable-roof-v2-2.webp",
+        "previews/ultra-blue-koi-kiln-gable-roof-v2-3.webp",
+        "previews/ultra-blue-koi-kiln-gable-roof-v2-4.webp",
+        "previews/ultra-blue-koi-kiln-gable-roof-v2-5.webp"
+      ]
+    },
     {
       "name": "Mirrorkeeper’s Bench • Glass Market repair bench",
       "desc": "Matched oak-and-cast-steel optician’s bench, engraved felt, swatch caddy, real transparent loupe and spectacles. The separate three-compartment drawer translates on its prepared tracks; native placement checks and Three.js clip playback verified independently in all three tiers.",
