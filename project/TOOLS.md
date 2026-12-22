@@ -38,12 +38,12 @@ python3 -m http.server 47352 --bind 127.0.0.1 --directory ../signal-dunes-clean-
 
 ## Bodies and heads
 
-| Tool             | Version       | Licence            | Test                  |
-|------------------|---------------|--------------------|-----------------------|
-| Blender          | 5.3.0         | GPL. What you make | A person, drawn and   |
-|                  |               | is yours           | exported as GLB       |
-| MPFB             | 2.0.18        | GPL 3 or later,    | The same person,      |
-|                  |               | for the code       | 19,158 points         |
+| Tool             | Version       | Licence            | Test                 |
+|------------------|---------------|--------------------|----------------------|
+| Blender          | 5.3.0         | GPL. What you make | A person, drawn and  |
+|                  |               | is yours           | exported as GLB      |
+| MPFB             | 2.0.18        | GPL 3 or later,    | The same person,     |
+|                  |               | for the code       | 19,158 points        |
 
 MPFB is installed apart from the owner's own Blender settings:
 

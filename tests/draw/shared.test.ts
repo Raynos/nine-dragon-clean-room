@@ -1,0 +1,64 @@
+import * as THREE from 'three/webgpu';
+import { expect, it } from 'vitest';
+import { roomFor, SharedMeshes } from '../../src/draw/shared';
+
+const at = (x: number) => new THREE.Matrix4().makeTranslation(x, 0, 0);
+const box = (wide: number, cuts = 1) => new THREE.BoxGeometry(wide, 1, 1, cuts, cuts, cuts);
+const meshes = (s: SharedMeshes) => s.group.children as THREE.BatchedMesh[];
+
+/** what the graphics chip would be told to draw for one piece: its corners, found through the shared index */
+function drawn(s: SharedMeshes, instance = 0): number[] {
+  const [mesh] = meshes(s), range = mesh.getGeometryRangeAt(mesh.getGeometryIdAt(instance))!, p = mesh.geometry.attributes.position, xs: number[] = [];
+  for (let i = range.start; i < range.start + range.count; i++) xs.push(p.getX(mesh.geometry.index!.getX(i)));
+  return [Math.min(...xs), Math.max(...xs), range.count];
+}
+
+it('keeps every piece whole while others come and go', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial());
+  s.add('a', box(2), at(0)); s.add('b', box(4), at(10)); s.add('c', box(6), at(20));
+  expect(drawn(s, 1)).toEqual([-2, 2, 36]);
+  s.remove('b'); s.add('d', box(8), at(30));
+  expect(drawn(s, 0)).toEqual([-1, 1, 36]);
+  expect(drawn(s, 1)).toEqual([-4, 4, 36]);
+  expect(drawn(s, 2)).toEqual([-3, 3, 36]);
+  expect(s.stats).toMatchObject({ sets: 1, pieces: 3, holes: 0 });
+});
+
+it('streams cells for hours in the same buffers', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial(), { vertices: 40_000, indices: 60_000, pieces: 64 });
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let n = 0; n < 30; n++) s.add(`cell ${n}`, box(1, 1 + Math.floor(rnd() * 6)), at(n));
+  let most = 0;
+  for (let n = 30; n < 5000; n++) { s.remove(`cell ${n - 30}`); s.add(`cell ${n}`, box(1, 1 + Math.floor(rnd() * 6)), at(n)); most = Math.max(most, s.stats.sets); }
+  expect(s.stats.pieces).toBe(30);
+  expect(most).toBe(1);
+
+  // the known broken way: three's own delete leaves each hole empty, and the same buffers are soon full
+  const bare = new THREE.BatchedMesh(64, 40_000, 60_000, new THREE.MeshBasicMaterial());
+  expect(() => { for (let n = 0; n < 5000; n++) { const g = bare.addGeometry(box(1, 3)); bare.addInstance(g); bare.deleteGeometry(g); } }).toThrow(/exceeds/);
+});
+
+it('opens more buffers when one set is full, and gives a very large piece its own', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial(), { vertices: 200, indices: 200, pieces: 8 });
+  for (let n = 0; n < 5; n++) s.add(`${n}`, box(1), at(n));
+  expect(s.stats.sets).toBe(2);
+  s.add('huge', box(1, 12), at(0));
+  expect(s.stats).toMatchObject({ sets: 3, pieces: 6 });
+});
+
+it('is not drawn when empty, and says when a piece is not there', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial());
+  s.add('a', box(1), at(0)); s.remove('a');
+  expect(meshes(s)[0].visible).toBe(false);
+  expect(() => s.move('a', at(1))).toThrow('no shared mesh called a');
+  expect(roomFor(1)).toBe(64); expect(roomFor(1000)).toBeGreaterThanOrEqual(1000);
+});
+
+it('keeps all four parts of a normal, and refuses data that would send the whole buffer each time', () => {
+  const four = () => { const g = box(1), n = g.attributes.normal.count, d = new Int8Array(n * 4).map((_, i) => (i % 4 === 3 ? 2 : 127)); return g.setAttribute('normal', new THREE.BufferAttribute(d, 4, true)); };
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial()); s.add('a', four(), at(0));
+  const { normal } = meshes(s)[0].geometry.attributes;
+  expect([normal.itemSize, normal.normalized, normal.array[3], normal.array[7]]).toEqual([4, true, 2, 2]);
+  const odd = box(1).setAttribute('normal', new THREE.BufferAttribute(new Int8Array(24 * 3), 3, true));
+  expect(() => new SharedMeshes(new THREE.MeshBasicMaterial()).add('b', odd, at(0))).toThrow('4 bytes a corner');
+});

@@ -1,0 +1,113 @@
+// Many meshes with one material, kept in one set of buffers (row B9b). The processor then sets the material and the buffers
+// once, and each piece costs it one short call instead of a whole draw. A piece still counts as a draw, is left out by
+// itself when it is out of view, and may move.
+//
+//   const walls = new SharedMeshes(material, { shadow: true });
+//   scene.add(walls.group);
+//   walls.add(id, geometry, matrix);  walls.move(id, matrix);  walls.remove(id);
+//
+// All pieces must have the same attributes and an index. The geometry is copied: the caller may drop it at once.
+// Never read `normal` as four numbers in the material: in shared buffers three.js gives 1 for the fourth. It knows an
+// attribute only by its name, and meets its own three-number normal first. Give the fourth number an attribute of its own.
+//
+// Pieces come and go all the time. THREE.BatchedMesh leaves a hole where one was, and closing holes sends every buffer
+// again. So a hole is kept, and given to the next piece that fits in it. When none fits and the buffers are full, another
+// set of buffers is opened, and never a big copy made in the middle of a frame.
+import * as THREE from 'three/webgpu';
+
+export interface SharedOptions {
+  /** how much one set of buffers holds. A piece larger than this gets a set of its own */
+  vertices?: number; indices?: number; pieces?: number;
+  /** throws and receives shadows */
+  shadow?: boolean;
+  /** near pieces first: saves the graphics chip work, costs the processor some */
+  sort?: boolean;
+}
+interface Hole { geometry: number; vertices: number; indices: number }
+interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number }
+interface Piece { set: Set; geometry: number; instance: number; vertices: number; indices: number }
+
+/** room is given out in steps of a quarter, so that a hole fits more than the one piece that left it */
+export function roomFor(count: number): number {
+  let room = 64;
+  while (room < count) room = Math.ceil((room * 1.25) / 4) * 4;
+  return room;
+}
+
+export class SharedMeshes {
+  readonly group = new THREE.Group();
+  private readonly sets: Set[] = [];
+  private readonly pieces = new Map<string, Piece>();
+  private readonly most: { vertices: number; indices: number; pieces: number };
+
+  constructor(readonly material: THREE.Material, private readonly o: SharedOptions = {}) {
+    this.most = { vertices: o.vertices ?? 262_144, indices: o.indices ?? 393_216, pieces: o.pieces ?? 512 };
+    this.group.name = `Shared • ${material.name || 'no name'}`;
+    this.group.matrixAutoUpdate = false;
+  }
+
+  has(id: string): boolean { return this.pieces.has(id); }
+
+  add(id: string, geometry: THREE.BufferGeometry, matrix: THREE.Matrix4): void {
+    this.remove(id);
+    if (!geometry.index) throw new Error(`${id}: a shared mesh needs an index`);
+    for (const [name, a] of Object.entries(geometry.attributes)) {
+      // (WebGPU pads such data, and then sends the whole buffer again for every piece that comes in)
+      if ((a.itemSize * (a.array as Float32Array).BYTES_PER_ELEMENT) % 4) throw new Error(`${id}: ${name} must be a whole number of 4 bytes a corner`);
+    }
+    const vertices = roomFor(geometry.attributes.position.count), indices = roomFor(geometry.index.count);
+    // (three works a missing one out through the shared buffers, far more slowly)
+    if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+    let set: Set | undefined, slot = -1, room = { vertices, indices };
+    for (const s of this.sets) {
+      if (s.live >= s.mesh.maxInstanceCount) continue;
+      const hole = this.bestHole(s, vertices, indices);
+      if (hole) { set = s; slot = hole.geometry; room = hole; s.holes.splice(s.holes.indexOf(hole), 1); break; }
+    }
+    if (!set) {
+      set = this.sets.find((s) => s.live < s.mesh.maxInstanceCount && s.mesh.unusedVertexCount >= vertices && s.mesh.unusedIndexCount >= indices) ?? this.open(vertices, indices);
+      slot = set.mesh.addGeometry(geometry, vertices, indices);
+    } else set.mesh.setGeometryAt(slot, geometry);
+    const instance = set.mesh.addInstance(slot);
+    set.mesh.setMatrixAt(instance, matrix);
+    set.live++; set.mesh.visible = true;
+    this.pieces.set(id, { set, geometry: slot, instance, vertices: room.vertices, indices: room.indices });
+  }
+
+  move(id: string, matrix: THREE.Matrix4): void { const p = this.need(id); p.set.mesh.setMatrixAt(p.instance, matrix); }
+  show(id: string, shown: boolean): void { const p = this.need(id); p.set.mesh.setVisibleAt(p.instance, shown); }
+
+  remove(id: string): void {
+    const p = this.pieces.get(id); if (!p) return;
+    p.set.mesh.deleteInstance(p.instance);
+    p.set.holes.push({ geometry: p.geometry, vertices: p.vertices, indices: p.indices });
+    p.set.live--; p.set.mesh.visible = p.set.live > 0;
+    this.pieces.delete(id);
+  }
+
+  dispose(): void { for (const s of this.sets) s.mesh.dispose(); this.sets.length = 0; this.pieces.clear(); this.group.clear(); }
+
+  /** how full it is: sets of buffers, pieces, holes waiting for one, and the bytes held */
+  get stats(): { sets: number; pieces: number; holes: number; bytes: number } {
+    const bytes = (g: THREE.BufferGeometry) => Object.values(g.attributes).reduce((n, a) => n + (a.array as Float32Array).byteLength, g.index?.array.byteLength ?? 0);
+    return { sets: this.sets.length, pieces: this.pieces.size, holes: this.sets.reduce((n, s) => n + s.holes.length, 0), bytes: this.sets.reduce((n, s) => n + bytes(s.mesh.geometry), 0) };
+  }
+
+  private need(id: string): Piece { const p = this.pieces.get(id); if (!p) throw new Error(`no shared mesh called ${id}`); return p; }
+  /** the smallest hole it fits in, and never one over twice its size: a small piece must not eat a large hole */
+  private bestHole(s: Set, vertices: number, indices: number): Hole | undefined {
+    let best: Hole | undefined;
+    for (const h of s.holes) if (h.vertices >= vertices && h.indices >= indices && h.vertices <= vertices * 2 && h.indices <= indices * 2 && (!best || h.vertices + h.indices < best.vertices + best.indices)) best = h;
+    return best;
+  }
+  private open(vertices: number, indices: number): Set {
+    const { most, o } = this, mesh = new THREE.BatchedMesh(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
+    mesh.name = `${this.group.name} ${this.sets.length + 1}`;
+    mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
+    // the pieces are tested against the view one by one, so the whole is not
+    mesh.sortObjects = o.sort ?? false; mesh.perObjectFrustumCulled = true; mesh.frustumCulled = false; mesh.matrixAutoUpdate = false;
+    const set = { mesh, holes: [], live: 0 };
+    this.sets.push(set); this.group.add(mesh);
+    return set;
+  }
+}
