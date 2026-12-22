@@ -53,6 +53,15 @@ export const roofs: BuildPlace = async () => {
   const { half, end, top } = STAIR;
   for (const [a, b] of [[-far, -half], [half, far]]) s.box(a, b, -0.6, 15, STAIR.z + 1, 151, P.plaster);
   s.box(-half, half, 5.2, 15, STAIR.z + 1, 151, P.plaster); s.box(-half - 0.6, half + 0.6, 4.9, 5.05, STAIR.z - 1.2, STAIR.z + 1, P.roof, { tone: 'pass' });
+  // (an old market's front: tall windows between its pillars, a ledge under them, a heavy cornice, and rain pipes. Its lower part has the sign and the letters)
+  const BAYS = [-11.5, -6.6, -2.6, 0, 2.6, 6.6, 11.5]; shape.at([0, 0, STAIR.z + 1], 180, () => {
+    const trim: Paint = { ...P.stone, tint: [1.15, 1.1, 1], wet: 0.1 };
+    for (const x of [-14, -9, -4.15, 4.15, 9, 14]) shape.box([x - 0.32, 5.3, 0], [x + 0.32, 14.4, 0.24], P.plaster, { bevel: 0.02 });
+    shape.box([-16, 6.75, 0], [16, 7, 0.3], trim, { bevel: 0.03 }); shape.box([-16, 14.3, 0], [16, 14.62, 0.42], trim, { bevel: 0.03 }); shape.box([-16, 14.62, 0], [16, 14.95, 0.62], trim, { bevel: 0.03 }); shape.box([-3.4, 14.9, -0.6], [3.4, 16.3, 0.1], P.plaster); shape.box([-3.6, 16.3, -0.65], [3.6, 16.55, 0.25], trim, { bevel: 0.03 });
+    for (const x of BAYS) for (const y of [7.6, 11]) shape.box([x - 0.95, y + 2.34, 0], [x + 0.95, y + 2.6, 0.26], trim, { bevel: 0.02 });
+    for (const x of [-3.6, 3.65]) { shape.tube([[x, 5.4, 0.14], [x, 14.3, 0.14]], 0.07, P.iron); for (const y of [6.3, 9.2, 12.4]) shape.box([x - 0.12, y, 0], [x + 0.12, y + 0.06, 0.24], P.iron); }
+  });
+  shape.at([0, 0, STAIR.z + 0.82], 180, () => { let n = 0; for (const x of BAYS) for (const y of [7.6, 11]) pane(shape, { at: [x - 0.75, y], wide: 1.5, tall: 2.3, lit: ++n % 5 === 2 ? 0.5 : 0, room: n % 8, panes: 3, sill: true }); });
   // (steps, ledge and walls go into one another: where they only met, the sun came through as a white line)
   // (a stone ledge on both sides of its foot, for bags: without it whoever came along the wall stood in a corner beside the steps)
   for (const side of [-1, 1]) s.box(Math.min(side * half, side * WARD.half), Math.max(side * half, side * WARD.half), -0.6, 0.9, STAIR.z, STAIR.z + 1.1, P.stone);
