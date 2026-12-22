@@ -985,6 +985,59 @@ test uses its bones: feet, ring beam and steel slices, with no dressing. To run 
 `quick.py 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*'` with
 `city=newtower`.
 
+**How it stands (77b3cb67).** Each end of the line is cast to a concrete block, 7 x 2.5 x 9 m,
+let into the rock and bolted with 24 bars of 32 mm, 3 m deep: there the rock takes the wind
+that blows along the track. By hand: 4.35 MN with a margin of 1.4 needs 23 bars of 270 kN.
+On top of each pair of legs every span lies on two cast steel shoes, one a hinge and one that
+slides. The feet of W1, W2 and E1 are 7 m thick.
+
+| What was tried                             | Fell       | Hardest |
+|--------------------------------------------|-----------:|--------:|
+| Whole line and main tower, one storm (1)   | 0 of 5,740 |     96% |
+| West half alone, big / small blocks        | 0 / 0      | 78, 89% |
+| East half alone, big / small blocks        | 0 / 0      | 98, 84% |
+| Halves, big blocks, spans' cuts moved half | 0 / 0      | 93, 93% |
+
+1. Before line.W2.foot-1 was moved 0.8 m back from the cliff's edge. The halves are after it.
+
+Not run yet: the whole line in small blocks, empty, every second span full, double load.
+
+**Feet at an edge**, by the slice sum (below, high bridges). line.W1.foot-1 presses 140 MN
+beside a sheer drop of 49 m: the rock must hold together at 0.28 MPa if one side of the slice
+is counted, 0.78 if not. line.W2.foot-1 asks 0.47 and hangs 2% over air, line.E2.foot-1 0.41.
+
+### The high bridges, and how a span lies on a tower
+
+**A tower gives.** With a solid block in place of the Gauge the high bridges stood below 60%.
+On the real Gauge their outer shoes went to 245 and 213%: the bracket tilts a little, the end
+of the span tilts with it, and a wide flat bearing resists that. So a span on a tower:
+
+- lies on two short steel pads on the bracket, not on its whole depth;
+- is held sideways by a steel stop on each side. Where its far end sways along the span too,
+  as on the great arch, stops hold that back with 8 MN: there one bar across, hinged at both
+  ends, holds it sideways only;
+- has at its other end one hinge shoe and one short post hinged at both ends, which slides
+  freely and holds the span down when the tower leans.
+
+`tower_end()` in `city/bridges.py` draws the tower's side. Never judge a span on a tower by a
+stand-in block alone.
+
+| High bridges, 796301fd                       | Fell       | Hardest |
+|----------------------------------------------|-----------:|--------:|
+| On the real Gauge (1)                        | 0 of 5,945 |     99% |
+| Solid block for the Gauge, big blocks        | 0 of 126   |     85% |
+| The same, small blocks                       | 0 of 404   |     97% |
+| The same, big, spans' cuts moved by a half   | 0 of 130   |     83% |
+
+1. The hardest piece is the Gauge's own; nothing of the bridges is in the first five.
+
+**The rock under a foot near a cliff.** The tester takes rock as firm, so this is by hand: a
+flat crack from the foot's back edge down to the face, at any angle, friction of 45 degrees,
+and what the rock must hold together for a safety of 1.5. The feet of the high bridges press
+41 and 36 MN and ask 0.13 to 0.35 MPa. Up to 0.5 counts as sound granite; that figure is
+taken, not measured. A crack that already runs right through is not covered: it takes bolts,
+and none are drawn yet.
+
 ### The great arch's deck and posts
 
 **The deck** is a steel plate, 0.7 m, on two box girders 2.1 m deep that run over the posts,
