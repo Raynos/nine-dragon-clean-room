@@ -1,0 +1,15 @@
+# Buildings that fall by themselves, and whose owners know it: start of the name (a pattern) | what is known. Strike a line when its owner's own run says 0.
+# As of 22 December, 08:33, from the owners' tables: blocks as drawn, normal load, each part with what it stands on
+(gauge|land\.gauge|high)\b | the Gauge with the high bridges, 4,089 of 7,437
+spur bridge 72 | 45 blocks
+u\.W3d0 | upper walls, 117
+u\.(garden|cloudbridge|summer) | Cloud Gardens, 8
+u\.roofwalk | walks from roof to roof, 8
+u\.clW | cliff homes west, 7
+u\.way | ways on foot, 7
+u\.mover | moving streets, 5
+u\.white | White Wards, 4
+u\.v(\d|$|path|plank|stair) | Hanging Village, 1
+d\.tem\d | Temple Street, 220
+(d\.(fou|hearth|last|gate|lip)|line\.W1\b) | Foundry west with the railway's leg W1, 231
+d\.(tie|pen) | thin towers, 35
