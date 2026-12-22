@@ -201,7 +201,7 @@ export class Framing {
   }
 
   /** where a foe who runs will be in a moment: one who comes past with his blow is followed as he passes, not once he is gone */
-  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : this.duel ? this.own.walks : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
+  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : this.duel && (foe.mind as { walking?: boolean } | null)?.walking ? this.own.walks : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return over > 0.3 ? FRAME.steepOver : FRAME.steep; }
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
     const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
