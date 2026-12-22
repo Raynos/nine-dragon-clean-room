@@ -54,12 +54,12 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   the old game must come out byte for byte the same (`tools/dead-drop.ts`).
 - This Mac has no `timeout` command: with errors hidden, `timeout 40 grep …` looks like a search that
   found nothing. Give the time limit to the tool that starts the command.
-- **Only Chrome can be driven so far.** Firefox 162 and WebKit 27.2 are installed through
-  Playwright 1.66.1, in `$T/browsers/npm`, and neither starts from a helper's session. Firefox
-  stops at "Could not find profile folder". The likely reason: the session may not make a
-  folder in `~/Library/Application Support`. WebKit hangs. The checker found the same, and a small
-  program with Apple's own web view shows nothing either: perhaps a helper's session gets no
-  window. B11c needs both.
+- **Firefox 162 and WebKit 27.2, the engine of Safari, open six of our pages:** `tools/engines.mjs`,
+  with Playwright 1.66.1 in `$T/browsers/npm`. Firefox starts here once it has a home folder of its
+  own; the tool gives it one. WebKit hangs in a helper's session, likely for want of a window: it runs on
+  a Mac of GitHub's: `gh workflow run engines.yml -f pages="climb yard"`.
+- **WebGPU in Firefox and Safari is not tested by this.** Neither build has it, so every page there
+  draws through WebGL2. They are Playwright's builds, not the browsers people have.
 - Safari 27.0 is on the Mac. Nothing here drives it. `tools/bench/safari.mjs` is for the
   iPhone simulator.
 
@@ -187,5 +187,5 @@ How a mission calls one, what its place must have, and what comes back: [LESSONS
 
 - **VSCO 2**, the free orchestra (CC0) the sound chapter names. B0 does not ask for it. S rows
   that need it fetch it.
-- **A working Firefox and Safari.** See above.
+- **The real Safari, and WebGPU in Safari or Firefox.** See above.
 - **Epic's person.** It stays outside this repository, always.

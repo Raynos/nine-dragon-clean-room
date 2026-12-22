@@ -8,6 +8,9 @@ The game timed is the old one, Dead Drop: the walked route of 1,484 m, desktop p
 1440 x 900, WebGPU, Chrome on the build Mac (Apple M5 Pro). These are milliseconds of the
 processor. The graphics chip is not timed. "Busy" is the average of the slowest 5% of frames.
 
+**Chrome only.** No frame was timed in Firefox or Safari. Six new pages were opened in both engines,
+all through WebGL2: WebGPU there is not tested ([TOOLS.md](TOOLS.md#the-game)).
+
 | Milliseconds         | Full speed |      | Half speed |      |
 |----------------------|-----------:|-----:|-----------:|-----:|
 |                      |     Middle | Busy |     Middle | Busy |
