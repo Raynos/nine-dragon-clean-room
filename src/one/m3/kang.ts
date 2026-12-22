@@ -1,6 +1,6 @@
 // Kang on his step (missions/m01-m05.md, M3, "The boss: Kang"). Nothing moves him: whoever cuts at him goes down the stair, and whoever dashes at him goes
 // further. Then he swings, once and honestly, and somebody who stands still and holds his blade up is not moved either. Each blow that is stopped
-// takes his heel back by an inch; the fourth takes it over the sill. His heel is his bar: there is no other.
+// after the first takes his heel back by an inch; the fourth inch takes it over the sill. His heel is his bar: there is no other.
 import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Lens, Playing } from '../../../pages/one/types';
 import { clamp } from '../../core/rng';
@@ -14,8 +14,8 @@ import { cut } from '../../moves/page/people';
 import { KANG } from './kang-look';
 
 export const RULES = {
-  /** where he stands (m, out from the sill), and where he is once his heel is over it; so many blows between the two */
-  stands: 0.62, over: -0.1, stops: 4,
+  /** where he stands (m, out from the sill), and where he is once his heel is over it; so many inches between the two */
+  stands: 0.62, over: -0.1, inches: 4,
   /** nobody comes nearer to the sill than this (m) */
   gate: 0.35,
   /** steps down the stair: for a cut, or a blow that was not stopped; for a dash. The first of them, how long one is (m), and how fast he goes (m/s) */
@@ -25,7 +25,9 @@ export const RULES = {
   /** Nothing works: so many tries, or so long (s), and Kang begins */
   tries: 3, waits: 22,
   /** between two of his blows (s): at first, and at the end */
-  rests: [2.2, 1.5],
+  rests: [2.6, 1.8],
+  /** and after an empty breath */
+  breath: 0.5,
   /** a blow stopped, and he may be cut at without paying for it for so long (s): the arm goes there by itself */
   open: 1.3,
   /** missed this often on the same inch, each warning is so much longer */
@@ -39,32 +41,37 @@ const DT = M.tick;
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 });
 
 /** what he does at each inch. The two names are the sergeant's (foes/clips), whose arm this is */
-const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 0.9, ...o });
-export const BLOWS: readonly (readonly Attack[])[] = [
+const over = (wind: number, o: Partial<Attack> = {}): Attack => cut({ id: 'over', name: 'The iron bar', wind, recover: 1, cd: 0, from: [0, 3], reach: 3.3, arc: 200, heavy: true, knock: 0, mul: 0.7, ...o });
+/** `empty`: so many breaths before it with no blow in them. The first one moves nobody: it is where he finds out that he can stand there. Then an inch each */
+export const BLOWS: readonly { empty: number; a: Attack }[] = [
   // a big, plain, honest one, with a full second of warning
-  [over(1.1)],
-  // quicker
-  [over(0.85)],
+  { empty: 0, a: over(1.1) }, { empty: 0, a: over(1) },
+  // quicker, and he breathes in once for nothing
+  { empty: 1, a: over(0.85) },
   // he breathes in, and waits
-  [over(1.9)],
-  // he breathes in, nothing comes, and then it does
-  [over(0.75, { feint: true, recover: 0.02, then: 'flat' }), over(0.8, { id: 'flat', chained: true, from: [0, 9] })],
+  { empty: 0, a: over(1.9) },
+  { empty: 2, a: over(0.8) },
 ];
+const BREATH = over(0.8, { feint: true, recover: 0.02 });
 
 export type KangEvent = 'click' | 'throws' | 'swings' | 'inch' | 'over';
 export class Kang implements Mind {
   readonly look: Shown = { stance: 'stand' }; readonly rooted = true; readonly stays = true; readonly dogged = true;
   /** blows stopped, and times he was sent down the stair before Kang began */
-  heel = 0; tried = 0;
+  stood = 0; tried = 0;
   /** he strikes now, and no longer only stands there */
   strikes = false;
-  t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private was: object | null = null; private eased = -1;
+  t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private empty = 0; private was: Foe['act'] = null; private eased = -1;
   /** how far down the stair he has to go (z, m), how long he has been on his way, and how long this stretch of it takes (s) */
   private sends: { to: number; t: number; next: number } | null = null;
   constructor(readonly f: Foe, private readonly b: Grip, private readonly at: { x: number; y: number }, private readonly tells: (e: KangEvent) => void) {}
-  get over(): boolean { return this.heel >= RULES.stops; }
+  /** inches he has given */
+  get heel(): number { return Math.max(0, this.stood - 1); }
+  get over(): boolean { return this.heel >= RULES.inches; }
+  /** he breathes in, and there is no blow in it */
+  private get breathes(): boolean { return this.f.act?.tell.attack.feint === true; }
   /** where he is on his way back (m, out from the sill) */
-  get spot(): number { return RULES.stands + ((RULES.over - RULES.stands) * this.heel) / RULES.stops; }
+  get spot(): number { return RULES.stands + ((RULES.over - RULES.stands) * this.heel) / RULES.inches; }
 
   tick(): void {
     const { f } = this, { fighter, hero } = f.fight, h = hero.pos;
@@ -72,10 +79,14 @@ export class Kang implements Mind {
     if (this.over) return;
     if (!this.strikes && (this.tried >= RULES.tries || this.t > RULES.waits)) { this.strikes = true; this.rest = 0.9; }
     // past him, over him, or in a dash right at him: the bar comes down like a gate
-    const near = Math.hypot(h.x - f.pos.x, h.z - f.pos.z), dashes = hero.st === 'dodge' && near < 1.5 && h.z < f.pos.z + 1.4;
-    if (!this.sends && fighter.alive && (h.z < RULES.gate || dashes)) this.throws(RULES.thrown.dash);
+    const near = Math.hypot(h.x - f.pos.x, h.z - f.pos.z), dashes = hero.st === 'dodge' && (this.breathes ? near < 3.4 : near < 1.5 && h.z < f.pos.z + 1.4);
+    if (!this.sends && fighter.alive && (h.z < RULES.gate || dashes)) this.throws(this.breathes ? RULES.thrown.cut : RULES.thrown.dash);
     this.drives();
-    const a = f.act; if (a && a !== this.was) this.tells('swings'); this.was = a;
+    // (and whatever he was in the middle of, a wall or a leap: not one step further than this)
+    if (fighter.alive && h.z < RULES.gate - 0.02) { hero.teleport({ x: h.x, y: h.y, z: RULES.gate }); hero.drive(0, RULES.thrown.pace); }
+    const a = f.act; if (a && a !== this.was) this.tells('swings');
+    if (!a && this.was?.tell.attack.feint) { this.empty++; this.rest = RULES.breath; }
+    this.was = a;
   }
   /** in short stretches, as soon as his feet are on something: a long one would end over the edge of the first step */
   private drives(): void {
@@ -100,27 +111,27 @@ export class Kang implements Mind {
     b.face(f.fight.hero.pos, 6);
     if (this.over || !this.strikes || (this.rest -= DT) > 0) return true;
     // (missed twice on the same inch: he gives him more time for it)
-    const k = this.missed >= RULES.eases ? 1 : 0, id = this.heel * 2 + k;
-    if (this.eased !== id) { this.eased = id; f.change(BLOWS[this.heel].map((a) => ({ ...a, wind: a.wind * (k ? RULES.by : 1) })), f.kind.speed, 1, true); }
+    const { empty, a } = BLOWS[this.stood], k = this.missed >= RULES.eases ? 1 : 0, dry = this.empty < empty ? 1 : 0, id = this.stood * 4 + k * 2 + dry;
+    if (this.eased !== id) { this.eased = id; f.change([dry ? BREATH : { ...a, wind: a.wind * (k ? RULES.by : 1) }], f.kind.speed, 1, true); }
     b.ask('over');
     return true;
   }
   /** he has landed one, or it went past */
-  strike(act: { t: number; a: Attack }): boolean { if (act.t <= 0 && !act.a.feint) this.rest = this.pause; return false; }
-  private get pause(): number { const [a, z] = RULES.rests; return a + ((z - a) * this.heel) / RULES.stops; }
+  strike(act: { t: number; a: Attack }): boolean { if (act.t <= 0 && !act.a.feint) { this.rest = this.pause; this.empty = 0; } return false; }
+  private get pause(): number { const [a, z] = RULES.rests; return a + ((z - a) * this.heel) / RULES.inches; }
   hit(): void { this.missed++; this.throws(RULES.thrown.cut, false); }
   /** (moves/arts/stop.ts) he stood still, and it stopped there */
   stopped(): void {
     if (this.over) return;
-    this.heel++; this.missed = 0; this.openT = RULES.open; this.rest = this.pause + 0.4;
-    this.tells('click'); this.tells(this.over ? 'over' : 'inch');
+    this.stood++; this.missed = this.empty = 0; this.openT = RULES.open; this.rest = this.pause + 0.6;
+    this.tells('click'); if (this.heel) this.tells(this.over ? 'over' : 'inch');
   }
   /** (nobody breaks him: he gives an inch, and stands) */
   parried(): void { if (this.f.st === 'broken') this.b.enter('stagger'); }
-  /** he takes everything on the bar, and pushes. Not in the middle of his own blow: that one is coming anyway */
+  /** he takes everything on the bar, and pushes. Not in the middle of his own blow: that one is coming anyway; but an empty breath is there for just that */
   blow(_b: Blow) {
     this.f.fight.emit({ type: 'clang' });
-    if (this.openT <= 0 && !this.f.act && !this.over) this.throws(RULES.thrown.cut);
+    if (this.openT <= 0 && (!this.f.act || this.breathes) && !this.over) this.throws(RULES.thrown.cut);
     return { amount: 0, poise: 0, knock: 0, blocked: true };
   }
   slips(): boolean { return false; }
@@ -140,7 +151,7 @@ export const shoes = (z: number, side = 1): Lens => {
 };
 const kind = (made: (m: Kang) => void, at: { x: number; y: number }, tells: (e: KangEvent) => void): OwnKind => ({
   id: 'sergeant', family: 'gang', name: 'Kang', zh: '', levels: [1, 20], outline: '', asks: 'Stand still, and hold your blade up.', hp: 600, speed: 0, keep: 2, poise: 1e4, radius: 0.36, height: 1.76, elite: true,
-  attacks: [...BLOWS[0], BLOWS[3][1]], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells); made(m); return m; },
+  attacks: [BLOWS[0].a], mind: (f: Foe, b: Grip) => { const m = new Kang(f, b, at, tells); made(m); return m; },
 } as OwnKind);
 
 /** the fight as the page plays it, and `kang` for a test that wants to look at him */
@@ -164,7 +175,7 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     hands: 'all', duel: true,
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side) : null; },
-    get offer() { return mind.strikes && !mind.heel ? { press: 'parry' as const, text: 'Stand still, and hold it' } : null; },
+    get offer() { return mind.strikes && !mind.stood ? { press: 'parry' as const, text: 'Stand still, and hold it' } : null; },
     stop() { on = false; if (!f.gone) fight.remove(f); },
   } };
 }
