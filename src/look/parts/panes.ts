@@ -1,0 +1,78 @@
+// Windows and open shop fronts: a flat pane, and behind it a room that is not there. The line of sight is cut against a
+// box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
+// shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
+import * as THREE from 'three/webgpu';
+import { attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
+import { grad } from './grad';
+import type { Pane } from './shape';
+import type { Weather } from '../scans/material';
+import roomsUrl from '../painted/rooms.webp?url';
+import shopsUrl from '../painted/shops.webp?url';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+
+/** `room` of a pane: 0 to 7 are the painted rooms, 8 to 13 the painted shops */
+export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 4, herbs: 5, corridor: 6, mahjong: 7, roast: 8, goods: 9, tea: 10, repairs: 11, tailor: 12, noodleShop: 13 } as const;
+
+export async function roomPictures(): Promise<{ rooms: THREE.Texture; shops: THREE.Texture }> {
+  const load = new THREE.TextureLoader(), [rooms, shops] = await Promise.all([load.loadAsync(roomsUrl), load.loadAsync(shopsUrl)]);
+  for (const t of [rooms, shops]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
+  rooms.name = 'Painted • rooms'; shops.name = 'Painted • shops';
+  return { rooms, shops };
+}
+
+export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
+  const n = panes.length, p = new Float32Array(n * 12), normal = new Float32Array(n * 12), t = new Float32Array(n * 8), data = new Float32Array(n * 16), tint = new Float32Array(n * 12), index: number[] = [];
+  panes.forEach((q, i) => {
+    const [r, u] = [q.right, q.up], out = [r[1] * u[2] - r[2] * u[1], r[2] * u[0] - r[0] * u[2], r[0] * u[1] - r[1] * u[0]];
+    [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([a, b], k) => {
+      for (let c = 0; c < 3; c++) { p[i * 12 + k * 3 + c] = q.at[c] + r[c] * a * q.wide + u[c] * b * q.tall; normal[i * 12 + k * 3 + c] = out[c]; tint[i * 12 + k * 3 + c] = (q.colour ?? [1, 1, 1])[c]; }
+      t.set([a, b], i * 8 + k * 2); data.set([q.wide, q.tall, q.room, q.lit], i * 16 + k * 4);
+    });
+    index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(t, 2));
+  g.setAttribute('aPane', new THREE.BufferAttribute(data, 4)); g.setAttribute('aTint', new THREE.BufferAttribute(tint, 3)); g.setIndex(index);
+  return g;
+}
+
+export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial();
+  mat.name = 'Panes';
+  const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, which: N = floor(pane.z.add(.5)), shop: N = step(7.5, which);
+  const n: N = normalWorldGeometry, across: N = normalize(vec3(n.z, 0, n.x.negate()).add(vec3(1e-5, 0, 0))), eye: N = normalize(positionWorld.sub(cameraPosition));
+  const seed: N = fract(pane.w.mul(97.31)), h1: N = hash(seed.mul(9173).add(1)), h2: N = hash(seed.mul(5501).add(2)), h3: N = hash(seed.mul(3307).add(3));
+  // the room behind: a little wider and taller than the pane, 2.2 to 3.4 m deep (a shop 2.6)
+  const dir: N = vec3(dot(eye, across), eye.y, max(dot(eye, n).negate(), .03)), from: N = vec3(at.x.mul(W), at.y.mul(H), 0);
+  const spare: N = mix(h1.mul(.5).add(.35), float(.12), shop), deep: N = mix(h2.mul(1.2).add(2.2), float(2.4), shop), under: N = mix(float(.75), float(.1), shop), over: N = mix(float(.45), float(.25), shop);
+  const lo: N = vec3(spare.negate(), under.negate(), 0), hi: N = vec3(W.add(spare), H.add(over), deep);
+  const wall: N = mix(lo, hi, step(0, dir)), long: N = wall.sub(from).div(mix(min(dir, -1e-4), max(dir, 1e-4), step(0, dir)));
+  const t: N = min(long.x, min(long.y, long.z)), hit: N = from.add(dir.mul(t)), inward: N = clamp(hit.z.div(deep), 0, 1);
+  // where that is on the painted back wall. The sides fold out from the picture's edges
+  const back: N = hit.xy.sub(lo.xy).div(hi.xy.sub(lo.xy)), fold: N = float(1).sub(inward).mul(.16), flank: N = float(1).sub(inward).mul(.6), side: N = step(long.x, min(long.y, long.z)), lid: N = step(long.y, min(long.x, long.z));
+  const flat: N = vec2(mix(back.x, mix(flank, float(1).sub(flank), step(.5, back.x)), side), mix(back.y, mix(fold, float(1).sub(fold), step(.5, back.y)), lid));
+  const cell: N = mix(vec2(4, 2), vec2(2, 3), shop), id: N = which.sub(shop.mul(8)), col: N = id.mod(cell.x), row: N = floor(id.div(cell.x));
+  const inset: N = clamp(flat, .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
+  // (the picture jumps at the folds: its sharpness is taken from the pane, not from there)
+  const picture = (of: THREE.Texture): N => grad(of, place, at.mul(.4).div(cell));
+  const painted: N = mix(picture(pictures.rooms).rgb, picture(pictures.shops).rgb, shop);
+  const room: N = painted.mul(painted.mul(1.6).add(1)).mul(mix(float(1), float(.42).add(inward.mul(.5)), max(side, lid)));
+  // curtains in some flats, drawn part of the way; their folds glow with the room's light
+  const kind: N = h3.mul(5).floor(), drawn: N = step(kind, 1.5).mul(shop.oneMinus()), edge: N = h1.mul(.75).add(.2), x: N = mix(at.x, at.x.oneMinus(), step(.5, h2));
+  const cloth: N = drawn.mul(smoothstep(edge, edge.add(.015), x).oneMinus()), folds: N = sin(x.mul(W).mul(41).add(sin(at.y.mul(4)).mul(1.4))).mul(.25).add(.72);
+  const dye: N = mix(vec3(.62, .4, .2), mix(vec3(.5, .16, .1), vec3(.28, .4, .36), step(.6, h1)), step(.45, h2));
+  const blind: N = step(3.5, kind).mul(shop.oneMinus()).mul(step(h1.mul(.7).add(.1), at.y)), slat: N = smoothstep(.12, .3, fract(at.y.mul(H).mul(16)));
+  let seen: N = mix(room, dye.mul(folds).mul(.5), cloth);
+  seen = mix(seen, vec3(.5, .4, .26).mul(slat).mul(.5), blind);
+  const dust: N = texture(noise, vec2(at.x.mul(W).mul(.7), at.y.mul(H).mul(.2)).add(seed)).r, film: N = clamp(dust.mul(.5).add(smoothstep(.0, .3, at.y).oneMinus().mul(.35)), 0, .8).mul(mix(float(1), float(.3), shop));
+  // lit is 0 for a dark flat; the rest are dimmer or brighter by it
+  const lit: N = pane.w.mul(sky.power);
+  mat.colorNode = mix(vec3(.012, .014, .016), vec3(.05, .047, .04), film).mul(shop.oneMinus());
+  mat.roughnessNode = mix(mix(float(.06), float(.45), film), float(1), shop);
+  mat.metalnessNode = float(0);
+  mat.emissiveNode = seen.mul(tint).mul(lit).mul(film.mul(.6).oneMinus()).mul(mix(float(5.5), float(6.5), shop));
+  void exp; void luminance;
+  return mat;
+}

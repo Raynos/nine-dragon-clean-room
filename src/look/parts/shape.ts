@@ -1,0 +1,189 @@
+// What every building part is drawn into: one growing mesh whose points say which scanned surface they wear, and beside
+// it the panes of glass, the lights and the shut or open doorways the part brings along. Lengths are metres. A part is a
+// plain function that draws round its own origin; `at` moves it to where it stands.
+import * as THREE from 'three/webgpu';
+import { SCANS, layerOf } from '../scans/scans';
+
+export type V3 = readonly [number, number, number];
+
+export interface Paint {
+  /** a scanned surface, or 'plain' for a flat colour (tubes, lamp glass) */
+  scan: string;
+  /** multiplies the scan; for 'plain' it is the colour itself */
+  tint?: readonly [number, number, number];
+  /** how wet the rain makes it, 0 to 1 (out of the rain: 0) */
+  wet?: number;
+  /** how dirty, 0 to 1 */
+  grime?: number;
+  /** light of its own, 0 to 1 of the brightest tube */
+  glow?: number;
+  /** for 'plain' only: bare metal, 0 to 1. There `wet` says how polished it is */
+  metal?: number;
+  /** turn the picture a quarter, for boards and ribs that run the other way */
+  turn?: boolean;
+}
+export interface Lamp { at: V3; colour: readonly [number, number, number]; power: number; reach: number; kind: 'sign' | 'lamp' | 'room' }
+export interface Pane { at: V3; right: V3; up: V3; wide: number; tall: number; room: number; lit: number; colour?: readonly [number, number, number] }
+
+/** metres to the edge above and below that mean "no edge near" */
+const FAR = 60;
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/** A painted or lit board that wears a word from src/look/signs.ts. `at` is its lower left corner. */
+export interface Board { id: string; at: V3; right: V3; up: V3; wide: number; tall: number; glow: number }
+
+export class Shape {
+  private p: number[] = []; private n: number[] = []; private t: number[] = []; private c: number[] = []; private s: number[] = []; private r: number[] = [];
+  private index: number[] = [];
+  readonly lamps: Lamp[] = [];
+  readonly panes: Pane[] = [];
+  readonly boards: Board[] = [];
+  /** old bills pasted on walls: `id` is '0' to '11', a cell of painted/bills.webp */
+  readonly bills: Board[] = [];
+  private m = new THREE.Matrix4();
+  private stack: THREE.Matrix4[] = [];
+  private readonly v = new THREE.Vector3();
+  get triangles(): number { return this.index.length / 3; }
+
+  /** Draw a part somewhere else: moved, turned about the upright by `turn` degrees (0 faces +z), and scaled along x by `flip`. */
+  at(where: V3, turn: number, draw: () => void, lean?: THREE.Quaternion): void {
+    this.stack.push(this.m.clone());
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180);
+    if (lean) q.multiply(lean);
+    this.m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(...where), q, new THREE.Vector3(1, 1, 1)));
+    try { draw(); } finally { this.m = this.stack.pop()!; }
+  }
+  private move(a: V3): V3 { this.v.set(...a).applyMatrix4(this.m); return [this.v.x, this.v.y, this.v.z]; }
+  private turn(a: V3): V3 { this.v.set(...a).transformDirection(this.m); return [this.v.x, this.v.y, this.v.z]; }
+
+  lamp(l: Lamp): void { this.lamps.push({ ...l, at: this.move(l.at) }); }
+  /** A window or a shop front: `at` is its lower left corner seen from outside. */
+  pane(q: Omit<Pane, 'right' | 'up'> & { right?: V3; up?: V3 }): void {
+    this.panes.push({ ...q, at: this.move(q.at), right: this.turn(q.right ?? [1, 0, 0]), up: this.turn(q.up ?? [0, 1, 0]) });
+  }
+
+  bill(id: number, at: V3, size: number): void { this.bills.push({ id: String(id), at: this.move(at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]), wide: size, tall: size * .889, glow: 0 }); }
+  board(b: Omit<Board, 'right' | 'up'>): void { this.boards.push({ ...b, at: this.move(b.at), right: this.turn([1, 0, 0]), up: this.turn([0, 1, 0]) }); }
+
+  point(at: V3, normal: V3, u: number, v: number, paint: Paint, top = FAR, base = FAR): number {
+    const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
+    const [x, y, z] = this.move(at), [a, b, c] = this.turn(normal), [r, g, bl] = paint.tint ?? [1, 1, 1];
+    this.p.push(x, y, z); this.n.push(a, b, c);
+    if (paint.turn) this.t.push(v / size, u / size); else this.t.push(u / size, v / size);
+    // (tints go to 2, so that a scan can be made lighter as well as darker)
+    this.c.push(r / 2, g / 2, bl / 2, paint.wet ?? 0);
+    this.s.push(layer, (paint.grime ?? .5) * 255, (paint.glow ?? 0) * 255, (paint.metal ?? 0) * 255);
+    this.r.push(Math.min(FAR, Math.max(0, top)), Math.min(FAR, Math.max(0, base)));
+    return this.p.length / 3 - 1;
+  }
+  tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
+
+  /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
+  quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3 } = {}): void {
+    const n = o.normal ?? unit(cross(sub(b, a), sub(d, a))), w = Math.hypot(...sub(b, a)), h = Math.hypot(...sub(d, a)), u = o.u0 ?? 0, v = o.v0 ?? 0;
+    const upright = Math.abs(n[1]) < .5, top = o.top ?? (upright ? 0 : FAR), base = o.base ?? (upright ? 0 : FAR);
+    const i = this.point(a, n, u, v, paint, top + h, base), j = this.point(b, n, u + w, v, paint, top + h, base);
+    const k = this.point(c, n, u + w, v + h, paint, top, base + h), l = this.point(d, n, u, v + h, paint, top, base + h);
+    this.index.push(i, j, k, i, k, l);
+  }
+
+  /**
+   * A box from one corner to the other. `bevel` rounds its edges by that much with soft normals, so that they catch the
+   * light: 44 triangles instead of 12. `skip` leaves out faces nobody can see: any of "xXyYzZ" (small is the low side).
+   */
+  box(lo: V3, hi: V3, paint: Paint, o: { bevel?: number; skip?: string; top?: Paint; shift?: number } = {}): void {
+    const b = Math.min(o.bevel ?? 0, (hi[0] - lo[0]) / 2.01, (hi[1] - lo[1]) / 2.01, (hi[2] - lo[2]) / 2.01), skip = o.skip ?? '';
+    const [x, y, z] = lo, [X, Y, Z] = hi, s = o.shift ?? 0, up = o.top ?? paint;
+    // each face, pulled in by the bevel
+    if (!skip.includes('Z')) this.quad([x + b, y + b, Z], [X - b, y + b, Z], [X - b, Y - b, Z], [x + b, Y - b, Z], paint, { u0: s + x, v0: y });
+    if (!skip.includes('z')) this.quad([X - b, y + b, z], [x + b, y + b, z], [x + b, Y - b, z], [X - b, Y - b, z], paint, { u0: s - X, v0: y });
+    if (!skip.includes('X')) this.quad([X, y + b, Z - b], [X, y + b, z + b], [X, Y - b, z + b], [X, Y - b, Z - b], paint, { u0: s - Z, v0: y });
+    if (!skip.includes('x')) this.quad([x, y + b, z + b], [x, y + b, Z - b], [x, Y - b, Z - b], [x, Y - b, z + b], paint, { u0: s + z, v0: y });
+    if (!skip.includes('Y')) this.quad([x + b, Y, Z - b], [X - b, Y, Z - b], [X - b, Y, z + b], [x + b, Y, z + b], up, { u0: s + x, v0: -Z });
+    if (!skip.includes('y')) this.quad([x + b, y, z + b], [X - b, y, z + b], [X - b, y, Z - b], [x + b, y, Z - b], paint, { u0: s + x, v0: z });
+    if (!b) return;
+    // the edges between faces: each corner keeps its face's own direction, so light rolls round
+    const f = (px: number, py: number, pz: number, n: V3): number => this.point([px, py, pz], n, s + px + pz, py, py > (y + Y) / 2 ? up : paint, Y - py, py - y);
+    const band = (a: V3, c: V3, na: V3, nc: V3, axis: 0 | 1 | 2, from: number, to: number): void => {
+      const w = (q: V3, v: number): V3 => { const r = [...q] as [number, number, number]; r[axis] = v; return r; };
+      const i = f(...w(a, from), na), j = f(...w(a, to), na), k = f(...w(c, to), nc), l = f(...w(c, from), nc);
+      const face = cross(sub(w(a, to), w(a, from)), sub(w(c, to), w(a, from))), out: V3 = [na[0] + nc[0], na[1] + nc[1], na[2] + nc[2]];
+      if (face[0] * out[0] + face[1] * out[1] + face[2] * out[2] > 0) this.index.push(i, j, k, i, k, l); else this.index.push(i, k, j, i, l, k);
+    };
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) band([0, sy < 0 ? y + b : Y - b, 0].map((v, i) => i === 0 ? (sx < 0 ? x : X) : v) as unknown as V3, [sx < 0 ? x + b : X - b, sy < 0 ? y : Y, 0], [sx, 0, 0], [0, sy, 0], 2, z + b, Z - b);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) band([sx < 0 ? x : X, 0, sz < 0 ? z + b : Z - b], [sx < 0 ? x + b : X - b, 0, sz < 0 ? z : Z], [sx, 0, 0], [0, 0, sz], 1, y + b, Y - b);
+    for (const sy of [-1, 1]) for (const sz of [-1, 1]) band([0, sy < 0 ? y : Y, sz < 0 ? z + b : Z - b], [0, sy < 0 ? y + b : Y - b, sz < 0 ? z : Z], [0, sy, 0], [0, 0, sz], 0, x + b, X - b);
+  }
+
+  /**
+   * A cross-section drawn along a line: rails, pipes, kerbs, curved streets. `section` is a list of [out, up] points, out
+   * being to the right of the way it runs; a closed one comes back to its start. `soft` rounds its corners in the light.
+   */
+  sweep(section: readonly (readonly [number, number])[], line: readonly V3[], paint: Paint, o: { soft?: boolean; closed?: boolean; loop?: boolean; ends?: boolean; carry?: boolean } = {}): void {
+    const n = line.length, m = section.length, closed = o.closed ?? true, last = closed ? m : m - 1;
+    const frame = (i: number): { out: V3; up: V3; k: number } => {
+      const at = (j: number): V3 => o.loop ? line[(j + n) % n] : line[Math.min(n - 1, Math.max(0, j))];
+      const a = unit(sub(line[i], at(i - 1))), b = unit(sub(at(i + 1), line[i])), dir = unit([a[0] + b[0], a[1] + b[1], a[2] + b[2]]);
+      let out = cross(dir, [0, 1, 0]); if (Math.hypot(...out) < 1e-3) out = [1, 0, 0]; out = unit(out);
+      // a mitre: wider at a corner, so that the pipe keeps its width
+      return { out, up: unit(cross(out, dir)), k: 1 / Math.max(.4, Math.sqrt((1 + Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) / 2)) };
+    };
+    const frames = line.map((_, i) => frame(i));
+    // a pipe or a neon tube may bend any way: carry its frame along, or it would flip and pinch where it passes the upright
+    if (o.carry) for (let i = 0; i < n; i++) {
+      const a = line[Math.max(0, i - 1)], b = line[Math.min(n - 1, i + 1)], dir = unit(sub(b, a)), was = i ? frames[i - 1].out : frames[0].out;
+      const d = was[0] * dir[0] + was[1] * dir[1] + was[2] * dir[2], out = unit([was[0] - dir[0] * d, was[1] - dir[1] * d, was[2] - dir[2] * d]);
+      frames[i] = { out, up: unit(cross(out, dir)), k: 1 };
+    }
+    const edge = (j: number): [number, number] => { const a = section[(j + m) % m], b = section[(j + 1 + m) % m], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
+    const area = section.reduce((s, a, i) => { const b = section[(i + 1) % m]; return s + a[0] * b[1] - b[0] * a[1]; }, 0), side = closed && area < 0 ? -1 : 1;
+    const put = (i: number, j: number, e: [number, number], u: number, v: number, h: number): number => {
+      const { out, up, k } = frames[i], q = section[(j + m) % m], c = line[i];
+      const at: V3 = [c[0] + out[0] * q[0] * k + up[0] * q[1], c[1] + out[1] * q[0] * k + up[1] * q[1], c[2] + out[2] * q[0] * k + up[2] * q[1]];
+      return this.point(at, [(out[0] * e[0] + up[0] * e[1]) * side, (out[1] * e[0] + up[1] * e[1]) * side, (out[2] * e[0] + up[2] * e[1]) * side], u, v, paint, Math.abs(e[1]) < .5 ? h : FAR, FAR);
+    };
+    const high = Math.max(...section.map((q) => q[1]));
+    let run = 0;
+    const steps = o.loop ? n : n - 1;
+    for (let i = 0; i < steps; i++) {
+      const next = (i + 1) % n, long = Math.hypot(...sub(line[next], line[i]));
+      let round = 0;
+      for (let j = 0; j < last; j++) {
+        const a = section[j], b = section[(j + 1) % m], w = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const e = edge(j), mean = (p: [number, number], q: [number, number]): [number, number] => { const l = Math.hypot(p[0] + q[0], p[1] + q[1]) || 1; return [(p[0] + q[0]) / l, (p[1] + q[1]) / l]; };
+        const ea = o.soft ? mean(edge(j - 1), e) : e, eb = o.soft ? mean(e, edge(j + 1)) : e;
+        const p = put(i, j, ea, run, round, high - a[1]), q = put(next, j, ea, run + long, round, high - a[1]), r = put(next, j + 1, eb, run + long, round + w, high - b[1]), s = put(i, j + 1, eb, run, round + w, high - b[1]);
+        if (side > 0) this.index.push(p, q, r, p, r, s); else this.index.push(p, r, q, p, s, r);
+        round += w;
+      }
+      run += long;
+    }
+    if (o.ends && closed && !o.loop) for (const [i, way] of [[0, -1], [n - 1, 1]] as const) {
+      const { out, up } = frames[i], dir = unit(cross(up, out)), base = section.map((q) => { const c = line[i];
+        return this.point([c[0] + out[0] * q[0] + up[0] * q[1], c[1] + out[1] * q[0] + up[1] * q[1], c[2] + out[2] * q[0] + up[2] * q[1]], [dir[0] * way, dir[1] * way, dir[2] * way], q[0], q[1], paint); });
+      for (let j = 1; j < m - 1; j++) if ((way > 0) === (side > 0)) this.index.push(base[0], base[j + 1], base[j]); else this.index.push(base[0], base[j], base[j + 1]);
+    }
+  }
+
+  /** A round pipe or bar. */
+  tube(line: readonly V3[], radius: number, paint: Paint, sides = 8, ends = false): void {
+    this.sweep(Array.from({ length: sides }, (_, i) => { const a = i / sides * Math.PI * 2; return [Math.cos(a) * radius, Math.sin(a) * radius] as const; }), line, paint, { soft: true, ends, carry: true });
+  }
+
+  /** The mesh. Points take 40 bytes each. */
+  build(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry(), count = this.p.length / 3;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+    const n = new Int8Array(count * 4); for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) n[i * 4 + k] = Math.round(this.n[i * 3 + k] * 127);
+    g.setAttribute('normal', new THREE.BufferAttribute(n, 4, true));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.t, 2));
+    g.setAttribute('aTint', new THREE.BufferAttribute(Uint8Array.from(this.c, (v) => Math.min(255, Math.max(0, Math.round(v * 255)))), 4, true));
+    g.setAttribute('aSurf', new THREE.BufferAttribute(Uint8Array.from(this.s, (v) => Math.min(255, Math.max(0, Math.round(v)))), 4, true));
+    g.setAttribute('aRun', new THREE.Float32BufferAttribute(this.r, 2));
+    g.setIndex(count > 65535 ? new THREE.Uint32BufferAttribute(this.index, 1) : new THREE.Uint16BufferAttribute(this.index, 1));
+    g.computeBoundingSphere(); g.computeBoundingBox();
+    return g;
+  }
+}

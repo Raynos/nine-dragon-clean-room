@@ -1,0 +1,18 @@
+{
+  "about": "Words bent in neon tube by tools/look/neon.py. All of them are in the list of src/look/signs.ts, traditional characters.",
+  "words": [
+    { "id": "teahouse", "text": "茶館", "gloss": "teahouse", "style": "neon" },
+    { "id": "kowloon", "text": "九龍城", "gloss": "Kowloon City", "style": "neon" },
+    { "id": "wonton", "text": "雲吞麵", "gloss": "wonton noodles", "style": "neon" },
+    { "id": "roast", "text": "燒臘", "gloss": "roast meats", "style": "neon" },
+    { "id": "pharmacy", "text": "藥房", "gloss": "pharmacy", "style": "neon" },
+    { "id": "mahjong", "text": "麻雀館", "gloss": "mahjong parlour", "style": "neon" },
+    { "id": "pawn", "text": "押", "gloss": "pawn shop", "style": "neon" },
+    { "id": "cafe", "text": "冰室", "gloss": "ice cafe", "style": "neon" },
+    { "id": "restaurant", "text": "酒家", "gloss": "restaurant", "style": "neon" },
+    { "id": "inn", "text": "旅館", "gloss": "inn", "style": "neon" },
+    { "id": "seafood", "text": "海鮮", "gloss": "seafood", "style": "neon" },
+    { "id": "electric", "text": "電器", "gloss": "electrical goods", "style": "neon" },
+    { "id": "night-market", "text": "夜市", "gloss": "night market", "style": "neon" }
+  ]
+}

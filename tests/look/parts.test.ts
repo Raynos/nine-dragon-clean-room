@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { Shape } from '../../src/look/parts/shape';
+import { DOOR, arch, balcony, coveredBridge, door, farPerson, hangSign, neonSign, pier, rail, shop, shutFront, towerRing, wallWith } from '../../src/look/parts/parts';
+import { GORGE_BOXES, GORGE_SPOT, gorge } from '../../src/look/stand/gorge';
+import { lane } from '../../src/look/stand/street';
+import words from '../../src/look/parts/words.json';
+import { SIGNS } from '../../src/look/signs';
+
+const drawn = (draw: (s: Shape) => void): Shape => { const s = new Shape(); draw(s); return s; };
+/** how much of the mesh faces away from where its points say it does */
+const inside = (s: Shape): number => {
+  const g = s.build(), p = g.getAttribute('position'), n = g.getAttribute('normal'), at = g.getIndex()!; let bad = 0, all = 0;
+  const v = (i: number): number[] => [p.getX(i), p.getY(i), p.getZ(i)];
+  for (let i = 0; i < at.count; i += 3) { const [a, b, c] = [at.getX(i), at.getX(i + 1), at.getX(i + 2)], [A, B, C] = [v(a), v(b), v(c)], u = B.map((q, k) => q - A[k]), w = C.map((q, k) => q - A[k]);
+    const f = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], area = Math.hypot(...f); all += area;
+    if (f[0] * (n.getX(a) + n.getX(b) + n.getX(c)) + f[1] * (n.getY(a) + n.getY(b) + n.getY(c)) + f[2] * (n.getZ(a) + n.getZ(b) + n.getZ(c)) < 0) bad += area; }
+  return bad / all;
+};
+/** the rule a stranger reads: light over it, and somewhere to go behind it */
+const looksOpen = (s: Shape): boolean => s.lamps.length > 0 && s.build().boundingBox!.min.z < -1.5;
+
+describe('doors', () => {
+  it('that are open have a lamp and a hall behind', () => expect(looksOpen(drawn((s) => door(s, { open: true })))).toBe(true));
+  it('that are shut have neither', () => { const s = drawn((q) => door(q, { open: false })); expect(s.lamps).toHaveLength(0); expect(s.build().boundingBox!.min.z).toBeGreaterThan(-DOOR.thick); });
+  it('with only a lamp over a shut leaf do not pass for open', () => expect(looksOpen(drawn((s) => { door(s, { open: false }); s.lamp({ at: [0, 2.3, .3], colour: [1, 1, 1], power: 30, reach: 6, kind: 'lamp' }); }))).toBe(false));
+  it('hold for shops: a shut front is dark, an open one is lit', () => { expect(drawn((s) => shutFront(s, { wide: 3.5, high: 2.75 })).lamps).toHaveLength(0); expect(drawn((s) => shop(s, { wide: 3.5, high: 2.75, room: 8 })).lamps.length).toBeGreaterThan(0); });
+});
+
+describe('every part', () => {
+  const parts: Record<string, (s: Shape) => void> = {
+    pier: (s) => pier(s, { high: 9 }), arch: (s) => arch(s, { span: 8, rise: 3, deep: 2 }), rail: (s) => rail(s, [[0, 0, 0], [6, 0, 0], [6, 0, 5]]), bridge: (s) => coveredBridge(s, { long: 10 }),
+    ring: (s) => towerRing(s, { radius: 20 }), open: (s) => door(s, { open: true }), shut: (s) => door(s, { open: false }), front: (s) => shutFront(s, { wide: 3, high: 2.6 }), shop: (s) => shop(s, { wide: 3.5, high: 2.75, room: 8, stools: 2 }), neon: (s) => { neonSign(s, '茶館', { size: 1, colour: [1, 0, 0], both: true }); },
+    'great sign': (s) => hangSign(s, '麵', { size: 1.7, colour: [1, 0, 0], turn: 52 }), 'railed balcony': (s) => balcony(s, { wide: 3, kind: 'rail' }), 'walled balcony': (s) => balcony(s, { wide: 3, kind: 'wall' }), person: (s) => farPerson(s), kitchen: (s) => shop(s, { wide: 3.9, high: 2.75, room: 13, stand: .9 }),
+  };
+  for (const [name, draw] of Object.entries(parts)) it(`${name} faces outwards`, () => expect(inside(drawn(draw))).toBeLessThan(.01));
+  it('turned inside out would be caught', () => expect(inside(drawn((s) => s.quad([0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], { scan: 'plain' }, { normal: [0, 0, -1] })))).toBe(1));
+  it('stays cheap: a shop under 4,000 triangles, a bridge under 4,000, a ring of doors and windows under 40,000', () => { expect(drawn(parts.shop).triangles).toBeLessThan(4000); expect(drawn(parts.bridge).triangles).toBeLessThan(4000); expect(drawn(parts.ring).triangles).toBeLessThan(40000); });
+});
+
+describe('walls', () => {
+  it('leave the opening open', () => {
+    const area = (s: Shape): number => { const g = s.build(), p = g.getAttribute('position'), at = g.getIndex()!; let sum = 0; for (let i = 0; i < at.count; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => at.getX(i + k)); if (Math.abs(p.getZ(a)) + Math.abs(p.getZ(b)) + Math.abs(p.getZ(c)) < 1e-6) sum += Math.abs((p.getX(b) - p.getX(a)) * (p.getY(c) - p.getY(a)) - (p.getX(c) - p.getX(a)) * (p.getY(b) - p.getY(a))) / 2; } return sum; };
+    expect(area(drawn((s) => wallWith(s, [-2, 0, 2, 3], [[-.5, 0, .5, 2]], { scan: 'plain' })))).toBeCloseTo(10, 3);
+  });
+});
+
+describe('neon', () => {
+  it('only wears words of the sign list', () => { const known = new Set(SIGNS.map((w) => w.text)); for (const w of words.words) expect(known.has(w.text), w.text).toBe(true); });
+  it('refuses a character nobody has bent', () => expect(() => neonSign(new Shape(), '龘', { size: 1, colour: [1, 0, 0] })).toThrow('has not been bent'));
+});
+
+describe('the test street', () => {
+  // a mirror leaves out everything that wears the mirroring material: with walls in it, the street mirrored sky through them
+  it('keeps the wet ground apart from all that it mirrors', () => { for (const place of [lane, gorge]) { const wet = new Shape(); place(new Shape(), wet); const box = wet.build().boundingBox!; expect(wet.triangles).toBeGreaterThan(0); expect(box.min.y).toBe(0); expect(box.max.y).toBe(0); } });
+  it('leaves its camera and the way up the street free of boxes', () => { const [x, y] = GORGE_SPOT.eye; for (let z = GORGE_SPOT.eye[2]; z > -60; z -= .5) for (const [low, high] of GORGE_BOXES) expect(low[0] < x && x < high[0] && low[1] < y && y < high[1] && low[2] < z && z < high[2]).toBe(false); });
+});
