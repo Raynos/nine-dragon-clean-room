@@ -3,8 +3,9 @@
 The approved story is `both-hands-pitch.md`. This file settles the facts, and
 beats the notes. On power, air, people, what Zhen knows, what Shing wants and
 the night of the murder, `FOUNDATIONS.md` beats this one. Names and Chinese are
-in `NAMES.md`. M1 to M20 are the main missions, one per level. Pictures are in
-`docs/mockups/both-hands/`. Lines are 6 to 12 words, 16 at most.
+in `NAMES.md`, and where each place stands is in `CITY-MATCH.md`. M1 to M20 are
+the main missions, one per level. Pictures are in `docs/mockups/both-hands/`.
+Lines are 6 to 12 words, 16 at most.
 
 **Keep it real.** A great martial arts film: everything a brilliant human could
 do. The hook and leg implants explain the big jumps. Every trick has a cause the
@@ -186,11 +187,11 @@ hides. Mr Tse, who owns a rich tower, Shing's oldest friend.
 | He was two seconds into it   | M20    | M20    | -   | M20    |
 
 Shing tells Zhen about the actors himself, before Tao can: "The real ones go in
-the mornings." In M16 Tao doesn't tell her that the people are alive, or that the
-lamp is Fei's. He says only "Go and knock." She learns both in M18. That the
-station can carry everyone,
-she only accepts in M20. Mrs Fong learns of the lift at M7 and the station at
-M13. At M15 she tells Shing the people lived. He never asked.
+the mornings." In M16 Tao doesn't tell her that the people are alive, or that
+the lamp is Fei's. He says only "Go and knock." She learns both in M18. That the
+station can carry everyone, she only accepts in M20. Mrs Fong learns of the lift
+at M7 and the station at M13. At M15 she tells Shing the people lived. He never
+asked.
 
 ## 3. The twelve key bosses
 
@@ -289,7 +290,7 @@ crew now lives behind Kang's door frame, set up in the street.
 Shek gave Zhen his word, so he fights. *Ends:* he opens the old burial stair,
 the forgotten way down to the river.
 
-**M9. Goodnight.** *A low, packed gaming house above the riverside.* **Lady
+**M9. Goodnight.** *A low, packed gaming house above the riverside gate.* **Lady
 Sung** has bought Tao's debt. She knows the riverside closes tonight. Its gate
 opens once more, tomorrow, to bring out the pumps. She holds the handle of the
 only way on. He fights her for it, two bets, and nobody leaves the tables. She
@@ -333,24 +334,25 @@ take the hand off. She refused. *Ends:* Ping speaks to a full ward, and a whole
 district says yes. Across the way, alone on a roof, Zhen works her left arm with
 a stick, and ties it up again.
 
-**M15. Supper.** *A village hung on a cliff; a palace restaurant on arches.* The
-start square is full of cut hats. **Old Sze** fights him on a plank path: the
-company will cut her village loose if he passes. The village says yes. Then Mrs
-Fong buys supper. *Turn:* guards at the next table. She has proved to Shing that
-the people are alive: their washing comes out in her pipes. Her price: six
-streets, lit for ever, with her own locks. She had it before she ordered the
-fish. "Finish your fish. I paid for it." *Ends:* Yun and Fei are taken. Tao
-fights his way out alone.
+**M15. Supper.** *A village on a cliff, held by four ropes; a palace restaurant
+on arches.* The start square is full of cut hats. **Old Sze** fights him on a
+plank path: the company will cut her village loose if he passes. The village
+says yes. Then Mrs Fong buys supper. *Turn:* guards at the next table. She has
+proved to Shing that the people are alive: their washing comes out in her pipes.
+Her price: six streets, lit for ever, with her own locks. She had it before she
+ordered the fish. "Finish your fish. I paid for it." *Ends:* Yun and Fei are
+taken. Tao fights his way out alone.
 
-**M16. Their Windows.** *Kite roofs in high wind; inside a rich tower.* **Siu**
-wants to be the one who beat the cut hat. Zhen is guarding a steel door, and
-thinks the city's air is behind it. Behind it is a beach with its own sun, and a
-brass plate: ENGINE 4, THIS ROOM ONLY. She reads it with him. He asks Mr Tse to
-switch off for one night. Mr Tse shows him the door. *Turn:* nine o'clock, and
-Zhen is on the roof, counting windows. He stands beside her. No swords. The one
-lamp stays off, because Fei is in a cell. "He's always up by ten past," she
-says. "He might be ill." He says only: "Go and knock." "If it's dark tomorrow,
-I'll knock." *Ends:* she asks Tao to stay. He can't.
+**M16. Their Windows.** *Kite roofs in high wind; a hall inside the west cliff.*
+**Siu** wants to be the one who beat the cut hat. Zhen is guarding a steel door,
+and thinks the city's air is behind it. Behind it is a beach with its own sun,
+one lamp as big as a house on four chains, and a brass plate: ENGINE 4, THIS
+ROOM ONLY. She reads it with him. He asks Mr Tse to switch off for one night. Mr
+Tse shows him the door. *Turn:* nine o'clock, and Zhen is on the roof, counting
+windows. He stands beside her. No swords. The one lamp stays off, because Fei is
+in a cell. "He's always up by ten past," she says. "He might be ill." He says
+only: "Go and knock." "If it's dark tomorrow, I'll knock." *Ends:* she asks Tao
+to stay. He can't.
 
 **M17. The Cut.** *Roof gardens above the clouds, sunrise.* **General Mok**
 holds the prisoners and the key. He came up when the lights came back, and found
@@ -372,12 +374,12 @@ And the next.
 
 **M19. The Last Day.** *The night market; Shing's studio.* Zhen is still opening
 doors. One place won't switch off: Mrs Fong's six streets. The Rail King runs a
-last train down, to the siding above the welded gate, with Foreman Wu on it.
-**The reckoning** (part 6). Then the studio. Shing says goodnight, and the storm
-doors shut. 26,000 people are below them, with air until noon. Tao reaches the
-stage. So does Zhen. [C5, "Where are they?" "I had the beds made, Zhen." She
-kills him on every screen] *Ends:* the storm takes four more engines. Three are
-left. She goes up to guard the switch.
+last train to the market gate, and walks Foreman Wu down the long stair to the
+pump shaft. **The reckoning** (part 6). Then the studio. Shing says goodnight,
+and the storm doors shut. 26,000 people are below them, with air until noon. Tao
+reaches the stage. So does Zhen. [C5, "Where are they?" "I had the beds made,
+Zhen." She kills him on every screen] *Ends:* the storm takes four more engines.
+Three are left. She goes up to guard the switch.
 
 **M20. Both Hands.** *The tower under the highest roof; the roof.* Her students
 hold the stairs. Fei shows the empty tower, then the bottom, live. This time the
