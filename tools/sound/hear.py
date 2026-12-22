@@ -19,7 +19,7 @@ args.add_argument('--model', type=Path, required=True)
 args = args.parse_args()
 
 NUMBERS = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '7': 'seven', '19': 'nineteen', '40': 'forty', '40000': 'forty thousand'}
-SAME = {'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay'}
+SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay'}
 
 
 def words(text):
