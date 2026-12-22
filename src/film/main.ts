@@ -10,6 +10,7 @@ import { drawn } from '../core/rides';
 import { tellProgress, type Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { TickClock } from '../render/frames';
+import type { Asking } from '../play/ask';
 import { nextPicture } from '../render/step';
 import { scenePage } from '../scene/page';
 import type { ActorPose } from '../scene/score';
@@ -73,7 +74,7 @@ async function boot(): Promise<void> {
 
   const input = new Input(canvas), hand = new Hand(), pad = film ? hand : input;
   const names: Record<string, [string, string]> = { attack: ['Attack', 'Click'], dodge: ['Dodge', 'Shift'], parry: ['Parry', 'F'], jump: ['Jump', 'Space'] };
-  const layer = scenePage(scenes, () => [], { name: (b, touch) => names[b]?.[touch ? 0 : 1] ?? b, press: (b) => { input.tap(b as Action); hand.tap(b as Action); } });
+  const layer = scenePage(scenes, () => [], { name: (b, touch) => names[b]?.[touch ? 0 : 1] ?? b, down: (b) => { input.set(b as Action, true); hand.press(b as Action); }, up: (b) => { input.set(b as Action, false); hand.release(b as Action); } });
   onSettings((s) => { scenes.shakes = s.shake; });
   const touch = bare && !q.has('touch') ? null : touchControls(input, matchMedia('(pointer: coarse)').matches || q.get('touch') === '1');
   if (bare) document.body.classList.add('bare');
@@ -167,6 +168,15 @@ if (scenes.main) {
     const p = document.createElement('p'); p.id = 'says'; list.append(p);
   };
   rows();
+  /** in a film: what a thumb does with the button that is lit, until it is done */
+  const thumb = (a: Asking) => {
+    const { ask, how } = a;
+    const b = ask.button as Action;
+    if (how === 'click') hand.tap(b);
+    else if (how === 'knock') { if (Math.round(clock * 60) % 14 === 0) hand.tap(b); }
+    else if (how === 'squeeze') { if (!a.count || a.beat >= 1) hand.tap(b); }
+    else { hand.press(b); if (ask.with && !ask.alone) hand.press(ask.with as Action); }
+  };
   let turned = { x: 0, y: 0 }, said = '', known = 0;
   const go = new TickClock(), advance = (dt: number) => { for (let n = go.advance(game.pace(dt)); n > 0; n--) tick(); show(dt, go.between); };
   const api = {
@@ -175,7 +185,7 @@ if (scenes.main) {
     /** one sixtieth of a second, whole */
     frame(): number {
       const ask = scenes.asks;
-      if (ask && scenes.main && scenes.main.t - scenes.main.score.press(scenes.main.t)!.t >= api.press) hand.tap(ask.button as Action);
+      if (ask && !ask.a.done && ask.k * scenes.main!.asking!.p.wait >= api.press) thumb(ask.a);
       nextPicture(renderer); clock += 1 / 60; advance(1 / 60); levels.push([game.nums.drums, scenes.pace]); return clock;
     },
     /** what the page has over the picture, for a film of the picture alone */
@@ -184,7 +194,20 @@ if (scenes.main) {
       x.save();
       if (scenes.dark > 0) { x.fillStyle = `rgba(0,0,0,${scenes.dark})`; x.fillRect(0, 0, w, h); }
       if (card) { x.globalAlpha = card.k; x.fillStyle = '#f6f2e8'; x.font = `700 ${6.4 * u}px system-ui`; x.fillText(card.name, 6 * u, h * 0.84); x.font = `${2.6 * u}px system-ui`; if (card.note) x.fillText(card.note, 6 * u, h * 0.84 + 4.4 * u); x.globalAlpha = 1; }
-      if (ask) { const cx = w / 2, cy = h * 0.8 - 52; x.fillStyle = 'rgba(10,12,15,.72)'; x.beginPath(); x.arc(cx, cy, 50, 0, 7); x.fill(); x.lineWidth = 5; x.strokeStyle = '#ffcf8a'; x.beginPath(); x.arc(cx, cy, 46, -Math.PI / 2 + ask.k * 2 * Math.PI, 1.5 * Math.PI); x.stroke(); x.fillStyle = '#f6f2e8'; x.font = '700 17px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ask.say ?? names[ask.button]?.[0] ?? ask.button, cx, cy); }
+      if (ask) {
+        // (as src/play/button.ts and scene/page.ts have it on the page: the disc, how far he is, and under it how long it stays lit)
+        const { a } = ask, words = [a.ask.say ?? names[a.ask.button]?.[0] ?? a.ask.button, ...(a.ask.with ? [names[a.ask.with]?.[0] ?? a.ask.with] : [])], cy = h * 0.85 - 78;
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        words.forEach((says, n) => {
+          const cx = w / 2 + (n - (words.length - 1) / 2) * 132, r = 52 * (1 - 0.08 * (n ? a.down.second : a.down.first));
+          x.shadowColor = '#ffcf8a'; x.shadowBlur = 38; x.strokeStyle = '#ffcf8a'; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, r + 1.5, 0, 7); x.stroke(); x.shadowBlur = 0;
+          x.fillStyle = 'rgba(10,12,15,.78)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+          x.lineWidth = 5; x.strokeStyle = 'rgba(246,242,232,.28)'; x.beginPath(); x.arc(cx, cy, r - 6, 0, 7); x.stroke();
+          x.strokeStyle = '#ffcf8a'; x.beginPath(); x.arc(cx, cy, r - 6, -Math.PI / 2, (a.share * 2 - 0.5) * Math.PI); x.stroke();
+          x.fillStyle = '#f6f2e8'; x.font = '700 17px system-ui'; x.fillText(says, cx, cy);
+        });
+        x.fillStyle = 'rgba(10,12,15,.6)'; x.fillRect(w / 2 - 48, cy + 84, 96, 4); x.fillStyle = '#f6f2e8'; x.fillRect(w / 2 - 48, cy + 84, 96 * (1 - ask.k), 4);
+      }
       x.restore();
     },
     /** the sound of the film so far, as a wave file */

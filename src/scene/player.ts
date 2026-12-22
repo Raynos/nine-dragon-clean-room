@@ -7,10 +7,12 @@
 //  - a foe, a death, a ride or a walk away ends a scene at once and gives everything back.
 //  - the hero is moved by their own controller, or put on ground that was checked: never into a wall. A scene that `holds`
 //    them puts them where it says, in the air too, and safe.ts (faults) checks the way before anyone plays it.
-//  - a press is never needed: without it the scene goes on by itself, to the same end.
+//  - a press is never needed: without it the scene goes on by itself, to the same end. Only what it `keeps` differs, and a
+//    scene never ends without having kept one of the two.
 import type { SpringCamera } from '../actors/camera';
 import type { Controls, Mover } from '../actors/mover';
 import type { Speaking } from '../audio/speech';
+import { Asking, type Hands, type Heard } from '../play/ask';
 import { sampleMouth } from '../hero/anim/lipsync';
 import type { Shelf } from '../audio/voices/shelf';
 import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
@@ -35,6 +37,8 @@ export interface Stage {
   sound?(id: any, at?: P3): void;
   mood?(): any;
   music?(mood: any, intensity?: number): void;
+  /** what he chose by a press, or by leaving it: '<quest>.<choice>' and the answer. Once ever */
+  keep?(choice: string, answer: string): void;
 }
 export interface World { hero: Mover; cam: SpringCamera; phys: Physics; rides: Rides; stage: Stage; shelf?: Shelf | null; seed?: string;
   /** floors that move by themselves, by name: a section of a falling house */
@@ -43,7 +47,7 @@ export interface World { hero: Mover; cam: SpringCamera; phys: Physics; rides: R
   rocks?(data: SceneData): { x: number; z: number };
 }
 /** what the world says each tick */
-export interface Now { /** a foe is after the hero */ danger?: boolean; dead?: boolean; /** was this button pressed? (it is used up when a scene waits for it) */ pressed?(button: string): boolean }
+export interface Now { /** a foe is after the hero */ danger?: boolean; dead?: boolean; /** the player's buttons, for a scene that waits for one of them */ hands?: Hands }
 export type Why = 'end' | 'skip' | 'danger' | 'dead' | 'ride' | 'left' | 'pushed';
 /** null: it plays. Else why not. */
 export type Refusal = 'seen' | 'busy' | 'not now' | null;
@@ -62,6 +66,8 @@ const BARKS = 3;
 const PATIENCE = 1.5;
 /** held this long (s), a scene is skipped */
 export const SKIP_HOLD = 0.8;
+/** the button that was answered stays lit so long (s) */
+const SHOWN = 0.2;
 const BACK = 0.35;
 /** when a scene gives the hero back nothing hurts them for so long (s) */
 export const GRACE = 1;
@@ -83,9 +89,14 @@ class Run {
   again: { pos: P3; facing: number; yaw: number; pitch: number; /** they stood on this: it may have gone on meanwhile */ car: Car | null } | null = null;
   /** the presses that were answered, by their moment */
   readonly pressed: number[] = [];
+  /** the button that is lit, or was a moment ago */
+  asking: { p: Score['presses'][number]; a: Asking; heard: Heard[]; /** s since it was answered */ gone: number } | null = null;
   constructor(readonly score: Score) {}
   get data(): SceneData { return this.score.data; }
 }
+
+/** what he answered, as the save has it among the events that happened */
+const keepId = (run: Run, p: Score['presses'][number]): string => `${run.data.id}/keeps:${p.keeps!.choice}`;
 
 /** The floor a scene's actor stands on. `climbs`: how far up from the written height its stairs may take them; the highest floor within it counts. */
 export function floorUnder(phys: Physics, p: P3, climbs = 0): number {
@@ -110,6 +121,7 @@ export class ScenePlayer {
   private now: Now = {};
   private still = false;
   private held = 0;
+  private spent = false;
   private aspect = 16 / 9;
   private primed: SceneData[] = [];
   private fading: { set: string; from: number; to: number; t: number }[] = [];
@@ -138,11 +150,14 @@ export class ScenePlayer {
   look<L extends { yaw: number; pitch: number }>(cam: L): { yaw: number; pitch: number } { return this.framed && this.given && this.lastPose ? this.lastPose : cam; }
   /** how fast the world goes, all of it: the page's clock makes this share of its ticks (as Fight.pace does), so a moving floor, a falling body and the scene stay together */
   get pace(): number { return this.main && this.running ? this.main.score.pace(this.main.t) : 1; }
-  /** the press it waits for: the button, how much of the time for it is over (0 to 1), and what the button says */
-  get asks(): { button: string; k: number; say?: string } | null {
-    const p = this.main?.score.press(this.main.t);
-    return p ? { button: p.button, k: (this.main!.t - p.t) / p.wait, say: p.say } : null;
+  /** The button that is lit: how far the player is with it, how much of the time for it is over (`k`, 0 to 1), and what was heard:
+   *  whoever draws it takes that out of the list. It stays a moment after it was answered (`a.done`), so that he sees it was his. */
+  get asks(): { a: Asking; k: number; heard: Heard[] } | null {
+    const x = this.main?.asking;
+    return x ? { a: x.a, k: Math.min(1, (this.main!.t - x.p.t) / x.p.wait), heard: x.heard } : null;
   }
+  /** may it be skipped now? Not while it waits for an answer that the game keeps */
+  get skips(): boolean { const x = this.main?.asking; return !!this.main && (!!this.main.again || !x?.p.keeps || x.a.done); }
   /** the big name on the picture now */
   get title(): ReturnType<Score['title']> { return this.main?.score.title(this.main.t) ?? null; }
   /** how black the picture is, by the scene's own wish or a blink of the player's */
@@ -197,7 +212,7 @@ export class ScenePlayer {
     const run = this.start(data);
     this.main = run;
     this.exit = null;
-    this.held = 0;
+    this.held = 0; this.spent = false;
     if (data.kind === 'framed') {
       this.barks = [];
       hero.fold();
@@ -267,9 +282,8 @@ export class ScenePlayer {
   }
   /** false: it waits for a clip */
   private step(run: Run): boolean {
-    const { shelf, stage } = this.w, ask = run.score.press(run.t);
-    // pressed: that is the cut. What would have happened meanwhile happens now
-    if (ask && this.now.pressed?.(ask.button)) { run.pressed.push(ask.t); run.t = ask.end; this.happen(run, run.t); }
+    const { shelf, stage } = this.w;
+    this.ask(run);
     const next = run.t + M.tick, due = run.score.lines.find((l) => l.t >= run.t && l.t < next);
     if (shelf && due && !shelf.ready(due.key) && run.waited < PATIENCE) { run.waited += M.tick; return false; }
     const live = this.live(run);
@@ -279,6 +293,34 @@ export class ScenePlayer {
     this.happen(run, next);
     for (const [name, v] of run.score.sets(next, (n) => run.was.get(n)!)) stage.set(name, v);
     return true;
+  }
+  /** the button that is lit now, if one is, and what the player does with it */
+  private ask(run: Run): void {
+    const p = run.score.press(run.t), was = run.asking;
+    if (was?.a.done && (was.gone += M.tick) > SHOWN) run.asking = null;
+    if (was && !was.a.done && was.p !== p) { was.a.stop(); run.asking = null; if (was.p.keeps) this.keep(run, was.p, false); }
+    if (!p) return;
+    // (he has answered this one, before he died or the game was closed: he is not asked again)
+    if (p.keeps && !run.again && this.did.has(keepId(run, p))) return this.cut(run, p);
+    if (run.asking?.p !== p) run.asking = { p, a: new Asking(p).start(), heard: [], gone: 0 };
+    const { a, heard } = run.asking, h = this.now.hands ? a.tick(this.now.hands) : null;
+    if (h) heard.push(h);
+    if (!a.done) return;
+    run.pressed.push(p.t);
+    if (p.keeps) this.keep(run, p, true);
+    this.cut(run, p);
+  }
+  /** pressed: that is the cut. What would have happened meanwhile happens now */
+  private cut(run: Run, p: Score['presses'][number]): void {
+    for (const m of run.score.music) if (m.t >= run.t && m.t < p.end) this.w.stage.music?.(m.mood, m.intensity);
+    run.t = p.end;
+    this.happen(run, run.t);
+  }
+  private keep(run: Run, p: Score['presses'][number], pressed: boolean): void {
+    const id = keepId(run, p);
+    if (run.again || this.did.has(id)) return;
+    this.did.add(id);
+    this.w.stage.keep?.(p.keeps!.choice, pressed ? p.keeps!.pressed : p.keeps!.left);
   }
   /** every event up to `t` that never happened yet, in order */
   private happen(run: Run, t: number): void {
@@ -297,6 +339,7 @@ export class ScenePlayer {
     if (!run) return;
     const { hero, cam, stage } = this.w, framed = this.framed, done = !run.again && (why === 'end' || why === 'skip' || (run.data.broken === 'seen' && why !== 'dead'));
     if (done) {
+      for (const p of run.score.presses) if (p.keeps) this.keep(run, p, false); // (what he answered stands)
       this.happen(run, Infinity);
       this.seen.add(run.data.id);
     }
@@ -333,10 +376,15 @@ export class ScenePlayer {
 
   /** once a frame: is the skip button or key down? Returns how far the hold has come, 0 to 1. */
   hold(down: boolean, dt: number): number {
-    const can = !!this.main && !this.paused;
-    this.held = down && can ? this.held + dt : 0;
+    const run = this.main;
+    // (after a skip that stopped at a question he lets go first, or he would skip that too)
+    if (!down) this.spent = false;
+    this.held = down && run && !this.paused && !this.spent && this.skips ? this.held + dt : 0;
     if (this.held < SKIP_HOLD) return this.held / SKIP_HOLD;
-    this.stop('skip');
+    const p = run!.again ? undefined : run!.score.presses.find((q) => q.keeps && q.t >= run!.t && !this.did.has(keepId(run!, q)));
+    if (!p) { this.stop('skip'); return 0; }
+    this.held = 0; this.spent = true; this.dip = 1;
+    this.seek(p.t);
     return 0;
   }
 
@@ -345,6 +393,7 @@ export class ScenePlayer {
     const run = this.main;
     if (!run) return;
     run.t = Math.max(0, Math.min(t, run.score.length - M.tick));
+    run.asking = null;
     this.happen(run, run.t);
     for (const [name, v] of new Map([...run.was, ...run.score.sets(run.t, (n) => run.was.get(n)!)])) this.w.stage.set(name, v);
     if (this.framed && run.t < run.score.liveAt && run.score.moves(run.score.hero)) { if (run.data.holds) this.pin(run); else this.put(run, run.t); }

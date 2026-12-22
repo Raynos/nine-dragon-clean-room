@@ -4,6 +4,7 @@
 import { guessLength, spoken, type Words } from '../audio/voices/line';
 import { vnoise } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
+import { type Ask, askFaults, Asking } from '../play/ask';
 import { type At, type EventCue, type Grip, type LineCue, PARTS, type P3, type Part, type SceneData, type Shot, type Target, type Where } from './data';
 import { script } from './script';
 import { frameShot, isTall, type Pose, type Subject, wrap } from './shot';
@@ -74,6 +75,13 @@ export const FALL = 9.8;
 const CURVE = { ease: (x: number) => ease(x), fall: (x: number) => clamp01(x) ** 2, snap: (x: number) => 1 - (1 - clamp01(x)) ** 3 } as const;
 /** a slowing of time comes and goes in this long (s of the scene) */
 const SLOWING = 0.08;
+/** a button is lit this long (s) before anybody has seen it and moved a thumb */
+const SEES = 0.8;
+/** how long a press takes somebody who does it well (s) */
+export function pressTakes(ask: Ask): number {
+  const { how, secs, times } = new Asking(ask);
+  return how === 'knock' ? times * 0.3 : how === 'squeeze' ? secs * (times - 1) : how === 'click' ? 0 : secs + (ask.alone ? 0.5 : 0);
+}
 const TURN = 0.6;
 const RAD = Math.PI / 180;
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -161,11 +169,19 @@ export class Score {
     if (data.kind !== 'framed' && (this.presses.length || data.live !== undefined || data.holds)) this.bad('only a framed scene waits for a press, holds the hero or gives him back');
     for (const [who, t] of cuts) if (!this.shots.some((s) => Math.abs(s.t - t) < 1e-3)) this.bad(`${who} is somewhere else at ${t.toFixed(2)} s, where there is no cut`);
     this.presses.forEach((p, i) => {
-      if (!this.shots.some((s) => Math.abs(s.t - p.end) < 1e-3)) this.bad(`the press at ${p.t.toFixed(2)} s ends at ${p.end.toFixed(2)} s, where there is no cut`);
+      const wrong = askFaults(Object.fromEntries(Object.entries(p).filter(([k]) => !['t', 'end', 'wait', 'keeps'].includes(k))));
+      if (wrong.length) this.bad(`the press at ${p.t.toFixed(2)} s: ${wrong.join('; ')}`);
+      if (p.wait < pressTakes(p) + SEES - 1e-6) this.bad(`the press at ${p.t.toFixed(2)} s takes ${pressTakes(p).toFixed(1)} s and is lit for ${p.wait} s: too short to see it and do it`);
+      if (this.slows.some((s) => s.t < p.end - 1e-3 && s.t + s.for > p.t + 1e-3)) this.bad(`time goes slowly during the press at ${p.t.toFixed(2)} s`);
+      if (p.keeps && (!/^[\w-]+\.[\w-]+$/.test(p.keeps.choice) || p.keeps.pressed === p.keeps.left)) this.bad(`the press at ${p.t.toFixed(2)} s keeps a choice, as "<quest>.<choice>" and two answers that differ`);
+      if (p.keeps && this.presses.some((q) => q !== p && q.keeps?.choice === p.keeps!.choice)) this.bad(`two presses keep ${p.keeps.choice}`);
       if (this.presses[i + 1] && this.presses[i + 1].t < p.end) this.bad('two presses at once');
+      if (p.end > this.liveAt) this.bad('he has his controls back before a press');
+      // (nothing comes of it, so nothing is cut)
+      if (p.refuses) { if (p.keeps) this.bad('a press that is refused chooses nothing'); return; }
+      if (!this.shots.some((s) => Math.abs(s.t - p.end) < 1e-3)) this.bad(`the press at ${p.t.toFixed(2)} s ends at ${p.end.toFixed(2)} s, where there is no cut`);
       const over = this.lines.find((l) => l.t < p.end && l.end > p.t);
       if (over) this.bad(`the press at ${p.t.toFixed(2)} s would cut ${over.id} short`);
-      if (p.end > this.liveAt) this.bad('he has his controls back before a press');
     });
     const slowed = this.lines.find((l) => this.slows.some((s) => l.t < s.t + s.for && l.end > s.t));
     if (slowed) this.bad(`${slowed.id} is spoken while time goes slowly`);

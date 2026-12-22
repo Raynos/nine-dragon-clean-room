@@ -1,5 +1,6 @@
 // The scene's layer on the page: subtitles, the hold-to-skip button and the blink of black. It sits over the touch layer
 // (ui/touch.ts), reads where the thumbs are and stays out of their way.
+import { type Fingers, pressPicture } from '../play/button';
 import type { Insets } from '../ui/thumbs';
 import { onSettings, settings } from '../ui/settings';
 import { SPRINT_R, thumbLayout } from '../ui/thumbs';
@@ -8,7 +9,7 @@ import { subtitleBox, subtitles, type SubBox, type SubSize } from './subtitles';
 
 /** held to skip, as the button (Escape lets go of the mouse, so it is not that) */
 const SKIP_KEY = 'Enter';
-const RING = 2 * Math.PI * 20, ASK = 2 * Math.PI * 46;
+const RING = 2 * Math.PI * 20;
 
 const CSS = `
 #scene { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #f6f2e8; }
@@ -24,36 +25,36 @@ const CSS = `
 #scene .name i { display: block; font: 700 clamp(30px, 9vmin, 84px)/1 "Hiragino Mincho ProN", "Songti TC", "Noto Serif CJK TC", serif; letter-spacing: .12em; color: #ffcf8a; }
 #scene .name b { display: block; font: 700 clamp(26px, 6.4vmin, 60px)/1.1 system-ui, sans-serif; letter-spacing: .02em; }
 #scene .name small { display: block; margin-top: 6px; font-size: clamp(14px, 2.4vmin, 20px); }
-#scene .ask { position: absolute; display: none; left: 50%; bottom: 20%; width: 104px; height: 104px; margin-left: -52px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 12, 15, .72); color: #f6f2e8; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
-#scene .ask svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; }
-#scene .ask b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 17px/1.15 system-ui, sans-serif; text-align: center; }
-#scene .ask.lit { box-shadow: 0 0 0 2px #ffcf8a, 0 0 34px rgba(255, 207, 138, .55); }
+#scene .asks { position: absolute; display: none; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 15%); flex-direction: column; align-items: center; gap: 4px; }
+/* (it lights up over a picture nobody is looking at the foot of) */
+#scene .asks .ask-disc { pointer-events: auto; box-shadow: 0 0 0 3px #ffcf8a, 0 0 38px 4px rgba(255, 207, 138, .6); }
+#scene .asks i { width: 96px; height: 4px; border-radius: 2px; background: rgba(10, 12, 15, .6); overflow: hidden; }
+#scene .asks i::after { content: ''; display: block; height: 100%; background: #f6f2e8; transform-origin: left; transform: scaleX(var(--left, 1)); }
 .scene-framed:not(.scene-live) #touch { opacity: 0; }
 `;
 
 export interface ScenePage { draw(dt: number): void; readonly box: SubBox }
 
 /** what this layer needs of the scenes; NO_SCENES for a page that has none, only a street that talks */
-export type Scenes = Pick<ScenePlayer, 'said' | 'hold' | 'main' | 'framed' | 'dark' | 'subsTop' | 'title' | 'asks' | 'given'>;
-/** how a button of the game is called and pressed where this is shown */
-export interface Presses { /** `touch`: on glass */ name(button: string, touch: boolean): string; press(button: string): void }
-export const NO_SCENES: Scenes = { said: () => [], hold: () => 0, main: null, framed: false, dark: 0, subsTop: 0, title: null, asks: null, given: false };
+export type Scenes = Pick<ScenePlayer, 'said' | 'hold' | 'main' | 'framed' | 'dark' | 'subsTop' | 'title' | 'asks' | 'skips' | 'given'>;
+export const NO_SCENES: Scenes = { said: () => [], hold: () => 0, main: null, framed: false, dark: 0, subsTop: 0, title: null, asks: null, skips: false, given: false };
 
 /** `also`: what is said outside the scenes (Town.said) */
-export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => [], presses: Presses = { name: (b) => b, press: () => {} }): ScenePage {
+export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => [], fingers: Fingers = { name: (b) => b, down: () => {}, up: () => {} }): ScenePage {
   const style = document.createElement('style'), layer = document.createElement('div');
   style.textContent = CSS;
   layer.id = 'scene';
-  layer.innerHTML = `<div class="dip"></div><div class="name"><i lang="zh-Hant"></i><b></b><small></small></div><button class="ask" type="button"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="46" stroke="rgba(246,242,232,.25)"/><circle class="left" cx="52" cy="52" r="46" stroke="#ffcf8a" stroke-dasharray="${ASK}" stroke-dashoffset="0"/></svg><b></b></button><div class="sub" aria-live="polite"><b></b><span></span></div>
+  layer.innerHTML = `<div class="dip"></div><div class="name"><i lang="zh-Hant"></i><b></b><small></small></div><div class="asks"><i></i></div><div class="sub" aria-live="polite"><b></b><span></span></div>
     <button class="skip" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="rgba(246,242,232,.3)"/><circle class="done" cx="24" cy="24" r="20" stroke="#ffcf8a" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg><span></span></button>`;
   document.head.append(style);
   document.body.append(layer);
   const get = <T extends Element>(q: string) => layer.querySelector(q) as T;
   const dip = get<HTMLElement>('.dip'), sub = get<HTMLElement>('.sub'), who = get<HTMLElement>('.sub b'), text = get<HTMLElement>('.sub span'), skip = get<HTMLButtonElement>('.skip'), done = get<SVGCircleElement>('.done'), say = get<HTMLElement>('.skip span');
 
-  const name = get<HTMLElement>('.name'), [han, big, note] = [get<HTMLElement>('.name i'), get<HTMLElement>('.name b'), get<HTMLElement>('.name small')], ask = get<HTMLButtonElement>('.ask'), left = get<SVGCircleElement>('.left'), asks = get<HTMLElement>('.ask b');
-  let button = '', shown = 0;
-  ask.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (button) presses.press(button); });
+  const name = get<HTMLElement>('.name'), [han, big, note] = [get<HTMLElement>('.name i'), get<HTMLElement>('.name b'), get<HTMLElement>('.name small')], asks = get<HTMLElement>('.asks'), press = pressPicture(fingers);
+  let lit = false, shown = 0;
+  asks.prepend(press.el);
+  asks.addEventListener('pointerdown', (e) => e.stopPropagation());
 
   let size: SubSize = 'normal', mute = false, box!: SubBox, finger: number | null = null, key = false, was = '', black = -1, ring = -1;
   let framed = false;
@@ -93,7 +94,7 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
       if (framed !== scenes.framed) place();
       const held = scenes.hold(finger !== null || key, dt), main = scenes.main;
       document.body.classList.toggle('scene-framed', scenes.framed);
-      skip.style.display = main ? 'flex' : 'none';
+      skip.style.display = main && scenes.skips ? 'flex' : 'none';
       if (!main) finger = null;
       const label = document.body.classList.contains('touch') ? 'Hold to skip' : 'Hold Enter to skip';
       if (say.textContent !== label) say.textContent = label;
@@ -104,10 +105,11 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
         name.style.visibility = card ? 'visible' : 'hidden'; name.style.opacity = String((shown = card?.k ?? 0));
         if (card && big.textContent !== card.name) { han.textContent = card.han ?? ''; big.textContent = card.name; note.textContent = card.note ?? ''; }
       }
-      if (wants || button) {
-        ask.style.display = wants ? 'block' : 'none'; ask.classList.toggle('lit', !!wants);
-        if (wants) { const text = wants.say ?? presses.name(wants.button, document.body.classList.contains('touch')); if (asks.textContent !== text) asks.textContent = text; left.style.strokeDashoffset = String(ASK * wants.k); }
-        button = wants?.button ?? '';
+      if (wants || lit) {
+        // (how long it stays lit, under it: the disc itself shows how far he is)
+        if (lit !== !!wants) asks.style.display = (lit = !!wants) ? 'flex' : 'none';
+        asks.style.setProperty('--left', String(wants ? 1 - wants.k : 0));
+        press.draw(wants?.a ?? null, wants?.heard.splice(0) ?? [], document.body.classList.contains('touch'));
       }
       if (scenes.dark !== black) dip.style.opacity = String((black = scenes.dark));
       const now = mute ? undefined : subtitles([...scenes.said(), ...also()], box.across)[0], id = now ? `${now.id}|${now.text}` : '';

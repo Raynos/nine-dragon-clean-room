@@ -9,6 +9,7 @@ import type { Physics } from '../core/physics';
 import { Place } from '../core/place';
 import { Rides } from '../core/rides';
 import { GridNav } from '../foes/nav';
+import { handsOf } from '../play/hands';
 import type { P3, SceneData } from '../scene/data';
 import { type Refusal, type SceneLens, ScenePlayer } from '../scene/player';
 import { filmGround, ROOF, YARD, YARD_START } from './ground';
@@ -21,6 +22,8 @@ export class FilmGame {
   readonly nums: Record<string, number> = { dip: 0, helmet: 0, drums: 1 };
   /** what the scenes did to the game, in order */
   readonly told: string[] = [];
+  /** what he chose by a press */
+  readonly kept: string[] = [];
   readonly heard: { id: string; at?: P3 }[] = [];
   onSound: (id: string, at?: P3) => void = () => {};
   /** which scene begins by itself, once he is where it begins */
@@ -34,6 +37,7 @@ export class FilmGame {
     this.framing = new Framing(this.cam, this.fight); this.fight.fighter.drawn = 'melee';
     this.scenes = new ScenePlayer({ hero: this.hero, cam: this.cam, phys, rides: this.rides, rocks: (d) => rockOf(d, this.nums.dip), stage: {
       do: (e, v) => { this.told.push(v === undefined ? e : `${e} ${v}`); if (e === 'fight') this.begin(); },
+      keep: (choice, answer) => { this.kept.push(`${choice} ${answer}`); },
       get: (n) => this.nums[n] ?? 0, set: (n, v) => { this.nums[n] = v; }, sound: (id: string, at?: P3) => { this.heard.push({ id, at }); this.onSound(id, at); },
     } });
   }
@@ -69,7 +73,7 @@ export class FilmGame {
   /** one tick of the game */
   tick(pad: FightControls): void {
     const { scenes, hero, fight } = this;
-    scenes.tick({ dead: !fight.fighter.alive, danger: fight.fighting, pressed: (b) => pad.consume(b as 'attack', 0.25) });
+    scenes.tick({ dead: !fight.fighter.alive, danger: fight.fighting, hands: handsOf(pad) });
     // (the hook's own scene takes him off the line)
     if (this.waits && hero.zip && hero.zip.t > 0.28 && scenes.play(this.waits, true) === null) this.waits = null;
     fight.shield = scenes.shield;

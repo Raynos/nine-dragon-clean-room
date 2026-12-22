@@ -2,6 +2,7 @@
 // Nothing here is code, so a scene can be written, checked, jumped about in and saved without running it. The shape is the
 // proof scene's own (tools/hero/scene-data.ts) with more allowed in it: that scene, spread into one of these, plays as it is.
 import type { FacePose } from '../hero/anim/face';
+import type { Ask } from '../play/ask';
 
 export interface P3 { x: number; y: number; z: number }
 /** somewhere to stand. `yaw`: the way they face there, forward is (sin, 0, cos) */
@@ -101,8 +102,17 @@ export interface Shot {
   /** what changes on a tall screen */
   tall?: Partial<Omit<Shot, 't' | 'name' | 'tall'>>;
 }
-/** A press the scene waits for. It must end on a cut: the press is that cut. Nobody presses: the cut comes by itself when `wait` is over. */
-export interface Press { t: At; /** a button of the game, by its name there */ button: string; /** s */ wait: number; /** what the button says, when it is not its own name */ say?: string }
+/**
+ * A press the scene waits for. It must end on a cut: the press is that cut. Nobody presses: the cut comes by itself when `wait`
+ * is over, and the scene is the same from there. (One that Tao refuses cuts nothing: the button lights, is heard, and goes out.)
+ */
+export interface Press extends Ask {
+  t: At;
+  /** how long the button is lit (s). Longer than the press itself takes, with time to see it */
+  wait: number;
+  /** The game remembers whether he pressed: `choice` is '<quest>.<choice>', and one of the two is kept, once ever. A skip stops here and asks him. */
+  keeps?: { choice: string; pressed: string; left: string };
+}
 /** What the scene changes in the game: a flag, a gate, a quest step. Each happens once ever, whether the scene is watched, skipped, or broken off and seen again. */
 export interface EventCue { t: At; do: string; /** one per scene */ id?: string; with?: string | number | boolean }
 
