@@ -12,8 +12,9 @@ import type { Veil } from '../../core/physics';
 import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
+/** why a way is shut, for the board on its shutter (gates.ts) */ export type Why = 'collapse';
 /** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
-export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** m of unseen wall on top of the closed shutter, where he could climb over it: not under an open storey */ over?: number; /** the district behind it, by its folder */ to: string;
+export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** m of unseen wall on top of the closed shutter, where he could climb over it: not under an open storey */ over?: number; /** the district behind it, by its folder */ to: string; /** what its board says while it is shut; left out: no way through */ why?: Why;
   /** The mission that opens it, 'm18'. Until he has finished that, the district shows it closed itself, with its own gate and its own solid
    *  (`Asked.done` in `load`); the city puts no shutter there. After it, this is a way like any other */ until?: string }
 export interface Card {

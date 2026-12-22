@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { spread, type Card } from '../../src/zone/city/district';
 import { columns } from '../../src/zone/city/bake';
 import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
+import { boardOf } from '../../src/zone/city/gates';
 
 const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 20, y: 20, z: 20 } });
 const way = (to: string) => ({ at: { x: 20, y: 0, z: 10 }, facing: Math.PI / 2, wide: 6, high: 4, to });
@@ -50,4 +51,8 @@ test('who falls below all that is open is fetched before he lands', () => {
   const e = new Edge([card('a', 0, { open: true })]), box = card('a', 0).box, x = box.min.x, z = box.min.z; e.tick({ pos: { x, y: box.min.y, z }, facing: 0, grounded: true, dead: false }, 0.1);
   let y = box.min.y, v = 0, t = 0; for (; t < 5; t += 1 / 60) { v += 20 / 60; y -= v / 60; if (e.tick({ pos: { x: x - 5, y, z }, facing: 0, grounded: false, dead: false }, 1 / 60)) break; }
   expect(t).toBeLessThan(0.8); expect(box.min.y - y).toBeLessThan(8);
+});
+test('the board on a shutter says why the way is shut, and no other board is hung without a reason', () => {
+  expect(boardOf({ wide: 6 })).toEqual({ id: 'no-way', wide: 2.4, tall: 0.62 }); expect(boardOf({ wide: 6, why: 'collapse' }).id).toBe('closed-collapse');
+  for (const wide of [2, 3.2, 8]) { const b = boardOf({ wide, why: 'collapse' }); expect(b.wide).toBeLessThan(wide - 0.5); expect(b.tall).toBeLessThanOrEqual(0.8 + 1e-9); }
 });
