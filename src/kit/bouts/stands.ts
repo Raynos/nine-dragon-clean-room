@@ -112,7 +112,7 @@ export class Deck extends Holds {
     super(s, { at: V(0, 0, 0), out: 0, wide: 0.95, fills: 1.2, steps: 40, moves: (t) => t.attack.id === 'shove' || t.attack.heavy === true });
     for (let i = 0; i < 4; i++) this.more(5 + Math.floor(i / 2) * 1.6);
   }
-  private more(z: number): void { this.stand.send(this.sent < 2 || this.sent % 3 === 0 ? 'shield' : 'baton', 13, V(this.sent % 2 ? 0.5 : -0.5, 0, z)); this.sent++; }
+  private more(z: number): void { this.stand.send(this.sent < 2 || this.sent % 3 === 0 ? 'shield' : 'baton', 11, V(this.sent % 2 ? 0.5 : -0.5, 0, z)); this.sent++; }
   get count(): string { return `${this.ended === 'done' ? DECK.people : Array.from({ length: DECK.people }, (_, i) => this.tail - Math.floor((DECK.people - 1 - i) / 2) * DECK.apart).filter((z) => z < DECK.to).length} of ${DECK.people} across`; }
   protected goes(): void {
     const { fight, hero } = this.s, near = hero.pos.z - this.tail < 0.95;
