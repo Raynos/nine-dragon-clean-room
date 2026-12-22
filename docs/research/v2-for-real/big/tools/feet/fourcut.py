@@ -94,9 +94,9 @@ def cut(d, City, pins=None, by=0., fine=True):
     """the pieces with their cuts, and what was done: spots, carriers cut, spans among them, those that couldn't be cut as asked (refused) or not at all (left), blocks before and after"""
     new = lambda: City(json.loads(json.dumps(d)), log=lambda *a: None); c = new(); T = touches(c); found = spots(c, T); I = {p['id']: p for p in d['pieces']}; name = lambda a: c.pieces[a]['id']; done, spans = {}, set()
     def lay(a, by, fine):
-        q = c.pieces[a]; S = [float(x) for x in c.psize[a]]; h = c.half[np.flatnonzero(c.pc == a)[0]]; now = [max(1, int(round(S[m]/(2*h[m])))) for m in range(3)]; slab = q['kind'] == 'slab'; long = 2 if slab and S[2] > S[0] else 0; out = {}
-        for m in (0, 2) if slab else (0,):
-            span = S[m] > LONG or q['kind'] in ('truss', 'bridge') and m == 0; least = N if m == long else min(N, max(1, int(S[m]/S[1])))
+        q = c.pieces[a]; S = [float(x) for x in c.psize[a]]; h = c.half[np.flatnonzero(c.pc == a)[0]]; now = [max(1, int(round(S[m]/(2*h[m])))) for m in range(3)]; slab = q['kind'] == 'slab'; long = 2 if S[2] > S[0] else 0; out = {}      # a beam may be drawn along either side
+        for m in (0, 2) if slab else (long,):
+            span = S[m] > LONG or q['kind'] in ('truss', 'bridge') and m == long; least = N if m == long else min(N, max(1, int(S[m]/S[1])))
             if span: how, sh = ('fine' if fine else max(now[m], least)), by
             else: how, sh = max(now[m], least), 0.
             if not sh and (how == now[m] or how == 'fine' and S[m]/now[m] <= FINE): continue      # fine enough already
@@ -151,6 +151,12 @@ def check():
     d = case(4.86, long=24., on='beam', size=(.8, .5, 3.)); f(d); L = np.cumsum(long_(d)); ask('no cut under a beam that lies on it, between 16.46 and 17.26 m', [x for x in L if 16.4 < x < 17.3], []); ask('   and no block has become longer than that costs', max(long_(d)) < 3.5, True)
     d = case(4.86, long=24., on='wall', size=(.8, .5, 3.)); f(d); L = np.cumsum(long_(d)); ask('but a wall is no bearing: the cut at 16.29 m, moved to 16.29+1.43, still runs where it runs', bool(any(abs(x-16.29) < .02 for x in L)), True)
     d = case(0., long=5., thick=1.8, wide=2., on='truss', size=(4.8, 1., 12.)); d['pieces'][-1].update(yaw=0); q = f(d); ask('a stout seat under the whole width of a bridge stays whole', long_(d), [5.])
+    def turned(d):      # the whole case along the other axis, as the railway's cross beams and seats lie
+        for q in d['pieces']:
+            for k in ('mid', 'foot', 'size'): q.update({k: q[k][::-1]} if k in q else {})
+        return d
+    d = turned(case(0., long=24.)); f(d); ask('a span drawn along its other side is cut along its length, not across', (long_(d, 2), len(long_(d, 0))), ([2.]+[2.86]*7+[2.], 1))
+    d = turned(case(0., long=5., thick=1.8, wide=2., on='truss', size=(4.8, 1., 12.))); f(d); ask('   and a stout seat drawn so stays whole', (long_(d, 0), long_(d, 2)), ([2.], [5.]))
     d = case(0., 'slab', 8., long=10.6); f(d); ask('a floor is cut both ways', (len(long_(d)), len(long_(d, 2))), (5, 4)); d = case(0.); d['pieces'][-2]['cell'] = [1., 9, 9]; a = long_(d); ask('what is finer already stays', (f(d)['cut'], long_(d) == a), ([], True))
     clamp = lambda n: lambda c: [('deck', 'leg5', 2, 1.)] if (c.pc == c.index['deck']).sum() > n else []
     d = case(0.); q = cut(d, City, clamp(2))[1]; ask('a carrier whose pins would clamp goes back, and is named', (q['left'], q['cut'], len(long_(d))), (['deck'], [], 1))
