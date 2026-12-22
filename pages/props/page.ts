@@ -30,7 +30,17 @@ async function open(): Promise<void> {
   const row = async (names: PropName[], near: 0 | 1 | 2, turn: number, metres = 25): Promise<number> => { const props = await openProps(), g = new Green(); let n = 0; names.forEach((name, i) => g.at([(i - (names.length - 1) / 2) * 2.5, PROPS[name].wall ? 1 : 0, 0], turn, () => { n += props.put(g, name, { near }); })); const m = new THREE.Group(); m.add(props.mesh(g)); put(m); stage.aim({ eye: [0, 2.2, metres], at: [0, 1, 0], fov: 2 * Math.atan(Math.tan(25 * Math.PI / 180) * innerHeight / 1080) * 180 / Math.PI }); await stage.settle(12); return n; };
   /** the goods on one of the market's tables, on a plain board */
   const laid = async (stall: number): Promise<number> => { const props = await openProps(), g = new Green(), q = LAID.find((l) => l.stall === stall)!, m = new THREE.Group(), board = new THREE.Mesh(new THREE.BoxGeometry(2.4, .74, .95), new THREE.MeshStandardNodeMaterial({ color: 0x2a1c12, roughness: .7 })); let n = 0; for (const { name, at, turn, small: _, ...o } of q.goods) g.at(at, turn, () => { n += props.put(g, name, o); }); board.position.set(0, .37, .475); m.add(board, props.mesh(g)); put(m); stage.aim({ eye: [.5, 1.65, 2.5], at: [0, .72, .45], fov: 50 }); await stage.settle(12); return n; };
-  Object.assign(window, { __props: { prop, row, laid,
+  /** every piece of luggage in all its paints, on boards as in a train, with a white card where its label hangs */
+  const luggage = async (turn = 0): Promise<number> => {
+    const { LUGGAGE, layLuggage } = await import('../../src/look/catalogue/luggage'), pieces: Parameters<typeof layLuggage>[0][number][] = [], m = new THREE.Group(), wood = new THREE.MeshStandardNodeMaterial({ color: 0x3a2c22, roughness: .8 }), card = new THREE.MeshStandardNodeMaterial({ color: 0xffffff, side: THREE.DoubleSide }); let x = -2.2, y = .1;
+    for (const [name, { size, paints }] of Object.entries(LUGGAGE)) for (const paint of paints) { if (x + size[0] > 2.2) { x = -2.2; y += .62; } pieces.push({ name: name as keyof typeof LUGGAGE, at: [x + size[0] / 2, y, 0], turn, paint }); x += size[0] + .07; }
+    const laid = await layLuggage(pieces); m.add(laid.mesh); for (let h = .1; h <= y; h += .62) { const b = new THREE.Mesh(new THREE.BoxGeometry(4.6, .03, .5), wood); b.position.set(0, h - .015, 0); m.add(b); }
+    for (const at of laid.ties) { const c = new THREE.Mesh(new THREE.PlaneGeometry(.05, .03), card); c.position.set(at[0], at[1] - .015, at[2] + .01); m.add(c); }
+    put(m); stage.aim({ eye: [.5, 1.7, 4.4], at: [0, 1.25, 0], fov: 46 }); await stage.settle(12); return laid.triangles;
+  };
+  /** one of the Red Door's */
+  const red = async (name: string, hang = 0, o: PutProp = {}): Promise<number> => { const { openStreet, STREET } = await import('../../src/look/catalogue/red-door'), props = await openStreet(), g = new Green(), n = props.put(g, name as keyof typeof STREET, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n; };
+  Object.assign(window, { __props: { prop, row, laid, luggage, red,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
     own: async (name: string, hang = 0) => { const l = LOOKS.find((q) => q.name === name)!; const mat = (stage.scene.getObjectByProperty('isBatchedMesh', true) as THREE.Mesh).material as THREE.Material, s = piece(l, 3), g = new THREE.Group(); g.add(new THREE.Mesh(s.build(), mat)); put(g); const z = fit(g, hang); await stage.settle(12); return [...z.toArray(), s.triangles, ...sizeOf(l)]; },
   } });
