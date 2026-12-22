@@ -18,6 +18,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from mesh import normals, weld
+from strands import FILL
 
 person, work, name = json.load(open(sys.argv[1])), Path(sys.argv[2]), sys.argv[3]
 here = Path(__file__).resolve()
@@ -138,7 +139,14 @@ got = simplify(P, N, {'eye': T[eye & front], 'face': T[front & ~eye], 'rest': T[
 shade = {'shade': shade_}
 for k, t in got.items():
     into = k
-    head['parts'][k], _ = part(P, N, UV, t, moves, shade)
+    at = P
+    if k == 'far' and person.get('cards') and 'knot' in person:
+        # the few triangles of the closed hair cut across the round skull: under them it lies a little deeper
+        closed = np.nonzero((hair['kind'][:, 0] == FILL) & (np.repeat(hair['across'][:, 3], hair['across'][:, 0] * hair['many'][:, 1]) == 0))[0]
+        away, which = cKDTree(hair['pos'][closed]).query(P)
+        sink = hair['fade'][closed][which] * np.clip((18 - away) / 6, 0, 1) * np.clip((P[:, 1] - 20) / 15, 0, 1)
+        at = P - N * 4.5 * sink[:, None]
+    head['parts'][k], _ = part(at, N, UV, t, moves, shade)
 
 # ---- hair rides the skin point its root stands on
 root = hair['root']
@@ -154,7 +162,7 @@ if plait or tail:
 kind = hair['kind'][:, 0]
 if cards:
     from cards import grid, root_coverage, fit_forehead
-    from strands import atlas, BABY, FINE, LOOSE, FILL, SOLID, WET
+    from strands import atlas, BABY, FINE, LOOSE, SOLID, WET
     head['cards'] = True
     layout = hair['across']
     group = np.repeat(layout[:, 3], layout[:, 0] * hair['many'][:, 1])
@@ -222,10 +230,15 @@ def reduced_cards(size):
             # The jaw lining is exposed between the last few chin locks.
             uv[start:end, 2] = (16 * SOLID + 15) / 255
             uv[start:end, 3] = .18 + .65 * np.clip(1 - abs(p[:,:,0].ravel()) / 48, 0, 1)
-        elif not bearded and (plait or tail) and group == 0 and size == 'far' and kind[start] <= FILL:
+        elif not bearded and 'knot' in person and group == 0 and size == 'far' and kind[start] <= FILL:
             # Keep the longer chords outside the simplified crown.
             lift = np.clip((p[:, :, 1] - 10) / 50, 0, 1)
             p += 2.8 * hair['nrm'][start:end].reshape(p.shape) * lift[:, :, None]
+            # No fine locks lie over its edge here, so the closed hair itself begins nearer the hairline and closes sooner.
+            if kind[start] == FILL:
+                ahead = p[0] - p[1]
+                p[0] += ahead / np.linalg.norm(ahead, axis=1, keepdims=True).clip(1e-6) * 7 * np.clip((p[0, :, 1:2] - 25) / 20, 0, 1)
+                uv[start:end, 2] = (16 * FILL + np.minimum(15, 4 + np.rint(3 * fade[start:end]))) / 255
         elif not bearded and (plait or tail) and step == 1:
             across = 2
             overlap = .58 * np.sin(np.linspace(0, np.pi, rows))
