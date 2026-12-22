@@ -96,6 +96,23 @@ describe('the camera on ledges and walls', () => {
     const r = onLedge(true, 0); expect(r.arm, JSON.stringify(r)).toBeGreaterThan(2.2);
   });
   it('and never while he walks: it would turn his way', () => expect(onLedge(true, 0.2, 90).turned).toBeLessThan(1e-6));
+  it('caught by a ledge that is between them, he stays in the picture; it turns only once the stick is let go, and ends behind him', () => {
+    for (const aspect of [16 / 9, 9 / 19.5]) {
+      const d = yard.drops[2], h = new Hands(place, { x: d.x.ledges, y: d.height + 0.05, z: d.edge + 1.8 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam); h.hero.umbrella = false; cam.yaw = Math.PI;
+      const step = () => { const pace = h.hero.pace; h.tick(); over.update(M.tick / pace, aspect); cam.update(M.tick / pace, h.hero.pos, aspect, undefined, over.steers(h.pad.move)); };
+      for (let i = 0; i < 300 && !(h.hero.near && h.hero.drop > 20); i++) step();
+      h.pad.tap('jump'); for (let i = 0; i < 120 && h.hero.st !== 'hang'; i++) step();
+      expect(h.hero.st).toBe('hang');
+      let out = 0, turned = 0; const from = cam.yaw;
+      // (his chest: as his hands close, the crown of his hat is over the top of a phone's picture for one frame)
+      const look = () => { const s = seen(cam, { x: h.hero.pos.x, y: h.hero.pos.y + 1.1, z: h.hero.pos.z }, aspect); if (!s || Math.abs(s.x) > 1 || Math.abs(s.y) > 1) out++; };
+      // (out from the wall: he goes nowhere, and holds a direction)
+      for (let i = 0; i < 60; i++) { h.stick(0, 0.6); step(); look(); turned = Math.max(turned, Math.abs(cam.yaw - from)); }
+      expect(turned).toBeLessThan(0.01);
+      h.stick(0, 0); for (let i = 0; i < 180; i++) { step(); look(); }
+      expect(h.hero.st).toBe('hang'); expect(out).toBe(0); expect(Math.cos(cam.yaw - h.hero.facing - Math.PI)).toBeGreaterThan(0.8); h.remove();
+    }
+  });
   it('on holds it comes round behind him', () => {
     const f = yard.catches.holds.find((x) => x.id === 'east')!, h = new Hands(place, { x: f.x + 0.4, y: f.y0 + 4, z: f.z }, catches, -Math.PI / 2), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
     cam.yaw = 0; h.stick(-1, 0); h.run(1, () => h.hero.st === 'climb'); expect(h.hero.st).toBe('climb'); h.pad.push(0, 0);

@@ -24,7 +24,7 @@ export class Sight {
   readonly group = new THREE.Group();
   private readonly marks = {} as Record<Landing, THREE.Group>;
   private readonly hooks: THREE.Sprite[] = [];
-  private readonly ledge = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.05, 0.05), paint(0x7dffc0));
+  private readonly ledge = new THREE.Group();
   private readonly rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 5).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x2b2a27, roughness: 0.8 }));
   private readonly spot: Vec = { x: 0, y: 0, z: 0 };
   private shown = 0;
@@ -37,7 +37,11 @@ export class Sight {
       this.group.add(g); this.marks[k] = g;
     }
     for (let i = 0; i < 12; i++) { const s = new THREE.Sprite(new THREE.SpriteNodeMaterial({ map: hookPicture, transparent: true, depthTest: false, depthWrite: false, fog: false })); s.renderOrder = 19; s.visible = false; this.hooks.push(s); this.group.add(s); }
-    this.ledge.renderOrder = 19; this.rope.castShadow = true;
+    // (a bracket along the lip, its ends turned up; a dark rim that shows on anything)
+    for (const [hex, grow, order] of [[0x0b0d10, 0.05, 22], [COLOURS.clean, 0, 23]] as const) for (const [x, w, up] of [[0, 1, 0.12], [-0.5, 0.12, 0.42], [0.5, 0.12, 0.42]] as const) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(w + grow * 2, up + grow * 2, 0.12 + grow * 2).translate(x, up / 2, 0), paint(hex)); bar.renderOrder = order; this.ledge.add(bar);
+    }
+    this.rope.castShadow = true;
     this.group.add(this.ledge, this.rope);
   }
 
@@ -62,7 +66,9 @@ export class Sight {
       s.material.color.set(on ? 0x7dffc0 : 0xffffff); s.material.opacity = on ? 1 : 0.55;
     }
     const l = h.near; this.ledge.visible = !!l;
-    if (l) { this.ledge.position.set(l.x, l.y, l.z); this.ledge.rotation.y = Math.atan2(l.nx, l.nz); }
+    if (l) { this.ledge.position.set(l.x, l.y, l.z); this.ledge.rotation.y = Math.atan2(l.nx, l.nz);
+      // never thinner in the picture than a finger, however far down it is; and it beats, so the eye finds it
+      this.ledge.scale.setScalar(Math.max(0.8, Math.hypot(l.x - eye.x, l.y - eye.y, l.z - eye.z) * 0.1) * (1 + 0.1 * Math.sin(this.t * 16))); }
     const z = h.zip; this.rope.visible = !!z;
     if (z) {
       const out = clamp(z.t / 0.14, 0, 1), d = new THREE.Vector3(z.a.x - hand.x, z.a.y - hand.y, z.a.z - hand.z), len = d.length();
