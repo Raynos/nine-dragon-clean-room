@@ -10,6 +10,10 @@ const HANGS = 1.6, HAULS = 2.4;
 export class SafetyLine {
   /** hanging on it now */
   held = false;
+  /** false: he hauls himself up no more, and hangs there until somebody else does something about it */
+  climbs = true;
+  /** how soon he hangs still: what goes across dies away by e^-(this) a second. Less of it is a longer swing */
+  swings = 1.6;
   private t = 0;
   /**
    * `at`: where it is clipped, on the floor they belong on. `slack`: how far they may go from there (m).
@@ -31,12 +35,12 @@ export class SafetyLine {
       this.held = true; this.t = 0;
     }
     this.t += M.tick;
-    if (this.t < HANGS) {
+    if (this.t < HANGS || !this.climbs) {
       // out to its end and no further: what goes outward is lost, what goes across swings on
       const k = Math.max(1, d / this.slack), nx = dx / d, ny = dy / d, nz = dz / d, out = v.x * nx + v.y * ny + v.z * nz;
       p.x = at.x + dx / k; p.y = at.y + dy / k; p.z = at.z + dz / k;
       if (out > 0) { v.x -= nx * out; v.y -= ny * out; v.z -= nz * out; }
-      const drag = Math.exp(-1.6 * M.tick); v.x *= drag; v.z *= drag;
+      const drag = Math.exp(-this.swings * M.tick); v.x *= drag; v.z *= drag;
       this.outside?.(p);
       return 'held';
     }
