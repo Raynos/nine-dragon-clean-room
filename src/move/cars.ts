@@ -7,9 +7,9 @@ import { fromCar, toCar, type CarShape, type Ride, type RideSpec, type RideStop 
 import { clamp } from '../core/rng';
 import type { BoxCol } from '../core/physics';
 import type { Foe } from '../foes/foe';
-import { M } from '../metrics';
 import { fits } from './feel-walls';
 import { N } from './numbers';
+import { menOf, Room } from './room';
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
 /** half its width and length, and the height of its roof over its floor (m) */
@@ -77,25 +77,14 @@ export class WayBack {
   private left: { ride: Ride; car: number; at: Vec; turn: number } | null = null;
   /** whose men leave him room when he is back: set by whoever has a fight on it */
   fight: Fight | null = null;
-  /** seconds they still hold off */
-  private calm = 0;
-  constructor(private readonly hero: Mover, private readonly rides: readonly Ride[]) {}
-  private men(): Foe[] { return this.fight?.foes.filter((f) => f.alive && !f.gone && !f.yielded && !f.line?.held) ?? []; }
-  /** Nobody strikes for a moment, and who stands close takes a step back: he sees where he is before the first blow comes */
-  private room(): void {
-    const h = this.hero.pos, first = this.calm === N.roomTime; this.calm = Math.max(0, this.calm - M.tick);
-    for (const f of this.men()) {
-      if (!f.awake || !f.grounded || (f.st !== 'fight' && f.st !== 'attack')) continue;
-      const dx = f.pos.x - h.x, dz = f.pos.z - h.z, d = Math.hypot(dx, dz) || 1; if (Math.abs(f.pos.y - h.y) > 1.5) continue;
-      if (first || f.act) f.hold(this.calm);
-      if (d < N.room && N.roomTime - this.calm < N.roomStep) { f.vel.x = (dx / d) * 2.6; f.vel.z = (dz / d) * 2.6; }
-    }
-  }
+  private readonly room: Room;
+  constructor(private readonly hero: Mover, private readonly rides: readonly Ride[]) { this.room = new Room(hero); }
+  private men(): Foe[] { return menOf(this.fight); }
   /** once a tick, after the rides */
   tick(): void {
     const h = this.hero;
     if (h.st === 'dead') return;
-    if (this.calm > 0) this.room();
+    this.room.tick(this.fight);
     if (!h.grounded) return;
     const ride = this.rides.find((r) => r.aboard !== null);
     // (at the very edge his middle is out over the drop, and no car carries him: he still leaves from it. Only other ground is another place)
@@ -125,7 +114,7 @@ export class WayBack {
       const from = fromCar(pose, { x: s.x, y: at.y + 0.6, z: s.z }), floor = phys.cast(from.x, from.y, from.z, 0, -1, 0, 1.1);
       if (!floor || floor.t < 1e-3 || floor.ny < 0.7) continue;
       const p = { x: from.x, y: from.y - floor.t + 0.04, z: from.z };
-      if (fits(phys, p.x, p.y, p.z)) { this.calm = N.roomTime; return { at: p, facing: pose.yaw + turn }; }
+      if (fits(phys, p.x, p.y, p.z)) { this.room.starts(); return { at: p, facing: pose.yaw + turn }; }
     }
     const stop = ride.spec.stops[ride.to ?? ride.at ?? 0], w = stop.street ?? stop.at;
     return { at: { x: w.x, y: w.y + 0.04, z: w.z }, facing: pose.yaw };

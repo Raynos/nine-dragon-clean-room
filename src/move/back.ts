@@ -1,11 +1,13 @@
 // Dying is quick. The picture is black as he hits, and he stands again near where he left the ground, not where he fell.
 // Nothing is taken from him: coins, finds, the mission's step and beaten foes are not this file's, and it never asks for them.
+import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import { findOpenGround, isOpenGround, onPlatform } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { Climber } from './climber';
 import { fits, type Lip } from './feel-walls';
 import { N } from './numbers';
+import { menOf, Room } from './room';
 
 interface Spot { at: Vec; facing: number; /** metres of floor all round him before a deadly edge */ room: number }
 /** how often a spot is looked at (s), how many are kept, and how far apart (m) */
@@ -16,8 +18,6 @@ const WAYS = Array.from({ length: 8 }, (_, i) => [Math.sin((i * Math.PI) / 4), M
 export class Back {
   /** 0 clear to 1 black: what the page lays over the picture */
   black = 0;
-  /** seconds foes still hold off */
-  calm = 0;
   deaths = 0;
   /** where he last stood on his own feet, and his health then */
   readonly left = { at: { x: 0, y: 0, z: 0 }, hp: 0 };
@@ -26,6 +26,9 @@ export class Back {
   onBack: (() => void) | null = null;
   /** where he goes back to when a ride has moved on: the ride, or its next stop (src/move/cars.ts). Null: the ground knows */
   aboard: (() => { at: Vec; facing: number } | null) | null = null;
+  /** whose men leave him room when he is back on fixed ground: set by whoever has a fight on it */
+  fight: Fight | null = null;
+  private readonly room: Room;
   private readonly spots: Spot[] = [];
   /** where his hands last pulled him up to: he can stand there, even if there is no open ground */
   private pulled: Vec | null = null;
@@ -34,7 +37,7 @@ export class Back {
   private t = 0;
   private dead = -1;
 
-  constructor(readonly hero: Climber, private readonly start: () => { at: Vec; facing: number }) { this.placed(); }
+  constructor(readonly hero: Climber, private readonly start: () => { at: Vec; facing: number }) { this.room = new Room(hero); this.placed(); }
 
   /** he was put somewhere on purpose */
   placed(): void {
@@ -46,7 +49,7 @@ export class Back {
   /** once a tick of real time, after the hero: `dt` seconds on the player's clock */
   tick(dt: number): void {
     const h = this.hero;
-    this.calm = Math.max(0, this.calm - dt);
+    if (!h.dead) this.room.tick(this.fight);
     if (h.dead) {
       if (this.dead < 0) { this.dead = 0; this.deaths++; this.black = 1; }
       this.dead += dt;
@@ -80,7 +83,9 @@ export class Back {
   choose(): { at: Vec; facing: number; lip?: Lip } {
     const away = (s: Spot) => Math.hypot(s.at.x - this.left.at.x, s.at.y - this.left.at.y, s.at.z - this.left.at.z);
     const near = this.spots.filter((s) => away(s) < N.backWithin - 0.5);
-    for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).at(-1); if (s) return s; }
+    // (and clear of the men: the latest that is, else the one farthest from them)
+    const men = menOf(this.fight), far = (s: Spot) => Math.min(N.room, ...men.map((f) => Math.hypot(f.pos.x - s.at.x, (f.pos.y - s.at.y) * 2, f.pos.z - s.at.z)));
+    for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).reduceRight<Spot | null>((a, o) => (!a || far(o) > far(a) ? o : a), null); if (s) return s; }
     // none was good enough there: whatever open ground is nearest to it, before any place further off
     const at = this.left.at, phys = this.hero.place.phys;
     // (it looks only a step or two down by itself: a rim may have its floor a storey lower)
@@ -110,13 +115,13 @@ export class Back {
   }
   /** up again now, near where he last stood (after a blade's blow too): with `hp`, or as much as he had */
   back(health?: number): void {
-    const h = this.hero, to: { at: Vec; facing: number; lip?: Lip } = this.aboard?.() ?? this.choose(), hp = health ?? Math.max(this.left.hp, N.backHealth * h.vital.max);
+    const h = this.hero, car = this.aboard?.() ?? null, to: { at: Vec; facing: number; lip?: Lip } = car ?? this.choose(), hp = health ?? Math.max(this.left.hp, N.backHealth * h.vital.max);
     h.catches.mend();
     if (to.lip) { this.hung = true; h.reviveOn(to.lip, hp); }
     else h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, hp);
     this.took = Math.max(0, this.dead);
     this.dead = -1;
-    this.calm = N.backCalm;
+    if (!car) this.room.starts();
     this.onBack?.();
   }
 }
