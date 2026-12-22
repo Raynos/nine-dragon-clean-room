@@ -66,8 +66,10 @@ function stairs(s: Shape): void {
     const up = (b[1] - a[1]) / steps, on = (b[0] - a[0]) / steps, z = a[2], w = wide / 2;
     for (let i = 0; i < steps; i++) { const X = a[0] + on * i, y = a[1] + up * (i + 1); s.box([Math.min(X, X + on), y - up - (k || i ? .16 : 0), z - w], [Math.max(X, X + on), y, z + w], STONE, { skip: i ? '' : 'y' }); }
     rail(s, [[a[0], a[1], z + (z < 0 ? w : -w)], [b[0], b[1], z + (z < 0 ? w : -w)]], { every: 1.4, paint: IRON }); const X0 = k % 2 ? x0 : 21.3, X1 = k % 2 ? 16.95 : x1; s.box([X0, b[1] - .4, -half], [X1, b[1], half], RAW);
-    s.lamp({ at: [k % 2 ? 16.2 : 22.6, b[1] + 2.2, 0], colour: k % 2 ? WARM : COLD, power: k ? 60 : 130, reach: 13, kind: 'lamp' });
+    s.lamp({ at: [k % 2 ? 16.2 : 22.6, b[1] + 2.2, 0], colour: k % 2 ? WARM : COLD, power: k ? 45 : 42, reach: 13, kind: 'lamp' });
   });
+  // (and two lamps at the hall's side of the doorway, before the first ranks and beside them: faces and caps are what one sees last)
+  for (const a of [-1, 1]) shade(s, [13.3, 3.5, a * 2.15], { size: .17, power: a < 0 ? 26 : 16, reach: 6 });
   // (forty men come down here, and he must see how many: dark shapes before a cold bright wall, the first two rows in warm light)
   s.box([22.2, 5.52, -.7], [22.34, 5.6, .7], { scan: 'plain', tint: [.8, .95, 1], glow: .9 });
   s.tube([[16.4, 3.3, 3.3], [16.4, 3.3, 1.8], [16.4, 3, 1.8]], .012, IRON, 5); shade(s, [16.4, 2.8, 1.8], { size: .2, power: 70, reach: 9 });
@@ -90,7 +92,7 @@ function rubble(s: Shape, heaps: readonly (readonly [x: number, z: number, wide:
     const lay = (n: number, one: (k: number) => void, spread = 1): void => { for (let i = 0; i < n; i++) { const g = r() * 6.283, k = r() ** .8 * wide / 2 * spread; s.at([X + Math.cos(g) * k * 1.25, 0, Z + Math.sin(g) * k * .8], r() * 360, () => one(1 - k / wide)); } };
     lay(Math.round(wide * 9), (k) => { const l = of(.14, .42), w = of(.018, .05), y = k * k * of(.02, .16), t = of(.7, 1.5); s.at([0, y + .012, 0], 0, () => s.box([-l, -.009, -w], [l, .009, w], { scan: 'wood-planks', tint: [.42 * t, .3 * t, .2 * t], wet: .7, grime: 1 }), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), of(-.3, .3) * k)); });
     lay(Math.round(wide * 12), () => { const w = of(.025, .075), t = of(.35, .7); s.box([-w, 0, -w * .8], [w, .012, w * .7], { scan: 'tile-white', tint: [t, t * .96, t * .85], wet: .8, grime: 1 }, { skip: 'y' }); }, 1.25);
-    lay(Math.round(wide * 5), () => { const w = of(.035, .08), n = 7, dark = r() < .5, juice: Paint = { scan: 'plain', tint: dark ? [.16, .03, .02] : [.3, .12, .03], wet: 1 }, up: V3 = [0, 1, 0], c = s.point([0, .008, 0], up, 0, 0, juice), ring = Array.from({ length: n }, (_, i) => { const g = -i / n * 6.283, k = w * of(.6, 1.7); return s.point([Math.cos(g) * k, .004, Math.sin(g) * k], up, 0, 0, juice); }); ring.forEach((q, i) => s.tri(c, q, ring[(i + 1) % n]!)); }, 1.2);
+    lay(Math.round(wide * 5), () => { const w = of(.035, .08), n = 7, dark = r() < .5, juice: Paint = { scan: 'plain', tint: dark ? [.09, .02, .015] : [.15, .07, .025], wet: 1 }, up: V3 = [0, 1, 0], c = s.point([0, .008, 0], up, 0, 0, juice), ring = Array.from({ length: n }, (_, i) => { const g = -i / n * 6.283, k = w * of(.4, 1.1); return s.point([Math.cos(g) * k, .004, Math.sin(g) * k], up, 0, 0, juice); }); ring.forEach((q, i) => s.tri(c, q, ring[(i + 1) % n]!)); }, 1.2);
     lay(Math.round(wide * 5), () => { const w = of(.02, .05), glass: Paint = { scan: 'plain', tint: [.2, .035, .025], wet: 1 }, up: V3 = [0, 1, 0]; s.tri(s.point([-w, .006, 0], up, 0, 0, glass), s.point([w, .006, w * .7], up, 0, 0, glass), s.point([w * .3, .012, -w], up, 0, 0, glass)); }, 1.1);
   }
 }
@@ -116,6 +118,8 @@ function outside(s: Shape): void {
   s.at([ROOM.x0 - 2.2, WELL.low, mid], 90, () => farTower(s, { wide: deep, high: 46, seed: 37, through: 1.3 })); s.at([ROOM.x1 + 2.2, WELL.low, mid], -90, () => farTower(s, { wide: deep, high: 49, seed: 41, through: 1.3 }));
 }
 
+/** the cloths over the northern stalls: where, and which. The lens stays out from under them */
+const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
 export function market(): MarketPlace {
   const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(PLAN, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
@@ -133,7 +137,7 @@ export function market(): MarketPlace {
   });
   // the two striped roofs he can hook down, and four that stay
   for (const q of HALL.roofs) { const west = q.id === 'west', at: V3 = [west ? ROOM.x0 : ROOM.x1, 3.15, q.at.z], ask: Ask = { seed: west ? 15 : 28, wide: q.hz * 2, high: 3.15, reach: 2.6, cloth: west ? 'red' : 'teal' }; states.add(`roof ${q.id}`, 'up', (into) => sharing(into).draw('awning', at, west ? 90 : -90, ask)); states.add(`roof ${q.id}`, 'down', (into) => sharing(into).draw('awningDown', at, west ? 90 : -90, ask)); states.comesDown(`roof ${q.id}`, { from: 'up', to: 'down', secs: .42, sinks: 2.3, edge: (x) => Math.min(1, Math.abs(x - at[0]) / 2.6) }); }
-  for (const [x, cloth] of [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); }
+  for (const [x, cloth] of AWNINGS) { put('awning', x, -5.75, 0, { wide: 3.4, high: 3.2, cloth, seed: Math.round(x * 3) + 20 }, 3.2); for (const e of [-1.6, 1.6]) s.tube([[x + e, 0, -5.72], [x + e, 3.24, -5.72]], .035, { scan: 'wood-planks', tint: [.5, .4, .3], wet: .4, grime: 1 }, 6); }
   // the wreck he lies in: the great sign on the broken stall in the north row, 夜 dark and 市 alight, ice and red glass on the floor
   const SIGN: V3 = [-.4, .1, -4.7], TURN = 6; put('marketSignDown', SIGN[0], SIGN[2], TURN, { seed: 5 }, SIGN[1]);
   const prints: Print[] = [], place = new THREE.Matrix4().makeRotationY(TURN * Math.PI / 180).setPosition(...SIGN), hangs = (name: PrintName, x: number, y: number, z: number, turn: number): void => { prints.push({ name, at: new THREE.Matrix4().makeRotationY(turn * Math.PI / 180).setPosition(x, y, z) }); };
@@ -143,11 +147,11 @@ export function market(): MarketPlace {
   // the lamp post with the key, the tank, and what a market leaves lying about
   put('lampPost', POST.x, POST.z, POST.turn, { seed: 2, open: true }); hangs('hour', POST.x - LAMP_POST.board[2] - .004, LAMP_POST.board[1], POST.z, POST.turn);
   // small boards where they are read: on the pillar by the tank, on the stalls' sticks, at the shops' corners
-  hangs('fish', 3.86, 1.95, 5, -90); hangs('noodles', 4.5, 1.8, 4.35, 180); hangs('knives', -2.12, 1.75, 8.2, -90); hangs('tea', 6.38, 1.8, 7.5, -90); hangs('buns', 2.62, 1.85, 8.6, 90); hangs('snacks', 12.62, 2.7, 7.4, 90); hangs('snacks', -4.86, 2.9, 2.6, 90);
+  hangs('fish', 3.8, 1.95, 5, -90); hangs('noodles', 4.5, 1.8, 4.29, 180); hangs('knives', -2.12, 1.75, 8.2, -90); hangs('tea', 6.38, 1.8, 7.5, -90); hangs('buns', 2.62, 1.85, 8.6, 90); hangs('snacks', 12.62, 2.7, 7.4, 90); hangs('snacks', -4.86, 2.9, 2.6, 90);
   states.add('tank', 'whole', (into) => sharing(into).draw('tank', [3.6, 0, 7.6], 180, { seed: 6, open: true })); states.add('tank', 'broken', (into) => sharing(into).draw('tankDown', [3.6, 0, 7.6], 180, { seed: 6 }));
   put('cart', 5.6, 9.4, 14); for (const [x, z, t] of [[-4.4, -5.4, 10], [4.4, -3.9, 4], [8.6, -5.5, 12], [13.3, -5.3, -20], [13.2, 7.9, 8]] as const) put('crates', x, z, t); for (const [x, z] of [[-2.9, -5.7], [5.1, -4.0], [10.6, -5.6], [-3, 3.6], [10.9, 3.5], [6.2, 4.6]] as const) { put('basket', x, z); put('carton', x + .55, z + .1, 24); } for (const [x, z] of [[-4.6, 2.2], [13.55, 1.95 + .5]] as const) put('gas', x, z);
   // a cable over the aisle from wall to wall with four lamps: his fight needs light on the floor
-  const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 54, reach: 10 }); }
+  const over = (x: number): number => 6.1 - .5 * Math.sin((x - ROOM.x0) / (ROOM.x1 - ROOM.x0) * Math.PI); s.tube(Array.from({ length: 13 }, (_, i): V3 => { const x = ROOM.x0 + (ROOM.x1 - ROOM.x0) * i / 12; return [x, over(x), -.6]; }), .012, IRON, 4); for (const [i, x] of [-2.6, 1.9, 6.4, 10.9].entries()) { s.tube([[x, over(x), -.6], [x, 5, -.6]], .007, IRON, 4); shade(s, [x, 4.7, -.6], { size: .24, cold: i === 2, power: 95, reach: 11 }); }
   used(s, put);
   // light over the heads: lanterns from the north posts to the shops, and signs on the pillars
   for (const [x, X, seed] of [[-3, -1.4, 3], [1.8, 1.4, 4], [7.4, 7.9, 6], [12.2, 11.4, 8]] as const) { s.tube([[x, 0, -6], [x, 6.45, -6]], .04, IRON, 6); put('lanterns', x, -6, 0, { seed, open: true, to: [X - x, -.1, 12.8] }, 6.4); }
@@ -165,12 +169,14 @@ export function market(): MarketPlace {
   const ends = [box(x0 - 11.4, x0 - 11, 0, h, -half, half), box(x0 - 9.4, x0 - 9, 0, h, 10 - half, 10 + half), box(x1 + 9, x1 + 9.4, 0, h, 10 - half, 10 + half), ...[[x0 - 11, x0 - 1.2, 0], [x0 - 9, x0 - 1.2, 10], [x1 + 1.2, x1 + 9, 10]].flatMap(([a, c, z]) => [box(a!, c!, 0, h, z! - half - .4, z! - half), box(a!, c!, 0, h, z! + half, z! + half + .4)])], rails = [box(x0, x1, 0, 6, z0 - .45, z0 - .15), box(x0, x1, 0, 6, z1 + .15, z1 + .45)];
   const well = [box(STAIR.x0, STAIR.x1, 0, 14, -STAIR.half - .4, -STAIR.half), box(STAIR.x0, STAIR.x1, 0, 14, STAIR.half, STAIR.half + .4), box(STAIR.x1, STAIR.x1 + .4, 0, 14, -STAIR.half, STAIR.half)], flight = STAIR.flights[0], first = Array.from({ length: STAIR.steps }, (_, i) => { const on = (flight[1][0] - flight[0][0]) / STAIR.steps; return box(flight[0][0] + on * i, flight[0][0] + on * (i + 1), 0, 3 * (i + 1) / STAIR.steps, -1.575 - 1.3, -1.575 + 1.3); });
   const P = (q: Point): Point => ({ x: q.x, y: .05, z: q.z }), mark = (at: Point, facing: number): { at: Point; facing: number } => ({ at: P(at), facing }), to = (a: Point): number => Math.atan2(-a.x, -a.z), g = HALL.guards;
+  // Mrs Fong stands under the lamp post, and her board is read there: the red tubes about her are down to a third, the kitchen behind her to two
+  for (const [i, q] of s.lamps.entries()) { const red = q.colour[1] < q.colour[0] * .5, near = Math.hypot(q.at[0] - POST.x, q.at[2] - POST.z); if (red && near < 4) s.lamps[i] = { ...q, power: q.power * .34 }; else if (!red && q.at[2] > 6.9 && Math.abs(q.at[0] - POST.x) < 3 && q.at[1] < 3.4) s.lamps[i] = { ...q, power: q.power * .67 }; }
   return {
     look: { shapes: { market: s, far }, green: b.leaves, cloth: b.washing, awnings, goods, movers: [...states.movers, gate], wet },
     ground: { solids: [solid('floor', floor), ...first.map((q) => solid('floor', q)), ...[...sides, ...pillars, ...blocks, ...things, ...ends, ...rails, ...well].map((q) => solid('wall', q)), solid('wall', roof)] },
     solids: [floor, roof, ...pillars.map((q) => ({ ...q, hx: .33, hz: .33 })), ...sides, ...solids.map(({ rot, ...q }) => ({ ...q, yaw: rot ? 2 * Math.atan2(rot.y, rot.w) : 0 }))], lamps: [...s.lamps, ...far.lamps], wet: 0, bulb: [POST.x - .66, 2.86, POST.z],
     marks: { lies: { at: P(HALL.lies.at), facing: HALL.lies.facing }, stair: mark({ x: 12.6, y: 0, z: 0 }, -Math.PI / 2), pillar: { at: P(HALL.pillar.at), facing: HALL.pillar.facing }, lamp: mark({ x: POST.x - .75, y: 0, z: POST.z + .35 }, Math.PI / 2), sergeant: mark(HALL.sergeant, -Math.PI / 2), 'over-1': mark(g[0]!, to(g[0]!)), 'over-2': mark(g[1]!, to(g[1]!)), 'over-3': mark(g[2]!, to(g[2]!)), 'over-4': mark(g[3]!, to(g[3]!)) },
-    lens: [], prints, box: { min: { x: x0, y: -1, z: z0 }, max: { x: x1, y: 3, z: z1 } }, states,
+    lens: AWNINGS.map(([x]) => solid('wall', box(x - 1.75, x + 1.75, 2.35, 3.5, -5.9, -3.9))), prints, box: { min: { x: x0, y: -1, z: z0 }, max: { x: x1, y: 3, z: z1 } }, states,
     grille(on, atOnce = false) { want = on ? 1 : 0; if (atOnce) down = want; }, tick(dt) { states.tick(dt); down = want > down ? Math.min(want, Math.max(down, .02) + dt * .85) : Math.max(want, down - dt * .5); },
   };
 }

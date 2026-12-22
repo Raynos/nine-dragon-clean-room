@@ -25,7 +25,7 @@ export function pier(s: Shape, o: { high: number; wide?: number; deep?: number; 
   for (let i = 0; i + 1 < steps.length; i++) {
     const a = ring(...steps[i]), b = ring(...steps[i + 1]), top = o.high - steps[i + 1][0];
     if (steps[i + 1][0] - steps[i][0] < 1e-3) continue;
-    for (let k = 0; k < 8; k++) { const j = (k + 1) % 8; s.quad(a[j], a[k], b[k], b[j], paint, { v0: steps[i][0], u0: k * .9, top, base: steps[i][0] }); }
+    for (let k = 0; k < 8; k++) { const j = (k + 1) % 8; s.quad(a[k], a[j], b[j], b[k], paint, { v0: steps[i][0], u0: k * .9, top, base: steps[i][0] }); }
   }
 }
 

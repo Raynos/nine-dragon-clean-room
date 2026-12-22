@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { HALL } from '../../src/kit/wreck-hall';
 import { PLAN } from '../../src/look/market/hall';
 import { market, type MarketPlace } from '../../src/look/market/market';
+import { Kept } from '../../src/look/market/states';
 import { faults } from '../../src/look/street/plan';
 
 let m: MarketPlace;
@@ -36,6 +37,12 @@ describe('the night market', () => {
     const g = m.look.awnings.build(), p = g.attributes.position!, was = p.array.slice(), top = (): number => { const q = g.index!.array; let y = 0; for (let k = 0; k < q.length; k += 3) if (q[k] !== q[k + 1]) for (const i of [q[k]!, q[k + 1]!, q[k + 2]!]) if (p.getX(i) < -2.4 && p.getZ(i) > 3 && p.getZ(i) < 7) y = Math.max(y, p.getY(i)); return y; }, high = top();
     m.states.show('roof west', 'down'); m.states.tick(.21); expect(m.states.of('roof west')).toBe('up'); expect(p.array).not.toEqual(was); m.states.tick(.19); expect(top()).toBeLessThan(high * .7); m.states.tick(.05); expect(m.states.of('roof west')).toBe('down');
     m.states.show('roof west', 'up', true); expect(p.array).toEqual(was); expect(m.states.of('roof west')).toBe('up');
+  });
+  it('takes in goods drawn by somebody else, and clears them away with their stall', () => {
+    const more = new Kept(), lay = (y: number) => () => { const [a, b, c] = ([[0, 0], [1, 0], [0, 1]] as const).map(([x, z]) => more.point([x, y, z], [0, 1, 0], x, z, [1, 1, 1], 0, 0, 0)); more.tri(a!, b!, c!); };
+    more.part('stall 5: whole', lay(1)); more.part('stall 5: broken', lay(0)); const g = more.build(), high = (): number[] => { const i = g.index!.array, p = g.attributes.position!, out: number[] = []; for (let k = 0; k < i.length; k += 3) if (i[k] !== i[k + 1]) out.push(p.getY(i[k]!)); return out; };
+    m.states.show('stall 5', 'whole', true); m.states.takes(more); expect(high()).toEqual([1]);
+    m.states.show('stall 5', 'broken', true); expect(high()).toEqual([0]); m.states.show('stall 5', 'whole', true); expect(high()).toEqual([1]);
   });
   it('stays light enough for a laptop', () => {
     const { shapes, movers, wet, goods, awnings, green, cloth } = m.look, all = { ...Object.fromEntries(Object.entries(shapes).map(([k, s]) => [k, s.triangles])), movers: movers.reduce((n, q) => n + q.shape.triangles, 0), wet: wet.triangles, goods: goods.triangles, awnings: awnings.triangles, green: green.triangles, cloth: cloth.triangles };

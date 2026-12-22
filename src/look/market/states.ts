@@ -22,7 +22,10 @@ export interface Fall { from: string; to: string; secs: number; /** how far its 
 const AWAY = -4000;
 export class States {
   readonly movers: Moving[] = []; private readonly now = new Map<string, string>(); private readonly known = new Map<string, Set<string>>(); private readonly falls = new Map<string, Fall>(); private readonly falling = new Map<string, number>();
-  constructor(private readonly kept: readonly Kept[]) {}
+  private readonly kept: Kept[];
+  constructor(kept: readonly Kept[]) { this.kept = [...kept]; }
+  /** takes in goods somebody else has drawn, built or not. Their parts are named like the looks here, `stall 5: whole`, and come and go with them */
+  takes(more: Kept): void { this.kept.push(more); for (const name of this.known.keys()) this.fold(name); }
   /** One look of one thing; the first one added is shown. `draw` puts its shape into `s`, and its fruit or cloth into the shared meshes */
   add(name: string, look: string, draw: (s: Shape) => void): void {
     const s = new Shape(), key = `${name}: ${look}`; let run = (): void => draw(s); for (const k of this.kept) { const inner = run; run = () => k.part(key, inner); } run();
