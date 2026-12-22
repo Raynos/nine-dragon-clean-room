@@ -92,6 +92,33 @@ test('two timings that wait for a long job do not shut the others out by turns',
   rmSync(work, { recursive: true });
 }, 60_000);
 
+test('a quiet window stays first in line until it opens, and gives up when it is told to', async () => {
+  const work = mkdtempSync(join(tmpdir(), 'timing-')), quiet = resolve(import.meta.dirname, '../../tools/ship/quiet.mjs');
+  execFileSync('git', ['init', '-q'], { cwd: work });
+  const log = join(work, 'log'), env = { ...process.env, TIMING_PATIENCE: '0.3' };
+  writeFileSync(log, '');
+  const said = () => readFileSync(log, 'utf8'), note = (name: string) => `require('fs').appendFileSync(${JSON.stringify(log)}, '${name} ')`;
+  const start = (...line: string[]) => { const child = spawn(process.execPath, line, { cwd: work, env }); return new Promise((done) => child.on('close', done)); };
+  const busy = (name: string, ms: number) => start(TOOL, '--busy', '--', process.execPath, '-e', `${note(name)}; setTimeout(() => {}, ${ms})`);
+  const window = (minutes: number) => start('--input-type=module', '-e', `import { appendFileSync } from 'node:fs'; import { first } from ${JSON.stringify(quiet)};
+    await first(() => appendFileSync(${JSON.stringify(log)}, 'window '), () => {}, 'a window', ${minutes}).catch((error) => { appendFileSync(${JSON.stringify(log)}, error.constructor.name + ' '); });`);
+  const long = busy('long', 6000);
+  while (!said().includes('long')) await new Promise((next) => setTimeout(next, 50));
+  const opens = window(1);
+  await new Promise((next) => setTimeout(next, 1500));
+  const later = busy('later', 0);
+  await Promise.all([long, opens, later]);
+  expect(said()).toBe('long window later ');
+  const other = busy('other', 5000);
+  while (!said().includes('other')) await new Promise((next) => setTimeout(next, 50));
+  await window(0.02);
+  expect(said()).toBe('long window later other Busy ');
+  await busy('last', 0);
+  expect(said()).toContain('last');
+  await other;
+  rmSync(work, { recursive: true });
+}, 60_000);
+
 test('a timing that never ends is ended, with what it started, and others go on', () => {
   const work = mkdtempSync(join(tmpdir(), 'timing-'));
   execFileSync('git', ['init', '-q'], { cwd: work });

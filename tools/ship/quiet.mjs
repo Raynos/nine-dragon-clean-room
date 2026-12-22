@@ -16,6 +16,15 @@ export async function quiet(work, say = console.log, what = '') {
   return withLock('timing', work, say, { shared: true, what });
 }
 
+/** For a quiet window: it is first in line until it opens. Runs already going finish, new ones wait behind it, and it does
+ *  not rest. After `giveUp` minutes it throws Busy and lets everybody in. */
+export async function first(work, say = console.log, what = '', giveUp = 5) {
+  const until = Date.now() + giveUp * 60_000, left = () => Math.max(1, (until - Date.now()) / 1000);
+  try {
+    return await withLock('timing-gate', () => withLock('timing', work, say, { what, patience: left() }), say, { what, patience: left() });
+  } catch (error) { if (error instanceof Busy) writeFileSync(tried, ''); throw error; }
+}
+
 /** Run a timing with nothing heavy beside it. */
 export async function alone(work, say = console.log, what = '', patience = MINUTE) {
   const once = () => { if (rests()) throw new Busy(); return withLock('timing', work, say, { what, patience }).catch((error) => { if (error instanceof Busy) writeFileSync(tried, ''); throw error; }); };

@@ -4,9 +4,11 @@
 //   node tools/quiet-window.mjs --list        only shows what it would hold
 //
 //   --keep <name>     leave this browser session alone, and anything with this in its command
-//   --minutes 5       five at most
+//   --minutes 5       five at most, counted from when it holds the others
+//   --notice 60       once the lock is held it says "OPEN IN 60 s", and only then waits that long and holds them
+//   --give-up 5       if it has not opened after so many minutes, it lets everybody in and ends with code 75
 //
-// 1. It takes the timing lock, so no new test starts and the running ones end first.
+// 1. It is first in line for the timing lock until it opens: running tests end, new ones wait behind it.
 // 2. It holds this project's browsers, those its scripts start, test runs, builds, busy Python and city
 //    testers where they are (ship/held.mjs). Nothing is ended: they stand still, and go on
 //    afterwards. Never held: commits, other projects, the owner's own programs, and whatever starts this window.
@@ -22,9 +24,10 @@ import { held } from './ship/held.mjs';
 const args = process.argv.slice(2), split = args.indexOf('--'), flags = split < 0 ? args : args.slice(0, split), command = split < 0 ? [] : args.slice(split + 1);
 const flag = (name) => flags.flatMap((word, i) => (word === name ? [flags[i + 1]] : []));
 const minutes = Math.min(5, Number(flag('--minutes')[0] ?? 5)), label = flag('--label')[0] ?? 'a quiet window', keep = flag('--keep').filter(Boolean);
+const notice = Number(flag('--notice')[0] ?? 0), giveUp = Number(flag('--give-up')[0] ?? 5);
 const HOME = resolve(import.meta.dirname, '..'), list = join(tmpdir(), `nine-dragon-held-${process.pid}.json`);
-if (!flags.includes('--list') && (!command.length || !(minutes > 0))) {
-  console.error('usage: node tools/quiet-window.mjs --label "what (row)" [--keep <browser session>] [--minutes 5] -- <command>');
+if (!flags.includes('--list') && (!command.length || !(minutes > 0) || !(notice >= 0) || !(giveUp > 0))) {
+  console.error('usage: node tools/quiet-window.mjs --label "what (row)" [--keep <browser session>] [--minutes 5] [--notice 60] [--give-up 5] -- <command>');
   process.exit(2);
 }
 
@@ -68,6 +71,7 @@ const GUARD = `const fs=require('fs'),[,file,up,until]=process.argv;
     fs.rmSync(file,{force:true}); },200);`;
 
 async function hold() {
+  if (notice) { console.log(`OPEN IN ${notice} s`); await new Promise((done) => setTimeout(done, notice * 1000)); }
   const still = new Set(), until = Date.now() + minutes * 60_000;
   writeFileSync(list, '[]');
   spawn(process.execPath, ['-e', GUARD, list, String(process.pid), String(until)], { detached: true, stdio: 'ignore' }).unref();
@@ -99,6 +103,12 @@ async function hold() {
 }
 
 process.chdir(HOME);
-const { alone } = await import('./ship/quiet.mjs');
+const { first } = await import('./ship/quiet.mjs'), { Busy } = await import('./ship/repo.mjs');
 // (its own test holds stand-ins only. It runs inside a test run, which has a share of the lock: it would wait for itself)
-process.exitCode = process.env.WINDOW_ONLY ? await hold() : await alone(hold, console.log, `quiet window: ${label}`, 240);
+try {
+  process.exitCode = process.env.WINDOW_ONLY ? await hold() : await first(hold, console.log, `quiet window: ${label}`, giveUp);
+} catch (error) {
+  if (!(error instanceof Busy)) throw error;
+  console.error(`GAVE UP: long jobs were still running after ${giveUp} minutes. Nobody was held, and all go on.`);
+  process.exitCode = 75;
+}

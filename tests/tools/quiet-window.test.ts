@@ -47,6 +47,19 @@ test.runIf(process.platform === 'darwin')('when the window itself is killed, eve
   await until(() => count('one') > now + 5);
 }, 60_000);
 
+test.runIf(process.platform === 'darwin')('it gives notice before it holds anybody, and the notice does not count', async () => {
+  start('one');
+  const window = spawn(process.execPath, [TOOL, '--notice', '2', '--minutes', '0.1', '--', process.execPath, '-e', 'setTimeout(() => process.exit(7), 1500)'], { env: env() });
+  let out = '';
+  window.stdout.on('data', (some) => { out += some; });
+  const ended = new Promise((done) => window.on('close', done));
+  await until(() => out.includes('OPEN IN 2 s'));
+  await rest(1000);
+  expect(held(workers[0].pid!)).toBe(false);
+  await until(() => held(workers[0].pid!));
+  expect(await ended).toBe(7);
+}, 60_000);
+
 test.runIf(process.platform === 'darwin')('it never lasts longer than it was given', async () => {
   start('one');
   const done = spawnSync(process.execPath, [TOOL, '--minutes', '0.1', '--', process.execPath, '-e', 'setTimeout(() => {}, 60000)'], { env: env(), encoding: 'utf8' });
