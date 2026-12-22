@@ -35,6 +35,17 @@ export const LOOKS: Record<string, Look> = {
   'madam-rain': { grain: .8, dirt: .05, wet: .45, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.017, .016, .016], tip: [.06, .058, .057], grey: [.36, .355, .35], bound: [[0, 18, -88], [0, -48, -150]] } },
   'foreman-wu': { grain: .85, dirt: .15, wet: .10, sun: .35, round: 'collar', light: 'lamp', hair: { root: [.075, .073, .071], tip: [.36, .35, .34], grey: [.62, .61, .60], even: .8 } },
   watchman: { grain: .8, dirt: .35, wet: .20, sun: .45, tired: .5, round: 'scarf', light: 'lamp' },
+  // mission 3: the father at the gate, his boy, and the second climber
+  father: { grain: .8, dirt: .30, wet: .15, sun: .30, round: 'scarf', light: 'lamp' },
+  left: { grain: .8, dirt: .35, wet: .25, sun: .50, round: 'scarf', light: 'lamp' },
+  boy: { grain: .6, dirt: .30, wet: .10, sun: .25, round: 'scarf', light: 'lamp' },
+  // the side stories of the stair street
+  neighbour: { grain: .8, dirt: .12, wet: .12, sun: .40, tired: .3, round: 'collar', light: 'lamp', hair: { root: [.020, .019, .018], tip: [.050, .048, .046], grey: [.25, .245, .24], even: .7, bound: [[0, 18, -88], [0, -18, -156]] } },
+  'miss-fu': { grain: .7, dirt: .05, wet: .10, sun: .05, tired: .8, round: 'collar', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -72, -134]] } },
+  'mr-fu': { grain: .8, dirt: .05, wet: .08, sun: .20, tired: .3, round: 'collar', light: 'lamp', hair: { root: [.40, .39, .38], tip: [.74, .73, .71] } },
+  luk: { grain: .9, dirt: .15, wet: .55, sun: .60, round: 'scarf', light: 'lamp', hair: { root: [.045, .044, .043], tip: [.17, .165, .16], grey: [.55, .54, .53], even: .8 } },
+  tsang: { grain: .8, dirt: .05, wet: .35, sun: .25, round: 'collar', light: 'lamp' },
+  tung: { grain: .7, dirt: .03, wet: .25, sun: .10, round: 'collar', light: 'lamp' },
 };
 
 /** the chains her hair hangs on, in metres */

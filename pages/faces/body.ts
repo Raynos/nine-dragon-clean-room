@@ -12,6 +12,7 @@ import { ROLES as M3 } from '../../src/one/m3/folk';
 import { KANG } from '../../src/one/m3/kang-look';
 import { RAIN, YUN } from '../../src/one/m4/folk';
 import { WU_ROLE } from '../../src/one/m5-folk';
+import { LUK, TSANG } from '../../src/foes/bosses/bodies';
 import { Lights, RIGS } from '../../src/faces/light';
 import { darkPicture } from '../../src/look/dark';
 
@@ -27,7 +28,12 @@ const HO: typeof HER = {
 };
 /** the others as the missions dress them */
 const ROLES: Record<string, GangRole> = { 'mrs-fong': FONG, fei: FEI, yun: YUN, kang: KANG, 'rail-king': RAIL_KING, 'madam-rain': RAIN, 'foreman-wu': WU_ROLE,
-  porter: THIEVES[0], runner: THIEVES[1], fishmonger: SOUP, 'tea-seller': M3.peng, carrier: M3.mother, watchman: M3.big, cook: M3.right };
+  porter: THIEVES[0], runner: THIEVES[1], fishmonger: SOUP, 'tea-seller': M3.peng, carrier: M3.mother, watchman: M3.big, cook: M3.right, father: M3.father, left: M3.left, boy: M3.boy };
+/** the side stories' people, in plain clothes until the stories dress them */
+const plain = (seed: number, like: GangRole, params: GangRole['params'], col: [number, number, number]): GangRole => ({ ...like, seed, params: { ...like.params, ...params }, outfit: { ...like.outfit, coat: { ...like.outfit.coat, col } } });
+Object.assign(ROLES, { neighbour: plain(71, M3.mother, { age: 50, height: 1.6, build: .15 }, [.07, .11, .2]), 'miss-fu': plain(72, M3.mother, { age: 38, height: 1.64, build: -.4 }, [.16, .16, .17]),
+  'mr-fu': plain(73, M3.father, { age: 76, height: 1.66, build: -.4 }, [.04, .042, .05]), tung: plain(74, M3.father, { age: 45, height: 1.7, build: .7 }, [.02, .09, .06]),
+  luk: LUK, tsang: TSANG });
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
 const DOES: Record<string, Partial<HeroState> & { speed: number }> = {
