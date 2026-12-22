@@ -6,7 +6,7 @@ const T = 1 / 60, FAR = { x: 0, y: 0, z: 0 }, run = (s: Startle, secs: number, h
 const apart = (s: Startle): number => { let d = 9; s.people.forEach((a, i) => s.people.forEach((b, k) => { if (k > i) d = Math.min(d, Math.hypot(a.x - b.x, a.z - b.z)); })); return d; };
 describe('the market when he comes through its roof', () => {
   it('talks before, throws up its arms, gasps and stares, and talks again', () => {
-    const s = new Startle(MARKET), all = (): Set<string> => new Set(s.people.map((p) => p.pose ?? 'runs')); run(s, 2); expect(all()).toContain('talk'); expect(all()).not.toContain('startled');
+    const s = new Startle(MARKET), all = (): Set<string> => new Set(s.people.map((p) => p.pose)); run(s, 2); expect(all()).toContain('talk'); expect(all()).not.toContain('startled');
     s.falls(FAR); run(s, 0.9); expect(s.people.filter((p) => p.pose === 'startled').length).toBeGreaterThan(5); expect(s.people.filter((p) => p.pose === 'grips').length).toBeGreaterThan(3);
     run(s, 6); expect(all()).not.toContain('startled'); expect(all()).not.toContain('talk'); expect(all()).toContain('gasps'); expect(all()).toContain('stares');
     run(s, 34); expect(all()).toContain('talk');

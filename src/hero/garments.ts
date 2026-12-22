@@ -13,7 +13,7 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** the stand collar so much higher (m) */ collar?: number; /** sleeves of another colour than the coat */ sleeves?: RGB; /** a small meter with a dial and a ring of keys hang from the belt */ meter?: boolean; /** how wide the sleeves hang (1 when it is left out) */ wide?: number; /** cuffs turned back, a hand wide, of another cloth than the trim */ cuffs?: RGB; /** wet and dirty along the hem: the colour of the dirt */ worn?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
   boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
   bracers: RGB | null;
@@ -360,7 +360,7 @@ export function sleeves(W: Wardrobe) {
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
     // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
-    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s;
+    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
     const sts = [-0.1, -0.07, ...stations(-0.03, end, Math.round(14 * B.q))];
     const rings = sts.map((t) => B.limbRing('arm', sd, t, grow(t)));
@@ -488,7 +488,32 @@ export function sashBelt(W: Wardrobe) {
       .map(([t, rx, rz]) => ({ c: pp.clone().add(new Vector3(0, -t * s, 0)).addScaledVector(po, 0.006 * s), q: pq, rx: rx * s, rz: rz * s, rzb: 0.006 * s, n: 4, v: t }));
     g.tube(pr, 12, { mat: MAT.leather, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat([col[0] * 0.8, col[1] * 0.8, col[2] * 0.8]), cap0: true, cap1: true });
     g.smooth(m2);
+    if (c.meter) meterAndKeys(W);
   }
+}
+
+/** What she sells is light by the hour: the meter by her left hand, the keys to the boxes by her right. */
+function meterAndKeys(W: Wardrobe): void {
+  const { B, gear: g } = W, s = B.s, yb = beltY(B), skin = (_r: Ring, _i: number, _a: number, p: Vector3, o: Parameters<Body['torsoSkin']>[1]) => B.torsoSkin(p, o), m = g.mark();
+  const at = (a: number, down: number, off: number) => { const p = new Vector3(); g.ringPoint(coatRing(B, yb - 0.02 * s, off * s), a, 0, p); const out = p.clone().setY(0).normalize(); return { p: p.setY(yb - down * s), out }; };
+  /** a flat thing facing outwards: half as wide, half as high, from there outwards */
+  const plate = (p: Vector3, out: Vector3, w: number, h: number, from: number, to: number, n: number, seg: number, mat: number, col: RGB) => {
+    const q = basis(out, new Vector3(0, 1, 0)), r = ([[from, 0.94], [from + 0.002, 1], [to - 0.002, 1], [to, 0.94]] as const).map(([z, k]) => ({ c: p.clone().addScaledVector(out, z * s), q, rx: w * k * s, rz: h * k * s, n, v: z }));
+    g.tube(r, seg, { mat, skin, col: flat(col), cap0: true, cap1: true });
+  };
+  const brass: RGB = [0.62, 0.43, 0.18], box = at(0.62, 0.075, 0.03);
+  plate(box.p.clone().setY(yb - 0.024 * s), box.out, 0.011, 0.03, 0, 0.006, 6, 12, MAT.leather, [0.03, 0.02, 0.014]);
+  plate(box.p, box.out, 0.029, 0.04, 0, 0.026, 7, 16, MAT.metal, [0.085, 0.075, 0.06]);
+  const dial = box.p.clone().setY(box.p.y + 0.009 * s); plate(dial, box.out, 0.022, 0.022, 0.026, 0.031, 2, 16, MAT.metal, brass); plate(dial, box.out, 0.0175, 0.0175, 0.03, 0.0325, 2, 16, MAT.cloth, [0.78, 0.7, 0.52]);
+  plate(dial.clone().setY(dial.y + 0.006 * s), box.out, 0.0014, 0.008, 0.032, 0.0342, 4, 6, MAT.cloth, [0.35, 0.03, 0.02]);
+  const keys = at(-0.66, 0.036, 0.034), side = new Vector3(0, 1, 0).cross(keys.out);
+  const loop: Ring[] = Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2, c = keys.p.clone().addScaledVector(side, Math.sin(a) * 0.022 * s).add(new Vector3(0, Math.cos(a) * 0.022 * s, 0)), way = side.clone().multiplyScalar(Math.cos(a)).add(new Vector3(0, -Math.sin(a), 0)); return { c, q: basis(way, keys.out), rx: 0.0024 * s, rz: 0.0024 * s, v: i }; });
+  g.tube(loop, 6, { mat: MAT.metal, skin, col: flat(brass) });
+  for (const [i, long] of [0.026, 0.034, 0.022].entries()) {
+    const c = keys.p.clone().addScaledVector(side, (i - 1) * 0.013 * s).add(new Vector3(0, (-0.02 - long) * s, 0)), z = 0.002 + i * 0.003, col: RGB = i === 1 ? brass : [0.3, 0.29, 0.27];
+    plate(c, keys.out, 0.003, long, z, z + 0.004, 5, 8, MAT.metal, col); plate(c.clone().add(new Vector3(0, long * s, 0)), keys.out, 0.0085, 0.0085, z, z + 0.004, 2, 10, MAT.metal, col); plate(c.clone().addScaledVector(side, 0.005 * s).add(new Vector3(0, (0.006 - long) * s, 0)), keys.out, 0.006, 0.005, z, z + 0.004, 6, 8, MAT.metal, col);
+  }
+  g.smooth(m);
 }
 
 /** The coat below the belt: simulated, open at the front, left over right. */

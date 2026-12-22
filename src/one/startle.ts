@@ -15,7 +15,7 @@ export interface Place {
   /** the one they talk to */ with?: number; /** how far they can give way, and where to (m): what is behind them is free there */ back?: readonly [x: number, z: number];
   /** they run, this way, and stay where it ends */ leaves?: readonly (readonly [x: number, z: number])[];
 }
-export interface Stands { x: number; z: number; vx: number; vz: number; facing: number; pose: Pose | null; look: Vec | null }
+export interface Stands { x: number; z: number; vx: number; vz: number; facing: number; pose: Pose; look: Vec | null }
 
 export const STARTLE = {
   /** who is nearer than that to where he falls throws up their arms (m) */ near: 9,
@@ -57,7 +57,7 @@ export class Startle {
         if (to && t > go) {
           const gx = to[0] - s.x, gz = to[1] - s.z, off = Math.hypot(gx, gz), last = this.way[i] === p.leaves.length - 1, v = Math.min(STARTLE.runs * (0.86 + 0.24 * hash2(i, 33)), 1 + 6 * (t - go), last ? 0.5 + off * 3 : 9);
           if (off < (last ? 0.05 : 0.3)) this.way[i]++; else { s.vx = (gx / off) * Math.min(v, off / dt); s.vz = (gz / off) * Math.min(v, off / dt); s.x += s.vx * dt; s.z += s.vz * dt; const turn = angDiff(s.facing, Math.atan2(gx, gz)); s.facing += Math.sign(turn) * Math.min(Math.abs(turn), 11 * dt); }
-          s.pose = p.child ? 'child runs' : null; s.look = null; return;
+          s.pose = p.child ? 'child runs' : 'flees'; s.look = null; return;
         }
         s.vx = s.vz = 0; s.look = eyes; const turn = angDiff(s.facing, Math.atan2(him.x - s.x, him.z - s.z)); s.facing += Math.sign(turn) * Math.min(Math.abs(turn), 7 * dt);
         s.pose = to || d < STARTLE.room ? 'startled' : hash2(i, 35) < 0.5 ? 'gasps' : Math.sin(this.t * 0.4 + i) > 0 ? 'stares' : 'fold'; return;

@@ -43,7 +43,7 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
   const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
   const gb = (1 + 0.2 * p.build) * (1 - 0.1 * young - 0.05 * aged), gm = (0.96 + 0.08 * p.muscle) * (1 - 0.06 * young - 0.07 * aged);
   const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s;
-  const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T, chestY = M.hipsY + 0.72 * T;
+  const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T + (p.waist ?? 0), chestY = M.hipsY + 0.72 * T;
   const fem = p.sex;
   // [y, halfWidth, front, back, centreZ, power]
   const st: number[][] = [

@@ -5,7 +5,7 @@ import type { Doll } from '../town/jobs';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields';
+export type Pose = 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -137,9 +137,10 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'hears': tip(d, 'chest', 0.05, 0.15); d.solve(); tip(d, 'neck', 0.04, 0.3); d.solve(); tip(d, 'head', 0.08 + 0.05 * s(t * 1.3), 0.42); d.solve(); roll(d, 'head', 0.12); d.solve(); hand(d, 'L', 0.03, 0.96 * tall, -0.17, 0.7, 1); return;
     // flat out, the head up, the elbows wide
     // flat out: long leaps, the heel behind thrown up, the elbows bent and swung against the legs, the chin up
-    case 'child runs': {
-      const { id } = d.rig, L = d.wp[id.footL], R = d.wp[id.footR], go = Math.max(-1, Math.min(1, (L.z - R.z) / (0.5 * tall))), rest = d.rig.restPos[id.footL].y;
-      const foot = (k: 1 | -1, y: number): readonly [number, number, number, number] => [0.06 * k * tall, 1.3 * Math.max(0, y - rest) + (0.05 + (go * k < 0 ? 0.24 : 0.07) * Math.abs(go)) * tall, (go * k > 0 ? 0.36 : 0.44) * go * k * tall, go * k < 0 ? -1.15 * go * k : -0.25 * go * k], l = foot(1, L.y), r = foot(-1, R.y);
+    // (a grown-up the same way, with less of a leap)
+    case 'flees': case 'child runs': {
+      const { id } = d.rig, L = d.wp[id.footL], R = d.wp[id.footR], go = Math.max(-1, Math.min(1, (L.z - R.z) / (0.5 * tall))), rest = d.rig.restPos[id.footL].y, far = pose === 'flees' ? 0.8 : 1;
+      const foot = (k: 1 | -1, y: number): readonly [number, number, number, number] => [0.06 * k * tall, 1.3 * Math.max(0, y - rest) + (0.05 + (go * k < 0 ? 0.24 : 0.07) * Math.abs(go)) * tall, (go * k > 0 ? 0.36 : 0.44) * far * go * k * tall, go * k < 0 ? -1.15 * go * k : -0.25 * go * k], l = foot(1, L.y), r = foot(-1, R.y);
       d.hips.y += 0.04 * tall * Math.abs(go); d.solve(); feet(d, { L: l, R: r });
       tip(d, 'spine', 0.2, -0.12 * go); d.solve(); tip(d, 'chest', 0.06, -0.16 * go); d.solve(); tip(d, 'neck', -0.16, 0.16 * go); d.solve(); tip(d, 'head', -0.2, 0.12 * go); d.solve();
       d.arm('L', [0.35, -0.8, -0.85 * go - 0.1], [-0.15, 0.25 - 0.45 * go, 0.9]); d.arm('R', [0.35, -0.8, 0.85 * go - 0.1], [-0.15, 0.25 + 0.45 * go, 0.9]); return;

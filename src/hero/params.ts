@@ -42,6 +42,10 @@ export interface BodyParams {
   face: FaceParams;
   /** 0 living (omit) .. 1 dead: the skin goes grey-green, whatever it was (body.ts). */
   pallor?: number;
+  /** Shoulder breadth against what sex, age and muscle make of it (1 when it is left out). */
+  shoulders?: number;
+  /** The waist, and with it the belt, so much higher (m). */
+  waist?: number;
 }
 
 export type Tier = 'hero' | 'heroPhone' | 'npc' | 'npcPhone';
@@ -91,7 +95,7 @@ export function resolveParams(p: Partial<Omit<BodyParams, 'face'>> & { face?: Pa
     skin: p.skin ?? clamp(0.3 + bell(r) * 0.3, 0, 1),
     legRatio: p.legRatio ?? bell(r) * 0.7,
     headScale: p.headScale ?? 1 + bell(r) * 0.03,
-    ...(p.pallor ? { pallor: p.pallor } : {}),
+    ...(p.pallor ? { pallor: p.pallor } : {}), ...(p.shoulders ? { shoulders: p.shoulders } : {}), ...(p.waist ? { waist: p.waist } : {}),
   };
 }
 
