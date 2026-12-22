@@ -33,7 +33,8 @@ Read this first, then your row in
 - Small commits, each one checked. The subject is a plain sentence that starts with a verb
   and ends with the row, or with `(plan)` for the lead's own papers. `ship` adds the
   `Assisted-by` line. No co-author line.
-- No file over 2 MB. Films go up as release files.
+- No file over 2 MB. Films go up as release files, never into the history:
+  `node tools/film.mjs <film.mp4> b10c-tower-falls` prints the address. Anyone can open it.
 - The repository is public. No private names, quotes, addresses or machine paths. Nothing
   made from Epic's person, ever.
 
@@ -41,10 +42,13 @@ Read this first, then your row in
 
 - About a dozen helpers share 18 cores. Run only the tests you need, with
   `--maxWorkers 2`. The whole suite is the green loop's job.
+- To test your files without everybody else's half-done work, name them:
+  `node tools/try.mjs src/a.ts tests/a.test.ts`. It checks types, then the tests you named.
 - Use the port in your brief, and name your browser session after your row, such as
   `nine-dragon-b6`. Close your server and browser when you finish. Touch nobody else's.
-- Do not trust a timing taken while others are working. Timings are taken under the timing
-  lock.
+- Do not trust a timing taken while others are working. Take it under the timing lock:
+  `node tools/timing.mjs -- <command>`. Put `--busy` before the `--` for a long build, test or
+  capture, so that it waits for a timing to end.
 - Scratch files go in your own scratch folder, never in the repository.
 
 ## Code
@@ -66,3 +70,18 @@ lead:
 2. How to check each line of the proof: the exact command or link.
 3. What you measured, with numbers.
 4. What is wrong, missing or guessed. Say it plainly.
+
+## For the lead
+
+- `node tools/green.mjs --watch` checks every new commit on `main`: types, all tests that do not
+  need the old city, and the pages. The publish job runs the types and tests too, and publishes
+  nothing if they fail. Whoever broke it fixes it first.
+- **A look** is one entry in `project/looks.json`, with pictures in `project/looks/`. It shows
+  at [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/). At most three
+  may wait. `ship` wants [OWNER.md](OWNER.md) brought up to date in the same commit.
+- **The owner's page** is [OWNER.md](OWNER.md), shown at
+  [next/owner/](https://raynos.github.io/nine-dragon-clean-room/next/owner/): what works, one
+  link, what is next, what went wrong, under 150 words. It changes there as soon as it is
+  shipped.
+- To add a check for every commit, add a file to `tools/ship/checks/`.
+- `node tools/links.mjs --web` opens every link in the plan and its chapters.
