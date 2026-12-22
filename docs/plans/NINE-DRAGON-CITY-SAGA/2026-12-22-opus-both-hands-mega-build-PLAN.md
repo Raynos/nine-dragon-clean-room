@@ -444,8 +444,8 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
 | B2   | Commit and test tools, looks page | –                 | –    | Done   |
 | B3   | Delete the two older cities       | B1, B6, B12       | –    | Open   |
-| B4a  | Fix the stand-or-fall check       | –                 | –    | Open   |
-| B4b  | Plan file: round, arched, in rock | B4a               | –    | Open   |
+| B4a  | Fix the stand-or-fall check       | –                 | –    | Done   |
+| B4b  | Plan file: round, arched, in rock | B4a               | –    | Done   |
 | B4c  | The zone as data, and its film    | B4d               | –    | Waits  |
 | B4d  | Bring in the skeleton             | B4b, G8           | –    | Waits  |
 | B5   | Air check, by a second agent      | B4b               | –    | Open   |
