@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest';
+import { Shape } from '../../src/look/parts/shape';
+import { SELLS, TRADES, banner, front, lanterns, shopBoard, signShape, signStack } from '../../src/look/doors/fronts';
+import strokes from '../../src/look/parts/neon.json';
+import { LEAST, Rough } from '../../src/look/things/make';
+import { inside } from './inside';
+
+const seeds = Array.from({ length: 30 }, (_, i) => i + 1), make = (seed: number, open: boolean, wide = 3.6, least = 0) => { const s = least ? new Rough(least) : new Shape(), hangs = front(s, { seed, open, wide }); return { s, hangs }; };
+/** does anything stand in the way of a man who walks straight in at x, between the street and .4 m inside? */
+const blocked = (s: Shape, x: number): boolean => { const g = s.build(), at = g.getAttribute('position'), ix = g.index!; for (let i = 0; i < ix.count; i += 3) { const q = [0, 1, 2].map((k) => ix.getX(i + k)), X = q.map((n) => at.getX(n)), Y = q.map((n) => at.getY(n)), Z = q.map((n) => at.getZ(n)); if (Math.max(...X) > x - .3 && Math.min(...X) < x + .3 && Math.max(...Y) > .3 && Math.min(...Y) < 1.7 && Math.max(...Z) > -.4 && Math.min(...Z) < .2) return true; } return false; };
+describe('shop fronts and signs', () => {
+  for (const open of [true, false]) it(`${open ? 'open' : 'shut'}: thirty of them within their cost, facing out, near and far`, () => { for (const seed of seeds) for (const wide of [2.4, 3.6, 5]) { const a = make(seed, open, wide).s, b = make(seed, open, wide, LEAST.far).s; expect(a.triangles, `near ${seed} ${wide}`).toBeLessThan(9000); expect(b.triangles, `far ${seed} ${wide}`).toBeLessThan(700); expect(inside(a), `turned ${seed}`).toBeLessThan(.04); expect(inside(b), `turned far ${seed}`).toBeLessThan(.04); } });
+  it('lights an open front and leaves a shut one dark, near and far', () => { for (const seed of seeds) for (const l of [0, LEAST.far]) { expect(make(seed, true, 3.6, l).s.lamps.length).toBeGreaterThan(0); const c = make(seed, false, 3.6, l); expect(c.s.lamps.length).toBe(0); expect(c.s.panes.length).toBe(0); expect(c.hangs.length).toBe(0); } });
+  it('leaves a way in at one end of an open front, and none in a shut one', () => { for (const seed of seeds) { const o = make(seed, true).s, c = make(seed, false).s, x = 1.8 - .65; expect(blocked(o, x) && blocked(o, -x), `open ${seed}`).toBe(false); expect(blocked(c, x) && blocked(c, -x) && blocked(c, 0), `shut ${seed}`).toBe(true); } });
+  it('has checked words and bent tubes for every trade', () => { for (const t of TRADES) { const k = SELLS[t]; expect(signShape(k.word), 'its board lies').toBeGreaterThan(1.2); expect(signShape(k.upright)).toBeLessThan(1); for (const c of k.neon) expect(Object.keys((strokes as { strokes?: object }).strokes ?? strokes), c).toContain(c); } expect(() => signShape('no such')).toThrow(); });
+  it('gives a painted board the shape its letters were drawn in', () => { for (const t of TRADES) { const s = new Shape(); shopBoard(s, SELLS[t].word, { wide: 3.6, seed: 3 }); const b = s.boards[0]!; expect(b.wide / b.tall).toBeCloseTo(signShape(SELLS[t].word), 2); } });
+  it('hangs cloth and lanterns between their points', () => { const s = new Shape(); lanterns(s, [-2, 3, 0], [2, 3, 0], { seed: 2 }); const b = s.build().boundingBox!; expect(b.min.y).toBeGreaterThan(2); expect(b.max.y).toBeLessThan(3.1); expect(s.triangles).toBeLessThan(3200); const f = new Shape(), g = banner(f, 'tailor', { long: 2, seed: 1 }), q = new Shape(); g.draw(q); expect(q.triangles).toBeGreaterThan(20); expect(signStack(new Shape(), [{ id: 'herbal', tall: 1, wide: .5 }, { id: 'store', tall: .5, wide: .9 }], { seed: 1 })).toBeCloseTo(1.78); });
+});
