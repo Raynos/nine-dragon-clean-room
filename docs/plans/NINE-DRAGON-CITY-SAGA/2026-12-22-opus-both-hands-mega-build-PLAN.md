@@ -724,7 +724,8 @@ every argument.
   stranger plays the sword and climbing test pages without help.
 - **P15, P16** Each lesson beats the attack of Zhen's that it answers. Her point lifts
   before every blow, and nothing makes her step back before the last duel.
-- **P17** Drone, turret and gate in one yard.
+- **P17** Gate, lift and drone in one yard, with foes near and a rifle's lamp on the lock. The
+  turret of the player chapter is left out: no mission, camp or foe has one.
 - **P18** The bot wins least on hard. No two blows kill from full health.
 - **P19a–P19g** Clip test and frame strips for each kind.
 - **P20** No cloth through skin, beside the approved picture.
