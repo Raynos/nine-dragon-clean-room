@@ -359,3 +359,15 @@ tester: 360 MB, one to three minutes for a whole city. It finds the west feet of
 the high bridges as they were in 37b419c1, a third over air. Too near is a foot
 whose slice of rock would need to hold together with more than 0.5 MPa. That
 figure is taken for sound granite, not measured; the head of the file says how.
+
+On every new join: `before=` the last city's JSON gives what is new, worse and
+gone since then. The list "mend before the district opens" follows the
+coordinator's rule: more than a third over air, or more than 1 MPa.
+
+## The rock round the main tower's shaft (`ring.py`)
+
+`cliffs.py` takes each foot as if it stood at a straight cliff. Round a closed
+shaft the rock also holds as a ring. `python ring.py` works out the shaft as a
+body of rotation, once by hand, once firm and once with rock that may yield, and
+gives the same for a straight cliff beside it. `ring.py check` holds it against
+closed solutions.

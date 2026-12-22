@@ -1,6 +1,6 @@
 """Feet on rock that hang over a cliff, or stand too near its edge for what they carry. A count over the whole joined city: no tester, no storm.
 
-    python cliffs.py FOLDER [OUT.json] [storm=RUN]      FOLDER: the joined city's all/, or any folder with pieces.json and ground.py. RUN: a causes.py run of the same city
+    python cliffs.py FOLDER [OUT.json] [storm=RUN] [like=OLDRUN] [before=OLD.json]      FOLDER: the joined city's all/, or any folder with pieces.json and ground.py. RUN: a causes.py run of the same city; OLDRUN: one of the city before, while this one has none
     python cliffs.py check                  the bridges' own example, and made-up feet: well back, flush, a third over, beside a low step, bolted, and an arch
 
 WHY. teststand.py leaves out the rock under the part of a foot that is over air, and then takes the rest as firm. That a rock edge can break away under a load it does not know, so such a foot "stands".
@@ -18,6 +18,7 @@ NOT SEEN: rooms and tunnels under a foot, beams let into the rock, props that le
 import collections, json, math, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
+MUST = 1/3, 1.      # the coordinator's rule: more than this over air, or more MPa than this, has to be mended before the district opens
 SAG, ENOUGH, FAR, N = .6, .5, 12., 9
 OWED = {r'rise\..*\.st_heel\d+': 'cast into a slot in the cliff, 2 m deep and a storey high. What the slot rests on is a sum the stairs helper owes'}      # neither fine nor a fault. Out of here as soon as the drawing says bolts= or cliff=
 SIDE = ('raker', 'anchor', 'truss', 'flight', 'stair', 'ground', 'archfoot')
@@ -51,12 +52,21 @@ def wedge(kN, B, back, cliff, w, phi=45., rho=26., safe=1.5):
     return worst
 
 
+def borne(q, X, Z, bot, by):
+    """which of these points stand on one of the pieces q is drawn on"""
+    m = np.zeros(X.shape, bool)
+    for o in q.get('on') or ():
+        o = by.get(o)
+        if o and o['c'][1]-o['size'][1]/2 < bot < o['c'][1]+o['size'][1]/2+SAG: a = math.radians(o.get('yaw') or 0); c, s = math.cos(a), math.sin(a); dx, dz = X-o['c'][0], Z-o['c'][2]; m |= (abs(dx*c-dz*s) < o['size'][0]/2+.05) & (abs(dx*s+dz*c) < o['size'][2]/2+.05)
+    return m
+
+
 def look(P, height, load, real=None):
-    real = real or {}; out = []; u0 = np.linspace(-.98, .98, N); U, V = (a.ravel() for a in np.meshgrid(u0, u0)); T = np.arange(0, FAR+.01, .25); S = np.linspace(-1, 1, 7)
+    by = {q['id']: q for q in P}; real = real or {}; out = []; u0 = np.linspace(-.98, .98, N); U, V = (a.ravel() for a in np.meshgrid(u0, u0)); T = np.arange(0, FAR+.01, .25); S = np.linspace(-1, 1, 7)
     for q in P:
         on = q.get('on') or []
         if 'rock' not in on or q['kind'] in SIDE or any(q.get(k) for k in ('peg', 'pend', 'seg', 'ends3', 'ends')): continue
-        L, H, D = q['size']; x, y, z = q['c']; a = math.radians(q['yaw']); c, s = math.cos(a), math.sin(a); bot = y-H/2; at = lambda u, v: height(x+u*c+v*s, z-u*s+v*c); drop = bot-at(U*L/2, V*D/2); air = drop > SAG; kn = real[q['id']] if q['id'] in real else load[q['id']]/len(on); best = None; g_ = air.reshape(N, N); ends = g_ if L >= D else g_.T; span = bool(ends[:, 2:-2].mean() > .5 and ends[:, 0].mean() < .5 and ends[:, -1].mean() < .5)
+        L, H, D = q['size']; x, y, z = q['c']; a = math.radians(q['yaw']); c, s = math.cos(a), math.sin(a); bot = y-H/2; at = lambda u, v: height(x+u*c+v*s, z-u*s+v*c); drop = bot-at(U*L/2, V*D/2); air = (drop > SAG) & ~borne(q, x+U*L/2*c+V*D/2*s, z-U*L/2*s+V*D/2*c, bot, by); kn = real[q['id']] if q['id'] in real else load[q['id']]/len(on); best = None; g_ = air.reshape(N, N); ends = g_ if L >= D else g_.T; span = bool(ends[:, 2:-2].mean() > .5 and ends[:, 0].mean() < .5 and ends[:, -1].mean() < .5)
         for w, B, f in ((D, L, lambda t, r: (t, r)), (L, D, lambda t, r: (r, t))):      # the two pairs of sides: w along the edge, B square to it
             for sg in (-1, 1):
                 t, r = (v.ravel() for v in np.meshgrid(sg*(B/2+T), S*w/2, indexing='ij')); d = (bot-at(*f(t, r))).reshape(len(T), len(S)); m = (d > np.maximum(T[:, None], SAG)).any(1)
@@ -77,17 +87,22 @@ def check():
         q = dict(id='foot', kind='foundation', on=['rock'], c=(x, 101., 0.), size=(8., 2., 8.), yaw=0.); r = look([q], hill, dict(foot=kN)); got = (int(r[0]['over'] > .2), r[0]['near']) if r else None; ok = got == want; bad += not ok; print(f'{what}: {say(r[0]) if r else "not listed"}', '' if ok else '  WRONG')
     r = look([dict(id='foot', kind='foundation', on=['rock'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=90., cliff=('W', 1.))], cliff, dict(foot=4000.)); ok = bool(r) and r[0]['bolted'] and r[0]['over'] > .2; bad += not ok; print('the third over again, turned and bolted:', 'bolted' if ok else 'WRONG')
     gap = lambda x, z: np.where(np.abs(np.asarray(x)) < 12, 40., 100.); r = look([dict(id='arch', kind='arch', on=['rock'], c=(0., 101., 0.), size=(34., 2., 4.), yaw=0.)], gap, dict(arch=4000.)); ok = bool(r) and r[0]['span']; bad += not ok; print('an arch from bank to bank:', 'a span' if ok else 'WRONG')
-    heel = dict(id='rise.W1.0.st_heel1', kind='wall', on=['rock'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=0.); r = [look([q], cliff, {heel['id']: 4000.})[0] for q in (heel, dict(heel, bolts=[1]))]; ok = bool(r[0]['owed']) and not r[0]['bolted'] and r[1]['bolted']; bad += not ok; print('a heel in a slot, without and with bolts drawn:', 'owed, then bolted' if ok else 'WRONG'); print(bad, 'wrong'); return bad
+    heel = dict(id='rise.W1.0.st_heel1', kind='wall', on=['rock'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=0.); r = [look([q], cliff, {heel['id']: 4000.})[0] for q in (heel, dict(heel, bolts=[1]))]; ok = bool(r[0]['owed']) and not r[0]['bolted'] and r[1]['bolted']; bad += not ok; print('a heel in a slot, without and with bolts drawn:', 'owed, then bolted' if ok else 'WRONG'); 
+    foot = dict(id='foot', kind='foundation', on=['rock', 'pier'], c=(-1.4, 101., 0.), size=(8., 2., 8.), yaw=0.); r = [look([foot, dict(id='pier', kind='wall', on=['rock'], c=(x, 70., 0.), size=(4., 60., 8.), yaw=0.)], cliff, dict(foot=4000., pier=1.)) for x in (2., 9.)]; ok = not any(q['id'] == 'foot' for q in r[0]) and any(q['id'] == 'foot' and q['over'] > .2 for q in r[1]); bad += not ok; print('a third over, with a pier under that third, then with the pier too far out:', 'not listed, then listed' if ok else 'WRONG'); print(bad, 'wrong'); return bad
 
 
-def main(folder, out=None, storm=None):
+def main(folder, out=None, storm=None, before=None, like=None):
     storm = storm and os.path.abspath(storm)
     folder = os.path.abspath(folder); sys.path.insert(0, folder); from ground import height; P = json.load(open(folder+'/pieces.json')); v = folder+'/../versions.json'; name = json.load(open(v))['id'] if os.path.exists(v) else os.path.basename(folder); 
     if storm and name not in os.path.basename(storm): sys.exit(f'the run {storm} does not hold the id of this city, {name}, in its name')
-    L = look(P, lambda x, z: height(x, z)[0], loads(P), pushed(storm) if storm else None)
-    feet = sum('rock' in (q.get('on') or ()) and q['kind'] not in SIDE and not any(q.get(k) for k in ('peg', 'pend', 'seg', 'ends3', 'ends')) for q in P); print(f'city {name}: {feet} feet and bases on rock looked at, of {len(P)} pieces')
+    L = look(P, lambda x, z: height(x, z)[0], loads(P), pushed(storm) if storm else {i: k for i, k in pushed(like).items() if k > 0} if like else None)
+    feet = sum('rock' in (q.get('on') or ()) and q['kind'] not in SIDE and not any(q.get(k) for k in ('peg', 'pend', 'seg', 'ends3', 'ends')) for q in P); print(f'city {name}: {feet} feet and bases on rock looked at, of {len(P)} pieces'+(f'. Loads of feet with the same name are those of {os.path.basename(os.path.abspath(like))}, so of an older drawing' if like else ''))
     for what, sel in (('OVER, part of it hangs over air', lambda q: not q['bolted'] and q['over'] > 0 and not q['span'] and not q['owed']), ('NEAR, wholly on rock but too near the edge for its load', lambda q: not q['bolted'] and not q['over'] and q['near'] and not q['owed']), ('SPAN, from bank to bank', lambda q: not q['bolted'] and q['span'] and not q['owed']), ('SLOT, a sum is owed', lambda q: not q['bolted'] and bool(q['owed'])), ('BOLTED, only counted', lambda q: q['bolted'])):
         l = [q for q in L if sel(q)]; print(f"\n{what}: {len(l)}, {dict(collections.Counter(q['own'] for q in l))}; more than a third over: {sum(q['over'] > 1/3 for q in l)}"); [print('  ', say(q)) for q in l[:12 if what[0] in 'ON' else 4]]
+    must = [q for q in L if not q['bolted'] and not q['span'] and not q['owed'] and (q['over'] > MUST[0] or q['hold'] > MUST[1])]; print(f'\nMEND BEFORE THE DISTRICT OPENS, more than a third over air or more than {MUST[1]:.0f} MPa: {len(must)}'); [print('  ', say(q)) for q in must]
+    if before:
+        fault = lambda q: not q['bolted'] and not q['span'] and not any(re.fullmatch(r, q['id']) for r in OWED) and (q['over'] > 0 or q['near']); B = json.load(open(before)); old, new = ({q['id']: q for q in l if fault(q)} for l in (B['feet'], L)); fresh = [q for i, q in new.items() if i not in old]; worse = [q for i, q in new.items() if i in old and (q['over'] > old[i]['over']+.05 or q['hold'] > old[i]['hold']+.05)]
+        print(f"\nSINCE {B['city']}: {len(old)} then, {len(new)} now; {sum(i not in new for i in old)} gone, {len(worse)} worse, {len(fresh)} new"); [print('  ', w, say(q)) for w, l in (('NEW', fresh), ('WORSE', worse)) for q in l[:30]]
     if out: json.dump(dict(city=name, feet=L), open(out, 'w'))
 
 
