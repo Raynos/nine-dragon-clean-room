@@ -31,6 +31,7 @@ export interface Card {
   /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
+  /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
 }
 export interface Asked { readonly phone: boolean;
   /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
