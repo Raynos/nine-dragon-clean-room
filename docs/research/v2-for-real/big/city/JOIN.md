@@ -1692,6 +1692,12 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | not run with the new one yet | |
 | the Red Door's | 88% in the wall d.red1.1.0.homesb2, 85% | under, 639264f0 |
 | walls, terrace | allowed there. 0 of 1,083 fell | |
+| the Red Door's | NOT FIRM. Its 0 fallen in five storms | the tester, 22 |
+| terrace, | hangs on the drawing: with three stair | December |
+| d.terrace.top4 | flights 10 cm wider, 4 of its blocks fall, | |
+| | at 1 and at 1.5 times the loads. On this | |
+| | list until the variations are through and | |
+| | it is mended | |
 | the wall by | 0 of 1,127 fell, one storm; 93% in | under, 4aa56712 |
 | the Red Door, | d.redm0.1.2.bracket0, 89% and 87% in the | |
 | mended strips | props d.red1.1.3 and 1.2.5. In the first | |
