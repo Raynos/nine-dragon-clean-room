@@ -31,6 +31,9 @@ import type { Hero } from '../../src/hero/hero';
 import type { Screen, Scenery } from './stage';
 import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
 
+/** a fall off the car is over so far under its roof (m): after not quite two seconds. (The duel puts him back by itself at 16 m, alive: src/duel/beat.ts) */
+const UNDER = 17;
+
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** he walks and looks, and hurts nobody */
 const WALK = new Set(['attack', 'heavy', 'fire', 'aim', 'ultimate', 'sweep', 'rise', 'reversal', 'holster']);
@@ -96,12 +99,15 @@ export class OneGame implements PlayedGame {
   show(name: string, how: string): boolean { const { states } = this.parts; return !!states && states.show(name, how) !== false; }
   wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }
 
+  /** so far under the roof he is gone (m): nobody watches him fall for eight seconds */
+  private falls(): void { const { deck, hero } = this; if (deck && !hero.dead && !hero.grounded && !hero.hook && hero.pos.y < deck.point(0, 0).y - UNDER) hero.die(hero.drop); }
   /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
+    this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
     this.parts.tick?.(M.tick); for (const e of [...this.extras]) e.tick?.(M.tick);
@@ -117,7 +123,7 @@ export class OneGame implements PlayedGame {
     if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over();
     p?.draw?.(dt, k);
-    const given = p?.lens?.(dt) ?? null; this.filmed = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);

@@ -1,7 +1,7 @@
 // Mission 1, One Hand: what the page plays for each of its beats. A beat that its owner has not brought yet is played plainly here, so that the mission
 // goes from its first beat to its last; `PLAIN` names those.
 import { fightOne } from '../../src/duel/beat';
-import { bucket, leaves } from '../../src/one/cabin';
+import { bucket, cabinOf, leaves } from '../../src/one/cabin';
 import { dark, fong, marketOf } from '../../src/one/fong';
 import { car } from './car';
 import { film } from './film';
@@ -43,6 +43,8 @@ export const mission: Mission = {
   dusk: { c1: 0, bucket: 0, hatch: 0.03, three: 0.08, five: 0.22, gap: 0.34, over: 0.44, ten: 0.62, ho: 0.82, c2: 0.86, 'both-hands': 0.88, fight: 0.9, c3: 1 },
   async opened(game) {
     // (bodies take their time to make, the guards' and the film's people's: that is done while the first talk is on, not before the first picture and not in a fight)
+    // (but whoever rides in the cabin is there from its first picture on)
+    if (game.id === 'car') await cabinOf(game);
     if (game.id === 'car') setTimeout(() => { void Promise.resolve((roof as { readies?(game: Game): Promise<void> }).readies?.(game)).catch(() => undefined).then(() => zhenOf(game)); }, 1500); else { game.hat?.(false); if (HERE) await Promise.all([marketOf(game), readies(game)]); }
   },
   before(beat, fresh, drift) {

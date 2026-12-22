@@ -27,7 +27,8 @@ import { City, Visit } from '../../src/zone/visit';
 import { press } from '../../src/core/sheet';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
 import type { Action } from '../../src/core/input';
-import { after, missionOf } from './missions';
+import { alone } from './alone';
+import { after, missionOf, SEEN } from './missions';
 import type { M1Beat } from '../../src/one/m1';
 import { OneGame } from './game';
 import { More } from './more';
@@ -36,10 +37,16 @@ import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
+/** On a phone the picture is burnt out for now (22 December): it says so before anything is loaded, and whoever wants to goes on. Take it out when the light is right there */
+const warned = (): Promise<void> => new Promise((go) => {
+  const at = document.createElement('div'), on = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Play anyway' }); at.id = 'phone';
+  at.append(Object.assign(document.createElement('p'), { textContent: 'Not ready for phones yet. Please play on a computer.' }), on); on.addEventListener('click', () => { at.remove(); go(); }); document.body.append(at);
+});
 async function boot(): Promise<void> {
+  if (coarse) await warned();
   document.body.classList.add('loading');
   const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), screen = await Screen.open(canvas, q), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
-  const mission = await missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1'), next = after(mission.id); shelf?.setItem('mission', mission.id);
+  const mission = await missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1'), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (SEEN.includes(mission.id)) shelf?.setItem('mission', mission.id);
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { void ctx!.resume(); }); }
   if (q.has('new') || q.has('at')) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
@@ -62,8 +69,8 @@ async function boot(): Promise<void> {
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
     const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
-    const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p);
-    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && g.lost ? 'lost' as const : is; } });
+    const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p), left = alone(!!g.deck);
+    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 
@@ -110,8 +117,8 @@ async function boot(): Promise<void> {
     renderInfo(); now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
-    // (a beat may be played behind the black, with a line on it)
-    const line = run.phase === 'on' && p?.black; if (!!line !== behind) { behind = !!line; dark(behind); document.body.classList.toggle('behind', behind && !!p?.stays); }
+    // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
+    const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);

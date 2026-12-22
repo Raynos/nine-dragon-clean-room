@@ -24,3 +24,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #cut { position: fixed; inset: 0; z-index: 31; display: grid; place-items: center; /* (the black itself is #black) */ padding: 0 10vw; text-align: center; text-wrap: balance; font-size: clamp(18px, 2.4vw, 28px); pointer-events: none; }
 #count[hidden], #cut[hidden] { display: none; }
 .behind #end { display: flex; }
+#phone { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; text-wrap: balance; font-size: 19px; background: #07090d; }
+#phone p { margin: 0; } #phone button { min-height: 48px; padding: 8px 22px; font: inherit; color: inherit; background: #12171ce0; border: 1px solid #f0c878; border-radius: 4px; }
