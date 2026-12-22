@@ -5,7 +5,7 @@ import { OneGame } from '../../pages/one/game';
 import type { Screen } from '../../pages/one/stage';
 import type { Free, Host, PlaceParts } from '../../pages/one/types';
 import card from '../../districts/night-market/place.json';
-import type { Finds } from '../zone/finds';
+import { GROUND } from './ground';
 import { dressed } from './dress';
 import { people } from './people';
 import { SPOTS } from './spots';
@@ -17,18 +17,9 @@ async function open(host: Host): Promise<OneGame> {
   game.scene.traverse((o) => { if ((o as THREE.BatchedMesh).isBatchedMesh) (o as THREE.BatchedMesh).perObjectFrustumCulled = false; }); return game;
 }
 
-/** where each lies is a spot of that name (spots.ts) */
-const FINDS: Finds = {
-  views: [{ id: 'rail', name: 'The gorge', from: Math.PI + 0.75, to: Math.PI - 0.6, shows: 30, down: 0.1 }],
-  hidden: [
-    { id: 'wreck', look: 'bundle', paint: 'red', holds: { pockets: 2 } }, { id: 'ice', look: 'sack', holds: { pockets: 2 } }, { id: 'lane', look: 'valise', paint: 'green', holds: { pockets: 3 } },
-    { id: 'shops', look: 'parcels', holds: { pockets: 2 } }, { id: 'passage', look: 'chest', paint: 'red', holds: { pockets: 4 } },
-  ],
-};
 export const free: Free = {
   place: 'market', mark: SPOTS.in, open, spot: (name) => SPOTS[name] ?? null,
   sounds: card.sounds,
-  // (its own gangs are for levels 19 and 20 and come later: until then nobody fights here)
-  ground: { id: 'night-market', name: 'Night Market', levels: [1, 3], camps: [], jobs: [], rares: [], spots: SPOTS, ways: card.ways, finds: FINDS },
+  ground: GROUND,
   async opens(game) { game.armed = false; game.extras.add(await people(game)); },
 };

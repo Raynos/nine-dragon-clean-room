@@ -127,13 +127,13 @@ const GREENS = 4, FISH = 5;
 /** the cloths over the northern stalls: where, and which. The lens stays out from under them */
 const AWNINGS = [[-3.45, 'teal'], [2.35, 'red'], [6.7, 'rose'], [11.6, 'red']] as const;
 export const market = (): MarketPlace => atOnce(building());
-/** the same, some of it in every picture: while Ho talks, the market is made */
-export const marketBetween = (): Promise<MarketPlace> => between(building());
-function* building(): Generator<undefined, MarketPlace> {
+/** The same, some of it in every picture: while Ho talks, the market is made. `stair`: false where the city has a stair of its own behind the east wall */
+export const marketBetween = (stair = true): Promise<MarketPlace> => between(building(stair));
+function* building(stair = true): Generator<undefined, MarketPlace> {
   const goods = new Kept(), awnings = new Kept(), states = new States([goods, awnings]), sharing = (walls?: Shape): Block => Object.assign(new Block(), { goods, awnings }, walls ? { walls } : {}), b = sharing(), s = b.walls, wet = new Shape(), far = new Shape(), { pieces, solids } = dress(PLAN, { piece: 40 });
   // the walls and shops. (What the kit would put on the ground before them stands where the market has its own things)
   for (const p of pieces) { p.hung = p.hung.filter((q) => q.part !== 'stall'); build(p, b, wet); yield; }
-  hall(s, wet, b); stairs(s); outside(far); yield;
+  hall(s, wet, b); if (stair) stairs(s); outside(far); yield;
   for (const [x, z, turn, deep, seed] of [[ROOM.x0, 10, 90, 9, 4], [ROOM.x0, 0, 90, 11, 7], [ROOM.x1, 10, -90, 9, 10], [ROOM.x1, 0, -90, STAIR.x0 - ROOM.x1, 1]] as const) s.at([x, 0, z], turn, () => doorway(s, deep, seed)); yield;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
 

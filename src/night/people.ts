@@ -9,6 +9,7 @@ import { SHOPS, SKY } from '../crowd/sky';
 import { Things, type Thing } from '../crowd/things';
 import { CrowdView, type Live } from '../crowd/view';
 import { HER, nightDye, nightRoster } from '../crowd/wardrobe';
+import { POST } from '../look/market/market';
 import { MARKET } from '../one/crowds';
 import { FONG } from '../one/folk';
 import { Standing, headed } from '../one/standing';
@@ -20,16 +21,18 @@ import { Walker, type Way } from './walk';
 
 const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'], S = 0, N = Math.PI, E = Math.PI / 2, W = -Math.PI / 2;
 /** Who stood in the aisle ran from it in mission 1; here nobody stands in the way, and a trader sells what one can wear */
-const STAND = [...MARKET.filter((p) => !p.leaves && !(p.holds && p.x > 12)), { x: -3.5, z: 3.3, face: N },
+const STAND = [...MARKET.filter((p) => !p.leaves && !(p.holds && p.x > 12) && !(p.x > 9.5 && p.x < 10.5 && p.z > 4)), { x: -3.5, z: 3.3, face: N },
+  // she ladles the noodles out, behind her cart. (Where the mother and her child stood in mission 1, he stands and eats)
+  { x: 9.35, z: 6.5, face: N },
   // behind the southern stalls, and who buys there
-  { x: 0.1, z: 3.25, face: N, holds: true }, { x: 3, z: 3.25, face: N, holds: true }, { x: 9.5, z: 3.25, face: N, holds: true }, { x: 2.5, z: 1.4, face: S }, { x: 12.8, z: 1.35, face: S },
+  { x: 0.1, z: 3.25, face: N, holds: true }, { x: 3, z: 3.25, face: N, holds: true }, { x: 10.4, z: 3.2, face: N, holds: true }, { x: 2.5, z: 1.4, face: S }, { x: 12.8, z: 1.35, face: S },
   // before the goldfish, the kites, the masks and the shadow play
   { x: -9.3, z: 9.5, face: N, child: true }, { x: -10.4, z: -0.35, face: N }, { x: 17.6, z: 9.2, face: N }, { x: 18.6, z: 10.75, face: S },
 ];
 /** the ways through: the aisle, before the shops, the lane between them, the passages. Free of the stalls, the pillars and what stands about */
 export const WAYS: readonly (Way & { holds?: readonly Thing[] })[] = [
   { stops: [[-14.6, 0.5, 5, W], [-5.6, 0.4], [-3.4, -1.9, 5, N], [5.1, -1.7], [9.2, -2.3, 7, N]], rests: 'fold' },
-  { stops: [[9.3, 1.1, 6, S], [7.2, 0.7], [6.1, 3.2], [8.9, 4.2, 8, S], [13.2, 4.6], [13.3, 8.6], [15.6, 10], [21.4, 10, 6, E]], rests: 'hip' },
+  { stops: [[9.3, 1.1, 6, S], [7.2, 0.7], [6.1, 3.2], [7.5, 4.4, 8, S], [9.3, 3.7], [13.2, 4], [13.3, 8.6], [15.6, 10], [21.4, 10, 6, E]], rests: 'hip' },
   { stops: [[-12.6, 10.4, 5, W], [-5.4, 10.3], [-3.6, 8.6], [-3.4, 4.3], [0.2, 4.6, 8, S], [2.6, 4.2], [5.9, 3.4], [6.2, 0.6], [1.2, 0.2, 5, S]], rests: 'behind' },
   { stops: [[-13.8, 0.6, 4, W], [-5.4, 0.6], [4.4, -0.3], [8.4, 0.4, 5, E]], holds: ['pack'], pace: 1.2, rests: 'strap' },
   { stops: [[21, 9.9, 5, E], [15.8, 9.9], [13.25, 8.4], [13.1, 4], [10.9, 3.6], [6.3, 2.9], [5.9, -0.9], [2.9, -2.3, 7, N], [-2.6, -2.2, 5, N]], holds: ['bag'], rests: 'bag' },
@@ -38,7 +41,7 @@ export const WAYS: readonly (Way & { holds?: readonly Thing[] })[] = [
 ];
 /** who sits and eats, on the stools before the dumplings (look/catalogue/market-props.ts, STANDS); and who eats standing */
 export const EATS: readonly { at: readonly [number, number]; face: number; seat?: number; pose: Pose; holds: readonly Thing[] }[] = [
-  { at: [10.9, 5.1], face: 0.35, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [11.75, 5.25], face: -0.4, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [8.3, 5.5], face: 0.5, pose: 'eat', holds: ['bowl', 'sticks'] },
+  { at: [10.9, 5.1], face: 0.35, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [11.75, 5.25], face: -0.4, seat: 0.45, pose: 'eat', holds: ['bowl', 'sticks'] }, { at: [12.75, 5.35], face: -0.6, pose: 'eat', holds: ['bowl', 'sticks'] },
 ];
 
 class One implements Live {
@@ -48,29 +51,32 @@ class One implements Live {
 /** he is looked at by whoever he comes so near to (m), for a while, now and then */
 const NOTICED = 2.4;
 
-export async function people(game: Game): Promise<Extra> {
+/** `at`: where the hall's zero lies, if not at 0. Who goes where is reckoned in the hall's own metres, and only what is drawn stands in the city's */
+export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promise<Extra> {
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(64), layer: 1 });
   // (the numbers they go by in MARKET change when some are left out)
   const place = new Map(STAND.map((p, i) => [MARKET.indexOf(p as (typeof MARKET)[number]), i])), calm = new Startle(STAND.map((p) => ({ ...p, with: p.with === undefined ? undefined : place.get(p.with), pulls: p.pulls === undefined ? undefined : place.get(p.pulls) })));
   const stand = STAND.map((p, i) => new One(`night/${i}`, 830 + i * 11, p.pulls === undefined ? VOICES[i % VOICES.length] : 'shop', p.child));
   const goes = WAYS.map((way, i) => new Walker(way, 1210 + i * 17)), walk = WAYS.map((_, i) => new One(`night/goes/${i}`, 1210 + i * 17, VOICES[(i * 3 + 1) % VOICES.length]));
-  const eat = EATS.map((e, i) => { const o = new One(`night/eats/${i}`, 1400 + i * 13, VOICES[(i * 2 + 3) % VOICES.length]); Object.assign(o.pos, { x: e.at[0], z: e.at[1] }); o.facing = e.face; o.pose = e.pose; o.holds = e.holds; o.seat = e.seat; if (e.seat) o.job = 'sit'; return o; });
-  const all = [...stand, ...walk, ...eat], { lamp } = game.marks; await view.make();
-  const fong = new Standing(game.scene, FONG, { x: lamp.at.x, z: lamp.at.z, y: 0, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong'); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - lamp.at.x, pos.z - lamp.at.z) < 6 ? pos : null; };
+  const eat = EATS.map((e, i) => { const o = new One(`night/eats/${i}`, 1400 + i * 13, VOICES[(i * 2 + 3) % VOICES.length]); Object.assign(o.pos, { x: at.x + e.at[0], y: at.y, z: at.z + e.at[1] }); o.facing = e.face; o.pose = e.pose; o.holds = e.holds; o.seat = e.seat; if (e.seat) o.job = 'sit'; return o; });
+  /** they serve: noodles out of the pot, tea by the bowl */ const serves = new Map(([[9.35, 6.5, 'pot', ['pan', 'ladle']], [5.55, 8.9, 'bowl', ['bowl']]] as const).map(([x, z, pose, holds]) => [STAND.findIndex((q) => q.x === x && q.z === z), { pose, holds }]));
+  for (const [i, { holds }] of serves) stand[i].holds = holds;
+  const all = [...stand, ...walk, ...eat], lamp = { x: POST.x - 0.75, z: POST.z + 0.35 }, eats = EATS.map((e) => ({ x: e.at[0], z: e.at[1] })); for (const p of [...stand, ...walk]) p.pos.y = at.y; await view.make();
+  const fong = new Standing(game.scene, FONG, { x: at.x + lamp.x, z: at.z + lamp.z, y: at.y, facing: W }, { parts: await partsOf(FONG, 'npc', true) }); await headed(fong.body, 'mrs-fong'); game.light.edge?.on(fong.body.group); fong.looks = () => { const { pos } = game.hero; return Math.hypot(pos.x - at.x - lamp.x, pos.y - at.y, pos.z - at.z - lamp.z) < 6 ? pos : null; };
   let clock = 0;
   const step = (dt: number): void => {
-    clock += dt; const { pos: him } = game.hero, eyes = { x: him.x, y: him.y + 1.5, z: him.z }; calm.tick(dt, him); calm.t = -1;
-    stand.forEach((p, i) => { const s = calm.people[i]; p.pos.x = s.x; p.pos.z = s.z; p.facing = s.facing; p.pose = talks(i, clock) ?? s.pose; });
-    const others = [...stand.map((p) => p.pos), ...eat.map((p) => p.pos), ...goes, lamp.at];
-    goes.forEach((g, i) => { g.tick(dt, others, him); const p = walk[i]; p.pos.x = g.x; p.pos.z = g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; });
-    for (const p of all) p.look = Math.hypot(p.pos.x - him.x, p.pos.z - him.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
+    clock += dt; const { pos } = game.hero, him = { x: pos.x - at.x, y: pos.y - at.y, z: pos.z - at.z }, eyes = { x: pos.x, y: pos.y + 1.5, z: pos.z }; calm.tick(dt, him); calm.t = -1;
+    stand.forEach((p, i) => { const s = calm.people[i]; p.pos.x = at.x + s.x; p.pos.z = at.z + s.z; p.facing = s.facing; p.pose = serves.get(i)?.pose ?? talks(i, clock) ?? s.pose; });
+    const others = [...calm.people, ...eats, ...goes, lamp];
+    goes.forEach((g, i) => { g.tick(dt, others, him); const p = walk[i]; p.pos.x = at.x + g.x; p.pos.z = at.z + g.z; p.vel.x = g.vx; p.vel.z = g.vz; p.facing = g.facing; const goesOn = Math.hypot(g.vx, g.vz) > 0.15; p.doing = goesOn ? 'walk' : 'stand'; p.holds = WAYS[i].holds ?? []; p.pose = goesOn ? (p.holds.includes('pack') ? 'strap' : p.holds.includes('bag') ? 'bag' : null) : WAYS[i].rests ?? 'fold'; });
+    for (const p of all) p.look = Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z) < NOTICED && Math.sin(clock * 0.5 + p.who.seed) > -0.2 ? eyes : null;
     fong.tick(dt);
   };
   /** two who stand together have the word by turns */
   const talks = (i: number, t: number): Pose | null => { const w = calm.places[i].with; return w === undefined ? null : Math.floor(t / (4.5 + 2 * hash2(Math.min(i, w), 41)) + (i < w ? 0 : 1)) % 2 ? 'talk' : 'listen'; };
   step(0.001);
   return {
-    tick: step, nearest: () => { const { pos } = game.hero; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - pos.x, p.pos.z - pos.z)); return d; },
+    tick: step, nearest: () => { const { pos } = game.hero; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z)); return d; },
     draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); fong.draw(dt); },
     stop() { game.scene.remove(view.group); fong.stop(); },
   };

@@ -1,5 +1,7 @@
 // What the night market has besides mission 1's hall: a trader's table by the way in, a corner to play in and a quiet walk along the light well, both
 // passages with their shops, and one gap in the northern row from which one looks out over the gorge. Only the stall he fell through is still a heap.
+import { passages } from './passages';
+import { stairHouse } from './stair-house';
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
@@ -9,12 +11,13 @@ import { openNightMarket, type NightMarketName } from '../look/catalogue/night-m
 import { LAID, STANDS, marketProps } from '../look/catalogue/market-props';
 import { Green } from '../look/green/green';
 import { Block, type Ask, type PartName } from '../look/kit/block';
-import { TABLE } from '../look/market/hall';
+import { PILLARS, TABLE } from '../look/market/hall';
+import { dice } from '../look/stand/street';
 import { marketBetween } from '../look/market/market';
 import type { NightMarket } from '../look/market/place';
 import { printed, type PrintName } from '../look/market/prints';
 import { uniform } from '../look/tsl';
-import type { Lamp, V3 } from '../look/parts/shape';
+import type { Lamp, Shape, V3 } from '../look/parts/shape';
 
 /** by their numbers in the hall's list, from 1: the heap under the sign; the gap to look out of; the trader's place */
 export const HEAP = 1, GAP = 8, TRADER = 9;
@@ -23,6 +26,8 @@ const IRON = { scan: 'plain', tint: [0.03, 0.032, 0.035], wet: 0.8 } as const;
 
 /** out of the art branch: what stands along the quiet walk and in the passages. `turn` 0 looks south, 90 east */
 const THINGS: readonly { name: LaneName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
+  // on the pillars
+  { name: 'meter', at: [5.14, 1.45, 4.75], turn: 90 }, { name: 'letter-boxes', at: [3.86, 1.35, 5.05], turn: -90 }, { name: 'meter', at: [3.86, 1.5, -4.8], turn: -90 },
   // the walk along the light well, its things against the shops' backs
   { name: 'altar', at: [1.5, 0, 13.36], turn: 0, solid: [0.32, 0.9, 0.21] }, { name: 'kumquat-pot', at: [0.75, 0, 13.5], turn: 20, solid: [0.3, 1, 0.3] }, { name: 'kumquat-pot', at: [2.2, 0, 13.5], turn: 200, solid: [0.3, 1, 0.3] },
   { name: 'bicycle', at: [8.1, 0, 13.45], turn: 4, solid: [0.9, 1, 0.2] }, { name: 'letter-boxes', at: [10.2, 1.25, 13.12], turn: 0 }, { name: 'meter', at: [11.2, 1.5, 13.12], turn: 0 }, { name: 'freight-crate', at: [12, 0, 13.45], turn: 6, solid: [0.35, 0.8, 0.24] }, { name: 'jar-crate', at: [12, 0.41, 13.45], turn: -8 },
@@ -44,7 +49,7 @@ const SHOWS: readonly { name: NightMarketName; at: V3; turn: number; paint?: str
 /** the light of what glows, on the floor and the walls round it. (Hung high: lower, each stood as a star in the shop's pane at the end) */
 const GLOWS: readonly Lamp[] = [
   { at: [-6.2, 2.2, 0.9], colour: [1, 0.2, 0.22], power: 40, reach: 7, kind: 'sign' }, { at: [-9.9, 2.5, 0.2], colour: WARM, power: 95, reach: 8, kind: 'lamp' }, { at: [-7.2, 1.6, 10.7], colour: [1, 0.5, 0.2], power: 60, reach: 7, kind: 'lamp' }, { at: [-9.6, 3, 9.6], colour: [0.5, 0.9, 1], power: 60, reach: 7, kind: 'lamp' },
-  { at: [17.9, 3, 9.9], colour: WARM, power: 95, reach: 8, kind: 'lamp' }, { at: [18.2, 1.2, 10.8], colour: [1, 0.72, 0.4], power: 35, reach: 5, kind: 'lamp' }, { at: [20.6, 3, 10.3], colour: WARM, power: 60, reach: 6, kind: 'lamp' }, { at: [-1.2, 1.4, 14.1], colour: [1, 0.5, 0.2], power: 18, reach: 5, kind: 'lamp' },
+  { at: [17.9, 3, 9.9], colour: WARM, power: 95, reach: 8, kind: 'lamp' }, { at: [20.6, 3, 10.3], colour: WARM, power: 42, reach: 6, kind: 'lamp' }, { at: [-1.2, 1.4, 14.1], colour: [1, 0.5, 0.2], power: 18, reach: 5, kind: 'lamp' },
 ];
 /** the trader's table, seen from the aisle: x along it to his left, z towards the buyer from its back */
 const WARES: readonly { name: LaidPiece['name']; at: readonly [x: number, y: number, z: number]; turn: number; paint?: string }[] = [
@@ -53,17 +58,34 @@ const WARES: readonly { name: LaidPiece['name']; at: readonly [x: number, y: num
 ];
 /** painted boards: on the red ones over the passages' shops, and by the corner where they play */
 const BOARDS: readonly { name: PrintName; at: V3; turn: number; big?: number }[] = [
+  { name: 'tea', at: [4.5, 2.5, 5.645], turn: 0, big: 1.3 }, { name: 'buns', at: [4.5, 2.65, 4.355], turn: 180, big: 1.4 }, { name: 'noodles', at: [5.145, 2.75, 5.1], turn: 90, big: 1.2 },
   { name: 'buns', at: [22.7, 2.36, 11.45], turn: -90 }, { name: 'tea', at: [-13.7, 2.3, 11.35], turn: 90 }, { name: 'noodles', at: [-15.7, 1.9, 1.5], turn: 90, big: 1.2 }, { name: 'knives', at: [-6.4, 1.75, -1.68], turn: 0 }, { name: 'snacks', at: [-2.12, 2.1, 12.6], turn: -90 }, { name: 'fish', at: [15.4, 1.9, 11.68], turn: 180 },
 ];
 
+/** the noodle cart stands further out than in mission 1, so that somebody can stand behind it, and no stool where he eats; before the fish tank one with nothing on it, for the errand */
+export const HERE = [...STANDS.filter((q) => !(q.name === 'stool' && q.at[0] === 9.75) && !(q.name === 'folding-chair' && q.at[0] === 5.1)), { name: 'stool', at: [3.2, 0, 6.42], turn: 10, paint: 'green' } as (typeof STANDS)[number]].map((q) => (q.name === 'noodle-cart' || q.name === 'soup-boiler' ? { ...q, at: [q.at[0], q.at[1], q.at[2] - 0.65] as const } : q));
 const box = (x: number, z: number, hx: number, high: number, hz: number, y = 0): Solid => ({ tone: 'wall', x, y: y + high / 2, z, hx, hy: high / 2, hz });
 
-export async function dressed(): Promise<NightMarket> {
-  const m = await marketBetween(), { look, states, ground, solids, lamps } = m, b = Object.assign(new Block(), { goods: look.goods, awnings: look.awnings, leaves: look.green, washing: look.cloth }), s = b.walls;
+/** The great pillars, as high as a hand reaches: bills over bills, a cable down to its box, and a lamp on an arm */
+function pillars(s: Shape): void {
+  for (const [i, [x, z]] of PILLARS.slice(0, 2).entries()) for (const turn of [0, 90, 180, 270]) { const r = dice(40 + i * 10 + turn); s.at([x, 0, z], turn, () => {
+    for (let k = 0; k < 6; k++) s.bill(Math.floor(r() * 12), [(r() - 0.5) * 0.75, 1.35 + r() * 0.75, 0.634 + k * 0.0015], 0.32 + r() * 0.2);
+    if (turn === 90 || turn === 270) { s.tube([[0.42, 3.9, 0.65], [0.42, 1.9, 0.65]], 0.014, IRON, 5); s.tube([[0, 3.35, 0.63], [0, 3.5, 0.85], [0, 3.42, 1.1], [0, 3.3, 1.12]], 0.016, IRON, 6); s.box([-0.15, 3.18, 0.98], [0.15, 3.3, 1.26], { scan: 'plain', tint: [0.03, 0.1, 0.07], wet: 0.9 }, { bevel: 0.03 }); s.box([-0.05, 3.12, 1.07], [0.05, 3.18, 1.17], { scan: 'plain', tint: [1, 0.74, 0.42], glow: 0.8 }); s.lamp({ at: [0, 2.95, 1.12], colour: WARM, power: 26, reach: 6, kind: 'lamp' }); }
+  }); }
+}
+
+/** `city`: in the great city, where the hall has the city over it: no slab of its own under the square's opening */
+export async function dressed(city = false): Promise<NightMarket> {
+  const m = await marketBetween(!city), { look, states, ground, solids, lamps } = m, b = Object.assign(new Block(), { goods: look.goods, awnings: look.awnings, leaves: look.green, washing: look.cloth }), s = b.walls;
   const put = (part: PartName, x: number, z: number, turn = 0, o: Partial<Ask> = {}, y = 0): void => b.draw(part, [x, y, z], turn, { seed: Math.round(Math.abs(x * 31 + z * 57)) + 1, ...o });
+  if (city) {
+    // no slab over it, and nothing round the stair: there the city's own floors bear him. Its towers stand outside, so the painted ones go
+    for (const all of [ground.solids, solids] as { x: number; y: number; z: number; hx: number }[][]) all.splice(0, Infinity, ...all.filter((q) => !(q.y > 20 && q.hx > 5) && !(q.x > 15 && Math.abs(q.z) < 5)));
+    delete (look.shapes as Record<string, unknown>).far; lamps.splice(0, Infinity, ...lamps.filter((l) => Math.hypot(l.at[0] - 4.5, l.at[2] - 4) < 40));
+  }
   // the stalls are whole again, but for the heap; two are gone altogether
   for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
-  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); m.grille(true, true);
+  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); m.grille(!city, true); if (city) stairHouse(s);
   // the trader's table: its back is on the south side
   const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2; put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
   // the corner to play in: a wire over the table; and lamps on brackets along the walk, for whoever goes there
@@ -72,18 +94,22 @@ export async function dressed(): Promise<NightMarket> {
   // (the lamp by the western passage burns the white tiles beside it out, seen from this darker side)
   for (const [i, l] of lamps.entries()) if (Math.hypot(l.at[0] + 3.5, l.at[2] - 10.6) < 0.3) lamps[i] = { ...l, power: l.power * 0.35 };
   for (const [x, z, t] of [[13.55, 12.4, 90]] as const) put('crates', x, z, t);
+  passages(b); pillars(s);
   (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps, ...GLOWS);
 
-  // (the lens stays out from between the cloths on their line in the lane, and out of the trader's wares)
-  m.lens.push(box(4.5, 9.2, 1.9, 2, 0.1, 1.1));
+  // Where the lens may not go: between the cloths on their line in the lane, under the two striped roofs, behind the noodle sign on the pillar and what hangs over the cakes, and through the grille
+  m.lens.push(box(4.5, 9.2, 1.9, 2, 0.1, 1.1), box(12.6, 5, 1.35, 1.1, 1.9, 2.2), box(-3.6, 5, 1.35, 1.1, 1.9, 2.2), box(5.92, 5, 0.8, 2.25, 0.18, 3.25), box(7.87, 5.97, 1.2, 0.27, 0.3, 2.43), box(7.7, 6.03, 0.7, 0.6, 0.28, 3.6));
+  if (!city) m.lens.push(Object.assign(box(14.35, 0, 0.06, 4.6, 1.75), { fixed: true }));
 
   const lane = await openLane(), g = new Green();
   for (const { name, at, turn, paint, solid } of THINGS) { g.at(at, turn, () => lane.put(g, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) ground.solids.push({ ...box(at[0], at[2], solid[0], solid[1], solid[2], at[1]) }); }
   const night = await openNightMarket(), n = new Green();
   for (const { name, at, turn, paint, solid } of SHOWS) { n.at(at, turn, () => night.put(n, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) ground.solids.push(box(at[0], at[2], ...solid)); }
   const wares = await layLuggage(WARES.map(({ at: [x, y, z], turn, ...w }) => ({ ...w, at: [his.x - x, 0.75 + y, back - z] as V3, turn: turn + 180 })));
-  const prints = [...m.prints, ...BOARDS.map(({ name, at, turn, big = 1 }) => ({ name, at: new THREE.Matrix4().makeRotationY(turn * RAD).scale(new THREE.Vector3(big, big, big)).setPosition(...at) }))];
-  const power = uniform(1), [signs, props] = await Promise.all([printed(prints, power), marketProps(STANDS, LAID)]); states.takes(props.kept);
+  // (the board on the lamp post hangs free: from behind it was its own mirror image)
+  const backs = m.prints.filter((q) => q.name === 'hour').map((q) => ({ ...q, at: q.at.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.03)).multiply(new THREE.Matrix4().makeRotationY(Math.PI)) }));
+  const prints = [...m.prints, ...backs, ...BOARDS.map(({ name, at, turn, big = 1 }) => ({ name, at: new THREE.Matrix4().makeRotationY(turn * RAD).scale(new THREE.Vector3(big, big, big)).setPosition(...at) }))];
+  const power = uniform(1), [signs, props] = await Promise.all([printed(prints, power), marketProps(HERE, LAID)]); states.takes(props.kept);
   ground.solids.push(...props.solids.map(({ yaw, ...q }): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))); solids.push(...props.solids);
   const things: THREE.Object3D[] = [signs, props.mesh, lane.mesh(g), night.mesh(n), wares.mesh];
   return Object.assign(m, { things, draw(_dt: number, light: { readonly lit?: number }) { power.value = light.lit ?? 1; } });
