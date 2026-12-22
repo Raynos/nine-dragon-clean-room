@@ -157,6 +157,16 @@ describe('ship', () => {
     expect(git(here, 'status', '--short')).toBe('');
   });
 
+  it('does not wait for a timing that is running', async () => {
+    const timing = spawn(process.execPath, [join(TOOLS, 'timing.mjs'), '--', process.execPath, '-e', 'console.log("on"); setTimeout(() => {}, 600000)'], { cwd: here, detached: true });
+    await new Promise((done) => timing.stdout.once('data', done));
+    put('src/mine.ts', 'export const mine = 1;\n');
+    const args = [join(TOOLS, 'ship.mjs'), '-m', 'Add mine (B2)', '--', 'src/mine.ts'];
+    const done = spawnSync(process.execPath, args, { cwd: here, encoding: 'utf8', timeout: 90_000 });
+    process.kill(-timing.pid!);
+    expect(done).toMatchObject({ status: 0, stdout: expect.stringContaining('Pushed as') });
+  });
+
   it('gives up when the server keeps saying no, and leaves everything as it was', () => {
     beforePush(`echo try >> "${home}/tries"; exit 1`);
     put('mine.txt', 'mine\n');

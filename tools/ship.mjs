@@ -13,7 +13,6 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { quiet } from './ship/quiet.mjs';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
 import { Refused, buildTree, changes, git, heldFiles, named, publish, readBlob, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
 
@@ -74,7 +73,8 @@ async function ship() {
       const mine = new Set(changes(base, tree).map(({ path }) => path));
       for (const path of files.filter((name) => !mine.has(name))) say(`${path}: already on main as it is.`);
       if (!mine.size) { say('Nothing to commit.'); return; }
-      await quiet(() => check(base, tree, text), say);
+      // This does not wait for the timing lock: everybody would wait with it, for a few seconds' work.
+      await check(base, tree, text);
       if (values['dry-run']) { say(`Every check passed for ${[...mine].join(', ')}. Nothing was committed.`); return; }
       const { commit, why, moved } = publish(base, tree, text, snaps, (hash) => {
         landed = hash.slice(0, 8);
