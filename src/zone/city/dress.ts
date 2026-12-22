@@ -57,9 +57,20 @@ export class Dress {
   private readonly borrowed = new Set<THREE.Material & { lightsNode?: unknown }>();
   private borrows(m: THREE.Material & { isMeshStandardNodeMaterial?: boolean; lightsNode?: unknown }): void { if (!m.isMeshStandardNodeMaterial || m.lightsNode) return; this.lit(m); m.needsUpdate = true; this.borrowed.add(m); }
 
+  /** Whoever comes into the city stands in the districts' lamps like the walls round him: the hero, the people, who fights, what they carry and what lies about. They all
+   *  go straight into its scene, where those lamps are not. `settled` is said once, before the first of them: what is there by then is the plain city's. They are looked
+   *  through before every picture, so that nobody is drawn without first (a material that changes its light afterwards is built anew, which one sees as a hitch) */
+  private readonly plain = new WeakSet<THREE.Material>(); private guests = false; private readonly looked = new WeakSet<THREE.Material>();
+  settled(): void { this.city.scene.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.plain.add(m); }); this.guests = true; }
+  private greets(o: THREE.Object3D): void {
+    const by = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+    if (by) for (const m of Array.isArray(by) ? by : [by]) if (!this.looked.has(m)) { this.looked.add(m); if (!this.plain.has(m)) this.borrows(m); }
+    for (const c of o.children) this.greets(c);
+  }
+
   /** once a frame, before it is drawn */
   draw(eye: THREE.Vector3, dt: number): void {
-    this.seconds += dt;
+    this.seconds += dt; if (this.guests) for (const o of this.city.scene.children) this.greets(o);
     for (const card of this.cards) {
       const is = this.all.get(card.id), d = away(eye, card.box);
       if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); } }
