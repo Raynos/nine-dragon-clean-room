@@ -825,7 +825,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z1   | Levels, pay and the gear cap      | –                 | –    | Done   |
 | Z2   | Quests that turn on a choice      | –                 | –    | Done   |
 | Z3   | Three saves and a clock           | –                 | –    | Done   |
-| Z4   | Nine kinds of foe, levels 1 to 6  | –                 | 10   | Open   |
+| Z4   | Nine kinds of foe, levels 1 to 6  | –                 | 10   | Built  |
 | Z5   | The stair street, 15 minutes      | Z2, Z4, B7, B17   | 10   | Waits  |
 | Z6   | A share as data; refuses gaps     | Z2                | –    | Done   |
 | Z7   | Red Door in grey, steps a to d    | Z1, Z5–Z6, B20    | 13   | Waits  |
