@@ -30,7 +30,7 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
     // the scale, where the day's loads are weighed: one reads the beam, one waits for his money
     stand('weigher', -3.9, -7.1, ROCK, 'tells', 'vendor'), stand('weighed', -2.7, -6.9, ROCK + 40, 'hears', 'customer', PORTER),
     // the hoist: they take a net off when it rests at the bottom (6 s, moving.ts)
-    stand('hoist-1', HOIST.s - 1.75, HOIST.q + 3.5, NORTH, 'up', 'vendor', PORTER), stand('hoist-2', HOIST.s + 1.65, HOIST.q + 3.6, SOUTH, 'up', 'vendor', PORTER),
+    stand('hoist-1', HOIST.s - 1.75, HOIST.q + 3.5, NORTH, 'up', 'vendor', PORTER), stand('hoist-2', HOIST.s + 1.65, HOIST.q + 3.6, SOUTH, 'crate', 'vendor', PORTER),
     ...near.slice(0, 5).flatMap((r) => [seller(r), buyer(r)]), yard[0]!, yard[1]!, yard[4]!,
     stand('yard-buys-1', -12.3, -4.5, ROCK, 'over', 'customer'), stand('yard-buys-2', -8.4, -4.5, ROCK, 'haggles', 'customer'), stand('yard-buys-3', 8.4, -4.4, ROCK, 'over', 'customer'),
     // tea at the table before the noodle shop (hands.ts)
