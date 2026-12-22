@@ -49,7 +49,7 @@ export function git(args, options = {}) {
 const ok = (args) => run(args).status === 0;
 export const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-const own = resolve(root, git(['rev-parse', '--git-common-dir']), 'ship');
+export const own = resolve(root, git(['rev-parse', '--git-common-dir']), 'ship');
 mkdirSync(own, { recursive: true });
 const HELD = join(own, 'held.json');
 const JOURNAL = join(own, 'journal.json');

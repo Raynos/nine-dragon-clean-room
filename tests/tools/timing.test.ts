@@ -70,6 +70,28 @@ test('a waiting timing names every job that is running, and lets new ones in aft
   rmSync(work, { recursive: true });
 });
 
+test('two timings that wait for a long job do not shut the others out by turns', async () => {
+  const work = mkdtempSync(join(tmpdir(), 'timing-'));
+  execFileSync('git', ['init', '-q'], { cwd: work });
+  const stop = join(work, 'stop'), env = { ...process.env, TIMING_PATIENCE: '1' };
+  const run = (flags: string[], code: string) => {
+    const child = spawn(process.execPath, [TOOL, ...flags, '--', process.execPath, '-e', code], { cwd: work, env }), it = { said: '', done: new Promise((done) => child.on('close', done)) };
+    child.stdout.on('data', (some) => { it.said += some; });
+    return it;
+  };
+  const long = run(['--busy'], `console.log('begun'); const t = setInterval(() => { if (require('fs').existsSync(${JSON.stringify(stop)})) clearInterval(t); }, 50)`);
+  while (!long.said.includes('begun')) await new Promise((next) => setTimeout(next, 50));
+  const timings = [run([], 'console.log(7)'), run([], 'console.log(7)')];
+  while (!timings.some(({ said }) => /Letting (the )?others in/.test(said))) await new Promise((next) => setTimeout(next, 50));
+  await new Promise((next) => setTimeout(next, 300));
+  // for the next few seconds whoever comes gets in at once
+  for (let i = 0; i < 3; i++) { const one = run(['--busy'], 'console.log(8)'); await one.done; expect(one.said).not.toContain('Waiting for'); }
+  writeFileSync(stop, '');
+  await Promise.all([long, ...timings].map(({ done }) => done));
+  for (const { said } of timings) expect(said).toContain('7');
+  rmSync(work, { recursive: true });
+}, 60_000);
+
 test('a timing that never ends is ended, with what it started, and others go on', () => {
   const work = mkdtempSync(join(tmpdir(), 'timing-'));
   execFileSync('git', ['init', '-q'], { cwd: work });
