@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:51:25.848020+00:00",
+  "updated": "2026-12-22T08:58:47.956821+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2254,10 +2254,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/golden-rush-cage-stack",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-arcade"
+      ]
     },
     {
       "id": "sparrow-town.small-living-room-cabinet",
@@ -3307,10 +3310,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-glass-furnace-control-desk",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass"
+      ]
     },
     {
       "id": "furnace-ward.soot-stained-windows",
@@ -5330,10 +5336,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-harbor-sky-docks-bollard",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four"
+      ]
     },
     {
       "id": "sky-docks.arrival-board",
@@ -6658,10 +6667,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-winds-terrace-cypress-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-above-the-cloudline"
+      ]
     },
     {
       "id": "cloud-terrace.shade-parasol",
@@ -12655,10 +12667,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-climb-back-basket-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace"
+      ]
     },
     {
       "id": "tea-terrace.tea-nursery-trays",
@@ -16368,10 +16383,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-jade-grooming-kit-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop"
+      ]
     },
     {
       "id": "furnace-ward.riveted-extraction-hood",
@@ -19508,10 +19526,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-rain-listening-pavilion-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.stepped-ornamental-low-wall",
@@ -26253,10 +26274,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-heron-departure-crane-court-surround-v2",
       "preview": "previews/ultra-crane-court-crane-court-surround.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby"
+      ]
     },
     {
       "id": "cc0-upper-walk-furniture.chinese-cabinet",
@@ -28680,10 +28704,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-persimmon-mend-tailor-bag-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+      ]
     },
     {
       "id": "ultra-plum-thread-alley.folded-reed-sunning-mat",
@@ -30284,6 +30311,171 @@
     }
   ],
   "packs": [
+    {
+      "name": "Persimmon Mend • Plum Thread tailor bag",
+      "desc": "Plum Thread Alley hanging indigo bag with a real lined cavity, separately sewn shoulder band, gusseted patch pocket and raised persimmon repair. Three verified LODs and matched comparisons against the exact archived bag, washboard and camellia parcels.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-persimmon-mend-tailor-bag-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-persimmon-mend-tailor-bag-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-persimmon-mend-tailor-bag-v2-2.webp",
+        "previews/ultra-taiping-persimmon-mend-tailor-bag-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Station • Heron Departure 17 lift surround",
+      "desc": "Exact-size Crane Court architectural remaster: glazed petrol ceramic barrel ribs with actual mortar joints, cast brass flight relief around a cinnabar sun, and embossed bronze kick shields. Verified 1.543 × 2.424 m unblocked lift frame, original-fit mounting, three independent GLBs, matched original and remaster native images. The lift and room views are staged, not shipped or placed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-heron-departure-crane-court-surround-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-2.webp",
+        "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-3.webp",
+        "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-4.webp",
+        "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-5.webp",
+        "previews/ultra-through-tower-heron-departure-crane-court-surround-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Golden Rush | Bamboo Cage Stack",
+      "desc": "Two empty hand-bent bamboo cages on a fitted oiled market stand, with recessed jade and rust-glazed porcelain feeders, actual cage gaps and shared placement for three runtime LODs. Same-camera original comparison. Decorative art only; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/golden-rush-cage-stack",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/golden-rush-cage-stack-1.webp",
+      "morePreviews": [
+        "previews/golden-rush-cage-stack-2.webp",
+        "previews/golden-rush-cage-stack-3.webp",
+        "previews/golden-rush-cage-stack-4.webp",
+        "previews/golden-rush-cage-stack-5.webp",
+        "previews/golden-rush-cage-stack-6.webp",
+        "previews/golden-rush-cage-stack-7.webp",
+        "previews/golden-rush-cage-stack-8.webp"
+      ]
+    },
+    {
+      "name": "Wing Kee Jade Grooming Kit · Eighteen Steps",
+      "desc": "Wing Kee shop still life: jade clipper, acetate comb, salon scissors with open finger grips, porcelain mug and brush, inert vintage salon dryer. Three verified metric tiers preserving the old counter footprint, editable source, real salon staging and matched archived geometry. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wing-kee-jade-grooming-kit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-wing-kee-jade-grooming-kit-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-2.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-3.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-4.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-5.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-6.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-7.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-8.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-9.webp",
+        "previews/ultra-wing-kee-jade-grooming-kit-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Cinder Glass No. 10 control desk",
+      "desc": "Original-fit floor-mounted enamel console, five physically glazed gauges with independent fixed needles, two rows of raised non-operational controls, and separate service panels. Three native-verified LODs, editable source and authentic proof. No circuitry or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-glass-furnace-control-desk",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cinder-glass-furnace-control-desk-1.webp",
+      "morePreviews": [
+        "previews/ultra-cinder-glass-furnace-control-desk-2.webp",
+        "previews/ultra-cinder-glass-furnace-control-desk-3.webp",
+        "previews/ultra-cinder-glass-furnace-control-desk-4.webp",
+        "previews/ultra-cinder-glass-furnace-control-desk-5.webp",
+        "previews/ultra-cinder-glass-furnace-control-desk-6.webp"
+      ]
+    },
+    {
+      "name": "Tea Climb • Pear Garden Shoulder Harvest Basket",
+      "desc": "Tapered handwoven cane with jade and rust threads, padded attached shoulder loops, a pegged slatted heel, curled tea cuttings and an open lip. Exact original fit, editable three-tier asset and matched archive native proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-climb-back-basket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-climb-back-basket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-climb-back-basket-v2-2.webp",
+        "previews/ultra-tea-climb-back-basket-v2-3.webp",
+        "previews/ultra-tea-climb-back-basket-v2-4.webp",
+        "previews/ultra-tea-climb-back-basket-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rain-Listening Pavilion • Fort Ward display shelter",
+      "desc": "Fort Ward open-front pavilion with two articulated jade hip roofs, gilt fascia, stepped stone feet and restored cypress framing. Three verified LODs and matched original source-replay views with the courtyard wall and guardian.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-rain-listening-pavilion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-rain-listening-pavilion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-rain-listening-pavilion-v2-2.webp",
+        "previews/ultra-fort-ward-rain-listening-pavilion-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Three Winds Terrace Cypress · Cloud Terrace",
+      "desc": "A mature windswept terrace cypress with seven connected sprays, fine foliage, real twisted wood and exposed roots in a hand glazed ribbed celadon pot. Original fit and planter ring remain intact. Three verified LODs, editable source, native mountain rooftop proof with matched old/new images. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-winds-terrace-cypress-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-three-winds-terrace-cypress-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-winds-terrace-cypress-v2-2.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-3.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-4.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-5.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-6.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-7.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-8.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-9.webp",
+        "previews/ultra-three-winds-terrace-cypress-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Twin Harbor No. 04 bollard",
+      "desc": "Original-footprint cast-iron quay ornament, with paired curling horns, a real open saddle, six bronze fasteners and a raised berth tally. Three native-verified LODs, editable source and authentic proof; surrounding dock and rope or load simulation not included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-harbor-sky-docks-bollard",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-twin-harbor-sky-docks-bollard-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-harbor-sky-docks-bollard-2.webp",
+        "previews/ultra-twin-harbor-sky-docks-bollard-3.webp",
+        "previews/ultra-twin-harbor-sky-docks-bollard-4.webp",
+        "previews/ultra-twin-harbor-sky-docks-bollard-5.webp",
+        "previews/ultra-twin-harbor-sky-docks-bollard-6.webp"
+      ]
+    },
     {
       "name": "Upper Line 04 | Fired Carriage Route Tablet",
       "desc": "Compact bilingual enamel wayfinding with actual raised station beading, mounted route line and aged screw heads. Preserves the original four fictional stops and exact shallow rear mount dimensions. Three validated LODs and genuine native comparison.",
