@@ -14,7 +14,6 @@ import { firstHints } from '../../src/play/first-hints';
 import { HintBox } from '../../src/play/hint-box';
 import { Hints, toldOn } from '../../src/play/hints';
 import { OneSound } from '../../src/one/sound';
-import { Mmo } from '../../src/mmo/state';
 import { TickClock } from '../../src/render/frames';
 import { Run, type Starts } from '../../src/one/run';
 import { takesOf } from '../../src/talk/clips';
@@ -33,6 +32,7 @@ import { press } from '../../src/core/sheet';
 import { gearPage } from '../../src/menu/pages/gear';
 import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
+import { mmoPage } from '../../src/mmo/page';
 import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
@@ -70,7 +70,9 @@ async function boot(): Promise<void> {
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
   const one = new OneSound(audio);
   // (what the fights bring him, and the board the screen reads it from)
-  const mmo = new Mmo(), haul = new Haul(visit, visit.quests.book.get(mission.id)!, () => keeper.soon()), tells = board(haul, mmo), lit = new WeakSet<PlayedGame>();
+  const haul = new Haul(visit, visit.quests.book.get(mission.id)!, () => keeper.soon()), lit = new WeakSet<PlayedGame>();
+  /** the frames over the picture: health, round map, slots, numbers (src/mmo). One board for all: what he is paid and finds is told on it too */
+  const round = mmoPage({ input, visit, mission: mission.id, goal: goal.root, menu: () => pause.stop() }), { mmo } = round, tells = board(haul, mmo);
   /** he is in this place now: its fights pay, and what falls lies there */
   const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
@@ -170,6 +172,7 @@ async function boot(): Promise<void> {
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); use.classList.toggle('pressed-here', input.device === 'touch' && says?.press === 'interact'); if (says) { const caps = press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, is = `${caps.join()} ${says.text} ${!!pr?.hold}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), ...caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); touch(now.hero.hook !== null, lit ? { ...kit, lit: [...kit.lit ?? [], lit] } : kit);
     document.body.classList.toggle('watches', words.talking || film && (p?.hands ?? 'none') === 'none'); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
+    round.draw(dt, now, p, run.phase === 'on' && !film && !words.talking && !behind && !veiled);
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
   screen.renderer.info.autoReset = false;
@@ -179,7 +182,7 @@ async function boot(): Promise<void> {
   if (q.has('new') || ask === mission.id) run.forget();
   run.begin(q.get('at') ?? undefined);
   let last = 0; const loop = (now: number): void => { const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; frame(dt); };
-  Object.assign(window, { one: { run, visit, haul, mmo, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
+  Object.assign(window, { one: { run, visit, haul, mmo, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], hud: round.hud, input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
     async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } } });
   if (!q.has('still')) await screen.renderer.setAnimationLoop(loop);
 }
