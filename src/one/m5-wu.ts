@@ -34,7 +34,7 @@ export const WU = {
   /** she stands so far behind the middle of the live row; and the end of her pole comes so far this side of it when she leans out */ home: 3, ends: 2.4,
   /** s that the row behind him is live for, after its second of singing */ live: 1.9,
   /** her warning, her rest after a thrust, and her breath before the next (s): at first, and with the last foot of the pole */ wind: [0.95, 0.72], open: [1.35, 1.05], breath: [4.4, 3.2],
-  /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.66,
+  /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.8, /** and for the second in a row, and every one after it, till he has answered one: cuts alone do not beat her */ again: 0.6, /** both, once he has lost to her twice */ mild: [1, 0.66] as readonly number[],
   /** a thrust turned aside leaves her open for so long (s) */ turned: 1.7,
   /** her push (m/s for 0.16 s: 1.8 m), and what it takes (against an ordinary blow) */ push: 11, mul: 0.36,
   /** so far from the middle of the row (m) a cut with still feet is an Inch */ line: 2.7,
@@ -54,7 +54,7 @@ class WuMind implements Mind {
   readonly dogged = true; readonly stays = true;
   swivel = 6;
   /** until when she is open, on the fight's clock */ openTo = -9;
-  private wait = 1.2; /** his health a tick ago */ private hp = 0; private woke = false; private saw: Act | null = null;
+  private wait = 1.2; /** so many of her thrusts have hit him in a row */ private took = 0; /** his health a tick ago */ private hp = 0; private woke = false; private saw: Act | null = null;
   constructor(readonly f: Foe, readonly b: Grip, readonly w: WuFight) {}
   get open(): boolean { return this.f.fight.time < this.openTo; }
   /** over there, level with him across the hall. True: she is */
@@ -66,7 +66,7 @@ class WuMind implements Mind {
     const { f, b, w } = this, { act } = f, { hp } = f.fight.fighter;
     // (nothing breaks her: a push turned aside is a moment, and not a finisher)
     if (f.st === 'broken' || f.st === 'stagger' || f.st === 'down') b.enter('fight');
-    if (act && act !== this.saw && act.tell.struck) { this.saw = act; this.openTo = f.fight.time + mix(WU.open, w.worn) * (hp < this.hp ? WU.hit : 1); this.again(mix(WU.breath, w.worn)); }
+    if (act && act !== this.saw && act.tell.struck) { this.saw = act; this.took = hp < this.hp ? this.took + 1 : 0; this.openTo = f.fight.time + mix(WU.open, w.worn) * (this.took ? w.hit[Math.min(this.took, w.hit.length) - 1] : 1); this.again(mix(WU.breath, w.worn)); }
     this.hp = hp;
   }
   parried(): void { this.openTo = this.f.fight.time + WU.turned; this.again(mix(WU.breath, this.w.worn)); }
@@ -118,6 +118,7 @@ export class WuFight {
   state: 'on' | 'won' | 'lost' = 'on';
   readonly rows: readonly Row[]; readonly last: Row; readonly hazards: Hazards; readonly foe: Foe; readonly handle: Foe;
   /** 1 the lines, 2 the pole, 3 lights out */ stage: 1 | 2 | 3 = 1;
+  /** how much of her opening is left after a thrust that hits him, and after more of them in a row */ readonly hit: readonly number[];
   /** Inches she has taken */ taken = 0;
   /** which row is between them */ front = 1;
   /** she is on her way behind the next row */ moving = false;
@@ -125,6 +126,7 @@ export class WuFight {
   /** seconds he is still being thrown back for */ private thrown = 0;
   private readonly him: Body; private mind!: WuMind; private readonly thrust: Attack; private readonly ears: ((e: WuEvent) => void)[] = []; private readonly layer: MoveLayer; private readonly before: MoveLayer | null; private readonly told = new Set<WuCue>(); private heel = 0; private t = 0;
   constructor(readonly fight: Fight, private readonly o: { /** how often he has lost to her */ tries?: number; cue?: (name: WuCue) => void; level?: number; /** she stands there yet, and has to get behind her row first */ from?: Vec } = {}) {
+    this.hit = (o.tries ?? 0) >= 2 ? WU.mild : [WU.hit, WU.again];
     const { y } = fight.hero.pos, row = (z: number): Row => new Row({ at: { x: 0, y: Math.round(y * 10) / 10, z }, hx: HALL.hx, hz: HALL.hz });
     this.rows = HALL.rows.map(row); this.last = row(HALL.last); this.hazards = new Hazards([...this.rows, this.last]); this.him = heroOf(fight, 2 + Math.min(3, o.tries ?? 0));
     this.thrust = { id: 'thrust', name: 'A push', strike: 'arc', from: [0, 9], wind: WU.wind[0], lock: 0.16, recover: WU.open[0], cd: 0.1, mul: WU.mul, reach: WU.pole + 1.2, arc: 20, knock: WU.push };
