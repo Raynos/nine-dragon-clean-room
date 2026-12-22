@@ -57,7 +57,7 @@ def roof_bridges(T,rn,most=130):
             if not 2.<gap<13.: continue
             a=(f.x+dx*(t0-.7),f.z+dz*(t0-.7)); flat=abs(y-b1)<.05; c=(g.x-dx*(t1-(.7 if flat else .3)),g.z-dz*(t1-(.7 if flat else .3))); yw=math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])); m=F((a[0]+c[0])/2,(a[1]+c[1])/2,yw); w=rn.choice((1.5,1.8,2.2)); dep=max(.6,gap/11)
             if hit(m,-gap/2+.5,gap/2-.5,-w/2,w/2,y-1.4,y+2.8): continue
-            id=f'u.roofwalk{n}'; Lb=math.dist(a,c); x,z=m(0,0); add('truss',id,(x,y+.02+dep-dep/2,z),(Lb,dep,w),yw,on=[q['id'],b['id']],pin=[q['id'] if flat else b['id']],mat=22,g=id,walk=True); P[-1]['truss']=True; dd=P[-1]['dist']; yd=y+.02+dep
+            id=f'u.roofwalk{n}'; Lb=math.dist(a,c); x,z=m(0,0); add('truss',id,(x,y+.02+dep-dep/2,z),(Lb,dep,w),yw,on=[q['id'],b['id']],fix=[q['id'] if flat else b['id']],mat=22,g=id,walk=True); P[-1]['truss']=True; dd=P[-1]['dist']; yd=y+.02+dep
             db(m,0,0,yd-.14,yd+.02,Lb,w,rn.choice((2,3,11)),rn.choice((PAVE,(.24,.15,.09),(.20,.22,.23))),dist=dd)
             for e in (-1,1): rail(m,-Lb/2,Lb/2,e*w/2,yd,dd,rn.choice(((.40,.08,.05),(.10,.10,.10),(.12,.25,.28)))); pipe((*m(-Lb/2,e*w/2)[:1],yd-dep,m(-Lb/2,e*w/2)[1]),(*m(Lb/2,e*w/2)[:1],yd-dep,m(Lb/2,e*w/2)[1]),.09,(.25,.12,.09)); [pipe((*m(-Lb/2+Lb*q/4,e*w/2)[:1],yd-(dep if q%2 else .1),m(-Lb/2+Lb*q/4,e*w/2)[1]),(*m(-Lb/2+Lb*(q+1)/4,e*w/2)[:1],yd-(.1 if q%2 else dep),m(-Lb/2+Lb*(q+1)/4,e*w/2)[1]),.06,(.25,.12,.09)) for q in range(4)]
             if rn.random()<.4: db(m,0,0,yd+2.5,yd+2.6,Lb*.9,w+.7,3,rn.choice((TIN,(.42,.10,.07),(.13,.22,.26))),dist=dd); [db(m,s*Lb*.42,e*w/2,yd,yd+2.5,.08,.08,0,(.2,.2,.2),dist=dd) for s in (-1,1) for e in (-1,1)]
@@ -65,22 +65,28 @@ def roof_bridges(T,rn,most=130):
             lantern(*[m(0,w/2)[0],yd+2.2,m(0,w/2)[1]],.24,i=1.5,d=dd); n+=1; used[q['id']]+=1; used[b['id']]+=1; break
     print('walks from roof to roof',n)
 # ---- cliffs. A house on the bare rock: half on a ledge cut in it, props under its front, everything bolted. The village's own house, made plainer
+CLNO={}
 def cliffhouse(id,k,m,y,w,nf,rn,dd=None,wood=None,dy=4.4):
-    d=inv(k,m,y); f=on_wall(k,m,d); out=rn.uniform(2.2,2.8); dep=out+2.8; h=nf*2.8+.2
-    if shut_in(f,y,w) or hit(f,-w/2-.2,w/2+.2,-out-.3,-.6,y-dy-1.4,y+h+.8): return False
-    if any(not -1.<rock_at(f,u,y+.05)<1.2 for u in (-w/2,0,w/2)) or any(rock_at(f,u,y-dy+.05)>2. for u in (-w/2,w/2)): return False      # no real rock there to sit in
+    d=inv(k,m,y); f=on_wall(k,m,d); out=rn.uniform(2.2,2.8); dep=out+2.8; h=nf*2.8+.2; r_=max(rock_at(f,u,y-.3) for u in (-w/2,0,w/2))
+    if .5<r_<4.: f=on_wall(k,m,d+r_-.4)                  # where the wall curves: back until the whole width has rock behind it
+    no=lambda t:(CLNO.__setitem__((k,int(f.z//20*20),t),CLNO.get((k,int(f.z//20*20),t),0)+1),False)[1]
+    if shut_in(f,y,w): return no('rock in front')
+    if hit(f,-w/2-.2,w/2+.2,-out-.3,-.6,y-dy-1.4,y+h+.8): return no('taken')
+    if stairhit(f,w+1.2,7.,y-dy-1.4,y+h+.5,deep=.1): return no('stair')
+    if any(not -4.5<rock_at(f,u,y+.05)<1.2 for u in (-w/2,0,w/2)) or min(rock_at(f,u,y+.05) for u in (-w/2,0,w/2))<-4.5 or any(rock_at(f,u,y-dy+.05)>3. for u in (-w/2+.7,w/2-.7)): return no('rock too far back')      # no real rock there to sit in
     bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=dd,cliff=(k,m)); dd=P[-1]['dist']; bx('slab',id+'.floor',f,0,dep/2-out,y-.35,y+.05,w,dep,on=[id+'.cut'],mat=2,col=PAVE,g=id,dist=dd,walk=True,cliff=(k,m),strong='steel')
     for e in (-1,1):
-        yb=y-.45-dy; u=e*(w/2-.5); vr=rock_at(f,u,yb+.5); a=f(u,vr-.1); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.9,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],yb,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
+        yb=y-.45-dy; u=e*(w/2-.7); vr=rock_at(f,u,yb+.5); a=f(u,vr-.22); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],yb,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
     bx('shell',id,f,0,dep/2-out+.2,y+.05,y+h,w-.2,dep-.5,on=[id+'.floor'],mat=1,col=wood or rn.choice(SHED+HOME),em=.65,g=id,dist=dd,strong='timber',seed=rn.randrange(9999)); g=f.by(0,-out+.45); db(g,0,dep/2-.4,y+h,y+h+.16,w+.7,dep+.5,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
     grow(g,w-.4,y+.4,y+h,0,g.yw,dd,rn,1.,1.); mess(g,w,y+.3,y+h,0,dd,rn,'old',False); lamp(*[g(0,-1.4)[0],y+1.6,g(0,-1.4)[1]],(1.,.62,.25),2.2,dd); return True
-def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2):
+def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2,ys=None):
     """a steel stair up bare rock: every landing is a slab let into the cliff and bolted, and the flights hang between two of them"""
     y=y0; q=0; dd=None
     while y<y1-.5:
-        y2=min(y+rise,y1); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,y2); f=on_wall(k,m2,d)
+        y2=ys[q] if ys else min(y+rise,y1); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,y2); f=on_wall(k,m2,d)
         if shut_in(f,y2) or hit(f,-1.3,1.3,-1.8,-.4,y2-.6,y2+2.4,keeps=False) or any(rock_at(f,u,y2)>.7 for u in (-1.2,0,1.2)) or max(rock_from(*f(u,0),f.yw,y2) or 9. if rock_from(*f(u,0),f.yw,y2) is not None else 9. for u in (-1.12,0,1.12))>.7: return q
-        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2),strong='steel'); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=16; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
+        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2),strong='steel'); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=max(16,round((y2-y)/.19)); g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
+        if not q: h=on_wall(k,m-sg*run/2,inv(k,m-sg*run/2,y+.1)-1.); db(h,0,-1.1,y-.3,y+.02,2.8,4.4,2,PAVE,dist=dd)      # the first step begins on the street
         for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*(run*t),0,y+(y2-y)*t-.12,y+(y2-y)*t+.02,run/n+.05,1.5,3,(.23,.22,.21),dist=dd)
         for v in (-.8,.8): a,c=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.1,a[1]),(c[0],y2-.1,c[1]),.13,(.36,.09,.06)); pipe((a[0],y+1.,a[1]),(c[0],y2+1.,c[1]),.05,(.36,.09,.06))
         if q%3==0: db(f,0,-.3,y2+2.5,y2+2.6,3.,3.4,3,(.42,.10,.07),dist=dd); lamp(*[f(0,-.8)[0],y2+2.2,f(0,-.8)[1]],i=2.6,d=dd); lantern(*[f(1.1,-1.6)[0],y2+2.2,f(1.1,-1.6)[1]],.22,i=1.2,d=dd)
@@ -99,23 +105,47 @@ def cliffs(rn):
         for j in (3,4,5):
             lo,hi=TOPS[k][j-1],TOPS[k][j]; s=6.; q=0
             while s<B[k].len-6:
-                w=rn.uniform(8.,13.); m=s+w/2; s+=w+rn.uniform(.2,1.4); x,z=B[k].at(m,inv(k,m,lo+4)-1.)
+                w=rn.uniform(6.4,9.4); m=s+w/2; s+=w+rn.uniform(.1,.7); x,z=B[k].at(m,inv(k,m,lo+4)-1.)
                 if max(abs(x),abs(z))>243: continue
+                if k=='E' and j<5 and -51.5<z<-8.5: n['the stair helper has it']+=1; continue      # agreed: the strip round the two big stair stacks is theirs
                 vill=k=='W' and j==4 and sW(-126)<m<sW(-40)
                 if vill or (k=='W' and abs(m-D0)<16 and j==4): continue
                 open_=[y for y in np.arange(lo+7.,hi-7.,6.6) if not hit(on_wall(k,m,inv(k,m,y)),-w/2,w/2,-3.4,-.7,y-5.6,y+6.2) and not near_duct(*[(p[0],y,p[1]) for p in (B[k].at(m,inv(k,m,y)-1.),)][0],6.)]
                 if len(open_)<2: n['taken']+=1; continue
                 r=rn.random(); q+=1; id=f'u.cl{k}{j}{q}'
-                if r<.50:
+                if r<.80:
                     y=lo+6.4; i=0                       # from the bottom up, each with its props clear of the roof below
                     while y<hi-6.5:
-                        nf=rn.choice((1,1,2,2)); nf=nf if y+nf*2.8<hi-3.6 else 1; dy=rn.uniform(2.4,3.4); done=rn.random()<.93 and cliffhouse(f'{id}h{i}',k,m+rn.uniform(-1.,1.)*(w-6.6)/2,y,min(w-.6,rn.uniform(5.4,8.4)),nf,rn,dy=dy); i+=1
-                        if done: _A.clear(); n['homes']+=1; y+=nf*2.8+.6+rn.uniform(4.1,5.2)
+                        nf=rn.choice((1,1,2,2)); nf=nf if y+nf*2.8<hi-3.6 else 1; dy=rn.uniform(1.3,2.); wd_=min(w-.5,rn.uniform(5.6,8.6)); done=cliffhouse(f'{id}h{i}',k,m+rn.uniform(-1.,1.)*max(0.,w-.4-wd_)/2,y,wd_,nf,rn,dy=dy); i+=1
+                        if done: _A.clear(); n['homes']+=1; y+=nf*2.8+.6+rn.uniform(3.2,4.)
                         else: y+=1.6
-                elif r<.68: n['stairs']+=1 if cliffstair(id+'s',k,m,lo,hi,rn) else 0
-                elif r<.86: slopeframe(k,m,w,open_[0]-6,open_[-1]+6,rn); n['frames']+=1
+                elif r<.90: n['stairs']+=1 if cliffstair(id+'s',k,m,lo,hi,rn) else 0
+                elif r<.95: slopeframe(k,m,w,open_[0]-6,open_[-1]+6,rn); n['frames']+=1
                 else: [wall_tree(on_wall(k,m+rn.uniform(-w/3,w/3),inv(k,m,y)),y,rn,rn.uniform(.7,1.2)) for y in open_]; f=on_wall(k,m,inv(k,m,lo+4)-1.2); [pipe((*f(u,0)[:1],lo,f(u,0)[1]),(*on_wall(k,m,inv(k,m,hi)-.5)(u,0)[:1],hi,on_wall(k,m,inv(k,m,hi)-.5)(u,0)[1]),rn.uniform(.12,.34),rn.choice(((.34,.14,.08),(.33,.33,.31),(.16,.26,.30))),3) for u in (-2,-1.1,1.6)]; n['trees']+=1
     print('bare cliff now has',dict(n))
+    print('refused by the gate',{t:v for t,v in CLNO.items() if t[0]=='E' and -20<=t[1]<=40})
+def rim(rn):
+    """the walls just past the edge of the cube, 243 to 330 m out: homes on the bare rock there too. Only seen, never walked and never tested: nobody gets there"""
+    n=0
+    for k in 'WE':
+        for j in (3,4,5):
+            lo,hi=TOPS[k][j-1],TOPS[k][j]; s=6.
+            while s<B[k].len-6:
+                w=rn.uniform(6.2,9.6); m=s+w/2; s+=w+rn.choice((.2,.5,.9,3.4)); x,z=B[k].at(m,inv(k,m,lo+20.)); r=max(abs(x),abs(z))
+                if not 243.<r<330.: continue
+                y=lo+rn.uniform(3.,6.)
+                while y<hi-5.:
+                    f=on_wall(k,m+rn.uniform(-.5,.5),inv(k,m,y)); nf=rn.choice((1,1,1,2)); h=nf*2.8+.1; out=rn.uniform(1.8,2.9); W_=w-rn.uniform(.3,1.6); dd=22
+                    if rn.random()<.88:
+                        db(f,0,(2.-out)/2,y-.25,y,W_+.2,out+2.2,2,(.30,.29,.27),dist=dd); db(f,0,(2.-out)/2+.3,y,y+h,W_-.2,out+1.5,1,rn.choice(SHED+HOME),em=.5,dist=dd,seed=rn.randrange(9999)); db(f,0,(1.6-out)/2,y+h,y+h+.15,W_+.7,out+2.6,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
+                        for e in (-1,1): a,c=f(e*(W_/2-.6),.3),f(e*(W_/2-.6),-out+.5); pipe((a[0],y-1.9,a[1]),(c[0],y-.3,c[1]),.16,(.17,.11,.08))
+                        q=rn.random()
+                        if q<.45: wash(f,0,y+.3,-out-.1,f.yw,dd,rn)
+                        elif q<.62: x_,z_=f(rn.uniform(-W_/3,W_/3),-out-.1); ball(x_,y+.6,z_,(.9,.6,.7),(.05,.12,.04),0,6,dd)
+                        n+=1
+                    else: wall_tree(f,y,rn,.6)
+                    y+=h+rn.uniform(1.,2.2)
+    print('homes on the rim, only drawn',n)
 def shelves(rn):
     """the empty ground on the shelves at 75 to 205: huts, plots, stalls, stacked goods, a tree. All light, all on the ground"""
     n=0; _A.clear()
@@ -191,11 +221,11 @@ def weigh(start):
     print(f'weight of what is hung on or stood on my buildings: {W.sum()/1000:.0f} MN on {(W>0).sum()} pieces')
 import collections, bisect
 from ground import height
-if part('places'): _A.clear(); seven_doors(); _A.clear(); water_main(); _A.clear()      # upper_l.py draws them; they come before the bare cliff is filled
+if part('places'): _A.clear(); seven_doors(); _A.clear(); water_main(); _A.clear(); ways(); _A.clear()      # upper_l.py draws them; they come before the bare cliff is filled
 if part('dense'):
     _A.clear(); _r=random.Random('dense'); cliffs(_r); shelves(_r); _A.clear(); _T=bare_tops(); print('bare roofs',len(_T))
     for f_,L_,W_,y_,q_ in _T: roofscape(f_,L_,W_,y_,q_['dist'],random.Random(q_['id']),rich=q_['id'].startswith(('u.rich','u.villa','u.new')))
-    roof_bridges(_T,_r); far_city()
+    roof_bridges(_T,_r); far_city(); rim(random.Random('rim'))
 def home_roofs():
     """the way home (M7): two clear roofs on the east cliff under the company lift, one glide apart. Everything on them goes, and a white ring and two wind socks show them from above"""
     for id in ('u.E4g4l1','u.E3b0l0'):

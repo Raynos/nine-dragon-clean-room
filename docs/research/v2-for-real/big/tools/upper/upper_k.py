@@ -58,9 +58,13 @@ def rock_bolts():
         if not q.get('cliff') or q.get('own')!='upper': continue
         x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; yw=q['yaw']; t=(yw-B[q['cliff'][0]].yaw(q['cliff'][1])+180)%360-180
         if 45<abs(t)<135: yw-=math.copysign(90,t); L,D=D,L      # a wall that runs into the hill end on
-        a=math.radians(yw); vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (-1,0,1)]; v=None if None in vs else max(vs)
-        if v is None or v>D/2+.05: bare.append(q['id']); continue
-        v=max(v,-D/2+.02); q['bolts']=[[[round(x+math.sin(a)*(v+2.),3),round((top-262)/2,3),round(z+math.cos(a)*(v+2.),3)],[round(max(L,1.)*.98,3),round(top+262,3),4.],round(yw,3)]]; n+=1
+        a=math.radians(yw); v=None
+        for u0,u1 in ((-1,1),(-1,0),(0,1)):                  # the whole width, or at a corner of the cliff the half that has rock behind it
+            vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (u0,(u0+u1)/2,u1)]; v=None if None in vs else max(vs)
+            if v is not None and v<=D/2+.05: break
+            v=None
+        if v is None: bare.append(q['id']); continue
+        um=(u0+u1)/2*L*.45; w_=max(L,1.)*(.98 if u1-u0==2 else .45); v=max(v,-D/2+.02); q['bolts']=[[[round(x+um*math.cos(a)+math.sin(a)*(v+2.),3),round((top-262)/2,3),round(z-um*math.sin(a)+math.cos(a)*(v+2.),3)],[round(w_,3),round(top+262,3),4.],round(yw,3)]]; n+=1
     print('bolted to the rock',n,'no rock in reach',len(bare),bare[:6])
 def beach_roof():
     """the hall under the hill. Each rib is solid from the round ceiling to a flat top and 2.3 m thick at the crown; the tester gets an arch of that thickness and the solid concrete over its haunches.

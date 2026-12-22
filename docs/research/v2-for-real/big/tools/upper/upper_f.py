@@ -66,7 +66,7 @@ if part('west'):
     wallrun('W',5,-246,-160,'i',(.3,.1,.45,.15),(1.,.7,.5)); wallrun('W',5,-120,40,'j',(.35,.15,.35,.15),(1.,.7,.5)); wallrun('W',5,40,246,'k')
 if part('east'):
     wallrun('E',3,-246,-116,'a'); wallrun('E',3,-46,70,'b'); wallrun('E',3,70,246,'c')
-    wallrun('E',4,-246,-216,'d'); wallrun('E',4,-206,-116,'e'); wallrun('E',4,-94,60,'f',frac=(1.,.85,.7)); wallrun('E',4,60,246,'g')
+    wallrun('E',4,-246,-216,'d'); wallrun('E',4,-206,-116,'e'); wallrun('E',4,-90,60,'f',frac=(1.,.85,.7)); wallrun('E',4,60,246,'g')
     wallrun('E',5,-90,40,'h',(.35,.15,.35,.15),(1.,.7,.5)); wallrun('E',5,40,246,'i')
 def shelfrow(k,j,z0,z1,seed,off,rows,h,street=1.,dens=.86,d=(8,12),w=(7.5,14),gapb=13.,kind='old'):
     """free-standing houses on a shelf, in rows, clear of the homes that lean on the next cliff"""

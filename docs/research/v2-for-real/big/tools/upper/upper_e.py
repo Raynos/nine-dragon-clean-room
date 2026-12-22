@@ -197,7 +197,7 @@ def garden_block(name,f,nu,nv,bu,bv,lv,dd=25,stone=(.62,.60,.55),cross=()):
         db(f,0,-.9,y1-.55,y1+.0,U[-1]-U[0]+2.4,.9,0,stone,dist=dd)
     return U,V
 LAWN=(.075,.17,.045)
-LAWN_S,LAWN_IN=949.,4.2
+LAWN_S,LAWN_IN=949.,6.1
 def gardens():
     global LASTLAWN
     rn=random.Random('cloud'); dd=25; white=(.74,.73,.70)
@@ -254,11 +254,12 @@ def movers():
             if i%4==0: db(f,0,-2.7,y+1.,y+3.,.12,.12,0,(.3,.06,.04),dist=dd); db(f,0,-.5,y-2.2,y-.7,.4,2.6,0,(.25,.24,.23),dist=dd); lamp(*[f(0,-1.6)[0],y+2.5,f(0,-1.6)[1]],(1.,.68,.34),4.6,dd)
             if i%5==2: x,z=f(0,-1.5); person(x,y,z,rn); WALK.append((x,y,z,L*2.5,1.2,f.yw,dd,f'{name}.flight{q}'))
         for t in (0,1): s=a0+up*run*t; f=on_wall(k,s,df(s)); db(f,0,-1.2,y0+20*t-.3,y0+20*t,4.,3.4,2,PAVE,dist=dd)
-    # from the end of the bridge down to the street at 80. The bridge's own landing (x 170 to 176) sways in a storm, so these steps stand on their own feet with a gap of 5 cm
+    # from the end of the bridge down to the street at 80. The bridge's own landing (x 170 to 176) sways in a storm, up to 0.4 m, so these steps stand on their own feet 0.55 m away. A loose steel plate, held on the steps' side only, lies over the gap and slides on the street
     g='u.bridgehead'; Y=K.ADECK
     if 'arch.deck15' in IX:
-        f=F(176.1,-73.5,math.degrees(math.atan2(5.,12.4))); n=46; run=13.36; w=3.; a,c=f(.05,0),f(run,0); bx('wall',g+'.pier',f,.75,0,78.6,Y-.72,1.2,w,on='rock',col=CONC,g=g,dist=17); bx('foundation',g+'.foot',f,run-.5,0,78.2,80.05,1.8,w+.6,on='rock',col=CONC,g=g,dist=17)
+        f=F(176.55,-73.5,math.degrees(math.atan2(5.,12.4))); n=46; run=13.36; w=3.; a,c=f(.05,0),f(run,0); bx('wall',g+'.pier',f,.75,0,78.6,Y-.72,1.2,w,on='rock',col=CONC,g=g,dist=17); bx('foundation',g+'.foot',f,run-.5,0,78.2,80.05,1.8,w+.6,on='rock',col=CONC,g=g,dist=17)
         ea,eb=(a[0],Y-.12,a[1]),(c[0],80.05,c[1]); add('flight',g+'.flight0',tuple((p+q)/2 for p,q in zip(ea,eb)),(run,.6,w),f.yw,on=[g+'.pier',g+'.foot'],col=STONE,g=g,dist=17,ends3=(ea,eb),strong='steel',rho=13.4,pin=[g+'.pier',g+'.foot'])
+        db(f,-.35,0,Y+.005,Y+.035,1.4,w-.1,3,(.30,.30,.29),dist=17)
         for q in range(n): db(f,.05+run*(q+.5)/n,0,Y-(Y-80)*(q+1)/n-.16,Y-(Y-80)*(q+1)/n,run/n+.02,w,2,STONE,dist=17)
         for e in (-1,1): p,q=f(.05,e*w/2),f(run,e*w/2); pipe((p[0],Y+1.05,p[1]),(q[0],81.05,q[1]),.05,(.36,.09,.06)); [pipe((*f(u,e*w/2)[:1],Y-(Y-80)*u/run,f(u,e*w/2)[1]),(*f(u,e*w/2)[:1],Y-(Y-80)*u/run+1.05,f(u,e*w/2)[1]),.035,(.36,.09,.06)) for u in np.arange(.1,run,1.65)]
     else:

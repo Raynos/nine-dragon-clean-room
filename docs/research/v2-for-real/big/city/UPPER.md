@@ -16,121 +16,101 @@ times 1.5 for safety, against nine tenths of its own weight and its bolts.
 
 ## Where this stands
 
-**Nothing here is proven yet.** The collapse tester can be fooled
-([TESTER-FAULTS.md](../TESTER-FAULTS.md)), and it is being repaired. Until the
-repaired one has run, the best this page can say is "passes the old tester".
-
 **Two rulings from the owner, 22 December.** The shape is right, but it must be
 denser: homes, bridges, stairs and mess on the bare towers and cliffs. And
-nothing may fall at normal load in the repaired tester. Twice the load is a
-goal, not a gate.
+nothing may fall at normal load in the repaired tester.
 
 **Drawn** means built and drawn. The rooms inside are still only outlines
 everywhere.
 
-| District         | State     | What is missing                              |
-|------------------|-----------|----------------------------------------------|
-| Goodnight Bridge | drawn     | inside of the studio                         |
-| Hanging Village  | drawn     | margin: many joints are near their limit     |
-| Gold Street      | drawn     | nothing                                      |
-| The Carp         | drawn     | two arcades fail at twice the load           |
-| The beach        | drawn     | many joints near their limit                 |
-| The Last Stair   | drawn     | nothing                                      |
-| Engine Row       | drawn     | nothing                                      |
-| The Four Towers  | drawn     | the ballroom tower falls at twice the load   |
-| Kite Roofs       | drawn     | nothing                                      |
-| Cloud Gardens    | half done | cells are doors only; villas are plain       |
-| White Wards      | half done | surgery, signs and wards are there; too few  |
-|                  |           | homes on the spiral, and the rim glows pink  |
-| The New Tower    | half done | stands, but its face is a plain window grid  |
-| Upper west walls | drawn     | far south is thin                            |
-| Upper east walls | half done | cliff from 0 to +80, z -100 to -40, is bare  |
+### What the repaired tester says
 
-**Not begun:** the ice rink and the indoor summer, the company lift beside the
-Red Door, the cable car's top station, the second climb on the west side, and
-rooms for the six bosses who have no part in the plot.
+**This state has not been run yet.** All earlier numbers are taken back: their
+runner did not ask for pins that hold like clamps. The join of the state before
+this one (d479c9e3, no wind) had 642 of my blocks falling, from 23 causes; most
+in two houses that hung on the cliff, `u.W3d4` and `u.E4f4`. The second is still
+here and still wrong.
 
-### Every test result
+Normal load, a crowd on every floor, full wind on every building
+(`tools/city/wind.py`), blocks as drawn, on the skeleton of that hour. Each
+group is a run of its own with what it stands on, without the under city. "-" is
+not run, or no result. **Bad pins** hold like clamps, so the run is too kind: a
+row with any is no verdict, whatever it says under Fell.
 
-**Read these as doubtful.** All come from the old tester, before its faults were
-known, and "Fell 0" is not proof. The skeleton pieces that mine stand on were replaced by solid rock, so these
-results say nothing about the arch, the Gauge or the Drum. "Twice" doubles all
-weight and people, with full wind.
+| Group                         | Blocks | Fell | Bad pins |
+|-------------------------------|-------:|-----:|---------:|
+| Hanging Village, 68 houses    |      - |    - |        - |
+| The great arch alone          |      - |    - |        - |
+| Gold Street                   |      - |    - |        - |
+| The Carp and its ledges       |      - |    - |        - |
+| Beach roof                    |      - |    - |        - |
+| Last Stair, engines, sheds    |      - |    - |        - |
+| Four Towers, gaps, gallery    |      - |    - |        - |
+| Kite Roofs                    |      - |    - |        - |
+| Cloud Gardens                 |      - |    - |        - |
+| Moving streets                |      - |    - |        - |
+| New Tower on the Drum         |      - |    - |        - |
+| White Wards on the Gauge      |      - |    - |        - |
+| Goodnight Bridge on the arch  |      - |    - |        - |
+| Cliff homes                   |      - |    - |        - |
+| Upper walls                   |      - |    - |        - |
+| Seven doors, tank, halls      |      - |    - |        - |
+| Street slabs                  |      - |    - |        - |
+| Walks from roof to roof       |      - |    - |        - |
+| New ways for walkers          |      - |    - |        - |
 
-| Group                         | Blocks | Fell | Fell at twice |
-|-------------------------------|-------:|-----:|--------------:|
-| Bridge houses and stalls      |    171 |    0 |             4 |
-| Four gate houses              |     78 |    0 |             0 |
-| Shing's studio                |    193 |    0 |             0 |
-| 88 village houses, plank path |  1,243 |    0 |            16 |
-| The Carp                      |    446 |    0 |            57 |
-| Freezing ledge                |     21 |    0 |             0 |
-| Beach hall and lamp           |    356 |    0 |           352 |
-| Beach wall and ledge alone    |     10 |    0 |             0 |
-| Last Stair and switch house   |    898 |    0 |             0 |
-| Engine Row, engines, street   |    262 |    0 |             0 |
-| Four Towers and gap homes     |  2,042 |    0 |           502 |
-| Kite Roofs, both rows         |    305 |    0 |             0 |
-| Market floor in the yard      |     70 |    0 |             0 |
-| Stepped roofs                 |    110 |    0 |             0 |
-| First garden and tea house    |    150 |    0 |             0 |
-| Last lawn and footbridge      |    317 |    0 |             0 |
-| Ballroom bridge with its ends |    689 |    0 |           502 |
-| Villas                        |    146 |    0 |             0 |
-| Escalator block               |    348 |    0 |             0 |
-| Bridge head                   |     21 |    0 |             0 |
-| Surgery on the Gauge's rim    |     28 |    0 |             0 |
-| West walls, +12 to +200       |  2,386 |    0 |           260 |
-| East walls, +12 to +205       |  2,345 |    0 |             0 |
-| Gold Street                   |    406 |    0 |             0 |
-| Other streets on the shelves  |    599 |    0 |             0 |
-| The New Tower                 |  8,478 |    0 |             0 |
+- **Houses count with 1/1.8 (concrete, brick) or 1/1.6 (timber) of their
+  strength** until their open fronts have drawn frames.
+- **A zero is a zero for this load only.** The table does not cover fire, blast,
+  or loads one by one. Small blocks are used to find mistakes in the drawing,
+  not as a verdict.
+- **The Carp's ties to the cliff tear at the first loads,** up to 5 times their
+  strength, because its walls settle and hang on the rock. They are extra: with
+  every tie cut it still stands, 0 of 503 at 1.3 times the wind.
+- **Light roofs** are a sum apart; see the top of this page.
 
-- **Read the beach at twice with care.** The test doubled the 13 m of rock over
-  it too, and rock does not get heavier.
-- **Over the safe line at normal load** (60% of breaking): about 240 joints in
-  the village, 60 in the beach hall, 60 in the plank paths, 26 in the west
-  walls, 25 in the Carp, and under 15 in every other group. The aim is none.
-- **Never tested:** everything together on the real skeleton, and any blast.
-- **Load on the arch:** the limit is 40 kPa, averaged over the middle 14 m. By a
-  sum of my pieces, people included, the houses and the studio come to 37 kPa on
-  average and 63 kPa in the heaviest bay of 23 m. The arch has not been tested
-  with them on it.
+### Homes
 
-### What to do next, in this order
+| District               |houses | homes |
+|------------------------|------:|-------:|
+| Hanging Village        |    67 |     67 |
+| Cliff homes            |   556 |    556 |
+| Seven doors            |     7 |      7 |
+| Goodnight Bridge       |    46 |     83 |
+| Gold Street            |    36 |    168 |
+| Four Towers and gaps   |    30 |   1554 |
+| Kite Roofs             |    28 |    174 |
+| Upper walls, west      |    81 |   1017 |
+| Upper walls, east      |   100 |    710 |
+| Last Stair             |     9 |    327 |
+| White Wards            |     7 |      7 |
+| Cloud Gardens, villas  |     8 |      8 |
+| New Tower, homes half  |   522 |   4327 |
+| Moving streets         |    48 |     62 |
+| The Carp               |    12 |     12 |
 
-1. **Run the whole city as one test**, skeleton and all. Send any piece of the
-   skeleton that fails to its owner.
-2. **Ballroom tower at twice the load.** The only big building that still falls.
-   It starts at the bottom of the shaft, at +90, just over the lobby. Widen the
-   lobby core, or bring the four corner columns inside the shaft's line. Steel
-   in the shaft made it worse. `st2.py` tries changes one at a time.
-3. **West walls at twice the load.** It starts with the street slabs of `u.W3b2`
-   and `u.W5j3`. Make those two shorter or give them more piers.
-4. **The Carp at twice the load.** Its floors `u.carp.4.3` and `4.4` bend too
-   far. Use steel floors or narrower bays.
-5. **Beach.** Thicken the twelve ribs and the lamp's chains until none is over
-   60%.
-6. **Village.** Give each house a third prop or a deeper cut in the rock, until
-   nothing is over 60%.
-7. **New Tower's face.** Wait until the Drum's owner reports a pass on the real
-   skeleton. Then add light dressing, with its weight counted: storeys with no glass, builders'
-   nets, one dead crane, a sign that says the flats are for sale.
-8. **White Wards.** Ask the skeleton's owner for more homes on the Gauge above 0
-   m, and for white light on its rim, not pink.
-9. **Fill the bare east cliff** from 0 to +80 between z -100 and -40.
-10. Build the places listed above as not begun.
+Together about 9078. A free-standing house of up to two floors is one home; in
+bigger buildings one home for every 45 m2 of floor (`tools/upper/homes.py`).
+Homes past the edge of the cube, beyond 243 m, are only drawn. Nobody can get
+there, and they are in no count and no test.
+
+### What to do next
+
+1. The village has 68 houses; the story says 88. No free rock of the right kind
+   is left there.
+2. The shelf at +205 in the east lies outside the cube nearly everywhere, so no
+   way leads there. The stairs helper draws the ways into the Cloud Gardens.
+3. White Wards and Cloud Gardens need rooms at street level like Gold Street.
+4. Towers taller than is safe for their base, in a storm from one side.
 
 ### Traps
 
-- **`upper.py` is joined from eight parts,** `upper_a.py` to `upper_h.py`, by
-  `join.py`. Edit the parts. Any script that skips `join.py` tests old code
+- **`upper.py` is joined from fourteen parts** (`upper_0.py` to `upper_l.py`, and
+  `upper_k.py` last) by `join.py`. Edit the parts. Any script that skips `join.py` tests old code
   without saying so.
 - **The towers are built last.** White Wards has to run after the skeleton's
   `finish()`, so it hooks itself there. Look for tower pieces before that and
   you find none.
-- **The tester blows wind inside open frames.** Scale it with `fair()` in
-  `mytest.py`, and leave the rock out of that sum.
 - **Open frames of concrete fail.** Every one I made fell. What stands: solid
   rooms behind, one open bay in front, and that bay in steel.
 - **A stiff column beside a soft building breaks the floor between them,**
@@ -139,9 +119,12 @@ weight and people, with full wind.
   and steel above made the Last Stair and the escalator stand at twice the load.
 - **Open floors and lobbies need a core about 70% as wide as the tower.** At 40%
   the ballroom tower fell.
+- **Verdicts come from `groups.py` only,** which calls the shared
+  `teststand.py`. `allgroups.sh BUILD NAME` runs every group; `ungrouped.py`
+  names pieces no group holds; `overedge.py` finds feet half over an edge.
 - **Pieces must touch exactly.** A gap of 0.2 m counts as nothing there.
 - **Things bolted to the cliff need a rock bolt.** Mark them `cliff=(wall, s)`,
-  and `mytest.py` adds the bolt. The shared export does not.
+  and `rock_bolts()` in `upper_k.py` puts the bolt into the city's data.
 - **The shared cliff arcades fell** in 21 places. The list is `FELL_ONCE` in
   `upper_f.py`. Terraces and plain houses took their places.
 - **Shelves in the far south are 12 m deep.** Arcades don't fit, houses do.

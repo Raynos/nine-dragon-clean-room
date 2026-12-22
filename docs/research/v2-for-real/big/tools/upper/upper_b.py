@@ -18,12 +18,12 @@ def bridge():
             if north and x<1.8 and x+w>-9.4: x=2.; continue                       # the covered way to the White Wards comes in here
             if inn: x+=2.; continue
             if abs(xm+104)<7 or abs(xm+62)<7 or abs(xm-66)<7 or abs(xm-112)<7: x+=2.; continue                         # the four gate houses
-            if -93<xm<-83:                               # the gap: no houses on either side, a low rail, the drop and the city below
+            if -46<xm<-36:                               # the gap: no houses on either side, a low rail, the drop and the city below
                 rail(g,-w/2-.5,w/2+.5,2.6,Y,17,(.36,.09,.06)); g_=g.by(rn.uniform(-1.5,1.5),1.5); db(g_,0,0,Y+.4,Y+.48,2.2,.4,11,WOOD,dist=17); [db(g_,e_*.9,0,Y,Y+.4,.1,.35,0,IRON_,dist=17) for e_ in (-1,1)]; people(g,-w/2,w/2,1.9,2.3,Y,2,rn); lantern(*[g(w/2,2.5)[0],Y+2.7,g(w/2,2.5)[1]],.26,i=1.5,d=17); x+=2.; continue
             if rn.random()<.09 and not inn: x+=rn.uniform(3.5,6); lamp(*[g(0,2)[0],Y+4,g(0,2)[1]],i=4,d=17); q+=1; continue
             nf=1 if inn else rn.choice((2,2,3,3,4,4,5)); d_=dep if not inn else 3.2
             hh=nf*3+.5
-            if not (north and q==26) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),fix=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof')); north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
+            if not (north and q==26) and crossing(x,x+w) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),fix=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof')); north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
             q+=1; x+=w+(0. if rn.random()<.6 else rn.uniform(.8,1.8))
     # four gate houses: two houses, a slab across both, and rooms on it, all cast together: the street goes through underneath
     for q,(x,nf) in enumerate(((-104,5),(-62,6),(66,6),(112,5))):
@@ -46,7 +46,7 @@ def bridge():
             for f,sg in ((N,1),(S,-1)):
                 if sg>0 and -9.6<xm<1.8: continue        # the covered way to the White Wards
                 g=f.by(xm*sg,fr_+.6); house(f'u.stall{i}.{"N" if sg>0 else "S"}',g,dx-1.1,4.6,Y,1,on=crossing(xm,xm),fix=crossing(xm,xm),dist=17,rn=random.Random(f'stall{i}{sg}'),lit=.7,top='none',strong='timber')
-    bx('shell',f'{G}.stage',N,0,0,y0+.28,y1,x1-x0-2.4,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between
+    bx('shell',f'{G}.stage',N,0,0,y0+.28,y1,x1-x0-2.4,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between. By sum: walls 1.5 kPa, roof 2, balcony 4 over a third of it, together about .5 kN for each cubic metre; tested with 1.2
 
     bx('slab',f'{G}.roof',N,0,0,y1,y1+.3,x1-x0-.6,18.6,on=[f'{G}.stage'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')
     for y in (y0+.2,y1-.5): [db(N,0,e*8.75,y-.3,y+.5,x1-x0-1.4,.5,13,(1.,.55,.16),em=1.7,dist=17) for e in (-1,1)]

@@ -6,9 +6,11 @@ H=_ROOT+'/upper/t/head'; shutil.rmtree(H,ignore_errors=True); os.makedirs(H)    
 subprocess.run('git archive HEAD city under | tar -x -C upper/t/head',shell=True,check=True,cwd=_ROOT); print('from commit',subprocess.run(['git','log','-1','--format=%h %s','--','city'],capture_output=True,text=True,cwd=_ROOT).stdout.strip())
 A = H+'/city/'
 B = (_ROOT+'/upper/')
-for f in 'ground districts kit bridges stairs startstair water skeleton band fill_under fill_mix fill_upper scene wind shot sheet check measure sight teststand trial city under'.split():
+import needs
+_mine={'upper','careful','look1','mytest'}; _from=needs.follow(('scene','teststand','cams','sheet','check','measure','sight','trial','city'),needs.read(A))[0]-_mine      # everything the city's own files import, found by following them, not by a list that gets old
+for f in sorted(_from):
     a, b = A+f+'.py', B+f+'.py'
-    if os.path.exists(a) and not (os.path.exists(b) and filecmp.cmp(a, b, False)): shutil.copy(a, b); print('took', f)
+    if not (os.path.exists(b) and filecmp.cmp(a, b, False)): shutil.copy(a, b); print('took', f)
 # the street kit is the under city's: life.py, as it is. A shell may be drawn with its shop front cut out ('draw'); the shared scene.py does not know that key yet, so it is added to my copy, as in under/patch_ts.py
 U=H+'/under/life.py'
 if os.path.exists(U) and not (os.path.exists(B+'life.py') and filecmp.cmp(U,B+'life.py',False)): shutil.copy(U,B+'life.py'); print('took life, the street kit')
