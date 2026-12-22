@@ -4,11 +4,11 @@ go
 
 ## What works
 
-You can climb, fall, fight and talk in plain grey. One street has its real look.
+You can fight on a moving train, climb, fall and talk, in plain grey. One street has its real look.
 
 ## Open this
 
-[Climb the tower, then fall off it](https://raynos.github.io/nine-dragon-clean-room/next/climb/)
+[Fight on the train roof](https://raynos.github.io/nine-dragon-clean-room/next/train/)
 
 ## What is next
 
@@ -16,8 +16,7 @@ Zhen's duel, the whole city in grey, then mission 1.
 
 ## What went wrong
 
-Much of the city falls in the repaired tester. The start hall stands. The great stairs have no
-steps yet.
+The city is not safe yet. In a typhoon the railway's legs and some homes still break.
 
 ## Notes from you
 
