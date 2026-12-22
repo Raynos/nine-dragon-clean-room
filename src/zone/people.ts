@@ -36,8 +36,8 @@ export interface Own { at: readonly Hands[]; way: Hands; hours: Somebody['hours'
 export function planOf(people: People, place: string, o: { rain?: boolean } = {}): { plan: TownPlan; own: Map<string, Own> } {
   const residents: Resident[] = [], own = new Map<string, Own>();
   const adds = (p: Somebody, role: Role, i: number, stops: Resident['stops'], walks: Walk[], pace: number, at: readonly Hands[], way: Hands): void => {
-    const id = `${place}/${p.id}`, seed = 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17; if (own.has(id)) throw new Error(`${id} is there twice`);
-    residents.push({ id, role, voice: p.voice ?? VOICES[i % VOICES.length]!, kind: p.child ? 'child' : undefined, seed, pace: pace * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours });
+    const id = `${place}/${p.id}`, seed = 1 + Math.floor(hash2(i, place.length, 71) * 9000) + i * 17, voice = p.voice ?? VOICES[i % VOICES.length]!; if (own.has(id)) throw new Error(`${id} is there twice`);
+    residents.push({ id, role, voice, kind: p.child ? 'child' : undefined, seed, /* (the old take small steps: faster than this, they slide) */ pace: (voice === 'granny' ? Math.min(pace, 0.64) : pace) * (0.92 + 0.16 * hash2(seed, 5)), stops, walks }); own.set(id, { at, way, hours: p.hours });
   };
   const wet = (p: Somebody, does: Does | undefined, i: number): Hands => (o.rain && !p.dry && !p.child && !does && hash2(i, 13) < 0.67 ? UNDER : handsOf(does));
   const spot = (at: Vec, face: number, does: Does | undefined, seat: number | undefined, kind: Spot['kind']): Spot => ({ ...at, face, kind: seat !== undefined ? 'sit' : kind, ...(seat !== undefined ? { seat } : {}), dry: true, job: jobOf(does) });

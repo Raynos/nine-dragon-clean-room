@@ -10,14 +10,14 @@ import { away, CARDS, NEAR } from '../city/district';
 import { planOf, sharedOf, type Own, type People } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
-const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const;
+const WIDE = 1.2, FAR = 32, STEPS = 28, LIGHT = [0.02, 0.022, 0.026] as const, /** the evening sky over a square on whoever turns their back on the lamps: a street at night has 0.4 of it (one/m3/folk.ts) */ OPEN_SKY = 1;
 const files = import.meta.glob<People>('../../districts/*/people.ts', { import: 'people' }) as Readonly<Record<string, (() => Promise<People>) | undefined>>;
 type Somebody = Live & { i: number; walk: unknown; scared: number };
 
 async function crowdOf(o: Zone, more: () => readonly Live[]): Promise<{ draw(dt: number): void; end(): void }> {
   const { game } = o, there = sharedOf(game.scene); if (there) { there.joins(more); return { draw() {}, end() { there.joins(() => []); } }; }
-  const [{ CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
-  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); let t = 0;
+  const [{ SHOPS, SKY }, { CrowdView }, { Things }, { FloorShade }, { HER, nightDye, nightRoster }] = await Promise.all([import('../../crowd/sky'), import('../../crowd/view'), import('../../crowd/things'), import('../../crowd/floor-shade'), import('../../crowd/wardrobe')]);
+  const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((x) => x.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }); view.group.name = 'people'; await view.make(); SHOPS.much.value = 0; SKY.much.value = OPEN_SKY; let t = 0;
   return { draw(dt) { t += dt; view.draw(dt, t, game.camera.position, more(), null); }, end() { game.scene.remove(view.group); } };
 }
 
