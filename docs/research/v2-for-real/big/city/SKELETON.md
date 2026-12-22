@@ -54,6 +54,7 @@ see: the whole valley floor is at one height, level with the upper river.
 - **The New Tower stands on the Drum.** The Drum ends in a ring of concrete
   5.5 m deep, from radius 24 to 46. Its top is 0 m. The road to the east gate
   runs through the New Tower's ground floor, so keep that open to +5.
+- **Not proved yet: the Drum falls under it.** See "What is proved".
 - **The New Tower must be light:** a steel frame of 3 kN per cubic metre, on
   short walls up to +5 and a solid ring beam from +5 to +9.5. A concrete New
   Tower fails at twice its load.
@@ -321,9 +322,7 @@ eight times too much. So the wind is scaled for each structure tested alone:
   every inside wall.
 - **The unscaled wind was not passed.** For the Drum with the New Tower the
   tester alone would push 926 MN. The scaled push is 150 MN.
-- **Margin: none proved.** At the scaled wind the real Drum loses 23 blocks,
-  all small. At 1.25 times it loses 139, with 15 pieces of outer wall. At twice
-  the wind, three quarters of it falls.
+- **Margin above that wind: not measured** since the repairs of 22 December.
 
 `fair_wind()` in `teststand.py` does this. `raw=1` turns it off.
 
@@ -346,12 +345,17 @@ block is stiff and hides bending. A part is only finished when both say 0.
 | bridges                         |        |        |        |         |
 | Drum, east roads, 6 bridges     |  4,072 |      0 |      0 | not run |
 | (without the New Tower)         |        |        |        |         |
-| Gauge, great arch, high         |  4,502 |      0 | **84** | not run |
+| **Drum with the New Tower**     | 12,550 |**9,893**| not run| not run |
+| Gauge, great arch, high         |  4,503 |      0 |      0 | not run |
 | bridges, 7 small bridges        |        |        |        |         |
-| Dam                             |    294 |      0 |  **4** | not run |
+| Dam (without the lake's push)   |    294 |      0 |      0 | not run |
 | Street at 0 and south ridge     |    494 |      0 |      0 | not run |
 | Cable car stations              |     32 |      0 |      0 | not run |
 | Six stairs up the walls         |  3,615 |      0 |      0 | not run |
+
+**The Drum with the New Tower on it fails** (fast tester, big blocks, the copy of
+`upper.py` in `tools/city`). The Drum's ring under the tower and the tower's own
+foot walls shear first. So the Drum's 0 is for the Drum alone.
 
 The railway with the main tower alone was run at twice the load: 950 of 4,179
 fall, all but 4 in the main tower.
@@ -428,6 +432,13 @@ Cut into small blocks (7,924), still nothing falls. By hand:
 - **The legs of the west road** stood half off the west tower's wall. They now stand
   along the wall, askew under the road, and the road is one length of steel.
 - **Floors inside the towers** were tied end to end. Each now lies on two beams.
+- **The inside walls did not stand on each other.** In all four towers each one
+  stopped 0.8 m below the next, 821 gaps in all. The street slab once filled that
+  gap, but the streets are now separate lengths. So the outer wall carried every
+  inside wall by its edge. They now run through, and stop only at the rim. This
+  took the Gauge from 84 fallen small blocks to none.
+- **The beam under the Gauge's room floors** was cast to both the outer wall and the
+  inside walls, and sheared as they settled. It is now cast to the outer wall only.
 - **The Gauge's two street doors** carry the whole tower on their lintels. Each has
   a gateway in front, 2.6 m deep and 15 m high, with the same opening.
 - **The end of the Gauge's spiral street** had no bracket. It has one.
@@ -437,6 +448,38 @@ by 11,400 to 13,200 kN. Plain rock bolts give way at about 10,000. The top lengt
 each pier now has strand anchors: 8 of 1,650 kN each, 12 m into the rock. The
 tester lets that patch, 8.2 by 2.6 m, pull 21,000 kN before it breaks. **It does not
 check the anchors or the rock behind them.** That is a hand sum only.
+
+### The dam
+
+Its two ends stand on high rock beside columns 124 m taller. The tall ones settle
+and the short ones cannot, so the solid joint between them sheared. There is now a
+contraction joint at each end, as in real dams: the sides press on each other and
+settle apart.
+
+**The lake is not in the test.** The testers have no water load. By hand, for a lake
+at -4 and an arch of 170 m radius that bulges towards the water:
+
+| Check                        | Needs          | Has                      |
+|------------------------------|----------------|--------------------------|
+| Arch at the foot, 26 m thick | 12.6 MPa       | breaks at 26.8           |
+| Arch at -93, 17 m thick      | 9.2 MPa        | breaks at 26.8           |
+| Rock at the arch's two ends  | up to 12.6 MPa | 5 allowed, 15 breaks     |
+
+This takes the arch as carrying all the water, which is the hard case. **The rock at
+the ends is over what is allowed.** Wider ends, three times as thick where they meet
+the rock, would cure it. They are not drawn.
+
+### The great arch's four seats
+
+They were tested on "strong rock". Nothing showed that the rock there is strong, so
+they are now on the same rock as everything else. By hand, for the hardest pressed
+seat, 11.2 by 7.2 m:
+
+| Check                       | Needs            | Has                     |
+|-----------------------------|------------------|-------------------------|
+| Bearing, with its bending   | 1.3 + 1.7 MPa    | 5 allowed, 15 breaks    |
+| Sliding, share of the push  | 0.25             | about 0.6               |
+| Pull-out                    | none: it is always pressed in | -          |
 
 ### The six stairs up the walls
 
@@ -511,103 +554,38 @@ same faults. Results there may be too kind until these fixes are copied.
 - `forces.py` printed the forces of a different model until this day: it left out
   the asked-for gaps. The sums for the railway were checked again and did not change.
 
-### The older table
-
-Each part was tested alone, on rock, with crowds and full typhoon. "Broke"
-counts tester blocks. The tester breaks a joint at 100% of its strength. The aim
-is to stay under 60%, and no part below meets that aim everywhere yet.
-
-| Part                 | Blocks | Normal load      | Twice the load      |
-|----------------------|-------:|------------------|---------------------|
-| Great arch           |    627 | stands, 0 broke  | stands, 0 broke     |
-| West tower           |  1,654 | stands, 0 broke  | 16 broke            |
-| Main tower           |  3,570 | 20 broke         | **fails**, 880      |
-| Gauge                |  3,527 | 23 broke         | **fails**, 1,220    |
-| Drum and New Tower   |  4,042 | 23 broke         | **fails**, 2,570    |
-| Street at 0 m        |    482 | stands, 0 broke  | not run             |
-| Dam, stand-in homes  |  1,309 | 41 broke         | not run             |
-| Prow and tongue      |  3,121 | **fails**, 61    | not run             |
-| Railway, legs and    |  3,935 | **fails**, 220,  | not run             |
-| main tower           |        | the whole track  |                     |
-| Roads, landings      |        | not proved       | not run             |
-
-At normal load what breaks is streets, room floors, their beams and one door
-frame each in the Gauge and the Drum. **The Drum's pass is fragile.** Small
-changes to its streets and doors gave anything from 4 to about 250 broken
-blocks. Do not call it safe yet.
-
-**The start does not stand yet.** The tongue and its two struts fall in the prow
-test. The hall's beams on the ground floor go first, then the struts, at 261%
-and 393%. **All eleven lengths of the railway fall too.**
-
-**The whole city has never been tested in one piece.** The road and landing runs
-gave no usable result.
-
-### What was tried
+### What was tried before
 
 **Great arch.** A plain concrete rib fell every time, even with seats tilted into
 the thrust. It now has two trussed steel ribs and a light steel deck. Its feet
-run 12 m into real rock. The deck and every post kept their places. It carries
-homes of up to 40 kPa over the middle 14 m; a small model stood at 60. Its worst
-joint, a seat, is at 86%.
+run 12 m into real rock. It carries homes of up to 40 kPa over the middle 14 m.
 
-**Drum with the New Tower.**
+**Drum with the New Tower.** It fell until these changes: brackets under the
+Drum's rim, foot walls the full 21 m deep under the New Tower, a 6 m concrete ring
+under the walls, and streets on sliding bearings. A New Tower of 140 m lost about
+as many streets as one of 215 m, so its height was left alone.
 
-- A simple frame model stood at twice its load, with a worst part at 88%. It also
-  stood with any one of four inside walls removed. That model had an outer wall
-  of 2.2 m thinning to 1.5. The skeleton's is at least 3.4 m thick, with inside
-  walls 2.4 m thinning to 2.0. That exact mix was never run in the small model.
-- The real skeleton adds doors, streets and homes. It fell until these changes:
-  brackets under the Drum's rim, foot walls the full 21 m deep under the New
-  Tower, a 6 m concrete ring under the walls, and streets on sliding bearings.
-- A New Tower of 140 m lost about as many streets as one of 215 m. So making it
-  shorter does not help, and its height was left alone.
-- At twice the load, the beams between the inside walls bend too far, first at
-  the top street (-28) and then at the lowest (-147).
-
-**Gauge.** Its inside walls barely touched the outer wall, so 2,881 blocks fell.
-They now run into the wall's corners, with a ring of beams at each street. At
-twice the load it still fails. The street edges go first at the top turn, then
-the lowest street by the door.
-
-**Streets in all four towers** are now separate slabs. Each has one fixed bearing
-on the inner beam and slides on the other. Slabs cast to the walls tore when the
-tower moved by a few millimetres.
+**Streets in all four towers** are separate slabs. Slabs cast to the walls tore when
+the tower moved by a few millimetres.
 
 ### Next steps, in order
 
-1. **Drum.** The worst joints in every run are where wall bay 0 meets its
-   neighbours, 1 and 31, at the lowest street (-147). They are at about 260%.
-   Next are the inside walls at the belt of beams at -166, at about 250%. Start
-   there: thicken the outer wall below -120 (`tw=` in `DRU=` and the slope in
-   `wt` in `kit.py`), or move that door off the most loaded bay.
-   **Two things made it worse:** more and wider ring beams (146 broke) and doors
-   3.4 m wide (153 broke). Neither is in the files.
-2. **Gauge at twice its load.** Hold the last two bays of the top turn, 22 and
-   23, where the spiral ends. Then look at the door in bay 1 of the lowest
-   street, and at the wall joint `gauge.1.0.fin` to `gauge.0.23.low0`.
-3. **Main tower at twice its load.** The top street at -39 goes first, near bays
-   14 and 29, next to the cross street's doors.
-4. **The start and the railway.** In the prow, strengthen the hall's lowest
-   beams (`prow.0.bx...`) and the tongue's struts. For the railway, look first
-   at the leaning legs on the main tower's rim (`line.rakerW-1`, 388%) and the
-   beams between the legs at E1 and W1.
-5. **Red Door's lengthwise fall: tried, no answer yet.** The block was blasted
-   with the stand-in houses round it. Those houses fall without any blast (253
-   of 661 blocks), so the run shows nothing about the gap. Use the real homes
-   from `under.py`, 4 m off both ends. First make them stand with no blast. Then
-   run `teststand.py "Red Door block,<neighbours>" --blast 173,-55,39,5`. If one
-   is hit, widen only that side's gap, and tell the under city's designer.
-6. **Join the halves.** Copy in `under.py` and `upper.py`, run `check.py`, then
-   test `all`.
-7. Add the mission places below, then finish the band round 0 m.
-8. Final pictures. The stones and seated person hide the lower left of the start
-   view, and the paving is too white. The arch and the New Tower are still bare.
+1. **Drum with the New Tower** on it, at normal load.
+2. Add the mission places below, with their kept space.
+3. **Red Door's lengthwise fall: no answer yet.** The block was blasted with the
+   stand-in houses round it, and those fall without any blast. Use the real homes
+   from `under.py`, 4 m off both ends, once they pass with no blast. Then run
+   `teststand.py "Red Door block,<neighbours>" --blast 173,-55,39,5`. If one is
+   hit, widen only that side's gap, and tell the under city's designer.
+4. More homes, stairs and bridges on the bare outsides, tested with their weight.
+5. Twice the load: list what misses it.
+6. **Join the halves.** Copy in `under.py` and `upper.py`, run `check.py`, then test
+   `all`. The whole city has never been tested in one piece.
+7. Run every part again when the repaired tester lands.
 
-To test here: `CITY=none python3 sight.py`, copy `pieces.json` and `fixed.json`
-to `proof/sk/`, then `PIECES=proof/sk teststand.py drum load=2 -v`. On the Mac
-mini, use `./mini-job test city drum load=2 -v`. `why.py drum` prints what breaks
-first. `proof/last.log` holds the runs behind the table.
+To test here: `python3 quick.py '<part>,<part>' -v` in `tools/city`. Add `fine=1` for
+small blocks, `old=1` for the old tester, `load=2` for twice the load. `breaks.py`
+prints which joints give way, round by round, and `forces.py` what each carries.
 
 ### Pieces with negative sizes: fixed
 

@@ -33,7 +33,7 @@ def export(sel,name,wind=1.):
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
             (xa,ya,za),(xb,yb,zb),dp,wd=q['seg']; l=math.dist((xa,ya),(xb,yb)); ux,uy=(xb-xa)/l,(yb-ya)/l; nx,ny=(-uy,ux) if ux>0 else (uy,-ux); e=.12; foot=k=='archfoot'
             out.append(dict(r,kind='beam',mat='rc' if foot else 'steel',**{'from':[xa-ux*e+nx*dp/2,ya-uy*e+ny*dp/2,za],'to':[xb+ux*e*(not foot)+nx*dp/2,yb+uy*e*(not foot)+ny*dp/2,zb]},size=[wd,dp],**(dict(cell=[30,30,30]) if foot else {})))
-            if foot: sg=1 if ux>0 else -1; rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock_strong',mid=[xb+sg*9,(yb+4-262)/2,zb],size=[24,262+yb+4,13])); J.append(dict(a=q['id'],b=f"rock:{q['id']}:{rk}",type='fixed'))
+            if foot: sg=1 if ux>0 else -1; rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[xb+sg*9,(yb+4-262)/2,zb],size=[24,262+yb+4,13])); J.append(dict(a=q['id'],b=f"rock:{q['id']}:{rk}",type='fixed'))
             continue
         if k=='slab' and L<.4: continue
         if k=='arch' and q.get('ends'):
@@ -111,7 +111,7 @@ def export(sel,name,wind=1.):
         if q['g'] in TOW and q['id'].endswith('.lip'):      # so does each edge beam
             t_,j_,i_=q['id'].split('.')[:3]; J+=[dict(a=q['id'],b=b,type='none') for b in have if b.startswith(f'{t_}.{j_}.') and b.endswith('.lip') and b!=q['id']]
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
-    for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(a=q['id'],b=b,type=t_) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
+    for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(a=q['id'],b=b,type=t_) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin'),('lean','rest')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue

@@ -261,8 +261,8 @@ def cliff_streets(name,k,j,s0,s1,lv=None,step=19.,bay=8.4,open=False,style=None,
     stack(name,b,s0,s1,lv,lambda s:front(k,s,lo+1),lambda s,y:inv(k,s,max(y,lo+.5)),bay=bay,style=style,open=open,skip=sk,lit=lit,**kw)
 # ------------------------------------------------------------------ hollow towers: a concrete drum, a radial wall between every two homes, ring streets on flared brackets
 HT={}
-def hollow_new(name,TL,rim,n,hd,lg,tw=3.,helix=0.,first=1,fill=.8,lit=.42,bare=(),low=None,windows=(2,3,8,9,14,15,20,21),baseways=(),label=None,hue=(1.,.55,.2),signs={},fin=(1.6,1.2),tie=(1.6,2.4),belts=(),portal=0.,core=0.):
-    x,z,Ro,d=TOWER[name]; HT[name]=dict(fin=fin,tie=tie,belts=belts,portal=portal,core=core,name=name,x=x,z=z,Ro=Ro,d=d,TL=TL,rim=rim,n=n,hd=hd,lg=lg,tw=tw,helix=helix,first=first,fill=fill,lit=lit,bare=bare,low=low,win=windows,ways=baseways,doors={},gal={},hue=hue,signs=signs); return HT[name]
+def hollow_new(name,TL,rim,n,hd,lg,tw=3.,helix=0.,first=1,fill=.8,lit=.42,bare=(),low=None,windows=(2,3,8,9,14,15,20,21),baseways=(),label=None,hue=(1.,.55,.2),signs={},fin=(1.6,1.2),tie=(1.6,2.4),belts=(),portal=0.,core=0.,freeledge=False):
+    x,z,Ro,d=TOWER[name]; HT[name]=dict(fin=fin,tie=tie,belts=belts,portal=portal,core=core,freeledge=freeledge,name=name,x=x,z=z,Ro=Ro,d=d,TL=TL,rim=rim,n=n,hd=hd,lg=lg,tw=tw,helix=helix,first=first,fill=fill,lit=lit,bare=bare,low=low,win=windows,ways=baseways,doors={},gal={},hue=hue,signs=signs); return HT[name]
 def level(T,j,i): return T['TL'][j]+(T['helix']*i/T['n'] if j else 0.)
 def sector(T,px,pz): return int(math.floor((math.atan2(pz-T['z'],px-T['x'])%(2*math.pi))/(2*math.pi)*T['n']))%T['n']
 def door_open(T,j,i,H): return H<4 and (j,i) in T['doors']
@@ -275,7 +275,7 @@ def hollow_build(T):
     def ties(y,i,tag,ft,on):                             # a beam from each inside wall to the next, at the inner edge and against the outer wall: they tie the tower into one, and the street lies on them
         w_,h_=T['tie']; c,s,yw=ring(rc+.5,rc+.5+w_,y-h_,y,i,2*(rc+.5+w_/2)*math.tan(math.pi/n)-ft+.1); add('beam',f'{name}.{tag}.tie',c,s,yw,on=on,col=CONC,g=name,dist=d_)
         if 'belt' in tag: return
-        c,s,yw=ring(rb-1.3,rb+.05,y-2.4,y,i,2*(rb-.65)*math.tan(math.pi/n)-ft-.5); add('beam',f'{name}.{tag}.ledge',c,s,yw,on=on[:1],col=CONC,g=name,dist=d_)
+        c,s,yw=ring(rb-1.3,rb+.05,y-2.4,y,i,2*(rb-.65)*math.tan(math.pi/n)-ft-.5); add('beam',f'{name}.{tag}.ledge',c,s,yw,on=on[:1],col=CONC,g=name,dist=d_,**(dict(clear=[f'{name}.{e}.{q}.fin*' for q in (i,(i+1)%n) for e in (int(tag.split('.')[0])-1,int(tag.split('.')[0]))]) if T['freeledge'] else {}))
     for i in range(n):
         c,s,yw=ring(max(rc-3.,T['core']),Ro+3.,TL[0]-6.,TL[0],i); raft_=add('foundation',f'{name}.raft{i}',c,s,yw,on='rock',col=CONC,g=name,dist=T['low'] or d_)      # a ring of concrete 6 m deep under the walls, wider than they are
         Y=[level(T,j,i) for j in range(nl)]+[1e9]; pf=pw_=raft_; rm_=rim(i); rf=min(rim(i),rim((i-1)%n))
@@ -288,12 +288,12 @@ def hollow_build(T):
                 a_,b_=y0+H*q/k,y0+H*(q+1)/k; t=wt((a_+b_)/2); c,s,yw=ring(rb,rb+t,a_,b_,i); id=f'{name}.{j}.{i}'+('' if q==k-1 else f'.low{q}')
                 pw_=add('wall',id,c,s,yw,on=[pw_],col=CONC,g=name,arch=door if door and q==0 else ((2.5,7.,2.6) if j==0 and i in T['ways'] and q==0 else None),dist=dd)
             if j==0 and i in T['ways'] and T['portal']:      # a gateway in front of a street door: the wall over the door carries the whole tower above it
-                t=wt(y0+6); c,s,yw=ring(rb+t-.05,rb+t+T['portal'],y0,y0+min(H,24.),i,2*(rb+t)*math.tan(math.pi/n)-.7); add('wall',f'{name}.{j}.{i}.gate',c,s,yw,on=[f'{name}.raft{i}'],col=CONC,g=name,arch=(2.5,7.,2.6),dist=dd,clear=[f'{name}.{j}.{(i+q)%n}{e}' for q in (-1,1) for e in ('','.*','.low*')]+[f'{name}.out*'])      # it touches the wall of its own bay only
+                t=wt(y0+6); c,s,yw=ring(rb+t-.05,rb+t+T['portal'],y0,y0+min(H,16.),i,2*(rb+t)*math.tan(math.pi/n)-.7); add('wall',f'{name}.{j}.{i}.gate',c,s,yw,on=[f'{name}.raft{i}'],col=CONC,g=name,arch=(2.5,7.,2.6),dist=dd,clear=[f'{name}.{j}.{(i+q)%n}{e}' for q in (-1,1) for e in ('','.*','.low*')]+[f'{name}.out*'])      # it touches the wall of its own bay only
             # the radial wall on the near edge of this bay, from rock to rim
             up=min(Y[j+1],rf); 
             if up-y0>1.5 and not gap:
-                kk=max(1,math.ceil((up-.8-y0)/26))
-                for q in range(kk): h0,h1=y0+(up-.8-y0)*q/kk,y0+(up-.8-y0)*(q+1)/kk; ft=thick((h0+h1)/2); c,s,yw=ring(rc,rfo,h0,h1,i,ft,True); pf=add('wall',f'{name}.{j}.{i}.fin'+('' if q==kk-1 else f'.low{q}'),c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
+                lid=.8 if up==rf else 0.; kk=max(1,math.ceil((up-lid-y0)/26))      # each fin stands on the one below: the streets lie between the fins and do not pass through them
+                for q in range(kk): h0,h1=y0+(up-lid-y0)*q/kk,y0+(up-lid-y0)*(q+1)/kk; ft=thick((h0+h1)/2); c,s,yw=ring(rc,rfo,h0,h1,i,ft,True); pf=add('wall',f'{name}.{j}.{i}.fin'+('' if q==kk-1 else f'.low{q}'),c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
             if j<T['first'] or rm_<y0+2: continue
             c,s,yw=ring(rc-lg,rb+.05,y0-.8,y0,i); ft=thick(y0); fins_=[f'{name}.{j-1}.{i}.fin',f'{name}.{j-1}.{(i+1)%n}.fin']; ties(y0-.82,i,f'{j}.{i}',ft,fins_); bw_=min(1.15,ft-.12); cl_,sl_,yl_=ring(rc-lg*.93,rc-lg*.93+1.,y0-2.1,y0-.82,i,2*(rc-lg*.93+.5)*math.tan(math.pi/n)-.04); add('beam',f'{name}.{j}.{i}.lip',cl_,sl_,yl_,on=[f'{name}.{j}.{i}.bracket2'],col=CONC,g=name,dist=dd); sl=add('slab',f'{name}.{j}.{i}.street',c,s,yw,on=[f'{name}.{j}.{i}.tie',f'{name}.{j}.{i}.ledge',f'{name}.{j}.{i}.lip'],gap=ft+.14,split=lg+.5+T['tie'][0]/2,mat=2,col=PAVE,g=name,dist=dd); a=math.radians(90-yw); rr=rc-lg/2; WALK.append((x0+math.cos(a)*rr,y0,z0+math.sin(a)*rr,(rr*math.tan(math.pi/n)),lg/2,yw,dd,sl))
             for q,(f1,h0,h1) in enumerate(((.38,-6.5,-4.8),(.68,-4.95,-3.4),(.97,-3.8,-2.03))): c,s,yb=ring(rc-lg*f1,rc+.25,y0+h0,y0+h1-.09,i,min(1.15,ft-.12),True); add('beam',f'{name}.{j}.{i}.bracket{q}',c,s,yb,on=[f'{name}.{j-1}.{i}.fin'],col=CONC,g=name,dist=dd)
