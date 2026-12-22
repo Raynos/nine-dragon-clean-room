@@ -1,0 +1,100 @@
+// The only way to commit. Commits exactly the files you name, checks them, and publishes to main.
+//
+//   node tools/ship.mjs -m "Refuse houses that step out past their foot (B4a)" -- tools/a.mjs tests/a.test.ts
+//
+//   -m "..."            the subject: a plain sentence, starting with a verb and ending with the row.
+//                       A second -m adds a paragraph
+//   --dry-run           run every check, commit nothing
+//   --take-in           only bring in the server's commits
+//   --joined-by-hand    you have put the server's changes into your file yourself
+//
+// Files somebody else is working on are never read, committed or changed. Checks are found by
+// folder: every tools/ship/checks/*.mjs is run on every commit.
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { ownerWord, sayOwner } from './ship/owner.mjs';
+import { Refused, buildTree, changes, git, heldFiles, named, publish, readBlob, root, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+
+const say = (line) => console.log(line);
+
+function message(parts) {
+  const subject = parts[0]?.trim() ?? '';
+  const wrong = [];
+  if (!subject) throw new Refused('Say what the commit does: -m "Refuse houses that step out past their foot (B4a)"');
+  if (/\n/.test(subject) || subject.length > 100) wrong.push('The subject is one line of at most 100 letters.');
+  if (!/^[A-Z][a-z]+ /.test(subject)) wrong.push('The subject is a plain sentence that starts with a verb, such as "Refuse ...".');
+  if (!/ \((?:[A-Z]\d+[a-z]?(?:, ?[A-Z]\d+[a-z]?)*|plan)\)$/.test(subject)) wrong.push('The subject ends with the row, such as (B4a). For the lead\'s own papers, (plan).');
+  if (/co-authored-by/i.test(parts.join('\n'))) wrong.push('No co-author line.');
+  if (wrong.length) throw new Refused(wrong.join('\n'));
+  const ends = ['Assisted-by: Claude:claude-opus-5-6'];
+  const session = process.env.CLAUDE_CODE_BRIDGE_SESSION_ID;
+  if (/^session_\w+$/.test(session ?? '')) ends.push(`Claude-Session: https://claude.ai/code/${session}`);
+  const body = parts.slice(1).join('\n\n').split('\n').filter((line) => !/^(Assisted-by|Claude-Session):/.test(line)).join('\n').trim();
+  return [subject, body, ends.join('\n')].filter(Boolean).join('\n\n') + '\n';
+}
+
+/** Every change this push would publish, including commits made here by hand and not pushed yet. */
+async function check(base, tree, text) {
+  const server = git(['rev-parse', 'refs/remotes/origin/main']);
+  const changed = changes(server, tree).map(({ path, from, to }) => {
+    const bytes = () => readBlob(to.sha);
+    const size = to ? Number(git(['cat-file', '-s', to.sha])) : 0;
+    const start = to && size < 20e6 ? bytes() : null;
+    return { path, from, to, size, bytes, text: start && !start.subarray(0, 8000).includes(0) ? start.toString('utf8') : null,
+      before: () => (from ? readBlob(from.sha).toString('utf8') : null) };
+  });
+  const words = { path: 'the commit message', to: true, size: 0, text, before: () => null };
+  const folder = join(import.meta.dirname, 'ship/checks');
+  const wrong = [];
+  for (const file of readdirSync(folder).filter((name) => name.endsWith('.mjs')).sort()) {
+    const { default: run } = await import(join(folder, file));
+    wrong.push(...await run(file === 'private.mjs' ? [...changed, words] : changed, { root, tree, base, writeOut, say, git }));
+  }
+  if (wrong.length) throw new Refused(`Refused. Nothing was committed.\n${wrong.slice(0, 40).map((line) => `  ${line}`).join('\n')}`);
+}
+
+async function ship() {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: {
+    message: { type: 'string', short: 'm', multiple: true, default: [] },
+    'dry-run': { type: 'boolean' }, 'take-in': { type: 'boolean' }, 'joined-by-hand': { type: 'boolean' },
+  } });
+  if (values['take-in']) {
+    await withLock('ship', takeIn, say);
+    return finish();
+  }
+  const text = message(values.message);
+  const files = named(positionals);
+  await withLock('ship', async () => {
+    for (let round = 1; ; round++) {
+      const base = takeIn();
+      const { tree, snaps, joined } = buildTree(base, files, { byHand: values['joined-by-hand'] });
+      const mine = new Set(changes(base, tree).map(({ path }) => path));
+      for (const path of files.filter((name) => !mine.has(name))) say(`${path}: already on main as it is.`);
+      if (!mine.size) { say('Nothing to commit.'); return; }
+      await check(base, tree, text);
+      if (values['dry-run']) { say(`Every check passed for ${[...mine].join(', ')}. Nothing was committed.`); return; }
+      const commit = publish(base, tree, text, snaps);
+      if (!commit) {
+        if (round === 8) throw new Refused('The server moved eight times in a row. Nothing was committed. Try again.');
+        continue;
+      }
+      for (const path of joined) say(`${path}: joined with a change that was already on the server. Read it again.`);
+      say(`Committed and pushed ${commit.slice(0, 8)}: ${[...mine].join(', ')}`);
+      return;
+    }
+  }, say);
+  finish();
+}
+
+function finish() {
+  const held = heldFiles();
+  if (held.length) say(`Changed on the server and here, so left alone until their owner ships them: ${held.join(', ')}`);
+  sayOwner(ownerWord(tip()), say);
+}
+
+try { await ship(); } catch (error) {
+  if (!(error instanceof Refused) && error.code !== 'ERR_PARSE_ARGS_UNKNOWN_OPTION') throw error;
+  console.error(error.message);
+  process.exitCode = 1;
+}

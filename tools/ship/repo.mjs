@@ -1,0 +1,310 @@
+// The git half of `ship`: one lock, taking in the server's commits, and building a commit out of
+// named files only. It never uses the shared index to build a commit, and never runs stash, reset,
+// checkout, restore, clean, pull or a forced push.
+//
+// `held` files: the server changed a file that somebody here has unfinished work in. Their copy is
+// left alone, and we remember which version it was made from. When that file is shipped, the two are
+// joined line by line, so the server's change is not undone by accident.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+
+/** Something the person running the tool can put right. Shown without a stack trace. */
+export class Refused extends Error {}
+
+const run = (args, options = {}) =>
+  spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.quotePath=false', ...args],
+    { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30, ...options });
+
+export const root = (() => {
+  const found = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  if (found.status !== 0) throw new Refused('Run this inside the repository.');
+  return found.stdout.trim();
+})();
+
+export function git(args, options = {}) {
+  // Another helper's git may hold the shared index for a moment.
+  for (let tries = 0; ; tries++) {
+    const done = run(args, options);
+    if (done.status === 0) return options.encoding === null ? done.stdout : done.stdout.trim();
+    if (/index\.lock|cannot lock ref/.test(String(done.stderr)) && tries < 100) { sleep(100); continue; }
+    throw new Error(`git ${args.join(' ')}\n${done.stderr}`);
+  }
+}
+const ok = (args) => run(args).status === 0;
+export const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+const own = resolve(root, git(['rev-parse', '--git-common-dir']), 'ship');
+mkdirSync(own, { recursive: true });
+const HELD = join(own, 'held.json');
+const JOURNAL = join(own, 'journal.json');
+const readJson = (file, otherwise) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : otherwise);
+const writeJson = (file, value) => {
+  writeFileSync(`${file}.${process.pid}`, JSON.stringify(value, null, 1));
+  renameSync(`${file}.${process.pid}`, file);
+};
+
+/** One at a time. The system drops the lock when its holder dies, so it can never go stale. */
+export async function withLock(name, work, log = console.error) {
+  const lock = new DatabaseSync(join(own, `${name}.lock`), { timeout: 0 });
+  const who = join(own, `${name}.holder`);
+  const started = Date.now();
+  let said = 0;
+  for (;;) {
+    try { lock.exec('BEGIN EXCLUSIVE'); break; } catch (error) {
+      if (!/locked|busy/i.test(error.message)) throw error;
+      if (Date.now() - started > 20 * 60_000) throw new Refused(`Waited 20 minutes for the ${name} lock. Tell the lead.`);
+      if (Date.now() - said > 15_000) {
+        said = Date.now();
+        log(`Waiting for a turn. Now: ${existsSync(who) ? readFileSync(who, 'utf8') : 'another helper'}`);
+      }
+      sleep(100 + Math.random() * 100);
+    }
+  }
+  try {
+    writeFileSync(who, `process ${process.pid}, since ${new Date().toISOString()}`);
+    return await work();
+  } finally {
+    lock.exec('ROLLBACK');
+    lock.close();
+  }
+}
+
+// Files, as git sees them: { mode, sha }, or null when there is none.
+
+const blobSha = (bytes) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+
+function onDisk(path, file = join(root, path)) {
+  let stat;
+  try { stat = lstatSync(file); } catch { return null; }
+  if (stat.isDirectory()) return { mode: '040000', sha: 'folder' };
+  if (stat.isSymbolicLink()) return { mode: '120000', sha: blobSha(Buffer.from(readlinkSync(file))) };
+  return { mode: stat.mode & 0o111 ? '100755' : '100644', sha: blobSha(readFileSync(file)) };
+}
+
+const same = (a, b) => a?.sha === b?.sha && a?.mode === b?.mode;
+
+function inIndex(paths) {
+  const found = new Map();
+  for (let i = 0; i < paths.length; i += 500) {
+    const text = git(['--literal-pathspecs', 'ls-files', '-z', '--stage', '--', ...paths.slice(i, i + 500)]);
+    for (const line of text.split('\0')) {
+      const match = line.match(/^(\d{6}) ([0-9a-f]{40}) \d\t([^]*)$/);
+      if (match) found.set(match[3], { mode: match[1], sha: match[2] });
+    }
+  }
+  return found;
+}
+/** ls-tree reads plain paths, not patterns. */
+function inTree(tree, paths) {
+  const found = new Map();
+  for (let i = 0; i < paths.length; i += 500) {
+    for (const line of git(['ls-tree', '-z', tree, '--', ...paths.slice(i, i + 500)]).split('\0')) {
+      const match = line.match(/^(\d{6}) \w+ ([0-9a-f]{40})\t([^]*)$/);
+      if (match) found.set(match[3], { mode: match[1], sha: match[2] });
+    }
+  }
+  return found;
+}
+
+/** What changed between two commits or trees: [{ path, from, to }]. */
+export function changes(from, to) {
+  if (from === to) return [];
+  const parts = git(['diff-tree', '-r', '-z', '--no-renames', from, to]).split('\0');
+  const found = [];
+  for (let i = 0; i + 1 < parts.length; i += 2) {
+    const [oldMode, newMode, oldSha, newSha] = parts[i].slice(1).split(' ');
+    const side = (mode, sha) => (mode === '000000' ? null : { mode, sha });
+    found.push({ path: parts[i + 1], from: side(oldMode, oldSha), to: side(newMode, newSha) });
+  }
+  return found;
+}
+
+export const readBlob = (sha) => git(['cat-file', 'blob', sha], { encoding: null });
+
+function setIndex(path, entry) {
+  if (entry) git(['update-index', '--add', '--cacheinfo', `${entry.mode},${entry.sha},${path}`]);
+  else git(['update-index', '--force-remove', '--', path]);
+}
+
+/** Put the committed version on disk, but only over the exact version we expect to find there. */
+function replaceOnDisk(path, expected, wanted) {
+  const file = join(root, path), aside = join(own, `aside.${process.pid}`);
+  if (expected) {
+    try { renameSync(file, aside); } catch { return false; }
+    if (!same(onDisk(path, aside), expected)) { renameSync(aside, file); return false; }
+  } else {
+    // Nothing of that name, and no file or link standing where one of its folders must go.
+    if (onDisk(path)) return false;
+    for (let up = dirname(path); up !== '.'; up = dirname(up)) {
+      const above = onDisk(up);
+      if (above && above.sha !== 'folder') return false;
+    }
+  }
+  if (wanted) {
+    try { git(['checkout-index', '--force', '--', path]); } catch (error) {
+      if (expected && !existsSync(file)) renameSync(aside, file);
+      throw error;
+    }
+  }
+  rmSync(aside, { force: true });
+  return true;
+}
+
+/** After `main` moved from one commit to another: bring the index and the untouched files along. */
+function settle(from, to, snaps) {
+  const held = readJson(HELD, {});
+  const moved = new Map(changes(from, to).map((change) => [change.path, change]));
+  const paths = [...new Set([...moved.keys(), ...Object.keys(held), ...Object.keys(snaps)])];
+  const wanted = inTree(to, paths), staged = inIndex(paths);
+  for (const path of paths) {
+    const target = wanted.get(path) ?? null, before = moved.has(path) ? moved.get(path).from : target;
+    const base = path in snaps ? snaps[path] : path in held ? held[path] : before;
+    const index = staged.get(path) ?? null;
+    // Something staged by hand is somebody's work too.
+    if (path in snaps || same(index, before)) { if (!same(index, target)) setIndex(path, target); }
+    const now = onDisk(path);
+    if (same(now, target) || same(base, target)) delete held[path];
+    else if (same(now, base) && replaceOnDisk(path, base, target)) delete held[path];
+    else held[path] = base;
+  }
+  writeJson(HELD, held);
+}
+
+const MAIN = 'refs/heads/main';
+export const tip = () => git(['rev-parse', MAIN]);
+
+/** Move local `main` forward. False when somebody else moved it first. */
+function advance(from, to, snaps = {}) {
+  if (from === to) return true;
+  writeJson(JOURNAL, { from, to, snaps });
+  if (!ok(['update-ref', '-m', 'ship', MAIN, to, from])) { rmSync(JOURNAL); return false; }
+  settle(from, to, snaps);
+  rmSync(JOURNAL);
+  return true;
+}
+
+/** A ship that was cut off half way is finished by the next one. */
+function recover() {
+  const journal = readJson(JOURNAL, null);
+  if (!journal) return;
+  if (ok(['merge-base', '--is-ancestor', journal.to, MAIN])) settle(journal.from, tip(), journal.snaps);
+  rmSync(JOURNAL);
+}
+
+export function fetch() {
+  const done = run(['fetch', '--quiet', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main']);
+  if (done.status !== 0) throw new Refused(`Could not reach the server. Nothing was committed and your files are as they were.\n${done.stderr}`);
+  return git(['rev-parse', 'refs/remotes/origin/main']);
+}
+
+/** Bring the server's commits in. Returns the new tip. Call it under the lock. */
+export function takeIn() {
+  if (git(['symbolic-ref', '-q', 'HEAD']) !== MAIN) throw new Refused('This folder is not on main. Tell the lead.');
+  recover();
+  for (;;) {
+    const server = fetch(), here = tip();
+    let next = here;
+    if (ok(['merge-base', '--is-ancestor', here, server])) next = server;
+    else if (!ok(['merge-base', '--is-ancestor', server, here])) {
+      const merged = run(['merge-tree', '--write-tree', '--name-only', here, server]);
+      if (merged.status !== 0) {
+        throw new Refused(`A commit made here and one on the server change the same lines. Tell the lead.\n${merged.stdout}`);
+      }
+      next = git(['commit-tree', merged.stdout.split('\n')[0], '-p', here, '-p', server, '-m', 'Join the commits made here and on the server']);
+    }
+    if (advance(here, next)) {
+      if (here === next) settle(next, next, {});
+      return next;
+    }
+  }
+}
+
+export const heldFiles = () => Object.keys(readJson(HELD, {}));
+
+/** Paths as given on the command line, checked and made relative to the repository. */
+export function named(paths, at = tip()) {
+  if (!paths.length) throw new Refused('Name the files to commit, after --.');
+  const clean = paths.map((path) => {
+    const inside = relative(root, isAbsolute(path) ? path : resolve(process.cwd(), path)).replaceAll('\\', '/');
+    if (!inside || inside.startsWith('..')) throw new Refused(`${path}: outside the repository.`);
+    return inside;
+  });
+  const known = inTree(at, clean);
+  for (const path of clean) {
+    const now = onDisk(path);
+    if (now?.sha === 'folder') throw new Refused(`${path} is a folder. Name each file, so that nobody else's work comes along.`);
+    if (!now && !known.has(path) && !inIndex([path]).has(path)) throw new Refused(`${path}: no such file.`);
+    if (now && !known.has(path) && ok(['check-ignore', '-q', '--no-index', '--', path])) throw new Refused(`${path} is on the ignore list.`);
+  }
+  return [...new Set(clean)];
+}
+
+/** A tree made of `base` and the named files as they are on disk now. Touches nothing shared. */
+export function buildTree(base, paths, { byHand = false } = {}) {
+  const held = readJson(HELD, {}), known = inTree(base, paths);
+  const index = join(own, `index.${process.pid}`), env = { ...process.env, GIT_INDEX_FILE: index };
+  const snaps = {}, joined = [];
+  try {
+    git(['read-tree', base], { env });
+    for (const path of paths) {
+      const file = join(root, path), now = onDisk(path);
+      let entry = null;
+      if (now) {
+        const bytes = now.mode === '120000' ? Buffer.from(readlinkSync(file)) : readFileSync(file);
+        entry = { mode: now.mode, sha: git(['hash-object', '-w', '--stdin'], { input: bytes }) };
+      }
+      snaps[path] = entry;
+      const theirs = known.get(path) ?? null;
+      if (path in held && !byHand && !same(entry, theirs)) {
+        const old = held[path];
+        const merged = entry && theirs && old && run(['merge-file', '--object-id', '-p', entry.sha, old.sha, theirs.sha], { encoding: null });
+        if (!merged || merged.status !== 0) {
+          throw new Refused(`${path}: the server changed the same lines while you were working.\n`
+            + `  Read the server's version: git show HEAD:${path}\n`
+            + '  Bring its changes into your file, then ship again with --joined-by-hand.');
+        }
+        entry = { mode: entry.mode, sha: git(['hash-object', '-w', '--stdin'], { input: merged.stdout }) };
+        joined.push(path);
+      }
+      if (entry) git(['update-index', '--add', '--cacheinfo', `${entry.mode},${entry.sha},${path}`], { env });
+      else if (theirs) git(['update-index', '--force-remove', '--', path], { env });
+    }
+    return { tree: git(['write-tree'], { env }), snaps, joined };
+  } finally {
+    rmSync(index, { force: true });
+  }
+}
+
+/** Write a tree out into a folder of its own. The index remembers what is there, so the next time is quick. */
+export function writeOut(tree, folder) {
+  mkdirSync(folder, { recursive: true });
+  const index = `${folder}.index`;
+  git(['--work-tree', folder, 'read-tree', '--reset', '-u', tree], { cwd: folder, env: { ...process.env, GIT_INDEX_FILE: index, GIT_DIR: dirname(own) } });
+  return folder;
+}
+
+/** Commit the tree and publish it. True, or false when the server moved and it all has to be redone. */
+export function publish(base, tree, message, snaps) {
+  const commit = git(['commit-tree', tree, '-p', base, '-F', '-'], { input: message });
+  const server = git(['rev-parse', 'refs/remotes/origin/main']);
+  const pushed = run(['push', '--quiet', 'origin', `${commit}:${MAIN}`]);
+  if (pushed.status !== 0) {
+    const now = fetch();
+    // The answer can get lost after the push has worked.
+    if (!ok(['merge-base', '--is-ancestor', commit, now])) {
+      if (now !== server) return null;
+      throw new Refused(`The server said no. Nothing was committed and your files are as they were. Tell the lead.\n${pushed.stderr}`);
+    }
+  }
+  if (!advance(base, commit, snaps)) {
+    // Somebody committed by hand in between. The commit is on the server; join the two.
+    takeIn();
+    settle(tip(), tip(), snaps);
+  }
+  return commit;
+}
+
+export const fileAt = (commit, path) => (inTree(commit, [path]).has(path) ? git(['show', `${commit}:${path}`]) : null);

@@ -1,0 +1,200 @@
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+// `ship` in a repository of its own: a server, the shared folder, and the owner's browser.
+const TOOLS = resolve(import.meta.dirname, '../../tools');
+let home: string, here: string, browser: string;
+
+const git = (cwd: string, ...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
+const put = (path: string, text: string, at = here) => { mkdirSync(dirname(join(at, path)), { recursive: true }); writeFileSync(join(at, path), text); };
+const read = (path: string, at = here) => readFileSync(join(at, path), 'utf8');
+const online = (path: string) => git(join(home, 'server.git'), 'show', `main:${path}`);
+const ship = (subject: string, ...files: string[]) => {
+  const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', subject, '--', ...files], { cwd: here, encoding: 'utf8' });
+  return { ok: done.status === 0, said: done.stdout + done.stderr };
+};
+const fromBrowser = (path: string, text: string) => {
+  git(browser, 'pull', '-q');
+  put(path, text, browser);
+  git(browser, 'add', path);
+  git(browser, 'commit', '-qm', 'Edit from a browser');
+  git(browser, 'push', '-q');
+};
+const LINES = Array.from({ length: 20 }, (_, i) => `line ${i}`);
+const lines = (changes: Record<number, string>) => LINES.map((line, i) => changes[i] ?? line).join('\n') + '\n';
+
+beforeEach(() => {
+  home = mkdtempSync(join(tmpdir(), 'ship-'));
+  here = join(home, 'here'); browser = join(home, 'browser');
+  git(home, 'init', '-q', '--bare', '-b', 'main', 'server.git');
+  for (const folder of [here, browser]) {
+    git(home, 'clone', '-q', 'server.git', folder);
+    git(folder, 'config', 'user.name', 'Pat Quillfeather');
+    git(folder, 'config', 'user.email', 'pat@example.com');
+    git(folder, 'checkout', '-q', '-B', 'main');
+  }
+  symlinkSync(resolve(TOOLS, '../node_modules'), join(here, 'node_modules'));
+  put('.gitignore', 'node_modules\n.vite\n');
+  put('project/OWNER.md', 'go\n\n# Owner\n');
+  put('shared.txt', lines({}));
+  put('other.txt', 'other\n');
+  put('tsconfig.json', JSON.stringify({ compilerOptions: { strict: true, noEmit: true, types: [] }, include: ['src'] }));
+  put('src/a.ts', 'export const a: number = 1;\n');
+  git(here, 'add', '.');
+  git(here, 'commit', '-qm', 'Start');
+  git(here, 'push', '-q', '-u', 'origin', 'main');
+  git(browser, 'fetch', '-q');
+  git(browser, 'reset', '-q', '--hard', 'origin/main');
+  git(browser, 'branch', '-q', '--set-upstream-to=origin/main');
+});
+afterEach(() => rmSync(home, { recursive: true, force: true }));
+
+describe('ship', () => {
+  it('commits the named file only, and leaves every other change as it was', () => {
+    put('other.txt', 'half done\n');
+    put('staged.txt', 'staged by somebody\n');
+    git(here, 'add', 'staged.txt');
+    put('loose.txt', 'never added\n');
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
+    expect(git(here, 'show', '--name-only', '--format=%s', 'origin/main')).toBe('Add mine (B2)\n\nmine.txt');
+    expect(git(here, 'log', '-1', '--format=%b')).toContain('Assisted-by: Claude:claude-opus-5-6');
+    expect(git(here, 'status', '--short').split('\n')).toEqual(['M other.txt', 'A  staged.txt', '?? loose.txt']);
+  });
+
+  it('lands every commit when four helpers ship again and again at once, with a browser editing too', async () => {
+    put('other.txt', 'half done\n');
+    const helper = async (n: number) => {
+      for (let turn = 0; turn < 4; turn++) {
+        put(`helper-${n}.txt`, `turn ${turn}\n`);
+        const args = [join(TOOLS, 'ship.mjs'), '-m', `Take turn ${turn} as helper ${n} (B${n})`, '--', `helper-${n}.txt`];
+        const status = await new Promise((done) => spawn(process.execPath, args, { cwd: here }).on('close', done));
+        expect(status).toBe(0);
+      }
+    };
+    const all = Promise.all([1, 2, 3, 4].map(helper));
+    let edits = 0;
+    for (let i = 0; i < 4; i++) {
+      await new Promise((done) => setTimeout(done, 400));
+      // The browser may lose the race, as a person's would.
+      try { fromBrowser('notes.md', `note ${i}\n`); edits++; } catch { git(browser, 'reset', '-q', '--hard', 'origin/main'); }
+    }
+    await all;
+    expect(edits).toBeGreaterThan(0);
+    const subjects = git(here, 'log', 'origin/main', '--format=%s').split('\n').filter((line) => line.startsWith('Take turn'));
+    expect(new Set(subjects).size).toBe(16);
+    expect(subjects.length).toBe(16);
+    for (const n of [1, 2, 3, 4]) expect(online(`helper-${n}.txt`)).toBe('turn 3');
+    expect(read('other.txt')).toBe('half done\n');
+    expect(git(here, 'status', '--short')).toBe('M other.txt');
+  }, 120_000);
+
+  it('takes in the server without touching an unfinished file, and joins the two when it is shipped', () => {
+    put('shared.txt', lines({ 2: 'mine' }));
+    fromBrowser('shared.txt', lines({ 15: 'theirs' }));
+    put('mine.txt', 'mine\n');
+    const first = ship('Add mine (B2)', 'mine.txt');
+    expect(first.said).toContain('left alone until their owner ships them: shared.txt');
+    expect(read('shared.txt')).toBe(lines({ 2: 'mine' }));
+    expect(online('shared.txt') + '\n').toBe(lines({ 15: 'theirs' }));
+    expect(ship('Change line two (B2)', 'shared.txt')).toMatchObject({ ok: true });
+    expect(read('shared.txt')).toBe(lines({ 2: 'mine', 15: 'theirs' }));
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'mine', 15: 'theirs' }));
+    expect(git(here, 'status', '--short')).toBe('');
+  });
+
+  it('refuses when both changed the same line, and says how to go on', () => {
+    put('shared.txt', lines({ 2: 'mine' }));
+    fromBrowser('shared.txt', lines({ 2: 'theirs' }));
+    const done = ship('Change line two (B2)', 'shared.txt');
+    expect(done.ok).toBe(false);
+    expect(done.said).toContain('--joined-by-hand');
+    expect(read('shared.txt')).toBe(lines({ 2: 'mine' }));
+    expect(online('shared.txt') + '\n').toBe(lines({ 2: 'theirs' }));
+  });
+
+  it('keeps a file nobody added when the server brings one of the same name', () => {
+    put('new.txt', 'mine, never added\n');
+    fromBrowser('new.txt', 'theirs\n');
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
+    expect(read('new.txt')).toBe('mine, never added\n');
+  });
+
+  it('brings in and publishes a commit made by hand', () => {
+    put('hand.txt', 'by hand\n');
+    git(here, 'add', 'hand.txt');
+    git(here, 'commit', '-qm', 'By hand', '--', 'hand.txt');
+    fromBrowser('notes.md', 'note\n');
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
+    for (const path of ['hand.txt', 'notes.md', 'mine.txt']) expect(online(path)).toBeTruthy();
+    expect(git(here, 'status', '--short')).toBe('');
+  });
+
+  it('deletes a named file, and passes a deletion on', () => {
+    rmSync(join(here, 'other.txt'));
+    expect(ship('Delete other (B2)', 'other.txt')).toMatchObject({ ok: true });
+    expect(git(here, 'ls-tree', '--name-only', 'origin/main', 'other.txt')).toBe('');
+    git(browser, 'pull', '-q');
+    git(browser, 'rm', '-q', 'shared.txt');
+    git(browser, 'commit', '-qm', 'Delete shared');
+    git(browser, 'push', '-q');
+    put('mine.txt', 'mine\n');
+    ship('Add mine (B2)', 'mine.txt');
+    expect(existsSync(join(here, 'shared.txt'))).toBe(false);
+  });
+
+  // Put together here, so that this file can itself be shipped.
+  const at = '@', slash = '/';
+  it.each([
+    ['a machine path', 'bad.md', `see ${slash}Users${slash}somebody${slash}notes.txt\n`],
+    ['an e-mail address', 'bad.md', `write to pat${at}quillfeather.org\n`],
+    ['a private network address', 'bad.md', `open http://192.${168}.1.20:8080\n`],
+    ['a private name', 'bad.md', 'Ask Quillfeather about it\n'],
+    ['does not parse', 'bad.json', '{ "a": \n'],
+    ['does not parse', 'bad.mjs', 'const a = ;\n'],
+    ['The limit is 2 MB', 'bad.bin', 'x'.repeat(2_000_001)],
+    ['error TS2322', 'src/bad.ts', 'export const b: number = "two";\n'],
+    ['only people edit this file', 'AGENTS.md', 'new rule\n'],
+  ])('refuses %s in %s', (why, path, text) => {
+    put(path, text);
+    const before = git(here, 'rev-parse', 'origin/main');
+    const done = ship('Add something bad (B2)', path);
+    expect(done.said).toContain(why);
+    expect(done.ok).toBe(false);
+    git(here, 'fetch', '-q');
+    expect(git(here, 'rev-parse', 'origin/main')).toBe(before);
+    expect(read(path)).toBe(text);
+  });
+
+  it('does not blame a helper for a type mistake that was on main already', () => {
+    fromBrowser('src/broken.ts', 'export const b: number = "two";\n');
+    put('src/good.ts', 'export const good = 1;\n');
+    expect(ship('Add good (B2)', 'src/good.ts')).toMatchObject({ ok: true, said: expect.stringContaining('main already had 1 type mistakes') });
+  });
+
+  it.each([['Add mine', 'ends with the row'], ['adds mine (B2)', 'starts with a verb']])('refuses the subject "%s"', (subject, why) => {
+    put('mine.txt', 'mine\n');
+    expect(ship(subject, 'mine.txt')).toMatchObject({ ok: false, said: expect.stringContaining(why) });
+  });
+
+  it('refuses a folder', () => {
+    expect(ship('Add a folder (B2)', 'src')).toMatchObject({ ok: false, said: expect.stringContaining('is a folder') });
+  });
+
+  it('takes in the owner\'s word first: pause starts no row, stop still lands the commit', () => {
+    const mayStart = () => spawnSync(process.execPath, [join(TOOLS, 'may-start.mjs'), 'B6'], { cwd: here, encoding: 'utf8' });
+    expect(mayStart().status).toBe(0);
+    fromBrowser('project/OWNER.md', 'Pause\n\n# Owner\n');
+    expect(mayStart()).toMatchObject({ status: 1, stdout: expect.stringContaining('PAUSE') });
+    fromBrowser('project/OWNER.md', '**stop**, please\n');
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true, said: expect.stringContaining('THE OWNER SAYS STOP') });
+    expect(online('mine.txt')).toBe('mine');
+    expect(online('project/OWNER.md')).toContain('stop');
+  });
+});
