@@ -4,30 +4,21 @@ go
 
 ## What works
 
-The sword works in a plain test yard: three light cuts, a heavy, and a cut that lifts a man.
-You can [fight in the yard](https://raynos.github.io/nine-dragon-clean-room/next/yard/) now.
-It is bare ground, not the city.
+You can climb, fall, fight and talk, on plain grey ground. Your place is kept when you close a
+page. Nothing looks like the city yet.
 
 ## Open this
 
-[The looks page](https://raynos.github.io/nine-dragon-clean-room/next/looks/). "Three swords,
-the same buttons" shows three games side by side: which blow has the most weight, and whose
-feet are best?
+[Climb the tower, then fall off it](https://raynos.github.io/nine-dragon-clean-room/next/climb/)
 
 ## What is next
 
-Smoother changes from one move to the next, then how he takes a blow, then Zhen's one-handed
-duel. Climbing and falling are being built beside it. The finished city is still being drawn
-and tested.
+Smoother sword moves and Zhen's duel, the whole city in grey, then mission 1 in grey.
 
 ## What went wrong
 
-The city does not stand up yet. Parts of it still fall in the tests, so it is being
-strengthened before you see it.
-
-## Questions for you
-
-None that stop the work.
+The city is not proven to stand. Its tester could be fooled and is being mended. The old game
+runs at about half the speed it should on a slow laptop, so the new one must be lighter.
 
 ## Notes from you
 

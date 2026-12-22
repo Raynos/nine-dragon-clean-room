@@ -4,13 +4,15 @@ import { el, newest, safe } from '../read';
 /** One entry of project/looks.json. tools/ship/checks/looks.mjs holds the rules. */
 export interface Look {
   id: string; row: string; title: string;
-  state: 'waiting' | 'yes' | 'no' | 'shown';
+  state: 'waiting' | 'yes' | 'no' | 'try' | 'shown';
   says?: string; question?: string; commit?: string;
   link?: string; film?: string; pictures?: { file: string; says: string }[];
   answer?: string; changes?: string;
 }
 
-const pictures = import.meta.glob<string>('../../project/looks/*.{jpg,png,webp}', { query: '?url', import: 'default', eager: true });
+const pictures = import.meta.glob<string>(['../../project/looks/*.{jpg,png,webp}', '../../docs/mockups/both-hands/cast/sheets/*.jpg'], { query: '?url', import: 'default', eager: true });
+
+const picture = (file: string) => pictures[file.startsWith('docs/') ? `../../${file}` : `../../project/looks/${file}`];
 
 function card(look: Look) {
   const parts: Node[] = [el('h2', { textContent: look.title })];
@@ -23,10 +25,10 @@ function card(look: Look) {
     const from = [`../films/${look.film.split('/').pop()}`, safe(look.film)];
     parts.push(el('video', { controls: true, playsInline: true, preload: 'metadata' }, ...from.map((src) => el('source', { src }))));
   }
-  const shown = (look.pictures ?? []).filter(({ file }) => pictures[`../../project/looks/${file}`]);
+  const shown = (look.pictures ?? []).filter(({ file }) => picture(file));
   if (shown.length) {
     parts.push(el('div', { className: 'pictures' }, ...shown.map(({ file, says }) => el('figure', {},
-      el('img', { src: pictures[`../../project/looks/${file}`], alt: says, loading: 'lazy' }), el('figcaption', { className: 'quiet', textContent: says })))));
+      el('img', { src: picture(file), alt: says, loading: 'lazy' }), el('figcaption', { className: 'quiet', textContent: says })))));
   }
   if (look.state === 'waiting') add('Waiting for an answer. The build carries on.', 'quiet');
   if (look.answer) add(`${look.state === 'yes' ? 'Yes' : 'No'}: ${look.answer} ${look.changes ?? ''}`, 'quiet');
@@ -34,9 +36,14 @@ function card(look: Look) {
 }
 
 function show(looks: Look[]) {
-  // What waits comes first, then the newest.
-  const sorted = [...looks].reverse().sort((a, b) => Number(b.state === 'waiting') - Number(a.state === 'waiting'));
-  document.getElementById('looks')!.replaceChildren(...(sorted.length ? sorted.map(card) : [el('p', { textContent: 'Nothing to look at yet.' })]));
+  // What waits comes first, then things to try, then the rest. The newest is first in each.
+  const newestFirst = [...looks].reverse(), some = (state: string) => newestFirst.filter((look) => look.state === state);
+  const tries = some('try').map((look) => el('li', { id: look.id }, el('a', { href: safe(look.link!), textContent: look.title }), `. ${look.says ?? ''}`));
+  const rest = newestFirst.filter(({ state }) => state !== 'waiting' && state !== 'try');
+  const parts: Node[] = some('waiting').map(card);
+  if (tries.length) parts.push(el('article', {}, el('h2', { textContent: 'To try' }), el('ul', {}, ...tries)));
+  parts.push(...rest.map(card));
+  document.getElementById('looks')!.replaceChildren(...(parts.length ? parts : [el('p', { textContent: 'Nothing to look at yet.' })]));
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 

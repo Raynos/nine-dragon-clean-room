@@ -80,11 +80,12 @@ lead:
 ## For the lead
 
 - `node tools/green.mjs --watch` checks every new commit on `main`: types, all tests that do not
-  need the old city, and the pages. The publish job runs the types and tests too, and publishes
-  nothing if they fail. Whoever broke it fixes it first.
+  need the old city, and the pages. The publish job runs the types and the site's own tests and
+  opens every changed page, and publishes nothing if one fails. All the other tests run beside
+  it (`tests.yml`) and do not hold it back. Whoever broke it fixes it first.
 - **A look** is one entry in `project/looks.json`, with pictures in `project/looks/`. It shows
-  at [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/). At most three
-  may wait. `ship` wants [OWNER.md](OWNER.md) brought up to date in the same commit.
+  at [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/). Its state is
+  `waiting` with a question (at most three), `try` for something to play with, or `shown`. `ship` wants [OWNER.md](OWNER.md) brought up to date in the same commit.
 - **The owner's page** is [OWNER.md](OWNER.md), shown at
   [next/owner/](https://raynos.github.io/nine-dragon-clean-room/next/owner/): what works, one
   link, what is next, what went wrong, under 150 words. It changes there as soon as it is

@@ -4,7 +4,8 @@
 //                                                          capture is running, and keeps new ones out
 //   node tools/timing.mjs --busy -- npx vitest run x       a heavy job: waits for a timing to end
 //
-// tools/ship.mjs, tools/try.mjs and tools/green.mjs already take their place in this queue.
+// tools/try.mjs and tools/green.mjs already take their place in this queue. tools/ship.mjs does not:
+// a commit never waits for a timing, so a few seconds of type checking may fall inside one.
 import { spawn } from 'node:child_process';
 import { alone, quiet } from './ship/quiet.mjs';
 
