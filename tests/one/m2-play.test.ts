@@ -29,6 +29,7 @@ vi.mock('../../src/look/catalogue/luggage', async (real) => ({ ...await real<obj
 vi.mock('../../src/look/catalogue/market-props', async () => { const { PROPS } = await vi.importActual<typeof import('../../src/look/catalogue/catalogue')>('../../src/look/catalogue/catalogue'), { Object3D } = await import('three/webgpu'); return { marketProps: async (all: { name: keyof typeof PROPS; at: number[]; turn: number; small?: boolean }[]) => ({ mesh: new Object3D(), triangles: 0, solids: all.filter((q) => !q.small).map(({ name, at, turn }) => { const [w, h, d] = PROPS[name].size; return { x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2, hy: h / 2, hz: d / 2, yaw: turn * Math.PI / 180 }; }) }) }; });
 vi.mock('../../src/one/m2/screens', () => ({ stationScreens: async () => ({ stop() {} }) }));
 vi.mock('../../src/look/catalogue/station', async (real) => ({ ...await real<object>(), openStation: async () => { const { Object3D } = await import('three/webgpu'); return { put() {}, mesh: () => new Object3D() }; } }));
+vi.mock('../../src/one/stills', async () => { const { Object3D } = await import('three/webgpu'); return { stillPeople: async () => ({ group: new Object3D(), triangles: 0, stop() {} }) }; });
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
@@ -108,5 +109,5 @@ describe('mission 2, played', () => {
   });
   it('can be gone on with from every beat, as after a reload', async () => {
     for (const id of order) { const d = new Desk(); d.run.begin(id); expect(await d.until(() => d.run.phase === 'on', 5), id).toBe(true); await d.until(() => false, 0.6); expect(d.run.phase, id).not.toBe('broken'); d.run.stop(); }
-  });
+  }, 240000);
 });

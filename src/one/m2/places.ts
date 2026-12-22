@@ -18,6 +18,7 @@ import { can, turned, wire } from '../../look/things/make';
 import { basket, carton, handcart, plasticCrate, stack } from '../../look/things/market';
 import { CAR, CARS, PITCH } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
+import { stillPeople } from '../stills';
 import { type Sign, signs } from './prints';
 import { valley } from './valley';
 
@@ -39,6 +40,7 @@ function small(s: Shape, name: string, at: V3, turn: number, seed: number): void
 
 // ---------------------------------------------------------------- the wall
 /** The kit's own climbing room (kit/rooms/climb.ts), to the centimetre, as a house wall before dawn */
+export const neighbours = { stop(): void { /* nobody is there yet */ } };
 export const wall: BuildPlace = async () => {
   // (what is seen of it, and its pots and boxes: look/kit/climb-wall.ts, which a test holds against the rules)
   const { geo, catches } = rooms[0].built(), w = climbWall(), post = new Shape(), solids: Solid[] = [/* (nobody walks off the far side of the roof, 46 m up, while she talks) */ block(-14, 14, 46, 47.4, -14.2, -13.8), ...geo.solids, ...w.solids.map((b): Solid => ({ ...b, tone: 'wall' }))];
@@ -48,8 +50,10 @@ export const wall: BuildPlace = async () => {
   hanging(post, -5.6, 2.3, 2.3, 4.6, 16); wire(post, [-14, 4.75, 2.3], [3.6, 4.4, 1.4], 0.35, 0.01);
   post.at([-4.05, 0, 0.62], 6, () => stack(post, 'cartons', { seed: 31 })); post.at([5.2, 0, 4.9], 62, () => handcart(post, { seed: 32, load: 'crates' })); post.at([5, 0, 2.3], -14, () => plasticCrate(post, { seed: 33, colour: 'blue' })); post.at([4.45, 0, 2.7], 20, () => basket(post, { seed: 34 }));
   solids.push(...yard.solids.map((b): Solid => ({ ...b, tone: 'wall' })), block(-4.5, -3.6, 0, 0.9, 0.2, 1.05), block(4.5, 5.9, 0, 0.9, 4.1, 5.7));
+  // who is at home, at the windows and on the balconies. Without them the wall is still to be climbed
+  const home = await stillPeople(w.people).catch((e: unknown) => { console.warn('nobody is at home on the wall:', e); return null; }); neighbours.stop = () => { home?.stop(); };
   return {
-    things: [yard.mesh], look: { ...w.look, shapes: { ...w.look.shapes, post, valley: valley() } }, ground: { solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: [...w.lamps, ...post.lamps], lights: { clock: 5.7, view: 'dawn' },
+    things: [yard.mesh, ...(home ? [home.group] : [])], look: { ...w.look, shapes: { ...w.look.shapes, post, valley: valley() } }, ground: { solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: [...w.lamps, ...post.lamps], lights: { clock: 5.7, view: 'dawn' },
     marks: { foot: mark(0, 0, 3, Math.PI), first: mark(1.4, 20, -1.2, Math.PI), second: mark(0, 31, -4.4, Math.PI), ledge: mark(-1, 40, -7.4, Math.PI), top: mark(0, 46, -11, Math.PI) },
     box: { min: { x: -3, y: 39.5, z: -8.8 }, max: { x: 3, y: 42, z: -6.2 } },
   };

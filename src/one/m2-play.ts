@@ -14,7 +14,7 @@ import { M2, type M2Beat } from './m2';
 import { platformCrowd } from './m2/crowd';
 import { head } from './m2/heads';
 import { FEI, RAIL_KING, SOUP, THIEVES } from './m2/folk';
-import { BRIDGE, clock, GAP, nine, opened, ROOF, roofUnder, station, TRACK, wall } from './m2/places';
+import { BRIDGE, clock, GAP, neighbours, nine, opened, ROOF, roofUnder, station, TRACK, wall } from './m2/places';
 import { flat, once, shot, talkWith, walkTo } from './m2/talks';
 import { TrainGame } from './m2/train';
 import { stationScreens } from './m2/screens';
@@ -115,7 +115,7 @@ export const mission: Mission = {
   scenes: { view: null, platform: 'station', rent: null, bridge: null, thieves: 'car-nine', 'one-minute': null, home: null },
   retry: { king: 'again' }, streets: { bridge: 'street-before', drop: 'street-before' }, after: 'street-after', ends: 'pillar',
   async opened(game) {
-    if (game.id === 'wall') await head(climbOf(game).yun, 'yun');
+    if (game.id === 'wall') { game.extras.add({ stop: neighbours.stop }); await head(climbOf(game).yun, 'yun'); }
     if (game.id === 'station') { const { fong, fei, soup } = people(game); lame(game); await Promise.all([head(fong.body, 'mrs-fong'), head(fei.body, 'fei'), head(soup.body, 'tea-seller'), platformCrowd(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the platform has nobody on it:', e); }), stationScreens(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the screens of the station stay dark:', e); })]); }
     if (game.id === 'nine') await head(king(game).body, 'rail-king');
     if (game.id === 'market') { lame(game); await Promise.all([head(seat(game).body, 'mrs-fong'), marketOf(game).catch((e: unknown) => { console.warn('the market has nobody in it:', e); })]); }
