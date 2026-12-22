@@ -20,10 +20,12 @@ counts as free, except while the whole city runs. Under 15 GB of free disk nobod
 The small door: while the whole city runs, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
-Nothing is ever ended or paused here. A run inside a place (ROOM_PLACE) does not queue again.
+While a run is in, it is watched: when it holds more than twice what it asked for, it is told so in its own output. Above
+three times (never under 4 GB), or above 20 GB if it did not ask for more, it is stopped, also with a line in its own output.
+Nothing else is ever ended or paused here. A run inside a place (ROOM_PLACE) does not queue again.
 mini-run.sh and tools/ship/quiet.mjs use this. Commits do not: they are over in seconds.
 """
-import argparse, fcntl, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, fcntl, json, os, re, select, shutil, signal, subprocess, sys, tempfile, time
 
 KINDS = ['whole', 'strength', 'pages', 'types']
 DISK, SPARE = 15, 4                     # GB of free disk below which nobody gets in; GB of memory always left over
@@ -159,7 +161,7 @@ def fits(some, ps, mem):
         while todo:
             for kid in kids.get(todo.pop(), []):
                 if kid not in tree: tree.add(kid); todo.append(kid)
-        one['holds'] = sum(mem.get(pid, 0) for pid in tree - taken); taken |= tree
+        one['holds'] = sum(mem.get(pid, 0) for pid in tree - taken); one['tree'] = sorted(tree - taken); taken |= tree
         claimed += max(one['holds'], one['gb'])
     total = float(os.environ.get('ROOM_TOTAL') or int(subprocess.run(['/usr/sbin/sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2**30)
     others = float(os.environ.get('ROOM_OTHERS') or sum(gb for pid, gb in mem.items() if pid not in taken))
@@ -172,7 +174,7 @@ def disk(at): return float(os.environ.get('ROOM_DISK') or shutil.disk_usage(at).
 
 def write(at, one):
     path = os.path.join(at, f"{one['pid']}.json")
-    with open(path + '.new', 'w') as f: json.dump({k: v for k, v in one.items() if k != 'holds'}, f)
+    with open(path + '.new', 'w') as f: json.dump({k: v for k, v in one.items() if k not in ('holds', 'tree')}, f)
     os.replace(path + '.new', path)
 
 
@@ -187,20 +189,96 @@ def inside(ps, some):
     return any(one['pid'] == place and one['state'] == 'in' for one in some) or place < 0
 
 
-def take(pid, gb, kind, what, small=False, with_starter=False):
+def most(gb):
+    """GB above which a run that asked for so much is stopped"""
+    return min(max(3 * gb, 4), max(20, gb))
+
+
+def measured(at):
+    """{place: [GB it holds, its programs]} and when that was looked up: once in eight seconds for all who watch"""
+    path = os.path.join(at, 'holds.txt')
+    try:
+        with open(path) as f: when, holds = json.load(f)
+        if 0 <= time.time() - when < 8: return when, holds
+    except (OSError, ValueError): pass
+    with open(os.path.join(at, 'holds.lock'), 'w') as only:
+        try: fcntl.flock(only, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: return 0, {}                                                       # somebody else is looking
+        with locked(at): ps = programs(); some = entries(at, ps)
+        roots = ','.join(str(o['pid']) for o in some if o['state'] == 'in')
+        if not roots or 'T' in subprocess.run(['/bin/ps', '-o', 'state=', '-p', roots], capture_output=True, text=True).stdout: return 0, {}   # (held by a quiet window: do not disturb it)
+        fits(some, ps, footprints())
+        when, holds = time.time(), {str(o['pid']): [o['holds'], o['tree']] for o in some if o['state'] == 'in'}
+        with open(path + '.new', 'w') as f: json.dump([when, holds], f)
+        os.replace(path + '.new', path)
+        return when, holds
+
+
+def stop(pid, tree, born):
+    """ends a run and all it started, itself first, so that it can clear up"""
+    ps = programs(); still = lambda p, now: p in now and now[p][1] == ps[p][1]
+    if pid not in ps or ps[pid][1] != born: return
+    group = [pid] + [p for p in tree if p != pid and p > 1 and p in ps]
+    for how, rest in ((signal.SIGTERM, 5), (signal.SIGKILL, 0)):
+        now = programs()
+        for p in group:
+            if still(p, now):
+                try: os.kill(p, how)
+                except OSError: pass
+        time.sleep(rest)
+
+
+def watch(pid):
+    """Beside a run that is in, with its output: says when it holds far more than it asked for, and stops it when it is too much."""
+    at, last, over, told = folder(), 0, 0, 0
+    try: queue = select.kqueue(); queue.control([select.kevent(pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD, select.KQ_NOTE_EXIT)], 0)
+    except OSError: return
+    while not queue.control(None, 1, 3):                                                   # (ends at once with the run, or its output would stay open)
+        try:
+            with open(os.path.join(at, f'{pid}.json')) as f: one = json.load(f)
+        except (OSError, ValueError): return
+        if one['state'] != 'in': return
+        when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
+        if when <= last or str(pid) not in holds: continue
+        last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); over = over + 1 if gb > limit else 0
+        if over >= 2:                                                                      # (twice in a row: one look can be wrong)
+            line = f"STOPPED BY THE LINE FOR MEMORY: this run held {gb:.1f} GB and had asked for {one['gb']:g}; above {limit:g} it is ended. First find out why it grew, then ask for what it needs."
+            print(line, file=sys.stderr, flush=True)
+            with open(os.path.join(at, 'stopped.log'), 'a') as f: f.write(f"{time.strftime('%F %T')}  process {pid}, {one['what']}: held {gb:.1f} GB, asked {one['gb']:g}\n")
+            return stop(pid, tree, one['born'])
+        if gb > 2 * one['gb'] and gb > 2 and gb > told * 1.25:
+            told = gb; print(f"MEMORY: this run holds {gb:.1f} GB and had asked for {one['gb']:g}. Above {limit:g} it is stopped. Next time ask for what it needs.", file=sys.stderr, flush=True)
+
+
+def take(pid, *how, **more):
+    if not wait_in(pid, *how, **more): return
+    sys.stdout.flush(); sys.stderr.flush()
+    first = os.fork()                                                                      # (twice, so that it is nobody's child)
+    if first: os.waitpid(first, 0); return
+    try:
+        os.setsid()
+        if os.fork(): os._exit(0)
+        null = os.open(os.devnull, os.O_RDWR); os.dup2(null, 0); os.dup2(null, 1); watch(pid)
+    except BaseException: pass
+    os._exit(0)
+
+
+def wait_in(pid, gb, kind, what, small=False, with_starter=False):
+    """waits, and says whether it took a place (False: it is part of a run that has one)"""
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
     one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', small=small and gb <= 1.5 and kind in ('strength', 'types'))
     with locked(at):
         some = entries(at, ps)
-        if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return
+        if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
         write(at, one)
     said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
     def enter(how, **more):
         nonlocal one
         one = {**one, 'state': 'in', 'since': time.time(), **more}; write(at, one)
         if said or how != 'In': print(f'{how}, after {time.time() - came:.0f} s.', flush=True)
+        return True
     came = one['came']
     while True:
         with locked(at):

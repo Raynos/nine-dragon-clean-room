@@ -16,7 +16,7 @@ afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { 
 /** a stand-in that says its name once it is in, and then sleeps */
 const start = (name: string, kind: string, gb: number, more = {}, small = false) => {
   const run = spawn('python3', ['-I', ROOM, 'run', ...(small ? ['--small'] : []), '--gb', String(gb), '--kind', kind, '--what', name, '--', '/bin/sh', '-c', `echo "in ${name}"; exec sleep 60`], { env: env(more) });
-  run.stdout.on('data', (some) => log.push(...String(some).trim().split('\n')));
+  for (const out of [run.stdout, run.stderr]) out.on('data', (some) => log.push(...String(some).trim().split('\n')));
   runs.push(run); return run;
 };
 const list = () => spawnSync('python3', ['-I', ROOM, 'list'], { env: env(), encoding: 'utf8' }).stdout;
@@ -158,4 +158,21 @@ it('lets no test in beside the whole city, and the test holds up nobody', async 
   start('test', 'types', 2, city); expect(await until(() => log.some((line) => /no test or type check goes in beside it/.test(line)))).toBe(true);
   start('strong', 'strength', 3, city); expect(await until(() => isIn().includes('strong'))).toBe(true);
   expect(isIn()).toEqual(['strong']);
+}, 60_000);
+
+it('tells a run that holds more than twice what it asked for, and stops it above three times, with its reason', async () => {
+  const much = start('much', 'strength', 2, { ROOM_HOLDS: '5' }), far = start('far too much', 'strength', 2, { ROOM_HOLDS: '6.5' }), fine = start('fine', 'strength', 2, { ROOM_HOLDS: '3.9' });
+  let ended = 0; far.on('close', () => { ended = Date.now(); });
+  expect(await until(() => ended > 0)).toBe(true);                             // (closed: the watcher let go of its output too)
+  expect(log.some((line) => /^STOPPED BY THE LINE FOR MEMORY: this run held 6\.5 GB and had asked for 2; above 6 it is ended/.test(line))).toBe(true);
+  expect(await until(() => log.some((line) => /^MEMORY: this run holds 5\.0 GB and had asked for 2\. Above 6/.test(line)))).toBe(true);
+  expect(log.filter((line) => /^MEMORY/.test(line) && !/holds (5\.0|6\.5) GB/.test(line))).toEqual([]);
+  expect([much.exitCode, much.signalCode, fine.exitCode, fine.signalCode]).toEqual([null, null, null, null]);
+}, 60_000);
+
+it('lets a run that asked for 24 GB hold them, and stops one that asked for 8 above 20', async () => {
+  const wide = { ROOM_TOTAL: '80' };
+  const whole = start('whole', 'whole', 24, { ...wide, ROOM_HOLDS: '23' }), other = start('other', 'strength', 8, { ...wide, ROOM_HOLDS: '21' });
+  expect(await until(() => other.signalCode === 'SIGTERM')).toBe(true); await wait(4);
+  expect([whole.exitCode, whole.signalCode]).toEqual([null, null]);
 }, 60_000);
