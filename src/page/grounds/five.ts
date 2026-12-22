@@ -22,7 +22,7 @@ const TONE: Partial<Record<string, Tone>> = { deck: 'floor', rock: 'fail' };
 export function buildCase(id: Id): Built {
   const plan = five[id](), { graph, faults } = compile(plan);
   if (faults.length) throw new Error(`${id} does not stand: ${faults.map((f) => `${f.what}: ${f.why}`).join('; ')}`);
-  const out: Solid[] = solids(graph).map((b) => ({ ...b, tone: TONE[graph.pieces[b.piece].kind] ?? 'wall' }));
+  const out: Solid[] = solids(graph).map((b) => ({ ...b, tone: TONE[graph.pieces[b.piece].kind] ?? 'wall', ...(graph.pieces[b.piece].kind === 'rock' ? {} : { of: graph.pieces[b.piece].owner }) }));
   // (the plan gives a hall its roof and piers. Its floor and its sides are rock, and rock is the caller's)
   for (const h of plan.halls ?? []) {
     if (!h.foot) continue;

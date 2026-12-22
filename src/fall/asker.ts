@@ -8,17 +8,17 @@ import { Standing, type Measured } from './measured';
 
 /** a building made of measured pieces, or a plan made by rule */
 export type Building = { measured: Measured } | { graph: Graph };
-export type Ask = { open: string; what: Building } | { lose: string; ids: number[] } | { close: string };
+export type Ask = { open: string; what: Building; /** what was gone before, from a save */ gone?: number[] } | { lose: string; ids: number[] } | { close: string };
 /** `gone`: what goes in this round, `ms`: how long the sum took. `quiet`: nothing more goes */
 export type Answer = { of: string; ready: number } | { of: string; round: number; gone: number[]; ms: number } | { of: string; quiet: true };
 
-interface Judging { lose(ids: readonly number[]): Generator<number[]> }
+interface Judging { without(ids: readonly number[]): void; lose(ids: readonly number[]): Generator<number[]> }
 /** The thread's own half: it holds the buildings that were opened, and works on one round at a time, so that a new blast never waits for more than a round */
 export class Court {
   private readonly open = new Map<string, { judge: Judging; run: Generator<number[]> | null; more: number[]; round: number }>();
   constructor(private readonly say: (a: Answer) => void, private readonly now: () => number = () => performance.now()) {}
   ask(q: Ask): void {
-    if ('open' in q) { const t = this.now(), judge = 'measured' in q.what ? new Standing(q.what.measured) : new Judge(q.what.graph); this.open.set(q.open, { judge, run: null, more: [], round: 0 }); this.say({ of: q.open, ready: this.now() - t }); }
+    if ('open' in q) { const t = this.now(), judge = 'measured' in q.what ? new Standing(q.what.measured) : new Judge(q.what.graph); if (q.gone) judge.without(q.gone); this.open.set(q.open, { judge, run: null, more: [], round: 0 }); this.say({ of: q.open, ready: this.now() - t }); }
     else if ('close' in q) this.open.delete(q.close);
     else this.open.get(q.lose)?.more.push(...q.ids);
   }
@@ -53,7 +53,7 @@ export class Asker {
   constructor(private readonly post: (q: Ask) => void) {}
   /** a worker that answers, and an asker for it */
   static thread(): { asker: Asker; end: () => void } { const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), asker = new Asker((q) => w.postMessage(q)); w.onmessage = (e: MessageEvent<Answer>) => asker.hear(e.data); return { asker, end: () => w.terminate() }; }
-  open(of: string, what: Building): void { this.ties.set(of, 'measured' in what ? { ties: new Ties(what.measured), gone: new Uint8Array(what.measured.nb) } : { ties: null, gone: new Uint8Array(what.graph.pieces.length) }); this.post({ open: of, what }); }
+  open(of: string, what: Building, gone: number[] = []): void { this.ties.set(of, 'measured' in what ? { ties: new Ties(what.measured), gone: new Uint8Array(what.measured.nb) } : { ties: null, gone: new Uint8Array(what.graph.pieces.length) }); if (gone.length) { const b = this.ties.get(of)!; for (const i of gone) b.gone[i] = 1; b.ties?.lose(gone); } this.post({ open: of, what, ...(gone.length ? { gone } : {}) }); }
   close(of: string): void { this.ties.delete(of); this.post({ close: of }); }
   lose(of: string, ids: readonly number[]): void {
     const b = this.ties.get(of); if (!b) return; const fresh = ids.filter((i) => !b.gone[i]); if (!fresh.length) return; for (const i of fresh) b.gone[i] = 1; const loose = b.ties ? b.ties.lose(fresh) : []; for (const i of loose) b.gone[i] = 1;

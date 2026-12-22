@@ -537,6 +537,12 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   counted over every pass, shadows and mirrors included.
 - **B10a–B10c** 300 random blasts match the slow check. Standing under a fall hurts.
   The player's build holds no trace of the weapon.
+  B10a is not done while any of this is open:
+  - What lands does not yet hurt the houses next door. Only the house that was hit is worked
+    out. The Red Door has two neighbours close by, so this has to work there first.
+  - Rules the city's tester has and the game does not: concrete joints judged together as
+    one section, cables, loose ground and sliding bearings.
+  - The time on a quiet laptop has not been measured, and a fall makes no sound.
 - **B11a** Ten minutes on a laptop at half speed, with a crowd, 40 rooms and a falling
   tower: 60 frames a second in quiet play, 30 while it falls, no frame over 100 ms, last
   minute as good as the first. Then once at the phone's settings, for an estimate.

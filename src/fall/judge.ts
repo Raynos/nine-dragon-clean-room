@@ -26,6 +26,8 @@ export class Judge {
       if (!now.length) return; lost(now); yield now;
     }
   }
+  /** it stands without these, as a save left it: nothing is asked to fall */
+  without(ids: readonly number[]): void { const own = new Set<string>(); for (const i of ids) { this.dead[i] = 1; own.add(this.graph.pieces[i].owner); } if (own.size) this.again(own); }
   /** stands, loads and reaches again, for these owners and whoever they change. Returns the layers it asked */
   private again(own: Set<string>): number[] {
     const { graph: g, state: was } = this;
