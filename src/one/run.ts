@@ -59,10 +59,11 @@ export class Run<P extends Place = Place> {
   get beat(): Beat { return this.beats[this.i]; }
   get over(): boolean { return this.phase === 'over'; }
 
-  /** What stands on the screen. A goal that stands over the whole story is in `standing` and nowhere else */
+  /** What stands on the screen. A goal that stands over the whole story is in `standing` and nowhere else. Once the mission is over none is left: the story keeps it, and the next mission shows it again */
   get goals(): { standing: string[]; now: string | null } {
+    if (this.phase === 'over') return { standing: [], now: null };
     const { quests } = this.o.visit, standing = quests.standing().map((l) => l.step.text), from = this.first(this.step); let shown = false; for (let k = from; k <= this.i; k++) shown = this.beats[k].goal ?? shown;
-    const now = this.phase === 'over' || !shown ? null : quests.step(this.id)?.text || null; return { standing, now: now !== null && standing.includes(now) ? null : now };
+    const now = !shown ? null : quests.step(this.id)?.text || null; return { standing, now: now !== null && standing.includes(now) ? null : now };
   }
   /** the step the beats are in, by its number */
   private get step(): number { return this.beats.slice(0, this.i).filter((b) => b.step).length; }

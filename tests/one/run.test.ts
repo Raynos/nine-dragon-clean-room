@@ -32,9 +32,10 @@ describe('the first mission', () => {
     const d = await new Desk().begin(), seen: Record<string, string | null> = {}; for (let i = 0; !d.run.over && i < 40; i++) { seen[d.run.beat.id] = d.run.goals.now; await d.done(); }
     expect(seen).toMatchObject({ c1: null, bucket: null, hatch: 'Get up to the roof. Zhen will come', three: null, five: null, gap: 'Get the car moving', over: null, ten: null, ho: null, c2: null, 'both-hands': null, fight: HANDS, wreck: 'Stay on your feet', dark: null, fong: null });
   });
-  it('never ticks "Make her use both hands": it stands at the top from the fight on, and only there', async () => {
+  it('never ticks "Make her use both hands": it stands from the fight on until the mission is over, and in the next one again', async () => {
     const d = await (await new Desk().begin()).to('fight'); expect(d.run.goals).toEqual({ standing: [], now: HANDS }); await d.to('wreck'); expect(d.run.goals).toEqual({ standing: [HANDS], now: 'Stay on your feet' }); for (let i = 0; !d.run.over && i < 9; i++) await d.done();
-    expect(d.run.goals).toEqual({ standing: [HANDS], now: null }); expect(d.of('done').map((e) => (e as { step: string }).step)).toEqual(['roof', 'car', 'stand']);
+    // (the broken one: it stood on the end screen, beside "Play again")
+    expect(d.run.goals).toEqual({ standing: [], now: null }); expect(d.visit.quests.standing().map((l) => l.step.text)).toEqual([HANDS]); expect(d.of('done').map((e) => (e as { step: string }).step)).toEqual(['roof', 'car', 'stand']);
   });
   it('begins the same beat again when he has lost it, after a moment, and says how often', async () => {
     const d = await (await new Desk().begin()).to('ten'), n = d.started.length; d.says = 'lost'; d.run.tick(0.1); expect(d.run.phase).toBe('fell'); expect(d.started).toHaveLength(n); for (let i = 0; i < 25; i++) d.run.tick(0.1); await d.rest();
