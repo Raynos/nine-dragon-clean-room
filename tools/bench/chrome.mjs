@@ -12,7 +12,7 @@ export const shared = (load = loadavg()[0]) => (load > 4 ? `TAKEN WHILE OTHERS W
 /** `ready`: code that is true once the page may be timed. An error in the page is thrown here. `free`: pictures come as fast as they can, not 60 a second. */
 export async function withPage(address, ready, work, { free = false } = {}) {
   const port = 47800 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-bench-'));
-  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : []), 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : []), 'about:blank'], { stdio: 'ignore' });
   let ws;
   // (ended from outside, for example because a quiet window is over: the browser goes too)
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'], stop = () => { chrome.kill('SIGKILL'); rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); process.exit(130); };

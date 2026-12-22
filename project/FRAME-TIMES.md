@@ -95,7 +95,10 @@ frame unless it says otherwise.
   took 18 to 24 ms, and 49 with four times the pixels. That reading does see the chip, but other
   programs shared it. `quiet.mjs` now takes it for the whole street and without each part; it needs
   a second window.
-- All that is sure: the chip needs less than 16.7 ms on this Mac. That is no promise for a laptop.
+- All that is sure: the chip needs less than 16.7 ms on this Mac.
+- **A laptop with a weaker graphics chip is not covered by any number of ours yet.** The best stand-in
+  is how many times the pixels still come out at 60 on this Mac (`tools/bench/room.mjs`): a chip with
+  a third of its power needs about three times the room.
 - The street does not start with `&without=steady`.
 
 ### The walk page (B8c, B8d)

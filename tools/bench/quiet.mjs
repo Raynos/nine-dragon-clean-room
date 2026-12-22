@@ -2,7 +2,7 @@
 //
 //   node tools/bench/quiet.mjs                  the lot
 //   node tools/bench/quiet.mjs --only draws     look | page | draws | fight, or several with commas, always in this order
-//   --without haze,rain,mirror                  what to leave out of the deep street, one after the other (all of them, once)
+//   --without haze,rain,mirror                  what to leave out of the deep street, one after the other (haze, mirror, shadows, people)
 //   node tools/bench/quiet.mjs --window         holds the other helpers' browsers and tests meanwhile (tools/quiet-window.mjs).
 //                                               Never the other way round: both take the timing lock
 //
@@ -15,8 +15,8 @@ import { createServer } from 'node:http';
 import { cpus, loadavg, tmpdir } from 'node:os';
 import { extname, join, normalize, resolve } from 'node:path';
 import { wait, withPage } from './chrome.mjs';
-import { shaky } from './look-cost.mjs';
 import { head, lines, measure } from './new-parts.mjs';
+import { climb, STEPS } from './room.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..'), PAGES = ['draws', 'walk', 'kit', 'yard', 'look'], SPEEDS = [1, 2];
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -28,6 +28,19 @@ const end = (pid) => { for (const how of ['SIGTERM', 'SIGKILL']) { try { process
 const run = (command, args) => new Promise((done) => { group = spawn(command, args, { cwd: ROOT, stdio: 'inherit', detached: true }).on('error', () => done(127)).on('close', (code) => { group = null; done(code ?? 1); }); });
 if (!arg('measure')) for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => { if (group) end(-group.pid); if (folder) rmSync(folder, { recursive: true, force: true }); process.exit(130); });
 const load = () => `load ${loadavg()[0].toFixed(1)} on ${cpus().length} cores`;
+
+/** Everything else that is drawing now, by the share of a core its graphics process takes. The window cannot hold what it does not know, so this stands beside each number. */
+function drawing() {
+  const all = new Map(spawnSync('ps', ['-Awwo', 'pid=,ppid=,pcpu=,command='], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout.split('\n').flatMap((line) => { const m = line.match(/^\s*(\d+)\s+(\d+)\s+([\d.]+)\s+(.*)$/); return m ? [[Number(m[1]), { up: Number(m[2]), cpu: Number(m[3]), what: m[4] }]] : []; }));
+  const found = [];
+  for (const [pid, one] of all) {
+    if (one.cpu < 2 || !/--type=gpu-process|SimMetalHost|WebKit\.GPU/.test(one.what)) continue;
+    let mine = false; for (let up = pid; all.has(up) && up > 1; up = all.get(up).up) if (up === process.pid) mine = true;
+    const profile = `${all.get(one.up)?.what ?? ''} ${one.what}`.match(/user-data-dir=\S*\/([^/\s]+)/)?.[1];
+    if (!mine) found.push(`${/SimMetalHost|WebKit\.GPU/.test(one.what) ? 'iPhone simulator' : (profile ?? 'an ordinary browser').slice(0, 26)} ${(one.cpu / 100).toFixed(2)}`);
+  }
+  return found.length ? `also drawing: ${found.join(', ')}` : 'nothing else drawing';
+}
 
 async function build(folder) {
   const { build: vite } = await import('vite');
@@ -45,55 +58,25 @@ const WALKS = [
   ['the climbing room, with sound and words', 'kit/?room=climb&bot=well'],
 ];
 
-/** What can be left out of the deep street (not rain: without it the weather is dry, and haze and light change too). `pixels` is the same street with half the pixels: is it the pixels that take the time, or what is drawn? */
-const PARTS = ['haze', 'people', 'shadows', 'pixels', 'mirror', 'lamps', 'shade', 'grade', 'glow', 'steam'];
-/** The deep street at the laptop's size (L1), then every part alone. Each number is printed as soon as it is there, because the window may end.
- *  For the parts Chrome's limit of 60 a second is lifted: how long a picture takes is then the time for three seconds of them, divided by how many came. That is
- *  the slower of the processor and the chip. (Waiting for `onSubmittedWorkDone` after each picture gave less time than the processor alone needs: it does not
- *  wait for the chip.) A part costs what the picture gets faster without it. */
+/** The deep street at the laptop's size (L1, L6): how it comes out at 60, and how many more pixels fit, whole and without each part. */
 async function street(at) {
-  const open = (more, work, size = '1920x1200', free = false) => withPage(`${at}/look/?still&ratio=1&size=${size}&place=gorge${more}`, "document.body.dataset.ready === 'yes'", work, { free });
-  const say = (text) => console.log(`  ${text}   [${loadavg()[0].toFixed(0)}]`);
-  console.log('\nThe deep street, 1920 x 1200 (L1, L6). In [ ]: the load of the Mac at that moment');
-  await open('', async ({ ask, slow }) => {
-    for (const rate of SPEEDS) {
-      await slow(rate); await wait(500);
-      const g = await ask('new Promise((done) => { const all = []; let last = 0; const next = (now) => { if (last) all.push(now - last); last = now; if (all.length < 150) requestAnimationFrame(next); else { const s = [...all].sort((a, b) => a - b); done([1000 * all.length / all.reduce((a, b) => a + b, 0), s[75], s[142], s[149]]); } }; requestAnimationFrame(next); })');
-      say(`${rate === 1 ? 'full' : 'half'} speed: ${g[0].toFixed(1)} pictures a second (the screen allows 60). Between two: middle ${g[1].toFixed(1)} ms, 1 in 20 ${g[2].toFixed(1)}, worst ${g[3].toFixed(1)}`);
-    }
+  const say = (text) => console.log(`  ${text}   [${loadavg()[0].toFixed(0)}; ${drawing()}]`), done = [];
+  console.log('\nThe deep street, 1920 x 1200 (L1, L6). In [ ]: the load of the Mac at that moment, and what else was drawing, in cores');
+  const whole = await climb(at, '', say); done.push(whole);
+  const from = Math.max(0, STEPS.indexOf(whole.best));
+  for (const part of arg('without', 'haze,mirror,shadows,people').split(',')) try { done.push(await climb(at, part, say, { from })); } catch (e) { say(`NOT MEASURED without ${part}: ${e.message.split('\n')[0]}`); }
+  // (the whole street once more, to see whether the Mac has changed meanwhile)
+  const again = await climb(at, '', say, { from });
+  console.log(`  The last step that holds 60, times the pixels of 1920 x 1200 (steps: ${STEPS.join(', ')}). Whole street: ${whole.best}, and ${again.best} at the end${whole.best === again.best ? '' : ': NOT the same, so do not compare the parts'}`);
+  for (const r of done.slice(1).sort((a, b) => b.best - a.best)) console.log(`    ${r.name.padEnd(18)} ${r.best}${r.best === STEPS.at(-1) ? ' or more' : ''}`);
+  await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=gorge`, "document.body.dataset.ready === 'yes'", async ({ ask, slow }) => {
     for (const rate of SPEEDS) { await slow(rate); const f = await ask('window.__stand.frame(90)'); say(`processor, ${rate === 1 ? 'full' : 'half'} speed: middle ${f.processor.toFixed(1)} ms, 1 in 20 ${f.worst.toFixed(1)}. ${Math.round(f.draws)} draws, ${(f.triangles / 1e6).toFixed(2)} million triangles, all passes`); }
   });
-  const one = async (without) => {
-    let got = null;
-    try {
-      await open(without && without !== 'pixels' ? `&without=${without}` : '', async ({ ask }) => {
-        await wait(500);
-        got = await ask('new Promise((done) => { const all = []; const from = performance.now(); let last = from; const next = () => { const t = performance.now(); all.push(t - last); last = t; if (t - from > 3000) { const s = all.sort((a, b) => a - b), at = (q) => s[Math.floor((s.length - 1) * q)]; done({ ms: (t - from) / s.length, low: at(.05), high: at(.95) }); } else requestAnimationFrame(next); }; requestAnimationFrame(next); })');
-      }, without === 'pixels' ? '1358x848' : undefined, true);
-    } catch (e) { if (!got) got = { wrong: e.message }; }
-    if (!got || got.wrong) { say(`NOT MEASURED ${without || 'whole'}: ${got?.wrong ?? 'no answer'}`); return null; }
-    say(`a picture without the limit, ${(without ? (without === 'pixels' ? 'half the pixels' : `without ${without}`) : 'whole').padEnd(16)} ${got.ms.toFixed(2)} ms (${got.low.toFixed(2)} to ${got.high.toFixed(2)})`);
-    return got.ms;
-  };
-  // (a whole picture before and after every two others, so that a slow drift of the Mac falls on all of them)
-  const whole = [], costs = new Map(), order = arg('without', ['haze', 'haze', 'haze', ...PARTS].join(',')).split(',');
-  let before = await one(''); if (before) whole.push(before);
-  for (let i = 0; i < order.length; i += 2) {
-    const names = order.slice(i, i + 2), without = []; for (const n of names) without.push([n, await one(n)]);
-    const after = await one(''); if (after) whole.push(after);
-    if (before && after) for (const [n, ms] of without) if (ms) costs.set(n, [...(costs.get(n) ?? []), (before + after) / 2 - ms]);
-    before = after ?? before;
-    const mid = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)], apart = (list) => `${Math.min(...list).toFixed(2)} to ${Math.max(...list).toFixed(2)}`;
-    if (i + 2 >= order.length || i % 4 === 2) {
-      console.log(`  -- so far. Whole: ${mid(whole).toFixed(2)} ms (${apart(whole)}, moved by ${(shaky(whole) * 100).toFixed(0)}%${shaky(whole) > .15 ? ', NOT quiet' : ''}). Largest first, ms on this Mac:`);
-      console.log(`     ${[...costs].map(([n, l]) => [n, mid(l), l]).sort((a, b) => b[1] - a[1]).map(([n, ms, l]) => `${n} ${ms.toFixed(2)}${l.length > 1 ? ` (${apart(l)})` : ''}`).join(', ')}`);
-    }
-  }
 }
 
 async function all(at) {
   const began = Date.now(), before = loadavg()[0];
-  const part = async (name, work) => { if (!only.includes(name)) return; const t = Date.now(); try { await work(); } catch (e) { console.log(`  NOT MEASURED: ${e.message}`); process.exitCode = 1; } console.log(`  (${name}: ${Math.round((Date.now() - t) / 1000)} s, ${load()})`); };
+  const part = async (name, work) => { if (!only.includes(name)) return; const t = Date.now(); try { await work(); } catch (e) { console.log(`  NOT MEASURED: ${e.message}`); process.exitCode = 1; } console.log(`  (${name}: ${Math.round((Date.now() - t) / 1000)} s, ${load()}, ${drawing()})`); };
   console.log(`Started ${new Date().toTimeString().slice(0, 5)}, ${load()}`);
   await part('look', () => street(at));
   const show = (r) => console.log(`${r.rate === 1 ? 'full speed' : 'half speed'}${r.foes ? `, ${r.foes} foes` : ''}${r.picture && `: ${r.picture}`}\n${lines(r.times)}`);
