@@ -1,41 +1,130 @@
 // The gap where the door was (missions/m01-m05.md, M3, 6): fourteen of them on the stair, Kang on the right half of it with his iron bar and Tao on the
-// left one. Whoever wants in must be stopped. When both have stopped one together, the push goes down the whole stair. (A first version, on src/kit/stand.ts.)
+// left one. There is no room to dodge, only the Stop. Each has a man of his own in front of him, and the rest stand behind those two. At first they strike
+// one after the other, and the counter clicks for each; then both at once: stop yours as Kang stops his, and the push goes down the whole stair.
 import type { Beat, Playing } from '../../../pages/one/types';
+import type { Attack } from '../../foes/data';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
+import type { Act, Grip, Mind, OwnKind, Shown } from '../../foes/mind';
 import { Stand } from '../../kit/stand';
+import type { MoveLayer } from '../../moves/layer';
 import { Moves } from '../../moves/moves';
 import { Folk } from './folk';
 import { groundAt } from './stair';
 
-export const MAT = { all: 14, up: 5, every: 1.3, /** so many inside, and the show is over */ most: 3, /** Kang stops the next one so long after him (s) */ after: 0.45, /** what the push costs each of them (share), and how far down it goes (m) */ costs: 0.55, far: 7, /** his half of the gap, and Kang's (x) */ his: 0.55, kangs: -0.62 } as const;
+export const MAT = {
+  all: 14, up: 5, every: 0.9, /** so many inside, and the show is over */ most: 3,
+  /** his half of the gap, and Kang's (x) */ his: 0.55, kangs: -0.62,
+  /** the first so many go one after the other, Kang's man so long after his (s); after that both at once */ learns: 3, apart: 0.85, once: 0.04,
+  /** the two stops are one if they come so close together (s) */ same: 0.5,
+  /** what the push costs each of them (share), how far down it goes (m), and how long it takes for a metre of stair (s) */ costs: 0.5, far: 8, falls: 0.055,
+  /** Kang's bar alone */ bar: 0.34, /** ... and it gives him so much of his own back: both have a moment to breathe */ gives: 0.08, /** health: a cut takes less of it, and the push the same share */ tough: 1.8,
+  /** half of them are gone: nobody comes for so long (s) */ breath: 3,
+  /** he waits no longer than this for Kang's man (s) */ waits: 1.5,
+  /** "Stay on the mat": from here on (m) he strikes nobody, and goes back to it in so many seconds */ leaves: 0.55, home: 0.28,
+} as const;
+
+const CHOP: Attack = { ...OWN.cleaver.attacks[0], wind: 0.95, recover: 0.9, cd: 1.2, mul: 0.6, knock: 3, then: undefined }, HEAVE: Attack = { ...OWN.docker.attacks[1], from: [0, 2.6], wind: 1.25, recover: 1.1, cd: 1.2, mul: 0.9, reach: 2.2, knock: 7, heavy: true };
+/** (a foe who counts as heavy cannot be stopped before the Sink, M10: here everybody can) */
+const MEN: Record<'cleaver' | 'docker', OwnKind> = { cleaver: { ...OWN.cleaver, hp: OWN.cleaver.hp * MAT.tough, attacks: [CHOP] }, docker: { ...OWN.docker, hp: OWN.docker.hp * MAT.tough, heavy: false, levels: [1, 15], attacks: [HEAVE] } };
+/** the big ones come with the second half, and one is the last */
+const kindOf = (i: number): OwnKind => MEN[i === 6 || i === 9 || i === 13 ? 'docker' : 'cleaver'];
 
 /** Kang's half of it is shut, whatever they try */
 class Two extends Stand {
   override gap(near: number): number | null { const s = super.gap(near); return s === null || s < 0 ? null : s; }
   override shut(side: number): boolean { return side < 0.05 || super.shut(side); }
 }
+/** what the men know of the two in the gap */
+interface Gap { mine: Foe | null; kangs: Foe | null; ready(f: Foe): boolean; /** may he strike now? */ goes(): boolean; raises(): void; meets(f: Foe): void }
+/** One who has his place: in front of Tao he strikes, in front of Kang he strikes when the fight says so */
+class InFront implements Mind {
+  readonly look: Shown = { stance: 'low' }; private up = false;
+  constructor(private readonly f: Foe, private readonly b: Grip, private readonly gap: Gap, private readonly does: string) {}
+  private get kangs(): boolean { return this.gap.kangs === this.f; }
+  private get to() { const h = this.f.fight.hero.pos; return this.kangs ? { x: MAT.kangs, y: h.y, z: 0.12 } : { x: h.x, y: h.y, z: h.z }; }
+  fight(): boolean {
+    const { f, b, gap, to } = this, x = to.x - f.pos.x, z = to.z + 1.65 + (f.kind.radius - 0.42) - f.pos.z, l = Math.hypot(x, z);
+    b.face(to, 8); this.up = false;
+    if (l > 0.14) b.step(x / l, z / l, Math.min(f.kind.speed, 0.6 + l * 2.6));
+    if (gap.mine === f && l < 0.5 && gap.goes()) b.ask(this.does);
+    return true;
+  }
+  aim(act: Act): boolean { if (!this.kangs) return false; this.b.face(this.to, 12); act.tell.yaw = this.f.facing; act.tell.at = { ...this.f.pos }; return true; }
+  // (his bar is up a moment before it lands)
+  during(_: Act, left: number): void { if (this.kangs && !this.up && left < 0.14) { this.up = true; this.gap.raises(); } }
+  strike(act: Act): boolean { if (!this.kangs) return false; act.over = true; this.gap.meets(this.f); return true; }
+}
+
 export const mat: Beat = ({ game, fresh }) => {
   const { fight, hero } = game, folk = Folk.of(game); if (fresh) game.put('mat');
   fight.moves ??= new Moves(fight, { does: (id) => id === 'stop' });
   const kang = folk.put('kang', MAT.kangs, 0.12, 0, 0), stand = new Two(fight, { at: { x: 0, y: 0, z: 0.1 }, out: 0, wide: 1.1, inside: { x: 0, y: 0, z: -6 } });
   kang.looks = null;
-  let sent = 0, next = 0.4, inside = 0, push = -1, quiet = 0, told = false;
+  let sent = 0, next = 0.4, inside = 0, quiet = 0, told = false, went = 0, waited = 0, his = -9, bar = -9, over = false; const falls: { f: Foe; at: number }[] = [];
+  const here = (): Foe[] => fight.foes.filter((f) => f.open && f.alive);
+  /** the front rank takes the rest with it, one after the other, and those who had it twice stay down there */
+  const push = (): void => {
+    his = bar = -9; game.sound('land_heavy', { x: 0, y: 0, z: 1.2 }); game.cam.shake(0.4); { const m = fight.fighter; if (m.alive) m.hp = Math.min(m.maxHp, m.hp + m.maxHp * MAT.gives); }
+    for (const f of here()) { const r = stand.rel(f.pos); if (r.out > -0.3 && r.out < MAT.far && !falls.some((x) => x.f === f)) falls.push({ f, at: fight.time + Math.max(0, r.out - 1.2) * MAT.falls }); }
+  };
+  const gap: Gap = {
+    mine: null, kangs: null,
+    ready: (f) => f.alive && f.st === 'fight' && !f.act && Math.hypot(f.pos.x - MAT.kangs, f.pos.z - 1.77) < 0.6,
+    goes: () => went < MAT.learns || (gap.kangs !== null && gap.ready(gap.kangs)) || waited > MAT.waits,
+    raises: () => folk.stops('kang'),
+    meets: (f) => {
+      bar = fight.time; game.sound('table_tap', kang.pos); game.sound('parry', kang.pos);
+      if (bar - his < MAT.same) { push(); return; }
+      f.hit({ amount: Math.ceil(f.maxHp * MAT.bar), poise: 4, knock: 6, heavy: true, dx: 0, dz: 1 }); if (f.alive) f.reel(0.8, true);
+    },
+  };
   stand.onEvent((e) => {
     if (e.type === 'in') inside++;
-    if (e.type === 'stopped') { game.sound('table_tap', hero.pos); if (push < 0) push = MAT.after; }
+    if (e.type === 'stopped') { his = fight.time; game.sound('table_tap', hero.pos); if (his - bar < MAT.same) push(); }
   });
-  const here = () => fight.foes.filter((f) => f.open && f.alive);
+  // his man lifts his arm, and Kang's man does the same: that one's blow is Kang's to stop, and takes nobody's turn from him
+  fight.on((e) => {
+    if (over || e.type !== 'tell' || e.tell.foe !== gap.mine) return;
+    const k = gap.kangs, together = went++ >= MAT.learns; waited = 0;
+    if (!k || !gap.ready(k)) return;
+    k.begin({ ...k.kind.attacks[0], mul: 0 }, e.tell.strikeAt + (together ? MAT.once : MAT.apart));
+    const { tells } = fight.director, i = tells.findIndex((t) => t.foe === k); if (i >= 0) tells.splice(i, 1);
+  });
+  const send = (): void => {
+    const kind = kindOf(sent), z = 8 + (sent % 3) * 0.8, x = sent % 2 ? 1.1 : -1.1;
+    fight.spawn('cleaver_boy', Math.max(1, fight.fighter.level), { x, y: groundAt(z) + 0.1, z }, { facing: Math.PI, committed: true, own: stand.wants({ ...kind, mind: (f, b) => new InFront(f, b, gap, kind.attacks[0].id) }) }).wake();
+    sent++;
+  };
+  /** whoever is on his feet and nearest to an empty place has it */
+  const places = (): void => {
+    const free = (f: Foe | null): boolean => !f || !f.alive || !f.open || f.st === 'air' || f.st === 'down' || stand.rel(f.pos).out > 3.6;
+    if (free(gap.mine)) gap.mine = null; if (free(gap.kangs)) gap.kangs = null;
+    if (gap.mine && gap.kangs) return;
+    for (const f of here().filter((o) => o !== gap.mine && o !== gap.kangs && o.st === 'fight' && stand.rel(o.pos).out < 3.6 && stand.place(o) < 2).sort((a, b) => a.pos.z - b.pos.z)) { if (!gap.mine) gap.mine = f; else if (!gap.kangs) gap.kangs = f; }
+  };
+  const fenced = stand.fence(0.8), fence = fight.moves!, off = (): boolean => stand.rel(hero.pos).out - stand.line > MAT.leaves, strikes = new Set(['attack', 'heavy', 'fire', 'rise', 'sweep', 'ultimate']);
+  // (a cut takes him forward, and three of them half way down the stair: there he has no business)
+  const mats: MoveLayer = {
+    hands: (c, look) => { const m = fence.hands(c, look) ?? c; return off() ? { move: { x: 0, y: 0 }, isHeld: (a) => !strikes.has(a) && m.isHeld(a), heldFor: (a) => (strikes.has(a) ? 0 : m.heldFor(a)), consume: (a, b) => !strikes.has(a) && m.consume(a, b) } : m; },
+    after: (look) => { fence.after(look); const { fighter: f } = fight; if (off() && f.alive && !f.floored && !f.act) f.step(Math.PI, stand.rel(hero.pos).out - stand.line, MAT.home); },
+    meets: (t, m, d, h) => fence.meets(t, m, d, h), may: (w) => fence.may(w),
+  };
+  fight.moves = mats; const free = (): void => { if (fight.moves === mats) fight.moves = fence; fenced(); };
   return {
     hands: 'all', /** (for a bot) */ stand, get count() { return `${sent - here().length - inside} of ${MAT.all}`; },
     tick(dt) {
-      stand.tick(); const near = Math.hypot(hero.pos.x - kang.pos.x, hero.pos.z - kang.pos.z) < 2.2; if (!told && near) { told = true; game.cue('beside-kang'); }
-      if ((next -= dt) <= 0 && sent < MAT.all && here().length < MAT.up) { const z = 8 + (sent % 3) * 0.8; stand.send('cleaver', Math.max(1, fight.fighter.level), { x: sent % 2 ? 1.1 : -1.1, y: groundAt(z) + 0.1, z }); sent++; next = MAT.every; }
-      if (push >= 0 && (push -= dt) < 0) {
-        folk.stops('kang'); game.sound('table_tap', kang.pos); game.sound('land_heavy', { x: 0, y: 0, z: 1.2 }); game.cam.shake(0.35);
-        for (const f of here()) { const r = stand.rel(f.pos); if (r.out < -0.3 || r.out > MAT.far) continue; f.hit({ amount: Math.ceil(f.maxHp * MAT.costs), poise: 4, knock: 0, heavy: false, dx: 0, dz: 1 }); if (f.alive) f.hurl(0, 5.5, 3.2); }
+      stand.tick(); places(); if (gap.mine && !gap.mine.act) waited += dt;
+      const near = Math.hypot(hero.pos.x - kang.pos.x, hero.pos.z - kang.pos.z) < 2.2; if (!told && near) { told = true; game.cue('beside-kang'); }
+      const n = here().length; next -= dt;
+      if (next <= 0 && sent < MAT.all && n < MAT.up && !(sent === MAT.all / 2 && n)) { send(); next = sent === MAT.all / 2 ? MAT.breath : MAT.every; }
+      for (let i = falls.length; i--;) if (fight.time >= falls[i].at) {
+        const { f } = falls.splice(i, 1)[0]; if (!f.alive || !f.open) continue;
+        f.hit({ amount: Math.ceil(f.maxHp * MAT.costs), poise: 9, knock: 0, heavy: true, dx: 0, dz: 1 }); if (f.alive) f.hurl(0, 5.5, 3.2);
       }
       if (fight.fighter.down || hero.dead || inside >= MAT.most) return 'lost';
-      quiet = sent === MAT.all && !here().length ? quiet + dt : 0; return quiet > 1.2 ? 'done' : 'on';
+      quiet = sent === MAT.all && !n ? quiet + dt : 0; return quiet > 1.2 ? 'done' : 'on';
     },
-    stop() { stand.end(); for (const f of [...fight.foes]) if (f.alive && !f.gone) fight.remove(f); },
+    stop() { over = true; free(); stand.end(); for (const f of [...fight.foes]) if (f.alive && !f.gone) fight.remove(f); },
   } as Playing;
 };
