@@ -28,7 +28,7 @@ export const LOOKS: Record<string, Look> = {
   ho: { grain: .8, dirt: .12, wet: .20, sun: .12, round: 'scarf', light: 'lamp', rest: { browInnerUp: .12 } },
   'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.36, .345, .325], tip: [.70, .685, .655], bound: [[0, 18, -88], [0, -52, -140]] } },
   // the bosses and friends of missions 2 to 6
-  kang: { cap: true, grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.115, .112, .108], tip: [.52, .51, .495] } },
+  kang: { cap: true, grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.18, .176, .17], tip: [.68, .67, .65] } },
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
   yun: { grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
@@ -45,7 +45,7 @@ export function neck(file: HeadFile, left: number, down: number, to: THREE.Matri
   return to.makeRotationFromEuler(turn).setPosition(about.clone().sub(about.applyEuler(turn)));
 }
 
-export interface Options { /** the picture gathers frames (the game's does): strips of hair are cut hard, and the frames soften them */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; /** its chest, seen from the front */ chest?: Ground | null; /** no hair above this height (m, in the head's space): a cap is there */ top?: number; bare?: boolean; clay?: boolean }
+export interface Options { /** not needed any more: the hair sees for itself whether the picture gathers frames */ gathers?: boolean; size?: Size; /** head, hair and hat alone: somebody else's body wears the clothes */ worn?: boolean; /** the shoulders of that body, in the head's space */ over?: Ground | null; /** its back, seen from behind */ back?: Ground | null; /** its chest, seen from the front */ chest?: Ground | null; /** no hair above this height (m, in the head's space): a cap is there */ top?: number; bare?: boolean; clay?: boolean }
 
 export class Person {
   readonly group = new THREE.Group();
@@ -86,7 +86,7 @@ export class Person {
     const lies = cloth.filter((m) => m.name === 'shoulders');
     const hair = geometry(head, `hair${size}`, false);
     if (o.top !== undefined) { const p = hair.attributes.position, from = hair.index!.array, to: number[] = []; for (let i = 0; i < from.length; i += 3) if (Math.max(p.getY(from[i]), p.getY(from[i + 1]), p.getY(from[i + 2])) < o.top) to.push(from[i], from[i + 1], from[i + 2]); hair.setIndex(to); }
-    add('hair', hair, hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, !o.gathers, cut === 'play'));
+    add('hair', hair, hairMaterial(head, this.today.wet, { ...look.hair, cards: !!head.file.cards }, lies.length ? Ground.under(lies) : null, cut === 'play'));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       // both hats are there from the start, in one material: changing them costs nothing

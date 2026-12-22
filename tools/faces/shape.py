@@ -455,7 +455,9 @@ def warp(person, sheet, body, out):
     print(f'lids stand {lidded:.2f} mm from the painted lines, before the last step')
     moved = np.linalg.norm(P - H.P, axis=1)[np.linalg.norm(H.P, axis=1) < 110]
     print(f'the warp moved the face {moved.mean():.2f} mm on average, {moved.max():.1f} at most; eyes {np.round(eyes - H.eyes, 1).tolist()}')
-    keep = {'pos': P, 'tri': H.T, 'uv': H.U, 'eyes': eyes, 'radius': H.radius, 'origin': H.O, 'cams': C.v, 'scale': C.v[0],
+    if 'forehead' in person:
+        before, P = P, brow(P, H.T, *person['forehead'], person['profile'][1])
+    keep = {'pos': P, 'pos_before': before if 'forehead' in person else P, 'tri': H.T, 'uv': H.U, 'eyes': eyes, 'radius': H.radius, 'origin': H.O, 'cams': C.v, 'scale': C.v[0],
             'pin_tri': t.pins[0], 'pin_bary': t.pins[1], 'sheet_front': t.got['front'], 'sheet_quarter': t.got['quarter'],
             'raw_front': t.raw['front'], 'raw_quarter': t.raw['quarter'],
             'slit_tri': np.array([a for a, _ in H.slit(P, eyes)]), 'slit_bary': np.array([b for _, b in H.slit(P, eyes)])}
@@ -478,6 +480,34 @@ def warp(person, sheet, body, out):
             keep['teeth_pos'] = q + go
             print('teeth moved', np.round(go, 1), 'eyes', np.round(shift, 1))
     np.savez(out, **keep)
+
+
+def brow(P, T, low, high, profile):
+    """The forehead between `low` and `high` (mm over the eyes) spanned anew, without a kink at either end.
+
+    The faces are matched to the painting up to the brows; where the forehead does not follow, a ridge stands over them."""
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import spsolve
+    w = weld(P)
+    first = np.unique(w, return_index=True)[1]
+    q = P[first].astype(float)
+    n = normals(P, T, w)[first]
+    e = np.unique(np.sort(np.concatenate([w[T][:, k] for k in ([0, 1], [1, 2], [2, 0])]), axis=1), axis=0)
+    e = e[e[:, 0] != e[:, 1]]
+    near = 1 / np.linalg.norm(q[e[:, 0]] - q[e[:, 1]], axis=1).clip(.05)
+    A = coo_matrix((np.r_[near, near], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(q),) * 2).tocsr()
+    much = np.asarray(A.sum(1)).ravel().clip(1e-9)
+    L = diags(np.ones(len(q))) - diags(1 / much) @ A
+    x, y, z = q.T
+    line = low + np.clip((np.abs(x) - 30) / 30, 0, 1) * -22  # the brows fall towards the temples
+    free = (y > line) & (y < high) & (z > -52) & (n[:, 2] > -.2)
+    free &= ~((np.abs(x) < 3) & (y < profile))  # the middle is fitted to the painted profile up to there
+    B = (L.T @ L).tocsr()
+    new = q.copy()
+    new[free] = np.stack([spsolve(B[free][:, free].tocsc(), -B[free][:, ~free] @ q[~free][:, i]) for i in range(3)], 1)
+    go = new - q  # (freely: the points are crowded at the ridge, and along their normals alone it stays)
+    print(f'forehead: {free.sum()} points, {np.linalg.norm(go, axis=1).max():.1f} mm at most')
+    return P + go[np.unique(w, return_inverse=True)[1]].astype(P.dtype)
 
 
 if __name__ == '__main__':

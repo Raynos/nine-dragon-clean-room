@@ -42,8 +42,15 @@ class HairMaterial extends THREE.MeshPhysicalNodeMaterial {
 type V3 = [number, number, number];
 export interface HairLook { cards?: boolean; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
 
-/** `clean` uses the picture's own coverage; without it (a steady picture that gathers frames) strips are cut hard */
-export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Ground | null = null, clean = true, play = false): THREE.Material {
+/** Hair finer than a pixel. Where the picture gathers frames (it then asks where each point was before) every pixel is hair or none,
+ *  another choice each frame, and the frames make the half tones. A phone's picture gathers none: there that is a scatter of bright
+ *  specks, so its four samples a pixel carry the half tone. The picture being drawn decides, not whoever puts the head on. */
+function thinned(m: HairMaterial, hard: N, half: N): void {
+  const either = (a: N, b: N): N => Fn((builder: N) => (builder.needsPreviousData() ? a : b))();
+  m.alphaToCoverage = true; m.maskNode = either(hard, half.greaterThan(0)); m.opacityNode = either(float(1), half);
+}
+
+export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Ground | null = null, play = false): THREE.Material {
   const m = new HairMaterial({ side: THREE.DoubleSide, metalness: 0 }), strip = attribute('strip', 'vec4');
   const along = transformNormalToView(varying(tangentLocal)).normalize();
   if (over) { // no point of it goes under the clothes it lies on
@@ -55,7 +62,7 @@ export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Grou
     })();
   }
   if (look.cards) {
-    dressCards(m, strip, along, head.locks, look, wet, clean, play);
+    dressCards(m, strip, along, head.locks, look, wet, play);
     return m;
   }
   const column = floor(strip.z.mul(7).add(.5)), one = smoothstep(6.4, 6.6, column);
@@ -76,9 +83,8 @@ export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Grou
   const colour = mix(vec3(...(look.root ?? [.0085, .0066, .0058])), vec3(...(look.tip ?? [.021, .0145, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
   const under = look.bound ? mix(1, look.under ?? .42, one.mul(step(shade, .003))) : float(1); // the shell lies in the shadow of the locks
   m.colorNode = colour.mul(under).mul(bright.mul(bright).mul(.85).add(.06)).mul(deep.mul(.75).add(.25));
-  m.opacityNode = mix(lock.a, cover, one);
-  m.alphaTestNode = float(clean ? .08 : .42);
-  m.alphaToCoverage = clean;
+  const there = mix(lock.a, cover, one);
+  thinned(m, there.greaterThan(.42), smoothstep(.08, t.fwidth(there).add(.0801), there));
   m.roughnessNode = mix(.62, .4, wet);
   m.specularIntensityNode = float(.25);
   m.aoNode = deep.mul(.5).add(.5);
@@ -119,7 +125,7 @@ function spreadSingles(m: HairMaterial, strip: N): N {
   return area;
 }
 
-function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, look: HairLook, wet: N, clean: boolean, play: boolean): void {
+function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, look: HairLook, wet: N, play: boolean): void {
   const code = strip.z.mul(255).add(.5), column = floor(code.div(16)), shade = strip.w;
   const density = clamp(code.sub(column.mul(16)).sub(.5).div(15), 0, 1);
   const is = (id: number): N => step(t.abs(column.sub(id)), .5);
@@ -144,23 +150,16 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   const pixel = t.screenCoordinate.xy;
   const grid = pixel.add(vec2(pixel.y, pixel.x.negate()).mul(shade));
   const noise = t.interleavedGradientNoise(grid.add(vec2(shade.mul(157), shade.mul(391))));
-  m.alphaToCoverage = clean;
-  if (clean) {
-    const residual = noise.sub(.5).mul(.25);
-    m.opacityNode = mix(clamp(coverage.add(residual), 0, 1), coverage, step(1, coverage));
-    m.maskNode = coverage.greaterThan(0);
-  } else {
-    // Visit every eighth in eight frames, then shift within each eighth over the TRAA cycle.
-    const phase = float(t.frameId.mod(t.uint(32)));
-    const frame = phase.mod(8), cycle = floor(phase.div(8));
-    const stride = mix(3, 5, step(.5, fract(shade.mul(23.17))));
-    const turn = floor(fract(shade.mul(15.17)).mul(4)).mul(2);
-    const bin = floor(noise.mul(8)).add(frame.mul(stride)).add(cycle.mul(turn)).mod(8);
-    const offset = t.interleavedGradientNoise(grid.add(bin.mul(5.588238)).add(shade.mul(77)));
-    const jitter = fract(offset.add(cycle.mul(.25)));
-    m.opacityNode = coverage;
-    m.alphaTestNode = bin.add(jitter).mul(.125);
-  }
+  // Visit every eighth in eight frames, then shift within each eighth over the TRAA cycle.
+  const phase = float(t.frameId.mod(t.uint(32)));
+  const frame = phase.mod(8), cycle = floor(phase.div(8));
+  const stride = mix(3, 5, step(.5, fract(shade.mul(23.17))));
+  const turn = floor(fract(shade.mul(15.17)).mul(4)).mul(2);
+  const bin = floor(noise.mul(8)).add(frame.mul(stride)).add(cycle.mul(turn)).mod(8);
+  const offset = t.interleavedGradientNoise(grid.add(bin.mul(5.588238)).add(shade.mul(77)));
+  const jitter = fract(offset.add(cycle.mul(.25)));
+  const residual = noise.sub(.5).mul(.25);
+  thinned(m, coverage.greaterThan(bin.add(jitter).mul(.125)), mix(clamp(coverage.add(residual), 0, 1), coverage, step(1, coverage)).mul(step(.0001, coverage)));
   m.maskShadowNode = coverage.greaterThan(noise);
 
   const value = mix(mix(texel.r, .3, fill), .7, solid);

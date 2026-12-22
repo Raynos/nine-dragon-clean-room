@@ -74,7 +74,7 @@ export class Worn {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, gathers: true, over, back, chest, top: LOOKS[name]?.cap ? rig.m.headY + .102 * rig.m.hk - place.y : undefined }), place, !!o.keep);
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? rig.m.headY + .102 * rig.m.hk - place.y : undefined }), place, !!o.keep);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }

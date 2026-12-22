@@ -92,6 +92,13 @@ forward over her left shoulder, as in the approved picture, and slides over coat
 chest. It belongs to the head: her body needs none of its own.
 Kang, the doorman (68,000, 13,800 and 3,800), wears his body's cap: his look says `cap`,
 and no hair is drawn above the cap's edge, or it would come out through the cloth.
+Yun, the climber (66,200, 12,600 and 3,100), has a short ponytail tied high.
+
+Hair finer than a pixel is thinned in two ways, and the picture being drawn decides
+which: on a desktop the frames are gathered, so each pixel is hair or none and the
+frames make the half tones; a phone gathers none, and its four samples a pixel do it.
+A single frame of the desktop's picture shows bright specks in the hair: let some
+thirty frames go by before taking a still.
 
 A porter (43), a tea seller (66) and a roofer (76), made the same way from
 paintings of people who don't exist. A fourth, a carrier (27), is being mended:

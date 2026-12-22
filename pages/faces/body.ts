@@ -42,7 +42,7 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   const now = { does: ask.get('does') ?? 'stand', turn: Number(ask.get('turn') ?? 0), far: Number(ask.get('far') || 3), high: 1.45, aim: 1.35, fov: 40, light: (ask.get('light') ?? 'lamp') as keyof typeof RIGS, /** both hands behind the back, one of them: her duel */ tied: ask.has('tied'), /** his hat before the cut */ whole: !ask.has('cut') };
   const light = (): void => { const k = now.light in RIGS ? now.light : 'lamp'; lights.set(RIGS[k]); };
   light();
-  const dark = darkPicture(renderer, scene, camera, { shade: false, glow: false, grade: false });
+  const dark = darkPicture(renderer, scene, camera, { shade: false, glow: false, grade: false, phone: ask.has('phone') });
   let before = 0, frames = 0;
   const step = (dt: number): void => {
     const d = DOES[now.does] ?? DOES.stand, a = now.turn * Math.PI / 180;

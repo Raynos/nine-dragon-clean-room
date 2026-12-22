@@ -16,7 +16,7 @@ async function open(): Promise<void> {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(17, 1, .05, 10), lights = new Lights(renderer, scene, ask.has('play') ? 1024 : 2048);
   const now = { who: pick(LOOKS, 'who', 'ren-tao') as string, light: 'lamp' as keyof typeof RIGS, face: pick(FACES, 'face', 'rest') as string };
   now.light = pick(RIGS, 'light', LOOKS[now.who].light);
-  const person = await Person.load(now.who, { gathers: ask.has('game'), size: ask.has('far') && !ask.get('far') ? 'far' : ask.has('play') ? 'play' : 'close', bare: ask.has('bare'), clay: ask.has('clay') });
+  const person = await Person.load(now.who, { size: ask.has('far') && !ask.get('far') ? 'far' : ask.has('play') ? 'play' : 'close', bare: ask.has('bare'), clay: ask.has('clay') });
   const light = (k: keyof typeof RIGS): void => { lights.set(RIGS[k]); person.eyes.glint.value.set(RIGS[k].glint); };
   scene.add(person.group); light(now.light); person.set(FACES[now.face]);
   let turn = Number(ask.get('turn') ?? 0) * Math.PI / 180, nod = Number(ask.get('nod') ?? 0) * Math.PI / 180, far = Number(ask.get('far') || 1.25), roll = 0, frames = 0;

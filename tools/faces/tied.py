@@ -202,9 +202,15 @@ def grow(strips, person, skin, used, tree):
         return p, n, v, d
 
     across = np.linspace(-1, 1, 57)
-    setback = 8 * edge_weight(across)
     # how far behind the hairline the closed hair begins; light hair hides no bare band there
     begin = knot.get('begin', 18.5)
+    # and past the temples: hair drawn up to a high knot leaves the skin over the ear bare, unless it begins sooner there
+    later = knot.get('ears', begin + 8) - begin
+
+    def delayed(u, much):
+        # sooner only at the ear itself: at the temples the fine hairs make the edge
+        return much * (edge_weight(u) if much > 0 else np.clip((abs(u) - .43) / .09, 0, 1))
+    setback = delayed(across, later)
     fill = [sweep(u, 14, begin + delay + 1.3 * np.cos(12 * np.pi * u), 3, .98)
             for u, delay in zip(across, setback)]
     p, n, _, inset = [np.stack(a, axis=1) for a in zip(*fill)]
@@ -221,7 +227,7 @@ def grow(strips, person, skin, used, tree):
             start = scatter(16, 24) if not layer else scatter(6, 18)
             if not layer:
                 start += begin - 18.5
-            start += edge_weight(u) * (8 if not layer or kind == BODY else 4)
+            start += delayed(u, later if not layer or kind == BODY else min(later, 4))
             p, n, v, d = sweep(u, 14 if layer < 2 else 12, start, layer, reach, lift, phase, rate)
             spread = np.clip((d - start) / 13, 0, 1)
             taper = np.clip((v[-1] - v) / .12, 0, 1)
