@@ -1,43 +1,43 @@
-This table decides what stands, not a designer's own run. A group counts only if it stood here with the city's wind (Wind: city) and with beams and floors under posts cut finer (Cut: fine).
-'old' is the old cut: its percentages can be too low, one group went from 39 to 71. 'own' is the wind of the group standing alone.
+This table decides what stands, not a designer's own run. A group counts only if it stood here with the city's wind (Wind: city), with beams and floors under posts cut finer (Cut: fine), and again with their cuts moved by half a block (Moved: ok, or none to move).
+'old' is the old cut: its percentages can be too low. No percentage is settled: the road on legs reads 39 with the old cut, 71 with the finer one and 40 with its cuts moved. 'own' is the wind of the group standing alone. A number under Moved: so many blocks fell with the cuts moved; that is a question, not yet a proof. '-': not asked yet.
 
-| Group                    | Blocks | Worst | Stood  | Wind | Cut  | Remark    |
-|--------------------------|-------:|------:|--------|------|------|-----------|
-| thin towers              |   1019 |  fell | OPEN   | own  | old  | 35 fell   |
-| Gauge, high bridges      |   7437 |  fell | OPEN   | own  | old  | 4311 fell |
-| Temple Street, Kitchen   |   3457 |  fell | OPEN   | own  | old  | 188 fell  |
-| Red Door walls           |    968 |  fell | OPEN   | own  | old  | 4 fell    |
-| plank homes              |    706 |  fell | OPEN   | own  | old  | 6 fell    |
-| bars and ledges by fall  |     48 |  fell | OPEN   | own  | old  | 9 fell    |
-| Sparrow Town east        |   4241 |  fell | OPEN   | own  | old  | 1 fell    |
-| start block, hall, doors |   4160 |  100% | 5 of 5 | own  | old  | but close |
-| Drum                     |   5836 |   98% | 5 of 5 | own  | old  | but close |
-| Hum Street               |   2077 |   96% | 5 of 5 | city | old  | but close |
-| Well and west side       |   2689 |   96% | 5 of 5 | own  | old  | but close |
-| Red Door block           |   2625 |   96% | 5 of 5 | city | old  | but close |
-| main tower               |   7544 |   96% | 5 of 5 | own  | old  | but close |
-| Foundry west             |  10503 |   96% | 5 of 5 | own  | old  | but close |
-| railway and station      |   9409 |   96% | 5 of 5 | own  | old  | but close |
-| burial wall, court       |    664 |   94% | 5 of 5 | own  | old  | but close |
-| Coffin Row               |   2079 |   94% | 5 of 5 | own  | old  | but close |
-| spur bridges             |   9095 |   94% | 5 of 5 | own  | old  | but close |
-| chimneys, temple props   |     39 |   88% | 5 of 5 | own  | old  |           |
-| arched bridges           |    128 |   82% | 5 of 5 | own  | old  |           |
-| station and terminus     |   1219 |   80% | 5 of 5 | own  | old  |           |
-| Sparrow Town south       |   2667 |   80% | 5 of 5 | own  | old  |           |
-| Foundry south            |   3629 |   79% | 5 of 5 | own  | old  |           |
-| Black Streets lid        |   1952 |   77% | 5 of 5 | own  | old  |           |
-| wall stairs              |   9149 |   74% | 5 of 5 | own  | old  |           |
-| pump pit, Kiu block      |     30 |   73% | 5 of 5 | own  | old  |           |
-| freight yard             |    193 |   65% | 5 of 5 | own  | old  |           |
-| dam                      |    646 |   57% | 5 of 5 | city | old  |           |
-| medicine yard, mouth     |     49 |   48% | 5 of 5 | own  | old  |           |
-| First Station nave       |    591 |   44% | 5 of 5 | own  | old  |           |
-| road on legs             |    109 |   39% | 5 of 5 | city | old  |           |
-| Drowned Market           |     96 |   37% | 5 of 5 | own  | old  |           |
-| riverside huts, doors    |    688 |   36% | 5 of 5 | own  | old  |           |
+| Group                    | Worst | Stood  | Wind | Cut  | Moved  | Remark    |
+|--------------------------|------:|--------|------|------|--------|-----------|
+| thin towers              |  fell | OPEN   | own  | old  | -      | 35 fell   |
+| Gauge, high bridges      |  fell | OPEN   | own  | old  | -      | 4311 fell |
+| Temple Street, Kitchen   |  fell | OPEN   | own  | old  | -      | 188 fell  |
+| Red Door walls           |  fell | OPEN   | own  | old  | -      | 4 fell    |
+| plank homes              |  fell | OPEN   | own  | old  | -      | 6 fell    |
+| bars and ledges by fall  |  fell | OPEN   | own  | old  | -      | 9 fell    |
+| Sparrow Town east        |  fell | OPEN   | own  | old  | -      | 1 fell    |
+| start block, hall, doors |  100% | 5 of 5 | own  | old  | -      | but close |
+| Drum                     |   98% | 5 of 5 | own  | old  | -      | but close |
+| Hum Street               |   96% | 5 of 5 | city | old  | -      | but close |
+| Well and west side       |   96% | 5 of 5 | own  | old  | -      | but close |
+| Red Door block           |   96% | 5 of 5 | city | old  | -      | but close |
+| main tower               |   96% | 5 of 5 | own  | old  | -      | but close |
+| Foundry west             |   96% | 5 of 5 | own  | old  | -      | but close |
+| railway and station      |   96% | 5 of 5 | own  | old  | -      | but close |
+| burial wall, court       |   94% | 5 of 5 | own  | old  | -      | but close |
+| Coffin Row               |   94% | 5 of 5 | own  | old  | -      | but close |
+| spur bridges             |   94% | 5 of 5 | own  | old  | -      | but close |
+| chimneys, temple props   |   88% | 5 of 5 | own  | old  | -      |           |
+| arched bridges           |   82% | 5 of 5 | own  | old  | -      |           |
+| station and terminus     |   80% | 5 of 5 | own  | old  | -      |           |
+| Sparrow Town south       |   80% | 5 of 5 | own  | old  | -      |           |
+| Foundry south            |   79% | 5 of 5 | own  | old  | -      |           |
+| Black Streets lid        |   77% | 5 of 5 | own  | old  | -      |           |
+| wall stairs              |   74% | 5 of 5 | own  | old  | -      |           |
+| pump pit, Kiu block      |   73% | 5 of 5 | own  | old  | -      |           |
+| freight yard             |   65% | 5 of 5 | own  | old  | -      |           |
+| dam                      |   57% | 5 of 5 | city | old  | -      |           |
+| medicine yard, mouth     |   48% | 5 of 5 | own  | old  | -      |           |
+| First Station nave       |   44% | 5 of 5 | own  | old  | -      |           |
+| road on legs             |   39% | 5 of 5 | city | old  | -      |           |
+| Drowned Market           |   37% | 5 of 5 | own  | old  | -      |           |
+| riverside huts, doors    |   36% | 5 of 5 | own  | old  | -      |           |
 
-0 of 33 groups count as standing, 26 stood but still need their pass with the city's wind and the finer cut: Black Streets lid; Coffin Row; Drowned Market; Drum; First Station nave; Foundry south; Foundry west; Hum Street; Red Door block; Sparrow Town south; Well and west side; arched bridges; burial wall, court; chimneys, temple props; dam; freight yard; main tower; medicine yard, mouth; pump pit, Kiu block; railway and station; riverside huts, doors; road on legs; spur bridges; start block, hall, doors; station and terminus; wall stairs.
+0 of 33 groups count as standing, 26 stood but still need a pass (city's wind, finer cut or cuts moved): Black Streets lid; Coffin Row; Drowned Market; Drum; First Station nave; Foundry south; Foundry west; Hum Street; Red Door block; Sparrow Town south; Well and west side; arched bridges; burial wall, court; chimneys, temple props; dam; freight yard; main tower; medicine yard, mouth; pump pit, Kiu block; railway and station; riverside huts, doors; road on legs; spur bridges; start block, hall, doors; station and terminus; wall stairs.
 
 Stands, but close: a place over 90% of its limit. Hardest places over 85%:
 - start block, hall, doors: 100%, CLOSE, prow.7.bx3.1 on prow.7.3.1: sheared

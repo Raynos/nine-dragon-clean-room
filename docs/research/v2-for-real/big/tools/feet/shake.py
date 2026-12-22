@@ -4,7 +4,7 @@
     python shake.py file=FILE.json [...]   a group that lifted.py saved
     python shake.py check                  the cases it must get right
     python shake.py table FILE.json [...]  the table of what OUT=FILE.json has kept, hardest place first
-CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. FOUR=1: beams and floors that carry a post over a gap cut into four blocks or more, see fourcut.py. RUNS=5, BY=.001. RUNS=0: one full storm as drawn and no shaking, enough for a part; the five are for the Red Door and its neighbours (owner, 22 December).
+CITYWIND=FILE: with the wind each piece gets in the whole city (collapse-fast/citywind.py makes the file; it must be of the same city). CORE=FOLDER: another core.py. FAST=1: fastcore.py, quicker; the line says so, and only core.py itself decides. FOUR=1: beams and floors that carry a post over a gap cut into four blocks or more, see fourcut.py. MOVED=.5 (with FOUR=1 and CORE= a copy made by movedcore.py): one run with the cuts of those beams and floors moved by half a block, written beside the group's result in OUT, which must be there already. RUNS=5, BY=.001. RUNS=0: one full storm as drawn and no shaking, enough for a part; the five are for the Red Door and its neighbours (owner, 22 December).
 
 WHAT. One run as drawn, then five with the weight of every piece changed by about a thousandth, each piece by itself (normal spread: two in three by less, one in twenty by more than two), as the tester's maker does it, from fixed seeds 1 to 5: the same command gives the same five. Wind, crowd and strength stay. A run stands if nothing falls, the tester gives a verdict, calls the run repeatable, and no foot is left below the rock (lifted.py, KEEPS).
     stands 5 of 5    as drawn and in all five. "But close" beside it: its hardest place is over 90% of its limit
@@ -62,7 +62,15 @@ def windy(q): return q.get('wind') == 'city'      # rows from before 22 December
 def finely(q): return bool(q.get('four'))      # beams and floors under a post in four blocks or more, fourcut.py
 
 
-def waits(q): return q['say'].startswith('stands') and not (windy(q) and finely(q))      # it stood, but not yet with the wind of the whole city and the finer cut: that doesn't count as standing
+def moved(q):
+    """how it stood with the cuts moved: ok, none (no such beam or floor), how many fell, clamp (moved cuts would turn the pins of every one into clamps, so no result), or - for not asked yet"""
+    m = q.get('moved'); return '-' if m is None else 'none' if not m['pieces'] and not m['refused'] else 'clamp' if not m['pieces'] else 'ok' if m['stands'] else str(m['fell']) if m['fell'] else 'open'
+
+
+def counts(q): return q['say'].startswith('stands') and windy(q) and finely(q) and moved(q) in ('ok', 'none')      # stood with the wind of the whole city, the finer cut, and also with the cuts moved
+
+
+def waits(q): return q['say'].startswith('stands') and not (windy(q) and finely(q) and moved(q) != '-')      # it stood, but a pass is still missing
 
 
 def table(files):
@@ -72,11 +80,12 @@ def table(files):
 
 
 def lines(rows):
-    out = ["This table decides what stands, not a designer's own run. A group counts only if it stood here with the city's wind (Wind: city) and with beams and floors under posts cut finer (Cut: fine).", "'old' is the old cut: its percentages can be too low, one group went from 39 to 71. 'own' is the wind of the group standing alone.", '']
-    out += ['| Group                    | Blocks | Worst | Stood  | Wind | Cut  | Remark    |', '|--------------------------|-------:|------:|--------|------|------|-----------|']
-    for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']): out.append(f"| {k[:24]:24s} | {q['of']:6d} | {format(q['hardest'], '4.0f')+'%' if not q['runs'][0]['fell'] else ' fell'} | {q['say'].replace('stands, ', '').replace('stands ', '')[:6]:6s} | {'city' if windy(q) else 'own ':4s} | {'fine' if finely(q) else 'old ':4s} | {'but close' if close(q) else why(q).replace('as drawn: ', '')[:9]:9s} |")
-    late = sorted(k for k, q in rows.items() if waits(q)); done = sum(q['say'].startswith('stands') and not waits(q) for q in rows.values())
-    out += ['', f"{done} of {len(rows)} groups count as standing, {len(late)} stood but still need their pass with the city's wind and the finer cut{': '+'; '.join(late) if late else ''}."]
+    out = ["This table decides what stands, not a designer's own run. A group counts only if it stood here with the city's wind (Wind: city), with beams and floors under posts cut finer (Cut: fine), and again with their cuts moved by half a block (Moved: ok, or none to move).", "'old' is the old cut: its percentages can be too low. No percentage is settled: the road on legs reads 39 with the old cut, 71 with the finer one and 40 with its cuts moved. 'own' is the wind of the group standing alone. A number under Moved: so many blocks fell with the cuts moved; that is a question, not yet a proof. '-': not asked yet.", '']
+    out += ['| Group                    | Worst | Stood  | Wind | Cut  | Moved  | Remark    |', '|--------------------------|------:|--------|------|------|--------|-----------|']
+    top = lambda q: max(q['hardest'], (q.get('moved') or {}).get('hardest', 0) if moved(q) == 'ok' else 0)      # the higher of the two passes
+    for k, q in sorted(rows.items(), key=lambda t: -top(t[1])): out.append(f"| {k[:24]:24s} | {format(top(q), '4.0f')+'%' if not q['runs'][0]['fell'] else ' fell'} | {q['say'].replace('stands, ', '').replace('stands ', '')[:6]:6s} | {'city' if windy(q) else 'own ':4s} | {'fine' if finely(q) else 'old ':4s} | {moved(q):6s} | {'but close' if close(dict(q, hardest=top(q))) else why(q).replace('as drawn: ', '')[:9]:9s} |")
+    late = sorted(k for k, q in rows.items() if waits(q)); done = sum(map(counts, rows.values())); odd = sorted(k for k, q in rows.items() if q['say'].startswith('stands') and not waits(q) and not counts(q))
+    out += ['', f"{done} of {len(rows)} groups count as standing, {len(late)} stood but still need a pass (city's wind, finer cut or cuts moved){': '+'; '.join(late) if late else ''}."]+([f"Stood as cut, but not with the cuts moved, look closer: {'; '.join(k+' ('+moved(rows[k])+', '+rows[k]['moved']['where']+')' for k in odd)}."] if odd else [])
     out += ['', 'Stands, but close: a place over 90% of its limit. Hardest places over 85%:']+[f"- {k}: {q['hardest']:.0f}%{', CLOSE' if close(q) else ''}, {q['runs'][0]['where']}" for k, q in sorted(rows.items(), key=lambda t: -t[1]['hardest']) if q['hardest'] > 85 and not q['runs'][0]['fell']]
     for w in sorted({f"Drawn at {q['drawn']}, city {q['city']}, tester {q['tester']}, wind {'as in the whole city' if q.get('wind') == 'city' else 'of the group alone'}, beams under posts {'in four blocks or more' if q.get('four') else 'as the tester cuts them'}" for q in rows.values()}): out.append('' if not w else '\n'+w)
     return '\n'.join(out)
@@ -90,10 +99,14 @@ def main(asked):
     for a, f in zip(asked, files):
         name, g = (os.path.basename(f), None) if f else a.split('=', 1) if '=' in a else (a, a); t = time.time()
         if not f and not T.pick(g): print('NOTHING |', name, flush=True); continue
+        if os.environ.get('MOVED'):
+            if name not in rows: print('NO RESULT |', name, '| no pass as cut yet, so nothing to hold the moved cuts against', flush=True); continue
+            x = once(lifted.cut(T, g)[2], 0); w = lifted.sawn; m = rows[name]['moved'] = dict(by=float(os.environ['MOVED']), pieces=len(w['moved']), refused=w['refused'], **{k: x[k] for k in ('stands', 'say', 'fell', 'of', 'hardest', 'where')})
+            print(f"MOVED {moved(rows[name]):8s}| {name[:40]} | {m['fell']} of {m['of']} fell | hardest {m['hardest']:.0f}% {m['where']} | cuts moved in {m['pieces']} pieces{', '+str(len(m['refused']))+' refused, a pin would clamp: '+' '.join(m['refused'][:4]) if m['refused'] else ''} | {tester} | {time.time()-t:.0f} s", flush=True); json.dump(rows, open(out, 'w'), indent=0); continue
         q = shake((lambda: lifted.saved(f)) if f else (lambda: lifted.cut(T, g)[2])); sel = [] if f else T.pick(g); have = {x['id'] for x in sel}; braced = sorted({x['g'] for x in T.PC if x['id'] not in have and have & {*x['on'], *(x['fix'] if isinstance(x.get('fix'), list) else [])}}) if sel else []; q.update(four=lifted.sawn if not f else None, leftOut=braced, missing=len({o for x in sel for o in x['on'] if o != 'rock' and o not in have}), group=g, tester=tester, wind='city' if lifted.WIND and not f else 'own', drawn=os.environ.get('DRAWN') or V.get('commit', '?'), city=V.get('id', '?'))
         if q['missing'] and not q['runs'][0]['stands']: q['say'] = 'NOT ALONE'
         else: rows[name] = q
-        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'+(', but close' if close(q) else '')+(', but not with the city\'s wind and the finer cut: does not count yet' if waits(q) else '')}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''}{', left out though they rest on it and may brace it: '+' '.join(q['leftOut'][:6]) if q['leftOut'] and not q['say'].startswith('stands') else ''} | {tester} | {time.time()-t:.0f} s"+(f' | {lifted.blew}' if lifted.WIND and not f else '')+(' | '+__import__('fourcut').line(lifted.sawn) if lifted.sawn and not f else ''), flush=True)
+        print(f"{q['say']:14s}| {name[:40]} | {q['of']} blocks | hardest {q['hardest']:.0f}% {q['runs'][0]['where']} | {why(q) or 'all stand'+(', but close' if close(q) else '')+(', a pass is still missing: does not count yet' if waits(q) else '')}{', '+str(q['missing'])+' supports not in it, taken as firm' if q['missing'] else ''}{', left out though they rest on it and may brace it: '+' '.join(q['leftOut'][:6]) if q['leftOut'] and not q['say'].startswith('stands') else ''} | {tester} | {time.time()-t:.0f} s"+(f' | {lifted.blew}' if lifted.WIND and not f else '')+(' | '+__import__('fourcut').line(lifted.sawn) if lifted.sawn and not f else ''), flush=True)
         if out: json.dump(rows, open(out, 'w'), indent=0)
 
 
@@ -114,8 +127,9 @@ def check():
     ask('one fall in five is OPEN, not good enough', (q['say'], q['stood'], why(q)), ('OPEN', 4, '4 of 5: 3 fell'))
     q = lambda say, h: dict(say=say, hardest=h); ask('stands, but close: over 90% and standing', [close(q('stands 5 of 5', 90.1)), close(q('stands 5 of 5', 90.)), close(q('OPEN', 99.))], [True, False, False])
     q = lambda say, wind, four=None: dict(say=say, hardest=50., of=9, runs=[dict(fell=0, stands=True, where='')], drawn='x', city='x', tester='x', four=four, **(dict(wind=wind) if wind else {})); F = dict(cut=[])
-    ask('what stood without the city\'s wind or with the old cut waits, also if it does not say', [waits(q('stands 5 of 5', *w)) for w in ((None,), ('own', F), ('city',), ('city', F))], [True, True, True, False])
-    t_ = lines({'old': q('stands 5 of 5', 'city'), 'new': q('stands, once', 'city', F)}); ask('and the table says it, in its first line too', (t_.startswith('This table decides'), '1 of 2 groups count as standing' in t_, 'finer cut: old.' in t_, {len(l) for l in t_.split('\n') if l.startswith('|')}), (True, True, True, {80}))
+    M = lambda n, p=3: dict(pieces=p, refused=[], stands=not n, fell=n, where='a'); g = lambda m: dict(q('stands, once', 'city', F), moved=m); ask('cuts moved: standing counts, nothing to move counts, a fall does not, not asked waits', [(moved(x), counts(x), waits(x)) for x in map(g, (M(0), M(0, 0), M(68), None))], [('ok', True, False), ('none', True, False), ('68', False, False), ('-', False, True)])
+    ask('what stood without the city\'s wind or with the old cut waits, also if it does not say', [waits(dict(q('stands 5 of 5', *w), moved=M(0))) for w in ((None,), ('own', F), ('city',), ('city', F))], [True, True, True, False])
+    t_ = lines({'old': q('stands 5 of 5', 'city'), 'new': g(M(0))}); ask('and the table says it, in its first line too', (t_.startswith('This table decides'), '1 of 2 groups count as standing' in t_, 'cuts moved): old.' in t_, {len(l) for l in t_.split('\n') if l.startswith('|')}), (True, True, True, {80}))
     print(f'\n{bad} wrong'); return bool(bad)
 
 
