@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Physics } from '../../src/core/physics';
 import { Asker, Court, type Ask } from '../../src/fall/asker';
-import { Collapse, fromGraph, fromMeasured, LIMITS, type Limits } from '../../src/fall/collapse';
+import { Collapse, fromGraph, fromMeasured, LIMITS, type Limits, type Stood } from '../../src/fall/collapse';
 import type { Graph } from '../../src/fall/graph';
 import type { Measured } from '../../src/fall/measured';
 import { compile } from '../../src/plan/compile';
@@ -42,6 +42,12 @@ describe('the Red Door block comes down', () => {
   it('put back, it stands again', async () => { const { g, floor, foot } = door(), c = await stage(floor), p = g.pieces[foot[0]]; c.open('b', fromGraph(g)); c.fall('b', foot, true); run(c, 1); expect(c.phys.cast(p.x, p.y + .1, p.z, 0, -1, 0, .05)).toBeNull(); c.reset(); for (let i = 0; i < 10; i++) { c.tick(DT); c.phys.step(); } expect(c.loose.length + c.rubble.length).toBe(0); expect(c.phys.cast(p.x, p.y + p.hy + 5, p.z, 0, -1, 0, 6)).not.toBeNull(); });
 });
 
+for (const [name, limits] of Object.entries(LIMITS)) it(`${name}: twelve floors of real walls end as a heap of what they weigh, not as a house of cards`, async () => {
+  // (each wall and floor is solid, the rooms between are air. Whole rooms used to come to rest one on the other, 33 to 35 m high)
+  const c = await stage(0, limits), blocks: Stood['blocks'] = [], joins: [number, number][] = []; for (let f = 0; f < 12; f++) for (const u of [-4, 4]) for (const v of [-4, 4]) { const n = blocks.length, box = (x: number, h: number, z: number, hx: number, hy: number, hz: number): unknown => blocks.push({ x: 100 + u + x, y: 3 * f + h, z: v + z, hx, hy, hz, q: { x: 0, y: 0, z: 0, w: 1 }, mass: 19.2 * hx * hy * hz }); box(-3.8, 1.35, 0, .15, 1.35, 3.9); box(3.8, 1.35, 0, .15, 1.35, 3.9); box(0, 1.35, 3.8, 3.6, 1.35, .15); box(0, 2.85, 0, 3.9, .15, 3.9); joins.push([n, n + 3], [n + 1, n + 3], [n + 2, n + 3]); if (f) for (const k of [0, 1, 2]) joins.push([n - 13, n + k]); }
+  c.open('b', { blocks, joins, solid: new Uint8Array(blocks.length).fill(1) }); for (let i = 0; i < blocks.length; i += 32) c.fall('b', blocks.map((_, k) => k).slice(i, i + 32)); const t = run(c, 60), mass = blocks.reduce((a, b) => a + b.mass, 0), lies = c.rubble.reduce((a, l) => a + l.mass, 0), solid = mass / 1.5 / 256, high = Math.max(...c.rubble.map((l) => l.body.translation().y));
+  console.log(`${name}: ${high.toFixed(1)} m high, ${solid.toFixed(1)} if it lay straight up on its own ground, at rest after ${t.toFixed(0)} s`); expect(c.busy).toBe(false); expect(high).toBeLessThan(solid); expect(high).toBeGreaterThan(2); expect(lies).toBeGreaterThan(mass * .95);
+}, 120_000);
 it('a round waits for the one before to land, but not longer than half a second', async () => {
   const box = (y: number) => ({ x: 0, y, z: 0, hx: 1, hy: .5, hz: 1, q: { x: 0, y: 0, z: 0, w: 1 }, mass: 5 }); for (const [y, least, most] of [[1.6, .1, .5], [200, .5, .6]] as const) {
     const c = await stage(0), at: number[] = []; let t = 0; c.open('b', { blocks: [box(y), { ...box(5), x: 20 }], joins: [], solid: Uint8Array.of(1, 1) }); c.onGone = () => at.push(t); c.fall('b', [0]); c.fall('b', [1]); run(c, 3, () => { t += DT; }); expect(at).toHaveLength(2); expect(at[1] - at[0]).toBeGreaterThan(least - 1e-6); expect(at[1] - at[0]).toBeLessThanOrEqual(most); }

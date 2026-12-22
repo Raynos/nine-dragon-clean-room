@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { color, float, fract, instanceIndex, instancedDynamicBufferAttribute, max, mix, sin, smoothstep, uv } from 'three/tsl';
 import type { Collapse, Loose, Stood } from './collapse';
+import { surface, type Mound, type Step } from './mound';
 
 const PUFFS = 240, TICK = 1 / 60, at = new THREE.Vector3(), q = new THREE.Quaternion(), p = new THREE.Vector3(), r = new THREE.Quaternion(), s = new THREE.Vector3(), M = new THREE.Matrix4(), NONE = new THREE.Matrix4().makeScale(0, 0, 0);
 interface Shown { body: Loose; slots: number[]; was: THREE.Vector3; wasQ: THREE.Quaternion; now: THREE.Vector3; nowQ: THREE.Quaternion; done: boolean }
@@ -17,8 +18,16 @@ export class Show {
     const a = new THREE.InstancedBufferAttribute(this.puff.at, 4), b = new THREE.InstancedBufferAttribute(this.puff.look, 4), pos = instancedDynamicBufferAttribute(a, 'vec4') as unknown as { xyz: never; w: never }, look = instancedDynamicBufferAttribute(b, 'vec4') as unknown as { x: ReturnType<typeof float> }; this.sent = [a, b];
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false }), round = uv().sub(.5).length().mul(2); m.positionNode = pos.xyz; m.scaleNode = pos.w; m.colorNode = color(0xb3aa9b); m.opacityNode = smoothstep(1, .1, round).mul(look.x); this.dust = new THREE.Sprite(m); this.dust.count = PUFFS;
     for (const o of [this.bits, this.dust]) o.frustumCulled = false; this.bits.castShadow = this.bits.receiveShadow = true; this.group.add(this.bits, this.dust);
+    collapse.onMound = (of, grown, m, way) => this.mound(of, grown, m, way);
     collapse.onBody = (l, here) => here ? this.come(l) : this.go(l);
     collapse.onGone = (of, ids, blown) => { const mesh = this.stands.get(of); if (!mesh) return; for (const i of ids) { mesh.setMatrixAt(i, NONE); if (blown) { const b = this.what.get(of)!.blocks[i]; this.cloud(b.x, b.y, b.z, Math.max(b.hx, b.hz) * 3, 2, .9); } } mesh.instanceMatrix.needsUpdate = true; };
+  }
+  private readonly mounds = new Map<string, THREE.Group>();
+  /** The heap that stays, and the way over it: it comes up out of the ground while the dust stands, `grown` from 0 to 1 */
+  private mound(of: string, grown: number, m: Mound, way: readonly Step[]): void {
+    let g = this.mounds.get(of); if (!g) { g = new THREE.Group(); const { verts, idx } = surface(m), a = new THREE.BufferGeometry(); for (let i = 1; i < verts.length; i += 3) verts[i] -= m.base; a.setAttribute('position', new THREE.BufferAttribute(verts, 3)); a.setIndex(new THREE.BufferAttribute(idx, 1)); a.computeVertexNormals(); const heap = new THREE.Mesh(a, this.grey), steps = new THREE.InstancedMesh(this.box, this.grey, Math.max(1, way.length)); steps.count = way.length;
+      way.forEach((b, i) => steps.setMatrixAt(i, M.compose(at.set(b.x, b.y - m.base, b.z), q.copy(b.q as THREE.Quaternion), s.set(b.hx, b.hy, b.hz)))); for (const o of [heap, steps]) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); } this.mounds.set(of, g); this.group.add(g); }
+    g.scale.y = Math.max(.001, grown); g.position.y = m.base; if (grown < 1 && Math.floor(grown * 60) % 3 === 0) { const b = way[Math.floor(grown * way.length * .999)] ?? m; this.cloud(b.x, m.base + grown * 6, b.z, 9, 1, .6); }
   }
   private readonly what = new Map<string, Stood>();
   /** this building is drawn here from now on */
