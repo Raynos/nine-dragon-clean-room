@@ -1516,8 +1516,16 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | city's storm cuts coarser than 3 m and they | |
 | | fall, that is a fall until a finer run of | |
 | | the same storm shows otherwise | |
-| the railway | 82%, hinged posts under its spans, tested | bridges, 3dd0dba1: |
-| | with the main tower | 0 of 5,740 |
+| the railway | 82% whole, without its streets, with the | bridges, 3dd0dba1: |
+| | main tower. With its streets and low | 0 of 5,740 |
+| | bridges only the halves are tested, main | |
+| | tower as a solid block: nothing fell, 87% | |
+| | in the west half, 85% in the east. The | |
+| | whole with everything on is still to run | |
+| cross E.0 and | 100%, right at the limit, where they lie | bridges, 3dd0dba1 |
+| cross E.1 | on line.E1.beam-44; halves, small blocks | |
+| land.low W.2 | 94% | the same |
+| cross W.0, W.1 | 91%, on line.W1.beam-44 | the same |
 | the great | with the anchors the rock must hold | bridges, 3dd0dba1, |
 | arch's east | together at 0.29 MPa (0.46 without; limit | a hand sum |
 | foot, at the | 0.5). If a crack already runs right | |
@@ -1560,8 +1568,22 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | Coffin Row | 82% | under, e41b4b3c |
 | hung streets | hold only if the rock takes 35 kPa round | under, a hand sum |
 | | each beam; nobody has measured that | |
+| walls beside | the strips under the lowest walls followed | under, measured |
+| their strips, | the cliff's curve, the walls don't: 38 | on the pieces |
+| five districts | walls stand less than 80% on theirs, in | |
+| | d.kit0, kit1, temn0, tem0, fos0, fou0, | |
+| | spa1 and redm0. Figures for Kitchen Line, | |
+| | Temple Street, Foundry, Sparrow Town and | |
+| | the wall by the Red Door don't hold until | |
+| | a storm with the mended strips | |
 | whole city | diagonal wind isn't tested, only wind along | the tester |
 | | x and along z, both ways | |
+| whole city | the tester lets what topples pass through | the tester, seen at |
+| | walls. (a) It can break floors behind a | the Red Door; |
+| | wall that still stands: too strict. (b) | collapse-next/ |
+| | The blow on that wall is missing: TOO | README.md |
+| | KIND. So a 0 doesn't show that a house | |
+| | stands when its neighbour topples on it | |
 | whole city | 9 pins hold like clamps | pins.py, 910b377b |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
 
@@ -1577,11 +1599,33 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | not run with the new one yet | |
 | the Red Door's | 88% in the wall d.red1.1.0.homesb2, 85% | under, 639264f0 |
 | walls, terrace | allowed there. 0 of 1,083 fell | |
+| the same, with | 93% in d.redm0.1.2.bracket0, 89% and 87% | under, not on main |
+| mended strips | in the props d.red1.1.3 and 1.2.5. | |
+| | 0 of 1,127 fell, one storm | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
 whether they are gone. Each part was tested
 by its owner apart from the whole city. The list isn't complete: parts whose owners sent
 no figure are missing.
+
+## What keeps homes from the start
+
+City 8b115fed, both halves, worked out from the gaps on 22 December; not walked.
+
+| Homes | How many |
+|---|---|
+| reached on foot | 7,950 |
+| behind a gap in a street or a stair, 1,094 gaps | 4,930 |
+| New Tower, no core with a lift and a stair drawn | 4,327 |
+| a street at the wall, but too high without a lift | 942 |
+| no street at the wall | 718 |
+| in all | 18,867 |
+
+- All gaps closed make 68%. With the New Tower's core it's 91%, and 90% are needed. So
+  the lock can't be reached without that core.
+- **Open: doors.** A home counts as reached when there's ground he can walk to at its
+  house's wall. Nobody has counted yet how many of those houses have a door there. For a
+  player a house without a door isn't reached, so these numbers may still fall.
 
 ## How the whole city will be tested
 

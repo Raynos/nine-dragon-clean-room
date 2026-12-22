@@ -6,7 +6,7 @@ On a stair two or three treads lie in one half-metre column, so there 0.55 m bet
 A crack of up to 0.2 m between two floors of the same height is stepped over, like a joint in a pavement (wide.py had it from the start; here it cut streets in two until 22 December wherever it ran through the middle of a column).
 Bare rock steeper than the hero can walk, 52 degrees over the 2 m of the hill's grid, is no place to stand. SLOPE=0.839 (rise per run) asks the same for 40 degrees.
 Water (water.py) is never ground: what lies more than 0.5 m below it is no place to stand, up to 0.5 m he wades.
-LESS=height,thickness leaves out every painted box of this size, to see what one line of a drawing shuts. Its walk is a trial: run walk.py again without it before anything else reads the folder.
+LESS=height,thickness or height,thickness,length, several with a ; between, leaves out every painted box of this size, to see what one line of a drawing shuts. Its walk is a trial: run walk.py again without it before anything else reads the folder.
 Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below. "try" makes a street on each side of a river 2.7 m deep, and of a ford: only the ford may be crossed; and two hillsides, of 48 and 54 degrees: only the first may be climbed."""
 import collections, json, os, struct, subprocess, sys
 from shapes import *
@@ -51,7 +51,11 @@ if sys.argv[1:]==['try']:
     ok=ok_ and dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
 P,F,W=load(); R=np.load(A+'/prims.npy',mmap_mode='r'); t=np.array(R[:,0]); near=np.array(R[:,15])!=22
 wet=water.mask(R); m=np.isin(t,(0,1))&near&~wet; Q=np.array(R[m],np.float32)
-if os.environ.get('LESS'): l_=[float(v)/2 for v in os.environ['LESS'].split(',')]; o_=(abs(Q[:,5]-l_[0])<.004)&(abs(np.minimum(Q[:,4],Q[:,6])-l_[1])<.004)&(np.arange(len(R))[m]>=len(P)); print('left out to see what they shut:',int(o_.sum()),'painted boxes'); Q=Q[~o_]
+if os.environ.get('LESS'):
+    o_=np.zeros(len(Q),bool)
+    for w_ in os.environ['LESS'].split(';'):
+        l_=[float(v)/2 for v in w_.split(',')]; o_|=(abs(Q[:,5]-l_[0])<.004)&(abs(np.minimum(Q[:,4],Q[:,6])-l_[1])<.004)&((abs(np.maximum(Q[:,4],Q[:,6])-l_[2])<.006) if len(l_)>2 else True)&(np.arange(len(R))[m]>=len(P))
+    print('left out to see what they shut:',int(o_.sum()),'painted boxes'); Q=Q[~o_]
 B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]
 H=(np.load(A+'/holes.npy') if os.path.exists(A+'/holes.npy') else np.zeros(0)).reshape(-1,8); O=np.load(A+'/voids.npy').reshape(-1,9)[:None if os.environ.get('PLANNED')=='1' else 0]; C=np.zeros((len(H)+len(O),12),np.float32); C[:,0]=7; C[:len(H),1:9]=H
 C[len(H):,1:4]=(O[:,[0,2,4]]+O[:,[1,3,5]])/2; C[len(H):,4:7]=(O[:,[1,3,5]]-O[:,[0,2,4]])/2; C[len(H):,7]=1; WB=water.boxes(R,wet)
