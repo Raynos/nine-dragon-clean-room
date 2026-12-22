@@ -80,3 +80,31 @@ Then: `git revert aa997c72`, `git apply mend.patch`, put `handset.py` in
 - One fall anywhere counts as a jolt for every joint in the city. Should it only
   count in the connected body? Not looked at.
 - `borrow.py` and `lines.py` have not been attacked.
+
+## Open fault: what topples passes through walls (22 December)
+
+In `core.py` 30b28315, `land()`. When a part "tips" or "sways over", it is
+swung along an arc and set down at five points of that arc. Nobody asks
+whether a wall stands in between. Two things go wrong:
+
+- **Too strict:** rubble lands on floors behind a wall that still stands.
+- **Too kind:** that wall gets no blow at all. So a 0 does not show that a
+  house stands when its neighbour topples on to it.
+
+What lay on the toppling piece swings along too, all of it.
+
+Seen at the Red Door, fall 1, floors cut in four. Three pieces of the house
+were set down up to 6 m behind the tall neighbour's party wall, about 40 m
+below its top. They broke 11 blocks of `d.nexttall.homes.2`, `.3` and
+`.4.floor2a`. With the floors cut in three or in five nothing toppled that
+way, and nothing broke.
+
+By hand, for the wall: 197 kN that come down 4 m on to something that gives
+0.3 m strike with about 2,600 kN. That is rough. Pushed sideways on one spot
+near storey 5, the tall house held 2,600 kN and came down at 5,000 kN in five
+runs of six.
+
+Not mended: `core.py` stays as it is for now. A mend would stop the arc at the
+first standing wall, give that wall the blow, and let the rubble fall at its
+foot. What lies on a toppling piece should stay behind. Until then, take the
+blow from the game's falling bodies: they do hit the wall.
