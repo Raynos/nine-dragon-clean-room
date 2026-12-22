@@ -236,6 +236,11 @@ it('lets three page runs in at most, others past the fourth, and the stills for 
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().includes('d'))).toBe(true);
 }, 60_000);
 
+it('lets one page run more in while the Mac has little to do', async () => {
+  const calm = { ROOM_PAGES: '2', ROOM_CALM: '9999' }; for (const name of ['a', 'b', 'c', 'd']) { start(name, 'pages', 1, calm); await wait(.4); }
+  expect(await until(() => isIn().length === 3)).toBe(true); await wait(5); expect(isIn().length).toBe(3);
+}, 60_000);
+
 it('takes heavy work for the open zone one at a time, before the join as well', async () => {
   const day = { ROOM_LATER: '1' }; start('ZONE head a', 'strength', 2, day); expect(await until(() => isIn().length === 1)).toBe(true);
   start('ZONE head b', 'strength', 2, day); start('head c', 'strength', 2, day); expect(await waits('head c')).toBe(true); await wait(5); expect(isIn()).toEqual(['ZONE head a']);
@@ -254,6 +259,12 @@ it('lets nobody new in while the lead wants it still, but small checks, until th
   start('ZONE page', 'pages', 1); start('ZONE heads', 'strength', 1); start('tests: x', 'types', 1); expect(await until(() => isIn().includes('tests: x'))).toBe(true); await wait(6); expect(isIn()).toEqual(['tests: x']);
   writeFileSync(file, 'x'); expect(await until(() => isIn().length === 3)).toBe(true);
 }, 60_000);
+
+it('begins the stills run with the tool beside it, whichever copy asked, and with memory for its browsers', () => {
+  const code = `import importlib.util,json; s=importlib.util.spec_from_file_location('room', ${JSON.stringify(ROOM)}); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(json.dumps([m.newest_stills(['node','/copy/tools/stills.mjs','--take'],4), m.newest_stills(['node','/copy/tools/other.mjs','--take'],4)]))`;
+  const { STILLS_DIR: _, ...plain } = env() as NodeJS.ProcessEnv, [[stills, gb], other] = JSON.parse(spawnSync('/usr/bin/python3', ['-I', '-c', code], { env: plain, encoding: 'utf8' }).stdout);
+  expect([stills[1], stills[2], gb]).toEqual([join(ROOM, '../../stills.mjs'), '--take', 6]); expect(other).toEqual([['node', '/copy/tools/other.mjs', '--take'], 4]);
+});
 
 it('hands over to the newest line tool, and lets nobody wait behind an older one', async () => {
   const text = readFileSync(ROOM, 'utf8'), now = Number(/^RULES = (\d+)/m.exec(text)![1]), newer = join(folder, 'newer.py');

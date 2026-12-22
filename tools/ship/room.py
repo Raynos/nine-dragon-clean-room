@@ -299,9 +299,14 @@ def drawing(some):
     return any(o['state'] == 'in' and of(o) == 'strength' and o['what'].startswith('join of 16:30: the city') for o in some)
 
 
+def places():
+    """page runs in at once: PAGES, and one more while the Mac has little to do (load under ROOM_CALM, 45; the lead, 22 December 17:08)"""
+    calm = float(os.environ.get('ROOM_CALM', 0 if 'ROOM_PAGES' in os.environ else 45)); return PAGES + (os.getloadavg()[0] < calm)
+
+
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
-    draws = drawing(some); none = still(); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else PAGES)
+    draws = drawing(some); none = still(); full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= (min(2 if time.strftime('%F %H:%M') < '2026-12-22 16:55' or 'ROOM_LATER' in os.environ else 3, PAGES) if draws else places())
     return lambda o: not warm(o) and ((none and of(o) != 'types') or (draws and of(o) == 'strength' and not re.search(r'\bjoin\b', o['what'])) or (packed and of(o) == 'pages') or (not named(o) and (later(o, some) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
@@ -603,7 +608,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 4                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 5                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -682,7 +687,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
             elif held(one) and (word := still(at)): why, mem, mine = f'nobody new goes in for now: {word}', None, False
             elif held(one) and drawing(some): why, mem, mine = "the join draws the city the zone stands on, and until that is done only two page runs at a time and no other strength run go in", None, False
             elif held(one) and later(one, some): why, mem = 'one heavy run for the open zone is in, and the next follows it' if zonework(one) else 'before the join (until 17:00 at the latest) only strength runs for it (join in the name) or for the open zone (ZONE) go in', None
-            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{PAGES} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
+            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once' if two(some) and ones(one) else f'{places()} page runs are in, and more would only crawl. For a still: node tools/stills.mjs, which does not wait', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0
@@ -806,6 +811,15 @@ def show():
         if gb >= .3: print(f'  a browser outside the line: session {session}, holds {gb:.1f} GB, process {pid}')
 
 
+def newest_stills(command, gb):
+    """The run that takes everybody's stills begins with the tool beside this file, whichever copy asked for it, and with the memory its browsers need.
+    On 22 December three copies in turn began it with what they had: one waited for a page server that never came, one was stopped at 12 GB."""
+    own = os.path.normpath(os.path.join(os.path.dirname(OWN), '..', 'stills.mjs'))
+    if len(command) > 1 and command[-1] == '--take' and os.path.basename(command[-2]) == 'stills.mjs' and 'STILLS_DIR' not in os.environ and os.path.exists(own):
+        os.chdir(os.path.dirname(os.path.dirname(own))); return [*command[:-2], own, '--take'], max(gb, 6)
+    return command, gb
+
+
 def main():
     newest(); rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
@@ -817,6 +831,7 @@ def main():
     if a.do == 'peaks': return peaks(a.what)
     if a.do == 'run':
         if not command: p.error('run needs -- COMMAND')
+        command, a.gb = newest_stills(command, a.gb)
         same = share(command) if a.kind == 'types' else None; name = a.what or ' '.join(os.path.basename(w) for w in command)
         while (got := take(os.getpid(), a.gb, a.kind, name, a.small, shares=same)) and got is not True:
             answer = told(at := folder(), got); drop(os.getpid())

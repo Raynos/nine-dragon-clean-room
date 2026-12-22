@@ -142,7 +142,7 @@ export const queue = (wishes, names, turn) => [...wishes].sort((a, b) => (turn ?
 export const follows = (last, w) => { const first = w.steps.findIndex(([what]) => what === 'shot'); return !w.alone && last.ok && last.who === whose(w) && last.view === w.view && last.url === addressOf(w.page) && /[?&]city\b/.test(last.url) && !/[?&]m=/.test(last.url)
   && w.steps.slice(0, first).some(([what, how]) => what === 'js' && /\bput\(/.test(how)); };
 /** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare */
-export const helps = (n, wait, free, held) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 60 && held < 4 * n + 1));
+export const helps = (n, wait, free, held) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 60 && held < 9));
 /** the folder the shared page server stands on, '' while none runs. A run begun from a copy of the repository has another folder than that, and once waited for its own until it died */
 const home = async () => { try { return await (await fetch(`http://localhost:${PORT}/__shared`, { signal: AbortSignal.timeout(20_000) })).text(); } catch { return ''; } };
 /** per cent of the memory free, by the Mac itself */
@@ -165,7 +165,7 @@ async function take() {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
-      } bare = false; if (!next && (++opened > 25 || holds() > Math.min(15, 5 * (going.size + 1)))) { opened = 1; await ab('close').catch(() => ''); }
+      } bare = false; if (!next && (++opened > 25 || holds() > Math.min(13, 5 * (going.size + 1)))) { opened = 1; await ab('close').catch(() => ''); }
       if (some.some((w) => !/^https?:/.test(w.page)) && !(await home())) await shared(PORT);
       const round = rounds(next ? [next] : some)[0], began = Date.now(); let shown = 0; going.add(n); turn++; for (const w of round.wishes) busy.add(w.id); const said = Object.fromEntries(round.wishes.map((w) => [w.id, []])), all = (line) => { for (const w of round.wishes) said[w.id].push(line); }; let ok = true;
       try {
