@@ -52,7 +52,7 @@ export class OneLight {
     if (o.gorge) for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xffffff, 0, 34, 1.6); l.castShadow = false; scene.add(l); this.sweep.push(l); }
     if (o.bulb) { const m = new THREE.MeshBasicNodeMaterial(); m.color.setRGB(9, 6, 3); this.globe = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 8), m); this.globe.position.set(...o.bulb); this.globe.visible = false; scene.add(this.globe); }
     this.dark = darkPicture(renderer, scene, camera, { phone: o.phone, haze: haze?.apply }); air.dress(this.dark, true); air.adapts = false; /* (close by, the thin line became a drawn outline) */ this.edge.close.value = .15; this.reset();
-    this.soles = new Soles(new Boxes(upright(o.solids))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body) => { lit(body); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
+    this.soles = new Soles(new Boxes(upright(o.solids))); const lit = this.edge.on.bind(this.edge); this.edge.on = (body, more) => { lit(body, more); this.soles.on(body); }; this.dark.clear(this.soles.shade.material); scene.add(this.soles.mesh);
   }
   /** The thin cold edge of a body against the dark: `light.edge.on(group)` for everybody who stands in the place, him too. How bright it is follows the evening, and the market's lamps. */
   readonly edge = new EdgeLight();
@@ -61,11 +61,11 @@ export class OneLight {
   /** Is a film shot on? Then those before the lens get a weak warm light from its side, as on a film set: against the last sun a face is black without it. On bodies that have `edge` only; the place stays as it is. */
   film = false;
   private readonly ahead = new THREE.Vector3();
-  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); this.behind(); edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
+  private faces(): void { const { edge, camera, ahead, o } = this, to = edge.to.value; camera.getWorldDirection(ahead); to.set(-ahead.x, -ahead.y + .45, -ahead.z).normalize(); this.behind(); edge.lowWay.value.set(-ahead.x, -ahead.y - .4, -ahead.z).normalize(); edge.low.value = this.film ? 0 : 1; edge.soft.value = this.film ? (o.place === 'car' ? 1.1 : .35 * this.lit) : (o.place === 'car' ? .22 : .1 * this.lit); }
   /** On the car: the light from behind whoever stands before the lens. It comes from what is really there: the last sun when one looks its way, a sign's neon before the city, and the later the more of that. */
   private readonly from = new THREE.Vector3(); private readonly side = new THREE.Vector3(); /** from which side it comes, -1 left to 1 right */ private lean = 1;
   private readonly hot = new THREE.Vector3(); private behind(): void {
-    const { edge, ahead, o } = this; if (o.place !== 'car') { edge.rim.value = 0; return; } const sun = this.air.haze?.sunWay.value as THREE.Vector3 | undefined, flat = Math.hypot(ahead.x, ahead.z) || 1, to = sun ? Math.max(0, (ahead.x * sun.x + ahead.z * sun.z) / flat / (Math.hypot(sun.x, sun.z) || 1)) : 0;
+    const { edge, ahead, o } = this; if (o.place !== 'car') { edge.rim.value = 0; return; } if (!Number.isFinite(ahead.x + ahead.y + ahead.z)) return; /* (a lens with no direction for one picture: kept, it would leave everybody black for good) */ const sun = this.air.haze?.sunWay.value as THREE.Vector3 | undefined, flat = Math.hypot(ahead.x, ahead.z) || 1, to = sun ? Math.max(0, (ahead.x * sun.x + ahead.z * sun.z) / flat / (Math.hypot(sun.x, sun.z) || 1)) : 0;
     const west = Math.min(1, ease(-.1, .8, to) * (1.25 - .5 * this.k)), sign = this.sweep.reduce<THREE.PointLight | null>((a, l) => (l.intensity > (a?.intensity ?? 20) ? l : a), null), hue = edge.rimHue.value; if (sign) this.hot.set(sign.color.r, sign.color.g, sign.color.b); else this.hot.set(1, .22, .42);
     hue.lerp(this.hot.lerp(DUSKY, west), .06);
     // (half from behind and half from the side where it stands: straight from behind, an arm's outline would get none)

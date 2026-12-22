@@ -8,6 +8,9 @@ import { diffuseColor, dot, float, mix, normalView, normalWorld, output, positio
 /** a plain colour as three numbers: the types of `color` don't let one multiply it by a vector */
 const tone = (hex: number) => { const c = new THREE.Color(hex); return vec3(c.r, c.g, c.b); };
 
+/** what one body gets beyond the others: so many times the light from behind; and a soft light from the front and a little below, as if from signs down there (0 is none) */
+export interface More { behind?: number; front?: number }
+
 export class EdgeLight {
   /** how bright it is: 0 is none */
   readonly level = uniform(0);
@@ -17,19 +20,24 @@ export class EdgeLight {
   readonly soft = uniform(0); readonly to = uniform(new THREE.Vector3(0, 1, 0));
   /** a narrow light from behind, on hair, shoulders and blade: how strong (0 is none), its colour, and the way to it */
   readonly rim = uniform(0); readonly rimHue = uniform(new THREE.Vector3(1, 0.45, 0.2)); readonly rimWay = uniform(new THREE.Vector3(0, 1, 0));
-  private readonly done = new WeakSet<THREE.Material>();
+  /** the light from the front for whoever has it (`More.front`): how much of it now, its colour, and the way to it */
+  readonly low = uniform(0); readonly lowHue = uniform(new THREE.Vector3(1, 0.62, 0.5)); readonly lowWay = uniform(new THREE.Vector3(0, 0, 1));
+  private readonly done = new WeakMap<THREE.Material, { value: THREE.Vector2 }>();
   constructor(readonly hue = 0x9dbcff, readonly warm = 0xffb062) {}
-  /** on everything of this body; again when it has got something new in its hand */
-  on(body: THREE.Object3D): void {
-    body.traverse((o) => { const { material } = o as THREE.Mesh; if (!(o as THREE.Mesh).isMesh || !material) return; for (const m of Array.isArray(material) ? material : [material]) this.give(m as THREE.NodeMaterial); });
+  /** On everything of this body; again when it has got something new in its hand. With `more` for somebody dark before a dark city; asked again with other numbers, these count */
+  on(body: THREE.Object3D, more?: More): void {
+    body.traverse((o) => { const { material } = o as THREE.Mesh; if (!(o as THREE.Mesh).isMesh || !material) return; for (const m of Array.isArray(material) ? material : [material]) this.give(m as THREE.NodeMaterial, more); });
   }
-  private give(m: THREE.NodeMaterial): void {
-    if (this.done.has(m) || !(m as { isNodeMaterial?: boolean }).isNodeMaterial || !('roughness' in m) || m.transparent) return;
-    this.done.add(m);
+  private give(m: THREE.NodeMaterial, extra?: More): void {
+    const had = this.done.get(m); if (had) { if (extra) had.value.set(extra.behind ?? 1, extra.front ?? 0); return; }
+    if (!(m as { isNodeMaterial?: boolean }).isNodeMaterial || !('roughness' in m) || m.transparent) return;
+    const own = uniform(new THREE.Vector2(extra?.behind ?? 1, extra?.front ?? 0)); this.done.set(m, own);
     const away = dot(normalView, positionViewDirection).saturate().oneMinus(), up = normalWorld.y.mul(0.5).add(0.5).mul(0.55).add(0.45), edge = smoothstep(0.42, 0.95, away).mul(up).mul(this.level).mul(mix(this.close, float(1), smoothstep(2, 8, positionView.z.negate()))), was = (m.outputNode ?? output) as typeof output;
     const faces = dot(normalWorld, this.to).mul(0.5).add(0.5).saturate(), soft = tone(this.warm).mul(diffuseColor.rgb.add(0.04)).mul(faces.mul(faces)).mul(this.soft);
     // (only what turns to it and away from the lens, so that no fold in the middle of a coat is drawn round; on black hair and steel it shines by itself)
-    const back = smoothstep(0.42, 0.82, away).mul(smoothstep(0.02, 0.6, dot(normalWorld, this.rimWay))).mul(this.rim).mul(smoothstep(0.7, 2.2, positionView.z.negate())), hot = this.rimHue.mul(diffuseColor.rgb.mul(1.8).add(0.22)).mul(back);
-    m.outputNode = vec4(was.rgb.add(tone(this.hue).mul(edge).add(soft).add(hot)), was.a); m.needsUpdate = true;
+    const back = smoothstep(0.42, 0.82, away).mul(smoothstep(0.02, 0.6, dot(normalWorld, this.rimWay))).mul(this.rim).mul(smoothstep(0.7, 2.2, positionView.z.negate())), more = own.x.sub(1).clamp(0, 1), before = dot(normalWorld, this.lowWay).mul(0.6).add(0.4).saturate(), front = this.lowHue.mul(diffuseColor.rgb.add(0.02)).mul(before.mul(before)).mul(this.low).mul(own.y),
+      // (with more of it dark hair gains most and a white hem least)
+      hot = this.rimHue.mul(mix(diffuseColor.rgb.mul(1.8).add(0.22), diffuseColor.rgb.mul(0.9).add(0.5), more)).mul(back).mul(own.x);
+    m.outputNode = vec4(was.rgb.add(tone(this.hue).mul(edge).add(soft).add(hot).add(front)), was.a); m.needsUpdate = true;
   }
 }
