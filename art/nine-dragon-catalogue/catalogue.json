@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T12:36:38.732858+00:00",
+  "updated": "2026-12-22T12:43:35.611748+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2704,10 +2704,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-evening-corolla-lantern-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting"
+      ]
     },
     {
       "id": "black-lotus.dim-tea-booth",
@@ -3607,10 +3610,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/p17-silt-index-pile-forest-foundation-pile-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.brace-collar",
@@ -4043,10 +4049,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-indigo-gondola-scaffold-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow"
+      ]
     },
     {
       "id": "hanging-wall.balcony-bracket",
@@ -4963,10 +4972,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-sundrop-intake-filter-screen-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office"
+      ]
     },
     {
       "id": "rain-works.covered-reservoir",
@@ -6414,10 +6426,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tallow-relay-visor-corridor-wall-protection-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical"
+      ]
     },
     {
       "id": "visor-barracks.courtyard-obstacle-frame",
@@ -6430,10 +6445,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-daybreak-court-arched-frame-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical"
+      ]
     },
     {
       "id": "the-balance.large-balance-sculpture",
@@ -6627,10 +6645,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-meridian-crown-18-hanging-sign-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct"
+      ]
     },
     {
       "id": "the-balance.bridge-threshold",
@@ -7008,10 +7029,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawnskein-spire-foot-maintenance-catwalk-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings"
+      ]
     },
     {
       "id": "spire-foot.upper-lift-doors",
@@ -31115,6 +31139,166 @@
     }
   ],
   "packs": [
+    {
+      "name": "Evening Corolla • Black Lotus Table Lantern",
+      "desc": "Original-fit Black Lotus tabletop lantern with cast ruby and celadon petals, turned ebony plinth, a ribbed emissive paper shade and a genuinely open finial. Three verified static GLBs, editable source and native WebGL proof with the exact archive donor beside it.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-evening-corolla-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-evening-corolla-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-evening-corolla-lantern-v2-2.webp",
+        "previews/ultra-black-lotus-evening-corolla-lantern-v2-3.webp",
+        "previews/ultra-black-lotus-evening-corolla-lantern-v2-4.webp",
+        "previews/ultra-black-lotus-evening-corolla-lantern-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Pile Forest • Silt Index No. 17 foundation pile",
+      "desc": "Exact historical P-17 L11 remaster. Four cast lifts surround an open eroded face with separately shaped bent iron, aggregate chips, warm tide-height markings and a lapis-toned survey enamel plate. Original envelope and all three named archive anchors; actual 3D sample with matching historical evidence. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/p17-silt-index-pile-forest-foundation-pile-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/p17-silt-index-pile-forest-foundation-pile-v2-1.webp",
+      "morePreviews": [
+        "previews/p17-silt-index-pile-forest-foundation-pile-v2-2.webp",
+        "previews/p17-silt-index-pile-forest-foundation-pile-v2-3.webp",
+        "previews/p17-silt-index-pile-forest-foundation-pile-v2-4.webp",
+        "previews/p17-silt-index-pile-forest-foundation-pile-v2-5.webp",
+        "previews/p17-silt-index-pile-forest-foundation-pile-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Spire Foot • Dawnskein service gallery",
+      "desc": "Exact original Spire Foot catwalk remaster with six joined metal posts, bronze caps, cobalt cross stays, genuinely open grating and free end approaches on the original two anchors. Three verified geometry tiers and the exact published near GLB in matching WebGL proof. Static architecture only; no gameplay/structural claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawnskein-spire-foot-maintenance-catwalk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-2.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-3.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-4.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-5.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-6.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-7.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-8.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-9.webp",
+        "previews/ultra-dawnskein-spire-foot-maintenance-catwalk-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Sundrop Intake • Rain Works filter-screen module",
+      "desc": "P2 Rain Works ornamental free-standing screen with a genuine hexagonal grille, jade frame and oxblood reveal, bronze carry bails, open guild seal and bilingual fired badge. Exact old native pivot and envelope; three verified runtime tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-sundrop-intake-filter-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/rain-works-sundrop-intake-filter-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/rain-works-sundrop-intake-filter-screen-v2-2.webp",
+        "previews/rain-works-sundrop-intake-filter-screen-v2-3.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Meridian Crown 18 hanging sign",
+      "desc": "Exact Meridian Viaduct civic sign with two correctly oriented non-emissive 天衡步廊 / MERIDIAN WALK enamel faces, a brass rim, full cantilever scroll brace and six open bronze and dark metal links. Three static LODs, exact historic evidence and seven actual WebGL review boards. No dynamics, collision or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-meridian-crown-18-hanging-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-2.webp",
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-3.webp",
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-4.webp",
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-5.webp",
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-6.webp",
+        "previews/ultra-the-balance-meridian-crown-18-hanging-sign-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Visor Barracks • Tallow Relay impact rail",
+      "desc": "Exact corridor protection remaster with four green-slate backers, genuine gaps behind the three molded stripe runners, individual cast ends, warm ceramic upper trim and an original signed maintenance tag. Three verified geometric levels and undistorted published near-donor proof. Buildings and gameplay not changed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tallow-relay-visor-corridor-wall-protection-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-2.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-3.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-4.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-5.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-6.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-7.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-8.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-9.webp",
+        "previews/ultra-tallow-relay-visor-corridor-wall-protection-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Daybreak Court • Visor Courtyard Frame",
+      "desc": "Original-fit static courtyard frame with paired weathered enamel arches, seven separate cypress grips, brass collars and granite plinths. Three verified LODs, editable source and an exact archived comparison from the same native WebGL camera.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-daybreak-court-arched-frame-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-daybreak-court-arched-frame-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-daybreak-court-arched-frame-v2-2.webp",
+        "previews/ultra-visor-barracks-daybreak-court-arched-frame-v2-3.webp",
+        "previews/ultra-visor-barracks-daybreak-court-arched-frame-v2-4.webp",
+        "previews/ultra-visor-barracks-daybreak-court-arched-frame-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Indigo Gondola · Hanging Wall",
+      "desc": "Historic-fit Hanging Wall suspended scaffold remastered with completely open rails, worn jade timber, cedar deck boards, independently modeled hemp ropes, indigo stenciled canvas and a real hollow copper vessel. Three validated LODs with matched native archived comparisons. Decorative static art only; wall context excluded.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-indigo-gondola-scaffold-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-2.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-3.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-4.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-5.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-6.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-7.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-8.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-9.webp",
+        "previews/ultra-hanging-wall-indigo-gondola-scaffold-v2-10.webp"
+      ]
+    },
     {
       "name": "Tea Terraces • Honey Lattice No. 26 drying shelf",
       "desc": "Exact original Mist Leaf three-tier drying shelf remaster. True bamboo over-under woven lattices, independent shaped rims, split raked frame and real decorative tea foliage. Exact historic footprint and both archive anchors; native sample stage and historical same-camera comparison. Static environment art only.",
