@@ -788,6 +788,32 @@ big blocks one of two joints at the far seat of the cross street gives: 105% in 
 line.W2.leg1.1 to line.W2.beam-36, at 201%: to be mended. In big blocks it has 44%. cross E.0
 and cross E.1 stand right at the limit.
 
+**Mended on 22 December: legs, crosspieces, street shoes.** The table above is older than this.
+
+- The legs W1 to W3 and E1 to E3 are cast in lengths that end at the middle of every beam
+  between them. So each beam lies on the length below, and the next is cast on top of it.
+  A beam that met a length halfway up was held by one side face only: line.W1.beam-44 and
+  line.E1.beam-44 sheared there in 3 m blocks (192% and 177%) and took cross W, cross E and
+  low E with them. The crosspiece line.W2.beam-36 gave for the same reason (202%).
+- The beams under the four streets are 3.6 m wide and 0.5 m lower. Under the end of each span
+  stand a hinge shoe and a short post, as under the track. Each post stands on a plate of its
+  own, bolted to the beam: right on the beam it could not tilt and sheared off (153%).
+- The landing block at the far end stays whole in big blocks. Cut in two, one half gave.
+- The track's hinge shoes end short of the span's middle line. They reached 0.2 m past it, and
+  that strip took two to four times what it bears.
+
+| One storm each, with the streets               | Fell, before | Fell, now   |
+|------------------------------------------------|-------------:|------------:|
+| Real main tower, 3 m cuts                      | 347 of 11,031| 0 of 11,081 |
+| Real main tower, 3 m cuts moved by half        | 531 of 11,234| 0 of 11,283 |
+| Halves, tower as a solid block, big blocks     |            - | 0 of 432    |
+| The same, small blocks                         |   0 of 1,565 | 49 of 1,573 |
+
+The first two are the air check's own run with its borrowed wind, made just before the hinge
+shoes were shortened by up to 0.25 m; the halves have been run since. The last line is open:
+in small blocks three of the four outer spans still fall, for a strip at the edge of the
+hinge under their askew end takes 309%. Over its whole length the hinge takes 81%.
+
 Not run yet: the whole line in small blocks, empty, every second span full, double load.
 
 **W1 stands on a raft.** Its leg at the cliff's corner presses 140 MN, 162 in the storm, and

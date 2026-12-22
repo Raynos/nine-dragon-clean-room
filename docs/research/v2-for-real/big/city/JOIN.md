@@ -1520,15 +1520,22 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | only the halves are tested, main tower as | |
 | | a solid block: nothing fell, 87% west, | |
 | | 85% east | |
-| cross W, cross | FALLS AT 3 M CUTS, even if a coarser storm | the air check, |
-| E, low E, low | shows 0 there. The cross beams | 4b58fac2 |
-| W: streets on | line.W1.beam-44 (192%) and line.E1.beam-44 | |
-| the railway's | (177%) shear at the leg; the rail spans | |
-| legs | hold | |
-| cross E.0 and | 100%, right at the limit, where they lie | bridges, 3dd0dba1 |
-| cross E.1 | on line.E1.beam-44; halves, small blocks | |
-| land.low W.2 | 94% | the same |
-| cross W.0, W.1 | 91%, on line.W1.beam-44 | the same |
+| cross W, cross | mended: 0 of 11,081 fell at 3 m cuts and 0 | bridges, the |
+| E, low E, low | of 11,283 with the cuts moved, real main | air check's run, |
+| W: streets on | tower, borrowed wind (347 and 531 before). | its cuts |
+| the railway's | 81% on the hinge line.shoeE1.cross E.1.-1. | |
+| legs | In small blocks, halves only, the outer | |
+| | spans cross E.1, low E.1 and low W.1 still | |
+| | fall: a strip of the hinge under the | |
+| | askew end takes 309% | |
+| land.low W.2 | 142% in small blocks (94% before the | bridges, halves |
+| | streets got shoes), 90% or less otherwise | |
+| rail.4, rail.6 | these spans tear off line.rimW.beam22 and | bridges, the |
+| and rail.5, on | rimE.beam22: 424 and 367%, 4 of 5 joints, | same run: must |
+| the main | with the cuts moved all of them (261 and | be mended |
+| tower's rim | 250%). They then hang from the leaning | |
+| | legs' heads, where 2 of 4 joints to rail.5 | |
+| | give (108 and 106%). Nothing falls | |
 | the great | with the anchors the rock must hold | bridges, 3dd0dba1, |
 | arch's east | together at 0.29 MPa (0.46 without; limit | a hand sum |
 | foot, at the | 0.5). If a crack already runs right | |
@@ -1542,16 +1549,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | of 892 fell, not tested with the hearth | |
 | **Joints that** | **gave, though nothing fell** (tower or | bridges, each in |
 | | Gauge as a solid block): | one storm |
-| | line.W2.leg1.1 to beam-36: 203%, all of | small blocks; must |
-| | it | be mended |
-| | cross E.1.seat1: 110%, 1 of 2 joints | big blocks |
-| | cross W.1.seat1: 105%, 1 of 2 joints | big blocks |
 | | high.W.shoe1.-1: 104%, all of it | big blocks |
-| | ten railway shoes, 1 of 2 joints each: | small blocks |
-| | west 204 to 338%: W1.2, W1.3, W2.1, | |
-| | W2.2, W3.1 | |
-| | east 104 to 375%, use in the first round: | |
-| | E1.7, E1.8, E2.8, E2.9, E3.9 | |
 | the Red Door | passes the strict test: 0 of 2,734, five | under, 639264f0 |
 | block, both | times shaken, 81% at most, big blocks | |
 | neighbours | | |
