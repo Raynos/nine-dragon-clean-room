@@ -45,8 +45,10 @@ export function hang(c: Green, piece: Piece, at: V3, o: { seed: number; near: 0 
   // linen folded over the pole: the row of points next to it lies on it
   const fold = 1 - back / long, rows = o.near ? 6 : 2, own = Math.max(1, Math.min(rows - 1, Math.round(fold * rows))) / rows, laid = (v: number): number => piece !== 'linen' || !back ? v : v <= own ? v / own * fold : fold + (v - own) / (1 - own) * (1 - fold);
   const e = .012, ids: number[] = [], cell = cut.cell;
+  /** between which two points its slope is measured: never across the edge it is held by, nor across the pole */
+  const slope = (v: number): readonly [number, number] => flip && v < e ? [0, 2 * e] : !flip && v > 1 - e ? [1 - 2 * e, 1] : back && Math.abs(v - 1 + back / long) < e ? [v - 2 * e, v - 1e-4] : [v - e, v + e];
   for (let i = 0; i < mesh.p.length; i += 2) {
-    const side = mesh.p[i]!, u = mirror ? 1 - side : side, v = laid(mesh.p[i + 1]!), P = place(u, v), a = place(u - e, v), b = place(u + e, v), f = place(u, v - e), g = place(u, v + e), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, y = [g[0] - f[0], g[1] - f[1], g[2] - f[2]] as const;
+    const side = mesh.p[i]!, u = mirror ? 1 - side : side, v = laid(mesh.p[i + 1]!), P = place(u, v), a = place(u - e, v), b = place(u + e, v), [lo, hi] = slope(v), f = place(u, lo), g = place(u, hi), x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]] as const, y = [g[0] - f[0], g[1] - f[1], g[2] - f[2]] as const;
     let n: V3 = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; const l = (Math.hypot(...n) || 1) * (flip ? -1 : 1); n = [n[0] / l, n[1] / l, n[2] / l];
     const down = Math.min(1, Math.abs(P[1] - at[1]) / Math.max(.6, long)); ids.push(c.point(P, n, cell[0]! + side * cell[2]!, cell[1]! + v * cell[3]!, tint, .75 + .25 * Math.min(1, down * 3), of.light * down ** 1.2, .1 + beat * .7 + u * .1));
   }

@@ -19,6 +19,10 @@ describe('a piece of washing', () => {
     for (const piece of PIECES.filter((q) => !['sheet', 'quilt', 'towel', 'linen'].includes(q))) for (let seed = 1; seed <= 8; seed++) { const g = one(piece, seed, 1).c.build(), p = g.getAttribute('position'), i = g.index!, n = g.getAttribute('normal'); let turned = 0, faces = 0;
       for (let t = 0; t < i.count; t += 3) { const [a, b, c] = [i.getX(t), i.getX(t + 1), i.getX(t + 2)], z = (p.getX(b) - p.getX(a)) * (p.getY(c) - p.getY(a)) - (p.getY(b) - p.getY(a)) * (p.getX(c) - p.getX(a)); if (Math.abs(z) > 2e-4) { faces++; if (Math.sign(z) !== Math.sign(n.getZ(a)) || z < 0) turned++; } } expect(turned / faces, `${piece} ${seed}`).toBeLessThan(.03); }
   });
+  it('is lit evenly along the edge it is held by', () => {
+    // (a direction taken across that edge pointed anywhere: light and dark tabs between the pegs. Not the towel: its rear half faces the wall)
+    for (const piece of ['linen', 'trousers', 'vest'] as const) for (let seed = 1; seed <= 6; seed++) { const g = one(piece, seed, 1).c.build(), p = g.getAttribute('position'), n = g.getAttribute('normal'), high = g.boundingBox!.max.y; for (let i = 0; i < p.count; i++) if (p.getY(i) > high - .05) expect(n.getZ(i), `${piece} ${seed}`).toBeGreaterThan(.3); }
+  });
   it('costs what it should', () => { for (const piece of PIECES) { expect(one(piece, 1, 1).c.triangles, piece).toBeLessThanOrEqual(300); expect(one(piece, 1, 0).c.triangles, piece).toBeLessThanOrEqual(36); } });
   it('keeps its size when it is drawn cheaply', () => { for (const piece of PIECES) for (let seed = 1; seed <= 6; seed++) { const a = one(piece, seed, 1).c.build().boundingBox!, b = one(piece, seed, 0).c.build().boundingBox!; expect(Math.abs(a.min.y - b.min.y), piece).toBeLessThan(.14); expect(Math.abs(a.max.x - b.max.x), piece).toBeLessThan(.14); } });
   it('is held at the pole and swings most at its lowest edge', () => {
