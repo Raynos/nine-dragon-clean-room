@@ -29,7 +29,7 @@ def gold_street():
     for s in np.arange(sW(-240),s1,7.): f=on_wall(k,s,edge(k,s,3)+8.6); people(f,-3,3,2.8,3.8,75.085,1,rn)
 # ---- the Carp: a red palace of five storeys on five tiers of arches, looking down the valley at the start
 CARP=(sW(-14)+17.5,sW(-14)+17.5+42.5); CLV=[0.,19.,37.,56.25,66.,75.]
-def arcade(name,k,j,s0,s1,lv,bay,ledge=4.5,dist=None,infill=None,col=(.40,.33,.27)):
+def arcade(name,k,j,s0,s1,lv,bay,ledge=4.5,dist=None,infill=None,col=(.40,.33,.27),back=None):
     """tiers of open arches against cliff j: piers in front, walls run back into the rock, a floor on each tier. Same names as a stack, so that the test ties it to the cliff"""
     b=B[k]; n=round((s1-s0)/bay); lo=TOPS[k][j-1]; df=lambda s:max(front(k,s,lo+1),edge(k,s,j-1)+.9); nl=len(lv)-1
     for i in range(n):
@@ -41,6 +41,7 @@ def arcade(name,k,j,s0,s1,lv,bay,ledge=4.5,dist=None,infill=None,col=(.40,.33,.2
             for e,u in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)):
                 bx('column',f'{name}.{i}.{q}.pier{e or ""}',f,u,pt*.5,y,y+H-.8,pt,pt,on=[f'{name}.{i}.{q}.street'],col=col,g=name,dist=dist); bx('wall',f'{name}.{i}.{q}.wall{e or ""}',f,u,(ledge+2.5+Dw)/2,y,y+H-.8,Dw-ledge-2.5,1.1,yaw=90,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist); bx('beam',f'{name}.{i}.{q}.lintel{e or ""}',f,u,(pt+ledge+2.6)/2,y+H-2.2,y+H-.8,ledge+2.6-pt+.2,1.1,strong='steel',yaw=90,on=[f'{name}.{i}.{q}.pier{e or ""}',f'{name}.{i}.{q}.wall{e or ""}'],col=col,g=name,dist=dist)      # over the passage, from pier to wall
                 db(f,u,-.25,y,y+H-.4,pt*.7,.7,0,tuple(v*.92 for v in col),dist=dist)
+            if back: bx('wall',f'{name}.{i}.{q}.back',f,0,back,y,y+H-.8,w-1.,.6,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist)      # lengthwise, one above the other: the cross walls only hold towards the hill, and the arches push along the row
             ah=min(w*.5,H*.5); bx('beam',f'{name}.{i}.{q}.arch',f,0,.7,y+H-.8-ah,y+H-.8,w,1.3,on=[f'{name}.{i}.{q}.pier'],col=col,arch=(w/2-pt/2,0,ah-.7),g=name,dist=dist); rail(f,-w/2+pt/2,w/2-pt/2,.35,y,dist) if q else None
             x,z=f(0,ledge*.6); lamp(x,y+min(H-2,6.),z,(1.,.52,.2),6 if q else 4,dist,20.)
             if infill: infill(f,i,q,y,H,w,D)
@@ -50,8 +51,8 @@ def carp():
         if q in(0,1,2) and (D<10. or (i,q)==(0,0)): return                 # too shallow for a room
         if q in(0,1,2) and i>0: h=min(H-3.4,rn.choice((4.4,6.4,7.4))); g=f.by(0,5.5); id=f'u.carpden{i}{q}'; bx('shell',id,g,0,(D-8.6)/2,y,y+h,w-1.8,D-8.6,on=[f'u.carp.{i}.{q}.floor'],mat=1,col=rn.choice(HOME),em=.55,g=id,strong='timber'); shopfront(g,id,w-2,y,H,18,rn,4.2,lift=0); grow(g,w-2,y+3.8,y+h,0,g.yw,18,rn,1.); mess(g,w-2,y+3.8,y+h,0,18,rn)
         else:                                            # kitchens and coal rooms: warm windows behind the arches
-            db(f,0,D-1.6,y,y+H-1.2,w-1.4,1.,11,(.30,.10,.05),em=.7); x,z=f(0,6); lamp(x,y+3,z,(1.,.45,.12),9,18,22.)
-    arcade('u.carp',k,3,s0,s1,CLV,8.5,infill=inside,dist=18)
+            db(f,0,12.35,y,y+H-1.2,w-1.4,.2,11,(.30,.10,.05),em=.7); x,z=f(0,6); lamp(x,y+3,z,(1.,.45,.12),9,18,22.)
+    arcade('u.carp',k,3,s0,s1,CLV,8.5,infill=inside,dist=18,back=12.85)
     f=on_wall(k,mid,D0); W_=s1-s0; Y=75.; RD_=(.44,.06,.04); tops=[f'u.carp.{i}.top' for i in range(5)]; dep=edge(k,mid,3)-D0+15.
     o=tops+['rock']
     for q,(w,v0,v1,h) in enumerate(((W_-3,2.2,dep,8.4),(W_-9,4.4,dep-3,7.4),(W_-17,6.8,dep-6.5,6.6))):

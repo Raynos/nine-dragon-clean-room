@@ -7,6 +7,13 @@ Heights are metres above the start. x is east, z is south. Edges come from
 It is built as code (`upper.py`, about 4,700 pieces in some 650 separate
 buildings), drawn, and tested for collapse.
 
+## A zero says nothing about light roofs
+
+**The tester lifts nothing.** Its wind only pushes sideways. "0 fallen" is no
+proof that a tin roof, an awning or a wooden house stays down. That is a sum
+apart, `tools/upper/uplift.py`: the wind's pull on each roof under the open sky,
+times 1.5 for safety, against nine tenths of its own weight and its bolts.
+
 ## Where this stands
 
 **Nothing here is proven yet.** The collapse tester can be fooled
@@ -179,104 +186,222 @@ running over an arch between them.
 
 "Open" is a boss with no part in the plot, still to be written.
 
+Every sheet lists about 40 places a player can enter. "Drawn" ones have a front
+and a spot in the model. The rooms behind the fronts are not drawn yet.
+
 ### Goodnight Bridge
 
-- **Shape:** the great arch at z -61 with 54 houses along its back, on both
-  sides of one street at +87.8. Four gate houses cross over the street.
-- **The studio** is a hall 66 m long over the crown, on 13 steel frames, with a
-  round lit office on top. The street runs under it between stalls.
-- **The giant screen** hangs from the deck at +60 to +83, facing the start.
-- **Holds it up:** the skeleton's steel arch.
-- **Arrive** by the escalators from 0 to +80 on the east cliff. **Leave** by the
-  roofed way to the White Wards or by either bank.
-- **Unlike its neighbours:** open air on both sides, and a street with a floor
-  that hums. **Light:** screen blue on wet stone.
+- **Shape:** the great steel arch at z -61, with 54 houses along its back and one
+  street between them. **Heights:** arch from 0, street +87.8, roofs to +128.
+- **Streets:** the bridge street, 250 m long, under four gate houses; the roof
+  walk; the stalls under the studio.
+- **Holds it up:** the skeleton's arch. The houses stand on its steel deck.
+- **In:** escalators from 0 to +80 on the east cliff; Gold Street from the west.
+  **Out:** the roofed way to the White Wards, or either bank.
+- **Bosses:** Tsui, in a rehearsal loft under the studio's round office. Shing's
+  screen fight in M13 and M19.
+- **Unlike its neighbours:** air on both sides, a floor that hums, and the only
+  screen in the city: 38 by 23 m, with Uncle Shing's face, +60 to +83.
+- **Light:** screen blue on wet stone.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Homes you can cross or climb through   |     14 |
+| Shops and stalls under the studio      |     15 |
+| Bars and tea rooms                     |      5 |
+| Studio: hall, loft, office, lamp grid  |      4 |
+| Gate houses                            |      4 |
 
 ### White Wards
 
 - **Shape:** the tall hollow tower at 0, -140. One street winds up inside it, 23
-  m a turn, to a rim that climbs from +106 to +129.
-- **At its door,** from the bridge at +87.8: a wall of dentists' signs and two
-  teeth as big as doors. **On the rim:** the surgery, seven white steel rooms on
-  posts, with a white cross the start can see. The walk round the rim runs under
-  them. **On the outside:** long lit wards.
-- **Holds it up:** the Gauge's wall. It is proven at normal load only, so keep
-  every addition light.
-- **Arrive** by the bridge. **Leave** by the high bridges west and east.
+  m a turn. **Heights:** 0 to a rim that climbs from +106 to +129; the surgery on
+  the rim to +140.
+- **Streets:** the winding street; the walk round the rim, under the surgery.
+- **Outside:** long lit wards, a wall of dentists' signs and two teeth as big as
+  doors at +88, and a white cross the start can see.
+- **Holds it up:** the skeleton's Gauge.
+- **In:** the roofed way from the bridge, at +88. **Out:** the high bridges west
+  and east.
+- **Boss:** Doctor Lin, in the white room on the rim, +106 to +129.
+- **Unlike its neighbours:** clean, quiet and lit all night. No neon but signs.
 - **Light:** hard white.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Dentists and small clinics             |     16 |
+| Wards                                  |      9 |
+| Homes on the winding street            |      7 |
+| Chemists and a wig shop                |      4 |
+| Surgery rooms on the rim               |      7 |
 
 ### Hanging Village, Gold Street and the Carp
 
-- **The village:** 88 timber houses on ten rows from +84 to +140, on the bare
-  west cliff, z -115 to -70. Each stands half on a ledge cut in the rock, with
-  braced props under the front. Some grow a second room downward.
-- **Four great ropes and one iron ring** hang down the face from the lip. They
-  are what the story needs; no house hangs from them.
-- **The way in** is a plank path 1.5 m wide, straight above Gold Street.
-- **Gold Street:** +75, from z -225 to -70, restaurants on both sides.
-- **The Carp:** three red halls above +75 on four tiers of arches from 0. The
-  third tier opens on the **freezing ledge** at +56.
-- **The duct:** rust-red, as wide as a door, from the ledge up the bare cliff to
-  the beach.
-- **Holds it up:** rock, everywhere. **Light:** lamp oil, and gold from below.
+- **Shape:** a net of 68 timber houses on a bare cliff (the story says 88), over
+  a street of gold windows, with a red palace at its end. **Heights:** village +84 to +140, Gold
+  Street +75, the Carp 0 to +109.
+- **Streets:** plank paths 1.5 m wide on eleven rows, joined by ladders; Gold Street
+  and the walk on its roofs; the second climb, an open stair of 16 landings from
+  0 to +75 at z -202.
+- **Holds it up:** rock, everywhere. Each house has its back on a ledge cut in
+  the cliff and its front on two braced legs. The Carp's walls run into the hill.
+- **The four ropes (M15)** start at four iron posts on the cliff top, four turns
+  round each, and come down over the edge. Every front leg is lashed to one of
+  them. **The legs are also bolted,** and the test counts only the bolts. The
+  story says that the legs would walk without the ropes. Both can be true.
+- **In:** the bridge, the second climb, or the plank path from Gold Street.
+  **Out:** the anchor posts at +150, or the duct to the beach.
+- **Bosses:** Old Sze in the village. Kwok in the Carp's kitchen at +66: one long
+  aisle behind the top row of arches, 40 woks, all the ranges on the hill side.
+- **Unlike its neighbours:** no floor under you, and the smell of dinner.
+- **Light:** lamp oil above, gold from below.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Village houses                         |     14 |
+| Restaurants on Gold Street             |     12 |
+| Stalls and shops on the roof walk      |      7 |
+| The Carp: halls, kitchen, coal rooms   |      6 |
+| Freezing ledge and duct                |      2 |
 
 ### The beach
 
-- **In solid rock** in the west wall, behind a steel door at +112.5, z -202. The
-  hall is 38 m wide, 48 m long and 24 m high under twelve concrete ribs.
-- **Inside:** sand, warm water, palms, 40 beds, a painted sky, and a ring lamp 9
-  m across on four chains from the middle rib.
-- **Outside:** a windowless wall, one sign, a narrow ledge. The cable from
-  engine 4 comes in over the door, and the duct at its side.
+- **Shape:** a sealed hall in solid rock behind a steel door at z -202. 38 m
+  wide, 48 m long, 24 m high. **Heights:** sand at +112.5, ceiling +137.
+- **Inside:** sand, warm water, palms, 40 beds, a painted sky and **one lamp** as
+  big as a house. It hangs on four black chains. They run over wheels, along the
+  roof and down the wall to **one iron hand wheel** at the edge of the water.
+- **Outside:** a windowless wall, one sign, a narrow ledge. Engine 4's cable and
+  the lift cars' wire come in over the door.
+- **Holds it up:** a concrete lining, worked out by hand below.
+- **In:** the steel door, or the warm duct. **Out:** the same door.
+- **Unlike its neighbours:** the only bright, silent, empty place in the city.
 
 ### Kite Roofs
 
-- **Shape:** seven tall houses along the lip at +145 under one ridge 60 m long
-  and 3 m wide, a yard 12 m across with a market floor six metres up in it, then
-  a second row of 11 to 14 storeys.
-- **Engine 4** stands on the engine house at the ridge's south end.
-- **Holds it up:** each house has its own feet, sunk 33 m, below the line from
+- **Shape:** a saw of roofs on the lip at +145. Seven tall houses under one ridge
+  60 m long and 3 m wide at +172, a yard 12 m across, then a second row of 11 to
+  14 storeys. **Heights:** +145 to +188.
+- **Streets:** the yard, a night market; the market floor six metres above it;
+  the ridge; steel walks from roof to roof.
+- **Holds it up:** each house has its own feet, sunk 33 m, behind the line from
   the cliff's foot.
-- **Arrive** by the stairs from the east bank, or from the Four Towers.
-  **Leave** by kite or over the gardens. **Light:** open sky.
+- **In:** the cable car at 225, -80 (+152), the company lift's staff room at 234,
+  22, or stairs from the Four Towers. **Out:** kite, engine 4's cable, or the lift
+  cars on the second wire beside it.
+- **Boss:** Siu, on the ridge.
+- **Also here:** the riggers' tower (side story 18), the fourth house of the tall
+  row, with the rope store on its roof; the indoor summer at 197, -235.
+- **Unlike its neighbours:** open sky, paper and string. **Light:** open sky, and
+  lanterns under the market floor.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Night market stalls                    |     16 |
+| Homes and roof huts                    |     12 |
+| Kite makers and paint shops            |      6 |
+| Engine house, cable station, rope store|      3 |
+| Indoor summer, tea rooms               |      3 |
 
 ### The Four Towers
 
-- **Four shapes in a row** at about x 150, on the shelf at +80, each with an
-  engine on its roof: the ballroom tower at z -126, a stepped one at -154, a
-  pair of thin slabs at -188, and Mr Tse's, tapered, with a gold lantern, at
-  -219.
-- **The ballroom:** a round floor 35 m across at +162 with glass all round, gold
-  columns, and a smaller tower standing over it. 200 guests fit.
-- **Holds them up:** legs sunk 44 m, a raft, and a wide core through every open
-  floor. Homes fill the gaps at their feet and never get the sun.
+- **Shape:** four glass towers in a row at x 150, no two alike. **Heights:** +80
+  to +232. The ballroom tower at z -126, a stepped one at -154, a pair of thin
+  slabs at -188, Mr Tse's at -229, tapered, with a gold lantern.
+- **Streets:** the forecourt at +80, with the ice rink at 149, -100; the servants'
+  stairs up the back of each tower; three bridges of rooms inside the pair.
+- **The ballroom:** a round floor 35 m across at +162, glass all round.
+- **Holds them up:** legs sunk 44 m, a raft, and a wide core.
+- **In:** the escalators' top street at +80. **Out:** the red footbridge from the
+  ballroom to Cloud Gardens, 39 m long.
+- **Boss:** Yeung. His glass gallery runs at +146 from the middle of the second
+  tower to the middle of the third. That is 35 m, and 10 m of it hangs in the
+  air. The servants' stair is on the second tower's back.
+- **Unlike its neighbours:** half the windows are dark. The fronts are calm and
+  clean; the backs carry stairs, pipes and washing.
 - **Light:** cool glass.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Empty flats                            |     12 |
+| Crowded homes in the gaps              |     10 |
+| Lobbies, gallery, ballroom, kitchens   |      9 |
+| Service rooms and stairs               |      6 |
+| Rink, roof gardens, engine rooms       |      5 |
 
 ### Cloud Gardens
 
-- **The first garden:** white arcades up to +162, a tea house, and three iron
-  doors at the bottom: the cells. A 39 m bridge joins it to the ballroom.
-- **The last lawn:** three tiers of arches up to +172, with a pool one finger
-  deep in its edge. A footbridge of two 25 m spans joins it to the first garden.
-- **Behind:** eight villas with walled lawns. **Light:** sunrise pink.
+- **Shape:** two white gardens on arches, one still pool. **Heights:** +145 to
+  +172. The first garden is at +162, the last lawn at +172.
+- **Streets:** the arcades under each garden, the garden stair, the footbridge of
+  two 25 m spans between them.
+- **The cells (M17)** are behind three iron doors at +145, under the first
+  garden. **Behind:** eight villas with walled lawns.
+- **Holds it up:** tiers of stone arches with rooms behind, on the rock shelf.
+- **In:** the red footbridge from the ballroom. **Out:** the east high bridge.
+- **Boss:** General Mok, by the pool.
+- **Unlike its neighbours:** grass, silence, and nobody.
+- **Light:** sunrise pink.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Villas                                 |      8 |
+| Rooms behind the arches                |     14 |
+| Cells and guard rooms                  |      6 |
+| Tea house, sheds, kitchens             |      5 |
+| Gardens and walled lawns               |      7 |
 
 ### The New Tower
 
-- **On the Drum** at 120, 140: a ring 90 m across with a 48 m hollow, 18 lifts
-  of light steel up to +215, its top stepping down like a stair. The road runs
-  through its open ground floor where two walls are left out.
-- **Floor 40** is at +121, lit, facing the start.
-- **Keep it light:** 3 kN for each cubic metre, people included. In concrete it
-  fails. **Light:** cold, and nearly none.
+- **Shape:** a ring 90 m across with a 48 m hollow, on the Drum at 120, 140.
+  **Heights:** 0 to +215, 18 lifts, its top stepping down like a stair.
+- **Its face says why it is dark:** patches of glass, floors with no glass and
+  stacks of doors, green nets on bamboo, dead gardens, two hoists, two cranes,
+  one of them broken, and a sign that the flats are for sale. The builders still
+  live in the lowest three lifts.
+- **Streets:** the road through its open ground floor; the builders' camp; a
+  walk round the hollow on every third floor.
+- **Floor 40** is at +121, lit, facing the start and the Red Door.
+- **Holds it up:** the Drum, through 30 short walls.
+- **In:** the road at 0, or the south bridge. **Out:** by glider from the crown.
+- **Boss:** Mak, in a round lobby 9 m across with twelve doors, on floor 23
+  (+70). The ring is 21 m deep there, so the empty flats join up behind it.
+- **Also here:** Air Works' front hall with the complaints desk (side story 30),
+  at 35, 173 on the 0 m street.
+- **Unlike its neighbours:** the biggest thing in the city, and nobody lives in
+  it. **Light:** cold, and nearly none.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Empty flats                            |     16 |
+| Builders' huts and canteen             |     10 |
+| Lobbies, pump rooms, hoist rooms       |      7 |
+| Door stores                            |      4 |
+| Bo's room, show flat, crown            |      3 |
 
 ### Engine Row and the Last Stair
 
-- **Five red wind engines** along +200 at x -236, sheds for the people who keep
-  them turning, and a last street of twelve doors in facing pairs at +150.
-- **The Last Stair:** nine halls, no two the same height, from +150 to +240,
-  with one open bay for the stair. The switch house and the lightning mast stand
-  on the highest roof, and from its edge you see the whole city.
+- **Shape:** fans along the top of the west cliff, and one tall open stair.
+  **Heights:** +150 to +245.
+- **Streets:** the last street, twelve doors in facing pairs, at +150; engine row
+  at +200, with a hut under each engine.
+- **The Last Stair:** nine halls, no two the same height, from +150 to +240, one
+  open bay for the stair. The switch house stands on the highest roof.
+- **Holds it up:** the rock shelf. The halls are solid rooms with one open bay.
+- **In:** the village's anchor posts, or the west high bridge. **Out:** by glider.
+- **Bosses:** Ren Tao's last fight on the stair. Fung, on an iron deck 20 by 8 m
+  behind the sixth engine, at -241, -106 (+200), with a brake house, a grease
+  shed and a ladder.
+- **Unlike its neighbours:** you see everything, and there is nothing above you.
 - **Light:** bare sun, and red mast lamps.
+
+| Kind                                   | Places |
+|----------------------------------------|-------:|
+| Homes on the last street               |     12 |
+| Halls of the Last Stair                |      9 |
+| Engine huts, brake house, grease shed  |      8 |
+| Shops and a bar                        |      8 |
+| Switch house, roof                     |      2 |
 
 ## Measured
 

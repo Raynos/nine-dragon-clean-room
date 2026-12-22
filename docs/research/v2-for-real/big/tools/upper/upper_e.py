@@ -210,7 +210,7 @@ def gardens():
     # the cells: three iron doors in the lowest tier, at the foot of the garden stair
     for u in (-9.9,-3.3,9.9): db(f,u,-.2,145,152.4,5.2,.6,0,(.36,.35,.34),dist=dd); db(f,u,-.6,145,148.2,1.5,.2,3,(.16,.17,.18),dist=dd); lamp(*[f(u,-1.6)[0],149,f(u,-1.6)[1]],(.7,.85,1.),3,dd)
     # the bridge from the ballroom
-    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); fb=F((a[0]+c[0])/2,(a[1]+c[1])/2,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0]))); Lb=math.dist(a,c)
+    fa=rich_frame('A'); x0,z0=fa(0,0); a=(x0+17.4,z0); c=f(z0*-1-(-f.z),0); c=(f(0,0)[0]+9.,z0); truss('u.cloudbridge',a,c,162.,4.4,4.4,['u.richA.fl3.0','u.gardenA.f1.body'],dist=dd); (lambda q:q.update(fix=q.pop('pin',[])))(P[IX['u.cloudbridge']]); fb=F((a[0]+c[0])/2,(a[1]+c[1])/2,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0]))); Lb=math.dist(a,c)
     for q in range(10):
         u=-Lb/2+3+q*(Lb-6)/9; [db(fb,u,e*2.,162.,165.1,.2,.2,0,(.50,.07,.05),dist=dd) for e in (-1,1)]; db(fb,u,0,165.1,165.35,.24,4.6,0,(.50,.07,.05),dist=dd); lantern(*[fb(u,0)[0],164.5,fb(u,0)[1]],.3,i=1.8,d=dd)
         if q<9 and q%3!=1: db(fb,u+1.9,1.75,162.,162.55,2.6,.7,0,(.60,.58,.53),dist=dd); [ball(*[fb(u+1.9+k,1.75)[0],162.95,fb(u+1.9+k,1.75)[1]],(.6,.55,.45),rn.choice(((.06,.14,.05),(.40,.08,.10),(.09,.16,.05))),0,6,dd) for k in (-.8,.1,.9)]

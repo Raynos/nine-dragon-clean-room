@@ -114,9 +114,10 @@ def stairhit(f,L,W,y0,y1,u=0.,v=0.,deep=.5):
         c,w=q['c'],q['size']; r=math.radians(q['yaw']); dx,dz=X-c[0],Z-c[2]
         if (np.minimum(w[0]/2-abs(dx*math.cos(r)-dz*math.sin(r)),w[2]/2-abs(dx*math.sin(r)+dz*math.cos(r)))>deep).any(): return q['id']
     return None
+LANE_NAMES=set()
 def lane(name,k,s0,s1,off,w,y,step=8.,keepclear=True,lit=True):
     """a paved street on a shelf: off(s) is how far behind the wall's foot its near edge runs"""
-    b=B[k]; n=max(1,round((s1-s0)/step))
+    b=B[k]; n=max(1,round((s1-s0)/step)); LANE_NAMES.add(name)
     for i in range(n):
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; pa,pc=(b.at(q,off(q)+w/2) for q in (a,c)); m=((pa[0]+pc[0])/2,(pa[1]+pc[1])/2)
         if max(abs(m[0]),abs(m[1]))>247: continue

@@ -19,6 +19,9 @@ outside this folder. Only tried on Apple silicon.
 | `collapse`      | the collapse tester, in Python and C            |
 | `collapse-fast` | the same tester in C++, faster                  |
 
+- **The collapse tester lifts nothing.** Wind only pushes sideways in it, so
+  "0 fallen" is no proof for a light roof. Do that sum apart, as
+  `upper/uplift.py` does.
 - `mini-run.sh` works on a copy and is the safe way in. More in `MINI.md`.
 - To use the other scripts, first `export PATH="$PWD/collapse/venv/bin:$PATH"`.
 - `.city-root` marks this folder. The scripts look for it to find each other, so

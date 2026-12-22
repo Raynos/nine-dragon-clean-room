@@ -1,4 +1,56 @@
 # ================================================================================================ 13. what holds it up, in the city's own data: nothing that carries a house may live only in somebody's test runner
+def _corners(q,grow=0.):
+    a=math.radians(q['yaw']); c,s_=math.cos(a),math.sin(a); L,_,D=q['size']; L=L/2+grow; D=D/2+grow; return [(q['c'][0]+u*c+v*s_,q['c'][2]-u*s_+v*c) for u,v in ((-L,-D),(L,-D),(L,D),(-L,D))]
+def _shared(q,o,grow=0.):
+    """the part of q's plan that lies inside o's, in q's own directions: u0,u1,v0,v1 and its area"""
+    a=math.radians(q['yaw']); c,s_=math.cos(a),math.sin(a); pts=[((x-q['c'][0])*c-(z-q['c'][2])*s_,(x-q['c'][0])*s_+(z-q['c'][2])*c) for x,z in _corners(o,grow)]
+    for ax,sg,lim in ((0,1,q['size'][0]/2),(0,-1,q['size'][0]/2),(1,1,q['size'][2]/2),(1,-1,q['size'][2]/2)):
+        out=[]
+        for p,r in zip(pts,pts[1:]+pts[:1]):
+            dp,dr=lim-sg*p[ax],lim-sg*r[ax]
+            if dp>=0: out.append(p)
+            if dp*dr<0: t=dp/(dp-dr); out.append((p[0]+(r[0]-p[0])*t,p[1]+(r[1]-p[1])*t))
+        pts=out
+        if len(pts)<3: return None
+    A=abs(sum(p[0]*r[1]-r[0]*p[1] for p,r in zip(pts,pts[1:]+pts[:1])))/2; return min(p[0] for p in pts),max(p[0] for p in pts),min(p[1] for p in pts),max(p[1] for p in pts),A
+FLAT_=('slab','foundation')
+def make_room():
+    """no two things may stand in one place. Where a piece of mine reaches into somebody else's, or a street or footing of mine into a house of mine, the one that carries less is cut back 20 cm clear of the other, on the side where that costs least. What cannot be cut back is named"""
+    box=lambda q: not (q.get('ends3') or q.get('ends') or q.get('arch') or q['kind'] in ('raker','truss','flight','arch','stair','bridge')); own=lambda q:q.get('own')=='upper'; top=lambda i:'.'.join(i.split('.')[:2]) if i.startswith('u.') else i
+    A=[q for q in P if box(q)]; C=np.array([q['c'] for q in A]); H=np.array([q['size'] for q in A])/2; R_=np.hypot(H[:,0],H[:,2]); on_=collections.defaultdict(list); n=collections.Counter(); left=[]; gone=set()
+    for q in P:
+        for k in ('on','pin','fix'):
+            for b in q.get(k) or (): on_[b].append(q['id'])
+    street=lambda q:q['id'].rstrip('0123456789') in LANE_NAMES
+    for i,q in enumerate(A):
+        if not own(q): continue
+        c=np.array(q['c']); h=np.array(q['size'])/2; near=np.flatnonzero((np.hypot(C[:,0]-c[0],C[:,2]-c[2])<R_+math.hypot(h[0],h[2]))&(abs(C[:,1]-c[1])<H[:,1]+h[1]-.03))
+        for j in near:
+            o=A[j]
+            if j==i or o['id'] in gone or q['id'] in gone or o['id'] in (q.get('on') or ()) or q['id'] in (o.get('on') or ()): continue
+            if own(o) and (top(o['id'])==top(q['id']) or not (q['kind']=='slab' and street(q) and not street(o))): continue      # among my own only the street slabs give way here
+            if not own(o) and o['id'] in list(q.get('fix') or ())+list(q.get('pin') or ()): continue
+            z=_shared(q,o)
+            if z is None or z[4]<.03 or min(z[1]-z[0],z[3]-z[2])<.05: continue
+            u0,u1,v0,v1,_=z; L,_,D=q['size']; g=.2; cuts=sorted(((min(L,max(0,b-a))*min(D,max(0,e-d)),a,b,d,e) for a,b,d,e in ((-L/2,u0-g,-D/2,D/2),(u1+g,L/2,-D/2,D/2),(-L/2,L/2,-D/2,v0-g),(-L/2,L/2,v1+g,D/2))),reverse=True); S_,a,b,d,e=cuts[0]
+            if q['kind'] in FLAT_ and S_>.45*L*D and min(b-a,e-d)>1.:
+                w=math.radians(q['yaw']); u,v=(a+b)/2,(d+e)/2; q['c']=type(q['c'])((q['c'][0]+u*math.cos(w)+v*math.sin(w),q['c'][1],q['c'][2]-u*math.sin(w)+v*math.cos(w))); q['size']=type(q['size'])((b-a,q['size'][1],e-d)); C[i]=q['c']; H[i]=np.array(q['size'])/2; n['cut back']+=1
+            elif not on_[q['id']] and street(q): gone.add(q['id']); n['street slab left out']+=1
+            else: left.append((q['id'],o['id'],round(z[4],1),round(min(z[1]-z[0],z[3]-z[2]),2)))
+    P[:]=[q for q in P if q['id'] not in gone]; [IX.pop(i,None) for i in gone]
+    print('made room',dict(n),'still in one place',len(left)); [print('   IN ONE PLACE',*t) for t in sorted(left,key=lambda t:-t[2])[:40]]
+def gaps():
+    """two buildings of mine that touch and do not name each other as what they stand on, are bolted to or hang from, have a gap between them: neither may live on the other by accident. Bolts and props never hold on to a neighbour's rock"""
+    A=[q for q in P if q.get('own')=='upper' and not (q.get('ends3') or q.get('ends') or q.get('arch') or q['kind'] in ('raker','truss','flight','arch'))]; C=np.array([q['c'] for q in A]); H=np.array([q['size'] for q in A])/2; R_=np.hypot(H[:,0],H[:,2]); top=lambda i:'.'.join(i.split('.')[:2]); n=0
+    said=lambda q,i:any(b==i or b[-1]=='*' and i.startswith(b[:-1]) for k in ('on','pin','fix','lean','clear') for b in q.get(k) or ())
+    for i,q in enumerate(A):
+        for j in np.flatnonzero((np.hypot(C[:,0]-C[i,0],C[:,2]-C[i,2])<R_+R_[i]+.2)&(abs(C[:,1]-C[i,1])<H[:,1]+H[i,1]+.12)):
+            o=A[j]
+            if j<=i or top(q['id'])==top(o['id']) or q.get('g')==o.get('g') or said(q,o['id']) or said(o,q['id']) or _shared(q,o,.12) is None: continue
+            q['clear']=list(q.get('clear') or ())+[o['id']]; n+=1
+    for q in P:
+        if q.get('own')=='upper' and q['kind']=='raker': q['clear']=list(q.get('clear') or ())+['bolt.*']
+    print('gaps between neighbours',n)
 def rock_bolts():
     """a piece marked cliff=(wall, s) is bolted to the rock behind it: the block of rock, from where the real cliff is there over the piece's whole width, 4 m deep and no higher than the piece. No rock in reach: no bolt"""
     n=0; bare=[]
@@ -32,4 +84,4 @@ def beach_roof():
         t_=math.radians(yw); h=min(23.,float(max(height(np.array([q['c'][0]+v*math.cos(t_) for v in (-16,0,16)]),np.array([q['c'][2]-v*math.sin(t_) for v in (-16,0,16)]))[0]))-top)
         for m in fill: t=(m+.5)/12; o.append(dict(id=f'{id}.over{m}',group=f'{id}.over{m}',kind='wall',mat='rc',mid=[ax+(bx-ax)*t,top+2.,az+(bz-az)*t],size=[l/12*.97,4.,W*.97],yaw=yw,weight=26.*h/4,cell=[9,99,99]))      # loose rock presses evenly, it is no stiff beam: lumps side by side, each on its own column of fill, 4 m tall and as heavy as the whole height
         q['raw'],q['rawj']=o,J
-rock_bolts(); beach_roof()
+make_room(); gaps(); rock_bolts(); beach_roof()
