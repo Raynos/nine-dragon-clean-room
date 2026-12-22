@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:50:38.976796+00:00",
+  "updated": "2026-12-22T11:59:17.943112+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12422,10 +12422,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-wash-lower-city-rose-laundry-fascia-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.acrylic-clinic-sign",
@@ -16353,10 +16356,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-dock-iron-tide-freight-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.lotus-cafe",
@@ -19010,10 +19016,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.medallion-retaining-wall-with-openings",
@@ -19391,10 +19400,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.hollow-salvage-pipes",
@@ -19426,10 +19438,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-kiln-ash-scatter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest"
+      ]
     },
     {
       "id": "pile-forest.warning-board",
@@ -20001,10 +20016,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-moss-shift-gear-shelving-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "barracks-residential.towel-rack",
@@ -20036,10 +20054,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bay34-visor-residence-wash-console-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "barracks-residential.desk",
@@ -20052,10 +20073,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-blue-stitch-residential-desk-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential"
+      ]
     },
     {
       "id": "barracks-residential.uniform-wall-hooks",
@@ -20524,10 +20548,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-opera-black-lotus-three-heritage-plaques",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.costume-shop-shell",
@@ -30956,6 +30983,188 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lower City • Peony Wash laundry fascia",
+      "desc": "Exact original rose laundry wall sign remaster: warm rose and aquamarine glass tubes, a stepped Art Deco pressed-metal rim, authentic wall contact offsets and original baked bilingual graphic. Real wall pads, open standoff space, return housing and labeled comparison against authentic archive bytes. Three verified runtime tiers plus deterministic editable source. Store exterior, wall and lamp in pictures are proof-only. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-wash-lower-city-rose-laundry-fascia-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-2.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-3.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-4.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-5.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-6.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-7.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-8.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-9.webp",
+        "previews/ultra-peony-wash-lower-city-rose-laundry-fascia-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Hanging Wall • Highwater Turn 17 balcony transition",
+      "desc": "Exact original P1 asymmetric railing transition rebuilt as a detailed cast balcony: jade low side and split front guards, tall oxide openwork, real paired wall brackets and planter, and genuine clear foreground passage. Three verified art detail tiers, editable metric source and matched native WebGL against independent archive replay. Art only, no placement or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-2.webp",
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-3.webp",
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-4.webp",
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-5.webp",
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-6.webp",
+        "previews/ultra-hanging-wall-highwater-turn-17-cage-rail-transition-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Moss Shift • Visor Barracks Gear Shelving",
+      "desc": "Original-fit steel shelving and six cedar crates with real grip cavities, pressed stock tags, separate lids and visibly folded three fabric stacks. Three compact static verified GLBs with editable source, archived-model comparison and four distinct ground-level native WebGL angles.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-moss-shift-gear-shelving-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-moss-shift-gear-shelving-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-moss-shift-gear-shelving-v2-2.webp",
+        "previews/ultra-visor-barracks-moss-shift-gear-shelving-v2-3.webp",
+        "previews/ultra-visor-barracks-moss-shift-gear-shelving-v2-4.webp",
+        "previews/ultra-visor-barracks-moss-shift-gear-shelving-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Black Lotus • Moon Opera No. 82 three heritage identity plaques",
+      "desc": "Standalone exact P1 Black Lotus title and section markers. Original bilingual lettering completely repainted, black lacquered wood stays shallow with raised patinated brass curlwork, enamel inlay, studs and separate rear mounts. All three plaques match the exact archive original fit; matched native proof shows the existing opera wardrobe display. Static art only; no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-opera-black-lotus-three-heritage-plaques",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-2.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-3.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-4.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-5.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-6.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-7.webp",
+        "previews/ultra-moon-opera-black-lotus-three-heritage-plaques-8.webp"
+      ]
+    },
+    {
+      "name": "Blue Stitch • Visor residential writing desk",
+      "desc": "P1 Visor Barracks residential furniture: warm maple, blue-gray enamel, three recessed drawer faces, worn steel edging, and hand-authored study materials. Exact original mount and before/after inside the archived room replay; three verified runtime LODs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visor-barracks-blue-stitch-residential-desk-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/visor-barracks-blue-stitch-residential-desk-v2-1.webp",
+      "morePreviews": [
+        "previews/visor-barracks-blue-stitch-residential-desk-v2-2.webp",
+        "previews/visor-barracks-blue-stitch-residential-desk-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Visor residence • Bay 34 wash console",
+      "desc": "Exact original civilian wash-counter furniture: fit marine-green pressed enamel doors, ivory porcelain well with physical strainer openings, joined metal fixtures and separately mounted silver mirror proxy. Three validated runtime geometries, editable deterministic source, and ten native WebGL photographs including identical same-camera archived source replay. Tile stage and ruler excluded; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bay34-visor-residence-wash-console-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bay34-visor-residence-wash-console-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bay34-visor-residence-wash-console-v2-2.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-3.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-4.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-5.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-6.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-7.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-8.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-9.webp",
+        "previews/ultra-bay34-visor-residence-wash-console-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Iron Tide • East Dock Freight",
+      "desc": "Original-fit dock office freight plaque with bilingual salt-worn enamel, molded brass and iron edges, real screw heads and a separate raised dock inventory tag. Three compact validated GLBs, editable source, exact archived original side by side and four sharp native Three.js angles.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-dock-iron-tide-freight-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-east-dock-iron-tide-freight-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-east-dock-iron-tide-freight-sign-v2-2.webp",
+        "previews/ultra-east-dock-iron-tide-freight-sign-v2-3.webp",
+        "previews/ultra-east-dock-iron-tide-freight-sign-v2-4.webp",
+        "previews/ultra-east-dock-iron-tide-freight-sign-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Pile Forest • Blue Remnant 06 salvaged plank pallet",
+      "desc": "Exact-envelope legacy pallet remaster with six independent reclaimed plank solids, three grounded bearing runners, two seated scraps, worn timber grain, chipped blue paint and an old field inventory stamp. Three verified metric LOD GLBs and editable deterministic source; paired native WebGL against independently source-replayed historic geometry. Art only, no integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-2.webp",
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-3.webp",
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-4.webp",
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-5.webp",
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-6.webp",
+        "previews/ultra-pile-forest-blue-remnant-06-salvaged-plank-pallet-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Kiln Ash Concrete Scatter · Pile Forest",
+      "desc": "Original-fit Pile Forest rubble bed, fractured gray aggregate and burnt clay with bent inert iron, chipped perimeter, mineral grain and fading ochre traces. Three compact validated LODs, editable source, and sharp matched native photos of exact archive asset and staged industrial context. Standalone scenery only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-kiln-ash-scatter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-kiln-ash-scatter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-2.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-3.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-4.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-5.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-6.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-7.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-8.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-9.webp",
+        "previews/ultra-pile-forest-kiln-ash-scatter-v2-10.webp"
+      ]
+    },
     {
       "name": "River Vesper • Black Lotus silk lanterns",
       "desc": "P1 Black Lotus street furnishing: amber crane and river-jade lotus silk cylinders hang from a curved lacquered cedar stand with blackened collars and basalt shoes. Exact signed archive placement envelope; three verified runtime LODs and matching in-engine comparisons.",
