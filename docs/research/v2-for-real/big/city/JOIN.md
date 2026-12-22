@@ -1509,11 +1509,11 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | high bridge W | 97% on its shoe high.W.shoe1.-1, small | bridges, 796301fd |
 | | blocks, the Gauge as one solid block | |
 | arch to gauge, | halls on a bending span: nothing falls | bridges; the new |
-| gauge E-102 | when it is cut every 3 m or finer, 96% and | arch to gauge |
-| | 94% used. In blocks of 5.6 to 6 m they fell | isn't on main |
-| | in 6 of 8 and 1 of 4 cuts, because one foot | yet: 992822e3 |
-| | then takes all the bending. If the whole | stood in its own |
-| | city's storm cuts coarser than 3 m and they | cuts only |
+| gauge E-102 | when it is cut every 3 m or finer, 96% and | arch to gauge is |
+| | 94% used. In blocks of 5.6 to 6 m they fell | b9d712b2: 0 of |
+| | in 6 of 8 and 1 of 4 cuts, because one foot | 10,614 with the |
+| | then takes all the bending. If the whole | Gauge |
+| | city's storm cuts coarser than 3 m and they | |
 | | fall, that is a fall until a finer run of | |
 | | the same storm shows otherwise | |
 | railway, span 1 | 96% on its shoe line.shoeW2.1.1 | bridges, 77b3cb67 |
