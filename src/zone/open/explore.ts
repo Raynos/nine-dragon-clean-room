@@ -5,9 +5,11 @@ import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from
 import type { Lens, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
-import { layLuggage } from '../../look/catalogue/luggage';
+import { FINDS, type FindsName } from '../../look/catalogue/finds';
+import { layLuggage, type LuggageName } from '../../look/catalogue/luggage';
 import type { Mark } from '../../mmo/state';
 import { nameOf, type Hidden, type View } from '../finds';
+import { Laid, awayOf } from '../laid';
 import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
 
@@ -60,8 +62,11 @@ export default {
     const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
     const all = hidden.map((h) => ({ h, ...spot('find', h) })), posts = views.map((v) => ({ v, ...spot('view', v) }));
     // (what is opened stands there still, without its light. A thing lies a hand's breadth beyond the mark, for that is where he stands)
-    const lie = (p: { at: Vec; facing: number }): Vec => ({ x: p.at.x - Math.sin(p.facing) * BOX, y: p.at.y - 0.02, z: p.at.z - Math.cos(p.facing) * BOX }), lies = all.map(lie);
-    const { mesh } = await layLuggage(all.map(({ h, facing }, i) => ({ name: h.look, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z], turn: facing * 180 / Math.PI }))); game.scene.add(mesh);
+    const ofFinds = (look: string): look is FindsName => look in FINDS, lies = all.map(({ h, at, facing }): Vec => { const d = ofFinds(h.look) ? awayOf(h.look, BOX) : BOX; return { x: at.x - Math.sin(facing) * d, y: at.y - 0.02, z: at.z - Math.cos(facing) * d }; });
+    const [bags, laid] = await Promise.all([
+      layLuggage(all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [] : [{ name: h.look as LuggageName, paint: h.paint, at: [lies[i]!.x, lies[i]!.y, lies[i]!.z] as const, turn: facing * 180 / Math.PI }])),
+      Laid.of(o.fight.phys, all.flatMap(({ h, facing }, i) => ofFinds(h.look) ? [{ id: h.id, look: h.look, at: lies[i]!, facing }] : []), posts.map(({ v, at }) => ({ at, out: (v.from + v.to) / 2 })), (id) => has('find', id)).catch((e: unknown) => { console.warn(`${place} has no chests and telescopes:`, e); return null; }),
+    ]), { mesh } = bags; if (bags.triangles) game.scene.add(mesh); if (laid) game.scene.add(laid.group);
     const lights = new Lights([...lies, ...posts.map((p) => p.at)], (i) => i >= all.length); game.scene.add(lights.group);
     // the street is his by now, and so is the umbrella
     game.hero.umbrella = true;
@@ -84,7 +89,7 @@ export default {
     };
     const keeps = (what: 'view' | 'find', id: string): boolean => { if (has(what, id)) return false; finds.push(nameOf(place, what, id)); o.soon(); return true; };
     const opens = (h: Hidden, at: Vec): void => {
-      if (!keeps('find', h.id)) return; game.sound('chest_open', at); const level = haul.level, { holds } = h; mmo.note({ type: 'found', name: o.ground.name, word: 'Hidden thing', ...count('find') });
+      if (!keeps('find', h.id)) return; laid?.lays(); game.sound('chest_open', at); const level = haul.level, { holds } = h; mmo.note({ type: 'found', name: o.ground.name, word: 'Hidden thing', ...count('find') });
       const pay = { xp: errand('job', level).xp, coins: 'pockets' in holds ? pocket(foePay('common', level, level).coins * holds.pockets, rng) : 0 }; visit.earner.take(pay); haul.gives(pay, 'Hidden thing');
       if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
     };
@@ -94,6 +99,6 @@ export default {
       });
     };
     tells();
-    return { draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
+    return { tick: (dt) => laid?.tick(dt), draw: (dt) => lights.draw(dt, game.camera), end() { lights.end(); laid?.end(); mesh.removeFromParent(); mesh.geometry.dispose(); mmo.pin('explore', []); if (mmo.area?.id === place) mmo.area = null; } };
   },
 } satisfies Part;

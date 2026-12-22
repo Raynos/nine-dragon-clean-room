@@ -13,13 +13,13 @@ export const finds: Finds = {
   ],
   hidden: [
     // seen from the railing, and a jump or two stairs down to it
-    { id: 'net', look: 'chest', paint: 'red', ...on(4.4, DOWN - .05, 114.6, 0), holds: { base: 'step-boots', grade: 1 } },
+    { id: 'net', look: 'red-chest', ...on(4.4, DOWN - .05, 114.6, 0), holds: { base: 'step-boots', grade: 1 } },
     // under the upper stair, and in the far corner of each gallery
-    { id: 'gallery', look: 'suitcase', paint: 'brown', ...on(10.35, UP, 123.3, 45), holds: { pockets: 5 } }, { id: 'low-corner', look: 'pipa-case', ...on(-8.3, DOWN, 104.75, 225), holds: { pockets: 7 } },
-    // behind the temple, on the lookout before the gate, and between the tea house and the wall
-    { id: 'temple', look: 'bundle', paint: 'red', ...on(-2.4, FLOOR, 142.3, 180), holds: { pockets: 4 } }, { id: 'lookout', look: 'cane-case', ...on(-9.2, 248.95, 74.1, 180), holds: { pockets: 4 } }, { id: 'tea-house', look: 'shoulder-bag', paint: 'oxblood', ...on(-18.3, FLOOR, 97.1, 0), holds: { base: 'reed-hat', grade: 1 } },
+    { id: 'gallery', look: 'keepsake-box', ...on(10.35, UP, 123.3, 45), holds: { pockets: 5 } }, { id: 'low-corner', look: 'pipa-case', ...on(-8.3, DOWN, 104.75, 225), holds: { pockets: 7 } },
+    // behind the temple before its shrine (art.ts), on the lookout before the gate, and between the tea house and the wall
+    { id: 'temple', look: 'bundle', paint: 'red', ...on(-2.4, FLOOR, 142.95, 0), holds: { pockets: 4 } }, { id: 'lookout', look: 'cane-case', ...on(-9.2, 248.95, 74.1, 180), holds: { pockets: 4 } }, { id: 'tea-house', look: 'shoulder-bag', paint: 'oxblood', ...on(-18.3, FLOOR, 97.1, 0), holds: { base: 'reed-hat', grade: 1 } },
     // on the roofs, by his line (hooks.ts): the tea house and the corner house from the deck, the others from roof to roof
-    { id: 'tea-roof', look: 'parcels', ...on(-17.2, HOUSES.tea![4], 94.4, 270), holds: { pockets: 6 } }, { id: 'corner-roof', look: 'valise', paint: 'green', ...on(19.2, HOUSES.corner![4], 100.6, 45), holds: { pockets: 8 } }, { id: 'behind-chimney', look: 'satchel', ...on(-27.5, HOUSES.w3![4], 112.6, 315), holds: { pockets: 9 } },
-    { id: 'pigeon-roof', look: 'kitbag', paint: 'olive', ...on(-20, HOUSES.w6![4], 141.9, 45), holds: { base: 'plate-coat', grade: 2 } }, { id: 'stair-house', look: 'suitcase', paint: 'brown', ...on(29.5, HOUSES.e3![4], 105.5, 135), holds: { base: 'opera-hat', grade: 2 } }, { id: 'east-tower', look: 'chest', ...on(29.4, HOUSES.e4![4], 122.5, 45), holds: { base: 'roof-boots', grade: 2 } },
+    { id: 'tea-roof', look: 'parcel-stack', ...on(-17.2, HOUSES.tea![4], 94.4, 270), holds: { pockets: 6 } }, { id: 'corner-roof', look: 'valise', paint: 'green', ...on(19.2, HOUSES.corner![4], 100.6, 45), holds: { pockets: 8 } }, { id: 'behind-chimney', look: 'satchel', ...on(-27.5, HOUSES.w3![4], 112.6, 315), holds: { pockets: 9 } },
+    { id: 'pigeon-roof', look: 'kitbag', paint: 'olive', ...on(-20, HOUSES.w6![4], 141.9, 45), holds: { base: 'plate-coat', grade: 2 } }, { id: 'stair-house', look: 'suitcase', paint: 'brown', ...on(29.5, HOUSES.e3![4], 105.5, 135), holds: { base: 'opera-hat', grade: 2 } }, { id: 'east-tower', look: 'iron-chest', ...on(29.4, HOUSES.e4![4], 122.5, 45), holds: { base: 'roof-boots', grade: 2 } },
   ],
 };

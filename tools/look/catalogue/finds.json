@@ -5,7 +5,7 @@
   {"name": "keepsake-box", "pack": "ultra-camellia-letter-chest-v3", "file": "models__camellia-letter-chest-mid.glb", "triangles": [2200], "most": 256, "sharp": "lid|cloth"},
   {"name": "red-chest", "pack": "ultra-peony-house-wardrobe-chest-v2", "file": "models__peony-house-chest-mid.glb", "triangles": [2600], "most": 256, "words": {"House enamel": [{"clear": [0.16, 0.22, 0.84, 0.88], "like": [0.4, 0.12, 0.6, 0.2]}]}},
   {"name": "long-crate", "pack": "petrel-cargo-chest-braced-long-case", "file": "models__petrel-cargo-chest.mid.glb", "triangles": [2600], "most": 256},
-  {"name": "parcels", "pack": "ultra-three-courier-parcels-v2", "file": "models__three-courier-parcels-mid.glb", "triangles": [1200], "most": 192, "sharp": "label"},
+  {"name": "parcel-stack", "pack": "ultra-three-courier-parcels-v2", "file": "models__three-courier-parcels-mid.glb", "triangles": [1200], "most": 192, "sharp": "label"},
   {"name": "telescope", "pack": "ultra-azurewatch-public-overlook-telescope-v2", "file": "models__azurewatch-telescope.mid.glb", "triangles": [3400], "most": 128, "turn": [{"from": [130, 215], "to": 16, "sat": 0.35, "val": 0.6}]},
   {"name": "street-shrine", "pack": "ultra-temple-street-bell-of-first-rain-v2", "file": "models__first-rain-mid.glb", "triangles": [9000], "most": 256},
   {"name": "offering", "pack": "ultra-temple-street-four-blessings-offering-v2", "file": "models__four-blessings-offering-mid.glb", "triangles": [1800], "most": 128},
