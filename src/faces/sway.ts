@@ -98,6 +98,8 @@ export class Sway {
     this.plait = chains.map((c) => { const tip = c.rest[c.rest.length - 1]; return !!back && Math.abs(tip.x) < .04 && tip.z < -.15; });
     this.now = chains.map((c) => c.rest.map((p) => p.clone())); this.was = chains.map((c) => c.rest.map((p) => p.clone()));
   }
+  /** where the joints of every chain are, in the body's space */
+  places(): readonly (readonly THREE.Vector3[])[] { return this.now; }
   /** let everything hang still where the head now is */
   settle(head: THREE.Matrix4): void {
     this.chains.forEach((c, k) => c.rest.forEach((p, i) => { this.now[k][i].copy(p).applyMatrix4(head); this.was[k][i].copy(this.now[k][i]); }));
@@ -111,7 +113,7 @@ export class Sway {
   private one(head: THREE.Matrix4, keep: number): void {
     const want = new THREE.Vector3(), d = new THREE.Vector3();
     this.chains.forEach((c, k) => {
-      const now = this.now[k], was = this.was[k], n = now.length;
+      const now = this.now[k], was = this.was[k], n = now.length, nape = !!this.back && c.front !== undefined && c.rest[0].z < -.09; // (a braid that comes forward from the nape goes round the collar first)
       now[0].copy(c.rest[0]).applyMatrix4(head); was[0].copy(now[0]);
       for (let i = 1; i < n; i++) {
         d.copy(now[i]).sub(was[i]).multiplyScalar(keep); was[i].copy(now[i]);
@@ -122,7 +124,7 @@ export class Sway {
       for (let r = 0; r < 5; r++) for (let i = 1; i < n; i++) {
         const long = c.rest[i].distanceTo(c.rest[i - 1]);
         now[i].sub(now[i - 1]).setLength(long).add(now[i - 1]);
-        if (this.chest && c.front !== undefined && i >= c.front ? this.chest.push(now[i], c.fat[i]) : this.plait[k] ? this.back!.push(now[i], c.fat[i]) : this.ground?.lift(now[i], c.fat[i])) was[i].lerp(now[i], .12); // it drags on the cloth
+        if (this.chest && c.front !== undefined && i >= c.front ? this.chest.push(now[i], c.fat[i]) : this.plait[k] ? this.back!.push(now[i], c.fat[i]) : (nape && i < 3 && this.back!.push(now[i], c.fat[i])) || this.ground?.lift(now[i], c.fat[i])) was[i].lerp(now[i], .12); // it drags on the cloth
       }
     });
   }

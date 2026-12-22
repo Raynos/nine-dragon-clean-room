@@ -237,8 +237,10 @@ export function boots(W: Wardrobe) {
 /** Belt line, the height the coat is tied at. */
 export const beltY = (B: Body) => B.waistY - 0.02 * B.s;
 
-/** The coat body's cut at height y: trunk plus ease, squared off at the shoulder. */
-export function coatRing(B: Body, y: number, extra = 0): Ring {
+/** how high over the joint the coat's shoulder is rounded off (m, for somebody of 1.75 m) */ const YOKE = 0.042;
+/** The coat body's cut at height y: trunk plus ease, squared off at the shoulder. `round`: the shoulder goes over the joint and down round the
+ *  arm, and the sleeve comes out from under it, as in every coat but the courier's */
+export function coatRing(B: Body, y: number, extra = 0, round = 0): Ring {
   const M = B.rig.m, s = B.s, yb = beltY(B);
   const armpit = M.hipsY + 0.9 * (M.shY - M.hipsY), shTop = M.shY + 0.03 * s, neckTop = M.neckY + 0.03 * s;
   const yy = Math.min(y, shTop), t = B.torso(yy);
@@ -247,11 +249,17 @@ export function coatRing(B: Body, y: number, extra = 0): Ring {
   const k = ss(armpit - 0.03 * s, shTop, yy);
   // the shoulder itself is the sleeve's rounded head, so the body stops short of it and is not squared off
   w = lerp(w, M.sw + 0.016 * s + extra, k); n = lerp(n, 2.5, k);
+  // (lower down it goes in under the sleeve. Only the ring's sides reach out: a wider ring would change the chest and the shoulder blades too, and make a ledge there)
+  let wing = 0;
+  if (round) {
+    w -= 0.012 * s * k; const d = yy - M.shY, arm = B.limbRadius('arm', 0) + 0.011 * s, high = Math.max(YOKE * s, 0.66 * arm);
+    wing = Math.max(0, M.sw + arm * Math.sqrt(1 - Math.max(0, d / high) ** 2) + extra - w) * ss(-0.06 * s, 0.004 * s, d);
+  }
   if (y > shTop) {
     const u = Math.pow(clamp((y - shTop) / (neckTop - shTop), 0, 1), 0.85);
-    w = lerp(w, 0.078 * s + extra, u); f = lerp(f, 0.07 * s + extra, u); b = lerp(b, 0.074 * s + extra, u); n = lerp(n, 2, u); cz = lerp(cz, -0.02 * s, u);
+    w = lerp(w, 0.078 * s + extra, u); f = lerp(f, 0.07 * s + extra, u); b = lerp(b, 0.074 * s + extra, u); n = lerp(n, 2, u); cz = lerp(cz, -0.02 * s, u); wing *= 1 - u;
   }
-  return { c: new Vector3(0, y, cz), q: ID_Q, rx: w, rz: f, rzb: b, n, v: y, s: y };
+  return { c: new Vector3(0, y, cz), q: ID_Q, wing, rx: w, rz: f, rzb: b, n, v: y, s: y };
 }
 
 /** The middle of the seam: high at the nape and low under the chin (TILT), so that the shoulders rise to the neck and little of it
@@ -265,9 +273,9 @@ const TILT = 0.24, SNUG = 0.93, X = new Vector3(1, 0, 0);
 
 export function dressRing(W: Wardrobe, y: number, extra = 0): Ring {
   const { B } = W, s = B.s, sh = B.rig.m.shY + 0.03 * s;
-  if (y <= sh || W.out.scarf || W.courier) return coatRing(B, y, extra);
+  if (y <= sh || W.out.scarf || W.courier) return coatRing(B, y, extra, W.courier ? 0 : 1);
   const top = B.rig.m.neckY + 0.03 * s;
-  const ring = coatRing(B, lerp(sh, top, Math.min(1, (y - sh) / (neckLine(W) - sh))), extra);
+  const ring = coatRing(B, lerp(sh, top, Math.min(1, (y - sh) / (neckLine(W) - sh))), extra, 1);
   const up = ss(sh, neckLine(W), y), snug = lerp(1, SNUG, up);
   ring.c.y = y; ring.rx *= snug; ring.rz *= snug; ring.rzb! *= snug;
   ring.q = new Quaternion().setFromAxisAngle(X, TILT * up);
@@ -291,6 +299,7 @@ export function coatUpper(W: Wardrobe) {
   const n1 = Math.round(16 * B.q), n2 = W.courier ? 3 : Math.round(7 * B.q);
   for (let i = 0; i <= n1; i++) ys.push(lerp(yb - 0.05 * s, shTop, i / n1));
   for (let i = 1; i <= n2; i++) ys.push(lerp(shTop, neckTop, i / n2));
+  if (!W.courier && B.q >= 0.25) { for (const d of [-0.045, -0.02, 0, 0.013, 0.023]) ys.push(M.shY + d * s); ys.sort((a, b) => a - b); }
   const rings = ys.map((y) => dressRing(W, y, W.courier ? -.022 * s * ss(shTop, neckTop, y) : 0));
   // a stand collar with a turned edge
   const band = (dy: number, dr: number) => {
@@ -369,15 +378,21 @@ export function coatUpper(W: Wardrobe) {
   g.smooth(m1);
 }
 
+export const FULL = 0.1;
+/** a sleeve's head is round from over the joint down to where it is as wide as the sleeve, and has these rings: all in shares of the upper arm */
+const CROWN = -0.058, HEAD = [-0.0575, -0.05, -0.034, -0.008, 0.028, 0.065];
+export const sleeveHead = (B: Body, sd: Side, grow: number): Ring[] => HEAD.map((t) => { const r = B.limbRing('arm', sd, t, grow), k = Math.sqrt(1 - ((FULL - t) / (FULL - CROWN)) ** 2); r.rx *= k; r.rz *= k; return r; });
 export function sleeves(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
     // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
-    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
+    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], ...(W.courier ? [[0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034]] as const : [[0.1, 0.013], [0.4, 0.015], [0.85, 0.019], [1.05, 0.023], [end - 0.22, 0.029], [end - 0.08, 0.026]] as const), [end, 0.012]], t) * s * (t > 0 ? lerp(1, c.wide ?? 1, Math.min(1, t / 0.2)) : 1);
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
-    const sts = [-0.1, -0.07, ...stations(-0.03, end, Math.round(14 * B.q))];
-    const rings = sts.map((t) => B.limbRing('arm', sd, t, grow(t)));
+    // (a dome, whose outline goes on where the coat's shoulder ends)
+    const dome = W.courier ? [] : sleeveHead(B, sd, 0.013 * s);
+    const sts = [...(W.courier ? [-0.1, -0.07] : []), ...stations(W.courier ? -0.03 : FULL, end, Math.round(14 * B.q))];
+    const rings = [...dome, ...sts.map((t) => B.limbRing('arm', sd, t, grow(t)))];
     // the cuff turns in
     rings.push({ ...B.limbRing('arm', sd, end, 0.006 * s), s: end }, { ...B.limbRing('arm', sd, end - 0.05, 0.006 * s), s: end - 0.05 });
     const last = rings.length - 2;

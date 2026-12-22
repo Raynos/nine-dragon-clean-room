@@ -4,7 +4,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { BODY_TINT, buildLimb, buildTorso } from '../hero/body';
 import { MAT, Skin, type Ring } from '../hero/geo';
-import { beltY, dressRing, neckLine, type Wardrobe } from '../hero/garments';
+import { beltY, dressRing, FULL, neckLine, sleeveHead, type Wardrobe } from '../hero/garments';
 import { strip } from './her';
 
 type RGB = readonly [number, number, number];
@@ -158,9 +158,9 @@ function straightLegs(W: Wardrobe, own: number, end: number, cloth: RGB): void {
 function sleeve(W: Wardrobe, end: number, wide: number, print: number, own: number): void {
   const { B, gear: g } = W, s = B.s, c = W.out.coat.col;
   for (const side of ['L', 'R'] as const) {
-    const m = g.mark(), rings: Ring[] = [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.003]].map(([t, grow]) => ({ ...B.limbRing('arm', side, t, grow * s), s: t }));
+    const m = g.mark(), rings: Ring[] = sleeveHead(B, side, 0.006 * s);
     const rows = end > 1 ? 20 : 12;
-    for (let i = 1; i <= rows; i++) { const t = mix(-0.03, end, i / rows); rings.push({ ...B.limbRing('arm', side, t, mix(0.005, wide, ss(-0.05, Math.min(end, 0.8), t)) * s), s: t }); }
+    for (let i = 1; i <= rows; i++) { const t = mix(FULL - 0.03, end, i / rows); rings.push({ ...B.limbRing('arm', side, t, mix(0.005, wide, ss(-0.05, Math.min(end, 0.8), t)) * s), s: t }); }
     rings.push({ ...B.limbRing('arm', side, end - 0.004, (wide - 0.006) * s), s: end }, { ...B.limbRing('arm', side, end - 0.12, (wide - 0.014) * s), s: end - 0.12 });
     const last = rings.length - 1;
     g.tube(rings, 22, {

@@ -79,7 +79,7 @@ export class Worn {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
     const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + head.file.lips.chin[1] / 1000);
-    const cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
+    const cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
     return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? rig.m.headY + .102 * rig.m.hk - place.y : undefined }), place, !!o.keep);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
@@ -149,12 +149,12 @@ export class Worn {
 export function sits(body: Hero, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
 
 /** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
-function shoulders(body: Hero, place: THREE.Vector3): THREE.Mesh[] {
+export function shoulders(body: Hero, place: THREE.Vector3): THREE.Mesh[] {
   return (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
-    const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [];
+    const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [], top = m.name === 'gear' ? -.045 : -.13; // (a collar stands high at the nape, and hair hangs outside it)
     for (let i = 0; i < from.count; i += 3) {
       const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => p.getY(k) - place.y);
-      if (Math.max(...y) < -.13 && Math.min(...y) > -.62) index.push(...of);
+      if (Math.max(...y) < top && Math.min(...y) > -.62) index.push(...of);
     }
     const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).negate(); return one;
   });

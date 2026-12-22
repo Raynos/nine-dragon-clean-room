@@ -1,0 +1,43 @@
+// Nobody stands on a long neck: the collar is high at the nape and low under the chin, and a finished head sits down on it.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import * as THREE from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { HeadFile } from '../../src/faces/file';
+import { chainsOf, neck } from '../../src/faces/person';
+import { Ground, Sway } from '../../src/faces/sway';
+import { shoulders, sits } from '../../src/faces/worn';
+import type { GangRole } from '../../src/hero/gang';
+import { create } from '../../src/hero/hero';
+import { FONG } from '../../src/one/folk';
+import { FEI, RAIL_KING, SOUP } from '../../src/one/m2/folk';
+import { ROLES } from '../../src/one/m3/folk';
+
+const WHO: [string, GangRole][] = [['fei', FEI], ['rail-king', RAIL_KING], ['fishmonger', SOUP], ['carrier', ROLES.mother], ['watchman', ROLES.big]];
+test.each(WHO)('%s: a short neck over a collar that covers the nape', (name, role) => {
+  const body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: null, hat: null } }), { rig } = body, s = rig.m.H / 1.75, p = new THREE.Vector3();
+  const { eyes, lips } = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/faces/heads', name, 'head.json')).toString()) as HeadFile;
+  let front = -9, nape = -9;
+  for (const mesh of body.meshes as THREE.Mesh[]) {
+    if (mesh.name === 'head' || mesh.name === 'eyeShade') continue; const at = mesh.geometry.attributes.position;
+    for (let i = 0; i < at.count; i++) {
+      p.fromBufferAttribute(at, i); if (p.y < rig.m.shY || Math.hypot(p.x, p.z + 0.02) > 0.12 * s) continue;
+      const round = Math.abs(Math.atan2(p.x, p.z + 0.02)); if (round < 0.45) front = Math.max(front, p.y); else if (round > 2.7) nape = Math.max(nape, p.y);
+    }
+  }
+  const chin = rig.restPos[rig.id.eyeL].y - (eyes[0][1] + eyes[1][1]) / 2000 + lips.chin[1] / 1000, over = (chin - sits(body, chin) - front) / s;
+  expect(nape - front).toBeGreaterThan(0.02 * s);
+  expect(over).toBeGreaterThan(0.01); // (or the jaw goes through the cloth as he nods)
+  expect(over).toBeLessThan(0.034);
+});
+
+test('Mrs Fong\'s plait goes over her collar and forward, not down inside the coat', () => {
+  const body = create(FONG.params, FONG.seed, 'npc', { outfit: { ...FONG.outfit, held: null, hat: null } }), { rig } = body, skull = new THREE.Matrix4();
+  const file = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/faces/heads/mrs-fong/head.json')).toString()) as HeadFile, { eyes, lips } = file;
+  const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(0.5).sub(new THREE.Vector3(0, (eyes[0][1] + eyes[1][1]) / 2000, (eyes[0][2] + eyes[1][2]) / 2000)); place.y -= sits(body, place.y + lips.chin[1] / 1000);
+  const cloth = shoulders(body, place), back = Ground.behind(cloth, 0.006), sway = new Sway(chainsOf(file), Ground.under(cloth, 0.01), back, Ground.before(cloth, 0.01));
+  neck(file, 0, 0, skull); sway.settle(skull); const joints = sway.places()[0];
+  // (what lies behind the cloth is lifted by the field of the back: a joint that is moved much lies inside)
+  for (const i of [1, 2, 3]) { const p = joints[i].clone(); back.push(p, 0.001); expect(p.distanceTo(joints[i]), `joint ${i}`).toBeLessThan(0.004); }
+  expect(joints[joints.length - 1].z).toBeGreaterThan(0.02);
+});

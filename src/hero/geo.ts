@@ -33,6 +33,7 @@ export interface Ring {
   rx: number; rz: number;
   rzb?: number;        // back radius when it differs from the front
   n?: number;          // superellipse power; 2 is an ellipse, higher is boxier
+  wing?: number;       // how far the two sides alone reach out beyond rx, front and back staying as they are
   v: number;           // distance along, metres, for UVs
   s?: number;          // caller's own station value, passed back to callbacks
 }
@@ -90,7 +91,7 @@ export class Geo {
     const s = Math.sin(a), c = Math.cos(a), n = r.n ?? 2, e = 2 / n;
     const sx = Math.sign(s) * Math.pow(Math.abs(s), e), cz = Math.sign(c) * Math.pow(Math.abs(c), e);
     const rz = c >= 0 ? r.rz : r.rzb ?? r.rz;
-    const x = sx * r.rx, z = cz * rz, l = Math.hypot(x, z) || 1, k = 1 + extra / l;
+    const x = sx * (r.rx + (r.wing ?? 0) * sx ** 6), z = cz * rz, l = Math.hypot(x, z) || 1, k = 1 + extra / l;
     return out.set(x * k, 0, z * k).applyQuaternion(r.q).add(r.c);
   }
 
