@@ -44,6 +44,7 @@ export type Note =
 export class Mmo {
   /** who he is by now: written by whoever pays him, from the save (visit.earner) */
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
+  /** the level he fights at here: in an earlier mission lower than his own, and what he can do is that level's. Null: his own */ fights: number | null = null;
   /** where he is, under the round map: 'The gorge line' */ zone: string | null = null;
   marks: readonly Mark[] = []; tasks: readonly Task[] = []; buffs: readonly Buff[] = []; items: readonly Item[] = [];
   /** what he wears, and what is in the bag, the newest first; `room`: how many go in. Written anew only when it changes */
