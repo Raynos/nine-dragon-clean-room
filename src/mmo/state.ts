@@ -41,6 +41,7 @@ export interface Shop {
   id: string; name: string; /** who stands behind it: a name of story/people.json for a face */ keeper?: string; word?: string; stock: readonly Offer[];
   /** false: it did not happen */ buy(id: string): boolean;
   /** what he would get for a thing out of his bag, and the sale. Left out: this shop buys nothing */ worth?(id: number): number; sell?(id: number): boolean;
+  /** it takes scrap too, at so many coins each. Left out: it does not */ scrap?: { each: number; sell(n: number): boolean };
   /** a smith: what the next step of a thing costs and gives (worn or in the bag), null: it can't go further; and doing it */ improve?: { cost(id: number): { coins: number; parts: number; does: string } | null; do(id: number): boolean };
   /** the window has been shut, and `mmo.shop` is null again */ left?(): void;
 }
