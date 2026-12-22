@@ -1,0 +1,94 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.5,
+  "muscle": 0.45,
+  "weight": 0.95,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "middleage_asian_male",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp"
+ ],
+ "skin_file": "middleage_lightskinned_male_diffuse2.png",
+ "views": {
+  "front": [
+   60,
+   0,
+   700,
+   724
+  ],
+  "quarter": [
+   780,
+   0,
+   1400,
+   724
+  ],
+  "side": [
+   1480,
+   0,
+   2172,
+   724
+  ]
+ },
+ "profile": [
+  -112,
+  45
+ ],
+ "marks": {
+  "cornea": [
+   2030,
+   311
+  ],
+  "wing": [
+   2048,
+   415
+  ],
+  "ear top": [
+   1712,
+   308
+  ],
+  "ear low": [
+   1772,
+   480
+  ],
+  "ear back": [
+   1674,
+   356
+  ],
+  "ear front": [
+   1775,
+   405
+  ]
+ },
+ "style": "short",
+ "hairline": 60,
+ "hairs": {
+  "brows": 0.8,
+  "beard": 0.22,
+  "lash": 3.0
+ },
+ "neck": 64,
+ "ease": 14.0,
+ "nearer": {
+  "top": 8,
+  "back": 10,
+  "ears": 0.8
+ },
+ "mirror": "whole",
+ "cards": true,
+ "hair_height": 8,
+ "hair_seed": 64
+}
