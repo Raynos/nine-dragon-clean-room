@@ -97,6 +97,8 @@ export class Physics {
     if (tris) this.addTris(body, tris);
     return body;
   }
+  /** drawn and not solid: only the lens keeps out of it. For what comes and goes with a district; a place's own are in its cells */
+  addVeils(boxes: readonly Veil[]): RAPIER.RigidBody { const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()); this.addBoxes(body, boxes, groups(G_VEIL, 0xffff)); return body; }
   private addTris(body: RAPIER.RigidBody, tris: TriCol) {
     if (!tris.idx.length) return;
     // without the flag a body trips over the edge between two flat triangles

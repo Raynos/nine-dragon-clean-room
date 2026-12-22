@@ -8,6 +8,7 @@ import * as THREE from 'three/webgpu';
 import { lights } from 'three/tsl';
 import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
+import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import { SharedMeshes } from '../../draw/shared';
 import { tilesOf } from '../../draw/tiles';
@@ -27,7 +28,7 @@ import { gateSolid } from './edge';
 import type { Extra, Game } from '../../../pages/one/types';
 
 interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes' }
-export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** none while the city opens */ game(): Game | null }
+export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null }
 
 /** The closed gates of the open part's border, as a look: a steel shutter in its frame across each way. It has one side only, turned to those
  *  who may not go out */
@@ -79,6 +80,7 @@ export class Dress {
     try {
       const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], group = await this.make(looks, slowly, own, moves), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
+      if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));
       this.city.scene.add(group); this.all.set(card.id, { card, looks, group, body, own, moves }); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); } finally { this.busy = false; }
   }

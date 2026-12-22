@@ -8,6 +8,7 @@
 import type * as THREE from 'three/webgpu';
 import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import type { Veil } from '../../core/physics';
 import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
@@ -34,6 +35,7 @@ export interface Asked { readonly phone: boolean;
    *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
+  /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;

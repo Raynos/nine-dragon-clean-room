@@ -42,7 +42,7 @@ const rails = (from: number, to: number): Front[] => { const out: Front[] = [], 
 
 export const PLAN: StreetPlan = {
   id: 'west-market-1', seed: 2207, bare: true,
-  way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line),
+  way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line), yard: -YARD.back,
   fronts: [
     { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['tea', 'herbs'] },
     { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['noodles', 'hardware', 'roast', 'tailor'] },

@@ -35,6 +35,8 @@ export class Green {
   leaves = 0;
   get triangles(): number { return this.index.length / 3; }
   get points(): number { return this.p.length / 3; }
+  /** as Shape.each */
+  each(f: (a: V3, b: V3, c: V3) => void): void { const { p, index } = this, at = (i: number): V3 => [p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!]; for (let i = 0; i < index.length; i += 3) f(at(index[i]!), at(index[i + 1]!), at(index[i + 2]!)); }
 
   /** as Shape.at: `turn` in degrees about the upright, then `lean` */
   at(where: V3, turn: number, draw: () => void, lean?: THREE.Quaternion): void {

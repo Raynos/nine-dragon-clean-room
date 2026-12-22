@@ -57,7 +57,7 @@ export interface Front {
   sells?: readonly Trade[];
 }
 export interface BridgeOver { id: string; from: V3; to: V3; wide: number; roof?: boolean }
-export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean; /** nobody lives there any more: no lamp, no window and no sign is lit, but what is put there by hand */ dead?: boolean; /** it is seen by day: wall lamps are out, few windows are lit, and every other shop has its light on */ day?: boolean; /** nothing is strung across the way higher than this (height at x, z): somebody flies there */ sky?: (x: number, z: number) => number }
+export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; /** how far beside the free way one may walk and fight (m), where the street has a yard: so far the lens keeps out of what hangs there. Left out: 1.6 */ yard?: number; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean; /** nobody lives there any more: no lamp, no window and no sign is lit, but what is put there by hand */ dead?: boolean; /** it is seen by day: wall lamps are out, few windows are lit, and every other shop has its light on */ day?: boolean; /** nothing is strung across the way higher than this (height at x, z): somebody flies there */ sky?: (x: number, z: number) => number }
 
 /** how high the free way is, and how far before a door nothing may stand */
 export const HEAD = 2.3, BEFORE = 1.2;
