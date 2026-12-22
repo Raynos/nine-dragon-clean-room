@@ -46,12 +46,12 @@ const PLACES: readonly Place[] = [
   { at: [-3.25, -4], face: -90, who: 'tiles', pose: 'eat', job: 'sit', seat: 0.47, holds: ['bowl', 'sticks'] },
   { at: [-2.55, -4.55], face: -125, who: 'shop', kind: 'child', pose: 'pockets', look: [-3.3, 1.1, -4] },
   // between the lens and the first corner: each with something in their hands
-  { at: [-1.45, -3.1], face: 24, who: 'porter', body: 'porter 8', pose: 'crate', holds: ['crate'], wears: [0x4a463c, 0x5a5148, 0x33353c] },
+  { at: [-1.45, -3.1], face: 24, who: 'porter', body: 'porter 8', pose: 'crate', holds: ['crate'], wears: [0x3a3324, 0x4a4034, 0x2a2622] },
   { at: [-0.75, -5.6], face: 50, who: 'granny', job: 'sit', seat: 0.3, pose: 'wash', holds: ['tub'], look: [-0.2, 0.2, -5.2] },
-  { at: [4.5, -1.3], face: 62, who: 'shop', body: 'shop 7', pose: 'pot', holds: ['stand'], look: [5.1, 0.9, -0.95], wears: [0x34363a, 0x3a3532, 0x4a4238] },
-  { at: [4.7, -2.95], face: 68, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x3a3630, wears: [0x3f4650, 0x2c2f36, 0x34302c] },
-  { at: [0.8, -4.6], face: 8, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'], wears: [0x57504a, 0x8d8478, 0x3e3a38] },
-  { at: [-1.2, -7.2], face: 172, who: 'shop', pose: 'fold', wears: [0xb8ac95, 0x6a5a48, 0x2f3238], look: [-3, 1.6, -9] },
+  { at: [4.5, -1.3], face: 62, who: 'shop', body: 'shop 7', pose: 'pot', holds: ['stand'], look: [5.1, 0.9, -0.95], wears: [0x231f1c, 0x3a3028, 0x3a3226] },
+  { at: [4.7, -2.95], face: 68, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x3a3630, wears: [0x35331f, 0x2a2521, 0x2b2722] },
+  { at: [0.85, -7.7], face: 4, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'], wears: [0x3a2c20, 0x5a4c3a, 0x25221e] },
+  { at: [-2.55, -7.35], face: 172, who: 'shop', pose: 'fold', wears: [0xb8ac95, 0x6a5a48, 0x2f3238], look: [-3, 1.6, -9] },
   // at the counter on the right, and whoever serves there
   { at: [5.15, -5.35], face: 82, who: 'porter', pose: 'bowl', holds: ['bowl', 'sticks', 'pack'], own: 0x26231f },
   { at: [4.7, -8.7], face: 95, who: 'tiles', pose: 'fold', look: [7.4, 1.4, -9] },
@@ -70,17 +70,19 @@ const PLACES: readonly Place[] = [
   { at: [-5.4, -36], face: 30, who: 'porter', pose: 'talk' }, { at: [-4.8, -34.9], face: -150, who: 'shop', pose: 'listen' }, { at: [6, -44], face: -90, who: 'tiles', pose: 'fold' }, { at: [-6, -52], face: 80, who: 'bun', pose: 'fold' },
   // in doorways and under awnings, looking out at the rain
   { at: [-6.05, -14.6], face: 84, who: 'granny', pose: 'fold', look: [0, 2.2, -11] }, { at: [6.05, -16.3], face: -76, who: 'bun', pose: 'strap', holds: ['pack'], look: [0, 1.4, -13] }, { at: [-6.05, -20.8], face: 70, who: 'shop', pose: 'bowl', holds: ['bowl', 'sticks'] }, { at: [6.05, -25.2], face: -95, who: 'tiles', pose: 'pockets', look: [0, 1.8, -22] },
-  // and across the way the others go: between two rows of walkers there is room for a word
-  { at: [-1.7, -12.9], face: 88, who: 'porter', pose: 'talk', holds: ['bag'], look: [-0.9, 1.5, -12.8] }, { at: [-1.05, -12.7], face: -96, who: 'shop', pose: 'listen', holds: ['umbrella'], own: 0x8a3a30, look: [-1.6, 1.5, -12.9] },
-  { at: [-1.3, -18.6], face: 76, who: 'skewer', pose: 'phone', holds: ['phone'] }, { at: [-1.5, -26.4], face: -80, who: 'bun', pose: 'crate', holds: ['crate'], look: [-6, 1.4, -26] },
+  { at: [-1.5, -26.4], face: -80, who: 'bun', pose: 'crate', holds: ['crate'], look: [-6, 1.4, -26] },
 ];
 /** Where people walk. x; which way: -1 goes up the street, away from the lens; `out`: how far they keep from the lens as they pass it, so that no
  * back fills the picture; `r`: up at one side and down at the other, turning at `near`, never as near as the lens. Whoever stands has the walls */
 export interface Lane { x: number; way: 1 | -1; pace: number; out: number; share: number; r?: number; near?: number; /** where they turn at the other end */ far?: number; /** the round draws in between these two places to so much of its width; before them it goes about something that stands in the middle, where whoever walks beside another falls in behind on the way back */ slim?: readonly [from: number, to: number, by: number] }
 const lanes = (half: number): readonly Lane[] => [
-  { x: 2.07, way: -1, pace: 1.24, out: 0, share: 0.46, r: 0.5, near: -1.6 },
-  { x: 3.52 - half, way: -1, pace: 1.27, out: 0, share: 0.32, r: 0.55, near: -8.7 }, { x: 0.15, way: -1, pace: 1.34, out: 0, share: 0.22, r: 0.55, near: -9.5 },
+  { x: 2.07, way: -1, pace: 1.24, out: 0, share: 0.5, r: 0.5, near: -1.6 },
+  { x: 3.52 - half, way: -1, pace: 1.27, out: 0, share: 0.38, r: 0.55, near: -8.7 },
+  // (the middle is open round her, and for a good way behind)
+  { x: 0.15, way: -1, pace: 1.34, out: 0, share: 0.12, r: 0.55, near: -21 },
 ];
+/** so many go together, group by group */
+const GROUPS = [3, 1, 2, 4, 1, 3, 2] as const;
 /** once along it (m) */
 export const length = (l: Lane): number => (l.r ? 2 * ((l.near ?? 0) - (l.far ?? -100) + Math.PI * l.r) : LONG);
 const NEAR = 9, FAR = -112, LONG = NEAR - FAR;
@@ -182,9 +184,12 @@ export async function gorgePeople(scene: THREE.Scene, camera: THREE.Camera, o: G
 export function gorgeCrowd(rng: Rng, half = HALF, all = 66): { people: Live[]; walkers: Walking[] } {
   const people: Live[] = PLACES.map((p, i) => new Standing(p, 300 + i * 17, HALF - half)), walkers: Walking[] = [];
   lanes(half).forEach((lane, l) => {
-    // spread along the lane, never closer than a few steps
+    // in groups of one to four, close behind one another, and open street between them
     const n = Math.round(all * lane.share), long = length(lane), gap = long / n;
-    for (let i = 0; i < n; i++) walkers.push(new Walking(rng, 5000 + l * 100 + i, lane, ((i + rng.range(-0.32, 0.32)) * gap + long) % long));
+    for (let i = 0, g = l; i < n; g++) {
+      const many = Math.min(n - i, GROUPS[g % GROUPS.length]); let at = (i + rng.range(0, 0.25) * many) * gap;
+      for (let k = 0; k < many; k++, i++) { walkers.push(new Walking(rng, 5000 + l * 100 + i, lane, (at + long) % long)); at += rng.range(1.15, 1.7); }
+    }
   });
   people.push(...walkers);
   for (const w of walkers) w.step(0, 0);

@@ -8,11 +8,12 @@ import { wanted, type Wanted } from './cut';
 import type { Plain } from './near';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const COAT = [0x55545a, 0x645b50, 0x4d5d57, 0x6e5747, 0x49576d, 0x79644d, 0x66706a, 0x7f6956, 0x5b494d, 0x5d677a].map(hex).map((c) => c.map((v) => v * 0.45) as unknown as RGB);
+/** brown, black and olive, wet, and one slate: under a blue sky whatever is grey turns blue */
+const COAT = [0x2f251d, 0x1d1a18, 0x35331f, 0x41301f, 0x24211d, 0x2c2e20, 0x4b3826, 0x191a1c, 0x39302a, 0x2c323a].map(hex);
 /** one in ten has something pale or faded, one in eight something warm; everybody else is in dark, wet cloth, as in the painted street (02b) */
 const PALE = [0xa99d87, 0x96948b, 0xa58f6e, 0x8c959a, 0x83938d, 0xada593].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
-const TRIM = [0x8a3a22, 0x96692b, 0x55564f, 0x6d2b28, 0x3c5a55, 0x7a6a50].map(hex);
-const LEGS = [0x3f444e, 0x514840, 0x555353, 0x404e4a, 0x625b52, 0x465169].map(hex);
+const TRIM = [0x6b2c1b, 0x6a4a22, 0x33302a, 0x2a2521, 0x2b3c37, 0x4d4434].map(hex);
+const LEGS = [0x25221e, 0x33291f, 0x1d1e20, 0x313225, 0x3b332a, 0x2a2e36].map(hex);
 const HIDE = hex(0x6a4a2f), INK = hex(0x17171a), ASH = hex(0x3a3a3c), LINEN = hex(0x8f8877), RUST = hex(0x8a3a22), OCHRE = hex(0x96692b), MOSS = hex(0x36423a);
 const pick = <T>(l: readonly T[], seed: number, k: number): T => l[Math.floor(hash2(seed, k) * l.length) % l.length];
 
