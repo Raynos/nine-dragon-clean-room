@@ -27,7 +27,8 @@ export function dress(blocks: readonly Block[], line: readonly P3[], reach = 45,
       const gap = low - ground;
       if (gap > 0.6) {
         put(b, 0, low - 0.3, 0, b.hx * 0.86, 0.3, b.hz * 0.86, GREY); put(b, 0, low - 0.85, 0, b.hx * 0.62, 0.25, b.hz * 0.62, DARK);
-        if (!leans) { const long = Math.min(gap, 90); for (const e of [-1, 1]) for (const f of [-1, 1]) put(b, e * b.hx * 0.62, low - long / 2, f * b.hz * 0.62, 0.4, long / 2, 0.4, GREY); for (let y = low - 7; y > low - long + 2; y -= 7) for (const f of [-1, 1]) { put(b, 0, y, f * b.hz * 0.62, b.hx * 0.62, 0.18, 0.18, DARK); put(b, f * b.hx * 0.62, y, 0, 0.18, 0.18, b.hz * 0.62, DARK); } }
+        const [lu, lw] = local(b, at[0], at[2]), way = Math.hypot(over(lu, b.hx), over(lw, b.hz)) < 9 && at[1] < low;
+        if (!leans && !way) { const long = Math.min(gap, 90); for (const e of [-1, 1]) for (const f of [-1, 1]) put(b, e * b.hx * 0.62, low - long / 2, f * b.hz * 0.62, 0.4, long / 2, 0.4, GREY); for (let y = low - 7; y > low - long + 2; y -= 7) for (const f of [-1, 1]) { put(b, 0, y, f * b.hz * 0.62, b.hx * 0.62, 0.18, 0.18, DARK); put(b, f * b.hx * 0.62, y, 0, 0.18, 0.18, b.hz * 0.62, DARK); } }
       }
     }
     if ((b.kind ?? 1) !== 1 || b.hy < 1.4) continue;

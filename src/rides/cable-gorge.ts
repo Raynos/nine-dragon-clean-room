@@ -8,7 +8,7 @@
 //
 // Cost: nine draws (houses, signs, river, ropes, pylons, the far hills), about 60,000 triangles; the houses' windows are a formula, no picture.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, cameraPosition, cross, exp, float, floor, fract, length, max, mix, mod, mx_noise_float, normalGeometry, normalize, positionGeometry, positionWorld, pow, sin, smoothstep, step, uniform, varying, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, cameraPosition, cross, exp, float, floor, fract, fwidth, length, max, mix, mod, mx_noise_float, normalGeometry, normalize, positionGeometry, positionWorld, pow, sin, smoothstep, step, uniform, varying, vec2, vec3 } from 'three/tsl';
 import { Rng } from '../core/rng';
 import { CABLE_CAR } from '../move/cars';
 import { LINE_UP, type CableLook } from './cable-look';
@@ -27,12 +27,19 @@ export interface Block { x: number; y: number; z: number; hx: number; hy: number
 /** the metres of line that go through the drawn city */
 export const REAL = real.line[real.line.length - 1][0];
 /** The drawn city's houses, and signs on some of them where they look at the line */
+/** The outline has left out most of what stands under a house: whatever hangs is carried down to what it finds there, or out of sight, but never across the car's way or into the market */
+function carry(b: Block, all: readonly Block[]): void {
+  const low = b.y - b.hy, round = Math.max(b.hx, b.hz), gap = Math.hypot(Math.max(Math.abs(b.x) - round, 0), Math.max(b.z - 350, -b.z, 0)); if (b.kind !== 1 || gap < 16 || Math.hypot(b.x + 16.3, b.z - 295.7) < 34 + round) return;
+  let to = real.river; for (const o of all) { const oLow = o.y - o.hy, oTop = o.y + o.hy; if (o === b || oLow > low - 0.3 || Math.abs(o.x - b.x) > 60 || Math.abs(o.z - b.z) > 60) continue; const c = Math.cos(o.yaw!), s = Math.sin(o.yaw!), dx = b.x - o.x, dz = b.z - o.z; if (Math.abs(dx * c + dz * s) < o.hx + 0.5 && Math.abs(dz * c - dx * s) < o.hz + 0.5 && o.hx * o.hz > b.hx * b.hz * 0.5) to = Math.max(to, Math.min(oTop, low)); }
+  if (low - to > 0.8) { const top = b.y + b.hy; b.y = (top + to) / 2; b.hy = (top - to) / 2; }
+}
 export function realCity(): { blocks: Block[]; signs: Sign[]; glows: Glow[] } {
   const raw = Uint8Array.from(atob(real.boxes), (c) => c.charCodeAt(0)), v = new DataView(raw.buffer), blocks: Block[] = [], signs: Sign[] = [], rng = new Rng('real'), hues = [0xff1a55, 0xff2a3a, 0xff7a28, 0x38b6ff, 0xa04cff];
   for (let i = 0; i + 18 <= raw.length; i += 18) {
     const n = (k: number): number => v.getInt16(i + k * 2, true) / 10, c = v.getUint16(i + 16, true), storeys = v.getInt16(i + 14, true), b: Block = { x: n(0), y: n(1), z: n(2), hx: n(3) / 2, hy: n(4) / 2, hz: n(5) / 2, yaw: n(6) * Math.PI / 180, kind: storeys ? 1 : 0, hue: [(c >> 11) / 31, ((c >> 5) & 63) / 63, (c & 31) / 31] }; blocks.push(b);
     if (storeys > 2 && Math.abs(b.x) < 140 && rng.next() < (Math.abs(b.x) < 60 ? 0.3 : 0.13)) { const t = Math.atan2(-b.z + Math.max(0, Math.min(340, b.z)), -b.x), a = t - b.yaw!, out = Math.min(b.hx / Math.max(0.01, Math.abs(Math.cos(a))), b.hz / Math.max(0.01, Math.abs(Math.sin(a)))) + 1.3, h = Math.min(b.hy * 1.4, 4 + rng.next() * 10); signs.push({ x: b.x + Math.cos(t) * out, y: b.y + b.hy * (0.1 + rng.next() * 0.6) - h / 4, z: b.z + Math.sin(t) * out, w: h * 0.25, h, hue: hues[Math.floor(rng.next() * hues.length)], along: rng.next() < 0.7 }); }
   }
+  for (const b of blocks) carry(b, blocks);
   blocks.push(...dress(blocks, real.line.map((l) => [l[1], l[2] + 3, l[3]] as const)));
   const below = marketAbove({ at: [-16.3, real.square[1], 295.7], half: 9.4, deep: real.square[1] - real.lies[1], yaw: 45.8 * Math.PI / 180 }); blocks.push(...below.blocks);
   return { blocks, signs, glows: below.glows };
@@ -49,8 +56,8 @@ export function outline(seed = 'gorge'): { blocks: Block[]; signs: Sign[] } {
   for (const side of [-1, 1]) for (let row = 0; row < 7; row++) {
     const near = (side > 0 ? 62 : 46) + row * 19;
     for (let z = -HALF; z < HALF;) {
-      const wide = r(7, 17), deep = r(9, 16), x = side * (near + r(-6, 8)), top = -62 + row * 27 + r(-16, 22) + (rng.next() < 0.1 ? r(14, 38) : 0), foot = row < 2 ? RIVER : top - r(70, 120);
-      blocks.push({ x, y: (top + foot) / 2, z: z + wide / 2, hx: deep / 2, hy: (top - foot) / 2, hz: wide / 2, kind: rng.next() < 0.07 ? 0 : 1 });
+      const wide = r(7, 17), deep = r(9, 16), x = side * (near + r(-6, 8)), top = side < 0 ? -56 - row * 15 + r(-9, 9) : -62 + row * 27 + r(-16, 22) + (rng.next() < 0.1 ? r(14, 38) : 0), foot = row < 2 || side < 0 ? RIVER : top - r(70, 120);
+      blocks.push({ x, y: (top + foot) / 2, z: z + wide / 2, hx: deep / 2, hy: (top - foot) / 2, hz: wide / 2, kind: rng.next() < 0.07 && row > 1 ? 0 : 1 });
       // what everybody built on top of somebody else: a smaller house on it, one that stands out over the street
       if (rng.next() < 0.6) blocks.push({ x: x + r(-2, 2), y: top + 3, z: z + wide / 2 + r(-2, 2), hx: deep * r(0.2, 0.4), hy: r(2, 6), hz: wide * r(0.2, 0.42), kind: 1 });
       if (rng.next() < 0.5) { const y = top - r(8, 46); blocks.push({ x: x - side * (deep / 2 + 1.6), y, z: z + wide / 2, hx: 2.2, hy: r(1.6, 5), hz: wide * r(0.25, 0.5), kind: 1 }); }
@@ -59,15 +66,17 @@ export function outline(seed = 'gorge'): { blocks: Block[]; signs: Sign[] } {
       z += wide + (rng.next() < 0.16 ? r(3, 12) : r(-0.6, 0.8));
     }
   }
+  // the side of the last light (-x) is open: low roofs that fall away, a few towers with wide gaps between them, and beyond them whatever stands behind it all
+  for (const [z, x, top, wide] of [[-318, -74, 22, 8], [-196, -104, 36, 7], [-20, -88, 12, 9], [214, -70, 30, 7]] as const) { blocks.push({ x, y: (top + RIVER) / 2, z, hx: wide, hy: (top - RIVER) / 2, hz: wide * 0.8, kind: 1 }, { x: x + 1, y: top + 3, z: z - 1, hx: wide * 0.5, hy: 3, hz: wide * 0.4, kind: 1 }, { x, y: top + 13, z, hx: 0.15, hy: 8, hz: 0.15, kind: 0 }); signs.push({ x: x + wide + 2, y: top - 14, z: z + 2, w: 3.4, h: 13, hue: 0xff1a55, along: true }); }
   // the big ones: houses that stand out into the gorge with a sign on the roof, on two posts, at the height of the car; and small ones low down
   for (let i = 0; i < 9; i++) {
-    const side = i % 3 === 2 ? 1 : -1, x = side * (side > 0 ? r(50, 62) : r(31, 40)), z = -HALF + (i + 0.5) * ROUND / 9 + r(-24, 24), h = r(12, 19), w = h * r(0.3, 0.38), y = r(-9, 5), foot = y - h / 2 - r(2.5, 5), hue = [0xff2030, 0xff1a55, 0xff5a20, 0x38b6ff][i % 4];
+    const x = r(44, 58), z = -HALF + (i + 0.5) * ROUND / 9 + r(-24, 24), h = r(12, 19), w = h * r(0.3, 0.38), y = r(-9, 5), foot = y - h / 2 - r(2.5, 5), hue = [0xff2030, 0xff1a55, 0xff5a20, 0x38b6ff][i % 4];
     blocks.push({ x, y: (foot + RIVER) / 2, z, hx: r(4.5, 6.5), hy: (foot - RIVER) / 2, hz: r(5, 8), kind: 1 }); signs.push({ x, y, z: z - 0.35, w, h, hue, along: true });
     for (const e of [-1, 1]) blocks.push({ x: x + e * w * 0.52, y: (foot + y + h / 2 + 0.6) / 2, z, hx: 0.16, hy: (y + h / 2 + 0.6 - foot) / 2, hz: 0.16, kind: 0 }); for (let q = foot + 1; q < y + h / 2 + 0.5; q += 2.6) blocks.push({ x, y: q, z, hx: w * 0.52, hy: 0.09, hz: 0.09, kind: 0 });
   }
-  for (let i = 0; i < 34; i++) { const side = i % 2 ? 1 : -1, h = r(3.5, 8); signs.push({ x: side * r(side > 0 ? 44 : 31, side > 0 ? 56 : 40), y: r(-62, -18), z: -HALF + (i + rng.next()) * ROUND / 34, w: h * r(0.22, 0.34), h, hue: hues[[0, 0, 5, 1, 4, 3][i % 6]], along: rng.next() < 0.75 }); }
+  for (let i = 0; i < 34; i++) { const side = i % 3 ? 1 : -1, h = r(3.5, 8); signs.push({ x: side * r(side > 0 ? 44 : 31, side > 0 ? 56 : 40), y: side > 0 ? r(-62, -18) : r(-95, -60), z: -HALF + (i + rng.next()) * ROUND / 34, w: h * r(0.22, 0.34), h, hue: hues[[0, 0, 5, 1, 4, 3][i % 6]], along: rng.next() < 0.75 }); }
   // bridges from wall to wall, well under the car, and piers that carry them
-  for (let i = 0; i < 9; i++) { const z = -HALF + (i + 0.5) * ROUND / 9 + r(-20, 20), y = r(-150, -42); blocks.push({ x: 4, y, z, hx: 62, hy: 1.1, hz: 3.4, kind: 2 }, { x: 4, y: y + 2, z: z + 3.2, hx: 62, hy: 0.6, hz: 0.12, kind: 0 }); for (const x of [-26, 34]) blocks.push({ x, y: (y + RIVER) / 2, z, hx: 2.4, hy: (y - RIVER) / 2, hz: 2.6, kind: 0 }); }
+  for (let i = 0; i < 9; i++) { const z = -HALF + (i + 0.5) * ROUND / 9 + r(-20, 20), y = r(-150, -68); blocks.push({ x: 4, y, z, hx: 62, hy: 1.1, hz: 3.4, kind: 2 }, { x: 4, y: y + 2, z: z + 3.2, hx: 62, hy: 0.6, hz: 0.12, kind: 0 }); for (const x of [-26, 34]) blocks.push({ x, y: (y + RIVER) / 2, z, hx: 2.4, hy: (y - RIVER) / 2, hz: 2.6, kind: 0 }); }
   blocks.push(...dress(blocks, Array.from({ length: 53 }, (_, i) => [0, 3, -HALF + i * 15] as const), 56, seed));
   return { blocks, signs };
 }
@@ -93,7 +102,7 @@ export class CableGorge {
     if (near) lineAt(e, at0); else at0.set(0, 0, 0);
     // (how far along z he has come: on the way down a metre of line is less than a metre of z)
     const z = near ? from + at0.z : drift.gone; this.t.value += dt; this.gone.value = ((z % ROUND) + ROUND) % ROUND; this.look.air.gone.value = z; this.there.value.set(-at0.x, -at0.y, near ? -at0.z : 1e6);
-    for (const o of this.last) o.visible = near; if (this.bed) this.bed.position.y = near ? real.river - at0.y : RIVER;
+    for (const o of this.last) o.visible = near; if (this.bed) { this.bed.position.y = near ? real.river - at0.y : RIVER; this.bed.scale.x = near ? 4 : 1; }
     // the ropes lie along the line where he hangs on it
     if (near && e > 0) { lineAt(e + 9, at1).sub(lineAt(Math.max(0, e - 9), this.tmp)); this.ropes.rotation.x = -Math.atan2(at1.y, Math.max(1, at1.z)); } else this.ropes.rotation.x = 0;
     const n = this.pylons.length; this.pylons.forEach((m, i) => { const a = i * PYLONS, k = Math.round((z - a) / (n * PYLONS)), q = a + k * n * PYLONS - z; let y = 0; if (near && q + z > from) { const into = q + z - from, l = this.along(into); y = l === null ? -1e4 : l - at0.y; } m.position.set(0, y, q); m.visible = Math.abs(q) < 330 && y > -1e3; });
@@ -119,7 +128,8 @@ export class CableGorge {
     const m = new THREE.MeshBasicNodeMaterial({ fog: false }), A: N = attribute('iAt', 'vec4'), S: N = attribute('iSize', 'vec4'), own: N = (positionGeometry as N).mul(S.xyz); const T: N = attribute('iTurn', 'vec2'); m.positionNode = this.stands(A, vec3(own.x.mul(T.x).sub(own.z.mul(T.y)), own.y, own.x.mul(T.y).add(own.z.mul(T.x))), isReal);
     const p: N = varying(own.add(vec3(0, A.y, 0))), nn: N = varying(normalGeometry as N), seed: N = varying(A.w), kind: N = varying(S.w), top: N = varying(S.y.sub(own.y));
     const n0: N = normalGeometry, out: N = varying(vec3(n0.x.mul(T.x).sub(n0.z.mul(T.y)), n0.y, n0.x.mul(T.y).add(n0.z.mul(T.x))));
-    m.colorNode = this.far(houseColour(this.air, { p, flat: nn, out, y: (positionWorld as N).y, top, seed, kind: kind.mul(step(kind, 3)), tint: varying(attribute('iTint', 'vec3')) }).add((varying(attribute('iTint', 'vec3')) as N).mul(vec3(1.5, 0.95, 0.55)).mul(step(CANVAS - 0.5, kind)).mul(this.air.power))) as never;
+    const across: N = mix(p.x, p.z, step(0.5, seed));
+    m.colorNode = this.far(houseColour(this.air, { p, flat: nn, out, y: (positionWorld as N).y, top, seed, kind: kind.mul(step(kind, 3)), tint: varying(attribute('iTint', 'vec3')) }).add((varying(attribute('iTint', 'vec3')) as N).mul(vec3(1.5, 0.95, 0.55)).mul(step(CANVAS - 0.5, kind)).mul(mix(float(1), step(0.5, fract(across.div(0.56))).mul(0.75).add(0.45), smoothstep(0.6, 0.2, fwidth(across.div(0.56))))).mul(mx_noise_float(p.mul(0.9)).mul(0.5).add(0.85)).mul(this.air.power))) as never;
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; this.group.add(mesh); return mesh;
   }
   private signs(list: readonly Sign[], isReal: boolean): THREE.Mesh {
@@ -145,6 +155,6 @@ export class CableGorge {
   private river(): void {
     const m = new THREE.MeshBasicNodeMaterial({ fog: false }), p: N = positionWorld, z: N = p.z.add(this.gone), t: N = this.t, wave: N = mx_noise_float(vec3(p.x.mul(0.16), z.mul(0.03), t.mul(0.25))), long: N = mx_noise_float(vec3(p.x.mul(0.05), z.mul(0.006), 3)), glint: N = smoothstep(0.16, 0.6, wave.add(long.mul(0.5)));
     m.colorNode = this.far(mix(vec3(0.03, 0.04, 0.07), this.air.sky, float(0.3)).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.12, 0.36), smoothstep(-0.2, 0.3, long)).mul(glint).mul(0.5).mul(this.air.power))) as never;
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(420, ROUND).rotateX(-Math.PI / 2), m); mesh.position.y = RIVER; mesh.frustumCulled = false; this.bed = mesh; this.group.add(mesh);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(100, ROUND).rotateX(-Math.PI / 2), m); mesh.position.set(10, RIVER, 0); mesh.frustumCulled = false; this.bed = mesh; this.group.add(mesh);
   }
 }

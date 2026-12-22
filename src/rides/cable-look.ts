@@ -62,7 +62,7 @@ const shine = (air: CableAir): ((from: N, way: N, rough: N) => N) => Fn(([from, 
   };
   const signs: N = row(19, 2.5, 23, 34, 3, 0.8).mul(9).add(row(8.3, 0.8, 13, 48, 41, 0.6).mul(4)), windows: N = vec3(1, 0.58, 0.28).mul(exp(h.sub(16).div(26).pow(2).negate())).mul(0.16);
   const up: N = clamp(way.y, 0, 1), toSun: N = max(dot(normalize(way), normalize(air.way)), 0), sky: N = mix(air.high, air.low, exp(up.mul(-3.4))).add(air.glow.mul(pow(toSun, 9)).mul(exp(up.mul(-5))));
-  return sky.mul(air.bright).add(signs.add(windows).mul(air.power).mul(exp(t.div(-260))));
+  return sky.mul(air.bright).add(signs.mul(smoothstep(0.86, 0.6, normalize(way).y)).add(windows).mul(air.power).mul(exp(t.div(-260))));
 }) as unknown as (from: N, way: N, rough: N) => N;
 
 /** Wet steel and old paint, for anything drawn into a Shape in 'plain' colours. */
@@ -77,15 +77,16 @@ export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStand
   const grime: N = float(1).sub(falls.mul(0.75).add(smoothstep(0.35, 0.75, mid.r).mul(0.34)).mul(dirt)), base: N = hue.rgb.mul(mix(float(0.42), float(2), step(0.999, surf.x))).mul(mid.r.mul(0.42).add(0.76)).mul(fine.r.mul(0.5).add(0.72)).mul(drops.a.mul(0.3).add(0.82)).mul(grime);
   const paint: N = mix(base, mix(vec3(0.1, 0.038, 0.016), vec3(0.2, 0.085, 0.032), fine.r), rust);
   // water: a film on all of it, and standing in the low places of what is level
-  const pool: N = level.mul(smoothstep(0.5, 0.58, mid.g.mul(0.62).add(wide.r.mul(0.32)).add(fine.r.sub(0.5).mul(0.16)))).mul(wet);
+  const pool: N = level.mul(smoothstep(0.42, 0.66, mid.g.mul(0.62).add(wide.r.mul(0.32)).add(fine.r.sub(0.5).mul(0.16)))).mul(wet);
   const dull: N = mix(mix(float(0.72), float(0.42), metal), float(0.92), rust), rough: N = mix(mix(dull, float(0.27).add(fine.r.mul(0.16)), wet.mul(0.85)), float(0.075), pool).toVar();
   // (the film is not flat: small slopes, less in a pool)
   const slope: N = vec3(drops.r.sub(0.5), 0, fine.g.sub(0.5)).mul(mix(float(0.16), float(0.03), pool)).add(vec3(drops.a.sub(0.5).mul(0.07), 0, drops.g.sub(0.5).mul(0.07))).mul(wet).mul(level.mul(0.8).add(0.2)), dist: N = length(cameraPosition.sub(positionWorld)), face: N = normalize((normalWorld as N).add(slope.mul(mix(float(1), float(0.25), smoothstep(4, 26, dist))))).toVar();
   // (what the city's signs lie in is calmer: only the long waves of it. With the small ones each sign falls to grains, for it is far away; they
   // make it longer instead, toward the eye, as wet streets do)
-  const calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(mix(float(0.07), float(0.015), pool)).add(slope.mul(0.06)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(level)));
+  // (looked at from above they'd be blots with a hem, so there it lies almost flat)
+  const steep: N = pow(float(1).sub(clamp(dot(normalWorld as N, normalize(cameraPosition.sub(positionWorld))), 0, 1)), 1.5).mul(0.92).add(0.08), calm: N = normalize((normalWorld as N).add(vec3(mid.r.sub(0.5), 0, mid.a.sub(0.5)).mul(mix(float(0.07), float(0.015), pool)).add(slope.mul(0.06)).mul(mix(float(1), float(0.4), smoothstep(6, 30, dist))).mul(steep).mul(level)));
   const eye: N = normalize(cameraPosition.sub(positionWorld)), way: N = eye.negate().sub(calm.mul(dot(eye.negate(), calm).mul(2))).toVar(), slant: N = pow(float(1).sub(clamp(dot(calm, eye), 0, 1)), 5);
-  const own_: N = mix(float(0.55), float(1.5), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
+  const own_: N = mix(float(0.55), float(1.35), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
   // (under an edge or against a wall less of the sky gets there)
   const open: N = smoothstep(-0.7, 0.5, n.y);
   m.colorNode = paint.mul(mix(float(1), float(0.62), wet)); m.roughnessNode = rough; m.metalnessNode = metal.mul(float(1).sub(rust)).mul(0.85); m.normalNode = transformNormalToView(face);
@@ -196,7 +197,9 @@ export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
     for (const x of [-0.8, 0.8]) for (let z = -7.25; z < 7.2; z += 1.5) { strip(x - 0.03, x + 0.03, z + 0.03, z + 1.47); for (let q = 0.2; q < 1.4; q += 0.25) rivet(x, z + q); } }
   if (o.platform !== false) {
     const { from, to } = BACK; const w = BACK.half; s.box([-w, -0.09, to], [w, 0, from], iron, { bevel: 0.02 }); for (let x = -w + 0.05; x <= w - 0.04; x += 0.1) s.box([x - 0.012, 0, to + 0.05], [x + 0.012, 0.008, from - 0.02], bright, { skip: 'y' });
-    for (const h of [0.55, 1.05]) s.tube([[-w + 0.04, h, from - 0.02], [-w + 0.04, h, to + 0.12], [-w + 0.14, h, to + 0.04], [w - 0.14, h, to + 0.04], [w - 0.04, h, to + 0.12], [w - 0.04, h, from - 0.02]], 0.028, red, 8); for (const x of [-w + 0.04, -w / 3, w / 3, w - 0.04]) s.tube([[x, 0, to + 0.05], [x, 1.05, to + 0.05]], 0.024, red, 6);
+    // rails at both sides; the far end is open, for whoever climbs up there, and the chain that ought to close it hangs down at one post
+    for (const e of [-1, 1]) { const x = e * (w - 0.04); for (const h of [0.55, 1.05]) s.tube([[x, h, from - 0.02], [x, h, to + 0.05]], 0.028, red, 8, true); for (const z of [from - 0.05, to + 0.05]) s.tube([[x, 0, z], [x, 1.08, z]], 0.026, red, 7, true); }
+    for (let i = 0; i < 17; i++) { const y = 1 - i * 0.052, x = -w + 0.1 + Math.sin(i * 0.4) * 0.006, a = i % 2 ? 0.014 : 0.004, b = i % 2 ? 0.004 : 0.014; s.box([x - a, y - 0.03, to + 0.05 - b], [x + a, y + 0.03, to + 0.05 + b], bright, { bevel: 0.003 }); }
   }
   // the posts his hook bites on: a bent steel arm out over the edge, a lamp under it, and a thick bright ring
   for (const z of LAMPS[o.bracket ?? (o.number === 5 ? 'far' : 'own')]) {
