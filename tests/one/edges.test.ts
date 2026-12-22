@@ -12,6 +12,8 @@ vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
 
 const ALL: Record<string, () => Promise<{ mission: Mission }>> = { m2: () => import('../../src/one/m2-play'), m3: () => import('../../src/one/m3'), m4: () => import('../../src/one/m4'), m5: () => import('../../src/one/m5-play'), m6: () => import('../../src/one/m6') };
+/** marks inside a shop's body, where somebody else stands behind the counter and he never can */
+const OTHERS = new Set(['cook']);
 const FREE = { hands: 'all', tick: () => 'on', stop() {} } as unknown as Playing, HELD = ['hang', 'climb', 'mantle', 'swim'], SECS = 7, TICK = 1 / 60;
 for (const id of Object.keys(ALL)) it(`${id}: nobody falls out of it`, { timeout: 300_000 }, async () => {
   pageFor(id);
@@ -20,6 +22,7 @@ for (const id of Object.keys(ALL)) it(`${id}: nobody falls out of it`, { timeout
   for (const [place, is] of Object.entries(mission.places)) if ('build' in is && place !== 'market') {
     const d = new Desk(mission), g = await d.opens(place), marks = Object.entries(g.marks), seen = new Set<string>(), lowest = Math.min(...marks.map(([, m]) => m.at.y)), fell: string[] = [];
     for (const [name, m] of marks) {
+      if (OTHERS.has(name)) continue;
       const cell = `${Math.round(m.at.x / 3)},${Math.round(m.at.y / 3)},${Math.round(m.at.z / 3)}`; if (seen.has(cell)) continue; seen.add(cell);
       for (let k = 0; k < 8; k++) {
         g.clean(); g.put(name); const yaw = (k * Math.PI) / 4; let low = g.hero.pos.y, air = 0;

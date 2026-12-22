@@ -123,6 +123,8 @@ function ledge(s: Set4): void { const { x, y, z } = LEDGE; s.box(x - 0.6, -BACK,
 export const roofs: BuildPlace = () => over(false);
 /** the same after mission 6: no theatre, and so no tower. What was to be found on it lies on the hill, and the mast's chest on the third house */
 export const roofsFallen: BuildPlace = () => over(true);
+/** A place that lies under the hill now is on top of it: whoever is put there would be stuck in it */
+const lifted = (m: Mark): Mark => { const { x, y, z } = m.at, top = z < HEAP.back ? HEAP.top : heapAt(z) + 0.02; return z < HEAP.out && y < top ? { ...m, at: { x, y: top, z: Math.max(z, HEAP.end + 1) } } : m; };
 async function over(down: boolean): Promise<PlaceParts> {
   const { roofs: tops, hung, ...street } = await stairOf(down ? FALLEN : PLAN), look = street.look!, green = look.green as Green, cloth = look.cloth as Green, s = new Set4(), holds: HoldFace[] = [], anchors: Anchor[] = [], solids: Solid[] = [...houses(tops)];
   // the mission's two walls and the end of its street go, and the theatre's front is no higher than one sees it
@@ -163,7 +165,7 @@ async function over(down: boolean): Promise<PlaceParts> {
     ...street, things: [...street.things ?? [], ...props], look: { ...look, shapes: { ...look.shapes, roofs: s.shape } }, solids: [...street.solids, ...s.light], lamps: [...street.lamps, ...s.shape.lamps],
     ground: { ...street.ground, solids: [...kept, ...solids, ...s.solids], anchors, catches: { ...street.ground.catches, holds } },
     marks: {
-      ...street.marks,
+      ...(down ? Object.fromEntries(Object.entries(street.marks).map(([name, m]) => [name, lifted(m)])) : street.marks),
       'view laundry': at(5.6, TOPS.e6, 37, 0), 'view theatre': at(3.6, TOPS.theatre, -1.1, 0), 'view tower': at(TOWER.x + 0.6, TOWER.top, TOWER.z + 0.5, 0),
       'find laundry': at(9.9, TOPS.e5, 32.2, -PI / 2), 'find canopy': at(-2.3, 3.9, 0.7, 0), 'find balcony': at(-3.95, 1.56, 13.95, PI / 2), 'find raft': at(0.45, RAFT.y, RAFT.z + 0.4, 0), 'find end': at(4.7, TOPS.end, 51.9, PI), 'find ledge': at(-11.85, LEDGE.y, LEDGE.z - 1.1, 0),
       'find mast': at(MAST.x, MAST.y, MAST.z, -PI / 2), 'find shed': at(7, TOPS.e3 + 2.2, 17.8, -PI / 2), 'find pigeons': at(-10.4, TOPS.w1, 6.9, PI / 2), 'find wing': at(6.4, TOPS.theatre - 0.52, -8.6, 0), 'find arm': at(TOWER.arm + 0.1, TOWER.a, TOWER.z, -PI / 2), 'find crown': at(TOWER.x - 0.45, TOWER.top, TOWER.z - 0.1, 0),
