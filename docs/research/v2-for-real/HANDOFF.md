@@ -91,3 +91,10 @@ sign and shout.
 - No more painted mockups. Show the real thing.
 - Honest news. If it falls down, say so.
 - Work that carries on while they think.
+
+## Left by an earlier lead
+
+A first lead ran for five minutes and was stopped at 02:15. It committed `project/OWNER.md`
+and `project/HELPERS.md`. On the build Mac it left unfinished, uncommitted work for B1:
+`tools/site.mjs`, `pages/` and `vite.pages.config.ts`. Read those, then finish them or start
+B1 again. Node 24 is under nvm and may not be on your PATH.

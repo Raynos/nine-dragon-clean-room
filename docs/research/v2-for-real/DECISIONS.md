@@ -238,3 +238,8 @@ document. Planning is still open: more will be added before the plan is locked.
   time.
 - **Opus 5.6 does all the work.**
 - The plan, the research and the audit may be committed to the public repository.
+
+## Who starts the build (22 December, later than the section above)
+
+- **The owner starts the build himself.** Nobody starts it for him. The design session
+  only finishes the plan, the city and the story.
