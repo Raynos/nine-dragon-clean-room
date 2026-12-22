@@ -217,7 +217,7 @@ where its plan put them:
 | Red Door block, level 6      | x 173, z 39, 24 by 14, from -58 to -8.     |
 |                              | Homes may stand 4 m from its two ends.     |
 |                              | Front and back stay clear for 12 m         |
-| Legs of the great arch       | x -124 to -98 and 88 to 110, z -73 to -49, |
+| Legs of the great arch       | x -128 to -98 and 88 to 116, z -78 to -44, |
 |                              | from the shelf up to 0 m                   |
 | Station hall                 | x -70 to -36, z -175 to -45, below -203    |
 | Round hall                   | under the main tower, radius 30, below -198|
@@ -741,17 +741,39 @@ test uses its bones: feet, ring beam and steel slices, with no dressing. To run 
 `quick.py 'drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.new*'` with
 `city=newtower`.
 
-### The great arch's four seats
+### The great arch's feet
 
-They were tested on "strong rock". Nothing showed that the rock there is strong, so
-they are now on the same rock as everything else. By hand, for the hardest pressed
-seat, 11.2 by 7.2 m:
+Tested with the 46 houses, the gates, the stalls and the studio on its street. They raise
+the side wind on the arch from 50 to 81 MN. With the feet it had before, the storm took
+nearly all the weight off the windward ones, and they slid.
 
-| Check                       | Needs            | Has                     |
-|-----------------------------|------------------|-------------------------|
-| Bearing, with its bending   | 1.3 + 1.7 MPa    | 5 allowed, 15 breaks    |
-| Sliding, share of the push  | 0.25             | about 0.6               |
-| Pull-out                    | none: it is always pressed in | -          |
+At each end the two blocks under the ribs are now one: a **tie** of concrete with steel
+bars, as high as the blocks (12 m) and 15 to 16 m long, cast between them in the rock.
+The wind lifts one rib and presses the other down, and in one block the two hold each
+other. The ribs are 4.6 m wide across the street (3.6 before), their diagonals 2.2 m
+(1.7 before). From the front the outline is the same. No house was cut.
+
+The pit round each foot is filled with mass concrete as strong as the rock (5 MPa).
+Kept free for the ties, in the rock: x -135.6 to -116.5, y -86 to -74, z -69.2 to -52.8,
+and x 102 to 122.6, y -74 to -62, z -68.7 to -53.3.
+
+Worst of eight crowds, each with the storm from four sides: everyone, nobody, either
+half of the length, either side, only the middle, only the ends. In all eight 0 of 3,171
+blocks fall, the hardest joint at 84% (`core.py` 65e525fe, big blocks); everyone and
+nobody again with 052d8acc: 0, 81%. Small blocks and twice the load are still to come.
+
+| Check                          | Needs         | Has              |
+|--------------------------------|---------------|------------------|
+| Sliding, both blocks and tie   | 0.22          | 0.45 allowed     |
+| Least weight on one end        | above 0       | 442 MN           |
+| Sliding, the ten post pads     | 0.09          | 0.45 allowed     |
+| Least weight on a pad          | above 0       | 6.5 MN           |
+| Rock at the pressed edge       | 1.8 MPa       | 5 allowed        |
+| the same at 1.2 times the wind | 2.4 MPa       | 5 allowed        |
+| Tie, bending where it is cast  | 0.92 MPa      | 5.0 with bars    |
+| Tie, shear there               | 0.15 MPa      | 2.0 with bars    |
+| Tie alone against the whole    | 3.6 MPa       | 5.0 with bars    |
+| lift of one rib (69 MN)        |               | (0.21% steel)    |
 
 ### The stairs
 
@@ -848,7 +870,8 @@ same faults. Results there may be too kind until these fixes are copied.
 
 **Great arch.** A plain concrete rib fell every time, even with seats tilted into
 the thrust. It now has two trussed steel ribs and a light steel deck. Its feet
-run 12 m into real rock. It carries homes of up to 40 kPa over the middle 14 m.
+stand in real rock, 16 m deep, and the two at each end are cast together: single feet
+slid in the storm once the houses stood on it.
 
 **Drum with the New Tower.** It fell until these changes: brackets under the
 Drum's rim, foot walls the full 21 m deep under the New Tower, a 6 m concrete ring

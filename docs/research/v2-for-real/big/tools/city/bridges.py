@@ -31,7 +31,7 @@ def railway(LAN):
         fr[TX+sg*17.]=(lambda nm:(lambda y,d:f'line.head{nm}'))(nm); add('beam',f'line.head{nm}',(TX+sg*17.,RAIL-RD-1.1,LZ),(9.6,2.2,2.2),90,on=[f'line.raker{nm}-1',f'line.raker{nm}1'],col=(.17,.10,.08),g='line.rakers',strong='steel',pin=['rail.4','rail.5'] if sg<0 else ['rail.5','rail.6'])      # bolted to the track: the two pairs of leaning legs push against each other through it, and not outwards on the tower
     xw=min(x for x in np.arange(-250,-150,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(x,-150,1.))); xe=max(x for x in np.arange(150,250,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(150,x,1.)))
     RAILX=[xw,-179.,-146.,-95.,TX-rimx,TX-17.,TX+17.,TX+rimx,95.,146.,186.,xe]
-    for i,(a,b_) in enumerate(zip(RAILX,RAILX[1:])): truss(f'rail.{i}',(a,LZ),(b_,LZ),RAIL,8.,RD,[fr[q](RAIL,RD) if q in fr else 'rock' for q in (a,b_)],train=True); SPANS.append((f'rail.{i}',RAIL,round(b_-a,1)))
+    for i,(a,b_) in enumerate(zip(RAILX,RAILX[1:])): truss(f'rail.{i}',(a,LZ),(b_,LZ),RAIL,8.,RD,[fr[q](RAIL,RD) if q in fr else 'rock' for q in (a,b_)],train=True); P[IX[f'rail.{i}']]['street']='rail'; SPANS.append((f'rail.{i}',RAIL,round(b_-a,1)))
     for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); VOID.append((min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-4,LZ+4,.7,.4,.2))
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
@@ -43,7 +43,7 @@ def high_bridge(GAU,nm,k,a,px,w=6.,dep=6.):                  # from the Gauge ou
     fr[px]=legs_frame(f'high.{k}',px,p[1],[(y,dep)],half=6.); b=B[k]
     if k=='W': s=min(np.arange(0,b.len,.5),key=lambda s:(lambda e:abs(e[1]+140-u[1]/u[0]*e[0])+(1e6 if e[0]*u[0]<0 else 0)+.02*math.hypot(e[0],e[1]+140))(b.at(s,front(k,s,y)))); E_=landing(nm,k,s,y,8.); on=f'land.{nm}.top'
     else: E_=(127.5,-140+u[1]/u[0]*127.5); on='rock'
-    truss(f'{nm}.0',A,p,y,w,dep,[f'gauge.{j-1}.{s_}',fr[px](y,dep)]); truss(f'{nm}.1',p,E_,y,w,dep,[fr[px](y,dep),on]); SPANS.extend([(f'{nm}.0',round(y,1),round(math.dist(A,p),1)),(f'{nm}.1',round(y,1),round(math.dist(p,E_),1))]); HIGH_B[nm]=(A,p,E_,y); span_keep(nm,A,E_,w,y,8.); keep(f'{nm} legs',px-4,px+4,-1,y,p[1]-10,p[1]+10)
+    truss(f'{nm}.0',A,p,y,w,dep,[f'gauge.{j-1}.{s_}',fr[px](y,dep)]); truss(f'{nm}.1',p,E_,y,w,dep,[fr[px](y,dep),on]); P[IX[f'{nm}.0']]['street']=P[IX[f'{nm}.1']]['street']=nm; SPANS.extend([(f'{nm}.0',round(y,1),round(math.dist(A,p),1)),(f'{nm}.1',round(y,1),round(math.dist(p,E_),1))]); HIGH_B[nm]=(A,p,E_,y); span_keep(nm,A,E_,w,y,8.); keep(f'{nm} legs',px-4,px+4,-1,y,p[1]-10,p[1]+10)
 def high_bridges(GAU):
     high_bridge(GAU,'high bridge W','W',187,-96.,dep=7.); high_bridge(GAU,'high bridge E','E',352,87.)
 # ==== the three bridges from the start hall to the Lantern ==============================================================
@@ -55,14 +55,15 @@ def spur_bridge(LAN,PL,PX,PZ,j_l,sec,y,w,cov):                        # from the
     S=[q for q in P if q['id'].startswith(f'prow.{j}.') and q['kind'] in ('column','wall') and abs(q['c'][2]-PZ[0])-(q['size'][2] if q['yaw']%180==0 else q['size'][0])/2<.5 and q['c'][1]+q['size'][1]/2>y-1]; hw=lambda q:(q['size'][0] if q['yaw']%180==0 else q['size'][2])/2
     lq=max((q for q in S if q['c'][0]<x),key=lambda q:q['c'][0]+hw(q)); rq=min((q for q in S if q['c'][0]>x),key=lambda q:q['c'][0]-hw(q)); x0,x1=lq['c'][0]+hw(lq),rq['c'][0]-hw(rq)
     q=P[IX[n+'.seat1']]; q.update(c=((x0+x1)/2,y-2.8-1.,PZ[0]-.8),size=(x1-x0,2.,3.),yaw=0,cut=[12,99,99],on=[lq['id'],rq['id']],fix=[lq['id'],rq['id'],f'prow.{j}.bx*'])
+    P[IX[n]]['street']=n
     if cov: L=ze-z; m=(z+ze)/2; roofed(n,x,m,y,L-.6,w-.8,-90,clear=['lantern.*','prow.*']); dress((x,y+3.9,m),(L+.6,.5,w+1.6),-90,3,TIN); dress((x,y+4.5,m),(L+.2,.7,w*.4),-90,3,TIN)
 def spur_bridges(LAN,PL,PX,PZ):
     spur_bridge(LAN,PL,PX,PZ,7,7,-39,8.,False); spur_bridge(LAN,PL,PX,PZ,5,8,-72,5.,True); spur_bridge(LAN,PL,PX,PZ,2,7,-130,5.,False)
 # ==== the great arch: two trussed steel ribs from rock to rock over the gorge, a street with homes on its back ==============
 # The ribs follow the line of thrust for the deck, the homes and their own weight. They spring from the shelf at -70 in the west and at -58 in the east, each cast into a block of concrete in the rock.
 # Each rib and the posts above it lie in one leaning plane: 7.6 m either side of the street's middle at the deck, 14.2 m at the feet. An arch 148 m high on feet 15 m apart sways; on feet 28 m apart it does not. Seen from the start the outline is the same
-AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-120.5,-70.,106.,-58.; FOOTH,FOOTW=16.,12.      # the blocks under the feet: heavy enough that the storm neither lifts nor slides the windward one (sum: SKELETON.md)
-ARW,ABR,AXR,APR=3.6,2.6,1.7,2.4      # rib width, strut side, diagonal, post
+AZ,ADECK,ACROWN=-61.,87.75,78.; AX0,AY0,AX1,AY1=-120.5,-70.,106.,-58.; FOOTH,FOOTW=16.,12.      # how far the blocks under the feet go down from the end of the rib, and how wide each is
+ARW,ABR,AXR,APR=4.6,2.6,2.2,2.4      # rib width, strut side, diagonal, post. The houses on the street raise the side wind from 50 to 81 MN: ribs 3.6 wide with diagonals of 1.7 fell under it
 APOST=[-156.,-137.,-103.5,-80.5,-57.5,-34.5,-11.5,11.5,34.5,57.5,80.5,117.5,139.,160.]      # where the posts stand. The outer ones keep clear of the edges of the cliffs, so that no foot goes far down
 ADK=[-177.,*[float(x) for x in np.arange(-149.5,162,23.)],176.]                                 # the joints between the lengths of deck
 AUND=ADECK-2.8; ASPLAY=6.6/(AUND+70.)
@@ -92,15 +93,17 @@ def longarch(z=AZ,deck=ADECK,w=20):
     # both ribs go down to the same depth. The north one meets the cliff higher up, where the cliff is a thin edge, and goes on down in a slot cut in the rock: so the two are alike and share the wind
     for q in (-1,1):
         for f,(x,xi,sg) in enumerate(((AX0,nodes[1],-1),(AX1,nodes[-2],1))):      # the seat: a block of concrete let into the rock, set back so that the push goes down through the middle of its foot. On it stands a shoe of cast steel that takes the end of the rib: nothing of the rib runs into the concrete
-            sl=abs((x-xi)/(Y(x)-Y(xi))); h=FOOTH; add('foundation',f'arch.foot{f}.{q}',(x+sg*sl*h,Y(x)-(h+SHOE)/2,at(x,q)[2]),(2*(sl*h+4.),h-SHOE,FOOTW),0,on='rock',col=CONC,**c); add('foundation',f'arch.shoe{f}.{q}',(x+sg*sl*SHOE/2,Y(x)-SHOE/2,at(x,q)[2]),(10.4,SHOE,ARW+(2.2,4.2)[f]),0,on=[f'arch.foot{f}.{q}'],col=dark,strong='steel',**c)
+            sl=abs((x-xi)/(Y(x)-Y(xi))); h=FOOTH; add('foundation',f'arch.foot{f}.{q}',(x+sg*sl*h,Y(x)-(h+SHOE)/2,at(x,q)[2]),(2*(sl*h+4.),h-SHOE,FOOTW),0,on='rock',col=CONC,**c); add('foundation',f'arch.shoe{f}.{q}',(x+sg*sl*SHOE/2,Y(x)-SHOE/2,at(x,q)[2]),(10.4,SHOE,(5.8,7.8)[f]),0,on=[f'arch.foot{f}.{q}'],col=dark,strong='steel',**c)
         for i in range(n):
             A,E_=at(nodes[i],q),at(nodes[i+1],q); a,ya,za=A; b,yb,zb=E_; L=math.dist(A,E_); d=adep((a+b)/2); end=i in (0,n-1); onn=[f'arch.shoe{int(i>0)}.{q}'] if end else [f'arch.{i-1}.{q}' if (a+b)/2<-8 else f'arch.{i+1}.{q}']
             if end:                                      # the rib runs on into its shoe until its whole end is in the steel
-                e=0 if i==0 else 1; P,Q=(A,E_) if e==0 else (E_,A); k_=(d/2*abs(P[0]-Q[0])/abs(P[1]-Q[1])+1.3)/L; P=tuple(p+(p-o)*k_ for p,o in zip(P,Q)); A,E_=(P,Q) if e==0 else (Q,P); a,ya,za=A; b,yb,zb=E_; L=math.dist(A,E_)
+                e=0 if i==0 else 1; P0,Q0=(A,E_) if e==0 else (E_,A); k_=(d/2*abs(P0[0]-Q0[0])/abs(P0[1]-Q0[1])+1.3)/L; P0=tuple(p+(p-o)*k_ for p,o in zip(P0,Q0)); A,E_=(P0,Q0) if e==0 else (Q0,P0); a,ya,za=A; b,yb,zb=E_; L=math.dist(A,E_)
             add('archrib',f'arch.{i}.{q}',((a+b)/2,(ya+yb)/2,(za+zb)/2),(L,d,ARW),0,on=onn,mat=22,truss=True,strong='steel',seg=(A,E_,d,ARW),**c); l=math.hypot(b-a,yb-ya); ux,uy=(b-a)/l,(yb-ya)/l; r=d/2-.35
             T=lambda e,h,v:((a,b)[e]-uy*h*r,(ya,yb)[e]+ux*h*r,(za,zb)[e]+v*(ARW/2-.35)); tube=lambda p,s,t:DR.append((2,p,s,t,0,st,0,(),17,None))      # what is seen: four tubes, zigzag between them
             for v in (-1,1): [tube(T(0,h,v),T(1,h,v),.42) for h in (-1,1)]; m=tuple((s+t)/2 for s,t in zip(T(0,1,v),T(1,1,v))); tube(T(0,-1,v),m,.24); tube(m,T(1,-1,v),.24)
             for h in (-1,1): tube(T(0,h,-1),T(1,h,1),.2)
+    for f in (0,1):      # at each end the two blocks are one: a tie of the same height is cast between them, in the rock. The side wind lifts one rib and presses the other down; in one block the two hold each other, and it can neither lift nor slide (sum: SKELETON.md)
+        l,m=(P[IX[f'arch.foot{f}.{q}']] for q in (-1,1)); z0,z1=l['c'][2]+l['size'][2]/2,m['c'][2]-m['size'][2]/2; add('foundation',f'arch.tie{f}',(l['c'][0],l['c'][1],(z0+z1)/2),(l['size'][0],l['size'][1],z1-z0),0,on='rock',col=CONC,**c); P[-1]['fix']=[f'arch.foot{f}.-1',f'arch.foot{f}.1']
     for i in range(n):                                   # the ribs hold each other in the wind: one diagonal in each length, zigzag as seen from above
         sg=1 if i%2 else -1; e=[(x,y,z_-s*(ARW/2-.3)) for (x,y,z_),s in ((at(nodes[i],-sg),-sg),(at(nodes[i+1],sg),sg))]; add('raker',f'arch.diag{i}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),AXR,AXR),0,on=[f'arch.{i}.{-sg}',f'arch.{i}.{sg}'],col=st,strong='steel',ends3=tuple(e),clear=['arch.foot*','arch.shoe*',f'arch.diag{i-1}',f'arch.diag{i+1}'],**c)
     top={}
@@ -117,6 +120,7 @@ def longarch(z=AZ,deck=ADECK,w=20):
         if und-(Y(x) if ins else foot_on(x,z+7.6,6.,6.))>12: add('beam',f'arch.cap{i}',(x,und-1.2,z),(2.4,2.38,15.2-APR+.1),0,on=[top[i,1],top[i,-1]],col=dark,strong='steel',**c)
     for i,x in enumerate(ADK[1:],1):
         a=ADK[i-1]; xm=(x+a)/2; ln=x-a; under=[k for k,p in enumerate(APOST) if a-.1<=p<=x+.1]; add('slab',f'arch.deck{i}',(xm,deck-1.4,z),(ln+.05,2.8,w),0,on=sorted({top[k,q] for k in under for q in (-1,1)}),mat=2,col=PAVE,walk=True,strong='steel',rho=5.,**c)
+        if AX0<xm<AX1: P[IX[f'arch.deck{i}']]['street']='arch'      # only what hangs over the gorge: half of this street is then half of the arch
         for q in (-1,1): lamp(xm-6,deck+3.3,z+q*2.6,i=4,d=17); lamp(xm+6,deck+3.3,z+q*2.6,i=4,d=17); dress((xm,deck+.55,z+q*(w/2-.1)),(ln,1.1,.1),0,3,(.12,.12,.12),t=3,p=(1.9,0),dist=17)
     # at both ends the street reaches 13 to 17 m past its last pair of posts, over the shelf, and does not touch it: it may grow, shrink and sway, and a steel plate covers the joint
     add('slab','arch.landing',(173.,deck-1.4,z-12.5),(6.,2.8,5.),0,on=['arch.deck15'],mat=2,col=PAVE,walk=True,strong='steel',rho=5.,**c)
@@ -132,5 +136,6 @@ def great_arch(GAU):
     AY,ATHRUST=longarch(); keep('Long Arch street',-177,176,ADECK,ADECK+5,AZ-3.2,AZ+3.2)
     j_g=next(j for j in range(1,13) if abs(level(GAU,j,6)-ADECK)<.1); GAU['doors'][(j_g,6)]=(3.,3.6,2.2); a_=2*math.pi*6.5/24; a_=(29.9*math.cos(a_),-140+29.9*math.sin(a_)),(29.9*math.cos(a_),AZ-10.)
     truss('arch to gauge',*a_,ADECK,5.6,2.8,(f'gauge.{j_g-1}.6','arch.deck8'),into=1.8)      # a flat steel span: the deck of the great arch has nothing below it for a stone arch to push on
+    P[IX['arch to gauge']]['street']='arch to gauge'
     flush('arch to gauge.seat0',0.,-140.,30.,2*math.pi*6.5/24,1.6,.8,0.)
     m_=(a_[0][1]+a_[1][1])/2; roofed('arch to gauge',a_[0][0],m_,ADECK,abs(a_[1][1]-a_[0][1])-.6,4.8,-90,clear=['gauge.*']); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
