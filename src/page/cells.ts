@@ -1,7 +1,7 @@
 // A ground cut into its 64 m cells: what is solid in each (core/place.ts) and what is drawn of it, as one joined mesh. No
 // renderer here: the arrays are plain, so a worker or a build step can make them and the tests can count them.
 //
-// Cost: one draw a cell a pass. Joining 1,000 boxes takes about 1.5 ms (measured on a fast Mac while others worked).
+// Cost: one draw a cell a pass. Joining 1,000 boxes takes about 0.7 ms, and 1 to 3 the first time (measured on a fast Mac while others worked).
 import { cutPlace, type CellData, type PlaceGeo, type Tone } from '../core/place';
 import { cellOf, type CellId } from '../core/space';
 import type { BoxCol, TriCol } from '../core/physics';

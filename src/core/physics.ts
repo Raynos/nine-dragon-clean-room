@@ -1,4 +1,4 @@
-// Rapier world: one fixed body of static colliders per 64 m cell, kinematic character capsules, ray and
+// Rapier world: fixed bodies of static colliders, one for each building in each 64 m cell, kinematic character capsules, ray and
 // shape queries. No renderer, no DOM: the tests run it as it is.
 import RAPIER from '@dimforge/rapier3d-compat';
 import { M } from '../metrics';
@@ -18,7 +18,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -41,7 +41,12 @@ let ready: ReturnType<typeof RAPIER.init> | undefined;
 export class Physics {
   world!: RAPIER.World;
   cc!: RAPIER.KinematicCharacterController;
-  private cells = new Map<CellId, RAPIER.RigidBody>();
+  /** what is in, a body for each building: '' is the ground and whatever belongs to no building */
+  private cells = new Map<CellId, Map<string, RAPIER.RigidBody>>();
+  /** cells that are being put in, a few solids at a time */
+  private coming = new Map<CellId, Map<string, RAPIER.RigidBody>>();
+  /** bodies of cells that have gone, still to be taken apart */
+  private readonly leaving: RAPIER.RigidBody[] = [];
   /** each cell's world stamp, taken when its colliders were first built (project/archive/v1/SAVES.md) */
   private stamps = new Map<CellId, string>();
   private ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
@@ -66,13 +71,12 @@ export class Physics {
     return p;
   }
 
-  private addBoxes(body: RAPIER.RigidBody, boxes: readonly Veil[], g: number) {
-    for (const b of boxes) {
-      const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z)
-        .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
-      if (b.rot) d.setRotation(b.rot);
-      this.world.createCollider(d, body);
-    }
+  private addBoxes(body: RAPIER.RigidBody, boxes: readonly Veil[], g: number) { for (const b of boxes) this.addBox(body, b, g); }
+  private addBox(body: RAPIER.RigidBody, b: Veil, g: number) {
+    const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z)
+      .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
+    if (b.rot) d.setRotation(b.rot);
+    this.world.createCollider(d, body);
   }
 
   /** static geometry on one fixed body of its own */
@@ -80,12 +84,14 @@ export class Physics {
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     const g = groups(G_WORLD, 0xffff);
     this.addBoxes(body, boxes, g);
-    if (tris && tris.idx.length) {
-      // without the flag a body trips over the edge between two flat triangles
-      const d = RAPIER.ColliderDesc.trimesh(new Float32Array(tris.verts), new Uint32Array(tris.idx), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES).setCollisionGroups(g);
-      this.world.createCollider(d, body);
-    }
+    if (tris) this.addTris(body, tris);
     return body;
+  }
+  private addTris(body: RAPIER.RigidBody, tris: TriCol) {
+    if (!tris.idx.length) return;
+    // without the flag a body trips over the edge between two flat triangles
+    const d = RAPIER.ColliderDesc.trimesh(new Float32Array(tris.verts), new Uint32Array(tris.idx), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES).setCollisionGroups(groups(G_WORLD, 0xffff));
+    this.world.createCollider(d, body);
   }
 
   /** a moving piece of ground (train car, lift): placed by hand, in the platform group */
@@ -102,31 +108,62 @@ export class Physics {
   }
 
   addCell(id: CellId, geo: CellGeo) {
+    for (const _ of this.addingCell(id, geo, Infinity));
+  }
+  /** The same, so many solids at a time: it stops after every `step` of them. The cell is there when it has run to its end. A solid takes 3 to 5 millionths of a second to make and as long again in the next step(). */
+  *addingCell(id: CellId, geo: CellGeo, step: number): Generator<void> {
     if (this.cells.has(id)) return;
-    const body = this.addStatic(geo.boxes, geo.tris);
-    this.cells.set(id, body);
+    if (this.coming.has(id)) this.removeCell(id);
+    const bodies = new Map<string, RAPIER.RigidBody>(), g = groups(G_WORLD, 0xffff);
+    const bodyOf = (of = '') => { let b = bodies.get(of); if (!b) bodies.set(of, (b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); return b; };
+    this.coming.set(id, bodies);
+    let n = 0;
+    for (const b of geo.boxes) { this.addBox(bodyOf(b.of), b, g); if (++n % step === 0) { yield; if (this.coming.get(id) !== bodies) return; } }
+    // (all the land of a cell is one collider: 2,000 triangles take about 1.6 ms, and cannot be cut up without edges to trip on)
+    if (geo.tris) { if (n && step !== Infinity) { yield; if (this.coming.get(id) !== bodies) return; } this.addTris(bodyOf(), geo.tris); }
+    bodyOf();
+    this.coming.delete(id);
+    this.cells.set(id, bodies);
     // a cell is generated from its id and the seed (never from the hero or the save), so its stamp is the
     // same on every boot of this build and differs the moment a change moves anything solid in it
     if (!this.stamps.has(id)) this.stamps.set(id, this.computeStamp(id)!);
     // (after the stamp, which is of what is solid)
-    if (geo.veils?.length) this.addBoxes(body, geo.veils, groups(G_VEIL, 0xffff));
+    if (geo.veils?.length) this.addBoxes(bodyOf(), geo.veils, groups(G_VEIL, 0xffff));
   }
-  removeCell(id: CellId) {
-    const body = this.cells.get(id);
-    if (!body) return;
-    this.world.removeRigidBody(body);
-    this.cells.delete(id);
+  /** `slowly`: it is not there any more, but its bodies go bit by bit, as sweep() is called. For cells far behind */
+  removeCell(id: CellId, slowly = false) {
+    for (const from of [this.cells, this.coming]) {
+      for (const body of from.get(id)?.values() ?? []) if (slowly) this.leaving.push(body); else this.world.removeRigidBody(body);
+      from.delete(id);
+    }
+  }
+  /** take apart what removeCell left, so many solids at most: about 0.0015 ms each */
+  sweep(most: number) {
+    for (let body = this.leaving.at(-1); body && most > 0; body = this.leaving.at(-1)) {
+      const n = body.numColliders();
+      if (n <= most) { this.world.removeRigidBody(body); this.leaving.pop(); most -= Math.max(1, n); continue; }
+      for (; most > 0; most--) this.world.removeCollider(body.collider(body.numColliders() - 1), false);
+    }
+  }
+  /** One building's solids, out of every cell that is in, at once: it has fallen, or been taken away */
+  removeBuilding(of: string) {
+    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) { const body = bodies.get(of); if (body) { this.world.removeRigidBody(body); bodies.delete(of); } }
+  }
+  /** what is left in the physics of all that was ever put in: for tests and the page's corner */
+  get counts(): { cells: number; bodies: number; solids: number; leaving: number } {
+    let bodies = 0; for (const c of this.cells.values()) bodies += c.size;
+    return { cells: this.cells.size, bodies, solids: this.world.colliders.len(), leaving: this.leaving.length };
   }
   hasCell(id: CellId) { return this.cells.has(id); }
   loadedCells(): CellId[] { return [...this.cells.keys()]; }
 
   /** The world stamp of a cell, or null before it was first built. A save records the stamp of its cell. */
   stamp(id: CellId): string | null { return this.stamps.get(id) ?? null; }
-  /** Hashes the cell's own body and nothing else: the hero, foes, rides and gates have bodies of their own. */
+  /** Hashes the cell's own bodies and nothing else: the hero, foes, rides and gates have bodies of their own. */
   computeStamp(id: CellId): string | null {
-    const body = this.cells.get(id);
-    if (!body) return null;
-    return worldStamp({ colliders: { forEach(f: (c: StampCollider) => void) { for (let i = 0; i < body.numColliders(); i++) f(body.collider(i)); } } });
+    const bodies = this.cells.get(id);
+    if (!bodies) return null;
+    return worldStamp({ colliders: { forEach(f: (c: StampCollider) => void) { for (const body of bodies.values()) for (let i = 0; i < body.numColliders(); i++) f(body.collider(i)); } } });
   }
 
   /** Make queries see colliders added since the last step (a zero-length step: nothing moves). Never after

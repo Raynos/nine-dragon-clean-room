@@ -25,10 +25,17 @@ const FINE = 0.25;
 const TOUCH = 2.5;
 /** a failed load is tried again after this long (s) */
 const RETRY = 0.5;
+/** solids put in on one tick, and taken out: about 0.7 ms and 0.4 ms (measured on a fast Mac while others worked). Counted so many at a time */
+const SOLIDS = 160, GONE = 250, STEP = 40;
+/** the ground he left stays in for so far round (m) while he is in the air */
+const LEFT = 24;
+/** s on his feet before it counts as standing: a heel on a ledge on the way down does not */
+const STANDS = 0.4;
 
 type Cell =
   | { st: 'loading'; stop: AbortController }
   | { st: 'loaded'; data: CellData }
+  | { st: 'going'; data: CellData; work: Generator<void> }
   | { st: 'in'; since: number }
   | { st: 'failed'; at: number };
 
@@ -64,6 +71,11 @@ export class CellStream {
     return out;
   }
 
+  /** where he left the ground, while he is off it */
+  left: Vec | null = null;
+  private stood: Vec | null = null;
+  private feet = 0;
+
   private last: Vec | null = null;
   /** how they really move: someone aboard a train has little speed of their own */
   private going(p: Vec, v: Vec): Vec {
@@ -73,24 +85,33 @@ export class CellStream {
     return moved > Math.hypot(v.x, v.y, v.z) && moved <= M.topSpeed * 1.5 ? m : v; // (more than that was a teleport)
   }
 
-  /** One tick, before the hero moves: their feet, and the speed they have of their own. */
-  tick(p: Vec, own: Vec): void {
+  /** One tick, before the hero moves: their feet, and the speed they have of their own. `off`: they are off the ground.
+   *  Then the place they left stays in until they stand again, there or anywhere: a rope up, or a fall that kills, brings them back to it. */
+  tick(p: Vec, own: Vec, off = false): void {
     this.n++;
+    this.feet = off ? 0 : this.feet + M.tick;
+    if (this.feet >= STANDS || !this.stood) { this.stood = { ...p }; this.left = null; } else if (off) this.left ??= this.stood;
     const v = this.going(p, own), want = [...this.wanted(p, v)].sort((a, b) => a[1] - b[1]);
     const ids = new Set(want.map(([id]) => id));
 
     // out: what nobody wants and is well behind. What was only asked for is called off at once.
     for (const [id, c] of this.cells) {
       if (ids.has(id)) continue;
-      if (c.st === 'in') { if (boxDistance(id, p) > M.streamKeep) this.drop(id); }
+      if (c.st === 'in' || c.st === 'going') { if (boxDistance(id, p) > M.streamKeep && !(this.left && boxDistance(id, this.left) <= LEFT)) this.drop(id); }
       else { if (c.st === 'loading') c.stop.abort(); this.cells.delete(id); }
     }
-    // in: nearest first. Colliders cost a moment, so one a tick; but never let the hero wait for that.
-    let put = 0;
+    // in: nearest first. Solids cost a moment, so a few a tick, of one cell at a time; but never let the hero wait for that.
+    let put = 0, solids = 0;
     for (const [id, eta] of want) {
-      const c = this.cells.get(id);
-      if (c?.st === 'loaded' && (put < this.perTick || eta < 2 * FINE)) { this.put(id, c.data); put++; }
+      let c = this.cells.get(id);
+      const now = eta < 2 * FINE;
+      if (c?.st === 'loaded' && (now || (put < this.perTick && solids < SOLIDS))) this.cells.set(id, (c = { st: 'going', data: c.data, work: this.place.adding(id, c.data, STEP) }));
+      if (c?.st !== 'going') continue;
+      let done = false;
+      while (!done && (now || solids < SOLIDS)) { done = !!c.work.next().done; solids += STEP; }
+      if (done) { this.put(id, c.data); put++; }
     }
+    this.place.phys.sweep(GONE);
     // ask: nearest first, so many at once; a farther one is called off when a nearer one has no room
     let room = this.parallel - [...this.cells.values()].filter((c) => c.st === 'loading').length;
     for (const [id, eta] of want) {
@@ -119,13 +140,12 @@ export class CellStream {
     );
   }
   private put(id: CellId, data: CellData): void {
-    this.place.addCell(id, data);
     this.meshes?.add(id, data);
     this.cells.set(id, { st: 'in', since: this.n });
   }
   private drop(id: CellId): void {
-    this.place.removeCell(id);
-    this.meshes?.remove(id);
+    this.place.removeCell(id, true);
+    if (this.cells.get(id)?.st === 'in') this.meshes?.remove(id);
     this.cells.delete(id);
   }
 

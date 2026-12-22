@@ -1,4 +1,4 @@
-// Ren Tao as he is drawn: what the mover did, told to the animated body (src/hero). Cost: about 0.5 ms and 6 draws a pass.
+// Ren Tao as he is drawn: what the mover did, told to the animated body (src/hero). Cost: about 1.1 ms a frame (measured in the page while others worked).
 import { create, type Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
 import type { Climber } from '../move/climber';

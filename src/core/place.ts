@@ -45,12 +45,18 @@ export class Place {
   }
   /** queries see it after the next step of the world */
   addCell(id: CellId, data: CellData): void {
-    this.phys.addCell(id, data);
+    for (const _ of this.adding(id, data, Infinity));
+  }
+  /** The same, `step` solids at a time (Physics.addingCell); it is there when it has run to its end */
+  *adding(id: CellId, data: CellData, step: number): Generator<void> {
+    yield* this.phys.addingCell(id, data, step);
+    if (!this.phys.hasCell(id)) return;
     this.anchors.add(data.anchors);
     if (data.updrafts.length) this.updrafts.set(id, data.updrafts);
   }
-  removeCell(id: CellId): void {
-    this.phys.removeCell(id);
+  /** `slowly`: see Physics.removeCell */
+  removeCell(id: CellId, slowly = false): void {
+    this.phys.removeCell(id, slowly);
     this.anchors.removeCell(id);
     this.updrafts.delete(id);
   }

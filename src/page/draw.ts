@@ -37,13 +37,31 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
   return g;
 }
 
+/** Another look for the same ground, handed to Page.open as `look`. What it leaves out stays plain. It is made when the
+ *  renderer is ready and before any cell is in. With `light` it brings its own lights, and the plain sun and fill are not there. */
+export interface Look {
+  /** for the joined mesh of every cell: the attributes are position, and normal with the tone in w (cells.ts) */
+  material?: THREE.Material;
+  /** once a frame, before it is drawn: where he stands */
+  light?(feet: Vec): void;
+  /** in place of renderer.render */
+  draw?(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera): void;
+  /** the picture in CSS pixels, and how many real ones to each */
+  size?(w: number, h: number, ratio: number): void;
+  /** a cell has come in, with its mesh in the scene; and before it goes out */
+  add?(id: CellId, cell: PageCell, mesh: THREE.Mesh): void;
+  remove?(id: CellId): void;
+}
+export type MakeLook = (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier) => Look | Promise<Look>;
+
 export class Drawing implements CellMeshes {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(60, 1, NEAR, 900);
   readonly sun = new THREE.DirectionalLight(0xfff0dd, 3);
   readonly fill = new THREE.HemisphereLight(0xbfd4e6, 0x6a6058, 1.5);
   readonly sunFrom = new THREE.Vector3(26, 52, 30);
-  readonly material = plain();
+  material: THREE.Material = plain();
+  private own: Look = {};
   private readonly cells = new Map<CellId, THREE.Mesh>();
   /** triangles in the cells that are in */
   triangles = 0;
@@ -52,11 +70,17 @@ export class Drawing implements CellMeshes {
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier) {
     const haze = new THREE.Color(0x93a4b1), s = this.scene;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
     s.background = haze; s.fog = new THREE.Fog(haze, 90, 520);
     const c = this.sun.shadow.camera; Object.assign(c, { left: -SHADE, right: SHADE, top: SHADE, bottom: -SHADE, near: 1, far: 140 });
     this.sun.castShadow = true; this.sun.shadow.mapSize.setScalar(tier.shadowMap); this.sun.shadow.normalBias = 0.05; this.sun.shadow.bias = -0.0003;
     s.add(this.sun, this.sun.target, this.fill);
+  }
+  /** before the first cell is in */
+  async use(make: MakeLook, tier: Tier): Promise<void> {
+    const look = this.own = await make(this.renderer, this.scene, this.camera, tier);
+    if (look.material) this.material = look.material;
+    if (look.light) this.scene.remove(this.sun, this.sun.target, this.fill);
   }
 
   add(id: CellId, data: PageCell): void {
@@ -65,9 +89,11 @@ export class Drawing implements CellMeshes {
     m.position.set(...data.mesh.at); m.name = id; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
     this.cells.set(id, m); this.scene.add(m);
     this.triangles += data.mesh.idx.length / 3; this.bytes += size(g);
+    this.own.add?.(id, data, m);
   }
   remove(id: CellId): void {
     const m = this.cells.get(id); if (!m) return;
+    this.own.remove?.(id);
     this.triangles -= m.geometry.index!.count / 3; this.bytes -= size(m.geometry);
     this.scene.remove(m); m.geometry.dispose(); this.cells.delete(id);
   }
@@ -88,9 +114,11 @@ export class Drawing implements CellMeshes {
   size(w: number, h: number, ratio: number): void {
     this.renderer.setPixelRatio(ratio); this.renderer.setSize(w, h, false);
     this.camera.aspect = w / Math.max(1, h); this.camera.updateProjectionMatrix();
+    this.own.size?.(w, h, ratio);
   }
   /** the light goes with him, in whole steps of the shadow's own grid, so that its edges do not crawl */
   light(at: Vec): void {
+    if (this.own.light) { this.own.light(at); return; }
     const step = (SHADE * 2) / this.sun.shadow.mapSize.x * 8, snap = (v: number) => Math.round(v / step) * step;
     this.sun.target.position.set(snap(at.x), snap(at.y), snap(at.z)); this.sun.position.copy(this.sun.target.position).add(this.sunFrom);
   }
@@ -98,6 +126,6 @@ export class Drawing implements CellMeshes {
     const c = this.camera; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(pitch, yaw, roll, 'YXZ');
     if (c.fov !== fov) { c.fov = fov; c.updateProjectionMatrix(); }
   }
-  draw(): void { this.renderer.render(this.scene, this.camera); }
+  draw(): void { if (this.own.draw) this.own.draw(this.renderer, this.scene, this.camera); else this.renderer.render(this.scene, this.camera); }
 }
 const size = (g: THREE.BufferGeometry): number => Object.values(g.attributes).reduce((n, a) => n + (a.array as Float32Array).byteLength, g.index!.array.byteLength);

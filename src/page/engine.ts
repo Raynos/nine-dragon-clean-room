@@ -20,7 +20,7 @@ import { fullRatio, pickTier, type Tier } from '../render/tier';
 import { touchControls } from '../ui/touch';
 import { Body } from './body';
 import { Cells, type PageCell } from './cells';
-import { Drawing } from './draw';
+import { Drawing, type MakeLook } from './draw';
 import type { Built, Station } from './ground';
 import { Parts } from './parts';
 
@@ -28,6 +28,8 @@ export interface Options {
   query?: URLSearchParams; tier?: Tier;
   /** another mover for this ground than the hero of src/move */
   mover?: (place: Place, at: Vec, facing: number, built: Built) => Climber;
+  /** another material, light and last step than the plain ones (draw.ts, Look) */
+  look?: MakeLook;
 }
 
 export class Page {
@@ -75,7 +77,9 @@ export class Page {
     const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' });
     const [phys] = await Promise.all([Physics.create(), renderer.init()]);
     const start = built.stations.find((s) => s.id === q.get('at')) ?? built.stations[0];
-    const page = new Page(canvas, built, new Cells(built), phys, new Place(phys), new Drawing(renderer, tier), tier, start, o);
+    const drawing = new Drawing(renderer, tier);
+    if (o.look) await drawing.use(o.look, tier);
+    const page = new Page(canvas, built, new Cells(built), phys, new Place(phys), drawing, tier, start, o);
     for (const l of built.geo.labels) page.drawing.label(l);
     return page;
   }
@@ -91,7 +95,7 @@ export class Page {
     this.time += M.tick;
     this.input.update(this.time);
     Object.assign(this.was, hero.pos);
-    parts.time('cells', () => stream.tick(hero.pos, hero.vel));
+    parts.time('cells', () => stream.tick(hero.pos, hero.vel, !hero.grounded));
     // (the ground he could touch is not in yet: time stands still)
     this.held = stream.holds(hero.pos, hero.vel);
     if (!this.held) {
