@@ -25,6 +25,7 @@ import { HisSounds } from '../../src/audio/his-sounds';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
 import { FoeBody, HeroBody } from '../../src/yard/bodies';
+import { heroParts, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
 import type { Hero } from '../../src/hero/hero';
@@ -49,7 +50,7 @@ export class OneGame implements PlayedGame {
   private readonly foes = new Map<Foe, FoeBody>(); /** bodies of men who are gone, for the next of their kind. New ones at every try filled the page until it stood still: whatever lights a body keeps it */ private readonly spare: FoeBody[] = []; private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
   private readonly blur = new SteelBlur(); private readonly contact: Contact; private readonly looked = { x: 0, y: 0 }; private hooks = new CarHooks();
 
-  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark) {
+  private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark, made?: Parts) {
     this.phys = phys; this.marks = parts.marks; this.lowest = Math.min(...Object.values(parts.marks).map((m) => m.at.y)); const { ground } = parts, spawn = { ...start.at };
     this.place = new Place(phys, { solids: ground.solids, veils: parts.lens ?? [], anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
     this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
@@ -64,13 +65,13 @@ export class OneGame implements PlayedGame {
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
     this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
-    this.body = new HeroBody(fight); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
+    this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
     this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
   static async open(id: string, screen: Screen, parts: PlaceParts, drift: Drift, input: Input, told: Told, mark: string): Promise<OneGame> {
-    const [phys, view] = await Promise.all([Physics.create(), screen.scene(id, parts, told.phone, drift)]);
-    const game = new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark]);
+    const [phys, view, made] = await Promise.all([Physics.create(), screen.scene(id, parts, told.phone, drift), heroParts()]);
+    const game = new OneGame(id, screen, view, parts, phys, drift, input, told, parts.marks[mark], made);
     await Worn.on(game.him, 'ren-tao', { close: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
   }
   get scene(): Scenery['scene'] { return this.view.scene; }

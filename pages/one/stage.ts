@@ -37,8 +37,9 @@ export class Screen {
     const { renderer, camera, wear: { scans, dirt, rooms } } = this, scene = new THREE.Scene(), look = p.look ?? { shapes: {} }, all = [...Object.values(look.shapes), ...(look.movers ?? []).map((m) => m.shape)];
     const light = await oneLight(renderer, scene, camera, { place: 'market', ...p.lights, solids: p.solids, lamps: p.lamps, wet: p.wet, bulb: p.bulb, phone }), { now, mirror } = light;
     const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }), m = new THREE.Matrix4(); scene.add(pieces.group);
-    // (the market is made while he fights ten men on the roof: a few milliseconds of it, then a picture, then on)
-    let since = performance.now(); const breath = async (): Promise<void> => { if (performance.now() - since < 5) return; await new Promise((r) => setTimeout(r)); since = performance.now(); };
+    // (the market is made while Ho talks: four milliseconds of it in a picture and no more. The first place of all has nobody to wait for)
+    const behind = screen.pictures > 0; let since = performance.now();
+    const breath = async (): Promise<void> => { if (!behind || performance.now() - since < 4) return; await new Promise<void>((r) => { const go = (): void => { clearTimeout(bell); r(); }, bell = setTimeout(go, 100); requestAnimationFrame(go); }); since = performance.now(); };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), new THREE.Matrix4()); await breath(); }
     const movers = (look.movers ?? []).map((v, i) => { const name = `mover ${i}`; v.at(0, m); pieces.add(name, v.shape.build(), m); return { v, name }; });
     const mesh = (g: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(g, by); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; scene.add(x); };
