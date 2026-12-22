@@ -47,7 +47,7 @@ export async function galleryFall({ phone = false, clock = 18.25 }: { phone?: bo
   away.push(() => house.dispose(), () => { for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); });
   return {
     group, lens: { eye, aim, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }, fov: 50 }, get at() { return t - CUT; }, get over() { return replay.over; }, begin() { on = true; },
-    tick(dt) { if (!on) return; t += dt; if (!veiled && t >= CUT) { veiled = true; house.veil(-46, -9, phone ? 130 : 290, 14); } for (rest += dt; rest > 1 / 120; rest -= 1 / 60) { replay.tick(); house.tick(); } }, frame(dt) { if (on) house.frame(dt); },
+    tick(dt) { if (!on) return; t += dt; if (!veiled && t >= CUT) { veiled = true; house.veil(-46, -8, phone ? 190 : 290, 14); } for (rest += dt; rest > 1 / 120; rest -= 1 / 60) { replay.tick(); house.tick(); } }, frame(dt) { if (on) house.frame(dt); },
     stop() { on = false; group.removeFromParent(); for (const f of away.splice(0)) f(); group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (m.material as THREE.Material).dispose(); }); },
   };
 }
