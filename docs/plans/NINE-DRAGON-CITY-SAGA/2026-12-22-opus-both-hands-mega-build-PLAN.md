@@ -735,7 +735,9 @@ every argument.
 - **P5** A bot attacking her front lands nothing. One dashing left after her blow does.
 - **P6** Bot and person climb a 100 m grey tower. The highest reach with every move
   chained is measured.
-- **P7** A 250 m drop with the landing in view and no wall crossed. On bare ground 24 m
+- **P7** A 250 m drop with no wall crossed. He is in every picture of it. The mark of his
+  landing is too, at its place, or at the picture's edge while that place is out of view.
+  The place itself is in view for the last 3 s. On bare ground 24 m
   hurts and 26 m kills, ten times in ten. Hook, umbrella, ledge, awnings and deep water
   each save him from 60, 120 and 250 m. He gets his last moment in 20 deadly falls out
   of 20. After 20 deaths he is back in control within 3 s, within 10 m of where he left
