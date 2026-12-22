@@ -79,12 +79,19 @@ def read(r):
     return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and not fell and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
 
 
+WIND = os.environ.get('CITYWIND')      # the wind each piece gets in the whole city (collapse-fast/citywind.py file ...). Without it a group stands in the open, and single inner pieces may get less than in the city
+blew = 'own wind'
+
+
 def cut(T, names):
     """a group as teststand.py cuts it and hangs it on what is missing, with its wind: the pieces, the test's own form of them, the city"""
     sel = json.loads(json.dumps(T.pick(names)))
     if not sel: return None
-    d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0); d = T.double(d, 1.)
-    return sel, d, T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
+    d, _ = T.export(sel, names); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.feet_lost(d, c0, T.export.uncut); T.set_wind(d, c0)
+    if WIND:
+        global blew
+        import citywind; blew = citywind.onto(d, c0, WIND, json.load(open('../versions.json'))['id'])
+    d = T.double(d, 1.); return sel, d, T.wind.put(T.City(json.loads(json.dumps(d)), log=lambda *a: None))
 
 
 def group(T, names):
