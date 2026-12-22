@@ -12,6 +12,8 @@ const SRC = resolve(import.meta.dirname, '../../src');
 const MISSION = /^(one|film\/scenes)\/|\/m\d+(-[\w-]+)?\.ts$/;
 /** A district's own folder may name places: itself, and those its ways lead to (src/zone/city/district.ts, `ways`). No quest, no mission, no camp and nobody */
 const PLACE = /^districts\//;
+/** A district's card is data, and says which mission opens a way (src/zone/city/district.ts, `until`): that one field on that one file, and only a mission. Whoever needs the name reads it from the card */
+const opens = (file: string, code: string): string => (/^districts\/[\w-]+\/card\.ts$/.test(file) ? code.replace(/\buntil: '(m\d+)'/g, "until: ''") : code);
 /** Tables and plans that only list by name what is there. Whoever is new here gives the reason. */
 const LISTS: Record<string, { why: string; names: string[] }> = {
   'faces/person.ts': { why: 'how each person of the story looks: a row for each head', names: ['madam-rain', 'foreman-wu'] },
@@ -37,10 +39,15 @@ it('the check sees a name when there is one', () => {
   expect(named("if (quest.id === 'seven-doors') open();\nlog.raise(`m6.fell`);\nconst x = \"m20\";", names())).toEqual([[1, 'seven-doors'], [2, 'm6'], [3, 'm20']]);
   expect(named("// 'm6' in a remark\nconst seven = 'doors', m6 = 'm66';", names())).toEqual([]);
 });
+it('a card may say which mission opens a way, and nothing else about it', () => {
+  const says = (file: string, code: string): string[] => named(opens(file, code), names()).map(([, name]) => name), way = "{ to: 'gate', until: 'm18' }";
+  expect(says('districts/new-tower/card.ts', way)).toEqual([]); expect(says('districts/new-tower/look.ts', way)).toEqual(['m18']); expect(says('zone/city/edge.ts', way)).toEqual(['m18']);
+  expect(says('districts/new-tower/card.ts', "{ mission: 'm18' }")).toEqual(['m18']); expect(says('districts/new-tower/card.ts', "{ until: 'seven-doors' }")).toEqual(['seven-doors']);
+});
 it('nothing in src/ names a quest, a mission, a camp or a district', () => {
   const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !MISSION.test(f)), places = new Set([...story().quests.map((q) => q.place), ...shares.map((s) => s.id)]);
   expect(files.length).toBeGreaterThan(100);
-  expect(files.flatMap((f) => named(readFileSync(join(SRC, f), 'utf8'), names()).filter(([, name]) => !LISTS[f]?.names.includes(name) && !(PLACE.test(f) && places.has(name))).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
+  expect(files.flatMap((f) => named(opens(f, readFileSync(join(SRC, f), 'utf8')), names()).filter(([, name]) => !LISTS[f]?.names.includes(name) && !(PLACE.test(f) && places.has(name))).map(([line, name]) => `src/${f}:${line} names "${name}"`))).toEqual([]);
 });
 it('a mission is one more file: the book holds every file in story/quests/, and no list of them exists', () => {
   const files = readdirSync(resolve(SRC, '../story/quests')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')).sort();
