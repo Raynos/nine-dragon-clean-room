@@ -46,6 +46,8 @@ class Yard {
   }
   private begins(): void {
     const { foe } = this; if (!foe || foe.gone || this.fights) return; this.spoke = true; this.fights = true; foe.hold(0); foe.wake(); this.offers();
+    // (one against one: close to them and off the line between them, until he is beaten, or gone too far)
+    this.o.plays({ hands: 'all', duel: true, tick: () => (this.fights && this.foe === foe ? 'on' : 'done'), stop() {} });
   }
   private beaten(): void {
     const { o } = this; this.done = true; this.fights = false; this.offers();
