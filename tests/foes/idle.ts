@@ -1,6 +1,7 @@
 // How long an awake foe does nothing: on his feet, in no blow, and not half a metre from where he stood. It is measured by
 // where he gets to, not by what he wants: one who changes his mind every tick trembles on the spot, and that is nothing too. (Out of breath
 // for all to see is something: it is the player's chance. So is loading up on a balcony, between two shots.)
+import { EASE, type EaseId } from '../../src/combat/ease';
 import { box } from '../bot';
 import type { Fight } from '../../src/combat/fight';
 import { ORDINARY } from '../../src/combat/bot';
@@ -53,15 +54,17 @@ export const PLACES: Readonly<Record<string, (id: string, seed: number, level: n
   },
 };
 
-export async function standing(id: string, place: string, seed: number, level: number, secs: number): Promise<Map<string, Idle>> {
-  const r = await PLACES[place](id, seed, level), w = new IdleWatch(r.fight, place);
+export async function standing(id: string, place: string, seed: number, level: number, secs: number, ease: EaseId = 'normal'): Promise<Map<string, Idle>> {
+  const r = await PLACES[place](id, seed, level), w = new IdleWatch(r.fight, `${place}, ${ease}`);
+  r.fight.ease = EASE[ease];
   r.run(secs, () => { r.fighter.hp = r.fighter.maxHp; w.tick(); return false; });
   return w.longest;
 }
 
 /** three of them, and an ordinary player */
-export async function brawl(seed: number, level: number, secs: number): Promise<Map<string, Idle>> {
-  const g = new Rng(seed), r = await ring({ level, seed }), w = new IdleWatch(r.fight, `three of them, seed ${seed}, level ${level}`);
+export async function brawl(seed: number, level: number, secs: number, ease: EaseId = 'normal'): Promise<Map<string, Idle>> {
+  const g = new Rng(seed), r = await ring({ level, seed }), w = new IdleWatch(r.fight, `three of them, seed ${seed}, level ${level}, ${ease}`);
+  r.fight.ease = EASE[ease];
   for (let i = 0; i < 3; i++) { const a = g.range(0, 6.28), d = g.range(5, 11); put(r, g.pick(EVERY), Math.sin(a) * d, Math.cos(a) * d, 50, false); }
   r.play(ORDINARY, seed);
   for (let i = 0; i < secs / M.tick && r.fight.fighting; i++) { r.tick(); r.fighter.hp = Math.max(r.fighter.hp, r.fighter.maxHp / 2); w.tick(); }
