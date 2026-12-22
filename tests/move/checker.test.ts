@@ -56,43 +56,60 @@ it('240 deaths, wherever he runs: he stands again within 10 m of where he left t
   for (let k = 0; k < 250; k++) {
     const d = yard.drops[k % 3], at = [{ x: r(50, 115), y: d.height + 0.05, z: d.edge - r(1, 9) }, { x: 13.6, y: 45.05, z: -6 }, { x: r(-8, 8), y: 100.05, z: r(-8, 8) }, { x: -13.8, y: 74.45, z: 9 }][k % 4];
     const h = new Hands(place, at, catches, 0), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
-    let a = r(0, 6.3), left = { ...h.hero.pos };
+    let a = r(0, 6.3), left = { ...h.hero.pos }, was = ''; const tale: string[] = [];
     for (let i = 0; i < 60 * 40 && !h.hero.dead; i++) {
       if (i % 40 === 0) { a += r(-0.9, 0.9); if (r(0, 1) < 0.5) h.pad.tap('jump'); if (r(0, 1) < 0.15) h.pad.tap('dodge'); }
       h.stick(Math.sin(a), Math.cos(a)); h.tick(); back.tick(M.tick);
+      const now = `${h.hero.st}${h.hero.grounded ? '' : ' in the air'}`; if (now !== was) { was = now; tale.push(`${now} ${h.hero.pos.y.toFixed(0)}`); }
       if (h.hero.grounded && (h.hero.st === 'move' || h.hero.st === 'dodge')) left = { ...h.hero.pos };
     }
-    if (h.hero.dead) { n++; for (let i = 0; i < 300 && h.hero.dead; i++) back.tick(M.tick); const p = h.hero.pos, m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z); if (m >= N.backWithin) far.push(`${m.toFixed(0)} m`); }
+    if (h.hero.dead) { n++; for (let i = 0; i < 300 && h.hero.dead; i++) back.tick(M.tick); const p = h.hero.pos, m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z); if (m >= N.backWithin) far.push(`${m.toFixed(0)} m, left at ${left.x.toFixed(1)} ${left.y.toFixed(1)} ${left.z.toFixed(1)}: ${tale.slice(-9).join(', ')}`); }
     h.remove();
   }
   if (process.env.SAY) console.log('deaths', n, 'too far', JSON.stringify(far));
   expect(n).toBeGreaterThan(200); expect(far).toEqual([]);
 }, 400000);
 
-it('while a ledge is marked a press takes it, however late, whatever the stick does; and the mark is there long enough to press', () => {
-  const rng = new Rng(3), r = (a: number, b: number) => rng.range(a, b), failed: string[] = [], shown: number[] = []; let pressed = 0; const late: number[] = [];
-  for (let k = 0; k < 160; k++) {
-    const d = yard.drops[k % 3], h = new Hands(place, { x: d.x.ledges + r(-3, 3), y: d.height + 0.05, z: d.edge - 3 }, catches, 0), o = r(0.6, 2.6), nth = 1 + Math.floor(r(0, 4)), wait = Math.floor(r(0, 24)); let mark: number | null = null; h.hero.umbrella = false;
+it('while a ledge is marked a press takes it, however late; and wherever the fall is long enough a mark stands 0.7 s before its last moment', () => {
+  const rng = new Rng(3), r = (a: number, b: number) => rng.range(a, b), failed: string[] = [], stood: number[] = [], short: string[] = [], late: number[] = [];
+  for (let k = 0; k < 360; k++) {
+    // he presses once, so long after a mark came (ticks), and not before he has fallen so far (m)
+    const d = yard.drops[k % 3], h = new Hands(place, { x: d.x.ledges + r(-3, 3), y: d.height + 0.05, z: d.edge - 3 }, catches, 0), o = r(0.6, 2.6), wait = Math.floor(r(0, 54)), from = r(0, d.height * 0.6); h.hero.umbrella = false;
     h.stick(0, 1); h.run(3, () => h.hero.pos.z > d.edge - 0.3); h.pad.tap('jump'); h.run(0.1);
-    let seen = 0, on = 0, at = -1;
+    // (marks may follow right on one another: he sees one all the while)
+    let on = 0, at = -1;
     for (let i = 0; i < 60 * 14 && !h.hero.heldFast && !h.hero.dead; i++) {
-      // (one mark may follow right on another: they are told apart by their lip)
-      const lip = h.hero.near?.y ?? null, near = lip !== null;
-      if (lip !== mark) { if (on && at < 0) shown.push(on); on = 0; mark = lip; if (near) seen++; }
-      if (near) on++;
-      if (at < 0 && near && seen >= nth && on > wait) { at = i; pressed++; late.push(on); h.pad.tap('jump'); }
+      if (h.hero.near) on++; else { if (on && at < 0) { stood.push(on); if (h.hero.drop > 32 && on < N.ledgeFair * 60) short.push(`${d.height} m, ${o.toFixed(1)} m out, at ${h.hero.drop.toFixed(0)}: ${on}`); } on = 0; }
+      if (at < 0 && h.hero.near && on > wait && h.hero.drop > from) { at = i; late.push(on); h.pad.tap('jump'); }
       const side = (i >> 3) % 2 ? 0.6 : -0.6, w = (d.edge + o - h.hero.pos.z) * 0.5 - h.hero.vel.z * 0.18;
       if (at >= 0) h.stick(side, 1); else h.stick(0, Math.max(-1, Math.min(1, w)));
       h.tick();
-      if (at >= 0 && i > at + 40) break;
+      if (at >= 0 && i > at + 70) break;
     }
-    if (at >= 0 && h.hero.st !== 'hang' && h.hero.st !== 'mantle') failed.push(`${d.height}: pressed ${on} ticks in, ${h.hero.st}`);
+    if (at >= 0 && h.hero.st !== 'hang' && h.hero.st !== 'mantle') failed.push(`${d.height} m, ${o.toFixed(1)} m out: pressed ${late.at(-1)} ticks in, ${h.hero.st}`);
     h.remove();
   }
-  if (process.env.SAY) console.log('pressed', pressed, 'ticks in', late.sort((a, b) => a - b).join(' '), '| failed', JSON.stringify(failed), '| marks last', [...shown].sort((a, b) => a - b).join(' '));
-  expect(pressed).toBeGreaterThan(80); expect(failed).toEqual([]);
-  // (a third of a second, on the slowest hands' side of it)
-  shown.sort((a, b) => a - b); expect(shown[Math.floor(shown.length / 2)] / 60).toBeGreaterThan(0.3);
+  if (process.env.SAY) console.log('pressed', late.length, 'ticks in', late.sort((a, b) => a - b).join(' '), '| failed', JSON.stringify(failed), '| marks stood', stood.sort((a, b) => a - b).join(' '), '| short', JSON.stringify(short));
+  expect(late.length).toBeGreaterThan(80); expect(failed).toEqual([]); expect(short).toEqual([]);
+}, 180000);
+
+it('a person who sees a mark 0.3 to 0.35 s late, and presses once, saves himself in most falls', () => {
+  const rng = new Rng(11), r = (a: number, b: number) => rng.range(a, b), lost: string[] = []; let pressed = 0, byThemselves = 0, onIt = 0, n = 0;
+  for (let k = 0; k < 120; k++) {
+    const d = yard.drops[k % 3], h = new Hands(place, { x: d.x.ledges + r(-3, 3), y: d.height + 0.05, z: d.edge - 3 }, catches, 0), o = r(0.6, 2.6), late = Math.round(r(0.3, 0.35) * 60); h.hero.umbrella = false;
+    h.stick(0, 1); h.run(3, () => h.hero.pos.z > d.edge - 0.3); h.pad.tap('jump'); h.run(0.1);
+    let on = 0, press = false;
+    for (let i = 0; i < 60 * 14 && !h.hero.heldFast && !h.hero.dead; i++) {
+      on = h.hero.near ? on + 1 : 0; if (!press && on > late) { press = true; h.pad.tap('jump'); }
+      const w = (d.edge + o - h.hero.pos.z) * 0.5 - h.hero.vel.z * 0.18; h.stick(0, Math.max(-1, Math.min(1, w))); h.tick();
+    }
+    n++; const held = h.hero.st === 'hang' || h.hero.st === 'mantle';
+    // (he steered on to a ledge himself, and lives: his hands had nothing to do with it)
+    if (h.hero.grounded && !h.hero.dead) onIt++; else if (!held) lost.push(`${d.height} m, ${o.toFixed(1)} m out: ${h.hero.st}${press ? ', pressed' : ''}`); else if (press) pressed++; else byThemselves++;
+    h.remove();
+  }
+  if (process.env.SAY) console.log('late person: of', n, 'by a press', pressed, 'by themselves', byThemselves, 'came down on one alive', onIt, 'lost', JSON.stringify(lost));
+  expect((pressed + byThemselves) / (n - onIt)).toBeGreaterThan(0.9); expect(n - onIt).toBeGreaterThan(60);
 }, 180000);
 
 it.each([60, 120, 250])('W held off the %i m roof: the camera looks down and never turns, and he lands straight ahead', (height) => {
@@ -103,4 +120,10 @@ it.each([60, 120, 250])('W held off the %i m roof: the camera looks down and nev
     turned = Math.max(turned, Math.abs(cam.yaw - Math.PI)); down = Math.min(down, cam.look.pitch);
   }
   expect(h.hero.dead).toBe(true); expect(turned).toBeLessThan(0.01); expect(Math.abs(h.hero.pos.x - d.x.bare)).toBeLessThan(0.5); expect(down).toBeLessThan(-0.7); h.remove();
+});
+
+it('off the end of the ground, with nothing under him, he dies and is put back', () => {
+  const h = new Hands(place, { x: 0, y: 40, z: 5000 }, catches), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
+  for (let i = 0; i < 60 * 10 && !back.took; i++) { h.tick(); back.tick(M.tick); }
+  expect(back.deaths).toBe(1); expect(h.hero.dead).toBe(false); expect(h.hero.pos.y).toBeGreaterThan(-1); h.remove();
 });

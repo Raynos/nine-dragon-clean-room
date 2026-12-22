@@ -77,11 +77,21 @@ export class Climber extends Mover {
   private jumpsWas = 0;
   /** the marked lip he has pressed for: his hands go to it */
   private taking: Lip | null = null;
+  /** he is to be out in front of it in so long (s): first out, then down to it */
+  private takingT = 0;
+  /** the look ahead is shared out over a few ticks */
+  private turn = 0;
+  /** how long some lip has been marked without a break (s) */
+  private marked = 0;
   private asked = 0;
   private onFoot = 0;
   private wasDriven = false;
   private path: { a: Vec; b: Vec; c: Vec; d: Vec; time: number } | null = null;
   private ease: Vec | null = null;
+  /** the holds he is climbing down on to, from above */
+  private down: HoldFace | null = null;
+  /** the first part of it: back to the edge (s) */
+  private downWalk = 0;
   private drift = 0;
 
   constructor(place: Place, at: Vec, facing = Math.PI, catches?: Catches | CatchGeo) {
@@ -116,8 +126,8 @@ export class Climber extends Mover {
   }
   override teleport(p: Vec, facing = this.facing): void {
     super.teleport(p, facing);
-    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null; this.taking = null;
-    this.late = this.spent = false; this.noHands = this.noWall = this.asked = this.onFoot = 0;
+    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.down = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null; this.taking = null;
+    this.late = this.spent = false; this.noHands = this.noWall = this.asked = this.onFoot = this.marked = 0;
     this.grounded = true;
     this.rested(p.y);
   }
@@ -191,6 +201,8 @@ export class Climber extends Mover {
     this.fall.at(p.y);
     if (st === 'vault' || st === 'zip') { this.ending = null; this.last = null; return; }
     this.ending = this.catches.foresee(p, this.vel, this.drop);
+    // (off the end of the world: nothing under him, however far down)
+    if (!this.ending && this.drop > N.fallLost) return this.die(this.drop);
     const e = this.ending, deadly = !e || e.what === 'dead', h = e ? p.y - e.at.y : Infinity;
     if (!this.last && !this.lastUsed && deadly && e && h <= N.lastHeight && this.vel.y < 0 && this.drop + h > N.fallDeadly && st !== 'glide') {
       this.lastUsed = true;
@@ -323,14 +335,18 @@ export class Climber extends Mover {
     // further down: he must ask for it. A jump that finds no lip yet is remembered a moment
     const now = hands ? this.reach(this.pos, Math.max(0, -v.y * DT)) : null;
     if (c.consume('jump')) {
-      if (hands && seen) this.taking = seen;
+      if (hands && seen) { this.taking = seen; this.takingT = this.timeTo(N.handLow + this.pos.y - seen.y) / 2; }
       else if (this.legs && this.airJumps > 0 && !now) { this.airJump(wx, wz, wl); return false; }
       this.asked = N.ledgePress;
     }
     if (!hands) { this.taking = null; return false; }
     if (this.taking) return this.goTo(this.taking, now);
-    const lip = now; this.near = now ?? this.coming(v);
-    if (!lip || this.asked <= 0) return false;
+    const lip = now; this.near = now ?? (seen && this.canGet(seen) ? seen : this.coming(v, seen !== null));
+    this.marked = this.near ? this.marked + DT : 0;
+    if (!lip) return false;
+    // (a mark that came too late for anybody to use: his hands do it, unless he steers away or would live without)
+    const kind = this.marked < N.ledgeFair && this.ending?.what === 'dead' && (wl < 0.1 || wx * lip.nx + wz * lip.nz < 0.3);
+    if (this.asked <= 0 && !kind) return false;
     this.catchLip(lip, true);
     return true;
   }
@@ -340,30 +356,53 @@ export class Climber extends Mover {
     this.near = lip;
     if (now || (up >= N.handLow && lip.collider.parent()?.isFixed() !== false)) { this.taking = null; this.catchLip(now ?? lip, true); return true; }
     if (up > N.handReach) { this.taking = null; return false; }
-    const at = this.hangAt(lip), t = Math.max(DT, (N.handLow - up) / Math.max(1, -v.y)), x = (at.x - p.x) / t, z = (at.z - p.z) / t, k = Math.min(1, N.ledgeLunge / Math.max(1e-6, Math.hypot(x, z)));
+    const at = this.passAt(lip), t = this.takingT = Math.max(DT, this.takingT - DT), x = (at.x - p.x) / t, z = (at.z - p.z) / t, k = Math.min(1, N.ledgeLunge / Math.max(1e-6, Math.hypot(x, z)));
     this.setVel(x * k, Math.max(-M.freefallCap, v.y - M.gravityDown * DT), z * k);
     return true;
   }
+  /** how long until he has fallen so much further (s) */
+  private timeTo(down: number): number {
+    const v = Math.max(1, -this.vel.y), g = M.gravityDown, cap = Math.max(v, M.freefallCap), t = (cap - v) / g, d = v * t + 0.5 * g * t * t;
+    return Math.max(DT, down < d ? (Math.sqrt(v * v + 2 * g * down) - v) / g : t + (down - d) / cap);
+  }
+  /** a marked lip stays marked while a press would still bring his hands to it, whatever he has steered since */
+  private canGet(lip: Lip): boolean {
+    const p = this.pos, up = lip.y - p.y, at = this.passAt(lip), x = at.x - p.x, z = at.z - p.z;
+    if (up >= N.handLow) return false;
+    // (out to it in the first half of the time, then down: looked along in the bends his fall really has)
+    const t = this.timeTo(N.handLow - up) / 2, v = -this.vel.y; if (Math.hypot(x, z) / t > N.ledgeLunge) return false;
+    const on = { ...p };
+    for (let i = 1; i <= 4; i++) {
+      const u = (t * i) / 4, y = Math.max(at.y, p.y - Math.min(M.freefallCap * u, v * u + 0.5 * M.gravityDown * u * u)), to = { x: p.x + (x * i) / 4, y, z: p.z + (z * i) / 4 };
+      if (!this.clear(on, to.x - on.x, to.y - on.y, to.z - on.z)) return false;
+      Object.assign(on, to);
+    }
+    return this.clear(on, 0, at.y - on.y, 0);
+  }
+  private clear(p: Vec, x: number, y: number, z: number): boolean {
+    const l = Math.hypot(x, y, z);
+    return l < 1e-3 || this.place.phys.sweepBall(M.bodyRadius + 0.06, p.x, p.y + M.bodyRadius, p.z, x / l, y / l, z / l, l) >= l - 1e-3;
+  }
   /** the first lip that he will have his hands at in the next moment, the way he falls now */
-  private coming(v: Vec): Lip | null {
-    const p = this.pos, step = N.ledgeSeen / 3;
-    let was = 0;
-    for (let i = 1; i <= 3; i++) {
-      const t = step * i, down = Math.min(M.freefallCap * t, -v.y * t + 0.5 * M.gravityDown * t * t), x = v.x * t, z = v.z * t, l = Math.hypot(x, down, z);
+  private coming(v: Vec, all = false): Lip | null {
+    const p = this.pos, n = 8, step = N.ledgeSeen / n;
+    let was = 0; this.turn++;
+    for (let i = 1; i <= n; i++) {
+      const t = step * i, down = Math.min(M.freefallCap * t, -v.y * t + 0.5 * M.gravityDown * t * t), x = v.x * t, z = v.z * t;
       // (what he would come down on first ends it)
-      if (l < 1e-3 || this.place.phys.sweepBall(M.bodyRadius - 0.05, p.x, p.y + M.bodyRadius, p.z, x / l, -down / l, z / l, l) < l - 1e-3) return null;
-      const lip = this.reach({ x: p.x + x, y: p.y - down, z: p.z + z }, down - was);
+      if (!this.clear(p, x, -down, z)) return null;
+      const lip = !all && (this.turn + i) % 4 ? null : this.reach({ x: p.x + x, y: p.y - down, z: p.z + z }, down - was, N.ledgeWide);
       // (a car's lip will be somewhere else by then: that is no promise to make)
-      if (lip) return lip.collider.parent()?.isFixed() === false ? null : lip;
+      if (lip && lip.collider.parent()?.isFixed() !== false && this.canGet(lip)) return lip;
       was = down;
     }
     return null;
   }
   /** the nearest lip any way round him with his feet at `p`, over all he has fallen to get there (m) */
-  private reach(p: Vec, fallen: number): Lip | null {
+  private reach(p: Vec, fallen: number, out: number = N.handOutFalling): Lip | null {
     let best: Lip | null = null, least = Infinity;
     for (const [x, z] of ROUND) {
-      const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, N.handOutFalling);
+      const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, out);
       if (!lip) continue;
       const d = Math.hypot(lip.x - p.x, lip.z - p.z);
       if (d < least) { least = d; best = lip; }
@@ -387,6 +426,8 @@ export class Climber extends Mover {
     this.ease = { ...this.pos };
     this.enter('hang');
   }
+  /** where he passes a lip that his hands go to: far enough out that his feet do not touch its rim */
+  private passAt(lip: Lip): Vec { const at = this.hangAt(lip); return { x: at.x + lip.nx * N.ledgePass, y: at.y, z: at.z + lip.nz * N.ledgePass }; }
   private hangAt(lip: Lip): Vec { return { x: lip.x + lip.nx * OFF_WALL, y: lip.y - N.hangDrop, z: lip.z + lip.nz * OFF_WALL }; }
   private put(x: number, y: number, z: number): void { this.pos.x = x; this.pos.y = y; this.pos.z = z; }
 
@@ -434,7 +475,36 @@ export class Climber extends Mover {
     this.over = 0;
     this.enter('mantle');
   }
+  /** Standing above marked holds, at most N.downReach from their top edge: he turns his back to the drop and is on them (N.downTime).
+   *  False, and nothing done, if he is not standing, is too far off, or has no room there. It is his climb over the edge, backwards. */
+  climbDown(h: HoldFace): boolean {
+    const p = this.pos, tx = h.nz, tz = -h.nx, off = (p.x - h.x) * h.nx + (p.z - h.z) * h.nz, side = (p.x - h.x) * tx + (p.z - h.z) * tz;
+    if (!this.grounded || this.st !== 'move' || !this.may('holds') || off > 0.2 || off < -N.downReach || Math.abs(side) > h.half + 0.5) return false;
+    if (p.y < h.y1 - 1.2 || p.y > h.y1 + 1.2) return false;
+    const room = Math.max(0, h.half - 0.3), s = clamp(side, -room, room), at = (out: number, y: number): Vec => ({ x: h.x + tx * s + h.nx * out, y, z: h.z + tz * s + h.nz * out });
+    const end = at(OFF_WALL, Math.min(h.y1 - 1.7, p.y - N.hangDrop)), phys = this.place.phys;
+    if (!fits(phys, end.x, end.y, end.z) || !fits(phys, end.x, p.y + 0.05, end.z)) return false;
+    const b = at(-0.1, p.y + 0.05);
+    this.downWalk = Math.hypot(b.x - p.x, b.z - p.z) / N.downWalk;
+    this.path = { a: { ...p }, b, c: at(OFF_WALL, p.y + 0.05), d: end, time: this.downWalk + N.downTime };
+    this.lip = findLip(phys, end, -h.nx, -h.nz, N.handLow, N.hangDrop + 0.4, N.handOut);
+    this.down = h; this.over = 1; this.sprinting = false; this.grounded = false; this.setVel(0, 0, 0);
+    this.facing = Math.atan2(-h.nx, -h.nz);
+    this.enter('mantle');
+    return true;
+  }
+  private tickDown(h: HoldFace): void {
+    const { a, b, c, d } = this.path!, k = clamp((this.stT - this.downWalk) / N.downTime, 0, 1), was = { ...this.pos };
+    const step = (p: Vec, q: Vec, t: number) => this.put(lerp(p.x, q.x, t), lerp(p.y, q.y, t), lerp(p.z, q.z, t));
+    this.over = 1 - k;
+    if (this.stT < this.downWalk) step(a, b, this.stT / this.downWalk); else if (k < 0.3) step(b, c, k / 0.3); else { const t = (k - 0.3) / 0.7; step(c, d, t * t * (3 - 2 * t)); }
+    this.setVel((this.pos.x - was.x) / DT, (this.pos.y - was.y) / DT, (this.pos.z - was.z) / DT);
+    if (k < 1) return;
+    this.path = null; this.down = null; this.lip = null; this.over = 0;
+    this.startClimb(h);
+  }
   private tickMantle(wl: number): void {
+    if (this.down) return this.tickDown(this.down);
     const { a, b, c, d, time } = this.path!, k = this.over = Math.min(1, this.stT / time), was = { ...this.pos };
     const step = (p: Vec, q: Vec, t: number) => this.put(lerp(p.x, q.x, t), lerp(p.y, q.y, t), lerp(p.z, q.z, t));
     if (k < 0.6) { const t = k / 0.6; step(a, b, 1 - (1 - t) * (1 - t)); } else if (k < 0.92) step(b, c, (k - 0.6) / 0.32); else step(c, d, (k - 0.92) / 0.08);

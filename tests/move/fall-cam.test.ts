@@ -21,7 +21,9 @@ function seen(cam: SpringCamera, p: { x: number; y: number; z: number }, aspect:
 function fall(i: number, aspect: number, way: number, lean = true, lane: 'bare' | 'ledges' = 'bare') {
   const d = yard.drops[i], h = new Hands(place, { x: d.x[lane], y: d.height + 0.05, z: d.edge - 6 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
   h.hero.umbrella = false; cam.yaw = Math.PI;
-  let near = 0, closest = 99, turned = 0, frames = 0, shown = 0, crossed = 0, held = 0;
+  // (his hands stay open: past every ledge, and down)
+  if (lane === 'ledges') Object.assign(h.hero, { may: (move: string) => move !== 'lip' });
+  let near = 0, closest = 99, turned = 0, frames = 0, shown = 0, crossed = 0, inside = 0, held = 0;
   const step = () => {
     const pace = h.hero.pace; h.tick();
     if (lean) over.update(M.tick / pace, aspect);
@@ -36,12 +38,12 @@ function fall(i: number, aspect: number, way: number, lean = true, lane: 'bare' 
     turned = Math.max(turned, Math.abs(cam.yaw - Math.PI));
     // nothing solid between his chest and the lens, and the lens in nothing solid
     const c = { x: h.hero.pos.x, y: h.hero.pos.y + 1.2, z: h.hero.pos.z }, dx = cam.eye.x - c.x, dy = cam.eye.y - c.y, dz = cam.eye.z - c.z, l = Math.hypot(dx, dy, dz);
-    if (place.phys.holds(0.02, cam.eye) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) crossed++;
+    if (place.phys.holds(0.02, cam.eye) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) { crossed++; if (place.phys.holds(0.02, cam.eye)) inside++; }
   };
   h.stick(0, 1);
   for (let n = 0; n < 60 * 14 && !h.hero.dead; n++) { if (h.hero.drop > 3) h.stick(Math.sin(way) * 0.7, Math.cos(way) * 0.7); step(); }
   h.remove();
-  return { frames, shown, crossed, near, closest, turned, held, dead: h.hero.dead };
+  return { frames, shown, crossed, inside, near, closest, turned, held, dead: h.hero.dead };
 }
 
 describe('the camera on the way down', () => {
@@ -55,6 +57,12 @@ describe('the camera on the way down', () => {
       // and the lens is not pushed into his coat by a wall at his back
       expect(r.near / r.frames, `steering ${way}`).toBeLessThan(0.1);
       expect(r.turned, `steering ${way}`).toBeLessThan(0.01);
+    }
+  });
+  it('past ledges that stand out over him, the lens is in none of them, and none hides him for more than a blink', () => {
+    for (const aspect of [16 / 9, 9 / 19.5]) for (const way of [0, 2.4, Math.PI]) {
+      const r = fall(2, aspect, way, true, 'ledges'); if (process.env.SAY) console.log('ledges', aspect, way, JSON.stringify(r));
+      expect(r.frames).toBeGreaterThan(20); expect(r.inside, `steering ${way}`).toBe(0); expect(r.crossed, `steering ${way}`).toBeLessThanOrEqual(2);
     }
   });
   it('the broken one: without the lean it is not seen', () => { const r = fall(2, 16 / 9, 0, false); expect(r.shown / r.frames).toBeLessThan(0.2); });

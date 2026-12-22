@@ -26,6 +26,8 @@ export class Back {
   /** where he goes back to when a ride has moved on: the ride, or its next stop (src/move/cars.ts). Null: the ground knows */
   aboard: (() => { at: Vec; facing: number } | null) | null = null;
   private readonly spots: Spot[] = [];
+  /** where his hands last pulled him up to: he can stand there, even if there is no open ground */
+  private pulled: Vec | null = null;
   private t = 0;
   private dead = -1;
 
@@ -33,7 +35,7 @@ export class Back {
 
   /** he was put somewhere on purpose */
   placed(): void {
-    this.spots.length = 0;
+    this.spots.length = 0; this.pulled = null;
     this.dead = -1; this.black = 0;
     Object.assign(this.left.at, this.hero.pos); this.left.hp = this.hero.vital.hp;
   }
@@ -51,6 +53,7 @@ export class Back {
     if (this.black > 0) this.black = Math.max(0, this.black - dt / N.fadeTime);
     // (the clock runs in the air too: a ledge he only touches is looked at the moment he is on it)
     this.t -= dt;
+    if (h.st === 'mantle' && h.lip?.stand && h.holdsOn !== null && h.lip.collider.parent()?.isFixed() !== false) this.pulled = { ...h.lip.stand };
     if (!h.grounded) return;
     if (h.st === 'move' || h.st === 'dodge') { Object.assign(this.left.at, h.pos); this.left.hp = h.vital.hp; }
     if (this.t > 0 || h.st !== 'move') return;
@@ -77,6 +80,8 @@ export class Back {
     // none was good enough there: whatever open ground is nearest to it, before any place further off
     const at = this.left.at, phys = this.hero.place.phys, open = findOpenGround(phys, at.x, at.y, at.z, N.backWithin - 0.5, 0, at);
     if (open && Math.hypot(open.x - at.x, open.y - at.y, open.z - at.z) < N.backWithin - 0.5 && !onPlatform(phys, open.x, open.y, open.z)) return { at: open, facing: this.hero.facing };
+    const up = this.pulled;
+    if (up && Math.hypot(up.x - at.x, up.y - at.y, up.z - at.z) < N.backWithin - 0.5) return { at: up, facing: this.hero.facing };
     return this.spots.at(-1) ?? this.start();
   }
   private back(): void {
