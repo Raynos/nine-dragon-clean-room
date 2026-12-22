@@ -394,12 +394,24 @@ too much joint where walls meet at a corner (mended in 3168421b), and the drawin
 of a ring the length of its outer edge, so the ring had 4 to 8% too much area and weight, and the
 New Tower, 21 m deep, 31%. The test now gets the length at the middle of the wall. Every number
 now also says how many feet lift in a gust, how deep the deepest one goes, and whether the tester
-came to an end there. **A zero with lifting feet is open**, not proved. First numbers, 3168421b:
+came to an end there. **A zero with lifting feet is open**, not proved. `core.py` 3168421b,
+drawing d9af537d, full typhoon, big blocks:
 
-| Tower      | Blocks | Falls     | Hardest | Feet that lift  |
-|------------|-------:|----------:|--------:|----------------:|
-| Main tower |  5,505 |         0 |     81% | 18, so it's open|
-| Gauge      |  7,437 | **4,393** |         | not looked at   |
+| Tower, with all it carries | Blocks | Falls     | Hardest | Feet that lift |
+|----------------------------|-------:|----------:|--------:|---------------:|
+| Main tower, railway        |  5,505 |    0, open|     81% |             18 |
+| Main tower, hall, spurs    |  8,162 |    **45** |       - |             16 |
+| Drum, its roads            |  5,836 |         0 |     98% |              0 |
+| Drum with the New Tower    | 10,106 |         0 |     98% |              0 |
+| West tower, west road      |  2,689 |         0 |     96% |              0 |
+| Gauge, arch, high bridges  |  7,437 | **4,089** |       - |              0 |
+
+- No gust ended without an answer. The deepest foot goes 3 mm into the rock.
+- The feet that lift are the 16 short sills of the main tower's inner floor, and 2 more.
+- With the New Tower at its old length, 31% too heavy, the Drum has the same 98%.
+- The Gauge starts at the arch E -102 (117%), then the foot at bay 13 (199%), then the seam.
+- With the spurs, `spur bridge 72` comes off its seat on the main tower. It is one of the six
+  covered spans that have just got a concrete deck.
 
 An earlier 0 for the Drum is withdrawn. It was put down to a concrete deck on S -80 that no run
 had ever weighed: the test dropped the weight of every steel span. Now a run stops if a weight, a
