@@ -9,7 +9,7 @@
 #define N 1000
 #define CELL .5f
 typedef struct { float t, x, y, z, hx, hy, hz, c, s, p0, p1, p2; } Box;       // t 0 solid, 1 arch (p0 half width, p1 straight, p2 rise), 7 room cut in the rock, 8 water (p0: how far it is taken to reach past its drawn edge)
-typedef struct { float a, b; int n; } Iv;      // n: a tread less than half a metre deep
+typedef struct { float a, b; int n; } Iv;      // n: 1 a tread less than half a metre deep, 2 rock
 typedef struct { float y; int k, inner; } Wa;
 #define DEEP .5f
 static int cmp(const void *p, const void *q) { float a = ((const Iv *)p)->a, b = ((const Iv *)q)->a; return a < b ? -1 : a > b; }
@@ -37,13 +37,13 @@ int main(int n, char **v) {
   for (long c = 0; c < N * N; c++) {
     first[c] = nn; long m = at[c + 1] - at[c]; if (m > 390000) m = 390000; memcpy(T, I + at[c], sizeof(Iv) * m);
     float gx = ((c % N + .5f) * CELL) / 2, gz = ((c / N + .5f) * CELL) / 2; int a = (int)gx, b = (int)gz; float fa = gx - a, fb = gz - b, g = (G[b][a] * (1 - fa) + G[b][a + 1] * fa) * (1 - fb) + (G[b + 1][a] * (1 - fa) + G[b + 1][a + 1] * fa) * fb;
-    long r = rat[c + 1] - rat[c]; Iv *Q = R + rat[c]; qsort(Q, r, sizeof(Iv), cmp); float lo = -400; for (long k = 0; k < r; k++) { if (Q[k].a > g) break; if (Q[k].a > lo) T[m++] = (Iv){lo, Q[k].a}; if (Q[k].b > lo) lo = Q[k].b; } if (lo < g) T[m++] = (Iv){lo, g};
-    qsort(T, m, sizeof(Iv), cmp); float top = T[0].b; int narrow = T[0].n;
+    long r = rat[c + 1] - rat[c]; Iv *Q = R + rat[c]; qsort(Q, r, sizeof(Iv), cmp); float lo = -400; for (long k = 0; k < r; k++) { if (Q[k].a > g) break; if (Q[k].a > lo) T[m++] = (Iv){lo, Q[k].a, 2}; if (Q[k].b > lo) lo = Q[k].b; } if (lo < g) T[m++] = (Iv){lo, g, 2};
+    qsort(T, m, sizeof(Iv), cmp); float top = T[0].b; int narrow = T[0].n; float built = narrow == 2 ? -1e9f : top;      // built: the highest thing drawn so far. A floor flush with the rock is a floor, not bare rock
     float sx = ((G[b][a + 1] - G[b][a]) * (1 - fb) + (G[b + 1][a + 1] - G[b + 1][a]) * fb) / 2, sz = ((G[b + 1][a] - G[b][a]) * (1 - fa) + (G[b + 1][a + 1] - G[b][a + 1]) * fa) / 2; int steep = sx * sx + sz * sz > limit * limit;      // the hill's slope over the 2 m of its grid. Bare rock steeper than the hero can walk is no place to stand
     for (long k = 1; k <= m; k++) {
       float under = -1e9f; if (k == m || T[k].a > top) for (long w = wat[c]; w < wat[c + 1]; w++) if (WA[w].y > top && (k == m || WA[w].y <= T[k].a)) { float d = WA[w].y - top; if (WA[w].inner) wn[WA[w].k]++, wsum[WA[w].k] += d, wdeep[WA[w].k] += d > DEEP; if (d > DEEP && WA[w].y > under) under = WA[w].y; }
-      if (k == m || T[k].a > top + up) { if (nn < cap && !(steep && fabsf(top - g) < .03f)) { Wet[nn] = under; Air[nn] = k == m ? 1e9f : T[k].a; Y[nn] = top; Nar[nn] = narrow; col[nn++] = (int)c; } if (k == m) break; }
-      if (T[k].b > top) top = T[k].b, narrow = T[k].n;
+      if (k == m || T[k].a > top + up) { if (nn < cap && !(steep && fabsf(top - g) < .03f && built < top - .1f)) { Wet[nn] = under; Air[nn] = k == m ? 1e9f : T[k].a; Y[nn] = top; Nar[nn] = narrow == 1; col[nn++] = (int)c; } if (k == m) break; }
+      if (T[k].n != 2 && T[k].b > built) built = T[k].b; if (T[k].b > top) top = T[k].b, narrow = T[k].n;
     }
   }
   first[N * N] = nn;
