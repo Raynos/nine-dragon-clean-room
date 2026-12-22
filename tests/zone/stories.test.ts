@@ -1,0 +1,45 @@
+import { Scene } from 'three/webgpu';
+import { describe, expect, it } from 'vitest';
+import type { Game, Playing } from '../../pages/one/types';
+import { Mmo, type Note } from '../../src/mmo/state';
+import { Haul } from '../../src/zone/haul';
+import { Open, type Base } from '../../src/zone/open';
+import type { Shelf } from '../../src/zone/saves';
+import { Run } from '../../src/zone/stories/run';
+import { story as doors } from '../../src/one/stories/stair-street/seven-doors';
+import type { Story } from '../../src/zone/stories/story';
+import { City, Visit } from '../../src/zone/visit';
+import { ring } from '../combat/ring';
+
+const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
+/** the seven doors with nothing to look at: its people stand round him, and what he does with his hands is done at once */
+async function open(s: Shelf, option: string) {
+  const visit = new Visit(new City(s), s), { quests } = visit; (quests.save.past.m2 ??= []).push('carried-home');
+  const mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 2 }), haul = new Haul(visit, quests.book.get('m3')!), heard: string[] = []; mmo.on((n) => notes.push(n));
+  const talk = (id: string): Playing => ({ hands: 'none', tick: () => 'done', stop() { heard.push(id); if (id.endsWith('/bolt')) quests.heard({ 'seven-doors.bolt': option }); } });
+  const game = { scene: new Scene(), hero: r.hero, fight: r.fight, camera: { aspect: 1.6 }, extras: new Set(), light: {}, armed: true, line: null, talk, enter() {}, cue() {}, said: () => true, put() {}, sound() {}, hand: { isHeld: () => false } } as unknown as Game;
+  const p = r.hero.pos, near = { x: p.x + 1, y: p.y, z: p.z }, at = { x: near.x, z: near.z, y: near.y, facing: 0 }, now = (t: { done(): void }) => ({ offers: () => [{ id: 'now', at: near, word: 'Now', press: () => t.done() }] });
+  const plain: Story = { quest: 'seven-doors', giver: 'gallery-neighbour', follows: ['goodnight'], roles: { 'gallery-neighbour': doors.roles['gallery-neighbour'], 'miss-fu': doors.roles['miss-fu'] }, places: {}, sets(t) { t.cast.put('gallery-neighbour', at); t.cast.put('miss-fu', at); }, acts: { stair: now, door: now, hang: now, ribbon: now } };
+  const base = { place: 'x', game, visit, fight: r.fight, input: { }, clock: visit.city.clock, mmo, haul, ground: { name: 'Somewhere' }, soon: () => visit.keep() } as unknown as Base; let run!: Run;
+  const zone = await Open.begin(base, [{ id: 'one', async begin(o) { run = new Run(o, plain); await run.begin(); return { tick(dt) { run.tick(dt); o.offers(run.offers()); } }; } }]);
+  const go = (ticks = 5): void => { for (let i = 0; i < ticks; i++) zone.tick(1 / 60); }, press = (): string | undefined => { go(); const use = zone.playing.use?.(); use?.press(); go(); return use?.word; };
+  return { visit, quests, notes, heard, run, go, press, step: () => quests.step('seven-doors')?.id ?? null };
+}
+
+describe('a side story in the free street', () => {
+  it('goes from the talk to the pay, by the choice he makes', async () => {
+    const it = await open(shelf(), 'bolted'); it.go(); expect(it.run.mark).toMatchObject({ id: 'seven-doors', kind: 'giver', quest: 'new' }); expect(it.run.log).toBe(null);
+    expect(it.press()).toBe('Talk'); expect(it.step()).toBe('stair'); expect(it.run.log).toMatchObject({ kind: 'side', state: 'running' }); expect(it.quests.save.tracked).toBe('seven-doors');
+    it.press(); expect(it.step()).toBe('door'); it.press(); expect(it.step()).toBe('fu'); expect(it.press()).toBe('Talk'); expect(it.step()).toBe('hang');
+    const { person } = it.visit.earner, coins = person.coins; it.press(); it.go(20); expect(it.heard).toEqual(['seven-doors/ask', 'seven-doors/fu', 'seven-doors/bolt', 'seven-doors/goodnight']);
+    expect(it.quests.done('seven-doors')).toBe(true); expect(it.quests.chose('seven-doors', 'bolt')).toBe('bolted'); expect(person.coins).toBeGreaterThan(coins); expect(it.run.mark).toBe(null); expect(it.notes.filter((n) => n.type === 'task').map((n) => n.what)).toEqual(['new', 'done']);
+  });
+  it('ends otherwise when the bolt is left off, and keeps its step over a new visit', async () => {
+    const s = shelf(), one = await open(s, 'open'); one.press(); one.press(); expect(one.step()).toBe('door'); one.visit.keep();
+    const two = await open(s, 'open'); two.go(); expect(two.step()).toBe('door'); expect(two.run.log).not.toBe(null); two.press(); two.press(); two.press(); two.go(20); expect(two.step()).toBe('ribbon'); two.press(); expect(two.quests.done('seven-doors')).toBe(true); expect(two.heard).not.toContain('seven-doors/goodnight');
+  });
+  it('has somebody for every talk, and hands for every step that is none', () => {
+    const files = import.meta.glob<{ story: Story }>('../../src/one/stories/*/*.ts', { eager: true }), quests = new Visit(new City(shelf()), shelf()).quests.book;
+    for (const [path, { story }] of Object.entries(files)) { const q = quests.get(story.quest)!; expect(q, path).toBeTruthy(); expect(story.roles[story.giver], path).toBeTruthy(); for (const s of q.steps) if (!s.goal.talk) expect(story.acts?.[s.id], `${path} ${s.id}`).toBeTruthy(); }
+  });
+});

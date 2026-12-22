@@ -1,0 +1,33 @@
+// What a side story needs beside its words (story/quests, story/talks, story/lines) to be played in a free place: who stands where, what lies
+// about, and what is done with his hands where a talk is not enough. One file for each in the folder of its place, found by run.ts.
+import type { Vec } from '../../core/hook';
+import type { GangRole } from '../../hero/gang';
+import type { Offer, Zone } from '../open';
+import type { Quest } from '../quest';
+import type { Cast } from './cast';
+import type { Props } from './props';
+
+/** somebody of the story, by his name in story/people.json */
+export interface Role extends GangRole { /** his finished head (src/faces/heads), once there is one of his own */ face?: string }
+/** one step that is more than a talk. Whatever it leaves out does not happen */
+export interface Act { tick?(dt: number): void; /** once a picture, when all bodies stand */ draw?(dt: number): void; offers?(): readonly Offer[]; /** where he has to go now, for the map and the tracker */ to?(): Vec | null; /** counted in the tracker */ count?(): { have: number; of: number } | null; end?(): void }
+export interface Tools {
+  readonly o: Zone; readonly quest: Quest; readonly cast: Cast; readonly props: Props;
+  /** this step is over: the story goes on */ done(): void;
+  /** that talk of the story now, seen from beside the two; `at`: where he stands meanwhile */ talks(id: string, then?: () => void): boolean;
+  /** a scene of story/lines whose lines may be said now, over the play; and what has just happened in it. Null: none */ scene(id: string | null): void; cue(name: string): void;
+  /** nothing of it is left to say */ readonly quiet: boolean;
+}
+export interface Story {
+  quest: string;
+  /** whoever has it to give: a name in `roles` */ giver: string;
+  roles: Readonly<Record<string, Role>>;
+  /** the places the goals speak of */ places: Readonly<Record<string, Vec>>;
+  /** by talk or step: where he stands while they speak, and the way he faces */ stands?: Readonly<Record<string, { at: Vec; facing: number }>>;
+  /** these talks begin by themselves when the step before them has just been done, with him there */ follows?: readonly string[];
+  /** things made as the place opens */ begin?(t: Tools): void | Promise<void>;
+  /** Who and what is there now: called when a step begins and when the place opens. `step`: null before it is taken and when it is over */
+  sets(t: Tools, step: string | null): void;
+  /** by step */ acts?: Readonly<Record<string, (t: Tools) => Act>>;
+  /** how it hurts nobody to leave: what it changed in the place is put back */ end?(t: Tools): void;
+}

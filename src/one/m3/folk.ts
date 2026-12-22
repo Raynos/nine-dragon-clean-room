@@ -148,24 +148,25 @@ class One implements Live {
     this.pos = { x: s.x, y: groundAt(s.z), z: s.z }; const n = s.to ? Math.hypot(s.to.x - s.x, s.to.z - s.z) || 1 : 1; this.facing = s.to ? Math.atan2((s.to.x - s.x) / n - s.x * 0.1, (s.to.z - s.z) / n - 0.35) : Math.atan2(-s.x * (0.5 + hash2(i, 9)), -1.2 - hash2(i, 4) * 2); this.pose = s.pose; this.holds = s.holds; this.own = ([[0.02, 0.02, 0.024], [0.09, 0.012, 0.014], [0.015, 0.035, 0.06], [0.05, 0.045, 0.03]] as RGB[])[i % 4];
   }
 }
-export interface Street extends Extra { /** the queue goes in; or they are all there again */ gone(yes: boolean): void }
+export interface Street extends Extra { /** the queue goes in; or they are all there again */ gone(yes: boolean): void; /** nobody of them stands within `r` m of these spots: somebody else does, `who` says. None: as they were */ room(who: string, at: readonly Vec[], r?: number): void }
 const streets = new WeakMap<THREE.Scene, Promise<Street>>();
 /** the people on the last thirty steps. One crowd for the place, whoever asks */
 export function street(game: Game): Promise<Street> {
   let s = streets.get(game.scene); if (s) return s;
   s = (async () => {
     const view = new CrowdView(game.scene, game.camera, { bodies: 12, roster: nightRoster(24).filter((o) => o.key !== HER), most: 32, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(56) }), low = game.id === 'roofs-fallen', /* (after the fall they stand on the lower flight) */ down = (z: number): number => (low ? 21 + (z - 3.9) * 0.7 : z), all = ROW.map((q, i) => new One(i, low ? { ...q, z: down(q.z), to: q.to && { x: q.to.x, z: down(q.to.z) } } : q)); view.group.name = 'people'; await view.make();
-    let clock = 0, away = false, more: (() => readonly Live[]) | null = null;
+    const rooms = new Map<string, { at: readonly Vec[]; r: number }>(), free = (p: { pos: Vec }): boolean => { for (const { at, r } of rooms.values()) if (at.some((q) => Math.hypot(p.pos.x - q.x, p.pos.z - q.z) < r)) return false; return true; }; let clock = 0, away = false, more: (() => readonly Live[]) | null = null;
     // whoever stands before the lens, or with his umbrella between it and him, isn't drawn: a picture without him in it is worth nothing
     const out = new Set<One>(), seen = (): One[] => {
       const e = game.camera.position, h = game.hero.pos, d = { x: h.x - e.x, y: h.y + 1.1 - e.y, z: h.z - e.z }, l = d.x * d.x + d.y * d.y + d.z * d.z || 1;
-      return all.filter((p) => { const top = p.pose === 'umbrella', r = { x: p.pos.x - e.x, y: p.pos.y + 1 - e.y, z: p.pos.z - e.z }, k = Math.min(0.9, Math.max(0, (r.x * d.x + r.z * d.z) / (d.x * d.x + d.z * d.z || 1))), y = r.y - d.y * k, far = Math.hypot(r.x - d.x * k, r.z - d.z * k), is = out.has(p); const hit = beforeTalk(p.pos, top) || (l < 400 && far < (top ? 0.95 : 0.5) + (is ? 0.25 : 0) && y > -1.7 && y < 1.4); if (hit) out.add(p); else out.delete(p); return !hit; });
+      return all.filter((p) => { if (!free(p)) return false; const top = p.pose === 'umbrella', r = { x: p.pos.x - e.x, y: p.pos.y + 1 - e.y, z: p.pos.z - e.z }, k = Math.min(0.9, Math.max(0, (r.x * d.x + r.z * d.z) / (d.x * d.x + d.z * d.z || 1))), y = r.y - d.y * k, far = Math.hypot(r.x - d.x * k, r.z - d.z * k), is = out.has(p); const hit = beforeTalk(p.pos, top) || (l < 400 && far < (top ? 0.95 : 0.5) + (is ? 0.25 : 0) && y > -1.7 && y < 1.4); if (hit) out.add(p); else out.delete(p); return !hit; });
     };
     const it: Street = {
       gone(yes) { away = yes; view.group.visible = !yes; },
+      room(who, at, r = 1.5) { if (at.length) rooms.set(who, { at, r }); else rooms.delete(who); },
       tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = ROW[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: groundAt(down(to.z)) + 1.5, z: down(to.z) } : { x: 0, y: low ? 4 : 1.2, z: 0.6 }; } },
-      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : more ? [...seen(), ...more()] : seen(), null); },
-      nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
+      draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : more ? [...seen(), ...more().filter(free)] : seen(), null); },
+      nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) if (free(p)) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
       stop() { view.stop(); game.extras.delete(it); streets.delete(game.scene); shares(game.scene, null); },
     };
     shares(game.scene, { joins(m) { more = m; } });

@@ -4,6 +4,7 @@
 //
 //   const words = new Words(quest, { log, voices, known: quests, after: (text) => goal.flash(text) });
 //   words.talk('bucket', () => ...)      the talk box. The fight and the captions wait while `words.talking`
+//   words.talk('seven-doors/ask'), words.enter('seven-doors/stair')     of another quest: a side story in the free street
 //   words.enter('roof'); words.cue('first-on-his-line');
 //   words.street('street-before')        people say these as he passes, one by one, each once; street(null): nobody
 //   words.again('again')                what the boss says at every new try, heard before or not
@@ -127,12 +128,12 @@ export class Words {
     this.keep(); this.on?.captions.remove(); this.on = null;
     if (id === null) return;
     const { log, voices, known, home } = this.o; this.begun.add(id);
-    this.on = { id, captions: new Captions(this.quest, this.o.screens ? this.scene(id) : aloud(this.scene(id)), { log, voices, known, home, heard: this.had.get(id) }) };
+    this.on = { id, captions: new Captions(this.questOf(id), this.o.screens ? this.scene(id) : aloud(this.scene(id)), { log, voices, known, home, heard: this.had.get(id) }) };
     for (const name of [...this.early.keys()]) if (has(this.scene(id), name)) { this.early.delete(name); this.on.captions.cue(name); }
   }
   /** He tries it again: the scene's `retry` words, every time. The scene that is open waits meanwhile, and stays as it is */
   again(id: string): void {
-    const scene = retryOf(this.scene(id)); if (!scene.lines.length) throw new Error(`nothing for a new try in ${this.quest}/${id}`);
+    const scene = retryOf(this.scene(id)); if (!scene.lines.length) throw new Error(`nothing for a new try in ${this.voice(id)}`);
     const { log, voices, known, home } = this.o;
     this.anew?.remove(); this.anew = new Captions(this.quest, scene, { log, voices, known, home });
   }
@@ -148,7 +149,7 @@ export class Words {
   said(scene: string, line?: string): boolean {
     this.keep(); if (line !== undefined) return !!this.had.get(scene)?.has(line);
     if (this.on?.id === scene) return this.on.captions.talk.quiet;
-    const had = this.had.get(scene); return !!had && new Moving(this.quest, this.o.screens ? this.scene(scene) : aloud(this.scene(scene)), this.o.known, {}, had).quiet;
+    const had = this.had.get(scene); return !!had && new Moving(this.questOf(scene), this.o.screens ? this.scene(scene) : aloud(this.scene(scene)), this.o.known, {}, had).quiet;
   }
   /** Lines that something later refers to, and that he never heard although their scene has been and gone: a fault in whatever brought him past them. Empty in a sound mission */
   get lost(): string[] {
@@ -163,7 +164,7 @@ export class Words {
   street(id: string | null): void {
     if (this.people?.id === id) return;
     if (this.shown && !this.talking) this.o.voices?.stop();
-    if (id) this.o.voices?.warm(this.scene(id).lines.flatMap((l) => ('who' in l ? [`${this.quest}/${id}.${l.id}`] : [])));
+    if (id) this.o.voices?.warm(this.scene(id).lines.flatMap((l) => ('who' in l ? [`${this.voice(id)}.${l.id}`] : [])));
     this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id)) };
   }
   tick(dt: number, now: Now): void {
@@ -181,7 +182,7 @@ export class Words {
     this.passer.classList.toggle('on', !!line);
     // (cut off: his voice goes with his words, unless somebody else is speaking by now)
     if (!line) { if (this.people?.street.cut && !this.talking && !this.on?.captions.talk.caption) this.o.voices?.stop(); return; }
-    void this.o.voices?.say(`${this.quest}/${this.people!.id}.${line.id}`).then((secs) => { if (secs && this.shown === line) this.people?.street.lasts(secs); });
+    void this.o.voices?.say(`${this.voice(this.people!.id)}.${line.id}`).then((secs) => { if (secs && this.shown === line) this.people?.street.lasts(secs); });
     this.mark(this.people!.id, line.id);
     const han = document.createElement('span'), p = document.createElement('p');
     han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;
@@ -195,7 +196,11 @@ export class Words {
   }
   remove(): void { this.close(); this.passer.remove(); }
 
-  private scene(id: string): Scene { const s = this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
+  private questOf(id: string): string { return id.includes('/') ? id.slice(0, id.indexOf('/')) : this.quest; }
+  /** the first half of its lines' names: 'm3/knock' */
+  private voice(id: string): string { return id.includes('/') ? id : `${this.quest}/${id}`; }
+  /** 'stair', or 'seven-doors/stair' of another quest */
+  private scene(id: string): Scene { const s = id.includes('/') ? LINES[this.questOf(id)]?.scenes.find((x) => x.id === id.slice(id.indexOf('/') + 1)) : this.scenes.get(id); if (!s) throw new Error(`no scene ${id} in ${this.quest}`); return s; }
   private mark(scene: string, line: string): void { let s = this.had.get(scene); if (!s) this.had.set(scene, (s = new Set())); s.add(line); }
   /** heard outside its scene: if that is the open one, it does not say it again either */
   private heardAt(scene: string, line: string): void { this.mark(scene, line); if (this.on?.id === scene) this.on.captions.talk.drop(line); }
