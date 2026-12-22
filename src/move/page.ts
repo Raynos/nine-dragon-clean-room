@@ -185,7 +185,7 @@ async function boot(): Promise<void> {
   const w = window as unknown as { climb: unknown };
   const still = q.get('still') === '1';
   w.climb = {
-    page, ready: true, hero: page.hero, cam: page.cam, CodePad,
+    page, ready: true, ClimbBot, hero: page.hero, cam: page.cam, CodePad,
     /** steps it by this many seconds, 60 frames each, and draws the last (once a frame of the browser's: the bones are sent once in each) */
     async go(secs: number, fps = 60) { for (let i = 0, n = Math.max(1, Math.round(secs * fps)); i < n; i++) { const last = i === n - 1; if (last) await new Promise(requestAnimationFrame); page.frame(1 / fps, last); } const h = page.hero; return JSON.stringify({ st: h.st, x: +h.pos.x.toFixed(2), y: +h.pos.y.toFixed(2), z: +h.pos.z.toFixed(2), vy: +h.vel.y.toFixed(1), drop: +h.drop.toFixed(1), hp: +h.vital.hp.toFixed(0), last: h.last?.pace ?? 0, end: h.ending && [h.ending.what, h.ending.on, +h.ending.at.y.toFixed(1)], pitch: +(page.cam.look.pitch * 57.3).toFixed(0), arm: +page.cam.arm.toFixed(1) }); },
   };

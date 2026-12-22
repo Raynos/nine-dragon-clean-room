@@ -2,7 +2,7 @@
 // It only asks things of the spring camera (src/actors/camera.ts), which keeps out of every wall by itself.
 // The look stick always wins: whoever turns it keeps what he turned to for N.camYield seconds.
 import type { SpringCamera } from '../actors/camera';
-import { clamp, damp, lerp } from '../core/rng';
+import { angDiff, clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
 import type { Climber } from './climber';
 import { N } from './numbers';
@@ -10,6 +10,8 @@ import { N } from './numbers';
 const RAD = Math.PI / 180;
 /** how far down the picture the landing may lie: 0 the middle, 1 the rim */
 const RIM = 0.7;
+/** left alone so long (s): this far round from straight behind (rad), looking up so far (rad), turning so fast (1/s) */
+const WALL = { idle: 0.8, side: 0.5, up: 0.16, turn: 1.8 } as const;
 /** the lens nearer than this (m), for so long (s): it looks round, this far (rad), this fast (rad/s) */
 const ROOM = { least: 2.2, after: 0.12, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
 
@@ -52,8 +54,19 @@ export class FallCam {
     this.round -= turn; if (turn) cam.ease(turn);
   }
 
+  /** On holds or a lip, left alone, it settles behind him and to one side, and looks up the way he is going. */
+  private onWall(dt: number): void {
+    const { hero: h, cam } = this;
+    // (not while the stick is held along a lip: turning the picture would turn his way)
+    if ((h.st !== 'climb' && h.st !== 'hang') || cam.handsOff < WALL.idle || (h.st === 'hang' && Math.hypot(h.push.x, h.push.z) > 0.1)) return;
+    const behind = h.facing + Math.PI, off = angDiff(behind, cam.yaw), to = behind + (off < 0 ? -1 : 1) * WALL.side;
+    cam.ease(angDiff(cam.yaw, to) * (1 - Math.exp(-WALL.turn * dt)));
+    cam.pitch = damp(cam.pitch, WALL.up, 1.6, dt);
+  }
+
   /** once a drawn frame, before the camera's own update; `dt` on the player's clock */
   update(dt: number, aspect = 1.6): void {
+    this.onWall(dt);
     const { hero: h, cam } = this, why = this.wants, held = cam.handsOff < N.camYield;
     const was = this.k;
     this.k = why ? Math.min(1, this.k + dt / N.camTurn) : Math.max(0, this.k - dt / N.camTurn);
