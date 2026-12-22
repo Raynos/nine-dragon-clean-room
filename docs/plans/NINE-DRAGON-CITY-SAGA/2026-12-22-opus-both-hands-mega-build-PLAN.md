@@ -414,7 +414,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **309 rows, about 642 sittings.** Most rows are one sitting. P7 and B4b are
+- **310 rows, about 644 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen,
   and more above the start.
 - **Needs** names rows that must have passed their proof.
