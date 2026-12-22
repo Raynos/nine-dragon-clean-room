@@ -579,7 +579,7 @@ def watch(pid):
             return stop(pid, tree, one['born'])
         when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
         if when <= last or str(pid) not in holds: continue
-        last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0
+        last = when; (gb, tree), limit = holds[str(pid)], 20 if warm(one) else most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0
         with open(os.path.join(at, f'peak-{pid}'), 'w') as f: f.write(f'{peak:.2f}')
         if over >= 2:                                                                      # (twice in a row: one look can be wrong)
             line = f"STOPPED BY THE LINE FOR MEMORY: this run held {gb:.1f} GB and had asked for {one['gb']:g}; above {limit:g} it is ended. First find out why it grew, then ask for what it needs."
@@ -608,7 +608,7 @@ def take(pid, *how, **more):
 
 
 OWN = os.path.abspath(__file__); BORN = os.stat(OWN).st_mtime_ns
-RULES = 5                               # one more with every change to who goes in: copies of the repository then hand over to the newest
+RULES = 6                               # one more with every change to who goes in: copies of the repository then hand over to the newest
 
 
 def newest():
@@ -812,11 +812,11 @@ def show():
 
 
 def newest_stills(command, gb):
-    """The run that takes everybody's stills begins with the tool beside this file, whichever copy asked for it, and with the memory its browsers need.
+    """The run that takes everybody's stills begins with the tool beside this file, whichever copy asked for it, and may grow to 20 GB (it asks for 4: more would keep it out for minutes).
     On 22 December three copies in turn began it with what they had: one waited for a page server that never came, one was stopped at 12 GB."""
     own = os.path.normpath(os.path.join(os.path.dirname(OWN), '..', 'stills.mjs'))
     if len(command) > 1 and command[-1] == '--take' and os.path.basename(command[-2]) == 'stills.mjs' and 'STILLS_DIR' not in os.environ and os.path.exists(own):
-        os.chdir(os.path.dirname(os.path.dirname(own))); return [*command[:-2], own, '--take'], max(gb, 8)
+        os.chdir(os.path.dirname(os.path.dirname(own))); return [*command[:-2], own, '--take'], 4
     return command, gb
 
 
