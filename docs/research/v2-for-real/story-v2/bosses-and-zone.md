@@ -16,9 +16,10 @@ and the kinds of camp. Heights are metres from the start.
   that the main story needs. Skip all of them, and the story still works.
 - Everybody has a job, and fights with what the job taught them. Every trick
   has a cause the player can see.
-- Every boss lost to Zhen in the last year and keeps the peace for her. Each
-  has noticed one true thing about how she fights that nobody in the missions
-  says.
+- Every boss lost to Zhen in the last year and keeps the peace for her. The
+  **Zhen** note under each says how. *It is for whoever builds the fight, and
+  none of them says it aloud.* Afterwards they say one plain thing about
+  themselves, or nothing.
 - Nobody says how many bosses there are.
 - Each fight is safe to lose in: a rail, a line, deep water or a floor within
   25 m. Nobody in this file has to die.
@@ -117,7 +118,8 @@ opens again after the ending.
 | The Rail King    | M15       | His leg has healed. He has eleven minutes   |
 | Madam Rain       | M15       | She has never heard him fight in the dry    |
 | Foreman Wu       | M15       | The square's fuse box wants looking at      |
-| Brother Shek     | M15       | The word he gave Zhen is spent              |
+| Brother Shek     | M15       | To have the Wrap done to him again, slowly. |
+|                  |           | After M18, because his word to her is spent |
 | Lady Sung        | M15       | She has a bet on it                         |
 | Master Lo        | M15       | To see what he has done to the edge         |
 | Doctor Lin       | M15       | To look at the arm. Then to test it         |
@@ -203,7 +205,7 @@ shoulders. He showed her how to walk with it, and hasn't spoken to her since.
 
 *After:*
 
-> **Luk:** She let me put the water down first. Both cans.
+> **Luk:** Thirty years, and I've never dropped a can before.
 
 *Each retry:* "Up you get. Feet first, then the rest."
 
@@ -273,7 +275,7 @@ telling them the round he lost.
 
 *He laughs, and it hurts him.*
 
-> **Tsang:** She used the flat. I asked for the edge. "Not yet," she said.
+> **Tsang:** Forty-one, and one. That one's real.
 
 *Each retry:* "Again. And don't you dare lie down."
 
@@ -337,9 +339,7 @@ how far they have to go.
 
 *After:*
 
-> **Yiu:** She turns like this thing does when it's full. One speed.
->
-> **Yiu:** Straight after she's swung, it's half that. Get off there.
+> **Yiu:** Forty-two years on this lever. Where did you want?
 
 *Each retry:* "Going down again. Hold on to something."
 
@@ -399,8 +399,6 @@ on.
 
 *After:*
 
-> **Chow:** She didn't swing either. Point down, then the shoulder.
->
 > **Chow:** Top bunk, on the left. Boots off.
 
 *Each retry:* "Elbows in. You're not at home."
@@ -464,8 +462,6 @@ already, and he walks it anyway.
 *After, in front of the five windows:*
 
 > **Fok:** Leave them on. Just while I finish the round.
->
-> **Fok:** Her tassel stops a beat late. It's all I ever saw.
 
 *Each retry:* "Number nineteen, all quiet. Try again, son."
 
@@ -534,8 +530,6 @@ out the forge, which has never been out.
 
 *After:*
 
-> **Szeto:** Her shoulder plate. It dips just before she turns on you.
->
 > **Szeto:** One bad rivet in four hundred. I still change it.
 
 *Each retry:* "Clip on. I'm not fetching you."
@@ -606,9 +600,7 @@ cold dishes in the dark, and nobody sends one back.
 
 *After:*
 
-> **Kwok:** She rolls it over in her fingers, just before. So do I.
->
-> **Kwok:** She paid for the plates. Both of them. She'd counted.
+> **Kwok:** Sit. I haven't eaten sitting down in thirty years.
 
 *Each retry:* "Wipe that down. Fire. Again."
 
@@ -670,7 +662,7 @@ Their rooms have no windows.
 
 *After:*
 
-> **Yeung:** She never looked at my hands. She was watching my feet.
+> **Yeung:** I haven't spilt a cup since I was twelve, sir.
 
 *Each retry:* "Another cup, sir. Take your time."
 
@@ -687,23 +679,24 @@ been up, and come down again with a tap or a mattress, and not said where they
 got it. Zhen opens the doors, floor by floor. He comes along behind her and
 closes them. He thinks Tao has come for the taps.
 
-**Zhen.** In the week of the fires he had the first two thousand doors stacked
-in his yard, and the gate locked, and people were sleeping in the road. She
-made him open it. They slept under doors for a week. *She doesn't come to you.
-She takes the middle of the floor, and you run out of ways in.*
+**Zhen.** In the week of the fires he had two thousand spare doors stacked in
+his yard, left over from the tower, and the gate locked, and people were
+sleeping in the road. She made him open it. They slept under doors for a week.
+*She doesn't come to you. She takes the middle of the floor, and you run out of
+ways in.*
 
 **The place.** A round lobby, nine metres across, with twelve doors, all open.
 Behind them the empty flats join up, so he can go out by one and come in by any
-other. The player can't watch twelve doors. **But he can shut them,** and there
-are wedges on the floor.
+other. The player can't watch twelve doors. **But he can shut them, three at a
+time.** The flats behind are joined in threes, and one wedge, kicked in where
+they meet, closes all three.
 
 - **One. Twelve.** In, one blow, out. Two seconds later, somewhere else.
   *Read:* a door swings a little before he comes through it, from the draught
-  he brings. It is hard, and it is meant to be. Shut one, kick a wedge under
-  it, and it is a wall.
-- **Two. Six.** He takes the wedges out from the other side. *Read:* three taps
-  of the mallet, and the player can hear which door it is. Wedge it again, or
-  stand beside it.
+  he brings. Three wedges in the right places, and nine doors are walls.
+- **Two. Three.** Now he takes a wedge out from the other side. *Read:* three
+  taps of the mallet, and the player can hear which door it is. Wedge it again,
+  or stand beside it.
 - **Three. One.** Eleven are shut. Both of them know where he is. There is no
   hurry now. When he comes it is with everything he has, and the door frame
   leaves him no room to swing the mallet.
@@ -730,8 +723,6 @@ to do anything else. It was never his light.
 
 *After:*
 
-> **Mak:** She doesn't come to you. She takes the middle.
->
 > **Mak:** Ten thousand. I never once heard anybody knock.
 
 *Each retry:* "Out. And shut it after you."
@@ -746,9 +737,10 @@ show. Knee pads, a pencil behind her ear, a scar through one eyebrow. In all
 that time not one actor has gone to hospital. To plan a man's fights, she has
 to know what he will do before he does it.
 
-**The quarrel.** Zhen went by on her way up to the roof, and asked her to keep
-Tao here for one night. Alive. She said please. *(After the ending there is
-nobody to keep him for. Tsui would just like to see it once without a camera.)*
+**The quarrel.** She has watched him on film for a year, and would like to see
+it once without a camera. *Between Shing's death and the ending there is another
+reason. Zhen went by on her way up to the roof, and asked her to keep Tao here
+for one night. Alive. She said please.*
 
 **Zhen.** *A thing that has worked on her twice won't work a third time.* Tsui
 has watched it on film, a frame at a time.
@@ -785,6 +777,10 @@ crawlway: her cards don't change between one try and the next.
 stop correcting them. On the night she turns off the projector. The last thing
 on the wall is him, falling.
 
+> **Tsui:** I've only ever seen you flat. Your mark's the blue tape.
+
+*On the last night, once Zhen has gone up, this instead:*
+
 > **Tsui:** She asked me to keep you here tonight. She said please.
 >
 > **Tao:** Did she say why?
@@ -794,15 +790,15 @@ on the wall is him, falling.
 *After:*
 
 > **Tsui:** That wasn't in any of the films.
->
-> **Tsui:** She falls for a thing twice. Never three times running.
 
 *Each retry:* "Again. You did that last time, too."
 
 ## Pui's fire watch, the Night Market
 
-*Level 19, any time from the end of M19. Three terraces of stalls, with a stove
-under every sheet of canvas.*
+*Level 19. In M19, after the market has put out its lamps and before Tao takes
+hold of the pipe. The storm doors close the way down after that. It opens again
+after the ending. Three terraces of stalls, with a stove under every sheet of
+canvas.*
 
 **Who.** Four people in patched canvas coats. Captain Pui, 53, a burnt ear. Wai
 on the hose, 22. Chung with the axe, 40. Hoi with the long hook, 29. A thousand
@@ -810,8 +806,9 @@ stoves, all that cloth, and them. They have worked in one line for years. When
 one steps back, the next is already there.
 
 **The quarrel.** After M1 they were up till morning. Two stoves had gone over
-in the wreck. Tonight every stall is lit by a candle, and here he comes, down
-the steps, with a sword. The market is closed to him until it gets light.
+in the wreck. Now the lamps are off and every stall is lit by a candle, and here
+he comes, down the steps, with a sword. The market is closed to him until the
+lamps are back.
 *(After the ending the lamps are back on, and the grudge is the same.)*
 
 **Zhen.** On the fourth night of the fires, the watch had hold of a man they
@@ -859,9 +856,7 @@ stove. Last of all they put out the red lamp over their own door.
 
 *After, if he took the hose:*
 
-> **Pui:** Four of us, and she only ever fought one.
->
-> **Pui:** Then she held that hose till morning. Same end you did.
+> **Pui:** We've wanted a fifth on that hose for years.
 
 *If he hit them:* "It's out. No thanks to you."
 
@@ -869,8 +864,7 @@ stove. Last of all they put out the red lamp over their own door.
 
 ## Fung, Engine Row
 
-*Level 20. The iron deck behind the sixth wind engine. Best at any time after
-the ending.*
+*Level 20, after the ending. The iron deck behind the sixth wind engine.*
 
 **Who.** 44. Twenty-six years with one machine. It took her hearing in the
 first five. A brake bar as long as she is tall, thin-soled shoes, a safety
@@ -880,8 +874,8 @@ line. She talks with her hands, and the captions give it.
 two typhoons. Then a man she had never met pulled a lever, and it wasn't
 needed. Nobody thought to go up and tell her. He is right, and so is she.
 
-*(Before the ending it is simpler. Three engines are left. One is hers, and
-nobody with a sword is coming near it.)*
+*(Before the ending there is no fight. Hers is one of the last three. The deck
+gate is bolted, and she is standing on the brake with her back to him.)*
 
 **Zhen.** The company sent her to see why engine six was slow. Fung went up the
 mast ladder with the bar, out of reach. *She won't touch anyone who is
@@ -931,9 +925,7 @@ keeps the hand there until it is quite still. Nobody has told her why.
 
 *After:*
 
-> **Fung** *(hands):* She waited till I had both feet down.
->
-> **Fung** *(hands):* When she has you, climb something. She'll stand there.
+> **Fung** *(hands):* You're the first to come up and say it.
 
 *Each retry:* she points at the ladder.
 
@@ -1074,7 +1066,7 @@ teeth, with a queue of big men who all look worried. One comes out, moves his
 arm, and starts to cry with relief.
 
 **The fight.** He takes Tao's wrist to feel the pulse, and doesn't give it
-back. No swords, his mat, four metres square. The first knee on the floor
+back. No swords, his mat, four metres by six. The first knee on the floor
 loses. He can't help it: whatever he takes hold of, he also puts right.
 
 **The hold: the Kneel.** Catch a fist in the open hand, fold it, and the man
@@ -1097,7 +1089,8 @@ knows.)*
 **Hearing of him.** The guards who have taken their helmets off still carry one
 bowl down there. The key is on a nail, on his side of the door.
 
-**The fight.** A cell, two metres by three, with the camera outside the bars.
+**The fight.** His cell and the one next to it, with the gate between them
+hooked back: four metres by six, with the camera outside the bars.
 He has a scabbard with nothing in it. He is sitting down, and doesn't get up.
 The player loses standing, every time.
 
@@ -1292,8 +1285,9 @@ with people trying to stop it.
 **2. One Tap** *(4–6, the Well).* The water comes on an hour short, and two
 ring streets have one tap between them. A gang is coming with a padlock.
 *Warning:* two queues, not talking. *The trouble:* keep the gang off while two
-hundred cans fill. Nobody in either queue may be hurt, and they keep getting in
-the way.
+hundred cans fill. Nobody in either queue can be hurt. *It is over when the two
+queues close up round the tap together,* and that happens by the time sixty cans
+are full.
 
 - *Win:* the tap is painted red, with a bench from one street and an awning
   from the other.
@@ -1305,7 +1299,8 @@ down is the burial stair, and it opens at the end of M8. People say the
 riverside is next, so the families on the boats are having their boats winched
 up the rock, one at a time. *Warning:* a hull going past a window. *The
 trouble:* hook men want the engines out of them. Hold the stair and the winch
-until the sixth boat is up.
+for the first boat. The next four go up together, on one long pull. Then they
+come back for the last.
 
 - *Win:* six boats hang under Coffin Row for the rest of the game, with lamps
   in them and washing between them. One sells noodles.
@@ -1313,19 +1308,19 @@ until the sixth boat is up.
 - *Walk on:* the winch jams. One boat stays half way up, with a ladder to it.
 
 **4. The Lamp Line** *(10–12, Black Streets, after M12).* People from the
-station come up to fetch what they couldn't carry, and to look for anyone who
-was left behind. They set down a lamp every ten metres, so that they can find
-the way back. *Warning:* a string of small lights in a street that should be
-black. *The trouble:* hook men and copper thieves are stripping the same street,
-and don't want to be seen. They smash the lamps from a distance. If three lamps
-in a row go out, the search turns round.
+station come up to fetch what they couldn't carry, and to look for four of their
+own who went out yesterday and aren't back. They set down a lamp every ten
+metres, so that they can find the way back. *Warning:* a string of small lights
+in a street that should be black. *The trouble:* hook men and copper thieves are
+stripping the same street, and don't want to be seen. They smash the lamps from
+a distance. If three lamps in a row go out, the search turns round.
 
 *Not to be confused with* Sau and her four in side story 15. They put lamps out
 to save people, by hand, in a bucket, in one lane where the gas burns. They wear
 wet scarves. Nobody in this event does.
 
 - *Win:* a tick in white paint on every door, to the end of the street. They
-  found four people and a dog.
+  found all four, and a dog.
 - *Lose:* the ticks stop half way.
 - *Walk on:* the lamps are still standing there in the road, burnt out.
 
@@ -1351,18 +1346,18 @@ take it in the middle, over the drop, with both ends shooting.
 - *Lose:* the price on the posters goes up.
 - *Walk on:* everybody has a new coat.
 
-**7. Runaway** *(19–20, the roof of a rich tower).* No fighting. The storm has
-cut off the four engines on the rich towers. Each had one cable and one switch,
-so now it has nothing to drive, and it races. One has torn its brake.
-*Warning:* a howl that keeps climbing. *The trouble:* up the mast in the gusts
-with a rope, and get it round a blade as it comes by. Then help the keepers hold
-it.
+**7. Runaway** *(19–20, the roof of a rich tower, between the end of M19 and the
+lever in M20).* No fighting. The storm has burnt out the brakes of the four
+engines on the rich towers, and three have thrown their blades. The fourth still
+has them. Its shaft has sheared, so it drives nothing, and it races. *Warning:*
+a howl that keeps climbing. *The trouble:* up the mast in the gusts with a rope,
+and get it round a blade as it comes by. Then help the keepers hold it.
 
 - *Win:* it stands with one blade straight up, like a flagpole. There is a flag
   on it.
 - *Lose:* it has thrown its blades. A bare mast on the best roof in the city.
-- *Walk on:* it goes on turning, day and night. You can hear it from the
-  square.
+- *Walk on:* a little before midnight the howl stops by itself. In the morning
+  the hub is lying in the empty garden under it, with one blade still on.
 
 ---
 
@@ -1419,12 +1414,15 @@ and three in each share take something away from the boss.
 | Practice yard   |   – |   – |   – |     – |     – |     2 |     2 |   4 |
 | **All**         |  12 |  10 |  11 |    11 |    14 |    14 |    12 |  84 |
 
-**Five small rules**
+**Six small rules**
 
 - **The strip crews are the six in the dark lower city.** Four are in Sparrow
   Town and two along the river. Beat one, and the fan it was taking goes back.
 - **A nest isn't a nest of villains.** They lost their lights. Beaten, they sit
   down and want to know what is going on up there.
+- **The one lodging at 4–6 is an ordinary one:** gate contractors asleep in
+  their boots, and a tea roster on the wall. Hired blades take it over after
+  M15, and then the hat goes up, with a price. All the others are met after M15.
 - **One camp is already over.** At 7–9 the player reaches an emptying crew and
   finds nine men on the ground, all cut from the right, and none of them dead.
   An old man's chair is back on its own landing. "She asked who'd sent us. We
@@ -1457,9 +1455,8 @@ to write. In M12 one hangs on the wall, with nine thousand people beside it.
 **2. Why hasn't Shing simply removed the switch?**
 
 The bible answers it. The same switch joins the city to the company, so without
-it the company sells nothing. And he is keeping the station for the four
-towers, for the day the last engine dies. It is locked up, and General Mok has
-the key.
+it the company sells nothing. And he is keeping the station to light the top, on
+the night the last engines die. It is locked up, and General Mok has the key.
 
 Wen says it in M12, by the cable: "He can't take it out."
 
@@ -1476,11 +1473,11 @@ back as well.)
 **4. How many people are still down there on the last night?**
 
 All of them. Forty thousand live in the lower city. Nobody was ever moved up. By
-then the riverside has gone down too, so fourteen thousand are at the station.
-Twenty-six thousand are shut in the dark above it, with less than a day of air.
-So when Zhen offers to carry up ten thousand, she is offering to leave sixteen
-thousand. Fei says both numbers aloud in M20, straight after the bottom is shown
-live. The counts are in `FOUNDATIONS.md`, part 2.
+then the riverside has gone down too, so nearly fourteen thousand are at the
+station. Twenty-six thousand are shut in the dark above it, with less than a day
+of air. So when Zhen offers to carry up ten thousand, she is offering to leave
+sixteen thousand. Fei says both numbers aloud in M20, straight after the bottom
+is shown live. The counts are in `FOUNDATIONS.md`, part 2.
 
 **5. Does the climb turn into a hunt for keys?**
 

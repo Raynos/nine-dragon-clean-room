@@ -23,6 +23,10 @@ comes after that. Nobody ever speaks of a thing to come when it has already
 happened. A stage that has begun waits for the player to leave the place before
 it changes.
 
+**The way down closes once.** When Tao takes hold of the water main in M19, the
+storm doors are about to shut, and every story below the start square that is
+still open ends. The goal before it says so, and the map shows which they are.
+
 **After a loss.** After M6, M8, M12, M15 and M18 the first two jobs on offer are
 about the people just met or freed. No. 16 waits its turn behind them.
 
@@ -45,11 +49,11 @@ M20.
 |   9 | The Wall                       | M7     | M9    | Mystery      | S     |
 |  10 | The Eleventh Guard             | M7     | M15   | Guard duty   | S     |
 |  11 | He Never Used to Write         | M7     | M9    | Chase        | S R N |
-|  12 | Dead on Paper                  | M8     | M18   | Sneaking     |       |
+|  12 | Dead on Paper                  | M8     | M14   | Sneaking     |       |
 |  13 | Three Bows                     | M9     | M10   | Fight        |       |
 |  14 | The Red Scarf                  | M9     | M15   | Unseen fight | S     |
 |  15 | Put Out That Light             | M12    | M18   | Fear, fight  |       |
-|  16 | One Bed, Two Men               | M12    | M20   | Quiet        | N     |
+|  16 | One Bed, Two Men               | M12    | M19   | Quiet        | N     |
 |  17 | Half a House                   | M12    | M18   | Climb        | S N   |
 |  18 | Four Ropes                     | M13    | M18   | Climb        | S N   |
 |  19 | The Dark Tour                  | M13    | M15   | Sneak, fight |       |
@@ -60,7 +64,7 @@ M20.
 |  24 | Let Him Sleep                  | M16    | M17   | Climb, sneak | S     |
 |  25 | Nine Misses                    | M17    | M19   | Marksmen     |       |
 |  26 | Twelve a Minute                | M17    | M20   | A sickroom   | S N   |
-|  27 | What a Hat Is For              | in M19 | M20   | Chase        | S     |
+|  27 | What a Hat Is For              | in M19 | M19   | Chase        | S     |
 |  28 | The Other Uncle                | M19    | M20   | Escape       |       |
 |  29 | The Windows Still Dark         | M2     | none  | Climb        | S R   |
 |  30 | Complaint Number One           | End    | none  | Repairs      | L N   |
@@ -236,9 +240,10 @@ homes.
 
 *A tea counter under the station stairs. The board is inside a cupboard door.*
 
-**When.** Opens after M4. The fight, after M6. Choose after M18, by M19. *Late:*
-after M6 the slip is already pinned up. After M19 Miss Chau has torn up the book
-herself, and the slip is in a frame.
+**When.** Opens after M4. The fight, after M6. The book takes no more stakes
+once M18 begins. Choose after M18, by M19. *Late:* after M6 the slip is already
+pinned up. After M19 Miss Chau has torn up the book herself, and the slip is in
+a frame.
 
 Zhen closed the betting on Station Road. Miss Chau kept one book open, with one
 bet in it: that Ren Tao will beat Zhen, some day. The odds are 200 to 1. The
@@ -376,8 +381,8 @@ ones. He carried them up that afternoon, before the storm doors shut.
 
 *A small block, four rooms deep, and the company's records hall.*
 
-**When.** Opens after M8. Choose by M18. *Late:* the hall is open and the cards
-are on the floor. The neighbours are finding themselves.
+**When.** Opens after M8. Choose before M14 begins. *Late:* the hall is open and
+the cards are on the floor. The neighbours are finding themselves.
 
 One stair has registered itself dead, all sixty. The dead get no light bills.
 Now the company's map shows an empty block, and its fans stop at midnight.
@@ -452,7 +457,9 @@ eye. *Stay hidden:* they follow him, and hold their lane.
 a rail. *Stepped out:* nobody stood there in M16. The lane has been emptied. His
 chair is in the road where he used to sit, and Tao still has the scarf.
 
-**Play.** Five swings. On each, somebody has to fall, and nobody may see why.
+**Play.** Three swings. On each, somebody has to fall, and nobody may see why.
+The last two men are put down by neighbours, who have come off their steps with
+poles.
 
 **Pays.** His sword.
 
@@ -490,8 +497,8 @@ then the men. Nothing ever catches fire.
 *The bottom's supper hall and bunks.*
 
 **When.** Opens after M12, but never as one of the first two jobs there. Choose
-by M20. *Late:* both have gone up. There's one door in the lower city with two
-names on it.
+by the climb in M19. *Late:* both have gone up. There's one door in the lower
+city with two names on it.
 
 For nine years Shum rented a bed by day, and another man had it by night. They
 never met back then. At the bottom everyone gets a bed, and Shum can't sleep. He
@@ -619,15 +626,15 @@ grips too hard, and he watches his own hand.
 
 ### 21. The Polite Man
 
-*Any ordinary table. Never one a main mission is using.*
+*The queue on the clinic stair, and the waiting room at the top of it.*
 
 **When.** Opens after M15. Choose by M18. *Late:* the storm is coming, and the
-pay window has shut. Mr Suen is eating by himself, and tears up a sheet of
+pay window has shut. Mr Suen is on the stair by himself, and tears up a sheet of
 paper.
 
-Mr Suen, sixty, sits down opposite and turns a contract round so that Tao can
-read it. Six names, one fee, shared by those left at the end. Two of the six
-have been found near where Tao slept, dead, laid out straight.
+Mr Suen, sixty, is next in the queue. He turns round, and holds out a contract
+so that Tao can read it. Six names, one fee, shared by those left at the end.
+Two of the six have been found near where Tao slept, dead, laid out straight.
 
 **Twist.** Mr Suen did that. A bigger share pays for his daughter's bed at a
 clinic.
@@ -729,8 +736,9 @@ its bolt is lying on a roof, with nine cases in a row beside it.
 
 On the bridge in M13, on the cliff in M15 and on the ridge in M16, a shot struck
 the lamp beside Tao and not Tao. Each bullet had a ring filed round it. Now one
-pins a note to a post: a roof, an hour. Ngai has missed him nine times, and
-wants out.
+pins a note to a post: a roof, an hour. On the way there are six more, in a
+chimney, a shutter, a water tank, all on roofs he has crossed. Ngai has missed
+him nine times, and wants out.
 
 **Twist.** Her teacher is on the next roof. They were both General Mok's rifles,
 and Mok has stood his men down. Her teacher hasn't stopped. Shing's office pays
@@ -742,7 +750,7 @@ room twice.
 
 **Later.** In M20 company searchlights sweep the last street. *Kept,* they go
 out one by one, from nowhere. She never touches a window. *Broken,* they stay
-on, and a woman at a window reaches up and turns out her own lamp.
+on until that street is dark. Then their own crew look at it, and turn them off.
 
 **Play.** Cross open roofs between two rifles. One misses.
 
@@ -766,10 +774,11 @@ just taught the whole street. She'd have to ask them.
 
 **Play and choose.** She shows Tao how: six squeezes, in time with the boy's
 chest. Then somebody knocks. *Open the door:* on the night the whole stair
-stands in the dark for twenty minutes, passing the pump along. *Leave it shut:*
-Doctor Lin's ward has one spare battery, made for this machine. It will see him
-through. Nobody has to be asked, the ward has no spare, and the complaints go
-on.
+stands in the dark for two hours, six pairs of arms, twenty minutes each,
+passing the pump along. *Leave it shut:* Doctor Lin has one battery left, made
+for this machine. The company's men missed it in M14, because it was under a
+patient. It will see him through. Nobody has to be asked, the ward has no spare,
+and the complaints go on.
 
 **Pays.** Hin's count: parries hold longer.
 
@@ -779,8 +788,9 @@ on.
 
 *One stair street behind the temple, all dark.*
 
-**When.** Opens in M19, when the lower city goes dark. Choose by M20. *Late:*
-the hats are back on the doors, and there are ten folded blankets on a step.
+**When.** Opens in M19, when the lower city goes dark. Choose by the climb.
+*Late:* the hats are back on the doors, and there are ten folded blankets on a
+step.
 
 A cut hat on a door means knock, and we'll let you in. Somebody in a cut hat has
 robbed nine homes on this street. On this street only, the hats come down, and
@@ -800,7 +810,8 @@ up again by midnight.
 
 ### 28. The Other Uncle
 
-*A sunken court beside the street that climbs to the last tower.*
+*A sunken court on the street that climbs to the last tower. Tao has to pass
+it.*
 
 **When.** Opens after M19, once Shing is dead. Choose by M20. *Late:* there's a
 man's coat on the rail, and a wig.
@@ -819,8 +830,8 @@ night after. *Use his own:* ten go. They stand down the stair in a line, and
 hand the other ten up between them. Everybody is out. One old man doesn't see
 the morning.
 
-**Play.** Get him through a crowd you can't hurt. Then one climb, with one old
-woman on your back.
+**Play.** Get him through a crowd you can't hurt. Then up out of the court with
+one old woman on your back, and it ends at the front door of the tower.
 
 **Pays.** Boots that grip in water.
 
@@ -1554,7 +1565,7 @@ later effect is named under "What changes" in its mission.
 3. An employer pays for a rigger's death with a staff flat (18).
 4. One water train a week leaves by the edge gate, until the storm (23).
 5. A director signs for pumps and wires. Only Shing closes a street (22).
-6. Doctor Lin's ward has one spare battery (26).
+6. The company took the clinics' batteries for its screens. One was missed (26).
 7. The letter room's printed answer says "Settled in. Don't worry about us"
    (11).
 8. One person at a crank can move enough air for sixty people. They breathe out
@@ -1564,8 +1575,9 @@ later effect is named under "What changes" in its mission.
 
 ## My three weakest
 
-1. **No. 28, The Other Uncle.** It asks for a climb between Shing's death and
-   the last tower. If that hour feels tight in play, cut it first.
+1. **No. 28, The Other Uncle.** It comes between Shing's death and the last
+   tower. It is on the way now, and short. If that hour still feels tight, cut
+   it first.
 2. **No. 2, The Long Hour.** The sum is good and the people are thin.
 3. **No. 21, The Polite Man.** Sparing or killing a beaten man comes close to
    the last choice about Zhen. I think it is a useful small one before the big
