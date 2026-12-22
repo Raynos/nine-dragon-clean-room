@@ -33,7 +33,7 @@ export const LUK = {
   /** the bare pole bends round a block from further off than this (m), so long after it (s), and takes so much (share of his health) */
   bends: { far: 1.9, after: 0.16, takes: 0.05 },
   /** somebody who has lost to him never, once, twice: so much of his blows is left */
-  eases: [1, 0.75, 0.55],
+  eases: [0.85, 0.65, 0.5],
 } as const;
 
 const pole = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 2.9], wind: 1.5, recover: 0.5, cd: 0.5, mul: 1, reach: 2.5, arc: 250, lock: 0.3, ...o });
@@ -184,7 +184,7 @@ export class Luk implements Mind {
 /** `made`: whoever wants to look at him gets him here */
 export const lukKind = (o: LukSetup = {}, made?: (m: Luk) => void): OwnKind => ({
   id: 'luk', family: 'gang', name: 'Luk', zh: '', levels: [1, 20], outline: 'Broad and bent, a pole over the shoulders and a can at each end.', asks: 'He dips twice. The blow comes on the second.',
-  hp: 24, speed: LUK.pace[0], keep: 2.2, poise: 30, radius: 0.42, height: 1.84, elite: true, heavy: true, attacks: [BLOWS.cans],
+  hp: 18, speed: LUK.pace[0], keep: 2.2, poise: 30, radius: 0.42, height: 1.84, elite: true, heavy: true, attacks: [BLOWS.cans],
   mind: (f: Foe, b: Grip) => { const m = new Luk(f, b, o); made?.(m); return m; },
 } as OwnKind);
 /** Luk, there; `foe.wake()` begins it */
