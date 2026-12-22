@@ -57,14 +57,14 @@ export const PARTS = {
   banner: { from: 'middle of the arm at the wall', size: [.1, .9, 2.2], draw: (b, o) => [banner(b.walls, o.sign ?? 'wanhinglung', { seed: o.seed, long: o.high ?? 2.2 })] },
   awning: { from: 'middle of its upper edge; its poles reach down to the ground of the block', size: [3.9, 2.6, 1.4], wide: [2, 5], draw: (b, o, high) => { const q = awningOf(o); awning(b.awnings, q); awningFrame(b.walls, { ...q, high }); } },
   awningDown: { from: 'as the awning: middle of its upper edge', size: [3.9, 2.9, 3.1], wide: [2, 5], draw: (b, o, high) => awningDown(b.walls, b.awnings, { ...o, high }) },
-  washing: { from: 'where the poles leave the wall', size: [2.6, 1, 1.4], wide: [1.6, 4], draw: (b, o, high) => poles(b.washing, b.walls, { seed: o.seed, wide: o.wide, out: .9, near: high > 6 ? 0 : 1, rows: 1 + o.seed % 2 }) },
-  line: { from: 'one end; `to` is the other', size: [6, .4, 1.2], draw: (b, o) => line(b.washing, b.walls, [0, 0, 0], o.to ?? [6, .3, 0], { seed: o.seed, near: 1 }) },
+  washing: { from: 'where the poles leave the wall', size: [2.6, 1, 1.4], wide: [1.6, 4], draw: (b, o, high) => poles(b.washing, b.walls, { seed: o.seed, wide: o.wide, out: .9, near: b.distant || high > 6 ? 0 : 1, rows: 1 + o.seed % 2 }) },
+  line: { from: 'one end; `to` is the other', size: [6, .4, 1.2], draw: (b, o) => line(b.washing, b.walls, [0, 0, 0], o.to ?? [6, .3, 0], { seed: o.seed, near: b.distant ? 0 : 1 }) },
   lanterns: { from: 'one end; `to` is the other', size: [6, .4, .8], draw: (b, o) => lanterns(b.walls, [0, 0, 0], o.to ?? [6, .3, 0], { seed: o.seed, lit: !!o.open }) },
-  climber: { from: 'middle of the edge it hangs over', size: [3, .7, 2.2], wide: [1, 6], draw: (b, o, high) => climber(b.leaves, { seed: o.seed, wide: o.wide, drop: o.high ?? 2.2, near: high > 5 ? 0 : 1, flowers: o.seed % 3 ? 0 : .4 }) },
+  climber: { from: 'middle of the edge it hangs over', size: [3, .7, 2.2], wide: [1, 6], draw: (b, o, high) => climber(b.leaves, { seed: o.seed, wide: o.wide, drop: o.high ?? 2.2, near: b.distant || high > 5 ? 0 : 1, flowers: o.seed % 3 ? 0 : .4 }) },
   // on a roof or a ledge
   cistern: { from: 'middle of its foot', size: [1.4, 1.4, 1.8], draw: (b, o) => tank(b.walls, { seed: o.seed }) },
   aerial: { from: 'its foot', size: [1.2, 1.2, 2.4], draw: (b, o) => aerial(b.walls, { seed: o.seed }) },
-  pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: 1 }) },
+  pot: { from: 'middle of its foot', size: [.5, .5, .6], draw: (b, o) => (o.seed % 4 ? leafPot : bougainvillea)(b.leaves, b.walls, { seed: o.seed, size: o.high ?? .55, near: b.distant ? 0 : 1 }) },
   rail: { from: 'middle of its foot', size: [4, .15, 1.1], wide: [1, 12], draw: (b, o) => cliffRail(b.walls, { seed: o.seed, long: o.wide }) },
   // on the ground
   stall: { from: 'middle of its back, on the ground', size: [2.7, 1, 1.1], wide: [1.6, 4], draw: (b, o) => { const deep = deepOf(o); b.at([0, 0, deep / 2], 0, () => stall(b.walls, { seed: o.seed, wide: o.wide, deep, near: 1, bare: o.bare }, b.goods)); } },
@@ -106,6 +106,8 @@ export class Block {
   /** `plain`: for a street nobody walks in, seen from 12 m and more: what is thinner than 4 cm is not made at all */
   constructor(o: { plain?: boolean; /** how high its ground lies */ ground?: number } = {}) { this.walls = o.plain ? new Rough(LEAST.street) : new Shape(); this.ground = o.ground ?? 0; }
   private readonly ground: number;
+  /** true: what is drawn from now on is never seen from nearer than 12 m (a roof, the far side of an opening): leaves and washing are made as for there */
+  distant = false;
   /** Moves and turns all that is drawn inside */
   at(where: V3, turn: number, draw: () => void): void { [this.leaves, this.washing, this.awnings, this.goods, this.rock].reduce<() => void>((f, a) => () => a.at(where, turn, f), () => this.walls.at(where, turn, draw))(); }
   /** Draws a part. False, and nothing is drawn, if it would stand out farther than `o.out` */

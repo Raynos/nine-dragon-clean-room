@@ -43,13 +43,15 @@ export const PLAN: StreetPlan = {
     shops('w1', 'e', ['cakes'], door('w1', 7.6, false)), shops('w2', 'e', ['noodles', 'roast'], door('w2', 4.5, true)), shops('w3', 'e', ['herbs', 'fruit'], door('w3', 1.3, false)), shops('w4', 'e', ['tailor'], door('w4', 6.8, true, 2.4)), shops('w5', 'e', ['tea', 'cakes'], door('w5', 7.8, false)), shops('w6', 'e', ['hardware'], door('w6', 1.4, true)),
     shops('e1', 'w', ['electric'], door('e1', 1.4, false)), shops('e2', 'w', ['tea', 'noodles'], door('e2', 7.7, true)), shops('e3', 'w', ['roast', 'fruit'], door('e3', 1.3, false)), shops('e4', 'w', ['herbs', 'fish'], door('e4', 4.5, true)), shops('e5', 'w', ['hardware'], door('e5', 2, true, 2.4)), shops('e6', 'w', ['tailor', 'cakes'], door('e6', 7.7, false)),
     // the tea house stands free: its shop looks at the square, its other sides are homes
-    shops('tea', 'e', ['tea']), shops('tea', 's', ['cakes'], door('tea', 6.2, true)), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
-    rail('well w', [wx0 - E, wz0 - E], [wx0 - E, wz1 + E]), rail('well s', [wx0 - E, wz1 + E], [wx1 + E, wz1 + E]), rail('well e', [wx1 + E, wz1 + E], [wx1 + E, wz0 - E]), rail('well n', [wx1 + E, wz0 - E], [wx0 - E, wz0 - E]),
+    shops('tea', 'e', ['tea']), shops('tea', 's', ['cakes'], door('tea', 6.2, true)), shops('tea', 'n', ['tea', 'noodles']), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
+    rail('well w', [wx0 - E, wz0 - E], [wx0 - E, wz1 + E]), rail('well s', [wx0 - E, wz1 + E], [wx1 + E, wz1 + E]), rail('well e', [wx1 + E, wz1 + E], [wx1 + E, wz0 - E]), rail('well n', [7.85, wz0 - E], [wx0 - E, wz0 - E]),
     rail('north w', [-29.9, 83.1], [-12.9, 83.1]), rail('north e', [-5.1, 83.1], [31.9, 83.1]), rail('south e', [26, 144.9], [8.5, 144.9]), rail('south w', [-6.5, 144.9], [-24, 144.9]),
   ],
 };
+/** the lookout before the gate, in steps out over the city: x0, x1, z0, z1 and its floor. The city's own slabs, solid */
+export const NECK = [[-11.65, -6.15, 81.05, 82.8, 249.75], [-11.25, -6.55, 78.9, 81.05, 249.65], [-10.6, -7, 77, 78.9, 249.35], [-9.75, -7.25, 75.2, 77, 249.25], [-9.75, -7.65, 73.25, 75.2, 248.95]] as const;
 /** what else of the houses is seen: a tower's kind of wall, without a ground floor. [house, side] */
-export const PLAIN_SIDES: readonly (readonly [string, Side])[] = [['tea', 'n'], ['tea', 'w'], ['corner', 'n'], ['corner', 'w'], ['corner', 'e'], ['w1', 'n'], ['w1', 's'], ['e1', 'n'], ['e1', 's'], ['w6', 's'], ['e6', 's']];
+export const PLAIN_SIDES: readonly (readonly [string, Side])[] = [['tea', 'w'], ['corner', 'n'], ['corner', 'w'], ['corner', 'e'], ['w1', 'n'], ['w1', 's'], ['e1', 'n'], ['e1', 's'], ['w6', 's'], ['e6', 's']];
 export const wallOf = (id: string, looks: Side): Front => side(id, looks);
 /** a hole in the paving? */
 export const isHole = (x: number, z: number): boolean => [WELL, STAIR].some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
