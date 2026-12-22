@@ -8,7 +8,7 @@ import { cellOf, cellsNear, type CellId } from './space';
 export interface Vec { x: number; y: number; z: number }
 /** a marked hold, and the spot it puts the hero down on: the kit lays both */
 export interface Anchor extends Vec {
-  id: string; land: Vec;
+  id: string; land: Vec; /** the building it is fixed to, and falls with */ of?: string;
   /** what a tap does here in place of carrying the hero over (a foe is pulled in) */
   take?: () => void;
 }
@@ -64,6 +64,7 @@ export class AnchorIndex {
     }
   }
   removeCell(id: CellId): void { this.cells.delete(id); }
+  removeBuilding(of: string): void { for (const [id, l] of this.cells) if (l.some((a) => a.of === of)) this.cells.set(id, l.filter((a) => a.of !== of)); }
 
   /** every anchor within r of p */
   near(p: Vec, r: number): Anchor[] {

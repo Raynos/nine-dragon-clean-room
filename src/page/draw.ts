@@ -1,16 +1,19 @@
 // Draws a ground: one joined mesh a cell, one material for everything, one sun with one shadow, and a haze. Plain on purpose:
-// the look comes later and takes the place of `ground()` and the light. Node materials only, so WebGPU and WebGL2 both draw it.
+// the look comes later and takes the place of `plain()` and the light. Node materials only, so WebGPU and WebGL2 both draw it.
 //
-// Cost a frame: one draw for each cell in view, and one more for each that throws a shadow (within SHADE metres).
+// Cost a frame: one draw for each cell in view, and one more for each that throws a shadow (within SHADE metres). They share
+// their buffers (src/draw/shared.ts), so the processor pays for one material and not for each.
 import * as THREE from 'three/webgpu';
 import { abs, attribute, color, float, fract, fwidth, max, mix, normalWorld, positionWorld, select, smoothstep, vec2 } from 'three/tsl';
 import { NEAR } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import type { Label } from '../core/place';
 import type { CellId } from '../core/space';
+import type { RoomStorey } from '../core/rooms';
 import type { CellMeshes } from '../core/stream';
+import { SharedMeshes } from '../draw/shared';
 import type { Tier } from '../render/tier';
-import type { Mesh, PageCell } from './cells';
+import { joinMesh, type Mesh, type PageCell } from './cells';
 
 /** a box of shadow this far (m) round the hero */
 const SHADE = 34;
@@ -19,7 +22,7 @@ const HEX = [0x7b8087, 0xa1998c, 0x4a9a70, 0x9a6a58, 0x6f7a66];
 
 /** a metre grid on every face, so that sizes can be read off the screen; gone before the lines crowd into a haze */
 function plain(): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0 }), n = abs(normalWorld), p = positionWorld, tone = (attribute('normal', 'vec4') as unknown as { w: ReturnType<typeof float> }).w.mul(127);
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0 }), n = abs(normalWorld), p = positionWorld, tone = (attribute('tone', 'vec4') as unknown as { x: ReturnType<typeof float> }).x.mul(255);
   const at = select(n.y.greaterThan(0.5), p.xz, select(n.x.greaterThan(0.5), p.zy, p.xy)), off = abs(fract(at.sub(0.5)).sub(0.5)), w = fwidth(at);
   const line = smoothstep(vec2(0), w.mul(1.5), off).oneMinus().mul(smoothstep(0.12, 0.45, w).oneMinus());
   let c = color(HEX[0]) as unknown as ReturnType<typeof mix>;
@@ -32,6 +35,9 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(m.nrm, 4, true));
+  // (in shared buffers a shader never sees the normal's fourth number, so the tone has four bytes of its own: the first is it, three are free)
+  const tone = new Uint8Array(m.nrm.length); for (let i = 0; i < tone.length; i += 4) tone[i] = m.nrm[i + 3];
+  g.setAttribute('tone', new THREE.BufferAttribute(tone, 4, true));
   g.setIndex(new THREE.BufferAttribute(m.idx, 1));
   g.computeBoundingSphere(); g.computeBoundingBox();
   return g;
@@ -40,7 +46,7 @@ export function toGeometry(m: Mesh): THREE.BufferGeometry {
 /** Another look for the same ground, handed to Page.open as `look`. What it leaves out stays plain. It is made when the
  *  renderer is ready and before any cell is in. With `light` it brings its own lights, and the plain sun and fill are not there. */
 export interface Look {
-  /** for the joined mesh of every cell: the attributes are position, and normal with the tone in w (cells.ts) */
+  /** for the joined mesh of every cell, all in shared buffers: the attributes are position, normal, and tone (vec4, the tone in x, 0 to 1 for 0 to 255) */
   material?: THREE.Material;
   /** once a frame, before it is drawn: where he stands */
   light?(feet: Vec): void;
@@ -48,8 +54,8 @@ export interface Look {
   draw?(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera): void;
   /** the picture in CSS pixels, and how many real ones to each */
   size?(w: number, h: number, ratio: number): void;
-  /** a cell has come in, with its mesh in the scene; and before it goes out */
-  add?(id: CellId, cell: PageCell, mesh: THREE.Mesh): void;
+  /** a cell has come in, and is drawn; and before it goes out */
+  add?(id: CellId, cell: PageCell): void;
   remove?(id: CellId): void;
 }
 export type MakeLook = (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier) => Look | Promise<Look>;
@@ -62,10 +68,13 @@ export class Drawing implements CellMeshes {
   readonly sunFrom = new THREE.Vector3(26, 52, 30);
   material: THREE.Material = plain();
   private own: Look = {};
-  private readonly cells = new Map<CellId, THREE.Mesh>();
-  /** triangles in the cells that are in */
+  /** made with the first piece, when the material is known */
+  private shared: SharedMeshes | null = null;
+  private readonly sizes = new Map<string, { triangles: number; bytes: number }>();
+  /** triangles and bytes of the cells and rooms that are in (the shared buffers hold more: Drawing.held) */
   triangles = 0;
   bytes = 0;
+  get held(): number { return this.shared?.stats.bytes ?? 0; }
 
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier) {
     const haze = new THREE.Color(0x93a4b1), s = this.scene;
@@ -83,19 +92,26 @@ export class Drawing implements CellMeshes {
     if (look.light) this.scene.remove(this.sun, this.sun.target, this.fill);
   }
 
-  add(id: CellId, data: PageCell): void {
-    this.remove(id);
-    const g = toGeometry(data.mesh), m = new THREE.Mesh(g, this.material);
-    m.position.set(...data.mesh.at); m.name = id; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
-    this.cells.set(id, m); this.scene.add(m);
-    this.triangles += data.mesh.idx.length / 3; this.bytes += size(g);
-    this.own.add?.(id, data, m);
+  add(id: CellId, data: PageCell): void { this.remove(id); this.put(id, data.mesh); this.own.add?.(id, data); }
+  remove(id: CellId): void { if (!this.sizes.has(id)) return; this.own.remove?.(id); this.take(id); }
+  has(id: CellId): boolean { return this.sizes.has(id); }
+  /** the same cell with other blocks in it: a room has opened, a building is gone. Its light stays as it was */
+  again(id: CellId, data: PageCell): void { this.put(id, data.mesh); }
+  /** all the storeys of a building that are in, as one piece: a draw a house and not a draw a storey (joining 500 boxes takes about 0.4 ms) */
+  rooms(building: string, storeys: readonly RoomStorey[]): void {
+    const id = `rooms ${building}`, r = storeys[0]; if (!r) { this.take(id); return; }
+    this.put(id, joinMesh(storeys.flatMap((s) => s.boxes), undefined, [(r.min.x + r.max.x) / 2, (r.min.y + r.max.y) / 2, (r.min.z + r.max.z) / 2]));
   }
-  remove(id: CellId): void {
-    const m = this.cells.get(id); if (!m) return;
-    this.own.remove?.(id);
-    this.triangles -= m.geometry.index!.count / 3; this.bytes -= size(m.geometry);
-    this.scene.remove(m); m.geometry.dispose(); this.cells.delete(id);
+
+  private put(id: string, m: Mesh): void {
+    this.take(id); if (!m.idx.length) { this.sizes.set(id, { triangles: 0, bytes: 0 }); return; }
+    if (!this.shared) { this.shared = new SharedMeshes(this.material, { shadow: true }); this.scene.add(this.shared.group); }
+    const g = toGeometry(m), is = { triangles: m.idx.length / 3, bytes: size(g) };
+    this.shared.add(id, g, AT.makeTranslation(...m.at)); this.sizes.set(id, is); this.triangles += is.triangles; this.bytes += is.bytes;
+  }
+  private take(id: string): void {
+    const is = this.sizes.get(id); if (!is) return;
+    this.shared?.remove(id); this.sizes.delete(id); this.triangles -= is.triangles; this.bytes -= is.bytes;
   }
 
   label(l: Label): void {
@@ -128,4 +144,5 @@ export class Drawing implements CellMeshes {
   }
   draw(): void { if (this.own.draw) this.own.draw(this.renderer, this.scene, this.camera); else this.renderer.render(this.scene, this.camera); }
 }
+const AT = new THREE.Matrix4();
 const size = (g: THREE.BufferGeometry): number => Object.values(g.attributes).reduce((n, a) => n + (a.array as Float32Array).byteLength, g.index!.array.byteLength);

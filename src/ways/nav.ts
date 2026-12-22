@@ -38,6 +38,7 @@ export class TileNav implements Nav {
     for (let c = 0; c < COLS; c++) if (t.first[c + 1] > t.first[c]) col.fill(c, t.first[c], t.first[c + 1]);
     for (let d = 0; d < t.drops.length; d += 3) { const l = dropAt.get(t.drops[d]); if (l) l.push(d); else dropAt.set(t.drops[d], [d]); }
     this.tiles[TileNav.slot(id)] = { id, t, col, shut: null, dropAt, marks: [null, null] }; this.changes++;
+    for (const c of this.closed) this.shutIn(c.min, c.max, id);
   }
   drop(id: CellId): void { this.tiles[TileNav.slot(id)] = null; this.changes++; }
   tile(id: CellId): Tile | null { return this.tiles[TileNav.slot(id)]?.t ?? null; }
@@ -138,12 +139,20 @@ export class TileNav implements Nav {
   trip(a: Vec, b: Vec, toKey = this.pieceAt(b)): Leg[] | null { const from = this.pieceAt(a); return from && toKey ? this.trips.plan(a, from, b, toKey) : null; }
 
   // ---- what changes
-  /** Something has fallen: nobody walks on these floors any more, from this moment. The box is of what was lost, a hand's width over its top. */
-  close(min: Vec, max: Vec): number {
+  private closed: { min: Vec; max: Vec; by: string }[] = [];
+  /** Something has fallen: nobody walks on these floors any more, from this moment, also when a tile has been away and comes back. The
+   *  box is of what was lost, a hand's width over its top. `by`: whose it was, to open it again
+   *  (and before a tile felt anew is put in: that one knows what is gone) */
+  close(min: Vec, max: Vec, by = ''): number { this.closed.push({ min: { ...min }, max: { ...max }, by }); return this.shutIn(min, max); }
+  open(by: string): void {
+    this.closed = this.closed.filter((c) => c.by !== by); this.changes++;
+    for (const t of this.tiles) if (t?.shut) t.shut = null; for (const c of this.closed) this.shutIn(c.min, c.max);
+  }
+  private shutIn(min: Vec, max: Vec, only?: CellId): number {
     let n = 0; this.changes++;
     const on = (v: number) => (v - ORIGIN) / PITCH, I0 = Math.max(0, Math.ceil(on(min.x))), I1 = Math.min(LINE - 1, Math.floor(on(max.x))), K0 = Math.max(0, Math.ceil(on(min.z))), K1 = Math.min(LINE - 1, Math.floor(on(max.z)));
     for (let j = Math.max(0, Math.floor(min.y / S)); j <= Math.min(CELLS - 1, Math.floor(max.y / S)); j++) for (let K = K0; K <= K1; K++) for (let I = I0; I <= I1; I++) {
-      const t = this.tiles[((I >> 7) * CELLS + j) * CELLS + (K >> 7)]; if (!t) continue;
+      const t = this.tiles[((I >> 7) * CELLS + j) * CELLS + (K >> 7)]; if (!t || (only && t.id !== only)) continue;
       const c = (K & (SIDE - 1)) * SIDE + (I & (SIDE - 1));
       for (let f = t.t.first[c]; f < t.t.first[c + 1]; f++) { const y = j * S + t.t.cm[f] / 100; if (y >= min.y && y <= max.y) { (t.shut ??= new Uint8Array(t.t.cm.length))[f] = 1; n++; } }
     }

@@ -42,11 +42,19 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
     if (side[a * 8 + s] >= 0) continue;
     // off the edge: clear air beside it, and a floor not too far down
     const [dx, dz] = DIRS[s], x = min.x + (col[a] % nx) * PITCH, z = min.z + Math.floor(col[a] / nx) * PITCH, y = ys[a];
-    const far = [2, 3].find((k) => room(x + dx * k * PITCH, y, z + dz * k * PITCH));
-    if (!far || !room(x + dx * PITCH, y, z + dz * PITCH)) continue;
-    const i = (col[a] % nx) + dx * far, k = Math.floor(col[a] / nx) + dz * far;
-    if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
-    for (let b = first[k * nx + i]; b < first[k * nx + i + 1]; b++) if (ys[b] < y - STEP) { if (y - ys[b] <= MAX_FALL) drops.push(a, b); break; }
+    if (!room(x + dx * PITCH, y, z + dz * PITCH)) continue;
+    for (const far of [2, 3]) {
+      const i = (col[a] % nx) + dx * far, k = Math.floor(col[a] / nx) + dz * far, fx = min.x + i * PITCH, fz = min.z + k * PITCH;
+      if (i < 0 || k < 0 || i >= nx || k >= nz || !room(fx, y, fz)) continue;
+      let b = first[k * nx + i]; while (b < first[k * nx + i + 1] && ys[b] >= y - STEP) b++;
+      if (b === first[k * nx + i + 1] || y - ys[b] > MAX_FALL) continue;
+      // nothing solid on the way (a floor nobody fits on, because a stool is there, is still a floor), and room for all of him
+      // (the gap between two flights of a stair is too narrow to fall through)
+      const land = phys.below(fx, y + 0.1, fz, MAX_FALL + 0.2);
+      let clear = !!land && Math.abs(y + 0.1 - land.t - ys[b]) < 0.05;
+      for (let h = y - 1.2; clear && h > ys[b]; h -= 1.2) clear = room(fx, h, fz);
+      if (clear) { drops.push(a, b); break; }
+    }
   }
   if (starts === 'all') return { ...all, drops: Uint32Array.from(drops) };
   // ---- what can be got to

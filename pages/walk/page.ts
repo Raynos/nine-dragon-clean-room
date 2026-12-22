@@ -33,6 +33,8 @@ async function boot(): Promise<void> {
     const r = page.parts.read(), row = (n: string, v: readonly number[]) => `${n.padEnd(8)}${v.map((x) => x.toFixed(2).padStart(7)).join('')}`;
     live.textContent = [`${page.backend}, ${page.tier.name}, ${r.fps} frames a second`, `${r.draws} draws, ${Math.round(r.triangles / 1000)}k triangles, ${page.stream.loaded} cells`, `${'ms'.padEnd(8)}${['middle', '1 in 20', 'worst'].map((s) => s.padStart(7)).join('')}`, row('frame', r.own), ...PARTS.map((p) => row(p, r.parts[p]))].join('\n');
   }, 500);
+  // (not before there is something to see: the first picture waits for its shaders)
+  await new Promise<void>((done) => { page.frames.push(() => { if (!page.held && page.parts.read().frames > 2) done(); }); });
   $('wait').hidden = true;
 }
 boot().catch((e: unknown) => { $('wait').textContent = `It could not start: ${e instanceof Error ? e.message : String(e)}`; throw e; });

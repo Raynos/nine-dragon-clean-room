@@ -18,7 +18,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -43,6 +43,9 @@ export class Physics {
   cc!: RAPIER.KinematicCharacterController;
   /** what is in, a body for each building: '' is the ground and whatever belongs to no building */
   private cells = new Map<CellId, Map<string, RAPIER.RigidBody>>();
+  /** storeys of rooms that are in, whose plain blocks are out of the way; and buildings that are gone for good */
+  private readonly open = new Set<string>();
+  private readonly gone = new Set<string>();
   /** cells that are being put in, a few solids at a time */
   private coming = new Map<CellId, Map<string, RAPIER.RigidBody>>();
   /** bodies of cells that have gone, still to be taken apart */
@@ -115,10 +118,10 @@ export class Physics {
     if (this.cells.has(id)) return;
     if (this.coming.has(id)) this.removeCell(id);
     const bodies = new Map<string, RAPIER.RigidBody>(), g = groups(G_WORLD, 0xffff);
-    const bodyOf = (of = '') => { let b = bodies.get(of); if (!b) bodies.set(of, (b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); return b; };
+    const bodyOf = (of = '', room?: string) => { const key = room ? `${of}#${room}` : of; let b = bodies.get(key); if (!b) { bodies.set(key, (b = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (room && this.open.has(room)) b.setEnabled(false); } return b; };
     this.coming.set(id, bodies);
     let n = 0;
-    for (const b of geo.boxes) { this.addBox(bodyOf(b.of), b, g); if (++n % step === 0) { yield; if (this.coming.get(id) !== bodies) return; } }
+    for (const b of geo.boxes) { if (b.of && this.gone.has(b.of)) continue; this.addBox(bodyOf(b.of, b.room), b, g); if (++n % step === 0) { yield; if (this.coming.get(id) !== bodies) return; } }
     // (all the land of a cell is one collider: 2,000 triangles take about 1.6 ms, and cannot be cut up without edges to trip on)
     if (geo.tris) { if (n && step !== Infinity) { yield; if (this.coming.get(id) !== bodies) return; } this.addTris(bodyOf(), geo.tris); }
     bodyOf();
@@ -145,10 +148,29 @@ export class Physics {
       for (; most > 0; most--) this.world.removeCollider(body.collider(body.numColliders() - 1), false);
     }
   }
-  /** One building's solids, out of every cell that is in, at once: it has fallen, or been taken away */
+  /** One building's solids, out of every cell that is in, at once: it has fallen, or been taken away. A cell that comes in later comes without it */
   removeBuilding(of: string) {
-    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) { const body = bodies.get(of); if (body) { this.world.removeRigidBody(body); bodies.delete(of); } }
+    this.gone.add(of);
+    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) for (const [key, body] of bodies) if (key === of || key.startsWith(`${of}#`)) { this.world.removeRigidBody(body); bodies.delete(key); }
   }
+  isGone(of: string): boolean { return this.gone.has(of); }
+  /** it stands again: in the cells that come in from now on. addBuilding: in one that is in */
+  restoreBuilding(of: string) { this.gone.delete(of); }
+  addBuilding(id: CellId, of: string, boxes: readonly BoxCol[]) {
+    const bodies = this.cells.get(id); if (!bodies) return;
+    for (const b of boxes) if (b.of === of) {
+      const key = b.room ? `${of}#${b.room}` : of; let body = bodies.get(key);
+      if (!body) { bodies.set(key, (body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()))); if (b.room && this.open.has(b.room)) body.setEnabled(false); }
+      this.addBox(body, b, groups(G_WORLD, 0xffff));
+    }
+  }
+  /** the plain blocks a room's storey stands in for: out of the way while it is in */
+  openRoom(room: string, open: boolean) {
+    if (open) this.open.add(room); else this.open.delete(room);
+    for (const from of [this.cells, this.coming]) for (const bodies of from.values()) for (const [key, body] of bodies) if (key.endsWith(`#${room}`)) body.setEnabled(!open);
+  }
+  /** is this block not there now? What is drawn asks the same */
+  absent(b: BoxCol): boolean { return (!!b.of && this.gone.has(b.of)) || (!!b.room && this.open.has(b.room)); }
   /** what is left in the physics of all that was ever put in: for tests and the page's corner */
   get counts(): { cells: number; bodies: number; solids: number; leaving: number } {
     let bodies = 0; for (const c of this.cells.values()) bodies += c.size;
@@ -343,13 +365,16 @@ export class Physics {
   /**
    * What is straight under a point, for points that stand on round numbers. Rapier counts in 32 bits: 200 m out, two
    * boxes that touch can end up a hair apart, and a ray down the line between them falls through the floor. So it looks
-   * a hair to both sides as well: the same, higher floor on both is a seam; on one alone it is the edge of something.
+   * a hair to both sides as well: a higher floor on both is a seam, or the edge between two steps, and the lower of them
+   * is what he stands on; on one alone it is the edge of something.
    */
   below(x: number, y: number, z: number, max: number): RayHit | null {
     const h = this.cast(x, y, z, 0, -1, 0, max), a = this.cast(x + 0.003, y, z + 0.002, 0, -1, 0, max);
     if (!a || (h && a.t > h.t - 0.01)) return h;
     const b = this.cast(x - 0.003, y, z - 0.002, 0, -1, 0, max);
-    return b && Math.abs(a.t - b.t) < 0.01 ? a : h;
+    if (!b) return h;
+    const low = a.t > b.t ? a : b;
+    return !h || low.t < h.t ? low : h;
   }
 
   /** does a ball here touch something solid? (A sweep that starts inside a wall and goes out of it finds nothing.) */

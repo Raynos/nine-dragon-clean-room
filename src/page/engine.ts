@@ -10,7 +10,9 @@ import { Input } from '../core/input';
 import { Physics } from '../core/physics';
 import { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
+import { RoomStream } from '../core/rooms';
 import { damp } from '../core/rng';
+import type { CellId } from '../core/space';
 import { CellStream } from '../core/stream';
 import { M } from '../metrics';
 import { Back } from '../move/back';
@@ -38,6 +40,7 @@ export interface Options {
 
 export class Page {
   readonly stream: CellStream;
+  readonly rooms: RoomStream;
   readonly hero: Climber;
   /** dying, and standing again */
   readonly back: Back;
@@ -56,6 +59,9 @@ export class Page {
   time = 0;
   held = false;
   paused = false;
+  /** what is to be drawn again, because something in it has come or gone: one a tick, in this order. A house's rooms are drawn
+   *  before the block they replace goes, and the block again before they go */
+  private readonly stale = new Set<`cell ${CellId}` | `house ${string}`>();
   private readonly was: Vec;
   private readonly looked = { x: 0, y: 0 };
   private readonly clock = new TickClock();
@@ -64,9 +70,13 @@ export class Page {
 
   private constructor(readonly canvas: HTMLCanvasElement, readonly built: Built, readonly cells: Cells, readonly phys: Physics, readonly place: Place, readonly drawing: Drawing, readonly tier: Tier, start: Station, o: Options) {
     const cost = this.parts;
-    this.stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cost.time('load', () => cells.make(id)) }, {
+    this.stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cost.time('load', () => cells.make(id, (b) => phys.absent(b))) }, {
       add: (id, data) => { drawing.add(id, data as PageCell); const t = o.ways?.tile(id); if (t) this.nav.put(id, t); },
-      remove: (id) => { drawing.remove(id); this.nav.drop(id); },
+      remove: (id) => { drawing.remove(id); this.nav.drop(id); this.drawn(`cell ${id}`); },
+    });
+    this.rooms = new RoomStream(phys, built.rooms ?? [], {
+      add: (r) => { this.stale.add(`house ${r.of}`); for (const c of cells.holding('room', r.id)) this.stale.add(`cell ${c}`); },
+      remove: (r) => { for (const c of cells.holding('room', r.id)) this.stale.add(`cell ${c}`); this.stale.add(`house ${r.of}`); },
     });
     for (const id of o.ways?.ids ?? []) this.nav.gates(id, o.ways!.gates(id));
     this.hero = (o.mover ?? ((p, at, facing) => new Climber(p, at, facing, built.catches)))(place, start.at, start.facing, built);
@@ -99,6 +109,36 @@ export class Page {
     this.hero.teleport(at, facing); this.rescue.placed(); this.back.placed(); Object.assign(this.was, at); this.cam.yaw = facing + Math.PI;
   }
 
+  /** A building is gone, or has come loose and is somebody else's to draw. In this very tick: its blocks, its rooms and its hook points.
+   *  Its floors are shut one building a tick. The promise is kept when it is out of the picture too, one cell a tick: until then draw your own over it. It
+   *  stays gone when its cells unload and load again. (Marked holds and awnings, src/move/catches.ts, do not say whose they are.) */
+  dropBuilding(of: string): Promise<void> {
+    for (const r of this.rooms.of(of)) this.stale.add(`house ${r.of}`);
+    this.place.removeBuilding(of); this.rooms.removeBuilding(of);
+    this.floors.push(() => { for (const c of this.cells.holding('of', of)) for (const b of this.cells.solid(c).boxes) if (b.of === of) { const r = b.rot ? Math.hypot(b.hx, b.hy, b.hz) : 0, x = r || b.hx, y = r || b.hy, z = r || b.hz; this.nav.close({ x: b.x - x, y: b.y - y, z: b.z - z }, { x: b.x + x, y: b.y + y + 0.15, z: b.z + z }, of); } });
+    return this.changed(of);
+  }
+  /** all of that undone */
+  restoreBuilding(of: string): Promise<void> {
+    this.place.restoreBuilding(of, [...this.cells.holding('of', of)].map((c) => [c, this.cells.solid(c)])); this.rooms.restoreBuilding(of); this.floors.push(() => this.nav.open(of));
+    return this.changed(of);
+  }
+  private readonly floors: (() => void)[] = [];
+  private readonly waits: { left: Set<string>; done: () => void }[] = [];
+  private changed(of: string): Promise<void> {
+    const left = new Set<string>(); for (const c of this.cells.holding('of', of)) if (this.drawing.has(c)) { this.stale.add(`cell ${c}`); left.add(`cell ${c}`); }
+    if (this.stale.has(`house ${of}`)) left.add(`house ${of}`);
+    return left.size ? new Promise((done) => { this.waits.push({ left, done }); }) : Promise.resolve();
+  }
+  private drawn(k: string): void { for (let i = this.waits.length; i--;) { const w = this.waits[i]; if (w.left.delete(k) && !w.left.size) { this.waits.splice(i, 1); w.done(); } } }
+  private redraw(all: boolean): void {
+    for (const k of this.stale) {
+      const name = k.slice(k.indexOf(' ') + 1);
+      if (k.startsWith('house')) this.drawing.rooms(name, this.rooms.of(name)); else if (this.drawing.has(name as CellId)) this.drawing.again(name as CellId, this.cells.make(name as CellId, (b) => this.phys.absent(b))); else continue; // (it is drawn as it is now when it comes in)
+      this.stale.delete(k); this.drawn(k); if (!all) return;
+    }
+  }
+
   /** one tick of the game */
   tick(): void {
     const { hero, stream, phys, parts } = this;
@@ -106,15 +146,17 @@ export class Page {
     this.input.update(this.time);
     Object.assign(this.was, hero.pos);
     parts.time('cells', () => stream.tick(hero.pos, hero.vel, !hero.grounded));
+    const late = parts.time('rooms', () => this.rooms.tick(hero.pos));
+    if (this.stale.size) parts.time('load', () => this.redraw(late));
     // (the ground he could touch is not in yet: time stands still)
-    this.held = stream.holds(hero.pos, hero.vel);
+    this.held = stream.holds(hero.pos, hero.vel) || late;
     if (!this.held) {
       parts.time('hero', () => { 
         hero.tick(this.input, this.cam); this.back.tick(M.tick / hero.pace);
         // (put somewhere else: nothing to draw between there and here)
         if (this.rescue.tick(hero.dead) || Math.hypot(hero.pos.x - this.was.x, hero.pos.y - this.was.y, hero.pos.z - this.was.z) > 3) Object.assign(this.was, hero.pos);
       });
-      parts.time('logic', () => { this.nav.work(); for (const f of this.ticks) f(M.tick); });
+      parts.time('logic', () => { this.floors.shift()?.(); this.nav.work(); for (const f of this.ticks) f(M.tick); });
     }
     parts.time('physics', () => phys.step());
   }

@@ -59,6 +59,11 @@ describe('routes in tiles', () => {
     got = undefined; nav.ask(a, b, (w) => { got = w; }); nav.work(100); nav.drop(cellOf(b.x, b.y, b.z)); nav.path(a, v(0, level(1), 28)); while (got === undefined) nav.work(100); expect(got).toBeNull(); expect(nav.waiting).toBe(0);
   });
 
+  it('what is shut stays shut when its tile has been away, and opens again', () => {
+    const nav = full(), p = v(0, level(1), 28), id = cellOf(p.x, p.y, p.z), box = [v(-3, level(1) - 1, 25), v(3, level(1) + .2, 31)] as const; expect(nav.nearest(p, .6)).not.toBeNull();
+    nav.close(...box, 'x'); expect(nav.nearest(p, .6)).toBeNull(); nav.drop(id); nav.put(id, baked.tiles.get(id)!); expect(nav.nearest(p, .6)).toBeNull(); nav.open('x'); expect(nav.nearest(p, .6)).not.toBeNull();
+  });
+
   it('what has fallen is shut at once, he goes round it, and the tile felt anew takes its place', async () => {
     const nav = full(), a = v(-20, level(3), 14), b = v(20, level(3), 14), straight = long(a, nav.path(a, b)!);
     // a strip across the street falls, all but its far end

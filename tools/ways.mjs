@@ -11,7 +11,7 @@ const ROOT = resolve(import.meta.dirname, '..'), OUT = join(ROOT, 'pages/walk/wa
 if (!wanted.length) { console.error('Name one ground or more, by the file it is in and its id: levels, slopes, blocks'); process.exit(1); }
 const load = async (file) => (await runnerImport(join(ROOT, file), { configFile: false, root: ROOT, logLevel: 'error' })).module;
 const { bakeGroundWays } = await load('src/ways/bake-ground.ts');
-const files = { levels: 'levels', close: 'levels', slopes: 'slopes', blocks: 'blocks' };
+const files = { levels: 'levels', close: 'levels', slopes: 'slopes', blocks: 'blocks', houses: 'rooms' };
 mkdirSync(OUT, { recursive: true });
 for (const id of wanted) {
   const ground = files[id] && (await load(`src/page/grounds/${files[id]}.ts`)).grounds.find((g) => g.id === id);

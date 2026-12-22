@@ -51,7 +51,7 @@ export class Place {
   *adding(id: CellId, data: CellData, step: number): Generator<void> {
     yield* this.phys.addingCell(id, data, step);
     if (!this.phys.hasCell(id)) return;
-    this.anchors.add(data.anchors);
+    this.anchors.add(data.anchors.filter((a) => !a.of || !this.phys.isGone(a.of)));
     if (data.updrafts.length) this.updrafts.set(id, data.updrafts);
   }
   /** `slowly`: see Physics.removeCell */
@@ -59,6 +59,14 @@ export class Place {
     this.phys.removeCell(id, slowly);
     this.anchors.removeCell(id);
     this.updrafts.delete(id);
+  }
+
+  /** A building is gone, with all that is fixed to it: at once, and in every cell that comes in later */
+  removeBuilding(of: string): void { this.phys.removeBuilding(of); this.anchors.removeBuilding(of); }
+  /** and stands again. `cells`: those that are in, with what they hold */
+  restoreBuilding(of: string, cells: Iterable<[CellId, CellData]>): void {
+    if (!this.phys.isGone(of)) return; this.phys.restoreBuilding(of);
+    for (const [id, c] of cells) if (this.phys.hasCell(id)) { this.phys.addBuilding(id, of, c.boxes); this.anchors.add(c.anchors.filter((a) => a.of === of)); }
   }
 
   /** how fast the air rises here (m/s), 0 in still air */

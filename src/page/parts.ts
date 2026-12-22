@@ -1,6 +1,6 @@
 // Where a frame's time goes, part by part, all the time: two clock reads a part, about 0.002 ms a frame in all. The page shows
 // it in its corner (?live=1) and tools read `window.__page.parts.read()`.
-export const PARTS = ['cells', 'load', 'hero', 'physics', 'logic', 'camera', 'body', 'draw'] as const;
+export const PARTS = ['cells', 'rooms', 'load', 'hero', 'physics', 'logic', 'camera', 'body', 'draw'] as const;
 export type Part = (typeof PARTS)[number];
 export interface Reading { frames: number; fps: number; /** ms: the middle frame, one in twenty, and the worst */ own: [number, number, number]; gap: [number, number, number]; draws: number; triangles: number; parts: Record<Part, [number, number, number]> }
 

@@ -89,16 +89,21 @@ export function joinMesh(boxes: readonly (BoxCol & { tone?: Tone })[], land: Tri
 /** every cell of a ground, what is solid in it now and its mesh when it is asked for */
 export class Cells {
   private readonly data: Map<CellId, CellData>;
+  private readonly by = new Map<string, Set<CellId>>();
   constructor(built: Pick<Built, 'geo' | 'land'>) {
     const geo: PlaceGeo = built.geo;
     this.data = cutPlace(geo);
     if (built.land) for (const [id, tris] of landByCell(built.land)) { const c = this.data.get(id); this.data.set(id, { ...(c ?? { boxes: [], anchors: [], updrafts: [] }), tris }); }
+    for (const [id, c] of this.data) for (const b of c.boxes) for (const k of [b.of && `of ${b.of}`, b.room && `room ${b.room}`]) if (k) { const s = this.by.get(k); if (s) s.add(id); else this.by.set(k, new Set([id])); }
   }
   get ids(): CellId[] { return [...this.data.keys()]; }
   has(id: CellId): boolean { return this.data.has(id); }
+  /** the cells a building, or a room's storey, has blocks in */
+  holding(kind: 'of' | 'room', name: string): Iterable<CellId> { return this.by.get(`${kind} ${name}`) ?? []; }
   solid(id: CellId): CellData { return this.data.get(id)!; }
-  make(id: CellId): PageCell {
+  /** `absent`: blocks to leave out of the picture (Physics.absent) */
+  make(id: CellId, absent?: (b: BoxCol) => boolean): PageCell {
     const c = this.data.get(id)!, [i, j, k] = id.split(',').map(Number), s = M.cellSize, half = (Math.ceil(M.cubeSize / s) * s) / 2;
-    return { ...c, mesh: joinMesh(c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]) };
+    return { ...c, mesh: joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]) };
   }
 }
