@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:58:00.686200+00:00",
+  "updated": "2026-12-22T08:02:43.493965+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12847,10 +12847,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-rainseed-curved-plaster-gable-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof"
+      ]
     },
     {
       "id": "family-lounge.compact-upholstered-sofa",
@@ -24113,10 +24116,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-moon-orchard-folding-screen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber"
+      ]
     },
     {
       "id": "ultra-cloud-step-timber.mist-river-floor-lamp",
@@ -26440,10 +26446,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-wing-swan-casting-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage"
+      ]
     },
     {
       "id": "ultra-through-tower-carriage.route-tablet",
@@ -30092,6 +30101,59 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Wing • Through-Tower Swan Casting",
+      "desc": "Small period bronze window casting with sculpted feather trim, dark-jade collet, curved swan sweep and captive walnut end. Same historical wall plane and envelope; three verified static LODs and same-camera GLB comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-wing-swan-casting-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pearl-wing-swan-casting-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pearl-wing-swan-casting-v2-2.webp",
+        "previews/ultra-pearl-wing-swan-casting-v2-3.webp",
+        "previews/ultra-pearl-wing-swan-casting-v2-4.webp",
+        "previews/ultra-pearl-wing-swan-casting-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rainseed Gable • Temple Street curved plaster pediment",
+      "desc": "Original-fit Temple Street plaster pediment. Swept camphor-and-jade rakes on both sides, a fully open and cased circular throat, and four cast bronze petals. Verified native LODs, matched archived-source replay and placed proof with the original-source hipped roof and ridge crest.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-rainseed-curved-plaster-gable-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-rainseed-curved-plaster-gable-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-rainseed-curved-plaster-gable-v2-2.webp",
+        "previews/ultra-temple-street-rainseed-curved-plaster-gable-v2-3.webp"
+      ]
+    },
+    {
+      "name": "West Market • Moon Orchard 09 plum folding screen",
+      "desc": "Original-fit static rosewood folding screen: three joined but visually separate leaves, actual open diagonal fret, hollow turned moon ring, sculpted plum petals and lower marquetry. Exact Cloud Step Timber archive donor paired in real staged tea-house, detail and elevation views. Three independently verified rigid LODs, no animated articulation or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-moon-orchard-folding-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-moon-orchard-folding-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-2.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-3.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-4.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-5.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-6.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-7.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-8.webp",
+        "previews/ultra-west-market-moon-orchard-folding-screen-v2-9.webp"
+      ]
+    },
     {
       "name": "Peregrine Crossing • Pump Walk Civic Set",
       "desc": "Two painted posts with fluted cast legs and bronze badges plus a curved bilingual pump-walk notice. Exact original joint envelope and floor datum, three verified GLB tiers and real contextual proof with five original archived gallery fixtures.",
