@@ -48,6 +48,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   12 GB free, films (say "film" in the name) down to 14. Under 12 GB nobody gets in, nor while memory
   is being moved to the swap file. When the disk has fallen by more than 2 GB within ten minutes,
   pages, films and joins wait for 15 GB again, except a join that stands first.
+- **Pack your cities:** `python3 tools/ship/pack.py <your scratch folder>` packs every file of 1 MB or
+  more where it lies, by the file system itself, so every tool reads it as before. A joined city then
+  takes about a fifth. Only your own folders; again after each new city, for a rewritten file is plain.
 - **New films** wait until 18 GB are free. A film the lead, the checker or the judges need is allowed
   down to 14 GB, if it takes 50 MB at most while being made and its maker first deletes as much of
   their own.
