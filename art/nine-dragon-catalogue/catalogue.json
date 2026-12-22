@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:58:47.956821+00:00",
+  "updated": "2026-12-22T09:04:04.398491+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3599,10 +3599,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-tidejaw-p17-collar-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-p17-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.pile-cap",
@@ -6495,10 +6498,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/inkbreak-meridian-split-pier",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-viaduct"
+      ]
     },
     {
       "id": "the-balance.wind-sensor-housing",
@@ -12263,10 +12269,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-lane-enamel-noodle-fascia",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.circular-brass-tea-plaque",
@@ -17905,10 +17914,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-twin-44-cassette-stack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "record-shop.record-shelving",
@@ -18653,10 +18665,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-passage-chamfered-portal-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.diagonal-braced-walkway",
@@ -24953,10 +24968,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-snowmargin-hosta-planter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture"
+      ]
     },
     {
       "id": "ultra-skycourt-horticulture.moonvine-bamboo-screen",
@@ -25791,10 +25809,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-rain-dragon-cloud-tail-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather"
+      ]
     },
     {
       "id": "ultra-kiln-weather.lotus-stamp",
@@ -30311,6 +30332,133 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade Passage • Hanging Wall Chamfered Portal",
+      "desc": "Chamfered twin piers in weathered stone, separately glazed jade courses, cast corner shoulders and a deep civic register beneath the crown. The full opening, original mounting envelope and all back surfaces are really modeled. Three verified GLB tiers, editable source and matched original source-replay proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-passage-chamfered-portal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-passage-chamfered-portal-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-passage-chamfered-portal-v2-2.webp",
+        "previews/ultra-jade-passage-chamfered-portal-v2-3.webp",
+        "previews/ultra-jade-passage-chamfered-portal-v2-4.webp",
+        "previews/ultra-jade-passage-chamfered-portal-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Snowmargin Hosta • Skycourt fluted planter",
+      "desc": "Cloud Terrace variegated hosta with independently curved foliage, raised veins, true cupped profiles and a sixteen-flute ochre planter. Three verified LODs and same-camera comparisons with the exact old planter beside the original moonvine screen and water dish.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-snowmargin-hosta-planter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-skycourt-snowmargin-hosta-planter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-skycourt-snowmargin-hosta-planter-v2-2.webp",
+        "previews/ultra-skycourt-snowmargin-hosta-planter-v2-3.webp"
+      ]
+    },
+    {
+      "name": "West Market • Dragon Lane Noodles No. 01 fascia",
+      "desc": "Original-fit oxblood enamel shopfront fascia, layered rolled brass and pressed steel, hand-painted bilingual sign and a physically embossed turquoise noodle crest. Three validated LODs, four street/studio technical angles plus a context view, editable source and actual byte-matched original comparison. Static dress only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-lane-enamel-noodle-fascia",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-dragon-lane-enamel-noodle-fascia-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-lane-enamel-noodle-fascia-2.webp",
+        "previews/ultra-dragon-lane-enamel-noodle-fascia-3.webp",
+        "previews/ultra-dragon-lane-enamel-noodle-fascia-4.webp",
+        "previews/ultra-dragon-lane-enamel-noodle-fascia-5.webp",
+        "previews/ultra-dragon-lane-enamel-noodle-fascia-6.webp"
+      ]
+    },
+    {
+      "name": "Tidejaw P-17 Survey Collar · Pile Forest",
+      "desc": "Open-bore split cast-iron collar with oxblood lining, bronze wear, twelve swept gussets and framed survey enamel. Three verified metric tiers preserve the original envelope and anchors; includes sharp native floodway and exact historical matched-camera evidence. Decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-tidejaw-p17-collar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-tidejaw-p17-collar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-2.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-3.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-4.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-5.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-6.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-7.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-8.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-9.webp",
+        "previews/ultra-pile-forest-tidejaw-p17-collar-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Inkbreak | Meridian Split Pier",
+      "desc": "Paired cut limestone stems around a real open slit, with a chamfered basalt plinth and fired ink-blue compass crown. Exact original module envelope, three runtime LODs and a matched original comparison. Decorative art only; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/inkbreak-meridian-split-pier",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/inkbreak-meridian-split-pier-1.webp",
+      "morePreviews": [
+        "previews/inkbreak-meridian-split-pier-2.webp",
+        "previews/inkbreak-meridian-split-pier-3.webp",
+        "previews/inkbreak-meridian-split-pier-4.webp",
+        "previews/inkbreak-meridian-split-pier-5.webp",
+        "previews/inkbreak-meridian-split-pier-6.webp",
+        "previews/inkbreak-meridian-split-pier-7.webp",
+        "previews/inkbreak-meridian-split-pier-8.webp"
+      ]
+    },
+    {
+      "name": "Temple Street • Rain Dragon 22 roof finial",
+      "desc": "Exact original-size rising Kingfisher roof cap with returned fired-clay saddle, double celadon cloud swirls, warm ochre edges and formed small pearl castings. Original donor matched at native origin, two comparison angles, independently reproducible GLB tiers. Roof dressing is for proof only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-rain-dragon-cloud-tail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-2.webp",
+        "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-3.webp",
+        "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-4.webp",
+        "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-5.webp",
+        "previews/ultra-temple-street-rain-dragon-cloud-tail-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Sparrow Twin 44 • Record Shop Cassette Stack",
+      "desc": "Two separate analog decks with recessed actual tape hubs, fixed VU needles, shaped knobs, paper cassette sleeves and a pegged walnut stand. Exact original fit, three verified geometry tiers, editable source and same-camera proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-twin-44-cassette-stack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sparrow-twin-44-cassette-stack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-twin-44-cassette-stack-v2-2.webp",
+        "previews/ultra-sparrow-twin-44-cassette-stack-v2-3.webp",
+        "previews/ultra-sparrow-twin-44-cassette-stack-v2-4.webp",
+        "previews/ultra-sparrow-twin-44-cassette-stack-v2-5.webp"
+      ]
+    },
     {
       "name": "Persimmon Mend • Plum Thread tailor bag",
       "desc": "Plum Thread Alley hanging indigo bag with a real lined cavity, separately sewn shoulder band, gusseted patch pocket and raised persimmon repair. Three verified LODs and matched comparisons against the exact archived bag, washboard and camellia parcels.",
