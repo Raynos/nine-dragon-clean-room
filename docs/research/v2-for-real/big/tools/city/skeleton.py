@@ -73,32 +73,46 @@ def high_bridge(nm,k,a,px,w=6.,dep=6.):                  # from the Gauge out to
 high_bridge('high bridge W','W',187,-96.,dep=7.); high_bridge('high bridge E','E',352,87.)
 # ==== 5. the Prow: ten tiers of arches from the valley floor to the start =============================================
 PL=[-186,-168,-150,-130,-110,-90,-72,-54,-39,-24,0]; PX,PZ=(-29.,31.),(84.,144.)
+STRESS=4500.; FLOORT=1.; TOPLOAD=lambda i,nx:35. if i in (0,nx-1) else 8.      # kPa on a column; floor thickness; what the square's houses weigh on the top floor
 def box_of_arches(name,x0,x1,z0,z1,lv,bay,dist,hole=()):
     """an arcaded hall: rows of piers under vaults, floor by floor"""
     nx=round((x1-x0)/bay); nz=round((z1-z0)/bay); bx,bz=(x1-x0)/nx,(z1-z0)/nz; g=name; N=len(lv)-1
+    mid=lambda i,k:all((i-a,k-b) in hole for a in (0,1) for b in (0,1))         # nothing stands in the middle of the open court: a post there carries no floor, so it would not sink with the rest and would tear its beams
+    # each column is as thick as its own share of the load asks, so that all are pressed alike and sink alike. Edge and corner columns that were as thick as the middle ones sank half as far, and tore the beams between
+    out=lambda j,*c:any(float(ground(x0+a*bx,z0+b*bz))<lv[j+1]-3. for a,b in c) or j==N-1       # is any corner clear of the hill? Floors wholly inside it are left as rock, all but the top one
+    SZ={}
+    for i in range(nx+1):
+        for k in range(nz+1):
+            F_=0.
+            for j in range(N-1,-1,-1):
+                th=1. if j==N-1 else FLOORT; fl=[(a,b) for a in (i-1,i) for b in (k-1,k) if 0<=a<nx and 0<=b<nz and (a,b) not in hole and out(j,(a,b),(a+1,b),(a,b+1),(a+1,b+1))]
+                F_+=sum(bx*bz/4*(24.5*th+5.+(TOPLOAD(a,nx) if j==N-1 else 3.))*(1+.12*(a in (0,nx-1))+.12*(b in (0,nz-1))) for a,b in fl)+sum(bx/2*1.98*24.5 for a,b in ((i-1,k),(i+1,k),(i,k-1),(i,k+1)) if 0<=a<=nx and 0<=b<=nz)
+                t=max(1.2,math.sqrt(F_/STRESS)); F_+=t*t*(lv[j+1]-lv[j])*24.5; SZ[j,i,k]=max(1.2,math.sqrt(F_/STRESS))
     for j in range(N):
-        y0,y1=lv[j],lv[j+1]; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
+        y0,y1=lv[j],lv[j+1]; th=1. if j==N-1 else FLOORT; bw=1.8 if j==N-1 else 1.1; rk=lambda x,z,y1=y1:float(ground(x,z))>=y1-3.
         for i in range(nx+1):
             for k in range(nz+1):
-                x,z=x0+i*bx,z0+k*bz; gy=float(ground(x,z))
-                if rk(x,z): continue
-                b0=max(y0,gy-1); t=1.5+.13*(N-1-j); below=f'{name}.{j-1}.{i}.{k}'; add('column',f'{name}.{j}.{i}.{k}',(x,(b0+y1-1.)/2,z),(t,y1-1.-b0,t),0,on=[below] if below in IX and b0<=y0 else ['rock'],col=STONE,g=g,dist=dist)
+                if mid(i,k): continue
+                x,z=x0+i*bx,z0+k*bz; t=SZ[j,i,k]; below=f'{name}.{j-1}.{i}.{k}'      # every column goes down to the same bed of rock, the back ones in sleeved shafts through the hill. So all sink alike, and nothing leans on the hill
+                if not j: below=add('foundation',f'{name}.pad.{i}.{k}',(x,y0-1.5,z),(t+.8,3.,t+.8),0,on='rock',col=CONC,g=name,dist=dist)
+                add('column',f'{name}.{j}.{i}.{k}',(x,(y0+y1-.02)/2,z),(t,y1-.02-y0,t),0,on=[below],col=STONE,g=g,dist=dist)
         C=lambda i,k:f'{name}.{j}.{i}.{k}'; on=lambda *c:[q if q in IX else 'rock' for q in c]
         for i in range(nx):
             for k in range(nz+1):
                 x,z=x0+(i+.5)*bx,z0+k*bz
-                if C(i,k) in IX or C(i+1,k) in IX: add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-1.9,z),(bx,1.8,1.1),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i+1,k): add('beam',f'{name}.{j}.bx{i}.{k}',(x,y1-th-.9,z),(bx,1.8,bw),0,on=on(C(i,k),C(i+1,k)),col=STONE,g=g,dist=dist)
                 if k in (0,nz) and float(ground(x,z))<y1-4: dress((x,y1-1.-bx*.27,z),(bx,bx*.54,1.5),0,0,STONE,t=1,p=(bx/2-1.,0,bx*.46),dist=dist)
         for k in range(nz):
             for i in range(nx+1):
                 x,z=x0+i*bx,z0+(k+.5)*bz
-                if C(i,k) in IX or C(i,k+1) in IX: add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-1.9,z),(bz,1.8,1.1),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
+                if not mid(i,k) and not mid(i,k+1): add('beam',f'{name}.{j}.bz{i}.{k}',(x,y1-th-.9,z),(bz,1.8,bw),90,on=on(C(i,k),C(i,k+1)),col=STONE,g=g,dist=dist)
                 if i in (0,nx) and float(ground(x,z))<y1-4: dress((x,y1-1.-bz*.27,z),(bz,bz*.54,1.5),90,0,STONE,t=1,p=(bz/2-1.,0,bz*.46),dist=dist)
         for i in range(nx):
             for k in range(nz):
-                if (i,k) in hole: continue
+                if (i,k) in hole or not out(j,(i,k),(i+1,k),(i,k+1),(i+1,k+1)): continue
                 x,z=x0+(i+.5)*bx,z0+(k+.5)*bz; ex=[1.2*(i==nx-1)-1.2*(i==0),1.2*(k==nz-1)-1.2*(k==0)]
-                add('slab',f'{name}.{j}.floor{i}.{k}',(x+ex[0]/2,y1-.5,z+ex[1]/2),(bx+abs(ex[0]),1.,bz+abs(ex[1])),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True)
+                add('slab',f'{name}.{j}.floor{i}.{k}',(x+ex[0]/2,y1-th/2,z+ex[1]/2),(bx+abs(ex[0]),th,bz+abs(ex[1])),0,on=sorted(set(on(C(i,k),C(i+1,k),C(i,k+1),C(i+1,k+1)))),mat=2,col=PAVE,g=g,dist=dist,walk=True,clear=[f'{name}.{j+1}.{a}.{b}' for a in (i,i+1) for b in (k,k+1)])      # cast to the sides of the column that passes through it. The column above stands on the column below, never on the floor
+
         hx=[i for i,_ in hole]; hzz=[k for _,k in hole]; a0,a1,c0,c1=x0+min(hx)*bx,x0+(max(hx)+1)*bx,z0+min(hzz)*bz,z0+(max(hzz)+1)*bz
         for (cx,cz,l,yw) in (((a0+a1)/2,c0,a1-a0,0),((a0+a1)/2,c1,a1-a0,0),(a0,(c0+c1)/2,c1-c0,90),(a1,(c0+c1)/2,c1-c0,90)): dress((cx,y1+.55,cz),(l,1.1,.1),yw,3,(.1,.1,.1),t=3,p=(1.9,0),dist=dist)
         for q in range(3): lamp(a0+1,y1-3,c0+4+q*6,NEON[(j+q)%3],7,dist,20.); lamp(a1-1,y1-3,c0+4+q*6,NEON[(j*2+q)%3],7,dist,20.)
@@ -126,7 +140,7 @@ for i,(z1,z0,xa,xb) in enumerate(TREAD):
         d=min(rt.uniform(.5,.75),z-z0); x=xa
         while x<xb-.1:
             w=min(rt.uniform(.45,1.15),xb-x); w=xb-x if xb-x-w<.25 else w; f=rt.uniform(.75,1.25)*(1.18 if abs(x+w/2-(xa+xb)/2)<.6 else .86)
-            if rt.random()>.06: dress((x+w/2,y+rt.uniform(.0,.022),z-d/2),(w-.035,.05,d-.035),rt.uniform(-.8,.8),0,(.125*f,.114*f,.098*f),dist=1)
+            if rt.random()>.06: dress((x+w/2,y+rt.uniform(.0,.022),z-d/2),(w-.035,.05,d-.035),rt.uniform(-.8,.8),0,(.060*f,.056*f,.050*f),dist=1)
             x+=w
         z-=d
     if i<4:
@@ -134,17 +148,18 @@ for i,(z1,z0,xa,xb) in enumerate(TREAD):
             if (i,q) in ((1,1),(3,2)): continue
             zz=z1-(q+.5)*(z1-z0)/3; dress((xb-.16,y+.15,zz),(.30,rt.uniform(.24,.34),(z1-z0)/3-.05),rt.uniform(-2,2),0,(.17,.16,.14),dist=1)
     if i<2: dress((xa+.16,y+.14,(z0+z1)/2),(.30,.28,z1-z0-.1),0,0,(.17,.16,.14),dist=1)
-for q,x in ((-1,-9.5),(1,-7.8)): DR.append((4,(x,-.88,73.84),(.13,.22,.13),0,0,(.085,.078,.066),0,(),1,None)); DR.append((2,(x,-1.02,73.84),(x,-.86,73.84),.10,0,(.085,.078,.066),0,(),1,None))      # two worn mooring stones at the point
+for q,x in ((-1,-9.5),(1,-7.8)): DR.append((4,(x,-.93,73.84),(.09,.16,.09),0,0,(.085,.078,.066),0,(),1,None)); DR.append((2,(x,-1.02,73.84),(x,-.86,73.84),.10,0,(.085,.078,.066),0,(),1,None))      # two worn mooring stones at the point
 DR.append((2,(-9.5,-.84,73.84),(-7.8,-.85,73.84),.016,12,(.25,.17,.09),0,(),1,None))                                             # and one slack rope between them, at the shin
-for q in (-1,1): a,b_=(TREAD[0][2]+1.4 if q<0 else TREAD[0][3]-1.4,-13.,83.4),(-9.3 if q<0 else -8.,-2.0,75.2); add('raker',f'prow.tongue.strut{q}',tuple((u+v)/2 for u,v in zip(a,b_)),(math.dist(a,b_),1.1,1.1),0,on=['prow.9.2.0'],col=STONE,g='prow',dist=1,ends3=(a,b_))
+add('beam','prow.tongue.corbel',(-8.95,-14.05,83.45),(4.4,2.6,1.6),0,on=['prow.9.2.0'],col=STONE,g='prow',dist=1)      # the seat of both struts, cast round the front column
+for q in (-1,1): a,b_=(TREAD[0][2]+1.4 if q<0 else TREAD[0][3]-1.4,-13.,83.4),(-9.3 if q<0 else -8.,-2.0,75.2); add('raker',f'prow.tongue.strut{q}',tuple((u+v)/2 for u,v in zip(a,b_)),(math.dist(a,b_),1.1,1.1),0,on=['prow.tongue.corbel'],col=STONE,g='prow',dist=1,ends3=(a,b_))
 # lived in: washing on a bamboo pole over the drop, a bowl and a kettle, a broom, moss, somebody eating with their feet over the edge
 pole=((-7.5,-.35,77.0),(-3.9,1.05,73.2)); DR.append((2,*pole,.035,12,(.34,.27,.12),0,(),1,None))
 for t,wd,hh,cc in ((.30,.62,.95,(.42,.40,.36)),(.50,.55,.70,(.30,.07,.05)),(.68,.70,1.15,(.10,.17,.22)),(.86,.5,.8,(.45,.33,.12))): px_,py_,pz_=(pole[0][k]+(pole[1][k]-pole[0][k])*t for k in range(3)); dress((px_,py_-hh/2-.03,pz_),(wd,hh,.03),47+rt.uniform(-9,9),12,cc,dist=1)
 def small_lamp(x,y,z,i=.5): DR.append((4,(x,y,z),(.085,.12,.085),0,13,LAMPGLASS,1.1,(),1,None)); lamp(x,y-.05,z,(1.,.45,.16),i,1,7.)
 small_lamp(-4.05,.78,73.35); small_lamp(-6.35,1.75,81.2); DR.append((2,(-6.35,-.4,81.2),(-6.35,2.0,81.2),.035,12,(.06,.05,.045),0,(),1,None)); small_lamp(-11.55,1.75,82.2); DR.append((2,(-11.55,-.2,82.2),(-11.55,2.0,82.2),.035,12,(.06,.05,.045),0,(),1,None))
-sx,sz=-7.72,74.0
-for c_,s_,k_ in (((sx,-.62,sz),(.40,.62,.26),(.10,.13,.17)),((sx-.02,-.86,sz-.32),(.34,.17,.55),(.05,.05,.06)),((sx,-1.25,sz-.98),(.30,.75,.16),(.05,.05,.06))): dress(c_,s_,8,12,k_,dist=1)
-DR.append((4,(sx,-.17,sz),(.10,.13,.11),0,12,(.05,.04,.04),0,(),1,None)); DR.append((4,(sx-.45,-.96,sz+.05),(.09,.05,.09),0,12,(.55,.52,.45),0,(),1,None)); DR.append((4,(sx-.62,-.90,sz+.42),(.12,.10,.12),0,12,(.08,.08,.085),0,(),1,None))
+sx,sz=-3.6,83.2                                         # sits on the edge of the square east of the tongue, out of the first view
+for c_,s_,k_ in (((sx,.38,sz),(.40,.62,.26),(.10,.13,.17)),((sx-.02,.14,sz-.32),(.34,.17,.55),(.05,.05,.06)),((sx,-.25,sz-.98),(.30,.75,.16),(.05,.05,.06))): dress(c_,s_,8,12,k_,dist=1)
+DR.append((4,(sx,.83,sz),(.10,.13,.11),0,12,(.05,.04,.04),0,(),1,None)); DR.append((4,(sx-.45,.05,sz+.05),(.09,.05,.09),0,12,(.55,.52,.45),0,(),1,None)); DR.append((4,(sx-.62,.10,sz+.42),(.12,.10,.12),0,12,(.08,.08,.085),0,(),1,None))
 DR.append((2,(-9.05,-.78,77.05),(-10.05,-.55,78.6),.018,12,(.30,.22,.10),0,(),1,None)); dress((-8.98,-.76,76.92),(.34,.06,.24),33,12,(.36,.27,.12),dist=1)       # the broom, put down
 for q in range(26): zz=rt.uniform(74,82.6); i=min(4,int((82.9-zz)/1.9)); xx=TREAD[i][2]+rt.uniform(.03,.3) if rt.random()<.6 else TREAD[i][3]-rt.uniform(.03,.4); dress((xx,-.2*(i+1)+.03,zz),(rt.uniform(.08,.35),.03,rt.uniform(.08,.4)),rt.uniform(0,90),6,(.05,.075,.03),dist=1)
 keep('the tongue',-13,-4,-14,8,72,86)

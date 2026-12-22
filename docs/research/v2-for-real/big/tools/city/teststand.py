@@ -29,11 +29,11 @@ def export(sel,name,wind=1.):
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
         if k in('x-haunch','stair','retaining') or '.deep' in q['id']: continue
-        if q.get('ends3'): a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat='steel',**{'from':list(a_),'to':list(b_)},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])])); continue
+        if q.get('ends3'): a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat='steel',**{'from':list(a_),'to':list(b_)},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
             (xa,ya,za),(xb,yb,zb),dp,wd=q['seg']; l=math.dist((xa,ya),(xb,yb)); ux,uy=(xb-xa)/l,(yb-ya)/l; nx,ny=(-uy,ux) if ux>0 else (uy,-ux); e=.12; foot=k=='archfoot'
             out.append(dict(r,kind='beam',mat='rc' if foot else 'steel',**{'from':[xa-ux*e+nx*dp/2,ya-uy*e+ny*dp/2,za],'to':[xb+ux*e*(not foot)+nx*dp/2,yb+uy*e*(not foot)+ny*dp/2,zb]},size=[wd,dp],**(dict(cell=[30,30,30]) if foot else {})))
-            if foot: sg=1 if ux>0 else -1; rk+=1; out.append(dict(id=f'rock{rk}',kind='ground',mat='rock_strong',mid=[xb+sg*9,(yb+4-262)/2,zb],size=[24,262+yb+4,13])); J.append(dict(a=q['id'],b=f'rock{rk}',type='fixed'))
+            if foot: sg=1 if ux>0 else -1; rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock_strong',mid=[xb+sg*9,(yb+4-262)/2,zb],size=[24,262+yb+4,13])); J.append(dict(a=q['id'],b=f"rock:{q['id']}:{rk}",type='fixed'))
             continue
         if k=='slab' and L<.4: continue
         if k=='arch' and q.get('ends'):
@@ -68,11 +68,16 @@ def export(sel,name,wind=1.):
             for u in (-1,0,1):
                 for v in (-1,0,1):
                     cx,cz=x+u*L/3*math.cos(a)+v*D/3*math.sin(a),z-u*L/3*math.sin(a)+v*D/3*math.cos(a)
-                    if float(ground(cx,cz))>=bot-1.6: rk+=1; out.append(dict(id=f'rock{rk}',kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/3*.96,bot+262,D/3*.96],yaw=q['yaw']))
+                    if float(ground(cx,cz))>=bot-1.6: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/3*.96,bot+262,D/3*.96],yaw=q['yaw']))
         elif rock and k!='slab':
             gs=[float(ground(*c)) for c in corners(q)]; ok=sum(v>=bot-1.6 for v in gs)
-            if ok<5 and k!='slab': notes.append((q['id'],round(bot,1),round(min(gs),1),round(max(gs),1)))
-            if ok: rk+=1; out.append(dict(id=f'rock{rk}',kind='ground',mat='rock',mid=[x,(bot-262)/2,z],size=[L*.98,bot+262,D*.98],yaw=q['yaw']))
+            if ok<5: notes.append((q['id'],round(bot,1),round(min(gs),1),round(max(gs),1)))
+            if ok==9: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[x,(bot-262)/2,z],size=[L*.98,bot+262,D*.98],yaw=q['yaw']))
+            elif ok:                                                            # only partly on the hill: rock under that part of the foot and no more
+                for u in (-1,0,1):
+                    for v in (-1,0,1):
+                        cx,cz=x+u*L/3*math.cos(a)+v*D/3*math.sin(a),z-u*L/3*math.sin(a)+v*D/3*math.cos(a)
+                        if float(ground(cx,cz))>=bot-1.6: rk+=1; out.append(dict(id=f"rock:{q['id']}:{rk}",kind='ground',mat='rock',mid=[cx,(bot-262)/2,cz],size=[L/3*.96,bot+262,D/3*.96],yaw=q['yaw']))
         if i[0] in LV and k=='slab' and i[-1] in('floor','top') and not i[0].startswith('wall'):  # the rock face behind this street, solid down to the base
             lv=LV[i[0]]; j=int(i[2]) if i[-1]=='floor' else len(lv)-1; nx,nz=math.sin(a),math.cos(a); f=D/2-.8; ytop=lv[j+1]-.9 if j+1<len(lv) else y+.4; Y=y+.4
             id=f'cliff.{i[0]}.{i[1]}.{j}'; out.append(dict(id=id,kind='ground',mat='rock',mid=[x+nx*(f+5),(ytop-262)/2,z+nz*(f+5)],size=[L*1.0,ytop+262,10],yaw=q['yaw'])); cl.add(id)
@@ -96,6 +101,7 @@ def export(sel,name,wind=1.):
                 if p in IDS: J.append(dict(a=q['id']+('.room' if w[-1]=='street' else ''),b=p,type='none'))
     for q in sel:                                                               # homes inside a tower: every floor spans from one inside wall to the next, so they do not load the street
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
+    for q in sel: J+=[dict(a=q['id'],b=b,type='none') for b in q.get('clear') or () if b in have]
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue
@@ -132,16 +138,39 @@ def fair_wind(d):
                 if v>end: tot+=(v-max(u,end))*s; end=v
             want[k]+=qz*tot*2
     f=[min(1.,w/g) if g else 1. for w,g in zip(want,got)]; return max(f),want,got
-def run(names,blast=None,v=False,sel=None,name=None):
+def touching(d,c):
+    """Two things only the real contacts can tell. (1) Asked-for gaps ("none") between pieces that do not touch say nothing, and the tester counts each as an input error: they are taken out, so that an error that is left is a real one.
+    (2) Each foot has its own block of rock, as high as that foot. A piece may stand only on its own block: the block of a higher neighbour beside it is not a wall to lean on, and rock drawn twice does not hold twice."""
+    con=c.con; ids=[p['id'] for p in c.pieces]; t={(min(x,y),max(x,y)) for x,y in zip(c.pc[con['a']].tolist(),c.pc[con['b']].tolist())}; n=len(d['joints'])
+    d['joints']=[j for j in d['joints'] if not(j['type']=='none' and j['a'] in c.index and j['b'] in c.index and tuple(sorted((c.index[j['a']],c.index[j['b']]))) not in t)]; n-=len(d['joints']); said={(j['a'],j['b']) for j in d['joints']}|{(j['b'],j['a']) for j in d['joints']}; k=0
+    for x,y in t:
+        x,y=ids[x],ids[y]
+        if y.startswith('rock:'): x,y=y,x
+        if x.startswith('rock:') and not y.startswith(('rock:','cliff.')) and x.split(':')[1]!=y and x.split(':')[1]!=y.rsplit('.jamb',1)[0] and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1
+    return n,k
+def fine(d):
+    """FINE=1: no block bigger than about 6 m and at least two through a deep piece's length, whatever cell was asked for"""
+    for p in d['pieces']:
+        if p['kind']=='ground': continue
+        if 'cell' in p or p['kind'] in('foundation','column','wall'): p['cell']=[6,6,6] if p['kind']!='foundation' else [4,4,4]
+    return d
+def run(names,blast=None,v=0,sel=None,name=None,tester=None):
+    """tester: None for the old one, or the stand module of collapse-fast"""
     import core
-    sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); fw,want,got=fair_wind(d); d['wind']=float(os.environ.get('WIND','1'))*(fw if os.environ.get('RAW')!='1' else 1.); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time(); c=core.City(d,log=lambda *a:None); print(f'== {name or names}: {len(d["pieces"])} pieces, {c.nb} blocks, {c.nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(c.err)} {c.err[:3]}',flush=True)
-    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), factor {d["wind"]:.2f}, load x{os.environ.get("LOAD","1")}'); t=time.time(); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); rep=r.report(); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {time.time()-t:.0f} s",flush=True)
+    sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
+    if os.environ.get('FINE')=='1': d=fine(d)
+    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got=fair_wind(d); d['wind']=float(os.environ.get('WIND','1'))*(fw if os.environ.get('RAW')!='1' else 1.); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss
+    else: c=core.City(d,log=lambda *a:None); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
+    rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
+    if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
+    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), factor {d["wind"]:.2f}, load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
-        for q in sorted([q for q in down if q['round'] in (0,1)],key=lambda q:(q['round'],-q['load']))[:14]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
-        if hasattr(core,'near_miss'): nm=core.near_miss(c,r); print('   near misses:',len(nm),list(nm.items())[:5])
-    hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('pieces','blocks','fell','of','blown','share','rounds')},fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot))
+        for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
+        print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
+    hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err))
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])

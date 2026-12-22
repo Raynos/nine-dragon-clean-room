@@ -327,7 +327,87 @@ eight times too much. So the wind is scaled for each structure tested alone:
 
 `fair_wind()` in `teststand.py` does this. `raw=1` turns it off.
 
-### Last test of each part
+### What is proved
+
+"Passes" means: no block falls in the old tester **and** the fast one, at normal
+load: own weight, full crowds, full typhoon. It does not mean "stands". Both
+testers have known faults (`TESTER-FAULTS.md`), and the repaired one has not run
+yet. Twice the load is a goal and not a gate.
+
+| Part                     | Blocks | Normal load | Twice the load  |
+|--------------------------|-------:|-------------|-----------------|
+| Start hall and ledge,    |  3,687 | passes, 0   | 70 fall, inner  |
+| with the square's houses |        | fall        | beams at -54    |
+
+The other parts are in the older table below until they are done again.
+
+### The start hall and ledge
+
+**What was wrong.** Edge and corner columns were as thick as the middle ones but
+carry half the load, so they sank half as far and tore the beams between. The
+back columns stood on the hill and did not sink at all. The two struts of the
+tongue only grazed the column they stand on.
+
+**What changed, all inside the old outline:**
+
+- Every column is as thick as its share of the load asks: 4.5 MPa in each, 1.2 m
+  thick at the top and up to 4.4 m at the bottom. All sink about 50 mm together.
+- Columns run through the floors. A floor is cast to the sides of its column.
+- All columns go down to -186. The back ones stand in sleeved shafts in the hill,
+  tied to each other by a strut at every floor. Nothing leans on the hill.
+- Each column has its own concrete pad, 3 m deep.
+- The struts stand on a corbel, 4.4 by 2.6 by 1.6 m, on the front column.
+- The top beams, under the houses, are 1.8 m wide.
+
+**By hand.** The tester never breaks rock, so these were worked out apart.
+
+| Check                     | Needs               | Has                    |
+|---------------------------|---------------------|------------------------|
+| Ledge with both struts    | 4,750 kNm, 4.3 MPa  | 5 MPa with 1% bars. It |
+| gone, bending at its root |                     | needs about 0.3% bars  |
+| Ledge, shear at its root  | 200 kPa             | 2,000 in the tester,   |
+|                           |                     | about 800 by the code  |
+| Strut, 14 m of steel box  | 550 kN              | buckles at 171,000 kN  |
+| Corbel, bending           | 440 kNm, 0.25 MPa   | 5 MPa                  |
+| Front column, pushed      | 1,280 kNm with      | 7.8 MPa push of 26.8,  |
+| sideways by the struts    | 4,900 kN of load    | 1.1 MPa pull of 5      |
+| Rock under a middle pad   | 3.3 MPa             | 5 allowed, 15 breaks   |
+| Rock wall of the slot,    | 300 kPa of grip     | about 1,000 in sound   |
+| 17 m west of the hall     | (550 with a margin  | granite. Without the   |
+|                           | of 1.5)             | hall it needs 180      |
+
+The slot's wall is the weak point: it needs sound rock. Bolt it for the length of
+the hall, z 84 to 144.
+
+### Changes the halves must know
+
+- **The hall's open court is clear.** The column in its middle, at x 1, z 114, is
+  gone from every floor, with the four beams that met it.
+- **The hall's lower columns are thicker.** At -186 the middle ones are 4.4 m, at
+  -90 they are 2.8 m. Shops between them are the same size as before.
+- **Columns inside the hill** south of z 134 now go down to -186. Dig nothing
+  through the hill under the square, x -31 to 33, z 84 to 146.
+
+### Faults found in the bridge to the tester
+
+`teststand.py` turns the city into tester pieces. It was too kind, and is fixed:
+
+- A foot with one corner on rock was given rock under all of it. Now only under
+  the part that is on rock.
+- Every foot has its own block of rock. Pieces could lean on a neighbour's block,
+  and the same rock held them several times. Now each uses only its own.
+- Struts were cut into 6 m lengths, which hides buckling. Now 1 m.
+- The 444 "input errors" in the railway run were harmless: requests for a gap
+  where nothing touched. They are no longer sent, so an error that is left is a
+  real one.
+- The railway's legs stand on the **main tower**, not the west tower. `line,well`
+  leaves out what holds them. Test `line,rail,lantern`. The bridge now warns when
+  a part leans on something that is not in the test.
+
+**The under and upper city have their own copies of `teststand.py`,** with the
+same faults. Results there may be too kind until these fixes are copied.
+
+### The older table
 
 Each part was tested alone, on rock, with crowds and full typhoon. "Broke"
 counts tester blocks. The tester breaks a joint at 100% of its strength. The aim
