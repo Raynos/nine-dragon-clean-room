@@ -1,10 +1,12 @@
 // K2: he holds one spot. The bot that knows how holds each of the four; the ones that stand there, walk off or only cut lose
 // it; and a step back is a step: one length, and then he stands.
 import { describe, expect, it } from 'vitest';
-import { play } from '../../src/kit/bout';
+import { open, play, type Bout } from '../../src/kit/bout';
 import { bouts, type Deck, type Door, type Holds, type Nine, type Step } from '../../src/kit/bouts/stands';
 import { EXCHANGE } from '../../src/kit/exchange';
+import { KitPad } from '../../src/kit/pad';
 import { STAND } from '../../src/kit/stand';
+import { M } from '../../src/metrics';
 
 const room = (id: string) => bouts.find((b) => b.id === id)!;
 type Far = { x: number; z: number; t: number };
@@ -67,6 +69,22 @@ describe('the middle of a bridge (M17)', () => {
     expect(whole.length).toBeGreaterThan(1);
     for (const s of whole) { expect(s.from.z - s.at!.z).toBeGreaterThan(STAND.step * 0.8); expect(s.from.z - s.at!.z).toBeLessThan(STAND.step * 1.15); expect(Math.abs(s.from.x - s.at!.x)).toBeLessThan(0.05); }
     for (const s of whole.filter((x) => x.after)) expect(Math.abs(s.at!.z - s.after!.z)).toBeLessThan(0.06);
+  });
+});
+
+describe('the corner beside the door', () => {
+  // (a man stood in it, unseen and out of reach, and the room never ended)
+  it('nobody stays there', { timeout: 60_000 }, async () => {
+    const s = await open(room('door') as unknown as Bout, 1), game = room('door').begin(s), hand = new KitPad();
+    const f = game.stand.send('cleaver', 3, game.stand.spot(0.62, -1.19));
+    let since = 0, longest = 0;
+    for (let t = 0; t < 12 && !game.ended; t += M.tick) {
+      hand.now += M.tick; s.fight.fighter.hp = s.fight.fighter.maxHp;
+      s.fight.tick(hand, { yaw: Math.PI, pitch: -0.1 }); game.tick();
+      const r = game.stand.rel(f.pos);
+      since = f.alive && r.out < 1.2 && r.out > 0 && Math.abs(r.side) > 1 ? since + M.tick : 0; longest = Math.max(longest, since);
+    }
+    expect(longest).toBeLessThan(2);
   });
 });
 

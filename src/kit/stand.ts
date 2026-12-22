@@ -236,6 +236,11 @@ class Presses {
       const to = on.gap(r.side);
       if (to !== null) { on.tryT = on.tries; this.side = to; this.until = this.now + 4; return true; }
     }
+    // Before a doorway: not into the corner beside its frame. There he cannot see his man, nor be reached, and it would never end.
+    // And not between the two of them and the lens, which looks from that side (STAND.beside)
+    if (on.plan.wide < 2 && i < on.front && r.out < 2.1 && r.out > on.line - 0.6 && (r.side < -0.5 || r.side > on.plan.wide)) {
+      b.face(h, 7); b.go(on.spot(Math.max(1.55, r.out), r.side < 0 ? 0 : on.plan.wide * 0.5), f.kind.speed * 0.8); return true;
+    }
     // (those in the ranks are no part of what the front does together: a wall of shields follows its first man, wherever he is)
     if (i < on.front) return on.alone(f, own);
     // in the ranks: behind the ones in front, looking over their shoulders
