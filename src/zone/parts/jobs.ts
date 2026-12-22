@@ -1,11 +1,17 @@
 import { bag, num, times, type Part } from '../saves';
 
-/** The contracts of the street: the one he has, how far he is with it, and how many he has done, which says what comes next. `bands`: how often he has
- *  emptied each camp, which says who comes there next */
-export interface Jobs { on: string | null; have: number; done: number; bands: Record<string, number> }
+/** The contracts of the city: in each place the one he has there and how far he is with it, and how many he has done, which says what comes next.
+ *  `bands`: how often he has emptied each camp, which says who comes there next */
+export interface Jobs { on: Record<string, { id: string; have: number }>; done: number; bands: Record<string, number> }
+const count = (x: unknown): number => Math.floor(num(x, 0, 1e3, 0));
+function onOf(raw: Record<string, unknown>): Jobs['on'] {
+  // (until 22 December, 16:00, there was one for the whole city: 'stair-street.toll')
+  if (typeof raw.on === 'string') return { [raw.on.slice(0, Math.max(0, raw.on.lastIndexOf('.')))]: { id: raw.on, have: count(raw.have) } };
+  return Object.fromEntries(Object.entries(bag(raw.on)).flatMap(([place, x]) => { const { id, have } = bag(x); return typeof id === 'string' ? [[place, { id, have: count(have) }]] : []; }));
+}
 const part: Part<Jobs> = {
   id: 'jobs', of: 'hero',
-  fresh: () => ({ on: null, have: 0, done: 0, bands: {} }),
-  read: (raw) => { const o = bag(raw), on = typeof o.on === 'string' ? o.on : null; return { on, have: on ? Math.floor(num(o.have, 0, 1e3, 0)) : 0, done: Math.floor(num(o.done, 0, 1e9, 0)), bands: times(o.bands) }; },
+  fresh: () => ({ on: {}, done: 0, bands: {} }),
+  read: (raw) => { const o = bag(raw); return { on: onOf(o), done: Math.floor(num(o.done, 0, 1e9, 0)), bands: times(o.bands) }; },
 };
 export default part;

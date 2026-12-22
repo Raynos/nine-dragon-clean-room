@@ -21,7 +21,7 @@ export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
 export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec }
 export interface Ground {
   /** where the next mission begins */ missions?: Vec;
-  id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; jobs: readonly Job[];
+  id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[];
   rares: readonly Rare[];
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
@@ -41,14 +41,14 @@ export class Grounds {
   private level(of: number, hard = false): number { return Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private band(c: Camp, level: number): DenFoe[] { return c.bands[(this.save.bands[c.id] ?? 0) % c.bands.length].map((f) => grown(f, level)); }
   private get save() { return this.visit.file.hero.get(jobsPart); }
-  /** the one he has. There is always one: the next is his as soon as the last is done */
-  get job(): Job { const { jobs } = this.ground, s = this.save; return jobs.find((j) => j.id === s.on) ?? jobs[s.done % jobs.length]; }
-  private takes(): void { const s = this.save, { job } = this; if (s.on === job.id) return; s.on = job.id; s.have = 0; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
+  /** the one he has here. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
+  get job(): Job | null { const { jobs, id } = this.ground, { on, done } = this.save; return jobs.find((j) => j.id === on[id]?.id) ?? jobs[done % jobs.length] ?? null; }
+  private takes(): void { const { save: { on }, job, ground: { id } } = this; if (!job || on[id]?.id === job.id) return; on[id] = { id: job.id, have: 0 }; this.mmo.note({ type: 'task', name: job.name, what: 'new' }); this.soon(); }
   private fell(f: Foe): void {
-    const { visit, save: s, job } = this;
+    const { visit, save: s, job, ground: { id: here } } = this, on = s.on[here];
     for (const [id, { den }] of this.out) if (f.den === den) { visit.city.takeRare(id); if (!visit.won.rares.includes(id)) visit.won.rares.push(id); this.out.delete(id); this.soon(); }
-    if (s.on !== job.id || !job.counts(f)) return; s.have++; this.soon(); if (s.have < job.of) return;
-    s.on = null; s.have = 0; s.done++; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('side'), `Contract: ${job.name}`);
+    if (!job || on?.id !== job.id || !job.counts(f)) return; on.have++; this.soon(); if (on.have < job.of) return;
+    delete s.on[here]; s.done++; this.mmo.note({ type: 'task', name: job.name, what: 'done' }); this.haul.gives(visit.earner.errand('side'), `Contract: ${job.name}`);
   }
   /** a rare is there while the city says so. Whoever is fighting it goes on fighting it */
   private rounds(): void { for (const r of this.ground.rares) this.round(r); }
@@ -66,11 +66,11 @@ export class Grounds {
     if (fight.dens.of(c.id).length || visit.city.thinned(c.id).down.length) return; const level = this.level(c.level, c.hard); Object.assign(d, { level, foes: this.band(c, level) });
   }
   tick(dt: number): void {
-    const { ground, fight, visit, mmo } = this; if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] }); }
+    const { ground, fight, visit, mmo } = this; if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
     if (!fight.fighting) this.takes(); if ((this.t -= dt) > 0) return; this.t = 0.25; this.rounds(); for (const [i, c] of ground.camps.entries()) this.camps(this.dens[i], c);
     const { job, save } = this, marks: Mark[] = ground.camps.map((c) => { const back = visit.city.campBack(c.id, c.respawn); return { id: c.id, kind: this.band(c, 20).some(eliteOf) ? 'elite' : 'camp', at: c.mark, name: c.name, level: this.level(c.level, c.hard), ...(back > 0 ? { back } : {}) }; });
     for (const r of ground.rares) { const is = this.out.get(r.id); if (is) marks.push({ id: is.den, kind: 'rare', at: is.at, name: r.name, level: this.level(r.level, true), rim: true }); }
     mmo.marks = [...marks, ...mmo.marks.filter((m) => m.kind === 'loot')];
-    mmo.tasks = save.on ? [{ id: job.id, kind: 'contract', name: job.name, lines: [{ text: job.text, have: save.have, of: job.of }], at: job.at }] : [];
+    const on = save.on[ground.id]; mmo.tasks = job && on ? [{ id: job.id, kind: 'contract', name: job.name, lines: [{ text: job.text, have: on.have, of: job.of }], at: job.at }] : [];
   }
 }

@@ -43,6 +43,11 @@ describe('the street once its mission is over', () => {
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
     expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
+  it('takes nothing on in a place of peace, and keeps what he has elsewhere', async () => {
+    const one = await open(); one.run(0.5); one.falls(one.camp()[0]); one.run(0.1); one.visit.keep(); const visit = new Visit(new City(one.s), one.s), r = await ring({ level: 3 }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n));
+    const g = new Grounds({ id: 'peace', name: 'Peace', levels: [1, 1], camps: [], rares: [], jobs: [] }, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo); for (let i = 0; i < 60; i++) g.tick(1 / 60);
+    expect(notes).toEqual([{ type: 'zone', name: 'Peace' }]); expect(mmo.tasks).toEqual([]); visit.keep(); const two = await open(one.s); two.run(0.5); expect(two.mmo.tasks[0].lines[0]).toMatchObject({ have: 1, of: 2 });
+  });
   it('has bands of one size in the stair street, an elite in some, and contracts that can all be done there', () => {
     const { camps, jobs } = GROUND; for (const c of camps) expect(new Set(c.bands.map((b) => b.length)).size, c.name).toBe(1); expect(camps.map((c) => c.bands.map((b) => b.filter(eliteOf).length))).toEqual([[0, 0, 1], [1, 1]]);
     for (const j of jobs) expect(camps.some((c) => c.bands.every((b) => b.some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe)))), j.name).toBe(true);
