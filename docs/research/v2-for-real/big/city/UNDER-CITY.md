@@ -778,6 +778,12 @@ most of the 40 are not marked yet.
 - **Streets:** seven on each side, from the quay at -237.3, a metre above the
   buried river, up to -199. The quay has a rail and steps to the water in two
   places. Closed for a year: washing on the lines, tables laid.
+- **Up and down:** seven stairwells, each on its own raft in the river, touching
+  neither lane nor arch: `d.well.w1`, `w8`, `w11`, `w15` on the west side and
+  `e5`, `e15`, `e21` on the east. Steel plates (`d.well.*.plank`) cross the gaps
+  between the lanes. All of it came with 42294127; no storm of its own yet.
+- **To First Station:** `d.well.deep.*`, from the quay (`d.well.quay3`, `quay4`)
+  down to the warm wall, `d.nave.leaf0`, which stays shut until M12.
 - **Stands on:** the feet of 27 arches that carry the lid. The quay on rock.
 - **In and out:** the stair from the gate, a passage from the First Station, and
   the drains, a dungeon of eight rooms that joins every level above.
