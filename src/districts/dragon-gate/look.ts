@@ -12,6 +12,7 @@ import { south } from './south';
 import { trouble } from './trouble';
 import { gate, temple } from './temple';
 import { finds } from './finds';
+import { EAST, bridgeRails, bridgeRest, drawBridge } from '../west-market/bridge';
 
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number } => ({ x, y, z, hx, hy, hz, yaw: 0 }), { x, z, hall, low, floor, high, upper } = TEMPLE;
 // what stands in the way of light: the deck itself, the temple with its roofs, the posts
@@ -24,6 +25,6 @@ const ZONE: Ground = { id: card.id, name: card.name, levels: [1, 3], camps: [], 
   ways: [{ id: 'to-night-market', from: 'stair', name: 'Night Market', to: 'night-market', spot: 'stair' }], trouble };
 
 export const load = async (): Promise<Looks> => {
-  const { look, solids, lamps, things, roofs: kit } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); roofs(b); }); paving(look.wet);
-  return { look, things: [...things, ...await roofThings(), ...await artThings()], lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: [...stops(), ...roofStops(kit), ...artStops()] }, zone: ZONE };
+  const { look, solids, lamps, things, roofs: kit } = streetLook(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); temple(b); gate(b); middle(b); roofs(b); drawBridge(b, EAST); bridgeRest(b); }); paving(look.wet);
+  return { look, things: [...things, ...await roofThings(), ...await artThings()], lamps, solids: [...solids, ...SQUARE_SOLIDS], ground: { solids: [...stops(), ...roofStops(kit), ...artStops(), ...bridgeRails(EAST).map(({ at, half, turn }) => { const yaw = turn * Math.PI / 180; return { tone: 'wall' as const, x: at[0], y: at[1] + half[1], z: at[2], hx: half[0], hy: half[1], hz: half[2], rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }; })] }, zone: ZONE };
 };
