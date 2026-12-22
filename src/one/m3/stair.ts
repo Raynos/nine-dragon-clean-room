@@ -103,9 +103,9 @@ function theatre(b: Block): void {
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
   // (and what the two rows of lanterns throw on the people under them)
   for (const [y, lz] of [[1.9, 9.2], [-1.6, 16.9]] as const) s.lamp({ at: [0, y, lz], colour: [1, 0.58, 0.3], power: 17, reach: 10, kind: 'lamp' });
-  // where they fight, light from the side: a row along the emptied house, and one across the lower flight
-  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [-W + 0.15, -2.7, 24], [W - 0.15, -2.6, 24], { seed: 11, count: 6, lit: true });
-  for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [0, -3.3, 24]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
+  // where they fight, light from the side: a row along the emptied house, and one down the other wall of the lower flight (across it they hung before the lens)
+  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, -2.6, 21.6], [W - 0.35, -4.4, 27.6], { seed: 11, count: 4, lit: true });
+  for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [3.2, -3.9, 24.4]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
