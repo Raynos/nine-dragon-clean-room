@@ -15,6 +15,7 @@ import { GridNav } from '../../src/foes/nav';
 import { Crowd } from '../../src/foes/plain/crowd';
 import { Marks } from '../../src/foes/plain/marks';
 import { ARENAS, Bout, WAVES } from '../../src/life/arena';
+import { feed } from '../../src/life/fed';
 import { DISHES, helped } from '../../src/life/meal';
 import { HALF, pit } from '../../src/life/pit';
 import { apart } from '../../src/life/shelf';
@@ -61,6 +62,7 @@ const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
 function tick(): void {
   Object.assign(was, hero.pos);
   time += M.tick; input.update(time); input.rangedMode = fight.fighter.drawn === 'ranged'; fight.thumb = input.device !== 'desktop';
+  feed(fight.fighter, meal, him.played);
   if (bot) { bot.think(); fight.tick(bot.hand, bot.look); } else fight.tick(input, cam);
   const before = bout.state;
   bout.tick(M.tick); city.tick(M.tick); him.played += M.tick; keeper.tick(M.tick);
