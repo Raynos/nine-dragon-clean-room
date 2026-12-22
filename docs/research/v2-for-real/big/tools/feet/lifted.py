@@ -1,22 +1,25 @@
 """Is a zero in the storm really a zero? Which feet does the tester leave off the ground, and does it leave any below the rock?
 
     python lifted.py GROUP [GROUP ...]      JOIN_DIR: a city with all/ in it, or ALL: the folder with teststand.py and pieces.json. A group is written as for teststand.py: d.lid*,d.black*
-    python lifted.py check                  the cases it must get right
+    python lifted.py file=FILE.json         a finished drawing by itself, {city, wx, wz}: the tester's input and the wind on each block. Needs no city and little memory
+    python lifted.py check                  the cases it must get right.   FAST=1: with the quick tester. CORE=FOLDER: with another core.py, to hold an old verdict against a new one
 
-WHY. core.py's gusts() works a gust out again with the lifted feet off the ground, 14 times at most, and a foot may only come back to the ground in the first 5. After that it stays off even where the sum presses it into the rock: then nothing holds
-it there, the forces are those of another building, and the run may still say that 0 fell. So a 0 with lifted feet proves nothing by itself.
+WHY. Until 3168421b core.py's gusts() worked a gust out again 14 times at most, and a foot could only come back to the ground in the first 5. After that it stayed off even where the sum pressed it into the rock: nothing held it there, and the run
+could still say that 0 fell. From 406a8f9e on feet touch, carry and slide, and the tester says itself whether a run is an answer (verdict, norest, sunk, skids). This reads the feet by its own sum and holds that against the tester's word.
 WHAT. Each group is tested as teststand.py tests it, by the tester itself, to the end. Of its last look at the gusts this reads, for every load, which feet are off, how far the sum puts them below the rock (SUNK, more than DEEP), and whether
 its last pass still wanted to change a foot (NOT AT REST). It changes nothing in the tester.
-    KEEPS   0 fell and no foot is off the ground in any load: the zero stands as far as this goes
-    OPEN    0 fell, but feet are off. SUNK or NOT AT REST: the sum is certainly not an answer. Else it may be right, but it isn't proved
+    KEEPS   0 fell, the tester calls it a verdict, and no foot is below the rock or still changing. With a tester that has no verdict: only if no foot is off the ground at all
+    OPEN    0 fell, but it is no answer, or not proved to be one
+    DISAGREE  behind either: the tester's verdict and this check do not say the same
     FELL    there is no zero to keep
 Seats are the same thing between two pieces: one that rests on another and lifts off it."""
 import collections, json, os, subprocess, sys, time
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path.insert(0, TOOLS+'/collapse-fast')
-import fastcore
-core = fastcore.use()
-DEEP = .002      # metres
+HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path[:0] = [TOOLS+'/collapse-fast', os.environ.get('CORE') or TOOLS+'/collapse']
+if os.environ.get('FAST') == '1': import fastcore; core = fastcore.use()      # quicker, but only core.py itself decides
+else: import core
+DEEP = .002      # metres from which a foot below the rock is named
+SUNK = .005      # and from which the sum is no answer, as in core.py
 
 
 class Look(core.Run):
@@ -34,7 +37,7 @@ class Look(core.Run):
         c = self.c; jn, on, hinge, m = f['jn'], f['on'], f['hinge'], int(f['m']); k0 = self._stiff(jn, np.ones(len(jn), bool), hinge); q = np.zeros((len(jn), 6)); P = core.P
         core.lib().joint_forces(core.C.c_long(len(jn)), P(f['ja']), P(f['jb']), P(k0), P(f['fr']), P(f['ra']), P(f['rb']), P(f['u']), P(q)); w = .02*self.W[c.jb[jn]]+.1; mine = f['mine'][f['jb']]
         rest = (f['foot'] if f['windy'][m] else f['foot'] | c.bearing[jn]) & (c.jt[jn] == 2) & mine; lift = rest & on & (q[:, 0] < -w); turn = self._rocking(jn, q[:, 0], q[:, 4:], hinge, on & rest & ~lift).max(1) > 1; deep = np.where(rest & ~on & (q[:, 0] > 0), q[:, 0]/np.maximum(k0[:, 0], 1e-9), 0)
-        self.seen.append(dict(load=m, joints=jn[rest], off=~on[rest], deep=deep[rest], late=(lift | turn)[rest]))
+        self.seen.append(dict(load=m, joints=jn[rest], off=~on[rest], deep=deep[rest], late=(lift | turn)[rest], size=np.maximum(c.area[jn], 1e-9)[rest]))
 
 
 def loads(c, w):
@@ -46,9 +49,10 @@ def loads(c, w):
 def read(r):
     """what the last look at the gusts left behind"""
     c = r.c; name = loads(c, r.mix); ids = [p['id'] for p in c.pieces]; feet = np.unique(c.jb[c.isground[c.ja] & (c.jt == 2) & c.outer & ~c.isground[c.jb]]); ground = lambda j: c.isground[c.ja[j]] & ~c.isground[c.jb[j]]
-    off, sunk, seats, late, where = set(), {}, set(), collections.Counter(), {}
+    off, sunk, seats, late, where = set(), {}, set(), collections.Counter(), {}; part = {}; most = (0, 0, ''); every = np.zeros(len(ids)); np.add.at(every, c.pc[c.jb], c.area*(c.isground[c.ja] & (c.jt == 2) & r.on))
     for s in r.seen:
-        g = ground(s['joints']); j = s['joints']
+        g = ground(s['joints']); j = s['joints']; k = s['off'] & g; most = max(most, (int(k.sum()), int(g.sum()), name[s['load']])); a = np.zeros(len(ids)); np.add.at(a, c.pc[c.jb[j[k]]], s['size'][k])
+        for p in np.flatnonzero(a): part[ids[p]] = max(part.get(ids[p], 0), min(1., float(a[p]/max(every[p], 1e-9))))
         for x in j[s['off'] & g]: off.add(ids[c.pc[c.jb[x]]]); where.setdefault(ids[c.pc[c.jb[x]]], name[s['load']])
         for x in j[s['off'] & ~g]: seats.add(ids[c.pc[c.jb[x]]])
         for x, d in zip(j, s['deep']):
@@ -56,8 +60,9 @@ def read(r):
             if d > DEEP and d > sunk.get(i, (0,))[0]: sunk[i] = (float(d), name[s['load']], bool(c.isground[c.ja[x]]), [round(float(v), 1) for v in c.jp[x]])
         if s['late'].any(): late[name[s['load']]] += int(s['late'].sum())
     fell = r.summary()['fell']; deep = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if g), reverse=True); inner = sorted(((d, i, l, p) for i, (d, l, g, p) in sunk.items() if not g), reverse=True)
-    say = 'NOT FINISHED' if getattr(r, 'stopped', False) else 'FELL' if fell else 'OPEN' if off or seats or late else 'KEEPS'
-    return dict(say=say, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, late=dict(late), loads=len(name), looked=r.looks, where=where)
+    own = r.summary().get('verdict'); mine = not late and not any(x[0] > SUNK for x in deep+inner); say = 'NOT FINISHED' if getattr(r, 'stopped', False) else 'FELL' if fell else 'KEEPS' if (own and mine if own is not None else not (off or seats or late)) else 'OPEN'
+    told = dict(verdict=own, norest={k: v[:3] for k, v in list(r.norest.items())[:5]}, sunk=len(r.sunk), skids=sorted({ids[c.pc[c.jb[x]]] for x in np.flatnonzero(np.asarray(r.skids).any(0))}) if len(r.skids) else []) if own is not None else None
+    return dict(say=say, tester=told, disagree=own is not None and not getattr(r, 'stopped', False) and own != mine, fell=fell, of=r.summary()['of'], feet=len(np.unique(c.pc[feet])), off=sorted(off), seats=sorted(seats), sunk=deep, inner=inner, part=part, most=most, late=dict(late), loads=len(name), looked=r.looks, where=where)
 
 
 def group(T, names):
@@ -68,12 +73,24 @@ def group(T, names):
 
 
 def line(names, q, commits):
-    top = q['sunk'][:1] or q['inner'][:1]; return f"{q['say']:6s}| {names[:60]} | {commits} | feet {q['feet']} | off {len(q['off'])}{' + '+str(len(q['seats']))+' seats' if q['seats'] else ''} | {'deepest '+format(top[0][0]*1000, '.0f')+' mm '+('below the rock' if q['sunk'] else 'into a seat')+': '+top[0][1]+' at '+str(top[0][3])+', '+top[0][2] if top else 'none sunk'}{' | NOT AT REST in '+', '.join(list(q['late'])[:3]) if q['late'] else ''}{' | fell '+str(q['fell'])+' of '+str(q['of']) if q['fell'] else ''}{' | off: '+', '.join(q['off'][:4]) if q['off'] else ''}{' | '+str(q['missing'])+' pieces it leans on are not in the test' if q['missing'] else ''}"
+    top = q['sunk'][:1] or q['inner'][:1]; return f"{q['say']:6s}{' DISAGREE' if q['disagree'] else ''}| {'verdict '+str(q['tester']['verdict'])+', norest '+(', '.join(q['tester']['norest']) or 'none')+', sunk '+str(q['tester']['sunk'])+', skids '+str(len(q['tester']['skids'])) if q['tester'] else 'no verdict in this core.py'} | {names[:60]} | {commits} | feet {q['feet']} | off {len(q['off'])}{', of them '+str(sum(v > .99 for v in q['part'].values()))+' whole' if q['off'] else ''}{', at most '+str(q['most'][0])+' of '+str(q['most'][1])+' joints ('+q['most'][2]+')' if q['off'] else ''}{' + '+str(len(q['seats']))+' seats' if q['seats'] else ''} | {'deepest '+format(top[0][0]*1000, '.0f')+' mm '+('below the rock' if q['sunk'] else 'into a seat')+': '+top[0][1]+' at '+str(top[0][3])+', '+top[0][2] if top else 'none sunk'}{' | NOT AT REST in '+', '.join(list(q['late'])[:3]) if q['late'] else ''}{' | fell '+str(q['fell'])+' of '+str(q['of']) if q['fell'] else ''}{' | off: '+', '.join(f'{i} {q["part"][i]*100:.0f}%' for i in sorted(q['off'], key=lambda i: -q['part'][i])[:4]) if q['off'] else ''}{' | '+str(q['missing'])+' pieces it leans on are not in the test' if q['missing'] else ''}"
+
+
+def tested(): return subprocess.run(['git', 'log', '-1', '--format=%h', '--', TOOLS+'/collapse/core.py'], cwd=TOOLS, capture_output=True, text=True).stdout.strip() if not os.environ.get('CORE') else os.path.basename(os.environ['CORE'])
+
+
+def alone(path):
+    d = json.load(open(path)); s = open(TOOLS+'/city/teststand.py').read(); a = s.index('class City('); space = dict(core=core, np=np); exec(s[a:s.index('CAVE=', a)], space); c = space['City'](d['city'], log=lambda *a: None)
+    if np.shape(c.wx) != np.shape(d['wx']): raise SystemExit(f'{path} was cut into other blocks: this tester cannot take its wind')
+    c.wx, c.wz = (np.asarray(d[k], float) for k in ('wx', 'wz')); q = read(Look(c, log=lambda *a: None).go()); q.update(missing=0, pieces=len(c.pieces)); return q
 
 
 def main():
-    J = os.environ.get('JOIN_DIR'); A = os.path.abspath(os.environ.get('ALL') or (J or '.')+'/all'); os.environ.setdefault('COLLAPSE', TOOLS+'/collapse'); V = json.load(open(A+'/../versions.json')) if os.path.exists(A+'/../versions.json') else {}; out = os.environ.get('OUT')
-    tester = subprocess.run(['git', 'log', '-1', '--format=%h', '--', TOOLS+'/collapse/core.py'], cwd=TOOLS, capture_output=True, text=True).stdout.strip(); drawn = os.environ.get('DRAWN') or V.get('commit') or '?'; asked = sys.argv[1:]; os.chdir(A); sys.path.insert(0, A); sys.argv = ['teststand.py']; import teststand as T
+    files = [a[5:] for a in sys.argv[1:] if a.startswith('file=')]
+    for p in files: t = time.time(); print(line(os.path.basename(p), alone(p), f"drawn {os.environ.get('DRAWN', '?')}, core.py {tested()}")+f' | {time.time()-t:.0f} s', flush=True)
+    if files: return
+    J = os.environ.get('JOIN_DIR'); A = os.path.abspath(os.environ.get('ALL') or (J or '.')+'/all'); os.environ.setdefault('COLLAPSE', os.environ.get('CORE') or TOOLS+'/collapse'); V = json.load(open(A+'/../versions.json')) if os.path.exists(A+'/../versions.json') else {}; out = os.environ.get('OUT')
+    tester = tested(); drawn = os.environ.get('DRAWN') or V.get('commit') or '?'; asked = sys.argv[1:]; os.chdir(A); sys.path.insert(0, A); sys.argv = ['teststand.py']; import teststand as T
     rows = {}
     for g in asked:
         t = time.time(); q = group(T, g)
@@ -84,20 +101,20 @@ def main():
 
 def check():
     import test_slide as t
-    def go(pieces, joints=(), wind=1.): d = dict(name='case', base=t.BASE, wind=wind, edge=80, pieces=json.loads(json.dumps(pieces)), joints=list(joints)); return read(Look(core.City(d, log=lambda *a: None), log=lambda *a: None).go())
+    def go(pieces, joints=(), wind=1., tries=None): d = dict(name='case', base=t.BASE, wind=wind, edge=80, pieces=json.loads(json.dumps(pieces)), joints=list(joints)); r = Look(core.City(d, log=lambda *a: None), log=lambda *a: None); r.tries = tries or r.tries; return read(r.go())
     bad = 0
     def ask(what, got, want, more=''): nonlocal bad; bad += got != want; print('ok   ' if got == want else 'WRONG', what+':', got, '' if got == want else f'and it must be {want}', more)
     F = [t.flat()]; q = go(F+t.tower(12.)); ask('a heavy tower keeps its zero', (q['say'], len(q['off'])), ('KEEPS', 0))
-    q = go(F+t.tower(5., 7.3, leg=3.)); ask('a light tower whose feet lift is open', (q['say'], len(q['off']) > 0), ('OPEN', True), f"{len(q['off'])} of {q['feet']} feet off, sunk {q['sunk'][:1]}")
-    rng = np.random.default_rng(3); n = collections.Counter(); worst = None
+    q = go(F+t.tower(5., 7.3, leg=3.)); ask('a light tower whose feet lift: they are counted, and the zero is the tester\'s to call', (q['say'], len(q['off']) > 0), ('KEEPS', True), f"{len(q['off'])} of {q['feet']} feet off, sunk {q['sunk'][:1]}")
+    rng = np.random.default_rng(3); n = collections.Counter(); worst = None; apart = 0; cut = [0, 0]
     for i in range(60):
         P = list(F); w = rng.uniform(4, 9); xs = np.cumsum(rng.uniform(3, 8, 4)); hs = rng.uniform(2, 14, 4)      # a row of light rooms of unlike height on one deck: gusts lift some feet and set others down again
         for a, x in enumerate(xs):
             for z in (-3., 3.): P += [t.pad(f'pad{a}{z}', float(x), z, s=1.2, h=.6, g='r', weight=w), dict(id=f'leg{a}{z}', group='r', kind='column', mat='rc', foot=[float(x), .6, z], size=[.7, 3., .7], weight=w)]
         P += [dict(id='deck', group='r', kind='slab', foot=[float(xs.mean()), 3.6, 0], size=[float(xs[-1]-xs[0]+2), .6, 8.], live=0, weight=w)]+[dict(id=f'room{a}', group='r', kind='shell', foot=[float(x), 4.2, 0], size=[2.6, float(h), 6.], weight=float(rng.uniform(.5, 5)), live=0, gust=[float(rng.uniform(.5, 3))]*2) for a, (x, h) in enumerate(zip(xs, hs))]
-        q = go(P); n[q['say'], bool(q['sunk'] or q['late'])] += 1
+        q = go(P, tries=2); cut[0] += bool(q['late'] or any(x[0] > SUNK for x in q['sunk']+q['inner'])); cut[1] += not q['tester']['verdict']; q = go(P); apart += q['disagree']; n[q['say'], bool(q['sunk'] or q['late'])] += 1
         if q['say'] == 'OPEN' and q['sunk'] and (worst is None or q['sunk'][0][0] > worst[1]['sunk'][0][0]): worst = (i, q)
-    print('      60 random rows (what it says, sunk or not at rest):', dict(n)); ask('among them are zeros with feet below the rock, and it finds them', worst is not None, True, f"row {worst[0]}: 0 fell, {worst[1]['sunk'][0][0]*1000:.0f} mm, {worst[1]['sunk'][0][1]}, {worst[1]['sunk'][0][2]}" if worst else '')
+    ask('a sum that is stopped too soon is found out', cut[0] > 0, True, f'{cut[0]} of 60 random rows, stopped after 2 passes; the tester finds {cut[1]}'); print('      60 random rows, to the end:', dict(n)); ask('to the end no zero among them has a foot below the rock', worst is None, True, 'with core.py up to 3168421b: 6 had, up to 7 mm'); ask('and the tester\'s verdict is the same as this check\'s, every time', apart, 0)
     print(f'\n{bad} wrong'); return bool(bad)
 
 

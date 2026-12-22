@@ -96,6 +96,7 @@ class Feet(core.Run):
         finally: self.mix = old
         self.caught = sorted(self.catching); self.catching = None; c = self.c; e = np.flatnonzero(self.on); self.miss = np.zeros((len(w), c.nb))       # what the forces on each block leave over (kN): where that is much, nothing real holds the block in that load, and its forces mean nothing
         for m in range(len(w)): t = np.einsum('jk,jkx->jx', self.forces[m][e, :3], c.jf[e]); s = np.einsum('c,cbk->bk', w[m], self.f)[:, :3].copy(); np.add.at(s, c.jb[e], t); i = ~c.earth[e]; np.add.at(s, c.ja[e][i], -t[i]); self.miss[m] = np.linalg.norm(s, axis=1)
+        lost = np.asarray(getattr(self, 'restless', ())); self.miss[:len(lost)][lost] = 1e9 if len(lost) else 0       # the tester found no rest for these: no result
 
     def _judge1(self, on, Q, Q0, mix, fl, pins):
         """gusts() asks this once for each load, when it has settled which feet are off the ground: the one place where those forces can be read."""
