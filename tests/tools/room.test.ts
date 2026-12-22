@@ -11,7 +11,7 @@ const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
 const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
-afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true }); });
+afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); });   // (its watch still writes the peak)
 
 /** a stand-in that says its name once it is in, and then sleeps */
 const start = (name: string, kind: string, gb: number, more = {}, small = false) => {
@@ -192,6 +192,22 @@ it('tells a run that holds more than twice what it asked for, and stops it above
   expect(log.filter((line) => /^MEMORY/.test(line) && !/holds (5\.0|6\.5) GB/.test(line))).toEqual([]);
   expect([much.exitCode, much.signalCode, fine.exitCode, fine.signalCode]).toEqual([null, null, null, null]);
 }, 60_000);
+
+it('lets a waiting run ask for less and keep its place', async () => {
+  start('a', 'strength', 7); expect(await until(() => isIn().length === 1)).toBe(true);
+  const b = start('b', 'strength', 6); expect(await waits('b, process')).toBe(true);
+  const less = (gb: string) => spawnSync('python3', ['-I', ROOM, 'less', '--pid', String(b.pid), '--gb', gb], { env: env() }).status;
+  await wait(3); expect(isIn()).toEqual(['a']);
+  expect(less('8')).toBe(1); expect(less('2')).toBe(0);
+  expect(await until(() => isIn().includes('b'))).toBe(true);
+}, 40_000);
+
+it('writes down the most that a run held, and says what to ask for next time', async () => {
+  const run = start('piece', 'strength', 4, { ROOM_HOLDS: '1.3' }); expect(await until(() => isIn().length === 1)).toBe(true);
+  await wait(5); run.kill('SIGKILL');
+  const peaks = () => spawnSync('python3', ['-I', ROOM, 'peaks'], { env: env(), encoding: 'utf8' }).stdout;
+  expect(await until(() => /held +1\.3 GB at most, asked 4: ask for 2 .*piece/.test(peaks()))).toBe(true);
+}, 40_000);
 
 it('lets a run that asked for 24 GB hold them, and stops one that asked for 8 above 20', async () => {
   const wide = { ROOM_TOTAL: '80' };

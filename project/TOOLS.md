@@ -25,6 +25,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Ask for what you need.** Whoever holds more than twice that is told so. Above three times, or
   above 20 GB, the run is stopped, with the reason in its own output. Under 4 GB nobody is stopped,
   and whoever asked for more than 20 GB may hold it.
+  `room.py peaks` shows what finished runs held at most and what to ask for: a third more.
+  `room.py less --pid N --gb 2` lets a run that waits or runs ask for less, and it keeps its place.
 - **Nobody new gets in** under 15 GB of free disk, or while memory is being moved to the swap file.
 - **A red main goes first:** a single short test that mends it, 3 minutes and 3 GB at most, never in
   a quiet window. Ask the lead rows' helper, who checks that main is really red. Nobody else puts

@@ -2,9 +2,11 @@
 """One line for all heavy runs on this Mac, so that together they fit into its memory.
 
     room.py take --pid N --gb 4 --kind strength --what "arch, all parts"    waits, and ends when N may start
+    room.py less --pid N --gb 2    N, which waits or is in, needs only so much: it keeps its place
     room.py drop --pid N          gives N's place back. It also goes when N ends
     room.py run --gb 4 --kind strength [--what W] -- COMMAND    waits, then runs it
     room.py list                  who is in, who waits, and what fits
+    room.py peaks [--what W]      the most that finished runs held (looked at every 8 s), what they asked for, and what to ask for
     room.py first --pid N --what "reason"    N goes before everybody else. Only the lead rows' helper uses this, and only on
                                   the coordinator's word. Each use is written down, with the reason, and list shows it
 
@@ -66,9 +68,9 @@ def footprints():
 
 
 def city_runs():
-    """is a run on the whole city going, in the line or past it?"""
+    """is a run on the whole city going, in the line or past it? (with parts= it is a piece of the city)"""
     if 'ROOM_CITY' in os.environ: return os.environ['ROOM_CITY'] == '1'                    # (for the test)
-    return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
+    return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
 
 
 def physical():
@@ -266,7 +268,7 @@ def stop(pid, tree, born):
 
 def watch(pid):
     """Beside a run that is in, with its output: says when it holds far more than it asked for, and stops it when it is too much."""
-    at, last, over, told = folder(), 0, 0, 0
+    at, last, over, told, peak, one = folder(), 0, 0, 0, 0, None
     try: queue = select.kqueue(); queue.control([select.kevent(pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD, select.KQ_NOTE_EXIT)], 0)
     except OSError: return
     while not queue.control(None, 1, 3):                                                   # (ends at once with the run, or its output would stay open)
@@ -276,7 +278,7 @@ def watch(pid):
         if one['state'] != 'in': return
         when, holds = (time.time(), {str(pid): [float(os.environ['ROOM_HOLDS']), []]}) if 'ROOM_HOLDS' in os.environ else measured(at)
         if when <= last or str(pid) not in holds: continue
-        last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); over = over + 1 if gb > limit else 0
+        last = when; (gb, tree), limit = holds[str(pid)], most(one['gb']); peak = max(peak, gb); over = over + 1 if gb > limit else 0
         if over >= 2:                                                                      # (twice in a row: one look can be wrong)
             line = f"STOPPED BY THE LINE FOR MEMORY: this run held {gb:.1f} GB and had asked for {one['gb']:g}; above {limit:g} it is ended. First find out why it grew, then ask for what it needs."
             print(line, file=sys.stderr, flush=True)
@@ -284,6 +286,8 @@ def watch(pid):
             return stop(pid, tree, one['born'])
         if gb > 2 * one['gb'] and gb > 2 and gb > told * 1.25:
             told = gb; print(f"MEMORY: this run holds {gb:.1f} GB and had asked for {one['gb']:g}. Above {limit:g} it is stopped. Next time ask for what it needs.", file=sys.stderr, flush=True)
+    if peak:
+        with open(os.path.join(at, 'peaks.log'), 'a') as f: f.write(json.dumps(dict(at=time.strftime('%F %T'), s=round(time.time() - one['since']), peak=round(peak, 2), gb=one['gb'], kind=of(one), what=one['what'])) + '\n')
 
 
 def take(pid, *how, **more):
@@ -325,6 +329,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             some = entries(at, ps); city = city_now(at); turns(at, some, city)
             line = sorted((o for o in some if o['state'] == 'waits'), key=lambda o: (city and of(o) == 'types', order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
+            gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); left = disk(at); lead = line[0] if line else one
             if left < DISK: why = f'nobody new gets in: {left:.1f} GB of disk free, under {DISK}'
             elif ahead:
@@ -367,6 +372,16 @@ def drop(pid):
         except FileNotFoundError: pass
 
 
+def less(pid, gb):
+    at = folder()
+    with locked(at):
+        one = next((o for o in entries(at, programs()) if o['pid'] == pid), None)
+        if not one: sys.exit(f'process {pid} is not in the line')
+        if not 0 < gb < one['gb']: sys.exit(f"it asks for {one['gb']:g} GB, and can only ask for less")
+        was = one['gb']; one.update(gb=gb); one.pop('stuck', None); write(at, one)
+    print(f"{one['what']}: {gb:g} GB instead of {was:g}, and it keeps its place.")
+
+
 def go_first(pid, why):
     """only the entry changes: whoever waits reads the order from the entries"""
     if not why: sys.exit('--what "the reason, and on whose word"')
@@ -388,6 +403,23 @@ def under(pid, top, ps):
     return False
 
 
+def ask(peak):
+    """what to ask for after such a peak: a third more, in halves of a GB"""
+    return max(.5, -(-peak * 4 / 3 // .5) * .5)
+
+
+def peaks(word):
+    try:
+        with open(os.path.join(folder(), 'peaks.log')) as f: some = [json.loads(line) for line in f]
+    except OSError: some = []
+    best = {}
+    for one in some:
+        if word in one['what']: best.setdefault(one['what'], []).append(one)
+    for what, them in best.items():
+        top = max(o['peak'] for o in them[-5:])
+        print(f"  held {top:4.1f} GB at most, asked {them[-1]['gb']:g}: ask for {ask(top):g}   {them[-1]['kind']:8s} {them[-1]['s'] / 60:.1f} min, last {them[-1]['at'][5:16]}, {len(them)} times  {what}")
+
+
 def show():
     at = folder()
     with locked(at): ps = programs(); some = entries(at, ps)
@@ -407,10 +439,11 @@ def main():
     rest = sys.argv[1:]; command = []
     if '--' in rest: command = rest[rest.index('--') + 1:]; rest = rest[:rest.index('--')]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
+    p.add_argument('do', choices=['take', 'drop', 'run', 'list', 'first', 'peaks', 'less']); p.add_argument('--pid', type=int); p.add_argument('--gb', type=float, default=4)
     p.add_argument('--kind', choices=KINDS, default='strength'); p.add_argument('--what', default=''); p.add_argument('--small', action='store_true'); p.add_argument('--with-starter', action='store_true')
     a = p.parse_args(rest)
     if a.do == 'list': return show()
+    if a.do == 'peaks': return peaks(a.what)
     if a.do == 'run':
         if not command: p.error('run needs -- COMMAND')
         take(os.getpid(), a.gb, a.kind, a.what or ' '.join(os.path.basename(w) for w in command), a.small)
@@ -418,6 +451,7 @@ def main():
         os.execvp(command[0], command)                                                    # keeps the number, and so the place
     if not a.pid: p.error('which --pid?')
     if a.do == 'drop': return drop(a.pid)
+    if a.do == 'less': return less(a.pid, a.gb)
     if a.do == 'first': return go_first(a.pid, a.what)
     take(a.pid, a.gb, a.kind, a.what, a.small, a.with_starter)
 
