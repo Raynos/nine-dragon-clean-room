@@ -39,7 +39,7 @@ rows until it says they are yours. The lead pulls before starting, and often aft
 | 2 City  | Skeleton    | G1, G2, G3, G6, G7, G8      | At once           |
 |         | Upper       | G4                          | When G2 passes    |
 |         | Under       | G5, G9                      | When G2 passes    |
-| 3 Story | Writer 1    | W1, W2a, W5, T7, T5         | At once           |
+| 3 Story | Writer 1    | W1, W2a, W5, T7, T5, W6     | At once           |
 |         | Writers 2–4 | W2b, W2c, W2d               | When W1 is in     |
 |         | Side        | W3                          | When W1 is in     |
 |         | Codex Astra | W4                          | After W2 and W3   |
@@ -239,7 +239,8 @@ These are the owner's. The full list is in
   outside review (W4), and may help where a look or the speed proves hard.
 - **Waiting.** Levels wait until the city is locked, and finished districts until the owner
   has said yes to it. Nothing else waits, and the build never stops for an answer.
-- **The start square** has no boss of its own. Beaten bosses come there for rematches.
+- **The start square** has no boss of its own. Beaten bosses come there for rematches. The
+  other 23 districts keep one boss each.
 - **The beach's sun** is one giant lamp on four chains.
 - **The empty tower** may repeat its rooms, with doors he can only knock on. Only there.
 - **Ren Tao's head** is the free one. Epic's stays in reserve, above all for Zhen.
@@ -252,8 +253,6 @@ until the owner says otherwise.
 
 | Question                                   | We go with             | From   |
 |--------------------------------------------|------------------------|--------|
-| Does the start get two shares of content,  | Yes                    | zone   |
-| and Engine Row one?                        |                        |        |
 | May the hook reach 25 m, not 15, in a fast | Yes, only then         | player |
 | fall?                                      |                        |        |
 | Are the firework launcher and the rail     | Yes, parked            | player |
@@ -297,7 +296,8 @@ back.
 | 6 Levels 1 to 6 in one go. The block falls | D1–D3, D5–D7, D24, M1–M6,     |
 |                                            | K1–K13, K15, K16a, K18, K20,  |
 |                                            | K21, K22a, K23, K28, F1–F6,   |
-|                                            | F8a, F8b, S8, Z17, B18        |
+|                                            | F8a, F8b, S8, Z17, B18, D14   |
+|                                            | without its camps and head    |
 | 7 Down to the power station. Lights go out | D8–D13, M7–M12, K14, K16b,    |
 |                                            | K17, K29, K30, Z13a, F8e, F8f |
 | 8 The climb, the last duel, the ending     | D14–D23, M13–M20, K19,        |
@@ -409,7 +409,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **305 rows, about 600 sittings.** Most rows are one sitting. P7 and B4b are
+- **306 rows, about 603 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen.
 - **Needs** names rows that must have passed their proof.
 - **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
@@ -613,6 +613,7 @@ wind on.
 | W3   | Side stories, and NAMES.md        | W1                | –    | Done   |
 | W4   | Codex Astra reviews it all again  | W2, W3            | –    | Done   |
 | W5   | K and M rows match the missions   | W4                | –    | Done   |
+| W6   | Side stories' lines, all thirty   | W3, T5            | –    | Open   |
 
 **Proof.** The owner's rulings in
 [the brief](../../research/v2-for-real/story-v2/BOTH-HANDS-BRIEF.md) and the list "What may
@@ -633,6 +634,9 @@ every argument.
   story. One round of repairs follows.
 - **W5** Done if the K and M tables below name nothing the missions have dropped and miss
   nothing they have added; otherwise correct the tables.
+- **W6** Done if each of the thirty has every line, both endings and what is said a week
+  later, as data that `tools/script.mjs` accepts, and a reader who didn't write them has
+  checked them against the tone rules. About four sittings.
 
 ## Player
 
@@ -851,7 +855,8 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 - **Z10** Win, lose and ignore leave three different streets.
 - **Z11** A bad night cannot cost gear or story.
 - **Z12** A flat shows what you found.
-- **Z13a–Z13c** 25 to 35 minutes each at the right level.
+- **Z13a–Z13c** 25 to 35 minutes each at the right level. Z13b is the Carp. It isn't a
+  share, but it has a head, Kwok, with a fight, a body and three camps that no D row makes.
 - **Z14** No side of the zone ends at an unseen wall.
 - **Z15** Three things worth an hour each.
 - **Z16** A bot plays the story alone, clears no camp and never waits for a level.
@@ -882,7 +887,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | S6   | The full score                    | S3, W5            | –    | Open   |
 | S7   | Story voices                      | S2, T5            | –    | Open   |
 | S8   | World and body sounds             | S1                | –    | Open   |
-| S9   | Every other voice                 | S2, W3, T5        | –    | Open   |
+| S9   | Every other voice                 | S2, W3, T5, W6    | –    | Open   |
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
@@ -1171,40 +1176,49 @@ room, then used wherever a mission names it.
 The content is fixed at 24 shares. **Every D row also needs** G9, W5, B7,
 B16 and P7 to start. D4 needs B11a to finish, and the others need B11c.
 
-**The names are a proposal.** The skeleton lists 24 places. They fit the zone chapter's
-levels and bosses if the start's three (Dragon Gate Square, West Market and Station Road)
-make two shares, Goodnight Bridge two, and every other place one. D24 is the start's second
-share. A name in brackets is its key boss. T7 writes the other heads.
+**24 districts, one share each,** as
+[the locked story](../../research/v2-for-real/story-v2/bosses-and-zone.md) places them. A
+name in brackets is the district's head. Dragon Gate Square has none, because it is home.
+The 24th head is Kwok, in the Carp, a dungeon (Z13b).
+
+| Levels        | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 | 19–20 | All |
+|---------------|----:|----:|----:|------:|------:|------:|------:|----:|
+| Shares        |   5 |   3 |   3 |     3 |     3 |     4 |     3 |  24 |
+| Heads         |   4 |   3 |   3 |     3 |     4 |     4 |     3 |  24 |
+
+**The Night Market (D14) is finished in two parts.** Its camps and its head are for levels
+19 and 20. But Tao lands in it in M1, so its streets, rooms and finds (steps a, e, f and g)
+belong to milestone 6. Steps b, c and d come with milestone 8.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| D1   | The start, 1–3                    | Z7                | 13+  | Waits  |
-| D2   | Night Market, 1–3                 | Z7                | 13+  | Waits  |
+| D1   | Dragon Gate Square, 1–3           | Z7                | 13+  | Waits  |
+| D2   | West Market (Luk), 1–3            | Z7                | 13+  | Waits  |
 | D3   | Kitchen Line (Rail King), 1–3     | Z7                | 13+  | Waits  |
 | D4   | Red Door (Kang), 1–3              | Z7                | 13+  | Waits  |
 | D5   | Drowned Market (Madam Rain), 4–6  | Z7                | 13+  | Waits  |
 | D6   | Hum Street (Foreman Wu), 4–6      | Z7                | 13+  | Waits  |
-| D7   | The Well, 4–6                     | Z7                | 13+  | Waits  |
-| D8   | Sparrow Town, 7–9                 | Z7                | 13+  | Waits  |
+| D7   | The Well (Mrs Yiu), 4–6           | Z7                | 13+  | Waits  |
+| D8   | Coffin Row (Chow), 7–9            | Z7                | 13+  | Waits  |
 | D9   | Temple Street (Brother Shek), 7–9 | Z7                | 13+  | Waits  |
 | D10  | Riverside (Lady Sung), 7–9        | Z7                | 13+  | Waits  |
 | D11  | The Foundry (Master Lo), 10–12    | Z7                | 13+  | Waits  |
-| D12  | Black Streets, 10–12              | Z7                | 13+  | Waits  |
+| D12  | Black Streets (Fok), 10–12        | Z7                | 13+  | Waits  |
 | D13  | First Station (Capt. Yip), 10–12  | Z7                | 13+  | Waits  |
-| D14  | Goodnight Bridge, 13–15           | Z7                | 13+  | Waits  |
+| D14  | Night Market (Pui's watch), 19–20 | Z7                | 13+  | Waits  |
 | D15  | White Wards (Doctor Lin), 13–15   | Z7                | 13+  | Waits  |
 | D16  | Hanging Village (Old Sze), 13–15  | Z7                | 13+  | Waits  |
-| D17  | Coffin Row, 13–15                 | Z7                | 13+  | Waits  |
+| D17  | Sparrow Town (Szeto), 13–15       | Z7                | 13+  | Waits  |
 | D18  | Kite Roofs (Siu), 16–18           | Z7                | 13+  | Waits  |
-| D19  | The Four Towers, 16–18            | Z7                | 13+  | Waits  |
+| D19  | The Four Towers (Yeung), 16–18    | Z7                | 13+  | Waits  |
 | D20  | Cloud Gardens (Gen. Mok), 16–18   | Z7                | 13+  | Waits  |
-| D21  | The New Tower, 16–18              | Z7                | 13+  | Waits  |
-| D22  | Goodnight Bridge again, 19–20     | Z7                | 13+  | Waits  |
-| D23  | Engine Row, 19–20                 | Z7                | 13+  | Waits  |
-| D24  | The start again, 1–3              | Z7                | 13+  | Waits  |
+| D21  | The New Tower (Mak), 16–18        | Z7                | 13+  | Waits  |
+| D22  | Goodnight Bridge (Tsui), 19–20    | Z7                | 13+  | Waits  |
+| D23  | Engine Row (Fung), 19–20          | Z7                | 13+  | Waits  |
+| D24  | Station Road (Tsang), 1–3         | Z7                | 13+  | Waits  |
 
-**Thirteen sittings each.** D4 is nine, because Z7 does its first four. Write the finished
-steps in the State cell.
+**Thirteen sittings each.** D4 is nine, because Z7 does its first four. D1 is twelve,
+because it has no head. Write the finished steps in the State cell.
 
 | Step | What                        | Also needs               | Sittings |
 |------|-----------------------------|--------------------------|---------:|
@@ -1214,8 +1228,8 @@ steps in the State cell.
 |      |                             | Z9 from level 7          |          |
 | c    | The head: fight, body,      | T7, L17                  |        1 |
 |      | entrance, lesson            |                          |          |
-| d    | Side stories, jobs, the     | Z10, K24, R3             |        1 |
-|      | level band's event          |                          |          |
+| d    | Side stories, jobs, the     | Z10, K24, R3; its own    |        1 |
+|      | level band's event          | stories from W6          |          |
 | e    | 40 rooms, written as one set| B16, L23                 |        4 |
 | f    | Climbs, finds, people,      | R2, L5 to L9, S4         |        1 |
 |      | sound, polish               |                          |          |
@@ -1363,9 +1377,9 @@ Each chapter lists its own smaller risks, with their tests.
 > [Real places to copy, and ten mistakes to fix](../../research/v2-for-real/big/city/FROM-THE-RESEARCH.md)
 > go with it.
 
-> **FILL IN 2: the district list (G9).** Agree the names proposed under
-> [District shares](#district-shares). Sheets exist for
-> [the upper city](../../research/v2-for-real/big/city/UPPER.md) and
+> **Filled in 2: the district list.** Done, 22 December: 24 districts, one share each, under
+> [District shares](#district-shares). G9 still owes the missing sheets and the routes. Sheets
+> exist for [the upper city](../../research/v2-for-real/big/city/UPPER.md) and
 > [the under city](../../research/v2-for-real/big/city/UNDER-CITY.md).
 
 > **Filled in 3: the missions (W5).** Done: the M, K and F rows match them, 22 December.
@@ -1391,8 +1405,9 @@ in this plan and its chapters except these three:
 
 - **10, links.** They were already right from this folder. B2 now tests them.
 - **35, the rule about Opus 5.6.** It stays a settled decision, and DECISIONS now has it.
-- **37, half of it.** The start has two shares and Engine Row one. But the camps stay at
-  the top, because moving them would upset the experience table, which adds up today.
+- **37, answered another way.** The start's three districts have a share each, so the first
+  streets are full, and Engine Row has one. No camp moved, so the experience table still
+  adds up.
 
 Its row numbers are older than this plan: M1 is now M1a and M1b, and D4's first four steps
 are Z7.
@@ -1413,6 +1428,7 @@ So that nobody opens these again:
 - **Portraits come from the game's own heads.** Other art comes from Codex CLI.
 - **Closed routes need 9 m of bare wall,** because a wall-run adds to the ledge catch.
 - **Shares run ahead side by side, and are finished one district at a time.**
+- **Where the city's files and the story give a district different levels,** the story wins.
 - **New rows for work no chapter had:** room sheets and their checker (B16), mistakes
   between levels (B17), outside review (B18), furniture (L23), building parts (L24),
   portraits (L25), supporting people (L20), foe bodies (L21), the fallen block (Z17),
