@@ -16,6 +16,7 @@ export function sample(shelf: Shelf): void {
   v.file.mine.get(seenPart).scenes = ['c01', 'c02', 'c03'];
   // (whatever quests this build has: the first is on, and two missions are over, so he knows two lessons)
   v.quests.save.over.push({ id: 'm2', how: 'done' }, { id: 'm3', how: 'done' });
+  for (const q of story().quests) if (v.quests.save.over.some((o) => o.id === q.id)) v.quests.save.past[q.id] = q.steps.map((s) => s.id);
   for (const q of story().quests.slice(0, 2)) v.quests.save.on[q.id] = q.steps[Math.min(1, q.steps.length - 1)].id, v.quests.save.past[q.id] = q.steps.slice(0, 1).map((s) => s.id);
   v.keep();
 }

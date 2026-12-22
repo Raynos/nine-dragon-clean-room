@@ -27,7 +27,7 @@ const questPage = (quests: Quests, quest: Quest): Page => ({
     const now = quests.step(quest.id), past = quests.save.past[quest.id] ?? [], shown = quests.tracked()?.quest.id === quest.id;
     return [
       ...(now ? [{ head: 'Now' }, { text: now.text }, shown ? { text: 'This one is shown on the screen.', quiet: true } : { act: 'Show this one on the screen', main: true, do: () => quests.track(quest.id) }] : []),
-      ...(past.length ? [{ head: 'Before' }, ...quest.steps.filter((s) => past.includes(s.id)).map((s): Row => ({ text: s.text, quiet: true }))] : []),
+      ...(past.length ? [{ head: now ? 'Before' : 'What you did' }, ...quest.steps.filter((s) => s.text && past.includes(s.id)).map((s): Row => ({ text: s.text, quiet: true }))] : []),
       { text: `Level ${quest.level}.`, quiet: true },
     ];
   },

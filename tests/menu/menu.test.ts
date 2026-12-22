@@ -12,6 +12,7 @@ import { EASE, type EaseId } from '../../src/combat/ease';
 import { SAYS } from '../../src/menu/pages/ease';
 import { holdEase } from '../../src/zone/ease';
 import easePart from '../../src/zone/parts/ease';
+import { hasFilm } from '../../src/menu/watch';
 import { forget, lastSlot, peek, playing, slots } from '../../src/menu/slots';
 import { Director } from '../../src/foes/director';
 import { newGear } from '../../src/game/items';
@@ -139,6 +140,23 @@ describe('the pages', () => {
     expect(named(page)).toEqual(['Slide']);
     expect(words(page)).toContain(`${lessonList.length - 1} more to learn`);
     expect(named(scenesPage(['c02'], () => {}))).toEqual(['The guard at the edge']);
+  });
+  it('offers to play only a scene that has a film, and says so of the others', () => {
+    const asked: string[] = [], page = scenesPage(['c02', 'c03'], (id) => { asked.push(id); }), rows = page.rows();
+    expect(named(page)).toEqual(['The guard at the edge']);
+    expect(rows.map((r) => ('note' in r ? r.note : ''))).toEqual(['Watch', 'Not filmed yet']);
+    // (the broken one: every scene could be pressed, and nothing played)
+    for (const r of rows) if ('act' in r && !r.off) r.do();
+    expect(asked).toEqual(['c02']); expect(asked.every(hasFilm)).toBe(true); expect(hasFilm('c03')).toBe(false);
+  });
+  it('says once how much worse a thing is, and what he did in a quest that is over', () => {
+    const s = shelf(); sample(s); const visit = new Visit(new City(s), s), gear = gearPage(visit.gear, 4).rows()[0];
+    if (!('go' in gear)) throw new Error('the first row is the sword');
+    const notes = gear.open().rows().flatMap((r) => ('note' in r && r.note ? [r.note] : [])).join('\n');
+    expect(notes).toMatch(/% (less|more) damage/); expect(notes).not.toMatch(/worse|−/);
+    const over = logPage(visit.quests).rows().find((r) => 'go' in r && r.note === 'Done');
+    if (!over || !('go' in over)) throw new Error('one quest is over');
+    expect(words(over.open())).toContain('What you did');
   });
   it('changes which quest is shown', () => {
     const s = shelf();

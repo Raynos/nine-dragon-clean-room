@@ -35,6 +35,12 @@ export class Menu {
   private readonly pad = new PadReader();
   private frame = 0;
   private open_ = true;
+  private deaf = false;
+  /** something lies over it, such as a scene: it stays where it is and hears nothing until that is gone */
+  get asleep(): boolean { return this.deaf; }
+  set asleep(on: boolean) { this.deaf = on; this.drop(); if (!on && this.open_) this.focus(false); }
+  /** one line at the foot of the page */
+  say(text: string): void { this.news = text; this.draw(); }
 
   constructor(first: Page, private readonly o: MenuOptions = {}, home: HTMLElement = document.body) {
     this.root.classList.add(o.look ?? 'pause');
@@ -50,7 +56,7 @@ export class Menu {
     const loop = (): void => {
       if (!this.open_) return;
       const now = performance.now() / 1000;
-      for (const word of this.pad.read(navigator.getGamepads?.() as readonly (PadLike | null)[] ?? [], now)) { this.root.classList.add('led'); this.word(word, 'pad'); }
+      for (const word of this.pad.read(navigator.getGamepads?.() as readonly (PadLike | null)[] ?? [], now)) { if (this.deaf) continue; this.root.classList.add('led'); this.word(word, 'pad'); }
       this.hold(now);
       if (this.open_) this.frame = requestAnimationFrame(loop);
     };
@@ -194,6 +200,7 @@ export class Menu {
 
   // ── what is pressed ──────────────────────────────────────────────────────────────────────────────────────────────
   private readonly key = (e: KeyboardEvent): void => {
+    if (this.deaf) return;
     e.stopImmediatePropagation();
     if (this.waits) {
       e.preventDefault();
@@ -213,7 +220,7 @@ export class Menu {
     if (e.repeat && (word === 'ok' || word === 'back')) return;
     this.word(word, 'key');
   };
-  private readonly up = (e: KeyboardEvent): void => { e.stopImmediatePropagation(); if (this.holding?.by === 'key') this.drop(); };
+  private readonly up = (e: KeyboardEvent): void => { if (this.deaf) return; e.stopImmediatePropagation(); if (this.holding?.by === 'key') this.drop(); };
   private readonly lift = (): void => { if (this.holding && this.holding.by !== 'pad') this.drop(); };
 
   private word(word: Word, by: 'key' | 'pad'): void {

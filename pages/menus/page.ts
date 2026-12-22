@@ -7,6 +7,7 @@ import { Menu } from '../../src/menu/menu';
 import { pause } from '../../src/menu/pages/pause';
 import { title } from '../../src/menu/pages/title';
 import { playing } from '../../src/menu/slots';
+import { watchFilm } from '../../src/menu/watch';
 import type { EaseId } from '../../src/combat/ease';
 import { browser, type Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
@@ -40,10 +41,17 @@ function play(slot: string, ease?: EaseId): void {
   $('place').style.backgroundImage = `url(${street})`;
   $('game').hidden = false;
 }
+/** the scene, over the menu; then the menu again, on the row he pressed */
+function watch(id: string): void {
+  const m = menu;
+  if (!m) return;
+  m.asleep = true;
+  watchFilm(id, new URL('../film/', location.href), (shown) => { m.asleep = false; if (!shown) m.say('This scene could not be shown.'); });
+}
 function stop(): void {
   if (menu || !visit) return;
   const v = visit;
-  menu = new Menu(pause({ visit: v, resume: shut, leave: () => { v.keep(); toTitle(); }, watch: (id) => { $('walk').dataset.watched = id; }, kept: () => v.keep() }), { look: 'pause' });
+  menu = new Menu(pause({ visit: v, resume: shut, leave: () => { v.keep(); toTitle(); }, watch, kept: () => v.keep() }), { look: 'pause' });
 }
 $('stop').onclick = stop;
 addEventListener('keydown', (e) => { if (!menu && !e.repeat && (e.code === 'Escape' || e.code === 'KeyP')) stop(); });

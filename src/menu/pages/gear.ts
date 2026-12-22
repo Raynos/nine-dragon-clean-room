@@ -3,14 +3,14 @@ import { better, claim, perkOf, ROOM, slotOf, SLOTS, titleOf, wear, worth, type 
 import type { Page, Row } from '../data';
 
 const NAMES: Record<Slot, string> = { blade: 'Sword', bow: 'Bow', coat: 'Coat', boots: 'Boots', module: 'Charm' };
-/** what a thing is worth, in words. The number is its slot's own (items.ts) */
-const does = (i: Item, level: number, v = worth(i, level)): string => {
-  const n = Math.abs(v), sign = v < 0 ? '−' : '+';
+/** what a thing is worth, in words, or with `than` how much more or less than the one he wears. The number is its slot's own (items.ts) */
+const does = (i: Item, level: number, than?: number): string => {
+  const v = than ?? worth(i, level), n = Math.abs(v), say = (much: string, what: string): string => (than === undefined ? `${v < 0 ? '−' : '+'}${much} ${what}` : `${much} ${v < 0 ? 'less' : 'more'} ${what}`);
   switch (slotOf(i)) {
-    case 'blade': case 'bow': return `${sign}${Math.round(n * 22)}% damage`;
-    case 'coat': return `${sign}${Math.round(n)} health`;
-    case 'module': return `${sign}${(n * 100).toFixed(1)}% hard hits`;
-    case 'boots': return `${sign}${n.toFixed(1)} breath a hit`;
+    case 'blade': case 'bow': return say(`${Math.round(n * 22)}%`, 'damage');
+    case 'coat': return say(`${Math.round(n)}`, 'health');
+    case 'module': return say(`${(n * 100).toFixed(1)}%`, 'hard hits');
+    case 'boots': return say(n.toFixed(1), 'breath a hit');
   }
 };
 const about = (i: Item): string => (perkOf(i) ? ` ${perkOf(i)}` : '');
@@ -38,7 +38,7 @@ const slotPage = (gear: Gear, level: number, slot: Slot): Page => ({
       { text: now ? `${titleOf(now)}, level ${now.level}. ${does(now, level)}.${about(now)}` : 'Nothing.' },
       { head: 'In the bag' },
       ...(bag.length ? [] : [{ text: 'Nothing that goes here. Bosses and camps leave the best.', quiet: true }]),
-      ...bag.map((i, n): Row => { const d = better(i, gear, level); return { act: name(n), note: `${d === 0 ? 'The same' : `${does(i, level, d)} ${d > 0 ? 'better' : 'worse'}`}${perkOf(i) ? ` · ${perkOf(i)}` : ''}`, do: () => { wear(gear, i.id); } }; }),
+      ...bag.map((i, n): Row => { const d = better(i, gear, level); return { act: name(n), note: `${d === 0 ? 'The same' : does(i, level, d)}${perkOf(i) ? ` · ${perkOf(i)}` : ''}`, do: () => { wear(gear, i.id); } }; }),
     ];
   },
 });

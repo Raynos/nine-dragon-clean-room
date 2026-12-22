@@ -90,7 +90,20 @@ export async function walk(b: Bench): Promise<void> {
       await go('Gear', 'gear'); await go('Sword', 'slot'); const better = rows()[0], name = better.querySelector('span')!.textContent!;
       await d.to(name); await d.press(); check(`${name} is worn`, root().querySelector('p')!.textContent!.startsWith(name)); await d.back(); await d.back(); at('pause');
       await go('Lessons', 'lessons'); await go('Slide', 'lesson'); await d.back(); await d.back(); at('pause');
-      await go('Scenes seen', 'scenes'); delete b.out.dataset.watched; await d.to('The first defeat'); await d.press(); check('a scene is asked for', b.out.dataset.watched === 'c03'); await d.back(); at('pause');
+      await go('Scenes seen', 'scenes'); check('what has no film says so', rows().length === 1 && root().textContent!.includes('Not filmed yet'));
+      for (const way of ['skipped', 'left'] as const) {
+        const scene = rows()[0].querySelector('span')!.textContent!; await d.to(scene); await d.press();
+        const film = (): { doc: Document; win: Window & typeof globalThis & { film?: { scenes: { main: { t: number } | null; skips: boolean } } } } | null => { const f = document.querySelector<HTMLIFrameElement>('.watch iframe'); return f?.contentDocument && f.contentWindow ? { doc: f.contentDocument, win: f.contentWindow as never } : null; };
+        for (let i = 0; i < 300 && !film()?.win.film?.scenes.skips; i++) await wait(200);
+        check(`the scene plays, to be ${way}`, !!film()?.win.film?.scenes.main);
+        await wait(700);
+        if (way === 'left') { if (d === touch) await tap(document.querySelector<HTMLElement>('.watch button')!); else await d.back(); }
+        else if (d === touch) { const { doc, win } = film()!, e = doc.querySelector('.skip')!; e.dispatchEvent(new win.PointerEvent('pointerdown', { pointerId: 9, bubbles: true, cancelable: true, pointerType: 'touch' })); await wait(2500); win.dispatchEvent(new win.PointerEvent('pointerup', { pointerId: 9, pointerType: 'touch' })); }
+        else await d.press(2500);
+        for (let i = 0; i < 60 && (document.querySelector('.watch') || b.now()!.asleep); i++) await wait(100);
+        check(`${way}, he is back on the same row`, !document.querySelector('.watch') && b.now()!.page.id === 'scenes' && b.now()!.on === scene);
+      }
+      await d.back(); at('pause');
       await go('Settings', 'settings'); await d.back(); at('pause');
       await d.back(); check('back goes on with the game', !b.now());
       await d.pause(); await d.to('Go on'); await d.press(); check('so does "Go on"', !b.now());
