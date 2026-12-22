@@ -22,6 +22,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   closes a row. Before them goes the join of the next city, whose name is "join". The checker's are
   known by their name, which begins "the checker" or "tests: checker", and ask
   for 3 GB at most.
+- **A short test does not wait long:** one of under two minutes that has waited 20 goes before every
+  longer run but cities, joins and the checker. The line knows it by its last run under the same
+  name; a name that says "2 min" or more does not count.
 - **Types alone do not wait:** `node tools/try.mjs <your files>`, without a test, checks main plus your
   files in about 7 seconds, beside the line. Do not wrap a type check in a run of pictures.
 - **Starting again:** a run that is ended while it waits, and started again within ten minutes under

@@ -194,6 +194,16 @@ it('goes by what the Mac itself has free while nothing is moved to the swap file
   expect(isIn()).toEqual(['yes']);
 }, 60_000);
 
+it('lets a short test that has waited long go before every longer run, but not one known to be long', async () => {
+  const soon = { ROOM_SHORT: '6' };
+  writeFileSync(join(folder, 'peaks.log'), ['tests: slow', 'tests: quick'].map((what, i) => JSON.stringify({ at: '2026-12-22 10:00:00', s: i ? 40 : 300, peak: 1, gb: 5, kind: 'types', what }) + '\n').join(''));
+  start('a', 'strength', 6, soon); expect(await until(() => isIn().length === 1)).toBe(true);
+  start('strong', 'strength', 6, soon); expect(await waits('strong, process')).toBe(true);
+  for (const name of ['tests: slow', 'pictures, 3 min', 'tests: quick']) { start(name, 'types', 6, soon); expect(await waits(`${name}, process`)).toBe(true); }
+  expect(await waits('a short test that has waited long {2}tests: quick')).toBe(true); expect(list().match(/waited long {2}/g)).toHaveLength(1);
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('tests: quick');
+}, 90_000);
+
 it('promises a run no more than a third above the most it held, once it has settled', async () => {
   const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '9' };                      // 10 to give away; a asks for 8 of them and holds 1.5
   start('a', 'strength', 8, more); expect(await until(() => isIn().includes('a'))).toBe(true);

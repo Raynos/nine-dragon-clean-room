@@ -15,7 +15,8 @@ Order, whoever came first within each: whole (the whole city), strength, pages (
 Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
 the smallest first (three at once
 while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
-name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. Before it the join
+name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. A test of under two
+minutes that has waited 20 stands next. Before the checker the join
 of the next city (its name is "join"). Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
@@ -187,6 +188,19 @@ def joins(one): return one['what'] == 'join' and of(one) == 'strength'          
 def checks(one): return of(one) == 'types' and one['gb'] <= 3 and re.match(r'(the |tests: )checker\b', one['what']) is not None
 
 
+SHORT = float(os.environ.get('ROOM_SHORT', 20 * 60))    # s after which a test of under two minutes goes before every longer run
+
+
+def brief(at, one):
+    """A test of under two minutes: its name says no more, and when one of that name ran before it took no longer."""
+    said = re.search(r'(\d+) min', one['what'])
+    if of(one) != 'types' or (said and int(said[1]) >= 2): return False
+    try:
+        with open(os.path.join(at, 'peaks.log')) as f: took = [o['s'] for o in map(json.loads, f) if o['what'] == one['what']]
+    except (OSError, ValueError, KeyError): took = []
+    return not took or took[-1] < 120
+
+
 def back(at, one):
     one.update(kind=of(one), came=one['began']); [one.pop(k, None) for k in ('turn', 'first', 'was', 'began', 'stuck')]; write(at, one)
 
@@ -218,7 +232,10 @@ def turns(at, some, city):
         oldest = min((o for o in line if checks(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN, 'the checker, one at a time')
     if whole: return
-    many = AT_ONCE if len(line) >= CROWD and physical()[0] >= ROOMY else 1; given = sum(1 for o in line if o.get('turn') and not checks(o) and not joins(o))
+    # a short test that has waited long goes before every longer run but cities, joins and the checker (the lead's word)
+    for o in line:
+        if not o.get('first') and time.time() - o['came'] > SHORT and brief(at, o): give(o, TURN + .5 + o['came'] % 1e6 * 1e-7, 'a short test that has waited long'); o['turn'] = 'short'; write(at, o)
+    many = AT_ONCE if len(line) >= CROWD and physical()[0] >= ROOMY else 1; given = sum(1 for o in line if o.get('turn') is True and not checks(o) and not joins(o))
     if given >= many or others < 2 or any(time.time() - o['came'] > LONG for o in line if not o.get('turn') and not o.get('first')): return
     for small in sorted((o for o in line if o['kind'] == 'types' and not checks(o)), key=lambda o: (o['gb'], o['came']))[:many - given]: give(small, TURN + 1, 'its turn, after two others')
 
