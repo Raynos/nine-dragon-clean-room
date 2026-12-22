@@ -78,7 +78,8 @@ export class Worn {
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
     const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid), cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
+    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + head.file.lips.chin[1] / 1000);
+    const cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .01), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
     return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? rig.m.headY + .102 * rig.m.hk - place.y : undefined }), place, !!o.keep);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
@@ -141,6 +142,11 @@ export class Worn {
     p.trunk.matrixWorldNeedsUpdate = p.skull.matrixWorldNeedsUpdate = true;
   }
 }
+
+/** these two stand as the approved pictures and the films have them */ const LEADS: ReadonlySet<string> = new Set(['ren-tao', 'zhen']);
+/** How far a finished head goes down onto its collar (m), at rest: a face made for another body, or a very tall one, else stands on too long a neck. Its chin
+ *  comes as near to the seam as is natural (`neckLine` in hero/garments.ts), and no head goes down by more than 26 mm */
+export function sits(body: Hero, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
 
 /** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
 function shoulders(body: Hero, place: THREE.Vector3): THREE.Mesh[] {

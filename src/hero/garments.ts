@@ -247,18 +247,23 @@ export function coatRing(B: Body, y: number, extra = 0): Ring {
   return { c: new Vector3(0, y, cz), q: ID_Q, rx: w, rz: f, rzb: b, n, v: y, s: y };
 }
 
-/** The seam sits at the nape, below the jaw even as the head turns.
+/** The middle of the seam: high at the nape and low under the chin (TILT), so that the shoulders rise to the neck and little of it
+ * stands bare, and the jaw is still free as the head turns.
  * A scarf still wraps around the full standing collar underneath it. */
 export function neckLine(W: Wardrobe): number {
-  return W.B.rig.m.neckY + (W.courier ? -0.035 : W.out.scarf ? 0.03 : -0.015) * W.B.s;
+  return W.B.rig.m.neckY + (W.courier ? -0.035 : W.out.scarf ? 0.03 : 0.002) * W.B.s;
 }
+/** how far a collar leans forward (radians), and how close it stands to the neck */
+const TILT = 0.24, SNUG = 0.93, X = new Vector3(1, 0, 0);
 
 export function dressRing(W: Wardrobe, y: number, extra = 0): Ring {
   const { B } = W, s = B.s, sh = B.rig.m.shY + 0.03 * s;
   if (y <= sh || W.out.scarf || W.courier) return coatRing(B, y, extra);
   const top = B.rig.m.neckY + 0.03 * s;
   const ring = coatRing(B, lerp(sh, top, Math.min(1, (y - sh) / (neckLine(W) - sh))), extra);
-  ring.c.y = y;
+  const up = ss(sh, neckLine(W), y), snug = lerp(1, SNUG, up);
+  ring.c.y = y; ring.rx *= snug; ring.rz *= snug; ring.rzb! *= snug;
+  ring.q = new Quaternion().setFromAxisAngle(X, TILT * up);
   ring.s = ring.v = y;
   return ring;
 }
