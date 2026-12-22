@@ -796,9 +796,9 @@ every argument.
 | L21b | Foe bodies, levels 1 to 6         | L21a              | –    | Open   |
 | L21c | The other foe bodies              | L21b              | –    | Open   |
 | L22  | The look on a real phone          | L14a–L14f         | –    | Parked |
-| L23a | Shared furniture, set 1 of 3      | L2                | –    | Open   |
-| L23b | Shared furniture, set 2 of 3      | L2                | –    | Open   |
-| L23c | Shared furniture, set 3 of 3      | L2                | –    | Open   |
+| L23a | Shared furniture, set 1 of 3      | L2                | –    | Done   |
+| L23b | Shared furniture, set 2 of 3      | L2                | –    | Done   |
+| L23c | Shared furniture, set 3 of 3      | L2                | –    | Done   |
 | L24a | Parts: arch, pier, rail, ring     | L2                | –    | Done   |
 | L24b | Parts: doors, fronts, signs       | L2                | –    | Done   |
 | L25  | Talk portraits                    | L18–L20           | –    | Open   |
