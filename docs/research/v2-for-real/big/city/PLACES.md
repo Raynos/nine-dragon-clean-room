@@ -1,18 +1,23 @@
-# The 40 places of the missions: can he walk there?
+# The 44 places of the missions: can he walk there?
 
 From the start square, on foot: no lift, no ladder, no climbing.
 
-- **City:** 2a702791, joined from commit 1a5efcaf on 22 December. It also holds
-  the stairs helper's tunnel, quay and 13 ways, which are not on main yet.
-- **Walker:** `tools/join/walk.py` of 30009301. Bare rock over 52 degrees is
-  closed, single steps go up to half a metre. Closed at 40 degrees it gives the
-  same 40 answers.
-- **Count:** 19 yes, 14 cut off, 3 without a floor, 4 not drawn.
-- **Main:** a city from main alone had 13 yes (c0908e8c, commit 82d3bfbe). It is
-  older than the pass to Gold Street (a33ce874), which opens numbers 37 to 40.
-- The game's own body has walked none of these ways yet.
+- **City:** 41f59bd6, joined from commit bf7a3b04 on 22 December, with the
+  stairs of 8b3836af in it. It also holds two of the stairs helper's ways that
+  are switched off on main: the studio's stair and the First Station's tunnel.
+- **Walker:** `tools/join/walk.py` of 7641d8a8. A way counts if it is 0.9 m
+  clear everywhere; up to 0.15 m less still passes. Bare rock over 52 degrees is
+  closed.
+- **Count:** 32 yes, 7 cut off, 2 without a floor, 3 not drawn.
+- **Main ways:** 8 of 8 by the 0.9 m rule: the lowest street (with the door of
+  mission 12 shut), the gorge, the seven rings of the main tower, the highest
+  roof, and the four edges of the city. The stricter rule for main ways (stairs
+  1.5 m, streets 2 m) is not met yet everywhere.
+- **The game's own body has walked none of these ways yet.**
 - "Yes" means at least one floor of the place, or half the ground under its
   roofs. The numbers say how many of its floors he reaches.
+- The list grew from 40 to 44: the station and the Red Door's stair street are
+  told apart from their parts, and mission 4 has its three bridges.
 
 To check again: `walk.py`, then `floors.py`, in a joined city.
 
@@ -20,93 +25,90 @@ To check again: `walk.py`, then `floors.py`, in a joined city.
 |---:|------------------------------|------------|---------|----------:|
 |  1 | Start square                 | 1 15       | yes     | 150 / 151 |
 |  2 | Night Market, upper hall     | 1 2        | yes     |   32 / 32 |
-|  3 | Night Market, lower halls    | 1 13 19    | yes     |   28 / 28 |
-|  4 | Station                      | 2 19       | NO      |  no floor |
-|  5 | Terminus in the rock         | 2 19       | NO      | not drawn |
-|  6 | Red Door, stair street       | 3 4 5 7 8  | yes     |     5 / 5 |
-|  7 | Red Door, rooms              | 6          | NO      |   0 / 100 |
-|  8 | Red Door, roof               | 5          | NO      |    0 / 12 |
-|  9 | Black Streets                | 3 11       | NO      |   0 / 684 |
-| 10 | Flooded hall                 | 4          | NO      |    0 / 44 |
-| 11 | Hum Street, cable galleries  | 5          | yes     |    2 / 48 |
-| 12 | Hum Street, switch hall      | 5          | yes     |    ground |
-| 13 | Company lift                 | 7          | NO      | not drawn |
-| 14 | Changing room                | 7          | NO      |     0 / 1 |
-| 15 | Temple Street                | 8          | yes     |    5 / 16 |
-| 16 | Burial wall and stair        | 8          | yes     |   29 / 29 |
-| 17 | Riverside, last street       | 9          | yes     |     1 / 2 |
-| 18 | Foundry and its yard         | 10         | yes     |    5 / 42 |
-| 19 | Gate and hearth              | 10         | yes     |    ground |
-| 20 | Pump pit                     | 11         | NO      |     0 / 4 |
-| 21 | First Station, walkway       | 12 13      | NO      |    0 / 14 |
-| 22 | Goodnight Bridge, deck       | 13         | yes     |   15 / 15 |
-| 23 | Goodnight Bridge, studio     | 13 19      | NO      |    0 / 13 |
-| 24 | White Wards, clinics         | 14         | yes     | 109 / 133 |
-| 25 | Hanging Village              | 15         | NO      |   0 / 179 |
-| 26 | The Carp                     | 15         | NO      |    0 / 25 |
-| 27 | Cold ledge                   | 15         | NO      |    0 / 19 |
-| 28 | Kite Roofs, ridge            | 16         | yes     |   28 / 35 |
-| 29 | Beach                        | 16         | yes     |     4 / 5 |
-| 30 | Ballroom                     | 17         | NO      |    0 / 16 |
-| 31 | Cells                        | 17         | NO      |  no floor |
-| 32 | Footbridge                   | 17         | NO      |     0 / 2 |
-| 33 | Last lawn                    | 17         | NO      |     0 / 6 |
-| 34 | New Tower, floor 40          | 18         | NO      |  no floor |
-| 35 | Water main                   | 19         | NO      | not drawn |
-| 36 | Storm doors                  | 9 19 20    | NO      | not drawn |
-| 37 | Last street of all           | 20         | yes     |     3 / 3 |
-| 38 | Stairs with two landings     | 20         | yes     |  96 / 104 |
-| 39 | Highest roof                 | 20         | yes     |   10 / 10 |
-| 40 | Engine Row                   | 20         | yes     |   19 / 19 |
+|  3 | Night Market, lower halls    | 1 13 19    | yes     |   25 / 31 |
+|  4 | Station, hall                | 2 19       | yes     |     5 / 5 |
+|  5 | Station, platform            | 2 19       | yes     |     3 / 3 |
+|  6 | Terminus in the rock         | 2 19       | yes     |   35 / 35 |
+|  7 | Red Door, stair street       | 3 4 5 7 8  | yes     |     5 / 5 |
+|  8 | Red Door, rooms              | 6          | NO      |   0 / 100 |
+|  9 | Red Door, roof               | 5          | NO      |    0 / 12 |
+| 10 | Old stair, first shut gate   | 3          | NO      |     0 / 5 |
+| 11 | Dark street, its gate        | 3          | yes     |    ground |
+| 12 | Three bridges to the Drum    | 4          | NO      | not drawn |
+| 13 | Black Streets                | 11         | yes     | 104 / 684 |
+| 14 | Flooded hall                 | 4          | yes     |   32 / 44 |
+| 15 | Hum Street, cable galleries  | 5          | yes     |    2 / 51 |
+| 16 | Hum Street, switch hall      | 5          | yes     |    ground |
+| 17 | Company lift                 | 7          | NO      | not drawn |
+| 18 | Changing room                | 7          | yes     |     1 / 1 |
+| 19 | Temple Street                | 8          | yes     |    5 / 18 |
+| 20 | Burial wall and stair        | 8          | NO      |    0 / 17 |
+| 21 | Riverside, last street       | 9          | yes     |     1 / 2 |
+| 22 | Foundry and its yard         | 10         | yes     |    5 / 45 |
+| 23 | Gate and hearth              | 10         | yes     |    ground |
+| 24 | Pump pit                     | 11         | yes     |     9 / 9 |
+| 25 | First Station, walkway       | 12 13      | NO      |    0 / 14 |
+| 26 | Goodnight Bridge, deck       | 13         | yes     |   15 / 15 |
+| 27 | Goodnight Bridge, studio     | 13 19      | yes     |    1 / 13 |
+| 28 | White Wards, clinics         | 14         | yes     | 109 / 133 |
+| 29 | Hanging Village              | 15         | yes     |  46 / 187 |
+| 30 | Carp                         | 15         | yes     |    3 / 25 |
+| 31 | Cold ledge                   | 15         | NO      |    0 / 16 |
+| 32 | Kite Roofs, ridge            | 16         | yes     |   28 / 35 |
+| 33 | Beach                        | 16         | yes     |     4 / 5 |
+| 34 | Ballroom                     | 17         | yes     |   16 / 16 |
+| 35 | Cells                        | 17         | NO      |  no floor |
+| 36 | Footbridge                   | 17         | yes     |     1 / 2 |
+| 37 | Last lawn                    | 17         | NO      |     0 / 6 |
+| 38 | New Tower, floor 40          | 18         | NO      |  no floor |
+| 39 | Water main                   | 19         | NO      | not drawn |
+| 40 | Storm doors                  | 9 19 20    | yes     |    ground |
+| 41 | Last street of all           | 20         | yes     |     3 / 3 |
+| 42 | Stairs with two landings     | 20         | yes     |  72 / 104 |
+| 43 | Highest roof                 | 20         | yes     |   10 / 10 |
+| 44 | Engine Row                   | 20         | yes     |   19 / 19 |
 
-## What is missing, whose it is, and how far it is
+## What is missing, and whose it is
 
 "Drawn" means drawn only: not walked in a joined city, not tested.
 
+**Under helper**
+
+- 8 and 9 Red Door, rooms and roof: front door, stair and rooms. Drawn.
+- 10 First shut gate: the old stair down to it, from the lobby of the Red Door
+  block. Drawn. The gate itself stays shut, the story wants it so.
+- 20 Burial wall and stair: reached in the city before, but only through a gap
+  narrower than 0.9 m. Where it is narrow is not looked up yet.
+
 **Skeleton helper**
 
-- 4 Station: floors, and a stair from its back door to the platform. Drawn.
-- 5 Terminus: the hall behind the market, its floor at -24. Drawn.
-- 13 Company lift and 36 storm doors: of these two and the two above, three are
-  said to be drawn. Which one is not, is open.
+- 12 Three bridges to the Drum: they stand. What is missing is room to land on
+  them: a stretch without walls and roof (first part on main since 70436653).
+- 17 Company lift: not drawn.
 
 **Stairs helper**
 
-- 10 Flooded hall: a footbridge from the spur at -58 to the Drum's landing. It
-  was in this city, but without its steps. Mended, waits for the next build.
-- 14 Changing room: a stair from Kite Row to the staff roof. The same fault,
-  mended.
-- 20 Pump pit: steps from the Drum's stair to the ring round the pit. Not drawn.
-- 21 First Station: a tunnel to the quay under the Black Streets. It was solid
-  rock in this city. Mended. It needs number 9 to reach the start.
-- 23 Studio: a stair from the arch. The same fault as 10, mended.
-- 30 Ballroom: a stair from Kite Row to the garden. The same fault, mended.
-  Above it the way goes on over the upper helper's garden stair.
-
-**Helper for the stairs under the city**
-
-- 9 Black Streets: a stair in the cut slope from the gate at -186 down to the
-  quay at -237, and stairs between their seven levels. Being drawn.
+- 12 The same bridges: 4 m of open rail on both sides. Drawn.
+- 14 Flooded hall: he gets down two stairs to its edge, not into it. There the
+  water is 0.65 m deep. The stairs' feet go up to the floor's height. Drawn.
+- 25 First Station: the tunnel to the quay under the Black Streets. The quay is
+  reached, the tunnel not. Off on main.
+- 27 Studio: a stair from the arch, walked. Off on main until it has been in
+  the storm with the arch as it is braced now.
 
 **Upper helper**
 
-- 25 Hanging Village: the path from the wall stair at 83. Being drawn.
-- 26 The Carp: a terrace to Gold Street. Being drawn.
-- 27 Cold ledge: a way from the Carp's level and from a wall stair. Being drawn.
-- 31 Cells: their floors and a way in. Being drawn.
-- 32 Footbridge, 33 last lawn: they hang on the garden stair. Being drawn.
-- 35 Water main: its stair. Being drawn.
-
-**Waits for the owner's yes**
-
-- 7 and 8 Red Door, rooms and roof: whether there is to be a way on foot at all.
-
-**Nobody yet**
-
-- 34 New Tower, floor 40: the floor is being drawn, a way in is not.
+- 31 Cold ledge: a way from the Carp's level or from a wall stair.
+- 35 Cells: their floors and a way in.
+- 37 Last lawn: the way over from the footbridge.
+- 38 New Tower, floor 40: the floor and the inner stair.
+- 39 Water main: not drawn.
 
 **Yes, but only just**
 
-- 11 Cable galleries: 2 of 48 floors, over a way that is not on main.
-- 17 Riverside: 1 of 2. 18 Foundry: 5 of 42. 15 Temple Street: 5 of 16.
-- 29 Beach: over a way that is not on main. The upper helper draws their own.
+- 14 Flooded hall: the 32 floors are the homes round it, not the hall's own.
+- 15 Cable galleries: 2 of 51 floors. 21 Riverside: 1 of 2. 36 Footbridge:
+  1 of 2. 19 Temple Street: 5 of 18. 22 Foundry: 5 of 45. 30 Carp: 3 of 25.
+- The whole Drum hangs on one place that is 0.78 m clear, between two plank
+  roads at (198, -147, 157). A person stands in the way there. The under helper
+  has moved them; not on main yet.
