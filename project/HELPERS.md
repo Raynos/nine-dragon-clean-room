@@ -1,0 +1,58 @@
+# Rules for every helper
+
+Read this first, then your row in
+[the plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md)
+(its line in the table **and** its line under Proof), then the chapter the plan names for it.
+
+## Before you start
+
+- The first word of [OWNER.md](OWNER.md) must be `go`.
+- Your brief names your row and your files. Everything else belongs to somebody else. To
+  change another lane's file, ask its owner or the lead.
+- A row marked Waits is shut. Do not start it, guess at it, or make a stand-in city. If you
+  need ground to stand on, use a plain test ground or the engine study's test blocks.
+
+## One folder, one `main`
+
+- No branches, worktrees, force pushes or pull requests.
+- **Never** `git add -A`, `add .`, `commit -a`, bare `git commit`, `stash`, `reset`,
+  `checkout`, `restore`, `clean` or `pull`. Other people's half-done work is in this folder.
+- Commit with `node tools/ship.mjs`. Until that exists: `git add` your new files by name,
+  then `git commit -m "..." -- <your files>`, then `git push`. If the push is refused, tell
+  the lead.
+- Small commits, each one checked. The subject is a plain sentence that starts with a verb
+  and ends with the row, such as `Refuse houses that step out past their foot (B4a)`. End
+  the message with `Assisted-by: Claude:claude-opus-5-6`. No co-author line.
+- No file over 2 MB. Films go up as release files.
+- The repository is public. No private names, quotes, addresses or machine paths. Nothing
+  made from Epic's person, ever.
+
+## Sharing the Mac
+
+- About a dozen helpers share 18 cores. Run only the tests you need, with
+  `--maxWorkers 2`. The whole suite is the green loop's job.
+- Use the port in your brief, and name your browser session after your row, such as
+  `nine-dragon-b6`. Close your server and browser when you finish. Touch nobody else's.
+- Do not trust a timing taken while others are working. Timings are taken under the timing
+  lock.
+- Scratch files go in your own scratch folder, never in the repository.
+
+## Code
+
+- New work must not import `src/city`, `src/world`, `src/cityscape`, `src/places` or
+  `src/chapter`. They are the old city and story, and they will be deleted.
+- Adding never edits a shared file. Things are found by folder.
+- Every new check must first fail something known to be broken. Keep that broken example as
+  a test.
+- The plan's numbers are defaults. If you measure something different, say so in your
+  report and use the measured one.
+
+## When you finish
+
+Nobody passes their own work, so do not mark your row Done. End with a short report to the
+lead:
+
+1. What works, and the commit.
+2. How to check each line of the proof: the exact command or link.
+3. What you measured, with numbers.
+4. What is wrong, missing or guessed. Say it plainly.
