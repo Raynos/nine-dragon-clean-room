@@ -188,7 +188,7 @@ A stationary WebGL2 comparison at 844 × 390 toggled just this check, then resto
 | Tailor, facing the Square | 1,090,654 | 749,906 | 0 |
 | Running east under the stairs | 1,271,621 | 881,084 | 0 |
 
-[bench-detail](../../../tools/bench/detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
+[bench-detail](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tools/bench/detail.mjs) now restores the hidden batches of repeated fixtures as well as all the compacted district triangles and the hidden Switch House machinery for its reference image. On a fresh local production build with rain, the six portrait captures peaked at 794,588 triangles and 234 draws. The six landscape captures peaked at 906,144 triangles and 243 draws. All twelve matched the reference and repeated control pixel for pixel. The full reference includes older optimizations switched off as well. Its counts cannot measure the gain from this patch alone.
 
 ```sh
 node tools/bench/detail.mjs 'http://127.0.0.1:4173/?rain=1' /tmp/nd-portrait

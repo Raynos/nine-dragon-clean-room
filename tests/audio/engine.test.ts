@@ -438,7 +438,7 @@ describe('the page', () => {
   };
   it('keeps the title silent until the confirmed choice and unlocks in that same gesture', async () => {
     const { AudioEngine, listenToPage } = await import('../../src/audio/engine');
-    const { PLAY } = await import('../../src/ui/cover');
+    const PLAY = 'nine-dragon:play';
     const e = new AudioEngine('phone'), d = doc(), w = doc();
     made.ctx = null;
     listenToPage(e, d as unknown as Document, w as unknown as Window, PLAY);

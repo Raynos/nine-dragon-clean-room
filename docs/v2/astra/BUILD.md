@@ -2,7 +2,7 @@
 
 21 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
 
-**Current scope.** The [plans and progress tables](../../plans/README.md) track the city rebuild. [Next session](../../../NEXT.md) gives the route to walk. Public traversal is open across the six playable districts. Quests still govern the train and story.
+**Current scope.** The [plans and progress tables](../../plans/README.md) track the city rebuild. [Next session](../../NEXT.md) gives the route to walk. Public traversal is open across the six playable districts. Quests still govern the train and story.
 
 ## After the player review
 
@@ -22,7 +22,7 @@ See the [city section and six comparisons](../../plans/NINE-DRAGON-CITY-SAGA/202
 | --- | --- |
 | ![Earlier Neon Hawk close-up in On the Wire](photos/city/hawk-before.webp) | ![Revised Neon Hawk close-up in On the Wire](photos/city/hawk-after.webp) |
 
-**Crossbow.** The stock, binding, latch and gloves share one mesh. The sight and string stay clear of the aiming mark. The [arsenal tests](../../../tests/hero/arsenal.test.ts) exercise all three variants, camera handoff, recoil and return from reload. The captures below show the same sighted stance.
+**Crossbow.** The stock, binding, latch and gloves share one mesh. The sight and string stay clear of the aiming mark. The [arsenal tests](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tests/hero/arsenal.test.ts) exercise all three variants, camera handoff, recoil and return from reload. The captures below show the same sighted stance.
 
 | Earlier | Revised |
 | --- | --- |
@@ -153,7 +153,7 @@ The speech package has 823 scripted lines with two recorded takes each and timin
 | A Continue loses a choice, a fall skips a mission or a carriage traps the player | [Browser restarts](STABILITY.md) · [Continuous collision log](PHYSICS.md) |
 | A counter is washed out, an effect hides a threat or the camera stutters | [Light and combat images](LIGHTING.md) · [Frame cost and loading](PERFORMANCE.md) |
 | We mistake a technical pass for player approval | [All 56 review questions](REVIEW-MATRIX.md) · [Eight comparison projects](EIGHT-ROOMS.md) · [Vertical city references](VISUAL-RESEARCH.md) |
-| Old branch names or an older plan disagree with the game | [Recovery audit](RECOVERY.md) · [Zone brief](../../../ZONE-DESCRIPTION.md) |
+| Old branch names or an older plan disagree with the game | [Recovery audit](RECOVERY.md) · [Zone brief](../../ZONE-DESCRIPTION.md) |
 
 **Keep the blind review separate.** For an unaided playthrough send the game link alone. Ask afterwards where the player first chose to go, which moment cost them the most time and which district they would revisit. Use the reports to investigate failures after they have played.
 

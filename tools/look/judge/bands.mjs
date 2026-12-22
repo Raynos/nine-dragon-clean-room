@@ -4,7 +4,7 @@
 // Three shares of a frame: average grey, how much of it is nearly black (under 15% grey), and how much is strong colour
 // (bright and far from grey). Dusk, night and deep share one band, measured on the nine approved city pictures
 // in docs/mockups/both-hands/scenes: 18 to 29% grey, where picture 02 is 17.9. Noon has only one draft picture behind it, so its band is a guess round
-// that one. The old day band, for the game that is being replaced, stays in tools/capture/grey.mjs.
+// that one.
 import { execFileSync } from 'node:child_process';
 
 export const NEARLY_BLACK = 0.15;

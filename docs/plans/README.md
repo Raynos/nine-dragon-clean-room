@@ -27,4 +27,4 @@ Herdr reads the `*-PLAN.md` files directly inside `NINE-DRAGON-CITY-SAGA/`. The 
 V=1 node ~/projects/dotfiles/.config/herdr-app/mods/plans/test.mjs "$PWD"
 ```
 
-[Next session](../../NEXT.md) · [Build evidence](../v2/astra/BUILD.md) · [Project status](../../project/README.md) · [Documentation](../README.md) · [Earlier plans](../../project/archive/README.md)
+[Next session](../NEXT.md) · [Build evidence](../v2/astra/BUILD.md) · [Project status](../../project/README.md) · [Documentation](../README.md) · [Earlier plans](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/README.md)

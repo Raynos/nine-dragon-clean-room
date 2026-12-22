@@ -372,7 +372,7 @@ On the roofs the opposite problem was the number of variations. There were one t
 
 The first column is the lighting trial that became `e9535412`, the second includes `40b239ef`, the last adds the deck test. In all three runs the instrumented browser counted each object at 800 ms intervals. The p95 count fits both limits in the third run. Individual frames still reached 268 calls and 1.10M triangles. Chrome on a Mac cannot settle performance on an actual handset.
 
-The [image check](../../../tools/bench/detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.
+The [image check](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tools/bench/detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.
 
 ## Desktop with sound
 

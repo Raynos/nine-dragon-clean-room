@@ -44,7 +44,7 @@ arrive at 250. North is uphill in the hill drawing.
 - `CITY-LESSONS.md` was never deleted. It is
   [in docs/v2](../../v2/CITY-LESSONS.md).
 - `CITY-PLAN.md` moved to the
-  [archive](../../../project/archive/v2/CITY-PLAN.md).
+  [archive](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/CITY-PLAN.md).
 - `CITY-MEGABUILD.md` is a stub. The text is the
   [megabuild plan](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md).
 - The [cloud city post](../../reference/posts/2127102138211876910-cloud-city.md)
@@ -57,8 +57,8 @@ arrive at 250. North is uphill in the hill drawing.
 
 - [The current plan](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-21-opus-v2-for-real-PLAN.md).
   Its top section overrides everything older, including the rest of itself.
-- [The zone brief](../../../ZONE-DESCRIPTION.md),
-  [the glossary](../../../GLOSSARY.md),
+- [The zone brief](../../ZONE-DESCRIPTION.md),
+  [the glossary](../../GLOSSARY.md),
   [one mass, not nine slabs](../../adr/0001-one-mass-not-nine-slabs.md) and
   [realistic, not ink](../../adr/0002-realistic-look-not-ink.md).
 
@@ -72,13 +72,13 @@ arrive at 250. North is uphill in the hill drawing.
   wells and a table of links between every pair of height bands.
 - [The rules for a good district](../../v2/CITY-DESIGN.md).
 - [The walled-city look](../../v2/SQUARE-ONE.md): density, light, the reset.
-- [The master plan](../../../project/archive/v2/MASTER-PLAN.md): 31 districts.
-- [The sunny city](../../../project/archive/v2/CITY-PLAN.md) and
+- [The master plan](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/MASTER-PLAN.md): 31 districts.
+- [The sunny city](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/CITY-PLAN.md) and
   [its data](../../v2/city-plan.json).
 - [The stack plan](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md),
   [its drawings](../../v2/stack/) and
   [the later support pass](../../plans/NINE-DRAGON-CITY-SAGA/2026-12-21-codex-city-structure-PLAN.md).
-- [The first V2 plan and log](../../../project/archive/v2/V2-PLAN.md): the
+- [The first V2 plan and log](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/V2-PLAN.md): the
   movement numbers.
 
 **Lessons and measurements**
@@ -86,8 +86,8 @@ arrive at 250. North is uphill in the hill drawing.
 - [Why the generated maze failed](../../v2/CITY-LESSONS.md).
 - [Audit of all four built cities](../../../project/AUDIT-2026-12-21-SESSIONS.md).
 - [Engine report](../v2-for-real/engine.md): the air under today's streets.
-- [Review of the first version](../../../project/archive/v1/REVIEW-R1.md) and
-  [of the sunny city](../../../project/archive/v2/reviews/r1-first-slice.md).
+- [Review of the first version](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v1/REVIEW-R1.md) and
+  [of the sunny city](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/reviews/r1-first-slice.md).
 - [Recovery ledger](../../v2/astra/RECOVERY.md): the 764 faults in the first
   canyon draft, by kind.
 - [Visual research](../../v2/astra/VISUAL-RESEARCH.md): what to take from each
@@ -95,7 +95,7 @@ arrive at 250. North is uphill in the hill drawing.
 
 **Story that shapes the structure**
 
-- [What the Fort Holds](../../../project/archive/v2/STORY-PITCHES.md), pitch 3.
+- [What the Fort Holds](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/STORY-PITCHES.md), pitch 3.
 - [Three newer stories](../v2-for-real/story-pitches.md), one not yet chosen.
 - [How another game drops a district](../story/ff7-remake.md).
 

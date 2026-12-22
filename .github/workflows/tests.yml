@@ -6,7 +6,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'tools/**', 'tests/**', 'pages/**', 'story/**', 'voices/**', 'docs/plans/**', 'docs/research/v2-for-real/plan/**', 'docs/v2/**', 'project/*', '*.json', '*.ts', 'pnpm-lock.yaml', '.github/workflows/tests.yml']
+    paths: ['src/**', 'tools/**', 'tests/**', 'pages/**', 'story/**', 'docs/plans/**', 'docs/research/v2-for-real/plan/**', 'docs/v2/**', 'project/*', '*.json', '*.ts', 'pnpm-lock.yaml', '.github/workflows/tests.yml']
   workflow_dispatch:
 
 permissions:

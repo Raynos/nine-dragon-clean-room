@@ -1,6 +1,6 @@
 # Nine Dragon City
 
-**[Plans and progress](plans/README.md)** · [V2 master plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Next session](../NEXT.md)
+**[Plans and progress](plans/README.md)** · [V2 master plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Next session](NEXT.md)
 
 | Looking for | Open |
 | --- | --- |
@@ -14,8 +14,8 @@
 
 ## Design and art
 
-- [Zone brief](../ZONE-DESCRIPTION.md) · [Glossary](../GLOSSARY.md) · [Why the city is one mass](adr/0001-one-mass-not-nine-slabs.md) · [Why realism](adr/0002-realistic-look-not-ink.md)
-- [Street layout and crossings](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md) · [Original register of 31 districts](../project/archive/v2/MASTER-PLAN.md#3-the-city) · [Vertical city research](research/vertical-cities/README.md)
+- [Zone brief](ZONE-DESCRIPTION.md) · [Glossary](GLOSSARY.md) · [Why the city is one mass](adr/0001-one-mass-not-nine-slabs.md) · [Why realism](adr/0002-realistic-look-not-ink.md)
+- [Street layout and crossings](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md) · [Original register of 31 districts](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/MASTER-PLAN.md#3-the-city) · [Vertical city research](research/vertical-cities/README.md)
 - [Graphics Maxx](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-graphics-maxx-PLAN.md) · [Lighting](v2/astra/LIGHTING.md) · [Visual research](v2/astra/VISUAL-RESEARCH.md) · [Concept paintings](mockups/day/) · [Foundry art by location](v2/astra/FOUNDRY-INDEX.md)
 
 ## Playtesting and engineering
@@ -23,4 +23,4 @@
 - [Review checklist](v2/astra/REVIEW-MATRIX.md) · [Controls](v2/astra/CONTROLS.md) · [Navigation](v2/astra/NAVIGATION.md) · [Exploration](v2/astra/EXPLORATION.md) · [Combat](v2/astra/COMBAT.md) · [Progression](v2/astra/PROGRESSION.md) · [Audio](v2/astra/AUDIO.md)
 - [Phone startup](v2/astra/PHONE-STARTUP.md) · [Performance](v2/astra/PERFORMANCE.md) · [Physics](v2/astra/PHYSICS.md) · [Saves and restarts](v2/astra/STABILITY.md)
 
-[All current reports](v2/astra/) · [Archived plans, handoffs and reviews](../project/archive/README.md)
+[All current reports](v2/astra/) · [Archived plans, handoffs and reviews](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/README.md)

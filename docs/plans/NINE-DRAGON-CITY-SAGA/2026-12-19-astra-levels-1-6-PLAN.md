@@ -20,7 +20,7 @@
 | DD6 | Hold the 9:40 on the platform if the courier leaves during the fight | Done | `49c51524` · [carriage tests](../../../tests/chapter/carriage.test.ts) |
 | DD7 | Catch missed landings below the last street | Done | `56c69f98` · [recovery tests](../../../tests/chapter/recovery.test.ts) |
 | DD8 | Reboard in combat and verify normal service afterwards | Open | Leave during the platform fight, return to the cab and ride again after the quest. |
-| DD9 | Reproduce the held hand during attacks and aim changes | Open | [Input sequence to try](../../../NEXT.md#combat-lighting-and-character-art). Check both Hawk conversations, including skip and resume. |
+| DD9 | Reproduce the held hand during attacks and aim changes | Open | [Input sequence to try](../../NEXT.md#combat-lighting-and-character-art). Check both Hawk conversations, including skip and resume. |
 | DD10 | Judge Red Mask’s tells during the blackout | Open | [Operating theatre comparison](../../v2/astra/BUILD.md#after-the-player-review). Follow the footsteps and switch the light from the floor. |
 | DD11 | Time fresh story and optional runs with the dialogue playing | Open | [Both routes](../../v2/astra/REVIEW-MATRIX.md#the-two-progression-runs). Log interruptions, missed cues and the first wrong turn. |
 | DD12 | Complete the independent review and level-six playtest | Open | [Review procedure](../../v2/astra/REVIEW-MATRIX.md#how-to-collect-a-round) and the [production checklist](#production-checklist). |

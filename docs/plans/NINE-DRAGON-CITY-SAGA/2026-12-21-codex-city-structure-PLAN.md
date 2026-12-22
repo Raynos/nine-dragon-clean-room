@@ -2,7 +2,7 @@
 
 > **State:** in progress, 2026-12-21: The apartment survey now finds one connected mass and no unsupported cells. Walk the Bridge House return and the Taiping descent before calling the streets finished.
 
-21 December 2026 · [City master plan](2026-12-19-astra-city-megabuild-master-PLAN.md) · [Playable chapter](2026-12-19-astra-levels-1-6-PLAN.md) · [Next session](../../../NEXT.md) · [All plans](../README.md)
+21 December 2026 · [City master plan](2026-12-19-astra-city-megabuild-master-PLAN.md) · [Playable chapter](2026-12-19-astra-levels-1-6-PLAN.md) · [Next session](../../NEXT.md) · [All plans](../README.md)
 
 **The player should be able to look up from Dragon Vein and recognise what they stood on in Taiping.** Keep the crowded alleys, descending shops and short cuts. Give the high streets a lower address, put the station on a viaduct and let a shaft reveal a place someone can actually reach.
 

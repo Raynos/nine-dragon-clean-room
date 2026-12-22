@@ -2,7 +2,6 @@
 import { describe, expect, it } from 'vitest';
 import { expectedTier, tierMul } from '../../src/combat/balance';
 import { Rng } from '../../src/core/rng';
-import { against, card, effect, gridSheet, sorted } from '../../src/game/bag';
 import { asks, BASE_IDS, better, drop, GRADES, newGear, pictureOf, price, readGear, rework, roll, ROOM, slotOf, SLOTS, stow, titleOf, wear, worth, wornOf, type BaseId, type Gear, type Grade, type Item, type Rank } from '../../src/game/items';
 import { PICTURES } from '../../src/ui/icons';
 
@@ -49,14 +48,6 @@ describe('what it is worth', () => {
       expect(tierMul(t + w.blade) / tierMul(t)).toBeLessThan(1.2); expect(w.luck).toBeLessThan(0.1); expect(w.breath).toBeLessThan(7);
     }
   });
-  it('is said in numbers anybody can use, with how much better or worse', () => {
-    const gear = newGear(), fine = thing(gear, 'rail-jian', 1, 4), old = thing(gear, 'rail-jian', 0, 1), coat = thing(gear, 'post-coat', 2, 4);
-    gear.worn.blade = fine; gear.bag.push(old, coat);
-    expect(effect(fine, 4)).toMatch(/^\+[\d.]+% cut damage$/); expect(effect(coat, 4)).toMatch(/^\+\d+ health$/);
-    expect(effect(old, 4)).toBe('No help at your level');
-    expect(against(old, gear, 4)).toContain('▼'); expect(against(coat, gear, 4)).toContain('▲'); expect(against(fine, gear, 4)).toContain('Worn');
-    expect(card(coat, gear, 4)).toContain('Master post coat');
-  });
   it('has a picture for every thing there is', () => {
     const gear = newGear();
     for (const b of BASE_IDS) expect(PICTURES[pictureOf(thing(gear, b, 0, 1))], b).toBeTruthy();
@@ -77,13 +68,6 @@ describe('the bag', () => {
     for (let i = 0; i < ROOM; i++) expect(stow(gear, roll(rng, gear, 2))).toBe(true);
     expect(stow(gear, thing(gear, 'post-coat', 2, 2))).toBe(false);
     expect(gear.bag).toHaveLength(ROOM); expect(gear.parts).toBe(3);
-  });
-  it('shows what is better first, in as many cells as there is room', () => {
-    const gear = newGear();
-    gear.worn.blade = thing(gear, 'rail-jian', 2, 4);
-    gear.bag.push(thing(gear, 'carp-jian', 1, 4), thing(gear, 'reed-hat', 0, 1), thing(gear, 'carp-jian', 3, 4));
-    expect(sorted(gear, 4).map((i) => better(i, gear, 4) > 0)).toEqual([true, true, false]);
-    expect(gridSheet(gear, 4, null).match(/class="thing"/g)).toHaveLength(ROOM);
   });
 });
 

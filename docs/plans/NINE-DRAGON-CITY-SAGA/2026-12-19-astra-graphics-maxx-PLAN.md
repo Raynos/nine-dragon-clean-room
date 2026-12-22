@@ -12,7 +12,7 @@
 
 | Row | Work | State | Evidence or next check |
 | --- | --- | --- | --- |
-| GX1 | Record the desktop and phone lighting baseline | Done | [Matched daylight views](../../v2/astra/LIGHTING.md) and [camera replay](../../../tools/capture/turns.mjs) |
+| GX1 | Record the desktop and phone lighting baseline | Done | [Matched daylight views](../../v2/astra/LIGHTING.md) and [camera replay](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tools/capture/turns.mjs) |
 | GX2 | Bring the street lighting into the playable districts | Done | [Placed lights](../../../src/look/placed.ts) and [trade counters](../../v2/astra/LIGHTING.md) |
 | GX3 | Rebuild the first-person bow, Hawk’s armour and the theatre blackout | Done | [Before and after](../../v2/astra/BUILD.md#after-the-player-review) · `9fb48375`, `c3f95559` |
 | GX4 | Measure loading, shader stalls and memory on the phone tier | Done | [Simulator traces](../../v2/astra/PHONE-STARTUP.md) and [renderer measurements](../../v2/astra/PERFORMANCE.md) |
@@ -23,13 +23,13 @@
 
 ## Read the existing frame before spending more
 
-![Desktop, target and phone tier](../../../project/archive/v2/shots/look/canyon-pair-2.jpg)
+![Desktop, target and phone tier](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/shots/look/canyon-pair-2.jpg)
 
 The [target](../../mockups/day/canyon-half-sun.jpg) has weight overhead, bright openings into working rooms and moving subjects at several depths. The stand reads as a corridor of closed fronts. It already has fourteen bay types, eight decks and far buildings. The first three crossings project near 88% of portrait width. Day haze can replace much of the far wall with sky colour. The stand has no normal collision course and the game uses another lighting path. Adding another wall kit without solving these problems would be an expensive repeat.
 
 | Evidence | What it tells us |
 |---|---|
-| [Pair one](../../../project/archive/v2/shots/look/canyon-pair-1.jpg) to pair two | Desktop draws fell from 198 to 133. Phone tier fell from 143 to 94. Preserve the mirror savings. A less expensive empty stand still needs population and a reverse route. |
+| [Pair one](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/shots/look/canyon-pair-1.jpg) to pair two | Desktop draws fell from 198 to 133. Phone tier fell from 143 to 94. Preserve the mirror savings. A less expensive empty stand still needs population and a reverse route. |
 | Pair two, desktop 420k triangles, phone tier 270k | Both have nominal geometry room. The overlay averages near 28 fps cannot establish device cost. Profile the passes under a known load. |
 | Mean grey 39.4% and 40.2%, dark share 17% and 17.3% | The target reads 36.2% and 11.8%. Recover shaded subjects locally. Global exposure would push the day further from the target. |
 | Round 22, prior city | 945k phone triangles in West Market despite modest draw count. Check adjacent floors and mirror visibility before adding a crowd. |

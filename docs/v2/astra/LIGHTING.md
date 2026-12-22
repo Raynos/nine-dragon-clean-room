@@ -15,7 +15,7 @@ Top to bottom, compare the steam by the Market sign, the edge of the Ward unifor
 | 1440 × 900 WebGPU | 347 → 563 / 600 | 240 → 377 / 400 | 166 → 374 / 600 | 37.44% | 9.40% |
 | 402 × 874 WebGL2 phone tier | 331 → 520 / 600 | 240 → 351 / 400 | 162 → 331 / 600 | 37.29% | 9.48% |
 
-[Grey](../../../tools/capture/grey.mjs) checks both mean grey of 31–42% and 3–15% of pixels below 15% grey. The tighter count uses 32–39% and 5–12%. Of the 80 portrait misses, 43 have too much shadow and 37 too little. All 600 portrait means fell within range. Play on a physical phone still needs a separate check. A picture of a wall can pass this test.
+[Grey](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tools/capture/grey.mjs) checks both mean grey of 31–42% and 3–15% of pixels below 15% grey. The tighter count uses 32–39% and 5–12%. Of the 80 portrait misses, 43 have too much shadow and 37 too little. All 600 portrait means fell within range. Play on a physical phone still needs a separate check. A picture of a wall can pass this test.
 
 **Reproduce.** Freeze the same game around `ae4f3e95`. Swap only `src/look/{meter,post}.ts` between the first meter (`b04a0f48`) and this version. In each tier use one reference file for both passes. Record 16 sites per district and four on the train. At each site inspect four bearings, up and down. For portrait add `--tier=phone --gl=1` to all captures and change the settle count to 28. The local evidence folder `04-light` holds the originals, the two reference lists, intermediate meters and complete JSON reports.
 

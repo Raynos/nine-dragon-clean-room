@@ -13,8 +13,8 @@ can pass the final review.
 
 ## What to fix first
 
-Scores are from [V1 R1, 344f9b5](../../../project/archive/v1/REVIEW-R1.md) and
-[the earlier V2 slice, 3af762f](../../../project/archive/v2/reviews/r1-first-slice.md), in that order.
+Scores are from [V1 R1, 344f9b5](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v1/REVIEW-R1.md) and
+[the earlier V2 slice, 3af762f](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/reviews/r1-first-slice.md), in that order.
 The first was a merged review of a longer game. The second was one reviewer,
 muted, with quests 3–8 partly played by bot. Compare failure modes across the
 two builds. The scores do not measure progress on the replacement city.
@@ -203,10 +203,10 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 [Prompts and district navigation](NAVIGATION.md) records the Square, work boards, higher and lower routes, and discovery checks.
 
-[Handoff](../../../project/archive/v2/HANDOFF.md), [Square One](../SQUARE-ONE.md) and
+[Handoff](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat
-and layout checks. [Slice 1 §§2–3](../../../project/archive/v2/SLICE-1-PLAN.md) supplies the score,
+and layout checks. [Slice 1 §§2–3](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/SLICE-1-PLAN.md) supplies the score,
 two rounds and the tighter speed and recovery targets. Use the current
 story and streets when those older checks mention retired quests.
 
@@ -251,7 +251,7 @@ checks attacks and telegraphs. Match its timings against visible warnings
 in the actual overlapping encounters. The [thumb tests](../../../tests/thumbs.test.ts)
 measure hit areas and synthetic fingers. Add final combat states and play
 on the device. The [brightness tool](../../../tools/paint/brightness.py)
-needs the whole sample, including bad angles. The [bench](../../../tools/bench/run.mjs)
+needs the whole sample, including bad angles. The [bench](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/tools/bench/run.mjs)
 forces mobile touch and muted Chrome. It records browser animation callback
 gaps. A wider window there cannot establish desktop controls, rendered
 phone frames or audio quality.

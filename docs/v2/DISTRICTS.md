@@ -1,11 +1,11 @@
 # Nine Dragon City V2: Districts and foe families
 
 **Use this draft for ideas, foes and people.** See the [city plan](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)
-for the current scope, the [original district register](../../project/archive/v2/MASTER-PLAN.md#3-the-city)
+for the current scope, the [original district register](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/MASTER-PLAN.md#3-the-city)
 for all 31 names and [Levels 1–6](../plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-levels-1-6-PLAN.md) for the story.
 
 
-A draft for Jake to prune ([development log, section 8](../../project/archive/v2/V2-PLAN.md#8-open-decisions-for-jake), items 1 and 2). Written
+A draft for Jake to prune ([development log, section 8](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/v2/V2-PLAN.md#8-open-decisions-for-jake), items 1 and 2). Written
 2026-12-18. Terms follow `GLOSSARY.md`: "Level" is only a hero's or a
 foe's rank. Anything that bends the brief is marked (stretch). Names of
 people reuse V1's cast where one fits.

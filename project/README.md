@@ -1,6 +1,6 @@
 # Nine Dragon City · Project status
 
-**[V2 master plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** · [Plans and progress](../docs/plans/README.md) · [Next session](../NEXT.md) · [Documentation](../docs/README.md) · [Archive](archive/README.md)
+**[V2 master plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** · [Plans and progress](../docs/plans/README.md) · [Next session](../docs/NEXT.md) · [Documentation](../docs/README.md) · [Archive](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/README.md)
 
 Updated 21 December 2026 UTC after the first player review. **Keep working on the six playable districts.** The chapter can be played through. The city, fights, camera and rendering still need work before expanding to levels 7–20.
 
@@ -16,7 +16,7 @@ Updated 21 December 2026 UTC after the first player review. **Keep working on th
 | Model choices and replacements | [Foundry](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-20-codex-foundry-PLAN.md) and [catalog](../docs/v2/astra/FOUNDRY-INDEX.md) | **Active.** Check [runtime selection](../tools/foundry/selection.json) before assuming a model is in the game. |
 | Routes, vertical clearances, points and platforms | [Street layout](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-opus-stack-PLAN.md) and [data](../docs/v2/stack-plan.data.mjs) | **Built, being revised.** Adjacent routes need to look plausible from above, below and across the city. |
 | Test evidence | [Build](../docs/v2/astra/BUILD.md) and [review matrix](../docs/v2/astra/REVIEW-MATRIX.md) | **Evidence.** Results apply to the build, route and device tested. |
-| Current work and checks to repeat | [NEXT.md](../NEXT.md) | **Live queue.** Start with the city. |
+| Current work and checks to repeat | [NEXT.md](../docs/NEXT.md) | **Live queue.** Start with the city. |
 
 ## Decisions from the playtest
 
@@ -35,4 +35,4 @@ Updated 21 December 2026 UTC after the first player review. **Keep working on th
 
 ## How to keep the tree readable
 
-The [structure audit](STRUCTURE-AUDIT.md) records the old layout and reasons for retiring it. Keep project decisions here, work rows and their evidence links in [the plans](../docs/plans/README.md), and the next session’s starting point in [NEXT.md](../NEXT.md). Design references and measured results live in [docs/](../docs/README.md). Move superseded documents and dated captures into [archive/](archive/README.md). Check live links and build inputs before moving data files.
+The [structure audit](STRUCTURE-AUDIT.md) records the old layout and reasons for retiring it. Keep project decisions here, work rows and their evidence links in [the plans](../docs/plans/README.md), and the next session’s starting point in [NEXT.md](../docs/NEXT.md). Design references and measured results live in [docs/](../docs/README.md). Move superseded documents and dated captures into [archive/](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/README.md). Check live links and build inputs before moving data files.

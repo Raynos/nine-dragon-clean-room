@@ -5,8 +5,8 @@ import { existsSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 const TOUCHES = /\.(?:ts|tsx|mts)$|(?:^|\/)(?:tsconfig[^/]*|package)\.json$|^(?:src|tests|tools|pages|story|districts)\/.*\.json$/;
-// Pictures, films and voices have no types, and they are most of the repository.
-const HEAVY = ['docs/mockups', 'docs/research', 'project/archive', 'voices', 'site', 'sites'];
+// Pictures and films have no types, and they are most of the repository.
+const HEAVY = ['docs/mockups', 'docs/research'];
 
 function mistakes(folder, root) {
   const packages = join(root, 'node_modules');

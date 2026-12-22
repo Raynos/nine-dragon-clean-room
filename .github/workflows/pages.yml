@@ -1,5 +1,5 @@
 # Publish to GitHub Pages on every push to main that changes the site.
-# The old game comes from the tag dead-drop, the new one (next/) from this commit: tools/site.mjs.
+# The front page is the game, from this commit. The old game comes from the tag dead-drop: tools/site.mjs.
 name: Deploy to GitHub Pages
 
 on:
@@ -8,21 +8,12 @@ on:
     paths:
       - 'src/**'
       - 'tools/**'
-      - 'voices/**'
-      - 'site/**'
-      - 'public/**'
-      - 'index.html'
       - 'pages/**'
       - 'story/**'
       - 'project/looks/**'
       - 'vite.pages.config.ts'
       - 'vite.config.ts'
       - 'tsconfig.json'
-      - 'docs/v2/stack-plan.*.mjs'
-      - 'docs/v2/stack/geometry.json'
-      - 'docs/v2/city-plan.json'
-      - 'docs/v2/astra/photos/**'
-      - 'docs/mockups/day/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/pages.yml'
