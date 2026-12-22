@@ -1502,11 +1502,21 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 |---|---|---|
 | cross E.1 | 88% of its strength used | skeleton's storm, 7cd7c9ff |
 | the Drum | 85% used, New Tower on it | skeleton's storm, 8af15939 |
+| the high bridges | the cliff under their feet has to hold | bridges, 2281d159 |
+| | together at 0.13 to 0.35 MPa; no bolts | |
+| high bridge W | 87% on top of its landing, small blocks | bridges, 2281d159 |
+| gauge E-102 | 84% in its span, 89% in its landing, | bridges |
+| | 82% in the bracket on the Gauge | |
+| the great arch | falls at a little over 1.5 times all loads | bridges, d6a7da11 |
+| the start block | 85% used | skeleton, 70436653 |
+| the west gate | 82% used | skeleton, 70436653 |
 | whole city | 9 pins hold like clamps | pins.py, 910b377b |
 | whole city | 7 feet stood over an edge | edges.py, 910b377b |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
-whether they are gone. The list isn't complete: parts whose owners sent no figure are missing.
+whether they are gone. Each part was tested
+by its owner apart from the whole city. The list isn't complete: parts whose owners sent
+no figure are missing.
 
 ## How the whole city will be tested
 
