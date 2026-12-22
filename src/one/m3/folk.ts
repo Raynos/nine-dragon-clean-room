@@ -166,7 +166,7 @@ export function street(game: Game): Promise<Street> {
       tick(dt) { clock += dt; const h = game.hero.pos, him = { x: h.x, y: h.y + 1.4, z: h.z }; for (const [i, p] of all.entries()) { const near = Math.hypot(h.x - p.pos.x, h.z - p.pos.z) < 5, to = ROW[i]!.to; p.look = near || hash2(i, 5) < 0.3 ? him : to ? { x: to.x, y: groundAt(down(to.z)) + 1.5, z: down(to.z) } : { x: 0, y: low ? 4 : 1.2, z: 0.6 }; } },
       draw(dt) { mirrored.value = -1e6; SHOPS.much.value = 0; SKY.much.value = 0.4; view.draw(dt, clock, game.camera.position, away ? [] : more ? [...seen(), ...more()] : seen(), null); },
       nearest() { if (away) return null; const h = game.hero.pos; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - h.x, p.pos.y - h.y, p.pos.z - h.z)); return d; },
-      stop() { game.scene.remove(view.group); game.extras.delete(it); streets.delete(game.scene); shares(game.scene, null); },
+      stop() { view.stop(); game.extras.delete(it); streets.delete(game.scene); shares(game.scene, null); },
     };
     shares(game.scene, { joins(m) { more = m; } });
     game.extras.add(it); return it;
