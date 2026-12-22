@@ -20,26 +20,27 @@ import pageUrl from './market.webp';
 type N = any;
 export type PropName = keyof typeof list.props;
 interface Level { corners: number; triangles: number; v: number[]; i: number[] }
-export interface PropFacts { /** metres: wide, high, deep */ size: number[]; wall: boolean; /** 'own' is what it wears if nothing is said */ paints: string[]; reach: number; steps: number[]; /** across the street, at hand */ near: Level[] }
+export interface PropFacts { /** metres: wide, high, deep */ size: number[]; wall: boolean; /** 'own' is what it wears if nothing is said */ paints: string[]; reach: number; steps: number[]; /** from far off, in between if it has that, at hand */ near: Level[] }
 export const PROPS = list.props as unknown as Readonly<Record<PropName, PropFacts>>;
 export const PROP_NAMES = Object.keys(PROPS) as PropName[];
 
 export interface PutProp {
-  /** 2 (if left out) within 6 m of the lens, 1 from there to about 25 m. There is no form for farther off yet: leave it out there */ near?: 1 | 2;
+  /** 2 (if left out): at hand. 0: from about 25 m, flat pictures of its sides (nearer than 20 m you see the change). 1: between them, for the few big things that have it; the others then wear 2 */ near?: 0 | 1 | 2;
   /** another of its paints; a name it does not have is an error */ paint?: string;
   /** how dirty, 0 to 1: .5 if left out */ dirt?: number;
 }
 /** what is laid out for one fineness of one prop: read once, then copied as often as it stands somewhere */
 interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; index: Uint32Array }
 
-export class Props {
+/** the props of one list */
+export class Props<K extends string = PropName> {
   private readonly read = new Map<string, Read>();
   private paint: THREE.MeshStandardNodeMaterial | null = null;
-  constructor(private readonly bytes: Uint8Array, private readonly page: THREE.Texture) {}
+  constructor(private readonly facts: Readonly<Record<K, PropFacts>>, private readonly bytes: Uint8Array, private readonly page: THREE.Texture) {}
 
   /** Draws a prop into `g`. Returns its triangles */
-  put(g: Green, name: PropName, o: PutProp = {}): number {
-    const p = PROPS[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
+  put(g: Green, name: K, o: PutProp = {}): number {
+    const p = this.facts[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
     const n = q.mat.length; let first = 0;
     for (let i = 0; i < n; i++) {
       const a = i * 3, b = i * 2, id = g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + way * p.steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, 0], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, 0, 0);
@@ -52,9 +53,9 @@ export class Props {
   mesh(g: Green): THREE.Mesh { const m = new THREE.Mesh(g.build(), this.material()); m.name = 'props of the catalogue'; m.castShadow = m.receiveShadow = true; return m; }
   material(): THREE.MeshStandardNodeMaterial { return this.paint ??= propsMaterial(this.page); }
 
-  private level(name: PropName, near: 1 | 2): Read {
+  private level(name: K, near: 0 | 1 | 2): Read {
     const key = `${name} ${near}`, had = this.read.get(key); if (had) return had;
-    const p = PROPS[name], { corners: n, triangles, v, i } = p.near[near - 1]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
+    const p = this.facts[name], { corners: n, triangles, v, i } = p.near[near === 2 ? p.near.length - 1 : Math.min(near, p.near.length - 1)]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
     MeshoptDecoder.decodeVertexBuffer(raw, n, 20, this.bytes.subarray(v[0]!, v[0]! + v[1]!)); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer), index.length, 4, this.bytes.subarray(i[0]!, i[0]! + i[1]!));
     const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), index };
     for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k; r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; }
@@ -62,13 +63,14 @@ export class Props {
   }
 }
 
-let opened: Promise<Props> | null = null;
-/** Fetches the shapes and the page, once however often it is asked */
-export function openProps(): Promise<Props> {
-  return opened ??= Promise.all([fetch(binUrl).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }), new THREE.TextureLoader().loadAsync(pageUrl), MeshoptDecoder.ready]).then(([bytes, page]) => {
-    page.colorSpace = THREE.SRGBColorSpace; page.flipY = false; page.anisotropy = 4; page.name = 'props of the catalogue'; page.needsUpdate = true; return new Props(new Uint8Array(bytes), page);
+/** How a list is opened: its shapes and its page are fetched once, however often it is asked for */
+export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, bin: string, pageAt: string): () => Promise<Props<K>> {
+  let opened: Promise<Props<K>> | null = null;
+  return () => opened ??= Promise.all([fetch(bin).then((r) => { if (!r.ok) throw new Error(`props: ${r.status}`); return r.arrayBuffer(); }), new THREE.TextureLoader().loadAsync(pageAt), MeshoptDecoder.ready]).then(([bytes, page]) => {
+    page.colorSpace = THREE.SRGBColorSpace; page.flipY = false; page.anisotropy = 4; page.name = 'props of the catalogue'; page.needsUpdate = true; return new Props(facts, new Uint8Array(bytes), page);
   }).catch((e: Error) => { opened = null; throw e; });
 }
+export const openProps = opener(PROPS, binUrl, pageUrl);
 
 /** They come new from the painter. Here the market gets at them: grime in the corners and along the foot, rubbed edges, a wet film on top */
 export function propsMaterial(page: THREE.Texture): THREE.MeshStandardNodeMaterial {

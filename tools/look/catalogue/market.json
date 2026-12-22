@@ -1,19 +1,26 @@
-{ "page": 2048, "props": [
-  {"name": "dumpling-stall", "pack": "ultra-west-market-eight-folds", "file": "models__eight-folds-stall-mid.glb", "labels": "models__eight-folds-stall-near.glb", "mosts": {"menu": 256}},
-  {"name": "ice-counter", "pack": "ultra-pearl-current-ice-counter-v2", "file": "models__west-market.ice-tray-counter-mid.glb", "most": 512, "mosts": {"mackerel|pomfret": 256, "finAtlas": 128}},
-  {"name": "tea-cart", "pack": "ultra-jade-kettle-covered-tea-pushcart-v2", "file": "models__jade-kettle-cart.mid.glb", "labels": "models__jade-kettle-cart.near.glb", "paints": [{"name": "cream", "turn": [{"from": [120, 200], "to": 42, "sat": 0.4, "val": 2.6}]}, {"name": "red", "turn": [{"from": [120, 200], "to": 4, "sat": 1.25, "val": 1.35}]}], "most": 384},
-  {"name": "noodle-cart", "pack": "ultra-dragon-lane-vendor-cart-v2", "file": "models__dragon-lane-vendor-cart-mid.glb", "turn": [{"from": [120, 215], "to": 5, "sat": 1.3, "val": 1.7}], "paints": [{"name": "steel", "turn": [{"from": [0, 12], "to": 200, "sat": 0.12, "val": 1.3}]}]},
-  {"name": "stool", "pack": "ultra-persimmon-yard-stool-v2", "file": "models__street-clutter.plastic-stool-mid.glb", "triangles": [900, 400], "most": 256, "paints": [{"name": "blue", "turn": [{"from": [0, 25], "to": 212, "sat": 1.1, "val": 0.85}]}, {"name": "green", "turn": [{"from": [0, 25], "to": 150, "sat": 0.9, "val": 0.8}]}]},
-  {"name": "folding-chair", "pack": "ultra-night-heron-folding-chair-v2", "file": "models__street-clutter.folding-street-chair-mid.glb", "triangles": [1800, 700], "most": 384},
-  {"name": "scale", "pack": "ultra-golden-ear-counter-scale-v2", "file": "models__golden-ear-counter-scale.mid.glb", "labels": "models__golden-ear-counter-scale.near.glb", "triangles": [1800, 600], "most": 256, "paints": [{"name": "red", "turn": [{"from": [100, 200], "to": 4, "sat": 1.2, "val": 1.5}]}]},
-  {"name": "round-scale", "pack": "ultra-west-market-weighing-scale-v2", "file": "models__weighing-scale-mid.glb", "triangles": [1500, 600], "drop": ["protective face"], "most": 256, "turn": [{"from": [100, 200], "to": 40, "sat": 0.5, "val": 2.4}]},
-  {"name": "bin", "pack": "ultra-harbor-reclaim-echelon-service-alley-bin", "file": "models__harbor-reclaim-mid.glb", "triangles": [2000, 800], "most": 256, "turn": [{"from": [170, 250], "to": 205, "sat": 0.2, "val": 1.35}]},
-  {"name": "payphone", "pack": "ultra-taiping-willow-street-payphone-v2", "file": "models__taiping-willow-street-payphone-mid.glb", "labels": "models__taiping-willow-street-payphone-near.glb", "wall": true, "triangles": [3500, 1000], "turn": [{"from": [170, 250], "to": 4, "sat": 1.2, "val": 1.5}], "most": 256},
-  {"name": "steamer-shelf", "pack": "ultra-steam-lane-bamboo-morn-steamer-shelf-v2", "file": "models__bamboo-morn-steamer-shelf.far.glb", "triangles": [4000, 1200]},
-  {"name": "steamer", "pack": "ultra-cloud-braid-steamer-v2", "file": "models__cloud-braid-mid.glb", "triangles": [1800, 600], "most": 256},
-  {"name": "soup-boiler", "pack": "ultra-red-crown-noodle-boiler-v2", "file": "models__red-crown-noodle-boiler.mid.glb", "labels": "models__red-crown-noodle-boiler.near.glb", "triangles": [2000, 700], "most": 256},
-  {"name": "sugar-fruit", "pack": "west-market-red-sugar-lantern-07-original", "file": "models__red-sugar-lantern-07-mid.glb", "triangles": [2800, 900], "most": 256},
-  {"name": "carrots", "pack": "ultra-first-light-carrot-v2", "file": "models__markets-food.carrot-crate-mid.glb", "triangles": [2400, 800], "most": 384},
-  {"name": "pears", "pack": "ultra-golden-dew-pears-v2", "file": "models__golden-dew-nashi-mid.glb", "triangles": [3000, 900], "most": 384},
-  {"name": "fish-sign", "pack": "ultra-copper-carp-fish-shop-blade-v2", "file": "models__copper-carp.mid.glb", "labels": "models__copper-carp.near.glb", "wall": true, "triangles": [3500, 1100]}
-] }
+{
+  "page": 2048,
+  "props": [
+    {"name": "dumpling-stall", "pack": "ultra-west-market-eight-folds", "file": "models__eight-folds-stall-mid.glb", "labels": "models__eight-folds-stall-near.glb", "mosts": {"menu": 256}},
+    {"name": "ice-counter", "pack": "ultra-pearl-current-ice-counter-v2", "file": "models__west-market.ice-tray-counter-mid.glb", "most": 512, "mosts": {"mackerel|pomfret": 256, "finAtlas": 128}},
+    {"name": "tea-cart", "pack": "ultra-jade-kettle-covered-tea-pushcart-v2", "file": "models__jade-kettle-cart.mid.glb", "labels": "models__jade-kettle-cart.near.glb", "paints": [{"name": "cream", "turn": [{"from": [120, 200], "to": 42, "sat": 0.4, "val": 2.6}]}, {"name": "red", "turn": [{"from": [120, 200], "to": 4, "sat": 1.25, "val": 1.35}]}], "most": 384},
+    {"name": "noodle-cart", "pack": "ultra-dragon-lane-vendor-cart-v2", "file": "models__dragon-lane-vendor-cart-mid.glb", "turn": [{"from": [120, 215], "to": 5, "sat": 1.3, "val": 1.7}], "paints": [{"name": "steel", "turn": [{"from": [0, 12], "to": 200, "sat": 0.12, "val": 1.3}]}]},
+    {"name": "stool", "pack": "ultra-persimmon-yard-stool-v2", "file": "models__street-clutter.plastic-stool-mid.glb", "triangles": [900], "most": 256, "paints": [{"name": "blue", "turn": [{"from": [0, 25], "to": 212, "sat": 1.1, "val": 0.85}]}, {"name": "green", "turn": [{"from": [0, 25], "to": 150, "sat": 0.9, "val": 0.8}]}]},
+    {"name": "folding-chair", "pack": "ultra-night-heron-folding-chair-v2", "file": "models__street-clutter.folding-street-chair-mid.glb", "triangles": [2000], "most": 384},
+    {"name": "scale", "pack": "ultra-golden-ear-counter-scale-v2", "file": "models__golden-ear-counter-scale.mid.glb", "labels": "models__golden-ear-counter-scale.near.glb", "triangles": [1800], "most": 256, "paints": [{"name": "red", "turn": [{"from": [100, 200], "to": 4, "sat": 1.2, "val": 1.5}]}]},
+    {"name": "round-scale", "pack": "ultra-west-market-weighing-scale-v2", "file": "models__weighing-scale-mid.glb", "triangles": [1500], "drop": ["protective face"], "most": 256, "turn": [{"from": [100, 200], "to": 40, "sat": 0.5, "val": 2.4}]},
+    {"name": "bin", "pack": "ultra-harbor-reclaim-echelon-service-alley-bin", "file": "models__harbor-reclaim-mid.glb", "triangles": [2000], "most": 256, "turn": [{"from": [170, 250], "to": 205, "sat": 0.2, "val": 1.35}]},
+    {"name": "payphone", "pack": "ultra-taiping-willow-street-payphone-v2", "file": "models__taiping-willow-street-payphone-mid.glb", "labels": "models__taiping-willow-street-payphone-near.glb", "wall": true, "triangles": [3500], "turn": [{"from": [170, 250], "to": 4, "sat": 1.2, "val": 1.5}], "most": 256},
+    {"name": "steamer-shelf", "pack": "ultra-steam-lane-bamboo-morn-steamer-shelf-v2", "file": "models__bamboo-morn-steamer-shelf.far.glb", "triangles": [4000]},
+    {"name": "steamer", "pack": "ultra-cloud-braid-steamer-v2", "file": "models__cloud-braid-mid.glb", "triangles": [1800], "most": 256},
+    {"name": "soup-boiler", "pack": "ultra-red-crown-noodle-boiler-v2", "file": "models__red-crown-noodle-boiler.mid.glb", "labels": "models__red-crown-noodle-boiler.near.glb", "triangles": [2000], "most": 256},
+    {"name": "sugar-fruit", "pack": "west-market-red-sugar-lantern-07-original", "file": "models__red-sugar-lantern-07-mid.glb", "triangles": [2800], "most": 256},
+    {"name": "carrots", "pack": "ultra-first-light-carrot-v2", "file": "models__markets-food.carrot-crate-mid.glb", "triangles": [2400], "most": 384},
+    {"name": "pears", "pack": "ultra-golden-dew-pears-v2", "file": "models__golden-dew-nashi-mid.glb", "triangles": [3000], "most": 384},
+    {"name": "fish-sign", "pack": "ultra-copper-carp-fish-shop-blade-v2", "file": "models__copper-carp.mid.glb", "labels": "models__copper-carp.near.glb", "wall": true, "triangles": [3500]},
+    {"name": "pak-choi", "pack": "ultra-jade-quay-pakchoi-v2", "file": "models__markets-food.leafy-greens-display.mid.glb", "triangles": [2000], "most": 384},
+    {"name": "napa", "pack": "ultra-jade-heart-napa-v2", "file": "runtime__jade-heart-far.glb", "triangles": [1000], "most": 192},
+    {"name": "bok-choy", "pack": "ultra-jade-spoon-bok-choy-v2", "file": "models__jade-spoon-bok-choy-far.glb", "triangles": [900], "drop": ["water beads"], "most": 128},
+    {"name": "herbs", "pack": "ultra-three-fragrances-herb-v2", "file": "models__markets-food.basket-of-herbs-far.glb", "triangles": [2000], "most": 256}
+  ]
+}

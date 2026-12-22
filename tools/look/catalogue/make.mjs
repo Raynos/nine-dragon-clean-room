@@ -1,8 +1,9 @@
 // Turns props of the art catalogue (branch origin/art) into our own small form: every prop of a list on one picture page, its shape in
-// two finenesses, its shine, wear and shade in the corners. A whole list is then one material, and one draw where it stands still.
+// at hand and once drawn flat for far off (far.mjs), its shine, wear and shade in the corners. A whole list is then one material, and one draw where it stands still.
 //
 //   node tools/look/catalogue/make.mjs tools/look/catalogue/market.json <folder with one unpacked folder a pack>
 //
+// (a third folder, if you give one, takes what is written, to try something out)
 // writes src/look/catalogue/<list>.json (what there is), .bin (shapes) and .webp (the page). The models themselves stay outside.
 // A corner is 20 bytes before packing: place 3 x 2, material, roughness, normal 3, openness, picture 2 x 2, metal, edge, 2 spare.
 import { execFileSync } from 'node:child_process';
@@ -10,8 +11,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import { farOff, lost } from './far.mjs';
 
-const [listFile, from] = process.argv.slice(2), list = JSON.parse(fs.readFileSync(listFile, 'utf8')), name = path.basename(listFile, '.json'), here = import.meta.dirname, to = path.resolve(here, '../../../src/look/catalogue');
+const [listFile, from, elsewhere] = process.argv.slice(2).filter((q) => q !== '-v'), list = JSON.parse(fs.readFileSync(listFile, 'utf8')), name = path.basename(listFile, '.json'), here = import.meta.dirname, to = elsewhere ?? path.resolve(here, '../../../src/look/catalogue');
 await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'catalogue-')), PAGE = list.page ?? 2048, PAD = 4;
 const lin = (v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, srgb = (v) => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -59,18 +61,16 @@ for (const o of list.props) {
   // where two materials meet, neither may be pulled into the other
   const same = MeshoptSimplifier.generatePositionRemap(pos, 3), first = new Map(), mixed = new Set(); M.forEach((m, k) => { const r = same[k]; if (!first.has(r)) first.set(r, m); else if (first.get(r) !== m) mixed.add(r); });
   const guard = Uint8Array.from(M, (_, k) => mixed.has(same[k]) ? 2 : 0);
-  const levels = (o.triangles ?? [4000, 1200]).map((want, level) => {
+  const gone = [], levels = (o.triangles ?? [4000]).map((want, level) => {
     const all = Uint32Array.from(I); let ix = all, off = 0;
-    // first only what stays whole, then across hard edges too, never across two materials. No piece is ever dropped: legs and rails went
-    // that way. What still has too many triangles keeps them. (300 for the far distance came out as rags: those need a drawing of their own)
+    // The simplifier does not notice that a leg is gone or a wall has a hole. So each form is looked at from four sides beside the
+    // original (`lost`), and gets more triangles until it holds. A form in between, for big things only, is a second number in `triangles`
     if (I.length / 3 > want) {
-      const most = [.02, .05][level], w = [.25, .25, .25, .15, .15].map((v) => v * (level ? .4 : 1)); let best = null;
-      for (const [flags, err] of [[[], most], [['Permissive'], most], [['Permissive'], most * 2]]) {
-        const [q, e] = MeshoptSimplifier.simplifyWithAttributes(all, pos, 3, att, 5, w, guard, want * 3, err, flags);
-        if (!best || q.length < best[0].length) best = [q, e];
-        if (q.length <= want * 3.3) break;
-      }
-      ix = best[0]; off = best[1] * MeshoptSimplifier.getScale(pos, 3);
+      const w = [.25, .25, .25, .15, .15].map((v) => v * (level ? .4 : 1)), most = [.02, .03][level]; let best = null;
+      for (const more of [1, 1.35, 1.8]) { for (const flags of [[], ['Permissive']]) for (const err of [.03, .1]) {
+        const [q, e] = MeshoptSimplifier.simplifyWithAttributes(all, pos, 3, att, 5, w, guard, Math.round(want * more) * 3, err, flags); if (q.length > want * more * 3.3) continue;
+        const bad = lost(P, all, q, [size[0], size[1], size[2]], [.018, .025][level]); if (!best || bad < best.bad) best = { q, e, bad }; } if (best && best.bad < most) break; }
+      if (best) { ix = best.q; off = best.e * MeshoptSimplifier.getScale(pos, 3); gone.push(best.bad); }
     }
     // corners again, each with its place on the page: a surface that repeats is cut where its picture begins anew
     const seen = new Map(), V = [], out = [];
@@ -87,8 +87,12 @@ for (const o of list.props) {
       for (let e = 0; e < 3; e++) bytes.writeInt16LE(Math.round(clamp(p[e] * scale, -32767, 32767)), b + e * 2); bytes[b + 6] = M[q]; bytes[b + 7] = Math.round(clamp(m.rough * mr[1]) * 255); for (let e = 0; e < 3; e++) bytes.writeInt8(Math.round(n[e] * 127), b + 8 + e); bytes[b + 11] = Math.round(free * 255); V[i].at = [clamp(uv[0]), clamp(uv[1]), m.tile, b]; bytes[b + 16] = Math.round(clamp(m.metal * mr[2]) * 255); bytes[b + 17] = Math.round(clamp((stands - .25) / .3) * 255); });
     return { bytes, V, out: Uint32Array.from(out), off };
   });
+  // from far off: flat pictures of its sides, each with a tile of its own. The foot is darker than the top, as in the near forms
+  const sides = farOff({ P, N, T, M, I, mats, size, wall: o.wall }), views = [], flat = [], V = []; for (const s of sides) { const tile = { key: `${o.name} ${s.side}`, who: `${o.name} from ${s.side}`, w: s.w, h: s.h, ways: s.ways, W: (s.w + PAD * 2) * s.ways.length, H: s.h + PAD * 2 }, start = V.length, mat = mats.length + views.length; tiles.push(tile); s.corners.forEach((c) => V.push({ ...c, s, tile, mat })); views.push({ tile }); flat.push(...s.triangles.map((k) => k + start)); }
+  const bytes = Buffer.alloc(V.length * 20); V.forEach((c, i) => { const b = i * 20; for (let e = 0; e < 3; e++) { bytes.writeInt16LE(Math.round(clamp(c.p[e] / reach, -1, 1) * 32767), b + e * 2); bytes.writeInt8(Math.round(c.n[e] * 127), b + 8 + e); } bytes[b + 6] = c.mat; bytes[b + 7] = Math.round(c.s.rough * 255); bytes[b + 11] = Math.round((.55 + .4 * clamp(c.p[1] / size[1])) * 255); bytes[b + 16] = Math.round(c.s.metal * 255); c.at = [clamp(c.uv[0]), clamp(c.uv[1]), c.tile, b]; });
+  levels.push({ bytes, V, out: Uint32Array.from(flat), off: 0 }); mats.push(...views);
   props[o.name] = { size: size.map((v) => +v.toFixed(3)), wall: !!o.wall, paints: ['own', ...(o.paints ?? []).map((q) => q.name)], reach: +reach.toFixed(5), mats, levels };
-  console.log(o.name.padEnd(18), size.map((v) => v.toFixed(2)).join(' x ').padEnd(20), 'was', String(I.length / 3).padStart(6), 'now', levels.map((l) => `${l.out.length / 3} (${(l.off * 100).toFixed(1)} cm off)`).join(', '), `${mats.length} materials`);
+  console.log(o.name.padEnd(18), size.map((v) => v.toFixed(2)).join(' x ').padEnd(20), 'was', String(I.length / 3).padStart(6), 'now', levels.map((l) => `${l.out.length / 3} (${(l.off * 100).toFixed(1)} cm off)`).join(', '), `${mats.length - views.length} materials, lost ${gone.map((v) => (v * 100).toFixed(1)).join(', ')} %`);
 }
 // the page: tiles from high to low, in rows
 tiles.sort((a, b) => b.H - a.H || b.W - a.W); if (process.argv.includes('-v')) for (const t of tiles) if (t.H > 80) console.log(`${t.w} x ${t.h}`, t.ways.length, t.who);

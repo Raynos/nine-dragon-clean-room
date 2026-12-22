@@ -1,4 +1,4 @@
-Made from: seventeen props of this repository's own branch origin/art, folder
+Made from: twenty-one props of this repository's own branch origin/art, folder
 art/nine-dragon-catalogue/packs. Which pack each one is stands in
 tools/look/catalogue/market.json; tools/look/catalogue/make.mjs made these files.
 
