@@ -16,18 +16,20 @@ export const G_VEIL = 0x0020;
 export const G_SHELL = 0x0040;
 export const groups = (member: number, filter: number) => ((member << 16) | filter) >>> 0;
 
+/** what a step on it sounds like (src/audio/body-sounds.ts). Left out: stone */
+export type Floor = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts) */ room?: string }
 /** solid triangles, wound counter-clockwise seen from outside */
-export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
+export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number>; floor?: Floor }
 export interface Veil extends BoxCol { fixed?: boolean }
 export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: readonly Veil[] }
 
 /** a turn of `a` radians about one axis */
 export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
 
-export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider }
+export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider; /** left out: stone */ floor?: Floor }
 export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; halfH: number; radius: number }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -54,6 +56,8 @@ export class Physics {
   private stamps = new Map<CellId, string>();
   private ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
   private balls = new Map<number, RAPIER.Ball>();
+  /** what is not stone. Rapier hands back the same object for a collider as long as it is in, and nobody has to take it out of here */
+  private readonly floors = new WeakMap<RAPIER.Collider, Floor>();
 
   static async create(): Promise<Physics> {
     await (ready ??= RAPIER.init().catch(error => { ready = undefined; throw error; }));
@@ -80,8 +84,10 @@ export class Physics {
     const d = ((b.hull && RAPIER.ColliderDesc.convexHull(new Float32Array(b.hull))) ?? RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz))).setTranslation(b.x, b.y, b.z)
       .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
-    this.world.createCollider(d, body);
+    this.like(this.world.createCollider(d, body), b.floor);
   }
+
+  private like(c: RAPIER.Collider, floor?: Floor) { if (floor && floor !== 'stone') this.floors.set(c, floor); }
 
   /** static geometry on one fixed body of its own */
   addStatic(boxes: readonly BoxCol[], tris?: TriCol): RAPIER.RigidBody {
@@ -95,7 +101,7 @@ export class Physics {
     if (!tris.idx.length) return;
     // without the flag a body trips over the edge between two flat triangles
     const d = RAPIER.ColliderDesc.trimesh(new Float32Array(tris.verts), new Uint32Array(tris.idx), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES).setCollisionGroups(groups(G_WORLD, 0xffff));
-    this.world.createCollider(d, body);
+    this.like(this.world.createCollider(d, body), tris.floor);
   }
 
   /** a moving piece of ground (train car, lift): placed by hand, in the platform group */
@@ -375,7 +381,8 @@ export class Physics {
     this.ray.dir.x = dx; this.ray.dir.y = dy; this.ray.dir.z = dz;
     const hit = this.world.castRayAndGetNormal(this.ray, max, true, undefined, groups(0xffff, filter), exclude);
     if (!hit) return null;
-    return { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
+    const floor = this.floors.get(hit.collider), at = { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
+    return floor ? { ...at, floor } : at;
   }
 
   /**

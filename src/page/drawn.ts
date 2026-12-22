@@ -2,7 +2,7 @@
 // piece, but he sees it and bumps into it: without it he walks through roofs and off edges that are closed. One row a part, in a
 // file beside the city's own (tools/join/drawn.py says what is left out and why).
 import type { Solid } from '../core/place';
-import { solidsOf, startsOf, type CityBuilt, type CityFile } from './pieces';
+import { solidsOf, startsOf, surfaceFloor, type CityBuilt, type CityFile } from './pieces';
 
 export interface DrawnFile {
   /** the city it was painted on: the same as in the city's own file */ city: string;
@@ -16,16 +16,16 @@ const RAD = Math.PI / 180, inside = (x: number, y: number, z: number): boolean =
 export function drawnOf(file: DrawnFile, bars = true): { solids: Solid[]; bad: number } {
   const has = [file.rows.length, file.bars.length], says = [file.counts.rows, file.counts.bars]; if (has.join() !== says.join()) throw new Error(`the painted parts' file says ${says.join(' and ')}, and holds ${has.join(' and ')}`);
   const solids: Solid[] = []; let bad = 0;
-  for (const [x, y, z, l, h, w, yaw, , , solid, half, straight, rise] of file.rows) {
+  for (const [x, y, z, l, h, w, yaw, , surface, solid, half, straight, rise] of file.rows) {
     if (![x, y, z, l, h, w, yaw].every(Number.isFinite) || Math.min(l, h, w) <= 0 || !inside(x, y, z) || (solid === 2 && !(half > 0 && straight >= 0 && rise >= 0))) { bad++; continue; }
-    if (!solid) continue; const a = (yaw * RAD) / 2;
-    if (solid === 2) for (const { of: _, piece: __, ...s } of solidsOf({ id: '', kind: '', g: '', dist: 0, shape: 'arch', c: [x, y, z], size: [l, h, w], yaw, arch: [half, straight, rise] }, 0)) solids.push({ ...s, near: true });
-    else solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, tone: h < 0.6 && Math.min(l, w) > 0.6 ? 'floor' : 'wall', near: true, ...(Math.abs(Math.sin(a)) > 1e-6 ? { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } : {}) });
+    if (!solid) continue; const a = (yaw * RAD) / 2, like = surfaceFloor(surface), floor = like && like !== 'stone' ? { floor: like } : {};
+    if (solid === 2) for (const { of: _, piece: __, ...s } of solidsOf({ id: '', kind: '', g: '', dist: 0, shape: 'arch', c: [x, y, z], size: [l, h, w], yaw, arch: [half, straight, rise] }, 0)) solids.push({ ...s, ...floor, near: true });
+    else solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, tone: h < 0.6 && Math.min(l, w) > 0.6 ? 'floor' : 'wall', near: true, ...floor, ...(Math.abs(Math.sin(a)) > 1e-6 ? { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } : {}) });
   }
-  if (bars) for (const [x0, y0, z0, x1, y1, z1, thick] of file.bars) {
+  if (bars) for (const [x0, y0, z0, x1, y1, z1, thick, , surface] of file.bars) {
     const d = [x1 - x0, y1 - y0, z1 - z0], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]); if (!(long > 0) || !(thick > 0) || !inside(x0, y0, z0) || !inside(x1, y1, z1)) { bad++; continue; }
     const y = flat > 1e-3 ? Math.atan2(-d[2], d[0]) / 2 : 0, t = Math.atan2(d[1], flat) / 2;
-    solids.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: long / 2, hy: thick / 2, hz: thick / 2, tone: 'wall', near: true, rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } });
+    solids.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: long / 2, hy: thick / 2, hz: thick / 2, tone: 'wall', near: true, ...(surfaceFloor(surface) === 'metal' ? { floor: 'metal' as const } : {}), rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } });
   }
   return { solids, bad };
 }
