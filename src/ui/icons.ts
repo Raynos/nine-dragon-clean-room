@@ -29,6 +29,7 @@ export const icon = (id: IconId): string => `<svg class="icon" viewBox="0 0 24 2
 // What the hero can do, 48 by 48: `s` is steel, `a` the light in it (both coloured by the sheet, ui/skin.css), `l` and `m` the
 // same as lines. Solid, so that they read at the size of a thumb's button over a street full of signs.
 export const DEEDS = {
+  meal: '<path class="s" d="M6 24H42Q41 38 31 42H17Q7 38 6 24Z"/><path class="a" d="M17 20Q13 15 17 11T17 4L20 5Q23 9 20 12T20 20ZM28 20Q24 15 28 11T28 4L31 5Q34 9 31 12T31 20Z"/>',
   cut: '<path class="a" d="M4 25C6 12 17 3 32 3 21 7 11 14 4 25z"/><path class="s" d="M43 5l0 5-22 23-5-5z"/><path class="m" d="M40 8 20 29"/><path class="s" d="M11 26l11 11-3 3L8 29zM12.500 35.500l0 0 3 3-7 7-4-4z"/>',
   heavy: '<path class="s" d="M22 2h4v8h-4zM14 10h20v4H14zM19 14h10v17l-5 8-5-8z"/><path class="m" d="M24 15v20"/><path class="m w" d="M4 33l9 4M44 33l-9 4M9 45l8-5M39 45l-8-5"/>',
   parry: '<path class="s" d="M4 9l5-1 24 24-4 4L4 12z"/><path class="s" d="M44 9l-5-1-24 24 4 4 25-24z"/><path class="s" d="M26 37l10-10 2.500 2.500-10 10zM36 37l4-3 5 6-4 4zM22 37 12 27l-2.500 2.500 10 10zM12 37l-4-3-5 6 4 4z"/><path class="a" d="M24 1l2.500 8.500L35 12l-8.500 2.500L24 23l-2.500-8.500L13 12l8.500-2.500z"/>',
@@ -56,6 +57,9 @@ export const deed = (id: DeedId): string => `<svg class="deed" viewBox="0 0 48 4
 
 // (every colour thing has the same ink round it, so they are one set)
 const INK = 'stroke="#2a1c14" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+/** a bowl with something in it: what shows over the rim */
+const steam = '<path d="M24 14c-4-4 4-6 0-11M34 13c-4-4 4-6 0-11" fill="none" stroke="#cfd8d8"/>';
+const inBowl = (inside: string): string => `<g ${INK}>${inside}<path d="M7 30h50c0 13-7 22-16 25v4H23v-4C14 52 7 43 7 30z" fill="#eef3f2"/><path d="M12 38c5 3 9-2 13 1s9 2 13-1 9 2 14 0" fill="none" stroke="#3f74a8"/></g>`;
 export const PICTURES = {
   // ---- the counter
   edge: `<g ${INK}><path d="M6 46 44 36l14 8-38 12z" fill="#8d99a3"/><path d="M6 46v5l14 9v-4z" fill="#66737d"/><path d="M20 56v4l38-12v-4z" fill="#78858f"/><path d="M22 41 54 7l5 1-1 6-30 30z" fill="#e8f2f5"/><path d="M27 42 56 11" fill="none" stroke="#7ad9e6"/></g><g stroke="#ffd257" stroke-width="3" stroke-linecap="round"><path d="M12 33l-6-5M18 29l-3-8M9 39H2"/></g>`,
@@ -83,6 +87,13 @@ export const PICTURES = {
   crowbar: `<path d="M10 58 46 18c4-5 1-10-4-9M46 18c5-2 10 1 9 6" fill="none" stroke="#2a1c14" stroke-width="9" stroke-linecap="round"/><path d="M10 58 46 18c4-5 1-10-4-9M46 18c5-2 10 1 9 6" fill="none" stroke="#d8452e" stroke-width="5" stroke-linecap="round"/>`,
   lantern: `<g ${INK}><path d="M32 3v8" fill="none"/><path d="M23 11h18v5H23z" fill="#e2b04a"/><ellipse cx="32" cy="32" rx="21" ry="16" fill="#e23b26"/><path d="M32 16v32M20 19c-5 8-5 18 0 26M44 19c5 8 5 18 0 26" fill="none" stroke="#8e1b10"/><path d="M23 48h18v4H23z" fill="#e2b04a"/><path d="M28 52v8M32 52v9M36 52v8" fill="none" stroke="#c9781c"/></g>`,
   kitten: `<g ${INK}><path d="M14 10l9 7h18l9-7v22c0 11-8 18-18 18S14 43 14 32z" fill="#f0a24a"/><path d="M24 19l2 7M32 17v8M40 19l-2 7" fill="none" stroke="#b8651c"/><path d="M30 38h4l-2 3zM32 41v2" fill="#d8452e"/><path d="M20 38 8 36M20 41 9 44M44 38l12-2M44 41l11 3" fill="none"/></g><circle cx="24" cy="32" r="3" fill="#2a1c14"/><circle cx="40" cy="32" r="3" fill="#2a1c14"/>`,
+  porridge: inBowl(`${steam}<path d="M9 30c4-8 14-11 23-11s19 3 23 11z" fill="#f7efdc"/><path d="M22 25l5 2M34 23l5 2M29 28h5" stroke="#5f9a3f"/>`),
+  noodles: inBowl('<path d="M40 24 60 4M45 26 62 9" fill="none" stroke="#8a4a22" stroke-width="3"/><path d="M9 30c4-9 14-13 23-13s19 4 23 13z" fill="#a8622a"/><path d="M14 28c4-8 9-8 12 0M24 28c3-9 8-9 12 0M36 28c3-7 8-7 11 0" fill="none" stroke="#f6d488" stroke-width="3"/>'),
+  wontons: inBowl(`${steam}<path d="M9 30c4-7 14-9 23-9s19 2 23 9z" fill="#d9a552"/><path d="M14 29c0-7 4-10 8-10s8 3 8 10zM33 29c0-7 4-10 8-10s8 3 8 10z" fill="#fff3dc"/>`),
+  goose: inBowl('<path d="M9 30c4-10 14-15 23-15s19 5 23 15z" fill="#fbf6ea"/><path d="M17 26l6-13 8 3-5 13zM27 27l6-13 8 3-5 12zM37 28l5-12 8 4-5 9z" fill="#a8431c"/><path d="M23 13l8 3M33 14l8 3M42 16l8 4" fill="none" stroke="#f0a24a" stroke-width="3"/>'),
+  dough: `<g ${INK}><path d="M8 44 42 8c5-4 11 1 8 6L16 52c-5 4-12-2-8-8z" fill="#d18a3a"/><path d="M20 54 52 20c5-3 10 2 7 7L29 60c-5 3-12-1-9-6z" fill="#e2a24c"/><path d="M15 42 43 13M27 53 53 26" fill="none" stroke="#9a5a1d"/></g>`,
+  tart: `<g ${INK}><path d="M8 32h48l-6 18H14z" fill="#d9984a"/><path d="M17 33l2 16M27 33l1 16M37 33l-1 16M47 33l-2 16" fill="none" stroke="#9a5a1d"/><ellipse cx="32" cy="31" rx="25" ry="10" fill="#e8b064"/><ellipse cx="32" cy="31" rx="19" ry="7" fill="#ffd257"/></g>`,
+  tea: inBowl(`${steam}<path d="M9 30c4-5 14-7 23-7s19 2 23 7z" fill="#5a2f16"/><path d="M20 27l6-2 3 3" fill="none" stroke="#8fae5a"/>`),
   dumplings: `<g ${INK}><path d="M14 36c0-10 5-15 10-15s9 5 9 15z" fill="#fff3dc"/><path d="M31 36c0-10 5-15 10-15s9 5 9 15z" fill="#fff3dc"/><path d="M22 26c0-9 5-14 10-14s10 5 10 14c0 4-20 4-20 0z" fill="#fff8e6"/><path d="M6 36h52v14H6z" fill="#d9a44c"/><path d="M6 43h52M16 36v14M28 36v14M40 36v14M50 36v14" fill="none" stroke="#9a6a1d"/></g>`,
   shoes: `<g ${INK}><path d="M6 24h16l3 10c8 4 16 4 18 10v6H6z" fill="#7a4526"/><path d="M6 50h37v5H6z" fill="#3a2418"/><path d="M28 12h14l2 10c7 4 13 5 15 10v6H44" fill="#95562f"/><path d="M24 33l5-3M28 36l5-3" fill="none" stroke="#fff3dc"/></g>`,
   coins: `<g ${INK}><ellipse cx="24" cy="46" rx="18" ry="8" fill="#b9822a"/><ellipse cx="24" cy="39" rx="18" ry="8" fill="#e2b04a"/><ellipse cx="40" cy="27" rx="18" ry="8" fill="#b9822a"/><ellipse cx="40" cy="20" rx="18" ry="8" fill="#f3cd74"/><path d="M36 17h8v6h-8z" fill="#7a4d10"/></g>`,

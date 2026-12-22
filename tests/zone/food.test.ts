@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import { Rng } from '../../src/core/rng';
+import { DISHES } from '../../src/life/meal';
+import { foePay } from '../../src/zone/pay';
+import type { Shelf } from '../../src/zone/saves';
+import { buffs, gives, lucky, mealOf, stall } from '../../src/zone/shops/food';
+import { City, Visit } from '../../src/zone/visit';
+
+const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
+const ALL = Object.keys(DISHES);
+function open(s = shelf()) { const visit = new Visit(new City(s), s), ate: string[] = [], opens = () => stall({ id: 'cook', name: 'Food stall' }, ALL, visit, (id) => ate.push(id)); return { s, visit, ate, opens, p: visit.earner.person, meal: mealOf(visit) }; }
+
+describe('the food stall', () => {
+  it('says of every dish what it gives, and asks no more than a few foes pay', () => {
+    const { opens, p } = open();
+    for (const level of [1, 5, 12, 20]) { p.level = level; const foe = foePay('common', level, level).coins; for (const o of opens().stock) { expect(o.does).toMatch(/^\+\d+% \w+.* for \d+ min$/); expect(o.price).toBeGreaterThan(0); expect(o.price / foe).toBeLessThan(4); } }
+    expect(gives(DISHES['roast-goose-rice'])).toBe('+12% health, +3% damage');
+  });
+  it('sells one dish at a time, for its price, and not without the coins', () => {
+    const { opens, p, ate, meal } = open(), shop = opens(), o = shop.stock.find((x) => x.id === 'beef-noodles')!; p.coins = o.price - 1; expect(shop.buy(o.id)).toBe(false); expect([ate, meal.dish]).toEqual([[], null]);
+    p.coins = o.price * 2; expect(shop.buy('nothing')).toBe(false); expect(shop.buy(o.id)).toBe(true); expect([p.coins, ate, meal.dish]).toEqual([o.price, ['beef-noodles'], 'beef-noodles']);
+    expect(shop.buy(o.id)).toBe(false); expect(p.coins).toBe(o.price); expect(opens().stock[0].about).toContain('Beef noodles');
+  });
+  it('shows it on the screen until it is over, and it is still there when the page opens again', () => {
+    const a = open(); a.p.coins = 99; a.p.played = 100; a.opens().buy('beef-noodles'); const long = DISHES['beef-noodles'].minutes * 60;
+    expect(buffs(a.meal, 100)).toMatchObject([{ left: long, of: long }]); expect(buffs(a.meal, 100 + long)).toEqual([]); a.visit.keep();
+    const b = open(a.s); expect(buffs(b.meal, b.p.played)).toMatchObject([{ left: long }]); expect(buffs(open().meal, 0)).toEqual([]);
+  });
+  it('gives more finds only to him who ate for luck, and about as often as it says', () => {
+    const { opens, p, visit } = open(), dish = ALL.find((id) => DISHES[id].gives.found)!, rng = new Rng('luck'), tries = (): number => { let n = 0; for (let i = 0; i < 4000; i++) if (lucky(rng, visit, 3, 3)) n++; return n / 4000; };
+    expect(tries()).toBe(0); p.coins = 99; opens().buy(dish); const often = tries(), says = DISHES[dish].gives.found!; expect(often).toBeGreaterThan(says * 0.7); expect(often).toBeLessThan(says * 1.3);
+  });
+});
