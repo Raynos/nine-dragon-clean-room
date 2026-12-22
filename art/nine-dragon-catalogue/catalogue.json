@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:45:38.245775+00:00",
+  "updated": "2026-12-22T07:50:30.438771+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14010,10 +14010,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-alder-key-carpenter-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry"
+      ]
     },
     {
       "id": "carpentry.supported-joinery-clamp-rack",
@@ -24885,10 +24888,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-clouds-stair-course",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework"
+      ]
     },
     {
       "id": "ultra-cloud-terrace-stonework.moon-bridge-crescent-bench",
@@ -27798,10 +27804,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating-plover-rest-crossbrace-stool-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating"
+      ]
     },
     {
       "id": "ultra-river-reed-seating.celadon-rosette-table",
@@ -28484,10 +28493,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley"
+      ]
     },
     {
       "id": "ultra-plum-thread-alley.grip-slot-washboard",
@@ -28711,10 +28723,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-turn-porcelain-nosing-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic"
+      ]
     },
     {
       "id": "ultra-tide-court-mosaic.four-court-pier-base",
@@ -30050,6 +30065,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Plover Rest • West Market crossbrace stool",
+      "desc": "Original-fit West Market seat with seven open-seam crown-planed oak slats, a staggered lacquer and hardwood crossframe, four flat floorblocks, an etched brass maker plate and actual curved pin hardware. Three verified LODs and exact matched original and adjacent furniture proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating-plover-rest-crossbrace-stool-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-reed-seating-plover-rest-crossbrace-stool-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-reed-seating-plover-rest-crossbrace-stool-v2-2.webp",
+        "previews/ultra-river-reed-seating-plover-rest-crossbrace-stool-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Five Clouds bowed limestone threshold",
+      "desc": "Original-fit single modular stair stone with hand-worn limestone nosing, inset celadon scroll fields, a damp basal foot and two cut traction grooves. Three native-tested LODs and editable source; landscaped terrace context is preview-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-clouds-stair-course",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-five-clouds-stair-course-1.webp",
+      "morePreviews": [
+        "previews/ultra-five-clouds-stair-course-2.webp",
+        "previews/ultra-five-clouds-stair-course-3.webp",
+        "previews/ultra-five-clouds-stair-course-4.webp",
+        "previews/ultra-five-clouds-stair-course-5.webp",
+        "previews/ultra-five-clouds-stair-course-6.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Blue Selvedge 08 folded reed sunning mat",
+      "desc": "Original-fit mat of 54 genuinely separated shaped reeds, alternating above-below warp, dyed hems and a clay-red ridge repair. Exact direct Plum Thread Alley GLB paired in detail, whole figure and staged doorstep camera. Three independently reimported rigid LODs; no animation or level integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-2.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-3.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-4.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-5.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-6.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-7.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-8.webp",
+        "previews/ultra-eighteen-steps-blue-selvedge-folded-reed-mat-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Alder Key • Coffin Row Carpenter Bench",
+      "desc": "A shaped hardwood cabinetmaking bench with seven true bored openings, pinned structural keys, a fitted small-parts drawer and a static vise holding a carved blank. Native checks verify the exact archived envelope and three separately tessellated GLB tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-alder-key-carpenter-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-alder-key-carpenter-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-alder-key-carpenter-bench-v2-2.webp",
+        "previews/ultra-alder-key-carpenter-bench-v2-3.webp",
+        "previews/ultra-alder-key-carpenter-bench-v2-4.webp",
+        "previews/ultra-alder-key-carpenter-bench-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Kingfisher Turn | Porcelain Stair Nosing",
+      "desc": "Fourteen actual two-colour feather diamonds, closed cut porcelain pieces, lower grout channels and convex ceramic nosing. The verified ninety-degree drop-in matches the exact underlying donor envelope, radius and facing. Surrounding stair and physics are not included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-turn-porcelain-nosing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-turn-porcelain-nosing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-2.webp",
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-3.webp",
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-4.webp",
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-5.webp",
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-6.webp",
+        "previews/ultra-kingfisher-turn-porcelain-nosing-v2-7.webp"
+      ]
+    },
     {
       "name": "Cypress Rotor Face · Pump Cathedral",
       "desc": "Rebuilt static Pump Cathedral motor end-cap with a real sand-cast jade housing, fifteen separate swept vanes, physical open gaps, eight flange bosses and a cast service plate. Exact original mount and bounds. Three native verified GLBs, exact donor comparison and a separate art-only pump mount study.",
