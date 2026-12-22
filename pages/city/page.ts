@@ -1,5 +1,7 @@
 // The whole planned city, in plain colours, to walk through: the newest one the join has made, from the file named in now.json (tools/city-page.mjs).
 //   ?at=bottom     where to start (places.json)   ?live=1   what a frame costs, in the corner (or the key T)
+//   ?hour=noon     by noon, not by evening
+//   ?without=shade,glow,sun     leaves out the shade in corners, the glow, the sun's shadows: what each costs
 //   ?far=all       every far cell, not only those on the list of what shows     ?gl=1  WebGL2    ?tier=phone   as a phone has it
 //   ?from=/@fs/…   on a development server: the folder the city's file lies in
 // Nothing falls here: the page has no storm and no blows. Whoever drops into nothing stands again where he last stood (src/move/back.ts).
@@ -12,13 +14,15 @@ import { PARTS } from '../../src/page/parts';
 import { cityOf, type CityFile } from '../../src/page/pieces';
 import { waterSheet, watersOf } from '../../src/page/water';
 import { settings } from '../../src/ui/settings';
-import { brighter, cityLook } from './look';
+import { Day } from './day';
+import type { CityLightFile } from './hours';
+import { cityWalls } from './look';
 import { FloorMap } from './map';
 import now from './now.json';
 import places from './places.json';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search), wait = $('wait');
-interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[] }
+interface Packed { city: CityFile; drawn: DrawnFile; seen: string | null; /** its colours, 0xrrggbb, each the root of the light it gives back */ palette?: number[]; light?: CityLightFile }
 
 /** The file, unpacked. It says how far it is, for whoever waits on a slow line */
 async function fetched(): Promise<Packed> {
@@ -36,12 +40,14 @@ async function boot(): Promise<void> {
   const wet = (file.city.land as { water?: Parameters<typeof waterSheet>[0] }).water ?? [], built = withDrawn({ ...cityOf(file.city), catches: { waters: watersOf(wet) } }, file.city, file.drawn);
   if (built.dropped.length) console.warn(`${built.dropped.length} pieces are not in it`, built.dropped.slice(0, 5));
   const seen = file.seen && q.get('far') !== 'all' ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
-  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, sounds: true, look: cityLook(file.palette), ...(seen ? { seen } : {}) }); page.drawing.scene.add(waterSheet(wet)); brighter(page.drawing.fill);
-  Object.assign(window, { __page: page });
+  const day = new Day(file.light, new Set(q.get('without')?.split(','))); if (q.get('hour') === 'noon') day.now = 'noon';
+  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, sounds: true, antialias: false, look: day.look(cityWalls(file.palette, day.lit)), ...(seen ? { seen } : {}) }); page.drawing.scene.add(waterSheet(wet));
+  Object.assign(window, { __page: page, __day: day });
 
   const pick = $<HTMLSelectElement>('place'); for (const s of built.stations) pick.add(new Option(s.name, s.id, false, s.id === q.get('at')));
   const go = (): void => { const s = built.stations.find((x) => x.id === pick.value)!; page.go(s.at, s.facing); page.cam.pitch = places.find((x) => x.id === s.id)!.pitch; };
   pick.onchange = () => { go(); pick.blur(); }; page.ticks.push(() => { if (page.input.consume('reload')) go(); });
+  const hour = $<HTMLSelectElement>('hour'); hour.value = day.now; hour.onchange = () => { day.set(hour.value as Day['now']); hour.blur(); };
   const hud = new Hud(), hears = page.hero.onMove; hud.hears(page.input); page.hero.onMove = (e) => { hears?.(e); hud.tell(e); };
   page.frames.push((dt) => { const on = page.input.device, say = (id: 'grapple' | 'jump'): string => press(id, on, settings.keys).caps[0]; hud.update(dt, page.hero, page.back.black, on === 'touch' ? null : { hook: say('grapple'), jump: say('jump') }); });
   const map = new FloorMap($<HTMLCanvasElement>('map'), built.geo.solids, built.land); page.frames.push((dt, feet) => map.draw(dt, feet, page.cam.look.yaw));

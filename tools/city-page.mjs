@@ -4,7 +4,7 @@
 //        writes <city>-<print>.city.gz, prints its name and size, and writes pages/city/now.json, which says which file the page takes.
 //        Both files come from the join (docs/research/v2-for-real/big/tools/join: togame.py and drawn.py), the list of what shows
 //        from where tools/seen.mjs makes from the first of them. --coloured: in the drawn file a colour (0xrrggbb, each the root of
-//        the light it gives back) stands where the owner's number was
+//        the light it gives back) stands where the owner's number was. Its evening's and noon's light is then worked out too, about a minute
 //   gh release upload films <file>     then ship pages/city/now.json: the publish job fetches the file (tools/films.mjs)
 //
 // The file is public, and the plan gives the story away: names of pieces and buildings become numbers, notes, owners and the
@@ -52,19 +52,25 @@ export function words(value, found = new Set()) {
 }
 const OWN = new Set([...KINDS, 'box', 'homes', 'arch', 'bar', 'steel', 'lattice', 'timber', 'N', 'E', 'S', 'W', 'NE', 'NW', 'SE', 'SW']);
 
+/** What works out a city's light beforehand (tools/city-light.ts), for `pack` */
+export async function lighter() {
+  const { runnerImport } = await import('vite'), { module } = await runnerImport(resolve(import.meta.dirname, 'city-light.ts'), { configFile: false, root: resolve(import.meta.dirname, '..'), logLevel: 'error' });
+  return module.lightOf;
+}
+
 /** The public file of a city, from the join's own two: its bytes, its name, and what pages/city/now.json says of it */
-export function pack(one, two, { seen = null, coloured = false } = {}) {
+export function pack(one, two, { seen = null, coloured = false, light = null } = {}) {
   const is = plain(JSON.parse(readFileSync(one, 'utf8')), JSON.parse(readFileSync(two, 'utf8')), coloured), id = is.city.city;
   if (!/^[0-9a-f]{8}$/.test(id)) throw new Error(`a city is called by its print, not "${id}"`);
   const left = words({ ...is, city: { ...is.city, city: '' }, drawn: { ...is.drawn, city: '' } }); if (left.size) throw new Error(`words of the plan are left in it: ${[...left].slice(0, 8).join(', ')}`);
-  const bytes = gzipSync(JSON.stringify({ ...is, seen: seen ? readFileSync(seen).toString('base64') : null }), { level: 9 }), name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
+  const bytes = gzipSync(JSON.stringify({ ...is, seen: seen ? readFileSync(seen).toString('base64') : null, ...(light ? { light: light(is.city, is.drawn) } : {}) }), { level: 9 }), name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.city.gz`;
   return { id, name, bytes, is, city: is.city, drawn: is.drawn, now: { city: id, file: `https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/${name}`, bytes: bytes.length, pieces: is.city.pieces.length } };
 }
 
 if (process.argv[1] === import.meta.filename) {
   const args = process.argv.slice(2), take = (name) => { const at = args.indexOf(name); return at < 0 ? null : args.splice(at, 2)[1]; }, out = take('--out'), seen = take('--seen'), coloured = args.includes('--coloured'), [one, two] = args.filter((a) => a !== '--coloured');
   if (!one || !two || !out) { console.error('usage: node tools/city-page.mjs <city.json> <city-drawn.json> --out <folder> [--seen <city>.seen] [--coloured]'); process.exit(2); }
-  const { name, bytes, now, is } = pack(one, two, { seen, coloured });
+  const { name, bytes, now, is } = pack(one, two, { seen, coloured, light: coloured ? await lighter() : null });
   mkdirSync(out, { recursive: true }); writeFileSync(join(out, name), bytes);
   writeFileSync(resolve(import.meta.dirname, '../pages/city/now.json'), `${JSON.stringify(now, null, 2)}\n`);
   console.log(`${name}: ${(bytes.length / 1e6).toFixed(1)} MB, ${is.city.pieces.length} pieces, ${is.drawn.rows.length + is.drawn.bars.length} painted parts, ${is.palette?.length ?? 'no'} colours${seen ? '' : ', without a list of what shows'}`);

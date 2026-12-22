@@ -43,6 +43,8 @@ export interface Options {
   sounds?: boolean;
   /** another material, light and last step than the plain ones (draw.ts, Look) */
   look?: MakeLook;
+  /** false for a look whose last step smooths the edges itself (src/look/dark.ts): it cannot read a picture that has four samples a dot. Else true */
+  antialias?: boolean;
   /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
   ways?: Ways;
   /** which cells show from where, made beforehand (tools/seen.mjs). Without it every far cell in view is drawn */
@@ -119,7 +121,7 @@ export class Page {
 
   static async open(canvas: HTMLCanvasElement, built: Built, o: Options = {}): Promise<Page> {
     const q = o.query ?? new URLSearchParams(), tier = o.tier ?? pickTier(q, { coarse: matchMedia('(pointer: coarse)').matches, width: screen.width, height: screen.height });
-    const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' });
+    const renderer = new THREE.WebGPURenderer({ canvas, antialias: o.antialias ?? true, forceWebGL: q.get('gl') === '1' });
     const [phys] = await Promise.all([Physics.create(), renderer.init()]);
     const start = built.stations.find((s) => s.id === q.get('at')) ?? built.stations[0];
     const drawing = new Drawing(renderer, tier);

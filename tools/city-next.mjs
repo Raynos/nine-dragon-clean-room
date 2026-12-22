@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { pack } from './city-page.mjs';
+import { lighter, pack } from './city-page.mjs';
 import { madeFromEpic } from './ship/epic.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..'), NOW = join(ROOT, 'pages/city/now.json'), read = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -34,7 +34,7 @@ if (process.argv[1] === import.meta.filename) {
   const state = read(join(folder, 'state.json')), now = read(NOW);
   if (state.version === now.city) { console.log(`City ${now.city} is on the page already.`); process.exit(0); }
   const why = worse(now, state); if (why.length) { console.log(`City ${state.version} stays off the page: ${why.join('; ')}.`); process.exit(1); }
-  const made = pack(state.files.pieces, state.files.coloured, { coloured: true }); if (made.id !== state.version) throw new Error(`state.json is of ${state.version}, its files of ${made.id}`);
+  const made = pack(state.files.pieces, state.files.coloured, { coloured: true, light: await lighter() }); if (made.id !== state.version) throw new Error(`state.json is of ${state.version}, its files of ${made.id}`);
   const known = read(join(ROOT, 'tools/ship/epic-prints.json')), epic = madeFromEpic(made.bytes, { files: new Set(known.files), pieces: new Set(known.pieces) }); if (epic) throw new Error(epic);
   const { runnerImport } = await import('vite'), { module } = await runnerImport(join(ROOT, 'tools/city-stands.ts'), { configFile: false, root: ROOT, logLevel: 'error' });
   const off = await module.fallsFrom(made.city, made.drawn, read(join(ROOT, 'pages/city/places.json'))); if (off.length) { console.log(`City ${state.version} stays off the page. He does not stand at:\n  ${off.join('\n  ')}`); process.exit(1); }

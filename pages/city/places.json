@@ -1,7 +1,7 @@
 [
   {"id": "start", "name": "The start square", "at": [-9.25, 249.23, 75.75], "facing": 175, "pitch": 0.45},
   {"id": "market", "name": "The market halls", "at": [-14.25, 226.0, 98.75], "facing": 225, "pitch": 0.12},
-  {"id": "red-door", "name": "Red Door", "at": [163.75, 192.05, 47.25], "facing": 225, "pitch": 0.15},
+  {"id": "red-door", "name": "Red Door", "at": [162.05, 192.05, 48.95], "facing": 225, "pitch": 0.15},
   {"id": "drum", "name": "The ring street", "at": [122.75, 103.0, 112.75], "facing": 330, "pitch": 0.2},
   {"id": "bottom", "name": "The bottom, by the river", "at": [-89.75, 13.3, 74.75], "facing": 90, "pitch": 0.4},
   {"id": "hum", "name": "Hum Street", "at": [68.75, 148.03, -146.75], "facing": 0, "pitch": 0.1},
