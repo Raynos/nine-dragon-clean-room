@@ -57,7 +57,12 @@ export const BY_DOORS: readonly SignName[] = ['step', 'rubbish', 'room', 'dog', 
 /** `at` is its middle; it looks along +z of the matrix. A sign seen from both sides is two of them, back to back */
 export interface StreetPrint { name: SignName; at: THREE.Matrix4 }
 
-async function page(all: readonly { url: string; x: number; y: number; w: number; h: number }[], scale: number, color: boolean): Promise<THREE.Texture> {
+/** each sheet is painted once for the page: whoever comes back finds it as he left it */
+const SHEETS = new Map<string, Promise<THREE.Texture>>();
+function page(all: Parameters<typeof paint>[0], scale: number, color: boolean): Promise<THREE.Texture> {
+  const key = JSON.stringify([all.map((q) => [q.url, q.x, q.y]), scale, color]); let t = SHEETS.get(key); if (!t) SHEETS.set(key, (t = paint(all, scale, color))); return t;
+}
+async function paint(all: readonly { url: string; x: number; y: number; w: number; h: number }[], scale: number, color: boolean): Promise<THREE.Texture> {
   const c = document.createElement('canvas'); c.width = PAGE[0] * scale; c.height = PAGE[1] * scale; const g = c.getContext('2d')!;
   await Promise.all(all.map(async (q) => { const i = new Image(); i.src = q.url; await i.decode(); g.drawImage(i, q.x * scale, q.y * scale, q.w * scale, q.h * scale); }));
   const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;

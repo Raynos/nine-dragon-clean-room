@@ -49,9 +49,9 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   if (clock > 8 && clock < 16) day.now = 'noon';
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
-  let game: OneGame | null = null, added = 0;
+  let game: OneGame | null = null, added = 0; const done = (id: string): boolean => host.told.done?.(id) ?? false;
   // (its things glow as the hour has it, like the city's own windows)
-  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, hides: (c, yes) => ground.hides(c, yes), solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { const { min, max } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by); } return { remove: () => { ground.phys.world.removeRigidBody(body); ground.nav.open(by); } }; }, game: () => game as Game | null }, closed(CARDS)), edge = new Edge(CARDS, nearest);
+  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { const { min, max } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by); } return { remove: () => { ground.phys.world.removeRigidBody(body); ground.nav.open(by); } }; }, game: () => game as Game | null }, closed(CARDS, done)), edge = new Edge(CARDS, nearest);
   await dress.round(MARKS[at].at); took('dress');
   const view: Scenery = {
     scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },

@@ -12,7 +12,9 @@ import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
 /** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
-export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** the district behind it, by its folder */ to: string }
+export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** the district behind it, by its folder */ to: string;
+  /** The mission that opens it, 'm18'. Until he has finished that, the district shows it closed itself, with its own gate and its own solid
+   *  (`Asked.done` in `load`); the city puts no shutter there. After it, this is a way like any other */ until?: string }
 export interface Card {
   /** its first street is dressed and may be walked by players. Left out: only whoever builds it comes in */ open?: true;
   /** where he may be while it is open, if that is less than its `box`: the dressed street with its roofs, and not the bare one behind it */ walk?: readonly Box[];
@@ -27,7 +29,9 @@ export interface Card {
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
 }
-export interface Asked { readonly phone: boolean }
+export interface Asked { readonly phone: boolean;
+  /** has he finished that mission? It cannot change while he is in the city: a mission is another place, and the city opens anew after it.
+   *  A look that asks needs an `end`, or it is kept as it was. Left out (tests): no */ done?(mission: string): boolean }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;

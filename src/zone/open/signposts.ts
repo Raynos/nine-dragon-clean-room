@@ -7,8 +7,8 @@ import type { Part } from '../open';
 const NEAR = 160, EVERY = 1;
 export default {
   id: 'signposts', places: ['city'],
-  async begin({ game, mmo }) {
-    const { CARDS, away } = await import('../city/district'), { closed } = await import('../city/edge'), shut = new Set(closed(CARDS)), of = new Map(CARDS.map((c) => [c.id, c.name])); let t = EVERY, was = '';
+  async begin({ game, mmo, visit }) {
+    const { CARDS, away } = await import('../city/district'), { closed, locked } = await import('../city/edge'), done = (id: string): boolean => visit.quests.done(id), shut = new Set([...closed(CARDS, done), ...CARDS.flatMap((c) => (c.ways ?? []).filter((w) => locked(w, done)))]), of = new Map(CARDS.map((c) => [c.id, c.name])); let t = EVERY, was = '';
     return {
       tick(dt) {
         if ((t += dt) < EVERY) return; t = 0;

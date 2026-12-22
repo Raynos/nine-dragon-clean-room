@@ -8,7 +8,7 @@ import { cellOf, type CellId } from '../../core/space';
 import { Cells } from '../../page/cells';
 import { builtCity, type Packed } from '../../page/city-file';
 import { bakeColumn } from '../../ways/bake';
-import { packWays } from '../../ways/bundle';
+import { Ways, packWays } from '../../ways/bundle';
 import { gatesOf, type Gates } from '../../ways/gates';
 import { TileNav } from '../../ways/nav';
 import type { Tile } from '../../ways/tiles';
@@ -32,13 +32,20 @@ export function columns(boxes: readonly Box[]): Column[] {
 /** what is baked: the first part, and every district that has a card */
 export const OPEN: readonly Column[] = columns([...FIRST, ...CARDS.flatMap(wide)]);
 
-export async function bakeCityWays(file: Packed, open = OPEN): Promise<{ file: Uint8Array<ArrayBuffer>; tiles: number; floors: number; gates: number }> {
-  undress(file); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>(), gates = new Map<CellId, Gates>(), nav = new TileNav();
+/** The floors of these columns, without the gates between them: several processes can each feel some */
+export async function feel(file: Packed, open: readonly Column[]): Promise<Uint8Array<ArrayBuffer>> {
+  undress(file); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>();
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
   phys.refreshQueries();
-  for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi)) { tiles.set(id, t); nav.put(id, t); }
+  for (const { i, k, lo, hi } of open) for (const [id, t] of bakeColumn(phys, i, k, lo, hi)) tiles.set(id, t);
+  return packWays({ tiles, gates: new Map() });
+}
+/** all parts in one file, with the gates from cell to cell */
+export function join(parts: readonly Uint8Array<ArrayBuffer>[]): { file: Uint8Array<ArrayBuffer>; tiles: number; floors: number; gates: number } {
+  const tiles = new Map<CellId, Tile>(), gates = new Map<CellId, Gates>(), nav = new TileNav();
+  for (const p of parts) { const ways = new Ways(p.buffer.slice(p.byteOffset, p.byteOffset + p.byteLength)); for (const id of ways.ids) { const t = ways.tile(id); if (t) { tiles.set(id, t); nav.put(id, t); } } }
   for (const id of tiles.keys()) gates.set(id, gatesOf(nav, id));
   return { file: packWays({ tiles, gates }), tiles: tiles.size, floors: [...tiles.values()].reduce((n, t) => n + t.cm.length, 0), gates: [...gates.values()].reduce((n, g) => n + g.out.length, 0) };
 }
