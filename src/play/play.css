@@ -1,0 +1,35 @@
+/* The press (button.ts) and the counter (count-box.ts). They stand by themselves: a page gives them their place. */
+.ask-box { --light: #ffcf8a; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 600 16px/1.2 system-ui, sans-serif; color: #f6f2e8; }
+.ask-box[hidden], .ask-disc[hidden] { display: none; }
+.ask-discs { display: flex; gap: 28px; }
+.ask-disc { position: relative; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 12, 15, .78); color: inherit; font: inherit; opacity: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transform: scale(calc(1 - .08 * var(--down, 0))); }
+.ask-disc::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--light); opacity: calc(.24 * var(--down, 0)); }
+.ask-disc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 5; transform: rotate(-90deg); }
+.ask-disc .rim { stroke: rgba(246, 242, 232, .28); }
+.ask-disc .far { stroke: var(--light); }
+.ask-disc .teeth { stroke: #f6f2e8; stroke-width: 3; transform-origin: 52px 52px; transform: rotate(var(--turn, 0deg)); }
+.ask-disc b { position: absolute; left: 50%; top: 50%; max-width: 84px; transform: translate(-50%, -50%); font-size: 17px; line-height: 1.15; text-align: center; }
+.ask-disc:focus-visible { outline: 3px solid #f6f2e8; outline-offset: 5px; }
+/* the breath between two squeezes: a ring that closes on the rim, and is there on the beat */
+.ask-disc[data-how=squeeze]::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--light); border-radius: 50%; opacity: var(--beat, 0); transform: scale(calc(1.55 - .55 * var(--beat, 0))); }
+.ask-disc.done { box-shadow: 0 0 0 2px var(--light), 0 0 30px rgba(255, 207, 138, .5); }
+.ask-disc.hit { animation: ask-hit .16s; }
+.ask-disc.soon .rim { animation: ask-soon .35s; }
+/* heard, and he won't: it goes in, stays grey, and comes back */
+.ask-disc.no { animation: ask-no .42s; }
+.ask-disc.no b { animation: ask-dim .9s; }
+.ask-box p { min-height: 1.2em; margin: 0; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+@keyframes ask-hit { 40% { transform: scale(.9); } }
+@keyframes ask-soon { 0%, 60% { stroke: #ff7a5c; } }
+@keyframes ask-no { 20% { transform: scale(.88); } 40% { transform: scale(.88) translateX(-7px); } 60% { transform: scale(.9) translateX(6px); } 80% { transform: scale(.95) translateX(-3px); } }
+@keyframes ask-dim { 0%, 60% { opacity: .35; } }
+
+.count-box { display: inline-grid; grid-template-columns: auto auto; gap: 0 12px; align-items: baseline; padding: 8px 14px 9px; font: 600 15px/1.2 system-ui, sans-serif; color: #1a1d1c; background: linear-gradient(#e3e6e2, #a8afac 60%, #c9cec9); border: 1px solid #0a0f12; border-radius: 10px; box-shadow: inset 0 1px 0 #fff, 0 3px 10px #0007; }
+.count-box[hidden] { display: none; }
+.count-box dt { text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+.count-box dd { margin: 0; min-width: 3ch; text-align: right; font: 700 26px/1.1 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.count-box dd.small { font-size: 20px; }
+.count-box dd.pencil { grid-column: 2; font: italic 600 19px/1.1 "Bradley Hand", "Segoe Print", cursive; color: #4b5356; }
+.count-box dd.click { animation: count-click .14s; }
+@keyframes count-click { 40% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .ask-disc.hit, .ask-disc.no, .count-box dd.click { animation: none; } }
