@@ -31,13 +31,14 @@ is the newer. The numbers were read, not measured in the model.
 |       | climbs          | east wall     |               |                    |
 | M2    | The station,    | Station Road  | +28, east     | Neither            |
 |       | the 6:10        |               | side          |                    |
-| M2    | The viaduct,    | Kitchen Line  | +28, west     | Neither            |
-|       | the block of    |               | bowl          |                    |
-|       | flats           |               |               |                    |
-| M2    | The long bend   | west cliff    | +28, inside   | Mission. The line  |
-|       |                 |               | the rock      | in the open is     |
-|       |                 |               |               | straight. The bend |
-|       |                 |               |               | is a tunnel        |
+| M2    | The viaduct,    | Kitchen Line  | +28, west     | Neither. The train |
+|       | the block of    |               | bowl          | crosses three      |
+|       | flats           |               |               | times              |
+| M2    | The two long    | west and east | +28, inside   | Both. The open     |
+|       | bends           | cliffs        | the rock      | line is straight.  |
+|       |                 |               |               | It loops through   |
+|       |                 |               |               | the rock behind    |
+|       |                 |               |               | both walls         |
 | M2    | The terminus    | Night Market  | in the spur   | City. It needs a   |
 |       |                 |               |               | platform in the    |
 |       |                 |               |               | rock behind the    |
@@ -238,7 +239,7 @@ is the newer. The numbers were read, not measured in the model.
 In the order the player meets them.
 
 1. **A platform in the rock behind the market** (M2, M19), a train shed inside
-   the east cliff (M19), and one bend inside the west cliff (M2).
+   the east cliff (M19), and a loop of rail in the rock behind each wall (M2).
 2. **One shut gate and a dark street** at the foot of the east cliff (M3).
 3. **The company lift by the Red Door,** from about -50 to +145, with a staff
    room at the top, and three clear roofs under it for the way home (M7).
@@ -256,14 +257,55 @@ In the order the player meets them.
     the street and grilles at the bridge (M19).
 13. **Storm doors** just under the start square (M9, M19, M20).
 
-## Train rides
+## The train ride in M2
 
-The line in the open is 404 m long. That is under half a minute at a train's
-speed, and the ride in M2 lasts minutes. Either it goes round more than once, or
-the flats go by more slowly than they should. That is for whoever builds it.
+**The rail loops through the rock behind both walls.** The open line is a single
+track, 404 m long and dead straight, at +28. At each end it goes into a tunnel,
+turns right round in the rock and comes back out on the same track. So the train
+crosses the valley three times, west, east and west, at city speed.
 
-## Places in the side stories with no home yet
+- **About 3 to 4 minutes.** At 15 m a second a crossing takes 27 seconds and a
+  bend about 60. [G] The longer the bends, the longer the fight.
+- **The light changes each time:** before sunrise, sun on the rim, full sun.
+- **After the third crossing** a branch goes down inside the west rock to the
+  terminus behind the market. The last train in M19 takes it on its first.
+- **To build:** the two loops need only a tunnel wall and a string of lamps. The
+  roof tilts one way in the west and the other way in the east.
 
-The freight yard and the edge gate (23), the medicine store (10), the records
-hall (12), the front hall with the complaints desk (30), the gallery of the
-seven doors (1), and the riggers' tower (18). None of them holds up a mission.
+## Homes for six places in the side stories
+
+**All six are asked for.** None is in the model, and none holds up a mission.
+Heights are from the start.
+
+| No.  | Place          | Asked for in    | Height      | Why there            |
+|------|----------------|-----------------|-------------|----------------------|
+| 1    | The gallery of | Station Road,   | about +16   | Forty metres above   |
+|      | the seven      | on the east     |             | the market, beside   |
+|      | doors          | wall            |             | the wall Yun climbs  |
+|      |                |                 |             | in M2                |
+| 10   | The medicine   | Coffin Row,     | about -44   | It has room and no   |
+|      | store, with a  | west gorge      |             | plan yet. It suits   |
+|      | yard           |                 |             | levels 7 to 9, and a |
+|      |                |                 |             | footbridge comes in  |
+|      |                |                 |             | from the Gauge       |
+| 12   | The records    | West Market, by | about +12   | The upper floors of  |
+|      | hall           | the square      |             | the company's        |
+|      |                |                 |             | offices. He breaks   |
+|      |                |                 |             | in from the roof     |
+| 18   | The riggers'   | Station Road,   | 0 to +110   | An ordinary block    |
+|      | tower          | east arm        |             | above the line. One  |
+|      |                |                 |             | long climb outside,  |
+|      |                |                 |             | and a ledge to catch |
+|      |                |                 |             | Wing on              |
+| 23   | The freight    | The Foundry,    | about -146  | Above the flood      |
+|      | yard and the   | end of the west |             | doors, at the city's |
+|      | edge gate      | arm             |             | south edge, where a  |
+|      |                |                 |             | line can leave by    |
+|      |                |                 |             | tunnel               |
+| 30   | The front      | West Market, by | 0           | The list hangs in    |
+|      | hall, the      | the square      |             | the square, so the   |
+|      | complaints     |                 |             | door should face it  |
+|      | desk           |                 |             |                      |
+
+The front hall and the records hall are one building, so there are five to
+build. The upper city draws West Market and Station Road above +12.

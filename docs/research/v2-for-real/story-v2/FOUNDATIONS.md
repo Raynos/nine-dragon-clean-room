@@ -970,9 +970,9 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 
 ### M1
 
-- **C1** (4.2). In the second shot show the market's terrace high on the wall,
-  and the cable running in low over it. The 250 metres are out in the middle.
-  The forty are at the end.
+- **C1** (4.2). In the second shot show the market's terrace on its spur of
+  rock, in the middle of the valley, and the cable running in low over it. The
+  250 metres are out in the middle. The forty are at the end.
 - **In the car, before** (11.1). One line: "Edge gate's still shut." "Company
   gate. It'll open when they say." The company owns the crossings and the next
   city's lights. Once a week a water train goes out.
@@ -1298,8 +1298,9 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 
 - **1. The front door** (6.24). The boy with the lamp sits in a drain mouth
   above the fall. You can see it from one bridge, if you know where to look.
-- **2. The top of the shaft** (6.25). The post is a week old. They've had eleven
-  people up it, and a sergeant wrote all of them down as copper thieves.
+- **2. The top of the shaft** (6.25). The post has stood there since before
+  the first climber. They've had eleven people up the shaft, one a night, and a
+  sergeant wrote all of them down as copper thieves.
 - **3. Showtime** (6.26). Behind the cloth is the company's relay: a steel
   cabinet, with a cable to every district. Wu opens it.
 - **4. Is it on?** (6.27, 6.28). Not everybody laughs. A woman calls a name,
@@ -1536,9 +1537,10 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
 - **2. By the hour** (1.25, 8.8). A family from Sparrow Town. They have been
   dark since the riverside was. The grandfather is in a chair with a coat over
   him, and the coat is over his face.
-- **2. By the hour** (8.6). The train stops at the foundry siding, above the
-  welded gate. Wu and the bag go down the pump shaft by ladder and then by the
-  dried stair. The Rail King carries the bag to the top rung himself.
+- **2. By the hour** (8.6). The train ends at the market. The Rail King locks
+  his cab and walks Wu down the long stair to the pump shaft. She and the bag go
+  down it by ladder and then by the dried stair. He carries the bag to the top
+  rung himself.
 - **2. By the hour** (6.18). Wu has the dial under her arm. "I'll read it to
   you."
 - **3. The market** (8.4). The same gold band, whichever gift it was.
