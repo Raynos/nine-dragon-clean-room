@@ -53,6 +53,9 @@ jobs:
           key: dead-drop-${{ hashFiles('tools/dead-drop.ts') }}
       - run: node tools/site.mjs dist-site
       - run: node tools/films.mjs dist-site/next/films
+      # Whoever plays while a new version goes out still needs the files of his own.
+      - run: node tools/keep-old.mjs dist-site https://raynos.github.io/nine-dragon-clean-room/
+        continue-on-error: true
       # What holds back publishing: the types, the site's own tests, and the job after this one.
       # The full tests run beside this in tests.yml, and do not hold it back.
       - run: npx tsc --noEmit
