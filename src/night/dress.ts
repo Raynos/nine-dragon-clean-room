@@ -5,6 +5,7 @@ import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
 import { openLane, type LaneName } from '../look/catalogue/lane';
 import { layLuggage, type LaidPiece } from '../look/catalogue/luggage';
+import { openNightMarket, type NightMarketName } from '../look/catalogue/night-market';
 import { LAID, STANDS, marketProps } from '../look/catalogue/market-props';
 import { Green } from '../look/green/green';
 import { Block, type Ask, type PartName } from '../look/kit/block';
@@ -27,10 +28,23 @@ const THINGS: readonly { name: LaneName; at: V3; turn: number; paint?: string; s
   { name: 'bicycle', at: [8.1, 0, 13.45], turn: 4, solid: [0.9, 1, 0.2] }, { name: 'letter-boxes', at: [10.2, 1.25, 13.12], turn: 0 }, { name: 'meter', at: [11.2, 1.5, 13.12], turn: 0 }, { name: 'freight-crate', at: [12, 0, 13.45], turn: 6, solid: [0.35, 0.8, 0.24] }, { name: 'jar-crate', at: [12, 0.41, 13.45], turn: -8 },
   { name: 'camellia-pot', at: [13.4, 0, 14.4], turn: 0, solid: [0.3, 1, 0.3] }, 
   // the passage to the east hall, and its shop
-  { name: 'awning', at: [22.68, 2.62, 10], turn: -90, paint: 'ochre' }, { name: 'kumquat-pot', at: [22.3, 0, 8.75], turn: 0, solid: [0.3, 1, 0.3] }, { name: 'tricycle', at: [17.6, 0, 11.15], turn: 3, solid: [1.05, 1, 0.42] }, { name: 'wheel-sign', at: [19.4, 2.5, 8.32], turn: 0 }, { name: 'letter-boxes', at: [16.2, 1.25, 8.32], turn: 0 },
+  { name: 'awning', at: [22.68, 2.62, 10], turn: -90, paint: 'ochre' }, { name: 'kumquat-pot', at: [22.3, 0, 8.75], turn: 0, solid: [0.3, 1, 0.3] }, { name: 'letter-boxes', at: [16.2, 1.25, 8.32], turn: 0 },
   // the two in the west
   { name: 'awning', at: [-13.68, 2.62, 10], turn: 90 }, { name: 'tea-plaque', at: [-9.2, 2.5, 8.32], turn: 0 }, { name: 'meter', at: [-7.2, 1.5, 8.32], turn: 0 }, { name: 'camellia-pot', at: [-13.3, 0, 8.8], turn: 0, solid: [0.3, 1, 0.3] },
-  { name: 'awning', at: [-15.68, 2.62, 0], turn: 90, paint: 'grey' }, { name: 'freight-crate', at: [-8.4, 0, -1.4], turn: 4, solid: [0.35, 0.8, 0.24] }, { name: 'freight-crate', at: [-8.35, 0.41, -1.38], turn: -7 }, { name: 'jar-crate', at: [-9.2, 0, -1.42], turn: 2, solid: [0.3, 0.3, 0.2] }, { name: 'wheel-sign', at: [-11.4, 2.5, 1.68], turn: 180 },
+  { name: 'awning', at: [-15.68, 2.62, 0], turn: 90, paint: 'grey' }, { name: 'wheel-sign', at: [-11.4, 2.5, 1.68], turn: 180 },
+];
+/** what one comes to look at: kites and lanterns by the way to the stair street, goldfish by the tea, masks, birds and a shadow play in the east */
+const SHOWS: readonly { name: NightMarketName; at: V3; turn: number; paint?: string; solid?: readonly [hx: number, high: number, hz: number] }[] = [
+  { name: 'kite-stall', at: [-9.9, 0, -1.22], turn: 0, solid: [1.3, 2, 0.4] }, { name: 'night-sign', at: [-6.2, 2.75, 1.69], turn: 180, paint: 'red' }, { name: 'snack-lantern', at: [-14.2, 2.2, -1.69], turn: 0 },
+  { name: 'goldfish', at: [-9.6, 0, 8.76], turn: 0, solid: [0.7, 1.5, 0.38] }, { name: 'lantern-rack', at: [-6.9, 0, 11.4], turn: 180, solid: [0.7, 2, 0.24] }, { name: 'night-sign', at: [-5.3, 2.75, 8.32], turn: 0, paint: 'green' }, { name: 'snack-lantern', at: [-12.4, 2.2, 8.32], turn: 0 },
+  { name: 'snack-lantern', at: [-7.4, 2.3, -1.69], turn: 0 }, { name: 'snack-lantern', at: [-12.4, 2.3, 1.69], turn: 180 }, { name: 'snack-lantern', at: [-9.2, 2.3, 11.69], turn: 180 }, { name: 'snack-lantern', at: [16.6, 2.3, 11.69], turn: 180 }, { name: 'sand-pail', at: [15.2, 0, 11.4], turn: 180 }, { name: 'sand-pail', at: [15.6, 0, 11.42], turn: 160 },
+  { name: 'mask-cabinet', at: [17.9, 0, 8.5], turn: 0, solid: [0.66, 2.1, 0.17] }, { name: 'masks', at: [17.9, 0.225, 8.5], turn: 0 }, { name: 'shadow-screen', at: [18.2, 0, 11.45], turn: 180, solid: [1.04, 1.8, 0.2] }, { name: 'bird-cages', at: [20.6, 0, 11.25], turn: 180, solid: [0.47, 1.6, 0.38] }, { name: 'night-sign', at: [15.6, 2.75, 8.32], turn: 0 }, { name: 'snack-lantern', at: [20.6, 2.2, 8.32], turn: 0 },
+  { name: 'snack-lantern', at: [-0.6, 2.2, 13.1], turn: 0 }, { name: 'snack-lantern', at: [5.4, 2.2, 13.1], turn: 0 }, { name: 'lantern-rack', at: [-1.2, 0, 13.4], turn: 0, solid: [0.7, 2, 0.24] },
+];
+/** the light of what glows, on the floor and the walls round it. (Hung high: lower, each stood as a star in the shop's pane at the end) */
+const GLOWS: readonly Lamp[] = [
+  { at: [-6.2, 2.2, 0.9], colour: [1, 0.2, 0.22], power: 40, reach: 7, kind: 'sign' }, { at: [-9.9, 2.5, 0.2], colour: WARM, power: 95, reach: 8, kind: 'lamp' }, { at: [-7.2, 1.6, 10.7], colour: [1, 0.5, 0.2], power: 60, reach: 7, kind: 'lamp' }, { at: [-9.6, 3, 9.6], colour: [0.5, 0.9, 1], power: 60, reach: 7, kind: 'lamp' },
+  { at: [17.9, 3, 9.9], colour: WARM, power: 95, reach: 8, kind: 'lamp' }, { at: [18.2, 1.2, 10.8], colour: [1, 0.72, 0.4], power: 35, reach: 5, kind: 'lamp' }, { at: [20.6, 3, 10.3], colour: WARM, power: 60, reach: 6, kind: 'lamp' }, { at: [-1.2, 1.4, 14.1], colour: [1, 0.5, 0.2], power: 18, reach: 5, kind: 'lamp' },
 ];
 /** the trader's table, seen from the aisle: x along it to his left, z towards the buyer from its back */
 const WARES: readonly { name: LaidPiece['name']; at: readonly [x: number, y: number, z: number]; turn: number; paint?: string }[] = [
@@ -58,17 +72,19 @@ export async function dressed(): Promise<NightMarket> {
   // (the lamp by the western passage burns the white tiles beside it out, seen from this darker side)
   for (const [i, l] of lamps.entries()) if (Math.hypot(l.at[0] + 3.5, l.at[2] - 10.6) < 0.3) lamps[i] = { ...l, power: l.power * 0.35 };
   for (const [x, z, t] of [[13.55, 12.4, 90]] as const) put('crates', x, z, t);
-  (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps);
+  (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps, ...GLOWS);
 
   // (the lens stays out from between the cloths on their line in the lane, and out of the trader's wares)
   m.lens.push(box(4.5, 9.2, 1.9, 2, 0.1, 1.1));
 
   const lane = await openLane(), g = new Green();
   for (const { name, at, turn, paint, solid } of THINGS) { g.at(at, turn, () => lane.put(g, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) ground.solids.push({ ...box(at[0], at[2], solid[0], solid[1], solid[2], at[1]) }); }
+  const night = await openNightMarket(), n = new Green();
+  for (const { name, at, turn, paint, solid } of SHOWS) { n.at(at, turn, () => night.put(n, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) ground.solids.push(box(at[0], at[2], ...solid)); }
   const wares = await layLuggage(WARES.map(({ at: [x, y, z], turn, ...w }) => ({ ...w, at: [his.x - x, 0.75 + y, back - z] as V3, turn: turn + 180 })));
   const prints = [...m.prints, ...BOARDS.map(({ name, at, turn, big = 1 }) => ({ name, at: new THREE.Matrix4().makeRotationY(turn * RAD).scale(new THREE.Vector3(big, big, big)).setPosition(...at) }))];
   const power = uniform(1), [signs, props] = await Promise.all([printed(prints, power), marketProps(STANDS, LAID)]); states.takes(props.kept);
   ground.solids.push(...props.solids.map(({ yaw, ...q }): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))); solids.push(...props.solids);
-  const things: THREE.Object3D[] = [signs, props.mesh, lane.mesh(g), wares.mesh];
+  const things: THREE.Object3D[] = [signs, props.mesh, lane.mesh(g), night.mesh(n), wares.mesh];
   return Object.assign(m, { things, draw(_dt: number, light: { readonly lit?: number }) { power.value = light.lit ?? 1; } });
 }
