@@ -144,12 +144,12 @@ export const slip: Beat = ({ game, fresh }) => {
 
 /** He puts his eye to it. Roof below roof, no light in any window, black water. Then a lamp: two short, one long */
 export const slit: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('foot'); const folk = atGate(game), { slit: s, lamp } = GATE; let t = -1, cued = false, left = false; const { hero } = game; game.show('lamp', 'off'); folk.get('yun').looks = () => hero.pos;
+  if (fresh) game.put('foot'); const folk = atGate(game), { slit: s, lamp } = GATE; let t = -1, left = false, ghost: (() => void) | null = null; const { hero } = game; game.show('lamp', 'off'); folk.get('yun').looks = () => hero.pos;
   const eye = at(s.x, 0, s.y), use = (): void => { if (t < 0) { t = 0; game.put('slit'); } }, IN = 1.1, LAMP = 4.4, SAID = 8.8, OUT = 14;
   return {
     get hands() { return t < 0 ? 'walk' as const : 'none' as const; },
     tick(dt) {
-      if (t < 0) return 'on'; t += dt; if (t > LAMP) game.show('lamp', 'on'); if (t > SAID && !cued) { cued = true; game.cue('lamp-seen'); folk.put('yun', -0.55, 0.75, PI); folk.get('yun').looks = null; }
+      if (t < 0) return 'on'; t += dt; if (t > LAMP) game.show('lamp', 'on'); if (t > SAID && !ghost) { /* (said over the lens: a line that only waits for its cue would wait for the lens to end, and be lost) */ ghost = game.says?.('m3/lamps.ghost') ?? (() => undefined); folk.put('yun', -0.55, 0.75, PI); folk.get('yun').looks = null; }
       return left || t > OUT + 3.6 ? 'done' : 'on';
     },
     use: () => (t < 0 && dist(hero.pos, { x: s.x, z: 0 }) < 1.5 ? { at: { x: eye.x, y: s.y, z: 0 }, word: 'Look', press: use } : null),
@@ -160,7 +160,7 @@ export const slit: Beat = ({ game, fresh }) => {
       const k = ease(t / IN), z = 0.5 - 0.66 * k, look = ease((t - LAMP + 1) / 3), yaw0 = 0, to = { x: lamp.x - s.x, y: lamp.y - s.y, z: lamp.z - z }, yaw = yaw0 + (Math.atan2(-to.x, -to.z) - yaw0) * (0.15 + 0.85 * look), pitch = -0.12 * k + (Math.atan2(to.y, Math.hypot(to.x, to.z)) + 0.12) * look;
       return { eye: { x: s.x, y: s.y, z }, look: { yaw, pitch }, fov: 48 - 18 * look, near: 0.03, hero: false };
     },
-    stop() { game.show('lamp', 'off'); },
+    stop() { ghost?.(); game.show('lamp', 'off'); },
   };
 };
 /** "The door's down!", and back up */

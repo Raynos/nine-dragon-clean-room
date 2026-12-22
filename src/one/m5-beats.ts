@@ -172,7 +172,8 @@ export const step: Beat = ({ game }) => {
 const housemates = once((game: Game) => { const peng = put(game, 'peng', PENG, 'peng'), glue = put(game, 'glue', GLUE, 'glue'), look = (s: Standing) => () => (flat(game.hero.pos, s.pos) < 3.4 ? game.hero.pos : null); peng.looks = look(peng); glue.looks = look(glue); return { peng, glue }; });
 export const house: Beat = ({ game, fresh }) => {
   if (fresh || game.hero.pos.z < 20) game.put('start'); housemates(game); nineOf(game);
-  return { hands: 'walk', tick: () => (game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5 ? 'done' : 'on'), stop() {} };
+  // (whoever runs up hears the house out: the next beat's words would cut it off. For so long at the most)
+  let up = false, t = 0; return { hands: 'walk', tick: (dt) => { up ||= game.hero.pos.z < ROOF.mouth - 0.8 && game.hero.pos.y > -0.5; if (up) t += dt; return up && (t > 12 || (game.said?.('house') ?? true)) ? 'done' : 'on'; }, stop() {} };
 };
 /** Shing's last words come from every window. She sits there already; he goes to her. She can be spoken to when the block has said goodnight */
 export const goodnight: Beat = ({ game, fresh }) => {

@@ -61,7 +61,7 @@ export const mat: Beat = ({ game, fresh }) => {
   fight.moves ??= new Moves(fight, { does: (id) => id === 'stop' });
   const kang = folk.put('kang', MAT.kangs, 0.12, 0, 0), stand = new Two(fight, { at: { x: 0, y: 0, z: 0.1 }, out: 0, wide: 1.1, inside: { x: 0, y: 0, z: -6 } });
   kang.looks = null;
-  let sent = 0, next = 0.4, inside = 0, quiet = 0, told = false, went = 0, waited = 0, his = -9, bar = -9, over = false; const falls: { f: Foe; at: number }[] = [];
+  let sent = 0, next = 0.4, inside = 0, quiet = 0, told = false, beside = 0, went = 0, waited = 0, his = -9, bar = -9, over = false; const falls: { f: Foe; at: number }[] = [];
   const here = (): Foe[] => fight.foes.filter((f) => f.open && f.alive);
   /** the front rank takes the rest with it, one after the other, and those who had it twice stay down there */
   const push = (): void => {
@@ -116,7 +116,7 @@ export const mat: Beat = ({ game, fresh }) => {
     hands: 'all', /** (for a bot) */ stand, get count() { return `${sent - here().length - inside} of ${MAT.all}`; },
     tick(dt) {
       stand.tick(); places(); if (gap.mine && !gap.mine.act) waited += dt;
-      const near = Math.hypot(hero.pos.x - kang.pos.x, hero.pos.z - kang.pos.z) < 2.2; if (!told && near) { told = true; game.cue('beside-kang'); }
+      const near = Math.hypot(hero.pos.x - kang.pos.x, hero.pos.z - kang.pos.z) < 2.2; /* (in the fight: said just before it, the line would wait for it to be over) */ beside = near && fight.fighting ? beside + dt : 0; if (!told && beside > 0.25) { told = true; game.cue('beside-kang'); }
       const n = here().length; next -= dt;
       if (next <= 0 && sent < MAT.all && n < MAT.up && !(sent === MAT.all / 2 && n)) { send(); next = sent === MAT.all / 2 ? MAT.breath : MAT.every; }
       for (let i = falls.length; i--;) if (fight.time >= falls[i].at) {
