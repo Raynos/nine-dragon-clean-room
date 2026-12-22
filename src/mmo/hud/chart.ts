@@ -6,7 +6,7 @@ import type { Seen } from './hud';
 import type { Plan } from './plan';
 import { fights, known, named } from './target';
 
-export const COLOUR: Record<Mark['kind'], string> = { goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
+export const COLOUR: Record<Mark['kind'], string> = { goal: '#f7cf6b', giver: '#f7cf6b', board: '#f7cf6b', shop: '#8fd8c4', food: '#f2a65a', activity: '#7fb8ff', view: '#e6e0ff', mission: '#ffd76a', camp: '#e5623f', elite: '#ff8a3c', rare: '#c08cff', door: '#d9cbb0', friend: '#7fd08a', loot: '#fff1c9' };
 export const FOE = '#ff4a35', ASLEEP = '#c9674f';
 export interface Paper { w: number; h: number; dpr: number }
 const sizes = new WeakMap<HTMLCanvasElement, string>();
@@ -28,8 +28,8 @@ export function chart(g: CanvasRenderingContext2D, { w, h, dpr }: Paper, o: Char
   /** on another storey: a small arrow says up or down */
   const storey = (x: number, y: number, dy: number, fill: string): void => { if (Math.abs(dy) < 2.6) return; const d = dy > 0 ? -1 : 1; g.beginPath(); g.moveTo(x - 3 * u, y + d * 6 * u); g.lineTo(x + 3 * u, y + d * 6 * u); g.lineTo(x, y + d * 10 * u); g.closePath(); g.fillStyle = fill; g.fill(); };
   const write = (text: string, x: number, y: number): void => { g.font = `600 ${13 * dpr}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.lineWidth = 3.5 * dpr; g.lineJoin = 'round'; g.strokeStyle = '#0b0809'; g.strokeText(text, x, y); g.fillStyle = '#fff1d6'; g.fillText(text, x, y); };
-  const pin = (q: Mark): void => { const { x, y, out } = on(q.at); if (out && !(q.rim ?? q.kind === 'goal')) return; const fill = q.back ? '#8a8178' : COLOUR[q.kind]; dot(x, y, (q.kind === 'goal' ? 5.4 + 0.7 * Math.sin(o.beat * 4) : 4.4) * u, fill, q.kind !== 'friend' && q.kind !== 'loot'); if (!out) storey(x, y, q.at.y - p.y, fill); if (!round && !out && q.name) write(q.level ? `${q.name}, ${q.level}` : q.name, x, y - 9 * u); };
-  for (const q of o.mmo.marks) pin(q);
+  const pin = (q: Mark): void => { const { x, y, out } = on(q.at); if (out && !(q.rim ?? q.kind === 'goal')) return; const fill = q.back || q.done ? '#8a8178' : COLOUR[q.kind]; dot(x, y, (q.kind === 'goal' ? 5.4 + 0.7 * Math.sin(o.beat * 4) : 4.4) * u, fill, q.kind !== 'friend' && q.kind !== 'loot'); if (!out) storey(x, y, q.at.y - p.y, fill); if (!round && !out && q.name) write(q.level ? `${q.name}, ${q.level}` : q.name, x, y - 9 * u); };
+  for (const q of o.mmo.pins) pin(q);
   for (const f of fight.foes) if (fights(f) && known(f)) { const { x, y, out } = on(f.pos); if (out) continue; const fill = f.awake ? FOE : ASLEEP, big = named(f) || f.rank !== 'common'; g.globalAlpha = f.awake ? 1 : 0.75; dot(x, y, (big ? 5 : 3.5) * u, fill, big); storey(x, y, f.pos.y - p.y, fill); g.globalAlpha = 1; if (!round && big) write(f.name, x, y - 9 * u); }
   if (o.to) pin({ id: 'to', kind: 'goal', at: o.to });
   // him: an arrow the way his body stands

@@ -12,10 +12,37 @@ export type Quality = 0 | 1 | 2 | 3;
 
 /** a pin on the round map and the big one. Foes are not marks: the map finds them in the fight */
 export interface Mark {
-  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'camp' | 'elite' | 'rare' | 'door' | 'friend' | 'loot';
+  id: string; kind: 'goal' | 'giver' | 'board' | 'shop' | 'food' | 'activity' | 'view' | 'mission' | 'camp' | 'elite' | 'rare' | 'door' | 'friend' | 'loot';
   at: Vec; name?: string; level?: number;
   /** a camp that is empty now: s until they are back */ back?: number;
+  /** somebody with a quest: he has one to give, it is running, or he waits for its end */ quest?: QuestState;
+  /** his sign hangs in the picture as well, so far over `at` (m). Left out: over 2.15 for people, camps have none. Null: only on the maps */ over?: number | null;
+  /** he has been there or has found it already: drawn pale */ done?: boolean;
   /** shown on the round map's rim when it is further away than the map reaches */ rim?: boolean;
+}
+/** 'new': to be had here; 'running'; 'ready': all done, back to whoever gave it; 'done': over */
+export type QuestState = 'new' | 'running' | 'ready' | 'done';
+/** One quest in the log (key J). The story's own mission is not in here: the page's goal line has that */
+export interface Quest {
+  id: string; name: string; kind: 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** who gave it, and where */ from?: string; area?: string;
+  /** what it is about, in the story's own words */ about?: string; lines: Task['lines']; /** where he has to go now */ at?: Vec | null; level?: number;
+  pays?: { xp?: number; coins?: number; thing?: { name: string; quality: Quality; picture: PictureId } };
+  /** he gives it up. Left out: he can't */ drop?(): void;
+}
+/** One place with a name. `found`: what there is to be found in it, counted: { word: 'Viewpoints', have: 1, of: 4 } */
+export interface Area { id: string; name: string; under?: string; levels?: readonly [number, number]; found: readonly { word: string; have: number; of: number }[] }
+/** One thing on a shop's shelf. `slot`, `level`, `quality`, `better` and `than` as in Thing, if it is something to wear */
+export interface Offer {
+  id: string; name: string; picture: PictureId; price: number; does: string; about?: string; quality?: Quality; slot?: Thing['slot']; level?: number; better?: -1 | 0 | 1; than?: string;
+  /** how many there are; left out: as many as he wants */ left?: number; /** why he can't have it just now: 'Level 4', 'Sold out'. Too few coins the window sees by itself */ not?: string | null;
+}
+/** A shop, while its window is open. The screen draws it and asks; whoever owns the shop does it, pays, saves, and writes `stock` anew */
+export interface Shop {
+  id: string; name: string; /** who stands behind it: a name of story/people.json for a face */ keeper?: string; word?: string; stock: readonly Offer[];
+  /** false: it did not happen */ buy(id: string): boolean;
+  /** what he would get for a thing out of his bag, and the sale. Left out: this shop buys nothing */ worth?(id: number): number; sell?(id: number): boolean;
+  /** a smith: what the next step of a thing costs and gives (worn or in the bag), null: it can't go further; and doing it */ improve?: { cost(id: number): { coins: number; parts: number; does: string } | null; do(id: number): boolean };
+  /** the window has been shut, and `mmo.shop` is null again */ left?(): void;
 }
 /** Something he has on him for a while */
 export interface Buff { id: string; name: string; deed: DeedId; /** s that are left, of how many; null: until something ends it */ left: number | null; of: number | null; /** it harms him */ bad?: boolean }
@@ -39,6 +66,7 @@ export type Note =
   | { type: 'level'; level: number; /** what he can do now that he could not before: 'Rising Cut' */ gives: readonly string[] }
   | { type: 'zone'; name: string; under?: string; /** the levels of its foes */ levels?: readonly [number, number] }
   | { type: 'task'; name: string; what: 'new' | 'done' | 'failed' }
+  | { type: 'found'; name: string; /** 'Viewpoint', and how many of them he has now */ word: string; have?: number; of?: number }
   | { type: 'say'; text: string };
 
 export class Mmo {
@@ -46,11 +74,24 @@ export class Mmo {
   level = 1; xp = 0; /** experience from this level to the next; 0: there is none above it */ next = 0; coins = 0;
   /** the level he fights at here: in an earlier mission lower than his own, and what he can do is that level's. Null: his own */ fights: number | null = null;
   /** where he is, under the round map: 'The gorge line' */ zone: string | null = null;
-  marks: readonly Mark[] = []; tasks: readonly Task[] = []; buffs: readonly Buff[] = []; items: readonly Item[] = [];
+  /** (those of the fight and the camps: MMO PLAY's own. Everybody else uses `pin`) */ marks: readonly Mark[] = []; tasks: readonly Task[] = []; buffs: readonly Buff[] = []; items: readonly Item[] = [];
   /** what he wears, and what is in the bag, the newest first; `room`: how many go in. Written anew only when it changes */
   worn: Readonly<Partial<Record<Thing['slot'], Thing>>> = {}; bag: readonly Thing[] = []; room = 0; /** scrap for the smith */ parts = 0;
   /** he puts that one on, out of the bag; and takes that one apart for scrap. Null: there is no bag yet. False: it is not in there, or cannot be */
   wear: ((id: number) => boolean) | null = null; salvage: ((id: number) => boolean) | null = null;
+  /** the place he is in, and all he may know of. (`zone` is only the words under the round map; left null, the area's name stands there) */
+  area: Area | null = null; areas: readonly Area[] = [];
+  /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
+  /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
+  private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
+  /** Many write marks, quests and buffs: each under a name of its own, the whole list each time, and nobody touches another's. An empty list takes them away */
+  pin(who: string, marks: readonly Mark[]): void { if (marks.length) this.pinned.set(who, marks); else this.pinned.delete(who); }
+  buff(who: string, buffs: readonly Buff[]): void { if (buffs.length) this.felt.set(who, buffs); else this.felt.delete(who); }
+  log(who: string, quests: readonly Quest[]): void { if (quests.length) this.logged.set(who, quests); else this.logged.delete(who); }
+  /** everybody's together, for whoever draws them */
+  get pins(): readonly Mark[] { return this.pinned.size ? [...this.marks, ...[...this.pinned.values()].flat()] : this.marks; }
+  get has(): readonly Buff[] { return this.felt.size ? [...this.buffs, ...[...this.felt.values()].flat()] : this.buffs; }
+  get quests(): readonly Quest[] { return [...this.logged.values()].flat(); }
   private readonly ears: ((n: Note) => void)[] = [];
   on(f: (n: Note) => void): void { this.ears.push(f); }
   note(n: Note): void { for (const f of this.ears) f(n); }

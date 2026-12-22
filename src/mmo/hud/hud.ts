@@ -77,7 +77,7 @@ export class Hud {
   }
 
   private drawBuffs(g: Seen): void {
-    const f = g.fight.fighter, all = [...this.mmo.buffs.map((b) => ({ ...b })),
+    const f = g.fight.fighter, all = [...this.mmo.has.map((b) => ({ ...b })),
       ...(f.counter > 0 ? [{ id: 'counter', name: 'Counter', deed: 'cut' as DeedId, left: f.counter, of: null, bad: false }] : []),
       ...(f.edge > 0 ? [{ id: 'edge', name: 'Sharp edge', deed: 'blade' as DeedId, left: f.edge, of: null, bad: false }] : [])];
     const is = all.map((b) => b.id).join(); if (is !== this.buffsAre) { this.buffsAre = is; this.buffs.replaceChildren(...all.map((b) => { const el = h('span', b.bad ? 'bad' : '', h('i'), h('em')); el.firstElementChild!.innerHTML = deed(b.deed); el.title = b.name; el.setAttribute('aria-label', b.name); return el; })); }
@@ -120,10 +120,13 @@ export class Hud {
   private note(n: Note): void {
     const line = this.line.bind(this);
     if (n.type === 'xp') { line('xp', `+${n.amount} experience`, ...(n.from ? [h('small', '', n.from)] : [])); if (n.at) this.over.number(n.at, `+${n.amount} XP`, 'xp'); }
-    else if (n.type === 'coins') line('coins', `+${n.amount} coins`, ...(n.from ? [h('small', '', n.from)] : []));
+    else if (n.type === 'coins') {
+      // (what one man brings stands in one line)
+      const last = this.lines.at(-1), of = last?.el.querySelector('small'); if (last?.el.className === 'xp' && last.left > STAYS - 0.3 && (of?.textContent ?? '') === (n.from ?? '')) { const coins = h('b', '', `+${n.amount} coins`); if (of) of.before(coins); else last.el.append(coins); last.el.classList.add('and'); } else line('coins', `+${n.amount} coins`, ...(n.from ? [h('small', '', n.from)] : []));
+    }
     else if (n.type === 'loot') { const art = h('i'); if (n.picture) art.innerHTML = picture(n.picture); line(`loot q${n.quality}`, ...(n.picture ? [art] : []), `${n.name}${(n.count ?? 1) > 1 ? ` x${n.count}` : ''}`); }
     else if (n.type === 'say') line('', n.text);
-    else { if (n.type === 'task') line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); this.toasts.push(n); }
+    else { if (n.type === 'task') line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); this.toasts.push(n); }
   }
   private drawLog(dt: number): void {
     // (on glass there is no room for it to stay)
@@ -131,7 +134,8 @@ export class Hud {
     if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); return; } const n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', `New: ${x}`))]
       : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`)] : [])]
-        : n.type === 'task' ? [h('small', '', n.what === 'new' ? 'New contract' : n.what === 'done' ? 'Contract done' : 'Contract failed'), h('strong', '', n.name)] : [];
+        : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]
+          : n.type === 'task' ? [h('small', '', n.what === 'new' ? 'New contract' : n.what === 'done' ? 'Contract done' : 'Contract failed'), h('strong', '', n.name)] : [];
     this.toast.className = `mmo-toast on ${n.type}`; this.toast.replaceChildren(...rows); this.toastLeft = n.type === 'level' ? 3.4 : 2.8;
   }
 }

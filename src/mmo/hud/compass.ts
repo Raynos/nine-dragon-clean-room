@@ -20,7 +20,7 @@ export class Compass {
   draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
     chart(this.g, sized(this.canvas), { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
-    say(this.zone, mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawFight(now, comes); this.drawTasks(p);
+    say(this.zone, mmo.zone ?? mmo.area?.name ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawFight(now, comes); this.drawTasks(p);
   }
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
   private drawFight(now: Seen, comes: Vec | null): void {
