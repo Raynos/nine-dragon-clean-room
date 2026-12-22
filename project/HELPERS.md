@@ -72,6 +72,7 @@ Read this first, then your row in
   `timing.mjs` do it by themselves, and nobody new gets in under 15 GB of free disk. Start any
   other run over 2 GB with `python3 tools/ship/room.py run --gb 4 --kind strength -- <command>`
   (`whole`, `strength`, `pages` or `types`), and see who is in with `python3 tools/ship/room.py list`.
+  Ask for what the run needs: far above that it is stopped. All the rules are in `project/TOOLS.md`.
 - Who waits in that line does something else meanwhile (drawing, hand sums, reading pictures) and
   never starts past it. A small test may go in beside the whole city's run: put `NEED_GB=1.5` before
   `mini-run.sh`, which ends it above 2 GB; `test.mjs` with up to 3 files does it by itself.

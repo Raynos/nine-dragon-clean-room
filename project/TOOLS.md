@@ -6,6 +6,29 @@ Nothing in `$T` belongs in this repository.
 
 Big jobs wait their turn: put `node tools/timing.mjs --busy --` in front of the command.
 
+## The line for memory
+
+Pictures, films, type checks, tests and strength runs all go through one line, so that together
+they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.mjs`, `try.mjs` and
+`mini-run.sh` use it by themselves. For anything else over 2 GB, put
+`python3 tools/ship/room.py run --gb 4 --kind strength --what "name" --` in front.
+`python3 tools/ship/room.py list` shows who is in, who waits, and browsers running outside it.
+
+- **Order:** the whole city, then strength runs, pages and films, type checks and tests. Whoever has
+  waited 10 minutes goes by arrival, before all but the whole city. After every two other runs the
+  smallest waiting test gets a turn, unless somebody has waited 25 minutes.
+- **Passing:** when the first in line has not fitted for 3 minutes, others that fit may go in, until
+  it has stood first for 15. Nobody passes the whole city.
+- **Beside the whole city** no test goes in, except by the small door: 1.5 GB at most, two at a time.
+- **Ask for what you need.** Whoever holds more than twice that is told so. Above three times, or
+  above 20 GB, the run is stopped, with the reason in its own output. Under 4 GB nobody is stopped,
+  and whoever asked for more than 20 GB may hold it.
+- **Nobody new gets in** under 15 GB of free disk, or while memory is being moved to the swap file.
+- **A red main goes first:** a single short test that mends it, 3 minutes and 3 GB at most, never in
+  a quiet window. Ask the lead rows' helper, who checks that main is really red. Nobody else puts
+  runs first, and each one is written down with its reason.
+- Close the browser after each view: a page that is left gives none of its 1 to 2 GB back.
+
 ## The game
 
 | Tool             | Version       | Licence      | Test                       |
