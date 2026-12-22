@@ -223,6 +223,16 @@ def down(p):
 if person.get('style') == 'hat':  # long wet hair, loose, coming out from under a hat's brim
     root = scalp(250, lambda c: (side_line(c) > 6) & (c[:, 1] > -30) & (c[:, 2] < -95))
     grow(root, down(root), rng.uniform(110, 175, len(root)), rng.uniform(5, 9, len(root)), rng.integers(2, 6, len(root)), 8, gravity=1.1, off=rng.uniform(1, 6, len(root)), wander=.3, tip=.5)
+    # The back is what a player sees most: those broad locks looked like cut paper there. They are drawn, so that the front stays
+    # as it was approved, and replaced: a dense dark layer on the skin, and fine wet strands over it that end where the scarf begins.
+    strips.pop()
+    front, rng = rng, np.random.default_rng(23)
+    root = scalp(200, lambda c: (side_line(c) > -4) & (c[:, 1] > -46) & (c[:, 1] < 40) & (c[:, 2] < -84))
+    grow(root, down(root), np.clip(root[:, 1] + rng.uniform(56, 80, len(root)), 22, 130), rng.uniform(7, 11, len(root)), rng.integers(2, 6, len(root)), 5, gravity=1.6, off=rng.uniform(.6, 2.2, len(root)), wander=.25, tip=.35, shade=0.)
+    root = scalp(120, lambda c: (side_line(c) > 2) & (c[:, 1] > -34) & (c[:, 1] < 62) & (c[:, 2] < -84))
+    n = len(root)
+    bundle(root, down(root), np.clip(root[:, 1] + rng.uniform(58, 98, n), 36, 160), (.6, 1.5), 4, 8, 4.6, rng.uniform(2, 6, (n, 1, 1, 1)), rng.uniform(.14, .40, (n, 1, 1, 1)), .05, gravity=1.8, off=rng.uniform(2.5, 9, n), wander=.45)
+    rng = front
     for s, n in ((-1, 84), (1, 76)):  # the curtains beside the face, fine and wet, each side as thin as rain
         root = scalp(n, lambda c: (side_line(c) > 0) & (side_line(c) < 34) & (c[:, 0] * s > 50) & (c[:, 1] > 4) & (c[:, 2] > -80) & (c[:, 2] < (4 if s < 0 else -6)))
         way = np.stack([np.full(n, s * .18), np.full(n, -1.), np.full(n, .20)], 1)

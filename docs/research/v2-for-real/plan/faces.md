@@ -115,7 +115,7 @@ Three sizes now: close, play, and far for a figure seen whole.
 | Tea seller    | 44,700 | 13,500 | 6,100 |
 | Roofer        | 55,600 | 12,500 | 3,200 |
 | Ren Tao, with |        |        |       |
-| his hat       | 91,400 | 15,100 | 3,800 |
+| his hat       | 97,100 | 15,300 | 4,000 |
 
 ### The steps, to repeat or go on
 
