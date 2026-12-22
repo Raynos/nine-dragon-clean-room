@@ -27,6 +27,8 @@ const LOOKS: Record<string, Look> = {
   peng: { seed: 61, params: { height: 1.56, build: 0.3, muscle: -0.2, sex: 1, age: 63, skin: 0.4 }, outfit: plain([0.24, 0.05, 0.07], 0.66, LEGS, { col: [0.2, 0.2, 0.21], style: 'bun' }) },
   lok: { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: plain([0.3, 0.2, 0.05], 0.76, LEGS, { col: DARK, style: 'short' }) },
   sister: { seed: 72, params: { height: 1.12, build: -0.6, muscle: -0.4, sex: 1, age: 6, skin: 0.4, headScale: 1.24 }, outfit: plain([0.32, 0.06, 0.05], 0.72, LEGS, { col: DARK, style: 'bun' }) },
+  mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.4 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
+  baby: { seed: 75, params: { height: 0.62, build: -0.2, muscle: -0.4, sex: 1, age: 3, skin: 0.4, headScale: 1.5 }, outfit: plain([0.45, 0.42, 0.36], 0.8, [0.45, 0.42, 0.36], { col: DARK, style: 'short' }) },
   rail: { seed: 81, params: { height: 1.84, build: 0.75, muscle: 0.6, sex: 0, age: 46, skin: 0.46 }, outfit: plain([0.03, 0.07, 0.17], 0.6, LEGS, { col: DARK, style: 'short' }) },
   noodle: { seed: 82, params: { height: 1.68, build: 0.5, muscle: 0.1, sex: 0, age: 52, skin: 0.42 }, outfit: plain([0.3, 0.27, 0.2], 0.66, LEGS, { col: [0.1, 0.1, 0.1], style: 'short' }) },
   laundry: { seed: 73, params: { height: 1.36, build: -0.7, muscle: -0.2, sex: 0, age: 11, skin: 0.44, headScale: 1.14 }, outfit: plain([0.1, 0.17, 0.2], 0.78, LEGS, { col: DARK, style: 'short' }) },
@@ -56,6 +58,13 @@ export function lendHat(h: Hero, to: Hero | null): void {
 }
 
 const _p = new Vector3(), _q = new Quaternion(), _s = new Vector3(), _x = new Vector3();
+/** where somebody was while carried. Their feet are still there when they are set down, and have to come along */
+const WAS = new WeakMap<Hero, { x: number; y: number; z: number; yaw: number }>();
+/** Somebody on their own feet again, at this place: call it before they are first drawn there */
+export function setDown(who: Hero, at: Vec, facing: number): void {
+  const was = WAS.get(who);
+  if (was) { WAS.delete(who); who.carried(was, { ...at, yaw: facing }); }
+}
 /** where a carried body holds on to him: left hand, right hand, from his chest (left, up, forward, m), and which way the elbow goes */
 const GRIPS: Record<RideHow, readonly [readonly number[], readonly number[]]> = {
   onBack: [[-0.05, 0.27, 0.19], [0.05, 0.31, 0.17]], onArmL: [[0.14, 0.12, 0.17], [-0.06, 0.36, -0.13]], onArmR: [[0.06, 0.36, -0.13], [-0.14, 0.12, 0.17]], across: [[0.02, 0.14, 0.2], [-0.1, 0.36, -0.12]],
@@ -73,6 +82,7 @@ export function seat(who: Hero, on: Hero, how: RideHow, facing: number, dt: numb
   const up = _s.set(0, 1, 0).applyQuaternion(_q), lean = Math.atan2(up.x * Math.sin(facing) + up.z * Math.cos(facing), up.y);
   const turn = facing + SEAT[how].turn, hips = who.rig.restPos[who.rig.id.hips];
   const pos = { x: _x.x - hips.z * Math.sin(turn), y: _x.y - hips.y, z: _x.z - hips.z * Math.cos(turn) };
+  WAS.set(who, { ...pos, yaw: turn });
   who.update(dt, { pos, facing: turn, vel: { x: 0, y: 0, z: 0 }, grounded: false, mode: 'move', sprinting: false, armed: false, load: { how, heavy: 0, tired: 0, lean, reach }, wind: wind ?? undefined, wall: null, lip: null, teeter: false, action: null, lookAt: null, gaze: null, hookTarget: null,
     contact: reach > 0.05 ? { weight: 1, left } : { weight: 1, left, right } } as HeroState);
 }
@@ -96,6 +106,8 @@ export class LadenBody extends Body {
   override draw(m: Climber, feet: Vec, dt: number, shown: boolean): void {
     const c = m as Carrier, wind = { x: 0.6, y: m.grounded ? 0 : -m.vel.y * 0.4, z: 0.3 };
     const busy = c.pose;
+    // (whoever is not carried now, and whom no room stands somewhere after this, is not here)
+    for (const h of this.people.values()) if (h !== this.who) h.group.visible = false;
     this.who.update(dt, { ...bodyState(m, feet, { wind }), load: busy });
     this.who.group.visible = shown && !m.dead;
     this.reach += ((m.zip || (m.hook && m.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
@@ -104,7 +116,7 @@ export class LadenBody extends Body {
   }
   /** somebody nobody carries, standing or sitting about */
   stand(id: string, at: Vec, facing: number, dt: number, mode: HeroMode = 'move', more: Partial<HeroState> = {}): void {
-    const h = this.person(id); h.group.visible = true;
+    const h = this.person(id); h.group.visible = true; setDown(h, at, facing);
     h.update(dt, { pos: at, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode, load: null, ...more } as HeroState);
   }
 }
