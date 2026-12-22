@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
 import { M } from '../metrics';
+import { STEADY, SteadyLens } from './steady';
 
 /** the near plane: M.lensRadius must hold all of it, at any window shape (tests/camera.test.ts) */
 export const NEAR = 0.1;
@@ -25,6 +26,8 @@ const CRAMPED = { least: 1.5, enough: 1.85, down: [0, 0.35, 0.7, 1.05], round: [
 const UNDER = 0.35;
 /** Give the player time to start walking after a deliberate camera turn. */
 const FOLLOW_IDLE = 1.6;
+/** so far ahead (s) it feels for walls that will be at its back, and begins to come in before they are */
+const AHEAD = [0.15, 0.3, 0.5, 0.75] as const;
 
 export class SpringCamera {
   yaw = 0;
@@ -57,10 +60,14 @@ export class SpringCamera {
   aims = false;
   /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
   placed = false;
+  /** whoever places it is turning it, to there, no faster than so (rad/s): what is in the way is known before it begins */
+  bound: { yaw: number; rate: number } | null = null;
   private out = { down: 0, round: 0 };
   private outT = 0;
   private hid = 0;
   private side = 0;
+  /** it must be this near the middle in a moment, or a post will stand between (m); null: it need not */
+  private tuck: number | null = null;
   private armCrowded = false;
   private slope = 0;
   private trauma = 0;
@@ -68,12 +75,28 @@ export class SpringCamera {
   private orbitWait: number = CRAMPED.idle;
   private t = 0;
 
+  /** the last step: the lens moves like a thing with weight (steady.ts) */
+  readonly steady = new SteadyLens();
+  private readonly thumb = { yaw: 0, pitch: 0 };
+  private readonly to: Vec = { x: 0, y: 0, z: 0 };
+  private readonly going = { x: 0, y: 0, z: 0, yaw: 0, was: 0, pitch: 0, wasPitch: 0 };
+  private holds = false;
+  /** he was in the picture in the last one */
+  private clear = false;
+  private readonly from: Vec = { x: 0, y: 0, z: 0 };
+  private readonly tried2: Vec = { x: 0, y: 0, z: 0 };
+
   constructor(private phys: Physics) {}
+
+  /** The next picture is a cut: the lens is simply there. For whoever puts him somewhere else, or takes the camera from somebody. */
+  cut(): void { this.steady.cut(); }
 
   turn(dx: number, dy: number): void {
     if (dx || dy) { this.idle = 0; this.orbitWait = FOLLOW_IDLE; this.out.round = 0; }
+    const was = this.pitch;
     this.yaw -= dx;
     this.pitch = clamp(this.pitch - dy, -1.35, 1.3);
+    this.thumb.yaw -= dx; this.thumb.pitch += this.pitch - was;
   }
   /** turned by the game, not by the player */
   ease(dyaw: number): void { this.yaw += dyaw; }
@@ -169,14 +192,72 @@ export class SpringCamera {
   /** the whole boom at this window shape, as the player has it pitched */
   boom(aspect: number): number { return this.boomAt(clamp(this.pitch + this.shot.tilt, -1.35, 1.3), aspect < 1); }
   /** Where the lens would come to rest, turned this way: the same legs as update(), with no easing and no shake. */
-  probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise): number {
+  probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise, beside?: number): number {
     const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
     this.liftPoint(out, feet, pivot, pitch);
-    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.slide(out, feet.y, rx, rz, tall);
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = beside === undefined ? this.slide(out, feet.y, rx, rz, tall) : !beside ? 0 : Math.sign(beside) * this.sweep(out, rx * Math.sign(beside), 0, rz * Math.sign(beside), Math.abs(beside));
     out.x += rx * side; out.z += rz * side;
     const bx = Math.sin(yaw) * cp, by = -Math.sin(pitch), bz = Math.cos(yaw) * cp, free = this.sweep(out, bx, by, bz, boom);
     out.x += bx * free; out.y += by * free; out.z += bz * free;
     return free / boom;
+  }
+
+  /** how long the arm may be (m) all the way round from one turn to another, posts and all */
+  round(feet: Vec, aspect: number, from: number, to: number, pitch: number): number {
+    const boom = this.boomAt(pitch, aspect < 1), n = Math.max(1, Math.ceil(Math.abs(to - from) / 0.25)), last = { x: 0, y: 0, z: 0 }, e = this.tried;
+    let least = boom;
+    for (let i = 0; i <= n; i++) {
+      least = Math.min(least, this.probe(feet, aspect, from + ((to - from) * i) / n, pitch, e) * boom);
+      const n1 = { ...e }, clear = i ? this.open(last, n1) : 1;
+      if (clear < 0.98) least = Math.min(least, this.probe(feet, aspect, from + ((to - from) * (i - 1 + Math.min(1, clear + 0.08))) / n, pitch, e) * boom);
+      Object.assign(last, n1);
+    }
+    return least;
+  }
+
+  /** how much of the way from one place to another is open to the lens, 0 to 1 */
+  private open(from: Vec, to: Vec): number {
+    const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z, l = Math.hypot(dx, dy, dz);
+    return l < 1e-4 ? 1 : this.sweep(from, dx / l, dy / l, dz / l, l) / l;
+  }
+  /** How long the arm may be now, for what will be behind it in a moment, the way he goes and the picture turns: it has to be in by then. */
+  private foresee(feet: Vec, aspect: number, pitch: number, len: number): number {
+    const g = this.going, speed = Math.hypot(g.x, g.y, g.z);
+    if (this.riding || this.aims || ((!this.bound || Math.abs(angDiff(this.yaw, this.bound.yaw)) < 0.05) && speed < 0.5 && Math.abs(g.yaw) < 0.2 && Math.abs(g.pitch) < 0.2)) { this.tuck = null; return len; }
+    const p = { x: feet.x, y: feet.y + M.bodyRadius + M.bodyHalfHeight, z: feet.z }, falls = g.y < -3 && g.y > -20, last = AHEAD.at(-1)!;
+    const down = (t: number): number => g.y * t - (falls ? 0.5 * M.gravityDown * t * t : 0), most = Math.hypot(g.x * last, down(last), g.z * last);
+    // (as far as he can go himself: he does not go through the wall before him, or the ground he falls to)
+    const way = most > 1e-3 ? this.phys.sweepBall(M.bodyRadius * 0.8, p.x, p.y, p.z, (g.x * last) / most, down(last) / most, (g.z * last) / most, most, G_WORLD | G_SHELL | G_PLATFORM) : 0;
+    const { bound } = this, left = bound ? angDiff(this.yaw, bound.yaw) : 0;
+    const round = (t: number): number => this.yaw + (bound ? clamp(left, -bound.rate * t, bound.rate * t) : g.yaw * t);
+    let least = len, before = 0;
+    this.tuck = null;
+    const tilt = (t: number): number => clamp(pitch + g.pitch * Math.min(t, 0.3), -1.35, 1.3), seen = this.tried2;
+    Object.assign(seen, this.steady.eye);
+    for (const t of AHEAD) {
+      const far = Math.hypot(g.x * t, down(t), g.z * t), k = far > 1e-3 ? Math.min(1, way / far) : 0, at = { x: feet.x + g.x * t * k, y: feet.y + down(t) * k, z: feet.z + g.z * t * k };
+      const as = (side: number): number => this.probe(at, aspect, round(t), tilt(t), this.tried, this.shot.rise, side) * len;
+      let arm = this.probe(at, aspect, round(t), tilt(t), this.tried) * len;
+      // (turning, a post may slip through between one look ahead and the next: so along the way from one to the other as well)
+      if ((bound ? Math.abs(left) > 0.3 : Math.abs(g.yaw) > 1) && t > before) {
+        const e = this.tried, n = { ...e }, clear = this.open(seen, n);
+        if (clear < 0.98) {
+          const m = before + (t - before) * Math.min(1, clear + 0.05), u = far > 1e-3 ? (k * m) / t : 0, there = this.probe({ x: feet.x + g.x * t * u, y: feet.y + down(t) * u, z: feet.z + g.z * t * u }, aspect, round(m), tilt(m), e) * len;
+          least = Math.min(least, there + 0.08 * STEADY.push * m * m);
+        }
+        Object.assign(seen, n); before = t;
+      }
+      if (arm < len - 0.1) arm = Math.max(arm, as(this.side));
+      // (short at either shoulder: a step to the middle may be all it takes, if there is the time for that)
+      if (arm + 0.08 * STEADY.push * t * t < least && Math.abs(this.side) > 0.02) for (const in_ of [0.7, 0.35, 0]) {
+        const there = Math.abs(this.side) * in_, free = Math.abs(this.side) - there < .5 * M.runSpeed * t ? as(Math.sign(this.side) * Math.max(there, 1e-6)) : 0;
+        if (free > arm + 0.4) { arm = free; this.tuck = Math.min(this.tuck ?? Infinity, there); if (free > len - 0.1) break; }
+      }
+      // what it can still do in that time
+      least = Math.min(least, arm + 0.08 * STEADY.push * t * t);
+    }
+    // (what may come does not put the lens in his coat: that waits until it is there. In a fall the camera must know, to turn to where there is room: move/fall-cam.ts)
+    return falls ? least : Math.max(least, Math.min(len, 1.1));
   }
 
   /** are the hero's chest and head in the picture from there, with nothing before them? */
@@ -227,6 +308,11 @@ export class SpringCamera {
       this.orbitWait = Math.max(CRAMPED.idle, this.orbitWait);
       this.out.round = 0;
     }
+    if (dt > 0) {
+      const g = this.going, k = 1 - Math.exp(-20 * dt), far = Math.hypot(feet.x - this.feet.x, feet.y - this.feet.y, feet.z - this.feet.z) > Math.max(1.5, STEADY.jump * dt);
+      for (const a of ['x', 'y', 'z'] as const) g[a] = far ? 0 : g[a] + ((feet[a] - this.feet[a]) / dt - g[a]) * k;
+      g.yaw = far ? 0 : g.yaw + (angDiff(g.was, this.yaw) / dt - g.yaw) * k; g.was = this.yaw;
+    }
     // how steep the ground is they run on (a fall or a jump is not ground): down a stair the lens looks down it, not out over it
     const run = Math.hypot(feet.x - this.feet.x, feet.z - this.feet.z), up = feet.y - this.feet.y;
     this.slope = damp(this.slope, run > 1e-3 && run < 1 && Math.abs(up) < run ? up / run : 0, 2.5, dt);
@@ -254,19 +340,31 @@ export class SpringCamera {
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(pitch);
     const fx = -Math.sin(this.yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(this.yaw) * cp;
 
+    if (dt > 0) { const g = this.going, r = (pitch - g.wasPitch) / dt; g.pitch = Math.abs(r) > 12 ? 0 : g.pitch + (r - g.pitch) * (1 - Math.exp(-20 * dt)); g.wasPitch = pitch; }
+
     // up to the look point, then out to the shoulder: in at once, out with ease
-    const e = this.eye;
+    const e = this.to;
     this.liftPoint(e, feet, pivot, pitch);
+    const beside = this.side;
     this.side = this.slide(e, feet.y, rx, rz, tall, dt);
+    if (this.tuck !== null && Math.abs(this.side) > this.tuck) { const step = .5 * M.runSpeed * dt; this.side = clamp(Math.sign(this.side) * this.tuck, beside - step, beside + step); }
     Object.assign(this.hub, e);
-    e.x += rx * this.side; e.z += rz * this.side;
-    Object.assign(this.shoulder, e);
+    const out = (side: number): void => { e.x = this.hub.x + rx * side; e.z = this.hub.z + rz * side; };
 
     // the boom, aimed at the place the shaken lens wants; looking up pulls it in, looking down lets it out
     const boom = this.boomAt(pitch, tall);
-    const bx = -fx * boom + n(41) * s * 0.12, by = -fy * boom + n(51) * s * 0.12, bz = -fz * boom;
-    const len = Math.hypot(bx, by, bz);
-    const free = this.sweep(e, bx / len, by / len, bz / len, len);
+    const bx = -fx * boom, by = -fy * boom, bz = -fz * boom;
+    const len = Math.hypot(bx, by, bz), back = (): number => this.sweep(e, bx / len, by / len, bz / len, len);
+    out(this.side);
+    let room = back();
+    // (it does not step out behind a post he has just gone by: it waits where it is until there is room there too)
+    if (room < len - 0.1 && Math.abs(this.side) > Math.abs(beside) + 1e-4 && this.side * beside >= 0 && !this.riding && !this.aims && !this.placed) {
+      out(beside);
+      const stay = back();
+      if (stay > room + 0.2) { this.side = beside; room = stay; } else out(this.side);
+    }
+    Object.assign(this.shoulder, e);
+    const free = Math.min(room, this.foresee(feet, aspect, pitch, len));
     const eased = damp(this.arm, free, M.boomOut * this.shot.haste, dt);
     const recover = moving && !this.riding && !this.aims && !this.placed;
     // While the obstruction has the lens in the Courier's coat, let the
@@ -275,12 +373,43 @@ export class SpringCamera {
     const opening = recover && this.armCrowded ? Math.max(eased, this.arm + M.runSpeed * dt) : eased;
     this.arm = Math.min(free, opening);
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
+    const lens = this.steady;
+    // (the shoulder may be elsewhere at once. No wall is between while the place by him where it was still sees the lens)
+    const from = this.from, now = { x: this.shoulder.x - feet.x, y: this.shoulder.y - feet.y, z: this.shoulder.z - feet.z }, off = Math.hypot(now.x - from.x, now.y - from.y, now.z - from.z);
+    // (once the lens is nearly where it should be, that place goes over to the shoulder)
+    const near = Math.hypot(lens.eye.x - e.x, lens.eye.y - e.y, lens.eye.z - e.z) < 1, k = Math.min(1, (0.4 * dt) / Math.max(off, 1e-6));
+    const spot = (u: number): Vec => ({ x: feet.x + lerp(from.x, now.x, u), y: feet.y + lerp(from.y, now.y, u), z: feet.z + lerp(from.z, now.z, u) });
+    const places = off > 1 || off < 1e-4 ? [1] : [1, ...(near ? [k] : []), 0].filter((u) => u === 1 || this.open(this.hub, spot(u)) >= 1);
+    let used = 1;
+    // (blocked from the shoulder, it holds to that place until the lens is near, though the shoulder may see it for a moment on the way)
+    const late = this.open(this.shoulder, lens.eye) < 1, old = places.includes(0) && this.open(spot(0), lens.eye) >= 1;
+    this.holds = old && !near && (late || this.holds);
+    if (this.holds) places.reverse();
+    const sees = (p: Vec): number => { let first = -1; for (const u of places) { const o = this.open(spot(u), p); if (o >= 1) { used = u; return 1; } if (u === 1) first = o; } used = 1; return first; };
+    // (and it comes in towards that place)
+    if (this.holds || (late && old)) { e.x += from.x - now.x; e.y += from.y - now.y; e.z += from.z - now.z; }
+    lens.step(dt, e, this.yaw, pitch, feet, this.shoulder, this.hub, this.thumb, sees, late || free < len - 0.05);
+    // (where it should be he is seen: on its way there it does not slip into his coat, which would take him out of the picture)
+    { const d = this.off(lens.eye, feet), least = CLEAR + 0.01; if (this.clear && d < least && d > 1e-3 && this.off(e, feet) > least) {
+      const y = clamp(lens.eye.y, feet.y + M.bodyRadius, feet.y + NECK), k = least / d, p = { x: feet.x + (lens.eye.x - feet.x) * k, y: y + (lens.eye.y - y) * k, z: feet.z + (lens.eye.z - feet.z) * k };
+      if (this.open(lens.eye, p) >= 1) Object.assign(lens.eye, p);
+    } this.clear = this.off(lens.eye, feet) >= least; }
+    if (lens.pulled || used === 1) Object.assign(from, now); else { const at = spot(used); from.x = at.x - feet.x; from.y = at.y - feet.y; from.z = at.z - feet.z; }
+    this.thumb.yaw = this.thumb.pitch = 0;
+    Object.assign(this.eye, lens.eye);
+    // (a shake is no jolt, it is meant: it comes on top, and keeps out of the walls as well)
+    if (s > 1e-4) {
+      const p = { x: lens.eye.x + n(41) * s * 0.12, y: lens.eye.y + n(51) * s * 0.12, z: lens.eye.z }, k = this.open(lens.eye, p);
+      for (const a of ['x', 'y', 'z'] as const) this.eye[a] = lerp(lens.eye[a], p[a], k);
+    }
     this.armCrowded = recover && (this.armCrowded || eased >= free) && !this.heroShown;
 
-    const back = Math.exp(-11 * dt);
-    this.kicked.yaw *= back; this.kicked.pitch *= back; this.punched *= Math.exp(-8 * dt);
-    this.look.yaw = this.yaw + n(11) * s * 0.045 + this.kicked.yaw;
-    this.look.pitch = pitch + n(1) * s * 0.045 + this.kicked.pitch;
+    const gone = Math.exp(-11 * dt);
+    this.kicked.yaw *= gone; this.kicked.pitch *= gone; this.punched *= Math.exp(-8 * dt);
+    // (down the sights it looks where the player points, and nowhere else)
+    if (this.aims) lens.face(this.yaw, pitch);
+    this.look.yaw = lens.yaw + n(11) * s * 0.045 + this.kicked.yaw;
+    this.look.pitch = lens.pitch + n(1) * s * 0.045 + this.kicked.pitch;
     this.roll = n(31) * s * 0.05;
     this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
   }

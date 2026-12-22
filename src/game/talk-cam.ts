@@ -23,6 +23,8 @@ const COAT = M.bodyRadius + 0.05, HAT = 0.42, BRIM = 1.5, CROWN = 1.95;
 const FACE = [[0, 0], [0.1, -0.1], [0.1, 0.1], [0.2, 0], [-0.08, 0]] as const, CHEST = [[-0.3, 0], [-0.35, -0.18], [-0.35, 0.18]] as const;
 /** it is thought about again so often (s), and changed only for a face that shows this much better */
 const EVERY = 0.3, HOLD = 0.2;
+/** and it turns no faster than this (rad/s), and takes a moment to begin (rad/s, a second) */
+const TURN = 5, START = 12;
 
 export interface Shot { yaw: number; pitch: number; boom: number; /** the share of the face that shows, and what it is worth all in all */ face: number; score: number }
 /** the height of somebody's mouth, for how tall they are (m) */
@@ -32,6 +34,10 @@ export class TalkCam {
   private shot: Shot | null = null;
   private who: unknown = null;
   private wait = 0;
+  /** m the arm may be all the way round to there */
+  private tight = 0;
+  /** rad/s it turns */
+  private rate = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
   constructor(private readonly cam: SpringCamera, private readonly phys: Physics) {}
 
@@ -39,12 +45,17 @@ export class TalkCam {
   update(dt: number, id: unknown, at: Vec | null, feet: Vec, aspect: number, tall?: number): void {
     const { cam } = this;
     cam.placed = !!at;
-    if (!at) { this.shot = null; this.who = null; return; }
-    if (id !== this.who || (this.wait -= dt) <= 0) { const same = id === this.who; this.wait = EVERY; this.who = id; this.shot = this.plan(at, feet, aspect, tall, same ? this.shot : null); }
+    if (!at) { this.shot = null; this.who = null; this.rate = 0; cam.bound = null; return; }
+    if (id !== this.who || (this.wait -= dt) <= 0) { const same = id === this.who; this.wait = EVERY; this.who = id; this.shot = this.plan(at, feet, aspect, tall, same ? this.shot : null); this.tight = cam.round(feet, aspect, cam.yaw, cam.yaw + angDiff(cam.yaw, this.shot.yaw), this.shot.pitch); }
     const s = this.shot!;
-    cam.yaw += angDiff(cam.yaw, s.yaw) * (1 - Math.exp(-5 * dt));
+    // (from one who speaks to another behind him it is half a circle: it goes round, it does not whip)
+    // (first in as far as the narrowest place on the way needs it, and then round)
+    const left = angDiff(cam.yaw, s.yaw), whole = cam.boom(aspect), out = Math.hypot(cam.eye.x - cam.shoulder.x, cam.eye.y - cam.shoulder.y, cam.eye.z - cam.shoulder.z), narrow = Math.abs(left) > 0.15 && this.tight < whole * s.boom - 0.05;
+    const rate = Math.abs(left) > 0.15 && out > Math.max(0.5, Math.min(this.tight, whole * s.boom)) + 0.8 ? 0 : clamp(left * 8, -TURN, TURN);
+    this.rate = Math.abs(rate) < Math.abs(this.rate) && rate * this.rate > 0 ? rate : clamp(rate, this.rate - START * dt, this.rate + START * dt);
+    cam.yaw += this.rate * dt; cam.bound = { yaw: s.yaw, rate: TURN };
     cam.pitch = damp(cam.pitch, s.pitch, 5, dt);
-    cam.shot.boom *= s.boom;
+    cam.shot.boom *= narrow ? Math.max(EYES, this.tight / whole) : s.boom;
   }
 
   /** the best there is from here; the one it has, if that will do */
