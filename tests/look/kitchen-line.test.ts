@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { card } from '../../src/districts/kitchen-line/card';
+import bodies from '../../src/districts/kitchen-line/bodies.json';
+import { load } from '../../src/districts/kitchen-line/look';
+import { PLAN } from '../../src/districts/kitchen-line/plan';
+import { faults } from '../../src/look/street/plan';
+
+describe('Kitchen Line', () => {
+  it('has a street that can be dressed, and light enough for a phone', async () => {
+    expect(faults(PLAN)).toEqual([]);
+    const look = (await load({ phone: true })).look!, all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
+    expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(700_000);
+  });
+  it('draws again what it hides: the arcade and the pier are in its own file', () => { expect(bodies.rows.length).toBeGreaterThan(200); for (const [, x, y, z] of bodies.rows) expect(card.covers!.some((b) => x! > b.min.x && x! < b.max.x && y! > b.min.y && y! < b.max.y && z! > b.min.z && z! < b.max.z)).toBe(true); });
+  it('has every spot inside or beside it', () => { for (const [name, m] of Object.entries(card.spots)) { expect(m.at.x, name).toBeGreaterThan(card.box.min.x - 5); expect(m.at.z, name).toBeLessThan(card.box.max.z + 15); } });
+});
