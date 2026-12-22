@@ -75,8 +75,8 @@ export class Worn {
 
   /** Ren Tao's hat: whole, as it is until Zhen cuts it (mission 1, C3), or with the piece gone; in every size, and at once */
   hat(whole: boolean): void { for (const p of this.people) p.whole(whole); }
-  /** the piece she cuts out, in the world, where it is at this moment; whoever asks adds it to the scene and moves it */
-  slice(): THREE.Group { return this.now_.slice(); }
+  /** the piece she cuts out, in the world, where it is at this moment; whoever asks adds it to the scene and moves it. Ask once while loading, so that it is ready to be drawn; asked again, the same piece is back in its place */
+  slice(): THREE.Group { this.set(this.people[0]); return this.people[0].slice(); }
 
   /** the body's own head and hat are not drawn any more */
   private takeOff(keep: boolean): void {

@@ -99,10 +99,14 @@ export class Person {
 
   /** his hat as it was before the cut, or with the piece gone */
   whole(yes: boolean): void { const [cut, whole] = this.hat.children; if (whole) { cut.visible = !yes; whole.visible = yes; } }
-  /** the piece out of his hat, standing in the world where it was cut, about its own middle */
+  private piece: THREE.Group | null = null;
+  /** the piece out of his hat, standing in the world where it was cut, about its own middle; always the same one, put back there */
   slice(): THREE.Group {
-    const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.today.wet)), piece = new THREE.Group(), mid = new THREE.Vector3(); g.computeBoundingBox(); g.boundingBox!.getCenter(mid);
-    mesh.castShadow = mesh.receiveShadow = true; mesh.position.copy(mid).negate(); piece.add(mesh); // (its weave is drawn from where it lay in the hat, so the points stay as they are)
+    if (!this.piece) {
+      const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.today.wet)); g.computeBoundingBox(); g.boundingBox!.getCenter(mesh.position).negate();
+      mesh.castShadow = mesh.receiveShadow = true; this.piece = new THREE.Group().add(mesh); // (its weave is drawn from where it lay in the hat, so the points stay as they are)
+    }
+    const { piece } = this, mid = piece.children[0].position.clone().negate();
     this.hat.updateWorldMatrix(true, false); this.hat.matrixWorld.decompose(piece.position, piece.quaternion, piece.scale); piece.position.copy(mid).applyMatrix4(this.hat.matrixWorld);
     return piece;
   }
