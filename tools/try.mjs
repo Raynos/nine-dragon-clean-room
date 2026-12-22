@@ -11,9 +11,9 @@
 import { rmSync, symlinkSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { goesWithMe, mine } from './ship/goes.mjs';
-import { quiet } from './ship/quiet.mjs';
+import { CHECK, quiet, withRoom } from './ship/quiet.mjs';
 import { Refused, buildTree, named, root, tip, writeOut } from './ship/repo.mjs';
-import { TESTS, inLine } from './ship/slots.mjs';
+import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
 import { watched } from './ship/watched.mjs';
 
 const args = process.argv.slice(2), at = args.indexOf('--minutes'), given = at < 0 || (args.includes('--') && args.indexOf('--') < at) ? null : Number(args.splice(at, 2)[1]), split = args.indexOf('--');
@@ -36,14 +36,14 @@ try {
   const what = `try ${(tests.length ? tests : paths).map((path) => basename(path, '.test.ts')).join(', ')}`.slice(0, 80);
   // The same line as tools/test.mjs.
   const short = tests.length > 0 && tests.length <= 3 && tests.every((test) => test.endsWith('.test.ts')) && (given ?? 0) <= 3;
-  await inLine('tests', TESTS, what, (quick) => quiet(async () => {
+  await withRoom(() => inLine(TEST_LINE, TESTS, what, (quick) => quiet(async () => {
     while (mine(join(root, '.vite/try')).length >= 4) await new Promise((next) => setTimeout(next, 1000));
     goesWithMe(folder, `${folder}.index`);
     writeOut(buildTree(commit, paths).tree, folder, PICTURES);
     symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     const passed = await step(5, 'Types', 'typescript/bin/tsc', '--noEmit') && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
     process.exitCode = passed ? 0 : 1;
-  }, console.log, what), { short });
+  }, console.log, what), { short }), what, CHECK);
 } catch (error) {
   if (!(error instanceof Refused)) throw error;
   console.error(error.message);

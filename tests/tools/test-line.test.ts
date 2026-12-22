@@ -24,8 +24,9 @@ const make = (name: string, word: string) => writeFileSync(join(work, `tests/${n
     while (!readFileSync('log', 'utf8').includes('${word}')) await new Promise((next) => setTimeout(next, 50));
     appendFileSync('log', '-${name}\\n');
   }, 600000);`);
-const run = (name: string, ...flags: string[]) => {
-  const child = spawn(process.execPath, [TOOL, ...flags, `tests/${name}.test.ts`], { cwd: work, env: { ...process.env, SLOTS_DIR: work } });
+const run = (name: string, ...flags: (string | NodeJS.ProcessEnv)[]) => {
+  const env = flags.find((flag) => typeof flag !== 'string') ?? { ...process.env, SLOTS_DIR: work };
+  const child = spawn(process.execPath, [TOOL, ...flags.filter((flag) => typeof flag === 'string'), `tests/${name}.test.ts`], { cwd: work, env });
   const it = { child, out: '', done: new Promise<number | null>((done) => child.on('close', done)) };
   child.stdout.on('data', (some) => { it.out += some; });
   child.stderr.on('data', (some) => { it.out += some; });
@@ -74,8 +75,20 @@ test('a short run goes past long ones that wait, one short run at a time, and no
   writeFileSync(log, `${said()}go\n`);
   expect(await Promise.all([...four, waits].map(({ done }) => done))).toEqual([0, 0, 0, 0, 0]);
   // Whoever waits next is told how long the others took.
-  expect(readFileSync(join(work, 'tests/ended'), 'utf8').trim().split('\n').map((line) => JSON.parse(line).short)).toContain(true);
+  expect(readFileSync(join(work, 'tests-2/ended'), 'utf8').trim().split('\n').map((line) => JSON.parse(line).short)).toContain(true);
 }, 120_000);
+
+test.runIf(process.platform === 'darwin')('runs that wait for memory keep no slot from one that has its place', async () => {
+  for (const name of ['a', 'b', 'c', 'd']) make(name, 'go');
+  make('e', '+e');
+  // a line for memory of their own, with nothing to give away
+  const { ROOM_PLACE: _, ...plain } = process.env, full = { ...plain, SLOTS_DIR: work, ROOM_DIR: work, ROOM_TOTAL: '8', ROOM_OTHERS: '8', ROOM_DISK: '40', ROOM_CITY: '0', ROOM_SWAP: '0' };
+  const four = ['a', 'b', 'c', 'd'].map((name) => run(name, full, '--minutes', '9'));
+  await until(() => four.every(({ out }) => out.includes('Waiting for memory')));
+  expect(await run('e', { ...full, ROOM_PLACE: '-1' }, '--minutes', '9').done).toBe(0);
+  expect(said()).not.toMatch(/\+[abcd]/);
+  for (const { child } of four) child.kill('SIGKILL');
+}, 60_000);
 
 test('a run that takes too long is ended', async () => {
   make('slow', 'never');

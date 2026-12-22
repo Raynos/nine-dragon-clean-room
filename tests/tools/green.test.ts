@@ -10,7 +10,8 @@ afterAll(() => rmSync(home, { recursive: true, force: true }));
 const git = (cwd: string, ...args: string[]) => execFileSync('git', args, { cwd, stdio: 'pipe' });
 const put = (path: string, text: string) => { mkdirSync(dirname(join(here, path)), { recursive: true }); writeFileSync(join(here, path), text); };
 const push = (what: string) => { git(here, 'add', '.'); git(here, 'commit', '-qm', what); git(here, 'push', '-q', 'origin', 'HEAD:main'); };
-const green = () => { const done = spawnSync(process.execPath, [join(ROOT, 'tools/green.mjs')], { cwd: here, encoding: 'utf8' }); return { ok: done.status === 0, said: done.stdout + done.stderr }; };
+// (in a test line of its own: in the real one this test, which has a slot there, would wait for a second one)
+const green = () => { const done = spawnSync(process.execPath, [join(ROOT, 'tools/green.mjs')], { cwd: here, env: { ...process.env, SLOTS_DIR: home }, encoding: 'utf8' }); return { ok: done.status === 0, said: done.stdout + done.stderr }; };
 
 test('main turns red when a type or a test breaks, and says which commits came since it was green', () => {
   git(home, 'init', '-q', '--bare', '-b', 'main', 'server.git');

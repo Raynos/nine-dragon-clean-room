@@ -11,9 +11,9 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { quiet } from './ship/quiet.mjs';
+import { CHECK, quiet, withRoom } from './ship/quiet.mjs';
 import { fetch, git, root, sleep, writeOut } from './ship/repo.mjs';
-import { TESTS, inLine } from './ship/slots.mjs';
+import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
 
 const has = (flag) => process.argv.includes(flag);
 const LAST = join(root, '.vite/green/last.json');
@@ -62,11 +62,11 @@ async function newest() {
   const last = existsSync(LAST) ? JSON.parse(readFileSync(LAST, 'utf8')) : {};
   if (has('--watch') && last.commit === commit) return;
   const folder = join(root, '.vite/green/tree');
-  const failed = await inLine('tests', TESTS, 'the green loop', () => quiet(() => {
+  const failed = await withRoom(() => inLine(TEST_LINE, TESTS, 'the green loop', () => quiet(() => {
     writeOut(commit, folder);
     if (!existsSync(join(folder, 'node_modules'))) symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
     return checkFolder(folder);
-  }, console.log, 'the green loop'));
+  }, console.log, 'the green loop')), 'the green loop', CHECK);
   const green = failed.length ? last.green : commit;
   mkdirSync(dirname(LAST), { recursive: true });
   writeFileSync(LAST, JSON.stringify({ commit, green, failed, at: new Date().toISOString() }, null, 1));

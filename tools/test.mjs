@@ -13,7 +13,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { testsOf } from './ship/imports.mjs';
-import { TESTS, inLine } from './ship/slots.mjs';
+import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
 import { watched } from './ship/watched.mjs';
 
 const here = process.cwd(), home = resolve(import.meta.dirname, '..');
@@ -43,12 +43,13 @@ if (asks || others.length) {
 
 // The timing lock belongs to the repository, and the folder under test may be a copy outside it.
 process.chdir(home);
-const { CHECK, FEW, quiet } = await import('./ship/quiet.mjs');
+const { CHECK, FEW, quiet, withRoom } = await import('./ship/quiet.mjs');
 process.chdir(here);
 
 const what = tests.map((file) => (statSync(file).isDirectory() ? `all of ${file}` : basename(file, '.test.ts'))).join(', ').slice(0, 80);
 const run = (limit, why) => watched([here, home].map((top) => join(top, 'node_modules/vitest/vitest.mjs')).find(existsSync), ['run', '--maxWorkers', '2', ...tests, ...more], { cwd: here, minutes: limit, why });
 const short = tests.length <= SHORT.files && tests.every((file) => statSync(file).isFile()) && (given ?? 0) <= SHORT.minutes;
-process.exitCode = await inLine('tests', TESTS, what, (quick) => quiet(() => (quick && minutes > SHORT.minutes
+// (its place in this Mac's memory first: a run that waits for that must not keep a slot from others)
+process.exitCode = await withRoom(() => inLine(TEST_LINE, TESTS, what, (quick) => quiet(() => (quick && minutes > SHORT.minutes
   ? run(SHORT.minutes, 'It had the slot for short runs. Add --minutes 10 to wait for a long one.')
-  : run(minutes, 'Name fewer tests, or give it more --minutes.')), console.log, `tests: ${what}`, short ? FEW : CHECK), { short });
+  : run(minutes, 'Name fewer tests, or give it more --minutes.')), console.log, `tests: ${what}`), { short }), `tests: ${what}`, short ? FEW : CHECK);

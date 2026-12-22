@@ -19,8 +19,9 @@ function jobs(folder, kind) {
   });
 }
 
-/** The line for tests: four slots for all, and a fifth for short runs. */
-export const TESTS = 5;
+/** The line for tests: four slots for all, and a fifth for short runs. Its second name: until 22 December a run took its slot
+ * before its place in memory. One of that kind and one of today's would wait for each other in the same slots. */
+export const TESTS = 5, TEST_LINE = 'tests-2';
 
 /** How long the last ten took, in the middle (s); null when nothing has ended yet. */
 function lately(folder) {
