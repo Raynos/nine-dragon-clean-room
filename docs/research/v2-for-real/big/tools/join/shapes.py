@@ -10,6 +10,8 @@ def load():
 def boxes(q,step=2.):
     """(x, z, half along, half across, yaw in radians, bottom, top) for each part of a piece"""
     L,H,D_=q['size']; x,y,z=q['c']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a); out=[]
+    lean=next((r for r in q.get('raw') or () if 'from' in r and r['kind']!='arch'),None) if q['kind']=='raker' else None      # a prop of the under city: its own size says how long and thick it is, only the raw beam says how it leans
+    if lean: q=dict(q,ends3=(lean['from'],lean['to']),size=(L,min(H,lean['size'][-1]),min(D_,lean['size'][0])))
     if q.get('ends3') or q.get('seg') and not q.get('ends3'):
         if q.get('ends3'): p,r=map(np.array,q['ends3']); t=q['size'][1]; w=q['size'][2]
         else: p,r=map(np.array,q['seg'][:2]); t,w=q['seg'][2:4]

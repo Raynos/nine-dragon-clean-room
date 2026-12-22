@@ -1,16 +1,24 @@
 """Make one city out of the skeleton, the under city and the upper city, as they stand at this moment.
 
-    ./join.sh            join, build, and write down which version of every file went in
+    ./join.sh            join what is committed (HEAD), build, and write down which version of every file went in
+    ./join.sh COMMIT     the same for another commit
+    ./join.sh live       join the working folders as they are, half-made edits and all: only for a look
 
-The three working folders are only read. Everything is made in $JOIN_DIR (default: ../mini/join):
+The sources are never changed. Everything is made in $JOIN_DIR (default: ../mini/join):
     city/ under/ upper/   a frozen copy of the sources, so a result always belongs to one version
     all/                  the joined city: pieces.json, fixed.json, prims.npy, walk.json, and the scripts that made them
     versions.json         a hash and the last commit of every file that went in
 Shared files (kit, skeleton, band, ground, districts, scene, teststand ...) come from city/. The halves bring under.py, places.py, life.py
-and upper_*.py, and their own additions to the drawing and to the export, which are put on by their own scripts (patch_ts.py, sync.py)."""
+and upper_*.py, and their own additions to the drawing, which are put on by their own scripts (patch_ts.py, sync.py). Nobody adds to the export: teststand.py goes in as the skeleton has it."""
 import os, re, sys, shutil, subprocess, hashlib, json, time
 HERE=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CITY_TOOLS') or os.path.dirname(HERE); GOOD=(os.environ.get('JOIN_DIR') or R+'/mini/join').rstrip('/'); D=GOOD+'.next'      # built beside the last good city, and put in its place only when it builds
 SHARED='ground districts kit skeleton band scene shot sheet check measure sight teststand sun support cams city'.split()
+REPO=subprocess.run(['git','rev-parse','--show-toplevel'],cwd=HERE,capture_output=True,text=True).stdout.strip(); LIVE=R
+def committed(rev):
+    """the tools folder as it stands in one commit, unpacked beside the city, so that nobody's half-made edit gets in"""
+    full=subprocess.run(['git','rev-parse','--verify',rev+'^{commit}'],cwd=REPO,capture_output=True,text=True).stdout.strip(); assert full,f'no such commit: {rev}'
+    at=D+'/source'; os.makedirs(at); a=subprocess.run(['git','archive',full,'--',os.path.relpath(LIVE,REPO)],cwd=REPO,capture_output=True); assert not a.returncode,a.stderr.decode()
+    subprocess.run(['tar','-x','-C',at],input=a.stdout,check=True); return full,at+'/'+os.path.relpath(LIVE,REPO)
 def sha(p): return hashlib.sha1(open(p,'rb').read()).hexdigest()[:10]
 def sources():
     s={}
@@ -39,6 +47,9 @@ def run(cmd,cwd,**env):
     with open(D+'/log.txt','a') as f: f.write(f'$ {cmd}\n{p.stdout}{p.stderr}\n')
     if p.returncode: print(p.stdout[-1500:],p.stderr[-4000:]); sys.exit(f'FAILED: {cmd}. The last good city in {GOOD} is unchanged. If somebody was in the middle of an edit, run it again.')
     return p.stdout
+def keys_lost(written,scene,stand):
+    """keys that an owner wrote on a piece and the export mentions, but that pieces.json does not hold"""
+    has=set(re.findall(r"'(\w+)'",re.search(r"if k in ?\(('id'.*?)\)",scene).group(1))); asked=set(re.findall(r"(?:\.get\(|\[)'(\w+)'",stand)); return sorted((set(written)-has-{'mat','col','em','p','seed','draw'})&asked)      # those six only say how it looks
 def put(path,pairs):
     """change a joined copy, and stop if the line is not there exactly once"""
     t=open(path).read()
@@ -47,9 +58,30 @@ def put(path,pairs):
         t=t.replace(a,b)
     open(path,'w').write(t)
 # Mends to the joined copy only, each waiting for the owner of the file. Once the owner has mended it the line is no longer found, and the mend drops out by itself
-MENDS=[('kit.py',"dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=())","dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=(),own=OWNER[0])",'viaduct() adds its haunches with no owner, and the upper city stops on them')]
+MENDS=[('kit.py',"dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=())","dist=P[-1]['dist'],em=0,arch=(L/2-1.6,0,rise-.3),p=(),own=OWNER[0])",'viaduct() adds its haunches with no owner, and the upper city stops on them'),
+       ('teststand.py','up=up/np.linalg.norm(up)*','up=up/(np.linalg.norm(up) or 1.)*','a leg that stands exactly upright (four chains in the beach hall) was divided by zero, and every test with it stopped'),
+       ('wind.py',"names.setdefault((p.get('group') or p['id']).split('.')[0],len(names))","names.setdefault('.'.join((p.get('group') or p['id']).split('.')[:2 if (p.get('group') or p['id'])[:2] in('u.','d.') or (p.get('group') or p['id'])[:5]=='rise.' else 1]),len(names))",'all of the under city (d.) and of the upper city (u.) counted as one building each, so inner walls got more wind the larger the test')]
+# Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
+W='it named a wall that it touches along an edge only; it lies on the one beside it'
+SEAMS=[('line.rimE.leg-1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.0'],clear=['lantern.6.31','lantern.6.0.fin','lantern.7.0.fin']),W),
+       ('line.rimE.leg1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.30'],clear=['lantern.6.31']),W),
+       ('line.rimW.leg-1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.15'],clear=['lantern.6.16','lantern.6.16.fin']),W),
+       ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W)]
+def seams(P,shapes):
+    """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the join stops"""
+    ID={q['id']:q for q in P}; done=[]
+    for i,was,now,why in SEAMS:
+        q=ID.get(i)
+        if not q or any(q.get(k)!=v for k,v in was.items()): print(f'SEAM NOT MENDED, it has changed since: {i}'); continue
+        for b in now.get('on',()):
+            m=max((shapes.clip(shapes.corners(x),shapes.corners(y))[0] for x in shapes.boxes(q) for y in shapes.boxes(ID[b]) if shapes.depth(x,y)>-.03),default=0) if b in ID else 0
+            if m<1: sys.exit(f'{i} should stand on {b}, but they touch over {m:.2f} m2')
+        for k,v in now.items(): q[k]=v if k=='on' else sorted({*(q.get(k) or ()),*v})
+        done.append(f'{i}: {why}')
+    return done
 if __name__=='__main__':
-    shutil.rmtree(D,ignore_errors=True); os.makedirs(D); open(D+'/log.txt','w').close(); open(D+'/.city-root','w').close(); t0=time.time(); S,h=freeze(); A=D+'/all'; py=sys.executable
+    shutil.rmtree(D,ignore_errors=True); os.makedirs(D); open(D+'/log.txt','w').close(); open(D+'/.city-root','w').close(); t0=time.time(); rev=(sys.argv[1:] or ['HEAD'])[0]
+    COMMIT,R=(None,LIVE) if rev=='live' else committed(rev); S,h=freeze(); A=D+'/all'; py=sys.executable
     # 1. the shared files, always the skeleton's own
     for f in os.listdir(D+'/city'): shutil.copy2(f'{D}/city/{f}',A)
     # 2. the halves
@@ -57,11 +89,12 @@ if __name__=='__main__':
     run([py,'join.py'],D+'/upper'); shutil.copy2(D+'/upper/upper.py',A)
     for f in ('mytest','careful'): shutil.copy2(f'{D}/upper/{f}.py',A)
     # 3. what the halves add to the shared scripts. The export list first: without it the tests would measure the wrong thing and say nothing
-    put(A+'/scene.py',[("'truss','gap'","'truss','tm','peg','raw','tie','pend','cut','mess','gap'"),("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float); json.dump({q['id']:dict(mat=q['mat'],col=q['col'],em=q['em'],p=q['p'],seed=q.get('seed',(i*7919)%9973),**(dict(open=[q['size'][2]-q['draw'][0][1][2],q['draw'][1][2]]) if len(q.get('draw') or ())==2 else {})) for i,q in enumerate(P)},open('look.json','w'),default=float)")])
+    put(A+'/scene.py',[("pickle.dump(WALK,open('walk.pkl','wb'))","json.dump(WALK,open('walk.json','w'),default=float); json.dump(PLACED,open('placed.json','w'),default=float); json.dump({q['id']:dict(mat=q['mat'],col=q['col'],em=q['em'],p=q['p'],seed=q.get('seed',(i*7919)%9973),**(dict(open=[q['size'][2]-q['draw'][0][1][2],q['draw'][1][2]]) if len(q.get('draw') or ())==2 else {})) for i,q in enumerate(P)},open('look.json','w'),default=float); json.dump(sorted({k for q in P for k in q}),open('keys.json','w'))")])
     shutil.copy2(D+'/under/patch_ts.py',A); run([py,'patch_ts.py'],A); os.remove(A+'/patch_ts.py')
     u=open(D+'/upper/sync.py').read(); a,b=u.index("t=open(B+'look.c').read(); a=\"b=mul"),u.index('# my own copy of the export'); exec(u[a:b],dict(B=A+'/',A=A+'/'))      # the upper city's dry paving and its low sun
-    s=open(A+'/scene.py').read(); assert "q.get('draw')" in s and "'pend','cut'" in s and 'holes.npy' in s
-    s=open(A+'/teststand.py').read(); assert 'peg.' in s and "q.get('pend')" in s and 'grout.' in s and "w.get('bolt')" in s
+    s=open(A+'/scene.py').read(); assert "q.get('draw')" in s and 'holes.npy' in s
+    if open(A+'/teststand.py').read()!=open(D+'/city/teststand.py').read(): sys.exit('a lane has changed the shared teststand.py on its way in: one export, one runner')
+    s=open(A+'/teststand.py').read(); assert all(f"q.get('{k}')" in s for k in ('peg','pend','raw','bolts','tie','cut')) and "'sail'" in s
     mended=[]
     for f,a,b,why in MENDS:
         s=open(f'{A}/{f}').read()
@@ -69,17 +102,25 @@ if __name__=='__main__':
     # 4. the drawing program, then the city itself
     put(A+'/look.c',[('static void APPLY4(','static void APPLY4_as_written(')]); run(['clang','-O3','-mcpu=native','-include',R+'/cap.h','-Wno-unused-function','look.c','-o','look'],A)
     for f in ('collapse','collapse-fast'):
-        if not os.path.lexists(f'{D}/{f}'): os.symlink(f'{R}/{f}',f'{D}/{f}')
+        if not os.path.lexists(f'{D}/{f}'): os.symlink(f'{LIVE}/{f}',f'{D}/{f}')
     # the old tester (city/proof/tester2) is left out on purpose: it was fooled 35 times in 47. A teststand.py that still asks for it stops here, and does not answer wrongly
     t1=time.time(); out=run([py,'scene.py'],A,CITY='band,under,upper')
+    lost=keys_lost(json.load(open(A+'/keys.json')),open(A+'/scene.py').read(),open(A+'/teststand.py').read())
+    if lost: sys.exit(f'scene.py does not pass on what teststand.py asks for: {lost}. The tests would leave it out and say nothing')
     P=json.load(open(A+'/pieces.json')); n={}
+    os.environ['JOIN_DIR']=D; sys.path.insert(0,HERE); import shapes; sm=seams(P,shapes); mended+=sm
+    if sm: json.dump(P,open(A+'/pieces.json','w'))
     for q in P: n[q['own']]=n.get(q['own'],0)+1
-    git=lambda *a:subprocess.run(['git',*a],cwd=R,capture_output=True,text=True).stdout; dirty=[l[3:] for l in git('status','--porcelain','--','.').splitlines()]
-    V=dict(joined=time.strftime('%Y-%m-%d %H:%M:%S'),pieces=n,files={k:dict(sha=h[k],saved=time.strftime('%H:%M:%S',time.localtime(os.path.getmtime(v))),commit=git('log','-1','--format=%h','--',v).strip(),not_committed=any(x.endswith('/'+k) for x in dirty)) for k,v in S.items()})
+    git=lambda *a:subprocess.run(['git',*a],cwd=LIVE,capture_output=True,text=True).stdout; dirty=[] if COMMIT else [l[3:] for l in git('status','--porcelain','--','.').splitlines()]
+    V=dict(joined=time.strftime('%Y-%m-%d %H:%M:%S'),commit=COMMIT[:8] if COMMIT else 'working folders',pieces=n,files={k:dict(sha=h[k],saved=time.strftime('%H:%M:%S',time.localtime(os.path.getmtime(v))),commit=git('log','-1','--format=%h',COMMIT or 'HEAD','--',f'{LIVE}/{os.path.relpath(v,R)}').strip(),not_committed=any(x.endswith('/'+k) for x in dirty)) for k,v in S.items()})
     V['id']=hashlib.sha1(json.dumps(h,sort_keys=True).encode()).hexdigest()[:8]; part=lambda w:hashlib.sha1(json.dumps({k:v for k,v in h.items() if k.startswith(w)},sort_keys=True).encode()).hexdigest()[:6]
-    V['tester']={f:hashlib.sha1(open(f'{R}/collapse/{f}','rb').read()).hexdigest()[:8] for f in ('core.py','fast.c')}
+    V['tester']={f:hashlib.sha1(open(f'{LIVE}/collapse/{f}','rb').read()).hexdigest()[:8] for f in ('core.py','fast.c')}
     V['mended_here']=mended; V['parts']={w:part(w+'/') for w in ('city','under','upper')}
     with open(D+'/versions.json','w') as f: json.dump(V,f,indent=1)
     for m in mended: print('MENDED IN THE JOINED COPY ONLY:',m)
-    print(out[-900:]); print(f"joined city {V['id']} at {V['joined'][11:]}: skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']}; {len(P)} pieces {n}; {t1-t0:.0f} s to join, {time.time()-t1:.0f} s to build")
+    print(out[-900:]); shutil.rmtree(D+'/source',ignore_errors=True); print(f"joined city {V['id']} of commit {V['commit']} at {V['joined'][11:]}: skeleton {V['parts']['city']}, under {V['parts']['under']}, upper {V['parts']['upper']}; {len(P)} pieces {n}; {t1-t0:.0f} s to join, {time.time()-t1:.0f} s to build")
     shutil.rmtree(GOOD,ignore_errors=True); os.rename(D,GOOD)
+    # 5. does every piece reach the rock by what is really drawn? An answer of 1 is a finding, the join itself is good
+    if os.environ.get('AIR')!='0':
+        p=subprocess.run(['node',REPO+'/tools/air.mjs','--plan',GOOD+'/all','--most','0','--out',GOOD],cwd=REPO,capture_output=True,text=True); print(p.stdout[-1500:])
+        print('the air check:',{0:'nothing found',1:'it found something, see plan-all.json'}.get(p.returncode,f'IT DID NOT RUN THROUGH ({p.returncode}) '+p.stderr[-600:]))
