@@ -10,7 +10,6 @@ import { feel } from '../combat/feel';
 import { Framing } from '../combat/framing';
 import { Kit } from '../combat/kit';
 import { Input } from '../core/input';
-import { keyName, USUAL } from '../core/keys';
 import type { Foe } from '../foes/foe';
 import { Crowd as Plain } from '../foes/plain/crowd';
 import { HAS } from '../foes/plain/figure';
@@ -19,12 +18,15 @@ import { M } from '../metrics';
 import { Moves } from '../moves/moves';
 import { dress, MovesBody, register } from '../moves/page/body';
 import { TickClock } from '../render/frames';
+import { promptOn } from '../ui/prompt';
 import { touchControls } from '../ui/touch';
 import { FoeBody, HeroBody } from '../yard/bodies';
 import { Contact } from '../yard/contact';
 import { SteelBlur } from '../yard/effects';
 import { Stage } from '../yard/stage';
 import { allBouts, open } from './bout';
+import { Less } from './less';
+import { LessBody } from './less-body';
 import { Sounds } from './sounds';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
@@ -49,11 +51,12 @@ async function boot(): Promise<void> {
   // the lessons' own poses, where the room has them; and the kinds with a mind of their own as the plain figures they have
   const moves = (game as { moves?: unknown }).moves, plain = new Plain(fight), GONE = { x: 0, y: -90, z: 0 };
   if (moves instanceof Moves) new MovesBody(body, moves);
+  const less = (game as { less?: unknown }).less; if (less instanceof Less) new LessBody(body, less, stage.scene);
   stage.scene.add(body.body.group, blur.mesh, contact.group, plain.group);
   const audio = new AudioEngine(phone ? 'phone' : 'desktop'), sounds = new Sounds(audio, hero), view = bout.view?.(game, s, stage.scene);
   fightCues(fight, audio);
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
-  const touch = touchControls(input, phone || q.get('touch') === '1');
+  const touch = touchControls(input, phone || q.get('touch') === '1'), prompt = promptOn(input);
 
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 }, beside = q.get('beside')?.split(',').map(Number);
   let time = 0, shown = 0, sayT = 0, over = 0, headed = game.heading;
@@ -84,8 +87,7 @@ async function boot(): Promise<void> {
     $('goal').textContent = game.ended === 'done' ? 'Done.' : game.ended === 'failed' ? 'Failed. Again starts it over.' : game.goal + (game.count ? `   ${game.count}` : '');
     if (game.said.length > shown) { shown = game.said.length; $('says').textContent = game.said[shown - 1]; sayT = 2.4; }
     sayT -= dt; $('says').style.opacity = sayT > 0 ? '1' : '0';
-    const o = game.ended ? null : game.offer ?? null, el = $('offer'); el.hidden = !o;
-    if (o) el.innerHTML = `<b>${input.device === 'gamepad' ? { interact: 'Up', parry: 'LT', attack: 'X', jump: 'A', dodge: 'B' }[o.press as 'jump'] ?? o.press : keyName(USUAL[o.press as 'jump'])}</b>${o.text}${o.hold ? `<u style="width:${(o.far ?? 0) * 100}%"></u>` : ''}`;
+    prompt(game.ended ? null : game.offer);
     $('hp').style.width = `${(fight.fighter.hp / fight.fighter.maxHp) * 100}%`; $('breath').style.width = `${hero.stamina}%`;
     stage.follow(feet); stage.draw();
   };
