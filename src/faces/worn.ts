@@ -45,6 +45,7 @@ export class Worn {
   private readonly rest = { chest: new THREE.Matrix4(), neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
   private readonly at = new THREE.Vector3();
   private tall = 0;
+  /** as large as the body's own head, which grows with the body */ private readonly size: number;
   /** every piece of it, and whether it throws a shadow */
   private readonly pieces: [THREE.Mesh, boolean][] = [];
   private readonly now: Record<string, number> = {};
@@ -53,13 +54,13 @@ export class Worn {
   /** the body still shows the head it came with */
   private old = true;
 
-  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean) {
-    this.people = people; this.now_ = people[people.length - 1];
+  private constructor(readonly body: Hero, people: Person[], place: THREE.Vector3, private readonly keep: boolean, size = 1) {
+    this.size = size; this.people = people; this.now_ = people[people.length - 1];
     // the eyes of the head come where the body's eyes are
     const { rig } = body;
     for (const bone of ['chest', 'neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
     for (const p of people) {
-      p.group.position.copy(place); body.group.add(p.group);
+      p.group.position.copy(place); p.group.scale.setScalar(size); body.group.add(p.group);
       p.group.traverse((o) => {
         const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
         mesh.userData.lit = body.lit; mesh.userData.gone = UNSEEN; goes(mesh.material as unknown as Parameters<typeof goes>[0]); this.pieces.push([mesh, mesh.castShadow]);
@@ -77,11 +78,10 @@ export class Worn {
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     const head = await readHead(name, o.close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
-    await Person.ahead(head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
-    const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).sub(mid); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + head.file.lips.chin[1] / 1000);
-    const cloth = chains.length ? shoulders(body, place) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
-    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? rig.m.headY + .102 * rig.m.hk - place.y : undefined }), place, !!o.keep);
+    const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
+    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
+    const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
+    return new Worn(body, Person.of(name, head, o.close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true, over, back, chest, top: LOOKS[name]?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined }), place, !!o.keep, size);
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
   cut(): void { this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
@@ -140,6 +140,7 @@ export class Worn {
   private set(p: Person): void {
     const { x, y, z } = p.group.position;
     for (const [bone, to] of [['chest', p.chest], ['neck', p.trunk.matrix], ['head', p.skull.matrix]] as const) this.bone(bone, to).multiply(_a.makeTranslation(x, y, z)).premultiply(_a.makeTranslation(-x, -y, -z));
+    if (this.size !== 1) for (const { elements: e } of [p.chest, p.trunk.matrix, p.skull.matrix]) for (const i of [12, 13, 14]) e[i] /= this.size; // (these three are in the head's own measure)
     p.trunk.matrixWorldNeedsUpdate = p.skull.matrixWorldNeedsUpdate = true;
   }
 }
@@ -149,15 +150,18 @@ export class Worn {
  *  comes as near to the seam as is natural (`neckLine` in hero/garments.ts), and no head goes down by more than 26 mm */
 export function sits(body: Hero, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
 
+/** How large a finished head is on that body: all are painted for somebody of 1.75 m, and on a man of two metres such a head is too small */
+export const sizeOn = (body: Hero, name: string): number => LEADS.has(name) ? 1 : Math.max(.9, Math.min(1.1, body.rig.m.hk));
+
 /** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
-export function shoulders(body: Hero, place: THREE.Vector3): THREE.Mesh[] {
+export function shoulders(body: Hero, place: THREE.Vector3, size = 1): THREE.Mesh[] {
   return (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
     const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [], top = m.name === 'gear' ? -.045 : -.13; // (a collar stands high at the nape, and hair hangs outside it)
     for (let i = 0; i < from.count; i += 3) {
-      const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => p.getY(k) - place.y);
+      const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => (p.getY(k) - place.y) / size);
       if (Math.max(...y) < top && Math.min(...y) > -.62) index.push(...of);
     }
-    const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).negate(); return one;
+    const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).multiplyScalar(-1 / size); one.scale.setScalar(1 / size); return one;
   });
 }
 const _a = new THREE.Matrix4(), _v = new THREE.Vector3();

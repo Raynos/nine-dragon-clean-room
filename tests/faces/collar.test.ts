@@ -6,7 +6,7 @@ import { expect, test } from 'vitest';
 import type { HeadFile } from '../../src/faces/file';
 import { chainsOf, neck } from '../../src/faces/person';
 import { Ground, Sway } from '../../src/faces/sway';
-import { shoulders, sits } from '../../src/faces/worn';
+import { shoulders, sits, sizeOn } from '../../src/faces/worn';
 import type { GangRole } from '../../src/hero/gang';
 import { create } from '../../src/hero/hero';
 import { FONG } from '../../src/one/folk';
@@ -25,7 +25,7 @@ test.each(WHO)('%s: a short neck over a collar that covers the nape', (name, rol
       const round = Math.abs(Math.atan2(p.x, p.z + 0.02)); if (round < 0.45) front = Math.max(front, p.y); else if (round > 2.7) nape = Math.max(nape, p.y);
     }
   }
-  const chin = rig.restPos[rig.id.eyeL].y - (eyes[0][1] + eyes[1][1]) / 2000 + lips.chin[1] / 1000, over = (chin - sits(body, chin) - front) / s;
+  const chin = rig.restPos[rig.id.eyeL].y + sizeOn(body, name) * (lips.chin[1] / 1000 - (eyes[0][1] + eyes[1][1]) / 2000), over = (chin - sits(body, chin) - front) / s;
   expect(nape - front).toBeGreaterThan(0.02 * s);
   expect(over).toBeGreaterThan(0.01); // (or the jaw goes through the cloth as he nods)
   expect(over).toBeLessThan(0.034);
@@ -40,4 +40,9 @@ test('Mrs Fong\'s plait goes over her collar and forward, not down inside the co
   // (what lies behind the cloth is lifted by the field of the back: a joint that is moved much lies inside)
   for (const i of [1, 2, 3]) { const p = joints[i].clone(); back.push(p, 0.001); expect(p.distanceTo(joints[i]), `joint ${i}`).toBeLessThan(0.004); }
   expect(joints[joints.length - 1].z).toBeGreaterThan(0.02);
+});
+
+test('a strong man of two metres is a man: no wider than 74 cm in his coat, and his head grows with him', () => {
+  const body = create(ROLES.big.params, ROLES.big.seed, 'npc', { outfit: ROLES.big.outfit }), { rig } = body;
+  expect(rig.m.sw * 2 + 4 * 0.066).toBeLessThan(0.74); expect(rig.m.sw * 2).toBeGreaterThan(0.44); expect(sizeOn(body, 'watchman')).toBeGreaterThan(1.05);
 });
