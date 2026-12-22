@@ -28,6 +28,9 @@ const TOWERS: readonly (readonly [number, number, number, number])[] = [[78, -86
 /** how deep the houses on the right are: the last of them ends here, and then there is only air */
 const THICK = 6.2;
 
+/** A house behind the lens, never in the picture: its shade crosses the foreground in one slanting band, with sun on both sides. */
+const BEHIND: Box = [[7.5, 0, 12.4], [9.9, 21, 19]];
+
 /** What stands in the way of light: walls, the street's own slab, the palace and the city across the drop. */
 export const SUNNY_BOXES: Box[] = [
   [[-HALF - 12, 0, END], [-HALF, HIGH, NEAR + 3]], [[HALF, 0, END], [HALF + THICK, HIGH - 1, OPEN]],
@@ -35,6 +38,7 @@ export const SUNNY_BOXES: Box[] = [
   [[-14, 0, END - 13], [14, 16, END - 3.6]],
   // the awnings, all in one on each side
   [[-HALF - .3, 2.6, -33], [-HALF + 2.7, 2.9, -1.6]], [[HALF - 2.7, 2.6, -34.4], [HALF + .3, 2.9, OPEN + 4]],
+  BEHIND,
   ...TOWERS.map(([x, z, wide, top]): Box => [[x - wide / 2, DROP, z - 16], [x + wide / 2, top, z]]),
 ];
 
@@ -123,6 +127,7 @@ export function sunny(s: Shape, ground: Shape = s, cloth: Shape = s, green: Shap
   for (const [z, seed] of [[1.9, 1], [4.4, 2], [6.7, 3]] as const) s.at([-HALF + .5, 0, z], 90, () => { s.pane({ at: [-.95, 2.5, .012], wide: 1.9, tall: 1.05, room: ROOMS.workshop, lit: 0 }); for (let i = 0; i <= 4; i++) s.box([-.97 + i * .475, 2.45, 0], [-.92 + i * .475, 3.6, .06], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); for (const y of [2.45, 3.55]) s.box([-1, y, 0], [1, y + .07, .08], { scan: 'wood-dark', tint: [1.7, 2, 1.7], grime: .5 }, { skip: 'z' }); void seed; });
   s.at([-HALF + .5, 7.1, 1.6], 90, () => greens(s, { wide: 3.4, seed: 81 })); s.box([-HALF, 6.95, -.4], [-HALF + 1.05, 7.1, 3.6], PALE, { bevel: .02 });
 
+  s.box(BEHIND[0], BEHIND[1], PALE, { skip: 'y' });
   // the rail along the drop
   s.at([HALF + .3, 0, (OPEN + NEAR + 6) / 2], -90, () => cliffRail(s, { seed: 7, long: NEAR + 6 - OPEN }));
 

@@ -69,7 +69,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
   // the sun wants another film than the deep: open shade, honest colours, no dark corners
-  if (day) { const t = dark.tone; t.exposure.value *= .97; t.contrast.value *= 1.06; t.saturation.value *= 1.34; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
+  if (day) { const t = dark.tone; t.exposure.value *= .97; t.contrast.value *= 1.06; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.98, 1, 1.05); (t.light.value as THREE.Vector3).set(1.01, 1, .97); }
   air?.dress(dark);
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 
