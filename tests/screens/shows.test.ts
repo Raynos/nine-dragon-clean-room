@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { corner, SCREENS } from '../../pages/screens/corner';
 import { replies } from '../../src/screens/answer';
-import { lineAt, pictureAt, showsOf } from '../../src/screens/shows';
+import { filmAt, lineAt, pictureAt, showsOf } from '../../src/screens/shows';
 import { isSaid, type LinesData } from '../../src/talk/lines';
 
 const ALL: Record<string, LinesData> = Object.fromEntries(readdirSync('story/lines').filter((f) => f.endsWith('.json')).map((f) => { const l = JSON.parse(readFileSync(`story/lines/${f}`, 'utf8')) as LinesData; return [l.quest, l]; }));
@@ -21,6 +21,15 @@ describe('the shows', () => {
     expect(shows.filter((s) => s.answer).map((s) => s.id)).toEqual(['m5/nine', 'm9/dark', 'm13/glide']); expect(of('m4/lift').goodnight).toBeNull(); expect(of('m9/show').answer).toBeNull();
     for (const s of shows) if (s.answer) { expect(s.answer.line.han).toContain('晚安'); expect(s.answer.line.at).toBeGreaterThan(s.goodnight!); expect(pictureAt(s, s.goodnight! + 2)).toBe('card'); expect(pictureAt(s, 0)).not.toBe('card'); }
   });
+});
+
+describe('a show that has its film', () => {
+  // two lines of one night in one film, with a longer breath between them than captions alone would leave
+  const said: Record<string, { film: string; at: number; lasts: number }> = { 'm5/nine.ring': { film: 'close', at: 0.6, lasts: 4.18 }, 'm5/nine.goodnight': { film: 'close', at: 5.58, lasts: 0.98 } };
+  const parted = (list: ReturnType<typeof showsOf>): number => Math.max(...list.flatMap((s) => s.says.filter((l) => said[l.id]).map((l) => Math.abs((filmAt(s, l.at)?.at ?? 99) - said[l.id].at))));
+  it('keeps the film\'s own time, so that no caption leaves his lips', () => { expect(parted(showsOf(ALL, (id) => said[id]))).toBeLessThan(0.011); });
+  it('would part them if only the length of each line were known, as it first was', () => { const list = showsOf(ALL, (id) => said[id] && { ...said[id], film: id }), s = list.find((q) => q.id === 'm5/nine')!; expect(Math.abs(s.says[1].at - s.says[0].at - (5.58 - 0.6))).toBeGreaterThan(0.3); });
+  it('gives way to the last picture after goodnight', () => { const s = showsOf(ALL, (id) => said[id]).find((q) => q.id === 'm5/nine')!; expect(filmAt(s, s.goodnight! + 1)).not.toBeNull(); expect(filmAt(s, s.goodnight! + 1.5)).toBeNull(); });
 });
 
 describe('the answer', () => {

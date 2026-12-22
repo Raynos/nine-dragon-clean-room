@@ -26,8 +26,9 @@ export class Show implements Source {
   get film(): Film | null { return this.now.film; }
   /** seconds into the film */
   get time(): number { return this.now.video.currentTime; }
-  play(list: readonly Film[], from = 0): void { this.list = list; this.at = from; this.now.video.pause(); this.now.load(list[from]); this.start(); }
-  private start(): void { const p = this.now; this.spoken = -1; this.playing = true; p.video.currentTime = 0; p.video.muted = !this.loud; void p.video.play().catch(() => { p.video.muted = true; void p.video.play().catch(() => { /* a click will start it */ }); }); const next = this.next(); if (next !== null && this.list[next] !== p.film) this.two[1 - this.on].load(this.list[next]); }
+  /** `at`: seconds into the first of them */
+  play(list: readonly Film[], from = 0, at = 0): void { this.list = list; this.at = from; this.now.video.pause(); this.now.load(list[from]); this.start(at); }
+  private start(at = 0): void { const p = this.now; this.spoken = -1; this.playing = true; p.video.currentTime = at; p.video.muted = !this.loud; void p.video.play().catch(() => { p.video.muted = true; void p.video.play().catch(() => { /* a click will start it */ }); }); const next = this.next(); if (next !== null && this.list[next] !== p.film) this.two[1 - this.on].load(this.list[next]); }
   private next(): number | null { const n = this.at + 1; return n < this.list.length ? n : this.again ? 0 : null; }
   fresh(): boolean {
     const p = this.now, t = p.video.currentTime, f = p.film; if (!f) return false;
