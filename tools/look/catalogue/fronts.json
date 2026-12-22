@@ -1,0 +1,8 @@
+{ "page": 2048, "quality": 86, "props": [
+  {"name": "tailor-front", "pack": "fronts", "file": "tailor.glb", "triangles": [2600], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"},
+  {"name": "chemist-front", "pack": "fronts", "file": "chemist.glb", "triangles": [2400], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"},
+  {"name": "teahouse-front", "pack": "fronts", "file": "teahouse.glb", "triangles": [3800], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"},
+  {"name": "repair-front", "pack": "fronts", "file": "repair.glb", "triangles": [1800], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"},
+  {"name": "pawnshop-front", "pack": "fronts", "file": "pawnshop.glb", "triangles": [1900], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"},
+  {"name": "hairdresser-front", "pack": "fronts", "file": "hairdresser.glb", "triangles": [3100], "wall": true, "sharp": ".", "mosts": {"inside": 680, "sign": 512, "upright": 384, "coin": 96, ".": 128}, "glow": "^(inside|sign|upright|coin|lamp)$"}
+] }
