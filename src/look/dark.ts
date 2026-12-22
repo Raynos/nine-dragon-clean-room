@@ -11,7 +11,7 @@
 // Order: scene, corner shade, haze, steady edges, glow, then all of the above at the end. Bible 10.1, 10.2, 10.5, 10.6.
 import * as THREE from 'three/webgpu';
 import {
-  Fn, clamp, dot, float, fract, length, log2, luminance, max, mix, mrt, normalView, output, packNormalToRGB, pass, pow, sample, screenCoordinate,
+  Fn, clamp, dot, float, fract, length, log2, luminance, max, min, mix, mrt, normalView, output, packNormalToRGB, pass, pow, sample, screenCoordinate,
   screenUV, sin, smoothstep, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity,
 } from './tsl';
 import { exp2, passTexture } from 'three/tsl';
@@ -146,6 +146,8 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
   }
   if (o.haze) light = vec4(o.haze(light.rgb, depth), 1);
+  // (no smoothing over time here, that would swallow it: one runaway dot on a thin wire, and the glow lays white over half the screen. The brightest lamp is about 44)
+  if (!steady) light = vec4(min(max(light.rgb, 0), 64), 1);
   let still: N = light;
   if (steady) still = (traa(light, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera) as N).getTextureNode();
   else if (o.haze) still = rtt(light);

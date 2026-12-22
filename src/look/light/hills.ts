@@ -32,9 +32,9 @@ export function lowCity(d: N, gone: N, on: N, low: N): N {
   // (they are balls of light, not spots on the ground: seen flat they keep their height)
   const flat: N = clamp(d.y.negate(), 0.22, 1), dotted: N = t.mul(0.0011).div(max(d.y.negate(), 0.05)).div(cell), r: N = max(t.mul(0.0015).div(cell), 0.07), ahead: N = normalize(d.xz), e: N = fract(q).sub(vec2(a, b).mul(0.5).add(0.25)), lamp: N = smoothstep(r, r.mul(0.3), length(vec2(dot(e, ahead).mul(flat), e.x.mul(ahead.y).sub(e.y.mul(ahead.x))))), some: N = crowd.mul(0.9);
   const hue: N = mix(mix(vec3(1, 0.62, 0.3), vec3(1, 0.24, 0.42), step(0.72, b)), vec3(0.45, 0.7, 1), step(0.88, b)), mean: N = vec3(0.95, 0.52, 0.36).mul(some).mul(r.mul(r).mul(1.4).div(flat));
-  // the river: smooth, a little of the sky, darker in the middle, and here and there the long reflection of a lamp on the far bank, toward the eye
-  const side: N = d.x.div(max(d.z.abs(), 0.05)).atan().mul(150), lane: N = floor(side), one: N = hash(lane.add(900)), long: N = smoothstep(0.5, 0.1, abs(fract(side).sub(0.5))).mul(step(0.72, one)).mul(smoothstep(135, 60, bank)).mul(fract(one.mul(57)).mul(0.6).add(0.4));
-  const water: N = low.mul(mix(float(0.17), float(0.3), smoothstep(20, 130, bank))).add(mix(vec3(1, 0.55, 0.28), vec3(1, 0.25, 0.4), step(0.9, one)).mul(long).mul(0.55).mul(on)).mul(river);
+  // the river: smooth, a little of the sky, darker in the middle, and by the banks a soft shine of the quays' lamps, with no edge anywhere
+  const shine: N = smoothstep(0.05, 0.5, mx_noise_float(vec2(d.x.div(max(d.z.abs(), 0.05)).atan().mul(9), 7)) as N).mul(smoothstep(20, 125, bank));
+  const water: N = low.mul(mix(float(0.17), float(0.3), smoothstep(20, 130, bank))).add(vec3(1, 0.5, 0.28).mul(shine).mul(0.07).mul(on)).mul(river);
   // a few homes on the slopes, up to two thirds of the near ridge
   const S: N = vec2(normalize(d.xz).x.mul(330), d.y.mul(420)), sid: N = floor(S), sa: N = hash(dot(sid.add(900), vec2(1, 613))), sb: N = fract(sa.mul(97)), slope: N = smoothstep(0.34, 0.1, length(fract(S).sub(vec2(sa, sb).mul(0.4).add(0.3)))).mul(step(0.955, sa)).mul(smoothstep(0.012, 0.0, d.y)).mul(smoothstep(-0.075, -0.05, d.y)).mul(vec3(1, 0.6, 0.32)).mul(1.1).mul(on);
   return mix(hue.mul(lamp).mul(step(some.oneMinus(), a)), mean, smoothstep(0.6, 1.6, dotted)).mul(b.mul(b).mul(9).add(3.4)).mul(on).add(water).mul(away).add(slope);
