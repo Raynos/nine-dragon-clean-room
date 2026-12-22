@@ -28,5 +28,12 @@ describe('a building of measured pieces', () => {
     const q = JSON.parse(readFileSync(new URL('./told-sections.json', import.meta.url), 'utf8')) as { d: Measured; blocks: number[]; fell: number[]; use: (number | null)[][] }, off = (d: Measured): { most: number; many: number } => { const s = new Standing(d); let most = 0, many = 0; s.watch = (round, L) => q.use[round - 1]?.forEach((v, j) => { if (!s.on[j]) return; const a = Math.min(L.use[j], 100), b = Math.min(v ?? 100, 100), e = Math.abs(a - b) / Math.max(1, Math.min(a, b)); most = Math.max(most, e); if (e > 1e-3) many++; }); for (const _ of s.lose(q.blocks)); return { most, many }; };
     expect(q.d.sec!.n).toBeGreaterThan(10); expect(rounds(q.d, q.blocks)).toEqual(q.fell.map((r, i) => q.blocks.includes(i) ? 0 : r)); expect(off(q.d).most).toBeLessThan(1e-5); expect(off({ ...q.d, sec: null }).many).toBeGreaterThan(5);
   });
+  it('walls that overlap share the strip under their corners, and a storm may come when nobody is at home: every joint as loaded as in the tester, and not without either rule', () => {
+    const told = JSON.parse(readFileSync(new URL('./told-rules.json', import.meta.url), 'utf8')) as Record<'corners' | 'sticks', { d: Measured; blocks: number[]; fell: number[]; use: (number | null)[][] }>, many = (q: typeof told.corners, d = q.d): number => { const s = new Standing(d); let n = 0; s.watch = (round, L) => q.use[round - 1]?.forEach((v, j) => { if (s.on[j] && Math.abs(Math.min(L.use[j], 9) - Math.min(v ?? 9, 9)) > 1e-3) n++; }); for (const _ of s.lose(q.blocks)); return n; };
+    for (const q of [told.corners, told.sticks]) { expect(rounds(q.d, q.blocks)).toEqual(q.fell.map((r, i) => q.blocks.includes(i) ? 0 : r)); expect(q.fell.filter((r) => r > 0).length).toBeGreaterThan(10); expect(many(q)).toBe(0); }
+    // the same weight, but nobody who could be out; and every strip as if it bore for one wall alone
+    const s = told.sticks, q = told.corners; expect(many(s, { ...s.d, dead: s.d.dead.map((v, i) => (v ?? 0) + (s.d.live[i] ?? 0) / 2), live: s.d.live.map(() => 0) })).toBeGreaterThan(0);
+    const lim = q.d.lim.slice(); let shared = 0; q.d.fl.forEach((f, j) => { const o = 7 * j, all = lim[o + 5]! * lim[o + 6]!; if (f & 4 && lim[o + 4]! < .999 * all) { shared++; lim[o + 4] = all; } }); expect(shared).toBeGreaterThan(0); expect(many(q, { ...q.d, lim })).toBeGreaterThan(0);
+  });
   it('says which rules a building needs that it has not got', () => expect(lacks({ ...cities.get('case-loop-stands')!, left: { cable: 2, section: 0 } })).toEqual(['cable']));
 });
