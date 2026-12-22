@@ -9,6 +9,7 @@ import type { Vec } from '../core/hook';
 import { along as rollOf } from './turn';
 import { clamp, lerp, Rng, vnoise } from '../core/rng';
 import { about, BEAM, CEILING, GAP, LINE, type Course } from './line';
+import { blocks } from './clear';
 import { CAR } from './train';
 
 /** the cliffs: no windows in it */
@@ -105,16 +106,16 @@ export class Scenery {
     this.glow = new THREE.MeshBasicNodeMaterial({ fog: true }); this.glow.colorNode = tint.mul(this.u.glow);
     this.line();
     this.shutters = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1, 1), new THREE.MeshStandardNodeMaterial({ color: 0x59707a, roughness: 0.6, metalness: 0.4 }), Math.max(1, this.windows.length)); this.shutters.frustumCulled = false; this.shutters.castShadow = false; this.shutters.receiveShadow = true;
-    this.group.add(this.shutters); this.shut(0, 0, true);
+    this.shutters.name = 'shutter'; this.group.add(this.shutters); this.shut(0, 0, true);
     this.valley();
   }
 
   // ---------------------------------------------------------------- along the line
-  /** the frame of the rails so far along: x to its left, z ahead, leaning as the train leans */
+  /** the frame of the rails so far along: x to its left, z ahead, leaning as the train leans. (The line is where a coach's floor goes, and its rails are under that) */
   at(s: number): THREE.Matrix4 {
     const { points } = this.course, i = clamp(s, 1, points.length - 2), k = Math.floor(i), a = points[k - 1], b = points[k + 1], p = points[k], q = points[k + 1], u = i - k;
     const r = rollOf(b.x - a.x, b.y - a.y, b.z - a.z, this.course.bank(i));
-    return new THREE.Matrix4().compose(new THREE.Vector3(lerp(p.x, q.x, u), lerp(p.y, q.y, u), lerp(p.z, q.z, u)), new THREE.Quaternion(r.x, r.y, r.z, r.w), new THREE.Vector3(1, 1, 1));
+    return new THREE.Matrix4().compose(new THREE.Vector3(lerp(p.x, q.x, u), lerp(p.y, q.y, u), lerp(p.z, q.z, u)), new THREE.Quaternion(r.x, r.y, r.z, r.w), new THREE.Vector3(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(0, -CAR.rails, 0));
   }
   private line(): void {
     const { course } = this, end = course.points.length - 1;
@@ -126,7 +127,7 @@ export class Scenery {
       this.tunnel(rock, solid, glow, from, to); this.masts(solid, glow, from, to); this.kitchens(solid, glow, from, to);
       for (const b of course.beams) if (b.s >= from && b.s < to) this.beam(solid, glow, b.s, b.gantry);
       const group = new THREE.Group();
-      for (const [bake, mat, shadow] of [[solid, this.solid, here !== 'rock'], [rock, this.rock, false], [glow, this.glow, false]] as const) if (!bake.empty) { const mesh = new THREE.Mesh(bake.geometry(), mat); mesh.receiveShadow = mat !== this.glow; mesh.castShadow = shadow; group.add(mesh); }
+      for (const [name, bake, mat, shadow] of [['built', solid, this.solid, here !== 'rock'], ['rock', rock, this.rock, false], ['lit', glow, this.glow, false]] as const) if (!bake.empty) { const mesh = new THREE.Mesh(bake.geometry(), mat); mesh.name = `${name}, metres ${from} to ${to}`; mesh.receiveShadow = mat !== this.glow; mesh.castShadow = shadow; group.add(mesh); }
       this.group.add(group); this.pieces.push({ from, to, group });
     }
   }
@@ -262,9 +263,11 @@ export class Scenery {
     for (let i = 0; i < 190; i++) { const side = rng.next() < 0.5 ? 1 : -1, far = 48 + rng.next() ** 1.4 * 420; put(LINE.west + 12 + rng.next() * 380, side * far, 70 + rng.next() * 170 + far * 0.12, 6 + rng.next() * 9, 6 + rng.next() * 9); }
     // the two walls, with the tunnels' mouths in them; and the flats the line goes through
     // (as high as the line is there: the ride with no power goes down all the way over)
-    const over = this.course.stretches.filter((c) => c.crossing === 1), hi = this.course.points[over[0].from].y, lo = this.course.points[over[over.length - 1].to].y, by = (x: number): number => lerp(lo, hi, (x - LINE.west) / (LINE.east - LINE.west));
+    const over = this.course.stretches.filter((c) => c.crossing === 1), hi = this.course.points[over[0].from].y - CAR.rails, lo = this.course.points[over[over.length - 1].to].y - CAR.rails, by = (x: number): number => lerp(lo, hi, (x - LINE.west) / (LINE.east - LINE.west));
     const cliff = (x: number, out: number): void => {
-      const HX = 5, mouth = 3.6, line = by(x), top = line + ROOF + CEILING.rock + 0.4, hue = ROCK;
+      const HX = 5, mouth = 3.6, hue = ROCK;
+      // (the opening is cut as the line goes through it: it may fall by a metre in there)
+      const ys = this.course.points.filter((p) => Math.abs(p.z) < mouth && (p.x - x) * out > -1 && (p.x - x) * out < 2 * HX + 1).map((p) => p.y - CAR.rails), line = Math.min(...ys), top = Math.max(...ys) + ROOF + CEILING.rock + 0.4;
       for (const side of [1, -1]) { boxes.push([x + out * HX, 150, side * (mouth + 300), HX, 170, 300, hue]); }
       boxes.push([x + out * HX, (line - 1.6) / 2, 0, HX, (line - 1.6) / 2, mouth, hue], [x + out * HX, (top + 320) / 2, 0, HX, (320 - top) / 2, mouth, hue]);
       for (let i = 0; i < 60; i++) { const z = (rng.next() * 2 - 1) * 270, s = 5 + rng.next() * 9, low = rng.next() * 150; if (Math.abs(z) > 15) boxes.push([x - out * s * 0.6, low + 45, z, s, 45 + rng.next() * 60, 5 + rng.next() * 10, stone_[i % 5]]); }
@@ -273,9 +276,11 @@ export class Scenery {
     const block = (LINE.flats - LINE.west) / 2 - 1, cx = LINE.west + block, gap = CAR.hx + GAP.flats + 2.7;
     for (const side of [1, -1]) boxes.push([cx, 130, side * (gap + 9), block, 134, 9, 0x968a7a]);
     boxes.push([cx, (lo - 4) / 2, 0, block, (lo - 4) / 2, gap, 0x968a7a], [cx, by(LINE.flats) + ROOF + CEILING.flats + 20, 0, block, 19.4, gap, 0x968a7a]);
+    // (nothing of it may stand where the train goes, nor where the lens goes: clear.ts)
+    for (const [x, y, z, hx, hy, hz] of boxes) { const s = blocks(this.course, { x, y, z, hx, hy, hz }); if (s !== null) throw new Error(`something of the valley stands across the line at metre ${s}: ${[x, y, z].map(Math.round).join(', ')}`); }
     const g = new THREE.BoxGeometry(1, 1, 1), hue = new Float32Array(boxes.length * 4), mesh = new THREE.InstancedMesh(g, m, boxes.length), mat = new THREE.Matrix4(), c = new THREE.Color();
     boxes.forEach(([x, by, z, hx, hy, hz, h], i) => { mesh.setMatrixAt(i, mat.makeScale(hx * 2, hy * 2, hz * 2).setPosition(x, by, z)); c.setHex(h).toArray(hue, i * 4); hue[i * 4 + 3] = h === ROCK ? 0 : 1; });
-    g.setAttribute('hue', new THREE.InstancedBufferAttribute(hue, 4)); mesh.frustumCulled = false; this.group.add(mesh);
+    g.setAttribute('hue', new THREE.InstancedBufferAttribute(hue, 4)); mesh.frustumCulled = false; mesh.name = 'valley'; this.group.add(mesh);
     // the river, and the lanterns of those who climb the stairs before there is any light
     const water = new THREE.MeshBasicNodeMaterial(), w = positionLocal.xz; water.colorNode = u.sky.mul(u.hemi).mul(0.12).add(u.low.mul(smoothstep(0.55, 0.9, sin(w.x.mul(0.35).add(mx_noise_float(vec3(w.x.mul(0.06), u.t.mul(0.2), w.y.mul(0.06))).mul(9))).mul(0.5).add(0.5))).mul(0.16));
     const river = new THREE.Mesh(new THREE.PlaneGeometry(700, 1400).rotateX(-Math.PI / 2), water); river.position.y = 0.2; this.group.add(river);

@@ -125,11 +125,12 @@ export function powered(crossings: Asked['crossings'] = 3): Course {
 
 /** The same train with no power: off its brake in the shed inside the east cliff, over once, and down the long bend inside the west rock to the gate. */
 export function downhill(): Course {
-  const pen = new Pen(LINE.east + 250, LINE.high + 11, 0, -Math.PI / 2), list: Stretch[] = [], beams: Beam[] = [];
-  pen.go(50).go(125, undefined, 0.12);
+  const shed = [50, 125] as const, pen = new Pen(LINE.east + shed[0] + shed[1], LINE.high + 11, 0, -Math.PI / 2), list: Stretch[] = [], beams: Beam[] = [];
+  pen.go(shed[0]).go(shed[1], undefined, 0.12);
   list.push({ id: 'the shed', sort: 'rock', from: 0, to: pen.s });
   cross(pen, list, beams, 1, -1, ['over the dark', 'the candles'], 0.012);
-  const from = pen.s; pen.go(70, undefined, 0.03).bend(-3.6 * Math.PI, LINE.bend, 60, 0.03);
+  // (so far in before it turns that it stays in the rock all the way round: the bend is 85 m)
+  const from = pen.s; pen.go(LINE.bend + 25, undefined, 0.03).bend(-3.6 * Math.PI, LINE.bend, 60, 0.03);
   list.push({ id: 'the long bend down', sort: 'rock', from, to: pen.s, low: -1 });
   const last = pen.s; pen.go(120); const end = pen.s; pen.go(110);
   list.push({ id: 'the gate', sort: 'rock', from: last, to: pen.s });
