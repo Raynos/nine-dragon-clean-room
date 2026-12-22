@@ -3,16 +3,19 @@
 import type { DenFoe } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
+import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
 import { ROAD } from './where';
 
-const TOLL = 'west-market.toll', LOADS = 'west-market.loads', PI = Math.PI;
+const TOLL = 'west-market.toll', LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
 /** he comes over the bridge from the east, and down the road from the north */
 const EAST = PI / 2, NORTH = PI;
 type Mid = { x: number; z: number };
-const toll: Mid = { x: -217.6, z: 137.6 }, loads: Mid = { x: -224.7, z: 162.6 };
+const toll: Mid = { x: -217.6, z: 137.6 }, loads: Mid = { x: -224.7, z: 162.6 }, beat: Mid = { x: -205.6, z: 77.6 };
 const at = (m: Mid, x: number, z: number) => ({ x: m.x + x, y: ROAD + 0.05, z: m.z + z });
-const man = (m: Mid, facing: number) => (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(m, x, z), facing }), t = man(toll, EAST), l = man(loads, NORTH);
+const man = (m: Mid, facing: number) => (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: at(m, x, z), facing }), t = man(toll, EAST), l = man(loads, NORTH), p = man(beat, NORTH);
+/** the patrol goes north from Luk's yard to the shutter, and back */
+const BY = { x: 8.3, y: 0, z: -26.8 };
 /** `m` round its middle: far enough that whoever comes near is seen, and no further than the open road */
 const camp = (id: string, name: string, m: Mid, round: number, more: Pick<Camp, 'level' | 'respawn' | 'bands'>): Camp => ({ id, name, mark: at(m, 0, 0), box: { min: { x: m.x - round, y: ROAD - 1.5, z: m.z - round }, max: { x: m.x + round, y: ROAD + 2.5, z: m.z + round } }, ...more });
 const from = (den: string) => (f: Foe): boolean => f.den === den;
@@ -29,11 +32,14 @@ export const zone: Ground = {
       [l('docker', -1.5, -0.8), l('docker', 1.4, -0.4), l('runner', 0, 1.6)],
       [l('docker', 0.2, -1.2), l('cleaver', -1.8, 0.5), l('cleaver', 1.8, 0.7), l('runner', 0.1, 2.2)],
     ] }),
+    { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 90, mark: at(beat, 0, 0), walks: { by: BY, pace: 1.25, notices: 7.5 }, box: { min: { x: -211, y: ROAD - 1.5, z: 45 }, max: { x: -192.5, y: ROAD + 2.5, z: 81 } },
+      bands: [[{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(beat, 0, 0), facing: NORTH }, p('baton', -1.4, 1.6), p('baton', 1.2, 1.9)]] },
   ],
   rares: [],
   jobs: [
     { id: 'west-market.free-bridge', name: 'Nobody pays here', text: 'Beat the gang at the bridge', of: 3, counts: from(TOLL), at: at(toll, 0, 0) },
     { id: 'west-market.whole-loads', name: 'Hands off the loads', text: 'Beat the men who empty them', of: 3, counts: from(LOADS), at: at(loads, 0, 0) },
+    { id: 'west-market.badge', name: 'No badge in the market', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(beat, 0, 0) },
     { id: 'west-market.seven', name: 'Room for the porters', text: 'Beat anyone who bothers them', of: 7, counts: (f) => f.den === TOLL || f.den === LOADS, at: at(loads, 0, 0) },
   ],
 };

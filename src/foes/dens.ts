@@ -22,6 +22,8 @@ export interface Den {
   /** Sent by a quest: once cleared, cleared for good; they do not give a fight up; and what was done to them stays done when
    *  the hero goes away */
   once?: boolean;
+  /** A patrol: all of it walks so far and back again, until he is within `notices` of one of them (m). `box` holds the whole way */
+  walks?: { by: Vec; pace: number; notices: number };
   /** as long as some of it are down, the rest keep their wounds */
   wounds?: boolean;
   /** Bystanders can walk past. Fight only after an intervention or a hit. */
@@ -138,9 +140,10 @@ export class Dens {
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) this.remember(d, x.place); return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
-      if (!d.den.passive && far === 0 && !f.fighter.down) this.wake(d);
+      if (!d.den.passive && far === 0 && !f.fighter.down && this.noticed(d, h)) this.wake(d);
     }
   }
+  private noticed({ den: { walks }, foes }: Camp, h: Vec): boolean { return !walks || foes.some((x) => x.awake || Math.hypot(x.pos.x - h.x, x.pos.z - h.z) < walks.notices); }
   private ready(d: Camp, far: number): boolean {
     const { den, clearedAt, first } = d, f = this.fight;
     if (d.retryAt > f.time) return false;
@@ -191,7 +194,7 @@ export class Dens {
       const r = x.own || x.variant || x.boss ? undefined : KINDS[x.kind].rare;
       const from = arrivals[n] ?? (d.first ? x.from : !x.perch && entrance ? this.arrival(d, entrance, x.at) : undefined);
       d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { own: x.own, variant: x.variant, facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, boss: x.boss, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
-      { const f = d.foes[d.foes.length - 1]; f.place = n; f.hp = Math.max(1, Math.round(f.maxHp * (d.left.get(n) ?? 1))); }
+      { const f = d.foes[d.foes.length - 1], w = d.den.walks; if (w) f.round = { to: { x: x.at.x + w.by.x, y: x.at.y + w.by.y, z: x.at.z + w.by.z }, back: { ...x.at }, pace: w.pace, rest: 1 }; f.place = n; f.hp = Math.max(1, Math.round(f.maxHp * (d.left.get(n) ?? 1))); }
       if (from) { const f = d.foes[d.foes.length - 1]; f.home = { ...x.at }; f.race = { to: x.at, lead }; lead += 3; }
     }
     d.first = false;

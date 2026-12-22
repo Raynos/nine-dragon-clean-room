@@ -287,6 +287,13 @@ export class Foe {
     const most = ahead < R.close ? R.dash : R.most;
     if (!this.follow(r.to, Math.min(most, Math.max(R.least, Math.hypot(v.x, v.z) + (r.lead - ahead) * 1.2)))) this.race = null;
   }
+  /** a patrol: he walks there and back for as long as nobody has woken him (m/s), and stands a while at each end */
+  round: { to: Vec; back: Vec; pace: number; rest: number } | null = null;
+  private tickRound(r: NonNullable<Foe['round']>): void {
+    if (r.rest > 0) { r.rest -= DT; return; }
+    if (flat(this.pos, r.to) < 0.7 || !this.follow(r.to, r.pace)) { [r.to, r.back] = [r.back, r.to]; r.rest = 3; this.way = null; }
+    this.home = { ...this.pos };
+  }
   /** looks up there, its guard down: the first blow tells */
   gaping: { at: Vec; left: number } | null = null;
   /** off to there, out of it */
@@ -448,7 +455,7 @@ export class Foe {
     if (this.spar && !this.awake && this.st !== 'dead') { this.tickSpar(this.spar); return this.move(); }
     switch (this.st) {
       case 'perch': this.tickPerch(); break;
-      case 'idle': if (this.race) this.tickRace(this.race); break;
+      case 'idle': if (this.race) this.tickRace(this.race); else if (this.round && !this.awake) this.tickRound(this.round); break;
       case 'fight': this.tickFight(); break;
       case 'attack': this.tickAttack(); break;
       case 'stagger': if (this.stT >= this.stunFor) this.back(); break;
@@ -1099,7 +1106,7 @@ export class Foe {
     let x = dx / d, z = dz / d;
     if (this.side) { const s = this.side; [x, z] = [x * 0.4 - z * s, z * 0.4 + x * s]; } // round whatever it was
     if (w.drop || this.way[1]?.drop || this.floor(x * 0.4, z * 0.4)) this.want = { x, z, speed: Math.min(speed, Math.max(1, d / DT / 4)) };
-    if (this.st === 'home' || this.race) this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
+    if (this.st === 'home' || this.race || (this.round && this.st === 'idle' && this.round.rest <= 0)) this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
     return true;
   }
 
