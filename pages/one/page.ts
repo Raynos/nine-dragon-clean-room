@@ -59,6 +59,7 @@ async function boot(): Promise<void> {
       count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene),
     },
     level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
+    said: (scene: string, line: string) => words.said(scene, line),
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
@@ -120,7 +121,7 @@ async function boot(): Promise<void> {
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
     // (a beat may be played behind the black, with a line on it. And it stays black until the beat after it is ready)
-    const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; (words as { told?(text: string): void }).told?.(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
+    const line = run.phase === 'on' ? p?.black : run.phase === 'opens' && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);
