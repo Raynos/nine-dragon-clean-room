@@ -3,9 +3,11 @@
 //   node tools/engines.mjs climb yard foes race walk drains      pages online, in both
 //   node tools/engines.mjs --only firefox climb
 //   node tools/engines.mjs --at http://127.0.0.1:47329/ climb    pages of a server here
+//   node tools/engines.mjs --only firefox --bare climb           as on a machine that cannot draw at all: is he told so?
 //   ... --out <folder>                                           keeps a picture of each, before and after he walks
 //
-// A page is good when it draws within a minute, says no error, and the picture changes while W is held. Browsers that a
+// A page is good when it draws within a minute, says no error, and the picture changes while W is held. (A page where
+// nobody walks is then named for that alone: look at its picture.) Browsers that a
 // program drives are silent. These are Playwright's own builds, not the Safari of a Mac: that one needs a setting only
 // its owner can switch on, so a page that is good here can still fail there. Ends with 1 when a page is not good.
 //
@@ -20,8 +22,8 @@ import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const words = process.argv.slice(2), take = (name, or) => { const at = words.indexOf(name); return at < 0 ? or : words.splice(at, 2)[1]; };
-const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/next/').replace(/\/?$/, '/'), out = take('--out', ''), only = take('--only', '');
-const PATIENCE = Number(process.env.PATIENCE ?? 60_000), ENOUGH = 300;
+const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/next/').replace(/\/?$/, '/'), out = take('--out', ''), only = take('--only', ''), at = words.indexOf('--bare'), bare = at >= 0 && Boolean(words.splice(at, 1));
+const PATIENCE = Number(process.env.PATIENCE ?? 60_000);
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 const home = [process.env.PLAYWRIGHT_PATH, join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')].find((path) => path && existsSync(path));
 if (!home || !words.length) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit] [--at address] [--out folder] <page ...>' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
@@ -50,31 +52,37 @@ async function look(browser, name, page) {
   const wrong = new Set(), told = [], site = new URL(base).origin, started = Date.now();
   tab.on('pageerror', (error) => wrong.add(String(error.stack || error).slice(0, 500)));
   tab.on('crash', () => wrong.add('the page crashed'));
-  tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu|webgl/i.test(line.text())) told.push(line.text().slice(0, 200)); });
+  tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu is not|webgl2? is not/i.test(line.text())) told.push(line.text().slice(0, 200)); });
   tab.on('response', (answer) => { if (answer.status() >= 400 && answer.url().startsWith(site) && !answer.url().endsWith('/favicon.ico')) wrong.add(`${answer.status()} for ${answer.url()}`); });
   const shoot = async (when) => { const png = await tab.screenshot({ timeout: PATIENCE }); if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-${when}.png`), png); return png.toString('base64'); };
-  let first = { colours: 0, other: 0 }, drawn = 0, walked = 0, has = '', text = '';
+  let first = { colours: 0, other: 0 }, drawn = 0, walked = 1, scene = true, has = '', text = '';
   try {
     await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
     has = await tab.evaluate(async () => `${navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null) ? 'WebGPU' : 'no WebGPU'}, ${document.createElement('canvas').getContext('webgl2') ? 'WebGL2' : 'no WebGL2'}`);
     let before = '';
     while (Date.now() - started < PATIENCE) {
       before = await shoot('starts'); first = await blank.evaluate(compare, [before, '']);
-      if (first.colours >= ENOUGH) { drawn = (Date.now() - started) / 1000; break; }
+      // (a drawn scene has far more colours than a line that says "Loading"; a page of words has few)
+      scene = await tab.evaluate(() => !!document.querySelector('canvas'));
+      if (first.colours >= (scene ? 300 : 12)) { drawn = (Date.now() - started) / 1000; break; }
       await rest(1000);
     }
-    if (drawn) {
-      // (what moves by itself, a crowd or rain, is not his walk: it is measured first, over the same time)
-      await rest(3000); const still = await shoot('starts'); await rest(2000); const alone = await shoot('starts');
+    if (drawn && scene) {
+      // (what moves by itself, a crowd or rain, is not his walk: it is measured first, over the same time, until it is calm)
+      let alone = before, byItself = 1;
+      for (let i = 0; i < 8 && byItself > 0.02; i++) {
+        await rest(2000); const next = await shoot('starts'), moved = (await blank.evaluate(compare, [next, alone])).other;
+        alone = next; byItself = i ? Math.min(byItself, moved) : 1;
+      }
       await tab.keyboard.down('KeyW'); await rest(2000); const after = await shoot('walks'); await tab.keyboard.up('KeyW');
-      walked = (await blank.evaluate(compare, [after, alone])).other - (await blank.evaluate(compare, [alone, still])).other;
+      walked = (await blank.evaluate(compare, [after, alone])).other - byItself;
     }
     text = (await tab.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim().slice(0, 200);
   } catch (error) { wrong.add(String(error.message).slice(0, 500)); }
   await context.close().catch(() => {});
   if (!drawn) wrong.add(`nothing drawn after ${PATIENCE / 1000} s: ${first.colours} colours. What it says: "${text}"`);
   else if (walked < 0.02) wrong.add(`the picture hardly changes while W is held (${(walked * 100).toFixed(1)}% more than by itself)`);
-  console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s, ${first.colours} colours, W changes ${(walked * 100).toFixed(0)}%` : ''}`);
+  console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s, ${first.colours} colours${scene ? `, W changes ${(walked * 100).toFixed(0)}%` : ', a page of words'}` : ''}`);
   for (const line of [...wrong].slice(0, 6)) console.log(`    ${line.replaceAll('\n', '\n    ')}`);
   for (const line of [...new Set(told)].slice(0, 2)) console.log(`    (it said: ${line})`);
   return wrong.size;
@@ -83,13 +91,13 @@ async function look(browser, name, page) {
 // Firefox makes a folder in the Library of whoever starts it, and where it may not, it ends at once. It gets one of its own.
 const own = mkdtempSync(join(tmpdir(), 'engines-'));
 for (const folder of ['Library/Application Support', 'Library/Caches']) mkdirSync(join(own, folder), { recursive: true });
-process.on('exit', () => rmSync(own, { recursive: true, force: true }));
+process.on('exit', () => { try { rmSync(own, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Firefox still writes in it: the system clears it */ } });
 let bad = 0;
 for (const name of ['firefox', 'webkit']) {
   if (only && only !== name) continue;
   let browser;
   // (sound off for whoever sleeps beside it, should a page not know that it is driven)
-  try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0' } } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
+  try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0', ...(bare ? { 'webgl.disabled': true } : {}) } } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
   console.log(`${name} ${browser.version()}`);
   for (const page of words) if (await look(browser, name, page)) bad++;
   await browser.close();
