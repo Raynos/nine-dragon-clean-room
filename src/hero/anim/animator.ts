@@ -478,7 +478,8 @@ export class Animator {
       if (this.tail.t >= ACTIONS[this.tail.name].dur || m !== 'move' || !st.grounded) this.tailOn = false; else act = this.tail;
     }
     const carry = st.carry ?? this.carry;
-    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, carry ? 6 : 12, dt);
+    // (on his knee he hangs on the hilt, its point in the floor: poseKnee has that arm)
+    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' && !(m === 'down' && this.downKnee) ? 1 : 0, carry ? 6 : 12, dt);
     this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
     if (carry === 'long' && this.wCarry > 0.01) {
       // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
