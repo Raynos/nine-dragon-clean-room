@@ -78,6 +78,28 @@ function tears(points: [number, number, number][], centre: [number, number, numb
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.slice(1, -1)), size === 'close' ? 28 : 8, .00020, size === 'close' ? 5 : 3);
 }
 
+/** the flesh in the inner corner, between the lids and the ball: seen from the side one would look past the ball into the head */
+function corner(up: [number, number, number][], low: [number, number, number][], centre: [number, number, number], radius: number, size: Size): THREE.BufferGeometry {
+  const along = size === 'close' ? 10 : 4, over = size === 'close' ? 6 : 2, place: number[] = [], tint: number[] = [], index: number[] = [], r = radius * 1000 - .12;
+  const from = (line: [number, number, number][], s: number): THREE.Vector3 => { // s from 0 in the corner by the nose
+    const q = Math.abs(line[0][0]) < Math.abs(line[line.length - 1][0]) ? line : [...line].reverse(), k = s * (q.length - 1), i = Math.min(q.length - 2, Math.floor(k));
+    return new THREE.Vector3(...q[i]).lerp(new THREE.Vector3(...q[i + 1]), k - i);
+  };
+  const tip = from(up, 0).lerp(from(low, 0), .5), cx = Math.abs(tip.x - centre[0]), end = (cx - 6.6) / Math.abs(from(up, 1).x - tip.x); // it ends on the white beside the iris
+  for (let i = 0; i <= along; i++) for (let j = 0; j <= over; j++) {
+    const s = i / along, k = j / over, p = from(up, s * end).lerp(from(low, s * end), k), dy = p.y - centre[1], ball = centre[2] + Math.sqrt(Math.max(1, r * r - 43 - dy * dy)) - .1;
+    p.y += 1.1 * Math.max(0, 1 - 3 * k) - .4 * Math.max(0, 3 * k - 2); // (its edges lie under the lids)
+    p.z = Math.min(p.z - .4, tip.z - .6 + (ball - tip.z + .6) * s * (1.5 - .5 * s)); // it slopes down from the corner of the lids to the ball
+    place.push(p.x / 1000, p.y / 1000, p.z / 1000);
+    const red = Math.max(0, 1 - s / .7), shade = .55 + .45 * Math.min(1, k * 2.2);
+    tint.push((.25 + .12 * red) * shade, (.205 - .10 * red) * shade, (.19 - .105 * red) * shade);
+    if (i < along && j < over) { const a = i * (over + 1) + j, b = a + over + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
+  }
+  if (tip.x < centre[0]) for (let i = 0; i < index.length; i += 3) [index[i], index[i + 1]] = [index[i + 1], index[i]]; // the other eye is its mirror: both face out
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(place, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(tint, 3)); g.setIndex(index); g.computeVertexNormals();
+  return g;
+}
+
 export class Eyes {
   readonly group = new THREE.Group();
   private readonly balls: THREE.Mesh[] = [];
@@ -88,15 +110,17 @@ export class Eyes {
   readonly glint = uniform(new THREE.Color(.5, .5, .5));
   constructor(file: HeadFile, look: EyeLook = {}, size: Size = 'close') {
     const g = ball(file.radius / 1000, size), wet = new THREE.MeshPhysicalNodeMaterial({ color: 0x3a2019, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55 });
+    const flesh = new THREE.MeshPhysicalNodeMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .3, clearcoat: .6, clearcoatRoughness: .1 });
     file.eyes.forEach((c, i) => {
       const [up, low] = i === 0 ? file.lids.slice(2) : file.lids.slice(0, 2), back = new THREE.Matrix4(), shut = uniform(0);
       const eye = new THREE.Mesh(g, material(file.radius / 1000, curve(up, c), curve(low, c), shut, uniform(back), this.glint, look));
       eye.position.set(c[0] / 1000, c[1] / 1000, c[2] / 1000); eye.receiveShadow = true;
       this.group.add(eye);
       if (size !== 'far') { const tear = new THREE.Mesh(tears(low, c, file.radius / 1000, size), wet); tear.receiveShadow = true; this.group.add(tear); }
+      if (size !== 'far') { const inner = new THREE.Mesh(corner(up, low, c, file.radius / 1000, size), flesh); inner.receiveShadow = true; this.group.add(inner); }
        this.balls.push(eye); this.back.push(back); this.shut.push(shut);
     });
-    this.triangles = g.index!.count / 3 * 2 + { close: 28 * 5, play: 8 * 3, far: 0 }[size] * 2 * 2;
+    this.triangles = g.index!.count / 3 * 2 + { close: 28 * 5, play: 8 * 3, far: 0 }[size] * 2 * 2 + { close: 240, play: 32, far: 0 }[size];
   }
   /** turn both eyes: radians up and to his left; they meet a little, as eyes do on something near */
   look(up: number, left: number, meet = .02): void {
