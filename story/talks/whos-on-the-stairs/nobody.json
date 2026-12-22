@@ -1,0 +1,13 @@
+{
+  "id": "whos-on-the-stairs/nobody",
+  "kind": "side",
+  "from": "missions/side-stories.md, Who's on the Stairs, 4b. Say you saw nobody",
+  "hears": "near",
+  "steps": [
+    { "id": "who", "who": "kiu", "text": "Well? Who is it?", "tone": "brisk" },
+    { "id": "saw", "who": "tao", "text": "I saw nobody, Auntie.", "tone": "steady" },
+    { "note": "She turns the umbrella over and tests a rib. Then she counts some coins out onto the counter, by feel." },
+    { "id": "shoes", "who": "kiu", "text": "Tell nobody to buy some shoes.", "tone": "dry, knowing" }
+  ],
+  "skip": ""
+}

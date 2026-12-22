@@ -1,0 +1,16 @@
+{
+  "id": "m18/door",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M18, C. The door",
+  "hears": "near",
+  "steps": [
+    { "id": "quiet", "who": "zhen", "text": "Quiet. Children are asleep.", "tone": "whispered, stern" },
+    { "id": "oranges", "who": "tao", "text": "You brought oranges.", "tone": "whispered, gentle" },
+    { "id": "wait", "who": "zhen", "text": "I was going to wait for ten past. I can't.", "tone": "whispered, giving in" },
+    { "id": "knock", "who": "tao", "text": "Then knock.", "tone": "whispered, soft" },
+    { "note": "She looks at the door. Her hand doesn't move." },
+    { "id": "feet", "who": "tao", "text": "Your feet are pointing at the stairs.", "tone": "whispered, their father's lesson" },
+    { "note": "She puts the oranges down, very carefully, out of the way. He reaches past her for the handle. She puts the sword across it." }
+  ],
+  "skip": "Floor forty. Sixth door."
+}

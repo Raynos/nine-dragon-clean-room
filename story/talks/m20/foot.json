@@ -1,0 +1,12 @@
+{
+  "id": "m20/foot",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M20, C. The foot of the tower, and the stairs",
+  "hears": "near",
+  "steps": [
+    { "id": "far", "who": "yun", "text": "This is as far as I go.", "tone": "plain" },
+    { "id": "opened", "who": "tao", "text": "She opened every door in that tower.", "tone": "trying" },
+    { "id": "late", "who": "yun", "text": "Ten months late. Don't bring her down to me.", "tone": "hard, tired" }
+  ],
+  "skip": "Up the tower. The whole city has to be off."
+}

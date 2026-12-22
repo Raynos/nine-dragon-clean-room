@@ -1,0 +1,17 @@
+{
+  "id": "the-goddess-wants-duck", "kind": "side", "name": "The Goddess Wants Duck", "level": 5, "place": "net-temple",
+  "opens": { "done": "m4" }, "until": { "done": "m18" },
+  "steps": [
+    { "id": "queue", "text": "A voice in a net full of rubbish", "goal": { "do": "talk", "to": "keeper-yee", "talk": "the-goddess-wants-duck/queue" }, "from": "The Goddess Wants Duck" },
+    { "id": "climb", "text": "Climb the well and see who's in the net", "goal": { "do": "go", "at": "temple-net" }, "from": "The queue" },
+    { "id": "choi", "text": "", "goal": { "do": "talk", "to": "choi-in-the-net", "talk": "the-goddess-wants-duck/choi" }, "shown": false, "only": { "chose": [ "the-goddess-wants-duck", "noise", "quiet" ] }, "from": "The net" },
+    { "id": "fight", "text": "Someone is coming for the red box", "goal": { "do": "beat", "foes": "good-coat-seven" }, "from": "The net" },
+    { "id": "choi-after", "text": "", "goal": { "do": "talk", "to": "choi-in-the-net", "talk": "the-goddess-wants-duck/choi" }, "shown": false, "only": { "chose": [ "the-goddess-wants-duck", "noise", "heard" ] }, "from": "If they come early" },
+    { "id": "thief", "text": "", "goal": { "do": "choose", "at": "temple-net", "talk": "the-goddess-wants-duck/quiet", "options": [ { "id": "down", "text": "Come down. Tell them yourself." }, { "id": "up", "text": "Stay up. Give the rest back." } ] }, "shown": false, "from": "The fight" },
+    { "id": "down", "text": "", "goal": { "do": "talk", "to": "choi-temple-floor", "talk": "the-goddess-wants-duck/down" }, "shown": false, "only": { "chose": [ "the-goddess-wants-duck", "thief", "down" ] }, "from": "5a. Come down" },
+    { "id": "keeper", "text": "At the foot of the well Keeper Yee is sweeping up", "goal": { "do": "talk", "to": "keeper-yee", "talk": "the-goddess-wants-duck/keeper" }, "only": { "chose": [ "the-goddess-wants-duck", "thief", "up" ] }, "from": "5b. Stay up" }
+  ],
+  "marks": [ { "id": "noise", "options": [ "quiet", "heard" ], "by": "heard, when the net has made a noise for the third time before he reaches Choi: the seven men come at once" } ],
+  "street": [ { "at": "net-temple", "looks": [ { "when": { "late": "the-goddess-wants-duck" }, "shows": [ "net-down", "red-box" ] }, { "when": { "chose": [ "the-goddess-wants-duck", "thief", "down" ] }, "shows": [ "net-down", "choi-fits-locks" ] }, { "when": { "chose": [ "the-goddess-wants-duck", "thief", "up" ] }, "shows": [ "net-mended", "net-lanterns" ] } ] } ],
+  "pays": "soft-shoes"
+}

@@ -38,7 +38,8 @@ export function check(talks: readonly TalkData[], people: People, clips: readonl
     ids.add(talk.id);
     if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(talk.id ?? '')) bad('its name is <quest>/<talk>, in small letters.');
     if (!CAPS[talk.kind]) { bad(`its kind is one of ${Object.keys(CAPS).join(', ')}.`); continue; }
-    if (!talk.skip || words(talk.skip) > AFTER_SKIP) bad(`needs a line for after a skip, of ${AFTER_SKIP} words at most.`);
+    if (talk.skip === '') notes.push(`${talk.id}: nothing is written for after a skip, so nothing is shown.`);
+    else if (!talk.skip || words(talk.skip) > AFTER_SKIP) bad(`needs a line for after a skip, of ${AFTER_SKIP} words at most.`);
     const before = wrong.length;
     shape(talk, people, bad, captions);
     // (a talk with a broken shape cannot be played)

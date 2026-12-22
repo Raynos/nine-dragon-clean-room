@@ -1,0 +1,15 @@
+{
+  "id": "the-goddess-wants-duck/choi",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Goddess Wants Duck, The net",
+  "hears": "near",
+  "steps": [
+    { "id": "fell", "who": "tao", "text": "You fell.", "tone": "plain" },
+    { "id": "floors", "who": "choi", "text": "Three floors. I can't feel the foot.", "tone": "whispered, grey with pain" },
+    { "id": "robbed", "who": "tao", "text": "You robbed them.", "tone": "flat" },
+    { "id": "nine", "who": "choi", "text": "Nine homes. I've given back six. They only have to ask.", "tone": "whispered, exact" },
+    { "id": "box", "who": "tao", "text": "And the red box?", "tone": "wary" },
+    { "id": "opened", "who": "choi", "text": "That wasn't in a home. I wish I hadn't opened it.", "tone": "whispered, afraid" }
+  ],
+  "skip": "He's a burglar with a broken leg. Someone is coming for the red box."
+}

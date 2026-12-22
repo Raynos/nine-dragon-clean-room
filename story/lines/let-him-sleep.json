@@ -1,0 +1,44 @@
+{
+  "quest": "let-him-sleep",
+  "from": "missions/side-stories.md, Let Him Sleep",
+  "scenes": [
+    { "id": "parents", "from": "Inside", "hears": "near", "lines": [
+      { "note": "They sit with their backs to him in front of a wall of light." },
+      { "id": "ill", "who": "yat-mother", "how": "moving", "text": "She'd only go down there and be ill.", "tone": "tired, polite", "cue": "passing-behind-them" },
+      { "id": "breakfast", "who": "yat-father", "how": "moving", "text": "And who'd do his breakfast?", "tone": "the same", "cue": "passing-behind-them" },
+      { "id": "eat", "who": "yat-mother", "how": "moving", "text": "He won't eat it for me.", "tone": "a small hurt", "cue": "passing-behind-them" }
+    ] },
+    { "id": "bag", "from": "The nursery", "hears": "near", "lines": [
+      { "note": "He has looked at the bag. Pyjamas. A toothbrush. Half a packet of biscuits. A pair of slippers, a woman's." },
+      { "id": "mine", "who": "mui", "how": "moving", "text": "Those are mine.", "tone": "barely a voice", "cue": "has-seen-the-bag" },
+      { "id": "told", "who": "mui", "how": "moving", "text": "I told him everyone at home keeps a bag by the door.", "tone": "to blame, and knowing it", "cue": "has-seen-the-bag" }
+    ] },
+    { "id": "woken", "from": "4a. Wake him", "hears": "near", "lines": [
+      { "id": "going", "who": "mui", "how": "moving", "text": "Yat. I'm going home now. To Nin.", "tone": "soft, steady", "cue": "he-wakes" },
+      { "id": "bag", "who": "yat", "how": "moving", "text": "I've got my bag.", "tone": "sleepy, ready", "cue": "he-wakes" },
+      { "id": "packed", "who": "mui", "how": "moving", "text": "I saw. You packed my slippers.", "tone": "soft", "cue": "he-wakes" },
+      { "id": "without", "who": "yat", "how": "moving", "text": "So you couldn't go without me.", "tone": "reasonable", "cue": "he-wakes" },
+      { "id": "mind", "who": "mui", "how": "moving", "text": "Mind them for me. I'll want them back.", "tone": "holding on", "cue": "he-wakes" },
+      { "note": "She puts them on his feet. They're far too big. She gets as far as the door." },
+      { "id": "mui", "who": "yat", "how": "shout", "han": "梅姨！", "text": "Auntie Mui!", "tone": "screaming it", "hears": "around", "cue": "she-is-at-the-door" }
+    ] },
+    { "id": "lift-down", "from": "Nobody stops you", "hears": "near", "lines": [
+      { "id": "milk", "who": "mui", "how": "moving", "text": "He has milk at six. Warm, not hot. They won't know that.", "tone": "listing it", "cue": "the-lift-goes-down" },
+      { "id": "learn", "who": "tao", "how": "moving", "text": "They'll learn.", "tone": "gentle", "cue": "the-lift-goes-down" },
+      { "id": "spring", "who": "mui", "how": "moving", "text": "He's six. He'll have forgotten me by spring.", "tone": "flat, to herself", "cue": "the-lift-goes-down" }
+    ] },
+    { "id": "bell", "from": "Afterwards", "hears": "near", "lines": [
+      { "id": "bell", "who": "mui", "how": "moving", "text": "Come up with me. I've been as far as the bell.", "tone": "nervous, combed", "cue": "foot-of-the-tower", "if": { "done": "m20" } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "resting", "who": "street", "how": "street", "text": "Our nanny isn't well. She's resting." },
+      { "id": "soup", "who": "street", "how": "street", "text": "I saw that film. The soup looked real." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "child", "who": "street", "how": "street", "text": "Did you hear that child last week?", "if": { "chose": [ "let-him-sleep", "yat", "wake" ] } },
+      { "id": "out-there", "who": "street", "how": "street", "text": "He sits out there every day now. They can't get him in.", "if": { "chose": [ "let-him-sleep", "yat", "wake" ] } },
+      { "id": "word", "who": "street", "how": "street", "text": "She left without a word. After six years!", "if": { "chose": [ "let-him-sleep", "yat", "sleep" ] } },
+      { "id": "good", "who": "street", "how": "street", "text": "He's been so good. He hasn't cried once.", "if": { "chose": [ "let-him-sleep", "yat", "sleep" ] } }
+    ] }
+  ]
+}

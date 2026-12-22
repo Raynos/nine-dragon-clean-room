@@ -1,5 +1,6 @@
 // Look 5, the talk screen: real talks from the script, to tap through on a laptop and in both phone layouts.
-//   ?talk=<id>   opens that talk at once    &size=large   bigger words    &quiet   no voices
+//   ?talk=<id>   opens that talk at once, any there is    &size=large   bigger words    &quiet   no voices
+//   &chose=<mission>.<choice>.<reply>   what he did before, as often as needed
 import { TalkBox } from '../../src/talk/box';
 import { TALKS } from '../../src/talk/book';
 import { takesOf } from '../../src/talk/clips';
@@ -17,15 +18,16 @@ const SHOWN: readonly [string, string, string, string][] = [
   ['m10/the-pump', 'The pump goes by', 'Mission 10. The longest talk, with a reply', deep],
   ['m19/the-last-wheel', 'The last wheel', 'Mission 19. A choice that must be held', bridge],
 ];
-/** the story these talks happen in: he put her flowers back */
-const KNOWN = { ...NOTHING, chose: (quest: string, choice: string) => (quest === 'm8' && choice === 'flowers' ? 'kept' : null) };
+/** the story these talks happen in: he put her flowers back, unless the address says something else */
+const before = new Map([['m8.flowers', 'kept'], ...new URLSearchParams(location.search).getAll('chose').map((c): [string, string] => [c.split('.').slice(0, 2).join('.'), c.split('.')[2]])]);
+const KNOWN = { ...NOTHING, chose: (quest: string, choice: string) => before.get(`${quest}.${choice}`) ?? null };
 
 const $ = (id: string): HTMLElement => document.getElementById(id)!;
 const asked = new URLSearchParams(location.search), log = new Log((() => { try { return localStorage; } catch { return null; } })());
 let large = asked.get('size') === 'large', loud = !asked.has('quiet'), voices: Voices | null = null, goalTimer = 0;
 
 function open(id: string): void {
-  const [, , , picture] = SHOWN.find((s) => s[0] === id)!;
+  const picture = SHOWN.find((s) => s[0] === id)?.[3] ?? bridge;
   if (loud) voices ??= new Voices(new AudioContext(), takesOf);
   $('place').style.backgroundImage = `url("${picture}")`;
   document.body.classList.add('talking');
@@ -35,7 +37,7 @@ function open(id: string): void {
     over: ({ skipped, chosen: kept, next }) => {
       document.body.classList.remove('talking');
       document.body.dataset.end = JSON.stringify({ skipped, kept });
-      if (skipped) say(next);
+      if (skipped && next) say(next);
       $('menu').querySelector<HTMLElement>(`[data-talk="${id}"]`)?.focus({ preventScroll: true });
     },
   });

@@ -39,14 +39,14 @@ export function flat({ talks = [], lines, quest }) {
       }
     };
     walk(t.steps, false);
-    out.push({ kind: 'skip', at: `${t.id} (after a skip)`, scene: t.from, text: t.skip });
+    if (t.skip) out.push({ kind: 'skip', at: `${t.id} (after a skip)`, scene: t.from, text: t.skip });
   }
   for (const scene of lines?.scenes ?? []) for (const l of scene.lines) {
     if ('note' in l) continue;
     out.push({ kind: l.sign ? 'sign' : l.how === 'street' ? 'street' : 'said', at: `${lines.quest}/${scene.id}.${l.id}`, scene: scene.from, text: l.text, han: l.han, who: l.who, asked: !!(l.if || l.cue) });
   }
   for (const s of quest?.steps ?? []) {
-    out.push({ kind: 'goal', at: `${quest.id}.${s.id}`, text: s.text });
+    if (s.text) out.push({ kind: 'goal', at: `${quest.id}.${s.id}`, text: s.text }); // (a step may show nothing)
     for (const o of s.goal?.options ?? []) out.push({ kind: 'deed', at: `${quest.id}.${s.id}.${o.id}`, text: o.text });
   }
   return out;
@@ -104,12 +104,14 @@ export function compare(mission, data, { people, left = {}, names = '', telling 
   }
   for (const words of Object.keys(left)) if (!needed.has(words)) wrong.push({ why: `left-out.json leaves out "${words}" for no reason: ${mission.units.some((u) => u.text === words || u.han === words) ? 'the data has it' : 'the mission does not say it any more'}` });
 
+  // (a side story has no goals written down: what the screen says then only has to stand somewhere in its telling)
+  const goals = mission.units.some((u) => u.kind === 'goal');
   const spare = [];
   for (const d of items) {
     if (d.han && known && !known.includes(han(d.han))) wrong.push({ at: d.at, why: `NAMES.md does not have the Chinese of "${d.han}"` });
     if (used.has(d)) continue;
     // what he does, and a sign in English, only has to stand somewhere in the telling
-    if ((d.kind === 'deed' || d.kind === 'sign') && told.includes(bare(d.text))) continue;
+    if ((d.kind === 'deed' || d.kind === 'sign' || (d.kind === 'goal' && !goals)) && told.includes(bare(d.text))) continue;
     if (d.kind === 'sign' && d.han && known.includes(han(d.han)) && bare(names).includes(bare(d.text))) continue;
     spare.push(d);
   }

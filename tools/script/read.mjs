@@ -18,7 +18,7 @@ const HOW = { Moving: 'moving', Shout: 'shout', Screen: 'screen', Telephone: 'ph
 export function halves(raw) {
   const s = plain(raw).replace(/[「」]/g, '');
   if (!/^"?[\u3400-\u9fff]/.test(s)) return { text: s };
-  const at = s.search(/[A-Za-z]/), cut = at > 0 && '"\''.includes(s[at - 1]) ? at - 1 : at;
+  const at = s.search(/[A-Za-z]/), cut = at > 0 && '"\'('.includes(s[at - 1]) ? at - 1 : at;
   return { han: (cut < 0 ? s : s.slice(0, cut)).trim(), text: cut < 0 ? '' : s.slice(cut).trim().replace(/^"(.*)"$/, '$1') };
 }
 
@@ -54,14 +54,17 @@ function blocks(md) {
 /** a scene by its name alone: how long a film runs, and in how many shots, changes while it is made */
 const sceneOf = (name) => plain(name).replace(/^(?:Step |Cutscene )/, '').replace(/[.,]? (?:(?:one|\d+) (?:shots?|seconds?)\b[^.]*)\.?$/, '').replace(/ \([^)]*\)\.?$/, '').replace(/[\].,:]+$/, '');
 
-const label = (raw) => {
+const label = (told) => {
+  const raw = told.replace(/ \([^)]*\)$/, ''); // "Old Sze (the cord in her hands)"
   const [, first, rest] = /^([A-Z][a-z]+), (.+)$/.exec(raw) ?? [];
   return first in HOW ? { how: HOW[first], who: rest } : { who: raw };
 };
 /** "*(if he led them off)* You took ...": what is asked first, and then the words. A remark after the words is dropped */
 function asked(raw) {
   const m = /^\*?\(([^)]*)\)\*?\s*(.*)$/.exec(raw.trim()), words = m ? m[2] : raw;
-  return { ...(m && { cond: plain(m[1]) }), words: words.replace(/\s*\*\([^)]*\)\*\s*$/, '') };
+  // (after a call that is all Chinese, that is no remark but what it means)
+  const last = /^([^A-Za-z]*[\u3400-\u9fff][^A-Za-z]*?)\s*\*\(([^)]*)\)\*\s*$/.exec(words);
+  return { ...(m && { cond: plain(m[1]) }), words: last ? `${last[1]} ${last[2]}` : words.replace(/\s*\*\([^)]*\)\*\s*$/, '') };
 }
 
 /** @returns {{ id: string, name: string, units: object[] }[]} one for each mission of the file */
@@ -87,21 +90,28 @@ export function read(md) {
     // two halves on one row: > **"Ren Tao."** / **Kang:** So it is.
     const pair = /^(?:\*\*"(.+?)"\*\*|\*(\(.+?\))\*) \/ \*\*(.+?):\*\*\s*(.*)$/.exec(b.raw);
     if (pair) { add('reply', b.row, { who: 'Tao', text: plain(pair[1] ?? pair[2]) }); add('said', b.row, { who: pair[3], text: plain(pair[4]) }); return; }
-    const said = /^\*\*([^*]+?):\*\*\s*(.*)$/.exec(b.raw);
+    // (> *Work boots.* **Kiu:** ... is heard before she speaks, and > **Choi,** *whispering:* ... says how)
+    const [, before, line] = /^(\*[^*]+\*) (\*\*.*)$/.exec(b.raw) ?? [], said = /^\*\*([^*]+?):\*\*\s*(.*)$/.exec((line ?? b.raw).replace(/^\*\*([^*]+),\*\* \*([^*]+):\*/, '**$1:**'));
     if (!said) { loose(b.raw, b.row); return; }
+    if (before) loose(before, b.row);
     const { cond, words } = asked(said[2]);
     add('said', b.row, { ...label(said[1]), ...halves(words), ...(cond && { cond }) });
   };
   const inStreet = (b) => {
-    const raw = plain(b.raw.replace(/^(?:[-*]|\d+\.)\s+/, '')).replace(/[「」]/g, ''), two = halves(raw);
-    if (two.han) add('street', b.row, { han: two.han, text: two.text.replace(/ \([A-Z][^)]*\)$/, '') });
+    const all = b.raw.replace(/^(?:[-*]|\d+\.)\s+/, ''), side = /^\*(?:Before|After)[^*]*:\* (.*)$/.exec(all);
+    // (a side story has its street on three rows: *After, up:* "..." / 「...」 *(...)*)
+    for (const one of side ? side[1].split(' / ') : [all]) voice(plain(one).replace(/[「」]/g, ''), b);
+  };
+  const voice = (raw, b) => {
+    const two = halves(raw);
+    if (two.han) add('street', b.row, { han: two.han, text: two.text.replace(/^\((.*)\)$/, '$1').replace(/ \([A-Z][^)]*\)$/, '') });
     else if (!raw.includes('"')) add('street', b.row, { text: raw });
     // (more than one voice on a row, or one for each way it may have gone)
     else for (const [, text] of raw.matchAll(/"([^"]*)"/g)) add('street', b.row, { text });
   };
   const telling = (b) => {
     let raw = b.raw;
-    const marks = /After a skip and Goal:\*{1,2}|\*After a skip:\*|After a skip:\*{1,2}|Skip line:\*|\*{1,2}Goal:\*{1,2}|\bGoal:\*/g;
+    const marks = /After a skip and Goal:\*{1,2}|\*After a skip:\*|After a skip:\*{1,2}|Skip line:\*|\*If skipped:\*|\*{1,2}Goal:\*{1,2}|\bGoal:\*/g;
     for (const x of [...raw.matchAll(marks)]) {
       const rest = raw.slice(x.index + x[0].length).trim(), marked = /^"([^"]*)"|^\*([^*]+)\*/.exec(rest), whole = !!marked;
       const text = plain(marked ? marked[1] ?? marked[2] : rest);
@@ -114,9 +124,10 @@ export function read(md) {
 
   for (const b of blocks(md)) {
     if (b.kind === 'head') {
-      const start = /^M(\d+)\. (.*)$/.exec(b.text);
-      if (start) { m = { id: `m${start[1]}`, name: start[2], units: [] }; missions.push(m); off = false; }
-      else if (/^(?:For the editor|Read back)$/.test(b.text)) off = true;
+      // a mission, or one of the side stories that are written in full: "The one that hurts: Let Him Sleep"
+      const main = /^M(\d+)\. (.*)$/.exec(b.text), side = /^The (?:one\b[^:]*|\w+ one): (.*)$/.exec(b.text);
+      if (main || side) { m = { id: main ? `m${main[1]}` : side[1].toLowerCase().replace(/'/g, '').replace(/\W+/g, '-'), name: main ? main[2] : side[1], row: b.row, units: [] }; missions.push(m); off = false; }
+      else if (/^(?:For the editor|Read back|The fifteen thrown away)$/.test(b.text)) off = true;
       scene = sceneOf(b.text.replace(/^\d+\. /, ''));
       street = /^(?:In the street|The street|What the street says)$/.test(scene);
       continue;
@@ -125,9 +136,11 @@ export function read(md) {
     if (b.kind === 'table') { table(b); continue; }
     if (b.kind === 'quote') { quoted(b); continue; }
     if (street && b.kind === 'item') { inStreet(b); continue; }
+    const held = /^- \*\*\[Held\]\*\* "(.*)"$/.exec(b.raw);
+    if (held) { add('reply', b.row, { who: 'Tao', text: held[1] }); continue; }
     // a scene is numbered (1., 6.1., Step 3., C8., A.), or has a short name of its own that ends in a point or a colon
     const named = b.kind === 'text' && !street && /^\*{2}(?:\[)?((?:Step )?(?:\d+(?:\.\d+)?|[A-H]|C\d+)[.,][^*]*|If [^*]*[.:]|(?:[\w',-]+ ?){1,5}[.:])\*\*/.exec(b.raw);
-    if (named) scene = sceneOf(named[1]);
+    if (named && !/^(?:What changes|For sharp eyes)\b/.test(named[1])) scene = sceneOf(named[1]);
     telling(b);
   }
   return missions;

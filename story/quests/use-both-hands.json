@@ -1,0 +1,8 @@
+{
+  "id": "use-both-hands", "kind": "main", "name": "Both Hands", "level": 1, "place": "valley-car",
+  "opens": { "past": ["m1", "zhen"] },
+  "stands": { "past": ["m20", "paper"] },
+  "steps": [
+    { "id": "goal", "text": "Make her use both hands", "goal": { "do": "stand" }, "from": "missions/m01-m05.md, M1, C2, Zhen lands" }
+  ]
+}

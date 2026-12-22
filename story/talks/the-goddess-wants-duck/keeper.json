@@ -1,0 +1,13 @@
+{
+  "id": "the-goddess-wants-duck/keeper",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Goddess Wants Duck, 5b. Stay up",
+  "hears": "near",
+  "steps": [
+    { "note": "At the foot of the well Keeper Yee is sweeping up. There is blood on the steps, and the good coat is hanging on a nail." },
+    { "id": "who", "who": "keeper-yee", "text": "Well? Who is she?", "tone": "brisk" },
+    { "id": "owes", "who": "tao", "text": "Somebody who owes them.", "tone": "plain" },
+    { "id": "paid", "who": "keeper-yee", "text": "Then she can stay till it's paid.", "tone": "satisfied" }
+  ],
+  "skip": ""
+}

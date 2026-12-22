@@ -1,0 +1,13 @@
+{
+  "id": "m20/click",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M20, B. The click",
+  "hears": "near",
+  "steps": [
+    { "note": "Two doors, facing." },
+    { "id": "if-she", "who": "m20-facing-man", "text": "I will if she will.", "tone": "stubborn" },
+    { "id": "last-year", "who": "m20-facing-woman", "text": "He said that last year. I believed him.", "tone": "stubborn, hurt" },
+    { "id": "together", "who": "tao", "text": "Together, then. On the click.", "tone": "patient" }
+  ],
+  "skip": "Up the tower. The whole city has to be off."
+}

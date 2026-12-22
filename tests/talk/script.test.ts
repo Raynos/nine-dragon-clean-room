@@ -48,6 +48,31 @@ describe('the mission files and the data', () => {
     } finally { rmSync(folder, { recursive: true }); }
   });
 
+  it('a choice that no quest keeps, and a mission that is not in the data', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'script-'));
+    try {
+      const put = (path: string, s: string): void => { mkdirSync(join(folder, path, '..'), { recursive: true }); writeFileSync(join(folder, path), s); };
+      const run = (): string => spawnSync(process.execPath, [join(ROOT, 'tools/script.mjs'), '--in', folder], { encoding: 'utf8' }).stderr;
+      const talk = (choice: object): string => JSON.stringify({ id: 'x/y', kind: 'main', steps: [choice], skip: '' }), change = { choice: 'gift', changes: 1, replies: [{ id: 'door', text: 'A door.' }, { id: 'nothing', text: 'Nothing.' }] };
+      put('story/quests/x.json', JSON.stringify({ id: 'x', steps: [], marks: [{ id: 'gift', options: ['door', 'nothing'] }] }));
+      put('story/talks/x/y.json', talk(change));
+      expect(run()).toBe('');
+      put('story/talks/x/y.json', talk({ ...change, choice: 'present' }));
+      expect(run()).toContain('he chooses "present", "door" for good, and story/quests/x.json does not keep it');
+      put('story/talks/x/y.json', talk({ note: 'He nods.', if: { all: [{ chose: ['x', 'gift', 'hat'] }] } }));
+      expect(run()).toContain('it asks about x, gift, hat, and no quest keeps that');
+      put('story/talks/x/y.json', talk(change)); put('docs/research/v2-for-real/story-v2/missions/m01-m05.md', md);
+      expect(run()).toContain('m1: nothing of it is in story/');
+    } finally { rmSync(folder, { recursive: true }); }
+  });
+  it('a side story: held replies, a sound before a name, a call with its meaning, and a street on one row', () => {
+    const [m] = read(['## The one that hurts: Let Him Sleep', '### 1. The window', '> *Work boots.* **Kiu:** His father, after him.', '>', '> **Choi,** *whispering:* He comes.', '>', '> **Yat:** 梅姨！ *(Auntie Mui!)*', '',
+      '*If skipped:* "Listen."', '', '- **[Held]** "Let him sleep."', '', '### The street', '- *After, up:* "I leave my door open." / 「娘娘不咳了。」 *(She has stopped coughing.)*', '# For the editor', '"Nothing of this."'].join('\n'));
+    expect(m.id).toBe('let-him-sleep');
+    expect(m.units.map(({ kind, who, text, han }: Record<string, string>) => [kind, who, han, text].filter(Boolean).join('|'))).toEqual(['said|Kiu|His father, after him.', 'said|Choi|He comes.', 'said|Yat|梅姨！|Auntie Mui!', 'skip|Listen.',
+      'reply|Tao|Let him sleep.', 'street|I leave my door open.', 'street|娘娘不咳了。|She has stopped coughing.']);
+  });
+
   it('a line changed in the mission', () => {
     expect(broken(['It won\'t fit.', 'It will never fit.'])).toEqual(['the mission says "Tao: It will never fit.", and the data says "It won\'t fit."']);
   });

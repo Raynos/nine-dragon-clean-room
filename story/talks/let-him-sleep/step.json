@@ -1,0 +1,14 @@
+{
+  "id": "let-him-sleep/step",
+  "kind": "side",
+  "from": "missions/side-stories.md, Let Him Sleep, Afterwards",
+  "hears": "near",
+  "steps": [
+    { "note": "Yat is sitting on the front step in a pair of slippers that are still far too big." },
+    { "id": "back", "who": "yat", "text": "You said you'd want them back.", "tone": "exact, reproachful" },
+    { "id": "nin", "who": "mui", "text": "This is Nin.", "tone": "shy" },
+    { "id": "mums", "who": "nin", "text": "Those are my mum's slippers.", "tone": "suspicious" },
+    { "id": "minded", "who": "yat", "text": "I know. I minded them.", "tone": "proud" }
+  ],
+  "skip": ""
+}

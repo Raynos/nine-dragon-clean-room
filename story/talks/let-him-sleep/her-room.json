@@ -1,0 +1,12 @@
+{
+  "id": "let-him-sleep/her-room",
+  "kind": "side",
+  "from": "missions/side-stories.md, Let Him Sleep, Inside",
+  "hears": "near",
+  "steps": [
+    { "note": "She is standing in the middle with her coat on and her shoes in her hand." },
+    { "id": "ten", "who": "mui", "text": "I go in to him at ten. If I don't, he wakes.", "tone": "low, practical" },
+    { "id": "go", "who": "tao", "text": "Then go in.", "tone": "gentle" }
+  ],
+  "skip": ""
+}

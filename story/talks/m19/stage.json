@@ -1,0 +1,14 @@
+{
+  "id": "m19/stage",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M19, F. The stage",
+  "hears": "around",
+  "steps": [
+    { "id": "chair", "who": "shing", "text": "Get him a chair. Last time he stood up, we lost eleven shops.", "tone": "delighted, to the house" },
+    { "note": "The crowd roars. Somebody brings a chair. Tao takes the gold band out of his belt, and hangs it over the back. LOVE FROM UNCLE SHING. He stays on his feet." },
+    { "id": "tell", "who": "tao", "text": "Tell them where everyone is.", "tone": "level" },
+    { "id": "bed", "who": "shing", "text": "In bed, I should hope. It's gone nine.", "tone": "easy, playing to them" },
+    { "note": "The doors at the back open. The audience claps. They have always liked her." }
+  ],
+  "skip": "Get up to Shing's studio. The storm doors shut behind you tonight."
+}

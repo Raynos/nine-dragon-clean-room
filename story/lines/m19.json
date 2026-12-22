@@ -1,0 +1,52 @@
+{
+  "quest": "m19",
+  "from": "missions/m16-m20.md, M19",
+  "scenes": [
+    { "id": "frame", "from": "", "lines": [
+      { "id": "gift", "sign": true, "text": "LOVE FROM UNCLE SHING" }
+    ] },
+    { "id": "by-the-hour", "from": "B. By the hour", "hears": "around", "lines": [
+      { "id": "two-oclocks", "who": "bell-man", "how": "shout", "han": "兩點的！時間到了！兩點的，出來！", "text": "Two o'clocks! Time's up!", "tone": "bored, loud" },
+      { "id": "closed", "who": "bell-man", "how": "shout", "han": "這一站已經關了！", "text": "This stop's closed!", "tone": "shocked" },
+      { "note": "The Rail King looks at his watch." }
+    ] },
+    { "id": "hall", "from": "C. Mrs Fong, before", "hears": "near", "lines": [
+      { "id": "dark", "who": "fong", "how": "moving", "text": "I don't charge for the dark.", "tone": "pleasant", "cue": "the-lamp-goes" },
+      { "id": "up", "who": "fong", "how": "retry", "text": "Get up, dear. There are people waiting.", "tone": "kind, impatient" }
+    ] },
+    { "id": "water-main", "from": "E. The water main", "hears": "city", "lines": [
+      { "id": "pang", "who": "shing", "how": "screen", "text": "Mr Pang, happy birthday. Your mother says take a coat.", "tone": "warm, chatty", "cue": "first-grille" },
+      { "id": "doors", "who": "shing", "how": "screen", "text": "Storm doors are closing. Stay in. Keep warm.", "tone": "warm, as if it were nothing", "cue": "half-way-up" },
+      { "id": "goodnight", "who": "shing", "how": "screen", "text": "Goodnight, everybody.", "tone": "tender", "cue": "near-the-top" }
+    ] },
+    { "id": "map", "from": "", "lines": [
+      { "id": "before-the-climb", "sign": true, "text": "Before the climb.", "cue": "open-stories-on-the-map" }
+    ] },
+    { "id": "every-screen", "from": "C5: every screen", "hears": "city", "film": "c05", "lines": [
+      { "id": "where", "who": "zhen", "how": "moving", "text": "Where are they?", "tone": "very quiet" },
+      { "id": "beds", "who": "shing", "how": "moving", "text": "I had the beds made, Zhen.", "tone": "a small true voice" }
+    ] },
+    { "id": "desk", "from": "9. Three", "lines": [
+      { "id": "general", "sign": true, "text": "TO GENERAL MOK. WHEN THE STORM DOORS SHUT, TAKE THE OLD BOARD. KEEP THE SIX WHO RUN IT." },
+      { "id": "midnight", "sign": true, "text": "UPPER CITY ONLY. ALL OFF AT MIDNIGHT, THEN A STREET AT A TIME, FROM THE BOARD." },
+      { "id": "four-rooms", "sign": true, "text": "THE FOUR ROOMS TO THE CITY LINE UNTIL THEN. NEW HANDLES. KEEP THEM LOW." },
+      { "id": "done", "sign": true, "han": "辦妥", "text": "done" },
+      { "id": "bring", "sign": true, "han": "阿真：先把人全部接上去。", "text": "Zhen: bring everyone up first.", "cue": "the-spike" },
+      { "id": "first-street", "sign": true, "text": "First street: fetch them up in the morning.", "cue": "the-spike" }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "nine", "who": "street", "how": "street", "text": "It's on nine now. That light. Still going." },
+      { "id": "hour", "who": "street", "how": "street", "text": "An hour in there costs what I earn in two." },
+      { "id": "bag", "who": "street", "how": "street", "text": "Keep the bag by the door. Just in case." },
+      { "id": "storm", "who": "street", "how": "street", "text": "Big storm tonight. Uncle Shing says stay in." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "goodnight", "who": "street", "how": "street", "text": "Did he say goodnight?" },
+      { "id": "did", "who": "street", "how": "street", "text": "He did. Just before." },
+      { "id": "message", "who": "street", "how": "street", "text": "He played my mother's message every year. Every single year." },
+      { "id": "dust", "who": "street", "how": "street", "text": "She had dust all over her. Where do you get dust like that?" },
+      { "id": "hall", "who": "street", "how": "street", "text": "The valve hall's open. Go and see. No, don't.", "if": { "chose": [ "m19", "mrs-fong", "kill" ] } },
+      { "id": "queue", "who": "street", "how": "street", "text": "She's in the queue. She's behind me. Don't turn round.", "if": { "chose": [ "m19", "mrs-fong", "can" ] } }
+    ] }
+  ]
+}

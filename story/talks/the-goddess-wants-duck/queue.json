@@ -1,0 +1,14 @@
+{
+  "id": "the-goddess-wants-duck/queue",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Goddess Wants Duck, The queue",
+  "hears": "near",
+  "steps": [
+    { "id": "robbed", "who": "keeper-yee", "text": "Nine homes were robbed. Now the goddess tells them where to look.", "tone": "matter of fact" },
+    { "id": "right", "who": "tao", "text": "Is she right?", "tone": "curious" },
+    { "id": "duck", "who": "keeper-yee", "text": "Every time. Yesterday she asked for roast duck.", "tone": "perfectly straight" },
+    { "id": "seven", "who": "keeper-yee", "text": "Seven men came in at noon. They haven't lit one stick.", "tone": "low" },
+    { "id": "see", "who": "keeper-yee", "text": "Go up and see who she is. Before they do.", "tone": "brisk" }
+  ],
+  "skip": "Climb the well and see who's in the net. Quietly."
+}

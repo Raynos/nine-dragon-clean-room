@@ -1,0 +1,15 @@
+{
+  "id": "whos-on-the-stairs/shop",
+  "kind": "side",
+  "from": "missions/side-stories.md, Who's on the Stairs, The shop",
+  "hears": "near",
+  "steps": [
+    { "id": "feet", "who": "kiu", "text": "New feet. And a nail in your left boot.", "tone": "dry, quick" },
+    { "id": "umbrellas", "who": "tao", "text": "You mend umbrellas?", "tone": "surprised" },
+    { "id": "sit", "who": "kiu", "text": "Sit by my door tonight, and I'll mend yours for nothing.", "tone": "bargaining" },
+    { "id": "door", "who": "tao", "text": "What's at your door?", "tone": "wary" },
+    { "id": "lau", "who": "kiu", "text": "Mr Lau, from upstairs. He came home last night.", "tone": "as if it were nothing" },
+    { "id": "body", "who": "kiu", "text": "I washed his body in the spring.", "tone": "the same" }
+  ],
+  "skip": "Sit by the door with Auntie Kiu. Listen for Mr Lau."
+}

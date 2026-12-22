@@ -1,0 +1,52 @@
+{
+  "quest": "the-goddess-wants-duck",
+  "from": "missions/side-stories.md, The Goddess Wants Duck",
+  "scenes": [
+    { "id": "prayers", "from": "The queue", "hears": "around", "lines": [
+      { "id": "clock", "who": "temple-old-woman", "how": "moving", "text": "Goddess, who took my mother's clock?", "tone": "praying upwards", "cue": "walking-past-the-queue" },
+      { "id": "bath", "who": "the-net", "how": "moving", "text": "Look behind your bath. Tomorrow. Not tonight.", "tone": "through a funnel, grand and hushed", "cue": "walking-past-the-queue" },
+      { "id": "cough", "who": "temple-young-man", "how": "moving", "text": "My wife's cough won't stop.", "tone": "praying upwards", "cue": "walking-past-the-queue" },
+      { "id": "clinic", "who": "the-net", "how": "moving", "text": "Take her to the clinic. Don't ask me that.", "tone": "through a funnel, less grand", "cue": "walking-past-the-queue" }
+    ] },
+    { "id": "noise", "from": "The net", "hears": "around", "lines": [
+      { "note": "The whole crowd looks up." },
+      { "id": "thunder", "who": "the-net", "how": "moving", "text": "That was thunder.", "tone": "through a funnel, quick", "cue": "first-noise" }
+    ] },
+    { "id": "good-coat", "from": "The man in the good coat", "hears": "near", "lines": [
+      { "note": "Only if nobody has heard them. Below, the queue has opened. He stands in the gap with his face turned up." },
+      { "id": "box", "who": "good-coat", "how": "moving", "text": "Goddess. Somebody has my red box.", "tone": "quiet, polite", "hears": "around", "cue": "the-queue-opens" },
+      { "id": "empties", "who": "choi", "how": "moving", "text": "He empties homes. He doesn't wait for people to leave.", "tone": "whispered, terrified", "cue": "the-queue-opens" },
+      { "id": "tell", "who": "tao", "how": "moving", "text": "Tell him where it is.", "tone": "decided", "cue": "the-queue-opens" },
+      { "id": "come", "who": "choi", "how": "moving", "text": "He'll come up here.", "tone": "whispered", "cue": "the-queue-opens" },
+      { "id": "yes", "who": "tao", "how": "moving", "text": "Yes.", "tone": "calm", "cue": "the-queue-opens" },
+      { "note": "Choi looks at him. Then he lifts the funnel." },
+      { "id": "here", "who": "choi", "how": "moving", "text": "It's up here.", "tone": "through a funnel, shaking", "hears": "around", "cue": "the-funnel" },
+      { "id": "up", "who": "good-coat", "how": "shout", "han": "上去。", "text": "Up.", "tone": "quiet, to his men", "hears": "around", "cue": "coat-folded" }
+    ] },
+    { "id": "corner", "from": "The fight", "hears": "near", "lines": [
+      { "id": "corner", "who": "choi", "how": "shout", "han": "左邊那個角！他在割！", "text": "Left corner! He's cutting it!", "tone": "shouting", "cue": "a-corner-is-cut" }
+    ] },
+    { "id": "net-stays", "from": "5b. Stay up", "hears": "around", "lines": [
+      { "id": "tired", "who": "choi", "how": "moving", "text": "The goddess is tired. Come back tomorrow.", "tone": "through a funnel, grand again", "cue": "the-net-from-below" }
+    ] },
+    { "id": "last-day", "from": "5b. Stay up", "hears": "around", "lines": [
+      { "note": "When the lower city goes dark, a thousand people start to push for the one stair. Somebody falls." },
+      { "id": "still", "who": "the-net", "how": "moving", "text": "Stand still. I can see in the dark.", "tone": "through a funnel, sure", "cue": "the-push-on-the-stair", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-goddess-wants-duck", "thief", "up" ] } ] } },
+      { "id": "children", "who": "the-net", "how": "moving", "text": "Children first. One hand on the wall.", "tone": "through a funnel, sure", "cue": "the-push-on-the-stair", "if": { "all": [ { "on": "m19" }, { "chose": [ "the-goddess-wants-duck", "thief", "up" ] } ] } }
+    ] },
+    { "id": "last-night", "from": "5a. Come down", "hears": "near", "lines": [
+      { "note": "He leans from a window with his hands held up to show they're empty." },
+      { "id": "nobody", "who": "choi", "how": "moving", "text": "Nobody home. I turned it off. I didn't take a thing.", "tone": "whispered, a little proud", "cue": "lamps-in-empty-homes", "if": { "all": [ { "on": "m20" }, { "chose": [ "the-goddess-wants-duck", "thief", "down" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "radio", "who": "street", "how": "street", "text": "She found my radio. It was still on our station." },
+      { "id": "cousin", "who": "street", "how": "street", "text": "My cousin's key went missing. Then my cousin did." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "lock", "who": "street", "how": "street", "text": "He put a new lock on my door. He wouldn't take money.", "if": { "chose": [ "the-goddess-wants-duck", "thief", "down" ] } },
+      { "id": "keys", "who": "street", "how": "street", "text": "Thirty keys. One of them was ours.", "if": { "chose": [ "the-goddess-wants-duck", "thief", "down" ] } },
+      { "id": "open", "who": "street", "how": "street", "text": "I leave my door open now. So does everyone.", "if": { "chose": [ "the-goddess-wants-duck", "thief", "up" ] } },
+      { "id": "cough", "who": "street", "how": "street", "han": "娘娘不咳了。", "text": "The goddess has stopped coughing.", "if": { "chose": [ "the-goddess-wants-duck", "thief", "up" ] } }
+    ] }
+  ]
+}

@@ -28,5 +28,15 @@
   },
   "m15": {
     "The boss": "the name of a part of the mission file"
+  },
+  "m18": {
+    "We set out an empty bowl for the dead.": "a line of M13, told again here: nobody says it"
+  },
+  "m20": {
+    "The Wrong Hand": "the name of a side story",
+    "Will they do it?": "her doubt, as it is told: she says it in other words"
+  },
+  "the-goddess-wants-duck": {
+    "If they come early": "the name of a part of the story file"
   }
 }

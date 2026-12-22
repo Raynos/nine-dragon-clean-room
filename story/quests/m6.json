@@ -9,13 +9,13 @@
     { "id": "roof", "text": "Get to the roof", "goal": { "do": "go", "at": "roof-stair-head" }, "from": "The block" },
     { "id": "exchange", "text": "Make her use both hands", "goal": { "do": "play", "what": "m6-exchange" }, "from": "The block" },
     { "id": "one-try", "text": "Make her use both hands", "goal": { "do": "play", "what": "m6-roof" }, "from": "The block" },
-    { "id": "one-more-cut", "text": "Make her use both hands", "goal": { "do": "play", "what": "m6-cart" }, "counts": [ { "line": "all", "to": 578, "when": { "chose": [ "m6", "stair", "clear" ] } }, { "line": "all", "to": 566, "when": { "chose": [ "m6", "stair", "blocked" ] } } ], "from": "The block" },
+    { "id": "one-more-cut", "text": "Make her use both hands", "goal": { "do": "play", "what": "m6-cart" }, "counts": [ { "line": "all", "to": 578, "when": { "chose": [ "m6", "stair", "clear" ] } }, { "line": "all", "to": 566, "when": { "chose": [ "m6", "stair", "blocked" ] } } ], "flags": [ "zhen-sleeve-cut" ], "from": "The block" },
     { "id": "open-room", "text": "Down", "goal": { "do": "play", "what": "fall-open-room" }, "from": "The block" },
     { "id": "well", "text": "Down", "goal": { "do": "play", "what": "fall-well" }, "from": "The block" },
     { "id": "corridor", "text": "Down", "goal": { "do": "play", "what": "fall-corridor" }, "from": "The block" },
     { "id": "one-stair", "text": "Clear the stair", "goal": { "do": "beat", "foes": "cuffs-sergeant" }, "from": "The block" },
     { "id": "old-floors", "text": "Down", "goal": { "do": "play", "what": "fall-old-floors" }, "from": "The block" },
-    { "id": "theatre", "text": "Get out", "goal": { "do": "play", "what": "fall-theatre" }, "counts": [ { "line": "all", "to": 611 } ], "from": "The block" },
+    { "id": "theatre", "text": "Get out", "goal": { "do": "play", "what": "fall-theatre" }, "counts": [ { "line": "all", "to": 611 } ], "flags": [ "zhen-sash-torn", "tao-sword-cracked" ], "from": "The block" },
     { "id": "another-hand", "text": "Make her use both hands", "goal": { "do": "talk", "to": "zhen-in-the-dust", "talk": "m6/another-hand" }, "from": "The block" }
   ],
   "marks": [ { "id": "stair", "options": [ "clear", "blocked" ], "by": "is the stair clear when the roof cracks" }, { "id": "cart", "options": [ "lifted", "cut" ], "by": "what he does while she lifts the cart: takes the other end, or strikes. Eight seconds of nothing count as lifted" } ]

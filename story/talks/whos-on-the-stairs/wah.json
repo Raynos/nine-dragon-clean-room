@@ -1,0 +1,18 @@
+{
+  "id": "whos-on-the-stairs/wah",
+  "kind": "side",
+  "from": "missions/side-stories.md, Who's on the Stairs, Going up",
+  "hears": "near",
+  "steps": [
+    { "note": "The bulb ticks. An arm's length away stands a small old man in a caretaker's cap and a dead man's shoes, soaking wet, with both hands over his own mouth." },
+    { "id": "loud", "who": "wah", "text": "Not so loud. She hears everything.", "tone": "whispered, frightened of her" },
+    { "id": "where", "who": "tao", "text": "Where are the neighbours?", "tone": "low" },
+    { "id": "gone", "who": "wah", "text": "Gone to be near the lift. Nine families in a month.", "tone": "whispered" },
+    { "id": "nine", "who": "wah", "text": "Under nine homes, they shut the block. A man comes and listens.", "tone": "whispered, tired" },
+    { "id": "climb", "who": "tao", "text": "You climb these stairs all night.", "tone": "working it out" },
+    { "id": "twice", "who": "wah", "text": "I do the Ngs twice. There's two of them.", "tone": "whispered, exact" },
+    { "id": "lau", "who": "tao", "text": "And Mr Lau?", "tone": "low" },
+    { "id": "shoes", "who": "wah", "text": "My own shoes wore through. His were my size.", "tone": "whispered, ashamed" }
+  ],
+  "skip": "It's the caretaker, in the neighbours' shoes. Follow him down."
+}

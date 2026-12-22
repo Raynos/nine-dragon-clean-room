@@ -43,7 +43,10 @@ describe('refuses each of these', () => {
     expect(wrong(talk([say('l'), { choice: 'c', replies: [reply('a'), reply('b', [], 'I would like to think about it first')] }]))).toContain('8 words');
   });
   it('no line for after a skip, or one too long', () => {
-    expect(wrong(talk([say('l')], 'main', ''))).toContain('after a skip');
+    const none: Partial<TalkData> = talk([say('l')]); delete none.skip;
+    expect(wrong(none as TalkData)).toContain('after a skip');
+    // (nothing, on purpose, is let through and told to a writer)
+    expect(wrong(talk([say('l')], 'main', ''))).toBe('');
     expect(wrong(talk([say('l')], 'main', 'word '.repeat(16)))).toContain('after a skip');
   });
   it('a voice with no caption, or that nobody wrote down', () => {

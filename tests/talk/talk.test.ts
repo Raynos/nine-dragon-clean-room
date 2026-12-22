@@ -189,7 +189,7 @@ describe('skipping', () => {
     expect(heavy.ends).toEqual([]);
     // and goes on skipping after it
     heavy.wait(1); heavy.talk.pick(1, heavy.now()); heavy.wait(1.6);
-    expect(heavy.ends).toEqual([{ skipped: true, chosen: { 'mrs-fong': 'can' }, next: 'Turn the last wheel.' }]);
+    expect(heavy.ends).toEqual([{ skipped: true, chosen: { 'mrs-fong': 'can' }, next: wheel.skip }]);
   });
 });
 

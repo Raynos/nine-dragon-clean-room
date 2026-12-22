@@ -1,0 +1,21 @@
+{
+  "id": "m19/three",
+  "kind": "turn",
+  "from": "missions/m16-m20.md, M19, G. Three",
+  "hears": "near",
+  "steps": [
+    { "note": "She puts the receiver down on the desk, still turning." },
+    { "id": "wrote", "who": "zhen", "text": "Yip wrote to me. She said come and look.", "tone": "emptied out" },
+    { "id": "letter", "who": "zhen", "text": "I gave him the letter.", "tone": "ashamed" },
+    { "note": "She looks out at the rim." },
+    { "id": "engines", "who": "zhen", "text": "Three engines. If those rooms go out, that's half the city.", "tone": "working, to keep from feeling" },
+    { "id": "noon", "who": "zhen", "text": "Their air's good till noon. I can bring up ten thousand.", "tone": "the same" },
+    { "id": "everything", "who": "tao", "text": "Everything off first. Then the station takes over.", "tone": "firm" },
+    { "id": "once", "who": "zhen", "text": "Shing said it would light at once. Nothing did.", "tone": "stubborn, afraid" },
+    { "id": "dont", "who": "zhen", "text": "Don't come up.", "tone": "a warning, and a plea" },
+    { "note": "She goes. Drone nine lands on the desk." },
+    { "id": "in", "who": "fei", "text": "I'm in. Every screen there is. What do I say?", "tone": "breathless, suddenly shy" },
+    { "id": "name", "who": "tao", "text": "Start with your name.", "tone": "kind" }
+  ],
+  "skip": "The highest roof. Everybody off by midnight."
+}

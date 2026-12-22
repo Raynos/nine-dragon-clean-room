@@ -1,0 +1,15 @@
+{
+  "id": "whos-on-the-stairs", "kind": "side", "name": "Who's on the Stairs", "level": 4, "place": "nine-homes-block",
+  "opens": { "done": "m4" }, "until": { "done": "m9" },
+  "steps": [
+    { "id": "shop", "text": "One rib of Tao's umbrella is bent", "goal": { "do": "talk", "to": "auntie-kiu", "talk": "whos-on-the-stairs/shop" }, "from": "The shop" },
+    { "id": "listen", "text": "Listen for Mr Lau", "goal": { "do": "play", "what": "whos-on-the-stairs-listening" }, "from": "Listening" },
+    { "id": "up", "text": "", "goal": { "do": "play", "what": "whos-on-the-stairs-going-up" }, "shown": false, "from": "Going up" },
+    { "id": "wah", "text": "", "goal": { "do": "talk", "to": "wah-ninth-floor", "talk": "whos-on-the-stairs/wah" }, "shown": false, "from": "Going up" },
+    { "id": "kiu", "text": "Follow him down", "goal": { "do": "choose", "at": "third-stair", "talk": "whos-on-the-stairs/third-stair", "options": [ { "id": "tell", "text": "Tell her, before it kills you." }, { "id": "nobody", "text": "I'll say I saw nobody." } ] }, "from": "Going up" },
+    { "id": "told", "text": "", "goal": { "do": "talk", "to": "auntie-kiu", "talk": "whos-on-the-stairs/told" }, "shown": false, "only": { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] }, "from": "4a. Tell her" },
+    { "id": "nobody", "text": "", "goal": { "do": "talk", "to": "auntie-kiu", "talk": "whos-on-the-stairs/nobody" }, "shown": false, "only": { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] }, "from": "4b. Say you saw nobody" }
+  ],
+  "street": [ { "at": "nine-homes-block", "looks": [ { "when": { "late": "whos-on-the-stairs" }, "shows": [ "block-dark" ] }, { "when": { "all": [ { "done": "m9" }, { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } ] }, "shows": [ "block-dark" ] }, { "when": { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] }, "shows": [ "company-paper", "nine-windows-dark" ] }, { "when": { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] }, "shows": [ "nine-windows-lit", "new-shoes" ] }, { "when": { "not": { "done": "whos-on-the-stairs" } }, "shows": [ "nine-windows-lit", "closing-notice", "man-with-a-list" ] } ] }, { "at": "station-dry-street", "looks": [ { "when": { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] }, "shows": [ "umbrella-stall" ] } ] } ],
+  "pays": "oiled-umbrella"
+}

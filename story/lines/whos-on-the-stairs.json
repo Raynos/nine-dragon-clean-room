@@ -1,0 +1,38 @@
+{
+  "quest": "whos-on-the-stairs",
+  "from": "missions/side-stories.md, Who's on the Stairs",
+  "scenes": [
+    { "id": "street-door", "from": "", "lines": [
+      { "id": "notice", "sign": true, "text": "This block will close when fewer than nine homes are lived in. Inspections in the evening." }
+    ] },
+    { "id": "listening", "from": "Listening", "hears": "near", "lines": [
+      { "id": "lei", "who": "kiu", "how": "moving", "text": "Miss Lei. She tiptoes when the rent's due.", "tone": "dry", "cue": "slippers-quick" },
+      { "id": "boy", "who": "kiu", "how": "moving", "text": "The Ng boy. He's eight.", "tone": "fond", "cue": "small-shoes-two-at-a-time" },
+      { "id": "father", "who": "kiu", "how": "moving", "text": "His father, after him.", "tone": "dry", "cue": "work-boots" },
+      { "note": "The shop's hour of light runs out. Dark, and rain. A step, and a drag. Kiu's hand finds his sleeve." },
+      { "id": "third", "who": "kiu", "how": "moving", "text": "Third stair. He always stopped for his chest.", "tone": "whispered", "cue": "stops-at-the-third-stair" }
+    ] },
+    { "id": "last-day", "from": "4a. Tell her", "hears": "around", "lines": [
+      { "note": "Sixty people come down a black street towards the market, each with a hand on the shoulder in front. The first of them has an umbrella, and is tapping." },
+      { "id": "lamps", "who": "kiu", "how": "moving", "text": "Lamps out, please. You're only blinding yourselves.", "tone": "dry, in charge", "cue": "sixty-people-in-the-dark", "if": { "all": [ { "on": "m19" }, { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] } ] } }
+    ] },
+    { "id": "dark-block", "from": "4b. Say you saw nobody", "hears": "near", "lines": [
+      { "note": "Inside the street door there's a step on the stair. No drag. It's Kiu, one hand on the rail, in a man's new shoes." },
+      { "id": "where", "who": "tao", "how": "moving", "text": "Auntie. Where's Wah?", "tone": "afraid of the answer", "cue": "her-lamp-on-the-stair", "if": { "all": [ { "on": "m11" }, { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } ] } },
+      { "id": "third", "who": "kiu", "how": "moving", "text": "The third stair. The night the fans stopped.", "tone": "dry, very tired", "cue": "her-lamp-on-the-stair", "if": { "all": [ { "on": "m11" }, { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } ] } },
+      { "id": "down", "who": "tao", "how": "moving", "text": "There's a way down. They'll knock for you.", "tone": "gentle", "cue": "her-lamp-on-the-stair", "if": { "all": [ { "on": "m11" }, { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } ] } },
+      { "id": "see", "who": "kiu", "how": "moving", "text": "Let me see him to his door.", "tone": "gentle, firm", "cue": "her-lamp-on-the-stair", "if": { "all": [ { "on": "m11" }, { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "full", "who": "street", "how": "street", "text": "That block? Full. You can hear them." },
+      { "id": "windows", "who": "street", "how": "street", "text": "Nine windows. I count them on my way home." },
+      { "id": "tired", "who": "street", "how": "street", "text": "Old Wah looks tired." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "papered", "who": "street", "how": "street", "text": "They papered it over this morning.", "if": { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] } },
+      { "id": "counts", "who": "street", "how": "street", "text": "She counts out loud. He lets her.", "if": { "chose": [ "whos-on-the-stairs", "kiu", "tell" ] } },
+      { "id": "regular", "who": "street", "how": "street", "text": "All home by nine, that block. Regular people.", "if": { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } },
+      { "id": "new-shoes", "who": "street", "how": "street", "text": "Old Wah's bought himself new shoes.", "if": { "chose": [ "whos-on-the-stairs", "kiu", "nobody" ] } }
+    ] }
+  ]
+}

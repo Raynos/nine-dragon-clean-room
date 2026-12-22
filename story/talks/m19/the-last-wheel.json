@@ -2,27 +2,19 @@
   "id": "m19/the-last-wheel",
   "kind": "main",
   "from": "missions/m16-m20.md, M19, D. The last wheel",
+  "hears": "near",
   "steps": [
-    { "id": "supper", "who": "fong", "text": "I gave you work. I gave you supper." },
-    { "id": "fish", "who": "tao", "text": "I finished the fish." },
-    {
-      "choice": "mrs-fong",
-      "changes": 1.5,
-      "replies": [
-        { "id": "kill", "text": "Kill her.", "deed": true, "then": [{ "note": "One cut. The camera stays on the paper tag. Nobody says a word." }] },
-        {
-          "id": "can",
-          "text": "Hand her a water can.",
-          "deed": true,
-          "then": [
-            { "id": "much", "who": "fong", "text": "How much?" },
-            { "id": "ask", "who": "tao", "text": "Ask them." },
-            { "note": "She takes it, and passes him on her way to the end of the queue." },
-            { "id": "after", "who": "fong", "text": "Somebody will have to run it after, dear." }
-          ]
-        }
-      ]
-    }
+    { "id": "supper", "who": "fong", "text": "I gave you work. I gave you supper.", "tone": "hurt, and dignified" },
+    { "id": "fish", "who": "tao", "text": "I finished the fish.", "tone": "quiet, final" },
+    { "choice": "mrs-fong", "changes": 1.5, "replies": [
+        { "id": "kill", "text": "Kill her.", "deed": true, "then": [ { "note": "One cut. The camera stays on the paper tag. Nobody says a word." } ] },
+        { "id": "can", "text": "Hand her a water can.", "deed": true, "then": [
+          { "id": "much", "who": "fong", "text": "How much?", "tone": "from habit" },
+          { "id": "ask", "who": "tao", "text": "Ask them.", "tone": "plain" },
+          { "note": "She takes it, and passes him on her way to the end of the queue." },
+          { "id": "after", "who": "fong", "text": "Somebody will have to run it after, dear.", "tone": "low, meaning it" }
+        ] }
+    ] }
   ],
-  "skip": "Turn the last wheel."
+  "skip": "Get up to Shing's studio. The storm doors shut behind you tonight."
 }

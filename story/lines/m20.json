@@ -1,0 +1,128 @@
+{
+  "quest": "m20",
+  "from": "missions/m16-m20.md, M20",
+  "scenes": [
+    { "id": "every-screen", "from": "A. Nobody believes a screen", "hears": "city", "lines": [
+      { "id": "hello", "who": "fei", "how": "screen", "text": "Hello. I'm Fei. I make the fakes.", "tone": "bad at this, brave" },
+      { "id": "rooms", "who": "fei", "how": "screen", "text": "I made this. Ten thousand rooms, and nobody in them.", "tone": "ashamed, plain" },
+      { "note": "Mr Gao walks into the picture and peels off his beard. The woman in the green coat is behind him." },
+      { "id": "waving", "who": "gao", "how": "screen", "text": "We went on waving. We knew, by then.", "tone": "shamefaced", "if": { "chose": [ "m7", "forty", "wave" ] } },
+      { "id": "stopped", "who": "gao", "how": "screen", "text": "We stopped. They found another forty.", "tone": "shamefaced", "if": { "chose": [ "m7", "forty", "home" ] } },
+      { "id": "bridges", "who": "woman-in-green", "how": "screen", "text": "I cry at the bridges. It was a job.", "tone": "flat, honest" },
+      { "id": "next", "who": "fei", "how": "screen", "text": "This next one, I didn't make.", "tone": "steadier" },
+      { "note": "The bottom, live. People look up from their bowls. In front, a girl of nine is holding up a card with her mother's whole name on it. An aunt stands behind her with a hand on each shoulder. She hasn't told her yet." },
+      { "id": "card", "sign": true, "han": "關美蘭", "text": "KWAN MEI-LAN" },
+      { "id": "on", "who": "kit", "how": "screen", "text": "Is it on?", "tone": "loud, close" },
+      { "id": "count", "who": "mrs-au", "how": "screen", "text": "Riverside, four thousand, six hundred and ninety-one. Nine dead. Three hundred more today.", "tone": "reading a list, steady" },
+      { "id": "here", "who": "fei", "how": "screen", "text": "Nearly fourteen thousand here. Twenty-six thousand more in the dark.", "tone": "steady, for once" },
+      { "note": "The street looks back with its arms folded. One woman walks up to the screen." },
+      { "id": "teapot", "who": "m20-sister-above", "how": "shout", "han": "家裡的茶壺是誰打破的？", "text": "Who broke the teapot at home?", "tone": "testing her", "hears": "around" },
+      { "note": "On every screen in the city, her sister puts down her spoon." },
+      { "id": "cat", "who": "m20-sister-below", "how": "screen", "han": "就是你！你還賴給貓！", "text": "It was you! And you blamed the cat!", "tone": "outraged, at once" },
+      { "note": "The woman sits down on the kerb. All round her people are shouting names. One of them is a man at the back with his hat in his hand." },
+      { "id": "please", "who": "fei", "how": "screen", "text": "Please switch everything off. The station can't start otherwise.", "tone": "asking" },
+      { "id": "lit", "who": "man", "how": "shout", "text": "You're still lit down there.", "tone": "accusing", "hears": "around" },
+      { "id": "line", "who": "foreman-wu", "how": "screen", "text": "We're not on your line. Mind your own lamps.", "tone": "short" },
+      { "id": "last", "who": "fei", "how": "screen", "text": "The screens run on batteries. I'll turn myself off last.", "tone": "a promise" }
+    ] },
+    { "id": "windows", "from": "C. The foot of the tower, and the stairs", "hears": "ear", "lines": [
+      { "id": "stopped", "who": "rail-king", "how": "moving", "text": "All stopped. Every one in a station.", "tone": "proud", "cue": "first-windows" },
+      { "id": "tables", "who": "sung", "how": "moving", "text": "I've closed the tables. My mother never did.", "tone": "light, moved", "cue": "first-windows" },
+      { "id": "temple", "who": "shek", "how": "moving", "text": "That's the last of the temple lamps. I did them myself.", "tone": "plain", "cue": "first-windows" },
+      { "id": "letter", "who": "yip", "how": "moving", "text": "The lamp girl told me. She gave him my letter.", "tone": "grave", "cue": "first-windows" },
+      { "id": "furnace", "who": "lo", "how": "moving", "text": "Furnace is down. Go on.", "tone": "gruff", "cue": "second-windows" },
+      { "id": "hand", "who": "lin", "how": "moving", "text": "We're pumping by hand. Forty of them. Be quick.", "tone": "short of time", "cue": "second-windows" },
+      { "id": "knots", "who": "sze", "how": "moving", "text": "Every knot on here. Lamps out.", "tone": "dry, pleased", "cue": "second-windows" },
+      { "id": "third", "who": "siu", "how": "moving", "text": "Third night dark up here.", "tone": "cocky", "cue": "second-windows" },
+      { "id": "flickering", "who": "m20-sister-above", "how": "moving", "text": "We're flickering. They're not.", "tone": "to nobody", "hears": "near", "cue": "at-a-window" },
+      { "id": "rich", "who": "mok", "how": "moving", "text": "My guards are dark. I can't order the rich.", "tone": "formal, tired", "cue": "last-flight" },
+      { "id": "body", "who": "mok", "how": "moving", "text": "I've washed one body from that roof. I'd rather not again.", "tone": "grave", "cue": "last-flight" },
+      { "id": "keepers", "who": "foreman-wu", "how": "moving", "text": "The keepers will hold those three on the brake till morning.", "tone": "plain", "cue": "last-flight" },
+      { "id": "night", "who": "foreman-wu", "how": "moving", "text": "So you've got all night. The people down there haven't.", "tone": "plain, and hard", "cue": "last-flight" }
+    ] },
+    { "id": "landings", "from": "D. The students", "hears": "near", "lines": [
+      { "id": "left-hand", "who": "m20-senior", "how": "moving", "text": "She never showed us the left hand.", "tone": "polite", "cue": "first-landing" },
+      { "id": "worked", "who": "m20-other-senior", "how": "moving", "text": "So we worked it out.", "tone": "polite, proud", "cue": "first-landing" },
+      { "id": "street", "who": "m20-head-student", "how": "moving", "text": "That's my mother's street. It's gone dark.", "tone": "hushed", "cue": "second-landing" },
+      { "id": "herself", "who": "m20-head-student", "how": "moving", "text": "She did that herself. She hates the dark.", "tone": "amazed", "cue": "second-landing" },
+      { "note": "She puts her sword down, and takes out the comb." }
+    ] },
+    { "id": "last-lamp", "from": "E. The roof", "hears": "near", "lines": [
+      { "note": "He has put out the last lamp." },
+      { "id": "move", "who": "tao", "how": "moving", "text": "You saw. Move.", "tone": "quiet", "cue": "last-lamp-out" },
+      { "note": "She looks at the dark for a long time." },
+      { "id": "cant", "who": "zhen", "how": "moving", "text": "I can't.", "tone": "the truth", "cue": "after-a-long-time" }
+    ] },
+    { "id": "paper", "from": "5. The paper", "lines": [
+      { "id": "company", "sign": true, "text": "COMPANY" },
+      { "id": "station", "sign": true, "text": "STATION" },
+      { "id": "engines", "sign": true, "han": "風力發電", "text": "POWER TO THE CITY, FROM THE ENGINES" },
+      { "id": "first", "sign": true, "han": "第一發電站", "text": "POWER TO THE CITY, FROM THE FIRST STATION" }
+    ] },
+    { "id": "both-hands", "from": "C10. Both hands", "hears": "near", "film": "c10", "lines": [
+      { "id": "round", "who": "zhen", "how": "moving", "text": "Turn round.", "tone": "level" }
+    ] },
+    { "id": "duel", "from": "F. In the duel", "hears": "near", "lines": [
+      { "id": "left", "who": "zhen", "how": "moving", "text": "You still go left.", "tone": "teaching, still", "cue": "first-left-cut-lands" },
+      { "id": "taught", "who": "zhen", "how": "moving", "text": "Who taught you to stop that?", "tone": "shaken", "cue": "after-stage-one" },
+      { "id": "kang", "who": "tao", "how": "moving", "text": "Kang.", "tone": "plain", "cue": "after-stage-one" },
+      { "id": "straight", "who": "zhen", "how": "retry", "text": "Stand up straight. I'll wait.", "tone": "patient" }
+    ] },
+    { "id": "choice", "from": "How / G. The choice", "hears": "near", "lines": [
+      { "id": "dark", "who": "zhen", "how": "moving", "text": "They're sitting in the dark, Tao.", "tone": "quiet, no reproach", "cue": "he-waits" },
+      { "id": "touches", "who": "zhen", "how": "moving", "text": "It touches, and nothing lights. Don't let go.", "tone": "giving him the one thing she knows", "cue": "before-the-cut", "if": { "chose": [ "m20", "zhen", "cut" ] } },
+      { "note": "The other two have no words at all." }
+    ] },
+    { "id": "city-answers", "from": "C12. The city answers", "film": "c12", "lines": [
+      { "id": "first", "sign": true, "han": "勿碰", "text": "don't touch" },
+      { "id": "second", "sign": true, "han": "這個也別碰", "text": "nor this one" },
+      { "id": "market", "sign": true, "han": "市", "text": "NIGHT MARKET" }
+    ] },
+    { "id": "after", "from": "The same in all three", "lines": [
+      { "id": "lamps", "who": "fong", "how": "moving", "text": "Light's free. Lamps aren't.", "tone": "patient, selling", "hears": "near", "cue": "her-stall", "if": { "chose": [ "m19", "mrs-fong", "can" ] } },
+      { "id": "goodnight", "who": "street", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "all over the city, across the gap", "hears": "city", "cue": "nine-o-clock" }
+    ] },
+    { "id": "home-cut", "from": "If he cut", "hears": "near", "lines": [
+      { "note": "He knocks back: Who is it? He opens the red door." },
+      { "id": "miss", "who": "tao", "how": "moving", "text": "Goodnight, miss.", "tone": "Kang's words, gently", "cue": "red-door", "if": { "any": [ { "chose": [ "m20", "zhen", "cut" ] }, { "chose": [ "m20", "zhen", "turn" ] } ] } },
+      { "note": "Lok is on the mat, and moves over.", "if": { "chose": [ "m8", "door", "lok" ] } },
+      { "id": "names", "who": "shek", "how": "moving", "text": "Fifty-eight. I'd kept them all in a book.", "tone": "quiet", "cue": "his-list", "if": { "chose": [ "m20", "zhen", "cut" ] } },
+      { "id": "oranges", "who": "bo", "how": "moving", "text": "There were oranges in our room. They'd gone off.", "tone": "a child's report", "cue": "the-door", "if": { "chose": [ "m20", "zhen", "cut" ] } },
+      { "id": "owe", "who": "yun", "how": "moving", "text": "You still owe me for the stairs.", "tone": "dry, staying", "cue": "the-tea", "if": { "chose": [ "m20", "zhen", "cut" ] } }
+    ] },
+    { "id": "home-turn", "from": "If he turned his back", "hears": "near", "lines": [
+      { "id": "orange", "who": "bo", "how": "moving", "text": "There's an orange on the step again.", "tone": "pleased", "cue": "the-step", "if": { "chose": [ "m20", "zhen", "turn" ] } },
+      { "id": "leave", "who": "yun", "how": "moving", "text": "Leave it.", "tone": "short", "cue": "the-step", "if": { "chose": [ "m20", "zhen", "turn" ] } },
+      { "note": "He takes it." },
+      { "id": "owe", "who": "yun", "how": "moving", "text": "You still owe me for the stairs.", "tone": "dry, staying", "cue": "the-step", "if": { "chose": [ "m20", "zhen", "turn" ] } }
+    ] },
+    { "id": "home-hand", "from": "If he held out a hand", "hears": "near", "lines": [
+      { "id": "who", "who": "zhen", "how": "moving", "text": "Who is it?", "tone": "carefully, as he taught it", "cue": "knock-from-inside", "if": { "chose": [ "m20", "zhen", "hand" ] } },
+      { "id": "su-wan", "who": "leading-lady", "how": "moving", "text": "Su Wan.", "tone": "in her part", "cue": "knock-from-inside", "if": { "chose": [ "m20", "zhen", "hand" ] } },
+      { "note": "Zhen opens the door with her right hand." },
+      { "id": "miss", "who": "zhen", "how": "moving", "text": "Goodnight, miss.", "tone": "gentle", "cue": "door-open", "if": { "chose": [ "m20", "zhen", "hand" ] } },
+      { "id": "bill", "who": "yun", "how": "moving", "text": "Four flights, one gate, one cell. That's everything.", "tone": "adding it up", "cue": "yun-at-the-table", "if": { "chose": [ "m20", "zhen", "hand" ] } },
+      { "id": "owe", "who": "yun", "how": "moving", "text": "You don't owe me anything.", "tone": "closing it", "cue": "yun-at-the-table", "if": { "chose": [ "m20", "zhen", "hand" ] } },
+      { "note": "She puts a door key down on Kang's table, by the cups. She tears the bill across. She goes up the street with Bo and their mother." },
+      { "id": "one", "who": "tao", "how": "moving", "text": "You missed one.", "tone": "quiet", "cue": "last-one-through", "if": { "chose": [ "m20", "zhen", "hand" ] } }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "tank", "who": "street", "how": "street", "text": "Even the fish tank?" },
+      { "id": "even", "who": "street", "how": "street", "text": "Even the fish tank." },
+      { "id": "nine", "who": "street", "how": "street", "han": "九號！大家都看見了！", "text": "Number nine! We can all see you!", "hears": "around" },
+      { "id": "hour", "who": "street", "how": "street", "text": "They've been dark down there all day. We can do an hour." },
+      { "id": "clock", "who": "street", "how": "street", "text": "Take the battery out of the clock as well. Go on. To be sure." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "on", "who": "street", "how": "street", "han": "亮了！亮了！", "text": "It's on! It's on!", "hears": "around" },
+      { "id": "pay", "who": "street", "how": "street", "text": "Where do I pay?" },
+      { "id": "dont", "who": "street", "how": "street", "text": "You don't." },
+      { "id": "ask", "who": "street", "how": "street", "text": "But who do I ask?" },
+      { "id": "twice", "who": "street", "how": "street", "text": "I got up in the night and just turned it on. Twice." },
+      { "id": "fan", "who": "street", "how": "street", "text": "Leave the river doors up. Best fan we've ever had." },
+      { "id": "sword", "who": "street", "how": "street", "text": "He hung her sword up himself. He wouldn't let us help.", "if": { "chose": [ "m20", "zhen", "cut" ] } },
+      { "id": "cans", "who": "street", "how": "street", "text": "That's her. With the cans. Don't.", "if": { "chose": [ "m20", "zhen", "turn" ] } },
+      { "id": "round", "who": "street", "how": "street", "text": "I'll go round, thanks.", "if": { "chose": [ "m20", "zhen", "hand" ] } }
+    ] }
+  ]
+}

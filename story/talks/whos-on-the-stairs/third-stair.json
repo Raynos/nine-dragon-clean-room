@@ -1,0 +1,17 @@
+{
+  "id": "whos-on-the-stairs/third-stair",
+  "kind": "side",
+  "from": "missions/side-stories.md, Who's on the Stairs, Going up",
+  "hears": "near",
+  "steps": [
+    { "note": "On the third stair he stops anyway, and holds the rail." },
+    { "id": "well", "who": "tao", "text": "You do that part well.", "tone": "quiet" },
+    { "id": "mine", "who": "wah", "text": "That part's mine.", "tone": "out of breath" },
+    { "id": "blind", "who": "wah", "text": "Here she knows every stair. Anywhere else, she's blind.", "tone": "whispered, begging a little" },
+    { "choice": "kiu", "changes": 1, "replies": [
+        { "id": "tell", "text": "Tell her, before it kills you.", "tone": "worried for him" },
+        { "id": "nobody", "text": "I'll say I saw nobody.", "tone": "giving in" }
+    ] }
+  ],
+  "skip": ""
+}

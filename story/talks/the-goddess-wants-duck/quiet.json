@@ -1,0 +1,15 @@
+{
+  "id": "the-goddess-wants-duck/quiet",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Goddess Wants Duck, The fight",
+  "hears": "near",
+  "steps": [
+    { "id": "quiet", "who": "choi", "text": "They've gone very quiet.", "tone": "hushed" },
+    { "id": "next", "who": "choi", "text": "I robbed nine of them. I'm next.", "tone": "facing it" },
+    { "choice": "thief", "changes": 1, "replies": [
+        { "id": "down", "text": "Come down. Tell them yourself.", "tone": "firm, not unkind" },
+        { "id": "up", "text": "Stay up. Give the rest back.", "tone": "firm" }
+    ] }
+  ],
+  "skip": ""
+}

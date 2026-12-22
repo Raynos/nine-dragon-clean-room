@@ -1,0 +1,16 @@
+{
+  "id": "let-him-sleep/at-the-door",
+  "kind": "side",
+  "from": "missions/side-stories.md, Let Him Sleep, Afterwards",
+  "hears": "near",
+  "steps": [
+    { "note": "He opens the door himself. Clean shirt, hair parted. He looks up at her for some time." },
+    { "id": "evening", "who": "yat", "text": "Good evening. Are you the new one?", "tone": "polite as a grown man" },
+    { "id": "visiting", "who": "mui", "text": "No. I'm only visiting.", "tone": "careful" },
+    { "id": "foot", "who": "yat", "text": "The last one put my foot back in. Then she went.", "tone": "exact" },
+    { "id": "said", "who": "mui", "text": "She should have said something.", "tone": "ashamed" },
+    { "id": "yes", "who": "yat", "text": "Yes.", "tone": "only that", "quiet": 3 },
+    { "note": "He closes the door so slowly that the handle makes no sound. Five seconds with nothing on the screen but the door." }
+  ],
+  "skip": ""
+}

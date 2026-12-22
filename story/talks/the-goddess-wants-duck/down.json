@@ -1,0 +1,13 @@
+{
+  "id": "the-goddess-wants-duck/down",
+  "kind": "side",
+  "from": "missions/side-stories.md, The Goddess Wants Duck, 5a. Come down",
+  "hears": "near",
+  "steps": [
+    { "note": "Tao lowers him through the hole on aerial wire. The crowd leaves a space on the floor, and he sits in it. He holds out what's left in the sack. The old woman comes first." },
+    { "id": "mothers", "who": "temple-old-woman", "text": "It was my mother's. It's all there was.", "tone": "hurt" },
+    { "id": "heard", "who": "choi", "text": "I know. I heard you ask.", "tone": "ashamed" },
+    { "id": "eaten", "who": "temple-old-woman", "text": "Have you eaten?", "tone": "after a while" }
+  ],
+  "skip": ""
+}

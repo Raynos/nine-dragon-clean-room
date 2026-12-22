@@ -47,7 +47,7 @@ export interface TalkData {
   /** for every line that does not say otherwise */
   hears?: Hears;
   steps: readonly Step[];
-  /** the one line shown when it was skipped: what to do now */
+  /** the one line shown when it was skipped: what to do now. "" says on purpose that nothing is shown: none was written, or nothing is left to do */
   skip: string;
 }
 

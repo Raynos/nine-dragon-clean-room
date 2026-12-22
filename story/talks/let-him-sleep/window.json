@@ -1,0 +1,16 @@
+{
+  "id": "let-him-sleep/window",
+  "kind": "side",
+  "from": "missions/side-stories.md, Let Him Sleep, The window",
+  "hears": "near",
+  "steps": [
+    { "note": "A small window opens a hand's width, and stops at its catch." },
+    { "id": "hat", "who": "mui", "text": "You're the man in the hat. Take me home.", "tone": "low, quick" },
+    { "id": "door", "who": "tao", "text": "Use the door.", "tone": "busy" },
+    { "id": "lock", "who": "mui", "text": "The lock's on the outside. They say I'm upset.", "tone": "flat" },
+    { "id": "are-you", "who": "tao", "text": "Are you?", "tone": "plain" },
+    { "id": "film", "who": "mui", "text": "They watched your film of the bottom. They laughed until they cried.", "tone": "level, furious" },
+    { "id": "daughter", "who": "mui", "text": "My daughter was in it, behind the soup. Somebody's cut her hair.", "tone": "nearly losing it" }
+  ],
+  "skip": "Get into the flat and unlock the nanny's door. Don't be seen."
+}

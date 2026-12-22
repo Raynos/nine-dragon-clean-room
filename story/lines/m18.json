@@ -1,0 +1,56 @@
+{
+  "quest": "m18",
+  "from": "missions/m16-m20.md, M18",
+  "scenes": [
+    { "id": "stair", "from": "A. Forty floors", "hears": "ear", "lines": [
+      { "id": "lit", "who": "fei", "how": "moving", "text": "I lit every one of these. I've never been inside.", "tone": "wondering, low", "cue": "lower-landings" },
+      { "id": "copied", "who": "fei", "how": "moving", "text": "I made one flat. They copied it. Same page, same sun.", "tone": "sick at it", "cue": "lower-landings" },
+      { "id": "cut", "who": "fei", "how": "moving", "text": "Wu made a handle for that switch. Nothing. They've cut it upstairs.", "tone": "practical", "cue": "lower-landings" },
+      { "id": "forty", "who": "yun", "how": "moving", "text": "What does forty do?", "tone": "dreading it", "cue": "near-thirty" },
+      { "id": "pages", "who": "fei", "how": "moving", "text": "Turns pages. They all do.", "tone": "very low", "cue": "near-thirty" },
+      { "note": "Nobody says anything for two floors." },
+      { "id": "sheet", "sign": true, "text": "10,116 DOORS, FURNISHED. BLANKETS, NONE ORDERED. SIGNED FOR.", "cue": "a-landing" }
+    ] },
+    { "id": "fight", "from": "The end", "lines": [
+      { "id": "softly", "who": "zhen", "how": "retry", "text": "Get up. Softly.", "tone": "whispered, looking at the door", "hears": "near" }
+    ] },
+    { "id": "knock", "from": "D. The knock", "hears": "near", "lines": [
+      { "note": "Her sword is on the floor. He can stand back, or go in after her and look." },
+      { "id": "going", "who": "zhen", "how": "moving", "text": "Go on, then. Forty thousand people were going to live.", "tone": "bitter, beaten", "cue": "sword-on-the-floor" },
+      { "id": "pick", "who": "tao", "how": "moving", "text": "Knock on a door. Pick one.", "tone": "quiet", "cue": "sword-on-the-floor" },
+      { "id": "asleep", "who": "zhen", "how": "moving", "text": "They're asleep.", "tone": "a child's voice, nearly", "cue": "sword-on-the-floor" },
+      { "id": "reads", "who": "zhen", "how": "moving", "text": "This one, then. He reads after lights out. I've seen his lamp.", "tone": "holding on to it", "cue": "at-the-door" },
+      { "note": "She knocks, very softly. She opens it. Her hand is on the pipe." },
+      { "id": "heated", "who": "zhen", "how": "moving", "text": "I asked him if it was heated.", "tone": "flat", "cue": "hand-on-the-pipe", "quiet": 3 },
+      { "note": "Nine o'clock. The lamps go." },
+      { "id": "where", "who": "zhen", "how": "moving", "text": "Where are they?", "tone": "barely a voice", "cue": "lamps-out" },
+      { "id": "river", "who": "tao", "how": "moving", "text": "I ate with them. Under the river.", "tone": "gentle, plain", "cue": "lamps-out" },
+      { "id": "one", "who": "zhen", "how": "moving", "text": "The one who reads?", "tone": "the last hope", "cue": "lamps-out" },
+      { "id": "bo", "who": "tao", "how": "moving", "text": "Bo. The lamp was Fei. Every night, for Yun.", "tone": "gentle", "cue": "lamps-out" },
+      { "note": "She takes her hand off the pipe." },
+      { "id": "station", "who": "tao", "how": "moving", "text": "The old station still runs. It could light everything.", "tone": "quiet", "cue": "off-the-pipe" },
+      { "id": "said", "who": "zhen", "how": "moving", "text": "That's what he said.", "tone": "slowly", "cue": "off-the-pipe" },
+      { "id": "night", "who": "zhen", "how": "moving", "text": "The night I killed him. He'd won. He turned his back.", "tone": "telling it for the first time", "cue": "off-the-pipe" }
+    ] },
+    { "id": "that-night", "from": "Cutscene C4: that night", "film": "c04", "lines": [
+      { "id": "before-midnight", "sign": true, "text": "11:59" },
+      { "id": "after-midnight", "sign": true, "text": "12:01" }
+    ] },
+    { "id": "next-one", "from": "E. The next one", "hears": "ear", "lines": [
+      { "id": "light", "who": "fei", "how": "moving", "text": "Should I put some light on for her?", "tone": "very quiet" },
+      { "id": "floor", "who": "yun", "how": "moving", "text": "Just the floor she's on.", "tone": "very quiet" }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "window", "who": "street", "how": "street", "text": "That's my sister's window. Wave. She's shy." },
+      { "id": "week", "who": "street", "how": "street", "text": "We're next week. They said so last week." },
+      { "id": "reader", "who": "street", "how": "street", "text": "The reader's poorly, I think. Somebody should look in." },
+      { "id": "little-ones", "who": "street", "how": "street", "text": "Shh. They'll be putting the little ones down." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "forty-three", "who": "street", "how": "street", "text": "Who's up on forty-three? The whole floor's lit." },
+      { "id": "sixty-one", "who": "street", "how": "street", "text": "It's on sixty-one now. Nobody's come to the window." },
+      { "id": "shouted", "who": "street", "how": "street", "text": "I shouted my sister's name. I shouted it all night." },
+      { "id": "looking", "who": "street", "how": "street", "text": "Somebody's looking for something." }
+    ] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "whos-on-the-stairs/told",
+  "kind": "side",
+  "from": "missions/side-stories.md, Who's on the Stairs, 4a. Tell her",
+  "hears": "near",
+  "steps": [
+    { "note": "He walks the last two flights as himself. She speaks before he reaches the cloth." },
+    { "id": "thats-wah", "who": "kiu", "text": "That's Wah. In somebody's shoes.", "tone": "sharp, sure" },
+    { "id": "me", "who": "wah", "text": "They've all gone, Kiu. It's been me on the stairs.", "tone": "wretched" },
+    { "id": "knees", "who": "kiu", "text": "I know. The Ng boy's had bad knees for a month.", "tone": "gentle" },
+    { "id": "stranger", "who": "wah", "text": "Then why send up a stranger?", "tone": "baffled" },
+    { "id": "him", "who": "kiu", "text": "You'd never wear a dead man's shoes. So it was him.", "tone": "her voice nearly goes" },
+    { "note": "She moves over on the bench. He takes the shoes off at the door." }
+  ],
+  "skip": ""
+}

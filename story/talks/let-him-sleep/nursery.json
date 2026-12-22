@@ -1,0 +1,16 @@
+{
+  "id": "let-him-sleep/nursery",
+  "kind": "side",
+  "from": "missions/side-stories.md, Let Him Sleep, The nursery",
+  "hears": "near",
+  "steps": [
+    { "note": "She sits down on the floor. The fish go round." },
+    { "id": "wake", "who": "mui", "text": "If I wake him, he'll shout the whole tower up.", "tone": "whispered" },
+    { "id": "what", "who": "mui", "text": "What do I do?", "tone": "whispered, lost" },
+    { "choice": "yat", "changes": 1, "replies": [
+        { "id": "wake", "text": "Wake him. Say it to him.", "tone": "gentle" },
+        { "id": "sleep", "text": "Let him sleep.", "tone": "gentle" }
+    ] }
+  ],
+  "skip": ""
+}
