@@ -97,11 +97,11 @@ levels 19 and 20.
 | Shares | 5 | 3 | 3 | 3 | 3 | 4 | 3 | 24 |
 | Main missions | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 20 |
 | Side stories | 4 | 4 | 4 | 4 | 5 | 5 | 4 | 30 |
-| Short jobs | 12 | 7 | 7 | 7 | 11 | 10 | 6 | 60 |
+| Short jobs | 12 | 7 | 7 | 7 | 14 | 12 | 8 | 67 |
 | Heads | 4 | 3 | 3 | 3 | 4 | 4 | 3 | 24 |
-| Camps | 12 | 10 | 11 | 11 | 14 | 14 | 12 | 84 |
-| Wandering groups | 8 | 6 | 6 | 6 | 8 | 8 | 6 | 48 |
-| Elites | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 18 |
+| Camps | 12 | 10 | 11 | 11 | 19 | 19 | 16 | 98 |
+| Wandering groups | 8 | 6 | 6 | 6 | 11 | 10 | 8 | 55 |
+| Elites | 2 | 2 | 2 | 3 | 4 | 4 | 4 | 21 |
 | Dungeons | – | – | – | 1 | 1 | – | 1 | 3 |
 | Hidden climbs | 5 | 3 | 3 | 3 | 3 | 4 | 3 | 24 |
 | Secret rooms | 30 | 18 | 18 | 18 | 18 | 24 | 18 | 144 |
@@ -113,12 +113,12 @@ levels 19 and 20.
   Dragon Gate Square brings 40 rooms, shops, a climb and finds, but no head and no camps.
 - **Only shares, climbs, secret rooms and small finds follow the districts.** Camps, heads,
   stories, jobs and pay are counted by level, so the experience table below holds.
-- **The Carp** has three of the 14 camps at levels 13 to 15 and two or three of the 11 jobs,
+- **The Carp** has three of the 19 camps at levels 13 to 15 and two or three of the 14 jobs,
   because those levels have three shares and four heads.
 - **Above and below the start** hold about the same. [Part 3.9](#39-above-and-below-the-start)
-  has the count by real height, and what is added above on top of this table. Safe visits to
+  has the count by real height. This table has its camps, jobs, groups and elites in it. Safe visits to
   the top come at levels 3, 7 and 10.
-- **Foes standing:** about 340 in camps, 100 wandering [E]. The siblings have
+- **Foes standing:** about 395 in camps, 115 wandering [E]. The siblings have
   148 to 373 [M].
 - **Dungeons:** the drains and the first power station at the bottom (12), a palace
   restaurant on arches up the valley wall (15), the tower under the last roof
@@ -351,7 +351,7 @@ count doesn't lean on it. The Carp is above, inside Hanging Village.
 | Wandering groups [E] | 5 | 26 | 17 | 7 | 24 |
 | Elites [E] | 1 | 10 | 7 | 3 | 10 |
 | Short jobs [E] | 7 | 31 | 22 | 7 | 29 |
-| Side stories | 6 | 13 | 9 | 2 | 11 |
+| Side stories | 7 | 14 | 8 | 1 | 9 |
 | Roof races | 1 | 3 | 4 | 2 | 6 |
 | Glide runs | 0 | 1 | 3 | – | 3 |
 | Arenas | 0 | 1 | 1 | – | 1 |
@@ -362,9 +362,9 @@ count doesn't lean on it. The Carp is above, inside Hanging Village.
 | Sword masters | 1 | 3 | 3 | fixed | 3 |
 | Big events | 1 | 3 | 3 | fixed | 3 |
 | Mission minutes [E] | 30 | 175 | 135 | fixed | 135 |
-| **All, in hours of play [E]** | | **16** | **12** | **3½** | **15½** |
+| **All, in hours of play [E]** | | **16½** | **12** | **3** | **15** |
 
-So the upper side goes from about 74% of the lower side to about 96%. Districts, heads,
+So the upper side goes from about 72% of the lower side to about 92%. Districts, heads,
 rares and missions stay as the locked story has them. They are why the rest above has to be
 a little fuller.
 
@@ -390,13 +390,14 @@ a little fuller.
 - **Elites and wandering groups:** one more elite in each band from 13 up, and 3, 2 and 2 more
   groups.
 - **The two races** run from the Four Towers to Kite Roofs, and down from Engine Row.
-- **Two side stories get their place above:** the Eleventh Guard's medicine store at the foot
-  of White Wards, and Half a House on a covered bridge across the upper gorge. Their text
-  doesn't change.
+- **One side story gets its place above:** Half a House, on a covered bridge across the upper
+  gorge. Its text doesn't change. The others stay where the story has them, so side stories
+  alone stay further apart than 20%.
 - **Pay still adds up [S].** Checked with the 14 camps, 7 jobs, 3 elites and 7 groups in: all
   three simulated players reach the levels of part 3.4. By band the camps are 5, 5 and 4, the
   jobs 3, 2 and 2, for levels 13–15, 16–18 and 19–20.
-- **These numbers are on top of the table in part 3.2,** which counts the 24 shares.
+- **The table in part 3.2 has the camps, jobs, groups and elites in it already.** The places,
+  secret rooms, finds and climbs come on top of its 24 shares.
 - **It costs about 35 more sittings.** The owner can overrule it: less above, or none.
 
 ## 4. Work rows

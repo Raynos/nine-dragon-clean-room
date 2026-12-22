@@ -1361,7 +1361,7 @@ and get it round a blade as it comes by. Then help the keepers hold it.
 
 ---
 
-# 6. Eighty-four camps
+# 6. Ninety-eight camps
 
 Thirteen kinds. Every one is a piece of the company's plan, or somebody the
 plan has hurt. **A camp is done when something can be seen to be different,**
@@ -1399,20 +1399,20 @@ and three in each share take something away from the boss.
 
 | Kind            | 1–3 | 4–6 | 7–9 | 10–12 | 13–15 | 16–18 | 19–20 | All |
 |-----------------|----:|----:|----:|------:|------:|------:|------:|----:|
-| Emptying crew   |   4 |   2 |   2 |     – |     1 |     – |     – |   9 |
-| Toll stair      |   3 |   2 |   – |     – |     1 |     – |     – |   6 |
-| Water post      |   2 |   1 |   1 |     – |     – |     – |     1 |   5 |
-| Company gate    |   2 |   2 |   2 |     1 |     1 |     3 |     3 |  14 |
-| Lock-up         |   1 |   1 |   1 |     1 |     1 |     1 |     2 |   8 |
+| Emptying crew   |   4 |   2 |   2 |     – |     2 |     – |     1 |  11 |
+| Toll stair      |   3 |   2 |   – |     – |     2 |     1 |     1 |   9 |
+| Water post      |   2 |   1 |   1 |     – |     – |     1 |     1 |   6 |
+| Company gate    |   2 |   2 |   2 |     1 |     2 |     3 |     3 |  15 |
+| Lock-up         |   1 |   1 |   1 |     1 |     2 |     2 |     2 |  10 |
 | Pump crew       |   – |   1 |   1 |     2 |     – |     – |     – |   4 |
-| Cable crew      |   – |   – |   2 |     3 |     – |     – |     – |   5 |
-| Show flat       |   – |   – |   1 |     – |     1 |     2 |     – |   4 |
+| Cable crew      |   – |   – |   2 |     3 |     – |     – |     1 |   6 |
+| Show flat       |   – |   – |   1 |     – |     2 |     3 |     – |   6 |
 | Nest            |   – |   – |   1 |     3 |     1 |     – |     – |   5 |
 | Strip crew      |   – |   – |   – |     – |     6 |     – |     – |   6 |
-| Roost or shed   |   – |   – |   – |     1 |     1 |     3 |     3 |   8 |
+| Roost or shed   |   – |   – |   – |     1 |     1 |     4 |     4 |  10 |
 | Blades' lodging |   – |   1 |   – |     – |     1 |     3 |     1 |   6 |
 | Practice yard   |   – |   – |   – |     – |     – |     2 |     2 |   4 |
-| **All**         |  12 |  10 |  11 |    11 |    14 |    14 |    12 |  84 |
+| **All**         |  12 |  10 |  11 |    11 |    19 |    19 |    16 |  98 |
 
 **Six small rules**
 
@@ -1612,6 +1612,6 @@ Zhen's first fight isn't there. It teaches that nothing works yet.
 4. **The seven verdicts** depend on the player finding at least three. Anyone
    who meets one will take it as the truth.
 
-**Not done here:** the 18 elites, the 48 wandering groups, the new rule each
+**Not done here:** the 21 elites, the 55 wandering groups, the new rule each
 boss gets after level 20, and the two great hunts. Nobody but me has read this,
 and nobody has heard the talk aloud.

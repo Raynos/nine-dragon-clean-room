@@ -5,15 +5,15 @@ export const COUNTS = {
   shares: [5, 3, 3, 3, 3, 4, 3],
   missions: [3, 3, 3, 3, 3, 3, 2],
   sides: [4, 4, 4, 4, 5, 5, 4],
-  jobs: [12, 7, 7, 7, 11, 10, 6],
+  jobs: [12, 7, 7, 7, 14, 12, 8],
   // (the start square has no boss of its own)
   heads: [4, 3, 3, 3, 4, 4, 3],
-  camps: [12, 10, 11, 11, 14, 14, 12],
-  groups: [8, 6, 6, 6, 8, 8, 6],
-  elites: [2, 2, 2, 3, 3, 3, 3],
+  camps: [12, 10, 11, 11, 19, 19, 16],
+  groups: [8, 6, 6, 6, 11, 10, 8],
+  elites: [2, 2, 2, 3, 4, 4, 4],
   rares: [2, 2, 2, 2, 2, 2, 2],
   events: [1, 1, 1, 1, 1, 1, 1],
 } as const;
-/** foes standing, by the plan's count of 340 in 84 camps and 100 in 48 groups */
+/** foes standing, by the plan's count of 395 in 98 camps and 115 in 55 groups */
 export const IN_CAMP = 4, IN_GROUP = 2;
 export const bandOf = (level: number): number => BANDS.findIndex(([, to]) => level <= to);
