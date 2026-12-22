@@ -13,15 +13,15 @@ import { endless, fights, known, named } from './target';
 const REACH = 26, MORE = 14, SCALE = 5;
 export class Compass {
   readonly root = h('aside', 'mmo-side'); readonly plan = new Plan(REACH + MORE, SCALE); readonly canvas = h('canvas', 'mmo-round');
-  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private beat = 0; ground: Ground | null = null;
+  private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private readonly track: HTMLElement; private readonly goal: HTMLElement; private readonly todo = h('p', 'mmo-todo'); private tasksAre = ''; private beat = 0; ground: Ground | null = null;
   constructor(private readonly mmo: Mmo, o: { quest: string; goal: HTMLElement; opens: () => void; /** the quest log */ log: () => void }) {
     this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', 'Map of what is round you'); this.quest.textContent = o.quest;
-    const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.addEventListener('click', (e) => { if (!disc.contains(e.target as Node)) o.log(); }); this.root.append(disc, this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.fight, this.tasks));
+    const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.addEventListener('click', (e) => { if (!disc.contains(e.target as Node)) o.log(); }); this.root.append(disc, this.zone, (this.track = h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), this.todo, o.goal, this.fight, this.tasks))); this.goal = o.goal;
   }
-  draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null): void {
+  draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null, todo: string | null = null): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
     chart(this.g, sized(this.canvas), { ground: now.deck ? this.ground : null, reach: now.deck && this.ground ? this.ground.reach : REACH, yaw: now.cam.look.yaw, round: true, plan: this.plan, now, mmo, to, beat: this.beat });
-    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); this.drawFight(now, comes); this.drawTasks(p);
+    say(this.zone, mmo.area?.name ?? mmo.zone ?? ''); const d = to ? Math.hypot(to.x - p.x, to.y - p.y, to.z - p.z) : 0; say(this.far, to ? `${Math.round(d)} m${to.y - p.y > 2.6 ? ' up' : to.y - p.y < -2.6 ? ' down' : ''}` : ''); say(this.todo, todo ?? ''); this.todo.hidden = !todo; this.drawFight(now, comes); this.drawTasks(p); this.track.hidden = !this.quest.textContent && !todo && (this.goal.hidden || !this.goal.textContent) && this.fight.hidden && !this.tasks.childElementCount;
   }
   /** what a fight asks of him, counted: how many are left here, or how many are on their way and how far off */
   private drawFight(now: Seen, comes: Vec | null): void {

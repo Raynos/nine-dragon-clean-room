@@ -58,10 +58,12 @@ export class Over {
   private first(f: Foe): number { return f.act && !f.act.tell.done ? 1 : 0; }
   private keeps(f: Foe): number { return this.plates.find((p) => p.foe === f)?.big ? 2.5 : 0; }
 
-  private frame: DOMRect | null = null; private framed = 0;
-  /** `under`: the frame of whom he fights, on top of the picture: no name stands behind it */
-  draw(dt: number, g: Seen, under: HTMLElement | null = null): void {
-    if ((this.framed -= dt) <= 0) { this.framed = 0.3; const r = under && !under.hidden ? under.getBoundingClientRect() : null; this.frame = r && r.width ? r : null; }
+  private frames: DOMRect[] = []; private framed = 0;
+  /** something `tall` by twice `half` that stands on that point would lie on what has to be read */
+  covered(x: number, low: number, half: number, tall: number): boolean { return this.frames.some((r) => low - tall < r.bottom && low > r.top && x + half > r.left && x - half < r.right); }
+  /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
+  draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
+    if ((this.framed -= dt) <= 0) { this.framed = 0.15; this.frames = [...under, ...document.querySelectorAll('.hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); }
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
     const far = (f: Foe): number => Math.hypot(f.pos.x - hero.pos.x, f.pos.y - hero.pos.y, f.pos.z - hero.pos.z), men = fight.foes.filter((f) => fights(f) && known(f) && far(f) < (f.awake ? FAR : ASLEEP)).sort((a, b) => far(a) - far(b)).slice(0, NAMES), big = new Set(men.filter((f) => f.awake).sort((a, b) => this.first(b) - this.first(a) || far(a) - this.keeps(a) - far(b) + this.keeps(b)).slice(0, FULL));
     for (const p of this.plates) if (p.foe && !men.includes(p.foe)) { p.foe = null; p.el.hidden = true; }
@@ -77,7 +79,7 @@ export class Over {
       p.big = big.has(f) || f.rank !== 'common' || named(f) || (!f.awake && men.length < 5); p.el.classList.toggle('small', !p.big); p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level);
       // (the names of two who stand close stand one above the other)
       let up = 0; if (p.seen) { const wide = (p.big ? 122 : 62) * near, tall = (p.big ? 33 : 22) * near; for (let i = 0; i < 16 && taken.some((o) => Math.abs(o.x - v.x) < (o.w + wide) / 2 && v.y - up > o.y - o.h && v.y - up - tall < o.y); i++) up += 6; taken.push({ x: v.x, y: v.y - up, w: wide, h: tall }); } p.lift += (up - p.lift) * Math.min(1, dt * 9);
-      const r = this.frame, wide = (p.big ? 61 : 31) * near; if (r && v.y - p.lift - 34 * near < r.bottom && v.y - p.lift > r.top && v.x + wide > r.left && v.x - wide < r.right) { p.el.hidden = true; continue; }
+      if (this.covered(v.x, v.y - p.lift, (p.big ? 61 : 31) * near, 34 * near)) { p.el.hidden = true; continue; }
       p.el.style.transform = `translate(-50%, -100%) translate(${v.x.toFixed(1)}px, ${(v.y - p.lift).toFixed(1)}px) scale(${near.toFixed(2)})`; put(p.hp, 'transform', `scaleX(${Math.max(0, f.hp / f.maxHp).toFixed(3)})`); put(p.stagger, 'transform', `scaleX(${f.stagger.toFixed(3)})`);
     }
     for (const n of [...this.numbers]) {

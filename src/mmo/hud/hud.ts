@@ -36,11 +36,14 @@ export interface Now {
   /** what his hands may do here */ hands: 'all' | 'walk' | 'none';
   /** where he has to go now, if the beat says so */ to: Vec | null;
   /** where the next enemies come from, as long as they are not there yet */ comes?: Vec | null;
+  /** the one thing to do now, over the goal */ todo?: string | null;
 }
 interface Slot { id: WayId; /** why it is lit */ tag: HTMLElement; root: HTMLElement; art: HTMLElement; key: HTMLElement; count: HTMLElement; was: string }
 const SKILL: Record<SkillId, DeedId> = { rise: 'swallow', reversal: 'gale', sweep: 'thunder', ultimate: 'dragon' };
 /** a mouse button's name is too long for a key */
 const SHORT: Readonly<Record<string, string>> = { 'Left click': 'LMB', 'Right click': 'RMB', 'Side button': 'M4', 'Left stick in': 'L3' };
+/** s a large title may wait for a fight to end */
+const STALE = 12;
 /** s a line is fresh in the log (on glass it goes after that), and how many stand there */
 const STAYS = 9, ROWS = 7;
 
@@ -49,7 +52,7 @@ export class Hud {
   private readonly over: Over; private readonly target: Target;
   private readonly hp = new Meter('hp'); private readonly breath = new Meter('breath'); private readonly level = h('b', 'mmo-level'); private readonly frame: HTMLElement; private readonly buffs = h('div', 'mmo-buffs');
   private readonly slots: Slot[] = []; private readonly bar = h('div', 'mmo-bar'); private readonly xp = h('div', 'mmo-xp'); private readonly xpFill = h('i'); private readonly xpText = h('span');
-  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private readonly toasts: Note[] = []; private toastLeft = 0;
+  private readonly log = h('div', 'mmo-log'); private readonly logRows = h('div', 'mmo-log-rows'); private readonly lines: { el: HTMLElement; left: number }[] = []; private readonly toast = h('div', 'mmo-toast'); private readonly toasts: Note[] = []; /** when each was put in line */ private readonly since = new WeakMap<Note, number>(); private clock = 0; /** the better things he has been told of (null: not looked yet) */ private told: Set<number> | null = null; private toastLeft = 0;
   private readonly heard = new WeakSet<Fight>(); private fight: Fight | null = null; private shown = false; private buffsAre = ''; private readonly keys = h('div', 'mmo-keys'); private keysAre = ''; /** the place he was last told that he is in */ private areaIs: string | null = null; private readonly has: readonly ('bag' | 'log' | 'map' | 'menu')[];
 
   /** `goal`: the page's own goal line, which moves in under the round map */
@@ -64,6 +67,7 @@ export class Hud {
     mmo.on((n) => this.note(n)); void o.ground?.().then((x) => { this.compass.ground = this.map.ground = x; });
   }
 
+  /** s that nobody has been after him */ private calm = 2;
   private stopped = false; private measured = 0; private readonly upright = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 700px)');
   /** on an upright phone the tracker and the log grow downwards: whom he fights and what he can press stand under both, however long they are */
   private lays(dt: number): void {
@@ -87,9 +91,10 @@ export class Hud {
     if (now.show !== this.shown) { this.shown = now.show; this.root.classList.toggle('on', now.show); document.body.classList.toggle('mmo-on', now.show); if (!now.show) { this.over.clear(); this.signs.clear(); } this.map.shut(); }
     const maps = this.input.consumeUi('map'), bags = [this.input.consumeUi('bag'), this.input.consumeUi('character')].some((x) => x), logs = this.input.consumeUi('log'); if (!now.show) return; if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (bags) { this.map.shut(); this.bag.turn(true); }
     const { area } = this.mmo; if (area && area.id !== this.areaIs) { this.areaIs = area.id; if (!this.toasts.some((t) => t.type === 'zone' && t.name === area.name)) this.toasts.push({ type: 'zone', name: area.name, ...(area.under ? { under: area.under } : {}), ...(area.levels ? { levels: area.levels } : {}) }); }
+    this.calm = g.fight.fighting ? 0 : this.calm + dt;
     const { fight, hero } = g, f = fight.fighter, low = f.hp > 0 && f.hp < f.maxHp * 0.3;
     this.hp.set(f.hp, f.maxHp, dt); this.breath.set(hero.stamina, M.staminaMax, dt); say(this.level, String(this.mmo.level)); this.frame.classList.toggle('low', low); this.root.classList.toggle('low', low); this.root.classList.toggle('fighting', fight.fighting);
-    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes); this.over.draw(dt, g, this.target.root); this.signs.draw(dt, g, this.mmo); this.over.points(g, now.to, now.comes ?? null, followed(this.mmo)?.at ?? null); this.map.draw(dt, g, now.to, this.input.device === 'touch' ? 'Tap to close' : `${press('map', this.input.device, settings.keys).caps[0]} closes it`); this.drawLog(dt); this.lays(dt);
+    this.drawBuffs(g); this.drawBar(g, now); this.drawXp(); this.drawKeys(); this.drawBetter(); this.target.draw(dt, fight, hero.pos); this.compass.draw(dt, g, now.to, now.comes, now.todo); this.over.draw(dt, g, [this.target.root, this.compass.root, ...(this.toast.classList.contains('on') ? [this.toast] : [])]); this.signs.draw(dt, g, this.mmo, (x, low, half, tall) => this.over.covered(x, low, half, tall)); this.over.points(g, now.to, now.comes ?? null, followed(this.mmo)?.at ?? null); this.map.draw(dt, g, now.to, this.input.device === 'touch' ? 'Tap to close' : `${press('map', this.input.device, settings.keys).caps[0]} closes it`); this.drawLog(dt); this.lays(dt);
   }
 
   private drawBuffs(g: Seen): void {
@@ -122,6 +127,12 @@ export class Hud {
     const caps = this.has.map((id) => press(id, this.input.device, settings.keys).caps.at(-1) ?? ''), is = caps.join(); if (is === this.keysAre) return; this.keysAre = is;
     this.keys.replaceChildren(...this.has.map((id, i) => { const el = h('span'); el.innerHTML = icon(id); el.append(h('kbd', '', caps[i])); return el; }));
   }
+  /** what lies in the bag and is better than what he wears: a mark on the bag, and a line once for each (a tap on it opens the bag) */
+  private drawBetter(): void {
+    const all = this.mmo.bag.filter((t) => t.better === 1); this.root.classList.toggle('better', all.length > 0); const first = !this.told; this.told ??= new Set();
+    for (const t of all) { if (this.told.has(t.id)) continue; this.told.add(t.id); if (first) continue;
+      this.line('better', `Better than your ${t.slot}`, ...(this.input.device === 'touch' ? [] : [h('kbd', '', press('bag', this.input.device, settings.keys).caps.at(-1) ?? '')])); this.lines.at(-1)!.el.addEventListener('click', () => this.bag.turn(true)); }
+  }
   private drawXp(): void { const { level, xp, next } = this.mmo; put(this.xpFill, 'transform', `scaleX(${next ? (xp / next).toFixed(4) : 1})`); say(this.xpText, next ? `Level ${level}   ${xp.toLocaleString('en')} / ${next.toLocaleString('en')} XP` : `Level ${level}`); }
 
   private hears(e: FightEvent, g: Seen): void { if (!this.shown) return; this.over.hears(e, g); this.target.hears(e); if (blows.on) this.tells(e); }
@@ -142,12 +153,18 @@ export class Hud {
     }
     else if (n.type === 'loot') { const art = h('i'); if (n.picture) art.innerHTML = picture(n.picture); line(`loot q${n.quality}`, ...(n.picture ? [art] : []), `${n.name}${(n.count ?? 1) > 1 ? ` x${n.count}` : ''}`); }
     else if (n.type === 'say') line('', n.text);
-    else { if (n.type === 'task') line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); this.toasts.push(n); }
+    else { if (n.type === 'task') line('task', `${n.what === 'new' ? 'Accepted' : n.what === 'done' ? 'Done' : 'Failed'}: ${n.name}`); if (n.type === 'level') line('level', `You are level ${n.level} now`); if (n.type === 'found') line('task', `${n.word}: ${n.name}`); 
+      // (what a later one overtakes is dropped: a contract that is done is not new any more)
+      if (n.type === 'task') for (let i = this.toasts.length; i--; ) { const t = this.toasts[i]!; if (t.type === 'task' && t.name === n.name) this.toasts.splice(i, 1); }
+      this.since.set(n, this.clock); this.toasts.push(n); }
   }
   private drawLog(dt: number): void {
+    this.clock += dt;
     // (on glass there is no room for it to stay)
     const glass = this.input.device === 'touch'; this.log.classList.toggle('has', !glass && this.lines.length > 0); for (const l of [...this.lines]) { l.left -= dt; l.el.classList.toggle('old', l.left < 0); l.el.classList.toggle('goes', glass && l.left < 1); if (glass && l.left <= 0) { l.el.remove(); this.lines.splice(this.lines.indexOf(l), 1); } }
-    if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); return; } /* (in a fight nothing large but a new level: a place or a contract waits until it is over, the log has it at once) */ const at = this.fight?.fighting ? this.toasts.findIndex((t) => t.type === 'level') : 0, [n] = at < 0 ? [] : this.toasts.splice(at, 1); if (!n) return;
+    if (this.calm === 0) this.toastLeft = Math.min(this.toastLeft, 0); /* (one that stands there goes as somebody comes at him) */ if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); return; } /* (nothing large while somebody is after him, and for two seconds after: the log has it at once) */ if (this.calm < 2) return;
+    // (and what had to wait long is no news any more, but a new level)
+    let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
     const rows = n.type === 'level' ? [h('small', '', 'Level up'), h('strong', '', `Level ${n.level}`), ...n.gives.map((x) => h('span', '', `New: ${x}`))]
       : n.type === 'zone' ? [h('strong', '', n.name), ...(n.under ? [h('span', '', n.under)] : []), ...(n.levels ? [h('small', '', n.levels[0] === n.levels[1] ? `Level ${n.levels[0]}` : `Levels ${n.levels[0]} to ${n.levels[1]}`)] : [])]
         : n.type === 'found' ? [h('small', '', n.word), h('strong', '', n.name), ...(n.of ? [h('span', '', `${n.have ?? 0} of ${n.of} found`)] : [])]

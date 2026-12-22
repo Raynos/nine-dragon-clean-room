@@ -9,8 +9,10 @@ import { Mmo } from './state';
 /** the land under a mission's maps, where its own floor stands still and the world goes by: one file each, called after the mission */
 const grounds = import.meta.glob<{ default: () => Ground | Promise<Ground> }>('./grounds/*.ts');
 
+/** The one thing to do now, on a line of its own over the goal, for as long as a beat gives it: 'Pull the lever'. `at`: where, if `to` says nothing else */
+export interface Todo { text: string; at?: Vec | null }
 /** what a beat says of itself (pages/one/types.ts, Playing) */
-interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ readonly to?: Vec | null; /** where the next enemies come from, until they are there */ readonly comes?: Vec | null; use?(): { at: Vec } | null }
+interface Beat { readonly hands?: Now['hands']; /** where he has to go now */ readonly to?: Vec | null; /** where the next enemies come from, until they are there */ readonly comes?: Vec | null; readonly todo?: Todo | null; use?(): { at: Vec } | null }
 export interface MmoPage { readonly mmo: Mmo; readonly hud: Hud; draw(dt: number, game: Seen, beat: Beat | null, show: boolean): void; /** takes this screen out of the page for good; call it before the next `mmoPage` */ stop(): void }
 
 export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: HTMLElement; menu: () => void; still?: (on: boolean) => void }): MmoPage {
@@ -19,7 +21,7 @@ export function mmoPage(o: { input: Input; visit: Visit; mission: string; goal: 
     mmo, hud, stop: () => hud.stop(),
     draw(dt, game, beat, show) {
       // (in the open city what he can press here is no goal: it has a sign of its own)
-      hud.draw(dt, game, { show, hands: beat?.hands ?? 'all', to: beat?.to ?? (o.mission ? beat?.use?.()?.at : null) ?? null, comes: beat?.comes ?? null });
+      hud.draw(dt, game, { show, hands: beat?.hands ?? 'all', todo: beat?.todo?.text ?? null, to: beat?.to ?? beat?.todo?.at ?? (o.mission ? beat?.use?.()?.at : null) ?? null, comes: beat?.comes ?? null });
     },
   };
 }
