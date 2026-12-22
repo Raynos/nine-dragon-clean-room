@@ -455,7 +455,8 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 - With the spurs, `spur bridge 72` comes off its seat on the main tower. It is one of the six
   covered spans that have just got a concrete deck.
 
-An earlier 0 for the Drum is withdrawn. It was put down to a concrete deck on S -80 that no run
+The Drum's two zeros at 98% in this table were no real ones either, see "The Drum with the New
+Tower". An earlier 0 for the Drum is withdrawn. It was put down to a concrete deck on S -80 that no run
 had ever weighed: the test dropped the weight of every steel span. Now a run stops if a weight, a
 material or a cut in the drawing changes nothing in the test.
 
@@ -473,8 +474,8 @@ What was mended for this:
   arch between it and the rock is squeezed. Bridge E -130 of the main tower is flat too.
 - **Halls on bridges** come in lengths under 3 m. At 4 m they bent with the bridge and sheared.
 - **Homes inside the towers** are houses of their own now and stand on their floor. Cast to the
-  inside walls they were torn when those sank. Only in the Drum, with rooms 11 m deep, they
-  still span from wall to wall.
+  inside walls they were torn when those sank. The Drum's stand on their floor too, since that
+  floor has a third beam under it (see "The Drum with the New Tower").
 - **Covered flat bridges have a deck of 45 cm of concrete**, inside the paving as drawn. By hand,
   empty, storm from the side, held ends not counted, bearings 0.25 m in from the edge: in bare
   steel all six would tip (0.56 to 0.77 of what is needed, about the edge); with 40 cm they have
@@ -877,7 +878,8 @@ build it. Only the streets climb. Only at the 11 street doors does a joint lie a
 street. No joint is left open, no load is smaller and the outline is the same.
 
 The other towers had the same fault, smaller: a wall's joints lay at 26 m steps, the inside
-walls' at others. `RINGS` in `kit.py` names the towers that are poured in level rings by now.
+walls' at others. `RINGS` in `kit.py` names the towers that are poured in level rings by now: the
+main tower and the Drum.
 One is added when it has passed its test, and the others keep their old joints until then.
 
 Tried before and dropped, all at normal load in a storm: an open joint at the top step of
@@ -920,6 +922,21 @@ covered by rock. Nothing shows in the gorge.
 - The belt of beams at -166 crossed a joint in the inside walls and sheared on a
   strip 0.43 m high. It is now at -166.5.
 - The brackets under the ring are deeper (to -22) and wider (2.8 m).
+- **The homes had no seat.** The Drum's rooms are 11 m deep, and their floor lay on two beams
+  only, so it sagged. The homes were cast to the inside walls instead and hung there by their
+  sides, up to 210% of what the joint holds. Those joints broke in turn until all was just below
+  100%, and that read as "0 fall, 98%". **It was no real zero.** Now a third beam (`.mid`) runs
+  under the room floor, where the front home ends and the back one begins, and the homes stand
+  on the floor.
+- **The room floor is two lengths** with a joint on the middle beam, each on its own two
+  bearings and hinged on the middle one. In one length over three beams it bent over the
+  middle one (142%).
+- The street's edge beam (`.lip`) is cast to its own bracket and hinged on the next one. Held
+  fast on both, it bent when they sank by different amounts.
+- The narrow beam at the outer wall (`.ledge`) is 2.0 m wide in the Drum, 1.3 m elsewhere.
+- The Drum's walls are poured in level rings now, like the main tower's.
+- Tested so (`core.py` 30b28315, full typhoon, big blocks, each shaken five times): the Drum
+  with its roads 0 of 6,477, hardest 82%; with the New Tower 0 of 10,747, hardest 85%, one round.
 - The bridge at -28 was a stone arch. The Drum sinks 50 mm there and the cliff 2, and
   an arch cannot follow. It is now a flat steel span that slides at the Drum.
 
@@ -1057,9 +1074,12 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
   valley floor at -186 (`startstair.py`): x 11 to 21, z 82.8 to 94. On each storey it meets
   the doorway in the hall's wall at x 11, z 87.3 to 90.7.
 - **The main tower's walls are poured in level rings**, all joints at the same heights right
-  round (the other three towers follow, one by one). The names have changed:
+  round, and so are the Drum's (the other two follow, one by one). The names have changed:
   `lantern.<storey>.<bay>` is the last piece below the next street, those under it are
-  `.low0`, `.low1` and so on. Where a bridge lands, a joint lies at street height.
+  `.low0`, `.low1` and so on. Where a bridge lands, a joint lies at street height. The same
+  for `drum.<storey>.<bay>`.
+- **The Drum's room floors have a third beam** under them, 2.0 m wide and 4.0 m deep, in the
+  middle of the rooms' depth. The homes below already end under it, no headroom is lost.
 - **The landings of cross W, cross E, low W and low E** are 4.4 m thick instead of 2.6.
 - **The west and the east gate** are road tunnels now, elsewhere than before: see above.
 - **The supper hall** is new: dig nothing at x -80 to -55, z -45 to 12, y -246 to -197.
