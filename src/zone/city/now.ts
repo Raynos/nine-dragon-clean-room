@@ -4,8 +4,12 @@ import type { Ground } from '../grounds';
 import type { CityGround } from './stream';
 
 type Where = (at: Vec) => Ground | null;
-let city: CityGround | null = null, asks: Where | null = null;
+type Comes = (at: Vec) => Promise<void>;
+let city: CityGround | null = null, asks: Where | null = null, dresses: Comes | null = null;
 export const cityNow = (): CityGround | null => city;
-export const cityIs = (c: CityGround | null, where: Where | null = null): void => { city = c; asks = where; };
+/** `dressed`: the districts by a place are in, look and all */
+export const cityIs = (c: CityGround | null, where: Where | null = null, dressed: Comes | null = null): void => { city = c; asks = where; dresses = dressed; };
+/** Before he is put there under the cover: its floors and what stands on them. Else he sees bare ground for a second */
+export const comesTo: Comes = async (at) => { await city?.round(at); await dresses?.(at); };
 /** the ground of the district he is in, for Free.where; null between them, and where a district brings none */
 export const where: Where = (at) => asks?.(at) ?? null;

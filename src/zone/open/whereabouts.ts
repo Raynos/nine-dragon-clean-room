@@ -12,13 +12,14 @@ const EVERY = 1;
 export default {
   id: 'whereabouts', places: ['city'],
   async begin({ game, fight, visit, soon }) {
-    const { hero } = game, { phys } = fight, { came, nearest } = await import('../city/marks'), { cityNow } = await import('../city/now'), { CARDS } = await import('../city/district'), { Edge } = await import('../city/edge');
+    const { hero } = game, { phys } = fight, { came, nearest } = await import('../city/marks'), { cityNow, comesTo } = await import('../city/now'), { CARDS } = await import('../city/district'), { Edge } = await import('../city/edge');
     if (!came.byName && visit.spot.on === 'city') {
       const open = new Edge(CARDS), spot = { ...visit.spot, at: { ...visit.spot.at } }, floor = (p: Vec, r: number): Vec | null => (isOpenGround(phys, p.x, p.y, p.z) ? p : findOpenGround(phys, p.x, p.y, p.z, r));
       await cityNow()?.round(spot.at); phys.refreshQueries();
       const near = nearest(spot.at), back = comeBack(spot, { place: () => near.at, shape: () => now.city, floor: (p, r) => (open.inside(p) ? floor(p, r) : null), ride: () => null, start: near.at });
-      await cityNow()?.round(back.at); game.put({ at: back.at, facing: back.how === 'there' ? hero.facing : near.facing });
+      await comesTo(back.at); game.put({ at: back.at, facing: back.how === 'there' ? hero.facing : near.facing });
     }
+    /* (he came by a spot's name: he stands there already) */ else await comesTo({ ...hero.pos });
     came.byName = false; let t = 0;
     return { tick(dt) {
       if ((t += dt) < EVERY) return; t = 0; const p = hero.pos;

@@ -72,10 +72,12 @@ export class Dress {
     this.zone = on?.card.id ?? null; return on?.looks.zone ?? null;
   }
   private zone: string | null = null;
-  /** those near a spot, all in, before he is put there */
-  async round(at: Vec): Promise<void> { for (const c of this.cards) if (!this.all.has(c.id) && away(at, c.box) < NEAR) await this.comes(c, false); }
+  /** those near a spot, all in, before he is put there; one that is on its way already is waited for */
+  async round(at: Vec): Promise<void> { for (const c of this.cards) if (away(at, c.box) < NEAR) { await this.coming.get(c.id); if (!this.all.has(c.id)) await this.comes(c, false); } }
+  private readonly coming = new Map<string, Promise<void>>();
+  private comes(card: Card, slowly = true): Promise<void> { const p = this.brings(card, slowly).finally(() => { this.coming.delete(card.id); }); this.coming.set(card.id, p); return p; }
 
-  private async comes(card: Card, slowly = true): Promise<void> {
+  private async brings(card: Card, slowly: boolean): Promise<void> {
     this.all.set(card.id, 'comes'); this.busy = true;
     try {
       const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], group = await this.make(looks, slowly, own, moves), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
