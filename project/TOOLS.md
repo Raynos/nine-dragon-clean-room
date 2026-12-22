@@ -35,6 +35,9 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Free disk:** under 15 GB no pages, films or joins of the city get in, and the others pass them.
   Only a join put first by hand may still go in. Under 12 GB nobody gets in, nor while memory is
   being moved to the swap file.
+- **New films** wait until 18 GB are free. A film the lead, the checker or the judges need is allowed
+  down to 15 GB, if it takes 50 MB at most while being made and its maker first deletes as much of
+  their own.
 - **A red main goes first:** a single short test that mends it, 3 minutes and 3 GB at most, never in
   a quiet window. Ask the lead rows' helper, who checks that main is really red. Nobody else puts
   runs first, and each one is written down with its reason.
