@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:46:40.258116+00:00",
+  "updated": "2026-12-22T09:49:38.838857+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25069,10 +25069,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moonweft-moonvine-screen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture"
+      ]
     },
     {
       "id": "ultra-skycourt-horticulture.celadon-lotus-water-dish",
@@ -25454,10 +25457,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-grain-taiping-stock-sample-offcuts",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry"
+      ]
     },
     {
       "id": "ultra-willow-lane-carpentry.wall-holdfast-rack",
@@ -27239,10 +27245,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Credited CC0 standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kestrel-slate-alley-utility-case",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-service-alley-wear"
+      ]
     },
     {
       "id": "cc0-service-alley-wear.dustpan",
@@ -28073,10 +28082,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-kiln-08-soot-fired-brick-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels"
+      ]
     },
     {
       "id": "ultra-rainfilm-relief-panels.celadon-crazed-tile",
@@ -28470,10 +28482,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour-larkspur-pearwood-tray-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour"
+      ]
     },
     {
       "id": "ultra-heron-steps-entry.willow-iron-bracket",
@@ -29243,10 +29258,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "shader effect",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "scope": "Remastered standalone runtime effect, prior source preserved; native rendered replay and controls; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-mote-shaft-illuminated-dust-v2",
       "preview": null,
-      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx"
+      ]
     },
     {
       "id": "ultra-cassia-house-joinery.rain-thread-teak-louver",
@@ -30497,6 +30515,117 @@
     }
   ],
   "packs": [
+    {
+      "name": "Larkspur • Willow Hour pearwood grooming tray",
+      "desc": "P0 Taiping Ward vanity tray: sculpted walnut and quarter-sawn pearwood, genuine recessed seat and brass rim, 40 separate comb teeth, individually planted tampico and flower pins. Three native-verified LODs preserve the exact original fit alongside same-pack archived vanity context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour-larkspur-pearwood-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-hour-larkspur-pearwood-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-hour-larkspur-pearwood-tray-v2-2.webp",
+        "previews/ultra-willow-hour-larkspur-pearwood-tray-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Mote Shaft illuminated dust",
+      "desc": "540 individually seeded 3D motes drift and fade along a lantern shaft, rendered as one local point draw and tested from two angles. Native disabled and repeated-time controls. One editable visual effect, zero GLB models and no extra scene passes. Not gameplay or a device performance claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-mote-shaft-illuminated-dust-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 1,
+      "preview": "previews/ultra-rainworks-mote-shaft-illuminated-dust-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-mote-shaft-illuminated-dust-v2-2.webp",
+        "previews/ultra-rainworks-mote-shaft-illuminated-dust-v2-3.webp",
+        "previews/ultra-rainworks-mote-shaft-illuminated-dust-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Kestrel Slate 2704 | Decommissioned Utility Case",
+      "desc": "A sealed service-alley utility case with slate enamel, inert latch hardware, original unit number and six real vent bays. Three validated LODs and a same-camera comparison to the exact archived Utility Box 02 (James Ray Cock / Poly Haven, CC0-1.0). Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kestrel-slate-alley-utility-case",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/kestrel-slate-alley-utility-case-1.webp",
+      "morePreviews": [
+        "previews/kestrel-slate-alley-utility-case-2.webp",
+        "previews/kestrel-slate-alley-utility-case-3.webp",
+        "previews/kestrel-slate-alley-utility-case-4.webp",
+        "previews/kestrel-slate-alley-utility-case-5.webp",
+        "previews/kestrel-slate-alley-utility-case-6.webp",
+        "previews/kestrel-slate-alley-utility-case-7.webp",
+        "previews/kestrel-slate-alley-utility-case-8.webp",
+        "previews/kestrel-slate-alley-utility-case-9.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Moonweft 06 moonvine bamboo screen",
+      "desc": "Exact-envelope remaster of the Skycourt Moonvine screen: twelve hollow-ended bamboo culms, fully seated laced braces and eight hanging lilac/cream flower sprays. Lean runtime: unchanged 72,590-triangle near, 34,522 mid and 15,008 far. Genuine foliage and open bays remain modeled; includes a dedicated far WebGL capture, editable art source, and matched native original, without stage scenery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moonweft-moonvine-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-2.webp",
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-3.webp",
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-4.webp",
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-5.webp",
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-6.webp",
+        "previews/ultra-cloud-terrace-moonweft-moonvine-screen-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Willow Grain No. 14 profiled timber offcuts",
+      "desc": "Legacy P0 original-fit carpentry sample display: individually cut seasoned timber courses separated by independent stickers, with three authored milled samples (honey ogee, open celadon dovetail channel, cypress bead). Three verified geometric LODs, deterministic source and exact donor comparison in a staged shop context. Standalone dressing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-grain-taiping-stock-sample-offcuts",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-willow-grain-taiping-stock-sample-offcuts-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-grain-taiping-stock-sample-offcuts-2.webp",
+        "previews/ultra-willow-grain-taiping-stock-sample-offcuts-3.webp",
+        "previews/ultra-willow-grain-taiping-stock-sample-offcuts-4.webp",
+        "previews/ultra-willow-grain-taiping-stock-sample-offcuts-5.webp",
+        "previews/ultra-willow-grain-taiping-stock-sample-offcuts-6.webp"
+      ]
+    },
+    {
+      "name": "Kiln 08 Soot-Fired Brick Strip · Furnace Ward",
+      "desc": "Eight physical courses of staggered, soot-fired clay with irregular beveled bricks, mottled kiln colour and genuinely recessed mortar. Three metric tiers retain a 1.60×0.56m repeating envelope and wall datum. Actual six-panel native alley staging and matched byte-exact historical comparison. Standalone masonry art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-kiln-08-soot-fired-brick-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-2.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-3.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-4.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-5.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-6.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-7.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-8.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-9.webp",
+        "previews/ultra-furnace-ward-kiln-08-soot-fired-brick-v2-10.webp"
+      ]
+    },
     {
       "name": "Rain Works • Lantern Fall wall runnel",
       "desc": "Animated wall runoff with four gradually branching channels, a narrow damp band and independent moving highlights. Controlled enabled/disabled capture and same-time replay; a local GLSL effect with no new GLBs or offscreen scene-render pass. Not gameplay.",

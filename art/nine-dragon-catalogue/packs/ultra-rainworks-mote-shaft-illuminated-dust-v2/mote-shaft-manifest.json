@@ -1,0 +1,12 @@
+{
+  "exactTarget": "ultra-rainworks-vfx.illuminated-dust",
+  "originalArchive": {
+    "commit": "2b9ecfd6395555848d4605e9db56dd1ff8f4d0a1",
+    "path": "art/nine-dragon-catalogue/packs/ultra-rainworks-vfx/rainworks-effects-source.zip",
+    "gitBlob": "2ea8e8d2f6c3095d602b975d2e0841b126291eca"
+  },
+  "actualGLBCount": 0,
+  "runtimeFXCount": 1,
+  "extraScenePasses": 0,
+  "proofParticleCount": 540
+}
