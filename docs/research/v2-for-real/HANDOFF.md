@@ -18,9 +18,10 @@ says otherwise; Epic's stays in reserve for Zhen. The files are in `nine-dragon-
 a folder beside this repository: `free-head/` may be cleaned and used here, `epic/` may
 never be committed.
 
-**Lanes 2 and 3, the city and the story, are handed over (02:30)** to the planning lead.
-Nobody else is working on them. The build lead does not start those rows until the planning
-lead says here that they are finished.
+**Lanes 2 and 3, the city and the story, are handed over (02:30)** to the planning lead,
+who has had four helpers on them since 22 December: skeleton, upper city, under city and
+missions. The build lead does not start those rows until the planning lead says here that
+they are finished.
 
 ## Read in this order
 
