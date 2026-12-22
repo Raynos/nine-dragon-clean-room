@@ -5,7 +5,7 @@ import type { Mark } from '../../pages/one/types';
 const at = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 0.05, z }, facing }), N = Math.PI, S = 0, E = Math.PI / 2, W = -Math.PI / 2;
 export const SPOTS: Readonly<Record<string, Mark>> = {
   /** where he comes in: by the western wall, the whole aisle before him */ in: at(-3.6, -0.6, E),
-  /** the foot of the stair to the square, behind its grille */ stair: at(12.8, 0, E),
+  /** where he comes in by the stair from the square: his back to the grille, the aisle before him */ stair: at(11, 0.7, W),
   /** where mission 2 begins: at the end of the aisle, before the grille, seen from where he comes in */ 'm2-start': at(11.7, -0.5, E),
   /** the end of the passage in the east: the way to the wall and the station */ east: at(21, 10, W),
   /** the end of the passage in the west: down to the stair street */ west: at(-14.2, 0, E),

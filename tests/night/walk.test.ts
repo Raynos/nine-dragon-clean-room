@@ -6,6 +6,7 @@ import { free } from '../../src/night/open';
 import { WAYS } from '../../src/night/people';
 import { SPOTS } from '../../src/night/spots';
 import { Walker } from '../../src/night/walk';
+import { leads } from '../../src/zone/open/ways';
 
 /** what stands on the floor, as boxes: middle and half sizes */
 const THINGS = [
@@ -20,6 +21,15 @@ describe('the people who go through the night market', () => {
   it('has a spot for each thing that is hidden here, and for each view', () => { const { finds } = free.ground; for (const { id } of finds!.hidden) expect(SPOTS[`find ${id}`], id).toBeDefined(); for (const { id } of finds!.views) expect(SPOTS[`view ${id}`], id).toBeDefined(); });
   it('has no way that leads through a stall, a pillar or a wall', () => {
     const faults: string[] = []; for (const [i, { stops, ring }] of WAYS.entries()) for (let k = 0; k < stops.length - (ring ? 0 : 1); k++) { const a = stops[k], b = stops[(k + 1) % stops.length]; for (let t = 0; t <= 1; t += 0.02) { const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, hit = inside(x, z, 0.15) ?? (hall(x, z) ? null : 'wall'); if (hit) { faults.push(`way ${i}, leg ${k}: ${hit} at ${x.toFixed(1)} ${z.toFixed(1)}`); break; } } }
+    expect(faults).toEqual([]);
+  });
+  it('leads up to the square once that is open, and not before; to a place of its own always', () => {
+    const way = free.ground.ways!.find((w) => w.id === 'to-square')!; expect(leads(way, [{ id: way.spot!.split('/')[0], open: true }])).toBe(true); expect(leads(way, [{ id: way.spot!.split('/')[0] }])).toBe(false); expect(leads(way, [])).toBe(false);
+    expect(leads({ spot: 'red-door' }, [])).toBe(true); expect(leads({}, [])).toBe(true);
+  });
+  it('leaves the way to the errand free, for him and for the lens behind him', () => {
+    const { x, z } = SPOTS.errand.at, near = (a: number, b: number): boolean => Math.abs(a - x) < 0.8 && b < z && b > z - 2.5, faults: string[] = [];
+    for (const [i, { stops }] of WAYS.entries()) for (let k = 0; k < stops.length - 1; k++) for (let t = 0; t <= 1; t += 0.02) if (near(stops[k][0] + (stops[k + 1][0] - stops[k][0]) * t, stops[k][1] + (stops[k + 1][1] - stops[k][1]) * t)) { faults.push(`${i}.${k}`); break; }
     expect(faults).toEqual([]);
   });
   it('lets them all come round in five minutes, past each other and past him in the aisle', () => {

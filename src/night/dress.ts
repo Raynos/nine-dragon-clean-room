@@ -2,6 +2,9 @@
 // passages with their shops, and one gap in the northern row from which one looks out over the gorge. Only the stall he fell through is still a heap.
 import { passages } from './passages';
 import { stairHouse } from './stair-house';
+import { wayUp } from './way-up';
+import card from '../../districts/night-market/place.json';
+import { leads, type WayOut } from '../zone/open/ways';
 import * as THREE from 'three/webgpu';
 import type { Solid } from '../core/place';
 import { HALL } from '../kit/wreck-hall';
@@ -66,6 +69,8 @@ const BOARDS: readonly { name: PrintName; at: V3; turn: number; big?: number }[]
 export const HERE = [...STANDS.filter((q) => !(q.name === 'stool' && q.at[0] === 9.75) && !(q.name === 'folding-chair' && q.at[0] === 5.1)), { name: 'stool', at: [3.2, 0, 6.42], turn: 10, paint: 'green' } as (typeof STANDS)[number]].map((q) => (q.name === 'noodle-cart' || q.name === 'soup-boiler' ? { ...q, at: [q.at[0], q.at[1], q.at[2] - 0.65] as const } : q));
 const box = (x: number, z: number, hx: number, high: number, hz: number, y = 0): Solid => ({ tone: 'wall', x, y: y + high / 2, z, hx, hy: high / 2, hz });
 
+/** the way to the square, of those in the place's data */
+const UP = (card.ways as readonly WayOut[]).find((w) => w.id === card.up.way);
 /** The great pillars, as high as a hand reaches: bills over bills, a cable down to its box, and a lamp on an arm */
 function pillars(s: Shape): void {
   for (const [i, [x, z]] of PILLARS.slice(0, 2).entries()) for (const turn of [0, 90, 180, 270]) { const r = dice(40 + i * 10 + turn); s.at([x, 0, z], turn, () => {
@@ -85,7 +90,9 @@ export async function dressed(city = false): Promise<NightMarket> {
   }
   // the stalls are whole again, but for the heap; two are gone altogether
   for (const [i, q] of HALL.stalls.entries()) { const n = i + 1; if (n === GAP || n === TRADER) { states.add(`stall ${n}`, 'gone', () => {}); states.show(`stall ${n}`, 'gone'); if (n === GAP) continue; } else states.show(`stall ${n}`, n === HEAP ? 'broken' : 'whole'); ground.solids.push(box(q.at.x, q.at.z, q.hx, n === HEAP ? 0.6 : 1, q.hz)); }
-  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); m.grille(!city, true); if (city) stairHouse(s);
+  states.show('roof west', 'up', true); states.show('roof east', 'up', true); states.show('tank', 'whole'); if (city) stairHouse(s);
+  // The stair to the square: once that is open the grille is up, with its sign and light, and he may go as far as its first steps. Until then it is shut, for him and for the lens
+  const up = !city && UP && leads(UP) ? UP : null; m.grille(!city && !up, true); if (!city) ground.solids.push(up ? box(17.75, 0, 0.1, 4.6, 3.3) : box(14.35, 0, 0.06, 4.6, 1.75));
   // the trader's table: its back is on the south side
   const { at: his } = HALL.stalls[TRADER - 1], back = his.z + TABLE.deep / 2; put('stall', his.x, back, 180, { seed: 96, wide: TABLE.wide, out: TABLE.deep + 0.1, bare: true });
   // the corner to play in: a wire over the table; and lamps on brackets along the walk, for whoever goes there
@@ -94,12 +101,11 @@ export async function dressed(city = false): Promise<NightMarket> {
   // (the lamp by the western passage burns the white tiles beside it out, seen from this darker side)
   for (const [i, l] of lamps.entries()) if (Math.hypot(l.at[0] + 3.5, l.at[2] - 10.6) < 0.3) lamps[i] = { ...l, power: l.power * 0.35 };
   for (const [x, z, t] of [[13.55, 12.4, 90]] as const) put('crates', x, z, t);
-  passages(b); pillars(s);
+  passages(b); pillars(s); const sign = up && wayUp(s, up.name, card.up.zh);
   (look.shapes as Record<string, typeof s>).peace = s; m.lamps.push(...s.lamps, ...GLOWS);
 
-  // Where the lens may not go: between the cloths on their line in the lane, under the two striped roofs, behind the noodle sign on the pillar and what hangs over the cakes, and through the grille
-  m.lens.push(box(4.5, 9.2, 1.9, 2, 0.1, 1.1), box(12.6, 5, 1.35, 1.1, 1.9, 2.2), box(-3.6, 5, 1.35, 1.1, 1.9, 2.2), box(5.92, 5, 0.8, 2.25, 0.18, 3.25), box(7.87, 5.97, 1.2, 0.27, 0.3, 2.43), box(7.7, 6.03, 0.7, 0.6, 0.28, 3.6));
-  if (!city) m.lens.push(Object.assign(box(14.35, 0, 0.06, 4.6, 1.75), { fixed: true }));
+  // Where the lens may not go: between the cloths on their line in the lane, under the two striped roofs, behind the noodle sign on the pillar and what hangs over the cakes
+  m.lens.push(box(4.5, 9.2, 1.9, 2, 0.1, 1.1), box(12.45, 5, 1.5, 1.7, 2, 1.7), box(-3.45, 5, 1.5, 1.7, 2, 1.7), box(5.92, 5, 0.8, 2.25, 0.18, 3.25), box(7.87, 5.97, 1.2, 0.27, 0.3, 2.43), box(7.7, 6.03, 0.7, 0.6, 0.28, 3.6));
 
   const lane = await openLane(), g = new Green();
   for (const { name, at, turn, paint, solid } of THINGS) { g.at(at, turn, () => lane.put(g, name, { near: 1, ...(paint ? { paint } : {}) })); if (solid) ground.solids.push({ ...box(at[0], at[2], solid[0], solid[1], solid[2], at[1]) }); }
@@ -111,6 +117,6 @@ export async function dressed(city = false): Promise<NightMarket> {
   const prints = [...m.prints, ...backs, ...BOARDS.map(({ name, at, turn, big = 1 }) => ({ name, at: new THREE.Matrix4().makeRotationY(turn * RAD).scale(new THREE.Vector3(big, big, big)).setPosition(...at) }))];
   const power = uniform(1), [signs, props] = await Promise.all([printed(prints, power), marketProps(HERE, LAID)]); states.takes(props.kept);
   ground.solids.push(...props.solids.map(({ yaw, ...q }): Solid => ({ tone: 'wall', ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))); solids.push(...props.solids);
-  const things: THREE.Object3D[] = [signs, props.mesh, lane.mesh(g), night.mesh(n), wares.mesh];
+  const things: THREE.Object3D[] = [...(sign ? [sign] : []), signs, props.mesh, lane.mesh(g), night.mesh(n), wares.mesh];
   return Object.assign(m, { things, draw(_dt: number, light: { readonly lit?: number }) { power.value = light.lit ?? 1; } });
 }

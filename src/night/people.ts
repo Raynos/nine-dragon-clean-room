@@ -24,8 +24,8 @@ const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', '
 const STAND = [...MARKET.filter((p) => !p.leaves && !(p.holds && p.x > 12) && !(p.x > 9.5 && p.x < 10.5 && p.z > 4)), { x: -3.5, z: 3.3, face: N },
   // she ladles the noodles out, behind her cart. (Where the mother and her child stood in mission 1, he stands and eats)
   { x: 9.35, z: 6.5, face: N },
-  // behind the southern stalls, and who buys there
-  { x: 0.1, z: 3.25, face: N, holds: true }, { x: 3, z: 3.25, face: N, holds: true }, { x: 10.4, z: 3.2, face: N, holds: true }, { x: 2.5, z: 1.4, face: S }, { x: 12.8, z: 1.35, face: S },
+  // behind the southern stalls, and who buys there. (North of the errand's stool, SPOTS.errand, nobody stands or goes: he comes from there, and the lens after him)
+  { x: 0.1, z: 3.25, face: N, holds: true }, { x: 1.95, z: 3.25, face: N, holds: true }, { x: 10.4, z: 3.2, face: N, holds: true }, { x: 2.5, z: 1.4, face: S }, { x: 12.8, z: 1.35, face: S },
   // before the goldfish, the kites, the masks and the shadow play
   { x: -9.3, z: 9.5, face: N, child: true }, { x: -10.4, z: -0.35, face: N }, { x: 17.6, z: 9.2, face: N }, { x: 18.6, z: 10.75, face: S },
 ];
@@ -33,10 +33,10 @@ const STAND = [...MARKET.filter((p) => !p.leaves && !(p.holds && p.x > 12) && !(
 export const WAYS: readonly (Way & { holds?: readonly Thing[] })[] = [
   { stops: [[-14.6, 0.5, 5, W], [-5.6, 0.4], [-3.4, -1.9, 5, N], [5.1, -1.7], [9.2, -2.3, 7, N]], rests: 'fold' },
   { stops: [[9.3, 1.1, 6, S], [7.2, 0.7], [6.1, 3.2], [7.5, 4.4, 8, S], [9.3, 3.7], [13.2, 4], [13.3, 8.6], [15.6, 10], [21.4, 10, 6, E]], rests: 'hip' },
-  { stops: [[-12.6, 10.4, 5, W], [-5.4, 10.3], [-3.6, 8.6], [-3.4, 4.3], [0.2, 4.6, 8, S], [2.6, 4.2], [5.9, 3.4], [6.2, 0.6], [1.2, 0.2, 5, S]], rests: 'behind' },
+  { stops: [[-12.6, 10.4, 5, W], [-5.4, 10.3], [-3.6, 8.6], [-3.4, 4.3], [0.2, 4.6, 8, S], [-1.75, 4], [-1.75, 0.6], [1.2, 0.2, 5, S]], rests: 'behind' },
   { stops: [[-13.8, 0.6, 4, W], [-5.4, 0.6], [4.4, -0.3], [8.4, 0.4, 5, E]], holds: ['pack'], pace: 1.2, rests: 'strap' },
   { stops: [[21, 9.9, 5, E], [15.8, 9.9], [13.25, 8.4], [13.1, 4], [10.9, 3.6], [6.3, 2.9], [5.9, -0.9], [2.9, -2.3, 7, N], [-2.6, -2.2, 5, N]], holds: ['bag'], rests: 'bag' },
-  { stops: [[1.6, 0.6, 6, S], [6, 0.7], [6.3, 3.4], [3, 4], [-1.8, 4.1], [-1.75, 0.6]], ring: true, rests: 'phone', holds: ['phone'], pace: 0.9 },
+  { stops: [[-1.8, 3.8, 6, S], [-1.75, 0.6], [1.6, 0.6, 6, S], [6, 0.7], [6.3, 3, 5, S]], rests: 'phone', holds: ['phone'], pace: 0.9 },
   { stops: [[-12.2, 10.4, 6, W], [-5.6, 10.3], [-3.8, 9], [-3.4, 4.3], [-1.8, 3.8], [-1.75, 0.6], [-1.8, -1.6, 6, N], [6.3, -1.9, 6, N]], rests: 'pockets' },
 ];
 /** who sits and eats, on the stools before the dumplings (look/catalogue/market-props.ts, STANDS); and who eats standing */
