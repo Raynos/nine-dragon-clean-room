@@ -48,7 +48,7 @@ class Climb implements Extra {
   carried(dt: number): HeroState | null {
     const { game: { hero, him }, yun, pair } = this; if (pair.yun) return null; const feet = (this.game as Game & { feet: Vec }).feet, wind = { x: 0.6, y: hero.grounded ? 0 : -hero.vel.y * 0.4, z: 0.3 };
     yun.update(dt, { ...bodyState(hero, feet, { wind }), load: hero.pose }); lendHat(him, yun); this.reach += ((hero.zip || (hero.hook && hero.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
-    this.state = null; seat(this.rider, yun, 'onBack', hero.facing, dt, this.reach, wind); return this.state;
+    this.state = null; seat(this.rider, yun, 'onBack', hero.facing, dt, this.reach, wind); return this.state && Object.assign(this.state as HeroState, { action: null, clip: null, blow: null });
   }
   /** he gets up from her back where he stands */
   stop(): void { lendHat(this.game.him, null); this.game.scene.remove(this.yun.group, this.group); }

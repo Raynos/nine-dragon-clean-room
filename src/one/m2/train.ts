@@ -30,12 +30,13 @@ import { FoeBody, HeroBody } from '../../yard/bodies';
 import { Contact } from '../../yard/contact';
 import { SteelBlur } from '../../yard/effects';
 import { RAIL_KING } from './folk';
+import { head } from './heads';
 
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 const NO_LIGHT = { dusk() {}, blackout() {}, back() {}, reset() {} };
 
 export class TrainGame implements PlayedGame {
-  readonly id = 'roof'; readonly scene = new THREE.Scene(); readonly light = NO_LIGHT; readonly deck = null; readonly marks: Readonly<Record<string, Mark>> = {}; readonly extras: Game['extras'] = new Set(); armed = true;
+  readonly id = 'roof'; readonly scene = new THREE.Scene(); readonly light = NO_LIGHT; readonly deck = null; readonly ways = null; moves: Game['moves'] = null; aboard: Game['aboard'] = null; readonly marks: Readonly<Record<string, Mark>> = {}; readonly extras: Game['extras'] = new Set(); armed = true;
   readonly fight: Run['fight']; readonly hero: Carrier; readonly cam: SpringCamera; readonly rides: Run['rides']; readonly kit: Kit; readonly him: HeroBody['body'];
   /** the talk at the end of the line: the King is on one knee and nobody fights */ quiet = false;
   private readonly lensOf: RoofLens; private readonly now = new Into(); private readonly body: HeroBody; private readonly people = new Map<Foe, FoeBody>(); private readonly dips = new Map<Foe, number>();
@@ -67,6 +68,11 @@ export class TrainGame implements PlayedGame {
   talk(id: string): Playing { return this.host.told.talk(id); }
   cue(name: string): void { this.host.told.cue(name); }
   sound(id: string, at?: Vec): void { this.host.told.sound(id, at); }
+  mark(name: string, option: string): boolean { return this.host.told.story.mark(name, option); }
+  chose(name: string): string | null { return this.host.told.story.chose(name); }
+  count(line: string): number | null { return this.host.told.story.count(line); }
+  click(line: string, by?: number): number { return this.host.told.story.click(line, by); }
+  enter(scene: string | null): void { this.host.told.story.enter(scene); }
   show(): boolean { return false; }
   wears(): void {}
   put(): void { this.behind(); }
@@ -155,7 +161,7 @@ export class TrainGame implements PlayedGame {
       dips.set(f, damp(dips.get(f) ?? 0, low, 12, dt)); const k = dips.get(f)!; if (k > 0.02 && !f.yielded) to.contact = { weight: k, bow: 1.15 * k, lean: 0.6 };
       if (f.yielded) { to.mode = 'down'; to.down = { t: Math.min(f.stT, 0.9), up: Infinity, knee: true }; to.action = null; } own(dt, to);
     };
-    this.scene.add(b.body.group); return b;
+    if (king) void head(b.body, 'rail-king'); this.scene.add(b.body.group); return b;
   }
   /** three metres of rail. It drags where it will come from, and that is where the sparks are */
   private blade(dt: number): void {

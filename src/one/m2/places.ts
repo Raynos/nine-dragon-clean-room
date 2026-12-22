@@ -64,7 +64,8 @@ export const clock = { t: 0 };
 const SIGNS: readonly Sign[] = [
   ...[-9, -3, 3, 9].flatMap((x): Sign[] => [{ name: 'poster', at: [x, 1.9, 7.38], turn: 180, size: [0.78, 1.17] }, { name: 'poster', at: [x + 0.42, 1.9, 7.8], turn: 90, size: [0.78, 1.17] }, { name: 'poster', at: [x - 0.42, 1.9, 7.8], turn: -90, size: [0.78, 1.17] }]),
   ...[-11, -8, -3, 2, 4, 9.5].map((x): Sign => ({ name: 'poster', at: [x, 2, 11.98], turn: 180, size: [0.8, 1.2] })), { name: 'poster', at: [12.98, 1.9, 4.4], turn: -90, size: [0.8, 1.2] },
-  { name: 'station', at: [-1, 3.2, 11.97], turn: 180, size: [2, 0.5] }, { name: 'station', at: [12.97, 3.2, 6], turn: -90, size: [2, 0.5] }, { name: 'board', at: [2, 3.4, 7.36], turn: 180, size: [1.5, 1] }, { name: 'platform-2', at: [9, 3.1, 7.37], turn: 180, size: [0.5, 0.5] }, { name: 'soup', at: [6.2, 2.4, 11.97], turn: 180, size: [0.6, 0.45] },
+  { name: 'station', at: [-1, 3.2, 11.97], turn: 180, size: [2, 0.5] }, { name: 'station', at: [12.97, 3.2, 6], turn: -90, size: [2, 0.5] }, { name: 'departures', at: [2, 3.4, 7.36], turn: 180, size: [1.5, 1] }, { name: 'platform', at: [9, 3.1, 7.37], turn: 180, size: [0.5, 0.5] }, { name: 'soup', at: [6.2, 2.4, 11.97], turn: 180, size: [0.6, 0.4] },
+  ...[-9, 9].map((x): Sign => ({ name: 'line', at: [x, 1.7, 1.18], turn: 180, size: [0.6, 0.3] })), ...[-9, 9].map((x): Sign => ({ name: 'line', at: [x, 1.7, 2.02], turn: 0, size: [0.6, 0.3] })),
 ];
 export const station: BuildPlace = async () => {
   const LACQUER: Paint = { scan: 'plaster-pink', tint: [0.95, 0.4, 0.34], grime: 0.7 }, POST: Paint = { scan: 'wood-dark', tint: [1.5, 0.5, 0.4], grime: 0.6 }, PAVE: Paint = { scan: 'paving-granite', grime: 0.6, wet: 0.35 }, STONE: Paint = { scan: 'rock-dark', grime: 0.8, wet: 0.5 }, HIGH = 7.2;
@@ -106,9 +107,9 @@ export const GAP = 7;
 export const NINE_IN = { hx: 1.62, hz: 8.9, high: 2.55, /** where the brown bag's rack is */ rack: { x: -1.2, z: 6.2 } };
 /** the bag on its rack is open, and what was in it lies before it */
 export const opened = { on: false };
-export const nine: BuildPlace = () => {
+export const nine: BuildPlace = async () => {
   const { hx, hz, high, rack } = NINE_IN, GREEN: Paint = { scan: 'metal-green', grime: 0.7 }, BOARD: Paint = { scan: 'wood-planks', tint: [0.75, 0.6, 0.45], grime: 0.8 }, WOOD: Paint = { scan: 'wood-dark', grime: 0.7 };
-  const wide = hx + 0.12, solids = [block(-wide, wide, -0.4, 0, -hz - 0.2, hz + 0.2, 'floor'), block(-wide, wide, high, high + 0.2, -hz - 0.2, hz + 0.2), block(-wide, -hx, 0, high, -hz, hz), block(hx, wide, 0, high, -hz, hz), block(-wide, wide, 0, high, -hz - 0.2, -hz), block(-wide, wide, 0, high, hz, hz + 0.2)], shelves: Solid[] = [];
+  const wide = hx + 0.12, solids = [block(-wide, wide, -0.4, 0, -hz - 0.2, hz + 0.2, 'floor'), block(-wide, wide, high, high + 0.2, -hz - 0.2, hz + 0.2), block(-wide, -hx, 0, high, -hz, hz), block(hx, wide, 0, high, -hz, hz), block(-wide, wide, 0, high, -hz - 0.2, -hz), block(-wide, wide, 0, high, hz, hz + 0.2)], shelves: Solid[] = [], labels: Sign[] = [];
   const s = new Shape(); s.box(lo(solids[0]), hi(solids[0]), BOARD); s.box(lo(solids[1]), hi(solids[1]), { scan: 'metal-sheet', tint: [0.8, 0.75, 0.62], grime: 0.8 });
   // the sides: boards to the waist, windows with posts between them, and a row of shelves on each
   for (const k of [-1, 1]) {
@@ -120,7 +121,7 @@ export const nine: BuildPlace = () => {
   // racks: on the left all the way, on the right with room before the ladder
   const rackAt = (x: number, z0: number, z1: number): void => { const d = 0.44, [x0, x1] = x < 0 ? [-hx, -hx + d] : [hx - d, hx]; shelves.push(block(x0, x1, 0, 1.95, z0, z1)); for (const y of [0.12, 0.85, 1.5]) s.box([x0, y, z0], [x1, y + 0.04, z1], WOOD); for (const z of [z0, (z0 + z1) / 2, z1]) s.box([x < 0 ? x1 - 0.05 : x0, 0, z - 0.03], [x < 0 ? x1 : x0 + 0.05, 1.95, z + 0.03], WOOD);
     for (let z = z0 + 0.32, i = 0; z < z1 - 0.2; z += 0.58, i++) for (const y of [0.16, 0.89, 1.54]) { const n = dice(z * 7 + x, y * 3); if (n < 0.16 || (Math.abs(z - rack.z) < 0.5 && y > 0.8 && y < 1 && x < 0)) continue; const w = 0.12 + n * 0.07, h = 0.2 + dice(n, i) * 0.26, c = [[0.34, 0.2, 0.12], [0.16, 0.2, 0.26], [0.42, 0.36, 0.26], [0.3, 0.1, 0.09], [0.14, 0.24, 0.2]][Math.floor(n * 50) % 5] as unknown as V3; const m = (x0 + x1) / 2;
-      if (n > 0.8) s.at([m, y, z], 0, () => carton(s, { seed: Math.floor(n * 900), size: [0.36, 0.3, 0.4], shut: true })); else { s.box([m - 0.17, y, z - w * 1.3], [m + 0.17, y + h, z + w * 1.3], { scan: 'plain', tint: c, wet: 0.25, grime: 0.7 }, { bevel: 0.025 }); s.box([m + (x < 0 ? 0.16 : -0.2), y + h * 0.7, z - 0.06], [m + (x < 0 ? 0.2 : -0.16), y + h * 0.78, z + 0.06], { scan: 'plain', tint: [0.5, 0.4, 0.2], metal: 0.7, wet: 0.5 }); } } };
+      if (n > 0.8) s.at([m, y, z], 0, () => carton(s, { seed: Math.floor(n * 900), size: [0.36, 0.3, 0.4], shut: true })); else { s.box([m - 0.17, y, z - w * 1.3], [m + 0.17, y + h, z + w * 1.3], { scan: 'plain', tint: c, wet: 0.25, grime: 0.7 }, { bevel: 0.025 }); s.box([m + (x < 0 ? 0.16 : -0.2), y + h * 0.7, z - 0.06], [m + (x < 0 ? 0.2 : -0.16), y + h * 0.78, z + 0.06], { scan: 'plain', tint: [0.5, 0.4, 0.2], metal: 0.7, wet: 0.5 }); if (i % 2 === 0 && h > 0.26) labels.push({ name: 'label', at: [m + (x < 0 ? 0.205 : -0.205), y + h * 0.7 - 0.045, z + 0.02], turn: x < 0 ? 90 : -90, size: [0.12, 0.06] }); } } };
   for (const z of [-7.9, -4.6, -1.3, 2, 5.3]) rackAt(-1, z, z + 2.9); for (const z of [-7.9, -4.6, -1.3, 2]) rackAt(1, z, z + 2.9);
   for (const x of [hx - 0.62, hx - 0.14]) s.tube([[x, 0, 7.6], [x, high, 7.6]], 0.03, IRON, 8); for (let y = 0.3; y < high; y += 0.32) s.tube([[hx - 0.62, y, 7.6], [hx - 0.14, y, 7.6]], 0.02, IRON, 6);
   for (const z of [-6.6, -2.2, 2.2, 6.6]) { s.box([-0.12, high - 0.1, z - 0.3], [0.12, high, z + 0.3], { scan: 'plain', tint: [1, 0.78, 0.5], glow: 0.9 }); s.lamp({ at: [0, high - 0.2, z], colour: [1, 0.76, 0.48], power: 9, reach: 7, kind: 'lamp' }); }
@@ -132,8 +133,9 @@ export const nine: BuildPlace = () => {
   things.tube([[0, 0.02, 0.62], [0, 0.14, 0.62]], 0.075, STEEL, 16, true); things.tube([[0, 0.15, 0.55], [0, 0.23, 0.62], [0, 0.15, 0.69]], 0.008, STEEL, 6); things.box([-0.06, 0.06, -0.42], [0.08, 0.075, -0.36], STEEL);
   // the tunnel's lamps, going by outside
   const by = new Shape(); by.box([-0.05, 0, -0.5], [0.05, 0.16, 0.5], { scan: 'plain', tint: [1, 0.66, 0.34], glow: 1 }); const rock = new Shape(); rock.box([-3.2, -1, -14], [-2.6, 4, 14], { scan: 'rock-dark', grime: 1 }); rock.box([2.6, -1, -14], [3.2, 4, 14], { scan: 'rock-dark', grime: 1 });
-  const all = [...solids, ...shelves];
+  const all = [...solids, ...shelves], lost = await signs([...labels, ...[-hz + 0.04, hz - 0.04].map((z): Sign => ({ name: 'lost', at: [0, 1.62, z], turn: z < 0 ? 0 : 180, size: [0.7, 0.46] }))]);
   return {
+    things: lost,
     look: { shapes: { car: s, rock }, movers: [{ shape: bag, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, 0.89, rack.z); } }, { shape: things, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, opened.on ? 0.89 : -9, rack.z); } }, ...[-1, 1].map((k) => ({ shape: by, at: (t: number, m: THREE.Matrix4) => { m.makeTranslation(k * 2.5, 1.7, 13 - ((t * TRAIN.pace + k * 5) % 26)); } }))] },
     ground: { solids: all }, solids: lights(all), lamps: s.lamps, lights: { clock: 5.9 },
     marks: { start: mark(0.1, 0, -7.6, 0), first: mark(0, 0, -2.4, Math.PI), second: mark(0.2, 0, 0.6, Math.PI), third: mark(-0.3, 0, 2, Math.PI), runner: mark(0.3, 0, 3.2, Math.PI), king: mark(0, 0, 7.2, Math.PI), talk: mark(0, 0, 4.4, 0), bag: mark(-0.35, 0, rack.z - 0.9, 0), by: mark(0.75, 0, rack.z + 0.7, Math.PI * 0.9) },
