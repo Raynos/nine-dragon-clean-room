@@ -23,6 +23,9 @@ export interface Pose {
 }
 export const STAND: Pose = { hip: [0, -0.03, 0], trunk: [4, 0, 0], nod: [0, 0], R: [-0.26, -0.5, 0.1], L: [0.26, -0.5, 0.1], tool: [0, -40], off: [0, -40], fR: [-0.13, 0], fL: [0.13, 0.04] };
 
+/** by the hands, the weight under them, one knee a little up; what he had in hand is at his belt */
+const HANG: Partial<Pose> = { hip: [0, -0.02, 0], trunk: [-2, 0, 0], nod: [-16, 0], R: [-0.22, 0.55, 0.16], L: [0.22, 0.55, 0.16], fR: [-0.1, 0.14], fL: [0.11, -0.02] };
+
 export interface Piece {
   on: 'head' | 'chest' | 'hips' | 'tool' | 'off' | 'thighR' | 'thighL';
   s: Shape; at: V3; size: V3; hue: number; turn?: V3;
@@ -71,6 +74,8 @@ export interface Doing {
   /** knocked back: 0 to 1, how much of it is left; and lying down, 0 to 1 how far */
   reel: number; lie: number;
   spent: boolean;
+  /** by both hands from a line over his head (src/move/line.ts) */
+  hang?: boolean;
 }
 
 export class Body {
@@ -80,6 +85,8 @@ export class Body {
   private readonly b = new Float64Array(N);
   private readonly rows = new Map<Partial<Pose>, Row>();
   private step = 0;
+  /** where he is in climbing hand over hand, and how high he was */
+  private haul = 0; private high = 0;
   private lie = 0;
   private first = true;
   /** the tip of what is in its right hand, in the world, for trails and lights */
@@ -98,8 +105,8 @@ export class Body {
   }
 
   draw(d: Doing, dt: number, pool: Pool): void {
-    const { dress } = this, k = dress.tall / 1.75, st = dress.stances, base = st[d.stance] ?? st.ready ?? {}, still = this.of(base, {});
-    const pace = Math.hypot(d.ahead, d.aside), run = clamp((pace - 2.6) / 2.5, 0, 1);
+    const { dress } = this, k = dress.tall / 1.75, st = dress.stances, base = st[d.stance] ?? st.ready ?? {}, still = d.hang ? this.of(HANG, {}) : this.of(base, {});
+    const pace = d.hang ? 0 : Math.hypot(d.ahead, d.aside), run = clamp((pace - 2.6) / 2.5, 0, 1);
     this.to.set(still);
     const swing = d.blow && dress.swings[d.blow.id];
     if (swing && d.blow) {
@@ -125,12 +132,14 @@ export class Body {
     this.lie += (d.lie - this.lie) * (1 - Math.exp(-dt * 9));
     const lie = this.lie;
 
+    if (d.hang && dt > 0 && d.y > this.high) this.haul += (d.y - this.high) * 5;
+    this.high = d.y;
     const root = this.root;
     e1.set(-lie * 84 * RAD - d.reel * 0.22, d.facing, 0, 'YXZ');
     root.compose(v1.set(d.x, d.y + lie * 0.16, d.z), q1.setFromEuler(e1), ONE);
     const place = (x: number, y: number, z: number, out: THREE.Vector3) => out.set(x, y, z).applyMatrix4(root);
 
-    const leg = 0.86 * k, hipY = leg + n[1] * k - run * 0.05 * k - Math.abs(cw) * 0.025, air = d.grounded || lie > 0.3 ? 0 : 1;
+    const leg = 0.86 * k, hipY = leg + n[1] * k - run * 0.05 * k - Math.abs(cw) * 0.025, air = d.grounded || d.hang || lie > 0.3 ? 0 : 1;
     const hx = n[0] * k, hz = n[2] * k, bend = (n[3] + run * 13 + d.reel * -16) * RAD, turn = (n[4] - sw * 7 * (swing ? 0 : 1)) * RAD, lean = (n[5] + d.reel * 5) * RAD;
     // ---- the trunk, from the hips up
     const trunk = 0.5 * k;
@@ -153,19 +162,25 @@ export class Body {
     const free = swing ? 0 : 1, half = dress.wide * 0.5;
     const R = _R.set(cx + (n[8]) * k, cy + n[9] * k, cz + n[10] * k + (dress.grip ? 0 : sw * 0.16 * free)), aim = _aim.set(Math.sin(n[14] * RAD) * Math.cos(n[15] * RAD), Math.sin(n[15] * RAD), Math.cos(n[14] * RAD) * Math.cos(n[15] * RAD));
     const L = _L.set(cx + n[11] * k, cy + n[12] * k, cz + n[13] * k - sw * 0.16 * free);
-    if (dress.grip) L.copy(R).addScaledVector(aim, dress.grip);
+    if (d.hang) { R.y -= Math.max(0, Math.sin(this.haul)) * 0.22 * k; L.y -= Math.max(0, -Math.sin(this.haul)) * 0.22 * k; }
+    else if (dress.grip) L.copy(R).addScaledVector(aim, dress.grip);
     if (d.reel > 0.05) { R.y += d.reel * 0.22; R.x -= d.reel * 0.16; if (!dress.grip) { L.y += d.reel * 0.3; L.x += d.reel * 0.2; } }
     const shoulderR = v2.set(-half * 1.02, 0.03 * k, 0).applyMatrix4(chest), shoulderL = v3.set(half * 1.02, 0.03 * k, 0).applyMatrix4(chest);
     this.limb(pool, root, shoulderR, R, 0.29 * k, 0.27 * k, v4.set(-0.8, -0.7, -0.5), [0.115, 0.095, 0.08], dress, true);
     this.limb(pool, root, shoulderL, L, 0.29 * k, 0.27 * k, v4.set(0.8, -0.7, -0.5), [0.115, 0.095, 0.08], dress, true);
     this.held(root, R, aim, this.bones.tool);
     this.held(root, L, v4.set(Math.sin(n[16] * RAD) * Math.cos(n[17] * RAD), Math.sin(n[17] * RAD), Math.cos(n[16] * RAD) * Math.cos(n[17] * RAD)), this.bones.off);
+    if (d.hang) {
+      this.held(root, v1.set(-half * 0.95, hipY + 0.04 * k, hz - 0.03), v4.set(-0.06, -1, -0.16), this.bones.tool);
+      this.held(root, v1.set(half * 0.95, hipY + 0.04 * k, hz - 0.03), v4.set(0.06, -1, -0.16), this.bones.off);
+    }
     this.hand.copy(place(R.x, R.y, R.z, v1));
 
     // ---- the legs
     for (const side of [-1, 1]) {
       const o = side < 0 ? 18 : 20, g = side * sw, lift = Math.max(0, side * cw) * (0.1 + run * 0.16);
-      const fx = n[o] * k + dirX * g * stride, fz = n[o + 1] * k + dirZ * g * stride, fy = (0.07 + lift) * k + air * 0.16 * k;
+      const tx = d.hang ? clamp(d.aside * -0.07, -0.22, 0.22) : 0, tz = d.hang ? clamp(d.ahead * -0.07, -0.22, 0.22) : 0;
+      const fx = n[o] * k + dirX * g * stride + tx, fz = n[o + 1] * k + dirZ * g * stride + tz, fy = (0.07 + lift) * k + air * 0.16 * k;
       const top = v2.set(hx + side * dress.wide * 0.24, hipY - 0.02 * k, hz), foot = v3.set(fx, fy, fz - air * 0.1);
       const knee = this.limb(pool, root, top, foot, 0.43 * k, 0.42 * k, v4.set(side * 0.05, 0.1, 1), [0.16, 0.12, 0.095], dress, false);
       const bone = side < 0 ? this.bones.thighR : this.bones.thighL;

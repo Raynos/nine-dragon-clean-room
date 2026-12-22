@@ -34,7 +34,7 @@ export class Crowd {
   private readonly tint = new THREE.Color();
   private readonly red = new THREE.Color(0xff3a1e);
   private readonly amber = new THREE.Color(0xffd27a);
-  private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false };
+  private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false, hang: false };
   constructor(private readonly fight: Fight) {
     this.field = fieldOf(fight);
     this.group.add(this.cloth.group, this.light.group);
@@ -82,10 +82,10 @@ export class Crowd {
     if (!body) this.bodies.set(f, body = figure(kind));
     const since = (this.struck.get(f) ?? 9) + dt, look = f.mind?.look;
     this.struck.set(f, since);
-    const c = Math.cos(f.facing), n = Math.sin(f.facing), low = f.st === 'down' || f.st === 'fallen' || f.st === 'dead';
+    const c = Math.cos(f.facing), n = Math.sin(f.facing), low = f.st === 'down' || f.st === 'fallen' || f.st === 'dead', hang = f.alive && !!f.line?.held;
     Object.assign(d, { x: f.pos.x, y: f.pos.y, z: f.pos.z, facing: f.facing, ahead: f.vel.x * n + f.vel.z * c, aside: f.vel.x * c - f.vel.z * n, grounded: f.grounded || low || look?.stance === 'prone',
-      stance: look?.stance && (!DRESS[kind] || look.stance in DRESS[kind].stances) ? look.stance : 'ready', blow: null, spent: !!look?.spent || f.yielded,
-      reel: low ? 0 : f.st === 'stagger' || f.st === 'broken' ? 0.55 + 0.45 * Math.max(0, 1 - since / 0.3) : Math.max(0, 1 - since / 0.28) * 0.8, lie: low ? (f.st === 'down' ? clamp((FOES.down - f.stT) / 0.5, 0, 1) : 1) : f.st === 'air' ? 0.45 : 0 });
+      stance: look?.stance && (!DRESS[kind] || look.stance in DRESS[kind].stances) ? look.stance : 'ready', blow: null, spent: !!look?.spent || f.yielded, hang,
+      reel: low || hang ? 0 : f.st === 'stagger' || f.st === 'broken' ? 0.55 + 0.45 * Math.max(0, 1 - since / 0.3) : Math.max(0, 1 - since / 0.28) * 0.8, lie: low ? (f.st === 'down' ? clamp((FOES.down - f.stT) / 0.5, 0, 1) : 1) : f.st === 'air' && !hang ? 0.45 : 0 });
     if (kind === 'shield' && look?.k === 0 && !f.act) d.stance = 'wide';
     const act = f.act;
     if (act && f.st === 'attack') {
