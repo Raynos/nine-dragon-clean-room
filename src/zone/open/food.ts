@@ -6,7 +6,7 @@ import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import type { HeroState } from '../../hero/state';
 import { feed } from '../../life/fed';
-import { G_PLATFORM, G_WORLD } from '../../core/physics';
+import { G_PLATFORM, G_VEIL, G_WORLD } from '../../core/physics';
 import { M } from '../../metrics';
 import { shot } from '../../one/standing';
 import type { Part, Zone } from '../open';
@@ -69,7 +69,7 @@ function eats(o: Zone, id: string, from: Counter): Playing {
   const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id), { him } = game, bowl = id in FILLED; let t = 0, up = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
-  const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
+  const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
   // Before his fist and level, whatever the fist does: a bowl under the chin, tipped a little to the mouth as it comes up; dough and a bun at the lips
   const carries = { draw(): void {
     const { s } = him.body, out = bowl ? 0.085 : 0.06; him.sockets.gripR.getWorldPosition(thing.position); thing.position.x += Math.sin(facing) * out * s; thing.position.z += Math.cos(facing) * out * s; thing.position.y += (bowl ? 0.01 + 0.035 * up : 0.08) * s;
