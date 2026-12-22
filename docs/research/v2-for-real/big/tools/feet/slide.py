@@ -4,7 +4,7 @@
     python slide.py out=FOLDER ...                             writes there instead. Ends with 1 if a foot slides or has no result
     python test_slide.py                                       what it must find and what it must let pass
 
-slide.json: version (the city's id), slide (one entry for each foot that slides: piece, owner, at, share, limit, case), noResult (feet that no sum was made for, each with the reason: they count as failed until they have one), open (pieces that touch rock without resting on it: the rest of their building carries them), sum (all counts), feet and held (everything)
+slide.json: version (the city's id), slide (one entry for each foot that slides: piece, owner, at, share, limit, case, and pushed: who pushes it, MN), noResult (feet that no sum was made for, each with the reason: they count as failed until they have one), open (pieces that touch rock without resting on it: the rest of their building carries them), sum (all counts), feet and held (everything)
 
 WHY. core.py only asks whether a WHOLE building slides: it adds the sideways push of all resting feet with their signs and holds it against .6 of the
 whole weight. The feet of an arch, a leaning frame, a tent or a gable roof push opposite ways, so there that sum is near nought however hard each foot is pushed.
@@ -85,8 +85,12 @@ class Feet(core.Run):
 
     def _every(self):
         self.log(f'   first sum done, {time.strftime("%H:%M:%S")}')
-        w = self.mix; k = [i for i in range(len(w)) if (w[i, 1:3] != 0).any()]; name = ['weight and crowd']+[f"wind to {'west' if w[i, 1] < 0 else 'east' if w[i, 1] > 0 else 'north' if w[i, 2] < 0 else 'south'}" for i in k]; name += [f'crowd on one side {i+1}' for i in range(len(w)-len(name))]
-        if self.crowd: e = w[[0]+k].copy(); e[:, 3] = -1; name += [f'{name[i]}, streets empty'.replace('weight and crowd', 'weight') for i in [0]+k]; w = np.vstack([w, e])
+        w = np.array(self.mix)
+        if self.crowd: k = (w[:, 1:3] != 0).any(1); k[0] = True; e = w[k]; e[:, 3] = -1; w = np.vstack([w, [x for x in e if not (np.abs(w-x).max(1) < 1e-9).any()]])      # the same loads with the streets empty, where the tester does not have them itself
+        blow = lambda x: f"wind to {'west' if x[1] < 0 else 'east' if x[1] > 0 else 'north' if x[2] < 0 else 'south'}" if (x[1:3] != 0).any() else ''
+        name, sides = [], 0
+        for x in w:
+            empty = self.crowd and x[3] == -1 and not (x[4:] != 0).any(); one = self.crowd and not empty and not blow(x) and (x[3:] != 0).any(); sides += bool(one); name.append(f'crowd on one side {sides}' if one else (blow(x) or ('weight' if empty else 'weight and crowd'))+(', streets empty' if empty else ''))
         self.names = name; self.mixed = w; self.forces = np.einsum('mc,cjk->mjk', w, self.Q); self.tips = {}; old = self.mix; self.mix = core.F(w); self.catching = set()
         try: got = self.gusts()
         finally: self.mix = old
@@ -190,6 +194,9 @@ def look(c, r, drawn, rock):
                 v = T[x]; e = v@up; h = v-e*up; short = np.linalg.norm(h)-lim*max(e, 0); push = -h/max(np.linalg.norm(h), 1e-9); z, takes, face = lean_on(h, lim*max(e, 0), W) if e > -1 else (math.inf, 0., 0.)
                 if z/KEY > worst[0]: worst = (z/KEY, dict(needs=float(short)/1000, takes=takes/1000, face=face, press=min(z, 1e6), open=not math.isfinite(z), load=r.names[x], push=push.tolist()))
             q['key'] = worst[1]; say = 'keyed' if worst[0] <= 1 else 'fails'
+        if say in ('fails', 'near', 'keyed'):                                 # who pushes it: the pieces it touches, by their sideways force in that load
+            x = np.flatnonzero(r.on & c.outer & (np.isin(c.pc[c.ja], P) != np.isin(c.pc[c.jb], P)) & ~c.isground[c.ja]); own_ = np.isin(c.pc[c.jb[x]], P); v = np.einsum('jk,jkx,j->jx', r.forces[i, x, :3], c.jf[x], np.where(own_, 1., -1.)); other = np.where(own_, c.pc[c.ja[x]], c.pc[c.jb[x]]); sums = {ids[o]: v[other == o].sum(0)/1000 for o in np.unique(other)}
+            q['pushed'] = [dict(by=o, force=f_.tolist()) for o, f_ in sorted(sums.items(), key=lambda t_: -math.hypot(t_[1][0], t_[1][2]))[:3]]
         q['say'] = say; also = [i_ for p in P for i_ in by.get(p, ())]; q['held'] = bool(also); free.append(q)
     for p, J in by.items():
         J = np.array(J); V = faces(n[J], w[J]); best = (0., 0., 0., 0)
@@ -264,13 +271,13 @@ def main():
     none = [dict(piece=i, owner=own.get(origin(i, own), '?'), at=c.pcen[num[i]], why='its building goes over: '+', '.join(tipping[i]) if i in tipping else 'the sum gave forces that can not be' if i in mad else 'fell before the first sum' if i not in alive else 'touched the ground only where the tester let go before its first sum') for i in sorted((some-had) | mad)]; n = collections.Counter(q['say'] for q in free); h = collections.Counter(q['say'] for q in tied); V = json.load(open(ALL+'/../versions.json')) if os.path.exists(ALL+'/../versions.json') else {}
     total = dict(feet=len(free), fails=n['fails'], noResult=len(none), open=len(opened), near=n['near'], keyed=n['keyed'], settles=n['settles'], tips=n['tips'], holds=n['holds'], lifts=sum(q['lifts'] for q in free), held=len(tied), heldByNothingDrawn=h['nothing drawn'], heldByTooLittle=h['too little let in'], letIn=h['let in'], frictionDoes=h['friction does'], version=V.get('id'), commit=V.get('commit'), parts=parts, load=float(opt.get('load', 1)), wind=float(os.environ['WIND']))
     tidy = lambda v: round(v, 3) if isinstance(v, float) and math.isfinite(v) else 999 if isinstance(v, float) else tidy(float(v)) if isinstance(v, np.floating) else [tidy(x) for x in v] if isinstance(v, (list, np.ndarray)) else {k: tidy(x) for k, x in v.items()} if isinstance(v, dict) else v
-    slide = [dict(piece=q['id'], owner=q['own'], at=q['at'], share=q['share'], limit=q['limit'], case=q['load'], slips=q['slips']) for q in free if q['say'] == 'fails']
+    slide = [dict(piece=q['id'], owner=q['own'], at=q['at'], share=q['share'], limit=q['limit'], case=q['load'], pushed=q['pushed'], slips=q['slips']) for q in free if q['say'] == 'fails']
     json.dump(dict(version=V.get('id'), slide=[tidy(q) for q in slide], noResult=[tidy(q) for q in none], open=opened, sum=total, feet=[tidy(q) for q in free], held=[tidy(q) for q in tied], errors=len(c.err)), open(f"{OUT}/slide{'' if parts == 'all' else '-'+re.sub(r'[^a-z0-9]+', '-', parts)}.json", 'w'), indent=0)
     where = lambda q: ', '.join(f'{v:.0f}' for v in q['at']); share = lambda v: f'{v:.2f}' if v < 99 else 'lifted'; m = int(opt.get('n', 30))
     print(f"{len(c.pieces)} pieces, {c.nb} blocks, {c.nj} joints; {t1-t0:.0f} s to read, {t2-t1:.0f} s for the forces. Loads worked out again with feet off the ground: {len(r.caught)} of {len(r.names)}. Input errors {len(c.err)} {c.err[:2]}")
     for say in ('fails', 'no result', 'near', 'keyed', 'settles', 'tips'):
         L = [q for q in free if q['say'] == say]
-        for q in L[:m]: k = q.get('key'); z = q.get('slips'); print(f"foot {say.upper():8s}{q['own']:9s}{q['id']}{f' and {len(q['pieces'])-1} more' if len(q['pieces']) > 1 else ''} at {where(q)}: share {share(q['share'])} of {q['limit']:.2f}, {q['square']:.2f} MN down, {q['along']:.2f} sideways, {q['load']}{'; nothing in front of it: open to '+compass(k['push']) if k and k['open'] else f'; {k['needs']:.2f} MN too much, {k['takes']:.2f} on {k['face']:.1f} m2 of rock' if k else ''}{f'; free to slip it moves {z['metres']*100:.1f} cm{'' if z['rest'] and z['over'] <= 1.03 else ' and does not come to rest'}, {z['breaks']} places break near it' if z else ''}{'; also tied to rock' if q['held'] else ''}{'; TIPS '+q['tips'][0] if q['tips'] else ''}")
+        for q in L[:m]: k = q.get('key'); z = q.get('slips'); print(f"foot {say.upper():8s}{q['own']:9s}{q['id']}{f' and {len(q['pieces'])-1} more' if len(q['pieces']) > 1 else ''} at {where(q)}: share {share(q['share'])} of {q['limit']:.2f}, {q['square']:.2f} MN down, {q['along']:.2f} sideways, {q['load']}{'; nothing in front of it: open to '+compass(k['push']) if k and k['open'] else f'; {k['needs']:.2f} MN too much, {k['takes']:.2f} on {k['face']:.1f} m2 of rock' if k else ''}{f'; free to slip it moves {z['metres']*100:.1f} cm{'' if z['rest'] and z['over'] <= 1.03 else ' and does not come to rest'}, {z['breaks']} places break near it' if z else ''}{'; pushed by '+', '.join(f'{w_['by']} {math.hypot(w_['force'][0], w_['force'][2]):.2f} MN' for w_ in q['pushed'][:2]) if q.get('pushed') else ''}{'; also tied to rock' if q['held'] else ''}{'; TIPS '+q['tips'][0] if q['tips'] else ''}")
         if len(L) > m: print(f'   and {len(L)-m} more that are {say}')
     for q in none: print(f"foot NO RESULT {q['owner']:9s}{q['piece']} at {where(q)}: {q['why']}")
     G = collections.defaultdict(list); [G[q['own'], family(q['id']), q['how'], q['say']].append(q) for q in tied if q['say'] in ('nothing drawn', 'too little let in')]
