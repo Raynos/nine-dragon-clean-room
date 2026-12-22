@@ -1,0 +1,63 @@
+// Which clip each kind of foe has for each of his blows, how he stands between them, and where in the clip his fight has him.
+// The clips themselves: street.ts, guards.ts, works.ts, blades.ts and long.ts, in the format of hero/anim/blows.ts. A kind or a blow that is not here has
+// no clip of its own yet, and plays whatever a plain foe plays. (The spear's shaft is written, but his left elbow turns over in it: not used until it is mended.)
+import type { Blow } from '../../hero/anim/blows';
+import { M } from '../../metrics';
+import { strideIn } from '../foe';
+import { BLADES } from './blades';
+import { GUARDS } from './guards';
+import { LONG } from './long';
+import { STREET } from './street';
+import { WORKS } from './works';
+
+export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG };
+
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>> }
+export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
+  cleaver: { rest: 'cleaver_chop', blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
+  docker: { rest: 'docker_heave', blows: { heave: 'docker_heave', charge: 'docker_charge' } },
+  runner: { rest: 'runner_whistle', blows: { whistle: 'runner_whistle' } },
+  baton: { rest: 'baton_swing', blows: { swing: 'baton_swing', high: 'baton_high' } },
+  // (his rules: src/kit/sergeant.ts)
+  sergeant: { rest: 'sergeant_over', blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
+  tollgun: { rest: 'toll_shot', blows: { toll: 'toll_shot', club: 'toll_club' } },
+  rifle: { rest: 'rifle_burst', blows: { burst: 'rifle_burst', butt: 'rifle_butt' } },
+  marksman: { rest: 'marksman_shot', blows: { shot: 'marksman_shot' } },
+  spear: { rest: 'spear_thrust', blows: { thrust: 'spear_thrust' } },
+  lampbreaker: { rest: 'pole_down', blows: { pole: 'pole_down', smash: 'pole_lamp' } },
+  shield: { rest: 'shield_poke', blows: { shove: 'shield_shove', poke: 'shield_poke' } },
+  grenade: { rest: 'grenade_lob', blows: { lob: 'grenade_lob', feet: 'grenade_feet' } },
+  hookman: { rest: 'hook_wrench', blows: { wrench: 'hook_wrench' } },
+  torch: { rest: 'torch_flame', blows: { flame: 'torch_flame', shove: 'torch_shove' } },
+  dropper: { rest: 'dropper_stab', blows: { stab: 'dropper_stab' } },
+  slinger: { rest: 'slinger_bolts', blows: { bolts: 'slinger_bolts' } },
+  knives: { rest: 'knives_cut', blows: { cut: 'knives_cut' } },
+  dashsword: { rest: 'dash_flick', blows: { flick: 'dash_flick' } },
+  student: { rest: 'student_rising', blows: { rising: 'student_rising', level: 'student_level', falling: 'student_falling' } },
+  senior: { rest: 'senior_first', blows: { first: 'senior_first', second: 'senior_second' } },
+};
+
+/** the times of those whose rules are somebody else's file, for the clips' own page and test */
+export const THEIRS: Readonly<Record<string, readonly { id: string; wind: number; recover: number; reach: number; lunge?: number; then?: string }[]>> = {
+  sergeant: [{ id: 'over', wind: 1.1, recover: 1.4, reach: 2.4, lunge: 0.9 }, { id: 'flat', wind: 0.9, recover: 1.2, reach: 2.4, lunge: 0.7 }],
+};
+
+/** The blow itself is the last fifth of the wind-up in every clip, and takes this long (s) whatever the warning takes: a
+ *  warning of two seconds is two seconds of a man with his arm back, not a slow arm. */
+export const SWING = 0.15, HELD = 0.8;
+/** the strike going through, after the hit (s) */
+export const THROUGH = 0.16;
+/** how much of its step in a blow has come `left` seconds before it lands, 0 to 1: the fight's own speeds, added up */
+export function strideOf(far: number, left: number, wind: number): number {
+  let gone = 0;
+  if (far > 0) for (let i = Math.round(wind / M.tick); i > 0 && i >= Math.round(left / M.tick); i--) gone += strideIn(far, i * M.tick, wind) * M.tick;
+  return far > 0 ? Math.min(1, gone / far) : 0;
+}
+/** Where in his clip a foe is: `t` since his warning began, which lasts `wind`; after it `recover` until he is himself again. */
+export function clockOf(t: number, wind: number, recover: number): number {
+  const swing = Math.min(SWING, wind * 0.4), set = wind - swing;
+  if (t < set) return (HELD * Math.max(0, t)) / set;
+  if (t < wind) return HELD + ((1 - HELD) * (t - set)) / swing;
+  if (t < wind + THROUGH) return 1 + (t - wind) / THROUGH;
+  return 2 + Math.min(1, (t - wind - THROUGH) / Math.max(0.3, recover - THROUGH));
+}

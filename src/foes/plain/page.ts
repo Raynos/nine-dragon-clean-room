@@ -4,6 +4,7 @@
 //   &night=1               dark, with four lamps (by itself when a lamp breaker is there)
 //   ?line=1                all of them in a row, 20 m off   &ink=1 as black outlines   &from=20 how far
 //   ?bot=1                 an ordinary player has the buttons
+//   ?clips=cleaver_chop     their real moves on real bodies (clips-page.ts)
 //   ?film=1&w=1280&h=720   nothing runs by itself: window.foes.step(ticks) goes on so many ticks and draws once
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../../actors/camera';
@@ -57,6 +58,7 @@ function wanted(): string[] {
 async function boot(): Promise<Record<string, unknown>> {
   const { scene, camera, renderer, sun } = stage();
   await renderer.init();
+  if (q.has('clips')) return (await import('./clips-page')).clipsPage(q, canvas, scene, renderer, sun, says);
   const phys = await Physics.create(), spawn = { x: 0, y: M.bodySkin, z: 8 }, place = new Place(phys, { solids: GROUND, anchors: [], updrafts: [], labels: [], spawn });
   const nav = new GridNav(phys, { min: { x: -HALF, y: -1, z: GAP.far }, max: { x: HALF, y: 6, z: HALF } });
   const ids = wanted(), level = num('lv', Math.max(...ids.map((id) => OWN[id].levels[0]), 1)), seed = q.get('seed') ?? 'foes';

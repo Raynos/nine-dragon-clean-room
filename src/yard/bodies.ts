@@ -4,6 +4,9 @@ import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
+import { clockOf, FOE_BLOWS, FOE_CLIPS } from '../foes/clips';
+import { worn } from '../foes/clips/crew';
+import { bodiesOf, thingOf, type Thing } from '../foes/clips/things';
 import { FOES } from '../foes/data';
 import { tellProgress, type Foe } from '../foes/foe';
 import { BLOW } from '../hero/anim/animator';
@@ -84,17 +87,23 @@ const SWING = 0.1;
 /** a foe's clip while his blow is on its way: `gone` of it (0 to 1), `left` seconds to go */
 const coming = (gone: number, left: number, all: number): number => (left < SWING ? 1.08 - 0.08 * (left / SWING) : Math.min(1, (gone * all) / Math.max(0.05, all - SWING)));
 
+Object.assign(MORE, FOE_BLOWS);
+
 export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
   constructor(readonly foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>) {
-    const roles = GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
-    const { params, seed, outfit } = who ?? role;
-    this.body = create(params, seed, tier, { outfit: { ...outfit, held: role.outfit.held }, fittings: who?.fittings });
+    const own = foe.kind.id in FOE_CLIPS ? bodiesOf(foe.kind.id) : null, roles = own?.roles ?? GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
+    const { params, seed, outfit } = who ?? role, fittings = who?.fittings;
+    this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings });
     this.st.carry = this.body.anim.carry ?? undefined;
+    worn(who ?? role, this.body);
+    this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
+  /** what one of the newer kinds holds */
+  readonly thing: Thing | null;
   /** struck: he is lit for three pictures */
   private lit = 0;
   draw(dt: number, hero: Vec, move: string): void {
@@ -113,18 +122,22 @@ export class FoeBody {
     st.vel.x = still ? 0 : f.vel.x * wet; st.vel.z = still ? 0 : f.vel.z * wet; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: 'back' } : lying && !fin ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : undefined, way: 'back' } : null;
-    st.blow = hit ? b : null; st.action = null; st.face = f.awake ? FACES.fight : null;
+    const own = FOE_CLIPS[f.kind.id];
+    st.stance = own && f.awake && !f.broken ? own.stances?.[f.mind?.look?.stance ?? ''] ?? own.rest : null;
+    st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = f.awake ? FACES.fight : null;
     st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
     if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }
     else if (lying) st.face = FACES.dead;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; st.face = FACES.hurt; }
     else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.face = FACES.hurt; }
     else if (act) {
-      const a = act.a, told = !act.tell.struck;
-      st.action = { name: CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : 'shove'), t: told ? coming(tellProgress(act.tell, f.fight.time), act.tell.strikeAt - f.fight.time, act.tell.strikeAt - act.tell.t0) : act.t < 0.17 ? 1.08 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.17) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
+      const a = act.a, told = !act.tell.struck, clip = own?.blows[a.id], wind = act.tell.strikeAt - act.tell.t0;
+      if (clip) st.clip = { name: clip, u: clockOf(told ? Math.min(wind - 1e-3, f.fight.time - act.tell.t0) : wind + Math.max(0, act.t), wind, a.recover) };
+      else st.action = { name: CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : 'shove'), t: told ? coming(tellProgress(act.tell, f.fight.time), act.tell.strikeAt - f.fight.time, act.tell.strikeAt - act.tell.t0) : act.t < 0.17 ? 1.08 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.17) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };
       st.face = told ? FACES.wind : FACES.blow;
     }
     this.body.update(dt, st);
+    if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
   }
 }

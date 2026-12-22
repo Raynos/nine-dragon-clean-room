@@ -187,7 +187,7 @@ function edgeOf(az: number, el: number, roll: number, out: Vector3): Vector3 {
   return out.set(c * Math.cos(a) + s * Math.sin(e) * Math.sin(a), -s * Math.cos(e), -c * Math.sin(a) + s * Math.sin(e) * Math.cos(a));
 }
 
-const v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3(), _reach = new Vector3();
+const v: number[] = new Array(W).fill(0), _at = new Vector3(), _dir = new Vector3(), _edge = new Vector3(), _pole = new Vector3(), _reach = new Vector3(), _side = new Vector3();
 const FREE = { sword: { curl: 0.42, shape: [-0.42, -0.42, 0.5, 0.5], thumb: 0.95 }, fist: { curl: 1, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.9 }, open: { curl: 0.15, shape: [-0.07, 0, 0.07, 0.15], thumb: 0.3 } } as const;
 
 /** where the pelvis is at phase `u`: how far forward, how far down (m, for somebody 1.75 m tall) */
@@ -198,6 +198,15 @@ function along(both: number, S: Solver): number {
   if (both < 0.2) return want;
   const far = (S.upper + S.fore) * 0.93, x = _reach.subVectors(_at, S.wp[S.rig.id.armL]).dot(_dir), left = x * x - _reach.lengthSq() + far * far;
   return Math.max(0.12 * s, left < 0 ? Math.min(want, -x) : Math.min(want, Math.sqrt(left) - x));
+}
+/** Which way the knuckles of his left hand point on a shaft along `dir`: on from his forearm, across the shaft, so that the wrist stays straight and the fingers close round it. */
+function knuckles(at: Vector3, dir: Vector3, pole: Vector3, S: Solver, out: Vector3): Vector3 {
+  const { wp, rig, upper, fore } = S, a = wp[rig.id.armL], d = _reach.subVectors(at, a).length() || 1e-3, to = _reach.divideScalar(d);
+  const x = Math.min(d, (upper * upper - fore * fore + d * d) / (2 * d)), off = Math.sqrt(Math.max(0, upper * upper - x * x));
+  // (from the elbow to the hand. Where the arm runs along the shaft there is no across: then to his right and up, as a hand comes under a spear)
+  out.copy(pole).addScaledVector(to, -pole.dot(to)).normalize().multiplyScalar(-off).addScaledVector(to, d - x).divideScalar(fore);
+  out.add(S.dirFromChest(_side.set(-0.4, 0.15, 0)));
+  return out.addScaledVector(dir, -out.dot(dir)).normalize();
 }
 /** The clip's pose at phase `u`, into `p`: the trunk, the arms and the head. The feet in `p` are left as they are.
  *  `walks`: how he carries himself while his legs do something else: they keep his hips, and he only stands lower. */
@@ -224,9 +233,9 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false):
   p.handL.rotW = 0; p.handL.spread = 0; p.handL.pinch = 0;
   const f = FREE[b.free ?? 'open'];
   if (b.both !== undefined) {
-    // (the palm goes where the shaft is: not over it, under it)
-    _at.addScaledVector(_dir, along(b.both, S)); S.hold(p, 'L', _at, _dir, _edge.negate());
-    p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.6, -0.3))); p.handL.curl = 1; p.handL.thumb = 0.9;
+    _at.addScaledVector(_dir, along(b.both, S)); p.handL.pole.copy(S.dirFromChest(_pole.set(0.65, -0.6, -0.3)));
+    S.hold(p, 'L', _at, _dir, knuckles(_at, _dir, p.handL.pole, S, _edge)); p.handL.curl = 1; p.handL.thumb = 0.9;
+    for (let i = 0; i < 4; i++) p.handL.shape[i] = 0;
     return;
   }
   p.handL.curl = f.curl; p.handL.thumb = f.thumb;
