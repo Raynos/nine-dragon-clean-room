@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:09:49.849029+00:00",
+  "updated": "2026-12-22T08:15:13.256449+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -18114,10 +18114,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pomegranate-hanging-balance",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.flat-digital-scale",
@@ -18755,10 +18758,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-dizi-display-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.rounded-ruan",
@@ -19506,10 +19512,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ashen-pearl-roof-guardian-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "barracks-residential.stacked-bunk-and-bedding",
@@ -24881,10 +24890,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-crown-lotus-finial",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework"
+      ]
     },
     {
       "id": "ultra-cloud-terrace-stonework.eight-eave-evening-lantern",
@@ -29107,10 +29119,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twilight-courier-lantern-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern"
+      ]
     },
     {
       "id": "ultra-hallway-memory.camphor-archive-coffer",
@@ -29260,10 +29275,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry-two-swallows-dawn-enamel-basin-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry"
+      ]
     },
     {
       "id": "ultra-blue-heron-laundry.river-stripe-wash-day-linens",
@@ -30122,6 +30140,115 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Terrace • Jade Crown No. 08 lotus finial",
+      "desc": "An original-fit carved parapet ornament with sixteen separately shaped leaves, a celadon crown, antiqued copper veins and a fluted octagonal plinth. Includes three verified LODs, editable geometry and textures, and native WebGL proof. Terrace set dressing not included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-crown-lotus-finial",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-crown-lotus-finial-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-crown-lotus-finial-2.webp",
+        "previews/ultra-jade-crown-lotus-finial-3.webp",
+        "previews/ultra-jade-crown-lotus-finial-4.webp",
+        "previews/ultra-jade-crown-lotus-finial-5.webp",
+        "previews/ultra-jade-crown-lotus-finial-6.webp"
+      ]
+    },
+    {
+      "name": "Twilight Courier • Quiet Swallow Paper Lantern",
+      "desc": "An unlit six-face folding paper lantern with original swallow, plum and tidal prints, physical accordion folds, an open crown, red silk arc and laid tassel. Exact archived tabletop placement and three verified GLB tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twilight-courier-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-twilight-courier-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twilight-courier-lantern-v2-2.webp",
+        "previews/ultra-twilight-courier-lantern-v2-3.webp",
+        "previews/ultra-twilight-courier-lantern-v2-4.webp",
+        "previews/ultra-twilight-courier-lantern-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Ashen Pearl Roof Guardian · Fort Ward",
+      "desc": "Glazed jade roof dragon with sculpted jaw clearance, fired gilt horns and scale relief, weathered ridge plinth and original mounting envelope. Three independently verified LODs, pinned-source original frame comparison and real native roof scene. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ashen-pearl-roof-guardian-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ashen-pearl-roof-guardian-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ashen-pearl-roof-guardian-v2-2.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-3.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-4.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-5.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-6.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-7.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-8.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-9.webp",
+        "previews/ultra-ashen-pearl-roof-guardian-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Two Swallows at Dawn • Blue Heron enamel basin",
+      "desc": "Original-fit Blue Heron wash basin with a true formed shell, deep hand-painted cobalt swallow floor, rolled rim, open riveted handles, and recessed foot. Verified LODs, same-camera exact baseline and placed proof with the archived linens and reel.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry-two-swallows-dawn-enamel-basin-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-heron-laundry-two-swallows-dawn-enamel-basin-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-laundry-two-swallows-dawn-enamel-basin-v2-2.webp",
+        "previews/ultra-blue-heron-laundry-two-swallows-dawn-enamel-basin-v2-3.webp"
+      ]
+    },
+    {
+      "name": "West Market • Pomegranate No. 06 hanging produce balance",
+      "desc": "Original-fit enamel stand, real convex lens and fixed pointer, interleaved bronze hanging links, and hammered produce pan. Three native-verified LODs and editable source; no operational scale or stage props are included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pomegranate-hanging-balance",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pomegranate-hanging-balance-1.webp",
+      "morePreviews": [
+        "previews/ultra-pomegranate-hanging-balance-2.webp",
+        "previews/ultra-pomegranate-hanging-balance-3.webp",
+        "previews/ultra-pomegranate-hanging-balance-4.webp",
+        "previews/ultra-pomegranate-hanging-balance-5.webp",
+        "previews/ultra-pomegranate-hanging-balance-6.webp"
+      ]
+    },
+    {
+      "name": "River Reed | Bamboo Dizi Display",
+      "desc": "Two actual hollow bamboo flutes with sixteen real tone apertures in a fitted open brocade display case. Warm lacquered stand and brass fittings retain the exact old footprint and pivot. Three verified visual LODs and authentic distributed donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-dizi-display-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-reed-dizi-display-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-reed-dizi-display-v2-2.webp",
+        "previews/ultra-river-reed-dizi-display-v2-3.webp",
+        "previews/ultra-river-reed-dizi-display-v2-4.webp",
+        "previews/ultra-river-reed-dizi-display-v2-5.webp",
+        "previews/ultra-river-reed-dizi-display-v2-6.webp",
+        "previews/ultra-river-reed-dizi-display-v2-7.webp"
+      ]
+    },
     {
       "name": "Eighteen Steps • Moth at Dawn 12 doorstep orchid",
       "desc": "Original-fit decorative potted orchid: nine physically sculpted blooms and ochre throats, leathery curled leaves, roots, open celadon and real rim. Correct direct Window Garden Nine donor paired in whole, detail and staged doorstep cameras; three independent rigid LODs; not integrated in the city.",
