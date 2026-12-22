@@ -29,7 +29,7 @@ export interface Stood { blocks: Block[]; joins: [number, number][]; solid: Uint
 export type Stage = 'lump' | 'bit' | 'heap';
 export interface Loose { readonly id: number; readonly of: string; stage: Stage; body: RAPIER.RigidBody; /** in the body's own axes */ parts: Part[]; mass: number; age: number; quiet: number; /** its speed a tick ago, and where it was */ vx: number; vy: number; vz: number; at: { x: number; y: number; z: number }; landed: boolean; /** hit hard: it breaks when its turn comes */ broken: boolean; /** at rest: part of the ground now */ still: boolean; /** how large its lumps were cut (m) */ cut: number; /** its share of the heap: cells and metres */ heap?: [string, number][] }
 
-interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider | null)[]; /** how many solids are made so far */ made: number; /** hit: it stands block by block now */ hit: boolean; /** lower than this and it has left the world */ low: number; /** its outline: x, x, z, z, and its top */ box: number[]; gone: Uint8Array; rounds: { ids: number[]; blown: boolean; age: number; /** not before that many rounds of another house have come down */ after?: { h: House; n: number } }[]; /** rounds it was told of, rounds let go, and how long ago the last was (s) */ came: number; went: number; since: number; /** of the round being let go: blocks still to go, lowest first */ going: number[][]; cut: number; next: Map<number, number[]>; air: Set<Loose>; /** the heap that stays: how far it has grown, 0 to 1, and its solid */ grown: number; mound?: RAPIER.RigidBody }
+interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider | null)[]; /** how many solids are made so far */ made: number; /** hit: it stands block by block now */ hit: boolean; /** lower than this and it has left the world */ low: number; /** its outline: x, x, z, z, and its top */ box: number[]; gone: Uint8Array; rounds: { ids: number[]; blown: boolean; age: number; /** not before that many rounds of another house have come down */ after?: { h: House; n: number } }[]; /** rounds it was told of, rounds let go, and how long ago the last was (s) */ came: number; went: number; since: number; /** of the round being let go: blocks still to go, lowest first */ going: number[][]; cut: number; next: Map<number, number[]>; air: Set<Loose>; /** the heap that stays: how far it has grown, 0 to 1, and its solid */ grown: number; mound?: RAPIER.RigidBody; /** pieces to be let down onto it, not done yet */ owed: number }
 
 export class Collapse {
   readonly loose: Loose[] = []; readonly rubble: Loose[] = []; /** what came to rest on each solid, and what is loose, by its body */ private readonly on = new Map<number, Loose[]>(); private readonly of = new Map<number, Loose>();
@@ -45,7 +45,7 @@ export class Collapse {
   /** This building may be hit: its blocks are made solid beforehand, some each tick, and touch nothing yet. (The start hall's 3,541: 8 ticks of 3 ms, and 4 ms at the hit) */
   ready(of: string, what: Stood): void {
     if (this.houses.has(of)) return; const next = new Map<number, number[]>(); for (const [a, b] of what.joins) { (next.get(a) ?? next.set(a, []).get(a)!).push(b); (next.get(b) ?? next.set(b, []).get(b)!).push(a); }
-    this.houses.set(of, { what, body: this.phys.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()), solid: new Array<RAPIER.Collider | null>(what.blocks.length).fill(null), made: 0, hit: false, low: Math.min(...what.blocks.map((b) => b.y - b.hy)) - 60, box: outline(what), gone: Uint8Array.from(what.solid, (v) => v ? 0 : 1), rounds: [], came: 0, went: 0, since: 0, going: [], cut: 0, next, air: new Set(), grown: 0 });
+    this.houses.set(of, { what, body: this.phys.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()), solid: new Array<RAPIER.Collider | null>(what.blocks.length).fill(null), made: 0, hit: false, low: Math.min(...what.blocks.map((b) => b.y - b.hy)) - 60, box: outline(what), gone: Uint8Array.from(what.solid, (v) => v ? 0 : 1), rounds: [], came: 0, went: 0, since: 0, going: [], cut: 0, next, air: new Set(), grown: 0, owed: 0 });
   }
   /** it is hit: from the next tick on it stands block by block, or as soon as those are made */
   open(of: string, what: Stood): void { this.ready(of, what); const h = this.houses.get(of)!; this.fence(h); h.hit = true; }
@@ -67,7 +67,7 @@ export class Collapse {
 
   /** once a tick, before the physics steps */
   tick(dt: number): void {
-    for (const [of, h] of this.houses) { this.stand(of, h); if (this.opened(of)) this.let(of, h, dt); if (h.what.mound && h.grown < 1) this.grow(of, h, h.what.mound, dt); }
+    for (const [of, h] of this.houses) { this.stand(of, h); if (this.opened(of)) this.let(of, h, dt); if (h.what.mound && h.grown < 1) this.grow(of, h, h.what.mound, dt); if (h.grown && !h.rounds.length && !h.going.length) this.lower(of, h, dt); }
     this.sink(dt); this.sweep(); for (const b of this.dead.splice(0, 4)) this.phys.world.removeRigidBody(b); if (!this.loose.length) return; const { limits } = this;
     this.tame(dt);
     for (const l of [...this.loose]) {
@@ -80,7 +80,7 @@ export class Collapse {
   }
 
   /** everything as it was before anything fell, but standing block by block */
-  reset(): void { for (const l of [...this.loose, ...this.rubble]) { this.bury(l.body); this.onBody(l, false); } this.loose.length = this.rubble.length = 0; this.heap.clear(); this.sinking.clear(); this.lying.clear(); this.on.clear(); this.of.clear(); for (const h of this.houses.values()) { h.rounds.length = h.going.length = 0; h.went = h.came; h.air.clear(); h.grown = 0; if (h.mound) { this.bury(h.mound); h.mound = undefined; } h.gone.set(h.what.solid.map((v) => v ? 0 : 1)); for (const c of h.solid) if (c && !c.isEnabled()) c.setEnabled(true); if (h.solid.some((c, i) => !c && h.what.solid[i])) h.made = 0; } }
+  reset(): void { for (const l of [...this.loose, ...this.rubble]) { this.bury(l.body); this.onBody(l, false); } this.loose.length = this.rubble.length = 0; this.heap.clear(); this.sinking.clear(); this.lying.clear(); this.on.clear(); this.of.clear(); for (const h of this.houses.values()) { h.rounds.length = h.going.length = 0; h.went = h.came; h.air.clear(); h.grown = h.owed = 0; if (h.mound) { this.bury(h.mound); h.mound = undefined; } h.gone.set(h.what.solid.map((v) => v ? 0 : 1)); for (const c of h.solid) if (c && !c.isEnabled()) c.setEnabled(true); if (h.solid.some((c, i) => !c && h.what.solid[i])) h.made = 0; } }
   /** Where bodies are wedged into each other the engine throws them apart, by up to 200 m/s in a tick. Nothing here gets faster than its fall makes it, or than what runs into it, nor further from its house than OUT:
    *  what was thrown is put back to where it could have been. The page draws and hurts after this, so nobody ever sees it */
   private tame(dt: number): void {
@@ -92,6 +92,11 @@ export class Collapse {
         for (const [a, b, d] of h.what.yard ?? []) { const o = a * to.x + b * to.z - d; if (o <= 0) continue; to.x -= a * o; to.z -= b * o; const f = Math.max(0, a * w.x + b * w.z); w.x -= a * f; w.z -= b * f; held = true; } } if (held) back.push([l, k, to, w]); else l.at = { ...t };
     }
     for (const [l, k, to, w] of back) { const a = l.body.angvel(); l.body.setTranslation(to, true); l.body.setLinvel(w, true); l.body.setAngvel({ x: a.x * k, y: a.y * k, z: a.z * k }, true); l.at = to; }
+  }
+  /** What has landed wedges itself against its neighbours and would jostle on high up until OLD, and then all of it drop at once: while the heap rises it is let down one by one, the lowest first */
+  private lower(of: string, h: House, dt: number): void {
+    h.owed = Math.min(4, h.owed + this.limits.moving * dt / GROWS); if (h.owed < 1) return; const l = this.loose.filter((q) => q.of === of && q.landed && !q.broken && q.age > SOON).map((q) => [this.bottom(q), q] as const).sort((a, b) => a[0] - b[0]);
+    for (; h.owed >= 1; h.owed--) { const q = l.shift(); if (!q) return; if (!this.lay(q[1])) { this.drop(q[1]); this.bury(q[1].body); } }
   }
   /** Nearly all of it is down: the heap that stays rises through the rubble, under the dust. When it is there, what lies inside it goes, and what sticks out sinks in until only its top shows */
   private grow(of: string, h: House, m: Mound, dt: number): void {
@@ -242,7 +247,7 @@ export class Collapse {
 interface At { x: number; y: number; z: number }
 interface Spot extends At { key: string; /** the solid below the heap */ on: number }
 /** the heap's cells (m), and how steep rubble lies */
-const CELL = 1.5, SLOPE = .75, /** metres of rubble that trickle down at a time */ PORTION = .5, /** pieces looked at in a tick */ SWEEP = 6, SLIM = .08, /** the heap that stays comes when so much of the house is down, takes so long (s), and lets so much of a piece show (m) */ DOWN = .9, GROWS = 4, SHOWS = .6;
+const CELL = 1.5, SLOPE = .75, /** metres of rubble that trickle down at a time */ PORTION = .5, /** pieces looked at in a tick */ SWEEP = 6, SLIM = .08, /** the heap that stays comes when so much of the house is down, takes so long (s), and lets so much of a piece show (m) */ DOWN = .9, GROWS = 4, SHOWS = .6, /** s that a piece falls and rolls freely before that */ SOON = 2;
 const mul = (a: Quat, b: Quat): Quat => ({ w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z, x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y, y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w });
 /** the shortest turn that brings this line upright */
 const level = (u: At): Quat => { const s = u.y < 0 ? -1 : 1, w = 1 + s * u.y, l = Math.hypot(w, u.x, u.z); return { w: w / l, x: -s * u.z / l, y: 0, z: s * u.x / l }; };
