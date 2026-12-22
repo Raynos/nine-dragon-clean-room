@@ -26,11 +26,47 @@ to.mkdir(parents=True, exist_ok=True)
 z, skin, hair = np.load(work / f'out/{name}-fit.npz'), np.load(work / f'out/{name}/skin.npz'), np.load(work / f'out/{name}/hair.npz')
 P, T, UV = z['pos'], skin['tri'], skin['uv']
 chin = (P[z['pin_tri'][152]] * z['pin_bary'][152][:, None]).sum(0)
+# under the jaw the neck keeps its width: shoulders would stand out through whatever is worn round it
+ring = P[np.unique(T)]
+ring = ring[(np.abs(ring[:, 1] - chin[1] + 17) < 5) & (ring[:, 2] < -20)]
+centre, half = (ring.max(0) + ring.min(0))[[0, 2]] / 2, np.minimum((ring.max(0) - ring.min(0))[[0, 2]] / 2, 64)
+off = P[:, [0, 2]] - centre
+wide = np.linalg.norm(off / half, axis=1).clip(1e-6)
+k = np.clip((chin[1] - 14 - P[:, 1]) / 22, 0, 1)
+k = (k * k * (3 - 2 * k))[:, None]
+slim = np.where(wide > 1, (1 + (wide - 1) * .05) / wide, 1)[:, None]
+P = P.copy()
+P[:, [0, 2]] = centre + off * (1 + (slim - 1) * k)
+print('neck', (half * 2).round(), 'mm wide and deep, its middle', centre.round())
 mid = P[T].mean(1)
-T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90)) & (np.hypot(mid[:, 0], mid[:, 2] + 60) < person.get('neck wide', 999))]  # the clothes begin there
+T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90)) & (wide[T].max(1) < 2.6)]  # the clothes begin there
 W = weld(P)
 N = normals(P, z['tri'], W)
 moves = {k: z[f'move_{k}'] for k in person['moves']}
+shade_ = skin['shade'].clip(0, 1)
+
+# ---- the neck goes on under the clothes: from the open edge down, a little closer in, so that no one looks into it
+E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+pair = {(a, b) for a, b in W[E].tolist()}
+rim = np.array([e for e in E.tolist() if W[e[0]] != W[e[1]] and (W[e[1]], W[e[0]]) not in pair and max(P[e[0], 1], P[e[1], 1]) < chin[1] - 12])
+edge = np.unique(rim)
+at, last = np.full(len(P), -1), edge
+at[edge] = np.arange(len(edge))
+axis, low = np.array([centre[0], 0., centre[1]]), P[edge][:, 1].min()
+for down, close in ((14, .94), (34, .88), (62, .84)):
+    more = P[edge].copy()
+    more[:, [0, 2]] = axis[[0, 2]] + (more[:, [0, 2]] - axis[[0, 2]]) * close
+    more[:, 1] = low - down
+    new = np.arange(len(edge)) + len(P)
+    a, b = at[rim[:, 0]], at[rim[:, 1]]
+    T = np.concatenate([T, np.stack([last[b], last[a], new[a]], 1), np.stack([last[b], new[a], new[b]], 1)])
+    out_ = (P[edge] - axis) * [1, 0, 1]
+    P, UV = np.concatenate([P, more]), np.concatenate([UV, UV[edge]])
+    N = np.concatenate([N, out_ / np.linalg.norm(out_, axis=1, keepdims=True)])
+    shade_ = np.concatenate([shade_, shade_[edge]])
+    moves = {k: np.concatenate([d, np.zeros((len(edge), 3))]) for k, d in moves.items()}
+    last = new
+print('neck', len(rim), 'open edges carried down to', round(float(low - 62 - chin[1])), 'mm from the chin')
 blobs, head = {k: [] for k in ('close', 'play', 'hair', 'far')}, {'eyes': z['eyes'].round(3).tolist(), 'radius': round(float(z['radius']), 3), 'moves': list(moves), 'parts': {}}
 into = 'close'
 
@@ -94,7 +130,7 @@ front = (c[:, 2] > -55) & (c[:, 1] > -128) & (c[:, 1] < 45)
 eye = np.min([np.linalg.norm(c - e, axis=1) for e in z['eyes']], 0) < 27
 got = simplify(P, N, {'eye': T[eye & front], 'face': T[front & ~eye], 'rest': T[~front]},
                ['close=eye:6000,face:10000,rest:4000', 'play=eye:1900,face:2900,rest:1100', 'far=eye:560,face:820,rest:520'])
-shade = {'shade': skin['shade'].clip(0, 1)}
+shade = {'shade': shade_}
 for k, t in got.items():
     into = k
     head['parts'][k], _ = part(P, N, UV, t, moves, shade)
