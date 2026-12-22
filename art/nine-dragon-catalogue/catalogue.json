@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:25:17.897774+00:00",
+  "updated": "2026-12-22T04:26:50.525306+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2171,10 +2171,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-eight-swallows-festival-canopy-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works"
+      ]
     },
     {
       "id": "temple-street.prayer-plaque-rack",
@@ -4323,10 +4326,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-persimmon-coping-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe"
+      ]
     },
     {
       "id": "rooftop-town.roof-drainage-scupper",
@@ -29183,6 +29189,41 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rooftop Town • Copper Persimmon coping",
+      "desc": "Modular ash-glazed amber clay coping with a sloped rain face, original botanical relief, recessed mortar and a truly hollow mounting channel. Exact donor envelope and 1.20 m repeat retained, with 4 mm nominal inter-unit seams. Actual installed, detail, underside, and near/mid/far repeat views plus matched original and replacement Three.js captures. Standalone artwork, not gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-persimmon-coping-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-persimmon-coping-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-persimmon-coping-v2-2.webp",
+        "previews/ultra-copper-persimmon-coping-v2-3.webp",
+        "previews/ultra-copper-persimmon-coping-v2-4.webp",
+        "previews/ultra-copper-persimmon-coping-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Eight Swallows • Temple Street festival canopy",
+      "desc": "A festival frame redressed in shaped brocade: tapered lacquer posts, cast fittings, stitched seams, scalloped indigo hems and individual tassels. All four original sockets are preserved. Three reimported detail tiers with a tested open aisle below the pavilion.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-eight-swallows-festival-canopy-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-2.webp",
+        "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-3.webp",
+        "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-4.webp",
+        "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-5.webp",
+        "previews/ultra-temple-street-eight-swallows-festival-canopy-v2-6.webp"
+      ]
+    },
     {
       "name": "Quiet Light • copper memorial candle stand",
       "desc": "Rebuilds Coffin Row’s original candle stand as a patinated copper plinth and S-scroll arms under four scalloped drip cups. Each independently removable wax candle has a snuffed wick and real cooled drips. Native reimport verifies open recesses, the exact original footprint and at least 97.8% matched-camera silhouette overlap across three detail tiers. Standalone static prop, not in-game integration.",
