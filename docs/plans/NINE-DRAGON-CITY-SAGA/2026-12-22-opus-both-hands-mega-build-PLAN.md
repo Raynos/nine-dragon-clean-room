@@ -538,8 +538,10 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 - **B10a–B10c** 300 random blasts match the slow check. Standing under a fall hurts.
   The player's build holds no trace of the weapon.
   B10a is not done while any of this is open:
-  - What lands does not yet hurt the houses next door. Only the house that was hit is worked
-    out. The Red Door has two neighbours close by, so this has to work there first.
+  - What lands breaks the houses next door too, at most three on a laptop and one on a
+    phone. That works for houses made of measured pieces and is tried on small ones only.
+    A house made by rule, like the grey Red Door, does not feel it. The Red Door with its
+    real walls and its two neighbours still has to show it.
   - Rules the city's tester has and the game does not: concrete joints judged together as
     one section, cables, loose ground and sliding bearings.
   - The time on a quiet laptop has not been measured, and a fall makes no sound.

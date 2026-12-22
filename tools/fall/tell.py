@@ -56,6 +56,9 @@ if what=='small':
         if d['fell'] or any(d['left'].values()): continue          # does not stand after a blow, or needs rules the game has not got: only counted
         s,load=supports(c,own,r); random.Random(SEED).shuffle(s)
         for w in s[:5]: take(name,c,own,w,load)
+elif what=='cut':
+    q=json.load(open(os.environ.get('PIECES') or sys.exit('cut: say in PIECES which file holds the pieces and the seam'))); c=core.City(q,log=hush); own=[p['id'] for p in c.pieces]; seam=set(q['seam'])
+    r,d=city('cut',c,own); print('stands' if not d['fell'] else f"{d['fell']} blocks fall before anything is cut",'; needs:',{k:v for k,v in d['left'].items() if v} or 'nothing the game has not got'); take('cut',c,['the seam' if o in seam else o for o in own],'the seam')
 else:
     H=os.environ.get('PIECES') or sys.exit('hall: say in PIECES in which folder pieces.json is'); sys.path.insert(0,H)
     import teststand as T, wind

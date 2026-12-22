@@ -40,6 +40,13 @@ export class Harm {
     if (out && !out.pressed) this.last.set(id, this.now); return out;
   }
 }
+/** the hero, as far as a fall needs to know him (src/move/climber.ts) */
+export interface Him { readonly pos: V; vital: { hp: number; max: number }; readonly st: string; die(): void }
+/** what falls takes its toll of him, once a tick after the bodies' own. What killed him, or null */
+export function struck(him: Him, harm: Harm, dt: number): Blow | null {
+  if (him.st === 'dead') return null; const b = harm.on('him', { feet: him.pos, radius: M.bodyRadius, tall: 2 * (M.bodyRadius + M.bodyHalfHeight) }, dt); if (!b) return null;
+  him.vital.hp = Math.max(0, him.vital.hp - b.hurt * him.vital.max); if (him.vital.hp > 0) return null; him.die(); return b;
+}
 /** of full health: what a landing at this speed takes, and all of it where that kills; a light bit does less */
 export const blow = (speed: number, weight: number): number => { const drop = asFall(speed), all = landing(drop) === 'dead' ? 1 : landing(drop) === 'hurt' ? hurtBy(drop) : 0; return Math.min(1, Math.max(all, speed / 25) * weight); };
 

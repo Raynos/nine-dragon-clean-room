@@ -13,10 +13,10 @@ import { G_DEBRIS, G_ENEMY, G_PLATFORM, G_PLAYER, G_WORLD, groups, type Physics,
 import type { Graph } from './graph';
 import type { Measured } from './measured';
 
-export interface Limits { /** loose bodies at one time */ moving: number; /** rubble that stays */ kept: number; /** let go in one tick */ go: number; /** lumps broken in one tick */ breaks: number; /** blocks of a building that go in one tick: a lump more is always let go */ blocks: number; /** solids made in one tick for a building that may be hit */ solids: number }
-export const LIMITS: Record<'laptop' | 'phone', Limits> = { laptop: { moving: 300, kept: 1500, go: 40, breaks: 12, blocks: 200, solids: 500 }, phone: { moving: 60, kept: 300, go: 12, breaks: 4, blocks: 80, solids: 150 } };
-/** a landing that takes this much speed away in one tick breaks a lump (m/s); still is slower than this, for this long (s); nothing is loose for longer than OLD; a round waits for the last one to land for WAIT at most */
-const HARD = 5, STILL = { speed: .35, turn: .35, for: .5 }, OLD = 25, WAIT = .5;
+export interface Limits { /** loose bodies at one time */ moving: number; /** rubble that stays */ kept: number; /** let go in one tick */ go: number; /** lumps broken in one tick */ breaks: number; /** blocks of a building that go in one tick: a lump more is always let go */ blocks: number; /** solids made in one tick for a building that may be hit */ solids: number; /** houses beside the one that was hit that may come down with it */ extra: number }
+export const LIMITS: Record<'laptop' | 'phone', Limits> = { laptop: { moving: 300, kept: 1500, go: 40, breaks: 12, blocks: 200, solids: 500, extra: 3 }, phone: { moving: 60, kept: 300, go: 12, breaks: 4, blocks: 80, solids: 150, extra: 1 } };
+/** a landing that takes this much speed away in one tick breaks a lump (m/s); still is slower than this, for this long (s); nothing is loose for longer than OLD; a round waits for the last one to land for WAIT at most. A blow that takes more than HEARD is heard */
+const HARD = 5, HEARD = 2, STILL = { speed: .35, turn: .35, for: .5 }, OLD = 25, WAIT = .5;
 /** houses fall as heavy things do, not at the pull that makes the hero nimble (physics.ts: 30) */
 const PULL = 9.81 / 30, DEBRIS = groups(G_DEBRIS, G_WORLD | G_PLATFORM | G_DEBRIS | G_PLAYER | G_ENEMY);
 
@@ -28,12 +28,13 @@ export interface Stood { blocks: Block[]; joins: [number, number][]; solid: Uint
 export type Stage = 'lump' | 'bit' | 'heap';
 export interface Loose { readonly id: number; readonly of: string; stage: Stage; body: RAPIER.RigidBody; /** in the body's own axes */ parts: Part[]; mass: number; age: number; quiet: number; /** its speed a tick ago */ vx: number; vy: number; vz: number; landed: boolean; /** hit hard: it breaks when its turn comes */ broken: boolean; /** at rest: part of the ground now */ still: boolean; /** how large its lumps were cut (m) */ cut: number }
 
-interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider | null)[]; /** how many solids are made so far */ made: number; /** hit: it stands block by block now */ hit: boolean; /** lower than this and it has left the world */ low: number; gone: Uint8Array; rounds: { ids: number[]; blown: boolean; age: number }[]; /** of the round being let go: blocks still to go, lowest first */ going: number[][]; cut: number; next: Map<number, number[]>; air: Set<Loose> }
+interface House { what: Stood; body: RAPIER.RigidBody; solid: (RAPIER.Collider | null)[]; /** how many solids are made so far */ made: number; /** hit: it stands block by block now */ hit: boolean; /** lower than this and it has left the world */ low: number; gone: Uint8Array; rounds: { ids: number[]; blown: boolean; age: number; /** not before that many rounds of another house have come down */ after?: { h: House; n: number } }[]; /** rounds it was told of, rounds let go, and how long ago the last was (s) */ came: number; went: number; since: number; /** of the round being let go: blocks still to go, lowest first */ going: number[][]; cut: number; next: Map<number, number[]>; air: Set<Loose> }
 
 export class Collapse {
   readonly loose: Loose[] = []; readonly rubble: Loose[] = []; /** what came to rest on each solid, and what is loose, by its body */ private readonly on = new Map<number, Loose[]>(); private readonly of = new Map<number, Loose>();
   /** a body comes, or goes */ onBody: (l: Loose, here: boolean) => void = () => {};
   /** these blocks no longer stand; `blown`: by the blast itself, so they are dust and no bodies */ onGone: (of: string, ids: readonly number[], blown: boolean) => void = () => {};
+  /** something loose has hit something: where, how heavy (kg), and how much speed that took from it (m/s) */ onLand: (at: { x: number; y: number; z: number }, kg: number, speed: number) => void = () => {};
   /** a building now stands block by block, and its plain solids may go */ onOpen: (of: string) => void = () => {};
   /** how much of the most that may move is allowed now: less when pictures come late */ share = 1;
   private readonly houses = new Map<string, House>(); private count = 0;
@@ -42,13 +43,13 @@ export class Collapse {
   /** This building may be hit: its blocks are made solid beforehand, some each tick, and touch nothing yet. (The start hall's 3,541: 8 ticks of 3 ms, and 4 ms at the hit) */
   ready(of: string, what: Stood): void {
     if (this.houses.has(of)) return; const next = new Map<number, number[]>(); for (const [a, b] of what.joins) { (next.get(a) ?? next.set(a, []).get(a)!).push(b); (next.get(b) ?? next.set(b, []).get(b)!).push(a); }
-    this.houses.set(of, { what, body: this.phys.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()), solid: new Array<RAPIER.Collider | null>(what.blocks.length).fill(null), made: 0, hit: false, low: Math.min(...what.blocks.map((b) => b.y - b.hy)) - 60, gone: Uint8Array.from(what.solid, (v) => v ? 0 : 1), rounds: [], going: [], cut: 0, next, air: new Set() });
+    this.houses.set(of, { what, body: this.phys.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()), solid: new Array<RAPIER.Collider | null>(what.blocks.length).fill(null), made: 0, hit: false, low: Math.min(...what.blocks.map((b) => b.y - b.hy)) - 60, gone: Uint8Array.from(what.solid, (v) => v ? 0 : 1), rounds: [], came: 0, went: 0, since: 0, going: [], cut: 0, next, air: new Set() });
   }
   /** it is hit: from the next tick on it stands block by block, or as soon as those are made */
   open(of: string, what: Stood): void { this.ready(of, what); this.houses.get(of)!.hit = true; }
   opened(of: string): boolean { const h = this.houses.get(of); return !!h && h.hit && h.made > h.what.blocks.length; }
-  /** these go in the next round. `blown`: by the blast itself */
-  fall(of: string, ids: readonly number[], blown = false): void { this.houses.get(of)?.rounds.push({ ids: [...ids], blown, age: 0 }); }
+  /** these go in the next round. `blown`: by the blast itself. `by`: rubble of that house did it, and has to have landed first */
+  fall(of: string, ids: readonly number[], blown = false, by?: string): void { const h = this.houses.get(of), o = by === undefined || by === of ? undefined : this.houses.get(by); if (!h) return; h.came++; h.rounds.push({ ids: [...ids], blown, age: 0, ...(o ? { after: { h: o, n: o.came } } : {}) }); }
   /** a building that may be hit; whether one of its blocks no longer stands; all that do not, or are about to go; and how low it is before something of it has left the world */
   what(of: string): Stood | undefined { return this.houses.get(of)?.what; }
   lost(of: string, block: number): boolean { return !!this.houses.get(of)?.gone[block]; }
@@ -64,7 +65,7 @@ export class Collapse {
     for (const [of, h] of this.houses) { this.stand(of, h); if (this.opened(of)) this.let(of, h, dt); }
     for (const b of this.dead.splice(0, 4)) this.phys.world.removeRigidBody(b); if (!this.loose.length) return; const { limits } = this;
     for (const l of [...this.loose]) {
-      const v = l.body.linvel(), a = l.body.angvel(), lost = Math.hypot(v.x - l.vx, v.y - l.vy, v.z - l.vz); l.age += dt; if (lost > HARD && l.age > .05) { l.landed = true; if (l.stage === 'lump') l.broken = true; }
+      const v = l.body.linvel(), a = l.body.angvel(), lost = Math.hypot(v.x - l.vx, v.y - l.vy, v.z - l.vz); l.age += dt; if (lost > HEARD && l.age > .05) this.onLand(l.body.translation(), l.mass * 1000, lost); if (lost > HARD && l.age > .05) { l.landed = true; if (l.stage === 'lump') l.broken = true; }
       l.vx = v.x; l.vy = v.y; l.vz = v.z; l.quiet = Math.hypot(v.x, v.y, v.z) < STILL.speed && Math.hypot(a.x, a.y, a.z) < STILL.turn ? l.quiet + dt : 0; if (l.quiet > .1) l.landed = true;
       if (l.landed) this.houses.get(l.of)?.air.delete(l); if (l.body.translation().y < (this.houses.get(l.of)?.low ?? -1e9)) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.age > OLD && this.rest(l)) continue; else if (l.age > 2 * OLD) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.quiet > STILL.for && !this.touches(l, -1)) { if (l.stage === 'lump' && l.parts.some((p) => dense(p) <= HOLLOW) && this.touches(l, 1)) l.broken = true; else this.rest(l); }
     }
@@ -73,7 +74,7 @@ export class Collapse {
   }
 
   /** everything as it was before anything fell, but standing block by block */
-  reset(): void { for (const l of [...this.loose, ...this.rubble]) { this.bury(l.body); this.onBody(l, false); } this.loose.length = this.rubble.length = 0; this.on.clear(); this.of.clear(); for (const h of this.houses.values()) { h.rounds.length = h.going.length = 0; h.air.clear(); h.gone.set(h.what.solid.map((v) => v ? 0 : 1)); for (const c of h.solid) if (c && !c.isEnabled()) c.setEnabled(true); if (h.solid.some((c, i) => !c && h.what.solid[i])) h.made = 0; } }
+  reset(): void { for (const l of [...this.loose, ...this.rubble]) { this.bury(l.body); this.onBody(l, false); } this.loose.length = this.rubble.length = 0; this.on.clear(); this.of.clear(); for (const h of this.houses.values()) { h.rounds.length = h.going.length = 0; h.went = h.came; h.air.clear(); h.gone.set(h.what.solid.map((v) => v ? 0 : 1)); for (const c of h.solid) if (c && !c.isEnabled()) c.setEnabled(true); if (h.solid.some((c, i) => !c && h.what.solid[i])) h.made = 0; } }
   /** Gone at once, and taken out of the world four a tick: the engine walks through every solid of the city each time */
   private bury(b: RAPIER.RigidBody): void { b.setEnabled(false); this.dead.push(b); }
   private readonly dead: RAPIER.RigidBody[] = [];
@@ -87,9 +88,9 @@ export class Collapse {
   private most(): number { return Math.max(4, Math.floor(this.limits.moving * this.share)); }
   /** lets a round go: a few lumps each tick, the lowest first, so that none falls on one that has not left yet */
   private let(of: string, h: House, dt: number): void {
-    for (const r of h.rounds) r.age += dt; const r = h.rounds[0];
-    if (!h.going.length && r && (r.blown || !h.air.size || r.age > WAIT)) {
-      h.rounds.shift(); const ids = r.ids.filter((i) => !h.gone[i]); if (r.blown) { this.out(h, ids); this.onGone(of, ids, true); return; } if (!ids.length) return; h.air.clear();
+    h.since += dt; const r = h.rounds[0], o = r?.after, wait = !!o && (o.h.went < o.n || o.h.going.length > 0 || o.h.air.size > 0 && o.h.since <= WAIT); for (const q of h.rounds) q.age += dt;
+    if (!wait && !h.going.length && r && (r.blown || !h.air.size || r.age > WAIT)) {
+      h.rounds.shift(); h.went++; h.since = 0; const ids = r.ids.filter((i) => !h.gone[i]); if (r.blown) { this.out(h, ids); this.onGone(of, ids, true); return; } if (!ids.length) return; h.air.clear();
       // as many lumps as there is room for: the more fall at once, the larger they are
       const over = this.loose.length + Math.min(ids.length, 60) - this.most(); if (over > 0) for (const l of this.loose.filter((q) => q.landed && speed(q) < 2).sort((a, b) => b.age - a.age).slice(0, over)) this.rest(l); const room = Math.max(1, this.most() - this.loose.length);
       let l: number[][] = []; for (const cut of [5, 8, 12, 18, 30, 60, 1e6]) { l = lumps(h, ids, cut); h.cut = cut; if (l.length <= room * .8) break; }

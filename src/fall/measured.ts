@@ -30,6 +30,10 @@ const MIX = (w: number): Mix => [[0, 0], [w, 0], [-w, 0], [0, w], [0, -w]], NONE
 const STORM = 1 / 3, CROWD = .5;
 /** metres of give in whatever rubble lands on: it hits as hard as a weight let go from that height, but never harder than it takes to crush it */
 const GIVE = .3;
+/** what fell past everything of its own building: from where, how far down its foot was then, how heavy (kN), and what it takes to crush it */
+export interface Past { x: number; y: number; z: number; from: number; w: number; crush: number }
+/** rubble on a neighbour is worth a sum of its own once it adds this much to what a block carries already */
+const FELT = .03;
 
 export class Standing {
   readonly n: number; readonly m: number; /** what still stands, and which joints hold */ readonly alive: Uint8Array; readonly on: Uint8Array; readonly hinge: Uint8Array;
@@ -134,12 +138,30 @@ export class Standing {
     for (let i = 0; i < n; i++) { const q = far[st[i]]; let x = u[0][6 * q], z = u[0][6 * q + 2]; if (Math.hypot(x, z) <= .01) { x = u[1][6 * q]; z = u[1][6 * q + 2]; } const l = Math.hypot(x, z); if (l > 1e-3) { out[2 * i] = x / l; out[2 * i + 1] = z / l; } } return out; }
   /** What has just fallen lands on the first thing standing below it, a fifth at its middle and at four corners, and stays there. What tips over lands to one side, along an arc */
   private land(gone: readonly number[]): void {
-    const { pos, half, low, high, order, alive, held, st, way, rub, hit, daf } = this, foot = new Map<number, number>(); for (const i of gone) foot.set(st[i], Math.min(foot.get(st[i]) ?? 1e9, pos[3 * i + 1] - half[3 * i + 1])); const lands: [number, number, number][] = [];
+    const { pos, half, alive, st, way, rub, hit } = this, foot = new Map<number, number>(); for (const i of gone) foot.set(st[i], Math.min(foot.get(st[i]) ?? 1e9, pos[3 * i + 1] - half[3 * i + 1])); const lands: [number, number, number][] = [];
     for (const i of gone) { const x = pos[3 * i], y = pos[3 * i + 1], z = pos[3 * i + 2], y0 = foot.get(st[i])!, high0 = y - y0, wx = way[2 * i], wz = way[2 * i + 1], arc = (this.over[i] || this.tipped[i] && !this.shoved[i] && this.lostNow[i]) && Math.abs(wx) + Math.abs(wz) > .1, h = Math.min(half[3 * i], half[3 * i + 2]) * .6, w = ((this.d.dead[i] ?? 0) + rub[i]) / 5, bottom = y - this.reachOf(i, 1);
       for (let c = 0; c < 5; c++) { let px = x, py = y, pz = z; if (arc) { const a = (15 + 15 * c) * Math.PI / 180; px += wx * high0 * Math.sin(a); pz += wz * high0 * Math.sin(a); py = y0 + high0 * Math.cos(a); } else if (c) { px += c < 3 ? h : -h; pz += c % 2 ? h : -h; }
-        let on = -1, top = -1e9; for (const j of order) { const o = 3 * j; if (high[o + 1] <= top || low[o] > px || high[o] < px || low[o + 2] > pz || high[o + 2] < pz || low[o + 1] >= py || high[o + 1] > py + .6 || !alive[j] && !held[j]) continue; top = high[o + 1]; on = j; }
-        if (on < 0 || !alive[on]) continue; const fall = Math.max((arc ? y : bottom) - top, 0), crush = this.inside[10 * i + 3] * 4 * half[3 * i] * half[3 * i + 2] / 5 / Math.max(w, 1e-6), k = Math.max(Math.min(1 + Math.sqrt(1 + 2 * fall / GIVE), crush), 1); lands.push([on, w, Math.max(k / daf[on] - 1, 0) * w]); } }
+        const on = this.under(px, py, pz), p: Past = { x: px, y: py, z: pz, from: arc ? y : bottom, w, crush: this.inside[10 * i + 3] * 4 * half[3 * i] * half[3 * i + 2] / 5 }; if (on < 0) this.past.push(p); else if (alive[on]) lands.push([on, w, this.blow(on, p)]); } }
     for (const [on, w, more] of lands) { rub[on] += w; hit[on] += more; } for (const i of gone) rub[i] = 0;
+  }
+  /** the highest thing standing below a point: a block, or -1 */
+  private under(x: number, y: number, z: number): number { const { low, high, alive, held } = this; let on = -1, top = -1e9; for (const j of this.order) { const o = 3 * j; if (high[o + 1] <= top || low[o] > x || high[o] < x || low[o + 2] > z || high[o + 2] < z || low[o + 1] >= y || high[o + 1] > y + .6 || !alive[j] && !held[j]) continue; top = high[o + 1]; on = j; } return on; }
+  /** what it weighs more than itself while it lands */
+  private blow(on: number, p: Past): number { const fall = Math.max(p.from - this.high[3 * on + 1], 0), k = Math.max(Math.min(1 + Math.sqrt(1 + 2 * fall / GIVE), p.crush / Math.max(p.w, 1e-6)), 1); return Math.max(k / this.daf[on] - 1, 0) * p.w; }
+
+  /** what fell past all of this building in the last rounds, for whoever stands next door: take it out */ readonly past: Past[] = [];
+  /** is a neighbour still coming down? */ waits: () => boolean = () => false; /** nothing is left to ask here but the wind */ calm = false;
+  private box: number[] | null = null; /** something fell or gave way in the last round, here (shook) or next door too (stirred): what is left takes over its load all at once */ shook = false; stirred = false;
+  /** where a neighbour's rubble lands here: how high that is, and the block (-1: on the ground that belongs to it). Null: not here */
+  meets(p: Past): { top: number; on: number } | null {
+    const b = this.box ??= [0, 2].flatMap((c) => { let a = 1e9, e = -1e9; for (let i = 0; i < this.n; i++) { a = Math.min(a, this.low[3 * i + c]); e = Math.max(e, this.high[3 * i + c]); } return [a, e]; }); if (p.x < b[0] || p.x > b[1] || p.z < b[2] || p.z > b[3]) return null;
+    const on = this.under(p.x, p.y, p.z); return on < 0 ? null : { top: this.high[3 * on + 1], on: this.alive[on] ? on : -1 };
+  }
+  bear(on: number, p: Past): void { this.rub[on] += p.w; this.hit[on] += this.blow(on, p); }
+  /** After the last bear(): is it enough to ask what gives way? If not it lies there, and counts from the next time on */
+  felt(): boolean {
+    let much = false; for (let i = 0; i < this.n && !much; i++) if (this.alive[i]) { const w = this.own[i] + this.rub[i] + this.hit[i], more = w - this.W[i]; if (more <= 0) continue; let through = this.W[i]; for (let e = this.at[i]; e < this.at[i + 1]; e++) { const j = this.adj[e] < 0 ? ~this.adj[e] : this.adj[e]; if (this.on[j]) through = Math.max(through, Math.hypot(this.Q[0][6 * j], this.Q[0][6 * j + 1], this.Q[0][6 * j + 2])); } much = more > FELT * through; }
+    if (much) { this.load(); this.stirred = true; } else this.hit.fill(0); return much;
   }
   private readonly lostNow: Uint8Array;
   /** the weight of every block, with what lies on it now */
@@ -152,12 +174,15 @@ export class Standing {
     const { n, m, alive, on, ja, jb } = this; this.Q0 = this.Q[0].slice(); for (let j = 0; j < m; j++) for (let c = 0; c < 2; c++) if (this.hinge[2 * j + c]) this.Q0[6 * j + 4 + c] = 0; this.take(ids); let dyn = true; for (let round = 1; round < 500; round++) {
       const before = alive.slice(); let note = false, crack = 0; const ok = this.reach(), lost: number[] = []; for (let i = 0; i < n; i++) if (alive[i] && !ok[i]) lost.push(i); this.take(lost); this.lostNow.fill(0); for (const i of lost) this.lostNow[i] = 1; this.structures(); this.solve(); const u = this.u[0], far = new Float64Array(n); let any = false; for (let i = 0; i < n; i++) if (alive[i]) { const o = 6 * i; far[i] = Math.hypot(u[o], u[o + 1], u[o + 2]) + Math.hypot(u[o + 3], u[o + 4], u[o + 5]) * this.big[i]; if (far[i] > 1) any = true; }
       const free = new Uint8Array(n); let near = new Uint8Array(n); if (any) { const lab = this.label((j) => on[j] && far[ja[j]] > 1 && far[jb[j]] > 1), peak = new Float64Array(this.labels); for (let i = 0; i < n; i++) if (far[i] > 1) peak[lab[i]] = Math.max(peak[lab[i]], far[i]); for (let i = 0; i < n; i++) if (far[i] > 1) { near[i] = 1; if (far[i] > .1 * peak[lab[i]]) free[i] = 1; } const sag = near.slice(); for (let k = 0; k < 2; k++) { const w = near.slice(); for (let j = 0; j < m; j++) if (on[j] && ja[j] >= 0) { if (near[jb[j]]) w[ja[j]] = 1; if (near[ja[j]]) w[jb[j]] = 1; } near = w; } const cl = new Set<number>(), ss = new Set<number>(); for (let i = 0; i < n; i++) if (sag[i]) { cl.add(this.lab[i]); ss.add(this.st[i]); } for (let i = 0; i < n; i++) if (cl.has(this.lab[i]) && !ss.has(this.st[i])) near[i] = 1; }
-      const L = this.limits(dyn); this.watch?.(round, L); const over = new Uint8Array(n), ti = new Uint8Array(n); for (let i = 0; i < n; i++) if (alive[i]) { if (this.rho[i] >= .95 && !free[i]) over[i] = 1; if (this.tip[this.st[i]] >= 1) ti[i] = 1; }
+      if (this.stirred) { dyn = true; this.stirred = false; } const L = this.limits(dyn); this.watch?.(round, L); const over = new Uint8Array(n), ti = new Uint8Array(n); for (let i = 0; i < n; i++) if (alive[i]) { if (this.rho[i] >= .95 && !free[i]) over[i] = 1; if (this.tip[this.st[i]] >= 1) ti[i] = 1; }
       if (this.leanOn((i) => free[i] || over[i] || ti[i])) { yield lost; continue; }
       if (any) { this.take(Array.from(free.keys()).filter((i) => free[i])); const cl = new Set<number>(), ss = new Set<number>(); for (let i = 0; i < n; i++) if (near[i]) ss.add(this.st[i]); const lab = this.label((j) => on[j]); for (let i = 0; i < n; i++) if (near[i]) cl.add(lab[i]); for (let j = 0; j < m; j++) if (near[jb[j]] || ja[j] >= 0 && near[ja[j]]) L.use[j] = 0; for (let i = 0; i < n; i++) { if (near[i]) L.cut[i] = 0; if (cl.has(lab[i])) over[i] = 0; if (ss.has(this.st[i])) ti[i] = 0; } }
       let g = this.give(L, ti, over); crack = g.crack; note = g.off > 0 || ti.some((v) => v); const same = (): boolean => { for (let i = 0; i < n; i++) if (before[i] !== alive[i]) return false; return true; };
-      if (!g.moved && !crack && same()) { const w = this.gusts(); if (!w) return; if (w.tip.some((v) => v) && this.leanOn((i) => w.tip[i])) { yield []; continue; } g = this.give(w, w.tip, new Uint8Array(n), w.way); note = g.off > 0 || w.tip.some((v) => v); if (!g.moved && !g.crack) return; }
-      this.Q0 = this.Q[0].slice(); for (let j = 0; j < m; j++) for (let c = 0; c < 2; c++) if (this.hinge[2 * j + c]) this.Q0[6 * j + 4 + c] = 0; const gone: number[] = []; for (let i = 0; i < n; i++) if (before[i] && !alive[i]) gone.push(i); this.hit.fill(0); if (gone.length && this.rubble) this.land(gone); this.load(); dyn = gone.length > 0 || note; yield gone; } }
+      if (!g.moved && !crack && same()) {
+        // the wind has its say when all is still, next door too
+        if (this.waits()) { this.calm = !this.hit.some((v) => v); this.hit.fill(0); this.load(); this.Q0 = this.Q[0].slice(); for (let j = 0; j < m; j++) for (let c = 0; c < 2; c++) if (this.hinge[2 * j + c]) this.Q0[6 * j + 4 + c] = 0; dyn = false; this.shook = false; yield []; this.calm = false; continue; }
+        const w = this.gusts(); if (!w) return; if (w.tip.some((v) => v) && this.leanOn((i) => w.tip[i])) { yield []; continue; } g = this.give(w, w.tip, new Uint8Array(n), w.way); note = g.off > 0 || w.tip.some((v) => v); if (!g.moved && !g.crack) return; }
+      this.Q0 = this.Q[0].slice(); for (let j = 0; j < m; j++) for (let c = 0; c < 2; c++) if (this.hinge[2 * j + c]) this.Q0[6 * j + 4 + c] = 0; const gone: number[] = []; for (let i = 0; i < n; i++) if (before[i] && !alive[i]) gone.push(i); this.hit.fill(0); if (gone.length && this.rubble) this.land(gone); this.load(); dyn = this.shook = gone.length > 0 || note; yield gone; } }
   /** feet that would lift or turn on their edge in a gust: worked out again with those feet off the ground, one wind at a time */
   private gusts(): (Uses & { tip: Uint8Array; way: Float64Array }) | null {
     const { n, m, on, ja, jb, jt, W, alive, lean, basal } = this, mix = MIX(STORM), feet: number[] = [], w2 = [0, 0], bad = mix.map((): number[] => []), T0 = performance.now(); for (let j = 0; j < m; j++) if (on[j] && (basal[j] || lean[j])) feet.push(j); if (!feet.length) return null;

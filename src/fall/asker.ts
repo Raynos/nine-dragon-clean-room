@@ -4,32 +4,41 @@
 // as a building does it that creaks before it goes.
 import type { Graph } from './graph';
 import { Judge } from './judge';
-import { Standing, type Measured } from './measured';
+import { Standing, type Measured, type Past } from './measured';
 
 /** a building made of measured pieces, or a plan made by rule */
 export type Building = { measured: Measured } | { graph: Graph };
-export type Ask = { open: string; what: Building; /** what was gone before, from a save */ gone?: number[] } | { lose: string; ids: number[] } | { close: string };
-/** `gone`: what goes in this round, `ms`: how long the sum took. `quiet`: nothing more goes */
-export type Answer = { of: string; ready: number } | { of: string; round: number; gone: number[]; ms: number } | { of: string; quiet: true };
+export type Ask = { open: string; what: Building; /** what was gone before, from a save */ gone?: number[] } | { lose: string; ids: number[] } | { close: string } | { /** how many houses beside the one that was hit may come down with it */ extra: number };
+/** `gone`: what goes in this round, `ms`: how long the sum took, `by`: the house whose rubble started it. `quiet`: nothing more goes */
+export type Answer = { of: string; ready: number } | { of: string; round: number; gone: number[]; ms: number; by?: string } | { of: string; quiet: true };
 
-interface Judging { without(ids: readonly number[]): void; lose(ids: readonly number[]): Generator<number[]> }
+interface Judging { without(ids: readonly number[]): void; lose(ids: readonly number[]): Generator<number[]>; past?: Past[]; meets?(p: Past): { top: number; on: number } | null; waits?: () => boolean; calm?: boolean; shook?: boolean; stirred?: boolean; bear?(on: number, p: Past): void; felt?(): boolean }
 /** The thread's own half: it holds the buildings that were opened, and works on one round at a time, so that a new blast never waits for more than a round */
 export class Court {
-  private readonly open = new Map<string, { judge: Judging; run: Generator<number[]> | null; more: number[]; round: number }>();
+  private readonly open = new Map<string, { judge: Judging; run: Generator<number[]> | null; more: number[]; round: number; by?: string; /** rubble has just hit it */ hurt?: boolean }>(); private extra = 3; /** none of them moves any more: now the wind */ private still = false;
   constructor(private readonly say: (a: Answer) => void, private readonly now: () => number = () => performance.now()) {}
   ask(q: Ask): void {
-    if ('open' in q) { const t = this.now(), judge = 'measured' in q.what ? new Standing(q.what.measured) : new Judge(q.what.graph); if (q.gone) judge.without(q.gone); this.open.set(q.open, { judge, run: null, more: [], round: 0 }); this.say({ of: q.open, ready: this.now() - t }); }
+    if ('open' in q) { const t = this.now(), judge: Judging = 'measured' in q.what ? new Standing(q.what.measured) : new Judge(q.what.graph); if (q.gone) judge.without(q.gone); judge.waits = () => { if (this.still) return false; for (const [of, b] of this.open) if (of !== q.open && b.run && !b.judge.calm) return true; return false; }; this.open.set(q.open, { judge, run: null, more: [], round: 0 }); this.say({ of: q.open, ready: this.now() - t }); }
+    else if ('extra' in q) this.extra = q.extra;
     else if ('close' in q) this.open.delete(q.close);
     else this.open.get(q.lose)?.more.push(...q.ids);
   }
   /** is there anything left to work out? */
-  get busy(): boolean { for (const b of this.open.values()) if (b.run || b.more.length) return true; return false; }
+  get busy(): boolean { for (const b of this.open.values()) if (b.run || b.more.length || b.hurt) return true; return false; }
   /** one round of every building that is still coming down */
   step(): void {
-    for (const [of, b] of this.open) {
-      if (!b.run && !b.more.length) continue; const t = this.now(); if (b.more.length) { b.run = b.judge.lose(b.more); b.more = []; }
-      const r = b.run!.next(); if (r.done) { b.run = null; if (!b.more.length) this.say({ of, quiet: true }); } else this.say({ of, round: ++b.round, gone: r.value, ms: this.now() - t });
+    this.still = true; for (const b of this.open.values()) if (b.more.length || b.hurt || b.run && !b.judge.calm) this.still = false; const fell: [string, Past[]][] = []; for (const [of, b] of this.open) {
+      if (!b.more.length && !b.hurt && (!b.run || b.judge.calm && !this.still)) continue; const t = this.now(); if (b.more.length || !b.run) { b.judge.calm = false; if (b.more.length) b.by = undefined; b.run = b.judge.lose(b.more); b.more = []; } b.hurt = false;
+      const r = b.run!.next(); if (r.done) { b.run = null; if (!b.more.length) this.say({ of, quiet: true }); } else this.say({ of, round: ++b.round, gone: r.value, ms: this.now() - t, ...(b.by ? { by: b.by } : {}) }); const p = b.judge.past?.splice(0); if (p?.length) fell.push([of, p]);
     }
+    const shook = [...this.open.values()].some((b) => b.judge.shook); for (const b of this.open.values()) { b.judge.shook = false; if (shook && b.run) b.judge.stirred = true; }
+    for (const [of, p] of fell) this.next(of, p); if (!this.busy) for (const b of this.open.values()) b.by = undefined;
+  }
+  /** what fell past one house lands on the one next door, and that one is asked too: three of them, or one on a phone, and no more */
+  private next(from: string, past: readonly Past[]): void {
+    const hit = new Set<string>(); for (const p of past) { let best: { top: number; on: number } | null = null, at = ''; for (const [of, b] of this.open) { if (of === from) continue; const m = b.judge.meets?.(p); if (m && (!best || m.top > best.top)) { best = m; at = of; } } if (!best || best.on < 0) continue;
+      const b = this.open.get(at)!; if (!b.run && !b.by && !hit.has(at)) { let n = 0; for (const [of, q] of this.open) if (q.by || hit.has(of) && !q.run) n++; if (n >= this.extra) continue; } hit.add(at); b.judge.bear!(best.on, p); }
+    for (const of of hit) { const b = this.open.get(of)!; if (b.judge.felt!()) { b.hurt = true; b.by ??= from; } }
   }
 }
 
@@ -48,12 +57,13 @@ export class Ties {
 
 /** The game's half. `onRound` is called for every batch that goes, the first within lose() itself; no piece is ever named twice */
 export class Asker {
-  onRound: (of: string, gone: number[], ms: number) => void = () => {}; onQuiet: (of: string) => void = () => {}; onReady: (of: string, ms: number) => void = () => {};
+  onRound: (of: string, gone: number[], ms: number, by?: string) => void = () => {}; onQuiet: (of: string) => void = () => {}; onReady: (of: string, ms: number) => void = () => {};
   private readonly ties = new Map<string, { ties: Ties | null; gone: Uint8Array }>();
   constructor(private readonly post: (q: Ask) => void) {}
   /** a worker that answers, and an asker for it */
   static thread(): { asker: Asker; end: () => void } { const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), asker = new Asker((q) => w.postMessage(q)); w.onmessage = (e: MessageEvent<Answer>) => asker.hear(e.data); return { asker, end: () => w.terminate() }; }
   open(of: string, what: Building, gone: number[] = []): void { this.ties.set(of, 'measured' in what ? { ties: new Ties(what.measured), gone: new Uint8Array(what.measured.nb) } : { ties: null, gone: new Uint8Array(what.graph.pieces.length) }); if (gone.length) { const b = this.ties.get(of)!; for (const i of gone) b.gone[i] = 1; b.ties?.lose(gone); } this.post({ open: of, what, ...(gone.length ? { gone } : {}) }); }
+  /** how many houses beside the one that was hit may come down with it */ extra(n: number): void { this.post({ extra: n }); }
   close(of: string): void { this.ties.delete(of); this.post({ close: of }); }
   lose(of: string, ids: readonly number[]): void {
     const b = this.ties.get(of); if (!b) return; const fresh = ids.filter((i) => !b.gone[i]); if (!fresh.length) return; for (const i of fresh) b.gone[i] = 1; const loose = b.ties ? b.ties.lose(fresh) : []; for (const i of loose) b.gone[i] = 1;
@@ -61,6 +71,6 @@ export class Asker {
   }
   hear(a: Answer): void {
     if ('ready' in a) { this.onReady(a.of, a.ready); return; } if ('quiet' in a) { this.onQuiet(a.of); return; } const b = this.ties.get(a.of); if (!b) return;
-    const now = a.gone.filter((i) => !b.gone[i]); for (const i of now) b.gone[i] = 1; const loose = b.ties && now.length ? b.ties.lose(now) : []; for (const i of loose) b.gone[i] = 1; if (now.length) this.onRound(a.of, [...now, ...loose], a.ms);
+    const now = a.gone.filter((i) => !b.gone[i]); for (const i of now) b.gone[i] = 1; const loose = b.ties && now.length ? b.ties.lose(now) : []; for (const i of loose) b.gone[i] = 1; if (now.length) this.onRound(a.of, [...now, ...loose], a.ms, a.by);
   }
 }

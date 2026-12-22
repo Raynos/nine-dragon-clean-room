@@ -1,6 +1,7 @@
 // Does the game (src/fall/measured.ts) bring down what the city's tester brings down?     (exit 1 if not)
 //   node tools/fall/same.mjs small            supports taken out of the tester's small example cities
 //   PIECES=folder node tools/fall/same.mjs hall 2       the start hall: ten heavy supports, ten light ones, at least three that bring nothing down. 2: which ones
+//   PIECES=file.json node tools/fall/same.mjs cut       any pieces, as core.City takes them, and a list `seam`: the pieces that are cut all at once
 // It asks core.py afresh each time, so a rule that changes there shows here, with the round and the joint or block where the two part.
 // Cities that need a rule the game has not got are named, never counted as the same. OLD=1 takes the tester's last answers again. ONLY=support: just that one. ROUNDS=40: how many rounds are held against each other number by number (6). RUBBLE=0: what lands weighs nothing, on both sides.
 // TIES=last: where a column's own weight pushes no block of it sideways, they are all equal, and the tester lets its sort pick the one that says which way it goes over: at the foot, that is no way at all. This has it take the last, as the game does. Nothing else changes.

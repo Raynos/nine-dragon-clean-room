@@ -5,15 +5,20 @@ import type { Asker, Building } from './asker';
 import { pack, unpack } from './keep';
 import { Collapse, fromGraph, fromMeasured, LIMITS, type Limits, type Stood } from './collapse';
 
+type At = { x: number; y: number; z: number };
+/** what a fall tells whoever makes it heard (src/audio/fall-sounds.ts) */
+export interface Heard { blast(at: At, size?: number): void; warn(at: At, secs?: number): void; land(at: At, kg: number, speed: number): void; tick(dt: number): void }
+
 export class Falls {
   readonly collapse: Collapse;
   /** this building is ours from now on, solids and picture */ onOpen: (of: string, what: Stood) => void = () => {};
   /** these will give way next: creaking, dust and cracks until they do */ onWarn: (of: string, ids: readonly number[]) => void = () => {};
+  /** what it sounds like, if anybody listens (src/audio/fall-sounds.ts) */ sounds: Heard | null = null;
   /** how long the last round's sum took (ms, in its own thread) */ took = 0;
   private readonly all = new Map<string, { what: Building; stood: Stood | null; hit: boolean }>(); private blown = new Set<number>();
   constructor(phys: Physics, private readonly asker: Asker, limits: Limits = LIMITS.laptop) {
     this.collapse = new Collapse(phys, limits);
-    asker.onRound = (of, ids, ms) => { const by = ids.filter((i) => this.blown.has(i)), then = ids.filter((i) => !this.blown.has(i)); if (ms) this.took = ms; if (by.length) this.collapse.fall(of, by, true); if (then.length) { this.collapse.fall(of, then); this.onWarn(of, then); } };
+    this.collapse.onLand = (at, kg, speed) => this.sounds?.land(at, kg, speed); asker.extra(limits.extra); asker.onRound = (of, ids, ms, next) => { if (ids.length) this.touch(of); const by = ids.filter((i) => this.blown.has(i)), then = ids.filter((i) => !this.blown.has(i)); if (ms) this.took = ms; if (by.length) this.collapse.fall(of, by, true); if (then.length) { this.collapse.fall(of, then, false, next); this.onWarn(of, then); if (this.sounds) this.sounds.warn(middle(this.stood(of), then), .5); } };
   }
   /** a building that may be hit: the thread works out how it stands, beforehand. `kept`: what a save says of it (keep) */
   add(of: string, what: Building, kept?: unknown): void {
@@ -22,9 +27,11 @@ export class Falls {
   }
   /** for the save: one bit a block, '' while all of it stands */
   keep(of: string): string { return pack(this.collapse.gone(of)); }
+  /** it is hit, or the house next door has come down on it: from now on it stands block by block */
+  private touch(of: string): void { const b = this.all.get(of); if (!b || b.hit) return; b.hit = true; this.onOpen(of, this.stood(of)); this.collapse.open(of, this.stood(of)); }
   /** these blocks are gone */
   lose(of: string, ids: readonly number[]): void {
-    const b = this.all.get(of); if (!b || !ids.length) return; if (!b.hit) { b.hit = true; this.onOpen(of, this.stood(of)); this.collapse.open(of, this.stood(of)); } this.blown = new Set(ids); this.asker.lose(of, ids); this.blown.clear();
+    const b = this.all.get(of); if (!b || !ids.length) return; this.touch(of); this.sounds?.blast(middle(this.stood(of), ids), Math.min(1.5, .4 + ids.length / 20)); this.blown = new Set(ids); this.asker.lose(of, ids); this.blown.clear();
   }
   /** everything that has a part within `radius` of a point goes. How many blocks that was */
   bang(at: { x: number; y: number; z: number }, radius: number): number {
@@ -32,7 +39,9 @@ export class Falls {
       // the point in the block's own axes
       const s = 2 * (z * q.y - y * q.z), t = 2 * (x * q.z - z * q.x), u = 2 * (y * q.x - x * q.y), px = x + q.w * s + (u * q.y - t * q.z), py = y + q.w * t + (s * q.z - u * q.x), pz = z + q.w * u + (t * q.x - s * q.y); if (Math.hypot(Math.max(Math.abs(px) - b.hx, 0), Math.max(Math.abs(py) - b.hy, 0), Math.max(Math.abs(pz) - b.hz, 0)) <= radius) ids.push(i); } n += ids.length; this.lose(of, ids); } return n;
   }
-  tick(dt: number): void { this.collapse.tick(dt); }
+  tick(dt: number): void { this.collapse.tick(dt); this.sounds?.tick(dt); }
   *known(): Generator<[string, Stood]> { for (const of of this.all.keys()) yield [of, this.stood(of)]; }
   private stood(of: string): Stood { const b = this.all.get(of)!; return b.stood ??= 'graph' in b.what ? fromGraph(b.what.graph) : fromMeasured(b.what.measured); }
 }
+/** the middle of these blocks, by weight */
+function middle(s: Stood, ids: readonly number[]): At { let x = 0, y = 0, z = 0, m = 0; for (const i of ids) { const b = s.blocks[i], w = b.mass + 1e-6; x += b.x * w; y += b.y * w; z += b.z * w; m += w; } return { x: x / m, y: y / m, z: z / m }; }

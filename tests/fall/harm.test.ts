@@ -4,7 +4,7 @@ import { Physics } from '../../src/core/physics';
 import { Asker, Court, type Ask } from '../../src/fall/asker';
 import { LIMITS } from '../../src/fall/collapse';
 import { Falls } from '../../src/fall/falls';
-import { blow, Harm, Riders, type Ending } from '../../src/fall/harm';
+import { blow, Harm, Riders, struck, type Ending, type Him } from '../../src/fall/harm';
 import { pack, unpack } from '../../src/fall/keep';
 import type { Graph } from '../../src/fall/graph';
 import { compile } from '../../src/plan/compile';
@@ -23,6 +23,10 @@ describe('standing under a fall', () => {
   it('the Red Door block comes down on somebody at its foot, and passes by one who stands far off', async () => {
     const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], under = man(p.x, floor, p.z), far = man(p.x + 90, floor, p.z); let hurt = 0, off = 0; step(10); falls.lose('b', foot);
     step(180, () => { harm.tick(DT); hurt += harm.on('under', under, DT)?.hurt ?? 0; off += harm.on('far', far, DT)?.hurt ?? 0; }); expect(hurt).toBeGreaterThan(.5); expect(off).toBe(0);
+  });
+  it('the hero is one of them: he loses health, and dies of it once', async () => {
+    const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], one = (x: number): Him & { deaths: number; st: string } => ({ pos: { x, y: floor, z: p.z }, vital: { hp: 100, max: 100 }, st: 'move', deaths: 0, die() { this.deaths++; this.st = 'dead'; } }), under = one(p.x), off = one(p.x + 90); step(10); falls.lose('b', foot);
+    step(180, () => { harm.tick(DT); struck(under, harm, DT); struck(off, harm, DT); }); expect(under.vital.hp).toBe(0); expect(under.deaths).toBe(1); expect(off.vital.hp).toBe(100); expect(off.deaths).toBe(0);
   });
   it('not while it stands, and not from rubble that lies still', async () => {
     const { falls, step, foot, floor, g } = await place(), harm = new Harm(falls.collapse), p = g.pieces[foot[0]], who = man(p.x, floor + 1, p.z); let hurt = 0; step(60, () => { harm.tick(DT); hurt += harm.on('a', who, DT)?.hurt ?? 0; }); expect(hurt).toBe(0);

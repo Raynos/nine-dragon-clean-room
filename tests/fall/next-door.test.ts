@@ -1,0 +1,49 @@
+// What falls on the house next door. Two houses that are worked out apart, each from its own pieces, and hand each other their rubble, must
+// lose the same blocks as when both are put in as one: that sum is the one held against the city's tester (tools/fall/same.mjs).
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { Physics } from '../../src/core/physics';
+import { Asker, Court, type Ask } from '../../src/fall/asker';
+import { LIMITS } from '../../src/fall/collapse';
+import { Falls } from '../../src/fall/falls';
+import { Standing, type Measured } from '../../src/fall/measured';
+
+type Told = { city: string; d: Measured } | { city: string; took: string; blocks: number[] };
+const told = JSON.parse(readFileSync(new URL('./told.json', import.meta.url), 'utf8')) as Told[], cities = new Map(told.flatMap((q) => 'd' in q ? [[q.city, q.d] as const] : [])), takes = told.flatMap((q) => 'took' in q ? [q] : []);
+/** a house `x, y, z` further on, so many times as heavy and as strong, and without the ground it stands on, which would catch its rubble */
+const over = (d: Measured, heavy: number, x: number, y: number, z: number): Measured => { const by = [x, y, z], move = (v: Measured['pos']) => v.map((p, i) => (p ?? 0) + by[i % 3]), times = (v: number | null) => v === null ? v : v * heavy; return { ...d, pos: move(d.pos), jp: move(d.jp), half: d.half.map((v, i) => d.held[Math.floor(i / 3)] ? .01 : v), dead: d.dead.map(times), inside: d.inside.map(times), lim: d.lim.map((v, i) => i % 7 < 3 ? times(v) : v) }; };
+/** both put in as one city, the second house's blocks after the first's */
+const one = (a: Measured, b: Measured): Measured => {
+  const n = a.nb, m = a.nj, on = (l: readonly number[], r: readonly number[], by: number): number[] => [...l, ...r.map((v) => v < 0 ? v : v + by)], R = a.ring!, r = b.ring!, B = a.bed!, e = b.bed!, p = a.pieces.length;
+  const both = Object.fromEntries((['pos', 'half', 'rot', 'dead', 'live', 'held', 'daf', 'inside', 'axes', 'jt', 'jp', 'jf', 'k', 'lim', 'fl', 'lean', 'basal', 'face', 'qz', 'gust'] as const).map((k) => [k, [...a[k], ...b[k]]])) as Partial<Measured>;
+  return { ...a, ...both, nb: n + b.nb, nj: m + b.nj, pieces: [...a.pieces, ...b.pieces], pc: on(a.pc, b.pc, p), ja: on(a.ja, b.ja, n), jb: on(a.jb, b.jb, n), group: on(a.group, b.group, Math.max(-1, ...a.group) + 1),
+    ring: { j: on(R.j, r.j, m), node: on(R.node, r.node, R.n), sign: [...R.sign, ...r.sign], n: R.n + r.n, plate: on(R.plate, r.plate, p), cap: [...R.cap, ...r.cap], share: [...R.share, ...r.share] },
+    shade: { b: on(a.shade.b, b.shade.b, n), ax: [...a.shade.ax, ...b.shade.ax], area: [...a.shade.area, ...b.shade.area], o: on(a.shade.o, b.shade.o, n) },
+    bed: { j: on(B.j, e.j, m), b: on(B.b, e.b, n), a: [...B.a, ...e.a], foot: on(B.foot, e.foot, m), q: [...B.q, ...e.q], area: [...B.area, ...e.area] } };
+};
+/** the thread's half and the game's, without a thread; every answer goes through the post as it would */
+const hall = (): { asker: Asker; court: Court; run: (steps?: number) => void } => { const mail: Ask[] = [], asker: Asker = new Asker((q) => mail.push(structuredClone(q))), court = new Court((a) => asker.hear(structuredClone(a)), () => 0); return { asker, court, run: (steps = 2000) => { for (let i = 0; i < steps; i++) { while (mail.length) court.ask(mail.shift()!); if (!court.busy) return; court.step(); } throw new Error('it never ends'); } }; };
+const apart = (houses: Record<string, Measured>, hit: string, ids: number[], extra?: number): Map<string, Set<number>> => { const { asker, run } = hall(), out = new Map(Object.keys(houses).map((k) => [k, new Set<number>()])); asker.onRound = (of, gone) => { for (const i of gone) { expect(out.get(of)!.has(i)).toBe(false); out.get(of)!.add(i); } }; if (extra !== undefined) asker.extra(extra); for (const [k, d] of Object.entries(houses)) asker.open(k, { measured: d }); asker.lose(hit, ids); run(); return out; };
+const key = (s: Iterable<number>): string => [...s].sort((a, b) => a - b).join();
+
+describe('the house next door', () => {
+  it('worked out apart or as one, the same blocks fall', { timeout: 60_000 }, () => {
+    let all = 0, same = 0, hurt = 0, off = 0; for (const heavy of [1, 25]) for (const [x, y] of [[6.13, 30], [3.29, 120]]) for (const b of cities.values()) for (const q of takes) {
+      const a = over(cities.get(q.city)!, heavy, x, y, 1.83), both = [...q.blocks, ...[...new Standing(one(a, b)).lose(q.blocks)].flat()], two = apart({ a, b }, 'a', q.blocks), below = both.filter((i) => i >= a.nb).map((i) => i - a.nb); all++; if (below.length) hurt++; if (key(two.get('a')!) === key(both.filter((i) => i < a.nb)) && key(two.get('b')!) === key(below)) same++; else off = Math.max(off, Math.abs(two.get('b')!.size - below.length) / b.nb); }
+    // (the tester drops the push of the wind on what leans for the whole city as soon as one block anywhere runs away. Two houses apart do not
+    // know that of each other: it makes the few that differ, and those by a few blocks)
+    expect(all).toBe(180); expect(hurt).toBeGreaterThan(100); expect(same / all).toBeGreaterThan(.97); expect(off).toBeLessThan(.15);
+  });
+  it('and not when the first keeps its rubble to itself', () => { const a = over(cities.get('case-loop-stands')!, 25, 3.29, 120, 1.83), b = cities.get('known-one_side-stands')!, q = takes.find((t) => t.took === 'side2')!; expect(apart({ a, b }, 'a', q.blocks).get('b')!.size).toBeGreaterThan(20); expect(apart({ a, b }, 'a', q.blocks, 0).get('b')!.size).toBe(0); });
+  it('no more houses are taken in than there is time for', () => {
+    // three below, side by side, and one above that comes down on all of them
+    const q = takes.find((t) => t.took === 'side2')!, a = over(cities.get('case-loop-stands')!, 25, 0, 60, 0), b = cities.get('known-sticks-stands')!, houses = { a, left: over(b, 1, -9, 0, 0), middle: b, right: over(b, 1, 9, 0, 0) }, hit = (n?: number): number => [...apart(houses, 'a', q.blocks, n)].filter(([k, s]) => k !== 'a' && s.size).length;
+    expect(hit()).toBeGreaterThan(1); expect(hit(1)).toBe(1);
+  });
+  it('the bodies: next door breaks only once the rubble that did it has landed', { timeout: 60_000 }, async () => {
+    const q = takes.find((t) => t.took === 'side2')!, a = over(cities.get('case-loop-stands')!, 25, 3.29, 40, 1.83), b = cities.get('known-one_side-stands')!, phys = await Physics.create(), { asker, run } = hall(), falls = new Falls(phys, asker, LIMITS.laptop), opened: string[] = []; phys.addStatic([{ x: 0, y: -6, z: 0, hx: 200, hy: 1, hz: 200 }]);
+    falls.onOpen = (of) => opened.push(of); falls.add('a', { measured: a }); falls.add('b', { measured: b }); expect(opened).toEqual([]); falls.lose('a', q.blocks); expect(opened).toEqual(['a']); run(); expect(opened).toEqual(['a', 'b']);
+    let first = -1, down = -1, t = 0; const c = falls.collapse; for (; t < 60 * 60 && (c.busy || t < 60); t++) { falls.tick(1 / 60); phys.step(); if (down < 0 && c.loose.some((l) => l.of === 'a' && l.landed)) down = t; if (first < 0 && b.held.some((h, i) => !h && c.lost('b', i))) first = t; }
+    expect(first).toBeGreaterThan(-1); expect(down).toBeGreaterThan(-1); expect(first).toBeGreaterThanOrEqual(down); expect(c.busy).toBe(false); phys.world.free();
+  });
+});
