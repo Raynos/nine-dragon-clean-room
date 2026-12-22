@@ -28,7 +28,7 @@ def houses(P,v,skip=()):
     for i in np.argsort(-n,kind='stable'):
         p=P[i]; h=p.get('homes')
         if not n[i]: break
-        if h and p['id'] not in skip: k=p['look']; R.append([round(x,2) for x in (*p['c'],*p['size'])]+[round(p['yaw'],1),h['storeys'],h['storey'],h['first'],*h['windows'],round(k['glow'],2),k['seed'],*(round(x,2) for x in k['colour']),int(n[i])])
+        if h and 'storeys' in h and p['id'] not in skip: k=p['look']; R.append([round(x,2) for x in (*p['c'],*p['size'])]+[round(p['yaw'],1),h['storeys'],h['storey'],h['first'],*h['windows'],round(k['glow'],2),k['seed'],*(round(x,2) for x in k['colour']),int(n[i])])
     return R
 if __name__=='__main__':
     if sys.argv[1:]==['try']:
