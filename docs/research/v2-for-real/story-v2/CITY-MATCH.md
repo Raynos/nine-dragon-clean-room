@@ -218,8 +218,11 @@ is the newer. The numbers were read, not measured in the model.
 |       | way down        | station       | pump shaft    | runs as low as the |
 |       |                 |               |               | welded gate        |
 | M19   | The water main  | great bridge  | to +88        | Both. The tank is  |
-|       |                 |               |               | above the rim. The |
-|       |                 |               |               | pipe comes down    |
+|       |                 |               |               | on the east shelf  |
+|       |                 |               |               | at +145, fed by    |
+|       |                 |               |               | the lake above the |
+|       |                 |               |               | rim. The pipe      |
+|       |                 |               |               | comes down         |
 |       |                 |               |               | inside the cliff   |
 |       |                 |               |               | and past the foot  |
 |       |                 |               |               | of the bridge      |
@@ -260,8 +263,9 @@ In the order the player meets them.
     branches off to the Gardens at the mast (M16).
 11. **One lamp in the beach hall.** The model has a ring of them. It wants one,
     as big as a house, on four chains, with a hand wheel to let it down (M16).
-12. **The water main:** a tank above the rim, a shaft in the cliff, a pipe under
-    the street and grilles at the bridge (M19).
+12. **The water main:** a tank on the east shelf at +145, fed from a lake above
+    the rim, a shaft in the cliff, a pipe under the street and grilles at the
+    bridge (M19).
 13. **Storm doors** just under the start square, with one leaf that is wound
     open by hand (M9, M19, M20). The queue at it, and the way from it to the New
     Tower's front door, have to be in sight from the last street (M20).
