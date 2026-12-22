@@ -12,18 +12,38 @@ def bolts(sel,d):
     """a piece marked cliff=(wall, s) is bolted to the rock behind it: give it that rock, from the real face inwards and no higher than the piece, and a pinned joint. A piece that does not reach the rock gets no bolt"""
     for q in sel:
         if not q.get('cliff') or q['own']!='upper': continue
-        x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; v=rock_v(x,z,q['yaw'],top); id='bolt.'+q['id']; a=math.radians(q['yaw'])
+        x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; yw=q['yaw']; t=(yw-B[q['cliff'][0]].yaw(q['cliff'][1])+180)%360-180
+        if 45<abs(t)<135: yw-=math.copysign(90,t); L,D=D,L      # a wall that runs into the hill end on
+        id='bolt.'+q['id']; a=math.radians(yw); vs=[rock_v(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (-1,0,1)]; v=None if None in vs else max(vs)      # from where the rock is there over the whole width of the piece
         if v is None or v>D/2+.05: print('   NO ROCK TO BOLT TO',q['id'],v,D/2); continue
-        v=max(v,-D/2+.02); d['pieces'].append(dict(id=id,kind='ground',mat='rock',mid=[x+math.sin(a)*(v+2.),(top-262)/2,z+math.cos(a)*(v+2.)],size=[max(L,1.)*.98,top+262,4.],yaw=q['yaw'])); d['joints'].append(dict(a=q['id'],b=id,type='anchor'))
+        v=max(v,-D/2+.02); d['pieces'].append(dict(id=id,kind='ground',mat='rock',mid=[x+math.sin(a)*(v+2.),(top-262)/2,z+math.cos(a)*(v+2.)],size=[max(L,1.)*.98,top+262,4.],yaw=yw)); d['joints'].append(dict(a=q['id'],b=id,type='anchor'))
 def beachrock(sel,d):
     """the hall is cut in solid rock: rock beside its walls up to where the ribs begin, and all the rock above lying on the ribs"""
-    S=[q for q in sel if q['id'].startswith('u.beach.side')]
+    S=[q for q in sel if q['id'].startswith('u.beach.skew')]
     if not S: return
-    a=math.radians(S[0]['yaw']); c=[(S[0]['c'][i]+S[1]['c'][i])/2 for i in range(3)]
-    for q in S:
-        sg=1 if (q['c'][0]-c[0])*math.cos(a)-(q['c'][2]-c[2])*math.sin(a)>0 else -1; u=5.; x,z=q['c'][0]+sg*u*math.cos(a),q['c'][2]-sg*u*math.sin(a); top=q['c'][1]+q['size'][1]/2+3.; d['pieces'].append(dict(id=f'siderock{sg}',kind='ground',mat='rock',mid=[x,(top-262)/2,z],size=[8.,top+262,q['size'][2]],yaw=q['yaw']))
+    out={p['id'] for p in d['pieces'] if p['id'].startswith(('u.beach.skew','rock:u.beach.skew'))}; d['pieces']=[p for p in d['pieces'] if p['id'] not in out]; d['joints']=[j for j in d['joints'] if not any(j[e] in out or j[e].startswith(('u.beach.skew','rock:u.beach.skew')) for e in 'ab')]
+    for q in sel:                                         # the shared export draws every arch as a line 0.9 m thick with loose panels over it. These ribs are solid from the round ceiling to a flat top, and 2.3 m thick at the crown: the line of push that fits inside them is this one, 1.7 m thick, from seat to seat
+        if '.rib' in q['id'] and q['id'].startswith('u.beach'):
+            p=next(p for p in d['pieces'] if p['id']==q['id']); y0=q['ay']+6.63; top=q['ay']+q['rise']+2.3; R=11.87; p['from'][1]=p['to'][1]=y0; p['rise']=R; p['size']=[p['size'][0],1.7]
+            for e,(A_,B_) in enumerate(((p['from'],p['to']),(p['to'],p['from']))):          # each end sits in a block cast into the rock and tilted into the push, inside the long seat that is drawn: 3 m long, 3 m deep
+                l=math.hypot(B_[0]-A_[0],B_[2]-A_[2]); w=((A_[0]-B_[0])/l,(A_[2]-B_[2])/l); th=math.atan(4*R/l); co,si=math.cos(th),math.sin(th); g_=lambda t,n:[A_[0]+w[0]*(t*co-n*-si),A_[1]-t*si+n*co,A_[2]+w[1]*(t*co-n*-si)]
+                d['pieces'].append(dict(id=f"{q['id']}.seat{e}",group=q['g'],kind='beam',mat='rc',**{'from':g_(-.12,1.5),'to':g_(3.,1.5)},size=[p['size'][0],3.],cell=[30,30,30])); t_=g_(3.,0.); d['pieces'].append(dict(id=f"siderock.{q['id']}.{e}",kind='ground',mat='rock',mid=[t_[0]+w[0]*9,(t_[1]+5.5-262)/2,t_[2]+w[1]*9],size=[24.,262+t_[1]+5.5,p['size'][0]],yaw=q['yaw'])); d['joints'].append(dict(a=f"{q['id']}.seat{e}",b=f"siderock.{q['id']}.{e}",type='fixed')); d['joints'].append(dict(a=q['id'],b=f"siderock.{q['id']}.{e}",type='none'))          # the push goes into the tilted seat and nowhere else: the rib gets no help from the upright rock beside it
+            f_=[r for r in d['pieces'] if r['id'].startswith(q['id']+'.fill')]; gone={r['id'] for r in f_}; d['pieces']=[r for r in d['pieces'] if r['id'] not in gone]; d['joints']=[j for j in d['joints'] if j['a'] not in gone and j['b'] not in gone]
+            for m in range(12):
+                t=(m+.5)/12; ya=y0+4*R*t*(1-t)+.75
+                d['pieces'].append(dict(id=f"{q['id']}.fill{m}",group=q['g'],kind='wall',mid=[p['from'][0]+(p['to'][0]-p['from'][0])*t,(ya+top)/2,p['from'][2]+(p['to'][2]-p['from'][2])*t],size=[math.hypot(p['to'][0]-p['from'][0],p['to'][2]-p['from'][2])/12*.99,top-ya,p['size'][0]],yaw=q['yaw'],cell=[9,99,99])) if top-ya>.3 else None
+    for q in sel:                                         # the space beside the ribs is filled with concrete, cast against the cut rock from the seat to the top: so the two outer columns of fill are held by the rock and do not hang on the rib
+        if '.rib' in q['id'] and q['id'].startswith('u.beach'):
+            p=next(p for p in d['pieces'] if p['id']==q['id']); y0=q['ay']+6.63; top=q['ay']+q['rise']+2.3
+            for e,(A_,B_) in enumerate(((p['from'],p['to']),(p['to'],p['from']))):
+                l=math.hypot(B_[0]-A_[0],B_[2]-A_[2]); w=((A_[0]-B_[0])/l,(A_[2]-B_[2])/l); f_=next((r for r in d['pieces'] if r['id']==f"{q['id']}.fill{e*11}"),None)
+                if f_: d['pieces'].append(dict(id=f"siderock.{q['id']}.up{e}",kind='ground',mat='rock',mid=[A_[0]+w[0]*6.02,(top-262)/2,A_[2]+w[1]*6.02],size=[12.,262+top,p['size'][0]],yaw=q['yaw'])); d['joints'].append(dict(a=f_['id'],b=f"siderock.{q['id']}.up{e}",type='fixed')); d['joints'].append(dict(a=q['id'],b=f"siderock.{q['id']}.up{e}",type='none'))
     for q in sel:
-        if '.rib' in q['id'] and q['id'].startswith('u.beach'): y=q['ay']+q['rise']+1.; h=150.-y; d['pieces'].append(dict(id=q['id']+'.over',group=q['id']+'.over',kind='wall',mid=[q['c'][0],y+h/2,q['c'][2]],size=[q['size'][0]*.99,h,q['size'][2]*.97],yaw=q['yaw'],weight=26.,cell=[9,99,99]))
+        if '.rib' in q['id'] and q['id'].startswith('u.beach'):
+            y=q['ay']+q['rise']+2.3; t_=math.radians(q['yaw']); h=min(23.,float(max(height(np.array([q['c'][0]+u*math.cos(t_) for u in (-16,0,16)]),np.array([q['c'][2]-u*math.sin(t_) for u in (-16,0,16)]))[0]))-y);      # all the rock up to the ground, or 23 m of it where the hill is higher: deeper rock carries itself (Terzaghi, 0.35 of width and height)
+            for m in range(12):                          # loosened rock presses evenly, it is no stiff beam: twelve lumps side by side, each on its own column of fill, 4 m tall and as heavy as the whole height
+                f_=next((r for r in d['pieces'] if r['id']==f"{q['id']}.fill{m}"),None)
+                if f_: d['pieces'].append(dict(id=f"{q['id']}.over{m}",group=f"{q['id']}.over{m}",kind='wall',mid=[f_['mid'][0],y+2.,f_['mid'][2]],size=[f_['size'][0]*.98,4.,q['size'][2]*.97],yaw=q['yaw'],weight=26.*h/4,cell=[9,99,99]))
 def fair(d):
     """The tester blows on every face that nothing touches, inside open frames too. Scale the wind so that the whole push is full pressure on the outline"""
     c=core.City(d,log=lambda *a:None); m=~c.isground; got=float(np.abs(c.wx[m]).sum()+np.abs(c.wz[m]).sum())/2          # the rock stand-ins catch no wind that matters

@@ -14,7 +14,7 @@ def white_wards():
         else: dress((c[0],y0+5.2,c[1]),(1.3,3.,.2),yw+90,4,(.75,.92,1.) if k<.8 else (.2,1.,.6),dist=dd,seed=rn.randrange(999)); lamp(c[0],y0+4.6,c[1],HARD,4.,dd)
         c=at(0,1.5); dress((c[0],y0+3.5,c[1]),(L*.9,.12,2.4),yw,14,W3,em=.35,dist=dd); [person(*(lambda q:(q[0],y0,q[1]))(at(rn.uniform(-2,2),rn.uniform(1.5,3.4))),rn,(.82,.86,.88) if rn.random()<.5 else None) for _ in range(rn.choice((0,1,2)))]
     # the wards: long lit rooms hung on the outer face, where the start and the bridge can see them
-    for y in (12.,21.,33.,42.,57.):
+    for y in (12.,19.5,27.,34.5,42.,49.5,57.,64.5,72.,79.5):
         for i in range(1,12):
             if rn.random()<.3 or y+7>rim(i): continue
             h=rn.choice((3.,3.,6.2)); c,s,yw=ring(Ro+.7,Ro+2.,y,y+h,i,6.4 if rn.random()<.6 else 4.); dress(c,s,yw,1,W3,em=1.,dist=dd,seed=rn.randrange(999)); c,s,yq=ring(Ro+.6,Ro+2.3,y-.35,y,i,s[0]+.3); dress(c,s,yq,0,(.78,.80,.80),dist=dd)
@@ -34,7 +34,7 @@ def white_wards():
     top={i:max((q for q in P if q['id'].split('.')[0]=='gauge' and q['kind']=='wall' and q['id'].split('.')[2:3]==[str(i)] and 'fin' not in q['id'] and 'out' not in q['id']),key=lambda q:q['c'][1])['id'] for i in range(3,10)}
     for i in range(3,10):
         y=max(rim(i),rim(i)); h=(4.,4.,7.,7.,7.,7.,4.)[i-3]
-        for e in (.15,.5,.85): c,s,yw=ring(27.6,29.4,y,y+3.4,i,.5,at=e); add('column',f'{g}.post{i}.{int(e*10)}',c,s,yw,on=[top[i]],col=(.75,.78,.80),g=f'{g}.rim',dist=dd,strong='steel')
+        for e in (.15,.5,.85): c,s,yw=ring(27.6,29.4,y,y+3.4,i,1.1,at=e); add('column',f'{g}.post{i}.{int(e*10)}',c,s,yw,on=[top[i]],col=(.75,.78,.80),g=f'{g}.rim',dist=dd,strong='steel',fix=[top[i]])
         c,s,yw=ring(26.6,31.,y+3.4,y+3.4+h,i,7.6); s=(2*28.8*math.tan(math.pi/n)-.1,s[1],s[2]); add('shell',f'{g}.room{i}',c,s,yw,on=[f'{g}.post{i}.1',f'{g}.post{i}.5',f'{g}.post{i}.8'],mat=9 if i in (6,7) else 1,col=W3,em=1.,g=f'{g}.rim',dist=dd,strong='steel'); c,s2,yq=ring(26.,31.7,y+3.4+h,y+3.75+h,i); dress(c,s2,yq,0,(.82,.85,.86),dist=dd); c,s2,yq=ring(26.,31.7,y+3.1,y+3.4,i); dress(c,s2,yq,13,(.75,.9,1.),em=.9,dist=dd)
         lamp(x0+math.cos(2*math.pi*(i+.5)/n)*33.5,y+3,z0+math.sin(2*math.pi*(i+.5)/n)*33.5,HARD,7.,dd,22.)
     c,s,yw=ring(29.,29.3,rim(7)+13.4,rim(7)+19,7); cross(c,yw,6.4,(.92,.97,1.),3.); a=2*math.pi*7.5/n; pipe((x0+29.1*math.cos(a),rim(7)+10,z0+29.1*math.sin(a)),(x0+29.1*math.cos(a),rim(7)+14,z0+29.1*math.sin(a)),.16,(.4,.42,.44)); lamp(c[0]+math.cos(a)*3,c[1],c[2]+math.sin(a)*3,(.9,.96,1.),12.,dd,30.)

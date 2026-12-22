@@ -1,14 +1,15 @@
 """The upper city's own careful test, written round TESTER-FAULTS.md. The tester itself is not touched: this only sends it fairer pieces, then checks by itself what it does not check.
-   python careful.py "groups" ["groups" ...] [load=2] [crowd=x+|x-|z+|z-] [old=1]     groups of the skeleton may be named too: "u.bridge*,arch"
-The verdict comes from the fast tester, or from the old one with old=1. Neither is proof (see TESTER-FAULTS.md). The checks after it come from the old tester's first round.
+   python careful.py "groups" ["groups" ...] [load=2] [crowd=x+|x-|z+|z-] [fast=1]     groups of the skeleton may be named too: "u.bridge*,arch"
+The verdict comes from the repaired tester (tools/collapse, 22 December), through the skeleton's own teststand.py and wind.py. fast=1 asks the quick one instead, which still has the old faults: good for a first look, never for a verdict.
+Posts of rock that stand for the hill are marked "hill" by teststand.py only where the real hill is. Rock that is part of the design, like the loose rock on the beach roof, is never marked.
 No piece is ever turned into rock. A piece that stands on something not named is reported as MISSING, and the run is then worth nothing.
-What it does before the run:  a group whose parts do not touch is split in two names (5) | struts cut at 1 m, rafts at 2 m (9, 18) | no big cells of ours (7) | crowd on one side (17)
+What it does before the run:  nothing to the pieces. They come from teststand.py as they are in the city, so both runners give the same answer. Only on request: crowd on one side (17)
 What it checks after:         whole buildings on a slab or raft at their true strength (8) | punching (20) | rock that is drawn where there is none (1, 2) | decks drawn as walls or feet (7) | twins in one place (22)"""
-import sys,os,copy,collections,math,json; import numpy as np
+import sys,os,copy,collections,math,json,time; import numpy as np
 sys.dont_write_bytecode=True; os.environ.setdefault('VECLIB_MAXIMUM_THREADS','5')
 ARGS=[a for a in sys.argv[1:] if '=' not in a]; [os.environ.__setitem__(a.split('=')[0].upper(),a.split('=',1)[1]) for a in sys.argv[1:] if '=' in a]
 _ROOT=next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p/'.city-root').exists()); sys.path.append(os.environ.get('FASTDIR',_ROOT+'/collapse-fast'))
-import stand, teststand as T, core, mytest as M
+import teststand as T, core, stand, wind as WD
 from ground import ground,B,inv,height
 LOAD=lambda:float(os.environ.get('LOAD','1')); mine=lambda i:i.startswith(('u.','bolt.','siderock'))
 def obb(p):
@@ -21,33 +22,6 @@ def touch(p,q,e=.13):
         ux,uz=math.cos(a),-math.sin(a); r=sum(h*abs(math.cos(b)*ux-math.sin(b)*uz) if k==0 else h*abs(math.sin(b)*ux+math.cos(b)*uz) for hx,hz,b in ((p[2],p[3],p[4]),(q[2],q[3],q[4])) for k,h in ((0,hx),(1,hz)))
         if abs(dx*ux+dz*uz)>r+e: return False
     return True
-def split_groups(d):
-    G=collections.defaultdict(list); n=0
-    for p in d['pieces']:
-        if p['kind']!='ground' and p.get('group'): G[p['group']].append(p)
-    for g,L in G.items():
-        if len(L)<2: continue
-        O=[obb(p) for p in L]; c=np.array([(o[0],o[1]) for o in O]); r=np.array([math.hypot(o[2],o[3]) for o in O]); par=list(range(len(L)))
-        def root(i):
-            while par[i]!=i: par[i]=par[par[i]]; i=par[i]
-            return i
-        for i in range(len(L)):
-            for j in np.nonzero(np.hypot(c[i+1:,0]-c[i,0],c[i+1:,1]-c[i,1])<r[i+1:]+r[i]+.2)[0]+i+1:
-                if root(i)!=root(int(j)) and touch(O[i],O[j]): par[root(i)]=root(int(j))
-        rs={}; [rs.setdefault(root(i),len(rs)) for i in range(len(L))]
-        if len(rs)>1:
-            n+=len(rs)-1
-            for i,p in enumerate(L): p['group']=f'{g}#{rs[root(i)]}'
-    return n
-def cut(d):
-    ns=nr=nc=0
-    for p in d['pieces']:
-        if p['kind']=='ground': continue
-        own=mine(p['id'])
-        if own and p.pop('cell',None) is not None: nc+=1
-        if p['kind']=='beam' and 'from' in p and max(p['size'])<1.3: p['cell']=[1.,1e9,1e9]; ns+=1
-        if p['kind']=='foundation' and own and min(p['size'][0],p['size'][2])>2.2: p['cell']=[2.,1e9,2.]; nr+=1
-    return ns,nr,nc
 def crowd(d,side):
     """people only on one side of each group's middle: every deck is cut at the middle first, so half a floor can be empty"""
     ax=0 if side[0]=='x' else 2; sg=1 if side[1]=='+' else -1; G=collections.defaultdict(list); f=lambda p:p['mid'][ax] if 'mid' in p else (p['from'][ax]+p['to'][ax])/2
@@ -70,24 +44,6 @@ def honest_rock(d,sel):
         air=(t-g>1.7).mean()
         if air>.3: bad.append((p['id'],round(t,1),round(float(np.median(g)),1),f'{air*100:.0f}% in the air'))
     return bad
-def trim_rock(d):
-    """cut every upright lump of rock back to where the real hill is. What is left has at least 0.25 m each way, or it goes, and its joints with it"""
-    Q=[p for p in d['pieces'] if p['kind']=='ground' and 'mid' in p]; n=13; t=(np.arange(n)+.5)/n*2-1; U,V=np.meshgrid(t,t); X,Z=[],[]; gone=set(); cutn=0
-    if not Q: return 0,0
-    O=[obb(p) for p in Q]
-    for x,z,a,b,y,_,top in O: X.append(x+U.ravel()*a*math.cos(y)+V.ravel()*b*math.sin(y)); Z.append(z-U.ravel()*a*math.sin(y)+V.ravel()*b*math.cos(y))
-    h=height(np.array(X),np.array(Z))[0]
-    for p,o,g in zip(Q,O,h):
-        if p['id'].startswith(('siderock',)): continue
-        ok=(g>=o[6]-1.2).reshape(n,n)                    # rows run along v, columns along u
-        if ok.all(): continue
-        r0,r1,c0,c1=0,n,0,n                              # drop the worst edge row or column until the rest is rock
-        while r1>r0 and c1>c0 and not ok[r0:r1,c0:c1].all():
-            e=[(ok[r0,c0:c1].mean(),0),(ok[r1-1,c0:c1].mean(),1),(ok[r0:r1,c0].mean(),2),(ok[r0:r1,c1-1].mean(),3)]; k=min(e)[1]; r0+=k==0; r1-=k==1; c0+=k==2; c1-=k==3
-        L,H,D=p['size']; nl,nd=L*(c1-c0)/n,D*(r1-r0)/n; cutn+=1
-        if nl<.25 or nd<.25: gone.add(p['id']); continue
-        u,v=((c0+c1)/n-1)*L/2,((r0+r1)/n-1)*D/2; y=o[4]; p['mid']=[p['mid'][0]+u*math.cos(y)+v*math.sin(y),p['mid'][1],p['mid'][2]-u*math.sin(y)+v*math.cos(y)]; p['size']=[nl,H,nd]
-    d['pieces']=[p for p in d['pieces'] if p['id'] not in gone]; d['joints']=[j for j in d['joints'] if j['a'] not in gone and j['b'] not in gone]; return cutn,len(gone)
 def statics(sel):
     """things to see before any run"""
     o=[]; dup=[]
@@ -117,17 +73,28 @@ def after(c,r):
         C_,S=(A,B_) if c.bkind[A]==col else (B_,A); acc[(C_,int(c.pc[S]))]+=Q[0,k,0]*(1 if C_==A else -1)
     for (C_,S),N in acc.items(): t=c.pieces[S]['size'][1]; u=2*(2*c.half[C_,0]+2*c.half[C_,2]+2*t); punch.append((round(100*abs(N)/(u*t)/830),pid(C_),c.pieces[S]['id']))
     punch.sort(key=lambda q:-q[0]); return seats,punch
+def widen(names):
+    """@walks: every plank from roof to roof, with the buildings at both ends and all that those stand on"""
+    if '@walks' not in names: return names
+    I={q['id']:q for q in T.PC}; G=collections.defaultdict(list); [G[q['g']].append(q) for q in T.PC]; todo=[q['g'] for q in T.PC if q['id'].startswith('u.roofwalk')]; seen=set()
+    while todo:
+        g=todo.pop()
+        if g in seen: continue
+        seen.add(g); todo+=[I[o]['g'] for q in G[g] for o in q['on'] if o in I]
+    return names.replace('@walks',','.join(sorted(seen)))
 def run(names,quiet=False):
+    names=widen(names)
     sel=[copy.deepcopy(q) for q in T.pick(names)]; ids={q['id'] for q in sel}
     if not sel: print('== nothing called',names); return None
-    miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in ids}); empty=[n for n in names.split(',') if not T.pick(n)]; d,notes=T.export(sel,names); M.bolts(sel,d); M.beachrock(sel,d); tr=trim_rock(d); ns,nr,nc=cut(d); sp=split_groups(d)
+    miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in ids}); empty=[n for n in names.split(',') if not T.pick(n)]; d,notes=T.export(sel,names)
+    if os.environ.get('FINE')=='1': d=T.fine(d)
     if LOAD()!=1: heavier(d,LOAD())
-    side=os.environ.get('CROWD'); off=crowd(d,side) if side else 0; w=M.fair(d); d['wind']=w*float(os.environ.get('WIND','1')); bad=honest_rock(d,sel); o,dup=statics(sel)
-    c=core.City(d,log=lambda *a:None); old=os.environ.get('OLD')=='1'; r=core.Run(c,log=lambda *a:None,**({} if old else dict(max_rounds=1))).go()
+    side=os.environ.get('CROWD'); off=crowd(d,side) if side else 0; c0=T.City(copy.deepcopy(d),log=lambda *a:None); T.touching(d,c0); _,want,got_,lost=T.set_wind(d,c0); bad=honest_rock(d,sel); o,dup=statics(sel)
+    c=WD.put(T.City(d,log=lambda *a:None)); old=os.environ.get('FAST')!='1'; t0=time.time(); r=core.Run(c,log=lambda *a:None,**({} if old else dict(max_rounds=1))).go()
     if old: s=r.summary(); rep=r.report()
     else: a_=stand.run(d,threads=5); s=a_.summary(); rep=a_.report()
     dn=[q for q in rep if q["fell"]>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); own=[q for q in dn if mine(q['id'])]; seats,punch=after(c,r)
-    print(f"== {names} | {'old' if old else 'fast'} tester | load x{LOAD():g} crowd {side or 'everywhere'} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind x{w:.2f} | cut: struts {ns} rafts {nr} cells {nc}; names split {sp}, rock trimmed {tr[0]} gone {tr[1]}\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
+    print(f"== {names if len(names)<140 else names[:120]+' ...'} | {'REPAIRED' if old else 'fast'} tester, {time.time()-t0:.0f} s | load x{LOAD():g} crowd {side or 'everywhere'}{', small blocks' if os.environ.get('FINE')=='1' else ''} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind {'one share for all' if os.environ.get('GUST')=='group' else 'wind.py'} x{d['wind']:.2f}, {max(want)/1000:.1f} MN | no private help: same pieces as teststand.py\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
     if miss: print('   MISSING UNDERNEATH',len(miss),miss[:5])
     if empty: print('   NO SUCH GROUP',empty)
     if c.err: print('   input errors',len(c.err),c.err[:3])
@@ -151,7 +118,7 @@ def run(names,quiet=False):
     return s,dn,hot,seats
 def heavier(d,f):
     """twice the load: all of what is built and everybody in it. Rock does not get heavier, so a lump of rock lying on something keeps its weight"""
-    R={p['id']:p.get('weight') for p in d['pieces'] if p['id'].endswith('.over')}; T.double(d,f)
+    R={p['id']:p.get('weight') for p in d['pieces'] if '.over' in p['id'] and p['id'].startswith('u.beach')}; T.double(d,f)
     for p in d['pieces']:
         if p['id'] in R: p['weight']=R[p['id']]; p.pop('live',None)
 if __name__=='__main__':

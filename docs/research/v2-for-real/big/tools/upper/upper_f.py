@@ -6,7 +6,7 @@ def lean(name,k,j,s0,s1,rn,hmax,dep=11.5,off=4.6):
     while s<s1-6:
         w=min(rn.choice((8.,9.5,11.,13.,15.)),s1-s); m=s+w/2; d0=max(front(k,m,lo+1),edge(k,m,j-1)+off); f=on_wall(k,m,d0); dp=min(dep,back(k,m,j-1)-d0-.4); fh=rn.choice((2.9,3.,3.2)); nf=int(min(hmax,rn.choice((.35,.5,.62,.75,.9,1.04))*(hi-lo),dp*4.6 if w<12 else dp*5.)/fh); top=lo+nf*fh+.5
         blocked=any(k_==k and abs(s_-m)<w/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP)
-        while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
+        while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or stairhit(f,w,dp,lo+.4,top+1.5,0,dp/2,.1) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
         if nf>1 and dp>5 and not blocked:
             id=f'{name}l{q}'; house(id,f,w-.2,dp,lo,nf,fh=fh,rn=random.Random(id),kind=rn.choice(('old','old','new')),strong='mega' if nf*fh>45 else 'rc',lit=rn.uniform(.35,.55),top='pitch' if nf<7 and rn.random()<.4 else 'roof'); MINE.append((*f(0,dp/2),w/2,lo,top))
             if hi-9<top<hi-.5: db(f,0,dp+1.5,hi-.6,hi,2.6,5.,2,PAVE)                            # the plank from its roof to the next street
@@ -20,15 +20,15 @@ def terrace(name,k,j,s0,s1,lv,rn):
         if rn.random()<.45: stop=rn.choice([q for q in range(max(1,n-3),n+1)])
         m=stop
         while m>0 and (taken(*f(0,5.),L/2-1.6,lo+1,lv[m]) or hit(f,-L/2,L/2,.1,dep(lo)-.6,lo+.4,lv[m]+1.)): m-=1
-        if m<1 or back(k,s,j-1)-d0<6.: continue
+        if m<1 or back(k,s,j-1)-d0<6. or shut_in(f,lv[1],L) or any(deep_in(f(0,4.6)[0],y_,f(0,4.6)[1],2.) for y_ in lv[1:m+1]): continue
         last=[bx('foundation',f'{name}.foot{i}',f,0,dep(lo)/2,lo-4.,lo+.1,L,dep(lo),on='rock',col=CONC,g=name)]; dd=P[-1]['dist']
         for q in range(m):
             y=lv[q]+(.1 if not q else 0); y1=lv[q+1]; ys=y1-min(5.6,(y1-lv[q])*.62); D=dep(y); St='mega' if m-q>3 else 'steel' if m>3 and m-q<3 else 'rc'; hc=rn.choice(HOME); shop=q==0
-            if ys-y>3.4: h=bx('shell',f'{name}.{q}.{i}.a',f,0,D/2,y,ys-.4,L,D,on=last,mat=1,col=hc,em=rn.uniform(.35,.6),g=name,dist=dd,strong=St,seed=rn.randrange(9999)); fl=bx('slab',f'{name}.{q}.{i}.street',f,0,D/2,ys-.4,ys,L,D,on=[h],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel'); g_=f; grow(g_,L,y+(3.9 if shop else .5),ys-.6,0,f.yw,dd,rn,1.); mess(g_,L,y+(3.9 if shop else .3),ys-.5,0,dd,rn); shop and db(f,0,-.14,y,y+3.5,L-.3,.3,8,WOOD,p=(L/2,),dist=dd,seed=rn.randrange(999))
+            if ys-y>3.4: h=bx('shell',f'{name}.{q}.{i}.a',f,0,D/2,y,ys-.6,L,D,on=last,mat=1,col=hc,em=rn.uniform(.35,.6),g=name,dist=dd,strong=St,seed=rn.randrange(9999)); fl=bx('slab',f'{name}.{q}.{i}.street',f,0,D/2,ys-.6,ys,L,D,on=[h],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel'); g_=f; grow(g_,L,y+(3.9 if shop else .5),ys-.6,0,f.yw,dd,rn,1.); mess(g_,L,y+(3.9 if shop else .3),ys-.5,0,dd,rn); shop and shopfront(f,h,L-.2,y-.1,ys-y,dd,rn,3.2 if back_ok(f,L,y,3.2) else 1.)
             else: ys=y; fl=last[0]
-            Du=dep(ys); h2=bx('shell',f'{name}.{q}.{i}.shops',f,0,(r+Du)/2,ys,y1-.5,L,Du-r,on=[fl],mat=1,col=hc,em=.6,g=name,dist=dd,strong=St); pr=bx('shell',f'{name}.{q}.{i}.pier',f,0,r/2,ys,y1-.5,3.2,r,on=[fl],mat=0,col=OLD if i%3 else CONC,g=name,dist=dd,strong='mega'); last=[bx('slab',f'{name}.{q}.{i}.over',f,0,Du/2,y1-.5,y1,L,Du,on=[h2,pr],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel')]
-            for e in (-1,1): db(f,e*(L/4+.8),r-.14,ys,ys+3.4,L/2-1.8,.3,8,WOOD,p=(2.,),dist=dd,seed=rn.randrange(999))
-            rail(f,-L/2,L/2,.1,ys,dd); lamp(*[f(2.4,1.8)[0],ys+3.6,f(2.4,1.8)[1]],rn.choice(((1.,.66,.32),(1.,.45,.2),(.3,.9,.8),(1.,.3,.5))),4.5,dd); rn.random()<.5 and people(f,1.8,3.,1.,3.6,ys,1,rn); rn.random()<.4 and lantern(*[f(-2.6,-.4)[0],ys+3.2,f(-2.6,-.4)[1]],.34,d=dd)
+            Du=dep(ys); h2=bx('shell',f'{name}.{q}.{i}.shops',f,0,(r+Du)/2,ys,y1-.5,L,Du-r,on=[fl],mat=1,col=hc,em=.6,g=name,dist=dd,strong=St); pr=bx('shell',f'{name}.{q}.{i}.pier',f,0,.9,ys,y1-.5,3.2,1.8,on=[fl],mat=0,col=OLD if i%3 else CONC,g=name,dist=dd,strong='mega'); last=[bx('slab',f'{name}.{q}.{i}.over',f,0,Du/2,y1-.5,y1,L,Du,on=[h2,pr],mat=2,col=PAVE,g=name,dist=dd,walk=True,strong='steel')]
+            shopfront(f.by(0,r),h2,L-.1,ys,y1-.5-ys,dd,rn,2.8,lift=0)
+            rail(f,-L/2,L/2,.1,ys,dd); lamp(*[f(2.4,1.8)[0],ys+3.6,f(2.4,1.8)[1]],rn.choice(((1.,.66,.32),(1.,.45,.2),(.3,.9,.8),(1.,.3,.5))),4.5,dd); rn.random()<.4 and lantern(*[f(-2.6,-.4)[0],ys+3.2,f(-2.6,-.4)[1]],.34,d=dd)
         roof(f,L-.5,lv[m],1.,min(9.,dep(lv[m-1])-1),f.yw,dd,rn,4); MINE.append((*f(0,5.),L/2,lo,lv[m]))
 def bare(k,j,s0,s1,rn):
     """rock left bare: wall trees, pipes, a shrine"""
@@ -40,7 +40,7 @@ def wall_tree(f,y,rn,s=1.):
     x,z=f(0,-1.8*s); pipe((*f(0,.4)[:1],y-1,f(0,.4)[1]),(x,y+1.2,z),.3*s,(.16,.13,.10)); [ball(x+rn.uniform(-1.6,1.6)*s,y+1.8+rn.uniform(-.6,1.2)*s,z+rn.uniform(-1.6,1.6)*s,(rn.uniform(1.3,2.4)*s,rn.uniform(.9,1.6)*s,rn.uniform(1.3,2.4)*s),(.045,.095,.032),0,6) for _ in range(4)]
     for _ in range(5): u=rn.uniform(-1.6,1.6)*s; a,c=f(u*.3,-.1),f(u,-.12); pipe((a[0],y-.4,a[1]),(c[0],y-rn.uniform(4,10)*s,c[1]),.07*s,(.20,.17,.13))
 # arcades that fell in the collapse test. Houses that stand on the shelf take their place
-FELL_ONCE=set('u.W3a0 u.W4h1 u.W3b2 u.W3b0 u.W5j1 u.W3d0 u.W5k0 u.W3d1 u.W5j3 u.E3c2 u.E3c0 u.E3a0 u.E4g4 u.E3b0 u.E3c1 u.E3c4 u.E4f1 u.E4f2 u.E4g3 u.W5j0 u.E3a2'.split())
+FELL_ONCE=set('u.W5i0 u.W5i1 u.W3a0 u.W4h1 u.W3b2 u.W3b0 u.W5j1 u.W3d0 u.W5k0 u.W3d1 u.W5j3 u.E3c2 u.E3c0 u.E3a0 u.E4g4 u.E3b0 u.E3c1 u.E3c4 u.E4f1 u.E4f2 u.E4g3 u.W5j0 u.E3a2'.split())
 def wallrun(k,j,z0,z1,seed,weights=(.40,.18,.32,.10),frac=(1.,1.,.8,.62),skip=()):
     rn=random.Random(seed); s0,s1=sorted((at_z(k,z0),at_z(k,z1))); s=s0; q=0; lo,hi=TOPS[k][j-1],TOPS[k][j]
     while s<s1-9:

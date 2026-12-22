@@ -16,7 +16,7 @@ def bridge():
             if rn.random()<.09 and not inn: x+=rn.uniform(3.5,6); lamp(*[g(0,2)[0],Y+4,g(0,2)[1]],i=4,d=17); q+=1; continue
             nf=1 if inn else rn.choice((2,2,3,3,4,4,5)); d_=dep if not inn else 3.2
             hh=nf*3+.5
-            if not (north and q==26) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,top='pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
+            if not (north and q==26) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
             q+=1; x+=w+(0. if rn.random()<.6 else rn.uniform(.8,1.8))
     # four gate houses: two houses, a slab across both, and rooms on it, all cast together: the street goes through underneath
     for q,(x,nf) in enumerate(((-104,5),(-62,6),(66,6),(112,5))):
@@ -68,8 +68,7 @@ def bridge():
         x=-166+q*9.6
         for u in (-1.5,1.5): lantern(x+rn.uniform(-1,1),Y+4.4-abs(u)*.2,zc+u*1.4,.3,i=1.6,d=17) if q%2 or abs(u)>1 else None
         rope((x,Y+4.9,zc-3.3),(x+3,Y+4.9,zc+3.3),.7,.03)
-    people(N,-165,158,-2.7,2.7,Y,110,rn)
-    for q in range(26): x=rn.uniform(-160,150); e=rn.choice((-1,1)); f=N.by(x,e*2.2,0 if e>0 else 180); db(f,0,0,Y+.8,Y+.95,1.6,.7,11,WOOD,dist=17); db(f,0,-.1,Y+2.5,Y+2.6,2.6,2.2,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06))),dist=17); lamp(x,Y+2.2,zc+e*2.2,i=2.2,d=17)
+    people(N,-165,158,-.8,.8,Y,44,rn)
 if part('bridge'): bridge()
 # ================================================================================================ 2. the main streets on the shelves
 LIP=lambda k,j:(lambda s:edge(k,s,j))

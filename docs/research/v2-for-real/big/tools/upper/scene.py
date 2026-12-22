@@ -8,6 +8,8 @@ def rows():
     out=[]
     for i,q in enumerate(P):
         s=q['size']; sd=q.get('seed',(i*7919)%9973)
+        if q.get('draw'):
+            out+=[rec(0,c,[v/2 for v in z],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],(b,)+tuple(q['p'])[1:]) for c,z,b in q['draw']]; continue
         if q.get('tilt'): # tilted box (arch rib): draw as short upright slices
             (a,b,t,w)=q['seg']; n=5
             for k in range(n):
@@ -45,6 +47,6 @@ def outside(rn=np.random.default_rng(3)):
     # cliffs' feet: houses at the bottom of the gorges further on
     return o
 if __name__=='__main__':
-    r=rows()+mesh(X,Z,G)+outside(); a=np.array(r,np.float32); print('pieces',len(P),'dressing',len(DR),'lamps',len(LAMP),'triangles and far boxes',len(a)-len(P)-len(DR)); np.save('prims.npy',a); np.save('lamps.npy',np.array(LAMP,np.float32)); np.save('voids.npy',np.array(VOID,np.float32).reshape(-1,9)); pickle.dump(WALK,open('walk.pkl','wb'))
+    r=rows()+mesh(X,Z,G)+outside(); a=np.array(r,np.float32); print('pieces',len(P),'dressing',len(DR),'lamps',len(LAMP),'triangles and far boxes',len(a)-len(P)-len(DR)); np.save('prims.npy',a); np.save('holes.npy',np.array(HOLES,np.float32).reshape(-1,8)); np.save('lamps.npy',np.array(LAMP,np.float32)); np.save('voids.npy',np.array(VOID,np.float32).reshape(-1,9)); pickle.dump(WALK,open('walk.pkl','wb'))
     json.dump(dict(keep=KEEP,keepo=KEEPO,caps=CAPS,land=LAND,spans=SPANS,rooms=ROOMS),open('fixed.json','w'),default=float)
-    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','own','cliff','rho','truss','gap','split')) for q in P],open('pieces.json','w'))
+    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','anchor','own','cliff','rho','truss','sail','bolts','raw','rawj','tm','peg','tie','pend','cut','gap','split','clear','fix','pin','lean')) for q in P],open('pieces.json','w'))

@@ -1,10 +1,11 @@
+import os
 # ================================================================================================ 13. denser: what a hundred years of people add to roofs, faces, cliffs and the space between
 def bare_tops(minside=4.6):
     """every roof of mine that nothing stands on and no tiled roof covers: (frame, along, across, height, piece)"""
     Q=[q for q in P if q['kind'] not in('x-haunch',)]; C=np.array([q['c'] for q in Q]); H=np.array([q['size'] for q in Q])/2; a=np.radians([q['yaw'] for q in Q]); ca,sa=np.cos(a),np.sin(a)
     D=[d for d in DR if d[0]==0]; DC=np.array([d[1] for d in D]); DH=np.array([d[2] for d in D])/2; b=np.radians([d[3] for d in D]); cb,sb=np.cos(b),np.sin(b); out=[]
     for q in P:
-        if q['own']!='upper' or q['kind'] not in('shell','slab') or min(q['size'][0],q['size'][2])<minside or q.get('ends3') or q['id'].startswith(('u.new','u.beach','u.v','u.fan row','u.kite row','u.tower road','u.gold','u.engine row','u.studio.floor','u.richA.fl','u.lastlawn','u.gardenA','u.white')): continue
+        if q.get('own')!='upper' or q['kind'] not in('shell','slab') or min(q['size'][0],q['size'][2])<minside or q.get('ends3') or q['id'].startswith(('u.new','u.beach','u.v','u.fan row','u.kite row','u.tower road','u.gold','u.engine row','u.studio.floor','u.richA.fl','u.lastlawn','u.gardenA','u.white','u.rink','u.fung','u.summer','u.climb','u.cablestep','u.staff','u.gallery')): continue
         y=q['c'][1]+q['size'][1]/2; f=F(q['c'][0],q['c'][2],q['yaw']); L,W=q['size'][0],q['size'][2]; p=np.array([f(u*L*.36,v*W*.36) for u in (-1,0,1) for v in (-1,0,1)]); n=0
         for c,h,co,si,lo,hi in ((C,H,ca,sa,-.2,2.),(DC,DH,cb,sb,.25,5.)):
             m=np.nonzero((c[:,1]-h[:,1]<y+hi)&(c[:,1]+h[:,1]>y+.5)&(c[:,1]-h[:,1]>y+lo-1.)&(np.hypot(c[:,0]-f.x,c[:,2]-f.z)<np.hypot(h[:,0],h[:,2])+math.hypot(L,W)/2))[0]
@@ -64,12 +65,13 @@ def roof_bridges(T,rn,most=130):
             lantern(*[m(0,w/2)[0],yd+2.2,m(0,w/2)[1]],.24,i=1.5,d=dd); n+=1; used[q['id']]+=1; used[b['id']]+=1; break
     print('walks from roof to roof',n)
 # ---- cliffs. A house on the bare rock: half on a ledge cut in it, props under its front, everything bolted. The village's own house, made plainer
-def cliffhouse(id,k,m,y,w,nf,rn,dd=None,wood=None):
+def cliffhouse(id,k,m,y,w,nf,rn,dd=None,wood=None,dy=4.4):
     d=inv(k,m,y); f=on_wall(k,m,d); out=rn.uniform(2.2,2.8); dep=out+2.8; h=nf*2.8+.2
-    if hit(f,-w/2-.2,w/2+.2,-out-.3,-.6,y-5.8,y+h+.8): return False
-    bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=dd,cliff=(k,m)); dd=P[-1]['dist']; bx('slab',id+'.floor',f,0,dep/2-out,y-.35,y+.05,w,dep,on=[id+'.cut'],mat=2,col=PAVE,g=id,dist=dd,walk=True,cliff=(k,m))
+    if shut_in(f,y,w) or hit(f,-w/2-.2,w/2+.2,-out-.3,-.6,y-dy-1.4,y+h+.8): return False
+    if any(not -1.<rock_at(f,u,y+.05)<1.2 for u in (-w/2,0,w/2)) or any(rock_at(f,u,y-dy+.05)>2. for u in (-w/2,w/2)): return False      # no real rock there to sit in
+    bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=dd,cliff=(k,m)); dd=P[-1]['dist']; bx('slab',id+'.floor',f,0,dep/2-out,y-.35,y+.05,w,dep,on=[id+'.cut'],mat=2,col=PAVE,g=id,dist=dd,walk=True,cliff=(k,m),strong='steel')
     for e in (-1,1):
-        yb=y-.45-4.4; u=e*(w/2-.5); vr=rock_at(f,u,yb+.5); a=f(u,vr-.1); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.9,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],yb,a[1]),(c[0],y-.4,c[1])))
+        yb=y-.45-dy; u=e*(w/2-.5); vr=rock_at(f,u,yb+.5); a=f(u,vr-.1); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.9,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],yb,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
     bx('shell',id,f,0,dep/2-out+.2,y+.05,y+h,w-.2,dep-.5,on=[id+'.floor'],mat=1,col=wood or rn.choice(SHED+HOME),em=.65,g=id,dist=dd,strong='timber',seed=rn.randrange(9999)); g=f.by(0,-out+.45); db(g,0,dep/2-.4,y+h,y+h+.16,w+.7,dep+.5,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
     grow(g,w-.4,y+.4,y+h,0,g.yw,dd,rn,1.,1.); mess(g,w,y+.3,y+h,0,dd,rn,'old',False); lamp(*[g(0,-1.4)[0],y+1.6,g(0,-1.4)[1]],(1.,.62,.25),2.2,dd); return True
 def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2):
@@ -77,8 +79,8 @@ def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2):
     y=y0; q=0; dd=None
     while y<y1-.5:
         y2=min(y+rise,y1); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,y2); f=on_wall(k,m2,d)
-        if hit(f,-1.3,1.3,-1.8,-.4,y2-.6,y2+2.4,keeps=False): return q
-        bx('slab',f'{id}.{q}',f,0,-.3,y2-.35,y2,2.5,3.,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2)); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=16; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
+        if shut_in(f,y2) or hit(f,-1.3,1.3,-1.8,-.4,y2-.6,y2+2.4,keeps=False) or any(rock_at(f,u,y2)>.7 for u in (-1.2,0,1.2)) or max(rock_from(*f(u,0),f.yw,y2) or 9. if rock_from(*f(u,0),f.yw,y2) is not None else 9. for u in (-1.12,0,1.12))>.7: return q
+        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2)); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=16; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
         for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*(run*t),0,y+(y2-y)*t-.12,y+(y2-y)*t+.02,run/n+.05,1.5,3,(.23,.22,.21),dist=dd)
         for v in (-.8,.8): a,c=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.1,a[1]),(c[0],y2-.1,c[1]),.13,(.36,.09,.06)); pipe((a[0],y+1.,a[1]),(c[0],y2+1.,c[1]),.05,(.36,.09,.06))
         if q%3==0: db(f,0,-.3,y2+2.5,y2+2.6,3.,3.4,3,(.42,.10,.07),dist=dd); lamp(*[f(0,-.8)[0],y2+2.2,f(0,-.8)[1]],i=2.6,d=dd); lantern(*[f(1.1,-1.6)[0],y2+2.2,f(1.1,-1.6)[1]],.22,i=1.2,d=dd)
@@ -105,7 +107,11 @@ def cliffs(rn):
                 if len(open_)<2: n['taken']+=1; continue
                 r=rn.random(); q+=1; id=f'u.cl{k}{j}{q}'
                 if r<.50:
-                    for i,y in enumerate(open_): rn.random()<.86 and n.update(homes=int(bool(cliffhouse(f'{id}h{i}',k,m+rn.uniform(-1.,1.)*(w-6.6)/2,y+rn.uniform(-.6,.6),min(w-.6,rn.uniform(5.4,8.4)),rn.choice((1,1,2,2)),rn))))
+                    y=lo+6.4; i=0                       # from the bottom up, each with its props clear of the roof below
+                    while y<hi-6.5:
+                        nf=rn.choice((1,1,2,2)); nf=nf if y+nf*2.8<hi-3.6 else 1; dy=rn.uniform(2.4,3.4); done=rn.random()<.93 and cliffhouse(f'{id}h{i}',k,m+rn.uniform(-1.,1.)*(w-6.6)/2,y,min(w-.6,rn.uniform(5.4,8.4)),nf,rn,dy=dy); i+=1
+                        if done: _A.clear(); n['homes']+=1; y+=nf*2.8+.6+rn.uniform(4.1,5.2)
+                        else: y+=1.6
                 elif r<.68: n['stairs']+=1 if cliffstair(id+'s',k,m,lo,hi,rn) else 0
                 elif r<.86: slopeframe(k,m,w,open_[0]-6,open_[-1]+6,rn); n['frames']+=1
                 else: [wall_tree(on_wall(k,m+rn.uniform(-w/3,w/3),inv(k,m,y)),y,rn,rn.uniform(.7,1.2)) for y in open_]; f=on_wall(k,m,inv(k,m,lo+4)-1.2); [pipe((*f(u,0)[:1],lo,f(u,0)[1]),(*on_wall(k,m,inv(k,m,hi)-.5)(u,0)[:1],hi,on_wall(k,m,inv(k,m,hi)-.5)(u,0)[1]),rn.uniform(.12,.34),rn.choice(((.34,.14,.08),(.33,.33,.31),(.16,.26,.30))),3) for u in (-2,-1.1,1.6)]; n['trees']+=1
@@ -120,7 +126,7 @@ def shelves(rn):
                 v=edge(k,s,j)+2.2; lim=min(back(k,s,j)-2.,edge(k,s,j)+62)
                 while v<lim:
                     f=on_wall(k,s,v+2.2); v+=5.2
-                    if max(abs(f.x),abs(f.z))>244 or rn.random()<.24 or hit(f,-2.3,2.3,-2.2,2.2,y+.5,y+4.): continue
+                    if max(abs(f.x),abs(f.z))>244 or rn.random()<.24 or hit(f,-2.3,2.3,-2.2,2.2,y+.5,y+4.) or taken(f.x,f.z,1.5,y+.5,y+4.) or on_lane(f.x,f.z,1.9,y,y+4.): continue
                     if any(d_<0 for d_ in ()) or abs(float(ground(f.x,f.z))-y)>.8: continue
                     dd=where(f.x,y+1,f.z); r=rn.random(); x,z=f(0,0); n+=1; yaw=rn.uniform(-8,8); g=f.by(0,0,yaw)
                     if dd==25: db(g,0,0,y,y+.25,4.6,4.4,6,LAWN if r<.7 else (.55,.53,.48),dist=dd); r<.3 and tree(x,y,z,rn,.9); .3<r<.5 and ball(x,y+.8,z,(1.6,1.,1.4),(.05,.12,.04),0,6,dd); continue
@@ -154,18 +160,31 @@ FAR_KEY='e61189a45f4aa7817925f55bc315c528'                                      
 # ---- weight. Everything seen that hangs on or stands on a building of mine weighs on it in the collapse test
 def weigh(start):
     """kN for each kind of thing, spread over the building it touches. Rooms and huts 2.0 kN for each cubic metre, people in them included; solid concrete trim is hollow panel, 6; stone and earth 20; metal lattice .4; a full tank 11"""
-    Q=[q for q in P if q['own']=='upper' and q['kind'] in('shell','slab') and not q.get('ends3')]; C=np.array([q['c'] for q in Q]); H=np.array([q['size'] for q in Q])/2; a=np.radians([q['yaw'] for q in Q]); ca,sa=np.cos(a),np.sin(a); rad=np.hypot(H[:,0],H[:,2]); W=np.zeros(len(Q)); lost=0.; RHO={0:6.,1:2.,2:20.,3:1.5,4:1.2,5:20.,6:14.,7:10.,8:1.2,9:2.,11:2.,12:0.,13:1.5,14:.4}
-    for t,c,s,yaw,mat,col,em,p,dist,seed in DR[start:]:
-        if dist==22 or mat==12: continue
+    Q=[q for q in P if q.get('own')=='upper' and q['kind'] in('shell','slab') and not q.get('ends3')]; C=np.array([q['c'] for q in Q]); H=np.array([q['size'] for q in Q])/2; a=np.radians([q['yaw'] for q in Q]); ca,sa=np.cos(a),np.sin(a); rad=np.hypot(H[:,0],H[:,2]); W=np.zeros(len(Q)); SAIL=np.zeros((len(Q),2)); lost=0.; RHO={0:6.,1:2.,2:20.,3:1.5,4:1.2,5:20.,6:14.,7:10.,8:1.2,9:2.,11:2.,12:0.,13:1.5,14:.4}
+    pay=np.zeros(len(DR)+1,bool)                         # street life is the crowd's 5 kPa, never counted twice
+    for m_,n_ in LIFE: pay[m_:n_]=True
+    for i_,(t,c,s,yaw,mat,col,em,p,dist,seed) in enumerate(DR[start:],start):
+        if dist==22 or mat==12 or pay[i_]: continue
         if t==2: v=np.subtract(s,c); L=float(np.linalg.norm(v)); w=math.pi*yaw*yaw*L*(11. if yaw>.6 else 8. if yaw>.2 else 14.); o=tuple((x+y)/2 for x,y in zip(c,s)); rx=.5
         elif t==4: w=4.19*s[0]*s[1]*s[2]*(.6 if mat==6 else 1.); o=c; rx=s[0]
         else: w=s[0]*s[1]*s[2]*(.4 if t==3 else RHO.get(mat,3.))*(.5 if t==1 else 1.); o=c; rx=min(s[0],s[2])/2
-        if w<.15: W0=0; continue
+        if w<.15 and not (t in (0,1) and mat in (4,14) and s[1]*max(s[0],s[2])>.6): W0=0; continue
         m=np.nonzero((np.hypot(C[:,0]-o[0],C[:,2]-o[2])<rad+rx+1.6)&(np.abs(C[:,1]-o[1])<H[:,1]+max(1.8,(s[1]/2 if t in(0,1,3) else 1.)+.6)))[0]
         if not len(m): continue
         dx,dz=o[0]-C[m,0],o[2]-C[m,2]; e=np.maximum(0,np.abs(dx*ca[m]-dz*sa[m])-H[m,0])+np.maximum(0,np.abs(dx*sa[m]+dz*ca[m])-H[m,2])+np.maximum(0,np.abs(o[1]-C[m,1])-H[m,1]); i=int(e.argmin())
-        if e[i]<rx+1.6: W[m[i]]+=w
-    SH=dict(rc=5.,mega=6.5,steel=3.,timber=2.2); 
+        if e[i]<rx+1.6:
+            W[m[i]]+=w
+            if e[i]>.05 and t!=2:                        # it sticks out past the house, so the wind has more to push on: all of it if it stands on the roof, only its side if it hangs on a front
+                j_=m[i]; z_=[2*v for v in s] if t==4 else s; r_=0. if t==4 else math.radians(yaw)-a[j_]; eu,ev=z_[0]*abs(math.cos(r_))+z_[2]*abs(math.sin(r_)),z_[0]*abs(math.sin(r_))+z_[2]*abs(math.cos(r_)); g_=z_[1]*(.785 if t==4 else .5 if t in(1,3) else 1.)
+                up=abs(o[1]-C[j_,1])>H[j_,1]; fr_=abs(dx[i]*sa[j_]+dz[i]*ca[j_])>H[j_,2]
+                if up or fr_: SAIL[j_,0]+=g_*ev
+                if up or not fr_: SAIL[j_,1]+=g_*eu
+    kq=1.3*3.7*(np.clip(C[:,1]+262,2.5,500)/500)**.16; SAIL[:,0]=np.minimum(SAIL[:,0],2*H[:,1]*3.+2*H[:,2]*4.)*kq; SAIL[:,1]=np.minimum(SAIL[:,1],2*H[:,1]*3.+2*H[:,0]*4.)*kq      # never more than a solid layer 1.5 m deep on both sides and 4 m high on the roof
+    SAIL=np.stack([SAIL[:,0]*abs(ca)+SAIL[:,1]*abs(sa),SAIL[:,0]*abs(sa)+SAIL[:,1]*abs(ca)],1)
+    SH=dict(rc=5.,mega=6.5,steel=3.,timber=2.2)
+    for q,v in zip(Q,SAIL):
+        if v.max()>.5: q['sail']=[round(float(v[0]),1),round(float(v[1]),1)]
+    print('wind on what is hung outside: %.1f MN from the west, %.1f from the south'%(SAIL[:,0].sum()/1000,SAIL[:,1].sum()/1000))
     for q,w in zip(Q,W):
         if w<=0: continue
         vol=q['size'][0]*q['size'][1]*q['size'][2]; q['mess']=w; base=q.get('rho') or (SH[q.get('strong') or 'rc'] if q['kind']=='shell' else 10. if q.get('strong')=='steel' else 24.5); q['rho']=base+w/vol
@@ -176,4 +195,53 @@ if part('dense'):
     _A.clear(); _r=random.Random('dense'); cliffs(_r); shelves(_r); _A.clear(); _T=bare_tops(); print('bare roofs',len(_T))
     for f_,L_,W_,y_,q_ in _T: roofscape(f_,L_,W_,y_,q_['dist'],random.Random(q_['id']),rich=q_['id'].startswith(('u.rich','u.villa','u.new')))
     roof_bridges(_T,_r); far_city()
-weigh(DR0)
+def home_roofs():
+    """the way home (M7): two clear roofs on the east cliff under the company lift, one glide apart. Everything on them goes, and a white ring and two wind socks show them from above"""
+    for id in ('u.E4g4l1','u.E3b0l0'):
+        q=next((p for p in P if p['id']==id),None)
+        if q is None: print('NO ROOF',id); continue
+        (x,y,z),(L,H,D)=q['c'],q['size']; f=F(x,z,q['yaw']); t=y+H/2; a=math.radians(q['yaw']); n=0
+        for i in range(DR0,len(DR)):
+            r=DR[i]; c=r[1] if r[0]!=2 else tuple((u+v)/2 for u,v in zip(r[1],r[2])); dx,dz=c[0]-x,c[2]-z; u,v=dx*math.cos(a)-dz*math.sin(a),dx*math.sin(a)+dz*math.cos(a)
+            if abs(u)<L/2+.2 and abs(v)<D/2+.2 and t-.1<c[1]<t+7: DR[i]=(4,(x,y,z),(.01,.01,.01),0,12,(0,0,0),0,(),r[8],None); n+=1
+        dd=q['dist']; db(f,0,0,t,t+.05,L-.4,D-.4,2,(.40,.38,.34),dist=dd)
+        for i in range(24): w=2*math.pi*i/24; r_=min(L,D)*.36; g=f.by(r_*math.cos(w),r_*math.sin(w),90-math.degrees(w)); db(g,0,0,t+.05,t+.07,r_*.27,.35,12,(.8,.78,.7),dist=dd)
+        for e in (-1,1): p=f(e*(L/2-.5),-(D/2-.5)); pipe((p[0],t,p[1]),(p[0],t+3.4,p[1]),.04,(.5,.5,.5)); pipe((p[0],t+3.3,p[1]),(p[0]+1.5,t+3.,p[1]+.5),.16,(.75,.22,.05),12); lamp(p[0],t+1.,p[1],i=2.4,d=dd)
+        print('way home: roof',id,'at %.1f'%t,'%d things cleared'%n,[round(v) for v in f(0,0)])
+def dd_(x,y,z): return where(x,y+1,z)
+@paid
+def lane_life():
+    """the open edge of every main street: old people at cards in the light, parasols, plants, bird cages, carts. At least 3.6 m stays clear on the hill side, and nothing goes where something stands"""
+    _A.clear(); rn=random.Random('lane life'); n=0; c=0
+    for nm,x,y,z,L,w,yaw,(hx,hz) in LANES:
+        f=F(x,z,yaw); y>70 and patched(f,L,-w/2,w/2,y,dd_(x,y,z),rn); p=f(0,1.); sg=1 if math.hypot(p[0]-hx,p[1]-hz)<1 else -1; f=f if sg>0 else F(x,z,yaw+180); D=min(3.,w-3.6)
+        if D<1.3 or nm.startswith('u.gold') and 'S' not in nm: continue
+        if hit(f,-L/2,L/2,-w/2+.1,-w/2+D,y+.3,y+3.,keeps=False): c+=1; continue
+        dd=where(x,y+1,z); rich=nm=='u.tower road'; g=f.by(0,-w/2+D/2); n+=1; at=lambda u,d:f(u,d-w/2); b=life.Bay(at,y,f.yw,dd,rn)
+        r=rn.random()
+        if rich and r<.55:                               # the rich road: clipped trees in stone boxes, a bench, somebody with a parasol of their own
+            for u in np.arange(-L/2+1.,L/2-.6,3.): b.box(u,.35,.7,(.9,.7,.9),2,(.56,.54,.50)); b.rod((u,.7,.7),(u,1.5,.7),.05,12,(.2,.14,.08)); b.ball(u,1.95,.7,(.52,.6,.52),6,(.05,.15,.04))
+            b.box(0,.42,1.,(1.9,.08,.5),11,(.36,.20,.09)); [b.box(e,.2,1.,(.1,.4,.46),0,(.5,.48,.44)) for e in (-.8,.8)]; life.body(b,-.4,1.,sit=True,turn=0)
+        else: square(g,L,D,y,dd,rn)
+        for _ in range(3):
+            if rn.random()<.6: life.body(b,rn.uniform(-L/2,L/2),rn.uniform(D+.3,min(D+1.2,w-.5)),turn=rn.choice((90,270))+rn.uniform(-25,25))
+        if rn.random()<.35: birds(*f(0,-w/2-6)[:1],y+rn.uniform(3,14),f(0,-w/2-6)[1],rn.randint(3,8),rn)
+        if rn.random()<.5 and not rich: a,b_=f(-L/2,-w/2+.2),f(L/2,-w/2+.2); [pipe((q[0],y,q[1]),(q[0],y+3.2,q[1]),.03,(.4,.4,.38)) for q in (a,b_)]; rope((a[0],y+3.2,a[1]),(b_[0],y+3.2,b_[1]),.4,.01); [db(f,u,-w/2+.2,y+2.35,y+2.85,.34,.02,14,rn.choice(SUN),dist=dd) for u in np.arange(-L/2+.6,L/2-.4,.55)]
+    print('lengths of street with life at the edge',n,'left alone, something stands there',c)
+def leaves():
+    """a bush near a street is leaves, not a ball: the same trick as the under city's grow()"""
+    rn=random.Random('leaves'); L=[(x,y,z) for _,x,y,z,*_ in LANES]+[(m[0],145,m[1]) for m in (F(188+q*.6,-184-q*7.5,0)(0,0) for q in range(8))]+[(x,K.ADECK,K.AZ) for x in range(-160,160,8)]; A=np.array(L); o=[]; n=0
+    for q in DR[DR0:]:
+        if q[0]==4 and q[4]==6 and max(q[2])<2.6:
+            c,s=q[1],q[2]; d=np.hypot(A[:,0]-c[0],A[:,2]-c[2]); m=(d<13)&(c[1]-A[:,1]>-1)&(c[1]-A[:,1]<8)
+            if m.any():
+                n+=1
+                for _ in range(min(60,int(12+26*max(s)**1.6))):
+                    a,b_,r=rn.uniform(0,6.28),rn.uniform(-1,1),rn.uniform(.55,1.05); k=math.sqrt(1-b_*b_); l=.10+.09*max(s)
+                    o.append((4,(c[0]+s[0]*r*k*math.cos(a),c[1]+s[1]*r*b_,c[2]+s[2]*r*k*math.sin(a)),(rn.uniform(.8,1.5)*l,.35*l,rn.uniform(.7,1.3)*l),0,12,tuple(v*rn.uniform(.8,2.2) for v in rn.choice(life.GREEN)),0,(),q[8],None))
+                continue
+        o.append(q)
+    DR[DR0:]=o; print('bushes made of leaves',n)
+if part('dense'): home_roofs(); lane_life()
+if os.environ.get('WEIGH')!='0': weigh(DR0)
+if part('dense'): leaves()                                # last, because it moves everything seen to a new place in the list

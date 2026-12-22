@@ -65,10 +65,17 @@ def mess(f,w,y0,y1,v,dd,rn,kind='old',signs=True):
     if kind!='rich':
         for _ in range(cnt(n*2)): u=rn.uniform(-w*.49,w*.49); a=f(u,v-.12); pipe((a[0],y0-3.2,a[1]),(a[0],y1,a[1]),rn.uniform(.05,.10),rn.choice(((.18,.18,.18),(.34,.14,.09),(.36,.36,.33))),3)
         if signs and rn.random()<n*1.1 and y1-y0>2.5: c=rn.choice(NEON[:5]); h=rn.uniform(2.4,5.); u=rn.uniform(-w*.42,w*.42); db(f,u,v-1.1,y0+.3,y0+.3+h,1.4,.2,4,c,90,dist=dd,seed=rn.randrange(999)); x,z=f(u,v-1.7); lamp(x,y0+h/2,z,c,3.,dd)
-def house(name,f,w,dep,y,nf,on='rock',shop=True,dist=None,strong=None,col=None,lit=.45,kind='old',rn=None,fh=3.,top='roof',mat=1,back=False,dens=1.1,g=None):
+def back_ok(f,w,y,walk):
+    """is there a floor to stand on, all the way to the edge of the pavement?"""
+    if abs(y-K.ADECK)<.3 and abs(f.z-K.AZ)<12: return True
+    return all(float(ground(*f(u,-v)))>y-1.2 for u in (-w*.45,0,w*.45) for v in (.4,walk))
+def rock_from(x,z,yaw,y,v0=-14.,v1=14.):
+    """how far along v (into the hill) from x,z the real rock first stands as high as y. None if it never does"""
+    a=math.radians(yaw); v=np.arange(v0,v1,.05); h=height(x+math.sin(a)*v,z+math.cos(a)*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else None
+def house(name,f,w,dep,y,nf,on='rock',shop=True,dist=None,strong=None,col=None,lit=.45,kind='old',rn=None,fh=3.,top='roof',mat=1,back=False,dens=1.1,g=None,walk=3.2,style='sun',busy=1.):
     """one house: its front is the line v=0 of the frame, and it stands behind it"""
     rn=rn or random.Random(name); h=nf*fh+.5; id=bx('shell',name,f,0,dep/2,y,y+h,w,dep,on=on,mat=mat,col=col or rn.choice(HOME),em=lit,g=g or name,dist=dist,strong=strong or ('timber' if nf<=4 else 'rc'),seed=rn.randrange(9999)); dd=P[-1]['dist']
-    if shop: db(f,0,-.14,y,y+3.5,w-.3,.3,8,WOOD,p=(max(2.,(w-.3)/max(1,round(w/3.6))/1.),),dist=dd,seed=rn.randrange(999)); street_things(f,w,y,0,h+4,f.yw,dd,rn)
+    if shop: shopfront(f,id,w,y,h+4,dd,rn,walk if back_ok(f,w,y,walk) else 1.,style,busy)
     y0=y+(3.9 if shop else .3)
     if h>4.5: grow(f,w,y0,y+h-.3,0,f.yw,dd,rn,dens); mess(f,w,y0,y+h-.2,0,dd,rn,kind)
     if back: b=f.by(0,dep,180); grow(b,w,y0,y+h-.3,0,b.yw,dd,rn,.8); mess(b,w,y0,y+h-.2,0,dd,rn,kind,False)
@@ -87,6 +94,22 @@ def pitch(f,u,v,y,L,D,h,dd,col=(.13,.16,.15),n=5,ridge=True):
             elif k<.80: db(f,uu,vv,yy-.1,yy+1.5,1.9,1.3,1,rq.choice(SHED),em=.7,dist=dd,seed=rq.randrange(999))
             else: DR.append((2,(px,yy,pz),(px,yy+1.5,pz),.55,0,(.5,.5,.5),0,(),dd,None))
     if ridge: db(f,u,v,y+h-.02,y+h+.35,L+.3,.42,3,(.20,.09,.06),dist=dd)
+LANES=[]                                                 # every length of the main streets: kept clear by the filler, and given its own life at the end
+def on_lane(x,z,r,y0,y1): return any(math.hypot(x-l[1],z-l[3])<r+l[5]/2+2.4 and y0<l[2]+4 and y1>l[2]-.5 and abs((x-l[1])*math.cos(math.radians(l[6]))-(z-l[3])*math.sin(math.radians(l[6])))<l[4]/2+r and abs((x-l[1])*math.sin(math.radians(l[6]))+(z-l[3])*math.cos(math.radians(l[6])))<l[5]/2+r for l in LANES)
+def deep_in(x,y,z,far=2.5):
+    """is this point of a floor that far or further from open air, whichever way you go?"""
+    t=np.arange(0,6.28,.26); return all((np.asarray(ground(x+r*np.cos(t),z+r*np.sin(t)))>y+.5).all() for r in np.arange(0,far,.5))
+def shut_in(f,y,w=2.5,out=3.4):
+    """is there rock in front as well? The cliff bends, and in a tight corner a thing that hangs on one side of it stands inside the other"""
+    return sum(float(ground(*f(u,-out)))>y+.6 for u in (-w/2,0,w/2))>1
+def stairhit(f,L,W,y0,y1,u=0.,v=0.,deep=.5):
+    """does this box stand more than half a metre deep in one of the skeleton's climbing stairs?"""
+    a=np.linspace(-L/2+.05,L/2-.05,max(2,int(L/.5)+1)); b_=np.linspace(-W/2+.05,W/2-.05,max(2,int(W/.5)+1)); U_,V_=np.meshgrid(a+u,b_+v); X,Z=f.x+f.tx*U_-f.tz*V_,f.z+f.tz*U_+f.tx*V_
+    for q in P:
+        if not q['id'].startswith('rise.') or q.get('arch') or q['c'][1]-q['size'][1]/2>y1-.1 or q['c'][1]+q['size'][1]/2<y0+.1 or math.hypot(q['c'][0]-f.x,q['c'][2]-f.z)>40: continue
+        c,w=q['c'],q['size']; r=math.radians(q['yaw']); dx,dz=X-c[0],Z-c[2]
+        if (np.minimum(w[0]/2-abs(dx*math.cos(r)-dz*math.sin(r)),w[2]/2-abs(dx*math.sin(r)+dz*math.cos(r)))>deep).any(): return q['id']
+    return None
 def lane(name,k,s0,s1,off,w,y,step=8.,keepclear=True,lit=True):
     """a paved street on a shelf: off(s) is how far behind the wall's foot its near edge runs"""
     b=B[k]; n=max(1,round((s1-s0)/step))
@@ -94,8 +117,10 @@ def lane(name,k,s0,s1,off,w,y,step=8.,keepclear=True,lit=True):
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; pa,pc=(b.at(q,off(q)+w/2) for q in (a,c)); m=((pa[0]+pc[0])/2,(pa[1]+pc[1])/2)
         if max(abs(m[0]),abs(m[1]))>247: continue
         L_=math.dist(pa,pc)/2; yq=math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0]); off_=[1 for u in (-.8,0,.8) for v in (-.4,.4) if float(ground(m[0]+u*L_*math.cos(yq)+v*w*math.sin(yq),m[1]-u*L_*math.sin(yq)+v*w*math.cos(yq)))<y-1.5]
+        if stairhit(F(m[0],m[1],math.degrees(yq)),L_*2,w,y-.6,y): continue      # the stair's own top floor is the street here
         if len(off_)>1: continue                             # past the edge of the rock: no street there
         add('slab',f'{name}{i}',(m[0],y-.3,m[1]),(math.dist(pa,pc)+1.1,.75,w),math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])),on='rock',mat=2,col=PAVE,g=f'{name}{i}',walk=True)
+        LANES.append((name,m[0],y+.075,m[1],math.dist(pa,pc)+.4,w,math.degrees(yq),b.at((a+c)/2,off((a+c)/2)+w/2+1.)))
         if lit and i%2: lamp(m[0],y+4.4,m[1],i=3.2)
 def rail(f,u0,u1,v,y,dd=None,col=(.12,.11,.10)): db(f,(u0+u1)/2,v,y,y+1.1,abs(u1-u0),.1,3,col,t=3,p=(1.7,0),dist=dd)
 def rail2(f,v0,v1,u,y,dd=None,col=(.12,.11,.10)): db(f,u,(v0+v1)/2,y,y+1.1,abs(v1-v0),.1,3,col,90,t=3,p=(1.7,0),dist=dd)

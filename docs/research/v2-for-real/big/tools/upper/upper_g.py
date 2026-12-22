@@ -7,9 +7,10 @@ def new_tower():
     crown=lambda i:lifts-int(round(4*(.5-.5*math.cos(2*math.pi*(i-21)/N))**1.5))                 # the top steps down round the ring like a stair, highest to the north-west where the start sees it
     for i in range(N):
         dk=[f'drum.deck{(i-1)%N}',f'drum.deck{i}']
-        if i not in road: c,s,yw=ring(30.4,44.9,0,sill0,i,3.2 if min(abs((i-r+16)%32-16) for r in road)==1 else 2.,True); add('wall',f'{g}.foot{i}',c,s,yw,on=dk,col=(.50,.50,.48),g=g,dist=dd)
-        c,s,yw=ring(24.3,26.7,0,sill0,i,2.4,True); add('column',f'{g}.post{i}',c,s,yw,on=dk,col=(.50,.50,.48),g=g,dist=dd)
-    for i in range(N): c,s,yw=ring(24.,45.,sill0,sill1,i); add('beam',f'{g}.sill{i}',c,s,yw,on=[f'{g}.post{i}',f'{g}.post{(i+1)%N}'],col=(.46,.47,.47),g=g,dist=dd); c,s,yw=ring(45.,45.25,sill1-1.3,sill1-.5,i); dress(c,s,yw,13,(.62,.80,1.),em=1.1,dist=dd); (i%3==0) and lamp(tx+math.cos(2*math.pi*(i+.5)/N)*36,4.,tz+math.sin(2*math.pi*(i+.5)/N)*36,(.75,.88,1.),7,dd,22.)
+        near=min(abs((i-r+16)%32-16) for r in road)                          # a wall the whole 21 m deep under every slice joint, so that the Drum's ring is pressed evenly from its inner edge to its outer one. The two beside each road are thicker
+        if i not in road: c,s,yw=ring(24.3,44.9,0,sill0,i,4.2 if near==1 else 3.6,True); add('wall',f'{g}.foot{i}',c,s,yw,on=dk,col=(.50,.50,.48),g=g,dist=dd)
+        else: c,s,yw=ring(24.3,26.7,0,sill0,i,2.4,True); add('column',f'{g}.foot{i}',c,s,yw,on=dk,col=(.50,.50,.48),g=g,dist=dd)
+    for i in range(N): c,s,yw=ring(24.,45.,sill0,sill1,i); add('beam',f'{g}.sill{i}',c,s,yw,on=[f'{g}.foot{i}',f'{g}.foot{(i+1)%N}'],col=(.46,.47,.47),g=g,dist=dd); c,s,yw=ring(45.,45.25,sill1-1.3,sill1-.5,i); dress(c,s,yw,13,(.62,.80,1.),em=1.1,dist=dd); (i%3==0) and lamp(tx+math.cos(2*math.pi*(i+.5)/N)*36,4.,tz+math.sin(2*math.pi*(i+.5)/N)*36,(.75,.88,1.),7,dd,22.)
     def kind(i,q):                                        # what state each length of each lift is in. Patches of two or three bays, so that nothing repeats
         r=random.Random(f'new{(i+q//3)//3}.{(q+(i//3)%2)//2}').random()
         if 20<=i<24 and q in(9,10): return 'glass'
@@ -21,7 +22,7 @@ def new_tower():
         for q in range(n):
             y0,y1=sill1+H*q,sill1+H*(q+1); c,s,yw=ring(24.,45.,y0,y1,i); garden=q in(7,13) and (i+q)%8 in(2,3,4)
             kd=kind(i,q); fr=F(tx+ca*45.,tz+sa*45.,math.degrees(math.atan2(-ca,-sa))); wd=8.7; rx=random.Random(f'nf{i}.{q}')      # fr: v=0 is the face, minus v is outside
-            pr=add('shell',f'{g}.{q}.{i}',c,s,yw,on=[pr],mat=0 if kd in('bare','net') else 1 if kd=='camp' else 9,col=(.13,.13,.13) if kd in('bare','net') else (.36,.36,.34) if kd=='camp' else (.20,.23,.24) if kd=='garden' else cold,em=.05+.10*((i*7+q*3)%5==0),g=g,dist=dd,strong='steel',seed=q*41+i)
+            pr=add('shell',f'{g}.{q}.{i}',c,s,yw,on=[pr],mat=0 if kd in('bare','net') else 1 if kd=='camp' else 9,col=(.13,.13,.13) if kd in('bare','net') else (.36,.36,.34) if kd=='camp' else (.20,.23,.24) if kd=='garden' else cold,em=.05+.10*((i*7+q*3)%5==0),g=g,dist=dd,strong='steel',rho=2.4,seed=q*41+i)      # 2.4 kN for each cubic metre: deck 2.5, frame 1, walls and floor 1, front .5, full crowd 4, over 3.8 m a storey
             if kd=='glass': c,s,y_=ring(45.,45.55,y1-1.1,y1-.1,i); dress(c,s,y_,0,(.62,.64,.63),dist=dd); rx.random()<.30 and db(fr,rx.uniform(-2,2),-.3,y0+rx.choice((0,3.8,7.6)),y1-.6,rx.uniform(1.6,3.4),.5,0,(.12,.12,.12),dist=dd)
             if kd in('bare','net'):                       # no glass was ever fitted: floor edges, props, stacked doors, a site lamp
                 for k in range(3): y=y0+3.8*k; db(fr,0,-.35,y-.18,y+.18,wd+.2,1.1,0,(.50,.49,.46),dist=dd); [db(fr,u,-.2,y+.18,y+3.6,.45,.45,0,(.46,.45,.42),dist=dd) for u in (-2.9,2.9)]; rx.random()<.5 and db(fr,rx.uniform(-2.4,2.4),-.35,y+.2,y+2.3,rx.uniform(.6,2.2),.5,11,rx.choice(((.34,.12,.06),(.20,.12,.07),(.10,.22,.24))),dist=dd); rail(fr,-wd/2,wd/2,-.85,y+.18,dd,(.45,.33,.08)) if kd=='bare' else None
