@@ -762,11 +762,13 @@ export class Climber extends Mover {
   override hookTo(a: Anchor): void { this.wall = null; this.lip = null; this.hold = null; super.hookTo(a); }
 
   // ---------------------------------------------------------------- deep water
+  /** where he last fell into water, and from how high. A new one each time */
+  plunge: { readonly at: Vec; readonly drop: number } | null = null;
   private startSwim(w: Water): void {
     const drop = this.drop;
     this.water = w; this.wall = null; this.zip = null; this.vault = null; this.sprinting = false;
     this.vel.x *= 0.4; this.vel.z *= 0.4;
-    this.drift = 0;
+    this.drift = 0; this.plunge = { at: { x: this.pos.x, y: w.top, z: this.pos.z }, drop };
     this.enter('swim');
     this.tell({ type: 'splash', water: w, drop });
   }
@@ -774,8 +776,11 @@ export class Climber extends Mover {
     const w = this.water!, p = this.pos, v = this.vel;
     if (this.catches.water(p) !== w) { this.water = null; return this.enter('move'); }
     // down as far as the fall takes him, never to the bottom; then up
-    const want = clamp((w.top - N.swimDeep - p.y) * 2.6, -2, 2.6);
+    // (out of a long fall he stays down a moment, as deep as there is water, but not on the ground: it would hold him)
+    const under = this.stT < N.swimUnder * Math.min(1, (this.plunge?.drop ?? 0) / 40), deep = under ? Math.max(N.swimDeep, Math.min(N.swimDeep + 1.6, w.top - w.floor - 0.5)) : N.swimDeep, want = clamp((w.top - deep - p.y) * 2.6, -2, 2.6);
     v.y = v.y < -4 ? Math.max(damp(v.y, 0, 9, DT), -(p.y - w.floor - 0.1) * 8) : damp(v.y, want, 5, DT);
+    // (off the ground he pushes himself: slower than this, the snap to the floor has him back every tick, and he never comes up)
+    if (want > 0 && p.y < w.floor + 0.4) v.y = Math.max(v.y, 1.6);
     // left alone he makes for the nearest way out
     this.drift = wl > 0.1 ? 0 : this.drift + DT;
     let x = wx * wl, z = wz * wl;

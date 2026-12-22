@@ -5,6 +5,7 @@ import type { Anchor, Vec } from '../core/hook';
 import { clamp } from '../core/rng';
 import type { Climber } from './climber';
 import type { Landing } from './falls';
+import { Splash } from './splash';
 
 const COLOURS: Record<Landing, number> = { clean: 0x7dffc0, hurt: 0xffc63a, dead: 0xff3b2e };
 
@@ -30,7 +31,11 @@ export class Sight {
   private shown = 0;
   private t = 0;
 
-  constructor(hookPicture: THREE.Texture) {
+  readonly splash: Splash;
+
+  /** `lit`: what lights the spray (src/move/splash.ts) */
+  constructor(hookPicture: THREE.Texture, lit?: ConstructorParameters<typeof Splash>[0]) {
+    this.splash = new Splash(lit); this.group.add(...this.splash.meshes);
     for (const k of ['clean', 'hurt', 'dead'] as const) {
       const g = new THREE.Group(), back = new THREE.Mesh(shape(k, 0.07), paint(0x0b0d10, 0.75)), front = new THREE.Mesh(shape(k), paint(COLOURS[k]));
       back.renderOrder = 20; front.renderOrder = 21; g.add(back, front); g.visible = false;
@@ -47,7 +52,7 @@ export class Sight {
 
   /** once a frame. `hand`: where the rope starts */
   update(dt: number, h: Climber, eye: Vec, hand: Vec, anchors: readonly Anchor[]): void {
-    this.t += dt;
+    this.t += dt; this.splash.update(dt, h);
     const e = h.ending, want = e && h.drop > 3.5 && h.st !== 'glide' ? 1 : 0;
     this.shown = clamp(this.shown + (want ? dt * 6 : -dt * 8), 0, 1);
     if (e) { const k = this.shown < 0.2 ? 1 : 1 - Math.exp(-14 * dt); for (const a of ['x', 'y', 'z'] as const) this.spot[a] += (e.at[a] - this.spot[a]) * k; }

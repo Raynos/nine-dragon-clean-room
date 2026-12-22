@@ -93,6 +93,7 @@ export const MOVES = {
 
   // ---- water
   swimSpeed: start(2.4, 'm/s', 'a man in a coat'),
+  swimUnder: start(1.1, 's', 'he stays down after a long fall, before he comes up'),
   swimDeep: start(1.35, 'm', 'feet this far under the top while he swims'),
 
   // ---- death, and back
@@ -120,6 +121,7 @@ export const MOVES = {
   camMost: start(68, 'deg', 'far enough to have the landing in the picture under him'),
   camBoom: start(6.5, 'm', 'plan; 4.3 on foot'),
   wallNear: start(6, 'm', 'a wall this near ahead is what he jumped for'),
+  camHigh: start(2.2, 'm', 'the lens over the water while the spray stands and he is under'),
   camDry: start(0.45, 'm', 'the lens stays this far over the water he is in'),
   camWider: start(8, 'deg', 'plan'),
   camYield: start(1.1, 's', 'plan: the look stick wins for this long'),

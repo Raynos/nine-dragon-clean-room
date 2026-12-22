@@ -11,6 +11,10 @@ import { N } from './numbers';
 const RAD = Math.PI / 180;
 /** how far down the picture the landing may lie: 0 the middle, 1 the rim */
 const RIM = 0.7;
+/** a long fall, once he has dropped so far (m) and until the landing is so near (m): it looks up so much that the landing lies this low in the picture, and what he falls past runs by at its sides */
+const PAST = { after: 24, over: 18, until: 60, from: 85, rim: 0.94 } as const;
+/** over the water he is under, it looks down so much more (rad) */
+const WET = 0.3;
 /** left alone so long (s): this far round from straight behind (rad), looking up so far (rad), turning so fast (1/s) */
 const WALL = { idle: 0.8, side: 0.5, up: 0.16, turn: 1.8 } as const;
 /** caught out of a fall with the ledge between him and the lens: it looks straight down past the ledge (degrees), from so much higher (m), till he lets the stick go; then it comes round this fast (1/s) */
@@ -36,6 +40,10 @@ export class FallCam {
   private saved = false;
   /** and he still hangs where he was caught */
   private hangs = false;
+  /** 0 to 1: how high the lens stands over the water */
+  private high = 0;
+  /** the lens was held over the water in the last picture */
+  private kept = false;
   private nextUp = false; private nextT = 0;
   constructor(readonly hero: Climber, readonly cam: SpringCamera) {}
 
@@ -45,8 +53,8 @@ export class FallCam {
   private static readonly held = { x: 0, y: 1 } as const;
 
   /** the pitch (degrees down) that has a point in the picture, seen from the lens, this many metres in front and below */
-  static pitchFor(ahead: number, below: number, fov: number): number {
-    return clamp(Math.atan2(below, Math.max(0.01, ahead)) / RAD - (fov / 2) * RIM, N.camLeast, N.camMost);
+  static pitchFor(ahead: number, below: number, fov: number, rim = RIM): number {
+    return clamp(Math.atan2(below, Math.max(0.01, ahead)) / RAD - (fov / 2) * rim, N.camLeast, N.camMost);
   }
 
   /** is there something down there to look at? */
@@ -110,7 +118,7 @@ export class FallCam {
     const { eye } = this.cam, h = this.hero;
     for (const w of h.catches.waters) {
       const by = (p: { x: number; z: number }, out: number): boolean => p.x > w.x0 - out && p.x < w.x1 + out && p.z > w.z0 - out && p.z < w.z1 + out;
-      if (by(h.pos, 0) && by(eye, 0.3) && h.pos.y > w.floor - 1 && h.pos.y < w.top + 1) eye.y = Math.max(eye.y, w.top + N.camDry);
+      if (by(h.pos, 0) && by(eye, 0.3) && h.pos.y > w.floor - 1 && h.pos.y < w.top + 1) { this.kept = true; eye.y = Math.max(eye.y, w.top + N.camDry + (N.camHigh - N.camDry) * this.high); }
     }
   }
 
@@ -122,6 +130,10 @@ export class FallCam {
 
   /** once a drawn frame, before the camera's own update; `dt` on the player's clock */
   update(dt: number, aspect = 1.6): void {
+    const sinks = this.hero.st === 'swim' && (this.hero.plunge?.drop ?? 0) > N.camFrom && this.hero.pos.y < this.hero.plunge!.at.y - N.swimDeep - 0.25;
+    this.high = sinks ? Math.min(1, this.high + dt * 6) : damp(this.high, 0, 1.6, dt);
+    // (standing higher it looks down on the place, or he would be under the picture)
+    const wet = this.kept ? -WET * this.high : 0; this.kept = false;
     this.onWall(dt);
     const { hero: h, cam } = this, why = this.wants, held = cam.handsOff < N.camYield;
     const was = this.k;
@@ -139,12 +151,13 @@ export class FallCam {
       if (why === 'edge') want = 48;
       else if (h.ending) {
         const e = cam.eye, at = h.ending.at, fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
-        want = FallCam.pitchFor((at.x - e.x) * fx + (at.z - e.z) * fz, e.y - at.y, cam.fov);
+        const long = clamp((h.drop - PAST.after) / PAST.over, 0, 1) * clamp((h.pos.y - at.y - PAST.until) / (PAST.from - PAST.until), 0, 1);
+        want = FallCam.pitchFor((at.x - e.x) * fx + (at.z - e.z) * fz, e.y - at.y, cam.fov, lerp(RIM, PAST.rim, long));
       }
       this.down = was < 0.05 ? want * RAD : damp(this.down, want * RAD, 5, dt);
       // from where he looks himself to where the fall is
       cam.shot.tilt = Math.min(0, -Math.max(this.down, Math.min(STEEP.most, this.down + more)) - cam.pitch) * s;
-    } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, h.st === 'hang' ? this.atHim() : 0, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, 0, 9, dt);
+    } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, h.st === 'hang' ? this.atHim() : wet, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, wet, 9, dt);
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
     cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);

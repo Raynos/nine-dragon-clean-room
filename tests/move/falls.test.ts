@@ -125,6 +125,17 @@ describe('what saves him, from 60, 120 and 250 m', () => {
       expect(h.hero.st, `${d.height}`).toBe('swim'); expect(sure).toBe(true); expect(wrong, `${d.height}`).toEqual([]);
     }
   });
+  it('he is under for a second after a long fall, and his head comes up again, however little water there is', async () => {
+    for (const deep of [2.5, 3, 4, 8]) for (const from of [5, 60, 200]) {
+      const p = await bare([floor(0)]), h = new Hands(p, { x: 0, y: deep + from, z: 0 }, { waters: [{ id: 'canal', x0: -30, x1: 30, z0: -30, z1: 30, top: deep, floor: 0 }] }, 0); h.hero.umbrella = false;
+      h.run(14, () => h.hero.st === 'swim'); expect(h.hero.st).toBe('swim'); expect(h.hero.plunge!.at.y).toBe(deep);
+      // (his hat is 1.75 m over his feet)
+      let under = 0; h.run(4, () => { if (h.hero.pos.y + 1.75 < deep) under += M.tick; return under > 0.1 && h.hero.pos.y + 1.55 > deep; });
+      const what = `${deep} m of water, from ${from} m: under ${under.toFixed(2)} s, at ${(h.hero.pos.y - deep).toFixed(2)}`;
+      if (from > 40) expect(under, what).toBeGreaterThan(0.8); expect(under, what).toBeLessThan(2.2);
+      h.run(1.5); expect(h.hero.pos.y, what).toBeGreaterThan(deep - N.swimDeep - 0.2); h.remove();
+    }
+  });
   it('shallow water is ground', async () => {
     const p = await bare([floor(0), box(0, 20, 0, 3, 20, 3)]);
     const h = new Hands(p, { x: 0, y: 40.03, z: 0 }, { waters: [{ id: 'puddle', x0: -30, x1: 30, z0: 3, z1: 30, top: 1.5, floor: 0 }] }, 0);
