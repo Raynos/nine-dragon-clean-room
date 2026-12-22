@@ -1,0 +1,5 @@
+Where the sounds called one-... come from (mission 1)
+
+one-duel_breath.*  computed: shaped noise. No recording and no model.
+all others         machine-made by MOSS-SoundEffect v2 (Apache 2.0) from a
+                   written description, cut as tools/sound/picks-m1.json says.

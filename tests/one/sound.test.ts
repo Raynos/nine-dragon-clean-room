@@ -8,20 +8,21 @@ const quiet = () => ({ play: vi.fn(), into: () => null });
 describe('what one hears in the first mission', () => {
   it('knows every beat, and every beat of the list only', () => { expect(Object.keys(BEATS).sort()).toEqual(M1.map((b) => b.id).sort()); });
   it('has drums for the ten and for nobody else, and a violin from the moment Zhen lands until the defeat', () => {
-    const one = new OneSound(quiet(), false), with_ = (l: 'drums' | 'violin') => M1.filter((b) => { one.beat(b.id); return one.want[l] > 0; }).map((b) => b.id);
+    const one = new OneSound(quiet()), with_ = (l: 'drums' | 'violin') => M1.filter((b) => { one.beat(b.id); return one.want[l] > 0; }).map((b) => b.id);
     expect(with_('drums')).toEqual(['ten']); expect(with_('violin')).toEqual(['c2', 'both-hands', 'fight']);
   });
   it('stops the hum of the city with the lights, while a lower one goes on under it', () => {
-    const one = new OneSound(quiet(), false); one.beat('wreck'); expect(one.want.hum).toBeGreaterThan(0); expect(one.want.below).toBeGreaterThan(0);
+    const one = new OneSound(quiet()); one.beat('wreck'); expect(one.want.hum).toBeGreaterThan(0); expect(one.want.below).toBeGreaterThan(0);
     one.sound('lights-out'); expect([one.want.hum, one.want.market, one.want.hush]).toEqual([0, 0, 0]); expect(one.want.below).toBeGreaterThan(0.2);
     one.beat('dark'); expect(one.want.hum).toBe(0); expect(one.want.below).toBeGreaterThan(0.2);
     one.sound('lamps-on'); expect(one.want.hum).toBeGreaterThan(0);
   });
-  it('plays nothing that a music model made when only our own is wanted, but the drums still', () => {
-    const one = new OneSound(quiet(), true); one.beat('fight'); one.sound('violin-holds'); expect([one.want.violin, one.want.note]).toEqual([0, 0]); one.beat('ten'); expect(one.want.drums).toBeGreaterThan(0);
+  it('lets the market talk again a while after he has fallen into it, and not while the lamps are out', () => {
+    const one = new OneSound(quiet()), ear = { eye: { x: 0, y: 0, z: 0 }, look: { yaw: 0 } }, wait = (s: number): number => { for (let i = 0; i < s; i++) one.update(1, ear); return one.want.market; };
+    one.beat('wreck'); expect(wait(10)).toBeLessThan(0.1); expect(wait(12)).toBeGreaterThan(0.2); one.sound('lights-out'); expect(wait(60)).toBe(0); one.sound('lamps-on'); expect(wait(5)).toBeLessThan(0.1); expect(wait(20)).toBeGreaterThan(0.2);
   });
   it('hands a name it does not know to the engine, and is not upset by one nobody knows', () => {
-    const e = quiet(), one = new OneSound(e, false); one.sound('step_metal', { x: 1, y: 0, z: 2 }); expect(e.play).toHaveBeenCalledWith('step_metal', { pos: { x: 1, y: 0, z: 2 } }); one.sound('no such thing'); expect(e.play).toHaveBeenCalledTimes(1);
+    const e = quiet(), one = new OneSound(e); one.sound('step_metal', { x: 1, y: 0, z: 2 }); expect(e.play).toHaveBeenCalledWith('step_metal', { pos: { x: 1, y: 0, z: 2 } }); one.sound('no such thing'); expect(e.play).toHaveBeenCalledTimes(1);
     for (const n of NAMES) one.sound(n); for (const c of e.play.mock.calls) expect(SFX_IDS).toContain(c[0]);
   });
   it('only ever names layers there are', () => { for (const [mix] of [...Object.values(BEATS), ...Object.values(MOMENTS)]) for (const l of Object.keys(mix)) expect(Object.keys(LAYERS)).toContain(l); });

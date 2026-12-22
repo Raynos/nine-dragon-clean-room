@@ -219,7 +219,8 @@ export class CrowdView {
     if (!s || Math.hypot(s.x - pos.x, s.y - pos.y, s.z - pos.z) > 4) this.shown.set(key, (s = { ...pos, facing: a.facing, vx: 0, vz: 0, round: s?.round ?? 0, frame: 0 }));
     s.frame = this.frame;
     const k = 1 - Math.exp(-11 * dt), { x, z } = s;
-    s.x += Math.sin(a.facing) * pace * dt * 0.92; s.z += Math.cos(a.facing) * pace * dt * 0.92;
+    // (whoever steps back goes where their speed says, not where they look)
+    if (a.vel.x * Math.sin(a.facing) + a.vel.z * Math.cos(a.facing) < 0) { s.x += a.vel.x * dt * 0.92; s.z += a.vel.z * dt * 0.92; } else { s.x += Math.sin(a.facing) * pace * dt * 0.92; s.z += Math.cos(a.facing) * pace * dt * 0.92; }
     s.x += (pos.x - s.x) * k; s.y += (pos.y - s.y) * k; s.z += (pos.z - s.z) * k;
     s.facing += angDiff(s.facing, a.facing) * (a.stare ? 1 - Math.exp(-4 * dt) : k);
     if (dt > 0) { const e = 1 - Math.exp(-14 * dt); s.vx += ((s.x - x) / dt - s.vx) * e; s.vz += ((s.z - z) / dt - s.vz) * e; }

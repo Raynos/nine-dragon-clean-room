@@ -175,6 +175,7 @@ export class Body {
   }
   put(x: number, y: number, z: number, facing: number): void { this.group.position.set(x, y, z); this.group.rotation.y = facing; }
 
+  /** from the pose before: how they stood when it changed, and how far they are from it (0 to 1) */ private was: Pose | Bend | null = null; private last: THREE.Quaternion[] | null = null; private turns = 0; private readonly lastHips = new THREE.Vector3(); private readonly drawnHips = new THREE.Vector3(); private readonly drawn: THREE.Quaternion[] = [];
   /** a step of their pose, and its bones into the picture */
   update(dt: number, ground: GroundProbe | null): void {
     const { st, anim, doll, rig, bones, row } = this, anew = this.fresh;
@@ -198,7 +199,12 @@ export class Body {
     if (this.own && !this.now && pace > 0.4) gait(doll, this.habit);
     if (this.own && !this.now && pace < 0.05) stance(doll, this.habit, this.t, this.pose);
     if (this.own) { carry(doll, this.habit, this.t, this.pose); doll.solve(); }
-    if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); doll.solve(); }
+    // (one pose goes over into the next: from the one they had a moment ago)
+    if (this.pose !== this.was) { this.was = this.pose; this.last = anew || !this.drawn.length ? null : this.drawn.map((q) => q.clone()); this.lastHips.copy(this.drawnHips); this.turns = 0; }
+    if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); }
+    if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
+    if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }
+    doll.solve();
     for (let i = 0; i < doll.wq.length; i++) {
       _q.copy(doll.wq[i]).multiply(this.inverse[i]);
       _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
@@ -208,4 +214,4 @@ export class Body {
     this.head?.follow(dt);
   }
 }
-const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
+const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), /** s from one pose to the next */ OVER = 0.28;

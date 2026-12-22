@@ -19,6 +19,8 @@ export const SFX_IDS = [
   'lightning_strike', 'boss_roar', 'boss_slam', 'dragon_roar',
   // a foe is about to: one for each way a blow lands (foes/data.ts, Strike), and the jiangshi's beat
   'tell_arc', 'tell_ring', 'tell_shot', 'tell_pull', 'tell_leap', 'tell_dash', 'tell_smoke', 'tell_mark', 'tell_call', 'hop_beat',
+  // Zhen's ways of beginning, all quiet (src/duel): she breathes out, lays the flat on her shoulder, turns the blade over, a drop falls from its point
+  'duel_breath', 'duel_touch', 'duel_roll', 'duel_point',
   // Fei's little box, held towards a machine: it listens (one beat of it: play it again and again, higher as the bar fills), it has it, it lost it
   'box_listen', 'box_has', 'box_lost',
   // what comes down: a crack that runs through a wall, a wall, a tower

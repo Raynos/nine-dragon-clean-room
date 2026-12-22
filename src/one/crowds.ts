@@ -1,7 +1,8 @@
 // The people of the first mission who do not fight and cannot be hurt: the passengers of his cable car, and the night market after he has fallen into it.
 //
 //   const people = await passengers(game);      // standing about; people.back() once the talk is over: they press back and leave him a way
-//   const market = await marketCrowd(game);     // against the shutters, and not a sound. market.four(at): the hose; market.forty.come(at, facing)
+//   const market = await marketCrowd(game);     // at their stalls and before the shops, talking, until market.falls(at): he comes through the roof (startle.ts);
+//                                              // market.still(true): the lamps are out. market.four(at): the hose; market.forty.stands(places)
 //   tick(dt) sixty times a second, draw(dt) once a picture, stop() takes them away; nearest(): m from him to the next of them
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
@@ -16,13 +17,14 @@ import type { Dye, RGB } from '../town/clothes';
 import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
 import { CANVAS } from './folk';
+import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
 export interface Stage { readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera; readonly hero: { readonly pos: Vec }; readonly marks?: Readonly<Record<string, { at: Vec; facing: number }>> }
 export interface People { readonly people: readonly Live[]; tick(dt: number): void; draw(dt: number): void; stop(): void; /** from him to the nearest of them (m) */ nearest(): number | null }
 export interface Passengers extends People { /** back to the walls, with a clear way from his seat to the hatch. `now`: they stand there already */ back(now?: boolean): void; /** they all look there; null: where they like */ watch(at: Vec | null): void }
 export interface Forty { /** down the stair in step until the front rank stands at `at`; `now`: they stand there already. `steep`: how much the stair rises for each metre */ come(at: Vec, facing: number, now?: boolean, steep?: number): void; /** or each at a place of his own, once a tick for as long as they move: how fast they go is what lies between two calls. Whoever has no place is not seen */ stands(places: readonly { x: number; y: number; z: number; facing: number }[]): void; readonly there: boolean; gone(): void }
-export interface Market extends People { /** her four in canvas coats, winding up a hose about here; null: not there */ four(at: Vec | null, facing?: number): void; readonly forty: Forty }
+export interface Market extends People { /** he lands there, now: arms up, a step back, a child pulled away; later they talk again. Call it anew for another try */ falls(at: Vec): void; /** the lamps are out: nobody moves; false: they are on */ still(yes: boolean): void; /** her four in canvas coats, winding up a hose about here; null: not there */ four(at: Vec | null, facing?: number): void; readonly forty: Forty }
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 interface Spot { who: StreetVoiceId; child?: boolean; from: readonly [x: number, z: number]; to?: readonly [x: number, z: number]; seat?: number; pose?: Pose; then?: Pose; holds?: readonly Thing[]; face?: number; wears?: Dye }
@@ -75,27 +77,28 @@ export async function passengers(game: Stage): Promise<Passengers> {
   };
 }
 
-/** where nobody stands: round the foot of the stair, and round the pillar and the lamp post */
-const KEEP: Readonly<Record<string, number>> = { stair: 3.2, pillar: 1.6, lamp: 1.6, sergeant: 1.4 }, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'];
-/** places by marks called `crowd-...` (each for two or three), or else a ring about the wreck */
-function against(marks: Stage['marks'] = {}): { x: number; z: number; face: number }[] {
-  const named = Object.entries(marks).filter(([n]) => n.startsWith('crowd')), out: { x: number; z: number; face: number }[] = [];
-  if (named.length) { for (const [, { at, facing }] of named) for (const k of [-1, 0, 1]) out.push({ x: at.x + Math.cos(facing) * 0.62 * k, z: at.z - Math.sin(facing) * 0.62 * k, face: facing }); return out; }
-  for (let i = 0; i < 30; i++) {
-    const a = (i / 30) * Math.PI * 2 + 0.06 * (hash2(i, 1) - 0.5), r = 7.6 + 0.9 * hash2(i, 2), x = Math.sin(a) * r, z = Math.cos(a) * r;
-    // (gaps, so that it is not a row)
-    if (i % 5 === 3 || Object.entries(KEEP).some(([n, by]) => marks[n] && Math.hypot(marks[n].at.x - x, marks[n].at.z - z) < by)) continue;
-    out.push({ x, z, face: a + Math.PI });
-  }
-  return out;
-}
+const VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'shop', 'skewer', 'porter'], S = 0, N = Math.PI;
+/** The hall in the numbers of its marks (kit/wreck-hall.ts): he falls at 0, 0; stalls along z -3.5 and 2.3, shops from z 6.9, the stair in the east at 0. Free of them: the
+ * aisle, where it is fought, the pillar and the lamp, and the guards' ways in */
+export const MARKET: readonly Place[] = [
+  // behind their stalls
+  { x: -3.45, z: -4.45, face: S, holds: true }, { x: 2.6, z: -4.45, face: S, holds: true }, { x: 6.45, z: -4.45, face: S, holds: true }, { x: 9.3, z: -4.45, face: S, holds: true }, { x: 12.1, z: -4.45, face: S, holds: true },
+  // two and two, along the rail in the north, before the shops and in the gap between them
+  { x: 0.45, z: -4.7, face: 1.57, with: 6, back: [0.1, -0.7] }, { x: 1.2, z: -4.8, face: -1.57, with: 5, back: [0.1, -0.7] }, { x: 7.6, z: -4.75, face: 1.57, with: 8, back: [0, -0.7] }, { x: 8.3, z: -4.85, face: -1.57, with: 7, back: [0, -0.7] },
+  { x: -1.75, z: 5.9, face: 1.57, with: 10, back: [0, 0.65] }, { x: -1, z: 5.85, face: -1.57, with: 9, back: [0, 0.65] }, { x: 11.4, z: 5.85, face: 1.57, with: 12, back: [0, 0.65] }, { x: 12.15, z: 5.9, face: -1.57, with: 11, back: [0, 0.65] },
+  { x: 3.35, z: 8.9, face: 1.57, with: 14, back: [0, 0.6] }, { x: 4.15, z: 9.2, face: -1.57, with: 13, back: [0, 0.6] },
+  // two mothers, and their children who have gone too far ahead
+  { x: 10.35, z: 6.1, face: N, pulls: 16, back: [0, 0.45] }, { x: 9.9, z: 4.4, face: N, child: true }, { x: 1.75, z: 6.05, face: N, pulls: 18, back: [0, 0.5] }, { x: 1.3, z: 4.5, face: N, child: true },
+  // and whoever came to buy
+  { x: 0.35, z: 5.9, face: N, back: [0, 0.65] }, { x: 10.65, z: -4.8, face: S, back: [0, -0.7] }, { x: 5.55, z: 8.9, face: N, back: [0, 0.5] }, { x: -2, z: -4.8, face: S, back: [0, -0.7] }, { x: 5.1, z: 10.6, face: N },
+];
 const DARK: RGB = hex(0x23262c), PITCH: RGB = hex(0x17191d), RANK = 8, RANKS = 5, WIDE = 0.6, DEEP = 0.82, MARCH = 1.25;
 /** forty who set the same foot down together: these seeds begin their step within a thirtieth of one another */
 const inStep = (n: number): number[] => { const out: number[] = []; for (let s = 1; out.length < n; s++) if (Math.abs(hash2(s, 8) - 0.5) < 0.033) out.push(s); return out; };
 export async function marketCrowd(game: Stage): Promise<Market> {
   ownLight(0.35);
   const things = new Things(64), view = new CrowdView(game.scene, game.camera, { bodies: 14, roster: nightRoster(24).filter((o) => o.key !== HER), most: 40, dye: nightDye, night: true, shade: new FloorShade(), things, layer: 1 });
-  const crowd = against(game.marks).map((s, i) => { const child = i % 9 === 4; return new One(`market/${i}`, 830 + i * 11, { who: VOICES[i % VOICES.length], child, from: [s.x, s.z], face: s.face + 0.5 * (hash2(i, 4) - 0.5), pose: child ? 'pressed' : (['pressed', 'fold', 'listen', 'pressed', 'hip'] as const)[i % 5] }); });
+  const startle = new Startle(MARKET), crowd = MARKET.map((s, i) => new One(`market/${i}`, 830 + i * 11, { who: s.pulls === undefined ? VOICES[i % VOICES.length] : 'shop', child: s.child, from: [s.x, s.z], face: s.face }));
   const four = CANVAS.map((coat, i) => new One(`hose/${i}`, 990 + i * 7, { who: (['porter', 'shop', 'porter', 'tiles'] as const)[i], from: [0, 0], pose: i < 2 ? 'winds' : i === 2 ? 'crate' : 'points', wears: { coat, trim: hex(0x5c523f), legs: hex(0x34322e) } }));
   const forty = inStep(RANK * RANKS).map((seed, i) => new One(`forty/${i}`, seed, { who: i % 3 ? 'porter' : 'shop', from: [0, 0], holds: ['helmet'], wears: { coat: DARK, trim: PITCH, legs: PITCH } }));
   // (figures only: bodies would each have a step of their own, and nobody comes nearer to them than the grille)
@@ -108,7 +111,7 @@ export async function marketCrowd(game: Stage): Promise<Market> {
     forty.forEach((p, i) => { const back = left + Math.floor(i / RANK) * DEEP, side = ((i % RANK) - (RANK - 1) / 2) * WIDE, go = left > 0 ? MARCH : 0; p.pos.x = at.x - s * back + c * side; p.pos.z = at.z - c * back - s * side; p.pos.y = at.y + Math.max(0, back - 0.3) * steep; p.facing = facing; p.vel.x = s * go; p.vel.z = c * go; p.doing = go ? 'walk' : 'stand'; });
   };
   return {
-    people: crowd, nearest: () => nearestOf(crowd, game.hero.pos),
+    people: crowd, nearest: () => nearestOf(crowd, game.hero.pos), falls: (at) => startle.falls(at), still: (yes) => startle.still(yes),
     four(at, facing = 0) { hosing = hose.visible = !!at; if (!at) return; hose.position.set(at.x, at.y, at.z); four.forEach((p, i) => { const a = facing + [0.5, -0.9, 2.5, 3.9][i], r = [0.75, 0.8, 1.5, 2][i]; p.pos.x = at.x + Math.sin(a) * r; p.pos.z = at.z + Math.cos(a) * r; p.pos.y = at.y; p.facing = a + Math.PI; }); },
     forty: { come(at, facing, now = false, steep = 0.55) { own = null; march = { at, facing, left: now ? 0 : 7, steep }; place(); }, get there() { return own ? still > 6 : !!march && march.left === 0; }, gone() { march = own = null; },
       stands(places) {
@@ -118,7 +121,8 @@ export async function marketCrowd(game: Stage): Promise<Market> {
       } },
     tick(dt) {
       clock += dt; const him = { ...game.hero.pos, y: game.hero.pos.y + 1.2 };
-      for (const p of crowd) p.look = him; for (const p of hosing ? four : []) p.look = hash2(p.who.seed, 2) < 0.5 ? him : { ...hose.position };
+      startle.tick(dt, game.hero.pos); crowd.forEach((p, i) => { const s = startle.people[i]; p.pos.x = s.x; p.pos.z = s.z; p.vel.x = s.vx; p.vel.z = s.vz; p.facing = s.facing; p.pose = s.pose; p.look = s.look; });
+      for (const p of hosing ? four : []) p.look = hash2(p.who.seed, 2) < 0.5 ? him : { ...hose.position };
       // (nobody has given them places since the last tick: they stand)
       if (own && !told) { still++; for (const p of own) p.vel.x = p.vel.z = 0; } told = false;
       if (march && march.left > 0) march.left = Math.max(0, march.left - MARCH * dt); place();

@@ -154,6 +154,11 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.ring({ t: 0.004, f: rand(390, 430), r: [1, 2.32, 4.25, 6.63], dur: 0.28, peak: 0.3 });
     s.noise({ t: 0.03, dur: 0.18, peak: 0.25, type: 'bandpass', f: 1700, f2: 700, q: 5 });
   } },
+  // (they have to be told apart with the eyes shut: air, a dull touch, a rising shimmer, one drop)
+  duel_breath: { g: 0.6, sp: 1.5, ref: 8, fn: (s) => { for (const [f, p] of [[620, 0.5], [1480, 0.35], [2750, 0.2]] as const) s.noise({ dur: 0.6, a: 0.1, peak: p, type: 'bandpass', f, f2: f * 0.88, q: 3 }); } },
+  duel_touch: { g: 0.5, sp: 1.5, ref: 8, fn: (s) => { s.noise({ dur: 0.04, peak: 0.3, type: 'lowpass', f: 900, q: 0.7 }); s.ring({ f: 2650, r: [1, 2.76], dur: 0.5, peak: 0.12 }); } },
+  duel_roll: { g: 0.5, sp: 1.5, ref: 8, fn: (s) => { s.noise({ dur: 0.6, a: 0.3, peak: 0.25, type: 'bandpass', f: 3200, f2: 7600, q: 9 }); s.ring({ t: 0.35, f: 4100, r: [1, 1.51], dur: 0.6, peak: 0.08 }); } },
+  duel_point: { g: 0.5, sp: 1.5, ref: 8, fn: (s) => { s.ring({ f: 1900, r: [1, 1.9], dur: 0.12, peak: 0.3 }); s.noise({ dur: 0.012, peak: 0.25, type: 'highpass', f: 4000, q: 0.7 }); } },
   block_fall: { g: 0.8, sp: 1, ref: 12, duck: 0.2, fn: (s) => {
     thump(s, 0, 85, 34, 0.35, 0.9);
     s.noise({ dur: 0.3, peak: 0.5, color: 'b', type: 'lowpass', f: 1900, f2: 260, q: 0.7 });

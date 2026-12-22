@@ -1,6 +1,6 @@
-// One switch for everything that was made by a model whose terms the owner has not confirmed yet: MiniMax-Music3 (music) and Drama 3
-// (voices). `?own=1`, or OFF = true here, and the game plays with wind, drums and hums computed in code, and captions without voices.
+// One switch for the voices: Drama 3 (Fish Audio) speaks them, and the owner has not confirmed yet that its terms fit. `?own=1`, or OFF = true
+// here, and the game plays with captions alone. Everything else one hears in the first mission is computed, or by a model with a free licence.
 const OFF = false;
 export const OWN_ONLY: boolean = OFF || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('own') === '1');
 /** shown wherever the game is shown, as long as the switch is off */
-export const CREDITS = 'Voices: built with Fish Audio. Music: MiniMax-Music3, machine-made.';
+export const CREDITS = 'Voices: built with Fish Audio, machine-made.';

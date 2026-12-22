@@ -2,7 +2,7 @@
 //   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
 //                                                              (--add: beside those that are there already)
 //   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
-//   node tools/sound/pack.mjs effects effects/                  src/sound/files/effects/<name>.<take>.m4a
+//   node tools/sound/pack.mjs effects effects/ [picks-m1]       src/sound/files/effects/<name>.<take>.m4a, cut as picks.json (or that one) says
 //   node tools/sound/pack.mjs mixed   mixed/                  the same, for what mix.py made: its levels stay as they are
 //   node tools/sound/pack.mjs loop    fight.3/ fight            src/sound/files/loops/<name>.<layer>.m4a and <name>.json
 // lines/ holds heard.json from hear.py: a take that was not heard word for word is left out. So is one named in bad.json.
@@ -53,7 +53,7 @@ if (what === 'voices' || what === 'auditions') {
   save(to, said);
   console.log(`${n} takes of ${Object.keys(said).length} lines written.${left.length ? `\nLeft out:\n  ${left.join('\n  ')}` : ''}`);
 } else if (what === 'effects') {
-  const [folder] = rest, picks = json(join(import.meta.dirname, 'picks.json'));
+  const [folder, of = 'picks'] = rest, picks = json(join(import.meta.dirname, `${of}.json`));
   for (const [name, pick] of Object.entries(picks)) pick.takes.forEach((cut, i) => {
     const from = join(folder, `${cut.file}.wav`), to = join(FILES, `effects/${name}.${i + 1}.m4a`), long = cut.to - cut.from;
     write(from, to, `atrim=${cut.from}:${cut.to},asetpts=PTS-STARTPTS,highpass=f=${cut.low ?? 30},volume=${cut.gain}dB,alimiter=limit=0.89:level=0:attack=1:release=50,afade=t=in:d=0.003,afade=t=out:st=${Math.max(0, long - (cut.fade ?? 0.08)).toFixed(3)}:d=${cut.fade ?? 0.08}`, { kbps: 80 });

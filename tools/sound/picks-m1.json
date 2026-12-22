@@ -1,0 +1,23 @@
+{
+  "one-clack": { "takes": [
+    { "file": "m1-clip.2", "from": 0.235, "to": 0.6, "gain": -4, "low": 200, "fade": 0.12 },
+    { "file": "m1-clip.5", "from": 0, "to": 0.34, "gain": -4, "low": 200, "fade": 0.1 }
+  ] },
+  "one-duel_breath": { "takes": [
+    { "file": "breath-made.1", "from": 0, "to": 0.62, "gain": 0, "low": 180, "fade": 0.1 },
+    { "file": "breath-made.2", "from": 0, "to": 0.5, "gain": 0, "low": 180, "fade": 0.1 },
+    { "file": "breath-made.3", "from": 0, "to": 0.78, "gain": 0, "low": 180, "fade": 0.15 }
+  ] },
+  "one-duel_touch": { "takes": [
+    { "file": "m1-touch.5", "from": 0.735, "to": 1.32, "gain": -8, "low": 300, "fade": 0.3 },
+    { "file": "m1-touch.2", "from": 0.13, "to": 1.4, "gain": 16, "low": 300, "fade": 0.5 }
+  ] },
+  "one-duel_roll": { "takes": [
+    { "file": "m1-roll.1", "from": 1.66, "to": 2.32, "gain": 8, "low": 400, "fade": 0.3 },
+    { "file": "m1-roll.2", "from": 0, "to": 0.68, "gain": 10, "low": 400, "fade": 0.3 }
+  ] },
+  "one-duel_point": { "takes": [
+    { "file": "m1-point.2", "from": 0.29, "to": 0.95, "gain": -3, "low": 400, "fade": 0.3 },
+    { "file": "m1-point.1", "from": 0.12, "to": 0.5, "gain": -10, "low": 400, "fade": 0.15 }
+  ] }
+}
