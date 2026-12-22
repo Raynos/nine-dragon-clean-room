@@ -4,6 +4,7 @@
 // makes him take: out from under it, to the side he was going to.
 import type { Vec } from '../core/hook';
 import type { RideSpec, Ride } from '../core/rides';
+import type { Solid } from '../core/place';
 import { clamp } from '../core/rng';
 import { M } from '../metrics';
 import { Asking } from '../play/ask';
@@ -11,6 +12,12 @@ import { aside } from './aside';
 import { box, Run, slab, wall, without, type Common, type RunOptions, type Station } from './station';
 
 const DT = M.tick;
+// FOR WHOEVER BUILDS THE PLACE. He runs up a wall of 3.6 m, of 7 m and of 9 m, and over it. So at the gate, the pump hall and the
+// iron door the way over the wall is yours to settle: either it leads somewhere on purpose, or something he can see stops him
+// (an overhang, wire, a roof). Under open sky too. If neither is there he goes round the door, or out of the world. These three
+// rooms have a ceiling, and that is all it is: a test room's answer. The storm doors stand in the open, with ground on both sides.
+/** a ceiling, its underside at `y` */
+const over = (y: number, z: number, hx: number, hz: number): Solid => wall(0, y + 0.3, z, hx, 0.3, hz);
 export const HEAVY = ['gate', 'pumps', 'iron', 'storm'] as const;
 export type HeavyId = (typeof HEAVY)[number];
 export type HeavyEvent = { type: 'tooth'; n: number } | { type: 'wound' | 'starts' | 'shut' | 'bell' | 'whistle' | 'mind' };
@@ -65,7 +72,7 @@ const gate = (): Station<HeavyRun> => {
   const { half, tall, steel, crank } = GATE, side = 7;
   return {
     spawn: { x: 0, y: 0.05, z: -8 }, facing: 0,
-    solids: [slab('floor', 0, 0, 6, 16, 26), wall(-(half + side) / 2, 3.5, 0, (side - half) / 2, 3.5, 0.3), wall((half + side) / 2, 3.5, 0, (side - half) / 2, 3.5, 0.3), wall(0, tall + 2, 0, half, 2, 0.3), wall(-side - 0.3, 3.5, 6, 0.3, 3.5, 20), wall(side + 0.3, 3.5, 6, 0.3, 3.5, 20), wall(0, 3.5, 26, side, 3.5, 0.3), wall(0, 3.5, -13, side, 3.5, 0.3),
+    solids: [slab('floor', 0, 0, 6, 16, 26), wall(-(half + side) / 2, 3.5, 0, (side - half) / 2, 3.5, 0.3), wall((half + side) / 2, 3.5, 0, (side - half) / 2, 3.5, 0.3), wall(0, tall + 2, 0, half, 2, 0.3), wall(-side - 0.3, 3.5, 6, 0.3, 3.5, 20), wall(side + 0.3, 3.5, 6, 0.3, 3.5, 20), wall(0, 3.5, 26, side, 3.5, 0.3), wall(0, 3.5, -13, side, 3.5, 0.3), over(7, 6.5, side + 0.6, 19.8),
       wall(crank.x, 0.55, -0.42, 0.3, 0.55, 0.12)],
     specs: [leaf({ id: 'gate', at: { x: 0, y: 0, z: 0 }, half, tall, thick: 0.08, to: { x: 0, y: GATE.hand * GATE.turns, z: 0 }, speed: 0.9 }), leaf({ id: 'steel', at: { x: 0, y: 0, z: steel.z }, half: steel.half, tall: steel.tall, thick: steel.thick, to: { x: 0, y: steel.tall, z: 0 }, speed: steel.falls })],
     works: (r) => {
@@ -105,7 +112,7 @@ const pumps = (): Station<HeavyRun> => {
     solids: [slab('floor', 0, 0, 0, 16, 56), ...[-1, 1].flatMap((e) => [wall((e * (g.half + side)) / 2, 4.5, g.z, (side - g.half) / 2, 4.5, 0.5), wall(e * (g.half + 0.3), 2.6, g.z - 13, 0.3, 2.6, 12.5), wall(e * (side + 0.3), 4.5, 1, 0.3, 4.5, 26), wall((e * (mouth.half + side)) / 2, 4.5, mouth.z, (side - mouth.half) / 2, 4.5, 0.5), wall(e * (mouth.half + 0.4), 2.2, mouth.z + 9, 0.4, 2.2, 8.5)]),
       wall(0, g.tall + 2, g.z, g.half, 2, 0.5), wall(0, mouth.tall + 2.55, mouth.z, mouth.half, 2.55, 0.5),
       // (chains hang in the mouth of the fire: a pump goes through them, and he does not)
-      wall(0, mouth.tall / 2, mouth.z, mouth.half, mouth.tall / 2, 0.12), wall(0, 2.6, g.z - 26, g.half, 2.6, 0.4)],
+      wall(0, mouth.tall / 2, mouth.z, mouth.half, mouth.tall / 2, 0.12), wall(0, 2.6, g.z - 26, g.half, 2.6, 0.4), over(9, 1, side + 0.6, 26.4), over(5.2, g.z - 13, g.half + 0.6, 13.4), over(4.4, mouth.z + 9, mouth.half + 0.8, 9)],
     specs: [...Array.from({ length: n }, (_, i): RideSpec => ({ id: `pump ${i}`, kind: 'rail', loop: false, corners: [at(from), at(to)], stops: [{ id: 'in', at: at(from + 0.5) }, { id: 'waits', at: at(waits) }, { id: 'fire', at: at(to - 1) }], speed: pace, car: pumpCar() })),
       leaf({ id: 'gate', at: { x: 0, y: 0, z: g.z }, half: g.half, tall: g.tall, thick: 0.25, to: { x: 0, y: g.tall, z: 0 }, speed: g.falls })],
     works: (r) => {
@@ -136,7 +143,7 @@ const iron = (): Station<HeavyRun> => {
   const { wide, tall, thick, speed, hinge } = IRON, w = 5, d = wide / 2 + 0.02;
   return {
     spawn: { x: 1.2, y: 0.05, z: 7 }, facing: Math.PI,
-    solids: [slab('floor', 0, 0, 0, 7, 12), ...[-1, 1].flatMap((e) => [wall((e * (d + w)) / 2, 1.8, -0.1, (w - d) / 2, 1.8, 0.16), wall(e * (w + 0.2), 1.8, 0, 0.2, 1.8, 11)]), wall(0, tall + 0.75, -0.1, d, 0.72, 0.16), wall(0, 1.8, 11, w, 1.8, 0.2), wall(0, 1.8, -7, w, 1.8, 0.2)],
+    solids: [slab('floor', 0, 0, 0, 7, 12), ...[-1, 1].flatMap((e) => [wall((e * (d + w)) / 2, 1.8, -0.1, (w - d) / 2, 1.8, 0.16), wall(e * (w + 0.2), 1.8, 0, 0.2, 1.8, 11)]), wall(0, tall + 0.75, -0.1, d, 0.72, 0.16), wall(0, 1.8, 11, w, 1.8, 0.2), wall(0, 1.8, -7, w, 1.8, 0.2), over(3.6, 2, w + 0.4, 9.2)],
     specs: [hinged({ id: 'iron', at: hinge, wide, tall, thick, speed })],
     works: (r) => {
       const [door] = r.rides.rides; door.setShut(true); let was: number | null = 0;

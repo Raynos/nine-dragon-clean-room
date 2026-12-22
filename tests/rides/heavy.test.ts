@@ -39,6 +39,20 @@ describe('all four rooms', () => {
       expect(most, seed).toBeLessThan(0.05); expect(hung, seed).toBeLessThan(0.06); expect(r.run.falls, seed).toBe(0);
     }
   }, 240_000);
+  /** how far out of each room he may ever be seen: its walls, and what is over it (the storm doors stand in the open) */
+  const ROOM: Record<HeavyId, { x: number; y: number; z: [number, number] }> = { gate: { x: 7, y: 7, z: [-13, 26] }, pumps: { x: 11, y: 9, z: [-50, 44] }, iron: { x: 5, y: 3.6, z: [-7, 11] }, storm: { x: 30, y: 12, z: [-30, 30] } };
+  // (w0, w1, w7, w10 went over the top of the iron door's room, and w4, w6 and w12 were left lying in the floor before the storm doors)
+  it.each(HEAVY)('%s: somebody who presses everything, twenty times over, never gets out of it, nor into its floor', async (id) => {
+    const out: string[] = [], { x, y, z } = ROOM[id];
+    for (let n = 0; n < 20; n++) {
+      const r = await open(id, true, `w${n}`); let sunk = 0;
+      for (let i = 0; i < 80 * 60; i++) {
+        r.tick(); const p = r.run.hero.pos; sunk = p.y < -0.1 ? sunk + 1 : 0;
+        if (Math.abs(p.x) > x || p.y > y || p.y < -1 || p.z < z[0] || p.z > z[1] || sunk > 30) { out.push(`w${n} at ${(i / 60).toFixed(1)} s: ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`); break; }
+      }
+    }
+    expect(out).toEqual([]);
+  }, 400_000);
   it('the broken one: who is put in the middle of a leaf, or of a pump, is seen', async () => {
     const g = await open('gate'); expect(deep(g.run)).toBeLessThan(0.02); expect(deep(g.run, { x: 0, y: 0, z: 0 })).toBeGreaterThan(0.3);
     const p = await open('pumps'); for (let i = 0; i < 30 * 60; i++) p.still(); const { pose } = p.run.rides.rides[0].cars[0]; expect(deep(p.run, { x: 0, y: 0.8, z: pose.z })).toBeGreaterThan(0.8);
