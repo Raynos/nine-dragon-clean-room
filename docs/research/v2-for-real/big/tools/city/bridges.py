@@ -8,24 +8,29 @@ def anchor_head(xy,n,at):
     if d is None: return 0
     x,z=at(d+.05); a,b=at(d+.1),at(d+.42); dress((x,y,z),(.62,.62,.16),math.degrees(math.atan2(n[0],n[1])),3,(.20,.11,.07)); DR.append((2,(a[0],y,a[1]),(b[0],y,b[1]),.15,3,(.30,.29,.27),0,(),where(x,y,z),None)); return 1
 LZ=TZ-4.7; RAIL=28.; CROSS=-39.                                                                          # the line's z, the train's height, the street's height
-def legs_frame(name,x,z,decks,half=7.6,yaw=90.,base=None,on=None,t=3.2,jamb={}):
-    """two tall legs side by side with a beam under every deck; decks = (top of deck, depth of its lattice), jamb = {leg: (up to which height its first length is thicker, by how much on each side)}"""
+def legs_frame(name,x,z,decks,half=7.6,yaw=90.,base=None,on=None,t=3.2,jamb={},cast=False):
+    """two tall legs side by side with a beam under every deck; decks = (top of deck, depth of its lattice), jamb = {leg: (up to which height its first length is thicker, by how much on each side)}.
+    cast: the legs are cast in lengths that end at the middle of every beam between them, so each beam lies on the length below and the next is cast on top of it. A beam that met a length halfway up was held by one side face only: under the cross streets it sheared off there (192% and 177% in 3 m blocks). The beams that carry a street are 0.5 m lower and 3.6 m wide, room for the shoes of two spans"""
     top=max(y-d for y,d in decks)-2.6; a=math.radians(yaw); ux,uz=math.cos(a),-math.sin(a); tops=[]
+    lo=max(float(ground(x+ux*q*half,z+uz*q*half)) for q in (-1,1)) if base is None else base
+    ys=sorted([y-d for y,d in decks]); extra=[y for y in np.arange(lo+34,ys[0]-20,36)]; mid={y:y-1.3-(.5 if cast and y in ys[:-1] else 0.) for y in ys+extra}
     for q in (-1,1):
         px,pz=x+ux*q*half,z+uz*q*half; g0=base if base is not None else float(min(ground(px+u,pz+v) for u in (-1.5,1.5) for v in (-1.5,1.5))); o=on or 'rock'; H=top-g0; n=max(1,math.ceil(H/22)); f0=t+H/75; o=on(px,pz) if callable(on) else o
         if base is None: o=add('foundation',f'{name}.foot{q}',(px,g0,pz),(f0+3,4.,f0+3),yaw,on='rock',col=CONC,g=name)
         b0=g0+(2. if base is None else 0)
-        for i in range(n): h0,h1=b0+(top-b0)*i/n,b0+(top-b0)*(i+1)/n; f=f0+(t-f0)*(i+.5)/n; yj,dj=jamb.get(q,(h1,0.)); h0,h1,f=(h0,yj,f+2*dj) if i==0 else (yj,h1,f) if i==1 and q in jamb else (h0,h1,f); o=add('column',f'{name}.leg{q}.{i}',(px,(h0+h1)/2,pz),(f,h1-h0,f),yaw,on=[o],col=CONC,g=name)
+        if cast:
+            ends=sorted({b0,top,*([jamb[q][0]] if q in jamb else []),*(m for y,m in mid.items() if y!=ys[-1])}); ends=[e0+(e1-e0)*k/m for e0,e1 in zip(ends,ends[1:]) for m in [1 if q in jamb and e0==b0 else math.ceil((e1-e0)/22)] for k in range(m)]+[top]
+            for i,(h0,h1) in enumerate(zip(ends,ends[1:])): f=f0+(t-f0)*((h0+h1)/2-b0)/(top-b0)+(2*jamb[q][1] if q in jamb and h1<=jamb[q][0] else 0); o=add('column',f'{name}.leg{q}.{i}',(px,(h0+h1)/2,pz),(f,h1-h0,f),yaw,on=[o],col=CONC,g=name)
+        else:
+          for i in range(n): h0,h1=b0+(top-b0)*i/n,b0+(top-b0)*(i+1)/n; f=f0+(t-f0)*(i+.5)/n; yj,dj=jamb.get(q,(h1,0.)); h0,h1,f=(h0,yj,f+2*dj) if i==0 else (yj,h1,f) if i==1 and q in jamb else (h0,h1,f); o=add('column',f'{name}.leg{q}.{i}',(px,(h0+h1)/2,pz),(f,h1-h0,f),yaw,on=[o],col=CONC,g=name)
         tops.append(o)
-    lo=max(float(ground(x+ux*q*half,z+uz*q*half)) for q in (-1,1)) if base is None else base
-    ys=sorted([y-d for y,d in decks]); extra=[y for y in np.arange(lo+34,ys[0]-20,36)]
-    for y in ys+extra: add('beam',f'{name}.beam{int(round(y))}',(x,y-1.3,z),(2*half+3.4,2.6,t+.4 if y==ys[-1] else min(2.6,t)),yaw,on=tops,col=(.17,.10,.08),g=name,strong='steel')      # the top one lies on the legs and is wider, for two spans meet on it. Steel: the pair of legs bends as one frame in the wind, and concrete beams of this size broke at up to 2.9 times what they bear
+    for y in ys+extra: add('beam',f'{name}.beam{int(round(y))}',(x,mid[y],z),(2*half+3.4,2.6,t+.4 if y==ys[-1] or cast and y in ys else min(2.6,t)),yaw,on=tops,col=(.17,.10,.08),g=name,strong='steel')      # the top one lies on the legs and is wider, for two spans meet on it. Steel: the pair of legs bends as one frame in the wind, and concrete beams of this size broke at up to 2.9 times what they bear
     return lambda y,d: f'{name}.beam{int(round(y-d))}'
 RD,CD=6.,4.6; legsW=[-95.,-146.,-179.]; legsE=[95.,146.,186.]; LOWW,LOWE=-90.,-110.
 fr={}
 def railway(LAN):
     for sg,xs,yl in ((-1,legsW,LOWW),(1,legsE,LOWE)):
-        for q,x in enumerate(xs): fr[x]=legs_frame(f'line.{"W" if sg<0 else "E"}{q+1}',x,LZ,[(RAIL,RD)]+([(CROSS,CD),(yl,CD)] if q==0 else []),jamb={-1:(-160.,.5)} if x==legsW[0] else {}); keep(f'line legs {x:g}',x-4,x+4,-190,RAIL+7,LZ-11,LZ+11)
+        for q,x in enumerate(xs): fr[x]=legs_frame(f'line.{"W" if sg<0 else "E"}{q+1}',x,LZ,[(RAIL,RD)]+([(CROSS,CD),(yl,CD)] if q==0 else []),jamb={-1:(-160.,.5)} if x==legsW[0] else {},cast=True); keep(f'line legs {x:g}',x-4,x+4,-190,RAIL+7,LZ-11,LZ+11)
     rimx=48.1; hz=6.6                                                                                         # feet of the legs that stand on the Lantern's wall
     for sg,nm in ((-1,'W'),(1,'E')):
         x=TX+sg*rimx; foot={q:f'lantern.7.{sector(LAN,x,LZ+q*hz)}' for q in (-1,1)}
@@ -45,10 +50,10 @@ def railway(LAN):
     for i in (0,1,2,3,6,7,8,9): P[IX[f'rail.{i}']].setdefault('clear',[]).append(f'rail.{i+1}')
     for i in (0,1,2,3,7,8,9,10): P[IX[f'rail.{i}']]['rho']=round(1.1+24.5*.2/RD,2)      # the steel and the bed of the track, 20 cm of concrete, inside the .5 m that is drawn. In bare steel the empty spans were so light that the storm tipped them on their bearings
     P[IX['rail.0']].setdefault('fix',[]).append('line.endW'); P[IX['rail.10']].setdefault('fix',[]).append('line.endE')
-    for nm,a_,b_ in (('W3',0,1),('W2',1,2),('W1',2,3),('E3',10,9),('E2',9,8),('E1',8,7)):      # under each end of a span two cast shoes, far apart. One is a hinge, the other a short post with a hinge at both ends: it slides along the track and holds down. So the span can neither roll nor pull the shoes apart when the side wind bends it, and its end can tilt (a flat sliding shoe took 96%)
+    for nm,a_,b_ in (('W3',0,1),('W2',1,2),('W1',2,3),('E3',10,9),('E2',9,8),('E1',8,7)):      # under each end of a span two cast shoes, far apart. One is a hinge, the other a short post with a hinge at both ends: it slides along the track and holds down. So the span can neither roll nor pull the shoes apart when the side wind bends it, and its end can tilt (a flat sliding shoe took 96%). The hinge ends short of the span's middle line: it reached 0.2 m past it, and in small blocks that strip took two to four times what it bears
         x={'W3':-179.,'W2':-146.,'W1':-95.,'E3':186.,'E2':146.,'E1':95.}[nm]; B=P[IX[fr[x](RAIL,RD)]]; B['size']=(B['size'][0],B['size'][1]-.5,B['size'][2]); B['c']=(B['c'][0],B['c'][1]-.25,B['c'][2]); sg=-1 if nm[0]=='W' else 1
         for r,dx in ((a_,sg*.9),(b_,-sg*.9)):
-            for q in (-1,1): add('foundation',f'line.shoe{nm}.{r}.{q}',(x+dx,RAIL-RD-.25,LZ+(-1.9 if q<0 else 2.4)),(1.75,.5,4.2) if q<0 else (.6,.5,1.8),0,on=[B['id']],col=(.17,.10,.08),g=f'line.shoe{nm}.{r}.{q}',strong='steel',**{'fix' if q<0 else 'pin':[B['id']]})
+            for q in (-1,1): add('foundation',f'line.shoe{nm}.{r}.{q}',(x+dx,RAIL-RD-.25,LZ+(-2.025 if q<0 else 2.4)),(1.75,.5,3.95) if q<0 else (.6,.5,1.8),0,on=[B['id']],col=(.17,.10,.08),g=f'line.shoe{nm}.{r}.{q}',strong='steel',**{'fix' if q<0 else 'pin':[B['id']]})
             R_=P[IX[f'rail.{r}']]; R_['on']=[f'line.shoe{nm}.{r}.{q}' for q in (-1,1)]+[o for o in R_['on'] if o!=B['id']]; R_.setdefault('pin',[]).extend(f'line.shoe{nm}.{r}.{q}' for q in (-1,1))
     for n in ('W1','W2','E1'):      # their feet go 3 m deeper into the rock: 4 m sheared under the tall legs in small blocks (147%)
         for q in (-1,1): F_=P[IX[f'line.{n}.foot{q}']]; F_['size']=(F_['size'][0],F_['size'][1]+3.,F_['size'][2]); F_['c']=(F_['c'][0],F_['c'][1]-1.5,F_['c'][2])
@@ -66,6 +71,14 @@ def railway(LAN):
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
     for x in (146.,161.4,176.8): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
+def street_shoes(name):
+    """the two spans of a street on the railway's legs, on shoes like the track's: under each end one cast shoe as a hinge and one short post with a hinge at both ends. Lying flat on the beam and end against end they pressed on its rim (over 900% in 3 m blocks). Each post stands on a plate of its own, bolted to the beam: with two blocks of the beam right under it, it could not tilt and sheared off (153%). The outer span comes in askew, its end is cut to fit: its post stands on the side where it draws back"""
+    A,Z=(P[IX[f'{name}.{i}']] for i in (0,1)); B=P[IX[A['on'][1]]]; b=B['id']; bx,top,bz=B['c'][0],B['c'][1]+B['size'][1]/2,B['c'][2]; sg=-1 if bx<0 else 1; k=A['size'][2]/8; back=1 if Z['c'][2]<bz else -1; g=lambda o:f"line.shoe{b.split('.')[1]}.{name}.{o}"; st=dict(col=(.17,.10,.08),strong='steel')
+    for X,o,u in ((A,0,-1),(Z,1,1)):
+        h,p=f'{g(o)}.-1',f'{g(o)}.1'; x,z=bx+sg*u*1.2,bz+back*2.4*k
+        f_,n_=4.*k,(.05 if u<0 else -.2*k); add('foundation',h,(bx+sg*u*.9,top+.25,bz-back*(f_+n_)/2),(1.75,.5,f_-n_),0,on=[b],fix=[b],g=h,**st); add('foundation',p+'.plate',(x,top+.1,z),(1.1,.2,1.4),0,on=[b],fix=[b],g=p+'.plate',**st); add('foundation',p,(x,top+.35,z),(1.,.3,1.),0,on=[p+'.plate'],pin=[p+'.plate'],g=p,**st)
+        X['on']=[h,p,*(e for e in X['on'] if e!=b)]; X.setdefault('pin',[]).extend((h,p)); X.setdefault('clear',[]).extend([f'{name}.{1-o}',b,g(1-o)+'.*'])
+    P[IX[f'{name}.1.seat1']]['cut']=[12,99,99]      # one stout block of concrete, 8 x 2.8 x 2.8 m: cut in two by the big blocks, one half took nearly all and gave (135%)
 # ==== the high bridges, from the Gauge ===================================================================================
 HIGH_B={}
 def tower_end(X,q,w,link=False):
