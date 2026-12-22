@@ -36,7 +36,7 @@ async function car(seed: number) {
   return { ring, fight, hero, deck, back, men, game, cue: { place: game, game, fresh: true } as unknown as Cue, on: () => toCar(deck.pose, hero.pos), far: () => toCar(rides.get('far')!.cars[0].pose, hero.pos) };
 }
 
-const FIGHTS: [string, Beat, number, number][] = [['three', three, 6, 150], ['five', five, 16, 220], ['ten', ten, 7, 240], ['duel', fightOne, 6, 0], ['gap', gap, 2, 0], ['gap, over there', gap, 2, 0]];
+const FIGHTS: [string, Beat, number, number][] = [['three', three, 6, 150], ['five', five, 16, 220], ['five, before they come over', five, 3, 0], ['ten', ten, 7, 240], ['duel', fightOne, 6, 0], ['gap', gap, 2, 0], ['gap, over there', gap, 2, 0]];
 describe('he runs off the roof in the middle of a fight', () => {
   it.each(FIGHTS)('%s: back on the roof, clear of the same men, and it can be won', async (name, beat, after, wins) => {
     for (const [i, [x, z]] of ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).entries()) {

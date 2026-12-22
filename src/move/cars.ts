@@ -92,12 +92,11 @@ export class WayBack {
     const car = ride.aboard!, { pose } = ride.cars[car];
     this.left = { ride, car, at: toCar(pose, h.pos), turn: h.facing - pose.yaw };
   }
-  /** the car he left, unless the crowd is on another one: the fight is there. (One man more is no crowd: the guard at the brake may not fetch him over the gap) */
+  /** The car he left. Only from another one he comes home to his own, the first of the rides, if the crowd is there: the fight would go on
+   *  without him. Never the other way: men who wait over there, or the one at the brake, may not fetch him over the gap */
   private where(left: { ride: Ride; car: number; at: Vec }): { ride: Ride; car: number } {
-    const men = this.men(), on = (ride: Ride, car: number): number => { const { hx, hz } = ride.spec.car; return men.filter((f) => { const q = toCar(ride.cars[car].pose, f.pos); return Math.abs(q.x) < hx + 0.5 && Math.abs(q.z) < hz + 0.5 && Math.abs(q.y - left.at.y) < 1.5; }).length; };
-    let best = left, most = on(left.ride, left.car) + 1;
-    for (const ride of this.rides) ride.cars.forEach((_, car) => { const n = on(ride, car); if (n > most) { most = n; best = { ride, car, at: left.at }; } });
-    return best;
+    const home = this.rides[0], men = this.men(), on = (ride: Ride, car: number): number => { const { hx, hz } = ride.spec.car; return men.filter((f) => { const q = toCar(ride.cars[car].pose, f.pos); return Math.abs(q.x) < hx + 0.5 && Math.abs(q.z) < hz + 0.5 && Math.abs(q.y - left.at.y) < 1.5; }).length; };
+    return left.ride !== home && on(home, 0) > on(left.ride, left.car) ? { ride: home, car: 0 } : left;
   }
   /** what src/move/back.ts asks; null: he did not leave from a ride */
   find(): { at: Vec; facing: number } | null {
