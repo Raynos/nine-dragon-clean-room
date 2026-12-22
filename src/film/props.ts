@@ -23,7 +23,7 @@ function straw(): THREE.Mesh {
   for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const a = (i / N - 0.5) * 2, d = 0.07 * (1 - 0.75 * Math.abs(a)) * (j / M), at = a * 0.24, R = 0.232 - d; pos.push(Math.sin(at) * R, 0.55 * d + 0.0015 * Math.sin(i * 5 + j * 3), Math.cos(at) * R - 0.205); uv.push(i / N, j / M); }
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-  return new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide }));
+  return new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.22, roughness: 0.85, side: THREE.DoubleSide }));
 }
 /** his scarf from far off: a red streak over him as he goes down, lit by the lamps (the scarf he wears is a hand wide, and nobody sees that from a roof) */
 const TAIL = 16;
@@ -32,10 +32,18 @@ const SHARDS = 90;
 /** the brim over the middle of the head (m) */
 const BRIM = 0.06;
 
+/** the light he falls through: warm, round, soft at its rim. He stands out before it to the last, wherever the market's own lamps are */
+function lamp(): THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicNodeMaterial> {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d')!, g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, a] of [[0, 1], [0.18, 0.8], [0.45, 0.3], [0.75, 0.07], [1, 0]]) g.addColorStop(at, `rgba(255,255,255,${a})`);
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicNodeMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+}
+
 export class Defeat {
   readonly group = new THREE.Group();
   private readonly signs: Sign[]; private readonly rope: THREE.Mesh; private readonly glass: THREE.InstancedMesh; private readonly fly: { p: THREE.Vector3; v: THREE.Vector3; w: THREE.Vector3 }[] = [];
-  private readonly scarf: THREE.Mesh; private readonly bit = straw(); private readonly slice: THREE.Object3D; private cut = false; private readonly from = V(); private readonly was = new THREE.Quaternion();
+  private readonly scarf: THREE.Mesh; private readonly bit = straw(); private readonly slice: THREE.Object3D; private cut = false; private readonly from = V(); private readonly was = new THREE.Quaternion(); private readonly lens = new THREE.Quaternion(); private readonly eye = V(); private readonly lamp = lamp();
 
   constructor(private readonly him: Hero, /** his finished head, whose hat it is */ private readonly head: Worn | null, private readonly boy: Hero | null) {
     const iron = new THREE.MeshStandardNodeMaterial({ color: 0x26282b, roughness: 0.6, metalness: 0.5 }), flat = new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0));
@@ -51,9 +59,10 @@ export class Defeat {
     });
     this.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1, 6).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0xb9b2a4, roughness: 0.7 })); this.rope.frustumCulled = false; this.group.add(this.rope);
     // (there from the start, unseen, so that nothing is made ready in the picture it is cut in)
-    this.slice = head?.slice() ?? straw(); head?.hat(true); this.group.add(this.slice, this.bit); this.bit.castShadow = true;
+    this.slice = head?.slice() ?? straw(); head?.hat(true); this.group.add(this.slice, this.bit); this.bit.castShadow = true; this.bit.onBeforeRender = (_r, _s, eye) => { if ((eye as THREE.PerspectiveCamera).isPerspectiveCamera) eye.getWorldQuaternion(this.lens); };
     { const g = new THREE.BufferGeometry(), at = new THREE.BufferAttribute(new Float32Array(TAIL * 6), 3), idx: number[] = []; at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); for (let i = 0; i < TAIL - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setIndex(idx); this.scarf = new THREE.Mesh(g, new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.85, 0.045, 0.03), side: THREE.DoubleSide })); this.group.add(this.scarf); }
-    this.glass = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.07), new THREE.MeshBasicNodeMaterial({ color: 0xff5a3c }), SHARDS); this.glass.frustumCulled = false; this.group.add(this.glass);
+    this.glass = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.07), new THREE.MeshBasicNodeMaterial({ color: 0xff5a3c }), SHARDS); this.glass.frustumCulled = false; this.group.add(this.glass, this.lamp);
+    this.lamp.onBeforeRender = (_r, _s, eye) => { if ((eye as THREE.PerspectiveCamera).isPerspectiveCamera) { eye.getWorldQuaternion(this.lens); eye.getWorldPosition(this.eye); } };
     // (a thing nobody has seen yet isn't ready the first time it is seen: so all of it is drawn from the start, out of sight)
     this.group.traverse((o) => { o.frustumCulled = false; }); this.group.rotation.y = ROUND;
     let s = 41; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, big = SIGNS[2];
@@ -73,6 +82,9 @@ export class Defeat {
     big.position.set(spec.x - 0.3 * n, spec.y - 4.9 * fall * fall, spec.z); big.rotation.z = 0; big.quaternion.copy(this.signs[0].at.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.5 * fall, 0, Math.min(0.5, n * n * 1.6))));
     this.glass.visible = !gone;
     if (this.glass.visible) { const m = new THREE.Matrix4(), q = new THREE.Quaternion(); this.fly.forEach(({ p, v, w }, i) => { m.compose(V(p.x + v.x * fall, p.y + v.y * fall - 4.9 * fall * fall, p.z + v.z * fall), q.setFromEuler(new THREE.Euler(w.x * fall, w.y * fall, w.z * fall)), V(1, 1, 1).multiplyScalar(fall > 0 ? 1 : 1e-4)); this.glass.setMatrixAt(i, m); }); this.glass.instanceMatrix.needsUpdate = true; }
+    // the lamp behind him, as the lens sees him
+    { const { lamp } = this, k = gone || t > T3.ho ? 0 : Math.min(1, Math.max(0, (t - T3.off - 1.5) / 0.8)), at = this.him.sockets.head.getWorldPosition(V()).add(V(0, -0.5, 0)), way = at.clone().sub(this.eye).normalize();
+      lamp.position.copy(this.group.worldToLocal(at.addScaledVector(way, 1.6))); lamp.quaternion.copy(this.group.quaternion).invert().multiply(this.lens); lamp.scale.setScalar(k > 0 ? 5.5 : 1e-3); lamp.material.color.setRGB(1.15 * k, 0.62 * k, 0.24 * k); }
     // his line: out in a tenth of a second, and then it holds
     const out = t - (BITES - 1.45); this.rope.visible = !gone && t < BITES + 0.95;
     if (out <= 0) { this.rope.position.set(0, -2, 0); this.rope.scale.setScalar(1e-4); } else if (this.rope.visible) {
@@ -103,9 +115,9 @@ export class Defeat {
       slice.position.copy(this.from).add(V(-0.34 * n, 0.35 * n - 1.5 * n * n, -0.62 * n)); slice.quaternion.setFromEuler(new THREE.Euler(n * 5, n * 9, n * 3)).multiply(this.was);
     } else {
       // it comes down the way a leaf does, and lies there; then it is in Ho's hand
-      // (half as large again and paler than it is, or nobody sees what he picks up)
-      const { bit } = this; bit.scale.setScalar(1.6); const k = Math.min(1, on / 0.7), rock = Math.sin(k * 9) * (1 - k); bit.position.set(STRAW[0] + rock * 0.12, 0.03 + 0.42 * (1 - k) ** 1.3, STRAW[2]); bit.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2 + 0.35 + rock * 0.6, 0, 0.8 + rock * 0.4));
-      if (this.boy && t > PICKS) { this.group.worldToLocal(this.boy.sockets.gripL.getWorldPosition(bit.position)); this.boy.sockets.gripL.getWorldQuaternion(bit.quaternion).premultiply(this.group.quaternion.clone().invert()); }
+      // (twice as large and paler than it is, and in his hand its flat side is to the lens, or nobody sees what he picks up)
+      const { bit } = this; bit.scale.setScalar(2); const k = Math.min(1, on / 0.7), rock = Math.sin(k * 9) * (1 - k); bit.position.set(STRAW[0] + rock * 0.12, 0.03 + 0.42 * (1 - k) ** 1.3, STRAW[2]); bit.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2 + 0.35 + rock * 0.6, 0, 0.8 + rock * 0.4));
+      if (this.boy && t > PICKS) { this.group.worldToLocal(this.boy.sockets.gripL.getWorldPosition(bit.position)); bit.position.y += 0.06; bit.quaternion.copy(this.group.quaternion).invert().multiply(this.lens).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2 - 0.35, 0.5, 0))); }
     }
   }
   /** all of it goes */

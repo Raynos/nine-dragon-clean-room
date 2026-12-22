@@ -135,8 +135,8 @@ export const c03 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     { t: T.cut, name: 'the answer', frame: ['hero:top', 'hero:feet', 'zhen:top', 'zhen:feet', [LIP + 0.4, 0, Z]], az: 8, el: 5, fov: 32, fill: 0.84, track: 0, tall: { fov: 50, fill: 0.74 } },
     // and her boot, from beside her: there is nothing behind him
     { t: T.near, name: 'her boot', frame: ['zhen:top', 'zhen:belt', [HE + 0.7, 1.75, Z], [HE + 0.7, 0.9, Z]], az: 344, el: -2, fov: 34, fill: 0.7, push: 1.12, track: 0, tall: { fov: 50, fill: 0.7 } },
-    // 5. it stays up there with her; and he is a tenth of the picture's height to the last
-    { t: T.fall, name: 'the fall', frame: ['hero:chest'], from: [LIP + 0.35, 2.1, Z - 1.5], to: [LIP + 0.45, 2.3, Z - 1.35], az: 0, el: 60, fov: 32, track: 7, tall: { fov: 42 } },
+    // 5. it comes down after him, beside the car, so that he is a tenth of the picture's height to the last
+    { t: T.fall, name: 'the fall', frame: ['hero:chest'], from: [LIP + 0.35, 2.1, Z - 1.5], to: [LIP + 2, -11, Z + 0.5], az: 0, el: 60, fov: 32, track: 7, tall: { fov: 42 } },
     { t: T.ho, name: 'the slice of straw', frame: ['ho:head', STRAW], az: 140, el: 12, fov: 24, fill: 0.86, push: 0.96, track: 0, tall: { fov: 40, fill: 0.6, push: 0.98 } },
     { t: T.black, name: 'both hands', frame: ['ho:head'], az: 190, el: 7, fov: 26, fill: 0.5, track: 0 },
   ],
