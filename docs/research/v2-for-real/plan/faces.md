@@ -104,6 +104,23 @@ Under her wide hat the body keeps its hat: `Worn.on(body, 'madam-rain', { keep: 
 Foreman Wu (64,400, 13,500 and 3,800) has short grey hair combed back. Her look says
 `even`: her locks share one brightness and only single hairs differ, or short hair looks
 like shingles.
+Seven more have no name of their own and play small parts, each face once:
+
+| Head       | Part                  | Close  | Play   | Far   |
+|------------|-----------------------|-------:|-------:|------:|
+| porter     | thief, mission 2      | 66,300 | 13,400 | 3,650 |
+| runner     | thief, mission 2      | 65,400 | 13,200 | 3,650 |
+| fishmonger | soup woman, mission 2 | 62,600 | 13,100 | 3,050 |
+| carrier    | mother, mission 3     | 60,800 | 11,500 | 3,000 |
+| tea-seller | Mrs Peng, mission 3   | 44,700 | 13,500 | 6,000 |
+| watchman   | big climber, 3        | 68,700 | 13,900 | 3,750 |
+| cook       | older climber, 3      | 65,600 | 13,200 | 3,650 |
+
+The four men's hair is cropped: `hair_crop` in their file shortens the locks of the short
+style and combs them forward. In the far size no fine locks lie over the edge of tied hair,
+so there the closed hair begins 7 mm sooner and the skull under it lies 4.5 mm deeper;
+without that, a bare patch shows over the forehead.
+A body keeps its own head until the first size of the finished one can be drawn.
 
 Hair finer than a pixel is thinned in two ways, and the picture being drawn decides
 which: on a desktop the frames are gathered, so each pixel is hair or none and the

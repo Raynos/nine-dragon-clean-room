@@ -193,14 +193,14 @@ def grow(strips, person, skin, used, tree):
                 keep.append(np.argmin(np.where(bank,cost,np.inf)))
     for x0 in np.linspace(-51,51,26):
         keep.append(count+np.argmin((x[count:]-x0)**2+np.maximum(-z[count:],0)**2))
-    for j in range(1060 if crop else 1150):
+    for j in range(1000 if crop else 1150):
         if j < 10 and parted:
             index = keep[j]
         elif 300 <= j < 300+len(keep):
             index = keep[j-300]
         else:
             index = np.argmax(distance*priority)
-        order[index] = max(order[index], 2 if j < (270 if crop else 300) else 1)
+        order[index] = max(order[index], 2 if j < (240 if crop else 300) else 1)
         delta = centres-centres[index]
         distance = np.minimum(distance,np.einsum('ij,ij->i',delta,delta))
     if not parted:

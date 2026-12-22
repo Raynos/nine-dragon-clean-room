@@ -73,12 +73,13 @@
    430
   ]
  },
- "style": "cropped",
+ "style": "short",
  "hairline": 56,
  "hairs": {
-  "brows": 3.2,
-  "beard": 0.5,
-  "lash": 4.0
+  "brows": 1.4,
+  "beard": 0.2,
+  "lash": 4.0,
+  "brow width": 1.3
  },
  "neck": 60,
  "ease": 18.0,
@@ -86,5 +87,8 @@
   "top": 11,
   "back": 13,
   "ears": 1.5
- }
+ },
+ "hair_crop": 0.6,
+ "cards": true,
+ "hair_seed": 28
 }

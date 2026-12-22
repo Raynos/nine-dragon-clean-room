@@ -378,6 +378,11 @@ mouth = gaussian_filter(mouth.astype(np.float32), 4)
 rough = .54 - .10 * brow - .13 * nose - .05 * cheeks - .12 * mouth - .2 * rim + .14 * np.clip(hairy * 2, 0, 1) + .5 * (band * .3).clip(-.1, .1)
 rough = np.clip(rough + .05 * step(.4, .1, d), .25, .9)
 
+# the sheet's grey background shimmers through at the rim of the ears: there the skin takes its own tone again
+cold = colour[..., 2] / colour[..., 0].clip(.01) / (tone['front'][2] / tone['front'][0])
+cold = gaussian_filter(np.where((x > 55) & (y < 12) & (y > -75), step(1.35, 1.8, cold) * (1 - np.clip(hairy + scalp, 0, 1)), 0).astype(np.float32), 2)[..., None].clip(0, 1)
+own = tone['front'] * ((colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11])).clip(.55, 1)[..., None]
+colour = colour * (1 - cold) + own * cold
 save(f'{out}/color.png', np.clip(colour, 0, 1))
 save(f'{out}/detail.png', np.stack([gu * .7 + .5, gv * .7 + .5, rough], 2), raw=True)
 save(f'{out}/mask.png', np.stack([shade, thin, np.clip(hairy + scalp, 0, 1)], 2), raw=True)

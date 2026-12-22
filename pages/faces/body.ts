@@ -7,7 +7,8 @@ import type { HeroState } from '../../src/hero/state';
 import { Worn } from '../../src/faces/worn';
 import type { GangRole } from '../../src/hero/gang';
 import { FONG } from '../../src/one/folk';
-import { FEI, RAIL_KING } from '../../src/one/m2/folk';
+import { FEI, RAIL_KING, SOUP, THIEVES } from '../../src/one/m2/folk';
+import { ROLES as M3 } from '../../src/one/m3/folk';
 import { KANG } from '../../src/one/m3/kang-look';
 import { RAIN, YUN } from '../../src/one/m4/folk';
 import { WU_ROLE } from '../../src/one/m5-folk';
@@ -25,7 +26,8 @@ const HO: typeof HER = {
   outfit: { coat: { col: [.13, .15, .17], trim: [.32, .23, .03], hem: .44, flare: .03, sleeve: 1.8, sash: null, belt: [.03, .025, .02] }, trousers: [.035, .045, .06], boots: { col: [.025, .022, .02], top: .55, sole: .03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false, hair: { col: [.014, .012, .012], style: 'short' } },
 };
 /** the others as the missions dress them */
-const ROLES: Record<string, GangRole> = { 'mrs-fong': FONG, fei: FEI, yun: YUN, kang: KANG, 'rail-king': RAIL_KING, 'madam-rain': RAIN, 'foreman-wu': WU_ROLE };
+const ROLES: Record<string, GangRole> = { 'mrs-fong': FONG, fei: FEI, yun: YUN, kang: KANG, 'rail-king': RAIL_KING, 'madam-rain': RAIN, 'foreman-wu': WU_ROLE,
+  porter: THIEVES[0], runner: THIEVES[1], fishmonger: SOUP, 'tea-seller': M3.peng, carrier: M3.mother, watchman: M3.big, cook: M3.right };
 /** the lamps of light.ts are set for a head that stands in the middle */
 const DOWN = -1.64;
 const DOES: Record<string, Partial<HeroState> & { speed: number }> = {
@@ -55,7 +57,7 @@ export async function openBody(canvas: HTMLCanvasElement, ask: URLSearchParams):
   };
   renderer.setAnimationLoop(draw);
   const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 10)); };
-  Object.assign(window, { __faces: { people, worn, renderer, scene, camera, now, triangles: { all: 0 }, step,
+  Object.assign(window, { __faces: { /** with ?old: put his head on while he stands in the picture, as the missions do */ wear: () => Promise.all(people.map((h) => Worn.on(h, ask.get('who') ?? 'ren-tao', { close: ask.has('close'), keep: ask.has('keep') }))), people, worn, renderer, scene, camera, now, triangles: { all: 0 }, step,
     /** a flash, 0 to 1, and how far he is gone, 0 to 1 */
     hit: async (lit: number, gone: number): Promise<void> => { for (const h of people) { h.lit.setScalar(lit); h.fade(gone); } await settle(20); },
     show: async (o: Partial<typeof now>): Promise<void> => { Object.assign(now, o); light(); for (const w of worn) w.hat(now.whole); await settle(50); },
