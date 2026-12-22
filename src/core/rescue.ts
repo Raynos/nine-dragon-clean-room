@@ -50,7 +50,8 @@ export class Rescue {
   tick(held = false): StuckKind | null {
     const h = this.hero, p = h.pos, phys = h.place.phys;
     this.t += M.tick;
-    const free = !held && h.st !== 'zip' && h.st !== 'vault'; // (the rope and the swing over the lip end by themselves)
+    // (the rope and the swing over the lip end by themselves; and by his hands he hangs as still as he likes, and lets go when he wants to. In the water he may push against a bank for ever)
+    const free = !held && h.st !== 'zip' && h.st !== 'vault' && h.st !== 'hang' && h.st !== 'climb' && h.st !== 'mantle' && h.st !== 'swim';
     const sane = Number.isFinite(p.x + p.y + p.z);
     this.probeT -= M.tick;
     const probe = free && sane && this.probeT <= 0;

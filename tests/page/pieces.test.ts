@@ -38,6 +38,20 @@ describe('an arch', () => {
   });
 });
 
+describe('a flight of stairs', () => {
+  // the beam under it starts 0.67 m above the lower street and ends as far below the upper one: more than he steps up
+  const beam = piece({ id: 'flight', kind: 'flight', shape: 'bar', c: [7, 63.5, 0], size: [14, 0.9, 2.6], ends: [[0, 60.17, 0], [14, 66.8, 0]], thick: [0.9, 2.6] }), wide = 2.6;
+  const even = { n: 40, deep: 0.35, wide, first: [-1.2, 60.2, 0], last: [12.45, 68, 0] } as const, STREETS: Solid[] = [{ x: -10, y: 59.5, z: 0, hx: 14, hy: 0.5, hz: 6, tone: 'floor' }, { x: 18.6, y: 67.7, z: 0, hx: 6, hy: 0.3, hz: 6, tone: 'floor' }];
+  const walks = async (p: CityPiece): Promise<number> => { const w = await Physics.create(); w.addCell(cellOf(0, 61, 0), { boxes: [...solidsOf(p, 0), ...STREETS] }); w.refreshQueries(); const b = new Bot(new Place(w), { x: -4, y: 60.05, z: 0 }); b.run(0.2); b.stick(1, 0); b.run(12, () => b.hero.pos.x > 15); const y = b.hero.pos.y; w.world.free(); return y; };
+  it('takes him up its drawn steps without a jump. The beam alone, as it was, does not', async () => {
+    expect(await walks({ ...beam, steps: even })).toBeCloseTo(68, 1); expect(await walks(beam)).toBeLessThan(61);
+    expect(await walks({ ...beam, steps: { wide, uneven: Array.from({ length: 40 }, (_, i) => [-1.2 + 0.35 * i, 60.2 + 0.2 * i + (i % 2) * 0.05, 0] as const) } })).toBeCloseTo(68, 1);
+  });
+  it('says so when they make no stair, and keeps the beam', () => {
+    expect(solidsOf({ ...beam, steps: { ...even, n: 1 } }, 0).length).toBe(1); expect(solidsOf({ ...beam, steps: even }, 0).length).toBe(41);
+  });
+});
+
 /** a cliff in two steps along a bent line, a river, a gorge with a stair, a shaft and a room */
 const line = (n: number, at: (t: number) => [number, number]): [number, number][] => Array.from({ length: n + 1 }, (_, i) => at(i / n));
 const foot = line(130, (t) => [-18 + 6 * Math.sin(t * 5), -70 + 140 * t]), far = line(20, (t) => [130, 70 - 140 * t]);

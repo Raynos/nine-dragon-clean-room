@@ -12,8 +12,10 @@ type P3 = readonly [number, number, number];
 export interface CityPiece {
   id: string; kind: string; /** its building or street */ g: string; dist: number; shape: 'box' | 'homes' | 'arch' | 'bar';
   /** its middle, and its full lengths along, up and across. Along points to (cos yaw, -sin yaw) in x and z */ c: P3; size: P3; yaw: number;
-  /** half width, straight height, rise */ arch?: P3; /** a leaning piece, along its middle */ ends?: readonly [P3, P3]; /** up, across */ thick?: readonly [number, number];
+  /** half width, straight height, rise */ arch?: P3; /** a leaning piece, along its middle */ ends?: readonly [P3, P3]; /** up, across */ thick?: readonly [number, number]; /** the treads drawn on a flight of stairs */ steps?: Steps;
 }
+/** `first` and `last`: the middle of the top of the lowest and the highest tread. A flight with odd ones lists the middle of each top instead */
+export type Steps = { n: number; deep: number; wide: number; first: P3; last: P3 } | { uneven: P3[]; wide: number };
 export interface CityFile {
   city: string; counts: { pieces: number }; pieces: CityPiece[]; /** where one can start. Left out: on the largest floors */ spots?: Station[];
   land: { step: number; n: number; /** row by row, x fastest, from the corner (-250, -250) */ heights: number[][]; /** the ground as its designer defines it */ rock: Rock; rooms?: Room[] };
@@ -32,13 +34,27 @@ function slice(p: CityPiece, x0: number, x1: number, b0: number, b1: number, top
   return Math.abs(b0 - b1) < 1e-4 ? at : { ...at, hull };
 }
 
+/** the tops of a flight's treads from the lowest up, and how deep each is; null: they make no stair */
+function treads(s: Steps): { tops: P3[]; deep: number[] } | null {
+  const even = 'n' in s, tops = !even ? s.uneven : fine(s.first, 3) && fine(s.last, 3) && s.n > 1 && s.n < 500 ? Array.from({ length: s.n }, (_, i): P3 => { const t = i / (s.n - 1), at = (k: 0 | 1 | 2) => s.first[k] + (s.last[k] - s.first[k]) * t; return [at(0), at(1), at(2)]; }) : [];
+  if (tops.length < 2 || !tops.every((t) => fine(t, 3)) || !(s.wide > 0) || (even && !(s.deep > 0))) return null;
+  const gap = tops.slice(1).map((t, i) => Math.hypot(t[0] - tops[i][0], t[2] - tops[i][2]));
+  return { tops, deep: tops.map((_, i) => (even ? s.deep : Math.max(gap[i - 1] ?? 0, gap[i] ?? 0))) };
+}
+/** One solid a tread, from its top down to just under the top of the one below: nothing to see through, nothing to catch a foot */
+function stepsOf(s: Steps): Omit<Solid, 'tone'>[] {
+  const t = treads(s); if (!t) return [];
+  const { tops, deep } = t, a = tops[0], b = tops[tops.length - 1], yaw = Math.atan2(a[2] - b[2], b[0] - a[0]), rot = { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) };
+  return tops.map((q, i) => { const h = Math.max(0.05, q[1] - (tops[i - 1] ?? [0, 2 * q[1] - tops[1][1]])[1]) + 0.04; return { x: q[0], y: q[1] - h / 2, z: q[2], hx: deep[i] / 2, hy: h / 2, hz: s.wide / 2, rot }; });
+}
+
 export function solidsOf(p: CityPiece, piece: number): Solid[] {
   const tone = TONE[p.kind] ?? 'wall', own = { tone, of: p.g, piece }, [l, h, w] = p.size, rot = yawed(p.yaw), turned = rot ? { rot } : {};
   if (p.shape === 'bar' && p.ends && p.thick) {
     const [a, b] = p.ends, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], flat = Math.hypot(d[0], d[2]), long = Math.hypot(flat, d[1]);
     // turned about the upright, then tilted along itself. One that stands straight up keeps the yaw it was given
     const y = flat > 1e-3 ? Math.atan2(-d[2], d[0]) / 2 : (p.yaw * RAD) / 2, t = Math.atan2(d[1], flat) / 2;
-    return [{ ...own, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: long / 2, hy: p.thick[0] / 2, hz: p.thick[1] / 2, rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } }];
+    return [...(p.steps ? stepsOf(p.steps).map((s) => ({ ...own, ...s, tone: 'floor' as const })) : []), { ...own, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, hx: long / 2, hy: p.thick[0] / 2, hz: p.thick[1] / 2, rot: { x: Math.sin(y) * Math.sin(t), y: Math.sin(y) * Math.cos(t), z: Math.cos(y) * Math.sin(t), w: Math.cos(y) * Math.cos(t) } }];
   }
   if (p.shape === 'arch' && p.arch) {
     const half = Math.min(p.arch[0], l / 2), [, straight, rise] = p.arch, under = (x: number): number => -h / 2 + straight + rise * Math.sqrt(Math.max(0, 1 - (x / half) ** 2)), out: Solid[] = [];
@@ -81,6 +97,7 @@ export function cityOf(file: CityFile, homes: readonly Homes[] = []): CityBuilt 
     if (own.length) { const m = own[0].make(p, n); for (const s of m.solids) solids.push({ ...s, of: p.g, piece: n }); for (const r of m.rooms) rooms.push({ ...r, of: p.g }); return; }
     const up = level(p, land); if (up) raised.push(p.id);
     const made = solidsOf(up ? { ...p, c: [p.c[0], p.c[1] + 0.005, p.c[2]], size: [p.size[0], p.size[1] + 0.01, p.size[2]] } : p, n); if (!made.length) dropped.push({ id: p.id, why: 'its opening leaves nothing of it' }); for (const s of made) solids.push(s);
+    if (p.steps && !treads(p.steps)) dropped.push({ id: `the steps of ${p.id}`, why: 'they make no stair' });
   });
   const stations = [...(file.spots ?? [])];
   if (!stations.length) for (const p of file.pieces.filter((q) => q.kind === 'slab' && q.shape === 'box').sort((a, b) => b.size[0] * b.size[2] - a.size[0] * a.size[2])) if (stations.length < 24 && stations.every((s) => Math.hypot(s.at.x - p.c[0], s.at.y - p.c[1], s.at.z - p.c[2]) > 60)) stations.push({ id: `s${stations.length}`, name: `${p.g}, ${Math.round(p.c[1] - 250)} m`, at: { x: p.c[0], y: p.c[1] + p.size[1] / 2 + 0.05, z: p.c[2] }, facing: Math.PI });

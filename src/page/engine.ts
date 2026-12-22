@@ -5,7 +5,7 @@
 // bring your own mover (`mover`) or body (`body`). Everything it holds is public.
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
-import type { Vec } from '../core/hook';
+import type { Anchor, Vec } from '../core/hook';
 import { Input } from '../core/input';
 import { Physics } from '../core/physics';
 import { Place } from '../core/place';
@@ -17,11 +17,13 @@ import { CellStream } from '../core/stream';
 import { M } from '../metrics';
 import { Back } from '../move/back';
 import { Climber } from '../move/climber';
+import { FallCam } from '../move/fall-cam';
+import { hookPicture, Sight } from '../move/sight';
 import { FarView, showsFar } from '../far/far';
 import type { Seen } from '../far/seen';
 import { FrameGovernor, TickClock } from '../render/frames';
 import { fullRatio, pickTier, type Tier } from '../render/tier';
-import { touchControls } from '../ui/touch';
+import { touchControls, type ThumbKit } from '../ui/touch';
 import type { Ways } from '../ways/bundle';
 import { TileNav } from '../ways/nav';
 import { Body } from './body';
@@ -34,6 +36,8 @@ export interface Options {
   query?: URLSearchParams; tier?: Tier;
   /** another mover for this ground than the hero of src/move */
   mover?: (place: Place, at: Vec, facing: number, built: Built) => Climber;
+  /** the camera of a long fall, and the marks on his landing, on ledges and on hook points (src/move). Left out: on, unless the page brings its own mover and so its own camera */
+  helps?: boolean;
   /** another material, light and last step than the plain ones (draw.ts, Look) */
   look?: MakeLook;
   /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
@@ -52,6 +56,9 @@ export class Page {
   readonly back: Back;
   readonly body: Body;
   readonly cam: SpringCamera;
+  /** leans over on a long way down until his landing is in the picture; and the marks. Null: the page has its own */
+  readonly fall: FallCam | null;
+  readonly sight: Sight | null;
   readonly input: Input;
   readonly rescue: Rescue;
   readonly parts = new Parts();
@@ -72,7 +79,10 @@ export class Page {
   private readonly looked = { x: 0, y: 0 };
   private readonly clock = new TickClock();
   private readonly drawTouch: ReturnType<typeof touchControls>;
+  /** which discs a thumb has, where that is not the usual three */
+  thumbs: ThumbKit | undefined;
   private last = 0;
+  private readonly marked: Anchor[] = [];
 
   private constructor(readonly canvas: HTMLCanvasElement, readonly built: Built, readonly cells: Cells, readonly phys: Physics, readonly place: Place, readonly drawing: Drawing, readonly tier: Tier, start: Station, o: Options) {
     const cost = this.parts;
@@ -91,6 +101,8 @@ export class Page {
     this.back = new Back(this.hero, () => start);
     this.rescue = new Rescue(this.hero, () => start.at);
     this.cam = new SpringCamera(phys); this.cam.yaw = start.facing + Math.PI;
+    const helps = o.helps ?? !o.mover; this.fall = helps ? new FallCam(this.hero, this.cam) : null; this.sight = helps ? new Sight(hookPicture()) : null;
+    if (this.sight) drawing.scene.add(this.sight.group);
     this.input = new Input(canvas);
     this.body = new Body(tier.name === 'phone');
     drawing.scene.add(this.body.group);
@@ -183,15 +195,23 @@ export class Page {
     const k = this.clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = this.was[a] + (hero.pos[a] - this.was[a]) * k;
     parts.time('camera', () => {
-      cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
-      cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, this.input.move);
+      const { fall } = this, aspect = innerWidth / innerHeight, wide = cam.speedFov, level = { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) };
+      fall?.update(dt, aspect);
+      // (while it falls the picture is as wide as the fall camera wants it, else as wide as he is fast)
+      if (!fall?.k) cam.speedFov = damp(wide, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
+      // (in a fall it does not turn after him: the stick steers as the picture looks)
+      cam.update(dt, feet, aspect, !fall || hero.grounded || hero.st === 'wallrun' || hero.st === 'glide' ? level : undefined, fall ? fall.steers(this.input.move) : this.input.move); fall?.over();
     });
     parts.time('body', () => this.body.draw(hero, feet, dt * slow, cam.heroShown));
+    if (this.sight) parts.time('body', () => {
+      const near = this.marked; near.length = 0; near.push(...this.place.anchors.near(hero.eye, hero.hookReach + 9).slice(0, 12)); if (hero.hook && !near.includes(hero.hook)) near[0] = hero.hook;
+      this.sight!.update(dt, hero, cam.eye, hero.zip ? this.body.hand(feet) : feet, near);
+    });
     parts.time('logic', () => { for (const f of this.frames) f(dt, feet); });
     parts.time('load', () => this.far.look(cam.eye));
     drawing.look(cam.eye, cam.look.yaw, cam.look.pitch, cam.roll, cam.fov); drawing.light(feet);
     parts.time('draw', () => drawing.draw());
-    this.drawTouch(hero.hook !== null);
+    this.drawTouch(hero.hook !== null, this.thumbs);
     parts.end(drawing.renderer.info.render as unknown as { drawCalls: number; triangles: number });
   }
 
