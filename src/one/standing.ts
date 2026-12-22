@@ -1,8 +1,9 @@
 // Somebody with a part in the first mission who does not fight just now: stands, turns, walks a few steps and looks at someone.
 import type * as THREE from 'three/webgpu';
-import type { Extra } from '../../pages/one/types';
+import type { Extra, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
+import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
 import type { GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
@@ -10,6 +11,15 @@ import type { HeroState } from '../hero/state';
 
 export interface Stands { x: number; z: number; y?: number; /** (sin, cos) */ facing: number }
 const TURN = 5, PACE = 1.35;
+
+/** A picture from here to there. `fov` is for a wide screen; a narrower one opens until the same width is in it, as far as it still looks right */
+export function shot(eye: Vec, at: Vec, fov: number, aspect = 16 / 9): Lens {
+  const half = Math.tan((fov * Math.PI) / 360) * Math.max(1, Math.min(16 / 9 / aspect, 1.9));
+  return { eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov: (Math.atan(half) * 360) / Math.PI };
+}
+
+/** A finished head for somebody who is seen from near. If it does not come, he keeps the one he has */
+export const headed = (body: Hero, name: string, keep = false): Promise<void> => Worn.on(body, name, { close: true, keep }).then(() => {}, (e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
 
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
@@ -35,8 +45,11 @@ export class Standing implements Extra {
     const off = angDiff(this.facing, want); this.facing += Math.sign(off) * Math.min(Math.abs(off), TURN * dt);
   }
   draw(dt: number): void {
-    const { st, pos } = this; Object.assign(st.pos, pos); st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0;
-    this.body.update(dt, st); if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
+    const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0;
+    this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
+  /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
+  hide(on: boolean): void { this.body.group.traverse((o) => { o.frustumCulled = !on; }); this.under = on ? 40 : 0; }
+  private under = 0;
   stop(): void { this.scene.remove(this.body.group); }
 }

@@ -8,16 +8,20 @@ import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
 import { KNEE } from '../hero/anim/animator';
 import type { HeroState } from '../hero/state';
+import { limps } from '../kit/limp';
+import { stairPlaces } from '../kit/wreck-hall';
 import { NOTHING } from '../look/light/one';
 import { says } from './cabin';
 import { marketCrowd, type Market } from './crowds';
 import { FONG } from './folk';
-import { Standing } from './standing';
+import { Standing, headed, shot } from './standing';
 
 export const END = {
   /** the forty stand for so long before the light goes; from then to the bulb; and how long one looks at her before she speaks (s) */ stands: 1, bulb: NOTHING + 0.5, looks: 1.4,
   /** his step, and how long he stays on his knee before it is over (s); how far he comes (m) */ step: 0.75, stays: 2.2, far: 0.6,
 } as const;
+/** the lamps have done with fluttering (s after they are back): from here on a cut may take a new exposure */
+const LIT = 1.2;
 const flat = (a: Vec, b: Vec) => { const x = b.x - a.x, z = b.z - a.z, d = Math.hypot(x, z) || 1; return { x: x / d, z: z / d, d }; };
 
 const markets = new WeakMap<Game, Promise<Market>>();
@@ -43,26 +47,26 @@ export class Turns {
 }
 
 class End implements Extra {
-  readonly turns = new Turns(); readonly fong: Standing; private readonly hose: { at: Vec; facing: number }; private shut = false; private rang = false;
+  readonly turns = new Turns(); readonly fong: Standing; /** she has her own head on */ readonly faced: Promise<void>; private readonly hose: { at: Vec; facing: number }; private shut = false; private rang = false;
   private readonly from: Vec; private readonly turned: number; private readonly way: { x: number; z: number };
   private constructor(private readonly game: Game, private readonly market: Market) {
-    const { scene, marks } = game, lamp = marks.lamp.at, him = marks.pillar.at, foot = marks.stair, to = flat(lamp, him), side = { x: to.z, z: -to.x };
-    this.fong = new Standing(scene, FONG, { x: lamp.x + side.x * 0.45, y: lamp.y, z: lamp.z + side.z * 0.45, facing: Math.atan2(to.x, to.z) });
-    this.fong.looks = () => game.hero.pos; this.fong.speaks = () => says('m1/wreck', game.line) === 'fong'; this.fong.body.group.visible = false;
-    // (the hose lies between her and the stair, on the side away from him)
-    const s = flat(lamp, foot.at), off = Math.sign(s.z * -to.x + s.x * to.z) || 1; this.hose = { at: { x: lamp.x + s.x * 2.6 - s.z * 1.5 * off, y: lamp.y, z: lamp.z + s.z * 2.6 + s.x * 1.5 * off }, facing: Math.atan2(-s.x, -s.z) };
+    const { scene, marks } = game, lamp = marks.lamp.at, him = marks.pillar.at, foot = marks.stair, to = flat(lamp, him);
+    this.fong = new Standing(scene, FONG, { ...lamp, facing: Math.atan2(to.x, to.z) });
+    this.faced = headed(this.fong.body, 'mrs-fong'); this.fong.looks = () => game.hero.pos; this.fong.speaks = () => says('m1/wreck', game.line) === 'fong'; this.fong.hide(true);
+    // (the hose lies behind her, on the side of the stair, clear of all four pictures)
+    const s = flat(lamp, foot.at); this.hose = { at: { x: lamp.x - to.x * 2.6 + s.x * 0.9, y: lamp.y, z: lamp.z - to.z * 2.6 + s.z * 0.9 }, facing: Math.atan2(to.x, to.z) };
     game.show('grille', 'up');
-    // to leave: past her, away from the stair
-    this.from = { ...him }; const out = flat(foot.at, him), hers = flat(him, lamp), k = out.x * hers.x + out.z * hers.z, w = { x: out.x - hers.x * Math.max(0, k), z: out.z - hers.z * Math.max(0, k) }, l = Math.hypot(w.x, w.z) || 1;
+    // to leave: past her, on the side of the stair, where it is open
+    this.from = { ...him }; const hers = flat(him, lamp), k = s.x * hers.x + s.z * hers.z, w = { x: hers.x + (s.x - hers.x * k) * 0.25, z: hers.z + (s.z - hers.z * k) * 0.25 }, l = Math.hypot(w.x, w.z) || 1;
     this.way = { x: w.x / l, z: w.z / l }; this.turned = Math.atan2(hers.x, hers.z); game.extras.add(this);
   }
   static async of(game: Game, fresh: boolean): Promise<End> {
-    const market = await marketOf(game), { at, facing } = game.marks.stair; let e = ends.get(game); if (!e) ends.set(game, (e = new End(game, market)));
+    const market = await marketOf(game); limps(game.him); let e = ends.get(game); if (!e) ends.set(game, (e = new End(game, market)));
     // (begun here, he has not seen them come down)
-    if (fresh) { game.put('pillar'); if (!market.forty.there) market.forty.come(at, facing, true); } return e;
+    await e.faced; if (fresh) { game.put('pillar'); if (!market.forty.there) market.forty.stands(stairPlaces()); } return e;
   }
 
-  lightsOut(): void { if (this.turns.out >= 0) return; this.turns.out = 0; this.game.light.blackout(); this.game.sound('lights-out'); }
+  lightsOut(): void { if (this.turns.out >= 0) return; this.turns.out = 0; this.game.light.blackout(); this.market.still(true); this.game.sound('lights-out'); }
   /** one tick of the talk */
   goes(dt: number, line: string | null, over: boolean): void {
     const { turns, game, from, way } = this; turns.tick(dt, line, over); this.world();
@@ -72,30 +76,36 @@ class End implements Extra {
   /** what the light brings with it */
   world(): void {
     const { turns, game, fong } = this;
-    if (!this.rang && turns.out >= END.bulb) { this.rang = true; game.sound('bulb', game.marks.lamp.at); fong.body.group.visible = true; }
-    if (!this.shut && turns.lit >= 0) { this.shut = this.rang = true; fong.body.group.visible = true; this.market.four(this.hose.at, this.hose.facing); game.light.back(); game.sound('lamps-on'); game.show('grille', 'down'); game.sound('grille', game.marks.stair.at); }
+    if (!this.rang && turns.out >= END.bulb) { this.rang = true; game.sound('bulb', game.marks.lamp.at); fong.hide(false); }
+    if (!this.shut && turns.lit >= 0) { this.shut = this.rang = true; fong.hide(false); this.market.four(this.hose.at, this.hose.facing); this.market.still(false); game.light.back(); game.sound('lamps-on'); game.show('grille', 'down'); game.sound('grille', game.marks.stair.at); }
   }
   tick(dt: number): void { this.fong.tick(dt); }
-  draw(dt: number): void { if (this.fong.body.group.visible) this.fong.draw(dt); }
+  draw(dt: number): void { this.fong.draw(dt); if (this.anew > 0) { this.anew--; (this.game.light as object as { dark?: { anew(): void } }).dark?.anew(); } }
+  /** Pictures left to be exposed for themselves. After a cut the eye would go on from the picture before: the stall would burn out after the dark pillar */
+  private anew = 0; private seen: string | null = null;
+  private cut(to: string): void { if (to !== this.seen && this.seen !== null && this.turns.lit > LIT) this.anew = 3; this.seen = to; }
   stop(): void { this.fong.stop(); this.market.four(null); this.game.extras.delete(this); ends.delete(this.game); }
 
   /** his body: he stands with the sword down, takes one step, and is on one knee */
   body(): HeroState {
     const { hero } = this.game, { turns, way } = this, k = turns.knee, going = turns.steps >= 0 && k === null, pace = END.far / END.step;
-    return { pos: { ...hero.pos }, facing: hero.facing, vel: { x: going ? way.x * pace : 0, y: 0, z: going ? way.z * pace : 0 }, grounded: true, armed: true, mode: k === null ? 'move' : 'down', down: k === null ? null : { t: k, knee: true }, lookAt: turns.steps < 0 ? { x: this.fong.pos.x, y: this.fong.pos.y + 1.55, z: this.fong.pos.z } : null };
+    // (what is not named here stays as the fight had it: the block he stood in would never end)
+    return { pos: { ...hero.pos }, facing: hero.facing, vel: { x: going ? way.x * pace : 0, y: 0, z: going ? way.z * pace : 0 }, grounded: true, armed: true, action: null, clip: null, blow: null, mode: k === null ? 'move' : 'down', down: k === null ? null : { t: k, knee: true }, lookAt: turns.steps < 0 ? { x: this.fong.pos.x, y: this.fong.pos.y + 1.55, z: this.fong.pos.z } : null };
   }
-  /** Four pictures, cut hard: her, the stair behind its grille, him, and the two of them with him on his knee */
-  lens(line: string | null): Lens | null {
-    const { turns, game } = this, p = game.hero.pos, f = this.fong.pos; if (turns.out < END.bulb) return null;
-    const to = flat(f, p), mid = { x: (p.x + f.x) / 2, y: p.y, z: (p.z + f.z) / 2 }, stair = game.marks.stair.at, s = flat(mid, stair), sign = Math.sign(s.x * to.z - s.z * to.x) || 1, side = { x: to.z * -sign, z: -to.x * -sign };
-    if (turns.steps >= 0) return shot({ x: mid.x + side.x * 2.9, y: p.y + 0.85, z: mid.z + side.z * 2.9 }, { ...mid, y: p.y + 0.8 }, 48);
-    if (line === 'eleven') return shot({ x: mid.x - s.x * 1.4 + side.x * 0.4, y: p.y + 1.75, z: mid.z - s.z * 1.4 + side.z * 0.4 }, { x: stair.x, y: stair.y + 1.35, z: stair.z }, 44);
-    if (says('m1/wreck', line) === 'tao') return shot({ x: p.x - to.x * 1.7 + side.x * 0.55, y: p.y + 1.5, z: p.z - to.z * 1.7 + side.z * 0.55 }, { x: p.x, y: p.y + 1.42, z: p.z }, 36);
-    return shot({ x: f.x + to.x * 2.1 + side.x * 0.6, y: f.y + 1.5, z: f.z + to.z * 2.1 + side.z * 0.6 }, { x: f.x, y: f.y + 1.36, z: f.z }, 38);
+  /** Pictures cut hard: him with his back to the pillar, until the light is gone; her; the stair behind its grille; him; and the two of them, with him on his knee */
+  lens(line: string | null): Lens {
+    const { turns, game } = this, a = game.camera.aspect, p = game.hero.pos, f = this.fong.pos, to = flat(f, p), mid = { x: (p.x + f.x) / 2, y: p.y, z: (p.z + f.z) / 2 }, { at: stair, facing } = game.marks.stair;
+    // `side`: square to the line between them, where the hall is open: towards the stair
+    const s = flat(mid, stair), k = s.x * to.x + s.z * to.z, l = Math.hypot(s.x - to.x * k, s.z - to.z * k) || 1, side = { x: (s.x - to.x * k) / l, z: (s.z - to.z * k) / l }, by = (o: Vec, on: number, off: number, y: number): Vec => ({ x: o.x + to.x * on + side.x * off, y: p.y + y, z: o.z + to.z * on + side.z * off });
+    if (turns.out < END.bulb) return shot(by(p, -2.3, 1.1, 1.35), by(p, 0, 0, 1.3), 40, a);
+    const tao = says('m1/wreck', line) === 'tao'; this.cut(turns.steps >= 0 ? 'both' : line === 'eleven' ? 'stair' : tao ? 'tao' : 'fong');
+    if (turns.steps >= 0) return shot(by(mid, 0.7, 2.7, 1.5), by(mid, 0.12, 0, 0.88), 48, a);
+    if (line === 'eleven') { const x = Math.sin(facing), z = Math.cos(facing); return shot({ x: stair.x + x * 5.4 + z * 0.5, y: stair.y + 1.65, z: stair.z + z * 5.4 - x * 0.5 }, { x: stair.x - x * 1.75, y: stair.y + 1.5, z: stair.z - z * 1.75 }, 42, a); }
+    if (tao) return shot(by(p, -1.7, 0.55, 1.5), by(p, 0, 0, 1.42), 36, a);
+    return shot(by(f, 2.1, 0.6, 1.5), by(f, 0, 0, 1.36), 38, a);
   }
 }
 const ends = new WeakMap<Game, End>();
-const shot = (eye: Vec, at: Vec, fov: number): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov });
 
 /** The boots stop, and the light goes. Done when the bulb has shown her */
 export const dark: Beat = async ({ game, fresh }) => {

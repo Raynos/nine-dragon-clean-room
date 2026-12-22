@@ -11,7 +11,7 @@ import { passengers } from './crowds';
 import { CABLE_CAR } from '../move/cars';
 import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
-import { Standing } from './standing';
+import { Standing, headed, shot } from './standing';
 
 export const PLACES = {
   /** during the talk, and after it */
@@ -23,15 +23,15 @@ export const PLACES = {
 /** who has the line that is on the screen */
 export const says = (talk: string, line: string | null): string | null => { const s = line === null ? null : TALKS[talk].steps.find((q) => isLine(q) && q.id === line); return s && isLine(s) ? s.who : null; };
 
-class Cabin implements Extra {
-  readonly ho: Standing; readonly all: Standing[]; private open = false;
+export class Cabin implements Extra {
+  readonly ho: Standing; readonly all: Standing[]; /** Ho has his own head on */ private readonly faced: Promise<void>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>) {
     const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
     this.ho = new Standing(scene, HO, ho, { bucket: true }); this.all = [this.ho, new Standing(scene, SERGEANT, boss), ...PLACES.doors.map((d, i) => new Standing(scene, CREW[[0, 3][i]], d, { holds: true }))]; for (const s of this.all) s.looks = him;
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
-    game.extras.add(this);
+    this.faced = headed(this.ho.body, 'ho'); game.extras.add(this);
   }
-  static async of(game: Game): Promise<Cabin> { let c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, await passengers(game)))); return c; }
+  static async of(game: Game): Promise<Cabin> { let c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, await passengers(game)))); await c.faced; return c; }
   /** the talk is over: everybody makes room. `now`: they have already */
   room(now = false): void {
     if (this.open && !now) return; this.open = true; this.people.back(now); const { ho, sergeant } = PLACES;
@@ -50,6 +50,11 @@ class Cabin implements Extra {
   stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
 }
 const cabins = new WeakMap<Game, Cabin>();
+/** Ho, the sergeant, the guards and the passengers of this car, for the film before the talk: the same people, and they stay */
+export const cabinOf = (game: Game): Promise<Cabin> => Cabin.of(game);
+
+/** Ho with his bucket, past Tao's shoulder; the sergeant behind him; and Tao, from where Ho stands. Nobody of crowds.ts is in the way of these */
+const told = (who: string | null, aspect: number) => who === 'tao' ? shot({ x: 0.62, y: 1.6, z: 2 }, { x: -0.02, y: 1.36, z: 3.4 }, 40, aspect) : who === 'sergeant' ? shot({ x: 0.22, y: 1.62, z: 2.9 }, { x: -0.85, y: 1.45, z: 0.9 }, 40, aspect) : shot({ x: 0.95, y: 1.7, z: 4.25 }, { x: 0.05, y: 0.92, z: 1.9 }, 50, aspect);
 
 /** The talk. Done when it is over or skipped; they make room for him while he already has his legs back */
 export const bucket: Beat = async ({ game, fresh }) => {
@@ -57,7 +62,7 @@ export const bucket: Beat = async ({ game, fresh }) => {
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}),
     tick(dt) { const is = talk.tick(dt); if (is === 'done') cabin.room(); return is; },
-    draw(dt, between) { talk.draw?.(dt, between); },
+    draw(dt, between) { talk.draw?.(dt, between); }, lens: () => told(says('m1/bucket', game.line), game.camera.aspect),
     stop() { talk.stop(); },
   };
 };
