@@ -1,0 +1,91 @@
+{
+ "macro": {
+  "gender": 1.0,
+  "age": 0.55,
+  "muscle": 0.6,
+  "weight": 0.42,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "old_asian_male",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp"
+ ],
+ "skin_file": "old_lightskinned_male_diffuse2.png",
+ "views": {
+  "front": [
+   60,
+   0,
+   680,
+   724
+  ],
+  "quarter": [
+   800,
+   0,
+   1420,
+   724
+  ],
+  "side": [
+   1500,
+   0,
+   2172,
+   724
+  ]
+ },
+ "profile": [
+  -112,
+  45
+ ],
+ "marks": {
+  "cornea": [
+   2023,
+   303
+  ],
+  "wing": [
+   2027,
+   425
+  ],
+  "ear top": [
+   1690,
+   284
+  ],
+  "ear low": [
+   1755,
+   514
+  ],
+  "ear back": [
+   1653,
+   350
+  ],
+  "ear front": [
+   1762,
+   405
+  ]
+ },
+ "style": "sides",
+ "hairline": 80,
+ "hairs": {
+  "brows": 3.2,
+  "brow length": 1.5,
+  "beard": 0.8,
+  "lash": 3.5
+ },
+ "neck": 60,
+ "ease": 9.0,
+ "nearer": {
+  "top": 8,
+  "back": 10
+ },
+ "mirror": true
+}

@@ -16,7 +16,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from scipy.spatial import cKDTree
 
-from mesh import behind, ears, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
+from mesh import behind, ears, swept, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
 from points import points
 from shape import LINES, Cams, Head, at
 
@@ -162,7 +162,7 @@ if len(some_):
     w_ = 1 / (far_ + 12) ** 2
     run[band_] = (jaw_[some_[:, 0], some_[:, 1]][i_] * w_[..., None]).sum(1) / w_.sum(1, keepdims=True)
     known = np.where(band_, 0, known)
-grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(.6, 1.5)
+grain = (free / np.stack([gaussian_filter(free[..., i], 14) for i in range(3)], 2).clip(.01)).clip(*((.86, 1.14) if person.get('style') == 'sides' else (.6, 1.5)))
 gum = step(1.35, 1.7, free[..., 0] / free[..., 1].clip(.01) / np.median(free[cheek][:, 0] / free[cheek][:, 1]))[..., None]
 free = run * grain * (1 - gum) + free * .6 * gum
 colour = colour * known[..., None] + free * (1 - known[..., None])
@@ -175,6 +175,9 @@ upper = step(line - 22, line + 4, y + step(38, 66, x) * 26) + step(60, 70, x) * 
 scalp = np.clip(np.maximum(upper * dark, step(line + 6, line + 16, y - step(60, 0, x) * 8)), 0, 1)
 scalp = np.maximum(scalp, step(-92, -104, pos[..., 2]) * step(-62, -40, y))
 scalp = np.maximum(scalp, step(line - 16, line - 6, y + step(40, 66, x) * 34) * step(4, -10, pos[..., 2]))
+if person.get('style') == 'swept':  # the skin darkens in fingers, not along a line
+    fingers = gaussian_filter(np.random.default_rng(6).normal(size=(S, S)).astype(np.float32), 9)
+    scalp = np.maximum(.88 * step(2, 17, swept(pos) + fingers / fingers.std() * 3), step(-92, -104, pos[..., 2]) * step(-62, -40, y))
 if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
     lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .3
     scalp = step(0, 12, behind(pos, line)) * ~lug
@@ -185,16 +188,68 @@ if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the
     over = gaussian_filter(np.maximum(dim, nape).astype(np.float32), 4)[..., None]
     colour = colour * (1 - over) + plain * over
 if person.get('style') in ('cropped', 'sides'):  # so short that the painting's own hair is the scalp; ours only where no painting reaches
-    scalp = (scalp if person['style'] == 'cropped' else scalp * step(66, 50, y) * step(-92, -104, pos[..., 2])) * (1 - known)
+    scalp = (scalp if person['style'] == 'cropped' else scalp * step(78, 22, y) * step(-92, -104, pos[..., 2])) * (1 - gaussian_filter(known.astype(np.float32), 26))
 scalp = gaussian_filter(scalp.astype(np.float32), 3)
 root = np.array(person.get('root', [.0085, .0068, .0062]), np.float32)
+if person.get('style') in ('cropped', 'sides'):  # the same stubble goes on where no painting reaches: its tone and its grain
+    seen = (known > .8) & (behind(pos, line) > 18) & ~lug & inside
+    if person['style'] == 'sides':  # bald on top: only the hair beside it, and there the pale hairs and not the skin between
+        seen &= (y < 45) & (y > -30) & (pos[..., 2] < -45)
+        seen &= (lit := colour @ [.3, .59, .11]) > np.percentile(lit[seen], 55)
+    speck = np.random.default_rng(8).normal(size=(S, S)).astype(np.float32)
+    speck = gaussian_filter(speck, .8) - gaussian_filter(speck, 3)
+    if seen.sum() > 500:
+        lit = colour @ [.3, .59, .11]
+        tone_ = colour[seen & (lit < np.percentile(lit[seen], 40))].mean(0) if person['style'] == 'cropped' else np.median(colour[seen], 0)
+        root = tone_ * np.exp(speck / speck.std() * min(.34 if person['style'] == 'cropped' else .4, np.log(colour[seen] @ [.3, .59, .11] + 1e-4).std()))[..., None]
 colour = colour * (1 - scalp[..., None] * .97) + root * scalp[..., None] * .97
 
 # ---- the eyes and the inside of the mouth: no painted eyeball on the lids' inner edge
 eye_far = np.min([np.linalg.norm(pos - c, axis=2) for c in z['eyes']], 0) - float(z['radius'])
 rim = step(1.1, .1, eye_far) * (pos[..., 2] > 0)
+# only the edge of a lid is wet and red; its outer side is skin, however thin
+away = pos[..., None, :] - z['eyes']
+away = np.take_along_axis(away, np.argmin(np.linalg.norm(away, axis=3), 2)[..., None, None], 2)[..., 0, :]
+facing = (spread(N, T, tri, bary)[near[0], near[1]] * away).sum(-1) / np.maximum(np.linalg.norm(away, axis=2), 1e-3)
+rim = rim * step(.8, .35, facing)
 wet = np.array([.30, .115, .085], np.float32)
 colour = colour * (1 - rim[..., None] * .8) + wet * rim[..., None] * .8
+
+# ---- the dark line the lashes grow from, a little past the outer corner, and what the years leave: folds, less even skin
+lip = at((z['pin_tri'], z['pin_bary']), P)
+
+
+def beside(line, wide):
+    """1 on a line through these points, fading over `wide` mm"""
+    line = np.asarray(line, float)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    dense = np.stack([np.interp(np.linspace(0, s[-1], 160), s, line[:, i]) for i in range(3)], 1)
+    here, out_ = (pos[..., 2] > -30) & inside, np.zeros((S, S), np.float32)
+    far_ = cKDTree(dense).query(pos[here], distance_upper_bound=wide * 3, workers=2)[0]
+    out_[here] = np.where(np.isfinite(far_), np.exp(-(np.minimum(far_, 99) / wide) ** 2), 0)
+    return out_
+
+
+lashes, age = person.get('lash line', 0), person.get('age', 0)
+if lashes:
+    for i in range(4):
+        e = (P[z['slit_tri'][i]] * z['slit_bary'][i][..., None]).sum(1)
+        e = e if abs(e[-1, 0]) > abs(e[0, 0]) else e[::-1]
+        if i % 2 == 0:
+            e = np.concatenate([e, e[-1:] + np.array([[1, .1, -.45], [2.4, .5, -1.3], [4, 1.2, -2.4]]) * [np.sign(e[-1, 0]), 1, 1]])
+        ink = beside(e, 1.15 if i % 2 == 0 else .7) * lashes * (1 if i % 2 == 0 else .45)
+        colour = colour * (1 - ink[..., None] * np.array([.80, .86, .88], np.float32))
+if age:
+    lines = np.zeros((S, S), np.float32)
+    for wing, corner, s in ((129, 61, -1), (358, 291, 1)):
+        a, b_ = lip[wing] + [s * 2., 3, -1], lip[corner] + [s * 6., 1, -2]
+        lines += .20 * beside([a, (a + b_) / 2 + [s * 2.5, 1.5, 0], b_], 1.9)
+    for c in z['eyes']:
+        s = np.sign(c[0])
+        lines += .13 * beside([c + [-s * 13, -7, 11], c + [-s * 5, -12.5, 13], c + [s * 5, -14, 11]], 1.6)
+    colour = colour * (1 - age * lines[..., None] * np.array([.85, 1.05, 1.0], np.float32))
+    uneven = sum(k / gaussian_filter(q, s_).std() * gaussian_filter(q, s_) for k, s_, q in ((.028, 3, rng.normal(size=(S, S)).astype(np.float32)), (.030, 11, rng.normal(size=(S, S)).astype(np.float32))))
+    colour = colour * (1 + min(age, 1) * .8 * uneven[..., None] * np.array([.7, 1.1, 1.2], np.float32) * (1 - scalp[..., None]))
 
 # ---- shade in creases, from the shape itself
 grid = 1.6
@@ -231,7 +286,7 @@ for t in np.arange(1.5, 24, 1.5):
     i = np.clip(i, 0, dim - 1)
     thick = np.minimum(thick, np.where(solid[tuple(i.T)] & (t > 2), t, 30))
 thin = spread(np.clip(1 - thick / 14, 0, 1), T, tri, bary)[near[0], near[1]]
-thin = gaussian_filter(thin.astype(np.float32), 6)
+thin = gaussian_filter(thin.astype(np.float32), 6) * (1 - .75 * step(6, 1.5, eye_far))  # behind a lid is a wet ball and no light
 
 # ---- relief: fine lines read off the painting, and pores of our own
 light = np.log(np.maximum(colour @ [.3, .59, .11], .004))

@@ -77,6 +77,35 @@ hides the edge of a painted cheek, and the finder then guesses.
 At play size that leaves too little of a person's 40,000 for clothes: hair and
 hat have to lose about a third in F5. Each person is about 4.3 MB of files.
 
+### People in the street (row L16i)
+
+A porter (43), a tea seller (66) and a roofer (76), made the same way from
+paintings of people who don't exist. A fourth, a carrier (27), is being mended:
+judges call her a doll, for her hairline and waxy skin.
+
+![Porter, tea seller, roofer; right, the head before][street-now]
+
+Three fresh judges saw them at 3 m, by day and by lamp, with three pictures of
+the old head among them. Nobody mixed two of them up.
+
+| Seen at 3 m, 420 by 520 pixels | Called a person |
+|--------------------------------|----------------:|
+| Roofer                         |          6 of 6 |
+| Porter                         |          5 of 6 |
+| Tea seller                     |          5 of 6 |
+| Carrier (not shipped)          |          0 of 6 |
+| The old head                   |          0 of 9 |
+
+Three sizes now: close, play, and far for a figure seen whole.
+
+| Triangles [M] | Close  | Play   | Far   |
+|---------------|-------:|-------:|------:|
+| Porter        | 60,200 | 13,300 | 3,300 |
+| Tea seller    | 44,700 | 13,500 | 6,100 |
+| Roofer        | 55,600 | 12,500 | 3,200 |
+| Ren Tao, with |        |        |       |
+| his hat       | 91,400 | 15,100 | 3,800 |
+
 ### The steps, to repeat or go on
 
 Every script is in `tools/faces/` and says at its top what it reads and writes.
@@ -89,7 +118,7 @@ What makes a person himself is in that person's file in `tools/faces/people/`.
    quarter, left and side, in `docs/mockups/both-hands/cast/sheets/`), then adds
    pores, shine, thin places and shade.
 4. **`hair.py`** grows brows, stubble, lashes and locks, strand by strand.
-5. **`pack.py`** cuts two sizes, hangs long hair on chains, and writes the
+5. **`pack.py`** cuts three sizes, hangs long hair on chains, and writes the
    person's folder in `src/faces/heads/`.
 
 The page's code is in `src/faces/`: skin, eyes, hair, hat, stand-in cloth, light,
@@ -207,4 +236,5 @@ three-quarter, side, and a ten-second turn with a blink and speech.
 3. Is the free head good enough to go on with: **yes, for Ren Tao.**
 
 [zhen-now]: ../../../look/after/head-zhen.jpg
+[street-now]: ../../../look/after/heads-street.jpg
 [tao-now]: ../../../look/after/head-ren-tao.jpg

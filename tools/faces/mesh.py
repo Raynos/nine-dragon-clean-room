@@ -131,9 +131,22 @@ def behind(p, line, crown=None):
     """how far places lie behind a plain hairline, in mm: across the brow at `line`, round the temple, down before the ear, and to the nape"""
     x, y, z = np.abs(p[..., 0]), p[..., 1], p[..., 2]
     over = y - line + 12 * (np.minimum(x, 50) / 45) ** 4  # round over the brow, not a straight band
-    beside = np.minimum(np.interp(y, [-30, 0, 30, line - 26, line], [-50, -47, -36, -22, -6]) - z, (y + 30) * 1.2)
+    beside = np.minimum(np.interp(y, [-30, 0, 30, line - 26, line], [-48, -41, -15, -4, 5]) - z, (y + 30) * 1.2)
     back = np.minimum(-92 - z, y + 58)
     return np.minimum(np.maximum(np.maximum(over, beside), back), 80)
+
+
+SOFT = np.array([(-69, -8), (-67, 6), (-65, 17), (-58, 32), (-49, 46), (-38, 55), (-27, 59), (-17, 62), (-11, 63.5), (-4, 63.5), (9, 63), (22, 60), (35, 55), (46, 46), (56, 31), (64, 16), (66, 5), (68, -8)], float)
+
+
+def swept(p):
+    """how far places lie behind the hairline of hair combed back from a parting, in mm: a soft curve read off the approved picture"""
+    from scipy.spatial import cKDTree
+    q = p.reshape(-1, 3)
+    line = np.stack([np.interp(np.linspace(0, len(SOFT) - 1, 400), np.arange(len(SOFT)), SOFT[:, i]) for i in (0, 1)], 1)
+    far = cKDTree(line).query(q[:, :2])[0] * np.where(q[:, 1] > np.interp(q[:, 0], SOFT[:, 0], SOFT[:, 1]), 1, -1)
+    back = np.minimum(q[:, 1] + 25 - np.clip(-60 - q[:, 2], 0, 60) * .7, 80)
+    return np.where(q[:, 2] > -45, np.minimum(far, 80), back).reshape(p.shape[:-1])
 
 
 def ears(P):

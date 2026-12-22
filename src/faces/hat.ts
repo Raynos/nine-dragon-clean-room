@@ -2,6 +2,7 @@
 // edge. The cut is a real hole, so light falls through it onto his eye.
 import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
+import type { Size } from './eyes';
 
 const { abs, atan, attribute, clamp, float, floor, fract, length, max, mix, mod, mx_noise_float, normalize, positionGeometry, smoothstep, sqrt, step, transformNormalToView, vec3 } = t;
 
@@ -19,12 +20,12 @@ export function cutAt(h: HatShape, a: number): number {
   return side >= 1 ? 0 : h.deep * Math.sqrt(1 - side ** 3) * (.90 + .14 * off + .10 * rough(a, 1) + .07 * rough(a * 2.7, 4)) + .0016 * Math.max(0, rough(a * 9, 2));
 }
 
-export function hatGeometry(h: HatShape, play = false): THREE.BufferGeometry {
+export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeometry {
   // fine steps round the cut, coarse ones elsewhere
   const angles: number[] = [];
-  for (let a = -Math.PI; a < Math.PI;) { angles.push(a); a += Math.abs(a - h.cut) < h.wide * 1.25 ? (play ? .011 : .0035) : (play ? .105 : .045); }
+  for (let a = -Math.PI; a < Math.PI;) { angles.push(a); a += Math.abs(a - h.cut) < h.wide * 1.25 ? { close: .0035, play: .018, far: .05 }[size] : { close: .045, play: .15, far: .32 }[size]; }
   angles.push(Math.PI);
-  const g = new THREE.BufferGeometry(), place: number[] = [], normal: number[] = [], kind: number[] = [], index: number[] = [], rings = play ? 9 : 22;
+  const g = new THREE.BufferGeometry(), place: number[] = [], normal: number[] = [], kind: number[] = [], index: number[] = [], rings = { close: 22, play: 6, far: 3 }[size];
   const at = (a: number, r: number, under: number): [number, number, number] => { const lift = h.rise * (1 - r / h.radius) + .010 * Math.sin(r / h.radius * Math.PI); return [Math.sin(a) * r, lift - under, Math.cos(a) * r]; };
   for (const under of [0, .0022]) {
     const from = place.length / 3;
@@ -45,7 +46,7 @@ export function hatGeometry(h: HatShape, play = false): THREE.BufferGeometry {
     if (i) { const q = wall + i * 2; index.push(q - 2, q - 1, q, q, q - 1, q + 1); }
   });
   // torn fibres of bamboo, standing out of the raw edge every way
-  for (let i = 0, many = play ? 34 : 150; i < many; i++) {
+  for (let i = 0, many = { close: 150, play: 24, far: 0 }[size]; i < many; i++) {
     const s = (i + .5 + .45 * rough(i, 3)) / many * 2 - 1, a = h.cut + s * h.wide * .99, r = h.radius - cutAt(h, a), long = .0016 + .0075 * Math.abs(rough(i * 1.9, 7)) ** 1.6, wide = .00022 + .0004 * Math.abs(rough(i * 3.1, 1));
     const lean = rough(i * 2.3, 5) * 1.1 - s * .9, up = rough(i * 1.3, 8) * .55, from = at(a, r - .0008, rough(i, 9) * .0012 + .001), n = place.length / 3;
     const out: [number, number, number] = [Math.sin(a + lean) * long, up * long, Math.cos(a + lean) * long], across: [number, number, number] = [Math.cos(a + lean) * wide, wide * .5, -Math.sin(a + lean) * wide];
@@ -53,14 +54,14 @@ export function hatGeometry(h: HatShape, play = false): THREE.BufferGeometry {
     for (let k = 0; k < 3; k++) { normal.push(Math.sin(a) * .5, .8, Math.cos(a) * .5); kind.push(2); }
     index.push(n, n + 1, n + 2);
   }
-  const around = play ? 6 : 9, bound = angles.filter((a) => Math.abs(a - h.cut) > h.wide * .985), rim = place.length / 3;
+  const around = { close: 9, play: 5, far: 3 }[size], bound = angles.filter((a) => Math.abs(a - h.cut) > h.wide * .985), rim = place.length / 3;
   bound.forEach((a, k) => {
     const turn = (a * 11 / (2 * Math.PI) + 9.3) % 1, wrap = (x: number): number => Math.exp(-(((turn - x) / .022) ** 2)), tie = Math.min(1, wrap(.47) + wrap(.53)), end = Math.min(1, .55 + .12 * rough(a * 7, 2) + Math.max(0, Math.abs(a - h.cut) - h.wide * .985) / .02), r = RIM * end * (1 + .34 * tie + .05 * Math.sin(a * 140));
     for (let i = 0; i <= around; i++) {
       const b = i / around * 2 * Math.PI, c = Math.cos(b), s = Math.sin(b);
       place.push(Math.sin(a) * (h.radius + c * r), -.001 + s * r * 1.1, Math.cos(a) * (h.radius + c * r)); normal.push(Math.sin(a) * c, s, Math.cos(a) * c); kind.push(3 + tie);
     }
-    if (k && bound[k] - bound[k - 1] < (play ? .16 : .1)) for (let i = 0; i < around; i++) { const q = rim + k * (around + 1) + i, o = q - around - 1; index.push(o, q, o + 1, q, q + 1, o + 1); }
+    if (k && bound[k] - bound[k - 1] < { close: .1, play: .2, far: .4 }[size]) for (let i = 0; i < around; i++) { const q = rim + k * (around + 1) + i, o = q - around - 1; index.push(o, q, o + 1, q, q + 1, o + 1); }
   });
   g.setAttribute('position', new THREE.Float32BufferAttribute(place, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(index);
   return g;

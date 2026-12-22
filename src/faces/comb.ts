@@ -23,6 +23,6 @@ export function comb(): THREE.Group {
   m.roughnessNode = clamp(old.mul(.25).add(.28), .1, 1);
   m.normalNode = normalize(transformNormalToView(attribute('normal', 'vec3').add(vec3(q.x, q.y.negate(), 0).normalize().mul(lean).mul(.55))));
   const leaf = new THREE.Mesh(geo, m); g.add(leaf);
-  g.position.set(.090, .060, -.046); g.rotation.set(-.10, .95, -.16); g.scale.setScalar(1.3);
+  g.position.set(.082, .055, -.048); g.rotation.set(-.10, .95, -.16); g.scale.setScalar(1.3);
   return g;
 }

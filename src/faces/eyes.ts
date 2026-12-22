@@ -9,8 +9,11 @@ const { abs, atan, cameraPosition, clamp, dot, float, length, max, mix, modelWor
 /** the ring of the iris (m) */
 const IRIS = .0059;
 
-function ball(radius: number, play: boolean): THREE.BufferGeometry {
-  const g = new THREE.BufferGeometry(), place: number[] = [], index: number[] = [], round = play ? 18 : 32, deep = play ? 10 : 15, edge = Math.asin(IRIS / radius);
+/** how finely a thing is cut: close up, at play size, or on a figure seen whole */
+export type Size = 'close' | 'play' | 'far';
+
+function ball(radius: number, size: Size): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry(), place: number[] = [], index: number[] = [], round = { close: 32, play: 14, far: 9 }[size], deep = { close: 15, play: 8, far: 5 }[size], edge = Math.asin(IRIS / radius);
   for (let i = 0; i <= deep; i++) {
     const s = i / deep, a = (s * s * .4 + s * .6) * Math.PI * .58;
     const x = a < edge ? 1 - (a / edge) ** 2 : 0, r = radius + .0006 * x * x * (3 - 2 * x);
@@ -67,12 +70,12 @@ function material(radius: number, up: THREE.Vector3, low: THREE.Vector3, shut: N
 }
 
 /** a thread of tears lying where the lower lid meets the ball */
-function tears(points: [number, number, number][], centre: [number, number, number], radius: number, play: boolean): THREE.BufferGeometry {
+function tears(points: [number, number, number][], centre: [number, number, number], radius: number, size: Size): THREE.BufferGeometry {
   const line = points.map((p) => {
     const v = new THREE.Vector3(p[0] - centre[0], p[1] - centre[1] + .1, 0), r = radius * 1000 + .16;
     v.z = Math.sqrt(Math.max(4, r * r - v.x * v.x - v.y * v.y)); return v.setLength(r).add(new THREE.Vector3(...centre)).divideScalar(1000);
   });
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.slice(1, -1)), play ? 12 : 28, .00020, play ? 4 : 5);
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.slice(1, -1)), size === 'close' ? 28 : 8, .00020, size === 'close' ? 5 : 3);
 }
 
 export class Eyes {
@@ -83,16 +86,17 @@ export class Eyes {
   readonly triangles: number;
   /** the colour of the small light in them: set it with the light of the place, black in the dark */
   readonly glint = uniform(new THREE.Color(.5, .5, .5));
-  constructor(file: HeadFile, look: EyeLook = {}, play = false) {
-    const g = ball(file.radius / 1000, play), wet = new THREE.MeshPhysicalNodeMaterial({ color: 0x3a2019, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55 });
+  constructor(file: HeadFile, look: EyeLook = {}, size: Size = 'close') {
+    const g = ball(file.radius / 1000, size), wet = new THREE.MeshPhysicalNodeMaterial({ color: 0x3a2019, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55 });
     file.eyes.forEach((c, i) => {
       const [up, low] = i === 0 ? file.lids.slice(2) : file.lids.slice(0, 2), back = new THREE.Matrix4(), shut = uniform(0);
       const eye = new THREE.Mesh(g, material(file.radius / 1000, curve(up, c), curve(low, c), shut, uniform(back), this.glint, look));
       eye.position.set(c[0] / 1000, c[1] / 1000, c[2] / 1000); eye.receiveShadow = true;
-      const tear = new THREE.Mesh(tears(low, c, file.radius / 1000, play), wet); tear.receiveShadow = true;
-      this.group.add(eye, tear); this.balls.push(eye); this.back.push(back); this.shut.push(shut);
+      this.group.add(eye);
+      if (size !== 'far') { const tear = new THREE.Mesh(tears(low, c, file.radius / 1000, size), wet); tear.receiveShadow = true; this.group.add(tear); }
+       this.balls.push(eye); this.back.push(back); this.shut.push(shut);
     });
-    this.triangles = g.index!.count / 3 * 2 + (play ? 12 * 4 : 28 * 5) * 2 * 2;
+    this.triangles = g.index!.count / 3 * 2 + { close: 28 * 5, play: 8 * 3, far: 0 }[size] * 2 * 2;
   }
   /** turn both eyes: radians up and to his left; they meet a little, as eyes do on something near */
   look(up: number, left: number, meet = .02): void {

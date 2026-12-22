@@ -1,5 +1,5 @@
 // The faces, outside the game: one person in one light. Drag to turn. ?who=zhen, ?light=noon, ?face=smile, ?turn=30 pick
-// what is shown; ?play uses the game's smaller size, ?bare leaves hair and clothes off, ?still hides the buttons.
+// what is shown; ?play uses the game's smaller size, ?far the one for a figure seen whole, ?body the game's body (body.ts), ?bare leaves hair and clothes off, ?still hides the buttons.
 import * as THREE from 'three/webgpu';
 import { FACES, LOOKS, Person } from '../../src/faces/person';
 import { darkPicture } from '../../src/look/dark';
@@ -16,10 +16,10 @@ async function open(): Promise<void> {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(17, 1, .05, 10), lights = new Lights(renderer, scene, ask.has('play') ? 1024 : 2048);
   const now = { who: pick(LOOKS, 'who', 'ren-tao') as string, light: 'lamp' as keyof typeof RIGS, face: pick(FACES, 'face', 'rest') as string };
   now.light = pick(RIGS, 'light', LOOKS[now.who].light);
-  const person = await Person.load(now.who, { gathers: ask.has('game'), play: ask.has('play'), bare: ask.has('bare'), clay: ask.has('clay') });
+  const person = await Person.load(now.who, { gathers: ask.has('game'), size: ask.has('far') && !ask.get('far') ? 'far' : ask.has('play') ? 'play' : 'close', bare: ask.has('bare'), clay: ask.has('clay') });
   const light = (k: keyof typeof RIGS): void => { lights.set(RIGS[k]); person.eyes.glint.value.set(RIGS[k].glint); };
   scene.add(person.group); light(now.light); person.set(FACES[now.face]);
-  let turn = Number(ask.get('turn') ?? 0) * Math.PI / 180, nod = Number(ask.get('nod') ?? 0) * Math.PI / 180, far = Number(ask.get('far') ?? 1.25), roll = 0, frames = 0;
+  let turn = Number(ask.get('turn') ?? 0) * Math.PI / 180, nod = Number(ask.get('nod') ?? 0) * Math.PI / 180, far = Number(ask.get('far') || 1.25), roll = 0, frames = 0;
   let look = 0, before = 0; const aim = { x: 0, y: -.03, fov: 17 };
   const size = (): void => { renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 2))); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
   size(); addEventListener('resize', size);
@@ -40,7 +40,7 @@ async function open(): Promise<void> {
   const button = (text: string, on: boolean, press: () => void): void => { const b = document.createElement('button'); b.textContent = text; b.ariaPressed = String(on); b.onclick = press; say.append(b); };
   const buttons = (): void => {
     say.replaceChildren();
-    for (const [who, name] of [['ren-tao', 'Ren Tao'], ['zhen', 'Zhen']]) button(name, who === now.who, () => go('who', who));
+    for (const [who, name] of [['ren-tao', 'Ren Tao'], ['zhen', 'Zhen'], ['porter', 'Porter'], ['tea-seller', 'Tea seller'], ['roofer', 'Roofer']]) button(name, who === now.who, () => go('who', who));
     for (const k of Object.keys(RIGS) as (keyof typeof RIGS)[]) button(k, k === now.light, () => { now.light = k; ask.set('light', k); light(k); buttons(); });
     for (const k of Object.keys(FACES)) button(k, k === now.face, () => { now.face = k; ask.set('face', k); person.set(FACES[k]); buttons(); });
   };
@@ -58,4 +58,4 @@ async function open(): Promise<void> {
     } } });
   await settle(4); document.body.dataset.ready = 'yes';
 }
-open().catch((e: Error) => { say.textContent = `This page could not start: ${e.message}`; console.error(e); });
+(ask.has('body') ? import('./body').then((m) => m.openBody(canvas, ask)) : open()).catch((e: Error) => { say.textContent = `This page could not start: ${e.message}`; console.error(e); });

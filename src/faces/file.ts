@@ -34,7 +34,7 @@ async function picture(path: string, colour: boolean): Promise<THREE.Texture> {
   return p;
 }
 
-/** `sizes`: only the files needed, 'play' for the game's size, 'close' and 'hair' for the full one */
+/** `sizes`: only the files needed, 'play' for the game's size, 'far' for a figure seen whole, 'close' and 'hair' for the full one */
 export async function readHead(name: string, sizes: string[]): Promise<Head> {
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([

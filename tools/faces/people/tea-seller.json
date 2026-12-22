@@ -1,0 +1,88 @@
+{
+ "macro": {
+  "gender": 0.0,
+  "age": 0.52,
+  "muscle": 0.55,
+  "weight": 0.42,
+  "height": 0.55,
+  "proportions": 0.75
+ },
+ "race": {
+  "asian": 1.0,
+  "caucasian": 0.0,
+  "african": 0.0
+ },
+ "skin": "young_asian_female",
+ "keep": 0.36,
+ "moves": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "browInnerUp"
+ ],
+ "skin_file": "young_lightskinned_female_diffuse3.png",
+ "views": {
+  "front": [
+   0,
+   0,
+   560,
+   853
+  ],
+  "quarter": [
+   570,
+   0,
+   1165,
+   853
+  ],
+  "side": [
+   1180,
+   0,
+   1844,
+   853
+  ]
+ },
+ "profile": [
+  -112,
+  45
+ ],
+ "marks": {
+  "cornea": [
+   1754,
+   362
+  ],
+  "wing": [
+   1771,
+   478
+  ],
+  "ear top": [
+   1455,
+   362
+  ],
+  "ear low": [
+   1475,
+   566
+  ],
+  "ear back": [
+   1398,
+   440
+  ],
+  "ear front": [
+   1491,
+   470
+  ]
+ },
+ "style": "back",
+ "hairline": 66,
+ "hairs": {
+  "brows": 1.2,
+  "brow length": 0.7,
+  "lash": 3.5
+ },
+ "neck": 52,
+ "ease": 18.0,
+ "nearer": {
+  "ears": 0.6
+ }
+}

@@ -1,4 +1,4 @@
-"""Pack a finished head for the page: two sizes of skin, how it moves, hair, lashes, teeth and three pictures.
+"""Pack a finished head for the page: three sizes of skin (close, play, and far for a figure seen whole), how it moves, hair, lashes, teeth and three pictures.
 
     python tools/faces/pack.py people/x.json WORK x [folder to write]
 
@@ -31,7 +31,7 @@ T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90))
 W = weld(P)
 N = normals(P, z['tri'], W)
 moves = {k: z[f'move_{k}'] for k in person['moves']}
-blobs, head = {k: [] for k in ('close', 'play', 'hair')}, {'eyes': z['eyes'].round(3).tolist(), 'radius': round(float(z['radius']), 3), 'moves': list(moves), 'parts': {}}
+blobs, head = {k: [] for k in ('close', 'play', 'hair', 'far')}, {'eyes': z['eyes'].round(3).tolist(), 'radius': round(float(z['radius']), 3), 'moves': list(moves), 'parts': {}}
 into = 'close'
 
 
@@ -93,7 +93,7 @@ c = P[T].mean(1)
 front = (c[:, 2] > -55) & (c[:, 1] > -128) & (c[:, 1] < 45)
 eye = np.min([np.linalg.norm(c - e, axis=1) for e in z['eyes']], 0) < 27
 got = simplify(P, N, {'eye': T[eye & front], 'face': T[front & ~eye], 'rest': T[~front]},
-               ['close=eye:6000,face:10000,rest:4000', 'play=eye:2400,face:3600,rest:1400'])
+               ['close=eye:6000,face:10000,rest:4000', 'play=eye:1900,face:2900,rest:1100', 'far=eye:560,face:820,rest:520'])
 shade = {'shade': skin['shade'].clip(0, 1)}
 for k, t in got.items():
     into = k
@@ -104,17 +104,37 @@ root = hair['root']
 spots = {k: np.unique(t) for k, t in got.items()}
 kinds = np.stack([hair['kind'][:, 0] / 7, hair['kind'][:, 1]], 1)
 strip = np.concatenate([hair['uv'], kinds], 1)
-def fewer(first, r, one, k):
-    """at play size: two of three locks and a third of the single hairs, each in half as many steps"""
-    if k % 3 and one or k % 3 == 2:
+SMALLER = {'play': ((1, 2), (1, 6), 2, 1.45), 'far': ((1, 5), (1, 30), 3, 2.3)}  # of the locks, of the single hairs, steps left out, wider
+
+
+def fewer(first, r, one, k, size):
+    """in the smaller sizes: some of the locks and of the single hairs, each in fewer steps"""
+    keep, of = SMALLER[size][1 if one else 0]
+    if k % of >= keep:
         return []
-    at = np.unique(np.r_[np.arange(0, r, 2 if r > 4 else 1), r - 1]) * 2 + first
+    by = SMALLER[size][2]
+    at = np.unique(np.r_[np.arange(0, r, by if r > 2 * by else 1), r - 1]) * 2 + first
     a, b = at[:-1], at[1:]
     return np.stack([a, a + 1, b, a + 1, b + 1, b], -1).reshape(-1, 3)
 
 
 single = hair['kind'][hair['many'][:, 0], 0] == 7
-lean = np.concatenate([q for k, ((first, r), one) in enumerate(zip(hair['many'], single)) if len(q := fewer(first, r, one, k))] + ([hair['cap']] if 'cap' in hair.files else []))
+long_ = np.zeros(len(hair['pos']), bool)  # on a strip, not on the shell
+long_[:int((hair['many'][:, 0] + 2 * hair['many'][:, 1]).max())] = True
+nth = np.empty(len(single), int)  # each kind counted by itself
+for q in (True, False):
+    nth[single == q] = np.arange((single == q).sum())
+
+
+def smaller(size):
+    tri = np.concatenate([q for k, (first, r), one in zip(nth, hair['many'], single) if len(q := fewer(first, r, one, k, size))] + ([hair['cap']] if 'cap' in hair.files else []))
+    pos, half = hair['pos'].copy(), (hair['pos'][1::2] - hair['pos'][0::2]) / 2 * (SMALLER[size][3] - 1)
+    on = long_[0::2][:, None]
+    pos[0::2] -= half * on  # what is left is wider, so that the hair stays as full
+    pos[1::2] += half * on
+    return tri, pos
+
+
 # ---- long hair hangs on a few chains of joints; each lock follows the chain nearest its end
 from scipy.cluster.vq import kmeans2  # noqa: E402
 
@@ -155,10 +175,10 @@ head['chains'] = [{'joints': np.round(j, 1).tolist(), 'fat': np.round(f, 1).toli
 hang = {'bone': np.repeat(bone, 2, 0), 'share': np.repeat(share, 2)}
 print('chains', [len(j) for j, _ in chains], 'locks on them', len(long), 'of', len(many))
 
-for k, t in {'hair': hair['tri'], 'hair play': lean}.items():
-    into = 'play' if 'play' in k else 'hair'
-    head['parts'][k], u = part(hair['pos'], hair['nrm'], None, t, {}, {'strip': strip, 'along': hair['tan'] * .999 - 1e-6})
-    skin_part = 'play' if 'play' in k else 'close'
+for k, (t, at) in {'hair': (hair['tri'], hair['pos']), 'hair play': smaller('play'), 'hair far': smaller('far')}.items():
+    into = k.split()[-1]
+    head['parts'][k], u = part(at, hair['nrm'], None, t, {}, {'strip': strip, 'along': hair['tan'] * .999 - 1e-6})
+    skin_part = 'close' if k == 'hair' else into
     head['parts'][k] |= {'bone': put(hang['bone'][u], 'u1'), 'share': put(np.round(hang['share'][u] * 255), 'u1')}
     head['parts'][k] |= {'rides': skin_part, 'root': put(cKDTree(P[spots[skin_part]]).query(P[root[u]])[1], '<u2')}
 
@@ -186,9 +206,9 @@ fall = np.where(low[:, None], (tp - a.mean(0)) @ R.T + b.mean(0) - tp, 0)
 print(f'teeth: {len(order) - len(pairs)} above, {len(pairs)} below, open by {np.linalg.norm(fall, axis=1).max():.1f} mm')
 tn = normals(tp, tt, w)
 seen = ~gum[tt[:, 0]] & (tp[tt].mean(1)[:, 2] > -18)
-got = simplify(tp, tn, {'front': tt[seen], 'back': tt[~seen]}, ['teeth=front:1100,back:500', 'play=front:720,back:240'])
-for k, q in (('teeth', got['teeth']), ('teeth play', got['play'])):
-    into = 'play' if 'play' in k else 'close'
+got = simplify(tp, tn, {'front': tt[seen], 'back': tt[~seen]}, ['teeth=front:1100,back:500', 'play=front:430,back:120', 'far=front:110,back:30'])
+for k, q in (('teeth', got['teeth']), ('teeth play', got['play']), ('teeth far', got['far'])):
+    into = 'close' if k == 'teeth' else k.split()[-1]
     head['parts'][k], _ = part(tp, tn, np.stack([tuv[:, 0], 1 - tuv[:, 1]], 1), q, {'jawOpen': fall}, {'low': low.astype(float)})
 
 for k, blob in blobs.items():

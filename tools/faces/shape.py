@@ -82,8 +82,8 @@ class Head:
                 tris, barys = [], []
                 for x in np.linspace(wide[0] + 3, wide[-1] - 3, steps).astype(int):
                     ys = np.nonzero(eye[:, x])[0]
-                    if not len(ys):
-                        ys = np.nonzero(eye[:, np.abs(wide - x).argmin() + wide[0]])[0]
+                    if not len(ys):  # a fold of old skin hides the ball there: the nearest place that shows it
+                        ys = np.nonzero(eye[:, wide[np.abs(wide - x).argmin()]])[0]
                     y = ys[0] - 2 if up else ys[-1] + 2
                     while tri[y, x] < 0:
                         y += -1 if up else 1
@@ -298,7 +298,7 @@ def outside(H, P, eyes, was, gap=0.):
 def nearer(person, lip):
     """the last small step from the sheet to the approved picture, which outranks it: how much narrower the mouth is, and
     how many millimetres higher the under side of the nose, the lips and the chin stand. Measured, not guessed"""
-    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'top': 0, 'back': 0} | person.get('nearer', {})
+    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'top': 0, 'back': 0, 'fold': 0, 'wings': 0} | person.get('nearer', {})
     ys = [-230, -165, lip[152][1], lip[13][1], lip[2][1], lip[168][1], 200]
     up = [0, to['chin'], to['chin'], to['lips'], to['nose'], 0, 0]
 
@@ -325,12 +325,20 @@ def nearer(person, lip):
         # the whole face so much broader, but not what lies inside the eyes' outer corners and the mouth's
         inside = np.interp(q[:, 1], [lip[13][1] - 16, lip[13][1], lip[2][1], lip[168][1]], [6, 27, 34, 45])
         q[:, 0] += q[:, 0] * to['broad'] * np.clip((np.abs(q[:, 0]) - inside) / 14, 0, 1) * np.interp(q[:, 1], [-165, lip[152][1] - 12, 60, 90], [0, 1, 1, 0]) * np.clip((q[:, 2] + 125) / 45, 0, 1)
+        # the wings of the nose so much narrower
+        q[:, 0] -= q[:, 0] * to['wings'] * np.exp(-((q[:, 1] - lip[2][1] - 6) / 12) ** 2) * np.clip((30 - np.abs(q[:, 0])) / 12, 0, 1) * front
+        # the fold from the wing of the nose to the corner of the mouth, so many millimetres deep
+        for wing, corner, s in ((129, 61, -1), (358, 291, 1)) if to['fold'] else ():
+            a, b = lip[wing] + [s * 2., 3, -1], lip[corner] + [s * 6., 1, -2]
+            far = np.linalg.norm(q[:, None] - (a + (b - a) * np.linspace(0, 1, 40)[:, None] + np.sin(np.linspace(0, np.pi, 40))[:, None] * [s * 2.5, 1.5, 0]), axis=2).min(1)
+            beyond = np.exp(-((far - 5) / 3.5) ** 2) * (s * (q[:, 0] - (a[0] + b[0]) / 2) > 0)
+            q[:, 2] += to['fold'] * front * (.45 * beyond - np.exp(-(far / 2.4) ** 2))
         # a skull so much lower and shorter, for heads whose hair is cropped
         q[:, 1] -= to['top'] * np.clip((q[:, 1] - 45) / 60, 0, 1)
         q[:, 2] += to['back'] * np.clip((-q[:, 2] - 80) / 90, 0, 1) * np.clip((q[:, 1] + 90) / 60, 0, 1)
         # ears that stand out less
         x = np.abs(q[:, 0])
-        q[:, 0] = np.sign(q[:, 0]) * np.where((q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), np.minimum(x, 74 + (x - 74) * to['ears']), x)
+        q[:, 0] = np.sign(q[:, 0]) * np.where((x > 74) & (q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), 74 + (x - 74) * to['ears'], x)
         return q
     return go
 
@@ -396,6 +404,9 @@ def warp(person, sheet, body, out):
         f = Rbf(A, B * .8, core=8., ease=person.get('ease', 6.))
         chain.append(f)
         P = P + f(P)
+        if person.get('mirror'):  # her left is not in the three-quarter view: it lies as deep as the right, which is
+            left = H.P[:, 0] > 2
+            P[left, 2] = P[twin[left], 2]
         for i, c in enumerate(eyes):
             lids = np.linalg.norm(X[:468] - c, axis=1) < H.radius * 1.35
             eyes[i] = c + .8 * move[:468][lids].mean(0) * [1, 1, 0]
