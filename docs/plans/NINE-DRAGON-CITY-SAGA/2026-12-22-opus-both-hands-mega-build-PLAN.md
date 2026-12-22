@@ -1085,7 +1085,7 @@ room, then used wherever a mission names it.
   water wheel, a cable, a counterweight. Nobody slips through any.
 - **K7** (M2, M6, M8, M9, M17) Yun climbs with him on her back. He carries children, an
   old woman and one corner of a coffin.
-- **K8** (M6, M7) Four tilted sections, 50 m down, in 8 minutes. Dust warns 2 s before
+- **K8** (M6, M7, M15) Four tilted sections, 50 m down, in 8 minutes. Dust warns 2 s before
   anything drops, lamps hang straight, furniture slides, and a rescue takes under 5 s.
   Nobody is left in the air. It is a rescue and a fight at once. In M15 a whole cliff of
   houses drops half a metre, stops, and is wound back up with people in it.

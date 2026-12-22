@@ -594,13 +594,25 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M16       | 本室專用                       | This room only                  |
 | M16       | 本室 / 全城                    | This room / city. On a switch   |
 | M17       | 四萬人的新家                   | A new home for forty thousand   |
-| M16       | *to come*                      | Gardens. On a lift door         |
-| M18       | 門 10,116 扇，傢俱齊全，已簽   | 10,116 doors, furnished. Signed |
-|           | 收。                           | for. *To come:* Blankets, none  |
-|           |                                | ordered                         |
-| M19       | *to come*                      | Three orders on Shing's desk,   |
-|           |                                | and a card, "First street:      |
-|           |                                | fetch them up in the morning"   |
+| M16       | 花園 (?)                       | Gardens. On a lift door         |
+| M18       | 門 10,116 扇，傢俱齊全。毛氈： | 10,116 doors, furnished.        |
+|           | 未訂。已簽收。 (?)             | Blankets, none ordered. Signed  |
+|           |                                | for                             |
+| M19       | 莫將軍：防風閘一關，即接管舊電 | To General Mok. When the storm  |
+|           | 掣板。操作的六人，一個都不准   | doors shut, take the old board. |
+|           | 走。 (?)                       | Keep the six who run it. An     |
+|           |                                | order on Shing's desk           |
+| M19       | 只供上城。午夜全部熄燈，然後由 | Upper city only. All off at     |
+|           | 電掣板逐街開燈。負責人： (?)   | midnight, then a street at a    |
+|           |                                | time, from the board. In        |
+|           |                                | charge: (left empty). An order  |
+| M19       | 在此之前，四間私室改接全城線。 | Until then, the four rooms go   |
+|           | 換新手柄，電力調低。辦妥 (?)   | on the city line. New handles.  |
+|           |                                | Keep them low. Done. An order   |
+| M19       | 第一條街：明早派人去接。 (?)   | First street: send someone to   |
+|           |                                | fetch them in the morning. A    |
+|           |                                | card on the spike, with no      |
+|           |                                | stamp                           |
 | M19       | 阿真：先把人全部接上去。辦妥   | Zhen. Move them all first.      |
 |           | (?)                            | Done. A card in his hand        |
 | M19       | 燈 / 閘門                      | Lamps / gates. On two sets of   |
