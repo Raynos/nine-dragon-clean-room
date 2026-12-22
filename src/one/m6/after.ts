@@ -27,12 +27,15 @@ export const BROUGHT: readonly Lamp[] = ([[-8.8, 0.95, 20.1], [14.4, 1.35, 20.1]
 /** nobody walks into them */
 export const ROOM: readonly Solid[] = [[-13.6, -7.2, 17.8], [7.8, 15.6, 17.5]].map(([x0, x1, z]) => ({ x: (x0 + x1) / 2, y: 1.5, z: (z + 21.6) / 2, hx: (x1 - x0) / 2, hy: 1.5, hz: (21.6 - z) / 2, tone: 'pass' }) as Solid);
 
+const them = new WeakMap<Game, ReturnType<typeof made>>();
+/** their bodies, asked for before the street opens, so that they are there with its first picture (index.ts, `opened`) */
+export const awaited = (game: Game): ReturnType<typeof made> => { let m = them.get(game); if (!m) them.set(game, (m = made(game))); return m; };
 /** the people, until the beat stops */
 export function survivors(game: Game): () => void {
   if (!painted()) return () => {}; let gone = false, over = (): void => {};
-  void made(game).then(({ all }) => {
+  void awaited(game).then(({ all }) => {
     if (gone) { all.stop(); return; } for (const { who, at: [x, z], facing, how } of THERE) all.put(who, { x, y: 0, z }, facing, how);
     const e = { draw(dt: number): void { all.tick(dt); all.draw(dt); }, stop(): void { all.stop(); } }; game.extras.add(e); over = () => { game.extras.delete(e); all.stop(); };
   }, (e: unknown) => console.warn('the people of the last street do not come:', e));
-  return () => { gone = true; over(); };
+  return () => { gone = true; them.delete(game); over(); };
 }

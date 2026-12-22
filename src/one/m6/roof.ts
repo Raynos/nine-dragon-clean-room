@@ -21,6 +21,7 @@ import { Cast } from './cast';
 import { AtWork, Fences } from './her';
 import { cartThings, painted } from './furnish';
 import { made } from './homes';
+import { crack } from './drop';
 import { sceneOf, stairOf, type CartMark, type StairMark } from './more';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), DT = M.tick, flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
@@ -134,7 +135,7 @@ export class Roof implements Extra {
       if (painted()) void made(game).then(({ all }) => { if (this.stopped) all.stop(); else this.leavers = all; }, (e: unknown) => console.warn('the people of the roof do not come:', e));
       this.things = new THREE.Group(); const cart = new THREE.Group(); cart.position.set(CART.at.x, 0, CART.at.z); cart.rotation.set(0, 0, -0.1); this.trunk = new THREE.Group(); this.trunk.position.set(this.load.x, 0, this.load.z);
       void cartThings().then((t) => { if (this.stopped) return; cart.add(...t.cart); this.trunk!.add(...t.trunk); }).catch((e: unknown) => console.warn('the cart does not come:', e));
-      this.crack = this.line(); this.things.add(cart, this.trunk, this.crack); scene.add(this.things);
+      this.crack = crack(); this.things.add(cart, this.trunk, this.crack); scene.add(this.things);
       this.ho = Cast.of(game).take('ho', this, { x: 1.7, z: 1.9, facing: -2.2 }); this.ho.looks = () => this.him;
     }
     const h = game.hero.pos, y = game.hero.facing; if (this.trunk) { if (this.carried) this.trunk.position.set(h.x + Math.sin(y) * 0.55, h.y + 0.82, h.z + Math.cos(y) * 0.55); else if (this.helped > 0) this.trunk.position.set(1.5, 0, 0.4); else this.trunk.position.set(this.load.x, 0, this.load.z); }
@@ -151,12 +152,6 @@ export class Roof implements Extra {
     them.tick(dt); them.draw(dt);
   }
   private turn = 0;
-  /** from corner to corner */
-  private line(): THREE.Object3D {
-    const pts: number[] = [], n = 44; for (let i = 0; i <= n; i++) { const u = i / n, j = Math.sin(i * 12.9) * 0.28, w = 0.05 + 0.09 * Math.abs(Math.sin(i * 7.3)); pts.push(-11.6 + 23.2 * u, 0.012, 7 - 9.5 * u + j - w, -11.6 + 23.2 * u, 0.012, 7 - 9.5 * u + j + w); }
-    const g = new THREE.BufferGeometry(), idx: number[] = []; for (let i = 0; i < n; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setIndex(idx); g.computeVertexNormals();
-    return new THREE.Mesh(g, new THREE.MeshBasicNodeMaterial({ color: 0x050403, side: THREE.DoubleSide }));
-  }
   stop(): void {
     if (this.stopped) return; this.stopped = true; const { game } = this; this.end(); this.one.end(); this.floor.removeFromParent(); game.fight.moves = this.was as typeof game.fight.moves;
     this.things?.removeFromParent(); this.leavers?.stop(); Cast.of(game).give('ho', this); game.extras.delete(this); roofs.delete(game);

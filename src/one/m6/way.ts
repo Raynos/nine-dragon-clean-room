@@ -59,9 +59,6 @@ const bowls = (): Told['line'] => { let how = ''; return (game, line) => { const
 export const hisPlay = told('door', () => ({ id: 'his-play', who: [['kang', 'kang']], cuts: { play: { eye: 'house-eye', at: 'house-at', up: [1.5, 1.7], fov: 46 } } }));
 export const supper = told('table', () => ({ id: 'supper', who: [['kang', 'kang'], ['yun', 'supper'], ['fei', 'fei']], sits: ['tao', 'yun', 'fei'], round: 'middle', cuts: { paid: { eye: 'supper-eye', at: 'middle', up: [1.65, 0.95], fov: 44 }, warm: { eye: 'bowls-eye', at: 'bowls-at', up: [1.62, 0.84], fov: 46 } }, line: bowls() }));
 
-/** C7: the roof drops, and he slides off it into the room below. Black for now, with her two words */
-export const c7: Beat = (c) => { const p = black('Inside. Go.', 3.2)(c) as Playing, { game } = c; game.sound('m6/roof-drops.inside'); game.sound('block_fall', { x: 0, y: 0, z: 0 }); return p; };
-
 // ---------------------------------------------------------------- the way out
 /** Step 14. Lok and his sister on his arms, the sword on his back, and the shutter at his knees */
 export const out: Beat = ({ game, fresh }) => {

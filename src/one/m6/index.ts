@@ -11,7 +11,9 @@ import { house, red, street, theatre } from './ground';
 import { herBody } from './her';
 import { cart, exchange, free } from './roof';
 import { neighbours, terrace } from './terrace';
-import { c7, door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
+import { awaited } from './after';
+import { c7 } from './drop';
+import { door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
 import { c8 } from './shutter';
 
 const STARTS: Record<M6Beat, Beat> = {
@@ -27,7 +29,7 @@ export const mission: Mission = {
   async opened(game) {
     game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
     const who: Partial<Record<string, readonly Who[]>> = { terrace: ['kang', 'yun', 'fei'], block: ['yun', 'ho'], theatre: ['kang'] };
-    await Promise.all([game.id === 'terrace' && neighbours(game), painted() && Cast.of(game).peopled(who[game.id] ?? []), game.id === 'block' && cartThings().catch(() => null)]);
+    await Promise.all([game.id === 'terrace' && neighbours(game), painted() && Cast.of(game).peopled(who[game.id] ?? []), game.id === 'block' && cartThings().catch(() => null), painted() && game.id === 'street' && awaited(game).catch(() => null)]);
     if (game.id === 'block' || game.id === 'theatre' || game.id === 'street') { game.zhen = await herBody(); below(game, game.zhen); }
   },
   /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */
