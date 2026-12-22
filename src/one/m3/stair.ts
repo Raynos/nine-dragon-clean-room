@@ -205,7 +205,7 @@ export async function stairOf(plan: StreetPlan): Promise<PlaceParts & Pick<Stree
       sill: { at: { x: 0.3, y: 0.05, z: 1.5 }, facing: Math.PI }, hall: { at: { x: 0.4, y: 0.05, z: -8.6 }, facing: 0 }, mat: { at: { x: 0.55, y: 0.05, z: 0.1 }, facing: 0 }, outside: { at: { x: 0, y: 0.05, z: 1.9 }, facing: Math.PI },
       // who stands behind a counter, for the free street (src/zone/open/shops.ts)
       smith: { at: { x: W + 0.86, y: foot.y + 0.07, z: 31.2 }, facing: -Math.PI / 2 },
-      cook: { at: { x: -W - 0.92, y: foot.y + 0.2, z: 33.3 }, facing: Math.PI / 2 },
+      cook: { at: { x: -W - 0.92, y: foot.y + 0.36, z: 33.3 }, facing: Math.PI / 2 },
     },
     box: { min: { x: -W, y: foot.y - 1, z: down ? HEAP.end : back }, max: { x: W, y: 3, z: 46.9 } },
     states: { show(name, how) {
