@@ -62,6 +62,10 @@ export class House {
     return net;
   }
 
+  /** he may look at what is dealt next: once a night, and only while he can still bet on it */
+  get looks(): boolean { return !this.no() && this.night.looked !== this.clock.day(); }
+  look<T>(game: Game<T>): T | null { if (!this.looks) return null; this.night.looked = this.clock.day(); return game.throw(this.rng()); }
+
   /** one throw, staked and settled at once */
   bet<T>(game: Game<T>, pick: string, stake: number): { thrown: T; net: number } | No {
     const no = this.no();

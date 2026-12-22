@@ -12,6 +12,7 @@ import type { Offer, Part, Zone } from '../open';
 import type { Mark } from '../../mmo/state';
 import nightPart from '../parts/night';
 import racesPart from '../parts/races';
+import { owns } from '../stories/pays';
 
 const /** s: the cup comes down, is shaken, and goes up */ DOWN = 0.45, SHAKE = 1.05, UP = 0.4;
 /** solids once for a place: he may leave it and come back */
@@ -22,6 +23,7 @@ async function sitsAt(o: Zone, { spot, game: kind, name, word, hat }: Gambling):
   if (!had.has(ID)) { had.add(ID); for (const [id, boxes] of boxesByCell(tableSolids(spot))) if (phys.hasCell(id)) phys.addBuilding(id, ID, boxes); else at.addCell(id, { boxes, anchors: [], updrafts: [] }); }
   const table = new DiceTable(SPECS[kind], house, () => visit.earner.person.coins, {
     bet(r) { round = r; t = 0; look.stake(r.stake); look.lifted = 0; game.sound('table_tap'); o.soon(); }, turns: () => game.sound('table_tap'), leaves: () => { up = true; },
+    marked: () => owns(visit.quests, 'marked-cards'), looked: () => { game.sound('table_tap'); o.soon(); },
   });
   const key = (e: KeyboardEvent): void => { if (on && !e.repeat && !document.body.classList.contains('paused') && table.key(e.code)) e.preventDefault(); }; addEventListener('keydown', key);
   const ends = (r: Round): void => {

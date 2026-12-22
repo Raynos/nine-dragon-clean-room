@@ -97,7 +97,7 @@ export class TableLook implements Extra {
     for (let i = 0; i < HEAP; i++) {
       if (i >= this.heap) { this.beads.setMatrixAt(i, m.makeScale(0, 0, 0)); continue; }
       const row = Math.floor(i / 4), last = row === rows - 1, u = Math.max(0, Math.min(1, (k - row) / 1)), e = u * u * (3 - 2 * u), a = i * 2.39996, r = 0.0083 * Math.sqrt(this.heap - i), h = Math.max(0, 1 - r / 0.082) * 0.03;
-      const x0 = Math.cos(a) * r, z0 = Math.sin(a) * r, x1 = last ? 0.03 : -0.13 + (i % 4) * 0.021, z1 = last ? (i % 4 - (left - 1) / 2) * 0.03 : 0.2 + row * 0.0185;
+      const x0 = Math.cos(a) * r, z0 = Math.sin(a) * r, x1 = last ? 0.03 : -0.13 + (i % 4) * 0.021, z1 = last ? (i % 4 - (left - 1) / 2) * 0.03 : 0.2 + row * Math.min(0.0185, 0.27 / rows);
       m.makeTranslation(x0 + (x1 - x0) * e, TOP + (last || e < 0.5 ? 0.018 : 0.001) + BEAD + h * (1 - e) + Math.sin(Math.PI * e) * 0.012, z0 + (z1 - z0) * e); this.beads.setMatrixAt(i, m);
     }
     this.beads.instanceMatrix.needsUpdate = true;

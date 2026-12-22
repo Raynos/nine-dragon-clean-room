@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GAMES, House, LEAST } from '../../src/life/house';
+import { GAMES, House, LEAST, type Game } from '../../src/life/house';
 import { SPECS } from '../../src/life/dice-table';
 import { seatOf } from '../../src/life/table-look';
 import { GROUND } from '../../src/night/ground';
@@ -26,5 +26,12 @@ describe('where the tables stand', () => {
   it('seats him on the side he comes from, with his face to the table', () => {
     for (const t of [{ ...at, turn: 0 }, at]) { const s = seatOf(t); expect(s.at.x + Math.sin(s.facing) * 0.86).toBeCloseTo(t.at.x); expect(s.at.z + Math.cos(s.facing) * 0.86).toBeCloseTo(t.at.z); }
     expect(seatOf(at).at.z).toBeLessThan(at.at.z);
+  });
+  it('lets him look at one die once a night, and it is a true one', () => {
+    const e = new Earner(personPart.fresh()); e.take({ xp: 0, coins: 200 }); const time = { t: 0, seed: 1 }, clock = new Clock(time as never), night = { ...nightPart.fresh(), dice: 5 }, h = new House(night, e, clock), dice = GAMES.get('dice')! as Game<readonly number[]>;
+    const seen = h.look(dice)!; expect(seen).toHaveLength(3); expect(h.looks).toBe(false); expect(h.look(dice)).toBeNull();
+    // (closing the page gives him no other look, and no other dice)
+    const again = new House(nightPart.read(JSON.parse(JSON.stringify(night))), e, clock); expect(again.look(dice)).toBeNull(); const r = again.bet(dice, 'big', LEAST); expect(typeof r === 'string' ? r : r.thrown).toEqual(seen);
+    expect(new House(nightPart.fresh(), new Earner(personPart.fresh()), clock).look(dice)).toBeNull();
   });
 });

@@ -3,7 +3,8 @@
 .dice p { margin: 0; font-size: 16px; min-height: 1.3em; } .dice p.says { font-size: 20px; font-weight: 650; color: #ffe1a0; } .dice p.says.won { color: #a9ee95; } .dice p.says.lost { color: #ffad95; } .dice small { font-size: 13.5px; color: #cbbd9f; }
 .dice div { display: flex; justify-content: center; align-items: center; gap: 10px; } .dice .stake b { min-width: 104px; font-size: 20px; font-variant-numeric: tabular-nums; }
 .dice button { font: inherit; font-size: 17px; color: inherit; cursor: pointer; touch-action: manipulation; min-height: 48px; padding: 6px 14px; background: linear-gradient(#352a29, #1b1314); border: 1px solid #8a6a35; border-radius: 6px; } .dice .picks button { flex: 1; } .dice button small { display: block; }
-.dice button:hover:not(:disabled) { background: linear-gradient(#5a4430, #2c2019); } .dice button:focus-visible, .dice button.on { outline: 2px solid #6ff3e2; outline-offset: 2px; } .dice button:disabled { opacity: .42; cursor: default; }
+@media (hover: hover) { .dice button:hover:not(:disabled) { background: linear-gradient(#5a4430, #2c2019); } } .dice button:focus-visible, .dice button.on { outline: 2px solid #6ff3e2; outline-offset: 2px; } .dice button:disabled { opacity: .42; cursor: default; }
 .dice kbd { display: inline-block; min-width: 18px; margin-right: 6px; padding: 0 4px; font: 700 12px/1.5 system-ui, sans-serif; color: #1a1210; background: linear-gradient(#fbe7ba, #cfae6d); border-radius: 3px; text-shadow: none; } .touch .dice kbd { display: none; }
 body.at-dice .mmo-foot, body.at-dice .mmo-log, body.at-dice .mmo-keys, body.at-dice .mmo-track, body.at-dice .touch-ui { visibility: hidden; }
+.dice .picks { align-items: stretch; } .dice .foot button { flex: none; white-space: nowrap; }
 @media (max-width: 700px) { .dice { padding: 9px 10px 11px; gap: 7px; } .dice button { font-size: 15px; padding: 5px 6px; } .dice p.says { font-size: 17px; } .dice p { font-size: 14px; } }

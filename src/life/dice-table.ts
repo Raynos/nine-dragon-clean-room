@@ -23,17 +23,19 @@ export interface Round { pick: string; stake: number; thrown: Thrown; net: numbe
 
 export class DiceTable {
   private readonly root = Object.assign(document.createElement('div'), { className: 'dice', hidden: true }); private readonly says = Object.assign(document.createElement('p'), { className: 'says' }); private readonly line = document.createElement('p');
-  private readonly stakes = document.createElement('b'); private readonly less = document.createElement('button'); private readonly more = document.createElement('button'); private readonly picks: HTMLButtonElement[]; private readonly up = document.createElement('button');
+  private readonly stakes = document.createElement('b'); private readonly less = document.createElement('button'); private readonly more = document.createElement('button'); private readonly picks: HTMLButtonElement[]; private readonly up = document.createElement('button'); private readonly look = document.createElement('button');
   private stake = 10; private busy = false; private at = 2;
   private readonly game: Game;
-  constructor(private readonly spec: Spec, private readonly house: House, private readonly coins: () => number, private readonly did: { bet(r: Round): void; leaves(): void; turns(): void }) {
+  constructor(private readonly spec: Spec, private readonly house: House, private readonly coins: () => number, private readonly did: { bet(r: Round): void; leaves(): void; turns(): void; /** he owns something that lets him look at a die before he bets */ marked?(): boolean; /** he has looked */ looked?(): void }) {
     this.game = GAMES.get(spec.id)!; const button = (b: HTMLButtonElement, html: string, name: string, on: () => void): HTMLButtonElement => { b.type = 'button'; b.innerHTML = html; b.setAttribute('aria-label', name); b.onclick = on; return b; }, row = (c: string, ...all: HTMLElement[]): HTMLElement => { const d = Object.assign(document.createElement('div'), { className: c }); d.append(...all); return d; };
-    button(this.less, '<kbd>←</kbd>Less', 'Stake less', () => this.steps(-1)); button(this.more, '<kbd>→</kbd>More', 'Stake more', () => this.steps(1)); button(this.up, '<kbd>E</kbd>Get up', 'Get up', () => did.leaves());
+    button(this.less, '<kbd>←</kbd>Less', 'Stake less', () => this.steps(-1)); button(this.more, '<kbd>→</kbd>More', 'Stake more', () => this.steps(1)); button(this.up, '<kbd>E</kbd>Get up', 'Get up', () => did.leaves()); button(this.look, '<kbd>R</kbd>Look at one die', 'Look at one die', () => this.peeks());
     this.picks = spec.picks.map(([id, name, pays], i) => button(document.createElement('button'), `<kbd>${i + 1}</kbd>${name}<small>${pays}</small>`, `${name}, ${pays}`, () => this.bets(id))); this.says.setAttribute('role', 'status');
-    this.root.append(this.says, row('stake', this.less, this.stakes, this.more), row('picks', ...this.picks), row('foot', this.line, this.up)); document.body.append(this.root);
+    this.root.append(this.says, row('stake', this.less, this.stakes, this.more), row('picks', ...this.picks), row('foot', this.line, this.look, this.up)); document.body.append(this.root);
   }
   private get can(): number { return this.house.no() ? 0 : this.house.most(1); }
   private steps(by: number): void { const all = STAKES.filter((s) => s <= this.can), i = Math.max(0, all.filter((s) => s <= this.stake).length - 1); if (!all.length || this.busy) return; this.stake = all[Math.max(0, Math.min(all.length - 1, i + by))]!; this.did.turns(); this.shows(); }
+  private get sees(): boolean { return this.spec.id === 'dice' && !!this.did.marked?.() && this.house.looks; }
+  private peeks(): void { if (this.busy || !this.sees) return; const t = this.house.look(this.game) as readonly number[] | null; if (t) this.tell(`One of the three will show ${t[0]}.`); this.did.looked?.(); this.shows(); }
   private bets(pick: string): void {
     if (this.busy || this.house.no()) return; const r = this.house.bet(this.game, pick, this.stake); if (typeof r === 'string') { this.tell(why(r)); return; }
     this.busy = true; this.tell(this.spec.goes); this.did.bet({ pick, stake: this.stake, thrown: r.thrown as Round['thrown'], net: r.net }); this.shows();
@@ -50,14 +52,14 @@ export class DiceTable {
     // (while the cup is shaken the purse must not say how it ends)
     const most = this.can; if (!this.busy) { if (most >= LEAST) this.stake = Math.min(this.stake, STAKES.filter((s) => s <= most).at(-1) ?? LEAST); const no = this.house.no(); this.line.textContent = `You have ${this.coins()} coins.${no ? '' : ` Tonight you can lose ${this.loses()} more at most.`}`; if (no && this.says.className === 'says ') this.tell(why(no)); }
     this.stakes.textContent = `Stake ${this.stake}`; const off = this.busy || most < LEAST; this.less.disabled = off || this.stake <= STAKES[0]!; this.more.disabled = off || !STAKES.some((s) => s > this.stake && s <= most);
-    this.picks.forEach((b, i) => { b.disabled = off || this.stake > this.house.most(this.game.best(this.spec.picks[i]![0])); }); this.up.disabled = this.busy;
+    this.picks.forEach((b, i) => { b.disabled = off || this.stake > this.house.most(this.game.best(this.spec.picks[i]![0])); }); this.up.disabled = this.busy; this.look.hidden = !this.sees; this.look.disabled = this.busy;
   }
   private loses(): number { return this.house.left; }
   /** a key, by its place on the board. True: it was for the table */
   key(code: string): boolean {
     const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(code); if (i >= 0 && this.picks[i]) { this.picks[i]!.click(); return true; }
-    if (code === 'ArrowLeft' || code === 'KeyA') { this.less.click(); return true; } if (code === 'ArrowRight' || code === 'KeyD') { this.more.click(); return true; } if (code === 'KeyE') { this.up.click(); return true; } return false;
+    if (code === 'ArrowLeft' || code === 'KeyA') { this.less.click(); return true; } if (code === 'ArrowRight' || code === 'KeyD') { this.more.click(); return true; } if (code === 'KeyE') { this.up.click(); return true; } if (code === 'KeyR' && !this.look.hidden) { this.look.click(); return true; } return false;
   }
   /** a pad: to the next button (so many), or press it */
-  pad(by: number): void { const all = [this.less, this.more, ...this.picks, this.up]; if (!by) { all[this.at]!.click(); return; } this.at = (this.at + by + all.length) % all.length; all.forEach((b, i) => b.classList.toggle('on', i === this.at)); }
+  pad(by: number): void { const all = [this.less, this.more, ...this.picks, ...(this.look.hidden ? [] : [this.look]), this.up]; if (!by) { all[this.at]!.click(); return; } this.at = (this.at + by + all.length) % all.length; all.forEach((b, i) => b.classList.toggle('on', i === this.at)); }
 }

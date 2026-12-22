@@ -61,7 +61,7 @@ function runs(o: Zone, r: RaceAt, shows: (id: string, pins: readonly Mark[]) => 
     offer: { id: ID, at: start, reach: 2.2, word: COURSE.name, press: race },
     draw(dt) {
       hoops.draw(dt); look.draw(dt); const d = dash; if (!d) return; if (d.next !== shown) { shown = d.next; hoops.show(d.next); const by = d.over ? null : r.by[d.next] ?? null; leads(r, by); look.next(by); marks(); }
-      const cap = press('grapple', o.input.device === 'touch' ? 'touch' : o.input.device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' '); clock.draw(d, miss > 0 ? `Missed a hoop: +${MISS} s` : null, `Hook up to the green lantern: ${cap}`);
+      const { device } = o.input, by = device === 'touch' ? 'Press the hook button to reach the green lantern' : `Hook up to the green lantern: ${press('grapple', device === 'gamepad' ? 'gamepad' : 'desktop', settings.keys).caps.join(' ')}`; clock.draw(d, miss > 0 ? `Missed a hoop: +${MISS} s` : null, by);
     },
     end() { hoops.stop(); clock.stop(); leads(r, null); dropLook(look.group); },
   };
