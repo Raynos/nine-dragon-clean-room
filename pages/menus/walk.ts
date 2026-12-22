@@ -94,9 +94,13 @@ export async function walk(b: Bench): Promise<void> {
       await go('Settings', 'settings'); await d.back(); at('pause');
       await d.back(); check('back goes on with the game', !b.now());
       await d.pause(); await d.to('Go on'); await d.press(); check('so does "Go on"', !b.now());
+      await d.pause(); await go('Difficulty', 'ease'); await d.to('Fights'); await d.more(); await d.back(); at('pause');
+      check('the level is changed in the pause', named('Difficulty').textContent!.includes('Hard'));
+      await d.back();
       await d.pause(); await d.to('Save and leave'); await d.press(); at('title');
-      await go('Saves', 'saves'); await d.to('Place 2'); await d.press(); check('a new hero begins', !b.now());
-      await d.pause(); await d.to('Save and leave'); await d.press(); at('title');
+      await go('Saves', 'saves'); await go('Place 1', 'save'); check('and kept with that hero', root().textContent!.includes('Hard')); await d.back(); at('saves');
+      await go('Place 2', 'new'); check('a new one is on Normal', root().querySelector('[aria-pressed=true]')!.textContent === 'Normal'); await d.to('Begin'); await d.press(); check('a new hero begins', !b.now());
+      await d.pause(); check('with a level of his own', named('Difficulty').textContent!.includes('Normal')); await d.to('Save and leave'); await d.press(); at('title');
       await go('Saves', 'saves'); await go('Place 2', 'save'); await d.to('Forget this hero'); await d.press(300); check('a short press forgets nobody', !root().textContent!.includes('empty'));
       await d.press(1700); check('held, he is forgotten', root().textContent!.includes('empty')); await d.back(); await d.back(); at('title');
     } catch (error) { check((error as Error).message, false); }

@@ -5,6 +5,7 @@ import type { Kept } from '../../zone/saves';
 import type { Visit } from '../../zone/visit';
 import { howLong } from '../slots';
 import type { Page, Row } from '../data';
+import { easePage, NAMES } from './ease';
 import { gearPage } from './gear';
 import { lessons } from './lessons';
 import { logPage } from './log';
@@ -35,6 +36,7 @@ export const pause = (o: PauseDoes): Page => {
         { go: 'Gear', open: () => gearPage(visit.gear, me.level) },
         { go: 'Lessons', open: () => lessons(visit.quests) },
         { go: 'Scenes seen', open: () => scenesPage(seen.scenes, o.watch) },
+        { go: 'Difficulty', note: NAMES[visit.ease], open: () => easePage(() => visit.ease, (id) => { visit.ease = id; }) },
         { go: 'Settings', open: settingsPage },
         { act: bad ? 'Leave' : 'Save and leave', do: o.leave },
         { text: `Level ${me.level} · ${me.coins} coins · ${howLong(me.played)}`, quiet: true },

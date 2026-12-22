@@ -7,6 +7,7 @@ import { Menu } from '../../src/menu/menu';
 import { pause } from '../../src/menu/pages/pause';
 import { title } from '../../src/menu/pages/title';
 import { playing } from '../../src/menu/slots';
+import type { EaseId } from '../../src/combat/ease';
 import { browser, type Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
 import { sample } from './sample';
@@ -29,10 +30,11 @@ function toTitle(): void {
   $('game').hidden = true;
   menu = new Menu(title({ shelf, play }), { look: 'title' });
 }
-function play(slot: string): void {
+function play(slot: string, ease?: EaseId): void {
   shut();
   visit = new Visit(new City(shelf), shelf, slot);
   if (visit.file.isNew) visit.quests.start('m1');
+  if (ease) visit.ease = ease;
   playing(shelf, slot);
   visit.keep();
   $('place').style.backgroundImage = `url(${street})`;

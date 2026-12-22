@@ -8,7 +8,12 @@ import { pause } from '../../src/menu/pages/pause';
 import { scenesPage } from '../../src/menu/pages/scenes';
 import { title } from '../../src/menu/pages/title';
 import { isLive, type Page, type Row } from '../../src/menu/data';
+import { EASE, type EaseId } from '../../src/combat/ease';
+import { SAYS } from '../../src/menu/pages/ease';
+import { holdEase } from '../../src/zone/ease';
+import easePart from '../../src/zone/parts/ease';
 import { forget, lastSlot, peek, playing, slots } from '../../src/menu/slots';
+import { Director } from '../../src/foes/director';
 import { newGear } from '../../src/game/items';
 import type { Shelf } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
@@ -65,6 +70,46 @@ describe('three saves', () => {
     expect(peek(s, '2').empty).toBe(true);
     expect(peek(s, '1').level).toBe(4);
     expect(lastSlot(s)?.slot).toBe('1');
+  });
+});
+
+describe('easy, normal, hard', () => {
+  const open = (p: Page, name: string): Page => { const r = p.rows().find((x) => 'go' in x && x.go === name); if (!r || !('go' in r)) throw new Error(`no "${name}"`); return r.open(); };
+  const choose = (p: Page, id: EaseId): void => { const r = p.rows().find((x) => 'pick' in x); if (!r || !('pick' in r)) throw new Error('no choice'); r.set(id); };
+  const paused = (visit: Visit): Page => pause({ visit, resume: () => {}, leave: () => {}, watch: () => {}, kept: () => 'kept' });
+  it('is chosen before a new game, and is Normal for whoever just goes on', () => {
+    const began: [string, EaseId | undefined][] = [], begin = (p: Page): void => { const r = p.rows().find((x) => 'act' in x && x.act === 'Begin'); if (r && 'act' in r) r.do(); };
+    const page = open(title({ shelf: shelf(), play: (slot, ease) => { began.push([slot, ease]); } }), 'New game');
+    begin(page); choose(page, 'hard'); begin(page);
+    expect(began).toEqual([['1', 'normal'], ['1', 'hard']]);
+    const first = page.rows().filter(isLive).find((r) => 'main' in r && r.main);
+    expect(first && 'act' in first ? first.act : null).toBe('Begin');
+  });
+  it('is kept with each of the three heroes, and changing one leaves the others', () => {
+    const s = shelf(), city = new City(s);
+    for (const [slot, id] of [['1', 'easy'], ['2', 'normal'], ['3', 'hard']] as const) { const v = new Visit(city, s, slot); v.ease = id; v.keep(); }
+    expect(slots(s).map((x) => x.ease)).toEqual(['easy', 'normal', 'hard']);
+    const again = new Visit(new City(s), s, '1'); choose(open(paused(again), 'Difficulty'), 'hard'); again.keep();
+    expect(slots(s).map((x) => x.ease)).toEqual(['hard', 'normal', 'hard']);
+  });
+  it('is Normal in a save from before there was a choice, or one that says nonsense', () => {
+    for (const raw of [undefined, {}, { level: 'nightmare' }, { level: 'toString' }, { level: 3 }]) expect(easePart.read(raw).level).toBe('normal');
+  });
+  it('changes the fight he is in, at once', () => {
+    const s = shelf(), visit = new Visit(new City(s), s), fight = { ease: EASE.normal }, loose = { ease: EASE.normal };
+    visit.ease = 'easy'; holdEase(fight, visit); expect(fight.ease).toBe(EASE.easy);
+    choose(open(paused(visit), 'Difficulty'), 'hard'); expect(fight.ease).toBe(EASE.hard);
+    // (the broken one: a fight nobody tied to him never hears of it)
+    expect(loose.ease).toBe(EASE.normal);
+  });
+  it('says what each one changes, and says it true', () => {
+    for (const id of ['easy', 'normal', 'hard'] as const) expect(SAYS[id].match(/[.!?]/g), id).toHaveLength(1);
+    // (the sentences name these: when the numbers move, the words have to)
+    expect([1, 3, 4, 20].map((l) => Director.slots(EASE.easy.pace(l)))).toEqual([1, 1, 1, 1]);
+    expect([1, 3, 4, 20].map((l) => Director.slots(EASE.normal.pace(l)))).toEqual([1, 1, 2, 2]);
+    expect([1, 3, 4, 20].map((l) => Director.slots(EASE.hard.pace(l)))).toEqual([2, 2, 2, 2]);
+    expect([EASE.easy.unseen, EASE.hard.unseen, EASE.easy.saves]).toEqual(['never', 'strikes', true]);
+    expect(EASE.easy.warns > 1 && EASE.easy.hurts < 1 && EASE.hard.warns < 1 && EASE.hard.hurts > 1).toBe(true);
   });
 });
 

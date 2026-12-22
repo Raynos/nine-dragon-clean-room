@@ -7,8 +7,10 @@ import { Clock, whereabouts, type Round } from './clock';
 import { Earner } from './earn';
 import { Counter, Looked } from './counter';
 import type { Facts, World } from './goals';
+import type { EaseId } from '../combat/ease';
 import campsPart from './parts/camps';
 import counterPart from './parts/counter';
+import easePart from './parts/ease';
 import gearPart from './parts/gear';
 import hourPart from './parts/hour';
 import lookedPart from './parts/looked';
@@ -94,6 +96,11 @@ export class Visit {
   /** the hour he sees: his mission's, or the city's */
   get hour(): number { return this.file.mine.get(hourPart).held ?? this.city.clock.hour(); }
   holdHour(hour: number | null): void { this.file.mine.get(hourPart).held = hour; }
+  /** how hard the fights are for this hero. A fight he is in hears of it at once (ease.ts) */
+  get ease(): EaseId { return this.file.hero.get(easePart).level; }
+  set ease(id: EaseId) { this.file.hero.get(easePart).level = id; for (const f of this.easeEars) f(id); }
+  private readonly easeEars: ((id: EaseId) => void)[] = [];
+  onEase(f: (id: EaseId) => void): void { this.easeEars.push(f); }
   /** he had a hand in beating it: the city's camp is empty, and his own street is changed for good */
   beatCamp(id: string): void { this.city.beat(id); if (!this.won.camps.includes(id)) this.won.camps.push(id); }
   private readonly headEars: ((id: string) => void)[] = [];
