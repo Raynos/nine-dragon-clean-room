@@ -83,6 +83,8 @@ export class Foe {
   maskCracked = false;
   /** A chapter scene can stand in for a yielded fighter while it plays. */
   staged = false;
+  /** Nobody can see it just now, him neither: no name over it, no dot on the map. What it does he has to find out otherwise. */
+  hidden = false;
   private mirrored = false;
   readonly cap: Capsule;
 

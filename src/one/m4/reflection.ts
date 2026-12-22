@@ -1,20 +1,22 @@
 // Madam Rain in the water: the same body, in a light coat of its own, seen in the mirror and nowhere else. The hall is too dark to light her, and
-// the water throws back little of what one looks down on, so this coat shines by itself: pale all over, and red on the side the noodle sign is on.
+// the water throws back little of what one looks down on, so this coat shines by itself, at its hems and folds: teal on one side of her, and on the other the pink of a sign.
 import * as THREE from 'three/webgpu';
-import { Fn, abs, cameraPosition, clamp, dot, float, max, mix, normalize, positionWorld, normalWorldGeometry, smoothstep, uniform, vec3 } from '../../look/tsl';
+import { Fn, abs, cameraPosition, clamp, dot, float, mix, normalize, positionWorld, normalWorldGeometry, pow, sin, smoothstep, uniform, vec3 } from '../../look/tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 /** how bright she is in the water: with the lamps on, and when they are out */
-export const SHINES = { lit: 4.6, dark: 0.7 } as const;
+export const SHINES = { lit: 3.4, dark: 0.9 } as const;
 export class Reflection {
   /** how bright */ readonly much = uniform(SHINES.lit); private readonly own: { m: THREE.Mesh; coat: THREE.Mesh }[] = [];
-  constructor(body: THREE.Object3D, sign: { x: number; y: number; z: number }) {
+  constructor(body: THREE.Object3D) {
     const much = this.much as N, colour = Fn(() => {
-      const n: N = normalize(normalWorldGeometry), v: N = normalize((cameraPosition as N).sub(positionWorld)), to: N = normalize(vec3(sign.x, sign.y, sign.z).sub(positionWorld)), edge: N = float(1).sub(clamp(abs(dot(n, v)), 0, 1)), red: N = max(dot(n, to), 0).mul(mix(float(0.35), float(1.4), edge));
-      // (hat, face, coat, and the dark legs under its hem: by height, for she stands on the water at 0. In moving water a body all of one light is a flame)
-      const y: N = positionWorld.y, coat: N = smoothstep(0.4, 0.5, y), face: N = smoothstep(1.4, 1.46, y).mul(smoothstep(1.64, 1.58, y)), pale: N = mix(vec3(0.62, 0.74, 0.8), vec3(0.3, 0.17, 0.11), face).mul(mix(float(0.12), float(1), coat));
-      return pale.mul(mix(float(0.42), float(1), edge)).add(vec3(1.5, 0.16, 0.07).mul(red).mul(mix(float(0.3), float(1), coat))).mul(much);
+      const n: N = normalize(normalWorldGeometry), v: N = normalize((cameraPosition as N).sub(positionWorld)), edge: N = float(1).sub(clamp(abs(dot(n, v)), 0, 1)), y: N = positionWorld.y;
+      // (as in picture 11: a dark woman in a clear coat, whose folds and hems catch the light, teal on the one side of her and the sign's pink on the other. A body all of one light is a flame in moving water)
+      const beside: N = dot(n, normalize(vec3(v.z, 0, v.x.negate()))), sign: N = mix(vec3(0.05, 0.95, 0.85), vec3(1.5, 0.16, 0.42), smoothstep(-0.35, 0.35, beside));
+      const coat: N = smoothstep(0.4, 0.5, y).mul(smoothstep(1.5, 1.44, y)), hat: N = smoothstep(1.6, 1.64, y), face: N = smoothstep(1.4, 1.46, y).mul(smoothstep(1.66, 1.6, y)), fold: N = pow(abs(sin(n.x.mul(9).add(n.z.mul(7)).add(y.mul(2.2)))), 6);
+      const rim: N = pow(edge, 3.4).mul(2.6).add(fold.mul(0.22)).mul(coat.add(hat.mul(1.2)).add(0.12));
+      return sign.mul(rim).add(vec3(0.06, 0.085, 0.1).mul(coat.add(hat))).add(vec3(1.1, 0.72, 0.54).mul(face).mul(float(1).sub(edge.mul(0.6)))).mul(much);
     })();
     // (her skirts are cloth, and hang where their own material puts them)
     const dress = (of: THREE.Material | THREE.Material[]): THREE.Material => { const m = new THREE.MeshBasicNodeMaterial(), place = (of as N).positionNode; m.name = 'her reflection'; m.fog = false; m.side = THREE.DoubleSide; (m as N).colorNode = colour; if (place) (m as N).positionNode = place; return m; };

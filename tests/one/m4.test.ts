@@ -6,29 +6,33 @@ import { M } from '../../src/metrics';
 import { M4, mission, type M4Beat } from '../../src/one/m4';
 import { BRIDGES, DEEP, WARD } from '../../src/one/m4/ward';
 import { Run } from '../../src/one/run';
+import { Haul, type HaulEvent } from '../../src/zone/haul';
 import storyPart from '../../src/zone/parts/story';
 import { City, Visit } from '../../src/zone/visit';
 import { Bare, rains } from './m4-bare';
 import { masher, ordinary, player, type Plays } from './m4-player';
 
 const DT = M.tick;
-interface Story { log: { beat: string; t: number; lost: number }[]; over: boolean; games: Map<string, Bare>; visit: Visit; stuck: string | null }
+interface Story { log: { beat: string; t: number; lost: number }[]; over: boolean; games: Map<string, Bare>; visit: Visit; stuck: string | null; /** what his fights brought him: in which beat, and what */ haul: { beat: string; e: HaulEvent }[] }
 async function story(o: { late?: 'yes' | 'go-in'; stair?: 'kept' | 'lost'; at?: M4Beat; most?: number } = {}): Promise<Story> {
   const visit = new Visit(new City(null), null), games = new Map<string, Bare>(), log: Story['log'] = [], hands = player(o); visit.file.mine.get(storyPart).over.push(...['m1', 'm2', 'm3'].map((id) => ({ id, how: 'done' as const })));
-  let playing: Plays | null = null, game: Bare | null = null;
+  let playing: Plays | null = null, game: Bare | null = null; const got: Story['haul'] = [], haul = new Haul(visit, visit.quests.book.get('m4')!);
   const run = new Run<Bare>('m4', mission.beats, { visit, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, async () => { const g = await Bare.open(id); games.set(id, g); return g; }])),
     starts: Object.fromEntries(M4.map((b) => [b.id, async (c) => { game = c.place; if (c.fresh) game.clean(); if (o.late) game.told.set('late', o.late); const p = await mission.starts[b.id]({ ...c, game } as unknown as Cue); playing = p as unknown as Plays; const tick = p.tick.bind(p), g = game; return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && g.lost ? 'lost' as const : is; } }); }])) });
   run.on((e) => { if (e.type === 'broken') throw e.error; if (e.type === 'beat') log.push({ beat: e.id, t: 0, lost: 0 }); if (e.type === 'lost') log.at(-1)!.lost++; });
-  run.begin(o.at); let stuck: string | null = null; for (let i = 0; !run.over && i < (o.most ?? 900) / DT; i++) {
-    if (run.phase === 'opens') { await new Promise((r) => setTimeout(r)); continue; } const p = run.phase === 'on' ? playing : null; if (p && game) hands(run.beat.id as M4Beat, game, p, i * DT); (game as Bare | null)?.tick(p as unknown as Playing); run.tick(DT); const now = log.at(-1); if (now) { now.t += DT; if (now.t > 240) { const h = game!.hero.pos; stuck = `${now.beat} at ${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`; break; } }
+  haul.on((e) => got.push({ beat: run.beat.id, e })); run.begin(o.at); let stuck: string | null = null; for (let i = 0; !run.over && i < (o.most ?? 900) / DT; i++) {
+    if (run.phase === 'opens') { await new Promise((r) => setTimeout(r)); continue; } const p = run.phase === 'on' ? playing : null; if (p && game) hands(run.beat.id as M4Beat, game, p, i * DT); (game as Bare | null)?.tick(p as unknown as Playing); if (game) { haul.joins((game as Bare).fight); haul.tick(DT, (p as unknown as Playing | null)?.hands === 'none'); } run.tick(DT); const now = log.at(-1); if (now) { now.t += DT; if (now.t > 240) { const h = game!.hero.pos; stuck = `${now.beat} at ${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`; break; } }
   }
-  return { log, over: run.over, games, visit, stuck };
+  return { log, over: run.over, games, visit, stuck, haul: got };
 }
 describe('The Show', () => {
   it('can be played from its first beat to its last, in order, and the next mission is open', async () => {
     const s = await story({ late: 'go-in', stair: 'kept' }); console.log(s.log.map((l) => `${l.beat} ${l.t.toFixed(0)} s${l.lost ? ` (lost ${l.lost})` : ''}`).join(', ')); expect(s.stuck).toBeNull(); expect(s.over).toBe(true);
     expect([...new Set(s.log.map((l) => l.beat))]).toEqual(M4.map((b) => b.id)); expect(s.visit.quests.done('m4')).toBe(true); expect(s.games.get('door')!.cues).toEqual(expect.arrayContaining(['kang-clicked', 'ho-at-the-door', 'squad-leaves', 'doors-open', 'eighty-seven']));
     expect(s.games.get('roofs')!.told.get('stair')).toBe('kept');
+    // (everybody he beats pays, Madam Rain too, who only gives up; and the end pays the rest of a level)
+    const men = (beat: string): number => s.haul.filter((x) => x.beat === beat && x.e.type === 'paid').length; console.log(s.haul.filter((x) => x.e.type !== 'took').map(({ beat, e }) => `${beat} ${e.type}${'foe' in e ? ` ${e.foe}` : ''}${'xp' in e ? ` ${e.xp}` : ''}`).join(', '));
+    expect([men('queue'), men('rain'), men('squad'), men('backstage')]).toEqual([4, 1, 1, 6]); expect(s.haul.filter((x) => x.e.type === 'end')).toHaveLength(1); expect(s.visit.earner.person.level).toBe(5);
   }, 300_000);
   it('goes on as well for whoever fights on the stair, and lets the late man wait', async () => {
     const s = await story({ late: 'yes', stair: 'lost' }); console.log(s.log.map((l) => `${l.beat} ${l.t.toFixed(0)} s${l.lost ? ` (lost ${l.lost})` : ''}`).join(', ')); expect(s.stuck).toBeNull(); expect(s.over).toBe(true); expect(s.games.get('roofs')!.told.get('stair')).toBe('lost');

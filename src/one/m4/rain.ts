@@ -52,7 +52,7 @@ export class HallWater implements Extra {
   draw(dt: number): void {
     const { game } = this; if (!this.view) {
       const air = (game.light as unknown as Lit).air, mirror = air?.mirror; this.view = new WaterView(game.scene, { flood: this.flood, rings: this.rings, hero: game.hero, water: mirror ? (own) => {
-        const about: N = this.still, swell: N = mix(mix(float(0.01), float(0.1), about.z), float(0.1), smoothstep(1.4, 3.6, length(positionWorld.xz.sub(about.xy)))), fell = (p: N): N => drips(p, mirror.time), m = mirror.water(air!.light.grids, (p) => p.x.mul(0), swell, (p: N) => own(p).add(vec3(fell(p).xy, 0))); m.colorNode = m.colorNode.add(vec3(...DROP).mul(fell(positionWorld).z)); return m;
+        const about: N = this.still, swell: N = mix(mix(float(0.01), float(0.045), about.z), float(0.1), smoothstep(1.4, 3.6, length(positionWorld.xz.sub(about.xy)))), fell = (p: N): N => drips(p, mirror.time), m = mirror.water(air!.light.grids, (p) => p.x.mul(0), swell, (p: N) => own(p).add(vec3(fell(p).xy, 0))); m.colorNode = m.colorNode.add(vec3(...DROP).mul(fell(positionWorld).z)); return m;
       } : null });
       for (const m of this.view.meshes) (game.light as unknown as Lit).wet?.(m.material);
     }
@@ -141,7 +141,7 @@ export const rain: Beat = (c) => {
   // one lamp that stands for all of them: too far off for him to light it again
   const lamp = { at: { x: 90, y: 0, z: 0 }, r: 200, lit: true }; ears.field.lamps = [lamp]; fight.moves = moves;
   const lamps = (on: boolean): void => { lamp.lit = on; if (on) game.light.back(); else game.light.blackout(); game.sound(on ? 'blackout_up' : 'blackout_down'); };
-  let mind: Rain | null = null, told = false, heardOnce = false, over = 0;
+  let mind: Rain | null = null, told = false, heardOnce = false, over = 0, beside = false;
   const kind = { ...OWN.baton, id: 'madam-rain', name: 'Madam Rain', zh: '雨夫人', elite: true, hp: 14, poise: 60, speed: 4.4, keep: 1.6, guard: undefined, slips: undefined, rare: undefined,
     attacks: [cut({}), cut({ id: 'long', name: 'The long cut', from: [0, 2.7], wind: 1, recover: 1, mul: 1, reach: 2.9, arc: 80 })].map((a) => Object.defineProperty(a, 'unseen', { get: () => (mind?.stage ?? 0) > 0, enumerable: true })),
     mind: (f: Foe, b: Grip) => { const m: Rain = new Rain(f, b, { lamps, stage: (n) => { reached.set(game, n); }, listened: () => { if (!told) { told = true; game.cue('she-hears-him-listen'); } } }); mind = m; return m; } } as unknown as OwnKind;
@@ -151,25 +151,25 @@ export const rain: Beat = (c) => {
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
   const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
   // (above the water there is nothing of her, and in it a light shape with the sign's red on its side. Where there is no mirror, she is seen a little)
-  const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group, HALL.sign); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
+  const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
   // (her finished head brings meshes of its own, and those have to be in the water too, and not above it)
   if (typeof document !== 'undefined') void headed(body.body, 'madam-rain', true).then(() => { coat?.stop(); coat = null; shown = null; });
   game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); v.set(foe.pos.x, foe.pos.z, stir); } });
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
-      ears.tick(); if (fight.fighter.down) return 'lost';
+      ears.tick(); foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
       if (!mind?.beaten) { // (never without her: she can lose her way, but not leave)
         if (foe.pos.y < -1 || !foe.alive) { mind?.ends(); } return 'on';
       }
       return (over += dt) > 2.4 ? 'done' : 'on';
     },
-    draw(dt) { draws(dt); },
-    // (from a little lower and farther back: half of the picture is water, and she is to be found in it)
-    shot: { boom: 1.35, tilt: 0.1, rise: -0.15 },
+    draw(dt) { draws(dt); beside = true; game.cam.shot.side = 1.5 * Math.min(1, game.camera.aspect / 1.6); },
+    // (from a little lower and farther back: half of the picture is water, and she is to be found in it; and well to one side of him, or he stands before it)
+    shot: { boom: 1.3, tilt: 0.1, rise: -0.15 },
     get prompt() { return !mind || mind.beaten || mind.stage === 0 || heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null; },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `${mind.listens} of ${RAIN.listens}` : null; },
     offer: { press: 'parry', text: 'Watch the rings' },
-    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); },
+    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); if (beside) game.cam.shot.side = 0; },
   };
   Object.assign(playing, { rain: () => mind }); return playing;
 };
