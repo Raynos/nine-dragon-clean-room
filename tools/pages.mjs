@@ -26,7 +26,7 @@ async function serve() {
   let last = Date.now(); const own = { name: 'shared', configureServer(server) { server.middlewares.use((ask, say, next) => { if (ask.url === '/__shared') return say.end(ROOT); last = Date.now(); next(); }); } };
   const server = await createServer(mergeConfig((await loadConfigFromFile(env, join(ROOT, 'vite.pages.config.ts'))).config, {
     configFile: false, plugins: [own], cacheDir: join(ROOT, '.vite/shared'),
-    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: { ignored: ['**/docs/**', '**/tests/**', '**/dist*/**', '**/.vite/**', '**/project/**'] } },
+    server: { port: PORT, strictPort: true, host: 'localhost', hmr: false, watch: { ignored: ['**/docs/**', '**/tests/**', '**/dist/**', '**/dist-site/**', '**/dist-next/**', '**/.vite/**', '**/project/**'] } },
   }));
   await server.listen(); setInterval(() => { if (Date.now() - last > IDLE) void server.close().then(() => process.exit(0)); }, 5000);
 }
