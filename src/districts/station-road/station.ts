@@ -70,10 +70,13 @@ function ends(s: Shape): void {
   });
 }
 
+const BACK: Hole = [-1.2, 0, 1.2, 2.4];
 /** the hall behind the doorway: tiles, columns, a lit back wall and lamps on long rods. x to the south, z towards the road from its back wall */
 function inside(s: Shape): void {
   const W = 6.6, D = 6.1, H = 6.9; s.quad([-W, .012, D], [W, .012, D], [W, .012, 0], [-W, .012, 0], FLOOR); s.quad([-W, H, 0], [W, H, 0], [W, H, D], [-W, H, D], CEILING);
-  const holes: Hole[] = [-4.4, 0, 4.4].map((x): Hole => [x - 1.3, 3, x + 1.3, 5.9]); wallWith(s, [-W, 0, W, H], holes, CREAM, .3); for (const [i, h] of holes.entries()) window(s, { at: [h[0], h[1]], wide: 2.6, tall: 2.9, lit: 1.1, room: i, panes: 5, tint: GREEN }); s.box([-W, 0, 0], [W, 1.35, .05], TILE, { skip: 'xXyz' }); s.box([-W, 1.35, 0], [W, 1.43, .08], CAST, { bevel: .01 });
+  const holes: Hole[] = [-4.4, 0, 4.4].map((x): Hole => [x - 1.3, 3, x + 1.3, 5.9]); wallWith(s, [-W, 0, W, H], [...holes, BACK], CREAM, .3); for (const [i, h] of holes.entries()) window(s, { at: [h[0], h[1]], wide: 2.6, tall: 2.9, lit: 1.1, room: i, panes: 5, tint: GREEN }); for (const [a, b] of [[-W, BACK[0]], [BACK[2], W]] as const) { s.box([a, 0, 0], [b, 1.35, .05], TILE, { skip: 'xXyz' }); s.box([a, 1.35, 0], [b, 1.43, .08], CAST, { bevel: .01 }); }
+  // the back door, to the porters' stair that goes up to the platform
+  for (const x of [BACK[0], BACK[2]]) s.box([x - .07, 0, -.32], [x + .07, BACK[3], .1], RED_WOOD, { bevel: .012 }); s.box([BACK[0] - .07, BACK[3], -.32], [BACK[2] + .07, BACK[3] + .14, .1], RED_WOOD, { bevel: .012 }); s.lamp({ at: [0, 2.9, -1.2], colour: [1, .76, .46], power: 26, reach: 7, kind: 'lamp' });
   for (const a of [-1, 1]) s.at([a * W, 0, D / 2], -a * 90, () => { s.quad([-D / 2, 0, 0], [D / 2, 0, 0], [D / 2, H, 0], [-D / 2, H, 0], CREAM); s.box([-D / 2, 0, 0], [D / 2, 1.35, .05], TILE, { skip: 'xXyz' }); });
   for (const x of [-3.31, 0, 3.31]) { s.box([x - .5, 0, 2.7], [x + .5, .3, 3.7], GRANITE, { bevel: .03 }); s.box([x - .45, .3, 2.8], [x + .45, H - .5, 3.6], TILE, { bevel: .05 }); s.box([x - .55, H - .55, 2.65], [x + .55, H, 3.75], CAST, { bevel: .04 }); } s.box([-W, H - .4, 2.6], [W, H, 3.8], CAST, { skip: 'xXY' });
   for (const x of [-4.6, 1.65, 4.6]) { s.tube([[x, H, 4.8], [x, 4.4, 4.8]], .014, BLACK, 4); turned(s, [x, 4.1, 4.8], [[.3, 0], [.31, .012], [.22, .1], [.07, .2], [.04, .3], [0, .31]], IRON, 14); turned(s, [x, 4.07, 4.8], [[0, 0], [.05, .02], [.05, .1], [.02, .15]], BULB, 8); s.lamp({ at: [x, 3.9, 4.8], colour: [1, .8, .52], power: 34, reach: 7, kind: 'lamp' }); }
@@ -92,17 +95,36 @@ export function station(s: Shape): void {
   s.box([190.3, 282.8, 5], [191.2, 284.4, 18.3], CAST, { bevel: .04 }); s.box([191.15, 282.8, 5], [196.25, 284.4, 5.9], CAST, { bevel: .04 }); s.box([190.3, 279.1, 18.3], [196.3, 284.4, 18.8], CREAM); s.box([196.3, 279.1, 5], [196.8, 284.4, 18.8], CREAM); s.box([190.2, 277.9, 5], [196.8, 279.1, 18.8], CAST, { bevel: .04 }); s.box([190.2, 284.4, 5], [196.8, 285.4, 18.8], CAST, { bevel: .04 });
   for (const z of [7.6, 12.1, 16.4]) s.lamp({ at: [193, 281.8, z], colour: [1, .78, .5], power: 30, reach: 8, kind: 'lamp' });
 }
-/** The portal that carries the line in front of the hall, two piers and a beam (the city's 242 to 246), and the steps up to the hall: the same boxes, in stained concrete with a granite foot, clamps, pipes, a ladder and a lamp on each pier */
+/** The railway's portals 7, before the hall, and 6, in the drop beyond the railing: two piers and a girder each, the city's own boxes. Stained concrete cast in lifts, bands of
+ *  rusty iron with their bolts, streaks of rust under them; and the steps up to the hall. A number in enamel is on every pier (signs.ts) */
 const PORTAL = { x: 186, z: [6.9, -8.3], foot: 3.23, half: 1.665, low: 252, top: 269.4 } as const;
+const CONCRETE: Paint = { scan: 'concrete-cast', tint: [.62, .6, .56], wet: .9, grime: 1 }, MASONRY: Paint = { scan: 'paving-blocks', tint: [.8, .74, .66], wet: .8, grime: 1 }, RUST: Paint = { scan: 'metal-flaking', tint: [.95, .5, .32], wet: .7, grime: 1 }, STREAK: Paint = { scan: 'concrete-stained', tint: [.5, .27, .15], wet: .8, grime: 1 };
+/** one pier from `low` to `top`: seams every 1.45 m, a band every 5.8 m */
+function shaft(s: Shape, x: number, z: number, half: number, low: number, top: number): void {
+  s.box([x - half, low, z - half], [x + half, top, z + half], CONCRETE, { bevel: .12, skip: 'yY' }); const r = dice(Math.round(x * 7 + z * 13));
+  for (const turn of [0, 90, 180, 270]) s.at([x, low, z], turn, () => {
+    const w = half - .13; for (let y = 1.45; y < top - low - .5; y += 1.45) s.box([-w, y - .02, half - .01], [w, y + .02, half + .012], CAST, { skip: 'z' });
+    for (let y = 4.6; y < top - low - 1; y += 5.8) {
+      s.box([-half - .05, y, half - .05], [half + .05, y + .26, half + .05], RUST, { bevel: .015, skip: 'z' }); for (let i = 0; i < 8; i++) s.box([-w + i * w * 2 / 7 - .035, y + .095, half + .05], [-w + i * w * 2 / 7 + .035, y + .165, half + .085], IRON, { skip: 'z' });
+      for (let i = 0; i < 4; i++) { const a = -w + r() * w * 1.8, b = .05 + r() * .14, l = .5 + r() * 1.6; s.quad([a + b * .3, y - l, half + .006], [a + b * .7, y - l, half + .006], [a + b, y, half + .006], [a, y, half + .006], STREAK); }
+    }
+  });
+}
+/** a riveted girder along z */
+function girder(s: Shape, x: number, half: number, y0: number, y1: number, z0: number, z1: number): void {
+  s.box([x - half, y0, z0], [x + half, y1, z1], RUST, { bevel: .03 }); for (const e of [-1, 1]) { s.box([x + e * half - .09, y0 - .03, z0], [x + e * half + .09, y0 + .13, z1], RUST, { bevel: .02 }); s.box([x + e * half - .09, y1 - .13, z0], [x + e * half + .09, y1 + .02, z1], RUST, { bevel: .02 }); for (let z = z0 + .2; z < z1; z += 1.5) s.box([x + e * (half + .04) - .04, y0 + .1, z - .05], [x + e * (half + .04) + .04, y1 - .1, z + .05], RUST, { skip: 'yY' }); }
+}
 export function portal(s: Shape): void {
-  const { x, foot: F, half: H, low, top } = PORTAL, CONCRETE: Paint = { scan: 'concrete-cast', tint: [.62, .6, .56], wet: .9, grime: 1 }, MASONRY: Paint = { scan: 'paving-blocks', tint: [.8, .74, .66], wet: .8, grime: 1 };
+  const { x, foot: F, half: H, low, top } = PORTAL;
   for (const z of PORTAL.z) {
     s.box([x - F, 249.4, z - F], [x + F, low - .3, z + F], MASONRY, { bevel: .05 }); s.box([x - F - .08, low - .3, z - F - .08], [x + F + .08, low, z + F + .08], CAST, { bevel: .05 });
-    s.box([x - H, low, z - H], [x + H, top, z + H], CONCRETE, { bevel: .12, skip: 'yY' }); s.box([x - H - .22, low, z - H - .22], [x + H + .22, low + .9, z + H + .22], CAST, { bevel: .08 }); for (const y of [257.6, 263.4]) s.box([x - H - .05, y, z - H - .05], [x + H + .05, y + .22, z + H + .05], IRON, { bevel: .02 }); s.box([x - H - .2, top - .9, z - H - .2], [x + H + .2, top, z + H + .2], CAST, { bevel: .08 });
+    shaft(s, x, z, H, low, top); s.box([x - H - .22, low, z - H - .22], [x + H + .22, low + .9, z + H + .22], CAST, { bevel: .08 }); s.box([x - H - .2, top - .9, z - H - .2], [x + H + .2, top, z + H + .2], CAST, { bevel: .08 });
     // the side to the road: pipes, a caged ladder from the footing up, a lamp on a bracket
     s.at([x - H - .02, low, z], -90, () => { s.at([1.15, 0, 0], 0, () => pipes(s, { from: .9, to: top - low - 1, count: 3, radius: .06 })); for (const a of [-1.2, -.78]) s.box([a - .02, .2, .16], [a + .02, 16, .2], IRON); for (let y = .5; y < 16; y += .34) s.tube([[-1.2, y, .18], [-.78, y, .18]], .012, IRON, 4); for (let y = 2; y < 16; y += 3) for (const a of [-1.2, -.78]) s.box([a - .015, y, 0], [a + .015, y + .04, .18], IRON); s.tube([[.1, 4.4, 0], [.1, 4.9, .35], [.1, 4.9, .85], [.1, 4.62, .95]], .028, IRON, 6, true); turned(s, [.1, 4.3, .95], [[.3, 0], [.31, .012], [.22, .1], [.07, .2], [.04, .3], [0, .31]], IRON, 14); turned(s, [.1, 4.27, .95], [[0, 0], [.05, .02], [.05, .1], [.02, .15]], BULB, 8); s.lamp({ at: [.1, 4.1, .95], colour: [1, .76, .46], power: 46, reach: 9, kind: 'lamp' }); });
+    // portal 6 comes up out of the deep: what one sees of it from the railing, and some way down
+    shaft(s, 146, z, 1.651, 254.5, top); shaft(s, 146, z, 1.753, 239.6, 254.5); shaft(s, 146, z, 1.855, 224.7, 239.6); for (const [y, h] of [[254.5, 1.753], [239.6, 1.855]] as const) s.box([146 - h - .06, y - .25, z - h - .06], [146 + h + .06, y + .04, z + h + .06], CAST, { bevel: .05 }); s.box([146 - 1.9, top - .9, z - 1.9], [146 + 1.9, top, z + 1.9], CAST, { bevel: .08 });
   }
-  s.box([x - 1.8, top, -10], [x + 1.8, 272, 8.6], CONCRETE, { bevel: .1 });
+  for (const at of [x, 146]) girder(s, at, 2.1, top, 271.5, -10, 8.6);
   for (const [sx, h] of [[188.43, .28], [188.85, .56], [189.27, .84], [189.69, 1.12]] as const) s.box([sx - .24, 249.9, 10.3], [sx + .21, 250 + h, 16.3], GRANITE, { bevel: .025, skip: 'y' });
 }
 

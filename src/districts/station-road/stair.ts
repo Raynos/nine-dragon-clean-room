@@ -5,6 +5,7 @@ import { painted } from '../../look/things/make';
 import told from './stair.json';
 
 const WALL: Paint = { scan: 'concrete-stained', tint: [.78, .74, .68], wet: .8, grime: 1 }, LANDING: Paint = { scan: 'tile-worn', tint: [1.2, 1.12, 1], wet: .7, grime: .9 }, STEP: Paint = { scan: 'paving-granite', tint: [.74, .72, .7], wet: .8, grime: .9 }, UNDER: Paint = { scan: 'plaster-mossy', tint: [.8, .78, .7], grime: .9 };
+/** the frame of the iron stair by the posters */ const FRAME = painted([.3, .07, .045], { wet: .7, grime: 1 });
 const IRON = painted([.05, .13, .1], { wet: .7, grime: .8 });
 /** a beam from a to b, `high` and `wide` (level across) */
 function beam(s: Shape, a: V3, b: V3, high: number, wide: number, paint: Paint): void {
@@ -13,7 +14,7 @@ function beam(s: Shape, a: V3, b: V3, high: number, wide: number, paint: Paint):
 }
 export function stair(s: Shape): void {
   const { boxes, beams, rods } = told as unknown as { boxes: number[][]; beams: number[][]; rods: number[][] };
-  for (const [x, y, z, l, h, w, yaw, kind] of boxes as [number, number, number, number, number, number, number, number][]) s.at([x, y, z], yaw, () => s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], kind === 2 ? STEP : kind === 1 ? LANDING : WALL, { ...(kind === 1 ? { bevel: .02 } : {}), ...(h > 6 ? { skip: 'yY' } : {}) }));
+  for (const [x, y, z, l, h, w, yaw, kind] of boxes as [number, number, number, number, number, number, number, number][]) s.at([x, y, z], yaw, () => s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], kind === 3 ? FRAME : kind === 2 ? STEP : kind === 1 ? LANDING : WALL, { ...(kind === 1 ? { bevel: .02 } : {}), ...(h > 6 ? { skip: 'yY' } : {}) }));
   for (const [ax, ay, az, bx, by, bz, high, wide] of beams as [number, number, number, number, number, number, number, number][]) {
     const a: V3 = [ax, ay, az], b: V3 = [bx, by, bz]; if (wide > .5) { beam(s, a, b, high, wide, UNDER); continue; }
     // a railing: posts, a handrail and two bars, where the city has one plate

@@ -29,7 +29,7 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
   ],
   rounds: [
     { id: 'porter-1', along: way(16, 46, 1.75), carries: 'crate', pace: 1.05, stops: [{ at: 0, secs: 6, does: 'pockets' }, { at: 5, secs: 4 }], wears: PORTER },
-    { id: 'passenger-1', along: way(112, 48, 1.7), carries: 'bag', pace: 1.35, stops: [{ at: 11, secs: 9, does: 'phone' }] },
+    { id: 'passenger-1', along: way(88, 48, 1.7), carries: 'bag', pace: 1.35, stops: [{ at: 7, secs: 9, does: 'phone' }] },
     { id: 'porter-2', along: way(64, 92, -1.7), carries: 'pole', pace: 1.1, stops: [{ at: 0, secs: 5 }, { at: 5, secs: 7 }], wears: PORTER },
     { id: 'passenger-2', along: way(3, 53, -1.75), carries: 'strap', pace: 1.3, stops: [{ at: 8, secs: 12, does: 'pockets' }] },
   ],

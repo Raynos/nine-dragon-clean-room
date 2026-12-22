@@ -6,7 +6,8 @@ import { PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
 import { HALL, inHall, RING } from '../../src/districts/station-road/hall';
 import { people } from '../../src/districts/station-road/people';
 import { bays } from '../../src/districts/station-road/station';
-import { LAMPS, LONG, on, stands } from '../../src/districts/station-road/things';
+import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
+import { zone } from '../../src/districts/station-road/zone';
 import { faults, onWay } from '../../src/look/street/plan';
 
 test('the street kit takes the plan as it is', () => { expect(faults(PLAN)).toEqual([]); });
@@ -35,4 +36,16 @@ test('people have room: 0.7 m from one another, and nobody walks through what st
 test("Tsang's marks lie where the ring and the hall are", () => {
   const near = (name: string, x: number, y: number, z: number): void => { const a = card.spots[name]!.at, b = inHall(x, y, z); expect(Math.hypot(a.x - b.x, a.y - b.y - .05, a.z - b.z), name).toBeLessThan(.02); };
   near('tsang', RING.x, RING.up, RING.z); near('tsang-in', -4.4, 0, -1.9); near('tsang-rope', RING.x - RING.half + .54, RING.up, RING.z - RING.half + .5); near('tsang-brother', -1.2, 0, HALL.z0 + .45);
+});
+test('the gangs stand on free ground in their own camps, away from the hall, and nobody strolls through them', () => {
+  const door = card.spots.travel!.at;
+  for (const c of zone.camps) {
+    expect(Math.hypot(c.mark.x - door.x, c.mark.z - door.z), c.name).toBeGreaterThan(20); const inside = (p: { x: number; z: number }): boolean => p.x > c.box.min.x && p.x < c.box.max.x && p.z > c.box.min.z && p.z < c.box.max.z;
+    for (const p of [...people.stands.map((q) => q.at), ...people.rounds.flatMap((q) => q.along)]) expect(inside(p), `${c.name} ${p.x} ${p.z}`).toBe(false);
+    for (const b of c.bands) { expect(b.length).toBeGreaterThanOrEqual(3); for (const { at } of b) {
+      expect(inside(at)).toBe(true); for (const o of b) if (o.at !== at) expect(Math.hypot(o.at.x - at.x, o.at.z - at.z)).toBeGreaterThan(1.1); for (const q of stands()) expect(Math.hypot(at.x - q.at[0], at.z - q.at[2]) - q.half, `${c.name} and ${q.name}`).toBeGreaterThan(.6);
+      for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at.x - 186), Math.abs(at.z - z)), c.name).toBeGreaterThan(3.8); for (const q of LORRIES) expect(Math.hypot(at.x - on(q.along, q.across).at[0], at.z - on(q.along, q.across).at[2]), `${c.name} and a lorry`).toBeGreaterThan(1.7);
+    } }
+  }
+  for (const j of zone.jobs) expect(zone.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
 });

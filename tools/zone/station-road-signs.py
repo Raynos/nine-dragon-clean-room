@@ -136,8 +136,19 @@ def board(words, fg, bg):
     return worn(im, 0.3)
 
 
+def plate(number):
+    """a portal's number in enamel, chipped at the screws"""
+    im = Image.new("RGB", (256, 320), (214, 206, 180))
+    d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, 245, 309), outline=(28, 46, 62), width=9)
+    text(im, (128, 158), number, font("noto-serif-tc", 900, 250, "67", "latin"), (28, 46, 62))
+    for x, y in ((26, 26), (230, 26), (26, 294), (230, 294)):
+        d.ellipse((x - 17, y - 15, x + 16, y + 19), fill=(92, 44, 22))
+    return worn(im, 0.5, (96, 58, 32))
+
+
 page = Image.new("RGB", (SIZE, SIZE), (40, 34, 28))
-for im, at in ((name(), (0, 0)), (blade(), (1720, 0)), (clock(), (0, 320)), (poster(False), (540, 320)), (poster(True), (1080, 320)), (mural(), (0, 1100)), (board("拳館", (240, 206, 128), (92, 20, 14)), (640, 1100)), (board("售票", (236, 226, 190), (22, 62, 52)), (640, 1380))):
+for im, at in ((name(), (0, 0)), (blade(), (1720, 0)), (clock(), (0, 320)), (poster(False), (540, 320)), (poster(True), (1080, 320)), (mural(), (0, 1100)), (board("拳館", (240, 206, 128), (92, 20, 14)), (640, 1100)), (board("售票", (236, 226, 190), (22, 62, 52)), (640, 1380)), (plate("6"), (640, 1660)), (plate("7"), (920, 1660))):
     page.paste(im, at)
 page.save(OUT, quality=84, method=6)
 print(OUT.stat().st_size // 1024, "KB")

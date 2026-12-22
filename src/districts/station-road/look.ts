@@ -14,6 +14,7 @@ import { stair } from './stair';
 import { coaches, train } from './train';
 import towers from './towers.bin?url';
 import list from './towers.json';
+import { zone } from './zone';
 
 /** the city's hour (src/zone/city/open.ts) */
 const CLOCK = 18.64;
@@ -22,7 +23,7 @@ export const load = async (): Promise<Looks> => {
   let cars: Solid[] = [];
   const { look, things, solids, lamps } = streetLook(PLAN, (b) => { kerb(b.walls); posts(b.walls); cars = lorriesOf(b.walls); station(b.walls); portal(b.walls); kerbside(b); landings(b.walls); stair(b.walls); bareWall(b.walls); if (CUT) cars.push(...hall(b.walls)); }), lamp = CUT ? bigLamp() : null;
   // (the kit gives each shop two or three lamps close to its wall: too much for this pale plaster)
-  for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .45;
+  for (const l of lamps) if (l.kind !== 'lamp' && !(l.at[0] < 197 && l.at[2] > 4 && l.at[2] < 19)) l.power *= .38;
   verge(look.wet, look.shapes[PLAN.id]!); lines(look.wet, look.shapes[PLAN.id]!);
-  return { look, things: [...things, ...rails.things, ...props.things, ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
+  return { look, things: [...things, ...rails.things, ...props.things, ...painted, pools(), ...train(), ...houses, ...(lamp ? [lamp.thing] : [])], solids, lamps, zone, ground: { solids: [...solids.map((q) => ({ ...q, tone: 'wall' as const })), ...edges(), ...props.solids, ...bays(), ...coaches(), ...cars] }, draw: (dt, eye) => { rails.draw(eye); lamp?.tick(dt); } };
 };

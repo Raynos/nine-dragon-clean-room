@@ -9,7 +9,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { painted, plain, turned } from '../../look/things/make';
 import type * as THREE from 'three/webgpu';
 import { LORRY, lorry, type Load } from './lorry';
-import { CUT, PLAN, turned as boxTurn, Y } from './plan';
+import { BARE, CUT, PLAN, turned as boxTurn, Y } from './plan';
 import type { Put } from './signs';
 
 const RAD = Math.PI / 180, WAY = PLAN.way.map((w) => w.at);
@@ -62,7 +62,7 @@ export function lorriesOf(s: Shape): Solid[] {
 
 /** Tsang on every wall: on the house ends, the station's foot and the piers under the line. A few hang crooked */
 export const POSTERS: readonly Put[] = [
-  ...([[-.9, 1.75, 0], [0, 1.8, -2], [.9, 1.72, 1.5]] as const).map(([x, y, tilt]): Put => { const t = -130.3 * RAD; return { face: 'poster', at: [199.67 + Math.cos(t) * x + Math.sin(t) * .06, Y + y, 36.98 - Math.sin(t) * x + Math.cos(t) * .06], turn: -130.3, wide: .8, tall: 1.15, tilt }; }),
+  ...([[-.9, 1.75, 0], [0, 1.8, -2], [.9, 1.72, 1.5]] as const).map(([x, y, tilt]): Put => { const t = BARE.turn * RAD; return { face: 'poster', at: [BARE.x + Math.cos(t) * x + Math.sin(t) * .06, Y + y, BARE.z - Math.sin(t) * x + Math.cos(t) * .06], turn: BARE.turn, wide: .8, tall: 1.15, tilt }; }),
   ...([[6.1, 0], [7.4, 3]] as const).map(([z, tilt]): Put => ({ face: 'poster', at: [182.74, Y + .95, z], turn: -90, wide: .76, tall: 1.1, tilt })), { face: 'poster', at: [186.4, Y + .95, 10.16], turn: 0, wide: .76, tall: 1.1, tilt: -2 },
 ];
 

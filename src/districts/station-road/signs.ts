@@ -7,7 +7,7 @@ import { STATION, BLADES, CLOCK, NAME } from './station';
 
 const PAGE = 2048;
 /** x, y, wide, tall on the picture, from its upper left corner */
-const FACES = { name: [0, 0, 1664, 295], blade: [1720, 0, 320, 1126], clock: [0, 320, 512, 512], poster: [540, 320, 512, 737], after: [1080, 320, 512, 737], mural: [0, 1100, 610, 944], boxing: [640, 1100, 820, 256], tickets: [640, 1380, 820, 256] } as const;
+const FACES = { name: [0, 0, 1664, 295], blade: [1720, 0, 320, 1126], clock: [0, 320, 512, 512], poster: [540, 320, 512, 737], after: [1080, 320, 512, 737], mural: [0, 1100, 610, 944], boxing: [640, 1100, 820, 256], tickets: [640, 1380, 820, 256], six: [640, 1660, 256, 320], seven: [920, 1660, 256, 320] } as const;
 export type Face = keyof typeof FACES;
 /** a face: its middle, the turn of its front from +z (degrees), and its size (m). `round`: only the disc of it */
 export interface Put { face: Face; at: V3; turn: number; wide: number; tall: number; tilt?: number; round?: true }
@@ -32,7 +32,9 @@ const LIT: readonly Put[] = [
   ...BLADES.z.flatMap((z) => [1, -1].map((a): Put => ({ face: 'blade', at: [BLADES.x, BLADES.y + BLADES.tall / 2, z + a * .108], turn: a > 0 ? 0 : 180, wide: BLADES.wide, tall: BLADES.tall }))),
 ];
 /** what is painted on the station itself; look.ts adds the posters along the road */
-const PAINTED: readonly Put[] = [{ face: 'mural', at: [STATION.x0 + 3.2, STATION.y + 11.95, STATION.z1 + .05], turn: 0, wide: 5.2, tall: 8.05 }];
+const PAINTED: readonly Put[] = [{ face: 'mural', at: [STATION.x0 + 3.2, STATION.y + 11.95, STATION.z1 + .05], turn: 0, wide: 5.2, tall: 8.05 },
+  // the portals' numbers, on the sides one sees from the road
+  ...[6.9, -8.3].flatMap((z): Put[] => [{ face: 'seven', at: [184.31, 258.9, z], turn: -90, wide: .88, tall: 1.1 }, { face: 'seven', at: [186, 258.9, z + 1.69], turn: 0, wide: .88, tall: 1.1 }, { face: 'six', at: [147.7, 252.6, z], turn: 90, wide: .88, tall: 1.1 }, { face: 'six', at: [146, 257.8, z + 1.68], turn: 0, wide: .88, tall: 1.1 }])];
 
 /** the lit faces and the painted ones. Without a browser there are none */
 export async function faces(posters: readonly Put[]): Promise<THREE.Object3D[]> {

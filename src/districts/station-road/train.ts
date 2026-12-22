@@ -5,7 +5,7 @@ import { CAR, CARS, PITCH } from '../../rides/train';
 import { TrainView } from '../../rides/train-view';
 
 /** the middle of the first coach, whose nose is at the tunnel; the track's middle; and the top of the rails, in the city's metres */
-const FIRST = 175.1, MIDDLE = -.7, RAILS = 278.8, HERE = 6;
+const FIRST = 189.3, MIDDLE = -.7, RAILS = 278.02, HERE = 6;
 const middles = Array.from({ length: HERE }, (_, i) => FIRST - i * PITCH);
 export const coaches = (): Solid[] => middles.map((x) => ({ x, y: RAILS + (CAR.rails + CAR.roof) / 2, z: MIDDLE, hx: CAR.hz, hy: (CAR.rails + CAR.roof) / 2, hz: CAR.hx, tone: 'wall' }));
 /** nothing without a browser: its last coach wears a painted number */

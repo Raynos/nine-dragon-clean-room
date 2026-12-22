@@ -10,7 +10,7 @@ import { cooler, pipes } from '../../look/parts/parts';
 import { BLACK, painted, plain, turned } from '../../look/things/make';
 import { dice } from '../../look/stand/street';
 import { BLADES, NAME } from './station';
-import { Y } from './plan';
+import { BARE, Y } from './plan';
 import { INNER_LAMPS, LAMPS, LONG, on } from './things';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -49,8 +49,8 @@ export function landings(s: Shape): void { for (const [x, y, z, top] of LANDINGS
 
 /** the bare end of the house beside the station: Tsang's posters under a lamp, coolers and pipes over them */
 export function bareWall(s: Shape): void {
-  s.at([199.67, Y, 36.98], -130.3, () => {
-    s.at([2.25, 0, .02], 0, () => pipes(s, { from: .1, to: 9, count: 3, radius: .05 })); for (const [x, y] of [[-1.7, 4.3], [.9, 4.7], [-.5, 7.2]] as const) s.at([x, y, .02], 0, () => cooler(s));
+  s.at([BARE.x, Y, BARE.z], BARE.turn, () => {
+    s.at([1.5, 0, .02], 0, () => pipes(s, { from: .1, to: 9, count: 3, radius: .05 })); for (const [x, y] of [[-1.1, 4.3], [.6, 4.8], [-.5, 7.2]] as const) s.at([x, y, .02], 0, () => cooler(s));
     s.tube([[0, 3.2, 0], [0, 3.5, .3], [0, 3.48, .62], [0, 3.24, .7]], .02, BLACK, 6, true); shade(s, [0, 2.95, .7], 34, 6);
   });
 }
