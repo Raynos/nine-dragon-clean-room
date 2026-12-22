@@ -4,7 +4,7 @@ import { Shape, type V3 } from '../../src/look/parts/shape';
 import { p } from '../../src/look/things/make';
 import { LOOKS, piece, sizeOf } from '../../src/look/things/all';
 import { Green } from '../../src/look/green/green';
-import { PROPS, openProps, type PropName, type Props, type PutProp } from '../../src/look/catalogue/catalogue';
+import { PROPS, openProps, opener, type PropFacts, type PropName, type Props, type PutProp } from '../../src/look/catalogue/catalogue';
 import { LAID } from '../../src/look/catalogue/market-props';
 import { openStage } from '../parts/stage';
 
@@ -43,7 +43,12 @@ async function open(): Promise<void> {
     const [all, station, roofs, kitchen] = await Promise.all([import('../../src/look/catalogue/red-door'), import('../../src/look/catalogue/station'), import('../../src/look/catalogue/roofs'), import('../../src/look/catalogue/kitchen-line')]), g = new Green(), m = new THREE.Group(), put1 = async <K extends string>(open: () => Promise<Props<K>>): Promise<number> => { const props = await open(), n = props.put(g, name as K, o); m.add(props.mesh(g)); return n; };
     const n = await (name in all.STREET ? put1(all.openStreet) : name in all.HOMES ? put1(all.openHomes) : name in station.STATION ? put1(station.openStation) : name in roofs.ROOFS ? put1(roofs.openRoofs) : name in kitchen.KITCHEN ? put1(kitchen.openKitchen) : put1(all.openTheatre)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
-  Object.assign(window, { __props: { prop, row, laid, luggage, red,
+  /** any prop of any list by the names of both, also of a list that nobody opens yet */
+  const of = async (list: string, name: string, hang = 0, o: PutProp = {}): Promise<number> => {
+    const facts = import.meta.glob('../../src/look/catalogue/*.json', { import: 'props' }), files = import.meta.glob('../../src/look/catalogue/*.{bin,webp}', { query: '?url', import: 'default' }), at = (end: string): string => `../../src/look/catalogue/${list}.${end}`;
+    const [all, bin, page] = await Promise.all([facts[at('json')]!(), files[at('bin')]!(), files[at('webp')]!()]) as [Record<string, PropFacts>, string, string], props = await opener(all, bin, page)(), g = new Green(), n = props.put(g, name, o), m = new THREE.Group(); m.add(props.mesh(g)); put(m); fit(m, hang); await stage.settle(12); return n;
+  };
+  Object.assign(window, { __props: { prop, row, laid, luggage, red, of,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
     own: async (name: string, hang = 0) => { const l = LOOKS.find((q) => q.name === name)!; const mat = (stage.scene.getObjectByProperty('isBatchedMesh', true) as THREE.Mesh).material as THREE.Material, s = piece(l, 3), g = new THREE.Group(); g.add(new THREE.Mesh(s.build(), mat)); put(g); const z = fit(g, hang); await stage.settle(12); return [...z.toArray(), s.triangles, ...sizeOf(l)]; },
   } });
