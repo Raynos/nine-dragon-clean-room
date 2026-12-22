@@ -40,7 +40,7 @@ if sys.argv[1:]==['try']:
     ok=ok_ and dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
 P,F,W=load(); R=np.load(A+'/prims.npy',mmap_mode='r'); t=np.array(R[:,0]); near=np.array(R[:,15])!=22
 wet=water.mask(R); m=np.isin(t,(0,1))&near&~wet; Q=np.array(R[m],np.float32); B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]
-H=(np.load(A+'/holes.npy') if os.path.exists(A+'/holes.npy') else np.zeros(0)).reshape(-1,8); O=np.load(A+'/voids.npy').reshape(-1,9); C=np.zeros((len(H)+len(O),12),np.float32); C[:,0]=7; C[:len(H),1:9]=H
+H=(np.load(A+'/holes.npy') if os.path.exists(A+'/holes.npy') else np.zeros(0)).reshape(-1,8); O=np.load(A+'/voids.npy').reshape(-1,9)[:None if os.environ.get('PLANNED')=='1' else 0]; C=np.zeros((len(H)+len(O),12),np.float32); C[:,0]=7; C[:len(H),1:9]=H
 C[len(H):,1:4]=(O[:,[0,2,4]]+O[:,[1,3,5]])/2; C[len(H):,4:7]=(O[:,[1,3,5]]-O[:,[0,2,4]])/2; C[len(H):,7]=1; WB=water.boxes(R,wet); B=np.vstack([B,C,WB]).astype(np.float32)
 t_=tread(B,G,D); print(NAME,'\n','\n '.join(l for l in t_.split('\n') if not l.startswith('water ')))
 told=[l.split() for l in t_.split('\n') if l.startswith('water ')]; water.write(D+'/water.json',V['id'],WB,[(int(c),float(d),int(e)) for _,_,c,d,e in told])

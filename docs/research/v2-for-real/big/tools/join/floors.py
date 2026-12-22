@@ -7,7 +7,7 @@ walk.py counts every floor alike. What the game needs is less and stricter:
 Bare rock steeper than 52 degrees is no way (walk.py). One limit: painted boxes stop him, but round rails and sloping bars don't. Where a way goes through one, only the game's own body will notice.
 Rooms and roofs are counted apart. Writes floors.json. Ends with 1 as long as one of the ways is missing.
 "try" checks the kinds on known names and the door on a made-up street with three houses."""
-import collections, json, math, re, struct, sys
+import collections, json, math, os, re, struct, sys
 from shapes import *
 KIND=[('roof',r'\.rim\.|(^|\.)top\d*$|\.roof\d*$|^dam\.|^drum\.deck'),
       ('street',r'\.(street|gallery|road|deck|deck\d+|walk|ridge|land|flight\d+|market|sand|span\d+|ring\d+|ledge\d+|tongue\d*|st_\w+)$|^(zero|rail|ridge|arch|land|cross [EW]|low [EW]|high bridge [EW]|west road)\.|^(road|spur bridge|arch to gauge|lantern [EW]|gauge [EW]|well [SW]|drum [ES])|^d\.(black|slot|tie|arc|duck|legs|sump|nave)|^u\.(tower road|kite row|fan row|engine row|roofwalk|vplank|vpath|gold|cl[EW]\d+s|climb|ledge|kite|cablestep|sevenstair|gardenstair|footbridge|cloudbridge|bridgehead|gate)')]
@@ -23,6 +23,7 @@ PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall',
  ('the New Tower, floor 40','18',r'^u\.new\.',118,124),('the water main','19','',0,0),('the storm doors','9 19 20',r'^storm',-1,2),('the last street of all','20',r'^u\.laststair',147,154),('the stairs with two landings','20',r'^u\.laststair',160,232),('the highest roof','20',r'^u\.laststair',235,250),('Engine Row','20',r'^u\.engine row',195,205)]
 # halls that stand on bare ground: he has to stand under the hall's roof, on ground joined to the start. Place: names of the roofs, lowest and highest y of that ground
 HALLS={'Hum Street, switch hall':(r'^d\.switch\.roof\d',-188,-183),'the gate and the hearth':(r'^d\.hearth\.roof\d|^d\.gate\.head$',-188,-183)}
+EDGE={'west':[(-248,0,z) for z in range(-245,250,5)],'east':[(248,0,z) for z in range(-245,250,5)],'north':[(x,0,-248) for x in range(-245,250,5)],'south':[(x,0,248) for x in range(-245,250,5)]}
 def under(roofs,at,lo,hi):
     """half-metre cells under these roofs: how many of all he can stand on, and the one nearest the middle of those"""
     got=set(); every=set()
@@ -34,12 +35,35 @@ def under(roofs,at,lo,hi):
                 if len(h): got.add((x,z,round(float(h[0]),2)))
     if not got: return 0,len(every),None
     m=np.mean([p[:2] for p in got],axis=0); x,z,y=min(got,key=lambda p:(p[0]-m[0])**2+(p[1]-m[1])**2); return len(got),len(every),[x,y,z]
-def places(F,P=(),at=None):
+def planned(p):
+    """is this point in a room that the plan names but nobody has cut out of the rock? voids.npy names rooms, holes.npy cuts them"""
+    from shapes import A,height
+    v=np.load(A+'/voids.npy').reshape(-1,9); h=np.load(A+'/holes.npy').reshape(-1,8) if os.path.exists(A+'/holes.npy') else np.zeros((0,8)); x,y,z=p[0],p[1]+1.,p[2]
+    if not ((v[:,0]<=x)&(x<=v[:,1])&(v[:,2]<=y)&(y<=v[:,3])&(v[:,4]<=z)&(z<=v[:,5])).any() or float(np.ravel(height(np.array([x]),np.array([z]),False)[0])[0])<y: return False
+    dx,dz=x-h[:,0],z-h[:,2]; return not ((abs(dx*h[:,6]-dz*h[:,7])<=h[:,3])&(abs(dx*h[:,7]+dz*h[:,6])<=h[:,5])&(abs(y-h[:,1])<=h[:,4])).any()
+def foot(p,at,far=1.5):
+    """the spot to stand on that is nearest to this point, no more than 1.5 m away; None if there is none, and then the point is at fault"""
+    b=None; k=int(far*2)
+    for i in range(-k,k+1):
+        for j in range(-k,k+1):
+            x=math.floor((p[0]+i*.5)*2)/2+.25; z=math.floor((p[2]+j*.5)*2)/2+.25
+            for y in at(x,z):
+                d=math.dist((x,y,z),p)
+                if d<=far and (b is None or d<b[0]): b=(d,[round(x,2),round(float(y),2),round(z,2)])
+    return b and b[1]
+def places(F,P=(),at=None,every=None):
+    """every: the same lookup over all ground, also what he does not reach"""
     out=[]
     for n,m,r,lo,hi in PLACES:
         l=[q for q in F if r and re.search(r,q['id']) and lo<=q['at'][1]<=hi]; ok=sum(q['how']=='reached' for q in l); out.append(dict(place=n,missions=m,floors=len(l),reached=ok,how='not in the model' if not r else 'no floor to stand on' if not l else 'reached' if ok else 'cut off'))
         if at and n in HALLS:
             e,a,b=HALLS[n]; roofs=[q for q in P if re.search(e,q['id'])]; g,t,p=under(roofs,at,a,b); out[-1].update(roofs=len(roofs),ground=[g,t],point=p,how='not in the model' if not roofs else 'reached' if 2*g>=t else 'cut off')
+        r_=out[-1]
+        if at and r_.get('point'): r_['stand']=r_['point']
+        elif at and l:      # the floor nearest the middle of the place, of those he reaches if he reaches any: both walkers go to this one
+            l=[q for q in l if q['how']=='reached'] or l; c=np.mean([q['at'] for q in l],axis=0); l=sorted(l,key=lambda q:math.dist(q['at'],c)); r_['stand']=next((s for s in (foot(q['at'],at if ok else every) for q in l[:40]) if s),None)
+            if r_['how']!='reached' and any(planned(q['at']) for q in l[:40]): r_['how']='planned'
+            if r_['stand'] is None: r_['fault']='no floor within 1.5 m of the point'
     return out
 def spots(W,own,up=250.,halls=()):
     """the same places for the game: one point each, the middle of the floor that lies nearest the middle of the place. W is walk.json: (x, y, z, .., id). No point where the model has none"""
@@ -50,10 +74,11 @@ def spots(W,own,up=250.,halls=()):
             c=[sum(v[k] for v in l)/len(l) for k in (1,2,3)]; b=min(l,key=lambda v:sum((v[k+1]-c[k])**2 for k in range(3))); i=b[0]
             while i and i not in own: i=i.rpartition('.')[0]
             q.update(point=[round(b[1],2),round(b[2]+up,2),round(b[3],2)],floor=b[0],own=own.get(i,'skeleton'),floors=len(l))
-        h=next((p for p in halls if p['place']==n and p.get('point') and p['how']=='reached'),None)
+        h=next((p for p in halls if p['place']==n and p.get('point') and p['how']=='reached'),None); f=next((p for p in halls if p['place']==n),{})
         if h: q.update(point=[round(h['point'][0],2),round(h['point'][1]+up,2),round(h['point'][2],2)],floor='bare ground under the roof',own=q.get('own','under'))
         elif not l: q['missing']='no floor to stand on' if r else 'not in the model'
-        out.append(q)
+        if f.get('stand'): q['stand']=q['point']=[round(f['stand'][0],2),round(f['stand'][1]+up,2),round(f['stand'][2],2)]
+        q['verdict']=f.get('how'); q.update({'fault':f['fault']} if f.get('fault') else {}); out.append(q)
     return out
 def stand(col,Y):
     """a lookup: heights he can stand at in the half-metre field (x, z)"""
@@ -82,14 +107,16 @@ if __name__=='__main__':
     for q in P:
         if q['kind']=='shell': v=c[q['own']]; v[1]+=1; v[0]+=door(q,at)
     res['homes']=[sum(v[0] for v in c.values()),sum(v[1] for v in c.values())]; print(f"house blocks with a reached street at the wall: {res['homes'][0]} of {res['homes'][1]};",', '.join(f'{o} {v[0]} of {v[1]}' for o,v in c.items()))
-    pl=places(F,P,at); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached{'' if WK.get('steep') else ' ('+UNSURE+')'}")
-    for h in ('cut off','no floor to stand on','not in the model'): print(f'   {h}:',', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')
+    pl=places(F,P,at,stand(col,Y)); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached{'' if WK.get('steep') else ' ('+UNSURE+')'}")
+    print('   points with no floor within 1.5 m, a fault of the point:',', '.join(p['place'] for p in pl if p.get('fault')) or 'none')
+    for h in ('planned','cut off','no floor to stand on','not in the model'): print(f'   {h}:',', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')
     for p in pl:
         if 'ground' in p: print(f"   {p['place']}: judged by the bare ground under its {p['roofs']} roofs, not by a floor: {p['ground'][0]} of {p['ground'][1]} half-metre cells joined to the start, half are needed")
     y=Y[m]; x=(col[m]%1000)*.5-250; z=(col[m]//1000)*.5-250; reach=lambda r,lo,hi:any(q['how']=='reached' and re.search(r,q['id']) and lo<=q['at'][1]<=hi for q in F); low=min((q for q in F if kind(q['id'])=='street' and q['how']!='blocked'),key=lambda q:q['at'][1])
     ring=[f'lantern.{j}' for j in range(1,8) if reach(rf'^lantern\.{j}\.\d+\.street$',-200,0)]
     deep=(Y<-180)&(Y>-195); i_=np.flatnonzero(deep); deep[i_]=np.abs(Y[i_]-height((col[i_]%1000)*.5-250,(col[i_]//1000)*.5-250,False)[0])<.35; on=deep&m; area=[on.sum()*.25,deep.sum()*.25]      # bare rock beside the open river: water is no ground, so what is under it isn't in here
     W=[(f"from the lowest street ({low['id']}, {low['at'][1]:.0f} m) to the start",low['how']=='reached',f'he gets down to {y.min():.0f} m'),('from the floor of the gorge, beside the open river, to the start',bool(area[0]>=100),f'{area[0]:.0f} of {area[1]:.0f} m2 of it reached'),('from every ring inside the main tower to the start',len(ring)==7,f'{len(ring)} of 7 rings'),('from the start to the highest roof (+240)',reach(r'^u\.laststair',235,250),f'he gets up to {y.max():.0f} m')]+[(f'from the start to the {n_} edge of the city',bool(b.any()),'') for n_,b in (('west',(x<-246)&(abs(y)<8)),('east',(x>246)&(abs(y)<8)),('north',z<-246),('south',z>246))]
+    W=[(t,ok,d if ok or 'to the ' not in t or not t.endswith('edge of the city') else 'a tunnel is planned there, but nothing cuts it' if any(planned(p) for p in EDGE[t.split()[-5]]) else d) for t,ok,d in W]
     print('the whole way on foot'+('' if WK.get('steep') else ' ('+UNSURE+')')+':'); [print(f"   {'yes' if ok else 'NO '} {t}{'; '+d if d else ''}") for t,ok,d in W]; res.update(ways=[[t,bool(ok),d] for t,ok,d in W],version=V['id'],steep=WK.get('steep'))
     with open(D+'/floors.json','w') as f: json.dump(res,f)
     sys.exit(not all(ok for _,ok,_ in W))

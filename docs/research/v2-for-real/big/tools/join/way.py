@@ -37,6 +37,7 @@ if __name__=='__main__':
         h=next((p for p in F['places'] if p['place']==name and p.get('point')),None)
         if h and h['how']=='reached': l=[h['point']]
         elif h: l=[]
+        if h is None: h=next((p for p in F['places'] if p['place']==name and p.get('stand')),None); l=[h['stand']] if h and l else l      # one point for both walkers, this one and the game's body
         if l: goal.append((name,min((near((abs(X[:,0]-a[0])<1.3)&(abs(X[:,2]-a[2])<1.3)&(abs(y-a[1])<1.)) for a in l),key=lambda k:cost[k] if k is not None else 1e18)))
     out=[]
     for name,k in goal:
