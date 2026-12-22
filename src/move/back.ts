@@ -36,6 +36,8 @@ export class Back {
   private hung = false;
   private t = 0;
   private dead = -1;
+  /** a blade had beaten him before he fell: that stays lost */
+  private beaten = false;
 
   constructor(readonly hero: Climber, private readonly start: () => { at: Vec; facing: number }) { this.room = new Room(hero); this.placed(); }
 
@@ -51,7 +53,7 @@ export class Back {
     const h = this.hero;
     if (!h.dead) this.room.tick(this.fight);
     if (h.dead) {
-      if (this.dead < 0) { this.dead = 0; this.deaths++; this.black = 1; }
+      if (this.dead < 0) { this.dead = 0; this.beaten = this.fight?.fighter.down ?? false; this.deaths++; this.black = 1; }
       this.dead += dt;
       if (this.dead >= N.blackTime) this.back();
       return;
@@ -116,6 +118,8 @@ export class Back {
   /** up again now, near where he last stood (after a blade's blow too): with `hp`, or as much as he had */
   back(health?: number): void {
     const h = this.hero, car = this.aboard?.() ?? null, to: { at: Vec; facing: number; lip?: Lip } = car ?? this.choose(), hp = health ?? Math.max(this.left.hp, N.backHealth * h.vital.max);
+    // (whoever strikes him as he lies there does not beat him: the fall has done that already)
+    if (this.fight?.fighter.down && h.dead && !this.beaten) this.fight.fighter.revive();
     h.catches.mend();
     if (to.lip) { this.hung = true; h.reviveOn(to.lip, hp); }
     else h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, hp);

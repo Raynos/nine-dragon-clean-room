@@ -92,7 +92,10 @@ describe('he falls from a fixed roof in the middle of a fight', () => {
     const tick = (): void => { if (!hero.dead) fight.fighter.hp = fight.fighter.maxHp; ring.tick(); if (!hero.dead && !hero.grounded && hero.pos.y < -9) hero.die(hero.drop); back.tick(M.tick / hero.pace); };
     for (let t = 0; t < 3; t += M.tick) tick();
     ring.look.yaw = Math.PI; ring.hand.press('sprint'); let t = 0; for (; t < 12 && hero.pos.y > -1.5; t += M.tick) { Object.assign(ring.hand.move, { x: -x, y: z }); tick(); } expect(hero.pos.y).toBeLessThan(-1); ring.hand.release('sprint'); Object.assign(ring.hand.move, { x: 0, y: 0 });
-    const left = { ...back.left.at }, hp = men.map((f) => f.hp); for (t = 0; t < 6 && !(back.deaths && !hero.dead); t += M.tick) tick();
+    const left = { ...back.left.at }, hp = men.map((f) => f.hp); let struck = false;
+    for (t = 0; t < 6 && !(back.deaths && !hero.dead); t += M.tick) { tick(); if (hero.dead && !struck) { struck = true; fight.fighter.hp = 0; fight.fighter.alive = false; } }
+    // (a blow that reaches him while he lies there: he is back all the same)
+    expect(struck).toBe(true); expect(fight.fighter.down).toBe(false);
     const near = Math.min(...men.map((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z))), off = Math.hypot(hero.pos.x - left.x, hero.pos.z - left.z), t0 = fight.time; let blow = Infinity, step = 0;
     for (t = 0; t < 4; t += M.tick) { tick(); if (t < 0.6) step = Math.max(step, Math.min(...men.map((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z))) - near); for (const f of men) if (f.act && f.act.tell.t0 > t0) blow = Math.min(blow, f.act.tell.t0 - t0); }
     if (process.env.SAY) console.log(`fixed roof over ${x} ${z}: ${off.toFixed(1)} m from where he left, nearest man ${near.toFixed(1)} m, they step back ${step.toFixed(1)} m, first blow begins ${blow.toFixed(2)} s, men ${men.map((f) => f.alive)}`);
