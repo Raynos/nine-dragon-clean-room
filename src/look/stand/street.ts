@@ -108,7 +108,7 @@ export function lane(s: Shape, wet: Shape = s): void {
 export const TOWER: V3 = [220, 0, 0];
 export function tower(s: Shape): void {
   s.at(TOWER, 0, () => {
-    for (let f = -4; f < 7; f++) s.at([0, f * 3.6, 0], 0, () => towerRing(s, { radius: 24, from: 0, to: 360, seed: f + 9, rail: f === 0 }));
+    for (let f = -4; f < 7; f++) s.at([0, f * 3.6, 0], 0, () => towerRing(s, { radius: 24, from: 0, to: 360, seed: f + 9, rail: f === 0, lit: .9 }));
     for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; s.at([Math.cos(a) * 23.6, -14.4, Math.sin(a) * 23.6], -a * 180 / Math.PI, () => pier(s, { high: 40, wide: .8, deep: .7, head: false })); }
     s.quad([-24, -14.4, 24], [24, -14.4, 24], [24, -14.4, -24], [-24, -14.4, -24], { scan: 'paving-slabs', tint: [.7, .7, .75], wet: 1 });
     const r = dice(8);

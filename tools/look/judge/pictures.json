@@ -30,7 +30,10 @@
       "today": { "eye": [0, 480, 0], "yaw": 0, "pitch": -60, "fov": 70, "stand": [-104, 250.1, -28] }, "city": null },
     { "id": "18", "bad": "heart-eighteen-steps-bay.jpg", "file": "18-ground-the-valley-approved.jpg", "hour": "dusk", "promise": 13,
       "things": ["One valley wall in shadow, and sun on the far rim", "A truss bridge with a train, and a covered bridge with shops", "Arch behind arch, fading into haze", "A river and pink neon far below", "A roof with washing and people close by"],
-      "today": { "eye": [0, 255, 0], "yaw": 90, "pitch": 0, "fov": 65, "stand": [-104, 250.1, -28] }, "city": null }
+      "today": { "eye": [0, 255, 0], "yaw": 90, "pitch": 0, "fov": 65, "stand": [-104, 250.1, -28] }, "city": null },
+    { "id": "gold", "file": "../../../look/noon/c-from-the-roof-walk.jpg", "bad": "heart-west-market.jpg", "hour": "noon", "promise": 12,
+      "things": ["Hard sun from the right, and shade in which everything can be read", "Awnings of real worn cloth", "Old houses crowded with pipes, plants, cages and washing", "Thirty ordinary people in light clothes", "A red palace closing the street, and blue air over the drop on the right"],
+      "today": null, "city": null }
   ],
   "random": { "about": "Places on the walked route of today's game. Every round adds frames from here at seeded headings, so that nothing can be staged.",
     "today": [[-104, 250.1, -28], [-12, 250.2, 9], [-88, 250.6, 62], [-67, 206.2, 7], [-59, 206.2, 16], [19, 190.2, 56], [38, 190.2, 54], [-36, 206.2, 28]], "city": null }

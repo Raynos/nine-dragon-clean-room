@@ -3,7 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import list from '../../src/look/scans/sets.json';
 import { place } from '../../src/look/scans/scans';
-import { CLEARER, PIECES, RIBBED } from '../../src/look/scans/material';
+import * as THREE from 'three/webgpu';
+import { uniformArray, uv } from 'three/tsl';
+import { CLEARER, PIECES, RIBBED, scanMaterial, weather, ZINC } from '../../src/look/scans/material';
 // @ts-expect-error plain JavaScript
 import { choices } from '../../tools/look/judge/prefer.mjs';
 
@@ -20,12 +22,32 @@ describe('the 24 scanned surfaces', () => {
   });
   it('that show how they were put together from afar are all known', () => {
     const known = new Set(list.sets.map((x) => x.id)), strange = (ids: string[]): string[] => ids.filter((id) => !known.has(id));
-    expect(strange([...Object.keys(PIECES), ...Object.keys(CLEARER), ...Object.keys(RIBBED)])).toEqual([]); expect(strange(['concrete-kast'])).toEqual(['concrete-kast']);
+    expect(strange([...Object.keys(PIECES), ...Object.keys(CLEARER), ...Object.keys(RIBBED), ...Object.keys(ZINC)])).toEqual([]); expect(strange(['concrete-kast'])).toEqual(['concrete-kast']);
   });
   it('are packed, both pictures of each, and none is over 2 MB', () => {
     const here = readdirSync(FILES).sort();
     expect(here).toEqual(list.sets.flatMap((s) => [`${s.id}.colour.ktx2`, `${s.id}.relief.ktx2`]).sort());
     for (const f of here) expect(statSync(join(FILES, f)).size).toBeLessThan(2e6);
+  });
+});
+
+// A chip may allow no more than 12 uniform buffers in one shader, and every table is one. With ten tables of its own the walls'
+// material left so little room for the lights that on one page every scanned wall vanished.
+describe('the tables of the walls\' material', () => {
+  type Nodes = { traverse: (each: (n: { type?: string; isArrayBufferNode?: boolean }) => void) => void } | null;
+  const tables = (mat: THREE.MeshStandardNodeMaterial): number => {
+    const found = new Set<unknown>();
+    for (const n of [mat.colorNode, mat.roughnessNode, mat.metalnessNode, mat.aoNode, mat.normalNode, mat.emissiveNode] as unknown as Nodes[]) n?.traverse((x) => { if (x.isArrayBufferNode) found.add(x); });
+    return found.size;
+  };
+  it('are at most four', () => {
+    const t = new THREE.Texture(), a = new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1);
+    expect(tables(scanMaterial({ colour: a, relief: a } as never, { streaks: t, noise: t }, weather()))).toBeLessThanOrEqual(4);
+  });
+  it('are counted: eleven small ones are eleven', () => {
+    const mat = new THREE.MeshStandardNodeMaterial();
+    mat.colorNode = Array.from({ length: 11 }, (_, i) => uniformArray([i, i + 1]).element(uv().x.toInt()) as unknown as { add: (x: unknown) => never }).reduce((m, x) => m.add(x)) as never;
+    expect(tables(mat)).toBe(11);
   });
 });
 
