@@ -63,4 +63,11 @@ T = np.tan(np.pi/24)
 for ft in (1., 2., 3.):      # radius 40, the outer wall 5 m thick below and 3 m above, inside walls let 0.3 m into the corners
     b = fooled.flat('tapering tower', wind=0); ring(b, 'raft', 24, 43, 0, 3, kind='foundation'); [ring(b, f'out{q}', 35, 35+t, 3+20*q, 20) for q, t in enumerate((5, 4, 3))]; e = 35/np.cos(np.pi/24)+.3; ring(b, 'fin', e-9, e, 3, 60, edge=True, wd=ft); c = core.City(b.d)
     S = [share(c, 'fin', 'out', 24*ft*60), share(c, 'out0', 'raft', 24*T*(40**2-35**2))]+[share(c, f'out{q}', f'out{q+1}', 24*T*((39-q)**2-35**2)) for q in (0, 1)]; ok(f'round tower, inside walls {ft:g} m thick: every joint counted once', all(.85 < x < 1.05 for x in S), ' '.join(f'{x:.2f}' for x in S))
+# tall blocks on many separate feet in a storm: feet lift, turn on their edge, come down again and slide. The sum must find its rest
+def feet(seed):
+    g = np.random.default_rng(seed); b = Build('f', wind=float(g.uniform(1, 2.2))); b.rock(0, 0, 300, 300, 0, 'rock'); n, m = int(g.integers(2, 7)), int(g.integers(2, 5)); sx, sz = g.uniform(6, 12), g.uniform(6, 12); h = g.uniform(6, 20); w = g.uniform(1.5, 3); H = g.uniform(20, 60); k = dict(group='t')
+    for i in range(n):
+        for j in range(m): x, z = (i-(n-1)/2)*sx, (j-(m-1)/2)*sz; dy = float(g.uniform(0, 3)); b.rock(x, z, 5, 5, dy, f'r{i}_{j}'); b.add('foundation', f'pad{i}_{j}', foot=(x, dy, z), size=(4, 1, 4), **k); b.add('column', f'leg{i}_{j}', foot=(x, dy+1, z), size=(w, h-dy-1, w), **k)
+    b.add('slab', 'deck', foot=(0, h, 0), size=((n-1)*sx+4, 2.5, (m-1)*sz+4), live=float(g.choice([0, 5])), **k); b.add('shell', 'block', foot=(0, h+2.5, 0), size=((n-1)*sx+2, H, (m-1)*sz+2), mat=str(g.choice(['steel', 'timber', 'rc'])), **k); return b
+for seed in (0, 79, 175, 191): c, r, s = run(feet(seed), debris=False); ok(f'feet that flip in a storm find their rest, city {seed}', s['verdict'] and (s['fell'] == 174 if seed == 79 else s['fell'] == 0 and s['skids'] > 0), f"{s['fell']} fall, {s['skids']} feet slide, no rest {s['norest']}, sunk {s['sunk']}")
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

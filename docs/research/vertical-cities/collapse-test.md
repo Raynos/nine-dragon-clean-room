@@ -213,6 +213,19 @@ full, and the tester says so. To let them leave, take them out of the weight:
 
 The 2 kPa a floor is judgement, not measured.
 
+### Is it an answer
+
+`summary()` ends with `verdict`. Nothing fallen proves something only when it is
+true. It is false when one of these is not zero:
+
+- `stopped`: things still moved after the last round.
+- `norest`: buildings whose feet never settled in a gust. Nothing is dropped for
+  them. The log names them and the wind that did it.
+- `sunk`: feet that had lifted and end more than 5 mm inside what they stood on.
+
+`skids` is not a fault. It counts feet that touch and slide in a gust, with no
+more grip than the weight on them gives. Look at a building that leans on many.
+
 ## How it decides
 
 1. **Cut.** Pieces become stiff blocks: 6 m for buildings, slabs, walls and
@@ -503,10 +516,11 @@ were done again.
 
 ## What it cannot do
 
-- **One foot sliding by itself.** It adds up the sideways push of all resting
-  feet of a building, so the two feet of an arch or a leaning frame cancel out.
-  Until that is mended, check each resting foot by hand: sideways over 0.6 of
-  down is a fail.
+- **One foot sliding by itself.** In a gust, a foot that has lifted and come
+  back twice slides. Every other resting foot holds, however hard it is pushed
+  sideways: the tool adds up a whole building's feet, so the two feet of an arch
+  or a leaning frame cancel out. Until that is mended, check each resting foot
+  by hand: sideways over 0.6 of down is a fail.
 - **Round walls of straight pieces: the wall itself.** Neighbours overlap at
   each corner. What stands or ends there is counted once, but the wedge is still
   part of both pieces: about thickness / (2 x outer radius) too much area and
