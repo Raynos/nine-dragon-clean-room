@@ -19,9 +19,9 @@ name begins "the checker" or "tests: checker", 3 GB at most) stands before all b
 minutes that has waited 20 stands next. Before the checker the join
 of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it "L16 M2" to
 "L16 M6" (the other missions) and "L16 city page" (the grey city for the owner), then other runs with "L16" (levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there.
-When a run of mission 1 has waited three minutes while three or more of the other missions are in, those go two at a time for half an hour.
 Among the missions 2 to 6 pages and tests go first, with the New Tower's core and the Red Door, then heads, then all other strength runs.
-One page run of up to 5 GB of the missions 2 to 6 goes before mission 1 all the same, the oldest first, one per mission; two while 12 GB are free. Beside a whole city that asked for 15 GB or more none of them goes in,
+Pages go turn and turn about: after each one of mission 1 the oldest of the missions 2 to 6 (one per mission at a time), and never more than
+two of mission 1 at once, but for those put first by hand. Beside a whole city that asked for 15 GB or more none of them goes in,
 except by the small door.
 Small checks (types and tests of 2 GB and 3 minutes at most) also have a lane of their own: two at a time go in as soon as they fit, without waiting for
 the runs ahead, mission 1 first, then missions 2 to 6, then the rest. Not beside a whole city, nor while one waits. When a type check of the whole project
@@ -224,16 +224,12 @@ def brief(at, one):
 MARKS = {'m1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
 
 
-LATE, HELD = float(os.environ.get('ROOM_LATE', 3 * 60)), 30 * 60                       # s a run of mission 1 waits before the other missions go two at a time, and for how long they then do
+def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
 
 
-def two(at, some):
-    """whether missions 2 to 6 go two at a time now, and two are in"""
-    path = os.path.join(at, 'two.txt'); others = sum(1 for o in some if o['state'] == 'in' and marked(o) == 'm2-6')
-    if others > 2 and any(o['state'] == 'waits' and marked(o) == 'm1' and time.time() - o.get('began', o['came']) > LATE for o in some):
-        with open(path, 'w') as f: f.write(time.strftime('%Y-%m-%d %H:%M:%S'))
-    try: return others >= 2 and time.time() - os.path.getmtime(path) < HELD
-    except OSError: return False
+def two(some):
+    """are two pages of mission 1 in? Then the next of them waits, and all others go past it"""
+    return sum(1 for o in some if o['state'] == 'in' and ones(o)) >= 2
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -285,13 +281,15 @@ def turns(at, some, city):
     """After every two others one of the types gets a turn. It is written into its entry, so it holds for all who wait."""
     path = os.path.join(at, 'turns.txt')
     try:
-        with open(path) as f: known, others = json.load(f)
-    except (OSError, ValueError): known, others = None, 0
+        with open(path) as f: known, others, *more = json.load(f)
+    except (OSError, ValueError): known, others, more = None, 0, []
+    last = more[0] if more else 'm1'                                                       # whose page went in last: of mission 1 or of 2 to 6
     now = sorted(o['pid'] for o in some if o['state'] == 'in')
     if known is None: known = now
     for o in some:
         if o['state'] == 'in' and o['pid'] not in known and not o.get('door') and not o.get('lane') and not checks(o): others = 0 if of(o) == 'types' else others + 1
-    with open(path + '.new', 'w') as f: json.dump([now, others], f)
+    for o in sorted((o for o in some if o['state'] == 'in' and o['pid'] not in known), key=lambda o: o.get('since', 0)): last = 'm1' if ones(o) else 'm2-6' if mission(o) else last
+    with open(path + '.new', 'w') as f: json.dump([now, others, last], f)
     os.replace(path + '.new', path)
     line = [o for o in some if o['state'] == 'waits']; all_turns = [o for o in line if o.get('turn')]
     whole = city or any(of(o) == 'whole' and (o['state'] == 'waits' or o['gb'] >= LARGE) for o in some)
@@ -302,13 +300,13 @@ def turns(at, some, city):
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
         if oldest: give(oldest, TURN - 1, 'the join of the next city')
-    # a page place is kept for missions 2 to 6, before mission 1
-    theirs = [o for o in some if mission(o) and (o['state'] == 'in' or o.get('turn') == 'seat')]
-    for o in sorted((o for o in line if mission(o) and not named(o) and o.get('turn') != 'seat'), key=lambda o: o.get('began', o['came'])):
-        if len(theirs) >= 2 or (theirs and physical()[0] < 12): break
-        if mission(o) in map(mission, theirs): continue
-        if o.get('turn'): back(at, o)
-        give(o, TURN - 4 + o['came'] % 1e6 * 1e-7, 'the place kept for missions 2 to 6'); o['turn'] = 'seat'; write(at, o); theirs.append(o)
+    # pages of mission 1 and of missions 2 to 6 by turns
+    seat = [o for o in line if o.get('turn') == 'seat']; theirs = {mission(o) for o in some if mission(o) and o['state'] == 'in'}
+    if last == 'm1' and not seat:
+        free = [o for o in line if mission(o) and not named(o) and mission(o) not in theirs]; o = min(free, key=lambda o: o.get('turn') and o['came'] or stand(o, 'm2-6'), default=None)
+        if o:
+            if o.get('turn'): back(at, o)
+            give(o, TURN - 4, 'its turn after a page of mission 1'); o['turn'] = 'seat'; write(at, o)
     for o in line:                                                                         # by arrival, as many as fit
         if o.get('turn') != 'seat' and (mark := marked(o)) and not named(o) and (o.get('turn') != mark or o['came'] != stand(o, mark)):
             if o.get('turn'): back(at, o)
@@ -397,7 +395,7 @@ def far(at, me):
     try: city = open(os.path.join(at, 'city.txt')).read() == '1'
     except OSError: city = os.environ.get('ROOM_CITY') == '1'
     if not me or me['state'] != 'waits' or city or any(of(o) == 'whole' for o in some) or disk(at) < LEAST or lane(some, me): return False
-    full = two(at, some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and marked(o) == 'm2-6' and not named(o) and o.get('turn') != 'seat')]
+    full = two(some); ahead = [o for o in some if o['state'] == 'waits' and order(o) < order(me) and not (full and ones(o) and not named(o))]
     if len(ahead) < 4: return False
     lead = min(ahead, key=order); return time.time() - (lead.get('stuck') or time.time()) < PASS
 
@@ -539,14 +537,14 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
             # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
             some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left, full = disk(at), two(at, some); held = lambda o: full and marked(o) == 'm2-6' and not named(o) and o.get('turn') != 'seat'; line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
+            left, full = disk(at), two(some); held = lambda o: full and ones(o) and not named(o); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or (left >= LEAST and not held(o)))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             if one['state'] == 'follows': return one['whom']
             known, mine = mem, not city and lane(some, one)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one
             if left < LEAST: why = f'nobody new gets in: {left:.1f} GB of disk free, under {LEAST}'
-            elif held(one): why, mem = 'mission 1 waited too long, so runs of missions 2 to 6 go two at a time, and two are in', None
+            elif held(one): why, mem = 'two pages of mission 1 are in, and never more at once', None
             elif ahead:
                 why, mem = f"{ahead} ahead of you, first {lead['what']}", None
                 stands = time.time() - lead['stuck'] if lead.get('stuck') else 0

@@ -19,14 +19,13 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
   test gets a turn, the smallest first, unless somebody has waited 25 minutes. With 30 waiting and
   6 GB really free, three get that turn together.
 - **Order of the day, 22 December,** by the run's name: `L16 M1` (mission 1), then the join, then
-  `L16 M2` to `L16 M6` (the other missions) and `L16 city page`, then other `L16` (levels 1 to 6), then the checker and
-  the rest. When a run of mission 1 has waited three minutes while three or more of the other
-  missions are in, those go two at a time for half an hour. One page run of up to 5 GB of missions 2
-  to 6 goes before mission 1 all the same, one per mission, the oldest first; two while 12 GB are
-  free. Among those missions pages and tests come first, with the New Tower's core and the Red Door,
-  then heads, then other strength runs. For `try.mjs` and `test.mjs`, which name
-  their runs themselves: `L16='L16 M1' node tools/try.mjs ...`, or `L16=1`. The rows L16a, L16b and so
-  on are the faces' and do not count. Whole-city storms wait until the evening.
+  `L16 M2` to `L16 M6` (the other missions) and `L16 city page`, then other `L16` (levels 1 to 6),
+  then the checker and the rest. Pages go by turns: after each one of mission 1 the oldest of
+  missions 2 to 6 (one per mission at a time), and never more than two of mission 1 at once.
+  Among missions 2 to 6 pages and tests come first, with the New Tower's core and the Red Door,
+  then heads, then other strength runs. For `try.mjs` and `test.mjs`, which name their runs
+  themselves: `L16='L16 M1' node tools/try.mjs ...`, or `L16=1`. The rows L16a, L16b and so on are
+  the faces' and do not count. Whole-city storms wait until the evening.
 - **The checker's runs** stand before all but those put first by hand, one at a time, because each
   closes a row. Before them goes the join of the next city, whose name is "join". The checker's are
   known by their name, which begins "the checker" or "tests: checker", and ask

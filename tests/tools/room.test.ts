@@ -9,7 +9,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest';
 const it = test.runIf(process.platform === 'darwin');
 const ROOM = join(import.meta.dirname, '../../tools/ship/room.py');
 let folder = '', runs: ChildProcess[] = [], log: string[] = [];
-const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
+const env = (more = {}) => { const e: NodeJS.ProcessEnv = { ...process.env, ROOM_DIR: folder, ROOM_TOTAL: '20', ROOM_OTHERS: '6', ROOM_DISK: '100', ROOM_CITY: '0', ROOM_SWAP: '0', ROOM_MOVED: '0', ROOM_SETTLED: '999', ...more }; if (!('ROOM_PLACE' in more)) delete e.ROOM_PLACE; return e; };
 beforeEach(() => { folder = mkdtempSync(join(tmpdir(), 'nd-room-')); runs = []; log = []; });
 afterEach(() => { for (const run of runs) run.kill('SIGKILL'); rmSync(folder, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); });   // (its watch still writes the peak)
 
@@ -207,21 +207,7 @@ it('lets mission 1 go first, then the join, then missions 2 to 6, then levels 1 
   expect(await waits('mission 1 {2}film L16 M1')).toBe(true); expect(await waits('next city {2}join')).toBe(true);
   expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['L16 M1: walk', 'film L16 M1', 'join', 'L16 M2 Red Door', 'L16 M6: fight', 'L16 city page, 2 min', 'L16 M3 Kang\'s head', 'L16 M3 wall', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
   spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[5].pid), '--what', 'the lead said so'], { env: env() });
-  a.kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('L16 stills');
-}, 150_000);
-
-it('lets missions 2 to 6 in two at a time once mission 1 has waited too long because of them', async () => {
-  const late = { ROOM_LATE: '4' };
-  for (const n of [2, 3, 4]) start(`L16 M${n} a`, 'strength', 3, late);
-  expect(await until(() => isIn().length === 3)).toBe(true);
-  start('L16 M1 walk', 'pages', 6, late); expect(await waits('L16 M1 walk')).toBe(true);
-  start('L16 M5 b', 'strength', 1, late); start('other', 'pages', 1, late); expect(await waits('L16 M5 b')).toBe(true); expect(await waits('other, process')).toBe(true); await wait(5);
-  runs[0].kill('SIGKILL'); await wait(3); expect(isIn()).toHaveLength(3);
-  runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('L16 M1 walk'))).toBe(true);
-  expect(await until(() => isIn().includes('L16 M5 b'))).toBe(true);                       // one of them is in: the second may
-  start('L16 M6 c', 'strength', .5, late); expect(await until(() => log.some((line) => /missions 2 to 6 go two at a time, and two are in/.test(line)))).toBe(true);
-  runs[3].kill('SIGKILL'); expect(await until(() => isIn().includes('other'))).toBe(true); expect(isIn()).not.toContain('L16 M6 c');   // all others go past it
-  runs[2].kill('SIGKILL'); expect(await until(() => isIn().includes('L16 M6 c'))).toBe(true);
+  a.kill('SIGKILL'); expect(await until(() => isIn().length === 2, 60)).toBe(true); expect(isIn()[1]).toBe('L16 stills');
 }, 150_000);
 
 it('lets those far back in when their turn comes, also when all ahead of them are gone at once', async () => {
@@ -233,14 +219,14 @@ it('lets those far back in when their turn comes, also when all ahead of them ar
   runs[6].kill('SIGKILL'); expect(await until(() => isIn().includes('w7'), 25)).toBe(true);
 }, 120_000);
 
-it('keeps one page place for missions 2 to 6, one run per mission, and a second only while memory allows it', async () => {
-  const tight = { ROOM_FREE: '9' };
-  start('a', 'strength', 9, tight); expect(await until(() => isIn().length === 1)).toBe(true);
-  for (const name of ['L16 M1 x', 'L16 M2 x', 'L16 M2 y', 'L16 M4 z', 'L16 city page']) { start(name, 'pages', name === 'L16 M1 x' ? 6 : 3, tight); expect(await waits(`${name}, process`)).toBe(true); }
-  expect(list().match(/the place kept for missions 2 to 6/g)).toHaveLength(1); expect(list()).toMatch(/the place kept for missions 2 to 6 {2}L16 M2 x/);
-  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 3)).toBe(true); expect(isIn().slice(1)).toEqual(['L16 M2 x', 'L16 M1 x']);
-  start('L16 M3 w', 'pages', 3, { ROOM_FREE: '20' }); expect(await waits('the place kept for missions 2 to 6 {2}L16 M4 z')).toBe(true);   // memory is there: a second one
-}, 150_000);
+it('takes pages of mission 1 and of missions 2 to 6 by turns, one per mission, and never more than two of mission 1 at once', async () => {
+  start('a', 'strength', 9); expect(await until(() => isIn().length === 1)).toBe(true);
+  for (const name of ['L16 M1 x', 'L16 M1 y', 'L16 M1 z', 'L16 M2 x', 'L16 M2 y', 'L16 M4 x']) { start(name, 'pages', 1.5, { ROOM_FREE: '9' }); expect(await waits(`${name}, process`)).toBe(true); }
+  start('other', 'strength', .5); expect(await waits('other, process')).toBe(true);
+  runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 7, 90)).toBe(true);
+  expect(isIn().slice(1)).toEqual(['L16 M2 x', 'L16 M1 x', 'L16 M4 x', 'L16 M1 y', 'L16 M2 y', 'other']);   // the third of mission 1 waits, and all others go past it
+  runs[1].kill('SIGKILL'); expect(await until(() => isIn().length > 7, 60)).toBe(true); expect(isIn()[7]).toBe('L16 M1 z');
+}, 200_000);
 
 it('lets two small checks at a time in past the page runs, mission 1 first, and none beside or before a whole city', async () => {
   start('a', 'strength', 6); expect(await until(() => isIn().length === 1)).toBe(true);
@@ -271,11 +257,11 @@ print(m.there({}, me, 'x'), m.there(ps, me, ps[me][1]), m.there(ps, me, 'another
 });
 
 it('promises a run no more than a third above the most it held, once it has settled', async () => {
-  const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '9' };                      // 10 to give away; a asks for 8 of them and holds 1.5
+  const more = { ROOM_HOLDS: '1.5', ROOM_SETTLED: '25' };                      // 10 to give away; a asks for 8 of them and holds 1.5
   start('a', 'strength', 8, more); expect(await until(() => isIn().includes('a'))).toBe(true);
   start('b', 'strength', 6, more); expect(await waits('b, process')).toBe(true); await wait(3); expect(isIn()).toEqual(['a']);
-  expect(await until(() => isIn().includes('b'), 30)).toBe(true);
-  start('city', 'whole', 6, { ...more, ROOM_HOLDS: '1' }); expect(await until(() => isIn().includes('city'), 40)).toBe(true); await wait(12);
+  expect(await until(() => isIn().includes('b'), 60)).toBe(true);
+  start('city', 'whole', 6, { ...more, ROOM_HOLDS: '1' }); expect(await until(() => isIn().includes('city'), 70)).toBe(true); await wait(12);
   start('c', 'strength', 3, more); expect(await waits('c, process')).toBe(true); await wait(6); expect(isIn()).not.toContain('c');   // the city keeps its 6
 }, 120_000);
 
