@@ -442,8 +442,8 @@ English line sits under each.
 
 Everything here is a draft by somebody who doesn't speak the language. Please
 say what is wrong, what is stiff, and what nobody would ever say. **(?)** marks
-the ones we doubt most. The signs of M1 are already drawn, so that the mission can
-be played: a wrong one is drawn again. Nothing else is recorded or painted until
+the ones we doubt most. The signs of M1 to M6 are already drawn, so that the
+missions can be played: a wrong one is drawn again. Nothing else is recorded or painted until
 you have seen it.
 
 *Where* is the mission, M1 to M20, or the side story by number. *Zone* means a
@@ -573,16 +573,48 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M2        | 早上：整條街走貨運道。晚上：四 | Mornings, your whole street, by |
 |           | 十位幸運兒搭玻璃電梯！ (?)     | the goods road. Evenings, forty |
 |           |                                | lucky ones in the glass lift!   |
-| M3        | 四十樓，第六扇窗。             | Floor 40, window 6              |
+| M2        | 東崖站 (?)                     | East Cliff, the station         |
+| M2        | 夜市總站 (?)                   | Night Market Terminus, where    |
+|           |                                | the train ends                  |
+| M2        | 不停站                         | Does not stop, beside 6:10      |
+| M2        | 失物招領                       | Lost property                   |
+| M2        | 熱湯                           | Hot soup                        |
+| M2        | 請站在線後 (?)                 | Stand behind the line           |
+| M3        | 四十樓，第六扇窗。             | Floor 40, sixth window          |
+| M3        | 紅門戲院 (?)                   | Red Door Theatre, over its door |
+| M3, M4    | 晚安. 今晚八時                 | Goodnight, the show. Tonight at |
+|           |                                | eight                           |
+| M3        | 此街已遷 (?)                   | This street has moved. The      |
+|           |                                | company's notice on a shut gate |
+| M3        | 衣帽間                         | Cloakroom                       |
+| M3        | 一把劍                         | One sword, on its ticket        |
+| M3        | 看門人 (?)                     | The doorman, 10 to 1. A slate   |
+|           |                                | with the odds of a fight        |
 | M4        | 第九坊 (共二十三坊) (?)        | Ward 9 of 23. A ward is about   |
 |           |                                | 200 people                      |
 | M4        | 樓上尚未接通電話，請寫信。     | No telephones up there yet.     |
-|           |                                | Please write                    |
+|           |                                | You have to write               |
 | M4        | 已安頓好，勿念。 (?)           | Settled in. Don't worry about   |
 |           |                                | us. Printed, the same for       |
 |           |                                | everyone                        |
+| M4        | 麵                             | Noodles, in neon                |
+| M4        | 雨夫人 (?)                     | Madam Rain, on an old poster    |
 | M5        | 收件人尚未遷入                 | Not at this address yet. A      |
 |           |                                | stamp on returned post          |
+| M5        | 新塔, 第一發電站, 夜市,        | The New Tower, First Station,   |
+|           | 樓梯街, 第九坊                 | Night Market, Ladder Street,    |
+|           |                                | Ward 9. Plates under dials      |
+| M5        | 滿 (?)                         | Full, on the plate of a dial    |
+| M5        | 高壓危險                       | Danger, high voltage            |
+| M5        | 必須穿膠鞋 (?)                 | Rubber soles only               |
+| M5        | 切勿越過黃線                   | Stay behind the yellow line     |
+| M5        | 公司專用電梯 (?)               | Company lift. Only the          |
+|           |                                | company's people may use it     |
+| M6        | 紅門大廈 (?)                   | Red Door, the plate on the      |
+|           |                                | house                           |
+| M6        | 裂縫有變，請即通知 (?)         | If the crack moves, tell us at  |
+|           |                                | once. Beside paper strips       |
+|           |                                | pasted over a crack             |
 | M7        | 非工作人員禁止入內             | Staff only                      |
 | M7        | 玻璃電梯 / 貨梯 一至四號       | Glass lift / goods lifts 1 to 4 |
 | M11       | 往電梯                         | To the lift                     |
