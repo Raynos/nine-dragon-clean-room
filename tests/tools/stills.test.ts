@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, helps, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, follows, helps, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -49,4 +49,9 @@ test('serves whoever has waited longest, and at every second opening those the l
 });
 test('calls a second browser at four wishes, and more only while there is memory', () => {
   expect([helps(0, 1, 0, 9), helps(1, 3, 100, 0), helps(1, 4, 0, 9), helps(2, 7, 90, 1), helps(2, 8, 90, 1), helps(2, 8, 50, 1), helps(2, 8, 90, 9), helps(3, 15, 90, 12), helps(3, 15, 90, 13)]).toEqual([true, false, true, false, true, false, false, true, false]);
+});
+test('goes on in the open page only for the same helper and city page, and only if the wish says where he stands', () => {
+  const of = (page: string, ...more: string[]) => wish('a', `page=${page}`, ...more, 'shot=/x/scratchpad/hum/a.png'), last = { ok: true, who: 'hum', view: '1280x720', url: addressOf('/one/?city=city') }, put = "js=one.game.put('a/b')";
+  expect([follows(last, of('/one/?city=city', put)), follows(last, of('/one/?city=city', 'go=1')), follows(last, of('/one/?city=city', put, 'alone=1')), follows(last, of('/one/?city=city', put, 'view=390x844')), follows({ ...last, who: 'd5' }, of('/one/?city=city', put)),
+    follows({ ...last, ok: false }, of('/one/?city=city', put)), follows({ ...last, url: addressOf('/one/?m=5') }, of('/one/?m=5', put))]).toEqual([true, false, false, false, false, false, false]);
 });
