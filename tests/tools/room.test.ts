@@ -247,7 +247,7 @@ it('says who has held the lock too long, and that it stands still', async () => 
 it('lets the open zone go before the missions, and until the evening only strength runs for the join', async () => {
   const day = { ROOM_LATER: '1' }, big = start('big', 'types', 9, day); expect(await until(() => isIn().length === 1)).toBe(true);
   start('L16 M1 page', 'pages', 3, day); start('head', 'strength', 3, day); start('ZONE market', 'pages', 3, day); start('legs for the join', 'strength', 3, day); expect(await waits('legs for the join')).toBe(true); await wait(4);
-  big.kill('SIGKILL'); expect(await until(() => isIn().length === 4)).toBe(true); expect(isIn().slice(1, 3)).toEqual(['ZONE market', 'L16 M1 page']); expect(isIn()[3]).toBe('legs for the join'); expect(await waits('head')).toBe(true);
+  big.kill('SIGKILL'); expect(await until(() => isIn().length === 4)).toBe(true); expect(isIn().slice(1)).toEqual(['ZONE market', 'legs for the join', 'L16 M1 page']); expect(await waits('head')).toBe(true);
 }, 60_000);
 
 it('ends a page run after its time and says why, but not the stills for everybody', async () => {

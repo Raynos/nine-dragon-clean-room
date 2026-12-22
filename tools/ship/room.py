@@ -113,7 +113,7 @@ def city_runs():
     return any(re.match(r'^\S*python\S* (?:-\S+ )*\S*causes\.py(?!.*\sparts=(?!all\b))', line, re.I) for line in subprocess.run(['/bin/ps', '-axo', 'command='], capture_output=True, text=True, errors='replace').stdout.splitlines())
 
 
-PAGES = int(os.environ.get('ROOM_PAGES', 3))            # page runs in at once, beside the stills for everybody: more only crawl (22 December: load 46 on 18 cores with five)
+PAGES = int(os.environ.get('ROOM_PAGES', 4))            # page runs in at once, beside the stills for everybody: more only crawl (22 December: load 46 on 18 cores with five)
 LIMIT = float(os.environ.get('ROOM_LIMIT', 180))        # s after which a page run is ended; the stills for everybody stay
 
 
@@ -220,6 +220,7 @@ def marked(one):
     """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
     L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
     if of(one) == 'pages' and re.search(r'\bZONE\b|\b[Oo]pen zone\b|\b[Dd]istrict\b|\([OD]\d+\)', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
+    if of(one) == 'strength' and not joins(one) and re.search(r'\bjoin\b', one['what']): return 'join'     # what the join of 22 December needs, right after the zone's pages (the lead, 16:02)
     return ('m1' if re.search(r'\bL16 M1\b', one['what']) else 'm2-6' if re.search(r'\bL16 (M[2-6]|city page)\b', one['what']) else 'l16' if re.search(r'\bL16\b', one['what']) else None) if of(one) != 'whole' else None
 
 
@@ -242,7 +243,7 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = {'zone': (-4.5, 'the open zone'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
 
 
 def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
@@ -266,7 +267,7 @@ def later(one):
 def shut(some):
     """says of a waiter whether it has to stand by, and others go past it: a third page of mission 1, or a page while PAGES of them are in"""
     full, packed = two(some), sum(1 for o in some if o['state'] == 'in' and of(o) == 'pages' and not warm(o)) >= PAGES
-    return lambda o: not named(o) and not warm(o) and (later(o) or (full and ones(o)) or (packed and of(o) == 'pages'))
+    return lambda o: not warm(o) and ((packed and of(o) == 'pages') or (not named(o) and (later(o) or (full and ones(o)))))      # (more than PAGES never, put first or not)
 
 
 def mission(one): return m[1] if of(one) == 'pages' and one['gb'] <= 5 and (m := re.search(r'\bL16 (M[2-6])\b', one['what'])) else None
@@ -338,7 +339,7 @@ def turns(at, some, city):
     # the lead's words of 22 December: the join of the next city goes first, one at a time
     if not any(joins(o) for o in some if o['state'] == 'in' or o.get('first')):
         oldest = min((o for o in line if joins(o)), key=lambda o: o['came'], default=None)
-        if oldest: give(oldest, TURN - 1, 'the join of the next city')
+        if oldest: give(oldest, TURN - 4.35, 'the join of the next city')
     # pages of mission 1 and of missions 2 to 6 by turns
     seat = [o for o in line if o.get('turn') == 'seat' and not warm(o)]; theirs = {mission(o) for o in some if mission(o) and o['state'] == 'in'}
     if last == 'm1' and not seat:
@@ -400,6 +401,12 @@ def fits(some, ps, mem):
     # What programs were given and what lies in the swap file since long ago both stand in that sum. While nothing is being moved
     # there, the Mac's own count is the truer one: what can be had now, without what those in the line were promised and do not hold yet.
     really = float(os.environ.get('ROOM_REAL') or ('ROOM_OTHERS' not in os.environ and steady() and physical()[0]) or 0)
+    # The sum counts what programs share and what is squeezed several times over: on 22 December it said -2 GB while the Mac called 79 % free. So the
+    # Mac's own level counts too, down to a floor of 50 %, less what those in the line were promised and do not hold yet. While anything goes to the swap file nobody gets in (moving).
+    level = float(os.environ.get('ROOM_LEVEL') or ('ROOM_OTHERS' not in os.environ and re.sub(r'\D', '', subprocess.run(['/usr/sbin/sysctl', '-n', 'kern.memorystatus_level'], capture_output=True, text=True).stdout)) or 0)
+    if level > 50:
+        owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in'); free = (level - 50) / 100 * total - owed
+        if free > max(total - SPARE - others - claimed + idle, really - owed - SPARE if really else -99): return free, f'{total:.0f} GB in all, {level:.0f} % free by the Mac itself and 50 % always kept, {owed:.0f} promised to those in it'
     if really:
         owed = sum(max(0, promised(o) - o['holds']) for o in some if o['state'] == 'in')
         if really - owed - SPARE > total - SPARE - others - claimed + idle: return really - owed - SPARE, f'{total:.0f} GB in all, {really:.0f} to be had now, {owed:.0f} of it promised to those in it, {SPARE} left over'
