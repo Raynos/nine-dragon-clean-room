@@ -65,52 +65,162 @@ def roof_bridges(T,rn,most=130):
             lantern(*[m(0,w/2)[0],yd+2.2,m(0,w/2)[1]],.24,i=1.5,d=dd); n+=1; used[q['id']]+=1; used[b['id']]+=1; break
     print('walks from roof to roof',n)
 # ---- cliffs. A house on the bare rock: half on a ledge cut in it, props under its front, everything bolted. The village's own house, made plainer
-CLNO={}
-def cliffhouse(id,k,m,y,w,nf,rn,dd=None,wood=None,dy=4.4):
-    d=inv(k,m,y); f=on_wall(k,m,d); out=rn.uniform(2.2,2.8); dep=out+2.8; h=nf*2.8+.2; r_=max(rock_at(f,u,y-.3) for u in (-w/2,0,w/2))
-    if .5<r_<4.: f=on_wall(k,m,d+r_-.4)                  # where the wall curves: back until the whole width has rock behind it
-    no=lambda t:(CLNO.__setitem__((k,int(f.z//20*20),t),CLNO.get((k,int(f.z//20*20),t),0)+1),False)[1]
-    if shut_in(f,y,w): return no('rock in front')
-    if hit(f,-w/2-.2,w/2+.2,-out-.3,-.6,y-dy-1.4,y+h+.8): return no('taken')
-    if stairhit(f,w+6.6,7.,y-dy-1.4,y+h+.5,deep=.1): return no('stair')      # 3.3 m on each side: the stair's heels and small rooms come later
-    if any(not -4.5<rock_at(f,u,y+.05)<1.2 for u in (-w/2,0,w/2)) or min(rock_at(f,u,y+.05) for u in (-w/2,0,w/2))<-4.5 or any(rock_at(f,u,y-dy+.05)>3. for u in (-w/2+.7,w/2-.7)): return no('rock too far back')      # no real rock there to sit in
-    bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=dd,cliff=(k,m)); dd=P[-1]['dist']; bx('slab',id+'.floor',f,0,dep/2-out,y-.35,y+.05,w,dep,on=[id+'.cut'],mat=2,col=PAVE,g=id,dist=dd,walk=True,cliff=(k,m),strong='steel')
-    for e in (-1,1):
-        yb=y-.45-dy; u=e*(w/2-.7); vr=max(rock_at(f,u+i,yb+.5) for i in (-.4,0,.4)); steep=vr+out<2.; ya=yb+.45 if steep else yb; a=f(u,vr+.2 if steep else vr-.22); c=f(u,-out+.4); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a[0],ya,a[1]),(c[0],y-.4,c[1]))),(math.dist((a[0],ya,a[1]),(c[0],y-.4,c[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a[0],ya,a[1]),(c[0],y-.4,c[1])),pin=[f'{id}.pad{e}',id+'.floor'])
-    bx('shell',id,f,0,dep/2-out+.2,y+.05,y+h,w-.2,dep-.5,on=[id+'.floor'],mat=1,col=wood or rn.choice(SHED+HOME),em=.65,g=id,dist=dd,strong='timber',seed=rn.randrange(9999)); g=f.by(0,-out+.45); db(g,0,dep/2-.4,y+h,y+h+.16,w+.7,dep+.5,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
-    grow(g,w-.4,y+.4,y+h,0,g.yw,dd,rn,1.,1.); mess(g,w,y+.3,y+h,0,dd,rn,'old',False); lamp(*[g(0,-1.4)[0],y+1.6,g(0,-1.4)[1]],(1.,.62,.25),2.2,dd); return True
 def slopeframe(k,s,w,lo,hi,rn):
     """how a steep city holds its rock: a lattice of concrete beams bolted to the face, with weeps and weeds in the squares"""
     dd=None
     for y in np.arange(lo+3.,hi-1.,3.4): f=on_wall(k,s,inv(k,s,y)); db(f,0,-.12,y-.22,y+.22,w,.5,0,(.44,.43,.40)); [db(f,u,-.35,y-.3,y+.3,.55,.5,0,(.50,.49,.46)) for u in np.arange(-w/2+.4,w/2,3.4)]
     for u in np.arange(-w/2+.4,w/2,3.4):
         for y in np.arange(lo+1.3,hi-1.,3.4): f=on_wall(k,s+u,inv(k,s+u,y)); db(f,0,-.1,y-1.7,y+1.75,.42,.46,0,(.44,.43,.40)); r=rn.random(); r<.16 and wall_tree(f,y,rn,.45); r>.9 and pipe((*f(1.,-.1)[:1],y,f(1.,-.1)[1]),(*f(1.,-.2)[:1],y-rn.uniform(2,8),f(1.,-.2)[1]),.07,(.34,.15,.09),3)
+PITCH={('W',3):6.25,('W',4):6.25,('W',5):50/9,('E',3):20/3,('E',4):65/12,('E',5):6.25}      # from one row of homes to the next: every third lies level with a street of the wall stairs
+ROWPATH=1.9; ROWEND=[]                                   # width of the path before the doors; and the ends of every row, for the links to streets nearby
+def rowcell(id,k,m,y,L,F_,out,nf,dy,rn,house=True,clear=(),shift=0.):
+    """one length of a row on the cliff: a floor let into the rock and bolted, its front 1.5 m the path that everybody walks on, and on it a house whose door opens on the path; or only the path"""
+    f=on_wall(k,m,F_+out).by(shift,0.); h=nf*2.8+.2; dep=out+(2.6 if house else 1.4); dd=None
+    if house: bx('foundation',id+'.cut',f,0,1.5,y-1.4,y-.35,L,2.4,on='rock',mat=5,col=STONE,g=id,cliff=(k,m)); dd=P[-1]['dist']
+    bx('slab',id+'.floor',f,0,dep/2-out,y-.35 if house else y-.3,y,L,dep,on=[id+'.cut'] if house else 'rock',mat=2 if house else 11,col=PAVE if house else (.20,.13,.08),g=id,dist=dd,walk=True,cliff=(k,m),strong='steel',clear=list(clear)); dd=P[-1]['dist']
+    if house:
+        for e in (-1,1):
+            yb=y-.5-dy; u=e*(L/2-.7); vr=max(rock_at(f,u+i,yb+.5) for i in (-.4,0,.4)); a_=f(u,vr-.22); c_=f(u,-out+1.); bx('foundation',f'{id}.pad{e}',f,u,vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=dd,cliff=(k,m+u)); add('raker',f'{id}.prop{e}',tuple((p+q_)/2 for p,q_ in zip((a_[0],yb,a_[1]),(c_[0],y-.45,c_[1]))),(math.dist((a_[0],yb,a_[1]),(c_[0],y-.45,c_[1])),.4,.4),0,on=[f'{id}.pad{e}'],mat=0,col=rn.choice(((.16,.10,.07),(.30,.12,.08),(.25,.25,.25))),g=id,dist=dd,ends3=((a_[0],yb,a_[1]),(c_[0],y-.45,c_[1])),pin=[f'{id}.pad{e}',id+'.floor'])
+        v0=-out+ROWPATH; v1=2.3; bx('shell',id,f,0,(v0+v1)/2,y,y+h,L-.35,v1-v0,on=[id+'.floor'],mat=1,col=rn.choice(SHED+HOME),em=.65,g=id,dist=dd,strong='timber',seed=rn.randrange(9999)); g=f.by(0,v0)
+        db(g,0,(v1-v0-1.)/2,y+h,y+h+.14,L-.05,v1-v0+1.2,3,rn.choice((TIN,(.24,.12,.08),(.13,.22,.26),(.30,.17,.12))),dist=dd)
+        u=rn.choice((-1,1))*L*.22; db(g,u,-.03,y+.02,y+2.15,1.,.08,3,rn.choice(((.34,.07,.05),(.10,.22,.24),(.20,.12,.07),(.12,.24,.12))),dist=dd); db(g,-u,-.03,y+.9,y+2.1,1.7,.08,11,(.9,.62,.3),em=1.1,dist=dd); lantern(*[g(u+.8,-.25)[0],y+2.55,g(u+.8,-.25)[1]],.2,i=1.5,d=dd)      # door, window, a lamp over head height
+        if nf>1: db(g,0,-.03,y+3.6,y+4.9,L*.6,.08,11,(.85,.6,.3),em=.9,dist=dd)
+        for e in (-1,1): rn.random()<.5 and ball(*[g(e*(L/2-.45),-.15)[0],y+.45,g(e*(L/2-.45),-.15)[1]],(.2,.35,.2),(.06,.15,.05),0,6,dd)
+        rn.random()<.35 and wash(g,0,y+.2,-ROWPATH-.5,g.yw,dd,rn); rn.random()<.25 and db(f,rn.uniform(-1,1),-out-.5,y+2.7,y+3.5,1.6,.12,4,rn.choice(((1.,.35,.12),(.2,.8,.75),(1.,.7,.2))),em=1.2,dist=dd,seed=rn.randrange(999))
+    rail(f,-L/2,L/2,-out+.05,y,dd,(.36,.09,.06)); return True
+OWN_=['',0.]
+def cellplace(k,m,y,L,nf,dy,house=True,but=None):
+    """how deep the rock lies behind this length of a row (as on_wall counts), or None and why: nothing may stand there, and the rock has to be there"""
+    d=inv(k,m,y); f=on_wall(k,m,d); r_=max(rock_at(f,u,y-.3) for u in (-L/2,0,L/2))
+    if r_>4.: return None,'the cliff bends away'
+    if r_>.5: d+=r_-.4; f=on_wall(k,m,d)
+    h=nf*2.8+.2 if house else 1.9; low=dy+1.5 if house else 2.5
+    if shut_in(f,y,L): return None,'rock in front'
+    if hit(f,-L/2-.1,L/2+.1,-4.,-.6,y-low,y+h+.4,but=but): return None,'taken'
+    if stairhit(f,L+(8.4 if house else 4.2),7.,y-low,y+h+.4,deep=.1): return None,'stair'      # the stair's heels and small rooms come later
+    if any(k_==k and abs(m-m_)<L/2+r2+.1 and a_-.5<y+2.2 and y-2.5<b_+.5 and not (but and but[:-1]==OWN_[0] and m_==OWN_[1]) for k_,m_,r2,a_,b_ in SPANS): return None,'another stair'
+    no=solid([(f(u,v)[0],y+h_,f(u,v)[1]) for u in (-L/2+.4,-L/4,0,L/4,L/2-.4) for v in (-2.9,-2.2) for h_ in (.6,1.6)])
+    if no: return None,'painted'
+    if near_duct(f(0,-1.8)[0],y+1.5,f(0,-1.8)[1],3.6): return None,'duct'
+    R=[rock_at(f,u,y+.05) for u in (-L/2,0,L/2)]
+    if max(R)>1.2 or min(R)<-4.5 or house and any(rock_at(f,u+i,y-dy)>2.6 for u in (-L/2+.7,L/2-.7) for i in (-.4,0,.4)): return None,'rock too far back'
+    return d,''
+def rowrun(id,k,j,cols,lo,hi,rn,n):
+    """one stretch of open cliff: rows of homes, one path before each, and one folding stair from the shelf below that lands on every row. Its landings lie by turns at its one end and its other: so the rows on the other side of it lie half a storey lower, level with the landings between"""
+    p=PITCH[k,j]; ys=[lo+p*(i+1) for i in range(int((hi-6.-lo)/p))]; yl=[lo]+[y for a,b in zip([lo]+ys,ys) for y in ((a+b)/2,b)]
+    if not ys: return
+    a,c=cols[0][0]-cols[0][1]/2,cols[-1][0]+cols[-1][1]/2; _A.clear(); OWN_[:]=['',0.]; dy0=min(1.6,p-4.2); X=np.arange(a+1.8,c-1.7,3.6); mids=[y-p/2 for y in ys]; free,low_=(np.array([[(L_ is ys or r>0) and cellplace(k,m,y,3.5,1,dy0,False)[0] is not None for r,y in enumerate(L_)] for m in X]).reshape(len(X),len(ys)) for L_ in (ys,mids)); had,had2=np.zeros_like(free),np.zeros_like(free)
+    ST_=[]
+    def opens(m,flip,half,n_,L0):                             # the lengths of row a stair here would open: on the side of its row landings, and half a storey lower on the other side
+        for side,ok,done,li in ((flip,free,had,1),(-flip,low_,had2,0)):
+            i0=np.searchsorted(X,m+half) if side>0 else np.searchsorted(X,m-half)-1
+            for r in range(len(ys)):
+                i=i0
+                while (-1 if L0 else 0)<=2*r+li-L0<n_ and 0<=i<len(X) and ok[i,r] and not any(abs(X[i]-t[0])<t[3]+1.8 for t in ST_ if t[0]!=m): yield done,i,r; i+=int(side)
+    memo={}; STOPS.clear(); up=max(1,math.ceil((hi+.05-ys[-1])/3.2)); down=yl+[ys[-1]+(hi+.05-ys[-1])*(i+1)/up for i in range(up)]
+    while len(X)>3 and len(ST_)<5 and id!='u.clE424':  # (E4 24: the cliff bends there, and its own houses stood in the only stair that fits)
+        # stairs: the one that opens the longest rows first, landing towards the left or the right, until another would open less than 25 m
+        best=(6,)
+        for m in np.arange(a+3.8,c-3.7,3.):
+            if any(abs(m-t[0])<8.6 for t in ST_): continue
+            for flip in (1.,-1.):
+                if (m,flip) not in memo:             # up from the shelf below; and if something stands in the way there, down from the shelf above, as deep as the rock is free
+                    q=stairplan(k,m,yl,wide=6.6,flip=flip); O=[(q['n'],q['run']/2+.75,0)]; b_=0
+                    while q['n']<.6*(len(yl)-1) and b_<len(ys)-1 and round((m-a-3.8)/3.)%2==0 and len(memo)<900:      # every 6 m will do
+                        q=stairplan(k,m,[ys[b_]]+down[2*b_+3:],wide=6.6,flip=flip); full=len(down)-2*b_-3
+                        if q['n']>=full: O.append((q['n'],q['run']/2+.75,2*b_+2)); break
+                        b_+=q['n']//2+1
+                    memo[m,flip]=O
+                for q,half,L0 in memo[m,flip]:
+                    gain=sum(not (had[i,r] or had2[i,r]) for done,i,r in opens(m,flip,half,q,L0))
+                    if gain>best[0]: best=(gain,m,flip,half,L0)
+        if len(best)<2:
+            if not ST_ or os.environ.get('WHY'): print('   cliff run',id,'stairs',len(ST_),'from',lo,'m, no more:',int(free.sum()),'of',free.size,'places free;',[(m_,*v) for (k_,m_),v in sorted(STOPS.items(),key=lambda t:-t[1][0])[:7]])
+            break
+        _,m,flip,half,L0=best; yq=[ys[L0//2-1]]+down[L0+1:] if L0 else yl; nm=f'{id}{"" if not ST_ else "xyzw"[len(ST_)-1]}s'; pl=stairplan(k,m,yq,wide=6.6,flip=flip); nn=cliffstair(nm,k,m,yq[0],yq[-1],rn,ys=yq[1:],wide=6.6,flip=flip,high=L0>0); _A.clear(); memo={k_:v for k_,v in memo.items() if abs(k_[0]-m)>16.}      # a plan far from the new stair stays good
+        if not nn: free[abs(X-m)<3.]=low_[abs(X-m)<3.]=False; ST_.append((m,flip,pl,.1,'none',L0)); continue
+        n['stairs']+=1; n['stairs from above']+=L0>0; n['landings']+=nn; ST_.append((m,flip,pl,half,nm,L0))
+        for done,i,r in list(opens(m,flip,half,len(pl['e']),L0)): done[i,r]=True
+    ST_=sorted(t for t in ST_ if t[4]!='none'); cuts=[(a,None)]+[(None,t) for t in ST_]+[(c,None)]
+    for side,((a0,t0),(a1,t1)) in enumerate(zip(cuts,cuts[1:])):
+        s=a0 if t0 is None else t0[0]+t0[3]; e_=a1 if t1 is None else t1[0]-t1[3]; W_=e_-s
+        if W_<2.6: continue
+        z=max(1,round(W_/5.7)); T=[(s+W_*(i+.5)/z,W_/z,next((q[2] for q in cols if abs(q[0]-s-W_*(i+.5)/z)<=q[1]/2),'house')) for i in range(z)]
+        up_=lambda t,far:bool(t) and t[1]==far; LV=[(y,2*r+1) for r,y in enumerate(ys)]
+        lands=lambda t,far,li:bool(t) and (t[1]==far)==(li%2==1) and (-1 if t[5] else 0)<=li-t[5]<len(t[2]['e']); own_=lambda t,li:f'{t[4]}.{li-t[5]}' if li>=t[5] else f'{t[4]}.foot'
+        if (t0 or t1) and not up_(t0,1.) and not up_(t1,-1.): LO=[(mids[r],2*r) for r in range(1,len(ys)) if lands(t0,1.,2*r) or lands(t1,-1.,2*r)]; LV=sorted(LO+[q for q in LV if all(abs(q[0]-y_)>p-.01 for y_,_ in LO)])      # no row landing on either side of this stretch, only the ones between: where the stair stands the rows lie level with those
+        for r,(y,li) in enumerate(LV):
+            nf=1; dy=min(1.6,p-(nf*2.8+.2)-1.2); D=[]; NF={}
+            for m,w,kd in T:
+                own=t0[4]+'.' if t0 and not D else t1[4]+'.' if t1 and len(D)==len(T)-1 else None; own and OWN_.__setitem__(slice(None),[own[:-1],(t0 if t0 and not D else t1)[0]])      # the stair is straight and the wall is not: the first floor may run a hand's breadth into its own landings
+                hs=kd=='house' and max(abs(v) for v in B[k].at(m,inv(k,m,y)))<243.5; d=None; why=''
+                for nf_ in ((2,1) if r==len(LV)-1 else (1,)):      # nobody lives over the top row: two storeys there wherever they fit
+                    if hs and d is None: d,why=cellplace(k,m,y,w-.04,nf_,dy,True,own); NF[len(D)]=nf_
+                if d is None: hs and n.update({why:1}); hs=False; d,why2=cellplace(k,m,y,w-.04,1,dy,False,own); os.environ.get('WHY') and own and r in(0,3,5) and print('   WHY row',id,r,'first length:',why,'|',why2,'|',hit(on_wall(k,m,inv(k,m,y)),-w/2,w/2,-3.6,-.6,y-.8,y+2.3))
+                D.append([m,w,d,hs])
+            AN={i_:(t[2],t[2]['e'][max(0,li-t[5])]-2.9) for i_,t,fl in ((0,t0,1.),(len(D)-1,t1,-1.)) if lands(t,fl,li)}      # the landing of this row: the path runs on from it
+            Q=[None if d is None else d-3.7 for _,_,d,_ in D]
+            for _ in range(len(Q)):                          # the path steps in and out 0.3 m at most from one house to the next
+                for i in range(len(Q)):
+                    if Q[i] is None: continue
+                    nb=[Q[i_] for i_ in (i-1,i+1) if 0<=i_<len(Q) and Q[i_] is not None]+([AN[i][1]] if i in AN else [])
+                    if nb: Q[i]=min(Q[i],min(nb)+.3)
+            row=[]
+            for i,((m,w,d,hs),F_) in enumerate(zip(D,Q)):
+                if d is None or d-F_>5.3: row and ROWEND.append((k,j,y,row)); row=[]; n['gaps']+=1; continue
+                g_=on_wall(k,m,F_); half_={1:w/2-.02,-1:w/2-.02}; pts=[]
+                if i in AN: pl=AN[i][0]; pts.append([(pl['f'](pl['su']*(1 if li%2 else -1)*(pl['run']/2+.75),v),1.) for v in (F_,d+2.6)])      # as far as the edge of the landing
+                for i_ in (i-1,i+1):                     # every floor reaches to the middle between it and its neighbour, as far as there is room at the front and at the back: along a bend the wall is longer or shorter than its foot
+                    if 0<=i_<len(D) and Q[i_] is not None:
+                        pts.append([((t.x,t.z),w/(w+D[i_][1])) for v in (F_,d+2.6) for t in (on_wall(k,D[i_][0],v),)])
+                for q_ in pts: U_=[((x_-g_.x)*g_.tx+(z_-g_.z)*g_.tz,c_) for (x_,z_),c_ in q_]; half_[1 if U_[0][0]>0 else -1]=min(w*.75,min(abs(u_)*c_ for u_,c_ in U_)-.02)
+                L=half_[1]+half_[-1]; shift=(half_[1]-half_[-1])/2
+                if L<2.4: row and ROWEND.append((k,j,y,row)); row=[]; n['too narrow']+=1; continue
+                id_=f'{id}{"abcdefg"[side]}{i}h{r}'; rowcell(id_,k,m,y,L,F_,d-F_,NF.get(i,1) if hs else 1,dy,rn,hs,[t[4]+'.*' for t in (t0 if i==0 else None,t1 if i==len(D)-1 else None) if t],shift); n['homes' if hs else 'only path']+=1
+                if row and Q[i-1] is not None:               # on an outside bend a wedge stays open between two floors: a loose steel plate over it
+                    rowgap(row[-1]+'.floor',id_+'.floor',y,k,m-w/2,max(F_,Q[i-1]),min(F_,Q[i-1]))
+                if i in AN:                                  # and the same between the landing of a stair and the first floor of its row
+                    t,sd=(t0,-1) if i==0 and lands(t0,1.,li) else (t1,1); openend(own_(t,li),id_+'.floor'); rowgap(own_(t,li),id_+'.floor',y,k,m+sd*w/2,F_,min(F_,AN[i][1]),'.stepplate')
+                for t,far in ((t0 if i==0 else None,1.),(t1 if i==len(D)-1 else None,-1.)):      # this floor ends beside a stair that doesn't land on it: a rail across its end
+                    if t and not lands(t,far,li):
+                        q_=P[IX[id_+'.floor']]; g=F(q_['c'][0],q_['c'][2],q_['yaw']); s_=on_wall(k,t[0],F_); e=1. if math.dist(g(1.,0),(s_.x,s_.z))<math.dist(g(-1.,0),(s_.x,s_.z)) else -1.; realrail(f'{id_}.floor.rle',g(e*(q_['size'][0]/2-.06),-q_['size'][2]/2+.05),g(e*(q_['size'][0]/2-.06),-q_['size'][2]/2+ROWPATH+.1),y,y,id_+'.floor',q_['dist'])
+                row.append(id_)
+            row and ROWEND.append((k,j,y,row))
+def openend(a,b):
+    """the painted rail across the end of a landing goes where a row runs on from it"""
+    if a not in IX or b not in IX: return
+    o,q=P[IX[a]],P[IX[b]]; f=F(o['c'][0],o['c'][2],o['yaw']); y=o['c'][1]+o['size'][1]/2; loc=lambda x,z:((x-f.x)*f.tx+(z-f.z)*f.tz,-(x-f.x)*f.tz+(z-f.z)*f.tx); e=1. if loc(q['c'][0],q['c'][2])[0]>0 else -1.
+    DR[:]=[r for r in DR if r is None or r[0]!=3 or abs(r[1][1]-y-.55)>.05 or math.dist((r[1][0],r[1][2]),(f.x,f.z))>4. or min(r[2][0],r[2][2])>.2 or abs(loc(r[1][0],r[1][2])[0]-e*(o['size'][0]/2-.05))>.12]
+def rowgap(a,b,y,k,m,F_,front,end='.walkplate'):
+    if a not in IX or b not in IX: return
+    o,q=P[IX[a]],P[IX[b]]; f1,f2=(F(t['c'][0],t['c'][2],t['yaw']) for t in (o,q)); sg=1 if (f2.x-f1.x)*f1.tx+(f2.z-f1.z)*f1.tz>0 else -1; s2=1 if (f1.x-f2.x)*f2.tx+(f1.z-f2.z)*f2.tz>0 else -1; at=on_wall(k,m,front)(0,0)
+    fr=lambda q,f_,sd:min((f_(sd*q['size'][0]/2,v) for v in (-q['size'][2]/2,q['size'][2]/2)),key=lambda t:math.dist(t,at)); A_,C_=fr(o,f1,sg),fr(q,f2,s2)
+    if math.dist(A_,C_)>.06: ROWGAP.append((a,b,A_,C_,y,k,m,F_,end))
+ROWGAP=[]
+def rowplates(n):
+    """the wedges between two floors of a row on an outside bend: a loose steel plate, 1.3 m wide, that lies on both"""
+    for a,b,A_,C_,y,k,m,F_,end in ROWGAP:
+        L=math.dist(A_,C_); n['widest wedge']=max(n['widest wedge'],round(L,2)); g=on_wall(k,m,F_); x,z=(A_[0]+C_[0])/2-g.tz*.8,(A_[1]+C_[1])/2+g.tx*.8; f=F(x,z,math.degrees(math.atan2(-(C_[1]-A_[1]),C_[0]-A_[0])))
+        if L>1.6: n['wedges too wide']+=1; continue
+        bx('slab',b[:-6]+end,f,0,0,y,y+.05,L+.8,1.3,on=[a,b],pin=[a],mat=3,col=(.30,.30,.29),g=b[:-6]+end,walk=True,strong='steel'); n['plates']+=1
 def cliffs(rn):
-    """walk every wall above 0 and put something on each stretch of rock that is still bare"""
-    n=collections.Counter(); D0=DOOR['s']
+    """walk every wall above 0 and put rows of homes on each stretch of rock that is still bare"""
+    n=collections.Counter(); D0=DOOR['s']; qn=0
     for k in 'WE':
         for j in (3,4,5):
-            lo,hi=TOPS[k][j-1],TOPS[k][j]; s=6.; q=0
+            lo,hi=TOPS[k][j-1],TOPS[k][j]; s=6.; runs=[[]]
             while s<B[k].len-6:
-                w=rn.uniform(6.4,9.4); m=s+w/2; s+=w+rn.uniform(.1,.7); x,z=B[k].at(m,inv(k,m,lo+4)-1.)
-                if max(abs(x),abs(z))>243: continue
-                if k=='E' and j<5 and -51.5<z<-8.5: n['the stair helper has it']+=1; continue      # agreed: the strip round the two big stair stacks is theirs
-                vill=k=='W' and j==4 and sW(-126)<m<sW(-40)
-                if vill or (k=='W' and abs(m-D0)<16 and j==4): continue
-                open_=[y for y in np.arange(lo+7.,hi-7.,6.6) if not hit(on_wall(k,m,inv(k,m,y)),-w/2,w/2,-3.4,-.7,y-5.6,y+6.2) and not near_duct(*[(p[0],y,p[1]) for p in (B[k].at(m,inv(k,m,y)-1.),)][0],6.)]
-                if len(open_)<2: n['taken']+=1; continue
-                r=rn.random(); q+=1; id=f'u.cl{k}{j}{q}'
-                if r<.80:
-                    y=lo+6.4; i=0                       # from the bottom up, each with its props clear of the roof below
-                    while y<hi-6.5:
-                        nf=rn.choice((1,1,2,2)); nf=nf if y+nf*2.8<hi-3.6 else 1; dy=rn.uniform(1.3,2.); wd_=min(w-.5,rn.uniform(5.6,8.6)); done=cliffhouse(f'{id}h{i}',k,m+rn.uniform(-1.,1.)*max(0.,w-.4-wd_)/2,y,wd_,nf,rn,dy=dy); i+=1
-                        if done: _A.clear(); n['homes']+=1; y+=nf*2.8+.6+rn.uniform(3.2,4.)
-                        else: y+=1.6
-                elif r<.90: n['stairs']+=1 if cliffstair(id+'s',k,m,lo,hi,rn,wide=4.) else 0
-                elif r<.95: slopeframe(k,m,w,open_[0]-6,open_[-1]+6,rn); n['frames']+=1
-                else: [wall_tree(on_wall(k,m+rn.uniform(-w/3,w/3),inv(k,m,y)),y,rn,rn.uniform(.7,1.2)) for y in open_]; f=on_wall(k,m,inv(k,m,lo+4)-1.2); [pipe((*f(u,0)[:1],lo,f(u,0)[1]),(*on_wall(k,m,inv(k,m,hi)-.5)(u,0)[:1],hi,on_wall(k,m,inv(k,m,hi)-.5)(u,0)[1]),rn.uniform(.12,.34),rn.choice(((.34,.14,.08),(.33,.33,.31),(.16,.26,.30))),3) for u in (-2,-1.1,1.6)]; n['trees']+=1
-    print('bare cliff now has',dict(n))
-    print('refused by the gate',{t:v for t,v in CLNO.items() if t[0]=='E' and -20<=t[1]<=40})
+                w=rn.uniform(6.6,8.8); m=s+w/2; s+=w; x,z=B[k].at(m,inv(k,m,lo+4)-1.); ok=max(abs(x),abs(z))<=243
+                if ok and k=='E' and j<5 and -51.5<z<-8.5: n['the stair helper has it']+=1; ok=False      # agreed: the strip round the two big stair stacks is theirs
+                ok=ok and not (k=='W' and j==4 and sW(-126)<m<sW(-40)) and not (k=='W' and abs(m-D0)<16 and j==4)
+                if ok:
+                    open_=[y for y in np.arange(lo+6.,hi-6.,6.) if not hit(on_wall(k,m,inv(k,m,y)),-w/2,w/2,-3.4,-.7,y-2.,y+3.4)]; ok=len(open_)>=2; n['taken']+=not ok
+                if not ok: runs[-1] and runs.append([]); continue
+                fr_=rn.random()>.94; fr_ and (slopeframe(k,m,w,open_[0]-6,open_[-1]+6,rn),n.update(frames=1)); runs[-1].append((m,w,'frame' if fr_ else 'house'))
+            for R_ in runs:
+                if R_: qn+=1; n['runs']+=1; rowrun(f'u.cl{k}{j}{qn}',k,j,R_,lo,hi,rn,n)
+            _A.clear()
+    rowplates(n); print('bare cliff now has',dict(n))
 def rim(rn):
     """the walls just past the edge of the cube, 243 to 330 m out: homes on the bare rock there too. Only seen, never walked and never tested: nobody gets there"""
     n=0

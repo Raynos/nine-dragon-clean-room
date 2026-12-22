@@ -20,6 +20,10 @@ with contextlib.redirect_stdout(Both()):
     try: r=T.run(C.widen(os.environ['G']),v=int(os.environ.get('V') or 3),name=name)
     except SystemExit as e: print('VERDICT',name,'none:',e); sys.exit(1)
 import re,subprocess
-h=os.environ['COLLAPSE']; core=subprocess.run(['git','-C',h,'log','-1','--format=%h','--','core.py'],capture_output=True,text=True).stdout.strip()+('+' if subprocess.run(['git','-C',h,'diff','--quiet','HEAD','--','core.py']).returncode else '')      # which tester said it; + means its file differs from what is committed
+def pinned(h):
+    """a copy of an older tester outside the tree says in COMMIT which one it is: only believed if its file is that commit's, bit for bit"""
+    if not os.path.exists(h+'/COMMIT'): return None
+    g=lambda *a:subprocess.run(['git',*a],capture_output=True,text=True).stdout.strip(); c=open(h+'/COMMIT').read().split()[0]; return c+('' if g('hash-object',os.path.realpath(h+'/core.py'))==g('rev-parse',c+':docs/research/v2-for-real/big/tools/collapse/core.py') else '+')
+h=os.environ['COLLAPSE']; core=pinned(h) or subprocess.run(['git','-C',h,'log','-1','--format=%h','--','core.py'],capture_output=True,text=True).stdout.strip()+('+' if subprocess.run(['git','-C',h,'diff','--quiet','HEAD','--','core.py']).returncode else '')      # which tester said it; + means its file differs from what is committed
 m=re.search(r'NOT PINS: (\d+)',out.getvalue()); bad=int(m[1]) if m else 0
 print('VERDICT',name,'fell',r['fell'],'of',r['of'],'| bad pins',bad,'| over 100%',sum(h[1]>=100 for h in r['hot']),'| lean',r['lean'],'| on air',len(r['onair']),'| no verdict, clamps' if bad else '| big blocks' if os.environ.get('FINE','0') in('','0') else '| small blocks',answer(KEEP[-1]) if KEEP else '| verdict not told',*(('| deepest foot %.0f mm'%(1000*r['feet']['deep'][0]),r['feet']['deep'][1]) if r.get('feet') else ()),'| storm',os.environ.get('WIND','0'),'streets','EMPTY' if os.environ.get('EMPTY')=='1' else 'full','| core.py',core)

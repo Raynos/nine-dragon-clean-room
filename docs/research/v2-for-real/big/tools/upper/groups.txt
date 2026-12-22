@@ -6,7 +6,7 @@ beach|u.beach*
 crown|u.last*,u.engine1,u.engine2,u.engine3,u.engine5,u.engine6,u.shed*,u.switchhouse,u.fung
 rich|u.rich*,u.gap*,u.gallery*,u.engine7,u.engine8,u.engine9,u.engine10
 kites|u.kite*,u.tall*,u.yard*,u.enginehouse,u.engine4,u.kr*
-gardens|u.garden*,u.teahouse,u.cloudbridge,u.footbridge*,u.villa*,u.richA*,u.lastlawn*
+gardens|u.garden*,u.teahouse,u.cloudbridge,u.footbridge*,u.villa*,u.richA*,u.lastlawn*,u.cloudstair*,u.kite row25,u.kite row26,u.kite row27
 richA|u.richA*
 mover|u.mover,u.bridgehead
 new|u.new*,drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.floor40*
@@ -18,4 +18,5 @@ walls|u.W*,u.E*
 places|u.staff*,u.climb*,u.rink,u.summer*,u.cablestep*,u.fronthall,u.seven*,u.water*,u.records*
 lanes|u.tower road*,u.fan row*,u.kite row*,u.engine row*
 walks|@walks
-ways|u.way*,u.vstair*,u.carp*,rise.Wbowl3*,rise.Wgorge4*,u.beach*,u.laststair*,u.W5j0*
+ways|u.way.carp*,u.way.goldhead*,u.way.seven*,u.way.w5*,u.way.engine*,u.way.beach*,u.vstair*,u.vfoot,u.engine row13,u.goldS15,u.goldS14,u.seven6*,u.sevenstair*,u.carp*,rise.Wbowl3*,rise.Wgorge4*,u.beach*,u.laststair*,u.W5j0*
+links|u.streetstair*,u.ledgepath*,u.way.row*,u.way.to*,u.carpplate*

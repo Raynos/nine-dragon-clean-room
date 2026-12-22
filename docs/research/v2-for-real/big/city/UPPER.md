@@ -39,21 +39,43 @@ time; zeros of the earlier one stay good.
 | Hanging Village, 67 houses    |   1183 |    0 |   101 | 30b28315 |
 | The Carp and its ledges       |    513 |    0 |    56 | 30b28315 |
 | The Carp, no wind             |    513 |    0 |    35 | 30b28315 |
-| Cliff homes, west             |   3209 |    0 |   164 | 30b28315 |
-| New Tower, no stair in it     |  10106 |   46 |     0 | 30b28315 |
+| Cloud Gardens                 |   1045 |    0 |     0 | 30b28315 |
+| Doors, halls, water main      |    400 |   63 |    18 | 30b28315 |
+| Walks from roof to roof       |   5575 |   11 |    76 | 30b28315 |
+| New Tower, stair up to 120 m  |  10532 |  396 |     4 | 30b28315 |
+| New Tower with its core, 1st  |  11534 |   93 |    11 | 30b28315 |
+| New Tower with its core, 2nd  |  11507 |   45 |    12 | 30b28315 |
 
-**Not run yet on today's drawing:** Gold Street, beach, Last Stair and engines,
-Four Towers, Kite Roofs, Cloud Gardens, moving streets, White Wards, Goodnight
-Bridge, cliff homes east, upper walls, doors and halls, walks, new ways, and the
-New Tower with its new stair. Older numbers for them are worth nothing now: the
-drawing or the tester has changed since.
+**One storm with nothing fallen is enough for a part**, by the owner's word of
+22 December. Parts of the Red Door and its neighbours keep the strict test.
 
-What falls, and why:
+**Every number above is older than the drawing.** Since then the cliff homes,
+the doors on the cliffs, the water main's stair, rich tower A and the New
+Tower's stair have been drawn anew, and four stairs have been added. None of
+that has been through a storm. The storm runs of 22 December start at 20:00.
 
-- **New Tower:** all 46 are pieces of the Drum under it, two door posts first
-  (176% and 165%). With a stair cast in at both ends 635 fell: the tower's
-  slices move against each other in the wind and tore it. The stair now holds at
-  its lower landing only; its head stands on a rocker, 5 cm free.
+What fell, and why:
+
+- **New Tower:** a stair all the way up to floor 40 fell three times (635, 586
+  and 396 blocks). Its landings hung 3.5 m free. Now a short stair goes from
+  the street to a lobby at 9.5 m, each landing with something under it. From
+  there a core of four concrete walls with a lift and a stair is to go up. It is
+  drawn, but switched off (`NEWCORE=1`) until it has stood through a storm. So
+  floor 40 and the 4,327 homes above it cannot be reached yet.
+- **The core, two runs by day on 22 December:** it does not stand yet. In the
+  first, 93 blocks fell. The runner printed 42 names, all stair rails. In the
+  second, 45 fell: 25 landings, 10 flights and their 10 rails. That run is no
+  verdict, because bolts on 18 light walls held like clamps. In both, nothing of
+  the core's concrete walls fell in the names we have, and nothing of the Drum.
+  Best guess: the steel flights were held at both ends and worked as struts
+  between the storeys. They are now held at the foot only. That is not run yet.
+- **Doors, halls, water main:** mostly landings of the water main's stair, up to
+  8 m out of the rock. They have steel props now. The first 13 of these stood
+  about 80 m beside their stairs and held nothing; `props.py` finds such things.
+- **Walks from roof to roof:** 11 blocks, of five walks and one cliff house. The
+  houses under them have been drawn anew, so they are to be tested again first.
+- **The beach:** the seats of ribs 8 to 11 shear in round 8 of the whole city's
+  storm. Why is not proven yet, so the ribs and seats stay as they are.
 - **Small margins:** `u.carphall.0` reaches 97% of what it can bear.
 
 - **Houses count with 1/1.8 (concrete, brick) or 1/1.6 (timber) of their
@@ -68,14 +90,14 @@ What falls, and why:
 | District               |houses | homes |
 |------------------------|------:|-------:|
 | Hanging Village        |    67 |     67 |
-| Cliff homes            |   578 |    578 |
+| Cliff homes            |   615 |    615 |
 | Seven doors            |     7 |      7 |
 | Goodnight Bridge       |    46 |     83 |
 | Gold Street            |    35 |    186 |
 | Four Towers and gaps   |    31 |   1554 |
 | Kite Roofs             |    28 |    174 |
-| Upper walls, west      |    76 |    861 |
-| Upper walls, east      |    85 |    673 |
+| Upper walls, west      |    76 |    900 |
+| Upper walls, east      |    86 |    710 |
 | Last Stair             |     9 |    327 |
 | White Wards            |     7 |      7 |
 | Cloud Gardens, villas  |     8 |      8 |
@@ -83,11 +105,26 @@ What falls, and why:
 | Moving streets         |    48 |     62 |
 | The Carp               |    12 |     12 |
 
-Together about 8924. The cliffs held 596 homes in an older state and the upper
-walls 45 more: 63 homes are still owed somewhere else. How many cliff homes find
-room changes with the skeleton under them. A free-standing house of up to two floors is one
+Together about 9038. How many cliff homes find room changes with the skeleton
+under them. A free-standing house of up to two floors is one
 home; in bigger buildings one home for every 45 m2 of floor
 (`tools/upper/homes.py`).
+**Reached on foot from the start:** 4141 of 4711 homes without the New Tower
+(88%), counted by their district's place on the map:
+
+| District          | Reached | Homes | Share |
+|-------------------|--------:|------:|------:|
+| Goodnight Bridge  |      90 |    90 |  100% |
+| Cloud Gardens     |      84 |    86 |   98% |
+| Engine Row        |     540 |   580 |   93% |
+| The Four Towers   |    1753 |  1883 |   93% |
+| Kite Roofs        |     154 |   174 |   89% |
+| Hanging Village   |     482 |   557 |   87% |
+| Station Road      |     512 |   647 |   79% |
+| West Market       |     507 |   645 |   79% |
+| Kitchen Line      |      19 |    41 |   46% |
+| White Wards       |       0 |     7 |    0% |
+
 Homes past the edge of the cube, beyond 243 m, are only drawn. Nobody can get
 there, and they are in no count and no test.
 
@@ -99,6 +136,12 @@ there, and they are in no count and no test.
    way leads there. The stairs helper draws the ways into the Cloud Gardens.
 3. White Wards and Cloud Gardens need rooms at street level like Gold Street.
 4. Towers taller than is safe for their base, in a storm from one side.
+5. Homes nobody can walk to yet: the rows E3 22 (61 homes) and W4 10 (48) on
+   the cliffs, where a piece of path is missing beside the stair; the house
+   W4h1l2 (44); the moving streets (38); the rows E4 24, W3 3, E4 27, E4 25 and
+   E4 23, whose stair is missing or cut off.
+6. Pictures of the footbridge, the cloud stair, the cliff stairs and the core.
+   Nobody has looked at them yet.
 
 ### Rules for stairs and ways
 
@@ -106,14 +149,23 @@ there, and they are in no count and no test.
   flight in the drawing: steps up to 25 cm, 2 m of air, something to stand on.
   It also asks whether each landing is reached from the lowest one.
 - **A rail round every open side.** `rails.py BUILD` lists what lacks one.
-- **`waycheck.py BUILD`** names the eight ways that must never get lost, and the
+- **`waycheck.py BUILD`** names the ways that must never get lost, and the
   width of the passage through Gold Street (5.4 m).
+- **Rows of homes on the cliffs:** a stair's landings lie by turns at its one end
+  and its other. So the rows on one side lie level with every second landing,
+  and the rows on the other side half a storey lower. Where houses stand at the
+  foot of the cliff, the stair comes down from the shelf above instead.
+- **Covered streets inside the terraces** each get steps to the nearest row of
+  homes, wall stair or next terrace.
+- **`props.py BUILD`** names every prop that misses the piece it should hold, or
+  has an end in the air. It looks at all owners' parts.
 - **`touch.py BUILD`** lists pieces cast to a bolt they do not touch. It must be
   0 before every commit.
 - **Links between streets** carry their own weight, are 1.2 m wide or more, and
   have steps of 18 cm or less, 2.1 m of air, and rails.
-- **A parapet with a floor behind it needs an opening** of 1.5 m or more, or it
-  shuts people out. `openings()` in `upper_l.py` leaves 2 m.
+- **A parapet stands only where the floor next to it is missing or lower.**
+  `openings()` in `upper_l.py` takes every other stretch away. Boards and glass
+  rails between two floors of one height keep an opening of 2 m.
 - **The lane from Gold Street** to the gorge stairs runs between `u.gold3` and
   `u.gold4`, 2.5 m wide, with a lit sign over its mouth. It is on the main way
   to the highest roof.
@@ -196,6 +248,8 @@ and a spot in the model. The rooms behind the fronts are not drawn yet.
 - **Holds it up:** the skeleton's arch. The houses stand on its steel deck.
 - **In:** escalators from 0 to +80 on the east cliff; Gold Street from the west.
   **Out:** the roofed way to the White Wards, or either bank.
+- **The studio (M13, M19):** a steel stair of four flights from the bridge street
+  up to a porch and a real door at +95. Behind it one great empty hall.
 - **Bosses:** Tsui, in a rehearsal loft under the studio's round office. Shing's
   screen fight in M13 and M19.
 - **Unlike its neighbours:** air on both sides, a floor that hums, and the only
@@ -331,6 +385,9 @@ and a spot in the model. The rooms behind the fronts are not drawn yet.
 
 - **Shape:** two white gardens on arches, one still pool. **Heights:** +145 to
   +172. The first garden is at +162, the last lawn at +172.
+- **Ways in:** a folding stair of six flights from the edge of Kite Roofs at
+  +145 up to the first garden. A footbridge of two spans leads on to the last
+  lawn. It goes round a nose of rock that stands up to +205 in the straight line.
 - **Streets:** the arcades under each garden, the garden stair, the footbridge of
   two 25 m spans between them.
 - **The cells (M17)** are behind three iron doors at +145, under the first
@@ -361,7 +418,15 @@ and a spot in the model. The rooms behind the fronts are not drawn yet.
   walk round the hollow on every third floor.
 - **Floor 40** is at +121, lit, facing the start and the Red Door.
 - **Holds it up:** the Drum, through 30 short walls.
-- **In:** the road at 0, or the south bridge. **Out:** by glider from the crown.
+- **In:** the road at 0, then a short stair to the lobby at +10. **Out:** by
+  glider from the crown.
+- **For the district team:** 4,327 homes hang on one stair and one lift, both in
+  the core. That is enough to count them as reached, not enough for people to
+  live there: it needs more lifts, or a second stair.
+- **No upper street touches the tower.** The nearest is the wall stair in the
+  east at 226, 168, 64 m away. A bridge there would be 65 m long and hang on a
+  tower that sways. If it is wanted, it comes after the core has stood, as a
+  piece of its own, and with its load off the Drum if there is any way.
 - **Boss:** Mak, in a round lobby 9 m across with twelve doors, on floor 23
   (+70). The ring is 21 m deep there, so the empty flats join up behind it.
 - **Also here:** Air Works' front hall with the complaints desk (side story 30),

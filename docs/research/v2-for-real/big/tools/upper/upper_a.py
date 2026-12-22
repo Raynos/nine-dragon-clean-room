@@ -42,18 +42,30 @@ def person(x,y,z,*a,**k):
 kit.person=person                                        # street_things in the kit puts people out too
 def people(f,u0,u1,v0,v1,y,n,rn):
     for _ in range(n): x,z=f(rn.uniform(u0,u1),rn.uniform(v0,v1)); person(x,y,z,rn)
-_A=[]
+_A=[]; _BARS={}
 def _index():
-    Q=[q for q in P if q['kind'] not in('x-haunch',) and not q['id'].startswith(('zero.','ridge.'))]; c=np.array([q['c'] for q in Q]); h=np.array([q['size'] for q in Q])/2; a=np.radians([q['yaw'] for q in Q]); _A[:]=[c,h,np.cos(a),np.sin(a),np.hypot(h[:,0],h[:,2]),[q['id'] for q in Q]]
-def hit(f,u0,u1,v0,v1,y0,y1,pad=.25,keeps=True,why=False,deep=2.,step=1.6):
+    Q=[]
+    for q in P:
+        if q['kind']=='x-haunch' or q['id'].startswith(('zero.','ridge.')): continue
+        if q['kind']!='raker' or not q.get('ends3'): Q.append(q); continue
+        a,b=q['ends3']; key=(q['id'],tuple(a),tuple(b))
+        if key in _BARS: Q+=_BARS[key]; continue
+        n0=len(Q); n=max(1,round(math.dist(a,b)/2.5)); t=max(q['size'][1:]); yw=math.degrees(math.atan2(-(b[2]-a[2]),b[0]-a[0])); d=[abs(b[i]-a[i])/n for i in range(3)]      # a slanted brace is where its two ends say: a row of short boxes along it, not one long level bar
+        for i in range(n): Q.append(dict(id=q['id'],c=[a[j]+(b[j]-a[j])*(i+.5)/n for j in range(3)],size=(math.hypot(d[0],d[2])+t,d[1]+t,t),yaw=yw))
+        _BARS[key]=Q[n0:]
+    c=np.array([q['c'] for q in Q]); h=np.array([q['size'] for q in Q])/2; a=np.radians([q['yaw'] for q in Q]); _A[:]=[c,h,np.cos(a),np.sin(a),np.hypot(h[:,0],h[:,2]),[q['id'] for q in Q]]
+def hit(f,u0,u1,v0,v1,y0,y1,pad=.25,keeps=True,why=False,deep=2.,step=1.6,but=None):
     """does this box touch anything already built, or a kept space? (sample points about 1.6 m apart)"""
     if not _A: _index()
     c,h,ca,sa,r,ids=_A; g=lambda a,b:np.linspace(a,b,max(2,int((b-a)/step)+1)); U,V=np.meshgrid(g(u0,u1),g(v0,v1)); X=(f.x+f.tx*U-f.tz*V).ravel(); Z=(f.z+f.tz*U+f.tx*V).ravel(); mx,mz=f((u0+u1)/2,(v0+v1)/2); R_=math.hypot(u1-u0,v1-v0)/2
     if max(abs(X).max(),abs(Z).max())>249: return 'edge'
     m=(c[:,1]+h[:,1]>y0+pad)&(c[:,1]-h[:,1]<y1-pad)&(np.hypot(c[:,0]-mx,c[:,2]-mz)<r+R_)
     for i in np.nonzero(m)[0]:
+        if but and ids[i].startswith(but): continue
         dx,dz=X-c[i,0],Z-c[i,2]
         if (((abs(dx*ca[i]-dz*sa[i])<h[i,0]-pad)&(abs(dx*sa[i]+dz*ca[i])<h[i,2]-pad)).any()): return ids[i]
+    for nm,x0,x1,b0,b1,z0,z1 in KEEP:                    # the city's two gates and the lift towers (lifts.py, another helper's) count for everybody
+        if nm.startswith(('the road tunnel','the lifts of','the porters stair','the small rooms of')) and y0<b1-.3 and y1>b0+.3 and ((X>x0)&(X<x1)&(Z>z0)&(Z<z1)).any(): return nm
     if keeps:
         for nm,x0,x1,b0,b1,z0,z1 in KEEP:
             if y0<b1-.3 and y1>b0+.3 and ((X>x0)&(X<x1)&(Z>z0)&(Z<z1)).any(): return nm
@@ -78,7 +90,7 @@ def mess(f,w,y0,y1,v,dd,rn,kind='old',signs=True):
 def back_ok(f,w,y,walk):
     """is there a floor to stand on, all the way to the edge of the pavement?"""
     if abs(y-K.ADECK)<.3 and abs(f.z-K.AZ)<12: return True
-    return all(float(ground(*f(u,-v)))>y-1.2 for u in (-w*.45,0,w*.45) for v in (.4,walk))
+    return all(float(ground(*f(u,-v)))>y-1.2 for u in (-w*.45,0,w*.45) for v in (.4,walk+.7))       # and room to pass outside the wares
 def rock_from(x,z,yaw,y,v0=-14.,v1=14.):
     """how far along v (into the hill) from x,z the real rock first stands as high as y. None if it never does"""
     a=math.radians(yaw); v=np.arange(v0,v1,.5); at=lambda v:height(x+math.sin(a)*v,z+math.cos(a)*v)[0]>=y-.01; i=np.nonzero(at(v))[0]
@@ -111,7 +123,7 @@ def pitch(f,u,v,y,L,D,h,dd,col=(.13,.16,.15),n=5,ridge=True):
             elif k<.80: db(f,uu,vv,yy-.1,yy+1.5,1.9,1.3,1,rq.choice(SHED),em=.7,dist=dd,seed=rq.randrange(999))
             else: DR.append((2,(px,yy,pz),(px,yy+1.5,pz),.55,0,(.5,.5,.5),0,(),dd,None))
     if ridge: db(f,u,v,y+h-.02,y+h+.35,L+.3,.42,3,(.20,.09,.06),dist=dd)
-keep('the road tunnel in the west',-250,-162,-.6,12.7,-36.4,-21.6); keep('the road tunnel in the east',216,250,-.6,12.7,122.6,137.4)      # the city's two gates, since 22 December
+keep('the small rooms of the west gorge stair',-176.9,-169.,76.,150.4,-176.4,-171.9); keep('the porters stair at the station',197.,204.2,-3.,32.,10.,19.8); keep('the road tunnel in the west',-250,-223,-.7,12.8,171.,186.6); keep('the road tunnel in the east',216,250,-.6,12.7,122.,138.); keep('the lifts of tower B',161.5,168.2,80.,148.5,-165.5,-153.5); keep('the lifts of tower C',161.5,168.2,80.,148.5,-192.5,-181.5); keep('the lifts of tower D',163.5,168.8,80.,205.,-234.,-224.)      # the city's two gates, since 22 December
 LANES=[]                                                 # every length of the main streets: kept clear by the filler, and given its own life at the end
 def on_lane(x,z,r,y0,y1): return any(math.hypot(x-l[1],z-l[3])<r+l[5]/2+2.4 and y0<l[2]+4 and y1>l[2]-.5 and abs((x-l[1])*math.cos(math.radians(l[6]))-(z-l[3])*math.sin(math.radians(l[6])))<l[4]/2+r and abs((x-l[1])*math.sin(math.radians(l[6]))+(z-l[3])*math.cos(math.radians(l[6])))<l[5]/2+r for l in LANES)
 def deep_in(x,y,z,far=2.5):
@@ -142,33 +154,36 @@ def realflight(id,A,B_,y0,y1,w,on,dd,rails=(),col=(.24,.23,.22),clear=(),ends=No
     L=math.dist(A,B_); ux,uz=(B_[0]-A[0])/L,(B_[1]-A[1])/L; yw=math.degrees(math.atan2(-uz,ux)); a=math.radians(yw); f=ST.Fr(A[0],A[1],yw,(math.sin(a),math.cos(a))); n=max(2,math.ceil((y1-y0)/.178-1e-6))
     ST.flight(f,id,(0.,0.),(L,0.),y0,y1,w,n,id.rsplit('.',1)[0] if '.f' in id else id,dd,list(on),dict(OPEN,step=col),rails,waist=.2,**{**dict(strong='steel',rho=6.,fix=list(on),clear=list(clear)),**k}); ST.LOG.pop(); WALK.append(((A[0]+B_[0])/2,(y0+y1)/2,(A[1]+B_[1])/2,L/2,w/2,yw,dd,id)) if '.f' not in id else None
     return n,L/(n-1)
-def realrail(id,p,q,y0,y1,on,dd,col=(.36,.09,.06)):
-    """a rail 1.1 m high from p to q (x,z), a real piece in lengths of about 2 m, each on the piece it guards"""
+def realrail(id,p,q,y0,y1,on,dd,col=(.36,.09,.06),h_=1.1):
+    """a rail, 1.1 m high unless said, from p to q (x,z), a real piece in lengths of about 2 m, each on the piece it guards"""
     L=math.dist(p,q); n=max(1,round(L/2.2)); yw=math.degrees(math.atan2(-(q[1]-p[1]),q[0]-p[0]))
     for i in range(n):
-        a,b=((p[0]+(q[0]-p[0])*t,y0+(y1-y0)*t+1.1,p[1]+(q[1]-p[1])*t) for t in ((L*i/n+.03)/L,(L*(i+1)/n-.03)/L)); add('flight',f'{id}{i}.rail',((a[0]+b[0])/2,(a[1]+b[1])/2-.55,(a[2]+b[2])/2),(math.dist(a,b),1.1,.08),yw,on=[on],g=id.split('.rl')[0],dist=dd,ends3=(a,b),truss=True,strong='steel',rho=1.2)
-    for h,r in ((1.1,.035),(.75,.018),(.42,.018)): pipe((p[0],y0+h,p[1]),(q[0],y1+h,q[1]),r,col)
-    for i in range(max(1,round(L/1.3))+1): t=i/max(1,round(L/1.3)); x,y,z=p[0]+(q[0]-p[0])*t,y0+(y1-y0)*t,p[1]+(q[1]-p[1])*t; pipe((x,y-.05,z),(x,y+1.1,z),.025,col)
+        a,b=((p[0]+(q[0]-p[0])*t,y0+(y1-y0)*t+h_,p[1]+(q[1]-p[1])*t) for t in ((L*i/n+.03)/L,(L*(i+1)/n-.03)/L)); add('flight',f'{id}{i}.rail',((a[0]+b[0])/2,(a[1]+b[1])/2-h_/2,(a[2]+b[2])/2),(math.dist(a,b),h_,.08),yw,on=[on],g=id.split('.rl')[0],dist=dd,ends3=(a,b),truss=True,strong='steel',rho=1.2)
+    for h,r in ((h_,.035),(.75,.018),(.42,.018)): pipe((p[0],y0+h,p[1]),(q[0],y1+h,q[1]),r,col)
+    for i in range(max(1,round(L/1.3))+1): t=i/max(1,round(L/1.3)); x,y,z=p[0]+(q[0]-p[0])*t,y0+(y1-y0)*t,p[1]+(q[1]-p[1])*t; pipe((x,y-.05,z),(x,y+h_,z),.025,col)
 def stairlevels(y0,y1,rise=3.2,ys=None):
     if ys: return [y0]+list(ys)
     n=max(1,math.ceil((y1-y0)/rise-1e-6)); return [y0+(y1-y0)*i/n for i in range(n+1)]
 import re
-STOPS={}; SPANS=[]; _BIG=[0,None]
+STOPS={}; SPANS=[]; _BIG=[0,None,None]
 def solid(pts,big=1.4):
     """does one of these points lie in a big painted block? hit() knows only built pieces, and a stair went up inside the abutment of a bridge"""
-    if _BIG[0]!=len(DR): B_=[(*r[1],*(v/2 for v in r[2]),math.cos(math.radians(r[3] or 0)),math.sin(math.radians(r[3] or 0))) for r in DR if r is not None and r[0]==0 and min(r[2])>big and max(r[2])>5.]; _BIG[:]=[len(DR),np.array(B_,float).reshape(-1,8)]
-    R=_BIG[1]
+    if _BIG[0]!=len(DR): B_=[(*r[1],*(v/2 for v in r[2]),math.cos(math.radians(r[3] or 0)),math.sin(math.radians(r[3] or 0))) for r in DR if r is not None and r[0]==0 and min(r[2])>big and max(r[2])>5.]; G_=[(*r[1],*r[2],r[3]) for r in DR if r is not None and r[0]==2 and r[3]>.2 and math.dist(r[1],r[2])>5.]; _BIG[:]=[len(DR),np.array(B_,float).reshape(-1,8),np.array(G_,float).reshape(-1,7)]
+    R,G_=_BIG[1:]
     for x,y,z in pts:
         dx,dz=x-R[:,0],z-R[:,2]; i=np.flatnonzero((abs(dx*R[:,6]-dz*R[:,7])<R[:,3])&(abs(dx*R[:,7]+dz*R[:,6])<R[:,5])&(abs(y-R[:,1])<R[:,4]))
         if len(i): return 'painted block at %d %d %d'%tuple(R[i[0],:3])
-def stairplan(k,m,yl,LW=1.5,tread=.27,out=2.65,deep=3.,wide=1.):
+        p=np.array((x,y,z)); d=G_[:,3:6]-G_[:,:3]; t=np.clip(((p-G_[:,:3])*d).sum(1)/np.maximum(1e-9,(d*d).sum(1)),0,1); i=np.flatnonzero(np.linalg.norm(G_[:,:3]+t[:,None]*d-p,axis=1)<G_[:,6]+.65)
+        if len(i): return 'a big pipe at %d %d %d'%tuple(G_[i[0],:3])
+def stairplan(k,m,yl,LW=1.5,tread=.27,out=2.65,deep=3.,wide=1.,flip=1.):
     """where a folding stair in the middle of m can stand, from the bottom up, as many landings as find room. All of it lies in one straight frame, for along a bent wall the inner side of a curve is shorter and the flights came out at half their length.
     d is the depth into the hill. e[q]: how far out the rock stands behind flight q, over its whole length and height"""
-    H=max(b-a for a,b in zip(yl,yl[1:])); run=(math.ceil(H/.178-1e-6)-1)*tread+LW; f=on_wall(k,m,0.); a,b=f(1.,0.),B[k].at(m+1.,0.); su=1. if (a[0]-f.x)*(b[0]-f.x)+(a[1]-f.z)*(b[1]-f.z)>0 else -1.; h2=run/2-LW/2; e=[]; back=[]; w_=LW/2
+    H=max(b-a for a,b in zip(yl,yl[1:])); run=(math.ceil(H/.178-1e-6)-1)*tread+LW; f=on_wall(k,m,0.); a,b=f(1.,0.),B[k].at(m+1.,0.); su=1. if (a[0]-f.x)*(b[0]-f.x)+(a[1]-f.z)*(b[1]-f.z)>0 else -1.; su*=flip; h2=run/2-LW/2; e=[]; back=[]; w_=LW/2
     if any(k_==k and abs(m-m_)<(run+LW)/2+r_+.3 and yl[0]<b_ and yl[-1]>a_ for k_,m_,r_,a_,b_ in SPANS): STOPS[(k,round(m,1))]=(0,yl[0],['another stair']); return dict(n=0,run=run,f=f,su=su,h2=h2,e=[],back=[],foot=[])
     V_=np.arange(-6.,6.1,1.); sn,cs=math.sin(math.radians(f.yw)),math.cos(math.radians(f.yw))
     def rocks(uy):                                           # many places in one go: how far into the hill the rock first stands as high as y. At the foot the street itself is rock at that height, 40 m out: the wall is where it stands a metre over it. And the last landing lies level with the street above, not over it
-        yy=[min(max(y+.15,yl[0]+1.),yl[-1]-.3) for _,y in uy]; d=[inv(k,m,y) for y in yy]; o=np.array([f(u,d_) for (u,_),d_ in zip(uy,d)]); yv=np.array(yy)-.01; at=lambda v:height(o[:,:1]+sn*v,o[:,1:]+cs*v)[0]>=yv[:,None]      # first by the metre, then halved five times: one place in height() costs a look along all the walls
+        yy=[min(max(y+.15,yl[0]+1.),yl[-1]-.3) for _,y in uy]; d=[inv(k,m,y) for y in yy]; o=np.array([f(u,d_) for (u,_),d_ in zip(uy,d)]); yv=np.array(yy)-.01; at=lambda v:np.maximum(height(o[:,:1]+sn*v,o[:,1:]+cs*v)[0],ground(o[:,:1]+sn*v,o[:,1:]+cs*v))>=yv[:,None]      # ground() is the rock as drawn, on a grid of 2 m: at a wall's foot it stands up to 0.8 m further out
+        # first by the metre, then halved five times: one place in height() costs a look along all the walls
         I_=at(np.repeat(V_[None],len(uy),0)); k_=I_.argmax(1); hi_=V_[k_]; lo_=np.where(k_>0,hi_-1.,hi_)
         for _ in range(5): mid=(hi_+lo_)/2; w_i=at(mid[:,None])[:,0]; hi_=np.where(w_i,mid,hi_); lo_=np.where(w_i,lo_,mid)
         return [d_+float(v) if i_.any() else None for d_,i_,v in zip(d,I_,hi_)]
@@ -177,7 +192,7 @@ def stairplan(k,m,yl,LW=1.5,tread=.27,out=2.65,deep=3.,wide=1.):
         l=f.by(su*run/2,max(foot)); no=hit(l,-w_-.1,w_+.1,-out,-.3,yl[0]+.3,yl[0]+2.2,keeps=False) or solid([(*l(0,-v)[:1],yl[0]+1.,l(0,-v)[1]) for v in (.6,out-.6)])
         if no: STOPS[(k,round(m,1))]=(0,yl[0],['at the foot: %s'%no]); foot=[None]
     for q,y2 in enumerate(yl[1:] if None not in foot else ()):
-        sg=su*(1 if q%2 else -1); y=yl[q]; r=rocks([(sg*u,y+(y2-y)*max(0.,min(1.,(u+h2)/(2*h2)))) for u in np.linspace(-h2-LW,h2+LW,9)]+[(sg*run/2+u,y2) for u in (-w_,0,w_)]); r,b_=r[:9],r[9:]
+        sg=su*(1 if q%2 else -1); y=yl[q]; r=rocks([(sg*u,y+(y2-y)*max(0.,min(1.,(u+h2)/(2*h2)))) for u in np.linspace(-h2-LW,h2+LW,17)]+[(sg*run/2+u,y2) for u in (-w_,-w_/2,0,w_/2,w_)]); r,b_=r[:17],r[17:]
         if None in r+b_: break
         e.append(min(r)); back.append(max(b_))
         g=f.by(0.,e[-1]); l=f.by(sg*run/2,e[-1]); late=e[-1]-min(e[-3:])
@@ -187,16 +202,21 @@ def stairplan(k,m,yl,LW=1.5,tread=.27,out=2.65,deep=3.,wide=1.):
     n=len(e)
     if None in foot: n=0
     return dict(n=n,run=run,f=f,su=su,h2=h2,e=e,back=back,foot=foot)
-def stairclear(k,m,yl,LW=1.5,out=2.65,deep=3.): p=stairplan(k,m,yl,LW,out=out,deep=deep); return p['n'],p['run']
-def cliffstair(id,k,m,y0,y1,rn,rise=3.2,ys=None,LW=1.5,out=2.65,lanew=1.15,foot=None,deep=3.,wide=1.):
+def stairclear(k,m,yl,LW=1.5,out=2.65,deep=3.,flip=1.): p=stairplan(k,m,yl,LW,out=out,deep=deep,flip=flip); return p['n'],p['run']
+def cliffstair(id,k,m,y0,y1,rn,rise=3.2,ys=None,LW=1.5,out=2.65,lanew=1.15,foot=None,deep=3.,wide=1.,flip=1.,high=False):
     """a steel stair up bare rock, that folds: every landing is a slab let into the cliff and bolted, 1.5 m long and two lanes deep, and the flights go from rim to rim, up on the outer lane, on on the inner one, so nobody hits his head at the turn. Steps of 18 cm at the most"""
-    yl=stairlevels(y0,y1,rise,ys); p=stairplan(k,m,yl,LW,out=out,deep=deep,wide=wide); print('stair',id,'landings',p['n'],'of',len(yl)-1,STOPS.get((k,round(m,1)))) if p['n']<len(yl)-1 and not re.match(r'u\.cl[WE]',id) else 0; [print('   WHY',id,a_,b_) for a_,b_ in sorted(STOPS.items(),key=lambda t:-t[1][0])[:14]] if os.environ.get('WHY')=='1' and not re.match(r'u\.cl[WE]',id) else 0; STOPS.clear(); n,run,f,su,h2,e=(p[x] for x in ('n','run','f','su','h2','e')); dd=None
+    yl=stairlevels(y0,y1,rise,ys); p=stairplan(k,m,yl,LW,out=out,deep=deep,wide=wide,flip=flip); print('stair',id,'landings',p['n'],'of',len(yl)-1,STOPS.get((k,round(m,1)))) if p['n']<len(yl)-1 and not re.match(r'u\.cl[WE]',id) else 0; [print('   WHY',id,a_,b_) for a_,b_ in sorted(STOPS.items(),key=lambda t:-t[1][0])[:14]] if os.environ.get('WHY')=='1' and not re.match(r'u\.cl[WE]',id) else 0; STOPS.clear(); n,run,f,su,h2,e=(p[x] for x in ('n','run','f','su','h2','e')); dd=None
     if n<1: return 0
     SPANS.append((k,m,(run+LW)/2,yl[0],yl[n])); at_=lambda q:(e[max(0,q-2)]-out+.05+lanew/2) if q%2==0 else e[q-1]-out+.15+lanew*1.5      # where the rock steps back the stair follows late: the inner lane only as far as the rock is open at the landing it starts from, the outer lane one more behind, or it would run into the flight below
-    prev=foot or f'{id}.foot'; b=max(p['foot'])+1.; c=e[0]-out; l=f.by(su*run/2,0.); bx('slab',prev,l,0,(b+c)/2,y0-.35,y0+.02*(not foot),LW,b-c,on='rock',mat=2,col=PAVE,g=prev,dist=18,cliff=(k,m+run/2),strong='steel')
+    prev=foot or f'{id}.foot'; b=max(p['foot'])+1.; c=e[0]-out; l=f.by(su*run/2,0.); bx('slab',prev,l,0,(b+c)/2,y0-.35,y0+.02*(not foot),LW,b-c,on='rock',mat=2,col=PAVE,g=prev,dist=18,cliff=(k,m+run/2),strong='steel',walk=high)
+    if high: rail(l,-LW/2,LW/2,c+.05,y0,18,(.36,.09,.06)); rail2(l,c,e[0]-.1,su*(LW/2-.05),y0,18,(.36,.09,.06)); rail2(l,e[0]-out+.2+lanew,e[0]-.1,-su*(LW/2-.05),y0,18,(.36,.09,.06))      # it hangs high on the wall, for the stair comes down to it from above: rails on every side but that of its flight
     for q in range(n):
-        y,y2=yl[q],yl[q+1]; s_=1 if q%2 else -1; sg=su*s_; l=f.by(sg*run/2,0.); b=p['back'][q]+1.; c=min(at_(q),at_(q+1) if q+1<n else at_(q))-lanew/2-.05; lane_=at_(q)
+        y,y2=yl[q],yl[q+1]; s_=1 if q%2 else -1; sg=su*s_; l=f.by(sg*run/2,0.); b=p['back'][q]+1.; c=min(at_(q),at_(q+1) if q+1<n or id.startswith(('u.clW','u.clE')) else at_(q))-lanew/2-.05; lane_=at_(q)
         i_=bx('slab',f'{id}.{q}',l,0,(b+c)/2,y2-.35,y2,LW,b-c,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m+s_*run/2),strong='steel'); dd=P[-1]['dist']; rail(l,-LW/2,LW/2,c+.05,y2,dd,(.36,.09,.06)); rail2(l,c,e[q]-.1,sg*(LW/2-.05),y2,dd,(.36,.09,.06))
+        if b-c>6.4 and q>0:                                   # it reaches more than 5.4 m out of the rock: a steel prop from under its outer lane back down to the cliff
+            yb=y2-.35-2.6; vr=max(rock_at(l,i,yb+.5,c,b+2.) for i in (-.4,0,.4)); v0=min(c+2.2,vr-.5)      # f runs along the wall's foot, and the rock up here can lie 80 m behind it
+            if vr<b+1.: bx('foundation',f'{id}.pad{q}',l,0,vr+.45,yb-.5,yb+.5,.9,1.4,on='rock',mat=0,col=CONC,g=f'{id}.{q}',dist=dd,cliff=(k,m+s_*run/2)); w0,w1=l(0,vr-.22),l(0,v0); add('raker',f'{id}.prop{q}',((w0[0]+w1[0])/2,(yb+y2-.4)/2,(w0[1]+w1[1])/2),(math.dist((w0[0],yb,w0[1]),(w1[0],y2-.4,w1[1])),.3,.3),0,on=[f'{id}.pad{q}'],mat=3,col=(.14,.13,.12),g=f'{id}.{q}',dist=dd,ends3=((w0[0],yb,w0[1]),(w1[0],y2-.4,w1[1])),pin=[f'{id}.pad{q}',i_],strong='steel')
+            else: print('stair',id,q,'reaches %.1f m out, and no rock for a prop'%(b-c-1.))
         A_,C_=f(-sg*h2,lane_),f(sg*h2,lane_); realflight(f'{id}.f{q}',A_,C_,y,y2,lanew,[prev,i_],dd,clear=['bolt.*']); a=math.radians(P[-1]['yaw']); t_=(math.sin(a),math.cos(a))
         for v in (-1,1): a_,c_=((o[0]+t_[0]*v*lanew/2,o[1]+t_[1]*v*lanew/2) for o in (A_,C_)); pipe((a_[0],y+1.,a_[1]),(c_[0],y2+1.,c_[1]),.05,(.36,.09,.06)); pipe((a_[0],y-.1,a_[1]),(c_[0],y2-.1,c_[1]),.1,(.36,.09,.06))
         if q%3==0: o=l.by(0.,e[q]); db(o,0,-.6,y2+2.5,y2+2.6,2.,3.4,3,(.42,.10,.07),dist=dd); lamp(*[o(0,-.8)[0],y2+2.2,o(0,-.8)[1]],i=2.6,d=dd); lantern(*[o(.6,-1.6)[0],y2+2.2,o(.6,-1.6)[1]],.22,i=1.2,d=dd)

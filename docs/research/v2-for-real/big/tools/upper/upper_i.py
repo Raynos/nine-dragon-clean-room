@@ -23,8 +23,8 @@ def staff_room():
     db(f,3.2,9.2,y+4.,y+4.3,1.6,1.6,9,(.9,.7,.4),em=1.1,dist=dd)                              # the pane in the ceiling that he drops through
     for u in (-2.6,2.6): db(f,u,-.6,y-.2,y+5.4,.5,.5,3,gold,dist=dd)
     db(f,0,-.6,y+5.4,y+6.2,6.4,.9,13,(1.,.72,.30),em=1.2,dist=dd); db(f,0,-.6,y+.1,y+4.4,4.6,.16,9,(.7,.55,.3),em=.9,dist=dd); lamp(*[f(0,.8)[0],y+4.2,f(0,.8)[1]],(1.,.75,.4),6,dd)
-    for q,v in enumerate((2.6,13.1)):                    # the hoist over the edge: the long way home starts here. Two portals of steel, wider than the beam they carry
-        for e in (-1,1): bx('column',f'{g}hoist.c{q}{e}',f,8.6+e*1.1 if q==0 else 8.6+e*1.1,v,y,y+6.4,.9,.9,on=[bx('foundation',f'{g}hoist.foot{q}{e}',f,8.6+e*1.1,v+(.5 if q==0 else 0.),y-9.,y,2.,2.4,on='rock',col=CONC,g=g+'hoist',dist=dd)],col=red,g=g+'hoist',dist=dd,strong='steel')
+    for q,v in enumerate((1.5,13.1)):                    # the hoist over the edge: the long way home starts here. Two portals of steel, wider than the beam they carry
+        for e in (-1,1): bx('column',f'{g}hoist.c{q}{e}',f,8.6+e*1.1 if q==0 else 8.6+e*1.1,v,y,y+6.4,.9,.9,on=[bx('foundation',f'{g}hoist.foot{q}{e}',f,8.6+e*1.1,v+(.1 if q==0 else 0.),y-9.,y,2.,2.4,on='rock',col=CONC,g=g+'hoist',dist=dd)],col=red,g=g+'hoist',dist=dd,strong='steel')
         bx('beam',f'{g}hoist.tie{q}',f,8.6,v,y+6.4,y+7.1,3.2,1.,on=[f'{g}hoist.c{q}-1',f'{g}hoist.c{q}1'],col=red,g=g+'hoist',dist=dd,strong='steel'); [pipe((f(8.6-1.1,v)[0],y+3*k,f(8.6-1.1,v)[1]),(f(8.6+1.1,v)[0],y+3*k+3,f(8.6+1.1,v)[1]),.09,red) for k in range(2)]
     bx('beam',g+'hoist',f,8.6,5.6,y+7.1,y+7.8,17.,.7,yaw=90,on=[f'{g}hoist.tie0',f'{g}hoist.tie1'],col=red,g=g+'hoist',dist=dd,strong='steel'); a=f(8.6,-2.); pipe((a[0],y+7,a[1]),(a[0],y-7,a[1]),.05,(.1,.1,.1)); ball(a[0],y-7.2,a[1],(.4,.5,.4),red,0,3,dd); lamp(a[0],y+6.6,a[1],(1.,.2,.1),4,dd); MINE.append((*f(0,7),10,y,y+11))
 def ice_rink():

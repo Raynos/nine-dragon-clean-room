@@ -1,15 +1,25 @@
 # ================================================================================================ 9. density: homes on every cliff, houses on every shelf
 _A.clear()
+OWED=[45.]                                               # homes that the city's gates took from this wall: they come back as extra storeys on its other houses, where the shape allows it
 def lean(name,k,j,s0,s1,rn,hmax,dep=11.5,off=4.6):
     """a run of tall narrow houses that stand on the shelf and lean their backs on the cliff: each its own height and its own colour, some with a door on the roof to the street above"""
     # 3.2 m beside each wall stair stay free, here and in terrace(): its own small rooms hang out there, and are built after these houses
     lo=TOPS[k][j-1]; hi=TOPS[k][j]; s=s0; q=0
     while s<s1-6:
         w=min(rn.choice((8.,9.5,11.,13.,15.)),s1-s); m=s+w/2; d0=max(front(k,m,lo+1),edge(k,m,j-1)+off); f=on_wall(k,m,d0); dp=min(dep,back(k,m,j-1)-d0-.4); fh=rn.choice((2.9,3.,3.2)); nf=int(min(hmax,rn.choice((.35,.5,.62,.75,.9,1.04))*(hi-lo),dp*4.6 if w<12 else dp*5.,w*4.4)/fh); top=lo+nf*fh+.5
+        if str(hit(f,-w/2-.3,w/2+.3,-.3,dp,lo+.4,lo+12.)).startswith('the porters stair'):      # the whole house moves along the wall until the stair is free
+            for e in np.arange(.5,6.,.5):
+                for s_ in (s-e,s+e):
+                    m_=s_+w/2; d1=max(front(k,m_,lo+1),edge(k,m_,j-1)+off); f_=on_wall(k,m_,d1); dp_=min(dep,back(k,m_,j-1)-d1-.4)
+                    if s_>=s0-5. and dp_>5 and not hit(f_,-w/2-.3,w/2+.3,.1,dp_,lo+.4,top+1.5): s,m,d0,f,dp=s_,m_,d1,f_,dp_; nf=min(nf,int(38/fh)); print('house',name,'moved',round(float(s_-s0),1),'m along the wall, clear of the porters stair'); break
+                else: continue
+                break
+        top_=int(min(43.,hmax,dp*4.6 if w<12 else dp*5.,w*4.4,hi-lo+3.)/fh); up=min(3,max(0,top_-nf)) if OWED[0]>0 and nf*fh>14. else 0; nf+=up; top=lo+nf*fh+.5; was=nf-up
         blocked=any(k_==k and abs(s_-m)<w/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP)
         while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or stairhit(f,w+6.4,dp,lo+.4,top+1.5,0,dp/2,.1) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
         if nf>1 and dp>5 and not blocked:
             id=f'{name}l{q}'; house(id,f,w-.2,dp,lo,nf,fh=fh,rn=random.Random(id),kind=rn.choice(('old','old','new')),strong='mega' if nf*fh>45 else 'rc',lit=rn.uniform(.35,.55),top='pitch' if nf<7 and rn.random()<.4 else 'roof'); MINE.append((*f(0,dp/2),w/2,lo,top))
+            OWED[0]-=max(0,nf-was)*(w-.2)*dp*.8/45
             if hi-9<top<hi-.5: db(f,0,dp+1.5,hi-.6,hi,2.6,5.,2,PAVE)                            # the plank from its roof to the next street
         s+=w+(rn.uniform(.2,.8) if rn.random()<.75 else rn.uniform(1.6,3.2)); q+=1
 def terrace(name,k,j,s0,s1,lv,rn):

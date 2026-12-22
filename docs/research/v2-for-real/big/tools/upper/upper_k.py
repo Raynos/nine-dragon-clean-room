@@ -16,7 +16,7 @@ def _shared(q,o,grow=0.):
 FLAT_=('slab','foundation')
 def make_room():
     """no two things may stand in one place. Where a piece of mine reaches into somebody else's, or a street or footing of mine into a house of mine, the one that carries less is cut back 20 cm clear of the other, on the side where that costs least. What cannot be cut back is named"""
-    box=lambda q: not (q.get('ends3') or q.get('ends') or q.get('arch') or q['kind'] in ('raker','truss','flight','arch','stair','bridge')); own=lambda q:q.get('own')=='upper'; top=lambda i:'.'.join(i.split('.')[:2]) if i.startswith('u.') else i
+    box=lambda q: q['id'].startswith('high bridge') or not (q.get('ends3') or q.get('ends') or q.get('arch') or q['kind'] in ('raker','truss','flight','arch','stair','bridge')); own=lambda q:q.get('own')=='upper'; top=lambda i:'.'.join(i.split('.')[:2]) if i.startswith('u.') else i
     A=[q for q in P if box(q)]; C=np.array([q['c'] for q in A]); H=np.array([q['size'] for q in A])/2; R_=np.hypot(H[:,0],H[:,2]); on_=collections.defaultdict(list); n=collections.Counter(); left=[]; gone=set()
     for q in P:
         for k in ('on','pin','fix'):
@@ -93,7 +93,7 @@ def rock_bolts():
         if v[4]!='house': continue
         f=F(q['c'][0],q['c'][2],q['yaw']); L,H,D=q['size']; m=v[0]; w_=min(L*.9,.32*m+.1) if '.pad' in i else L*.92; y=q['c'][1]; db(f,0,-D/2-.03,y-.17,y+.17,w_,.06,3,steel,dist=q['dist'])
         for e in range(m): db(f,w_*((e+.5)/m-.5),-D/2-.1,y-.05,y+.05,.1,.1,3,steel,dist=q['dist'])
-    print('bolts by hand:',sum(v[0] for v in o.values()),'for',len(o),'pieces, the fullest at',max(v[1] for v in o.values()))
+    print('bolts by hand:',sum(v[0] for v in o.values()),'for',len(o),'pieces, the fullest at',max((v[1] for v in o.values()),default=0))
 def beach_roof():
     """the hall under the hill. Each rib is solid from the round ceiling to a flat top and 2.3 m thick at the crown; the tester gets an arch of that thickness and the solid concrete over its haunches.
     Each end is a tilted seat cast into an upright block of concrete, 5 m deep, that stands in a step cut in the rock: the step's floor carries the weight, its upright face the push, and neither is glued to anything. Beside the ribs concrete is cast against the cut rock.

@@ -49,7 +49,7 @@ def village(count=88):
         for e in (-1,1):                                 # two braced props from the front edge back down to the rock
             for q,(v0,dy) in enumerate(PD):
                 yb=y-.35-dy; sm=m+e*(w/2-.7); vr=PV[e,q]; a=f(e*(w/2-.7),vr-.22); c=f(e*(w/2-.7),v0); bx('foundation',f'{id}.pad{e}{q}',f,e*(w/2-.7),vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=18,cliff=(k,sm)); add('raker',f'{id}.prop{e}{q}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.3,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.3,c[1])),.34,.34),0,on=[f'{id}.pad{e}{q}'],mat=0,col=(.14,.08,.05),g=id,dist=18,ends3=((a[0],yb,a[1]),(c[0],y-.3,c[1])),pin=[f'{id}.pad{e}{q}',id+'.floor'])
-        bx('shell',id,f,0,(dep/2-out)+.62,y+.05,y+h,w-.3,dep-1.24,on=[id+'.floor'],mat=1,col=wood,em=.8,g=id,dist=18,strong='timber',seed=made*13)
+        bx('shell',id,f,0,(dep/2-out)+.77,y+.05,y+h,w-.3,dep-1.54,on=[id+'.floor'],mat=1,col=wood,em=.8,g=id,dist=18,strong='timber',seed=made*13)
         g=f.by(0,-out+.5); pitch(g,0,dep/2-.4,y+h,w+1.1,dep+.6,rn.uniform(1.,2.),18,rn.choice(((.17,.19,.20),(.24,.12,.08),(.30,.16,.10),(.14,.16,.15))),3,False); db(g,0,-.45,y,y+.95,w,.08,3,(.16,.10,.06),t=3,p=(.7,0),dist=18)
         grow(g,w-.5,y+.4,y+h,0,g.yw,18,rn,.7,1.); lantern(*[g(rn.uniform(-w/3,w/3),-.5)[0],y+2.3,g(0,-.5)[1]],.3,i=2.2,d=18); lamp(*[g(0,-1.6)[0],y+1.5,g(0,-1.6)[1]],(1.,.62,.25),2.4,18); rn.random()<.75 and wash(g,0,y-.4,-.75,g.yw,18,rn)
         if down: bx('shell',id+'.under',f,0,-out*.2,y-2.9,y-.25,w-1.4,out*.95,on=[id+'.floor'],mat=1,col=wood,em=.8,g=id,dist=18,strong='timber',seed=made*17)     # a room that grew downward
@@ -113,11 +113,11 @@ def last_stair():
         for j in range(4): bx('beam',f'{g}.bv{l}.{j}',f,16.,U[j]+4,Y1-1.3,Y1-.4,8.-t+.04,.8,yaw=90,on=[C(j),C(j+1)],col=post,g=g,dist=dd,strong='steel')
         e0,e1=(2,4) if up>0 else (0,2); bx('beam',f'{g}.be{l}',f,mid,up*8.,Y1-1.3,Y1-.4,15.24,.7,yaw=90,on=[f'{g}.bu{l}.{e0}',f'{g}.bu{l}.{e1}'],col=post,g=g,dist=dd,strong='steel')
         h0,h1=(8.,mid-.35) if up>0 else (mid+.35,16.-.4); bx('beam',f'{g}.bh{l}',f,(h0+h1)/2,up*(TL+.3),Y1-1.3,Y1-.4,h1-h0+.04,.6,on=[f'{g}.be{l}',body if up>0 else f'{g}.bv{l}.{3 if up>0 else 0}'],col=post,g=g,dist=dd,strong='steel')
-        fl=lambda n_,u0,u1,v0,v1,on_:bx('slab',f'{g}.f{l}.{n_}',f,(u0+u1)/2,up*(v0+v1)/2,Y1-.4,Y1,u1-u0+.02,v1-v0+.02,on=on_,mat=2,col=PAVE,g=g,dist=dd,walk=True,strong='steel'); jj=lambda j:j if up>0 else 4-j
-        fl('0',8.,16.+t/2,-16.,-8.,[body,C(jj(0)),C(jj(1))]); fl('1',8.,16.+t/2,-8.,0.,[body,C(jj(1)),C(jj(2))]); fl('2',b0,b1,0.,8.,[f'{g}.be{l}',f'{g}.bu{l}.2',f'{g}.bu{l}.{jj(3)}']); fl('3',b0,b1,8.,TL,[f'{g}.be{l}',f'{g}.bu{l}.{jj(3)}']); fl('land',8.,16.+t/2,TL,16.,[body,C(jj(4)),f'{g}.bh{l}'])
+        fl=lambda n_,u0,u1,v0,v1,on_,h_=.4:bx('slab',f'{g}.f{l}.{n_}',f,(u0+u1)/2,up*(v0+v1)/2,Y1-h_,Y1,u1-u0+.02,v1-v0+.02,on=on_,mat=2,col=PAVE,g=g,dist=dd,walk=True,strong='steel'); jj=lambda j:j if up>0 else 4-j
+        fl('0',8.,16.+t/2,-16.,-8.,[body,C(jj(0)),C(jj(1))]); fl('1',8.,16.+t/2,-8.,0.,[body,C(jj(1)),C(jj(2))]); fl('2',b0,b1,0.,8.,[f'{g}.be{l}',f'{g}.bu{l}.2',f'{g}.bu{l}.{jj(3)}']); fl('3',b0,b1,8.,TL,[f'{g}.be{l}',f'{g}.bu{l}.{jj(3)}']); fl('land',8.,16.+t/2,TL,16.,[body,C(jj(4)),f'{g}.bh{l}'],.5)      # thicker: f3's was at 91% at its cast ends
         side=mid+(.08 if up>0 else -.08)                 # rails round the opening the flight comes up through, 1.1 m, real pieces and not paint: along its open side and across its far end. One arrives at the fourth side; the third is the hall's wall or the drop, where the flight has its own rail
         for n_,on_,v0,v1 in (('rail0','2',0.,8.),('rail1','3',8.,TL)): bx('beam',f'{g}.f{l}.{n_}',f,side,up*(v0+v1)/2,Y1,Y1+1.1,v1-v0-.04,.1,yaw=90,on=[f'{g}.f{l}.{on_}'],fix=[f'{g}.f{l}.{on_}'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)
-        bx('beam',f'{g}.f{l}.rail2',f,(a0+a1)/2,up*-.08,Y1,Y1+1.1,a1-a0-.3,.1,on=[f'{g}.f{l}.1'],fix=[f'{g}.f{l}.1'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)
+        a2=min(a1,16.-t/2-.1); bx('beam',f'{g}.f{l}.rail2',f,(a0+a2)/2,up*-.08,Y1,Y1+1.1,a2-a0-.1,.1,on=[f'{g}.f{l}.1'],fix=[f'{g}.f{l}.1'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)
         if l==nl-1: bx('beam',f'{g}.f{l}.rail3',f,7.92,up*TL/2,Y1,Y1+1.1,TL-.04,.1,yaw=90,on=[f'{g}.f{l}.body'],fix=[f'{g}.f{l}.body'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)      # on the roof there is no wall on the hall's side either
         ul=lane(l); foot=f'{g}.f{l-1}.land' if l else f'{g}.stairfoot'
         if not l: bx('foundation',foot,f,ul,-up*13.6,147.,150.,3.6,2.2,on='rock',col=CONC,g=g,dist=dd)

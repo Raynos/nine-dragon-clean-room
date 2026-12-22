@@ -20,7 +20,7 @@ def build(K):
         for i in range(n):
             y=y0+h*(i+1); east=i%2==0; end=i==n-1; top=end and j==N-1; id=f'{pre}.land{q if j>7 else i}'; nid=id[len(NM)+1:]; fl=f'{pre}.f{q if j>7 else i}'
             if east:
-                add('beam',f'{id}.beam',(21.,y-.6,89.),(10.,1.2,1.1),90,on=[f'prow.{j}.5.0',f'prow.{j}.5.1'],col=STONE,g=g,dist=dist)
+                b0,b1=[P[IX[f'prow.{j}.5.{k}']]['c'][2]+e*(P[IX[f'prow.{j}.5.{k}']]['size'][2]/2-.01) for k,e in ((0,1),(1,-1))]; add('beam',f'{id}.beam',(21.,y-.475,(b0+b1)/2),(b1-b0,.95,1.1),90,on=[f'prow.{j}.5.0',f'prow.{j}.5.1'],col=STONE,g=g,dist=dist)
                 deck(nid,(XB,20.45),(z0,z1),y,.45,[f'{id}.beam']); xe=20.1 if j<N-1 else 19.5; y>-3.5 or rail(f,id+'.r',(xe-.12,xe-.02),(z0,z1),y,g,dist,[id],sk); [rail(f,id+f'.r{e}',(XB,xe-.12),d_,y,g,dist,[id],sk) for e,d_ in enumerate(((z0+.02,z0+.12),(z1-.12,z1-.02)))]; lamp(XB+.9,y+2.7,MID,GLOW,3.,dist,10.)
             else:
                 deck(nid,(11. if top else X0[j],XA),(ZA,ZB) if end else (z0,z1),y,1. if top else .8 if end else .5,[f'prow.{j}.core6']); lamp(X0[j]+.5,y+2.7,MID,GLOW,3.,dist,10.)

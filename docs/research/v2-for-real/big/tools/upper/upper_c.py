@@ -71,8 +71,9 @@ def carp():
             db(f,0,12.35,y,y+H-1.2,w-1.4,.2,11,(.30,.10,.05),em=.7); x,z=f(0,6); lamp(x,y+3,z,(1.,.45,.12),9,18,22.)
     arcade('u.carp',k,3,s0,s1,CLV,8.5,infill=inside,dist=18,back=12.85)
     f=on_wall(k,mid,D0); W_=s1-s0; Y=75.; RD_=(.44,.06,.04); tops=[f'u.carp.{i}.top' for i in range(5)]; dep=edge(k,mid,3)-D0+15.
-    o=tops+['rock']
+    o=tops+['rock']; f0=f
     for q,(w,v0,v1,h) in enumerate(((W_-3,2.2,dep,8.4),(W_-9,4.4,dep-3,7.4),(W_-17,6.8,dep-6.5,6.6))):
+        f=f0.by(1.45,0) if q==0 else f0; w-=2.9*(q==0)      # its lowest storey gives way to the fins of the wall stair on the south side
         id=f'u.carphall.{q}'; bx('shell',id,f,0,(v0+v1)/2,Y,Y+h,w,v1-v0,on=o,mat=11,col=RD_,em=1.,g='u.carphall',dist=18,strong='rc'); 
         for y in ([Y+h*.5] if q<2 else [])+[Y+h]:
             last=y==Y+h
@@ -83,7 +84,7 @@ def carp():
         for u in np.linspace(-w/2+.4,w/2-.4,int(w/4.2)+1): a=f(u,v0-.35); pipe((a[0],Y,a[1]),(a[0],Y+h,a[1]),.34,(.50,.05,.03)); 
         for u in (-w*.3,0,w*.3): lamp(*[f(u,v0-3.4)[0],Y+4,f(u,v0-3.4)[1]],(1.,.60,.22),11,18,24.)
         o=[id+'.eave']; Y+=h+.7
-    pitch(f,0,(6.8+dep-6.5)/2,Y+.6,W_-18,dep-12,5.4,18,(.10,.17,.15),7); rail(f,-W_/2+1,W_/2-1,.4,75,18,(.45,.06,.04))
+    f=f0; pitch(f,0,(6.8+dep-6.5)/2,Y+.6,W_-18,dep-12,5.4,18,(.10,.17,.15),7); rail(f,-W_/2+1,W_/2-1,.4,75,18,(.45,.06,.04))
     gx=f.by(0,1.6); Yc=Y-3.2                              # the sign: one great gold carp
     for u,h,sx,sy,c in ((0,0,5.2,1.9,(1.,.55,.08)),(-1.6,.2,3.2,1.7,(1.,.70,.16)),(5.6,1.5,1.9,1.,(1.,.45,.05)),(5.6,-1.4,1.9,.9,(1.,.45,.05)),(.6,2.,1.9,.8,(1.,.42,.05))): x,z=gx(u,0); DR.append((4,(x,Yc+h,z),(sx*.8,sy*.8,sx*.8),0,13,c,1.5,(),18,None)) if False else db(gx,u,0,Yc+h-sy*.72,Yc+h+sy*.72,sx*1.5,.5,13,c,em=1.7,dist=18)
     ball(*[gx(-3.6,-.4)[0],Yc+.6,gx(-3.6,-.4)[1]],.36,(.04,.03,.03),0,0,18); lamp(*[gx(0,-4)[0],Yc,gx(0,-4)[1]],(1.,.6,.15),16,18,34.)
@@ -105,7 +106,7 @@ def ledge_and_duct():
             if stairhit(f,(s1-s0)/n,w+1.8,y-.45,y,0,(w+1.8)/2): continue                 # here the ledge comes out on a street of the stair
             bx('slab',f'{name}{i}',f,0,(w+1.8)/2,y-.8,y,(s1-s0)/n+.05,w+1.8,on='rock',mat=5,col=STONE,g=f'{name}{i}',walk=True,cliff=(k,m),clear=['u.carp*']); db(f,-1,w*.5,y-1.5,y-.4,.35,w*.9,0,(.2,.2,.2))
             rope((*f(-1.5,w-.25)[:1],y+1.1,f(-1.5,w-.25)[1]),(*f(1.5,w-.25)[:1],y+1.1,f(1.5,w-.25)[1]),.12,.03,(.35,.25,.1),3)
-    ledge(sb+7.6,CARP[0]-.15,LEDGE,'u.ledge'); ledge(sb-44,sb-7.6,LEDGE,'u.ledgeN')
+    ledge(sb+7.6,CARP[0]-.15,LEDGE,'u.ledge'); ledge(sb-44,sb-10.2,LEDGE,'u.ledgeN')      # the stair's own heel stands in the last 2.6 m
     P_=lambda s,y,out=1.1: (lambda q:(q[0],y,q[1]))(b.at(s,inv(k,s,y)-out)); r=.95; rust=(.36,.17,.09)
     s=sb-22; up=[P_(s,LEDGE+1.6,-2),P_(s,LEDGE+1.6,1.4),P_(s-17,72.5,1.4)]; sx=s-19.; lip=edge(k,sx,3); bk=back(k,sx,3)
     q0=b.at(sx,lip-1.4); q1=b.at(sx,lip+.6); q2=b.at(sx,bk-1.4); up+=[(q0[0],73.,q0[1]),(q0[0],99.4,q0[1]),(q2[0],99.4,q2[1])]
@@ -162,7 +163,7 @@ def beach():
         a=2*math.pi*q/8; P_=[(x+4.42*math.cos(t)*math.cos(a),yl+3.42*math.sin(t),z+4.42*math.cos(t)*math.sin(a)) for t in np.linspace(-1.45,1.45,9)]; [pipe(p,q_,.09,blk) for p,q_ in zip(P_,P_[1:])]
     bx('beam',g+'.lamp',fl,0,0,yl+3.3,yl+3.9,5.4,5.4,on=[f'{g}.rib5'],mat=0,col=blk,g=g,dist=dd); hw=f(R0-.75,d0+29.4)
     for n_,a in enumerate((45,135,225,315)):
-        u,v=2.5*math.copysign(1,math.cos(math.radians(a))),2.5*math.copysign(1,math.sin(math.radians(a))); xb,zb=f(u,d0+22.+v); yc=h0+(cr-h0-1.)*math.sqrt(1-(u/R0)**2); add('raker',f'{g}.chain{a}',(xb,(yl+3.6+yc+1.3)/2,zb),(yc+1.3-yl-3.6,.36,.36),0,on=[f'{g}.rib5',f'{g}.lamp'],col=blk,g=g,dist=dd,ends3=((xb,yl+3.6,zb),(xb+.02,yc+1.3,zb))); P[-1]['on']=[f'{g}.rib5']; P[IX[g+'.lamp']]['on']=[f'{g}.chain{a_}' for a_ in (45,135,225,315)]      # it hangs, on purpose
+        u,v=2.5*math.copysign(1,math.cos(math.radians(a))),1.5*math.copysign(1,math.sin(math.radians(a))); xb,zb=f(u,d0+22.+v); yc=h0+(cr-h0-1.)*math.sqrt(1-(u/R0)**2); add('raker',f'{g}.chain{a}',(xb,(yl+3.6+yc+1.3)/2,zb),(yc+1.3-yl-3.6,.36,.36),0,on=[f'{g}.rib5',f'{g}.lamp'],col=blk,g=g,dist=dd,ends3=((xb,yl+3.6,zb),(xb+.02,yc+1.3,zb))); P[-1]['on']=[f'{g}.rib5']; P[IX[g+'.lamp']]['on']=[f'{g}.chain{a_}' for a_ in (45,135,225,315)]      # it hangs, on purpose
        
         [ball(xb,yl+4.1+(yc-yl-4.3)*t,zb,(.26,.34,.26),blk,0,3,dd) for t in np.linspace(.0,1.,8)]; dress((xb,yc-.35,zb),(.35,1.1,1.1),f.yw,3,(.16,.14,.12),dist=dd)
         w0=(u,d0+22.+v); w1=(u,d0+28.6+n_*.5); P_=[(*w0,yc-1.2),(*w1,yc-1.2)]+[(u_,w1[1],h0+(cr-h0-3.8)*math.sqrt(max(0,1-(u_/(R0-.9))**2))) for u_ in np.linspace(u+1.6,R0-1.3,12)]+[(R0-1.2,w1[1],y+2.4)]

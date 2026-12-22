@@ -48,7 +48,7 @@ def bridge():
     dx=(x1-x0-1.2)/n
     for i in range(n+1):                                 # thirteen frames: a fin at each side of the street, a deep beam across, cast in one with the floor
         x=x0+.6+dx*i
-        for e in (-1,1): bx('wall',f'{G}.fin{i}.{e}',N,x,e*6.6,Y,y0-2.,5.4,.4,yaw=90,on=crossing(x,x),fix=crossing(x,x),col=(.34,.30,.26),g=G,dist=17,strong='steel')
+        for e in (-1,1): bx('wall',f'{G}.fin{i}.{e}',N,x,e*6.05,Y,y0-2.,4.3,.4,yaw=90,on=crossing(x,x),fix=crossing(x,x),col=(.34,.30,.26),g=G,dist=17,strong='steel')
         bx('beam',f'{G}.cross{i}',N,x,0,y0-2.,y0-.02,18.6,.6,yaw=90,on=[f'{G}.fin{i}.-1',f'{G}.fin{i}.1'],col=(.32,.28,.24),g=G,dist=17,strong='steel')
         if i<n:
             xm=x+dx/2; bx('slab',f'{G}.floor{i}',N,xm,0,y0-.02,y0+.28,dx+.02,18.6,on=[f'{G}.cross{i}',f'{G}.cross{i+1}'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')
@@ -57,7 +57,7 @@ def bridge():
                 g=f.by(xm*sg,fr_+.6); house(f'u.stall{i}.{"N" if sg>0 else "S"}',g,dx-1.1,4.6,Y,1,on=crossing(xm,xm),fix=crossing(xm,xm),dist=17,rn=random.Random(f'stall{i}{sg}'),lit=.7,top='none',strong='timber')
     bx('shell',f'{G}.stage',N,1.2,0,y0+.28,y1,x1-x0-4.8,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between. By sum: walls 1.5 kPa, roof 2, balcony 4 over a third of it, together about .5 kN for each cubic metre; tested with 1.2
 
-    db(N,-30.72,0,y0+.28,y0+2.75,.22,2.3,0,(.05,.04,.035),dist=17); db(N,-30.8,0,y0+2.75,y0+3.05,.4,3.,13,(1.,.55,.16),em=1.6,dist=17); lamp(-31.9,y0+4.6,zc,(1.,.6,.25),5.,17)      # the way in, on the porch
+    db(N,-30.8,0,y0+2.75,y0+3.05,.4,3.,13,(1.,.55,.16),em=1.6,dist=17); lamp(-31.9,y0+4.6,zc,(1.,.6,.25),5.,17)      # the way in, on the porch
     bx('slab',f'{G}.roof',N,0,0,y1,y1+.3,x1-x0-.6,18.6,on=[f'{G}.stage'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')
     for y in (y0+.2,y1-.5): [db(N,0,e*8.75,y-.3,y+.5,x1-x0-1.4,.5,13,(1.,.55,.16),em=1.7,dist=17) for e in (-1,1)]
     for i in range(0,n+1,2):
@@ -95,5 +95,5 @@ if part('lanes'):
     lane('u.goldS','W',sW(-52),sW(78),lambda s:edge('W',s,3)+.8,7.,75.)
     lane('u.tower road','E',sE(78),sE(-242),lambda s:edge('E',s,3)+2.,7.6,80.)              # Tower Road, at the feet of the four towers
     lane('u.fan row','W',sW(-240),sW(80),lambda s:edge('W',s,4)+.7,7.,150.)             # the west street at 150: under the engines, through the Last Stair
-    lane('u.kite row','E',sE(60),sE(-244),lambda s:edge('E',s,4)+.7,7.,145.)            # Kite Roofs' street, on the lip
+    lane('u.kite row','E',sE(60),sE(-244),lambda s:edge('E',s,4)+.7+.6*(abs(B['E'].at(s,0.)[1]+101.3)<9.),7.,145.)            # Kite Roofs' street, on the lip; 0.6 m further in where the gorge stair's heel stands under it
     lane('u.engine row','W',sW(-236),sW(-70),lambda s:edge('W',s,5)+.7,5.,200.,lit=False)

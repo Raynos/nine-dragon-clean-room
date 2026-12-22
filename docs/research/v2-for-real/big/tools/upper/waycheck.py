@@ -3,7 +3,7 @@ WALKED.json is what the join helper's walker says (t/walk.sh BUILD): each floor 
 import json,sys,copy
 WAYS=[('to the highest roof',['rise.Wgorge3.1.st_top','u.goldlip7.pass','u.gold5','rise.Wgorge4.1.st_top','u.fan row0','u.laststair.f4.land','u.laststair.f8.1','u.laststair.f8.body']),
  ('Gold Street by the Carp',['u.way.goldhead']),('second climb, west',['u.climb.0','u.climb.15']),('the seven doors',['u.sevenstair.0','u.seven0.floor','u.seven6.floor']),('water main',['u.watermain.0','u.watermain.24']),
- ('up through the village',['u.vstair.0','u.vstair.20']),('floor 40',['u.newstair.1','u.newstair.51','u.floor40.gallery1','u.floor40.room']),('garden stair',['u.gardenstair.half','u.gardenstair','u.lastlawn.f2.body'])]
+ ('up through the village',['u.vstair.0','u.vstair.20']),('the lobby of the New Tower',['u.newstair.1','u.newstair.5']),('the bridge in the clouds',['u.cloudstair.0','u.cloudstair.5','u.cloudbridge']),('garden stair',['u.gardenstair.half','u.gardenstair','u.lastlawn.f2.body'])]
 PASS=('u.goldlip7.pass',5.3)                             # as wide as in a33ce874, or wider
 def check(W,P):
     out=[]; how={}
