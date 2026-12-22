@@ -1,0 +1,32 @@
+{
+ "duet": {
+  "at": 0.0,
+  "lasts": 8.0,
+  "then": "duet",
+  "next": "forty"
+ },
+ "forty": {
+  "at": 8.0,
+  "lasts": 4.2917,
+  "then": "duet",
+  "next": "hat"
+ },
+ "hat": {
+  "at": 12.2917,
+  "lasts": 3.0833,
+  "then": "duet",
+  "next": "stalls"
+ },
+ "stalls": {
+  "at": 15.375,
+  "lasts": 5.1667,
+  "then": "duet",
+  "next": "soup"
+ },
+ "soup": {
+  "at": 20.5417,
+  "lasts": 6.0417,
+  "then": "duet",
+  "next": "duet"
+ }
+}

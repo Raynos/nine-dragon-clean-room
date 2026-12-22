@@ -1,0 +1,5 @@
+What is on the station's screens, for src/one/m2/screens.ts. station.json says where its parts lie; there is no sound in it.
+picture  painted stills, ours: the host from this game's own approved picture of him, the singer, the fall and the hat from words alone
+motion   our own code: it moves the stills themselves, his eyes, his head and his mouth. His mouth follows the voice files of these lines,
+         story/voices/m2/station.stalls.1.m4a and station.soup.1.m4a; if one of them changes, the film has to be made again
+signs    茶 tea, 藥 medicine, 夜市 night market: the three he falls through in the first mission
