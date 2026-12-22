@@ -79,7 +79,7 @@ export class Run<P extends Place = Place> {
   }
   /** all of this mission as if it had never been played */
   forget(): void {
-    const save = this.o.visit.file.mine.get(storyPart), own = new Set(this.quest.steps.flatMap((s) => s.flags ?? [])); this.been.clear(); delete save.on[this.id]; delete save.past[this.id]; save.over = save.over.filter((x) => x.id !== this.id); save.flags = save.flags.filter((f) => !own.has(f)); delete this.kept[this.id];
+    const save = this.o.visit.file.mine.get(storyPart), own = new Set(this.quest.steps.flatMap((s) => s.flags ?? [])); this.been.clear(); delete save.on[this.id]; delete save.past[this.id]; save.over = save.over.filter((x) => x.id !== this.id); save.flags = save.flags.filter((f) => !own.has(f)); delete this.kept[this.id]; for (const k of Object.keys(save.chose)) if (k.startsWith(`${this.id}.`)) delete save.chose[k];
     // (and what it opened that stands over the story)
     for (const q of this.o.visit.quests.book.quests) if (q.stands && this.opens(q)) { delete save.on[q.id]; delete save.past[q.id]; save.over = save.over.filter((x) => x.id !== q.id); }
     this.o.visit.quests.start(this.id); this.o.keeper?.soon();

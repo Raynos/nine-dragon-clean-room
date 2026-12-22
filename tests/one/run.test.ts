@@ -52,6 +52,10 @@ describe('the first mission', () => {
     const d = await (await new Desk().begin()).to('wreck'); d.run.forget(); expect(d.visit.quests.flag('stalls-broken')).toBe(false); expect(d.visit.quests.standing()).toEqual([]); await d.begin(); expect(d.run.beat.id).toBe('c1');
     for (const { id } of M1) { const e = await new Desk().begin(id); expect(e.started, id).toEqual([id]); for (let i = 0; !e.run.over && i < 40; i++) await e.done(); expect(e.visit.quests.done('m1'), id).toBe(true); }
   });
+  it('forgets what he chose in it, and nothing he chose elsewhere', async () => {
+    const d = await new Desk().begin(), { chose } = d.visit.file.mine.get((await import('../../src/zone/parts/story')).default); Object.assign(chose, { 'm1.stair': 'clear', 'm12.stair': 'clear', 'm6.cart': 'cut' });
+    d.run.forget(); expect(d.visit.quests.chose('m1', 'stair')).toBeNull(); expect(chose).toEqual({ 'm12.stair': 'clear', 'm6.cart': 'cut' });
+  });
   it('leaves a film or a talk when he has had enough, with the line for that, and never a fight', async () => {
     const d = await (await new Desk().begin()).to('bucket'); expect(d.run.skip()).toBe(true); d.run.tick(0.1); expect(d.of('after')).toEqual([{ type: 'after', text: 'Get up to the roof. Zhen will come.' }]); expect(d.run.beat.id).toBe('hatch'); await d.to('ten'); expect(d.run.skip()).toBe(false); expect(d.of('after')).toHaveLength(1);
   });
