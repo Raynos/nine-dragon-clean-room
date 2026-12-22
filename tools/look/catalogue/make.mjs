@@ -6,6 +6,7 @@
 // (a third folder, if you give one, takes what is written, to try something out)
 // In the list: `only` takes the parts of that name, `within` what lies there ({"x": [from, to]}) out of a group; `lie` lays it on its side,
 // `spin` turns it about its height (degrees), `scale` makes it larger or smaller. `far: false` for a whole list: nobody sees it from far off.
+// `words` changes what stands on a sign (see pictures.py): {"<material>": [...]}.
 //
 // writes src/look/catalogue/<list>.json (what there is), .bin (shapes) and .webp (the page). The models themselves stay outside.
 // A corner is 20 bytes before packing: place 3 x 2, material, roughness, normal 3, openness, picture 2 x 2, metal, edge, colour 2
@@ -39,6 +40,7 @@ const tiles = [], props = {}, chunks = []; let atByte = 0; const pack = (u8) => 
 for (const o of list.props) {
   const file = path.join(from, o.pack, o.file), fine = o.labels ? path.join(from, o.pack, o.labels) : file, dir = fs.mkdtempSync(path.join(temp, 'p-')), model = open(file), best = open(fine), paints = [{ rules: o.turn }, ...(o.paints ?? []).map((q) => ({ rules: [...(o.turn ?? []), ...q.turn] }))];
   execFileSync('python3', ['-I', path.join(here, 'pictures.py'), 'out', dir, file, fine]);
+  for (const [who, words] of Object.entries(o.words ?? {})) [model, best].forEach((g, n) => { const m = g.j.materials.find((q) => new RegExp(who, 'i').test(q.name)); if (!m) throw new Error(`${o.name}: no material ${who}`); execFileSync('python3', ['-I', path.join(here, 'pictures.py'), 'words', path.join(dir, `${n}-${g.j.textures[m.pbrMetallicRoughness.baseColorTexture.index].source}.rgba`), JSON.stringify(words)]); });
   const picture = (n, i) => { const b = fs.readFileSync(path.join(dir, `${n}-${i}.rgba`)); return { w: b.readUInt32LE(0), h: b.readUInt32LE(4), at: b.subarray(8) }; };
   const texel = (p, u, v) => { const x = Math.min(p.w - 1, Math.floor((u - Math.floor(u)) * p.w)), y = Math.min(p.h - 1, Math.floor((v - Math.floor(v)) * p.h)), k = (y * p.w + x) * 4; return [p.at[k] / 255, p.at[k + 1] / 255, p.at[k + 2] / 255]; };
   // everything in one list of corners, in the prop's own place

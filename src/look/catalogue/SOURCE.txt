@@ -7,3 +7,10 @@ scripts that lie in its pack, with pictures those scripts paint. None names a
 model or a picture of somebody else that is in it. The bin replaces a CC0 model
 (Poly Haven, metal_trash_can) and says that none of it was kept. The words on
 signs were drawn with the fonts Noto CJK and DejaVu; no font file is in here.
+
+luggage.* and red-door-street.* come from the same branch and folder, by the
+same tool; tools/look/catalogue/luggage.json and red-door-street.json name the
+packs. Their notes were read on the same day, with the same result. The carved
+stool replaces a CC0 model (Poly Haven, chinese_stool) with new shapes and
+pictures. On the opera poster, the poster stand and the barber's plate some
+words are our own, written with Nine Dragon Song (src/look/letters).
