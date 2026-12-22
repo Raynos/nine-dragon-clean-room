@@ -26,7 +26,7 @@ def count(T,pat):
             if o>=0: load[o]+=load[q]*v/s
     foot=4*np.where(np.abs(c.rot[:,1,1])>.7,c.half[:,0]*c.half[:,2],np.minimum(c.half[:,0]*c.half[:,1],c.half[:,1]*c.half[:,2])); str_=load/np.maximum(foot,.01)/1000; std=np.array([bool(v) for v in down])
     k=np.flatnonzero(fix&~level&(np.abs(c.jf[:,0,1])<.3)); k=k[~c.held[a[k]]&~c.held[b[k]]]; both=(str_[a[k]]>.3)&(str_[b[k]]>.3)&std[a[k]]&std[b[k]]; dt=np.abs((y+h)[a[k]]-(y+h)[b[k]]); db=np.abs((y-h)[a[k]]-(y-h)[b[k]]); un=both&(np.maximum(dt,db)>.3)
-    dy=np.abs(y[a[k]]-y[b[k]]); L=np.hypot(*(c.pos[a[k]]-c.pos[b[k]])[:,[0,2]].T); s=(str_[a[k]]+str_[b[k]])/2; f=np.where(un,.42*s*dy/np.maximum(L,1.),0)
+    dy=np.abs(y[a[k]]-y[b[k]]); L=np.hypot(*(c.pos[a[k]]-c.pos[b[k]])[:,[0,2]].T); s=(str_[a[k]]+str_[b[k]])/2; E=c.mat[:,0]; e0,e1=np.minimum(E[a[k]],E[b[k]]),np.maximum(E[a[k]],E[b[k]]); f=np.where(un,.42*s*dy/np.maximum(L,1.)*2*e0/(e0+e1),0)      # a soft house cast to a concrete wall pulls 16 times less
     w=np.argsort(-f)[:4]; return dict(blocks=int((~c.held).sum()),seams=int(both.sum()),uneven=int(un.sum()),area=float(c.area[k][un].sum()),load=float(load[np.unique(np.r_[a[k][un],b[k][un]])].max()/1000) if un.any() else 0.,mpa=float(s[un].max()) if un.any() else 0.,half=int((f>1).sum()),over=int((f>2).sum()),worst=float(f.max()) if len(f) else 0.,where=[(ids[c.pc[a[k[q]]]],ids[c.pc[b[k[q]]]],round(float(dy[q]),1),round(float(f[q]),1)) for q in w if f[q]>0])
 def table(T,names):
     print('| Part | Blocks | Seams, both sides carry | Uneven | m2 | Most load on one block, MN | Highest stress, MPa | False shear over 1 MPa | over 2 | at most |\n|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|')

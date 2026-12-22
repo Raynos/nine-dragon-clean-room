@@ -49,6 +49,18 @@ see: the whole valley floor is at one height, level with the upper river.
 | Drum      | 120, 140    |     45 | -186 to 0    | 6, from -147 to -28  |
 | New Tower | 120, 140    |     45 | 0 to +215    | the upper city's     |
 
+How thick the walls are, in metres. "Outer" is the wall round the outside, at the foot and at
+the top, in so many flat pieces. "Inside" are the walls that run inwards from its corners:
+thickness at the foot, at the top, and how far in they reach.
+
+| Tower     | Pieces | Outer, foot, top | Inside, foot, top | Reach |
+|-----------|-------:|------------------|-------------------|------:|
+| Main      |     32 | 4.30, 3.41       | 1.53, 1.20        |   8.5 |
+| West      |     24 | 3.64, 2.89       | 1.57, 1.24        |   6.6 |
+| Drum      |     32 | 4.51, 3.48       | 2.34, 2.02        |  11.7 |
+| Gauge     |     24 | 4.25, 2.80       | 1.78, 1.18        |   6.5 |
+| New Tower |     32 | ring, 21.0 deep  | none              |       |
+
 - **The main tower's middle stays clear** for 14 m each way from its axis, from
   -246 to the sky. Only the train crosses it, 64 m above the rim.
 - **The New Tower stands on the Drum.** The Drum ends in a ring of concrete
@@ -406,6 +418,25 @@ drawing d9af537d, full typhoon, big blocks:
 | West tower, west road      |  2,689 |         0 |     96% |              0 |
 | Gauge, arch, high bridges  |  7,437 | **4,089** |       - |        unknown |
 
+**With level rings and `core.py` 30b28315.** From here on a zero must also stand five times
+with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full storm:
+
+| Part                          | Blocks | Falls | Hardest | Shaken |
+|-------------------------------|-------:|------:|--------:|--------|
+| Main tower, railway, cross    |  9,991 |     0 |     94% | 5 of 5 |
+| streets, start hall, spurs    |        |       |         |        |
+| Street at 0, ridge, station,  |  1,263 |     0 |     80% | not yet|
+| terminus, both road tunnels   |        |       |         |        |
+
+- The 94% are in the start hall (`prow.4.bx3.0`), not in the tower. The tower's own hardest
+  wall is at 89% (`lantern.4.8`). The 16 short sills no longer lift.
+- **The spur bridges are in this run**: 39, 72 with its hall, and 130, with their seats.
+- **The cross streets carry about 5 MN sideways into the cliff**, because they hold up the
+  railway's trestles. Their landing walls are 4.4 m thick now instead of 2.6, their seats
+  2.2 m long and 2.8 m high. Tried and dropped: hinges on the trestle (no gain, and a span
+  hinged at both ends rolls over), clamping on it (260%), seats let 1.8 m into the landing
+  (61 fell).
+
 - For a building that falls the lifting feet aren't known: only the last look was counted, when
   it was already down.
 - No gust ended without an answer. The deepest foot goes 3 mm into the rock.
@@ -677,6 +708,43 @@ the street in it.
 It belongs to the bridges helper. The leaning legs and the track take 591 blocks with
 them, most of them the line's own.
 
+**The cross streets brace the railway's trestles.** Whoever takes out or moves cross W,
+cross E, low W or low E takes the brace away from line.W1 and line.E1, and both trestles
+fall in the storm: 132 blocks (city f37db57e, `core.py` 30b28315). All four were taken out
+together, so which one does the work is not known. Any test of the railway needs these four
+streets and their landings with it.
+
+### What the drawing weighs
+
+- **Walls of the round towers.** Each piece is drawn as long as its outer edge, so that no
+  gap shows. Neighbours then overlap in a wedge at every corner. The test takes the length
+  at the middle of the wall: 0.94 (Gauge) to 0.95 (Drum, west tower) of what is drawn. No
+  opening is behind this, and no weight is missing.
+- **Roofs of the bridge halls**: 0.25 m of timber, 6 kN per m3, drawn and tested alike.
+- **Steel handrails of the stairs** are drawn as open bars. They weigh 0.11 to 0.13 kN per
+  metre. Some stairs have a solid concrete side instead: 2.3 to 2.7 kN per metre.
+
+### The west and the east gate
+
+Two road tunnels lead from the street at 0 to the edges of the city (`missionrooms.py`).
+Until 22 December they were painted stones at z -14. There the hill begins 20 m further
+back, and in the east a wall stair stood in front. For one day the west gate stood at z -29,
+in the middle of Carp's houses: its place had been checked against an older upper city.
+
+| Gate | Tunnel, x    |   z | Road in front from |
+|------|--------------|----:|-------------------:|
+| West | -250 to -243 | 179 |           x -227.4 |
+| East | 231 to 250   | 130 |            x 220.5 |
+
+Inside 10 m wide and 9 m high: floor 0.6 m, walls 1 m, roof 1.6 m. A red gate stands at the
+mouth, and a red frame at the edge of the city. The walker reaches both edges.
+
+**The roof by hand.** Loose rock 3 m high lies on it, a quarter of its width (Terzaghi's rule
+for rock in blocks). With itself that is 117 kN/m2. Over 11 m with held ends: 1,180 kNm for
+each metre, 2.8 MPa of the 5 allowed, and about 28 cm2 of bars in each metre. The same load
+is in the test: 0 of 98 fall, also at 1.2 times the wind (`core.py` 30b28315, drawing 100737fd).
+With street, ridge, station and terminus: 0 of 1,294, hardest place 80%.
+
 ### The towers, the roads and the small bridges
 
 **What was wrong, and what changed:**
@@ -720,6 +788,39 @@ by 11,400 to 13,200 kN. Plain rock bolts give way at about 10,000. The top lengt
 each pier now has strand anchors: 8 of 1,650 kN each, 12 m into the rock. The
 tester lets that patch, 8.2 by 2.6 m, pull 21,000 kN before it breaks. **It does not
 check the anchors or the rock behind them.** That is a hand sum only.
+
+### Why the towers are poured in level rings
+
+It began with the Gauge. Its streets climb in a spiral, 0.96 m from one bay to the next. At
+first each wall had its joints at its own street, so neighbours' joints lay 0.96 m apart. In the test those
+short strips tore, at up to 662%, and nearly the whole tower fell.
+
+**Most of that was not true.** The tester moves every block as one stiff piece. When the
+middles of two neighbouring blocks lie at different heights, the tower's shortening under
+its own load shows up as sliding between them. A small case shows it: two equal concrete
+walls side by side, 184 m high, with the same load. Both shorten alike, so nothing slides
+and 0% is right.
+
+| Joints every | Second wall's joints | The tester says |
+|-------------:|----------------------|----------------:|
+|         23 m | level                |              0% |
+|         23 m | 0.96 m higher        |            311% |
+|         23 m | 5 m higher           |            224% |
+|         23 m | 11.5 m higher        |            148% |
+|        7.7 m | level                |              0% |
+|        7.7 m | 3.8 m higher         |             77% |
+
+So the walls are now poured in level rings, 7.7 m high, all round the tower, as one would
+build it. Only the streets climb. Only at the 11 street doors does a joint lie at the
+street. No joint is left open, no load is smaller and the outline is the same.
+
+The other towers had the same fault, smaller: a wall's joints lay at 26 m steps, the inside
+walls' at others. `RINGS` in `kit.py` names the towers that are poured in level rings by now.
+One is added when it has passed its test, and the others keep their old joints until then.
+
+Tried before and dropped, all at normal load in a storm: an open joint at the top step of
+each wall (4,387 of 4,809 fell: the narrow cap carried the whole tower above it), and
+joints set like bricks in a bond (4,217 of 4,262).
 
 ### The dam
 
@@ -835,8 +936,38 @@ less rock under that corner than there is.
 Drawn by the stairs helper in `tools/city/stairs.py`, called from `finish()` in
 `skeleton.py`. The old stacks of the skeleton are taken out. `STAIRS=0` leaves the new ones out.
 
+### What the storeys under the start square are for
+
+This is **not from the mission files**. The coordinator agreed to it on 22 December. The
+rooms are not drawn yet, only the floors, the arches and the stair house.
+
+| Floor | What is there                                              |
+|------:|------------------------------------------------------------|
+|   -54 | ice cellar and fish store of the Night Market              |
+|   -72 | porters' hall at the spur bridge: barrows, lost loads      |
+|   -90 | sign painters and neon benders: the square's signs         |
+|  -110 | homes of the stallholders, one lane with washing           |
+|  -130 | cookhouse and canteen at the lower bridge                  |
+|  -150 | laundry and bath house, steam between the piers            |
+|  -168 | boatmen's store and the block's cistern, near the river    |
+
 ### Changes the halves must know
 
+- **The stair house under the start square** now goes all the way down, from the square to the
+  valley floor at -186 (`startstair.py`): x 11 to 21, z 82.8 to 94. On each storey it meets
+  the doorway in the hall's wall at x 11, z 87.3 to 90.7.
+- **The main tower's walls are poured in level rings**, all joints at the same heights right
+  round (the other three towers follow, one by one). The names have changed:
+  `lantern.<storey>.<bay>` is the last piece below the next street, those under it are
+  `.low0`, `.low1` and so on. Where a bridge lands, a joint lies at street height.
+- **The landings of cross W, cross E, low W and low E** are 4.4 m thick instead of 2.6.
+- **The west and the east gate** are road tunnels now, elsewhere than before: see above.
+- **The station has a hall and a platform.** Hall floor at 1.4, five real steps in front of it,
+  platform at 29.1, its edge 1.95 m from the middle of the track (z 1.25), a back door on
+  both, at x 197, z 11.9.
+- **The terminus in the rock** (`missionrooms.py`): x -16 to 8, z 134 to 250, y -25.6 to
+  -13.8. The way in joins the market's upper hall at -24. Dig nothing else there.
+- **The storm doors** stand open on both sides of the stair at the start square, 3.8 m high.
 - **The station is one red gatehouse** on rock behind the street, and the train runs in
   through its upper part. x 190.3 to 196.8, z -10.2 to 18.8, 42 m high, its tower 49 m.
   Kept free: x 182 to 197.2, z -10.6 to 19.2, y 0 to 50. The two halls are gone.

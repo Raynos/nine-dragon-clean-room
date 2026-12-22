@@ -8,7 +8,7 @@ def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple',posts=()):
     if posts:
         for u in (-1,0,1):
             for v in (-1,1): add('column',f'{name}.post{u}.{v}',(x+u*(w/2+1.2),y+2.6,z+v*(d/2+1.2)),(.6,5.2,.6),yw,on=list(posts),mat=11,col=RED,g=name,dist=dist,strong='timber',frame=True)
-    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.6+q*(h+1.2),z),(w*f+4,1.2,d*f+4),yw,on=[o]+([f'{name}.post{u}.{v}' for u in (-1,0,1) for v in (-1,1)] if posts and not q else []),mat=3,col=(.12,.17,.14),g=name,dist=dist,strong='timber',frame=True); o=f'{name}.{q}.eave'
+    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.6+q*(h+1.2),z),(w*f+4,1.2,d*f+4),yw,on=[o]+([f'{name}.post{u}.{v}' for u in (-1,0,1) for v in (-1,1)] if posts and not q else []),mat=11,col=(.12,.17,.14),g=name,dist=dist,strong='timber',frame=True); o=f'{name}.{q}.eave'
     lamp(x,y+3,z-d/2-2,i=6,d=dist); lamp(x-w/2-1,y+3,z,i=5,d=dist)
 def house(name,x,z,w,d,nf,yw,on,front_=True,dist=1,y=0.):
     """a small house; its shop front faces -d at yaw 0 (north)"""
@@ -63,7 +63,7 @@ for z in (5.4,8.,10.7,13.4,16.1,18.4): dress((SX0-.3,18.2,z),(.7,33.6,.55),0,0,(
 for z in (7.8,16.2): dress((SX0-.15,3.4,z),(.34,4.4,2.6),0,8,WOOD,dist=3,p=(1.3,)); lamp(SX0-2.4,6.6,z,(1.,.5,.2),7,3); DR.append((4,(SX0-2.9,7.4,z+1.6),(.55,.7,.55),0,13,(1.,.22,.06),2.2,(),3,None))
 for z in (-9.6,-7.,18.2,5.6): dress((SX0-.25,(37.8 if z>5 or z<-6 else 38),z),(.6,5.4,.6),0,0,(.36,.02,.02),dist=3)
 dress((SX0-.45,38.5,6.),(.5,3.6,9.),0,4,(1.,.55,.16),em=2.2,dist=3,seed=1000); dress((SX0+.4,46.,11.9),(.4,3.,6.),0,1,(.55,.40,.20),em=1.4,dist=3,p=(1.,))
-missionrooms.terminus(); missionrooms.stormdoors(); missionrooms.tunnel('W',-1,-29.,190.,167.5); missionrooms.tunnel('E',1,130.,231.,220.5)
+missionrooms.terminus(); missionrooms.stormdoors(); missionrooms.tunnel('W',-1,178.8,243.,227.4); missionrooms.tunnel('E',1,130.,231.,220.5)
 [lamp(SX0-3.4,y,z,(1.,.45,.2),11,3,30.) for y,z in ((33.,-8.),(33.,12.),(16.,12.),(24.,-8.4),(24.,8.),(44.,4.))]
 keep('the station and its forecourt',182.,197.2,0,50,-10.6,19.2)
 # ---- the dam's crest: the ferry house, the way out to the north
