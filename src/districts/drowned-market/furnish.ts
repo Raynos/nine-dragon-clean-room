@@ -4,9 +4,10 @@
 import type * as THREE from 'three/webgpu';
 import { turn } from '../../core/physics';
 import { hash2 } from '../../core/rng';
+import { DROWNED_MARKET, openDrownedMarket, type DrownedMarketName } from '../../look/catalogue/drowned-market';
 import { openWestMarket, type WestMarketName } from '../../look/catalogue/west-market';
 import { Green } from '../../look/green/green';
-import { TEAL, WARM } from '../../look/parts/parts';
+import { COLD, GOLD, TEAL, WARM, neonSign } from '../../look/parts/parts';
 import type { Set4 } from '../../one/m4/build';
 import { stall } from '../../one/m4/drum';
 import { P, type Paint, type V3 } from '../../one/m4/paints';
@@ -16,12 +17,12 @@ import { round } from './where';
 
 const RAD = Math.PI / 180, Z = 15, BULB: Paint = { scan: 'plain', tint: WARM, glow: 0.7 };
 const GLASS: Paint = { scan: 'plain', tint: [0.03, 0.2, 0.19], wet: 1, glow: 0.12 }, EEL: Paint = { scan: 'plain', tint: [0.02, 0.025, 0.02], wet: 1 };
-const HULL: Paint = { ...P.planks, tint: [0.36, 0.3, 0.26], wet: 0.6 }, MOSS: Paint = { scan: 'tile-white', tint: [0.3, 0.38, 0.26], grime: 1, wet: 0.9 };
+const MOSS: Paint = { scan: 'tile-white', tint: [0.3, 0.38, 0.26], grime: 1, wet: 0.9 };
 /** a counter of the ring: 5.4 m by 4 m, its top at 1.3 m */
 const TOP = 1.3, LONG = 5.4, DEEP = 4;
 export interface Table { x: number; z: number; a: number }
-/** a thing of the West Market's set: hall metres, degrees */
-interface Load { name: WestMarketName; at: V3; turn: number }
+/** a thing of the West Market's set or of this market's own: hall metres, degrees */
+interface Load { name: WestMarketName | DrownedMarketName; at: V3; turn: number }
 export interface Left { tables: Table[]; loads: Load[] }
 
 /** the noodle bar and its sign, the lamps, the tables as they were left, and what lies on the counters of the ring */
@@ -42,7 +43,7 @@ export function furnish(s: Set4): Left {
     s.solids.push({ x, y: 0.4, z, hx: 1, hy: 0.4, hz: 0.45, rot: turn('y', a), tone: 'wall' }); tables.push({ x, z, a });
   }
   for (let k = 0; k < 12; k++) if (k % 6) { const deg = k * 30, [x, z] = round(deg, 14); shape.at([x, TOP, z], deg + 180, () => goods(s, k)); loads.push(...laid(k)); }
-  return { tables, loads };
+  loads.push(...afloat()); return { tables, loads };
 }
 /** what is a thing and no box: stools, the painted sign, her poster */
 export const loose = async ({ tables, loads }: Left): Promise<THREE.Object3D[]> => [
@@ -55,14 +56,27 @@ export const loose = async ({ tables, loads }: Left): Promise<THREE.Object3D[]> 
 function laid(k: number): Load[] {
   const r = (i: number): number => hash2(k, i), out: Load[] = [], deg = k * 30, a = (deg + 180) * RAD, [mx, mz] = round(deg, 14), side = k % 2 ? 1 : -1;
   // (x along the counter, z towards the water's middle, as in `goods`)
-  const put = (name: WestMarketName, x: number, y: number, z: number, turned: number): void => { out.push({ name, at: [mx + x * Math.cos(a) + z * Math.sin(a), TOP + 0.03 + y, mz - x * Math.sin(a) + z * Math.cos(a)], turn: deg + 180 + turned }); };
+  const put = (name: Load['name'], x: number, y: number, z: number, turned: number): void => { out.push({ name, at: [mx + x * Math.cos(a) + z * Math.sin(a), TOP + 0.03 + y, mz - x * Math.sin(a) + z * Math.cos(a)], turn: deg + 180 + turned }); };
   const x = side * 1.45; for (let i = 0; i < 1 + Math.floor(r(1) * 3); i++) put('fish-basket', x, i * 0.13, -1.05, r(i + 2) * 24 - 12);
   put(k % 3 ? 'hamper' : 'citrus-crate', x - side * 0.8, 0, -1.15, r(6) * 50 - 25); if (r(7) < 0.6) put('rope-coils', side * 0.1, 0, -0.45, r(8) * 360); if (r(9) < 0.5) put('rice-tub', x + side * 0.55, 0, -0.4, 0);
+  if (r(10) < 0.6) put('fish-slab', -side * 0.7, 0, 0.7, r(11) * 30 - 15); for (let i = 0; i < Math.floor(r(12) * 4); i++) put('eel-trap', side * 2.1, 0.29 * i, -1.2 + i * 0.04, 90 + r(i + 13) * 16 - 8);
+  return out;
+}
+/** the boat between two pillars with its pole, and what stands in the water by the counters and the stalls along the wall */
+function afloat(): Load[] {
+  const out: Load[] = [], stand = (name: Load['name'], deg: number, r: number, y: number, turned: number): void => { const [x, z] = round(deg, r); out.push({ name, at: [x, y, z], turn: turned }); };
+  stand('market-boat', 30, 24.2, -0.1, 120); stand('boat-pole', 29, 24.4, 0.36, 34); stand('eel-trap', 33, 24.1, -0.02, 118); stand('buckets', 27, 24.3, -0.02, 40);
+  for (const [i, deg] of [46, 98, 131, 164, 205, 254, 287, 312].entries()) { stand('buckets', deg, 17, 0, i * 70); if (i % 2) stand('eel-trap', deg + 2.4, 16.8, 0, deg + 80); }
+  stand('diving-gear', 60.5, 20.2, 0.76, 151); stand('diving-gear', 240.8, 20.2, 0.76, 330); stand('lifebuoy', 45, 17.02, 1.5, 225);
   return out;
 }
 async function things(loads: readonly Load[]): Promise<THREE.Object3D[]> {
   if (typeof document === 'undefined') return [];
-  try { const props = await openWestMarket(), g = new Green(); for (const { name, at, turn: deg } of loads) g.at([...at], deg, () => props.put(g, name, { dirt: 0.8 })); return [props.mesh(g)]; } catch (e) { console.warn('the counters stand empty:', e); return []; }
+  try {
+    const [west, own] = await Promise.all([openWestMarket(), openDrownedMarket()]), a = new Green(), b = new Green();
+    for (const { name, at, turn: deg } of loads) if (name in DROWNED_MARKET) b.at([...at], deg, () => own.put(b, name as DrownedMarketName, { dirt: 0.7 })); else a.at([...at], deg, () => west.put(a, name as WestMarketName, { dirt: 0.8 }));
+    return [west.mesh(a), own.mesh(b)];
+  } catch (e) { console.warn('the counters stand empty:', e); return []; }
 }
 /** a lamp at the height of a knee, under a black shade */
 export function knee(s: Set4, x: number, z: number, power = 7): void {
@@ -85,9 +99,14 @@ function goods({ shape }: Set4, seed: number): void {
   for (let k = 0; k < 5; k++) { const x = -2 + r(k + 40) * 4, z = 0.3 + r(k + 50) * 1.2; for (let q = 0; q < 1 + Math.floor(r(k + 60) * 4); q++) shape.box([x - 0.075, 0.03 + q * 0.035, z - 0.075], [x + 0.075, 0.06 + q * 0.035, z + 0.075], P.counter, { bevel: 0.02 }); }
 }
 
+/** Four signs that still burn, far back on the piers of the wall: by them one sees how big the hall is. Gold and cold white, for teal and pink
+ *  are Madam Rain's, and none in the noodle bar's sector. They go out with the lamps */
+function signs({ shape }: Set4): void {
+  for (const [deg, text, size, colour, y] of [[146.25, '海鮮', 1.5, GOLD, 4.6], [213.75, '冰', 1.9, COLD, 5.4], [281.25, '酒', 1.6, GOLD, 5], [67.5, '冰', 1.5, COLD, 5.2]] as const) { const [x, z] = round(deg, 30.2); shape.at([x, y, z], deg + 180, () => { neonSign(shape, text, { size, colour, upright: true, power: 13, glow: colour === COLD ? 0.3 : 0.5, board: P.iron }); }); }
+}
 /** In the dark along the wall: more of the same blocks, smaller, each with a low lamp before it; and a flat boat, tied up between two pillars */
 export function market(s: Set4): void {
-  const { shape } = s;
+  const { shape } = s; signs(s);
   for (let k = 0; k < 32; k++) {
     // (free: where he comes in from the two stairs and through the three arches)
     const deg = k * 11.25 + 5.6, off = (a: number): number => Math.abs(((deg - a + 540) % 360) - 180); if (k % 3 === 2 || [0, 180, 61.9, -118.1, -129.4].some((a) => off(a) < 11)) continue;
@@ -108,12 +127,5 @@ export function pillars({ shape }: Set4): void {
     });
   }
 }
-/** a flat market boat, 5.2 m along z */
-function boat({ shape }: Set4): void {
-  const half = 0.72, long = 2.6, end = long - 0.5;
-  shape.box([-half, 0.03, -end], [half, 0.1, end], HULL); for (const x of [-half, half]) shape.box([x - 0.04, 0.03, -end], [x + 0.04, 0.4, end], HULL);
-  for (const k of [-1, 1]) { const a = k * end, b = k * long; shape.quad([-half, 0.05, a], [half, 0.05, a], [half, 0.46, b], [-half, 0.46, b], HULL); shape.quad([half, 0.05, a], [-half, 0.05, a], [-half, 0.46, b], [half, 0.46, b], HULL); shape.box([-half, 0.4, Math.min(a, b)], [half, 0.46, Math.max(a, b)], HULL); }
-  for (const z of [-1.1, 0.7]) shape.box([-half, 0.3, z - 0.13], [half, 0.35, z + 0.13], P.wood);
-  shape.tube([[-0.5, 0.42, 2.2], [-0.5, 1.25, 2.3]], 0.018, P.iron); shape.box([-0.58, 1.02, 2.2], [-0.42, 1.24, 2.36], BULB, { bevel: 0.03 }); shape.lamp({ at: [-0.5, 0.96, 2.28], colour: WARM, power: 9, reach: 6, kind: 'lamp' });
-  shape.tube([[0.5, 0.42, -2.3], [0.62, 0.62, 3.2]], 0.026, P.wood, 7, true); shape.box([-0.4, 0.1, 1], [0.2, 0.42, 1.55], P.wood, { bevel: 0.02 });
-}
+/** the lamp at the boat's stern: it lies 5 m along z (the boat itself is a thing of the set) */
+function boat({ shape }: Set4): void { shape.tube([[-0.5, 0.3, -2.1], [-0.5, 1.25, -2.2]], 0.018, P.iron); shape.box([-0.58, 1.02, -2.28], [-0.42, 1.24, -2.12], BULB, { bevel: 0.03 }); shape.lamp({ at: [-0.5, 0.96, -2.2], colour: WARM, power: 9, reach: 6, kind: 'lamp' }); }
