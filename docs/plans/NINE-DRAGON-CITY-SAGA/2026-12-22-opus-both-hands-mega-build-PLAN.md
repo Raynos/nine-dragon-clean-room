@@ -1280,8 +1280,9 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 | Risk                                     | Settled early by                 |
 |------------------------------------------|----------------------------------|
 | **1** Plain laptops cannot hold it       | B9a at the very start, then B11a |
-|                                          | and B11c. 30 frames is the way   |
-|                                          | out                              |
+|                                          | and B11c. There is no way out at |
+|                                          | 30 frames: cut cost, or ask      |
+|                                          | Codex Astra                      |
 | **2** Checks go green over a floating    | B4a and B5. Both must fail the   |
 | city, once again                         | city that was rejected           |
 | **3** Work runs far ahead of a shape the | Looks 1 and 4 go out before any  |
@@ -1296,7 +1297,7 @@ laptop's draws. This is the time to issue the draws, scaled from a measured 8.9 
 | **7** Shares turn into copies, or take   | D4 is timed and judged before any|
 | three times as long as planned           | other share is dressed           |
 | **8** The falling block feels fake       | K8, in a grey room               |
-| **9** Twelve helpers in one folder break | B2's trial with four             |
+| **9** Many helpers in one folder break   | B2's trial with four             |
 | each other's work                        |                                  |
 | **10** The lead forgets after a memory   | The drill on the second day      |
 | cut                                      |                                  |
@@ -1326,32 +1327,10 @@ Each chapter lists its own smaller risks, with their tests.
 > **Filled in 4: the head (L16d).** The owner chose the free head for Ren Tao on
 > 22 December. Epic's stays in reserve, above all for Zhen. See [faces][faces].
 
-**Where the city and the missions still disagree.** The skeleton's owner should settle
-these in G2, and tell the writers which way each one went:
-
-| Place            | The missions say            | The city plans say         |
-|------------------|-----------------------------|----------------------------|
-| Beach (M16) and  | A hall over 100 m long; a   | The skeleton keeps no room |
-| ballroom (M17)   | round room by the gardens   | for either                 |
-| The beach's sun  | A ring of lamps that sets   | One city: a lamp on four   |
-| (M16)            | along a rail                | chains                     |
-| Engine 4 (M16)   | End of the kite ridge; a    | On a rich tower's roof.    |
-|                  | 150 m cable crosses the     | The kites and the towers   |
-|                  | valley                      | are on the same bank       |
-| Red Door block   | Neighbours close on both    | Clear all round            |
-| (M6)             | sides; guards and planks    |                            |
-|                  | cross to their windows      |                            |
-| Its rubble (Z17) | A new way down the cleft    | Fills about a fifth of it, |
-|                  |                             | by the research sum        |
-| New Tower (M16,  | About 80 floors, so two     | 70 floors                  |
-| M18)             | people counting meet at 40  |                            |
-| Rope village     | 88 houses hang from ropes;  | Each stands on two legs,   |
-| (M15)            | cutting one drops them      | which the check must fail  |
-| Long glides (M7, | 200 m and 150 m down        | One full bar gives 52 m    |
-| M13)             |                             | down, so holds or roofs    |
-|                  |                             | are needed on the way      |
-| Climb beside the | 54 m of wet rock            | One ledge. It needs two,   |
-| fall (M13)       |                             | or a slip kills            |
+**The city and the missions agree on paper.** [City match][match] says where every place
+in the twenty missions stands and which side gave way. It also lists the 13 things and the
+six side-story places the city still has to add. The city's helpers have that list, and G7
+checks that each one is there. Its heights were read, not measured in the model.
 
 **Smaller gaps**
 
@@ -1407,8 +1386,9 @@ The first message to the new lead:
 > `docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md`. Start
 > stage one now, with lane 1. The handoff says when lanes 2 to 4 are yours. Do not start a
 > row marked Waits, guess at it, or build a stand-in city. Stage two opens only when the
-> owner has said yes to the finished city and the plan says so. Show the city as soon as it
-> passes its tests, and keep building while you wait. Use Opus 5.6 for yourself and every helper, never Fable. Commit
+> plan's State line says so. You may lock the city yourself: see Settled decisions. Show the
+> owner pictures early, and keep building. Use Opus 5.6 for yourself and every helper, never
+> Fable. Commit
 > to `main` in small checked commits. No force pushes, branches or worktrees. Touch no
 > other project. Never stop a running helper. Ask through the question tool, in short plain
 > words. Look at `project/OWNER.md` before each new row.
@@ -1420,5 +1400,6 @@ The first message to the new lead:
 [zone]: ../../research/v2-for-real/plan/zone.md
 [people]: ../../research/v2-for-real/plan/people-and-film.md
 [missions]: ../../research/v2-for-real/story-v2/missions/
+[match]: ../../research/v2-for-real/story-v2/CITY-MATCH.md
 [engine]: ../../research/v2-for-real/engine-big.md
 [rooms]: ../../research/vertical-cities/interiors.md
