@@ -6,15 +6,15 @@ import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { Rng } from '../../src/core/rng';
 import { ClimbBot, type Leg } from '../../src/move/climb-bot';
+import { free } from '../../src/one/m3/ground';
 import { roofs, TOPS } from '../../src/one/m3/roofs';
-import { FINDS } from '../../src/zone/finds';
 import { Hands } from '../move/hands';
 
 let parts: PlaceParts, place: Place;
 beforeAll(async () => { parts = await roofs({} as never); const { ground } = parts; place = new Place(await Physics.create(), { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 2 } }); });
 
 test('what is to be found has its mark, and nobody falls from it', () => {
-  const { views, hidden } = FINDS['stair-street']!, names = [...views.map((v) => `view ${v.id}`), ...hidden.map((h) => `find ${h.id}`)];
+  const { views, hidden } = free.ground.finds!, names = [...views.map((v) => `view ${v.id}`), ...hidden.map((h) => `find ${h.id}`)];
   expect(new Set(names).size).toBe(names.length); expect(Object.keys(parts.marks).filter((n) => /^(find|view) /.test(n)).sort()).toEqual([...names].sort());
   for (const n of names) { const { at, facing } = parts.marks[n]!, h = new Hands(place, at, parts.ground.catches, facing); h.run(0.6); const p = h.hero.pos; expect([n, h.hero.grounded, Math.hypot(p.x - at.x, p.z - at.z) < 0.05, Math.abs(p.y - at.y) < 0.1]).toEqual([n, true, true, true]); h.remove(); }
 });

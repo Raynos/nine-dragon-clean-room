@@ -7,7 +7,7 @@ import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import { layLuggage } from '../../look/catalogue/luggage';
 import type { Mark } from '../../mmo/state';
-import { FINDS, nameOf, type Hidden, type View } from '../finds';
+import { nameOf, type Hidden, type View } from '../finds';
 import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
 
@@ -42,9 +42,10 @@ function looks(v: View, at: Vec): Playing {
 }
 
 export default {
-  id: 'explore', places: Object.keys(FINDS),
+  id: 'explore',
   async begin(o) {
-    const { place, game, visit, mmo, haul } = o, { views, hidden } = FINDS[place]!, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
+    if (!o.ground.finds) return;
+    const { place, game, visit, mmo, haul } = o, { views, hidden } = o.ground.finds, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
     const spot = (kind: 'view' | 'find', id: string): { at: Vec; facing: number } => { const m = marks[`${kind} ${id}`]; if (!m) throw new Error(`${place} has no mark '${kind} ${id}'`); return m; };
     const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
     const all = hidden.map((h) => ({ h, ...spot('find', h.id) })), posts = views.map((v) => ({ v, ...spot('view', v.id) }));

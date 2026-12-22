@@ -4,6 +4,7 @@ import type { Free } from '../../../pages/one/types';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
+import type { Finds } from '../../zone/finds';
 import type { Ground } from '../../zone/grounds';
 import { door } from './beats';
 import { Folk, street } from './folk';
@@ -40,9 +41,24 @@ export const GROUND: Ground = {
     { id: 'stair-street.foot', name: 'Out of our street', text: 'Beat the company\'s men', of: 6, counts: of(PATROL), at: at(0, 38) },
   ],
 };
+/** what lies on the roofs and in the corners, by the marks of roofs.ts */
+const FINDS: Finds = {
+  views: [
+    { id: 'laundry', name: 'Laundry roof', from: -1.9, to: -3.05, shows: 27 },
+    { id: 'theatre', name: 'Theatre roof', from: -0.75, to: 0.7, shows: 27, down: 0.18 },
+    { id: 'tower', name: 'Water tower', from: -1.1, to: 1.1, shows: 80, down: 0.3 },
+  ],
+  hidden: [
+    { id: 'cartons', look: 'satchel', holds: { pockets: 4 } }, { id: 'laundry', look: 'bundle', paint: 'red', holds: { pockets: 6 } }, { id: 'balcony', look: 'suitcase', paint: 'brown', holds: { base: 'step-boots', grade: 1 } },
+    { id: 'canopy', look: 'cane-case', holds: { pockets: 6 } }, { id: 'raft', look: 'chest', holds: { base: 'reed-hat', grade: 1 } }, { id: 'end', look: 'chest', paint: 'red', holds: { base: 'post-coat', grade: 1 } },
+    { id: 'pigeons', look: 'parcels', holds: { pockets: 7 } }, { id: 'shed', look: 'kitbag', paint: 'olive', holds: { pockets: 7 } }, { id: 'ledge', look: 'valise', paint: 'green', holds: { base: 'plate-coat', grade: 2 } },
+    { id: 'wing', look: 'pipa-case', holds: { base: 'opera-hat', grade: 2 } }, { id: 'mast', look: 'chest', holds: { base: 'roof-boots', grade: 2 } }, { id: 'arm', look: 'shoulder-bag', paint: 'oxblood', holds: { pockets: 12 } },
+    { id: 'crown', look: 'long-case', holds: { base: 'rail-jian', grade: 3 } },
+  ],
+};
 /** the street as the mission left it, and the bodies for its camps */
 export const free: Free = {
-  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: GROUND,
+  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: { ...GROUND, finds: FINDS },
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); game.show('wardrobe', [-3.1, middle.y, 13.9, STAIR.wardrobe.yaw].join()); Folk.of(game).only(); await street(game);
     await game.readies?.({ cleaver: 3, docker: 1, tollgun: 1, runner: 1, baton: 2, shield: 2, sergeant: 1 });

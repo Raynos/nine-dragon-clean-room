@@ -9,6 +9,7 @@ import { OWN } from '../foes/kinds';
 import { variantKind } from '../foes/variants';
 import type { Mark, Mmo } from '../mmo/state';
 import type { Round } from './clock';
+import type { Finds } from './finds';
 import type { Haul } from './haul';
 import jobsPart from './parts/jobs';
 import { camp, holdCamps } from './street-camps';
@@ -23,6 +24,7 @@ export interface Ground {
   /** where the next mission begins */ missions?: Vec;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[];
   rares: readonly Rare[];
+  /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
 }
 export interface Rare extends Round { name: string; level: number; foe: Omit<DenFoe, 'at'>; /** by the names in `at` */ spots: Readonly<Record<string, Vec>> }
 export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean => !!(f.own ? f.own.elite : f.variant ? variantKind(f.variant).elite : KINDS[f.kind].elite);
