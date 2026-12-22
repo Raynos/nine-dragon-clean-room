@@ -13,6 +13,10 @@ on:
       - 'public/**'
       - 'index.html'
       - 'pages/**'
+      - 'story/**'
+      - 'tests/**'
+      - 'project/looks.json'
+      - 'project/looks/**'
       - 'vite.pages.config.ts'
       - 'vite.config.ts'
       - 'tsconfig.json'
@@ -37,6 +41,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Nothing is published unless this passes: types, and every test that does not need the old city.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/green.mjs --here
+
   build:
     # This machine and this Node built the public Dead Drop. Others round its baked heads differently,
     # and tools/site.mjs then refuses to publish.
@@ -57,7 +76,7 @@ jobs:
           path: dist-site
 
   deploy:
-    needs: build
+    needs: [check, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
