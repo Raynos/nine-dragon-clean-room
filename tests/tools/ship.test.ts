@@ -1,4 +1,5 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -204,6 +205,60 @@ describe('ship', () => {
     expect(git(here, 'status', '--short')).toBe('');
   });
 
+  it('ships 120 files with no more calls to git than a few files need, whatever they are called', () => {
+    const names = Array.from({ length: 116 }, (_, i) => `many/file ${i}.txt`).concat('many/\u8857.txt', 'many/a "b".txt', 'many/link');
+    for (const name of names.slice(0, -1)) put(name, `${name}\n`);
+    symlinkSync('file 1.txt', join(here, 'many/link'));
+    const bytes = Buffer.from([0, 10, 13, 10, 255, 0, 10]);
+    writeFileSync(join(here, 'many/raw.bin'), bytes);
+    chmodSync(join(here, 'many/file 2.txt'), 0o755);
+    rmSync(join(here, 'other.txt'));
+    const trace = join(home, 'trace.txt');
+    const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', 'Add many (B2)', '--', ...names, 'many/raw.bin', 'other.txt'],
+      { cwd: here, encoding: 'utf8', env: { ...process.env, GIT_TRACE: trace } });
+    expect(done.stdout + done.stderr).toContain('Pushed as');
+    const calls = readFileSync(trace, 'utf8').split('\n').filter((line) => line.includes('trace: built-in: git')).map((line) => line.split('built-in: git ')[1].slice(0, 60));
+    expect(calls.length, calls.join('\n')).toBeLessThan(80);
+    expect(git(here, 'status', '--short')).toBe('');
+    git(browser, 'pull', '-q');
+    for (const name of names.slice(0, -1)) expect(read(name, browser)).toBe(`${name}\n`);
+    expect(readFileSync(join(browser, 'many/raw.bin'))).toEqual(bytes);
+    expect(git(here, 'ls-tree', 'origin/main', 'many/link', 'many/file 2.txt').split('\n').map((line) => line.slice(0, 6))).toEqual(['100755', '120000']);
+    expect(existsSync(join(browser, 'other.txt'))).toBe(false);
+  });
+
+  it('ships 60 files of 20 MB in all', () => {
+    const names = Array.from({ length: 60 }, (_, i) => `big/${i}.ktx2`);
+    mkdirSync(join(here, 'big'));
+    for (const name of names) writeFileSync(join(here, name), randomBytes(340_000));
+    expect(ship('Add big files (L2)', ...names).said).toContain('Pushed as');
+    expect(git(here, 'status', '--short')).toBe('');
+    git(browser, 'pull', '-q');
+    for (const name of names) expect(readFileSync(join(browser, name)).equals(readFileSync(join(here, name)))).toBe(true);
+  });
+
+  it('ends a ship whose git hangs, tells the next who holds the lock, and the next one lands', async () => {
+    const real = execFileSync('which', ['git'], { encoding: 'utf8' }).trim(), bin = join(home, 'bin');
+    put('git', `#!/bin/sh\ncase "$*" in *hash-object*) exec sleep 600;; esac\nexec ${real} "$@"\n`, bin);
+    chmodSync(join(bin, 'git'), 0o755);
+    put('stuck.txt', 'stuck\n');
+    put('mine.txt', 'mine\n');
+    const stuck = spawn(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', 'Add stuck (L2)', '--', 'stuck.txt'],
+      { cwd: here, env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, SHIP_LIMIT: '12' } });
+    let said = '';
+    stuck.stderr.on('data', (some) => { said += some; });
+    const ended = new Promise((done) => { stuck.on('close', done); });
+    const holder = join(here, '.git/ship/ship.holder');
+    await expect.poll(() => existsSync(holder), { timeout: 60_000 }).toBe(true);
+    const next = ship('Add mine (B2)', 'mine.txt');
+    expect(next.said).toMatch(/Waiting for the ship lock\. Now: process \d+, since [\d:]+, "Add stuck \(L2\)"/);
+    expect(next.said).toContain('Pushed as');
+    await ended;
+    expect(said).toContain('ship again');
+    expect(git(here, 'status', '--short')).toBe('?? stuck.txt');
+    expect(ship('Add stuck (L2)', 'stuck.txt').ok).toBe(true);
+  });
+
   it('deletes a named file, and passes a deletion on', () => {
     rmSync(join(here, 'other.txt'));
     expect(ship('Delete other (B2)', 'other.txt')).toMatchObject({ ok: true });
@@ -249,6 +304,12 @@ describe('ship', () => {
   it.each([['Add mine', 'ends with the row'], ['adds mine (B2)', 'starts with a verb']])('refuses the subject "%s"', (subject, why) => {
     put('mine.txt', 'mine\n');
     expect(ship(subject, 'mine.txt')).toMatchObject({ ok: false, said: expect.stringContaining(why) });
+  });
+
+  it('refuses a file on the ignore list', () => {
+    put('.vite/a.txt', 'a\n');
+    put('mine.txt', 'mine\n');
+    expect(ship('Add both (B2)', 'mine.txt', '.vite/a.txt').said).toContain('.vite/a.txt is on the ignore list');
   });
 
   it('refuses a folder', () => {

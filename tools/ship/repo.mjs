@@ -7,16 +7,29 @@
 // joined line by line, so the server's change is not undone by accident.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { Worker } from 'node:worker_threads';
 
 /** Something the person running the tool can put right. Shown without a stack trace. */
 export class Refused extends Error {}
 
+/** Run a program. Its input goes through a file: through a pipe, git once waited for ever for the end
+ *  of a 0.4 MB file, with the lock held. Whatever hangs is ended after two minutes. */
+export function runWith(command, args, { input, ...options } = {}) {
+  const settings = { encoding: 'utf8', maxBuffer: 1 << 30, timeout: 120_000, killSignal: 'SIGKILL', ...options };
+  if (input === undefined) return spawnSync(command, args, settings);
+  const file = join(own, `input.${process.pid}`);
+  writeFileSync(file, input);
+  const from = openSync(file, 'r');
+  try { return spawnSync(command, args, { ...settings, stdio: [from, 'pipe', 'pipe'] }); } finally {
+    closeSync(from);
+    rmSync(file, { force: true });
+  }
+}
 const run = (args, options = {}) =>
-  spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.quotePath=false', ...args],
-    { cwd: root, encoding: 'utf8', maxBuffer: 1 << 30, ...options });
+  runWith('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.quotePath=false', ...args], { cwd: root, ...options });
 
 export const root = (() => {
   const found = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
@@ -30,7 +43,7 @@ export function git(args, options = {}) {
     const done = run(args, options);
     if (done.status === 0) return options.encoding === null ? done.stdout : done.stdout.trim();
     if (/index\.lock|cannot lock ref/.test(String(done.stderr)) && tries < 100) { sleep(100); continue; }
-    throw new Error(`git ${args.join(' ')}\n${done.stderr}`);
+    throw new Error(`git ${args.join(' ')}\n${done.error?.code === 'ETIMEDOUT' ? 'It hung, so it was ended. Ship again.' : done.stderr}`);
   }
 }
 const ok = (args) => run(args).status === 0;
@@ -46,8 +59,17 @@ const writeJson = (file, value) => {
   renameSync(`${file}.${process.pid}`, file);
 };
 
-/** One at a time. The system drops the lock when its holder dies, so it can never go stale. */
-export async function withLock(name, work, log = console.error, { shared = false } = {}) {
+/** Ends this process after so many seconds, from a thread of its own, so it works whatever hangs. */
+function endAfter(seconds, text) {
+  return new Worker(`const { workerData: w } = require('node:worker_threads');
+    setTimeout(() => { require('node:fs').writeSync(2, w.text); process.kill(process.pid, 'SIGKILL'); }, w.seconds * 1000);`,
+  { eval: true, workerData: { seconds, text } });
+}
+
+/** One at a time. The system drops the lock when its holder dies, so it can never go stale. `what` is
+ *  shown to those who wait. After `limit` seconds the holder is ended, and the next ship puts right
+ *  whatever it had begun. */
+export async function withLock(name, work, log = console.error, { shared = false, what = '', limit = 0 } = {}) {
   const lock = new DatabaseSync(join(own, `${name}.lock`), { timeout: 0 });
   const who = join(own, `${name}.holder`);
   const started = Date.now();
@@ -64,10 +86,13 @@ export async function withLock(name, work, log = console.error, { shared = false
       sleep(100 + Math.random() * 100);
     }
   }
+  const watch = limit && endAfter(limit, `Held the ${name} lock for ${limit} seconds, so this was ended for the others. Your files are as they were.\n`
+    + 'If it said "Pushed as" above, the commit is on the server. If not, ship again.\n');
   try {
-    writeFileSync(who, `process ${process.pid}, since ${new Date().toISOString()}`);
+    writeFileSync(who, `process ${process.pid}, since ${new Date().toTimeString().slice(0, 8)}${what && `, ${what}`}`);
     return await work();
   } finally {
+    if (watch) await watch.terminate();
     lock.exec('ROLLBACK');
     lock.close();
   }
@@ -123,11 +148,46 @@ export function changes(from, to) {
   return found;
 }
 
-export const readBlob = (sha) => git(['cat-file', 'blob', sha], { encoding: null });
+// Starting git takes a tenth of a second or more on a busy machine, and every index edit writes the
+// whole index again. So anything done to each file of a commit goes to git in one call for them all.
 
-function setIndex(path, entry) {
-  if (entry) git(['update-index', '--add', '--cacheinfo', `${entry.mode},${entry.sha},${path}`]);
-  else git(['update-index', '--force-remove', '--', path]);
+/** The size of every blob, by its hash. */
+export function blobSizes(shas) {
+  if (!shas.length) return new Map();
+  return new Map(git(['cat-file', '--batch-check=%(objectname) %(objectsize)'], { input: shas.join('\n') + '\n' })
+    .split('\n').map((line) => line.split(' ')).map(([sha, size]) => [sha, Number(size)]));
+}
+
+/** The bytes of every blob, by its hash. */
+export function readBlobs(shas) {
+  const found = new Map(), all = [...new Set(shas)];
+  if (!all.length) return found;
+  const out = git(['cat-file', '--batch'], { input: all.join('\n') + '\n', encoding: null });
+  for (let at = 0; at < out.length;) {
+    const end = out.indexOf(10, at), [sha, type, size] = out.toString('latin1', at, end).split(' ');
+    if (type !== 'blob') throw new Error(`git has no file ${sha}`);
+    found.set(sha, out.subarray(end + 1, end + 1 + Number(size)));
+    at = end + 2 + Number(size);
+  }
+  return found;
+}
+
+/** Store files as they are on disk, and give back their hashes in the same order. */
+function store(files) {
+  // Git reads one path a line, so a name with a line break or a leading quote goes by itself.
+  const plain = files.filter((file) => !/[\n\r"]/.test(file)), found = new Map();
+  if (plain.length) {
+    const shas = git(['hash-object', '-w', '--no-filters', '--stdin-paths'], { input: plain.join('\n') + '\n' }).split('\n');
+    plain.forEach((file, i) => found.set(file, shas[i]));
+  }
+  return files.map((file) => found.get(file) ?? git(['hash-object', '-w', '--stdin'], { input: readFileSync(file) }));
+}
+
+/** Put many entries in an index at once. An entry of null takes the path out. */
+function setAll(edits, options = {}) {
+  if (!edits.length) return;
+  git(['update-index', '-z', '--index-info'], { ...options, input: edits.map(([path, entry]) =>
+    `${entry ? `${entry.mode} ${entry.sha}` : `0 ${'0'.repeat(40)}`}\t${path}\0`).join('') });
 }
 
 /** Put the committed version on disk, but only over the exact version we expect to find there. */
@@ -160,12 +220,13 @@ function settle(from, to, snaps) {
   const moved = new Map(changes(from, to).map((change) => [change.path, change]));
   const paths = [...new Set([...moved.keys(), ...Object.keys(held), ...Object.keys(snaps)])];
   const wanted = inTree(to, paths), staged = inIndex(paths);
+  const beforeOf = (path) => (moved.has(path) ? moved.get(path).from : wanted.get(path) ?? null);
+  // Something staged by hand is somebody's work too.
+  setAll(paths.filter((path) => path in snaps || same(staged.get(path) ?? null, beforeOf(path)))
+    .filter((path) => !same(staged.get(path) ?? null, wanted.get(path) ?? null)).map((path) => [path, wanted.get(path) ?? null]));
   for (const path of paths) {
-    const target = wanted.get(path) ?? null, before = moved.has(path) ? moved.get(path).from : target;
-    const base = path in snaps ? snaps[path] : path in held ? held[path] : before;
-    const index = staged.get(path) ?? null;
-    // Something staged by hand is somebody's work too.
-    if (path in snaps || same(index, before)) { if (!same(index, target)) setIndex(path, target); }
+    const target = wanted.get(path) ?? null;
+    const base = path in snaps ? snaps[path] : path in held ? held[path] : beforeOf(path);
     const now = onDisk(path);
     if (same(now, target) || same(base, target)) delete held[path];
     else if (same(now, base) && replaceOnDisk(path, base, target)) delete held[path];
@@ -233,12 +294,13 @@ export function named(paths, at = tip()) {
     if (!inside || inside.startsWith('..')) throw new Refused(`${path}: outside the repository.`);
     return inside;
   });
-  const known = inTree(at, clean);
+  const known = inTree(at, clean), added = clean.filter((path) => !known.has(path));
+  const ignored = new Set(added.length ? run(['check-ignore', '--no-index', '-z', '--stdin'], { input: added.join('\0') }).stdout.split('\0') : []);
   for (const path of clean) {
     const now = onDisk(path);
     if (now?.sha === 'folder') throw new Refused(`${path} is a folder. Name each file, so that nobody else's work comes along.`);
     if (!now && !known.has(path) && !inIndex([path]).has(path)) throw new Refused(`${path}: no such file.`);
-    if (now && !known.has(path) && ok(['check-ignore', '-q', '--no-index', '--', path])) throw new Refused(`${path} is on the ignore list.`);
+    if (now && ignored.has(path)) throw new Refused(`${path} is on the ignore list.`);
   }
   return [...new Set(clean)];
 }
@@ -247,16 +309,16 @@ export function named(paths, at = tip()) {
 export function buildTree(base, paths, { byHand = false } = {}) {
   const held = readJson(HELD, {}), known = inTree(base, paths);
   const index = join(own, `index.${process.pid}`), env = { ...process.env, GIT_INDEX_FILE: index };
-  const snaps = {}, joined = [];
+  const snaps = {}, joined = [], edits = [];
   try {
     git(['read-tree', base], { env });
+    const disk = new Map(paths.map((path) => [path, onDisk(path)]));
+    const plain = paths.filter((path) => disk.get(path) && disk.get(path).mode !== '120000');
+    const stored = new Map(store(plain.map((path) => join(root, path))).map((sha, i) => [plain[i], sha]));
     for (const path of paths) {
-      const file = join(root, path), now = onDisk(path);
-      let entry = null;
-      if (now) {
-        const bytes = now.mode === '120000' ? Buffer.from(readlinkSync(file)) : readFileSync(file);
-        entry = { mode: now.mode, sha: git(['hash-object', '-w', '--stdin'], { input: bytes }) };
-      }
+      const now = disk.get(path);
+      const sha = now && (stored.get(path) ?? git(['hash-object', '-w', '--stdin'], { input: readlinkSync(join(root, path)) }));
+      let entry = now && { mode: now.mode, sha };
       snaps[path] = entry;
       const theirs = known.get(path) ?? null;
       if (path in held && !byHand && !same(entry, theirs)) {
@@ -270,9 +332,9 @@ export function buildTree(base, paths, { byHand = false } = {}) {
         entry = { mode: entry.mode, sha: git(['hash-object', '-w', '--stdin'], { input: merged.stdout }) };
         joined.push(path);
       }
-      if (entry) git(['update-index', '--add', '--cacheinfo', `${entry.mode},${entry.sha},${path}`], { env });
-      else if (theirs) git(['update-index', '--force-remove', '--', path], { env });
+      if (entry || theirs) edits.push([path, entry]);
     }
+    setAll(edits, { env });
     return { tree: git(['write-tree'], { env }), snaps, joined };
   } finally {
     rmSync(index, { force: true });

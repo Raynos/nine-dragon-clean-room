@@ -14,9 +14,11 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ownerWord, sayOwner } from './ship/owner.mjs';
-import { Refused, buildTree, changes, git, heldFiles, named, publish, readBlob, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
+import { Refused, buildTree, changes, git, heldFiles, named, publish, blobSizes, readBlobs, root, serverIn, sleep, takeIn, tip, withLock, writeOut } from './ship/repo.mjs';
 
 const say = (line) => console.log(line);
+/** Nobody may keep the others waiting longer than this, in seconds. */
+const LIMIT = Number(process.env.SHIP_LIMIT ?? 300);
 /** The commit, once it is on the server. */
 let landed = '';
 
@@ -38,12 +40,16 @@ function message(parts) {
 
 /** Every change this push would publish, including commits made here by hand and not pushed yet. */
 async function check(base, tree, text) {
-  const changed = changes(serverIn(base), tree).map(({ path, from, to }) => {
-    const bytes = () => readBlob(to.sha);
-    const size = to ? Number(git(['cat-file', '-s', to.sha])) : 0;
+  const all = changes(serverIn(base), tree);
+  const sizes = blobSizes(all.filter(({ to }) => to).map(({ to }) => to.sha));
+  const blobs = readBlobs([...sizes].filter(([, size]) => size < 20e6).map(([sha]) => sha));
+  const olds = readBlobs(all.filter(({ from }) => from).map(({ from }) => from.sha));
+  const changed = all.map(({ path, from, to }) => {
+    const bytes = () => blobs.get(to.sha) ?? readBlobs([to.sha]).get(to.sha);
+    const size = to ? sizes.get(to.sha) : 0;
     const start = to && size < 20e6 ? bytes() : null;
     return { path, from, to, size, bytes, text: start && !start.subarray(0, 8000).includes(0) ? start.toString('utf8') : null,
-      before: () => (from ? readBlob(from.sha).toString('utf8') : null) };
+      before: () => (from ? olds.get(from.sha).toString('utf8') : null) };
   });
   const words = { path: 'the commit message', to: true, size: 0, text, before: () => null };
   const folder = join(import.meta.dirname, 'ship/checks');
@@ -61,7 +67,7 @@ async function ship() {
     'dry-run': { type: 'boolean' }, 'take-in': { type: 'boolean' }, 'joined-by-hand': { type: 'boolean' },
   } });
   if (values['take-in']) {
-    await withLock('ship', takeIn, say);
+    await withLock('ship', takeIn, say, { what: 'taking in the server\'s commits', limit: LIMIT });
     return finish();
   }
   const text = message(values.message);
@@ -91,7 +97,7 @@ async function ship() {
       for (const path of joined) say(`${path}: joined with a change that was already on the server. Read it again.`);
       return;
     }
-  }, say);
+  }, say, { what: `"${text.split('\n')[0]}"`, limit: LIMIT });
   finish();
 }
 

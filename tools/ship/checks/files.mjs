@@ -1,5 +1,5 @@
 // What may go into the repository at all: size, protected files, and files that do not parse.
-import { spawnSync } from 'node:child_process';
+import { runWith } from '../repo.mjs';
 
 const LIMIT = 2_000_000;
 const HUMANS_ONLY = ['AGENTS.md', 'README.md'];
@@ -11,7 +11,7 @@ const parse = {
   sh: (text) => spawned('bash', ['-n'], text),
 };
 function spawned(command, args, input) {
-  const done = spawnSync(command, args, { input, encoding: 'utf8' });
+  const done = runWith(command, args, { input });
   if (done.error || done.status === 0) return null;
   return done.stderr.trim().split('\n').slice(-3).join(' ');
 }
