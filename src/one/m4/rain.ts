@@ -64,7 +64,7 @@ export class Rain implements Mind {
   stage = 0; listens = 0; beaten = false;
   /** the lamps are out, and for how long it stays as it is */ dark = false; private lampT = 1.2;
   /** she is caught, and seen; she is on her way round him, and nothing finds her */ open = 0; gone = 0;
-  private next = 1.6; private side = 1; private cutAt = -9; /** when she last got away from a cut she had heard */ private slid = -9; private before = -9; private readonly off: () => void; private live = true;
+  private next = 1.6; private side = 1; /** what she has left after a blow that would have been the end, from the next tick on */ private keeps = 0; private cutAt = -9; /** when she last got away from a cut she had heard */ private slid = -9; private before = -9; private readonly off: () => void; private live = true;
   constructor(readonly f: Foe, private readonly b: Grip, private readonly own: { lamps(on: boolean): void; stage(n: number): void; listened(): void }) {
     f.fight.on((e) => { if (this.live && e.type === 'swing') { this.before = this.cutAt; this.cutAt = f.fight.time; } }); this.off = () => { this.live = false; };
   }
@@ -72,7 +72,7 @@ export class Rain implements Mind {
   /** is she in the air's light at all, or only in the water? */
   get seen(): boolean { return this.beaten || this.open > 0 || this.f.broken || this.f.st === 'stagger'; }
   tick(): void {
-    this.open -= DT; this.gone -= DT; if (this.beaten) return;
+    this.open -= DT; this.gone -= DT; if (this.beaten) return; if (this.keeps) { this.f.hp = this.keeps; this.keeps = 0; }
     const n = this.left > RAIN.stages[0] ? 0 : this.left > RAIN.stages[1] ? 1 : 2;
     if (n > this.stage) { this.stage = n; this.gone = RAIN.gone; this.open = 0; this.next = 1.2; this.lampT = 1.2; this.own.stage(n); }
     // (a lamp does not go out while a blow is on its way, nor come on under it)
@@ -111,8 +111,11 @@ export class Rain implements Mind {
   heard(): void { if (this.beaten) return; if (this.stage < 2 || !this.dark) return; this.listens++; this.own.listened(); const { f } = this, least = 1; f.hp = Math.max(least, Math.round(f.hp - f.maxHp * RAIN.heard)); if (this.listens >= RAIN.listens) this.ends(); }
   ends(): void { if (this.beaten) return; this.beaten = true; this.off(); if (this.dark) { this.dark = false; this.own.lamps(true); } this.b.drop(); quits(this.f); }
   out(): void { this.b.face(this.f.fight.hero.pos, 5); this.b.move(); }
-  /** her health is gone: she is held, and not killed */
-  last(): boolean { this.ends(); return true; }
+  /** Her health is gone: she is held, and not killed. But no stage is left out, and the last one ends by ear: one great blow only brings the next */
+  last(): boolean {
+    const { f } = this, left = this.stage < 2 ? RAIN.stages[this.stage] : (RAIN.listens - this.listens) * RAIN.heard; if (this.beaten || left <= 0.001) { this.ends(); return true; }
+    this.keeps = Math.max(1, Math.floor(f.maxHp * left)); this.open = 0; this.gone = RAIN.gone; this.next = 1.4; return true;
+  }
 }
 /** how far he has come with her, for whoever tries it again in the same hall */
 const reached = new WeakMap<Game, number>();
@@ -133,7 +136,7 @@ export const rain: Beat = (c) => {
   const kind = { ...OWN.baton, id: 'madam-rain', name: 'Madam Rain', zh: '雨夫人', elite: true, hp: 14, poise: 60, speed: 4.4, keep: 1.6, guard: undefined, slips: undefined, rare: undefined,
     attacks: [cut({}), cut({ id: 'long', name: 'The long cut', from: [0, 2.7], wind: 1, recover: 1, mul: 1, reach: 2.9, arc: 80 })].map((a) => Object.defineProperty(a, 'unseen', { get: () => (mind?.stage ?? 0) > 0, enumerable: true })),
     mind: (f: Foe, b: Grip) => { const m: Rain = new Rain(f, b, { lamps, stage: (n) => { reached.set(game, n); }, listened: () => { if (!told) { told = true; game.cue('she-hears-him-listen'); } } }); mind = m; return m; } } as unknown as OwnKind;
-  const h = hero.pos, foe = fight.spawn('cleaver_boy', fight.fighter.level, { x: 1, y: 0, z: h.z - 6 }, { own: kind, facing: 0, committed: true }); foe.falls = 'his'; foe.wake();
+  const h = hero.pos, foe = fight.spawn('cleaver_boy', fight.fighter.level, { x: 1, y: 0, z: Math.min(4, h.z - 6) }, { own: kind, facing: 0, committed: true }); foe.falls = 'his'; foe.wake();
   // (who has got as far as the second stage once does not begin at the first again)
   const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });

@@ -80,7 +80,7 @@ export const hall: BuildPlace = async () => {
   }
   // far above, on the ring street, lamps of people who have not looked down for a long time
   for (let k = 0; k < 10; k++) { const a = (k / 10) * PI * 2 + 0.2; s.lamp([Math.sin(a) * 27, 40.6, Math.cos(a) * 27], k % 3 ? WARM : COLD, 14, 12); } for (const [x, z] of [[1.6, 21.2], [-3.2, 20.4]]) s.lamp([x, 3.6, z], [0.72, 0.86, 1], 8, 9);
-  return parts(s, { things: await prints([{ name: 'm4-noodles', at: [-1.4, 3, -Z + 0.115], turn: 0, wide: 1.6, high: 1.6, glow: { by: 3, mask: 'm4-noodles-tubes' } }, { name: 'm4-rain', at: [2.2, 1.6, -Z + 0.13], turn: 0, wide: 0.54, high: 0.81 }]), wet: 0.02, lights: { clock: 22 }, marks: { start: mark(0, 0, 18.6, PI), mid: mark(0, 0, 3, PI), counter: mark(0, 0, -Z + 3.4, PI), out: mark(0, 0, 19.4) }, box: { min: V(-14, -0.5, -Z - 1), max: V(14, 4.5, 22) } });
+  return parts(s, { things: await prints([{ name: 'm4-noodles', at: [-1.4, 3, -Z + 0.115], turn: 0, wide: 1.6, high: 1.6, glow: { by: 3, mask: 'm4-noodles-tubes' } }, { name: 'm4-rain', at: [2.2, 1.6, -Z + 0.13], turn: 0, wide: 0.54, high: 0.81 }]), wet: 0.02, lights: { clock: 22 }, marks: { start: mark(0, 0, 18.6, PI), mid: mark(0, 0, 9.4, PI), counter: mark(0, 0, -Z + 3.4, PI), out: mark(0, 0, 19.4) }, box: { min: V(-14, -0.5, -Z - 1), max: V(14, 4.5, 22) } });
 };
 
 // ---------------------------------------------------------------- the red door

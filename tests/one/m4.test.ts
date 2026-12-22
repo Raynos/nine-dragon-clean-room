@@ -15,7 +15,7 @@ import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
 import { Back } from '../../src/move/back';
 import { M4, mission, type M4Beat } from '../../src/one/m4';
-import { DOOR, STAIR } from '../../src/one/m4/places';
+import { STAIR } from '../../src/one/m4/places';
 import type { Rain } from '../../src/one/m4/rain';
 import { Run } from '../../src/one/run';
 import storyPart from '../../src/zone/parts/story';
@@ -56,6 +56,7 @@ function player(o: { stair?: 'kept' | 'lost' } = {}): (beat: M4Beat, g: Bare, p:
     if (beat === 'rain') { const r = p.rain?.() ?? null; if (r && !r.beaten) (listens ??= ordinary())(g, r, p, rng); else { hand.move.y = 0; hand.release('parry'); } return; }
     if (g.fight.foes.some((f) => f.alive && f.awake && !f.yielded)) {
       if (beat === 'queue' && o.stair === 'kept' && hero.pos.z > STAIR.z - 12 && !g.fight.foes.some((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < 5)) { to(g, { x: 0, z: STAIR.z - 14 }); return; }
+      if (beat === 'queue' && o.stair === 'lost' && hero.pos.z < STAIR.z + 0.6 && !g.fight.foes.some((f) => Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < 2.5)) { to(g, { x: 0, z: STAIR.z + 1.4 }); return; }
       if (of !== g) { of = g; bot = new Bot(g.fight, ORDINARY, `m4 ${beat}`, { ranged: false, hook: false, heavy: true }, hand); } bot!.think(); hand.now -= DT; g.cam.yaw = bot!.look.yaw; g.cam.pitch = bot!.look.pitch; return;
     }
     if (beat === 'queue') { to(g, (p.party as { men: unknown[] }).men.length ? { x: 0, z: 146 } : { x: 0, z: STAIR.z - 4 }); return; }
@@ -78,7 +79,11 @@ async function story(o: { late?: 'yes' | 'go-in'; stair?: 'kept' | 'lost'; at?: 
 describe('The Show', () => {
   it('can be played from its first beat to its last, in order, and the next mission is open', async () => {
     const s = await story({ late: 'go-in', stair: 'kept' }); console.log(s.log.map((l) => `${l.beat} ${l.t.toFixed(0)} s${l.lost ? ` (lost ${l.lost})` : ''}`).join(', ')); expect(s.stuck).toBeNull(); expect(s.over).toBe(true);
-    expect([...new Set(s.log.map((l) => l.beat))]).toEqual(M4.map((b) => b.id)); expect(s.visit.quests.done('m4')).toBe(true); expect(s.games.get('door')!.cues).toEqual(expect.arrayContaining(['kang-clicked', 'ho-at-the-door', 'squad-leaves', 'doors-open', 'eighty-seven'])); void DOOR; void Rng;
+    expect([...new Set(s.log.map((l) => l.beat))]).toEqual(M4.map((b) => b.id)); expect(s.visit.quests.done('m4')).toBe(true); expect(s.games.get('door')!.cues).toEqual(expect.arrayContaining(['kang-clicked', 'ho-at-the-door', 'squad-leaves', 'doors-open', 'eighty-seven']));
+    expect(s.games.get('roofs')!.told.get('stair')).toBe('kept');
+  }, 300_000);
+  it('goes on as well for whoever fights on the stair, and lets the late man wait', async () => {
+    const s = await story({ late: 'yes', stair: 'lost' }); console.log(s.log.map((l) => `${l.beat} ${l.t.toFixed(0)} s${l.lost ? ` (lost ${l.lost})` : ''}`).join(', ')); expect(s.stuck).toBeNull(); expect(s.over).toBe(true); expect(s.games.get('roofs')!.told.get('stair')).toBe('lost');
   }, 300_000);
 });
 
