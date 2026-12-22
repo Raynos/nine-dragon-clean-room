@@ -6,6 +6,7 @@ import { angDiff, hash2 } from '../core/rng';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
 import type { GangRole } from '../hero/gang';
+import type { Outfit } from '../hero/garments';
 import type { CreateOptions } from '../hero/hero';
 import { dyeOf, inDye, type Dye, type RGB } from '../town/clothes';
 import type { Live as Lives } from '../town/crowd';
@@ -51,6 +52,8 @@ export interface ViewOptions {
   shade?: FloorShade; things?: Things; /** hard shadows, where a sun shines */ sun?: SunShade;
   /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
 }
+/** a hat goes on nobody who has something on their head */
+const covered = (o: Outfit | undefined): boolean => !o || !!(o.hat || o.cap);
 const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
 interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; /** m */ far: number; /** m before a common lens */ near: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
 interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
@@ -65,6 +68,7 @@ export class CrowdView {
   private readonly bones: Bones;
   private readonly pool: Body[] = [];
   private readonly figures = new Map<LookId, Figures>();
+  /** what the figures of a look have on */ private readonly heads = new Map<LookId, Outfit>();
   private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
@@ -96,7 +100,7 @@ export class CrowdView {
     await cast(all.slice(0, n), (c, i) => {
       const from = performance.now(), o = all[i];
       this.cut += c.ms;
-      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (!this.figures.size) { if (night) skyLight(f.mesh.material as THREE.Material); else if (this.o.sun) dayAir(f.mesh.material as THREE.Material); } this.figures.set(o.look, f); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
+      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (!this.figures.size) { if (night) skyLight(f.mesh.material as THREE.Material); else if (this.o.sun) dayAir(f.mesh.material as THREE.Material); } this.figures.set(o.look, f); this.heads.set(o.look, o.outfit); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
         face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
@@ -160,7 +164,7 @@ export class CrowdView {
       if (!x.inSight || !kit) continue;
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
+      if (things) for (const t of a.holds ?? []) if (t === 'cut hat') { if (!covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + hash2(x.seed, 8), tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
     }
     for (const f of this.figures.values()) f.end();
     shade?.end(); things?.end(); this.o.sun?.draw();

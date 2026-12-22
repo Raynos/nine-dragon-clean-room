@@ -54,6 +54,15 @@ export class Figures {
     return to.set(at(0), at(1), at(2));
   }
 
+  private top: readonly [number, number, number] | null = null;
+  /** where the point of a hat would be, in their own space (m), at that moment of a clip */
+  crown(clip: Clip, phase: number, scale: number, to: THREE.Vector3): THREE.Vector3 {
+    const { position: p, aBone } = this.f.parts, { pic, wide, tall } = this.f;
+    if (!this.top) { let end = 1; for (let v = 1; v < p.length; v += 3) if (p[v] > p[end]) end = v; this.top = [tall + 0.09, 0.01, aBone[end - 1]]; }
+    const [y, z, bone] = this.top, row = START[clip] + Math.floor((phase - Math.floor(phase)) * CLIPS[clip].n), at = (k: number): number => { const o = (row * wide + bone * 3 + k) * 4; return (pic[o + 1] * y + pic[o + 2] * z + pic[o + 3]) * scale; };
+    return to.set(at(0), at(1), at(2));
+  }
+
   begin(): void { this.n = 0; }
   /** `phase`: rounds of the clip since it began. `shadow`: only that is drawn of them */
   add(x: number, y: number, z: number, facing: number, scale: number, clip: Clip, phase: number, dye: Dye, shadow = false): void {
