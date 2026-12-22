@@ -27,7 +27,7 @@ const HEARD: Readonly<Record<Sort, Partial<Record<Cue['what'], readonly (readonl
   glass: { on: [['wind_rush', 0.8, 1.5]], hit: [['jian_hit', 0.7, 1.5]] },
 };
 /** a pool of one shape, filled anew each picture */
-class Many {
+export class Many {
   readonly mesh: THREE.InstancedMesh;
   private n = 0;
   constructor(geo: THREE.BufferGeometry, mat: THREE.Material, readonly max: number, solid = false) {

@@ -14,9 +14,11 @@ import type { Place } from '../core/place';
 import { clamp, lerp } from '../core/rng';
 import type { LoadHow, LoadPose } from '../hero/anim/loads';
 import { M } from '../metrics';
+import { under } from '../moves/ground';
 import type { CatchGeo, Catches, HoldFace } from '../move/catches';
 import { Climber } from '../move/climber';
 import { N } from '../move/numbers';
+import type { Tied } from './lines';
 import { K } from './numbers';
 
 /** how somebody is carried. 'arm' twice is a child on each */
@@ -29,11 +31,13 @@ export const YUN: Trade = { id: 'yun', bear: 160, up: K.yunUp, side: K.yunSide, 
 
 export type CarryEvent =
   | { type: 'took'; who: Person } | { type: 'putDown'; who: Person; at: Vec }
-  | { type: 'winded' } | { type: 'breathBack' } | { type: 'knee'; drop: number } | { type: 'leapt' }
+  | { type: 'winded' } | { type: 'breathBack' } | { type: 'knee'; drop: number } | { type: 'leapt' } | { type: 'low' }
   /** he pressed for a move his arms cannot make: the game heard */
   | { type: 'cannot'; what: MoveAction };
 
 const DT = M.tick;
+/** going softly, and under a bed (m/s); the Slide with a child on each arm: how far at most (m), how fast (m/s), and half the straight part of him down there (m) */
+const SOFT = { pace: 2.1, under: 1.5, far: 7, slides: 11, half: 0.1 } as const;
 /** what each way of carrying leaves him. His sword needs a hand of its own: `sword` */
 const LEAVES: Record<LoadHow, { may: readonly Handful[]; airJump: boolean; dodge: boolean; sword: boolean }> = {
   back: { may: ['lip', 'holds', 'hook', 'glide'], airJump: true, dodge: false, sword: false },
@@ -55,6 +59,12 @@ export class Carrier extends Climber {
   rooted = false;
   /** a corner of something heavier than anybody has on his shoulder: the coffin says how it is (coffin.ts) */
   corner: LoadPose | null = null;
+  /** the line of his harness (lines.ts): when it has run out, it has him, and not his legs */
+  tied: Tied | null = null;
+  /** He goes softly here and runs only when told to; or he is down under something, on his toes and one hand (hush.ts) */
+  soft: 'soft' | 'under' | null = null;
+  /** The Slide with somebody on his arms (M6): low under a thing with no room to stand, and up on the other side */
+  low: { yaw: number; far: number; t: number; secs: number } | null = null;
   private kneeT = 0;
   /** a bad leg, 0 to 1: slower, and every other step short (M2 to M3) */
   limp = 0; private limpT = 0;
@@ -128,7 +138,7 @@ export class Carrier extends Climber {
   }
 
   // ---------------------------------------------------------------- what it does to him
-  protected override may(what: Handful): boolean { const h = this.how; return !this.busy && !this.rooted && (!h || LEAVES[h].may.includes(what)); }
+  protected override may(what: Handful): boolean { const h = this.how; return !this.busy && !this.rooted && !this.tied && (!h || LEAVES[h].may.includes(what)); }
   protected override get climbPace(): { up: number; side: number; cost: number } {
     const t = this.trade, h = this.heavy;
     return t === TAO ? { up: t.up * (1 - K.loadClimbSlow * h), side: t.side * (1 - K.loadClimbSlow * h), cost: t.cost * (1 + K.loadClimbCost * h) } : t;
@@ -142,6 +152,7 @@ export class Carrier extends Climber {
   }
   protected override steer(wx: number, wz: number, speed: number, rate: number): void {
     const h = this.heavy;
+    if (this.soft) speed = Math.min(speed, this.soft === 'under' ? SOFT.under : this.sprinting ? speed : SOFT.pace);
     if (this.limp) { this.limpT += DT * Math.min(1, speed / M.walkSpeed) * 1.55; speed *= (1 - K.limpSlow * this.limp) * (1 - 0.16 * this.limp * Math.max(0, Math.sin(this.limpT * Math.PI * 2))); }
     if (!h) return super.steer(wx, wz, speed, rate);
     let v = Math.min(speed, M.runSpeed * K.loadHurry) * (1 - this.trade.slow * h);
@@ -168,10 +179,14 @@ export class Carrier extends Climber {
     if (this.dead) return super.tick(c, look);
     this.busyT = Math.max(0, this.busyT - DT); this.kneeT = Math.max(0, this.kneeT - DT);
     if (this.leap) return this.tickLeap();
+    if (this.tied?.has) { this.stT += DT; return this.tied.tick(this, c, look); }
     const how = this.how, f = this.filter, held = this.busy || this.rooted;
-    if (!how && !held) return super.tick(c, look);
+    if (this.low) return this.slides(f, c, look);
+    if (!how && !held && this.soft !== 'under') return super.tick(c, look);
+    if ((how === 'arm' || how === 'arms') && !held && !this.winded && this.goesLow(c, look)) return this.slides(f, c, look);
     f.of(c, held);
     f.no.clear();
+    if (this.soft === 'under') { f.no.add('jump'); f.no.add('dodge'); f.no.add('grapple'); }
     if (held) { f.no.add('jump'); f.no.add('dodge'); f.no.add('grapple'); }
     else if (how) {
       if (!LEAVES[how].dodge || this.winded) f.no.add('dodge');
@@ -189,6 +204,30 @@ export class Carrier extends Climber {
     if (!this.winded && this.stamina <= 0.5 && this.grounded) { this.winded = true; this.sprinting = false; this.onCarry?.({ type: 'winded' }); }
     else if (this.winded && this.stamina >= K.windedUntil) { this.winded = false; this.onCarry?.({ type: 'breathBack' }); }
   }
+  private goesLow(c: Controls, look: Look): boolean {
+    const l = Math.hypot(c.move.x, c.move.y), s = Math.sin(look.yaw), k = Math.cos(look.yaw);
+    if (l < 0.3 || !this.grounded || this.st !== 'move' || this.stamina < this.dodgeCost) return false;
+    const yaw = Math.atan2(k * c.move.x - s * c.move.y, -s * c.move.x - k * c.move.y), far = under(this.place.phys, this.pos, yaw, SOFT.far);
+    if (far === null || !c.consume('dodge')) return false;
+    this.stamina -= this.dodgeCost; this.sprinting = false;
+    this.low = { yaw, far, t: 0, secs: Math.max(0.36, far / SOFT.slides) };
+    this.tall(SOFT.half); this.onCarry?.({ type: 'low' });
+    return true;
+  }
+  private slides(f: Filter, c: Controls, look: Look): void {
+    const r = this.low!, n = Math.round(r.secs / DT), i = Math.round(r.t / DT);
+    let v = 4;
+    if (i < n) { let sum = 0; for (let k = 0; k < n; k++) sum += 1 - 0.7 * (k / n) ** 2; v = (r.far * (1 - 0.7 * (i / n) ** 2)) / (sum * DT); }
+    // (still under it: on, until there is room over him)
+    else if (!this.place.phys.cast(this.pos.x, this.pos.y + 0.4, this.pos.z, 0, 1, 0, 1.45)) { this.low = null; this.tall(M.bodyHalfHeight); return super.tick(c, look); }
+    r.t += DT; this.facing = r.yaw; this.drive(Math.sin(r.yaw) * v, Math.cos(r.yaw) * v);
+    f.of(c, true); f.no.clear(); for (const a of ['jump', 'dodge', 'grapple'] as const) f.no.add(a);
+    super.tick(f, look);
+  }
+  /** how high he is: his feet stay where they are */
+  private tall(half: number): void { const { cap, pos: p } = this; cap.halfH = half; cap.collider.setHalfHeight(half); this.place.phys.teleport(cap, p.x, p.y + half + cap.radius, p.z); }
+  /** on the end of his line */
+  hangs(): void { this.sprinting = this.grounded = false; this.hook = null; this.enter('hang'); }
   private get onHolds(): boolean { return this.st === 'climb' || this.st === 'hang'; }
   override teleport(p: Vec, facing = this.facing): void { this.leap = null; this.kneeT = 0; this.winded = false; this.busyT = 0; super.teleport(p, facing); }
 
