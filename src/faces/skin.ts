@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
 import type { Head } from './file';
 
-const { attribute, clamp, diffuseColor, dot, float, length, max, mix, mx_noise_float, normalMap, normalView, normalViewGeometry, normalize, positionGeometry, positionViewDirection, pow, smoothstep, texture, vec3, uniform, PI } = t;
+const { abs, attribute, clamp, diffuseColor, dot, float, floor, fract, length, max, mix, mx_noise_float, normalMap, normalView, normalViewGeometry, normalize, positionGeometry, positionViewDirection, pow, sin, smoothstep, step, texture, vec2, vec3, uniform, PI } = t;
 
 /** how far past the edge of light each colour reaches, and how much of the fine relief it feels */
 const REACH = [.34, .15, .08], RELIEF = [.72, .48, .28];
@@ -30,8 +30,8 @@ export class SkinMaterial extends THREE.MeshPhysicalNodeMaterial {
 }
 
 /** what a face can be given on the day: sun, dirt, wet */
-export interface Wear { dirt: N; wet: N; sun: N }
-export const wear = (): Wear => ({ dirt: uniform(.5), wet: uniform(.35), sun: uniform(0) });
+export interface Wear { dirt: N; wet: N; sun: N; drops: N; /** the lips are this much more of each colour */ lips: N; /** short of sleep: darker under the eyes */ tired: N }
+export const wear = (): Wear => ({ dirt: uniform(.5), wet: uniform(.35), sun: uniform(0), drops: uniform(0), lips: uniform(new THREE.Color(1, 1, 1)), tired: uniform(0) });
 
 export function skinMaterial(head: Head, today: Wear, shut: N, clay = false): THREE.Material {
   const m = new SkinMaterial(), fine = texture(head.detail), mask = texture(head.mask), p = positionGeometry.mul(1000);
@@ -43,21 +43,30 @@ export function skinMaterial(head: Head, today: Wear, shut: N, clay = false): TH
   const grime = smoothstep(.05, .75, mx_noise_float(p.mul(vec3(.05, .032, .05)).add(9)).mul(.55).add(mx_noise_float(p.mul(.21)).mul(.3)).add(float(1).sub(open).mul(.8))).mul(today.dirt);
   colour = mix(colour, colour.mul(vec3(.60, .49, .40)), grime.mul(.62));
   colour = colour.mul(mix(vec3(1), vec3(.97, .90, .74), today.sun));
+  const seam = head.file.lips.seam, mouth = smoothstep(1, .75, length(vec2(p.x.sub(seam[0]).div(33), p.y.sub(seam[1]).div(15)))).mul(smoothstep(1.55, 1.95, colour.r.div(max(colour.g, .004))));
+  colour = colour.mul(mix(vec3(1), today.lips, mouth));
   // a closed lid is painted from a sliver of skin: take its tone from the skin round it, a little darker and redder
   for (const [i, c] of head.file.eyes.entries()) {
+    const low = vec2(p.x.sub(c[0]).div(17), p.y.sub(c[1] - 14).add(p.x.sub(c[0]).mul(p.x.sub(c[0])).mul(-.012)).div(6.5));
+    colour = colour.mul(mix(vec3(1), vec3(.80, .70, .74), smoothstep(1, .2, length(low)).mul(today.tired)));
     const off = p.sub(vec3(...c)).div(vec3(17, 10, 30)), on = smoothstep(1, .55, length(vec3(off.x, off.y.sub(.1), off.z.sub(.5).mul(.6)))).mul(i ? shut.y : shut.x);
     colour = mix(colour, texture(head.color).level(6).rgb.mul(vec3(.80, .70, .66)).mul(blotch.mul(.12).add(1)), on.mul(.82));
   }
   m.colorNode = clay ? vec3(.42, .39, .37) : colour;
-  const slope = fine.rg.sub(.5).div(.7);
-  m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
+  // rain and sweat lie on the brow and the ridge of the nose
+  const x = abs(p.x), brow = smoothstep(14, 30, p.y).mul(smoothstep(52, 30, x)), ridge = smoothstep(15, 6, x).mul(smoothstep(-52, -44, p.y)).mul(smoothstep(12, 0, p.y)), damp = max(brow, ridge).mul(max(today.wet.sub(.35), 0)).mul(1.6);
+  // single drops standing on the skin, a few on the brow and the cheeks
+  const cell = floor(p.xy.div(7.5)), any = (k: number): N => fract(sin(cell.x.mul(12.99).add(cell.y.mul(78.23)).add(k)).mul(4375.85)), away = p.xy.div(7.5).sub(cell).sub(vec2(any(1).mul(.6).add(.2), any(2).mul(.6).add(.2))).mul(7.5).mul(vec2(1, .8)), big = any(3).mul(.55).add(.5);
+  const drop = smoothstep(1, .72, length(away).div(big)).mul(step(.62, any(4))).mul(smoothstep(-5, 8, p.z)).mul(smoothstep(-75, -55, p.y)).mul(smoothstep(10, 22, abs(p.y.add(8)))).mul(today.drops);
   const pearl = smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5));
-  m.roughnessNode = clamp(fine.b.sub(today.wet.mul(.10)).add(grime.mul(.12)), .2, 1);
+  m.roughnessNode = clamp(fine.b.sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(drop.mul(.5)), .08, 1);
   m.metalness = 0; m.ior = 1.4;
+  const slope = fine.rg.sub(.5).div(.7).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
+  m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
   const shade = max(open, .08);
   m.specularIntensityNode = shade.mul(hairy.mul(.55).oneMinus());
-  m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
-  m.clearcoatRoughnessNode = float(.26);
+  m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
+  m.clearcoatRoughnessNode = mix(mix(.26, .17, damp), .05, drop);
   m.aoNode = pow(shade, 1.15);
   m.thin = mask.g;
   return m;
@@ -68,8 +77,9 @@ export function teethMaterial(head: Head, open: N): THREE.Material {
   const m = new THREE.MeshPhysicalNodeMaterial({ roughness: .28, metalness: 0, side: THREE.DoubleSide }), z = positionGeometry.z.mul(1000);
   // the deeper in the mouth, the darker: no light gets there
   const c = texture(head.teeth).rgb, gum = smoothstep(.08, .30, c.r.sub(c.g));
-  m.colorNode = c.mul(mix(vec3(.82, .76, .66), vec3(.30, .22, .22), gum)).mul(smoothstep(-22, 10, z).mul(.72).add(.03)).mul(open);
-  m.specularIntensityNode = open.mul(.5); m.aoNode = open;
+  m.colorNode = c.mul(mix(vec3(.82, .76, .66), vec3(.30, .22, .22), gum)).mul(smoothstep(-22, 10, z).mul(.72).add(.03));
+  m.colorNode = mix(vec3(.075, .022, .018), m.colorNode as N, open); // lips that touch have a soft red shadow between them, not a slit
+  m.specularIntensityNode = open.mul(.5); m.aoNode = max(open, .55);
   m.envMapIntensity = .3;
   return m;
 }

@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { t } from './tsl';
 
-const { float, min, screenSize, screenUV, texture, vec2 } = t;
+const { dot, float, min, mix, vec3, screenSize, screenUV, texture, vec2 } = t;
 
 type RGB = number;
 type V3 = [number, number, number];
@@ -14,12 +14,12 @@ export interface Rig { lamps: Lamp[]; sky: [RGB, RGB, number]; room: RGB; glows:
 export const RIGS: Record<'picture' | 'lantern' | 'lamp' | 'neon' | 'noon', Rig> = {
   lantern: {
     lamps: [
-      { colour: 0xffa24e, power: 13, from: [-.95, .42, -.30], soft: 6, shadow: true },
-      { colour: 0xffb890, power: 1.7, from: [-.50, .30, 1.10], soft: 9, shadow: true },
-      { colour: 0xe04cc8, power: 2.4, from: [.95, .16, -.10], soft: 9, shadow: true },
+      { colour: 0xffa24e, power: 17, from: [-.95, .42, -.30], soft: 6, shadow: true },
+      { colour: 0xffd2b4, power: .95, from: [-.42, .26, 1.10], soft: 16, shadow: true },
+      { colour: 0xd070d0, power: 1.4, from: [.95, .16, -.10], soft: 9, shadow: true },
     ],
-    sky: [0x7a6a98, 0x3a2024, .75], room: 0x120c1a, shine: .6, exposure: 1.1, glint: 0xffc890, behind: 'street',
-    glows: [{ colour: 0xffa850, power: 34, size: [.4, .55], at: [-1.7, .8, -.3] }, { colour: 0xffc490, power: 15, size: [.3, .38], at: [-.7, .7, 2] }, { colour: 0xf050c8, power: 9, size: [.2, 1.4], at: [1.8, .4, .1] }, { colour: 0x6a5a98, power: .9, size: [5, 2.4], at: [0, 2.4, 1.5] }],
+    sky: [0x8c8498, 0x4a3c38, 1.4], room: 0x120c1a, shine: .6, exposure: 1.1, glint: 0xffc890, behind: 'street',
+    glows: [{ colour: 0xffa850, power: 34, size: [.4, .55], at: [-1.7, .8, -.3] }, { colour: 0xf4ccaa, power: 9, size: [.4, .5], at: [-.6, .6, 2] }, { colour: 0xd080d0, power: 5, size: [.2, 1.4], at: [1.8, .4, .1] }, { colour: 0x6a5a98, power: .9, size: [5, 2.4], at: [0, 2.4, 1.5] }],
   },
   picture: {
     lamps: [
@@ -65,7 +65,7 @@ function behind(kind: Rig['behind']): THREE.Node {
   if (!plate) { plate = new THREE.TextureLoader().load(href); plate.colorSpace = THREE.SRGBColorSpace; plates.set(href, plate); }
   const wide = screenSize.x.div(screenSize.y).mul(1.5), at = screenUV.sub(.5).mul(vec2(min(wide, 1), min(float(1).div(wide), 1))).add(.5);
   const c = texture(plate, vec2(at.x, at.y.oneMinus())).rgb;
-  return (kind === 'noon' ? c.mul(c.mul(.7).add(1.1)) : kind === 'street' ? c.mul(.55) : kind === 'night' ? c.mul(c.add(.45)).mul(1.1) : c.mul(1.1)) as THREE.Node;
+  return (kind === 'noon' ? c.mul(c.mul(.7).add(1.1)) : kind === 'street' ? mix(vec3(dot(c, vec3(.3, .59, .11))), c, .5).mul(vec3(.46, .42, .62)) : kind === 'night' ? c.mul(c.add(.45)).mul(1.1) : c.mul(1.1)) as THREE.Node;
 }
 
 /** Puts one of the lights into a scene, and takes the one before it out. */

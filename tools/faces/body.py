@@ -4,7 +4,9 @@
 
 Writes the head cut from the body, one step smoother than MPFB's cage: positions in metres, Y up, facing +Z.
 Needs Blender 5.3, the MPFB 2.0.18 extension, and MakeHuman's CC0 packs
-makehuman_system_assets and faceunits01 unpacked in MPFB's user data folder.
+makehuman_system_assets and faceunits01 unpacked in MPFB's user data folder. That faceunits01 is CC0 is said on
+static.makehumancommunity.org/assets/assetpacks.html, under "Functional asset packs", and in the pack's own list,
+packs/faceunits01.json, for each of its moves (by Mika Suominen); its page of its own names no licence.
 """
 import importlib
 import json

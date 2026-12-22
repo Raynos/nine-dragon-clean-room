@@ -5,7 +5,7 @@ import { t, type N } from './tsl';
 import type { Head } from './file';
 import { Ground } from './sway';
 
-const { attribute, clamp, diffuseColor, dot, float, floor, max, mix, mx_noise_float, normalView, positionLocal, positionViewDirection, pow, smoothstep, sqrt, step, tangentLocal, texture, textureLevel, transformNormalToView, varying, vec2, vec3, PI } = t;
+const { attribute, clamp, diffuseColor, dot, float, floor, Fn, max, mix, mx_noise_float, normalView, positionLocal, positionPrevious, positionViewDirection, pow, smoothstep, sqrt, step, tangentLocal, texture, textureLevel, transformNormalToView, varying, vec2, vec3, PI } = t;
 
 class HairLight extends THREE.PhysicalLightingModel {
   constructor(private readonly along: N, private readonly shift: N, private readonly wet: N, private readonly open: N) { super(); }
@@ -34,16 +34,21 @@ export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Grou
   const column = floor(strip.z.mul(7).add(.5)), one = smoothstep(6.4, 6.6, column);
   const lock = texture(head.locks, vec2(column.add(mix(strip.x.mul(.94).add(.03), .5, one)).div(8), strip.y.mul(.98).add(.01)));
   const shade = strip.w;
-  let bright: N = lock.r, deep: N = lock.g;
+  let bright: N = lock.r, deep: N = lock.g, cover: N = float(1);
+  let cover0: N = float(1);
   if (look.bound) { // the shell under the locks (the only plain piece with no shade of its own) shows hair combed the same way
     const mid = new THREE.Vector3(...look.bound[0]), to = new THREE.Vector3(...look.bound[1]).sub(mid).normalize(), a = new THREE.Vector3(0, 1, 0).cross(to).normalize(), b = to.clone().cross(a);
     const d = attribute('position', 'vec3').mul(1000).sub(vec3(...mid.toArray())), round = vec2(dot(d, vec3(...a.toArray())), dot(d, vec3(...b.toArray()))).normalize(), on = one.mul(step(shade, .003)), slow = dot(d, vec3(...to.toArray())).mul(.012);
     const fine = mx_noise_float(vec3(round.mul(150), slow)).mul(.6).add(mx_noise_float(vec3(round.mul(48), slow)).mul(.6)).add(.5).clamp(0, 1);
     bright = mix(bright, fine.mul(.85).add(.1), on); deep = mix(deep, smoothstep(.1, .6, fine).mul(.75).add(.1), on);
+    // its edge along the brow is no edge: it thins out hair by hair
+    const root = mx_noise_float(vec3(round.mul(330), slow.mul(.6))).mul(.5).add(.5);
+    cover0 = mix(1, .55, on);
+    cover = mix(1, smoothstep(-.12, .12, strip.y.mul(1.25).sub(root.mul(.95)).sub(.06)), on);
   }
   const colour = mix(vec3(...(look.root ?? [.0085, .0066, .0058])), vec3(...(look.tip ?? [.021, .0145, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
   m.colorNode = colour.mul(bright.mul(.6).add(.15)).mul(deep.mul(.6).add(.4));
-  m.opacityNode = mix(lock.a, 1, one);
+  m.opacityNode = mix(lock.a, cover, one);
   m.alphaTestNode = float(clean ? .08 : .42);
   m.alphaToCoverage = clean;
   m.roughnessNode = mix(.62, .4, wet);
@@ -51,9 +56,13 @@ export function hairMaterial(head: Head, wet: N, look: HairLook = {}, over: Grou
   m.aoNode = deep.mul(.5).add(.5);
   const along = transformNormalToView(varying(tangentLocal)).normalize();
   if (over) { // no point of it goes under the clothes it lies on
-    const at = positionLocal.xz.sub(vec2(over.x0, over.z0)).div(over.cell).add(.5).div(vec2(over.wide, over.deep));
-    m.positionNode = vec3(positionLocal.x, max(positionLocal.y, textureLevel(over.picture(), at, 0).r.add(Ground.CLEAR)), positionLocal.z);
+    const lifted = (p: N): N => vec3(p.x, max(p.y, textureLevel(over.picture(), p.xz.sub(vec2(over.x0, over.z0)).div(over.cell).add(.5).div(vec2(over.wide, over.deep)), 0).r.add(Ground.CLEAR)), p.z);
+    m.positionNode = Fn((builder: N) => {
+      // and where it was one frame ago, or a picture that gathers frames mixes it with the wrong place
+      if (builder.needsPreviousData()) positionPrevious.assign(lifted(positionPrevious.toVar()));
+      return lifted(positionLocal);
+    })();
   }
-  m.lighting = new HairLight(along, bright.sub(.5).mul(.22).add(shade.sub(.5).mul(.12)), wet, deep.mul(.7).add(.3)) as unknown as THREE.LightingModel;
+  m.lighting = new HairLight(along, bright.sub(.5).mul(.22).add(shade.sub(.5).mul(.12)), wet, deep.mul(.7).add(.3).mul(look.bound ? cover0 : 1)) as unknown as THREE.LightingModel;
   return m;
 }

@@ -30,7 +30,7 @@ mid = P[T].mean(1)
 T = T[(mid[:, 1] > chin[1] - 8) | (mid[:, 1] > chin[1] - person.get('neck', 90)) & (np.hypot(mid[:, 0], mid[:, 2] + 60) < person.get('neck wide', 999))]  # the clothes begin there
 W = weld(P)
 N = normals(P, z['tri'], W)
-moves = {k[5:]: z[k] for k in z.files if k.startswith('move_')}
+moves = {k: z[f'move_{k}'] for k in person['moves']}
 blobs, head = {k: [] for k in ('close', 'play', 'hair')}, {'eyes': z['eyes'].round(3).tolist(), 'radius': round(float(z['radius']), 3), 'moves': list(moves), 'parts': {}}
 into = 'close'
 
@@ -123,7 +123,7 @@ mids = (hair['pos'][0::2] + hair['pos'][1::2]) / 2  # the middle line of every s
 first, many = hair['many'][:, 0] // 2, hair['many'][:, 1]
 last = mids[first + many - 1]
 long = np.nonzero(last[:, 1] < hold - 25)[0]
-centre, own = kmeans2(last[long] * [1, .35, 1], person.get('chains', 6), seed=4, minit='++')
+centre, own = kmeans2(last[long] * [1, .35, 1], person.get('chains', 6), seed=4, minit='++') if len(long) > 30 else ([], None)
 chains, bone, share = [], np.zeros((len(mids), 2), int), np.zeros(len(mids))
 for c in range(len(centre)):
     mine = long[own == c]

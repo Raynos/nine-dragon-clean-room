@@ -92,8 +92,8 @@
  "hairline": 62,
  "style": "swept",
  "hairs": {
-  "brows": 1.2,
-  "brow length": 0.7,
+  "brows": 1.8,
+  "brow length": 0.8,
   "lash": 6.0
  },
  "neck": 52,
@@ -101,9 +101,14 @@
  "nearer": {
   "temple": 8.5,
   "lips": -0.7,
-  "chin": -2.0,
+  "chin": -0.4,
   "cheek": 3.5,
-  "thin": 0.035
+  "thin": 0.06,
+  "full": 4.5,
+  "broad": 0.068,
+  "upper": -0.12,
+  "mouth": 0.955
  },
- "open": 1.1
+ "open": 1.1,
+ "pores": 1.6
 }

@@ -2,6 +2,7 @@
 // what is shown; ?play uses the game's smaller size, ?bare leaves hair and clothes off, ?still hides the buttons.
 import * as THREE from 'three/webgpu';
 import { FACES, LOOKS, Person } from '../../src/faces/person';
+import { darkPicture } from '../../src/look/dark';
 import { Lights, RIGS } from '../../src/faces/light';
 
 const ask = new URLSearchParams(location.search), say = document.querySelector<HTMLElement>('#say')!, canvas = document.querySelector<HTMLCanvasElement>('#gl')!;
@@ -9,13 +10,13 @@ if (ask.has('still')) document.body.classList.add('still');
 const pick = <T extends object>(from: T, key: string, or: keyof T): keyof T => { const v = ask.get(key); return v && v in from ? v as keyof T : or; };
 
 async function open(): Promise<void> {
-  const renderer = new THREE.WebGPURenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: !ask.has('game') });
   renderer.toneMapping = THREE.AgXToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(17, 1, .05, 10), lights = new Lights(renderer, scene, ask.has('play') ? 1024 : 2048);
   const now = { who: pick(LOOKS, 'who', 'ren-tao') as string, light: 'lamp' as keyof typeof RIGS, face: pick(FACES, 'face', 'rest') as string };
   now.light = pick(RIGS, 'light', LOOKS[now.who].light);
-  const person = await Person.load(now.who, { play: ask.has('play'), bare: ask.has('bare'), clay: ask.has('clay') });
+  const person = await Person.load(now.who, { gathers: ask.has('game'), play: ask.has('play'), bare: ask.has('bare'), clay: ask.has('clay') });
   const light = (k: keyof typeof RIGS): void => { lights.set(RIGS[k]); person.eyes.glint.value.set(RIGS[k].glint); };
   scene.add(person.group); light(now.light); person.set(FACES[now.face]);
   let turn = Number(ask.get('turn') ?? 0) * Math.PI / 180, nod = Number(ask.get('nod') ?? 0) * Math.PI / 180, far = Number(ask.get('far') ?? 1.25), roll = 0, frames = 0;
@@ -23,7 +24,10 @@ async function open(): Promise<void> {
   const size = (): void => { renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 2))); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
   size(); addEventListener('resize', size);
   const place = (): void => { person.group.rotation.set(nod, turn, 0); camera.fov = aim.fov * (camera.aspect < .6 ? .6 / camera.aspect : 1); camera.position.set(aim.x, aim.y, far); camera.rotation.set(0, 0, -roll); camera.updateProjectionMatrix(); };
-  renderer.setAnimationLoop((t) => { const dt = Math.min(.1, (t - before) / 1000); before = t; if (!ask.has('still')) { person.turn(look, 0); person.step(dt); } place(); renderer.render(scene, camera); frames++; });
+  // ?game: smoothed as the game smooths, over several frames, to see what moving hair does there
+  const dark = ask.has('game') ? darkPicture(renderer, scene, camera, { shade: false, glow: false, grade: false }) : null;
+  const draw = (t: number): void => { const dt = Math.min(.1, (t - before) / 1000); before = t; if (!ask.has('still')) { person.turn(look, 0); person.step(dt); } place(); if (dark) dark.render(); else renderer.render(scene, camera); frames++; };
+  renderer.setAnimationLoop(draw);
   const settle = async (n = 3): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 10)); };
 
   let held: number | null = null;
@@ -45,11 +49,12 @@ async function open(): Promise<void> {
   Object.assign(window, { __faces: {
     person, scene, camera, renderer, lights, settle, aim, triangles: person.triangles,
     /** for the picture-taker: one call sets everything, then waits until it has been drawn */
-    show: async (o: { light?: keyof typeof RIGS; face?: string; moves?: Record<string, number>; turn?: number; nod?: number; roll?: number; far?: number; look?: [number, number]; x?: number; y?: number; fov?: number; head?: [number, number]; after?: number }) => {
+    show: async (o: { light?: keyof typeof RIGS; face?: string; moves?: Record<string, number>; turn?: number; nod?: number; roll?: number; far?: number; look?: [number, number]; x?: number; y?: number; fov?: number; head?: [number, number]; after?: number; /** turn the head from one side to the other in so many frames, and stop the picture in the middle of it */ spin?: [number, number, number] }) => {
       if (o.light) light(o.light); if (o.face) person.set(FACES[o.face]); if (o.moves) person.set(o.moves);
       if (o.turn !== undefined) turn = o.turn * Math.PI / 180; if (o.nod !== undefined) nod = o.nod * Math.PI / 180; if (o.roll !== undefined) roll = o.roll * Math.PI / 180; if (o.far) far = o.far;
       if (o.head) { person.turn(o.head[0] * Math.PI / 180, o.head[1] * Math.PI / 180); if (o.after === undefined) person.settle(); else for (let i = 0; i < o.after * 60; i++) person.step(1 / 60); }
       if (o.look) person.eyes.look(...o.look); aim.x = o.x ?? aim.x; aim.y = o.y ?? aim.y; aim.fov = o.fov ?? aim.fov; await settle(4);
+      if (o.spin) { const [a, b, n] = o.spin; for (let i = 0; i <= n; i++) { person.turn((a + (b - a) * i / n) * Math.PI / 180, 0); person.step(1 / 60); await settle(1); } renderer.setAnimationLoop(null); }
     } } });
   await settle(4); document.body.dataset.ready = 'yes';
 }

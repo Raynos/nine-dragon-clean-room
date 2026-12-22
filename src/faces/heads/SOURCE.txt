@@ -1,3 +1,4 @@
 Made from: MPFB's person, public domain (MakeHuman's base mesh, targets, skins and teeth, CC0), shaped by tools/faces/shape.py.
+How the faces move: MakeHuman's pack faceunits01 by Mika Suominen, CC0 (so its own list and MakeHuman's page of asset packs say), bent to each face.
 Skin painted by Codex for this game from our own approved pictures in docs/mockups/both-hands/cast. Hair, eyes, hat and cloth: our own code.
 Nothing here is made from Epic's person.

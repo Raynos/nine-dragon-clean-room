@@ -14,8 +14,9 @@ const ROWS = { hoop: .150, outer: { touch: .150 * .93, many: 46 }, inner: { touc
 const rough = (a: number, s: number): number => Math.sin(a * 91 + s) * .5 + Math.sin(a * 223 + s * 2.1) * .3 + Math.sin(a * 517 + s * 3.7) * .2;
 /** how deep the edge is cut at an angle round the hat (m) */
 export function cutAt(h: HatShape, a: number): number {
-  const off = Math.abs(a - h.cut) / h.wide;
-  return off >= 1 ? 0 : h.deep * Math.min(1, (1 - off) * 3.2) * (.86 + .2 * rough(a, 1)) + .002 * rough(a * 3, 4);
+  const off = (a - h.cut) / h.wide, side = Math.abs(off);
+  // bitten out, not sawn: round, deeper to one side, with small torn steps
+  return side >= 1 ? 0 : h.deep * Math.sqrt(1 - side ** 3) * (.90 + .14 * off + .10 * rough(a, 1) + .07 * rough(a * 2.7, 4)) + .0016 * Math.max(0, rough(a * 9, 2));
 }
 
 export function hatGeometry(h: HatShape, play = false): THREE.BufferGeometry {
@@ -43,9 +44,18 @@ export function hatGeometry(h: HatShape, play = false): THREE.BufferGeometry {
     for (const under of [-.0006, .0030]) { place.push(...at(a, r + .0004, under)); normal.push(Math.sin(a), 0, Math.cos(a)); kind.push(2); }
     if (i) { const q = wall + i * 2; index.push(q - 2, q - 1, q, q, q - 1, q + 1); }
   });
+  // torn fibres of bamboo, standing out of the raw edge every way
+  for (let i = 0, many = play ? 34 : 150; i < many; i++) {
+    const s = (i + .5 + .45 * rough(i, 3)) / many * 2 - 1, a = h.cut + s * h.wide * .99, r = h.radius - cutAt(h, a), long = .0016 + .0075 * Math.abs(rough(i * 1.9, 7)) ** 1.6, wide = .00022 + .0004 * Math.abs(rough(i * 3.1, 1));
+    const lean = rough(i * 2.3, 5) * 1.1 - s * .9, up = rough(i * 1.3, 8) * .55, from = at(a, r - .0008, rough(i, 9) * .0012 + .001), n = place.length / 3;
+    const out: [number, number, number] = [Math.sin(a + lean) * long, up * long, Math.cos(a + lean) * long], across: [number, number, number] = [Math.cos(a + lean) * wide, wide * .5, -Math.sin(a + lean) * wide];
+    place.push(from[0] - across[0], from[1] - across[1], from[2] - across[2], from[0] + across[0], from[1] + across[1], from[2] + across[2], from[0] + out[0], from[1] + out[1], from[2] + out[2]);
+    for (let k = 0; k < 3; k++) { normal.push(Math.sin(a) * .5, .8, Math.cos(a) * .5); kind.push(2); }
+    index.push(n, n + 1, n + 2);
+  }
   const around = play ? 6 : 9, bound = angles.filter((a) => Math.abs(a - h.cut) > h.wide * .985), rim = place.length / 3;
   bound.forEach((a, k) => {
-    const tie = Math.max(0, Math.cos(a * 13 + .4)) ** 40, end = Math.min(1, .06 + Math.max(0, Math.abs(a - h.cut) - h.wide * .985) / .006), r = RIM * end * (1 + .34 * tie + .05 * Math.sin(a * 140));
+    const turn = (a * 11 / (2 * Math.PI) + 9.3) % 1, wrap = (x: number): number => Math.exp(-(((turn - x) / .022) ** 2)), tie = Math.min(1, wrap(.47) + wrap(.53)), end = Math.min(1, .55 + .12 * rough(a * 7, 2) + Math.max(0, Math.abs(a - h.cut) - h.wide * .985) / .02), r = RIM * end * (1 + .34 * tie + .05 * Math.sin(a * 140));
     for (let i = 0; i <= around; i++) {
       const b = i / around * 2 * Math.PI, c = Math.cos(b), s = Math.sin(b);
       place.push(Math.sin(a) * (h.radius + c * r), -.001 + s * r * 1.1, Math.cos(a) * (h.radius + c * r)); normal.push(Math.sin(a) * c, s, Math.cos(a) * c); kind.push(3 + tie);
@@ -63,8 +73,14 @@ export function hatMaterial(h: HatShape, wet: N): THREE.Material {
   const reach = sqrt(max(down.mul(down).sub(touch.mul(touch)), 1e-6)), lean0 = atan(reach, touch).mul(flat);
   const one = a.add(lean0).mul(many), two = a.sub(lean0).mul(many), fat = clamp(many.mul(flat).mul(HALF).div(reach), 0, .42);
   /** one strip across its own width: its height, and how fast that changes */
-  const strip = (x: N): { on: N; high: N; lean: N } => { const c = fract(x).sub(.5), on = smoothstep(fat, fat.sub(fat.mul(.16)), abs(c)); return { on, high: float(1).sub(c.div(fat).mul(c.div(fat)).mul(.5)).mul(on), lean: c.div(fat).negate().mul(on) }; };
-  const A = strip(one), B = strip(two), over = mod(floor(one).add(floor(two)), 2), topA = step(.5, over);
+  const strip = (x: N, other: N, family: number): { on: N; high: N; lean: N } => {
+    // split by hand: no two of one width, none quite straight or in its place, here and there one worn through
+    const own = mx_noise_float(vec3(floor(x).mul(5.3), outer.mul(9), family)), wear = mx_noise_float(vec3(floor(x).mul(3.1), other.mul(.33), family + 20));
+    const w = fat.mul(own.mul(.55).add(1).add(mx_noise_float(vec3(floor(x).mul(7), other.mul(2.6), family)).mul(.14))).min(.46);
+    const c = fract(x).sub(.5).sub(mx_noise_float(vec3(floor(x).mul(2.3), other.mul(.5), family + 5)).mul(fat.oneMinus().mul(.34))), on = smoothstep(w, w.mul(.84), abs(c)).mul(smoothstep(.60, .54, wear));
+    return { on, high: float(1).sub(c.div(w).mul(c.div(w)).mul(.5)).mul(on), lean: c.div(w).negate().mul(on) };
+  };
+  const A = strip(one, two, 1), B = strip(two, one, 2), over = mod(floor(one).add(floor(two)), 2), topA = step(.5, over);
   const aUp = max(topA, B.on.oneMinus()).mul(A.on), bUp = aUp.oneMinus().mul(B.on);
   const lean = A.lean.mul(aUp), leanB = B.lean.mul(bUp);
   const grainA = mx_noise_float(vec3(one.mul(26), two.mul(.9), 3)), grainB = mx_noise_float(vec3(two.mul(26), one.mul(.9), 8)), grain = grainA.mul(aUp).add(grainB.mul(bUp));
@@ -75,7 +91,7 @@ export function hatMaterial(h: HatShape, wet: N): THREE.Material {
   const outside = float(1).sub(step(.5, kind)), raw = step(1.5, kind).mul(float(1).sub(step(2.5, kind))), rim = step(2.5, kind);
   const bound = mix(vec3(.020, .013, .009), vec3(.066, .042, .025), mx_noise_float(vec3(a.mul(7), p.y.mul(800), r.mul(800))).mul(.5).add(.5)).mul(mix(1, .75, fract(kind)));
   let colour: N = mix(lining, cane, strips).mul(outside).add(vec3(.018, .013, .010).mul(step(.5, kind).mul(float(1).sub(step(1.5, kind)))));
-  colour = colour.add(vec3(.10, .060, .030).mul(mx_noise_float(p.mul(1300)).mul(.6).add(.7)).mul(raw)).add(bound.mul(rim));
+  colour = colour.add(vec3(.17, .098, .046).mul(mx_noise_float(p.mul(1300)).mul(.6).add(.7)).mul(raw)).add(bound.mul(rim));
   m.colorNode = colour.mul(mix(1, .72, wet)).mul(mix(.45, 1, clamp(strips.mul(edge.mul(.4).add(.6)).add(rim).add(raw), 0, 1)));
   const side = normalize(vec3(p.z, 0, p.x.negate())), fall = normalize(vec3(p.x, -h.rise / h.radius * 1, p.z).mul(vec3(1, .001, 1)).add(vec3(0, -.5, 0).mul(r)));
   const steep = touch.div(reach), to1 = normalize(side.add(fall.mul(steep))), to2 = normalize(side.sub(fall.mul(steep)));
@@ -90,12 +106,12 @@ export function hatMaterial(h: HatShape, wet: N): THREE.Material {
 }
 
 /** water hanging from the rim, not yet fallen */
-export function drops(h: HatShape, count = 70): THREE.InstancedMesh {
-  const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ color: 0x0c0f14, roughness: .03, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55 });
+export function drops(h: HatShape, count = 150): THREE.InstancedMesh {
+  const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
   const mesh = new THREE.InstancedMesh(g, m, count), to = new THREE.Matrix4();
   for (let i = 0; i < count; i++) {
-    const a = (i + .5 * rough(i, 2)) / count * 2 * Math.PI - Math.PI, r = .0011 + .0007 * Math.abs(rough(i * 1.7, 5));
-    to.makeScale(r, r * 1.35, r).setPosition(Math.sin(a) * h.radius, Math.abs(a - h.cut) < h.wide * 1.1 ? -9 : -RIM * 1.15 - r, Math.cos(a) * h.radius); mesh.setMatrixAt(i, to);
+    const a = (i + .5 * rough(i, 2)) / count * 2 * Math.PI - Math.PI, big = Math.abs(rough(i * 1.7, 5)) ** 2, r = .0006 + .0019 * big, long = 1.15 + big * 1.1;
+    to.makeScale(r, r * long, r).setPosition(Math.sin(a) * h.radius, Math.abs(a - h.cut) < h.wide * 1.1 ? -9 : -RIM * 1.1 - r * long * .8, Math.cos(a) * h.radius); mesh.setMatrixAt(i, to);
   }
   return mesh;
 }

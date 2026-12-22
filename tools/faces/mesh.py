@@ -127,6 +127,23 @@ class Rbf:
         return out
 
 
+def behind(p, line, crown=None):
+    """how far places lie behind a plain hairline, in mm: across the brow at `line`, round the temple, down before the ear, and to the nape"""
+    x, y, z = np.abs(p[..., 0]), p[..., 1], p[..., 2]
+    over = y - line + 12 * (np.minimum(x, 50) / 45) ** 4  # round over the brow, not a straight band
+    beside = np.minimum(np.interp(y, [-30, 0, 30, line - 26, line], [-50, -47, -36, -22, -6]) - z, (y + 30) * 1.2)
+    back = np.minimum(-92 - z, y + 58)
+    return np.minimum(np.maximum(np.maximum(over, beside), back), 80)
+
+
+def ears(P):
+    """which points of the plain body (mm, before it is bent) are its ears"""
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
+    over = (y > 20) & (y < 34)  # the skull's width right above them: an ear is what stands out farther than that
+    skull = np.interp(z, *(lambda c: (c, [x[over & (np.abs(z - q) < 6)].max() for q in c]))(np.arange(-120, -39, 10.)))
+    return (x > skull + 1.2) & (y > -62) & (y < 16) & (z < -48) & (z > -104) | (x > 52) & (y > -50) & (y < 0) & (z < -58) & (z > -82)
+
+
 def islands(T, n):
     """a number for each separate piece of the texture's layout, for each point"""
     from scipy.sparse import coo_matrix

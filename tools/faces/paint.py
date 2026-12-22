@@ -13,12 +13,12 @@ import sys
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from scipy.spatial import cKDTree
 
-from mesh import Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
+from mesh import behind, ears, Rbf, layout, load, normals, raster, sample, save, spread, srgb, turn, weld
 from points import points
-from shape import LINES, Cams, at
+from shape import LINES, Cams, Head, at
 
 MODEL = os.environ['FACE_MODEL']
 SHEETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/mockups/both-hands/cast/sheets')
@@ -101,7 +101,12 @@ def lay(view, turned, sheet, raw):
     d = sample(np.where(deep < -1e8, -999, deep), xy)
     facing = turn(nor.reshape(-1, 3), turned)[:, 2]
     edge = np.minimum.reduce([xy[:, 0], xy[:, 1], im.width - xy[:, 0], im.height - xy[:, 1]])
-    trust = step(.25, .8, facing) ** 1.5 * step(6, 2, np.abs(d - p[:, 2])) * step(4, 40, edge)
+    # the grey wall behind the head is no skin, where an ear of ours reaches past the painted one
+    wall = np.abs(a - np.median(a[:30, :30].reshape(-1, 3), 0)).max(2) < .045
+    part, _ = label(wall)
+    wall = gaussian_filter(np.isin(part, np.unique(np.r_[part[0], part[:, 0], part[:, -1]])[1:]).astype(np.float32), 4)
+    clear = step(.35, .05, sample(wall, xy))
+    trust = clear * step(.25, .8, facing) ** 1.5 * step(6, 2, np.abs(d - p[:, 2])) * step(4, 40, edge)
     return a, xy.reshape(S, S, 2), trust.reshape(S, S)
 
 
@@ -170,6 +175,17 @@ upper = step(line - 22, line + 4, y + step(38, 66, x) * 26) + step(60, 70, x) * 
 scalp = np.clip(np.maximum(upper * dark, step(line + 6, line + 16, y - step(60, 0, x) * 8)), 0, 1)
 scalp = np.maximum(scalp, step(-92, -104, pos[..., 2]) * step(-62, -40, y))
 scalp = np.maximum(scalp, step(line - 16, line - 6, y + step(40, 66, x) * 34) * step(4, -10, pos[..., 2]))
+if person.get('style') in ('tied', 'back', 'cropped', 'sides'):  # people in the street: one plain hairline, and nothing on the ears
+    lug = spread(ears(Head(f'{work}/out/{name}-body.npz').P).astype(float), T, tri, bary)[near[0], near[1]] > .3
+    scalp = step(0, 12, behind(pos, line)) * ~lug
+    # the lobes of the ears and the nape have no painting of their own, only hair's shadow: plain skin there
+    plain = tone['front'] * np.array([.92, .82, .78], np.float32) * grain
+    dim = lug * step(-12, -24, y) * step(.75, .5, (colour @ [.3, .59, .11]) / (tone['front'] @ [.3, .59, .11]))
+    nape = step(-60, -88, pos[..., 2]) * step(-28, -50, y) * (1 - known) * ~lug
+    over = gaussian_filter(np.maximum(dim, nape).astype(np.float32), 4)[..., None]
+    colour = colour * (1 - over) + plain * over
+if person.get('style') in ('cropped', 'sides'):  # so short that the painting's own hair is the scalp; ours only where no painting reaches
+    scalp = (scalp if person['style'] == 'cropped' else scalp * step(66, 50, y) * step(-92, -104, pos[..., 2])) * (1 - known)
 scalp = gaussian_filter(scalp.astype(np.float32), 3)
 root = np.array(person.get('root', [.0085, .0068, .0062]), np.float32)
 colour = colour * (1 - scalp[..., None] * .97) + root * scalp[..., None] * .97

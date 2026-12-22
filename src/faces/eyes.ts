@@ -49,7 +49,7 @@ function material(radius: number, up: THREE.Vector3, low: THREE.Vector3, shut: N
   iris = iris.mul(smoothstep(.006, -.006, hit.y).mul(.9).add(.6));
   const across = abs(p.x).div(radius);
   const vein = smoothstep(.60, .74, mx_noise_float(vec3(p.x.mul(420), p.y.mul(1500), p.z.mul(300)).add(mx_noise_float(p.mul(600)))).mul(.5).add(.5)).mul(smoothstep(.45, .85, across));
-  let white: N = mix(vec3(.31, .285, .27), vec3(.30, .19, .165), smoothstep(.66, .98, across).mul(.7));
+  let white: N = mix(vec3(.245, .222, .208), vec3(.24, .145, .125), smoothstep(.66, .98, across).mul(.7));
   white = mix(white, vec3(.30, .085, .065), vein.mul(.5));
   // the lids: a deep soft shade under the upper one, a thin one over the lower
   const q = turnBack.mul(vec4(p, 0)).xyz, line = (c: THREE.Vector3): N => float(c.x).add(q.x.mul(c.y)).add(q.x.mul(q.x).mul(c.z));
@@ -57,10 +57,10 @@ function material(radius: number, up: THREE.Vector3, low: THREE.Vector3, shut: N
   const lid = smoothstep(0, .0052, top.sub(q.y)).mul(.86).add(.14).mul(smoothstep(-.0004, .0016, q.y.sub(bottom)).mul(.4).add(.6));
   m.colorNode = mix(white, iris, smoothstep(1.07, .93, out)).mul(lid).mul(smoothstep(1.1, .62, across).mul(.42).add(.58));
   m.specularIntensityNode = lid; m.clearcoatNode = smoothstep(.0002, .0022, top.sub(q.y)).mul(.75).add(.25);
-  m.envMapIntensity = 1.5;
+  m.envMapIntensity = 1.0;
   // the light he looks towards, small and sharp on the wet cornea; an eye without one looks dead
   const seen = normalize(transformNormalToView(n)), back = reflect(positionViewDirection.negate(), seen);
-  m.emissiveNode = glint.mul(smoothstep(.988, .994, dot(back, normalize(vec3(.26, .16, 1)))).add(smoothstep(.93, .99, dot(back, normalize(vec3(-.5, .1, 1)))).mul(.022))).mul(smoothstep(1.25, 1.05, out)).mul(smoothstep(0, .0012, top.sub(q.y)));
+  m.emissiveNode = glint.mul(smoothstep(.9955, .9985, dot(back, normalize(vec3(.26, .16, 1)))).add(smoothstep(.93, .99, dot(back, normalize(vec3(-.5, .1, 1)))).mul(.022))).mul(smoothstep(1.25, 1.05, out)).mul(smoothstep(0, .0012, top.sub(q.y)));
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return m;

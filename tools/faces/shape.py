@@ -298,7 +298,7 @@ def outside(H, P, eyes, was, gap=0.):
 def nearer(person, lip):
     """the last small step from the sheet to the approved picture, which outranks it: how much narrower the mouth is, and
     how many millimetres higher the under side of the nose, the lips and the chin stand. Measured, not guessed"""
-    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0} | person.get('nearer', {})
+    to = {'mouth': 1, 'nose': 0, 'lips': 0, 'chin': 0, 'temple': 0, 'cheek': 0, 'inner': 0, 'thin': 0, 'upper': 0, 'full': 0, 'broad': 0, 'ears': 1, 'top': 0, 'back': 0} | person.get('nearer', {})
     ys = [-230, -165, lip[152][1], lip[13][1], lip[2][1], lip[168][1], 200]
     up = [0, to['chin'], to['chin'], to['lips'], to['nose'], 0, 0]
 
@@ -310,6 +310,7 @@ def nearer(person, lip):
         q[:, 0] -= x * (1 - to['mouth']) * near
         above = q[:, 1] - (lip[13][1] - 1.5)
         q[:, 1] -= above * to['thin'] * np.exp(-(above / 11) ** 4) * near  # thinner lips
+        q[:, 1] -= np.clip(above, 0, 9) * to['upper'] * near * np.clip((13 - above) / 5, 0, 1)  # the upper one alone
         q[:, 1] += np.interp(q[:, 1], ys, up) * front
         q[:, 0] += np.sign(q[:, 0]) * to['inner'] * np.exp(-((np.abs(q[:, 0]) - 17) / 7) ** 2 - (q[:, 1] / 9) ** 2) * front  # the inner corners of the eyes
         # the hollow over the end of the brow, which no view of the sheet shows bare
@@ -317,6 +318,19 @@ def nearer(person, lip):
         q[:, 0] += np.sign(q[:, 0]) * full * .75
         q[:, 2] += full * .66
         q[:, 0] += np.sign(q[:, 0]) * to['cheek'] * np.exp(-((np.abs(q[:, 0]) - 64) / 18) ** 2 - ((q[:, 1] + 30) / 48) ** 2) * front
+        # the soft line from the cheekbone to the jaw, which the plain head has hollow
+        soft = to['full'] * np.exp(-((np.abs(q[:, 0]) - 55) / 15) ** 2 - ((q[:, 1] - lip[13][1] - 8) / 17) ** 2) * front
+        q[:, 0] += np.sign(q[:, 0]) * soft
+        q[:, 2] += soft * .5
+        # the whole face so much broader, but not what lies inside the eyes' outer corners and the mouth's
+        inside = np.interp(q[:, 1], [lip[13][1] - 16, lip[13][1], lip[2][1], lip[168][1]], [6, 27, 34, 45])
+        q[:, 0] += q[:, 0] * to['broad'] * np.clip((np.abs(q[:, 0]) - inside) / 14, 0, 1) * np.interp(q[:, 1], [-165, lip[152][1] - 12, 60, 90], [0, 1, 1, 0]) * np.clip((q[:, 2] + 125) / 45, 0, 1)
+        # a skull so much lower and shorter, for heads whose hair is cropped
+        q[:, 1] -= to['top'] * np.clip((q[:, 1] - 45) / 60, 0, 1)
+        q[:, 2] += to['back'] * np.clip((-q[:, 2] - 80) / 90, 0, 1) * np.clip((q[:, 1] + 90) / 60, 0, 1)
+        # ears that stand out less
+        x = np.abs(q[:, 0])
+        q[:, 0] = np.sign(q[:, 0]) * np.where((q[:, 2] < -45) & (q[:, 1] > -75) & (q[:, 1] < 35), np.minimum(x, 74 + (x - 74) * to['ears']), x)
         return q
     return go
 

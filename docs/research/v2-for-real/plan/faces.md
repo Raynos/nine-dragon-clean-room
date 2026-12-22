@@ -28,40 +28,48 @@ size. The arrow keys turn the head.
 
 | Check                        | Ren Tao        | Zhen            |
 |------------------------------|----------------|-----------------|
-| Distances within 3% [M]      | 11 of 12       | 10 of 12        |
-| Picked from five similar men | 9 of 10        | not tried       |
-| A person, not a doll, of 10  | 9, 10, 9, 8, 8 | not tried       |
-| Better than the old game's   | not tried      | 9 of 9, face    |
-| head-maker, at 1 m           |                | and hair        |
+| Distances within 3% [M]      | 12 of 12       | 8 of 12         |
+| Their average [M]            | 1.2%           | 2.0%            |
+| Width of the face, average   | 0.9%           | 1.4%            |
+| in the picture's pose [M]    |                |                 |
+| A person, not a doll, of 10  | 9, 9, 10       | not tried       |
+| The same person, of 5 judges | "almost", 3/3  | "almost", 5/5   |
+| Nearer than the head before  | not tried      | 4 of 5          |
+| Age (the picture: 28 to 29)  | not tried      | 22 to 25        |
 | Hair under the clothes in a  | not tried      | 0 points        |
 | turn [M]                     |                |                 |
 
-The judges are fresh runs of Codex with blind names in a shuffled order. Three
-heads by the old head-maker (`src/hero/head.ts`) hid among the ten shots, and
-were called dolls 15 times in 15. An earlier round gave Ren Tao 3, 8 and 8: his
-smile was pulled too far, an eyeball showed through a lid, and his eyes had no
-light in them. After the last round the lips and lids moved by under half a
-millimetre and the smile became a half-smile; nobody has judged that again.
+![Zhen: before, the approved picture, now, and now by day][zhen-now]
+![Ren Tao: before, the approved picture, now, half a smile][tao-now]
 
-Distances are averages over four lights, because the face finder's answer moves
-by several percent with the light alone.
+The judges are fresh runs of Codex with blind names in a shuffled order. Three
+heads by the old head-maker (`src/hero/head.ts`) hid among Ren Tao's ten shots,
+and were called dolls 9 times in 9. That was before his brows came down a little
+and his crooked smile came back; nobody has judged him again since.
+
+Distances (`tools/faces/like.py`) are averages over four lights, because the face
+finder's answer moves by several percent with the light alone. They compare with
+the flat face sheet; the widths are taken from the approved picture itself. Hair
+hides the edge of a painted cheek, and the finder then guesses.
 
 **What still looks wrong**
 
-- Ren Tao: single dry hairs where the picture has wet strands that clump; the
-  hat's weave too regular and its broken edge too clean; few drops, little wet
-  sheen; the open mouth is his weakest face.
-- Zhen: her eyes look wider and more neutral than in the picture, although they
-  measure smaller; jaw a little narrow; hair ribbon-like up close.
-- Distances still out: Ren Tao's lip height (5.2%); Zhen's eye opening (3.1%) and
-  the width of her cheeks (4.0%).
+- Zhen looks 24, not 29: even skin, full cheeks, lids that glow red in warm light,
+  and no dark lash line past the corner of the eye. She stays off the owner's page.
+- Zhen: eye opening 8% low, nose to lip 5% short; hair in flat bands on the crown,
+  strands across her comb.
+- Ren Tao: asked alone, judges call his lids too straight and sharp, 3 of 3, and
+  the painting's natural, 3 of 3. His brows stand 25% too high over the eyes.
+- Ren Tao: a quieter, more even half-smile was tried and lost 5 to 0 against the
+  crooked one, which stays. The open mouth is his weakest face.
+- Fine strands break into dashes in a very fast turn.
 - Both: scarf, collar and robe are stand-ins until F8. Nothing has run on the
   game's bones (F5) or in the game's own light (L1).
 
 | Triangles [M] | Ren Tao, close / play | Zhen, close / play |
 |---------------|----------------------:|-------------------:|
 | Skin          |        20,000 / 7,400 |     20,000 / 7,400 |
-| Hair          |       51,900 / 12,800 |    60,200 / 19,600 |
+| Hair          |       48,800 / 11,600 |    56,600 / 19,800 |
 | Teeth         |         1,600 / 1,150 |      1,600 / 1,100 |
 | Eyes          |           2,480 / 900 |        2,480 / 900 |
 | Hat           |        18,500 / 3,100 |                  - |
@@ -93,7 +101,8 @@ cloth; with the guard off it finds about 10,000 points.
 Python 3.12 with NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0, MediaPipe 1.5.0, Codex
 CLI 0.179.
 
-**Licences:** MPFB's person, skins and teeth are CC0. MediaPipe's face finder is
+**Licences:** MPFB's person, skins and teeth are CC0, and so is the pack the face
+moves come from (faceunits01, by Mika Suominen). MediaPipe's face finder is
 Apache 2.0, and only a tool: nothing of it ships. The paintings are ours, made
 with Codex from the approved pictures. Nothing here comes from Epic's person.
 
@@ -196,3 +205,6 @@ three-quarter, side, and a ten-second turn with a blink and speech.
 1. Epic's agreement: **accepted.**
 2. Epic-based files in the public repository: **never.** Only in the built game.
 3. Is the free head good enough to go on with: **yes, for Ren Tao.**
+
+[zhen-now]: ../../../look/after/head-zhen.jpg
+[tao-now]: ../../../look/after/head-ren-tao.jpg

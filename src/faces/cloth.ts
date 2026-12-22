@@ -52,6 +52,8 @@ export function collar(chin: number): THREE.Group {
   const g = new THREE.Group(), plum = cloth([.060, .012, .046], [160, 420], 1.4, true), edge = new THREE.MeshStandardNodeMaterial({ color: 0x8f7d62, roughness: .38, metalness: .8 });
   const rim = (v: number): THREE.Vector3 => { const a = (v - .5) * 2 * Math.PI * .985 + Math.PI, open = Math.max(0, 1 - Math.abs(Math.abs(v - .5) - .5) * 14); return new THREE.Vector3(Math.sin(a) * .064, chin - .012 - open * .034, Math.cos(a) * .066 - .060 + open * .006); };
   g.add(new THREE.Mesh(sheet(14, 140, (u, v) => { const p = rim(v), out = 1 + u * .30; return new THREE.Vector3(p.x * out, p.y - u * .068, (p.z + .060) * out - .060); }), plum));
+  // its inside, up to the neck: no street shows between the two
+  g.add(new THREE.Mesh(sheet(8, 140, (u, v) => { const p = rim(v), r = 1 - u * .6; return new THREE.Vector3(p.x * r, p.y - .004 - u * .02, (p.z + .060) * r - .060); }), plum));
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 60 }, (_, i) => rim(i / 59))), 160, .0021, 6), edge));
   const shoulders = new THREE.Mesh(sheet(40, 120, (u, v) => {
     const a = v * 2 * Math.PI, wide = .086 + u * .13;
