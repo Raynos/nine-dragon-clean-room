@@ -1,10 +1,11 @@
 // The south side of Dragon Gate Square: the city's rock terrace behind the temple, paved, and closed by a row of houses. The street south leaves
 // under a house (the passage); the bridge to the West Market leaves in the south-west, the one to the New Tower in the south-east.
 import type { Solid } from '../../core/place';
-import { lanterns } from '../../look/doors/fronts';
+import { lanterns, signShape } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
+import { CARDS } from '../../zone/city/district';
 import { FLOOR, HOUSES } from './plan';
 
 /** the paved ground: x0, x1, z0, z1. Its floor is the rock, level at 250 */
@@ -15,6 +16,22 @@ const STONE: Paint = { scan: 'concrete-stained', tint: [.86, .8, .72], wet: .8, 
 const WARM = [1, .62, .3] as const, RAD = Math.PI / 180;
 /** the wall between the bridge to the west and the first house: from, to */ const WALL = [[-29, 151.7], [-35.4, 153]] as const;
 /** the wall between the last house of the row and the slanted one: x0, x1, z0, z1 */ const NOOK = [17.1, 18.9, 155.1, 155.4] as const;
+
+/** The barrier before the bridge to the west, as long as nobody may go over: its middle, half its length and its turn (it looks at the square). The city's shutter stands 0.9 m behind it */
+const BARRIER = { at: [-32.57, 150.32], half: 3.1, turn: 54.3 } as const, shut = (): boolean => !CARDS.some((c) => c.id === 'west-market' && c.open);
+function barrier(b: Block): void {
+  const s = b.walls, { at: [x, z], half, turn } = BARRIER, PALE: Paint = { scan: 'wood-planks', tint: [1.5, 1.35, 1.1], wet: .5, grime: .6 }, STRIPE: Paint = { scan: 'wood-planks', tint: [1, .13, .08], wet: .5, grime: .55 }, WOOD: Paint = { scan: 'wood-dark', tint: [1.3, 1, .8], wet: .5, grime: .6 };
+  s.at([x, FLOOR, z], turn, () => {
+    // three trestles, two striped planks over them
+    for (const u of [-half + .35, 0, half - .35]) for (const k of [-1, 1]) s.tube([[u, 0, k * .34], [u, 1.16, k * .04]], .045, WOOD, 6, true);
+    const n = 12, step = half * 2 / n; for (const y of [.5, .92]) for (let i = 0; i < n; i++) s.box([-half + i * step, y, .1], [-half + (i + 1) * step, y + .2, .14], i % 2 ? PALE : STRIPE);
+    // the board on two posts, and a red lamp at each end
+    for (const u of [-1.25, 1.25]) s.box([u - .05, 0, -.06], [u + .05, 2.5, .04], WOOD, { skip: 'y', bevel: .01 }); s.box([-1.5, 1.3, .04], [1.5, 2.4, .1], WOOD, { bevel: .015 });
+    const wide = 2.1, tall = wide / signShape('bridge-closed'); s.board({ id: 'bridge-closed', at: [-wide / 2, 1.85 - tall / 2, .108], wide, tall, glow: .25 });
+    s.tube([[0, 2.4, .05], [0, 2.75, .1], [0, 2.72, .5]], .015, WOOD, 5); s.lamp({ at: [0, 2.6, .75], colour: WARM, power: 26, reach: 5, kind: 'sign' });
+    for (const u of [-half + .35, half - .35]) { s.tube([[u, 1.14, .1], [u, 1.36, .1]], .075, { scan: 'plain', tint: [1, .16, .05], glow: .9 }, 8, true); s.lamp({ at: [u, 1.35, .4], colour: [1, .2, .08], power: 9, reach: 3.5, kind: 'lamp' }); }
+  });
+}
 
 export function south(b: Block): void {
   const s = b.walls, y = FLOOR, [x0, x1, z0, z1, top] = OVER, [p0, p1, high] = PASSAGE;
@@ -33,8 +50,16 @@ export function south(b: Block): void {
   // the wall that ends the terrace in the west
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az);
   s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD, () => { s.box([0, -.4, -.2], [long, 3.4, .2], STONE, { skip: 'y' }); s.box([-.05, 3.4, -.32], [long + .05, 3.55, .32], RED); });
+  // (the rock between the terrace, the wall and the bridge is the city's, and bare)
+  for (const [a, c, d, e] of [[[-28.9, 151.75], [-35.4, 153], [-35.8, 150.2], [-31.5, 146.9]], [[-30.1, 145.1], [-32.2, 143.9], [-33.2, 145.4], [-31.3, 147.2]]] as const) s.quad([a[0], y + .015, a[1]], [e[0], y + .015, e[1]], [d[0], y + .015, d[1]], [c[0], y + .015, c[1]], { ...KERB, scan: 'paving-slabs' });
+  // the wall is where the porters' notices hang: two boards under a lamp each, crates and green at its foot
+  s.at([ax, y, az], Math.atan2(-(bz - az), bx - ax) / RAD + 180, () => { for (const x of [-1.7, -4.7]) { s.tube([[x, 3.05, .2], [x, 3.12, .75]], .02, { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 }, 5); s.lamp({ at: [x, 2.85, .75], colour: WARM, power: 26, reach: 6, kind: 'lamp' }); } });
+  { const turn = Math.atan2(-(bz - az), bx - ax) / RAD + 180, on = (d: number, up: number, out: number): V3 => { const k = d / long; return [ax + (bx - ax) * k - (bz - az) / long * -out, y + up, az + (bz - az) * k + (bx - ax) / long * out]; };
+    b.draw('board', on(1.7, 1.75, .22), turn, { seed: 61, wide: 2.2, high: 1.1, sign: 'tea', open: true }); b.draw('board', on(4.7, 1.75, .22), turn, { seed: 64, wide: 2.2, high: 1.1, sign: 'store', open: true });
+    b.draw('crates', on(3.2, 0, .8), turn, { seed: 7 }); b.draw('pot', on(.7, 0, .55), 20, { seed: 31, high: .8 }); b.draw('pot', on(5.9, 0, .5), 80, { seed: 34, high: .6 }); }
   // and one in the cleft beside the slanted house, through which he would get behind the row
   s.box([NOOK[0], y - .1, NOOK[2]], [NOOK[1], y + 3.4, NOOK[3]], STONE, { skip: 'y' }); s.box([NOOK[0], y + 3.4, NOOK[2] - .12], [NOOK[1], y + 3.55, NOOK[3] + .12], RED);
+  if (shut()) barrier(b);
   // rails where the terrace ends over the drop, beside the two bridges
   b.draw('rail', [-30.75, y, 145.6], 60, { seed: 21, wide: 1.6 }); b.draw('rail', [32.3, y, 147], 84, { seed: 22, wide: 3.7 });
   for (const [x, z, i] of [[-24.6, 150.6, 1], [-17.4, 150.7, 2]] as const) b.draw('crates', [x, y, z], i * 50, { seed: i });
@@ -47,6 +72,6 @@ export function southStops(): Solid[] {
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
   return [
     box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 3.5, mid[2] - .2, mid[2] + .2, turn),
-    box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
+    ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
   ];
 }

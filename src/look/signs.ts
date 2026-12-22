@@ -105,6 +105,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'train-street', text: '火車街', en: 'Train Street', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
   { id: 'customs', text: '海關', gloss: 'customs', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
   { id: 'tickets', text: '售票', gloss: 'tickets (a booth)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
+  { id: 'bridge-closed', text: '此路不通', en: 'Bridge Closed', gloss: 'no way through (on the barrier before a bridge that is shut)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   { id: 'no-way', text: '此路不通', gloss: 'no way through (the board on a shut gate)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   // the names a quest sends a stranger to look for: the box says the same words
   { id: 'west-market', text: '西市', en: 'West Market', gloss: 'West Market (over the train, and on its platform)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },

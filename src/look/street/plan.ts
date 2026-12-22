@@ -48,6 +48,8 @@ export interface Front {
   tidy?: boolean;
   /** false: its roof is not drawn, for whoever gives the plan draws one with a hatch in it */
   lid?: false;
+  /** fronts of the same house stand beside this one: its body begins over the shops, or it would brick up their windows, and no shed stands on its roof */
+  corner?: true;
   /** how far the house goes back from the street: for light and shade alone */
   deep: number;
   doors: readonly FrontDoor[];
