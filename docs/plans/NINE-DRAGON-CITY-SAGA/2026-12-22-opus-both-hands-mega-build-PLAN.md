@@ -785,8 +785,8 @@ every argument.
 | L23a | Shared furniture, set 1 of 3      | L2                | –    | Open   |
 | L23b | Shared furniture, set 2 of 3      | L2                | –    | Open   |
 | L23c | Shared furniture, set 3 of 3      | L2                | –    | Open   |
-| L24a | Parts: arch, pier, rail, ring     | L2                | –    | Open   |
-| L24b | Parts: doors, fronts, signs       | L2                | –    | Open   |
+| L24a | Parts: arch, pier, rail, ring     | L2                | –    | Done   |
+| L24b | Parts: doors, fronts, signs       | L2                | –    | Done   |
 | L25  | Talk portraits                    | L18–L20           | –    | Open   |
 
 **L16a to L16h are rows F1 to F8 of [faces][faces], in the same order. L16i is new.** They are
@@ -893,7 +893,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | T1   | Talk box, three layouts           | –                 | 5    | Built  |
 | T2   | Line checker                      | T1                | –    | Done   |
 | T3   | One steady camera                 | T1                | –    | Open   |
-| T4   | Talk on the move                  | T1                | –    | Open   |
+| T4   | Talk on the move                  | T1                | –    | Done   |
 | T5   | The script as data, M1 to M20     | T2, W5            | –    | Open   |
 | T6   | Menus                             | T1, Z1, Z3        | –    | Open   |
 | T7   | Twelve heads, seven masters       | G9, W5            | –    | Open   |
