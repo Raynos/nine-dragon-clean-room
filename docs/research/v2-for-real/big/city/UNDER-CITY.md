@@ -220,10 +220,12 @@ the usual 0.80 m it bent at 90%; now nothing there is over 85%.
 
 **The shelter on floor 6** (M6) is a small room of concrete beside the stair,
 2.05 by 1.5 m and 2.04 m high, with a door 1.0 m wide. The landing before it is
-50 cm thick. In the storm nothing falls. When the house comes down in the first
-fall, the shelter stays whole but the landing before its door goes. So no way
-leads out over that landing: he leaves by the short cut from the shelter down to
-floor 5 (building check, 22 December).
+50 cm thick. In the storm nothing falls. The landing stops 3 cm short of wall d
+and does not rest on it, though it was meant to; the storm counted it without.
+Whether shelter, stair and landing hold when the house comes down in the first
+fall is open: the first answer was withdrawn on 22 December, because its files
+counted floors as cast to the walls. He leaves by the short cut from the shelter
+down to floor 5, not over the landing.
 
 ### Mends that are worked out and not drawn
 
