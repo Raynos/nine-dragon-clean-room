@@ -33,7 +33,7 @@ export const card: Card = {
     // Luk's three camps, on the open road, 4 m free round each and more. The toll is taken where the bridge ends, in view of whoever comes over it
     loads: mark(-25.5, -4, east(-25) + 90), toll: mark(-1, -1, east(-1)), cans: mark(-80, -3.75, east(-80) + 90),
     // where one arrives, a patrol's two ends, a rare foe, somebody with a story
-    stop: mark(34, -4, east(34) + 90), patrol: mark(60, -3.5, east(60) + 90), 'patrol-end': mark(88, -2, east(88) - 90), rare: mark(95, -4, east(95) - 90), story: mark(62.5, -5.6, east(62)), rail: mark(27.1, 3.1, east(27)),
+    /* he gets up here when he was beaten: between the noodles and Luk's yard, far from both gangs and the patrol */ rise: mark(29.5, 0, east(29) + 90), stop: mark(34, -4, east(34) + 90), patrol: mark(60, -3.5, east(60) + 90), 'patrol-end': mark(88, -2, east(88) - 90), rare: mark(95, -4, east(95) - 90), story: mark(62.5, -5.6, east(62)), rail: mark(27.1, 3.1, east(27)),
     north: mark(38, 0, east(38) + 90), gate: mark(46.4, 0, east(46) + 90), luk: mark(48.7, -10, east(49)), 'luk-in': mark(48.7, -2.6, east(49) + 180), houses: mark(75, 0, east(75) + 90), 'to kitchen line': mark(99, 0, east(99) + 90), view: mark(6.8, 2.7, east(6)),
   },
 };
