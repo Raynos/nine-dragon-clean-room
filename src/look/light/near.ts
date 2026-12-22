@@ -31,12 +31,16 @@ export class Near {
   sudden = false;
   /** lamps a cell had no room for, at the last look: 0 is well */
   dropped = 0;
+  /** lamps whose colour changes as they burn, such as a screen's: linear colour times power, as in the list */
+  private readonly live = new Map<number, [number, number, number]>();
   constructor(private lamps: Float32Array, private readonly ask: (lamps: number[]) => void, readonly most = NEAREST) {
     this.slots = Array.from({ length: most }, () => null);
     for (const t of [this.list]) { t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; }
     this.round.minFilter = this.round.magFilter = THREE.LinearFilter; this.round.needsUpdate = true; this.list.name = 'Light • who is where'; this.round.name = 'Light • what they see';
   }
-  set(lamps: Float32Array): void { this.lamps = lamps; this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
+  set(lamps: Float32Array): void { this.lamps = lamps; this.live.clear(); this.slots.fill(null); this.place.clear(); this.from.setScalar(1e9); }
+  /** The colour a lamp burns with from now on. Its place in the list still goes by the colour it was listed with, and so do the grids: list it with its usual one. */
+  tint(lamp: number, r: number, g: number, b: number): void { const c = this.live.get(lamp); if (c) { c[0] = r; c[1] = g; c[2] = b; } else this.live.set(lamp, [r, g, b]); }
   /** forget what these see: something near them moved */
   forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
@@ -67,7 +71,7 @@ export class Near {
       if (!s) { data[NEAREST + i].set(0, 0, 0, i); return; }
       const q = s.lamp * LAMP, d = Math.hypot(l[q] - eye.x, l[q + 1] - eye.y, l[q + 2] - eye.z); if (s.map) s.on = this.sudden ? 1 : Math.min(1, s.on + dt * 2);
       const k = s.on * (this.sudden ? 1 : fade(d, far)) * (power[l[q + 7]] ?? 1) * (flicker?.(s.lamp) ?? 1);
-      data[i].set(l[q], l[q + 1], l[q + 2], l[q + 3]); data[NEAREST + i].set(l[q + 4] * k, l[q + 5] * k, l[q + 6] * k, i);
+      data[i].set(l[q], l[q + 1], l[q + 2], l[q + 3]); const c = this.live.get(s.lamp); data[NEAREST + i].set((c ? c[0] : l[q + 4]) * k, (c ? c[1] : l[q + 5]) * k, (c ? c[2] : l[q + 6]) * k, i);
     });
     if (moved) this.write(eye);
   }
