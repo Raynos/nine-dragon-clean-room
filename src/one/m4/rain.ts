@@ -6,6 +6,7 @@
 //
 // She hears a blade that never rests: a second cut within a second goes through the air, and she is behind him. So one button, pressed over
 // and over, takes nothing off her at all. A blow of hers that he stops leaves her open, for as many cuts as he likes, and there she is seen.
+import { Vector3 } from 'three/webgpu';
 import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Tell } from '../../combat/events';
@@ -21,7 +22,7 @@ import { Rings } from '../../kit/rings';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { FoeBody } from '../../yard/bodies';
-import { positionWorld, vec3 } from '../../look/tsl';
+import { float, length, mix, positionWorld, smoothstep, uniform, vec3 } from '../../look/tsl';
 import { Cast } from './cast';
 import { drips } from './drips';
 import { RAIN as HER } from './folk';
@@ -42,7 +43,7 @@ export const RAIN = {
 const DROP = [0.1, 0.135, 0.15] as const;
 /** the water of the hall, and what is written on it: there from the first step in to the last out */
 export class HallWater implements Extra {
-  readonly flood = new Flood([{ id: 'hall', x0: -HALL.water, x1: HALL.water, z0: -HALL.water, z1: HALL.water, floor: 0, top: 0.02 }]); readonly rings: Rings; private view: WaterView | null = null;
+  readonly flood = new Flood([{ id: 'hall', x0: -HALL.water, x1: HALL.water, z0: -HALL.water, z1: HALL.water, floor: 0, top: 0.02 }]); readonly rings: Rings; /** the water is still round here (x, z), and how much it moves there all the same, 0 to 1 */ readonly still = uniform(new Vector3(0, 0, 1)); private view: WaterView | null = null;
   private static readonly of = new WeakMap<Game, HallWater>();
   static in(g: Game): HallWater { let w = HallWater.of.get(g); if (!w) { HallWater.of.set(g, (w = new HallWater(g))); g.extras.add(w); } return w; }
   private constructor(private readonly game: Game) { this.rings = new Rings(game.fight, this.flood); }
@@ -50,7 +51,7 @@ export class HallWater implements Extra {
   draw(dt: number): void {
     const { game } = this; if (!this.view) {
       const air = (game.light as unknown as Lit).air, mirror = air?.mirror; this.view = new WaterView(game.scene, { flood: this.flood, rings: this.rings, hero: game.hero, water: mirror ? (own) => {
-        const fell = (p: N): N => drips(p, mirror.time), m = mirror.water(air!.light.grids, (p) => p.x.mul(0), 0.1, (p: N) => own(p).add(vec3(fell(p).xy, 0))); m.colorNode = m.colorNode.add(vec3(...DROP).mul(fell(positionWorld).z)); return m;
+        const about: N = this.still, swell: N = mix(mix(float(0.01), float(0.1), about.z), float(0.1), smoothstep(1.4, 3.6, length(positionWorld.xz.sub(about.xy)))), fell = (p: N): N => drips(p, mirror.time), m = mirror.water(air!.light.grids, (p) => p.x.mul(0), swell, (p: N) => own(p).add(vec3(fell(p).xy, 0))); m.colorNode = m.colorNode.add(vec3(...DROP).mul(fell(positionWorld).z)); return m;
       } : null });
       for (const m of this.view.meshes) (game.light as unknown as Lit).wet?.(m.material);
     }
@@ -61,7 +62,7 @@ export class HallWater implements Extra {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 /** what of the page's light this needs, and a test has not got */
-interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: number, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
+interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: N, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
 
 type Unseen = Attack & { unseen?: boolean };
 const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
@@ -147,10 +148,10 @@ export const rain: Beat = (c) => {
   // (who has got as far as the second stage once does not begin at the first again)
   const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
-  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null;
+  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
   // (above the water there is nothing of her, and in it a light shape with the sign's red on its side. Where there is no mirror, she is seen a little)
   const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group, HALL.sign); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
-  game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); } });
+  game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); v.set(foe.pos.x, foe.pos.z, stir); } });
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
       ears.tick(); if (fight.fighter.down) return 'lost';
@@ -160,6 +161,8 @@ export const rain: Beat = (c) => {
       return (over += dt) > 2.4 ? 'done' : 'on';
     },
     draw(dt) { draws(dt); },
+    // (from a little lower and farther back: half of the picture is water, and she is to be found in it)
+    shot: { boom: 1.35, tilt: 0.1, rise: -0.15 },
     get prompt() { return !mind || mind.beaten || mind.stage === 0 || heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null; },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `${mind.listens} of ${RAIN.listens}` : null; },
     offer: { press: 'parry', text: 'Watch the rings' },

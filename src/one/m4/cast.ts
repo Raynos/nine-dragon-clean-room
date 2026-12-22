@@ -15,7 +15,7 @@ export class Cast implements Extra {
   /** him, there: made if he is not here yet, else put there */
   has(name: string): Standing | null { return this.all.get(name) ?? null; }
   put(name: string, role: GangRole, at: Stands, o: { holds?: boolean } = {}): Standing {
-    let s = this.all.get(name); if (!s) { this.all.set(name, (s = new Standing(this.game.scene, role, at, o))); const head = HEADS.get(role); if (head && typeof document !== 'undefined') void headed(s.body, head); }
+    let s = this.all.get(name); if (!s) { this.all.set(name, (s = new Standing(this.game.scene, role, at, o))); const head = HEADS.get(role); if (head && typeof document !== 'undefined') void headed(s.body, head, head === 'kang'); }
     s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? 0; s.body.group.visible = true; return s;
   }
   away(name: string): void { const s = this.all.get(name); if (s) { s.stop(); this.all.delete(name); } }

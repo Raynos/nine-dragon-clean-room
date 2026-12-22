@@ -124,7 +124,7 @@ export const passage: Beat = (c) => { const k = Cast.in(c.game); if (c.fresh) c.
 // ---------------------------------------------------------------- the coat
 /** The door opens a hand's width: he comes out for a coat, and a woman waits for it. Nobody says a word */
 export const theCoat: Beat = ({ game }) => {
-  const c = Cast.in(game); game.put('beside'); c.away('kang'); c.put('yun', YUN, { x: 2.5, z: 1, facing: -PI / 2 }).looks = atHim(game);
+  const c = Cast.in(game); game.put('beside'); c.away('kang'); c.put('yun', YUN, { x: 3.7, z: 1, facing: -PI / 2 }).looks = atHim(game);
   const walk = walkers(game); let t = 0, left = false; const at = (s: number, dt: number): boolean => t >= s && t - dt < s, { rack } = DOOR;
   return { hands: 'none', lens: () => ({ ...shot({ x: 2.6, y: 1.75, z: 6.4 }, { x: -1.5, y: 1.15, z: 0.4 }, 42), hero: true }), skip() { left = true; }, stop() { c.away('lady'); c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); c.clear('lady'); },
     tick(dt) {
