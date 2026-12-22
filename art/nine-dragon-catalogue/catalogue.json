@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:44:37.394213+00:00",
+  "updated": "2026-12-22T14:50:43.823945+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -233,12 +233,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tide-listener-dragon-relief-lod-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2"
       ]
     },
     {
@@ -7493,12 +7494,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-evening-heron-radio-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/evening-heron-tabletop-radio-lod-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-evening-heron-radio-v2"
       ]
     },
     {
@@ -31832,9 +31834,312 @@
       "preview": "previews/ultra-studio-nine-copper-hour-03-glass-negative-comb-1.webp",
       "scope": "Original first standalone darkroom glass-negative drying comb for Studio Nine; fictional locally generated negative imagery, with no previous archived donor or alternate target. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "tea-terraces.hand-painted-folding-fan",
+      "name": "Blue Hour 06 hand-painted folding fan",
+      "pack": "Tea Terraces",
+      "category": "Market and household props",
+      "districts": [
+        "Tea Terraces"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-blue-hour06-folding-fan-v1",
+      "preview": "previews/tea-terraces-blue-hour06-folding-fan-v1-1.webp",
+      "scope": "Original first standalone folding fan with modeled pleats and original terrace ink painting. Static opened prop, not animated. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "tea-terraces.straw-roof-skep",
+      "name": "Amber Wicker 08 terrace skep",
+      "pack": "Tea Terraces",
+      "category": "Market and household props",
+      "districts": [
+        "Tea Terraces"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-amber-wicker-skep-08-original",
+      "preview": "previews/tea-terraces-amber-wicker-skep-08-original-1.webp",
+      "scope": "Original first standalone coiled-straw skep ornament with clay rain cap. Decorative only; no habitat, fauna, or gameplay mechanics. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "the-balance.bronze-relief-city-atlas",
+      "name": "Nine Steps bronze relief city sculpture",
+      "pack": "The Balance",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "The Balance"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/the-balance-nine-steps-bronze-relief-atlas-v1",
+      "preview": "previews/the-balance-nine-steps-bronze-relief-atlas-v1-1.webp",
+      "scope": "Original first standalone interpretive overlook sculpture with miniature terraces and open arches. Not a canonical or navigational game map. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "eighteen-steps.heron-cast-iron-boot-scraper",
+      "name": "Heron Step No. 053 iron boot scraper",
+      "pack": "Eighteen Steps doorstep fittings",
+      "category": "Prop",
+      "districts": [
+        "Eighteen Steps"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-heron-step-053-iron-scraper",
+      "preview": "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-1.webp",
+      "scope": "Original first standalone doorstep cast-iron boot scraper with wrought heron ornament and real clearance between cast slats; no earlier exact same-geometry donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "cloud-terrace.pedestal-binoculars",
+      "name": "Dawn Twin No. 147 overlook binoculars",
+      "pack": "Cloud Terrace overlook fittings",
+      "category": "Prop",
+      "districts": [
+        "Cloud Terrace"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-dawn-twin-147-binoculars",
+      "preview": "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-1.webp",
+      "scope": "Original first standalone fixed twin-ocular overlook binoculars at Cloud Terrace, physically distinct from the archived single viewing scopes in The Balance and Spire. No prior archived donor. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "glass-market.lacquer-kaleidoscope",
+      "name": "Daylily 09 lacquer colour viewer",
+      "pack": "Glass Market",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-daylily-color-viewer-09-original",
+      "preview": "previews/glass-market-daylily-color-viewer-09-original-1.webp",
+      "scope": "Original first standalone lacquer kaleidoscope prop with molded color facets. Decorative only, not a working optical system. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "rain-works.ceramic-rain-cup-chain",
+      "name": "Patina Rill Eight ceramic rain chain",
+      "pack": "Rain Works",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Rain Works"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1",
+      "preview": "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-1.webp",
+      "scope": "Original first standalone fluted ceramic cup ornament. Decorative only; no fluid simulation or plumbing behavior. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Tide Listener stone dragon relief V3 • real openwork far tier",
+      "desc": "Existing Dragon Gate Square P0. New 18,174-triangle true far saves 30.9% triangles and 33.6% file bytes vs the original medium, and keeps 148 separate chiseled scales, the open oval, modeled whiskers and antler forks, real moon pearl, bilingual plaque and exact original ground datum. Near and mid are official byte-identical carries. Hundreds of true open rays and same-camera native plaza-stage proof; not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tide-listener-dragon-relief-lod-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 2,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/tide-listener-dragon-relief-lod-v3-1.webp",
+      "morePreviews": [
+        "previews/tide-listener-dragon-relief-lod-v3-2.webp",
+        "previews/tide-listener-dragon-relief-lod-v3-3.webp",
+        "previews/tide-listener-dragon-relief-lod-v3-4.webp",
+        "previews/tide-listener-dragon-relief-lod-v3-5.webp"
+      ]
+    },
+    {
+      "name": "Patina Rill Eight · Rain Works",
+      "desc": "First independently authored static Rain Works rain-cup chain. Eight hollow scalloped ceramic bowls in alternating green and blue glaze, real drain perforations, cast header, open links and three validated native tiers. Original prop, not a discovered archive donor or existing remaster.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-1.webp",
+      "morePreviews": [
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-2.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-3.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-4.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-5.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-6.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-7.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-8.webp",
+        "previews/rain-works-patina-rill-08-ceramic-rain-cup-chain-v1-9.webp"
+      ]
+    },
+    {
+      "name": "Glass Market • Daylily Color Viewer No. 09",
+      "desc": "First original tabletop lacquer viewing toy with botanical inlay, a real transparent lens, physical faceted color pieces, brass rims and a smoked-cherry cradle. Three checked visual tiers. Static art, no moving functions or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/glass-market-daylily-color-viewer-09-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/glass-market-daylily-color-viewer-09-original-1.webp",
+      "morePreviews": [
+        "previews/glass-market-daylily-color-viewer-09-original-2.webp",
+        "previews/glass-market-daylily-color-viewer-09-original-3.webp",
+        "previews/glass-market-daylily-color-viewer-09-original-4.webp",
+        "previews/glass-market-daylily-color-viewer-09-original-5.webp",
+        "previews/glass-market-daylily-color-viewer-09-original-6.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Dawn Twin No. 147 overlook binoculars",
+      "desc": "Original first standalone Cloud Terrace visitor binoculars, with two distinct cast eyeways, four curved recessed decorative lenses, smalt enamel, brass hoops and a stone pedestal. Three genuine geometry tiers; native rays verify all four visible recesses and corner footprint. Six real labeled WebGL views. Not the Balance telescope or Spire scope; no optical simulation, game integration or gameplay mechanic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-dawn-twin-147-binoculars",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-2.webp",
+        "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-3.webp",
+        "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-4.webp",
+        "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-5.webp",
+        "previews/ultra-cloud-terrace-dawn-twin-147-binoculars-6.webp"
+      ]
+    },
+    {
+      "name": "Evening Heron tabletop radio V3 • original dual-animated dial and far geometry",
+      "desc": "Existing P0 micro-apartment tabletop radio. New true-far 8,266-triangle geometry retains the wine Bakelite silhouette, seven open rear vents, recessed louvres, all four desk contacts, domed lens, and exact dual-channel animated tuning clip. Medium triangle count reduced 43.4% and GLB bytes 35.2%. Official near/mid unchanged. Sharp native WebGL proof using the archived study unchanged apart from authentic radio replacement at its original socket. No game integration or working electronics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/evening-heron-tabletop-radio-lod-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 2,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/evening-heron-tabletop-radio-lod-v3-1.webp",
+      "morePreviews": [
+        "previews/evening-heron-tabletop-radio-lod-v3-2.webp",
+        "previews/evening-heron-tabletop-radio-lod-v3-3.webp",
+        "previews/evening-heron-tabletop-radio-lod-v3-4.webp",
+        "previews/evening-heron-tabletop-radio-lod-v3-5.webp",
+        "previews/evening-heron-tabletop-radio-lod-v3-6.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Heron Step No. 053 iron scraper",
+      "desc": "Original first standalone Eighteen Steps doorstep grate and scraper. Sculpted heron cheeks, oxidized cast iron, a separate rubbed iron blade, open slatted footwell, four actual floor mounts and a bilingual raised bronze plaque. Three real geometry tiers, native measured holes and six true labeled WebGL proofs. No historical source, mechanical use or game integration claimed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-heron-step-053-iron-scraper",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-2.webp",
+        "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-3.webp",
+        "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-4.webp",
+        "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-5.webp",
+        "previews/ultra-eighteen-steps-heron-step-053-iron-scraper-6.webp"
+      ]
+    },
+    {
+      "name": "Nine Steps Bronze Atlas · The Balance",
+      "desc": "First separately authored decorative overlook atlas; a shaped bronze city miniature, three genuine open-arch bridges over a recessed basin, and an inlaid stone table. Original interpretation, not a canonical or accessible navigation map, an archive remaster, or a previously counted target.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/the-balance-nine-steps-bronze-relief-atlas-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/the-balance-nine-steps-bronze-relief-atlas-v1-1.webp",
+      "morePreviews": [
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-2.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-3.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-4.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-5.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-6.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-7.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-8.webp",
+        "previews/the-balance-nine-steps-bronze-relief-atlas-v1-9.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Amber Wicker No. 08",
+      "desc": "Original coiled-straw terrace skep with a real entry, stitched ramie bands, flared clay cap and numbered hardwood plinth. Three validated detail levels with authored Tea Terraces context. Static environmental art alone.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-amber-wicker-skep-08-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/tea-terraces-amber-wicker-skep-08-original-1.webp",
+      "morePreviews": [
+        "previews/tea-terraces-amber-wicker-skep-08-original-2.webp",
+        "previews/tea-terraces-amber-wicker-skep-08-original-3.webp",
+        "previews/tea-terraces-amber-wicker-skep-08-original-4.webp",
+        "previews/tea-terraces-amber-wicker-skep-08-original-5.webp",
+        "previews/tea-terraces-amber-wicker-skep-08-original-6.webp"
+      ]
+    },
+    {
+      "name": "Blue Hour 06 • Tea Terraces hand-painted fan",
+      "desc": "Original portable decorative fan, held open with eighteen actual pleats, individual bamboo slats, two lacquer guards, brass clasp and layered painted terraces. Three independently verified tiers and native tabletop visuals. No donor, gameplay integration or folding animation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-blue-hour06-folding-fan-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "runtimeGLBCount": 3,
+      "reusedUnchangedGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/tea-terraces-blue-hour06-folding-fan-v1-1.webp",
+      "morePreviews": [
+        "previews/tea-terraces-blue-hour06-folding-fan-v1-2.webp",
+        "previews/tea-terraces-blue-hour06-folding-fan-v1-3.webp"
+      ]
+    },
     {
       "name": "Jade Veil glazed connector V3 • true far skybridge geometry",
       "desc": "Existing P0 modular pedestrian connector. New true far lowers medium geometry 46.8% and separate GLB bytes 52.0%, same 11 material primitives, all 24 transmission glass lites, four ventilation banks, both drain troughs and unchanged end sockets. Exact V2 near and medium carries. Labeled matching native eye-level/outer screenshots with standalone 3D architecture, no gameplay or structural certification.",
