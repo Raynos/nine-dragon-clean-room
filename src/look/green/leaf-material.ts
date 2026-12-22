@@ -8,14 +8,17 @@ import * as THREE from 'three/webgpu';
 import { frontFacing, positionLocal } from 'three/tsl';
 import { attribute, clamp, dot, float, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionWorld, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec3 } from '../tsl';
 import type { Storm } from '../light/storm';
+import clothUrl from './cloth.webp';
 import sheetUrl from './leaves.webp';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 export interface Leaves { material: THREE.MeshStandardNodeMaterial; wind(storm: Pick<Storm, 'now' | 'gust' | 'time'>): void }
 
-export async function leafSheet(): Promise<THREE.Texture> {
-  const t = await new THREE.TextureLoader().loadAsync(sheetUrl); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+export const leafSheet = (): Promise<THREE.Texture> => sheetOf(sheetUrl);
+export const clothSheet = (): Promise<THREE.Texture> => sheetOf(clothUrl);
+async function sheetOf(url: string): Promise<THREE.Texture> {
+  const t = await new THREE.TextureLoader().loadAsync(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
 /** Every light that three.js hands to a surface, with its shade in it already: what falls on the far side of the leaf comes through. */
@@ -33,12 +36,14 @@ class LeafMaterial extends THREE.MeshStandardNodeMaterial {
   override setupLightingModel(): N { return new Through(this.part); }
 }
 
+/** The same for washing (washing.ts): dull, its own colour on both sides, and it swings further. `cloth` is given with clothSheet(). */
+export const clothMaterial = (sheet: THREE.Texture, o: { toSun?: readonly [number, number, number] } = {}): Leaves => { const all = leafMaterial(sheet, { ...o, cloth: true }); all.material.name = 'washing'; return all; };
 /** `toSun`: the way to the sun. The shade on a leaf is asked a hand's breadth nearer the sun, or every leaf would shade its own far side. */
-export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number, number, number] } = {}): Leaves {
+export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number, number, number]; cloth?: boolean } = {}): Leaves {
   const mat = new LeafMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), how: N = attribute('aWind', 'vec4'), blow = uniform(new THREE.Vector3(1.2, 0, .8)), time = uniform(0);
   const paint: N = texture(sheet, uv()).rgb.mul(tint.rgb).mul(2), round: N = how.z, gloss: N = how.w, under: N = float(1).sub(float(frontFacing as N));
   // (a photograph of a leaf is brighter than the leaf)
-  const own: N = paint.mul(.7).toVar(), leafy: N = smoothstep(0, .02, own.y.sub(own.x)), pale: N = mix(own, vec3(dot(own, vec3(.3, .6, .1))).mul(vec3(1.05, 1.15, .8)), .35);
+  const own: N = paint.mul(o.cloth ? .95 : .7).toVar(), leafy: N = o.cloth ? float(0) : smoothstep(0, .02, own.y.sub(own.x)), pale: N = mix(own, vec3(dot(own, vec3(.3, .6, .1))).mul(vec3(1.05, 1.15, .8)), .35);
   mat.name = 'leaves'; mat.metalness = 0; mat.colorNode = mix(own, pale, under.mul(leafy));
   // far leaves are smaller than a point of the picture: there their shine would only glitter
   const away: N = smoothstep(5, 18, length(positionWorld.sub(cameraPosition)));
@@ -46,9 +51,9 @@ export function leafMaterial(sheet: THREE.Texture, o: { toSun?: readonly [number
   mat.normalNode = normalize(transformNormalToView(normalGeometry).mul(mix(float(1).sub(under.mul(2)), float(1), smoothstep(.3, .5, round))));
   mat.aoNode = mix(float(.35), float(1), tint.a);
   // light that has gone through a leaf has lost its blue and much of its red; a petal keeps its own colour
-  mat.part = mix(own.mul(1.05), own.mul(vec3(1.7, 1.45, .45)), leafy).mul(mix(float(.35), float(1), tint.a));
+  mat.part = mix(own.mul(o.cloth ? .6 : 1.05), own.mul(vec3(1.7, 1.45, .45)), leafy).mul(mix(float(.35), float(1), tint.a));
   if (o.toSun) mat.receivedShadowPositionNode = positionWorld.add(vec3(...o.toSun).mul(.1));
   const beat: N = how.y.mul(6.283), at: N = positionLocal, slow: N = sin(time.mul(1.5).add(beat).add(at.x.mul(.9)).add(at.z.mul(.7))), quick: N = sin(time.mul(4.7).add(beat.mul(3)).add(at.y.mul(2.1)));
-  mat.positionNode = at.add(blow.mul(how.x).mul(slow.mul(.6).add(quick.mul(.28)).add(.35)).mul(.02)).add(vec3(0, 1, 0).mul(quick.mul(how.x).mul(clamp(length(blow), 0, 4)).mul(.004)));
+  mat.positionNode = at.add(blow.mul(how.x).mul(slow.mul(.6).add(quick.mul(.28)).add(.35)).mul(o.cloth ? .045 : .02)).add(vec3(0, 1, 0).mul(quick.mul(how.x).mul(clamp(length(blow), 0, 4)).mul(.004)));
   return { material: mat, wind: ({ now, gust, time: t }) => { const w = Math.min(6, now.wind) * gust; (blow.value as THREE.Vector3).set(Math.cos(now.from) * w, 0, Math.sin(now.from) * w); time.value = t; } };
 }

@@ -6,7 +6,7 @@
 // it. A judge sees numbered pairs, left and right in an order of that judge's own, and is not told what either side is. Up to three
 // pairs hold the bad one: a judge who prefers it even once is thrown out and replaced. The judges are Codex processes, not people.
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { choices } from './prefer.mjs';
@@ -22,7 +22,7 @@ const SCHEMA = { type: 'object', additionalProperties: false, required: ['pairs'
 const judges = [], refused = [];
 for (let n = 1; judges.length < Number(arg.judges); n++) {
   if (refused.length > 4) throw new Error(`Five judges were refused: ${refused.join('; ')}`);
-  const dir = join(out, `judge-${n}`), key = {}, sheets = [], answer = join(dir, 'answer.json'); mkdirSync(dir, { recursive: true });
+  const dir = join(out, `judge-${n}`), key = {}, sheets = [], answer = join(dir, 'answer.json'); mkdirSync(dir, { recursive: true }); rmSync(answer, { force: true }); // (never an answer from an earlier run)
   // (`flat` is what prefer.mjs calls the picture that nobody may prefer)
   const pairs = shuffled([...things.map((thing) => ({ thing, sides: [arg.a, arg.b] })), ...shuffled(traps).slice(0, 3).map((thing) => ({ thing, sides: [arg.a, 'flat'] }))]);
   pairs.forEach((p, i) => { const [left, right] = shuffled(p.sides); key[i + 1] = { thing: p.thing, left, right }; });
@@ -32,8 +32,8 @@ for (let n = 1; judges.length < Number(arg.judges); n++) {
 Look only at this: ${arg.about}. For every pair, say on which side it looks more like a photograph of the real thing: its shape, thickness, colour, variety and how light falls on it and comes through it. If both are weak, still choose the better. Under "why", at most 14 words, naming what decided it.
 Answer only with the JSON asked for. Look at the pictures only: run no commands.`;
   console.log(`judge ${n} looks at ${pairs.length} pairs`);
-  await new Promise((done) => { spawn('codex', ['exec', '-s', 'read-only', '--ephemeral', '--ignore-rules', '--skip-git-repo-check', '-C', dir, '--output-schema', 'schema.json', '-o', answer, ...sheets.flatMap((s) => ['-i', s]), '--', brief], { stdio: 'ignore' }).on('exit', done).on('error', done); });
-  let answers = []; try { answers = JSON.parse(readFileSync(answer, 'utf8')).pairs; } catch { /* no answer: refused below */ }
+  let said = ''; await new Promise((done) => { const run = spawn('codex', ['exec', '-s', 'read-only', '--ephemeral', '--ignore-rules', '--skip-git-repo-check', '-C', dir, '--output-schema', join(dir, 'schema.json'), '-o', answer, ...sheets.flatMap((s) => ['-i', s]), '--', brief], { stdio: ['ignore', 'pipe', 'pipe'] }); for (const pipe of [run.stdout, run.stderr]) pipe.on('data', (d) => { said = (said + d).slice(-1500); }); run.on('close', done); run.on('error', (e) => { said += e.message; done(); }); });
+  let answers = []; try { answers = JSON.parse(readFileSync(answer, 'utf8')).pairs; } catch { throw new Error(`judge ${n} gave no answer at all, which says nothing about the pictures. Codex said: ${said}`); }
   const read = choices(answers, key); if (read.refused) { refused.push(read.refused); console.log(`  judge ${n} is not used: ${read.refused}`); continue; }
   judges.push({ ...read, why: Object.fromEntries(Object.entries(key).filter(([, p]) => p.left !== 'flat' && p.right !== 'flat').map(([number, p]) => [p.thing, answers.find((a) => String(a.pair) === number).why])) });
 }

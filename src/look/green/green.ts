@@ -41,10 +41,13 @@ export class Green {
     this.stack.push(this.m.clone()); this.m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(...where), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn * Math.PI / 180), new THREE.Vector3(1, 1, 1)));
     try { draw(); } finally { this.m = this.stack.pop()!; }
   }
-  private point(at: V3, n: V3, u: number, v: number, tint: RGB, open: number, sway: number, beat: number, round = 0, gloss = 0): number {
+  /** one corner, for what is cut to its own outline too, such as washing (washing.ts) */
+  point(at: V3, n: V3, u: number, v: number, tint: RGB, open: number, sway: number, beat: number, round = 0, gloss = 0): number {
     this.v.set(...at).applyMatrix4(this.m); this.p.push(this.v.x, this.v.y, this.v.z); this.v.set(...n).transformDirection(this.m); this.n.push(this.v.x, this.v.y, this.v.z);
     this.t.push(u, v); this.c.push(tint[0] / 2, tint[1] / 2, tint[2] / 2, open); this.w.push(sway, beat - Math.floor(beat), round, gloss); return this.p.length / 3 - 1;
   }
+
+  tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
 
   leaf(o: Leaf): void {
     const { cell, rows, lobes } = CUTS[o.kind], keep = o.near ? ROWS[o.near] : null, cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), L = o.long, cr = Math.cos(o.roll), sr = Math.sin(o.roll), k = o.out ? o.round ?? .5 : 0, out = o.out ?? [0, 1, 0]; this.leaves++;

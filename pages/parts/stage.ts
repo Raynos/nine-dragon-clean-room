@@ -5,7 +5,7 @@ import { SharedMeshes } from '../../src/draw/shared';
 import { darkPicture } from '../../src/look/dark';
 import { CityAir } from '../../src/look/light/air';
 import { Green } from '../../src/look/green/green';
-import { leafMaterial, leafSheet } from '../../src/look/green/leaf-material';
+import { clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../src/look/green/leaf-material';
 import { toSun } from '../../src/look/light/hours';
 import { HourLight } from '../../src/look/light/hour-light';
 import { CityLight } from '../../src/look/light/light';
@@ -22,10 +22,11 @@ export interface Spot { eye: V3; at: V3; fov?: number }
 /** a piece that swings or slides: where it stands at `seconds` */
 export interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
 export interface Place {
-  shapes: Record<string, Shape>; /** all that grows here (row L12), one mesh */ green?: Green; movers?: Mover[]; /** the level wet floor, which mirrors */ wet?: Shape; /** what stands in the way of light: low corner, high corner */ solids: readonly (readonly [V3, V3])[];
+  shapes: Record<string, Shape>; /** all that grows here (row L12), one mesh */ green?: Green; /** all washing, one mesh more */ cloth?: Green; movers?: Mover[]; /** the level wet floor, which mirrors */ wet?: Shape; /** what stands in the way of light: low corner, high corner */ solids: readonly (readonly [V3, V3])[];
   spots: Record<string, Spot>; /** 0 to 24 */ hour?: number; haze?: boolean; /** what of the air is left out here: 'rain,mirror' for a dry morning */ without?: string; /** the sunny street's film (src/look/stand/open.ts) */ sunny?: boolean; /** how far the eye may open here */ exposure?: number; sky?: number; tick?(seconds: number): void;
 }
-export interface Stage { aim(s: Spot): void; settle(frames?: number): Promise<void>; alone(n: number): Promise<{ ms: number; low: number; high: number }>; info(): Record<string, unknown>; camera: THREE.PerspectiveCamera; frames(): number }
+export interface Stage { aim(s: Spot): void; settle(frames?: number): Promise<void>; alone(n: number): Promise<{ ms: number; low: number; high: number }>; info(): Record<string, unknown>; camera: THREE.PerspectiveCamera; frames(): number;
+  /** for a page that puts its own things into this light: what they stand in, and what is run before each picture */ scene: THREE.Scene; renderer: THREE.WebGPURenderer; light: CityLight; hours: HourLight; each: ((dt: number) => void)[] }
 
 export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: URLSearchParams): Promise<Stage> {
   const without = `${ask.get('without') ?? ''},${place.without ?? ''}`.split(','), has = (what: string): boolean => !without.includes(what);
@@ -41,7 +42,8 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
   if (mirror && !air) { light.mirrored = (p) => mirror.covers(p); mirror.lay(0); }
   const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }); scene.add(pieces.group);
   for (const [name, s] of Object.entries(place.shapes)) if (s.triangles) pieces.add(name, s.build(), new THREE.Matrix4());
-  const leaves = place.green?.triangles ? leafMaterial(await leafSheet(), { toSun: toSun(hours.hour) }) : null; if (leaves && place.green) { const mesh = new THREE.Mesh(place.green.build(), leaves.material); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); }
+  const blown: Leaves[] = [], grown = (g: Green, by: Leaves): void => { const mesh = new THREE.Mesh(g.build(), by.material); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); blown.push(by); };
+  if (place.green?.triangles) grown(place.green, leafMaterial(await leafSheet(), { toSun: toSun(hours.hour) })); if (place.cloth?.triangles) grown(place.cloth, clothMaterial(await clothSheet(), { toSun: toSun(hours.hour) }));
   const m = new THREE.Matrix4(); (place.movers ?? []).forEach((v, i) => { v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); });
   const flat = (g: THREE.BufferGeometry, mat: THREE.Material): void => { const q = new SharedMeshes(mat, { vertices: 4096, indices: 8192, pieces: 4 }); q.add('all', g, new THREE.Matrix4()); scene.add(q.group); };
   const panes = all.flatMap((s) => s.panes), bills = all.flatMap((s) => s.bills);
@@ -53,7 +55,8 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
   const size = (): void => { renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
   const aim = (s: Spot): void => { camera.fov = s.fov ?? 50; camera.position.set(...s.eye as [number, number, number]); camera.lookAt(...s.at as [number, number, number]); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); };
   let frames = 0, last = performance.now(), seconds = 0;
-  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; if (!ask.has('frozen')) seconds += dt; place.tick?.(seconds); leaves?.wind(air?.storm ?? { now: WEATHER.dry, gust: 1, time: seconds }); (place.movers ?? []).forEach((v, i) => { v.at(seconds, m); pieces.move(`mover ${i}`, m); }); if (air) air.follow(camera, dt); else hours.follow(camera.position); if (place.movers?.length) hours.sun.shadow.needsUpdate = false; if (mirror && !air) mirror.time.value += dt; if (!air) light.follow(camera.position, dt); dark.render(); frames++; }; renderer.setAnimationLoop(draw);
+  const each: Stage['each'] = [];
+  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; if (!ask.has('frozen')) seconds += dt; for (const f of each) f(dt); place.tick?.(seconds); for (const b of blown) b.wind(air?.storm ?? { now: WEATHER.dry, gust: 1, time: seconds }); (place.movers ?? []).forEach((v, i) => { v.at(seconds, m); pieces.move(`mover ${i}`, m); }); if (air) air.follow(camera, dt); else hours.follow(camera.position); if (place.movers?.length) hours.sun.shadow.needsUpdate = false; if (mirror && !air) mirror.time.value += dt; if (!air) light.follow(camera.position, dt); dark.render(); frames++; }; renderer.setAnimationLoop(draw);
   const settle = async (n = 60): Promise<void> => { while (!light.grids.fine.low || light.grids.fine.busy || light.grids.coarse.busy) await new Promise((r) => setTimeout(r, 30)); const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
   /** One picture at a time: draw it and wait until the chip says that it is done (as src/look/stand/open.ts `alone`): the middle, a low and a high reading in ms */
   const alone = async (n: number): Promise<{ ms: number; low: number; high: number }> => {
@@ -62,5 +65,5 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
     await new Promise<void>((done) => { void renderer.setAnimationLoop(() => { if (waits || all.length >= n) return; waits = true; const t = performance.now(); draw(); void queue.onSubmittedWorkDone().then(() => { waits = false; all.push(performance.now() - t); if (all.length >= n) done(); }); }); });
     renderer.setAnimationLoop(draw); all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)]; return { ms: at(.5), low: at(.1), high: at(.9) };
   };
-  return { aim, settle, alone, camera, frames: () => frames, info: () => ({ draws: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, built: all.reduce((n, s) => n + s.triangles, 0), pieces: pieces.stats, lamps: lamps.length, leaves: place.green?.leaves ?? 0, green: place.green?.triangles ?? 0 }) };
+  return { aim, settle, alone, scene, renderer, light, hours, each, camera, frames: () => frames, info: () => ({ draws: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, built: all.reduce((n, s) => n + s.triangles, 0), pieces: pieces.stats, lamps: lamps.length, leaves: place.green?.leaves ?? 0, green: place.green?.triangles ?? 0, cloth: place.cloth?.triangles ?? 0 }) };
 }

@@ -14,6 +14,7 @@ import { dice } from '../../src/look/stand/street';
 import type { Place } from './stage';
 import { corner } from './corner';
 import { green } from './green';
+import { washing } from './washing';
 
 export interface Shown { place: Place; title: string; words: string; next?: Record<string, string> }
 const studio = (s: Shape, wide: number, deep: number, high = 4): void => {
@@ -82,6 +83,8 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
   },
   // leaves (row L12): the sunny street's distances, new or as they were (?side=today), on the same walls in the same sun
   green,
+  // washing (row L12) on poles and lines, as leaves above
+  washing,
   // one bridge, pier, arch, rail or gallery, with what it does for a player in words
   ways(ask) {
     const n = Math.max(0, Math.min(WAYS.length - 1, Number(ask.get('n') ?? 0))), k = WAYS[n]!, s = ask.has('far') ? new Rough(LEAST.far) : new Shape(), ground = new Shape(), high = k.sort === 'bridge' || k.sort === 'ring', up = high ? 4.2 : 0; studio(ground, 24, 5, 12); let h = { stand: [] as unknown[], hang: [] as unknown[], hide: [] as unknown[] };
