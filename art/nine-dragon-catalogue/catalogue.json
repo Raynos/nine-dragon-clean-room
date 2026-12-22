@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:24:18.247280+00:00",
+  "updated": "2026-12-22T11:27:12.579079+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12384,10 +12384,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-cloud-needle-06-tailor-plank-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.pharmacy-capsule-sign",
@@ -12467,10 +12470,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-swiftwheel-public-bicycle-shop-sign-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage"
+      ]
     },
     {
       "id": "lower-city-signage.cobalt-inn-lightbox",
@@ -18504,10 +18510,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/koi-finch-west-market-label-dispenser",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.tied-parcel-props",
@@ -30872,6 +30881,64 @@
     }
   ],
   "packs": [
+    {
+      "name": "West Market • Cloud Needle 06 Old Street Tailor",
+      "desc": "Exact-fit remaster of the legacy Old Street Tailor carved façade plank. Original Traditional Chinese shop identity with newly drawn letter forms, closed octagonal hardwood, mitered patinated brass and green enamel trim, twin seam emblems and physically seated wall brackets. Three compact detail tiers and native matched views against byte-identical historical source replay. Stage is shown separately; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-cloud-needle-06-tailor-plank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-2.webp",
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-3.webp",
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-4.webp",
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-5.webp",
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-6.webp",
+        "previews/ultra-west-market-cloud-needle-06-tailor-plank-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Koi & Finch | West Market Tape Dispenser",
+      "desc": "Weathered spruce castings, actual open roll core, two-sided paper tape and a custom West Market identification plaque. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/koi-finch-west-market-label-dispenser",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/koi-finch-west-market-label-dispenser-1.webp",
+      "morePreviews": [
+        "previews/koi-finch-west-market-label-dispenser-2.webp",
+        "previews/koi-finch-west-market-label-dispenser-3.webp",
+        "previews/koi-finch-west-market-label-dispenser-4.webp",
+        "previews/koi-finch-west-market-label-dispenser-5.webp",
+        "previews/koi-finch-west-market-label-dispenser-6.webp",
+        "previews/koi-finch-west-market-label-dispenser-7.webp",
+        "previews/koi-finch-west-market-label-dispenser-8.webp",
+        "previews/koi-finch-west-market-label-dispenser-9.webp"
+      ]
+    },
+    {
+      "name": "Swiftwheel • Lower City bicycle repair wheel sign",
+      "desc": "P1 Lower City bicycle repair blade with genuine open spoke wheel, forged double-sweep suspension, fixed brazen hangers and readable two-sided oxblood enamel plaque. Same original wall mount and envelope; three verified LODs and native staged street comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-swiftwheel-public-bicycle-shop-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/lower-city-swiftwheel-public-bicycle-shop-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/lower-city-swiftwheel-public-bicycle-shop-sign-v2-2.webp",
+        "previews/lower-city-swiftwheel-public-bicycle-shop-sign-v2-3.webp"
+      ]
+    },
     {
       "name": "Moonwake Midnight Brocade · Black Lotus",
       "desc": "A static midnight blue opera robe with independently drawn moon and chrysanthemum goldwork, true folded and lined cuffs, contoured lapel, raised trim, worn metal hook and no mannequin. Three close-to-far mesh tiers match the old hanging silhouette and rail position. Native historical old-vs-new comparisons, context and textile closeups included.",
@@ -53508,6 +53575,25 @@
   ],
   "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
   "verificationScenes": [
+    {
+      "name": "Black Lotus · Twin Thread Wardrobe",
+      "desc": "Eight exact near exports arranged backstage: Red Reed and Moonwake embroidery, Night Bloom banners, Peony House chest, Silver Plum cabinet and nine separately exported stage masks, Eight Reeds screen and Ember Ink lamp. This tests actual fabric, fit and light in a standalone art fixture; no gameplay or additional pack count.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/black-lotus-twin-thread-wardrobe-art-proof.zip",
+      "previews": [
+        {
+          "path": "previews/black-lotus-twin-thread-wardrobe-wardrobe.webp",
+          "label": "Backstage-wide view: textile pair, set dressing and wardrobe furniture"
+        },
+        {
+          "path": "previews/black-lotus-twin-thread-wardrobe-two-robes.webp",
+          "label": "Matched warm and cool embroidery on the two independent costumes"
+        },
+        {
+          "path": "previews/black-lotus-twin-thread-wardrobe-mask-shelf.webp",
+          "label": "Silver Plum mask collection and stage banners under low lights"
+        }
+      ]
+    },
     {
       "name": "Hanging Wall · Siltline Switchback",
       "desc": "Six exact model exports form one staged vertical connector: Lichen Turn stair, Treadlock landing, Eaves Span walkway, Jade Passage portal, Siltglaze façade and Spanmark truss. Ten native ray checks verify sample deck/socket heights 1.44 m apart; not gameplay, collision, or a new pack count.",
