@@ -14,16 +14,18 @@ import { rockSheets } from '../../look/green/cliff';
 import { hourAt, toSun } from '../../look/light/hours';
 import { packedSize, towersOf, type Packed } from '../../look/towers/mesh';
 import { falling, type Air } from '../../look/towers/paint';
-import { Dressed } from '../dressed';
+import { Dressed, Dust } from '../dressed';
 import { passage, steps, type Mound } from '../mound';
 import { Replay, type Take } from '../replay';
 import { homes } from './homes';
+import gap from './over-gap.bin?url';
 import bin from './second-fall.bin?url';
 
 type N = any;
 interface Vec { x: number; y: number; z: number }
 /** what tools have put into second-fall.bin: the recording, the drawn city as the gallery sees it (look/towers/mesh.ts, Packed), its ground in tenths of a metre, and the heap */
-export interface Baked { take: Take; mound: Mound; packs: Omit<Packed, 'bytes' | 'from'>[]; towers: string; land: { x0: number; z0: number; step: number; nx: number; nz: number; h: string } }
+export interface Baked extends Scene { take: Take; mound: Mound }
+interface Scene { packs: Omit<Packed, 'bytes' | 'from'>[]; towers: string; land: { x0: number; z0: number; step: number; nx: number; nz: number; h: string } }
 export interface GalleryFall { readonly group: THREE.Group; readonly lens: { eye: Vec; aim: Vec; look: { yaw: number; pitch: number }; fov: number }; /** 0.8 s before the cut */ begin(): void; tick(dt: number): void; frame(dt: number): void; /** seconds since the cut */ readonly at: number; readonly over: boolean; stop(): void }
 
 /** the house: its middle and turn in the city, and the height of the street before it */
@@ -33,27 +35,52 @@ export const spot = (u: number, v: number): { x: number; z: number } => { const 
 const CUT = 0.8, bytesOf = (text: string): ArrayBuffer => { const t = atob(text), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
 
 export async function galleryFall({ phone = false, clock = 18.25 }: { phone?: boolean; clock?: number } = {}): Promise<GalleryFall> {
-  const answer = await fetch(bin); if (!answer.ok || !answer.body) throw new Error(`the fall seen from the gallery answered ${answer.status}`);
-  const [baked, sheets] = await Promise.all([new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).json() as Promise<Baked>, rockSheets()]);
+  const [baked, sheets] = await Promise.all([unzipped<Baked>(bin), rockSheets()]);
   const group = new THREE.Group(), away: (() => void)[] = [], lit = evening(clock), { air, far } = lit, g = ground(baked.land); group.name = 'the Red Door from the gallery'; group.add(lit.sky);
-  { const bytes = bytesOf(baked.towers); let from = 0; const packs = baked.packs.map((p): Packed => { const at = from; from += packedSize(p.n); return { ...p, bytes, from: at }; }), city = towersOf(packs, { air, place: (at, own) => own.add(at.xyz), far }); group.add(city); }
-  group.add(cliff(baked.land, g, air, far, sheets));
+  group.add(city(baked, air, far), cliff(baked.land, g, air, far, sheets));
   // the terrace before the house, and beyond it whatever the hill does
   const street = (x: number, z: number): number => { const dx = x - HOUSE.x, dz = z - HOUSE.z, c = Math.cos(HOUSE.turn), s = Math.sin(HOUSE.turn), u = dx * c - dz * s, v = dx * s + dz * c; return u > -21 && u < 21 && v < 9 && v > -19 + (u + 16) * 0.2 ? HOUSE.street : g(x, z); };
   const replay = new Replay('block', baked.take, { mound: baked.mound, way: [...steps(baked.mound), ...passage(baked.mound)] }), { skins, hung } = homes({ pieces: baked.take.pieces, pc: baked.take.pc }, replay.stood, HOUSE, HOUSE.turn), row = spot(0, -14);
   const house = new Dressed('block', replay.stood, skins, hung, { air, far, much: phone ? 0.45 : 1, ground: street, lamps: { x: row.x, y: HOUSE.street + 3, z: row.z } }, replay); group.add(house.group);
-  const e = spot(-50, -59.8), a = spot(-2, -7), eye = { ...e, y: -52.3 }, aim = { ...a, y: -33 }, dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z; let t = 0, rest = 0, on = false, veiled = false, more = 0; house.without(baked.take.gone); replay.begin(); house.tick(); house.frame(20); // (20 s: the dust of what lies there already is long gone)
+  let t = 0, rest = 0, on = false, veiled = false, more = 0; house.without(baked.take.gone); replay.begin(); house.tick(); house.frame(20); house.ready(baked.mound, [...steps(baked.mound), ...passage(baked.mound)]); // (20 s: the dust of what lies there already is long gone)
  
   away.push(() => house.dispose(), () => { for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); });
   return {
-    group, lens: { eye, aim, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }, fov: 50 }, get at() { return t - CUT; }, get over() { return replay.over; }, begin() { on = true; },
+    group, lens: lensOf({ ...spot(-50, -59.8), y: -52.3 }, { ...spot(-2, -7), y: -33 }, 50), get at() { return t - CUT; }, get over() { return replay.over; }, begin() { on = true; },
     tick(dt) { if (!on) return; t += dt; if (!veiled && t >= CUT) { veiled = true; house.veil(-46, -8, phone ? 190 : 290, 14); }
       // (what lands heaviest, 4 to 6.5 s after the cut, throws up more: behind it the last pieces settle)
       for (const s = t - CUT; s > 4 && s < 6.5 && more < (s - 4) * (phone ? 24 : 40); more++) house.veil(-52, -38, 1, 9);
       for (rest += dt; rest > 1 / 120; rest -= 1 / 60) { replay.tick(); house.tick(); } }, frame(dt) { if (on) house.frame(dt); },
-    stop() { on = false; group.removeFromParent(); for (const f of away.splice(0)) f(); group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (m.material as THREE.Material).dispose(); }); },
+    stop() { on = false; for (const f of away.splice(0)) f(); free(group); },
   };
 }
+
+/** C7, shot 2: from the street, looking up at the whole house. At the seam between the old floors and the new everything above drops half a metre, and every window of floor 7
+ *  bursts, then every one of floor 8. begin() at the cut, 3 s. The same recording's house, before anything has happened to it */
+export async function seamBursts({ phone = false, clock = 18.25 }: { phone?: boolean; clock?: number } = {}): Promise<GalleryFall> {
+  const [baked, sheets] = await Promise.all([unzipped<Baked>(bin), rockSheets()]), { air, far, sky } = evening(clock), group = new THREE.Group(), g = ground(baked.land), stood = new Replay('block', baked.take).stood, { skins, hung } = homes({ pieces: baked.take.pieces, pc: baked.take.pc }, stood, HOUSE, HOUSE.turn), row = spot(0, -14); group.name = 'the seam bursts';
+  const idle = { onBody() {}, onMove() {}, onClear() {}, onGone() {}, onMound() {} }, house = new Dressed('block', stood, skins, hung, { air, far, much: phone ? 0.5 : 1, ground: (x, z) => Math.min(g(x, z), HOUSE.street), lamps: { x: row.x, y: HOUSE.street + 3, z: row.z } }, idle); group.add(sky, city(baked, air, far), cliff(baked.land, g, air, far, sheets), house.group); house.frame(0); house.ready();
+  // (the seam is the floor of storey 7; the windows go one after the other from the low house's side to the tower's, first on that floor, then on the next)
+  const SEAM = -38.13, STOREY = 2.74, DROPS = 0.3, FLOORS = [0.42, 1.25] as const, RUNS = 0.45, across = (x: number, z: number): number => (x - HOUSE.x) * Math.cos(HOUSE.turn) - (z - HOUSE.z) * Math.sin(HOUSE.turn); let t = 0, on = false, fell = 0; const done = new Set<number>();
+  return {
+    group, lens: lensOf({ ...spot(-6, -24), y: -56.2 }, { ...spot(-1, -6.5), y: -36.2 }, 42), get at() { return t; }, get over() { return t > 3; }, begin() { on = true; }, frame(dt) { if (on) house.frame(dt); },
+    tick(dt) { if (!on) return; t += dt; const by = Math.min(0.5, 4.9 * Math.max(0, t - DROPS) ** 2); if (by > fell) { if (!fell) house.crack(SEAM); fell = by; house.settle(SEAM, by); } FLOORS.forEach((from, i) => { const k = (t - from) / RUNS; if (k < 0 || done.has(i)) return; if (k >= 1) done.add(i); house.shatter(SEAM + i * STOREY - 0.6, SEAM + (i + 1) * STOREY - 0.6, (x, z) => across(x, z) > 13 - 27 * k); }); },
+    stop() { on = false; house.dispose(); for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); free(group); },
+  };
+}
+
+/** Shot 8: from the rim above, looking out over the gap. Where the roof was there is only air and dust that rises, and past it stands the New Tower with all its lights on.
+ *  Nothing falls any more: `frame(dt)` moves the dust, `stop()` takes it out and frees it. In the same coordinates, and with the same light, as the fall */
+export async function overTheGap({ phone = false, clock = 18.25 }: { phone?: boolean; clock?: number } = {}): Promise<Pick<GalleryFall, 'group' | 'lens' | 'frame' | 'stop'>> {
+  const [baked, sheets] = await Promise.all([unzipped<Scene>(gap), rockSheets()]), { air, far, sky } = evening(clock), group = new THREE.Group(), l = spot(0, -14), dust = new Dust({ air, far, much: 1, ground: () => -40, lamps: { x: l.x, y: HOUSE.street + 3, z: l.z } }, phone ? 60 : 110, 0.1, 1.6); group.name = 'over the gap'; group.add(sky, city(baked, air, far), cliff(baked.land, ground(baked.land), air, far, sheets), dust.sprite);
+  for (let i = 0; i < (phone ? 60 : 110); i++) { const c = spot(-17 + 32 * Math.random(), -9 + 15 * Math.random()); dust.puff(c.x, -34 + 33 * Math.random() ** 1.3, c.z, 4 + 5 * Math.random(), 0.8, 1.6, 0.45, 40); } dust.frame(1);
+  return { group, lens: lensOf({ ...spot(-2, 10.4), y: 2.8 }, { ...spot(-30, -107), y: 15 }, 62), frame: (dt) => dust.frame(dt), stop() { dust.dispose(); for (const m of Object.values(sheets)) (m as THREE.Texture).dispose(); free(group); } };
+}
+
+async function unzipped<T>(url: string): Promise<T> { const answer = await fetch(url); if (!answer.ok || !answer.body) throw new Error(`the fall of the Red Door answered ${answer.status}`); return new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).json() as Promise<T>; }
+function city(b: Scene, air: Air, far: (c: N) => N): THREE.Mesh { const bytes = bytesOf(b.towers); let from = 0; return towersOf(b.packs.map((p): Packed => { const at = from; from += packedSize(p.n); return { ...p, bytes, from: at }; }), { air, place: (at, own) => own.add(at.xyz), far }); }
+function lensOf(eye: Vec, aim: Vec, fov: number): GalleryFall['lens'] { const dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z; return { eye, aim, look: { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }, fov }; }
+function free(group: THREE.Group): void { group.removeFromParent(); group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (m.material as THREE.Material).dispose(); }); }
 
 /** the light of the hour on the houses, its sky, and the haze before everything: all in one, so that nothing outside is needed. (one/m6/city.ts airAt, with the last sun lying as low as the seam between the old floors and the new) */
 export function evening(clock: number): { air: Air; far: (c: N) => N; sky: THREE.Mesh } {
