@@ -61,18 +61,20 @@ function doorway(s: Shape, deep: number, seed: number): void {
 function stairs(s: Shape): void {
   const { x0, x1, half, wide, steps, flights } = STAIR, top = 14, d = ROOM.door;
   s.at([x0, 0, 0], 90, () => wallWith(s, [-half, 0, half, top], [[-d.wide / 2, 0, d.wide / 2, d.high]], TILE, .02));
-  s.quad([x1, 0, -half], [x1, 0, half], [x1, top, half], [x1, top, -half], PALE); s.quad([x0, top, -half], [x1, top, -half], [x1, top, half], [x0, top, half], RAW); s.quad([x0, 0, -half], [x1, 0, -half], [x1, top, -half], [x0, top, -half], TILE); s.quad([x1, 0, half], [x0, 0, half], [x0, top, half], [x1, top, half], TILE); s.quad([x0, 0, half], [x1, 0, half], [x1, 0, -half], [x0, 0, -half], STONE);
+  s.quad([x1, 0, -half], [x1, 0, half], [x1, top, half], [x1, top, -half], PALE); s.quad([x0, top, -half], [x1, top, -half], [x1, top, half], [x0, top, half], RAW); s.quad([x0, 0, -half], [x1, 0, -half], [x1, top, -half], [x0, top, -half], PALE); s.quad([x1, 0, half], [x0, 0, half], [x0, top, half], [x1, top, half], PALE); s.quad([x0, 0, half], [x1, 0, half], [x1, 0, -half], [x0, 0, -half], STONE);
   flights.forEach(([a, b], k) => {
     const up = (b[1] - a[1]) / steps, on = (b[0] - a[0]) / steps, z = a[2], w = wide / 2;
     for (let i = 0; i < steps; i++) { const X = a[0] + on * i, y = a[1] + up * (i + 1); s.box([Math.min(X, X + on), y - up - (k || i ? .16 : 0), z - w], [Math.max(X, X + on), y, z + w], STONE, { skip: i ? '' : 'y' }); }
     rail(s, [[a[0], a[1], z + (z < 0 ? w : -w)], [b[0], b[1], z + (z < 0 ? w : -w)]], { every: 1.4, paint: IRON }); const X0 = k % 2 ? x0 : 21.3, X1 = k % 2 ? 16.95 : x1; s.box([X0, b[1] - .4, -half], [X1, b[1], half], RAW);
-    s.lamp({ at: [k % 2 ? 16.2 : 22.6, b[1] + 2.2, 0], colour: k % 2 ? WARM : COLD, power: k ? 45 : 42, reach: 13, kind: 'lamp' });
+    s.lamp({ at: [k % 2 ? 16.2 : 22.6, b[1] + 2.2, 0], colour: k % 2 ? WARM : COLD, power: k ? 45 : 28, reach: 13, kind: 'lamp' });
   });
   // (and two lamps at the hall's side of the doorway, before the first ranks and beside them: faces and caps are what one sees last)
   for (const a of [-1, 1]) shade(s, [13.3, 3.5, a * 2.15], { size: .17, power: a < 0 ? 26 : 16, reach: 6 });
   // (forty men come down here, and he must see how many: dark shapes before a cold bright wall, the first two rows in warm light)
   s.box([22.2, 5.52, -.7], [22.34, 5.6, .7], { scan: 'plain', tint: [.8, .95, 1], glow: .9 });
-  s.tube([[16.4, 3.3, 3.3], [16.4, 3.3, 1.8], [16.4, 3, 1.8]], .012, IRON, 5); shade(s, [16.4, 2.8, 1.8], { size: .2, power: 70, reach: 9 });
+  // (once down they fill the doorway: cold light behind them, over the lower flight and low on the far wall, draws every cap and shoulder)
+  s.tube([[19.6, 5.6, -3.3], [19.6, 5.6, -1.6], [19.6, 4.6, -1.6]], .012, IRON, 5); shade(s, [19.6, 4.3, -1.6], { size: .2, cold: true, power: 60, reach: 10 });
+  s.lamp({ at: [21.9, 1.9, 1.7], colour: COLD, power: 40, reach: 9, kind: 'lamp' }); s.lamp({ at: [17.6, 2.7, 2.6], colour: COLD, power: 22, reach: 6, kind: 'lamp' });
 }
 /** the hall itself: floor, ceiling with its beams, pillars, parapets to the open sides */
 function hall(s: Shape, wet: Shape, b: Block): void {
