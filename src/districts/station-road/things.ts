@@ -25,6 +25,10 @@ export const LONG = WAY.slice(1).reduce((n, b, i) => n + Math.hypot(b[0] - WAY[i
 const SLABS: Paint = { scan: 'concrete-stained', tint: [.62, .6, .57], wet: .9, grime: 1 }, KERB: Paint = { scan: 'paving-granite', tint: [.85, .85, .85], wet: .8, grime: .9 };
 /** the hall's open stair, as the road runs: along it, and across */
 const STAIR = { from: 23.1, to: 36.7, near: 5.28, far: 7.32 } as const;
+const STONE: Paint = { scan: 'paving-slabs', tint: [.62, .6, .6], wet: .8, grime: .55 };
+/** the paving, from the edge over the drop to the kerb before the cliff */
+export const EDGE = -3.98;
+export function paving(wet: Shape): void { const N = Math.ceil(LONG / 3); for (let i = 0; i < N; i++) { const [p, q] = [LONG * i / N, LONG * (i + 1) / N], a = on(p, EDGE).at, b = on(q, EDGE).at, c = on(q, 3.8).at, d = on(p, 3.8).at; wet.quad(a, d, c, b, STONE, { normal: [0, 1, 0], uv: [[p, -EDGE], [p, -3.8], [q, -3.8], [q, -EDGE]] }); } }
 /** from the paving's edge to the foot of the cliff, a hand higher than the road, with a kerb */
 export function verge(wet: Shape, s: Shape): void {
   const N = Math.ceil(LONG / 4), rim: V3[] = [];

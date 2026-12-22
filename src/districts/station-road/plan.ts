@@ -23,7 +23,7 @@ export const HOUSES: readonly { id: string; left: readonly [number, number]; rig
 /** the bare side of h2052 beside the shops of h1692: its middle and which way it looks (degrees) */
 export const BARE = { x: 199.35, z: 37.81, turn: -139.1 } as const;
 export const PLAN: StreetPlan = {
-  id: 'station-road-1', seed: 88899, way: [
+  id: 'station-road-1', seed: 88899, /* (the paving is things.ts's: the kit's would go on past the railing, over the drop) */ bare: true, way: [
   { at: [195.33, Y, 58.04], free: 7.4 },
   { at: [192.66, Y, 49], free: 7.4 },
   { at: [189.64, Y, 40.08], free: 7.4 },

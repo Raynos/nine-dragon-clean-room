@@ -1,9 +1,10 @@
 // Station Road (D24): its street has no fault, lorries can pass, and the railing keeps its gaps.
 import { expect, test } from 'vitest';
 import { card } from '../../src/districts/station-road/card';
-import { GAPS, PIECES } from '../../src/districts/station-road/edge';
+import { GAPS, PIECES, solids as edges } from '../../src/districts/station-road/edge';
 import { PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
-import { HALL, inHall, RING } from '../../src/districts/station-road/hall';
+import { HALL, hall, inHall, RING } from '../../src/districts/station-road/hall';
+import { Shape } from '../../src/look/parts/shape';
 import { people } from '../../src/districts/station-road/people';
 import { bays } from '../../src/districts/station-road/station';
 import { LAMPS, LONG, LORRIES, on, stands } from '../../src/districts/station-road/things';
@@ -48,4 +49,13 @@ test('the gangs stand on free ground in their own camps, away from the hall, and
     } }
   }
   for (const j of zone.jobs) expect(zone.camps.some((c) => j.counts({ den: c.id } as never)), j.name).toBe(true);
+});
+test("the slot of the hall's stair: solid steps from the road to its floor, a solid rail round three sides, and open where one goes down", () => {
+  const { x0, x1, end, z0, z1, top } = HALL.stair, mid = (z0 + z1) / 2, treads = hall(new Shape()), rails = edges();
+  const holds = (all: readonly { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }[], p: { x: number; z: number }, grown = 0) => all.filter((q) => { const t = 2 * Math.atan2(q.rot?.y ?? 0, q.rot?.w ?? 1), dx = p.x - q.x, dz = p.z - q.z; return Math.abs(dx * Math.cos(t) - dz * Math.sin(t)) <= q.hx + grown && Math.abs(dx * Math.sin(t) + dz * Math.cos(t)) <= q.hz + grown; });
+  let was = 0; for (let x = x0 + .1; x < x1 + .1; x += (x1 - x0) / 38) for (const z of [z0 + .1, mid, z1 - .1]) { const on = holds(treads, inHall(x, 0, z)); expect(on.length, `a step at ${x.toFixed(2)}`).toBeGreaterThan(0); const y = Math.max(...on.map((q) => q.y + q.hy)) - HALL.at[1]; expect(y - was).toBeLessThan(.2); expect(y).toBeGreaterThan(was - .01); was = y; }
+  expect(Math.abs(HALL.at[1] + was - (Y + .1)), 'the last step is level with the verge').toBeLessThan(.06);
+  const railed = (x: number, z: number): boolean => holds(rails, inHall(x, 0, z), .03).some((q) => q.y - q.hy < HALL.at[1] + top + .1 && q.y + q.hy > HALL.at[1] + top + 1);
+  for (let x = end; x < x1 - .25; x += .1) for (const z of [z0 - .14, z1 + .14]) expect(railed(x, z), `the long side at ${x.toFixed(2)}`).toBe(true); for (let z = z0; z <= z1; z += .1) expect(railed(end - .14, z), 'behind the landing').toBe(true);
+  for (let z = z0 + .15; z < z1 - .1; z += .1) expect(railed(x1 + .1, z), 'the way in').toBe(false);
 });
