@@ -169,6 +169,8 @@ export class Animator {
   private stunT = 0; private downT = 9; private downUp = Infinity; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
+  /** the clip whose beginning is how he stands (state.ts, `stance`), and how much of it he does */
+  private restsAs: Blow | null = null; private wRests = 0;
   /** the blow he is in, or is coming out of: its phase, how long since it was let go (s), and how fast its phase then runs on */
   /** `pace`: phases a second, as the fight last ran it */
   private blow: { clip: Blow; name: string; u: number; out: number; pace: number; /** how far forward his hips were last shown (m) */ ahead: number } | null = null;
@@ -560,6 +562,11 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wCarry);
     }
     if (m === 'glide') this.swordInHand = false;
+    // (how he stands lies under a blow the whole time, so that the blow comes back to it and not to how anybody stands)
+    const rests = st.stance && m === 'move' && !act ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
+    if (rests) this.restsAs = rests;
+    this.wRests = damp(this.wRests, rests ? 1 : 0, 12, dt);
+    if (this.restsAs && this.wRests > 0.01 && m === 'move') { const q = this.tmp.copy(p); poseBlow(this.restsAs, 0, q, S, true); p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); }
     if (this.blow) {
       const b = this.blow, w = b.out ? 1 - ss(0, speed > 0.3 ? BLEND.run : BLEND.out, b.out) : 1, q = this.tmp.copy(p);
       poseBlow(b.clip, b.u, q, S);
