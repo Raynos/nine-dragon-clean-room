@@ -4,7 +4,7 @@ go
 
 ## What works
 
-You can climb, fall, fight and talk, all in plain grey. Nothing looks like the city yet.
+You can climb, fall, fight and talk in plain grey. One street has its real look.
 
 ## Open this
 
@@ -16,8 +16,8 @@ Zhen's duel, the whole city in grey, then mission 1.
 
 ## What went wrong
 
-The city is not proven to stand: the tester can still be fooled. The New Tower no longer breaks
-the Drum. The old game runs at half speed on a slow laptop.
+Much of the city falls in the repaired tester. The start hall stands. The great stairs have no
+steps yet.
 
 ## Notes from you
 
