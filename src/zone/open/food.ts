@@ -10,6 +10,7 @@ import { M } from '../../metrics';
 import { shot } from '../../one/standing';
 import type { Part, Zone } from '../open';
 import { buffs, lucky, mealOf, stall } from '../shops/food';
+import { HEAD, NOODLE_MAN } from '../shops/noodle-man';
 import { counter, faces, ours, plain, type Counter, type Keeper } from '../shops/stand';
 
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
@@ -32,8 +33,8 @@ function tray(): THREE.Group {
   bowl.name = 'bowl'; bowl.position.set(-0.03, 0.016, 0.06); bowl.scale.setScalar(1.1); g.add(bowl); return g;
 }
 
-const COOK: Keeper = { id: 'cook', name: 'Food stall', word: 'Eat', head: 'cook', reach: 2.9, tray, role: { seed: 1327, params: { height: 1.7, build: 0.95, muscle: 0.3, sex: 0, age: 54, skin: 0.36 }, outfit: plain([0.52, 0.5, 0.46], { apron: { col: [0.42, 0.4, 0.35], edge: [0.3, 0.05, 0.04] }, towel: { col: [0.6, 0.57, 0.5], stripe: [0.4, 0.06, 0.05] } }) } };
-const NOODLES: Keeper = { id: 'noodles', name: 'Noodles', word: 'Eat', head: 'carrier', reach: 2.9, role: { seed: 1379, params: { height: 1.64, build: -0.1, muscle: 0.1, sex: 1, age: 30, skin: 0.4 }, outfit: plain([0.2, 0.09, 0.06], { apron: { col: [0.4, 0.38, 0.33], edge: [0.2, 0.05, 0.04] } }) } };
+const COOK: Keeper = { id: 'cook', name: 'Food stall', word: 'Eat', head: HEAD, reach: 2.9, tray, role: NOODLE_MAN };
+const NOODLES: Keeper = { ...COOK, id: 'noodles', name: 'Noodles', tray: undefined };
 const TEA: Keeper = { id: 'tea', name: 'Tea', word: 'Eat', head: 'fishmonger', reach: 2.9, role: { seed: 1373, params: { height: 1.58, build: 0.45, muscle: 0.1, sex: 1, age: 62, skin: 0.4 }, outfit: plain([0.06, 0.13, 0.13], { apron: { col: [0.36, 0.33, 0.27], edge: [0.05, 0.16, 0.15] } }) } };
 /** whose stomach it is: one of these parts looks after it, however many places of the city have a stall (each begins its own) */
 const FED = new WeakSet<object>();
@@ -44,10 +45,11 @@ const STALLS: readonly Stall[] = [
   { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], ours: TEA },
 ];
 /** Where the lens may stand while he eats: so far to his left (or, below nought, to his right) and behind him (m). The first is the one we like: nothing
- *  hangs before the cook, and the bowl shows. The others are for a counter in a corner, where a wall would fill half the picture */
-const EYES = [[1.9, 0.9], [1.45, 1.55], [-1.9, 0.9], [-1.45, 1.55]] as const;
+ *  hangs before the cook, and the bowl shows. The others are for a counter in a corner, where a wall would fill half the picture:
+ *  the last two look back at him over the counter, with the street behind him */
+const EYES = [[1.9, 0.9], [1.45, 1.55], [-1.9, 0.9], [-1.45, 1.55], [1.5, -1.4], [-1.5, -1.4]] as const;
 /** over the breadth of its picture (radians): how far it sees at the least and at the most (m) */
-const SEES = { near: 2, far: 14, turns: [-0.5, -0.25, 0, 0.25, 0.5] } as const;
+const SEES = { near: 2.2, far: 14, turns: [-0.5, -0.25, 0, 0.25, 0.5] } as const;
 type Cast = (from: Vec, dir: Vec, max: number) => number | null;
 /** which of these eyes: the first that has a free view, or else the one that sees most. Never one behind a wall, if there is another */
 export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): number {
