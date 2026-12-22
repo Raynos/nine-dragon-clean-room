@@ -17,6 +17,10 @@ RUNS={
  'zero':      'zero*,ridge*,station*',
  'cable':     'cable*',
  'stairs':    'rise*'}
+def said(f):
+    """a zero in the storm counts only if no foot lifts, none sinks deep, and core.py came to an end"""
+    if not f: return ''
+    return f"  feet that lift in a gust: {len(f['up'])} {f['up'][:4]}, deepest {f['deep'][0]*1000:.0f} mm at {f['deep'][1]}"+(f", NO ANSWER in {f['noend']} of {f['gusts']} gusts with lifting feet, so a zero is open" if f['noend'] else '')+' '
 def hit(g,names): return any(g==n or g.startswith(n+'.') or (n.endswith('*') and g.startswith(n[:-1])) for n in names.split(','))      # the same rule as teststand.pick
 def cover(pieces):
     c=collections.Counter(q['g'] for q in pieces); top=collections.defaultdict(lambda:[0,set(),0])
@@ -49,6 +53,6 @@ if __name__=='__main__':
             for w in ((1.,1.2,1.5,2.) if what=='margin' else (float(opt.get('wind',1)),)):
                 r=go(n,w)
                 if r is None: break
-                f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}{" EMPTY" if os.environ.get("EMPTY")=="1" else ""}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}  core.py {r.get("tester") or "NOT USED, quick look"}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}{"  LEANING LOAD DROPPED" if r.get("lean")=="DROPPED" else ""}  {list(dict.fromkeys(f))[:7]}',flush=True)
+                f=[x.split('.arch')[0] for x in r['fallen']]; print(f'{n:10} wind x{w}{" EMPTY" if os.environ.get("EMPTY")=="1" else ""}  fell {r["fell"]} of {r["of"]}  input errors {r["errors"]}  core.py {r.get("tester") or "NOT USED, quick look"}{said(r.get("feet"))}{"" if r["fell"] or os.environ.get("FINE") else "  BIG BLOCKS ONLY, NOT PROVED"}{"  LEANING LOAD DROPPED" if r.get("lean")=="DROPPED" else ""}  {list(dict.fromkeys(f))[:7]}',flush=True)
                 if what=='margin' and r['fell']: break
         os.chdir(HERE)

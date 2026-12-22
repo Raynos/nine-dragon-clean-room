@@ -53,6 +53,21 @@ for q in PC:
     if len(i)==4 and i[-1]=='street' and i[0] not in TOW: LV.setdefault(i[0],set()).add((int(i[2]),round(q['c'][1]+.4,2)))
     if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+q['size'][1]/2,2)))
 LV={k:[y for _,y in sorted(v)] for k,v in LV.items()}
+class Watched(core.Run):
+    """core.py's own run, only looked at. In a gust it takes feet that lift off the ground and works the building out again, 14 times at most, and then goes on without saying that it found no end. This changes nothing in it. It notes for each gust of the last round which feet were off the ground, how deep the others were pressed, and whether it came to an end"""
+    def gusts(self): self.saw=[]; self.tries=0; return super().gusts()
+    def _stiff(self,jn,on,hinge):
+        if hasattr(self,'saw'): self.tries+=1; self.last_on=(getattr(self,'now_on',None),np.array(on)) if self.tries%2 else self.last_on; self.now_on=np.array(on)
+        return super()._stiff(jn,on,hinge)
+    def _push_over(self,Q,jn,*a):
+        if hasattr(self,'saw') and self.tries:
+            c=self.c; f=c.basal[jn]; off=f&(np.abs(Q).max(1)==0)&self.on[jn]; k=np.maximum(c.k[jn,0],1e-6); down=np.where(f&c.earth[jn]&~off,np.maximum(Q[:,0],0)/k,0.); m=int(down.argmax()) if len(down) else 0
+            self.saw.append(dict(off=sorted({c.pieces[c.pc[b]]['id'] for b in c.jb[jn[off]]}),down=float(down[m]) if len(down) else 0.,at=c.pieces[c.pc[c.jb[jn[m]]]]['id'] if len(down) else '',end=self.tries//2<14)); self.tries=0
+        return super()._push_over(Q,jn,*a)
+def feet(r):
+    """for the line beside each number: feet that lift in a gust, how deep the deepest foot goes, gusts without an end"""
+    w=getattr(r,'saw',[]); c=r.c; f=np.flatnonzero(c.basal&c.earth&r.on); N=np.einsum('mc,cj->mj',r.mix,r.Q[:,f,0]) if len(f) else np.zeros((1,1)); d=(np.maximum(N,0)/np.maximum(c.k[f,0],1e-6)).max(0) if len(f) else np.zeros(1); m=int(d.argmax())
+    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],deep=deep,noend=sum(not e['end'] for e in w),gusts=len(w))
 RING=re.compile(r'(lantern|gauge|well|drum)\.\d+\.\d+(\.low\d+)?|u\.new\.(sill\d+|\d+\.\d+)')      # the pieces of the round walls
 def heard(sel,out):
     """a word in the drawing must change something in the test. The weight of a truss once was dropped here without a sound, and a bridge was said to stand on a concrete deck that nobody had weighed"""
@@ -72,7 +87,7 @@ def export(sel,name,wind=1.):
     def box(r,k,c,s,yaw,**k2): out.append(dict(r,kind=k,mid=[float(v) for v in c],size=[float(v) for v in s],yaw=yaw,**k2))
     for q in sel:
         L,H,D=q['size']; x,y,z=q['c']; k=q['kind']; bot=y-H/2; g=q['g']; r=dict(id=q['id'],group=g); a=math.radians(q['yaw']); tx,tz=math.cos(a),-math.sin(a); ar=q.get('arch'); rock='rock' in q['on']; i=SP(q['id'])
-        if RING.fullmatch(q['id']): X_,Z_=TOWER['drum' if q['id'][0]=='u' else g][:2]; rm=math.hypot(x-X_,z-Z_); L*=rm/(rm+D/2)/1.002; q=dict(q,size=(L,H,D))      # a piece of a ring is drawn as long as its OUTER edge, so that no gap shows. Tested so, neighbours share a wedge at every corner and the ring has too much area and weight: 5% in a 4 m wall, 30% in the New Tower, 21 m deep. The test gets the length at the middle of the wall, which gives the true ring
+        if RING.fullmatch(q['id']) and not(os.environ.get('OUTER')=='1' and q['id'][0]=='u'): X_,Z_=TOWER['drum' if q['id'][0]=='u' else g][:2]; rm=math.hypot(x-X_,z-Z_); L*=rm/(rm+D/2)/1.002; q=dict(q,size=(L,H,D))      # a piece of a ring is drawn as long as its OUTER edge, so that no gap shows. Tested so, neighbours share a wedge at every corner and the ring has too much area and weight: 5% in a 4 m wall, 30% in the New Tower, 21 m deep. The test gets the length at the middle of the wall, which gives the true ring. OUTER=1 gives the New Tower its old length again, only to compare
         for n_,(m_,s_,w_) in enumerate(q.get('bolts') or ()): out.append(dict(id=f"bolt.{q['id']}{'#%d'%n_ if n_ else ''}",kind='ground',mat='rock',mid=list(m_),size=list(s_),yaw=w_)); J.append(dict(a=q['id'],b=out[-1]['id'],type='anchor'))
         if q.get('rawj') is not None: out+=[dict(r,**w) for w in q['raw']]; J+=[dict(j) for j in q['rawj']]; continue
         if q.get('tm'): r['mat']=q['tm']
@@ -392,7 +407,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
         for p in d['pieces']: p['live']=0.
     t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
-    else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
+    else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=Watched(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
     if os.environ.get('LOOK')=='1': print('   FIRST LOADS ONLY, for a readout (lines.py). No verdict'); return None
     if getattr(r,'stopped',False) or (tester and any('NOT FINISHED' in str(e) for e in err)): raise SystemExit(f'NOT FINISHED: {name or names} was cut off at its round limit. No verdict, and no count')
     if not tester: s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
@@ -414,7 +429,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
         print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
     hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone,lean=lean,empty=empty,tester=None if tester else tester_is())
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone,lean=lean,empty=empty,feet=None if tester else feet(r),tester=None if tester else tester_is())
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])

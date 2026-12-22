@@ -392,13 +392,20 @@ in the houses stay in, until each house says how many it holds (`live`).
 **The five round towers are being run again**, so their lines above are old. The tester counted
 too much joint where walls meet at a corner (mended in 3168421b), and the drawing gave each piece
 of a ring the length of its outer edge, so the ring had 4 to 8% too much area and weight, and the
-New Tower, 21 m deep, 31%. The test now gets the length at the middle of the wall.
+New Tower, 21 m deep, 31%. The test now gets the length at the middle of the wall. Every number
+now also says how many feet lift in a gust, how deep the deepest one goes, and whether the tester
+came to an end there. **A zero with lifting feet is open**, not proved. First numbers, 3168421b:
+
+| Tower      | Blocks | Falls     | Hardest | Feet that lift  |
+|------------|-------:|----------:|--------:|----------------:|
+| Main tower |  5,505 |         0 |     81% | 18, so it's open|
+| Gauge      |  7,437 | **4,393** |         | not looked at   |
 
 An earlier 0 for the Drum is withdrawn. It was put down to a concrete deck on S -80 that no run
 had ever weighed: the test dropped the weight of every steel span. Now a run stops if a weight, a
 material or a cut in the drawing changes nothing in the test.
 
-The Gauge is not proved. Six hundred of its pieces are over 100%: joints between inside and
+The Gauge falls. In the older tester it was 69, with too much joint counted. Six hundred of its pieces are over 100%: joints between inside and
 outside walls that tear and hand their load on. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
 holds like a clamp any more (the run refuses that), and the leaning load was counted in every
 last round.

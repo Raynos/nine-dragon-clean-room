@@ -357,10 +357,10 @@ def hollow_build(T):
     for k,i in enumerate(T['bare']):                    # lifts up a bare bay
         a=2*math.pi*(i+.5)/n; r=rc-lg-1.4; ty=min(rim(i),TL[-2]+8) ; by=T['TL'][T['first']]; 
         for q in (-1.6,1.6): x_,z_=x0+r*math.cos(a)-q*math.sin(a),z0+r*math.sin(a)+q*math.cos(a); dress((x_,(ty+by)/2,z_),(2.2,ty-by,2.2),math.degrees(-a),3,(.08,.08,.09),t=3,p=(2.2,1),dist=d_); dress((x_,by+(ty-by)*(.35 if q<0 else .7),z_),(1.9,3,1.9),math.degrees(-a),13,(1.,.8,.5),em=2.,dist=d_)
-def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6,big=()):
+def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6,big=(),deep=0.):
     """a steel lattice from a to b (x,z), its top at y"""
-    # it lies on a seat at each end, held at the far one and free to slide at the tower. Into a landing wall the corbel goes 1.8 m: that wall may stand askew to the bridge, and then 0.6 m holds one corner only (S -80, 109%)
-    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=1.8 if o.startswith('land.') else into,**(dict(dep=big[0],out=big[1]) if big else {})) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
+    # it lies on a seat at each end, held at the far one and free to slide at the tower. deep: how far the corbel goes into a landing wall. On the Drum 1.8 m: a wall there may stand askew to the bridge, and then 0.6 m holds one corner only (S -80, 109%)
+    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=deep if deep and o.startswith('land.') else into,**(dict(dep=big[0],out=big[1]) if big else {})) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
     for q in (-1,1):
         off=lambda u,h:(mx+tx*u-tz*q*(w/2-.3),y+h,mz+tz*u+tx*q*(w/2-.3))
         for h in (-.5,-dep+.4): DR.append((2,off(-L/2,h),off(L/2,h),.36,0,st,0,(),dd,None))
@@ -389,7 +389,7 @@ def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=(w/2+.1,3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
     span_keep(f'bridge {name}',A,e,w,y,9.)
     if flat and cov:      # a flat span can carry the same timber hall
-        r_=truss(name,A,e,y,w,2.8,on); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
+        r_=truss(name,A,e,y,w,2.8,on,deep=1.8 if T['name']=='drum' else 0.); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
         roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); return r_
     return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,(1.4 if L<14 else 2.8) if flat else 4.2,on,**(dict(big=(1.8,.8)) if L<14 else {}))      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
 SPANS=[]
