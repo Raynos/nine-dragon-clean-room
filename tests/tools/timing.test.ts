@@ -119,14 +119,15 @@ test('a quiet window stays first in line until it opens, and gives up when it is
   rmSync(work, { recursive: true });
 }, 60_000);
 
-test('a timing that never ends is ended, with what it started, and others go on', () => {
+test('a timing that never ends is ended, with what it started, and others go on', async () => {
   const work = mkdtempSync(join(tmpdir(), 'timing-'));
   execFileSync('git', ['init', '-q'], { cwd: work });
   const pid = join(work, 'pid');
   const slow = spawnSync(process.execPath, [TOOL, '--minutes', '0.05', '--', '/bin/sh', '-c', `sleep 600 & echo $! > '${pid}'; wait`], { cwd: work, encoding: 'utf8' });
   expect(slow.status).not.toBe(0);
   expect(slow.stderr).toContain('Ended after 0.05 minutes');
-  expect(spawnSync('ps', ['-p', readFileSync(pid, 'utf8').trim()]).status).toBe(1);
+  // (the system lists a program that was just ended for a moment more)
+  await expect.poll(() => spawnSync('ps', ['-p', readFileSync(pid, 'utf8').trim()]).status, { timeout: 2000 }).toBe(1);
   expect(execFileSync(process.execPath, [TOOL, '--', process.execPath, '-e', 'console.log(7)'], { cwd: work, encoding: 'utf8' })).toContain('7');
   rmSync(work, { recursive: true });
 });
