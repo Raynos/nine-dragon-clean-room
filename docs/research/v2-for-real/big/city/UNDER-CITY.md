@@ -488,14 +488,19 @@ sideways into the falling water. People will take it for a washing place.
 touch, and humming. The player can't open it. People beat on it, and it is
 opened from the inside.
 
-**The way out (end of M12).** From the hall a tunnel climbs 60 m to a ledge
-behind the fall. The player walks through the thin edge of the water, onto the
-two worn steps they passed in M11, and out through a section of the bars that
-turns out to be a door. Its bolt was always on the inside. They look up and see
-the fall they have known since level 1. It was the front door.
+**The way out (start of M13).** Wide steps lead up from the supper hall to the
+front door, behind the fall. The player walks out through the falling water and
+climbs 54 m of wet rock beside it, with two ledges to rest on. At the top, one
+section of the bars turns out to be a door. Its bolt was always on the inside.
+It is the fall they have known since level 1. It was the front door.
 
-**After that** the barred door stays open. It is the quick way in, and it is how
-nine thousand people can walk out in the ending.
+**Two doors keep the secret until then.** The warm wall opens from the inside in
+M12. The front door stays shut until M13, and from outside it looks like a
+rusted sluice. Its threshold is at -237.1: a brim-full river stands at -237.6.
+
+**After that** all of them stay open. The barred door is the quick way in for
+somebody with a hook. Nine thousand people can walk out in the ending through
+the warm wall, along the quay and up the stair from the gate.
 
 ## Thirteen districts, each a word a child could draw
 
