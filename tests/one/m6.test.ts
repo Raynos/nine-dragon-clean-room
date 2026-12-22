@@ -22,7 +22,7 @@ import { mission } from '../../src/one/m6';
 import { M6 } from '../../src/one/m6/beats';
 import { dress, LAMPS } from '../../src/one/m6/dress';
 import { Fall, POCKET, Tally } from '../../src/one/m6/fall';
-import { BLOCK, CLIMB, HOIST, POLE, RUBBLE, street } from '../../src/one/m6/ground';
+import { BLOCK, CLIMB, HOIST, HOLE, POLE, RUBBLE, street } from '../../src/one/m6/ground';
 import { CART, Roof, ROOF } from '../../src/one/m6/roof';
 import { Run } from '../../src/one/run';
 import { City, Visit } from '../../src/zone/visit';
@@ -132,6 +132,8 @@ describe('One More Cut', () => {
   it('counts both ways to the same number before the well', () => { const h = (part: string, tabled: boolean, open: boolean) => ({ part, tabled, jams: [{ open }] }) as never; for (const s of ['clear', 'blocked'] as const) { expect(Tally.goal(h('down', true, true), s)).toBe(582); expect(Tally.goal(h('quiet', true, true), s)).toBe(608); } });
   it('has nobody where the rubble lies when it is over', async () => {
     const { marks } = await street({ gone: 0, speed: 0, to: 0 }); for (const [who, { at }] of Object.entries(marks)) { expect(at.z, who).toBeGreaterThanOrEqual(RUBBLE.out); expect(at.x, who).toBeGreaterThan(-BLOCK.side - RUBBLE.low); } expect(flat(marks.start.at, marks.zhen.at)).toBeGreaterThan(9.5);
+    // (and nobody stands on what broke, or walks over it: slabs 2 and 4 of the terrace and its kerb end at 11 m)
+    for (const { at } of Object.values(marks)) expect(at.z).toBeGreaterThan(HOLE.z1 + 1);
   });
   it('has every floor, wall and load of the falling house in a finished surface, and not too much of it', () => {
     const { movers: all, sheets } = dress(); expect(new Set(sheets.map((q) => q.pattern)).size, 'another paper on every floor').toBe(6); let n = 0; for (const m of all) { expect(m.shape.triangles).toBeGreaterThan(0); n += m.shape.triangles; } console.log(all.length, 'movers', n, 'triangles'); expect(n).toBeLessThan(400_000);
