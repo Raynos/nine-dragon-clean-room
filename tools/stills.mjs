@@ -133,6 +133,8 @@ async function browser(n = 0) {
 
 /** whose wish it is: the helper's folder, as the picture's path names it */
 export const whose = (w) => { const path = w.steps.find(([what]) => what === 'shot')?.[1] ?? ''; return /scratchpad\/([^/]+)\//.exec(path)?.[1] ?? dirname(path); };
+/** does it go before all others? Its folder or a piece of its page's address stands in `first.json` beside the wishes: only on the lead's word */
+export const ahead = (w, names) => (names ?? []).some((name) => whose(w) === name || w.page.includes(name));
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */
 const holds = () => { const is = read(join(temp, 'nine-dragon-room/holds.txt')); return is && Date.now() / 1000 - is[0] < 30 ? is[1][String(process.pid)]?.[0] ?? 0 : 0; };
 
@@ -146,7 +148,7 @@ async function take() {
       if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
-      const some = waiting().filter((w) => !busy.has(w.id)).sort((a, b) => (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
+      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id)).sort((a, b) => ahead(b, names) - ahead(a, names) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;

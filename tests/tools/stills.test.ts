@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, answered, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -38,4 +38,8 @@ test('waits for a slow server before it opens the page, but not for ever', async
 test('knows whose wish it is by the folder the picture goes to', () => {
   expect(whose(wish('a', 'page=/one/', 'shot=/private/tmp/x/scratchpad/mission-3/st/a.png'))).toBe('mission-3');
   expect(whose(wish('b', 'page=/one/', 'shot=/t/else/b.png'))).toBe('/t/else');
+});
+test('puts a wish before all others only if the lead named its folder or its page', () => {
+  const red = wish('a', 'page=http://127.0.0.1:47519/__film/', 'shot=/private/tmp/x/scratchpad/red/a.png');
+  expect([ahead(red, null), ahead(red, ['shops']), ahead(red, ['red']), ahead(red, [':47519/'])]).toEqual([false, false, true, true]);
 });
