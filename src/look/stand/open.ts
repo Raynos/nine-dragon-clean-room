@@ -76,7 +76,7 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   if (day) { const t = dark.tone; t.exposure.value *= 1.044; if (t.glow) { t.glow.value *= .75; t.glowFrom.value = 6; } t.contrast.value *= .638; t.saturation.value *= 1.22; t.corners.value *= .35; (t.shadow.value as THREE.Vector3).set(.92, 1, 1.19); (t.light.value as THREE.Vector3).set(1.02, .995, 1.02); }
   air?.dress(dark);
   // (house behind house across the drop: each paler than the one before it)
-  if (day && air?.haze) (air.haze.clear.value as THREE.Vector2).set(38, 150);
+  if (day && air?.haze) (air.haze.clear.value as THREE.Vector2).set(66, 190);
   // one hard sun: its edge on the ground is a hand wide
   if (day && air && !phone) { air.hours.sun.shadow.mapSize.setScalar(4096); air.hours.sun.shadow.radius = 1; }
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
