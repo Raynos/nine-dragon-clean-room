@@ -26,5 +26,5 @@ export class Reflection {
   }
   /** `here`: she herself is seen, as everybody is. Else only this is, and only in the mirror */
   shows(here: boolean, only: (o: THREE.Object3D) => void): void { for (const { m, coat } of this.own) { coat.visible = !here; if (here) { m.layers.set(0); m.castShadow = true; } else { m.layers.disableAll(); m.castShadow = false; only(coat); } } }
-  stop(): void { for (const { m, coat } of this.own) { m.remove(coat); (coat.material as THREE.Material).dispose(); } }
+  stop(): void { for (const { m, coat } of this.own) { m.layers.set(0); m.castShadow = true; m.remove(coat); (coat.material as THREE.Material).dispose(); } }
 }

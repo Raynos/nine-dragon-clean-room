@@ -23,6 +23,7 @@ import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { FoeBody } from '../../yard/bodies';
 import { float, length, mix, positionWorld, smoothstep, uniform, vec3 } from '../../look/tsl';
+import { headed } from '../standing';
 import { Cast } from './cast';
 import { drips } from './drips';
 import { RAIN as HER } from './folk';
@@ -151,6 +152,8 @@ export const rain: Beat = (c) => {
   const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
   // (above the water there is nothing of her, and in it a light shape with the sign's red on its side. Where there is no mirror, she is seen a little)
   const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group, HALL.sign); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
+  // (her finished head brings meshes of its own, and those have to be in the water too, and not above it)
+  if (typeof document !== 'undefined') void headed(body.body, 'madam-rain', true).then(() => { coat?.stop(); coat = null; shown = null; });
   game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); v.set(foe.pos.x, foe.pos.z, stir); } });
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {

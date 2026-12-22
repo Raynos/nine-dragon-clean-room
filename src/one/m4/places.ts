@@ -11,10 +11,12 @@ import { sign } from '../m3/signs';
 import { NAME, front } from '../m3/stair';
 import { COLD, GOLD, TEAL, WARM, lantern, neonSign, rail, window as pane } from '../../look/parts/parts';
 import { turn } from '../../core/physics';
+import { streetLook } from '../../look/street/look';
 import { Set4 } from './build';
 import { drum } from './drum';
 import { P, type Paint, type RGB } from './paints';
 import { LIFT, prints } from './prints';
+import { BACK, BRIDGES, DEEP, LANE, STREET as PLAN, WARD } from './ward';
 
 const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const mark = (x: number, y: number, z: number, facing = 0): Mark => ({ at: V(x, y, z), facing });
@@ -22,12 +24,10 @@ const parts = (s: Set4, more: Omit<PlaceParts, 'ground' | 'solids' | 'lamps' | '
 
 // ---------------------------------------------------------------- the roof, three bridges, the ward
 export const ROOF = 30, HALF = 14;
-/** the three footbridges: how high, and where along the way (m) */
-export const BRIDGES = [{ y: 22.5, z: 34 }, { y: 15, z: 68 }, { y: 7.5, z: 102 }] as const, DEEP = 3.4;
 /** the covered stair into the hall */
 export const STAIR = { z: 134, n: 14, rise: 0.17, run: 0.42, half: 2.6, top: 14 * 0.17, end: 134 + 14 * 0.42 } as const;
 export const roofs: BuildPlace = async () => {
-  const s = new Set4(), { shape } = s, r = dice(44), coats: readonly Paint[] = [P.plaster, P.pink, P.teal, P.cast];
+  const s = new Set4(), { shape } = s, r = dice(44), street = streetLook(PLAN), far = HALF + 13;
   // the theatre, and its roof with the table
   s.box(-HALF, HALF, 0, ROOF - 0.4, -24, 0, P.plaster); s.floor(-HALF, HALF, ROOF, -24, 0, P.paving, 0.4);
   for (const [a, b, c, d] of [[-HALF, HALF, -24, -23.7], [-HALF, -HALF + 0.3, -24, 0], [HALF - 0.3, HALF, -24, 0]]) s.box(a, b, ROOF, ROOF + 1, c, d, P.cast);
@@ -36,42 +36,42 @@ export const roofs: BuildPlace = async () => {
   s.box(6, 13, ROOF, ROOF + 3, -9, -3, P.teal); s.box(5.6, 13.2, ROOF + 3, ROOF + 3.15, -9.4, -2.6, P.roof);
   shape.at([5.82, ROOF, -6], -90, () => pane(shape, { at: [0, 1], wide: 1.4, tall: 1.2, lit: 0.9, room: 3, sill: true }));
   shape.lamp({ at: [5.6, ROOF + 1.5, -6], colour: WARM, power: 5, reach: 5, kind: 'room' });
-  // the street under it all, and the houses on both sides
-  s.floor(-HALF, HALF, 0, 0, 152, P.paving);
-  for (const side of [-1, 1]) for (let z = 0, i = 0; z < 146; z += 12, i++) {
-    const high = Math.min(24, 9 + 13 * r() + (z < 40 ? 6 : 0)), a = side * HALF, b = side * (HALF + 13), paint = coats[Math.floor(r() * 4)]; s.box(Math.min(a, b), Math.max(a, b), 0, high, z, z + 11.95, paint);
-    s.box(Math.min(a, b) - 0.25, Math.max(a, b) + 0.25, high, high + 0.18, z, z + 11.95, r() < 0.6 ? P.roof : P.tiles, { tone: 'floor' });
-    for (let y = 1.2; y < high - 2.4; y += 3) for (const w of [2.2, 6, 9.6]) if (r() < 0.8) shape.at([a - side * 0.17, y, z + w], side < 0 ? 90 : -90, () => pane(shape, { at: [0, 0], wide: 1.3, tall: 1.3, lit: r() < 0.25 ? 0.5 : 0.1, room: Math.floor(r() * 8), sill: true, cage: r() < 0.3 }));
-  }
-  // washing over the street: only to be seen
-  for (let z = 14; z < 128; z += 9) { const y = 5 + 14 * r() * (1 - z / 170); if (BRIDGES.some((b) => Math.abs(b.z - z) < 7)) continue; shape.tube([[-HALF, y, z], [0, y - 0.5, z], [HALF, y, z]], 0.012, P.black); for (let x = -11; x < 11; x += 1.5) if (r() < 0.6) { const c: Paint = { scan: 'plain', tint: [[0.42, 0.36, 0.28], [0.1, 0.18, 0.3], [0.4, 0.1, 0.08], [0.45, 0.4, 0.2]][Math.floor(r() * 4)] as unknown as RGB }, l = y - 0.5 * (1 - Math.abs(x) / HALF); shape.box([x, l - 1.1, z - 0.012], [x + 0.95, l, z + 0.012], c); } }
+  // the street under it all, and the houses on both sides: the kit's (ward.ts), and he stands on them where it draws them
+  s.box(-far, far, -0.6, 0, -0.5, 152, P.paving, { tone: 'floor', unseen: true }); s.light.push(...street.solids, { x: 0, y: -0.3, z: 75, hx: far, hy: 0.3, hz: 77 });
+  for (const q of street.solids) if (q.hx > 1.4 && q.hy > 3 && q.hz > 4.9) { const top = q.y + q.hy; s.box(q.x - q.hz, q.x + q.hz, -0.6, top, q.z - q.hx, q.z + q.hx, P.cast, { unseen: true, clear: true }); }
+  // (behind the houses stands the city, only to be seen: he stays on this side of it)
+  for (const [half, z0, z1] of [[HALF + 0.1, -24, 0.3], [LANE + BACK, 0.3, WARD.from], [WARD.half + BACK, WARD.from, 152]] as const) for (const side of [-1, 1]) s.box(Math.min(side * half, side * (half + 1.5)), Math.max(side * half, side * (half + 1.5)), -0.6, 60, z0, z1, P.plaster, { unseen: true, clear: true });
   // the bridges: open in the middle, so that he can land on them and run off the other side
   for (const { y, z } of BRIDGES) {
-    s.floor(-HALF, HALF, y, z - DEEP, z + DEEP, P.planks, 0.35); for (const x of [-9, 0, 9]) s.box(x - 0.2, x + 0.2, y - 0.8, y - 0.35, z - DEEP, z + DEEP, P.iron);
-    for (const e of [-DEEP + 0.08, DEEP - 0.08]) for (const [a, b] of [[-HALF, -6], [6, HALF]]) { rail(shape, [[a, y, z + e], [b, y, z + e]]); s.box(a, b, y, y + 1.05, z + e - 0.05, z + e + 0.05, P.iron, { unseen: true, clear: true }); }
+    s.floor(-LANE, LANE, y, z - DEEP, z + DEEP, P.planks, 0.35); for (const x of [-2.9, 0, 2.9]) s.box(x - 0.2, x + 0.2, y - 0.8, y - 0.35, z - DEEP, z + DEEP, P.iron);
+    for (const e of [-DEEP + 0.08, DEEP - 0.08]) for (const [a, b] of [[-LANE, -2.4], [2.4, LANE]]) { rail(shape, [[a, y, z + e], [b, y, z + e]]); s.box(a, b, y, y + 1.05, z + e - 0.05, z + e + 0.05, P.iron, { unseen: true, clear: true }); }
   }
   // the ward's end: the hall's front, and a covered stair in it
   const { half, end, top } = STAIR;
-  for (const [a, b] of [[-HALF, -half], [half, HALF]]) s.box(a, b, 0, 15, STAIR.z + 1, 151, P.plaster);
+  for (const [a, b] of [[-far, -half], [half, far]]) s.box(a, b, -0.6, 15, STAIR.z + 1, 151, P.plaster);
   s.box(-half, half, 5.2, 15, STAIR.z + 1, 151, P.plaster); s.box(-half - 0.6, half + 0.6, 4.9, 5.05, STAIR.z - 1.2, STAIR.z + 1, P.roof, { tone: 'pass' });
+  // (a stone ledge on both sides of its foot, for bags: without it whoever came along the wall stood in a corner beside the steps)
+  for (const side of [-1, 1]) s.box(Math.min(side * half, side * WARD.half), Math.max(side * half, side * WARD.half), -0.6, 0.9, STAIR.z, STAIR.z + 1, P.stone);
   s.stair(-half, half, 0, STAIR.z, 1, STAIR.n, STAIR.rise, STAIR.run, P.stone); s.floor(-half, half, top, end, 147, P.stone, 1); s.box(-half, half, top, 5.2, 146.6, 147, P.dark);
   shape.at([0, top, 146.58], 180, () => shape.box([-0.9, 0, 0], [0.9, 2.3, 0.04], P.black)); for (const z of [STAIR.z + 2, end + 2]) s.lamp([-half + 0.25, 4.3, z], WARM, 9, 8);
   // (where nobody can run out of it)
-  s.box(-HALF - 1, HALF + 1, 0, 40, 151, 152, P.plaster, { unseen: true }); for (const x of [-HALF - 14, HALF + 13]) s.box(x, x + 1, 0, 60, -24, 152, P.plaster, { unseen: true, clear: true });
+  s.box(-far, far, 0, 40, 151, 152, P.plaster, { unseen: true });
   // what people keep on the roof, clear of the way to its edge; and what the ward has carried out into its street: name, where, turn (degrees), half its floor and its height
   const roof = [['water-tank', -10.6, -4.6, 90, 0.6, 1.1, 1.5], ['water-tank', -10.6, -7.4, 90, 0.6, 1.1, 1.5], ['pigeon-house', -7.2, -9.4, 60, 0.7, 0.8, 1.1], ['aerial', -6.4, -2.4, 20, 0.2, 0.2, 1.7], ['aerial', -12.4, -15, 70, 0.2, 0.2, 1.7], ['sofa', -5.4, -14.2, 78, 0.5, 1.1, 0.8], ['bird-cages', 5, -9.9, 200, 0.4, 0.4, 1.6], ['cart', 5.4, -13.6, 40, 0.5, 0.5, 0.9], ['house-chest', 9.2, -10, 5, 0.4, 0.3, 0.6], ['wardrobe', 11.2, -9.5, 0, 0.55, 0.3, 1.6]] as const;
-  const ward = [['camp-bed', -12.6, 112, 90, 0.4, 1, 0.4], ['camp-bed', -12.6, 115, 84, 0.4, 1, 0.4], ['cabinet', -13.2, 118.4, 90, 0.35, 0.75, 1], ['square-table', -11.6, 122, 12, 0.6, 0.6, 0.8], ['house-chest', -13, 125.6, 80, 0.35, 0.45, 0.6], ['bunk-bed', 12.6, 113, 0, 0.55, 1.1, 1.9], ['cart', 11.8, 117.6, -60, 0.6, 0.5, 0.9], ['wardrobe', 13.3, 121, -90, 0.3, 0.6, 1.6], ['camp-bed', 12.4, 125, 96, 0.4, 1, 0.4], ['water-tank', 12.6, 129.4, 90, 0.6, 1.1, 1.5]] as const;
+  const wall = WARD.half, ward = [['camp-bed', 0.45 - wall, 108.5, 90, 0.4, 1, 0.4], ['camp-bed', 0.45 - wall, 111.2, 84, 0.4, 1, 0.4], ['cabinet', 0.45 - wall, 113.5, 90, 0.35, 0.75, 1], ['square-table', 0.65 - wall, 115.6, 5, 0.6, 0.6, 0.8], ['house-chest', 0.4 - wall, 117.5, 80, 0.35, 0.45, 0.6], ['bunk-bed', wall - 0.6, 108.2, 0, 0.55, 1.1, 1.9], ['cart', wall - 0.65, 110.7, -80, 0.6, 0.5, 0.9], ['wardrobe', wall - 0.35, 112.6, -90, 0.3, 0.6, 1.6], ['camp-bed', wall - 0.45, 114.8, 96, 0.4, 1, 0.4], ['water-tank', wall - 0.65, 117.6, 90, 0.6, 1.1, 1.5]] as const;
   for (const [list, y] of [[roof, ROOF], [ward, 0]] as const) for (const [, x, z, , hx, hz, h] of list) s.box(x - hx, x + hx, y, y + h, z - hz, z + hz, P.wood, { unseen: true, clear: true });
   // (washing on the roof: three lines from post to post)
   for (const z of [-2, -3.4, -4.8]) { for (const x of [-9.2, -4.8]) shape.tube([[x, ROOF, z], [x, ROOF + 2.1, z]], 0.03, P.iron); shape.tube([[-9.2, ROOF + 2.05, z], [-7, ROOF + 1.93, z], [-4.8, ROOF + 2.05, z]], 0.01, P.black); for (let x = -8.9; x < -5.6; x += 1.12) if (r() < 0.85) shape.box([x, ROOF + 0.95 + 0.25 * r(), z - 0.012], [x + 0.9, ROOF + 1.96, z + 0.012], { scan: 'plain', tint: [[0.5, 0.45, 0.38], [0.12, 0.22, 0.32], [0.42, 0.13, 0.1], [0.5, 0.42, 0.2]][Math.floor(r() * 4)] as unknown as RGB }); }
   const kept = [...await household((put) => { for (const [name, x, z, t] of roof) put(name, [x, ROOF, z], t); put('aerial', [9.6, ROOF + 3.15, -5], 35); put('newspapers', [-0.7, ROOF + 0.78, -13.2], 20); for (const [x, y, z, t] of [[-6.2, 0, -7.6, 40], [-5.5, 0, -8.3, 200], [-6.6, 0, -6.9, 120], [-13.85, 1, -6, 80], [-13.85, 1, -6.5, 100], [8, 3.15, -8.9, 190], [8.6, 3.15, -9, 170]] as const) put('pigeon', [x, ROOF + y, z], t); }),
-    ...await household((put) => { for (const [name, x, z, t] of ward) put(name, [x, 0, z], t); for (const [x, z, t] of [[-12.6, 111.6, 90], [-12.6, 115.3, 80], [12.4, 124.6, 90]] as const) put('quilt', [x, 0.42, z], t); for (const [x, z, t] of [[-10.7, 121.4, 30], [-11.4, 123, 100]] as const) put('wood-stool', [x, 0, z], t); })];
-  return parts(s, {
-    things: [...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
+    ...await household((put) => { for (const [name, x, z, t] of ward) put(name, [x, 0, z], t); for (const [x, z, t] of [[0.45 - wall, 108.1, 90], [0.45 - wall, 111.5, 80], [wall - 0.45, 114.4, 90]] as const) put('quilt', [x, 0.42, z], t); for (const [x, z, t] of [[0.4 - wall, 114.7, 30], [0.5 - wall, 116.5, 100]] as const) put('wood-stool', [x, 0, z], t); })];
+  // (by day only the shops' own lamps burn)
+  const plain = parts(s, {
+    things: [...street.things, ...kept, ...await prints([{ name: 'm4-ward', at: [0, 5.9, STAIR.z + 0.96], turn: 180, wide: 2.7, high: 0.89 }, { name: 'm4-letters', at: [-3.7, 1.75, STAIR.z + 0.96], turn: 180, wide: 0.6, high: 0.9 }, { name: 'm4-letter', at: [-half + 0.03, 2.2, STAIR.z + 2.4], turn: 90, wide: 0.2, high: 0.3 }])],
     lights: { clock: 14.5 },
     marks: { table: mark(0, ROOF, -14.4), start: mark(0, ROOF, -10), lamp: mark(4.4, ROOF, -6, PI / 2), edge: mark(0, ROOF, -1), ward: mark(0, 0, 118), stair: mark(0, 0, STAIR.z - 3), in: mark(0, top, 145), ...Object.fromEntries(BRIDGES.map((b, i) => [`bridge ${i + 1}`, mark(0, b.y, b.z)])) },
-    box: { min: V(-HALF, -1, 108), max: V(HALF, top + 1.5, 146.5) },
+    box: { min: V(-WARD.half, -1, 107), max: V(WARD.half, top + 1.5, 146.5) },
   });
+  return { ...plain, look: { ...street.look, shapes: { ...street.look.shapes, all: s.shape } }, lamps: [...s.shape.lamps, ...street.lamps.filter((l) => l.at[1] < 5)], lens: street.lens.map((b) => ({ ...b, tone: 'wall' as const })) };
 };
 
 // ---------------------------------------------------------------- the hall
