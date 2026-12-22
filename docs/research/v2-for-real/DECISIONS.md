@@ -290,3 +290,20 @@ document. Planning is still open: more will be added before the plan is locked.
   lists what changed.
 - **Large open-weight models** (voices, music, effects) run on the owner's second Mac, and the
   results are copied here. They are not downloaded again.
+
+## The story is locked (22 December, night)
+
+The owner let the lead fix the story once more and lock it. The second outside reader gave
+it 8.8, up from 8.4. The editor mended what they found, and an outside check then said
+"This can lock" (`story-v2/reviews/repairs.md`). What changed is in `story-v2/STORY-FIXES.md`
+under "Second pass".
+
+- **Locked:** the twenty missions, the bible, the foundations, the side stories, the bosses
+  and the names. Builders follow them as they stand.
+- **Still allowed:** a small mend where two scenes disagree, or where playing proves
+  something wrong. It keeps the meaning of the scene and is written down in
+  `STORY-FIXES.md`.
+- **Not without the owner:** the three endings, Kang's death, and anything under "What may
+  not change".
+- **Still to come:** a Chinese speaker for the names and signs, and people who play it.
+

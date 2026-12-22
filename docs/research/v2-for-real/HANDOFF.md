@@ -20,8 +20,8 @@ never be committed.
 
 **Lanes 2 and 3, the city and the story, are handed over (02:30)** to the planning lead,
 who has had four helpers on them since 22 December: skeleton, upper city, under city and
-missions. The build lead does not start those rows until the planning lead says here that
-they are finished.
+missions. The story, lane 3, is finished and locked. The city, lane 2, is not: the build
+lead does not start those rows until the planning lead says here that it is finished.
 
 ## Read in this order
 
@@ -52,13 +52,12 @@ they are finished.
 | What                  | Where                         | What is left        |
 |-----------------------|-------------------------------|---------------------|
 | City, lane 2          | `big/`                        | G1 to G9            |
-| Story, lane 3         | `story-v2/`                   | W1 to W5            |
 | Two test heads, lane 4| `plan/faces.md`, rows F2, F3  | L16b to L16d        |
 
 To tell what a lane has finished, read the "Done if" at the start of its proofs in the
 plan.
 
-Already drafted, but nobody else has read it: `story-v2/bosses-and-zone.md` holds T7's other
+Reviewed and locked with the story: `story-v2/bosses-and-zone.md` holds T7's other
 bosses, the seven masters, the rares and the events. `story-v2/NAMES.md` holds every name,
 sign and shout.
 
@@ -74,8 +73,8 @@ sign and shout.
   three blocks in ten fell.
 - **The city plans and the missions disagree** in about ten places. The table is near the
   end of the plan.
-- **The story's facts are settled** in `story-v2/FOUNDATIONS.md`, but the rewritten
-  missions have not been read against each other yet, or reviewed a second time.
+- **The story is locked** (DECISIONS, last section). Nobody has played it, so every running
+  time in it is a guess, and a Chinese speaker has not read the names and signs.
 - **The game is too slow for a plain laptop** by the sums. Nobody has timed one.
 - **Today's public game** is the older city and story. Leave it playable.
 
