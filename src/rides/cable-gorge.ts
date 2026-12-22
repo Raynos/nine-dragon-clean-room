@@ -16,7 +16,8 @@ import { dress } from './gorge-dress';
 import type { Plan } from './gorge-fronts';
 import { CANVAS, marketAbove, type Glow } from './gorge-market';
 import { behind, gorgeAir, houseColour, signGlow } from './gorge-paint';
-import { clothe, hedge, touch, type Piece, type Spot } from '../look/towers/clothe';
+import { roofs } from './gorge-roofs';
+import { clothe, hedge, loose as adrift, touch, type Piece, type Spot } from '../look/towers/clothe';
 import { towersOf, type Lamp, type Packed } from '../look/towers/mesh';
 import { BALCONIES, NEW_TOWERS } from '../look/towers/switch';
 import { hang, type Hung } from '../look/towers/hang';
@@ -44,12 +45,18 @@ function clear(b: Piece, way: readonly (readonly [number, number, number])[]): b
 function walkways(all: readonly Piece[], way: readonly (readonly [number, number, number])[], rng: Rng): Piece[] {
   const out: Piece[] = [], STEEL = [0.2, 0.13, 0.1] as const, WARM = [1, 0.56, 0.22] as const;
   for (const b of all) {
-    if (b.added || b.kind !== 0 || b.hy > 0.6) continue; const onX = b.hx > b.hz, long = Math.max(b.hx, b.hz), wide = Math.min(b.hx, b.hz); if (long < 5 || wide < 0.6 || wide > 3.2 || !way.some((p) => Math.hypot(p[0] - b.x, p[1] - b.y, p[2] - b.z) < 110 + long)) continue;
+    if (b.kind !== 0 || b.round || b.hy > 0.6) continue; const onX = b.hx > b.hz, long = Math.max(b.hx, b.hz), wide = Math.min(b.hx, b.hz); if (long < (b.added ? 9 : 5) || wide < 0.6 || wide > 3.2 || !way.some((p) => Math.hypot(p[0] - b.x, p[1] - b.y, p[2] - b.z) < 110 + long)) continue;
     const c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0), top = b.y + b.hy, put = (a: number, y: number, q: number, ha: number, hy: number, hq: number, hue: readonly [number, number, number], kind: Piece['kind']): void => { const u = onX ? a : q, w = onX ? q : a, p: Piece = { x: b.x + u * c - w * s, y, z: b.z + u * s + w * c, hx: onX ? ha : hq, hy, hz: onX ? hq : ha, yaw: b.yaw ?? 0, kind, hue, added: true }; if (clear(p, way)) out.push(p); };
     for (const e of [-1, 1]) { const q = e * (wide - 0.06), n = Math.max(1, Math.round(long / 2.5)); for (let i = 0; i < n; i++) { const a = ((i + 0.5) / n * 2 - 1) * long, h = long / n; put(a, top + 1, q, h, 0.035, 0.035, STEEL, 0); put(a, top + 0.5, q, h, 0.02, 0.02, STEEL, 0); put(a - h, top + 0.5, q, 0.035, 0.5, 0.035, STEEL, 0); if ((i + (e > 0 ? 1 : 0)) % 2 === 0) put(a, top + 0.93, q - e * 0.06, Math.min(1, h * 0.6), 0.035, 0.035, WARM, 7); if (i % 2 === 0 && rng.next() < 0.7) put(a, b.y - b.hy - 0.08, q * 0.3, Math.min(1, h * 0.6), 0.04, 0.05, WARM, 7); } }
     for (const q of [-0.55, 0.5]) put(0, b.y - b.hy - 0.13, q * wide, long * 0.98, 0.1, 0.1, STEEL, 0);
   }
   return out;
+}
+/** Posts that hang from a long narrow floor and end in the air: the drawing has lost what they stood on, and they looked like teeth */
+function stumps(all: readonly Piece[]): Set<Piece> {
+  const ways = all.filter((b) => b.kind === 0 && !b.round && b.hy < 0.6 && Math.max(b.hx, b.hz) > 5 && Math.min(b.hx, b.hz) > 0.6 && Math.min(b.hx, b.hz) < 3.2), gone = new Set<Piece>();
+  for (const p of all) { if (!p.added || p.round || Math.max(p.hx, p.hz) > 0.3 || p.hy < 0.4 || p.hy > 1.6) continue; const w = ways.find((b) => p.y + p.hy < b.y + b.hy + 0.1 && p.y + p.hy > b.y - b.hy - 0.4 && touch(p, b, 0.3)); if (w && !all.some((o) => o !== p && o !== w && Math.abs(o.y + o.hy - (p.y - p.hy)) < 1 && Math.max(o.hx, o.hz) > 0.35 && touch(p, o, 0.3))) gone.add(p); }
+  return gone;
 }
 /** Houses of the plan on which little is drawn, whole: the plan stacks a house from boxes of a few floors, and here they're one again, so that a front goes all the way up. Those that were plain are homes from now on */
 function bareHouses(all: readonly Piece[]): Piece[] {
@@ -57,7 +64,7 @@ function bareHouses(all: readonly Piece[]): Piece[] {
   for (const b of solid) { const id = [b.x, b.z, b.hx, b.hz, (b.yaw ?? 0) * 10].map((n) => Math.round(n * 2)).join(), l = stacks.get(id); if (l) l.push(b); else stacks.set(id, [b]); }
   for (const p of parts) { const id = Math.floor(p.x / W) * 4099 + Math.floor(p.z / W), l = near.get(id); if (l) l.push(p); else near.set(id, [p]); }
   // (a high wall that stands alone and thin is a house's front too)
-  for (const b of all) if (!b.added && b.kind === 0 && ((b.hy > 4.4 && Math.max(b.hx, b.hz) > 3.5 && Math.min(b.hx, b.hz) > 0.5) || (b.hy > 1.2 && Math.min(b.hx, b.hz) > 1.9))) b.kind = 1;
+  for (const b of all) if (!b.added && b.kind === 0 && ((b.hy > 4.4 && Math.max(b.hx, b.hz) > 1.7 && Math.min(b.hx, b.hz) > 0.44) || (b.hy > 1.2 && Math.min(b.hx, b.hz) > 1.9))) b.kind = 1;
   const out: Piece[] = [];
   for (const l of stacks.values()) {
     l.sort((a, b) => a.y - b.y); let from = 0; for (let i = 1; i <= l.length; i++) {
@@ -66,6 +73,18 @@ function bareHouses(all: readonly Piece[]): Piece[] {
       for (let u = Math.floor((a.x - r) / W); u <= Math.floor((a.x + r) / W); u++) for (let w = Math.floor((a.z - r) / W); w <= Math.floor((a.z + r) / W); w++) for (const p of near.get(u * 4099 + w) ?? []) if (touch(p, house, 0.3)) n++;
       if (n > (a.hx + a.hz) * 4 * house.hy * 2 / 60) continue; for (const b of run) b.kind = 1; out.push(house);
     }
+  }
+  return out;
+}
+/** Great shafts of thin walls (lifts, stairs), each as the one house it looks like from outside: walls of the same turn and height that stand close together */
+function shafts(all: readonly Piece[]): Piece[] {
+  const thin = all.filter((b) => !b.added && !b.round && b.hy > 4.4 && Math.min(b.hx, b.hz) < 0.8 && Math.max(b.hx, b.hz) > 1.5 && Math.max(b.hx, b.hz) < 12), left = new Set(thin), out: Piece[] = [];
+  for (const first of thin) {
+    if (!left.delete(first)) continue; const own = [first]; for (let i = 0; i < own.length; i++) for (const b of left) if (Math.abs(b.y - first.y) < 1 && Math.abs(b.hy - first.hy) < 1 && Math.abs(Math.sin(2 * ((b.yaw ?? 0) - (first.yaw ?? 0)))) < 0.05 && touch(b, own[i], 4)) { left.delete(b); own.push(b); }
+    if (own.length < 4) continue; const c = Math.cos(first.yaw ?? 0), s = Math.sin(first.yaw ?? 0); let u0 = Infinity, u1 = -Infinity, w0 = Infinity, w1 = -Infinity;
+    for (const b of own) { const dx = b.x - first.x, dz = b.z - first.z, turned = Math.abs(Math.sin((b.yaw ?? 0) - (first.yaw ?? 0))) > 0.7, hu = turned ? b.hz : b.hx, hw = turned ? b.hx : b.hz, u = dx * c + dz * s, w = dz * c - dx * s; u0 = Math.min(u0, u - hu); u1 = Math.max(u1, u + hu); w0 = Math.min(w0, w - hw); w1 = Math.max(w1, w + hw); }
+    if (Math.min(u1 - u0, w1 - w0) < 3.5 || Math.max(u1 - u0, w1 - w0) > 40) continue; const u = (u0 + u1) / 2, w = (w0 + w1) / 2;
+    out.push({ x: first.x + u * c - w * s, y: first.y, z: first.z + u * s + w * c, hx: (u1 - u0) / 2, hy: first.hy, hz: (w1 - w0) / 2, yaw: first.yaw ?? 0, kind: 1, hue: first.hue });
   }
   return out;
 }
@@ -84,13 +103,16 @@ export function realCity(plan?: Plan, spots?: Spot[]): { blocks: Block[]; signs:
   blocks = blocks.filter((b) => !loose.has(b));
   blocks = blocks.concat(dress(blocks, real.line.map((l) => [l[1], l[2] + 3, l[3]] as const), undefined, undefined, plan && 'bare'));
   // (a sign stands along the line or across it, whichever is nearer to how it was drawn)
-  if (plan) { const own = plan; signs.length = 0; for (const s of own.signs) signs.push({ ...s, along: Math.abs(Math.cos(s.yaw)) > 0.7 });
+  if (plan) { const teeth = stumps(plan.blocks), own = { ...plan, blocks: plan.blocks.filter((b) => !teeth.has(b)) }; signs.length = 0; for (const s of own.signs) signs.push({ ...s, along: Math.abs(Math.cos(s.yaw)) > 0.7 });
     // the plan's great bare walls get homes, pipes and rooms as well, and a big sign where they look at the line
     const way = real.line.map((l) => [l[1], l[2] + 3, l[3]] as const), bare = bareHouses(own.blocks);
     const tall = own.blocks.filter((b) => !b.added && b.kind === 1 && b.hy >= 4 && b.hy < 13 && Math.max(b.hx, b.hz) > 2.5 && rng.next() < 0.16);
     for (const b of [...bare, ...tall]) { if (b.hy < 4) continue; const p = way.reduce((a, q) => Math.hypot(q[0] - b.x, q[2] - b.z) < Math.hypot(a[0] - b.x, a[2] - b.z) ? q : a), d = Math.hypot(p[0] - b.x, p[2] - b.z), top = Math.min(b.y + b.hy, p[1] + 26); if (d > 95 || rng.next() < 0.3 || top - Math.min(20, b.hy * 1.7) < b.y - b.hy) continue; const t = Math.atan2(p[2] - b.z, p[0] - b.x), a = t - (b.yaw ?? 0), out = Math.min(b.hx / Math.max(0.01, Math.abs(Math.cos(a))), b.hz / Math.max(0.01, Math.abs(Math.sin(a)))), h = Math.min(b.hy * 1.5, 11 + rng.next() * 7), w = h * 0.27; if (d - out < 13) continue; signs.push({ x: b.x + Math.cos(t) * (out + w * 0.5 + 0.1), y: top - Math.min(3, b.hy * 0.2) - h / 2, z: b.z + Math.sin(t) * (out + 1), w, h, hue: hues[Math.floor(rng.next() * hues.length)], along: true }); }
     const extra: Piece[] = walkways(own.blocks, way, rng); for (const b of own.blocks) if (b.kind === 10 && !b.round && b.hy < 0.5 && Math.min(b.hx, b.hz) > 0.9) hedge(b, [true, true, true, true], (p) => { if (clear(p, way)) extra.push(p); }, rng);
+    extra.push(...roofs(own.blocks, way, (p) => clear(p, way), rng));
     blocks = own.blocks.concat(extra, clothe(bare, way, { near: 45, reach: 130, clear: 7, under: 8, over: 8, seed: 'bare', among: own.blocks, spots })) as Block[];
+    // (a shaft has doors and gaps in its walls, and the smallest pieces of the plan are left out: what would hang on nothing goes too)
+    blocks = blocks.concat(clothe(shafts(own.blocks), way, { near: 45, reach: 90, clear: 7, under: 8, over: 8, seed: 'shafts' }) as Block[]); const lost = new Set<Piece>(adrift(blocks)); blocks = blocks.filter((b) => !lost.has(b));
     // (and no sign without a house behind it)
     const sound = signs.filter((s) => { const p: Piece = { x: s.x, y: s.y, z: s.z, hx: s.along ? s.w / 2 : 0.1, hy: s.h / 2, hz: s.along ? 0.1 : s.w / 2 }; return own.blocks.some((b) => b.kind !== 7 && touch(p, b, 0.3)); }); signs.length = 0; signs.push(...sound); }
   const below = marketAbove({ at: [-16.3, real.square[1], 295.7], half: 9.4, deep: real.square[1] - real.lies[1], yaw: 45.8 * Math.PI / 180 }); blocks.push(...below.blocks);
@@ -147,13 +169,13 @@ export class CableGorge {
   readonly air = gorgeAir();
   private readonly gone = uniform(0); private readonly t = uniform(0); private readonly pylons: THREE.Mesh[] = [];
   /** where the drawn city stands now: its beginning, and from where on ahead nothing repeats */
-  private readonly there = uniform(new THREE.Vector3(0, 0, 1e6)); private readonly at0 = new THREE.Vector3(); private readonly at1 = new THREE.Vector3(); private readonly ropes = new THREE.Group(); private bed: THREE.Mesh | null = null; private last: THREE.Object3D[] = [];
+  private readonly there = uniform(new THREE.Vector3(0, 0, 1e6)); private readonly at0 = new THREE.Vector3(); private readonly at1 = new THREE.Vector3(); private readonly ropes = new THREE.Group(); private bed: THREE.Mesh | null = null; private ground: THREE.Mesh | null = null; private last: THREE.Object3D[] = [];
   private readonly every: { sign: Sign; real: boolean }[] = [];
   /** the catalogue's balconies, once they have come: on what repeats, and on the drawn city */
   private hung: [Hung, Hung] | null = null;
   constructor(private readonly look: CableLook, city?: ReturnType<typeof outline>) {
     if (made && BALCONIES) void import('../look/catalogue/balconies').then((m) => m.openBalconies()).then((b) => { const on = (list: Spot[], isReal: boolean): Hung => { const h = hang(list, { ...b, air: this.air, place: (at, o) => this.stands(at, o, isReal), far: (c) => this.streets(c) }); this.group.add(h.group); return h; }; this.hung = [on(made.round.spots, false), on(made.real.spots, true)]; });
-    if (made) { this.packed(made.round.packs, false); this.signs(made.round.signs, false); this.last = [this.packed(made.real.packs, true), this.signs(made.real.signs, true), this.glows(made.real.glows)]; }
+    if (made) { this.packed(made.round.packs, false); this.signs(made.round.signs, false); this.last = [this.packed(made.real.packs, true), this.signs(made.real.signs, true), this.glows(made.real.glows), this.ground = this.land()]; }
     else { city ??= outline(); const own = realCity(); this.houses(city.blocks, false); this.signs(city.signs, false); this.last = [this.houses(own.blocks, true), this.signs(own.signs, true), this.glows(own.glows)]; }
     this.river();
     const pylon = look.pylon(SECOND, -RIVER), n = Math.floor(ROUND / PYLONS); for (let i = 0; i < n; i++) { const m = i ? new THREE.Mesh(pylon.geometry, pylon.material) : pylon; m.castShadow = false; m.receiveShadow = false; this.pylons.push(m); this.group.add(m); }
@@ -168,7 +190,7 @@ export class CableGorge {
     // (how far along z he has come: on the way down a metre of line is less than a metre of z)
     const z = near ? from + at0.z : drift.gone; this.t.value += dt; this.gone.value = ((z % ROUND) + ROUND) % ROUND; this.look.air.gone.value = z; this.there.value.set(-at0.x, -at0.y, near ? -at0.z : 1e6);
     if (this.hung) { const at = this.there.value; this.hung[0].update({ x: 0, y: 3 - at.y, z: this.gone.value }, ROUND); this.hung[1].group.visible = near; if (near) this.hung[1].update({ x: -at.x, y: 3 - at.y, z: -at.z }); }
-    for (const o of this.last) o.visible = near; if (this.bed) { this.bed.position.y = near ? real.river - at0.y : RIVER; this.bed.scale.x = near ? 4 : 1; }
+    for (const o of this.last) o.visible = near; if (this.bed) { this.bed.position.y = near ? real.river - at0.y : RIVER; this.bed.scale.x = near ? 4 : 1; } if (this.ground) this.ground.position.y = real.river - at0.y - 1.5;
     // the ropes lie along the line where he hangs on it
     if (near && e > 0) { lineAt(e + 9, at1).sub(lineAt(Math.max(0, e - 9), this.tmp)); this.ropes.rotation.x = -Math.atan2(at1.y, Math.max(1, at1.z)); } else this.ropes.rotation.x = 0;
     const n = this.pylons.length; this.pylons.forEach((m, i) => { const a = i * PYLONS, k = Math.round((z - a) / (n * PYLONS)), q = a + k * n * PYLONS - z; let y = 0; if (near && q + z > from) { const into = q + z - from, l = this.along(into); y = l === null ? -1e4 : l - at0.y; } m.position.set(0, y, q); m.visible = Math.abs(q) < 330 && y > -1e3; });
@@ -195,10 +217,12 @@ export class CableGorge {
   }
   /** Far below there are streets with their lamps on: what stands there gets their warm light, and so does the haze over them, here more and there less */
   private streets(c: N): N {
-    const p: N = positionWorld, z: N = p.z.add(this.gone), low: N = smoothstep(-12, -120, p.y), some: N = (mx_noise_float(vec3(p.x.div(34), p.y.div(60), z.div(34))) as N).mul(0.9).add(0.55).clamp(0.08, 1.2), hue: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.2, 0.42), smoothstep(0.25, 0.5, mx_noise_float(vec3(p.x.div(70), 5, z.div(70))) as N)), by: N = length(p.sub(cameraPosition)), up: N = low.mul(some).mul(this.air.power);
+    const p: N = positionWorld, z: N = p.z.add(this.gone), low: N = smoothstep(40, -120, p.y).mul(0.8).add(0.12), some: N = (mx_noise_float(vec3(p.x.div(34), p.y.div(60), z.div(34))) as N).mul(0.9).add(0.55).clamp(0.08, 1.2), hue: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.2, 0.42), smoothstep(0.25, 0.5, mx_noise_float(vec3(p.x.div(70), 5, z.div(70))) as N)), by: N = length(p.sub(cameraPosition)), up: N = low.mul(some).mul(this.air.power);
     return this.far(c.mul(vec3(1, 1, 1).add(hue.mul(up).mul(5)))).add(hue.mul(up).mul(float(1).sub(exp(by.div(-210)))).mul(0.62)).add(this.ahead());
   }
-  private packed(packs: readonly Packed[], isReal: boolean): THREE.Mesh { const mesh = towersOf(packs, { air: this.air, place: (at, own) => this.stands(at, own, isReal), far: (c) => this.streets(c) }); this.group.add(mesh); return mesh; }
+  /** The new towers' own light: more homes awake from the first minute, lamps up sooner, and a warmer dusk on the walls, for the city's lamps lie on them as well as the sky */
+  private readonly own = (() => { const { air } = this; return { lit: (air.lit as N).mul(0.45).add(0.6), power: (air.power as N).mul(0.55).add(0.5), sky: (air.sky as N).mul(vec3(0.74, 0.66, 0.55)), ground: (air.ground as N).mul(vec3(1.7, 1.05, 0.62)), sun: air.sun, way: air.way, rim: air.rim }; })();
+  private packed(packs: readonly Packed[], isReal: boolean): THREE.Mesh { const mesh = towersOf(packs, { air: this.own, place: (at, own) => this.stands(at, own, isReal), far: (c) => this.streets(c) }); this.group.add(mesh); return mesh; }
   private houses(list: readonly Block[], isReal: boolean): THREE.Mesh {
     const n = list.length, box = new THREE.BoxGeometry(2, 2, 2), g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), size = new Float32Array(n * 4), turn = new Float32Array(n * 2), tint = new Float32Array(n * 3); g.index = box.index; for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]); g.instanceCount = n;
     list.forEach((b, i) => { at.set([b.x, b.y, b.z, (i * 0.6180339) % 1], i * 4); size.set([b.hx, b.hy, b.hz, b.kind ?? 1], i * 4); turn.set([Math.cos(b.yaw ?? 0), Math.sin(b.yaw ?? 0)], i * 2); const q = (i * 0.6180339) % 1; tint.set(b.hue ? b.hue.map((c) => c * 0.5) : [0.17 + 0.07 * q, 0.17 + 0.03 * q, 0.18 - 0.01 * q], i * 3); }); g.setAttribute('iTurn', new THREE.InstancedBufferAttribute(turn, 2)); g.setAttribute('iTint', new THREE.InstancedBufferAttribute(tint, 3)); g.setAttribute('iAt', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('iSize', new THREE.InstancedBufferAttribute(size, 4));
@@ -228,6 +252,13 @@ export class CableGorge {
     m.positionNode = mid.add(side.mul(P.x.mul(A.w))).add(up.mul(P.y.mul(A.w))) as never; const u: N = varying((P as N).xy), d: N = length(u);
     m.colorNode = H.rgb.mul(H.a).mul(smoothstep(0.24, 0.16, d).mul(step(0.9, H.a)).mul(1.6).add(pow(max(float(1).sub(d), 0), 2.4).mul(0.5))).mul(this.air.power).mul(mix(exp(length((positionWorld as N).sub(cameraPosition)).div(-260)), exp(length((positionWorld as N).sub(cameraPosition)).div(-900)).mul(1.3), varying(step(24, A.w)))) as never;
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 1; this.group.add(mesh); return mesh;
+  }
+  /** The low city beside the river, only lamps in the dark. Without it the lowest houses stood pale in the haze before nothing at all. It fades out before one could see its edge */
+  private land(): THREE.Mesh {
+    const m = new THREE.MeshBasicNodeMaterial({ fog: false }), p: N = positionWorld, x: N = p.x.sub((this.there as N).x), z: N = p.z.sub((this.there as N).z), block: N = vec2(x, z).div(13), id: N = floor(block), f: N = fract(block).sub(0.5), die: N = fract(sin(id.x.mul(12.9898).add(id.y.mul(78.233))).mul(43758.5453)), die2: N = fract(die.mul(91.7)), off: N = length(f.sub(vec2(die.sub(0.5), die2.sub(0.5)).mul(0.7))).mul(13), dot0: N = max(fwidth(x), fwidth(z)), some: N = (mx_noise_float(vec3(x.div(70), z.div(70), 2)) as N).mul(0.8).add(0.5).clamp(0, 1);
+    m.colorNode = mix(vec3(0.05, 0.045, 0.05), vec3(0.1, 0.075, 0.06), die2).mul(0.6).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.25, 0.45), step(0.86, die2)).mul(step(0.35, die)).mul(smoothstep(max(dot0.mul(1.2), 0.9), 0, off)).mul(1.6).add(vec3(0.16, 0.07, 0.03)).mul(some).mul(this.own.power)) as never;
+    m.alphaTest = 0.5; const cell: N = floor(p.xz.mul(3)), grain: N = fract(sin(cell.x.mul(12.9898).add(cell.y.mul(78.233))).mul(43758.5453)); m.opacityNode = step(smoothstep(330, 620, length(p.xz.sub((cameraPosition as N).xz))), grain.mul(0.98).add(0.01)) as never;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1300, 1300).rotateX(-Math.PI / 2), m); mesh.frustumCulled = false; mesh.name = 'the low city'; this.group.add(mesh); return mesh;
   }
   private river(): void {
     const m = new THREE.MeshBasicNodeMaterial({ fog: false }), p: N = positionWorld, z: N = p.z.add(this.gone), t: N = this.t, wave: N = mx_noise_float(vec3(p.x.mul(0.16), z.mul(0.03), t.mul(0.25))), long: N = mx_noise_float(vec3(p.x.mul(0.05), z.mul(0.006), 3)), glint: N = smoothstep(0.16, 0.6, wave.add(long.mul(0.5)));
