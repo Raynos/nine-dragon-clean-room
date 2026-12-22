@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T03:12:22.213674+00:00",
+  "updated": "2026-12-22T03:13:22.792640+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1570,12 +1570,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-rescue-hoist-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-06-rescue-hoist-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-understreet-supply",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-rescue-hoist-v2"
       ]
     },
     {
@@ -29110,6 +29111,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Iron Heron 06 • retired rescue hoist",
+      "desc": "Dragon Vein’s retired hoist with high-contrast arm markings, real open cast webs, cast handwheel and wound rope, readable station number, and three LODs that retain the original decorative inspection motion and placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-iron-heron-06-rescue-hoist-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-iron-heron-06-rescue-hoist-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-iron-heron-06-rescue-hoist-v3-2.webp",
+        "previews/ultra-iron-heron-06-rescue-hoist-v3-3.webp"
+      ]
+    },
     {
       "name": "Pip & Rain • orchard caretakers’ tool locker",
       "desc": "A Pear Garden co-op locker in reclaimed cedar, faded green and brass, with a separate 93° hinged right door, real ventilation, hand-fork, dished trowel, twine spool and labeled planting bins. Three validated detail tiers preserve donor geometry bounds and shelf anchors.",
