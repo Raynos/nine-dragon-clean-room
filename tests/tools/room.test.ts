@@ -41,11 +41,15 @@ it('lets in what fits, then goes by rank and not by arrival, and overtakes nobod
   expect(isIn().slice(3)).toEqual(['types', 'strong', 'page']);              // three others went in before: the types' turn
 }, 90_000);
 
-it('lets nobody in when the disk is nearly full, and says why', async () => {
-  start('late', 'whole', 1, { ROOM_DISK: '14.2' });
-  expect(await until(() => log.some((line) => /nobody new gets in: 14\.2 GB of disk free, under 15/.test(line)))).toBe(true);
-  expect(isIn()).toEqual([]);
-}, 40_000);
+it('lets no pages and no join in when the disk is nearly full, but others past them, and nobody when it is worse', async () => {
+  start('film', 'pages', 1, { ROOM_DISK: '14.2' });
+  expect(await until(() => log.some((line) => /nothing new gets in that writes much: 14\.2 GB of disk free, under 15/.test(line)))).toBe(true);
+  start('join', 'strength', 1, { ROOM_DISK: '14.2' }); start('piece', 'strength', 1, { ROOM_DISK: '14.2' });
+  expect(await until(() => isIn().includes('piece'))).toBe(true);
+  start('late', 'whole', 1, { ROOM_DISK: '11.9' });
+  expect(await until(() => log.some((line) => /nobody new gets in: 11\.9 GB of disk free, under 12/.test(line)))).toBe(true);
+  expect(isIn()).toEqual(['piece']);
+}, 60_000);
 
 it('forgets a waiter that is gone, and does not queue twice inside one run', async () => {
   const big = start('big', 'strength', 9); expect(await until(() => isIn().length === 1)).toBe(true);
