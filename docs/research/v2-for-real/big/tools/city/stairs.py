@@ -87,7 +87,7 @@ FIN=1.; STREET=5.; SLAB=.5; WELLW=5.4; TOE=2.                     # a fin's thic
 class Stack:
     """where one stack stands: a straight frame along its front (u from the outer face of the first fin, d into the hill from the front of the street), its shelves, and the real rock behind it"""
     def __init__(q,st):
-        s=STK[st]; q.st=st; q.lv=[float(v) for v in s['lv']]; n0=s['pt'][(0,0)]; p0=P[IX[f'{st}.0.0.pier']]['c']; p1=P[IX[f'{st}.1.0.pier2']]['c']; w=math.dist((p0[0],p0[2]),(p1[0],p1[2])); t=((p1[0]-p0[0])/w,(p1[2]-p0[2])/w); q.W=w+1.; n=(-t[1],t[0]); o=n0[0]
+        s=STK[st]; q.st=st; q.lv=[float(v) for v in s['lv']]; n0=s['pt'][(0,0)]; p0=P[IX[f'{st}.0.0.pier']]['c']; p1=P[IX[f'{st}.1.0.pier2']]['c']; w=math.dist((p0[0],p0[2]),(p1[0],p1[2])); t=((p1[0]-p0[0])/w,(p1[2]-p0[2])/w); q.W=w+1.-SLIM.get(st,0); n=(-t[1],t[0]); o=n0[0]
         q.f=f=Fr(o[0]-t[0]*(.5-SIDE.get(st,0)),o[1]-t[1]*(.5-SIDE.get(st,0)),math.degrees(math.atan2(-t[1],t[0])),n); q.g=P[IX[f'{st}.0.0.floor']]['g']; q.dist=P[IX[f'{st}.0.0.floor']]['dist']; q.hung='rock' not in P[IX[f'{st}.0.0.floor']]['on']; q.name=st.replace('.','_')
         q.survey()
     def survey(q):
@@ -175,7 +175,8 @@ def right(st): return any(st[5:].startswith(q) for q in RIGHT)
 def wi_(st,k): return int(ST[st].fin[k].split('.')[2])
 def walk_(S,u0,u1,d0,d1,y,id): x,z=S.f.at((u0+u1)/2,(d0+d1)/2); WALK.append((x,y,z,(u1-u0)/2,(d1-d0)/2,S.f.yaw,S.dist,id))
 def edge_rail(S,id,u0,u1,d,y,sk,on,g,dist): rail(S.f,id,(u0+.02,u1-.02),(d+.02,d+.12),y,g,dist,on,sk)
-SIDE={'rise.Wbowl2':2.6,'rise.Ebowl3':1.6,'rise.Ebowl0':-.16,'rise.Egorge4':-1.85,'rise.Wbowl4':1.6,'rise.Wgorge4':1.8}                                  # moved along the wall (m), away from a leg of the elevated line, the cliff street and the houses of the upper city
+SLIM={'rise.Wbowl2':2.8}                                       # and so much narrower (m): its first fin gives way to the steel shoe of the great arch
+SIDE={'rise.Wbowl2':5.4,'rise.Ebowl3':1.6,'rise.Ebowl0':-.16,'rise.Egorge4':-1.85,'rise.Wbowl4':1.6,'rise.Wgorge4':1.8}                                  # moved along the wall (m), away from a leg of the elevated line, the cliff street and the houses of the upper city
 FULL={'rise.Wbowl3':dict(heel={1:11.1},foot=(1,),back=(11.9,11.1)),'rise.Ebowl2':dict(heel={0:16.7}),'rise.Ebowl3':dict(foot=(0,)),'rise.Egorge2':dict(heel={0:17.,1:17.,2:17.},back=(17.,17.)),'rise.Earm2':dict(heel={0:17.2,1:17.2,2:17.2},back=(17.2,17.2))}     # places taken by the old bridge's piers and foot: how far back a fin, the stairwell and the other half may go
 SILL={'rise.Wgorge3':.45}                                # a sill made shorter, in front of the upper city's feet
 NOSILL=('rise.Wbowl3','rise.Egorge5')
