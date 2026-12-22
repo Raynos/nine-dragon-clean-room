@@ -133,19 +133,19 @@ seconds of nothing feels long enough.
   where a line said "he", "she" or "it". So about sixty lines in M2 to M20 have a
   name or a thing where the pronoun was. No scene, fact or ending is different.
 - **Why nobody can just switch over (M12, by the cable).** Wen: "She can carry the
-  city. But she has to start with nothing on her." It was "What she can't do is
-  catch it."
+  city. But everything has to be off when she starts." It was "What she can't do is
+  catch it." And the switch has a meaning: "Company, or station."
 - **M5 and M20, one phrase.** "It takes a live one to start a dead one." Wu says it
   over her rows, and Zhen on the roof about the last three engines.
-- **M9 shows the way on.** Tao asks for the handle *to the stair gate.* When it is
-  shut he asks, "Is there another way in?", and Lady Sung tells him that the
-  foundry gate opens at noon, once.
+- **M9 shows the way on.** "The riverside's shut. Is there another way in?" Lady Sung
+  tells him that the foundry gate opens at noon, once.
 - **M12, who heard it.** "I heard Shing tell your sister: at once, or never." Yip's
   twelve climbers went up in the last fortnight, so the twelfth can still bleed in
   M14.
 - **M13, Bo's lamp.** Yun's reason to leave it on is now "somebody up there will ask
   why". Shing doesn't watch windows. Zhen does, in M16.
-- **M19, Zhen says where she is going.** "I'll be at the switch. Don't come up." And
+- **M19, Zhen says who is in danger, and where she is going.** "Behind the storm doors
+  they've air till noon." "I'll be at the switch. Don't come up." And
   the third sheet on Shing's desk says what it means: the four rooms run off the
   city line, turned down low.
 - **M6, her four calls** are the names of his lessons: Slide! Stop! Listen! Reach!

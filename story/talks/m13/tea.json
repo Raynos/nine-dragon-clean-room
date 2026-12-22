@@ -6,7 +6,7 @@
   "steps": [
     { "id": "towel", "who": "shing", "text": "Tao! There's a towel on the pipe. It's warm.", "tone": "all warmth" },
     { "id": "alive", "who": "tao", "text": "They're alive. The first nine thousand, and Riverside.", "tone": "blunt" },
-    { "id": "clever", "who": "shing", "text": "Fei got right into that hall, didn't she? She always was clever.", "tone": "delighted" },
+    { "id": "clever", "who": "shing", "text": "Fei got right into that hall, didn't she? She's always been clever.", "tone": "delighted" },
     { "id": "ate", "who": "tao", "text": "I ate with them.", "tone": "insisting" },
     { "id": "wheels", "who": "shing", "text": "And the wheels? How did they sound?", "tone": "interested for the first time" },
     { "id": "people", "who": "tao", "text": "I said people.", "tone": "low" },

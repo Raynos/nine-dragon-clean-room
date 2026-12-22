@@ -5,10 +5,10 @@
   "hears": "near",
   "steps": [
     { "id": "way", "who": "fei", "text": "The film only went one way. That woman's sister never heard her.", "tone": "going over it" },
-    { "id": "back", "who": "fei", "text": "Only Shing can hear what comes back.", "tone": "bitter" },
+    { "id": "back", "who": "fei", "text": "Only Shing's desk can hear what comes back.", "tone": "bitter" },
     { "id": "knock", "who": "tao", "text": "They'd believe a knock.", "tone": "slowly, seeing it" },
     { "id": "eighty", "who": "yun", "text": "What, eighty thousand people?", "tone": "scornful, listening" },
     { "id": "district", "who": "tao", "text": "One district at a time.", "tone": "sure" }
   ],
-  "skip": "Tell Mrs Fong. Then ask every district in person. A film isn't enough."
+  "skip": "Tell Mrs Fong. Then ask each district in person."
 }

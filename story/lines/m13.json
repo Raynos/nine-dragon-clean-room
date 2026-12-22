@@ -47,7 +47,7 @@
       { "id": "help", "who": "shing", "how": "moving", "text": "Would that help? Then yes, of course.", "tone": "open, meaning it", "cue": "draws-his-sword" },
       { "note": "The telephone rings." },
       { "id": "film", "who": "shing", "how": "moving", "text": "Zhen! No, no. Old film. Fei's so clever.", "tone": "laughing it off", "cue": "telephone" },
-      { "id": "see-her", "who": "shing", "how": "moving", "text": "You'd like to see her? Done.", "tone": "giving in, fond", "cue": "telephone" },
+      { "id": "see-her", "who": "shing", "how": "moving", "text": "You'd like to see Captain Yip? Done.", "tone": "giving in, fond", "cue": "telephone" },
       { "note": "Tao takes the receiver out of his hand. She has already hung up." }
     ] },
     { "id": "glide", "from": "7. The long way down", "hears": "city", "lines": [

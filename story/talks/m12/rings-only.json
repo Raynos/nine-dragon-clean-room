@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "id": "rings", "who": "wen", "text": "That one only rings. It doesn't call out.", "tone": "matter of fact" },
-    { "id": "six", "who": "wen", "text": "Six of us know her. If he sent an inspector, somebody'd write a report.", "tone": "careful" }
+    { "id": "six", "who": "wen", "text": "Only six of us can run her. If Shing sent an inspector, somebody'd write a report.", "tone": "careful" }
   ],
   "skip": "Open the water gate, high over the wheels. It'll pump the stair dry."
 }

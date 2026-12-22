@@ -330,8 +330,8 @@ until the engineers handed it over, a street at a time. It would have worked.
 | It takes a live one to   | M5, Wu's hall   | Wu wakes a dead row off a live  |
 | start a dead one         |                 | one, and says it                |
 | Carry, not catch         | M12, by the     | "She can carry the city. But    |
-|                          | cable           | she has to start with nothing   |
-|                          |                 | on her."                        |
+|                          | cable           | everything has to be off when   |
+|                          |                 | she starts."                    |
 | Five seconds             | M12, the old    | The player holds the handle     |
 |                          | board           | down, and counts                |
 | Nobody can cut you off   | M12, the old    | "Let them count it. They can't  |
@@ -945,9 +945,9 @@ sharpened.
   grip the print of two hands in blood. The man under it was cut from behind,
   left to right. He washed the body. So he is nearly sure, and he says that he
   wasn't there. He has never asked her.
-- **Wen** felt it. *"It moved, that night. I had my hand on it."* He doesn't say
-  for how long. He also heard, down the telephone, what Shing told Zhen about
-  the light: *"At once, or never."*
+- **Wen** felt it. *"The cable moved, that night. I had my hand on it."* He
+  doesn't say for how long. He also heard, down the telephone, what Shing told
+  Zhen about the light: *"At once, or never."*
 - **Shing** was told that she had stopped him. He didn't ask how.
 - **The city** says: she beat him.
 - **Zhen** says, in M19: *"Shing said it would light at once. Nothing did."*
@@ -1351,8 +1351,8 @@ twice. Step and talk numbers are the ones in the mission files as they stand.
   sitting up with a sock and a needle. She looks at Yun. She moves over.
 - **7. One lamp** (6.19). Yip already has a book for every street. Fei only
   photographs the pages. Twelve lines have no tick.
-- **8. The cable** (1.32, 1.33). She can carry the city, but she has to start
-  with nothing on her. Each district has one big handle. The lamps are how you
+- **8. The cable** (1.32, 1.33). She can carry the city, but everything has to
+  be off when she starts. Each district has one big handle. The lamps are how you
   know that somebody has pulled it.
 - **8. The cable** (1.34). The station's own streets hang off the wheels by
   hand-laid wire. They don't count against it.
