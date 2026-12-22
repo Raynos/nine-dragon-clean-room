@@ -15,7 +15,7 @@ const run = (crowd: Crowd, secs: number, w: Parameters<Crowd['tick']>[1] = world
 
 test('who walks there and back stops at both ends, with what each stop asks for', () => {
   const { plan, own } = planOf(two, 'here'), p = plan.residents[2]!; expect(p.walks.map((w) => Math.round(w.length))).toEqual([15, 15]);
-  expect(own.get('here/porter')!.at.map((h) => h.pose)).toEqual(['pole', 'phone']); expect(own.get('here/cook')!.at[0]!.pose).toBe('tells');
+  expect(own.get('here/porter')!.at.map((h) => h.pose)).toEqual(['pole', 'phone']); expect(own.get('here/cook')!.at[0]!.pose).toBe('calls');
 });
 test('they run from a fight and are back at their places when it is over', () => {
   const crowd = new Crowd(); crowd.add(planOf(two, 'here').plan); run(crowd, 2); const eats = [...crowd.awake].find((a) => a.who.id === 'here/eats')!; expect(eats.pos.x).toBeCloseTo(-3, 1);

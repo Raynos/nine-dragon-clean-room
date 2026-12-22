@@ -35,7 +35,7 @@ export const people: People = {
   ],
   rounds: [
     // over the big floor before the start, clear of the map board (4.6, 93.5) and the two benches (2.4, 97.2; -5.9, 96.8): a porter to the stair, a woman home from the stalls, a child
-    { id: 'porter', along: way([[-7.6, 92.2], [-1, 91.9], [6, 91.4], [10, 90.4]]), carries: 'pole', voice: 'porter', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] },
+    { id: 'porter', along: way([[-7.6, 92.2], [-1, 91.9], [4, 91.8], [8, 91.4]]), carries: 'pole', voice: 'porter', pace: 1.05, stops: [{ at: 0, secs: 7 }, { at: 3, secs: 9 }] },
     { id: 'home', along: way([[11.4, 98.7], [4, 98.8], [-3, 98.7], [-9, 98.9]]), carries: 'bag', voice: 'granny', pace: .95, stops: [{ at: 0, secs: 8 }, { at: 3, secs: 6 }] },
     { id: 'child', along: way([[-5.6, 94.4], [1, 95.8], [7.6, 95.2], [7.8, 92.3], [-1.8, 92.7]]), round: true, child: true, pace: 2.3, stops: [{ at: 0, secs: 4 }, { at: 2, secs: 3 }] },
     // round the opening, west of the lane the pickpocket runs in (x -11.1; trouble.ts)

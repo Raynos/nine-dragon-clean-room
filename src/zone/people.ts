@@ -10,8 +10,8 @@ import type { Job } from '../town/jobs';
 import type { StreetVoiceId } from '../town/lines';
 import type { Resident, Role, Spot, TownPlan, Walk } from '../town/plan';
 
-/** With their hands: a pose (src/crowd/poses.ts), a job (src/town/jobs.ts), or one of these three, which nobody can do yet and which stand for the nearest */
-export type Does = Pose | Job | 'calls' | 'haggles' | 'sack';
+/** With their hands: a pose (src/crowd/poses.ts), or a job (src/town/jobs.ts) */
+export type Does = Pose | Job;
 interface Somebody {
   /** never changes once it is out */ id: string; /** how they look and speak; left out: by their place in the list */ voice?: StreetVoiceId; child?: boolean;
   /** only between these hours of the city's day, over midnight too. They come and go where he does not see it */ hours?: readonly [from: number, to: number];
@@ -25,10 +25,9 @@ export interface People { stands: readonly Stands[]; rounds: readonly Goes[] }
 /** what the hands are at in the pose and what has to be in them */
 export interface Hands { pose: Pose | null; holds: readonly Thing[] }
 const JOBS: ReadonlySet<string> = new Set<Job>(['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride', 'astride']);
-const NEAREST: Partial<Record<Does, Pose>> = { calls: 'tells', haggles: 'talk', sack: 'strap' };
-const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'] };
+const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'] };
 const NONE: Hands = { pose: null, holds: [] }, UNDER: Hands = { pose: 'umbrella', holds: ['umbrella'] };
-const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return NONE; const pose = NEAREST[d] ?? (d as Pose); return { pose, holds: NEEDS[pose] ?? [] }; }, jobOf = (d: Does | undefined): Job | undefined => (d && JOBS.has(d) ? (d as Job) : undefined);
+const handsOf = (d: Does | undefined): Hands => { if (!d || JOBS.has(d)) return NONE; const pose = d as Pose; return { pose, holds: NEEDS[pose] ?? [] }; }, jobOf = (d: Does | undefined): Job | undefined => (d && JOBS.has(d) ? (d as Job) : undefined);
 const STOOL = 0.42, VOICES: readonly StreetVoiceId[] = ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer'];
 
 /** what the crowd does not know of somebody: their hands at each stop and on the way, and their hours */

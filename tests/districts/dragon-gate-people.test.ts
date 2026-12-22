@@ -19,3 +19,7 @@ test('nobody stands in another, nor in the line from the start to the temple', (
   s.forEach((p, i) => { for (const q of s.slice(i + 1)) if (Math.abs(p.at.y - q.at.y) < 2) expect(Math.hypot(p.at.x - q.at.x, p.at.z - q.at.z), `${p.id} and ${q.id}`).toBeGreaterThan(0.6); if (p.at.y > FLOOR && p.at.z > a.z) expect(Math.abs((p.at.x - a.x) * (b.z - a.z) - (p.at.z - a.z) * (b.x - a.x)) / l, p.id).toBeGreaterThan(1.2); });
   expect(s.length + people.rounds.length).toBeLessThan(36);
 });
+test('they leave the shops\' counters, the stair and the ways in free', () => {
+  const free = ['smith', 'noodles', 'tea', 'tailor', 'smith-keeper', 'noodles-keeper', 'tea-keeper', 'tailor-keeper', 'stair', 'from market', 'rise', 'start'].map((id) => ({ id, at: card.spots[id]!.at }));
+  for (const [who, p] of [...people.stands.map((s) => [s.id, s.at] as const), ...people.rounds.flatMap((r) => r.along.map((q) => [r.id, q] as const))]) for (const { id, at } of free) if (Math.abs(at.y - p.y) < 2) expect(Math.hypot(at.x - p.x, at.z - p.z), `${who} at ${id}`).toBeGreaterThan(id === 'stair' || id === 'from market' ? 1.5 : 1.2);
+});
