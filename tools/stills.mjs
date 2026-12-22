@@ -144,6 +144,8 @@ export const follows = (last, w) => { const first = w.steps.findIndex(([what]) =
 /** how many wishes must wait before browser n helps: the second from four; the third from eight and the fourth from fifteen, both only while the Mac has memory to spare. One holds
  *  about 3.5 GB, so the third begins under 9 and the fourth under 12, and what is `up` goes on until all hold 16: at 20 the line would stop the run */
 export const helps = (n, wait, free, held, up = false) => wait >= [1, 4, 8, 15][n] && (n < 2 || (free >= 55 && held < (up ? 16 : [9, 12][n - 2])));
+/** the folder the shared page server stands on, '' while none runs. A run begun from a copy of the repository has another folder than that, and once waited for its own until it died */
+export const home = async () => { try { return await (await fetch(`http://localhost:${PORT}/__shared`, { signal: AbortSignal.timeout(20_000) })).text(); } catch { return ''; } };
 /** per cent of the memory free, by the Mac itself */
 const free = () => Number(spawnSync('/usr/sbin/sysctl', ['-n', 'kern.memorystatus_level'], { encoding: 'utf8' }).stdout) || 0;
 /** GB this run and its browser hold, as the line measured them in the last seconds (tools/ship/room.py); 0 when it did not */

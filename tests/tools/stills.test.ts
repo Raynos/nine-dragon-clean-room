@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, ahead, answered, follows, helps, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
+import { addressOf, ahead, answered, follows, helps, home, queue, rounds, whose, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -55,3 +55,4 @@ test('goes on in the open page only for the same helper and city page, and only 
   expect([follows(last, of('/one/?city=city', put)), follows(last, of('/one/?city=city', 'go=1')), follows(last, of('/one/?city=city', put, 'alone=1')), follows(last, of('/one/?city=city', put, 'view=390x844')), follows({ ...last, who: 'd5' }, of('/one/?city=city', put)),
     follows({ ...last, ok: false }, of('/one/?city=city', put)), follows({ ...last, url: addressOf('/one/?m=5') }, of('/one/?m=5', put))]).toEqual([true, false, false, false, false, false, false]);
 });
+test('can ask whose page server is running, which every run does first', async () => { expect(typeof (await home())).toBe('string'); });
