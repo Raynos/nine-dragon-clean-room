@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:49:15.026826+00:00",
+  "updated": "2026-12-22T06:54:27.653451+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4149,10 +4149,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-spanmark-support-truss-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line"
+      ]
     },
     {
       "id": "cable-cross.cable-car-gondola",
@@ -4708,10 +4711,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-raincup-14-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-water-goods"
+      ]
     },
     {
       "id": "water-tower-village.filter-casing",
@@ -5059,10 +5065,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-moire-wake-fabric-tail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft"
+      ]
     },
     {
       "id": "kite-village.spool-rack",
@@ -6312,10 +6321,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-oriel-meridian-pendulum-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-balance-canonical"
+      ]
     },
     {
       "id": "the-balance.counterweight-enclosure",
@@ -6392,10 +6404,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-balance-verdigris-meridian",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-equinox-balance"
+      ]
     },
     {
       "id": "the-balance.support-pillar",
@@ -17886,10 +17901,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morrow-ice-chest-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.glazed-apothecary-shelf",
@@ -18964,10 +18982,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-refrain-ghost-station-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "ghost-station.lost-baggage-shelf",
@@ -29840,6 +29861,129 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moiré Wake • Rain Kite cloth tail",
+      "desc": "Kite Village’s tall silk tail in three doubly lined streams, with cloud-feather stitchwork, clips, and an open twine ring. Three matched LODs; original paper kite and old workbench are context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-moire-wake-fabric-tail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-moire-wake-fabric-tail-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-moire-wake-fabric-tail-v2-2.webp",
+        "previews/ultra-kite-village-moire-wake-fabric-tail-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Morrow Ice • Sliding-Lid Freezer",
+      "desc": "A West Market sliding-lid chest freezer with offset glazed rails, a deep lined well, eight wrapped stock packs and a recessed cooling grille with actual openings. Three static tiers retain the old footprint.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morrow-ice-chest-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-morrow-ice-chest-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-morrow-ice-chest-v2-2.webp",
+        "previews/ultra-morrow-ice-chest-v2-3.webp",
+        "previews/ultra-morrow-ice-chest-v2-4.webp",
+        "previews/ultra-morrow-ice-chest-v2-5.webp"
+      ]
+    },
+    {
+      "name": "The Balance • Oriel Meridian 16 civic plumb-weight",
+      "desc": "Original-fit civic plumb monument with three separately seated swept bronze arches, actual distinct hanger eyes, polished jade shell over a raised elliptical compass. Exact archived Visor Balance donor compared at three matched, real WebGL setups: full elevation, close weight and terrace garden. Independently reimported static LODs; no motion/traversal or city integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-the-balance-oriel-meridian-pendulum-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-the-balance-oriel-meridian-pendulum-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-2.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-3.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-4.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-5.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-6.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-7.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-8.webp",
+        "previews/ultra-the-balance-oriel-meridian-pendulum-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Copper Refrain | Ghost Station Fare Gates",
+      "desc": "Two paired static old fare gates with cast stone feet, rounded rolled enamel bodies, six seated retro turnstile arms and bilingual retired badges, preserving an actual clear aisle.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-refrain-ghost-station-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-refrain-ghost-station-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-refrain-ghost-station-v2-2.webp",
+        "previews/ultra-copper-refrain-ghost-station-v2-3.webp",
+        "previews/ultra-copper-refrain-ghost-station-v2-4.webp",
+        "previews/ultra-copper-refrain-ghost-station-v2-5.webp",
+        "previews/ultra-copper-refrain-ghost-station-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Raincup 14 • Water Tower Village roof basin",
+      "desc": "Fluted carved sandstone, rolled celadon, original enamel registration, and a cast brass gooseneck around a formed rooftop wash bowl and separate submerged drain. Three fit-verified geometry tiers with optional, fixed-edge transmitting water.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-raincup-14-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-water-tower-village-raincup-14-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-water-tower-village-raincup-14-v2-2.webp",
+        "previews/ultra-water-tower-village-raincup-14-v2-3.webp",
+        "previews/ultra-water-tower-village-raincup-14-v2-4.webp",
+        "previews/ultra-water-tower-village-raincup-14-v2-5.webp",
+        "previews/ultra-water-tower-village-raincup-14-v2-6.webp",
+        "previews/ultra-water-tower-village-raincup-14-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Spanmark • Hanging Wall support truss",
+      "desc": "Hanging Wall support truss with open paired webs, weathered jade channels, cinnabar braces and a Span 12-C register. Three fitted LODs; the older rope frame and terrace are context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-spanmark-support-truss-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-spanmark-support-truss-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-spanmark-support-truss-v2-2.webp",
+        "previews/ultra-hanging-wall-spanmark-support-truss-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Verdigris Meridian • The Balance Courtyard Inlay",
+      "desc": "Remasters the exact engraved floor medallion with a split brass compass, dark recessed channels, 24 chiseled index marks and patinated turquoise enamel. True geometry with a compact runtime, exact original bounds and both named anchors, same-camera donor comparison and a near-flush measured courtyard proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-balance-verdigris-meridian",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-balance-verdigris-meridian-1.webp",
+      "morePreviews": [
+        "previews/ultra-balance-verdigris-meridian-2.webp",
+        "previews/ultra-balance-verdigris-meridian-3.webp",
+        "previews/ultra-balance-verdigris-meridian-4.webp",
+        "previews/ultra-balance-verdigris-meridian-5.webp",
+        "previews/ultra-balance-verdigris-meridian-6.webp"
+      ]
+    },
     {
       "name": "Jade Oath | Fort Ward Guardian Lion",
       "desc": "A continuous limestone lion with carved spiral mane, recessed jaws and eyelids, curled rear plume and resting paw on a green stone seed globe. Seated on a lettered layered court plinth.",
