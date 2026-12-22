@@ -448,7 +448,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B4b  | Plan file: round, arched, in rock | B4a               | –    | Done   |
 | B4c  | The zone as data, and its film    | B4d               | –    | Waits  |
 | B4d  | Bring in the skeleton             | B4b, G8           | –    | Waits  |
-| B5   | Air check, by a second agent      | B4b               | –    | Open   |
+| B5   | Air check, by a second agent      | B4b               | –    | Done   |
 | B6   | New page: hero on slopes          | B1                | –    | Done   |
 | B7a  | Rough grey zone, part 1 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
 | B7b  | Rough grey zone, part 2 of 4      | B4c, B5, B6, P7   | 4    | Waits  |
