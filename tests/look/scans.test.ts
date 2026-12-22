@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import list from '../../src/look/scans/sets.json';
 import { place } from '../../src/look/scans/scans';
+import { CLEARER, PIECES, RIBBED } from '../../src/look/scans/material';
 // @ts-expect-error plain JavaScript
 import { choices } from '../../tools/look/judge/prefer.mjs';
 
@@ -16,6 +17,10 @@ describe('the 24 scanned surfaces', () => {
   });
   it('each say who made them, where, and that anyone may use them', () => {
     for (const s of list.sets) { expect(s.licence).toBe('CC0-1.0'); expect(s.by).toBeTruthy(); expect(s.page).toMatch(/^https:\/\/polyhaven\.com\//); }
+  });
+  it('that show how they were put together from afar are all known', () => {
+    const known = new Set(list.sets.map((x) => x.id)), strange = (ids: string[]): string[] => ids.filter((id) => !known.has(id));
+    expect(strange([...Object.keys(PIECES), ...Object.keys(CLEARER), ...Object.keys(RIBBED)])).toEqual([]); expect(strange(['concrete-kast'])).toEqual(['concrete-kast']);
   });
   it('are packed, both pictures of each, and none is over 2 MB', () => {
     const here = readdirSync(FILES).sort();

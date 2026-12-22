@@ -89,7 +89,7 @@
       3
      ],
      "gave_the_rejected_city": 2,
-     "worst": "Dark, stiff pedestrians lack the target\u2019s detailed faces, clothing and natural movement."
+     "worst": "Dark, stiff pedestrians lack the target’s detailed faces, clothing and natural movement."
     },
     {
      "marks": [
@@ -111,7 +111,7 @@
       3
      ],
      "gave_the_rejected_city": 2,
-     "worst": "Uniform glowing signboards and indistinct pedestrians lack the target\u2019s close-up detail."
+     "worst": "Uniform glowing signboards and indistinct pedestrians lack the target’s close-up detail."
     }
    ]
   },
@@ -188,6 +188,133 @@
      ],
      "gave_the_rejected_city": 2,
      "worst": "Stiff, underdetailed pedestrians and overly dark buildings betray the game rendering."
+    }
+   ]
+  }
+ },
+ "one sheet, five judges, old and new side by side": {
+  "about": "Judges of one sheet differ from those of the next by a mark or two, so from here on the last picture stands beside the new one before the same five judges. The picture that three judges had once given 13 got 11 here: that 13 was luck.",
+  "with people, before walls, homes, signs and low camera": {
+   "middle": 11,
+   "totals": [
+    11,
+    11,
+    11,
+    11,
+    12
+   ],
+   "judges": [
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "worst": "Flat neon signs and indistinct crowds lack the target’s depth and material detail."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      2,
+      2,
+      3
+     ],
+     "worst": "Thin neon outlines, indistinct pedestrians and repetitive architecture flatten the scene."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      2,
+      2,
+      3
+     ],
+     "worst": "Uniform neon panels and dark, indistinct crowds lack the target’s material and human detail."
+    },
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      2,
+      3
+     ],
+     "worst": "Flat neon lettering and indistinct crowds lack the target’s intricate physical detail."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      2,
+      2,
+      3
+     ],
+     "worst": "Flat neon signboards and indistinct crowds lack the target’s physical detail."
+    }
+   ]
+  },
+  "with walls, homes, outlined signs, slim bridges and low camera": {
+   "middle": 11,
+   "totals": [
+    10,
+    10,
+    11,
+    12,
+    12
+   ],
+   "judges": [
+    {
+     "marks": [
+      3,
+      2,
+      2,
+      3,
+      2
+     ],
+     "worst": "Stiff human silhouettes and blurry pavement reflections betray the game rendering."
+    },
+    {
+     "marks": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "worst": "Stiff silhouetted pedestrians and oversized reflections betray the game rendering."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "worst": "Flat neon outlines, blocky bridges and silhouetted pedestrians give away the game rendering."
+    },
+    {
+     "marks": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "worst": "Angular character silhouettes and smooth, blurry pavement reflections give away the game rendering."
+    },
+    {
+     "marks": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "worst": "Rigid silhouetted pedestrians and oversized glowing signboards give away the game rendering."
     }
    ]
   }

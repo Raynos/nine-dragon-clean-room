@@ -71,12 +71,14 @@ export function rail(s: Shape, line: readonly V3[], o: { high?: number; every?: 
 /** A covered bridge along x: girders under a floor, a row of lit windows on both sides, a tiled roof with eaves. */
 export function coveredBridge(s: Shape, o: { long: number; wide?: number; high?: number; lit?: number; roof?: 'tiles' | 'tin'; seed?: number }): void {
   const { long } = o, w = (o.wide ?? 3) / 2, h = o.high ?? 2.9, lit = o.lit ?? 1, bays = Math.max(2, Math.round(long / 1.5)), step = long / bays, x0 = -long / 2;
+  // (painted once in a pale green: seen from below against a dark wall, bare iron was one black bar)
+  const iron = p('metal-flaking', [1.5, 1.8, 1.7], { wet: .7, grime: .45 }), boards = p('wood-planks', [1.35, 1.5, 1.5], { wet: .6, grime: .5 });
   const wood = p('wood-dark', [.9, .8, .75], { wet: .6, grime: .5 }), roof = p(o.roof === 'tin' ? 'roof-tin' : 'roof-tiles', [.8, .85, .95], { wet: 1, grime: .4 });
   for (const z of [-w, w]) {
     const f = z > 0 ? 1 : -1;
-    s.box([x0, -.62, z - .12], [-x0, .1, z + .12], STEEL, { bevel: .02 });
-    s.box([x0, -.68, z - .22], [-x0, -.62, z + .22], STEEL);
-    s.box([x0, .1, z - .06], [-x0, .95, z + .06], wood, { skip: 'yY' });
+    s.box([x0, -.5, z - .1], [-x0, .1, z + .1], iron, { bevel: .02 });
+    s.box([x0, -.56, z - .18], [-x0, -.5, z + .18], iron);
+    s.box([x0, .1, z - .06], [-x0, .95, z + .06], boards, { skip: 'yY' });
     s.box([x0, .95, z - .11], [-x0, 1.03, z + .11], wood);
     s.box([x0, h - .3, z - .1], [-x0, h, z + .1], wood);
     for (let i = 0; i <= bays; i++) {
@@ -86,7 +88,7 @@ export function coveredBridge(s: Shape, o: { long: number; wide?: number; high?:
       for (const t of [1 / 3, 2 / 3]) s.box([x + step * t - .018, 1.03, z - .03], [x + step * t + .018, h - .3, z + .03], wood, { skip: 'yY' });
       s.box([x, 2.05, z - .025], [x + step, 2.09, z + .025], wood, { skip: 'xX' });
       // (a cross brace on the girder: the bridge reads as iron from below)
-      s.tube([[x, -.6, z + .13 * f], [x + step, .08, z + .13 * f]], .03, STEEL, 5);
+      s.tube([[x, -.48, z + .11 * f], [x + step, .08, z + .11 * f]], .03, iron, 5);
     }
     for (let i = 0; i < bays; i++) {
       const x = x0 + i * step, r = Math.abs(Math.sin((i + 3) * 12.9 + (o.seed ?? 1) * 7.7) * 999) % 1;
@@ -108,6 +110,8 @@ export function coveredBridge(s: Shape, o: { long: number; wide?: number; high?:
     s.tube([[x0 - end, h - .08, (w + over + .06) * f], [-x0 + end, h - .08, (w + over + .06) * f]], .055, DARK, 6);
   }
   s.tube([[x0 - end, ridge + .03, 0], [-x0 + end, ridge + .03, 0]], .1, roof, 6, true);
+  // bare bulbs under the deck, for whoever walks below
+  if (lit) for (const x of [-long * .22, long * .22]) { s.tube([[x, -.1, w + .1], [x, -.95, w + .3]], .008, DARK, 4); s.tube([[x, -1.03, w + .3], [x, -.95, w + .3]], .04, { scan: 'plain', tint: WARM, glow: .8 }, 8, true); s.lamp({ at: [x, -1.05, w + .55], colour: WARM, power: 13 * lit, reach: 5, kind: 'lamp' }); }
   for (let i = 1; i < bays; i += 3) s.lamp({ at: [x0 + i * step, h - .4, 0], colour: WARM, power: 26 * lit, reach: 9, kind: 'room' });
 }
 

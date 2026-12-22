@@ -31,7 +31,7 @@ export const EYE = 1.5;
 export const KEY = .057;
 
 export const DARK = {
-  exposure: 1, contrast: .56, saturation: 1.0, glow: .26, glowFrom: 1.15, corners: .46, grain: 1, eye: .78,
+  exposure: .97, contrast: .6, saturation: 1.0, glow: .26, glowFrom: 1.15, corners: .46, grain: 1, eye: .86,
   shadow: [.8, 1.0, 1.16] as const, light: [1.04, 1.0, .95] as const,
 };
 
@@ -114,10 +114,10 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0) };
   const steady = o.steady !== false && !o.phone, shade = o.shade !== false && !o.phone;
   const deep = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
-  const scenePass: N = pass(scene, camera, steady ? deep : { samples: 4, ...deep });
+  const scenePass: N = pass(scene, camera, steady || shade ? deep : { samples: 4, ...deep });
   let nothing: N = null;
-  if (steady) {
-    const outs: Record<string, N> = { output, velocity, ...(shade ? { normal: packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
+  if (steady || shade) {
+    const outs: Record<string, N> = { output, ...(steady ? { velocity } : {}), ...(shade ? { normal: packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
     // glow, rain and steam must not write their own slopes over the wall behind them (bible 1.7)
     for (const k of Object.keys(outs)) if (k !== 'output') { targets.setBlendMode(k, new (THREE as N).BlendMode(THREE.MaterialBlending)); zero[k] = vec4(0); }
     zero.output = output;

@@ -44,7 +44,9 @@ export function house(s: Shape, bays: number, floors: number, seed: number, kind
       s.box([-h, GROUND - .12, 0], [h, GROUND + .1, .22], { scan: 'concrete-stained', tint: [.5, .52, .55], wet: .9, grime: 1 }, { bevel: .025, skip: 'xXz' });
       for (let f = 0; f < floors; f++) {
         const y = GROUND + f * FLOOR, out = r(), holes: Hole[] = out < .72 ? [[-1.75, y + .95, -.25, y + 2.3], [.35, y + .95, 1.7, y + 2.3]] : [[-1.5, y + .85, 1.5, y + 2.35]];
-        const face: Paint = r() < .28 ? { scan: 'plaster-mossy', tint: [.42, .45, .46], wet: .7, grime: 1 } : paint;
+        const mossy = r() < .28;
+        // (above the shops a rich street is pale wet concrete and old tiles: what the sky and the signs can be seen on)
+        const face: Paint = o.rich ? ([{ scan: 'concrete-stained', tint: [1.7, 1.85, 1.95] }, { scan: 'tile-white', tint: [.7, .92, .84] }, { scan: 'concrete-cast', tint: [1.75, 1.85, 1.95] }, { scan: 'plaster-mossy', tint: [1.35, 1.5, 1.5] }] as Paint[]).map((q): Paint => ({ ...q, wet: 1, grime: .5 }))[(b * 3 + f + seed) % 4] : mossy ? { scan: 'plaster-mossy', tint: [.42, .45, .46], wet: .7, grime: 1 } : paint;
         const old = r() < .34 && f > (kind === 'shop' ? 1 : 0) ? .75 + r() * .4 : 0;
         // (in a rich street every home is a box of its own, stuck out by as much as it dared)
         const bulge = o.rich ? (f > (kind === 'shop' ? 0 : -1) && more() < .72 ? .3 + more() * .85 : 0) : old;

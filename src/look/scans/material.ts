@@ -11,7 +11,7 @@
 // Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
 import * as THREE from 'three/webgpu';
 import {
-  attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, positionWorld, smoothstep,
+  Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, max, min, mix, normalize, normalWorldGeometry, positionWorld, smoothstep,
   sqrt, step, texture, uniform, uv, vec2, vec3,
 } from '../tsl';
 import { normalMap, uniformArray } from 'three/tsl';
@@ -46,7 +46,24 @@ export interface Extra {
   /** For the street alone: a mirror leaves out everything that wears this material, so walls need one without it.
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
+  /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
+  through?: () => N;
 }
+
+/** What is left of a surface from across the street is how it was put together, and a scan of one or two metres holds none of
+ *  that. Metres: how wide and how tall the pieces are, how much their tones differ, how far each column is shifted (0 to 1), and
+ *  whether the ties of the shuttering left holes. It grows in between 3 and 14 m, so that close by the scan speaks alone. */
+export const PIECES: Record<string, { wide: number; tall: number; tone: number; shift?: number; holes?: boolean }> = {
+  'concrete-cast': { wide: 1.8, tall: 1.2, tone: .3, holes: true },
+  'metal-green': { wide: 1.5, tall: 2.4, tone: .34 },
+};
+/** Laid stones whose joints and tones are drawn stronger from afar than the scan's own average, which is a grey sheet */
+export const CLEARER: Record<string, number> = { 'paving-granite': 1, 'paving-blocks': 1 };
+
+/** Ribbed sheets: from afar their ribs go on catching narrow lights, where other slopes finer than a pixel turn dull.
+ *  (Seams and odd sheets were tried on it: three judges of three liked the plain ribs better. Rusted tin is not in the list:
+ *  neither seams nor brighter ribs won it more than the two of three it had) */
+export const RIBBED: Record<string, number> = { 'metal-sheet': 1 };
 
 export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra = {}): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
@@ -62,18 +79,28 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   // patches of a shifted copy, torn along the scan's own height so that no seam shows
   const spread: N = texture(dirt.noise, st.mul(.137).add(.31)), other: N = st.add(vec2(.47, .39));
   // (joints and ribs are thin: read a step sharper, or they are gone at 20 m. The steady edges calm what then flickers)
-  const sharp: N = free.sub(1).mul(1.1), lift: N = uniformArray(SCANS.map((s) => s.lift ?? 1)).element(at);
+  const near: N = smoothstep(3, 14, P.distance(cameraPosition)).oneMinus(), ribbed: N = (uniformArray(SCANS.map((s) => RIBBED[s.id] ?? 0)).element(at) as N).mul(near.oneMinus());
+  const sharp: N = free.sub(1).mul(1.1).add(ribbed.mul(1.5)), lift: N = uniformArray(SCANS.map((s) => s.lift ?? 1)).element(at);
   const first: N = (texture(scans.colour, st) as N).depth(at).bias(sharp), second: N = (texture(scans.colour, other) as N).depth(at);
   const torn: N = smoothstep(-.07, .07, spread.r.sub(.5).add(second.a.sub(first.a).mul(.22))).mul(free);
   const colour: N = mix(first, second, torn), relief: N = mix((texture(scans.relief, st) as N).depth(at).bias(sharp), (texture(scans.relief, other) as N).depth(at), torn);
   // from across the street a scan's own blotches are what gives its repeats away: they fade, and the dirt takes over
   const far: N = smoothstep(7, 26, P.distance(cameraPosition)).mul(uniformArray(SCANS.map((s) => (s.grid ? 0 : s.blotches ? .6 : .12))).element(at)), usual: N = uniformArray(SCANS.map((s) => new THREE.Vector3(...s.mean as [number, number, number]))).element(at);
-  const skin: N = mix(colour.rgb, usual, far).mul(lift);
+  const away: N = near.oneMinus(), clearer: N = (uniformArray(SCANS.map((s) => CLEARER[s.id] ?? 0)).element(at) as N).mul(away);
+  const deep: N = clamp(mix(colour.a, colour.a.sub(.5).mul(1.9).add(.62), clearer), 0, 1);
+  const skin: N = max(mix(mix(colour.rgb, usual, far), usual.add(colour.rgb.sub(usual).mul(2.1)), clearer), usual.mul(.25)).mul(lift);
   const tint: N = paint.rgb.mul(2);
 
   // dirt: u in metres along the wall, and metres down from the edge
   const along: N = dot(P, normalize(vec3(normalWorldGeometry.z, 0, normalWorldGeometry.x.negate()).add(vec3(1e-4, 0, 0))));
   const face: N = mix(vec2(along, P.y), P.xz, level), n1: N = texture(dirt.noise, face.mul(.071)), n2: N = texture(dirt.noise, vec2(face.x.add(face.y.mul(.3)), face.y).mul(.61));
+  // the pieces it was made in: plates, sheets, or one day's pour of concrete
+  const piece: N = uniformArray(SCANS.map((s) => { const p = PIECES[s.id]; return p ? new THREE.Vector4(p.wide, p.tall, p.tone, p.shift ?? 0) : new THREE.Vector4(1, 1, 0, 0); })).element(at), ties: N = uniformArray(SCANS.map((s) => (PIECES[s.id]?.holes ? 1 : 0))).element(at);
+  const made: N = step(.01, piece.z).mul(away).mul(upright), odd = (v: N): N => dot(v, vec2(12.9898, 78.233)).sin().mul(43758.5453).fract();
+  const column: N = along.div(piece.x).floor(), row: N = P.y.div(piece.y).add(odd(vec2(column, 7)).mul(piece.w)), own1: N = odd(vec2(column, row.floor()));
+  const px: N = along.div(piece.x).fract().mul(piece.x), py: N = row.fract().mul(piece.y), thick: N = max(P.distance(cameraPosition).mul(.0011), .012);
+  const seam: N = max(smoothstep(thick, thick.mul(2.2), min(px, piece.x.sub(px))).oneMinus(), smoothstep(thick, thick.mul(2.2), min(py, piece.y.sub(py))).oneMinus()).mul(made);
+  const tie: N = vec2(px.sub(piece.x.mul(.5)).abs().sub(piece.x.mul(.27)), py.sub(piece.y.mul(.5)).abs().sub(piece.y.mul(.25))).length(), hole: N = smoothstep(thick, thick.mul(2.4), tie).oneMinus().mul(made).mul(ties);
   const cloud: N = n1.g.mul(.5).add(n1.r.mul(.3)).add(.6);
   // long faint runs down the whole height: what a wall shows from across the street
   const long: N = texture(dirt.noise, vec2(along.mul(.083), P.y.mul(.0037).add(along.mul(.002)))).b, thin: N = texture(dirt.noise, vec2(along.mul(.31), P.y.mul(.017))).b;
@@ -83,7 +110,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const foot: N = exp(run.y.mul(-3.2)).mul(n2.g.mul(1.3).add(.15));
   // (dirt sits in the low parts first: grout, cracks, the bottoms of ribs)
   const low: N = float(1).sub(colour.a);
-  const soot: N = clamp(streak.mul(1.15).add(foot).add(damp.mul(.55)).mul(low.mul(.7).add(.65)), 0, 1).mul(upright).mul(surf.y).mul(sky.dirt);
+  const soot: N = clamp(streak.mul(1.15).add(foot).add(damp.mul(.55)).add(exp(piece.y.sub(py).mul(-2.6)).mul(smoothstep(.35, .75, thin)).mul(made).mul(.75)).mul(low.mul(.7).add(.65)), 0, 1).mul(upright).mul(surf.y).mul(sky.dirt);
   const lying: N = smoothstep(.35, .8, n1.g.add(low.mul(.35))).mul(level).mul(surf.y).mul(sky.dirt).mul(float(.6).sub(paint.a.mul(sky.wet).mul(.3)));
   const grime: N = max(soot, lying);
   const stain: N = mix(vec3(.035, .028, .02), vec3(.085, .045, .02), smoothstep(.45, .7, n1.a));
@@ -94,36 +121,40 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const film: N = rain.mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
 
   // rust breaks through paint and tin in patches, with a dark run under each
-  const rusts: N = uniformArray(SCANS.map((s) => (s.rusts ? 1 : 0))).element(at), n3: N = texture(dirt.noise, face.mul(3.3)), sore: N = n1.r.mul(.5).add(n2.r.mul(.32)).add(n3.r.mul(.18)).add(thin.sub(.5).mul(.12)), rust: N = smoothstep(.565, .63, sore).mul(rusts), stainRun: N = smoothstep(.49, .62, sore.add(thin.sub(.5).mul(.3))).mul(rusts).mul(.5);
+  const rusts: N = uniformArray(SCANS.map((s) => (s.rusts ? 1 : 0))).element(at), n3: N = texture(dirt.noise, face.mul(3.3)), sore: N = n1.r.mul(.5).add(n2.r.mul(.32)).add(n3.r.mul(.18)).add(thin.sub(.5).mul(.12)).add(own1.sub(.55).mul(made).mul(.13)), rust: N = smoothstep(.565, .63, sore).mul(rusts), stainRun: N = smoothstep(.49, .62, sore.add(thin.sub(.5).mul(.3))).mul(rusts).mul(.5);
   // (the scans were taken in daylight and lean yellow; this city is lit cold from above)
   let base: N = mix(vec3(grey(skin)), skin, .8).mul(vec3(.95, 1, 1.06)).mul(cloud).mul(tint);
   base = mix(base.mul(float(1).sub(stainRun.mul(.6))), mix(vec3(.05, .018, .01), vec3(.32, .13, .05), smoothstep(.3, .7, n3.r.mul(.6).add(n2.g.mul(.4)))).mul(grey(skin).mul(1.5).add(.6).min(1.3)), rust.mul(.9));
   base = mix(base, stain, grime.mul(.86));
+  base = base.mul(float(1).add(own1.sub(.45).mul(piece.z).mul(2).mul(made))).mul(max(seam.mul(float(.3).add(n2.g.mul(.5))), hole.mul(.75)).oneMinus());
   // joints and cracks hold dirt and shade: seen from afar they are most of what is left of a floor
-  base = base.mul(smoothstep(-.05, .5, colour.a).mul(level.mul(.72)).add(float(1).sub(level.mul(.72))));
+  base = base.mul(smoothstep(-.05, .5, deep).mul(level.mul(.72)).add(float(1).sub(level.mul(.72))));
   // (a porous wall soaks up water and goes dark; glazed tile hardly changes)
   const soaks: N = smoothstep(.25, .75, relief.b);
   base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)))).mul(float(1).sub(pool.mul(.42)));
 
+  const ribs: N = ribbed.mul(rust.oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22);
-  const slope: N = relief.rg.mul(2).sub(1).add(grain).mul(float(1).sub(pool.mul(.94))).mul(float(1).sub(plain));
+  const slope: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(.94))).mul(float(1).sub(plain));
   const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, rough.mul(.42).add(.05), film);
   rough = mix(rough, float(.045), pool);
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
-  const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16);
-  rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1));
+  const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
+  rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());
 
   // a tube is coloured glass round a hot core: nearly white where one looks straight into it, deep colour at its edge
   const into: N = clamp(dot(normalWorldGeometry, cameraPosition.sub(P).normalize()), 0, 1), core: N = into.mul(into).mul(into).mul(step(.35, surf.z));
   const own: N = mix(tint, mix(tint, vec3(1), .07), core).mul(mix(float(1), float(.62).add(core.mul(.5)), step(.35, surf.z))).mul(surf.z).mul(BRIGHTEST).mul(sky.power);
   mat.colorNode = mix(base, tint.mul(float(1).sub(step(.01, surf.z).mul(.85))), plain);
   mat.roughnessNode = mix(rough, mix(float(.75), float(.2), paint.a), plain);
-  mat.metalnessNode = surf.w;
+  mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
   mat.aoNode = mix(flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
+  const { through } = extra;
+  if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
   mat.emissiveNode = extra.mirror ? own.add(extra.mirror(rough, slope).mul(level).mul(float(1).sub(plain))) : own;
   return mat;
 }

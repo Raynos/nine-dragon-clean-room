@@ -31,13 +31,14 @@ const SCHEMA = { type: 'object', additionalProperties: false, required: ['pictur
   properties: { picture: { type: 'integer' }, canGoIn: { type: 'boolean' }, why: { type: 'string' } } } } } };
 
 async function main() {
-  const { values: arg } = parseArgs({ options: { at: { type: 'string' }, out: { type: 'string' }, newcomers: { type: 'string', default: '3' }, session: { type: 'string', default: 'nine-dragon-look' } } });
-  if (!arg.at || !arg.out) { console.error('usage: node tools/look/judge/doors.mjs --at http://localhost:<port>/look/ --out <folder>'); process.exit(2); }
+  const { values: arg } = parseArgs({ options: { at: { type: 'string' }, out: { type: 'string' }, newcomers: { type: 'string', default: '3' }, session: { type: 'string' } } });
+  if (!arg.at || !arg.out || !arg.session) { console.error('usage: node tools/look/judge/doors.mjs --at http://localhost:<port>/look/ --out <folder> --session <a browser name of your own>'); process.exit(2); }
   const out = resolve(arg.out), ab = (...a) => execFileSync('agent-browser', ['--session', arg.session, ...a], { encoding: 'utf8', timeout: 180000 });
   mkdirSync(out, { recursive: true });
   ab('set', 'viewport', '1280', '800'); ab('open', `${arg.at}?still&ratio=1&place=lane`);
   for (let i = 0; !/yes/.test(ab('eval', 'document.body.dataset.ready')); i++) { if (i > 90) throw new Error('the test ground did not open'); await new Promise((r) => setTimeout(r, 1000)); }
   DOORS.forEach((d, i) => { ab('eval', `window.__camera.hold(${JSON.stringify(view(d))}).then(() => 'held')`); ab('screenshot', join(out, `door-${i}.png`)); });
+  ab('close'); // (an open page holds gigabytes)
   let all = 0;
   for (let n = 1; n <= Number(arg.newcomers); n++) {
     const dir = join(out, `newcomer-${n}`), order = DOORS.map((_, i) => i).sort(() => Math.random() - .5), key = Object.fromEntries(order.map((d, i) => [i + 1, DOORS[d][2]])), sheet = join(dir, 'sheet.jpg'), answer = join(dir, 'answer.json');

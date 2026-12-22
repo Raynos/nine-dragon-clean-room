@@ -2,6 +2,7 @@
 // walls, windows and bridges, each farther back and higher. A test ground: not the city, and not a plan of it.
 import { ROOMS } from '../parts/panes';
 import { GOLD, GREEN, PINK, RED, TEAL, VIOLET, WARM, arch, awning, balcony, coveredBridge, hangSign, lantern, neonSign, rail, shop, stool } from '../parts/parts';
+import { aerial, airBox, cage, greens, homeBalcony, leanTo, line, tank, washing } from '../doors/hanging';
 import type { Paint, Shape, V3 } from '../parts/shape';
 import type { Steam } from '../parts/steam';
 import { BAY, dice, house, type Kind, type RGB, type Spot } from './street';
@@ -12,7 +13,8 @@ export const HALF = 5.2;
 const SHOPS = 5, FLOORS = 2, TALL = 3.7 + FLOORS * 2.95, NEAR = 6, LAYERS = 11, STEP = 15;
 const BACK = NEAR - SHOPS * BAY;
 
-export const GORGE_SPOT: Spot = { eye: [.6, 1.45, 3.4], yaw: 1, pitch: 14, fov: 66 };
+/** as low as somebody who sits on a stool: 02b looks up from there, so that people stand tall before the light */
+export const GORGE_SPOT: Spot = { eye: [.4, .6, 4], yaw: 4, pitch: 19, fov: 58 };
 
 interface Block { side: 1 | -1; x: number; z0: number; z1: number; high: number; seed: number }
 /** The far walls step in and out by turns, so that every second front shows its windows, and rise as they go back. */
@@ -26,24 +28,26 @@ const ENDS = [{ x: -13, wide: 24, z: BACK - 7 * STEP, high: 46 }, { x: 15, wide:
 interface Way { z: number; y: number; kind: 'arch' | 'covered' }
 const WAYS: Way[] = (() => {
   const r = dice(5), out: Way[] = [{ z: -24, y: 13, kind: 'arch' }];
-  for (let i = 0; i < LAYERS; i++) for (let k = 0; k < 1 + (i & 1); k++) out.push({ z: BACK - i * STEP - 2 - r() * 11, y: 16 + k * 21 + r() * 12 + i * 2.2, kind: r() < .24 ? 'covered' : 'arch' });
+  for (let i = 0; i < LAYERS; i++) for (let k = 0; k < 1 + (i & 1); k++) out.push({ z: BACK - i * STEP - 2 - r() * 11, y: 16 + k * 21 + r() * 12 + i * 2.2, kind: r() < .24 && i > 4 ? 'covered' : 'arch' });
   return out;
 })();
 
-const SKINS: [string, RGB][] = [['concrete-stained', [.62, .66, .7]], ['concrete-cast', [.6, .64, .7]], ['plaster-mossy', [.56, .6, .6]], ['concrete-boards', [.62, .65, .7]]];
+export type Skin = [scan: string, tint: RGB];
+const SKINS: Skin[] = [['concrete-stained', [.62, .66, .7]], ['concrete-cast', [.6, .64, .7]], ['plaster-mossy', [.56, .6, .6]], ['concrete-boards', [.62, .65, .7]]];
 
+const frames: RGB[] = [[1.6, 1.9, 1.7], [2, 1.5, 1.3], [1, 1.5, 1.3]];
 const LIT: RGB[] = [[1.5, .92, .46], [1.5, 1, .55], [1.45, 1.08, .7], [1.5, .8, .36], [.8, 1.15, 1.4]];
 interface Stack { x0: number; x1: number; high: number; floor: number; from: number; steps: { y0: number; y1: number; out: number }[]; paint: Paint }
 /** A wall is a row of narrow houses that lean on each other. Each has its own width, height, floors and colour, and steps in
  *  and out as it climbs, because everybody built on top of somebody else. */
-function stacks(wide: number, high: number, r: () => number, foot = 3.2): Stack[] {
+function stacks(wide: number, high: number, r: () => number, foot = 3.2, skins = SKINS): Stack[] {
   const out: Stack[] = [], h = wide / 2;
   for (let x = -h; x < h - .1;) {
     let w = 2 + r() * 1.7; if (h - x - w < 1.7) w = h - x;
-    const skin = SKINS[Math.floor(r() * SKINS.length)], shade = 1.25 + r() * 1.05, floor = 2.45 + r() * .65, from = foot + r() * .5, top = high * (.72 + r() * .3), steps: Stack['steps'] = [];
+    const skin = skins[Math.floor(r() * skins.length)], shade = 1.7 + r() * 1.2, floor = 2.45 + r() * .65, from = foot + r() * .5, top = high * (.72 + r() * .3), steps: Stack['steps'] = [];
     let y = from, stick = out.length % 2 ? 1.3 + r() * 1.1 : r() * .7;
     while (y < top) { const y1 = y + floor * (1 + Math.floor(r() * 3)); steps.push({ y0: y, y1, out: stick }); y = y1; const by = (.45 + r() * .95) * (r() < .5 ? -1 : 1); stick = stick + by < 0 || stick + by > 2.7 ? stick - by : stick + by; stick = Math.min(2.7, Math.max(0, stick)); }
-    out.push({ x0: x, x1: x + w, high: y, floor, from, steps, paint: { scan: skin[0], tint: skin[1].map((c) => c * shade) as unknown as RGB, wet: .6, grime: 1 } }); x += w;
+    out.push({ x0: x, x1: x + w, high: y, floor, from, steps, paint: { scan: skin[0], tint: skin[1].map((c) => c * shade) as unknown as RGB, wet: .9, grime: .6 } }); x += w;
   }
   return out;
 }
@@ -57,13 +61,17 @@ function figure(s: Shape, x: number, y: number, z: number, tall: number): void {
 }
 
 /** One far wall. `toEye` is the end of the wall (-1 or 1 along x) that faces those who walk up the street. */
-function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true): void {
-  const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0), paint = row[0].paint, h = wide / 2;
+export function farWall(s: Shape, wide: number, high: number, seed: number, near: boolean, toEye: -1 | 0 | 1, shops = true, o: { skins?: Skin[]; /** hardly a lamp is lit, and awnings are hung by whoever asks */ day?: boolean } = {}): void {
+  const r = dice(seed + 400), row = stacks(wide, high, r, shops ? 3.2 : 0, o.skins), paint = row[0].paint, h = wide / 2;
   if (shops) s.quad([-h, 0, 0], [h, 0, 0], [h, 3.9, 0], [-h, 3.9, 0], paint);
   // (what is far must shine through more air)
   const through = seed >= 700 ? 3.2 : near ? 1.1 : 1.9;
+  // (cheap ones from 45 m on)
+  const far = (seed >= 4 && seed < 300) || seed >= 700; let one = seed * 1000;
   const windowAt = (x: number, y: number, z: number, wd: number, tl: number, right?: V3): void => {
-    const lit = r() < .62; s.pane({ at: [x, y, z], right, wide: wd, tall: tl, room: Math.floor(r() * 8), lit: lit ? (.6 + r() * 1.5) * through : 0, colour: LIT[Math.floor(r() * LIT.length)] });
+    const lit = r() < (o.day ? .06 : .62); s.pane({ at: [x, y, z], right, wide: wd, tall: tl, room: Math.floor(r() * 8), lit: lit && o.day ? .4 : lit ? (.6 + r() * 1.5) * through : 0, colour: LIT[Math.floor(r() * LIT.length)] });
+    // (in the sun a window without a frame is a black hole)
+    if (o.day && near && !right) { const f: Paint = { scan: 'metal-green', tint: frames[Math.floor(wd * 97) % 3], grime: .5 }, t = .05, box = (a: number, b: number, c: number, d: number): void => s.box([x + a, y + b, z - .01], [x + c, y + d, z + .05], f, { skip: 'z' }); box(-t, -t, wd + t, 0); box(-t, tl, wd + t, tl + t); box(-t, 0, 0, tl); box(wd, 0, wd + t, tl); for (let i = 1, n = Math.max(2, Math.round(wd / .5)); i < n; i++) box(wd * i / n - .02, 0, wd * i / n + .02, tl); box(0, tl * .68, wd, tl * .68 + .04); s.box([x - .12, y - .14, z], [x + wd + .12, y - .05, z + .14], { scan: 'concrete-plain', tint: [1.5, 1.5, 1.5], grime: .8 }, { skip: 'z' }); }
     if (lit && !right && seed < 700 && wd > .6 && r() < .12) figure(s, x + wd * (.3 + r() * .4), y, z + .012, Math.min(tl * .9, 1));
   };
   row.forEach((k, at) => {
@@ -75,19 +83,20 @@ function farWall(s: Shape, wide: number, high: number, seed: number, near: boole
       if (near && q.out - under > .3) for (const x of [k.x0 + .15, k.x1 - .15]) s.tube([[x, q.y0 - 1, under + .03], [x, q.y0, q.out - .08]], .045, { scan: 'metal-flaking', tint: [.5, .5, .52], wet: .8, grime: .8 }, 4);
       for (let y = q.y0, f = 0; y < q.y1 - 1; y += k.floor, f++) {
         const z = q.out, tall = k.floor, way = r(), sill = y + .5 + r() * .35;
-        if (way < .26) windowAt(k.x0 + W * .1, sill, z + .012, W * (.55 + r() * .25), 1.15 + r() * .4);
+        const what = r(), mid = (k.x0 + k.x1) / 2;
+        if (way < .26) { const wd = W * (.55 + r() * .25), tl = 1.15 + r() * .4; windowAt(k.x0 + W * .1, sill, z + .012, wd, tl); s.at([k.x0 + W * .1 + wd / 2, what < .55 ? sill : sill + tl + .22, z], 0, () => { if (what < .55) cage(s, { wide: wd, tall: tl, seed: ++one, far }); else leanTo(s, { wide: wd + .4, seed: ++one, far }); }); }
         else if (way < .5) { const a = W * (.2 + r() * .16), b = W * (.16 + r() * .2); windowAt(k.x0 + W * .1, sill, z + .012, a, .8 + r() * .7); windowAt(k.x1 - W * .1 - b, sill + r() * .35, z + .012, b, .6 + r() * .8); }
         else if (way < .72) {
           // a room hung on the front, with a tin roof of its own
-          const x0 = k.x0 + W * r() * .3, x1 = x0 + W * (.5 + r() * .2), o = z + .5 + r() * .65, y0 = y + .12, y1 = y + tall - .35 - r() * .3, coat: Paint = { scan: ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green'][Math.floor(r() * 6)], tint: [.72, .76, .8], wet: .7, grime: 1 };
+          const x0 = k.x0 + W * r() * .3, x1 = x0 + W * (.5 + r() * .2), o = z + .5 + r() * .65, y0 = y + .12, y1 = y + tall - .35 - r() * .3, coat: Paint = { scan: ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green'][Math.floor(r() * 6)], tint: [1.15, 1.22, 1.3], wet: .9, grime: .7 };
           s.box([x0, y0, z], [x1, y1, o], coat, { skip: 'z' }); s.box([x0 - .14, y1, z], [x1 + .14, y1 + .06, o + .28], TIN, { skip: 'z' });
           const n = x1 - x0 > 1.7 ? 2 : 1, step = (x1 - x0) / n; for (let c = 0; c < n; c++) windowAt(x0 + step * (c + .12), y0 + .5, o + .012, step * (.5 + r() * .26), Math.min(y1 - y0 - .65, .8 + r() * .6));
           if (toEye) windowAt(toEye < 0 ? x0 - .012 : x1 + .012, y0 + .55, toEye < 0 ? z + .1 : o - .1, o - z - .2, .8, toEye < 0 ? [0, 0, 1] : [0, 0, -1]);
         } else if (way < .88) {
           windowAt(k.x0 + W * .16, y + .12, z + .012, W * .34, 1.9); if (r() < .6) windowAt(k.x0 + W * .6, sill, z + .012, W * .26, 1);
-          if (near) s.at([(k.x0 + k.x1) / 2, y + .1, z], 0, () => balcony(s, { wide: W * .86, out: .85, kind: r() < .45 ? 'cage' : r() < .6 ? 'rail' : 'wall', plants: r() < .5 ? 2 : 0, seed: seed * 31 + at * 7 + f }));
-          else s.box([k.x0 + W * .07, y - .05, z], [k.x1 - W * .07, y + .92, z + .8], { ...k.paint, tint: [.62, .66, .68] }, { skip: 'z' });
-        } else { windowAt(k.x0 + W * (.15 + r() * .3), sill + .2, z + .012, .6 + r() * .3, .6 + r() * .4); if (near) s.box([k.x1 - 1.05, y + .4, z], [k.x1 - .3, y + .92, z + .4], { scan: 'metal-sheet', tint: [1, 1, .95], wet: .8, grime: 1 }, { skip: 'z' }); }
+          s.at([mid, y + .1, z], 0, () => homeBalcony(s, { wide: W * .86, seed: ++one, far }));
+        } else { windowAt(k.x0 + W * (.15 + r() * .3), sill + .2, z + .012, .6 + r() * .3, .6 + r() * .4); s.at([k.x1 - .7, y + .4, z], 0, () => airBox(s, { seed: ++one, far })); }
+        if (way > .26 && way < .5) { if (what < .4) s.at([mid, y + tall - .2, z], 0, () => washing(s, { wide: W * .8, seed: ++one, far })); else if (what < .65) s.at([mid, y + .35, z], 0, () => greens(s, { wide: W * .7, seed: ++one, far })); }
         // where a house stands out from its neighbour, its side has a window too: seen along a wall, those are the ones that show
 const past = toEye ? outAt(beside, y + tall / 2) : 9, free = z - past; if (free > .6) {
           const n = free > 1.7 ? 2 : 1, one = free / n, X = toEye < 0 ? k.x0 : k.x1, way2: V3 = toEye < 0 ? [0, 0, 1] : [0, 0, -1];
@@ -99,14 +108,14 @@ const past = toEye ? outAt(beside, y + tall / 2) : 9, free = z - past; if (free 
     // a hut, a tank or nothing on each roof, and a mast here and there
     const last = k.steps[k.steps.length - 1].out, a = k.x0 + W * r() * .3, t = 1.4 + r() * 2.2;
     if (r() < .75) s.box([a, k.high, -2.4], [a + W * (.4 + r() * .3), k.high + t, last - .3], { scan: ['metal-sheet', 'concrete-dark', 'roof-tin'][Math.floor(r() * 3)], tint: [.8, .8, .82], wet: .8, grime: .8 }, { skip: 'y' });
-    if (r() < .5) s.tube([[a + .3, k.high, -.8], [a + .3, k.high + t + 1.5 + r() * 2.5, -.8]], .03, { scan: 'metal-flaking', tint: [.5, .5, .5] }, 4);
+    const top = r(); if (top < .5) s.at([k.x1 - .6, k.high, last - .7], r() * 360, () => { if (top < .28) aerial(s, { seed: ++one, far }); else tank(s, { seed: ++one, far }); });
   });
   if (!shops) return;
   // the street floor is shops, side by side, open to the street: one band of warm light to the very back
   for (let b = 0; b < Math.round(wide / 3.6); b++) {
     const w3 = wide / Math.round(wide / 3.6), x = -h + b * w3; if (r() < .16) continue;
     const room = [ROOMS.roast, ROOMS.goods, ROOMS.tea, ROOMS.tailor, ROOMS.noodleShop][Math.floor(r() * 5)], cloth = ([[.8, .22, .18], [.5, .5, .46], [.35, .45, .4], [.85, .5, .3]] as RGB[])[Math.floor(r() * 4)];
-    if (near) s.at([x + w3 / 2, 0, .8], 0, () => { shop(s, { wide: w3 - .3, high: 2.7, room, lit: 1, front: ['tile-brown', 'wood-dark', 'tile-white'][Math.floor(r() * 3)] }); s.at([0, 3.05, 0], 0, () => awning(s, { wide: w3 - .1, out: 1.2, drop: .4, tint: cloth })); });
+    if (near) s.at([x + w3 / 2, 0, .8], 0, () => { shop(s, { wide: w3 - .3, high: 2.7, room, lit: o.day ? .35 : 1, front: ['tile-brown', 'wood-dark', 'tile-white'][Math.floor(r() * 3)] }); if (!o.day) s.at([0, 3.05, 0], 0, () => awning(s, { wide: w3 - .1, out: 1.2, drop: .4, tint: cloth })); });
     else { s.pane({ at: [x + .15, .1, .06], wide: w3 - .3, tall: 2.6, room, lit: .8 + r() * .5 }); s.box([x + .15, 0, .06], [x + w3 - .9, .95, .6], { scan: 'wood-dark', tint: [.8, .7, .6], wet: .4 }, { skip: 'yz' }); const c: Paint = { scan: 'plaster-pink', tint: cloth, wet: 1 }; s.quad([x, 2.7, 1.2], [x + w3, 2.7, 1.2], [x + w3, 3.1, 0], [x, 3.1, 0], c); if (b % 2 === 0) s.lamp({ at: [x + w3 / 2, 2.1, 1.1], colour: WARM, power: 26, reach: 8, kind: 'room' }); }
     if (near) for (const q of [x, x + w3 - .15]) s.box([q, 0, 0], [q + .15, 3.1, .86], paint, { skip: 'yz' });
   }
@@ -125,14 +134,16 @@ export const GORGE_BOXES: Box[] = [
   ...BLOCKS.map((b): Box => b.side < 0 ? [[-b.x - 22, 0, b.z1], [-b.x, b.high * .9, b.z0]] : [[b.x, 0, b.z1], [b.x + 22, b.high * .9, b.z0]]),
   ...JUTS, [[-HALF - 14, TALL, BACK], [-HALF - .9, TALL + 22, 0]], [[HALF + .9, TALL, BACK], [HALF + 14, TALL + 18, 0]],
   ...ENDS.map((e): Box => [[e.x - e.wide / 2, 0, e.z - 12], [e.x + e.wide / 2, e.high, e.z]]),
+  // the awnings, all in one: without them the sky lights the pavement and the counters right through the cloth
+  [[-HALF, 2.7, BACK], [-HALF + 1.3, 3, NEAR]], [[HALF - 1.3, 2.7, BACK], [HALF, 3, NEAR]],
   ...WAYS.map((w): Box => [[-16, w.y - .7, w.z - 1.4], [16, w.y + .4, w.z + 1.4]]),
   [[-40, -1, BACK - LAYERS * STEP], [40, 0, 12]],
 ];
 
 /** An arched bridge from wall to wall, its deck at y = 0: rails, and a warm edge of light under the deck. */
 function crossing(s: Shape, span: number, seed: number, near: boolean): void {
-  const r = dice(seed + 60), rise = Math.min(4.4, span * .2), top = rise + .55, half = span / 2;
-  s.at([0, -top, 0], 0, () => arch(s, { span: span - .4, rise, deep: 2.2, over: .55, foot: .4, steps: near ? 20 : 14 }));
+  const r = dice(seed + 60), rise = Math.min(2.6, span * .13), top = rise + .34, half = span / 2;
+  s.at([0, -top, 0], 0, () => arch(s, { span: span - .4, rise, deep: 2, over: .34, foot: .4, steps: near ? 20 : 14, paint: { scan: 'concrete-stained', tint: [1.7, 1.85, 2], wet: 1, grime: .5 } }));
   for (const z of [-1.05, 1.05]) rail(s, [[-half, .22, z], [half, .22, z]], { every: near ? 1.5 : 2.4, paint: { scan: 'metal-flaking', tint: [.6, .62, .66], wet: 1, grime: .5 } });
   s.box([-half, .02, 1.25], [half, .055, 1.29], { scan: 'plain', tint: [1, .66, .34], glow: .1 });
 }
@@ -149,7 +160,7 @@ export function gorge(s: Shape, wet: Shape = s): void {
 
   // big single characters on brackets over the street
   const signs: [string, RGB, RGB, number, number, number, number][] = [['麵', RED, RED, -1, -5.6, 4.5, 2.1], ['茶', PINK, PINK, -1, -12.5, 4.3, 1.5], ['藥', PINK, VIOLET, 1, -14.2, 4.3, 1.75], ['酒', GREEN, GREEN, 1, -11.4, 6, 1.7], ['押', GOLD, RED, 1, -3.2, 4.5, 1.9], ['冰', TEAL, TEAL, -1, -16.4, 6.4, 1.4]];
-  for (const [text, colour, edge, side, z, y, size] of signs) s.at([side * HALF, y, z], side < 0 ? 90 : -90, () => hangSign(s, text, { size, colour, edge, off: 1.3, turn: side < 0 ? 52 : -52, board: { scan: 'wood-planks', tint: colour === GREEN || colour === TEAL ? [.4, .62, .54] : colour === GOLD ? [.95, .66, .36] : [.9, .4, .34], wet: .9, grime: 1 } }));
+  for (const [text, colour, edge, side, z, y, size] of signs) s.at([side * HALF, y, z], side < 0 ? 90 : -90, () => hangSign(s, text, { size, colour, edge, power: colour === GOLD ? 11 : 26, off: 1.3, turn: side < 0 ? 52 : -52, board: { scan: 'wood-planks', tint: colour === GREEN || colour === TEAL ? [.4, .62, .54] : colour === GOLD ? [.95, .66, .36] : [.9, .4, .34], wet: .9, grime: 1 } }));
 
   for (const b of BLOCKS) {
     const long = b.z0 - b.z1, mid = (b.z0 + b.z1) / 2, near = b.seed < 8;
@@ -173,6 +184,8 @@ export function gorge(s: Shape, wet: Shape = s): void {
 
   // tables in front of the noodle shop, lanterns on wires, a kerb of stools
   for (const [x, z] of [[-HALF + 2, -1.2], [-HALF + 2.2, -4.4]] as const) { s.box([x - .45, .7, z - .7], [x + .45, .76, z + .7], { scan: 'wood-planks', tint: [.8, .6, .5], wet: .7 }, { bevel: .012 }); for (const a of [-1, 1]) for (const b of [-1, 1]) s.box([x + a * .38 - .03, 0, z + b * .6 - .03], [x + a * .38 + .03, .7, z + b * .6 + .03], { scan: 'wood-dark', tint: [1.2, .7, .5], wet: .5 }, { skip: 'yY' }); for (const b of [-.35, .4]) s.at([x + .85, 0, z + b], 0, () => stool(s)); }
+  // washing lines from house to house, over everybody's head
+  for (const [z, y] of [[-9, 11.5], [-19, 13], [-27, 17], [-38, 15]] as const) line(s, [-HALF - 1, y, z], [HALF + 1, y + .8, z - 1.2], { seed: 5000 - z, far: z < -30 });
   const r = dice(12);
   for (let i = 0; i < 4; i++) { const z = -7 - i * 4, y = 6.2 + r() * 4, n = 14, p = (k: number): V3 => [-HALF + HALF * 2 * k / n, y - Math.sin(k / n * Math.PI) * .7, z + k * .05]; s.tube(Array.from({ length: n + 1 }, (_, k) => p(k)), .012, { scan: 'plain', tint: [.02, .02, .02] }, 4); if (i % 2 === 0) for (const k of [2, 5, 9, 12]) { const q = p(k); s.at([q[0], q[1] - .62, q[2]], 0, () => lantern(s, { size: .26 })); } }
 }
