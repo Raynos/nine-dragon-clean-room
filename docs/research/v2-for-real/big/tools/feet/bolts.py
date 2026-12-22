@@ -62,7 +62,7 @@ def main(argv):
     try: import boltsum
     except ImportError: raise SystemExit('upper/boltsum.py is not here: the bolts of the upper city can not be counted, no answer')
     count = boltsum.count(P); over, good, blank = judge(d['held'], I, {i: 0 if v[4].startswith('wall') else v[0] for i, v in count.items()}, {i: boltsum.length(I[i], v) for i, v in count.items()} if hasattr(boltsum, 'length') else {}); lost = {x['piece'] for x in d['noResult']} | {q['id'] for q in d['feet'] if q.get('tips')}; sure = [x for x in over if x['piece'] not in lost]
-    print(f"city {d['version']}: {len(over)+len(good)} bolted pieces judged, {len(sure)} over their bolts, {len(over)-len(sure)} more over whose building had no result in some load")
+    print(f"city {d['version']}, forces by {d.get('tester', 'a tester not named')}: {len(over)+len(good)} bolted pieces judged, {len(sure)} over their bolts, {len(over)-len(sure)} more over whose building had no result in some load")
     g = collections.defaultdict(list); [g[x['owner'], family(x['piece'])].append(x) for x in over if str(x['bolts']).startswith('needle')]
     for (o, k), v in g.items(): m = max(v, key=lambda x: x['used']); print(f"NEEDLES   {o:9s}{k}: {len(v)} over, the worst {m['piece']}: {m['pull']} kN pull, {m['load']}, {m['rock']:.0f} kPa on the cone, {m['bolts']} and needs {m['needs']}")
     for x in over:
@@ -70,7 +70,7 @@ def main(argv):
     notch = [i for i, v in count.items() if v[4].startswith('wall')]; print(f"in a notch, not on bolts, to be summed by hand: {len(notch)} {', '.join(notch[:6])}")
     g = collections.defaultdict(list); [g[x['owner'], family(x['piece'])].append(x) for x in blank]; print(f'\nNOT JUDGED, no number of bolts given: {len(blank)} pieces. Family, how many, most bolts one of them would need')
     for (o, k), v in sorted(g.items(), key=lambda t: -max(x['needs'] for x in t[1])): m = max(v, key=lambda x: x['needs']); print(f"   {o:9s}{k}: {len(v)}, {m['needs']} ({m['piece']}: {m['pull']} pull, {m['across']} across, {m['load']})")
-    bad = {x['drawn'] for x in over+blank} | lost; json.dump(dict(version=d['version'], parts=d['sum'].get('parts', 'all'), summed=sorted({x['drawn'] for x in good}-bad), noResult=sorted(x['drawn'] or x['piece'] for x in good if x['drawn'] in lost or x['piece'] in lost), over=over, notJudged=blank, judged=len(over)+len(good)), open(os.path.join(os.path.dirname(os.path.abspath(file)), os.path.basename(file).replace('slide', 'bolts', 1)), 'w'), indent=0)
+    bad = {x['drawn'] for x in over+blank} | lost; json.dump(dict(version=d['version'], tester=d.get('tester'), parts=d['sum'].get('parts', 'all'), summed=sorted({x['drawn'] for x in good}-bad), noResult=sorted(x['drawn'] or x['piece'] for x in good if x['drawn'] in lost or x['piece'] in lost), over=over, notJudged=blank, judged=len(over)+len(good)), open(os.path.join(os.path.dirname(os.path.abspath(file)), os.path.basename(file).replace('slide', 'bolts', 1)), 'w'), indent=0)
     must = late(D, d['version']) and blank; print('' if not blank else 'A fault: no anchor without a number' if must else 'Not a fault yet: it becomes one from the second new city after f37db57e on'); return bool(sure or must)
 
 

@@ -22,12 +22,14 @@ HELD. Everything the tester ties to rock by more than friction (anchored, cast o
 whether anything is drawn there. Here it counts as drawn only where the piece goes INTO the drawn rock, rock on both sides of it, and BOND kPa of that skin is enough. No script of the city draws a bolt, so a bolt can't be found.
 NOT IN IT: what had no way to the ground before the first sum, what gives way later, rock that breaks away as a wedge, water under a foot, earthquakes."""
 import os; os.environ['VECLIB_MAXIMUM_THREADS'] = '1'      # before numpy is loaded: with more threads the tester's last digits, and now and then its answer, change from run to run. Set outright, whatever the shell says
-import collections, json, math, re, sys, time
+import collections, hashlib, json, math, re, sys, time
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path.insert(0, TOOLS+'/collapse-fast')
+HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE); sys.dont_write_bytecode = True
+FAST = os.path.abspath(os.environ.get('FASTCORE') or TOOLS+'/collapse-fast'); sys.path.insert(0, FAST)      # FASTCORE=FOLDER: a frozen collapse-fast. It takes the core.py in the folder collapse beside it, whatever main holds by now
 import fastcore
 from scipy.optimize import linprog, nnls
 core = fastcore.use()
+TESTER = 'core.py '+hashlib.sha1(open(os.path.dirname(FAST)+'/collapse/core.py', 'rb').read()).hexdigest()[:8]      # by what it says, not by what git says of main
 # Friction. Rock: the lead's rule; NAVFAC DM 7.02, table 1, has .70 for mass concrete on clean sound rock. The others are the low end of the same table: gravel and coarse sand .55, fine to medium sand .45, fine sand .35 (read in copies of the table, not in the original).
 LIMIT = {'rock_strong': .6, 'rock': .6, 'rock_weak': .55, 'soil': .45, 'fill': .35}
 NEAR = .75               # share of the limit from which a foot is named: .45 on rock
@@ -272,7 +274,7 @@ def family(i): return re.sub(r'\d+', '#', i)
 
 
 def main():
-    opt = dict(a.split('=', 1) for a in sys.argv[1:]); D = os.path.abspath(os.environ.get('JOIN_DIR', '.')); ALL, OUT = D+'/all', os.path.abspath(opt.get('out', D)); os.makedirs(OUT, exist_ok=True); os.environ.setdefault('COLLAPSE', TOOLS+'/collapse'); os.environ['WIND'] = opt.get('wind', os.environ.get('WIND', '1')); os.chdir(ALL); sys.path.insert(0, ALL); sys.argv = ['teststand.py']; import teststand as T
+    opt = dict(a.split('=', 1) for a in sys.argv[1:]); D = os.path.abspath(os.environ.get('JOIN_DIR', '.')); ALL, OUT = D+'/all', os.path.abspath(opt.get('out', D)); os.makedirs(OUT, exist_ok=True); os.environ['COLLAPSE'] = os.path.dirname(FAST)+'/collapse'; os.environ['WIND'] = opt.get('wind', os.environ.get('WIND', '1')); os.chdir(ALL); sys.path.insert(0, ALL); sys.argv = ['teststand.py']; import teststand as T
     t0 = time.time(); parts = opt.get('parts', 'all'); sel = json.loads(json.dumps(T.pick(parts))); d, _ = T.export(sel, parts); c0 = T.City(json.loads(json.dumps(d)), log=lambda *a: None); T.touching(d, c0); T.set_wind(d, c0); d = T.double(d, float(opt.get('load', 1))); t1 = time.time(); print(f'   read in {t1-t0:.0f} s', flush=True)
     rock = land(ALL, T.ground); c = T.wind.put(T.City(d, log=lambda *a: None)); r = solve(c, shapes(T.PC), rock, lambda *a: print(*a, flush=True)); t2 = time.time(); free, tied = r.free, r.tied; own = {q['id']: q['own'] for q in T.PC}
     for q in free: q.pop('joints'); q['over'] = [r.names[i] for i in q['over']]
@@ -282,7 +284,7 @@ def main():
     total = dict(feet=len(free), fails=n['fails'], noResult=len(none), open=len(opened), near=n['near'], keyed=n['keyed'], settles=n['settles'], tips=n['tips'], holds=n['holds'], lifts=sum(q['lifts'] for q in free), held=len(tied), heldByNothingDrawn=h['nothing drawn'], heldByTooLittle=h['too little let in'], letIn=h['let in'], frictionDoes=h['friction does'], version=V.get('id'), commit=V.get('commit'), parts=parts, load=float(opt.get('load', 1)), wind=float(os.environ['WIND']))
     tidy = lambda v: round(v, 3) if isinstance(v, float) and math.isfinite(v) else 999 if isinstance(v, float) else tidy(float(v)) if isinstance(v, np.floating) else [tidy(x) for x in v] if isinstance(v, (list, np.ndarray)) else {k: tidy(x) for k, x in v.items()} if isinstance(v, dict) else v
     slide = [dict(piece=q['id'], owner=q['own'], at=q['at'], share=q['share'], limit=q['limit'], case=q['load'], pushed=q['pushed'], slips=q['slips']) for q in free if q['say'] == 'fails']
-    json.dump(dict(version=V.get('id'), slide=[tidy(q) for q in slide], noResult=[tidy(q) for q in none], open=opened, sum=total, feet=[tidy(q) for q in free], held=[tidy(q) for q in tied], errors=len(c.err)), open(f"{OUT}/slide{'' if parts == 'all' else '-'+re.sub(r'[^a-z0-9]+', '-', parts)}.json", 'w'), indent=0)
+    json.dump(dict(version=V.get('id'), tester=TESTER, slide=[tidy(q) for q in slide], noResult=[tidy(q) for q in none], open=opened, sum=total, feet=[tidy(q) for q in free], held=[tidy(q) for q in tied], errors=len(c.err)), open(f"{OUT}/slide{'' if parts == 'all' else '-'+re.sub(r'[^a-z0-9]+', '-', parts)}.json", 'w'), indent=0)
     where = lambda q: ', '.join(f'{v:.0f}' for v in q['at']); share = lambda v: f'{v:.2f}' if v < 99 else 'lifted'; m = int(opt.get('n', 30))
     print(f"{len(c.pieces)} pieces, {c.nb} blocks, {c.nj} joints; {t1-t0:.0f} s to read, {t2-t1:.0f} s for the forces. Loads worked out again with feet off the ground: {len(r.caught)} of {len(r.names)}. Input errors {len(c.err)} {c.err[:2]}")
     for say in ('fails', 'no result', 'near', 'keyed', 'settles', 'tips'):
