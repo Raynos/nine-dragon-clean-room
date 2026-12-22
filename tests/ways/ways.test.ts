@@ -71,7 +71,7 @@ describe('routes in tiles', () => {
     const round = nav.path(a, b, Infinity)!; expect(long(a, round)).toBeGreaterThan(straight + 10);
     for (const p of round) expect(p.x > 8 && p.x < 10 && p.z > -10 && Math.abs(p.y - level(3)) < 0.5).toBe(false);
     // the worker's half: feel that column again with the strip gone, and hand the tiles over
-    const next = await Physics.create(), built = await grounds[0].make(); built.geo.solids = built.geo.solids.filter((s) => !(Math.abs(s.y + 0.2 - level(3)) < 0.01 && s.hy === 0.2 && !s.rot && s.x > 8 && s.x < 10)); new Place(next, built.geo);
+    const next = await Physics.create(), built = await grounds[0].make(); built.geo.solids = built.geo.solids.filter((s) => !(Math.abs(s.y + s.hy - level(3)) < 0.01 && !s.rot && s.x > 8 && s.x < 10)); new Place(next, built.geo);
     const id = cellOf(9, level(3), 14), [i, j, k] = id.split(',').map(Number), t = bakeColumn(next, i, k, j, j).get(id)!; expect(t.cm.length).toBeLessThan(baked.tiles.get(id)!.cm.length);
     nav.put(id, t); for (const c of cellsRound(id)) if (nav.tile(c)) nav.gates(c, gatesOf(nav, c));
     expect(nav.path(v(-20, level(5), 14), v(20, level(5), 14))).not.toBeNull();
