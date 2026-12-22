@@ -49,8 +49,9 @@ const GANG = [['cleaver', -1.2, 16.6], ['cleaver', -0.7, 14.9], ['docker', 1.2, 
 export const wardrobeFight: Beat = async ({ game, fresh }) => {
   const { fight, hero } = game, { middle, foot } = STAIR, folk = Folk.of(game); door(game, 'up');
   if (fresh) { game.put('wardrobe'); folk.only('yun', 'peng'); folk.put('yun', -0.8, 33.4, PI); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); }
-  wardrobe(game, STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw); folk.get('peng').looks = () => (men.find((f) => f.alive) ?? { pos: hero.pos }).pos; await street(game);
+  wardrobe(game, STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw); await street(game);
   const level = fight.fighter.level, men: Foe[] = GANG.map(([k, x, z]) => send(fight, k, level, at(x, z, groundAt(z) + 0.1), { facing: Math.atan2(STAIR.wardrobe.x - x, STAIR.wardrobe.z - z), committed: true })); let awake = 0, quiet = 0, t = 0;
+  folk.get('peng').looks = () => (men.find((f) => f.alive) ?? hero).pos;
   // the cart on the edge of the landing, its brake on: down it goes over whoever stands on the steps under it
   const cart = new Cart({ id: 'cart', way: [at(1.7, 19.3, middle.y), at(1.7, middle.to + 0.1, middle.y), at(1.5, foot.z, foot.y), at(1.3, foot.z + 5, foot.y)], brake: at(1.7, 18.7, middle.y + 1.35) }), brought = cartOf(game, cart), was = new Set(game.scene.children), view = new LinesView({ brought }, { fight, hero, place: fight.place }, game.scene); carts.get(game)!.drawn = game.scene.children.filter((o) => !was.has(o));
   return {
