@@ -34,7 +34,7 @@ function side(id: string, looks: Side, o: Partial<Front> = {}): Front {
   const [x0, x1, z0, z1, top] = HOUSES[id]!, [left, right] = ({ e: [[x1 + OUT, z1], [x1 + OUT, z0]], w: [[x0 - OUT, z0], [x0 - OUT, z1]], s: [[x0, z1 + OUT], [x1, z1 + OUT]], n: [[x1, z0 - OUT], [x0, z0 - OUT]] } as const)[looks];
   return { id: `${id} ${looks}`, left, right, foot: [y, y], top, deep: looks === 'e' || looks === 'w' ? x1 - x0 : z1 - z0, doors: [], ...o };
 }
-const shops = (id: string, looks: Side, sells: readonly Trade[], ...doors: FrontDoor[]): Front => side(id, looks, { ground: 'shops', sells, doors });
+const shops = (id: string, looks: Side, sells: readonly Trade[], ...doors: FrontDoor[]): Front => side(id, looks, { ground: 'shops', sells, doors, ...(id === 'tea' ? { corner: true as const } : {}) });
 const rail = (id: string, left: readonly [number, number], right: readonly [number, number]): Front => ({ id, kind: 'rail', left, right, foot: [y, y], top: y, deep: 0, doors: [] });
 const [wx0, wx1, wz0, wz1] = WELL, E = .1;
 
