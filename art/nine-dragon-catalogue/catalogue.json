@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:39:05.305724+00:00",
+  "updated": "2026-12-22T10:41:56.137038+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12704,10 +12704,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-dawns-terrace-sieve-stack-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace"
+      ]
     },
     {
       "id": "tea-terrace.tall-back-basket-with-shoulder-loops",
@@ -16242,10 +16245,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-orchid-house-grocer-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.furnace-foundry",
@@ -17877,10 +17883,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltgate-rain-works-closed-service-hatch",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.fictional-gauge-bank",
@@ -19498,10 +19507,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace"
+      ]
     },
     {
       "id": "balance-cloud-terrace.ornate-stone-planter",
@@ -30713,6 +30725,79 @@
     }
   ],
   "packs": [
+    {
+      "name": "Orchid House • West Market grocer fascia",
+      "desc": "P1 merchant sign with a clear bilingual ivory sign face, three raised amethyst ceramic orchids and a turned brass edge. All three tiers preserve the archive footprint and wall mount. Studio and first-person street comparisons use the exact available LOD2 original.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-orchid-house-grocer-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-orchid-house-grocer-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-orchid-house-grocer-v2-2.webp",
+        "previews/shop-signs-v2-orchid-house-grocer-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Jade Canopy 68 octagonal pavilion",
+      "desc": "Exact-envelope remake of the legacy octagonal pavilion: eight physically shaped ceramic roof sectors, bronze hip ridges, raised standing rolls, carved timber caps and eight column stations. Two original openings and six open rail bays stay true. Three native detail grades, editable deterministic source, and matched outdoor-stage WebGL against the verified archived-source replay. No physics or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-2.webp",
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-3.webp",
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-4.webp",
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-5.webp",
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-6.webp",
+        "previews/ultra-cloud-terrace-jade-canopy-68-octagonal-pavilion-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Siltgate No. 42 closed service hatch",
+      "desc": "Legacy P1 original-fit Rain Works sealed hatch scenery with formed cold cast jamb, physically inset jade leaf, raised trim and open exterior hand grip backed by a closed door. Three modeled tiers, authored editable source, native stage and untouched original source-replay comparator. Art only; no movement, bypass or operational lock.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltgate-rain-works-closed-service-hatch",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-siltgate-rain-works-closed-service-hatch-1.webp",
+      "morePreviews": [
+        "previews/ultra-siltgate-rain-works-closed-service-hatch-2.webp",
+        "previews/ultra-siltgate-rain-works-closed-service-hatch-3.webp",
+        "previews/ultra-siltgate-rain-works-closed-service-hatch-4.webp",
+        "previews/ultra-siltgate-rain-works-closed-service-hatch-5.webp",
+        "previews/ultra-siltgate-rain-works-closed-service-hatch-6.webp"
+      ]
+    },
+    {
+      "name": "Four Dawns • Tea Terraces Nested Sieves",
+      "desc": "Four truly open bent-cane harvest sieves with physical alternating strips, hoop lacing and a short cloth label. Exact inherited envelope and mounting, three verified static tiers with editable source, exact archived before/after.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-dawns-terrace-sieve-stack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-four-dawns-terrace-sieve-stack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-four-dawns-terrace-sieve-stack-v2-2.webp",
+        "previews/ultra-four-dawns-terrace-sieve-stack-v2-3.webp",
+        "previews/ultra-four-dawns-terrace-sieve-stack-v2-4.webp",
+        "previews/ultra-four-dawns-terrace-sieve-stack-v2-5.webp"
+      ]
+    },
     {
       "name": "Kiln 58 • West Market iron-glaze teacup",
       "desc": "Real open cup with a rounded iron-rich rim, russet glaze crystals and trimmed foot. Exact original footprint against the archived ceramic LOD2. Three validated GLBs with smaller textures per tier; same-camera proof and neighboring original ceramics. Standalone art, not gameplay.",
