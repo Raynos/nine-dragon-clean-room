@@ -11,7 +11,7 @@ def words():
     t=open(HERE+'/teststand.py').read(); ask=set(re.findall(r"\bq\.get\('(\w+)'",t))|set(re.findall(r"\bq\['(\w+)'\]",t)); bad=[]
     for f in ('scene.py','sight.py'): l=set(re.findall(r"'(\w+)'",re.search(r"if k in\(([^)]*)\)",open(HERE+'/'+f).read()).group(1))); bad+=[f'{w} ({f})' for w in sorted(ask-l-NOT_DRAWN)]
     if bad: sys.exit('teststand.py asks pieces for words that the drawing does not pass on: '+', '.join(bad)+'. Put them on the list, or they are never seen')
-NOT_DRAWN={'fell','limit','load','reason','round'}      # words of the result, not of a piece
+NOT_DRAWN={'all','fell','limit','load','reason','round'}      # words of the result, not of a piece
 def build(tmp,city):
     words()
     shutil.copytree(HERE,tmp+'/city',ignore=shutil.ignore_patterns('*.jpg','*.npy','*.bin','*.ppm','__pycache__','look','pieces.json','fixed.json')); open(tmp+'/.city-root','w').close(); 'newtower' in city and shutil.copy(ROOT+'/upper/upper_g.py',tmp+'/city/upper_g.txt')
