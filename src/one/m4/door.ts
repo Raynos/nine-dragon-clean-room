@@ -11,6 +11,7 @@ import { CREW } from '../../foes/clips/crew';
 import type { GangRole } from '../../hero/gang';
 import { Stand } from '../../kit/stand';
 import { walks } from '../plain';
+import { TAKEN } from './stock';
 import { shot } from '../standing';
 import { Cast, atHim, far, speaks } from './cast';
 import { Crowd4, type Sits } from './crowd';
@@ -122,9 +123,11 @@ export const squad: Beat = ({ game, fresh }) => {
 export const passage: Beat = (c) => { const k = Cast.in(c.game); if (c.fresh) c.game.put('beside'); k.put('yun', YUN, { x: 0, z: 0.75, facing: 0 }).looks = atHim(c.game); return walks('grille', 'Go in by the grille', { within: 1.9 })(c); };
 
 // ---------------------------------------------------------------- the coat
+/** the grey-brown coat on the rail, until he takes it down for her */
+const hangs = (game: Game, on: boolean): void => { const it = game.scene.getObjectByName(TAKEN); if (it) it.visible = on; };
 /** The door opens a hand's width: he comes out for a coat, and a woman waits for it. Nobody says a word */
 export const theCoat: Beat = ({ game }) => {
-  const c = Cast.in(game); game.put('beside'); c.away('kang'); c.put('yun', YUN, { x: 3.7, z: 1, facing: -PI / 2 }).looks = atHim(game);
+  const c = Cast.in(game); game.put('beside'); hangs(game, true); c.away('kang'); c.put('yun', YUN, { x: 3.7, z: 1, facing: -PI / 2 }).looks = atHim(game);
   const walk = walkers(game); let t = 0, left = false; const at = (s: number, dt: number): boolean => t >= s && t - dt < s, { rack } = DOOR;
   return { hands: 'none', lens: () => ({ ...shot({ x: 2.6, y: 1.75, z: 6.4 }, { x: -1.5, y: 1.15, z: 0.4 }, 42), hero: true }), skip() { left = true; }, stop() { c.away('lady'); c.put('guest', GUEST, { x: 0.35, z: 0.75, facing: PI }); c.clear('lady'); },
     tick(dt) {
@@ -132,6 +135,7 @@ export const theCoat: Beat = ({ game }) => {
       if (at(1, dt) || t === dt) walk.goes('guest', GUEST, { x: 0.3, z: -1.6 }, { x: 0.5, z: 1 }, -PI / 2, 1.1);
       if (at(3.6, dt)) walk.goes('guest', GUEST, { x: 0.5, z: 1 }, { x: rack.x + 0.9, z: 1.15 }, PI, 1.7);
       if (at(4.4, dt)) walk.goes('lady', COLD_LADY, { x: 0.1, z: -2 }, { x: 0.1, z: -0.3 }, 0, 1);
+      if (at(7.4, dt)) hangs(game, false);
       if (at(8, dt)) walk.goes('guest', GUEST, { x: rack.x, z: 1.1 }, { x: 0.55, z: 0.5 }, PI, 1.7);
       if (at(11.2, dt)) { c.away('lady'); walk.goes('lady coat', COATED, { x: 0.1, z: -0.3 }, { x: 0.1, z: -0.3 }, 0, 1); }
       if (at(12.6, dt)) walk.goes('lady coat', COATED, { x: 0.1, z: -0.3 }, { x: 0.1, z: -3 }, PI, 1);
@@ -146,6 +150,7 @@ export const knock: Beat = ({ game, fresh }) => {
 };
 const OUT = [11, 12, 10, 13, 9, 11, 10, 11] as const;
 export const countOut: Beat = ({ game, fresh }) => {
+  hangs(game, false);
   const c = Cast.in(game); (c.has('guest') ?? c.put('guest', GUEST, { x: -0.1, z: 0.75, facing: 0 })).goes(-0.35, 0.35, 0); let told = false;
   return counting(game, fresh, OUT.map((by, i) => ({ who: publicOf(i, 3), by, here: () => { if (!told) { told = true; game.cue('doors-open'); } } })), 0, 'out', { ends: () => game.cue('eighty-seven') });
 };
