@@ -23,6 +23,8 @@ export interface Card {
    *  numbers of pieces: every new city numbers them anew */ covers?: readonly Box[];
   /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
    *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
+  /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under
+   *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
 }
 export interface Asked { readonly phone: boolean }
