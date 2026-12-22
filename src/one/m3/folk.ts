@@ -28,16 +28,18 @@ const plain = (coat: RGB, hem: number, legs: RGB, hair: Outfit['hair'], more: Pa
 export const ROLES = {
   yun: YUN,
   peng: { seed: 61, params: { height: 1.56, build: 0.3, muscle: -0.2, sex: 1, age: 63, skin: 0.4 }, outfit: plain([0.24, 0.05, 0.07], 0.66, LEGS, { col: GREY, style: 'bun' }) },
-  mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.4 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
+  mother: { seed: 74, params: { height: 1.62, build: -0.2, muscle: 0, sex: 1, age: 29, skin: 0.39 }, outfit: plain([0.2, 0.22, 0.26], 0.6, LEGS, { col: DARK, style: 'long' }) },
   father: { seed: 77, params: { height: 1.73, build: 0.05, muscle: 0.2, sex: 0, age: 32, skin: 0.44 }, outfit: plain([0.05, 0.1, 0.14], 0.74, LEGS, { col: DARK, style: 'short' }) },
   boy: { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: plain([0.3, 0.2, 0.05], 0.76, LEGS, { col: DARK, style: 'short' }) },
   /** the last one who tried, and the two who bring him down (the climb) */
-  big: { seed: 88, params: { height: 1.98, build: 1, muscle: 1, sex: 0, age: 38, skin: 0.5 }, outfit: plain([0.1, 0.05, 0.035], 0.7, LEGS, { col: DARK, style: 'short' }, { wraps: [0.4, 0.36, 0.28] }) },
+  big: { seed: 88, params: { height: 1.98, build: 1, muscle: 1, sex: 0, age: 38, skin: 0.47 }, outfit: plain([0.1, 0.05, 0.035], 0.7, LEGS, { col: DARK, style: 'short' }, { wraps: [0.4, 0.36, 0.28] }) },
   left: { seed: 91, params: { height: 1.7, build: 0.2, muscle: 0.7, sex: 0, age: 30, skin: 0.55 }, outfit: plain([0.05, 0.07, 0.08], 0.72, LEGS, { col: DARK, style: 'short' }) },
-  right: { seed: 95, params: { height: 1.74, build: 0.1, muscle: 0.6, sex: 0, age: 44, skin: 0.45 }, outfit: plain([0.12, 0.1, 0.06], 0.72, LEGS, { col: GREY, style: 'short' }) },
+  right: { seed: 95, params: { height: 1.74, build: 0.1, muscle: 0.6, sex: 0, age: 44, skin: 0.32 }, outfit: plain([0.12, 0.1, 0.06], 0.72, LEGS, { col: GREY, style: 'short' }) },
   kang: KANG,
 } satisfies Record<string, GangRole>;
 export type Who = keyof typeof ROLES;
+/** whose finished head is whose (src/faces/heads). The skin tones above are theirs, for the hands */
+const HEADS: Partial<Record<Who, string>> = { kang: 'kang', yun: 'yun', peng: 'tea-seller', mother: 'carrier', big: 'watchman', right: 'cook' };
 
 // ---------------------------------------------------------------- what Kang has in his hands
 const IRON = new THREE.MeshStandardNodeMaterial({ color: 0x3b3d41, roughness: 0.5, metalness: 0.7 }), CLOTH = new THREE.MeshStandardNodeMaterial({ color: 0x0d0d10, roughness: 0.8 }), CANE = new THREE.MeshStandardNodeMaterial({ color: 0x3a2417, roughness: 0.55 });
@@ -59,7 +61,7 @@ export class Folk implements Extra {
   static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
   get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
-    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } else if (who === 'yun') void headed(s.body, 'yun'); return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') this.holds('kang', 'bar'); const head = HEADS[who]; if (head) void headed(s.body, head); return s;
   }
   /** They are made now, one after the other, for a later beat: head and face by the worker, their shaders between the pictures. Made in the picture they first stand in, they are a jolt of half a second */
   async readies(...who: Who[]): Promise<void> {
