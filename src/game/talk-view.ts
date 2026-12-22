@@ -5,7 +5,7 @@
 import type { Game, Lens } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clearWay } from '../town/clearing';
-import { type Other, type Seen, TalkLens } from './talk-lens';
+import { between, type Other, type Seen, TalkLens } from './talk-lens';
 
 /** somebody in the talk: their feet, and how high their eyes are over them (m): 1.55 if it is left out, about 1.2 on a chair */
 export interface InTalk { readonly pos: Vec; readonly eyes?: number }
@@ -18,6 +18,15 @@ export interface Now {
 const EYES = 1.55, HIS = 1.5, NEAR = 0.06, REACH = 12;
 const eyes = (p: Vec, to: Vec, up: number): Vec => { const d = Math.hypot(to.x - p.x, to.z - p.z) || 1; return { x: p.x + ((to.x - p.x) / d) * 0.06, y: p.y + up, z: p.z + ((to.z - p.z) / d) * 0.06 }; };
 
+/** the picture of the talk there is now: from where, and the faces in it */
+let shown: { eye: Vec; faces: readonly Vec[] } | null = null;
+/** Does somebody of the crowd at `p` stand before a face of the talk that is on the screen, or in its lens? With an umbrella they take more room, and more
+ *  height. A crowd that does not walk asks this and leaves them out of the picture; the lens itself knows only of those it is told about (`others`) */
+export function beforeTalk(p: Vec, umbrella = false): boolean {
+  if (!shown) return false; const { eye, faces } = shown, r = umbrella ? 0.8 : 0.36, high = umbrella ? 2.5 : 1.85;
+  return (Math.hypot(p.x - eye.x, p.z - eye.z) < r + 0.15 && Math.abs(p.y + 1 - eye.y) < 1.6) || faces.some((f) => between(eye, f, p, r, 0, high) || (umbrella && Math.hypot(p.x - f.x, p.z - f.z) < 0.7));
+}
+
 export class TalkView {
   readonly talk: TalkLens;
   constructor(private readonly game: Pick<Game, 'hero' | 'cam' | 'camera'>) { this.talk = new TalkLens(game.hero.place.phys); }
@@ -25,10 +34,11 @@ export class TalkView {
   lens(dt: number, { who, speaks = 'who', choices = false, others = [] }: Now): Lens | null {
     const { talk, game: { hero, cam, camera } } = this, h = hero.pos, a = who.pos, foot: Seen = { eye: { ...cam.eye }, look: { ...cam.look }, yaw: cam.yaw, fov: cam.fov, roll: 0 };
     const now = { id: who, who: { feet: a, eyes: eyes(a, h, who.eyes ?? EYES) }, hero: { feet: h, eyes: eyes(h, a, HIS) }, speaks, choices, brief: false, others: others.filter((o) => Math.hypot(o.x - h.x, o.z - h.z) < REACH) };
-    talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) return null;
+    talk.update(dt, now, foot, camera.aspect); cam.yaw = foot.yaw; if (!talk.pose) { shown = null; return null; }
+    shown = { eye: foot.eye, faces: talk.view === 'hero' ? [now.hero.eyes] : talk.view === 'who' ? [now.who.eyes] : [now.who.eyes, now.hero.eyes] };
     // (whoever of the crowd walks between all the same goes out in a fine grain)
     clearWay(foot.eye, talk.view === 'hero' ? now.hero.eyes : now.who.eyes);
     return { eye: foot.eye, look: foot.look, fov: foot.fov, near: NEAR, hero: !talk.pose.own };
   }
-  stop(): void { clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
+  stop(): void { shown = null; clearWay({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }); }
 }

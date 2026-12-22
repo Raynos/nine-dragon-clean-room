@@ -82,3 +82,17 @@ it('takes the face of whoever speaks where both do not fit, and his own eyes whe
   };
   expect([...await runs(3, 1.9, 402 / 874)].sort()).toEqual(['hero', 'who']); expect([...await runs(0.55, 0.75, 402 / 874)]).toEqual(['own eyes']);
 }, 60_000);
+
+it('goes after him within half a second when he is pushed away in the middle of a talk', async () => {
+  // (just after a cut, when an ordinary one would have to wait longest)
+  const phys = await place(), p = GIVERS['at the wall on the lower steps'].p, bad: string[] = [];
+  for (const [size, aspect] of SIZES) for (const speaks of ['who', 'hero'] as const) {
+    const lens = new TalkLens(phys);
+    for (let t = 0; t < 4; t += DT) {
+      const h = t < 1.5 ? at(-2.6, 26.3) : at(-1.2, 27.6), talk: Talk = { id: 1, who: { feet: p, eyes: eyes(p, h, 1.55) }, hero: { feet: h, eyes: eyes(h, p, 1.5) }, speaks, choices: false, brief: false, others: [] }, cam: Seen = { eye: { x: h.x, y: h.y + 1.6, z: h.z + 2 }, look: { yaw: 0, pitch: 0 }, yaw: 0, fov: 52, roll: 0 };
+      lens.update(DT, talk, cam, aspect); if (t < 2) continue;
+      const f = lens.view === 'hero' ? talk.hero.eyes : talk.who.eyes, on = spot(lens.pose!, f, aspect); if (Math.abs(on.x) > 0.9 || Math.abs(on.y) > 0.95) { bad.push(`${size} ${speaks} ${t.toFixed(1)} s: a face at ${on.x.toFixed(1)}, ${on.y.toFixed(1)}`); break; }
+    }
+  }
+  phys.world.free(); expect(bad).toEqual([]);
+});

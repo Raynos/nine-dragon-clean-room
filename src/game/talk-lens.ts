@@ -66,6 +66,8 @@ const GLIDE = 0.55;
 const MOVED = 0.6;
 /** whoever walks by is looked at so far ahead when a place is chosen, and so far while it is held (s); for them it cuts no sooner than this, and asks again so much later for a picture that they spoilt */
 const AHEAD = [0.5, 1, 1.5, 2, 2.5] as const, SOON = 0.35, YIELDS = 1.2, AGAIN = 2;
+/** and when one of the two is pushed or walks away, so soon: a picture without anybody is worse than a cut (s) */
+const STIRS = 0.4;
 type Sort = View | 'own';
 
 export class TalkLens {
@@ -113,7 +115,7 @@ export class TalkLens {
     const order: readonly View[] = two ? ['both', one, one === 'who' ? 'hero' : 'who'] : [speaker, 'both', speaker === 'who' ? 'hero' : 'who'], may = (v: View): boolean => (this.none.get(key(v)) ?? -1) < this.t;
     const to: Sort = order.find(may) ?? 'own', wait = this.reacting && talk.choices && to === 'who' && this.view !== 'who' ? OPENS : APART, since = this.t - this.cutAt;
     const crossed = !first && !moved && !!this.pose && since >= YIELDS && this.crossed(talk);
-    if (first || crossed || (since >= wait && this.t >= OPENS && (moved || key(to) !== this.shown))) {
+    if (first || crossed || (moved && since >= STIRS) || (since >= wait && this.t >= OPENS && (moved || key(to) !== this.shown))) {
       let is: Sort = 'own', p: Pose | null = null;
       for (const v of order) {
         if (!may(v)) continue;
