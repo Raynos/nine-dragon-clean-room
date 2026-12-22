@@ -8,8 +8,7 @@ import type { ActorPose } from '../scene/score';
 import type { SceneData } from '../scene/data';
 import { ScenePlayer } from '../scene/player';
 import { CABLE_CAR } from '../move/cars';
-import { RealPerson } from './cast';
-import type { Kind } from './people';
+import { people, readies } from './ready';
 import { Defeat } from './props';
 import { c02 } from './scenes/c02';
 import { c03, T3 } from './scenes/c03';
@@ -17,12 +16,7 @@ import { meet } from '../scene/clash';
 import { handsOf } from '../play/hands';
 import type { Action } from '../core/input';
 
-const KINDS: Readonly<Record<string, Kind>> = { hero: 'tao', zhen: 'zhen', ho: 'ho' };
-let made: Promise<Map<string, RealPerson>> | null = null;
-/** The people of the films, made once. Call it early (it takes a second or two): a film that begins without them waits for them */
-export function people(): Promise<Map<string, RealPerson>> {
-  return (made ??= Promise.all(Object.entries(KINDS).map(async ([who, kind]) => [who, await RealPerson.make(kind)] as const)).then((l) => new Map(l)));
-}
+export { people };
 
 /** the bucket for the knives: steel, with its rim and its handle; its middle on the floor */
 function bucket(): THREE.Group {
@@ -43,7 +37,8 @@ const PYLONS = 60, BETWEEN = 32;
 
 /** a scene as a beat of the page. Its own time may go slower than the page's: then a tick of the page is less than one of the scene */
 const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
-  const g = c.game, cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), can = bucket(), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
+  const g = c.game; await readies(g);
+  const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), can = bucket(), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
   if (c.fresh) g.put({ at: { x: 0.8, y: CABLE_CAR.roof + 0.03, z: 2.9 }, facing: Math.PI / 2 });
   const scenes = new ScenePlayer({ hero: g.hero, cam: g.cam, phys: g.fight.phys, rides: g.rides, stage: {
     do: (e) => g.cue(e), get: (n) => nums[n] ?? 0, set: (n, v) => { nums[n] = v; }, sound: (id: string, at) => g.sound(id, at),
@@ -51,8 +46,6 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   let refused: string | null = 'not now', due = 0, waits = 0, lately = -1, where = -1;
   const here = Object.keys(scene.cast).flatMap((who) => { const p = cast.get(who); return p ? [[who, p] as const] : []; });
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
-  // (a thin cold edge, so that they stand out from the dark: from a roof, thirty metres down, he is a small thing)
-  for (const p of cast.values()) g.light.edge?.on(p.mesh);
   can.visible = false; g.scene.add(can); if (props) g.scene.add(props.group);
   const begin = (): void => { if (refused) refused = scenes.play(scene, true, true); };
   begin();
