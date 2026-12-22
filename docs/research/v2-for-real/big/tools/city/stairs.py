@@ -1,0 +1,205 @@
+"""Stairs that a person can walk, from the lowest street to the highest. skeleton.finish() calls build(globals()) once the towers stand.
+ 1. the six stairs up the walls: every stack rise.* is taken out and drawn again as a stair house
+ 2. from ring street to ring street in the three towers
+ 3. small steps on the Gauge's spiral street
+MEASURES: steps 15 to 18 cm, 30 to 37 degrees, 2.4 m wide or more between the rails, 2.6 m of air over every step, a landing at every turn, rails on open sides.
+A STAIR HOUSE is a row of fins: walls that stand crosswise to the cliff, 1 m thick, each cast in one piece from its top to the rock. Streets, landings and beams are cast to their sides. The side to the gorge is open: the street at every shelf hangs out on stepped brackets, 5 m in front of the fins, and nothing stands in front of it.
+What carries: 'flight' = a sloping slab of reinforced concrete (teststand.py reads it from 'ends3'), cast to a landing at each end. Its steps are drawn on top as boxes, and their weight is in the flight's own.
+Rock: every fin stands on a footing, and at every storey it goes on into a slot cut 2 m deep in the cliff (st_heel). Floors and landings stop 8 cm short of the rock, so that the hill never holds a floor up on one side while the fins sink on the other.
+None of these pieces is called .floor, .top, .wall or .lining, because teststand.py puts a face of rock behind those names."""
+import math, os, random
+import numpy as np
+from kit import *
+import kit
+LAND_T=.45; WAIST=.28; AIR=2.6; RAIL=1.1; RMAX=.176
+GREY=(.36,.35,.33); WORN=(.43,.41,.37); DARKW=(.16,.09,.05); IRON=(.10,.10,.10); REDW=(.36,.07,.05); GREENP=(.13,.24,.19); BLUEP=(.13,.22,.28)
+class Fr:
+    """a flat frame: u along the front, d into the hill"""
+    def __init__(f,x,z,yaw,n): a=math.radians(yaw); f.x,f.z,f.yaw=x,z,yaw; f.t=(math.cos(a),-math.sin(a)); f.n=n
+    def at(f,u,d): return f.x+f.t[0]*u+f.n[0]*d,f.z+f.t[1]*u+f.n[1]*d
+    def loc(f,x,z): x,z=x-f.x,z-f.z; return x*f.t[0]+z*f.t[1],x*f.n[0]+z*f.n[1]
+    def box(f,kind,id,u,d,y,**k):
+        """a piece from u[0] to u[1], d[0] to d[1], y[0] to y[1]"""
+        x,z=f.at((u[0]+u[1])/2,(d[0]+d[1])/2); return add(kind,id,(x,(y[0]+y[1])/2,z),(u[1]-u[0],y[1]-y[0],d[1]-d[0]),f.yaw,**k)
+    def dress(f,u,d,y,mat=0,col=CONC,turn=0,**k): x,z=f.at((u[0]+u[1])/2,(d[0]+d[1])/2); dress((x,(y[0]+y[1])/2,z),(u[1]-u[0],y[1]-y[0],d[1]-d[0]),f.yaw+turn,mat,col,**k)
+def risers(h): return max(2,math.ceil(h/RMAX-1e-6))
+def run_of(h,most=9.,r_=.28):
+    """steps for a rise h that must fit in a run of `most`: number of risers, tread. The slope stays between 30 and 37 degrees"""
+    n=risers(h); r=h/n; t=min(r_,r/math.tan(math.radians(30.2)),most/(n-1)); a=math.degrees(math.atan2(r,t))
+    if a>37.05: raise ValueError(f'a rise of {h:.2f} m does not fit in {most:.2f} m: {a:.1f} degrees')
+    return n,t
+LOG=[]                                                    # every flight, for check(): foot, head, width, risers, tread
+def flight(f,id,a,b,y0,y1,w,n,g,dist,on,skin,rails=(),waist=WAIST,**k):
+    """one flight from a=(u,d) at the edge of the lower landing to b at the edge of the upper one, w wide. rails: -1 and/or 1, the open sides, left or right going up"""
+    L=math.dist(a,b); r=(y1-y0)/n; t=L/(n-1); eu,ed=(b[0]-a[0])/L,(b[1]-a[1])/L; e=.12; s=r/t; A,B_=f.at(a[0]-eu*e,a[1]-ed*e),f.at(b[0]+eu*e,b[1]+ed*e)
+    p0,p1=(A[0],y0-s*e,A[1]),(B_[0],y1-r+s*e,B_[1]); cs=1/math.sqrt(1+s*s); yw=math.degrees(math.atan2(-(p1[2]-p0[2]),p1[0]-p0[0])); mid=tuple((u+v)/2 for u,v in zip(p0,p1))
+    add('flight',id,(mid[0],mid[1]-waist/2,mid[2]),(math.dist(p0,p1),waist,w),yw,on=on,g=g,dist=dist,col=skin['step'],ends3=(p0,p1),truss=True,rho=24.5+24.5*r/2*cs/waist,**k); LOG.append((id,(*f.at(*a),y0),(*f.at(*b),y1),w,n,t))
+    rn=random.Random(id); dep=r+waist/cs; ux,uz=(p1[0]-p0[0]),(p1[2]-p0[2]); l=math.hypot(ux,uz); ux,uz=ux/l,uz/l; x0,z0=f.at(*a); sx,sz=-uz,ux      # (sx,sz): to the right, going up
+    for i in range(1,n):
+        c=(i-.5)*t; q=rn.uniform(.9,1.08); y=y0+i*r; dress((x0+ux*c,y-dep/2,z0+uz*c),(t+.01,dep,w),yw,skin.get('mat',0),tuple(v*q for v in skin['step']),dist=dist)
+        if skin.get('nose'): dress((x0+ux*(c-t/2+.03),y+.002,z0+uz*(c-t/2+.03)),(.07,.012,w-.1),yw,0,skin['nose'],dist=dist)
+    for q in rails:
+        o=w/2-.05; hh=RAIL+r*.5; dp=hh*cs; lean=dp*s*cs; P0,P1=((x0+ux*c+sx*q*o,y0+s*c+hh,z0+uz*c+sz*q*o) for c in (0.,L)); m=max(1,round(L/2.2)); own=skin['rail']!='solid'
+        for v in range(m):                                # in lengths of about 2 m with a gap between, so that a rail holds nothing up and nothing pulls it apart
+            c0,c1=.12+(L-.24)*v/m+.03-lean,.12+(L-.24)*(v+1)/m-.03-lean; A_,Z_=((x0+ux*c+sx*q*o,y0+s*c+hh,z0+uz*c+sz*q*o) for c in (c0,c1)); add('flight',f'{id}{"l" if q<0 else "r"}{v}.rail',tuple((e_+f_)/2 for e_,f_ in zip(A_,Z_)),(math.dist(A_,Z_),dp,.1),yw,on=[id],g=g,dist=dist,ends3=(A_,Z_),truss=True,strong='steel' if own else None,rho=1.2 if own else 24.5)
+        if skin['rail']=='solid':
+            for i in range(1,n): c=(i-.5)*t; y=y0+i*r; dress((x0+ux*c+sx*q*o,y+RAIL/2-.06,z0+uz*c+sz*q*o),(t+.01,RAIL+.12,.12),yw,0,skin['wall'],dist=dist)
+            pipe((P0[0],P0[1]+.02,P0[2]),(P1[0],P1[1]+.02,P1[2]),.05,skin['hand'])
+        else:
+            for h,rr in ((0,.035),(-.35,.018),(-.68,.018)): pipe((P0[0],P0[1]+h,P0[2]),(P1[0],P1[1]+h,P1[2]),rr,skin['hand'])
+            m=max(2,round((n-1)/4))
+            for i in range(m+1): j=min(n-1,max(1,round(i*(n-1)/m))); c=(j-.5)*t; y=y0+j*r; pipe((x0+ux*c+sx*q*o,y-.05,z0+uz*c+sz*q*o),(x0+ux*c+sx*q*o,y+RAIL,z0+uz*c+sz*q*o),.025,skin['hand'])
+def rail(f,id,u,d,y,g,dist,on,skin):
+    """a rail on the level, along u or along d, in lengths of about 2 m"""
+    al=u[1]-u[0]>d[1]-d[0]; m=((u[0]+u[1])/2,(d[0]+d[1])/2); a,b=((u[0],m[1]),(u[1],m[1])) if al else ((m[0],d[0]),(m[0],d[1])); L=math.dist(a,b); w=min(u[1]-u[0],d[1]-d[0]); n=max(1,round(L/2.2)); own=skin['rail']!='solid'
+    if L<.25: return
+    for v in range(n):
+        c0,c1=(L*v/n+.03)/L,(L*(v+1)/n-.03)/L; p,q=(tuple(i+(j-i)*c for i,j in zip(a,b)) for c in (c0,c1)); A,B_=f.at(*p),f.at(*q)
+        f.box('flight',f'{id}{v}.rail',(p[0],q[0]) if al else u,d if al else (p[1],q[1]),(y,y+RAIL),on=on,g=g,dist=dist); P[-1].update(ends3=((A[0],y+RAIL,A[1]),(B_[0],y+RAIL,B_[1])),truss=True,strong='steel' if own else None,rho=1.2 if own else 24.5,size=(math.dist(p,q),RAIL,w),yaw=f.yaw+(0 if al else 90))
+    A,B_=f.at(*a),f.at(*b)
+    if not own: f.dress(u,d,(y-.02,y+RAIL),0,skin['wall'],dist=dist); f.dress((u[0]-.04,u[1]+.04),(d[0]-.04,d[1]+.04),(y+RAIL,y+RAIL+.07),0,skin['step'],dist=dist); return
+    for h,rr in ((RAIL,.035),(RAIL-.35,.018),(RAIL-.68,.018)): pipe((A[0],y+h,A[1]),(B_[0],y+h,B_[1]),rr,skin['hand'])
+    n=max(1,round(L/1.3))
+    for i in range(n+1): x,z=A[0]+(B_[0]-A[0])*i/n,A[1]+(B_[1]-A[1])*i/n; pipe((x,y,z),(x,y+RAIL,z),.025,skin['hand'])
+SKIN=dict(
+ stone=dict(step=(.38,.36,.31),wall=(.33,.31,.27),hand=(.22,.12,.07),rail='solid'),
+ plain=dict(step=(.40,.39,.37),wall=(.36,.35,.33),hand=(.12,.25,.20),rail='bars',nose=(.55,.42,.08)),
+ iron=dict(step=(.27,.27,.27),wall=(.2,.2,.2),hand=(.10,.10,.10),rail='bars'),
+ red=dict(step=(.35,.30,.26),wall=(.36,.07,.05),hand=(.40,.06,.05),rail='bars'),
+ tile=dict(step=(.42,.44,.41),wall=(.16,.30,.25),hand=(.35,.24,.10),rail='solid',nose=(.20,.10,.08)))
+# ------------------------------------------------------------------ changing what the skeleton drew
+def drop(test):
+    gone={q['id'] for q in P if test(q['id'])}; P[:]=[q for q in P if q['id'] not in gone]; IX.clear(); IX.update({q['id']:i for i,q in enumerate(P)}); WALK[:]=[w for w in WALK if w[7] not in gone]; return len(gone)
+def sweep(rooms):
+    """take out the painted things that stood where a stair stands now. rooms: (frame, u0, u1, d0, d1, y0, y1)"""
+    C=np.array([(np.add(c,s)/2 if t==2 else c) for t,c,s,*_ in DR],float); out=np.zeros(len(C),bool)
+    for f,u0,u1,d0,d1,y0,y1 in rooms: x,z=C[:,0]-f.x,C[:,2]-f.z; u,d=x*f.t[0]+z*f.t[1],x*f.n[0]+z*f.n[1]; out|=(u>u0)&(u<u1)&(d>d0)&(d<d1)&(C[:,1]>y0)&(C[:,1]<y1)
+    DR[:]=[q for q,o in zip(DR,out) if not o]; return int(out.sum())
+# ------------------------------------------------------------------ 1. the six wall stairs
+FIN=1.; STREET=5.; SLAB=.5; WELLW=5.4; TOE=2.                     # a fin's thickness, how far the street hangs out, a floor's thickness, clear width of a stairwell
+class Stack:
+    """where one stack stands: a straight frame along its front (u from the outer face of the first fin, d into the hill from the front of the street), its shelves, and the real rock behind it"""
+    def __init__(q,st):
+        s=STK[st]; q.st=st; q.lv=[float(v) for v in s['lv']]; n0=s['pt'][(0,0)]; p0=P[IX[f'{st}.0.0.pier']]['c']; p1=P[IX[f'{st}.1.0.pier2']]['c']; w=math.dist((p0[0],p0[2]),(p1[0],p1[2])); t=((p1[0]-p0[0])/w,(p1[2]-p0[2])/w); q.W=w+1.; n=(-t[1],t[0]); o=n0[0]
+        q.f=f=Fr(o[0]-t[0]*(.5-SIDE.get(st,0)),o[1]-t[1]*(.5-SIDE.get(st,0)),math.degrees(math.atan2(-t[1],t[0])),n); q.g=P[IX[f'{st}.0.0.floor']]['g']; q.dist=P[IX[f'{st}.0.0.floor']]['dist']; q.hung='rock' not in P[IX[f'{st}.0.0.floor']]['on']; q.name=st.replace('.','_')
+        q.survey()
+    def survey(q):
+        f=q.f; D_=np.arange(-6.,46.,.25); U_=np.arange(0.,q.W+.01,.5); q.D_,q.U_=D_,U_; q.H=np.array([[float(ground(*f.at(u,d))) for d in D_] for u in U_])
+    def rock(q,u0,u1,y,far=True):
+        """how far back the hill reaches height y between u0 and u1: the furthest such place (far), or the nearest"""
+        r=[next((d for d,h in zip(q.D_,row) if h>=y),46.) for u,row in zip(q.U_,q.H) if u0-.3<=u<=u1+.3]; return max(r) if far else min(r)
+def brackets(S,id,u,y,on,reach=STREET,**kw):
+    """three stepped brackets under a street, cast to the front of a fin that spans u"""
+    for k,(f1,h0,h1) in enumerate(((.42,-3.3,-2.1),(.72,-2.12,-1.2),(.97,-1.22,0.))): S.f.box('beam',f'{id}{k}',(u[0]+.05,u[1]-.05),(STREET-reach*f1,STREET+.01),(y+h0,y+h1),on=on,col=OLD,**kw)
+def far(st,part,k,d): return min(d,FULL.get(st,{}).get(part,{}).get(k,99)) if part=='heel' else min(d,FULL.get(st,{}).get('back',(99,99))[k])
+def latest(S,j,a0,a1,flights):
+    """how far back the flights of storey j may start at most, at the steepest slope allowed"""
+    y0,y1=S.lv[j],S.lv[j+1]; h=(y1-y0)/flights; nr=risers(h); deep=min(S.rock(a0,a1,y0+h*q,False) for q in range(1,flights,2))-2.45; return h,nr,deep,deep-(nr-1)*h/nr/math.tan(math.radians(36.9))
+def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=None,wellw=WELLW):
+    """a stair house whose well lies between two fins; the flights go into the hill and back. left: the well is on the left. up: how far the front of the next stack, which stands on this one, lies behind ours"""
+    S=ST[st]
+    if S.hung: B=ST[BELOW[st]]; S.f=Fr(*B.f.at(0,B.up),B.f.yaw,B.f.n); S.W=B.W; S.survey(); ARR[st]=(B.F[-1]-B.up,1)     # it stands exactly over the stack below
+    f,lv,n,sk=S.f,S.lv,len(S.lv)-1,SKIN[skin]; kw=dict(g=S.g,dist=S.dist); W=S.W; w=min(wellw,W-3*FIN-1.6)
+    U=[(0.,FIN),((FIN+w,2*FIN+w) if left else (W-2*FIN-w,W-FIN-w)),(W-FIN,W)]; wi=0 if left else 1; oi=1-wi; cell=[(U[0][1],U[1][0]),(U[1][1],U[2][0])]; a0,a1=cell[wi]; b0,b1=cell[oi]; m=-1 if flip else 1; mid=(a0+a1)/2; lw=(a1-a0-.3)/2
+    fin=[f'{st}.{wi if k==wi or k==wi+1 else oi}.0.st_fin{k}' for k in range(3)]; ends=[fin[wi],fin[wi+1]]; other=[fin[oi],fin[oi+1]]
+    if not S.hung:                                        # where the hill comes too close, the whole house steps forward on its shelf
+        out=5.65-min(latest(S,j,a0,a1,flights)[3] for j in range(n))
+        if out>0: f.x,f.z=f.at(0,-out); S.survey(); MOVED.append((st,round(float(out),2))); up=up+out if up is not None else None
+    S.up=up
+    pl=[]; F=S.F=[]                                        # the flights of each storey: rise, risers, tread, where they start, where they turn
+    for j in range(n):
+        h,nr,deep,fmax=latest(S,j,a0,a1,flights)
+        want=first+grow*j if up is None else max(first+grow*j,first+(up+.1)*(j+1)/n); was=F[-1] if F else ARR[st][0] if S.hung else None; hb=h if F or not S.hung else (lv[0]-ST[BELOW[st]].lv[-2])/6; fj=min(fmax,max(want,was or 0),was+(2*hb-3.13)/.76-.35 if was is not None else 99); nr,t=run_of(h,deep-fj,.265); F.append(fj); pl.append((h,nr,t,fj+(nr-1)*t)); SHORT.append((st,j,round(fj,2))) if fj<5.3 else None
+    # the fins, each in one piece, with a heel to the rock at every storey
+    y0,yt=lv[0],lv[-1]; d1=min(S.rock(0,W,lv[0]+2.,False),14.)
+    for k,(u0,u1) in enumerate(U):
+        dk=far(st,'heel',k,max(9.,min(S.rock(u0,u1,y0+3.,False),14.))); at0=k in FULL.get(st,{}).get('foot',()); e0=0. if at0 else .6; on=[f'{BELOW[st]}.{wi_(BELOW[st],k)}.0.st_fin{k}'] if S.hung else [f'{st}.0.0.st_foot{k}']
+        if not S.hung: gmin=min(float(ground(*f.at(u,d))) for u in (u0-.6,u0,u1,u1+.6) for d in np.arange(STREET-.6,dk+.6,1.)); f.box('foundation',on[0],(u0-(e0 if k else 0),u1+(.6 if k<2 else 0)),(STREET-.6,dk+e0),(min(y0-1.6,gmin-.05),y0-.5),on='rock',col=CONC,**kw)
+        f.box('wall',fin[k],(u0,u1),(STREET,dk),(y0-(0 if S.hung else .5),yt+(1.5 if up is None else 0)),on=on,col=sk.get('fin',OLD),**kw)
+        for j in range(n):                               # the heel: at every storey the fin goes on into a slot cut 2 m deep in the cliff, stands on the rock there and is bolted to it
+            y=lv[j]; r=S.rock(u0,u1,y+(1. if j==0 else 0.))+TOE; rk=r-TOE; r=far(st,'heel',k,min(r,17.6) if r<18.6 else r)
+            if rk<40 and r-rk>.4 and r-dk>.3: id=f'{st}.{wi if k in (wi,wi+1) else oi}.{j}.st_heel{k}'; f.box('wall',id,(u0,u1),(dk-.01,r),(y,lv[j+1]),on=[fin[k],'rock'],col=sk.get('fin',OLD),pin=[f'rock:{id}:*'],**kw)
+            else: LOOSE.append((st,k,j))
+    # the shelves
+    arr=ARR.get(st)                                       # a stack that stands on another: where the last flight from below comes up, in our own frame
+    for j in range(n+1):
+        low=(lambda B:B.fin+[f'{x[:-9]}{len(B.lv)-2}.st_heel{x[-1]}' for x in B.fin])(ST[BELOW[st]]) if j==0 and S.hung else []  # the lowest shelf lies half on the fins of the stack below
+        y=lv[j]; top=j==n; hole=(F[j-1],m) if j else arr; nm=lambda b,x:f'{st}.{b}.{j}.{x}' if not top else f'{st}.{b}.'+dict(st_floor='st_topfloor').get(x,'st_top'); ground_=j==0 and not S.hung
+        if top and up is not None:                        # the terrace in front of the next stack, which draws the rest of this shelf itself
+            for b,(u0,u1) in enumerate(cell): f.box('slab',nm(b,'street'),(u0-FIN if b else 0,W if b else u1),(0,up+.0),(y-SLAB,y),on=fin,mat=2,col=PAVE,**kw); walk_(S,u0,u1,0,up,y,nm(b,'street'))
+            for k,u in enumerate(U): brackets(S,f'{st}.{0 if k<2 else 1}.{j-1}.st_k{k}',u,y-SLAB,[fin[k]],**kw)
+            edge_rail(S,f'{st}.0.st_edge',0.,W,0.,y,sk,[nm(0,'street')],**kw); continue
+        for b,(u0,u1) in enumerate(cell):
+            s0,s1=(0. if b==0 else u0-FIN),(W if b else u1)
+            hf=hole[0] if hole and b==wi else None; sd=min(STREET,hf) if hf is not None else STREET
+            f.box('slab',nm(b,'street'),(s0,s1),(0.,sd),(y-SLAB,y),on='rock' if ground_ else fin+low,mat=2,col=PAVE,**(dict(clear=fin,lean=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw); walk_(S,u0,u1,0,sd,y,nm(b,'street'))
+            r=S.rock(u0,u1,y+2.)+.3 if ground_ else S.rock(u0,u1,y-SLAB,False)-.08; r=far(st,'back',int(b!=wi),min(r,17.35 if top and y==0 else 18.5 if ground_ or (top and st!='rise.Egorge5') else 14.))
+            if hf is None or ground_: f.box('slab',nm(b,'st_floor'),(u0-.01,u1+.01),(STREET,r),(y-(.6 if b==oi else SLAB),y),on='rock' if ground_ else [fin[b],fin[b+1]]+low,mat=2,col=PAVE,**(dict(clear=fin,lean=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw)
+            if top and b==oi and st not in NOSILL:                             # a sill on the edge of the hill, so that one walks from the top shelf on to the rock terrace
+                e=min(S.rock(u0,u1,y-.06)+.5,r+4.,17.35 if y==0 else 99.)
+                if e>r+.6: f.box('slab',f'{st}.{b}.{j-1}.st_sill',(u0+.05,u1-.05),(r+.1,e),(y-SLAB,y),on='rock',mat=2,col=PAVE,clear=fin,**kw)
+            if not (hf is None or ground_):               # the hole, a deep beam in front of it, a piece of floor for the way on up, and a ledge at the rock
+                nxt=F[j] if j<n else hf; inf=min(nxt+.3,pl[j-1][3]-.5) if j and nxt>hf+.05 else (nxt+.3 if nxt>hf+.05 else hf); fa=max(STREET,hf)
+                if hf>STREET+.02: f.box('slab',f'{st}.{b}.{j if not top else j-1}.st_front{"t" if top else ""}',(u0-.01,u1+.01),(STREET,hf),(y-(1.5 if hf-STREET>.9 else 2.1),y),on=ends+low,mat=2,col=PAVE,**kw)
+                if inf>fa+.05: f.box('slab',f'{st}.{b}.{j if not top else j-1}.st_infill{"t" if top else ""}',(u0-.01,mid) if m>0 else (mid,u1+.01),(fa,inf),(y-SLAB,y),on=ends+low,mat=2,col=PAVE,**kw); rail(f,f'{st}.{b}.{j}.st_inf',(mid-.2,mid) if m>0 else (mid,mid+.2),(fa+.05,inf-.1),y,S.g,S.dist,[f'{st}.{b}.{j}.st_infill'],sk)
+                if top: rail(f,f'{st}.{b}.{j}.st_hole',(a0+.02,mid-.05) if m>0 else (mid+.05,a1-.02),(hf-.12,hf-.02),y,S.g,S.dist,[nm(b,'street')],sk)
+        if not ground_ and not (j==0 and S.hung):
+            for k,u in enumerate(U): brackets(S,f'{st}.{0 if k<2 else 1}.{j-1}.st_k{k}',u,y-SLAB,[fin[k]],**kw)
+        if not ground_ and not (j==0 and S.hung): edge_rail(S,f'{st}.0.{j}.st_edge',0.,W,0.,y,sk,[nm(0,'street')],**kw)
+    # flights and landings
+    uc=lambda s:(a0+.03+lw/2 if m*s<0 else a1-.03-lw/2)
+    for j in range(n):
+        h,nr,t,dl=pl[j]; fj=F[j]; y0=lv[j]; k0=f'{st}.{wi}.{j}'
+        for q in range(1,flights):
+            y=y0+h*q; id=f'{k0}.st_l{q}'
+            if q%2:
+                r=far(st,'back',0,S.rock(a0,a1,y-LAND_T,False)-.08); f.box('slab',id,(a0-.01,a1+.01),(dl,r),(y-LAND_T,y),on=ends,mat=0,col=sk['step'],**kw); walk_(S,a0,a1,dl,r-.3,y,id); continue
+            d0=fj-2.45; f.box('slab',id,(a0-.01,a1+.01),(max(d0,STREET),fj),(y-(LAND_T if d0>=STREET-.1 else 1.1 if fj-STREET>.8 else 1.6),y),on=ends,mat=0,col=sk['step'],**kw); walk_(S,a0,a1,d0,fj,y,id); e0,e1=a0,a1
+            if d0<STREET-.1:                               # it reaches out over the street on brackets of its own
+                e0,e1=a0-FIN+.1,a1+FIN-.1; f.box('slab',f'{id}p',(e0,e1),(d0,STREET),(y-.6,y),on=[id],mat=0,col=sk['step'],**kw)
+                for v,(u0,u1) in enumerate((U[wi],U[wi+1])): (f.box('beam',f'{id}b{v}',(u0+.1,u1-.1),(d0+.15,STREET+.01),(y-1.5,y-.6),on=[ends[v]],col=OLD,**kw),f.box('beam',f'{id}c{v}',(u0+.1,u1-.1),(d0+1.2,STREET+.01),(y-2.3,y-1.5),on=[ends[v]],col=OLD,**kw) if d0<STREET-1.5 else None)
+                for v,uu in ((0,(e0,e0+.1)),(1,(e1-.1,e1))): rail(f,f'{id}e{v}',uu,(d0+.15,STREET),y,S.g,S.dist,[f'{id}p'],sk)
+            rail(f,f'{id}f',(e0+.02,e1-.02),(d0,d0+.1),y,S.g,S.dist,[id],sk)
+        for q in range(flights):
+            s=-1 if q%2==0 else 1; a,c=((uc(s),fj),(uc(s),dl)) if q%2==0 else ((uc(s),dl),(uc(s),fj)); flight(f,f'{k0}.st_f{q}',a,c,y0+h*q,y0+h*(q+1),lw,nr,S.g,S.dist,[f'{k0}.st_l{q}' if q else fin[wi],f'{k0}.st_l{q+1}' if q<flights-1 else fin[wi]],sk,rails=(-m,))
+    S.fin=fin; S.wi=wi; S.cell=cell; S.pl=pl; return S
+def wi_(st,k): return int(ST[st].fin[k].split('.')[2])
+def walk_(S,u0,u1,d0,d1,y,id): x,z=S.f.at((u0+u1)/2,(d0+d1)/2); WALK.append((x,y,z,(u1-u0)/2,(d1-d0)/2,S.f.yaw,S.dist,id))
+def edge_rail(S,id,u0,u1,d,y,sk,on,g,dist): rail(S.f,id,(u0+.02,u1-.02),(d+.02,d+.12),y,g,dist,on,sk)
+SIDE={'rise.Ebowl3':1.6,'rise.Ebowl0':-.16,'rise.Egorge4':-1.85,'rise.Wbowl4':1.6,'rise.Wgorge4':1.8}                                  # moved along the wall (m), away from a leg of the elevated line, the cliff street and the houses of the upper city
+FULL={'rise.Wbowl3':dict(heel={1:11.1},foot=(1,),back=(11.9,11.1)),'rise.Wbowl2':dict(heel={0:15.3},foot=(0,)),'rise.Ebowl2':dict(heel={0:16.7}),'rise.Ebowl3':dict(foot=(0,)),'rise.Egorge2':dict(heel={0:17.,1:17.,2:17.},back=(17.,17.)),'rise.Earm2':dict(heel={0:17.2,1:17.2,2:17.2},back=(17.2,17.2))}     # places taken by the old bridge's piers and foot: how far back a fin, the stairwell and the other half may go
+NOSILL=('rise.Wbowl3','rise.Egorge5')
+LATER=('rise.Egorge5',)                                  # still the old drawing: a house and a garden of the upper city stand where it would need its room
+ST={}; BELOW={}; ARR={}; SHORT=[]; MOVED=[]; LOOSE=[]
+def build(K):
+    if os.environ.get('STAIRS')=='0': return
+    own=OWNER[0]; OWNER[0]='skeleton'; names=[k for k in STK if k.startswith('rise.') and k not in LATER]
+    only=os.environ.get('STAIR'); names=[k for k in names if not only or k.startswith('rise.'+only)]
+    for st in names: ST[st]=Stack(st)
+    UP={}
+    for st in names:
+        if ST[st].hung: b=st[:-1]+str(int(st[-1])-1); BELOW[st]=b; UP[b]=ST[b].f.loc(ST[st].f.x,ST[st].f.z)[1]-max(0,5.75-min(latest(ST[st],j,FIN,FIN+WELLW,6)[3] for j in range(len(ST[st].lv)-1)))
+    drop(lambda i:any(i.startswith(st+'.') for st in names))
+    n=sweep([(S.f,-.9,S.W+.9,-3.,19.,S.lv[0]-1.,S.lv[-1]+1.4) for S in ST.values()])
+    for st in names:
+        S=ST[st]
+        house_A(st,up=UP.get(st))
+    OWNER[0]=own; print(f'stairs: {len(LOG)} flights, {sum(l[4] for l in LOG)} steps, {n} painted things taken out'); print('   fins with no hill behind them:',LOOSE) if LOOSE else None; print('   moved forward on their shelves (m):',MOVED); [print('   starts too near the front:',*x) for x in SHORT]
+# ------------------------------------------------------------------ python stairs.py: builds the city and measures every step
+def measure(LOG,P,DR):
+    """air over every step and landing edge (three lines up each flight), slope, step and clear width. Boxes only, as in the walker; cylinders thicker than 10 cm too"""
+    B=[(q['c'],q['size'],q['yaw'],q['id']) for q in P if not q.get('truss') and not (q.get('arch') and q['kind']!='x')]+[(c,s,yaw,'painted') for t,c,s,yaw,*_ in DR if t==0]
+    C=np.array([b[0] for b in B],float); S_=np.array([b[1] for b in B],float)/2; a=np.radians([b[2] for b in B]); ca,sa=np.cos(a),np.sin(a); rad=np.hypot(S_[:,0],S_[:,2]); low=[]; slope=[]; step=[]; wide=[]
+    for id,a_,b_,w,n,t in LOG:
+        r=(b_[1+1]-a_[2])/n; slope.append(math.degrees(math.atan2(r,t))); step.append(r); wide.append(w); L=math.dist(a_[:2],b_[:2]); e=((b_[0]-a_[0])/L,(b_[1]-a_[1])/L); m=((a_[0]+b_[0])/2,(a_[1]+b_[1])/2); near=np.where((np.hypot(C[:,0]-m[0],C[:,2]-m[1])<L/2+rad+1.5)&(C[:,1]+S_[:,1]>a_[2])&(C[:,1]-S_[:,1]<b_[2]+3))[0]; best=(9.,None)
+        for i in range(n+1):
+            c=min(max((i-.5)*t,-.6),L+.6); y=a_[2]+r*i
+            for s in (-w/2+.25,0,w/2-.25):
+                x,z=a_[0]+e[0]*c-e[1]*s,a_[1]+e[1]*c+e[0]*s; dx,dz=x-C[near,0],z-C[near,2]; u=dx*ca[near]-dz*sa[near]; d=dx*sa[near]+dz*ca[near]; h=near[(abs(u)<S_[near,0])&(abs(d)<S_[near,2])&(C[near,1]+S_[near,1]>y+.25)]
+                if len(h): k=h[np.argmin(C[h,1]-S_[h,1])]; v=C[k,1]-S_[k,1]-y; best=min(best,(float(v),B[k][3]))
+        low.append((*best,id))
+    return low,slope,step,wide
+if __name__=='__main__':
+    import scene, stairs
+    low,slope,step,wide=measure(stairs.LOG,scene.P,scene.DR); print(f'{len(low)} flights: steps {min(step)*100:.1f} to {max(step)*100:.1f} cm, slope {min(slope):.1f} to {max(slope):.1f} degrees, {min(wide):.2f} to {max(wide):.2f} m wide (0.1 m of it under each rail)')
+    bad=sorted((round(v,2),k,i) for v,k,i in low if v<AIR); print(f'least air over a step {min(low,key=lambda q:q[0])[:3]}; flights with less than {AIR} m: {len(bad)}'); [print('  ',*b) for b in bad[:40]]
