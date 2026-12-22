@@ -42,4 +42,4 @@ if __name__=='__main__':
     for name,k in goal:
         if k is None: print(f'NO  {name}'); continue
         p=to(k); d=np.linalg.norm(p[::4,None]-P[None],axis=2); hit=[got[j]['id'] for j,v in zip(d.argmin(1),d.min(1)) if v<4]; ids=[i for i,b in zip(hit,[None]+hit) if i!=b]; long=float(np.linalg.norm(np.diff(p,axis=0),axis=1).sum()); out.append(dict(to=name,metres=round(long),points=[[round(v[0],2),round(v[1]+250,2),round(v[2],2)] for v in p],floors=ids)); print(f"yes {name}: {long:.0f} m, ends at ({p[-1][0]:.0f}, {p[-1][1]:.0f}, {p[-1][2]:.0f}); over {', '.join(ids[:6])}{' ...' if len(ids)>6 else ''}")
-    with open(D+'/ways.json','w') as f: json.dump(dict(version=V['id'],start=[round(X[start][0],2),round(X[start][1]+250,2),round(X[start][2],2)],heights='0 to 500; the start is 250',ways=out),f)
+    with open(D+'/ways.json','w') as f: json.dump(dict(version=V['id'],steep=F.get('steep'),start=[round(X[start][0],2),round(X[start][1]+250,2),round(X[start][2],2)],heights='0 to 500; the start is 250',ways=out),f)

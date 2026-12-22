@@ -11,6 +11,7 @@ import collections, json, math, re, struct, sys
 from shapes import *
 KIND=[('roof',r'\.rim\.|(^|\.)top\d*$|\.roof\d*$|^dam\.|^drum\.deck'),
       ('street',r'\.(street|gallery|road|deck|deck\d+|walk|ridge|land|flight\d+|market|sand|span\d+|ring\d+|ledge\d+|tongue\d*|st_\w+)$|^(zero|rail|ridge|arch|land|cross [EW]|low [EW]|high bridge [EW]|west road)\.|^(road|spur bridge|arch to gauge|lantern [EW]|gauge [EW]|well [SW]|drum [ES])|^d\.(black|slot|tie|arc|duck|legs|sump|nave)|^u\.(tower road|kite row|fan row|engine row|roofwalk|vplank|vpath|gold|cl[EW]\d+s|climb|ledge|kite|cablestep|sevenstair|gardenstair|footbridge|cloudbridge|bridgehead|gate)')]
+UNSURE='not sure: the walker still climbs bare rock steeper than the hero can walk, so a yes may be too kind; a no stays a no'      # until walk.py closes steep rock and says so with 'steep' in walked.json
 def kind(i): return next((k for k,r in KIND if re.search(r,i)),'room')
 # place, missions, floors by name, lowest and highest y. An empty name: looked for, and not in the model
 PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall','1 2',r'^prow\.',-26,-21),('Night Market, lower hall and valve hall','1 13 19',r'^prow\.',-41,-36),('the station','2 19',r'^station',-300,300),('the terminus in the rock','2 19','',0,0),
@@ -81,7 +82,7 @@ if __name__=='__main__':
     for q in P:
         if q['kind']=='shell': v=c[q['own']]; v[1]+=1; v[0]+=door(q,at)
     res['homes']=[sum(v[0] for v in c.values()),sum(v[1] for v in c.values())]; print(f"house blocks with a reached street at the wall: {res['homes'][0]} of {res['homes'][1]};",', '.join(f'{o} {v[0]} of {v[1]}' for o,v in c.items()))
-    pl=places(F,P,at); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached")
+    pl=places(F,P,at); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached{'' if WK.get('steep') else ' ('+UNSURE+')'}")
     for h in ('cut off','no floor to stand on','not in the model'): print(f'   {h}:',', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')
     for p in pl:
         if 'ground' in p: print(f"   {p['place']}: judged by the bare ground under its {p['roofs']} roofs, not by a floor: {p['ground'][0]} of {p['ground'][1]} half-metre cells joined to the start, half are needed")
@@ -89,6 +90,6 @@ if __name__=='__main__':
     ring=[f'lantern.{j}' for j in range(1,8) if reach(rf'^lantern\.{j}\.\d+\.street$',-200,0)]
     X_,Z_=(col%1000)*.5-250,(col//1000)*.5-250; dry=np.abs(Y-height(X_,Z_,False)[0])<.35; deep=dry&(Y<-180)&(Y>-195); on=deep&m; area=[on.sum()*.25,deep.sum()*.25]      # bare rock beside the open river: water is no ground, so what is under it isn't in here
     W=[(f"from the lowest street ({low['id']}, {low['at'][1]:.0f} m) to the start",low['how']=='reached',f'he gets down to {y.min():.0f} m'),('from the floor of the gorge, beside the open river, to the start',bool(area[0]>=100),f'{area[0]:.0f} of {area[1]:.0f} m2 of it reached'),('from every ring inside the main tower to the start',len(ring)==7,f'{len(ring)} of 7 rings'),('from the start to the highest roof (+240)',reach(r'^u\.laststair',235,250),f'he gets up to {y.max():.0f} m')]+[(f'from the start to the {n_} edge of the city',bool(b.any()),'') for n_,b in (('west',(x<-246)&(abs(y)<8)),('east',(x>246)&(abs(y)<8)),('north',z<-246),('south',z>246))]
-    print('the whole way on foot:'); [print(f"   {'yes' if ok else 'NO '} {t}{'; '+d if d else ''}") for t,ok,d in W]; res.update(ways=[[t,bool(ok),d] for t,ok,d in W],version=V['id'])
+    print('the whole way on foot'+('' if WK.get('steep') else ' ('+UNSURE+')')+':'); [print(f"   {'yes' if ok else 'NO '} {t}{'; '+d if d else ''}") for t,ok,d in W]; res.update(ways=[[t,bool(ok),d] for t,ok,d in W],version=V['id'],steep=WK.get('steep'))
     with open(D+'/floors.json','w') as f: json.dump(res,f)
     sys.exit(not all(ok for _,ok,_ in W))
