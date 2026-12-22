@@ -87,6 +87,7 @@ export function seat(who: Hero, on: Hero, how: RideHow, facing: number, dt: numb
   who.update(dt, { pos, facing: turn, vel: { x: 0, y: 0, z: 0 }, grounded: false, mode: 'move', sprinting: false, armed: false, load: { how, heavy: 0, tired: 0, lean, reach }, wind: wind ?? undefined, wall: null, lip: null, teeter: false, action: null, lookAt: null, gaze: null, hookTarget: null,
     contact: reach > 0.05 ? { weight: 1, left } : { weight: 1, left, right } } as HeroState);
 }
+const STILL = { x: 0, y: 0, z: 0 };
 const RIDES = (p: Person, i: number): RideHow => (p.how === 'back' ? 'onBack' : p.how === 'front' ? 'across' : i ? 'onArmR' : 'onArmL');
 
 /** Whoever walks here, and whoever is on them. Takes the place of the page's own body. */
@@ -97,6 +98,9 @@ export class LadenBody extends Body {
   /** the free hand of whoever is on his back: 0, or how far it reaches for a hook point */
   private reach = 0;
   private who: Hero;
+  /** what a room wants of whoever walks, on top of how he moves: his hands on somebody, down on his heels */
+  more: Partial<HeroState> = {};
+  private readonly was = { x: 0, z: 0 };
   /** `legs`: another body than Ren Tao's does the walking (Yun) */
   constructor(private readonly phone: boolean, legs = 'tao') { super(phone); this.who = this.hero; if (legs !== 'tao') this.walk(legs); }
   get legs(): Hero { return this.who; }
@@ -109,7 +113,11 @@ export class LadenBody extends Body {
     const busy = c.pose;
     // (whoever is not carried now, and whom no room stands somewhere after this, is not here)
     for (const h of this.people.values()) if (h !== this.who) h.group.visible = false;
-    this.who.update(dt, { ...bodyState(m, feet, { wind }), load: busy });
+    const low = c.low, was = this.was;
+    // (the Slide: down on his heels with them held against him. The heels go over the floor with him, they are not planted)
+    if (low) for (const foot of [this.who.anim.feet.L, this.who.anim.feet.R]) { foot.x += feet.x - was.x; foot.z += feet.z - was.z; foot.fx += feet.x - was.x; foot.fz += feet.z - was.z; }
+    was.x = feet.x; was.z = feet.z;
+    this.who.update(dt, { ...bodyState(m, feet, { wind }), load: busy, contact: null, ...(low ? { mode: 'cower' as const, vel: STILL } : {}), ...this.more } as HeroState);
     this.who.group.visible = shown && !m.dead;
     this.reach += ((m.zip || (m.hook && m.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
     lendHat(this.hero, c.how === 'back' && this.who === this.hero ? this.person(c.people[0].id) : null);

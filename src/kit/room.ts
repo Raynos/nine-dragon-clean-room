@@ -1,6 +1,7 @@
 // The kit's test rooms (pages/kit): one grey room for each thing the missions need. A room is found by folder: a file in
 // rooms/ that exports `rooms`. Its game is plain numbers with no renderer, so the tests, a bot and the page all play the
 // same one; its view draws it.
+import type { ThumbKit } from '../ui/touch';
 import type { Look } from '../actors/mover';
 import type { Action } from '../core/input';
 import type { Vec } from '../core/hook';
@@ -22,6 +23,8 @@ export interface Game {
   /** once a tick, after he has moved */
   tick(c: Buttons, look: Look): void;
   readonly offer?: Offer | null;
+  /** the discs under a thumb, where the usual three are not what he needs */
+  readonly thumbs?: ThumbKit;
   /** what was said or happened, newest last; the page shows each for a while, and the tests read them */
   readonly said: string[];
   /** what the camera does for it, on top of where the player points it (actors/camera.ts, shot) */

@@ -1,4 +1,5 @@
 // K7, one corner of a coffin (M8, step 1): a steep lane, steps, a turn, a low beam, a line of guards, a slip, and the last steps.
+import type { ThumbKit } from '../../ui/touch';
 import * as THREE from 'three/webgpu';
 import type { Built } from '../../page/ground';
 import type { Page } from '../../page/engine';
@@ -53,8 +54,10 @@ export class Funeral implements Game {
   }
   get offer(): Offer | null {
     if (this.coffin.wait) return { press: 'interact', text: 'Lift together' };
-    return Math.abs(this.coffin.x - 10.6) < 2.6 && this.coffin.x < 12 && this.coffin.z < -8 ? { press: 'interact', text: 'Let it down (hold)' } : null;
+    return Math.abs(this.coffin.x - 10.6) < 2.6 && this.coffin.x < 12 && this.coffin.z < -8 ? { press: 'interact', text: 'Let it down', hold: 1, far: this.coffin.low } : null;
   }
+  /** Under the box there is nothing to jump, dodge or hook with, only to plant. When a foot goes there is no word (M8): the disc lights */
+  get thumbs(): ThumbKit { return this.coffin.slip ? PLANT_NOW : PLANT; }
   get heading(): number { return this.coffin.yaw; }
   tick(c: Buttons, look: Look): void {
     const k = this.coffin; this.t += 1 / 60;
@@ -69,10 +72,11 @@ export class Funeral implements Game {
     if (k.x > END) this.ended = 'done';
   }
 }
+const PLANT: ThumbKit = { shown: ['parry'], names: { parry: 'Plant' } }, PLANT_NOW: ThumbKit = { ...PLANT, lit: ['parry'] };
 const QUIET: Buttons = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 
 export const rooms: Room[] = [{
-  id: 'coffin', row: 'K7', name: 'One corner of a coffin', keys: 'He has the front left corner. E lets it down.', built,
+  id: 'coffin', row: 'K7', name: 'One corner of a coffin', keys: 'He has the front left corner. {interact}, held, lets it down. When it slips, hold {parry}.', built,
   begin: (place, hero) => new Funeral(place, hero),
   bot: (g, _hero, how) => {
     const pad = new KitPad(), f = g as Funeral;

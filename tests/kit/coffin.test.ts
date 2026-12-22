@@ -26,3 +26,14 @@ it('the beam forgotten and the slip missed: twice on the ground is a failure her
   const { f } = await run('worst');
   expect(f.coffin.downs).toBe(2); expect(f.ended).toBe('failed');
 });
+it('a thumb has what he needs: the parry is there all the way, and lit for as long as the foot is gone', async () => {
+  // (a phone showed jump, dodge and hook there, so on a phone it fell every time)
+  let slips = 0, dark = 0, missing = 0;
+  const r = await play(rooms[0], { how: 'well', secs: 90, each: (_h, g) => {
+    const f = g as Funeral, lit = !!f.thumbs.lit?.includes('parry');
+    if (!f.thumbs.shown.includes('parry')) missing++;
+    if (f.coffin.slip) { slips++; if (!lit) dark++; } else if (lit) dark++;
+    if (f.offer?.press === 'parry') missing++; // (M8: no word on the screen)
+  } });
+  expect(r.game.ended).toBe('done'); expect(slips).toBeGreaterThan(30); expect(missing).toBe(0); expect(dark).toBeLessThanOrEqual(2);
+});

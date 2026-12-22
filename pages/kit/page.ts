@@ -11,6 +11,8 @@ import { M } from '../../src/metrics';
 import { Page } from '../../src/page/engine';
 import { PARTS } from '../../src/page/parts';
 import { promptOn } from '../../src/ui/prompt';
+import { settings } from '../../src/ui/settings';
+import { keysIn, WALKS } from '../../src/kit/keys';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 
@@ -22,7 +24,7 @@ async function boot(): Promise<void> {
   pick.onchange = () => go({ room: pick.value, bot: null });
   $('again').onclick = () => location.reload();
   const botButton = $('bot'); botButton.textContent = q.get('bot') ? 'Play it yourself' : 'Watch the bot'; botButton.onclick = () => go({ bot: q.get('bot') ? null : 'well' });
-  $('keys').textContent = `WASD walk, Space jump, Shift dodge and run, Q hook. ${room.keys}`;
+  $('keys').textContent = keysIn(`${WALKS}, {grapple} hook. ${room.keys}`, settings.keys);
 
   let bot: Bot | null = null, game!: Game;
   const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, mover: (place, at, facing) => new Carrier(place, at, facing, built.catches) });
@@ -43,12 +45,14 @@ async function boot(): Promise<void> {
     for (const a of ['tilt', 'boom', 'rise', 'side'] as const) page.cam.shot[a] += (to[a] - page.cam.shot[a]) * k;
     if (game.heading !== undefined && headed !== undefined) page.cam.ease(Math.atan2(Math.sin(game.heading - headed), Math.cos(game.heading - headed)));
     headed = game.heading;
+    // under a beam the lens goes round him to have room (actors/camera.ts), and would stay there: left alone, it settles behind him again
+    if (headed !== undefined && page.cam.handsOff > 0.8) { const d = headed + Math.PI - page.cam.yaw; page.cam.ease(Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-1.6 * dt))); }
     view.draw(dt, feet); sounds.update(dt, page.cam.eye, page.cam.look);
     $('black').style.opacity = String(page.back.black);
     $('goal').textContent = game.ended === 'done' ? 'Done.' : game.ended === 'failed' ? 'Failed. Again starts it over.' : game.goal + (game.count ? `   ${game.count}` : '');
     if (game.said.length > shown) { shown = game.said.length; $('says').textContent = game.said[shown - 1]; sayT = 2.4; }
     sayT -= dt; $('says').style.opacity = sayT > 0 ? '1' : '0';
-    prompt(game.ended ? null : game.offer);
+    prompt(game.ended ? null : game.offer); page.thumbs = game.thumbs;
     $('hp').style.width = `${(hero.vital.hp / hero.vital.max) * 100}%`; $('breath').style.width = `${hero.stamina}%`;
   });
   const w = window as unknown as { kit: unknown }, beside = q.get('beside')?.split(',').map(Number);
