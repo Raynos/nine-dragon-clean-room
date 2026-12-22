@@ -9,7 +9,7 @@
 
 **Three stages.** The State cell of every row says which it is in.
 
-1. **Now.** Every row marked **Open**, once the rows it needs have passed. That is
+1. **Now.** Every row marked **Open**, once the rows it needs have passed. It began with
    177 rows. None of them needs the final city.
 2. **When the city is locked.** Its data, the whole city in grey, the laptop
    test, mission 1 in grey and the first real street: B4d, B4c, B7, B20, B11a, M1a, L4, Z5,
