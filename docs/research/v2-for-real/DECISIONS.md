@@ -243,3 +243,8 @@ document. Planning is still open: more will be added before the plan is locked.
 
 - **The owner starts the build himself.** Nobody starts it for him. The design session
   only finishes the plan, the city and the story.
+
+## The start square's boss (22 December)
+
+- Dragon Gate Square has no boss of its own. It is home. Every boss Tao has beaten can
+  come there for a rematch. The other 23 districts keep one boss each.

@@ -66,8 +66,7 @@ city, so the Join lane is real work.
 
 ## Small things still open
 
-- Dragon Gate Square, where the player starts, has no boss. The other 23 districts have one.
-  Ask the owner.
+- ~~Dragon Gate Square has no boss.~~ Settled: beaten bosses come there for rematches.
 - Ren Tao's head: the free one goes ahead unless the owner says he wants Epic's.
 - Guesses in the build plan the owner has not seen: awnings, nets and water save you from a
   fall; the empty tower may repeat its rooms; 30 frames a second on a plain laptop.
