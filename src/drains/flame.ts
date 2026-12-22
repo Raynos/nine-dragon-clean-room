@@ -29,7 +29,8 @@ export class LampView {
     const waver = sin(time.mul(11).add(y.mul(5))).mul(0.05).add(sin(time.mul(17.3).add(y.mul(3))).mul(0.03)).mul(y), wide = mix(float(0.55), float(1), tall).mul(FLAME.wide);
     m.positionNode = vec3(positionLocal.x.mul(wide).add(side.x.add(waver).mul(high)), y.mul(high).mul(down), positionLocal.z.mul(wide).add(side.y.add(waver.mul(0.7)).mul(high)));
     const face = clamp(normalWorld.dot(normalize(cameraPosition.sub(positionWorld))).abs(), 0, 1);
-    const yellow = mix(vec3(0.05, 0.1, 0.5), mix(vec3(1.05, 0.46, 0.05), vec3(0.95, 0.2, 0.01), smoothstep(0.25, 1, y)), smoothstep(0, 0.12, y)), cold = mix(vec3(0.03, 0.24, 1.3), vec3(0.01, 0.07, 1.1), y);
+    // (yellow down to the wick: any blue in it means bad air)
+    const yellow = mix(vec3(0.75, 0.24, 0.02), mix(vec3(1.05, 0.46, 0.05), vec3(0.95, 0.2, 0.01), smoothstep(0.25, 1, y)), smoothstep(0, 0.12, y)), cold = mix(vec3(0.03, 0.24, 1.3), vec3(0.01, 0.07, 1.1), y);
     m.colorNode = vec4(mix(yellow, cold, blue), smoothstep(0.02, 0.5, face).mul(lit));
     this.flame = new THREE.Mesh(new THREE.LatheGeometry(shape, 14), m); this.flame.frustumCulled = false;
     const g = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), far = uv().sub(0.5).length().mul(2);

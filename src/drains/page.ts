@@ -26,7 +26,7 @@ import { Rope } from './rope';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 const phone = q.get('tier') === 'phone' || (q.get('tier') !== 'desktop' && matchMedia('(pointer: coarse)').matches);
-const TELLS: Partial<Record<Cue, string>> = { out: 'The lamp is out.', fell: 'Bad air. He wakes where it was good.', come: 'Three bangs on the pipe.', air: 'There\'s air down there.' };
+const TELLS: Partial<Record<Cue, string>> = { out: 'The lamp is out.', fell: 'Bad air. He wakes where it was good.', come: 'Three bangs on the pipe.', air: 'Air\'s coming in. Flame leans away.', blows: 'Into the wind, then.' };
 
 /** where the dust hangs: everywhere but in the rock */
 const DRY = Object.values(ROOMS);

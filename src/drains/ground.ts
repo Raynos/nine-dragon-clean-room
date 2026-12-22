@@ -42,6 +42,8 @@ export const ROOMS = {
 } as const;
 /** The grating: good air blows out of it. Where he stands to hold the lamp to it */
 export const GRATE = { x: ROOMS.kerb.x0, y: TOP + 1.25, z: -6, half: 0.6, high: 0.5, stand: { x: ROOMS.kerb.x0 + 0.95, y: TOP, z: -6.1 } };
+/** the middle of the first fork, where he feels the draught in his face */
+export const FORK = { x: 0, z: 3.6 };
 /** under the rungs, so that a slip from high up ends in water */
 export const SUMP: Water = { id: 'sump', x0: SHAFT.x0, x1: SHAFT.x0 + 5.5, z0: 48.6, z1: 52.4, top: BOTTOM - 0.25, floor: BOTTOM - 3.6 };
 

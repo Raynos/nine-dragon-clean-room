@@ -26,7 +26,9 @@ export const AIR = {
   /** good air and quiet for this long, and he can strike a match (s) */
   calm: 5,
   /** how far a full draught lays the flame over (radians) */
-  lean: 0.85,
+  lean: 1.2,
+  /** so far before the mouth of a dead end dust begins to fall (m) */
+  sinks: 2.6,
   /** metres from the draught's way at which half of it is felt */
   reach: 3.2,
 } as const;
@@ -51,6 +53,12 @@ export class Air {
     const flow = this.flow(p); let k = 1 - ease(bad * 2);
     for (const o of this.plan.still ?? []) if (inside(p, o)) k *= 1 - clamp((p[o.along] - o.a) / (o.b - o.a), 0, 1);
     return { bad, x: flow.x * k, z: flow.z * k, wet: !!this.plan.drips?.some((d) => inside(p, d)) };
+  }
+  /** 0 to 1: how near he is to the mouth of a dead end, from outside it. What the air carries falls down there */
+  sinks(p: Vec): number {
+    let k = 0;
+    for (const o of this.plan.still ?? []) k = Math.max(k, 1 - Math.hypot(p.x - clamp(p.x, o.min.x, o.max.x), p.y - clamp(p.y, o.min.y, o.max.y), p.z - clamp(p.z, o.min.z, o.max.z)) / AIR.sinks);
+    return ease(k * 1.6);
   }
   /** 0 to 1: how loud the air is to him who stands here. It grows all the way to where the air comes in */
   roar(p: Vec): number {

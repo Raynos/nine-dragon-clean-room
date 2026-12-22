@@ -6,7 +6,7 @@ import type { Climber } from '../move/climber';
 import { Asking, type Hands } from '../play/ask';
 import { AIR, Air, Breath, Lamp } from './air';
 import { Descent } from './down';
-import { DRAIN_AIR, GRATE, LADDER, RINGS, RUNGS, SHAFT, TOP } from './ground';
+import { FORK, DRAIN_AIR, GRATE, LADDER, RINGS, RUNGS, SHAFT, TOP } from './ground';
 
 /** where he holds the lamp, over his feet; and his mouth (m) */
 const LAMP = 1.3, MOUTH = 1.55;
@@ -14,7 +14,7 @@ const LAMP = 1.3, MOUTH = 1.55;
 const REACH = 1.5, TIE = 1.4;
 /** seconds he holds the lamp to the grating */
 const HOLDS = 1.1;
-export type Cue = 'blue' | 'out' | 'lit' | 'tied' | 'come' | 'fell' | 'through' | 'cough' | 'air';
+export type Cue = 'blue' | 'out' | 'lit' | 'tied' | 'come' | 'fell' | 'through' | 'cough' | 'air' | 'blows';
 
 /** his own pad, with less in it when he has less breath */
 class Short implements Controls {
@@ -30,6 +30,8 @@ export class DrainGame {
   readonly tied = new Set<number>();
   /** he has held the lamp to the grating, and seen what air does to it */
   knows = false;
+  /** he has felt at the first fork where it blows from */
+  private felt = false;
   /** the press that is offered now */
   asking: Asking | null = null; private asks = '';
   /** no foe is near him */
@@ -49,7 +51,7 @@ export class DrainGame {
     const { hero, people } = this, n = this.tied.size;
     if (people.through === people.people.length) return 'Twenty-eight are down. The rest will follow.';
     if (people.running) return 'Stand and watch them come.';
-    return hero.pos.x > SHAFT.x0 - 6 || hero.pos.y < TOP - 4 ? `Tie a rope at each of the four rings: ${n} of 4.` : !this.knows && hero.pos.z < 0 ? 'Hold your lamp to the grating.' : 'Find the good air.';
+    return hero.pos.x > SHAFT.x0 - 6 || hero.pos.y < TOP - 4 ? `Tie a rope at each of the four rings: ${n} of 4.` : !this.knows && hero.pos.z < 0 ? 'Hold your lamp to the grating.' : 'Walk into the wind.';
   }
 
   /** once a tick, after he has moved */
@@ -65,6 +67,7 @@ export class DrainGame {
       this.place(this.good.at, this.good.facing); lamp.light(); return;
     }
     if (hero.grounded && !hero.dead && mouth < AIR.shrinks) { Object.assign(this.good.at, p); this.good.facing = hero.facing; }
+    if (!this.felt && hero.grounded && Math.hypot(p.x - FORK.x, p.z - FORK.z) < 1.6 && Math.abs(p.y - TOP) < 0.5) { this.felt = true; this.cues.push('blows'); }
     this.offer(at, hands, dt);
     if (this.tied.size === RINGS.length && !people.running) { people.start(); this.cues.push('come'); }
     people.tick(dt); if (people.through > this.was) { this.was = people.through; this.cues.push('through'); }

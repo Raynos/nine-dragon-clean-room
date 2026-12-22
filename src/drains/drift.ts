@@ -1,6 +1,6 @@
 // The air itself (row K14): dust in the light of his lamp, and a drop here and there. Where the air moves it is drawn out
-// into short strokes that all go one way, thick at the head and thin at the tail, and more of it runs along the floor; in a
-// dead end it hangs. No rules here: `Air` (air.ts) has the way it goes.
+// into short strokes that all go one way, thick at the head and thin at the tail, and more of it runs along the floor; before a
+// dead end it sinks, and in one it hangs. No rules here: `Air` (air.ts) has the way it goes.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Air } from './air';
@@ -49,7 +49,7 @@ export class Drift {
       else if (Math.abs(p.x - lamp.x) > ROUND || Math.abs(p.z - lamp.z) > ROUND || Math.abs(p.y - lamp.y) > HIGH || !this.free(p)) {
         p.x = lamp.x + (Math.random() * 2 - 1) * ROUND; p.y = lamp.y + (Math.random() * 2 - 1) * HIGH; p.z = lamp.z + (Math.random() * 2 - 1) * ROUND;
       }
-      const here = this.air.at(o.low ? { x: p.x, y: p.y + 0.8, z: p.z } : p), vx = here.x * FAST * o.slow, vz = here.z * FAST * o.slow, vy = o.drop && Math.hypot(here.x, here.z) > 0.1 ? -0.5 : 0.05 * Math.sin(o.t * 0.7 + i), v = Math.hypot(vx, vy, vz);
+      const here = this.air.at(o.low ? { x: p.x, y: p.y + 0.8, z: p.z } : p), falls = this.air.sinks(p), goes = FAST * o.slow * (1 - falls), vx = here.x * goes, vz = here.z * goes, vy = falls > 0.05 ? -0.4 * falls : o.drop && Math.hypot(here.x, here.z) > 0.1 ? -0.5 : 0.05 * Math.sin(o.t * 0.7 + i), v = Math.hypot(vx, vy, vz);
       p.x += (vx + 0.04 * Math.sin(o.t + i)) * dt; p.y += vy * dt; p.z += (vz + 0.04 * Math.cos(o.t * 0.8 + i)) * dt;
       const far = Math.hypot(p.x - lamp.x, p.y - lamp.y, p.z - lamp.z), near = Math.hypot(p.x - eye.x, p.y - eye.y, p.z - eye.z), shine = this.free(p) ? 0.8 * light * Math.max(0, 1 - far / (o.low ? FLOOR : ROUND)) ** 1.3 * Math.min(1, Math.max(0, near / 1.4 - 0.7)) : 0, thin = (o.drop ? 0.006 : 0.0035) * o.big * Math.min(1, near / 3.5);
       if (v > 0.2) this.q.setFromUnitVectors(X, this.way.set(vx / v, vy / v, vz / v)); else this.q.identity();

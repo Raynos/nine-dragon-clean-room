@@ -6,7 +6,7 @@ import { Place } from '../../src/core/place';
 import { AIR, Air, Breath, Lamp } from '../../src/drains/air';
 import { DrainBot, FORKS, type Seen } from '../../src/drains/bot';
 import { type Cue, DrainGame } from '../../src/drains/game';
-import { buildDrains, DRAIN_AIR, GRATE, RAGS, ROOMS, SHAFT, TOP } from '../../src/drains/ground';
+import { buildDrains, DRAIN_AIR, FORK, GRATE, RAGS, ROOMS, SHAFT, TOP } from '../../src/drains/ground';
 import { M } from '../../src/metrics';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
@@ -51,13 +51,13 @@ function byTheFlame(read: (lamp: Lamp) => Seen, secs = 170): { hero: Climber; ga
 describe('the flame', () => {
   it('shows the way at both forks to somebody who looks at nothing else', () => {
     const { hero, bot, cues, least } = byTheFlame((l) => ({ ...l.lean, tall: l.tall }));
-    expect(bot.wrong).toEqual([]); expect(cues).toEqual([]); expect(least).toBe(1);
+    expect(bot.wrong).toEqual([]); expect(cues).toEqual(['blows']); expect(least).toBe(1);
     expect(hero.pos.x).toBeGreaterThan(ROOMS.head.x0);
   });
   it('and the lean does it: a flame that leans the other way sends him wrong, and shrinking still turns him round before it is blue', () => {
     const { hero, bot, cues, least } = byTheFlame((l) => ({ x: -l.lean.x, z: -l.lean.z, tall: l.tall }));
     expect(bot.wrong).toContain('west'); expect(bot.wrong.length).toBeGreaterThan(1);
-    expect(cues).toEqual([]); expect(least).toBe(1);
+    expect(cues).toEqual(['blows']); expect(least).toBe(1);
     expect(hero.pos.x).toBeGreaterThan(ROOMS.head.x0);
   });
   it('and somebody who heeds neither runs out of breath, and stands again where the air was good, with the lamp lit', () => {
@@ -94,7 +94,15 @@ describe('the flame', () => {
     // (the button counts from when it is pressed after its words are there)
     const hero = new Climber(place, at, 0, built.catches), game = new DrainGame(hero, () => {}), cues: Cue[] = []; expect(game.goal).toContain('grating');
     for (let t = 0; t < 6; t += M.tick) { hero.tick(new CodePad(), LOOK); game.tick(M.tick, { held: () => t > 0.5, hit: () => false }); place.phys.step(); cues.push(...game.cues.splice(0)); }
-    expect(cues).toEqual(['air']); expect(game.goal).toBe('Find the good air.');
+    expect(cues).toEqual(['air']); expect(game.goal).toBe('Walk into the wind.');
+    // at the first fork he says once more where it comes from, and never again
+    const there = new Climber(place, { x: FORK.x, y: TOP + 0.05, z: FORK.z }, 0, built.catches), fork = new DrainGame(there, () => {}), said: Cue[] = [];
+    for (let t = 0; t < 3; t += M.tick) { there.tick(new CodePad(), LOOK); fork.tick(M.tick, { held: () => false, hit: () => false }); place.phys.step(); said.push(...fork.cues.splice(0)); }
+    expect(said).toEqual(['blows']);
+  });
+  it('dust falls before every wrong mouth and before no good one', () => {
+    for (const [x, z] of [[-4.2, 7], [2.8, 51], [8, 55.2]]) expect(air.sinks({ x, y: TOP + 1, z }), `${x}, ${z}`).toBeGreaterThan(0.6);
+    for (const [x, z] of [[4.2, 7], [6, 7], [13, 51], [15, 51], [0, 3.6]]) expect(air.sinks({ x, y: TOP + 1, z }), `${x}, ${z}`).toBe(0);
   });
   it('and the cloth at each mouth says the same: blown out of the good one, hanging at the wrong ones', () => {
     // (the way out of a tunnel into the room before it)

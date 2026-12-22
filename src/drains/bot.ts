@@ -5,14 +5,14 @@ import { M } from '../metrics';
 import { CodePad } from '../move/climb-bot';
 import type { Hands } from '../play/ask';
 import type { DrainGame } from './game';
-import { BOTTOM, GRATE, RINGS, RUNGS, SHAFT } from './ground';
+import { BOTTOM, FORK, GRATE, RINGS, RUNGS, SHAFT } from './ground';
 
 /** what he may know of the flame */
 export interface Seen { x: number; z: number; tall: number }
 interface Way { name: string; door: readonly [number, number]; end: readonly [number, number] }
 /** the openings he sees at each fork. Which one is right is not said here */
 export const FORKS: readonly { stand: readonly [number, number]; ways: readonly Way[] }[] = [
-  { stand: [0, 3.6], ways: [{ name: 'west', door: [-6, 7], end: [-32, 7] }, { name: 'east', door: [6, 7], end: [9.5, 7] }] },
+  { stand: [FORK.x, FORK.z], ways: [{ name: 'west', door: [-6, 7], end: [-32, 7] }, { name: 'east', door: [6, 7], end: [9.5, 7] }] },
   { stand: [9.6, 50.6], ways: [{ name: 'pit', door: [1.5, 51], end: [-31, 51] }, { name: 'north', door: [8, 57], end: [8, 87] }, /* close to the wall: water falls in the middle */ { name: 'shaft', door: [15, 50.05], end: [37, 50.05] }] },
 ];
 const SMALL = 0.75;
