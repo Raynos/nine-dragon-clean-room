@@ -91,7 +91,7 @@ if what=='small':
         for w in s[:5]: take(name,c,own,w,load)
         for g in TOGETHER.get(name,[]): take(name,c,[' and '.join(g) if o in g else o for o in own],' and '.join(g))
 elif what=='cut':
-    q=json.load(open(os.environ.get('PIECES') or sys.exit('cut: say in PIECES which file holds the pieces and the seam'))); c=City(q,log=hush); own=[p['id'] for p in c.pieces]; seam=set(q['seam'])
+    q=json.load(open(os.environ.get('PIECES') or sys.exit('cut: say in PIECES which file holds the pieces and the seam'))); star=[j for j in q.get('joints',[]) if '*' in j['a']+j['b']]; star and sys.exit(f"cut: {len(star)} joints are written with a star, which the tester leaves out without a word: {star[0]['a']} to {star[0]['b']}. Write them out first (teststand.py, touching)"); c=City(q,log=hush); own=[p['id'] for p in c.pieces]; seam=set(q['seam'])
     r,d=city('cut',c,own); print('stands' if not d['fell'] else f"{d['fell']} blocks fall before anything is cut",'; needs:',{k:v for k,v in d['left'].items() if v} or 'nothing the game has not got'); take('cut',c,['the seam' if o in seam else o for o in own],'the seam')
 else:
     H=os.environ.get('PIECES') or sys.exit('hall: say in PIECES in which folder pieces.json is'); sys.path.insert(0,H)
