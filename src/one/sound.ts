@@ -36,7 +36,7 @@ export const BEATS: Readonly<Record<M1Beat, readonly [Mix, secs: number]>> = {
   ten: [{ ...ROOF, wind: 0.1, drums: 0.35 }, 0.05], ho: [{ ...ROOF, wind: 0.17 }, 1.2],
   // (the drums have stopped before she lands: wind, and one violin)
   c2: [{ ...ROOF, wind: 0.12, violin: 0.1 }, 3], 'both-hands': [{ ...ROOF, wind: 0.1, violin: 0.13 }, 1.5], fight: [{ ...ROOF, wind: 0.09, violin: 0.32 }, 1.5],
-  c3: [{ ...ROOF, wind: 0.13 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.5 }, 0.06], fong: [{ below: 0.5 }, 0.8],
+  c3: [{ ...ROOF, wind: 0.13 }, 0.02], wreck: [MARKET, 0.3], dark: [{ below: 0.24 }, 0.06], fong: [{ below: 0.24 }, 0.8],
 };
 /** moments that change what goes on: these go to so much, the rest stays */
 export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
@@ -52,7 +52,7 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
   clapping: { gain: 0.6 },
   // (mission 6: the Red Door's second fall, 13 s in one piece)
-  'house-falls': { till: 'block_fall', film: true },
+  'house-falls': { gain: 0.8, till: 'block_fall', film: true },
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
 
