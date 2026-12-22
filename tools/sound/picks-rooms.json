@@ -1,0 +1,6 @@
+{
+  "one-clapping": { "takes": [
+    { "file": "clapping.1", "from": 0, "to": 15, "gain": -8, "low": 120, "fade": 0.5 },
+    { "file": "clapping.2", "from": 0, "to": 15, "gain": -8, "low": 120, "fade": 0.5 }
+  ] }
+}

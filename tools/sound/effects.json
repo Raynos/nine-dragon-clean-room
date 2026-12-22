@@ -29,5 +29,8 @@
   "menu-back": {"say": "A soft low paper slide, a playing card pulled back over felt, very short, user interface sound, close, dry, no music, no voice", "seconds": 0.8, "takes": 4, "room": 10},
   "wall-crack": {"say": "A thick concrete wall cracks under load, one sharp deep crack and small bits of plaster falling, no voices, no music", "seconds": 3, "takes": 3, "room": 10},
   "wall-fall": {"say": "A brick and concrete wall collapses: a deep roar of falling masonry, bricks tumbling, then dust and small stones settling, no voices, no music", "seconds": 8, "takes": 3, "room": 10},
-  "tower-fall": {"say": "A huge building collapses in the distance: a long deep rumble that grows, steel groaning and tearing, glass breaking, then a heavy boom and falling debris, no voices, no music", "seconds": 18, "takes": 3, "room": 30}
+  "tower-fall": {"say": "A huge building collapses in the distance: a long deep rumble that grows, steel groaning and tearing, glass breaking, then a heavy boom and falling debris, no voices, no music", "seconds": 18, "takes": 3, "room": 30},
+  "b4-rain": {"say": "Steady heavy rain falling on stone steps and on canvas awnings in a narrow street, water running down a gutter, no thunder, no voices, no music", "seconds": 30, "takes": 3, "room": 30},
+  "b4-roof": {"say": "Inside a wooden store room under a tin roof, rain drumming on the roof above, old wood creaking now and then, no voices, no music", "seconds": 30, "takes": 2, "room": 30},
+  "b6-dust": {"say": "After a building has fallen: small stones trickling down, dust settling, a sheet of metal creaking in the wind far away, no voices, no music", "seconds": 30, "takes": 2, "room": 30}
 }

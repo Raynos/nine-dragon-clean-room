@@ -1,8 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import { SFX_IDS } from '../../src/audio/engine';
+import { BEDS } from '../../src/one/beds';
 import { M1 } from '../../src/one/m1';
+import { M2 } from '../../src/one/m2';
+import { M3 } from '../../src/one/m3';
+import { M4 } from '../../src/one/m4';
+import { M5 } from '../../src/one/m5';
+import { M6 } from '../../src/one/m6/beats';
 import { MADE, RATE } from '../../src/one/made';
 import { MadeAhead } from '../../src/one/made-ahead';
+import { loopNames, takes } from '../../src/sound/book';
 import { BEATS, LAYERS, MOMENTS, NAMES, OneSound } from '../../src/one/sound';
 
 const quiet = () => ({ play: vi.fn(), into: () => null });
@@ -48,4 +55,16 @@ describe('what is computed ahead', () => {
     w.onerror!({ message: 'on purpose' }); expect((await before).length).toBe(8 * RATE); expect((await a.take('below')).length).toBe(16 * RATE);
   });
   it('is computed here when there is no worker at all', async () => { expect((await new MadeAhead(['hum'], null).take('hum')).length).toBe(8 * RATE); });
+});
+
+describe('missions 2 to 6', () => {
+  const missions = { m2: M2, m3: M3, m4: M4, m5: M5, m6: M6 } as unknown as Record<string, readonly { id: string; place: string }[]>;
+  it.each(Object.entries(missions))('%s is silent nowhere, and its table names nothing that is not there', (id, beats) => {
+    const known = new Set(beats.flatMap((b) => [b.id, b.place])); for (const key of Object.keys(BEDS[id])) expect(known, key).toContain(key);
+    for (const b of beats) { const one = new OneSound(quiet() as never); one.at(id, b.id, b.place); expect(Object.values(one.want).some((v) => v > 0), b.id).toBe(true); }
+  });
+  it('has a file or a sum for every layer that a bed asks for', () => {
+    for (const [mix] of Object.values(BEDS).flatMap((m) => Object.values(m))) for (const l of Object.keys(mix)) expect(l in MADE || loopNames().includes(`one-${l}`) || loopNames().includes((LAYERS as Record<string, { file?: string }>)[l].file ?? ''), l).toBe(true);
+  });
+  it('lets the audience hold its breath before it claps', () => { for (const b of ['coat', 'knock']) expect(BEDS.m4[b][0].house).toBe(0); expect(takes('effects', 'one-clapping').length).toBeGreaterThan(0); });
 });

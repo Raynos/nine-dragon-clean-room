@@ -1,7 +1,7 @@
 // Everything one hears in the first mission besides his own steps, blows and voices: which wind, hum and music belongs to which beat.
 //
 //   const one = new OneSound(his.audio);      // the page's one engine
-//   one.beat('ten');                          // when a beat begins, and again after a retry
+//   one.at('m4', 'coat', 'door');             // when a beat begins, and again after a retry: mission, beat, place
 //   one.sound('clack', at);                   // something happened; a name that is not here goes on to the engine
 //   one.update(dt, cam);                      // once a picture, after the lens
 //
@@ -11,6 +11,7 @@ import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
 import { Sounds } from '../sound/play';
 import type { M1Beat } from './m1';
+import { BEDS } from './beds';
 import { MADE, RATE, type MadeId } from './made';
 import { MadeAhead } from './made-ahead';
 
@@ -21,6 +22,8 @@ type Engine = Pick<AudioEngine, 'play' | 'into'>;
 /** What may go on at once. The drums, the violin, the wind and the hums are computed (made.ts, tools/sound/violin.py). `file`: a loop of another name, until it has its own */
 export const LAYERS = {
   wind: { bus: 'ambience' }, wet: { bus: 'ambience' }, inside: { bus: 'ambience' }, market: { bus: 'ambience' }, hush: { bus: 'ambience' }, after: { bus: 'ambience' }, hum: { bus: 'ambience' }, below: { bus: 'ambience' },
+  // (missions 2 to 6: beds.ts)
+  town: { bus: 'ambience', file: 'street-night' }, rain: { bus: 'ambience' }, roof: { bus: 'ambience' }, drips: { bus: 'ambience' }, house: { bus: 'ambience' }, behind: { bus: 'ambience' }, switches: { bus: 'ambience' }, dust: { bus: 'ambience' },
   drums: { bus: 'music' }, violin: { bus: 'music' }, note: { bus: 'music' },
 } as const satisfies Record<string, { bus: 'ambience' | 'music'; file?: string }>;
 export type Layer = keyof typeof LAYERS;
@@ -46,6 +49,8 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   clack: { till: 'grapple_hit' }, 'line-tight': { till: 'grapple_release' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
   duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
+  // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)
+  clapping: {},
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
 
@@ -58,6 +63,11 @@ export class OneSound {
   constructor(private readonly engine: Engine) { this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
   beat(id: M1Beat): void { const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
+  /** when a beat of any mission begins: what that beat sounds like, or else its place */
+  at(mission: string, beat: string, place: string): void {
+    if (mission === 'm1') { this.beat(beat as M1Beat); return; }
+    const [mix, secs] = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place] ?? [{}, 1]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = Infinity; this.secs = secs; this.apply();
+  }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
     if (moment) { for (const [l, v] of Object.entries(moment[0]) as [Layer, number][]) this.want[l] = v; if (o?.with) this.quiet = o.with === 'hum-back' ? TALK : Infinity; this.secs = moment[1]; this.apply(); }

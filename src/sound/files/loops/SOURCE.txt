@@ -24,3 +24,15 @@ one-wet.bed.m4a, one-hush.bed.m4a, one-after.bed.m4a, one-inside.bed.m4a
 one-market.talk.m4a
   Mixed by tools/sound/crowd.py out of voices invented from written descriptions
   with VoxCPM2 (Apache 2.0): thirty at once, no word to be made out.
+
+one-house.bed.m4a, one-behind.bed.m4a
+  Mixed by tools/sound/rooms.py out of voices invented from written descriptions
+  with VoxCPM2 (Apache 2.0) and Drama 3 (Built with Fish Audio), many at once, no
+  word to be made out. Its coughs and creaking seats are computed.
+
+one-drips.bed.m4a, one-switches.bed.m4a
+  Computed by tools/sound/rooms.py. No recording and no model goes into them.
+
+one-rain.bed.m4a, one-roof.bed.m4a, one-dust.bed.m4a
+  Machine-made by MOSS-SoundEffect v2 (Apache 2.0) from a written description
+  (tools/sound/effects.json, b4-rain, b4-roof, b6-dust).
