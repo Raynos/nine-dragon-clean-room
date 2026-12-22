@@ -30,8 +30,13 @@ def railway(LAN):
             a=(x,-35.,LZ+q*hz); b_=(TX+sg*17.,RAIL-RD-1.2,LZ+q*3.4); L=math.dist(a,b_); add('raker',f'line.raker{nm}{q}',((a[0]+b_[0])/2,(a[1]+b_[1])/2,(a[2]+b_[2])/2),(L,2.4,2.4),0,on=[f'line.rim{nm}.shoe{q}'],col=(.30,.10,.07),g='line.rakers',ends3=(a,b_),fix=[f'line.rim{nm}.shoe{q}'],clear=['lantern.*',f'line.rim{nm}.leg*'])
         fr[TX+sg*17.]=(lambda nm:(lambda y,d:f'line.head{nm}'))(nm); add('beam',f'line.head{nm}',(TX+sg*17.,RAIL-RD-1.1,LZ),(9.6,2.2,2.2),90,on=[f'line.raker{nm}-1',f'line.raker{nm}1'],col=(.17,.10,.08),g='line.rakers',strong='steel',pin=['rail.4','rail.5'] if sg<0 else ['rail.5','rail.6'])      # bolted to the track: the two pairs of leaning legs push against each other through it, and not outwards on the tower
     xw=min(x for x in np.arange(-250,-150,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(x,-150,1.))); xe=max(x for x in np.arange(150,250,1.) if all(float(ground(q,LZ))<RAIL+3 for q in np.arange(150,x,1.)))
-    RAILX=[xw,-179.,-146.,-95.,TX-rimx,TX-17.,TX+17.,TX+rimx,95.,146.,186.,xe]
+    # the first and the last span run 3.5 m on into the rock, each onto a block of concrete let into it. Before, there was nothing under their ends: they hung on the next span
+    for nm,x,sg in (('W',xw,-1),('E',xe,1)): add('foundation',f'line.end{nm}',(x+sg*3.5,RAIL-RD-1.25,LZ),(3.4,2.5,9.),0,on='rock',col=CONC,g=f'line.end{nm}'); fr[x+sg*3.5]=(lambda n_:(lambda y,d:n_))(f'line.end{nm}')
+    RAILX=[xw-3.5,-179.,-146.,-95.,TX-rimx,TX-17.,TX+17.,TX+rimx,95.,146.,186.,xe+3.5]
     for i,(a,b_) in enumerate(zip(RAILX,RAILX[1:])): truss(f'rail.{i}',(a,LZ),(b_,LZ),RAIL,8.,RD,[fr[q](RAIL,RD) if q in fr else 'rock' for q in (a,b_)],train=True); P[IX[f'rail.{i}']]['street']='rail'; SPANS.append((f'rail.{i}',RAIL,round(b_-a,1)))
+    # a gap between two spans over a pair of legs. Joined, they were one long beam on two bearings 1.8 m apart, and one was pressed while the other tore up, at 8 to 12 times its strength. Only over the start tower the track goes through: there it holds the leaning legs together
+    for i in (0,1,2,3,6,7,8,9): P[IX[f'rail.{i}']].setdefault('clear',[]).append(f'rail.{i+1}')
+    for i,x in ((1,-179.),(2,-95.),(8,95.),(9,186.)): P[IX[f'rail.{i}']].setdefault('pin',[]).append(fr[x](RAIL,RD))      # a hinge at this end: the legs may sway along the track without bending the span
     for sg,x in ((-1,xw),(1,xe)): dress((x+sg*1.5,RAIL+3.5,LZ),(11.,9.,5.),90,0,CONC); dress((x-sg*1.05,RAIL+3.2,LZ),(7.,6.6,.3),90,3,(.01,.01,.012)); VOID.append((min(x,sg*250),max(x,sg*250),RAIL,RAIL+7,LZ-4,LZ+4,.7,.4,.2))
     keep('railway',-250,250,RAIL-7,RAIL+7,LZ-5,LZ+5)
     for x in (-22,30,-6.6): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
