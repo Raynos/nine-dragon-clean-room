@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Game, Lens, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
+import { M } from '../metrics';
 import type { Foe } from '../foes/foe';
 import { send } from '../foes/kinds';
 import { Box } from '../hack/box';
@@ -14,6 +15,7 @@ import { flat, once, shot } from './m2/talks';
 import { Cast } from './m4/cast';
 import { says } from './cabin';
 import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
+import { fighterOf, wuHead } from './m5-hall';
 import { nineOf } from './m5-nine';
 import { DOOR, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
 import { signs } from './m5-signs';
@@ -24,23 +26,25 @@ const PI = Math.PI, V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const turns = (game: Game, to: Vec, dt: number, rate = 5): void => { const h = game.hero, off = angDiff(h.facing, Math.atan2(to.x - h.pos.x, to.z - h.pos.z)); h.facing += Math.sign(off) * Math.min(Math.abs(off), rate * dt); };
 
 /** A talk with some of them round him: whoever has the word is in the picture. `cuts`: other pictures, by the id of the line */
-export function round(game: Game, id: string, who: Readonly<Record<string, Standing>>, o: { faces?: string; cuts?: Readonly<Record<string, () => Lens>>; tick?(dt: number, line: string | null): void; over?(): void; side?: number } = {}): Playing {
+export function round(game: Game, id: string, who: Readonly<Record<string, Standing>>, o: { faces?: string; cuts?: Readonly<Record<string, () => Lens>>; tick?(dt: number, line: string | null): void; over?(): void; side?: number; /** he stands there with his hands empty, and looks at whoever has the word */ calm?: boolean } = {}): Playing {
   const talk = game.talk(id), quest = `m5/${id}`, first = Object.keys(who)[0], him = () => game.hero.pos; let last = o.faces ?? first, cut: string | null = null;
   for (const [name, s] of Object.entries(who)) { s.speaks = () => says(quest, game.line) === name; s.looks = () => { const w = says(quest, game.line) ?? last; return w === name || !who[w] ? him() : who[w].pos; }; }
   return {
+    ...(o.calm && { body: () => { const p = him(), at = (who[last] ?? who[first]).pos, sits = (who[last] ?? who[first]).st.mode === 'sit'; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const, armed: false, action: null, clip: null, blow: null, lookAt: { x: at.x, y: at.y + (sits ? 0.9 : 1.5), z: at.z } }; } }),
     hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), stop() { for (const s of Object.values(who)) s.speaks = null; talk.stop(); o.over?.(); },
     tick(dt) { const w = says(quest, game.line); if (w && who[w]) last = w; if (game.line) cut = game.line; turns(game, (who[last] ?? who[first]).pos, dt); o.tick?.(dt, game.line); return talk.tick(dt); },
     lens() {
       const other = cut && o.cuts?.[cut]; if (other) return other(); const his = says(quest, game.line) === 'tao', p = him(), them = (who[last] ?? who[first]), a = his ? p : them.pos, b = his ? them.pos : p, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, sits = !his && them.st.mode === 'sit', high = (his ? 1.52 : them.body.body.rig.m.H * 0.88) - (sits ? 0.62 : 0), far = Math.min(1.75, d * 0.8), side = (o.side ?? 1) * 0.5;
-      return shot({ x: a.x + x * far + z * side, y: a.y + high + 0.05, z: a.z + z * far - x * side }, { x: a.x, y: a.y + high - 0.07, z: a.z }, 38);
+      return shot({ x: a.x + x * far + z * side, y: a.y + high + 0.05, z: a.z + z * far - x * side }, { x: a.x, y: a.y + high - 0.17, z: a.z }, 38);
     },
   };
 }
+const waiting = new WeakSet<Standing>();
 const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => {
-  const m = game.marks[mark], cast = Cast.in(game), s = cast.put(name, role, { ...m.at, facing: m.facing }); s.hide(false); return s;
+  const m = game.marks[mark], cast = Cast.in(game), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (role === WU_ROLE) void wuHead(s.body); waiting.delete(s); s.hide(false); return s;
 };
 /** Whoever comes in later in this place is made now and drawn under the floor, so that he is there at once when it is his turn */
-const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (!Cast.in(game).has(name)) put(game, name, role, mark).hide(true); };
+const waitsBelow = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): void => { if (Cast.in(game).has(name)) return; const s = put(game, name, role, mark); s.hide(true); waiting.add(s); /* (her head is some time on its way: she is drawn once more when it is there) */ if (role === WU_ROLE) { fighterOf(game); void wuHead(s.body).then(() => { if (waiting.has(s)) s.hide(true); }); } };
 
 // ---------------------------------------------------------------- 1. Unopened
 export const unopened: Beat = ({ game }) => {
@@ -125,9 +129,11 @@ export const hall: Beat = ({ game, fresh }) => {
 /** twenty of them in the dark, and nobody dares to move */
 const guards = (game: Game, n: number, below = false): void => { const c = Cast.in(game); for (let i = 0; i < n; i++) { const s = c.put(`guard ${i}`, PUBLIC[(i * 2) % PUBLIC.length], { x: -3.2 + 1.3 * (i % 6), y: 0, z: -17.2 - 1.4 * Math.floor(i / 6), facing: PI }); s.looks = null; s.hide(below); } };
 export const strip: Beat = ({ game }) => {
-  game.light.reset(); game.put('strip'); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
+  game.light.reset(); const was = { ...game.hero.pos, yaw: game.hero.facing }; game.put('strip'); /* (his feet come along: left where they were, they pull him down to the floor) */ game.him.carried(was, { ...game.hero.pos, yaw: game.hero.facing }); const wu = put(game, 'wu', WU_ROLE, 'sits'); wu.st.mode = 'sit'; wu.st.seat = 0.1; guards(game, 6, true); let knocked = false;
   const board = (): Lens => shot(V(0.4, 1.7, -48.6), V(0, 3.9, -53.3), 52), paper = (): Lens => shot(V(-0.75, 1.75, -50.6), V(0.05, 0.62, -52.9), 40);
-  return round(game, 'strip', { 'foreman-wu': wu }, { side: -1, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
+  const p = round(game, 'strip', { 'foreman-wu': wu }, { side: -1.7, calm: true, cuts: { lamps: paper, polish: board }, tick(_dt, line) { if (line === 'slow' && !knocked) { knocked = true; game.sound('door', game.marks.inside.at); } }, over() { wu.st.mode = 'move'; } });
+  // (the grab at her collar ends in a deep bend, and he is two seconds coming up from it: they pass here, before the first picture)
+  for (let i = 0; i < 75; i++) game.him.update(1 / 30, p.body!(0)!); return p;
 };
 const lamps = once((game: Game) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.1), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(0.25, 1.3, 0.5) }), 12), q = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { const k = i / 11; m.setMatrixAt(i, q.makeTranslation(-0.4 + (TUNNEL.x + 0.1) * k, 0.03, -50.2 - 1 * k)); } m.frustumCulled = false; game.scene.add(m); return m; });
 /** out by the cables, while behind him it goes dark */

@@ -1,0 +1,42 @@
+// What stands about on the roofs and in the switch hall of the fifth mission, out of the art catalogue (look/catalogue/roofs.ts): one draw a
+// place. Their solids are plain boxes of their own size, so the game goes on the same where nothing can be drawn, or if they do not come.
+import * as THREE from 'three/webgpu';
+import { openRoofs, ROOFS, type RoofName } from '../look/catalogue/roofs';
+import { Green } from '../look/green/green';
+import type { V3 } from '../look/parts/shape';
+import type { Set4 } from './m4/build';
+import { P } from './m4/paints';
+
+/** which, where, how it is turned (degrees), and times its own size. `far`: only ever seen from 25 m and more, and not solid */
+export interface Put { name: RoofName; at: V3; turn: number; size?: number; far?: boolean }
+
+export async function stand(s: Set4, puts: readonly Put[]): Promise<THREE.Object3D[]> {
+  for (const { name, at: [x, y, z], turn, size = 1, far } of puts) {
+    if (far) continue; const [w, h, d] = ROOFS[name].size.map((v) => v * size), a = (turn * Math.PI) / 180, c = Math.abs(Math.cos(a)), n = Math.abs(Math.sin(a)), hx = (w * c + d * n) / 2, hz = (w * n + d * c) / 2;
+    s.box(x - hx, x + hx, y, y + h, z - hz, z + hz, P.iron, { unseen: true });
+  }
+  if (typeof document === 'undefined') return [];
+  try {
+    const props = await openRoofs(), g = new Green();
+    for (const { name, at, turn, size = 1, far } of puts) g.at(at, turn, () => { if (size !== 1) (g as unknown as { m: THREE.Matrix4 }).m.scale(new THREE.Vector3(size, size, size)); props.put(g, name, { dirt: 0.55, ...(far && { near: 0 as const }) }); });
+    const m = props.mesh(g); m.frustumCulled = false; return [m];
+  } catch (e) { console.warn('the things of the roofs do not come:', e); return []; }
+}
+
+/** the theatre's roof: out of his way to the parapet, and out of the picture of the three with the tower */
+export const ON_THE_ROOF: readonly Put[] = [
+  { name: 'stair-house', at: [7.4, 0, 6.4], turn: -90 }, { name: 'cistern', at: [-7.6, 0, 2.6], turn: 20, size: 1.5 }, { name: 'tank', at: [7.4, 0, -1.4], turn: -65, size: 1.5 },
+  { name: 'cistern', at: [-9.6, 0, 6.9], turn: 0, size: 1.2 }, { name: 'chimney', at: [-4.9, 0, -7.4], turn: 90, size: 1.2 }, { name: 'turbine', at: [-6.4, 0, -6.2], turn: 0 }, { name: 'vent-cowl', at: [4.5, 0, -7.7], turn: 25 },
+  { name: 'duct-bend', at: [9.2, 0, 2.6], turn: 90 }, { name: 'tea-umbrella', at: [6, 0, -5.4], turn: 15 },
+];
+/** the landing before the bridge, and the two ends of the hall: never on the lines, nor on the way to the tunnel */
+export const IN_THE_HALL: readonly Put[] = [
+  { name: 'repair-cart', at: [-3, 0, 8.8], turn: 70 }, { name: 'cable-drum', at: [3.2, 0, 8.9], turn: 10 },
+  { name: 'relay-cabinet', at: [-3.4, 0, -15.7], turn: 180 }, { name: 'signal', at: [3.6, 0, -15.6], turn: 180 },
+  { name: 'relay-cabinet', at: [-3.5, 0, -55.2], turn: 0 }, { name: 'signal', at: [3.7, 0, -55.3], turn: 0 }, { name: 'cable-drum', at: [-3.6, 0, -52.7], turn: 65 },
+];
+/** on the roofs he glides over: `tops` are the middles of those roofs */
+export const UNDER_THE_GLIDE = (tops: readonly V3[]): Put[] => {
+  const kinds: readonly RoofName[] = ['tank', 'stair-house', 'chimney', 'turbine', 'cistern', 'duct-bend', 'vent-cowl', 'tea-umbrella'];
+  return tops.flatMap(([x, y, z], i) => [0, 1, 2].map((k): Put => ({ name: kinds[(i * 3 + k * 5) % 8], at: [x + [-3, 2.6, 0.4][k], y, z + [1.6, -2.4, 2.8][(k + i) % 3]], turn: ((i * 7 + k * 5) % 8) * 45, size: k ? 1 : 1.4, far: true })));
+};

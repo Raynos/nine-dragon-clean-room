@@ -36,7 +36,7 @@ export const WU = {
   /** her warning, her rest after a thrust, and her breath before the next (s): at first, and with the last foot of the pole */ wind: [0.95, 0.72], open: [1.35, 1.05], breath: [4.4, 3.2],
   /** a thrust that hits him leaves her open for so much less: to take it is no way to stay near */ hit: 0.8,
   /** a thrust turned aside leaves her open for so long (s) */ turned: 1.7,
-  /** her push (m/s for 0.16 s: 1.8 m), and what it takes (against an ordinary blow) */ push: 11, mul: 0.30,
+  /** her push (m/s for 0.16 s: 1.8 m), and what it takes (against an ordinary blow) */ push: 11, mul: 0.36,
   /** so far from the middle of the row (m) a cut with still feet is an Inch */ line: 2.7,
 } as const;
 const mix = ([a, b]: readonly [number, number], k: number): number => a + (b - a) * k;
