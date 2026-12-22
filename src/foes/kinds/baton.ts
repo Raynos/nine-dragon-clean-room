@@ -6,6 +6,8 @@ import { flat, pack, way } from '../field';
 import type { Foe } from '../foe';
 import { quits, type Grip, type Mind, type OwnKind, type Shown } from '../mind';
 
+/** so far he may stray from it as he walks to and fro (m) */
+const PROWL = 0.6;
 const RING = 5, NEXT = 0.55, TURN = 4.5;
 /** whose turn it is, for each fight's guards */
 const turns = new WeakMap<object, { by: Foe | null; since: number; free: number }>();
@@ -43,8 +45,13 @@ class Baton implements Mind {
     if (!mine) return this.wait(mates, h, d);
     if (b.ask('high') || b.ask('swing')) { if (d > 1.7) b.go(h, f.kind.speed * 0.4); return true; }
     if (d > 2.1) b.go(f.fight.heroGround, f.kind.speed * (d > 6 ? 1 : 0.72));
-    else { const w = way(h, f.pos); if (d < 1.3) b.step(w.x, w.z, 1.6); }
+    else { const w = way(h, f.pos); if (d < 1.3) b.step(w.x, w.z, 1.6); else this.prowls(h, d, 0.95); }
     return true;
+  }
+  /** Nobody stands like a post: a few steps round him to one side, a stop, a few to the other, his eyes on him; each man in his own time */
+  private prowls(h: { x: number; z: number }, d: number, speed: number): void {
+    const { f, b } = this, k = (f.fight.time * 0.27 + f.id * 0.37) % 1, side = k < 0.32 ? 1 : k > 0.5 && k < 0.82 ? -1 : 0; if (!side || d < 0.1) return;
+    b.step((side * (f.pos.z - h.z)) / d, (-side * (f.pos.x - h.x)) / d, speed);
   }
   /** a place in the ring in front of him, each his own, none at his back */
   private wait(mates: Foe[], h: { x: number; z: number; y: number }, d: number): boolean {
@@ -54,7 +61,8 @@ class Baton implements Mind {
     const a = front + (n > 1 ? (this.slot / (n - 1) - 0.5) * Math.min(2.6, 0.62 * n) : 0) , at = { x: h.x + Math.sin(a) * RING, y: f.pos.y, z: h.z + Math.cos(a) * RING };
     const w = way(f.pos, at), off = Math.abs(angDiff(front, Math.atan2(f.pos.x - h.x, f.pos.z - h.z)));
     if (d > RING + 3) b.go(h, f.kind.speed);
-    else if (w.d > 0.5 && !(off < TAU / 8 && Math.abs(d - RING) < 0.5)) b.step(w.x, w.z, clamp(w.d * 1.4, 0.5, 3));
+    else if (w.d > 0.5 + PROWL && !(off < TAU / 8 && Math.abs(d - RING) < 0.5)) b.step(w.x, w.z, clamp(w.d * 1.4, 0.5, 3));
+    else this.prowls(h, d, 0.75);
     return true;
   }
   strike(): boolean {

@@ -149,6 +149,10 @@ export interface HeroState {
   clip?: { name: BlowName | (string & {}); u: number } | null;
   /** How he carries himself between blows: hands, trunk and head as at the very start of this clip (anim/blows.ts), over whatever his legs do. */
   stance?: string | null;
+  /** a line at his belt has him and he hangs on it: where it is fast, in the world, and whether he is hauling himself up it */
+  rope?: (Vec3Like & { up: boolean }) | null;
+  /** he is alive in that stance: it breathes, gives with his steps and shifts its weight. `phase`: his own (s), so that no two of a crew move together; `heat`: 0 watching, 1 about to go for somebody */
+  life?: { phase: number; heat: number } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
   opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string; burstTime?: number };
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */
@@ -175,7 +179,7 @@ export interface HeroState {
    * `knee`: beaten, and not thrown: down on a knee first, held up by what is in the hand, and then over onto the side,
    * propped on a forearm with the head hanging. Getting up goes back the same way.
    */
-  down?: { t: number; up?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
+  down?: { t: number; up?: number; /** gets up in so many seconds from `up` on, by hands and knees (else at once, by a crouch) */ gets?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
   /**
    * Struck: `from`, the way the blow came from (rad, as `facing`: atan2 of the striker's x and z from here), `t` seconds
    * since, `power` 0 to 1 (omit: 1), `high` where it landed, -1 the legs, 0 the body, 1 the head (omit: the body). The body

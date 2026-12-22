@@ -29,7 +29,7 @@ export interface BlowKey {
 }
 /** One foot goes from the floor to a new place: between these two phases, to there from the body [left, forward, turned out], or home, to where it stands when nothing is going on. */
 export interface Step { foot: 'L' | 'R'; from: number; to: number; at: readonly [number, number, number] | 'home'; lift?: number; /** its toe stays on the floor: drawn after him */ drag?: boolean; /** not taken at all by a foot that stands this near there already (m) */ near?: number }
-export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number }
+export interface Blow { keys: readonly BlowKey[]; steps: readonly Step[]; /** the left hand: two fingers out as a sword's twin, or a fist, or open */ free?: 'sword' | 'fist' | 'open'; /** both hands on it: the left one so far along from the right (m; less than 0 is behind it), and `off` says nothing */ both?: number; /** no blow but a way to stand: it goes round in so many seconds, its last key its first */ loop?: number }
 
 const key = (t: number, hand: BlowKey['hand'], blade: BlowKey['blade'], roll: number, trunk: BlowKey['trunk'], hips: BlowKey['hips'], off: BlowKey['off']): BlowKey => ({ t, hand, blade, roll, trunk, hips, off });
 
@@ -208,11 +208,14 @@ function knuckles(at: Vector3, dir: Vector3, pole: Vector3, S: Solver, out: Vect
   out.add(S.dirFromChest(_side.set(-0.4, 0.15, 0)));
   return out.addScaledVector(dir, -out.dot(dir)).normalize();
 }
+/** What goes on in a stance while he stands or walks in it, on top of the clip: degrees and metres as in a key. `hand`, `blade`: added to its azimuth, elevation (and reach) */
+export interface Life { hand: [number, number, number]; blade: [number, number]; trunk: [number, number]; lean: number; off: [number, number, number]; shrug: number }
 /** The clip's pose at phase `u`, into `p`: the trunk, the arms and the head. The feet in `p` are left as they are.
  *  `walks`: how he carries himself while his legs do something else: they keep his hips, and he only stands lower. */
-export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false): void {
+export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false, life: Life | null = null): void {
   const s = S.rig.m.H / 1.75;
   track(rows(b), u, v);
+  if (life) { for (let i = 0; i < 3; i++) { v[i] += life.hand[i]; v[13 + i] += life.off[i]; } v[3] += life.blade[0]; v[4] += life.blade[1]; v[7] += life.trunk[0]; v[8] += life.trunk[1]; v[9] += life.lean; }
   const [az, el, reach, baz, bel, roll, hy, cy, bend, lean, fwd, down, side, ox, oy, oz] = v;
   if (walks) p.hips.y -= down * 0.7 * s;
   else { p.hips.set(side * s, -down * s, fwd * s); p.hipsRot.set(bend * 0.3 * RAD, hy * RAD, lean * 0.4 * RAD); }
@@ -221,7 +224,7 @@ export function poseBlow(b: Blow, u: number, p: Pose, S: Solver, walks = false):
   // the eyes stay on the man
   p.neck.set(-bend * 0.35 * RAD, -(hy + cy) * 0.4 * RAD, -lean * 0.4 * RAD);
   p.head.set(-bend * 0.45 * RAD, -(hy + cy) * 0.52 * RAD, -lean * 0.4 * RAD);
-  p.shrugL = p.shrugR = 0.03;
+  p.shrugL = p.shrugR = 0.03 + (life?.shrug ?? 0);
   S.trunk(p);
   toward(az, el, _at).multiplyScalar(reach * s).add(S.wp[S.rig.id.chest]);
   _at.y += 0.14 * s;

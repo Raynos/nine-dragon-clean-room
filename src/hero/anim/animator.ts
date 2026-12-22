@@ -7,7 +7,7 @@ import { Pose, Solver } from './pose';
 import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
-import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Step } from './blows';
+import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
 import { CityMoves } from './city-moves';
 import { Loads } from './loads';
@@ -164,7 +164,7 @@ export class Animator {
   readonly face: Face;
   private readonly travellingFace: FacePose = {};
   /** Seconds of the last update, for the budget test. */
-  private tmp = new Pose(); private tmp2 = new Pose();
+  private tmp = new Pose(); private tmp2 = new Pose(); private tmp3 = new Pose();
   private r: Rng;
   private t = 0; private first = true;
   private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
@@ -173,12 +173,13 @@ export class Animator {
   private wSit = 0; private wCower = 0; private seat = 0.46;
   private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
-  private wThrown = 0; private thrownT = 0;
-  private stunT = 0; private downT = 9; private downUp = Infinity; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
+  private wThrown = 0; private thrownT = 0; private wRope = 0; private ropeT = 0; private hauls = 0; private haul = 0;
+  private stunT = 0; private downT = 9; private downUp = Infinity; private downGets = 0; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   /** the clip whose beginning is how he stands (state.ts, `stance`), and how much of it he does */
-  private restsAs: Blow | null = null; private wRests = 0;
+  private restsAs: Blow | null = null; private wRests = 0; private heat = 0;
+  private readonly living: Life = { hand: [0, 0, 0], blade: [0, 0], trunk: [0, 0], lean: 0, off: [0, 0, 0], shrug: 0 };
   /** the blow he is in, or is coming out of: its phase, how long since it was let go (s), and how fast its phase then runs on */
   /** `pace`: phases a second, as the fight last ran it */
   private blow: { clip: Blow; name: string; u: number; out: number; pace: number; /** how far forward his hips were last shown (m) */ ahead: number } | null = null;
@@ -304,7 +305,7 @@ export class Animator {
     const thrown = m === 'down' && !st.grounded;
     this.wThrown = damp(this.wThrown, thrown ? 1 : 0, thrown ? 16 : 22, dt); this.thrownT = thrown ? this.thrownT + dt : 0;
     // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
-    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; } else this.downT += dt;
+    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downGets = st.down?.gets ?? 0; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
     this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
@@ -452,8 +453,15 @@ export class Animator {
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
     if (this.wStiff > 0.002) { this.poseStiff(this.tmp, p, st, sinF, cosF, stiff); p.lerp(this.tmp, this.wStiff); }
-    if (this.wDown > 0.002) { const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, this.downUp, !!st.armed) : this.downWay === 'back' ? this.poseDown(this.tmp, p, this.downT, this.downUp) : this.poseFall(this.tmp, p, this.downT, this.downUp, this.downWay)) * this.wDown; p.lerp(this.tmp, w); }
+    if (this.wDown > 0.002) {
+      const slow = this.downGets > 0 && !this.downKnee, up = slow ? Infinity : this.downUp;
+      const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, up, !!st.armed) : this.downWay === 'back' ? this.poseDown(this.tmp, p, this.downT, up) : this.poseFall(this.tmp, p, this.downT, up, this.downWay)) * this.wDown;
+      if (slow && this.downT > this.downUp) this.getsUp(this.tmp, p, (this.downT - this.downUp) / this.downGets, this.downWay);
+      p.lerp(this.tmp, w);
+    }
     if (this.wThrown > 0.002) { this.poseThrown(this.tmp, p, vf); p.lerp(this.tmp, this.wThrown); }
+    this.wRope = damp(this.wRope, st.rope ? 1 : 0, st.rope ? 14 : 9, dt); this.ropeT = st.rope ? this.ropeT + dt : 0;
+    if (this.wRope > 0.002 && st.rope) { this.poseRope(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, this.wRope); }
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
@@ -478,8 +486,8 @@ export class Animator {
       if (this.tail.t >= ACTIONS[this.tail.name].dur || m !== 'move' || !st.grounded) this.tailOn = false; else act = this.tail;
     }
     const carry = st.carry ?? this.carry;
-    // (on his knee he hangs on the hilt, its point in the floor: poseKnee has that arm)
-    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' && !(m === 'down' && this.downKnee) ? 1 : 0, carry ? 6 : 12, dt);
+    // (on his knee he hangs on the hilt, its point in the floor: poseKnee has that arm. And thrown or lying nobody holds it out as for a fight: it stood in the floor)
+    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' && m !== 'down' ? 1 : 0, m === 'down' ? 16 : carry ? 6 : 12, dt);
     this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
     if (carry === 'long' && this.wCarry > 0.01) {
       // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
@@ -575,7 +583,7 @@ export class Animator {
     const rests = st.stance && m === 'move' && !act ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
     if (rests) this.restsAs = rests;
     this.wRests = damp(this.wRests, rests ? 1 : 0, 12, dt);
-    if (this.restsAs && this.wRests > 0.01 && m === 'move') { const q = this.tmp.copy(p); poseBlow(this.restsAs, 0, q, S, true); p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); }
+    if (this.restsAs && this.wRests > 0.01 && m === 'move') { const q = this.tmp.copy(p); const { loop } = this.restsAs; poseBlow(this.restsAs, loop ? (((this.t + (st.life?.phase ?? 0)) / loop) % 1) * 3 : 0, q, S, true, st.life ? this.lives(q, dt, st.life, th, amp, run, leanF, leanS, pelYaw) : null); p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); p.hipsRot.lerp(q.hipsRot, this.wRests); }
     if (this.blow) {
       const b = this.blow, w = b.out ? 1 - ss(0, speed > 0.3 ? BLEND.run : BLEND.out, b.out) : 1, q = this.tmp.copy(p);
       poseBlow(b.clip, b.u, q, S);
@@ -734,6 +742,27 @@ export class Animator {
       S.localQ[id['lid' + sd]].setFromAxisAngle(_v.set(1, 0, 0), F.lid);
     }
     S.localQ[id.jaw].setFromAxisAngle(_v.set(1, 0, 0), F.jaw);
+  }
+
+  /**
+   * A stance that is alive. Standing he breathes, goes from one foot to the other, and his stick and his empty hand are never
+   * quite still; the hotter he is, the quicker and lower. Walking, the shoulders go against the hips and the arms with them, and he
+   * leans where he is going. All on slow waves that never meet again at the same place, each man on his own.
+   */
+  private lives(q: Pose, dt: number, { phase, heat }: { phase: number; heat: number }, th: number, amp: number, run: number, leanF: number, leanS: number, pelYaw: number): Life {
+    this.heat = damp(this.heat, heat, 5, dt);
+    const L = this.living, s = this.s, h = this.heat, t = this.t + phase, still = 1 - amp, deg = 57.3;
+    const breath = Math.sin(t * lerp(1.7, 2.6, h)), sway = Math.sin(t * lerp(1.1, 2.3, h)) + 0.35 * Math.sin(t * 0.61 + phase), slow = Math.sin(t * 0.83 + phase * 2) * Math.sin(t * 0.37), dip = Math.cos(2 * th);
+    // (the weight: over one foot and the other, and down a little in between)
+    q.hips.x += 0.032 * s * sway * still * (0.6 + 0.4 * h); q.hips.y -= (0.012 + 0.014 * h + 0.012 * Math.abs(sway)) * s * still;
+    q.hips.z += 0.016 * s * Math.sin(t * 1.7 + 1) * still * h; q.hipsRot.z += 0.035 * sway * still; q.hipsRot.y += 0.05 * slow * still;
+    L.trunk[0] = pelYaw * -1.35 * deg + (2.5 * sway + 4 * slow) * still; L.trunk[1] = leanF * 1.1 * deg + (6 + 5 * run) * amp + 1.3 * breath * still + 3 * h * still; L.lean = leanS * 0.8 * deg - 1.6 * sway * still;
+    const swing = Math.cos(th - 0.35) * amp;
+    L.hand[0] = 5 * slow * still + 11 * swing; L.hand[1] = 2.2 * breath * still - 3 * dip * amp - 16 * run * amp; L.hand[2] = 0.035 * swing;
+    L.blade[0] = 7 * slow * still + 5 * swing; L.blade[1] = (5 * Math.sin(t * lerp(1.3, 2.9, h) + 0.8) + 3 * breath) * still - 7 * dip * amp;
+    L.off[0] = 0.018 * slow * still; L.off[1] = 0.012 * breath * still - 0.018 * dip * amp - 0.06 * run * amp; L.off[2] = 0.022 * Math.sin(t * 1.3 + 2) * still - (0.08 + 0.1 * run) * swing - 0.05 * run * amp;
+    L.shrug = 0.022 * breath * still + 0.03 * run * amp;
+    return L;
   }
 
   // ------------------------------------------------------------ feet
@@ -1227,6 +1256,32 @@ export class Animator {
   }
 
   /**
+   * On his line. It has him by the belt, so he sits back in it: first the jerk folds him up and his legs go on without him, then he
+   * has it in his fist and kicks for something to stand on, less and less. Hauling himself up it is hand over hand, a knee to each pull.
+   */
+  private poseRope(p: Pose, ground: Pose, st: HeroState, sinF: number, cosF: number, dt: number): void {
+    const S = this.S, s = this.s, t = this.ropeT, a = st.rope!, jerk = Math.exp(-t * 3.2) * Math.cos(t * 7), wild = 0.22 + 0.78 * Math.exp(-t * 0.8);
+    this.hauls = damp(this.hauls, a.up ? 1 : 0, 9, dt); if (a.up) this.haul += dt * 1.75;
+    const h = this.hauls, turn = this.haul * TAU, k1 = Math.sin(t * 5.6 + 0.5) * wild, k2 = Math.sin(t * 4.7 + 2) * wild, sway = Math.sin(t * 1.9), pull = Math.sin(turn);
+    p.copy(ground);
+    p.hips.set(0, 0, -0.05 * s);
+    p.hipsRot.set(lerp(-0.42 + 0.3 * jerk, -0.12, h), 0.14 * sway * (1 - h), 0.08 * sway + 0.07 * pull * h);
+    p.spine.set(0.16 + 0.22 * jerk, 0.05 * k1, 0.04 * k2); p.chest.set(0.14 + 0.24 * jerk, 0.1 * k1 * (1 - h) - 0.2 * pull * h, 0.04 * k2);
+    p.neck.set(-0.1 - 0.12 * h, 0, 0); p.head.set(-0.16 - 0.2 * h + 0.35 * jerk, 0.1 * k2, 0); p.shrugL = 0.14 + 0.08 * h * pull; p.shrugR = 0.1 - 0.08 * h * pull;
+    S.trunk(p);
+    const q = this.tmp2.copy(p);
+    S.leg(q, 'L', lerp(0.75 + 0.42 * k1 + 0.4 * jerk, 0.85 + 0.45 * pull, h), 0.14, lerp(0.95 + 0.4 * k2, 1.25 + 0.3 * pull, h)); S.leg(q, 'R', lerp(0.42 - 0.42 * k1 + 0.4 * jerk, 0.85 - 0.45 * pull, h), 0.17, lerp(0.75 - 0.4 * k2, 1.25 - 0.3 * pull, h));
+    q.footL.pitch = 0.5; q.footR.pitch = 0.6; q.footL.yaw = 0.1; q.footR.yaw = -0.1;
+    // along the line, from the ring at his belt
+    const dx = a.x - st.pos.x, dz = a.z - st.pos.z, ring = _hp.set(0.12 * s, 1.0 * s, 0.13 * s); _v.set(dx * cosF - dz * sinF, a.y - st.pos.y, dx * sinF + dz * cosF).sub(ring); _v.z = Math.max(_v.z, 0.1); _v.normalize();
+    const on = (u: number, out: Vector3): Vector3 => out.copy(ring).addScaledVector(_v, u * s);
+    on(lerp(0.52, 0.5 + 0.17 * Math.cos(turn), h), q.handL.pos); q.handL.pole.set(0.8, -0.6, -0.2); q.handL.curl = 1; q.handL.thumb = 0.9; q.handL.spread = 0; q.handL.rotW = 0;
+    // (the stick arm flies out for balance, until he needs that hand too)
+    S.arm(q, 'R', 0.5 + 0.45 * k2 - 0.5 * jerk, 0.95 + 0.25 * k1, 0.55 + 0.25 * k1); on(0.5 - 0.17 * Math.cos(turn), _w); _w.x -= 0.035 * s; q.handR.pos.lerp(_w, h); q.handR.pole.lerp(_blade.set(-0.8, -0.6, -0.2), h); q.handR.curl = 1; q.handR.thumb = 0.9;
+    p.footL.copy(q.footL); p.footR.copy(q.footR); p.handL.copy(q.handL); p.handR.copy(q.handR);
+  }
+
+  /**
    * Struck: the hips go with the blow, the spine and chest over them, and the head, which is heavy, stays behind for a moment
    * and then follows. A blow from the side leans and turns him; one to the legs takes them from under him; one to the head
    * is all neck. On top of whatever the body does, standing or in a move. Before the solve.
@@ -1323,8 +1378,8 @@ export class Animator {
       S.trunk(p);
       q.copy(p);
       const H = S.wp[id.hips], leg = (S.thigh + S.shin) * 0.97;
-      q.footL.pos.set(H.x + 0.12 * s, 0.07 * s, H.z - leg); q.footL.pole.set(0.2, -1, 0.1).normalize(); q.footL.pitch = 1.3; q.footL.yaw = 0.25;
-      q.footR.pos.set(H.x - 0.24 * s, 0.07 * s, H.z - leg * 0.93); q.footR.pole.set(-0.5, -1, 0.1).normalize(); q.footR.pitch = 1.3; q.footR.yaw = -0.5;
+      q.footL.pos.set(H.x + 0.12 * s, 0.07 * s, H.z - leg * 1.02); q.footL.pole.set(1, -0.25, 0.1).normalize(); q.footL.pitch = 1.3; q.footL.yaw = 0.25;
+      q.footR.pos.set(H.x - 0.24 * s, 0.07 * s, H.z - leg * 0.93); q.footR.pole.set(-1, -0.12, 0.1).normalize(); q.footR.pitch = 1.3; q.footR.yaw = -0.5;
       const aL = S.wp[id.armL], aR = S.wp[id.armR];
       q.handL.pos.set(aL.x + 0.16 * s, 0.05 * s, aL.z + 0.3 * s); q.handL.pole.set(1, 0.25, -0.2).normalize();
       q.handR.pos.set(aR.x - 0.14 * s, 0.05 * s, aR.z - 0.46 * s); q.handR.pole.set(-1, 0.4, -0.2).normalize();
@@ -1338,8 +1393,11 @@ export class Animator {
       S.trunk(p);
       q.copy(p);
       S.leg(q, under, lerp(0.9, 0.22, over), 0, lerp(1.6, 0.5, over)); S.leg(q, top, lerp(0.8, 0.72, over), -0.08 * over, lerp(1.6, 1.0, over));
-      q.footL.pitch = q.footR.pitch = 0.5 * over; q.footL.yaw = q.footR.yaw = 0;
+      const low = r.restPos[id.footL].y, u = q.foot(under), o = q.foot(top); u.pos.y = Math.max(u.pos.y, low * over); o.pos.y = Math.max(o.pos.y, (low + 0.04 * s) * over);
+      q.footL.pitch = q.footR.pitch = 0.1 * over; q.footL.yaw = q.footR.yaw = 0;
       S.arm(q, under, lerp(0.5, 0.9, over), lerp(0.4, 0.5, over), lerp(0.9, 0.5, over), 0); S.arm(q, top, lerp(0.4, 0.75, over), lerp(0.4, -0.1, over), 0.9, 0.6);
+      // (the arm he lies on is on the floor, not in it)
+      const h = q.hand(under); h.pos.y = Math.max(h.pos.y, 0.05 * s); h.pole.y = lerp(h.pole.y, 0.4, over); q.hand(top).pos.y = Math.max(q.hand(top).pos.y, 0.08 * s);
     }
     if (lie > 0) {
       const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
@@ -1367,7 +1425,9 @@ export class Animator {
     if (lie > 0) {
       // (legs and arms are swung from the body, not set on the ground: it has no weight on them)
       S.leg(this.tmp2.copy(p), 'L', lerp(0.9, 0.78, over), 0.14, lerp(1.7, 1.35, over)); S.leg(this.tmp2, 'R', lerp(0.75, 0.1, over), 0.18 * over + 0.08, lerp(1.6, 0.2, over));
-      this.tmp2.footL.pitch = 0.2 + 0.4 * over; this.tmp2.footR.pitch = 0.7 * over; this.tmp2.footL.yaw = this.tmp2.footR.yaw = 0;
+      // (the sole of the bent leg flat on the floor; the straight one on its heel, toes up)
+      const low = r.restPos[r.id.footL].y; this.tmp2.footL.pos.y = lerp(this.tmp2.footL.pos.y, low, over); this.tmp2.footR.pos.y = Math.max(this.tmp2.footR.pos.y, 0.075 * s * over);
+      this.tmp2.footL.pitch = 0.2 * (1 - over); this.tmp2.footR.pitch = -over; this.tmp2.footL.yaw = this.tmp2.footR.yaw = 0;
       // (standing up, the feet stay where they are planted; only the fall takes them off the ground)
       const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
       p.footL.lerp(this.tmp2.footL, k); p.footR.lerp(this.tmp2.footR, k);
@@ -1378,6 +1438,40 @@ export class Animator {
       p.handL.curl = lerp(p.handL.curl, 0.3, over); p.handL.spread = 0.5 * over;
     }
     return Math.max(lie, ss(0, 0.1, t) * (1 - ss(up + 0.3, up + 0.55, t)));
+  }
+
+  /**
+   * Up again, `k` from 0, lying, to 1, on his feet. Nobody is lifted by the collar: from his back he rolls up on one hand and gets
+   * his feet under him, from his face or his side he pushes himself on to hands and knees; then one foot in front and the other
+   * knee down, his eyes already on whoever did it; then the front leg pushes, and he comes up out of it leaning forward. `p` is how he lies.
+   */
+  private getsUp(p: Pose, ground: Pose, k: number, way: FallWay): void {
+    const S = this.S, s = this.s, r = this.rig, id = r.id, hipY = r.restPos[id.hips].y, low = r.restPos[id.footL].y, q = this.tmp3, back = way === 'back';
+    const put = (l: { pos: Vector3; pole: Vector3 }, x: number, y: number, z: number, px: number, py: number, pz: number): void => { l.pos.set(x * s, y * s, z * s); l.pole.set(px, py, pz).normalize(); };
+    const stick = (x: number, y: number, z: number, bx: number, by: number, bz: number): void => { S.grip(q, 'R', _hp.set(x * s, y * s, z * s), _blade.set(bx, by, bz).normalize(), _edge.set(0.1, -1, 0), 1); q.handR.pole.set(-1, 0.3, -0.4).normalize(); q.handR.curl = 1; q.handR.thumb = 0.9; };
+    const a = ss(0, 0.34, k), b = ss(0.3, 0.62, k), c = ss(0.58, 1, k);
+    if (a > 0) {
+      q.copy(ground);
+      if (back) {
+        q.hips.set(-0.04 * s, 0.17 * s - hipY, -0.36 * s); q.hipsRot.set(-0.3, 0.4, 0.12); q.spine.set(0.3, 0.05, 0); q.chest.set(0.32, -0.15, -0.05); q.neck.set(0.05, -0.1, 0); q.head.set(-0.12, -0.15, 0); S.trunk(q);
+        put(q.handL, 0.3, 0.04, -0.72, 0.8, 0.3, -0.7); stick(-0.34, 0.34, -0.1, -0.2, 0.25, 1);
+        put(q.footL, 0.16, low / s, 0.12, 0.35, 1, 0.5); put(q.footR, -0.12, low / s, 0.02, -0.2, 1, 0.5);
+      } else {
+        const m = way === 'left' ? 0.12 : way === 'right' ? -0.12 : 0;
+        q.hips.set(m * s, 0.46 * s - hipY, -0.06 * s); q.hipsRot.set(1.12, 0, m * -0.6); q.spine.set(0.12, 0, 0); q.chest.set(0.1, 0.12, 0); q.neck.set(-0.35, 0, 0); q.head.set(-0.4, 0, 0); S.trunk(q);
+        put(q.handL, 0.24, 0.05, 0.46, 1, 0.3, -0.3); stick(-0.24, 0.07, 0.42, -0.35, 0.02, 1);
+        put(q.footL, 0.13, 0.08, -0.42, 0.05, -0.6, 1); put(q.footR, -0.14, 0.08, -0.36, -0.05, -0.6, 1);
+      }
+      q.handL.curl = 0.1; q.handL.spread = 0.5; q.footL.pitch = q.footR.pitch = back ? 0 : 1.1; q.footL.yaw = q.footR.yaw = 0;
+      p.lerp(q, a);
+    }
+    if (b > 0) {
+      q.copy(ground); q.hips.set(0.02 * s, 0.5 * s - hipY, -0.08 * s); q.hipsRot.set(0.4, -0.14, 0); q.spine.set(0.22, 0.05, 0); q.chest.set(0.24, 0.1, 0); q.neck.set(-0.25, 0, 0); q.head.set(-0.35, 0, 0); S.trunk(q);
+      put(q.handL, 0.17, 0.44, 0.26, 1, 0.3, -0.5); q.handL.curl = 0.35; stick(-0.24, 0.52, 0.32, 0.15, 0.1, 1);
+      put(q.footR, -0.13, low / s, 0.27, -0.15, 0.2, 1); put(q.footL, 0.12, 0.1, -0.4, 0.08, -0.4, 1); q.footL.pitch = 1.05; q.footR.pitch = 0; q.footL.yaw = q.footR.yaw = 0;
+      p.lerp(q, b);
+    }
+    if (c > 0) { p.lerp(ground, c); const lean = Math.sin(Math.PI * c); p.hipsRot.x += 0.16 * lean; p.spine.x += 0.1 * lean; p.head.x -= 0.2 * lean; }
   }
 
   /**

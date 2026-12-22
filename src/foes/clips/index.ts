@@ -12,12 +12,12 @@ import { WORKS } from './works';
 
 export const FOE_BLOWS: Readonly<Record<string, Blow>> = { ...STREET, ...GUARDS, ...WORKS, ...BLADES, ...LONG };
 
-export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>> }
+export interface FoeClips { /** the first key of this clip is how he carries himself between blows */ rest: string; /** by the blow's own id (foes/kinds) */ blows: Readonly<Record<string, string>>; /** the same for a stance of its own mind's (mind.ts, Shown) */ stances?: Readonly<Record<string, string>>; /** while it is somebody else's turn: each man of a crew one of these */ waits?: readonly string[] }
 export const FOE_CLIPS: Readonly<Record<string, FoeClips>> = {
   cleaver: { rest: 'cleaver_chop', blows: { chop: 'cleaver_chop', again: 'cleaver_again', bury: 'cleaver_bury' } },
   docker: { rest: 'docker_heave', blows: { heave: 'docker_heave', charge: 'docker_charge' } },
   runner: { rest: 'runner_whistle', blows: { whistle: 'runner_whistle' } },
-  baton: { rest: 'baton_swing', blows: { swing: 'baton_swing', high: 'baton_high' } },
+  baton: { rest: 'baton_swing', waits: ['baton_wait', 'baton_shoulder'], blows: { swing: 'baton_swing', high: 'baton_high' } },
   // (his rules: src/kit/sergeant.ts)
   sergeant: { rest: 'sergeant_over', blows: { over: 'sergeant_over', flat: 'sergeant_flat' }, stances: { spread: 'sergeant_spread' } },
   tollgun: { rest: 'toll_shot', blows: { toll: 'toll_shot', club: 'toll_club' } },
