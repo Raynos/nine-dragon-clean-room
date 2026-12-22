@@ -1,6 +1,7 @@
 // A post or a named visit changes a fighter's moves while keeping their body and equipment.
 import { KINDS, type Kind, type KindId } from './data';
 import { Collector, Marshal } from './elites';
+import { NextWeek } from './rares';
 import type { OwnKind } from './mind';
 
 interface Variant extends Partial<Omit<Kind, 'id' | 'rare'>> {
@@ -186,6 +187,15 @@ export const VARIANTS = {
       { id: 'live_rail', name: 'Live rail', strike: 'dash', from: [3, 11], wind: 1.32, recover: 1.35, cd: 4.5, mul: 1.7, reach: 1.05, speed: 19, far: 11, knock: 7, heavy: true, element: 'shock' },
       { id: 'discharge', name: 'Jump the current', strike: 'ring', from: [0, 4.5], wind: 1.3, recover: 1.25, cd: 5, mul: 1.5, reach: 4.5, low: true, knock: 6, heavy: true, element: 'shock' },
       { id: 'slash', name: 'Breaker cut', strike: 'arc', from: [0, 3.1], wind: 0.78, recover: 0.85, cd: 1.9, mul: 1, reach: 2.3, arc: 125, lunge: 1, knock: 4 },
+    ],
+  },
+  next_week: {
+    kind: 'cleaver_boy', name: 'Next Week', zh: '下禮拜', rare: true, guard: undefined, mind: (f, b) => new NextWeek(f, b),
+    asks: 'He has breath for three bags. Knock them back or go round them, and be there when he stops.',
+    hp: 4.8, poise: 6, speed: 6.4, keep: 9, tint: 0x9c8a5a,
+    attacks: [
+      { id: 'bag', name: 'Somebody\'s bag', strike: 'shot', from: [2, 15], wind: 0.55, lock: 0.18, recover: 0.2, cd: 1.5, mul: 1.55, reach: 0.26, speed: 15, far: 18, knock: 4 },
+      { id: 'strap', name: 'Carrying strap', strike: 'arc', from: [0, 3.2], wind: 0.7, recover: 0.9, cd: 1.6, mul: 1.4, reach: 2.4, arc: 130, lunge: 0.8, knock: 4 },
     ],
   },
 } as const satisfies Record<string, Variant>;
