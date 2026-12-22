@@ -36,3 +36,7 @@ test('nobody who fights stands where he comes in, and no contract asks for a gan
   for (const v of z) { expect(camps.filter((c) => v > c.box.min.z - 1 && v < c.box.max.z + 1).map((c) => c.id), `${v}`).toEqual([]); for (const r of rares) for (const s of Object.values(r.spots)) expect(Math.abs(s.z - v), r.id).toBeGreaterThan(5.5); }
   expect(camps.length).toBeGreaterThan(1); expect(JSON.stringify(jobs)).not.toContain('stair-street.landing');
 });
+test('whoever still lives there stands and walks below the hill, and the race and the way to the terrace are gone with the theatre', () => {
+  const { people, ways } = fallen.ground, at = [...people!.stands.map((s) => s.at), ...people!.rounds!.flatMap((r) => r.along)]; expect(people!.stands.length).toBeGreaterThan(6); for (const p of at) expect(p.z).toBeGreaterThan(HEAP.out + 1);
+  expect('races' in fallen.ground).toBe(false); expect(ways!.map((w) => w.to)).toEqual(['night-market']);
+});
