@@ -47,4 +47,4 @@ def outside(rn=np.random.default_rng(3)):
 if __name__=='__main__':
     r=rows()+mesh(X,Z,G)+outside(); a=np.array(r,np.float32); print('pieces',len(P),'dressing',len(DR),'lamps',len(LAMP),'triangles and far boxes',len(a)-len(P)-len(DR)); np.save('prims.npy',a); np.save('lamps.npy',np.array(LAMP,np.float32)); np.save('voids.npy',np.array(VOID,np.float32).reshape(-1,9)); pickle.dump(WALK,open('walk.pkl','wb'))
     json.dump(dict(keep=KEEP,keepo=KEEPO,caps=CAPS,land=LAND,spans=SPANS,rooms=ROOMS),open('fixed.json','w'),default=float)
-    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','own','cliff','rho','truss','gap','split','clear')) for q in P],open('pieces.json','w'))
+    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','own','cliff','rho','truss','gap','split','clear','fix','pin')) for q in P],open('pieces.json','w'))

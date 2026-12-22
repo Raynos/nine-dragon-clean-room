@@ -101,7 +101,7 @@ def export(sel,name,wind=1.):
                 if p in IDS: J.append(dict(a=q['id']+('.room' if w[-1]=='street' else ''),b=p,type='none'))
     for q in sel:                                                               # homes inside a tower: every floor spans from one inside wall to the next, so they do not load the street
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
-    for q in sel: J+=[dict(a=q['id'],b=b,type='none') for b in q.get('clear') or () if b in have]
+    for q in sel: J+=[dict(a=q['id'],b=b,type=t_) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin')) for b in q.get(k_) or () if b in have]
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
         fins=[p for p in out if p['id'].startswith(f'land.{nm}.') and p['kind']=='wall']
         if not fins: continue

@@ -269,14 +269,14 @@ def hollow_build(T):
         for j in range(nl):
             y0,y1=Y[j],min(Y[j+1],rm_); dd=T['low'] if T['low'] and y1<-149 else d_; H=y1-y0
             if H<1.5: break
-            if door_open(T,j,i,H): continue
+            gap=door_open(T,j,i,H)                       # a street comes in over the rim here: no wall in the way, but the ring street goes on past it
             k=max(1,math.ceil(H/26)); door=T['doors'].get((j,i))
-            for q in range(k):
+            for q in range(0 if gap else k):
                 a_,b_=y0+H*q/k,y0+H*(q+1)/k; t=wt((a_+b_)/2); c,s,yw=ring(rb,rb+t,a_,b_,i); id=f'{name}.{j}.{i}'+('' if q==k-1 else f'.low{q}')
                 pw_=add('wall',id,c,s,yw,on=[pw_],col=CONC,g=name,arch=door if door and q==0 else ((2.5,7.,2.6) if j==0 and i in T['ways'] and q==0 else None),dist=dd)
             # the radial wall on the near edge of this bay, from rock to rim
             up=min(Y[j+1],rf); 
-            if up-y0>1.5:
+            if up-y0>1.5 and not gap:
                 kk=max(1,math.ceil((up-.8-y0)/26))
                 for q in range(kk): h0,h1=y0+(up-.8-y0)*q/kk,y0+(up-.8-y0)*(q+1)/kk; ft=thick((h0+h1)/2); c,s,yw=ring(rc,rfo,h0,h1,i,ft,True); pf=add('wall',f'{name}.{j}.{i}.fin'+('' if q==kk-1 else f'.low{q}'),c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
             if j<T['first'] or rm_<y0+2: continue

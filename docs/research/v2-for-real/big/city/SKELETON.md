@@ -338,6 +338,8 @@ yet. Twice the load is a goal and not a gate.
 |--------------------------|-------:|-------------|-----------------|
 | Start hall and ledge,    |  3,687 | passes, 0   | 70 fall, inner  |
 | with the square's houses |        | fall        | beams at -54    |
+| Railway, all its legs,   |  4,179 | passes, 0   | 950 fall, in    |
+| and the main tower       |        | fall        | the main tower  |
 
 The other parts are in the older table below until they are done again.
 
@@ -378,6 +380,28 @@ tongue only grazed the column they stand on.
 
 The slot's wall is the weak point: it needs sound rock. Bolt it for the length of
 the hall, z 84 to 144.
+
+### The railway and the main tower
+
+**What was wrong.** The leaning legs only rested on the tower's rim, and each was
+tied by name to the leg on the other side of the line. Nothing held their tops,
+so they slid out. And where the cross street enters the tower the whole bay was
+left out, so the top street had a hole there and its neighbours hung loose. That
+hole was behind the 20 blocks the main tower used to lose.
+
+**What changed, no outline moved:** the ring street runs on past the cross
+street's two doors. Each leg on the rim and its leaning leg are cast into the
+tower's wall. The tops of the leaning legs are bolted to the track, so the two
+pairs push against each other through it and hardly at all on the tower.
+
+Cut into small blocks (7,924), still nothing falls. By hand:
+
+| Check                     | Needs               | Has                    |
+|---------------------------|---------------------|------------------------|
+| Leaning leg, 66 m of      | 10,000 kN           | buckles at 170,000 kN  |
+| steel box, 2.4 m thick    |                     |                        |
+| Its own weight bending it | 14,700 kNm, 6.4 MPa | 46 MPa                 |
+| Rock under a tall leg     | 1.5 MPa             | 5 allowed, 15 breaks   |
 
 ### Changes the halves must know
 
