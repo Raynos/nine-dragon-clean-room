@@ -91,14 +91,21 @@ class WuMind implements Mind {
   last(): boolean { return true; }
 }
 
+/** so long a press for an Inch waits until he can (s) */
+const WAITS = 0.45;
 /** The Inch without a lesson: at a live row, with his feet still, every cut is one, whether there is anybody to hit or not. (An ordinary cut would step in, on to it) */
 class Line implements MoveLayer {
   constructor(private readonly own: Moves, private readonly w: WuFight) {}
+  /** when he last asked for a cut, on the fight's clock */
+  private asked = -9;
   hands(c: FightControls, look: Look): FightControls {
-    const p = this.own.hands(c, look), { fight } = this.w, still = Math.hypot(c.move.x, c.move.y) <= 0.3, h = fight.hero.pos, far = h.z - this.w.frontZ;
-    if (!still || this.w.state !== 'on' || far < 0.4 || far > WU.line || fight.fighter.parrying > 0) return p;
-    if (this.own.ready && this.own.lightly(p)) { const at = this.w.aims, to = Math.atan2(at.x - h.x, at.z - h.z), eye = look.yaw + Math.PI; this.own.swing(INCH, Math.abs(angDiff(eye, to)) < 1.3 ? to : eye); this.own.did(INCH.id, null); }
-    return p;
+    const p = this.own.hands(c, look), { fight } = this.w, still = Math.hypot(c.move.x, c.move.y) <= 0.3, { act } = fight.fighter, busy = !act && (!this.own.ready || fight.fighter.parrying > 0), h = fight.hero.pos, far = h.z - this.w.frontZ;
+    if (this.w.state !== 'on' || far < 0.4 || far > WU.line || (!still && !busy) || (act && !this.own.ready)) { this.asked = -9; return p; }
+    // (while he still turns her pole aside, or comes out of a dodge, the press waits for its turn: whoever answers at once would get the ordinary
+    // cut in just those moments, and with it the step on to the lines. In the middle of a cut it does not wait: hammering the button is no way past her)
+    if (this.own.lightly(p)) this.asked = fight.time;
+    if (still && !busy && fight.time - this.asked < WAITS) { this.asked = -9; const at = this.w.aims, to = Math.atan2(at.x - h.x, at.z - h.z), eye = look.yaw + Math.PI; this.own.swing(INCH, Math.abs(angDiff(eye, to)) < 1.3 ? to : eye); this.own.did(INCH.id, null); }
+    return { move: p.move, isHeld: (a) => p.isHeld(a), heldFor: (a) => p.heldFor(a), consume: (a, b) => a !== 'attack' && p.consume(a, b) };
   }
   after(): void { this.own.after(); }
   meets(tell: Tell, mul: number, d: Vec, heavy: boolean): boolean { return this.own.meets(tell, mul, d, heavy); }
