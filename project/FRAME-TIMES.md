@@ -68,45 +68,66 @@ The tool says itself whether the Mac was quiet. To see that it blames the right 
 
 ## The new pages
 
-All at half speed, in milliseconds, with the Mac's load between 33 and 51.
+Processor time in milliseconds, the middle frame unless it says otherwise. Except where noted, all of
+it is one run of `tools/bench/quiet.mjs` on commit `dc36cb0f`, alone in the timing lock but **on a
+busy Mac** (load 26 to 31 on 18 cores). Take it again in the quiet window.
 
-### Drawing (B9b)
+### Drawing (B9b, B9c)
 
 Every draw is counted, shadows too. "Shared" is `src/draw/shared.ts`: one material and one set of
 buffers for many meshes.
 
-| What is drawn                       | Draws | Apart | Shared |
-|-------------------------------------|------:|------:|-------:|
-| Plain blocks and moving bodies      |   396 |   7.6 |    1.6 |
-| The same, cells coming and going    |   396 |   9.5 |    1.8 |
-| The plan's shapes, in 16 m pieces   |   623 |  13.9 |    1.6 |
+| What is drawn               | Way    | Draws | Full speed | Half speed |
+|-----------------------------|--------|------:|-----------:|-----------:|
+| Plain blocks, moving bodies | apart  |   396 |        4.1 |        9.3 |
+| Plain blocks, moving bodies | shared |   396 |        0.8 |        1.8 |
+| Plan's shapes, 16 m pieces  | apart  |   781 |        8.6 |       20.4 |
+| Plan's shapes, 16 m pieces  | shared |   781 |        0.9 |        1.9 |
+| Plan's shapes, 64 m pieces  | shared |   189 |        0.7 |        1.5 |
+| The same 16 m, WebGL2       | apart  |   781 |       17.0 |       33.7 |
+| The same 16 m, WebGL2       | shared |     7 |        0.8 |        1.6 |
 
 - The plan's shapes are the train with the main tower, the great arch, the Red Door and the
   station hall. 35 moving capsules are drawn with them.
-- One shared material without shared buffers saves little: 6.3 of 7.6.
-- Not timed yet: WebGL2, the real wall material, the 128 lamps.
+- **Sharing buffers is the gain (B9b).** It holds on WebGL2 too, where three.js counts far fewer
+  draws because each shared set goes out in one call.
+- **Joining pieces further saves little (B9c):** a quarter of the draws, 0.4 less at half speed. The
+  page already joins each cell into one piece and gives each building one physics body.
+- One shared material without shared buffers saves little: 6.3 of 7.6 in an earlier run.
+- Not timed yet: the real wall material and the 128 lamps in shared buffers.
+
+### The walk page (B8c, B8d)
+
+| Where he runs               | Draws | Frame, full | Frame, half | Draw, half |
+|-----------------------------|------:|------------:|------------:|-----------:|
+| Houses with rooms           |    33 |         1.9 |         4.5 |        2.1 |
+| Towers, far cells that show |    85 |         2.1 |         4.4 |        2.2 |
+| Towers, every far cell      |   152 |         2.3 |         5.3 |        2.9 |
+
+"Frame" is all of the page's own work: ticks, body, camera, drawing.
 
 ### The hero, the camera, sound and words
 
-This is what cost 7.4 in the old game. The limit for it is 2.
+This is what cost 7.4 in the old game at half speed. The limit for it is 2. Means, at half speed:
 
-| Part                                 | Middle or mean | 1 in 20 |
-|--------------------------------------|---------------:|--------:|
-| Camera                               |           0.08 |     0.3 |
-| His body, running                    |            1.2 |     1.7 |
-| His body, in the story kit's rooms   |     1.3 to 1.7 |     2.8 |
-| Sound                                |           0.08 |       – |
-| Words on the screen                  |     0.1 to 0.3 |       – |
+| Part                          | Running | Climbing room |
+|-------------------------------|--------:|--------------:|
+| Camera                        |     0.1 |           0.1 |
+| His body, and who is with him |     1.1 |           1.6 |
+| Other people, sound, words    |     0.0 |           0.6 |
+| Together                      |     1.3 |           2.3 |
 
-- Together 1.4 while running and 1.6 to 2.1 in the kit's rooms, so the 7.4 is gone. In the kit's
-  carrying rooms "his body" has the people he carries in it.
-- Over half of his body is the cloth of his coat, 0.8.
-- The rooms played no music and had no map. Measure again when they are in.
-- The other people in those rooms cost 1.3 more. That is the crowd's budget (R1).
+- Running is among the towers. In the story kit's climbing room he rides on Yun's back, so "his
+  body" is two people there.
+- So the 7.4 is gone. Running is under the limit; the climbing room is 0.3 over it.
+- The biggest part of his body is the cloth of his coat, 0.7 to 0.8.
+- Sound alone was 0.08 and words 0.1 to 0.3 in an earlier run outside the timing lock.
+- The rooms play no music and have no map. Measure again when they are in.
 
 ### A fight (B9d)
 
-One tick with a bot fighting, nobody dying. Physics is part of the tick.
+One tick at half speed with a bot fighting, nobody dying. Physics is part of the tick. This table is
+an earlier run outside the timing lock. The run in the lock had 12 foes only, and gave 1.8.
 
 | Foes awake | Middle | 1 in 20 | Physics |
 |-----------:|-------:|--------:|--------:|
@@ -121,16 +142,11 @@ crowd or a boss push a tick over 4.
 
 ### Does it fit?
 
-Added up, not measured together: drawing 1.6, the hero and the rest 2, a tick with 12 foes 1.5. That
-is about 5 of the 12 allowed. The crowd, the light, the real materials and a falling building are not
-in it. The proof of B9b to B9d needs one page with all of them.
+Added up, not measured together, at half speed: drawing 1.9, the hero and the rest 2.3, a tick with 12
+foes 1.8. That is 6 of the 12 allowed. The crowd, the light, the real materials and a falling building
+are not in it. The proof of B9b to B9d needs one page with all of them, and there is none yet.
 
 ```sh
-pnpm next --port 47361
-node tools/timing.mjs -- node tools/bench/draws.mjs http://localhost:47361/draws/ \
-  --ways own,shared --five --cut 16
-node tools/timing.mjs -- node tools/bench/new-parts.mjs page \
-  "http://localhost:47361/kit/?room=climb&bot=well"
-node tools/timing.mjs -- node tools/bench/new-parts.mjs fight \
-  "http://localhost:47361/yard/?play=dummy&bot=1"
+node tools/bench/quiet.mjs                 # all of the above and the look street
+node tools/bench/quiet.mjs --only draws    # or page, fight, look
 ```
