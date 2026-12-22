@@ -42,7 +42,9 @@ Read this first, then your row in
 - No file over 2 MB. Films go up as release files, never into the history:
   `node tools/film.mjs <film.mp4> b10c-tower-falls` prints the address. Anyone can open it.
 - The repository is public. No private names, quotes, addresses or machine paths. Nothing
-  made from Epic's person, ever.
+  made from Epic's person, ever: `ship` knows those files by their insides. A new model needs a
+  `SOURCE.txt` in its folder, or one above, with a line such as
+  `Made from: MPFB's person, public domain`.
 
 ## Sharing the Mac
 
