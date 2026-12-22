@@ -151,7 +151,7 @@ export const rain: Beat = (c) => {
   // (who has got as far as the second stage once does not begin at the first again)
   const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
-  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
+  const body = new FoeBody(foe, 'npc', { ...HER, holds: true }), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
   // (above the water there is nothing of her, and in it she is whole: reflection.ts. On phones too, which have no mirror)
   const shows = (on: boolean): void => { coat ??= new Reflection(body.body.group, (m) => { mirror?.wears(m); }); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; if (on === shown) return; shown = on; body.body.group.visible = true; coat.shows(on); };
   // (her finished head brings meshes of its own, and those have to be in the water too, and not above it)
