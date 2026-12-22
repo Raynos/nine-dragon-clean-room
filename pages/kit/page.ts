@@ -30,14 +30,18 @@ async function boot(): Promise<void> {
   hero.tick = (c, look) => { if (bot) { bot.pad.now += M.tick; bot.think(look); } own(bot?.pad ?? c, look); };
   // (the page makes Ren Tao's own body; here the body also has people on it)
   page.drawing.scene.remove(page.body.group);
-  const body = new LadenBody(page.tier.name === 'phone', room.legs); page.drawing.scene.add(body.group); Object.assign(page, { body });
+  const body = new LadenBody(page.tier.name === 'phone', room.legs); page.drawing.scene.add(body.group, body.waiting); Object.assign(page, { body });
   game = room.begin(page.place, hero);
   const view = room.view(game, hero, page), audio = new AudioEngine(page.tier.name === 'phone' ? 'phone' : 'desktop'), sounds = new Sounds(audio, hero);
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
   if (q.get('bot')) bot = room.bot(game, hero, q.get('bot')!);
-  let shown = 0, sayT = 0;
+  let shown = 0, sayT = 0, headed = game.heading;
   page.ticks.push(() => { if (!game.ended) game.tick(bot?.pad ?? page.input, page.cam); });
   page.frames.push((dt, feet) => {
+    const to = { tilt: 0, boom: 1, rise: 0, side: 0, ...game.shot }, k = 1 - Math.exp(-3 * dt);
+    for (const a of ['tilt', 'boom', 'rise', 'side'] as const) page.cam.shot[a] += (to[a] - page.cam.shot[a]) * k;
+    if (game.heading !== undefined && headed !== undefined) page.cam.ease(Math.atan2(Math.sin(game.heading - headed), Math.cos(game.heading - headed)));
+    headed = game.heading;
     view.draw(dt, feet); sounds.update(dt, page.cam.eye, page.cam.look);
     $('black').style.opacity = String(page.back.black);
     $('goal').textContent = game.ended === 'done' ? 'Done.' : game.ended === 'failed' ? 'Failed. Again starts it over.' : game.goal + (game.count ? `   ${game.count}` : '');
@@ -53,7 +57,12 @@ async function boot(): Promise<void> {
   w.kit = {
     page, hero, game, room, ready: true,
     /** runs it on by this many seconds, a sixtieth at a time, and draws the last */
-    async go(secs: number) { for (let i = 0, n = Math.max(1, Math.round(secs * 60)); i < n; i++) { if (i === n - 1) await new Promise(requestAnimationFrame); page.frame(now += 1000 / 60); } return JSON.stringify({ st: hero.st, x: +hero.pos.x.toFixed(2), y: +hero.pos.y.toFixed(2), z: +hero.pos.z.toFixed(2), breath: +hero.stamina.toFixed(0), hp: +hero.vital.hp.toFixed(0), how: hero.how, goal: game.goal, ended: game.ended, said: game.said.slice(-2) }); },
+    async go(secs: number) { for (let i = 0, n = Math.max(1, Math.round(secs * 60)); i < n; i++) {
+        if (i === n - 1) await new Promise(requestAnimationFrame);
+        page.frame(now += 1000 / 60);
+        // (the ground is still coming in: that was no time at all)
+        if (page.held) { i--; await new Promise((r) => setTimeout(r, 5)); } else if (i % 60 === 59) await new Promise((r) => setTimeout(r));
+      } return JSON.stringify({ st: hero.st, x: +hero.pos.x.toFixed(2), y: +hero.pos.y.toFixed(2), z: +hero.pos.z.toFixed(2), breath: +hero.stamina.toFixed(0), hp: +hero.vital.hp.toFixed(0), how: hero.how, goal: game.goal, ended: game.ended, said: game.said.slice(-2) }); },
   };
   if (q.get('still') !== '1') page.run();
   const live = $('live'); live.hidden = q.get('live') !== '1';

@@ -14,6 +14,7 @@ import { KitPad, type Buttons } from './pad';
 
 /** a button offered now, in as few words as will do */
 export interface Offer { press: Action; text: string; /** hold it this long (s), and how far it is, 0 to 1 */ hold?: number; far?: number }
+export interface Shot { tilt: number; boom: number; rise: number; side: number }
 export interface Game {
   /** what he is to do, as the mission says it */
   readonly goal: string;
@@ -23,6 +24,10 @@ export interface Game {
   readonly offer?: Offer | null;
   /** what was said or happened, newest last; the page shows each for a while, and the tests read them */
   readonly said: string[];
+  /** what the camera does for it, on top of where the player points it (actors/camera.ts, shot) */
+  readonly shot?: Partial<Shot>;
+  /** the way a thing goes that he is part of (rad): the camera turns as it turns, by as much */
+  readonly heading?: number;
   /** a number the player watches: seconds, people */
   readonly count?: string;
 }

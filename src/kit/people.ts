@@ -2,7 +2,7 @@
 // (src/hero). A mission brings its own bodies; what it needs from here is `seat()`, which puts one on another.
 //
 // Cost, one body: about 0.3 ms and 2 to 4 draws a pass (npc).
-import { type BufferAttribute, type Mesh, Quaternion, Vector3 } from 'three/webgpu';
+import { type BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardNodeMaterial, Quaternion, Vector3 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { SEAT, type RideHow } from '../hero/anim/loads';
 import { COURIER_OUTFIT, type Outfit, type RGB } from '../hero/garments';
@@ -23,7 +23,7 @@ const LOOKS: Record<string, Look> = {
   // Yun: short, square, and stronger than anybody in the story. Work clothes, her hair tied back
   yun: { seed: 23, params: { height: 1.66, build: 0.25, muscle: 0.75, sex: 1, age: 26, skin: 0.5 }, outfit: plain([0.16, 0.09, 0.045], 0.72, [0.035, 0.05, 0.045], { col: DARK, style: 'bun' }, { wraps: [0.4, 0.36, 0.28], }) },
   tao: { seed: 1, params: COURIER, outfit: COURIER_OUTFIT },
-  granny: { seed: 58, params: { height: 1.5, build: -0.5, muscle: -0.4, sex: 1, age: 78, skin: 0.4 }, outfit: plain([0.07, 0.11, 0.13], 0.62, LEGS, { col: GREY, style: 'bun' }, { hat: COURIER_OUTFIT.hat }) },
+  granny: { seed: 58, params: { height: 1.5, build: -0.5, muscle: -0.4, sex: 1, age: 78, skin: 0.4 }, outfit: plain([0.07, 0.11, 0.13], 0.62, LEGS, { col: GREY, style: 'bun' }) },
   peng: { seed: 61, params: { height: 1.56, build: 0.3, muscle: -0.2, sex: 1, age: 63, skin: 0.4 }, outfit: plain([0.24, 0.05, 0.07], 0.66, LEGS, { col: [0.2, 0.2, 0.21], style: 'bun' }) },
   lok: { seed: 71, params: { height: 1.3, build: -0.7, muscle: -0.3, sex: 0, age: 10, skin: 0.42, headScale: 1.16 }, outfit: plain([0.3, 0.2, 0.05], 0.76, LEGS, { col: DARK, style: 'short' }) },
   sister: { seed: 72, params: { height: 1.12, build: -0.6, muscle: -0.4, sex: 1, age: 6, skin: 0.4, headScale: 1.24 }, outfit: plain([0.32, 0.06, 0.05], 0.72, LEGS, { col: DARK, style: 'bun' }) },
@@ -34,20 +34,25 @@ const LOOKS: Record<string, Look> = {
 export const bodyOf = (id: string, phone = false): Hero => { const l = LOOKS[id] ?? LOOKS.granny; return create(l.params, l.seed, id === 'tao' ? (phone ? 'npcPhone' : 'hero') : phone ? 'npcPhone' : 'npc', { outfit: l.outfit, oneBody: id !== 'tao' }); };
 
 /** The hat off his head, and on again: with somebody on his back they have to wear it, or its brim is in their face. */
-const HATS = new WeakMap<Hero, { index: BufferAttribute; from: Map<number, number>; on: boolean }>();
-export function wearHat(h: Hero, on: boolean): void {
+const HATS = new WeakMap<Hero, { index: BufferAttribute; from: Map<number, number>; on: boolean; loan: Mesh }>();
+export function lendHat(h: Hero, to: Hero | null): void {
   let s = HATS.get(h);
   if (!s) {
+    if (!to) return;
     const r = h.costume.find((c) => c.part === 'hat'), mesh = r && h.meshes.find((m) => m.name === r.mesh) as Mesh | undefined, index = mesh?.geometry.index;
-    if (!r || !index) return;
-    const from = new Map<number, number>();
-    for (let i = 0; i < index.count; i++) { const v = index.getX(i); if (v >= r.first && v < r.end) from.set(i, v); }
-    HATS.set(h, s = { index, from, on: true });
+    if (!r || !index || !mesh) return;
+    const from = new Map<number, number>(), tris: number[] = [];
+    for (let i = 0; i < index.count; i++) { const v = index.getX(i); if (v >= r.first && v < r.end) { from.set(i, v); tris.push(v - r.first); } }
+    // the same hat by itself, as it sits on a head
+    const g = new BufferGeometry(), copy = (name: string, n: number) => { const a = mesh.geometry.getAttribute(name), out = new Float32Array((r.end - r.first) * n); for (let v = r.first; v < r.end; v++) for (let k = 0; k < n; k++) out[(v - r.first) * n + k] = a.getComponent(v, k); g.setAttribute(name, new Float32BufferAttribute(out, n)); };
+    copy('position', 3); copy('normal', 3); copy('color', 3); g.setIndex(tris);
+    const head = h.rig.id.head; g.applyMatrix4(new Matrix4().compose(h.rig.restPos[head], h.rig.restQ[head], new Vector3(1, 1, 1)).invert());
+    const loan = new Mesh(g, new MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.85, side: DoubleSide })); loan.castShadow = loan.receiveShadow = true;
+    HATS.set(h, s = { index, from, on: true, loan });
   }
-  if (s.on === on) return;
-  s.on = on;
-  for (const [i, v] of s.from) s.index.setX(i, on ? v : 0);
-  s.index.needsUpdate = true;
+  if (s.on !== !to) { s.on = !to; for (const [i, v] of s.from) s.index.setX(i, to ? 0 : v); s.index.needsUpdate = true; }
+  const head = to && to.bones[to.rig.id.head];
+  if (head) { if (s.loan.parent !== head) head.add(s.loan); } else s.loan.removeFromParent();
 }
 
 const _p = new Vector3(), _q = new Quaternion(), _s = new Vector3(), _x = new Vector3();
@@ -76,27 +81,30 @@ const RIDES = (p: Person, i: number): RideHow => (p.how === 'back' ? 'onBack' : 
 /** Whoever walks here, and whoever is on them. Takes the place of the page's own body. */
 export class LadenBody extends Body {
   readonly people = new Map<string, Hero>();
+  /** bodies made before the first one is in a scene */
+  readonly waiting = new Group();
   /** the free hand of whoever is on his back: 0, or how far it reaches for a hook point */
   private reach = 0;
   private who: Hero;
   /** `legs`: another body than Ren Tao's does the walking (Yun) */
-  constructor(private readonly phone: boolean, legs?: string) { super(phone); if (legs) { this.who = bodyOf(legs, phone); this.hero.group.visible = false; } else this.who = this.hero; }
+  constructor(private readonly phone: boolean, legs = 'tao') { super(phone); this.who = this.hero; if (legs !== 'tao') this.walk(legs); }
   get legs(): Hero { return this.who; }
-  override get group(): Hero['group'] { return this.who ? this.who.group : this.hero.group; }
-  person(id: string): Hero { let h = this.people.get(id); if (!h) { h = bodyOf(id, this.phone); this.people.set(id, h); this.group.parent?.add(h.group); } return h; }
+  override get group(): Hero['group'] { return this.hero.group; }
+  /** whose legs they are from now on */
+  walk(id: string): void { const next = id === 'tao' ? this.hero : this.person(id); if (next !== this.who) { this.who.group.visible = false; this.who = next; } }
+  person(id: string): Hero { let h = id === 'tao' ? this.hero : this.people.get(id); if (!h) { h = bodyOf(id, this.phone); this.people.set(id, h); (this.hero.group.parent ?? this.waiting).add(h.group); } return h; }
   override draw(m: Climber, feet: Vec, dt: number, shown: boolean): void {
     const c = m as Carrier, wind = { x: 0.6, y: m.grounded ? 0 : -m.vel.y * 0.4, z: 0.3 };
     const busy = c.pose;
     this.who.update(dt, { ...bodyState(m, feet, { wind }), load: busy });
     this.who.group.visible = shown && !m.dead;
     this.reach += ((m.zip || (m.hook && m.st === 'climb') ? 1 : 0) - this.reach) * (1 - Math.exp(-10 * dt));
-    const back = c.how === 'back';
-    wearHat(this.who, !back);
-    for (const [i, p] of c.people.entries()) { const h = this.person(p.id); h.group.visible = this.who.group.visible; wearHat(h, back); seat(h, this.who, RIDES(p, i), m.facing, dt, p.how === 'back' ? this.reach : 0, wind); }
+    lendHat(this.hero, c.how === 'back' && this.who === this.hero ? this.person(c.people[0].id) : null);
+    for (const [i, p] of c.people.entries()) { const h = this.person(p.id); h.group.visible = this.who.group.visible; seat(h, this.who, RIDES(p, i), m.facing, dt, p.how === 'back' ? this.reach : 0, wind); }
   }
   /** somebody nobody carries, standing or sitting about */
   stand(id: string, at: Vec, facing: number, dt: number, mode: HeroMode = 'move', more: Partial<HeroState> = {}): void {
-    const h = this.person(id); h.group.visible = true; if (id !== 'tao') wearHat(h, false);
+    const h = this.person(id); h.group.visible = true;
     h.update(dt, { pos: at, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode, load: null, ...more } as HeroState);
   }
 }
