@@ -46,6 +46,12 @@ export interface Outfit {
   riot?: Riot | null;
   /** A guard's working gear: carrier, caps, belt, helmet (guard.ts); wider trousers with it. */
   guard?: Guard | null;
+  /** No coat: chest, back and arms are bare (chest.ts). `coat` still says how he carries his arms. */
+  stripped?: boolean;
+  /** His hands are inside something of his own that has their shape (a boxer's gloves): they are not made. */
+  mitts?: boolean;
+  /** Trousers that end higher: at this station of the leg (1 the knee, 2 the ankle), so much wider there (m), turned up into a roll or not. Below them the leg is bare. */
+  legs?: { end: number; wide?: number; roll?: boolean };
   /** Gloves of this leather, to the wrist. */
   gloves?: RGB | null;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
@@ -137,7 +143,7 @@ export function trousers(W: Wardrobe) {
   const phone = W.courier && B.q < .9, work = !!W.out.guard || (!!W.out.carp && !W.out.chrome);
   const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
-    const y = lerp(B.crotchY - 0.01, M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
+    const y = lerp(B.crotchY - 0.01, W.out.stripped ? Math.max(M.hipY + 0.14 * B.s, beltY(B) - 0.02 * B.s) : M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
     rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + SEAT, rz: t.f + SEAT, rzb: t.b + SEAT, n: t.n, v: y });
   }
   g.tube(rings, phone ? 12 : Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
@@ -145,10 +151,11 @@ export function trousers(W: Wardrobe) {
   // (into a boot they are tucked; over a low shoe they hang, with an even hem that turns in: tucked into it, their folds came through its edge in spikes)
   // (under a long coat the thighs are slim and smooth, or they come through it)
   const full = W.out.guard?.long ? [0.75, 0.95] as const : [0.1, 0.5] as const, thigh = W.out.guard?.long ? 0 : 1;
-  const low = W.out.boots.top > 1.5, end = low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
+  const cut = W.out.legs, low = !cut && W.out.boots.top > 1.5, end = cut ? cut.end : low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
     const rs = (work ? [...LEG.filter((t, i) => t < end - 0.02 && (W.out.guard || i % 3 !== 1)), end] : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
+    if (cut) { for (const r of rs) { const k = (cut.wide ?? 0) * B.s * ss(0.1, end, r.s!); r.rx += k; r.rz += k; } const e = (d: number, o: number): Ring => B.limbRing('leg', sd, end + d, (0.016 + (cut.wide ?? 0) + o) * B.s); rs.push(e(0.004, -0.004), e(-0.06, -0.006)); if (cut.roll) { const m = g.mark(); g.tube([e(-0.1, 0.003), e(-0.092, 0.012), e(-0.05, 0.015), e(0.006, 0.013), e(0.016, 0.006), e(-0.02, -0.002)], 14, { mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o), disp: (r, i, a) => (i && i < 5 ? 0.002 * B.s * Math.sin(a * 3 + r.s! * 30 + seed) : 0), col: (_r, i, a, o) => { const k = (i > 4 ? 0.5 : 1.16) + 0.06 * Math.sin(a * 5); for (let j = 0; j < 3; j++) o[j] = c[j] * k; } }); g.smooth(m); } }
     if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
     const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.17, 0.12, thigh * 0.45 + thigh * 0.5 * ss(0, 0.9, sd === 'L' ? -Math.sin(a) : Math.sin(a)), 2.4], [1.02, 0.13, 0.35 + 0.65 * ss(0.3, -0.7, Math.cos(a)), 1.3], [low ? 1.7 : end - 0.1, 0.13, 1, 1.5]]);
     g.tube(rs, phone ? 10 : W.out.guard ? 16 : work ? 12 : Math.round(18 * B.q), {

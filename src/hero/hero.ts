@@ -6,6 +6,7 @@ import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
 import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
 import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
+import { bareChest } from './chest';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
 import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
@@ -263,7 +264,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   for (const sd of ['L', 'R'] as const) {
     const from = skin.verts;
     const glove = opts.bare ? null : out.gloves ?? null;
-    buildHand(skin, body, sd, metal(sd) ? MAT.metal : glove ? MAT.leather : MAT.skin);
+    if (opts.bare || !out.mitts) buildHand(skin, body, sd, metal(sd) ? MAT.metal : glove ? MAT.leather : MAT.skin);
     if (glove && !metal(sd)) for (let v = from; v < skin.verts; v++) { const k = (skin.col[v * 4 + 1] / body.skinTone[1]) * 1.3; for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = glove[i] * k; }
     if (metal(sd)) for (let v = from; v < skin.verts; v++) for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = chrome!.col[i];
   }
@@ -271,7 +272,9 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     buildTorso(skin, body);
     for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
   } else {
-    for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, out.gloves ? MAT.leather : MAT.skin, out.gloves ?? undefined); }
+    if (out.legs) for (const sd of ['L', 'R'] as const) buildLimb(skin, body, 'leg', sd, out.legs.end - 0.12, 2);
+    if (out.stripped) bareChest(skin, body);
+    else for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, out.gloves ? MAT.leather : MAT.skin, out.gloves ?? undefined); }
     const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
       const a = gear.verts, b = cloth.col.length / 4;
       draw();
@@ -282,11 +285,11 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     };
     trousers(W);
     piece('boots', () => boots(W));
-    piece('coat', () => { coatUpper(W); sleeves(W); });
+    if (!out.stripped) piece('coat', () => { coatUpper(W); sleeves(W); });
     if (out.bracers) piece('bracers', () => bracers(W));
     sashBelt(W);
     if (W.courier) roadKit(W);
-    piece('coat', () => skirt(W));
+    if (!out.stripped) piece('coat', () => skirt(W));
     if (out.scarf) scarf(W);
     if (out.hat) { piece('hat', () => hat(W)); hero.brim = out.hat; }
     if (out.hood) hood(W);
