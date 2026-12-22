@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T13:16:46.069452+00:00",
+  "updated": "2026-12-22T13:21:26.546372+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3729,10 +3729,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-river-bone-14-water-worn-debris-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-siltmark-pile-forest"
+      ]
     },
     {
       "id": "pile-forest.temporary-support-frame",
@@ -3878,10 +3881,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/crimson-clover-27-fort-ward-pile-portico-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-portico"
+      ]
     },
     {
       "id": "fort-ward.watch-desk",
@@ -3951,10 +3957,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foxglove-relay-fort-ward-communications-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows"
+      ]
     },
     {
       "id": "fort-ward.barrier-bollard",
@@ -5543,10 +5552,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine"
+      ]
     },
     {
       "id": "sky-docks.inspection-barrier",
@@ -5635,10 +5647,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-manifest-stores-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom"
+      ]
     },
     {
       "id": "tea-terraces.terraced-tea-shrub-row",
@@ -6386,10 +6401,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-morning-linen-uniform-locker-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-crew-facilities"
+      ]
     },
     {
       "id": "visor-barracks.inspection-desk",
@@ -7048,10 +7066,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-morning-meridian-access-panel-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-structural"
+      ]
     },
     {
       "id": "spire-foot.high-altitude-observation-ledge",
@@ -31256,6 +31277,150 @@
     }
   ],
   "packs": [
+    {
+      "name": "Fort Ward • Crimson Clover No. 27",
+      "desc": "Exact historic Fort Ward Pile & Portico stationary set-dressing remaster. Three actual open graphite leaves, cast fluted oxblood enamel, bronze inlays, dark stone footing and a porcelain foundry plate. Exact portable dimensions and original archive photo placement, with unchanged archive gate and watch desk. Matched native renders; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/crimson-clover-27-fort-ward-pile-portico-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/crimson-clover-27-fort-ward-pile-portico-v2-1.webp",
+      "morePreviews": [
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-2.webp",
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-3.webp",
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-4.webp",
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-5.webp",
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-6.webp",
+        "previews/crimson-clover-27-fort-ward-pile-portico-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Morning Linen 17 · Visor Barracks",
+      "desc": "Exact archived two-bay crew locker remaster: weathered salon-green enamel, bronze return pulls, ten real louver openings and physically draped cotton workwear, layered shelves and original porcelain label. Three measured native-validated LODs, both original donor tiers independently rebuilt, real same-camera matching and separate unchanged archived inspection desk in proof. Static art, no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-visor-barracks-morning-linen-uniform-locker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-2.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-3.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-4.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-5.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-6.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-7.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-8.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-9.webp",
+        "previews/ultra-visor-barracks-morning-linen-uniform-locker-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Pile Forest • River Bone 14",
+      "desc": "Exact Siltmark R2 water-worn driftwood cluster with recessed closed growth-ring cuts, three physically attached fork branches, genuine hollow chalk shell cavities and fourteen independent old stone contacts. Three validated static detail levels and ten labeled native views including an exact old remaster pair with the unchanged historical Siltmark rope gangway. Static art only; no integration or water mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pile-forest-river-bone-14-water-worn-debris-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-2.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-3.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-4.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-5.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-6.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-7.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-8.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-9.webp",
+        "previews/ultra-pile-forest-river-bone-14-water-worn-debris-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Manifest Stores • Sky Docks Storage Rack",
+      "desc": "Original-fit paired industrial racks with physical clear aisle, adjustable teal decks, open shipping cartons, stacked ceramics and woven stock. Three verified GLBs (near/mid/far), original editable procedural source, four real WebGL camera proofs and matched evidence against the byte-exact archived V2.1 stockroom rack.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-manifest-stores-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-manifest-stores-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-manifest-stores-rack-v2-2.webp",
+        "previews/ultra-sky-docks-manifest-stores-rack-v2-3.webp",
+        "previews/ultra-sky-docks-manifest-stores-rack-v2-4.webp",
+        "previews/ultra-sky-docks-manifest-stores-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks · Gullwood 09 floating gangway deck",
+      "desc": "Original Berth Nine camber and fit, rebuilt in eighteen individually fitted oak treads, bronze rail transitions, zinc/oxblood bracing and authentically open floor/rail gaps. Three validated LODs and native reference comparisons. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-2.webp",
+        "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-3.webp",
+        "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-4.webp",
+        "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-5.webp",
+        "previews/ultra-sky-docks-gullwood-09-floating-gangway-deck-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Morning Meridian • Spire Foot service access panel",
+      "desc": "Standalone P2 Spire Foot enclosure face with a stepped graphite backing, closed 31.46 mm relief cavity, burnished jade enameling and a lettered terrace badge. Exact archived envelope, three verified LODs and native matched context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-foot-morning-meridian-access-panel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/spire-foot-morning-meridian-access-panel-v2-1.webp",
+      "morePreviews": [
+        "previews/spire-foot-morning-meridian-access-panel-v2-2.webp",
+        "previews/spire-foot-morning-meridian-access-panel-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Fort Ward • Foxglove Relay cabinet",
+      "desc": "Exact Five Swallows communications rack remaster with a deep floor-standing cedar carcass, two differentiated analog dial faces, fitted ceramic wells and 10 bars over recessed cloth. Both native placement anchors match the archived standalone donor. Three deterministic validated LODs, archival matched WebGL evidence and room-scale proof, no functional electronics or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foxglove-relay-fort-ward-communications-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-2.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-3.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-4.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-5.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-6.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-7.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-8.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-9.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-10.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-11.webp",
+        "previews/ultra-foxglove-relay-fort-ward-communications-rack-v2-12.webp"
+      ]
+    },
     {
       "name": "Pile Forest · East Channel P–071 maintenance sign",
       "desc": "Original East Channel directions in restored enamel with bilingual service face, bronze retaining bands, aged galvanized footings and real open supports. Exact old mounting envelope and native archived comparison. Validated three LODs; art only.",
