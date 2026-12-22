@@ -1,0 +1,30 @@
+import { describe, expect, it, vi } from 'vitest';
+import * as THREE from 'three/webgpu';
+// (what they are cut from needs workers; who stands where does not)
+vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); async make(): Promise<void> {} drew: unknown[] = []; draw(_a: number, _b: number, _c: unknown, who: Iterable<unknown>): void { this.drew = [...who]; } } }));
+const { marketCrowd, passengers } = await import('../../src/one/crowds');
+
+const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), hero: { pos: { x: 0, y: 0.05, z: 3.4 } } }), T = 1 / 60;
+describe('the passengers', () => {
+  it('leave a clear way from his seat to the hatch within two seconds, and nobody stands in anybody', async () => {
+    const p = await passengers(stage()); p.back(); for (let i = 0; i < 120; i++) p.tick(T);
+    for (const a of p.people) { if (a.pos.z < 3.4 && a.pos.z > -4.8) expect(Math.abs(a.pos.x)).toBeGreaterThan(0.95); for (const b of p.people) if (a !== b) expect(Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z)).toBeGreaterThan(0.45); expect(Math.hypot(a.vel.x, a.vel.z)).toBe(0); }
+  });
+  it('keep clear of the guards, the sergeant and Ho, before and after', async () => {
+    const p = await passengers(stage()), theirs = [[1.95, 0], [-1.95, 0], [0, 1.9], [1.15, 2.3], [-1.15, 0.9], [0, 3.4]], clear = (): void => { for (const a of p.people) for (const [x, z] of theirs) expect(Math.hypot(a.pos.x - x, a.pos.z - z)).toBeGreaterThan(0.6); };
+    clear(); p.back(true); clear();
+  });
+  it('are not before the lens: not behind his seat, and not where the talk is filmed from', async () => {
+    const p = await passengers(stage()), out = (): void => { for (const a of p.people) { if (a.pos.z > 4.5) expect(Math.abs(a.pos.x)).toBeGreaterThan(1.6); for (const [x, z] of [[0.72, 4.15], [0.8, 3.05], [0.62, 2]]) expect(Math.hypot(a.pos.x - x, a.pos.z - z)).toBeGreaterThan(0.7); } };
+    out(); p.back(true); out();
+  });
+});
+describe('the forty', () => {
+  it('stand where they are put, walk as fast as their places move, and are there once those stop', async () => {
+    const m = await marketCrowd(stage()), at = (z: number) => Array.from({ length: 40 }, (_, i) => ({ x: 14 + (i % 3) * 0.78, y: 0, z: z + Math.floor(i / 3) * 0.95, facing: 0 })), view = (): number => { m.draw(T); return 0; };
+    expect(m.forty.there).toBe(false); m.forty.stands(at(9)); expect(m.forty.there).toBe(true);
+    for (let i = 0; i < 60; i++) { m.forty.stands(at(9 - i * 0.02)); m.tick(T); } expect(m.forty.there).toBe(false);
+    for (let i = 0; i < 12; i++) m.tick(T); expect(m.forty.there).toBe(true); view(); m.forty.gone(); expect(m.forty.there).toBe(false);
+  });
+  it('come down by themselves, too, in ranks', async () => { const m = await marketCrowd(stage()); m.forty.come({ x: 0, y: 0, z: 0 }, 0); for (let i = 0; i < 7 * 60; i++) m.tick(T); expect(m.forty.there).toBe(true); });
+});
