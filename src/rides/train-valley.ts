@@ -5,16 +5,17 @@
 //
 // Cost: five draws: houses, ground, cliffs, river, sky.
 import * as THREE from 'three/webgpu';
-import { attribute, mx_noise_float, normalGeometry, positionGeometry, positionLocal, varying } from 'three/tsl';
+import { attribute, hash, instanceIndex, mx_noise_float, normalGeometry, normalLocal, positionGeometry, positionLocal, varying } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { lerp, Rng, vnoise } from '../core/rng';
 import { abs, dot, exp, float, length, max, mix, normalize, smoothstep, step, uniform, vec3, floor, fract, sin } from '../look/tsl';
 import { lowCity } from '../look/light/hills';
-import type { Paint, Shape, V3 } from '../look/parts/shape';
+import { Shape, type Paint, type V3 } from '../look/parts/shape';
 import type { Block } from './cable-gorge';
 import { dress } from './gorge-dress';
 import { behind, gorgeAir, houseColour } from './gorge-paint';
 import { CEILING, GAP, LINE } from './line';
+import { plants, stairs, type Face } from './rail-wild';
 import { CAR } from './train';
 import real from './valley-real.json';
 
@@ -47,17 +48,20 @@ export function valleyBlocks(): Block[] {
 }
 
 /** The two cliffs with the mouths in them: hewn, heaped a little towards the valley, and a frame of cut stone round each hole */
-export function cliffs(b: Shape, heights: { west: number; east: number }): void {
+export function cliffs(b: Shape, heights: { west: number; east: number }): Face[] {
+  const faces: Face[] = [];
   const rock: Paint = { scan: 'rock-dark', tint: [1.15, 1.08, 0.97], grime: 0.6, wet: 0.35 }, stone: Paint = { scan: 'concrete-stained', tint: [0.9, 0.86, 0.8], grime: 0.8 };
   for (const [x, out, y] of [[LINE.west, 1, heights.west], [LINE.east, -1, heights.east]] as const) {
     const lo = y - 1.4, hi = y + ROOF + CEILING.rock + 0.5, zs: number[] = [], ys: number[] = [];
     for (let z = -66; z < -MOUTH - 1; z += Math.abs(z) > 24 ? 3 : 1.2) zs.push(z); zs.push(-MOUTH, MOUTH); for (let z = 66; z > MOUTH + 1; z -= Math.abs(z) > 24 ? 3 : 1.2) zs.push(z); zs.sort((p, q) => p - q);
     for (let v = 110; v < lo - 1; v += 2.4) ys.push(v); ys.push(lo); for (let v = lo + 1.4; v < hi - 1; v += 1.4) ys.push(v); ys.push(hi); for (let v = hi + 1.6; v < 300; v += 2.4) ys.push(v);
     const at = (z: number, v: number): V3 => { const hole = Math.hypot(Math.max(0, Math.abs(z) - MOUTH), Math.max(0, lo - v, v - hi)), k = Math.min(1, hole / 7), big = vnoise(z * 0.09 + x, v * 0.07), small = vnoise(z * 0.31 + 9, v * 0.27 + x); return [x + out * (0.05 + k * ((big - 0.25) * 6 + small * 2.4 - (v - y) * 0.05)), v, z]; };
+    faces.push({ out: out as 1 | -1, at });
     const ids = ys.map((v) => zs.map((z) => { const e = 0.6, p = at(z, v), a = at(z + e, v), c = at(z, v + e), nx = 1, nz = -(a[0] - p[0]) / e, ny = -(c[0] - p[0]) / e, l = Math.hypot(nx, ny, nz) * out; return b.point(p, [nx / l, ny / l, nz / l], z, v, { ...rock, wet: vnoise(z * 0.2, v * 0.02) > 0.62 ? 0.8 : 0.15 }, 60, 60); }));
     for (let i = 0; i < ys.length - 1; i++) for (let k = 0; k < zs.length - 1; k++) { if (zs[k] >= -MOUTH && zs[k + 1] <= MOUTH && ys[i] >= lo && ys[i + 1] <= hi) continue; const [A, B, C, D] = [ids[i][k], ids[i][k + 1], ids[i + 1][k + 1], ids[i + 1][k]]; if (out > 0) { b.tri(A, C, B); b.tri(A, D, C); } else { b.tri(A, B, C); b.tri(A, C, D); } }
     const x0 = Math.min(x - 0.3, x + out * 0.7), x1 = Math.max(x - 0.3, x + out * 0.7); for (const e of [-1, 1]) b.box([x0, lo, e * (MOUTH + 0.45) - 0.55], [x1, hi, e * (MOUTH + 0.45) + 0.55], stone, { bevel: 0.05 }); b.box([x0, hi, -MOUTH - 1.4], [x1 + 0.1 * Math.max(0, out), hi + 1.1, MOUTH + 1.4], stone, { bevel: 0.06 });
   }
+  return faces;
 }
 
 export class TrainValley {
@@ -79,6 +83,15 @@ export class TrainValley {
   }
   look(eye: Vec): void { this.eye.value.set(eye.x, eye.y, eye.z); this.sky.position.set(eye.x, eye.y, eye.z); }
   private far(c: N, P: N): N { const d: N = length(P.sub(this.eye)), low: N = smoothstep(150, 10, P.y).mul(0.4).mul(this.air.thick), k: N = float(1).sub(exp(d.div(-430).mul(this.air.thick))).add(low).clamp(0, 1); return mix(c, this.air.haze, k.mul(0.93)); }
+  /** what light does to a plain colour here: `n` its normal, `y` its height */
+  private dark!: (c: N, n: N, y: N) => N;
+  /** trees, bushes and stairs, once the cliffs are there. Gives the lanterns on the stairs, and the way up them */
+  grow(faces: readonly Face[]): ReturnType<typeof stairs> {
+    const leaf = new THREE.MeshBasicNodeMaterial({ fog: false }), P: N = positionLocal, n: N = varying(normalLocal as N), is: N = varying(attribute('aLeaf', 'float') as N), seed: N = varying(hash(instanceIndex) as N), clump: N = noise(P.mul(1.6)).mul(0.5).add(1);
+    leaf.colorNode = this.far(this.dark(mix(vec3(0.07, 0.045, 0.03), mix(vec3(0.045, 0.085, 0.03), vec3(0.13, 0.14, 0.045), seed).mul(clump).mul(n.y.mul(0.35).add(0.75)), is), normalize(n), P.y), P);
+    this.group.add(plants(real.ground, faces, this.blocks, leaf));
+    const b = new Shape(), lit = stairs(b, faces), made = new THREE.MeshBasicNodeMaterial({ fog: false }), tint: N = varying((attribute('aTint', 'vec4') as N).xyz); made.colorNode = this.far(this.dark(tint, varying(normalGeometry as N), P.y), P); const mesh = new THREE.Mesh(b.build(), made); mesh.name = 'stairs on the cliffs'; mesh.frustumCulled = false; this.group.add(mesh); return lit;
+  }
   private houses(): void {
     const list = this.blocks, n = list.length, box = new THREE.BoxGeometry(2, 2, 2), g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), size = new Float32Array(n * 4), turn = new Float32Array(n * 4), tint = new Float32Array(n * 3); g.index = box.index; for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]); g.instanceCount = n;
     list.forEach((b, i) => { const slope = (b as Block & { slope?: number }).slope ?? 0; at.set([b.x, b.y, b.z, (i * 0.6180339) % 1], i * 4); size.set([b.hx, b.hy, b.hz, b.kind ?? 1], i * 4); turn.set([Math.cos(b.yaw ?? 0), Math.sin(b.yaw ?? 0), Math.cos(slope), Math.sin(slope)], i * 4); tint.set(b.hue ?? [0.2, 0.19, 0.18], i * 3); });
@@ -99,10 +112,14 @@ export class TrainValley {
     // Beds of rock, each some metres thick and of its own tone, bent a little, with a dark line under the lip of each; now and then a tall cleft. Green lies on what is level, and on some of the lips. Fine grain only close by
     const bent: N = P.y.add(noise(vec3(P.x.mul(0.012), P.y.mul(0.004), P.z.mul(0.012))).mul(16)).add(noise(P.mul(0.07)).mul(1.6)), bed: N = bent.div(7.5), f: N = fract(bed), tone: N = fract(sin(floor(bed).mul(12.9898)).mul(43758.5)), lip: N = smoothstep(0.0, 0.07, f).mul(smoothstep(1, 0.86, f).mul(0.3).add(0.7)), cleft: N = smoothstep(0.03, 0.16, abs(noise(vec3(P.x.mul(0.045), P.y.mul(0.006), P.z.mul(0.045)).add(31))));
     const grain: N = noise(P.mul(0.02)).mul(0.3).add(noise(P.mul(vec3(1.1, 0.35, 1.1))).mul(0.3).mul(smoothstep(140, 40, away))).add(noise(P.mul(2.3)).mul(0.3).mul(close)).add(1).max(0.2), wall: N = float(1).sub(level);
-    const green: N = level.mul(0.9).max(smoothstep(0.72, 0.95, f).mul(smoothstep(0.05, 0.35, noise(P.mul(vec3(0.06, 0.02, 0.06)).add(3)))).mul(0.8));
-    const stone: N = mix(mix(vec3(0.115, 0.1, 0.082), vec3(0.19, 0.165, 0.132), tone), mix(vec3(0.05, 0.075, 0.03), vec3(0.12, 0.115, 0.085), smoothstep(-0.1, 0.25, noise(P.mul(0.05).add(7)))), green).mul(grain).mul(mix(float(1), lip.mul(0.65).add(0.35).mul(cleft.mul(0.6).add(0.4)), wall)), late: N = (sun as N).mul(max(dot(nn, normalize(way as N)), 0)).mul(smoothstep((rim as N).sub(6), (rim as N).add(10), P.y.sub(LINE.high)));
+    // Water comes over the lips and down in long dark tongues, narrower below. On what is level people have trodden ways, and there nothing grows
+    const run: N = noise(vec3(P.x.mul(0.16), P.y.mul(0.012), P.z.mul(0.16)).add(70)), wet: N = smoothstep(0.12, 0.34, run.add(noise(vec3(P.x.mul(0.7), P.y.mul(0.03), P.z.mul(0.7))).mul(0.16)).sub(fract(bed.div(3)).oneMinus().mul(0.22))).mul(wall).mul(0.85), trod: N = smoothstep(0.045, 0.02, abs(noise(vec3(P.x.mul(0.021), 4, P.z.mul(0.021))))).mul(level);
+    const green: N = level.mul(0.9).mul(trod.oneMinus()).max(smoothstep(0.72, 0.95, f).mul(smoothstep(0.05, 0.35, noise(P.mul(vec3(0.06, 0.02, 0.06)).add(3)))).mul(0.8));
+    const stone: N = mix(mix(vec3(0.115, 0.1, 0.082), vec3(0.19, 0.165, 0.132), tone), mix(vec3(0.05, 0.075, 0.03), vec3(0.12, 0.115, 0.085), smoothstep(-0.1, 0.25, noise(P.mul(0.05).add(7)))), green).mul(grain)
+      .mul(mix(float(1), lip.mul(0.65).add(0.35).mul(cleft.mul(0.6).add(0.4)), wall)).mul(mix(float(1), float(0.42), wet)), late: N = (sun as N).mul(max(dot(nn, normalize(way as N)), 0)).mul(smoothstep((rim as N).sub(6), (rim as N).add(10), P.y.sub(LINE.high)));
     m.colorNode = this.far(stone.mul(mix(ground as N, sky as N, abs(nn.y).mul(0.6).add(0.35)).mul(mix(float(0.4), float(1), smoothstep(0, 190, P.y))).add(late)), P);
-    this.stone = m; const mesh = new THREE.Mesh(flat, m); mesh.name = 'terraces'; mesh.frustumCulled = false; this.group.add(mesh);
+    this.stone = m; this.dark = (c: N, n: N, y: N): N => c.mul(mix(ground as N, sky as N, n.y.mul(0.5).add(0.5)).mul(mix(float(0.4), float(1), smoothstep(0, 190, y))).add((sun as N).mul(max(dot(n, normalize(way as N)), 0).mul(0.8).add(0.08)).mul(smoothstep((rim as N).sub(6), (rim as N).add(10), y.sub(LINE.high)))));
+    const mesh = new THREE.Mesh(flat, m); mesh.name = 'terraces'; mesh.frustumCulled = false; this.group.add(mesh);
     const w = new THREE.MeshBasicNodeMaterial({ fog: false }), ripple: N = noise(vec3(P.x.mul(0.12), P.z.mul(0.03), 2)); w.colorNode = this.far((sky as N).mul(0.22).add((this.air.low as N).mul(smoothstep(0.05, 0.5, ripple)).mul(0.35)).add((sun as N).mul(smoothstep(0.3, 0.6, ripple)).mul(0.12).mul(step((rim as N), -300))), P);
     const river = new THREE.Mesh(new THREE.PlaneGeometry(500, 520).rotateX(-Math.PI / 2), w); river.position.y = 1.2; river.name = 'river'; river.updateMatrix(); river.geometry.applyMatrix4(river.matrix); river.position.set(0, 0, 0); this.group.add(river);
   }

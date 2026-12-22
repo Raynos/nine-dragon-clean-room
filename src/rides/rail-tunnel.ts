@@ -64,8 +64,8 @@ export function tunnel(b: Shape, course: Course, frame: (s: number) => THREE.Mat
   const across = (s: number, mouth: number | null): void => {
     if (s < from || s >= to) return; const m = frame(s), mid = new THREE.Vector3(0, 2.6, 0), rim = ring(mouth ?? s), back = frame(mouth ?? s).clone().invert(), pts = rim.pts.map((v) => v.clone().applyMatrix4(back)); pts.push(pts[0].clone());
     for (const e of [-1, 1]) { const n = new THREE.Vector3(0, 0, e).transformDirection(m), put = (v: THREE.Vector3): number => { const w = v.clone().setZ(e * 0.12).applyMatrix4(m); return b.point([w.x, w.y, w.z], [n.x, n.y, n.z], v.x, v.y, brick, 60, 60); };
-      // (from a hand's breadth inside the tunnel's edge out to far behind the wider one)
-      const ids = pts.map((v) => { const d = v.clone().sub(mid), l = d.length(); return [put(mid.clone().addScaledVector(d, mouth === null ? 0.001 : (l - 0.06) / l)), put(mid.clone().addScaledVector(d, 17 / l))]; }); for (let k = 0; k < ids.length - 1; k++) { const [A, B] = ids[k], [D, C] = ids[k + 1]; if (e < 0) { b.tri(A, C, B); b.tri(A, D, C); } else { b.tri(A, B, C); b.tri(A, C, D); } } }
+      // (from two hands inside the tunnel, whose brick is not quite even, out to far behind the wider one)
+      const ids = pts.map((v) => { const d = v.clone().sub(mid), l = d.length(); return [put(mid.clone().addScaledVector(d, mouth === null ? 0.001 : (l - 0.17) / l)), put(mid.clone().addScaledVector(d, 17 / l))]; }); for (let k = 0; k < ids.length - 1; k++) { const [A, B] = ids[k], [D, C] = ids[k + 1]; if (e < 0) { b.tri(A, C, B); b.tri(A, D, C); } else { b.tri(A, B, C); b.tri(A, C, D); } } }
   };
   if (hall) { across(hall.from - 0.1, hall.from - STEP); across(hall.to + 0.1, hall.to + STEP); across(1, null); across(course.length - 1, null); }
   const steel = p('metal-flaking', [1.5, 1.2, 1.05], { grime: 0.7 }), stone = p('concrete-stained', [0.62, 0.6, 0.58], { grime: 0.9 }), black = p('plain', [0.012, 0.012, 0.014], { wet: 0.5 }), iron = p('metal-flaking', [0.8, 0.75, 0.7]);

@@ -123,10 +123,11 @@ export class Scenery {
     this.solid = new THREE.MeshStandardNodeMaterial({ roughness: 0.78, metalness: 0.05 }); this.solid.colorNode = tint.mul(grain);
     this.rock = new THREE.MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0, color: 0x2a2622 });
     this.glow = new THREE.MeshBasicNodeMaterial({ fog: true }); this.glow.colorNode = tint.mul(this.u.glow);
+    if (course.power) this.homes = this.flats();
     this.line();
     this.shutters = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1, 1), new THREE.MeshStandardNodeMaterial({ color: 0x59707a, roughness: 0.6, metalness: 0.4 }), Math.max(1, this.windows.length)); this.shutters.frustumCulled = false; this.shutters.castShadow = false; this.shutters.receiveShadow = true;
     this.shutters.name = 'shutter'; this.group.add(this.shutters); this.shut(0, 0, true);
-    this.valley(); if (course.power) this.homes = this.flats();
+    this.valley();
   }
 
   // ---------------------------------------------------------------- along the line
@@ -234,7 +235,7 @@ export class Scenery {
     for (const c of this.course.stretches) {
       if (c.sort !== 'flats' || c.to < from || c.from > to) continue; const x0 = this.course.points[Math.round(c.from)].x, crossing = c.crossing!, way = c.way!;
       for (let i = 0; i < BAYS; i++) { const s = c.from + Math.abs(bayAt(i) - x0); if (s < from || s >= to) continue;
-        for (const world of [1, -1] as const) { const side = (-world * way) as 1 | -1, family = i === FAMILY.bay && world === FAMILY.side, asleep = crossing === 1, on = awake(crossing, i, world); this.windows.push({ s, side, crossing, row: 0, at: new THREE.Matrix4().makeTranslation(side * (FACE - 0.03), LEVEL, 0).premultiply(this.at(s)), open: !asleep, shut: asleep && !on ? 1 : 0, family }); }
+        for (const world of [1, -1] as const) { const side = (-world * way) as 1 | -1, family = i === FAMILY.bay && world === FAMILY.side, asleep = crossing === 1, on = awake(crossing, i, world), down = !on && (asleep || (crossing === 3 && !this.homes?.k.folk.has(`${i} ${world}`))); this.windows.push({ s, side, crossing, row: 0, at: new THREE.Matrix4().makeTranslation(side * (FACE - 0.03), LEVEL, 0).premultiply(this.at(s)), open: !asleep && !down, shut: down ? 1 : 0, family }); }
         if (i % 3 === 1) this.lamps.push({ s, at: new THREE.Vector3(0, ROOF + CEILING.flats - 0.4, 0).applyMatrix4(this.at(s)), k: 0.55, hue: 0xffd9a0 }); }
     }
   }
@@ -300,13 +301,14 @@ export class Scenery {
     // (on the way down with no power the line lies lower than the city has it: what stands across it there is left out. Of the other line tests/rides/scenery.test.ts knows that nothing does)
     const list = valleyBlocks().filter((o) => this.course.power || across(this.course, o) === null);
     this.out = new TrainValley(list, SUN, this.course.power ? undefined : (x, y, z, half, high) => across(this.course, { x, y, z, hx: half, hy: high, hz: half } as Parameters<typeof across>[1]) === null); this.group.add(this.out.group);
-    cliffs(b, { west: rails(over[over.length - 1].to), east: rails(over[0].from) }); const rock = new THREE.Mesh(b.build(), this.out.stone); rock.name = 'cliffs'; this.group.add(rock);
-    // the lanterns of those who climb the stairs before there is any light
-    const mat = new THREE.Matrix4(), rng = this.rng, people = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 6, 5), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(4, 2.3, 0.8) }), 520); let q = 0;
-    for (let stair = 0; stair < 13; stair++) for (let i = 0; i < 40; i++) { const u2 = i / 40, zig = Math.abs(((u2 * 5 + stair) % 2) - 1), east = stair % 2 ? LINE.east - 13 : LINE.west + 13, z = (stair - 6) * 26 + (zig - 0.5) * 22 + (Math.abs(stair - 6) < 1 ? 30 : 0); people.setMatrixAt(q++, mat.makeTranslation(east, 110 + u2 * 120, z + rng.next())); }
+    const faces = cliffs(b, { west: rails(over[over.length - 1].to), east: rails(over[0].from) }); const rock = new THREE.Mesh(b.build(), this.out.stone); rock.name = 'cliffs'; this.group.add(rock);
+    // the lanterns at the turns of the stairs up the cliffs, and of those who climb them before there is any light
+    const mat = new THREE.Matrix4(), { lanterns, way } = this.out.grow(faces), ball = new THREE.SphereGeometry(0.3, 6, 5), glow = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(4, 2.3, 0.8) });
+    this.hung = new THREE.InstancedMesh(ball, glow, lanterns.length); lanterns.forEach(([x, y, z], i) => this.hung!.setMatrixAt(i, mat.makeScale(0.6, 0.6, 0.6).setPosition(x, y, z))); this.hung.frustumCulled = false; this.hung.name = 'lanterns'; this.group.add(this.hung);
+    const people = new THREE.InstancedMesh(ball, glow, Math.ceil(way.length / 2)); for (let i = 0; i < way.length; i += 2) people.setMatrixAt(i / 2, mat.makeTranslation(...way[i]));
     people.frustumCulled = false; people.name = 'stairs'; people.visible = !this.course.power; this.group.add(people);
   }
-  private out!: TrainValley;
+  private out!: TrainValley; private hung: THREE.InstancedMesh | null = null;
   /** which hour it is (train-valley.ts): at night on a dead train; else one crossing after the other, and it changes deep in the rock, where nobody sees it */
   private hour(s: number): number {
     if (!this.course.power) return 0; const here = about(this.course, s).stretch; if (here.crossing) return here.crossing;
@@ -320,7 +322,7 @@ export class Scenery {
     const { air, u } = this, k = secs <= 0 ? 1 : 1 - Math.exp((-3 * dt) / secs), a = new THREE.Color(), b = new THREE.Color();
     for (const key of Object.keys(want) as (keyof Air)[]) air[key] = ['high', 'low', 'fog', 'sky', 'ground', 'sun'].includes(key) ? a.setHex(air[key]).lerp(b.setHex(want[key]), Math.max(k, 0.02)).getHex() : air[key] + (want[key] - air[key]) * k;
     u.high.value.setHex(air.high); u.low.value.setHex(air.low); u.sky.value.setHex(air.sky); u.ground.value.setHex(air.ground); u.sun.value.setHex(air.sun).multiplyScalar(air.bright); u.line.value = air.line; u.lit.value = air.lit; u.hemi.value = air.hemi; u.t.value += dt;
-    const hour = this.hour(s); this.out.at(hour); this.live(dt, s, hour);
+    const hour = this.hour(s); this.out.at(hour); if (this.hung) this.hung.visible = hour < 2.5; this.live(dt, s, hour);
     const { shine } = this, inverse = this.eyes.copy(this.group.matrix).invert(); shine.eye.value.set(eye?.x ?? 0, eye?.y ?? 0, eye?.z ?? 0).applyMatrix4(inverse); this.out.look(shine.eye.value); shine.way.value.copy(SUN);
     shine.sky.value.setHex(air.sky).multiplyScalar(air.hemi * 0.32); shine.ground.value.setHex(air.ground).multiplyScalar(air.hemi * 0.32); shine.sun.value.setHex(air.sun).multiplyScalar(air.bright * 0.32);
     // (those far ahead count for less, so that none of them comes on at once)

@@ -46,7 +46,7 @@ export function person(b: Shape, where: V3, turn: number, o: { tall?: number; co
 }
 
 /** One kitchen, seen from the train: its origin is the middle of the bay on the wall, +z the train */
-function kitchen(b: Shape, i: number, side: number, rng: Rng, /** what the catalogue puts there instead of a stove */ theirs?: KitchenKind): void {
+function kitchen(b: Shape, i: number, side: number, rng: Rng, /** what the catalogue puts there instead of a stove */ theirs?: KitchenKind): boolean {
   const r = (a: number, c: number): number => a + (c - a) * rng.next(), lo = LEVEL - 1.38, hi = LEVEL + 1.24, W = BAY / 2 - 0.05, D = 2.25, tiled = rng.next() < 0.7, wall = tiled ? p('tile-white', [1, 0.97, 0.9], { grime: 0.9 }) : p(['plaster-teal', 'plaster-pink', 'plaster-mossy'][Math.floor(r(0, 3))], [1.5, 1.4, 1.2], { grime: 0.7 });
   b.quad([-W, lo, -D], [W, lo, -D], [W, hi, -D], [-W, hi, -D], wall, { u0: i * 0.7 }); b.quad([-W, lo, -0.2], [-W, lo, -D], [-W, hi, -D], [-W, hi, -0.2], wall); b.quad([W, lo, -D], [W, lo, -0.2], [W, hi, -0.2], [W, hi, -D], wall);
   b.quad([-W, lo, -0.2], [W, lo, -0.2], [W, lo, -D], [-W, lo, -D], p('tile-brown', [1.4, 1.3, 1.2])); b.quad([-W, hi, -D], [W, hi, -D], [W, hi, -0.2], [-W, hi, -0.2], p('plaster-mossy', [1.6, 1.5, 1.35], { grime: 1 }));
@@ -63,17 +63,18 @@ function kitchen(b: Shape, i: number, side: number, rng: Rng, /** what the catal
   // a table at the window with breakfast on it, and the lamp over it
   if (theirs !== 'barrel') b.box([-0.62 + away * 0.3, lo + 0.72, -1.05], [0.62 + away * 0.3, lo + 0.76, -0.42], p('wood-planks', [1.3, 1.2, 1])); if (theirs !== 'barrel') for (let k = 0; k < 3; k++) turned(b, [away * 0.3 + r(-0.45, 0.45), lo + 0.76, r(-0.92, -0.55)], [[0.03, 0], [0.065, 0.05], [0.07, 0.065]], flat(k ? [0.75, 0.73, 0.66] : [0.12, 0.2, 0.5], { wet: 0.5 }), 10);
   b.tube([[0, hi, -1], [0, hi - 0.35, -1]], 0.008, black, 3); turned(b, [0, hi - 0.47, -1], [[0.17, 0], [0.06, 0.09], [0.03, 0.13]], p('metal-green', [1.6, 1.6, 1.5]), 12); ball(b, [0, hi - 0.47, -1], 0.055, flat([1, 0.8, 0.5], { glow: 0.9 }), 8);
-  if (i === FAMILY.bay && side === FAMILY.side) return;
+  if (i === FAMILY.bay && side === FAMILY.side) return true;
   const coat = [[0.42, 0.12, 0.09], [0.16, 0.24, 0.36], [0.5, 0.46, 0.38], [0.2, 0.32, 0.22], [0.46, 0.3, 0.1]][Math.floor(r(0, 5))] as unknown as V3, what = rng.next();
   if (what < 0.36) person(b, [sx, lo, -1.32], 180, { coat, arm: 0.8, bow: 0.18, bun: rng.next() < 0.6, apron: [0.6, 0.58, 0.5], tall: r(0.93, 1.02) }); else if (what < 0.62) person(b, [r(-0.6, 0.6), lo, -0.62], r(-35, 35), { coat, arm: r(0.2, 0.9), hair: rng.next() < 0.3 ? [0.4, 0.39, 0.37] : undefined, tall: r(0.92, 1.03) });
+  return what < 0.62;
 }
 
 /** where the catalogue's woks, boilers and steamers stand (look/catalogue/kitchen-line.ts): there this file draws no stove of its own */
 export const PROPS = { bayAt, bays: BAYS, face: FACE, level: LEVEL, foot: Y0, not: FAMILY } as const;
 
-export interface Kitchens { walls: THREE.BufferGeometry; rooms: THREE.BufferGeometry; /** at breakfast, and later all of them at the window */ family: readonly [THREE.BufferGeometry, THREE.BufferGeometry]; panes: Shape['panes']; cloth: Green; plants: Green; signs: (Omit<Print, 'url'> & { id: string })[]; steam: Steam[]; /** the lamps under the ceiling */ lamps: V3[] }
+export interface Kitchens { walls: THREE.BufferGeometry; rooms: THREE.BufferGeometry; /** at breakfast, and later all of them at the window */ family: readonly [THREE.BufferGeometry, THREE.BufferGeometry]; panes: Shape['panes']; cloth: Green; plants: Green; signs: (Omit<Print, 'url'> & { id: string })[]; steam: Steam[]; /** the lamps under the ceiling */ lamps: V3[]; /** the rooms with somebody in them, as `bay side` */ folk: ReadonlySet<string> }
 export function kitchens(): Kitchens {
-  const b = new Shape(), rooms = new Shape(), cloth = new Green(), plants = new Green(), rng = new Rng('kitchens'), r = (a: number, c: number): number => a + (c - a) * rng.next(), signs: { id: string; at: V3; wide: number; tall: number; turn: number }[] = [], steam: Steam[] = [], lamps: V3[] = [], theirs = new Map(kitchenRooms(PROPS).map((q) => [`${q.bay} ${q.side}`, q.kind]));
+  const b = new Shape(), rooms = new Shape(), cloth = new Green(), plants = new Green(), rng = new Rng('kitchens'), r = (a: number, c: number): number => a + (c - a) * rng.next(), signs: { id: string; at: V3; wide: number; tall: number; turn: number }[] = [], steam: Steam[] = [], lamps: V3[] = [], folk = new Set<string>(), theirs = new Map(kitchenRooms(PROPS).map((q) => [`${q.bay} ${q.side}`, q.kind]));
   const steel = p('metal-flaking', [1.6, 1.4, 1.3]), frame = p('metal-green', [2, 2, 1.9]), concrete = p('concrete-stained', [0.75, 0.72, 0.68], { grime: 1 });
   for (const side of [1, -1] as const) for (let i = 0; i < BAYS; i++) {
     const at = (s: Shape, draw: () => void): void => s.at([bayAt(i), Y0, side * FACE], side > 0 ? 180 : 0, draw), flatNo = Math.floor((i + (side > 0 ? 40 : 0)) / 2), paint = [p('plaster-teal', [0.95, 0.95, 0.95]), p('plaster-pink', [1.15, 1.1, 1.05]), p('plaster-mossy', [1.3, 1.22, 1.08]), p('tile-mosaic', [1.25, 1.2, 1.1]), p('concrete-cast', [0.95, 0.95, 0.95])][(flatNo * 7 + (flatNo % 3)) % 5], wall = { ...paint, grime: 0.9, wet: 0.15 };
@@ -91,7 +92,7 @@ export function kitchens(): Kitchens {
       b.tube([[-BAY / 2, LEVEL + 1.32, 0.05], [0, LEVEL + 1.27, 0.05], [BAY / 2, LEVEL + 1.32, 0.05]], 0.014, flat([0.015, 0.015, 0.016]), 4); b.tube([[-BAY / 2, LEVEL + 1.39, 0.04], [0, LEVEL + 1.35, 0.04], [BAY / 2, LEVEL + 1.39, 0.04]], 0.01, flat([0.02, 0.02, 0.02]), 4);
       if (rng.next() < 0.3) b.bill(Math.floor(r(0, 12)), [-BAY / 2 + 0.1, LEVEL - 0.3 + r(-0.3, 0.3), 0.01], 0.42);
     });
-    at(rooms, () => kitchen(rooms, i, side, rng, theirs.get(`${i} ${side}`)));
+    at(rooms, () => { if (kitchen(rooms, i, side, rng, theirs.get(`${i} ${side}`))) folk.add(`${i} ${side}`); });
     if (rng.next() < 0.42 && !(i === FAMILY.bay && side === FAMILY.side)) { const where: V3 = [bayAt(i) + r(-0.9, 0.9), Y0 + LEVEL - WIN.y, side * (FACE + 0.02)], draw = (): void => leafPot(plants, b, { seed: i * 9 + (side > 0 ? 400 : 0), size: 0.26, near: 0 }); plants.at(where, side > 0 ? 180 : 0, () => b.at(where, side > 0 ? 180 : 0, draw)); }
     if (i % 2 === (side > 0 ? 0 : 1) && awake(2, i, side)) steam.push({ at: [bayAt(i) + r(-0.6, 0.6), Y0 + LEVEL + 0.7, side * (FACE + 0.05)], high: 2.6, wide: 0.42, thick: r(0.35, 0.6) });
   }
@@ -110,7 +111,7 @@ export function kitchens(): Kitchens {
   // the family: first a child at its breakfast and its mother behind it, and the last time all three at the window
   const family = [0, 1].map((later) => { const s = new Shape(); s.at([bayAt(FAMILY.bay), Y0, FAMILY.side * FACE], FAMILY.side > 0 ? 180 : 0, () => { const lo = LEVEL - 1.38, red: V3 = [0.62, 0.09, 0.06], blue: V3 = [0.16, 0.28, 0.42], grey: V3 = [0.42, 0.4, 0.34];
     if (!later) { person(s, [0.25, lo + 0.22, -0.6], 0, { coat: red, tall: 0.72, arm: 0.55 }); person(s, [-0.7, lo, -1.5], 150, { coat: blue, arm: 0.7, bun: true }); } else { person(s, [0.1, lo + 0.3, -0.42], 0, { coat: red, tall: 0.72, arm: 1 }); person(s, [-0.42, lo, -0.62], 12, { coat: blue, bun: true }); person(s, [0.66, lo, -0.66], -14, { coat: grey, tall: 1.04 }); } }); return s.build(); }) as unknown as readonly [THREE.BufferGeometry, THREE.BufferGeometry];
-  return { walls: b.build(), rooms: rooms.build(), family, panes: b.panes, cloth, plants, signs, steam, lamps };
+  return { walls: b.build(), rooms: rooms.build(), family, panes: b.panes, cloth, plants, signs, steam, lamps, folk };
 }
 
 /** The light in the rooms level with the roof: each has its own lamp, and it's on or not */
