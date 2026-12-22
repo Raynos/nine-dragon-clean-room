@@ -10,7 +10,8 @@
 
 Order, whoever came first within each: whole (the whole city), strength, pages (films too), types (type checks and tests).
 Whoever has waited ten minutes goes before all but the whole city, by arrival. After every two others one of the types gets a turn,
-the smallest first, unless somebody has waited 25 minutes or the whole city waits. Beside the whole city none of them goes in,
+by turns the smallest and the checker's oldest (its name begins "the checker" or "tests: checker", 3 GB at most), unless
+somebody has waited 25 minutes or the whole city waits. Beside the whole city none of them goes in,
 except by the small door.
 Only the first in line may go in. When it has not fitted for 3 minutes, those behind it that fit may pass, until it has stood
 first for 15; then nobody passes any more and it goes in, at the latest when all others are out. Nobody ever passes the whole city.
@@ -138,6 +139,26 @@ def city_now(at):
     return now
 
 
+def checks(one): return of(one) == 'types' and one['gb'] <= 3 and re.match(r'(the |tests: )checker\b', one['what']) is not None
+
+
+def checker_next(at, some):
+    """was the last turn that got in somebody else's? In a file of its own: waiters of an older room.py share turns.txt"""
+    path, now = os.path.join(at, 'checker.txt'), [[o['pid'], o['born']] for o in some if o['state'] == 'in' and o.get('turn')]
+    try:
+        with open(path) as f: known, due = json.load(f)
+    except (OSError, ValueError): known, due = [], True
+    for o in sorted((o for o in some if o['state'] == 'in' and o.get('turn')), key=lambda o: o.get('since', 0)):
+        if [o['pid'], o['born']] not in known: due = not checks(o)
+    with open(path + '.new', 'w') as f: json.dump([now, due], f)
+    os.replace(path + '.new', path)
+    return due
+
+
+def back(at, one):
+    one.update(kind='types', came=one['began']); [one.pop(k, None) for k in ('turn', 'first', 'was', 'began', 'stuck')]; write(at, one)
+
+
 def turns(at, some, city):
     """After every two others one of the types gets a turn. It is written into its entry, so it holds for all who wait."""
     path = os.path.join(at, 'turns.txt')
@@ -152,10 +173,11 @@ def turns(at, some, city):
     os.replace(path + '.new', path)
     line = [o for o in some if o['state'] == 'waits']; has = next((o for o in line if o.get('turn')), None)
     whole = city or any(of(o) == 'whole' for o in some)
-    if has and whole:
-        has.update(kind='types', came=has['began']); [has.pop(k, None) for k in ('turn', 'first', 'was', 'stuck')]; write(at, has)
+    due = checker_next(at, some)
+    if has and whole: back(at, has)
+    elif has and due and not checks(has) and any(o['kind'] == 'types' and checks(o) for o in line): back(at, has); has, others = None, 2   # (given by an older room.py)
     if has or whole or others < 2 or any(time.time() - o['came'] > LONG for o in line if o['came'] > TURN): return
-    small = min((o for o in line if o['kind'] == 'types'), key=lambda o: (o['gb'], o['came']), default=None)
+    small = min((o for o in line if o['kind'] == 'types'), key=lambda o: (0, o['came'], 0) if due and checks(o) else (2 if checks(o) else 1, o['gb'], o['came']), default=None)
     if small: small.update(was='types', began=small['came'], kind='whole', came=TURN, turn=True, first='its turn, after two others'); write(at, small)
 
 

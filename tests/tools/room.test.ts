@@ -1,7 +1,7 @@
 // The line for heavy runs (tools/ship/room.py), with sleeping stand-ins in a line of their own: 20 GB in all, 6 used by
 // others, 4 always left over, so 10 to give away.
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
@@ -143,6 +143,29 @@ it('gives the smallest of the tests a turn after every two others', async () => 
   small.kill('SIGKILL'); strong.kill('SIGKILL');
   expect(await until(() => isIn().includes('large test'))).toBe(true);
 }, 110_000);
+
+it('gives every second of those turns to the checker, also when an older line gave it away', async () => {
+  const a = start('a', 'strength', 5); expect(await until(() => isIn().length === 1)).toBe(true);
+  const small = start('small test', 'types', 6); expect(await waits('small test')).toBe(true);
+  const checker = start('the checker, in a browser', 'types', 3); await wait(.5);
+  start('tests: checker-large', 'types', 6.5); expect(await waits('tests: checker-large')).toBe(true);
+  const b = start('b', 'strength', 4); expect(await until(() => isIn().length === 2)).toBe(true);
+  expect(await waits('its turn, after two others {2}the checker')).toBe(true);
+  const path = join(folder, `${checker.pid}.json`), its = JSON.parse(readFileSync(path, 'utf8')), other = join(folder, `${small.pid}.json`), one = JSON.parse(readFileSync(other, 'utf8'));
+  const { turn: _t, first: _f, was: _w, began, ...plain } = its;
+  writeFileSync(path, JSON.stringify({ ...plain, kind: 'types', came: began }));
+  writeFileSync(other, JSON.stringify({ ...one, was: 'types', began: one.came, kind: 'whole', came: 1e5, turn: true, first: 'its turn, after two others' }));
+  expect(await waits('its turn, after two others {2}the checker')).toBe(true);
+  expect(list()).not.toMatch(/its turn, after two others {2}small test/);
+  a.kill('SIGKILL'); expect(await until(() => isIn().length === 3)).toBe(true);
+  expect(isIn()[2]).toBe('the checker, in a browser');
+  const c = start('c', 'strength', 2); expect(await until(() => isIn().includes('c'))).toBe(true);
+  b.kill('SIGKILL'); expect(await waits('small test')).toBe(true);
+  const d = start('d', 'strength', 1); expect(await until(() => isIn().includes('d'))).toBe(true);
+  expect(await waits('its turn, after two others {2}small test')).toBe(true);           // the checker had the last one
+  for (const run of [c, d, checker]) run.kill('SIGKILL');
+  expect(await until(() => isIn().includes('small test'))).toBe(true);
+}, 150_000);
 
 it('gives no turn while somebody has waited very long', async () => {
   const soon = { ROOM_LONG: '3' };

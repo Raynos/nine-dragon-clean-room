@@ -15,8 +15,10 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 `python3 tools/ship/room.py list` shows who is in, who waits, and browsers running outside it.
 
 - **Order:** the whole city, then strength runs, pages and films, type checks and tests. Whoever has
-  waited 10 minutes goes by arrival, before all but the whole city. After every two other runs the
-  smallest waiting test gets a turn, unless somebody has waited 25 minutes.
+  waited 10 minutes goes by arrival, before all but the whole city. After every two other runs a
+  test gets a turn, by turns the smallest and the checker's oldest (3 GB at most; keep it under 4
+  minutes), unless somebody has waited 25 minutes. The checker's are known by their name: it begins
+  "the checker" or "tests: checker".
 - **Passing:** when the first in line has not fitted for 3 minutes, others that fit may go in, until
   it has stood first for 15. Nobody passes the whole city.
 - **Beside the whole city** no test goes in, except by the small door: 1.5 GB at most, two at a time.
