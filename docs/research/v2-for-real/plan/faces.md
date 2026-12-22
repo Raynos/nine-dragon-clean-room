@@ -46,9 +46,10 @@ free head did far better than an earlier quick try, which looked like a doll.
 | Three 2048 pictures,      |      17 MB / 17 MB |     17 MB / 17 MB  |
 | compressed [E]            |                    |                    |
 
-**Verdict: use the free base for Ren Tao.** It is close enough, lighter, and
-carries no contract. Keep Epic's as the reserve, above all for Zhen: no woman has
-been shaped on the free base this way yet.
+**Chosen by the owner on 22 December (row L16d): Ren Tao is made from the free
+base.** It is close enough, lighter, and carries no contract. Epic's stays in
+reserve, above all for Zhen: no woman has been shaped on the free base this way
+yet.
 
 **Neither has passed section 6.** Check 1 failed for both. The two eyes in the
 picture differ in length and our heads are symmetric, which explains two of the
@@ -139,7 +140,8 @@ A raw Epic export is 302,416 triangles and 64.5 MB, of which teeth and gums are
   section 3's list, then the game's own light (L1). Done: section 6's shots.
 - **F3. The same head, Epic base.** Three rounds done. Left: nothing, unless F4
   picks it.
-- **F4. Choose.** Needs: F2. Recommended: free. Done: section 6's checks. **Yes.**
+- **F4. Choose.** Done: the owner chose the free head for Ren Tao on 22 December.
+  Section 6's checks still have to pass, in F7 and L17.
 - **F5. Onto our bones.** Skin weights, shapes, three sizes. Needs: F4. Beside:
   F6. Done: today's run, cut and hang play with no tearing; blink, smile and
   speech read correctly; memory is within the table.
@@ -177,4 +179,4 @@ three-quarter, side, and a ten-second turn with a blink and speech.
 
 1. Epic's agreement: **accepted.**
 2. Epic-based files in the public repository: **never.** Only in the built game.
-3. **Is the free head good enough to go on with?** Recommended: yes.
+3. Is the free head good enough to go on with: **yes, for Ren Tao.**

@@ -1325,7 +1325,8 @@ Each chapter lists its own smaller risks, with their tests.
 > **FILL IN 3: the missions (W5).** [Missions][missions], checked against the M and K
 > tables, the twelve cutscenes, the talk limits and the tone rules.
 
-> **FILL IN 4: the head (L16d).** The winner, in [faces][faces].
+> **Filled in 4: the head (L16d).** The owner chose the free head for Ren Tao on
+> 22 December. Epic's stays in reserve, above all for Zhen. See [faces][faces].
 
 **Where the city and the missions still disagree.** The skeleton's owner should settle
 these in G2, and tell the writers which way each one went:
