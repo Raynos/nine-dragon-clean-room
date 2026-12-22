@@ -29,7 +29,7 @@ class Cleaver implements Mind {
 }
 
 export const kind: OwnKind = {
-  id: 'cleaver', family: 'gang', name: 'Cleaver', zh: '刀手', levels: [2, 15], outline: 'Bare arms and a long apron, a square blade hanging low from a heavy fist, head pushed forward.',
+  id: 'cleaver', family: 'gang', name: 'Cleaver', zh: '刀手', levels: [1, 15], outline: 'Bare arms and a long apron, a square blade hanging low from a heavy fist, head pushed forward.',
   asks: 'Backing off feeds him. Step to the side, and cut while his blade is stuck.',
   hp: 0.95, speed: 4.4, keep: 1.6, poise: 4, radius: 0.42, height: 1.74,
   attacks: [

@@ -56,7 +56,7 @@ class Shield implements Mind {
 }
 
 export const kind: OwnKind = {
-  id: 'shield', family: 'company', name: 'Shield', zh: '盾牌手', levels: [4, 20], outline: 'A slab as tall as his chest with a slot in it, helmet over the top, boots under it. Two of them make a wall.',
+  id: 'shield', family: 'company', name: 'Shield', zh: '盾牌手', levels: [3, 20], outline: 'A slab as tall as his chest with a slot in it, helmet over the top, boots under it. Two of them make a wall.',
   asks: 'Nothing goes through the front. Get behind him, land on him, cut as he leans out to poke, or turn his shove aside.',
   hp: 0.58, speed: 3, keep: 1.6, poise: 4, radius: 0.46, height: 1.78,
   attacks: [

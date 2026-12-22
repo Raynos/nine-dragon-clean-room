@@ -72,7 +72,7 @@ async function boot(): Promise<Record<string, unknown>> {
   if (line) return lineup();
   const cam = new SpringCamera(phys), framing = new Framing(cam, fight), input = new Input(canvas), hand = new Hand(), kit = new Kit(fight), bot = on('bot') ? new Bot(fight, undefined, seed, { ranged: on('bow'), hook: on('bow'), heavy: true }) : null;
   bot?.holds(cam); feel(fight, cam);
-  let time = 0, wait = 0, wave = 0;
+  let time = 0, wait = 0, wave = 0, fallen = 0;
   const call = () => {
     wave++;
     ids.forEach((id, i) => {
@@ -88,6 +88,9 @@ async function boot(): Promise<Record<string, unknown>> {
     time += M.tick; hand.now += M.tick; input.update(time); input.rangedMode = fight.fighter.drawn === 'ranged'; fight.thumb = input.device !== 'desktop';
     if (bot) { bot.think(); fight.tick(bot.hand, bot.look); } else fight.tick(film ? hand : input, cam);
     field.tend();
+    // he fell: up again in a moment, with a new lot of them
+    if (!fight.fighter.down) fallen = 0;
+    else if ((fallen += M.tick) > 2.5) { for (const f of fight.foes) field.leave(f); fight.revive({ ...spawn }); for (const l of field.lamps) l.lit = true; wait = 1; }
     if (fight.foes.some(up)) wait = 0; else if ((wait += M.tick) > (wave ? 2.2 : 0.3)) call();
   };
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 }, spent: number[] = [];
