@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:41:51.938498+00:00",
+  "updated": "2026-12-22T08:51:25.848020+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3047,10 +3047,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-time-platform-scatter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-signal"
+      ]
     },
     {
       "id": "ghost-station.broken-light-housing",
@@ -6881,10 +6884,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stratus-fins-spire-cladding",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings"
+      ]
     },
     {
       "id": "spire-foot.maintenance-catwalk",
@@ -17156,10 +17162,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-third-bell-paper-stock-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.notebook-display-shelves",
@@ -17693,10 +17702,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-twin-silt-marks-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.recessed-drainage-grate",
@@ -19923,10 +19935,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-tide-lotus-offering-bowl-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.shrine-plaque-and-pedestal-lamps",
@@ -20062,10 +20077,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-reeds-opera-folding-screen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.costume-storage-chest",
@@ -20078,10 +20096,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-house-wardrobe-chest-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop"
+      ]
     },
     {
       "id": "opera-shop.mask-display-shelving",
@@ -20965,10 +20986,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-cloud-swift-vane-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.carved-stone-parapet",
@@ -24436,10 +24460,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade"
+      ]
     },
     {
       "id": "ultra-windowkeepers-arcade.rainward-casement",
@@ -25720,10 +25747,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-amber-bellflower-chain",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-weather"
+      ]
     },
     {
       "id": "ultra-kiln-weather.cloud-tail",
@@ -26578,10 +26608,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upper-line-04-carriage-route-tablet-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage"
+      ]
     },
     {
       "id": "ultra-through-tower-carriage.ticket-pocket",
@@ -26791,10 +26824,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea"
+      ]
     },
     {
       "id": "ultra-mist-ridge-tea.willow-leaf-tasting-pair",
@@ -30248,6 +30284,227 @@
     }
   ],
   "packs": [
+    {
+      "name": "Upper Line 04 | Fired Carriage Route Tablet",
+      "desc": "Compact bilingual enamel wayfinding with actual raised station beading, mounted route line and aged screw heads. Preserves the original four fictional stops and exact shallow rear mount dimensions. Three validated LODs and genuine native comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upper-line-04-carriage-route-tablet-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-upper-line-04-carriage-route-tablet-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-2.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-3.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-4.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-5.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-6.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-7.webp",
+        "previews/ultra-upper-line-04-carriage-route-tablet-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Fern Cut 06 split-culm tea scoop",
+      "desc": "Original-fit tea display craft: actual hollow carved bamboo, returned pith edges and dark grain, eight dyed loops, and a low rosewood stand with two seated wing saddles. Genuine WebGL paired comparison with exact original Mist Ridge Tea near GLB. Three reproducible GLBs, no game placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-2.webp",
+        "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-3.webp",
+        "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-4.webp",
+        "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-5.webp",
+        "previews/ultra-pear-garden-fern-cut-split-culm-tea-scoop-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Eight Reeds • Black Lotus Opera Folding Screen",
+      "desc": "Three slightly folded redwood leaves with an original continuous painted mountain panorama, a separate reed-painted reverse, low open lattice and mounted hinge knuckles. Exact original envelope, three verified GLBs and four genuine native proof views.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eight-reeds-opera-folding-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eight-reeds-opera-folding-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eight-reeds-opera-folding-screen-v2-2.webp",
+        "previews/ultra-eight-reeds-opera-folding-screen-v2-3.webp",
+        "previews/ultra-eight-reeds-opera-folding-screen-v2-4.webp",
+        "previews/ultra-eight-reeds-opera-folding-screen-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Temple Street • Kiln Amber bellflower chain",
+      "desc": "Original-fit hanging eave ornament with three hollow six-lobed terracotta cups, separate forged bronze suspension bridles and open links, and a small amber terminal drop. Three verified LODs, editable source and six labeled native captures. No facade or physics included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-amber-bellflower-chain",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kiln-amber-bellflower-chain-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-amber-bellflower-chain-2.webp",
+        "previews/ultra-kiln-amber-bellflower-chain-3.webp",
+        "previews/ultra-kiln-amber-bellflower-chain-4.webp",
+        "previews/ultra-kiln-amber-bellflower-chain-5.webp",
+        "previews/ultra-kiln-amber-bellflower-chain-6.webp"
+      ]
+    },
+    {
+      "name": "Fallow Time Platform Scatter · Ghost Station",
+      "desc": "Trackside Ghost Station scatter: twenty-three independently grounded ballast pieces, torn platform ash boards, glazed enamel fragments and worn ceramic spacers with physical interiors. Preserves the exact original scene pivot and inherited contact zones. Three verified tiers, editable source and real native proofs. Static decorative art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fallow-time-platform-scatter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fallow-time-platform-scatter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fallow-time-platform-scatter-v2-2.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-3.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-4.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-5.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-6.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-7.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-8.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-9.webp",
+        "previews/ultra-fallow-time-platform-scatter-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Twin Silt Marks • Pump Cathedral civic covers",
+      "desc": "Original-fit Pump Cathedral pair of sealed round and square cast covers, genuine raised treads, blind grips and embossed-look maker marks. Three verified LODs and matched exact source-replay comparisons alongside the civic channel and hatch.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pump-cathedral-twin-silt-marks-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pump-cathedral-twin-silt-marks-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pump-cathedral-twin-silt-marks-v2-2.webp",
+        "previews/ultra-pump-cathedral-twin-silt-marks-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Silk Tide | Lotus Offering Bowl",
+      "desc": "An eight-fluted jade ceramic bowl and carved pedestal, with three folded lotus offerings on a separate reflective water surface. Actual concave bowl, exact original envelope, three validated geometric LODs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silk-tide-lotus-offering-bowl-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-silk-tide-lotus-offering-bowl-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-2.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-3.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-4.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-5.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-6.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-7.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-8.webp",
+        "previews/ultra-silk-tide-lotus-offering-bowl-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Vermilion Fan 14 cast arch grille",
+      "desc": "Exact-fit P0 arched window grille with eleven independent forged rays, decorative open red enamel and four wall flanges. Newly sculpted true openwork metalwork with a seated brass/red medallion. Six genuine WebGL images, including two matches against exact archived Windowkeepers’ Arcade original near. Three independently verified rigid LODs. No gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-2.webp",
+        "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-3.webp",
+        "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-4.webp",
+        "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-5.webp",
+        "previews/ultra-eighteen-steps-vermilion-fan-lotus-grille-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Third Bell • Eighteen Steps Paper Stock Rack",
+      "desc": "Open timber pick rack with a framed cast sign, original printed paper wraps, separately tied rolls, cut ply and nine real paper tube cores. Exact original floor fit with three verified GLB tiers, editable source and native matched archival proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-third-bell-paper-stock-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-third-bell-paper-stock-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-third-bell-paper-stock-rack-v2-2.webp",
+        "previews/ultra-third-bell-paper-stock-rack-v2-3.webp",
+        "previews/ultra-third-bell-paper-stock-rack-v2-4.webp",
+        "previews/ultra-third-bell-paper-stock-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Spire Foot • Stratus Fins No. 19 cladding",
+      "desc": "Seven continuously tapered folded metal blades, genuine sightlines between them, three rear channels and four countersunk pads at the original placement. Three verified LODs, editable source and six native views, no context masonry or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stratus-fins-spire-cladding",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-stratus-fins-spire-cladding-1.webp",
+      "morePreviews": [
+        "previews/ultra-stratus-fins-spire-cladding-2.webp",
+        "previews/ultra-stratus-fins-spire-cladding-3.webp",
+        "previews/ultra-stratus-fins-spire-cladding-4.webp",
+        "previews/ultra-stratus-fins-spire-cladding-5.webp",
+        "previews/ultra-stratus-fins-spire-cladding-6.webp"
+      ]
+    },
+    {
+      "name": "Peony House Wardrobe Chest · Black Lotus",
+      "desc": "Black Lotus opera wardrobe chest in oxblood lacquer and walnut with raised shell peonies, physically open brass pull and two fitted pinned hinges. Three editable metric LODs retain the historic seat and mounting footprint, with native matched original and dressing-room evidence. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peony-house-wardrobe-chest-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-peony-house-wardrobe-chest-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-peony-house-wardrobe-chest-v2-2.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-3.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-4.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-5.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-6.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-7.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-8.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-9.webp",
+        "previews/ultra-peony-house-wardrobe-chest-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Cloud Swift • Spire Foot summit vane",
+      "desc": "Original-fit Spire Foot summit vane with a sculpted verdigris swift, four open cardinal flowers, carved granite and gilt collars. Three verified LODs and matched original source-replay comparisons between the summit lectern and observation bench.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-cloud-swift-vane-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-foot-cloud-swift-vane-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-foot-cloud-swift-vane-v2-2.webp",
+        "previews/ultra-spire-foot-cloud-swift-vane-v2-3.webp"
+      ]
+    },
     {
       "name": "Willow Hour | Clinic Queue Fixture",
       "desc": "Wall-mounted Morning Willow clock, modeled brass bezel and independently shaped hands, with a truly recessed ticket slot and separate legible queue stub. Three verified LODs; static art only.",
