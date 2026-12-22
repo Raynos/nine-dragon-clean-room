@@ -1,0 +1,70 @@
+{
+  "exactTarget": "ultra-rainfilm-materials.rainfilm-concrete",
+  "previousSources": {
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-editable-source.zip": {
+      "gitBlob": "a365975d91e77251b2c3ebce50e18c9ec7d7a354",
+      "commit": "5b0db46f957f0df437cfe2b4d53fd71ef3091c5b"
+    },
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-pbr-maps.zip": {
+      "gitBlob": "ea3f6e7fb76bdb1392a73e28e9f7a977026ca62d",
+      "commit": "5b0db46f957f0df437cfe2b4d53fd71ef3091c5b"
+    }
+  },
+  "actualGLBCount": 0,
+  "runtimeFXCount": 0,
+  "materialTargetCount": 1,
+  "verifiedDeterministicMapRebake": true,
+  "optionalBakerOnlyHeight": true,
+  "proof": {
+    "size": 1024,
+    "repeatMeters": [
+      1.1,
+      1.1
+    ],
+    "seed": 814195,
+    "wetAreaAtHalf": 0.2804584503173828,
+    "medianWetRoughness": 0.2963804214214608,
+    "medianDryRoughness": 0.8042704998546806,
+    "heightRangeM": [
+      -0.0012257826952938584,
+      0.0008435774636967036
+    ],
+    "boundaryHeightJumpP99m": [
+      3.762117253150386e-05,
+      3.3918913794358184e-05
+    ],
+    "images": [
+      {
+        "path": "rainfilm-basecolor.png",
+        "sha256": "0ea13017e31d13df45d1c32850192f1bb97ffd37c873687a68b85f9af1ce784a",
+        "bytes": 748508
+      },
+      {
+        "path": "rainfilm-normal-gl.png",
+        "sha256": "f3dea45d4fe6bd603bcd8e2b86c31eaf7136c43ae3ee545cb1c14165fc8c6100",
+        "bytes": 1182836
+      },
+      {
+        "path": "rainfilm-orm.png",
+        "sha256": "2d16d1223a3902e34d24fc44c3d8ae8203f2ab4880776a4d0332ddd2d64878b6",
+        "bytes": 605211
+      },
+      {
+        "path": "rainfilm-clearcoat.png",
+        "sha256": "b91e81d8efd7d8b200f9e0074f4d8d8f8631fe2886f491395f8e8704d9ce1cbf",
+        "bytes": 433369
+      },
+      {
+        "path": "rainfilm-height-16.png",
+        "sha256": "7218a85ce5ceab5146329a1bd7b1202e92819635027274e51aae7333013757ad",
+        "bytes": 1706743
+      }
+    ]
+  },
+  "channels": {
+    "baseColor": "sRGB",
+    "normal": "OpenGL +Y linear",
+    "ORM": "linear R AO/G roughness/B metallic",
+    "clearcoat": "linear R strength/G coat roughness"
+  }
+}

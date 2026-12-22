@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:21:01.437324+00:00",
+  "updated": "2026-12-22T10:26:39.790850+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5261,10 +5261,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-windsteps-rooftop-launch-deck-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop"
+      ]
     },
     {
       "id": "kite-village.craft-pattern-cabinet",
@@ -16471,10 +16474,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/thrush-hood-riveted-crown",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.decorative-curved-extractor-duct",
@@ -16742,10 +16748,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-rain-twin-hood-rooftop-exhaust",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2"
+      ]
     },
     {
       "id": "roof-services-v2.decorative-pipe-rack",
@@ -19013,10 +19022,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-echoes-padded-instrument-rack-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.padded-brocade-carrying-cases",
@@ -19031,10 +19043,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-minor-rain-brocade-cases-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.score-stand-and-books",
@@ -20093,10 +20108,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-twin-vesper-shrine-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.merchant-lantern-stand",
@@ -28135,10 +28153,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Original material bundle, not modeled geometry",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-foundry-rainfilm-concrete-material-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials"
+      ]
     },
     {
       "id": "ultra-rainfilm-materials.salt-painted-corrugation",
@@ -30650,6 +30671,136 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Works • Copper Rain No. 21 double-hood exhaust cowl",
+      "desc": "Legacy P1 exact-fit rooftop exhaust scenery. Two folded weathered copper wings, twin recessed working-shape louver banks with true openings on three modeled LODs, inset baffle and forged support base. Independent editable source, labeled actual native roof placement and archive recipe rebuild comparison. Standalone inert art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-rain-twin-hood-rooftop-exhaust",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-2.webp",
+        "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-3.webp",
+        "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-4.webp",
+        "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-5.webp",
+        "previews/ultra-copper-rain-twin-hood-rooftop-exhaust-6.webp"
+      ]
+    },
+    {
+      "name": "Five Echoes • Sparrow Town Instrument Rack",
+      "desc": "Closed foot joinery, real felt-lined open neck forks, five padded base positions, sculpted fretwork and a carved wood-and-brass crown. Exact archived mount and envelope, three compact native-verified tiers and editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-five-echoes-padded-instrument-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-five-echoes-padded-instrument-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-five-echoes-padded-instrument-rack-v2-2.webp",
+        "previews/ultra-five-echoes-padded-instrument-rack-v2-3.webp",
+        "previews/ultra-five-echoes-padded-instrument-rack-v2-4.webp",
+        "previews/ultra-five-echoes-padded-instrument-rack-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Foundry Rainfilm concrete material",
+      "desc": "A 1.10 m repeating concrete material with restrained wet pockets and selective clearcoat. Four deterministic runtime maps plus height reproducible from editable source. Actual clearcoat and normal isolation controls over nine floor repeats. Separate material-only target, no GLBs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-foundry-rainfilm-concrete-material-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 1,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainworks-foundry-rainfilm-concrete-material-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-foundry-rainfilm-concrete-material-v2-2.webp",
+        "previews/ultra-rainworks-foundry-rainfilm-concrete-material-v2-3.webp",
+        "previews/ultra-rainworks-foundry-rainfilm-concrete-material-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Twin Vesper • Lotus Shrine threshold",
+      "desc": "P1 wide shrine plaque and twin lantern towers, with salt-air carved stone, violet tile, original bilingual lettering and real open center. Exact archived BL09 fit in three verified native LODs, paired same-view archive comparison and context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-twin-vesper-shrine-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/black-lotus-lanterns-twin-vesper-shrine-v2-1.webp",
+      "morePreviews": [
+        "previews/black-lotus-lanterns-twin-vesper-shrine-v2-2.webp",
+        "previews/black-lotus-lanterns-twin-vesper-shrine-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Windsteps No. 31 rooftop launch deck",
+      "desc": "Exact-frame remaster of the installed Kite Village rooftop launch deck: 13 individual larch planks with real open seams, four original roof contact shoes, raised wind-rose inlay, blue steel edging, old brass numberplate and open carry handle. True matched WebGL from the untouched archived donor and all detail tiers, editable and validated. The roof scenario is proof staging, not gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-windsteps-rooftop-launch-deck-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-2.webp",
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-3.webp",
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-4.webp",
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-5.webp",
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-6.webp",
+        "previews/ultra-kite-village-windsteps-rooftop-launch-deck-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Thrush Crown 02 | Furnace Ward Riveted Hood",
+      "desc": "Torchblue riveted shell, four registered cast floor supports, visible inner canopy and a modeled blind lip. Three verified GLB tiers and exact same-camera archived FW02 proof. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/thrush-hood-riveted-crown",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/thrush-hood-riveted-crown-1.webp",
+      "morePreviews": [
+        "previews/thrush-hood-riveted-crown-2.webp",
+        "previews/thrush-hood-riveted-crown-3.webp",
+        "previews/thrush-hood-riveted-crown-4.webp",
+        "previews/thrush-hood-riveted-crown-5.webp",
+        "previews/thrush-hood-riveted-crown-6.webp",
+        "previews/thrush-hood-riveted-crown-7.webp",
+        "previews/thrush-hood-riveted-crown-8.webp",
+        "previews/thrush-hood-riveted-crown-9.webp"
+      ]
+    },
+    {
+      "name": "Minor Rain • Sparrow Town Instrument Cases",
+      "desc": "Two curving padded red and blue brocade travel cases, with bound seams, fixed handles, riveted hardware and individually printed maker plaques. Original archive envelope and placement; three efficient native-verified tiers and editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-minor-rain-brocade-cases-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-minor-rain-brocade-cases-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-minor-rain-brocade-cases-v2-2.webp",
+        "previews/ultra-minor-rain-brocade-cases-v2-3.webp",
+        "previews/ultra-minor-rain-brocade-cases-v2-4.webp",
+        "previews/ultra-minor-rain-brocade-cases-v2-5.webp"
+      ]
+    },
     {
       "name": "Emberbloom • Black Lotus shrine pedestal",
       "desc": "P1 curved-petal shrine pedestal in carved dark basalt, green fluted glaze and real independent warm paper shells. Three native-verified tiers keep the exact archived BL03 fit. Same-view shipped LOD1 comparison beside exact lantern and offering bowl props.",
