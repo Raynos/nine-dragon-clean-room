@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:18:51.628422+00:00",
+  "updated": "2026-12-22T14:22:34.173732+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2677,11 +2677,12 @@
       "status": "prototype",
       "type": "static/modular",
       "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-spring-mulberry-wreath-v2",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-quiet-spring-mulberry-wreath-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-spring-mulberry-wreath-v2"
       ]
     },
     {
@@ -11510,10 +11511,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "rigged character",
-      "scope": "Distinct public CC0 character base adaptation; original fitted outfit and accessories; 53-joint skin and idle/walk/run independently sampled. One legitimate rig GLB per character, single LOD exception; not game integrated.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-morning-reed-clinic-lin-su-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs"
+      ]
     },
     {
       "id": "people-wardrobe.adult-repair-worker-rig",
@@ -31572,9 +31576,169 @@
       "preview": "previews/hanging-wall-iron-fin37-lift-bracket-v2-1.webp",
       "scope": "New catalogue row for exact archived ND_Lift_Steel_Beam_Bracket, separate from Cloud Persimmon balcony bracket and River Heron pipe cleat. Decorative, not structural guidance. Standalone art, native proof and three runtime tiers; no gameplay integration.",
       "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "pear-garden.orchard-dovecote",
+      "name": "Jade Wren 07 orchard dovecote",
+      "pack": "Pear Garden Orchard",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Pear Garden"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-wren-07-pear-garden-orchard-dovecote-v1",
+      "preview": "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-1.webp",
+      "scope": "Original first standalone nesting shelter; distinct from trellis, planting wall, basket, cabinet and stepping stones in the earlier orchard kit. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "taiping-ward.bamboo-bead-door-curtain",
+      "name": "Indigo Weir 08 bamboo-bead doorway curtain",
+      "pack": "Taiping Ward",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Taiping Ward"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-indigo-weir-08-bead-curtain-original",
+      "preview": "previews/taiping-indigo-weir-08-bead-curtain-original-1.webp",
+      "scope": "Original first standalone bamboo-bead door screen, separately authored from textile canopy and drapery. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
+    },
+    {
+      "id": "bookshop.wire-paper-waste-basket",
+      "name": "Foldback Paper Return wire basket",
+      "pack": "Old Street Books",
+      "category": "Shop furnishing",
+      "districts": [
+        "Eighteen Steps"
+      ],
+      "priority": "P2",
+      "status": "prototype",
+      "type": "static/modular",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-books-foldback-wire-paper-return-v2",
+      "preview": "previews/ultra-old-street-books-foldback-wire-paper-return-v2-1.webp",
+      "scope": "New catalogue row for exact named Old Street Books basket source fragment, first packaged standalone. Original geometry was embedded in the shop clutter module, not a historical independent GLB. Standalone art, native proof and three runtime tiers; no gameplay integration.",
+      "acceptance": "Exact distinct asset; editable source, three native geometry tiers, real labeled captures, installation and provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Foldback Paper Return · Old Street Books",
+      "desc": "First standalone of the explicitly authored Old Street Books basket excerpt, not a previously tracked row. Forged wire and jade/bronze cage, an open mouth and six separately shaped original printed paper returns. Exact source-replayed basket measures and same-camera local scene proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-books-foldback-wire-paper-return-v2",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-old-street-books-foldback-wire-paper-return-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-2.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-3.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-4.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-5.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-6.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-7.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-8.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-9.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-10.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-11.webp",
+        "previews/ultra-old-street-books-foldback-wire-paper-return-v2-12.webp"
+      ]
+    },
+    {
+      "name": "Coffin Row • Quiet Spring paper wreath V3",
+      "desc": "Existing-target V3, not a new model target. Same intact wreath envelope, physically open willow center and original paper-flower composition with reauthored folds, paper fiber and reduced geometry at three scales. Near 83,766→31,790; native paired V2 archive and V3, with 81 clear center tests and 60 solid rim controls per tier. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-row-quiet-spring-mulberry-wreath-v3",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-2.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-3.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-4.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-5.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-6.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-7.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-8.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-9.webp",
+        "previews/ultra-coffin-row-quiet-spring-mulberry-wreath-v3-10.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Indigo Weir No. 08",
+      "desc": "First separate full-height bamboo bead doorway curtain. Twenty-seven hanging strands, individual bamboo beads in near/mid tiers, anchored timber rail and a four-color stepped river motif. Native WebGL2 within an authored Taiping doorway, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-indigo-weir-08-bead-curtain-original",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/taiping-indigo-weir-08-bead-curtain-original-1.webp",
+      "morePreviews": [
+        "previews/taiping-indigo-weir-08-bead-curtain-original-2.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-3.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-4.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-5.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-6.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-7.webp",
+        "previews/taiping-indigo-weir-08-bead-curtain-original-8.webp"
+      ]
+    },
+    {
+      "name": "Pear Garden • Jade Wren No. 07 dovecote",
+      "desc": "First standalone garden roost. Eight real carved openings and individual blind chambers under a jade ceramic octagonal roof, a carved wood column, perches and low granite footing. Matched original native stage contains authentic archived pear-garden furniture; no game map or animal systems are included.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/jade-wren-07-pear-garden-orchard-dovecote-v1",
+      "status": "Newly tracked separate standalone target",
+      "metricMode": "addition",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-1.webp",
+      "morePreviews": [
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-2.webp",
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-3.webp",
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-4.webp",
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-5.webp",
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-6.webp",
+        "previews/jade-wren-07-pear-garden-orchard-dovecote-v1-7.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Morning Reed clinic worker Lin Su",
+      "desc": "Standalone exact P1 Taiping clinic worker whose archived identity, underlying body meshes and idle/walk/run tracks remain unchanged. Redrafted twill tunic with curved bound saddle, real lined supply pockets, inserted tools, and a new bilingual staff badge. 31→20 authored draw primitives; peak sampled skin-contact triangle pairs 353→80. One editable presentation rig, actual WebGL proof, not integrated or collision-free.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-morning-reed-clinic-lin-su-v2",
+      "status": "Art revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 1,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-2.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-3.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-4.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-5.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-6.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-7.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-8.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-9.webp",
+        "previews/ultra-taiping-morning-reed-clinic-lin-su-v2-10.webp"
+      ]
+    },
     {
       "name": "Iron Fin 37 • Hanging Wall lift fascia bracket",
       "desc": "A distinct archived Hanging Wall visual lift fascia bracket, with layered cast plate, open olive fan ribs and oxide/brass finish. Exact original source envelope with same-slot native comparison, three verified LODs. Decorative art only.",
