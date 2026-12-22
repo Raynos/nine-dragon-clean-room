@@ -288,3 +288,5 @@ document. Planning is still open: more will be added before the plan is locked.
 - **Story:** after the Codex Astra review the lead fixes what it finds and locks the story.
   The owner's rulings, the three endings, Kang's death and "What may not change" stay. A note
   lists what changed.
+- **Large open-weight models** (voices, music, effects) run on the owner's second Mac, and the
+  results are copied here. They are not downloaded again.
