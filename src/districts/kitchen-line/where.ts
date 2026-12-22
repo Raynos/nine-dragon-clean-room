@@ -22,3 +22,5 @@ export const ROOFS = [[-168.8, -8.2, 0, 101], [-157.4, -8.4, 0, 108], [-168.4, 7
 export const at = (s: Stand, a: number, out: number, up = 0): V3 => { const t = s.turn * RAD; return [s.x + Math.cos(t) * a + Math.sin(t) * out, FOOT + up, s.z - Math.sin(t) * a + Math.cos(t) * out]; };
 /** the three low stools before a stall, the i-th of them all */
 export const stoolsOf = (s: Stand, i: number): V3[] => [-0.95, 0, 0.95].map((a) => at(s, a + (i % 3) * 0.12, 1.55 + (i * 7 % 3) * 0.12));
+/** the two shop fronts of the northern end, before the long house there: the middle of each one's back, and which way it looks (degrees) */
+export const NORTH = [{ name: 'hairdresser-front', x: -155.74, z: -42.68, turn: 34.3 }, { name: 'repair-front', x: -152.55, z: -44.86, turn: 34.3 }] as const;

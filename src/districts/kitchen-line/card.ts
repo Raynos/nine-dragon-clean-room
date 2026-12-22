@@ -34,7 +34,7 @@ export const card: Card = {
     { at: { x: -142.6, y: FOOT, z: -51.2 }, facing: 2.74, wide: 9, high: 5, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 4, high: 4, to: 'coffin-row' }, { at: { x: -183.4, y: FOOT, z: 18 }, facing: -0.39, wide: 8, high: 5, to: 'kitchen-line-arm' },
   ],
   spots: {
-    start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
+    start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), /** where he gets up after he was beaten: by the ticket office */ rise: spot(-190.6, -3.9, 1.3), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
     /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-146, -40, -1.1), 'from the tables': spot(-190.4, 35, 2.8),
     food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** in the yard, between the stalls' backs and the cooks' houses */ camp: spot(-175.2, -27.5, 1.1), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
     view: spot(-158.5, -26, 2.1), /** the kitchens on the roofs, under the rails, and the lift for bowls */ roof: roof(-165.4, -9, 0), lift: roof(-165.6, -7, 0),

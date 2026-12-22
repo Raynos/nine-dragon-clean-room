@@ -1,5 +1,6 @@
 // What Kitchen Line looks like: the street kit's fronts on the city's own blocks (plan.ts), the homes over the gate, a cooks' yard where the walk is
 // widest, tables round the railway's pier, and the kitchens' own stoves, woks and boilers from the art catalogue.
+import { openFronts } from '../../look/catalogue/fronts';
 import { openKitchen } from '../../look/catalogue/kitchen-line';
 import { openKitchenStreet, type KitchenStreetName } from '../../look/catalogue/kitchen-street';
 import type { Block } from '../../look/kit/block';
@@ -15,7 +16,8 @@ import { station, stationSolids, stationThings } from './station';
 import { Stood } from './stood';
 import { Passing } from './train';
 import { PLAN, TOPS } from './plan';
-import { at, PIER, ROOFS, STANDS, stoolsOf, TABLES } from './where';
+import { at, NORTH, PIER, ROOFS, STANDS, stoolsOf, TABLES } from './where';
+import { zone } from './zone';
 
 const RAD = Math.PI / 180;
 
@@ -59,13 +61,15 @@ function also(b: Block): void {
   for (const [i, [a, c]] of ([[[-173.2, 256.4, 8], [-185.9, 257, 7]], [[-173.2, 257.2, 14], [-185.9, 256.4, 15]], [[-173, 256.6, -5.8], [-185.9, 256.2, -8]]] as const).entries()) b.draw('lanterns', [...a], 0, { seed: 20 + i, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]], open: true });
   for (const [i, [a, c]] of ([[[-173.2, 261, 6], [-185.9, 261.5, 6]], [[-173.2, 264.5, 11], [-185.9, 264, 12]], [[-172, 261.3, 4.4], [-170, 261, -5.8]], [[-190, 262, 4.4], [-190, 262.4, -5.8]], [[-193, 266, 4.4], [-193, 265.6, -5.8]]] as const).entries()) b.draw('line', [...a], 0, { seed: 40 + i, to: [c[0] - a[0], c[1] - a[1], c[2] - a[2]] });
   // round the legs of the high trestle: whoever waits there for the evening's first bowl
-  for (const [x, z, turn] of [[-150.6, -45.2, 62], [-139.6, -44.8, 200]] as const) b.draw('lampPost', [x, FOOT, z], turn, { seed: 6, open: true });
+  for (const [x, z, turn] of [[-149.4, -47.4, 62], [-139.6, -44.8, 200]] as const) b.draw('lampPost', [x, FOOT, z], turn, { seed: 6, open: true });
   for (const [name, x, z, turn, seed] of [['cart', -156.2, -46.6, 90, 14], ['crates', -153.2, -50, 20, 15], ['pot', -153.4, -48, 0, 16], ['gas', -158.6, -47.2, 0, 17], ['basket', -160.4, -43.6, 0, 18], ['carton', -159.4, -42.4, 30, 19]] as const) b.draw(name, [x, FOOT, z], turn, { seed });
   b.draw('lanterns', [-156, 256, -47.6], 0, { seed: 31, to: [-3, -0.4, 17], open: true });
   // light that reaches the ground: before the shops, in the gate, and in the lane under the rails
   for (const [x, y, z, power] of [[-157, 2.7, -20.2, 34], [-175, 2.7, 8, 34], [-175, 2.7, 13.6, 34], [-184.2, 2.7, 8, 30], [-184.2, 2.7, 13.6, 30], [-184.2, 2.7, -12, 30], [-168.6, 4.4, -14.6, 44], [-169.8, 4.4, -9.4, 44], [-174, 3.4, -3, 34], [-180, 3.4, -1.6, 34], [-162.4, 3.2, -27.4, 34], [-157, 3.2, -31.4, 34], [-152.6, 3.4, -41.6, 38], [-158, 3.2, -40, 34]] as const) b.walls.lamp({ at: [x, FOOT + y, z], colour: [1, 0.7, 0.4], power, reach: 11, kind: 'lamp' });
   // the last of the sky on the tall blocks' sides, which would else stand there black
   for (const [x, y, z] of [[-168.6, 261, 23], [-190.5, 262, 24], [-190.5, 278, 24], [-179, 268, 14], [-171, 262, -30], [-164, 266, -26], [-179, 264, -13], [-160, 264, 1], [-190, 263, 0], [-156, 262, -28]] as const) b.walls.lamp({ at: [x, y, z], colour: [0.86, 0.66, 0.72], power: 85, reach: 24, kind: 'lamp' });
+  // (the two shop fronts glow by themselves, but throw no light on the street)
+  for (const f of NORTH) b.walls.lamp({ at: [f.x + Math.sin(f.turn * RAD) * 1.5, FOOT + 2.6, f.z + Math.cos(f.turn * RAD) * 1.5], colour: f.name === 'repair-front' ? [1, 0.72, 0.42] : [1, 0.62, 0.7], power: 34, reach: 10, kind: 'lamp' });
   // the cooks
   for (const [i, s] of STANDS.entries()) {
     const seed = 60 + i * 7; b.draw('stall', at(s, 0, 0), s.turn, { seed, wide: s.wide, bare: true, out: 1.05 }); b.draw('awning', at(s, 0, -0.25, 2.9), s.turn, { seed, wide: s.wide + 0.7, reach: 2.3 });
@@ -80,10 +84,10 @@ export async function load({ phone }: Asked): Promise<Looks> {
   const { look, things, solids, lamps } = streetLook(PLAN, also), all = [...things], floor = new Paving(), stood = new Stood();
   look.wet = floor.shape; floor.strip(PLAN.way.map((p) => [p.at[0], p.at[2]] as const), 4.4, 4.4, FOOT);
   for (const [x0, z0, x1, z1] of [[-186, -6, -161.5, 4.6], [-187.7, 4.6, -171.4, 23], [-196, -6, -186, 4.6], [-187.7, -18, -172.4, -6], [-161.5, -6, -150, 4.6], [-164, -20.5, -152.5, -16.3]] as const) floor.flat(x0, z0, x1, z1, FOOT);
-  floor.quad([[-164, -30], [-150, -36], [-146, -56], [-166, -56]], FOOT);
+  floor.quad([[-164, -30], [-150, -36], [-146, -56], [-166, -56]], FOOT); floor.quad([[-150.4, -32.2], [-143.2, -37.2], [-138.5, -46], [-150, -46]], FOOT);
   floor.quad([[-184.4, -15.4], [-166.4, -17.6], [-153.6, -36.4], [-175.6, -41.5]], FOOT);
   if (typeof document !== 'undefined') {
-    const [props, street] = await Promise.all([openKitchen(), openKitchenStreet()]); all.push(...await stationThings()); const cell = (y: number, z: number): string => (y > 260 ? 'roof' : z < -18 ? 'yard' : 'square'), stand = (name: KitchenStreetName, x: number, y: number, z: number, turn: number, paint?: string): void => stood.put(cell(y, z), street, name, [x, y, z], turn, paint ? { paint } : {});
+    const [props, street, fronts] = await Promise.all([openKitchen(), openKitchenStreet(), openFronts()]); for (const f of NORTH) stood.put('north', fronts, f.name, [f.x, FOOT, f.z], f.turn); all.push(...await stationThings()); const cell = (y: number, z: number): string => (y > 260 ? 'roof' : z < -18 ? 'yard' : 'square'), stand = (name: KitchenStreetName, x: number, y: number, z: number, turn: number, paint?: string): void => stood.put(cell(y, z), street, name, [x, y, z], turn, paint ? { paint } : {});
     for (const s of STANDS) s.cooks.forEach((name, i) => { const n = s.cooks.length, deep = name === 'noodle-stove' ? 0.22 : 0.5, [x, y, z] = at(s, (i - (n - 1) / 2) * (s.wide / n), deep, 0.76); stand(name, x, y, z, s.turn); });
     // behind each cook what he needs, and before him low stools
     for (const [i, s] of STANDS.entries()) { const back = i < 4 ? -1.7 : 0; if (back) { const name = (['prep-counter', 'steamer-shelf', 'warm-cabinet', 'steel-sink'] as const)[i]!, [x, y, z] = at(s, -0.5, back - 0.6); stand(name, x, y, z, s.turn); const [u, v, w] = at(s, 1, back - 0.4); stand(i % 2 ? 'pot-trolley' : 'grocer-rack', u, v, w, s.turn - 8); } for (const [q, a] of [-0.95, 0, 0.95].entries()) { const [x, y, z] = stoolsOf(s, i)[q]!; stand('low-stool', x, y, z, i * 40 + a * 50, (['own', 'blue', 'green'] as const)[(i + Math.round(a)) % 3 || 0]); } }
@@ -100,9 +104,10 @@ export async function load({ phone }: Asked): Promise<Looks> {
   for (const s of STANDS.slice(0, 4)) { const [x, , z] = at(s, 0.2, -2.1), h = s.turn * RAD / 2; stalls.push({ x, y: FOOT + 0.6, z, hx: 1.4, hy: 0.6, hz: 0.38, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }); }
   for (const [x, z] of TABLES) stalls.push({ x, y: FOOT + 0.4, z, hx: 0.36, hy: 0.4, hz: 0.36, rot: { x: 0, y: 0, z: 0, w: 1 }, tone: 'wall' as const });
   // and the cooks' houses, which the city doesn't have
-  const houses = PLAN.fronts.filter((f) => f.id.startsWith('cooks')).map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz), h = Math.atan2(-dz, dx) / 2, o = [dz / l, -dx / l] as const; return { x: (f.left[0] + f.right[0]) / 2 + o[0] * 1, y: (FOOT + f.top) / 2, z: (f.left[1] + f.right[1]) / 2 + o[1] * 1, hx: l / 2, hy: (f.top - FOOT) / 2, hz: 1, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
+  const houses = PLAN.fronts.filter((f) => /^(cooks|north)/.test(f.id)).map((f) => { const dx = f.right[0] - f.left[0], dz = f.right[1] - f.left[1], l = Math.hypot(dx, dz), h = Math.atan2(-dz, dx) / 2, o = [dz / l, -dx / l] as const; return { x: (f.left[0] + f.right[0]) / 2 + o[0] * 1, y: (FOOT + f.top) / 2, z: (f.left[1] + f.right[1]) / 2 + o[1] * 1, hx: l / 2, hy: (f.top - FOOT) / 2, hz: 1, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
   // (the gate's east wall stands 1.1 m further in than in the city's file of 910b377b: so it is drawn since then)
   const gate = { x: -165.12, y: FOOT + 2.5, z: -10.4, hx: 4.6, hy: 2.6, hz: 0.68, rot: { x: 0, y: Math.sin(65 * RAD / 2), z: 0, w: Math.cos(65 * RAD / 2) }, tone: 'wall' as const };
+  const north = NORTH.map((f) => { const h = f.turn * RAD / 2; return { x: f.x + Math.sin(h * 2) * 0.17, y: FOOT + 1.8, z: f.z + Math.cos(h * 2) * 0.17, hx: 1.82, hy: 1.8, hz: 0.17, rot: { x: 0, y: Math.sin(h), z: 0, w: Math.cos(h) }, tone: 'wall' as const }; });
   const train = new Passing(), shine = new Shine(floor.shape, lamps, phone); all.push(train.group, shine.mesh);
-  return { look, things: all, solids, lamps, ground: { solids: [...stalls, ...houses, gate, ...stationSolids()] }, draw: (dt, eye) => { train.step(dt); shine.draw(dt, eye); stood.see(eye); }, end: () => { train.end(); shine.end(); } };
+  return { look, things: all, solids, lamps, zone, ground: { solids: [...stalls, ...houses, ...north, gate, ...stationSolids()] }, draw: (dt, eye) => { train.step(dt); shine.draw(dt, eye); stood.see(eye); }, end: () => { train.end(); shine.end(); } };
 }

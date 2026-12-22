@@ -6,7 +6,7 @@ import { Green } from '../../look/green/green';
 import type { V3 } from '../../look/parts/shape';
 
 /** nearer than this to a group's middle, less its own reach, it is fine (m) */
-const FINE = 21;
+const FINE = 15;
 interface Put { props: Props<string>; name: string; at: V3; turn: number; paint?: string; dirt?: number }
 export class Stood {
   readonly group = new THREE.Group(); private readonly lists = new Map<string, Put[]>(); private readonly cells: { x: number; y: number; z: number; reach: number; fine: THREE.Group; far: THREE.Group }[] = [];
