@@ -442,7 +442,9 @@ English line sits under each.
 
 Everything here is a draft by somebody who doesn't speak the language. Please
 say what is wrong, what is stiff, and what nobody would ever say. **(?)** marks
-the ones we doubt most. Nothing is recorded or painted until you have seen it.
+the ones we doubt most. The signs of M1 are already drawn, so that the mission can
+be played: a wrong one is drawn again. Nothing else is recorded or painted until
+you have seen it.
 
 *Where* is the mission, M1 to M20, or the side story by number. *Zone* means a
 fight out in the city.
@@ -557,6 +559,15 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | only "market"                   |
 | M1        | 懸賞                           | Reward, over a drawing of a     |
 |           |                                | straw hat                       |
+| M1        | 夜市纜車 (?)                       | Night market cable car. The     |
+|           |                                | line's name, on every car       |
+| M1        | 請握扶手 (?)                       | Hold the rail, in the cable car |
+| M1        | 點燈 計時收費 (?)                    | Light by the hour. Mrs Fong's   |
+|           |                                | board: she rents out the lamps  |
+| M1        | 麵, 活魚, 包點, 熱茶                  | Noodles, live fish, buns, hot   |
+|           |                                | tea, each with a price          |
+| M1        | 磨刀                             | Knives sharpened                |
+| M1        | 小食                             | Snacks, on a cloth sign         |
 | M2, M11   | 很快就輪到您！ (?)             | Your turn is coming soon! A     |
 |           |                                | happy poster                    |
 | M2        | 早上：整條街走貨運道。晚上：四 | Mornings, your whole street, by |
