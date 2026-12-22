@@ -54,21 +54,38 @@ for q in PC:
     if len(i)==3 and i[-1]=='top' and i[0] not in TOW: LV.setdefault(i[0],set()).add((999,round(q['c'][1]+q['size'][1]/2,2)))
 LV={k:[y for _,y in sorted(v)] for k,v in LV.items()}
 class Watched(core.Run):
-    """core.py's own run, only looked at. In a gust it takes feet that lift off the ground and works the building out again, 14 times at most, and then goes on without saying that it found no end. This changes nothing in it. It notes for each gust of the last round which feet were off the ground, how deep the others were pressed, and whether it came to an end"""
-    def gusts(self): self.saw=[]; self.tries=0; return super().gusts()
-    def _stiff(self,jn,on,hinge):
-        if hasattr(self,'saw'): self.tries+=1; self.last_on=(getattr(self,'now_on',None),np.array(on)) if self.tries%2 else self.last_on; self.now_on=np.array(on)
-        return super()._stiff(jn,on,hinge)
+    """core.py's own run, only looked at: which feet are off the ground in each gust of every round, how deep the others are pressed, and how often the gust was worked out. All its own fields begin with seen_, so that it can never write over one of core.py's: a counter called tries once set core.py's limit of tries to 0, and a gust that nobody had worked out could pass"""
+    def gusts(self):
+        self.seen_gusts=getattr(self,'seen_gusts',[]); self.seen_round=getattr(self,'seen_round',0)+1; self.seen_calls=0; self.seen_lost=0; self.seen_in=True
+        try: return super().gusts()
+        finally: self.seen_in=False
+    def _stiff(self,*a):
+        if getattr(self,'seen_in',False): self.seen_calls+=1
+        return super()._stiff(*a)
     def _push_over(self,Q,jn,*a):
-        if hasattr(self,'saw') and self.tries:
-            c=self.c; f=c.basal[jn]; off=f&(np.abs(Q).max(1)==0)&self.on[jn]; k=np.maximum(c.k[jn,0],1e-6); down=np.where(f&c.earth[jn]&~off,np.maximum(Q[:,0],0)/k,0.); m=int(down.argmax()) if len(down) else 0
-            self.saw.append(dict(off=sorted({c.pieces[c.pc[b]]['id'] for b in c.jb[jn[off]]}),down=float(down[m]) if len(down) else 0.,at=c.pieces[c.pc[c.jb[jn[m]]]]['id'] if len(down) else '',end=self.tries//2<14)); self.tries=0
+        if getattr(self,'seen_in',False):
+            c=self.c; f=c.basal[jn]; off=f&(np.abs(Q).max(1)==0)&self.on[jn]; k=np.maximum(c.k[jn,0],1e-6); down=np.where(f&c.earth[jn]&~off,np.maximum(Q[:,0],0)/k,0.); m=int(down.argmax()) if len(down) else 0; lost=int(self.restless.sum())
+            self.seen_gusts.append(dict(off=sorted({c.pieces[c.pc[b]]['id'] for b in c.jb[jn[off]]}),down=float(down[m]) if len(down) else 0.,at=c.pieces[c.pc[c.jb[jn[m]]]]['id'] if len(down) else '',end=lost==self.seen_lost,tried=self.seen_calls,round_=self.seen_round)); self.seen_calls=0; self.seen_lost=lost
         return super()._push_over(Q,jn,*a)
+    @property
+    def verdict(self): return bool(super().verdict and all(e['tried'] for e in getattr(self,'seen_gusts',[])))      # a gust with lifting feet that was never worked out is no answer
+def own_names():
+    """stops if core.py uses one of the watcher's names, or no longer has a step that it looks into"""
+    t=open(core.__file__).read(); bad=sorted(set(re.findall(r'\bseen_\w+',t)))+[n for n in ('gusts','_stiff','_push_over','verdict','restless') if not hasattr(core.Run,n) and f'self.{n} =' not in t]
+    if bad: raise SystemExit(f'teststand.py: its watcher and core.py do not fit together: {bad}')
+own_names()
 def feet(r):
-    """for the line beside each number: feet that lift in a gust, how deep the deepest foot goes, gusts without an end"""
-    w=getattr(r,'saw',[]); c=r.c; f=np.flatnonzero(c.basal&c.earth&r.on); N=np.einsum('mc,cj->mj',r.mix,r.Q[:,f,0]) if len(f) else np.zeros((1,1)); d=(np.maximum(N,0)/np.maximum(c.k[f,0],1e-6)).max(0) if len(f) else np.zeros(1); m=int(d.argmax())
-    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],deep=deep,noend=sum(not e['end'] for e in w),gusts=len(w))
+    """for the line beside each number: feet that lift in a gust, how deep the deepest foot goes, gusts without an end, and core.py's own word on whether the run is an answer"""
+    w=getattr(r,'seen_gusts',[]); c=r.c; f=np.flatnonzero(c.basal&c.earth&r.on); N=np.einsum('mc,cj->mj',r.mix,r.Q[:,f,0]) if len(f) else np.zeros((1,1)); d=(np.maximum(N,0)/np.maximum(c.k[f,0],1e-6)).max(0) if len(f) else np.zeros(1); m=int(d.argmax()); s=r.summary()
+    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],most=max([len(e['off']) for e in w] or [0]),deep=deep,noend=sum(not e['end'] or not e['tried'] for e in w),gusts=len(w),verdict=r.verdict,**{k:s[k] for k in ('norest','sunk','skids')})
 RING=re.compile(r'(lantern|gauge|well|drum)\.\d+\.\d+(\.low\d+)?|u\.new\.(sill\d+|\d+\.\d+)')      # the pieces of the round walls
+def strips(c):
+    """short upright seams between the walls of a round tower: what 0.1 to 2.5 m of height holds together tears first, and a drawing should have an open joint there. Named, not judged"""
+    H={}
+    for k in np.flatnonzero(c.outer&~c.earth):
+        p,q=c.pieces[c.pc[c.ja[k]]],c.pieces[c.pc[c.jb[k]]]
+        if p['id'].split('.')[0] in TOWER and q['id'].split('.')[0] in TOWER and p['kind']==q['kind']=='wall' and abs(c.jf[k,0,1])<.3 and c.jt[k]==0: a,b=[(v['mid'][1]-v['size'][1]/2,v['mid'][1]+v['size'][1]/2) for v in (p,q)]; H[p['id'],q['id']]=min(a[1],b[1])-max(a[0],b[0])
+    return sorted((round(h,2),a,b) for (a,b),h in H.items() if h<2.5)
 def heard(sel,out):
     """a word in the drawing must change something in the test. The weight of a truss once was dropped here without a sound, and a bridge was said to stand on a concrete deck that nobody had weighed"""
     by={}; bad=[]; W={}
@@ -413,6 +430,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     if not tester: s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; crowd=[e for e in err if re.search(r'\blive\b',e)]; err=[e for e in err if e not in crowd]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
     if empty: print(f'   EMPTY STREETS: no crowd anywhere, and {sum(1 for p in d["pieces"] if p.get("home"))} houses empty; every other house is full, its people are in its weight. In the storm that is worse for feet that lift or slide. A part stands in the wind only if this run and the one with the full crowd both end at 0')
+    if not tester: z_=strips(c); print(f'   short upright seams in round towers: {len(z_)} {z_[:4]}')
     if crowd: print(f'   PEOPLE AT HOME, not input errors: {len(crowd)} {crowd[:4]}')
     if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
