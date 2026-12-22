@@ -5,6 +5,7 @@
 //   node tools/sound/pack.mjs mixed   mixed/                  the same, for what mix.py made: its levels stay as they are
 //   node tools/sound/pack.mjs loop    fight.3/ fight            src/sound/files/loops/<name>.<layer>.m4a and <name>.json
 // lines/ holds heard.json from hear.py: a take that was not heard word for word is left out. So is one named in bad.json.
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { measure, write } from './audio.mjs';
@@ -17,11 +18,18 @@ const save = (path, data) => { mkdirSync(join(path, '..'), { recursive: true });
 const SPEECH = -19, HUSHED = -22;
 const [what, ...rest] = process.argv.slice(2);
 
+/** the highest point of a finished file, between its samples too, dB */
+const peak = (file) => Number(/Peak:\s+(-?[\d.]+|-inf)/.exec(spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr)?.[1] ?? 0);
+
 function voice(from, to, hushed) {
   const m = measure(from), gain = (hushed ? HUSHED : SPEECH) - m.voiced;
   // cut the silence at both ends, lift, and let the limiter take the few peaks that go over
   const start = Math.max(0, m.head - 0.04), end = Math.min(m.secs, m.secs - m.tail + 0.12);
-  write(from, to, `atrim=${start.toFixed(3)}:${end.toFixed(3)},asetpts=PTS-STARTPTS,highpass=f=70,volume=${gain.toFixed(2)}dB,alimiter=limit=0.8:level=0:attack=2:release=60,afade=t=in:d=0.01,afade=t=out:st=${(end - start - 0.05).toFixed(3)}:d=0.05`);
+  // (the compression itself can throw a peak over the top: whatever comes out above -1 dB is made again with a lower ceiling)
+  for (let limit = 0.8; limit > 0.3; limit *= 0.85) {
+    write(from, to, `atrim=${start.toFixed(3)}:${end.toFixed(3)},asetpts=PTS-STARTPTS,highpass=f=70,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(3)}:level=0:attack=2:release=60,afade=t=in:d=0.01,afade=t=out:st=${(end - start - 0.05).toFixed(3)}:d=0.05`);
+    if (peak(to) < -1) break;
+  }
   return m;
 }
 
