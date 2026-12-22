@@ -4,8 +4,8 @@
 //   node tools/types.mjs                               everything it said
 //
 // When a check has begun since your files last changed, and is under five minutes old, its answer is there at once. Otherwise a new
-// one runs (5 seconds, beside the line for memory), one at a time, and answers all who ask meanwhile. It sees the tree as it is, with everybody's unfinished
-// work in it. To know whether your files alone fit main, as for a commit: node tools/try.mjs <your files>, which does not wait either.
+// one runs (2 to 5 seconds: it remembers the last one), one at a time, and answers all who ask meanwhile. It sees the tree as it is, with everybody's unfinished
+// work in it. In a copy of the repository it reads that copy. To know whether your files alone fit main, as for a commit: node tools/try.mjs <your files>, which does not wait either.
 import { execFile, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -33,14 +33,14 @@ export function mine(all, files) {
 const changed = (path) => { try { const is = statSync(path); return is.isDirectory() ? Math.max(is.mtimeMs, ...readdirSync(path).map((n) => changed(join(path, n)))) : is.mtimeMs; } catch { return 0; } };
 
 async function main() {
-  const files = process.argv.slice(2).map((f) => relative(ROOT, resolve(f))), kept = join((await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim(), 'nine-dragon-types.json');
+  const files = process.argv.slice(2).map((f) => relative(ROOT, resolve(f))), kept = join((await promisify(execFile)('getconf', ['DARWIN_USER_TEMP_DIR'])).stdout.trim(), `nine-dragon-types${/* a copy of the repository has answers of its own */ ROOT.replace(/[^\w]+/g, '-')}.json`);
   let is = null;
   const newest = Math.max(0, ...(files.length ? files : ['src', 'pages', 'tests']).map((f) => changed(join(ROOT, f))));
   const good = () => { try { is = JSON.parse(readFileSync(kept, 'utf8')); } catch { is = null; } return is && is.began >= newest && Date.now() - is.began < FRESH; };
   if (good()) console.log(`(a check of ${Math.round((Date.now() - is.began) / 1000)} s ago, after the last change of these files)`);
   // (one at a time and beside the line for memory: who waited for the lock may find that the one before it answered already)
   else await typesOnly(async () => {
-    if (good()) return; const began = Date.now(), run = spawnSync(process.execPath, [join(ROOT, 'node_modules/typescript/bin/tsc'), '--noEmit'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (good()) return; const began = Date.now(), run = spawnSync(process.execPath, [join(ROOT, 'node_modules/typescript/bin/tsc'), '--noEmit', '--incremental', '--tsBuildInfoFile', join(ROOT, '.vite/types-here.tsbuildinfo')], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
     is = { began, code: run.status, out: run.stdout + run.stderr }; if (is.code !== 0 && !faults(is.out).length) { console.error(is.out.trim() || 'The check ended without an answer.'); process.exit(2); }
     writeFileSync(`${kept}.${process.pid}`, JSON.stringify(is)); renameSync(`${kept}.${process.pid}`, kept);
   }, console.log, 'types for everybody', undefined, 'types-all');

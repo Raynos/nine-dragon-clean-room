@@ -16,6 +16,7 @@ import { goesWithMe, mine } from './ship/goes.mjs';
 import { CHECK, quiet, typesOnly, withRoom } from './ship/quiet.mjs';
 import { Refused, buildTree, git, named, root, tip, writeOut } from './ship/repo.mjs';
 import { TESTS, TEST_LINE, inLine } from './ship/slots.mjs';
+import { remembers } from './ship/tsc.mjs';
 import { watched } from './ship/watched.mjs';
 
 const args = process.argv.slice(2), at = args.indexOf('--minutes'), given = at < 0 || (args.includes('--') && args.indexOf('--') < at) ? null : Number(args.splice(at, 2)[1]), split = args.indexOf('--');
@@ -51,7 +52,7 @@ try {
     const { tree } = buildTree(commit, paths); if (!tests.length && checked(tree)) { console.log('Types: passed before, on exactly these files and this main'); process.exitCode = 0; return; }
     writeOut(tree, folder, PICTURES);
     symlinkSync(join(root, 'node_modules'), join(folder, 'node_modules'));
-    const types = checked(tree) || await step(5, 'Types', 'typescript/bin/tsc', '--noEmit'); if (types) checked(tree, true); const passed = types && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
+    const { words, keep } = remembers(folder, join(root, '.vite/types-try.tsbuildinfo')), types = checked(tree) || await step(5, 'Types', 'typescript/bin/tsc', ...words); keep(); if (types) checked(tree, true); const passed = types && (!tests.length || await step(quick ? 3 : given ?? 10, 'Tests', 'vitest/vitest.mjs', 'run', '--maxWorkers', '2', ...tests));
     process.exitCode = passed ? 0 : 1;
   };
   await (alone ? typesOnly(work, console.log, what.replace(/^try/, 'types with')) : withRoom(() => inLine(TEST_LINE, TESTS, what, (quick) => quiet(() => work(quick), console.log, what), { short }), what, CHECK));
