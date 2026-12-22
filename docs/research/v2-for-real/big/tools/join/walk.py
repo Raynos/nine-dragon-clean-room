@@ -1,16 +1,34 @@
-"""Can he walk it?   python walk.py
+"""Can he walk it?   python walk.py [try]
 JOIN_DIR says which city: a joined one, or a folder with one plain build in it (where scene.py has run).
 A walker half a metre wide, who steps 0.55 m up or down and needs 1.9 m of air, goes over everything that is drawn, dressing and all (walk.c). He uses no lift, no ladder, no glide and no climbing.
-Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below."""
+Water (water.py) is never ground: what lies more than 0.5 m below it is no place to stand, up to 0.5 m he wades.
+Says which walkable floors he reaches from the start square, how big the separate pieces of ground are, and, for each meeting place, every storey he cannot get to from the one below. "try" makes a street on each side of a river 2.7 m deep, and of a ford: only the ford may be crossed."""
 import collections, json, os, struct, subprocess, sys
 from shapes import *
+import water
+HERE_=os.path.dirname(os.path.abspath(__file__))
+def tread(B,G,tmp):
+    with open(tmp+'/walk-in.bin','wb') as f: f.write(struct.pack('i',len(B))); f.write(np.asarray(B,np.float32).tobytes()); f.write(np.asarray(G,np.float32).tobytes())
+    exe=tmp+'/walk'; subprocess.run(['clang','-O3','-o',exe,HERE_+'/walk.c'],check=True); return subprocess.run([exe,tmp+'/walk-in.bin',tmp+'/walk-out.bin'],capture_output=True,text=True,check=True).stdout.strip()
+def read(tmp):
+    raw=open(tmp+'/walk-out.bin','rb').read(); n,nc=struct.unpack('ii',raw[:8]); return n,nc,np.frombuffer(raw,np.int32,n,8),np.frombuffer(raw,np.float32,n,8+4*n),np.frombuffer(raw,np.int32,n,8+8*n)
+if sys.argv[1:]==['try']:
+    import tempfile
+    bx=lambda t,x,y,z,hx,hy,hz,p=0:[t,x,y,z,hx,hy,hz,1,0,p,0,0]
+    def cross(bed,wet,rim=0.):
+        """two streets at 0, a river bed between them at this height, water up to -0.3 (rim: drawn that much short of its banks). Can he cross, and does he stand on the water?"""
+        G=np.full((251,251),-200.); B=[bx(0,-20,-1,0,10,1,10),bx(0,20,-1,0,10,1,10)]+[bx(0,e*(10.-(k+.5)*.5),-.5*(k+1)-3.,0,.25,3.,10) for e in (-1,1) for k in range(int(-bed/.5))]+[bx(0,0,bed-3.,0,10.2,3.,10)]+([bx(8,0,-.6,0,10.-rim,.3,10.,0)] if wet else [])
+        with tempfile.TemporaryDirectory() as t:
+            tread(np.array(B,float),G,t); n,nc,c,y,k=read(t); at=lambda x:{int(k[i]) for i in range(n) if abs((c[i]%1000)*.5-250-x)<.3 and abs((c[i]//1000)*.5-250)<.3 and y[i]>-60}; return bool(at(-20.)&at(20.)),bool((np.abs(y+.3)<.01).any())
+    dry,_=cross(-3.,False); ford,a=cross(-.7,True); deep,b=cross(-3.,True); edge,_=cross(-3.,True,.7); chest,_=cross(-1.5,True)
+    ok=dry and ford and not (deep or edge or chest or a or b); print(f'dry bed 3 m down, with steps: {dry}; ford of 0.4 m: {ford}; 1.2 m deep: {chest}; 2.7 m deep: {deep}; the same, drawn 0.7 m short of its banks: {edge}; stands on the water itself: {a or b}','; as it should' if ok else '; WRONG'); sys.exit(not ok)
 P,F,W=load(); R=np.load(A+'/prims.npy',mmap_mode='r'); t=np.array(R[:,0]); near=np.array(R[:,15])!=22
-m=np.isin(t,(0,1))&near; Q=np.array(R[m],np.float32); B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]
+wet=water.mask(R); m=np.isin(t,(0,1))&near&~wet; Q=np.array(R[m],np.float32); B=np.zeros((len(Q),12),np.float32); B[:,0]=Q[:,0]; B[:,1:9]=Q[:,1:9]; i=Q[:,0]==1; B[i,9:12]=Q[i,16:19]
 H=(np.load(A+'/holes.npy') if os.path.exists(A+'/holes.npy') else np.zeros(0)).reshape(-1,8); O=np.load(A+'/voids.npy').reshape(-1,9); C=np.zeros((len(H)+len(O),12),np.float32); C[:,0]=7; C[:len(H),1:9]=H
-C[len(H):,1:4]=(O[:,[0,2,4]]+O[:,[1,3,5]])/2; C[len(H):,4:7]=(O[:,[1,3,5]]-O[:,[0,2,4]])/2; C[len(H):,7]=1; B=np.vstack([B,C]).astype(np.float32)
-with open(D+'/walk-in.bin','wb') as f: f.write(struct.pack('i',len(B))); f.write(B.tobytes()); f.write(np.asarray(G,np.float32).tobytes())
-exe=D+'/walk'; subprocess.run(['clang','-O3','-o',exe,os.path.dirname(os.path.abspath(__file__))+'/walk.c'],check=True); print(NAME,'\n',subprocess.run([exe,D+'/walk-in.bin',D+'/walk-out.bin'],capture_output=True,text=True,check=True).stdout.strip())
-raw=open(D+'/walk-out.bin','rb').read(); n,nc=struct.unpack('ii',raw[:8]); col=np.frombuffer(raw,np.int32,n,8); Y=np.frombuffer(raw,np.float32,n,8+4*n); K=np.frombuffer(raw,np.int32,n,8+8*n); first=np.searchsorted(col,np.arange(1000*1000+1))
+C[len(H):,1:4]=(O[:,[0,2,4]]+O[:,[1,3,5]])/2; C[len(H):,4:7]=(O[:,[1,3,5]]-O[:,[0,2,4]])/2; C[len(H):,7]=1; WB=water.boxes(R,wet); B=np.vstack([B,C,WB]).astype(np.float32)
+t_=tread(B,G,D); print(NAME,'\n','\n '.join(l for l in t_.split('\n') if not l.startswith('water ')))
+told=[l.split() for l in t_.split('\n') if l.startswith('water ')]; water.write(D+'/water.json',V['id'],WB,[(int(c),float(d),int(e)) for _,_,c,d,e in told])
+n,nc,col,Y,K=read(D); first=np.searchsorted(col,np.arange(1000*1000+1))
 def spot(x,y,z,r=1.5,up=.7):
     """the places to stand near here: {piece of ground: how many}"""
     c=collections.Counter(); k=int(r/.5)
