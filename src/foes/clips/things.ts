@@ -6,8 +6,10 @@ import type { CreateOptions, Hero } from '../../hero/hero';
 import { CREW, GUNNERS, SERGEANT, SHIELDS } from './crew';
 import { DOCKERS } from './dockers';
 import { SPEARS } from './gatemen';
-import { carbine, shield, spear, tollGun } from './gear';
+import { carbine, hook, shield, spear, tollGun, wrench } from './gear';
 import { arcs } from './spark';
+import { HOOKMEN, signal, WINCHMEN } from './winch';
+import type { Shown } from '../mind';
 
 const BLADED = new Set(['student', 'senior', 'dashsword', 'knives']);
 /** `bare`: without what that body was made holding */
@@ -18,6 +20,8 @@ export function bodiesOf(kind: string): { roles: readonly (GangRole & Pick<Creat
   if (kind === 'docker') return { roles: DOCKERS, bare: true };
   if (kind === 'shield') return { roles: SHIELDS, bare: true };
   if (kind === 'rifle' || kind === 'marksman') return { roles: GUNNERS, bare: true };
+  if (kind === 'hookman') return { roles: HOOKMEN, bare: true };
+  if (kind === 'winchman') return { roles: WINCHMEN, bare: true };
   if (kind === 'spear') return { roles: SPEARS, bare: true };
   return { roles: BLADED.has(kind) || kind === 'tollgun' ? [GANG.toll_shooter[1], GANG.toll_shooter[0]] : GANG.visor_gunner, bare: true };
 }
@@ -28,7 +32,9 @@ const LIVE = new THREE.MeshStandardNodeMaterial({ color: 0x9d90ff, emissive: 0x7
 const WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2c, roughness: 0.75 }), RED = new THREE.MeshStandardNodeMaterial({ color: 0xc23a22, roughness: 0.5 });
 
 /** `follow` once his bones are placed, `u` how far he is in his clip (0 without one): it places what hangs on no hand (the shield, in front of his left forearm), and takes out of his hand what he has thrown */
-export interface Thing { follow: ((u: number) => void) | null }
+export interface Thing { follow: ((u: number) => void) | null; /** what his mind shows (mind.ts), drawn once his bones are placed: the hook man's red rag and his line */ shows?: (look: Shown | undefined, dt?: number) => void }
+/** a hand hook's grip along the fist (its x on the socket's y), its iron the way the fingers point (+z) */
+const OUT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0)));
 /** the next tin is off his belt */
 const NEXT = 2.4;
 /** Puts it in his hands. It points up out of the fist, as a blade does: from so far below it to so far above (m, for somebody 1.75 m tall) */
@@ -41,7 +47,7 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'baton': rod(-0.16, 0.5, 0.019, DARK, 0.016); rod(0.5, 0.58, 0.015, LIVE, 0.011); gripR.add(arcs(0.2 * s, 0.62 * s, 0.03 * s)); break;
     case 'sergeant': rod(-0.24, 0.84, 0.021, DARK, 0.019); rod(0.84, 0.95, 0.019, LIVE, 0.013); gripR.add(arcs(0.42 * s, 1 * s, 0.034 * s)); break;
     case 'shield': rod(-0.1, 0.58, 0.019, DARK, 0.016); break;
-    case 'hookman': rod(-0.07, 0.39, 0.018, DARK, 0.014); bar(0.335, 0.425, 0.03, 0.1); break;
+    case 'hookman': gripR.add(wrench(s)); break;
     case 'dropper': bar(0.02, 0.26, 0.008, 0.03); bar(0.02, 0.26, 0.008, 0.03, DARK, gripL); break;
     case 'slinger': rod(-0.5, 0, 0.008); break;
     case 'grenade': rod(-0.045, 0.085, 0.03, RED); break;
@@ -55,6 +61,11 @@ export function thingOf(kind: string, body: Hero): Thing {
     case 'torch': rod(-0.3, 1.02, 0.016); rod(1, 1.1, 0.026, STEEL, 0.018); break;
   }
   if (kind === 'grenade') { const tin = gripR.children[gripR.children.length - 1]; return { follow: (u) => { tin.visible = u < 1 || u > NEXT; } }; }
+  if (kind === 'hookman' || kind === 'winchman') {
+    // (the grip lies in the fist, the iron comes out between the fingers. The hook he throws is in his left; the winchman has one in either)
+    for (const on of kind === 'winchman' ? [gripL, gripR] : [gripL]) { const h = hook(s * (kind === 'winchman' ? 2 : 1.6)); h.quaternion.copy(OUT); on.add(h); }
+    return { follow: null, shows: signal(body) };
+  }
   if (kind !== 'shield') return { follow: null };
   return { follow: carriedShield(body, shield(s)) };
 }

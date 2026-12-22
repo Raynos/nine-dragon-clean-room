@@ -87,6 +87,16 @@ export function hook(s: number): THREE.Mesh {
   const mesh = made([part(new THREE.TubeGeometry(line, 20, 0.0062, 7), flat(0x8b8a86)), part(new THREE.CapsuleGeometry(0.014, 0.085, 3, 8), flat(0x6d4524), [0, 0, 0], [0, 0, Math.PI / 2])], METAL);
   mesh.scale.setScalar(s); mesh.name = 'hook'; return mesh;
 }
+/** a rigger's pipe wrench, up out of the fist (+y): a ribbed red grip, a flat shank, a fixed jaw and one that slides, with teeth between them, a knurled nut */
+export function wrench(s: number): THREE.Mesh {
+  const iron = flat(0x6f7476), bare = flat(0xb4b8b8), red = flat(0x8f2a1c), teeth = Array.from({ length: 5 }, (_, i) => part(new THREE.BoxGeometry(0.02, 0.005, 0.008), bare, [0, 0.352, 0.012 + i * 0.013], [0.5, 0, 0]));
+  const mesh = made([
+    part(new THREE.CapsuleGeometry(0.0145, 0.15, 3, 8), red, [0, 0.0, 0]), part(new THREE.BoxGeometry(0.016, 0.24, 0.03), iron, [0, 0.19, 0]), part(new THREE.TorusGeometry(0.011, 0.0045, 5, 12), iron, [0, -0.098, 0], [0, Math.PI / 2, 0]),
+    part(new THREE.BoxGeometry(0.026, 0.05, 0.05), iron, [0, 0.318, 0.004]), part(new THREE.BoxGeometry(0.026, 0.024, 0.085), iron, [0, 0.336, 0.034]), ...teeth,
+    part(new THREE.CylinderGeometry(0.019, 0.019, 0.026, 12), bare, [0, 0.288, -0.004]), part(new THREE.BoxGeometry(0.014, 0.15, 0.018), iron, [0, 0.365, -0.022]), part(new THREE.BoxGeometry(0.024, 0.026, 0.09), iron, [0, 0.428, 0.018]), part(new THREE.BoxGeometry(0.022, 0.03, 0.022), iron, [0, 0.41, 0.056], [0.3, 0, 0]),
+  ], METAL);
+  mesh.scale.setScalar(s); mesh.name = 'wrench'; return mesh;
+}
 /** the company's carbine, up out of the fist (+y): a matt body with a rail, a slotted shroud, a magazine, a skeleton stock, a tube of glass on top */
 export function carbine(s: number): THREE.Mesh {
   const matt = flat(0x25292e), dark = flat(0x15181b), pale = flat(0x59626a), box = (x: number, y: number, z: number): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z);
