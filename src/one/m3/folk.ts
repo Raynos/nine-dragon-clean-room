@@ -14,6 +14,7 @@ import type { Outfit, RGB } from '../../hero/garments';
 import { mirrored } from '../../town/figures';
 import type { StreetVoiceId } from '../../town/lines';
 import { says } from '../cabin';
+import { partsOf, type Parts } from '../../yard/parts';
 import { headed, Standing } from '../standing';
 import { KANG } from './kang-look';
 import { groundAt } from './stair';
@@ -55,9 +56,17 @@ export class Folk implements Extra {
   private parry = -1;
   constructor(readonly game: Game) { this.high = game.id === 'gate' ? downTo : groundAt; game.extras.add(this); }
   static of(game: Game): Folk { let f = folks.get(game); if (!f) folks.set(game, (f = new Folk(game))); return f; }
-  get(who: Who): Standing {
+  get(who: Who, parts?: Parts): Standing {
     let s = this.all.get(who); if (s) return s;
-    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } return s;
+    s = new Standing(this.game.scene, ROLES[who], { x: 0, z: 0, facing: 0 }, { parts }); s.looks = () => this.game.hero.pos; s.speaks = () => this.talk !== null && says(this.talk, this.game.line) === who; this.all.set(who, s); if (who === 'kang') { this.holds('kang', 'bar'); void headed(s.body, 'kang'); } return s;
+  }
+  /** They are made now, one after the other, for a later beat: head and face by the worker, their shaders between the pictures. Made in the picture they first stand in, they are a jolt of half a second */
+  async readies(...who: Who[]): Promise<void> {
+    const { view } = this.game as unknown as { view?: { makes?(o: THREE.Object3D): Promise<void> } };
+    for (const w of who) {
+      if (this.all.has(w)) continue; const parts = await partsOf(ROLES[w]); if (this.all.has(w) || folks.get(this.game) !== this) continue;
+      const { group } = this.get(w, parts).body; group.visible = this.shown.has(w); await view?.makes?.(group);
+    }
   }
   private readonly things = new Map<string, THREE.Object3D>();
   /** that in his right hand, or in his left; null: nothing */
@@ -89,7 +98,11 @@ export class Folk implements Extra {
     // (the hour may have leaned the exposure since the last picture: then that is the new one to start from)
     if (exposure.value !== this.left) this.own = exposure.value; const k = this.hand; eye.value = (this.game.id === 'gate' ? 0.6 : 0.86) * (1 - k); this.left = exposure.value = this.own * (1 - 0.5 * k);
   }
-  draw(dt: number): void { this.opens(dt); for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
+  draw(dt: number): void {
+    this.opens(dt);
+    // (beside him in the doorway the lens has a wall at its back and comes so near to Kang that his cap fills the foot of the picture: then he is not drawn)
+    if (this.shown.has('kang')) { const { pos, body } = this.get('kang'), e = this.game.camera.position; body.group.visible = !this.game.fight.fighting || Math.hypot(pos.x - e.x, pos.y + 1.75 - e.y, pos.z - e.z) > 1.15; }
+    for (const who of this.shown) { const s = this.all.get(who)!; if (who === 'kang') s.st.action = this.parry >= 0 ? { name: 'parry', t: this.parry } : null; s.draw(dt); } }
   stop(): void { for (const s of this.all.values()) s.stop(); folks.delete(this.game); this.game.extras.delete(this); }
 }
 const folks = new WeakMap<Game, Folk>();

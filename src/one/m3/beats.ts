@@ -33,7 +33,7 @@ const told = (id: string, o: { sets?(c: Cue): void | Promise<void>; lens?(c: Cue
 
 // ---------------------------------------------------------------- 1. the stair street
 export const oneStair: Beat = told('one-stair', {
-  async sets({ game, fresh }) { if (fresh) game.put('start'); door(game, 'up'); const folk = Folk.of(game), h = game.hero.pos; folk.only('yun', 'peng'); folk.put('yun', h.x - 1.3, h.z - 0.5, 0.9); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); await street(game); },
+  async sets({ game, fresh }) { if (fresh) game.put('start'); door(game, 'up'); const folk = Folk.of(game), h = game.hero.pos; folk.only('yun', 'peng'); folk.put('yun', h.x - 1.3, h.z - 0.5, 0.9); folk.put('peng', STAIR.wardrobe.x + 0.75, STAIR.wardrobe.z, PI / 2); folk.put('kang', 0, 0.62, 0); await street(game); void folk.readies('big', 'left', 'right').catch((e: unknown) => { console.warn('not made beforehand:', e); }); },
   lens: ({ game }) => beside(game.hero.pos, Folk.of(game).get('yun').pos, { side: -1, off: 2.3 }),
   then: (game) => Folk.of(game).after('yun', 2.4, -1.2),
 });
