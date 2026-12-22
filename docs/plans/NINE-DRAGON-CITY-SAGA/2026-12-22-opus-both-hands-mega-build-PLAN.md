@@ -919,7 +919,9 @@ C1 to C12 are the twelve cutscenes in the story bible.
   never picks a reply.
 - **T2** The build fails if a line or talk is over its limit, if a voice clip has no caption,
   or if a scene or talk cannot be skipped to the same result.
-- **T3** No camera cut in ten talks in tight places.
+- **T3** No camera cut in ten talks in tight places. In whole fights, falls, climbs and
+  scenes, on a wide and a tall screen, the lens never starts or stops within one frame,
+  except at a wanted cut. The limit is written down, and a test holds it.
 - **T4** A fight stops a talk on the move, and it resumes.
 - **T5** T2 passes, a fresh reader has checked it against the tone rules, and a Chinese
   speaker has checked the Chinese.
