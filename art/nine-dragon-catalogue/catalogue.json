@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:28:26.840950+00:00",
+  "updated": "2026-12-22T07:32:24.268228+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4815,10 +4815,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-koi-overflow",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water"
+      ]
     },
     {
       "id": "rain-works.rainwater-collector",
@@ -17407,10 +17410,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-loamlight-timber-sash-curtain-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes"
+      ]
     },
     {
       "id": "window-panes.angled-casement",
@@ -19146,10 +19152,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-brass-fractured-tiles-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station"
+      ]
     },
     {
       "id": "balance-cloud-terrace.curved-stone-bench",
@@ -25003,10 +25012,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home"
+      ]
     },
     {
       "id": "ultra-returning-home.celadon-umbrella-vessel",
@@ -29984,6 +29996,82 @@
     }
   ],
   "packs": [
+    {
+      "name": "Water Tower Village • Bronze Koi 04 figured overflow spout",
+      "desc": "Mineral-green kiln glaze over new carp geometry: embossed scales and gills, curled cast-metal tendrils, an open through-throat, and an octolobed wall collar at the original Water Tower Village mount. Three editable and verified render tiers; rooftop context is preview-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bronze-koi-overflow",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bronze-koi-overflow-1.webp",
+      "morePreviews": [
+        "previews/ultra-bronze-koi-overflow-2.webp",
+        "previews/ultra-bronze-koi-overflow-3.webp",
+        "previews/ultra-bronze-koi-overflow-4.webp",
+        "previews/ultra-bronze-koi-overflow-5.webp",
+        "previews/ultra-bronze-koi-overflow-6.webp"
+      ]
+    },
+    {
+      "name": "Loamlight • Taiping Ward timber sash and linen curtain",
+      "desc": "Original-fit facade bay with separately modeled timber sash rails, real glass thickness, overlapping opaque gathered linen, lime plaster weathering, cast brasswork, and stone reveals. Three verified LODs and exact same-camera original/adjacent context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-loamlight-timber-sash-curtain-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-loamlight-timber-sash-curtain-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-loamlight-timber-sash-curtain-v2-2.webp",
+        "previews/ultra-taiping-loamlight-timber-sash-curtain-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Cedar Post 12 residential letter bank",
+      "desc": "Original-fit cedar, worn blue-green pressed steel, brass surrounds over six genuine inset mail slots, and individually labeled porcelain plates. Exact earlier Returning Home donor matched at three actual WebGL setups: full, close and staged Eighteen Steps landing. Three independently reimported static LODs; no opening animation or world integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-2.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-3.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-4.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-5.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-6.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-7.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-8.webp",
+        "previews/ultra-eighteen-steps-cedar-post-entry-mail-bank-v2-9.webp"
+      ]
+    },
+    {
+      "name": "River Brass Platform Tiles · Ghost Station",
+      "desc": "Ghost Station platform floor rebuilt in faded ceramic compass enamel with true separated and closed ceramic fragments, original missing pocket, real debris and depth. All three LODs preserve original floor footprint and major fractures. Exact original WebGL comparison and separate installed-floor study, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-brass-fractured-tiles-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-river-brass-fractured-tiles-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-brass-fractured-tiles-v2-2.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-3.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-4.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-5.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-6.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-7.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-8.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-9.webp",
+        "previews/ultra-river-brass-fractured-tiles-v2-10.webp"
+      ]
+    },
     {
       "name": "Green Dock | Taiping Ward Social Table",
       "desc": "Oiled rosewood with long-grain mouldings, real brass apron bosses and four tapered legs. Bottle-green felt is genuinely 30.5 mm below the raised rim. Three verified LODs keep original envelope and seating clearance. Loose tiles are preview dressing only.",
