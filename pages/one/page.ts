@@ -47,6 +47,7 @@ async function boot(): Promise<void> {
   document.body.classList.add('loading');
   const shelf = await apart('one'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), screen = await Screen.open(canvas, q), input = new Input(canvas), drift: Drift = { gone: 0, speed: 2.5, to: 2.5 };
   const mission = await missionOf(q.has('m') ? `m${Number(q.get('m'))}` : shelf?.getItem('mission') ?? 'm1'), next = after(mission.id); /* (the address without ?m= goes on with it, so not with one that is only being tried) */ if (SEEN.includes(mission.id)) shelf?.setItem('mission', mission.id);
+  if (!SEEN.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const audio = new AudioEngine(coarse ? 'phone' : 'desktop'), silent = wantsSilence(q, navigator.webdriver), ctx = silent ? null : new AudioContext(), voices = ctx && new Voices(ctx, takesOf); if (silent) audio.setMuted(true); else { listenToPage(audio, document, window); for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => { void ctx!.resume(); }); }
   if (q.has('new') || q.has('at')) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => run.goals }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
