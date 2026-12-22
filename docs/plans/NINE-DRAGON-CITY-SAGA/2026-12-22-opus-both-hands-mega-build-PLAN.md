@@ -660,7 +660,7 @@ every argument.
 | P3   | Blends, and the stuck hand        | P2                | –    | Open   |
 | P4   | Being hit                         | P2                | –    | Open   |
 | P5   | Zhen, one hand, in a grey room    | P2                | 9    | Open   |
-| P6   | Ledge catch, wall-run, air dash   | –                 | –    | Open   |
+| P6   | Ledge catch, wall-run, air dash   | –                 | –    | Done   |
 | P7   | Climb, falls that kill, camera    | P6                | 3    | Open   |
 | P8   | Cable car, escalator, moving hook | P6                | –    | Done   |
 | P9   | Twin blades                       | P3                | –    | Open   |
@@ -1134,7 +1134,7 @@ room, then used wherever a mission names it.
 - **K13** (all) The New Tower goes dark at nine, and one window comes back at ten past.
   Engines stop one by one, from nine to none, and in M19 three throw their blades. A
   district blinks for its yes. One lamp or one shop can go out alone.
-- **K14** (M11) A flame leans to good air, turns blue in bad air and can be put out. In
+- **K14** (M11) The draught of good air blows a flame back, it turns blue in bad air and can be put out. In
   the 40 m shaft he ties a rope at four rings. Then 28 people come down at once, in
   slings and on the rungs, and he can stand and watch.
 - **K15** (M3, M4, M11, M13, M16, M17, M20) Water that runs, rises and shows a blow first, by
