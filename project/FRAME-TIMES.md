@@ -87,7 +87,10 @@ frame unless it says otherwise.
 | Processor, 1 in 20              |        2.9 |        7.0 |
 
 - 107 draws and 1.66 million triangles, all passes together.
-- "Half speed" slows the processor only, not the graphics chip.
+- "Half speed" slows the page's own thread only. It slows neither the graphics chip nor a worker (B10a
+  measured the same sum in a worker: 371 ms and 380 ms). A worker's time has to be doubled by hand.
+  On these pages only the light's grids are worked out in one, while the street opens, and that is
+  not timed here.
 - **The chip's share is not known.** The reading of one picture alone came out at 0.7 to 1.8 ms, less
   than the processor needs for it, and the same with half the pixels. So it does not wait for the
   chip, and what it says about haze and the other parts is worth nothing.
