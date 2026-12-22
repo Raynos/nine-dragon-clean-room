@@ -142,6 +142,8 @@ export const station: BuildPlace = async () => {
   return {
     things: [train.group, tea.mesh, props.mesh(g), shade.mesh(over), steam.mesh, await torn(poster, TORN), ...glows, ...await signs(SIGNS)], look: { shapes: { station: s } }, ground: { solids }, solids: lights(solids.filter((b) => b.hy > 0.08 && b.hx > 0.3)), lamps: s.lamps, lights: { clock: 5.9 },
     // (its cars stand on their own rails' height: train.ts, CAR.rails)
+    // (the lens keeps off the posts: right beside one, it filled a third of the picture)
+    lens: ([[-9, 1.6], [9, 1.6], [-9, 7.8], [-3, 7.8], [3, 7.8], [9, 7.8]] as const).map(([x, z]) => block(x - 0.7, x + 0.7, 0, HIGH, z - 0.7, z + 0.7)),
     tick(dt) { clock.t += dt; }, draw(dt) { steam.tick(dt); const { first, last } = trainAt(clock.t); for (const l of glows) { const on = first + CAR.hz > l.position.x && last - CAR.hz < l.position.x ? 16 : 0; l.intensity += (on - l.intensity) * (1 - Math.exp(-7 * dt)); } m.forEach((x, i) => { x.copy(turn).setPosition(first - i * PITCH, FLOOR, TRACK); }); train.group.visible = first < HALF * 2 + 60; train.draw(m); },
     // (he begins where the lens has room behind him: Mrs Fong's table and the great screen are straight ahead)
     marks: { start: mark(7.4, 0, 5.4, -Math.PI / 2), fong: mark(TABLE.x - 0.9, 0, TABLE.z, Math.PI / 2), tea: mark(TABLE.x + 1.4, 0, TABLE.z, -Math.PI / 2), soup: mark(5.4, 0, 6, Math.PI / 2), stair: mark(-4, 0, 2.6, Math.PI / 2), fei: mark(5.1, BRIDGE, -3.7, 0), bridge: mark(5.7, BRIDGE, 0.2, Math.PI), gap: mark(6.4, BRIDGE, TRACK, Math.PI / 2) },
