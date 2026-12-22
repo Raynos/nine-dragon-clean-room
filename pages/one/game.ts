@@ -38,7 +38,7 @@ const walks = (c: FightControls): FightControls => ({ get move() { return c.move
 
 export class OneGame implements PlayedGame {
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
-  readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>();
+  readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
   private readonly was: Vec; private readonly framing: Framing; private readonly fall: FallCam; private readonly sight: Sight; private readonly way: WayBack; private readonly body: HeroBody; private readonly walk: FightControls;
   private readonly foes = new Map<Foe, FoeBody>(); private readonly worn = new WeakMap<Foe, Parameters<Game['wears']>[1]>(); private readonly shown = new Set<Parameters<Game['wears']>[1]>();
@@ -46,14 +46,14 @@ export class OneGame implements PlayedGame {
 
   private constructor(readonly id: string, readonly screen: Screen, readonly view: Scenery, readonly parts: PlaceParts, phys: Physics, readonly drift: Drift, readonly input: Input, readonly told: Told, start: Mark) {
     this.phys = phys; this.marks = parts.marks; const { ground } = parts, spawn = { ...start.at };
-    this.place = new Place(phys, { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: [], labels: [], spawn });
+    this.place = new Place(phys, { solids: ground.solids, anchors: ground.anchors ?? [], updrafts: ground.updrafts ?? [], labels: [], spawn });
     this.rides = new Rides(phys, ground.rides ?? []); const own = this.rides.get('roof') ?? null;
     this.hero = new Carrier(this.place, spawn, start.facing, ground.catches); this.hero.umbrella = false; this.cam = new SpringCamera(phys);
     this.deck = own ? new Deck(own, 0, CABLE_CAR.roof) : null; this.ways = own ? null : new Ways(phys); this.ways?.look(parts.box);
     for (const [ride, h] of Object.entries(ground.hooks ?? {})) this.hooks.add(this.rides.get(ride), h);
     this.way = new WayBack(this.hero, this.rides.rides);
     let all: DeckFight | null = null;
-    this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (this.deck ?? this.ways) as Nav, aboard: () => !!all?.aboard, moved: () => { this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
+    this.fight = new Fight({ place: this.place, hero: this.hero, level: told.level, seed: `one ${id}`, nav: (this.deck ?? this.ways) as Nav, aboard: () => !!all?.aboard || !!this.aboard?.(), moved: () => { this.moves?.(); this.cam.ease(this.rides.tick(this.hero)); all?.moved(); this.hooks.moved(); this.way.tick(); } });
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
@@ -87,6 +87,11 @@ export class OneGame implements PlayedGame {
   get lost(): boolean { return this.fight.fighter.down && !this.hero.dead; }
   talk(id: string): Playing { return this.told.talk(id); }
   cue(name: string): void { this.told.cue(name); }
+  mark(name: string, option: string): boolean { return this.told.story.mark(name, option); }
+  chose(name: string): string | null { return this.told.story.chose(name); }
+  count(line: string): number | null { return this.told.story.count(line); }
+  click(line: string, by?: number): number { return this.told.story.click(line, by); }
+  enter(scene: string | null): void { this.told.story.enter(scene); }
   sound(id: string, at?: Vec): void { this.told.sound(id, at); }
   show(name: string, how: string): boolean { const { states } = this.parts; return !!states && states.show(name, how) !== false; }
   wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }

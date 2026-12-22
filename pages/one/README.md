@@ -63,9 +63,25 @@ reload, so put everybody in place. Not fresh: leave all as it stands.
 - `use?()`: a thing the use key works on: `{ at, word, press() }`.
 - `hands?`: `'all'` (default), `'walk'` or `'none'`.
 - `skip?()` for a film or a talk. The next tick says `'done'`.
+- `black?`: the picture is black, `true` or with a line of the script on it.
+- `count?`: a number in the corner. `prompt?`: a button shown at once, to press
+  or, with `hold` (s) and `far` (0 to 1), to hold. Both read once a picture.
 - `stop()` takes away everything it added. Foes that lie or hang may stay.
 
-**Retry:** say `'lost'`, no more. The page goes black, calls `stop()`, and
+**What he chose:** `game.mark('cart', 'cut')`, one of the `marks` of the quest
+file; the first counts. `game.chose('cart')` is null until then, and after
+`?at=` or "Play again". `game.count(line)` and `game.click(line)` are Kang's
+counter; `game.enter(scene)` opens lines in the middle of a beat.
+**Ground that moves:** set `game.moves` and `game.aboard`, and clear them in
+`stop()`; ground that has changed: `game.ways?.look(box)`.
+
+**Ready-made beats**, `src/one/plain.ts`: `black`, `talk`, `waits`, `walks`.
+Those that stand in for something still missing go into `mission.plain`:
+
+    starts: { cut: black('Three days later.'), door: walks('door', 'Knock') }
+
+**Retry:** say `'lost'`, no more. `mission.retry` names the scene whose `retry`
+line is said then. The page goes black, calls `stop()`, and
 starts the beat again with `fresh`. **Beaten:** the page sees that itself. Off
 the car he comes back on to it at once, which is not losing. **Save:** none of
 your business; the runner keeps the beat. **Health** is `game.fight.fighter`.

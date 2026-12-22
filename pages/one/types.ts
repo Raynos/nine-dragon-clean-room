@@ -10,6 +10,9 @@ import type { Lamp } from '../../src/look/parts/shape';
 import type { CatchGeo } from '../../src/move/catches';
 import type { CarHook } from '../../src/move/cars';
 import type { Carrier } from '../../src/kit/carry';
+import type { Offer } from '../../src/kit/room';
+import type { Ways } from '../../src/kit/ways';
+import type { Updraft } from '../../src/core/place';
 import type { FightControls } from '../../src/combat/fighter';
 import type { Deck } from '../../src/move/deck';
 import type { Place as Look } from '../parts/stage';
@@ -28,7 +31,7 @@ export interface Drift { gone: number; speed: number; to: number; /** he comes t
 export interface PlaceParts {
   /** ready-made things in a material of their own, straight into the scene */ things?: THREE.Object3D[];
   look?: Pick<Look, 'shapes' | 'green' | 'cloth' | 'awnings' | 'rock' | 'goods' | 'movers' | 'wet'>;
-  ground: { solids: Solid[]; anchors?: Anchor[]; catches?: CatchGeo; rides?: RideSpec[]; hooks?: Readonly<Record<string, CarHook[]>> };
+  ground: { solids: Solid[]; anchors?: Anchor[]; catches?: CatchGeo; /** air that carries him up */ updrafts?: Updraft[]; rides?: RideSpec[]; hooks?: Readonly<Record<string, CarHook[]>> };
   /** what blocks light, and what gives it */ solids: { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw?: number }[]; lamps: Lamp[];
   /** how high the wet floor lies whose mirror the light draws */ wet?: number; /** more for the light, by name (src/look/light/one.ts, OneOpts). `{ place: 'car' }`: out in the evening, over the city. Unless that is said, a place has the market's light */ lights?: object; /** where the one bulb hangs */ bulb?: readonly [number, number, number];
   marks: Readonly<Record<string, Mark>>;
@@ -44,8 +47,17 @@ export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll?: n
 /** the light of a place: src/look/light/one.ts */
 export interface OneLight { dusk(k: number): void; blackout(): void; back(): void; reset(): void }
 export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
+/** what a mission keeps in his save, and says, by its own names. A place with a game of its own gets it as `told.story` */
+export interface Story {
+  /** a choice that no talk makes: one of the `marks` of story/quests/mN.json. The first counts; false: there is one already, or no such mark */ mark(name: string, option: string): boolean;
+  /** what he chose in this mission, in a talk or by a mark; null: nothing yet, as after ?at= */ chose(name: string): string | null;
+  /** the counter he is given: what it says on that line, and a click on it */ count(line: string): number | null; click(line: string, by?: number): number;
+  /** the scene of story/lines/mN.json whose lines may be said now; null: nobody says anything. Mission.scenes says it for whole beats */ enter(scene: string | null): void;
+}
 /** the one game of a place. There is no other */
-export interface Game extends Place {
+export interface Game extends Place, Story {
+  /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;
+  /** where feet find their way; null on a roof that rides. Ground has changed: ways.look(box) */ readonly ways: Ways | null;
   /** as its mission calls the place */ readonly id: string; readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera;
   readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly drift: Drift; readonly light: OneLight;
   /** his buttons, as the fight's tick had them: a beat's own tick runs right after it */ readonly hand: FightControls;
@@ -59,16 +71,21 @@ export interface Game extends Place {
   /** what stays from beat to beat (people in the cabin, a cloth on his sword): called in every tick, and in every picture once his body stands. Whoever puts one in takes it out; the rest go with the place */ readonly extras: Set<Extra>;
   /** a body of one's own for a foe, in place of the plain one: called once, before he is first drawn */ wears(foe: Foe, body: { group: THREE.Object3D; draw(dt: number, him: Vec): void }): void;
 }
-export interface Playing extends Runs { draw?(dt: number, between: number): void; lens?(dt: number): Lens | null; /** how his body stands in this picture, for a deed the game's rules do not know. Null: as he is */ body?(dt: number): HeroState | null; readonly hands?: 'all' | 'walk' | 'none'; /** the picture is black, with this line on it, or without one */ readonly black?: string | true; /** a press that a film waits for: how far it is done, and how much of its time is left, 0 to 1 */ readonly asks?: { press: Action; done: number; lasts: number } | null; /** something here answers the use key: asked once a tick, the page shows the button */ use?(): { at: Vec; word: string; press(): void } | null; /** a duel: the lens stands beside the two of them */ readonly duel?: true; /** a button that would help now: the page shows it once he has not found it in six seconds, and never twice */ readonly offer?: { press: Action; text: string } | null }
+export interface Playing extends Runs {
+  /** a number that stands in the corner, as it is to be read: 'Kang 212'. Read once a picture, as the next two are */ readonly count?: string | null;
+  /** a button, shown at once: `hold` (s) if it is to be held, and `far`, how far that is */ readonly prompt?: Offer | null;
+  draw?(dt: number, between: number): void; lens?(dt: number): Lens | null; /** how his body stands in this picture, for a deed the game's rules do not know. Null: as he is */ body?(dt: number): HeroState | null; readonly hands?: 'all' | 'walk' | 'none'; /** the picture is black, with this line on it, or without one */ readonly black?: string | true; /** a press that a film waits for: how far it is done, and how much of its time is left, 0 to 1 */ readonly asks?: { press: Action; done: number; lasts: number } | null; /** something here answers the use key: asked once a tick, the page shows the button */ use?(): { at: Vec; word: string; press(): void } | null; /** a duel: the lens stands beside the two of them */ readonly duel?: true; /** a button that would help now: the page shows it once he has not found it in six seconds, and never twice */ readonly offer?: { press: Action; text: string } | null }
 export interface Cue extends Start<Game> { /** the same as `place` */ game: Game }
 export type Beat = (c: Cue) => Playing | Promise<Playing>;
 
 /** whom a place's game tells what happens: the page */
-export interface Told { readonly line: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
+export interface Told { readonly story: Story; readonly line: string | null; talk(id: string): Playing; cue(name: string): void; sound(id: string, at?: Vec): void; level: number; phone: boolean; audio: AudioEngine }
 /** what a place that brings its own game gets: the one screen (a scene may be the light's of this page: `screen.scene(id, parts, phone, drift)`, or one of its own), the one input, and whom to tell */
 export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; readonly camera: THREE.PerspectiveCamera; scene(id: string, parts: PlaceParts, phone: boolean, drift: Drift): Promise<{ readonly scene: THREE.Scene; readonly light: OneLight }> }; input: Input; told: Told; drift: Drift }
 /** what the page itself uses of a place's game. `tick`: one step of the rules, `still` while he may do nothing; `draw`: one picture, `between` of the way from the last tick to the next */
-export interface PlayedGame extends Game { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
+/** what the page puts into a place's own game if it has none: his choices and the counter, no moving ground, nowhere for feet to find a way */
+type Given = keyof Story | 'moves' | 'aboard' | 'ways';
+export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */
 export interface Mission {
   id: string; beats: readonly Listed[]; starts: Readonly<Record<string, Beat>>;
@@ -79,5 +96,6 @@ export interface Mission {
   /** once for each place, before anybody sees it */ opened?(game: Game): Promise<void>;
   /** before a beat is started */ before?(beat: string, fresh: boolean, drift: Drift): void;
   /** what is said in the street when all is over, and where he stands if the page is opened after that */ after?: string; ends?: string;
+  /** by beat: the scene whose `retry` line is said each time it begins again */ retry?: Readonly<Record<string, string>>;
   /** beats that are not the real ones yet */ plain?: readonly string[];
 }
