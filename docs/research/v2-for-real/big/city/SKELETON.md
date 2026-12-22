@@ -310,20 +310,43 @@ Written on 22 December 2026, for whoever takes the skeleton over.
 
 ### The wind rule
 
-The collapse tester blows on every face that nothing touches, including the
-faces inside rooms and inside hollow towers. For these towers that is four to
-eight times too much. So the wind is scaled for each structure tested alone:
+**There is one wind for everyone: `tools/city/wind.py`.** Each surface gets its own
+pressure. It replaced the old rule on 22 December 2026.
 
-- **Pressure:** 3.7 kPa at the top of the cube and a little less lower down,
-  times the tester's own shape factor.
-- **Area:** the outline of the structure seen from the side the wind comes from.
-- **Why:** a storm pushes on a building's outline. It does not push again on
-  every inside wall.
-- **The unscaled wind was not passed.** For the Drum with the New Tower the
-  tester alone would push 926 MN. The scaled push is 150 MN.
-- **Margin above that wind: not measured** since the repairs of 22 December.
+**Why the old one was wrong.** The testers blow on every face that nothing touches,
+also inside rooms, and take one number for a whole run. That number was set so that a
+tower's total came out right, 0.13 to 0.20. Everything small in the same run, such as
+a bridge or a leg, then met only that share of the storm.
 
-`fair_wind()` in `teststand.py` does this. `raw=1` turns it off.
+**How it works now.** Lines go through the pieces from side to side:
+
+- The pressure q is 3.7 kPa at the top of the cube and a little less lower down.
+- The first surface a line meets takes 0.65 q and the last takes 0.65 q, so 1.3 q in
+  all. With rock right behind it, a thing takes 0.8 q on the face that shows.
+- Shelter counts only over gaps up to 3 m and inside a hollow tower's ring. The
+  building next door shelters nothing.
+- An open frame never takes more than a solid box of its size.
+- Lattice bridges count as solid. The testers take 35%, but the bars, deck and rail
+  that are drawn fill 3.1 of 4.2 m, and the far side adds a fifth to that.
+
+Checked by hand, push in MN:
+
+| What                               | By hand   | `wind.py`   |
+|------------------------------------|-----------|-------------|
+| Block 20 by 30 by 10 m, two ways   | 1.38 2.76 | 1.38 2.76   |
+| Bridge, Gauge W at -91, from the   | 0.72      | 0.66, one   |
+| side, 42 by 4.2 m                  |           | end covered |
+| High bridge west, 67 by 7 m        | 2.11      | 2.08        |
+| Drum, 90 m wide, 186 m high        | 67        | 69 with its |
+|                                    |           | galleries   |
+| Start hall, as a solid box         | under 58  | 40          |
+
+**Not covered:** wind that swings a tower sideways, gusts that catch one end of a
+bridge, wind inside rooms, and wind squeezed through the gorge.
+
+`GUST=group` brings the old rule back, and `raw=1` the testers' own. The fast tester
+got one new input for this, `gust`. Without it all 66 of its own cases give the same
+answer as before, bit for bit.
 
 ### What is proved
 
@@ -332,32 +355,33 @@ load: own weight, full crowds, full typhoon. It does not mean "stands". Both
 testers have known faults (`TESTER-FAULTS.md`), and the repaired one has not run
 yet. Twice the load is a goal and not a gate.
 
-Blocks that fall at normal load. "Big" is the usual cut, up to 25 m, run in both
-testers. "Small" cuts everything to 6 m (`fine=1`, fast tester), because a big
-block is stiff and hides bending. A part is only finished when both say 0.
+Blocks that fall at normal load. "Big" is the usual cut, up to 25 m. "Small" cuts
+everything to 6 m (`fine=1`), because a big block is stiff and hides bending. A part
+is finished only when both say 0 **with its own wind**.
 
-| Part, with all it carries       | Blocks |    Big |  Small | Twice   |
-|---------------------------------|-------:|-------:|-------:|---------|
-| Start hall, ledge, square       |  3,687 |      0 |      0 | 70 fall |
-| Main tower, railway, 7 bridges  |  4,465 |      0 |      0 | not run |
-| West tower, west road, 4        |  1,952 |      0 |      0 | not run |
-| bridges                         |        |        |        |         |
-| Drum, east roads, 6 bridges     |  4,072 |      0 |      0 | not run |
-| (without the New Tower)         |        |        |        |         |
-| Drum with the New Tower's bones | 12,530 |      0 |      0 | not run |
-| Gauge, great arch, high         |  4,503 |      0 |      0 | not run |
-| bridges, 7 small bridges        |        |        |        |         |
-| Dam (without the lake's push)   |    630 |      0 |      0 | not run |
-| Street at 0 and south ridge     |    494 |      0 |      0 | not run |
-| Cable car stations              |     32 |      0 |      0 | not run |
-| Six stairs up the walls         |  3,615 |      0 |      0 | not run |
+| Part, with all it carries      | Blocks | Shared, big | small  | Own, big |
+|--------------------------------|-------:|------------:|-------:|---------:|
+| Start hall, ledge, square      |  3,543 |           0 |      0 |        0 |
+| Main tower, railway, 7 bridges |  4,465 |           0 |      0 |  **264** |
+| Gauge, great arch, high        |  4,503 |           0 |      0 |   **15** |
+| bridges, 7 small bridges       |        |             |        |          |
+| West tower, west road, 4       |  1,952 |           0 |      0 |   **74** |
+| bridges                        |        |             |        |          |
+| Drum, east roads, 6 bridges    |  4,052 |           0 |      0 |   **36** |
+| Drum with the New Tower        | 12,530 |           0 |      0 |   **36** |
+| Dam (without the lake's push)  |    630 |           0 |      0 |        0 |
+| Street at 0 and south ridge    |    494 |           0 |      0 |        0 |
+| Cable car stations             |     32 |           0 |      0 |        0 |
+| Six stairs up the walls        |  3,615 |           0 |      0 |        0 |
 
-**The small bridges have not met a full storm yet.** The wind is scaled for a whole
-group, so a bridge tested with its tower gets only 0.16 to 0.20 of the wind it would
-get alone. Its weight and crowds are full. It needs a run of its own.
+"Shared wind" is the old rule and was too weak for anything small. The shared-wind
+runs were made in both testers. Own wind has so far been run in the fast one only,
+with big blocks. **What falls with its own wind:** the railway's four leaning legs,
+the span from the great arch to the Gauge, the west road, the south-east road, and
+the Drum's covered bridge at -80. The towers themselves lose nothing.
 
-The railway with the main tower alone was run at twice the load: 950 of 4,179
-fall, all but 4 in the main tower.
+The three spur bridges between the hall and the main tower are not in this table yet.
+Twice the load has not been run with this wind.
 
 ### The start hall and ledge
 

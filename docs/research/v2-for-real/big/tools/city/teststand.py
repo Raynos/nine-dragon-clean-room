@@ -5,6 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE+'/proof/
 import numpy as np
 from ground import ground,B,FLOOR
 from districts import TOWER
+import wind
 FX=json.load(open(os.environ.get('PIECES',HERE)+'/fixed.json')) if os.path.exists(os.environ.get('PIECES',HERE)+'/fixed.json') else dict(land={})
 PC=json.load(open(os.environ.get('PIECES',HERE)+'/pieces.json')); TOW=('lantern','gauge','well','drum')
 def corners(q,f=.96):
@@ -127,6 +128,12 @@ def double(d,f):
         for p in d['pieces']:
             if p['kind']!='ground': K=core.KIND[p['kind']]; p['weight']=p.get('weight',(core.SHELL if p['kind']=='shell' else core.MAT)[p.get('mat',K['mat'])]['rho'])*f; p['live']=p.get('live',K['live'])*f
     return d
+def set_wind(d,c0):
+    """GUST=group: the wind before 22 December, one share for the whole run. RAW=1: the tester's own, on every free face. Otherwise each surface its own pressure (wind.py). WIND=1.2 is a fifth more."""
+    k=float(os.environ.get('WIND','1')); got=[float(np.abs(c0.wx).sum()),float(np.abs(c0.wz).sum())]
+    if os.environ.get('RAW')=='1': d['wind']=k; return 1.,got,got,[0,0]
+    if os.environ.get('GUST')=='group': f,want,got=fair_wind(d); d['wind']=f*k; return f,want,got,[0,0]
+    want,lost=wind.apply(d,c0); d['wind']=k; return 1.,[w*1000 for w in want],got,lost
 def fair_wind(d):
     """The tester blows on every face nothing touches, also inside rooms and behind walls. This returns the factor that makes the whole push equal to full pressure on the outline seen from that side: 3.7 kPa at 500 m, a little less lower down, times the tester's own 1.3 or so for shape."""
     import core
@@ -180,12 +187,12 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     import core
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
     if os.environ.get('FINE')=='1': d=fine(d)
-    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got=fair_wind(d); d['wind']=float(os.environ.get('WIND','1'))*(fw if os.environ.get('RAW')!='1' else 1.); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss
-    else: c=core.City(d,log=lambda *a:None); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
+    else: c=wind.put(core.City(d,log=lambda *a:None)); r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
-    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), factor {d["wind"]:.2f}, load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
+    print(f'   wind {max(want)/1000:.0f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'old'} tester, {time.time()-t:.0f} s",flush=True)
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])

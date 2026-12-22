@@ -3,12 +3,12 @@ A piece may end in * . Reads the last build here (run quick.py's build first wit
 import sys, os, json, numpy as np
 import teststand as T, core
 def look(d):
-    c=core.City(d,log=lambda *a:None); r=core.Run(c,log=lambda *a:None,max_rounds=1).go(); return c,r
+    c=T.wind.put(core.City(d,log=lambda *a:None)); r=core.Run(c,log=lambda *a:None,max_rounds=1).go(); return c,r
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if '=' not in a]; d,_=T.export([json.loads(json.dumps(q)) for q in T.pick(A[0])],A[0])
     if os.environ.get('FINE')=='1': d=T.fine(d)
-    T.touching(d,core.City(json.loads(json.dumps(d)),log=lambda *a:None))      # the same clean-up as the real test, or these would be the forces of another model
-    f,_,_=T.fair_wind(d); d['wind']=f*float(os.environ.get('WIND','1')); d=T.double(d,float(os.environ.get('LOAD','1'))); c,r=look(d); F=r.first
+    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); T.touching(d,c0)      # the same clean-up as the real test, or these would be the forces of another model
+    T.set_wind(d,c0); d=T.double(d,float(os.environ.get('LOAD','1'))); c,r=look(d); F=r.first
     for a in A[1:]:
         for i,p in enumerate(c.pieces):
             if not(p['id']==a or (a.endswith('*') and p['id'].startswith(a[:-1]))): continue

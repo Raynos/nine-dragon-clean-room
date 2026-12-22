@@ -51,7 +51,8 @@ typhoon, `edge` half the width of the world.
 - Kinds: ground, foundation, column, wall, retaining, slab, beam, stair, bridge,
   truss, arch, cable, shell. A shell is a whole building, mostly air.
 - If wanted: `mat`, `live` (kPa of people), `weight` (kN a cubic metre),
-  `strength`, `cell` (biggest block), `anchor` (bolted to rock).
+  `strength`, `cell` (biggest block), `anchor` (bolted to rock),
+  `gust` [x, z] (its share of the wind this tool would put on it, 1 if left out).
 - `"firm": true` on ground makes it immovable, to test part of a city alone.
 
 Pieces join if they touch or are within 10 cm:

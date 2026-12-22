@@ -4,8 +4,8 @@ import teststand as T, core
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if '=' not in a]; m=int(A[1]) if len(A)>1 else 12; d,_=T.export([json.loads(json.dumps(q)) for q in T.pick(A[0])],A[0])
     if os.environ.get('FINE')=='1': d=T.fine(d)
-    T.touching(d,core.City(json.loads(json.dumps(d)),log=lambda *a:None)); f,_,_=T.fair_wind(d); d['wind']=f*float(os.environ.get('WIND','1')); d=T.double(d,float(os.environ.get('LOAD','1'))); was=None; dead=None
-    c=core.City(d,log=lambda *a:None); ids=[p['id'] for p in c.pieces]; n0=None
+    c0=core.City(json.loads(json.dumps(d)),log=lambda *a:None); T.touching(d,c0); T.set_wind(d,c0); d=T.double(d,float(os.environ.get('LOAD','1'))); was=None; dead=None
+    c=T.wind.put(core.City(d,log=lambda *a:None)); ids=[p['id'] for p in c.pieces]; n0=None
     for k in range(1,m+1):
         r=core.Run(c,log=lambda *a:None,max_rounds=k).go(); on=r.on.copy(); fell=r.fell>=0
         if was is None: was=np.ones(c.nj,bool); dead=np.zeros(c.nb,bool); hin=np.zeros(c.nj,bool)

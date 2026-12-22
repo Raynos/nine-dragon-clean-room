@@ -67,7 +67,7 @@ struct Joint {
   double fc, ft, v, mu;
   JointType type; bool earth, foot, anchor, outer, basal, bearing, slides, cable;
 };
-struct Piece { std::string id, group, mat; int kind, igroup = -1; double cen[3], size[3], rot[9]; Mat m; double live; bool anchor, firm, line; };
+struct Piece { std::string id, group, mat; int kind, igroup = -1; double cen[3], size[3], rot[9], gust[2] = {1, 1}; Mat m; double live; bool anchor, firm, line; };
 struct Cover { int g, o, face; double area, p[3], sink; };     // something in front of an upright face of loose ground
 
 struct City {
@@ -112,7 +112,7 @@ struct City {
       if (index.count(q.id)) err.push_back("two pieces are called "+q.id); index[q.id] = i;
       const KindInfo& K = KIND[q.kind]; q.line = p.has("from"); q.anchor = p.flag("anchor"); q.firm = p.flag("firm"); q.group = p.flag("group") ? p.text("group", "") : ""; q.live = p.number("live", K.live);
       if (!q.group.empty()) { auto it = groups.emplace(q.group, (int)group.size()); if (it.second) group.push_back(q.group); q.igroup = it.first->second; }
-      q.mat = p.text("mat", K.mat);
+      q.mat = p.text("mat", K.mat); if (auto* g = p.find("gust"); g && g->type == Json::Array && g->list.size() == 2) { q.gust[0] = g->list[0].num; q.gust[1] = g->list[1].num; }
       if (q.kind == GROUND) { if (!SOIL.count(q.mat)) fail("unknown ground "+q.mat); q.m = MAT.at(SOIL.at(q.mat).soft ? "fill" : "rock"); }
       else { auto& T = q.kind == SHELL ? SHELL_MAT : MAT; auto it = T.find(q.mat); if (it == T.end()) fail("unknown material "+q.mat+" for a "+K.name); q.m = it->second; }
       double str = p.number("strength", 1); q.m.fc *= str; q.m.ft *= str; q.m.v *= str; q.m.rho = p.number("weight", q.m.rho);
@@ -226,7 +226,7 @@ struct City {
     for (auto& q : inner) { int ax = q.ax == 3 ? 0 : q.ax; cv[3*q.a+ax] += q.d1*q.d2; cv[3*q.b+ax] += q.d1*q.d2; }
     wx.resize(nb); wz.resize(nb);
     for (int b = 0; b < nb; b++) { const double *h = &half[3*b], *R = &rot[9*b]; double A[3] = {8*h[1]*h[2], 8*h[0]*h[2], 8*h[0]*h[1]}, x = 0, y = 0; for (int k = 0; k < 3; k++) { double f = std::max(A[k]-cv[3*b+k], 0.); x += f*std::fabs(R[k]); y += f*std::fabs(R[6+k]); }
-      double z = std::max(pos[3*b+1]-base, 2.5), q = 3.7*std::pow(std::min(z, 500.)/500, .16)*WIND_CF*.5*wind*(kind[b] == TRUSS ? .35 : 1); wx[b] = q*x; wz[b] = q*y; }
+      double z = std::max(pos[3*b+1]-base, 2.5), q = 3.7*std::pow(std::min(z, 500.)/500, .16)*WIND_CF*.5*wind*(kind[b] == TRUSS ? .35 : 1); wx[b] = q*x*piece[pc[b]].gust[0]; wz[b] = q*y*piece[pc[b]].gust[1]; }
     adj0.assign(nb+1, 0); for (auto& j : joint) { adj0[j.b+1]++; if (!j.earth) adj0[j.a+1]++; } for (int b = 0; b < nb; b++) adj0[b+1] += adj0[b];
     adj.resize(adj0[nb]); std::vector<int> w(adj0.begin(), adj0.end()-1); for (int i = 0; i < (int)joint.size(); i++) { adj[w[joint[i].b]++] = i; if (!joint[i].earth) adj[w[joint[i].a]++] = i; }
   }
