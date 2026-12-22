@@ -1147,11 +1147,11 @@ room, then used wherever a mission names it.
   and only the brake's sparks show who is on the roof.
 - **K29** (M12, M18, M20) One table of seconds, copied from part 5 of FOUNDATIONS, runs
   all three. In M12 he works a brass handle and forty lamps. With the lamps on, it throws
-  itself back up. With them off, he holds it, and one pilot lamp lights five seconds
-  after it touches. Let go early, and it starts again. C4 uses the same clock: touch, cut two
-  seconds later. So does the lever in M20: the pen climbs at the touch, it catches at
-  two and a half, light at five, and the engines run down after that. The paper is ruled in seconds, and a
-  stranger can read the "two" on it.
+  itself back up. With them off, he holds it, and one pilot lamp lights five seconds after
+  it touches. Let go early, and it starts again. C4 uses the same clock: touch, cut two
+  seconds later. So does the lever in M20: the pen climbs at the touch, it catches at two
+  and a half, light at five, and the engines run down after that. The paper is ruled in
+  seconds, and a stranger can read the "two" on it.
 - **K30** (M9 to M11, M19, M20) Doors and pumps with their own speed, which push people
   and never crush them. The gate he winds up and the steel door that shuts behind it (M9).
   Eleven pumps as big as buses rolling through a duel (M10). One iron door in the drains
