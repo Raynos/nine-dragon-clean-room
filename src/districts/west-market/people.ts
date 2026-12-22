@@ -37,8 +37,8 @@ export const people: { stands: readonly Stands[]; rounds: readonly Round[] } = {
     stand('tea-1', 26.2 + Math.cos(.4) * .78, -5.4 + Math.sin(.4) * .78, ROCK, 'bowl', 'sitter'), stand('tea-2', 26.2 + Math.cos(2.3) * .78, -5.4 + Math.sin(2.3) * .78, SOUTH, 'eat', 'sitter', PORTER),
     ...near.slice(5).map(seller), yard[2]!, yard[3]!,
     stand('rice-shop', .6, -13.6, OUT, 'calls', 'vendor'), stand('tea-shop', -11.6, -13.4, OUT, 'sell', 'vendor'), stand('herb-shop', 5.3, -13.6, OUT, 'sell', 'vendor'),
-    ...near.slice(5).map(buyer), stand('talk-1', 21.6, -4.6, NORTH, 'tells', 'watcher'), stand('talk-2', 22.7, -4.6, SOUTH, 'hears', 'watcher'), stand('looks-out', 6.8, 3.35, OUT, 'rail', 'watcher'),
-    stand('noodles-keeper', 17, -7.25, OUT, 'pot', 'vendor'), stand('trader-keeper', 67.2, -7.25, OUT, 'sell', 'vendor'),
+    ...near.slice(5).map(buyer), stand('talk-1', 23, -3.9, NORTH, 'tells', 'watcher'), stand('talk-2', 24.1, -3.9, SOUTH, 'hears', 'watcher'), stand('looks-out', 6.8, 3.35, OUT, 'rail', 'watcher'),
+    stand('noodles-keeper', 19.1, -6.4, OUT, 'pot', 'vendor'), stand('trader-keeper', 38, -6.95, OUT, 'sell', 'vendor'),
     // north of the painted gate. (Luk's yard, s 42 to 55 west of the road, is kept free: he fights there)
     ...north, stand('tea-counter', 75.4, -7.75, OUT, 'pot', 'vendor'), stand('tea-counter-1', 75.1, -5.7, ROCK, 'cup', 'customer', PORTER), stand('bins', 86, -8.1, OUT, 'calls', 'vendor'), stand('bins-buys', 85.6, -5.9, ROCK, 'over', 'customer'),
   ],

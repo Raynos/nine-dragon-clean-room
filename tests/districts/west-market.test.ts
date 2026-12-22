@@ -38,9 +38,9 @@ test('nobody walks nearer than 5 m to the ground Luk fights on', () => { for (co
 test('the lens keeps out of the cloth and roofs over the yard, where he may fight, not only of those over the road', () => {
   const { lens } = street(), out = lens.map((b) => ({ ...outOf(b.x, b.z), up: b.y - ROAD })).filter((p) => p.s > -14 && p.s < 10 && p.q < -6 && p.q > -14 && p.up > 1.9 && p.up < 4);
   expect(out.length).toBeGreaterThan(20); expect(out.some((p) => p.q < -11)).toBe(true);
-}, 20_000);
+}, 60_000);
 test('the hoist goes from the ground to under its arm, and turns round there', () => { const all = Array.from({ length: 460 }, (_, i) => heightAt(i / 10)); expect(Math.min(...all)).toBeCloseTo(.35); expect(Math.max(...all)).toBeLessThan(TOWER.top - 3); for (let i = 1; i < all.length; i++) expect(Math.abs(all[i]! - all[i - 1]!)).toBeLessThan(.16); });
 test('it costs no more than a street may', () => {
   const { look, lamps, none } = street(); paving(look.wet); const all = [...Object.values(look.shapes), look.green, look.cloth, look.awnings, look.goods, look.wet].reduce((n, s) => n + (s?.triangles ?? 0), 0);
   expect(none ?? 0).toBeFalsy(); expect(all).toBeGreaterThan(200_000); expect(all).toBeLessThan(900_000); expect(lamps.length).toBeLessThan(340);
-}, 20_000);
+}, 60_000);

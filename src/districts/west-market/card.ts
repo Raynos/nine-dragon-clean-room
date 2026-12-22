@@ -29,7 +29,7 @@ export const card: Card = {
   stops: { stop: 'West Market' },
   spots: {
     bridge: { at: { x: GATE.at[0] + 8, y: ROAD - .1, z: GATE.at[2] + 1.8 }, facing: 257 * RAD }, landing: mark(0, 1, east(0) + 180), yard: mark(-6, -9.6, east(-6)), scale: mark(-3.4, -6.4, east(0) + 180), hoist: mark(HOIST.s, HOIST.q + 3.4, east(HOIST.s) + 180),
-    rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(17, -5.25, east(17) + 180), 'noodles-keeper': mark(17, -7.25, east(17)), trader: mark(67.2, -5.25, east(67) + 180), 'trader-keeper': mark(67.2, -7.25, east(67)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) - 90),
+    rice: mark(1, -13.3, east(0)), tea: mark(6, -13.6, east(5)), noodles: mark(19.1, -4.45, east(19) + 180), 'noodles-keeper': mark(19.1, -6.4, east(19)), trader: mark(38, -4.95, east(38) + 180), 'trader-keeper': mark(38, -6.95, east(38)), herbs: mark(-22, -7.2, east(-22)), roofs: mark(35, -7.6, east(35)), south: mark(-33, 0, east(-33) - 90),
     // Luk's three camps, on the open road, 4 m free round each and more. The toll is taken where the bridge ends, in view of whoever comes over it
     loads: mark(-25.5, -4, east(-25) + 90), toll: mark(-1, -1, east(-1)), cans: mark(-80, -3.75, east(-80) + 90),
     // where one arrives, a patrol's two ends, a rare foe, somebody with a story

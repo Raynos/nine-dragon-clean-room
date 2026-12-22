@@ -45,12 +45,12 @@ export const PLAN: StreetPlan = {
   way: [FROM, -26, -17, -8.5, 0, 9.5, 18, 27, FIRST, 50, 60, 70, 80, 90, TO].map(line), yard: -YARD.back,
   fronts: [
     { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['tea', 'herbs'] },
-    { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['noodles', 'hardware', 'roast', 'tailor'] },
+    { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: [], sells: ['hardware', 'noodles', 'roast', 'tailor'] },
     // the yard's back: three low houses, none quite as high as the next, under the homes that hang on the cliff
     low('yard 1', at(YARD.from + .4, YARD.back - .3), at(-6.2, YARD.back), 4.5, ['fruit', 'cakes']), low('yard 2', at(-6.1, YARD.back - .7), at(2.6, YARD.back - .5), 4.9, ['hardware', 'fish', 'herbs']), low('yard 3', at(2.7, YARD.back), at(YARD.to - .2, YARD.back + .7), 4.4, ['tea', 'fruit']),
     // before the road's gate, and under the bare cliff in the north
     low('gate row', at(FROM + .4, -9.4), at(outOf(...south.left).s - .5, -9.2), 5, ['cakes', 'electric']),
-    low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'fish']),
+    low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'hardware']),
     // the porters' lodge, the back of Luk's yard: a house to live in, with nothing before it that would stand in a fight
     { id: 'porters lodge', left: at(39.4, -16.3), right: at(56.2, -16.3), foot: [SHELF, SHELF], top: SHELF + 10.4, deep: 2.6, doors: [], ground: 'homes', tidy: true },
     // the cliff itself, as real rock before the city's plain one; the homes that hang on it stand out through it
