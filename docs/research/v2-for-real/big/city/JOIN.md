@@ -1533,8 +1533,22 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | about 0.7 of what's needed. Full cover | |
 | | would be some 200 anchors of 2 MN, or a | |
 | | foot further back. Not decided | |
-| railway, three | feet by a sheer drop, the rock has to | bridges, 77b3cb67 |
-| feet | hold together at 0.41 to 0.78 MPa, no bolts | |
+| railway, feet | line.W2.foot-1: the rock has to hold | bridges, 2614828a, |
+| by a drop | together at 0.44 MPa. d.line1.foot stays | hand sums |
+| | as it was. W1's new raft: 0 of 222 and 0 | |
+| | of 892 fell, not tested with the hearth | |
+| **Joints that** | **gave, though nothing fell** (tower or | bridges, one storm |
+| | Gauge as a solid block): | |
+| | line.W2.leg1.1 to beam-36: 201%, all of | small blocks; must |
+| | it | be mended |
+| | cross E.1.seat1: 110%, 1 of 2 joints | big blocks |
+| | cross W.1.seat1: 105%, 1 of 2 joints | big blocks |
+| | high.W.shoe1.-1: 104%, all of it | big blocks |
+| | ten railway shoes, 1 of 2 joints each: | small blocks |
+| | west 204 to 338%: W1.2, W1.3, W2.1, | |
+| | W2.2, W3.1 | |
+| | east 104 to 375%, use in the first round: | |
+| | E1.7, E1.8, E2.8, E2.9, E3.9 | |
 | the Gauge with | gauge.12.1.tie 99%; inside walls of | skeleton, 36bdca09 |
 | both high | gauge.0.1 95%; gauge.1.0.street.room 94%; | |
 | bridges and the | gauge.out4.11.13.gallery and 12.23.end0 to | |
@@ -1544,8 +1558,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | neighbours | | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
-| Foundry deck, | 87% in the feet of two beams under it with | stairs, not on |
-| new link 9 | the link, 82% without; 0 of 985 fell | main |
+| Foundry deck, | 87% in the feet of two beams under it with | stairs, af1bf42e |
+| new link 9 | the link, 82% without; 0 of 985 fell | |
 | wall stairs, | rock round the bars at 85%, the bars 64% | stairs, 0ee8b627, |
 | their heels | | a hand sum |
 | the pump pit | 82% in the arch d.arc1.arch | stairs |
