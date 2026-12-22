@@ -54,8 +54,8 @@ rows until it says they are yours. The lead pulls before starting, and often aft
 - **Timing needs a quiet machine.** Do B9a before the first city test, or between two.
 - **B3 and B14 are one job in one quiet hour,** after B6 and B12, while no other helper is
   editing code.
-- **As soon as G7 passes, show the owner the city** and ask with the question tool. Keep
-  building stage one while they look. Only their yes changes the State line.
+- **As soon as G7 passes, lock the city,** change the State line and put the pictures on the
+  owner's page. Don't wait for an answer. A no goes back to the row it names.
 - **When a list runs out,** take any other Open row whose needs have passed. If none is
   left, say so on the owner's page and wait.
 
@@ -283,7 +283,7 @@ back.
 
 | Milestone                                  | Rows that get you there       |
 |--------------------------------------------|-------------------------------|
-| 0 The city stands. The owner says yes      | G1–G9                         |
+| 0 The city stands and is locked            | G1–G9                         |
 | 1 The grey city can be walked              | B1–B7, P6, P7                 |
 | 2 A half-speed laptop holds it, with       | B8–B12, B17, R1               |
 | people in it, while a tower falls          |                               |
@@ -567,7 +567,7 @@ Each line starts with how to tell that it is already done.
 | G5   | The under city                    | G2                | –    | Open   |
 | G6   | The halves joined                 | G3–G5             | –    | Open   |
 | G7   | Whole-city collapse test          | G6                | –    | Open   |
-| G8   | Final pictures, the owner's yes   | G7                | 1    | Open   |
+| G8   | Final pictures, and the lock      | G7                | 1    | Open   |
 | G9   | Three missing sheets, all routes  | G2                | –    | Open   |
 
 **Proof.** "Stands" means that the city's collapse tester drops nothing, with weight and
