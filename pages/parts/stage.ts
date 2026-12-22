@@ -4,8 +4,10 @@ import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { darkPicture } from '../../src/look/dark';
 import { CityAir } from '../../src/look/light/air';
+import { rockMaterial, rockSheets, type Rock } from '../../src/look/green/cliff';
+import { goodsMaterial, goodsSheets } from '../../src/look/green/goods';
 import { Green } from '../../src/look/green/green';
-import { clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../src/look/green/leaf-material';
+import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../src/look/green/leaf-material';
 import { toSun } from '../../src/look/light/hours';
 import { HourLight } from '../../src/look/light/hour-light';
 import { CityLight } from '../../src/look/light/light';
@@ -22,7 +24,7 @@ export interface Spot { eye: V3; at: V3; fov?: number }
 /** a piece that swings or slides: where it stands at `seconds` */
 export interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
 export interface Place {
-  shapes: Record<string, Shape>; /** all that grows here (row L12), one mesh */ green?: Green; /** all washing, one mesh more */ cloth?: Green; movers?: Mover[]; /** the level wet floor, which mirrors */ wet?: Shape; /** what stands in the way of light: low corner, high corner */ solids: readonly (readonly [V3, V3])[];
+  shapes: Record<string, Shape>; /** all that grows here (row L12), one mesh */ green?: Green; /** all washing, one mesh more */ cloth?: Green; /** all awnings, one mesh more */ awnings?: Green; /** all bare rock, one mesh more */ rock?: Rock; /** all fruit, leaves and fish for sale, one mesh more */ goods?: Green; movers?: Mover[]; /** the level wet floor, which mirrors */ wet?: Shape; /** what stands in the way of light: low corner, high corner */ solids: readonly (readonly [V3, V3])[];
   spots: Record<string, Spot>; /** 0 to 24 */ hour?: number; haze?: boolean; /** what of the air is left out here: 'rain,mirror' for a dry morning */ without?: string; /** the sunny street's film (src/look/stand/open.ts) */ sunny?: boolean; /** how far the eye may open here */ exposure?: number; sky?: number; tick?(seconds: number): void;
 }
 export interface Stage { aim(s: Spot): void; settle(frames?: number): Promise<void>; alone(n: number): Promise<{ ms: number; low: number; high: number }>; info(): Record<string, unknown>; camera: THREE.PerspectiveCamera; frames(): number;
@@ -43,7 +45,10 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
   const skin = scanMaterial(scans, dirt, now), pieces = new SharedMeshes(skin, { shadow: true, vertices: 400_000, indices: 900_000 }); scene.add(pieces.group);
   for (const [name, s] of Object.entries(place.shapes)) if (s.triangles) pieces.add(name, s.build(), new THREE.Matrix4());
   const blown: Leaves[] = [], grown = (g: Green, by: Leaves): void => { const mesh = new THREE.Mesh(g.build(), by.material); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); blown.push(by); };
-  if (place.green?.triangles) grown(place.green, leafMaterial(await leafSheet(), { toSun: toSun(hours.hour) })); if (place.cloth?.triangles) grown(place.cloth, clothMaterial(await clothSheet(), { toSun: toSun(hours.hour) }));
+  if (place.green?.triangles) grown(place.green, leafMaterial(await leafSheet(), { toSun: toSun(hours.hour), calm: place.rock ? 1 : 0 })); if (place.cloth?.triangles) grown(place.cloth, clothMaterial(await clothSheet(), { toSun: toSun(hours.hour) }));
+  if (place.awnings?.triangles) grown(place.awnings, awningMaterial(await awningSheets(), { toSun: toSun(hours.hour), plain: ask.has('plain') }));
+  if (place.goods?.triangles) { const mesh = new THREE.Mesh(place.goods.build(), goodsMaterial(await goodsSheets(), { plain: ask.has('plain') })); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); }
+  if (place.rock?.triangles) { const mesh = new THREE.Mesh(place.rock.build(), rockMaterial(await rockSheets())); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); }
   const m = new THREE.Matrix4(); (place.movers ?? []).forEach((v, i) => { v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); });
   const flat = (g: THREE.BufferGeometry, mat: THREE.Material): void => { const q = new SharedMeshes(mat, { vertices: 4096, indices: 8192, pieces: 4 }); q.add('all', g, new THREE.Matrix4()); scene.add(q.group); };
   const panes = all.flatMap((s) => s.panes), bills = all.flatMap((s) => s.bills);
@@ -65,5 +70,5 @@ export async function openStage(canvas: HTMLCanvasElement, place: Place, ask: UR
     await new Promise<void>((done) => { void renderer.setAnimationLoop(() => { if (waits || all.length >= n) return; waits = true; const t = performance.now(); draw(); void queue.onSubmittedWorkDone().then(() => { waits = false; all.push(performance.now() - t); if (all.length >= n) done(); }); }); });
     renderer.setAnimationLoop(draw); all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)]; return { ms: at(.5), low: at(.1), high: at(.9) };
   };
-  return { aim, settle, alone, scene, renderer, light, hours, each, camera, frames: () => frames, info: () => ({ draws: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, built: all.reduce((n, s) => n + s.triangles, 0), pieces: pieces.stats, lamps: lamps.length, leaves: place.green?.leaves ?? 0, green: place.green?.triangles ?? 0, cloth: place.cloth?.triangles ?? 0 }) };
+  return { aim, settle, alone, scene, renderer, light, hours, each, camera, frames: () => frames, info: () => ({ draws: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, built: all.reduce((n, s) => n + s.triangles, 0), pieces: pieces.stats, lamps: lamps.length, leaves: place.green?.leaves ?? 0, green: place.green?.triangles ?? 0, cloth: place.cloth?.triangles ?? 0, awnings: place.awnings?.triangles ?? 0, rock: place.rock?.triangles ?? 0, goods: place.goods?.triangles ?? 0 }) };
 }

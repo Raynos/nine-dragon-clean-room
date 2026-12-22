@@ -14,6 +14,9 @@ import { dice } from '../../src/look/stand/street';
 import type { Place } from './stage';
 import { corner } from './corner';
 import { green } from './green';
+import { awnings } from './awning';
+import { goods } from './goods';
+import { rock } from './cliff';
 import { washing } from './washing';
 
 export interface Shown { place: Place; title: string; words: string; next?: Record<string, string> }
@@ -85,6 +88,12 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
   green,
   // washing (row L12) on poles and lines, as leaves above
   washing,
+  // the gorge's rock (row L12), close by and across the gorge
+  rock,
+  // market awnings (row L12)
+  awnings,
+  // what the stalls sell (row L12)
+  goods,
   // one bridge, pier, arch, rail or gallery, with what it does for a player in words
   ways(ask) {
     const n = Math.max(0, Math.min(WAYS.length - 1, Number(ask.get('n') ?? 0))), k = WAYS[n]!, s = ask.has('far') ? new Rough(LEAST.far) : new Shape(), ground = new Shape(), high = k.sort === 'bridge' || k.sort === 'ring', up = high ? 4.2 : 0; studio(ground, 24, 5, 12); let h = { stand: [] as unknown[], hang: [] as unknown[], hide: [] as unknown[] };
