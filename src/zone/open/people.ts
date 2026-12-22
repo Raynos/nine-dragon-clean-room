@@ -24,7 +24,7 @@ async function crowdOf(o: Zone, more: () => readonly Live[]): Promise<{ draw(dt:
 export default {
   id: 'people',
   async begin(o) {
-    /* (a district's own part runs beside the city's, which has them all already) */ const { game, clock } = o, coming = CARDS.some((c) => c.id === o.place) ? [] : CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
+    /* (a district's own part runs beside the city's, which has them all already) */ const { game, clock } = o, coming = o.inside ? [] : CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
     if (!o.ground.people && !coming.length) return;
     const own = new Map<string, Own>(), crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [];
     const live = (p: People, id: string): void => { const made = planOf(p, id, { rain: true }); for (const [k, h] of made.own) own.set(k, h); crowd.add(made.plan); };

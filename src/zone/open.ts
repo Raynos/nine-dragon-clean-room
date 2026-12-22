@@ -24,6 +24,7 @@ export interface Offer { id: string; at: Vec; /** m; 2 without it */ reach?: num
 export interface Base {
   /** the place he is in: a part that moves to another one asks for this and for nothing else */ readonly place: string;
   /** its scene, his body, marks, sounds, talks: game.scene, game.hero.pos, game.sound('coin'), game.talk('m3/knock'), game.extras */ readonly game: Game;
+  /** he is in a district of the city, and this part runs for it beside the city's own ones: what belongs to the whole city is theirs. Its `place` may be called otherwise than the district */ readonly inside?: true;
   readonly ground: Ground; readonly visit: Visit; readonly fight: Fight; readonly input: Input; readonly clock: Clock; readonly mmo: Mmo; readonly haul: Haul;
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
   /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
@@ -77,7 +78,7 @@ export class Open {
   private crosses(): void {
     if (this.want?.id === this.inner?.id || !this.calm) return; const { base, all, want } = this;
     for (const one of all.filter((x) => x.of)) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
-    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { place: want.id, ground: want, game: within(base.game, want.id) }), want);
+    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { inside: true, place: want.id, ground: want, game: within(base.game, want.id) }), want);
   }
   private zone(one: One, base: Base): Zone {
     const own = {

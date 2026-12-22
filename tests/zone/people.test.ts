@@ -1,6 +1,10 @@
 import { expect, test } from 'vitest';
 import { Crowd } from '../../src/town/crowd';
-import { planOf, type People } from '../../src/zone/people';
+import { planOf, shares, type People } from '../../src/zone/people';
+import { SPOTS } from '../../src/zone/city/district';
+import part from '../../src/zone/open/people';
+import type { Zone } from '../../src/zone/open';
+import type { Live } from '../../src/crowd/view';
 import { PEOPLE } from '../../src/one/m3/people';
 import { GROUND } from '../../src/one/m3/ground';
 
@@ -20,4 +24,11 @@ test('they run from a fight and are back at their places when it is over', () =>
 test('nobody of the stair street lives in the ground of a camp', () => {
   for (const { residents } of [planOf(PEOPLE, 'stairs').plan]) for (const r of residents) for (const p of [...r.stops.map((s) => s.spot), ...r.walks.flatMap((w) => Array.from({ length: w.pts.length / 4 }, (_, i) => ({ x: w.pts[i * 4]!, z: w.pts[i * 4 + 2]! })))])
     for (const c of GROUND.camps) expect(p.z > c.box.min.z && p.z < c.box.max.z, `${r.id} in ${c.id}`).toBe(false);
+});
+test('the districts\' people come once, with the city, and not again for the district he is in, whatever its ground is called', async () => {
+  const scene = {}, at = SPOTS['west-market/bridge']!.at; let more: () => readonly Live[] = () => []; shares(scene, { joins(m) { more = m; } });
+  const zone = (o: object): Zone => ({ place: 'city', ground: { id: 'city' }, game: { scene, marks: SPOTS, hero: { pos: at, vel: { x: 0, y: 0, z: 0 } } }, clock: { between: () => true }, fight: { foes: [], seesAt: () => false, place: { phys: { cast: () => null, below: () => null } } }, ...o }) as unknown as Zone;
+  const run = await part.begin(zone({})); await new Promise((r) => setTimeout(r)); for (let i = 0; i < 90; i++) { run!.tick!(1 / 30); if (i < 9) await new Promise((r) => setTimeout(r, 40)); }
+  const ids = more().map((a) => a.who.id); expect(ids.length).toBeGreaterThan(15); expect(new Set(ids).size).toBe(ids.length);
+  expect(await part.begin(zone({ inside: true, place: 'called-otherwise', ground: { id: 'called-otherwise' } }))).toBeUndefined();
 });
