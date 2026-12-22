@@ -11,6 +11,8 @@ export const WARNING = { arc: 'tell_arc', ring: 'tell_ring', shot: 'tell_shot', 
 const BLOW: Record<Strike, SfxId | null> = { arc: 'enemy_swing', ring: 'boss_slam', shot: 'enemy_shot', pull: 'ropedart_swing', leap: 'land_heavy', dash: 'enemy_swing', smoke: 'lantern_pop', mark: null, call: null };
 /** two of the same warning are this far apart (s); the engine drops a sound asked for twice within 0.03 s */
 const APART = 0.09;
+/** how long the music keeps back for the warning of a heavy blow (s): as long as the longest of them sounds */
+const LONG = 0.5;
 
 /** Audible signatures follow the ordinary warning, so an unfamiliar variant
  * still carries the warning for the type of attack it is about to make. */
@@ -36,7 +38,7 @@ export function fightCues(fight: Fight, out: Speaker): void {
   const warn = (id: SfxId, pos: Vec3, heavy = false) => {
     const t = Math.max(fight.time, next.get(id) ?? 0);
     next.set(id, t + APART);
-    out.play(id, { pos: { ...pos }, delay: t - fight.time, ...(heavy ? { pitch: 0.8, volume: 1.3 } : {}) });
+    out.play(id, { pos: { ...pos }, delay: t - fight.time, ...(heavy ? { pitch: 0.8, volume: 1.3, hush: LONG } : {}) });
   };
   const at = (id: SfxId, pos?: Vec3, o: PlayOpts = {}) => out.play(id, pos ? { ...o, pos: { ...pos } } : o);
 

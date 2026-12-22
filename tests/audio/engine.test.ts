@@ -353,6 +353,16 @@ describe('speech', () => {
     expect(ctx.started.length - n0).toBe(drifted + 1);
   });
 
+  it('the music makes room for the warning of a heavy blow, and is back 0.3 s after it; the rain stays as it is', async () => {
+    const { e, ctx } = await freshEngine(), said: string[] = [];
+    const mix = e as unknown as Record<'musicDuck' | 'ambDuck', { gain: { setTargetAtTime(v: number, t: number, k: number): void } }>;
+    for (const id of ['musicDuck', 'ambDuck'] as const) mix[id].gain.setTargetAtTime = (v, t, k) => { said.push(`${id} ${v < 1 ? 'down' : 'up'} at ${(t - ctx.currentTime).toFixed(1)}, there in ${(k * 3).toFixed(2)}`); };
+    e.play('tell_leap', { spread: 0 });
+    expect(said).toEqual([]);
+    ctx.currentTime += 1;
+    e.play('tell_leap', { hush: 0.5 });
+    expect(said).toEqual(['musicDuck down at 0.0, there in 0.04', 'musicDuck up at 0.5, there in 0.30']);
+  });
   it('music, ambience and effects step back for the story, hardly for the street, and come back', async () => {
     const { e, run } = await freshEngine();
     const gains = e as unknown as Record<'musicUnder' | 'ambUnder' | 'sfxUnder', { gain: { target: number | null } }>;

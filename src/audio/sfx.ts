@@ -146,6 +146,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ t: 0.12, dur: 0.7, a: 0.2, peak: 0.28, type: 'bandpass', f: rand(380, 460), f2: rand(290, 330), q: 14 });
     for (let i = 0; i < 5; i++) s.noise({ t: rand(0.1, 0.85), dur: 0.018, peak: rand(0.1, 0.25), type: 'bandpass', f: rand(900, 2200), q: 2 });
   } },
+  // a steel post breaks: one hard crack over the whole street, the post ringing after it, and quiet before the next (0.4 s) so that they can be counted
+  steel_snap: { g: 1.3, sp: 1, ref: 35, duck: 0.35, fn: (s) => {
+    transient(s, 0, 1, 3200);
+    s.noise({ dur: 0.05, peak: 0.9, type: 'highpass', f: 1800, q: 0.7 });
+    thump(s, 0, 150, 55, 0.16, 0.9);
+    s.ring({ t: 0.004, f: rand(390, 430), r: [1, 2.32, 4.25, 6.63], dur: 0.28, peak: 0.3 });
+    s.noise({ t: 0.03, dur: 0.18, peak: 0.25, type: 'bandpass', f: 1700, f2: 700, q: 5 });
+  } },
   block_fall: { g: 0.8, sp: 1, ref: 12, duck: 0.2, fn: (s) => {
     thump(s, 0, 85, 34, 0.35, 0.9);
     s.noise({ dur: 0.3, peak: 0.5, color: 'b', type: 'lowpass', f: 1900, f2: 260, q: 0.7 });
@@ -412,7 +420,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.34, a: 0.2, peak: 0.5, type: 'bandpass', f: 1500, f2: 4600, q: 5 });
     s.tone({ f: 420, f2: 840, dur: 0.32, a: 0.16, peak: 0.09, w: 'triangle' });
   } },
-  tell_ring: { g: 0.5, sp: 0.3, ref: 12, fn: (s) => { // a weight lifted: low, climbing, shaking
+  tell_ring: { g: 1, sp: 0.3, ref: 12, fn: (s) => { // a weight lifted: low, climbing, shaking
     const o = s.tone({ f: 58, f2: 150, dur: 0.48, a: 0.3, peak: 0.6, w: 'sawtooth', to: s.filter('lowpass', 520, 2) });
     s.lfo(o.frequency, 18, 10, 0, 0.48);
   } },
@@ -420,15 +428,15 @@ export const RECIPES: Record<SfxId, Recipe> = {
     click(s, 0, 2400, 0.7, 0.03); click(s, 0.09, 3300, 0.8, 0.03);
     s.tone({ t: 0.13, f: 1250, f2: 1900, dur: 0.3, a: 0.04, peak: 0.07, w: 'square' });
   } },
-  tell_pull: { g: 3, sp: 0.4, ref: 11, fn: (s) => { // a rope whirled: three turns, faster
+  tell_pull: { g: 6, sp: 0.4, ref: 11, fn: (s) => { // a rope whirled: three turns, faster
     for (const [t, d] of [[0, 0.17], [0.17, 0.14], [0.31, 0.12]]) whoosh(s, t, 500, 1300, 600, d, 0.6, 3);
   } },
-  tell_leap: { g: 2.8, sp: 0.4, ref: 12, fn: (s) => { // a creak overhead
+  tell_leap: { g: 5.6, sp: 0.4, ref: 12, fn: (s) => { // a creak overhead
     const o = s.tone({ f: 250, f2: 390, dur: 0.4, a: 0.05, peak: 0.45, w: 'sawtooth', to: s.filter('bandpass', 980, 6) });
     s.lfo(o.frequency, 31, 45, 0, 0.4);
     click(s, 0.36, 1500, 0.35, 0.03);
   } },
-  tell_dash: { g: 1.5, sp: 0.2, ref: 13, fn: (s) => { // a charge whining up, then cut off
+  tell_dash: { g: 2.4, sp: 0.2, ref: 13, fn: (s) => { // a charge whining up, then cut off
     s.fm({ f: 300, f2: 1500, ratio: 2, idx: 2, dur: 0.42, a: 0.3, peak: 0.14, w: 'sawtooth' });
   } },
   tell_smoke: { g: 1.2, sp: 0.6, ref: 9, fn: (s) => { // a fuse

@@ -35,6 +35,8 @@ describe('the sound of a fight', () => {
         seen.add(e.tell.attack.strike);
         expect(warnings[i].id).toBe(WARNING[e.tell.attack.strike]);
         expect(warnings[i].o.pos).toBeDefined();
+        // (the music makes room for a heavy one)
+        expect(!!warnings[i].o.hush).toBe(!!e.tell.attack.heavy);
         // late by no more than a warning can be and still be one
         expect(warnings[i].t - e.t).toBeLessThan(0.2);
         expect(e.tell.strikeAt - warnings[i].t).toBeGreaterThan(0.3);

@@ -31,6 +31,8 @@ const UNDER = { music: [1, 0.85, 0.35], amb: [1, 0.9, 0.5], sfx: [1, 1, 0.65] } 
 /** it stays back this long (s) after a line, so it does not pump between two */
 const UNDER_HOLD = 0.6;
 const RATE_LIMIT = 0.03;
+/** what is left of the music while a heavy blow is announced: 4 dB less */
+const HUSH = 0.63;
 const LOOKAHEAD = 0.15;
 
 interface Volumes {
@@ -312,10 +314,14 @@ export class AudioEngine {
       head.connect(rec.ui ? this.uiVol : this.sfxWorld);
       if (!this.recorded?.play(id, v, t, pitch)) rec.fn(new S(ctx, this.bank!, v, t, pitch));
       if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
+      if (opts?.hush) this.hush(opts.hush, t);
     } catch (e) {
       report(e);
     }
   }
+
+  /** a way in for a part that brings sounds of its own (one/sound.ts): volume, mute and the dip under speech hold for them too. Null until there is sound */
+  into(bus: 'sfx' | 'ambience' | 'music'): { ctx: AudioContext; to: AudioNode } | null { return this.ctx && this.everRan ? { ctx: this.ctx, to: bus === 'sfx' ? this.sfxWorld : bus === 'music' ? this.musicVol : this.ambVol } : null; }
 
   /** `ref`: full loudness up to here (m); `fall`: how fast it goes after that */
   private hear(pos: Vec3, ref: number, fall: number): Placed {
@@ -375,6 +381,16 @@ export class AudioEngine {
         g.setTargetAtTime(1, t + 0.18, 0.35);
       });
     }
+  }
+
+  /** the music steps back about 4 dB for so long (s), and is back 0.3 s later */
+  private hush(secs: number, t: number): void {
+    const g = this.musicDuck.gain;
+    quiet(() => {
+      g.cancelScheduledValues(t);
+      g.setTargetAtTime(HUSH, t, 0.015);
+      g.setTargetAtTime(1, t + clamp(fin(secs, 0), 0, 2), 0.1);
+    });
   }
 
   // ---------------------------------------------------------------- loops
