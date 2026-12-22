@@ -519,6 +519,9 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
   redraws them as rules, or the game would hold a city that was never tested. For these
   pieces the city's own repaired tester decides, before the lock. B4a decides for whatever is
   added later by rule. Twenty supports taken away in both must bring down the same things.
+  Its page calls `roundHim` (`src/page/round.ts`) before the first lamp is hung. That one call
+  switches on what B17 built: floors that stop the light, a field of light and a map of the
+  rain that go with him. `tests/core/levels.test.ts` notices when a page forgets it.
 - **B4c** The zone compiles, stands, and is on film with a person for scale.
 - **B5** Fails the rejected city. It never reads the plan file.
 - **B6** On a plain test ground he walks beside walls on 3 to 30% leans without sticking.
