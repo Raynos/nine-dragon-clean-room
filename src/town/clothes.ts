@@ -71,6 +71,15 @@ export function cut(seed: number, age: number, o: { hat?: boolean; long?: boolea
   };
   return o.work ? atWork(base, o.work) : base;
 }
+/** those clothes in the colours somebody wears them in: every mark is replaced */
+export function inDye(o: Outfit, d: Dye): Outfit {
+  const marks: readonly (readonly [RGB, RGB])[] = [[COAT, d.coat], [TRIMMED, d.trim], [LEG, d.legs]];
+  const go = (v: unknown): unknown => {
+    if (Array.isArray(v)) return marks.find(([m]) => v.length === 3 && m.every((c, k) => c === v[k]))?.[1] ?? v;
+    return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, go(w)])) : v;
+  };
+  return go(o) as Outfit;
+}
 /** Of a vertex's colour: how much of each dye it takes, or null for a colour of its own (skin, hair, leather, straw). */
 export function dyed(r: number, g: number, b: number): [number, number, number] | null {
   const most = Math.max(r, g, b);

@@ -1,7 +1,7 @@
 // The pale light of the open sky over a deep street, on people: from above and from the far end, so that whoever stands in
 // the middle has an edge of light and does not go black. Cloth is so dark that a scene's few lamps leave nothing of it.
 import * as THREE from 'three/webgpu';
-import { attribute, cameraWorldMatrix, float, mix, normalize, normalView, positionGeometry, positionViewDirection, positionWorld, sin, smoothstep, uniform, vec3, vec4 } from 'three/tsl';
+import { attribute, cameraWorldMatrix, float, mix, normalize, normalView, positionGeometry, positionView, positionViewDirection, positionWorld, sin, smoothstep, uniform, vec3, vec4 } from 'three/tsl';
 
 /** the sky's colour, and how much of it reaches them; from where; and how much runs along the edges */
 export const SKY = { /** the line along whoever has the open end of the street behind them */ rim: uniform(0.7), /** how wet the hems are, 0 to 1 */ hems: uniform(1), /** how much deeper this light sees the folds than the lamps do */ folds: uniform(0.35), colour: uniform(new THREE.Color(0.62, 0.84, 1)), much: uniform(0), from: uniform(new THREE.Vector3(0.15, 0.72, -0.68)), edge: uniform(0.9), around: uniform(0.35) };
@@ -9,7 +9,13 @@ export const SKY = { /** the line along whoever has the open end of the street b
 /** The lit shops on both sides of a street that runs along z: how far the fronts are from its middle (m), how bright they are, their two colours */
 export const SHOPS = { /** how much light comes from behind the lens */ front: uniform(0.62), half: uniform(6.4), much: uniform(0), warm: uniform(new THREE.Color(1, 0.56, 0.24)), neon: uniform(new THREE.Color(1, 0.3, 0.62)) };
 
+/** The air of a sunny street: from 18 m on people lose a little of their colour to it, and get a little of the sky's: `much` of it at 50 m */
+export const AIR = { colour: uniform(new THREE.Color(0.4, 0.5, 0.64)), much: uniform(0.36) };
 /* eslint-disable @typescript-eslint/no-explicit-any */
+export function dayAir(m: THREE.Material): void {
+  const n = m as any, far: any = smoothstep(18, 50, (positionView as any).z.negate()).mul(AIR.much), glow: any = (vec3 as any)(AIR.colour).mul(far);
+  n.colorNode = n.colorNode.mul(far.oneMinus()); n.emissiveNode = n.emissiveNode ? n.emissiveNode.add(glow) : glow;
+}
 /** TSL: whether the shops have power at a place, 0 to 1 (CityAir.weather().power): when a district goes dark, so do its people. Set it before anybody is made */
 export const POWER: { at: any } = { at: float(1) };
 export function skyLight(m: THREE.Material, /** its points say what they are made of (hero/geo.ts, MAT) */ parts = false): void {

@@ -100,7 +100,7 @@ export function nightRoster(n = 24): Wanted[] {
 }
 
 /** Up in the sun: shirts and blouses, vests, thin trousers, cloth shoes; washed out and light, a check or a flower here and there */
-const SHIRT = [0xdcd8cd, 0xd0ccc2, 0xdedad1, 0xc2b8a2, 0xb9c6cd, 0xd8d6cf, 0xa6b8ab, 0xb0c2d0, 0x8fa5bc, 0xccbf9a, 0xdad7cc, 0xc9a7a2].map(hex), SLACKS = [0x6a6e74, 0x57606c, 0x7c7466, 0x8a8272, 0x4f565e, 0x9a9282].map(hex), LIGHT_TRIM = [0x7f95a0, 0x6a8f9a, 0xa89a72, 0x8a9a86].map(hex);
+const SHIRT = [0xcfc9ba, 0xb3aea3, 0xdedad1, 0xb8ab92, 0xb9c6cd, 0xa9a89f, 0xa6b8ab, 0xb0c2d0, 0x8fa5bc, 0xccbf9a, 0xdad7cc, 0xc9a7a2].map(hex), SLACKS = [0x6a6e74, 0x57606c, 0x7c7466, 0x8a8272, 0x4f565e, 0x9a9282].map(hex), LIGHT_TRIM = [0x7f95a0, 0x6a8f9a, 0xa89a72, 0x8a9a86].map(hex);
 export function sunDye(seed: number): Dye { return { coat: pick(SHIRT, seed, 181), trim: pick(LIGHT_TRIM, seed, 182), legs: pick(SLACKS, seed, 183) }; }
 const SHOE = hex(0x3a342e), SANDAL = hex(0x8f7050), WHITE = hex(0xdedacf), PEARL = hex(0xb4aea0), SUN_HAT = { col: hex(0xc9a86a), radius: 0.24, height: 0.12 };
 /** `at`: his the open shirt and the bird; hers the sunshade; the carter's bare arms */
@@ -111,7 +111,7 @@ export function sunRoster(n = 24): Wanted[] {
     const w: Wear = { coat: { hem: look === 'granny' ? 0.74 : child ? 0.82 : 0.8 + 0.04 * k, sleeve: k < 0.75 ? 0.62 + 0.3 * k : 1.5, belt: null, sash: null }, boots: { col: SHOE, top: 1.8, sole: 0.016 }, wraps: null, buttons: PEARL,
       ...(look === 'granny' && { satchel: hex(0x8a6a42) }), hat: null, cap: null, band: null };
     const { wear, ...rest } = SHAPE[i] ?? {}, d = dress(o, w), hat = i % 6 === 3 ? SUN_HAT : null;
-    const lady = look === 'granny' || look === 'bun' || look === 'shop' && rest.hair !== undefined, plain: Plain = lady ? { cut: 'blouse', sleeve: 0.5 + 0.2 * k, hem: 0.17 + 0.05 * k, print: i % 4 === 3 ? 'check' : 'flowers' } : child && i % 2 || look === 'porter' && i % 3 ? { cut: 'singlet', hem: 0.18 } : { cut: 'shirt', sleeve: k > 0.8 ? 1.8 : 0.56 + 0.14 * k, hem: 0.19 + 0.05 * k, print: child ? 'flowers' : ([undefined, 'check', undefined, 'stripes', 'check'] as const)[i % 5] };
+    const lady = look === 'granny' || look === 'bun' || look === 'shop' && rest.hair !== undefined, plain: Plain = lady ? { cut: 'blouse', sleeve: 0.5 + 0.2 * k, hem: 0.17 + 0.05 * k, print: i % 4 === 3 ? 'check' : 'flowers' } : child && i % 2 ? { cut: 'singlet', hem: 0.18 } : { cut: 'shirt', sleeve: k > 0.8 ? 1.8 : 0.56 + 0.14 * k, hem: 0.19 + 0.05 * k, print: child ? 'flowers' : ([undefined, 'check', undefined, 'stripes', 'check'] as const)[i % 5] };
     const out: Wanted = { ...d, plain, tied: cook, pleats: 0.22, loose: child ? 0.7 : 0.75, params: { ...d.params, height: rest.height ?? d.params!.height, build: (rest.build ?? 0) * 0.7, ...(rest.muscle && { muscle: rest.muscle }) }, outfit: { ...d.outfit, hat, hood: null, scarf: null, ...(lady && { boots: { ...d.outfit.boots, top: 1.95 } }) } };
     if (i === 0) return { ...out, key: OLD_MAN, plain: { cut: 'open' }, params: { ...out.params, age: 74, height: 1.66, build: -0.35 }, outfit: { ...out.outfit, satchel: null, hair: { ...out.outfit.hair, col: hex(0x74726c) }, coat: { ...out.outfit.coat, sleeve: 0.85, hem: 0.76 } } };
     if (i === 2) return { ...out, key: GRANNY, plain: { cut: 'blouse', sleeve: 0.6, hem: 0.2, print: 'flowers' }, params: { ...out.params, age: 68, height: 1.54 }, outfit: { ...out.outfit, hat: null } };
@@ -120,7 +120,7 @@ export function sunRoster(n = 24): Wanted[] {
     if (i === 7) return { ...out, key: MOTHER, plain: { cut: 'blouse', sleeve: 0.55, hem: 0.2, print: 'flowers' }, params: { ...out.params, age: 33, height: 1.6, build: 0.1 }, outfit: { ...out.outfit, boots: { ...out.outfit.boots, col: SANDAL }, satchel: null, hat: null } };
     if (i === 6) return { ...out, key: BOY, plain: { cut: 'singlet', hem: 0.15, legs: 0.86 }, outfit: { ...out.outfit, boots: { ...out.outfit.boots, col: SANDAL }, satchel: null, hat: null, hair: { ...out.outfit.hair, style: 'short' } } };
     if (i === 9) return { ...out, key: GIRL, plain: { cut: 'blouse', sleeve: 0.4, hem: 0.42, print: 'flowers', legs: 0.4 }, params: { ...out.params, sex: 1 }, outfit: { ...out.outfit, boots: { ...out.outfit.boots, col: SANDAL }, satchel: null, hat: null, hair: { ...out.outfit.hair, style: 'bun' } } };
-    if (i === 17) return { ...out, key: BEARER, plain: { cut: 'singlet', hem: 0.18 }, params: { ...out.params, age: 41, height: 1.68, build: -0.1, muscle: 0.6 }, outfit: { ...out.outfit, satchel: null, hat: SUN_HAT } };
+    if (i === 17) return { ...out, key: BEARER, plain: { cut: 'shirt', sleeve: 0.6, hem: 0.2, print: 'check' }, params: { ...out.params, age: 41, height: 1.68, build: -0.1, muscle: 0.6 }, outfit: { ...out.outfit, satchel: null, hat: SUN_HAT } };
     return out;
   });
 }

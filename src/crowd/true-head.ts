@@ -24,7 +24,7 @@ export class TrueHead {
     if (tone) {
       const half = tone.map((c, k) => Math.sqrt(c * own[k])), skin = one.group.children.find((m) => (m as THREE.Mesh).isMesh) as THREE.Mesh, m = skin.material as THREE.MeshPhysicalNodeMaterial;
       m.colorNode = (m.colorNode as unknown as { mul(v: unknown): THREE.Node }).mul(vec3(half[0] / tone[0], half[1] / tone[1], half[2] / tone[2])) as typeof m.colorNode;
-      body.mottle(0.09);
+      body.mottle(0.09, [0.94, 1.06, 1.12]);
     }
     body.group.add(one.group); this.follow(0); one.settle();
   }

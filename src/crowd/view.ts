@@ -5,18 +5,21 @@ import * as THREE from 'three/webgpu';
 import { angDiff, hash2 } from '../core/rng';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
-import { dyeOf, type Dye, type RGB } from '../town/clothes';
+import type { GangRole } from '../hero/gang';
+import type { CreateOptions } from '../hero/hero';
+import { dyeOf, inDye, type Dye, type RGB } from '../town/clothes';
 import type { Live as Lives } from '../town/crowd';
 import { Figures, clipOf, material as figureMaterial } from '../town/figures';
 import { LOOP, SEAT } from '../town/jobs';
 import { like, lookOf, type LookId } from '../town/looks';
+import { ornaments } from '../town/portrait';
 import { Body, Bones, skinOf } from './body';
 import { ROSTER, wanted, type Wanted } from './cut';
 import { cast } from './making';
 import type { FloorShade } from './floor-shade';
 import type { Bend, Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
-import { skyLight } from './sky';
+import { dayAir, skyLight } from './sky';
 import { pressed, type SunShade } from './sun-shade';
 import type { Thing, Things } from './things';
 
@@ -39,7 +42,7 @@ const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle'
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
-/** whether bodies past ten metres have the light shader (lite.ts). Set it before anybody is made */
+/** whether bodies past six metres have the light shader (lite.ts). Set it before anybody is made */
 export const LITE = { on: false };
 export interface ViewOptions {
   /** a finished head (src/faces) for whoever is cut under that name */ heads?: Readonly<Record<string, string>>; /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
@@ -93,7 +96,7 @@ export class CrowdView {
     await cast(all.slice(0, n), (c, i) => {
       const from = performance.now(), o = all[i];
       this.cut += c.ms;
-      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (night && !this.figures.size) skyLight(f.mesh.material as THREE.Material); this.figures.set(o.look, f); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
+      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (!this.figures.size) { if (night) skyLight(f.mesh.material as THREE.Material); else if (this.o.sun) dayAir(f.mesh.material as THREE.Material); } this.figures.set(o.look, f); this.group.add(f.mesh); const { sun } = this.o; if (sun) sun.add(f.mesh, (this.press ??= figureMaterial(f.mesh.userData.pic as THREE.DataTexture, (p) => pressed(p, sun.way)))); }
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
         face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
@@ -198,6 +201,12 @@ export class CrowdView {
     }
     for (const b of free) b.who = null;
     return got;
+  }
+  /** Whom they are drawn as at this moment, in the colours they wear, so that somebody else can go on drawing the same person (yard/bodies.ts). Which body
+   * somebody has depends on who else is near, not on their seed: ask before they leave the crowd. Null while they are a figure */
+  roleOf(id: string): (GangRole & Required<Pick<CreateOptions, 'fittings'>>) | null {
+    const b = this.pool.find((k) => k.who === id); if (!b?.worn) return null;
+    const { params, seed, outfit, look, variation } = b.o; return { params, seed, outfit: inDye(outfit, b.worn), fittings: (w) => ornaments(w, look, variation) };
   }
   /** between two thoughts they go on as they were going: the far ones think only now and then */
   private place({ a, key }: One, dt: number): Shown {

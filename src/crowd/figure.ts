@@ -72,9 +72,11 @@ export function farFigure(rig: Rig, o: Wanted): ReturnType<typeof partsOf> {
   // (a face is told from the back of a head by its eyes, brows and mouth: a few flat marks, a hair's breadth off the skin)
   const onFace = (x: number, y: number): Vector3 => { const b = y < 0.155 ? mix(0.09, 0.083, (y - 0.1) / 0.055) : mix(0.083, 0.062, (y - 0.155) / 0.05), a = y < 0.155 ? mix(0.072, 0.068, (y - 0.1) / 0.055) : mix(0.068, 0.052, (y - 0.155) / 0.05), c = y < 0.155 ? mix(0.004, 0.01, (y - 0.1) / 0.055) : mix(0.01, 0.026, (y - 0.155) / 0.05); return new Vector3(x * k, tip - y * k, z + (c + b * Math.sqrt(1 - (x / a) ** 2) + 0.003) * k); };
   const mark = (x: number, y: number, w: number, h: number, c: RGB, slant = 0): void => { const sk = new Skin().one(id.head), v = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => g.vert(onFace(x + i * w, y + j * h + i * slant), sk, 0, 0, MAT.skin, [c[0], c[1], c[2]])); g.tri(v[0], v[1], v[2]); g.tri(v[0], v[2], v[3]); };
-  const deep = tone.map((c, i) => c * [0.5, 0.42, 0.4][i]), brow = (out.hair.style === 'bald' ? tone : out.hair.col).map((c) => c * 0.6);
-  for (const e of [-1, 1]) { mark(e * 0.031, 0.114, 0.017, 0.01, deep); mark(e * 0.031, 0.099, 0.018, 0.0038, brow, -e * 0.002); }
-  mark(0, 0.187, 0.019, 0.0045, tone.map((c, i) => c * [0.62, 0.4, 0.38][i]));
+  const deep = tone.map((c, i) => c * [0.3, 0.23, 0.22][i]), brow = (out.hair.style === 'bald' ? tone : out.hair.col).map((c) => c * 0.6);
+  for (const e of [-1, 1]) { mark(e * 0.031, 0.116, 0.021, 0.0125, deep); mark(e * 0.032, 0.0975, 0.022, 0.006, brow, -e * 0.002); }
+  mark(0, 0.16, 0.017, 0.006, tone.map((c, i) => c * [0.5, 0.4, 0.38][i]));
+  // (in two halves, or its middle lies inside the round of the chin)
+  for (const e of [-1, 1]) mark(e * 0.0125, 0.186, 0.0125, 0.006, tone.map((c, i) => c * [0.42, 0.22, 0.2][i]));
   const { hair, hat, scarf, cap } = out;
   if (hair.style !== 'bald') {
     // (lower at the nape than over the brow)

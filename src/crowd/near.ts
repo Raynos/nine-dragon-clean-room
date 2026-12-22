@@ -82,13 +82,13 @@ export function plainClothes(W: Wardrobe, seed: number, o: Plain): void {
   // (folds: long ones that hang from chest and shoulder blades and open towards the hem, a pull from each shoulder to the arm's pit, and a slack roll over the hip)
   const folds = (y: number, a: number): number => {
     const hang = ss(B.chestY + 0.05 * s, hem, y), pull = Math.exp(-(((y - M.shY + 0.09 * s) / (0.06 * s)) ** 2)), slack = Math.exp(-(((y - yb - 0.02 * s) / (0.06 * s)) ** 2)), side = Math.abs(Math.sin(a));
-    return s * (hang * (0.01 * Math.sin(a * 7 + own + 1.1 * Math.sin(y * 9 + own)) + 0.004 * Math.sin(a * 13 + 2 + own + y * 6)) + 0.005 * pull * Math.sin((y / s) * 62 + side * 5 + own) * side + 0.006 * slack * side * Math.sin((y / s) * 48 + a * 2));
+    return s * (hang * (0.0065 * Math.sin(a * 5 + own + 0.5 * Math.sin(y * 4 + own)) + 0.002 * Math.sin(a * 9 + 2 + own + y * 2)) + 0.004 * pull * Math.sin((y / s) * 62 + side * 5 + own) * side + 0.0025 * slack * (1 - ss(0.4, 0.5, (B.chestY - hem) / s)) * (0.35 + 0.65 * side) * Math.sin((y / s) * 48 + a * 2));
   };
   const on = (y: number, a: number, off: number, p: Vector3): Vector3 => g.ringPoint(cut(y), a, folds(y, a) * ss(top, top - 0.05 * s, y) + off, p);
   sheet(W, 48, 24, (u, v, out, p) => {
     const y = v < 0.72 ? mix(hem, sh, v / 0.72) : mix(sh, top, (v - 0.72) / 0.28), from = open(y, 1), to = Math.PI * 2 - open(y, -1), a = mix(from, to, u), edge = Math.exp(-((Math.min(u, 1 - u) / 0.035) ** 2));
     // (the two front edges swing out from the vest, one a little more; the hem is not quite level)
-    on(y, a, out + s * edge * (opened ? 0.006 + (u < 0.5 ? 0.016 : 0.009) * ss(B.chestY, hem, y) : u < 0.5 ? 0.006 : -0.004), p); p.y += s * 0.012 * Math.sin(a + 0.6 + own) * ss(yb, hem, y);
+    on(y, a, out + s * edge * (opened ? 0.006 + (u < 0.5 ? 0.016 : 0.009) * ss(B.chestY, hem, y) : u < 0.5 ? 0.006 : -0.004), p); p.y += s * (0.008 * Math.sin(a + 0.6 + own) + 0.003 * Math.sin(a * 3 + own * 2)) * ss(yb, hem, y);
   }, (u, v) => { const seam = Math.min(u, 1 - u) < 0.03 || v < 0.05 ? 0.86 : 1; return [shirt[0] * seam, shirt[1] * seam, shirt[2] * seam]; }, 0.004, print, opened ? 'all' : 'hem');
   // buttons down the front of whatever is closed
   if (!opened) for (let i = 0; i < 6; i++) { const q = on(mix(hem + 0.05 * s, M.shY - 0.02 * s, i / 5), 0.0, 0.0125 * s, new Vector3()); strip(W, [q.clone().add(new Vector3(0, -0.0055 * s, 0)), q.clone().add(new Vector3(0, 0.0055 * s, 0))], X, () => 0.0055 * s, 0.002 * s, MAT.cloth, [0.3, 0.28, 0.25], bones); }
@@ -111,7 +111,7 @@ function singlet(W: Wardrobe, round: (y: number, off: number) => Ring, hem: numb
   const top = (a: number): number => { const side = Math.abs(Math.sin(a)), front = Math.cos(a) > 0 ? 0.1 : 0.05; return M.shY + s * (side < 0.6 ? mix(-front, 0.012, ss(0.25, 0.55, side)) : mix(0.012, -0.115, ss(0.66, 0.92, side))); };
   const on = (y: number, a: number, out: number, p: Vector3): Vector3 => {
     const r = round(y, 0.012), k = ss(M.shY - 0.16 * s, hem, y), t = B.torso(Math.max(y, B.crotchY)), seat = 0.031 * s * ss(yb + 0.06 * s, yb - 0.04 * s, y), low = Math.exp(-(((y - yb - 0.02 * s) / (0.06 * s)) ** 2));
-    return g.ringPoint({ ...r, rx: Math.max(r.rx, chest.rx * (1 - 0.07 * k), t.w + seat), rz: Math.max(r.rz, chest.rz * (1 - 0.05 * k), t.f + seat), rzb: Math.max(r.rzb!, chest.rzb! * (1 - 0.08 * k), t.b + seat) }, a, out + s * (k * 0.007 * Math.sin(a * 8 + own + Math.sin(y * 11)) + low * 0.005 * Math.sin((y / s) * 50 + a * 3)), p);
+    return g.ringPoint({ ...r, rx: Math.max(r.rx, chest.rx * (1 - 0.08 * Math.sin(Math.PI * Math.min(1, k * 1.1)) - 0.04 * k), t.w + seat), rz: Math.max(r.rz, chest.rz * (1 - 0.05 * k), t.f + seat), rzb: Math.max(r.rzb!, chest.rzb! * (1 - 0.08 * k), t.b + seat) }, a, out + s * (k * (0.006 * Math.sin(a * 5 + own + 0.5 * Math.sin(y * 4)) + 0.002 * Math.sin(a * 9 + own)) + low * (0.007 + 0.002 * Math.sin((y / s) * 50 + a * 3))), p);
   };
   const skin: RGB = [B.skinTone[0] * BODY_TINT, B.skinTone[1] * BODY_TINT, B.skinTone[2] * BODY_TINT];
   for (const side of ['L', 'R'] as const) {
@@ -119,18 +119,18 @@ function singlet(W: Wardrobe, round: (y: number, off: number) => Ring, hem: numb
     g.tube([[-0.32, -0.03], [-0.24, -0.012], [-0.12, -0.002], [0, 0.003], [0.1, 0.006], [0.25, 0.004], [0.4, 0.0005]].map(([t, grow]) => ({ ...B.limbRing('arm', side, t, grow * s), s: t })), 16, { mat: MAT.skin, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, Math.max(0, r.s!), o), col: (_r, _i, _a, o) => { o[0] = skin[0]; o[1] = skin[1]; o[2] = skin[2]; } });
     g.smooth(m);
   }
-  sheet(W, 48, 18, (u, v, out, p) => { const a = u * Math.PI * 2; on(mix(hem, top(a), v), a, out, p); }, (_u, v) => { const k = v < 0.04 || v > 0.96 ? 0.85 : 1; return [c[0] * k, c[1] * k, c[2] * k]; }, 0.007, 0, 'hem');
+  sheet(W, 48, 18, (u, v, out, p) => { const a = u * Math.PI * 2; on(mix(hem, top(a), v), a, out, p); p.y += s * (0.008 * Math.sin(a + own) + 0.003 * Math.sin(a * 3 + own)) * (1 - v) ** 3; }, (_u, v) => { const k = v < 0.04 || v > 0.96 ? 0.85 : 1; return [c[0] * k, c[1] * k, c[2] * k]; }, 0.007, 0, 'hem');
   for (const side of [-1, 1]) {
     const f = on(M.shY + 0.004 * s, side * 0.6, 0.002 * s, new Vector3()), b = on(M.shY + 0.004 * s, Math.PI - side * 0.6, 0.002 * s, new Vector3()), path = [0, 1, 2, 3, 4, 5, 6].map((i) => { const t = i / 6; return f.clone().lerp(b, t).add(new Vector3(0, Math.sin(t * Math.PI) * 0.055 * s, 0)); });
     strip(W, path, new Vector3(1, 0, 0), () => 0.02 * s, 0.003 * s, MAT.cloth, [c[0], c[1], c[2]], (p, _t, o) => B.torsoSkin(p, o));
   }
 }
 
-/** the shirt's cut at height y, which ends at `hem`: on him down to the chest, then straight down, and always a finger outside the trousers' seat */
+/** the shirt's cut at height y, which ends at `hem`: on him down to the chest, then in a little at the waist and down (a dress, which is longer, opens towards its hem), and always a finger outside the trousers' seat */
 export function shirtRing(W: Wardrobe, hem: number, y: number): Ring {
   const { B } = W, s = B.s, chest = dressRing(W, B.chestY, 0.008 * s);
   if (y >= B.chestY) return dressRing(W, y, 0.008 * s);
-  const r = dressRing(W, y, 0.012 * s), k = Math.min(1, (B.chestY - y) / (B.chestY - hem)), less = 1 - 0.05 * Math.sin(Math.PI * Math.min(1, k * 1.2)), t = B.torso(Math.max(y, B.crotchY)), seat = 0.036 * s * ss(0.2, 0.6, k), z = mix(r.c.z, chest.c.z, 0.6);
+  const r = dressRing(W, y, 0.012 * s), k = Math.min(1, (B.chestY - y) / (B.chestY - hem)), long = ss(0.4, 0.5, (B.chestY - hem) / s), less = 1 + 0.16 * long * k - mix(0.07, 0.05, long) * Math.sin(Math.PI * Math.min(1, k * 1.15)), t = B.torso(Math.max(y, B.crotchY)), seat = 0.042 * s * ss(0.15, 0.75, k), z = mix(r.c.z, chest.c.z, 0.6);
   return { ...r, rx: Math.max(r.rx, chest.rx * less + 0.012 * s * k, t.w + seat), rz: Math.max(r.rz, chest.rz * (less - 0.03) + 0.01 * s * k, t.f + seat + t.cz - z), rzb: Math.max(r.rzb!, chest.rzb! * less + 0.004 * s * k, t.b + seat - t.cz + z), n: mix(r.n ?? 2, 2.2, k), c: new Vector3(0, y, z) };
 }
 
@@ -167,7 +167,7 @@ function sleeve(W: Wardrobe, end: number, wide: number, print: number, own: numb
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, Math.max(0, r.s!), o),
       uv1: (_p, out, r) => { out[0] = 0; out[1] = r.s! < end - 0.001 ? print : 0; },
       col: (r, i, _a, o) => { const k = i === last ? 0.25 : i === last - 1 ? 0.5 : Math.abs(r.s! - end + 0.07) < 0.02 ? 0.84 : 1;  o[0] = c[0] * k; o[1] = c[1] * k; o[2] = c[2] * k; },
-      disp: (r, i, a) => i >= last - 1 || r.s! < 0 ? 0 : s * ss(0, 0.2, r.s!) * (0.006 * Math.sin(a * 4 + own + r.s! * 6 + (side === 'L' ? 0 : 2)) + 0.0045 * Math.sin(r.s! * 34 + 2 * Math.sin(a)) * (0.5 + 0.5 * Math.cos(a - 1))),
+      disp: (r, i, a) => i >= last - 1 || r.s! < 0 ? 0 : s * ss(0, 0.2, r.s!) * (0.004 * Math.sin(a * 4 + own + r.s! * 6 + (side === 'L' ? 0 : 2)) + 0.003 * Math.sin(r.s! * 34 + 2 * Math.sin(a)) * (0.5 + 0.5 * Math.cos(a - 1))),
     });
     g.smooth(m);
   }

@@ -18,7 +18,7 @@ import { sunPrint, tailorLight, threads } from '../town/stitching';
 import type { TrueHead } from './true-head';
 import type { Cast, Cut, Wanted } from './cut';
 import { liteMaterial } from './lite';
-import { skyLight } from './sky';
+import { dayAir, skyLight } from './sky';
 import { placed } from '../look/before';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -26,6 +26,8 @@ import { placed } from '../look/before';
 /** From here on somebody is small in the picture and has the smallest mesh (m, as a common lens would see them; 6.4 is some 300 pixels).
  * Off until it is measured whether triangles are what a body costs. Set it before the first frame */
 export const THIN = { from: Infinity };
+/** from so near on somebody has the light shader, if there is one (as metres before a common lens: view.ts) */
+const PLAIN = 6;
 const TURN = 0.45;
 
 /** the bones of everybody who has a body: three texels a bone, a row a person; and below them all once more, as they were a frame ago (before.ts) */
@@ -56,9 +58,9 @@ const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userDa
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
 
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
-export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for ten metres and more (lite.ts) */ lite = false): THREE.Material {
+export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for six metres and more (lite.ts) */ lite = false): THREE.Material {
   const { material: whole, uniforms: u } = heroMaterial({ face, hair: true }), m = lite ? liteMaterial({ face, wet: u.wet, skinWet: u.skinWet }) : whole;
-  if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else sunPrint(m);
+  if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else { sunPrint(m); dayAir(m); }
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
   const one = (b: any, k: number, was: number): any => textureLoad(bones.picture, ivec2(int(b).mul(3).add(k), row.add(was)));
@@ -106,9 +108,10 @@ export class Body {
   readonly doll: Doll;
   readonly rig: Rig; readonly anim: Animator; /** a finished head in place of their own */ head: TrueHead | null = null; private readonly skull: readonly [number, number]; private readonly inverse: THREE.Quaternion[];
   private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
-  private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
+  private plain = false; private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
 
-  constructor(o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, material: THREE.Material, /** past ten metres */ light = material) {
+  /** the colours of whoever has this body now */ worn: Dye | null = null;
+  constructor(readonly o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, private readonly whole: THREE.Material, /** past six metres */ private readonly light = whole) {
     const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
     this.look = o.look; this.key = o.key; this.own = o.arms !== undefined; this.habit = (row * 0.618 + 0.13) % 1; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
@@ -123,7 +126,7 @@ export class Body {
       m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
       return m;
     };
-    this.near = mesh(b.idx, 'resident', material); this.far = mesh(b.far, 'resident far', light); this.small = mesh(b.small, 'resident small', light);
+    this.near = mesh(b.idx, 'resident', whole); this.far = mesh(b.far, 'resident far', light); this.small = mesh(b.small, 'resident small', light);
     this.group.visible = false;
   }
   /** under a sunshade, or not */ readonly shaded: (umbrella: boolean) => void;
@@ -135,11 +138,11 @@ export class Body {
   /** the colour of their skin (linear), as it is on their hands */
   get tone(): readonly [number, number, number] { const { mat } = this.near.geometry.attributes, c = this.colour.array; let v = 0; while (mat.getX(v) !== MAT.skin) v++; return [c[v * 4], c[v * 4 + 1], c[v * 4 + 2]]; }
   /** old skin is uneven: patches a few centimetres wide, so much lighter or darker, the dark ones a little redder */
-  mottle(by: number): void {
+  mottle(by: number, /** and all of it so much more of each colour */ tone: readonly number[] = [1, 1, 1]): void {
     const { mat, position: p } = this.near.geometry.attributes, c = this.colour.array as Float32Array;
     for (let v = 0; v < mat.count; v++) if (mat.getX(v) === MAT.skin) {
       const x = p.getX(v), y = p.getY(v), z = p.getZ(v), k = by * (Math.sin(x * 71 + y * 43) + Math.sin(y * 97 - z * 61 + 2) + Math.sin(z * 83 + x * 37 + 4)) / 2;
-      c[v * 4] *= 1 + k * 0.7; c[v * 4 + 1] *= 1 + k * 1.2; c[v * 4 + 2] *= 1 + k * 1.2;
+      c[v * 4] *= tone[0] * (1 + k * 0.7); c[v * 4 + 1] *= tone[1] * (1 + k * 1.2); c[v * 4 + 2] *= tone[2] * (1 + k * 1.2);
     }
     this.colour.needsUpdate = true;
   }
@@ -153,6 +156,7 @@ export class Body {
 
   /** what they wear, in somebody's colours */
   dye(d: Dye): void {
+    this.worn = d;
     const { dyes, colour } = this, to = colour.array as Float32Array;
     for (let i = 0; i < dyes.length; i += 4) {
       const v = dyes[i] * 4, c = dyes[i + 1], t = dyes[i + 2], l = dyes[i + 3];
@@ -163,7 +167,12 @@ export class Body {
   /** handed to somebody else: they are already at whatever that person does */
   give(who: string, job: Job | null, dye: Dye): void { this.who = who; this.job = this.now = job; this.full = 1; this.fresh = true; this.due = 0; this.dye(dye); }
   /** who is close is cut finer, who is small in the picture coarser. `near`: metres, as a common lens would see them */
-  close(yes: boolean, near = 0): void { const small = !yes && near > (this.small.visible ? THIN.from * 0.9 : THIN.from); this.near.visible = yes; this.small.visible = small; this.far.visible = !yes && !small; }
+  close(yes: boolean, near = 0): void {
+    // (with a margin, so that nobody at the border changes to and fro)
+    if (near < PLAIN * 0.92) this.plain = false; else if (near > PLAIN) this.plain = true;
+    this.near.material = this.far.material = this.small.material = this.plain ? this.light : this.whole;
+    const small = !yes && near > (this.small.visible ? THIN.from * 0.9 : THIN.from); this.near.visible = yes; this.small.visible = small; this.far.visible = !yes && !small;
+  }
   put(x: number, y: number, z: number, facing: number): void { this.group.position.set(x, y, z); this.group.rotation.y = facing; }
 
   /** a step of their pose, and its bones into the picture */

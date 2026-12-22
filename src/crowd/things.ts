@@ -6,7 +6,7 @@ import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan'] as const;
 export type Thing = (typeof THINGS)[number];
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
@@ -48,7 +48,9 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   pan: () => [{ g: new THREE.SphereGeometry(0.2, 14, 4, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38).scale(1, 0.75, 1).translate(0, 0.07, 0.3), c: IRON, rough: 0.45 }, { g: new THREE.CircleGeometry(0.165, 12).rotateX(-Math.PI / 2).translate(0, -0.025, 0.3), c: hex(0xb0702a) }, { g: rod(0.012, 0, 0.0, -0.04, 0, 0, 0.13), c: WOOD }],
   ladle: () => [{ g: rod(0.008, 0, 0, -0.04, 0, 0, 0.28, 4), c: WOOD }, { g: new THREE.CylinderGeometry(0.05, 0.035, 0.03, 8).translate(0, 0, 0.3), c: STEEL, rough: 0.35 }],
   // a cloth bag with two handles, hanging from the hand
-  bag: () => [{ g: new THREE.BoxGeometry(0.1, 0.27, 0.32, 1, 2, 1).translate(0, -0.33, 0), c: [1, 1, 1], own: 1 }, { g: rod(0.006, 0.02, -0.2, 0.09, 0.0, 0, 0.01, 4), c: HIDE }, { g: rod(0.006, 0.02, -0.2, -0.09, 0.0, 0, -0.01, 4), c: HIDE }],
+  bag: () => [{ g: new THREE.BoxGeometry(0.1, 0.27, 0.32, 1, 2, 1).translate(0, -0.27, 0), c: [1, 1, 1], own: 1 }, { g: rod(0.011, 0.02, -0.15, 0.09, 0.0, 0, 0.01, 4), c: [0.7, 0.7, 0.7], own: 1 }, { g: rod(0.011, 0.02, -0.15, -0.09, 0.0, 0, -0.01, 4), c: [0.7, 0.7, 0.7], own: 1 }],
+  // a round fan of palm leaf, its handle in the hand
+  fan: () => [{ g: new THREE.CylinderGeometry(0.125, 0.125, 0.006, 16).rotateX(Math.PI / 2).scale(1, 1.08, 1).translate(0, 0.2, 0), c: hex(0xc2a468), glow: -0.5 }, { g: rod(0.008, 0, -0.05, 0, 0, 0.32, 0.004, 5), c: WOOD }, { g: new THREE.TorusGeometry(0.125, 0.005, 4, 20).scale(1, 1.08, 1).translate(0, 0.2, 0), c: hex(0x7a4a34) }],
   phone: () => [{ g: new THREE.BoxGeometry(0.066, 0.13, 0.009), c: IRON, rough: 0.3 }, { g: new THREE.PlaneGeometry(0.058, 0.118).rotateY(Math.PI).translate(0, 0, -0.0055), c: hex(0x9fc4e8), glow: 1.6 }],
   // in its sheath at the left hip, the hilt forward
   sword: () => [{ g: new THREE.BoxGeometry(0.03, 0.045, 0.78).translate(0, 0, -0.32), c: hex(0x17130f), rough: 0.4 }, { g: new THREE.CylinderGeometry(0.05, 0.05, 0.012, 10).rotateX(Math.PI / 2).translate(0, 0, 0.076), c: hex(0x6a5330), rough: 0.35 }, { g: rod(0.014, 0, 0, 0.08, 0, 0, 0.31, 7), c: hex(0x4a1d16) }],
@@ -160,6 +162,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'pole': p.copy(w('armR', -0.19, 1.36, 0)); p.x += 0.025; p.y += 0.075; q.setFromEuler(_e.set(-0.04, 0.05, 0)); return;
     case 'cage': p.copy(w('handL', 0.36, 0.8, 0.1)); p.y -= 0.07; p.x += 0.05; return;
     case 'bag': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.06; return;
+    case 'fan': p.copy(w('handR', -0.1, 1.2, 0.27)); if (d) p.addScaledVector(along('R'), 0.07); q.setFromEuler(_e.set(-0.35, 0.3, 0.5)); return;
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;
     case 'sword': p.copy(w('hips', 0, 0.98, 0)); p.x += 0.19 * k; p.y += 0.03; p.z += 0.02; q.setFromEuler(_e.set(-0.98, 0.1, 0)); return;
     case 'crate': p.copy(w('handL', 0.2, 0.93, 0.3)); if (d) p.add(d.wp[d.rig.id.handR]).multiplyScalar(0.5); else p.x = 0; p.y += 0.01; p.z += 0.07; return;
