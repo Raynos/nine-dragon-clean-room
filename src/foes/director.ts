@@ -11,6 +11,8 @@ export class Director {
   private asks: { foe: Foe; attack: Attack; wind: number }[] = [];
   /** since when each foe has been asking: the longest wait goes first */
   private since = new Map<Foe, number>();
+  /** when each camp last had a turn: of two that are awake, the one that has waited longer goes first */
+  private turns = new Map<string | null, number>();
   private last = -Infinity;
   /** who would strike now, but is not in the picture: the camera goes to find them (combat/framing.ts) */
   waiting: Foe | null = null;
@@ -48,7 +50,10 @@ export class Director {
   /** hands out the free places at the end of a tick */
   grant(now: number, level: number, start: (foe: Foe, attack: Attack, strikeAt: number) => void, inView: (foe: Foe) => boolean = () => true): void {
     for (let i = this.tells.length - 1; i >= 0; i--) if (!tellLive(this.tells[i])) this.tells.splice(i, 1);
-    const asks = this.asks.sort((a, b) => this.since.get(a.foe)! - this.since.get(b.foe)! || a.foe.id - b.foe.id);
+    // Whoever has struck goes to the back, and his camp with him. (By the wait alone the camp that stood nearer had every turn: a
+    // foe who has to come closer first does not ask for a moment, and was a newcomer again each time.)
+    const turn = (f: Foe) => this.turns.get(f.den ?? null) ?? -Infinity, order = (x: number, y: number) => (x === y ? 0 : x - y);
+    const asks = this.asks.sort((a, b) => order(turn(a.foe), turn(b.foe)) || this.since.get(a.foe)! - this.since.get(b.foe)! || a.foe.id - b.foe.id);
     this.asks = [];
     for (const f of this.since.keys()) if (!asks.some((a) => a.foe === f)) this.since.delete(f);
     const high = Math.min(1, (level - 1) / 5), breath = lerp(FOES.breath[0], FOES.breath[1], high), behind = lerp(FOES.behind[0], FOES.behind[1], high);
@@ -61,9 +66,9 @@ export class Director {
       const at = now + a.wind;
       if (this.clearOf(a.foe, a.wind, now, a.attack) > at + 1e-9) continue;
       this.last = now;
-      this.since.delete(a.foe);
+      this.since.delete(a.foe); this.turns.set(a.foe.den ?? null, now);
       start(a.foe, a.attack, at);
     }
   }
-  clear(): void { this.tells.length = 0; this.asks = []; this.since.clear(); this.waiting = null; this.last = -Infinity; }
+  clear(): void { this.tells.length = 0; this.asks = []; this.since.clear(); this.turns.clear(); this.waiting = null; this.last = -Infinity; }
 }

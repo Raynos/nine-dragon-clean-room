@@ -751,7 +751,7 @@ export class Foe {
       }
       if (a.strike === 'mark' && !this.sees()) return this.cancel('fight');
       // the step in, inside what the telegraph drew
-      if (a.lunge && left <= 0.14 && left > 0) this.push(Math.sin(this.facing) * (a.lunge / 0.14), Math.cos(this.facing) * (a.lunge / 0.14));
+      if (a.lunge && left > 0) { const pace = strideIn(a.lunge, left, a.wind); if (pace) this.push(Math.sin(this.facing) * pace, Math.cos(this.facing) * pace); }
       if (left > 1e-6) return;
       tell.struck = true;
       f.emit({ type: 'strike', tell });
@@ -1196,5 +1196,19 @@ export class Foe {
   }
 }
 
+/**
+ * A foe's step in to his blow, m/s with `left` seconds to go: a long one takes longer, none is a leap. It swells and falls off
+ * into the blow, so that he strides and his feet can follow. A short one is as quick as it ever was: while he steps in he can do
+ * nothing else, and a spearman who goes back before you has to do so until the last moment. The ticks of it add up to `far`.
+ * (Every one was the whole way in 0.14 s, up to 24 m/s from a standstill: he slid in on one leg.)
+ */
+export function strideIn(far: number, left: number, wind: number): number {
+  const n = Math.round(clamp(far / 8 + 0.1, 0.14, Math.min(0.4, wind - 0.1)) / DT), at = Math.round(left / DT); // (`at`: ticks to go, the last is 1)
+  if (at < 1 || at > n) return 0;
+  const x = (n + 1 - at) / (n + 1), share = (u: number) => Math.sin(Math.PI * u ** 0.8);
+  let sum = 0;
+  for (let i = 1; i <= n; i++) sum += share(i / (n + 1));
+  return (far * share(x)) / (sum * DT);
+}
 /** how far into its telegraph a blow is, 0 to 1 */
 export const tellProgress = (t: Tell, now: number): number => clamp((now - t.t0) / Math.max(1e-3, t.strikeAt - t.t0), 0, 1);
