@@ -4,12 +4,14 @@
 //
 // writes pages/walk/seen/<ground>.seen, with so many processes (6). It is a heavy job, so it takes its place in the timing queue.
 //
-// About 0.6 s a place for one process and 4,096 places in a whole city: 7 minutes for six. Run it again when a ground has changed.
+// 4,096 places in a whole city: 440 s with six processes on a busy Mac. Run it again when a ground has changed.
 import { fork } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { setPriority } from 'node:os';
 import { join, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 
+setPriority(19); // (behind everybody's tests)
 const ROOT = resolve(import.meta.dirname, '..'), OUT = join(ROOT, 'pages/walk/seen'), args = process.argv.slice(2), id = args[0], files = { blocks: 'blocks' };
 if (!files[id]) { console.error(`Name one ground: ${Object.keys(files).join(', ')}`); process.exit(1); }
 const at = args.indexOf('--with'), many = at < 0 ? 6 : Number(args[at + 1]), part = process.env.SEEN_PART;
