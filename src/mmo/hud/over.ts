@@ -5,7 +5,7 @@ import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
-import { fights, known, named, threat } from './target';
+import { endless, fights, known, named, threat } from './target';
 
 /** so many names at most, no further than this (m), and one who has not seen him only from near by */
 const NAMES = 10, FULL = 3, FAR = 32, ASLEEP = 16;
@@ -66,7 +66,7 @@ export class Over {
     for (const f of men) {
       let p = this.plates.find((x) => x.foe === f) ?? this.plates.find((x) => !x.foe);
       if (!p) { const level = h('b', 'mmo-level'), name = h('span'), hp = h('i'), stagger = h('i'), el = h('div', 'mmo-plate', h('div', '', level, name), h('div', 'bar', hp), h('div', 'bar thin', stagger)); this.root.append(el); this.plates.push((p = { big: false, lift: 0, el, level, name, hp, stagger, foe: null, seen: false, look: 0 })); }
-      if (p.foe !== f) { p.foe = f; p.look = 0; p.seen = false; p.lift = 0; p.big = false; say(p.name, f.name); p.el.className = `mmo-plate ${f.rank}${named(f) ? ' named' : ''}`; }
+      if (p.foe !== f) { p.foe = f; p.look = 0; p.seen = false; p.lift = 0; p.big = false; say(p.name, f.name); (p.hp.parentElement as HTMLElement).hidden = endless(f); p.el.className = `mmo-plate ${f.rank}${named(f) ? ' named' : ''}`; }
       const top = f.pos.y + f.kind.height + 0.28, on = at(f.pos.x, top, f.pos.z) && v.x > -40 && v.x < w + 40 && v.y > 40 && v.y < height - 40;
       // (nobody is given away through a wall: looked for a few times a second)
       if ((p.look -= dt) <= 0) { p.look = 0.18; const c = camera.position, dx = f.pos.x - c.x, dy = top - 0.4 - c.y, dz = f.pos.z - c.z, l = Math.hypot(dx, dy, dz); p.seen = l < 0.5 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.5); }

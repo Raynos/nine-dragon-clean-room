@@ -14,6 +14,8 @@ export const faceNamed = (name: string): string | null => { const n = name.toLow
 export const faceOf = (f: Foe): string | null => faceNamed(f.name);
 /** he is still in the fight: not down, not given up, not hanging on his line for good */
 export const fights = (f: Foe): boolean => f.alive && !f.gone && !f.staged && !f.yielded && !(f.line?.held && !f.line.climbs);
+/** health that is only there so that no blow ends the fight (Zhen's in the first duel): it is no number to show, and no bar */
+export const endless = (f: Foe): boolean => f.maxHp >= 1e6;
 /** he may see where that one is. (One who is `hidden` has to be found: no name, no dot, no arrow; the frame on top stays) */
 export const known = (f: Foe): boolean => !(f as { hidden?: boolean }).hidden;
 export const named = (f: Foe): boolean => !!f.boss || faceOf(f) !== null;
@@ -39,10 +41,10 @@ export class Target {
     const f = boss ?? kept ?? fight.fighter.finish ?? men.filter((m) => far(m) < NEAR).sort((a, b) => far(a) - far(b))[0] ?? null; this.root.hidden = !f; if (!f) { this.of = null; return; }
     if (f !== this.of) {
       this.of = f; const big = named(f), face = faceOf(f); this.root.className = `mmo-target ${big ? 'boss' : ''} ${f.rank}`; this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : '';
-      this.notches.replaceChildren(...(f.boss?.parts.slice(1) ?? []).map((p) => { const n = h('i'); n.style.left = `${100 * p.at}%`; return n; })); if (this.meterOf !== f) { this.meterOf = f; this.hp.set(f.maxHp, f.maxHp, 0); }
+      this.notches.replaceChildren(...(f.boss?.parts.slice(1) ?? []).map((p) => { const n = h('i'); n.style.left = `${100 * p.at}%`; return n; })); if (this.meterOf !== f) { this.meterOf = f; this.hp.root.hidden = endless(f); this.hp.set(f.maxHp, f.maxHp, 0); }
     }
     const act = f.act, open = f.broken, k = act && !act.tell.done ? Math.max(0, Math.min(1, (fight.time - act.tell.t0) / Math.max(0.05, act.tell.strikeAt - act.tell.t0))) : 0;
-    say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? RANK[f.rank]); this.hp.set(f.hp, f.maxHp, dt);
+    say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? (endless(f) ? '' : RANK[f.rank])); this.hp.set(f.hp, f.maxHp, dt);
     put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
     this.cast.classList.toggle('on', open || (!!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act?.a.name ?? '');
   }
