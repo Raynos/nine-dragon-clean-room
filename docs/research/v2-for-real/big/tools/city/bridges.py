@@ -50,7 +50,7 @@ def high_bridges(GAU):
 def spur_bridge(LAN,PL,PX,PZ,j_l,sec,y,w,cov):                        # from the Lantern's south side to the Prow, level with one of its floors
     a=2*math.pi*(sec+.5)/32; r=50+1.9*max(0,-21.4-y)/260-.1; x=TX+r*math.cos(a); z=TZ+r*math.sin(a); LAN['doors'][(j_l,sec)]=(w/2+.1,3.4,2.); i=int((x-PX[0])//10); j=PL.index(y)-1; SPANS.append((f'spur {y}',y,round(PZ[0]-1.2-z,1))); keep(f'bridge spur {y}',x-w/2,x+w/2,y-8,y+5,z,84)
     # a steel span and not a stone arch: the tower sinks under its own weight and the spur does not, and an arch between the two cannot follow. It slides at the tower and is pinned at the spur
-    n=f'spur bridge {-y}'; ze=PZ[0]-1.1; truss(n,(x,z),(x,ze),y,w,2.8,(f'lantern.{j_l-1}.{sec}',f'prow.{j}.floor{i}.0'),into=1.)
+    n=f'spur bridge {-y}'; ze=PZ[0]-1.1; truss(n,(x,z),(x,ze),y,w,2.8,(f'lantern.{j_l-1}.{sec}',f'prow.{j}.floor{i}.0'),**(dict(into=1.8,big=(2.4,1.8)) if cov else dict(into=1.)))      # under a hall and its concrete deck the seat on the tower is 1.8 m long and 2.4 m deep: from 1.4 m the bridge came off
     # at the spur it lies on a beam of its own, cast between the column on one side of the bay and the column or wall on the other, below the edge beam of the floor
     S=[q for q in P if q['id'].startswith(f'prow.{j}.') and q['kind'] in ('column','wall') and abs(q['c'][2]-PZ[0])-(q['size'][2] if q['yaw']%180==0 else q['size'][0])/2<.5 and q['c'][1]+q['size'][1]/2>y-1]; hw=lambda q:(q['size'][0] if q['yaw']%180==0 else q['size'][2])/2
     lq=max((q for q in S if q['c'][0]<x),key=lambda q:q['c'][0]+hw(q)); rq=min((q for q in S if q['c'][0]>x),key=lambda q:q['c'][0]-hw(q)); x0,x1=lq['c'][0]+hw(lq),rq['c'][0]-hw(rq)
@@ -104,8 +104,8 @@ def longarch(z=AZ,deck=ADECK,w=20):
             for h in (-1,1): tube(T(0,h,-1),T(1,h,1),.2)
     for f in (0,1):      # at each end the two blocks are one: a tie of the same height is cast between them, in the rock. The side wind lifts one rib and presses the other down; in one block the two hold each other, and it can neither lift nor slide (sum: SKELETON.md)
         l,m=(P[IX[f'arch.foot{f}.{q}']] for q in (-1,1)); z0,z1=l['c'][2]+l['size'][2]/2,m['c'][2]-m['size'][2]/2; add('foundation',f'arch.tie{f}',(l['c'][0],l['c'][1],(z0+z1)/2),(l['size'][0],l['size'][1],z1-z0),0,on='rock',col=CONC,**c); P[-1]['fix']=[f'arch.foot{f}.-1',f'arch.foot{f}.1']
-    for i in range(n):                                   # the ribs hold each other in the wind: one diagonal in each length, zigzag as seen from above
-        sg=1 if i%2 else -1; e=[(x,y,z_-s*(ARW/2-.3)) for (x,y,z_),s in ((at(nodes[i],-sg),-sg),(at(nodes[i+1],sg),sg))]; add('raker',f'arch.diag{i}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),AXR,AXR),0,on=[f'arch.{i}.{-sg}',f'arch.{i}.{sg}'],col=st,strong='steel',ends3=tuple(e),clear=['arch.foot*','arch.shoe*',f'arch.diag{i-1}',f'arch.diag{i+1}'],**c)
+    for i in range(n):                                   # the ribs hold each other in the wind: one diagonal in each length, zigzag as seen from above. The four lowest at each end carry the most wind and are .6 m thicker
+        sg=1 if i%2 else -1; e=[(x,y,z_-s*(ARW/2-.3)) for (x,y,z_),s in ((at(nodes[i],-sg),-sg),(at(nodes[i+1],sg),sg))]; ax_=AXR+.6*(min(i,n-1-i)<4); add('raker',f'arch.diag{i}',tuple((u+v)/2 for u,v in zip(*e)),(math.dist(*e),ax_,ax_),0,on=[f'arch.{i}.{-sg}',f'arch.{i}.{sg}'],col=st,strong='steel',ends3=tuple(e),clear=['arch.foot*','arch.sole*','arch.shoe*',f'arch.diag{i-1}',f'arch.diag{i+1}'],**c)
     top={}
     for i,x in enumerate(APOST):      # a post on the ground turns on a pin at its foot, and is cast to the deck at its top: so the street may sway without prising the feet up
         ins=AX0<=x<=AX1; j=min(range(n),key=lambda k:abs((nodes[k]+nodes[k+1])/2-x-.01))

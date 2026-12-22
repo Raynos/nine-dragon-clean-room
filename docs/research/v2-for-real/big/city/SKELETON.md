@@ -404,8 +404,10 @@ drawing d9af537d, full typhoon, big blocks:
 | Drum, its roads            |  5,836 |         0 |     98% |              0 |
 | Drum with the New Tower    | 10,106 |         0 |     98% |              0 |
 | West tower, west road      |  2,689 |         0 |     96% |              0 |
-| Gauge, arch, high bridges  |  7,437 | **4,089** |       - |              0 |
+| Gauge, arch, high bridges  |  7,437 | **4,089** |       - |        unknown |
 
+- For a building that falls the lifting feet aren't known: only the last look was counted, when
+  it was already down.
 - No gust ended without an answer. The deepest foot goes 3 mm into the rock.
 - The feet that lift are the 16 short sills of the main tower's inner floor, and 2 more.
 - With the New Tower at its old length, 31% too heavy, the Drum has the same 98%.
@@ -785,7 +787,7 @@ At each end the two blocks under the ribs are now one: a **tie** of concrete wit
 bars, as high as the blocks (12 m) and 15 to 16 m long, cast between them in the rock.
 The wind lifts one rib and presses the other down, and in one block the two hold each
 other. The ribs are 4.6 m wide across the street (3.6 before), their diagonals 2.2 m
-(1.7 before). From the front the outline is the same. No house was cut.
+(1.7 before), the four lowest at each end 2.8 m. From the front the outline is the same. No house was cut.
 
 Under each shoe lies a **sole** of steel, 3 m high, over the whole top of its block. The
 thrust comes in 22 degrees off upright and pushes 119 MN sideways. Straight from the shoe
@@ -798,9 +800,13 @@ and x 102 to 124.9, y -77 to -65, z -68.7 to -53.3.
 
 Worst of eight crowds, each with the storm from four sides: everyone, nobody, either
 half of the length, either side, only the middle, only the ends. In all eight 0 blocks
-fall, of 3,195 big ones and of 6,044 small ones (`core.py` 3168421b). Hardest: the lowest
-diagonals at 94% in big blocks, 89% in small ones, and the joints between the street and
-three houses at 95% in small ones.
+fall, of 3,195 big ones and of 6,044 small ones (`core.py` 3168421b, lowest diagonals
+still 2.2 m). With them at 2.8 m, everyone and nobody again, with 406a8f9e, which also
+finds its rest in a gust: 0 and 0, verdict True. Hardest: a diagonal at 90% in big blocks,
+a house's joint on the street at 93% in small ones. The windward rim of the blocks lifts
+off the rock in a full storm and closes again: the push lands 10.6 m off the middle, and
+20.2 m would tip it. This is the arch alone with its houses, not yet in the whole city.
+At 1.2 times the wind it stands, at twice the load it falls.
 
 | Check                          | Needs         | Has              |
 |--------------------------------|---------------|------------------|
