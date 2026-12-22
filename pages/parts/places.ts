@@ -19,7 +19,7 @@ import { awnings } from './awning';
 import { goods } from './goods';
 import { rock } from './cliff';
 import { washing } from './washing';
-import { car, night } from './wreck';
+import { car, climb, night } from './wreck';
 
 export interface Shown { place: Place; title: string; words: string; next?: Record<string, string> }
 const studio = (s: Shape, wide: number, deep: number, high = 4): void => {
@@ -94,6 +94,8 @@ export const PLACES: Record<string, (ask: URLSearchParams) => Shown> = {
   flight,
   // mission 1: the night market's things whole and broken, and what belongs to the cable car (row L23)
   night, car,
+  // mission 2: the house front they climb
+  climb,
   // the gorge's rock (row L12), close by and across the gorge
   rock,
   // market awnings (row L12)
