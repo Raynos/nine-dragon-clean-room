@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:15:25.615466+00:00",
+  "updated": "2026-12-22T04:16:08.520035+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1267,12 +1267,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-window-hatch-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-window-dawn-service-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-window-hatch-v2"
       ]
     },
     {
@@ -2039,10 +2040,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine"
+      ]
     },
     {
       "id": "temple-street.paper-lantern-cluster",
@@ -29140,6 +29144,40 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lotus Window • morning service hatch",
+      "desc": "Taiping Ward’s carp-painted serving hatch with seven working enamel ventilation leaves, a linked jamb lever and woven steam baskets. Every standalone GLB keeps the original wall socket and counter heights. Native 103-frame movement check and independent WebGL2 clip playback on all three tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-window-dawn-service-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lotus-window-dawn-service-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-window-dawn-service-v3-2.webp",
+        "previews/ultra-lotus-window-dawn-service-v3-3.webp",
+        "previews/ultra-lotus-window-dawn-service-v3-4.webp",
+        "previews/ultra-lotus-window-dawn-service-v3-5.webp"
+      ]
+    },
+    {
+      "name": "Bell of Returning Rain • Temple Street incense urn",
+      "desc": "Tripod altar censer: hand-shaped cloud ears, cast bronze with mottled patina, a seated thunder border and engraved rain medallions. The visibly recessed raked-ash pocket and open handles are actual geometry. Preserves original placement and 70 mm seat datum; three independently reimported detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-temple-street-bell-of-returning-rain-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-temple-street-bell-of-returning-rain-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-temple-street-bell-of-returning-rain-v2-2.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v2-3.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v2-4.webp",
+        "previews/ultra-temple-street-bell-of-returning-rain-v2-5.webp"
+      ]
+    },
     {
       "name": "Quiet Spring • mulberry-paper memorial wreath",
       "desc": "Coffin Row’s original wall wreath reworked as folded chrysanthemums, camellias and plum blossoms, with braided willow and a printed dedication. Three native detail tiers keep the exact wall envelope, an open centre and over 96% matched-camera silhouette overlap. Static art, not a city capture.",
