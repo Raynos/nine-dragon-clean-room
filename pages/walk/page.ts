@@ -5,6 +5,7 @@
 //   ?far=all      every far cell, not only those on the list of what shows (grounds with a file in seen/)
 //   ?file=/@fs/…   the planned city from its file (src/page/pieces.ts), on a development server only; its painted parts and its list of what shows lie beside it
 //   ?gl=1          WebGL2    ?tier=phone   as a phone has it
+import type * as THREE from 'three/webgpu';
 import { BodySounds } from '../../src/audio/body-sounds';
 import { AudioEngine, listenToPage, wantsSilence } from '../../src/audio/engine';
 import { Seen } from '../../src/far/seen';
@@ -25,23 +26,24 @@ const SEEN = import.meta.glob<string>('./seen/*.seen', { query: '?url', import: 
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 async function boot(): Promise<void> {
-  const grounds = await allGrounds();
+  const grounds = await allGrounds(); let waters: THREE.Mesh | null = null;
   // (a city's file on this machine, for whoever measures it: never in what is published)
   const city = import.meta.env.DEV ? q.get('file') : null;
   if (city) {
-    const { cityOf } = await import('../../src/page/pieces'), { withDrawn } = await import('../../src/page/drawn');
+    const { cityOf } = await import('../../src/page/pieces'), { withDrawn } = await import('../../src/page/drawn'), { waterSheet, watersOf } = await import('../../src/page/water');
     grounds.push({ id: 'file', name: 'The city, from a file', load: true, make: async () => {
       const file = await (await fetch(city)).json(), drawn = await fetch(city.replace(/\.json$/, '-drawn.json'));
       // (without its painted parts he walks through roofs and off closed edges: the page says so)
       const has = drawn.ok && !!drawn.headers.get('content-type')?.includes('json'); if (!has) console.warn('the painted parts of this city are missing: no roofs, no rails');
-      return has ? withDrawn(cityOf(file), file, await drawn.json()) : cityOf(file);
+      const wet = file.land.water ?? [], built = { ...cityOf(file), catches: { waters: watersOf(wet) } }; waters = waterSheet(wet);
+      return has ? withDrawn(built, file, await drawn.json()) : built;
     } });
   }
   const ground = grounds.find((g) => g.id === (city ? 'file' : q.get('on'))) ?? grounds.find((g) => g.id === 'slopes')!, built = await ground.make();
   const file = WAYS[`./ways/${ground.id}.ways`], ways = file && new Ways(await (await fetch(await file())).arrayBuffer());
   const list = q.get('far') === 'all' ? undefined : city ? async () => city.replace(/\.json$/, '.seen') : SEEN[`./seen/${ground.id}.seen`], seen = list && new Seen(new Uint8Array(await (await fetch(await list())).arrayBuffer()));
   const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, ...(ways ? { ways } : {}), ...(seen ? { seen } : {}) });
-  (window as unknown as { __page: Page }).__page = page;
+  (window as unknown as { __page: Page }).__page = page; if (waters) page.drawing.scene.add(waters);
   const pick = $<HTMLSelectElement>('ground'), spot = $<HTMLSelectElement>('station');
   for (const g of grounds) pick.add(new Option(g.name, g.id, false, g === ground));
   for (const s of built.stations) spot.add(new Option(s.name, s.id, false, s.id === q.get('at')));
