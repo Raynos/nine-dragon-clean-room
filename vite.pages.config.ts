@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { physicsFile } from './tools/physics-file';
 
 // The new game and its test pages. Every pages/**/index.html is one page, found by folder, so adding
 // a page edits no shared file. The site serves them under next/:
@@ -31,7 +32,7 @@ export default defineConfig({
   cacheDir: resolve(ROOT, '.vite/next'),
   publicDir: false,
   // A page that draws first asks whether this browser can draw at all, and says so in one sentence if not.
-  plugins: [{
+  plugins: [physicsFile(['one/index.html']), {
     name: 'cannot-draw',
     transformIndexHtml: { order: 'pre', handler: (html) => !html.includes('<canvas') ? html : html.replace(/<script[^>]*type="module"/, (own) => `<script type="module" src="/@fs${resolve(ROOT, 'src/page/cannot.ts')}"></script>\n${own}`) },
   }],
