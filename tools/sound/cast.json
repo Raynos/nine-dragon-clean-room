@@ -44,5 +44,9 @@
     "seed": 99,
     "say": "Stand by the doors, both of you. Nobody runs. Nobody shouts. We do this the way we always do it."
   },
-  "yun": {"design": "A woman of twenty-four with a bright, strong, open voice, warm and quick to laugh, a little out of breath, works outdoors and is used to calling up stairwells, neutral accent", "seed": 111, "say": "Up on my back, then. Hold the strap, not my neck. It's forty floors, and I only stop when somebody has made soup."}
+  "yun": {"design": "A woman of twenty-four with a bright, strong, open voice, warm and quick to laugh, a little out of breath, works outdoors and is used to calling up stairwells, neutral accent", "seed": 111, "say": "Up on my back, then. Hold the strap, not my neck. It's forty floors, and I only stop when somebody has made soup."},
+  "guard-a": {"design": "A Chinese man of thirty, a guard on a cable car roof in the wind, hard loud barking voice, shouting an order to his men, Mandarin", "seed": 121, "say": "都站好！風大，抓緊繩子！聽我的，一個一個來！"},
+  "guard-b": {"design": "A Chinese man of forty-five, a heavy, rough, deep voice, mocking and sure of himself, calling out a challenge across a gap, Mandarin", "seed": 132, "say": "你就站在那兒吧！這邊是我的，誰也別想過來！"},
+  "street-woman": {"design": "A woman of fifty-five from a poor crowded neighbourhood, a warm, worn, matter of fact voice, talking low to her neighbour, natural conversational delivery, neutral accent", "seed": 143, "say": "They shut the pump again this morning. I had two buckets out and nobody told me a thing. You know how it is."},
+  "street-man": {"design": "A man of sixty, a retired mechanic, a dry, slow, slightly hoarse voice, talking to himself more than to anybody, natural conversational delivery, neutral accent", "seed": 154, "say": "I used to work up there, you know. Thirty years. You could tell by the sound if one of them was going to stop."}
 }

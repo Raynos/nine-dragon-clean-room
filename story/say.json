@@ -1,6 +1,6 @@
 {
   "words": { "Tao": "Tau", "Zhen": "Jen", "Shing": "Shing", "Fei": "Fay", "Yun": "Yoon", "Wu": "Woo", "Shek": "Sheck" },
-  "voices": { "tao": "tao-a", "zhen": "zhen-a", "fong": "fong", "ho": "ho", "sergeant": "sergeant", "yun": "yun" },
+  "voices": { "tao": "tao-a", "zhen": "zhen-a", "fong": "fong", "ho": "ho", "sergeant": "sergeant", "yun": "yun", "m1-guard": "guard-a", "m1-brake-guard": "guard-b", "street": ["street-woman", "street-man"] },
   "auditions": {
     "tao": {
       "voices": ["tao-a", "tao-b", "tao-c"],

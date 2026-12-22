@@ -18,12 +18,12 @@ args.add_argument('folder', type=Path)
 args.add_argument('--model', type=Path, required=True)
 args = args.parse_args()
 
-NUMBERS = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '7': 'seven', '19': 'nineteen', '40': 'forty', '40000': 'forty thousand'}
-SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay'}
+NUMBERS = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '7': 'seven', '19': 'nineteen', '40': 'forty', '40000': 'forty thousand', 'alright': 'all right'}
+SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun'}
 
 
 def words(text):
-    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', "'").replace(',000', '000')
+    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text).lower().replace('’', '').replace("'", '').replace(',000', '000')
     out = []
     for word in re.findall(r"[a-z0-9']+", text):
         out += NUMBERS.get(word, SAME.get(word, word)).split()

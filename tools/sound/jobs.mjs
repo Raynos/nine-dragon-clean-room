@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '../..'), json = (path) => JSON.parse(readFileSync(join(root, path), 'utf8')), only = process.argv.slice(2);
-const say = json('story/say.json'), cast = json('tools/sound/cast.json'), jobs = [], mute = new Map();
+const say = json('story/say.json'), cast = json('tools/sound/cast.json'), jobs = [], mute = new Map(), turn = new Map();
 const files = (folder) => (existsSync(join(root, folder)) ? readdirSync(join(root, folder), { recursive: true }).filter((f) => f.endsWith('.json')).sort().map((f) => json(`${folder}/${f}`)) : []);
 const wanted = (id) => !only.length || only.some((o) => id === o || id.startsWith(`${o}/`) || id.startsWith(`${o}.`));
 
@@ -17,7 +17,8 @@ function job(id, voice, words, caption, takes = 2) {
 }
 function line(id, who, l) {
   if (l.deed || l.silent) return;
-  const voice = say.voices[who];
+  // (the street has several voices: they take turns, one line each)
+  const all = [say.voices[who]].flat(), n = turn.get(who) ?? 0, voice = all[n % all.length]; turn.set(who, n + 1);
   // (somebody without a voice yet is counted, not guessed)
   if (!cast[voice]) { if (wanted(id)) mute.set(who, (mute.get(who) ?? 0) + 1); return; }
   job(id, voice, `${l.tone ? `[${l.tone}] ` : ''}${l.han ?? l.text}`, l.text);

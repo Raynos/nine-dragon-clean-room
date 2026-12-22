@@ -1,5 +1,6 @@
 // Levels the takes that are good, writes them small, and puts them where the game finds them.
 //   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
+//                                                              (--add: beside those that are there already)
 //   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
 //   node tools/sound/pack.mjs effects effects/                  src/sound/files/effects/<name>.<take>.m4a
 //   node tools/sound/pack.mjs mixed   mixed/                  the same, for what mix.py made: its levels stay as they are
@@ -34,7 +35,7 @@ function voice(from, to, hushed) {
 }
 
 if (what === 'voices' || what === 'auditions') {
-  const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), said = {}, left = [];
+  const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), to = what === 'voices' ? join(HOME, 'story/voices/said.json') : join(FILES, 'auditions/said.json'), said = rest.includes('--add') ? json(to) : {}, left = [];
   const bad = existsSync(join(lines, 'bad.json')) ? json(join(lines, 'bad.json')) : [];
   let n = 0;
   for (const job of json(jobs)) {
@@ -49,7 +50,7 @@ if (what === 'voices' || what === 'auditions') {
     }
     if (take) said[job.id] = job.caption; else left.push(`${job.id}: no good take at all`);
   }
-  save(what === 'voices' ? join(HOME, 'story/voices/said.json') : join(FILES, 'auditions/said.json'), said);
+  save(to, said);
   console.log(`${n} takes of ${Object.keys(said).length} lines written.${left.length ? `\nLeft out:\n  ${left.join('\n  ')}` : ''}`);
 } else if (what === 'effects') {
   const [folder] = rest, picks = json(join(import.meta.dirname, 'picks.json'));
