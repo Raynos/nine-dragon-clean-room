@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:27:12.579079+00:00",
+  "updated": "2026-12-22T11:30:47.074366+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16967,10 +16967,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-ghost-fern-07-translucent-hood-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.forged-drip-hood",
@@ -19040,10 +19043,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/silverbank-stringer-hanging-wall-open-stair",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "instrument-artisan.pear-shaped-pipa",
@@ -19619,10 +19625,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace"
+      ]
     },
     {
       "id": "balance-cloud-terrace.octagonal-pavilion",
@@ -19756,10 +19765,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cloud-terrace-jade-spring-three-tier-herb-court-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace"
+      ]
     },
     {
       "id": "fort-ornaments.moon-gate",
@@ -20543,10 +20555,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality"
+      ]
     },
     {
       "id": "visitor-hospitality.weatherproof-woven-seat",
@@ -30881,6 +30896,107 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Terrace • Moon at Ease 13 curved stone bench",
+      "desc": "Exact legacy fit on the original three-pedestal curved stone bench. Individually closed rounded limestone seat, continuous closed back and cap, fitted mosaic and cast medallions. The genuine free space under the seat and original ground contacts are retained. Three verified runtime detail tiers and matched native original-versus-replacement WebGL proofs. Stage visuals are evidence only, no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-2.webp",
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-3.webp",
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-4.webp",
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-5.webp",
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-6.webp",
+        "previews/ultra-cloud-terrace-moon-at-ease-13-curved-stone-bench-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Jade Spring • Cloud Terrace three-tier herb court",
+      "desc": "P1 Cloud Terrace stepped planting: three glazed ceramic troughs with visibly recessed loam, individual folded leaves and blossoms, and six separate ironstone shoes. Uses the exact archived 08 placement origin and bounds; three verified LODs and native garden views.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cloud-terrace-jade-spring-three-tier-herb-court-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/cloud-terrace-jade-spring-three-tier-herb-court-v2-1.webp",
+      "morePreviews": [
+        "previews/cloud-terrace-jade-spring-three-tier-herb-court-v2-2.webp",
+        "previews/cloud-terrace-jade-spring-three-tier-herb-court-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Silverbank 08 | Hanging Wall Steel Stringer Stair",
+      "desc": "Ten aggregate treads, exact top datum, open paired steel stringers, worn celadon railings and an independent route plaque. Three verified tiers and exact same-camera archive-source comparison. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/silverbank-stringer-hanging-wall-open-stair",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/silverbank-stringer-hanging-wall-open-stair-1.webp",
+      "morePreviews": [
+        "previews/silverbank-stringer-hanging-wall-open-stair-2.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-3.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-4.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-5.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-6.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-7.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-8.webp",
+        "previews/silverbank-stringer-hanging-wall-open-stair-9.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Kingfisher Chest No. 26 layered storage chest",
+      "desc": "Standalone exact P1 Cloud Terrace storage chest. Contoured hand-rubbed celadon lacquer on longitudinal cedar, planted feet, paired open cast handles, fixed three-part rear hinge barrels and original mountain-marquetry lid. Same-camera archived geometry comparison, editable three LODs and native tea kiosk placement proof. No animation, collision, or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-2.webp",
+        "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-3.webp",
+        "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-4.webp",
+        "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-5.webp",
+        "previews/ultra-kingfisher-chest-cloud-terrace-layered-storage-chest-6.webp"
+      ]
+    },
+    {
+      "name": "Ghost Fern 07 Translucent Hood · Rain Works",
+      "desc": "A four-bay smoke-blue polycarbonate rain hood with actual transmissive thickness, ribbed translucent material, open steel braces, galvanized open eavestrough and four original mounting plates. Three metric geometry tiers preserve the old envelope and wall datum. Native optical closeups, doorway proof and matched exact old canopy are included. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-works-ghost-fern-07-translucent-hood-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-2.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-3.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-4.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-5.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-6.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-7.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-8.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-9.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-10.webp",
+        "previews/ultra-rain-works-ghost-fern-07-translucent-hood-v2-11.webp"
+      ]
+    },
     {
       "name": "West Market • Cloud Needle 06 Old Street Tailor",
       "desc": "Exact-fit remaster of the legacy Old Street Tailor carved façade plank. Original Traditional Chinese shop identity with newly drawn letter forms, closed octagonal hardwood, mitered patinated brass and green enamel trim, twin seam emblems and physically seated wall brackets. Three compact detail tiers and native matched views against byte-identical historical source replay. Stage is shown separately; no gameplay integration.",
