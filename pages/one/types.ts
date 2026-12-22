@@ -50,6 +50,7 @@ export interface OneLight { dusk(k: number): void; blackout(): void; back(): voi
 export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
 /** what a mission keeps in his save, and says, by its own names. A place with a game of its own gets it as `told.story` */
 export interface Story {
+  /** he has heard that line of this mission's scene to its end: said('station', 'soup') */ said(scene: string, line: string): boolean;
   /** a choice that no talk makes: one of the `marks` of story/quests/mN.json. The first counts; false: there is one already, or no such mark */ mark(name: string, option: string): boolean;
   /** what he chose in this mission, in a talk or by a mark; null: nothing yet, as after ?at= */ chose(name: string): string | null;
   /** the counter he is given: what it says on that line, and a click on it */ count(line: string): number | null; click(line: string, by?: number): number;
@@ -73,6 +74,7 @@ export interface Game extends Place, Story {
   /** a body of one's own for a foe, in place of the plain one: called once, before he is first drawn */ wears(foe: Foe, body: { group: THREE.Object3D; draw(dt: number, him: Vec): void }): void;
 }
 export interface Playing extends Runs {
+  /** it is a film (film.ts sets it): nobody dies or loses in it, whatever he does there */ readonly film?: true;
   /** a number that stands in the corner, as it is to be read: 'Kang 212'. Read once a picture, as the next two are */ readonly count?: string | null;
   /** a button, shown at once: `hold` (s) if it is to be held, and `far`, how far that is */ readonly prompt?: Offer | null;
   /** his own lens a little otherwise while this is played: so many times as far off, tilted (rad) and raised (m) by so much more */ readonly shot?: { readonly boom?: number; readonly tilt?: number; readonly rise?: number };

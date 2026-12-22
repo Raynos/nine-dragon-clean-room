@@ -32,6 +32,7 @@ import { after, missionOf, SEEN } from './missions';
 import type { M1Beat } from '../../src/one/m1';
 import { OneGame } from './game';
 import { More } from './more';
+import { mayLose } from './rules';
 import { Screen } from './stage';
 import type { Cue, Drift, Game, PlayedGame, Playing } from './types';
 
@@ -56,10 +57,9 @@ async function boot(): Promise<void> {
   const told = {
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), chose: (name: string) => visit.quests.chose(mission.id, name),
-      count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene),
+      count: (line: string) => visit.counter.of(line), click: (line: string, by = 1) => visit.counter.click(line, by), enter: (scene: string | null) => words.enter(scene), said: (scene: string, line: string) => words.said(scene, line),
     },
     level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); /* (a beat's line for beginning again may be wanted in the middle of it too) */ const again = name === 'again' && mission.retry?.[run.beat.id]; if (again) words.again(again); else words.cue(name); },
-    said: (scene: string, line: string) => words.said(scene, line),
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
     talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
@@ -72,7 +72,7 @@ async function boot(): Promise<void> {
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
     const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
     const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; const tick = p.tick.bind(p), left = alone(!!g.deck);
-    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); /* (a film or a talk cannot be lost, whatever befalls him in it) */ return is === 'on' && p.hands !== 'none' && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
+    return Object.assign(p, { tick: (dt: number) => { const is = tick(dt); return is === 'on' && mayLose(p, g.filmed) && (g.lost || left(dt, g.hero.pos, g.fight.foes)) ? 'lost' as const : is; } });
   }])) as unknown as Starts<PlayedGame>;
   const run = new Run<PlayedGame>(mission.id, mission.beats, { visit, keeper, starts, places: Object.fromEntries(Object.keys(mission.places).map((id) => [id, () => open(id)])) });
 

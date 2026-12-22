@@ -28,6 +28,7 @@ import { FoeBody, HeroBody } from '../../src/yard/bodies';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
 import type { Hero } from '../../src/hero/hero';
+import { mayFall } from './rules';
 import type { Screen, Scenery } from './stage';
 import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
 
@@ -90,6 +91,7 @@ export class OneGame implements PlayedGame {
   get lost(): boolean { return this.fight.fighter.down && !this.hero.dead; }
   talk(id: string): Playing { return this.told.talk(id); }
   cue(name: string): void { this.told.cue(name); }
+  said(scene: string, line: string): boolean { return this.told.story.said(scene, line); }
   mark(name: string, option: string): boolean { return this.told.story.mark(name, option); }
   chose(name: string): string | null { return this.told.story.chose(name); }
   count(line: string): number | null { return this.told.story.count(line); }
@@ -107,8 +109,7 @@ export class OneGame implements PlayedGame {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all';
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee';
-    // (in a film he falls because he should)
-    if (!p?.duel && hands !== 'none' && !this.filmed) this.falls();
+    if (mayFall(still ? null : p, this.filmed)) this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
     this.parts.tick?.(M.tick); for (const e of [...this.extras]) e.tick?.(M.tick);

@@ -22,6 +22,7 @@ export const film = (id: string, start: Beat, secs = 0.1, patience = NOTHING): B
   const tick = p.tick.bind(p), lens = p.lens?.bind(p), draw = p.draw?.bind(p), stop = p.stop.bind(p); let seen = !lens, t = 0, broke = false;
   const fails = (e: unknown): void => { if (!broke) lost(e); broke = true; };
   return Object.assign(p, {
+    film: true as const,
     tick(dt: number) {
       if (!broke) try { const is = tick(dt); if (is === 'on' && !seen && (t += dt) > patience) fails(new Error(`it has shown nothing for ${patience} s`)); else return is; } catch (e) { fails(e); }
       return 'done' as const;
