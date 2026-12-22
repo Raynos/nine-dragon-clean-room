@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { spread, type Card } from '../../src/zone/city/district';
 import { columns } from '../../src/zone/city/bake';
-import { Edge, closed, shuts } from '../../src/zone/city/edge';
+import { Edge, closed, gateSolid, shuts } from '../../src/zone/city/edge';
 
 const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 20, y: 20, z: 20 } });
 const way = (to: string) => ({ at: { x: 20, y: 0, z: 10 }, facing: Math.PI / 2, wide: 6, high: 4, to });
@@ -45,3 +45,4 @@ test('the cells to bake are those a box touches, and two boxes in one column mak
   const square = { min: { x: -30, y: 226, z: 82 }, max: { x: 32, y: 251, z: 146 } }, deep = { min: { x: 1, y: 70, z: 70 }, max: { x: 9, y: 80, z: 80 } };
   expect(columns([square, deep]).sort((a, b) => a.i - b.i || a.k - b.k)).toEqual([{ i: 3, k: 5, lo: 3, hi: 3 }, { i: 3, k: 6, lo: 3, hi: 3 }, { i: 4, k: 5, lo: 1, hi: 3 }, { i: 4, k: 6, lo: 3, hi: 3 }]);
 });
+test('a gate has an unseen wall above it only where the card asks for one', () => { const g = { ...way('b'), high: 4 }, top = (o: object): number => { const s = gateSolid({ ...g, ...o }); return s.y + s.hy - g.at.y; }; expect(top({})).toBeCloseTo(4); expect(top({ over: 3 })).toBeCloseTo(7); });

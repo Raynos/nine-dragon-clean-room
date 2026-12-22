@@ -14,7 +14,7 @@ export const locked = (w: Way, done: Done): boolean => !!w.until && !done(w.unti
 /** the ways to be closed by the city now: a locked one its district closes itself */
 export const closed = (cards: readonly Card[], done: Done): Way[] => { const open = new Set(cards.filter((c) => c.open).map((c) => c.id)); return cards.filter((c) => c.open).flatMap((c) => (c.ways ?? []).filter((w) => !locked(w, done) && !open.has(w.to))); };
 /** a gate as something solid, half a metre thick */
-export const gateSolid = ({ at, facing, wide, high }: Way): Solid => ({ tone: 'wall', x: at.x, y: at.y + high / 2, z: at.z, hx: wide / 2, hy: high / 2, hz: 0.25, rot: { x: 0, y: Math.sin(facing / 2), z: 0, w: Math.cos(facing / 2) } });
+export const gateSolid = ({ at, facing, wide, high, over = 0 }: Way): Solid => ({ tone: 'wall', x: at.x, y: at.y + (high + over) / 2, z: at.z, hx: wide / 2, hy: (high + over) / 2, hz: 0.25, rot: { x: 0, y: Math.sin(facing / 2), z: 0, w: Math.cos(facing / 2) } });
 
 export class Edge {
   private readonly boxes: readonly Box[]; private out = 0; /** where he last stood inside */ last: { at: Vec; facing: number } | null = null;
