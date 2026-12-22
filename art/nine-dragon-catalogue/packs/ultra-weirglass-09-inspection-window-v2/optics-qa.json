@@ -1,0 +1,11 @@
+{
+  "verifiedThreePhysicalGLTFMat": {
+    "transmission": 0.95,
+    "ior": 1.47,
+    "thickness": 0.019,
+    "attenuationDistance": 0.4,
+    "visible": true
+  },
+  "meanRGBDifferenceInsideAperture": 18.258,
+  "fractionInsideApertureChangedByMoreThan4RGB": 0.998497
+}

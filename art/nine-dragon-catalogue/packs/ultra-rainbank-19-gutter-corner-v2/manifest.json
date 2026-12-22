@@ -1,0 +1,23 @@
+{
+  "near": {
+    "file": "models/rainbank-corner.near.glb",
+    "bytes": 694400,
+    "triangles": 11820,
+    "sha256": "c70172e5b662b29d0b1136540432b13578641f7243b3094f0ad2a000e770d8c0",
+    "drawPrimitives": 5
+  },
+  "mid": {
+    "file": "models/rainbank-corner.mid.glb",
+    "bytes": 366028,
+    "triangles": 6816,
+    "sha256": "5fc5ac947dee3be0f875783f4e2a5acb83a23f960c9345330899f733f9d37b73",
+    "drawPrimitives": 5
+  },
+  "far": {
+    "file": "models/rainbank-corner.far.glb",
+    "bytes": 139020,
+    "triangles": 3800,
+    "sha256": "96212fa2a67c37f3d07b12e9b063a1d60ba544a06f7f1c9b2ce1cd3f263d4634",
+    "drawPrimitives": 5
+  }
+}

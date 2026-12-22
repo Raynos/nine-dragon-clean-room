@@ -1,0 +1,11 @@
+{
+ "canonicalTarget":"rain-works.gutter-corner-kit",
+ "donorPack":"ultra-mist-reed-arcade",
+ "donorArchiveGitBlob":"70e6e45dd78940cc655f55e9fd4ffbf8e4139561",
+ "donorNearFile":"models/rain-works.gutter-corner-kit-near.glb",
+ "donorNearSHA256":"127a976012c831bdcdfbe0a92c1ec9a142d3d816eb3bf870ea17761239191f7f",
+ "GLTFEnvelopeM":[[-0.72,0.008,-0.96],[0.55797,0.196,0.16717]],
+ "graftPlanesInAuthoredXYZ":[{"axis":"X","valueM":-0.72,"openingAuthoredY":0},{"axis":"Y","valueM":0.96,"openingAuthoredX":0.39}],
+ "axes":"Source Z-up, GLB Y-up. Copy canonical yaw and origin. No colliders supplied.",
+ "notes":"Open static corner for visual integration. Endpoints suit the original legacy placement. No water flow or physical performance simulated."
+}

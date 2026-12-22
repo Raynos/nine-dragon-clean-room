@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T05:04:52.603257+00:00",
+  "updated": "2026-12-22T05:11:55.528940+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1909,10 +1909,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-drift-salt-drip-gutter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works"
+      ]
     },
     {
       "id": "throats-foot.service-winch-casing",
@@ -4163,10 +4166,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-teal-duck-maintenance-trolley-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line"
+      ]
     },
     {
       "id": "cable-cross.platform-railing",
@@ -4179,10 +4185,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-pine-rain-platform-railing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line"
+      ]
     },
     {
       "id": "cable-cross.route-marker",
@@ -4813,10 +4822,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weirglass-09-inspection-window-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade"
+      ]
     },
     {
       "id": "rain-works.gutter-corner-kit",
@@ -4829,10 +4841,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainbank-19-gutter-corner-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade"
+      ]
     },
     {
       "id": "rain-works.pump-service-shelter",
@@ -5121,10 +5136,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four-split-flap-arrivals-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four"
+      ]
     },
     {
       "id": "sky-docks.cargo-lift-tray",
@@ -5592,10 +5610,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-first-train-board-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-picture-sound"
+      ]
     },
     {
       "id": "studio-nine.film-canister-tower",
@@ -5770,10 +5791,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-cinnabar-ledger-counter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery"
+      ]
     },
     {
       "id": "glass-market.illuminated-product-plinth",
@@ -5786,10 +5810,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-tideglass-plinth-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-moon-gallery"
+      ]
     },
     {
       "id": "glass-market.metal-window-mullion",
@@ -16095,10 +16122,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emberline-workbench-furnace-ward-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.decorative-heat-shield",
@@ -16111,10 +16141,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Static decorative prototype; not operational or gameplay",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emberfold-screen-furnace-ward-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward"
+      ]
     },
     {
       "id": "furnace-ward.ward-sign",
@@ -18849,10 +18882,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-camphor-loop-bench-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace"
+      ]
     },
     {
       "id": "balance-cloud-terrace.decorative-water-basin",
@@ -19996,10 +20032,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throat-foot-quiet-gate-transit-portal-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit"
+      ]
     },
     {
       "id": "throats-foot-transit.fictional-route-map-kiosk",
@@ -20319,10 +20358,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-cloud-almanac-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory"
+      ]
     },
     {
       "id": "spire-observatory.weather-vane",
@@ -29384,6 +29426,255 @@
     }
   ],
   "packs": [
+    {
+      "name": "Weirglass 09 — Rain Works Observation Port",
+      "desc": "Rain Works wall-mounted gauge: a genuinely transmissive, closed glass lens, physically recessed cast readout and waterline, rubbed jade enamel, seated hex fasteners and original service plaque. Three checked detail tiers match the old placement envelope within 0.28 mm. Real mount view, detail views, a matched original donor, and a WebGL optical test that toggles the glass alone.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-weirglass-09-inspection-window-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-weirglass-09-inspection-window-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-weirglass-09-inspection-window-v2-2.webp",
+        "previews/ultra-weirglass-09-inspection-window-v2-3.webp",
+        "previews/ultra-weirglass-09-inspection-window-v2-4.webp",
+        "previews/ultra-weirglass-09-inspection-window-v2-5.webp",
+        "previews/ultra-weirglass-09-inspection-window-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Quiet Gate • glazed transit entrance",
+      "desc": "Throat’s Foot’s canonical tiled station portal rebuilt with distinct glazed ceramic voussoirs, a real open deep tunnel return, and a bilingual municipal header. Three actual near/mid/far GLBs preserve the original envelope and threshold. The source-rebuilt donor GLB exactly matched its committed SHA-256 for the comparison, with an original route-map kiosk isolated only in the placement fixture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throat-foot-quiet-gate-transit-portal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throat-foot-quiet-gate-transit-portal-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throat-foot-quiet-gate-transit-portal-v2-2.webp",
+        "previews/ultra-throat-foot-quiet-gate-transit-portal-v2-3.webp"
+      ]
+    },
+    {
+      "name": "First Train Board • Studio Nine storyboard easel",
+      "desc": "A fully dressed storyboard easel with six original production thumbnails, curled 2.4 mm board stock, three C-shaped spring clips, pinned continuity slips, three chalk pencils and a hinged back brace. Original footprint and clearance across three reimported tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-first-train-board-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-first-train-board-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-first-train-board-v2-2.webp",
+        "previews/ultra-studio-nine-first-train-board-v2-3.webp",
+        "previews/ultra-studio-nine-first-train-board-v2-4.webp",
+        "previews/ultra-studio-nine-first-train-board-v2-5.webp",
+        "previews/ultra-studio-nine-first-train-board-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Spire Observatory • Cloud Almanac chart lectern",
+      "desc": "Civic lectern remaster: fluted patinated bronze and granite plinth, independently selectable cobalt chart cassette, 15 geometric star pins and fitted brass surround. Exact donor envelope and position; 391 unobstructed full-assembly sightlines and 44 solid trim controls per tier, with actual 5.95 mm panel recess. Original fictional map and same-camera donor replay in nine native WebGL photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-cloud-almanac-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-spire-cloud-almanac-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-spire-cloud-almanac-v2-2.webp",
+        "previews/ultra-spire-cloud-almanac-v2-3.webp",
+        "previews/ultra-spire-cloud-almanac-v2-4.webp",
+        "previews/ultra-spire-cloud-almanac-v2-5.webp",
+        "previews/ultra-spire-cloud-almanac-v2-6.webp",
+        "previews/ultra-spire-cloud-almanac-v2-7.webp",
+        "previews/ultra-spire-cloud-almanac-v2-8.webp",
+        "previews/ultra-spire-cloud-almanac-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Sky Docks • Quay Four split-flap arrivals",
+      "desc": "Freestanding civic arrival board with 24 physically split letter leaves and a closed, timber-toned metal envelope. Preserves Kite Village, Tea Terraces and Cloud Terrace arrival rows and original placement. Distinct shaped footings and bilingual back register.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four-split-flap-arrivals-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-2.webp",
+        "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-3.webp",
+        "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-4.webp",
+        "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-5.webp",
+        "previews/ultra-sky-docks-quay-four-split-flap-arrivals-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Rainbank 19 — Open Eave Corner",
+      "desc": "Rain Works gutter corner remaster: a continuous open rolled zinc channel, two legacy-compatible open ends, a dark green exterior enamel shell, four physically seated hangers and original contoured Rainbank maker’s plaque. Five material draws per GLB tier; both ends are clear in all 56 original-matched native ray samples. Four native browser photos and matched original comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainbank-19-gutter-corner-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainbank-19-gutter-corner-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainbank-19-gutter-corner-v2-2.webp",
+        "previews/ultra-rainbank-19-gutter-corner-v2-3.webp",
+        "previews/ultra-rainbank-19-gutter-corner-v2-4.webp",
+        "previews/ultra-rainbank-19-gutter-corner-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tideglass No. 04 • Glass Market illuminated product plinth",
+      "desc": "A carved nephrite display with twelve actual reeded glass shells around an opal shade and warm emissive insert. Faceted perfume glass and the amber stopper seat at the original bottle datum. Retains original full dimensions on all three detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-tideglass-plinth-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-tideglass-plinth-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-tideglass-plinth-v2-2.webp",
+        "previews/ultra-glass-market-tideglass-plinth-v2-3.webp",
+        "previews/ultra-glass-market-tideglass-plinth-v2-4.webp",
+        "previews/ultra-glass-market-tideglass-plinth-v2-5.webp",
+        "previews/ultra-glass-market-tideglass-plinth-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Cinnabar Ledger Counter • Glass Market shop fitting",
+      "desc": "A hardwood counter with nephrite lip, fluted front, open porcelain display niche, actual 14 mm rear glazing and clerks’ storage. An on-demand rear drawer clip travels 112 mm. Three tested detail levels retain the donor envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-glass-market-cinnabar-ledger-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-glass-market-cinnabar-ledger-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-glass-market-cinnabar-ledger-counter-v2-2.webp",
+        "previews/ultra-glass-market-cinnabar-ledger-counter-v2-3.webp",
+        "previews/ultra-glass-market-cinnabar-ledger-counter-v2-4.webp",
+        "previews/ultra-glass-market-cinnabar-ledger-counter-v2-5.webp",
+        "previews/ultra-glass-market-cinnabar-ledger-counter-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Emberline Workbench • Furnace Ward",
+      "desc": "The original Furnace Ward industrial workbench remade with split oil-worn timber and routed end grain, a real lower slat shelf, diagonally braced steel legs, seated stock blanks, open hardware tin, and fixed decorative tooling. Three standalone tiers preserve the old work plane, ground pivot and outer extent.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emberline-workbench-furnace-ward-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-emberline-workbench-furnace-ward-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-emberline-workbench-furnace-ward-v2-2.webp",
+        "previews/ultra-emberline-workbench-furnace-ward-v2-3.webp",
+        "previews/ultra-emberline-workbench-furnace-ward-v2-4.webp",
+        "previews/ultra-emberline-workbench-furnace-ward-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Emberfold Screen • Furnace Ward",
+      "desc": "The original Furnace Ward decorative wall screen remade with true bowed metal leaves, open shallow seams, visible pressed returns, and cast feet. A smaller custom enamel mark retains the original fictional warning. Three static GLBs preserve the exact old outer envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-emberfold-screen-furnace-ward-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-emberfold-screen-furnace-ward-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-emberfold-screen-furnace-ward-v2-2.webp",
+        "previews/ultra-emberfold-screen-furnace-ward-v2-3.webp",
+        "previews/ultra-emberfold-screen-furnace-ward-v2-4.webp",
+        "previews/ultra-emberfold-screen-furnace-ward-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Terrace • Camphor Loop garden bench",
+      "desc": "Original Cloud Terrace civic bench remade as seven carved camphor seat slats, six curved back slats, and open verdigris cast-iron loops and swan-necks with small bronze fasteners. Ground pivot and .730 m-deep donor envelope preserved. Native geometric checks verify slat slots, an unobstructed back face, and seated brackets. Nine genuine WebGL views include the byte-exact original comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-camphor-loop-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-terrace-camphor-loop-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-2.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-3.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-4.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-5.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-6.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-7.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-8.webp",
+        "previews/ultra-cloud-terrace-camphor-loop-bench-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Teal Duck M13 maintenance trolley",
+      "desc": "Static trolley with real open wheels, timber deck, molded end hoops, and two independent loaded cargo pieces. Teal Duck trunk and enamel case can be hidden without touching the model’s chassis or placement. Original wheel, carrier envelope and placement retained.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-teal-duck-maintenance-trolley-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-2.webp",
+        "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-3.webp",
+        "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-4.webp",
+        "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-5.webp",
+        "previews/ultra-cable-cross-teal-duck-maintenance-trolley-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Cable Cross • Pine & Rain platform railing",
+      "desc": "Open three-bay forged leafwork, dark teal steel, sculpted bronze finials and a continuous smoked-timber cap. Keeps the original asset placement as a visual mesh; the independently tested static near/mid pair uses a 2.155 m pitch.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-pine-rain-platform-railing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-pine-rain-platform-railing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-pine-rain-platform-railing-v2-2.webp",
+        "previews/ultra-cable-cross-pine-rain-platform-railing-v2-3.webp",
+        "previews/ultra-cable-cross-pine-rain-platform-railing-v2-4.webp",
+        "previews/ultra-cable-cross-pine-rain-platform-railing-v2-5.webp",
+        "previews/ultra-cable-cross-pine-rain-platform-railing-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Drift Salt • Bellmouth drip gutter",
+      "desc": "Throat’s Foot drip gutter rebuilt as a real mineral-stained folded channel with rolled lips, six cast shoes and a removable-style strainer. The original span envelope and invert are preserved. Three real LOD GLBs include a short inspection lift; actual image proof includes the pinned original pipe brace as separate context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-drift-salt-drip-gutter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bellmouth-drift-salt-drip-gutter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellmouth-drift-salt-drip-gutter-v2-2.webp",
+        "previews/ultra-bellmouth-drift-salt-drip-gutter-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Reed Notice • Pile Forest",
       "desc": "The original Pile Forest warning board remade with two separately rolled bilingual enamel blades, an open cast frame, shaped fluted posts and separately seated base shoes. Three standalone tiers preserve the original ground pivot, head width and crest height.",

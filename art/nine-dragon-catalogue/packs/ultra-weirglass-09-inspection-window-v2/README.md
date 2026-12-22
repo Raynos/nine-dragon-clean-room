@@ -1,0 +1,10 @@
+# Weirglass 09 — Rain Works Observation Port
+
+Original static art remaster of `rain-works.water-inspection-window`: curved transmission glass, cast circular bezel, individually modeled fasteners, recessed observation marks, and an original enamel service plaque. The readout and deliberately decorative waterline are material and geometry behind the glass; they do not indicate an active mechanism. The back is closed like the donor. This is an observation-gauge assembly, not a pass-through window into a modeled room.
+
+Use the donor origin, scale and facing. Metres, GLB Y-up, front +Z. Export tiers are independent. Behind the casing, the sampled rear mounting points stay within 2 mm of the original datum. None require an authored wall cutoff. No plumbing, gameplay, water simulation, collisions or real-world hydraulic specification. The wall and studio setup shown in the stills do not ship.
+
+- **Optics:** `KHR_materials_transmission`, `KHR_materials_volume` and `KHR_materials_ior` on the glass only. Verified directly with Three.js r186: the live optical check compares the same GLB and camera with the glass visible and temporarily hidden. Readers that don't support these optional glTF extensions will show the opaque base-material fallback; use a renderer with transmission for the intended look.
+- **Editable:** requires Python 3, Pillow and DejaVu fonts. `python source/build.py` reconstructs every GLB; `source/rebuild.py` verifies exact bytes in an isolated directory.
+- **Geometry:** `blender -b -t 2 --python-exit-code 1 -P source/native.py` imports and tests thickness, real physical seating, separation from the dial and donor placement. `source/outline.py` produces mesh silhouette QA. Set `DONOR_GLB` to the pinned archive member for direct comparison.
+- **WebGL2:** `THREE_PACKAGE=/path/to/three CHROMIUM=/path/to/chromium python source/browser.py` runs the actual exports with Playwright, NumPy and Pillow, then `source/label_runtime.py` annotates the render captures. `GLTF_VALIDATOR=/path/to/gltf-validator node source/khronos.cjs` verifies manifest structure.

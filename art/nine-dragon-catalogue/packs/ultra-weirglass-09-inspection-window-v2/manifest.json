@@ -1,0 +1,23 @@
+{
+  "near": {
+    "file": "models/weirglass-window.near.glb",
+    "bytes": 947008,
+    "triangles": 11606,
+    "sha256": "7012350859fccb7509e15ccca9082661f0ed40277677c5d11c6416fe29ea5d69",
+    "drawPrimitives": 11
+  },
+  "mid": {
+    "file": "models/weirglass-window.mid.glb",
+    "bytes": 564960,
+    "triangles": 7930,
+    "sha256": "c4ff825343931c5bd454ba398e023f0fdab6e9ca4a1d4032887cb4c7de212e1d",
+    "drawPrimitives": 11
+  },
+  "far": {
+    "file": "models/weirglass-window.far.glb",
+    "bytes": 294712,
+    "triangles": 5178,
+    "sha256": "f1a874c7c8bc13f1461edff2ef789fde20b4c91bb690a8cbc77a3307f2f8783c",
+    "drawPrimitives": 11
+  }
+}

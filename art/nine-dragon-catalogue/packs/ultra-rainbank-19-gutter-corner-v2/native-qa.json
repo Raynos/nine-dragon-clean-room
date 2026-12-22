@@ -1,0 +1,116 @@
+{
+  "near": {
+    "authorXYZBounds": [
+      [
+        -0.7200000286102295,
+        -0.16717000305652618,
+        0.00800000037997961
+      ],
+      [
+        0.5579699873924255,
+        0.9599999785423279,
+        0.19599999487400055
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.00179,
+      0.0,
+      -0.00334,
+      0.0,
+      0.0
+    ],
+    "nativeTriangles": 11820,
+    "zeroDegenerate": true,
+    "nearDonorAndCurrentBothEndsOpenSocketRaySamples": 56,
+    "closedDoubleWallThicknessGridSamples": 45,
+    "closedDoubleWallVerticalThicknessMM": [
+      6.891,
+      9.913
+    ],
+    "fourHangerIntentionalTriangleContacts": [
+      162,
+      162,
+      164,
+      164
+    ],
+    "plateToOuterShellContactTrianglePairs": 41,
+    "zeroPlaqueProtrusionsThroughChannel": true
+  },
+  "mid": {
+    "authorXYZBounds": [
+      [
+        -0.7200000286102295,
+        -0.16717000305652618,
+        0.00800000037997961
+      ],
+      [
+        0.5579699873924255,
+        0.9599999785423279,
+        0.19599999487400055
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.00179,
+      0.0,
+      -0.00334,
+      0.0,
+      0.0
+    ],
+    "nativeTriangles": 6816,
+    "zeroDegenerate": true,
+    "nearDonorAndCurrentBothEndsOpenSocketRaySamples": 56,
+    "closedDoubleWallThicknessGridSamples": 45,
+    "closedDoubleWallVerticalThicknessMM": [
+      6.808,
+      10.249
+    ],
+    "fourHangerIntentionalTriangleContacts": [
+      121,
+      125,
+      120,
+      122
+    ],
+    "plateToOuterShellContactTrianglePairs": 29,
+    "zeroPlaqueProtrusionsThroughChannel": true
+  },
+  "far": {
+    "authorXYZBounds": [
+      [
+        -0.7200000286102295,
+        -0.16717000305652618,
+        0.00800000037997961
+      ],
+      [
+        0.5579699873924255,
+        0.9599999785423279,
+        0.19599999487400055
+      ]
+    ],
+    "signedDonorBoundsDeltaMM": [
+      0.0,
+      0.00179,
+      0.0,
+      -0.00334,
+      0.0,
+      0.0
+    ],
+    "nativeTriangles": 3800,
+    "zeroDegenerate": true,
+    "nearDonorAndCurrentBothEndsOpenSocketRaySamples": 56,
+    "closedDoubleWallThicknessGridSamples": 45,
+    "closedDoubleWallVerticalThicknessMM": [
+      6.838,
+      9.954
+    ],
+    "fourHangerIntentionalTriangleContacts": [
+      101,
+      96,
+      100,
+      102
+    ],
+    "plateToOuterShellContactTrianglePairs": 24,
+    "zeroPlaqueProtrusionsThroughChannel": true
+  }
+}

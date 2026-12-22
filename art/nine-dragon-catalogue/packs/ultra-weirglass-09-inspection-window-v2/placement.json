@@ -1,0 +1,12 @@
+{
+ "canonicalTarget":"rain-works.water-inspection-window",
+ "donorPack":"ultra-mist-reed-arcade",
+ "runtimeDonorArchiveGitBlob":"70e6e45dd78940cc655f55e9fd4ffbf8e4139561",
+ "donorNearFile":"models/rain-works.water-inspection-window-near.glb",
+ "donorNearSHA256":"71145c0c20bdffa8e519dab639e82ac20b1329300fe7a9d554c9682847482ef8",
+ "GLTFEnvelopeM":[[-0.515,0.045,-0.1725],[0.515,1.295,0.07728]],
+ "rearMountGLTFZ_M":-0.1725,
+ "lensCenterHeightM":0.67,
+ "front":"+Z glTF. Copy donor placement transform.",
+ "placement":"A sealed artistic gauge (fits flush onto authored backing) with a closed rear. No wall-cut operation necessary. Maintain existing display height; no shipped gameplay/collider or simulation."
+}
