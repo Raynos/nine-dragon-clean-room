@@ -14,7 +14,7 @@ def lean(name,k,j,s0,s1,rn,hmax,dep=11.5,off=4.6):
         s+=w+(rn.uniform(.2,.8) if rn.random()<.75 else rn.uniform(1.6,3.2)); q+=1
 def terrace(name,k,j,s0,s1,lv,rn):
     """streets inside a wall of homes: solid rooms, then a covered street through the storey on top of them, then rooms again. Each bay stops where it likes"""
-    lo,hi=TOPS[k][j-1],TOPS[k][j]; b=B[k]; nb=max(1,round((s1-s0)/6.8)); w=(s1-s0)/nb; r=4.6; n=len(lv)-1; stop=n; red=[]
+    lo,hi=TOPS[k][j-1],TOPS[k][j]; b=B[k]; nb=max(1,round((s1-s0)/6.8)); w=(s1-s0)/nb; r=4.6; n=len(lv)-1; stop=n; red=[]; bays=[]
     for i in range(nb):
         s=s0+(i+.5)*w; d0=max(front(k,s,lo+1,12.5),edge(k,s,j-1)+4.4); f=on_wall(k,s,d0); L=math.dist(b.at(s-w/2,d0),b.at(s+w/2,d0))-.02; dep=lambda y:max(9.,inv(k,s,max(y,lo+.5))-d0); top=min(lv[-1],hi)
         if any(k_==k and abs(s_-s)<L/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP): continue
@@ -23,6 +23,13 @@ def terrace(name,k,j,s0,s1,lv,rn):
         while m>0 and L<6.3 and lv[m]-lo>L*4.4: m-=1      # a bay four metres wide does not stand fifty metres tall by itself
         while m>0 and (stairhit(f,L+6.4,dep(lo),lo+.4,lv[m]+1.,0,dep(lo)/2,.1) or taken(*f(0,5.),L/2-1.6,lo+1,lv[m]) or hit(f,-L/2,L/2,.1,dep(lo)-.6,lo+.4,lv[m]+1.)): m-=1
         if m<1 or back(k,s,j-1)-d0<6. or shut_in(f,lv[1],L) or any(deep_in(f(0,4.6)[0],y_,f(0,4.6)[1],2.) for y_ in lv[1:m+1]): continue
+        bays.append([i,s,d0,f,L,dep,m])
+    H_={q[0]:lv[q[6]] for q in bays}
+    for _ in range(n):                                       # a bay may stand 4.4 times its width above the taller of its neighbours, no more: alone it sways over
+        for q in bays:
+            while q[6]>1 and lv[q[6]]-max(lo,H_.get(q[0]-1,lo),H_.get(q[0]+1,lo))>4.4*q[4]: q[6]-=1
+            H_[q[0]]=lv[q[6]]
+    for i,s,d0,f,L,dep,m in bays:
         last=[bx('foundation',f'{name}.foot{i}',f,0,dep(lo)/2,lo-4.,lo+.1,L,dep(lo),on='rock',col=CONC,g=name)]; dd=P[-1]['dist']
         for q in range(m):
             y=lv[q]+(.1 if not q else 0); y1=lv[q+1]; ys=y1-min(5.6,(y1-lv[q])*.62); D=dep(y); St='mega' if m-q>3 else 'steel' if m>3 and m-q<3 else 'rc'; hc=rn.choice(HOME); shop=q==0

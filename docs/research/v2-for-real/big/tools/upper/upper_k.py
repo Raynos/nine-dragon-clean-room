@@ -50,7 +50,7 @@ def gaps():
             q['clear']=list(q.get('clear') or ())+[o['id']]; n+=1
     B_=[q for q in P if q.get('own')=='upper' and not q.get('ends3')]; Cb=np.array([q['c'] for q in B_]); Hb=np.array([q['size'] for q in B_])/2; Rb=np.hypot(Hb[:,0],Hb[:,2])
     for q in P:                                              # a walk or a link lies on the two things it names and on nothing else: beside a storey's floor it must not lean on the wall over it as well
-        if not q['id'].startswith(('u.roofwalk','u.way.')) or q['kind']!='truss': continue
+        if not q['id'].startswith(('u.roofwalk',)) or q['kind']!='truss': continue
         near=np.flatnonzero((np.hypot(Cb[:,0]-q['c'][0],Cb[:,2]-q['c'][2])<Rb+math.hypot(q['size'][0],q['size'][2])/2+.2)&(abs(Cb[:,1]-q['c'][1])<Hb[:,1]+q['size'][1]/2+.12))
         q['clear']=list(q.get('clear') or ())+[B_[j]['id'] for j in near if B_[j]['id']!=q['id'] and B_[j]['id'] not in q['on'] and _shared(q,B_[j],.12) is not None]
     for q in P:
@@ -69,7 +69,7 @@ def gaps():
     print('gaps between neighbours',n)
 def rock_bolts():
     """a piece marked cliff=(wall, s) is bolted to the rock behind it: the block of rock, from where the real cliff is there over the piece's whole width, 4 m deep, no higher than the piece and 6 m further down than it (not down to the base of the city: posts that long touch each other by the thousand). No rock in reach: no bolt"""
-    n=0; bare=[]
+    n=0; bare=[]; far=0
     for q in P:
         if not q.get('cliff') or q.get('own')!='upper': continue
         x,y,z=q['c']; L,H,D=q['size']; top=y+H/2; bot=y-H/2-6.; yw=q['yaw']; t=(yw-B[q['cliff'][0]].yaw(q['cliff'][1])+180)%360-180
@@ -79,12 +79,21 @@ def rock_bolts():
             vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (u0,(u0+u1)/2,u1)]; v=None if None in vs else max(vs)
             if v is not None and v<=D/2+.05: break
             v=None
-        if '.pad' in q['id'] and rock_from(x,z,yw,top) is not None and (v is None or v>D/2-.12):      # the foot of a prop reaches back until it has half a metre in the rock
-            vs=[rock_from(x+u*L*.45*math.cos(a),z-u*L*.45*math.sin(a),yw,top) for u in (-1,0,1)]; vs=[t_ for t_ in vs if t_ is not None]; w=max(vs)
-            if D/2-.12<w<D/2+2.: e=w+.5-D/2; q['size']=(L,H,D+e); x+=math.sin(a)*e/2; z+=math.cos(a)*e/2; q['c']=(x,y,z); v=w-e/2; D+=e; u0,u1=-1,1
+        if q['on']==['rock'] and q['kind'] in ('slab','foundation','wall'):       # what holds in the rock alone reaches back until it has its grip in REAL rock over its whole width: near the top of a cliff the face leans back, and a plate that only touched it had 0.4 m of hold (landings and planks fell for it)
+            grip=1.5; X_=[(x+u*L*.49*math.cos(a),z-u*L*.49*math.sin(a)) for u in (-1,-.5,0,.5,1)]
+            w=next((t_ for t_ in np.arange(-D/2,D/2+(5. if q['id'].startswith('u.beachwall') else 3.),.1) if min(float(ground(px+math.sin(a)*(t_+d_),pz+math.cos(a)*(t_+d_))) for px,pz in X_ for d_ in (0,.6))>=top-.9),None)
+            if w is not None:
+                e=max(0.,w+grip-D/2); q['grip']=round(D/2+e-w,2); q['size']=(L,H,D+e) if q['size'][0]==L else (D+e,H,L); x+=math.sin(a)*e/2; z+=math.cos(a)*e/2; q['c']=(x,y,z); v=max(w,v if v is not None and v<D/2-grip else w)-e/2; D+=e; u0,u1=-1,1; far+=e>.05
         if v is None: bare.append(q['id']); continue
         um=(u0+u1)/2*L*.45; w_=max(L,1.)*(.98 if u1-u0==2 else .45); v=max(v,-D/2+.02); q['bolts']=[[[round(x+um*math.cos(a)+math.sin(a)*(v+2.),3),round((top+bot)/2,3),round(z-um*math.sin(a)+math.cos(a)*(v+2.),3)],[round(w_,3),round(top-bot,3),4.],round(yw,3)]]; n+=1
-    print('bolted to the rock',n,'no rock in reach',len(bare),bare[:6])
+    thin=[q['id'] for q in P if q.get('cliff') and q.get('own')=='upper' and q['on']==['rock'] and (q.pop('grip',0)<1.49)]; print('LESS THAN 1.5 m IN SOUND ROCK:',len(thin),thin[:40]); print('bolted to the rock',n,'reaching further back',far,'no rock in reach',len(bare),bare[:6])
+    import boltsum; o=boltsum.count(P); I={q['id']:q for q in P}; steel=(.34,.33,.31)      # as many bolts as the sum by hand asks for (boltsum.py), drawn where one can see them: a steel plate with their heads on the front of every pad and back ledge
+    for i,v in o.items():
+        q=I[i]
+        if v[4]!='house': continue
+        f=F(q['c'][0],q['c'][2],q['yaw']); L,H,D=q['size']; m=v[0]; w_=min(L*.9,.32*m+.1) if '.pad' in i else L*.92; y=q['c'][1]; db(f,0,-D/2-.03,y-.17,y+.17,w_,.06,3,steel,dist=q['dist'])
+        for e in range(m): db(f,w_*((e+.5)/m-.5),-D/2-.1,y-.05,y+.05,.1,.1,3,steel,dist=q['dist'])
+    print('bolts by hand:',sum(v[0] for v in o.values()),'for',len(o),'pieces, the fullest at',max(v[1] for v in o.values()))
 def beach_roof():
     """the hall under the hill. Each rib is solid from the round ceiling to a flat top and 2.3 m thick at the crown; the tester gets an arch of that thickness and the solid concrete over its haunches.
     Each end is a tilted seat cast into an upright block of concrete, 5 m deep, that stands in a step cut in the rock: the step's floor carries the weight, its upright face the push, and neither is glued to anything. Beside the ribs concrete is cast against the cut rock.
@@ -106,5 +115,7 @@ def beach_roof():
             if e*11 in fill: rock(r_+'.up',u(6.02),12.,top); J.append(dict(a=f'{id}.fill{e*11}',b=r_+'.up',type='rest')); [no(x_,r_+'.up') for x_ in (id,s_,k_)]      # cast against the rock: it can push on it, never hang from it
         t_=math.radians(yw); h=min(23.,float(max(height(np.array([q['c'][0]+v*math.cos(t_) for v in (-16,0,16)]),np.array([q['c'][2]-v*math.sin(t_) for v in (-16,0,16)]))[0]))-top)
         for m in fill: t=(m+.5)/12; o.append(dict(id=f'{id}.over{m}',group=f'{id}.over{m}',kind='wall',mat='rc',mid=[ax+(bx-ax)*t,top+2.,az+(bz-az)*t],size=[l/12*.97,4.,W*.97],yaw=yw,weight=26.*h/4,cell=[9,99,99]))      # loose rock presses evenly, it is no stiff beam: lumps side by side, each on its own column of fill, 4 m tall and as heavy as the whole height
+        for m in (0,11):
+            if m in fill: J.append(dict(a=f'{id}.fill{m}',b=id,type='rest'))      # at the foot of the arch the stones stand so steep that the fill lies against their side: poured on sheeting, so it presses and slides and holds nothing up
         q['raw'],q['rawj']=o,J
 make_room(); gaps(); rock_bolts(); beach_roof()

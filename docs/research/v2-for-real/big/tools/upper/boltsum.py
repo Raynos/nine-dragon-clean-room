@@ -7,7 +7,7 @@ A landing or plank: it sits 1.5 m deep in the rock and wants to tip out over the
 import math,collections,re,sys,json
 PULL,ACROSS,MOST=150.,120.,.85
 RHO=dict(shell=4.,slab=25.,foundation=25.,wall=25.,flight=6.,raker=10.,beam=25.,column=25.,truss=3.)
-def weight(q): L,H,D=q['size']; return L*H*D*(q.get('rho') or (10. if q.get('strong')=='steel' and q['kind'] not in ('shell','flight') else RHO.get(q['kind'],25.)))      # a steel leg or beam is a hollow section: 10 kN for each m3 of its outline, as in the collapse tester
+def weight(q): L,H,D=q['size']; return L*H*D*(q.get('rho') or (10. if q.get('strong')=='steel' and q['kind'] not in ('shell','flight') else RHO.get(q['kind'],25.)))-q.get('cable',0.)      # without what the cables press down, which stands in 'rho' for the tester only. A steel leg or beam is a hollow section: 10 kN for each m3 of its outline, as in the collapse tester
 def need(pull,across,n=2):
     full=lambda n:(pull/n/PULL)**2+(across/n/ACROSS)**2
     while full(n)>MOST: n+=1

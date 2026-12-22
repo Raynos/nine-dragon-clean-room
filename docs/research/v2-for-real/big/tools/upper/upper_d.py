@@ -8,13 +8,15 @@ def near_duct(x,y,z,r):
     return False
 def rock_at(f,u,y,lo=-6.,hi=9.):
     """how far behind the line v=0 the rock really reaches height y, at u along it"""
-    v=np.arange(lo,hi,.05); h=height(f.x+f.tx*u-f.tz*v,f.z+f.tz*u+f.tx*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else hi
+    r=rock_from(f.x+f.tx*u,f.z+f.tz*u,f.yw,y,lo,hi); return hi if r is None else r
 def vplanks(k,y,a,c):
     """a steel plate with planks on it along the cliff from a to c, bolted to the rock, as far out as the verandas"""
+    if c-a<1.7: a,c=(a+c)/2-.85,(a+c)/2+.85      # a plate narrower than its bolts hangs by a corner
     n=max(1,round((c-a)/2.5))
     for i in range(n):
         m=a+(c-a)*(i+.5)/n; L_=(c-a)/n+.1; f=on_wall(k,m,inv(k,m,y)); r_=max(rock_at(f,u_,y) for u_ in (-L_/2,0,L_/2)); r_=min(max(r_,0.),4.); th=.24 if L_>1.2 else .4; id=f'u.vplank{int(y)}.{int(a)}.{i}'
         bx('slab',id,f,0,(r_+1.4-2.75)/2,y-th,y,L_,r_+1.4+2.75,on='rock',strong='steel',mat=11,col=(.20,.13,.08),g=id,dist=18,walk=True,cliff=(k,m)); db(f,0,-1.6,y-1.1,y-.2,.16,1.8,0,(.12,.08,.05),dist=18); pipe((*f(-L_/2,-2.6)[:1],y+1.05,f(-L_/2,-2.6)[1]),(*f(L_/2,-2.6)[:1],y+1.05,f(L_/2,-2.6)[1]),.03,(.4,.3,.12))
+VST=8.                                                    # the village's own stair stands this far before its first house (upper_l draws it)
 def village(count=88):
     global VROWS
     k='W'; b=B[k]; rn=random.Random('village'); s0,s1=sW(-122)+3,sW(-42)-10; rows=tuple(round(83.4+6.25*q,2) for q in range(11)); made=0; spots=[]
@@ -65,8 +67,10 @@ def village(count=88):
     for y0,y1 in zip(R_,R_[1:]):
         for t in (.3,.62): m=s0+(s1-s0)*(t+.05*((y0*3)%3-1)); f=on_wall(k,m,inv(k,m,y0)-1.); [pipe((*f(e,0)[:1],y0,f(e,0)[1]),(*f(e,.45)[:1],y1+1.,f(e,.45)[1]),.05,(.3,.2,.1)) for e in (-.3,.3)]; [db(f,0,.1+.4*q/18,y0+(y1-y0)*q/18,y0+(y1-y0)*q/18+.07,.6,.07,0,(.3,.2,.1),dist=18) for q in range(18)]
     # the way in: a plank path 1.5 m wide that climbs from the end of Gold Street
-    n=26; a0=s0-30
-    for i in range(n): m=a0+(s0+4-a0)*(i+.5)/n; y=75.6+(rows[0]-75.6)*(i+1)/n; f=on_wall(k,m,inv(k,m,y)-1.5); bx('slab',f'u.vpath{i}',f,0,1.4,y-.22,y,(s0+4-a0)/n+.1,2.8,on='rock',mat=11,col=(.22,.14,.08),g=f'u.vpath{i}',dist=18,walk=i%3==0,cliff=(k,m),tm='timber'); i%6==0 and lantern(*[f(0,.3)[0],y+2.1,f(0,.3)[1]],.25,i=2.,d=18); pipe((*f(-1,2.0)[:1],y+1.2,f(-1,2.0)[1]),(*f(1.,2.0)[:1],y+1.3,f(1.,2.0)[1]),.04,(.5,.4,.15))
+    a0=s0-30; a1=s0-VST-6.1; n=math.ceil((rows[0]-75.6)/.178); L_=(a1-a0)/n      # it has to be up before the village's stair begins, for under that nobody can walk
+    for i in range(n):
+        m=a0+L_*(i+.5); y=75.6+(rows[0]-75.6)*(i+1)/n; f=on_wall(k,m,inv(k,m,y)-1.5); bx('slab',f'u.vpath{i}',f,0,1.4,y-.22,y,L_+.06,2.8,on='rock',mat=11,col=(.22,.14,.08),g=f'u.vpath{i}',dist=18,walk=i%3==0,cliff=(k,m),strong='steel'); i%9==0 and lantern(*[f(0,.3)[0],y+2.1,f(0,.3)[1]],.25,i=2.,d=18)
+        if i%5==0: m2=min(a1,m+L_*5); f2=on_wall(k,m2,inv(k,m2,y)-1.5); y2=min(rows[0],y+(rows[0]-75.6)*5/n); pipe((*f(0,.1)[:1],y+1.1,f(0,.1)[1]),(*f2(0,.1)[:1],y2+1.1,f2(0,.1)[1]),.04,(.5,.4,.15)); pipe((*f(0,.1)[:1],y,f(0,.1)[1]),(*f(0,.1)[:1],y+1.1,f(0,.1)[1]),.04,(.2,.13,.08))
     # on the cliff top, back from the lip: four iron posts. Round each goes one great rope, four turns, then over the edge and down past the houses, and every leg is lashed to it
     m=(s0+s1)/2; tops=[]; iron=(.13,.11,.10); hemp=(.42,.32,.16)
     for q in range(4):
@@ -111,6 +115,10 @@ def last_stair():
         h0,h1=(8.,mid-.35) if up>0 else (mid+.35,16.-.4); bx('beam',f'{g}.bh{l}',f,(h0+h1)/2,up*(TL+.3),Y1-1.3,Y1-.4,h1-h0+.04,.6,on=[f'{g}.be{l}',body if up>0 else f'{g}.bv{l}.{3 if up>0 else 0}'],col=post,g=g,dist=dd,strong='steel')
         fl=lambda n_,u0,u1,v0,v1,on_:bx('slab',f'{g}.f{l}.{n_}',f,(u0+u1)/2,up*(v0+v1)/2,Y1-.4,Y1,u1-u0+.02,v1-v0+.02,on=on_,mat=2,col=PAVE,g=g,dist=dd,walk=True,strong='steel'); jj=lambda j:j if up>0 else 4-j
         fl('0',8.,16.+t/2,-16.,-8.,[body,C(jj(0)),C(jj(1))]); fl('1',8.,16.+t/2,-8.,0.,[body,C(jj(1)),C(jj(2))]); fl('2',b0,b1,0.,8.,[f'{g}.be{l}',f'{g}.bu{l}.2',f'{g}.bu{l}.{jj(3)}']); fl('3',b0,b1,8.,TL,[f'{g}.be{l}',f'{g}.bu{l}.{jj(3)}']); fl('land',8.,16.+t/2,TL,16.,[body,C(jj(4)),f'{g}.bh{l}'])
+        side=mid+(.08 if up>0 else -.08)                 # rails round the opening the flight comes up through, 1.1 m, real pieces and not paint: along its open side and across its far end. One arrives at the fourth side; the third is the hall's wall or the drop, where the flight has its own rail
+        for n_,on_,v0,v1 in (('rail0','2',0.,8.),('rail1','3',8.,TL)): bx('beam',f'{g}.f{l}.{n_}',f,side,up*(v0+v1)/2,Y1,Y1+1.1,v1-v0-.04,.1,yaw=90,on=[f'{g}.f{l}.{on_}'],fix=[f'{g}.f{l}.{on_}'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)
+        bx('beam',f'{g}.f{l}.rail2',f,(a0+a1)/2,up*-.08,Y1,Y1+1.1,a1-a0-.3,.1,on=[f'{g}.f{l}.1'],fix=[f'{g}.f{l}.1'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)
+        if l==nl-1: bx('beam',f'{g}.f{l}.rail3',f,7.92,up*TL/2,Y1,Y1+1.1,TL-.04,.1,yaw=90,on=[f'{g}.f{l}.body'],fix=[f'{g}.f{l}.body'],col=(.5,.10,.06),g=g,dist=dd,strong='steel',rho=6.)      # on the roof there is no wall on the hall's side either
         ul=lane(l); foot=f'{g}.f{l-1}.land' if l else f'{g}.stairfoot'
         if not l: bx('foundation',foot,f,ul,-up*13.6,147.,150.,3.6,2.2,on='rock',col=CONC,g=g,dist=dd)
         p0,p1=f(ul,-up*(TL+.15)),f(ul,up*(TL+.15)); ea,eb=(p0[0],y-.12,p0[1]),(p1[0],Y1-.12,p1[1]); add('flight',f'{g}.flight{l}',tuple((p+q_)/2 for p,q_ in zip(ea,eb)),(2*TL+.3,.6,3.2),0,on=[foot,f'{g}.f{l}.land'],col=(.36,.33,.29),g=g,dist=dd,ends3=(ea,eb),strong='steel',rho=13.4,pin=[foot,f'{g}.f{l}.land'])          # one flight in one piece, steel under stone steps

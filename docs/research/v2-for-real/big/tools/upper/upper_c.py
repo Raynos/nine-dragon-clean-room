@@ -1,4 +1,10 @@
 GOLDPASS=[]
+def goldlane(a,b,d):
+    """the lane between two restaurants of the Gold Street, on to the stairs of the gorge: a lit sign over its mouth and one lantern after the other, so one sees from the street that it leads on"""
+    g=F((a.x+b.x)/2,(a.z+b.z)/2,(a.yw+b.yw)/2); W=math.dist((a.x,a.z),(b.x,b.z)); print('gold lane: at the mouth',round(W,2),'m between the lots, at',[round(v,1) for v in g(0,d/2)])
+    db(g,0,-.25,78.6,79.5,W+.5,.22,4,(1.,.62,.16),em=1.6,dist=18,seed=404); db(g,0,-.1,79.5,79.68,W+1.,.9,3,(.12,.17,.14),dist=18)
+    for i in range(4): v=.9+i*(d-1.4)/3; e=(-1)**i; lantern(g(e*(W/2-.1),v)[0],78.1,g(e*(W/2-.1),v)[1],.26,i=1.8,d=18)
+    p=[g(u,v) for u in (-1.,1.) for v in (-1.,d+1.5)]; keep('gold lane',min(q[0] for q in p),max(q[0] for q in p),75.1,78.,min(q[1] for q in p),max(q[1] for q in p))
 # ================================================================================================ 3. the west: Gold Street, the Carp, the warm duct, the beach, Hanging Village
 GOLD=[(.46,.13,.07),(.40,.10,.06),(.33,.17,.08),(.50,.38,.24),(.42,.33,.22),(.30,.24,.20)]
 def gold_street():
@@ -19,10 +25,14 @@ def gold_street():
             if rn.random()<.7: u=rn.uniform(-w*.2,w*.2); db(f,u,1.6,82.1,84.6,2.8,2.,8,WOOD,p=(1.4,),seed=q+50); db(f,u,1.8,84.7,84.85,3.8,3.4,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06)))); lamp(*[f(u,3)[0],84.3,f(u,3)[1]],i=3.,d=18)
             people(f,-w/2,w/2,3.,6.6,82.1,1,rn); lamp(*[f(0,6)[0],85.6,f(0,6)[1]],i=2.4,d=18)
         s+=w; q+=1
-    s=sW(-240); q=0
+    s=sW(-240); q=0; LANE={}
     while s<s1:                                          # the restaurants: five to eight storeys, gold windows, a sign down the front
-        w=rn.choice((8.,9.5,11.,13.)); m=s+w/2; e=edge(k,m,3)+15.4; f=on_wall(k,m,e); nf=rn.choice((4,5,5,6,7,8)); lim=back(k,m,3)-e
+        w=rn.choice((8.,9.5,11.,13.)); full=w; cut=1.1 if q in(3,4) else 0.; w-=cut; m=s+w/2+(cut if q==4 else 0.); e=edge(k,m,3)+15.4;      # between 3 and 4 a lane runs through, 2.5 m wide: the way on to the highest roof. Both give up a metre there and get it back in depth
+        f=on_wall(k,m,e); nf=rn.choice((4,5,5,6,7,8)); lim=back(k,m,3)-e
         d=min(rn.uniform(9,11.5),lim-1.); top=75+nf*3.4+.5
+        if cut:
+            was=d; d=min(d*(full-.2)/(w-.2),lim-1.); print('gold lane: house',q,'wide',round(w-.2,1),'deep',round(d,1),'floor',round((w-.2)*d,1),'was',round((full-.2)*was,1))
+            LANE[q]=(f.by((w/2 if q==3 else -w/2),0),d)
         while nf>2 and hit(f,-w/2,w/2,.2,d,75.2,top+3): nf-=1; top=75+nf*3.4+.5
         if d>5 and not hit(f,-w/2,w/2,.2,d,75.2,top+1):
             red=rn.random()<.5; id=f'u.gold{q}'; house(id,f,w-.2,d,75,nf,fh=3.4,mat=11 if red else 1,col=rn.choice(GOLD),lit=.95,kind='shop',rn=random.Random(id),top='pitch' if red else 'roof',strong='rc',walk=3.,style='gold'); MINE.append((*f(0,d/2),max(w,d)/2,75,top))
@@ -30,7 +40,8 @@ def gold_street():
                 for y in np.arange(78.7,top-2,3.4): db(f,0,-.6,y-.15,y+.1,w+.6,1.5,3,(.12,.17,.14)); [lantern(*[f(u,-1.1)[0],y-.7,f(u,-1.1)[1]],.3,i=1.3,d=18) for u in np.linspace(-w*.4,w*.4,4)]
             h=rn.uniform(8,13); db(f,rn.choice((-1,1))*w*.4,-1.3,79.5,min(top-1,79.5+h),1.9,.3,4,rn.choice(((1.,.42,.10),(1.,.10,.16),(1.,.75,.2))),90,seed=q*3); [lamp(*[f(u,-2.6)[0],81.5,f(u,-2.6)[1]],(1.,.62,.24),5,18,18.) for u in (-w/4,w/4)]
             if q%2==0 and top>84 and rn.random()<.8: g=f.by(rn.uniform(-w*.3,w*.3),0); rope((*g(0,0)[:1],84.6,g(0,0)[1]),(*g(0,-7.5)[:1],83.4,g(0,-7.5)[1]),.5,.05); [lantern(*[g(0,-v)[0],83.6,g(0,-v)[1]],.34,i=1.6,d=18) for v in (1.8,3.8,5.8)]
-        s+=w+(0 if rn.random()<.7 else rn.uniform(1.4,2.6)); q+=1
+        if q==4: goldlane(LANE[3][0],LANE[4][0],max(LANE[3][1],LANE[4][1]))
+        s+=full+(0 if rn.random()<.7 else rn.uniform(1.4,2.6)); q+=1
     f=on_wall(k,sW(-110)); 
     for s in np.arange(sW(-240),s1,7.): f=on_wall(k,s,edge(k,s,3)+8.6); people(f,-3,3,2.8,3.8,75.085,1,rn)
 # ---- the Carp: a red palace of five storeys on five tiers of arches, looking down the valley at the start
@@ -99,10 +110,12 @@ def ledge_and_duct():
     s=sb-22; up=[P_(s,LEDGE+1.6,-2),P_(s,LEDGE+1.6,1.4),P_(s-17,72.5,1.4)]; sx=s-19.; lip=edge(k,sx,3); bk=back(k,sx,3)
     q0=b.at(sx,lip-1.4); q1=b.at(sx,lip+.6); q2=b.at(sx,bk-1.4); up+=[(q0[0],73.,q0[1]),(q0[0],99.4,q0[1]),(q2[0],99.4,q2[1])]
     s_=sx; y=99.4
-    for ds,dy in ((-16,3.),(-30,1.),(-34,5.2)): s_+=ds; y+=dy; up.append(P_(s_,y,1.5))
+    sv=at_z(k,-126.9); round_=lambda t:1.5+2.9*max(0.,min(1.,(13.-abs(t-sv))/6.))      # where the village's stair goes up the cliff the duct passes in front of it, 4.4 m out, on longer brackets
+    for ds,dy in ((-16,3.),(-30,1.),(-34,5.2)):
+        n_=max(1,round(abs(ds)/4.)); [up.append(P_(s_+ds*i/n_,y+dy*i/n_,round_(s_+ds*i/n_))) for i in range(1,n_+1)]; s_+=ds; y+=dy
     up.append(P_(s_-14,y+.6,1.5)); up.append(P_(s_-14,y+.6,-6)); tube(up,r,rust)
     for a,c in zip(up[6:],up[7:]):                       # brackets to the rock
-        for t in np.arange(.1,1,.12): m=[a[i]+(c[i]-a[i])*t for i in range(3)]; dress((m[0],m[1]-1.15,m[2]),(.3,.35,3.),b.yaw(s_),0,(.14,.14,.14),dist=18)
+        for t in np.arange(.1,1,.12 if math.dist(a,c)>9 else .9): m=[a[i]+(c[i]-a[i])*t for i in range(3)]; dress((m[0],m[1]-1.15,m[2]),(.3,.35,3. if math.dist(a,c)>9 else 5.6),b.yaw(s_),0,(.14,.14,.14),dist=18)
     for t in np.arange(.12,1,.16): x,z=[q0[i]+(q2[i]-q0[i])*t for i in (0,1)]; pipe((x,75.,z),(x,98.5,z),.16,(.2,.12,.08)) if t<.14 or t>.85 else None
     for a in up[1:4]: ball(a[0],a[1]-2.2,a[2],(.5,.25,.5),(.85,.80,.68),.25,13,18)          # white sand at the seams
     return up

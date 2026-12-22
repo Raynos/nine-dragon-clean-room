@@ -70,15 +70,10 @@ def climb_west():
     for m in np.arange(sW(-226),sW(-78),3.):
         ok=[not hit(on_wall(k,m+e*run/2,inv(k,m+e*run/2,yy)),-2.4,2.4,-3.2,-.6,yy-.6,yy+3.4) and not near_duct(*(lambda p:(p[0],yy,p[1]))(B[k].at(m,inv(k,m,yy)-1.)),6.) for yy in np.arange(rise,75.,rise) for e in (-1,1)]
         c=sum(ok)/len(ok); best=max(best or (0,0),(c,-abs(m-sW(-150)),m) if 0 else (c,m))
-    c,m=best; rn=random.Random('climb'); y=0.; q=0; col=(.50,.10,.06)
-    while y<74.9:
-        y2=min(75.,y+rise); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,min(y2,74.4)); f=on_wall(k,m2,d); g=on_wall(k,m,inv(k,m,min(74.,(y+y2)/2))-1.4); dd=18
-        bx('slab',f'u.climb.{q}',f,0,-.1,y2-.45,y2,4.6,4.2,on='rock',mat=2,col=STONE,g=f'u.climb.{q}',dist=dd,walk=True,cliff=(k,m2)); rail(f,-2.2,2.2,-2.1,y2,dd,(.36,.09,.06)); n=26
-        for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*run*t,0,y+(y2-y)*t-.14,y+(y2-y)*t+.03,run/n+.05,2.6,2,STONE,dist=dd)
-        for v in (-1.35,1.35): a,c_=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.15,a[1]),(c_[0],y2-.15,c_[1]),.2,col); v<0 and pipe((a[0],y+1.05,a[1]),(c_[0],y2+1.05,c_[1]),.06,col)
-        for t in (.2,.5,.8): p=g(-sg*run/2+sg*run*t,-1.3); lantern(p[0],y+(y2-y)*t+2.3,p[1],.24,i=1.6,d=dd)
-        if q%2==0: db(f,sg*1.,.7,y2,y2+1.,2.,.9,11,WOOD,dist=dd); db(f,sg*1.,.2,y2+2.4,y2+2.5,2.8,2.6,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06),(.14,.24,.15))),dist=dd); lamp(*[f(sg,0)[0],y2+2.1,f(sg,0)[1]],i=3.,d=dd); person(f(sg,1.4)[0],y2,f(sg,1.4)[1],rn)
-        MINE.append((*f(0,0),3.,y2-1,y2+4)); y=y2; q+=1
+    c,m=best; rn=random.Random('climb'); yl=stairlevels(0.,75.,4.7); full=len(yl)-1; m=max(np.arange(sW(-226),sW(-78),1.5),key=lambda t:(stairclear(k,t,yl,2.,out=3.4)[0],-abs(t-m))); q=cliffstair('u.climb',k,m,0.,75.,rn,rise=4.7,LW=2.,out=3.4,lanew=1.5); run=stairclear(k,m,yl[:2],2.,out=3.4)[1]; dd=18
+    for i in range(0,q,2):
+        y2=yl[i+1]; sg=1 if i%2 else -1; m2=m+sg*run/2; f=on_wall(k,m2,inv(k,m2,y2)); db(f,0,-.2,y2+2.4,y2+2.5,2.4,3.,14,rn.choice(((.5,.05,.04),(.1,.2,.26),(.45,.25,.06),(.14,.24,.15))),dist=dd); lamp(*[f(0,-1.)[0],y2+2.1,f(0,-1.)[1]],i=3.,d=dd); lantern(*[f(0,-3.2)[0],y2+2.3,f(0,-3.2)[1]],.24,i=1.6,d=dd); MINE.append((*f(0,0),3.,y2-1,y2+4))
+    c=q/full
     note('second climb, west',on_wall(k,m,0),0.); print('its landings',q,'clear on',round(c,2),'of the way')
 def boss_rooms():
     dd=18; rn=random.Random('kwok'); k='W'; s0,s1=CARP; n=5                # Kwok: the kitchen behind the Carp's top row of arches, 42 m long, the ranges all on the hill side, forty woks

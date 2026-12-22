@@ -25,51 +25,36 @@ everywhere.
 
 ### What the repaired tester says
 
-City state 182a633e. Tester `core.py` 53f87c9b, the last two rows 3168421b.
-Storm at 1, streets full only. Normal load, a crowd on every floor, full wind on
-every building
-(`tools/city/wind.py`), blocks as drawn, on the skeleton of that hour. Each
-group is a run of its own with what it stands on, without the under city. "-" is
-not run, or no result. **Bad pins** hold like clamps, so the run is too kind: a
-row with any is no verdict, whatever it says under Fell.
+Storm at 1, all streets full, a crowd on every floor, full wind on every
+building (`tools/city/wind.py`), blocks as drawn. Each group is a run of its own
+with what it stands on, without the under city.
 
-| Group                         | Blocks | Fell | Bad pins |
-|-------------------------------|-------:|-----:|---------:|
-| Hanging Village, 67 houses    |   1132 |    1 |        0 |
-| The great arch alone          |   2784 |    0 |        0 |
-| Gold Street                   |    444 |    0 |        0 |
-| The Carp and its ledges       |    515 |    0 |        0 |
-| Beach roof                    |    543 |    0 |        0 |
-| Last Stair, engines, sheds    |   1702 |    0 |        0 |
-| Four Towers, gaps, gallery    |   2300 |    0 |        0 |
-| Kite Roofs                    |    464 |    0 |        0 |
-| Cloud Gardens                 |   1008 |    8 |        0 |
-| Moving streets                |    353 |    5 |        0 |
-| New Tower on the Drum         |  14314 |    0 |        0 |
-| White Wards on the Gauge      |   4264 |    4 |        0 |
-| Goodnight Bridge on the arch  |   3191 | 3174 |        0 |
-| Cliff homes, west             |   3328 |    7 |        0 |
-| Cliff homes, east             |   3190 |    0 |        0 |
-| Upper walls                   |   3124 |  117 |        0 |
-| Seven doors, tank, halls      |    265 |    0 |        0 |
-| Street slabs                  |    204 |    0 |        0 |
-| Walks from roof to roof       |   5852 |    8 |        0 |
-| New ways for walkers          |   2910 |    7 |        1 |
+**A zero counts only with verdict True:** the tester came to rest by itself, no
+bad pins, nothing sunk. Two states of the tester are in use, `core.py` 52602131
+and 30b28315. The later one runs in one thread and gives the same answer each
+time; zeros of the earlier one stay good.
+
+| Group, 22 December            | Blocks | Fell | Skids | Tester   |
+|-------------------------------|-------:|-----:|------:|----------|
+| Hanging Village, 67 houses    |   1183 |    0 |   101 | 30b28315 |
+| The Carp and its ledges       |    513 |    0 |    56 | 30b28315 |
+| The Carp, no wind             |    513 |    0 |    35 | 30b28315 |
+| Cliff homes, west             |   3209 |    0 |   164 | 30b28315 |
+| New Tower, no stair in it     |  10106 |   46 |     0 | 30b28315 |
+
+**Not run yet on today's drawing:** Gold Street, beach, Last Stair and engines,
+Four Towers, Kite Roofs, Cloud Gardens, moving streets, White Wards, Goodnight
+Bridge, cliff homes east, upper walls, doors and halls, walks, new ways, and the
+New Tower with its new stair. Older numbers for them are worth nothing now: the
+drawing or the tester has changed since.
 
 What falls, and why:
 
-- **The bridge:** the arch's feet reach 101% with the homes on it. The bridges
-  helper's stronger feet are not in this state yet.
-- **The walls:** `u.W3d0`, one bay 62 m tall beside a low neighbour.
-- **Cliff homes, village:** landings and planks near a cliff's top had only
-  0.4 m of true rock to hold on to.
-- **Gardens and moving streets:** the cloud bridge hung on a thin floor edge,
-  and the pier of the bridge's steps is too slim.
-- **White Wards:** pieces of the Gauge itself.
-- **Not counted yet:** New Tower, White Wards, moving streets and the first rich
-  tower are round or bent. Until 3168421b the tester read such corners too
-  strong.
-- **Homes on the arch** count as always full in this table.
+- **New Tower:** all 46 are pieces of the Drum under it, two door posts first
+  (176% and 165%). With a stair cast in at both ends 635 fell: the tower's
+  slices move against each other in the wind and tore it. The stair now holds at
+  its lower landing only; its head stands on a rocker, 5 cm free.
+- **Small margins:** `u.carphall.0` reaches 97% of what it can bear.
 
 - **Houses count with 1/1.8 (concrete, brick) or 1/1.6 (timber) of their
   strength** until their open fronts have drawn frames.
@@ -83,14 +68,14 @@ What falls, and why:
 | District               |houses | homes |
 |------------------------|------:|-------:|
 | Hanging Village        |    67 |     67 |
-| Cliff homes            |   596 |    596 |
+| Cliff homes            |   578 |    578 |
 | Seven doors            |     7 |      7 |
 | Goodnight Bridge       |    46 |     83 |
 | Gold Street            |    35 |    186 |
-| Four Towers and gaps   |    30 |   1554 |
+| Four Towers and gaps   |    31 |   1554 |
 | Kite Roofs             |    28 |    174 |
-| Upper walls, west      |    76 |    870 |
-| Upper walls, east      |    86 |    709 |
+| Upper walls, west      |    76 |    861 |
+| Upper walls, east      |    85 |    673 |
 | Last Stair             |     9 |    327 |
 | White Wards            |     7 |      7 |
 | Cloud Gardens, villas  |     8 |      8 |
@@ -98,8 +83,11 @@ What falls, and why:
 | Moving streets         |    48 |     62 |
 | The Carp               |    12 |     12 |
 
-Together about 8988. A free-standing house of up to two floors is one home; in
-bigger buildings one home for every 45 m2 of floor (`tools/upper/homes.py`).
+Together about 8924. The cliffs held 596 homes in an older state and the upper
+walls 45 more: 63 homes are still owed somewhere else. How many cliff homes find
+room changes with the skeleton under them. A free-standing house of up to two floors is one
+home; in bigger buildings one home for every 45 m2 of floor
+(`tools/upper/homes.py`).
 Homes past the edge of the cube, beyond 243 m, are only drawn. Nobody can get
 there, and they are in no count and no test.
 
@@ -112,9 +100,27 @@ there, and they are in no count and no test.
 3. White Wards and Cloud Gardens need rooms at street level like Gold Street.
 4. Towers taller than is safe for their base, in a storm from one side.
 
+### Rules for stairs and ways
+
+- **Every stair can be walked from rim to rim.** `stepcheck.py BUILD` walks each
+  flight in the drawing: steps up to 25 cm, 2 m of air, something to stand on.
+  It also asks whether each landing is reached from the lowest one.
+- **A rail round every open side.** `rails.py BUILD` lists what lacks one.
+- **`waycheck.py BUILD`** names the eight ways that must never get lost, and the
+  width of the passage through Gold Street (5.4 m).
+- **`touch.py BUILD`** lists pieces cast to a bolt they do not touch. It must be
+  0 before every commit.
+- **Links between streets** carry their own weight, are 1.2 m wide or more, and
+  have steps of 18 cm or less, 2.1 m of air, and rails.
+- **A parapet with a floor behind it needs an opening** of 1.5 m or more, or it
+  shuts people out. `openings()` in `upper_l.py` leaves 2 m.
+- **The lane from Gold Street** to the gorge stairs runs between `u.gold3` and
+  `u.gold4`, 2.5 m wide, with a lit sign over its mouth. It is on the main way
+  to the highest roof.
+
 ### Traps
 
-- **`upper.py` is joined from fourteen parts** (`upper_0.py` to `upper_l.py`, and
+- **`upper.py` is joined from its parts** (`upper_0.py` to `upper_l.py`, and
   `upper_k.py` last) by `join.py`. Edit the parts. Any script that skips `join.py` tests old code
   without saying so.
 - **The towers are built last.** White Wards has to run after the skeleton's
@@ -457,9 +463,21 @@ runs through one building only.
 | 17      | cells, footbridge, still pool | Cloud Gardens, +145, +172        |
 | 20      | the halls, the switch         | the Last Stair, +150 to +240     |
 
-**No home yet:** the water-main shaft, the Seven Doors gallery, the Four Ropes
-tower, the freight yard, the medicine store, the records hall and the complaints
-hall. The first three belong to the under city if it has room.
+**Also built, 22 December:**
+
+| Place                             | Where (x, z), height        |
+|-----------------------------------|-----------------------------|
+| Gallery of the seven doors        | 186, -51 at +52             |
+| Water tank                        | 236, -22 at +145            |
+| Water main, its stair, the grille | from 147, -80 at +4 up      |
+| Four rope drums                   | -184, -96 at +150           |
+| Records hall                      | 24, 152 at +7               |
+| Front hall, complaints desk       | 26, 155 at 0                |
+| Cells of the Cloud Gardens        | 213, -126 at +145           |
+| Lobby of the New Tower            | 136, 170 at +10             |
+| Stair in the New Tower, 5 windows | from the lobby up to +120   |
+
+**No home yet:** the freight yard and the medicine store.
 
 **For the writers to settle:**
 
@@ -474,7 +492,6 @@ hall. The first three belong to the under city if it has room.
 - **The New Tower** is the biggest thing in every view and has the dullest face.
 - **Margins are thin.** At normal load nothing falls, but many joints pass the
   60% line.
-- **Nothing has been tested on the real skeleton yet.**
 - **The south is low and thin.** The best of the upper city is all to the north.
 - **People and shop fronts are blocks.** Streets read well from ten metres, and
   not from two.

@@ -140,12 +140,15 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
         for b,(u0,u1) in enumerate(cell):
             s0,s1=(0. if b==0 else u0-FIN),(W if b else u1)
             hf=hole[0] if hole and b==wi else None; sd=min(STREET,hf) if hf is not None else STREET
-            f.box('slab',nm(b,'street'),(s0,s1),(0.,sd),(y-SLAB,y),on='rock' if ground_ else fin+low,mat=2,col=PAVE,**(dict(clear=fin,lean=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw); walk_(S,u0,u1,0,sd,y,nm(b,'street'))
+            f.box('slab',nm(b,'street'),(s0,s1),(0.,sd),(y-SLAB,y),on=[bank(S,nm(b,'st_bank'),(s0,s1),(.02,STREET-.64),y-SLAB,**kw)] if ground_ else fin+low,mat=2,col=PAVE,**(dict(clear=[*fin,f'{st}.0.0.st_foot*']) if ground_ else {}),**kw); walk_(S,u0,u1,0,sd,y,nm(b,'street'))      # the lowest street lies on a bank of its own, solid down to the rock, with a joint to the house
             r=S.rock(u0,u1,y+2.)+.3 if ground_ else S.rock(u0,u1,y-SLAB,False)-.08; r=far(st,'back',int(b!=wi),min(r,17.35 if top and y==0 else 18.5 if ground_ or (top and st!='rise.Egorge5') else 14.))
-            if hf is None or ground_: f.box('slab',nm(b,'st_floor'),(u0-.01,u1+.01),(STREET,r),(y-(.6 if b==oi else SLAB),y),on='rock' if ground_ else [fin[b],fin[b+1]]+low,mat=2,col=PAVE,**(dict(clear=fin,lean=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw)
+            if hf is None or ground_: f.box('slab',nm(b,'st_floor'),(u0-.01,u1+.01),(STREET,r),(y-(.6 if b==oi else SLAB),y),on=[fin[b],fin[b+1]]+low,mat=2,col=PAVE,**(dict(clear=[f'{st}.0.0.st_foot*']) if ground_ else {}),**kw)      # the lowest floor too is held by the walls alone; the rock under it carries nothing
             if top and b==oi and st not in NOSILL:                             # a sill on the edge of the hill, so that one walks from the top shelf on to the rock terrace
                 e=min(S.rock(u0,u1,y-.06)+.5,r+4.,17.35 if y==0 else 99.)-SILL.get(st,0)
-                if e>r+.6: f.box('slab',f'{st}.{b}.{j-1}.st_sill',(u0+.05,u1-.05),(r+.1,e),(y-SLAB,y),on='rock',mat=2,col=PAVE,clear=fin,**kw)
+                air=lambda u:sum(ground(*f.at(u,r+.1+(e-r-.1)*v/6))<y-SLAB-.05 for v in range(7))>3; ua,ub=u0+.05,u1-.05       # an end of the sill that hangs mostly over air is left off, or it tips with a crowd on it
+                while e>r+.6 and ub-ua>2.8 and air(ub): ub-=.2
+                while e>r+.6 and ub-ua>2.8 and air(ua): ua+=.2
+                if e>r+.6: f.box('foundation',f'{st}.{b}.{j-1}.st_sill',(ua,ub),(r+.1,e),(min(y-1.2,max(y-3.,min(float(ground(*f.at(u,d))) for u in (ua,(ua+ub)/2,ub) for d in (r+.1,(r+e)/2,e))-.05)),y),on='rock',mat=2,col=PAVE,clear=fin,**kw)
             if not (hf is None or ground_):               # the hole, a deep beam in front of it, a piece of floor for the way on up, and a ledge at the rock
                 nxt=F[j] if j<n else hf; inf=min(nxt+.3,pl[j-1][3]-.5) if j and nxt>hf+.05 else (nxt+.3 if nxt>hf+.05 else hf); fa=max(STREET,hf)
                 if hf>STREET+.02: f.box('slab',f'{st}.{b}.{j if not top else j-1}.st_front{"t" if top else ""}',(u0-.01,u1+.01),(STREET,hf),(y-(1.5 if hf-STREET>.9 else 2.1),y),on=ends+low,mat=2,col=PAVE,**kw)
@@ -171,6 +174,9 @@ def house_A(st,skin='stone',left=True,flip=False,grow=0.,first=5.6,flights=6,up=
         for q in range(flights):
             s=-1 if q%2==0 else 1; a,c=((uc(s),fj),(uc(s),dl)) if q%2==0 else ((uc(s),dl),(uc(s),fj)); flight(f,f'{k0}.st_f{q}',a,c,y0+h*q,y0+h*(q+1),lw,nr,S.g,S.dist,[f'{k0}.st_l{q}' if q else fin[wi],f'{k0}.st_l{q+1}' if q<flights-1 else fin[wi]],sk,rails=(-m,))
     S.fin=fin; S.wi=wi; S.cell=cell; S.pl=pl; S.U=U; S.skin=skin; return S
+def bank(S,id,u,d,y,**kw):
+    """solid ground under a street that lies on the shelf: down to the lowest rock below it"""
+    low=min(float(ground(*S.f.at(a,b))) for a in np.linspace(*u,5) for b in np.linspace(*d,5)); S.f.box('foundation',id,u,d,(min(low-.05,y-1.1),y),on='rock',col=CONC,**kw); return id
 def right(st): return any(st[5:].startswith(q) for q in RIGHT)
 def wi_(st,k): return int(ST[st].fin[k].split('.')[2])
 def walk_(S,u0,u1,d0,d1,y,id): x,z=S.f.at((u0+u1)/2,(d0+d1)/2); WALK.append((x,y,z,(u1-u0)/2,(d1-d0)/2,S.f.yaw,S.dist,id))
@@ -186,7 +192,7 @@ TOWNC=[(.10,.30,.28),(.46,.20,.24),(.14,.24,.32),(.44,.36,.16),(.32,.12,.10),(.3
 SKIPH=set()                                               # homes left out, because something of another builder stands there
 def shell(S,id,u,d,y,on,rn,lit=.5,**kw):
     if id in SKIPH or u[1]-u[0]<1.6 or d[1]-d[0]<1.4: return None
-    S.f.box('shell',id,u,d,y,on=on,mat=1,col=rn.choice(TOWNC+HOME[:5]),em=lit,seed=rn.randrange(9999),g=S.g,dist=S.dist,strong='rc',**kw); return id
+    S.f.box('shell',id,u,d,y,on=on,mat=1,col=rn.choice(TOWNC+HOME[:5]),em=lit,seed=rn.randrange(9999),g=S.g,dist=S.dist,strong='rc',live=2.*max(1,round((y[1]-y[0])/3.1)),**kw); return id      # live: the people of all its storeys, who can also be out
 def homes(S,up):
     """people live here: in the opening beside the stair, pushed out over the street, along both outer faces of the fins, and on the top shelf"""
     st,f,lv,n,U=S.st,S.f,S.lv,len(S.lv)-1,S.U; oi=1-S.wi; b0,b1=S.cell[oi]; bm=(b0+b1)/2; bw=b1-b0; rn=random.Random(st+'homes'); dd=S.dist; fo=[S.fin[oi],S.fin[oi+1]]
@@ -208,7 +214,7 @@ def homes(S,up):
             while h+2.9<y1+.3 and (j<n-1 or up is not None or h+2.9<y1):
                 a=STREET+rn.uniform(.05,.5); c=0
                 while a+2.6<dk-.1:
-                    L=min(rn.uniform(2.7,4.6),dk-.1-a); free=int(ROOM.get(f'{st[5:]}.{k}','9999')[j])/3; out=min(rn.uniform(1.5,3.0),free if free<3 else 3.); id=f'{st}.{b}.{j}.side{k}{row}{c}'
+                    L=min(rn.uniform(2.7,4.6),dk-.1-a); free=int(ROOM.get(f'{st[5:]}.{k}','9999')[j])/3; out=min(rn.uniform(1.5,3.0),free if free<3 else 3.,2.4); id=f'{st}.{b}.{j}.side{k}{row}{c}'
                     if rn.random()<HANG:
                         uu=(u-out,u+.01) if k==0 else (u-.01,u+out)
                         if shell(S,id,uu,(a,a+L),(h,h+2.8),[S.fin[k]],rn):
@@ -222,25 +228,48 @@ def homes(S,up):
 ROOM={'Earm0.2':'2229','Earm1.2':'2221','Earm2.2':'3339','Ebowl0.0':'0009','Ebowl0.2':'0009','Ebowl1.0':'0000','Ebowl1.2':'0000','Ebowl2.2':'8889','Ebowl3.0':'0009','Ebowl4.0':'0009','Ebowl4.2':'5559','Egorge0.0':'8879','Egorge1.0':'6666','Egorge1.2':'9998','Egorge2.0':'4449','Egorge2.2':'8889','Egorge3.0':'4444','Egorge3.2':'8777','Egorge4.2':'0004','Wbowl0.0':'7779','Wbowl1.0':'8888','Wbowl2.2':'0000','Wbowl3.0':'9900','Wbowl3.2':'0000','Wbowl4.0':'1133','Wgorge0.2':'0009','Wgorge1.2':'0000','Wgorge2.2':'1699','Wgorge3.2':'6669','Wgorge4.0':'9009','Wgorge5.0':'8899','Wgorge5.2':'5599'}      # room beside the outer fins, storey by storey, in thirds of a metre (9 = 3 m or more): what the neighbours leave free
 HANG=.62
 ST={}; BELOW={}; ARR={}; SHORT=[]; MOVED=[]; LOOSE=[]
-def strangers(mine,reach=.14):
+def strangers(mine,reach=.14,among=None):
     """which pieces of the under and the upper city and of the great arch touch these pieces of ours: (ours, theirs, how deep they share room)"""
-    T=[q for q in P if (q.get('own') in('under','upper') or q['id'].startswith('arch.')) and q['kind']!='cable']
+    def parts(q):                                         # a raker stands at a slant: it is looked at in short lengths, or its box would lie level where nothing is
+        e=q.get('ends3')
+        if q['kind']!='raker' or not e: return [q]
+        w=max(q['size'][1:]); L=math.dist(*e); n=max(1,math.ceil(L/w)); return [dict(id=q['id'],kind='raker',yaw=q['yaw'],size=[w,L/n+.1 if abs(e[1][1]-e[0][1])>.7*L else w,w],c=[e[0][k]+(e[1][k]-e[0][k])*(i+.5)/n for k in range(3)],whole=q) for i in range(n)]
+    T=[o for q in (P if among is None else among) if (among is not None or q.get('own') in('under','upper') or q['id'].startswith('arch.')) and q['kind']!='cable' for o in parts(q)]
     if not T: return []
     C=np.array([q['c'] for q in T]); Z=np.array([q['size'] for q in T]); Rr=np.hypot(Z[:,0],Z[:,2])/2; out=[]
     def ax(q): a=math.radians(q['yaw']); return np.array([[math.cos(a),-math.sin(a)],[math.sin(a),math.cos(a)]])
-    for q in mine:
+    for q in (o for m_ in mine for o in parts(m_)):
         s_=q['size']; e=q.get('ends3'); up_=(abs(e[1][1]-e[0][1])+s_[1])/2 if e else s_[1]/2
         for k in np.flatnonzero((np.hypot(C[:,0]-q['c'][0],C[:,2]-q['c'][2])<Rr+math.hypot(s_[0],s_[2])/2+reach)&(np.abs(C[:,1]-q['c'][1])<Z[:,1]/2+up_+reach)):
             o=T[k]; A,B_=ax(q),ax(o); d=np.array([o['c'][0]-q['c'][0],o['c'][2]-q['c'][2]]); deep=Z[k,1]/2+up_-abs(o['c'][1]-q['c'][1])
             for M in (*A,*B_): deep=min(deep,abs(A@M)@[s_[0]/2,s_[2]/2]+abs(B_@M)@[o['size'][0]/2,o['size'][2]/2]-abs(d@M))      # two turned boxes: the axis on which they overlap least
-            if deep>-reach: out.append((q,o,float(deep)))
-    return out
+            if deep>-reach: out.append((q.get('whole',q),o.get('whole',o),float(deep)))
+    best={}
+    for q,o,deep in out:
+        k=(q['id'],o['id'])
+        if k not in best or best[k][2]<deep: best[k]=(q,o,deep)
+    return list(best.values())
 def loosen():
     """our stairs stand on their own feet. A room pushed out over the street gives way where another house stands already, and nothing of ours holds on to a neighbour or is held by one: an open joint"""
     gone=set(); mine=[q for q in P if q['id'].startswith('rise.')]
     for q,o,deep in strangers([q for q in mine if q['kind']=='shell']):
         if deep>.02 and re.search(r'\.(side|out)\d+$',q['id']): gone.add(q['id'])
-        elif deep>.02: CLASH.append((q['id'],o['id'],round(deep,2)))
+        elif deep>.02:
+            f=ST['.'.join(q['id'].split('.')[:2])].f if '.'.join(q['id'].split('.')[:2]) in ST else None; (x0,z0),(x1,z1)=(f.at(0,0),f.at(0,1)) if f else ((0,0),(0,0)); s_=q['size']; c=list(q['c'])
+            if f and deep<.4 and f.loc(o['c'][0],o['c'][2])[1]>f.loc(c[0],c[2])[1]: e=deep+.1; q['size']=[s_[0],s_[1],s_[2]-e]; c[0]-=(x1-x0)*e/2; c[2]-=(z1-z0)*e/2; q['c']=tuple(c); q['back']=e      # its back wall steps forward
+            else: CLASH.append((q['id'],o['id'],round(deep,2)))
+    for q,o,deep in strangers([q for q in mine if q['id'].endswith('.st_sill')],0.):                  # a strip on the rock ends 6 cm before a neighbour's wall, or is left out where less than half a metre stays
+        st='.'.join(q['id'].split('.')[:2])
+        if o['id'] in q['on'] or q['id'] in o['on'] or q['id'] in gone or st not in ST: continue
+        f=ST[st].f; e=deep+.06; s_=q['size']; g=1 if f.loc(o['c'][0],o['c'][2])[1]>f.loc(q['c'][0],q['c'][2])[1] else -1; (x0,z0),(x1,z1)=f.at(0,0),f.at(0,1)
+        if s_[2]-e<.5: gone.add(q['id']); continue
+        q['size']=[s_[0],s_[1],s_[2]-e]; q['c']=(q['c'][0]-g*(x1-x0)*e/2,q['c'][1],q['c'][2]-g*(z1-z0)*e/2)
+    for q in mine:                                       # a street's handrail stands on the one slab under its middle: over the seam it would tie the two slabs of a landing together
+        m=re.match(r'(rise\.\w+)\.(\d)\.(\d+)\.st_edge\d+\.rail$',q['id'])
+        if not m: continue
+        def over(i): o=P[IX[i]]; a_=math.radians(o['yaw']); x,z=q['c'][0]-o['c'][0],q['c'][2]-o['c'][2]; return max(abs(x*math.cos(a_)-z*math.sin(a_))-o['size'][0]/2,abs(x*math.sin(a_)+z*math.cos(a_))-o['size'][2]/2)
+        l=sorted((i for b in range(4) if (i:=f'{m[1]}.{b}.{m[3]}.street') in IX),key=over)
+        if l and over(l[0])<.1: q['on']=[l[0]]; q['clear']=[*(q.get('clear') or []),*l[1:]]      # the slab under its middle
     drop(lambda i:i in gone); n=0
     for q,o,deep in strangers([q for q in P if q['id'].startswith('rise.') or re.match(r'(lantern|drum|well|gauge)\.st\d',q['id'])]):
         if o['id'] in q['on'] or q['id'] in o['on']: continue
@@ -263,6 +292,7 @@ def build(K):
         S=ST[st]
         skin=face_of(st,was); was=skin if st[5:-1]==nm_ or not nm_ else skin; nm_=st[5:-1]; house_A(st,skin=skin,left=not right(st),up=UP.get(st)); homes(ST[st],UP.get(st))
     if not only and os.environ.get('RINGS')!='0': towers(); spiral(HT['gauge']); print('   ring stairs (tower, from ring, first bay, bays):',RUN,'| street rails opened:',len(CUT))
+    if not only and os.environ.get('BAYS')=='1': import homebays; homebays.build(names,UP)
     g_,n_=loosen(); print('   rooms that gave way to a neighbour:',g_,'| open joints to neighbours:',n_,'| homes that share room with one:',CLASH) if g_+n_ else None
     if not only and os.environ.get('LINKS')!='0': import links; links.build()
     OWNER[0]=own; print(f'stairs: {len(LOG)} flights, {sum(l[4] for l in LOG)} steps, {n} painted things taken out'); print('   fins with no hill behind them:',LOOSE) if LOOSE else None; print('   moved forward on their shelves (m):',MOVED); [print('   starts too near the front:',*x) for x in SHORT]

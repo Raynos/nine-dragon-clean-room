@@ -7,8 +7,9 @@ crown|u.last*,u.engine1,u.engine2,u.engine3,u.engine5,u.engine6,u.shed*,u.switch
 rich|u.rich*,u.gap*,u.gallery*,u.engine7,u.engine8,u.engine9,u.engine10
 kites|u.kite*,u.tall*,u.yard*,u.enginehouse,u.engine4,u.kr*
 gardens|u.garden*,u.teahouse,u.cloudbridge,u.footbridge*,u.villa*,u.richA*,u.lastlawn*
+richA|u.richA*
 mover|u.mover,u.bridgehead
-new|u.new*,drum*,land.drum*,road SE,road E,land.road SE,land.road E
+new|u.new*,drum*,land.drum*,road SE,road E,land.road SE,land.road E,u.floor40*
 white|u.white*,gauge
 bridge|u.bridgeS*,u.bridgeN*,u.studio*,u.gate*,u.stall*,arch
 cliffwest|u.clW*

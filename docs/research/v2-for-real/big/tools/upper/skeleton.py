@@ -236,9 +236,7 @@ offs=lambda k:(lambda s:1.+11.*math.exp(-((B[k].at(s,0)[1]-AZ)/26.)**4)+11.*math
 sw0,sw1=at_z('W',-214),at_z('W',250); zero_street('W',sw0,sw1,offs('W')); se0,se1=at_z('E',250),at_z('E',-214); zero_street('E',se0,se1,offs('E'))
 for i,z in enumerate(np.arange(150,246,12)): add('slab',f'ridge.{i}',(1,-.4,z+6),(12,1.,12.1),0,on='rock',mat=2,col=PAVE,g=f'ridge.{i}',dist=1,walk=True); lamp(-3,4,z+6,i=3.5,d=1)
 keep('south ridge street',-5,7,0,5,150,250)
-GATES=dict(north=(0,0,-240),south=(1,0,250),west=(-250,0,-14),east=(250,0,-14))
-for sg,k in ((-1,'W'),(1,'E')):                          # the west and east gates: road tunnels behind the 0 m street
-    s=at_z(k,-14); d=back(k,s,2); a=B[k].at(s,d-1.2); yw=B[k].yaw(s); dress((a[0],5.5,a[1]),(15.,12.,3.),yw,0,STONE); dress((a[0],4.6,a[1]),(9.,8.4,3.2),yw,3,(.012,.012,.014)); [lamp(a[0]-sg*3,7,a[1]+q,(1.,.7,.4),7,2 if k=='W' else 3) for q in (-5,5)]; VOID.append((min(a[0],sg*250),max(a[0],sg*250),0,9,-19,-9,.7,.4,.2)); keep(f'{k} gate',min(a[0],a[0]-sg*18),max(a[0],a[0]-sg*18),0,12,a[1]-9,a[1]+9); GATES['west' if k=='W' else 'east']=(round(a[0]),0,round(a[1])); reserve(k,s,11.,0.,30.)
+GATES=dict(north=(0,0,-240),south=(1,0,250),west=(-190,0,-29),east=(231,0,130))      # the west and the east gate are road tunnels, drawn in missionrooms.py. Until 22 December both stood at z -14: the hill begins 20 m further back there, and in the east a wall stair stands before it
 # ==== 8. stairs and lifts up the walls: six strips, 13 m wide, that join every street from the bottom to the top ========
 LAST={'Ebowl':5}                             # the east bowl stair ends at +145: the garden stair of the upper city carries on from there
 SHIFT={'Wbowl4':-3.25,'Egorge5':3.25,'Ebowl2':66.}      # where the hill stops short behind a stair, that stack stands this many metres further along the wall
@@ -279,7 +277,7 @@ reserve('E',sl,16,-125,0); keepo('Red Door block and its gap',LUCKY[0],LUCKY[1],
 reserve('W',(at_z('W',-42)+at_z('W',-122))/2,abs(at_z('W',-42)-at_z('W',-122))/2,75.5,150.); BARE=('W',-122.,-42.,75.,150.)       # the bare cliff that faces the start
 # ==== 11. under the valley floor: what is kept for the First Station and the buried river ==============================
 HALL=dict(long=(-70.,-36.,-246.,-203.,-175.,-45.),round=(TX,TZ,30.,-246.,-198.),shaft=(TX,TZ,14.,-198.,-150.))            # x, y, z edges; middle, radius, y edges; the same
-VOID+=[(-70,-36,-246,-203,-175,-45,.95,.70,.30),(TX-30,TX+30,-246,-198,TZ-30,TZ+30,.95,.70,.30),(TX-14,TX+14,-198,-152,TZ-14,TZ+14,.5,.35,.2)]
+VOID.append((-70,-36,-246,-203,-175,-45,.95,.70,.30)); hole(TX-30,TX+30,-246,-198,TZ-30,TZ+30,(.95,.70,.30)); hole(TX-14,TX+14,-198,-152,TZ-14,TZ+14,(.5,.35,.2))      # the long hall is only kept free: it has no floor and no walls yet, so it isn't cut. The round one and its shaft are
 for i in range(16):                                      # the columns stand in two lengths, with the lowest ring floor lying between them
     a=2*math.pi*(i+.5)/16
     for id_,y0,y1,on_ in ((f'lantern.still{i}.low',-246.,-199.5,'rock'),(f'lantern.still{i}',-198.,-154.,[f'lantern.brace{i}'])): add('column',id_,(TX+19*math.cos(a),(y0+y1)/2,TZ+19*math.sin(a)),(3.2,y1-y0,3.2),math.degrees(-a),on=on_,col=STONE,g='lantern',dist=6)

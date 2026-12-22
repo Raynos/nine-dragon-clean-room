@@ -45,7 +45,7 @@ def new_tower():
         t=sill1+H*n; dress((tx+math.cos(e)*45.35,(sill1+t)/2,tz+math.sin(e)*45.35),(1.1,t-sill1,1.5),90-math.degrees(e),0,(.66,.67,.66),dist=dd); c,s,y_=ring(44.4,45.4,t,t+1.2,i); dress(c,s,y_,0,(.6,.62,.6),dist=dd); WALK.append((tx+ca*34.5,t,tz+sa*34.5,3.3,10.,yw,dd,f'{g}.top{i}'))
         if i%4==1: ball(tx+ca*44,t+1.6,tz+sa*44,.4,(1.,.1,.06),3.,dist=dd); lamp(tx+ca*44,t+2,tz+sa*44,(1.,.12,.06),3.,dd)
         # inside: a gallery on every floor, and doors behind it. Drawn as one screen for each lift
-        for q in range(n): y0=sill1+H*q; c,s,y_=ring(22.6,24.,y0,y0+.35,i); [dress((c[0],y0+k*3.14,c[2]),s,y_,2,PAVE,dist=dd) for k in range(4)] if q%2==0 or i%2 else None
+        for q in range(n): y0=sill1+H*q; c,s,y_=ring(22.6,24.,y0,y0+.35,i); [dress((c[0],y0+k*3.14,c[2]),s,y_,2,PAVE,dist=dd) for k in range(4) if not (q==9 and k==3 and 18<=i<=23)] if q%2==0 or i%2 else None
     # what the builders left: two hoists up the outside, two cranes on the crown, one of them broken, and a sign that says the flats are for sale
     at=lambda i,r:(tx+math.cos(2*math.pi*(i+.5)/N)*r,tz+math.sin(2*math.pi*(i+.5)/N)*r); yq=lambda i:90-math.degrees(2*math.pi*(i+.5)/N); plus=lambda p,q:tuple(u+v for u,v in zip(p,q)); mix=lambda p,q,t,up=0.:(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t+up,p[2]+(q[2]-p[2])*t)
     for i,top_ in ((17,172.),(28,128.)):

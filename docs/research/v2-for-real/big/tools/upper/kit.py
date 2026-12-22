@@ -182,11 +182,14 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     elif tw in TOWER or on.startswith('arch.'): holds=[on] if tw in TOWER else ['arch.deck*']
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
+DECK=.45      # metres of concrete
 def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=()):
-    """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of about 2 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
-    n=max(1,math.ceil(L/2.2)); a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
-    for i in range(n):
-        u=-L/2+L*(i+.5)/n; l=L/n-.2
+    """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of under 3 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
+    q=P[IX[name]]
+    if q['kind']=='truss': q['rho']=round(1.1+24.5*DECK/q['size'][1],2)      # under a hall a steel span has a concrete deck, inside the 0.5 m of paving that is drawn. In bare steel the storm from the side tips the empty bridge off its bearings (0.56 to 0.77 by hand); with the deck its weight alone holds it, 1.5 times or more
+    # the lengths end where the span is cut into blocks for the test. All the bending of a block sits in the seam between two, and a wall across a seam got 2.2 times what it has in truth (174% for 79%). So the test cannot judge what the bending does to the walls: that is summed by hand in SKELETON.md
+    S=q['size'][0]; nb=max(1,math.ceil(S/6-1e-9)) if q['kind']=='truss' else 1; ends=sorted({-L/2,L/2}|{-S/2+S*m/nb for m in range(1,nb) if abs(-S/2+S*m/nb)<L/2-.5}); LEN=[(p+(r-p)*(m+.5)/k,(r-p)/k-.2) for p,r in zip(ends,ends[1:]) for k in (max(1,math.ceil((r-p)/2.8)),) for m in range(k)]; a=math.radians(yw); at=lambda u,v:(mx+math.cos(a)*u+math.sin(a)*v,mz-math.sin(a)*u+math.cos(a)*v)
+    for i,(u,l) in enumerate(LEN):
         for e in (-1,1): x,z=at(u,e*(w/2-.125)); add('wall',f'{name}.hall.{"l" if e<0 else "r"}{i}',(x,y+1.675,z),(l,3.35,.25),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name],clear=list(clear))
         x,z=at(u,0.); add('slab',f'{name}.hall.roof{i}',(x,y+3.475,z),(l,.25,w),yw,on=[f'{name}.hall.l{i}',f'{name}.hall.r{i}'],mat=11,col=WOOD,g=name,dist=dist,strong='timber',clear=list(clear))
 def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,dist=None,col=CONC,lit=.4,shops=False):
@@ -223,6 +226,8 @@ def viaduct(name,pts,y,w=9.,piers=None,col=CONC,dist=None,th=2.2,rail=True,train
         prev=(x,z,top)
     return name
 
+HOLES=[]                                                  # openings cut in the skin of the rock: (x,y,z, half sizes, cos, sin)
+def hole(x0,x1,y0,y1,z0,z1,r=(.6,.4,.2)): VOID.append((x0,x1,y0,y1,z0,z1,*r)); HOLES.append(((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,(x1-x0)/2,(y1-y0)/2,(z1-z0)/2,1.,0.))      # a room really cut into the hill: open in the pictures, in the game's file and for the walker. VOID alone is only planned
 PLACED=[]
 def free(x,z,r,y0,y1,pad=1.5):
     """is a round spot clear of the towers, the kept space, the river and everything placed so far?"""
@@ -354,10 +359,10 @@ def hollow_build(T):
     for k,i in enumerate(T['bare']):                    # lifts up a bare bay
         a=2*math.pi*(i+.5)/n; r=rc-lg-1.4; ty=min(rim(i),TL[-2]+8) ; by=T['TL'][T['first']]; 
         for q in (-1.6,1.6): x_,z_=x0+r*math.cos(a)-q*math.sin(a),z0+r*math.sin(a)+q*math.cos(a); dress((x_,(ty+by)/2,z_),(2.2,ty-by,2.2),math.degrees(-a),3,(.08,.08,.09),t=3,p=(2.2,1),dist=d_); dress((x_,by+(ty-by)*(.35 if q<0 else .7),z_),(1.9,3,1.9),math.degrees(-a),13,(1.,.8,.5),em=2.,dist=d_)
-def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6,big=()):
+def truss(name,a,b_,y,w,dep,on,dist=None,train=False,rails=True,street=False,into=.6,big=(),deep=0.):
     """a steel lattice from a to b (x,z), its top at y"""
-    # it lies on a seat at each end, held at the far one and free to slide at the tower
-    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=into,**(dict(dep=big[0],out=big[1]) if big else {})) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
+    # it lies on a seat at each end, held at the far one and free to slide at the tower. deep: how far the corbel goes into a landing wall. On the Drum 1.8 m: a wall there may stand askew to the bridge, and then 0.6 m holds one corner only (S -80, 109%)
+    L=math.hypot(b_[0]-a[0],b_[1]-a[1]); tx,tz=(b_[0]-a[0])/L,(b_[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b_[0])/2,(a[1]+b_[1])/2; ss=[seat(f'{name}.seat{i}',*e,y-dep,w,o,dist=dist,into=deep if deep and o.startswith('land.') else into,**(dict(dep=big[0],out=big[1]) if big else {})) for i,(e,o) in enumerate((((a,b_),on[0]),((b_,a),on[1])))]; free_=ss[0][0] if on[0].split('.')[0] in TOWER else []; id=add('truss',name,(mx,y-dep/2,mz),(L,dep,w),yw,on=[q[0][0] if q[0] else o for q,o in zip(ss,on)],mat=22,g=name,dist=dist,walk=True,clear=[c for q in ss for c in q[1]],pin=[n for q in ss for n in q[0] if n not in free_]); P[-1]['truss']=True; k=max(4,round(L/dep)); st=(.16,.10,.08); dd=P[-1]['dist']
     for q in (-1,1):
         off=lambda u,h:(mx+tx*u-tz*q*(w/2-.3),y+h,mz+tz*u+tx*q*(w/2-.3))
         for h in (-.5,-dep+.4): DR.append((2,off(-L/2,h),off(L/2,h),.36,0,st,0,(),dd,None))
@@ -385,8 +390,8 @@ def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     best=min(np.arange(0,b.len,.5),key=lambda s:(lambda p:abs((p[0]-T['x'])*u[1]-(p[1]-T['z'])*u[0])+(1e6 if (p[0]-T['x'])*u[0]+(p[1]-T['z'])*u[1]<0 else 0)+.02*math.hypot(p[0]-T['x'],p[1]-T['z']))(b.at(s,face if face is not None else front(k,s,y))))
     name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=(w/2+.1,3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
     span_keep(f'bridge {name}',A,e,w,y,9.)
-    if flat and cov:      # a flat span can carry the same timber hall. Its deck is 20 cm of concrete on the steel: 1.1 + 24.5 x 0.2 / 2.8 = 2.9 kN/m3. In steel alone the empty bridge weighs too little: the storm on its hall tipped S -80 off its bearing
-        r_=truss(name,A,e,y,w,2.8,on); P[IX[name]]['rho']=2.9; t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
+    if flat and cov:      # a flat span can carry the same timber hall
+        r_=truss(name,A,e,y,w,2.8,on,deep=1.8 if T['name']=='drum' else 0.); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
         roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); return r_
     return arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,(1.4 if L<14 else 2.8) if flat else 4.2,on,**(dict(big=(1.8,.8)) if L<14 else {}))      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
 SPANS=[]

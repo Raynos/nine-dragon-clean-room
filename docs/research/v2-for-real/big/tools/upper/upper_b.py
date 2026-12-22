@@ -31,7 +31,7 @@ def bridge():
             hh=nf*3+.5
             if not (north and q==26) and crossing(x,x+w) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh):
                 Yh,nh,on_=(Y+3.2,nf-1,[stilts(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,crossing(x,x+w))]) if ARCADE and nf>1 else (Y,nf,crossing(x,x+w)); hh=Yh-Y+nh*3+.5
-                house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Yh,nh,on=on_,fix=on_,shop=Yh==Y,dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
+                house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Yh,nh,on=on_,fix=on_,shop=Yh==Y,dist=17,strong='steel' if nf*3+.5>=9. else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
                 north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
             q+=1; x+=w+(0. if rn.random()<.6 else rn.uniform(.8,1.8))
     # four gate houses: two houses, a slab across both, and rooms on it, all cast together: the street goes through underneath
