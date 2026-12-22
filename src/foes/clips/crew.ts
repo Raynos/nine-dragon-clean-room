@@ -33,6 +33,7 @@ export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, height: 1.68
 export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(NAVY, { riot: { ...PLATE, bare: true }, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
 
 const STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xb9c0c6, roughness: 0.32, metalness: 0.85 }), PAIL = new THREE.MeshStandardNodeMaterial({ color: 0x8f979d, roughness: 0.42, metalness: 0.75, side: THREE.DoubleSide }), WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x4a2f1c, roughness: 0.7 }), WOOL = new THREE.MeshStandardNodeMaterial({ color: 0xb3202a, roughness: 0.95 }), SHELL = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(...YELLOW), roughness: 0.42, side: THREE.DoubleSide });
+const GASH = new THREE.MeshStandardNodeMaterial({ color: 0x5a0505, roughness: 0.18, side: THREE.DoubleSide }), BLOOD = new THREE.MeshStandardNodeMaterial({ color: 0x7c0f0d, roughness: 0.3, side: THREE.DoubleSide });
 const hang = (body: Hero, bone: number, g: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; body.bones[bone].add(mesh); return mesh; };
 /** the ring on his belt that his line goes to: on Ho it is empty, and that is what the film shows */
 export function ringOn(body: Hero): THREE.Mesh {
@@ -47,6 +48,14 @@ export function bandOn(body: Hero): THREE.Mesh {
   (band.material as THREE.MeshStandardNodeMaterial).side = THREE.DoubleSide;
   band.position.copy(at).multiplyScalar(0.86); band.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), at.clone().normalize());
   return band;
+}
+/** a cut across the back of the hand above it, open and wet: `visible` once he has it */
+export function cutOn(body: Hero): THREE.Object3D {
+  const s = body.body.s, { id, restPos, restQ } = body.rig, down = restPos[id.handR].clone().sub(restPos[id.foreR]).normalize().applyQuaternion(restQ[id.handR].clone().invert()), g = new THREE.Group();
+  const ring = (r: number, h: number, m: THREE.Material, tilt: number, at: number): void => { const o = hang(body, id.handR, new THREE.CylinderGeometry(r * s, r * s, h * s, 20, 1, true), m); o.castShadow = false; o.scale.z = 0.72; o.rotation.set(tilt, 0, tilt * 0.6); o.position.y = at * s; g.add(o); };
+  ring(0.047, 0.013, GASH, 0.5, 0.055); ring(0.0462, 0.03, BLOOD, 0.35, 0.07);
+  g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), down); g.visible = false; body.bones[id.handR].add(g);
+  return g;
 }
 /** Ho's helmet, a size too big, a little over one ear. `lid.rotation` is his to push straight */
 export function lidOn(body: Hero): THREE.Object3D {

@@ -7,14 +7,14 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { toCar } from '../core/rides';
-import { clamp } from '../core/rng';
+import { angDiff, clamp } from '../core/rng';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
 import type { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
-import { BAND, BRAKE, bucketIn, CREW, HO } from './clips/crew';
+import { BAND, BRAKE, bucketIn, CREW, cutOn, HO } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
 import { Lines } from './m1-view';
@@ -27,15 +27,17 @@ export const ROOF = {
   /** s he stands at the rail until his hook is on it */
   clips: 0.55,
   /** their health, against a plain guard's: four or five cuts; and at the end he is to feel unbeatable */
-  hp: { three: 1, five: 0.9, ten: 1.2 },
+  hp: { three: 1, five: 0.9, ten: 1.45 },
   /** with so much of his health a man comes back up his line */
   back: 0.6,
   /** what a blow of one of the ten takes, against a plain guard's: ten men, and he feels unbeatable */
-  soft: 0.55,
+  soft: 0.45,
   /** the very first man's swing takes so much longer, and leaves him open so much longer */
   slow: 1.4,
   /** so many of the ten are at him at once, each with his own turn. (Blows still fall one by one: foes/director.ts) */
-  press: 3,
+  press: 2,
+  /** of the ten so many go for him at once, and so many are the last pair; the rest wait at the far end. s of quiet before the pair comes; and its health */
+  near: 3, last: 2, breath: 3.5, pair: 2.3, /** and of the five one comes so long after the other (s) */ stream: 5, /** nobody waits longer than this for the ones before him (s) */ longest: 30,
   /** over the plank (m/s), and off the pylon (m) */
   walk: 2.7, drop: 6,
   /** Ho: s he stands there and says that he can't, how fast he runs, and how far at most (m), and how fast the wet roof takes him to its edge */
@@ -84,9 +86,22 @@ function whole(m: Mind): Mind {
   return m;
 }
 /** His kind, who first has to get here. Until he is on the roof and clipped nobody can hurt him, and he hurts nobody */
-function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: Grip) => void, turn?: Turn): OwnKind {
+function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: Grip) => void, turn?: Turn, waits?: () => boolean, mate?: () => Foe | undefined): OwnKind {
   return { ...kind, mind: (f, b) => {
-    const own = whole(kind.mind(f, b)), { move, blow: hurt } = own; let t = 0, on = false, was: Vec | null = null;
+    const own = whole(kind.mind(f, b)), { move, blow: hurt, fight } = own; let t = 0, on = false, was: Vec | null = null, idle = !!waits;
+    own.fight = () => {
+      const h = f.fight.hero.pos, d = Math.hypot(f.pos.x - h.x, f.pos.z - h.z);
+      // (he stands and watches until it is his turn, or until somebody comes to him)
+      if (idle && !waits!() || f.hp < f.maxHp || d < 2.6) idle = false;
+      if (idle) { b.face(h, 5); (own.look as { stance: string }).stance = 'wait'; return true; }
+      // two who work together: one on each side of him, and neither strikes before the other is there
+      const m = mate?.();
+      if (m?.alive && !m.yielded && !m.line?.held && m.st !== 'air' && m.st !== 'down' && d < 5 && d > 0.3) {
+        const off = angDiff(Math.atan2(m.pos.x - h.x, m.pos.z - h.z) + PI, Math.atan2(f.pos.x - h.x, f.pos.z - h.z)), side = Math.sign(off) || 1, x = (f.pos.x - h.x) / d, z = (f.pos.z - h.z) / d, in_ = clamp((2.3 - d) * 1.5, -1, 1);
+        if (Math.abs(off) > 0.9 && f.id > m.id) { const l = Math.hypot(z * side + x * in_, -x * side + z * in_) || 1; b.face(h, 9); (own.look as { stance: string }).stance = 'guard'; if (b.step((z * side + x * in_) / l, (-x * side + z * in_) / l, 3.2)) return true; }
+      }
+      return fight?.() ?? false;
+    };
     own.move = () => {
       if (on) return move?.() ?? false;
       const at = way(t); t += DT;
@@ -125,10 +140,10 @@ export class Crew {
     });
   }
   /** one more of them: who he is, how he comes, and how often he climbs back up his line */
-  comes(o: { role: GangRole; way: Way; hp: number; climbs?: number; first?: (b: Grip) => void; turn?: Turn; slow?: boolean; /** his blows take so much of a plain guard's */ mul?: number; /** a last-moment block sends him over the edge */ flies?: boolean }): Foe {
+  comes(o: { role: GangRole; way: Way; hp: number; climbs?: number; first?: (b: Grip) => void; turn?: Turn; slow?: boolean; /** he watches for as long as this says so */ waits?: () => boolean; /** whom he works with */ mate?: () => Foe | undefined; /** his blows take so much of a plain guard's */ mul?: number; /** a last-moment block sends him over the edge */ flies?: boolean }): Foe {
     const { game, deck } = this, { baton } = OWN, kind = arrives({ ...baton, hp: baton.hp * o.hp, attacks: baton.attacks.map((a) => ({ ...a, mul: a.mul * (o.mul ?? 1), wind: a.wind * (o.slow ? ROOF.slow : 1), recover: a.recover * (o.slow ? ROOF.slow : 1) })) }, o.way, (f) => {
       this.again.set(f, o.climbs ?? 0); this.rail.clip(f, !!o.climbs); game.sound('clack', f.pos);
-    }, o.first, o.turn);
+    }, o.first, o.turn, o.waits, o.mate);
     const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
     this.men.push(f); if (o.flies) this.flies.add(f); dressed(game, f, o.role);
     return f;
@@ -168,10 +183,18 @@ const stockOf = (game: Game, role: GangRole): FoeBody[] => { let all = stock.get
 export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
   const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id), body = free?.takes(f) ?? new FoeBody(f, 'npc', role);
   if (!free) all.push(body);
+  if (role === BAND) bleeds(body);
   // (a frame of his own round it: the page takes the last man's out of the picture when it notices that he has gone, and that may be after this)
   const frame = new THREE.Group(); body.body.group.scale.setScalar(1); frame.add(body.body.group);
   game.wears(f, { group: frame, draw: (dt, him) => body.draw(dt, him, '') });
   return body;
+}
+/** The second man of the ten: the first cut he takes goes across the hand with the red wool band. Somebody will know him by it later */
+const cut = new WeakSet<FoeBody>();
+function bleeds(body: FoeBody): void {
+  if (cut.has(body)) return; cut.add(body);
+  const wound = cutOn(body.body), draw = body.draw.bind(body);
+  body.draw = (dt, him, move) => { wound.visible = !!body.foe.struck; draw(dt, him, move); };
 }
 /** All thirteen of the roof, made beforehand, one a picture: making one in the middle of a fight is a jolt. Each is drawn once, too
  *  small to be seen, so that what the graphics card has to do for him is done as well */
@@ -184,6 +207,7 @@ export async function readies(game: Game): Promise<void> {
     const body = new FoeBody(nobody, 'npc', role), { group } = body.body; all.push(body);
     // (the light's cold edge round him changes his shaders: before he is drawn for the first time)
     game.light?.edge?.on(group);
+    if (role === BAND) bleeds(body);
     group.scale.setScalar(0.001); group.position.copy(eye.getWorldDirection(at).multiplyScalar(4).add(eye.position)); game.scene.add(group);
     await picture(); await picture();
     // (somebody may have him on by now)
@@ -246,15 +270,27 @@ export const five: Beat = (c) => {
 
 export const ten: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
+  // all ten drop at once. Three go for him; five watch from the far end until those are off the roof; then a breath, and the last two together
+  const near: Foe[] = [], far: Foe[] = [], pair: Foe[] = [], up = (f: Foe): boolean => !out(f) && !f.line?.held; let second = false, last = false, quiet = 0, t = 0, sent = 0;
   return wave(c, (crew) => {
-    const { deck } = crew, him = toCar(deck.pose, c.game.hero.pos); c.game.sound('pylon', deck.point(0, deck.hz));
-    // along both edges from one end to the other, and nobody on his head
-    const spots = Array.from({ length: 14 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (deck.hx - 0.9), z: (Math.floor(i / 2) / 6 - 0.5) * 2 * (deck.hz - 1.2) })).filter((s) => Math.hypot(s.x - him.x, s.z - him.z) > 2.6).slice(0, 10);
+    const { deck } = crew, him = toCar(deck.pose, c.game.hero.pos), end = farEnd(c.game); c.game.sound('pylon', deck.point(0, deck.hz));
+    const free = Array.from({ length: 14 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (deck.hx - 0.9), z: (Math.floor(i / 2) / 6 - 0.5) * 2 * (deck.hz - 1.2) })).filter((s) => Math.hypot(s.x - him.x, s.z - him.z) > 2.6);
+    // (the three nearest free places round him, and the seven at the far end: nobody on his head)
+    const round = [...free].sort((a, b) => Math.hypot(a.x - him.x, a.z - him.z) - Math.hypot(b.x - him.x, b.z - him.z)).slice(0, ROOF.near), rest = free.filter((s) => !round.includes(s)).sort((a, b) => (b.z - a.z) * end).slice(0, 10 - ROOF.near).reverse();
     const turns: Turn[] = Array.from({ length: ROOF.press }, () => ({ by: null, since: 0, free: 0 }));
-    spots.forEach((s, i) => crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten, mul: ROOF.soft, climbs: 2, turn: turns[i % ROOF.press], way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
-    // (each of them climbs back up twice: ninety seconds of throwing men off a roof, and he feels unbeatable)
+    [...round, ...rest].forEach((s, i) => {
+      const of = i < ROOF.near ? near : i < 10 - ROOF.last ? far : pair, two = of === pair;
+      of.push(crew.comes({ role: i === 1 ? BAND : CREW[i % CREW.length], hp: ROOF.hp.ten * (two ? ROOF.pair : 1), mul: ROOF.soft, climbs: two ? 1 : 2, turn: two ? { by: null, since: 0, free: 0 } : turns[i % ROOF.press],
+        waits: of === near ? undefined : two ? () => !last : () => !second || t - sent < 1.5 + (i - ROOF.near) * ROOF.stream, mate: two ? () => pair.find((f) => f !== pair[i - 10 + ROOF.last]) : undefined,
+        way: after(0.4 + i * ROOF.apart.ten, drops(deck.point(s.x, s.z), ROOF.drop)) }));
+    });
     // (whoever still hung there from before has been pulled in: ten men are what a frame can carry)
-  }, true);
+  }, true, () => {
+    t += DT; if (!second && (t > ROOF.longest || (near.every((f) => f.line || out(f)) && !near.some(up)))) { second = true; sent = t; }
+    // (who still climbs is not waited for for ever)
+    const others = [...near, ...far]; quiet = !second || others.some(up) ? 0 : quiet + DT;
+    if (quiet > (others.every(out) ? ROOF.breath : 6) || (second && t - sent > ROOF.longest * 1.5)) last = true;
+  });
 };
 
 // ---------------------------------------------------------------- Ho

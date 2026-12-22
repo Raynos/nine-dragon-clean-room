@@ -21,8 +21,8 @@ export async function roof(seed = 1) {
   const fight = new Fight({ level: 1, seed, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); all.moved(); } });
   all = new DeckFight(fight, deck);
   const ring = new Ring(fight), cues: string[] = [], worn: unknown[] = [], sounds: string[] = [];
-  // (who goes over the edge is put back, as the page does it)
-  const back = (): void => { if (hero.dead || hero.pos.y < -4) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
+  // (who goes over the edge is put back, as the page does it; and a bot does not know how to climb up from the platform at the car's end)
+  let low = 0; const back = (): void => { low = hero.grounded && hero.pos.y < 1.5 ? low + M.tick : 0; if (hero.dead || hero.pos.y < -4 || low > 2) { const p = deck.point(0, 0); hero.revive({ ...p, y: p.y + 0.05 }, 0, fight.fighter.maxHp); if (fight.fighter.down) fight.fighter.revive(); } };
   const game = { id: 'car', scene: new THREE.Scene(), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
   const cue = { place: game, game, fresh: true } as unknown as Cue;
   ring.run(0.3);

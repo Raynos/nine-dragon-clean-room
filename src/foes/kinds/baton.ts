@@ -34,7 +34,8 @@ class Baton implements Mind {
     const by = t.by;
     if (by && (!by.alive || by.yielded || by.gone || !by.awake || by.st === 'down' || by.st === 'air' || by.st === 'broken' || (now - t.since > TURN && by.st !== 'attack'))) { if (by === f) this.done = true; t.by = null; t.free = now; }
     // the nearest goes next, after a moment; one who is walked up to does not wait for his turn
-    if (!t.by && now - t.free > NEXT && !mates.some((o) => o.st === 'fight' && flat(o.pos, h) < d - 0.01)) { t.by = f; t.since = now; this.blows = 0; this.done = false; }
+    // (only of those who take turns with him: one of another lot may stand there for ever and watch)
+    if (!t.by && now - t.free > NEXT && !mates.some((o) => o.st === 'fight' && (o.mind as { turn?: unknown } | null)?.turn === t && flat(o.pos, h) < d - 0.01)) { t.by = f; t.since = now; this.blows = 0; this.done = false; }
     b.face(h, 7);
     if (d > 3.4) this.done = false;
     const mine = t.by === f || now - f.hurtAt < 1.2 || (d < 1.9 && !this.done);
