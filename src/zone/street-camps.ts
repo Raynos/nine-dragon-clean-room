@@ -5,8 +5,8 @@ import type { Fight } from '../combat/fight';
 import type { Den } from '../foes/dens';
 import { CAMP_BACK, type Visit } from './visit';
 
-/** His doing: he felled him, or had struck him before. Who slips through the floor somewhere by himself is gone, and nobody has beaten him */
-export const his = (e: Extract<FightEvent, { type: 'kill' }>): boolean => e.credited || e.foe.hurtAt > -Infinity;
+/** His doing: he felled him, or had struck him before he fell. Who is lost, because the ground was missing under him, was beaten by nobody */
+export const his = (e: Extract<FightEvent, { type: 'kill' }>): boolean => e.cause !== 'lost' && (e.credited || e.foe.hurtAt > -Infinity);
 
 const after = (d: Den): number => d.respawn ?? CAMP_BACK;
 /** what a den needs to fill again when the city says so, and to stay half beaten until then */

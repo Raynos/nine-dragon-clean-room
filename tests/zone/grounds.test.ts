@@ -79,9 +79,15 @@ describe('the street once its mission is over', () => {
   });
   it('pays nothing for a man who slipped out of the world by himself, and calls no camp beaten for it', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), mmo = new Mmo(), haul = new Haul(visit, visit.quests.book.get('m3')!), g = new Grounds(GROUND, r.fight, visit, haul, mmo); haul.joins(r.fight); for (let i = 0; i < 60; i++) g.tick(1 / 60);
-    const line = (): number | undefined => mmo.tasks[0]?.lines[0].have, was = visit.earner.total, { id, bands } = GROUND.camps[0], falls = (hit: boolean): void => { for (let place = 0; place < bands[0].length; place++) { const f = r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }, { den: id }); f.place = place; if (hit) f.hurtAt = r.fight.time; r.fight.emit({ type: 'kill', foe: f, cause: 'lost', credited: false, xp: 0 }); r.fight.remove(f); } for (let i = 0; i < 30; i++) g.tick(1 / 60); };
-    falls(false); expect(line()).toBe(0); expect(visit.earner.total).toBe(was); expect(visit.won.camps).toEqual([]);
-    falls(true); expect(visit.earner.total).toBeGreaterThan(was); expect(visit.won.camps).toContain(id);
+    const line = (): number | undefined => mmo.tasks[0]?.lines[0].have, was = visit.earner.total, { id, bands } = GROUND.camps[0], falls = (cause: 'lost' | 'fall', hit: boolean): void => { for (let place = 0; place < bands[0].length; place++) { const f = r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }, { den: id }); f.place = place; if (hit) f.hurtAt = r.fight.time; r.fight.emit({ type: 'kill', foe: f, cause, credited: false, xp: 0 }); r.fight.remove(f); } for (let i = 0; i < 30; i++) g.tick(1 / 60); };
+    falls('fall', false); falls('lost', false); falls('lost', true); expect(line()).toBe(0); expect(visit.earner.total).toBe(was); expect(visit.won.camps).toEqual([]);
+    falls('fall', true); expect(visit.earner.total).toBeGreaterThan(was); expect(visit.won.camps).toContain(id);
+  });
+  it('a man under whom the ground is missing is lost to nobody, struck or not; one thrown over the edge is his', async () => {
+    for (const [struck, thrown, is] of [[false, false, ['lost', false]], [true, false, ['lost', false]], [true, true, ['fall', true]]] as const) {
+      const r = await ring({ level: 1 }), f = r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }), log: unknown[] = []; r.fight.on((e) => { if (e.type === 'kill') log.push([e.cause, e.credited]); });
+      if (struck) f.hurtAt = r.fight.time; Object.assign(f, { thrown, grounded: false }); f.pos.y = -5000; r.fight.phys.teleport((f as unknown as { cap: Parameters<typeof r.fight.phys.teleport>[0] }).cap, 0, -5000, -6); r.run(0.1); expect(log).toEqual([is]);
+    }
   });
   it('gives a newcomer his breath back when the last man of a gang is down, even while others are on him', async () => {
     const at = async (level: number): Promise<number> => { const visit = new Visit(new City(null), null); Object.assign(visit.earner.person, { level, told: level }); const r = await ring({ level }), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), new Mmo()); r.fight.spawn('cleaver_boy', 1, { x: 0, y: 50, z: -6 }).wake(); Object.defineProperty(r.fight, 'fighting', { value: true }); const { fighter } = r.fight; fighter.hp = fighter.maxHp * 0.17; r.fight.emit({ type: 'kill', foe: { den: 'stair-street.patrol', rank: 'common', place: -1 } as never, cause: 'blade' as never, credited: true, xp: 0 }); for (let i = 0; i < 180; i++) g.tick(1 / 60); return fighter.hp / fighter.maxHp; };

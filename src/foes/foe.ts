@@ -1046,7 +1046,7 @@ export class Foe {
     this.enter('fight');
     this.fight.emit({ type: 'rise', foe: this });
   }
-  private die(cause: Cause, credited = cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8): void {
+  private die(cause: Cause, /* (lost is lost: the ground was missing under him, and nobody beat him) */ credited = cause === 'hero' || cause === 'talisman' || (cause !== 'lost' && this.fight.time - this.hurtAt < 8)): void {
     if (this.boss?.routed && !this.yielded && (cause === 'fall' || cause === 'lost')) {
       this.hp = Math.max(this.hp, this.least + 1);
       this.cancelRoute();
@@ -1157,7 +1157,7 @@ export class Foe {
         if (now === 'up') { this.thrown = false; this.enter('stagger'); }
       }
     }
-    if (this.pos.y < KILL_Y && this.alive) this.die('lost');
+    if (this.pos.y < KILL_Y && this.alive) this.die(this.thrown && this.fight.time - this.hurtAt < 8 ? 'fall' : 'lost'); // (thrown over the edge by the hero is a fall like any other)
     this.watch(w);
   }
 
