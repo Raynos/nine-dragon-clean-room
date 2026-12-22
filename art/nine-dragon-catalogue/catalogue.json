@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:36:04.149852+00:00",
+  "updated": "2026-12-22T07:41:33.685038+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17201,10 +17201,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-post-card-and-envelope-stand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery"
+      ]
     },
     {
       "id": "print-stationery.A-board-and-scrap-bin",
@@ -17258,10 +17261,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shuttle-wash-stack",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat"
+      ]
     },
     {
       "id": "laundromat.folding-table-and-towels",
@@ -18689,10 +18695,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-autumn-duet-hexagonal-erhu-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan"
+      ]
     },
     {
       "id": "instrument-artisan.bamboo-dizi-case",
@@ -27162,10 +27171,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-amber-gourd-twin-bay-lantern-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-decor"
+      ]
     },
     {
       "id": "ultra-windward-market-decor.04-glaze-sample-chain",
@@ -27956,10 +27968,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-brocade-slippers-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour"
+      ]
     },
     {
       "id": "ultra-willow-hour.seven-forty-two-mantel-clock",
@@ -28055,10 +28070,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-brass-willow-iron-bracket-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry"
+      ]
     },
     {
       "id": "ultra-heron-steps-entry.basalt-step-scraper",
@@ -30011,6 +30029,118 @@
     }
   ],
   "packs": [
+    {
+      "name": "Swallow Post Cards and Envelopes · Eighteen Steps",
+      "desc": "A restored print-shop checkout desk: three physical stock trays, folded laid envelopes, original city postcard prints, cast stamp blocks and a bilingual shop plaque. Preserves the exact original counter envelope and floor fit. Three verified GLBs, new native shots, exact donor match and independent shop context. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-post-card-and-envelope-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-swallow-post-card-and-envelope-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-2.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-3.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-4.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-5.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-6.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-7.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-8.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-9.webp",
+        "previews/ultra-swallow-post-card-and-envelope-stand-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Brass Willow 14 twin-scroll bracket",
+      "desc": "Original-fit twin curled iron straps with real openings, rolled diagonals, pierced cast spirals, serrated copper leaves, raised wraps and separate decorative fastener faces. Exact Heron Steps archive donor paired in side, close and staged masonry-pilaster cameras. Three independently reimported static GLBs; decorative unloaded fixture, no structural or city integration claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-brass-willow-iron-bracket-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-2.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-3.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-4.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-5.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-6.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-7.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-8.webp",
+        "previews/ultra-heron-steps-brass-willow-iron-bracket-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Shuttle Wash enamel laundry stack",
+      "desc": "Public laundry fitting with contrasting ivory and teal pressings, bilingual selector plates, bowed pulls, two actual thick convex closed windows, and perforated steel drums. Three verified render tiers and editable source; surrounding tiled alcove is preview-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shuttle-wash-stack",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-shuttle-wash-stack-1.webp",
+      "morePreviews": [
+        "previews/ultra-shuttle-wash-stack-2.webp",
+        "previews/ultra-shuttle-wash-stack-3.webp",
+        "previews/ultra-shuttle-wash-stack-4.webp",
+        "previews/ultra-shuttle-wash-stack-5.webp",
+        "previews/ultra-shuttle-wash-stack-6.webp"
+      ]
+    },
+    {
+      "name": "Amber Gourd • Windward Market twin-bay lantern",
+      "desc": "Original-fit West Market twin-bay split bamboo cage, forged fittings, actual open suspension and two separate amber mulberry paper cores. Three verified LODs, exact isolated and installed comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windward-market-amber-gourd-twin-bay-lantern-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-windward-market-amber-gourd-twin-bay-lantern-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-windward-market-amber-gourd-twin-bay-lantern-v2-2.webp",
+        "previews/ultra-windward-market-amber-gourd-twin-bay-lantern-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Autumn Duet • Hexagonal Erhu Pair",
+      "desc": "Two carved standing erhu and their display bows, with authentic closed woven faces, pierced hexagonal rear cavity fretwork, fixed strings, and felt-lined stands. Exact original artisan mount and three verified geometry tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-autumn-duet-hexagonal-erhu-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-autumn-duet-hexagonal-erhu-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-autumn-duet-hexagonal-erhu-v2-2.webp",
+        "previews/ultra-autumn-duet-hexagonal-erhu-v2-3.webp",
+        "previews/ultra-autumn-duet-hexagonal-erhu-v2-4.webp",
+        "previews/ultra-autumn-duet-hexagonal-erhu-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cloud Step | Madder Brocade Slippers",
+      "desc": "Madder jacquard with raised cotton stitching, shaped two-sided vamps, open heels, cork midsoles and a glazed celadon tray. Original socket and facing preserved. Three verified LODs and matched authentic source comparison, no rig or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-brocade-slippers-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-step-brocade-slippers-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-step-brocade-slippers-v2-2.webp",
+        "previews/ultra-cloud-step-brocade-slippers-v2-3.webp",
+        "previews/ultra-cloud-step-brocade-slippers-v2-4.webp",
+        "previews/ultra-cloud-step-brocade-slippers-v2-5.webp",
+        "previews/ultra-cloud-step-brocade-slippers-v2-6.webp",
+        "previews/ultra-cloud-step-brocade-slippers-v2-7.webp"
+      ]
+    },
     {
       "name": "Morning Suds Shelf · Taiping Ward",
       "desc": "Taiping Ward’s wall laundry shelf rebuilt with furniture-grade joinery, folded cartons, separately sculpted refill containers, physical contents and brand-new native label art. Preserved three original ledge planes, wall fit and envelope. Exact donor comparison and actual WebGL context, not game integration.",
