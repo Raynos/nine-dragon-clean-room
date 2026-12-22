@@ -85,7 +85,10 @@ export const wreck: Beat = async ({ game }) => {
       if (w.lookFrom !== undefined && cam.handsOff > 0.8) cam.ease(angDiff(cam.yaw, w.lookFrom) * (1 - Math.exp(-2.2 * dt)));
     },
     lens(dt: number): Lens | null {
-      if (w.part !== 'pillar') return null; last = Math.min(1, last + dt / LAST.comes); const k = last * last * (3 - 2 * last), at = HALL.pillar.at, m = (a: number, b: number): number => a + (b - a) * k;
+      if (w.part !== 'pillar') return null; const at = HALL.pillar.at;
+      // (something solid stands between: then it is a cut, and not a way through a pillar)
+      if (!last) { const e = cam.eye, x = at.x + LAST.eye.x - e.x, y = at.y + LAST.eye.y - e.y, z = at.z + LAST.eye.z - e.z, far = Math.hypot(x, y, z); if (far > 0.05 && fight.phys.sweepBall(0.2, e.x, e.y, e.z, x / far, y / far, z / far, far) < far - 0.01) last = 1; }
+      last = Math.min(1, last + dt / LAST.comes); const k = last * last * (3 - 2 * last), m = (a: number, b: number): number => a + (b - a) * k;
       return { eye: { x: m(cam.eye.x, at.x + LAST.eye.x), y: m(cam.eye.y, at.y + LAST.eye.y), z: m(cam.eye.z, at.z + LAST.eye.z) }, look: { yaw: cam.look.yaw + angDiff(cam.look.yaw, LAST.yaw) * k, pitch: m(cam.look.pitch, LAST.pitch) }, roll: 0, fov: m(cam.fov, LAST.fov), near: cam.near, hero: true };
     },
     // (what lies on the floor stays there, and so do the forty, till somebody tries again)

@@ -54,6 +54,9 @@ describe('the wreck of a market (M1)', () => {
     expect(first).toBeCloseTo(WRECK.hurt + WRECK.more, 2); expect(sent).toBe(0); expect(r.game.ended).toBe('done'); expect(r.game.broken).toBe(WRECK.stalls); expect(r.game.brought.get(HALL.roofs[0].id).state).toBe('down');
     const beaten = await play({ ...room, begin: (s) => new Wreck(s, HALL, WRECK.hint, from) }, { how: 'stands', secs: 120 }); expect(beaten.game.ended).toBe('failed'); expect(beaten.game.again?.tries).toBe(2); expect(beaten.game.again!.broken.length).toBeGreaterThanOrEqual(6);
   });
+  it('says nothing more about the sergeant\'s legs once he is down', { timeout: 100_000 }, async () => {
+    const { g } = await go('well', 1), k = g as unknown as { known: Set<string>; hints(): void }; k.known.delete('legs'); g.chief!.open = 1; g.chief!.blocked = 2; g.offer = null; k.hints(); expect(g.offer).toBeNull();
+  });
   it('says so when a plan has too few stalls', async () => { await expect(play({ ...room, begin: (s) => new Wreck(s, { ...HALL, stalls: HALL.stalls.slice(0, 9) }) }, { secs: 1 })).rejects.toThrow('needs 11'); });
   it('limps, and faster than he walks all the same', { timeout: 100_000 }, async () => { const r = await go('well', 1); expect(r.hero.limp).toBe(1); expect(at(r, 'guards')).toBeGreaterThan(1.5); expect(at(r, 'guards')).toBeLessThan(4); });
 });

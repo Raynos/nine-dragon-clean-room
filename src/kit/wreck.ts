@@ -236,6 +236,7 @@ export class Wreck implements Game {
     const chief = this.chief, act = this.boss?.act, big = act?.a.id === 'over' && !act.tell.struck; if (big && !this.wasBig) this.bigs++; this.wasBig = big;
     if (this.part === 'lies' && this.partT >= this.hint) show('up', 'jump', 'Get up', false);
     if (this.part === 'guards' && this.heldT > WRECK.shown) show('pole', 'grapple', 'Hook the pole');
+    if (this.part !== 'sergeant' || !this.boss?.alive) return; // (he is down: nothing more about him)
     if (chief && chief.open > 0) { if (chief.blocked > 1 || this.from) show('legs', 'grapple', 'Hook his legs'); } else if (big && this.bigs > 1) show('parry', 'parry', 'Block');
   }
   /** nothing of it stays behind */
