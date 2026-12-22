@@ -1,0 +1,29 @@
+// Mission 6, One More Cut: what the page plays for each of its beats (pages/one/README.md). The order is beats.ts's, the roof is roof.ts's, the fall is
+// the kit's house (fall.ts), and the rest is way.ts's.
+import { film } from '../../../pages/one/film';
+import type { Beat, Mission } from '../../../pages/one/types';
+import { expectedTier } from '../../combat/balance';
+import { M6, type M6Beat } from './beats';
+import { fall } from './fall';
+import { house, red, street, theatre } from './ground';
+import { herBody } from './her';
+import { cart, exchange, free } from './roof';
+import { c7, c8, door, hand, hisPlay, hoist, lastScene, out, race, supper, wall } from './way';
+
+const STARTS: Record<M6Beat, Beat> = {
+  door, race, platform: hoist, 'last-scene': film('last-scene', lastScene), 'his-play': hisPlay, supper, wall, exchange, free, cart, c7: film('c7', c7),
+  'open-room': fall('open-room'), well: fall('well'), corridor: fall('corridor'), 'one-stair': fall('one-stair'), 'old-floors': fall('old-floors'), theatre: out, c8: film('c8', c8), 'another-hand': hand,
+};
+/** the story's level for it (story/quests/m6.json) */
+const LEVEL = 6;
+
+export const mission: Mission = {
+  id: 'm6', beats: M6, starts: STARTS, places: { block: { build: red }, fall: { build: house }, theatre: { build: theatre }, street: { build: street } },
+  scenes: { door: null, race: 'way-up', 'last-scene': null, exchange: 'stair-head', c7: null, 'open-room': 'fall', 'old-floors': 'quiet-floor', theatre: null, c8: null, 'another-hand': null }, streets: { door: 'street-before' }, retry: { exchange: 'stair-head' }, after: 'street-after', ends: 'start',
+  async opened(game) {
+    game.fight.fighter.grow(LEVEL, expectedTier(LEVEL));
+    if (game.id === 'block' || game.id === 'street') game.zhen = await herBody();
+  },
+  /** as short as they can be for now: the ride down the hoist, the two films, and the last lines of the show */
+  plain: ['platform', 'last-scene', 'c7', 'c8'] satisfies M6Beat[],
+};
