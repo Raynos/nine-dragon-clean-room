@@ -78,6 +78,7 @@ export async function people(game: Game, at: Vec = { x: 0, y: 0, z: 0 }): Promis
   return {
     tick: step, nearest: () => { const { pos } = game.hero; let d = Infinity; for (const p of all) d = Math.min(d, Math.hypot(p.pos.x - pos.x, p.pos.y - pos.y, p.pos.z - pos.z)); return d; },
     draw(dt) { mirrored.value = 0; SHOPS.much.value = 0; SKY.much.value = 0.35; view.draw(dt, clock, game.camera.position, all, null); fong.draw(dt); },
+    sleeps(yes) { view.group.visible = fong.body.group.visible = !yes; },
     stop() { game.scene.remove(view.group); fong.stop(); },
   };
 }

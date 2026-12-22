@@ -49,7 +49,7 @@ export type BuildPlace = (drift: Drift) => PlaceParts | Promise<PlaceParts>;
 export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll?: number; fov: number; near?: number; hero?: boolean }
 /** the light of a place: src/look/light/one.ts */
 export interface OneLight { dusk(k: number): void; blackout(): void; back(): void; reset(): void; /** a thin cold edge round a body, so that it stands out from the dark. It changes the body's shaders: ask for it when the body is made, never in a fight. Twice does no harm */ readonly edge?: { on(body: THREE.Object3D): void }; /** a film's lens looks: a weak warm light on the faces, from its side */ film?: boolean }
-export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
+export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** nobody sees them for a while: they are not drawn, and neither ticked */ sleeps?(yes: boolean): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
 /** what a mission keeps in his save, and says, by its own names. A place with a game of its own gets it as `told.story` */
 export interface Story {
   /** he has heard that line of this mission's scene to its end: said('station', 'soup'). Without a line: the whole scene */ said(scene: string, line?: string): boolean;

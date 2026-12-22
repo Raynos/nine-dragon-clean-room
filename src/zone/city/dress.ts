@@ -26,7 +26,7 @@ import { MANY } from '../../look/kit/blocks';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
-import { CARDS, FAR, NEAR, away, inside, looksOf, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
+import { CARDS, FAR, NEAR, away, inside, looksOf, seen, spread, whose, type Asked, type Card, type Looks, type Way } from './district';
 import { gatesOf } from './gates';
 import { Stale } from './stale';
 import type { Ground } from '../grounds';
@@ -35,11 +35,12 @@ import type { Extra, Game } from '../../../pages/one/types';
 /** a tile that waits for its order: how it is then put in its place, and what draws a part of it from then on */
 interface Tile { geometry: THREE.BufferGeometry; many?: Many; puts(o: Ordered): (start: number, count: number) => void }
 interface Thin { order: Ordered; low: number[]; high: number[]; part(start: number, count: number): void }
-interface In { /** its tiles in order, more and more of them */ thin: Thin[]; card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes' }
+interface In { /** its tiles in order, more and more of them */ thin: Thin[]; card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes'; /** does the lens see it (Card.unseen)? Its people rest when not */ seen: boolean; awake: boolean; /** pictures that it is still drawn in whole, seen or not: so its shaders are there before he sees it */ fresh: number; /** and what is culled again after these */ culled: THREE.Object3D[] }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; done: NonNullable<Asked['done']>; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** and what only the lens keeps out of */ veils(boxes: Veil[]): { dispose(): void }; /** none while the city opens */ game(): Game | null; /** a number that changes when cells of the city come or go */ cells(): number }
 
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
 
+const FRESH = 3;
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
   private readonly cards: readonly Card[]; /** where the eye is, for all that gets thinner */ readonly over = new HandOver(); private readonly tiles: { q: In; tile: Tile }[] = []; private orders = false; private ended = false;
@@ -81,6 +82,14 @@ export class Dress {
     }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) sun.shadow.needsUpdate = true;
+    for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye, sun.shadow.needsUpdate);
+  }
+  /** What the lens cannot see is not drawn. (It stays solid and lit, and in the pictures in which the sun's shadow is drawn anew it is there: a deck that is away would let the sun into the hall below) */
+  private shows(q: In, eye: Vec, shadow: boolean): void {
+    q.seen = seen(q.card, eye, q.seen); const whole = q.fresh > 0, on = q.seen || whole; q.group.visible = on || shadow;
+    if (whole) { q.fresh--; q.group.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; q.culled.push(o); } }); } else for (const o of q.culled.splice(0)) o.frustumCulled = true;
+    const { lives } = q; if (on === q.awake || !lives || lives === 'comes' || !lives.sleeps) return;
+    q.awake = on; lives.sleeps(!on); const all = this.city.game()?.extras; if (on) all?.add(lives); else all?.delete(lives);
   }
   private readonly stale = new Stale();
   /** The ground of the district he is in */
@@ -100,7 +109,7 @@ export class Dress {
       const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone, done: this.city.done }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], tiles: Tile[] = [], group = await this.make(looks, slowly, own, moves, tiles), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
       const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
       if (looks.look?.lens?.length) own.push(this.city.veils(looks.look.lens.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))));
-      const q: In = { card, looks, group, body, own, moves, thin: [] }; this.city.scene.add(group); this.all.set(card.id, q); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
+      const q: In = { card, looks, group, body, own, moves, thin: [], seen: true, awake: true, fresh: card.unseen ? FRESH : 0, culled: [] }; this.city.scene.add(group); this.all.set(card.id, q); this.tiles.push(...tiles.map((tile) => ({ q, tile }))); void this.order(); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); } finally { this.busy = false; }
   }
   /** One tile after the other, as long as there are any. If one fails, it stays whole, and so do the rest */
@@ -117,7 +126,7 @@ export class Dress {
   /** (he may be gone again before they are made) */
   private async begins(q: In): Promise<void> {
     q.lives = 'comes'; const game = this.city.game()!;
-    try { const lives = await q.looks.begin!(game); if (this.all.get(q.card.id) !== q) { lives.stop(); return; } q.lives = lives; game.extras.add(lives); } catch (e) { console.error(`district ${q.card.id}: its people`, e); }
+    try { const lives = await q.looks.begin!(game); if (this.all.get(q.card.id) !== q) { lives.stop(); return; } q.lives = lives; q.awake = true; if (q.card.unseen) q.fresh = FRESH; game.extras.add(lives); } catch (e) { console.error(`district ${q.card.id}: its people`, e); }
   }
   private goes({ card, looks, group, body, own, lives }: In): void {
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
@@ -160,7 +169,7 @@ export class Dress {
   }
   dispose(): void {
     this.ended = true; this.tiles.length = 0; rest();
-    for (const q of this.all.values()) if (typeof q !== 'string') { q.looks.end?.(); for (const o of q.own) o.dispose(); }
+    for (const q of this.all.values()) if (typeof q !== 'string') { if (!q.awake && q.lives && q.lives !== 'comes') q.lives.stop(); /* (whoever is awake the game stops) */ q.looks.end?.(); for (const o of q.own) o.dispose(); }
     for (const m of this.made.values()) void m.then((x) => x.dispose()); for (const m of this.borrowed) { m.lightsNode = null; m.needsUpdate = true; } this.air.dispose();
   }
 }

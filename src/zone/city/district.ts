@@ -31,6 +31,8 @@ export interface Card {
    *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
   /** What is painted on the city (stalls, signs, crates) with its middle in one of these is not there at all, neither seen nor solid. Under
    *  `covers` it is not seen but still in his way */ unpainted?: readonly Box[];
+  /** Where the lens may be without seeing anything of it, such as the deck over a hall: there it is in, but not drawn, and its people rest. Boxes that
+   *  touch have to overlap by more than 2 m */ unseen?: readonly Box[];
   /** places by name, for camps, givers, shops, finds, travel: `game.marks['<id>/<name>']` */ spots: Readonly<Record<string, Mark>>;
   /** Travel stops: a spot's name, and the name on the sign that stands there: `{ stop: 'West Market' }`. Whoever has walked up to it can come back from any other */ stops?: Readonly<Record<string, string>>;
   /** Once he has finished that mission, this lies over the card (`settle`): another `walk`, other `spots`, pieces that are `gone` from then on, or, with
@@ -63,6 +65,9 @@ export function spread({ x, y, z, hx, hy, hz, rot, yaw = 0 }: Piece): { x: numbe
 }
 interface Piece { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; yaw?: number }
 export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(min.x - p.x, 0, p.x - max.x), Math.max(min.y - p.y, 0, p.y - max.y), Math.max(min.z - p.z, 0, p.z - max.z));
+
+/** Is it drawn, with the lens there? What is drawn goes only once the lens is 1 m deep in what hides it, so that it does not flicker at an edge */
+export const seen = ({ unseen = [] }: Pick<Card, 'unseen'>, { x, y, z }: Vec, was: boolean): boolean => !unseen.some(({ min, max }) => Math.min(x - min.x, max.x - x, y - min.y, max.y - y, z - min.z, max.z - z) > (was ? 1 : 0));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
 /** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */

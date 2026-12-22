@@ -1,6 +1,6 @@
 // What a district covers and how far off it is (src/zone/city/district.ts), and that the cards which exist name themselves rightly.
 import { expect, test } from 'vitest';
-import { CARDS, FAR, NEAR, SPOTS, away, inside, settle, settles, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, FAR, NEAR, SPOTS, away, inside, seen, settle, settles, type Box, type Card } from '../../src/zone/city/district';
 import { closed } from '../../src/zone/city/edge';
 import { spot } from '../../src/zone/city/marks';
 
@@ -35,4 +35,9 @@ test('whoever works something out of the cards hears of it, and no spot of a dis
   try {
     settle((id) => id === mission); expect(n).toBe(2); expect(Object.keys(SPOTS).filter((k) => k.startsWith(`${c.id}/`)).length).toBe(Object.keys(card.spots ?? c.spots).length); if (!c.open && CARDS.some((d) => d.open)) expect(spot(`${c.id}/rise`)).toBeNull();
   } finally { settle(() => false); } expect(c.open).toBe(open);
+});
+test('a hall is not drawn from the deck over it, but is from the edge of a hole in that deck, and it does not flicker there', () => {
+  const card = { unseen: [box, { min: { x: 7.5, y: 0, z: 0 }, max: { x: 20, y: 5, z: 10 } }] }, at = (x: number, y = 2.5): { x: number; y: number; z: number } => ({ x, y, z: 5 });
+  expect(seen({}, at(5), true)).toBe(true); expect(seen(card, at(5), true)).toBe(false); expect(seen(card, at(-1), false)).toBe(true); expect(seen(card, at(5, 9), false)).toBe(true);
+  expect(seen(card, at(0.5), true)).toBe(true); expect(seen(card, at(0.5), false)).toBe(false); expect(seen(card, at(8.7), true), 'where two boxes meet').toBe(false);
 });
