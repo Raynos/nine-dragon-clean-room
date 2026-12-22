@@ -267,8 +267,12 @@ def openings():
             if c0-a0>.2: z_=list(r[2]); z_[ax]=c0-a0; x,z=at((a0+c0)/2,0.); new.append(r[:1]+((x,r[1][1],z),tuple(z_))+tuple(r[3:]))
             a0=c1
     DR[:]=[r for i,r in enumerate(DR) if i not in gone]+new; print('parapets taken away between two floors of one height, or opened:',n)
+HUTS=((-226.8,75.,69.3),)                                 # it shut 1,459 m2 of Gold Street's north end in
+EXITS=(('u.clW33s.15',-.55,.5,-1.5,2.7),('u.clW33s.15',-2.5,-.6,1.9,2.9),('u.clW33s.15',-2.5,-1.8,2.9,9.))      # past the corner of a shop on Gold Street: a sign and a bush shut 30 homes in
 def clearways():
     """nothing painted hangs or stands in a stair or on a link of mine: every small painted thing between knee and 1.95 m over the steps, and 0.8 m past both ends, is taken away. Built pieces stay, and stepcheck.py names them"""
+    for x,y,z in HUTS:                                       # a painted hut that leaves less than 0.9 m between itself and the edge goes as a whole, floor, walls, roof and awning
+        k=[i for i,r in enumerate(DR) if r is not None and r[0]==0 and math.hypot(r[1][0]-x,r[1][2]-z)<1.7 and y-.1<r[1][1]<y+3.2 and max(r[2])<6]; print('painted hut taken away at',(x,y,z),':',len(k),'boxes'); DR[:]=[r for i,r in enumerate(DR) if i not in set(k)]
     I=[i for i,r in enumerate(DR) if r is not None and r[0] in (0,1,2,3,4)]; C=np.array([((DR[i][1][0]+DR[i][2][0])/2,(DR[i][1][1]+DR[i][2][1])/2,(DR[i][1][2]+DR[i][2][2])/2) if DR[i][0]==2 else DR[i][1] for i in I],float); RR=np.array([math.dist(DR[i][1],DR[i][2])/2+DR[i][3] if DR[i][0]==2 else math.hypot(*DR[i][2])/(1 if DR[i][0]==4 else 2) for i in I]); out=set(); big=cut=0
     def lanes():
         for q in P:
@@ -276,13 +280,16 @@ def clearways():
             a,b=sorted(q['ends3'],key=lambda e:e[1]); L=math.hypot(b[0]-a[0],b[2]-a[2])
             if L<.3: continue
             u=((b[0]-a[0])/L,(b[2]-a[2])/L); h=max(.2,q['size'][2]/2-.16); S=np.array([(a[0]+u[0]*s-u[1]*e,a[1]+(b[1]-a[1])*min(1.,max(0.,s/L))+y,a[2]+u[1]*s+u[0]*e) for s in np.arange(-.8,L+.81,.15) for e in (-h,-h/2,0.,h/2,h) for y in ((.36,) if s<.02 or s>L-.02 or b[1]-a[1]<.2*L else ())+(.45,.65,.95,1.3,1.6,1.8)]); yield q,a,b,L,u,S,np.array([(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2])
+        for i_,u0,u1,v0,v1 in EXITS:                         # where a cliff stair comes out on a shelf between shops and tables
+            if i_ not in IX: print('no exit cleared, not there:',i_); continue
+            q=P[IX[i_]]; f=F(q['c'][0],q['c'][2],q['yaw']); y=_top(q); yield q,None,None,math.hypot(u1-u0,v1-v0)+1.,None,np.array([(f(u_,v)[0],y+h_,f(u_,v)[1]) for u_ in np.arange(u0,u1+.01,.2) for v in np.arange(v0,v1+.01,.2) for h_ in (.36,.65,.95,1.3,1.6,1.85)]),np.array([f((u0+u1)/2,(v0+v1)/2)[0],y+1.,f((u0+u1)/2,(v0+v1)/2)[1]])
         for q in P:                                          # the planks of the village: washing hangs beside them, not over them
             if q['id'].startswith('u.vplank') and q['kind']=='slab':
                 f=F(q['c'][0],q['c'][2],q['yaw']); L,D=q['size'][0],q['size'][2]; y=_top(q); yield q,None,None,max(L,3.),None,np.array([(*f(u_,v)[:1],y+h_,f(u_,v)[1]) for u_ in np.arange(-L/2,L/2+.01,.2) for v in np.arange(-D/2+.3,-D/2+2.2,.3) for h_ in (.35,.65,.95,1.3,1.6,1.85)]),np.array([f(0,-D/2+1.2)[0],y+1.,f(0,-D/2+1.2)[1]])
         for q in P:                                          # and the path before the door of every house in the village and on the cliffs
             if q['kind']!='slab' or not re.match(r'u\.(v\d+|cl[WE]\w+)\.floor$',q['id']) or q['id'][:-6] not in IX: continue
             o=P[IX[q['id'][:-6]]]; f=F(q['c'][0],q['c'][2],q['yaw']); L,D=q['size'][0],q['size'][2]; e=1. if (o['c'][0]-f.x)*-f.tz+(o['c'][2]-f.z)*f.tx>0 else -1.; v1=e*((o['c'][0]-f.x)*-f.tz+(o['c'][2]-f.z)*f.tx)-o['size'][2]/2; y=_top(q)
-            if v1+D/2>.7: yield q,None,None,max(L,3.),None,np.array([(*f(u_,e*v)[:1],y+h_,f(u_,e*v)[1]) for u_ in np.arange(-L/2,L/2+.01,.2) for v in np.linspace(-D/2+.3,v1-.28,5) for h_ in (.35,.65,.95,1.3,1.6,1.85)]),np.array([f(0,e*(v1-D/2)/2)[0],y+1.,f(0,e*(v1-D/2)/2)[1]])
+            if v1+D/2>.7: yield q,None,None,max(L,3.),None,np.array([(*f(u_,e*v)[:1],y+h_,f(u_,e*v)[1]) for u_ in np.arange(-L/2,L/2+.01,.2) for v in np.linspace(-D/2+.3,v1-.28,5) for h_ in (.35,.65,.95,1.3,1.6,1.85)+((1.,1.04) if q['id'][:3]=='u.v' else ())]),np.array([f(0,e*(v1-D/2)/2)[0],y+1.,f(0,e*(v1-D/2)/2)[1]])
     steps=set()                                              # what people tread on, of every flight: nothing below may take it away, not even for the path to a door beside it
     for q in P:
         if q['kind']!='flight' or q['id'].endswith('.rail') or not q.get('ends3'): continue
