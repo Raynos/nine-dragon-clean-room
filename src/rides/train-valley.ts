@@ -26,9 +26,9 @@ type RGB = readonly [number, number, number];
 interface Hour { lit: number; power: number; sky: RGB; ground: RGB; sun: RGB; /** the sun lies on what is higher than this over the rails (m) */ rim: number; haze: RGB; thick: number; high: RGB; low: RGB; strip: RGB; under: RGB; /** the lamps of the low city */ on: number }
 export const HOURS: readonly Hour[] = [
   { lit: 0.12, power: 0.1, sky: [0.03, 0.04, 0.075], ground: [0.01, 0.01, 0.014], sun: [0, 0, 0], rim: 900, haze: [0.012, 0.016, 0.03], thick: 0.8, high: [0.008, 0.012, 0.03], low: [0.03, 0.036, 0.06], strip: [0.02, 0.02, 0.02], under: [0.012, 0.016, 0.03], on: 0.1 },
-  { lit: 0.34, power: 0.6, sky: [0.2, 0.25, 0.37], ground: [0.045, 0.05, 0.065], sun: [0, 0, 0], rim: 900, haze: [0.13, 0.155, 0.215], thick: 0.75, high: [0.05, 0.065, 0.12], low: [0.2, 0.215, 0.28], strip: [0.3, 0.2, 0.16], under: [0.085, 0.098, 0.14], on: 0.75 },
-  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.42, 0.33, 0.31], thick: 0.55, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.26, 0.23, 0.26], on: 0.3 },
-  { lit: 0.03, power: 0.06, sky: [0.4, 0.5, 0.68], ground: [0.22, 0.2, 0.165], sun: [2.3, 1.95, 1.42], rim: -900, haze: [0.42, 0.53, 0.67], thick: 0.36, high: [0.2, 0.36, 0.72], low: [0.72, 0.78, 0.86], strip: [0.5, 0.4, 0.28], under: [0.42, 0.48, 0.56], on: 0 },
+  { lit: 0.34, power: 0.6, sky: [0.2, 0.25, 0.37], ground: [0.045, 0.05, 0.065], sun: [0, 0, 0], rim: 900, haze: [0.13, 0.15, 0.215], thick: 0.95, high: [0.05, 0.065, 0.12], low: [0.2, 0.215, 0.28], strip: [0.3, 0.2, 0.16], under: [0.085, 0.098, 0.14], on: 0.75 },
+  { lit: 0.2, power: 0.4, sky: [0.34, 0.4, 0.56], ground: [0.11, 0.095, 0.09], sun: [3.4, 1.75, 0.68], rim: 2, haze: [0.42, 0.33, 0.31], thick: 0.8, high: [0.13, 0.19, 0.36], low: [0.62, 0.42, 0.32], strip: [1.3, 0.62, 0.26], under: [0.26, 0.23, 0.26], on: 0.3 },
+  { lit: 0.03, power: 0.06, sky: [0.4, 0.5, 0.68], ground: [0.22, 0.2, 0.165], sun: [2.3, 1.95, 1.42], rim: -900, haze: [0.42, 0.53, 0.67], thick: 0.66, high: [0.2, 0.36, 0.72], low: [0.72, 0.78, 0.86], strip: [0.5, 0.4, 0.28], under: [0.42, 0.48, 0.56], on: 0 },
 ];
 /** the rails' own height here, the roofs' over it, and half the mouth of a tunnel */
 const ROOF = CAR.roof + CAR.rails, MOUTH = 3.9;
@@ -96,11 +96,12 @@ export class TrainValley {
     this.group.add(plants(real.ground, faces, this.blocks, leaf));
     const b = new Shape(), lit = stairs(b, faces), made = new THREE.MeshBasicNodeMaterial({ fog: false }), tint: N = varying((attribute('aTint', 'vec4') as N).xyz); made.colorNode = this.far(this.dark(tint, varying(normalGeometry as N), P.y), P); const mesh = new THREE.Mesh(b.build(), made); mesh.name = 'stairs on the cliffs'; mesh.frustumCulled = false; this.group.add(mesh); return lit;
   }
-  /** The finished houses instead of the plain boxes, and the town on the slopes with them (valley-bake.ts): one draw, and one for what is round. Only what leans stays as it was */
+  /** The finished houses instead of the plain boxes, and the town on the slopes with them (valley-bake.ts): two draws, and two for what is round. Only what leans stays as it was */
   async dress(power: boolean): Promise<void> {
     const packs = await (await import('./valley-ready')).ready(power), y: N = (positionWorld as N).y.sub((cameraPosition as N).y).add((this.eye as N).y);
-    const mesh = towersOf(packs, { air: this.air, place: (at, own) => own.add(at.xyz), far: (c) => this.haze(c, length(positionView as N), y) }); mesh.name = 'the valley\'s houses';
-    this.group.remove(this.plain); this.plain.geometry.dispose(); this.houses(this.blocks.filter((b) => (b as Leaning).slope)); this.group.add(mesh);
+    this.group.remove(this.plain); this.plain.geometry.dispose(); this.houses(this.blocks.filter((b) => (b as Leaning).slope));
+    // (whole houses are awake and whole houses asleep: the same share of lamps as before, but in clumps)
+    for (const [name, k] of [['awake', 2.1], ['asleep', 0.12]] as const) { const mesh = towersOf(packs[name], { air: { ...this.air, lit: (this.air.lit as N).mul(k) }, place: (at, own) => own.add(at.xyz), far: (c) => this.haze(c, length(positionView as N), y) }); mesh.name = `the valley's houses, ${name}`; this.group.add(mesh); }
   }
   private plain!: THREE.Mesh;
   private houses(list: readonly Block[]): void {

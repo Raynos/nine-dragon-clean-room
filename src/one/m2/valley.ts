@@ -6,7 +6,7 @@ import far from './far.json';
 import houses from './houses.json';
 
 /** the platform lies so high in the wall's own metres, for the city beyond is measured from it */
-const UP = 46;
+export const UP = 46;
 export const TOWER = { x: -75, z: 128, r: 13, foot: -70, floors: 46, high: 3.1 };
 /** the streets without a light */
 export const PATCH = { x: -38, z: 96, r: 40 };

@@ -24,6 +24,7 @@ import { stillPeople } from '../stills';
 import { type Sign, signs } from './prints';
 import { bulbs, floor, sideOf, steams, torn, walls } from './station-dress';
 import { valley } from './valley';
+import { valleyHouses } from './valley-houses';
 
 const mark = (x: number, y: number, z: number, facing: number): Mark => ({ at: { x, y: y + 0.05, z }, facing });
 const lo = (b: Solid): V3 => [b.x - b.hx, b.y - b.hy, b.z - b.hz], hi = (b: Solid): V3 => [b.x + b.hx, b.y + b.hy, b.z + b.hz];
@@ -55,8 +56,9 @@ export const wall: BuildPlace = async () => {
   solids.push(...yard.solids.map((b): Solid => ({ ...b, tone: 'wall' })), block(-4.5, -3.6, 0, 0.9, 0.2, 1.05), block(4.5, 5.9, 0, 0.9, 4.1, 5.7));
   // who is at home, at the windows and on the balconies. Without them the wall is still to be climbed
   const home = await stillPeople(w.people).catch((e: unknown) => { console.warn('nobody is at home on the wall:', e); return null; }); neighbours.stop = () => { home?.stop(); };
+  const beyond = await valleyHouses(5.7);
   return {
-    things: [yard.mesh, ...(home ? [home.group] : [])], look: { ...w.look, shapes: { ...w.look.shapes, post, valley: valley() } }, ground: { solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: [...w.lamps, ...post.lamps], lights: { clock: 5.7, view: 'dawn' },
+    things: [yard.mesh, ...(home ? [home.group] : []), ...beyond], look: { ...w.look, shapes: { ...w.look.shapes, post, ...(beyond.length ? {} : { valley: valley() }) } }, ground: { solids, anchors: geo.anchors, catches }, solids: lights(geo.solids.slice(0, 7)), lamps: [...w.lamps, ...post.lamps], lights: { clock: 5.7, view: 'dawn' },
     marks: { foot: mark(0, 0, 3, Math.PI), first: mark(1.4, 20, -1.2, Math.PI), second: mark(0, 31, -4.4, Math.PI), ledge: mark(-1, 40, -7.4, Math.PI), top: mark(0, 46, -11, Math.PI) },
     box: { min: { x: -3, y: 39.5, z: -8.8 }, max: { x: 3, y: 42, z: -6.2 } },
   };

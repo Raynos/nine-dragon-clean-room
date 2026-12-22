@@ -1,0 +1,2 @@
+towers.bin, towers.json: the city seen from the top of the second mission's wall, as boxes. Made by tools/look/bake-valley.mjs.
+Made from: our own city plan (far.json, houses.json) and our own formulas (src/one/m2/valley-bake.ts, src/look/towers/clothe.ts). Nothing from anybody else.
