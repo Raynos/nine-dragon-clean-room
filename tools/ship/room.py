@@ -345,12 +345,12 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
     at, ps = folder(), programs()
     if pid not in ps: sys.exit(f'no program {pid}')
     starter = ps[pid][0]
-    one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
+    one = dict(pid=pid, born=ps[pid][1], by=os.getpid(), gb=gb, kind=kind, what=' '.join(what.split())[:90], came=time.time(), state='waits', low=True, renews=True, small=small and gb <= 1.5 and kind in ('strength', 'types'))
     with locked(at):
         some = entries(at, ps)
         if inside(ps, some) or any(o['pid'] == pid and o['state'] == 'in' for o in some): return False
         waited = next((o for o in some if o['pid'] == pid and o['state'] == 'waits'), None)
-        if waited: one = {**waited, 'by': os.getpid(), 'low': True}                        # (it has only begun again with a newer room.py)
+        if waited: one = {**waited, 'by': os.getpid(), 'low': True, 'renews': True}                        # (it has only begun again with a newer room.py)
         else: one['came'] = leavers(at, some, one['what']) or one['came']                     # (ended while it waited, and started again under the same name)
         write(at, one)
     said, reason, mem, looks, count = 0, '', None, [], os.path.join(at, 'free.txt')
@@ -367,8 +367,9 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
             if pid not in ps or ps[pid][1] != one['born']: sys.exit(1)                     # whoever asked is gone
             if with_starter and starter > 1 and ps[pid][0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
-            some = entries(at, ps); leavers(at, some); city = city_now(at) and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
-            left = disk(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o))), key=lambda o: (city and of(o) == 'types', order(o))); running = [o for o in some if o['state'] == 'in']
+            # (a waiter from before `renew` still keeps tests out beside any whole city, and never says that it is stuck: the others go before it)
+            some = entries(at, ps); leavers(at, some); beside = city_now(at); city = beside and not any(of(o) == 'whole' and o['state'] == 'in' and o['gb'] < LARGE for o in some); turns(at, some, city)
+            left = disk(at); line = sorted((o for o in some if o['state'] == 'waits' and (o['pid'] == pid or left >= needs(o))), key=lambda o: (of(o) == 'types' and (city or (beside and not o.get('renews'))), order(o))); running = [o for o in some if o['state'] == 'in']
             one = next((o for o in some if o['pid'] == pid), one)                          # (go_first may have changed it)
             gb = min(gb, one['gb'])                                                        # (less() may have changed it)
             ahead = next((n for n, o in enumerate(line) if o['pid'] == pid), 0); lead = line[0] if line else one

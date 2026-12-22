@@ -222,6 +222,16 @@ it('keeps the time already waited for a run that is ended while it waits and sta
   expect(came(again)).toBe(was); expect(came(other)).toBeGreaterThan(was + 3);
 }, 60_000);
 
+it('goes before a waiting test of the oldest rules, which would stand first and keep everybody out beside the whole city', async () => {
+  const more = { ROOM_CITY: '1' };
+  start('w', 'whole', 4, more); expect(await until(() => isIn().includes('w'))).toBe(true);
+  start('a', 'strength', 5, more); expect(await until(() => isIn().includes('a'))).toBe(true);
+  const old = spawn('/bin/sleep', ['60']); runs.push(old); const b = start('b', 'types', 2, more); expect(await waits('b, process')).toBe(true);
+  const like = JSON.parse(readFileSync(join(folder, `${b.pid}.json`), 'utf8')), born = JSON.parse(spawnSync('python3', ['-I', '-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(join(ROOM, '..'))}); import room; print(json.dumps(room.programs()[${old.pid}][1]))`]).stdout.toString()); delete like.renews;
+  writeFileSync(join(folder, `${old.pid}.json`), JSON.stringify({ ...like, pid: old.pid, by: old.pid, born, what: 'the old one', came: like.came - 3000 }));
+  expect(await waits('the old one, process')).toBe(true); runs[1].kill('SIGKILL'); expect(await until(() => isIn().includes('b'))).toBe(true); expect(list()).toMatch(/waits .*the old one/);
+}, 60_000);
+
 it('begins again with a newer room.py while it waits, and keeps its place', async () => {
   const own = join(folder, 'room.py'), text = readFileSync(ROOM, 'utf8'); writeFileSync(own, text);
   const a = start('a', 'strength', 7); expect(await until(() => isIn().length === 1)).toBe(true);
