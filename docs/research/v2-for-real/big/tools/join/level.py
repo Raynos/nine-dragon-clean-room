@@ -12,6 +12,8 @@ far.json     all the rest, for the view from the cable car, as plain boxes, noth
   big        the same without storeys for what else is more than 12 m long and more than 60 m3: streets, decks, piers, walls
   land       the rock: heights on a field of 2 m
   cable      the line as drawn, and what lies under the car on it
+market.json  the near pieces and painted parts in the page's own shape (src/page/pieces.ts and drawn.ts), zero where he lies after the fall, with points and stalls; no rock
+gorge.json   up to 3000 boxes along the cable, z along it, zero at the car's floor at the top station
 hall.json    the room of the wreck as a street plan (src/look/street/plan.ts), written down by hand and compared with the pieces here
 "try": a house on a street with a second one behind it, one 5 m above the ground, and a doorway between two jambs."""
 import collections, json, math, os, re, sys
@@ -104,16 +106,17 @@ def stalls(rows,bars):
     his=lambda x,z:any(abs(x-a)<1.3 and abs(z-b)<1.3 for a,b in L); screen=lambda r:r[3:6]==[8.5,3.6,.3] and low(r[1]) and inside(r[0],r[2])
     R=[r for r in rows if not (low(r[1]) and (his(r[0],r[2]) or screen(r)))]; S=[b for b in bars if not (low((b[1]+b[4])/2) and his((b[0]+b[3])/2,(b[2]+b[5])/2))]; near_=[min(L,key=lambda p:math.dist(p,b)) for b in BROKEN]; assert len(set(near_))==3 and all(math.dist(a,b)<.6 for a,b in zip(near_,BROKEN)),f'the stalls stand elsewhere now: {L}'
     return [dict(state='broken' if p in near_ else 'whole',at=[p[0],226.,p[1]],turn=0,size=[2.4,2.6,1.5],drawn=p in L) for p in L+MORE],R,S
+KEEP=('id','kind','g','dist','shape','c','size','yaw','arch','ends','thick','steps','mat','look','homes')      # what the page reads (src/page/pieces.ts); what carries what stays in city.json
 def market(near,rows,bars,cam):
     """the near pieces and painted parts as in city.json and city-drawn.json, with the zero point on the floor where he lies"""
-    ox,oy,oz=MARKS['he lies'][0],226.,MARKS['he lies'][2]; mv=lambda c:[round(c[0]-ox,3),round(c[1]-oy,3),round(c[2]-oz,3)]; P=[]; ST,rows,bars=stalls(rows,bars)
+    ox,oy,oz=MARKS['he lies'][0],226.,MARKS['he lies'][2]; mv=lambda c:[round(c[0]-ox,2),round(c[1]-oy,2),round(c[2]-oz,2)]; r2=lambda v:[round(x,2) for x in v]; P=[]; ST,rows,bars=stalls(rows,bars)
     for q in near:
         q=dict(q,c=mv(q['c']))
         if q.get('ends'): q['ends']=[mv(e) for e in q['ends']]
         if q.get('steps'): t=dict(q['steps']); t.update({k:mv(t[k]) for k in ('first','last') if k in t}); t.update({'uneven':[mv(e) for e in t['uneven']]} if 'uneven' in t else {}); q['steps']=t
-        q.pop('plan',None); P.append(q)
-    R=[mv(r)+r[3:] for r in rows]; S=[mv(b)+mv(b[3:6])+b[6:] for b in bars]
-    return dict(zero=dict(city=[ox,oy,oz]),pieces=P,rows=R,bars=S,marks={k:dict(at=mv((x,226.+y,z)),looks=f) for k,(x,y,z,f) in MARKS.items()},stalls=[dict(q,at=mv(q['at'])) for q in ST],car=dict(over=mv(cam),note='the cable passes here, nearest to the light well'),made_up=['marks but for the stair foot','one stall of the eleven (drawn: false)'],left_out='two painted screens of wood, 8.5 x 3.6 m, along the middle of the aisle')
+        q.update(size=r2(q['size']),yaw=round(q['yaw'],2),look=dict(surface=q['look']['surface'],colour=r2(q['look']['colour']),glow=q['look']['glow'],seed=q['look']['seed'])); P.append({k:q[k] for k in KEEP if k in q})
+    R=[mv(r)+r2(r[3:7])+r[7:] for r in rows]; S=[mv(b)+mv(b[3:6])+b[6:] for b in bars]
+    return dict(zero=dict(city=[ox,oy,oz]),counts=dict(pieces=len(P),rows=len(R),bars=len(S)),pieces=P,rows=R,bars=S,marks={k:dict(at=mv((x,226.+y,z)),looks=f) for k,(x,y,z,f) in MARKS.items()},stalls=[dict(q,at=mv(q['at'])) for q in ST],car=dict(over=mv(cam),note='the cable passes here, nearest to the light well'),made_up=['marks but for the stair foot','one stall of the eleven (drawn: false)'],left_out='two painted screens of wood, 8.5 x 3.6 m, along the middle of the aisle')
 def gorge(P,line,most=3000):
     """what the car passes: x to the side of the far car, y up, z ahead; zero = the floor of the car at the top station. The scenery stands still, the car goes along `line`"""
     A,B=(np.array(line['line'][i]['at'])+[0,FLOOR,0] for i in (0,-1)); h=(B-A)[[0,2]]; h/=np.linalg.norm(h); f=lambda p:[round(float((p[0]-A[0])*h[1]-(p[2]-A[2])*h[0]),1),round(float(p[1]-A[1]),1),round(float((p[0]-A[0])*h[0]+(p[2]-A[2])*h[1]),1)]
@@ -162,5 +165,5 @@ if __name__=='__main__':
     DR=json.load(open(os.environ['CITY'].replace('city-','city-drawn-'))); assert DR['city']==V
     keep=lambda x,y,z:T.query((x,y,z))[0]<M['near']
     if k==1: write('hall',dict(hall(P),stalls=[dict(q,kind='stall') for q in stalls(DR['rows'],[])[0]]))
-    R=[r for r in DR['rows'] if keep(*r[:3])]; S=[r for r in DR['bars'] if keep(*((a+b)/2 for a,b in zip(r[:3],r[3:6])))]; at_=min((p['at'] for p in line['line']),key=lambda p:math.hypot(p[0]-1,p[2]-114)); write('market',dict(fields=DR['fields'],bar_fields=DR['bar_fields'],solid=DR['solid'],owners=DR['owners'],**market(near,R,S,at_)))
+    R=[r for r in DR['rows'] if keep(*r[:3])]; S=[r for r in DR['bars'] if keep(*((a+b)/2 for a,b in zip(r[:3],r[3:6])))]; at_=min((p['at'] for p in line['line']),key=lambda p:math.hypot(p[0]-1,p[2]-114)); write('market',dict(fields=DR['fields'],bar_fields=DR['bar_fields'],solid=DR['solid'],**market(near,R,S,at_)))
     g=gorge(P,line); write('gorge',g); print(len(R),'painted parts and',len(S),'bars near;',len(g['boxes']),'boxes in the gorge,',g['left_out'],'smaller or farther ones left out; line',g['line'][0],g['line'][len(g['line'])//2],g['line'][-1],'river at',g['river'],g['market'])
