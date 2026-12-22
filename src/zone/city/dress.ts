@@ -2,7 +2,8 @@
 // missions, by the kits' own light (src/look/light/air.ts): each of their materials carries it, so the plain city beyond keeps its own
 // (pages/city/day.ts). Sky, haze and the picture's film are the city's for both.
 //
-// Cost: the draws of a mission's place for each district that is in. One comes in at a time, a shape in each frame.
+// Cost: the draws of a mission's place for each district that is in. One comes in at a time, a shape in each frame. The painted sheets
+// (awnings, cloth, leaves, goods, rock, papers) and their materials are made once, for all districts.
 import * as THREE from 'three/webgpu';
 import { lights } from 'three/tsl';
 import type { Wear } from '../../../pages/one/stage';
@@ -11,33 +12,54 @@ import type { Solid } from '../../core/place';
 import { SharedMeshes } from '../../draw/shared';
 import { goodsMaterial, goodsSheets } from '../../look/green/goods';
 import { rockMaterial, rockSheets } from '../../look/green/cliff';
-import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet } from '../../look/green/leaf-material';
+import { awningMaterial, awningSheets, clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../../look/green/leaf-material';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../../look/parts/boards';
 import { paneMaterial, paneMesh } from '../../look/parts/panes';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
-import { CARDS, FAR, NEAR, away, looksOf, type Card, type Looks } from './district';
+import { grilleFrame, shutter } from '../../look/kit/wreck';
+import { Shape } from '../../look/parts/shape';
+import { CARDS, FAR, NEAR, away, looksOf, type Card, type Looks, type Way } from './district';
+import { gateSolid } from './edge';
 
-interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null }
+interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[] }
 export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void } }
 
+/** The closed gates of the open part's border, as a look: a steel shutter in its frame across each way */
+const gatesOf = (ways: readonly Way[]): Looks => ({
+  look: { shapes: {}, movers: ways.map(({ at, facing, wide, high }, i) => { const shape = new Shape(); shutter(shape, { seed: i + 1, wide, high }); grilleFrame(shape, { seed: i + 1, wide, high }); return { shape, at: (_: number, m: THREE.Matrix4) => { m.makeRotationY(facing).setPosition(at.x, at.y, at.z); } }; }) },
+  solids: ways.map(({ at, facing, wide, high }) => ({ x: at.x, y: at.y + high / 2, z: at.z, hx: wide / 2, hy: high / 2, hz: 0.1, yaw: facing })), lamps: [], ground: { solids: ways.map(gateSolid) },
+});
+const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
+
 export class Dress {
-  readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
-  constructor(private readonly city: City, private readonly cards: readonly Card[] = CARDS) {
+  readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
+  private readonly cards: readonly Card[];
+  constructor(private readonly city: City, /** closed (edge.ts) */ private readonly ways: readonly Way[] = [], cards: readonly Card[] = CARDS) {
+    this.cards = ways.length ? [...cards, gatesCard(ways)] : cards;
     // (its lights stand in a scene of their own that nobody draws: in the city's they would light the plain city as well)
     this.air = new CityAir(city.renderer, this.holds, { solids: city.stands, lamps: [], clock: city.clock, phone: city.phone, middle: 250, without: new Set(['haze', 'rain', 'mirror']) }); this.air.adapts = false;
     this.now = Object.assign(weather(), this.air.weather()); this.own = lights([this.air.light, this.air.hours.sun]) as unknown as THREE.Node; this.skin = this.lit(scanMaterial(city.wear.scans, city.wear.dirt, this.now));
   }
+  /** made when the first district needs it, and kept */
+  private readonly made = new Map<string, Promise<THREE.Material>>(); private readonly blown: Leaves[] = [];
+  private kit(name: string, make: () => Promise<THREE.Material>): Promise<THREE.Material> { let m = this.made.get(name); if (!m) this.made.set(name, (m = make().then((x) => this.lit(x)))); return m; }
+  private wind(l: Leaves): THREE.Material { this.blown.push(l); return l.material; }
   private lit<M extends THREE.Material>(m: M): M { (m as unknown as { lightsNode: THREE.Node }).lightsNode = this.own; return m; }
+
+  /** The catalogue's materials are everybody's, missions too: they have the districts' light only while he is in the city */
+  private readonly borrowed = new Set<THREE.Material & { lightsNode?: unknown }>();
+  private borrows(m: THREE.Material & { isMeshStandardNodeMaterial?: boolean; lightsNode?: unknown }): void { if (!m.isMeshStandardNodeMaterial || m.lightsNode) return; this.lit(m); m.needsUpdate = true; this.borrowed.add(m); }
 
   /** once a frame, before it is drawn */
   draw(eye: THREE.Vector3, dt: number): void {
+    this.seconds += dt;
     for (const card of this.cards) {
       const is = this.all.get(card.id), d = away(eye, card.box);
-      if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else is.looks.draw?.(dt, eye); }
+      if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); } }
     }
-    this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
+    for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
   }
   /** those near a spot, all in, before he is put there */
   async round(at: Vec): Promise<void> { for (const c of this.cards) if (!this.all.has(c.id) && away(at, c.box) < NEAR) await this.comes(c, false); }
@@ -45,13 +67,13 @@ export class Dress {
   private async comes(card: Card, slowly = true): Promise<void> {
     this.all.set(card.id, 'comes'); this.busy = true;
     try {
-      const looks = await looksOf(card.id, { phone: this.city.phone }), t = performance.now(), group = await this.make(looks, slowly), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
-      const own = looks.ground?.solids, body = own?.length ? this.city.solid(own.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
-      this.city.scene.add(group); this.all.set(card.id, { card, looks, group, body }); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
+      const looks = card.id === GATES ? gatesOf(this.ways) : await looksOf(card.id, { phone: this.city.phone }), t = performance.now(), own: In['own'] = [], moves: In['moves'] = [], group = await this.make(looks, slowly, own, moves), at = looks.at ?? { x: 0, y: 0, z: 0 }; group.position.set(at.x, at.y, at.z); group.name = card.id;
+      const solid = looks.ground?.solids, body = solid?.length ? this.city.solid(solid.map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }))) : null;
+      this.city.scene.add(group); this.all.set(card.id, { card, looks, group, body, own, moves }); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); } finally { this.busy = false; }
   }
-  private goes({ card, looks, group, body }: In): void {
-    looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); body?.remove(); this.all.delete(card.id); this.relit();
+  private goes({ card, looks, group, body, own }: In): void {
+    looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
   private relit(): void {
     const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 };
@@ -59,24 +81,27 @@ export class Dress {
     this.air.light.relit([...this.city.stands, ...solids], lamps);
   }
 
-  private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean): Promise<THREE.Group> {
-    const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), pieces = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 900_000 }); g.add(pieces.group);
+  private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves']): Promise<THREE.Group> {
+    const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), pieces = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 900_000 }); g.add(pieces.group); own.push(pieces);
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
-    const mesh = (q: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(q, this.lit(by)); x.castShadow = x.receiveShadow = true; g.add(x); };
+    const mesh = (q: THREE.BufferGeometry, by: THREE.Material): void => { const x = new THREE.Mesh(q, by); x.castShadow = x.receiveShadow = true; g.add(x); };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) { pieces.add(name, s.build(), one); await breath(); }
-    for (const [i, v] of (look.movers ?? []).entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); shapes.push(v.shape); }
-    if (look.green?.triangles) { mesh(look.green.build(), leafMaterial(await leafSheet(), { calm: 0 }).material); await breath(); }
-    if (look.cloth?.triangles) { mesh(look.cloth.build(), clothMaterial(await clothSheet()).material); await breath(); }
-    if (look.awnings?.triangles) { mesh(look.awnings.build(), awningMaterial(await awningSheets(), { plain: false }).material); await breath(); }
-    if (look.goods?.triangles) { mesh(look.goods.build(), goodsMaterial(await goodsSheets(), { plain: false })); await breath(); }
-    if (look.rock?.triangles) { mesh(look.rock.build(), rockMaterial(await rockSheets())); await breath(); }
+    for (const [i, v] of (look.movers ?? []).entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); pieces.move(`mover ${i}`, m); }); }
+    if (look.green?.triangles) { mesh(look.green.build(), await this.kit('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 })))); await breath(); }
+    if (look.cloth?.triangles) { mesh(look.cloth.build(), await this.kit('cloth', async () => this.wind(clothMaterial(await clothSheet())))); await breath(); }
+    if (look.awnings?.triangles) { mesh(look.awnings.build(), await this.kit('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false })))); await breath(); }
+    if (look.goods?.triangles) { mesh(look.goods.build(), await this.kit('goods', async () => goodsMaterial(await goodsSheets(), { plain: false }))); await breath(); }
+    if (look.rock?.triangles) { mesh(look.rock.build(), await this.kit('rock', async () => rockMaterial(await rockSheets()))); await breath(); }
     const panes = shapes.flatMap((s) => s.panes), boards = shapes.flatMap((s) => s.boards), bills = shapes.flatMap((s) => s.bills);
-    if (panes.length) mesh(paneMesh(panes), paneMaterial(rooms, dirt.noise, now));
-    if (boards.length) { const atlas = await boardAtlas(boards); mesh(boardMesh(boards, atlas), boardMaterial(atlas, dirt.noise, now)); }
-    if (bills.length) mesh(billMesh(bills), await billMaterial(dirt.noise, now));
+    if (panes.length) mesh(paneMesh(panes), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now)));
+    if (boards.length) { const atlas = await boardAtlas(boards); const by = this.lit(boardMaterial(atlas, dirt.noise, now)); own.push(by, atlas.texture); mesh(boardMesh(boards, atlas), by); }
+    if (bills.length) mesh(billMesh(bills), await this.kit('papers', () => billMaterial(dirt.noise, now)));
     if (look.wet?.triangles) mesh(look.wet.build(), this.skin);
-    for (const t of things) g.add(t);
+    for (const t of things) { t.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat()) this.borrows(m); }); g.add(t); }
     return g;
   }
-  dispose(): void { for (const q of this.all.values()) if (typeof q !== 'string') q.looks.end?.(); this.air.dispose(); }
+  dispose(): void {
+    for (const q of this.all.values()) if (typeof q !== 'string') { q.looks.end?.(); for (const o of q.own) o.dispose(); }
+    for (const m of this.made.values()) void m.then((x) => x.dispose()); for (const m of this.borrowed) { m.lightsNode = null; m.needsUpdate = true; } this.air.dispose();
+  }
 }

@@ -1,0 +1,32 @@
+// The border of the open districts (src/zone/city/edge.ts): what is closed, and who is set back.
+import { expect, test } from 'vitest';
+import type { Card } from '../../src/zone/city/district';
+import { columns } from '../../src/zone/city/bake';
+import { Edge, closed } from '../../src/zone/city/edge';
+
+const box = (x: number) => ({ min: { x, y: 0, z: 0 }, max: { x: x + 20, y: 20, z: 20 } });
+const way = (to: string) => ({ at: { x: 20, y: 0, z: 10 }, facing: Math.PI / 2, wide: 6, high: 4, to });
+const card = (id: string, x: number, more: Partial<Card> = {}): Card => ({ id, number: x, name: id, box: box(x), spots: {}, ...more });
+const him = (x: number, grounded = true) => ({ pos: { x, y: 0, z: 10 }, facing: 0, grounded, dead: false });
+
+test('a way is closed while the district behind it is not open, and opens with it', () => {
+  const a = card('a', 0, { open: true, ways: [way('b')] });
+  expect(closed([a, card('b', 20)])).toHaveLength(1); expect(closed([a, card('b', 20, { open: true })])).toHaveLength(0);
+  expect(closed([card('a', 0, { ways: [way('b')] })])).toHaveLength(0);
+});
+test('outside he is set back to where he last stood, later from the air than from the ground', () => {
+  for (const [grounded, s] of [[true, 1], [false, 3]] as const) {
+    const e = new Edge([card('a', 0, { open: true })]); expect(e.tick(him(15), 0.1)).toBeNull();
+    let t = 0, back = null; while (!back && t < 10) { t += 0.1; back = e.tick(him(30, grounded), 0.1); }
+    expect(back?.at.x).toBe(15); expect(t).toBeCloseTo(s, 0);
+  }
+});
+test('whoever was never inside is set to the nearest open spot', () => {
+  const e = new Edge([card('a', 0, { open: true })], () => ({ at: { x: 10, y: 0, z: 10 }, facing: 0 })); let back = null; for (let i = 0; i < 20 && !back; i++) back = e.tick(him(500), 0.1);
+  expect(back?.at.x).toBe(10);
+});
+test('nothing is a border while no district is open', () => { const e = new Edge([card('a', 0)]); for (let i = 0; i < 100; i++) expect(e.tick(him(500), 0.1)).toBeNull(); });
+test('the cells to bake are those a box touches, and two boxes in one column make it taller', () => {
+  const square = { min: { x: -30, y: 226, z: 82 }, max: { x: 32, y: 251, z: 146 } }, deep = { min: { x: 1, y: 70, z: 70 }, max: { x: 9, y: 80, z: 80 } };
+  expect(columns([square, deep]).sort((a, b) => a.i - b.i || a.k - b.k)).toEqual([{ i: 3, k: 5, lo: 3, hi: 3 }, { i: 3, k: 6, lo: 3, hi: 3 }, { i: 4, k: 5, lo: 1, hi: 3 }, { i: 4, k: 6, lo: 3, hi: 3 }]);
+});

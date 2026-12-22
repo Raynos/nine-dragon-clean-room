@@ -1,9 +1,10 @@
 // The walking floors of the city's open parts, felt out of its colliders once and packed (tools/zone/ways.mjs): what enemies find their
 // way by. Only the parts that are open: the whole city would be many times what a file in the repo may weigh.
+import type { Vec } from '../../core/hook';
 import places from '../../../pages/city/places.json';
 import { Physics } from '../../core/physics';
 import { Place } from '../../core/place';
-import type { CellId } from '../../core/space';
+import { cellOf, type CellId } from '../../core/space';
 import { Cells } from '../../page/cells';
 import { builtCity, type Packed } from '../../page/city-file';
 import { bakeColumn } from '../../ways/bake';
@@ -11,15 +12,28 @@ import { packWays } from '../../ways/bundle';
 import { gatesOf, type Gates } from '../../ways/gates';
 import { TileNav } from '../../ways/nav';
 import type { Tile } from '../../ways/tiles';
+import { CARDS, type Box, type Card } from './district';
+import { undress } from './undress';
 
-/** columns of cells that are open, each from its lowest cell to its highest (64 m each, numbered as in core/space.ts) */
-export const OPEN: readonly { i: number; k: number; lo: number; hi: number }[] = [
-  // the start square and the market halls under it
-  { i: 3, k: 5, lo: 3, hi: 3 }, { i: 4, k: 5, lo: 3, hi: 3 }, { i: 3, k: 6, lo: 3, hi: 3 }, { i: 4, k: 6, lo: 3, hi: 3 },
-];
+type Column = { i: number; k: number; lo: number; hi: number };
+/** the start square and the market halls under it, whether they have a card yet or not */
+const FIRST: readonly Box[] = [{ min: { x: -30, y: 226, z: 82 }, max: { x: 32, y: 251, z: 146 } }];
+/** where enemies may walk in this district: what its card says he may walk, or else the whole of it */
+const wide = ({ walk, box }: Card): readonly Box[] => walk ?? [box];
+/** the columns of cells these boxes touch, each from its lowest cell to its highest (64 m each, numbered as in core/space.ts) */
+export function columns(boxes: readonly Box[]): Column[] {
+  const all = new Map<string, Column>(), of = (p: Vec): number[] => cellOf(p.x, p.y, p.z).split(',').map(Number);
+  for (const { min, max } of boxes) { const [a, lo, c] = of(min) as [number, number, number], [b, hi, d] = of(max) as [number, number, number]; for (let i = a; i <= b; i++) for (let k = c; k <= d; k++) {
+    const was = all.get(`${i},${k}`);
+    if (was) { was.lo = Math.min(was.lo, lo); was.hi = Math.max(was.hi, hi); } else all.set(`${i},${k}`, { i, k, lo, hi });
+  } }
+  return [...all.values()];
+}
+/** what is baked: the first part, and every district that has a card */
+export const OPEN: readonly Column[] = columns([...FIRST, ...CARDS.flatMap(wide)]);
 
 export async function bakeCityWays(file: Packed, open = OPEN): Promise<{ file: Uint8Array<ArrayBuffer>; tiles: number; floors: number; gates: number }> {
-  const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>(), gates = new Map<CellId, Gates>(), nav = new TileNav();
+  undress(file); const cells = new Cells(builtCity(file, places)), phys = await Physics.create(), place = new Place(phys), tiles = new Map<CellId, Tile>(), gates = new Map<CellId, Gates>(), nav = new TileNav();
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));

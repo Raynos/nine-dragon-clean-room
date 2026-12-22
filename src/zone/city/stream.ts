@@ -30,6 +30,7 @@ export class CityGround {
   private readonly bare = (b: BoxCol): boolean => { for (const all of this.hidden.values()) for (const box of all) if (inside(b, box)) return true; return false; };
   hides(card: Card, yes: boolean): void {
     if (!card.covers?.length) return; if (yes) this.hidden.set(card.id, card.covers); else this.hidden.delete(card.id);
+    for (const id of this.cells.ids) if (card.covers.some((b) => meets(id, b))) this.far.again(id);
     for (const id of this.cells.ids) if (this.drawing.has(id) && card.covers.some((b) => meets(id, b))) this.drawing.again(id, this.cells.make(id, (b) => this.phys.absent(b) || this.bare(b)));
   }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
@@ -39,7 +40,7 @@ export class CityGround {
       add: (id, data) => { drawing.add(id, data as PageCell); this.far.isNear(id, true); const t = ways?.tile(id); if (t) this.nav.put(id, t); },
       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.nav.drop(id); },
     });
-    this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b)).mesh }, drawing.far, seen);
+    this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.far, seen);
     for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
   static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null }): Promise<CityGround> {
