@@ -21,10 +21,10 @@ function fewer(loop, most) {
 }
 
 /**
- * `prop`: P, N, T (places, normals, picture places), M (material of each corner), I (triangles), mats (tile with its paints, inside, rough,
- * metal), size, wall. Gives back one entry a side: a tile (`ways`: one picture a paint) and corners and triangles in the prop's own place.
+ * `prop`: P, N, T (places, normals, picture places), M (material of each corner), I (triangles), C (colours over the picture), mats
+ * (tile with its paints, inside, rough, metal, glow), size, wall. Gives back one entry a side: a tile (`ways`: one picture a paint) and corners and triangles in the prop's own place.
  */
-export function farOff({ P, N, T, M, I, mats, size, wall }, { points = 64, most = 60 } = {}) {
+export function farOff({ P, N, T, M, I, C, mats, size, wall }, { points = 64, most = 60 } = {}) {
   const lo = [-size[0] / 2, 0, wall ? 0 : -size[2] / 2], hi = [size[0] / 2, size[1], wall ? size[2] : size[2] / 2], paints = Math.max(...mats.map((m) => m.tile.ways.length)), SUB = 3, step = Math.max(...size) / (points - 2);
   const flat = size[2] < .12, sides = wall ? flat ? ['front'] : ['front', 'left', 'right'] : flat ? ['front', 'back'] : Object.keys(VIEWS);
   return sides.map((side) => {
@@ -36,12 +36,12 @@ export function farOff({ P, N, T, M, I, mats, size, wall }, { points = 64, most 
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const X = x + .5 - a[0], Y = y + .5 - a[1], f = (X * (e[1] - a[1]) - (e[0] - a[0]) * Y) / det, g = ((b[0] - a[0]) * Y - X * (b[1] - a[1])) / det; if (f < 0 || g < 0 || f + g > 1) continue; const z = a[2] + f * (b[2] - a[2]) + g * (e[2] - a[2]), k = y * W + x; if (z > deep[k]) { deep[k] = z; who[k] = t; bary[k * 2] = f; bary[k * 2 + 1] = g; } }
     }
     // from the fine picture down to the small one: colours of every paint, which way it looks, how it shines
-    const colour = Array.from({ length: paints }, () => new Float32Array(w * h * 3)), normal = new Float32Array(w * h * 3), hits = new Float32Array(w * h), depths = []; let rough = 0, metal = 0;
+    const colour = Array.from({ length: paints }, () => new Float32Array(w * h * 3)), normal = new Float32Array(w * h * 3), hits = new Float32Array(w * h), depths = []; let rough = 0, metal = 0, glow = 0;
     for (let k = 0; k < W * H; k++) {
       const t = who[k]; if (t < 0) continue; const a = I[t], b = I[t + 1], c = I[t + 2], f = bary[k * 2], g = bary[k * 2 + 1], e = 1 - f - g, m = mats[M[a]], tile = m.tile, s = Math.floor(Math.floor(k / W) / SUB) * w + Math.floor(k % W / SUB);
       const at = [0, 1].map((i) => { const v = T[a * 2 + i] * e + T[b * 2 + i] * f + T[c * 2 + i] * g; return m.inside ? Math.min(1, Math.max(0, v)) : v - Math.floor(v); }), n = (Math.min(tile.h - 1, Math.floor(at[1] * tile.h)) * tile.w + Math.min(tile.w - 1, Math.floor(at[0] * tile.w))) * 3;
-      hits[s]++; depths.push(deep[k]); rough += m.rough; metal += m.metal;
-      for (let i = 0; i < 3; i++) { normal[s * 3 + i] += N[a * 3 + i] * e + N[b * 3 + i] * f + N[c * 3 + i] * g; for (let q = 0; q < paints; q++) colour[q][s * 3 + i] += lin((tile.ways[q] ?? tile.ways[0])[n + i] / 255); }
+      hits[s]++; depths.push(deep[k]); rough += m.rough; metal += m.metal; if (m.glow) glow++;
+      for (let i = 0; i < 3; i++) { normal[s * 3 + i] += N[a * 3 + i] * e + N[b * 3 + i] * f + N[c * 3 + i] * g; const own = C[a * 3 + i] * e + C[b * 3 + i] * f + C[c * 3 + i] * g; for (let q = 0; q < paints; q++) colour[q][s * 3 + i] += own * lin((tile.ways[q] ?? tile.ways[0])[n + i] / 255); }
     }
     const all = depths.length || 1, plane = depths.sort((a, b) => a - b)[Math.floor(all * .6)] ?? 0, full = Uint8Array.from(hits, (v) => v >= SUB * SUB * .34 ? 1 : 0);
     // colour runs on past the outline, so that its edge never shows the empty page
@@ -67,7 +67,7 @@ export function farOff({ P, N, T, M, I, mats, size, wall }, { points = 64, most 
       }
       for (const [a, b, e] of c.faces) { const A = c.points[a], B = c.points[b], C = c.points[e], turn = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]); if (turn) triangles.push(start + a, start + (turn > 0 ? e : b), start + (turn > 0 ? b : e)); }
     }
-    return { side, w, h, ways: ways.map((c) => Uint8Array.from(c, (v) => Math.round(Math.min(1, srgb(v)) * 255))), rough: rough / all, metal: metal / all, corners, triangles };
+    return { side, w, h, ways: ways.map((c) => Uint8Array.from(c, (v) => Math.round(Math.min(1, srgb(v)) * 255))), rough: rough / all, metal: metal / all, glow: glow / all, corners, triangles };
   });
 }
 

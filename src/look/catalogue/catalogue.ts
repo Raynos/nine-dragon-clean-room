@@ -10,7 +10,7 @@
 import * as THREE from 'three/webgpu';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Green } from '../green/green';
-import { attribute, float, max, mix, normalWorldGeometry, positionWorld, smoothstep, texture, uv, vec3 } from '../tsl';
+import { attribute, float, max, mix, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec3 } from '../tsl';
 import { bakeNoise } from '../noise';
 import binUrl from './market.bin?url';
 import list from './market.json';
@@ -30,7 +30,7 @@ export interface PutProp {
   /** how dirty, 0 to 1: .5 if left out */ dirt?: number;
 }
 /** what is laid out for one fineness of one prop: read once, then copied as often as it stands somewhere */
-interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; index: Uint32Array }
+interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; /** its own colour over the picture */ own: Float32Array; index: Uint32Array }
 
 /** the props of one list */
 export class Props<K extends string = PropName> {
@@ -43,7 +43,7 @@ export class Props<K extends string = PropName> {
     const p = this.facts[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
     const n = q.mat.length; let first = 0;
     for (let i = 0; i < n; i++) {
-      const a = i * 3, b = i * 2, id = g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + way * p.steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, 0], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, 0, 0);
+      const a = i * 3, b = i * 2, id = g.point([q.place[a]!, q.place[a + 1]!, q.place[a + 2]!], [q.normal[a]!, q.normal[a + 1]!, q.normal[a + 2]!], q.at[b]! + way * p.steps[q.mat[i]!]!, q.at[b + 1]!, [dirt * 2, q.edge[i]! / 127.5, q.own[a]! * 2], q.open[i]! / 255, q.rough[i]! / 255, q.metal[i]! / 256, q.own[a + 1]!, q.own[a + 2]!);
       if (!i) first = id;
     }
     for (let i = 0; i < q.index.length; i += 3) g.tri(first + q.index[i]!, first + q.index[i + 1]!, first + q.index[i + 2]!);
@@ -57,8 +57,8 @@ export class Props<K extends string = PropName> {
     const key = `${name} ${near}`, had = this.read.get(key); if (had) return had;
     const p = this.facts[name], { corners: n, triangles, v, i } = p.near[near === 2 ? p.near.length - 1 : Math.min(near, p.near.length - 1)]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
     MeshoptDecoder.decodeVertexBuffer(raw, n, 20, this.bytes.subarray(v[0]!, v[0]! + v[1]!)); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer), index.length, 4, this.bytes.subarray(i[0]!, i[0]! + i[1]!));
-    const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), index };
-    for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k; r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; }
+    const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), own: new Float32Array(n * 3), index };
+    for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k; r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; const own = look.getUint16(b + 18, true); r.own[c * 3] = (own >> 11) / 31; r.own[c * 3 + 1] = (own >> 5 & 63) / 63; r.own[c * 3 + 2] = (own & 31) / 31; }
     this.read.set(key, r); return r;
   }
 }
@@ -72,14 +72,18 @@ export function opener<K extends string>(facts: Readonly<Record<K, PropFacts>>, 
 }
 export const openProps = opener(PROPS, binUrl, pageUrl);
 
+/** how bright lit paper is */
+const GLOW = 2.2;
 /** They come new from the painter. Here the market gets at them: grime in the corners and along the foot, rubbed edges, a wet film on top */
 export function propsMaterial(page: THREE.Texture): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), wear: N = attribute('aWind', 'vec4'), P: N = positionWorld, up: N = normalWorldGeometry.y, noise: N = texture(bakeNoise(), P.xz.add(P.yy.mul(.73)).mul(.55)), fine: N = texture(bakeNoise(), P.xy.add(P.zz.mul(.61)).mul(2.3));
-  const open: N = tint.a, dirt: N = tint.r, edge: N = tint.g, rough: N = wear.x, metal: N = wear.y.mul(1.004), own: N = texture(page, uv()).rgb;
+  const open: N = tint.a, dirt: N = tint.r, edge: N = tint.g, rough: N = wear.x, metal: N = wear.y.mul(1.004), over: N = vec3(tint.b, wear.z, wear.w), own: N = texture(page, uv()).rgb.mul(over.mul(over)), glows: N = step(rough, .002);
   // grime: thickest where little gets at it, in torn patches elsewhere; paint is off along edges where the noise says so
   const grime: N = smoothstep(.35, .95, open.oneMinus().mul(1.15).add(noise.r.mul(.62)).add(fine.r.mul(.18)).sub(.08)).mul(dirt).mul(1.3).min(.85), off: N = edge.mul(smoothstep(.5, .72, fine.r.add(noise.g.sub(.5).mul(.5)))).mul(dirt.mul(1.5).min(1)).mul(rough.oneMinus().mul(.5).add(.5));
   const worn: N = mix(own, own.mul(.45).add(vec3(.085, .078, .07)), off), held: N = mix(worn, worn.mul(.22).add(vec3(.012, .0095, .007)), grime);
-  m.name = 'props'; m.colorNode = held.mul(mix(float(.93), float(1.07), noise.g)); m.metalnessNode = metal.mul(grime.oneMinus()).max(off.mul(.35)); m.aoNode = mix(float(.3), float(1), open);
+  m.name = 'props'; m.colorNode = held.mul(mix(float(.93), float(1.07), noise.g)).mul(glows.oneMinus()); m.metalnessNode = metal.mul(grime.oneMinus()).max(off.mul(.35)); m.aoNode = mix(float(.3), float(1), open);
+  // lit paper and bulbs have their own light
+  m.emissiveNode = own.mul(glows).mul(GLOW);
   // what lies open and level is damp from the hall's roof
   const film: N = smoothstep(.6, .95, up).mul(smoothstep(.4, .7, noise.r)).mul(open).mul(.5); m.roughnessNode = max(mix(mix(rough, float(.86), grime.mul(.8)), float(.16), film), .1);
   return m;
