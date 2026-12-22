@@ -22,7 +22,8 @@ export class Pace extends Director {
     if (now < this.until) return;
     if (e.unseen === 'never' && !this.seen(foe)) { this.behind ??= foe; return; }
     if (!afar(attack)) this.close.add(foe); else this.close.delete(foe);
-    super.ask(foe, attack, e.warns === 1 ? wind : warned(e, wind), now);
+    // (one who can only strike from out of the picture has a warning of his own, foes/idle.ts: hard does not shorten that)
+    super.ask(foe, attack, e.warns === 1 ? wind : foe.bound && !this.seen(foe) ? Math.max(wind, warned(e, wind)) : warned(e, wind), now);
   }
   /** the second blow of two is not asked for: a foe begins it by himself, once he has heard from here when (foes/foe.ts) */
   override clearOf(foe: Foe, wind: number, now: number, attack?: Attack): number {

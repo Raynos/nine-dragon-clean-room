@@ -2,8 +2,11 @@
 // player wins least on hard.
 import { describe, expect, it } from 'vitest';
 import { foeHit, heroHp } from '../../src/combat/balance';
+import { Pace } from '../../src/combat/pace';
 import { EASE, eased, fullFor, LEAST, MOST, outranks, type EaseId } from '../../src/combat/ease';
 import { KINDS, type KindId } from '../../src/foes/data';
+import type { Foe } from '../../src/foes/foe';
+import { IDLE } from '../../src/foes/idle';
 import { OWN, send } from '../../src/foes/kinds';
 import { Crowd } from '../../src/foes/plain/crowd';
 import { open, play } from '../../src/kit/bout';
@@ -47,6 +50,15 @@ describe('how they come at him', () => {
   it('with his back to them: on easy nobody strikes, on hard they strike most', { timeout: 60_000 }, async () => {
     const [easy, normal, hard] = await Promise.all(IDS.map((id) => stands(id, 6, { turned: true })));
     expect(easy.behind).toBe(0); expect(normal.behind).toBeGreaterThan(0); expect(hard.behind).toBeGreaterThan(normal.behind);
+  });
+  it('one who cannot get into the picture is warned of for as long on hard as on normal, and on easy does not strike', () => {
+    const blow = KINDS.cleaver_boy.attacks[0], warning = (id: EaseId, bound: boolean): number | null => {
+      const pace = new Pace(() => EASE[id], () => false), foe = { id: 1, bound, open: true, gone: false, den: null, fight: { time: 0, fighter: { hp: 100, maxHp: 100, level: 6 } }, level: 6 } as unknown as Foe;
+      let at: number | null = null; pace.ask(foe, blow, IDLE.warn, 0); pace.grant(0, 6, (_f, _a, strikeAt) => { at = strikeAt; }, () => false); return at;
+    };
+    expect([warning('easy', true), warning('normal', true), warning('hard', true)]).toEqual([null, IDLE.warn, IDLE.warn]);
+    // (the broken one: shortened like any other on hard, which is what still happens to a foe who could have come round)
+    expect(warning('hard', false)).toBeCloseTo(IDLE.warn * EASE.hard.warns, 5);
   });
   it('on easy they let him be for a moment after a blow has landed', { timeout: 60_000 }, async () => {
     const { r, hurts } = await stands('easy', 6);
