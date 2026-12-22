@@ -71,7 +71,7 @@ export function southStops(): Solid[] {
   const box = (a: number, c: number, lo: number, hi: number, e: number, f: number, yaw = 0): Solid => ({ tone: 'wall', x: (a + c) / 2, y: (lo + hi) / 2, z: (e + f) / 2, hx: (c - a) / 2, hy: (hi - lo) / 2, hz: (f - e) / 2, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   const [[ax, az], [bx, bz]] = WALL, long = Math.hypot(bx - ax, bz - az), mid: V3 = [(ax + bx) / 2, 0, (az + bz) / 2], turn = Math.atan2(-(bz - az), bx - ax);
   return [
-    box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 3.5, mid[2] - .2, mid[2] + .2, turn),
+    box(x0, p0, FLOOR, top, z0, z1), box(p1, x1, FLOOR, top, z0, z1), box(p0, p1, FLOOR + high, top, z0, z1), box(hx0, hx1, FLOOR, htop, hz0, hz1), /* (far higher than it is drawn: he would climb over it and fall) */ box(mid[0] - long / 2, mid[0] + long / 2, FLOOR, FLOOR + 12, mid[2] - .2, mid[2] + .2, turn),
     ...(shut() ? [box(BARRIER.at[0] - BARRIER.half, BARRIER.at[0] + BARRIER.half, FLOOR, FLOOR + 1.2, BARRIER.at[1] - .3, BARRIER.at[1] + .3, BARRIER.turn * RAD)] : []), box(NOOK[0], NOOK[1], FLOOR, FLOOR + 3.5, NOOK[2], NOOK[3]), box(-31.55, -29.95, FLOOR, FLOOR + 1.1, 145.53, 145.67, 60 * RAD), box(30.45, 34.15, FLOOR, FLOOR + 1.1, 146.93, 147.07, 84 * RAD),
   ];
 }

@@ -29,10 +29,10 @@ export const card: Card = {
     ...([[-10, 250.8, 100, .5], [13.2, 250.8, 103.6, .5], [23.4, 249.8, 151.8, .6], [27.5, 249.8, 149.1, .6], [30, 249.8, 147.6, .6], [27.56, 253.1, 149.9, .4]] as const).map(([x, y, z, r]) => ({ min: { x: x - r, y: y - r, z: z - r }, max: { x: x + r, y: y + r, z: z + r } }))],
   // (the lookout in the north leads nowhere)
   ways: [
-    { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'south' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 4, to: 'west-market' },
+    { at: { x: 1, y: FLOOR, z: 151.9 }, facing: 0, wide: 5.4, high: 4.2, to: 'south' }, { at: { x: -33.3, y: FLOOR, z: 149.8 }, facing: -125.7 * RAD, wide: 8, high: 4, /* from the barrier he could jump onto the shutter and over it */ over: 8, to: 'west-market' },
     { at: { x: 34.6, y: FLOOR, z: 152.4 }, facing: 2.116, wide: 8, high: 5, to: 'new-tower' }, { at: { x: 13.6, y: FLOOR, z: 90.7 }, facing: 90 * RAD, wide: 3.2, high: 3.4, to: 'night-market' },
     // south of the bridge to the tower one walked out into the bare city
-    { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, to: 'south' },
+    { at: { x: 35.2, y: FLOOR, z: 156.2 }, facing: 0, wide: 6, high: 4.2, over: 8, to: 'south' },
   ],
   // all that the city itself draws on the deck: its plain houses with the shelves, kiosks and lamps painted before them, the temple, the stair's rails
   covers: [{ min: { x: DECK[0] - 3, y: FLOOR - .03, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } },
