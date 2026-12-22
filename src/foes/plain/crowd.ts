@@ -4,6 +4,7 @@
 // warnings in it, taken while others worked. `foes.cost()` on the page says it again.
 import * as THREE from 'three/webgpu';
 import type { Fight } from '../../combat/fight';
+import { HURT } from '../../combat/hurt';
 import type { Vec } from '../../core/hook';
 import { clamp } from '../../core/rng';
 import { FOES } from '../data';
@@ -58,7 +59,7 @@ export class Crowd {
     // ---- the player
     this.hurt += dt;
     const c = Math.cos(h.facing), n = Math.sin(h.facing), act = fighter.act;
-    Object.assign(d, { x: feet.x, y: feet.y, z: feet.z, facing: h.facing, ahead: h.vel.x * n + h.vel.z * c, aside: h.vel.x * c - h.vel.z * n, grounded: h.grounded, stance: fighter.parrying > 0 ? 'ward' : 'ready', blow: null, reel: Math.max(0, 1 - this.hurt / 0.35), lie: fighter.down ? 1 : 0, spent: false });
+    Object.assign(d, { x: feet.x, y: feet.y, z: feet.z, facing: h.facing, ahead: h.vel.x * n + h.vel.z * c, aside: h.vel.x * c - h.vel.z * n, grounded: h.grounded, stance: fighter.parrying > 0 ? 'ward' : 'ready', blow: null, reel: Math.max(0, 1 - this.hurt / 0.35), lie: fighter.down ? 1 : fighter.floored ? clamp((HURT.down - fighter.floored.t) / 0.4, 0, 1) : 0, spent: false }); // (thrown any way, this body lies on its back)
     if (act) { const k = act.move, t = act.t; d.blow = { id: MOVES[k.id] ?? 'cut', u: t < k.wind ? t / k.wind : t < k.wind + k.active ? 1 + ((t - k.wind) / k.active) * 0.25 : 1.25 + clamp((t - k.wind - k.active) / Math.max(0.05, k.end - k.wind - k.active), 0, 1) * 0.75 }; }
     cloth.flash = this.hurt < 0.08 ? 0.25 : 0;
     this.hero.draw(d, dt, cloth);
