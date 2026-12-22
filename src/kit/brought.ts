@@ -55,7 +55,7 @@ export abstract class Thing {
 /** A striped roof on a pole. `pole`: where the hook takes it */
 export class Awning extends Thing {
   readonly kind = 'awning';
-  /** who is under the canvas now, and for how much longer */
+  /** who is under the canvas now, and for how much longer: it knocks him over, and he lies till then */
   readonly under = new Map<Foe, number>();
   constructor(readonly o: { id: string; at: Vec; hx: number; hz: number; high: number; pole: Vec }) { super(o.id); this.marks(o.pole); }
   get centre(): Vec { return { ...this.o.at, y: this.o.at.y + (this.state === 'down' ? 0.1 : this.o.high) }; }
@@ -64,10 +64,10 @@ export class Awning extends Thing {
   covers(p: Vec, more = 0): boolean { const { at, hx, hz } = this.o; return Math.abs(p.x - at.x) < hx + more && Math.abs(p.z - at.z) < hz + more && Math.abs(p.y - at.y) < 1.2; }
   tick(fight: Fight, say: Say): void {
     const n = BROUGHT.awning;
-    for (const [f, left] of this.under) { if (left <= 0 || !f.alive) { this.under.delete(f); if (f.alive) say('struck', f.pos, f); } else { this.under.set(f, left - DT); f.hold(0.2); } }
+    for (const [f, left] of this.under) { if (left <= 0 || !f.alive) { this.under.delete(f); if (f.alive) say('struck', f.pos, f); } else { this.under.set(f, left - DT); f.hold(0.2); if (f.st === 'down') f.stT = Math.min(f.stT, 0.6); } }
     if (this.state !== 'falling' || this.t < n.falls) return;
     this.state = 'down'; this.t = 0; say('down', this.o.at);
-    for (const f of fight.foes) if (f.alive && this.covers(f.pos)) { this.hits(f, n.share, f.pos.x - this.o.at.x, f.pos.z - this.o.at.z, 0, false); if (f.alive) this.under.set(f, n.under); say('struck', f.pos, f); }
+    for (const f of fight.foes) if (f.alive && this.covers(f.pos)) { this.hits(f, n.share, f.pos.x - this.o.at.x, f.pos.z - this.o.at.z, 0, false); if (f.alive) { this.under.set(f, n.under); f.hurl(0, 0, 0.9); } say('struck', f.pos, f); }
     if (this.covers(fight.hero.pos, -0.2)) fight.fighter.scathe('awning', n.his, { x: 0, y: 0, z: 0 }, 0, 'stagger');
   }
 }

@@ -31,6 +31,7 @@ export const WRECK = {
   /** how high one is, and how many of his cuts break it */ high: 0.95, cuts: 2,
   /** the next guard comes when the last is down for so long, or after so long at the most (s) */ next: 0.9, most: 9,
   /** men on the stair, their pace down it (m/s), how far up the first are when their boots are heard, and when they halt (m) */ men: 40, pace: 1.3, far: 15, halt: 0.4,
+  /** he has bled: with so much of his health he gets up; and so much of their usual weight their blows have, so that it lasts */ hurt: 0.5, soft: 0.32,
   /** he may go where he likes for so long before he goes to the pillar (s) */ free: 7,
   /** two together hold under a striped roof for so long while he is this far off (s, m) */ holds: 4.5, off: 3.2, /** the pole's button comes when they have stood there so long (s) */ shown: 1.6,
   /** his hook finds the sergeant's legs from this near on, where it takes nothing else (m) */ legs: 9,
@@ -72,6 +73,8 @@ function along({ way }: Stair, d: number): { p: Vec; x: number; z: number } {
     d -= l;
   }
 }
+/** somebody whose blows weigh less in here */
+const softer = (k: OwnKind): OwnKind => ({ ...k, attacks: k.attacks.map((a) => ({ ...a, mul: a.mul * WRECK.soft })) });
 /** m from shoulder to shoulder, and from rank to rank */
 const SIDE = 0.64, DEEP = 0.9, acrossOf = (s: Stair): number => Math.max(2, Math.floor(s.wide / SIDE));
 /** the forty on that stair, the first rank `front` metres up it: where each stands and looks */
@@ -152,7 +155,7 @@ export class Wreck implements Game {
     this.brought.tick(look); this.bump();
     switch (this.part) {
       case 'lies': {
-        const down = fight.fighter.floored;
+        const down = fight.fighter.floored, me = fight.fighter; me.hp = Math.min(me.hp, me.maxHp * WRECK.hurt);
         if (!down) { this.to('guards'); break; }
         // he lies there until something is pressed, and gets up more slowly than he will ever again
         if (!this.known.has('up')) { down.t = 0.5; if (Math.hypot(c.move.x, c.move.y) > 0.3 || ANY.some((a) => c.isHeld(a) || c.consume(a))) { this.known.add('up'); down.t = HURT.down - HURT.rise; this.emit({ type: 'up', at: h }); } }
@@ -196,12 +199,12 @@ export class Wreck implements Game {
       this.looks(); const at = guards[this.sent], h = this.s.hero.pos, last = this.sent > 1, roof = this.brought.all.find((x): x is Awning => x instanceof Awning && x.state === 'up' && x.o.id === this.plan.roofs[0].id);
       // (the last two by way of the roof, one behind the other under it)
       const under = last && roof ? { x: roof.o.at.x + (this.sent > 2 ? 0.45 : -0.45), y: at.y, z: roof.o.at.z + (this.sent > 2 ? 0.8 : -0.5) } : null;
-      const f = fight.spawn('cleaver_boy', fight.fighter.level, { ...at, y: at.y + 0.05 }, { own: under ? by(OWN.baton, under) : OWN.baton, facing: Math.atan2(h.x - at.x, h.z - at.z), committed: true });
+      const f = fight.spawn('cleaver_boy', fight.fighter.level, { ...at, y: at.y + 0.05 }, { own: softer(under ? by(OWN.baton, under) : OWN.baton), facing: Math.atan2(h.x - at.x, h.z - at.z), committed: true });
       f.wake(); this.sent++; this.sinceT = 0; this.waitT = WRECK.next; this.entering.push({ f, t: 0.45 }); if (this.sent > 2) this.pair.push(f); return;
     }
     if (up || this.waitT > 0) return;
     this.looks(); const at = this.plan.sergeant, h = this.s.hero.pos;
-    this.boss = fight.spawn('cleaver_boy', fight.fighter.level + 1, { ...at, y: at.y + 0.05 }, { own: sergeant(), facing: Math.atan2(h.x - at.x, h.z - at.z), committed: true }); this.boss.wake(); this.to('sergeant');
+    this.boss = fight.spawn('cleaver_boy', fight.fighter.level + 1, { ...at, y: at.y + 0.05 }, { own: softer(sergeant()), facing: Math.atan2(h.x - at.x, h.z - at.z), committed: true }); this.boss.wake(); this.to('sergeant');
   }
   /** forty men, shoulder to shoulder, in step; and what still stands of the eleven goes over: one pulls the next */
   private marches(): void {

@@ -2,20 +2,22 @@
 import { describe, expect, it } from 'vitest';
 import { play } from '../../src/kit/bout';
 import { bouts } from '../../src/kit/bouts/wreck';
+import type { Awning } from '../../src/kit/brought';
 import { sergeantOf } from '../../src/kit/sergeant';
 import { HALL } from '../../src/kit/wreck-hall';
 import { WRECK, Wreck, type Broke } from '../../src/kit/wreck';
 
 const [room] = bouts;
 async function go(how: string, seed = 1, secs = 200) {
-  const by: Broke[] = [], parts: [string, number][] = []; let hooked = false, under = 0, told = false, most = 0, lay = 0, blocked = 0;
+  const by: Broke[] = [], parts: [string, number][] = [], roofed = new Set<object>(), laid = new Set<object>(); let hooked = false, under = 0, told = false, most = 0, lay = 0, blocked = 0;
   const r = await play(room, { how, seed, secs, each: (_s, g, t) => {
     if (!told) { told = true; g.on((e) => { if (e.type === 'breaks') by.push(e.by); }); g.brought.onFell((e) => { if (e.how === 'down') under = Math.max(under, g.up.filter((f) => (g.brought.get(e.id) as unknown as { covers(p: object): boolean }).covers(f.pos)).length); }); }
     if (parts.at(-1)?.[0] !== g.part) parts.push([g.part, t]);
     const c = g.boss && sergeantOf(g.boss); if (c) { hooked ||= c.hooked > 0; blocked = c.blocked; if (g.boss!.st === 'down') lay += 1 / 60; }
     most = Math.max(most, g.up.length);
+    for (const a of g.brought.all as Awning[]) for (const f of a.under.keys()) { roofed.add(f); if (f.st === 'down') laid.add(f); }
   } });
-  return { ...r, g: r.game, by, parts, hooked, under, most, lay, blocked };
+  return { ...r, g: r.game, by, parts, hooked, under, most, lay, blocked, roofed, laid };
 }
 const at = (r: Awaited<ReturnType<typeof go>>, part: string): number => r.parts.find(([p]) => p === part)?.[1] ?? NaN;
 
@@ -28,7 +30,11 @@ describe('the wreck of a market (M1)', () => {
       expect(Math.hypot(r.hero.pos.x - HALL.pillar.at.x, r.hero.pos.z - HALL.pillar.at.z)).toBeLessThan(0.6); expect(r.t).toBeLessThan(130);
     }
   });
-  it('lets a striped roof down on two of them', { timeout: 200_000 }, async () => { const all = await Promise.all([1, 2, 3, 4].map((s) => go('well', s))); expect(Math.max(...all.map((r) => r.under))).toBeGreaterThan(1); });
+  it('lets a striped roof down on two of them, and it knocks over whoever stands under it', { timeout: 200_000 }, async () => {
+    const all = await Promise.all([1, 2, 3, 4].map((s) => go('well', s))); expect(Math.max(...all.map((r) => r.under))).toBeGreaterThan(1);
+    for (const r of all) expect(r.laid.size).toBe(r.roofed.size);
+  });
+  it('lets him get up with half his health', async () => { const r = await go('idle', 1, 5); expect(r.fight.fighter.hp / r.fight.fighter.maxHp).toBeCloseTo(WRECK.hurt, 2); });
   it('can be won without the hook, and it comes to eleven all the same', { timeout: 200_000 }, async () => { const r = await go('plain', 2); expect(r.g.ended).toBe('done'); expect(r.g.broken).toBe(WRECK.stalls); expect(r.hooked).toBe(false); });
   it('waits for him: he lies there until something is pressed, and is lost if he only stands', { timeout: 200_000 }, async () => {
     const idle = await go('idle', 1, 20); expect(idle.g.part).toBe('lies'); expect(idle.g.ended).toBeNull(); expect(idle.fight.fighter.floored).not.toBeNull(); expect(idle.g.offer?.press).toBe('jump');
