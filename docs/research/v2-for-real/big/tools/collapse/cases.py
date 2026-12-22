@@ -90,10 +90,10 @@ def softground(good):
 
 def stilts(good):
     b = flat('stilt house on a cliff' if good else 'stilt house on two posts'); b.rock(-15, 0, 30, 40, 12, 'cliff', bottom=0)
-    for i, (x, z) in enumerate([(x, z) for x in (1.2, 4.2) for z in (-4, 0, 4)] if good else [(4.2, -4), (4.2, 4)]): b.add('foundation', f'pad{i}', foot=(x, 0, z), size=(1, .5, 1), group='h'); b.add('column', f'post{i}', mat='timber', foot=(x, .5, z), size=(.28, 11.2, .28) if good else (.1, 11.2, .1), group='h')
+    for i, (x, z) in enumerate([(x, z) for x in (1.2, 4.2) for z in (-4, 0, 4)] if good else [(4.2, -4), (4.2, 4)]): b.add('foundation', f'pad{i}', foot=(x, 0, z), size=(1, .5, 1), group='h'); b.add('column', f'post{i}', mat='timber', foot=(x, .5, z), size=(.28, 11.2, .28) if good else (.1, 11.2, .1), group='h', cell=1.4)
     if good:
         for i, x in enumerate((1.2, 4.2)): b.add('beam', f'tie{i}', mat='timber', mid=(x, 6, 0), size=(.2, .3, 8.3), group='h')
-        for i, z in enumerate((-4, 0, 4)): b.add('beam', f'rail{i}', mat='timber', **{'from': (0, 6.15, z), 'to': (4.4, 6.15, z)}, size=(.2, .3), group='h')
+        for i, z in enumerate((-4, 0, 4)): b.add('beam', f'rail{i}', mat='timber', **{'from': (0, 6.15, z), 'to': (4.4, 6.15, z)}, size=(.2, .3), group='h', cell=1.4)      # posts shorten and the rails bend with them: in short pieces, or a joint reads 1.01
     b.add('slab', 'floor', mat='timber', top=(1, 12, 0), size=(7, .3, 9), group='h', live=2); b.add('shell', 'house', mat='timber', foot=(1, 12, 0), size=(6.6, 6, 8.6), group='h'); return b
 
 

@@ -255,22 +255,41 @@ What holds a foot, tried on one frame whose feet push too hard:
 A dry seam between two pieces does the same: it slides and goes on pressing. It
 used to count as sheared and was taken away for good.
 
-### Walls side by side
+### Walls side by side, and long blocks that bend
 
-Blocks are stiff, so two walls cast side by side with level joints at different
-heights seem to slide past each other as they shorten: a shear that isn't there.
-The pair is also far too stiff, so its leaning and sway come out too low. Two
-thin walls 184 m high, one of them loaded: the top moves 791 mm with level
-joints, and 420 mm with joints 5 m apart. Draw such walls in level rings, as
-they would be poured. Until this is mended, neither a break nor a zero that
-rests on such a seam is proven, and no leaning in that building.
+A block gets shorter under its load, and it bends. The joints along its sides
+feel that. Before, blocks were stiff and all the give sat in the joints at their
+ends. Two walls side by side then held each other up or tore each other apart,
+depending on where their level joints were drawn.
+
+Two thin walls 184 m high, one of them loaded, how far the top moves:
+
+| Level joints | Blocks stiff | Now |
+|---|---|---|
+| at the same height | 791 mm | 792 mm |
+| 5 m apart | 281 mm | 793 mm |
+
+Such a pair goes over. With stiff blocks and uneven joints it stood.
+
+- In long pieces uneven joints still read a little strict: up to a fifth more
+  push across the seam with pieces of 23 m, 1% with pieces of 5.75 m.
+- A post that shortens now pulls on the rails fixed to its side. Joints like
+  that can read higher than before, and that is real.
+- It takes longer: about 6 times the computing on a street of frames, 9 times on
+  the great arch in small blocks. 62,000 blocks need 2.6 GB of memory.
+- `squeeze` in the summary: the most steps a sum took, and how many sums had not
+  settled. The second number must be 0.
+- Still open: the dam with slightly shaken figures has no answer yet. And 9 of
+  the 382 test cities lose fewer blocks than before, which is not yet proven
+  right. Until then, lock nothing on this version alone.
 
 ## How it decides
 
-1. **Cut.** Pieces become stiff blocks: 6 m for buildings, slabs, walls and
+1. **Cut.** Pieces become blocks: 6 m for buildings, slabs, walls and
    bridges, 8 m for foundations, columns and loose rock. A block may be a
    quarter bigger than that, so a raft up to 10 m wide is one block. Where
-   blocks touch, the real contact patch becomes a spring. This is a coarse form
+   blocks touch, the real contact patch becomes a spring. A block also stretches
+   and bends evenly along each of its three axes. This is a coarse form
    of the [applied element method][aem] used for demolition studies.
 2. **Solve.** All blocks at once, for weight, wind from the west, wind from the
    north, and a crowd on one side only. The wind is asked with the streets full

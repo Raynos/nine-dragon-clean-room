@@ -90,38 +90,91 @@ void drop(void *tp, int nq, const double *q, const unsigned char *alive, int *hi
       for (int e = d->first; e < d->first+d->count; e++) { int j = t->ord[e]; if (!alive[j]) continue; const float *l = t->lo+3*j, *h = t->hi+3*j; if (l[0] <= p[0] && h[0] >= p[0] && l[2] <= p[2] && h[2] >= p[2] && l[1] < p[1] && h[1] > by && h[1] <= p[1]+.6) { by = h[1]; best = j; } } }
     hit[i] = best; top[i] = by; }); }
 
-// ---------------------------------------------------------------- sparse stiffness: six unknowns a body, solved exactly
-typedef struct { int nb; long nj, nz; const int *ja, *jb; long *col; int *row; long *slot; double *val; SparseOpaqueSymbolicFactorization sym; SparseOpaqueFactorization_Double fac; int hassym, hasfac; } Solver;
+// ---------------------------------------------------------------- sparse stiffness: fifteen unknowns a block, solved exactly
+typedef struct { int nb; long nj, nz; const int *ja, *jb; long *col; int *row; long *slot; double *val; SparseOpaqueSymbolicFactorization sym; SparseOpaqueFactorization_Double fac; int hassym, hasfac, *grp, ng; } Solver;
 static int cmpl(const void *a, const void *b) { long x = *(const long*)a, y = *(const long*)b; return x < y ? -1 : x > y; }
+// What touches belongs together, whatever the falling makes of it: the number of its group for every joint.
+static int *groups(int nb, long nj, const int *a, const int *b, int *ng) { int *p = malloc(4*((size_t)nb+1)), *no = malloc(4*((size_t)nb+1)), *g = malloc(4*(nj+1)), n = 0; for (int i = 0; i < nb; i++) { p[i] = i; no[i] = -1; }
+  for (long j = 0; j < nj; j++) if (a[j] >= 0) { int x = a[j], y = b[j]; while (p[x] != x) x = p[x] = p[p[x]]; while (p[y] != y) y = p[y] = p[p[y]]; if (x != y) p[x > y ? x : y] = x > y ? y : x; }
+  for (long j = 0; j < nj; j++) { int x = b[j]; while (p[x] != x) x = p[x] = p[p[x]]; if (no[x] < 0) no[x] = n++; g[j] = no[x]; } free(p); free(no); *ng = n ? n : 1; return g; }
 void *solver_new(int nb, long nj, const int *ja, const int *jb) {             // ja may be -1 (the earth), jb never
   Solver *s = calloc(1, sizeof *s); s->nb = nb; s->nj = nj; int *a = malloc(4*(nj+1)), *b = malloc(4*(nj+1)); memcpy(a, ja, 4*nj); memcpy(b, jb, 4*nj); s->ja = a; s->jb = b;
   long *key = malloc(8*(nj+nb+1)), nk = 0; for (int i = 0; i < nb; i++) key[nk++] = (long)i*nb+i; for (long j = 0; j < nj; j++) if (a[j] >= 0) { int c = a[j] < b[j] ? a[j] : b[j], r = a[j] < b[j] ? b[j] : a[j]; key[nk++] = (long)c*nb+r; }
   qsort(key, nk, 8, cmpl); long m = 0; for (long i = 0; i < nk; i++) if (!i || key[i] != key[i-1]) key[m++] = key[i];
   s->nz = m; s->col = calloc(nb+1, 8); s->row = malloc(4*(m+1)); for (long i = 0; i < m; i++) { s->row[i] = key[i]%nb; s->col[key[i]/nb+1]++; } for (int i = 0; i < nb; i++) s->col[i+1] += s->col[i];
   s->slot = malloc(8*(nj+1)); PAR((nj+4095)/4096, ch) { for (long j = ch*4096; j < nj && j < (long)(ch+1)*4096; j++) { if (a[j] < 0) { s->slot[j] = -1; continue; } int c = a[j] < b[j] ? a[j] : b[j], r = a[j] < b[j] ? b[j] : a[j]; long k = (long)c*nb+r; long *f = bsearch(&k, key, m, 8, cmpl); s->slot[j] = f-key; } });
-  free(key); s->val = malloc(m*36*8+8); return s; }
-void solver_free(void *p) { Solver *s = p; if (!s) return; if (s->hasfac) SparseCleanup(s->fac); if (s->hassym) SparseCleanup(s->sym); free((void*)s->ja); free((void*)s->jb); free(s->col); free(s->row); free(s->slot); free(s->val); free(s); }
-static void bmat(const double *f, const double *r, double B[3][6]) {           // movement along the three joint directions from a body's six unknowns
-  for (int m = 0; m < 3; m++) { const double *e = f+3*m; double x[3]; cross3(r, e, x); for (int k = 0; k < 3; k++) { B[m][k] = e[k]; B[m][3+k] = x[k]; } } }
+  free(key); s->val = malloc(m*15*15*8+8); s->grp = groups(nb, nj, a, b, &s->ng); return s; }
+void solver_free(void *p) { Solver *s = p; if (!s) return; if (s->hasfac) SparseCleanup(s->fac); if (s->hassym) SparseCleanup(s->sym); free((void*)s->ja); free((void*)s->jb); free(s->col); free(s->row); free(s->slot); free(s->val); free(s->grp); free(s); }
+// A block also stretches (3 ways) and bends (2 ways along each of its axes): nine unknowns more, held by the block's own stiffness.
+// v, w: how far and how much a joint at r turns in each. l: the sideways part of a bend, the mean over the whole contact measured from the mean of the block, so its own weight does no work there.
+#define ND 15
+static void side(const double *f, const double *r, const double *wd, const double *R, const double *h, const double *ends, double B[6][ND], double E[6][3], int *end) {   // movement and turning along the joint's three directions from a block's unknowns
+  double x[3], G[3][3]; memset(B, 0, sizeof(double)*6*ND); for (int a = 0; a < 3; a++) { x[a] = R[a]*r[0]+R[3+a]*r[1]+R[6+a]*r[2]; for (int m = 0; m < 3; m++) G[m][a] = R[a]*f[3*m]+R[3+a]*f[3*m+1]+R[6+a]*f[3*m+2]; }
+  for (int m = 0; m < 3; m++) { const double *e = f+3*m; double t[3]; cross3(r, e, t); for (int q = 0; q < 3; q++) { B[m][q] = e[q]; B[m][3+q] = B[3+m][3+q] = 0; B[m][3+q] = t[q]; B[3+m][3+q] = e[q]; } }
+  int n_ = 0; for (int a = 1; a < 3; a++) if (fabs(G[0][a]) > fabs(G[0][n_])) n_ = a; *end = n_;
+  for (int a = 0; a < 3; a++) { double z = a == n_ ? ends[a] : 1, s = (wd[0]*wd[0]*G[1][a]*G[1][a]+wd[1]*wd[1]*G[2][a]*G[2][a])/12, l = -.5*(x[a]*x[a]+s-h[a]*h[a]/3);
+    for (int m = 0; m < 3; m++) B[m][6+3*a] = z*x[a]*G[m][a];
+    for (int i = 1; i < 3; i++) { int g = (a+i)%3, b = 3-a-g; double w = a == (g+1)%3 ? x[a] : -x[a]; for (int m = 0; m < 3; m++) { double q = z*x[a]*x[g]*G[m][a]; if (a == n_) E[m][i] = q; B[m][6+3*a+i] = q+l*G[m][g]; B[3+m][6+3*a+i] = z*w*G[m][b]; } }
+    if (a == n_) for (int m = 0; m < 3; m++) { E[m][0] = B[m][6+3*a]; E[3+m][0] = 0; for (int i = 1; i < 3; i++) E[3+m][i] = B[3+m][6+3*a+i]; } } }
+static inline double inert(const double *h, int q) { int a = q/3, i = q%3; return i ? h[(a+i)%3]*h[(a+i)%3]/3 : 1; }
 static pthread_mutex_t LK[1024];
-int solver_factor(void *p, const double *k, const double *f, const double *ra, const double *rb, const double *diag) {   // k: nj x 6 (three pushes, three turns)
-  Solver *s = p; static int init = 0; if (!init) { for (int i = 0; i < 1024; i++) pthread_mutex_init(LK+i, 0); init = 1; }
-  PAR((s->nz+4095)/4096, ch) { long a = ch*4096, b = a+4096 < s->nz ? a+4096 : s->nz; memset(s->val+a*36, 0, (b-a)*36*8); });
-  for (int i = 0; i < s->nb; i++) for (int d = 0; d < 6; d++) s->val[s->col[i]*36+d*7] = diag[6*i+d];
-  PAR((s->nj+1023)/1024, ch) { for (long j = ch*1024; j < s->nj && j < (long)(ch+1)*1024; j++) { const double *kk = k+6*j; if (kk[0]+kk[1]+kk[2] <= 0) continue; const double *fr = f+9*j; int A = s->ja[j], B = s->jb[j]; double Ba[3][6], Bb[3][6]; bmat(fr, rb+3*j, Bb); if (A >= 0) bmat(fr, ra+3*j, Ba);
-    double aa[36] = {0}, bb[36] = {0}, ab[36] = {0};                           // column-major blocks
-    for (int m = 0; m < 3; m++) for (int x = 0; x < 6; x++) for (int y = 0; y < 6; y++) { bb[y*6+x] += kk[m]*Bb[m][x]*Bb[m][y]; if (A >= 0) { aa[y*6+x] += kk[m]*Ba[m][x]*Ba[m][y]; ab[y*6+x] -= kk[m]*Bb[m][x]*Ba[m][y]; } }
-    for (int m = 0; m < 3; m++) for (int x = 0; x < 3; x++) for (int y = 0; y < 3; y++) { double q = kk[3+m]*fr[3*m+x]*fr[3*m+y]; bb[(3+y)*6+3+x] += q; if (A >= 0) { aa[(3+y)*6+3+x] += q; ab[(3+y)*6+3+x] -= q; } }
-    double *d = s->val+s->col[B]*36; pthread_mutex_lock(LK+(B&1023)); for (int i = 0; i < 36; i++) d[i] += bb[i]; pthread_mutex_unlock(LK+(B&1023));
-    if (A >= 0) { d = s->val+s->col[A]*36; pthread_mutex_lock(LK+(A&1023)); for (int i = 0; i < 36; i++) d[i] += aa[i]; pthread_mutex_unlock(LK+(A&1023));
-      d = s->val+s->slot[j]*36; int h = (int)(s->slot[j]&1023); pthread_mutex_lock(LK+h); if (B > A) for (int i = 0; i < 36; i++) d[i] += ab[i]; else for (int x = 0; x < 6; x++) for (int y = 0; y < 6; y++) d[x*6+y] += ab[y*6+x]; pthread_mutex_unlock(LK+h); } } });
+int solver_factor(void *p, const double *k, const double *f, const double *wd, const double *ra, const double *rb, const double *ve, const double *rot, const double *half, const double *ends, const double *diag) {   // k: nj x 6 (three pushes, three turns)
+  Solver *s = p; if (!s->nb) return 0; static int init = 0; if (!init) { for (int i = 0; i < 1024; i++) pthread_mutex_init(LK+i, 0); init = 1; } const int D2 = ND*ND;
+  PAR((s->nz+1023)/1024, ch) { long a = ch*1024, b = a+1024 < s->nz ? a+1024 : s->nz; memset(s->val+a*D2, 0, (b-a)*D2*8); });
+  for (int i = 0; i < s->nb; i++) { double *d = s->val+s->col[i]*D2; for (int q = 0; q < 6; q++) d[q*(ND+1)] = diag[6*i+q]; for (int q = 0; q < 9; q++) d[(6+q)*(ND+1)] = ve[i]*inert(half+3*i, q); }
+  PAR((s->nj+255)/256, ch) { for (long j = ch*256; j < s->nj && j < (long)(ch+1)*256; j++) { const double *kk = k+6*j; if (kk[0]+kk[1]+kk[2] <= 0) continue; const double *fr = f+9*j; int A = s->ja[j], B = s->jb[j]; double Ba[6][ND], Bb[6][ND], Ex[6][3]; int en; side(fr, rb+3*j, wd+2*j, rot+9L*B, half+3L*B, ends+3L*B, Bb, Ex, &en); if (A >= 0) side(fr, ra+3*j, wd+2*j, rot+9L*A, half+3L*A, ends+3L*A, Ba, Ex, &en);
+    double aa[ND*ND] = {0}, bb[ND*ND] = {0}, ab[ND*ND] = {0};                  // column-major blocks
+    for (int m = 0; m < 6; m++) { if (!kk[m]) continue; for (int y = 0; y < ND; y++) { double q = kk[m]*Bb[m][y]; if (q) for (int x = 0; x < ND; x++) bb[y*ND+x] += q*Bb[m][x]; if (A < 0) continue; q = kk[m]*Ba[m][y]; if (q) for (int x = 0; x < ND; x++) { aa[y*ND+x] += q*Ba[m][x]; ab[y*ND+x] -= q*Bb[m][x]; } } }
+    double *d = s->val+s->col[B]*D2; pthread_mutex_lock(LK+(B&1023)); for (int i = 0; i < D2; i++) d[i] += bb[i]; pthread_mutex_unlock(LK+(B&1023));
+    if (A >= 0) { d = s->val+s->col[A]*D2; pthread_mutex_lock(LK+(A&1023)); for (int i = 0; i < D2; i++) d[i] += aa[i]; pthread_mutex_unlock(LK+(A&1023));
+      d = s->val+s->slot[j]*D2; int h = (int)(s->slot[j]&1023); pthread_mutex_lock(LK+h); if (B > A) for (int i = 0; i < D2; i++) d[i] += ab[i]; else for (int x = 0; x < ND; x++) for (int y = 0; y < ND; y++) d[x*ND+y] += ab[y*ND+x]; pthread_mutex_unlock(LK+h); } } });
   SparseAttributes_t at = {0}; at.kind = SparseSymmetric; at.triangle = SparseLowerTriangle;
-  SparseMatrixStructure st = { .rowCount = s->nb, .columnCount = s->nb, .columnStarts = s->col, .rowIndices = s->row, .attributes = at, .blockSize = 6 };
+  SparseMatrixStructure st = { .rowCount = s->nb, .columnCount = s->nb, .columnStarts = s->col, .rowIndices = s->row, .attributes = at, .blockSize = ND };
   SparseMatrix_Double M = { .structure = st, .data = s->val };
   if (!s->hassym) { SparseSymbolicFactorOptions o = { .control = SparseDefaultControl, .orderMethod = SparseOrderMetis, .order = NULL, .ignoreRowsAndColumns = NULL, .malloc = malloc, .free = free, .reportError = NULL }; s->sym = SparseFactor(SparseFactorizationCholesky, st, o); if (s->sym.status != SparseStatusOK) return -1000 + (int)s->sym.status; s->hassym = 1; }
   if (s->hasfac) SparseRefactor(M, &s->fac); else { s->fac = SparseFactor(s->sym, M); s->hasfac = 1; }
   return s->fac.status == SparseStatusOK ? 0 : (int)s->fac.status - 100; }
-void solver_solve(void *p, double *x, int nrhs) { Solver *s = p; DenseMatrix_Double X = { .rowCount = s->nb*6, .columnCount = nrhs, .columnStride = s->nb*6, .data = x }; SparseSolve(s->fac, X); }
+// b: loads on the blocks (or none), e: how far the two sides of each joint are moved apart beforehand (or none), u: how they move and turn, Q: the pushes. nc loads at once.
+typedef struct { Solver *s; int nc; const double *k, *f, *wd, *ra, *rb, *ve, *rot, *half, *ends; } Soft;
+static void respond(const Soft *z, const double *b, const double *e, double *u, double *Q) { const Solver *s = z->s; const int nc = z->nc; const long n = (long)s->nb*ND; double *X = calloc((size_t)(n*nc), 8);
+  if (b) for (int c = 0; c < nc; c++) for (int i = 0; i < s->nb; i++) memcpy(X+c*n+(long)i*ND, b+6*((long)c*s->nb+i), 48);
+#define SIDES(j) int A = s->ja[j], B = s->jb[j], en; double Ba[6][ND], Bb[6][ND], Ex[6][3]; side(z->f+9*j, z->rb+3*j, z->wd+2*j, z->rot+9L*B, z->half+3L*B, z->ends+3L*B, Bb, Ex, &en); if (A >= 0) side(z->f+9*j, z->ra+3*j, z->wd+2*j, z->rot+9L*A, z->half+3L*A, z->ends+3L*A, Ba, Ex, &en);
+  if (e) PAR(nc, c) { for (long j = 0; j < s->nj; j++) { const double *d = e+6*((long)c*s->nj+j), *k = z->k+6*j; if (!d[0] && !d[1] && !d[2] && !d[3] && !d[4] && !d[5]) continue; SIDES(j) double *x = X+c*n+(long)B*ND, *y = X+c*n+(long)A*ND; for (int m = 0; m < 6; m++) { double q = -k[m]*d[m]; if (!q) continue; for (int i = 0; i < ND; i++) x[i] += q*Bb[m][i]; if (A >= 0) for (int i = 0; i < ND; i++) y[i] -= q*Ba[m][i]; } } });
+  DenseMatrix_Double M = { .rowCount = (int)n, .columnCount = nc, .columnStride = (int)n, .data = X }; SparseSolve(s->fac, M);
+  if (u) for (int c = 0; c < nc; c++) for (int i = 0; i < s->nb; i++) memcpy(u+6*((long)c*s->nb+i), X+c*n+(long)i*ND, 48);
+  PAR((s->nj+255)/256, ch) { for (long j = ch*256; j < s->nj && j < (long)(ch+1)*256; j++) { SIDES(j) for (int c = 0; c < nc; c++) { const double *x = X+c*n+(long)B*ND, *y = X+c*n+(long)A*ND; long at = 6*((long)c*s->nj+j); for (int m = 0; m < 6; m++) { double d = e ? e[at+m] : 0; for (int i = 0; i < ND; i++) d += Bb[m][i]*x[i]; if (A >= 0) for (int i = 0; i < ND; i++) d -= Ba[m][i]*y[i]; Q[at+m] = -z->k[6*j+m]*d; } } } }); free(X); }
+// How far the stretching and bending of the blocks moves the two sides of every joint, from the pushes in all of them.
+// But what the ends of a block do to each other is in the joints there already (each has the give of half a block): that part comes off again. less: only what comes off.
+void block_give(int nc, long nj, int nb, const int *ja, const int *jb, const double *f, const double *wd, const double *ra, const double *rb, const double *ve, const double *rot, const double *half, const double *ends, const double *Q, double *out, int less) {
+  PAR(nc, c) { double *S = calloc((size_t)nb*18, 8), *Z = S+9L*nb, T[6][ND], E[6][3]; int en; const double *q = Q+6*nj*c; double *o = out+6*nj*c; memset(o, 0, (size_t)(6*nj)*8);
+    for (int pass = 0; pass < 2; pass++) { for (long j = 0; j < nj; j++) for (int e = 0; e < 2; e++) { int b = e ? ja[j] : jb[j]; if (b < 0 || (!pass && !q[6*j] && !q[6*j+1] && !q[6*j+2])) continue; side(f+9*j, (e ? ra : rb)+3*j, wd+2*j, rot+9L*b, half+3L*b, ends+3L*b, T, E, &en); double s = e ? -1 : 1, *x = S+9L*b, *z = Z+9L*b+3*en;
+        for (int m = 0; m < 6; m++) { double p = s*q[6*j+m], d = 0; if (!less) for (int i = 0; i < 9; i++) { if (pass) d += T[m][6+i]*x[i]; else x[i] += T[m][6+i]*p; } for (int i = 0; i < 3; i++) if (pass) d -= E[m][i]*z[i]; else z[i] += E[m][i]*p; if (pass) o[6*j+m] += s*d; } }
+      if (!pass) for (int b = 0; b < nb; b++) for (int i = 0; i < 9; i++) { double v = ve[b]*inert(half+3L*b, i); S[9L*b+i] /= v; Z[9L*b+i] /= v; } }
+    free(S); }); }
+// How stiffly the joints at a block's ends hold its stretch and bends, against the block itself: out, nb x 3 x 9. Above 1 more would come off than the joints have, so there they count less.
+void block_ends(long nj, int nb, const int *ja, const int *jb, const double *k, const double *part, const double *f, const double *wd, const double *ra, const double *rb, const double *ve, const double *rot, const double *half, double *out) {
+  const double one[3] = {1, 1, 1}; for (long j = 0; j < nj; j++) for (int e = 0; e < 2; e++) { int b = e ? ja[j] : jb[j], en; if (b < 0) continue; double T[6][ND], E[6][3]; side(f+9*j, (e ? ra : rb)+3*j, wd+2*j, rot+9L*b, half+3L*b, one, T, E, &en); double *o = out+27L*b+9*en, P = fmax(part[2*j+e], 1e-9);
+      for (int m = 0; m < 3; m++) for (int n = 0; n < 3; n++) for (int y = 0; y < 6; y++) o[3*m+n] += k[6*j+y]*E[y][m]*E[y][n]/(P*ve[b]*sqrt(inert(half+3L*b, 3*en+m)*inert(half+3L*b, 3*en+n))); } }
+// The building under its loads. The equations have all of the give of the blocks; what the ends do to each other comes off in steps (conjugate gradients, what touches together, each load by itself).
+// What comes off is never more than OWN times what is there, so every step brings it closer, whatever is drawn. Gives the steps it took; open: how many groups times loads were not there after 'most'.
+int solver_solve(void *S, int nc, const double *k, const double *f, const double *wd, const double *ra, const double *rb, const double *ve, const double *rot, const double *half, const double *ends, const double *b, double *u, double *Q, double tol, int most, int *open) {
+  const Solver *so = S; const long nj = so->nj; const int ng = so->ng, *grp = so->grp; const int nb = so->nb, *ja = so->ja, *jb = so->jb; const int FRESH = 30; long N = 6*nj, A = nc*N, G = (long)nc*ng; double *w = calloc((size_t)(6*A+1), 8), *r = w, *p = w+A, *s = w+2*A, *y = w+3*A, *n = w+4*A, *e = w+5*A, *rr = calloc((size_t)G, 8); unsigned char *off = calloc((size_t)G, 1); int it = 0, left = 0; Soft z = {S, nc, k, f, wd, ra, rb, ve, rot, half, ends}; if (!nb) { *open = 0; free(w); free(rr); free(off); return 0; }
+#define LESS(from, to) block_give(nc, nj, nb, ja, jb, f, wd, ra, rb, ve, rot, half, ends, from, to, 1)
+  for (;; it++) { int first = it%FRESH == 0;
+    if (first) { if (it) LESS(Q, e); respond(&z, b, e, u, Q); LESS(Q, r); for (long i = 0; i < A; i++) r[i] -= e[i]; memset(off, 0, (size_t)G); }
+    respond(&z, 0, r, 0, n);      // how the pushes would change by what is still wrong
+    PAR(nc, c) { unsigned char *o = off+(long)c*ng; double *R = rr+(long)c*ng, *v = calloc((size_t)ng*3, sizeof(double)), *M = v+ng, *H = M+ng;
+      for (long j = 0; j < nj; j++) { int m = grp[j]; for (int a = 0; a < 6; a++) if (k[6*j+a]) { long i = c*N+6*j+a; v[m] -= r[i]*n[i]; M[m] = fmax(M[m], fabs(n[i])); H[m] = fmax(H[m], fabs(Q[i])); } }
+      for (int m = 0; m < ng; m++) { if (M[m] <= tol*H[m]+1e-3) o[m] |= 1; if (!first && !(v[m] > 0)) o[m] |= 2; M[m] = !first && R[m] > 0 ? v[m]/R[m] : 0; R[m] = v[m]; }
+      for (long j = 0; j < nj; j++) { int m = grp[j]; for (int a = 0; a < 6; a++) { long i = c*N+6*j+a; if (o[m] || !k[6*j+a]) p[i] = s[i] = 0; else { p[i] = r[i]+(first ? 0 : M[m]*p[i]); s[i] = -n[i]+(first ? 0 : M[m]*s[i]); } } } free(v); });
+    left = 0; for (long m = 0; m < G; m++) left += !(off[m]&1); int go = 0; for (long m = 0; m < G; m++) go += !off[m];
+    if (it == most || !left) break; if (!go) { it = (it/FRESH+1)*FRESH-1; if (it >= most) break; continue; }
+    LESS(s, y);
+    PAR(nc, c) { unsigned char *o = off+(long)c*ng; double *v = calloc((size_t)ng, sizeof(double)); for (long j = 0; j < nj; j++) for (int a = 0; a < 6; a++) { long i = c*N+6*j+a; y[i] += p[i]; v[grp[j]] += s[i]*y[i]; }
+      for (int m = 0; m < ng; m++) { if (!o[m] && !(v[m] > 0)) o[m] = 2; v[m] = o[m] ? 0 : rr[(long)c*ng+m]/v[m]; }      // 2: waits for the next fresh start
+      for (long j = 0; j < nj; j++) { double L = v[grp[j]]; if (L) for (int a = 0; a < 6; a++) { long i = c*N+6*j+a; r[i] -= L*y[i]; Q[i] -= L*s[i]; } } free(v); }); }
+  if (it) { LESS(Q, e); respond(&z, b, e, u, Q); }
+  *open = left; free(w); free(rr); free(off); return it; }
 double solver_size(void *p) { Solver *s = p; return (double)s->sym.factorSize_Double; }
 
 // forces in every joint, for each load case: push along the joint, two slides, twist, two bends (on the b side)
