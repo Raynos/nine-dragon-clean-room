@@ -1,0 +1,26 @@
+{
+  "about": "Doors with a cut hat on them (row K17). In a street fight they open for him, somebody shuts them after him, and he comes out somewhere useful. Every number is a guess that nobody has played yet. `text` and `who` are ours, until the people who write have been over them.",
+  "guesses": {
+    "sees": [9, "m from which whoever is behind the door opens it a hand wide and waves"],
+    "calls": [6, "m from which they call out to him, once a fight"],
+    "takes": [1.35, "m from the door at which he is pulled in, if he makes for it"],
+    "means": [0.12, "s he must make for it: nobody is pulled in who only runs past"],
+    "steps": [0.4, "s until he is inside and it is shut"],
+    "tea": [0.7, "s after that, until the cup is in his hand"],
+    "rests": [2.2, "s in all that he is inside"],
+    "waits": [2.5, "s more at most, while a foe stands before the way out"],
+    "clear": [2.6, "m round the way out in which no foe may stand"],
+    "heals": [0.2, "of his full health, once a door and a fight"],
+    "fooled": [1.3, "s they go on staring at the wrong door after he is out"],
+    "safe": [0.9, "s after he is out in which nobody begins a blow, or until he strikes"],
+    "again": [8, "s without a fight, and every door is good again"]
+  },
+  "says": [
+    { "on": "call", "who": "Somebody behind the door", "text": "Here! In here!" },
+    { "on": "call", "who": "Somebody behind the door", "text": "Hat! This door!" },
+    { "on": "tea", "who": "Barber", "of": "barber", "text": "Drink. The back door sticks, so kick it." },
+    { "on": "tea", "who": "Somebody", "text": "Drink it. It's only hot water." },
+    { "on": "tea", "who": "Somebody", "text": "They never saw you. Neither did I." },
+    { "on": "spent", "who": "Somebody behind the door", "text": "Not twice! They're looking at it!" }
+  ]
+}
