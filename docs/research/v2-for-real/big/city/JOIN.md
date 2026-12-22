@@ -1501,8 +1501,6 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What is weak | Found by |
 |---|---|---|
-| cross E.1 | 88% of its strength used | skeleton's storm, 7cd7c9ff |
-| the Drum | 85% used, New Tower on it | skeleton's storm, 8af15939 |
 | gauge E-102 | 84% in its span, 89% in its landing, | bridges |
 | | 82% in the bracket on the Gauge | |
 | the great arch | falls at just over 1.5 times all loads | bridges, d6a7da11 |
@@ -1549,15 +1547,9 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | W2.2, W3.1 | |
 | | east 104 to 375%, use in the first round: | |
 | | E1.7, E1.8, E2.8, E2.9, E3.9 | |
-| the Gauge with | gauge.12.1.tie 99%; inside walls of | skeleton, 36bdca09 |
-| both high | gauge.0.1 95%; gauge.1.0.street.room 94%; | |
-| bridges and the | gauge.out4.11.13.gallery and 12.23.end0 to | |
-| great arch | end2 91%. Storm in big blocks, not in small | |
 | the Red Door | passes the strict test: 0 of 2,734, five | under, 639264f0 |
 | block, both | times shaken, 81% at most, big blocks | |
 | neighbours | | |
-| the start block | 85% used | skeleton, 70436653 |
-| the west gate | 82% used | skeleton, 70436653 |
 | Foundry deck, | 87% in the feet of two beams under it | stairs, af1bf42e |
 | new link 9 | with the link, 82% without; 0 of 985 fell | |
 | wall stairs, | rock round the bars at 85%, the bars 64% | stairs, 0ee8b627, |
@@ -1588,6 +1580,53 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | hung streets | their beams go 3.8 m into the rock now, | under, 5604e013 |
 | | the pads hold by bolts alone: only Temple | |
 | | Street's have had a storm like that | |
+| **Skeleton** | one storm each, whole parts, big blocks, | skeleton, |
+| | not shaken with other weights. None of | c421baa1 |
+| | these has small blocks or double load for | |
+| | the Gauge, the Drum and the main tower | |
+| main tower | 93%. 0 of 12,820 fell. top.b1.head1 on | skeleton, |
+| with village, | b1.p1.1 93%; top.b4.head2 89%; top.b3.f1.0 | c421baa1 |
+| railway, cross | 88%; top.b3.head3 84% | |
+| streets | | |
+| joints that | lantern E-150.arch on its .fill0 200% and | skeleton, |
+| gave there | .fill10 134%, all of it; cross E.1.seat1 | c421baa1 |
+| | 114% and cross W.1.seat1 107%, 1 of 2 pins | |
+| | each. Nothing fell | |
+| the Gauge with | 99% on gauge.12.1.tie. 0 of 10,614 fell. | skeleton, |
+| great arch and | gauge.0.1 on its fins 95%; | 36bdca09 |
+| both high | gauge.1.0.street.room 94%; | |
+| bridges | gauge.12.23.end0 to end2 and | |
+| | out4.11.13.gallery 91%; gauge.0.13.low0 | |
+| | 87% | |
+| the Drum with | 82%, drum S-80 with its hall. 0 of 6,439 | skeleton, |
+| its roads | fell | c421baa1 |
+| the Drum | 85% used, New Tower on it, an older run | skeleton, |
+| | | 8af15939 |
+| the west tower | 91%. 0 of 2,924 fell, an older run | skeleton |
+| the west gate | 82% used, an older run | skeleton, |
+| | | 70436653 |
+| start hall, | 85%. 0 of 4,047 fell | skeleton, |
+| square, storm | | c421baa1 |
+| doors | | |
+| supper hall | 78%. 0 of 1,017 fell | skeleton, |
+| and landings | | c421baa1 |
+| single parts | land.road SW.2 91%; spur bridge 72.seat0 | skeleton, |
+| | and lantern.4.8 88%; shops of prow.5 to | c421baa1 |
+| | prow.9 81 to 85%; terminus.way0.roof and | |
+| | way1.roof 82%; lantern W-110.seat1 81% | |
+| old city, | well.st2.23.arm6 fell; well.1.14.street on | the air helper, |
+| blocks of 3 m | well.1.14.lip 424%, didn't fall. Not run | 910b377b |
+| | on today's drawing | |
+| concrete that | prow.2.bz0.5 on prow.2.0.6 217% in the | skeleton, |
+| would crack | storm; prow.stair.land6.beam on prow.9.5.0 | c421baa1 |
+| | 120%; rise.*.st_l3 on their fins 88 to | |
+| | 105%. No fall in the tester | |
+| rock at the | dam.23.3 and dam.2.4 ask 1.4 MPa, dam.2.3 | skeleton, a hand |
+| dam | and dam.23.2 0.9; allowed 0.5. Without the | sum |
+| | lake | |
+| main tower's | safe 1.6 to 2.1 times; not proved on the | skeleton, a hand |
+| rafts by the | west side | sum |
+| shaft | | |
 | **Upper half** | one storm, big blocks, on drawings near | upper, a list of |
 | | 9e81a72a that were never committed as such | 22 December |
 | u.carphall.0 | 97% with its eave, sheared | upper |
@@ -1622,6 +1661,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What fails | Found by |
 |---|---|---|
+| the station's | falls in finer blocks: station.upper.beam0 | the air helper, |
+| upper storey | 129%, station.upper.e 121%. In big blocks | skeleton |
+| | 0 of 1,325 fell, 82%. A mend is being | |
+| | tried | |
 | u.watermain, | 63 of 400 fell in its group, 50 of them | upper |
 | stair landings | here; props since, not tested since | |
 | u.roofwalk2, | 11 of 5,575 fell, with the cliff house | upper |
