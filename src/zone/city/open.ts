@@ -7,7 +7,7 @@ import { Day } from '../../../pages/city/day';
 import { cityWalls } from '../../../pages/city/look';
 import { OneGame } from '../../../pages/one/game';
 import type { Scenery, Screen } from '../../../pages/one/stage';
-import type { Host, OneLight, PlaceParts } from '../../../pages/one/types';
+import type { Game, Host, OneLight, PlaceParts } from '../../../pages/one/types';
 import { Seen } from '../../far/seen';
 import { builtCity, fetchCity, waterOf } from '../../page/city-file';
 import { waterSheet } from '../../page/water';
@@ -44,12 +44,14 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
   const floors = waysOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); undress(file); says('Building the city'); await rest();
   const built = builtCity(file, places); took('pieces'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
-  const day = new Day(file.light), seen = file.seen ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
+  const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
+  // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
+  if (clock > 8 && clock < 16) day.now = 'noon';
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
   let game: OneGame | null = null;
   // (its things glow as the hour has it, like the city's own windows)
-  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock: 18.64, wear: host.screen.wear, phone: host.told.phone, hides: (c, yes) => ground.hides(c, yes), solid: (boxes) => { const body = ground.phys.addStatic(boxes); return { remove: () => ground.phys.world.removeRigidBody(body) }; } }, closed(CARDS)), edge = new Edge(CARDS, nearest);
+  const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), clock, wear: host.screen.wear, phone: host.told.phone, hides: (c, yes) => ground.hides(c, yes), solid: (boxes) => { const body = ground.phys.addStatic(boxes); return { remove: () => ground.phys.world.removeRigidBody(body) }; }, game: () => game as Game | null }, closed(CARDS)), edge = new Edge(CARDS, nearest);
   await dress.round(MARKS[at].at); took('dress');
   const view: Scenery = {
     scene, light, ready: true, makes: () => Promise.resolve(), anew: () => { day.set(day.now); },
@@ -59,6 +61,6 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks: MARKS, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await ground.round(MARKS[at].at); took('round');
   game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), tick: (h) => { const back = edge.tick(h, M.tick); if (back) game?.put(back); return ground.tick(h); } }, host.drift, host.input, host.told, at); took('hero');
-  cityIs(ground); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
+  cityIs(ground, (p) => dress.zoneAt(p)); Object.assign(window, { __city: { ground, day, built, dress, took: TOOK } });
   return game;
 }

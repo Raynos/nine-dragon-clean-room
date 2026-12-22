@@ -21,14 +21,17 @@ import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import { grilleFrame, shutter } from '../../look/kit/wreck';
 import { Shape } from '../../look/parts/shape';
 import { CARDS, FAR, NEAR, away, looksOf, type Card, type Looks, type Way } from './district';
+import type { Ground } from '../grounds';
 import { gateSolid } from './edge';
+import type { Extra, Game } from '../../../pages/one/types';
 
-interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[] }
-export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void } }
+interface In { card: Card; looks: Looks; group: THREE.Group; body: { remove(): void } | null; /** what is this district's alone, and goes with it */ own: { dispose(): void }[]; /** what moves by itself, to where it is after so many seconds */ moves: ((s: number) => void)[]; /** its people, once there is a game */ lives?: Extra | 'comes' }
+export interface City { renderer: THREE.WebGPURenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; /** what stands in the light's way in the whole city */ stands: readonly Turned[]; /** the hour, 0 to 24 */ clock: number; wear: Wear; phone: boolean; /** these boxes of the city are drawn, or not */ hides(card: Card, yes: boolean): void; /** solid things, and the way to take them out again */ solid(boxes: Solid[]): { remove(): void }; /** none while the city opens */ game(): Game | null }
 
-/** The closed gates of the open part's border, as a look: a steel shutter in its frame across each way */
+/** The closed gates of the open part's border, as a look: a steel shutter in its frame across each way. It has one side only, turned to those
+ *  who may not go out */
 const gatesOf = (ways: readonly Way[]): Looks => ({
-  look: { shapes: {}, movers: ways.map(({ at, facing, wide, high }, i) => { const shape = new Shape(); shutter(shape, { seed: i + 1, wide, high }); grilleFrame(shape, { seed: i + 1, wide, high }); return { shape, at: (_: number, m: THREE.Matrix4) => { m.makeRotationY(facing).setPosition(at.x, at.y, at.z); } }; }) },
+  look: { shapes: {}, movers: ways.map(({ at, facing, wide, high }, i) => { const shape = new Shape(); shutter(shape, { seed: i + 1, wide, high }); grilleFrame(shape, { seed: i + 1, wide, high }); return { shape, at: (_: number, m: THREE.Matrix4) => { m.makeRotationY(facing + Math.PI).setPosition(at.x, at.y, at.z); } }; }) },
   solids: ways.map(({ at, facing, wide, high }) => ({ x: at.x, y: at.y + high / 2, z: at.z, hx: wide / 2, hy: high / 2, hz: 0.1, yaw: facing })), lamps: [], ground: { solids: ways.map(gateSolid) },
 });
 const GATES = 'gates', gatesCard = (ways: readonly Way[]): Card => { const of = (f: (...n: number[]) => number, k: 'x' | 'y' | 'z'): number => f(...ways.map((w) => w.at[k])); return { id: GATES, number: 0, name: '', spots: {}, box: { min: { x: of(Math.min, 'x'), y: of(Math.min, 'y'), z: of(Math.min, 'z') }, max: { x: of(Math.max, 'x'), y: of(Math.max, 'y'), z: of(Math.max, 'z') } } }; };
@@ -57,10 +60,16 @@ export class Dress {
     this.seconds += dt;
     for (const card of this.cards) {
       const is = this.all.get(card.id), d = away(eye, card.box);
-      if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); } }
+      if (!is && d < NEAR && !this.busy) void this.comes(card); else if (is && typeof is !== 'string') { if (d > FAR) this.goes(is); else { if (!is.lives && is.looks.begin && this.city.game()) void this.begins(is); for (const to of is.moves) to(this.seconds); is.looks.draw?.(dt, eye); } }
     }
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); this.holds.updateMatrixWorld();
   }
+  /** The ground of the district he is in, the smallest box if there are several. At an edge he stays in the one he was in for 3 m */
+  zoneAt(p: Vec): Ground | null {
+    const size = ({ box: { min, max } }: Card): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z), on = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.looks.zone && away(p, q.card.box) <= (q.card.id === this.zone ? 3 : 0)).sort((a, b) => size(a.card) - size(b.card))[0];
+    this.zone = on?.card.id ?? null; return on?.looks.zone ?? null;
+  }
+  private zone: string | null = null;
   /** those near a spot, all in, before he is put there */
   async round(at: Vec): Promise<void> { for (const c of this.cards) if (!this.all.has(c.id) && away(at, c.box) < NEAR) await this.comes(c, false); }
 
@@ -72,7 +81,13 @@ export class Dress {
       this.city.scene.add(group); this.all.set(card.id, { card, looks, group, body, own, moves }); this.city.hides(card, true); this.relit(); this.took[card.id] = Math.round(performance.now() - t);
     } catch (e) { console.warn(`the city goes on without the look of ${card.id}:`, e); this.all.set(card.id, 'broken'); } finally { this.busy = false; }
   }
-  private goes({ card, looks, group, body, own }: In): void {
+  /** (he may be gone again before they are made) */
+  private async begins(q: In): Promise<void> {
+    q.lives = 'comes'; const game = this.city.game()!;
+    try { const lives = await q.looks.begin!(game); if (this.all.get(q.card.id) !== q) { lives.stop(); return; } q.lives = lives; game.extras.add(lives); } catch (e) { console.error(`district ${q.card.id}: its people`, e); }
+  }
+  private goes({ card, looks, group, body, own, lives }: In): void {
+    if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); }
     looks.end?.(); this.city.hides(card, false); this.city.scene.remove(group); group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const o of own) o.dispose(); body?.remove(); this.all.delete(card.id); this.relit();
   }
   private relit(): void {

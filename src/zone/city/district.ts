@@ -6,8 +6,9 @@
 // Everything is in the city's own metres (the start square's floor is y 250), or about `at` if the parts have a zero of their own.
 // The city keeps the ground: what he walks on and bumps into is the city's, and what a district adds to it is in `ground`.
 import type * as THREE from 'three/webgpu';
-import type { Mark, PlaceParts } from '../../../pages/one/types';
+import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
 /** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
@@ -30,6 +31,11 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** solid things of its own, such as stalls */ ground?: Pick<PlaceParts['ground'], 'solids'>;
   /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
+  /** Its camps, jobs, rares, finds and spots, in the city's metres, with the same `id` as where it is a free place of its own: then it is
+   *  the same place in his save. It plays while he is in the district's box (Open.enters) */
+  zone?: Ground;
+  /** Its people, and whatever else lives: made when he comes near, stopped when he goes. In the city's metres, `at` doesn't move them */
+  begin?(game: Game): Extra | Promise<Extra>;
   /** He went away, or left the city: frees what `load` made, above all the pictures painted for it. Then `load` is asked again when he comes
    *  back. Without `end` it is loaded once and kept, pictures and all */ end?(): void;
 }
