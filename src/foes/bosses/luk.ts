@@ -55,8 +55,9 @@ export function dip(u: number): number {
 /** half a stack (m): shoulder high, so that a blow at somebody behind it goes into the rice */
 export const STACK = { hx: 0.55, hy: 0.69, hz: 0.38 } as const;
 export interface Stack { readonly at: Vec; readonly yaw: number; /** it stands */ up: boolean; /** which way it went over (unit) */ dx: number; dz: number }
-/** Two rows with a lane between them, and room behind each (m: across, and along the yard). Where the player comes in, before him, none stands in the way */
-export const SPOTS = [[-2.6, -4], [-2.6, 0], [-2.6, 4], [2.6, -4], [2.6, 4], [0.3, -5.1]] as const;
+/** Two rows along the yard's edges, and free floor between them (m: across, and along the yard): further in they stood behind his back so often that the lens was
+ *  pressed past him. Where the player comes in, before him, none stands in the way */
+export const SPOTS = [[-3.9, -4], [-3.9, 0], [-3.9, 4], [3.9, -4], [3.9, 4], [0.3, -5.4]] as const;
 export class Rice {
   readonly stacks: readonly Stack[]; private readonly bodies: (RAPIER.RigidBody | null)[]; private readonly ears: ((s: Stack) => void)[] = [];
   /** `middle`: of the yard, on its floor; `yaw`: which way its long side runs */

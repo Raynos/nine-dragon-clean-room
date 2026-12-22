@@ -9,6 +9,7 @@ import { LukView } from '../../foes/bosses/luk-view';
 import type { Foe } from '../../foes/foe';
 import { partsOf, type Parts } from '../../yard/parts';
 import type { Mark } from '../../../pages/one/types';
+import { headed } from '../../one/standing';
 import { floorRound } from '../floor';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
@@ -37,7 +38,7 @@ class Yard {
     const beaten = (id: string): boolean => o.visit.won.camps.includes(id), rice = this.rice = new Rice(fight.phys, at, facing - Math.PI / 2);
     const { foe, luk } = lukIn(fight, this.level = Math.min(LEVELS[1], Math.max(LEVELS[0], o.haul.level + 1)), { ...at }, facing, { rice, tries: this.tries, ...(beaten(CREWS.rope) ? { rope: 1 } : {}), half: beaten(CREWS.water), on: (e) => { if (e.type === 'can') this.view?.cut(e.side); if (e.type === 'beaten') this.beaten(); } }, { nav });
     this.foe = foe; this.luk = luk; this.fights = false; this.away = 0; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
-    const view = this.view = new LukView(foe, luk, this.parts); game.wears(foe, view); game.light.edge?.on(view.group);
+    const view = this.view = new LukView(foe, luk, this.parts); void headed(view.body.body, ID); game.wears(foe, view); game.light.edge?.on(view.group);
     void RiceView.of(rice).then((v) => { if (this.over || this.rice !== rice) { v.end(); return; } this.sacks = v; game.scene.add(v.mesh); }).catch((e: unknown) => { console.warn('no rice in the yard:', e); });
     this.offers();
   }
