@@ -294,10 +294,10 @@ LW=1.7; SPINE=.3; ENDW=.3
 def plan(up,w,lw=LW,even=False):
     """how a stair of its own climbs: flights, risers in each, tread, whole length"""
     n=max(2,math.ceil(up/3.1)); n+=n%2 if even else 0; h=up/n; m=risers(h); t=min(.28,h/m/math.tan(math.radians(30.2))); return n,m,t,2*lw+(m-1)*t
-def climb(id,x,z,yaw,y0,y1,w=1.5,on='rock',skin='stone',dist=5,lit=True,pad=(.4,.4),even=False,full=False,thick=0.):
-    """a stair house without a roof: two rows of flights on both sides of a wall, a landing at every turn, a wall across each end that carries the landings. (x,z): the middle of the outer edge of its first end; u runs along the flights, d across. Its lowest landing is .l0, its highest .l<n>. pad: how far the foundation reaches out on both long sides. even: it has to end over the place where it begins. full: both end walls go up to the top. thick: walls thicker than usual, for a stair over 12 m high"""
+def climb(id,x,z,yaw,y0,y1,w=1.5,on='rock',skin='stone',dist=5,lit=True,pad=(.4,.4),even=False,full=False,thick=0.,heavy=0.):
+    """a stair house without a roof: two rows of flights on both sides of a wall, a landing at every turn, a wall across each end that carries the landings. (x,z): the middle of the outer edge of its first end; u runs along the flights, d across. Its lowest landing is .l0, its highest .l<n>. pad: how far the foundation reaches out on both long sides. even: it has to end over the place where it begins. full: both end walls go up to the top. thick: walls thicker than usual, for a stair over 12 m high. heavy: how much deeper the foot is, as a weight against tipping"""
     SPINE_,ENDW_=thick or SPINE,thick or ENDW; N0=len(P); a=math.radians(yaw); f=Fr(x,z,yaw,(math.sin(a),math.cos(a))); n,m,t,L=plan(y1-y0,w,even=even); h=(y1-y0)/n; g=f'way.{id}'; kw=dict(g=g,dist=dist); sk=SKIN[skin]; D=w+SPINE_/2; wall=sk.get('fin',OLD); low=y0-.45
-    if on=='rock': gmin=min(float(ground(*f.at(u,d))) for u in np.linspace(-.7,L+.7,8) for d in np.linspace(-D-.3,D+.3,5)); fb=min(low-1.,gmin-.5); f.box('foundation',f'{g}.foot',(-ENDW_-.4,L+ENDW_+.4),(-D-pad[0],D+pad[1]),(fb,low),on='rock',**kw); foot=[f'{g}.foot']
+    if on=='rock': gmin=min(float(ground(*f.at(u,d))) for u in np.linspace(-.7,L+.7,8) for d in np.linspace(-D-.3,D+.3,5)); fb=min(low-1.,gmin-.5)-heavy; f.box('foundation',f'{g}.foot',(-ENDW_-.4,L+ENDW_+.4),(-D-pad[0],D+pad[1]),(fb,low),on='rock',**kw); foot=[f'{g}.foot']
     else: low=y0; foot=list(on)                               # on a roof or a wide street: the walls stand on it
     top_end=n%2                                           # the end where the highest landing lies
     for e in (0,1): u=(-ENDW_,0.) if e==0 else (L,L+ENDW_); f.box('wall',f'{g}.end{e}',u,(-D,D),(low,y1 if e==top_end else y1-.1 if full else y1-h),on=foot,col=wall,**kw)
@@ -358,7 +358,7 @@ def porters():
     """the station's porters' stair: from the back door of its hall straight up to the back door of the platform, along the east side of the house. It is 28 m high and stands by itself, on its own foot beside the house's: tied to the house it would hang on it, for the house is stiffer"""
     a,b='station.hall.e','station.upper.e'
     if a not in IX or b not in IX: return False
-    q=P[IX[a]]; y0,y1=(P[IX[i]]['c'][1]-P[IX[i]]['size'][1]/2 for i in (a,b)); x=q['c'][0]+q['size'][0]/2; o=.44; D=1.5+.25; z=q['c'][2]; n,L=climb('porters',x+o+D,z-LW/2,-90,y0,y1,1.5,'rock','stone',3,pad=(3.2,-.02),even=True,full=True,thick=.5)
+    q=P[IX[a]]; y0,y1=(P[IX[i]]['c'][1]-P[IX[i]]['size'][1]/2 for i in (a,b)); x=q['c'][0]+q['size'][0]/2; o=.44; D=1.5+.25; z=q['c'][2]; n,L=climb('porters',x+o+D,z-LW/2,-90,y0,y1,1.5,'rock','stone',3,pad=(3.2,-.02),even=True,full=True,thick=.5,heavy=2.)
     f=Fr(x+o/2+.02,z,-90.,(-1.,0.)); f.box('slab','way.porters.sill',(-LW/2,LW/2),(-o/2+.02,o/2-.02),(y1-.2,y1),on=[f'way.porters.l{n}'],clear=['station.platform','station.upper.e'],mat=2,col=PAVE,g='way.porters',dist=3); WALK.append((x+o/2,y1,z,LW/2,o/2,-90.,3,'way.porters.sill')); f.dress((-LW/2,LW/2),(o/2-.12,o/2+.04),(y1,y1+.01),3,(.2,.2,.19),dist=3)      # the landing reaches to 4 cm from the platform, and a sheet of steel covers the joint
     [gate(x+o/2,z,(1.,0.),LW,y) for y in (y0,y1)]; DONE.append(('porters','stair',round(y1-y0,1))); return True
 def rect_gap(q,p): a=math.radians(q['yaw']); x,z=p[0]-q['c'][0],p[1]-q['c'][2]; u,v=abs(x*math.cos(a)-z*math.sin(a))-q['size'][0]/2,abs(x*math.sin(a)+z*math.cos(a))-q['size'][2]/2; return math.hypot(max(u,0),max(v,0)),max(u,v)
@@ -396,6 +396,8 @@ STAIRS_=[]                                                # (height one starts f
 try: from linkpairs import STAIRS as STAIRS_
 except ImportError: pass
 PAIRS=[]                                                  # streets to be joined, by name: found on foot by the walker, laid here where there is room
+try: from linkpairs import WIDTH,LOOSE
+except ImportError: WIDTH,LOOSE={},()
 try: from linkpairs import PAIRS
 except ImportError: pass
 OPEN={'d.legs.way':'rise.Egorge0.0.0.st_l4f'}              # a deck of another builder that comes up to a landing of ours, and the rails that stand in its way. They stay when the deck is not in the build
@@ -465,9 +467,10 @@ def build():
             if b not in IX: MISSING.append((y0,b))
             elif not (stair(S,y0,b,1.5,near=at) or stair(S,y0,b,1.2,near=at)): NOROOM.append((y0,b))
         for a,b in todo:
-            r=find(S,a,b)
+            r=find(S,a,b,widths=WIDTH.get((a,b)))
             if r is None: NOROOM.append((a,b)); continue
             n+=1; i=zlib.crc32(f'{a}|{b}'.encode()); bridge(f'{i%0xffffff:x}',r[0],r[1],r[2],sort=sort_of(a,b,math.dist(r[0],r[1]),i,r[2]),on=(a,b)); S.take([p for p in P[-60:] if p['g']==f'way.{i%0xffffff:x}'])
+            if (a,b) in LOOSE: P[IX[f'way.{i%0xffffff:x}.f']].pop('pin',None)
     studio(); porters(); landings()
     for a,r_ in OPEN.items(): opening(a,r_)
     cliffways()
