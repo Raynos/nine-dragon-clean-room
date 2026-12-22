@@ -153,6 +153,15 @@ A raw Epic export is 302,416 triangles and 64.5 MB, of which teeth and gums are
 - **F8. Ren Tao's robes.** Layers, wraps, sash, scarf, hat. Needs: F5. Done: ten
   seconds of fighting with no cloth through skin. **Yes.**
 
+**The face sheets (L15).** Front, three-quarter and side of Ren Tao, Zhen and the
+Rail King are in `docs/mockups/both-hands/cast/sheets/`, painted by Codex from the
+approved pictures. `python tools/faces/agree.py` holds the three views of each
+to one head: all twelve heights agree within 3% (the worst is 2.2%). Three fresh
+judges matched every sheet to its approved picture out of twelve, 9 of 9, and
+gave the likeness 8, 8 and 9 out of 10. They find Ren Tao's cheekbones sharper
+and Zhen's lower face longer than in the approved pictures. The Rail King has
+no approved close-up, so his sheet leads.
+
 Then Zhen and the Rail King (L18, L19).
 
 ## 6. Look first: what a pass is
