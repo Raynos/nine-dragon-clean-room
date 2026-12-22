@@ -1,0 +1,11 @@
+{
+  "id": "m12/one-ward",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M12, 8. The old board",
+  "hears": "near",
+  "steps": [
+    { "id": "wrong", "who": "wen", "text": "Shing had me do it wrong once. One ward, off this board.", "tone": "ashamed" },
+    { "id": "show", "who": "tao", "text": "Show me.", "tone": "at once" }
+  ],
+  "skip": "Light the lamps."
+}

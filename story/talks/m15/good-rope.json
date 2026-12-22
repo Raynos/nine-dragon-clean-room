@@ -1,0 +1,16 @@
+{
+  "id": "m15/good-rope",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M15, 2. The path",
+  "hears": "near",
+  "steps": [
+    { "note": "They are side by side in their harnesses, on her own rope, breathing hard." },
+    { "id": "fifty", "who": "sze", "text": "Fifty years I've made this. I've never hung on it.", "tone": "out of breath, surprised" },
+    { "id": "how", "who": "tao", "text": "How is it?", "tone": "the same" },
+    { "note": "She gives this some thought." },
+    { "id": "good", "who": "sze", "text": "It's good rope.", "tone": "satisfied" },
+    { "note": "They both look up. There is nobody on the path. High above them, a saw starts." },
+    { "id": "go", "who": "sze", "text": "He was told to cut if it emptied. Go. Under the houses. Go!", "tone": "an order" }
+  ],
+  "skip": "The path is empty, so he's cutting. Go under the houses. Stop the saw."
+}

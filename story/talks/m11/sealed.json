@@ -1,0 +1,12 @@
+{
+  "id": "m11/sealed",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M11, 2. The pump pit",
+  "hears": "near",
+  "steps": [
+    { "id": "wait", "who": "m11-sergeant", "text": "The drains are sealed. We wait here till they open the gate.", "tone": "holding on to his order" },
+    { "id": "pumps", "who": "tao", "text": "They came back for the pumps.", "tone": "flat" },
+    { "note": "The sergeant's hand shakes. He gives the order anyway." }
+  ],
+  "skip": "Open the hatch they're sitting on."
+}

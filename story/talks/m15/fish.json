@@ -1,0 +1,14 @@
+{
+  "id": "m15/fish",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M15, 5. The best part",
+  "hears": "near",
+  "steps": [
+    { "id": "eat", "who": "fong", "text": "Eat while it's hot. It's all paid for.", "tone": "pleasant, a host" },
+    { "id": "already", "who": "yun", "text": "Already?", "tone": "puzzled" },
+    { "id": "celebrating", "who": "fong", "text": "Two districts. We're celebrating.", "tone": "warm" },
+    { "id": "cheek", "who": "fong", "text": "Somebody have the cheek. It's the best part.", "tone": "generous" },
+    { "note": "Yun lifts it out with her chopsticks. She doesn't look at Fei. She puts it in Fei's bowl. Fei can't stop looking at it." }
+  ],
+  "skip": "Mrs Fong has sold you. Put the chopsticks down when you're ready."
+}

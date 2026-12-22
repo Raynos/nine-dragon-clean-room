@@ -1,0 +1,23 @@
+{
+  "id": "m17/stamp",
+  "kind": "turn",
+  "from": "missions/m16-m20.md, M17, G. The stamp",
+  "hears": "near",
+  "steps": [
+    { "id": "thieves", "who": "mok", "text": "These are the thieves from the company's shaft.", "tone": "formal" },
+    { "id": "live", "who": "m17-cook", "text": "We live down there. The first nine thousand of us.", "tone": "dignified" },
+    { "id": "food", "who": "mok", "text": "I sign for food for that tower. Every month.", "tone": "slowly, adding it up" },
+    { "id": "fetch", "who": "mok", "text": "In ten months, not one person has come to fetch it.", "tone": "the same" },
+    { "id": "done", "who": "mok", "text": "I asked why. It came back stamped: done.", "tone": "hearing it" },
+    { "note": "The cook unties a tag from her apron string. It has last month's date on it, and a stamp. He holds it a long way from his eyes, and then close." },
+    { "id": "yip", "who": "mok", "text": "That's Captain Yip's stamp. I gave it to her.", "tone": "shaken" },
+    { "id": "mondays", "who": "m17-cook", "text": "She does the rice on Mondays.", "tone": "matter of fact" },
+    { "note": "He bows to the cook, lower than he has bowed to anybody." },
+    { "id": "apology", "who": "mok", "text": "I owe you an apology.", "tone": "plain" },
+    { "note": "He unties the key. He lifts one finger, and all round the gardens the guard lamps go out for a second, and come back." },
+    { "id": "open", "who": "mok", "text": "Ho. Open every door we have. Bring my people off the tower.", "tone": "an order" },
+    { "id": "behind", "who": "tao", "text": "You think she cut him from behind.", "tone": "low" },
+    { "id": "ask", "who": "mok", "text": "I wasn't there. Ask her.", "tone": "honest" }
+  ],
+  "skip": "Tonight. The New Tower, before nine."
+}

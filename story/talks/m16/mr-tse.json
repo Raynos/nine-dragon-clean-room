@@ -1,0 +1,17 @@
+{
+  "id": "m16/mr-tse",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M16, E. Mr Tse",
+  "hears": "near",
+  "steps": [
+    { "note": "He doesn't get up. The film has no sound." },
+    { "id": "sun", "who": "mr-tse", "text": "That's my daughter's sun. She felt the cold.", "tone": "mild, far away" },
+    { "id": "fifth", "who": "mr-tse", "text": "It took six years to build. She moved in the fifth.", "tone": "the same" },
+    { "id": "off", "who": "tao", "text": "Switch it off. Everything. For one night.", "tone": "asking" },
+    { "id": "minute", "who": "mr-tse", "text": "We used to. One minute a year, for the test.", "tone": "remembering, faintly pleased" },
+    { "note": "On the sky, Shing stands up at the head of the table with his glass raised. For four seconds nothing comes. Then he says something else, and the whole table falls about." },
+    { "id": "winter", "who": "mr-tse", "text": "The winter before last. He'd come to ask us for a room.", "tone": "watching it" },
+    { "id": "standing", "who": "mr-tse", "text": "He got as far as standing up.", "tone": "simply" }
+  ],
+  "skip": "He said no. Be on the ridge by nine."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "m11/rope",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M11, 4. The drop",
+  "hears": "near",
+  "steps": [
+    { "id": "head", "who": "yun", "text": "Mind your head! She's all right. She's had her eyes shut since the top.", "tone": "loud, glad to see him" },
+    { "id": "down", "who": "fei", "text": "Are we down?", "tone": "eyes shut" },
+    { "id": "up", "who": "yun", "text": "Nearly. Tao, up's no good. Ten minutes each, that's a day and a half.", "tone": "quick, a sum" },
+    { "note": "Tao drops a burning rag. It falls, slows, and comes back up past his face." },
+    { "id": "then", "who": "tao", "text": "Then down.", "tone": "decided" },
+    { "note": "Behind them, writing." },
+    { "id": "two-hundred", "who": "mrs-au", "text": "That's two hundred.", "tone": "pleased with the number" }
+  ],
+  "skip": "Tie a rope at each of the four rings, all the way down."
+}

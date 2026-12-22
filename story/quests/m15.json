@@ -1,0 +1,13 @@
+{
+  "id": "m15", "kind": "main", "name": "Supper", "level": 15, "place": "start-square",
+  "opens": { "done": "m14" },
+  "steps": [
+    { "id": "ropes", "text": "Ask the rope village. Then supper with Mrs Fong", "goal": { "do": "go", "at": "plank-path" }, "from": "1. The square" },
+    { "id": "sze", "text": "If you pass her, the company cuts the village loose. Beat Old Sze", "goal": { "do": "beat", "foes": "old-sze" }, "from": "2. The path" },
+    { "id": "saw", "text": "The path is empty, so he's cutting. Go under the houses. Stop the saw", "goal": { "do": "press", "at": "rope-anchor", "ask": { "button": "interact", "how": "wind" } }, "from": "2. The path" },
+    { "id": "supper", "text": "The village says yes. Mrs Fong is waiting, down on the arches", "goal": { "do": "talk", "to": "fong-round-table", "talk": "m15/fish" }, "counts": [ { "line": "in", "to": 3 } ], "from": "4. The anchor" },
+    { "id": "chopsticks", "text": "Mrs Fong has sold you. Put the chopsticks down when you're ready", "goal": { "do": "press", "at": "fong-round-table", "ask": { "button": "interact", "times": 4, "how": "knock" } }, "from": "6. Finish your fish" },
+    { "id": "out", "text": "Get out alive", "goal": { "do": "count", "line": "out", "to": 1 }, "from": "8. Out" }
+  ],
+  "marks": [ { "id": "eight", "options": [ "seen", "unseen" ], "by": "has he looked at the eight men at the next table for a full second" } ]
+}

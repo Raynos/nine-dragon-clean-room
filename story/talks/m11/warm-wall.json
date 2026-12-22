@@ -1,0 +1,13 @@
+{
+  "id": "m11/warm-wall",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M11, 7. The stair",
+  "hears": "near",
+  "steps": [
+    { "note": "In the dark everybody stops walking. The low note is very close now." },
+    { "id": "lift", "who": "mrs-au", "text": "Is that the lift?", "tone": "asking nobody in particular" },
+    { "note": "Tao puts his hand flat on the wall. It is warm. It hums." },
+    { "id": "no", "who": "tao", "text": "No.", "tone": "wondering" }
+  ],
+  "skip": "One short."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "m14/stool",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M14, 6. The stool / The player picks",
+  "hears": "near",
+  "steps": [
+    { "id": "knot", "who": "lin", "text": "Zhen sits there. She's got that same knot, in that same shoulder.", "tone": "working, offhand" },
+    { "id": "left", "who": "tao", "text": "And her left?", "tone": "careful" },
+    { "id": "off", "who": "lin", "text": "There's nothing wrong with it. She asked me to take it off.", "tone": "plain, a horror" },
+    { "note": "The needle stops, because he has moved." },
+    { "id": "mend", "who": "lin", "text": "I told her I mend hands. I made her promise to keep it working.", "tone": "still angry about it" },
+    { "id": "why", "who": "lin", "text": "You know why she asked.", "tone": "not looking up" },
+    { "choice": "why", "replies": [
+        { "id": "no", "text": "No.", "tone": "too fast", "then": [
+          { "id": "moved", "who": "lin", "text": "You moved before the needle went in.", "tone": "dry" }
+        ] },
+        { "id": "yes", "text": "Yes.", "tone": "low", "then": [
+          { "id": "keep", "who": "lin", "text": "Then keep it. I've still got to treat her.", "tone": "after a moment" }
+        ] }
+    ] },
+    { "note": "The nurse is in the doorway. He has pulled down his mask, and taken off his gloves. There is no skin on his palms." },
+    { "id": "bags", "who": "ping", "text": "They won't let go of the bags.", "tone": "baffled" },
+    { "id": "back", "who": "lin", "text": "Tell them the power's back.", "tone": "brisk" },
+    { "id": "did", "who": "ping", "text": "I did.", "tone": "wondering at it" }
+  ],
+  "skip": "The twelfth climber is the nurse. Go to the ward."
+}

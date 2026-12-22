@@ -1,0 +1,15 @@
+{
+  "id": "m17/before-mok",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M17, E. Mok, before",
+  "hears": "near",
+  "steps": [
+    { "note": "He looks at Tao's feet, and seems to approve." },
+    { "id": "washed", "who": "mok", "text": "I came up when the lights came back. I washed your master's body.", "tone": "formal" },
+    { "id": "cut", "who": "mok", "text": "I know the cut. If it kills you here, she'd have killed you there.", "tone": "formal, fair" },
+    { "id": "key", "who": "mok", "text": "Live through it. Then we'll discuss the key.", "tone": "the terms" },
+    { "id": "them", "who": "tao", "text": "And them?", "tone": "wary" },
+    { "id": "watch", "who": "mok", "text": "They may watch.", "tone": "courteous" }
+  ],
+  "skip": "General Mok has the key. Go to the pool."
+}

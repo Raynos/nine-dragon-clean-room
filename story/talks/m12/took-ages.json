@@ -1,0 +1,19 @@
+{
+  "id": "m12/took-ages",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M12, 7. One lamp",
+  "hears": "near",
+  "steps": [
+    { "id": "ages", "who": "bo", "text": "You took ages.", "tone": "not looking up" },
+    { "id": "kilos", "who": "yun", "text": "Thirty kilos. You were thirty-two.", "tone": "lifting him, hiding her face" },
+    { "id": "soup", "who": "bo", "text": "It's always soup.", "tone": "complaining" },
+    { "id": "lamp", "who": "yun", "text": "I saw your lamp, though. Every night, ten past nine.", "tone": "glad of it" },
+    { "id": "what", "who": "bo", "text": "What lamp?", "tone": "blank" },
+    { "note": "Yun turns her head. Fei is at the foot of the ladder, with a page of her own." },
+    { "id": "button", "who": "fei", "text": "It's a button. You looked so pleased. I kept pressing it.", "tone": "barely able to say it" },
+    { "note": "Yun climbs down. She stands in front of Fei." },
+    { "id": "told", "who": "yun", "text": "All that way down, you could've told me.", "tone": "very quiet" },
+    { "note": "She walks away between the beds. Fei finds his name on the page, and ticks it. There is only the sound of the pencil." }
+  ],
+  "skip": "Bo is safe. The lamp was Fei. Find Wen, at the old board."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "m12/yips-table",
+  "kind": "side",
+  "from": "missions/m11-m15.md, M12, If he sits down at Yip's table",
+  "hears": "near",
+  "steps": [
+    { "note": "She is stamping the tags for tomorrow's rice." },
+    { "id": "cut", "who": "yip", "text": "Zhen took a cut from me once, sooner than swing near a stall.", "tone": "respect" },
+    { "id": "wrote", "who": "yip", "text": "So I wrote to her, before they shut the first gate.", "tone": "plain" },
+    { "id": "look", "who": "yip", "text": "I said there's light under my street. Come and look.", "tone": "quoting herself" },
+    { "id": "come", "who": "tao", "text": "She'd have come.", "tone": "sure of it" },
+    { "id": "twelve", "who": "yip", "text": "After that I sent twelve up, one a night, round the pumps.", "tone": "flat" },
+    { "id": "none", "who": "yip", "text": "None of them came back.", "tone": "flatter" }
+  ],
+  "skip": "The switch is on the highest roof. First, the whole city must switch off."
+}

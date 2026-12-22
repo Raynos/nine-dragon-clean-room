@@ -1,0 +1,11 @@
+{
+  "id": "m16", "kind": "main", "name": "Their Windows", "level": 16, "place": "kite-ridge",
+  "opens": { "done": "m15" },
+  "steps": [
+    { "id": "lift", "text": "Get to the lift that took them", "goal": { "do": "go", "at": "engine-four-mast" }, "from": "1. The ridge" },
+    { "id": "door", "text": "Get through the door", "goal": { "do": "play", "what": "m16-the-door" }, "from": "4. The door" },
+    { "id": "sun", "text": "Put out the sun", "goal": { "do": "press", "at": "sun-wheel", "ask": { "button": "interact", "how": "hold", "secs": 20 } }, "from": "5. The sun" },
+    { "id": "ridge", "text": "He said no. Be on the ridge by nine", "goal": { "do": "talk", "to": "zhen-ridge-end", "talk": "m16/nine" }, "from": "6. The supper" },
+    { "id": "climb", "text": "Yun and Fei have until sunrise. Climb", "goal": { "do": "go", "at": "rich-tower-ledge" }, "from": "8. He goes" }
+  ]
+}

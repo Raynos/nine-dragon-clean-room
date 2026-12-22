@@ -1,0 +1,12 @@
+{
+  "id": "m15/card",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M15, 1. The square",
+  "hears": "near",
+  "steps": [
+    { "note": "A boy brings a card." },
+    { "id": "supper", "who": "yun", "text": "\"Supper. My treat. Mrs Fong.\"", "tone": "reading it out, pleased" },
+    { "id": "ropes", "who": "tao", "text": "After the ropes.", "tone": "nearly smiling" }
+  ],
+  "skip": "Ask the rope village. Then supper with Mrs Fong."
+}

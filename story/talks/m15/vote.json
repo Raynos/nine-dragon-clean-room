@@ -1,0 +1,11 @@
+{
+  "id": "m15/vote",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M15, 4. The anchor",
+  "hears": "near",
+  "steps": [
+    { "id": "knot", "who": "sze", "text": "That's the vote. One knot for every house.", "tone": "giving it over" },
+    { "id": "fog", "who": "sze", "text": "Dark's no worse than fog. We clip on, and we keep talking.", "tone": "plain, proud" }
+  ],
+  "skip": "The village says yes. Mrs Fong is waiting, down on the arches."
+}

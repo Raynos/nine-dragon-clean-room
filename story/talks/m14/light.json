@@ -1,0 +1,17 @@
+{
+  "id": "m14/light",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M14, 4. Light",
+  "hears": "near",
+  "steps": [
+    { "id": "light", "who": "lin", "text": "Light.", "tone": "an order" },
+    { "note": "He finds her torch with the hand that works, and holds it over the patient. The nurse already has a rubber bag over the man's face, and is squeezing." },
+    { "id": "higher", "who": "lin", "text": "Higher.", "tone": "the same" },
+    { "note": "Out in the ring an alarm starts, small and thin. Then another. Then all of them." },
+    { "id": "ping", "who": "lin", "text": "That's the ward. Ping, go.", "tone": "fast, calm" },
+    { "note": "The nurse puts the bag in her hands, and runs." },
+    { "id": "breaker", "who": "lin", "text": "The breaker's at the far end. Can you do it with one hand?", "tone": "trusting him with it" },
+    { "id": "yes", "who": "tao", "text": "Yes.", "tone": "flat" }
+  ],
+  "skip": "Forty machines have stopped. Get to the breaker."
+}

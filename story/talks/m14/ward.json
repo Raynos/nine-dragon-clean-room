@@ -1,0 +1,20 @@
+{
+  "id": "m14/ward",
+  "kind": "turn",
+  "from": "missions/m11-m15.md, M14, 7. The ward",
+  "hears": "near",
+  "steps": [
+    { "note": "His hands go on by themselves." },
+    { "id": "eleven", "who": "ward-sister", "text": "That was eleven minutes, and I've still got all forty.", "tone": "proud, tired" },
+    { "id": "stitches", "who": "m14-old-woman", "text": "Ping? You did my stitches. They said you'd moved.", "tone": "overjoyed" },
+    { "id": "gate", "who": "ping", "text": "They shut the gate on us, Auntie. We're under the river.", "tone": "gentle" },
+    { "id": "nights", "who": "ping", "text": "We did this the first nights, before we found the light.", "tone": "plain" },
+    { "id": "lose", "who": "ward-sister", "text": "How many did you lose?", "tone": "braced for it" },
+    { "id": "none", "who": "ping", "text": "None. We changed over whenever our arms got tired.", "tone": "simply" },
+    { "id": "night", "who": "tao", "text": "I need one night. Everything off.", "tone": "asking them all" },
+    { "note": "She goes to the door, and looks down the stairs. They are full, all the way down, of people who have come to see if they can help." },
+    { "id": "two-hundred", "who": "ward-sister", "text": "There's two hundred out there. That's ten minutes each, and a rest.", "tone": "working it out, giving in" },
+    { "note": "She goes along the wall and turns the machines off herself. Forty bags go on breathing." }
+  ],
+  "skip": "The clinics say yes. One night, everything off."
+}

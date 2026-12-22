@@ -1,0 +1,11 @@
+{
+  "id": "m12", "kind": "main", "name": "The First Station", "level": 12, "place": "back-door",
+  "opens": { "done": "m11" },
+  "steps": [
+    { "id": "past", "text": "She thinks you're company. Get past her", "goal": { "do": "beat", "foes": "captain-yip" }, "from": "1. The back door" },
+    { "id": "gate", "text": "Open the water gate, high over the wheels. It'll pump the stair dry", "goal": { "do": "press", "at": "high-water-gate", "ask": { "button": "interact", "how": "wind", "with": "grapple" } }, "from": "4. The telephone" },
+    { "id": "yun", "text": "Find Yun", "goal": { "do": "talk", "to": "grain-store-ladder", "talk": "m12/took-ages" }, "from": "7. One lamp" },
+    { "id": "wen", "text": "Bo is safe. The lamp was Fei. Find Wen, at the old board", "goal": { "do": "talk", "to": "wen-old-board", "talk": "m12/one-ward" }, "from": "7. One lamp" },
+    { "id": "lamps", "text": "Light the lamps", "goal": { "do": "talk", "to": "wen-cable", "talk": "m12/cable" }, "from": "8. The old board" }
+  ]
+}

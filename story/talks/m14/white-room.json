@@ -1,0 +1,14 @@
+{
+  "id": "m14/white-room",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M14, 3. The white room",
+  "hears": "near",
+  "steps": [
+    { "id": "hat", "who": "lin", "text": "I know whose hat that is. Put the sword down, or get out.", "tone": "level" },
+    { "note": "Tao looks at the nurse's gloves. They are red on the inside." },
+    { "id": "asleep", "who": "lin", "text": "The last one told me Yip had sent him. He's outside, asleep.", "tone": "dry" },
+    { "id": "under", "who": "lin", "text": "Keep your voice down. This man's just gone under.", "tone": "lower still" },
+    { "note": "She moves round the table until she is between Tao and the nurse." }
+  ],
+  "skip": "She won't give him up to anyone with a sword. Beat Doctor Lin."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m12/helmets",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M12, 1. The back door",
+  "hears": "near",
+  "steps": [
+    { "id": "helmets", "who": "yip", "text": "Six helmets and a sword. He's never sent men before.", "tone": "cold" },
+    { "id": "send", "who": "tao", "text": "Shing didn't send me.", "tone": "plain" },
+    { "id": "back", "who": "yip", "text": "Tell him the wheels are turning. You've seen them. Now go back.", "tone": "reciting it, wanting him gone" }
+  ],
+  "skip": "She thinks you're company. Get past her."
+}

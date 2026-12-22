@@ -1,0 +1,52 @@
+{
+  "quest": "m14",
+  "from": "missions/m11-m15.md, M14",
+  "scenes": [
+    { "id": "counters", "from": "1. The ring", "hears": "near", "lines": [
+      { "note": "Both hands in a man's jaw." },
+      { "id": "dark", "who": "dentist", "how": "moving", "text": "In the dark? You do it.", "tone": "snappish, busy", "cue": "dentist" },
+      { "note": "A scream behind the curtain." },
+      { "id": "wait", "who": "midwife", "how": "moving", "text": "You tell her to wait.", "tone": "shouting over it", "cue": "midwife" },
+      { "id": "forty", "who": "ward-sister", "how": "moving", "text": "Forty of mine breathe by machine. Which one first?", "tone": "tired, serious", "cue": "ward-sister" },
+      { "note": "Tao doesn't have an answer." }
+    ] },
+    { "id": "twelfth", "from": "2. The twelfth", "hears": "near", "lines": [
+      { "id": "done", "sign": true, "han": "辦妥", "text": "done" },
+      { "id": "eleven", "who": "m14-sergeant", "how": "moving", "text": "Eleven copper thieves. They keep asking after a twelfth.", "tone": "bored" },
+      { "id": "film", "who": "m14-guard", "how": "moving", "text": "\"We live down there.\" It's that film.", "tone": "sneering" },
+      { "id": "handrail", "who": "yun", "how": "moving", "text": "Check the handrail. That climb strips your palms.", "tone": "low, a climber's eye", "hears": "ear" },
+      { "id": "shoot", "who": "fei", "how": "moving", "text": "Shall I film it, when we find him?", "tone": "sharp, about herself", "hears": "ear" },
+      { "id": "no", "who": "tao", "how": "moving", "text": "No.", "tone": "at once" }
+    ] },
+    { "id": "lin-fight", "from": "The boss: Doctor Lin", "hears": "near", "lines": [
+      { "id": "over", "who": "lin", "how": "moving", "text": "Not over him, please.", "tone": "quiet, polite", "cue": "stage-1" },
+      { "id": "like-her", "who": "lin", "how": "moving", "text": "Stood like that, you look like her.", "tone": "noticing", "cue": "stage-2" },
+      { "id": "other", "who": "lin", "how": "moving", "text": "Now the other one.", "tone": "quiet", "cue": "stage-3" },
+      { "id": "down", "who": "lin", "how": "retry", "text": "Put it down.", "tone": "quiet, an order" }
+    ] },
+    { "id": "breaker", "from": "5. Round the ring", "hears": "around", "lines": [
+      { "id": "batteries", "who": "m14-officer", "how": "moving", "text": "They've got batteries! The wards have all got batteries!", "tone": "shouting, sure of it" },
+      { "id": "screens", "who": "tao", "how": "moving", "text": "They took them for your screens.", "tone": "shouting back" }
+    ] },
+    { "id": "bench", "from": "6. The stool", "hears": "near", "lines": [
+      { "id": "sister", "who": "m14-old-man", "how": "moving", "text": "You had tea with my sister, up on twelve. She was paid for it.", "tone": "mild, not angry" },
+      { "id": "untie", "who": "lin", "how": "moving", "text": "Untie that. You're not her.", "tone": "sharp, from the door" },
+      { "id": "mother", "who": "violet-pupil", "how": "moving", "text": "My mother says that.", "tone": "stiff" }
+    ] },
+    { "id": "ping", "from": "8. Yes", "hears": "near", "lines": [
+      { "id": "top", "who": "ping", "how": "moving", "text": "They took the others to the top. They were faster than me.", "tone": "ashamed", "cue": "talks-to-ping" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "hands", "who": "street", "how": "street", "han": "他們看我們的手幹什麼？", "text": "What do they want with our hands?" },
+      { "id": "air", "who": "street", "how": "street", "han": "空氣是任小姐親自守的，上面一道鐵門。", "text": "Zhen guards our air herself. One steel door, way up." },
+      { "id": "four", "who": "street", "how": "street", "han": "四個衛兵進去找她。進去了。", "text": "Four guards went in to see her. They went in." },
+      { "id": "asleep", "who": "street", "how": "street", "han": "知道什麼就裝睡。", "text": "If you know anything, be asleep." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "squeeze", "who": "street", "how": "street", "han": "捏，二，三。你看，我會了。", "text": "Squeeze, two, three. See? I've got it." },
+      { "id": "thumbs", "who": "street", "how": "street", "han": "我大拇指已經痛了。", "text": "My thumbs hurt already." },
+      { "id": "ping", "who": "street", "how": "street", "han": "是阿平。那雙手我認得。", "text": "It was Ping. I know those hands." },
+      { "id": "there", "who": "street", "how": "street", "han": "不是電視上看的，我人就在那裡。", "text": "It wasn't on a screen. I was there." }
+    ] }
+  ]
+}

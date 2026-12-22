@@ -1,0 +1,14 @@
+{
+  "id": "m13/one-way",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M13, 8. Done",
+  "hears": "near",
+  "steps": [
+    { "id": "way", "who": "fei", "text": "It only went one way. She couldn't hear her sister.", "tone": "going over it" },
+    { "id": "back", "who": "fei", "text": "Only Shing can hear what comes back.", "tone": "bitter" },
+    { "id": "knock", "who": "tao", "text": "They'd believe a knock.", "tone": "slowly, seeing it" },
+    { "id": "eighty", "who": "yun", "text": "What, eighty thousand people?", "tone": "scornful, listening" },
+    { "id": "district", "who": "tao", "text": "One district at a time.", "tone": "sure" }
+  ],
+  "skip": "A film isn't enough. Ask them in person. Tell Mrs Fong first."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "m17", "kind": "main", "name": "The Cut", "level": 17, "place": "rich-tower",
+  "opens": { "done": "m16" },
+  "steps": [
+    { "id": "climb", "text": "Reach the cells before sunrise", "goal": { "do": "go", "at": "garden-ballroom" }, "from": "1. Up through the cloud" },
+    { "id": "dance", "text": "Cross the floor. Don't stop the music", "goal": { "do": "play", "what": "m17-the-dance" }, "from": "2. An evening of dancing" },
+    { "id": "cells", "text": "Reach the cells before sunrise", "goal": { "do": "count", "line": "out", "to": 3 }, "from": "1. Up through the cloud" },
+    { "id": "mok", "text": "General Mok has the key. Go to the pool", "goal": { "do": "beat", "foes": "general-mok" }, "from": "6. The footbridge" },
+    { "id": "tonight", "text": "Tonight. The New Tower, before nine", "goal": { "do": "go", "at": "new-tower-lift" }, "from": "9. Leave it off" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "m16/sun",
+  "kind": "turn",
+  "from": "missions/m16-m20.md, M16, D. The sun",
+  "hears": "near",
+  "steps": [
+    { "id": "towel", "who": "lifeguard", "text": "Towel, miss? You're the first.", "tone": "bored, hopeful" },
+    { "id": "today", "who": "zhen", "text": "Today?", "tone": "slow" },
+    { "id": "built", "who": "lifeguard", "text": "Since they built it.", "tone": "cheerful" },
+    { "note": "She reads the plates." },
+    { "id": "seven", "who": "zhen", "text": "He said seven engines would only light half.", "tone": "very quiet" },
+    { "id": "towers", "who": "tao", "text": "Four towers. One engine each.", "tone": "gentle" },
+    { "id": "count", "who": "zhen", "text": "I can count.", "tone": "sharp" },
+    { "note": "A wave arrives. She watches it go out." },
+    { "id": "room", "who": "zhen", "text": "One room. That's nine thousand people.", "tone": "doing the sum aloud" },
+    { "id": "windows", "who": "zhen", "text": "The first nine thousand went up. I've seen their windows.", "tone": "holding on to it" },
+    { "id": "yip", "who": "tao", "text": "And Captain Yip?", "tone": "careful" },
+    { "id": "done", "who": "zhen", "text": "I asked to see her. He said: done.", "tone": "hearing it herself" },
+    { "id": "tea", "who": "zhen", "text": "My student says her tea was staged. He said, one bad room.", "tone": "slowly" },
+    { "note": "She looks at the switch with no handle." },
+    { "id": "friday", "who": "zhen", "text": "They'll take patients here, by Friday. I'll ask him tonight.", "tone": "making it right again" },
+    { "note": "She doesn't go. She stands there until the player has put it out." }
+  ],
+  "skip": "Put out the sun."
+}

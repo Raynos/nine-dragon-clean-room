@@ -1,0 +1,13 @@
+{
+  "id": "m13/ten",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M13, 3. Showtime",
+  "hears": "near",
+  "steps": [
+    { "id": "ten", "who": "foreman-wu", "text": "It says ten. It's never said anything.", "tone": "shaken, happy" },
+    { "id": "there", "who": "tao", "text": "I was there.", "tone": "plain" },
+    { "id": "two", "who": "foreman-wu", "text": "This feeds every screen there is. I need two minutes.", "tone": "busy already" },
+    { "id": "three", "who": "tao", "text": "Take three.", "tone": "dry" }
+  ],
+  "skip": "Keep the guards off Wu for two minutes."
+}

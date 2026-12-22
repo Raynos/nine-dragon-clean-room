@@ -1,0 +1,17 @@
+{
+  "id": "m17/ho",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M17, B. Ho",
+  "hears": "near",
+  "steps": [
+    { "id": "wrists", "who": "ho", "text": "I tied your friend's wrists. As loose as I could.", "tone": "ashamed" },
+    { "id": "bucket", "who": "ho", "text": "Anything sharp goes in the bucket.", "tone": "the old words, on purpose" },
+    { "id": "keys", "who": "tao", "text": "There are keys in it.", "tone": "catching on" },
+    { "id": "are-there", "who": "ho", "text": "Are there?", "tone": "innocent" },
+    { "note": "He takes off his helmet. Tucked in the lining is a slice of straw." },
+    { "id": "yours", "who": "ho", "text": "This is yours. She cut it very clean.", "tone": "shy" },
+    { "id": "keep", "who": "tao", "text": "Keep it.", "tone": "warm" },
+    { "id": "wind", "who": "ho", "text": "I'll be outside. I don't hear much, with the wind.", "tone": "almost brave" }
+  ],
+  "skip": "Reach the cells before sunrise."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m12/running",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M12, C9, the station runs up to full",
+  "hears": "near",
+  "steps": [
+    { "id": "hour", "who": "wen", "text": "That's her running. An hour of that, and your stair's dry.", "tone": "proud of her" },
+    { "id": "light", "who": "tao", "text": "How much could that light?", "tone": "awed" },
+    { "id": "all", "who": "wen", "text": "All of it. She makes ten engines' worth, and nobody's leaning on her yet.", "tone": "quiet pride" }
+  ],
+  "skip": "Find Yun."
+}

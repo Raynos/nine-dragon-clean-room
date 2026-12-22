@@ -1,0 +1,14 @@
+{
+  "id": "m17/break",
+  "kind": "boss",
+  "from": "missions/m16-m20.md, M17, F. The break",
+  "hears": "near",
+  "steps": [
+    { "note": "The pool goes still." },
+    { "id": "straight", "who": "mok", "text": "His sword was on the ground outside. Laid straight.", "tone": "exact" },
+    { "id": "blood", "who": "mok", "text": "Both his hands were printed on the grip. In blood.", "tone": "exact, troubled" },
+    { "note": "Tao says nothing. He isn't surprised. Mok sees it, and turns the sheath to the other hip." },
+    { "id": "still", "who": "mok", "text": "Stand still. This is how it came.", "tone": "grave" }
+  ],
+  "skip": "General Mok has the key. Go to the pool."
+}

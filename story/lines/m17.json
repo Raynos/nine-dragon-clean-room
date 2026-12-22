@@ -1,0 +1,50 @@
+{
+  "quest": "m17",
+  "from": "missions/m16-m20.md, M17",
+  "scenes": [
+    { "id": "ballroom", "from": "2. An evening of dancing", "lines": [
+      { "id": "homes", "sign": true, "han": "四萬人的新家", "text": "NEW HOMES FOR 40,000" }
+    ] },
+    { "id": "dance", "from": "A. The dance", "hears": "near", "lines": [
+      { "id": "fell", "who": "shing", "how": "screen", "text": "Our friend in the hat fell last night. I'm heartbroken.", "tone": "grieving, beautifully", "hears": "city" },
+      { "id": "dance", "who": "kwan", "how": "moving", "text": "One dance. It's the only way across.", "tone": "pleasant, smiling", "cue": "holds-out-her-hand" },
+      { "note": "She turns his left hand over, and looks at the scar." },
+      { "id": "hand", "who": "kwan", "how": "moving", "text": "Nobody in this room has a hand like that.", "tone": "smiling" },
+      { "id": "scratch", "who": "kwan", "how": "moving", "text": "One scratch would do. Keep moving.", "tone": "smiling, businesslike" },
+      { "id": "paying", "who": "tao", "how": "moving", "text": "What's he paying you?", "tone": "low, through a smile", "cue": "lines-close" },
+      { "id": "floors", "who": "kwan", "how": "moving", "text": "Floors. My girl's on sixty-one now.", "tone": "proud" },
+      { "id": "working", "who": "kwan", "how": "moving", "text": "My sister had her, the night the gate shut. I was working.", "tone": "light, and not" },
+      { "id": "drawings", "who": "kwan", "how": "moving", "text": "She sends me drawings.", "tone": "tender" },
+      { "id": "empty", "who": "tao", "how": "moving", "text": "That tower's empty. They're at the bottom, alive.", "tone": "low, kind", "cue": "last-chorus" },
+      { "id": "say", "who": "kwan", "how": "moving", "text": "He told me you'd say that.", "tone": "still smiling" },
+      { "id": "name", "who": "tao", "how": "moving", "text": "What's her name?", "tone": "gentle" },
+      { "id": "lam", "who": "kwan", "how": "moving", "text": "Lam. She's nine.", "tone": "in spite of herself" },
+      { "id": "register", "who": "tao", "how": "moving", "text": "There's a register. I'll look.", "tone": "a promise" },
+      { "note": "Eight bars." },
+      { "id": "window", "who": "kwan", "how": "moving", "text": "Six men, for that window. Don't tell me that now.", "tone": "the smile going" },
+      { "id": "door", "who": "kwan", "how": "moving", "text": "Sixty-one. Third door.", "tone": "barely breath", "cue": "last-note" },
+      { "id": "again", "who": "kwan", "how": "retry", "text": "From the top, then.", "tone": "gracious" }
+    ] },
+    { "id": "pool", "from": "The rule / E. Mok, before", "hears": "near", "lines": [
+      { "id": "rushing", "who": "mok", "how": "moving", "text": "You're rushing. Everyone rushes.", "tone": "teaching", "cue": "a-minute-without-it" },
+      { "id": "water", "who": "mok", "how": "retry", "text": "Again. Watch the water, not me.", "tone": "patient" }
+    ] },
+    { "id": "second-cut", "from": "F. The break", "hears": "near", "lines": [
+      { "id": "hide", "who": "mok", "how": "moving", "text": "That's the cut. This is where she'll hide it.", "tone": "grave, teaching", "cue": "after-the-first-one" }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "dancing", "who": "street", "how": "street", "text": "They're dancing up there tonight. For our new homes." },
+      { "id": "straight", "who": "street", "how": "street", "text": "The general's straight. That's the trouble with him." },
+      { "id": "carry", "who": "street", "how": "street", "text": "Who's going to carry my mother now?" },
+      { "id": "lamp-girl", "who": "street", "how": "street", "text": "They took the lamp girl too. And her little machines." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "shoes", "who": "street", "how": "street", "text": "Eleven people came down the stairs this morning. No shoes." },
+      { "id": "light", "who": "street", "how": "street", "text": "They say there's light at the bottom." },
+      { "id": "who", "who": "street", "how": "street", "text": "Who says?" },
+      { "id": "general", "who": "street", "how": "street", "text": "The general." },
+      { "id": "bowed", "who": "street", "how": "street", "text": "He bowed to a cook. My brother saw it." },
+      { "id": "back", "who": "street", "how": "street", "text": "She's back! Get in line. Weigh yourself first." }
+    ] }
+  ]
+}

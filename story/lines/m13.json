@@ -1,0 +1,80 @@
+{
+  "quest": "m13",
+  "from": "missions/m11-m15.md, M13",
+  "scenes": [
+    { "id": "fall", "from": "1. The front door", "lines": [
+      { "id": "station", "sign": true, "han": "第一發電站", "text": "First Power Station" }
+    ] },
+    { "id": "climb", "from": "1. The front door", "hears": "ear", "lines": [
+      { "id": "last-part", "who": "fei", "how": "moving", "text": "Tell her I could try the last part myself.", "tone": "to him, not to her", "cue": "climbing" },
+      { "id": "hear", "who": "tao", "how": "moving", "text": "She can hear you.", "tone": "dry", "cue": "climbing" },
+      { "id": "fall", "who": "yun", "how": "moving", "text": "She'd fall. Tell her to hold on.", "tone": "stiff, not unkind", "cue": "climbing" },
+      { "id": "minute", "who": "fei", "how": "moving", "text": "Wen says they had a dark minute, once a year. For a test.", "tone": "thinking aloud", "cue": "climbing" },
+      { "id": "clock", "who": "fei", "how": "moving", "text": "A clock did it. They took it out, after your master.", "tone": "an idea starting", "cue": "climbing" },
+      { "id": "stayed", "who": "tao", "how": "moving", "text": "You could have stayed with him.", "tone": "gentle", "hears": "near", "cue": "fei-out-of-hearing" },
+      { "id": "window", "who": "yun", "how": "moving", "text": "He wants a window. They haven't got any.", "tone": "tired, stubborn", "hears": "near", "cue": "fei-out-of-hearing" }
+    ] },
+    { "id": "beam", "from": "3. Showtime", "hears": "around", "lines": [
+      { "id": "left", "who": "m13-crowd", "how": "shout", "han": "左邊！", "text": "Left!", "tone": "four thousand people, delighted", "cue": "blow-from-the-left" },
+      { "id": "head", "who": "m13-crowd", "how": "shout", "han": "頭頂！", "text": "Above your head!", "tone": "the same", "cue": "blow-from-above" },
+      { "id": "behind", "who": "m13-crowd", "how": "shout", "han": "後面！", "text": "Behind you!", "tone": "the same", "cue": "blow-from-behind" },
+      { "id": "show", "who": "man", "how": "shout", "han": "這是節目嗎？", "text": "Is this the show?", "tone": "uncertain", "cue": "last-guard-down" }
+    ] },
+    { "id": "is-it-on", "from": "4. Is it on?", "hears": "city", "lines": [
+      { "id": "on", "who": "kit", "how": "screen", "text": "Is it on?", "tone": "far too close to it" },
+      { "id": "soup", "who": "kit", "how": "screen", "text": "Hello. We're under the river. It's soup again.", "tone": "shy, then cheerful" },
+      { "id": "mums", "who": "foreman-wu", "how": "moving", "text": "That's Mum's writing.", "tone": "hardly out loud", "hears": "near" },
+      { "id": "sister", "who": "woman", "how": "shout", "han": "那是我妹妹！你們看，那是我妹妹！", "text": "That's my sister! Look, that's my sister!", "tone": "screaming it", "hears": "around" },
+      { "note": "She shouts her sister's name, twice. On the cloth, her sister goes on with her soup." },
+      { "note": "Eleven seconds in, the picture goes." },
+      { "id": "whale", "who": "shing", "how": "screen", "text": "Oh, Fei. She did the whale! She did my duet!", "tone": "wiping his eyes, delighted" },
+      { "id": "extras", "who": "shing", "how": "screen", "text": "Nine thousand extras. I can't get nine people to clap.", "tone": "one joke, perfectly timed" },
+      { "note": "People look at each other. They remember the whale." },
+      { "id": "fei", "who": "man", "how": "shout", "han": "是小飛做的！那條鯨魚也是她做的！", "text": "Fei made it! She made that whale too!", "tone": "working it out, loud", "hears": "around" },
+      { "id": "letter", "who": "m13-neighbour", "how": "shout", "han": "你昨天不是才收到她的信嗎？", "text": "Didn't you have a letter from her yesterday?", "tone": "reasonable", "hears": "around" },
+      { "note": "The woman has it in her bag. She takes it out, and reads it, and sits down." },
+      { "id": "tea", "who": "shing", "how": "screen", "text": "And there's Ren Tao. Come up and have tea. You're bleeding.", "tone": "warm, concerned" }
+    ] },
+    { "id": "lift", "from": "5. Going up", "hears": "near", "lines": [
+      { "id": "mother", "who": "ho", "how": "moving", "text": "My mother still talks about that show.", "tone": "barely moving his lips" },
+      { "id": "coat", "who": "tao", "how": "moving", "text": "We play outdoors now. Tell her to bring a coat.", "tone": "the same" },
+      { "id": "two", "who": "ho", "how": "moving", "text": "She always brings two.", "tone": "the same" }
+    ] },
+    { "id": "studio", "from": "6. Tea", "hears": "near", "lines": [
+      { "id": "sixty-one", "who": "shing", "how": "moving", "text": "Sixty-one? Of course. Done.", "tone": "brisk, on the telephone" },
+      { "id": "done", "sign": true, "han": "辦妥", "text": "done" },
+      { "id": "dancing", "sign": true, "han": "敬邀參加舞會", "text": "an evening of dancing" },
+      { "id": "help", "who": "shing", "how": "moving", "text": "Would that help? Then yes, of course.", "tone": "open, meaning it", "cue": "draws-his-sword" },
+      { "note": "The telephone rings." },
+      { "id": "film", "who": "shing", "how": "moving", "text": "Zhen! No, no. Old film. Fei's so clever.", "tone": "laughing it off", "cue": "telephone" },
+      { "id": "see-her", "who": "shing", "how": "moving", "text": "You'd like to see her? Done.", "tone": "giving in, fond", "cue": "telephone" },
+      { "note": "Tao takes the receiver out of his hand. She has already hung up." }
+    ] },
+    { "id": "glide", "from": "7. The long way down", "hears": "city", "lines": [
+      { "id": "asked", "who": "shing", "how": "screen", "text": "He asked me for nine thousand people. I said: done.", "tone": "telling a good story", "cue": "first-screen" },
+      { "id": "goodnight", "who": "shing", "how": "screen", "text": "That's all from me. Goodnight.", "tone": "tender", "cue": "last-bridge" },
+      { "id": "all", "who": "m13-valley", "how": "shout", "han": "晚安！", "text": "Goodnight!", "tone": "all together", "hears": "around", "cue": "last-bridge" }
+    ] },
+    { "id": "ten-past", "from": "8. Done", "hears": "near", "lines": [
+      { "id": "do", "who": "yun", "how": "moving", "text": "Do it. If it stops tonight, he'll know we've found Bo.", "tone": "forcing it out" },
+      { "id": "never", "who": "fei", "how": "moving", "text": "Till your brother's out. Then never again.", "tone": "ashamed" }
+    ] },
+    { "id": "bowls", "from": "What changes", "lines": [
+      { "id": "opening", "sign": true, "han": "即將開幕", "text": "opening soon" },
+      { "id": "love", "sign": true, "han": "成叔的一點心意", "text": "LOVE FROM UNCLE SHING" },
+      { "id": "soup", "sign": true, "han": "河底湯", "text": "Under-the-River Soup" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "sit", "who": "street", "how": "street", "han": "來，坐這邊，快開始了。", "text": "Come and sit. It's nearly on." },
+      { "id": "whale", "who": "street", "how": "street", "han": "小飛做過一條鯨魚，就在河裡。", "text": "Fei did a whale once. In the river." },
+      { "id": "week", "who": "street", "how": "street", "han": "我們排下星期。肯定是下星期。", "text": "We're next week. Definitely next week." },
+      { "id": "dog", "who": "street", "how": "street", "han": "我的狗是他親自找回來的。", "text": "He found my dog, you know. Himself." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "scarf", "who": "street", "how": "street", "han": "她圍著我那條圍巾。", "text": "She had my scarf on." },
+      { "id": "bowl", "who": "street", "how": "street", "han": "湯喝完，他就在碗底。", "text": "You finish your soup, and there he is." },
+      { "id": "back", "who": "street", "how": "street", "han": "後面那個人呢？剛才還在。", "text": "Where's the man at the back? He was there just now." },
+      { "id": "dead", "who": "shek", "how": "street", "han": "給死人才擺空碗。", "text": "We set out an empty bowl for the dead.", "tone": "mild, refusing one" }
+    ] }
+  ]
+}

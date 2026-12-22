@@ -1,0 +1,14 @@
+{
+  "id": "m15/clip-on",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M15, 2. The path",
+  "hears": "near",
+  "steps": [
+    { "note": "She throws him the end of a harness." },
+    { "id": "clip", "who": "sze", "text": "Clip on. I don't fight anyone who isn't clipped on.", "tone": "a rule" },
+    { "id": "voted", "who": "sze", "text": "Yun's been. We voted, and it was yes. Then he turned up.", "tone": "plain, then disgusted" },
+    { "note": "She tips her head at the top of the cliff." },
+    { "id": "saw", "who": "sze", "text": "He's got a saw, and he's watching this path. You pass, he cuts.", "tone": "quiet, so it doesn't carry" }
+  ],
+  "skip": "If you pass her, the company cuts the village loose. Beat Old Sze."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "m16/siu",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M16, B. Siu, after",
+  "hears": "near",
+  "steps": [
+    { "note": "Flat on his back. Under his ear the tile is still humming. He looks at the slice out of Tao's hat." },
+    { "id": "him", "who": "siu", "text": "You're him. They took two women over us, in the lift.", "tone": "working it out" },
+    { "id": "off", "who": "tao", "text": "One night, all your lights off. Can you?", "tone": "asking, plainly" },
+    { "id": "tonight", "who": "siu", "text": "I'll have the roof lamps out tonight.", "tone": "proud to be asked" },
+    { "note": "He whistles. All along the ridge the lamps go out. They don't come back on." },
+    { "id": "hers", "who": "siu", "text": "That's hers. Nine o'clock, every night. We leave her alone.", "tone": "respectful" }
+  ],
+  "skip": "Get to the lift that took them."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "m13/slowly",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M13, 9. Slowly",
+  "hears": "near",
+  "steps": [
+    { "id": "paid", "who": "fong", "text": "Sung's paid me for you, dear. And you found them anyway.", "tone": "pleasant" },
+    { "id": "twelve", "who": "tao", "text": "All of them, but twelve.", "tone": "plain" },
+    { "note": "She begins to pour his tea. She doesn't spill a drop, and she doesn't stop until the end of this talk." },
+    { "id": "charge", "who": "fong", "text": "What do they charge?", "tone": "idly" },
+    { "id": "nothing", "who": "tao", "text": "Nothing. The meters won't register it.", "tone": "glad to say it" },
+    { "id": "stop", "who": "fong", "text": "Then how do they stop somebody who doesn't pay?", "tone": "light, very interested" },
+    { "id": "cant", "who": "tao", "text": "They can't.", "tone": "simply" },
+    { "note": "With her other hand she taps the pipe beside her. It is the drain, and it is running." },
+    { "id": "water", "who": "fong", "text": "And the water?", "tone": "lighter still" },
+    { "id": "own", "who": "tao", "text": "They've got their own.", "tone": "not noticing" },
+    { "note": "She nods. The cup is full." },
+    { "id": "first", "who": "fong", "text": "Who are you asking first?", "tone": "kind" },
+    { "id": "clinics", "who": "tao", "text": "The clinics. Then the rope village.", "tone": "trusting her" }
+  ],
+  "skip": "Ask the clinics to switch off for one night."
+}

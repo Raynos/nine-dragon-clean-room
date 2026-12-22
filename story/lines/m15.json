@@ -1,0 +1,40 @@
+{
+  "quest": "m15",
+  "from": "missions/m11-m15.md, M15",
+  "scenes": [
+    { "id": "square", "from": "1. The square", "hears": "around", "lines": [
+      { "id": "plain", "who": "hat-seller", "how": "shout", "han": "平的，缺角的！缺角的貴一點！", "text": "Plain ones, cut ones! Cut's extra!", "tone": "a street cry" }
+    ] },
+    { "id": "sze-fight", "from": "The boss: Old Sze", "hears": "near", "lines": [
+      { "id": "coil", "who": "sze", "how": "moving", "text": "You're watching the coil. Where's my knife?", "tone": "amused, teaching", "cue": "stage-2" },
+      { "id": "clip", "who": "sze", "how": "retry", "text": "Clip on.", "tone": "patient" }
+    ] },
+    { "id": "anchor", "from": "4. The anchor", "hears": "near", "lines": [
+      { "id": "empty", "who": "saw-man", "how": "moving", "text": "They said it was empty.", "tone": "sick", "cue": "looks-over" }
+    ] },
+    { "id": "door", "from": "5. The best part", "hears": "near", "lines": [
+      { "id": "one", "who": "tao", "how": "moving", "text": "I've already got one.", "tone": "dry", "cue": "ticket" },
+      { "note": "She looks across the room at somebody." }
+    ] },
+    { "id": "bites", "from": "6. Finish your fish", "hears": "near", "lines": [
+      { "id": "kids", "who": "yun", "how": "moving", "text": "Kids first.", "tone": "without moving her lips", "cue": "bite-1" },
+      { "id": "hat", "who": "fong", "how": "moving", "text": "He wants her machines, and the other one's stairs. He only wants your hat.", "tone": "buttoning her coat", "cue": "bite-2" }
+    ] },
+    { "id": "dining-room", "from": "7. The dining room", "hears": "around", "lines": [
+      { "id": "two", "who": "m15-officer", "how": "shout", "han": "那兩個帶上去。戴帽子的歸你們。", "text": "Take those two up. The one in the hat is yours.", "tone": "an order" },
+      { "id": "hands", "who": "ho", "how": "moving", "text": "I'll do that one. She works with those hands.", "tone": "quick, covering for her", "hears": "near", "cue": "yun-is-held" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "sleeps", "who": "street", "how": "street", "han": "我兒子睡覺都戴著那頂帽子。", "text": "My boy sleeps in that hat." },
+      { "id": "yes", "who": "street", "how": "street", "han": "診所答應了。下一個是誰？", "text": "Clinics said yes. Who's next?" },
+      { "id": "since", "who": "street", "how": "street", "han": "方太太請客？什麼時候的事？", "text": "Mrs Fong's buying? Since when?" },
+      { "id": "stare", "who": "street", "how": "street", "han": "就是他，別盯著看。", "text": "That's him. Don't stare." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "price", "who": "street", "how": "street", "han": "那頂帽子現在有人出價了。", "text": "There's a price on that hat now." },
+      { "id": "six", "who": "street", "how": "street", "han": "六條街，永遠亮著。樓梯街也在裡面。", "text": "Six streets, for ever. Ladder Street's one." },
+      { "id": "eight", "who": "street", "how": "street", "han": "換了我，起碼要八條。", "text": "I'd have held out for eight." },
+      { "id": "hers", "who": "street", "how": "street", "han": "噓，那是她的人。", "text": "Shh. That's one of hers." }
+    ] }
+  ]
+}

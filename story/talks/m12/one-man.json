@@ -1,0 +1,21 @@
+{
+  "id": "m12/one-man",
+  "kind": "turn",
+  "from": "missions/m11-m15.md, M12, 4. The telephone",
+  "hears": "near",
+  "steps": [
+    { "id": "gun", "who": "yip", "text": "One man with a gun in the wheel hall, and it's over.", "tone": "flat, what she has lived with" },
+    { "id": "nearly", "who": "tao", "text": "She nearly said goodnight.", "tone": "shaken" },
+    { "id": "first", "who": "yip", "text": "They all do, the first time.", "tone": "softer" },
+    { "note": "The queue is coming in. Mrs Au stops dead in front of the old woman." },
+    { "id": "twelve", "who": "mrs-au", "text": "You're on floor twelve! I wave at your curtains.", "tone": "astonished" },
+    { "id": "curtains", "who": "m12-old-woman", "text": "What curtains?", "tone": "puzzled" },
+    { "note": "All down the nave, people are standing up, looking for faces." },
+    { "id": "eat", "who": "yip", "text": "Those six in helmets don't eat.", "tone": "hard" },
+    { "id": "list", "who": "mrs-au", "text": "They're on my list.", "tone": "harder" },
+    { "note": "Somebody moves along a bench." },
+    { "id": "streets", "who": "wen", "text": "There'll be whole streets behind you, and that stair's flooded.", "tone": "practical" },
+    { "id": "gate", "who": "wen", "text": "The gate wants two people who can climb. We're all past seventy.", "tone": "regretful" }
+  ],
+  "skip": "Open the water gate, high over the wheels. It'll pump the stair dry."
+}

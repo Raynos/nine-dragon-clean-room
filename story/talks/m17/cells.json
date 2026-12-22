@@ -1,0 +1,18 @@
+{
+  "id": "m17/cells",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M17, C. The cells",
+  "hears": "near",
+  "steps": [
+    { "note": "Yun's door first. Then Fei's. She is barefoot on an iron grating." },
+    { "id": "cheek", "who": "fei", "text": "I didn't eat the cheek. I wanted to.", "tone": "very small" },
+    { "id": "wall", "who": "yun", "text": "You told me. Through a wall. All night.", "tone": "flat, tired" },
+    { "note": "Yun looks at Fei's feet. She turns round and crouches, hands behind her." },
+    { "id": "on", "who": "yun", "text": "Get on.", "tone": "gruff" },
+    { "id": "i", "who": "fei", "text": "Yun, I...", "tone": "starting to cry" },
+    { "id": "heavier", "who": "yun", "text": "Don't make it heavier.", "tone": "gruff, not hard" },
+    { "note": "She stands up with her, and stops. She is lighter than she was." },
+    { "id": "eat", "who": "yun", "text": "Did they give you anything to eat?", "tone": "worried, forgetting to be angry" }
+  ],
+  "skip": "General Mok has the key. Go to the pool."
+}

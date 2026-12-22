@@ -1,0 +1,13 @@
+{
+  "id": "m16/count",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M16, F. Nine o'clock",
+  "hears": "near",
+  "steps": [
+    { "note": "Before the lamps go out." },
+    { "id": "there", "who": "zhen", "text": "There. I said I'd show you.", "tone": "soft, glad he came" },
+    { "id": "top", "who": "zhen", "text": "You take the top. I'll start at the bottom.", "tone": "almost playful" },
+    { "id": "bowls", "who": "zhen", "text": "Loser does the bowls.", "tone": "a joke from when they were children" }
+  ],
+  "skip": "He said no. Be on the ridge by nine."
+}

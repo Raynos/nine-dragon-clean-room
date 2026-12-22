@@ -1,0 +1,11 @@
+{
+  "id": "m11/six",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M11, 2. The pump pit",
+  "hears": "near",
+  "steps": [
+    { "id": "far", "who": "m11-sergeant", "text": "How far back does that queue go?", "tone": "humbled" },
+    { "id": "baby", "who": "mrs-au", "text": "A hundred and ninety-eight. You six are behind the baby.", "tone": "writing them down" }
+  ],
+  "skip": "Go ahead of them. Follow the flame down."
+}

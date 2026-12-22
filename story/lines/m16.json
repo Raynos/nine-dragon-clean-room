@@ -1,0 +1,37 @@
+{
+  "quest": "m16",
+  "from": "missions/m16-m20.md, M16",
+  "scenes": [
+    { "id": "run", "from": "A. Siu, on the run", "hears": "around", "lines": [
+      { "id": "off", "who": "siu", "how": "moving", "han": "又一個！滾下去！", "text": "Another one! Get off!", "tone": "furious" },
+      { "id": "not", "who": "tao", "how": "moving", "text": "I'm not with them.", "tone": "out of breath", "hears": "near" },
+      { "id": "again", "who": "siu", "how": "retry", "han": "再來！", "text": "Again!", "tone": "daring him" }
+    ] },
+    { "id": "cliff", "from": "4. The door / 5. The sun", "lines": [
+      { "id": "air-works", "sign": true, "han": "中央通風站", "text": "AIR WORKS" },
+      { "id": "no-flame", "sign": true, "han": "嚴禁煙火", "text": "NO FLAME" },
+      { "id": "dust", "sign": true, "text": "DUST. ONE SPARK AND IT IS GONE" },
+      { "id": "engine-4", "sign": true, "han": "四號風力發電機", "text": "ENGINE 4" },
+      { "id": "this-room-only", "sign": true, "han": "本室專用", "text": "THIS ROOM ONLY" },
+      { "id": "room", "sign": true, "text": "THIS ROOM" },
+      { "id": "city", "sign": true, "text": "CITY" }
+    ] },
+    { "id": "count-play", "from": "F. Nine o'clock", "hears": "near", "lines": [
+      { "id": "forty", "who": "zhen", "how": "moving", "text": "Forty", "tone": "together with Tao", "cue": "same-floor" },
+      { "id": "skipped", "who": "zhen", "how": "moving", "text": "You skipped one. You always did.", "tone": "teasing", "cue": "was-quick" },
+      { "id": "lips", "who": "zhen", "how": "moving", "text": "You still move your lips.", "tone": "teasing", "cue": "was-slow" }
+    ] },
+    { "id": "street-before", "from": "The street", "hears": "near", "lines": [
+      { "id": "stir", "who": "street", "how": "street", "text": "Don't stare. Open the back door and stir the soup." },
+      { "id": "price", "who": "street", "how": "street", "text": "They've put a price on him. A proper one." },
+      { "id": "cousin", "who": "street", "how": "street", "text": "My cousin's on floor twelve. She never writes." },
+      { "id": "storm", "who": "street", "how": "street", "text": "Storm coming. You can feel it in the cables." }
+    ] },
+    { "id": "street-after", "from": "The street", "hears": "near", "lines": [
+      { "id": "sunset", "who": "street", "how": "street", "text": "There was a sunset up there. Indoors. I saw it through a hole." },
+      { "id": "hired", "who": "street", "how": "street", "text": "Hired men on the roofs. Not guards. They don't shout." },
+      { "id": "dark", "who": "street", "how": "street", "text": "If the kite roofs can go dark, so can we." },
+      { "id": "reader", "who": "street", "how": "street", "text": "The little reader's not been up. On forty. Did you see?" }
+    ] }
+  ]
+}

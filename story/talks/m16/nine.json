@@ -1,0 +1,26 @@
+{
+  "id": "m16/nine",
+  "kind": "turn",
+  "from": "missions/m16-m20.md, M16, F. Nine o'clock",
+  "hears": "near",
+  "steps": [
+    { "id": "sixth", "who": "zhen", "text": "Sixth along. A mother, and a boy of ten. He reads.", "tone": "tender", "quiet": 2 },
+    { "note": "Nine. Dark, top to bottom." },
+    { "id": "where", "who": "tao", "text": "Where are Yun and Fei?", "tone": "hard to ask" },
+    { "id": "mok", "who": "zhen", "text": "With General Mok. They've eaten. I asked.", "tone": "sure she did right" },
+    { "id": "paper", "who": "zhen", "text": "They're on the company's paper. He can't let them go on my word.", "tone": "unhappy" },
+    { "id": "sunrise", "who": "zhen", "text": "At sunrise they go to Shing's men.", "tone": "ashamed", "quiet": 3 },
+    { "note": "Ten past. Nothing. She leans forward a little." },
+    { "id": "always", "who": "zhen", "text": "He's always up by ten past.", "tone": "fond, waiting", "quiet": 3 },
+    { "note": "Still nothing." },
+    { "id": "again", "who": "zhen", "text": "Again. That's two nights.", "tone": "quieter" },
+    { "id": "ill", "who": "zhen", "text": "He might be ill.", "tone": "frightened" },
+    { "id": "knock", "who": "tao", "text": "Go and knock.", "tone": "gentle", "quiet": 3 },
+    { "note": "She goes. She gets half way across the footbridge. She comes back." },
+    { "id": "tomorrow", "who": "zhen", "text": "If it's dark tomorrow, I'll knock.", "tone": "a promise to herself" },
+    { "id": "rice", "who": "zhen", "text": "Stay. There's rice.", "tone": "asking, badly" },
+    { "note": "He puts his hat on." },
+    { "id": "once", "who": "zhen", "text": "Mok only cuts once. Don't go first.", "tone": "a warning, all she can give him" }
+  ],
+  "skip": "Yun and Fei have until sunrise. Climb."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "m17/leave-it-off",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M17, H. Leave it off",
+  "hears": "near",
+  "steps": [
+    { "id": "lam", "who": "tao", "text": "There's a girl on Rain's list. Lam. Nine years old.", "tone": "remembering his promise" },
+    { "note": "Fei finds the line in the paper list. She ticks something. She doesn't ask." },
+    { "id": "burning", "who": "yun", "text": "What's that burning for, at breakfast?", "tone": "squinting at it" },
+    { "id": "beach", "who": "tao", "text": "A beach. I put it out last night.", "tone": "dry" },
+    { "id": "and", "who": "yun", "text": "And?", "tone": "waiting" },
+    { "id": "them", "who": "tao", "text": "It has to be them.", "tone": "what he has learned" },
+    { "note": "Ho has brought Fei her phone, in a paper bag with a number on it. She turns it on." },
+    { "id": "thumb", "who": "fei", "text": "I could put Bo's lamp back on. One thumb.", "tone": "offering, ashamed" },
+    { "id": "off", "who": "tao", "text": "She saw it stay off. If it's dark tonight, she'll knock.", "tone": "heavy" },
+    { "id": "leave", "who": "yun", "text": "Leave it off.", "tone": "hard for her, decided" }
+  ],
+  "skip": "Tonight. The New Tower, before nine."
+}

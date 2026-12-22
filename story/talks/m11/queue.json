@@ -1,0 +1,23 @@
+{
+  "id": "m11/queue",
+  "kind": "turn",
+  "from": "missions/m11-m15.md, M11, 1. Behind the gate",
+  "hears": "near",
+  "steps": [
+    { "id": "lift", "who": "mrs-au", "text": "Is that the lift?", "tone": "hopeful, brisk" },
+    { "id": "no", "who": "tao", "text": "No.", "tone": "gentle" },
+    { "id": "behind", "who": "mrs-au", "text": "Then you're behind me. There's a queue.", "tone": "firm, a rule" },
+    { "note": "Tao pushes the door they have sat in front of all night. His lamp shows ten metres of new road, with a white arrow painted on it. Then bare rock. Everybody in the queue can see it." },
+    { "note": "After a while." },
+    { "id": "day", "who": "mrs-au", "text": "The fans stopped last night. We've a day, sitting still.", "tone": "working it out" },
+    { "id": "baby", "who": "mrs-au", "text": "Less for the baby.", "tone": "lower" },
+    { "note": "He holds the lamp over a grating in the kerb. The flame stands up, and leans away from the hole." },
+    { "id": "washing", "who": "kit", "text": "It smells like washing.", "tone": "puzzled, pleased" },
+    { "id": "air", "who": "tao", "text": "There's air down there.", "tone": "sure of something at last" },
+    { "note": "Mrs Au turns her list over, to the clean side." },
+    { "id": "name", "who": "mrs-au", "text": "A hundred and ninety-two, counting you. What's your name?", "tone": "businesslike" },
+    { "id": "tao", "who": "tao", "text": "Ren Tao.", "tone": "flat" },
+    { "id": "know", "who": "mrs-au", "text": "I know. You kept them off our stairs.", "tone": "not looking up from her list", "if": { "chose": [ "m4", "stair", "kept" ] } }
+  ],
+  "skip": "There's air under the pump pit. Open the hatch."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m14", "kind": "main", "name": "Left Arm", "level": 14, "place": "clinic-ring",
+  "opens": { "done": "m13" },
+  "steps": [
+    { "id": "ring", "text": "Ask them to switch off", "goal": { "do": "play", "what": "m14-three-counters" }, "from": "1. The ring" },
+    { "id": "blood", "text": "Follow the blood before they do", "goal": { "do": "go", "at": "white-room" }, "from": "2. The twelfth" },
+    { "id": "lin", "text": "She won't give him up to anyone with a sword. Beat Doctor Lin", "goal": { "do": "beat", "foes": "doctor-lin" }, "from": "3. The white room" },
+    { "id": "breaker", "text": "Forty machines have stopped. Get to the breaker", "goal": { "do": "press", "at": "ring-breaker", "ask": { "button": "interact", "how": "hold" } }, "from": "4. Light" },
+    { "id": "hand", "text": "Get that hand seen to", "goal": { "do": "talk", "to": "lin-stool", "talk": "m14/stool" }, "from": "6. The stool" },
+    { "id": "ward", "text": "The twelfth climber is the nurse. Go to the ward", "goal": { "do": "talk", "to": "ward-beds", "talk": "m14/ward" }, "from": "The player picks" }
+  ]
+}

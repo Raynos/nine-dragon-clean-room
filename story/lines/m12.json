@@ -1,0 +1,50 @@
+{
+  "quest": "m12",
+  "from": "missions/m11-m15.md, M12",
+  "scenes": [
+    { "id": "wall", "from": "1. The back door", "hears": "near", "lines": [
+      { "id": "knock", "who": "kit", "how": "moving", "text": "It's the flood knock. Everybody knows it.", "tone": "proud to know it" },
+      { "id": "back-door", "sign": true, "han": "後門", "text": "BACK DOOR" }
+    ] },
+    { "id": "walkway", "from": "The boss: Captain Yip", "hears": "near", "lines": [
+      { "id": "push", "who": "yip", "how": "moving", "text": "Push harder. It's all the same to me.", "tone": "calm", "cue": "stage-1" },
+      { "id": "away", "who": "yip", "how": "shout", "han": "離那裡遠一點！", "text": "Keep away from there!", "tone": "frightened, for them", "hears": "around", "cue": "stage-3" },
+      { "id": "turn", "who": "yip", "how": "retry", "text": "Turn round.", "tone": "an order" }
+    ] },
+    { "id": "telephone", "from": "4. The telephone", "hears": "around", "lines": [
+      { "id": "hear", "who": "shing", "how": "phone", "text": "Wen! Let me hear them.", "tone": "jolly, close" },
+      { "note": "Wen holds the receiver out towards the wheels. Five seconds. Somewhere a baby stirs, and settles." },
+      { "id": "top", "who": "shing", "how": "phone", "text": "Lovely. They'll do the top nicely, one day. Goodnight, Wen.", "tone": "contented, planning" },
+      { "note": "Nine thousand mouths open, and nothing comes out. Tao puts his hand over Kit's mouth, and keeps it there until the line goes dead." }
+    ] },
+    { "id": "tables", "from": "If he looks at the telephone", "hears": "near", "lines": [
+      { "id": "phones", "who": "man", "how": "moving", "text": "They took our phones with the bags. New numbers upstairs, they said.", "tone": "shrugging" },
+      { "id": "minute", "who": "tailor", "how": "moving", "text": "I've a bag on the railway. I said one minute.", "tone": "worried, hopeful" },
+      { "id": "watching", "who": "tao", "how": "moving", "text": "He's still watching it.", "tone": "gentle" }
+    ] },
+    { "id": "c09", "from": "", "film": "c09", "lines": [
+      { "note": "No music. The city's own electric hum comes up." }
+    ] },
+    { "id": "queue-up", "from": "6. The queue goes up", "hears": "near", "lines": [
+      { "id": "kwong", "who": "m11-sergeant", "how": "moving", "text": "Four-one-seven? Is Four-one-seven there?", "tone": "calling for a friend" },
+      { "id": "twins", "who": "mrs-au", "how": "moving", "text": "He's called Kwong. He's behind the twins.", "tone": "setting him right, kindly" }
+    ] },
+    { "id": "board", "from": "8. The old board / What changes", "hears": "near", "lines": [
+      { "id": "older", "who": "wen", "how": "moving", "text": "Older than the company, this. They can count it. They can't cut it off.", "tone": "satisfied", "cue": "lamps-lit" },
+      { "id": "dont-touch", "sign": true, "han": "勿碰", "text": "don't touch" },
+      { "id": "this-one", "sign": true, "han": "這個也別碰", "text": "or this one" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "stove", "who": "street", "how": "street", "han": "靠著像靠爐子一樣。", "text": "It's like leaning on a stove." },
+      { "id": "drowned", "who": "street", "how": "street", "han": "我奶奶說它早就淹了。", "text": "My gran said it drowned." },
+      { "id": "walls", "who": "street", "how": "street", "han": "牆會嗡嗡叫嗎？", "text": "Do walls hum?" },
+      { "id": "let", "who": "street", "how": "street", "han": "噓，讓它叫。", "text": "Shh. Let it." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "sister", "who": "street", "how": "street", "han": "我姐姐跟你們一起來的嗎？個子小小的，愛哼歌。", "text": "Is my sister with you? Small. She hums." },
+      { "id": "nine", "who": "street", "how": "street", "han": "你氣色不錯啊，九樓的。", "text": "You look well, for floor nine." },
+      { "id": "library", "who": "street", "how": "street", "han": "這裡有圖書館，還有牙醫。", "text": "There's a library. And a dentist." },
+      { "id": "socks", "who": "street", "how": "street", "han": "再一個鐘頭就乾了，先把襪子烤一烤。", "text": "It'll be dry in an hour. See to your socks." }
+    ] }
+  ]
+}

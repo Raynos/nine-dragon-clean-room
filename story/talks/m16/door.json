@@ -1,0 +1,18 @@
+{
+  "id": "m16/door",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M16, C. The door",
+  "hears": "near",
+  "steps": [
+    { "note": "She doesn't draw yet." },
+    { "id": "blood", "who": "zhen", "text": "That's blood on your sleeve. Guards didn't do that.", "tone": "sharp, worried" },
+    { "id": "hired", "who": "tao", "text": "Hired men. They don't call out first.", "tone": "flat" },
+    { "id": "touch", "who": "zhen", "text": "Nobody's to touch you. I was very clear.", "tone": "alarmed, hiding it" },
+    { "id": "behind", "who": "tao", "text": "What's behind the door?", "tone": "plain" },
+    { "id": "air", "who": "zhen", "text": "The air. Everyone's, top and bottom. One spark and it's gone.", "tone": "certain, reciting it" },
+    { "id": "looked", "who": "tao", "text": "Have you looked?", "tone": "quiet" },
+    { "id": "book", "who": "zhen", "text": "I read the book every week.", "tone": "stiff" },
+    { "note": "She draws." }
+  ],
+  "skip": "Get through the door."
+}

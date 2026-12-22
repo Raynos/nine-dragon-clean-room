@@ -1,0 +1,14 @@
+{
+  "id": "m13", "kind": "main", "name": "Nobody Believes a Screen", "level": 13, "place": "station-nave",
+  "opens": { "done": "m12" },
+  "steps": [
+    { "id": "front", "text": "Leave by the front", "goal": { "do": "go", "at": "relay-gantry" }, "from": "1. The front door" },
+    { "id": "guards", "text": "Keep the guards off Wu for two minutes", "goal": { "do": "play", "what": "m13-in-the-beam" }, "from": "3. Showtime" },
+    { "id": "tea", "text": "Have tea with Uncle Shing", "goal": { "do": "talk", "to": "shing-studio", "talk": "m13/tea" }, "from": "5. Going up" },
+    { "id": "ask", "text": "He thinks Fei painted them. Ask him to switch off the city", "goal": { "do": "talk", "to": "shing-studio", "talk": "m13/one-night" }, "from": "6. Tea" },
+    { "id": "window", "text": "Out of the window", "goal": { "do": "go", "at": "red-door-frame" }, "from": "The player picks" },
+    { "id": "fong", "text": "A film isn't enough. Ask them in person. Tell Mrs Fong first", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m13/slowly" }, "from": "8. Done" },
+    { "id": "clinics", "text": "Ask the clinics to switch off for one night", "goal": { "do": "go", "at": "clinic-ring" }, "from": "9. Slowly" }
+  ],
+  "marks": [ { "id": "gift", "options": [ "door", "kang", "nothing" ], "by": "what he asks Shing for, in the talk m13/one-night" } ]
+}

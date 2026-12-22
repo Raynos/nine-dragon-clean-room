@@ -1,0 +1,11 @@
+{
+  "id": "m12/five-seconds",
+  "kind": "main",
+  "from": "missions/m11-m15.md, M12, 8. The old board",
+  "hears": "near",
+  "steps": [
+    { "id": "leans", "who": "wen", "text": "She leans into it first. Every time. Five seconds.", "tone": "fond, exact" },
+    { "id": "never", "who": "wen", "text": "I heard him tell Miss Ren. At once, or never.", "tone": "heavy" }
+  ],
+  "skip": "The switch is on the highest roof. First, the whole city must switch off."
+}

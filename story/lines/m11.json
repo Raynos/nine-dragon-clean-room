@@ -1,0 +1,36 @@
+{
+  "quest": "m11",
+  "from": "missions/m11-m15.md, M11",
+  "scenes": [
+    { "id": "dark", "from": "1. Behind the gate", "lines": [
+      { "id": "your-turn", "sign": true, "han": "很快就輪到您！", "text": "Your turn is coming soon!" },
+      { "id": "lift", "sign": true, "han": "往電梯", "text": "TO THE LIFT" }
+    ] },
+    { "id": "third-row", "from": "1. Behind the gate", "hears": "near", "lines": [
+      { "id": "tables", "who": "m9-grandmother", "how": "moving", "text": "You said come and see the tables. I should have.", "tone": "rueful", "cue": "passes-the-third-row", "if": { "chose": [ "m9", "family", "home" ] } }
+    ] },
+    { "id": "hatch", "from": "2. The pump pit", "hears": "near", "lines": [
+      { "id": "open", "who": "mrs-au", "how": "moving", "text": "Leave it open. The next street can breathe off that.", "tone": "over her shoulder, practical" }
+    ] },
+    { "id": "iron-door", "from": "5. The iron door / 6. The button is already there", "hears": "near", "lines": [
+      { "id": "start", "who": "mrs-au", "how": "moving", "text": "What does that thing of yours start on?", "tone": "curious, not looking up" },
+      { "id": "six", "who": "tao", "how": "moving", "text": "Six hundred and twelve.", "tone": "plain" },
+      { "id": "eight", "who": "mrs-au", "how": "moving", "text": "Then you want eight hundred and twelve.", "tone": "correcting him" },
+      { "id": "short", "who": "mrs-au", "how": "shout", "text": "One short!", "tone": "sharp, alarmed", "hears": "around", "cue": "eight-hundred-and-eleven" },
+      { "id": "shut", "who": "m11-sergeant", "how": "moving", "text": "Shut it. It won't open again with the water against it.", "tone": "sure of it, unhappy", "cue": "eight-hundred-and-eleven" },
+      { "id": "you", "who": "kit", "how": "moving", "text": "You didn't do you.", "tone": "small, exact", "cue": "eight-hundred-and-twelve" }
+    ] },
+    { "id": "street-before", "from": "In the street", "hears": "near", "lines": [
+      { "id": "push", "who": "street", "how": "street", "han": "別擠，大家都上得去。", "text": "Don't push. We're all going up." },
+      { "id": "warm", "who": "street", "how": "street", "han": "他們叫我們帶件暖的。", "text": "They said bring something warm." },
+      { "id": "key", "who": "street", "how": "street", "han": "鑰匙我交給隔壁了。隔壁也走了。", "text": "I left the key with next door. They've gone too." },
+      { "id": "comes", "who": "street", "how": "street", "han": "噓，該來的時候就來了。", "text": "Shh. It'll come when it comes." }
+    ] },
+    { "id": "street-after", "from": "In the street", "hears": "near", "lines": [
+      { "id": "under", "who": "street", "how": "street", "han": "她放他鑽過去的。她攔得住。", "text": "She let him go under it. She could have stopped him." },
+      { "id": "lucky", "who": "street", "how": "street", "han": "河邊的人都搬走了，命真好。", "text": "Riverside's all moved, then. Lucky things." },
+      { "id": "hum", "who": "street", "how": "street", "han": "那聲音？鑄造廠嘛，一直都是。", "text": "That hum? Foundry. It's always been the foundry." },
+      { "id": "lamps", "who": "street", "how": "street", "han": "今晚鬼燈又多了。", "text": "More of those ghost lamps tonight." }
+    ] }
+  ]
+}

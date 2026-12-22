@@ -1,0 +1,13 @@
+{
+  "id": "m17/long-cell",
+  "kind": "main",
+  "from": "missions/m16-m20.md, M17, D. The long cell",
+  "hears": "near",
+  "steps": [
+    { "id": "twelve", "who": "m17-cook", "text": "There were twelve of us. Is Ping alive?", "tone": "hoarse, urgent" },
+    { "id": "safe", "who": "tao", "text": "He's safe. The whole ward heard him.", "tone": "quick to tell her" },
+    { "id": "thieves", "who": "m17-cook", "text": "First they called us thieves. Then they'd seen the film.", "tone": "dry" },
+    { "note": "She ties up her sleeves." }
+  ],
+  "skip": "General Mok has the key. Go to the pool."
+}
