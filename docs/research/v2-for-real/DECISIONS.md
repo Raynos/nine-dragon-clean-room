@@ -248,3 +248,18 @@ document. Planning is still open: more will be added before the plan is locked.
 
 - Dragon Gate Square has no boss of its own. It is home. Every boss Tao has beaten can
   come there for a rematch. The other 23 districts keep one boss each.
+
+## How strong, and what may be built now (22 December)
+
+- **To lock the plan, nothing in the city may fall at normal load:** its own weight, full
+  crowds and a full typhoon, in the repaired tester. Twice the load is a goal. What misses
+  it is listed, and the build can strengthen it later.
+- **The owner has said yes to starting the build** of every part that does not wait for the
+  finished city. Rows marked Waits stay shut until the owner says yes to the city.
+
+## Faces, art and helpers (22 December)
+
+- **Ren Tao is made from the free head.** Epic's stays in reserve, above all for Zhen.
+- **Codex CLI does the art and the mockups:** pictures, reference sheets, signs, posters
+  and painted surfaces. Opus 5.6 does everything else, with as many helpers as the work needs.
+- **The goal:** finish the plan, then build it to the end.
