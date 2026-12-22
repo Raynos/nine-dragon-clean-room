@@ -4,7 +4,7 @@
   "steps": [
     { "id": "barrel", "text": "Ask Mr Chor's daughter why he's in the road", "goal": { "do": "talk", "to": "chor-daughter", "talk": "the-red-scarf/barrel" }, "from": "The rain barrel" },
     { "id": "swings", "text": "Stay hidden. Bring a man down each time he swings", "goal": { "do": "play", "what": "three-swings" }, "from": "The rain barrel" },
-    { "id": "chor", "text": "", "goal": { "do": "choose", "at": "rain-barrel", "talk": "the-red-scarf/chair", "options": [ { "id": "told", "text": "Tell them it was me, sir." }, { "id": "hidden", "text": "I was never here." } ] }, "shown": false, "from": "The rain barrel" },
+    { "id": "chor", "text": "", "goal": { "do": "choose", "at": "rain-barrel", "talk": "the-red-scarf/chair", "options": [ { "id": "told", "text": "I'll tell them it was me, sir." }, { "id": "hidden", "text": "I was never here." } ] }, "shown": false, "from": "The rain barrel" },
     { "id": "told", "text": "", "goal": { "do": "talk", "to": "chair-in-the-road", "talk": "the-red-scarf/told" }, "shown": false, "only": { "chose": [ "the-red-scarf", "chor", "told" ] }, "gives": "red-scarf", "from": "The rain barrel" }
   ],
   "street": [

@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "note": "People are having their supper on the steps, by candles. They move their bowls for him, politely." },
-    { "id": "bookkeeper", "who": "cards-woman", "text": "I was a bookkeeper. He was a plumber. Mind the late cat.", "tone": "cheerful, in the past" },
+    { "id": "bookkeeper", "who": "cards-woman", "text": "I was a bookkeeper. He was a plumber. That's his bowl.", "tone": "cheerful, in the past" },
     { "id": "april", "who": "cards-woman", "text": "We all died in April. You don't get a light bill.", "tone": "proud of it" },
     { "id": "midnight", "who": "cards-woman", "text": "Now there's nobody on their map, and the fans stop at midnight.", "tone": "worried" },
     { "id": "all", "who": "tao", "text": "All of you? On one day?", "tone": "counting" },

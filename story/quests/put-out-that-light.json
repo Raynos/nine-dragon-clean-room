@@ -4,7 +4,7 @@
   "steps": [
     { "id": "scarf", "text": "Put the scarf on, and go on without a light", "goal": { "do": "press", "at": "wet-scarf", "ask": { "button": "interact", "how": "click" } }, "from": "The lane" },
     { "id": "dark", "text": "", "goal": { "do": "talk", "to": "sau-overhead", "talk": "put-out-that-light/dark" }, "shown": false, "from": "The lane" },
-    { "id": "lamps", "text": "Put out three lamps. Then the men", "goal": { "do": "beat", "foes": "copper-thieves" }, "from": "The lane" },
+    { "id": "lamps", "text": "Put out the three lamps. Then fight the men in the dark", "goal": { "do": "beat", "foes": "copper-thieves" }, "from": "The lane" },
     { "id": "gas", "text": "", "goal": { "do": "choose", "at": "sau-corner", "talk": "put-out-that-light/corner", "options": [ { "id": "out", "text": "Let it out." }, { "id": "brick", "text": "Brick it up." } ] }, "shown": false, "from": "The lane" },
     { "id": "row", "text": "Lay the last row", "goal": { "do": "press", "at": "last-row", "ask": { "button": "interact", "how": "hold", "secs": 3 } }, "only": { "chose": [ "put-out-that-light", "gas", "brick" ] }, "from": "4b. Brick it up" }
   ],

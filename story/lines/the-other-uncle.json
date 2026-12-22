@@ -5,12 +5,12 @@
     { "id": "crowd", "from": "The rope", "hears": "around", "lines": [
       { "note": "A gold jacket, a grey wig, and forty people round it." },
       { "id": "isnt", "who": "rope-man", "how": "shout", "han": "是他！他沒死！", "text": "It's him! He isn't dead!", "tone": "shouting", "cue": "round-the-coat" },
-      { "id": "drowned", "who": "woman", "how": "shout", "han": "他開大壩的水淹我們！", "text": "He'd have drowned the lot of us!", "tone": "shouting", "cue": "round-the-coat" }
+      { "id": "drowned", "who": "woman", "how": "shout", "han": "他想淹死我們！", "text": "He'd have drowned the lot of us!", "tone": "shouting", "cue": "round-the-coat" }
     ] },
     { "id": "as-shing", "from": "3a. The voice", "hears": "around", "lines": [
       { "note": "He puts the wig straight, and goes down two steps, and lifts one hand.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
       { "id": "evening", "who": "mr-tai", "how": "moving", "text": "Good evening, Mrs Pang! Is that your good coat?", "tone": "warm and quick, another man", "cue": "lifts-one-hand", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
-      { "id": "tonight", "who": "mr-tai", "how": "moving", "text": "That's all for tonight. Up you get. Mind Mr Lau's foot.", "tone": "warm and quick", "cue": "lifts-one-hand", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } }
+      { "id": "tonight", "who": "mr-tai", "how": "moving", "text": "That's all for tonight. Up you get. Mind Mr Yu's foot.", "tone": "warm and quick", "cue": "lifts-one-hand", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } }
     ] },
     { "id": "as-himself", "from": "3b. His own", "hears": "around", "lines": [
       { "note": "He takes off the wig. He goes down five steps, and has to hold on to the rail.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
@@ -25,7 +25,7 @@
     ] },
     { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
       { "note": "The voice. Nine o'clock, in the court, in front of a dead screen. He has the jacket on. There are twenty of them, and some new ones.", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
-      { "id": "goodnight", "who": "mr-tai", "how": "moving", "text": "Goodnight, Mrs Pang. Goodnight, Mr Lau.", "tone": "warm and quick, tired", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
+      { "id": "goodnight", "who": "mr-tai", "how": "moving", "text": "Goodnight, Mrs Pang. Goodnight, Mr Yu.", "tone": "warm and quick, tired", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
       { "id": "meant", "who": "mr-tai", "how": "moving", "text": "I only meant it for the once.", "tone": "himself, low", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "shing" ] } },
       { "note": "His own. He's outside the station, in a jersey, with a bowl.", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },
       { "id": "noodles", "who": "mr-tai", "how": "moving", "text": "I only said I was hungry. She gave me the noodles.", "tone": "surprised by it", "cue": "passing-by", "if": { "chose": [ "the-other-uncle", "voice", "own" ] } },

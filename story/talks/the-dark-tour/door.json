@@ -5,10 +5,10 @@
   "hears": "near",
   "steps": [
     { "note": "A glove falls. A bun does, in its paper. Behind the party old hands come out from the wall, and there's nothing on the step any more. The player follows them up, to where an old man is holding open a door that has no house behind it." },
-    { "id": "theyll", "who": "grey-driver", "text": "Mind your head, sir. They'll be here at nine, for the guests.", "tone": "formal, holding the door" },
+    { "id": "theyll", "who": "grey-driver", "text": "Mind your head. They'll be here at nine, for the guests.", "tone": "formal, holding the door" },
     { "id": "whoevers", "who": "grey-driver", "text": "They hit whoever's nearest. It was a lady's arm on Monday.", "tone": "formal" },
-    { "id": "want", "who": "tao", "text": "What do you want them to see?", "tone": "practical" },
-    { "id": "nothing", "who": "grey-driver", "text": "Nothing, sir. I'd like them to hear it.", "tone": "formal, dry" }
+    { "id": "want", "who": "tao", "text": "What do you want done?", "tone": "practical" },
+    { "id": "frighten", "who": "grey-driver", "text": "Frighten them off. In the dark, if you would.", "tone": "formal, exact" }
   ],
   "skip": "Guards are breaking arms on this street. Frighten them out of it."
 }

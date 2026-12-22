@@ -28,7 +28,7 @@
     ] },
     { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
       { "note": "Brought back.", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
-      { "id": "anything", "who": "cards-woman", "how": "moving", "text": "I am eleven months behind. I have never owed anything.", "tone": "proud of it", "cue": "passing-by", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
+      { "id": "anything", "who": "cards-woman", "how": "moving", "text": "I am a year behind. I have never owed anything.", "tone": "proud of it", "cue": "passing-by", "if": { "chose": [ "dead-on-paper", "cards", "back" ] } },
       { "note": "She sounds quite proud of it. On the third floor the window is open, and the chair is empty. Stayed dead. She's on the cellar steps, with a rag round each hand.", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } },
       { "id": "handwriting", "who": "cards-woman", "how": "moving", "text": "I had very good handwriting.", "tone": "looking at her hands", "cue": "passing-by", "if": { "chose": [ "dead-on-paper", "cards", "dead" ] } }
     ] },

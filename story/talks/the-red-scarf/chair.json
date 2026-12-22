@@ -11,7 +11,7 @@
     { "id": "eleven", "who": "mr-chor", "text": "There were eleven of us, by the end.", "tone": "holding on to it" },
     { "note": "His hand is on his knee, and it won't keep still. He puts the other one over it." },
     { "choice": "chor", "changes": 1, "replies": [
-        { "id": "told", "text": "Tell them it was me, sir.", "tone": "low" },
+        { "id": "told", "text": "I'll tell them it was me, sir.", "tone": "low" },
         { "id": "hidden", "text": "I was never here.", "tone": "low" }
     ] }
   ],

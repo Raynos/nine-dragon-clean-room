@@ -13,7 +13,7 @@
     { "note": "She isn't looking at him. She has the rifle in her hands, and she's looking down at the street through the sight." },
     { "id": "choosing", "who": "ngai", "text": "There's a woman choosing a cabbage. She's put it back.", "tone": "through the sight" },
     { "id": "somebody", "who": "ngai", "text": "Somebody comes and asks for this every week. They always will.", "tone": "through the sight" },
-    { "id": "searchlights", "who": "ngai", "text": "There's eleven searchlights over your last street. I counted.", "tone": "to Tao, not looking" },
+    { "id": "searchlights", "who": "ngai", "text": "There's eleven searchlights on the street under the last tower. I counted.", "tone": "to Tao, not looking" },
     { "choice": "rifle", "changes": 1, "replies": [
         { "id": "break", "text": "Break it.", "tone": "gentle" },
         { "id": "keep", "text": "Keep it. I'll need you.", "tone": "straight" }

@@ -8,7 +8,7 @@
     ] },
     { "id": "hidden", "from": "4b. Never here", "hears": "near", "lines": [
       { "note": "Tao goes up a drainpipe. Below him they're coming back with brooms.", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } },
-      { "id": "thats", "who": "mr-chor", "how": "moving", "text": "Mind the glass. That's four a pane.", "tone": "happy, cross", "cue": "they-bring-brooms", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } }
+      { "id": "thats", "who": "mr-chor", "how": "moving", "text": "Watch the glass. That's four a pane.", "tone": "happy, cross", "cue": "they-bring-brooms", "if": { "chose": [ "the-red-scarf", "chor", "hidden" ] } }
     ] },
     { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
       { "note": "Told. The daughter is at the door, with a string bag.", "if": { "chose": [ "the-red-scarf", "chor", "told" ] } },

@@ -9,7 +9,7 @@
     { "id": "whats", "who": "tao", "text": "What's in it?", "tone": "low" },
     { "id": "others", "who": "miss-chau", "text": "Sugar. One kind. The others were all closed down.", "tone": "discreet" },
     { "note": "She opens the door the width of a hand. It has two names on it, and a number: 任濤勝任真。二百。 Ren Tao to beat Ren Zhen. Two hundred." },
-    { "id": "hundred", "who": "miss-chau", "text": "Two hundred spoons for one. I thought you'd be taller.", "tone": "amused, looking him over" },
+    { "id": "hundred", "who": "miss-chau", "text": "Two hundred spoons for one. It doesn't sell.", "tone": "looking him over, dry" },
     { "id": "gentleman", "who": "miss-chau", "text": "One other gentleman has had some. He comes on Fridays.", "tone": "discreet" }
   ],
   "skip": "One bet is still open: you against Zhen, at two hundred to one."

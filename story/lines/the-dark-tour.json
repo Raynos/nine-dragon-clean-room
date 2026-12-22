@@ -7,15 +7,15 @@
     ] },
     { "id": "hunt", "from": "One lamp at a time", "hears": "around", "lines": [
       { "note": "Seven guards in a line, each with a lamp. The player's over them, on beams and brackets. He takes the last one first. A lamp goes out, and there's a short noise. The next man turns round." },
-      { "id": "messing", "who": "guard", "how": "shout", "han": "老六？別鬧了。", "text": "Six? Stop messing about.", "tone": "uneasy", "cue": "first-lamp-gone" }
+      { "id": "messing", "who": "guard", "how": "shout", "han": "老六？別鬧了。", "text": "Number Six? Stop messing about.", "tone": "uneasy", "cue": "first-lamp-gone" }
     ] },
     { "id": "coat", "from": "4a. It isn't safe", "hears": "near", "lines": [
       { "note": "The match goes out. She stands there for a bit longer. Then she goes down, with her hand on the wall, and at the bottom she turns left. He comes forward and feels about on the steps. She has dropped the photograph.", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } },
-      { "id": "mothers", "who": "grey-driver", "how": "moving", "text": "That's her mother's coat, sir. It wants taking in.", "tone": "formal, not quite steady", "cue": "picks-it-up", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } }
+      { "id": "mothers", "who": "grey-driver", "how": "moving", "text": "That's her mother's coat. It wants taking in.", "tone": "formal, not quite steady", "cue": "picks-it-up", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } }
     ] },
     { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
       { "note": "Driven out. There are two parties a night. The old people have full bags. He's at the top, with the door.", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } },
-      { "id": "business", "who": "grey-driver", "how": "moving", "text": "Business is very good, sir. Mind your head.", "tone": "formal, holding the door", "cue": "passing-by", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } },
+      { "id": "business", "who": "grey-driver", "how": "moving", "text": "Business is very good. Mind your head.", "tone": "formal, holding the door", "cue": "passing-by", "if": { "chose": [ "the-dark-tour", "visitor", "home" ] } },
       { "note": "The photograph is sticking out of his top pocket. Stepped out. She's going from step to step, with a pot and a spoon.", "if": { "chose": [ "the-dark-tour", "visitor", "behind" ] } },
       { "id": "flight", "who": "lone-visitor", "how": "moving", "text": "He won't let me up the last flight. He says it isn't tidy.", "tone": "amused, giving nothing up", "cue": "passing-by", "if": { "chose": [ "the-dark-tour", "visitor", "behind" ] } },
       { "note": "Guide Ting is sitting on his table.", "if": { "chose": [ "the-dark-tour", "visitor", "behind" ] } },
@@ -23,7 +23,7 @@
     ] },
     { "id": "rich-gate", "from": "A week later", "hears": "near", "lines": [
       { "note": "In M16, with a price on the hat, if she found him, one gate in the rich streets is open. He's holding it, in a jacket that's been cleaned.", "if": { "all": [ { "on": "m16" }, { "chose": [ "the-dark-tour", "visitor", "behind" ] } ] } },
-      { "id": "mind", "who": "grey-driver", "how": "moving", "text": "Mind your head, sir.", "tone": "formal", "cue": "gate-held-open", "if": { "all": [ { "on": "m16" }, { "chose": [ "the-dark-tour", "visitor", "behind" ] } ] } }
+      { "id": "mind", "who": "grey-driver", "how": "moving", "text": "Mind your head.", "tone": "formal", "cue": "gate-held-open", "if": { "all": [ { "on": "m16" }, { "chose": [ "the-dark-tour", "visitor", "behind" ] } ] } }
     ] },
     { "id": "street-before", "from": "The street", "hears": "near", "lines": [
       { "id": "dark", "who": "street", "how": "street", "text": "They pay to be in the dark. I get it free." },

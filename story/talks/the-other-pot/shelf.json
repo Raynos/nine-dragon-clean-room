@@ -11,7 +11,7 @@
     { "id": "streets", "who": "bik-ha", "text": "He signs that with his fruit. It's some more streets.", "tone": "nodding at the shelf" },
     { "choice": "pot", "changes": 1, "replies": [
         { "id": "cook", "text": "Give me a pan.", "tone": "asking for it" },
-        { "id": "serve", "text": "It's nearly eight.", "tone": "quiet" }
+        { "id": "serve", "text": "Then send it up.", "tone": "quiet" }
     ] }
   ],
   "skip": "Bik-ha thinks her sister drowned. The blue pot's poison, and goes up at eight."

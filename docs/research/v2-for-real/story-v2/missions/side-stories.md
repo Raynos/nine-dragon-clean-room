@@ -2,7 +2,8 @@
 
 Thirty, each with a choice. The list is the plan of each, and all thirty are
 written out in full after it. Facts come from
-[FOUNDATIONS.md](../FOUNDATIONS.md) and the [bible](../both-hands-bible.md), counts and pay from the [zone
+[FOUNDATIONS.md](../FOUNDATIONS.md) and the
+[bible](../both-hands-bible.md), counts and pay from the [zone
 chapter](../../plan/zone.md), limits on talk from the [talk
 study](../study-text-talk.md). Names and Chinese are in [NAMES.md](../NAMES.md).
 
@@ -1749,7 +1750,9 @@ waistcoat, and opens it. There is a new brass tooth in it.
 > **Chu:** It's ten minutes. The upper stair has them. Two women sew up there.
 >
 > **Chu:** Ten minutes is four cuffs. Four cuffs is the rent.
->
+
+He looks up, at the third window on the upper stair. He looks for a while.
+
 > **Tao:** Who's in the third window?
 >
 > **Chu:** My sister. She doesn't sew.
@@ -1910,8 +1913,8 @@ Kam comes in backwards, with two full buckets, and sees the drawer open.
 
 He puts the buckets down without spilling any.
 
-> **Kam:** They got their places, though. My wife's street went up. All three of
-> them.
+> **Kam:** My wife and boys were at her mother's. That street went up. They're
+> all right.
 
 Tao looks at the boots by the bed. He doesn't say anything.
 
@@ -2176,7 +2179,7 @@ is a cupboard. On the inside of its door is a slate.
 She opens the door the width of a hand. It has two names on it, and a number:
 任濤勝任真。二百。 *Ren Tao to beat Ren Zhen. Two hundred.*
 
-> **Miss Chau:** Two hundred spoons for one. I thought you'd be taller.
+> **Miss Chau:** Two hundred spoons for one. It doesn't sell.
 >
 > **Miss Chau:** One other gentleman has had some. He comes on Fridays.
 
@@ -2223,7 +2226,7 @@ is 給戲班蓋屋頂。 *For the company's roof.*
 off. It's a big one, and it's full, and every coin in it is in a twist of paper
 with somebody's name on.
 
-> **Miss Chau:** Miss Fei's machine was up in the well. I've seen the picture.
+> **Miss Chau:** I've seen Miss Fei's picture, from the New Tower. You won.
 >
 > **Miss Chau:** So that's two hundred months I owe him.
 >
@@ -2529,7 +2532,8 @@ She goes out onto the landing, and he goes after her. She talks low.
 
 *Through the wall.* **Leung:** I say sorry to him every morning. When he calls.
 
-*If skipped:* "Ming's alive, and his wife always knew. Leung used to hit her."
+*If skipped:* "Ming's alive, and Mrs Leung always knew. Her husband used to hit
+her."
 
 - **[Held]** "Leung. Ming's alive."
 - **[Held]** "I'll say nothing to him."
@@ -2576,7 +2580,7 @@ He doesn't ask anything else.
 
 > **Mrs Leung:** When the lights went, who else was going to do it?
 >
-> **Mrs Leung:** It took eleven minutes. It took me a week to put up.
+> **Mrs Leung:** It took a quarter of an hour. It took me a week to put up.
 
 He's reading a newspaper aloud, an old one, with all the voices, to nobody. She
 has her back to him. She hasn't moved to a table further off.
@@ -2621,6 +2625,8 @@ folded beside him. On his right wrist is a red wool band.
 He picks up his cup with that hand, to show him. It slides through his fingers.
 He catches it with the other. He has had practice.
 
+> **Cheuk:** That was the cable car. Book calls it a fall.
+
 > **Cheuk:** Miss a shift, and we're out of the flat. That's in the book as
 > well.
 >
@@ -2664,7 +2670,7 @@ she expects it.
 She doesn't look up. One of the boys has started to cough, and she puts her hand
 on his back.
 
-> **Nurse:** I've eleven at home worse than this one. It's up to you.
+> **Nurse:** I've seven at home worse than this one. It's up to you.
 
 The lamp on the balcony has stopped moving.
 
@@ -2676,7 +2682,7 @@ loses his home."
 
 ### 4a. Go back
 
-> **Nurse:** All right. Up we go. Mind your fingers.
+> **Nurse:** All right. Up we go. Watch your fingers.
 
 The pram goes up the wall empty. At two Cheuk is waiting on the back stair, with
 his boots already on.
@@ -2795,8 +2801,7 @@ The ink is still wet on some.
 >
 > **Hui:** I took a parcel up to the tower's letter room. They've a furnace.
 >
-> **Hui:** Everything anybody writes to them. So what do I put through the door?
-> That card?
+> **Hui:** They burn every letter. So what do I put through the door? That card?
 >
 > **Hui:** Third floor left had stopped lighting her stove, before.
 >
@@ -2924,8 +2929,8 @@ drawers from floor to roof, a rolling ladder, one lamp to an aisle.
 People are having their supper on the steps, by candles. They move their bowls
 for him, politely.
 
-> **Woman with the cards:** I was a bookkeeper. He was a plumber. Mind the late
-> cat.
+> **Woman with the cards:** I was a bookkeeper. He was a plumber. That's his
+> bowl.
 >
 > **Woman with the cards:** We all died in April. You don't get a light bill.
 >
@@ -3038,7 +3043,7 @@ The clerk looks at the card again, and at the queue. She calls the next one.
 
 *Brought back.*
 
-> **Woman with the cards:** I am eleven months behind. I have never owed
+> **Woman with the cards:** I am a year behind. I have never owed
 > anything.
 
 She sounds quite proud of it. On the third floor the window is open, and the
@@ -3179,7 +3184,7 @@ Three of them come for him.
 *Shown.* Her mother is sitting outside the guardhouse, on a chair she has
 brought, with a dish in her lap.
 
-> **Her mother:** Thursday, they say. I've told them there'll be ten of us.
+> **Her mother:** Visiting's on Thursday. I've told them there'll be ten of us.
 
 *Kept out.* The groom is in the lane, in a cook's apron. He's putting plates on
 a tray. He sees the hat.
@@ -3271,7 +3276,7 @@ His hand is on his knee, and it won't keep still. He puts the other one over it.
 *If skipped:* "If the lane finds out, he's safe, and nobody will stand up
 again."
 
-- **[Held]** "Tell them it was me, sir."
+- **[Held]** "I'll tell them it was me, sir."
 - **[Held]** "I was never here."
 
 ### 4a. Tell them
@@ -3290,7 +3295,7 @@ He goes in. He leaves the chair.
 
 Tao goes up a drainpipe. Below him they're coming back with brooms.
 
-> **Mr Chor:** Mind the glass. That's four a pane.
+> **Mr Chor:** Watch the glass. That's four a pane.
 
 **In M16** there's a red scarf in the rich streets, tied to a rail, with nobody
 near it. He'd done it again, up there, without Tao.
@@ -3364,7 +3369,7 @@ at the far end, and men behind them with sacks of copper wire.
 *If skipped:* "The lane's full of gas. Put out the thieves' lamps before
 anything else."
 
-*Goal:* Put out three lamps. Then the men.
+*Goal:* Put out the three lamps. Then fight the men in the dark.
 
 ### 2. Three lamps
 
@@ -3846,7 +3851,8 @@ him.
 ### 4b. Underneath
 
 The player picks his own place: a rail on the dark side, where no window looks.
-He hangs from his hook by one arm. Then a rope goes slack, somewhere above him.
+His hook is in the wall, he has both feet on the ledge, and one arm is out for
+Wing. Then a rope goes slack, somewhere above him.
 
 *Goal:* Catch Wing.
 
@@ -3922,13 +3928,13 @@ A glove falls. A bun does, in its paper. Behind the party old hands come out
 from the wall, and there's nothing on the step any more. The player follows them
 up, to where an old man is holding open a door that has no house behind it.
 
-> **Man in grey:** Mind your head, sir. They'll be here at nine, for the guests.
+> **Man in grey:** Mind your head. They'll be here at nine, for the guests.
 >
 > **Man in grey:** They hit whoever's nearest. It was a lady's arm on Monday.
 >
-> **Tao:** What do you want them to see?
+> **Tao:** What do you want done?
 >
-> **Man in grey:** Nothing, sir. I'd like them to hear it.
+> **Man in grey:** Frighten them off. In the dark, if you would.
 
 There's a square on the front of his jacket where the grey is darker. Something
 was sewn there for a long time.
@@ -3944,7 +3950,7 @@ Seven guards in a line, each with a lamp. The player's over them, on beams and
 brackets. He takes the last one first. *A lamp goes out, and there's a short
 noise.* The next man turns round.
 
-> **Shout, guard:** 老六？別鬧了。 Six? Stop messing about.
+> **Shout, guard:** 老六？別鬧了。 Number Six? Stop messing about.
 
 When there are two left, they walk back to back. When there's one, he puts his
 lamp down on a step and goes home. The guests are screaming, and very happy.
@@ -3986,7 +3992,7 @@ her hand on the wall, and at the bottom she turns left.
 
 He comes forward and feels about on the steps. She has dropped the photograph.
 
-> **Man in grey:** That's her mother's coat, sir. It wants taking in.
+> **Man in grey:** That's her mother's coat. It wants taking in.
 
 ### 4b. Behind you
 
@@ -4008,7 +4014,7 @@ herself, pushing a cart. It has a bad wheel.
 *Driven out.* There are two parties a night. The old people have full bags. He's
 at the top, with the door.
 
-> **Man in grey:** Business is very good, sir. Mind your head.
+> **Man in grey:** Business is very good. Mind your head.
 
 The photograph is sticking out of his top pocket.
 
@@ -4023,7 +4029,7 @@ Guide Ting is sitting on his table.
 **In M16,** with a price on the hat, *if she found him,* one gate in the rich
 streets is open. He's holding it, in a jacket that's been cleaned.
 
-> **Man in grey:** Mind your head, sir.
+> **Man in grey:** Mind your head.
 
 *If she didn't,* it's locked.
 
@@ -4234,7 +4240,8 @@ isn't watching. He sends the trolley down the aisle, and walks behind it. He
 moves a chair with his foot, a hand's width, and a minute later it's where Tao
 steps back.
 
-- He says *May I?* before he throws anything.
+- He says *May I?* once, before the first throw. After that he only dips his
+  head.
 - He won't fight with his back to the glass, and he won't let Tao either.
 - He gets tired, but his feet stay neat. When one of them drags, that's the end
   of it.
@@ -4247,7 +4254,7 @@ knees. There's a ticket in one of them, with a number on it.
 
 ### 3. Forty-seven
 
-> **Mr Suen:** Third from the window. Please don't point.
+> **Mr Suen:** Third from the window. My daughter. Please don't point.
 >
 > **Mr Suen:** She's paid for until Friday. There's a long list for that bed.
 >
@@ -4258,7 +4265,7 @@ knees. There's a ticket in one of them, with a number on it.
 *If skipped:* "The fee pays for his daughter's bed. Mr Suen would take another
 name."
 
-- **[Held]** "I'm sorry, Mr Suen."
+- **[Held]** "I can't let you go on."
 - **[Held]** "They're calling you."
 
 ### 4a. I'm sorry
@@ -4380,7 +4387,7 @@ a space at the bottom.
 up at eight."
 
 - **[Held]** "Give me a pan."
-- **[Held]** "It's nearly eight."
+- **[Held]** "Then send it up."
 
 ### 3a. Give me a pan
 
@@ -4404,7 +4411,7 @@ mouth. The clock over the door goes from four minutes to eight, to three.
 She picks up the blue pot, in both hands, and pours it down the sink. She runs
 the water for a long time.
 
-### 3b. It's nearly eight
+### 3b. Then send it up
 
 She wipes the rim of the bowl with a cloth, puts the lid on, and slides up the
 door of the little lift.
@@ -4603,7 +4610,7 @@ there. Seven came back.
 better luggage. The tenth is on the platform. They're thinner. They know most of
 the others by sight.
 
-> **Man from car four:** Seven. We waited for you. What happened? Who chose?
+> **Man from car four:** Seven. We kept you a place.
 
 Nobody answers. The boy has seen the hat.
 
@@ -4701,7 +4708,8 @@ at the street through the sight.
 >
 > **Ngai:** Somebody comes and asks for this every week. They always will.
 >
-> **Ngai:** There's eleven searchlights over your last street. I counted.
+> **Ngai:** There's eleven searchlights on the street under the last tower. I
+> counted.
 
 *If skipped:* "With her rifle Ngai can cover you. She'll never sleep in one room
 twice."
@@ -5041,8 +5049,8 @@ children knocks at the first.
 
 ### 4b. Keep it
 
-He looks at Tao for a moment. He's gone, with the sack. Ten minutes later there
-are only nine nails without a complaint, and then ten homes have been robbed.
+He looks at Tao for a moment. He's gone, with the sack. Ten minutes later the
+tenth home has been robbed as well, and every nail on the street is bare.
 
 > **Woman on the step:** You sat in there all that time, and he had my blankets.
 
@@ -5077,7 +5085,7 @@ blankets on a step, folded.
   *(Take the hat in.)*
 - *After, in the street:* "I ask who it is now. I never used to." / "He stood
   there. He didn't run."
-- *After, kept:* "It came back dry. Out of that!" / "She says goodnight to him
+- *After, kept:* "It came back dry. In that rain!" / "She says goodnight to him
   and all."
 
 ## The one with a wig: The Other Uncle
@@ -5104,7 +5112,7 @@ A gold jacket, a grey wig, and forty people round it.
 >
 > **Mr Tai:** I only do the wave. I do it for noodles. Ask anybody.
 >
-> **Shout, woman:** 他開大壩的水淹我們！ He'd have drowned the lot of us!
+> **Shout, woman:** 他想淹死我們！ He'd have drowned the lot of us!
 
 Every light goes on for a second. He's a head too short. There's a gap in his
 teeth. His own hair is coming out at the side. Then it's dark again, and it's
@@ -5156,8 +5164,8 @@ He puts the wig straight, and goes down two steps, and lifts one hand.
 
 > **Mr Tai,** *as Uncle Shing:* Good evening, Mrs Pang! Is that your good coat?
 >
-> **Mr Tai,** *as Uncle Shing:* That's all for tonight. Up you get. Mind Mr
-> Lau's foot.
+> **Mr Tai,** *as Uncle Shing:* That's all for tonight. Up you get. Mind Mr Yu's
+> foot.
 
 Twenty umbrellas go down. They get up, and they come up the steps, two by two,
 smiling at him.
@@ -5199,7 +5207,7 @@ umbrella up, and somebody has closed his eyes.
 *The voice.* Nine o'clock, in the court, in front of a dead screen. He has the
 jacket on. There are twenty of them, and some new ones.
 
-> **Mr Tai,** *as Uncle Shing:* Goodnight, Mrs Pang. Goodnight, Mr Lau.
+> **Mr Tai,** *as Uncle Shing:* Goodnight, Mrs Pang. Goodnight, Mr Yu.
 >
 > **Mr Tai:** I only meant it for the once.
 

@@ -11,7 +11,7 @@
     { "id": "water", "who": "tao", "text": "When did the water come on?", "tone": "gentle" },
     { "id": "nine", "who": "kam", "text": "Nine.", "tone": "barely" },
     { "note": "He puts the buckets down without spilling any." },
-    { "id": "places", "who": "kam", "text": "They got their places, though. My wife's street went up. All three of them.", "tone": "holding on to it" }
+    { "id": "mothers", "who": "kam", "text": "My wife and boys were at her mother's. That street went up. They're all right.", "tone": "holding on to it" }
   ],
   "skip": "It was Kam. He meant no harm. Kam thinks his family went up."
 }

@@ -7,6 +7,7 @@
     { "note": "He's sitting on a step in the vest and trousers of his uniform. The jacket is folded beside him. On his right wrist is a red wool band." },
     { "id": "arrest", "who": "cheuk", "text": "Book says I should arrest you. Have a seat.", "tone": "mild, not getting up" },
     { "note": "He picks up his cup with that hand, to show him. It slides through his fingers. He catches it with the other. He has had practice." },
+    { "id": "cable", "who": "cheuk", "text": "That was the cable car. Book calls it a fall.", "tone": "a fact, with no blame in it" },
     { "id": "thats", "who": "cheuk", "text": "Miss a shift, and we're out of the flat. That's in the book as well.", "tone": "flat" },
     { "id": "collar", "who": "cheuk", "text": "So it's ten till two. It's my name on the collar.", "tone": "practical" },
     { "id": "what", "who": "tao", "text": "What do I do?", "tone": "wary" },

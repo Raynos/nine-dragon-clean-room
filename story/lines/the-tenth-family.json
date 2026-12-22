@@ -29,7 +29,7 @@
       { "note": "After the ending the gate stands open. Stopped, all ten families walked out through it together, to see what was there. Seven came back.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "stop" ] } ] } },
       { "id": "theres", "who": "car-four-man", "how": "moving", "text": "It's a road. It goes round a hill. Then there's a road.", "tone": "baffled", "cue": "open-gate", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "stop" ] } ] } },
       { "note": "Ran, the gate house is open too. The nine are getting down from a train, with better luggage. The tenth is on the platform. They're thinner. They know most of the others by sight.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
-      { "id": "happened", "who": "car-four-man", "how": "moving", "text": "Seven. We waited for you. What happened? Who chose?", "tone": "glad, then not", "cue": "on-the-platform", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
+      { "id": "seven", "who": "car-four-man", "how": "moving", "text": "Seven. We kept you a place.", "tone": "glad, then not", "cue": "on-the-platform", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
       { "note": "Nobody answers. The boy has seen the hat.", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } },
       { "id": "waved", "who": "car-seven-boy", "how": "moving", "text": "He was there. I waved.", "tone": "pleased to see him", "cue": "on-the-platform", "if": { "all": [ { "done": "m20" }, { "chose": [ "the-tenth-family", "train", "go" ] } ] } }
     ] },

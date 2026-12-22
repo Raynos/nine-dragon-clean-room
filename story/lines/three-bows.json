@@ -34,7 +34,7 @@
     ] },
     { "id": "week-later", "from": "A week later", "hears": "near", "lines": [
       { "note": "Shown. Her mother is sitting outside the guardhouse, on a chair she has brought, with a dish in her lap.", "if": { "chose": [ "three-bows", "door", "open" ] } },
-      { "id": "thursday", "who": "brides-mother", "how": "moving", "text": "Thursday, they say. I've told them there'll be ten of us.", "tone": "settled, waiting", "cue": "passing-by", "if": { "chose": [ "three-bows", "door", "open" ] } },
+      { "id": "visitings", "who": "brides-mother", "how": "moving", "text": "Visiting's on Thursday. I've told them there'll be ten of us.", "tone": "settled, waiting", "cue": "passing-by", "if": { "chose": [ "three-bows", "door", "open" ] } },
       { "note": "Kept out. The groom is in the lane, in a cook's apron. He's putting plates on a tray. He sees the hat.", "if": { "chose": [ "three-bows", "door", "shut" ] } },
       { "id": "knew", "who": "groom", "how": "moving", "text": "I knew them by the way they fell.", "tone": "level", "cue": "passing-by", "if": { "chose": [ "three-bows", "door", "shut" ] } }
     ] },

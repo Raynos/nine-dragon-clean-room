@@ -299,6 +299,7 @@ The number is the story.
 | 26 Mrs Tam    | 譚太太 Tán Tàitai   | Neighbours: 譚太太  |                  |
 | 26 Hin        | 阿軒 Ā Xuān         | Everyone: 阿軒      |                  |
 | 27 Tak        | 阿德 Ā Dé           | Street: 阿德        |                  |
+| 28 Mr Yu      | 余先生 (?) Yú       |                     | Only named       |
 | 28 Mr Tai     | 戴先生 Dài          | Crowd: 假成叔,      | dāi 呆, "stupid" |
 |               | Xiānsheng           | "fake Shing"        |                  |
 | 29 Mr Chiu    | 趙先生 Zhào         | Everyone: 老趙      |                  |
@@ -524,7 +525,8 @@ Doctor Lin 林醫生, Old Sze 施婆婆, Siu 蕭, General Mok 莫將軍.
 19 Guide Ting 丁導遊, 20 Jun 阿俊, 21 Mr Suen 孫先生, 22 Director Hau 侯董事,
 22 Bik-ha 碧霞, 22 Bik-ying 碧英, 23 Madam Yim 嚴夫人 (?), 24 Mui 梅,
 24 Yat 小逸, 24 Nin 阿年 (?), 25 Ngai 魏, 26 Mrs Tam 譚太太, 26 Hin 阿軒,
-27 Tak 阿德, 28 Mr Tai 戴先生, 29 Mr Chiu 趙先生, 30 Miss Ngan 顏小姐.
+27 Tak 阿德, 28 Mr Tai 戴先生, 28 Mr Yu 余先生 (?),
+29 Mr Chiu 趙先生, 30 Miss Ngan 顏小姐.
 
 *District bosses.*
 Luk 陸, Tsang 曾, Mrs Yiu 姚太太, Chow 周, Fok 霍, Szeto 司徒, Kwok 郭師傅,
@@ -766,7 +768,7 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | again!                          |
 | Side 27   | 誰啊？先報名字！ (?)           | Who is it? Say your name first! |
 | Side 28   | 是他！他沒死！ (?)             | It's him! He isn't dead!        |
-| Side 28   | 他開大壩的水淹我們！ (?)       | He'd have drowned the lot of    |
+| Side 28   | 他想淹死我們！ (?)             | He'd have drowned the lot of    |
 |           |                                | us!                             |
 | Side 29   | 就是他抄的表！ (?)             | He's the one who reads the      |
 |           |                                | meters!                         |

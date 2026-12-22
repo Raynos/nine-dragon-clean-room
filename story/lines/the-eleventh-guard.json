@@ -8,7 +8,7 @@
       { "id": "who-there", "who": "tao", "how": "shout", "han": "誰在那裡？", "text": "Who's there?" }
     ] },
     { "id": "goes-back", "from": "4a. Go back", "hears": "near", "lines": [
-      { "id": "fingers", "who": "pram-nurse", "how": "moving", "text": "All right. Up we go. Mind your fingers.", "tone": "gentle, to the boys", "cue": "over-the-wall-again", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } }
+      { "id": "fingers", "who": "pram-nurse", "how": "moving", "text": "All right. Up we go. Watch your fingers.", "tone": "gentle, to the boys", "cue": "over-the-wall-again", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } }
     ] },
     { "id": "lace", "from": "4b. The lace", "hears": "around", "lines": [
       { "note": "Tao goes down on one knee, with his back to the store. Behind him wheels go one way, and then, slower, they come back.", "if": { "chose": [ "the-eleventh-guard", "nurse", "through" ] } },

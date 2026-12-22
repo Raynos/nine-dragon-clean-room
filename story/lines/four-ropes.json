@@ -7,7 +7,7 @@
       { "id": "straight", "who": "riggers-widow", "how": "moving", "text": "I'd only just got these to hang straight.", "tone": "to nobody", "cue": "foot-of-the-tower", "if": { "chose": [ "four-ropes", "wing", "down" ] } }
     ] },
     { "id": "fall", "from": "4b. Underneath", "hears": "around", "lines": [
-      { "note": "The player picks his own place: a rail on the dark side, where no window looks. He hangs from his hook by one arm. Then a rope goes slack, somewhere above him. One long second. The catch pulls the hook half out of the wall. They swing in under a ledge, and Wing holds on to him with his arms and his legs, like a child.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
+      { "note": "The player picks his own place: a rail on the dark side, where no window looks. His hook is in the wall, he has both feet on the ledge, and one arm is out for Wing. Then a rope goes slack, somewhere above him. One long second. The catch pulls the hook half out of the wall. They swing in under a ledge, and Wing holds on to him with his arms and his legs, like a child.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
       { "id": "ropes", "who": "rigger", "how": "shout", "han": "繩子斷了！阿榮！", "text": "The rope's gone! Wing!", "tone": "screaming down", "cue": "rope-goes-slack", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
       { "note": "Down in the street a door opens. They both hear her come out.", "if": { "chose": [ "four-ropes", "wing", "fall" ] } },
       { "id": "coat", "who": "wing", "how": "moving", "text": "Has she got a coat on?", "tone": "holding on, in his ear", "hears": "near", "cue": "caught", "if": { "chose": [ "four-ropes", "wing", "fall" ] } }

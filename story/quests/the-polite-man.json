@@ -5,7 +5,7 @@
     { "id": "queue", "text": "Join the queue on the clinic stair", "goal": { "do": "talk", "to": "mr-suen-queue", "talk": "the-polite-man/queue" }, "from": "The queue" },
     { "id": "room", "text": "Go up to the waiting room with Mr Suen", "goal": { "do": "go", "at": "clinic-waiting-room" }, "from": "The queue" },
     { "id": "duel", "text": "", "goal": { "do": "beat", "foes": "polite-man" }, "shown": false, "from": "The queue" },
-    { "id": "suen", "text": "", "goal": { "do": "choose", "at": "mr-suen-chair", "talk": "the-polite-man/forty-seven", "options": [ { "id": "finish", "text": "I'm sorry, Mr Suen." }, { "id": "go", "text": "They're calling you." } ] }, "shown": false, "from": "The queue" },
+    { "id": "suen", "text": "", "goal": { "do": "choose", "at": "mr-suen-chair", "talk": "the-polite-man/forty-seven", "options": [ { "id": "finish", "text": "I can't let you go on." }, { "id": "go", "text": "They're calling you." } ] }, "shown": false, "from": "The queue" },
     { "id": "paid", "text": "", "goal": { "do": "talk", "to": "mr-suen-chair", "talk": "the-polite-man/paid" }, "shown": false, "only": { "chose": [ "the-polite-man", "suen", "go" ] }, "from": "The queue" }
   ],
   "street": [

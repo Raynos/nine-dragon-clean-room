@@ -5,7 +5,7 @@
     { "id": "bins", "text": "Ask the kitchen boy why he isn't tasting", "goal": { "do": "talk", "to": "kitchen-boy", "talk": "the-other-pot/bins" }, "from": "The back stair" },
     { "id": "blue", "text": "Go in by the kitchen, and look at the blue pot", "goal": { "do": "look", "at": "blue-pot" }, "from": "The back stair" },
     { "id": "kitchen", "text": "", "goal": { "do": "talk", "to": "bik-ha-stove", "talk": "the-other-pot/kitchen" }, "shown": false, "from": "The back stair" },
-    { "id": "pot", "text": "", "goal": { "do": "choose", "at": "bik-ha-stove", "talk": "the-other-pot/shelf", "options": [ { "id": "cook", "text": "Give me a pan." }, { "id": "serve", "text": "It's nearly eight." } ] }, "shown": false, "from": "The back stair" },
+    { "id": "pot", "text": "", "goal": { "do": "choose", "at": "bik-ha-stove", "talk": "the-other-pot/shelf", "options": [ { "id": "cook", "text": "Give me a pan." }, { "id": "serve", "text": "Then send it up." } ] }, "shown": false, "from": "The back stair" },
     { "id": "jars", "text": "Cook her sister's soup. Three jars out of twenty", "goal": { "do": "play", "what": "three-jars-of-twenty" }, "only": { "chose": [ "the-other-pot", "pot", "cook" ] }, "from": "3a. Give me a pan" },
     { "id": "bell", "text": "", "goal": { "do": "talk", "to": "bik-ha-stove", "talk": "the-other-pot/bell" }, "shown": false, "only": { "chose": [ "the-other-pot", "pot", "serve" ] }, "from": "3a. Give me a pan" },
     { "id": "bodyguard", "text": "Keep the bodyguard off the cook", "goal": { "do": "beat", "foes": "haus-bodyguard" }, "from": "The bodyguard" }

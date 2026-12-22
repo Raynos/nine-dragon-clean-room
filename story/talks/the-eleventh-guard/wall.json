@@ -9,7 +9,7 @@
     { "id": "bootlace", "who": "pram-nurse", "text": "He does his bootlace up about now. It takes him a good while.", "tone": "matter of fact" },
     { "id": "theres", "who": "tao", "text": "There's a man on the balcony.", "tone": "low" },
     { "note": "She doesn't look up. One of the boys has started to cough, and she puts her hand on his back." },
-    { "id": "eleven", "who": "pram-nurse", "text": "I've eleven at home worse than this one. It's up to you.", "tone": "gentle, not pushing" },
+    { "id": "seven", "who": "pram-nurse", "text": "I've seven at home worse than this one. It's up to you.", "tone": "gentle, not pushing" },
     { "note": "The lamp on the balcony has stopped moving." },
     { "choice": "nurse", "changes": 1, "replies": [
         { "id": "back", "text": "Go back. He's watching.", "tone": "low" },

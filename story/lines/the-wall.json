@@ -29,7 +29,7 @@
       { "id": "whats", "who": "leung", "how": "moving", "text": "What's that noise? Is that the wheels?", "tone": "not asking", "cue": "mings-table", "if": { "all": [ { "chose": [ "the-wall", "leung", "told" ] }, { "done": "m12" } ] } },
       { "note": "He doesn't ask anything else. If he wasn't, she's at one table and he's at the next.", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } },
       { "id": "lights", "who": "mrs-leung", "how": "moving", "text": "When the lights went, who else was going to do it?", "tone": "defending it", "cue": "two-tables", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } },
-      { "id": "minutes", "who": "mrs-leung", "how": "moving", "text": "It took eleven minutes. It took me a week to put up.", "tone": "dry", "cue": "two-tables", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } }
+      { "id": "quarter", "who": "mrs-leung", "how": "moving", "text": "It took a quarter of an hour. It took me a week to put up.", "tone": "dry", "cue": "two-tables", "if": { "all": [ { "chose": [ "the-wall", "leung", "kept" ] }, { "done": "m12" } ] } }
     ] },
     { "id": "late", "from": "At the bottom", "hears": "near", "lines": [
       { "note": "He's reading a newspaper aloud, an old one, with all the voices, to nobody. She has her back to him. She hasn't moved to a table further off. If the player comes late, he is there by himself.", "if": { "late": "the-wall" } },

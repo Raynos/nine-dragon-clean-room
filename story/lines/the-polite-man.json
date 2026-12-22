@@ -6,7 +6,7 @@
       { "id": "waiting", "who": "mr-suen", "how": "moving", "text": "Would you all mind very much waiting on the stairs?", "tone": "to the whole room, courteous", "cue": "opens-the-door" }
     ] },
     { "id": "window", "from": "The duel", "hears": "around", "lines": [
-      { "note": "- He says May I? before he throws anything. - He won't fight with his back to the glass, and he won't let Tao either. - He gets tired, but his feet stay neat. When one of them drags, that's the end of it. When he's down, he gets up as far as a chair. He sits with his hands on his knees. There's a ticket in one of them, with a number on it." },
+      { "note": "- He says May I? once, before the first throw. After that he only dips his head. - He won't fight with his back to the glass, and he won't let Tao either. - He gets tired, but his feet stay neat. When one of them drags, that's the end of it. When he's down, he gets up as far as a chair. He sits with his hands on his knees. There's a ticket in one of them, with a number on it." },
       { "id": "oclock", "who": "pay-clerk", "how": "moving", "text": "Four o'clock. Forty-seven? Is there a forty-seven?", "tone": "through the window, bored", "cue": "drags-a-foot" }
     ] },
     { "id": "forty-eight", "from": "4a. I'm sorry", "hears": "around", "lines": [

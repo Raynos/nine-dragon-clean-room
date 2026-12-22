@@ -4,12 +4,12 @@
   "from": "missions/side-stories.md, The Polite Man, Forty-seven",
   "hears": "near",
   "steps": [
-    { "id": "window", "who": "mr-suen", "text": "Third from the window. Please don't point.", "tone": "low" },
+    { "id": "daughter", "who": "mr-suen", "text": "Third from the window. My daughter. Please don't point.", "tone": "low" },
     { "id": "theres", "who": "mr-suen", "text": "She's paid for until Friday. There's a long list for that bed.", "tone": "low, exact" },
     { "id": "another", "who": "mr-suen", "text": "I ought to tell you I'd go on. There's always another paper.", "tone": "honest" },
     { "id": "forty", "who": "pay-clerk", "text": "Forty-seven. Last call.", "tone": "calling" },
     { "choice": "suen", "changes": 1, "replies": [
-        { "id": "finish", "text": "I'm sorry, Mr Suen.", "tone": "meaning it" },
+        { "id": "finish", "text": "I can't let you go on.", "tone": "meaning it" },
         { "id": "go", "text": "They're calling you.", "tone": "quiet" }
     ] }
   ],

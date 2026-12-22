@@ -5,7 +5,7 @@
   "hears": "near",
   "steps": [
     { "note": "After M18. The slate has been wiped. The tin is on the counter, with the lid off. It's a big one, and it's full, and every coin in it is in a twist of paper with somebody's name on." },
-    { "id": "machine", "who": "miss-chau", "text": "Miss Fei's machine was up in the well. I've seen the picture.", "tone": "exact" },
+    { "id": "picture", "who": "miss-chau", "text": "I've seen Miss Fei's picture, from the New Tower. You won.", "tone": "exact" },
     { "id": "hundred", "who": "miss-chau", "text": "So that's two hundred months I owe him.", "tone": "working it out" },
     { "id": "yours", "who": "tao", "text": "Is that yours, in the tin?", "tone": "seeing it" },
     { "id": "stairs", "who": "miss-chau", "text": "It's the whole stair's. They don't trust the bank.", "tone": "plain" },

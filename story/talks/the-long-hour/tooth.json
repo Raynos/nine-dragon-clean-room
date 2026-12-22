@@ -8,6 +8,7 @@
     { "id": "ones", "who": "tao", "text": "That one's been filed.", "tone": "low" },
     { "id": "minutes", "who": "old-chu", "text": "It's ten minutes. The upper stair has them. Two women sew up there.", "tone": "exact" },
     { "id": "cuffs", "who": "old-chu", "text": "Ten minutes is four cuffs. Four cuffs is the rent.", "tone": "reasoning" },
+    { "note": "He looks up, at the third window on the upper stair. He looks for a while." },
     { "id": "window", "who": "tao", "text": "Who's in the third window?", "tone": "noticing" },
     { "id": "doesnt", "who": "old-chu", "text": "My sister. She doesn't sew.", "tone": "caught" },
     { "note": "On the lower stair a child is reading aloud, one word at a time, with a finger on the page." },
