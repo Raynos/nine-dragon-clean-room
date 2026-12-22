@@ -77,7 +77,7 @@ export class Collapse {
     this.sink(dt); this.sweep(); for (const b of this.dead.splice(0, 4)) this.phys.world.removeRigidBody(b); if (!this.loose.length) return; const { limits } = this;
     this.tame(dt);
     for (const l of [...this.loose]) {
-      const v = l.body.linvel(), a = l.body.angvel(), lost = Math.hypot(v.x - l.vx, v.y - l.vy, v.z - l.vz); l.age += dt; if (lost > HEARD && l.age > .05) this.onLand(l.body.translation(), l.mass * 1000, lost); if (lost > HARD && l.age > .05) { l.landed = true; if (l.stage === 'lump') l.broken = true; }
+      if (this.intrudes(l)) continue; const v = l.body.linvel(), a = l.body.angvel(), lost = Math.hypot(v.x - l.vx, v.y - l.vy, v.z - l.vz); l.age += dt; if (lost > HEARD && l.age > .05) this.onLand(l.body.translation(), l.mass * 1000, lost); if (lost > HARD && l.age > .05) { l.landed = true; if (l.stage === 'lump') l.broken = true; }
       l.vx = v.x; l.vy = v.y; l.vz = v.z; l.quiet = Math.hypot(v.x, v.y, v.z) < STILL.speed && Math.hypot(a.x, a.y, a.z) < STILL.turn ? l.quiet + dt : 0; if (l.quiet > .1) l.landed = true;
       if (l.landed) this.houses.get(l.of)?.air.delete(l); if (l.body.translation().y < this.floor(l.of)) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.stage === 'lump' && l.quiet > STILL.for && airy(l)) l.broken = true; else if (!l.broken && l.age > OLD && (this.rest(l) || this.lay(l))) continue; else if (l.age > 2 * OLD) { this.drop(l); this.bury(l.body); } else if (!l.broken && l.quiet > STILL.for && !this.touches(l, -1)) { if (l.stage === 'lump' && l.parts.some((p) => dense(p) <= HOLLOW) && this.touches(l, 1)) l.broken = true; else this.rest(l); }
     }
@@ -196,7 +196,7 @@ export class Collapse {
   private swap(l: Loose, out: [Stage, Part[], number][], laid = false): void {
     this.drop(l); out.forEach(([stage, p, cut], n) => { const m = this.make(l.of, stage, p, p[0].of + n * 31 + l.id, cut, l);
       // (what a lump is squashed to may reach through a wall into a room where people shelter. What is laid next is looked at there)
-      if (stage === 'heap' && !laid) { const at = { ...m.body.translation() }, q = { ...m.body.rotation() }; if (this.sheltered(m, { from: at, to: at, a: q, b: q })) { this.onClear(m); this.drop(m); this.bury(m.body); } } }); this.bury(l.body);
+      if (stage === 'heap' && !laid) this.intrudes(m); }); this.bury(l.body);
   }
   /** It comes to rest, if something fixed carries it: what does is noted, so that it falls again when that goes. False: nothing does */
   private rest(l: Loose): boolean {
@@ -251,10 +251,12 @@ export class Collapse {
     const way = { from: { ...t }, to: { x: at.x, y: Math.min(at.y - c, t.y), z: at.z }, a: { ...l.body.rotation() }, b, t: 0, for: Math.max(.25, Math.sqrt(2 * drop / 9.81), Math.hypot(at.x - t.x, at.z - t.z) / 8) };
     if (!this.sheltered(l, way)) { this.sinking.set(l, way); return; } this.onClear(l); this.unpile(l); this.rubble.splice(this.rubble.indexOf(l), 1); l.still = false; this.onBody(l, false); this.bury(l.body);
   }
+  /** What moves by itself can be pushed through a wall by the others, too. It goes as soon as it is within the wall */
+  private intrudes(l: Loose): boolean { const at = l.body.translation(), q = l.body.rotation(); if (!this.sheltered(l, { from: at, to: at, a: q, b: q }, WALL)) return false; this.onClear(l); this.drop(l); this.bury(l.body); return true; }
   /** What is laid glides to its place through whatever stands. Would it come through a room where people shelter, on the way or at the end of it? */
-  private sheltered(l: Loose, s: { from: At; to: At; a: Quat; b: Quat }): boolean {
-    for (const h of this.houses.values()) for (const { b: r, by } of h.what.rooms ?? []) { if (by.some((i) => h.gone[i])) continue; const over = new RAPIER.Cuboid(r.hx, r.hy, r.hz), size = Math.hypot(r.hx, r.hy, r.hz), n = Math.min(40, 1 + Math.ceil(Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y, s.to.z - s.from.z) / .4));
-      for (const p of l.parts) { const far = Math.hypot(p.hx, p.hy, p.hz), own = new RAPIER.Cuboid(p.hx, p.hy, p.hz); for (let i = 0; i <= n; i++) { const k = i / n, q = blend(s.a, s.b, k), o = turn(q, p.x, p.y, p.z), at = { x: s.from.x + (s.to.x - s.from.x) * k + o.x, y: s.from.y + (s.to.y - s.from.y) * k * k + o.y, z: s.from.z + (s.to.z - s.from.z) * k + o.z }; if (Math.hypot(at.x - r.x, at.y - r.y, at.z - r.z) < far + size && own.intersectsShape(at, mul(q, p.q), over, r, r.q)) return true; } } }
+  private sheltered(l: Loose, s: { from: At; to: At; a: Quat; b: Quat }, off = 0): boolean {
+    for (const h of this.houses.values()) for (const { b: r, by } of h.what.rooms ?? []) { if (by.some((i) => h.gone[i])) continue; let over: RAPIER.Cuboid | null = null; const size = Math.hypot(r.hx, r.hy, r.hz) + 2 * off, n = Math.min(40, 1 + Math.ceil(Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y, s.to.z - s.from.z) / .4));
+      for (const p of l.parts) { let own: RAPIER.Cuboid | null = null; const far = Math.hypot(p.hx, p.hy, p.hz); for (let i = 0; i <= n; i++) { const k = i / n, q = blend(s.a, s.b, k), o = turn(q, p.x, p.y, p.z), at = { x: s.from.x + (s.to.x - s.from.x) * k + o.x, y: s.from.y + (s.to.y - s.from.y) * k * k + o.y, z: s.from.z + (s.to.z - s.from.z) * k + o.z }; if (Math.hypot(at.x - r.x, at.y - r.y, at.z - r.z) < far + size && (own ??= new RAPIER.Cuboid(p.hx, p.hy, p.hz)).intersectsShape(at, mul(q, p.q), over ??= new RAPIER.Cuboid(r.hx + off, r.hy + off, r.hz + off), r, r.q)) return true; } } }
     return false;
   }
   /** How far it still is to whatever really lies below: the heap only knows the volume. Then it drops that much, and nothing hangs. (What touches it from above or at its side holds nothing up: hence the `false` below, and a shape that is SLIM m slimmer) */
@@ -277,7 +279,7 @@ const mul = (a: Quat, b: Quat): Quat => ({ w: a.w * b.w - a.x * b.x - a.y * b.y 
 const level = (u: At): Quat => { const s = u.y < 0 ? -1 : 1, w = 1 + s * u.y, l = Math.hypot(w, u.x, u.z); return { w: w / l, x: -s * u.z / l, y: 0, z: s * u.x / l }; };
 const blend = (a: Quat, b: Quat, k: number): Quat => { const s = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0 ? -1 : 1, q = { x: a.x + (s * b.x - a.x) * k, y: a.y + (s * b.y - a.y) * k, z: a.z + (s * b.z - a.z) * k, w: a.w + (s * b.w - a.w) * k }, l = Math.hypot(q.x, q.y, q.z, q.w) || 1; return { x: q.x / l, y: q.y / l, z: q.z / l, w: q.w / l }; };
 /** lighter than this (t/m3) and it is rooms, not a solid; and what rubble weighs */
-const HOLLOW = 1.2, RUBBLE = 1.5;
+const HOLLOW = 1.2, RUBBLE = 1.5, /** so far into the walls round a shelter nothing may come (m) */ WALL = .15;
 /** a lump of walls and floors round rooms: each block is solid, the whole is mostly air */
 const airy = (l: Loose): boolean => { if (l.parts.length < 2) return false; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of l.parts) { const e = reach(p), r = [e.x, e.y, e.z]; [p.x, p.y, p.z].forEach((v, a) => { lo[a] = Math.min(lo[a], v - r[a]); hi[a] = Math.max(hi[a], v + r[a]); }); } return l.mass / ((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2])) < HOLLOW; };
 const dense = (p: Part): number => p.mass / (8 * p.hx * p.hy * p.hz);
