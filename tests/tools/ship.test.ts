@@ -76,21 +76,22 @@ describe('ship', () => {
       }
     };
     const all = Promise.all([1, 2, 3, 4].map(helper));
-    let edits = 0;
-    for (let i = 0; i < 4; i++) {
-      await new Promise((done) => setTimeout(done, 400));
-      // The browser may lose the race, as a person's would.
-      try { fromBrowser('notes.md', `note ${i}\n`); edits++; } catch { git(browser, 'reset', '-q', '--hard', 'origin/main'); }
+    for (let i = 0; i < 3; i++) {
+      // The browser may lose a race, as a person's would, and then tries again.
+      for (let landed = false; !landed;) {
+        await new Promise((done) => setTimeout(done, 100));
+        try { fromBrowser('notes.md', `note ${i}\n`); landed = true; } catch { git(browser, 'reset', '-q', '--hard', 'origin/main'); }
+      }
     }
     await all;
-    expect(edits).toBeGreaterThan(0);
+    expect(ship('Bring in the last note (B2)', 'other.txt').ok).toBe(true);
+    expect(read('notes.md')).toBe('note 2\n');
     const subjects = git(here, 'log', 'origin/main', '--format=%s').split('\n').filter((line) => line.startsWith('Take turn'));
     expect(new Set(subjects).size).toBe(16);
     expect(subjects.length).toBe(16);
     for (const n of [1, 2, 3, 4]) expect(online(`helper-${n}.txt`)).toBe('turn 3');
-    expect(read('other.txt')).toBe('half done\n');
-    expect(git(here, 'status', '--short')).toBe('M other.txt');
-  }, 120_000);
+    expect(git(here, 'status', '--short')).toBe('');
+  }, 300_000);
 
   it('takes in the server without touching an unfinished file, and joins the two when it is shipped', () => {
     put('shared.txt', lines({ 2: 'mine' }));
@@ -122,6 +123,22 @@ describe('ship', () => {
     put('mine.txt', 'mine\n');
     expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
     expect(read('new.txt')).toBe('mine, never added\n');
+  });
+
+  it('finishes what a ship that was killed half way had begun', () => {
+    fromBrowser('shared.txt', lines({ 15: 'theirs' }));
+    put('other.txt', 'half done\n');
+    // Killed after main moved and before the files followed.
+    const from = git(here, 'rev-parse', 'main');
+    git(here, 'fetch', '-q');
+    const to = git(here, 'rev-parse', 'origin/main');
+    put('.git/ship/journal.json', JSON.stringify({ from, to, snaps: {} }));
+    git(here, 'update-ref', 'refs/heads/main', to);
+    put('mine.txt', 'mine\n');
+    expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
+    expect(read('shared.txt')).toBe(lines({ 15: 'theirs' }));
+    expect(git(here, 'status', '--short')).toBe('M other.txt');
+    expect(git(here, 'show', '--name-only', '--format=', 'origin/main')).toBe('mine.txt');
   });
 
   it('brings in and publishes a commit made by hand', () => {
