@@ -6,6 +6,16 @@ import { expect, test } from 'vitest';
 
 const TOOL = resolve(import.meta.dirname, '../../tools/timing.mjs');
 
+test('those who wait see the label, or the command without its folders', () => {
+  const work = mkdtempSync(join(tmpdir(), 'timing-'));
+  execFileSync('git', ['init', '-q'], { cwd: work });
+  writeFileSync(join(work, 'show.mjs'), "import { readFileSync } from 'node:fs'; console.log(readFileSync('.git/ship/timing.holder', 'utf8'));");
+  const show = (...flags: string[]) => execFileSync(process.execPath, [TOOL, ...flags, '--', process.execPath, join(work, 'show.mjs')], { cwd: work, encoding: 'utf8' });
+  expect(show('--label', 'draws, 90 s (B9b)')).toMatch(/since [\d:]+, draws, 90 s \(B9b\)/);
+  expect(show('--busy')).toMatch(/since [\d:]+, node show\.mjs/);
+  rmSync(work, { recursive: true });
+});
+
 test('busy jobs run side by side, and never beside a timing', async () => {
   const work = mkdtempSync(join(tmpdir(), 'timing-'));
   execFileSync('git', ['init', '-q'], { cwd: work });

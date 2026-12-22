@@ -3,11 +3,11 @@
 import { withLock } from './repo.mjs';
 
 /** Run something heavy that would spoil a timing. */
-export async function quiet(work, say = console.log) {
-  await withLock('timing-gate', () => {}, say);
-  return withLock('timing', work, say, { shared: true });
+export async function quiet(work, say = console.log, what = '') {
+  await withLock('timing-gate', () => {}, say, { what });
+  return withLock('timing', work, say, { shared: true, what });
 }
 
 /** Run a timing with nothing heavy beside it. */
-export const alone = (work, say = console.log) =>
-  withLock('timing-gate', () => withLock('timing', work, say), say);
+export const alone = (work, say = console.log, what = '') =>
+  withLock('timing-gate', () => withLock('timing', work, say, { what }), say, { what });
