@@ -148,7 +148,8 @@ async function take() {
       if (Date.now() > ends || statSync(import.meta.filename).mtimeMs !== own) break;
       if (readdirSync(temp).some((name) => /^nine-dragon-held-\d+\.json$/.test(name))) { last = Date.now(); await pause(1); continue; }   // (a quiet window is open: tools/quiet-window.mjs)
       // (whoever was served longest ago comes first, so that ten wishes of one helper do not stand before the only one of another. The second browser helps when four or more wait)
-      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id)).sort((a, b) => ahead(b, names) - ahead(a, names) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
+      // (those the lead named keep to the first browser: two long ones of theirs held up 47 others for two minutes)
+      const names = read(join(folder, 'first.json')), some = waiting().filter((w) => !busy.has(w.id) && !(n && ahead(w, names))).sort((a, b) => ahead(b, names) - ahead(a, names) || (served.get(whose(a)) ?? 0) - (served.get(whose(b)) ?? 0) || a.at - b.at); if (some.length < (n ? 4 : 1)) {
         // (nobody asks: the page goes, so that it draws nothing, and after every fifteen the browser too, which gives its memory back)
         if (!bare && Date.now() - last > 3000) { bare = true; if (opened >= 15) { opened = 0; await ab('close').catch(() => ''); } }
         await pause(.4); continue;
