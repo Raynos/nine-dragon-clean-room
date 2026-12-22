@@ -89,6 +89,8 @@ export class TwoCars {
   /** seconds since the cars began to run apart */
   since = 0;
   on: ((e: GapEvent) => void) | null = null;
+  /** who stands at the brake, when it is not a plain guard: set it before the line stops. His line is put on him here */
+  sends: ((at: Vec, facing: number) => Foe) | null = null;
   /** Are his five down? The plank goes then, or as soon as he is over there himself */
   fiveDown: () => boolean = () => true;
   private readonly farFight: DeckFight;
@@ -134,6 +136,11 @@ export class TwoCars {
     const { far } = this.o;
     this.state = 'brakes'; this.v = COMES; far.place(LINE - LEAD, 1); far.v = COMES; this.own.ride.lidKept = far.lidKept = true; this.man();
   }
+  /** For the beat with the five: the line stops now, or, `fresh`, has already stopped and the plank lies. They come as soon as `plank` is not null, and it goes when `down` says so */
+  five(fresh: boolean, down: () => boolean): void {
+    this.fiveDown = down;
+    if (fresh) { this.set(); this.lay(true); } else this.brake();
+  }
   /** Put there at once, for who comes in here: side by side, the five beaten, the man at the brake fresh. `pulled`: he has been beaten too, and the handle has just gone over */
   set(pulled = false): void {
     const { far, drift, fight } = this.o;
@@ -145,7 +152,7 @@ export class TwoCars {
   }
   /** he stands with his back to the handle */
   private man(): void {
-    const { fight, level, kind = 'baton' } = this.o, p = this.far.point(HANDLE.x, HANDLE.z - 0.9), g = this.guard = send(fight, kind, level, p, { nav: this.far, facing: this.far.pose.yaw + Math.PI });
+    const { fight, level, kind = 'baton' } = this.o, p = this.far.point(HANDLE.x, HANDLE.z - 0.9), facing = this.far.pose.yaw + Math.PI, g = this.guard = this.sends?.(p, facing) ?? send(fight, kind, level, p, { nav: this.far, facing });
     g.falls = 'his'; g.line = clip(this.far, p); g.line.climbs = false;
   }
   /** he pulls the handle */

@@ -51,6 +51,12 @@ describe('the gap', () => {
     const c = await atHandle(), l = toCar(c.gap.own.pose, c.gap.far.pose);
     expect(Math.abs(l.z)).toBeLessThan(0.3); expect(Math.abs(l.x) - 2 * CABLE_CAR.hx).toBeCloseTo(12, 0); expect(c.said).toEqual(['stopped', 'plank', 'pulled', 'over']); expect(c.hero.st).toBe('stun');
   }, 60000);
+  it('the five: the plank lies until they are down, and again after a retry; and a way leads over it', async () => {
+    const c = await cars(); let down = false; c.gap.five(false, () => down); expect(c.go(12, 0, 0, () => c.gap.plank !== null)).toBe(true); c.go(1); expect(c.gap.plank).not.toBe(null);
+    const way = c.gap.bridge.path(c.gap.far.point(0, -3), c.gap.own.point(0, 0)); expect(way?.length).toBe(3);
+    down = true; c.go(0.1); expect(c.gap.plank).toBe(null); expect(c.gap.guardDown).toBe(false);
+    down = false; c.gap.five(true, () => down); c.go(0.5); expect(c.gap.plank).not.toBe(null); expect(c.fight.foes.length).toBe(1);
+  }, 60000);
   it('the handle works only when the man at it is beaten; then he has about six seconds, and the hook brings him home', async () => {
     const c = await apart(); let t = 0; c.go(12, 0, 0, () => { t = c.gap.since; return c.gap.late; });
     if (process.env.SAY) console.log('seconds to hook back, standing still at the handle', t.toFixed(1)); expect(t).toBeGreaterThan(5); expect(t).toBeLessThan(7.5);

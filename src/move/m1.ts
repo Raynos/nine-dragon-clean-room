@@ -1,6 +1,7 @@
 // Mission 1, three of its beats (pages/one/README.md): out of the car through its hatch, over to the other car, and back in time.
 import type { Beat, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
+import { brakeGuard } from '../foes/m1';
 import { CABLE_CAR } from './cars';
 import { HANDLE, twoCars } from './gap';
 
@@ -22,7 +23,8 @@ export const hatch: Beat = ({ game, fresh }): Move => {
 /** Over to the lamp of the other car, a hard landing, the man at the brake; done when the handle goes over */
 export const gap: Beat = ({ game, fresh }): Move => {
   const two = twoCars(game), { hero, fight } = game; let pulled = false, called = false;
-  if (fresh) { two.set(); game.put('roof'); }
+  two.sends = (at, facing) => brakeGuard(game, two.far, at, facing);
+  if (fresh) { two.set(); game.put('roof'); } else two.brake(); // (does nothing if the line has stopped already)
   two.on = (e) => { if (e === 'handle') pulled = true; if (e === 'over') { game.sound('land-hard', hero.pos); game.cam.shake(0.5); } };
   return {
     use: () => { const at = two.prompt; return at && { at: { ...at, y: at.y + HANDLE.high }, word: 'Pull', press: () => { two.use(); } }; },
