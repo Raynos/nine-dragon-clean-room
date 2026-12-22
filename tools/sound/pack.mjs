@@ -1,6 +1,6 @@
 // Levels the takes that are good, writes them small, and puts them where the game finds them.
 //   node tools/sound/pack.mjs voices  jobs.json lines/          story/voices/<quest>/<talk>.<line>.<take>.m4a and said.json
-//                                                              (--add: beside those that are there already)
+//                                                              (--add: beside those that are there already; --most 2: so many takes of a line, or else 3)
 //   node tools/sound/pack.mjs auditions jobs.json lines/        src/sound/files/auditions/
 //   node tools/sound/pack.mjs effects effects/ [picks-m1]       src/sound/files/effects/<name>.<take>.m4a, cut as picks.json (or that one) says
 //   node tools/sound/pack.mjs mixed   mixed/                  the same, for what mix.py made: its levels stay as they are
@@ -37,14 +37,14 @@ function voice(from, to, hushed) {
 if (what === 'voices' || what === 'auditions') {
   const [jobs, lines] = rest, heard = json(join(lines, 'heard.json')), to = what === 'voices' ? join(HOME, 'story/voices/said.json') : join(FILES, 'auditions/said.json'), said = rest.includes('--add') ? json(to) : {}, left = [];
   const bad = existsSync(join(lines, 'bad.json')) ? json(join(lines, 'bad.json')) : [];
-  let n = 0;
+  const most = rest.includes('--most') ? Number(rest[rest.indexOf('--most') + 1]) : 3; let n = 0;
   for (const job of json(jobs)) {
     if (job.id.includes('/') !== (what === 'voices')) continue;
     let take = 0;
     for (let t = 1; existsSync(join(lines, `${job.id}.${t}.wav`)); t++) {
       const id = `${job.id}.${t}`, h = heard[id];
       if (!h || h.error > 0 || bad.includes(id)) { left.push(`${id}: ${h?.error ? `heard "${h.heard}"` : bad.includes(id) ? 'rings' : 'was not listened to'}`); continue; }
-      if (take === 3) continue;
+      if (take === most) continue;
       voice(join(lines, `${id}.wav`), join(what === 'voices' ? join(HOME, 'story/voices') : join(FILES, 'auditions'), `${job.id}.${++take}.m4a`), /^\[(?:quiet|soft|whisper)/.test(job.text));
       n++;
     }

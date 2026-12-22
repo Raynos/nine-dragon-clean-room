@@ -18,8 +18,20 @@ args.add_argument('folder', type=Path)
 args.add_argument('--model', type=Path, required=True)
 args = args.parse_args()
 
-NUMBERS = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '7': 'seven', '19': 'nineteen', '40': 'forty', '40000': 'forty thousand', 'alright': 'all right'}
-SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun'}
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+def number(n):
+    if n >= 1000:
+        return number(n // 1000) + ' thousand' + (' ' + number(n % 1000) if n % 1000 else '')
+    if n >= 100:
+        return number(n // 100) + ' hundred' + (' ' + number(n % 100) if n % 100 else '')
+    return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+
+
+NUMBERS = {**{str(n): number(n) for n in [*range(1000), *range(1000, 100000, 1000)]}, 'alright': 'all right', 'mister': 'mr', 'goodnight': 'good night'}
+SAME = {'xing': 'shing', 'tau': 'tao', 'tower': 'tao', 'tal': 'tao', 'tow': 'tao', 'jen': 'zhen', 'gen': 'zhen', 'wren': 'ren', 'shin': 'shing', 'hoe': 'ho', 'ok': 'okay', 'yoon': 'yun', 'yune': 'yun', 'fay': 'fei', 'faye': 'fei', 'woo': 'wu', 'cang': 'kang', 'kong': 'kang', 'soo': 'su', 'sue': 'su', 'wahn': 'wan', 'juan': 'wan', 'stare': 'stair', 'stares': 'stairs', 'mock': 'mok', 'mocks': 'moks', 'metres': 'meters', 'grey': 'gray'}
 
 
 def words(text):
@@ -43,6 +55,7 @@ def distance(a, b):
 heard = {}
 with tempfile.TemporaryDirectory() as tmp:
     for job in json.loads(args.jobs.read_text()):
+        han = re.search('[\u4e00-\u9fff]', job['text'])
         for take in range(1, job['takes'] + 1):
             clip = args.folder / f"{job['id']}.{take}.wav"
             if not clip.exists():
@@ -50,10 +63,11 @@ with tempfile.TemporaryDirectory() as tmp:
             flat = f'{tmp}/a.wav'
             # (a second of quiet at each end: Whisper loses a word that starts at once)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(clip), '-af', 'adelay=700,apad=pad_dur=1', '-ar', '16000', '-ac', '1', flat], check=True)
-            said = subprocess.run(['whisper-cli', '-m', str(args.model), '-l', 'en', '-nt', '-np', '-t', '4', '--prompt', 'Ren Tao, Zhen, Shing, Ho, Mrs Fong.', '-f', flat],
+            said = subprocess.run(['whisper-cli', '-m', str(args.model), '-l', 'zh' if han else 'en', '-nt', '-np', '-t', '4', *([] if han else ['--prompt', 'Ren Tao, Zhen, Uncle Shing, Ho, Mrs Fong, Kang, Fei, Yun, Madam Rain, Foreman Wu, Mrs Peng, Su Wan.']), '-f', flat],
                                   capture_output=True, text=True).stdout.strip().replace('\n', ' ')
             want, got = words(job['text']), words(said)
-            error = distance(want, got) / max(1, len(want))
+            # (Chinese is only written down here: whoever reads it says whether it is right)
+            error = 1 if han else distance(want, got) / max(1, len(want))
             heard[f"{job['id']}.{take}"] = {'error': round(error, 2), 'heard': said}
             if error:
                 print(f"{job['id']}.{take}  {error:.2f}  {said}   <- {job['text']}", flush=True)

@@ -1,9 +1,62 @@
 {
-  "words": { "Tao": "Tau", "Zhen": "Jen", "Shing": "Shing", "Fei": "Fay", "Yun": "Yoon", "Wu": "Woo", "Shek": "Sheck" },
-  "voices": { "tao": "tao-a", "zhen": "zhen-a", "fong": "fong", "ho": "ho", "sergeant": "sergeant", "yun": "yun", "m1-guard": "guard-a", "m1-brake-guard": "guard-b", "street": ["street-woman", "street-man"] },
+  "words": {
+    "Tao": "Tau",
+    "Zhen": "Jen",
+    "Shing": "Shing",
+    "Fei": "Fay",
+    "Yun": "Yoon",
+    "Wu": "Woo",
+    "Shek": "Sheck",
+    "Su Wan": "Soo Wahn"
+  },
+  "voices": {
+    "tao": "tao-a",
+    "zhen": "zhen-a",
+    "fong": "fong",
+    "ho": "ho",
+    "sergeant": "sergeant",
+    "yun": "yun",
+    "m1-guard": "guard-a",
+    "m1-brake-guard": "guard-b",
+    "street": [
+      "street-woman",
+      "street-man",
+      "street-girl",
+      "street-young"
+    ],
+    "kang": "kang-a",
+    "fei": "fei-a",
+    "rail-king": "rail-king-a",
+    "madam-rain": "madam-rain-a",
+    "foreman-wu": "wu-a",
+    "shing": "shing-film",
+    "peng": "peng",
+    "leading-lady": "leading-lady",
+    "su-wan": "leading-lady",
+    "lok": "lok",
+    "m3-father": "father",
+    "m6-father": "father",
+    "m3-mother": "mother",
+    "m6-mother": "mother",
+    "ho-mother": "ho-mother",
+    "m4-late-man": "old-man",
+    "m6-old-lady": "old-lady",
+    "man": "street-man",
+    "woman": "street-girl",
+    "m2-thief": "street-young",
+    "m3-gang": "guard-b",
+    "m4-another": "mother",
+    "m4-sergeant": "guard-a",
+    "m6-sergeant": "guard-b",
+    "whole-block": "street-woman"
+  },
   "auditions": {
     "tao": {
-      "voices": ["tao-a", "tao-b", "tao-c"],
+      "voices": [
+        "tao-a",
+        "tao-b",
+        "tao-c"
+      ],
       "lines": {
         "roof": "It won't fit. Tell Zhen I'll be on the roof.",
         "dead": "[quietly] An old man died at your gate this morning. He couldn't breathe.",
@@ -14,7 +67,11 @@
       }
     },
     "zhen": {
-      "voices": ["zhen-a", "zhen-b", "zhen-c"],
+      "voices": [
+        "zhen-a",
+        "zhen-b",
+        "zhen-c"
+      ],
       "lines": {
         "thin2": "You've got thin, Tao.",
         "now": "[quietly] Don't tell me that now.",
@@ -22,6 +79,61 @@
         "thin": "You've got thin, Tao.",
         "tired": "You're tired. Sit down before you fall.",
         "cost": "[quietly] I know what it cost. I paid it."
+      }
+    },
+    "kang": {
+      "voices": [
+        "kang-a",
+        "kang-b"
+      ],
+      "lines": {
+        "ticket": "[polite, immovable] Certainly, sir. The sword goes in the cloakroom. You get a ticket."
+      }
+    },
+    "fei": {
+      "voices": [
+        "fei-a",
+        "fei-b"
+      ],
+      "lines": {
+        "tied": "[quick, sure of her work] The tied one? It never moved. I went through every frame."
+      }
+    },
+    "rail-king": {
+      "voices": [
+        "rail-king-a",
+        "rail-king-b"
+      ],
+      "lines": {
+        "stays": "[low, slow] This one stays. He said he'd be one minute."
+      }
+    },
+    "madam-rain": {
+      "voices": [
+        "madam-rain-a",
+        "madam-rain-b"
+      ],
+      "lines": {
+        "lost": "[cold] You fought on my stairs. The whole queue has lost its place."
+      }
+    },
+    "foreman-wu": {
+      "voices": [
+        "wu-a",
+        "wu-b"
+      ],
+      "lines": {
+        "boots": "[dry] So did the last inspector. Those are his boots."
+      }
+    },
+    "shing": {
+      "voices": [
+        "shing-film",
+        "shing-a",
+        "shing-b"
+      ],
+      "lines": {
+        "forty": "[a showman, warm] Forty metres, three signs, and he's kept his hat on."
       }
     }
   }
