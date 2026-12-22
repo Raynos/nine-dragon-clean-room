@@ -437,6 +437,10 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 | Gauge, great arch and its     | 10,533 |     0 |     99% | not yet|
 | hall, both high bridges       |        |       |         |        |
 
+- **The station's upper storey fell** as soon as the slab `station.upper` was cut finer than the tester does it
+  by itself (59 of 93 blocks): `station.upper.beam0` 129%, `station.upper.e` 121%. The beams are 2.2 m high
+  and 1.3 wide now, not 1.6 by 0.9, the wall 0.9 m thick, not 0.5, inwards. In the finer cut
+  0 of 93 fall, 80%; the whole street with the porters' stair in the usual cut 0 of 1,443, 82%.
 - In the main tower's run (22 December, 13:45) four joints gave although nothing fell: the infill on
   the arch of `lantern E-150` (both ends, 200% and 134%), and one of two pins each at
   `cross E.1.seat1` (114%) and `cross W.1.seat1` (107%). None of the village's did. Its hardest is
@@ -747,6 +751,7 @@ From the tongue nobody looks down one round hole any more. `top.py` draws, on th
 - **Sloping lattice masts are new in the test** (`truss` with `ends3`), with the tester's own figures for
   lattice. One mast of 24 m clamped at its foot: 232 kNm, by hand 222.
 - **No way up to the bridge at -28.4 yet.** The other four are level with their ring streets.
+- **Pictures:** `shots/skel-top.jpg` by day, `skel-top-dusk.jpg` in the evening, `skel-top-up.jpg` from below.
 - **For painting:** two thirds rusty tin and grey tiles, colour only on the awnings.
 
 ### The railway
