@@ -837,7 +837,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | Z9b  | Ten other kinds, last five        | Z4                | –    | Open   |
 | Z10  | Event engine and the first event  | Z3, B7            | –    | Waits  |
 | Z11  | Food, gambling, races             | Z6                | –    | Done   |
-| Z12  | Arenas and flats                  | Z4, Z6            | –    | Open   |
+| Z12  | Arenas and flats                  | Z4, Z6            | –    | Done   |
 | Z13a | Dungeon: first power station      | Z8, Z9a, Z9b, B7  | 16   | Waits  |
 | Z13b | Dungeon: palace restaurant        | Z8, Z9a, Z9b, B7  | 16   | Waits  |
 | Z13c | Dungeon: under the last roof      | Z8, Z9a, Z9b, B7  | 16   | Waits  |
@@ -1056,7 +1056,7 @@ room, then used wherever a mission names it.
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
 | K9   | Live presses inside a scene       | F1                | –    | Open   |
 | K10  | Buttons: click, knock, hold, wind | T1                | –    | Open   |
-| K11  | Goals, and Kang's counter         | T1                | –    | Open   |
+| K11  | Goals, and Kang's counter         | T1                | –    | Done   |
 | K12  | Looking and counting              | T1                | –    | Open   |
 | K13  | Lights that follow the story      | R5, Z3            | 11   | Open   |
 | K14  | The drains: lamp, bad air, ropes  | L5                | –    | Open   |
@@ -1071,7 +1071,7 @@ room, then used wherever a mission names it.
 | K22a | Small faces: Ho, his mother, Lok  | L17               | –    | Open   |
 | K22b | Small faces: Mrs Au, Kit, Wen, Bo | L17               | –    | Open   |
 | K22c | Small faces: the other named ones | L17               | –    | Open   |
-| K23  | What each mission leaves behind   | B12, K13          | –    | Open   |
+| K23  | What each mission leaves behind   | B12, K13          | –    | Done   |
 | K24a | Side-story games, levels 1 to 6   | Z2, K7, W3        | –    | Open   |
 | K24b | Side-story games, levels 7 to 13  | Z2, K7, W3        | –    | Open   |
 | K24c | Side-story games, levels 14 to 20 | Z2, K7, W3        | –    | Open   |
