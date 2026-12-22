@@ -2,6 +2,8 @@
 //   ?ride=down   the same train with no power, downhill in the dark      ?bot=1    somebody plays it
 //   ?from=640    begins so far along the line (m)                        ?foes=0   nobody else on it
 //   ?lv=4        his level      ?tier=phone      ?gl=1  WebGL2           ?mute=1   no sound
+//   ?duel=1      the lens over his shoulder while he fights the King
+//   ?time=1      the graphics card's own times may be asked for
 //   ?film=1&w=1280&h=720   nothing runs by itself: train.step() goes on a sixtieth of a second and draws it
 //
 // The picture is made in the frame of his car (train.ts, Frame): the train and everybody on it stand still there, and the world
@@ -28,6 +30,7 @@ import { touchControls } from '../ui/touch';
 import { FoeBody, HeroBody } from '../yard/bodies';
 import { Contact } from '../yard/contact';
 import { SteelBlur } from '../yard/effects';
+import { EdgeLight } from './edge-light';
 import { Into } from './frame';
 import { KING, kingOf } from './king';
 import { about } from './line';
@@ -41,25 +44,29 @@ const q = new URLSearchParams(location.search), $ = <T extends HTMLElement>(s: s
 const canvas = $<HTMLCanvasElement>('#gl'), film = q.get('film') === '1', phone = q.get('tier') === 'phone' || (q.get('tier') !== 'desktop' && matchMedia('(pointer: coarse)').matches);
 const down = q.get('ride') === 'down';
 
+/** how bright the cold edge is: in the dark, and what a lamp and the brake add to it; and the soft light from the nearest lamp's side: in the dark, and close to it */
+const EDGE = { dark: 0.15, lamp: 0.33, brake: 0.33, soft: 0.15, near: 0.5 };
 async function boot(): Promise<void> {
   register();
   const run = await Run.open({ line: { crossings: down ? 1 : 3, power: !down }, against: q.get('foes') === '0' ? null : down ? 'gang' : 'blade', level: Number(q.get('lv')) || 4, from: Number(q.get('from')) || 0, seed: q.get('seed') ?? 'six-ten' });
   const { fight, ride, passing, frame, course, brake } = run, { fighter } = fight, hero = run.hero;
-  const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 1600);
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1', trackTimestamp: q.get('time') === '1' }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 1600);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   await renderer.init();
   const view = new Scenery(course), train = new TrainView(), sparks = new BrakeSparks(), sun = new THREE.DirectionalLight(0xffffff, 0), hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1), fog = new THREE.Fog(0x000000, 10, 100);
   sun.castShadow = true; sun.shadow.mapSize.setScalar(phone ? 1024 : 2048); sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60 });
   const lamps = [0, 1, 2].map(() => new THREE.PointLight(0xffb062, 0, 22, 1.7)), rim = new THREE.DirectionalLight(0x8fb4ff, 0.5); scene.fog = fog;
+  // with no power: a cold edge on whoever is there, and the lens has a little light of its own
+  const lampAt = new THREE.Vector3(), edgeLight = new EdgeLight(), own_ = new THREE.PointLight(0x8ea9dc, down ? 5 : 0, 13, 1.5); scene.add(own_);
   view.group.matrixAutoUpdate = false; scene.add(view.group, train.group, sparks.group, sun, sun.target, hemi, rim, rim.target, ...lamps);
 
   const cam = new SpringCamera(run.place.phys), framing = new Framing(cam, fight), input = new Input(canvas), kit = new Kit(fight), clock = new TickClock(), box = new HintBox(), contact = new Contact(fight), blur = new SteelBlur();
   const body = new HeroBody(fight), people = new Map<Foe, FoeBody>(), now = new Into(); feel(fight, cam); cam.riding = true; onSettings((s) => { cam.shakes = s.shake; });
   new MovesBody(body, run.moves); input.device = phone ? 'touch' : 'desktop';
-  scene.add(body.body.group, contact.group, blur.mesh);
+  scene.add(body.body.group, contact.group, blur.mesh); if (down) edgeLight.on(body.body.group);
   const rider = q.get('bot') === '1' ? new Rider(run, undefined, q.get('seed') ?? 'rider') : null; cam.yaw = ride.cars[CARS - 1].pose.yaw + Math.PI; cam.pitch = -0.16;
   run.onTurn = (by) => { cam.ease(by); if (rider) rider.look.yaw += by; };
-  const lens = new RoofLens(run, cam, framing, rider), { here, mid } = lens;
+  const lens = new RoofLens(run, cam, framing, rider), { here, mid } = lens; lens.duel = q.get('duel') === '1';
 
   // what lands is thrown up where it lands: in the frame
   const { bits } = contact, was_ = { sparks: bits.sparks.bind(bits), blood: bits.blood.bind(bits), dust: bits.dust.bind(bits) };
@@ -101,7 +108,7 @@ async function boot(): Promise<void> {
       if (f.yielded) { to.mode = 'down'; to.down = { t: f.stT, up: Infinity, knee: true }; to.action = null; }
       own(dt, to);
     };
-    scene.add(b.body.group); return b;
+    scene.add(b.body.group); if (down) edgeLight.on(b.body.group); return b;
   }
   const dips = new Map<Foe, number>();
   function blade(dt: number): void {
@@ -138,7 +145,7 @@ async function boot(): Promise<void> {
   // ---------------------------------------------------------------- the picture
   const day: Air = down ? AIR.night : AIR.before, want = (): Air => { const at = run.stretch; return at.sort === 'rock' ? (down && at.id !== 'the gate' ? AIR.black : AIR.rock) : down ? AIR.night : [day, AIR.gold, AIR.full][(at.crossing ?? 1) - 1]; };
   if (down) train.power.value = 0;
-  view.update(0, run.at, want(), 0);
+  train.dress(await view.dress(renderer, phone)); view.update(0, run.at, want(), 0, camera.position);
   const hp = $('#bars .hp b'), breath = $('#bars .breath b'), foe = $('#foe'), foeName = $('#foe span'), foeHp = $('#foe b'), dark = $('#black'), place = $('#place');
   document.body.classList.toggle('film', film); const drawTouch = film || rider ? null : touchControls(input, phone);
   const told = { duck: 0, off: 0 };
@@ -163,13 +170,19 @@ async function boot(): Promise<void> {
     const s = run.at, v = ride.v, fast = clamp(v / 21, 0, 1), rock = about(course, s).stretch.sort === 'rock';
     inverse.copy(poseMatrix(mine)).invert(); view.group.matrix.copy(inverse); view.group.matrixWorldNeedsUpdate = true;
     ride.cars.forEach((c, i) => { const p = drawn(c, k); cars[i].copy(inverse).multiply(poseMatrix({ ...p, rot: c.pose.rot })); }); train.draw(cars);
-    { const { eye, turned: t } = lens; camera.position.set(eye.x, eye.y, eye.z); camera.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); camera.fov = cam.fov; camera.updateProjectionMatrix(); }
+    { const { eye, turned: t } = lens; camera.position.set(eye.x, eye.y, eye.z); camera.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); camera.fov = cam.fov; camera.near = cam.near; camera.updateProjectionMatrix(); own_.position.set(eye.x, eye.y + 0.3, eye.z); }
 
     // light: the sky as it is there, a sun that turns against the train, and in the rock the lamps that go by
-    const air = want(); view.update(dt, s, air, rock ? 0.35 : 0.9); const w = view.air;
+    const air = want(); view.update(dt, s, air, rock ? 0.35 : 0.9, camera.position); const w = view.air;
     hemi.color.setHex(w.sky); hemi.groundColor.setHex(w.ground); hemi.intensity = w.hemi; fog.color.setHex(w.fog); fog.near = w.near; fog.far = w.far; sun.color.setHex(w.sun); sun.intensity = w.bright; rim.intensity = down ? 0.55 : 0.25 + 0.4 * w.hemi * (rock ? 0.5 : 1);
     sunAt.set(SUN.x, SUN.y, SUN.z); const d = mid.dir(sunAt); sun.target.position.set(here.x, here.y, here.z); sun.position.set(here.x + d.x * 30, here.y + d.y * 30, here.z + d.z * 30); rim.target.position.copy(sun.target.position); rim.position.set(here.x - d.x * 9, here.y + 6, here.z - d.z * 9);
     const near = view.near(s, 3); lamps.forEach((l, i) => { const lamp = near[i]; if (!lamp) { l.intensity = 0; return; } l.position.copy(lamp.at).applyMatrix4(inverse); l.intensity = 40 * lamp.k * clamp(1.5 - Math.hypot(l.position.x - here.x, l.position.z - here.z) / 16, 0, 1); });
+    // (the edge goes with the light behind them, or a lamp would put it out)
+    if (down) {
+      const l = lamps.reduce((p, q) => (q.intensity > p.intensity ? q : p)), k = l.intensity / 40;
+      edgeLight.level.value = damp(edgeLight.level.value, EDGE.dark + EDGE.lamp * k + EDGE.brake * brake.glow, 8, dt); edgeLight.soft.value = damp(edgeLight.soft.value, EDGE.soft + EDGE.near * k, 8, dt);
+      if (k > 0) edgeLight.to.value.lerp(lampAt.set(l.position.x - here.x, l.position.y - here.y - 1, l.position.z - here.z).normalize(), 1 - Math.exp(-8 * dt));
+    }
     for (const x of view.shut(s, dt)) { void x; play('door', 0.9, 0.8 + 0.3 * Math.random()); }
     sparks.update(world, brake.glow, cars[carAt(ride, hero.pos).i], v);
 
@@ -190,7 +203,7 @@ async function boot(): Promise<void> {
   }
   const step = (n = 1): void => { for (let i = 0; i < n; i++) tick(); show(n * M.tick, 1); };
   show(M.tick, 1); await renderer.compileAsync(scene, camera);
-  Object.assign(window, { train: { run, fight, cam, view, rider, renderer, scene, camera, step, heard, sparks, show, alongAt, body, people, BRAKE, KING } }); document.body.dataset.ready = '1'; $('#wait').remove();
+  Object.assign(window, { train: { run, fight, cam, view, rider, renderer, scene, camera, step, heard, sparks, show, alongAt, edgeLight, own: own_, EDGE, body, people, BRAKE, KING } }); document.body.dataset.ready = '1'; $('#wait').remove();
   if (film) return;
   let last = 0;
   renderer.setAnimationLoop((t: number) => {

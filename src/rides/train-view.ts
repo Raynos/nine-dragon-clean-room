@@ -1,9 +1,13 @@
 // The train as it is drawn (row K28): nine coaches of green steel with lit windows, the white 9 on the last roof, and what its
 // brake throws up. Four draws for the coaches and as many for their shadows; one for the sparks.
 import * as THREE from 'three/webgpu';
-import { attribute, float, mix, mx_noise_float, positionLocal, smoothstep, uniform, vec3 } from 'three/tsl';
+import { attribute, cameraPosition, float, instanceIndex, mx_noise_float, normalGeometry, normalWorldGeometry, overrideNodes, positionGeometry, positionWorld, uniform, uniformArray, vec3 } from 'three/tsl';
 import type { Pose } from '../core/rides';
 import { Rng } from '../core/rng';
+import { Shape, type Paint } from '../look/parts/shape';
+import { turned } from '../look/things/make';
+import { scanMaterial, weather } from '../look/scans/material';
+import type { Surfaces } from './rail-skin';
 import { Bake } from './scenery';
 import { CAR, CARS, IRONS, NINE } from './train';
 
@@ -19,40 +23,66 @@ export class TrainView {
   private readonly nine: THREE.Mesh;
   private readonly m = new THREE.Matrix4();
   constructor() {
-    const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), b = new Bake(), top = new Bake(), glow = new Bake();
-    const green = hue(0x1f4a3d), cream = hue(0xc9b98e), dark = hue(0x22262a), steel = hue(0x5c6462), brass = hue(0x9a7a3c);
+    const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), body = new Shape(), top = new Shape(), glow = new Bake(), r = new Rng('nine coaches'), pick = (a: number, z: number): number => a + (z - a) * r.next();
+    const P = (scan: string, x: number, y: number, z: number, more: Partial<Paint> = {}): Paint => ({ scan, tint: [x, y, z], grime: 0.8, wet: 0.25, ...more }), b = { box: (_: THREE.Matrix4, x: number, y: number, z: number, hx: number, hy: number, hz: number, c: Paint): void => body.box([x - hx, y - hy, z - hz], [x + hx, y + hy, z + hz], c, { bevel: Math.min(hx, hy, hz) > 0.02 ? 0.012 : 0 }) };
+    const green = P('metal-green', 1.7, 2, 1.7), cream = P('plain', 0.42, 0.35, 0.22, { wet: 0.2 }), dark = P('metal-flaking', 0.7, 0.7, 0.75), steel = P('metal-flaking', 1.5, 1.5, 1.5), brass = P('plain', 0.32, 0.2, 0.06, { metal: 0.7, wet: 0.6 });
     // the sides, with a row of windows in them; the ends; the floor with its bogies
     for (const s of [1, -1]) {
       b.box(id, s * (hx - 0.04), 0.55, 0, 0.04, 0.62, hz, green); b.box(id, s * (hx - 0.03), 1.22, 0, 0.045, 0.05, hz, cream); b.box(id, s * (hx - 0.04), 2.5, 0, 0.04, 0.36, hz, green); b.box(id, s * (hx - 0.03), 2.18, 0, 0.045, 0.035, hz, cream);
-      for (let k = 0; k < 12; k++) { const z = -hz + (k + 0.5) * (hz / 6); glow.box(id, s * (hx - 0.1), 1.72, z, 0.02, 0.44, 0.52, hue(0xffc07a, k % 5 === 3 ? 0.5 : 1.35)); }
-      for (let k = 0; k <= 12; k++) b.box(id, s * (hx - 0.05), 1.72, -hz + k * (hz / 6), 0.045, 0.46, k % 6 ? 0.2 : 0.42, green);
+      for (let k = 0; k < 12; k++) { const z = -hz + (k + 0.5) * (hz / 6); glow.box(id, s * (hx - 0.1), 1.72, z, 0.02, 0.44, 0.52, hue(0xffc07a, k % 5 === 3 ? 0.5 : 1.35)); b.box(id, s * (hx - 0.06), 1.95, z, 0.02, 0.018, 0.55, dark); }
+      for (let k = 0; k <= 12; k++) { b.box(id, s * (hx - 0.05), 1.72, -hz + k * (hz / 6), 0.045, 0.46, k % 6 ? 0.2 : 0.42, green); body.tube([[s * (hx + 0.004), 0.02, -hz + k * (hz / 6)], [s * (hx + 0.004), 1.16, -hz + k * (hz / 6)]], 0.012, dark, 4); }
       b.box(id, 0, 1.4, s * (hz - 0.03), hx - 0.02, 1.45, 0.03, green); b.box(id, 0, 1.15, s * (hz + 0.005), 0.42, 1.0, 0.01, dark); glow.box(id, 0, 1.75, s * (hz + 0.02), 0.26, 0.34, 0.01, hue(0xffc07a, 1.1));
-      for (const z of [-6.2, 6.2]) { b.box(id, s * 0.95, -0.42, z, 0.09, 0.26, 1.55, dark); for (const w of [-1, 1]) b.box(id, s * 0.78, -rails + 0.42, z + w * 0.95, 0.06, 0.42, 0.42, hue(0x3a3632)); }
+      for (const z of [-6.2, 6.2]) { b.box(id, s * 0.95, -0.42, z, 0.09, 0.26, 1.55, dark); for (const w of [-1, 1]) b.box(id, s * 0.78, -rails + 0.42, z + w * 0.95, 0.06, 0.42, 0.42, dark); }
       b.box(id, s * (hx - 0.3), -0.22, 0, 0.12, 0.14, hz - 0.2, dark);
     }
     b.box(id, 0, -0.03, 0, hx - 0.05, 0.05, hz, dark);
-    // the roof: painted sheet, a rib every metre and a half, a gutter and a line of rivets. None of it is higher than a sole is thick
-    top.box(id, 0, roof - 0.05, 0, hx, 0.05, hz, hue(0x59645f));
-    for (let z = -hz + 0.75; z < hz; z += 1.5) top.box(id, 0, roof + 0.004, z, hx - 0.06, 0.006, 0.035, hue(0x46504c));
-    for (const s of [1, -1]) { top.box(id, s * (hx - 0.03), roof + 0.006, 0, 0.03, 0.012, hz, hue(0xb5a77e)); top.box(id, 0, roof + 0.006, s * (hz - 0.04), hx, 0.012, 0.04, hue(0xb5a77e)); top.box(id, s * 0.62, roof + 0.004, 0, 0.012, 0.006, hz, hue(0x46504c)); }
-    for (const z of [-5.4, 0, 5.4]) { top.box(id, 0, roof + 0.006, z, 0.3, 0.008, 0.42, hue(0x39423f)); for (let k = -2; k <= 2; k++) top.box(id, 0, roof + 0.012, z + k * 0.14, 0.26, 0.005, 0.03, hue(0x6e7873)); }
+    // The roof: sheets of painted iron, each of its own age, with a folded seam between two and rivets along the joints; a boardwalk down the
+    // middle for the men who oil her; vents in it, and the soot of them drawn out backwards. None of it is higher than a sole is thick
+    const flat = (x0: number, x1: number, z0: number, z1: number, y: number, c: Paint): void => top.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], c, { u0: x0, v0: -z1 }), seam = P('metal-flaking', 1.25, 1.2, 1.15), rivet = P('plain', 0.13, 0.125, 0.115, { metal: 0.5, wet: 0.4 }), nail = (x: number, z: number, y: number = roof): void => top.box([x - 0.012, y, z - 0.012], [x + 0.012, y + 0.007, z + 0.012], rivet, { skip: 'y' });
+    top.box([-hx, roof - 0.1, -hz], [hx, roof - 0.012, hz], dark, { skip: 'Yy' }); const VENTS = [-6.3, -0.9, 4.7], LANES = [-hx + 0.05, -1.06, -0.36, 0.36, 1.06, hx - 0.05];
+    for (let lane = 0; lane < 5; lane++) {
+      const x0 = LANES[lane], x1 = LANES[lane + 1]; if (lane === 2) { flat(x0, x1, -hz, hz, roof - 0.004, dark); continue; }
+      for (let z = -hz; z < hz - 0.01;) {
+        let z1 = Math.min(hz, z + (z === -hz ? pick(1.2, 3.4) : pick(2.6, 3.8))); if (hz - z1 < 1.1) z1 = hz; const k = pick(0.72, 1.25), odd = r.next(), c = odd < 0.1 ? P('roof-tin', 1.1, 1.3, 1.4) : odd < 0.2 ? P('metal-flaking', 1.7 * k, 1.6 * k, 1.5 * k) : P('metal-green', 1.75 * k, 1.85 * k, 1.75 * k); flat(x0, x1, z, z1, roof, { ...c, wet: pick(0.1, 0.45), grime: 1 });
+        if (z1 < hz) { top.box([x0 + 0.01, roof - 0.004, z1 - 0.028], [x1 - 0.01, roof + 0.004, z1 + 0.028], seam, { skip: 'y' }); for (let x = x0 + 0.07; x < x1 - 0.03; x += 0.115) nail(x, z1, roof + 0.004); } z = z1;
+      }
+    }
+    for (const x of [-1.06, 1.06]) top.box([x - 0.011, roof - 0.004, -hz], [x + 0.011, roof + 0.016, hz], seam, { skip: 'y' });
+    // the boardwalk: three planks on battens, of the length one gets planks in
+    for (let k = 0; k < 3; k++) for (let z = -hz + 0.06; z < hz - 0.1;) { const z1 = Math.min(hz - 0.06, z + pick(2.4, 4.2)), x = -0.335 + k * 0.225, t = pick(0.75, 1.3), cut = VENTS.filter((v) => v + 0.52 > z && v - 0.52 < z1); let from = z; for (const v of [...cut, Infinity]) { const to = Math.min(z1 - 0.012, v - 0.5); if (to > from + 0.05) top.box([x, roof - 0.004, from], [x + 0.218, roof + 0.014 + (k % 2) * 0.002, to], P('wood-planks', 1.15 * t, 1.1 * t, 1.05 * t, { turn: true, grime: 1 }), { skip: 'y' }); from = Math.max(from, v + 0.5); } z = z1; }
+    for (const v of VENTS) {
+      top.box([-0.36, roof - 0.004, v - 0.47], [0.36, roof + 0.012, v + 0.47], seam, { skip: 'y' }); flat(-0.28, 0.28, v - 0.39, v + 0.39, roof + 0.0125, P('plain', 0.008, 0.008, 0.009)); for (let k = -4; k <= 4; k++) top.box([-0.28, roof + 0.0125, v + k * 0.082 - 0.017], [0.28, roof + 0.018, v + k * 0.082 + 0.017], P('metal-flaking', 1.8, 1.7, 1.6), { skip: 'y' });
+      for (const x of [-0.32, 0.32]) for (let z = -0.43; z < 0.45; z += 0.172) nail(x, v + z, roof + 0.012);
+      // (soot: it lies where the wind lays it, behind the vent)
+      for (const x of [0.62, -0.68]) { turned(top, [x, roof - 0.002, v + 1.4], [[0.15, 0], [0.15, 0.008], [0.1, 0.012], [0, 0.013]], dark, 14); for (let k = 0; k < 8; k++) nail(x + Math.cos(k * 0.785) * 0.125, v + 1.4 + Math.sin(k * 0.785) * 0.125, roof + 0.005); }
+    }
+    // patches where it leaked, and the gutter's edge
+    for (const [x, z, a, c, k] of [[-1.35, -4.4, 0.2, 0.31, 1.5], [0.72, 2.2, 0.24, 0.17, 0.6], [1.38, 6.5, 0.17, 0.36, 1.35], [-0.74, 7.6, 0.21, 0.24, 1.7], [1.3, -2.9, 0.22, 0.2, 0.7]] as const) { top.box([x - a, roof - 0.004, z - c], [x + a, roof + 0.007, z + c], P('metal-flaking', 1.5 * k, 1.45 * k, 1.4 * k), { skip: 'y' }); for (const e of [-1, 1]) { for (let d = -a + 0.03; d < a; d += 0.09) nail(x + d, z + e * (c - 0.025), roof + 0.007); for (let d = -c + 0.1; d < c - 0.06; d += 0.09) nail(x + e * (a - 0.025), z + d, roof + 0.007); } }
+    for (const s of [1, -1]) { top.box([s * hx - (s > 0 ? 0.06 : 0), roof - 0.02, -hz], [s * hx + (s > 0 ? 0 : 0.06), roof + 0.018, hz], P('plain', 0.36, 0.3, 0.19, { wet: 0.25 }), { bevel: 0.006 }); top.box([-hx, roof - 0.02, s * hz - (s > 0 ? 0.08 : 0)], [hx, roof + 0.018, s * hz + (s > 0 ? 0 : 0.08)], P('plain', 0.36, 0.3, 0.19, { wet: 0.25 }), { bevel: 0.006 }); }
     // the irons his hook takes
     for (const i of IRONS) if (i.car === 0) { const o = Math.sign(i.at.x); b.box(id, o * (hx + 0.05), roof + 0.1, i.at.z, 0.045, 0.2, 0.045, brass); b.box(id, o * (hx + 0.05), roof + 0.3, i.at.z, 0.09, 0.03, 0.13, brass); glow.box(id, o * (hx + 0.05), roof + 0.24, i.at.z, 0.045, 0.045, 0.045, hue(0xffa040, 1.6)); }
     // the plate over the gap
     b.box(id, 0, roof - 0.06, hz + CAR.gap / 2, hx - 0.25, 0.04, CAR.gap / 2 + 0.1, steel);
-    const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, worn = mx_noise_float(positionLocal.mul(vec3(1.3, 1.3, 0.7))).mul(0.5).add(mx_noise_float(positionLocal.mul(7)).mul(0.25)), rust = smoothstep(0.24, 0.5, worn);
-    const body = new THREE.MeshStandardNodeMaterial({ metalness: 0.15 }); body.colorNode = mix(tint.mul(worn.mul(0.35).add(1)), vec3(0.16, 0.085, 0.045), rust.mul(0.45)); body.roughnessNode = mix(float(0.42), float(0.9), rust);
-    const sheet = new THREE.MeshStandardNodeMaterial({ metalness: 0.2 }); sheet.colorNode = mix(tint.mul(worn.mul(0.5).add(1)), vec3(0.17, 0.095, 0.055), rust.mul(0.5)); sheet.roughnessNode = mix(float(0.38), float(0.85), smoothstep(-0.2, 0.3, worn));
+    const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, plain = new THREE.MeshStandardNodeMaterial({ metalness: 0.15, roughness: 0.6 }); plain.colorNode = (attribute('aTint', 'vec4') as unknown as { rgb: ReturnType<typeof vec3> }).rgb.mul(mx_noise_float(positionGeometry.mul(3)).mul(0.05).add(0.12));
     const lamp = new THREE.MeshBasicNodeMaterial(); lamp.colorNode = tint.mul(this.power.mul(0.985).add(0.015));
-    for (const [bake, mat] of [[b, body], [top, sheet], [glow, lamp]] as const) { const mesh = new THREE.InstancedMesh(bake.geometry(), mat, CARS); mesh.frustumCulled = false; mesh.receiveShadow = mat !== lamp; mesh.castShadow = mat !== lamp; this.parts.push(mesh); this.group.add(mesh); }
+    for (const [g, mat] of [[body.build(), plain], [top.build(), plain], [glow.geometry(), lamp]] as const) { const mesh = new THREE.InstancedMesh(g, mat, CARS); mesh.frustumCulled = false; mesh.receiveShadow = mat !== lamp; mesh.castShadow = mat !== lamp && this.parts.length === 0; this.parts.push(mesh); this.group.add(mesh); }
     const c = document.createElement('canvas'); c.width = 256; c.height = 384; const x = c.getContext('2d')!; x.fillStyle = '#e9e4d4'; x.font = '700 400px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('9', 128, 200);
     x.globalCompositeOperation = 'destination-out'; const rng = new Rng('nine'); for (let i = 0; i < 420; i++) { x.globalAlpha = rng.next() * 0.7; x.fillRect(rng.next() * 256, rng.next() * 384, rng.next() * 9, 1 + rng.next() * 3); }
     const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     this.nine = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.85), new THREE.MeshStandardNodeMaterial({ map, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); this.nine.receiveShadow = true; this.nine.matrixAutoUpdate = false; this.group.add(this.nine);
   }
+  /** where each coach stands, for the paint: its dirt goes with it */
+  private readonly stand = Array.from({ length: CARS }, () => new THREE.Vector4());
+  /** Puts the scanned surfaces on, before the first picture. Until then it is painted plainly */
+  dress(s: Surfaces, wet = 0.6): void {
+    // (the kit's paint reads the place in the world; the train's page has him in the middle of it, whichever coach he is on. So each coach is read in its own metres, and no two alike)
+    const own = positionGeometry.add(vec3(0, 0, float(instanceIndex).mul(18.9))).toVarying(), eye = cameraPosition.sub((uniformArray(this.stand).element(instanceIndex) as unknown as { xyz: ReturnType<typeof vec3> }).xyz).add(vec3(0, 0, float(instanceIndex).mul(18.9))).toVarying(), sky = weather(); sky.wet.value = wet;
+    const m = scanMaterial(s.scans, s.dirt, sky), as = <T>(n: T): T => overrideNodes([[positionWorld, own], [normalWorldGeometry, normalGeometry], [cameraPosition, eye]] as never, n as never) as unknown as T; for (const k of ['colorNode', 'roughnessNode', 'metalnessNode', 'aoNode', 'normalNode', 'emissiveNode'] as const) m[k] = as(m[k]) as never;
+    m.name = 'the coaches'; this.parts[0].material = m; this.parts[1].material = m;
+  }
   /** every coach where it is, in the frame everything is drawn in */
   draw(cars: readonly THREE.Matrix4[]): void {
-    for (const p of this.parts) { cars.forEach((m, i) => p.setMatrixAt(i, m)); p.instanceMatrix.needsUpdate = true; }
+    for (const p of this.parts) { cars.forEach((m, i) => { p.setMatrixAt(i, m); this.stand[i].set(m.elements[12], m.elements[13], m.elements[14], 0); }); p.instanceMatrix.needsUpdate = true; }
     // (to be read by somebody who looks towards the front)
     this.nine.matrix.copy(cars[NINE]).multiply(this.m.makeRotationFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)).setPosition(0, CAR.roof + 0.014, -4.6)); this.nine.matrixWorldNeedsUpdate = true;
   }

@@ -10,6 +10,18 @@ import { along as rollOf } from './turn';
 import { clamp, lerp, Rng, vnoise } from '../core/rng';
 import { about, BEAM, CEILING, GAP, LINE, type Course } from './line';
 import { blocks } from './clear';
+import { cliffs, TrainValley, valleyBlocks } from './train-valley';
+import { LAMPS, RAIL_SCANS, RailLight, type Surfaces } from './rail-skin';
+import { plate, tunnel, type RockLamp } from './rail-tunnel';
+import { Shape } from '../look/parts/shape';
+import { clothMaterial, clothSheet, leafMaterial, leafSheet, type Leaves } from '../look/green/leaf-material';
+import { kitchenProps } from '../look/catalogue/kitchen-line';
+import { prints } from '../look/kit/prints';
+import { paneMaterial, paneMesh, roomPictures } from '../look/parts/panes';
+import { steamMesh } from '../look/parts/steam';
+import { dirtPictures, scanMaterial } from '../look/scans/material';
+import { awake, BAY, BAYS, bayAt, FACE, FAMILY, kitchens, LEVEL, PROPS, RoomLight } from './rail-kitchens';
+import { Scans } from '../look/scans/scans';
 import { CAR } from './train';
 
 /** the cliffs: no windows in it */
@@ -51,7 +63,7 @@ export const AIR: Record<'night' | 'before' | 'gold' | 'full' | 'rock' | 'black'
   before: { high: 0x33475f, low: 0xa3abb8, fog: 0x76869a, near: 14, far: 330, sky: 0xaabcd6, ground: 0x424856, hemi: 1.75, sun: 0xffb27a, bright: 0, line: 330, lit: 1 },
   gold: { high: 0x4c74a8, low: 0xf2b777, fog: 0xa88f7c, near: 60, far: 760, sky: 0xa9bfe0, ground: 0x4a3a34, hemi: 1.15, sun: 0xffb056, bright: 4.2, line: 196, lit: 0.55 },
   full: { high: 0x3f86d0, low: 0xdde6e6, fog: 0xb6c6cc, near: 110, far: 1100, sky: 0xc4dcf4, ground: 0x7a6a58, hemi: 1.7, sun: 0xfff0d2, bright: 4.6, line: -40, lit: 0.08 },
-  rock: { high: 0x000000, low: 0x05060a, fog: 0x06070a, near: 14, far: 120, sky: 0x4a5a78, ground: 0x2a221c, hemi: 0.62, sun: 0xffffff, bright: 0, line: 330, lit: 1 },
+  rock: { high: 0x000000, low: 0x05060a, fog: 0x06070a, near: 14, far: 120, sky: 0x4a5a78, ground: 0x2a221c, hemi: 0.42, sun: 0xffffff, bright: 0, line: 330, lit: 1 },
   night: { high: 0x03050b, low: 0x0c1220, fog: 0x070a12, near: 20, far: 520, sky: 0x4a6088, ground: 0x10131a, hemi: 0.95, sun: 0xffffff, bright: 0, line: 330, lit: 0.12 },
   black: { high: 0x000000, low: 0x000000, fog: 0x000000, near: 6, far: 46, sky: 0x3a4c70, ground: 0x050506, hemi: 0.24, sun: 0xffffff, bright: 0, line: 330, lit: 0 },
 };
@@ -84,10 +96,20 @@ export function skyDome(u: AirUniforms): THREE.Mesh {
   return sky;
 }
 
+/** the metre of the line where one of the valley's boxes stands in the way of the train or of the lens (clear.ts), or null */
+export function across(c: Course, o: ReturnType<typeof valleyBlocks>[number]): number | null {
+  const cos = Math.abs(Math.cos(o.yaw ?? 0)), sin = Math.abs(Math.sin(o.yaw ?? 0)), over = c.stretches.filter((q) => q.crossing === 1), y = over.map((q) => [c.points[q.from].y, c.points[q.to].y]).flat();
+  if (Math.abs(o.z) - sin * o.hx - cos * o.hz > 7 || o.y + o.hy < Math.min(...y) - 3 || o.y - o.hy > Math.max(...y) + 10) return null; return blocks(c, o, over[0].from, over[over.length - 1].to);
+}
+
+const ART = import.meta.glob('../screens/art/food-*.webp', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+
 export class Scenery {
   readonly group = new THREE.Group();
   /** the lamps in the rock: where the light should be */
-  readonly lamps: { s: number; at: THREE.Vector3; k: number }[] = [];
+  readonly lamps: RockLamp[] = [];
+  /** what falls on all that is drawn in scanned surfaces */
+  readonly shine = new RailLight();
   readonly windows: Window[] = [];
   private readonly pieces: { from: number; to: number; group: THREE.Group }[] = [];
   private readonly shutters: THREE.InstancedMesh;
@@ -99,15 +121,12 @@ export class Scenery {
   constructor(readonly course: Course) {
     const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, grain = mx_noise_float(positionLocal.mul(1.7)).mul(0.16).add(mx_noise_float(positionLocal.mul(11)).mul(0.1)).add(0.95);
     this.solid = new THREE.MeshStandardNodeMaterial({ roughness: 0.78, metalness: 0.05 }); this.solid.colorNode = tint.mul(grain);
-    this.rock = new THREE.MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
-    this.rock.colorNode = tint.mul(mx_noise_float(positionLocal.mul(vec3(0.6, 1.9, 0.6))).mul(0.45).add(mx_noise_float(positionLocal.mul(6)).mul(0.22)).add(0.95));
-    // (wet here and there, so that every lamp runs along the wall with him)
-    this.rock.roughnessNode = mix(float(0.42), float(0.95), smoothstep(-0.15, 0.35, mx_noise_float(positionLocal.mul(vec3(0.35, 0.12, 0.35)))));
+    this.rock = new THREE.MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0, color: 0x2a2622 });
     this.glow = new THREE.MeshBasicNodeMaterial({ fog: true }); this.glow.colorNode = tint.mul(this.u.glow);
     this.line();
     this.shutters = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1, 1), new THREE.MeshStandardNodeMaterial({ color: 0x59707a, roughness: 0.6, metalness: 0.4 }), Math.max(1, this.windows.length)); this.shutters.frustumCulled = false; this.shutters.castShadow = false; this.shutters.receiveShadow = true;
     this.shutters.name = 'shutter'; this.group.add(this.shutters); this.shut(0, 0, true);
-    this.valley();
+    this.valley(); if (course.power) this.homes = this.flats();
   }
 
   // ---------------------------------------------------------------- along the line
@@ -117,17 +136,27 @@ export class Scenery {
     const r = rollOf(b.x - a.x, b.y - a.y, b.z - a.z, this.course.bank(i));
     return new THREE.Matrix4().compose(new THREE.Vector3(lerp(p.x, q.x, u), lerp(p.y, q.y, u), lerp(p.z, q.z, u)), new THREE.Quaternion(r.x, r.y, r.z, r.w), new THREE.Vector3(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(0, -CAR.rails, 0));
   }
+  /** what waits for its scanned surfaces */
+  private readonly dressed: THREE.Mesh[] = [];
+  /** Puts the scanned surfaces on: before the first picture. Without it all is grey, which is enough for a check that only asks where things are */
+  async dress(renderer: THREE.WebGPURenderer, phone = false, own?: Surfaces, /** the picture of the plate in the terminus, 4 wide by 1 high */ sign?: string): Promise<Surfaces> {
+    const s = own ?? { scans: await Scans.load(renderer, RAIL_SCANS, phone), dirt: await dirtPictures() }; if (own) await own.scans.add(RAIL_SCANS);
+    const skin = this.shine.skin(s); for (const m of this.dressed) m.material = skin; if (this.homes) await this.furnish(this.homes, s);
+    if (this.course.power && sign) { const { s: far, at } = plate(this.course), hung = await prints([{ url: sign, at: [0, 0, 0], wide: 2.6, tall: 0.65, turn: -90 }]); hung.material = this.shine.wear(hung.material as THREE.MeshStandardNodeMaterial); hung.geometry.applyMatrix4(this.at(far).multiply(new THREE.Matrix4().makeTranslation(...at))); hung.name = 'the plate of the terminus'; this.group.add(hung); }
+    return s;
+  }
   private line(): void {
     const { course } = this, end = course.points.length - 1;
     for (let from = 0; from < end; from += PIECE) {
-      const to = Math.min(end, from + PIECE), solid = new Bake(), rock = new Bake(), glow = new Bake();
+      const to = Math.min(end, from + PIECE), solid = new Bake(), rock = new Shape(), glow = new Bake();
       this.rails(solid, from, to);
       const here = about(course, (from + to) / 2).stretch.sort;
       // (a piece may begin in the rock and end in the open: each metre is what it is)
-      this.tunnel(rock, solid, glow, from, to); this.masts(solid, glow, from, to); this.kitchens(solid, glow, from, to);
+      tunnel(rock, course, (s) => this.at(s), from, to, this.lamps); this.masts(solid, glow, from, to); if (course.power) this.bays(from, to); else this.kitchens(solid, glow, from, to);
       for (const b of course.beams) if (b.s >= from && b.s < to) this.beam(solid, glow, b.s, b.gantry);
       const group = new THREE.Group();
-      for (const [name, bake, mat, shadow] of [['built', solid, this.solid, here !== 'rock'], ['rock', rock, this.rock, false], ['lit', glow, this.glow, false]] as const) if (!bake.empty) { const mesh = new THREE.Mesh(bake.geometry(), mat); mesh.name = `${name}, metres ${from} to ${to}`; mesh.receiveShadow = mat !== this.glow; mesh.castShadow = shadow; group.add(mesh); }
+      for (const [name, bake, mat, shadow] of [['built', solid, this.solid, here !== 'rock'], ['lit', glow, this.glow, false]] as const) if (!bake.empty) { const mesh = new THREE.Mesh(bake.geometry(), mat); mesh.name = `${name}, metres ${from} to ${to}`; mesh.receiveShadow = mat !== this.glow; mesh.castShadow = shadow; group.add(mesh); }
+      if (rock.triangles) { const mesh = new THREE.Mesh(rock.build(), this.rock); mesh.name = `rock, metres ${from} to ${to}`; this.dressed.push(mesh); group.add(mesh); }
       this.group.add(group); this.pieces.push({ from, to, group });
     }
   }
@@ -143,10 +172,16 @@ export class Scenery {
     for (let s = Math.ceil(from / 14) * 14; s < to; s += 14) {
       if (about(this.course, s).stretch.sort !== 'open') continue;
       const m = this.at(s), side = (s / 14) % 2 ? 1 : -1;
-      b.box(m, side * 5.9, 2.6, 0, 0.11, 4.9, 0.11, steel); b.box(m, side * 3.95, 7.35, 0, 1.95, 0.05, 0.05, steel);
-      glow.box(m, side * 2.0, 7.26, 0, 0.07, 0.035, 0.07, rgb(0xffc98a, 2));
-      // wires, hung from mast to mast
-      if (about(this.course, s + 28).stretch.sort === 'open') for (const y of [5.6, 6.3]) for (let k = 0; k < 7; k++) { const u = (k + 0.5) / 7, sag = 0.9 * (1 - (2 * u - 1) ** 2); b.box(this.at(s + u * 28), side * 5.75, y - sag, 0, 0.012, 0.012, 2.02, wire); }
+      // (the arm is over the lens's space: lower, the lens went through it)
+      b.box(m, side * 5.9, 3.5, 0, 0.11, 5.8, 0.11, steel); b.box(m, side * 3.95, 9.15, 0, 1.95, 0.05, 0.05, steel);
+      glow.box(m, side * 2.0, 9.06, 0, 0.07, 0.035, 0.07, rgb(0xffc98a, 2));
+    }
+    // wires, hung from mast to mast, and at both ends from the wall there: straight pieces from one point of the curve to the next, so that nothing steps or stops in the air
+    for (const c of this.course.stretches) if (c.sort === 'open') for (const side of [1, -1]) {
+      const posts = [c.from]; for (let s = Math.ceil(c.from / 14) * 14; s < c.to; s += 14) if (((s / 14) % 2 ? 1 : -1) === side && s > c.from + 3 && s < c.to - 3) posts.push(s); posts.push(c.to);
+      for (let i = 0; i < posts.length - 1; i++) { const [a, z] = [posts[i], posts[i + 1]]; if (a < from || a >= to) continue; const n = Math.max(3, Math.round((z - a) / 3.5)), low = 0.9 * ((z - a) / 28) ** 2;
+        for (const y of [5.6, 6.3]) { const p = Array.from({ length: n + 1 }, (_, k) => { const u = k / n; return new THREE.Vector3(side * 5.75, y - low * (1 - (2 * u - 1) ** 2), 0).applyMatrix4(this.at(a + u * (z - a))); });
+          for (let k = 0; k < n; k++) { const mid = p[k].clone().add(p[k + 1]).multiplyScalar(0.5), m = new THREE.Matrix4().lookAt(p[k + 1], p[k], new THREE.Vector3(0, 1, 0)).setPosition(mid); b.box(m, 0, 0, 0, 0.012, 0.012, p[k].distanceTo(p[k + 1]) / 2 + 0.01, wire); } } }
     }
   }
   /** The beam: it is what the ride is about, so it is painted, and it has two lamps on it */
@@ -159,37 +194,6 @@ export class Scenery {
     // the signal: two heads over it and a blade of steel under it, like an axe
     for (const x of [-1.1, 1.1]) { b.box(m, x, y + 1, 0, 0.26, 0.72, 0.2, rgb(0x15181a)); for (const z of [-1, 1]) { glow.box(m, x, y + 1.32, z * 0.21, 0.15, 0.15, 0.015, rgb(0xff3322, 5)); glow.box(m, x, y + 0.75, z * 0.21, 0.13, 0.13, 0.015, rgb(0x0c3a28, 1)); } }
     b.box(m, 0, y + 1.85, 0, BEAM.half, 0.07, 0.6, rgb(0x2c3236)); for (const x of [-1, 1]) b.box(m, x * (BEAM.half - 0.12), y + 1, 0, 0.12, 1, 0.12, rgb(0x2c3236));
-  }
-
-  // ---------------------------------------------------------------- in the rock
-  private tunnel(rock: Bake, b: Bake, glow: Bake, from: number, to: number): void {
-    const { course } = this, STEP = 0.5, N = 30;
-    // broken by hand and by powder: big shoulders, and small ones on them
-    const lump = (a: number, b: number): number => { const big = vnoise(a * 0.33, b * 0.42), small = vnoise(a * 1.15 + 40, b * 1.3), fine = vnoise(a * 2.6 + 90, b * 2.9); return clamp(big * 0.62 + Math.abs(small - 0.5) * 0.75 + fine * 0.2 - 0.12, 0, 1); };
-    const ring = (s: number): THREE.Vector3[] => {
-      const a = about(course, s), m = this.at(s), l = CAR.hx + Math.min(a.left, 2), r = CAR.hx + Math.min(a.right, 2), top = ROOF + CEILING.rock, out: THREE.Vector3[] = [], shed = !course.power && a.stretch.id === 'the shed' ? 1.6 : 0;
-      for (let i = 0; i <= N; i++) {
-        // up the left, over, and down the right. It is rough outwards only: nothing of it is nearer than it says
-        const u = i / N, w = u < 0.36 ? u / 0.36 : u > 0.64 ? (1 - u) / 0.36 : 1, left = u < 0.5, x = u < 0.36 ? l : u > 0.64 ? -r : lerp(l, -r, (u - 0.36) / 0.28), y = lerp(-0.5, top - (u < 0.36 || u > 0.64 ? 1.4 : 0), w);
-        const h = lump(s, i * 0.62), rough = i === 0 || i === N ? 0.1 : h * (Math.min(left ? a.left : a.right, 1.15) * 0.42 + 0.03);
-        const v = new THREE.Vector3(x + (left ? 1 : -1) * (rough + shed) * (w < 1 || u < 0.4 || u > 0.6 ? 1 : 0.2), y + (w >= 1 ? rough + shed * 0.5 : 0), 0); out.push(v.applyMatrix4(m));
-      }
-      return out;
-    };
-    let run: THREE.Vector3[][] = [];
-    const lay = (): void => { if (run.length > 1) rock.sheet(run, (i, k) => 0.82 + 0.3 * (Math.abs(Math.sin(i * 3.1 + k * 17.7) * 437.5) % 1), [0.17, 0.15, 0.135]); run = []; };
-    for (let s = from; s <= to; s += STEP) { if (about(course, Math.min(s, to - 0.01)).stretch.sort === 'rock') run.push(ring(s)); else lay(); }
-    lay();
-    const iron = rgb(0x4b4038);
-    for (let s = Math.ceil(from / 6) * 6; s < to; s += 6) {
-      const a = about(course, s); if (a.stretch.sort !== 'rock') continue;
-      // steel ribs, close on the low side; the lamps hang on the high one
-      const m = this.at(s), l = CAR.hx + a.left, r = CAR.hx + a.right, top = ROOF + CEILING.rock, high = a.stretch.low ? -a.stretch.low : 1, edge = high > 0 ? l : r;
-      b.box(m, l + 0.06, top / 2 - 0.4, 0, 0.06, top / 2, 0.11, iron); b.box(m, -r - 0.06, top / 2 - 0.4, 0, 0.06, top / 2, 0.11, iron); b.box(m, (l - r) / 2, top - 0.35, 0, (l + r) / 2, 0.1, 0.11, iron);
-      if (!course.power && a.stretch.id !== 'the gate') continue;
-      if (s % 12 === 0) { glow.box(m, high * (edge - 0.16), ROOF + 2.7, 0, 0.09, 0.16, 0.09, rgb(0xffb866, 7)); b.box(m, high * (edge - 0.12), ROOF + 2.95, 0, 0.14, 0.05, 0.14, iron); this.lamps.push({ s, at: new THREE.Vector3(high * (edge - 0.5), ROOF + 2.5, 0).applyMatrix4(m), k: 1 }); }
-      if (s + 6 < to) b.box(this.at(s + 3), high * (edge - 0.05), ROOF + 2.98, 0, 0.012, 0.012, 3.1, rgb(0x0c0c0c));
-    }
   }
 
   // ---------------------------------------------------------------- the flats
@@ -219,10 +223,45 @@ export class Scenery {
         if (family) this.family(glow, m, X, y, crossing, k); else if (on && row === 0 && rng.next() < 0.45) this.person(glow, m, X(1.35), y, -0.5 + rng.next(), 0.96, shade(0.2), shade(0.7), side);
         if (dark && row >= -1 && rng.next() < 0.7) { const z = -0.7 + rng.next() * 1.4; glow.box(m, X(-0.1), y - WY + 0.09, z, 0.025, 0.07, 0.025, rgb(0xd8cba8, 0.5)); glow.box(m, X(-0.1), y - WY + 0.2, z, 0.022, 0.045, 0.022, rgb(0xffb04a, 6)); glow.box(m, X(0.4), y - 0.1, z, 0.02, 0.5, 0.5, rgb(0x7a4414, 0.35)); this.person(glow, m, X(0.32), y - 0.1, z + 0.1, 0.95, rgb(0x24180e, 0.5), rgb(0xb8733c, 0.55), side); }
         if (row === 0) this.windows.push({ s, side, crossing, row, at: new THREE.Matrix4().makeTranslation(side * (x0 - 0.03), y, 0).premultiply(m), open: !asleep, shut: asleep && !on ? 1 : 0, family });
-        if (row !== 0 && n % 3 === 0) b.box(m, side * (x0 - 0.16), y - 1.12, 0.9, 0.2, 0.22, 0.36, rgb(0x9a9c98));
+        if (row !== 0 && n % 3 === 0) b.box(m, side * (x0 + 0.12), y - 1.12, 0.9, 0.2, 0.22, 0.36, rgb(0x9a9c98));
       }
     }
   }
+  // ---------------------------------------------------------------- the flats with somebody in them (rail-kitchens.ts)
+  private homes: ReturnType<Scenery['flats']> | null = null; private readonly rooms = new RoomLight(); private readonly blown: Leaves[] = []; private steam: { value: number } | null = null;
+  /** The same bays are passed on every crossing: what is a window and what a lamp, for each time by its own metre of the line */
+  private bays(from: number, to: number): void {
+    for (const c of this.course.stretches) {
+      if (c.sort !== 'flats' || c.to < from || c.from > to) continue; const x0 = this.course.points[Math.round(c.from)].x, crossing = c.crossing!, way = c.way!;
+      for (let i = 0; i < BAYS; i++) { const s = c.from + Math.abs(bayAt(i) - x0); if (s < from || s >= to) continue;
+        for (const world of [1, -1] as const) { const side = (-world * way) as 1 | -1, family = i === FAMILY.bay && world === FAMILY.side, asleep = crossing === 1, on = awake(crossing, i, world); this.windows.push({ s, side, crossing, row: 0, at: new THREE.Matrix4().makeTranslation(side * (FACE - 0.03), LEVEL, 0).premultiply(this.at(s)), open: !asleep, shut: asleep && !on ? 1 : 0, family }); }
+        if (i % 3 === 1) this.lamps.push({ s, at: new THREE.Vector3(0, ROOF + CEILING.flats - 0.4, 0).applyMatrix4(this.at(s)), k: 0.55, hue: 0xffd9a0 }); }
+    }
+  }
+  private flats() {
+    const k = kitchens(), group = new THREE.Group(), put = (g: THREE.BufferGeometry, name: string): THREE.Mesh => { const m = new THREE.Mesh(g, this.rock); m.name = name; m.frustumCulled = false; group.add(m); return m; };
+    const all = { k, group, walls: put(k.walls, 'kitchens: walls'), rooms: put(k.rooms, 'kitchens: rooms'), family: k.family.map((g) => put(g, 'kitchens: family')) }; this.group.add(group); return all;
+  }
+  private async furnish({ k, group, walls, rooms, family }: NonNullable<Scenery['homes']>, s: Surfaces): Promise<void> {
+    const { shine } = this, [things, pictures, leaf, cloth, signs] = await Promise.all([kitchenProps(PROPS), s.rooms ?? roomPictures(), leafSheet(), clothSheet(), prints(k.signs.map((q) => ({ ...q, url: ART[`../screens/art/${q.id}.webp`] })))]);
+    // (under the slab the sky comes in only at its open end)
+    const open = mix(float(0.42), float(1), smoothstep(-16, 1, positionLocal.x.sub(LINE.flats))), kit = scanMaterial(s.scans, s.dirt, shine.now), room = shine.wear(kit, { rooms: (c, own, n) => this.rooms.lit(c, own, n) });
+    walls.material = shine.wear(kit, { open }); rooms.material = room; for (const f of family) f.material = room;
+    const add = (g: THREE.BufferGeometry, m: THREE.Material, name: string): THREE.Mesh => { const q = new THREE.Mesh(g, m); q.name = name; q.frustumCulled = false; group.add(q); return q; }, leaves = leafMaterial(leaf), wash = clothMaterial(cloth); this.blown.push(leaves, wash);
+    add(paneMesh(k.panes), shine.wear(paneMaterial(pictures, s.dirt.noise, shine.now), { open }), 'kitchens: panes'); add(k.cloth.build(), shine.wear(wash.material, { open }), 'kitchens: washing'); add(k.plants.build(), shine.wear(leaves.material, { open }), 'kitchens: plants');
+    add(things.inside, shine.wear(things.material, { rooms: (c, own, n) => this.rooms.lit(c, own, n) }), 'kitchens: things in the rooms'); add(things.outside, shine.wear(things.material, { open }), 'kitchens: things on the walls');
+    signs.material = shine.wear(signs.material as THREE.MeshStandardNodeMaterial, { open: open.mul(1.5) }); signs.name = 'kitchens: signs'; signs.frustumCulled = false; group.add(signs);
+    const { mesh, time } = steamMesh(k.steam, [], s.dirt.noise, () => (shine.sky as ReturnType<typeof vec3>).mul(0.5).add(vec3(0.1, 0.075, 0.05))); this.steam = time; mesh.name = 'kitchens: steam'; group.add(mesh);
+    // (what rolls down is ribbed: a box as high as it's drawn, its picture as high as a window)
+    const slat = new Shape(); slat.box([-0.025, -0.5, -0.5], [0.025, 0.5, 0.5], { scan: 'metal-shutter', tint: [1.1, 1.15, 1.1], grime: 0.8 }); const g = slat.build(), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.3, uv.getY(i) * 1.68); this.shutters.geometry = g; this.shutters.material = walls.material;
+  }
+  /** who is up, and whether any of it is drawn */
+  private live(dt: number, s: number, crossing: number): void {
+    const h = this.homes; if (!h) return; this.rooms.set(Math.min(3, Math.max(1, crossing))); h.family[0].visible = crossing < 3; h.family[1].visible = crossing >= 3;
+    h.group.visible = this.course.stretches.some((c) => c.sort !== 'rock' && s > c.from - 60 && s < c.to + 60); this.shutters.visible = h.group.visible;
+    this.gone += dt; if (this.steam) this.steam.value = this.gone; const { stretch } = about(this.course, s), near = stretch.sort === 'flats', t = this.gone; for (const l of this.blown) l.wind({ now: { wind: near ? 5 : 1.5, from: (stretch.way ?? 1) > 0 ? 0 : Math.PI }, gust: 1, time: t } as Parameters<Leaves['wind']>[0]);
+  }
+  private gone = 0; private passed = 0;
   private static readonly head = new THREE.SphereGeometry(1, 12, 9);
   private static readonly body = new THREE.CapsuleGeometry(1, 1, 4, 12);
   /** somebody at home: a head, a neck, shoulders and an arm, for half a second */
@@ -243,59 +282,49 @@ export class Scenery {
   /** Shutters. On the second time over they slam ahead of him, one after another; one stays open. Gives those that slammed in this picture */
   shut(s: number, dt: number, all = false): Window[] {
     const slam: Window[] = [], m = new THREE.Matrix4();
+    // (the same windows are passed each time over: only those of the time that is nearest are there, or the first night's shutters would hang before the third's breakfast)
+    let now = 1, best = Infinity; for (const c of this.course.stretches) if (c.sort === 'flats') { const d = Math.max(c.from - s, s - c.to); if (d < best) { best = d; now = c.crossing!; } } if (now !== this.passed) { this.passed = now; all = true; }
     this.windows.forEach((w, i) => {
       if (!all && Math.abs(w.s - s) > 120) return;
       if (w.crossing === 2 && !w.family && this.course.power && w.open && w.s - s < 17 + (w.side > 0 ? 0 : 2.4)) { w.open = false; if (w.s > s) slam.push(w); }
       if (!w.open && w.shut < 1) w.shut = Math.min(1, w.shut + dt / 0.11);
-      const h = lerp(0.1, 1.68, w.shut); this.shutters.setMatrixAt(i, m.makeScale(1, h, 2.3).setPosition(0, 0.84 - h / 2, 0).premultiply(w.at));
+      const there = w.crossing === now, h = lerp(0.1, 1.68, w.shut); this.shutters.setMatrixAt(i, (there ? m.makeScale(1, h, 2.3) : m.makeScale(1e-3, 1e-3, 1e-3)).setPosition(0, 0.84 - h / 2, 0).premultiply(w.at));
     });
     this.shutters.instanceMatrix.needsUpdate = true;
     return slam;
   }
 
-  // ---------------------------------------------------------------- the valley, far off and a long way down
+  // ---------------------------------------------------------------- the valley (train-valley.ts)
   private valley(): void {
-    const { u, rng } = this, m = houses(u);
-    const boxes: [number, number, number, number, number, number, number][] = [], stone_ = [0x8b8377, 0x7c8286, 0x9a8268, 0x6d7470, 0x94897c];
-    const put = (x: number, z: number, top: number, hx: number, hz: number): void => { boxes.push([x, top / 2 - 2, z, hx, top / 2 + 2, hz, stone_[Math.floor(rng.next() * stone_.length)]]); if (rng.next() < 0.6) boxes.push([x + hx * 0.3, top + 3, z - hz * 0.2, hx * 0.4, 3.5, hz * 0.4, 0x6a6660]); };
-    // near ones: they go by, some of them higher than he is
-    for (let i = 0; i < 15; i++) for (const side of [1, -1]) { const x = LINE.flats + 24 + i * 16.5 + rng.next() * 7, tall = 150 + rng.next() * 105; put(x, side * (17 + rng.next() * 13), tall, 4 + rng.next() * 3, 4 + rng.next() * 4); }
-    for (let i = 0; i < 190; i++) { const side = rng.next() < 0.5 ? 1 : -1, far = 48 + rng.next() ** 1.4 * 420; put(LINE.west + 12 + rng.next() * 380, side * far, 70 + rng.next() * 170 + far * 0.12, 6 + rng.next() * 9, 6 + rng.next() * 9); }
-    // the two walls, with the tunnels' mouths in them; and the flats the line goes through
-    // (as high as the line is there: the ride with no power goes down all the way over)
-    const over = this.course.stretches.filter((c) => c.crossing === 1), hi = this.course.points[over[0].from].y - CAR.rails, lo = this.course.points[over[over.length - 1].to].y - CAR.rails, by = (x: number): number => lerp(lo, hi, (x - LINE.west) / (LINE.east - LINE.west));
-    const cliff = (x: number, out: number): void => {
-      const HX = 5, mouth = 3.6, hue = ROCK;
-      // (the opening is cut as the line goes through it: it may fall by a metre in there)
-      const ys = this.course.points.filter((p) => Math.abs(p.z) < mouth && (p.x - x) * out > -1 && (p.x - x) * out < 2 * HX + 1).map((p) => p.y - CAR.rails), line = Math.min(...ys), top = Math.max(...ys) + ROOF + CEILING.rock + 0.4;
-      for (const side of [1, -1]) { boxes.push([x + out * HX, 150, side * (mouth + 300), HX, 170, 300, hue]); }
-      boxes.push([x + out * HX, (line - 1.6) / 2, 0, HX, (line - 1.6) / 2, mouth, hue], [x + out * HX, (top + 320) / 2, 0, HX, (320 - top) / 2, mouth, hue]);
-      for (let i = 0; i < 60; i++) { const z = (rng.next() * 2 - 1) * 270, s = 5 + rng.next() * 9, low = rng.next() * 150; if (Math.abs(z) > 15) boxes.push([x - out * s * 0.6, low + 45, z, s, 45 + rng.next() * 60, 5 + rng.next() * 10, stone_[i % 5]]); }
-    };
-    cliff(LINE.west, -1); cliff(LINE.east, 1);
-    const block = (LINE.flats - LINE.west) / 2 - 1, cx = LINE.west + block, gap = CAR.hx + GAP.flats + 2.7;
-    for (const side of [1, -1]) boxes.push([cx, 130, side * (gap + 9), block, 134, 9, 0x968a7a]);
-    boxes.push([cx, (lo - 4) / 2, 0, block, (lo - 4) / 2, gap, 0x968a7a], [cx, by(LINE.flats) + ROOF + CEILING.flats + 20, 0, block, 19.4, gap, 0x968a7a]);
-    // (nothing of it may stand where the train goes, nor where the lens goes: clear.ts)
-    for (const [x, y, z, hx, hy, hz] of boxes) { const s = blocks(this.course, { x, y, z, hx, hy, hz }); if (s !== null) throw new Error(`something of the valley stands across the line at metre ${s}: ${[x, y, z].map(Math.round).join(', ')}`); }
-    const g = new THREE.BoxGeometry(1, 1, 1), hue = new Float32Array(boxes.length * 4), mesh = new THREE.InstancedMesh(g, m, boxes.length), mat = new THREE.Matrix4(), c = new THREE.Color();
-    boxes.forEach(([x, by, z, hx, hy, hz, h], i) => { mesh.setMatrixAt(i, mat.makeScale(hx * 2, hy * 2, hz * 2).setPosition(x, by, z)); c.setHex(h).toArray(hue, i * 4); hue[i * 4 + 3] = h === ROCK ? 0 : 1; });
-    g.setAttribute('hue', new THREE.InstancedBufferAttribute(hue, 4)); mesh.frustumCulled = false; mesh.name = 'valley'; this.group.add(mesh);
-    // the river, and the lanterns of those who climb the stairs before there is any light
-    const water = new THREE.MeshBasicNodeMaterial(), w = positionLocal.xz; water.colorNode = u.sky.mul(u.hemi).mul(0.12).add(u.low.mul(smoothstep(0.55, 0.9, sin(w.x.mul(0.35).add(mx_noise_float(vec3(w.x.mul(0.06), u.t.mul(0.2), w.y.mul(0.06))).mul(9))).mul(0.5).add(0.5))).mul(0.16));
-    const river = new THREE.Mesh(new THREE.PlaneGeometry(700, 1400).rotateX(-Math.PI / 2), water); river.position.y = 0.2; this.group.add(river);
-    const people = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 6, 5), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(5, 2.9, 1) }), 520); let q = 0;
+    const over = this.course.stretches.filter((c) => c.crossing === 1), rails = (s: number): number => this.course.points[Math.round(s)].y - CAR.rails, b = new Shape();
+    // (on the way down with no power the line lies lower than the city has it: what stands across it there is left out. Of the other line tests/rides/scenery.test.ts knows that nothing does)
+    const list = valleyBlocks().filter((o) => this.course.power || across(this.course, o) === null);
+    this.out = new TrainValley(list, SUN, this.course.power ? undefined : (x, y, z, half, high) => across(this.course, { x, y, z, hx: half, hy: high, hz: half } as Parameters<typeof across>[1]) === null); this.group.add(this.out.group);
+    cliffs(b, { west: rails(over[over.length - 1].to), east: rails(over[0].from) }); const rock = new THREE.Mesh(b.build(), this.out.stone); rock.name = 'cliffs'; this.group.add(rock);
+    // the lanterns of those who climb the stairs before there is any light
+    const mat = new THREE.Matrix4(), rng = this.rng, people = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 6, 5), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(4, 2.3, 0.8) }), 520); let q = 0;
     for (let stair = 0; stair < 13; stair++) for (let i = 0; i < 40; i++) { const u2 = i / 40, zig = Math.abs(((u2 * 5 + stair) % 2) - 1), east = stair % 2 ? LINE.east - 13 : LINE.west + 13, z = (stair - 6) * 26 + (zig - 0.5) * 22 + (Math.abs(stair - 6) < 1 ? 30 : 0); people.setMatrixAt(q++, mat.makeTranslation(east, 110 + u2 * 120, z + rng.next())); }
     people.frustumCulled = false; people.name = 'stairs'; people.visible = !this.course.power; this.group.add(people);
-    const sky = skyDome(u); sky.position.y = LINE.high; sky.renderOrder = -10; sky.frustumCulled = false; this.group.add(sky);
+  }
+  private out!: TrainValley;
+  /** which hour it is (train-valley.ts): at night on a dead train; else one crossing after the other, and it changes deep in the rock, where nobody sees it */
+  private hour(s: number): number {
+    if (!this.course.power) return 0; const here = about(this.course, s).stretch; if (here.crossing) return here.crossing;
+    const next = this.course.stretches.find((c) => c.crossing && c.from > s)?.crossing, was = [...this.course.stretches].reverse().find((c) => c.crossing && c.to <= s); return was && (s - was.to < 90 || !next) ? was.crossing! : next ?? 1;
   }
 
   // ---------------------------------------------------------------- every picture
-  /** `s` where he is; the air goes over to another in about so many seconds */
-  update(dt: number, s: number, want: Air, secs: number): void {
+  private readonly eyes = new THREE.Matrix4();
+  /** `s` where he is, `eye` the lens as the page draws it (`group.matrix` is set before); the air goes over to another in about so many seconds */
+  update(dt: number, s: number, want: Air, secs: number, eye?: Vec): void {
     const { air, u } = this, k = secs <= 0 ? 1 : 1 - Math.exp((-3 * dt) / secs), a = new THREE.Color(), b = new THREE.Color();
     for (const key of Object.keys(want) as (keyof Air)[]) air[key] = ['high', 'low', 'fog', 'sky', 'ground', 'sun'].includes(key) ? a.setHex(air[key]).lerp(b.setHex(want[key]), Math.max(k, 0.02)).getHex() : air[key] + (want[key] - air[key]) * k;
     u.high.value.setHex(air.high); u.low.value.setHex(air.low); u.sky.value.setHex(air.sky); u.ground.value.setHex(air.ground); u.sun.value.setHex(air.sun).multiplyScalar(air.bright); u.line.value = air.line; u.lit.value = air.lit; u.hemi.value = air.hemi; u.t.value += dt;
+    const hour = this.hour(s); this.out.at(hour); this.live(dt, s, hour);
+    const { shine } = this, inverse = this.eyes.copy(this.group.matrix).invert(); shine.eye.value.set(eye?.x ?? 0, eye?.y ?? 0, eye?.z ?? 0).applyMatrix4(inverse); this.out.look(shine.eye.value); shine.way.value.copy(SUN);
+    shine.sky.value.setHex(air.sky).multiplyScalar(air.hemi * 0.32); shine.ground.value.setHex(air.ground).multiplyScalar(air.hemi * 0.32); shine.sun.value.setHex(air.sun).multiplyScalar(air.bright * 0.32);
+    // (those far ahead count for less, so that none of them comes on at once)
+    shine.set(this.lamps.filter((l) => l.s > s - 40 && l.s < s + 110).sort((p, q) => Math.abs(p.s - s - 25) - Math.abs(q.s - s - 25)).slice(0, LAMPS).map((l) => ({ at: l.at, hue: l.hue, k: l.k * 26 * clamp((66 - Math.abs(l.s - s - 25)) / 16, 0, 1) })));
     const inside = about(this.course, s).stretch.sort === 'rock';
     for (const p of this.pieces) p.group.visible = p.to > s - (inside ? 200 : 330) && p.from < s + (inside ? 240 : 430);
   }

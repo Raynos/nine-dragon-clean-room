@@ -8,14 +8,15 @@ import { CAR } from './train';
 import { along } from './turn';
 
 /** a metre beside and over a coach; the lens goes further than that, over the roof only: so far from the middle, and over the roof (m) */
-export const CLEAR = { by: 1, lens: { side: 5.25, up: 4.7 }, /** it stays off a wall by so much */ wall: 0.22, /** and goes under what hangs from the flats' ceiling, which is so long */ washing: 1.8 } as const;
+export const CLEAR = { by: 1, lens: { side: 5.25, up: 4.7 }, /** it stays off a wall by so much */ wall: 0.34, /** and goes under what hangs from the flats' ceiling, which is so long */ washing: 1.8 } as const;
 const ROOF = CAR.roof, AHEAD = 18, EASE = 0.22, NEAR = 0.26;
 
 /** Between which walls the lens may be, that far along (m from the middle of a coach, and over its floor, which is where the line is): it draws in before a tunnel's mouth, not at it */
 export function room(c: Course, s: number): { left: number; right: number; top: number } {
   let left = Infinity, right = Infinity, top = Infinity;
   for (let d = -8; d <= AHEAD; d += 1) { const a = about(c, s + d), more = Math.max(0, Math.abs(d) - 1) * EASE; left = Math.min(left, a.left + more); right = Math.min(right, a.right + more); top = Math.min(top, a.over - (a.stretch.sort === 'flats' ? CLEAR.washing : 0.5) + more); }
-  return { left: CAR.hx + left - CLEAR.wall, right: CAR.hx + right - CLEAR.wall, top: ROOF + top };
+  const off = (gap: number): number => gap - Math.min(CLEAR.wall, gap * 0.9);
+  return { left: CAR.hx + off(left), right: CAR.hx + off(right), top: ROOF + top };
 }
 
 /** something that stands there: a box, its half sizes, and how it is turned about the upright (rad) */

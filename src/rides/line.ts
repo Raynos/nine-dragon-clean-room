@@ -11,12 +11,12 @@ export const LINE = {
   high: 214, west: -203, east: 201,
   /** the turn behind a wall (m), and how much of what would hold him upright in it the roof leans: the rest he feels */
   bend: 85, lean: 0.75,
-  /** m/s: over the valley, in the rock, and past the flats at the end of the ride */
-  open: 21, rock: 15, last: 12,
+  /** m/s: over the valley, in the rock, and past the flats */
+  open: 21, rock: 15, past: 15,
   /** a train slows for a bend by so much (m/s2) */
   brake: 1.8,
-  /** the flats it goes through the middle of: from the west tunnel to here. The skeleton's own are 50 m, two and a half seconds; the story wants a street of kitchens */
-  flats: -64,
+  /** the flats it goes through the middle of: from the west tunnel to here. Two blocks one after the other, 100 m of kitchens: 6.7 s of them */
+  flats: -103,
 } as const;
 /** what goes over the roof at the height of a head: every three seconds at full speed. The second is the signal gantry */
 export const BEAMS_AT = [131, 68, 5, -58, -120, -182] as const;
@@ -83,7 +83,7 @@ function round(from: Pen, way: 1 | -1): void {
 function course(asked: Asked, pen: Pen, stretches: Stretch[], beams: Beam[], start: number, begins: number, end: number): Course {
   const { pts, turn, drop } = pen, at = (list: number[], s: number): number => { const i = clamp(s, 0, list.length - 1), k = Math.floor(i); return lerp(list[k], list[Math.min(k + 1, list.length - 1)], i - k); };
   // what slows it; it knows from far enough off
-  const slow = stretches.map((c) => ({ from: c.from, to: c.to, v: c.low ? LINE.rock : c.sort === 'flats' && asked.power && c.crossing === asked.crossings ? LINE.last : LINE.open }));
+  const slow = stretches.map((c) => ({ from: c.from, to: c.to, v: c.low ? LINE.rock : c.sort === 'flats' && asked.power ? LINE.past : LINE.open }));
   return {
     ...asked, points: pts, length: pts.length - 1, stretches, beams, start, begins, end,
     bank: (s) => { const c = at(turn, s), here = stretches.find((x) => s >= x.from && s < x.to); return here?.low && Math.sign(c) === here.low ? -Math.atan((LINE.lean * LINE.rock * LINE.rock * c) / G) : 0; },

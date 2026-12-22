@@ -1,9 +1,10 @@
 // K28: nothing stands across the line, and he is never out of the picture. The whole of three rides is looked at through the
 // page's own lens (src/rides/roof-lens.ts), sixty times a second, against every triangle the page draws (drawn.ts). Beside each
 // check, the broken one it must see: the house front that stood across the way down on 22 December.
+import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { blocks, CLEAR, room } from '../../src/rides/clear';
-import { BEAM, downhill, LINE, powered, type Course } from '../../src/rides/line';
+import { about, BEAM, downhill, LINE, powered, type Course } from '../../src/rides/line';
 import type { RunOptions } from '../../src/rides/run';
 import { CAR } from '../../src/rides/train';
 import { Drawn, watch, type Block } from './drawn';
@@ -47,6 +48,22 @@ describe('the clear space round it', () => {
       for (const b of c.beams) { const p = c.points[Math.round(b.s)], at = (up: number): Block => ({ x: p.x, y: p.y + CAR.roof + up, z: p.z, hx: 0.05, hy: 0.04, hz: 1, rot: UPRIGHT }); expect(d.touches(at(BEAM.low - 0.25)), `under the beam at ${b.s}`).toBe(false); expect(d.touches(at(BEAM.low + 0.05)), `the beam at ${b.s}`).toBe(true); expect(d.touches(at(BEAM.high - 0.05)), `the beam at ${b.s}`).toBe(true); }
     }
   }, 60_000);
+  // (22 December: the lens went into a lamp on the tunnel wall, and into a box under a kitchen window. Each stood out of its wall further than the lens keeps off it)
+  it('has nothing in it that stands out of a wall or hangs from a ceiling to where the lens may be', async () => {
+    for (const c of [downhill(), powered(3)]) {
+      const d = await Drawn.of(c), met = new Set<string>(), q = new THREE.Quaternion(), at = new THREE.Vector3(), size = new THREE.Vector3(), T = 0.05;
+      for (let s = 2; s < c.points.length - 2; s += 0.25) {
+        if (c.beams.some((b) => Math.abs(b.s - s) < 2)) continue;
+        const { left, right, top } = room(c, s), l = Math.min(left, CLEAR.lens.side), r = Math.min(right, CLEAR.lens.side), m = d.view.at(s), low = CAR.roof + CAR.rails + 0.7, high = Math.min(top + CAR.rails, CAR.roof + CAR.rails + CLEAR.lens.up); m.decompose(at, q, size);
+        // just inside its walls, and just under what is over it
+        for (const [side, x, y, hx, hy] of [['left', left - T, (low + high) / 2, T, (high - low) / 2], ['right', -right + T, (low + high) / 2, T, (high - low) / 2], ['top', (l - r) / 2, high - T, (l + r) / 2, T]] as const) {
+          if (!(Math.abs(x) < CLEAR.lens.side && hx < 20)) continue;
+          const p = new THREE.Vector3(x, y, 0).applyMatrix4(m); const hit = d.met({ x: p.x, y: p.y, z: p.z, hx, hy, hz: 0.12, rot: { x: q.x, y: q.y, z: q.z, w: q.w } }, s); if (hit) met.add(`${about(c, s).stretch.id}, ${side}, metre ${Math.round(s)}: ${hit}`);
+        }
+      }
+      expect([...met].slice(0, 12), `${met.size} places`).toEqual([]);
+    }
+  }, 120_000);
   it('leaves the lens room between the walls everywhere, and draws in before a mouth and not at it', () => {
     for (const c of [downhill(), powered(3)]) for (let s = 1; s < c.points.length; s++) { const a = room(c, s - 1), b = room(c, s); expect(b.left).toBeGreaterThan(CAR.hx); expect(b.right).toBeGreaterThan(CAR.hx); if (a.left < 5 && b.left < 5) expect(Math.abs(a.left - b.left)).toBeLessThan(0.45); }
   });
@@ -58,7 +75,10 @@ describe('he is in the picture', () => {
     const r = await watch({ ...RIDES[name], seed }, 260, [], shape === 'wide' ? 16 / 9 : 9 / 19);
     expect(r.arrived).toBe(true); expect(r.pictures).toBeGreaterThan(6000);
     expect(r.gone.filter((g) => g.pictures > 2).map((g) => `${g.from.toFixed(1)} s, ${g.pictures} pictures: ${g.why}`)).toEqual([]);
-    expect(Math.max(r.most.left, r.most.right)).toBeLessThanOrEqual(CLEAR.lens.side); expect(r.most.up).toBeLessThanOrEqual(CLEAR.lens.up);
+    expect(Math.max(r.most.left, r.most.right)).toBeLessThan(CLEAR.lens.side + 0.001); expect(r.most.up).toBeLessThan(CLEAR.lens.up + 0.001);
+    // (every beam is in the picture for 1.2 s before it is over him, unless he hung beside the train just then and the lens looked for his way back, whoever he fights and whatever the picture's shape; and the King does not fill the middle of it)
+    expect(r.beams.length).toBe(r.run.course.beams.length); expect(r.beams.filter((b) => b.seen < 1.2 && !b.off).map((b) => `crossing ${b.crossing}, metre ${b.s}: ${b.seen.toFixed(1)} s, before that ${b.hid}`)).toEqual([]);
+    for (const f of r.fills) expect(f.pictures, `the King before the middle, crossing ${f.crossing}, of ${f.of}`).toBeLessThan(Math.max(30, f.of * 0.05));
   }, 200_000);
   it('the broken one: a house front across the rails is seen, wherever it is', async () => {
     const c = downhill(), r = await watch(RIDES['down, with the gang'], 60, [front(c, 330)]);

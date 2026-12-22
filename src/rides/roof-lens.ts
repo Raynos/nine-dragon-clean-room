@@ -7,11 +7,15 @@ import type { Pose } from '../core/rides';
 import { angDiff, clamp, damp } from '../core/rng';
 import { Into } from './frame';
 import type { Rider, Run } from './run';
-import { room } from './clear';
-import { alongAt, carAt } from './train';
+import { CLEAR, room } from './clear';
+import { alongAt, CAR, carAt } from './train';
 
 /** no steeper than this (rad), no higher than this over his shoulder (m), so far out, and to one side so that whoever he fights shows past him */
-export const LENS = { steep: -0.2, rise: 0.25, boom: 1.12, side: 0.35, /** and over his soles as a beam goes by (m) */ under: 0.78, /** he stays within this share of the picture */ keep: 0.72 } as const;
+export const LENS = { steep: -0.2, rise: 0.25, boom: 1.12, side: 0.35, /** and over his soles as a beam goes by (m) */ under: 0.78, /** he stays within this share of the picture */ keep: 0.72, beside: 0.9,
+  /** A beam that comes is seen: from so long before it (s) the lens looks along the train, no further from it than so (rad), nor than this share of half the picture's width, and is there within about half a second */
+  soon: 2.1, along: 0.5, within: 0.5,
+  /** on an upright phone it stands so much further off in a bend, or who he fights is beside the picture */
+  bend: 1.22 } as const;
 
 export class RoofLens {
   /** in the frame that goes along (Frame): where he is, the lens, and how it is turned */
@@ -20,7 +24,9 @@ export class RoofLens {
   mine: Pose;
   readonly now = new Into(); readonly mid = new Into();
   private readonly was: Vec; private readonly wasIn = new Into(); private readonly feet: Vec;
-  private ticked = false; private roll = 0; private rattle = 0; private dip = 0;
+  /** One man against one: the lens over his shoulder (combat/framing.ts), so that the big one doesn't stand before him. Not while a beam comes, nor beside the train */
+  duel = false; private quiet = 0;
+  private ticked = false; private roll = 0; private rattle = 0; private dip = 0; private side = 0; private kept = 0;
   constructor(readonly run: Run, readonly cam: SpringCamera, readonly framing: Framing, readonly rider: Rider | null) {
     const { pos } = run.hero; this.was = { ...pos }; this.feet = { ...pos }; this.here = { x: 0, y: 0, z: 0 }; this.mine = run.frame.now;
   }
@@ -36,15 +42,32 @@ export class RoofLens {
     const v = ride.v, fast = clamp(v / 21, 0, 1), lean = course.bank(run.at);
     // (a rider's own thumb: only to find an iron, and to look ahead when there is nobody left. The rest is the fight's own camera, as for somebody who leaves it alone)
     if (rider) { const off = !!passing.slip, alone = !fight.fighting && !off, to = alone ? mine.yaw + Math.PI : rider.look.yaw, k2 = off ? 7 : alone ? 1.2 : 0; cam.yaw += clamp(angDiff(cam.yaw, to) * (1 - Math.exp(-k2 * dt)), -4 * dt, 4 * dt); cam.pitch = damp(cam.pitch, off ? clamp(rider.look.pitch, -0.5, 0.5) : -0.15, 4, dt); }
-    cam.riding = true; cam.speedFov = damp(cam.speedFov, 7 * fast + (passing.slip ? 5 : 0), 2, dt); framing.update(dt, feet, aspect);
+    cam.riding = true; cam.speedFov = damp(cam.speedFov, 7 * fast + (passing.slip ? 5 : 0), 2, dt); let next = Infinity, last = Infinity; for (const x of course.beams) { if (x.s > run.at) next = Math.min(next, (x.s - run.at) / Math.max(4, v)); else last = Math.min(last, (run.at - x.s) / Math.max(4, v)); }
+    // (it begins again half a second after a beam, and lasts till the next is in sight: not worth it for less than a second)
+    this.quiet = next > LENS.soon + (framing.duel ? 0 : 1) && last > 0.5 ? this.quiet + dt : 0; framing.duel = this.duel && !passing.slip && ride.aboard !== null && this.quiet > 0; const asIs = cam.yaw; framing.update(dt, feet, aspect); const turns = angDiff(asIs, cam.yaw);
     // (level with what is coming: on a roof this narrow the fight would be looked at from over his hat, and there would be no beam in the picture until it was there)
-    { const { shot } = cam, most = LENS.steep - cam.pitch; if (!passing.slip) { shot.tilt = Math.max(shot.tilt, Math.min(0, most)); shot.rise = Math.min(shot.rise, LENS.rise); shot.boom = Math.max(shot.boom, LENS.boom); if (aspect >= 1) shot.side = LENS.side * clamp((cam.arm - 1.4) / 2.2, 0, 1); } }
+    { const { shot } = cam, most = LENS.steep - cam.pitch; if (!passing.slip && !framing.duel) { shot.tilt = Math.max(shot.tilt, Math.min(0, most)); shot.rise = Math.min(shot.rise, LENS.rise); shot.boom = Math.max(shot.boom, LENS.boom * (aspect < 1 ? 1 + (LENS.bend - 1) * clamp(Math.abs(lean) / 0.04, 0, 1) : 1)); if (aspect >= 1) shot.side = LENS.side * clamp((cam.arm - 1.4) / 2.2, 0, 1); } }
+    // (the next beam: along the train, a little from the side, and on the side where the nearest of them does not stand before him)
+    let t = Infinity; if ((cam.handsOff > 0.3 || rider) && !passing.slip) {
+      for (const x of course.beams) if (x.s > run.at) t = Math.min(t, (x.s - run.at) / Math.max(4, v));
+      this.kept += dt; if (t > LENS.soon) this.side = 0;
+      else {
+        const back = ride.cars[carAt(ride, feet).i].pose.yaw + Math.PI, off = angDiff(back, cam.yaw);
+        // (and it changes sides when he has come round between them, but not twice in a second, nor with the beam at hand)
+        let along = 0; { let near = 5, at = -off; for (const f of fight.foes) { const x = f.pos.x - feet.x, z = f.pos.z - feet.z, d = Math.hypot(x, z); if (f.alive && d < near) { near = d; at = angDiff(back, Math.atan2(x, z)); } }
+          // (one who stands close to him and on this side of him: further round, so that they are side by side)
+          const close = near < 2 && Math.abs(at) < 0.9 ? 1 : 0; along = Math.min(LENS.along + 0.12 * close, Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) * (LENS.within + 0.25 * close)); const over = at * this.side > 0 && Math.abs(at) < 0.8 && near < 3.5 && this.kept > 1 && t > 0.7;
+          if (!this.side || over) { this.side = over ? -this.side : Math.abs(off) > along && Math.abs(off) < 2 ? Math.sign(off) : at > 0 ? -1 : 1; this.kept = 0; } }
+        const to = Math.abs(off) <= along && Math.sign(off) === this.side ? off : this.side * along; // (the fight's own camera would turn it back all the while, and on a tall picture as fast as this turns it: until the beam is by, it may not)
+        cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-9 * dt)), -5 * dt, 5 * dt) - turns * clamp((LENS.soon - t) / 0.3, 0, 1));
+      }
+    }
     // (between walls a lens out to one side has no room, and an arm that is cut short shows his hat: it turns along the train, as far as it must)
     if (cam.handsOff > 0.3 || rider) { const { i, l } = carAt(ride, feet), wall = room(course, alongAt(ride, i, l.z)), off = angDiff(ride.cars[i].pose.yaw, cam.yaw), out = Math.sin(off), free = Math.max(0.3, out > 0 ? wall.left - l.x : wall.right + l.x), most = Math.asin(clamp(free / Math.max(1, cam.boom(aspect)), 0, 1));
-      if (Math.abs(out) > Math.sin(most)) { const to = Math.sign(out) * (Math.cos(off) > 0 ? most : Math.PI - most); cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-12 * dt)), -6 * dt, 6 * dt)); } }
+      if (Math.abs(out) > Math.sin(most)) { const to = Math.sign(out) * (Math.cos(off) > 0 && t > LENS.soon ? most : Math.PI - most); /* (`off` is from the coach's front here: while a beam comes it never ends up looking back) */ cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-12 * dt)), -6 * dt, 6 * dt)); } }
     // the rails under it all: small and quick, and none of it turns the picture
     this.rattle += dt * v; const jolt = Math.max(0, 1 - ((this.rattle % 11) / 11) * 9) * fast;
-    cam.update(dt, feet, aspect, undefined, move);
+    { const p = ride.cars[carAt(ride, feet).i].pose; cam.update(dt, framing.hangs(feet, dt, { x: Math.sin(p.yaw) * v, z: Math.cos(p.yaw) * v }), aspect, undefined, move); }
     Object.assign(eye, mid.at(cam.eye)); this.roll = damp(this.roll, -lean * 0.3 * Math.cos(cam.look.yaw - mine.yaw - Math.PI), 2.5, dt);
     // it goes under every beam too: down by the time that it goes over him (or it would go by between them), and up once it is behind the lens
     const at = carAt(ride, cam.eye), own = alongAt(ride, at.i, at.l.z); const lead = clamp((run.at - own) / Math.max(4, v), 0, 0.6); let k2 = 0; if (!passing.slip) for (const x of course.beams) { const t = (x.s - own) / Math.max(4, v); if (t > -0.3 && t < lead + 0.42) k2 = Math.max(k2, t > lead ? 1 - ((t - lead) / 0.42) ** 2 : t > 0 ? 1 : 1 - (t / 0.3) ** 2); }
@@ -52,16 +75,17 @@ export class RoofLens {
     // and between the walls: they are not solid, so nothing else holds it (the arm would put it into the rock on the low side of a bend)
     this.held(own); eye.y += cam.shakes * 0.006 * jolt;
     Object.assign(this.turned, { pitch: cam.look.pitch + this.dip * 0.16, yaw: cam.look.yaw - mine.yaw, roll: cam.roll + this.roll * Math.min(1, cam.shakes) });
-    // wherever it had to go, he is in the picture: as he comes to the edge of it, it turns with him. (Not while he is beside the train and looks for something to hook)
-    if (!passing.slip) {
-      const { turned: t } = this, dx = here.x - eye.x, dz = here.z - eye.z, flat = Math.hypot(dx, dz), tv = Math.tan((cam.fov * Math.PI) / 360), wide = Math.atan(tv * aspect) * LENS.keep, tall = Math.atan(tv) * LENS.keep;
+    // wherever it had to go, he is in the picture: as he comes to the edge of it, it turns with him. (Beside the train, looking for something to hook, he may be nearer the edge of it, and no further)
+    {
+      const share = passing.slip ? LENS.beside : LENS.keep;
+      const { turned: t } = this, dx = here.x - eye.x, dz = here.z - eye.z, flat = Math.hypot(dx, dz), tv = Math.tan((cam.fov * Math.PI) / 360), wide = Math.atan(tv * aspect) * share, tall = Math.atan(tv) * share;
       const aside = angDiff(t.yaw, Math.atan2(-dx, -dz)), up = Math.atan2(here.y + 1 - eye.y, flat) - t.pitch; if (Math.abs(aside) > wide) t.yaw += aside - Math.sign(aside) * wide; if (Math.abs(up) > tall) t.pitch += up - Math.sign(up) * tall;
     }
   }
   private held(s: number): void {
     const { run, eye, mid } = this, c = run.course, e = this.stands, i = clamp(s, 1, c.points.length - 2), k = Math.floor(i), p = c.points[k], q = c.points[k + 1], u = i - k, l = Math.hypot(q.x - p.x, q.z - p.z) || 1, lx = (q.z - p.z) / l, lz = -(q.x - p.x) / l, bank = c.bank(s);
     const wall = room(c, s), ox = e.x - (p.x + (q.x - p.x) * u), oy = e.y - (p.y + (q.y - p.y) * u), oz = e.z - (p.z + (q.z - p.z) * u), side = ox * lx + oz * lz, co = Math.cos(bank), si = Math.sin(bank), x = side * co + oy * si, y = oy * co - side * si;
-    const X = clamp(x, -wall.right, wall.left), Y = Math.min(y, wall.top), dx = X - x, dy = Y - y; if (!dx && !dy) return;
+    const { side: far, up } = CLEAR.lens, X = clamp(x, -Math.min(wall.right, far), Math.min(wall.left, far)), Y = Math.min(y, wall.top, CAR.roof + up), dx = X - x, dy = Y - y; if (!dx && !dy) return;
     const out = dx * co - dy * si, by = mid.dir({ x: out * lx, y: dx * si + dy * co, z: out * lz }); eye.x += by.x; eye.y += by.y; eye.z += by.z;
   }
   /** the lens in the world */
