@@ -380,6 +380,8 @@ const general: Outfit = {
   mask: { ground: OPERA.scarlet, paint: OPERA.scarlet, style: 3, glow: [1, 0.85, 0.4] }, yoke: { col: OPERA.scarlet, edge: OPERA.white }, flags: { col: OPERA.scarlet, edge: OPERA.white }, pompoms: OPERA.white, held: 'guandao',
 };
 
+/** where people have their shoulders (params.ts) */
+const NECK = 0.012;
 /**
  * Those the fight has bodies for, by its own names for them (foes/data.ts): the Golden Carp Boys, the Neon Visors
  * (visors.ts) and the Painted Faces (opera.ts). Several of each, so that two who stand in one yard are two people: their own faces, builds and colours.
@@ -387,54 +389,54 @@ const general: Outfit = {
  */
 export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner' | 'lookout' | 'neon_hawk' | 'painted_knife' | 'rope_dart' | 'lantern_smoker' | 'red_mask' | 'hopper', readonly GangRole[]> = {
   cleaver_boy: [
-    { seed: 311, params: { sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
-    { seed: 322, params: { sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
-    { seed: 333, params: { sex: 0, age: 26, height: 1.69, build: 0.8, muscle: 0.7, skin: 0.48, legRatio: -0.3, headScale: 1.03, face: { jawWidth: 0.9, chin: -0.1, brow: 0.7, browTilt: 0.4, fat: 0.5, noseWidth: 0.6, lips: 0.3 } }, outfit: cleaver(CARP.orange, CARP.red, CARP.red, CARP.deep, 'bald') },
-    { seed: 344, params: { sex: 0, age: 21, height: 1.74, build: 0.3, muscle: 1, skin: 0.38, legRatio: 0, face: { jawWidth: 0.4, chin: 0.3, cheek: 0.2, brow: 0.4, browTilt: 0.8, fat: -0.1, eyeSize: -0.3 } }, outfit: cleaver(CARP.red, CARP.orange, CARP.gold, CARP.deep, 'bun') },
+    { seed: 311, params: { neck: NECK, sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
+    { seed: 322, params: { neck: NECK, sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
+    { seed: 333, params: { neck: NECK, sex: 0, age: 26, height: 1.69, build: 0.8, muscle: 0.7, skin: 0.48, legRatio: -0.3, headScale: 1.03, face: { jawWidth: 0.9, chin: -0.1, brow: 0.7, browTilt: 0.4, fat: 0.5, noseWidth: 0.6, lips: 0.3 } }, outfit: cleaver(CARP.orange, CARP.red, CARP.red, CARP.deep, 'bald') },
+    { seed: 344, params: { neck: NECK, sex: 0, age: 21, height: 1.74, build: 0.3, muscle: 1, skin: 0.38, legRatio: 0, face: { jawWidth: 0.4, chin: 0.3, cheek: 0.2, brow: 0.4, browTilt: 0.8, fat: -0.1, eyeSize: -0.3 } }, outfit: cleaver(CARP.red, CARP.orange, CARP.gold, CARP.deep, 'bun') },
   ],
   toll_shooter: [
-    { seed: 355, params: { sex: 0, age: 31, height: 1.84, build: -0.55, muscle: 0.35, skin: 0.36, legRatio: 0.5, headScale: 0.97, face: { jawWidth: -0.2, chin: 0.6, cheek: 0.7, noseLen: 0.5, noseBridge: 0.5, brow: 0.3, browTilt: 0.5, fat: -0.7, eyeSize: -0.4, lips: -0.4 } }, outfit: shooter(CARP.red, CARP.ink) },
-    { seed: 366, params: { sex: 0, age: 27, height: 1.8, build: -0.4, muscle: 0.4, skin: 0.44, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0, chin: 0.2, cheek: 0.4, noseLen: 0.2, brow: 0.5, browTilt: 0.3, fat: -0.5, eyeTilt: 0.3 } }, outfit: shooter(CARP.orange, CARP.deep) },
+    { seed: 355, params: { neck: NECK, sex: 0, age: 31, height: 1.84, build: -0.55, muscle: 0.35, skin: 0.36, legRatio: 0.5, headScale: 0.97, face: { jawWidth: -0.2, chin: 0.6, cheek: 0.7, noseLen: 0.5, noseBridge: 0.5, brow: 0.3, browTilt: 0.5, fat: -0.7, eyeSize: -0.4, lips: -0.4 } }, outfit: shooter(CARP.red, CARP.ink) },
+    { seed: 366, params: { neck: NECK, sex: 0, age: 27, height: 1.8, build: -0.4, muscle: 0.4, skin: 0.44, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0, chin: 0.2, cheek: 0.4, noseLen: 0.2, brow: 0.5, browTilt: 0.3, fat: -0.5, eyeTilt: 0.3 } }, outfit: shooter(CARP.orange, CARP.deep) },
   ],
   runner: [
-    { seed: 377, params: { sex: 0, age: 17, height: 1.62, build: -0.6, muscle: 0.35, skin: 0.4, legRatio: 0.5, headScale: 1.04, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.2, fat: 0.1, eyeSize: 0.4, noseLen: -0.3 } }, outfit: runner(CARP.orange, CARP.red) },
-    { seed: 388, params: { sex: 0, age: 17, height: 1.58, build: -0.3, muscle: 0.3, skin: 0.46, legRatio: 0.3, headScale: 1.05, face: { jawWidth: 0, chin: -0.2, cheek: 0.4, brow: 0, browTilt: 0.3, fat: 0.4, eyeSize: 0.2, noseWidth: 0.3 } }, outfit: runner(CARP.red, CARP.gold) },
+    { seed: 377, params: { neck: NECK, sex: 0, age: 17, height: 1.62, build: -0.6, muscle: 0.35, skin: 0.4, legRatio: 0.5, headScale: 1.04, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.2, fat: 0.1, eyeSize: 0.4, noseLen: -0.3 } }, outfit: runner(CARP.orange, CARP.red) },
+    { seed: 388, params: { neck: NECK, sex: 0, age: 17, height: 1.58, build: -0.3, muscle: 0.3, skin: 0.46, legRatio: 0.3, headScale: 1.05, face: { jawWidth: 0, chin: -0.2, cheek: 0.4, brow: 0, browTilt: 0.3, fat: 0.4, eyeSize: 0.2, noseWidth: 0.3 } }, outfit: runner(CARP.red, CARP.gold) },
   ],
   red_pole: [
-    { seed: 399, params: { sex: 0, age: 38, height: 2.0, build: 0.9, muscle: 1, skin: 0.5, legRatio: 0, headScale: 0.95, face: { jawWidth: 1, chin: 0.3, brow: 0.9, browTilt: 0.8, fat: 0.2, noseWidth: 0.6, lips: -0.2 } }, outfit: pole },
+    { seed: 399, params: { neck: NECK, sex: 0, age: 38, height: 2.0, build: 0.9, muscle: 1, skin: 0.5, legRatio: 0, headScale: 0.95, face: { jawWidth: 1, chin: 0.3, brow: 0.9, browTilt: 0.8, fat: 0.2, noseWidth: 0.6, lips: -0.2 } }, outfit: pole },
   ],
   visor_blade: [
-    { seed: 411, params: { sex: 0, age: 27, height: 1.8, build: -0.35, muscle: 0.6, skin: 0.3, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0.1, chin: 0.4, cheek: 0.5, brow: 0.2, fat: -0.5, noseLen: 0.3, lips: -0.3 } }, outfit: blade(NEON.slate, NEON.ash, NEON.light, 'short') },
-    { seed: 422, params: { sex: 0, age: 33, height: 1.76, build: -0.1, muscle: 0.7, skin: 0.4, legRatio: 0.3, headScale: 0.98, face: { jawWidth: 0.5, chin: 0.1, cheek: 0.2, brow: 0.5, fat: -0.2, noseWidth: 0.3, lips: -0.1 } }, outfit: blade(NEON.pitch, NEON.slate, NEON.light, 'bald') },
+    { seed: 411, params: { neck: NECK, sex: 0, age: 27, height: 1.8, build: -0.35, muscle: 0.6, skin: 0.3, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0.1, chin: 0.4, cheek: 0.5, brow: 0.2, fat: -0.5, noseLen: 0.3, lips: -0.3 } }, outfit: blade(NEON.slate, NEON.ash, NEON.light, 'short') },
+    { seed: 422, params: { neck: NECK, sex: 0, age: 33, height: 1.76, build: -0.1, muscle: 0.7, skin: 0.4, legRatio: 0.3, headScale: 0.98, face: { jawWidth: 0.5, chin: 0.1, cheek: 0.2, brow: 0.5, fat: -0.2, noseWidth: 0.3, lips: -0.1 } }, outfit: blade(NEON.pitch, NEON.slate, NEON.light, 'bald') },
   ],
   visor_gunner: [
-    { seed: 433, params: { sex: 0, age: 35, height: 1.78, build: 0.45, muscle: 0.7, skin: 0.36, legRatio: -0.1, face: { jawWidth: 0.8, chin: 0.2, brow: 0.4, fat: 0.3, noseWidth: 0.4 } }, outfit: gunner(NEON.steel, NEON.pale) },
-    { seed: 444, params: { sex: 0, age: 29, height: 1.82, build: 0.25, muscle: 0.8, skin: 0.44, legRatio: 0, face: { jawWidth: 0.6, chin: 0.4, brow: 0.6, fat: 0, noseLen: 0.2 } }, outfit: gunner(NEON.ash, NEON.pale) },
+    { seed: 433, params: { neck: NECK, sex: 0, age: 35, height: 1.78, build: 0.45, muscle: 0.7, skin: 0.36, legRatio: -0.1, face: { jawWidth: 0.8, chin: 0.2, brow: 0.4, fat: 0.3, noseWidth: 0.4 } }, outfit: gunner(NEON.steel, NEON.pale) },
+    { seed: 444, params: { neck: NECK, sex: 0, age: 29, height: 1.82, build: 0.25, muscle: 0.8, skin: 0.44, legRatio: 0, face: { jawWidth: 0.6, chin: 0.4, brow: 0.6, fat: 0, noseLen: 0.2 } }, outfit: gunner(NEON.ash, NEON.pale) },
   ],
   lookout: [
-    { seed: 511, params: { sex: 1, age: 26, height: 1.72, build: -0.5, muscle: 0.3, skin: 0.34, legRatio: 0.3, face: { jawWidth: -0.3, chin: 0.2, cheek: 0.4, fat: -0.3, lips: 0.1 } }, outfit: lookout },
+    { seed: 511, params: { neck: NECK, sex: 1, age: 26, height: 1.72, build: -0.5, muscle: 0.3, skin: 0.34, legRatio: 0.3, face: { jawWidth: -0.3, chin: 0.2, cheek: 0.4, fat: -0.3, lips: 0.1 } }, outfit: lookout },
   ],
   neon_hawk: [
-    { seed: 522, params: { sex: 0, age: 34, height: 1.95, build: 0.2, muscle: 1, skin: 0.4, legRatio: 0.4, headScale: 0.95, face: { fat: -0.3 } }, outfit: hawk },
+    { seed: 522, params: { neck: NECK, sex: 0, age: 34, height: 1.95, build: 0.2, muscle: 1, skin: 0.4, legRatio: 0.4, headScale: 0.95, face: { fat: -0.3 } }, outfit: hawk },
   ],
   // (under a mask nobody's face is seen: their builds, their heights and their masks tell them apart)
   painted_knife: [
-    { seed: 455, params: { sex: 0, age: 24, height: 1.7, build: -0.5, muscle: 0.7, skin: 0.36, legRatio: 0.3, headScale: 0.98, face: { fat: -0.4 } }, outfit: knife(0, 'bun') },
-    { seed: 466, params: { sex: 0, age: 29, height: 1.76, build: -0.2, muscle: 0.8, skin: 0.42, legRatio: 0.2, headScale: 0.98, face: { fat: -0.2 } }, outfit: knife(4, 'short') },
+    { seed: 455, params: { neck: NECK, sex: 0, age: 24, height: 1.7, build: -0.5, muscle: 0.7, skin: 0.36, legRatio: 0.3, headScale: 0.98, face: { fat: -0.4 } }, outfit: knife(0, 'bun') },
+    { seed: 466, params: { neck: NECK, sex: 0, age: 29, height: 1.76, build: -0.2, muscle: 0.8, skin: 0.42, legRatio: 0.2, headScale: 0.98, face: { fat: -0.2 } }, outfit: knife(4, 'short') },
   ],
   rope_dart: [
-    { seed: 477, params: { sex: 0, age: 31, height: 1.82, build: -0.6, muscle: 0.5, skin: 0.38, legRatio: 0.5, headScale: 0.96, face: { fat: -0.5 } }, outfit: darter(1) },
+    { seed: 477, params: { neck: NECK, sex: 0, age: 31, height: 1.82, build: -0.6, muscle: 0.5, skin: 0.38, legRatio: 0.5, headScale: 0.96, face: { fat: -0.5 } }, outfit: darter(1) },
   ],
   lantern_smoker: [
-    { seed: 488, params: { sex: 0, age: 46, height: 1.72, build: 0.35, muscle: 0.3, skin: 0.4, legRatio: -0.2, face: { fat: 0.3 } }, outfit: smoker },
+    { seed: 488, params: { neck: NECK, sex: 0, age: 46, height: 1.72, build: 0.35, muscle: 0.3, skin: 0.4, legRatio: -0.2, face: { fat: 0.3 } }, outfit: smoker },
   ],
   red_mask: [
-    { seed: 499, params: { sex: 0, age: 36, height: 2.0, build: 0.5, muscle: 1, skin: 0.44, legRatio: 0.2, headScale: 0.95, face: { jawWidth: 0.4 } }, outfit: general },
+    { seed: 499, params: { neck: NECK, sex: 0, age: 36, height: 2.0, build: 0.5, muscle: 1, skin: 0.44, legRatio: 0.2, headScale: 0.95, face: { jawWidth: 0.4 } }, outfit: general },
   ],
   // (the dead: gaunt, old, and the colour of pond water)
   hopper: [
-    { seed: 533, params: { sex: 0, age: 66, height: 1.84, build: -0.7, muscle: 0.2, skin: 0.3, legRatio: 0.3, pallor: 1, face: { fat: -0.9, cheek: 0.8, jawWidth: -0.2, brow: 0.5 } }, outfit: hopper(DEAD.robe) },
-    { seed: 544, params: { sex: 0, age: 58, height: 1.78, build: -0.4, muscle: 0.3, skin: 0.42, legRatio: 0.1, pallor: 1, face: { fat: -0.7, cheek: 0.5, jawWidth: 0.3, brow: 0.7 } }, outfit: hopper(DEAD.robe2) },
+    { seed: 533, params: { neck: NECK, sex: 0, age: 66, height: 1.84, build: -0.7, muscle: 0.2, skin: 0.3, legRatio: 0.3, pallor: 1, face: { fat: -0.9, cheek: 0.8, jawWidth: -0.2, brow: 0.5 } }, outfit: hopper(DEAD.robe) },
+    { seed: 544, params: { neck: NECK, sex: 0, age: 58, height: 1.78, build: -0.4, muscle: 0.3, skin: 0.42, legRatio: 0.1, pallor: 1, face: { fat: -0.7, cheek: 0.5, jawWidth: 0.3, brow: 0.7 } }, outfit: hopper(DEAD.robe2) },
   ],
 };
 export type GangKind = keyof typeof GANG;

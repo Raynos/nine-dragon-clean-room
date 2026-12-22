@@ -134,7 +134,7 @@ const DUST: RGB = [0.2, 0.17, 0.13];
 export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
-  const phone = W.courier && B.q < .9, work = !!W.out.guard;
+  const phone = W.courier && B.q < .9, work = !!W.out.guard || (!!W.out.carp && !W.out.chrome);
   const nv = phone ? 3 : Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
@@ -148,10 +148,10 @@ export function trousers(W: Wardrobe) {
   const low = W.out.boots.top > 1.5, end = low ? 1.89 : Math.min(1.9, W.out.boots.top + 0.12), over = (t: number): number => (low ? 0.012 * ss(1.4, 1.74, t) : 0);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = (work && low ? LEG : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
+    const rs = (work ? [...LEG.filter((t, i) => t < end - 0.02 && (W.out.guard || i % 3 !== 1)), end] : stations(0.04, end, Math.round(12 * B.q))).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3) + over(t) + (work ? 0.011 * ss(full[0], full[1], t) + 0.006 * gauss(t, 1.62, 0.12) : 0)));
     if (low) rs.push(B.limbRing('leg', sd, end - 0.004, 0.018));
-    const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.17, 0.12, thigh * 0.45 + thigh * 0.5 * ss(0, 0.9, sd === 'L' ? -Math.sin(a) : Math.sin(a)), 2.4], [1.02, 0.13, 0.35 + 0.65 * ss(0.3, -0.7, Math.cos(a)), 1.3], [1.7, 0.13, 1, 1.5]]);
-    g.tube(rs, phone ? 10 : work ? 16 : Math.round(18 * B.q), {
+    const rolls = (t: number, a: number): number => breaks(t, a, seed, [[0.17, 0.12, thigh * 0.45 + thigh * 0.5 * ss(0, 0.9, sd === 'L' ? -Math.sin(a) : Math.sin(a)), 2.4], [1.02, 0.13, 0.35 + 0.65 * ss(0.3, -0.7, Math.cos(a)), 1.3], [low ? 1.7 : end - 0.1, 0.13, 1, 1.5]]);
+    g.tube(rs, phone ? 10 : W.out.guard ? 16 : work ? 12 : Math.round(18 * B.q), {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       col: (r, _i, a, out) => {
         const wear = gauss(r.s!, 1, 0.16) * ss(0, 0.8, Math.cos(a));
@@ -165,7 +165,7 @@ export function trousers(W: Wardrobe) {
       },
       disp: (r, _i, a) => {
         const t = r.s!, bend = gauss(t, 1, 0.22);
-        if (work) return (0.0085 * (rolls(t, a) + 0.5 * thigh * gauss(t, 0.17, 0.14)) + 0.005 * (thigh ? ss(0.04, 0.3, t) : ss(0.75, 0.95, t)) * fold(a * 1.3, t * 5, seed)) * ss(1.9, 1.84, t);
+        if (work) return (0.0085 * (rolls(t, a) + 0.5 * thigh * gauss(t, 0.17, 0.14)) + 0.005 * (thigh ? ss(0.04, 0.3, t) : ss(0.75, 0.95, t)) * fold(a * 1.3, t * 5, seed)) * ss(end + 0.01, end - (low ? 0.05 : 0.1), t);
         return ((0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed))) * (low ? 1 - 0.85 * ss(1.72, 1.86, t) : 1);
       },
     });

@@ -1,5 +1,6 @@
 // The identifying pieces stay on the same actor in a conversation, a fight
 // and a body on the ground. The exchangeable tools live in adversary.ts.
+import { boys } from './boys';
 import { MAT } from './geo';
 import type { Wardrobe } from './garments';
 import { Forge, type Finish, type Pt, IRON, INK, LEAD, STEEL, SILVER, BRASS, GOLD, RED, WINE, HIDE, BONE, JADE, INDIGO, ICE, CORAL } from './raider';
@@ -25,54 +26,17 @@ function carp(w: Wardrobe, p: Forge) {
     p.rod([-0.071, -0.008, 0.026], [-0.093, -0.013, 0.029], 0.012, GOLD, 6);
     return;
   }
-  p.on('hips');
-  p.box([0, 0.014, 0.133], 0.27, 0.067, 0.02, HIDE, MAT.leather);
-  p.box([0, 0.021, 0.155], 0.071, 0.056, 0.018, BRASS);
-  p.box([0.005, 0.024, 0.164], 0.044, 0.032, 0.01, IRON);
+  boys(w);
   for (const s of signs) {
-    p.box([s * 0.102, 0.014, 0.146], 0.017, 0.077, 0.012, BRASS);
     p.forearm(s > 0 ? 'L' : 'R');
-    for (const y of [0.162, 0.213]) p.collar(y, 0.018, runner ? 0.046 : 0.054, HIDE, MAT.leather);
+    p.collar(0.213, 0.018, runner ? 0.046 : 0.054, HIDE, MAT.leather);
     p.collar(0.18, 0.012, runner ? 0.045 : 0.053, GOLD, runner ? MAT.cloth : MAT.metal);
-    p.on('hips');
   }
-  p.on('chest');
-  if (runner) {
-    p.rod([-0.157, 0.197, 0.089], [0.154, -0.194, 0.102], 0.033, IRON, 4, MAT.leather);
-    p.rod([-0.082, 0.129, 0.119], [0.034, -0.076, 0.13], 0.009, GOLD, 4);
-    p.box([0.034, -0.065, 0.137], 0.044, 0.071, 0.043, BRASS);
-    p.box([0.03, -0.048, 0.159], 0.03, 0.016, 0.01, IRON);
-    p.box([-0.035, 0.064, -0.154], 0.324, 0.254, 0.103, OX, MAT.leather);
-    p.box([-0.035, 0.112, -0.213], 0.328, 0.135, 0.036, HIDE, MAT.leather);
-  } else {
-    disk(p, [0.087, 0.077, 0.144], 0.039, GOLD, WINE);
-    // Multiple toggles interrupt the bright diagonal binding.
-    for (let i = 0; i < 3; i++) {
-      const y = 0.017 - i * 0.054,
-        x = 0.04 - i * 0.028;
-      p.rod([x - 0.053, y, 0.121], [x + 0.022, y, 0.139], 0.009, INK, 5, MAT.cloth);
-      p.rod([x + 0.014, y - 0.012, 0.143], [x + 0.014, y + 0.012, 0.143], 0.007, BRASS, 5);
-    }
-    if (w.out.cap) {
-      p.on('head');
-      p.box([0, 0.093, 0.091], 0.121, 0.033, 0.023, IRON, MAT.leather);
-      disk(p, [0, 0.095, 0.112], 0.023, BRASS, RED);
-    } else {
-      p.on('armR');
-      p.plate(
-        [
-          [-0.079, 0.073, 0.092, -0.043],
-          [0.02, 0.099, 0.109, -0.024],
-          [0.072, 0.068, 0.06],
-        ],
-        OX,
-        MAT.leather
-      );
-      p.rod([-0.105, 0.002, 0.073], [0.026, 0.016, 0.1], 0.011, BRASS, 4);
-    }
+  if (w.out.cap) {
+    p.on('head');
+    disk(p, [0, 0.13, 0.108], 0.021, BRASS, RED);
   }
 }
-const OX = [0.165, 0.041, 0.014, 1];
 
 function visor(w: Wardrobe, p: Forge) {
   const leader = !!w.out.fins,

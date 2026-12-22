@@ -22,20 +22,20 @@ export interface Guard {
 
 const X = new Vector3(1, 0, 0), PI = Math.PI;
 /** a point on something worn: across, up (m) from the piece's middle, and how far off the surface */
-type On = (x: number, y: number, lift: number, out: Vector3) => Vector3;
+export type On = (x: number, y: number, lift: number, out: Vector3) => Vector3;
 interface Pad {
   w: number; h: number; /** corners: 2 round, 8 nearly square */ n?: number; thick: number; /** how far the middle stands out over the edge */ crown?: number; bevel?: number;
   mat: number; col: RGB; edge?: RGB; /** scuffs on the face too */ scuff?: number; skin: (p: Vector3, o: Skin) => void; /** bends the outline */ cut?: (x: number, y: number) => readonly [number, number]; seg?: number;
 }
 
 /** One hard or padded piece: a rounded plate with a wall, a rubbed bevel and a face, laid on a surface. */
-function pad(g: Geo, on: On, o: Pad): void {
+export function pad(g: Geo, on: On, o: Pad): void {
   const m = g.mark(), nu = o.seg ?? 16, ex = 2 / (o.n ?? 5), b = o.bevel ?? Math.min(0.005, o.thick * 0.6), t = o.thick, up = o.crown ?? 0, p = new Vector3(), sk = new Skin();
   // [how far in from the edge (m), or as a share of the way to the middle; height; how rubbed]
   type Row = [number, number, number, number];
   const wall: Row[] = [[0, 0, -0.004, 0], [0, 0, t - b, 0.35]], face: Row[] = [[b * 1.3, 0, t, 0.3], ...(o.w > 0.05 ? [[b * 1.3, 0.4, t + up * 0.75, 0] as Row] : []), [0, 1, t + up, 0]];
   // (a hard piece has a crease on each side of its bevel, a soft one is round all over)
-  const hard = o.mat === MAT.shell, runs: Row[][] = hard ? [wall, [wall[1], [b * 1.3, 0, t, 1]], face] : [[...wall, ...face]];
+  const hard = o.mat === MAT.shell, runs: Row[][] = o.w < 0.012 ? [[[0, 0, -0.002, 0], [0, 0, t * 0.65, 0.5], [0, 1, t + up, 0]]] : hard ? [wall, [wall[1], [b * 1.3, 0, t, 1]], face] : [o.w < 0.045 ? [wall[0], wall[1], face[0], face[face.length - 1]] : [...wall, ...face]];
   const edge = o.edge ?? o.col, base = g.verts, rows = runs.flat();
   for (const [inset, mid, lift, rub] of rows) for (let j = 0; j <= nu; j++) {
     const a = (j / nu) * PI * 2, s = Math.sin(a), c = Math.cos(a), k = 1 - mid;
@@ -60,17 +60,16 @@ function pad(g: Geo, on: On, o: Pad): void {
   void m;
 }
 /** a round cord through points */
-function cord(g: Geo, pts: readonly Vector3[], r: number, mat: number, col: RGB, skin: (p: Vector3, o: Skin) => void, seg = 6): void {
+export function cord(g: Geo, pts: readonly Vector3[], r: number, mat: number, col: RGB, skin: (p: Vector3, o: Skin) => void, seg = 6): void {
   const m = g.mark(), t = new Vector3(); let v = 0;
   const rings: Ring[] = pts.map((c, i) => { t.copy(pts[Math.min(pts.length - 1, i + 1)]).sub(pts[Math.max(0, i - 1)]); if (i) v += c.distanceTo(pts[i - 1]); return { c, q: basis(t, Math.abs(t.y) > t.length() * 0.8 ? new Vector3(0, 0, 1) : new Vector3(0, 1, 0)), rx: r, rz: r, v }; });
   g.tube(rings, seg, { mat, cap0: true, cap1: true, skin: (_r, _i, _a, p, o) => skin(p, o), col: (_r, _i, _a, o) => { o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; } });
   g.smooth(m);
 }
 
-export function guard(W: Wardrobe): void {
-  const c = W.out.guard; if (!c) return;
-  const { B, gear: g } = W, s = B.s, M = B.rig.m, id = B.rig.id, yb = beltY(B), trunk = (p: Vector3, o: Skin): void => { B.torsoSkin(p, o); };
-  const mm = (v: RGB, k: number): RGB => [v[0] * k, v[1] * k, v[2] * k];
+/** Places on the dressed body to lay things on: front and back of the coat, round the waist, over a shoulder. */
+export function laid(W: Wardrobe) {
+  const { B, gear: g } = W, s = B.s, M = B.rig.m;
   const rings = new Map<number, Ring>(), at = (y: number): Ring => { const k = Math.round(y * 2000); let r = rings.get(k); if (!r) rings.set(k, r = coatRing(B, y)); return r; };
   /** the front of the coat (or its back), `flat` of the way to a plane: a plate does not wrap round a man */
   const chest = (x0: number, y0: number, off: number, back = false, flat = 0.55): On => (x, y, lift, out) => {
@@ -80,6 +79,19 @@ export function guard(W: Wardrobe): void {
   };
   /** round the waist, from an angle (0 in front, a quarter turn his left) */
   const waist = (a0: number, y0: number, off: number): On => (x, y, lift, out) => { const r = at(y0 + y); return g.ringPoint(r, a0 + x / ((r.rx + r.rz) / 2), off + lift, out); };
+  /** over the sleeve's round head, from a place on the upper arm (shares of its length): it curls over the top of the shoulder */
+  const cap = (side: 'L' | 'R', t0: number, off: number): On => (x, y, lift, o) => {
+    const t = Math.max(-0.052, t0 - y / M.upper), r = B.limbRing('arm', side, t, 0.0125 * s), k = headAt(t), w = r.rx; r.rx *= k; r.rz *= k;
+    return g.ringPoint(r, (side === 'L' ? 1 : -1) * PI / 2 + (x / (w + 0.012 * s)) * Math.min(1.5, 1 / Math.max(0.6, k)), off * s + lift, o);
+  };
+  return { chest, waist, cap, at };
+}
+
+export function guard(W: Wardrobe): void {
+  const c = W.out.guard; if (!c) return;
+  const { B, gear: g } = W, s = B.s, M = B.rig.m, id = B.rig.id, yb = beltY(B), trunk = (p: Vector3, o: Skin): void => { B.torsoSkin(p, o); };
+  const mm = (v: RGB, k: number): RGB => [v[0] * k, v[1] * k, v[2] * k];
+  const { chest, waist, at } = laid(W);
 
   // ---------------------------------------------------------------- the carrier
   const top = M.shY - 0.004 * s, foot = yb + 0.085 * s, mid = (top + foot) / 2, half = (top - foot) / 2;
@@ -143,11 +155,7 @@ export function guard(W: Wardrobe): void {
     };
     const out = sx * PI / 2, side_ = -sx * PI / 2;
     // the shoulder: one cap over the joint, a second plate below it that shows as a step
-    // (they lie on the sleeve's round head and curl over the top of it)
-    const cap = (t0: number, off: number): On => (x, y, lift, o) => {
-      const t = Math.max(-0.052, t0 - y / M.upper), r = B.limbRing('arm', side, t, 0.0125 * s), k = headAt(t), w = r.rx; r.rx *= k; r.rz *= k;
-      return g.ringPoint(r, out + (x / (w + 0.012 * s)) * Math.min(1.5, 1 / Math.max(0.6, k)), off * s + lift, o);
-    };
+    const cap = (t0: number, off: number): On => laid(W).cap(side, t0, off);
     if (!c.soft) {
       pad(g, cap(0.4, 0.002), { w: 0.062 * s, h: 0.034 * s, n: 4, thick: 0.008 * s, crown: 0.002 * s, mat: MAT.shell, col: mm(c.shell, 0.8), edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 0.36), cut: (x, y) => [x * (1 + 0.1 * y / (0.034 * s)), y] });
       pad(g, cap(0.165, 0.006), { w: 0.074 * s, h: 0.061 * s, n: 3.4, thick: 0.01 * s, crown: 0.003 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 0.2), seg: 20 });
