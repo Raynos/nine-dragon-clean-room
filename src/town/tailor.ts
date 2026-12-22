@@ -79,7 +79,7 @@ function bake(rig: Rig, seed: number, lidClose: number, bones: number[], props: 
 }
 
 /** fingers go with the hand, and what moves in a face with the head */
-function reduced(names: readonly string[]): number[] {
+export function reduced(names: readonly string[]): number[] {
   const keep = /^(hips|spine|chest|neck|head|clav[LR]|arm[LR]|fore[LR]|hand[LR]|thigh[LR]|shin[LR]|foot[LR]|toe[LR])$/, at = new Map<string, number>();
   for (const n of names) if (keep.test(n)) at.set(n, at.size);
   return names.map((n) => at.get(n) ?? at.get(n.startsWith('twist') ? 'fore' + n.slice(-1) : /^(th|mi)[LR]/.test(n) ? 'hand' + n[2] : 'head')!);
@@ -110,6 +110,10 @@ function figure(rig: Rig, p: BodyParams, out: wear.Outfit, bones: number[], prop
   }
   const held = g.verts, own = Math.max(...bones) + 1;
   props.forEach((p, n) => { const made = PROPS[p].make(), at = made.attributes.position, c = made.attributes.color, b = g.verts; sk.clear(); sk.add(0, 1); for (let i = 0; i < at.count; i++) g.vert(v.fromBufferAttribute(at, i), sk, n, 0, 0, [c.getX(i), c.getY(i), c.getZ(i)]); for (let i = 0; i < at.count; i += 3) g.tri(b + i, b + i + 1, b + i + 2); });
+  return partsOf(g, bones, held, own);
+}
+/** a shape as a figure's parts: two bones to a point, and its dyes apart from its colours. From vertex `held` on it is what they hold, on bones from `own` on */
+export function partsOf(g: Geo, bones: readonly number[], held = Infinity, own = 0): { parts: Figure['parts']; index: Uint32Array; tris: number } {
   const nv = g.verts, src = new THREE.BufferGeometry();
   src.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); src.setIndex(g.idx); src.computeVertexNormals();
   const bone = new Float32Array(nv * 3), dye = new Float32Array(nv * 3), col = new Float32Array(nv * 3);

@@ -20,10 +20,15 @@ import { skyLight } from './sky';
 import { pressed, type SunShade } from './sun-shade';
 import type { Thing, Things } from './things';
 
-/** a body goes no farther off than this, it is cut finer nearer than this, and nobody is a figure beyond this (m) */
-export const REACH = 50, FINE = 10, FAR = 140;
-/** who has a body keeps it until somebody else is this much nearer; and nobody nearer than that is a figure, if anybody farther off has a body like them (m) */
-const KEEP = 4, ANY = 12;
+/** What counts is how tall somebody is in the picture, not how far off they are: a close-up through a long lens brings the whole street near. So nearness is
+ * counted in metres before a common lens (46 degrees, 941 pixels high), where somebody is 1900 pixels tall at one metre. Below 60 pixels they are figures,
+ * above 190 they are cut finer; and nobody is seen beyond the last (that one in real metres) */
+export const REACH = 32, FINE = 10, FAR = 140;
+const COMMON = 941 / Math.tan((23 * Math.PI) / 180);
+/** in the picture and nearer than this, somebody has a body whoever's it is: a figure so tall is a doll */
+const CLOSE = 22;
+/** who has a body counts as nearer than they are, so that it does not go to and fro; and nobody nearer than that is a figure, if anybody farther off has a body like them (m) */
+const KEEP = 0.8, ANY = 12;
 /** bodies farther off than these move on every second frame, and on every third (m) */
 const HALF = 9, THIRD = 17;
 /** how many are cut finer at most: the budget's six */
@@ -32,6 +37,8 @@ const SOLES = ['footL', 'footR'] as const;
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
+/** whether bodies past ten metres have the light shader (lite.ts). Set it before anybody is made */
+export const LITE = { on: false };
 export interface ViewOptions {
   /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
@@ -40,7 +47,7 @@ export interface ViewOptions {
   /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
 }
 const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
-interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; far: number; rank: number; inSight: boolean }
+interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; /** m */ far: number; /** m before a common lens */ near: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
 interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
 
 export class CrowdView {
@@ -56,7 +63,7 @@ export class CrowdView {
   private readonly who = new Map<string, { look: LookId; dye: Dye; seed: number }>();
   private readonly shown = new Map<string, Shown>();
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
-  private frame = 0; private skin: THREE.Material | null = null; private press: THREE.Material | null = null;
+  private frame = 0; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
 
   private readonly bodies: number; private readonly most: number;
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly o: ViewOptions = {}) {
@@ -88,7 +95,8 @@ export class CrowdView {
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
         face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
-        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, night ? 'night' : this.o.sun ? 'sun' : 'day')));
+        const hour = night ? 'night' : this.o.sun ? 'sun' : 'day';
+        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, hour)), LITE.on ? (this.light ??= skinOf(this.bones, face, hour, true)) : undefined);
         if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));
         this.pool.push(b); this.group.add(b.group);
       }
@@ -110,16 +118,16 @@ export class CrowdView {
     this.frame++; this.bones.turnOver();
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const has = new Set(pool.map((b) => b.who)), all: One[] = [];
+    const zoom = (this.camera.projectionMatrix.elements[5] * (globalThis.innerHeight || 941)) / COMMON, has = new Set(pool.map((b) => b.who)), all: One[] = [];
     for (const a of street) {
       const far = Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z);
       if (far > FAR) continue;
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
-      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4);
-      all.push({ a, key: a.who.id, ...this.is(a), far, inSight, rank: far - (has.has(a.who.id) ? KEEP : 0) + (inSight ? 0 : REACH + 10) });   // (whoever is in the picture comes first)
+      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1), near = far / zoom;
+      all.push({ a, key: a.who.id, ...this.is(a), far, near, seen, inSight, rank: near * (has.has(a.who.id) ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
     }
     all.sort((p, q) => p.rank - q.rank);
-    const got = this.hand(all.filter((x) => x.far < REACH));
+    const got = this.hand(all.filter((x) => x.near < REACH || x.far < FINE));
 
     const { shade, things } = this.o;
     for (const f of this.figures.values()) f.begin();
@@ -131,10 +139,10 @@ export class CrowdView {
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
-        const close = x.inSight && x.far < FINE && fine < FINEST;
+        const close = x.seen && x.near < FINE && fine < FINEST;
         b.group.visible = x.inSight;
-        this.move(b, s, a, dt, x.far, x.inSight, ground);
-        b.close(close);
+        this.move(b, s, a, dt, x.near, x.inSight, ground);
+        b.close(close); b.shaded(a.holds?.includes('umbrella') ?? false);
         if (x.inSight) { bodies++; if (close) fine++; }
         if (shade && x.inSight && x.far < 22 && a.job !== 'sit') {
           const { wp, rig } = b.doll, c = Math.cos(s.facing), n = Math.sin(s.facing);
@@ -173,7 +181,15 @@ export class CrowdView {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => like(k.look, x.look));
       // (whoever is behind the camera can do without)
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && like(h.look, x.look) && (x.far < ANY || (x.inSight && !want[i].inSight))) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && like(h.look, x.look) && (x.near < ANY || (x.seen && !want[i].seen))) { b = h; got.delete(want[i].key); break; } }
+      if (b) give(x, b);
+    }
+    // (whoever is close in the picture and still has none takes any that is their size, from somebody farther off if need be)
+    for (const x of want) {
+      if (got.has(x.key) || !x.seen || x.near > CLOSE) continue;
+      const fits = (b: Body): boolean => (b.look === 'child') === (x.look === 'child');
+      let b = [...free].find((k) => !OWN.has(k.key) && fits(k));
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && fits(h)) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const b of free) b.who = null;

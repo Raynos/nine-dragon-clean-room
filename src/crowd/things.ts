@@ -1,7 +1,7 @@
 // What people hold: umbrellas, bowls, pans, bags. One draw for each kind that is in sight, all in one material, so that nobody
 // pays for the points of what he doesn't hold.
 import * as THREE from 'three/webgpu';
-import { attribute, mix, normalize, transformNormalToView, vec3 } from 'three/tsl';
+import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
@@ -10,18 +10,24 @@ export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'pho
 export type Thing = (typeof THINGS)[number];
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
-const CANE = hex(0xc4ab78);
+const CANE = hex(0xc4ab78), BAR = hex(0x55341f);
 interface Bit { g: THREE.BufferGeometry; c: RGB; /** 1: it takes the colour of its owner's own thing */ own?: number; /** it shines so much */ glow?: number; rough?: number }
 const rod = (r: number, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, n = 5): THREE.BufferGeometry => {
   const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), d = b.clone().sub(a), l = d.length();
   return new THREE.CylinderGeometry(r, r, l, n).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
 };
 /** eight ribs, the cloth hanging a little between them. The hand is at 0 */
-function canopy(): THREE.BufferGeometry {
-  const pos: number[] = [], idx: number[] = [], R = 0.54, top = 0.88;
-  pos.push(0, top, 0);
-  for (const [k, drop] of [[0.55, 0.055], [1, 0.19]]) for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, rib = i % 2 === 0, r = R * k * (rib ? 1 : 0.94); pos.push(Math.sin(a) * r, top - drop + (rib ? 0 : k * 0.018), Math.cos(a) * r); }
-  for (let i = 0; i < 16; i++) { const j = (i + 1) % 16; idx.push(0, 1 + i, 1 + j, 1 + i, 17 + i, 17 + j, 1 + i, 17 + j, 1 + j); }
+/** every other one of its eight panels, each stretched between two ribs and slack in the middle, so that each takes the light its own way. `rows`: from where to where, 0 the tip, 1 the hem */
+function canopy(odd: 0 | 1, rows: readonly number[]): THREE.BufferGeometry {
+  const pos: number[] = [], idx: number[] = [], R = 0.54, top = 0.88, n = 4;
+  for (let k = odd; k < 8; k += 2) {
+    const base = pos.length / 3;
+    for (const t of rows) for (let i = 0; i <= n; i++) {
+      const u = i / n, a = ((k + u) / 8) * Math.PI * 2, slack = Math.sin(u * Math.PI), r = R * t * (1 - 0.085 * slack * t);
+      pos.push(Math.sin(a) * r, top - 0.19 * t ** 1.8 - 0.012 * slack * t + 0.02 * slack * t ** 6, Math.cos(a) * r);
+    }
+    for (let y = 0; y < rows.length - 1; y++) for (let i = 0; i < n; i++) { const a = base + y * (n + 1) + i, b = a + n + 1; if (rows[y]) idx.push(a, b, a + 1); idx.push(a + 1, b, b + 1); }
+  }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 /** a full soft bag: a ball pressed towards a box */
@@ -34,9 +40,9 @@ function sack(x: number, y: number, z: number): THREE.BufferGeometry {
 }
 const slats = (): Bit[] => { const out: Bit[] = [], c = [hex(0x8a6238), hex(0x76522e), hex(0x94703f)]; for (let i = 0; i < 3; i++) { const y = 0.03 + i * 0.085; for (const z of [-0.15, 0.15]) out.push({ g: new THREE.BoxGeometry(0.5, 0.068, 0.014).translate(0, y, z), c: c[i] }); for (const x of [-0.245, 0.245]) out.push({ g: new THREE.BoxGeometry(0.014, 0.068, 0.3).translate(x, y, 0), c: c[(i + 1) % 3] }); } out.push({ g: new THREE.BoxGeometry(0.48, 0.012, 0.29), c: c[1] }); return out; };
 const greens = (): Bit[] => Array.from({ length: 9 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(0.075, 1).scale(1, 0.8, 1).translate(-0.17 + (i % 3) * 0.17, 0.24 + 0.02 * ((i * 7) % 3), -0.09 + Math.floor(i / 3) * 0.09), c: hex([0x6f9a3c, 0xa8c266, 0xd8742a, 0x4f7f34][i % 4]) }));
-const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
+const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), POLE: RGB = hex(0xa88a5c), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
 const BITS: Readonly<Record<Thing, () => Bit[]>> = {
-  umbrella: () => [{ g: canopy(), c: [1, 1, 1], own: 1, rough: 0.42 }, { g: rod(0.008, 0, -0.1, 0, 0, 0.93, 0), c: IRON, rough: 0.4 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
+  umbrella: () => [...([[0, 1], [1, 0.74]] as const).flatMap(([odd, k]): Bit[] => [{ g: canopy(odd, [0, 0.3, 0.62, 0.9]), c: [k, k, k], own: 1, glow: -1, rough: 0.8 }, { g: canopy(odd, [0.9, 1]), c: [k * 0.5, k * 0.47, k * 0.52], own: 1, glow: -1, rough: 0.8 }]), ...Array.from({ length: 8 }, (_, i) => { const a = (i / 4) * Math.PI; return { g: rod(0.006, Math.sin(a) * 0.04, 0.885, Math.cos(a) * 0.04, Math.sin(a) * 0.32, 0.812, Math.cos(a) * 0.32, 3), c: IRON }; }), { g: rod(0.012, 0, 0.87, 0, 0, 0.93, 0, 5), c: IRON }, { g: rod(0.014, 0, -0.1, 0, 0, 0.93, 0), c: POLE, rough: 0.5 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
   bowl: () => [{ g: new THREE.SphereGeometry(0.075, 14, 5, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.36).scale(1, 0.95, 1).translate(0, 0.035, 0), c: CHINA, rough: 0.3 }, { g: new THREE.CircleGeometry(0.068, 14).rotateX(-Math.PI / 2).translate(0, 0.022, 0), c: hex(0xc49a5c), rough: 0.35 }],
   sticks: () => [-0.006, 0.006].map((x) => ({ g: rod(0.0032, x, 0, -0.06, x * 0.4, -0.03, 0.17, 4), c: WOOD })),
   pan: () => [{ g: new THREE.SphereGeometry(0.2, 14, 4, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38).scale(1, 0.75, 1).translate(0, 0.07, 0.3), c: IRON, rough: 0.45 }, { g: new THREE.CircleGeometry(0.165, 12).rotateX(-Math.PI / 2).translate(0, -0.025, 0.3), c: hex(0xb0702a) }, { g: rod(0.012, 0, 0.0, -0.04, 0, 0, 0.13), c: WOOD }],
@@ -49,13 +55,13 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   // a trestle with baskets of fruit and greens, in front of whoever bends over it: from the ground between their feet
   stand: () => [{ g: new THREE.BoxGeometry(1.05, 0.04, 0.5).translate(0, 0.82, 0.6), c: hex(0x7a5836) }, ...[[-0.46, 0.4], [0.46, 0.4], [-0.46, 0.8], [0.46, 0.8]].map(([x, z]) => ({ g: new THREE.BoxGeometry(0.05, 0.8, 0.05).translate(x, 0.4, z), c: WOOD })), { g: new THREE.BoxGeometry(0.95, 0.1, 0.03).translate(0, 0.74, 0.38), c: WOOD },
     ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...Array.from({ length: 6 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(k === 1 ? 0.055 : 0.048, 1).translate(x + Math.cos(i * 1.05) * (i ? 0.085 : 0), 0.95 + (i ? 0 : 0.035), 0.62 + Math.sin(i * 1.05) * (i ? 0.085 : 0)), c: hex([[0xd8742a, 0xe0862e], [0x6f9a3c, 0x86ac4a], [0xb8362a, 0xc84a30]][k][i % 2]), rough: 0.5 }))])],
-  // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones: at 12 m a thinner one is less than a dot)
+  // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones, dark, and few: at 8 m two thin pale ones side by side are a haze)
   cage: () => [
-    ...Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return { g: rod(0.007, Math.sin(a) * 0.17, -0.5, Math.cos(a) * 0.17, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, 3), c: CANE }; }),
-    ...Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return { g: rod(0.007, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, Math.sin(a) * 0.035, -0.1, Math.cos(a) * 0.035, 3), c: CANE }; }),
-    ...[-0.5, -0.36, -0.22].map((y) => ({ g: new THREE.TorusGeometry(0.171, 0.009, 4, 20).rotateX(Math.PI / 2).translate(0, y, 0), c: CANE })),
-    { g: new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16).translate(0, -0.512, 0), c: hex(0xa08a60) }, { g: rod(0.005, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: CANE },
-    { g: new THREE.SphereGeometry(0.036, 8, 6).scale(0.8, 1.3, 0.9).translate(0, -0.345, 0), c: hex(0xe8c32a) }, { g: new THREE.SphereGeometry(0.022, 7, 5).translate(0, -0.297, 0.01), c: hex(0xb8cc3a) },
+    ...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return { g: rod(0.0072, Math.sin(a) * 0.17, -0.5, Math.cos(a) * 0.17, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, 3), c: BAR }; }),
+    ...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return { g: rod(0.0072, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, Math.sin(a) * 0.035, -0.1, Math.cos(a) * 0.035, 3), c: BAR }; }),
+    ...[-0.5, -0.36, -0.22].map((y) => ({ g: new THREE.TorusGeometry(0.172, 0.008, 4, 20).rotateX(Math.PI / 2).translate(0, y, 0), c: BAR })),
+    { g: new THREE.CylinderGeometry(0.174, 0.174, 0.034, 20).translate(0, -0.512, 0), c: BAR }, { g: rod(0.005, 0, -0.11, 0, 0, 0, 0, 4), c: IRON }, { g: rod(0.005, -0.16, -0.39, 0, 0.16, -0.39, 0, 4), c: BAR },
+    { g: new THREE.SphereGeometry(0.036, 8, 6).scale(0.8, 1.3, 0.9).translate(0, -0.345, 0), c: hex(0xd9c61c) }, { g: new THREE.SphereGeometry(0.022, 7, 5).translate(0, -0.297, 0.01), c: hex(0xb8cc3a) },
   ],
   crate: () => [...slats(), ...greens()],
   // a wooden tub with suds, and the low stool of whoever washes in it: from the ground between their feet
@@ -94,14 +100,18 @@ export class Things {
     const place: any = (vec3 as any)(x.xyz.dot(p).add(x.w), y.xyz.dot(p).add(y.w), z.xyz.dot(p).add(z.w)); m.positionNode = place;
     this.flat = (press) => { const f = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false }); f.positionNode = press(place); return f; };
     m.normalNode = transformNormalToView(normalize((vec3 as any)(x.xyz.dot(n), y.xyz.dot(n), z.xyz.dot(n)))).toVarying();
-    const colour = mix(col.xyz, own.xyz, col.w).toVarying();
-    m.colorNode = colour; m.roughnessNode = how.x.toVarying(); m.emissiveNode = colour.mul(how.y.toVarying());
+    const colour = col.xyz.mul(mix(1, own.xyz, col.w)).toVarying();
+    m.roughnessNode = how.x.toVarying(); 
+    // (a sunshade, `glow` below nothing, lets some of the sun through: that is all the light its underside has. The normal is its top's on both sides)
+    const glow = how.y.toVarying(); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
     /* eslint-enable @typescript-eslint/no-explicit-any */
     this.material = steady(m); this.mesh.name = 'things';
     this.meshes = this.kinds.map(({ geo }, i) => { const own = new THREE.Mesh(geo, this.material); own.name = THINGS[i]; own.frustumCulled = false; own.visible = false; own.receiveShadow = true; return own; });
     this.mesh.add(...this.meshes);
   }
   /** how many are held */ get n(): number { return this.kinds.reduce((s, k) => s + k.n, 0); }
+  /** how much of the light comes through a sunshade */
+  readonly through = uniform(0.3);
   begin(): void { for (const k of this.kinds) k.n = 0; }
   /** at that place and turn of the world */
   add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1): void {
@@ -114,7 +124,8 @@ export class Things {
   held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB): void {
     place(t, doll, tall, _p, _q);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
-    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own);
+    // (a small person's umbrella is a little smaller, and no higher over the head)
+    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1);
   }
   end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
@@ -126,7 +137,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
   q.identity();
   switch (t) {
     // (leaning back over the head)
-    case 'umbrella': p.copy(w('handR', -0.13, 1.17, 0.27)); p.y += 0.05; q.setFromEuler(_e.set(-0.2, 0, -0.1)); return;
+    case 'umbrella': p.copy(w('handR', -0.23, 1.12, 0.2)); p.y -= 0.06; q.setFromEuler(_e.set(-0.14, 0, -0.2)); return;
     case 'bowl': p.copy(w('handL', 0.09, 1.2, 0.3)); p.x -= 0.02; p.y += 0.03; p.z += 0.07; return;
     case 'sticks': {
       // from the fingers to the bowl, or to the mouth, whichever the hand is nearer to

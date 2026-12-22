@@ -10,8 +10,8 @@ describe('a resident in one piece', async () => {
       console.log(c.key, c.body.idx.length / 3, c.body.far.length / 3, c.body.mat.length, c.figure!.tris, Math.round(c.ms));
       expect(c.body.idx.length / 3).toBeLessThanOrEqual(MOST.near);
       expect(c.body.far.length / 3).toBeLessThanOrEqual(MOST.far);
-      expect(c.figure!.tris).toBeLessThanOrEqual(MOST.figure);
-      expect(c.figure!.tris).toBeGreaterThan(MOST.figure * 0.7);
+      expect(c.figure!.tris).toBeLessThanOrEqual(1100);
+      expect(c.figure!.tris).toBeGreaterThan(600);
     }
   });
   it('hangs every vertex on bones, with whole weights and a direction', () => {

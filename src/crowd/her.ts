@@ -18,7 +18,7 @@ export function openCoat(W: Wardrobe): void {
 }
 
 /** a strip of cloth or a strand of hair: along `path`, so wide across `side`, so thick, thinner towards its end */
-function strip(W: Wardrobe, path: Vector3[], side: Vector3, wide: (t: number) => number, thick: number, mat: number, col: RGB, skin: (p: Vector3, t: number, o: Skin) => void, n = 6): void {
+export function strip(W: Wardrobe, path: Vector3[], side: Vector3, wide: (t: number) => number, thick: number, mat: number, col: RGB, skin: (p: Vector3, t: number, o: Skin) => void, n = 6): void {
   const g = W.gear, m = g.mark(), last = path.length - 1;
   let run = 0;
   const rings: Ring[] = path.map((c, i) => {

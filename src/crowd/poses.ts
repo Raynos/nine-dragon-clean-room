@@ -21,19 +21,28 @@ function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0
   const s = side === 'L' ? 1 : -1;
   d.reach('arm' + side, 'fore' + side, 'hand' + side, _p.set(x, y, z), _b.set(out * s, -1, -back));
 }
-/** all the weight on one leg: the hips go out over it and tilt, the other knee gives, the shoulders tilt back; both feet stay where they are */
+/** All the weight on one leg: the hips go out over it and tilt, the other knee gives, the shoulders tilt back the other way. The foot that carries
+ * stays; the idle one goes `step` ahead, a little out, and turns its toes out */
 function lean(d: Doll, side: 'L' | 'R', by: number, step = 0): void {
   const { id } = d.rig, s = side === 'L' ? 1 : -1, was = (['L', 'R'] as const).map((k) => ({ k, at: d.wp[id['foot' + k]].clone(), q: d.wq[id['foot' + k]].clone() }));
-  d.hips.x += 0.05 * s * by; d.hips.y -= 0.012 * by; d.q[id.hips].premultiply(_w.setFromAxisAngle(Z, 0.075 * s * by)); d.solve();
-  for (const bone of ['spine', 'chest']) { const i = id[bone]; _w.copy(d.wq[i]).premultiply(_r.setFromAxisAngle(Z, -0.07 * s * by)); d.q[i].copy(_r.copy(d.wq[d.rig.parent[i]]).invert().multiply(_w)); d.solve(); }
+  d.hips.x += 0.072 * s * by; d.hips.y -= 0.016 * by; d.q[id.hips].premultiply(_w.setFromAxisAngle(Z, 0.12 * s * by)); d.solve();
+  for (const bone of ['spine', 'chest']) { const i = id[bone]; _w.copy(d.wq[i]).premultiply(_r.setFromAxisAngle(Z, -0.1 * s * by)); d.q[i].copy(_r.copy(d.wq[d.rig.parent[i]]).invert().multiply(_w)); d.solve(); }
   for (const { k, at, q } of was) {
-    if (k !== side) at.z += step;
+    if (k !== side) { at.z += step * by; at.x -= 0.05 * s * by; q.premultiply(_w.setFromAxisAngle(Y, -0.38 * s * by)); }
     d.reach('thigh' + k, 'shin' + k, 'foot' + k, at, _b.set(k === side ? 0 : 0.25 * -s, 0, 1)); const f = id['foot' + k]; d.q[f].copy(_r.copy(d.wq[d.rig.parent[f]]).invert().multiply(q)); d.solve();
   }
 }
 /** turns one bone sideways, and all that hangs on it: over 0 is down to their right */
 function roll(d: Doll, bone: string, by: number): void {
   const i = d.rig.id[bone]; _w.copy(d.wq[i]).premultiply(_r.setFromAxisAngle(Z, by)); d.q[i].copy(_r.copy(d.wq[d.rig.parent[i]]).invert().multiply(_w));
+}
+/** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
+ * Some poses have a stance of their own */
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push']);
+export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
+  if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
+  const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
+  if (Math.abs(w) > 0.02) lean(d, w > 0 ? 'L' : 'R', Math.abs(w) * much, 0.05 + 0.1 * ((habit * 11.7) % 1));
 }
 /** Nobody stands like a tailor's dummy: one shoulder is lower, the back a little round, the head pushed forward and to one side; and now and then
  * something catches the eye. `habit`: 0 to 1, whose it is. It comes before the pose, so that hands still end up where they should */
@@ -92,7 +101,7 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       tip(d, 'spine', 0.42); d.solve(); tip(d, 'chest', 0.28); d.solve(); tip(d, 'neck', 0.08); d.solve(); tip(d, 'head', 0.06, 0.1 * s(t * 0.33)); d.solve();
       hand(d, 'L', 0.09, 0.3, 0.6 + 0.05 * rub, 0.5); hand(d, 'R', -0.07, 0.31, 0.6 - 0.05 * rub, 0.5); return;
     }
-    case 'umbrella': hand(d, 'R', -0.13, 1.17 * tall + 0.008 * s(t * 1.7), 0.27, 0.35); return;
+    case 'umbrella': hand(d, 'R', -0.23, 1.12 * tall + 0.008 * s(t * 1.7), 0.2, 0.35); return;
     case 'talk': {
       // a hand that means it, then both down again; the head goes along
       const say = lift(t, 5.3, 0.05, 0.14, 0.5, 0.66), also = lift(t + 1.1, 8.7, 0.2, 0.3, 0.44, 0.55);

@@ -1,13 +1,13 @@
 // Trousers as people wear them down here: loose, creased behind the knee, and too long, so that they pile up on the shoe. They go over the
 // hero kit's own, which are cut close for running on roofs. Cut in the worker (cut.ts), in the colour of the ones under them.
 import { Vector3 } from 'three';
-import { MAT, Skin, type Ring } from '../hero/geo';
-import { beltY, coatRing, neckLine, type Wardrobe } from '../hero/garments';
+import { MAT, type Ring } from '../hero/geo';
+import { beltY, coatRing, type Wardrobe } from '../hero/garments';
 
 const bump = (t: number, at: number, wide: number): number => Math.exp(-(((t - at) / wide) ** 2));
-/** `seed`: no two people's creases are the same. `full`: how loose, 1 is a hand's width over the shin */
-export function looseTrousers(W: Wardrobe, seed: number, full = 1): void {
-  const { B, gear: g } = W, s = B.s, c = W.out.trousers, n = 26, hem = W.out.coat.hem * s;
+/** `under`: they are free from this height down, or from the coat's hem. `seed`: no two people's creases are the same. `full`: how loose, 1 is a hand's width over the shin */
+export function looseTrousers(W: Wardrobe, seed: number, full = 1, under?: number): void {
+  const { B, gear: g } = W, s = B.s, c = W.out.trousers, n = 26, hem = under ?? W.out.coat.hem * s;
   // (under the coat they lie close, or they come through it as he walks)
   const free = (r: Ring): number => { const k = Math.min(1, Math.max(0, (hem + 0.03 * s - r.c.y) / (0.1 * s))); return k * k * (3 - 2 * k); };
   for (const sd of ['L', 'R'] as const) {
@@ -49,23 +49,5 @@ export function overSeam(W: Wardrobe): void {
     mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: (_r, _i, _a, o) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; },
     disp: (r, i, a) => 0.004 * s * Math.sin(a * 7 + 1.7 * Math.sin(a * 2)) * Math.sin((Math.PI * i) / n) + 0.002 * s * Math.sin(a * 3 + r.v! * 40),
   });
-  g.smooth(m);
-}
-
-/** (it lies on the shirt, which blouses out by up to 2 cm over the belt.) A white vest where the shirt falls open, and the two edges of the shirt that stand off it */
-export function openShirt(W: Wardrobe): void {
-  const { B, gear: g } = W, s = B.s, low = beltY(B) - 0.03 * s, high = Math.min(neckLine(W), B.rig.m.shY + 0.01 * s), rows = 12, cols = 8, sk = new Skin(), at = new Vector3(), shirt = W.out.coat.col;
-  const half = (t: number): number => 0.2 + 0.24 * t - 0.12 * Math.max(0, t - 0.8) * 5;
-  const m = g.mark();
-  g.grid(cols, rows, (i, j) => {
-    const t = j / rows, y = low + (high - low) * t, a = (i / cols * 2 - 1) * half(t);
-    g.ringPoint(coatRing(B, y, 0.022 * s), a, 0.0015 * s * Math.sin(a * 30 + t * 5), at); B.torsoSkin(at, sk);
-    return g.vert(at, sk, i / cols * 0.2, t * 0.5, MAT.cloth, [0.52, 0.5, 0.46, 1]);
-  }, true);
-  for (const side of [-1, 1]) g.grid(3, rows, (i, j) => {
-    const t = j / rows, y = low + (high - low) * t, a = side * (half(t) + (i - 1) * 0.055);
-    g.ringPoint(coatRing(B, y, (i === 0 ? 0.023 : i === 3 ? 0.004 : 0.034) * s), a, 0.003 * s * Math.sin(t * 19 + side), at); B.torsoSkin(at, sk);
-    return g.vert(at, sk, i * 0.02, t * 0.5, MAT.cloth, [shirt[0], shirt[1], shirt[2], 1]);
-  }, side > 0);
   g.smooth(m);
 }

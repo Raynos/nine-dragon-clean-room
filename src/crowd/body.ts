@@ -2,7 +2,7 @@
 // every bone of everybody goes into one picture, a row each, which one shader reads. Cheaper than a skeleton of three.js's
 // own: nothing is walked through and nothing is uploaded one by one.
 import * as THREE from 'three/webgpu';
-import { attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
+import { attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
 import { heroMaterial } from '../hero/materials';
 import { resolveParams } from '../hero/params';
@@ -11,10 +11,11 @@ import type { GroundProbe, HeroState } from '../hero/state';
 import { givesWay } from '../town/clearing';
 import { armRoom, mannerOf, type Dye } from '../town/clothes';
 import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
-import { bend, carry, gait, type Bend, type Pose } from './poses';
+import { bend, carry, gait, stance, type Bend, type Pose } from './poses';
 import type { LookId } from '../town/looks';
 import { sunPrint, tailorLight, threads } from '../town/stitching';
 import type { Cast, Cut, Wanted } from './cut';
+import { liteMaterial } from './lite';
 import { skyLight } from './sky';
 import { placed } from '../look/before';
 
@@ -45,13 +46,13 @@ export class Bones {
 }
 
 /** what the one shader reads from whoever is being drawn */
-interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number }
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
 
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
-export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day'): THREE.Material {
-  const { material: m, uniforms: u } = heroMaterial({ face, hair: true });
+export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for ten metres and more (lite.ts) */ lite = false): THREE.Material {
+  const { material: whole, uniforms: u } = heroMaterial({ face, hair: true }), m = lite ? liteMaterial({ face, wet: u.wet, skinWet: u.skinWet }) : whole;
   if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else sunPrint(m);
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
@@ -64,6 +65,9 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   }, () => { const p: any = vec4(positionGeometry, 1), w = bones.rows; return vec3(at(0, w).dot(p), at(1, w).dot(p), at(2, w).dot(p)); });
   const own = u as unknown as Record<'age' | 'skinWet', Asked>;
   own.age.onObjectUpdate(({ object }) => of(object)?.age ?? 0);
+  // (their own sunshade or hat keeps the sun off head and shoulders; the shadow on the ground knows nothing of that)
+  const over: any = uniform(new THREE.Vector2(0, 9)).onObjectUpdate(({ object }) => of(object)?.under ?? new THREE.Vector2(0, 9)), straw: any = smoothstep(0.3, 0.5, attribute('mat', 'float').sub(3).abs());
+  if (light === 'sun') m.colorNode = (m.colorNode as any).mul(smoothstep(over.y, over.y.add(0.16), positionGeometry.y).mul(over.x).mul(straw).oneMinus());
   own.skinWet.onObjectUpdate(({ object }) => of(object)?.skinWet ?? 1);
   for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) part.traverse((n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); });
   return givesWay(m, 'body');
@@ -99,7 +103,7 @@ export class Body {
   private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
   private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
 
-  constructor(o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, material: THREE.Material) {
+  constructor(o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, material: THREE.Material, /** past ten metres */ light = material) {
     const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
     this.look = o.look; this.key = o.key; this.own = o.arms !== undefined; this.habit = (row * 0.618 + 0.13) % 1; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
@@ -107,15 +111,17 @@ export class Body {
     this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
     const parts = { position: f(b.pos, 3), normal: f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: f(b.bones, 4), aWeights: f(b.weights, 4) };
-    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row };
-    const mesh = (idx: Uint32Array, name: string): THREE.Mesh => {
+    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, under: new THREE.Vector2() };
+    this.shaded = (umbrella) => { const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
+    const mesh = (idx: Uint32Array, name: string, material: THREE.Material): THREE.Mesh => {
       const m = new THREE.Mesh(geometry(b, new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
       m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
       return m;
     };
-    this.near = mesh(b.idx, 'resident'); this.far = mesh(b.far, 'resident far');
+    this.near = mesh(b.idx, 'resident', material); this.far = mesh(b.far, 'resident far', light);
     this.group.visible = false;
   }
+  /** under a sunshade, or not */ readonly shaded: (umbrella: boolean) => void;
   /** the triangles they are drawn with now */
   get triangles(): number { return (this.near.visible ? this.near : this.far).geometry.index!.count / 3; }
 
@@ -153,7 +159,9 @@ export class Body {
       if (k < 1) doll.hips.copy(_v.copy(S.hipsPos).lerp(doll.hips, k));
     }
     doll.solve();
-    if (this.own && !this.now && Math.hypot(st.vel.x, st.vel.z) > 0.4) gait(doll, this.habit);
+    const pace = Math.hypot(st.vel.x, st.vel.z);
+    if (this.own && !this.now && pace > 0.4) gait(doll, this.habit);
+    if (this.own && !this.now && pace < 0.05) stance(doll, this.habit, this.t, this.pose);
     if (this.own) { carry(doll, this.habit, this.t, this.pose); doll.solve(); }
     if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); doll.solve(); }
     for (let i = 0; i < doll.wq.length; i++) {

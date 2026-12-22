@@ -16,6 +16,7 @@ import { setWet } from '../hero/materials';
 import { POWER, SHOPS, SKY } from './sky';
 import type { Pose } from './poses';
 import type { Shape } from './shapes';
+import { Room, type Comer } from './room';
 import { Things, type Thing } from './things';
 import { CrowdView, type Live } from './view';
 import { HER, nightDye, nightRoster } from './wardrobe';
@@ -24,7 +25,7 @@ import type { Dye } from '../town/clothes';
 /** what stands and hangs in the street, as gorge.ts lists it: the bridges are read out of it */
 export type Box = readonly [low: readonly [number, number, number], high: readonly [number, number, number]];
 export interface GorgeOptions { boxes?: readonly Box[]; /** from the middle of the street to its walls (m): read out of the boxes, if it is not said */ half?: number; bodies?: number; /** walkers, in the lanes */ walkers?: number; seed?: string; /** TSL: the power of the shops at a place (sky.ts, POWER) */ power?: unknown; /** everybody in these colours, and no light but the street's own: to see whether that light reaches them */ plain?: Dye }
-export interface GorgePeople { view: CrowdView; people: readonly Live[]; frame(dt: number, seconds: number): void; /** see-through things: they must not write slopes or speeds */ clear: readonly THREE.Material[] }
+export interface GorgePeople { view: CrowdView; people: readonly Live[]; /** everybody's own steps, and out of his way: `frame` does it too */ step(dt: number, seconds: number, him?: Comer | null): void; /** `him`: whoever comes through, so that they make room */ frame(dt: number, seconds: number, him?: Comer | null): void; /** see-through things: they must not write slopes or speeds */ clear: readonly THREE.Material[] }
 
 type Who = StreetVoiceId;
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
@@ -70,7 +71,7 @@ const PLACES: readonly Place[] = [
 ];
 /** Where people walk. x; which way: -1 goes up the street, away from the lens; `out`: how far they keep from the lens as they pass it, so that no
  * back fills the picture; `r`: up at one side and down at the other, turning at `near`, never as near as the lens. Whoever stands has the walls */
-export interface Lane { x: number; way: 1 | -1; pace: number; out: number; share: number; r?: number; near?: number; /** where they turn at the other end */ far?: number }
+export interface Lane { x: number; way: 1 | -1; pace: number; out: number; share: number; r?: number; near?: number; /** where they turn at the other end */ far?: number; /** the round draws in between these two places to so much of its width; before them it goes about something that stands in the middle, where whoever walks beside another falls in behind on the way back */ slim?: readonly [from: number, to: number, by: number] }
 const lanes = (half: number): readonly Lane[] => [
   { x: 2.07, way: -1, pace: 1.24, out: 0, share: 0.46, r: 0.5, near: -1.6 },
   { x: 3.52 - half, way: -1, pace: 1.27, out: 0, share: 0.32, r: 0.55, near: -8.7 }, { x: 0.15, way: -1, pace: 1.34, out: 0, share: 0.22, r: 0.55, near: -9.5 },
@@ -92,6 +93,7 @@ export class Standing implements Live {
 export class Walking implements Live {
   readonly who: Live['who']; readonly pos: Vec = { x: 0, y: 0, z: 0 }; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'walk'; look: Vec | null = { x: 0, y: 0, z: 0 }; far = 0; readonly idle = false; act: Live['act'] = null; job: Job | null = null;
   pose: Pose | null = null; holds: readonly Thing[] = []; own: RGB; body?: string; wears?: Live['wears'];
+  /** beside somebody, so far to the outside of the round they both go (m) */ beside = 0;
   private s: number; private readonly sway: number; private readonly beat: number;
   constructor(rng: Rng, seed: number, private readonly lane: Lane, at: number) {
     this.who = { id: `gorge/walker-${seed}`, role: 'stroller', voice: VOICES[Math.floor(rng.next() * VOICES.length)], seed, pace: lane.pace, stops: [], walks: [] };
@@ -118,6 +120,10 @@ export class Walking implements Live {
     const s = (this.s = (this.s + pace * dt) % all), w = (t + this.beat) * 0.23, { pos, vel } = this;
     if (s < side) { pos.x = lane.x + r; pos.z = near - s; vel.x = 0; vel.z = -pace; } else if (s < side + bow) { const a = (s - side) / r; pos.x = lane.x + Math.cos(a) * r; pos.z = far - Math.sin(a) * r; vel.x = -Math.sin(a) * pace; vel.z = -Math.cos(a) * pace; }
     else if (s < 2 * side + bow) { pos.x = lane.x - r; pos.z = far + s - side - bow; vel.x = 0; vel.z = pace; } else { const a = (s - 2 * side - bow) / r; pos.x = lane.x - Math.cos(a) * r; pos.z = near + Math.sin(a) * r; vel.x = Math.sin(a) * pace; vel.z = Math.cos(a) * pace; }
+    if (lane.slim) {
+      const [a, b, by] = lane.slim, k = Math.min(1, Math.max(0, (a - pos.z) / (a - b))), e = k * k * (3 - 2 * k), ahead = -vel.z / pace, aside = this.beside * Math.max(e, (1 + ahead) / 2), off = pos.x - lane.x + ahead * aside, w = 1 + (by - 1) * e;
+      vel.x = vel.x * w + (off * (by - 1) * 6 * k * (1 - k) * vel.z) / (b - a); pos.x = lane.x + off * w; pos.z += (vel.x / pace) * aside;
+    } else if (this.beside) { pos.x -= (vel.z / pace) * this.beside; pos.z += (vel.x / pace) * this.beside; }
     this.facing = Math.atan2(vel.x, vel.z); this.eyes(w, vel.z / pace);
   }
   /** the way they go; and now and then a look at the shops */
@@ -125,6 +131,12 @@ export class Walking implements Live {
     const aside = Math.max(0, Math.sin(w * 1.9 + this.beat) - 0.55) * 14;
     this.look!.x = this.pos.x + (this.pos.x > 0 ? aside : -aside) + this.vel.x * 4; this.look!.y = 1.15 + aside * 0.03; this.look!.z = this.pos.z + ahead * 7;
   }
+}
+
+/** everybody's own steps, and then out of his way. `most`: how far from the middle there is room (m) */
+export function stepping(people: readonly Live[], walkers: readonly Walking[], most: number): GorgePeople['step'] {
+  const room = new Room(most), walks = new Set<Live>(walkers);
+  return (dt, seconds, him) => { for (const w of walkers) w.step(dt, seconds); room.update(dt, him ?? null, people, (a) => !walks.has(a)); };
 }
 
 /** the small ones on the bridges: walking over, standing at the rail */
@@ -155,8 +167,15 @@ export async function gorgePeople(scene: THREE.Scene, camera: THREE.Camera, o: G
   // (a lens under the street is its mirror's)
   mirrored.value = 0;
   SKY.much.value = o.plain ? 0 : 1.5; SHOPS.much.value = o.plain ? 0 : 3; SHOPS.half.value = half; setWet(0.75);
+  const { people, walkers } = gorgeCrowd(rng, half, o.walkers);
+  await view.make();
+  if (o.boxes) view.fill(onBridges(o.boxes, rng));
+  const step = stepping(people, walkers, half - 1.4);
+  return { view, people, clear: [shade.material], step, frame(dt, seconds, him) { step(dt, seconds, him); view.draw(dt, seconds, camera.position, people, null); } };
+}
+/** who is in the street, and nothing to see of them yet. `all`: how many walk */
+export function gorgeCrowd(rng: Rng, half = HALF, all = 66): { people: Live[]; walkers: Walking[] } {
   const people: Live[] = PLACES.map((p, i) => new Standing(p, 300 + i * 17, HALF - half)), walkers: Walking[] = [];
-  const all = o.walkers ?? 66;
   lanes(half).forEach((lane, l) => {
     // spread along the lane, never closer than a few steps
     const n = Math.round(all * lane.share), long = length(lane), gap = long / n;
@@ -164,10 +183,5 @@ export async function gorgePeople(scene: THREE.Scene, camera: THREE.Camera, o: G
   });
   people.push(...walkers);
   for (const w of walkers) w.step(0, 0);
-  await view.make();
-  if (o.boxes) view.fill(onBridges(o.boxes, rng));
-  return {
-    view, people, clear: [shade.material],
-    frame(dt, seconds) { for (const w of walkers) w.step(dt, seconds); view.draw(dt, seconds, camera.position, people, null); },
-  };
+  return { people, walkers };
 }

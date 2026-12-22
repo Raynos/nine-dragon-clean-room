@@ -5,6 +5,7 @@ import { hash2 } from '../core/rng';
 import type { Dye, RGB } from '../town/clothes';
 import type { LookId } from '../town/looks';
 import { wanted, type Wanted } from './cut';
+import type { Plain } from './near';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 const COAT = [0x55545a, 0x645b50, 0x4d5d57, 0x6e5747, 0x49576d, 0x79644d, 0x66706a, 0x7f6956, 0x5b494d, 0x5d677a].map(hex);
@@ -108,12 +109,13 @@ export function sunRoster(n = 24): Wanted[] {
   return Array.from({ length: n }, (_, i) => {
     const look = NIGHT[i], o = wanted(i), child = look === 'child', cook = look === 'bun' || look === 'skewer', k = hash2(i, 41);
     const w: Wear = { coat: { hem: look === 'granny' ? 0.74 : child ? 0.82 : 0.8 + 0.04 * k, sleeve: k < 0.75 ? 0.62 + 0.3 * k : 1.5, belt: null, sash: null }, boots: { col: SHOE, top: 1.8, sole: 0.016 }, wraps: null, buttons: PEARL,
-      ...(cook && { apron: { col: WHITE, edge: PEARL } }), ...(look === 'granny' && { satchel: hex(0x8a6a42) }), hat: null, cap: null, band: null };
+      ...(look === 'granny' && { satchel: hex(0x8a6a42) }), hat: null, cap: null, band: null };
     const { wear, ...rest } = SHAPE[i] ?? {}, d = dress(o, w), hat = i % 6 === 3 ? SUN_HAT : null;
-    const out: Wanted = { ...d, pleats: 0.22, loose: child ? 0.7 : 0.75, params: { ...d.params, height: rest.height ?? d.params!.height, build: (rest.build ?? 0) * 0.7, ...(rest.muscle && { muscle: rest.muscle }) }, outfit: { ...d.outfit, hat, hood: null, scarf: null } };
-    if (i === 0) return { ...out, key: OLD_MAN, params: { ...out.params, age: 74, height: 1.66, build: -0.35 }, outfit: { ...out.outfit, satchel: null, hair: { ...out.outfit.hair, col: hex(0x74726c) }, coat: { ...out.outfit.coat, sleeve: 0.85, hem: 0.76 } } };
-    if (i === 1) return { ...out, key: COOK, params: { ...out.params, age: 46, height: 1.58, build: 0.45 }, outfit: { ...out.outfit, satchel: null, hat: null, apron: { col: WHITE, edge: PEARL }, hair: { ...out.outfit.hair, style: 'bun', cut: 'brushed' }, coat: { ...out.outfit.coat, sleeve: 0.7, hem: 0.8 } } };
-    if (i === 8) return { ...out, key: CARTER, params: { ...out.params, age: 38, height: 1.74, build: 0.2, muscle: 0.8 }, outfit: { ...out.outfit, satchel: null, buttons: null, coat: { ...out.outfit.coat, sleeve: 0.12, hem: 0.84 } } };
+    const lady = look === 'granny' || look === 'bun' || look === 'shop' && rest.hair !== undefined, plain: Plain = lady ? { cut: 'blouse', sleeve: 0.5 + 0.2 * k, hem: 0.17 + 0.05 * k, print: i % 3 ? 'flowers' : undefined } : child && i % 2 || look === 'porter' && i % 3 ? { cut: 'singlet', hem: 0.18 } : { cut: 'shirt', sleeve: k > 0.8 ? 1.8 : 0.56 + 0.14 * k, hem: 0.19 + 0.05 * k, print: i % 5 === 2 ? 'check' : child ? 'flowers' : undefined };
+    const out: Wanted = { ...d, plain, tied: cook, pleats: 0.22, loose: child ? 0.7 : 0.75, params: { ...d.params, height: rest.height ?? d.params!.height, build: (rest.build ?? 0) * 0.7, ...(rest.muscle && { muscle: rest.muscle }) }, outfit: { ...d.outfit, hat, hood: null, scarf: null, ...(lady && { boots: { ...d.outfit.boots, top: 1.95 } }) } };
+    if (i === 0) return { ...out, key: OLD_MAN, plain: { cut: 'open' }, params: { ...out.params, age: 74, height: 1.66, build: -0.35 }, outfit: { ...out.outfit, satchel: null, hair: { ...out.outfit.hair, col: hex(0x74726c) }, coat: { ...out.outfit.coat, sleeve: 0.85, hem: 0.76 } } };
+    if (i === 1) return { ...out, key: COOK, tied: true, plain: { cut: 'blouse', sleeve: 0.7, print: 'flowers' }, params: { ...out.params, age: 46, height: 1.58, build: 0.45 }, outfit: { ...out.outfit, satchel: null, hat: null, apron: null, hair: { ...out.outfit.hair, style: 'bun', cut: 'brushed' }, coat: { ...out.outfit.coat, sleeve: 0.7, hem: 0.8 } } };
+    if (i === 8) return { ...out, key: CARTER, plain: { cut: 'singlet', hem: 0.17 }, params: { ...out.params, age: 38, height: 1.74, build: 0.2, muscle: 0.8 }, outfit: { ...out.outfit, satchel: null, buttons: null, coat: { ...out.outfit.coat, sleeve: 0.12, hem: 0.84 } } };
     return out;
   });
 }

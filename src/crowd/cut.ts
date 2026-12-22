@@ -18,15 +18,15 @@ import type { Figure } from '../town/clips';
 import { LOOKS, type LookId, type LookSpec } from '../town/looks';
 import { ornaments, portrait } from '../town/portrait';
 import { tailor, type Order } from '../town/tailor';
+import { farFigure } from './figure';
 import { herOwn, openCoat } from './her';
-import { drawIn, looseTrousers, openShirt, overSeam } from './loose';
+import { drawIn, looseTrousers, overSeam } from './loose';
+import { plainClothes, tiedApron, type Plain } from './near';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
-export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** the shirt hangs open over a white vest */ vest?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
+export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
 /** how many triangles each may have: close by, past ten metres, and as a figure far off */
-export const MOST = { hers: 26_000, near: 12_000, far: 6_000, figure: 320 } as const;
-/** ... of which its head */
-const HEAD = 100;
+export const MOST = { hers: 26_000, near: 12_000, far: 6_000 } as const;
 /** one mesh. `idx` close by, `far` past ten metres. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
 export interface Cut { pos: Float32Array; nrm: Float32Array; uv: Float32Array; uv1: Float32Array; col: Float32Array; mat: Float32Array; bones: Uint16Array; weights: Float32Array; idx: Uint32Array; far: Uint32Array; dye: Float32Array }
 export interface Cast { key: string; body: Cut; face: ImageBitmap | null; figure: Figure | null; /** how closed its lids are at rest (hero/head.ts) */ lidClose: number; /** ms the worker took */ ms: number }
@@ -48,15 +48,20 @@ export function wanted(slot: number): Wanted {
 /** all of one person, in one geometry */
 function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   const B = makeBody(rig, resolveParams(o.params, o.seed), o.hers ? 0.72 : TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit };
-  for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
-  const legs = g.verts; wear.trousers(W); if (o.loose) looseTrousers(W, o.seed % 97, o.loose); if (!o.hers) drawIn(W, legs); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); if (!o.hers && !o.outfit.coat.sash) overSeam(W); if (o.hers) { openCoat(W); herOwn(W); } else wear.skirt(W);
-  if (o.vest) openShirt(W);
+  for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, o.plain ? (o.plain.cut === 'singlet' ? 0 : Math.min(1.8, (o.plain.sleeve ?? 0.66) - 0.14)) : Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
+  if (o.plain) {
+    plainClothes(W, o.seed % 97, o.plain); wear.boots(W); ornaments(W, o.look, o.variation);
+    if (o.outfit.hat) { const from = g.mark(); wear.hat(W); rightWay(g, from, B.q); }
+    if (o.tied) tiedApron(W, o.plain.hem);
+  } else {
+  const legs = g.verts; wear.trousers(W); if (o.loose) looseTrousers(W, o.seed % 97, o.loose); if (!o.hers) { drawIn(W, legs); under(g, legs, o.outfit.coat.hem * B.s + 0.1 * B.s); } wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); if (!o.hers && !o.outfit.coat.sash) overSeam(W); if (o.hers) { openCoat(W); herOwn(W); } else wear.skirt(W);
   if (o.outfit.hat) { const from = g.mark(); wear.hat(W); rightWay(g, from, B.q); }
   if (o.outfit.hood) wear.hood(W);
   if (o.outfit.scarf) wear.scarf(W);
   if (o.outfit.bracers) wear.bracers(W);
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
-  const s = hung(W, o.pleats ?? 1), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
+  }
+  const s = hung(W, o.pleats ?? 1, !!o.hers), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
   const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), dye: new Float32Array(0) };
   let v = 0, i = 0;
   const put = (p: { pos: ArrayLike<number>; nrm: ArrayLike<number>; uv: ArrayLike<number>; uv1?: ArrayLike<number>; col: ArrayLike<number>; mat: ArrayLike<number>; si: ArrayLike<number>; sw: ArrayLike<number>; idx: ArrayLike<number> }): void => {
@@ -70,13 +75,20 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   const dye: number[] = [];
   for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...d); }
   out.dye = new Float32Array(dye);
-  valleys(out, n[0], n[0] + n[1]);
+  valleys(out, n[0], n[0] + n[1], o.plain ? 0.3 : 0.62);
   return out;
 }
 
+/** Trousers end a hand's width above the coat's hem: what nobody can see there comes through the cloth at a step. (The points stay, their triangles go) */
+function under(g: Geo, from: number, top: number): void {
+  let n = 0;
+  for (let i = 0; i < g.idx.length; i += 3) { const t = [g.idx[i], g.idx[i + 1], g.idx[i + 2]]; if (t.every((v) => v >= from && g.pos[v * 3 + 1] > top)) continue; for (const v of t) g.idx[n++] = v; }
+  g.idx.length = n;
+}
+
 /** Shadow where cloth folds inward, and a little light on the ridges, painted into the colours: at ten metres a fold is seen by its shadow and
- * not by its slope. How deep a point lies is measured against the same shape smoothed out. The head (from `a` to `b`) has its own painted map */
-function valleys(c: Cut, a: number, b: number): void {
+ * not by its slope. How deep a point lies is measured against the same shape smoothed out. The head (from `a` to `b`) has its own painted map. `much`: how dark, thin cotton less than a coat */
+function valleys(c: Cut, a: number, b: number, much: number): void {
   const n = c.mat.length, one = new Int32Array(n), first = new Map<string, number>(), next: number[][] = [];
   // (points that lie on one another, along a seam, are one)
   for (let v = 0; v < n; v++) { const k = `${Math.round(c.pos[v * 3] * 2e3)} ${Math.round(c.pos[v * 3 + 1] * 2e3)} ${Math.round(c.pos[v * 3 + 2] * 2e3)}`; let i = first.get(k); if (i === undefined) { i = v; first.set(k, v); next[v] = []; } one[v] = i; }
@@ -89,7 +101,7 @@ function valleys(c: Cut, a: number, b: number): void {
     // (small creases after three rounds, the big folds after fourteen)
     if (round === 3 || round === 14) for (let v = 0; v < n; v++) if (one[v] === v) deep[v] += ((from[v * 3] - c.pos[v * 3]) * c.nrm[v * 3] + (from[v * 3 + 1] - c.pos[v * 3 + 1]) * c.nrm[v * 3 + 1] + (from[v * 3 + 2] - c.pos[v * 3 + 2]) * c.nrm[v * 3 + 2]) / (round === 3 ? 0.004 : 0.009);
   }
-  const shade = (v: number): number => { const d = deep[one[v]]; return d > 0 ? 1 - 0.62 * Math.min(1, d) : 1 + 0.1 * Math.min(1, -d); };
+  const shade = (v: number): number => { const d = deep[one[v]]; return d > 0 ? 1 - much * Math.min(1, d) : 1 + 0.1 * Math.min(1, -d); };
   for (let v = 0; v < n; v++) if ((v < a || v >= b) && c.mat[v] < 4) for (let k = 0; k < 3; k++) c.col[v * 4 + k] *= shade(v);
   for (let i = 0; i < c.dye.length; i += 4) { const s = shade(c.dye[i]); for (let k = 1; k < 4; k++) c.dye[i + k] *= s; }
 }
@@ -103,7 +115,7 @@ function rightWay(g: Geo, from: { v: number; i: number }, q: number): void {
 }
 
 /** the skirt as it hangs at rest, with the pleats the simulated one gets in its shader (hero/cloth.ts), riding on hips and thighs */
-function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number) {
+function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number, lined: boolean) {
   const n = cloth.mat.length, pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
   for (const { slot, patch } of sheets) {
     const p = sim.patches[patch], { cols, rows, rest, bone, ride } = p.spec, row0 = cloth.row0[slot];
@@ -129,7 +141,10 @@ function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number) {
       (ride ?? []).forEach((r, k) => { si[i * 4 + k + 1] = r.bone; sw[i * 4 + k + 1] = w[k] / sum; });
     }
   }
-  return { pos, nrm, uv: cloth.uv, col: cloth.col, mat: cloth.mat, si, sw, idx: cloth.idx };
+  // (no lining but hers and a scarf's: thinned out, it comes through the cloth in dark specks, and the cloth's own inside is as dark)
+  const idx: number[] = [], outer = (v: number): boolean => lined || cloth.mat[v] > 0.5 || cloth.aSlope[v * 3 + 2] > 0;
+  for (let i = 0; i < cloth.idx.length; i += 3) if (outer(cloth.idx[i]) && outer(cloth.idx[i + 1]) && outer(cloth.idx[i + 2])) idx.push(cloth.idx[i], cloth.idx[i + 1], cloth.idx[i + 2]);
+  return { pos, nrm, uv: cloth.uv, col: cloth.col, mat: cloth.mat, si, sw, idx };
 }
 const unit = (v: number[]): number[] => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 
@@ -153,12 +168,8 @@ export async function make(o: Wanted): Promise<Cast> {
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
   body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); body.far = thin(all, body.pos, how, MOST.far);
   if (figure) {
-    const { parts } = figure;
-    // (a head has a share of its own, or its hair is the first thing to go)
-    const how = [[parts.normal, 3, 0.5], [parts.aDye, 3, 0.25], [parts.color, 3, 0.25]] as const, tip = rig.restPos[rig.id.head].y, head: number[] = [], rest: number[] = [];
-    for (let t = 0; t < figure.index.length; t += 3) { const v = [...figure.index.subarray(t, t + 3)]; (v.every((i) => parts.position[i * 3 + 1] > tip - 0.02) ? head : rest).push(...v); }
-    const top = thin(Uint32Array.from(head), parts.position, how, HEAD);
-    figure.index = Uint32Array.from([...top, ...thin(Uint32Array.from(rest), parts.position, how, MOST.figure - top.length / 3)]); figure.tris = figure.index.length / 3;
+    // (how it moves stays the tailor's; its shape is cut for far off)
+    Object.assign(figure, farFigure(rig, o));
   }
   return { key: o.key, body, face: m.face, figure, lidClose: m.head.marks.lidClose ?? 0.8, ms: performance.now() - from };
 }
