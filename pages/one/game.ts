@@ -96,6 +96,7 @@ export class OneGame implements PlayedGame {
   show(name: string, how: string): boolean { const { states } = this.parts; return !!states && states.show(name, how) !== false; }
   wears(foe: Foe, body: Parameters<Game['wears']>[1]): void { this.worn.set(foe, body); }
 
+  /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
@@ -116,14 +117,14 @@ export class OneGame implements PlayedGame {
     if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over();
     p?.draw?.(dt, k);
-    const lens: Lens = p?.lens?.(dt) ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    const given = p?.lens?.(dt) ?? null; this.filmed = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     this.body.st.armed = this.armed; const own = p?.body?.(gone); if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
-    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !p?.lens && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
+    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
     this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   private bodies(world: number): void {

@@ -4,6 +4,7 @@ import { fightOne } from '../../src/duel/beat';
 import { bucket, leaves } from '../../src/one/cabin';
 import { dark, fong, marketOf } from '../../src/one/fong';
 import { car } from './car';
+import { film } from './film';
 import { HERE, market, readies, wreck } from './market';
 import { M1, type M1Beat } from '../../src/one/m1';
 import { gap, hatch, over } from '../../src/move/m1';
@@ -11,26 +12,26 @@ import * as roof from '../../src/foes/m1';
 import type { Hero } from '../../src/hero/hero';
 import type { Beat, Game, Mission, Playing } from './types';
 
-/** nothing happens, for so long */
-const waits = (secs: number, o: Partial<Playing> = {}): Beat => () => { let t = 0, left = false; return { hands: 'none', tick: (dt) => ((t += dt) >= secs || left ? 'done' : 'on'), skip() { left = true; }, stop() {}, ...o }; };
-const talk = (id: string): Beat => ({ game }) => game.talk(id);
 /** the films, if they are here. Until then each is a short black, so that nobody sees Zhen appear out of nothing */
 const films = import.meta.glob('../../src/film/one.ts')['../../src/film/one.ts'] as (() => Promise<Partial<Record<'c1' | 'c2' | 'c3', Beat>> & { people(): Promise<Map<string, { body: Hero }>> }>) | undefined;
-// (a film that fails is a film lost, and never the mission: it says so in the console, and he goes on behind a short black)
-const film = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => async (c) => {
-  const without = waits(secs, { black: true }), lost = (e: unknown): void => { console.warn(`the film ${id} is left out:`, e); };
-  try {
-    const p = await (await films?.())?.[id]?.(c); if (!p) return without(c); const tick = p.tick.bind(p);
-    return Object.assign(p, { tick(dt: number) { try { return tick(dt); } catch (e) { lost(e); return 'done' as const; } } });
-  } catch (e) { lost(e); return without(c); }
-};
+const plays = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => film(id, async (c) => { const f = (await films?.())?.[id]; if (!f) throw new Error('it is not made yet'); return f(c); }, secs);
 /** her body, one for the film before the duel, the duel and the film after it */
 const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) { game.light.edge?.on(zhen.body.group); game.zhen ??= zhen.body; } };
 const withHer = (beat: Beat): Beat => async (c) => { await zhenOf(c.game); return beat(c); };
+/** the talk before the duel: she stands there as she will in the duel, he on his mark, and the lens sees both, him near on the right and her on the left */
+const face: Beat = async (c) => {
+  const { game } = c, stands = await fightOne({ ...c, fresh: true }), says = game.talk('both-hands'), him = game.marks.duel.at, her = game.marks.zhen.at;
+  const eye = { x: him.x - 2.1, y: him.y + 1.62, z: him.z + 1.9 }, way = (to: typeof him): number => Math.atan2(eye.x - to.x, eye.z - to.z), look = { yaw: (way(him) + way(her)) / 2, pitch: -0.11 };
+  return {
+    hands: 'none', tick: (dt) => says.tick(dt), draw: (dt, between) => stands.draw?.(dt, between), stop() { says.stop(); stands.stop(); },
+    // (upright on a phone the two would stand outside the picture)
+    lens: () => ({ eye, look, fov: Math.max(40, Math.atan(0.4 / game.camera.aspect) * 360 / Math.PI) }),
+  };
+};
 const { five, ho, ten, three } = roof;
 const BEATS: Record<M1Beat, Beat> = {
-  c1: film('c1', 0.1), bucket, hatch: leaves(hatch), three, five, gap, over, ten, ho,
-  c2: film('c2', 1), 'both-hands': withHer(talk('both-hands')), fight: withHer(fightOne), c3: film('c3', 2), wreck, dark, fong,
+  c1: plays('c1', 0.1), bucket, hatch: leaves(hatch), three, five, gap, over, ten, ho,
+  c2: plays('c2', 1), 'both-hands': withHer(face), fight: withHer(fightOne), c3: plays('c3', 2), wreck, dark, fong,
 };
 /** m/s that the gorge goes by; and the last stretch, the city's own, from the film before the duel to the market (m). It comes in under the first cut of that film; whoever begins later has come so much of the way already */
 const PACE = 2.5, REAL = 380, COMES: Partial<Record<string, number>> = { c2: 0, 'both-hands': 35, fight: 70, c3: 280 };

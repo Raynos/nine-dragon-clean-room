@@ -24,7 +24,7 @@ export const market: BuildPlace = async () => {
 /** the fight's bodies, made before anybody sees the place */
 export const readies = async (game: Game): Promise<void> => { if (place && fight) await ((await fight()) as { readies?(game: Game): Promise<unknown> }).readies?.(game); };
 export const wreck: Beat = async (c) => {
-  if (!place) return { hands: 'none', black: 'One Hand goes on in the night market. That part is still being built.', tick: () => 'on', stop() {} };
+  if (!place) return { hands: 'none', stays: true, black: 'One Hand goes on in the night market. That part is still being built.', tick: () => 'on', stop() {} };
   if (!fight) { c.game.put('pillar'); return { hands: 'none', tick: () => 'done', stop() {} }; }
   return ((await fight()) as { wreck: Beat }).wreck(c);
 };

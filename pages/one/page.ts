@@ -52,7 +52,7 @@ async function boot(): Promise<void> {
     },
     level: 1, phone: coarse, audio, get line() { return words.line; }, cue(name: string) { said.push({ cue: name, beat: run.beat.id }); words.cue(name); },
     sound(id: string, at?: { x: number; y: number; z: number }) { said.push({ sound: id, beat: run.beat.id }); if (id.startsWith(`${mission.id}/`)) void voices?.say(id); else one.sound(id, at); }, // (a film's own words are said by whoever says the talks)
-    talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), stop() {} }; },
+    talk(name: string): Playing { let over = false; words.talk(name, () => { over = true; }); return { hands: 'none', tick: () => (over ? 'done' : 'on'), /* (a beat that ends before its words: they go with it) */ stop() { if (!over) words.close(); } }; },
   };
   const open = async (id: string): Promise<PlayedGame> => {
     const is = mission.places[id], g: PlayedGame = 'open' in is ? await is.open({ screen, input, told, drift }) : await OneGame.open(id, screen, await is.build(drift), drift, input, told, is.mark ?? 'start');
@@ -85,7 +85,7 @@ async function boot(): Promise<void> {
     if (e.type === 'lost') dark(true);
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
-    if (e.type === 'over') { if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); }
+    if (e.type === 'over') { playing = null; if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); game = g; dark(false); }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); }
     if (e.type === 'broken') { console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
   });
   addEventListener('keydown', (e) => { if (e.code === 'Escape' && !words.talking) run.skip(); });
@@ -105,11 +105,13 @@ async function boot(): Promise<void> {
   const frame = (dt: number): void => {
     const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
     for (let n = clock.advance(veiled ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) tick();
-    const now = game!, p = playing, film = !!p?.lens || run.phase !== 'on' && run.phase !== 'over', f = now.fight.fighter;
+    const now = game!, p = playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = run.phase !== 'on' && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     renderInfo(); now.draw(dt, clock.between, p); one.update(dt, { eye: now.camera.position, look: now.cam.look });
+    // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
+    const film = run.phase === 'on' ? now.filmed ?? !!p?.lens : run.phase !== 'over';
     // (a beat may be played behind the black, with a line on it)
-    const line = run.phase === 'on' && p?.black; if (!!line !== behind) { behind = !!line; dark(behind); document.body.classList.toggle('behind', behind); wait.textContent = typeof line === 'string' ? line : ''; }
+    const line = run.phase === 'on' && p?.black; if (!!line !== behind) { behind = !!line; dark(behind); document.body.classList.toggle('behind', behind && !!p?.stays); }
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
     words.tick(dt, { fight: now.fight.fighting, busy: film, passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, pr = run.phase === 'on' && !words.talking ? p?.prompt ?? null : null, u = (input.device === 'touch' || mission.id !== 'm1') && run.phase === 'on' ? p?.use?.() ?? null : null, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(run.phase === 'on' ? p : null, film || words.talking);
