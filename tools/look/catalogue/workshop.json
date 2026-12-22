@@ -1,0 +1,19 @@
+{ "page": 2048, "quality": 84, "props": [
+  {"name": "workbench", "pack": "ultra-longmen-bench-v3", "file": "models__long-men-service-bench-mid.glb", "triangles": [3600], "most": 384, "turn": [{"from": [130, 215], "to": 205, "sat": 0.35, "val": 0.8}]},
+  {"name": "pegboard", "pack": "ultra-jade-rail-pegboard-v2", "file": "models__jade-rail-mid.glb", "triangles": [4000], "wall": true, "most": 384, "turn": [{"from": [130, 215], "to": 20, "sat": 0.6, "val": 0.6}]},
+  {"name": "wrench-rack", "pack": "ultra-lionfish-works-wrench-rack-v2", "file": "models__workshop-service.wrench-peg-rack.mid.glb", "triangles": [2400], "most": 256, "turn": [{"from": [130, 215], "to": 200, "sat": 0.3, "val": 0.7}]},
+  {"name": "vise", "pack": "ultra-blue-heron-vise-v2", "file": "models__workshop-service.desk-vise-mid.glb", "triangles": [2000], "most": 256, "turn": [{"from": [200, 240], "to": 210, "sat": 0.45, "val": 0.7}]},
+  {"name": "chisel-rack", "pack": "ultra-plum-joinery-mortise-rack-v2", "file": "models__plum-joinery-mortise-rack.mid.glb", "triangles": [3000], "most": 256},
+  {"name": "apron", "pack": "ultra-indigo-swallow-work-apron-v2", "file": "models__workshop-service.work-apron.mid.glb", "triangles": [5200], "wall": true, "most": 256, "paints": [{"name": "brown", "turn": [{"from": [180, 240], "to": 24, "sat": 0.9, "val": 0.75}]}, {"name": "grey", "turn": [{"from": [180, 240], "to": 40, "sat": 0.25, "val": 0.8}]}]},
+  {"name": "boots", "pack": "copper-lane-38-camellia-plain-work-boots-v2", "file": "models__copperlane-mid.glb", "triangles": [2600], "most": 96, "paints": [{"name": "black", "turn": [{"from": [0, 40], "to": 20, "sat": 0.3, "val": 0.4}]}]},
+  {"name": "repair-stool", "pack": "ultra-plum-works-repair-stool-v2", "file": "models__plum-seat-mid.glb", "triangles": [1800], "most": 128, "turn": [{"from": [130, 215], "to": 205, "sat": 0.3, "val": 0.7}]},
+  {"name": "task-lamp", "pack": "ultra-amber-heron-task-lamp-v2", "file": "models__amber-heron-lamp-mid.glb", "triangles": [2200], "most": 128, "glow": "filam|glass", "paints": [{"name": "red", "turn": [{"from": [130, 215], "to": 6, "sat": 0.9, "val": 0.9}]}]},
+  {"name": "magnifier", "pack": "ultra-orchid-hour-magnifier-v2", "file": "models__orchid-hour-magnifier-mid.glb", "triangles": [1800], "most": 128, "drop": ["crown glass"], "turn": [{"from": [130, 215], "to": 20, "sat": 0.5, "val": 0.6}]},
+  {"name": "fuse-drawers", "pack": "ultra-silk-fuse-drawer-insert-v2", "file": "models__silk-fuse-mid.glb", "triangles": [2000], "most": 256, "turn": [{"from": [130, 215], "to": 210, "sat": 0.35, "val": 0.8}]},
+  {"name": "parts-cabinet", "pack": "ultra-blue-lantern-component-cabinet-v2", "file": "models__blue-lantern-cabinet-mid.glb", "triangles": [4000], "wall": true, "most": 512, "turn": [{"from": [130, 215], "to": 30, "sat": 0.35, "val": 0.7}]},
+  {"name": "parts-tray", "pack": "ultra-twin-koi-parts-tray-v2", "file": "models__twin-koi-parts-tray-mid.glb", "triangles": [1800], "most": 256, "turn": [{"from": [130, 215], "to": 4, "sat": 0.9, "val": 0.8}]},
+  {"name": "wire-spool", "pack": "ultra-cloud-coil-wire-spool-v2", "file": "models__cloud-coil-mid.glb", "triangles": [1800], "most": 128},
+  {"name": "receiver", "pack": "ultra-harbour-h57-finished-receiver", "file": "models__harbour-h57-mid.glb", "triangles": [2800], "most": 256, "drop": ["soda glass"], "glow": "tuning scale"},
+  {"name": "bench-fan", "pack": "ultra-pearl-cyclone-workshop-fan-v2", "file": "models__pearl-cyclone-fan-mid.glb", "triangles": [4200], "most": 128, "turn": [{"from": [130, 215], "to": 40, "sat": 0.3, "val": 0.9}]},
+  {"name": "wall-ladder", "pack": "ultra-cloud-stair-inspection-ladder-v2", "file": "runtime__cloud-stair-l08-mid.glb", "triangles": [3000], "wall": true, "most": 128, "turn": [{"from": [130, 215], "to": 24, "sat": 0.6, "val": 0.6}]}
+] }
