@@ -2,9 +2,10 @@
 // player wins least on hard.
 import { describe, expect, it } from 'vitest';
 import { foeHit, heroHp } from '../../src/combat/balance';
-import { EASE, eased, fullFor, LEAST, MOST, type EaseId } from '../../src/combat/ease';
+import { EASE, eased, fullFor, LEAST, MOST, outranks, type EaseId } from '../../src/combat/ease';
 import { KINDS, type KindId } from '../../src/foes/data';
-import { OWN } from '../../src/foes/kinds';
+import { OWN, send } from '../../src/foes/kinds';
+import { Crowd } from '../../src/foes/plain/crowd';
 import { open, play } from '../../src/kit/bout';
 import { bouts } from '../../src/kit/bouts/ease';
 import { M } from '../../src/metrics';
@@ -85,14 +86,31 @@ describe('every kind of foe', () => {
 describe('what a blow takes', () => {
   /** every blow anybody has, by how much of a plain one it is */
   const muls = [...Object.values(KINDS), ...Object.values(OWN)].flatMap((k) => k.attacks.map((a) => a.mul));
-  it('no two kill him from full health, at any level, on any of the three', () => {
+  it('no two kill him from full health, of a foe of his own level or up to two above, on any of the three', () => {
     let made = 0;
-    for (const id of IDS) for (let level = 1; level <= 20; level++) for (const mul of muls) {
-      const full = heroHp(level), hit = foeHit(level, level, mul);
+    for (const id of IDS) for (let level = 1; level <= 20; level++) for (const above of [0, 1, 2]) for (const mul of muls) {
+      const full = heroHp(level), hit = foeHit(level + above, level, mul);
       made = Math.max(made, (2 * hit * EASE[id].hurts) / full);
-      expect(2 * eased(EASE[id], hit, fullFor(full, level, level)), `${id}, level ${level}, ${mul}`).toBeLessThan(full);
+      expect(2 * eased(EASE[id], hit, fullFor(full, level + above, level)), `${id}, level ${level}, ${above} above, ${mul}`).toBeLessThan(full);
     }
     expect(made).toBeGreaterThan(1); // (as they were made, two of the hardest did)
+  });
+  it('and the cap has to hold from the first level above him on, not only among equals', () => {
+    // (the broken one: the cap grew with anybody who outranked him at all, so two slams of a foe one level above killed)
+    const full = heroHp(6), slam = foeHit(7, 6, Math.max(...muls));
+    expect(2 * eased(EASE.normal, slam, Math.max(full, heroHp(7)))).toBeGreaterThanOrEqual(full);
+    expect(2 * eased(EASE.normal, slam, fullFor(full, 7, 6))).toBeLessThan(full);
+    expect([fullFor(full, 8, 6), fullFor(full, 9, 6) > full]).toEqual([full, true]);
+  });
+  it('whoever may kill him in two wears the mark for it, and nobody else', async () => {
+    for (let hero = 1; hero <= 17; hero++) for (let foe = 1; foe <= 20; foe++) expect(outranks(foe, hero), `${foe} on ${hero}`).toBe(foe - hero >= 3);
+    const pieces = async (level: number): Promise<number> => {
+      const y = await yard({ level: 4, seed: 3 }), f = send(y.fight, 'baton', level, { x: 0, y: 50, z: -7 }), crowd = new Crowd(y.fight);
+      expect(f.awake).toBe(false); // (seen before he has seen anybody)
+      crowd.draw(M.tick, y.hero.pos, { x: 0, y: 52, z: 6 }); return crowd.light.pieces;
+    };
+    const [same, two, three] = [await pieces(4), await pieces(6), await pieces(7)];
+    expect([two - same, three - same]).toEqual([0, 8]);
   });
   it('but whoever outranks him by far hits as hard on normal as they were made to', () => {
     // (the broken one: held to a share of his own health, a level 6 took no more of a level 1 than a hard blow of his equals)

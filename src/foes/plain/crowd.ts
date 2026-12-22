@@ -3,6 +3,7 @@
 // and the player were 270 pieces, 0.2 ms of the processor (1.3 at worst) and 18 draws with the ground, the shadows and the
 // warnings in it, taken while others worked. `foes.cost()` on the page says it again.
 import * as THREE from 'three/webgpu';
+import { outranks } from '../../combat/ease';
 import type { Fight } from '../../combat/fight';
 import { HURT } from '../../combat/hurt';
 import type { Vec } from '../../core/hook';
@@ -64,7 +65,7 @@ export class Crowd {
     cloth.flash = this.hurt < 0.08 ? 0.25 : 0;
     this.hero.draw(d, dt, cloth);
     // ---- the others
-    for (const f of fight.foes) this.foe(f, dt, eye, bars);
+    for (const f of fight.foes) { this.foe(f, dt, eye, bars); if (bars && f.alive && !f.yielded && f.st !== 'fallen' && outranks(f.level, fighter.level)) this.above(f, eye); }
     for (const f of this.bodies.keys()) if (!fight.foes.includes(f)) { this.bodies.delete(f); this.struck.delete(f); }
     for (const l of this.field.lamps) { this.line({ x: l.at.x, y: l.at.y - 3.6, z: l.at.z }, l.at, 0.09, 0x3a3f45, cloth); this.ball(l.at, 0.34, l.lit ? 0xffe2b0 : 0x1a1c20, l.lit ? light : cloth); }
     for (const x of fight.shots.live) {
@@ -73,6 +74,17 @@ export class Crowd {
     }
     cloth.flash = 0;
     cloth.end(); light.end();
+  }
+
+  /** Two red arrowheads, one on the other, over whoever outranks him so far that two blows can kill. They are there from the
+   *  first sight of him, not once he has noticed. Dark round the edge, and a shape of their own: colour does not tell it alone */
+  private above(f: Foe, eye: Vec): void {
+    const dx = eye.x - f.pos.x, dz = eye.z - f.pos.z, yaw = Math.atan2(dx, dz), w = clamp(Math.hypot(dx, eye.y - f.pos.y, dz) * 0.014, 0.13, 0.5), c = Math.cos(yaw), n = Math.sin(yaw), y = f.pos.y + f.kind.height + 0.42 + w * 0.6;
+    const at = (x: number, up: number, out: number): Vec => ({ x: f.pos.x + c * x + n * out, y: y + up, z: f.pos.z - n * x + c * out });
+    for (const up of [0, w * 0.75]) for (const side of [-1, 1]) {
+      this.line(at(side * w * 1.12, up - w * 0.1, 0), at(-side * w * 0.12, up + w * 0.82, 0), w * 0.52, 0x14080a);
+      this.line(at(side * w, up, w * 0.3), at(0, up + w * 0.7, w * 0.3), w * 0.26, 0xff3a1e);
+    }
   }
 
   private foe(f: Foe, dt: number, eye: Vec, bars: boolean): void {

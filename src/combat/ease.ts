@@ -29,13 +29,15 @@ export const EASE: Readonly<Record<EaseId, Ease>> = {
   normal: { id: 'normal', hurts: 1, warns: 1, parry: RULES.parry, pace: (level) => level, unseen: 'waits', lets: 0, saves: false },
   hard: { id: 'hard', hurts: 1.35, warns: 0.85, parry: 0.18, pace: (level) => Math.max(level, 6), unseen: 'strikes', lets: 0, saves: false },
 };
-/** one blow of a foe of his own level never takes more than this share of his full health, on easy, normal or hard: no two kill him from full */
+/** one blow of a foe of his own level, or up to two above it, never takes more than this share of his full health, on easy, normal or hard: no two kill him from full */
 export const MOST = 0.49;
 /** the shortest warning there is, on any level (s) */
 export const LEAST = 0.5;
-/** The health that share is of. A foe who outranks him may take more, by as much as it outranks him: that is what keeps a
- *  beginner out of a hard district, and it is no matter of ease */
-export const fullFor = (maxHp: number, foe: number, hero: number): number => (foe > hero ? Math.max(maxHp, heroHp(foe) * overLevelHits(foe, hero)) : maxHp);
+/** three levels above him or more: such a one may kill him in two blows, and wears the mark that says so (foes/plain/crowd.ts) */
+export const outranks = (foe: number, hero: number): boolean => overLevelHits(foe, hero) > 1;
+/** The health that share is of. Whoever outranks him may take more, by as much as he does: that is what keeps a beginner out
+ *  of a hard district, and it is no matter of ease. One or two levels above are ordinary play, and get no more */
+export const fullFor = (maxHp: number, foe: number, hero: number): number => (outranks(foe, hero) ?Math.max(maxHp, heroHp(foe) * overLevelHits(foe, hero)) : maxHp);
 /** what a blow takes, of what it was made to take */
 export const eased = (e: Ease, amount: number, full: number): number => Math.max(1, Math.min(Math.round(amount * e.hurts), Math.floor(full * MOST)));
 /** how long it is shown first */
