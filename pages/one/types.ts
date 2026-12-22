@@ -103,7 +103,7 @@ export interface Mission {
   scenes?: Readonly<Record<string, string | null>>; streets?: Readonly<Record<string, string | null>>; parts?: Readonly<Record<string, Part>>;
   /** how far the evening is, 0 the last sun and 1 night, by beat. Only a place with the car's light has one */ dusk?: Readonly<Record<string, number>>;
   /** once for each place, before anybody sees it */ opened?(game: Game): Promise<void>;
-  /** before a beat is started */ before?(beat: string, fresh: boolean, drift: Drift): void;
+  /** before a beat is started. What it gives back is waited for behind the loading picture, if there is one: bodies for a fight that he comes into straight away */ before?(beat: string, fresh: boolean, drift: Drift): Promise<void> | undefined | void;
   /** what is said in the street when all is over, and where he stands if the page is opened after that */ after?: string; ends?: string;
   /** by beat: the scene whose `retry` line is said each time it begins again */ retry?: Readonly<Record<string, string>>;
   /** the beats in which he has his sword in his hand; in all others it is on his back. Left out: as the beats say */ armed?: readonly string[];

@@ -72,7 +72,7 @@ async function boot(): Promise<void> {
   // (what the fights bring him, and the board the screen reads it from)
   const haul = new Haul(visit, visit.quests.book.get(mission.id)!, () => keeper.soon()), lit = new WeakSet<PlayedGame>();
   /** the frames over the picture: health, round map, slots, numbers (src/mmo). One board for all: what he is paid and finds is told on it too */
-  const round = mmoPage({ input, visit, mission: mission.id, goal: goal.root, menu: () => pause.stop() }), { mmo } = round, tells = board(haul, mmo);
+  const round = mmoPage({ input, visit, mission: mission.id, goal: goal.root, menu: () => pause.stop(), still: (on) => pause.aside(on) }), { mmo } = round, tells = board(haul, mmo);
   /** he is in this place now: its fights pay, and what falls lies there */
   const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null;
@@ -92,9 +92,10 @@ async function boot(): Promise<void> {
     for (const [k, v] of Object.entries({ ...told.story, says: told.says, moves: null, aboard: null, ways: null })) if (!(k in g)) Object.assign(g, { [k]: v });
     g.fight.ease = EASE[visit.ease]; fights.push(g.fight); step(`place ${id}`); await mission.opened?.(g as Game); step(`people ${id}`); return g;
   };
+  /** what this beat needs ready before he sees anything of it: the cover stays on so long */ let warm: Promise<void> | null = null;
   // (what a beat brings for the picture and the hands, the page reads from it: the runner knows only its tick)
   const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: Omit<Cue, 'game'>) => {
-    const g = c.place as PlayedGame; if (c.fresh) g.clean(); mission.before?.(b.id, c.fresh, drift);
+    const g = c.place as PlayedGame; if (c.fresh) g.clean(); /* (not waited for here: they are drawn once to be ready, and nothing is drawn before the beat is there) */ warm = mission.before?.(b.id, c.fresh, drift) ?? null;
     if (mission.armed) g.armed = mission.armed.includes(b.id);
     const p = await mission.starts[b.id]({ ...c, game: g as Game }); game = g; playing = p; pays(g); const tick = p.tick.bind(p), left = alone(!!g.deck);
     return Object.assign(p, { tick: (dt: number) => verdict(tick(dt), p, g as PlayedGame & { filmed: boolean }, () => left(dt, g.hero.pos, g.fight.foes)) });
@@ -111,7 +112,7 @@ async function boot(): Promise<void> {
   const events: { type: string; id?: string; t: number }[] = []; let time = 0, offer = 0, dusk = 0, seen: string | null = null, veiled = false, behind = false, onBlack = '';
   /** black, and nothing goes on, until a place's first pictures are whole: its shaders are made beside the drawing, and what is not ready is missing from the picture */
   const cover = (): void => {
-    veiled = true; dark(true); const whole = async (): Promise<void> => { await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
+    veiled = true; dark(true); const ahead = warm; warm = null; const whole = async (): Promise<void> => { await ahead; await screen.shaders.all(() => screen.pictures); (game as OneGame | null)?.view?.anew(); const n = screen.pictures; while (screen.pictures < n + 3) await new Promise((r) => setTimeout(r, 8)); };
     void Promise.race([whole(), new Promise((r) => setTimeout(r, 15000))]).then(() => {
       veiled = false; /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       // (straight from the still into the picture, with no black in between)
