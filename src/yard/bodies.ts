@@ -2,6 +2,7 @@
 // the city's in them. A body reads the fight and keeps nothing the fight does not know.
 import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
+import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { FOES } from '../foes/data';
 import { tellProgress, type Foe } from '../foes/foe';
@@ -22,10 +23,13 @@ export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut
 const OLD: Readonly<Record<string, HeroActionName>> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };
 const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2));
 
+/** how far his body goes with a blow, by what it does to him (combat/hurt.ts) */
+const TAKES: Readonly<Record<Reaction, number>> = { flinch: 0.4, stagger: 0.85, down: 1 };
+
 export class HeroBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
-  private hurt = Infinity; private from = 0; private wards = 0; private lain = 0;
+  private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
   /** the outer half of the blade in the world, while it cuts; else null */
   edge(): [Vector3, Vector3] | null {
@@ -37,15 +41,22 @@ export class HeroBody {
   }
   constructor(private readonly fight: Fight, tier: Tier = 'hero') {
     this.body = create({}, 1, tier, { outfit: COURIER_OUTFIT });
-    fight.on((e) => { if (e.type === 'hurt') { const p = e.tell.foe.pos, me = fight.hero.pos; this.hurt = 0; this.from = Math.atan2(p.x - me.x, p.z - me.z); } });
+    fight.on((e) => {
+      if (e.type !== 'hurt' && e.type !== 'scathed') return;
+      const me = fight.hero.pos, p = e.type === 'hurt' ? e.tell.foe.pos : { x: me.x - e.dx, z: me.z - e.dz }, far = Math.hypot(p.x - me.x, p.z - me.z);
+      // (what hurts him from right under his feet comes from in front)
+      this.hurt = 0; this.power = TAKES[e.how]; this.from = far > 0.05 ? Math.atan2(p.x - me.x, p.z - me.z) : fight.hero.facing;
+    });
   }
   draw(dt: number, feet: Vec): void {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
     st.facing = h.facing; st.vel = h.vel; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
-    st.mode = fighter.down ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : null;
-    st.travelling = !fighter.down && h.st === 'move';
+    // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends
+    const floored = fighter.down ? null : fighter.floored;
+    st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;
+    st.travelling = !fighter.down && !floored && h.st === 'move';
     st.action = null; st.clip = null;
     if (a?.kill) { const name = finisherOf(a.kill.id).hero; st.action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a) {
@@ -54,7 +65,7 @@ export class HeroBody {
     }
     else if (fighter.parrying > 0) st.action = { name: 'parry', t: Math.min(0.28, this.wards) };
     else if (h.zip && h.zip.t < M.grappleWindup) st.action = { name: 'hookFire', t: h.zip.t };
-    st.blow = this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: 0.75 } : null;
+    st.blow = this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: this.power } : null;
     this.body.update(dt, st);
   }
 }
