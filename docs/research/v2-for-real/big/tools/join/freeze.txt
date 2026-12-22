@@ -1,0 +1,13 @@
+# The part of the city for levels 1 to 6: it is finished and frozen before the rest. One line, one group: name|names of teststand.py, as in upper/groups.txt. A name takes in all that begins with it and a dot; a star takes in everything that begins so.
+# Everything together:  python shake.py FREEZE=$(grep -v '^#' ../join/freeze.txt | cut -d'|' -f2 | paste -sd, -)
+# New Tower and its foot on the Drum belong to it, because 3,300 MN of it stand on the Drum. The Carp belongs to it as long as it is joined to the Kitchen Line.
+start|prow,square,zero,storm*,ridge,fooktak,cable foot,spur bridge*,dam
+tower|lantern
+railway|station,terminus,rail,line
+kitchen|d.kit*,d.line*,d.tem0
+redblock|d.block,d.nextlow,d.nexttall
+redwalls|d.red*,d.terrace,d.shut*,rise.Ebowl*
+drum|drum,d.sump,d.duck*,road SE,road E,land.road SE,land.road E
+newtower|u.new*,u.floor40*
+hum|d.humm*,d.humu*,d.switch
+carp|u.carp*
