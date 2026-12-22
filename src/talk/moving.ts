@@ -57,7 +57,7 @@ export class Moving {
   private on: Ready | null = null;
   private t = 0; private long = 0; private pause = 0;
   private calm = Infinity; private free = Infinity;
-  private away = false; private fighting = false;
+  private away = false; private fighting = false; private fresh = true;
 
   /** `heard`: the lines he has heard already, by id, from `said`, when the place is built again after a fall or a visit */
   constructor(quest: string, private readonly scene: Scene, private readonly known: Known = NOTHING, private readonly tell: MovingTell = {}, heard: Iterable<string> = []) {
@@ -82,6 +82,9 @@ export class Moving {
 
   tick(dt: number, a: Around): void {
     this.fighting = a.fight;
+    // (cued in the very moment the scene began, before anybody had said that there is a fight: it is about the fight all the same)
+    if (this.fresh && a.fight) for (const r of this.queue) if (r.line.cue) r.now = true;
+    this.fresh = false;
     this.calm = a.fight ? 0 : this.calm + dt;
     this.free = a.busy ? 0 : this.free + dt;
     if (this.on) {

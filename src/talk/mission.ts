@@ -24,23 +24,27 @@ export const PASSER = 7, GAP = 5, ANSWER = 0.5;
 /** What people say as he goes by, in order. No DOM */
 export class Street {
   now: Outside | null = null;
+  /** the last one was broken off */
+  cut = false;
   private readonly todo: Outside[];
-  private t = 0; private wait = 1.5; private calm = CALM;
+  private t = 0; private long = 0; private wait = 1.5; private calm = CALM;
   constructor(scene: Scene, heard: ReadonlySet<string> = new Set()) { this.todo = scene.lines.filter(isSaid).filter((l) => l.how === 'street' && !heard.has(l.id)); }
   get left(): number { return this.todo.length; }
+  /** how long the voice takes (s) */
+  lasts(secs: number): void { this.long = Math.max(this.long, secs + 0.25); }
   /** `near`: how far the nearest of them is (m), null for nobody; `still`: nothing else is being said */
   tick(dt: number, near: number | null, still: boolean, fight = false): void {
     this.calm = fight ? 0 : this.calm + dt;
     if (this.now) {
       // (broken off by a fight or a talk, it is said again from the start)
-      if (!still || fight) { this.todo.unshift(this.now); this.now = null; this.wait = GAP; return; }
-      if ((this.t += dt) < readFor(this.now.text)) return;
-      this.wait = this.now.text.endsWith('?') && !this.now.han ? ANSWER : GAP; this.now = null;
+      if (!still || fight) { this.todo.unshift(this.now); this.now = null; this.cut = true; this.wait = GAP; return; }
+      if ((this.t += dt) < this.long) return;
+      this.wait = this.now.text.endsWith('?') && !this.now.han ? ANSWER : GAP; this.now = null; this.cut = false;
       return;
     }
     this.wait -= dt;
     if (this.wait > 0 || !still || this.calm < CALM || near === null || near > PASSER) return;
-    this.now = this.todo.shift() ?? null; this.t = 0;
+    this.now = this.todo.shift() ?? null; this.t = 0; this.long = this.now ? readFor(this.now.text) : 0;
   }
 }
 
@@ -69,6 +73,8 @@ export class Words {
   }
   /** a talk box is up: nothing else may move him or hurt him */
   get talking(): boolean { return !!this.box; }
+  /** the line of the open talk that is on the screen, by its id: things in the place may hang on it. A talk that is skipped goes past them all, so `over` has to put everything right as well */
+  get line(): string | null { return this.box?.talk.line?.id ?? null; }
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
@@ -90,6 +96,8 @@ export class Words {
   cue(name: string): void { this.on?.captions.cue(name); }
   street(id: string | null): void {
     if (this.people?.id === id) return;
+    if (this.shown && !this.talking) this.o.voices?.stop();
+    if (id) this.o.voices?.warm(this.scene(id).lines.flatMap((l) => ('who' in l ? [`${this.quest}/${id}.${l.id}`] : [])));
     this.people = id === null ? null : { id, street: new Street(this.scene(id), this.had.get(id)) };
   }
   tick(dt: number, now: Now): void {
@@ -101,7 +109,9 @@ export class Words {
     if (line === this.shown) return;
     this.shown = line;
     this.passer.classList.toggle('on', !!line);
-    if (!line) return;
+    // (cut off: his voice goes with his words, unless somebody else is speaking by now)
+    if (!line) { if (this.people?.street.cut && !this.talking && !this.on?.captions.talk.caption) this.o.voices?.stop(); return; }
+    void this.o.voices?.say(`${this.quest}/${this.people!.id}.${line.id}`).then((secs) => { if (secs && this.shown === line) this.people?.street.lasts(secs); });
     this.mark(this.people!.id, line.id);
     const han = document.createElement('span'), p = document.createElement('p');
     han.lang = 'zh-Hant'; han.className = 'caption-han'; han.textContent = line.han ?? ''; p.textContent = line.text;

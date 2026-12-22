@@ -9,19 +9,29 @@ const bare = (s: string): string => s.replace(/\.$/, '');
 
 export class GoalLine {
   readonly root = document.createElement('div');
-  private was = ''; private line = ''; private left = 0;
+  private was = ''; private readonly lit = new Lit();
   constructor(private readonly quests: Pick<Quests, 'says'>, home: HTMLElement = document.body) { this.root.className = 'goals'; this.root.setAttribute('role', 'status'); home.append(this.root); }
   /** what stands there after a skip. Where it is the goal itself, the goal lights up instead of standing there twice */
-  flash(text: string): void { this.line = bare(text); this.left = STAYS; }
+  flash(text: string): void { this.lit.set(text); }
   /** once a frame; `hidden`: a talk, a scene or a menu has the screen */
   draw(dt: number, hidden = false): void {
-    if (!hidden) this.left -= dt;
-    if (this.left <= 0) this.line = '';
-    const { standing, now } = this.quests.says(), rows = lines(standing, now, this.line), is = `${hidden}|${JSON.stringify(rows)}`;
+    const { standing, now } = this.quests.says(), rows = lines(standing, now, this.lit.tick(hidden ? 0 : dt, standing, now)), is = `${hidden}|${JSON.stringify(rows)}`;
     if (is === this.was) return;
     this.was = is;
     this.root.hidden = hidden || !rows.length;
     this.root.replaceChildren(...rows.map(({ text, how }) => Object.assign(document.createElement('p'), { textContent: text, className: how })));
+  }
+}
+/** The line of a skipped talk, for as long as it stands. Where it was a goal, it goes when that goal goes */
+export class Lit {
+  private line = ''; private left = 0; private goal = false;
+  set(text: string): void { this.line = bare(text); this.left = STAYS; this.goal = false; }
+  tick(dt: number, standing: readonly string[], now: string | null): string {
+    const is = [...standing, now ?? ''].some((g) => bare(g) === this.line);
+    this.left -= dt;
+    if (this.left <= 0 || (this.goal && !is)) this.line = '';
+    this.goal ||= is;
+    return this.line;
   }
 }
 export type Row = { text: string; how: 'stands' | 'now' | 'lit' };

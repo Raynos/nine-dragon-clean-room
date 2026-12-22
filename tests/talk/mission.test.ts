@@ -5,7 +5,7 @@ import type { LinesData, Scene } from '../../src/talk/lines';
 import { GAP, Street } from '../../src/talk/mission';
 import { Moving } from '../../src/talk/moving';
 import { NOTHING } from '../../src/talk/talk';
-import { lines } from '../../src/zone/goal-line';
+import { lines, Lit, STAYS } from '../../src/zone/goal-line';
 import type { Quest } from '../../src/zone/quest';
 
 const read = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
@@ -23,6 +23,10 @@ describe('what is said in mission 1, when', () => {
     m.cue('third-clean-block'); expect(hear(m, 3, true)).toEqual(['All right.']);
     m.cue('left-side'); expect(hear(m, 6, true)).toEqual(['You always went left.', 'You always let me.']);
   });
+  it('a line cued in the moment its scene begins is said in the fight, not after it', () => {
+    const m = new Moving('m1', scene('fight'), NOTHING); m.cue('left-side');
+    expect(hear(m, 6, true)).toEqual(['You always went left.', 'You always let me.']);
+  });
   it('on the roof: the first shout by itself, the second when somebody hangs on his line, both with their Chinese', () => {
     const m = new Moving('m1', scene('roof'), NOTHING);
     m.tick(DT, { fight: true }); expect(m.caption?.said).toMatchObject({ han: '先扣好！', text: 'Clip on first!' }); expect(m.caption?.how).toBe('shout');
@@ -37,7 +41,8 @@ describe('what is said in mission 1, when', () => {
   });
   it('a passer-by who is cut off by a fight says it again', () => {
     const s = new Street(scene('street-after')); for (let i = 0; i < 200 && !s.now; i++) s.tick(DT, 3, true);
-    const id = s.now!.id; s.tick(DT, 3, true, true); expect(s.now).toBeNull(); for (let i = 0; i < 900 && !s.now; i++) s.tick(DT, 3, true); expect(s.now!.id).toBe(id);
+    const id = s.now!.id; s.lasts(6); let up = 0; const t = new Street(scene('street-after')); for (let i = 0; i < 900 && !up; i++) { t.tick(DT, 3, true); if (t.now) { t.lasts(6); while (t.now) { t.tick(DT, 3, true); up += DT; } } }
+    expect(up).toBeGreaterThan(6); s.tick(DT, 3, true, true); expect(s.cut).toBe(true); expect(s.now).toBeNull(); for (let i = 0; i < 900 && !s.now; i++) s.tick(DT, 3, true); expect(s.now!.id).toBe(id);
   });
 });
 describe('the goals of mission 1', () => {
@@ -51,6 +56,11 @@ describe('the goals of mission 1', () => {
     expect(lines(['Make her use both hands'], 'Stay on your feet', '').map((r) => r.how)).toEqual(['stands', 'now']);
     expect(lines(['Make her use both hands'], null, 'You owe Mrs Fong eleven stalls and a tank.').map((r) => r.text)).toEqual(['Make her use both hands', 'You owe Mrs Fong eleven stalls and a tank']);
     expect(lines([], null, '')).toEqual([]);
+  });
+  it('and a skipped talk leaves nothing behind when its goal is over', () => {
+    const l = new Lit(), goal = 'Get up to the roof. Zhen will come'; l.set(`${goal}.`);
+    expect(l.tick(1, [], goal)).toBe(goal); expect(l.tick(DT, [], null)).toBe('');
+    l.set('You owe Mrs Fong eleven stalls and a tank.'); expect(l.tick(STAYS - 1, [], null)).toContain('eleven stalls'); expect(l.tick(2, [], null)).toBe('');
   });
 });
 it('a button is shown after six seconds, not before, and never twice', () => {
