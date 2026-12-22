@@ -1,8 +1,12 @@
 // The camps of a street in a fight, held to the city's save: who is down stays down when the page closes, those who still
 // stand keep their wounds, and an empty camp stays empty as long as the city says. Nothing of it knows which camp it is.
+import type { FightEvent } from '../combat/events';
 import type { Fight } from '../combat/fight';
 import type { Den } from '../foes/dens';
 import { CAMP_BACK, type Visit } from './visit';
+
+/** His doing: he felled him, or had struck him before. Who slips through the floor somewhere by himself is gone, and nobody has beaten him */
+export const his = (e: Extract<FightEvent, { type: 'kill' }>): boolean => e.credited || e.foe.hurtAt > -Infinity;
 
 const after = (d: Den): number => d.respawn ?? CAMP_BACK;
 /** what a den needs to fill again when the city says so, and to stay half beaten until then */
@@ -27,7 +31,7 @@ export function holdCamps(fight: Fight, visit: Visit, dens: readonly Den[], soon
   };
   visit.before.push(writes);
   fight.on((e) => {
-    if (over || e.type !== 'kill') return;
+    if (over || e.type !== 'kill' || !his(e)) return;
     const d = mine.get(e.foe.den);
     if (!d || e.foe.place < 0) return;
     city.thin(d.id, e.foe.place, after(d));

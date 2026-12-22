@@ -12,6 +12,7 @@ import { better, canDiscard, drop, type Gear, type Item, reward, salvage, type S
 import { foePay, MAX_LEVEL, toNext } from './pay';
 import beatPart from './parts/beat';
 import type { Quest } from './quest';
+import { his } from './street-camps';
 import type { Visit } from './visit';
 
 /** what lies on the floor until he comes by */
@@ -84,7 +85,7 @@ export class Haul {
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
     if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight);
-    fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
+    fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (this.free ? his(e) : e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
   }
   /** what else changes him while it lasts: a meal. Whoever adds one calls refits() when it begins and when it is over */
   readonly adds: ((worn: ReturnType<typeof wornOf>) => ReturnType<typeof wornOf>)[] = [];

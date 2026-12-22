@@ -15,7 +15,7 @@ import type { People } from './people';
 import type { Finds } from './finds';
 import type { Haul } from './haul';
 import jobsPart from './parts/jobs';
-import { camp, holdCamps } from './street-camps';
+import { camp, his, holdCamps } from './street-camps';
 import type { TroubleAt } from './open/trouble';
 import type { WayOut } from './open/ways';
 import type { RaceAt } from '../life/race-posts';
@@ -60,10 +60,10 @@ const EASY = { none: 3, one: 4 } as const;
 
 export class Grounds {
   private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false; private over = false; private readonly lets: () => void;
-  constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
+  constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'area' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
     haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
     this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds();
-    fight.on((e) => { if (this.over) return; if (e.type === 'kill') { if (e.credited) this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
+    fight.on((e) => { if (this.over) return; if (e.type === 'kill' && his(e)) { this.beats(e.foe); this.fell(e.foe); } if (e.type === 'hero_down') this.felled = e.tell?.foe.den ?? fight.foes.find((f) => f.awake && f.alive)?.den ?? null; });
   }
   /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
   end(): void { if (this.over) return; this.over = true; this.lets(); for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
@@ -140,7 +140,7 @@ export class Grounds {
     return [{ ...base, lines: [line, { text: this.about(to) }], ...(to.back > 0 ? {} : { at: this.where(to.c) }) }];
   }
   tick(dt: number): void {
-    const { ground, fight, visit, mmo } = this, { fighter } = fight; this.calm = fight.fighting ? 0 : this.calm + dt; if (this.haul.level <= REST.level && fighter.alive && this.calm > 0 && this.calm < RULES.restAfter) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
+    const { ground, fight, visit, mmo } = this, { fighter } = fight; this.calm = fight.fighting ? 0 : this.calm + dt; if (this.haul.level <= REST.level && fighter.alive && this.calm > 0 && this.calm < RULES.restAfter) fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * REST.rate * dt); if (!this.told) { this.told = true; mmo.zone = ground.name; /* (the place may have been named already, by whoever keeps the map) */ if (mmo.area?.name !== ground.name) mmo.note({ type: 'zone', name: ground.name, ...(ground.camps.length ? { levels: [this.level(Math.min(...ground.camps.map((c) => c.level))), this.level(ground.levels[1], true)] as const } : {}) }); }
     if (this.breath > 0) this.breathes(dt); if (this.felled) this.after(); if (!fight.fighting) this.takes(); if ((this.t -= dt) > 0) return; this.t = 0.25; this.rounds(); this.hurries(); for (const [i, c] of ground.camps.entries()) this.camps(this.dens[i], c);
     const marks: Mark[] = ground.camps.map((c) => { const back = visit.city.campBack(c.id, c.respawn); return { id: c.id, kind: this.band(c, 20).some(eliteOf) ? 'elite' : 'camp', at: this.where(c), name: c.name, level: this.level(c.level, c.hard), ...(back > 0 ? { back } : {}) }; });
     for (const r of ground.rares) { const is = this.out.get(r.id); if (is) marks.push({ id: is.den, kind: 'rare', at: is.at, name: r.name, level: this.level(r.level, true), rim: true }); }
