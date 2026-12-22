@@ -3,20 +3,24 @@
 // Nothing stands in the free way (tests/look/by-hand.test.ts holds that), and what is large stops feet and light.
 import * as THREE from 'three/webgpu';
 import { PROPS, openProps, type PropName, type Props } from '../catalogue/catalogue';
-import { STREET, THEATRE, openStreet, openTheatre, type StreetName, type TheatreName } from '../catalogue/red-door';
+import { HOMES, STREET, THEATRE, openHomes, openStreet, openTheatre, type HomesName, type StreetName, type TheatreName } from '../catalogue/red-door';
 import { Green } from '../green/green';
 import type { Block } from '../kit/block';
 import type { Turned } from '../light/boxes';
-import { DARK_STREET, darkGround, darkThings, inDark } from './dark';
+import { DARK_ROCK, DARK_STREET, darkGround, darkThings, inDark } from './dark';
 import { drawWire } from './dress';
-import { ALONG, TERRACE, spot } from './where';
+import { ALONG, LANE, LANE_TURN, TERRACE, inLane, spot } from './where';
 
 type V3 = readonly [number, number, number];
 /** `turn` in degrees: 0 faces +z, 90 faces +x. `small`: it hangs, lies on something or is thin, and nothing stops at it */
-export type HandName = StreetName | TheatreName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
+export type HandName = StreetName | TheatreName | HomesName | Extract<PropName, 'noodle-cart' | 'soup-boiler' | 'stool' | 'folding-chair' | 'steamer' | 'payphone' | 'tea-cart' | 'scale' | 'bin'>;
 /** `deck`: the piece of ground it stands on may break away (mission 6): it is in a group of that name, which can be left out or fall */
 export interface Placed { name: HandName; at: V3; turn: number; small?: boolean; deck?: string }
-export const sizeOf = (name: HandName): readonly [number, number, number] => ((STREET as Record<string, { size: number[] }>)[name] ?? (THEATRE as Record<string, { size: number[] }>)[name] ?? PROPS[name as PropName]).size as [number, number, number];
+export const sizeOf = (name: HandName): readonly [number, number, number] => ((STREET as Record<string, { size: number[] }>)[name] ?? (THEATRE as Record<string, { size: number[] }>)[name] ?? (HOMES as Record<string, { size: number[] }>)[name] ?? PROPS[name as PropName]).size as [number, number, number];
+/** things along a walkway that runs in x: which, at what x, on which side, how far in from that side's rail, turned off the view inwards (degrees), how high over the boards */
+const walk = (y: number, rails: readonly [number, number], list: readonly (readonly [HandName, number, 1 | -1, number, number?, number?])[]): Placed[] => list.map(([name, x, side, off, turn = 0, up]) => ({ name, at: [x, y + (up ?? 0), side > 0 ? rails[0] - off : rails[1] + off], turn: (side > 0 ? 180 : 0) + turn, small: up !== undefined || name === 'wood-stool' || name === 'folding-chair' || name === 'stool' }));
+/** pots of green along its rails, close together as people put them who have no garden */
+const greens = (b: Block, y: number, rails: readonly [number, number], from: readonly (readonly [number, 1 | -1, number])[]): void => { for (const [x, side, n] of from) for (let i = 0; i < n; i++) b.draw('pot', [x + i * .52 + (i % 2) * .06, y, side > 0 ? rails[0] - .32 - (i % 3) * .07 : rails[1] + .32 + (i % 3) * .07], i * 71, { seed: Math.round(x) * 7 + i * 5, high: .4 + (i * 5 % 4) * .12 }); };
 const IN = ALONG.turn, OUT = IN + 180;
 const FOOT = -7.82, WALL = 4.4;
 export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
@@ -33,6 +37,18 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
   [DARK_STREET.id]: ([
     ['bin', 2.75, 2.2, 250], ['folding-chair', -2.55, 9.4, 70], ['round-table', 2.55, 16.6, 10], ['teapot', 2.45, 16.5, 60, .798], ['carved-stool', 2.5, 15.75, 25], ['carved-stool', 1.95, 17.4, -20], ['stool', -2.6, 24.4, 40], ['tea-cart', -2.45, 32.6, 222.8 + 90], ['steamer', -2.5, 41.2, 20], ['round-table', -2.55, 41, 0], ['stool', -1.85, 40.4, 60], ['folding-chair', 2.6, 49.6, 200], ['stool', 2.6, 57.4, 0], ['bin', -2.7, 64.7, 30], ['folding-chair', -2.5, 73.6, 110],
   ] as const).map(([name, u, d, turn, up]): Placed => ({ name, at: inDark(u, d, darkGround(d) + (up ?? (name === 'steamer' ? .798 : 0))), turn, small: name !== 'round-table' && name !== 'tea-cart' && name !== 'bin' })),
+  // the lane behind the neighbour's house: its kitchens have no room, so they cook, eat, wash and sit out here
+  [LANE]: ([
+    ['bird-cages', 4, .5, 0], ['cabinet', 6.9, .36, 0], ['stove', 6.65, .34, 0, 1.07], ['rice-cooker', 7.3, .34, 20, 1.07], ['wood-stool', 8.3, .5, 70], ['square-table', 13.2, .72, 4], ['teapot', 13.05, .62, 30, .82], ['newspapers', 13.45, .85, -25, .82], ['wood-stool', 12.25, .8, 80], ['wood-stool', 14.2, .75, -65], ['house-chest', 16.2, .38, 0], ['radio', 16.2, .34, 8, .61], ['sofa', 18.2, .5, 2], ['washing-line', 21.6, .7, 3], ['cart', 24, .62, 82], ['water-tank', 26.6, .66, 0], ['bin', 28.6, .42, 5],
+  ] as const).map(([name, s, q, turn, up]): Placed => ({ name, at: inLane(s, q, up ?? 0), turn: LANE_TURN + turn, small: up !== undefined || name === 'wood-stool' })),
+  // mission 4's street, 7 m wide and 5.4 of it free: what the homes under the footbridges have put before their walls. The ward itself is the mission's
+  'm4-ward': ([
+    ['bird-cages', 18, 1, .42], ['cabinet', 21.4, 1, .36], ['radio', 21.4, 1, .36, 0, 1.07], ['wood-stool', 22.8, 1, .4, 80], ['house-chest', 26.5, 1, .34], ['fan', 26.5, 1, .34, 10, .61], ['wood-stool', 19.6, -1, .4], ['stool', 27.4, -1, .4], ['bin', 28.6, -1, .34],
+    ['stove', 53.5, 1, .3, 0, .61], ['house-chest', 53.5, 1, .34], ['folding-chair', 55, 1, .38, 20], ['cabinet', 60.2, -1, .36], ['rice-cooker', 60.2, -1, .36, 15, 1.07], ['bin', 62.4, 1, .34], ['bird-cages', 66.2, -1, .42], ['house-chest', 87.6, 1, .34], ['newspapers', 87.6, 1, .34, 12, .61], ['wood-stool', 89, 1, .4, -70], ['cabinet', 94.6, -1, .36], ['stool', 93.2, -1, .42], ['bird-cages', 97, 1, .42],
+  ] as const).map(([name, z, side, off, turn = 0, up]): Placed => ({ name, at: [side * (3.5 - off), up ?? 0, z], turn: -side * 90 + turn, small: up !== undefined || name.includes('stool') || name === 'folding-chair' })),
+  // three walkways in the open, with rails and no houses: what people carry out where there is wind, sun and a view. `side` 1 is the rail at +z
+  '15.s127': walk(211, [3.5, -4.7], [['pigeon-house', 55, 1, .62], ['washing-line', 58.4, -1, .5], ['washing-line', 60.9, -1, .55], ['sofa', 64, 1, .55], ['house-chest', 65.9, 1, .45], ['radio', 65.9, 1, .45, 0, .61], ['bird-cages', 68.2, -1, .55], ['square-table', 72, 1, .75], ['teapot', 72.2, 1, .7, 20, .82], ['wood-stool', 71, 1, .8, 80], ['wood-stool', 73, 1, .75, -75], ['water-tank', 76, -1, .75], ['aerial', 79, 1, .6], ['cart', 82, -1, .6, 88], ['folding-chair', 85, 1, .6, 170], ['folding-chair', 85.9, 1, .62, 190]]),
+  '15.s135': walk(140, [2.6, -4.2], [['washing-line', 56, 1, .5], ['washing-line', 58.6, 1, .5], ['house-chest', 61, -1, .45], ['newspapers', 61, -1, .42, 15, .61], ['wood-stool', 62, -1, .5, -20], ['cabinet', 65.5, 1, .45], ['fan', 65.3, 1, .42, 10, 1.07], ['bird-cages', 73.5, -1, .55], ['folding-chair', 76, 1, .5, 175], ['stool', 77, 1, .5], ['cart', 80, -1, .55, 92], ['bin', 84, 1, .45]]),
   // the terrace before the theatre. What stands on its second deck breaks through with it in mission 6
   [TERRACE]: [
     // tonight's play: a stand by the steps, bills, the drum, and robes that air under the canopy's edge
@@ -50,6 +66,11 @@ export const BY_HAND: Readonly<Record<string, readonly Placed[]>> = {
 const FROM_KIT: Readonly<Record<string, (b: Block) => void>> = {
   'stair-street': (b) => { b.draw('lanterns', [WALL - .34, FOOT + 3.7, 42.2], 0, { seed: 4, open: true, to: [0, .1, -3.6] }); b.draw('lanterns', [WALL - .34, FOOT + 3.75, 38.5], 0, { seed: 7, open: true, to: [0, 0, -3.2] }); },
   [DARK_STREET.id]: darkThings,
+  '15.s127': (b) => greens(b, 211, [3.5, -4.7], [[56.6, 1, 6], [62.8, -1, 5], [69.4, 1, 3], [70, -1, 7], [86.8, 1, 5], [84, -1, 6]]),
+  '15.s135': (b) => greens(b, 140, [2.6, -4.2], [[54.4, -1, 5], [67, 1, 6], [74.8, -1, 6], [81.4, 1, 3]]),
+  // a lamp on a cord over the table, one over the stove, and a row of paper lanterns to the lane's far end
+  [LANE]: (b) => { const s = b.walls, iron = { scan: 'metal-flaking', tint: [.6, .56, .52], wet: .9, grime: .8 } as const; for (const [at, up, power] of [[13.2, 2.45, 34], [7, 2.5, 24]] as const) s.at(inLane(at, 0), LANE_TURN, () => { s.tube([[0, up + .7, 0], [0, up + .8, .4], [0, up + .55, .7], [0, up + .16, .7]], .014, iron, 6); s.tube([[0, up, .7], [0, up + .16, .7]], .16, { scan: 'metal-green', tint: [.9, 1, .9], grime: .5, wet: .5 }, 12, true); s.tube([[0, up - .07, .7], [0, up, .7]], .045, { scan: 'plain', tint: [1, .74, .42], glow: .9 }, 8, true); s.lamp({ at: [0, up - .15, .75], colour: [1, .7, .4], power, reach: 8, kind: 'lamp' }); });
+    const a = inLane(19.5, .5, 4), z = inLane(28.8, .5, 4.2); for (const k of [0, 1, 2]) b.draw('lanterns', a.map((v, i) => v + (z[i]! - v) * k / 3) as unknown as V3, 0, { seed: 5 + k * 3, open: true, to: a.map((v, i) => (z[i]! - v) / 3) as unknown as V3 }); },
   // lanterns from the wall to posts at the railing, and a strong lamp over the middle between them
   [TERRACE]: (b) => {
     // the cart's own lamp, on a bent iron over the counter: it lights the cook
@@ -61,7 +82,7 @@ const FROM_KIT: Readonly<Record<string, (b: Block) => void>> = {
 };
 export const hangByHand = (plan: string, b: Block): void => FROM_KIT[plan]?.(b);
 /** what of it stands in the way of feet and light */
-export const handSolids = (plan: string): (Turned & { yaw: number })[] => (BY_HAND[plan] ?? []).filter((q) => !q.small).map(({ name, at, turn }) => { const [w, h, d] = sizeOf(name), yaw = turn * Math.PI / 180; return { x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2, hy: h / 2, hz: d / 2, yaw, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }; });
+export const handSolids = (plan: string): (Turned & { yaw: number })[] => (plan === DARK_STREET.id ? [...DARK_ROCK] : []).concat((BY_HAND[plan] ?? []).filter((q) => !q.small).map(({ name, at, turn }) => { const [w, h, d] = sizeOf(name), yaw = turn * Math.PI / 180; return { x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2, hy: h / 2, hz: d / 2, yaw, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }; }));
 /** All of it, one mesh for each catalogue it comes from, and those once more for each deck that may fall; null for a street without a list */
 export async function handMesh(plan: string): Promise<THREE.Group | null> {
   const list = BY_HAND[plan]; if (!list) return null; const all = new THREE.Group();
@@ -69,7 +90,7 @@ export async function handMesh(plan: string): Promise<THREE.Group | null> {
     const mine = list.filter((q) => q.name in facts); if (!mine.length) return; const props = await open() as Props<string>;
     for (const deck of new Set(mine.map((q) => q.deck ?? ''))) { const g = new Green(); for (const q of mine) if ((q.deck ?? '') === deck) g.at(q.at, q.turn, () => { props.put(g, q.name); }); const m = props.mesh(g); m.name = 'ByHand'; if (deck) { const own = new THREE.Group(); own.name = `on ${deck}`; own.add(m); all.add(own); } else all.add(m); }
   };
-  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(PROPS, openProps)]); return all;
+  await Promise.all([from(STREET, openStreet), from(THEATRE, openTheatre), from(HOMES, openHomes), from(PROPS, openProps)]); return all;
 }
 /** The same for whoever can't wait */
 export function byHand(plan: string): THREE.Group { const g = new THREE.Group(); g.name = 'ByHand'; void handMesh(plan).then((m) => { if (m) g.add(m); }); return g; }

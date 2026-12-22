@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { BY_HAND, handSolids, sizeOf, type Placed } from '../../src/look/street/by-hand';
-import { HEAD, onWay, turnOf, type StreetPlan } from '../../src/look/street/plan';
+import { HEAD, faults, onWay, turnOf, type StreetPlan } from '../../src/look/street/plan';
 import { withTheatre } from '../../src/look/street/terrace';
-import { TERRACE, onDeck2, spot } from '../../src/look/street/where';
+import { LANE, TERRACE, inLane, onDeck2, spot } from '../../src/look/street/where';
 import { PLAN as STAIR } from '../../src/one/m3/stair';
 
 const plan: StreetPlan = withTheatre({ id: TERRACE, seed: 5, way: [{ at: [175.38, 192, 64.3], free: 2.36 }, { at: [170.58, 192, 57.54], free: 6.68 }, { at: [166.35, 192, 50.31], free: 6.48 }, { at: [161.81, 192, 43.3], free: 5.25 }, { at: [157.32, 192, 36.17], free: 4.98 }],
@@ -21,7 +21,18 @@ function wrong(plan: StreetPlan, list: readonly Placed[], pass = Infinity): stri
     if (before) return true; if (!in_) return false; const half = onWay(plan.way, at[0], at[2]).free / 2; return Math.max(half - Math.max(...offs), Math.min(...offs) + half) < pass;
   }).map((q) => `${q.name} at ${q.at.map((n) => n.toFixed(1)).join(' ')}`);
 }
+const lane = { id: LANE, seed: 87623, way: [{at: [170.18, 192.0, 19.8], free: 3.15}, {at: [169.27, 192.0, 17.78], free: 1.98}, {at: [161.66, 192.0, 3.8], free: 1.98}, {at: [155.64, 192.0, -6.31], free: 3.15}], fronts: [{id: '15.441', left: [168.66, 20.71], right: [167.53, 18.82], foot: [192.0, 192.0], top: 223.0, deep: 14.0, doors: []}, {id: '15.442', left: [167.53, 18.82], right: [159.38, 5.16], foot: [192.0, 192.0], top: 223.0, deep: 14.0, doors: [{id: '15.442.door0', at: 7.95, y: 192.0, wide: 1.2, high: 2.5, open: false}], ground: 'shops'}, {id: '15.443', left: [159.38, 5.16], right: [153.36, -4.95], foot: [192.0, 192.0], top: 223.0, deep: 6.4, doors: []}] } as unknown as StreetPlan;
+/** two walkways of the Red Door in the open, as the city's list has them */
+const walks = [{id: '15.s127', seed: 5804, way: [{at: [52.2, 211.0, -0.7], free: 2.56}, {at: [95.0, 211.0, -0.7], free: 7.97}, {at: [138.47, 211.0, -21.62], free: 7.97}], fronts: [{kind: 'rail', left: [69.16, 3.55], right: [52.4, 3.05], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.121'}, {kind: 'rail', left: [94.8, 3.55], right: [71.13, 3.55], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.122'}, {kind: 'rail', left: [52.4, -4.7], right: [90.86, -4.7], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.123'}, {kind: 'rail', left: [92.83, -4.7], right: [94.8, -5.2], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.124'}, {kind: 'rail', left: [140.02, -17.93], right: [97.02, 3.04], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.125'}, {kind: 'rail', left: [97.94, -6.55], right: [135.66, -24.71], foot: [211.0, 211.0], top: 211.0, deep: 0.0, doors: [], id: '15.126'}]}, {id: '15.s135', seed: 69156, way: [{at: [52.8, 140.0, -0.65], free: 1.82}, {at: [95.01, 140.0, -0.65], free: 4.99}, {at: [112.99, 140.0, -6.67], free: 4.99}], fronts: [{kind: 'rail', left: [94.81, 2.6], right: [53.0, 2.6], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.128'}, {kind: 'rail', left: [53.0, -4.15], right: [69.92, -4.15], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.129'}, {kind: 'rail', left: [71.91, -4.15], right: [90.83, -4.15], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.130'}, {kind: 'rail', left: [92.82, -4.15], right: [94.81, -4.15], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.131'}, {kind: 'rail', left: [113.91, -3.29], right: [95.99, 1.66], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.132'}, {kind: 'rail', left: [94.09, -4.03], right: [96.95, -4.73], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.133'}, {kind: 'rail', left: [98.72, -5.58], right: [111.61, -10.16], foot: [140.0, 140.0], top: 140.0, deep: 0.0, doors: [], id: '15.134'}]}] as unknown as StreetPlan[];
 describe('what a street gets by hand', () => {
+  it('leaves 2 m free on the walkways, or all of the free way, and a tank in the middle would be told', () => {
+    for (const w of walks) { expect(faults(w)).toEqual([]); expect(wrong(w, BY_HAND[w.id]!, 2)).toEqual([]); expect(wrong(w, [{ name: 'water-tank', at: [60, w.way[0]!.at[1], -.7], turn: 90 }], 2)).toHaveLength(1); }
+  });
+  it('leaves the lane behind the neighbour free, and a sofa across it would be told', () => {
+    expect(wrong(lane, BY_HAND[LANE]!)).toEqual([]); expect(wrong(lane, [{ name: 'sofa', at: inLane(12, 1.6), turn: 0 }])).toHaveLength(1);
+    // nothing stands in the wall either
+    for (const { name, at, turn } of BY_HAND[LANE]!) { const [w, , d] = sizeOf(name), t = (turn - 120.82) * Math.PI / 180, [x0, , z0] = inLane(0, 0), q = (at[0] - x0) * .8588 - (at[2] - z0) * .5123; expect(q - Math.abs(Math.sin(t)) * w / 2 - Math.abs(Math.cos(t)) * d / 2, name).toBeGreaterThan(-.02); }
+  });
   it('leaves the free way free, and a table in its middle would be told', () => {
     const list = BY_HAND[STAIR.id]!; expect(list.length).toBeGreaterThan(8); expect(wrong(STAIR, list)).toEqual([]); expect(wrong(STAIR, [{ name: 'round-table', at: [1, -7.82, 35], turn: 0 }])).toHaveLength(1);
   });

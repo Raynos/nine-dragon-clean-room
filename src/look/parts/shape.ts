@@ -84,11 +84,12 @@ export class Shape {
   tri(a: number, b: number, c: number): void { this.index.push(a, b, c); }
 
   /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
-  quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3 } = {}): void {
+  quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3; /** where each corner lies on the picture (metres), instead of u0 and v0 */ uv?: readonly (readonly [number, number])[] } = {}): void {
     const n = o.normal ?? unit(cross(sub(b, a), sub(d, a))), w = Math.hypot(...sub(b, a)), h = Math.hypot(...sub(d, a)), u = o.u0 ?? 0, v = o.v0 ?? 0;
     const upright = Math.abs(n[1]) < .5, top = o.top ?? (upright ? 0 : FAR), base = o.base ?? (upright ? 0 : FAR);
-    const i = this.point(a, n, u, v, paint, top + h, base), j = this.point(b, n, u + w, v, paint, top + h, base);
-    const k = this.point(c, n, u + w, v + h, paint, top, base + h), l = this.point(d, n, u, v + h, paint, top, base + h);
+    const [A, B, C, D] = o.uv ?? [[u, v], [u + w, v], [u + w, v + h], [u, v + h]];
+    const i = this.point(a, n, A![0], A![1], paint, top + h, base), j = this.point(b, n, B![0], B![1], paint, top + h, base);
+    const k = this.point(c, n, C![0], C![1], paint, top, base + h), l = this.point(d, n, D![0], D![1], paint, top, base + h);
     this.index.push(i, j, k, i, k, l);
   }
 

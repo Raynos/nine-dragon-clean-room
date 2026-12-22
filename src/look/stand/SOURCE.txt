@@ -1,0 +1,5 @@
+round-terrace.bin
+Made from: this game's own plan of the next city, on 22 December 2026. It holds 14,627 plain boxes
+(where each stands, its size, its turn, its colour): what is large enough to be seen from the terrace
+before the Red Door Theatre. No scan, no bought model and no outside work is in it.
+Only the test page /look/ reads it (neighbours.ts); the game does not.

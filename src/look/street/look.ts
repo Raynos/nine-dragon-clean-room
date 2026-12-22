@@ -9,6 +9,7 @@ import { BY_HAND, byHand, handSolids, hangByHand } from './by-hand';
 import { build, dress, inTheLens } from './dress';
 import type { StreetPlan } from './plan';
 import { namesOf } from './terrace';
+import { withLane } from './where';
 import type { Turned } from '../light/boxes';
 import { TUBES, signsOf, type StreetPrint } from './signs';
 
@@ -19,10 +20,15 @@ export interface StreetLook {
   /** what only the lens meets: awnings, balconies, signs */ lens: Yawed[];
   lamps: Lamp[]; /** the painted signs and what was put there by hand (by-hand.ts), in materials of their own: empty until their pictures are there, and none without a browser */ things: THREE.Object3D[]; /** parts that found no room beside the free way and were left out */ none: number;
 }
+/** By day nobody sees a wall lamp's light, and it costs as much as by night. A deep shop still has its own on, and a dark room now and then */
+export function byDay(s: Shape): void {
+  let shop = 0; s.lamps.splice(0, Infinity, ...s.lamps.filter((l) => l.kind === 'room' && l.power > 25 && shop++ % 2 === 0)); s.panes.forEach((p, i) => { if (p.lit > 0) p.lit = i % 4 ? 0 : p.lit * .5; });
+}
 const yawed = (q: Turned): Yawed => ({ ...q, yaw: q.rot ? 2 * Math.atan2(q.rot.y, q.rot.w) : 0 });
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
-export function streetLook(plan: StreetPlan, also?: (b: Block) => void): StreetLook {
+export function streetLook(given: StreetPlan, also?: (b: Block) => void): StreetLook {
+  const plan = withLane(given);
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
-  b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); hangByHand(plan.id, b); also?.(b);
+  b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); if (plan.day) byDay(b.walls); hangByHand(plan.id, b); also?.(b);
   return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, wet }, lamps: b.walls.lamps, things: typeof document === 'undefined' ? [] : [...(prints.length ? [signsOf(prints)] : []), ...(BY_HAND[plan.id] ? [byHand(plan.id)] : []), ...namesOf(plan)], none, solids: [...solids.map(yawed), ...handSolids(plan.id)], lens: inTheLens(plan, pieces).map(yawed) };
 }

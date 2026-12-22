@@ -12,7 +12,7 @@ import { BEFORE, HEAD, footAt, longOf, onWay, turnOf, type Front, type StreetPla
 type Dice = () => number;
 export interface Stretch {
   front: Front; at: V3; turn: number; wide: number; /** metres from the front's left end */ x0: number; low: number; top: number;
-  /** metres between its line and the free way */ room: number; /** is it the front's last one? */ last: boolean; seed: number;
+  /** metres between its line and the free way */ room: number; /** is it the front's last one? */ last: boolean; seed: number; /** has its rail a tall post at its start and at its end? dress() says so for all of a street together */ posts?: [boolean, boolean];
 }
 export interface EdgePart { part: PartName; at: V3; turn: number; ask: Ask }
 
@@ -113,7 +113,8 @@ export function drawStretch(s: Shape, plan: StreetPlan, q: Stretch): void {
       if (r() < .5) { const x0 = W * (.1 + r() * .35), x1 = Math.min(W - .2, x0 + 1.6 + r() * 1.4), m = (x0 + x1) / 2; s.at([0, y(m) + .04, -.09], 0, () => { if (Math.abs(y(x1) - y(x0)) < .12) net(s, x0, x1, 1.12, pick(r, NET), r); }); }
       for (let i = 0, n = Math.floor(r() * 3); i < n; i++) { const x = W * (.55 + i * .13 + r() * .06); if (clear(x, .22, .5)) s.at([x, y(x), .3], r() * 60, () => stool(s, pick(r, SEAT))); }
       // a post at every stretch carries a wire and a lamp; the lanterns between two posts hang over the drop, not over heads
-      const X = .06, H = HEAD + 1.6; s.tube([[X, y(X), -.14], [X, y(X) + H, -.14]], .035, IRON, 6); if (q.last) s.tube([[W - .06, y(W), -.14], [W - .06, y(W) + H, -.14]], .035, IRON, 6);
+      const X = .06, H = HEAD + 1.6, [first, second] = q.posts ?? [true, q.last]; if (first) s.tube([[X, y(X), -.14], [X, y(X) + H, -.14]], .035, IRON, 6); if (second) s.tube([[W - .06, y(W), -.14], [W - .06, y(W) + H, -.14]], .035, IRON, 6);
+      if (W < 1.2) return; // too short for lanterns: it only closes a gap
       const wire = (t: number): V3 => [X + (W - X) * t, y(0) + (y(W) - y(0)) * t + H - .05 - Math.sin(t * Math.PI) * W * .035, -.14]; s.tube(Array.from({ length: 9 }, (_, i) => wire(i / 8)), .008, CORD, 3);
       const warm = r() < .7; for (let i = 0, n = Math.max(2, Math.round(W / 1.7)); i < n; i++) { const p = wire((i + .5) / n), out = r() < .2, tint: RGB = pick(r, [[1, .24, .07], [1, .62, .2], [1, .36, .1]] as RGB[]); s.tube([[p[0], p[1] - .06, p[2]], [p[0], p[1] - .14, p[2]], [p[0], p[1] - .26, p[2]], [p[0], p[1] - .34, p[2]]], .1, { scan: 'plain', tint: out ? [.12, .04, .03] : tint, glow: out ? 0 : .42 }, 14, true); }
       s.lamp({ at: [W / 2, y(W / 2) + H - .5, .1], colour: warm ? [1, .55, .22] : COLD, power: 22, reach: 8, kind: 'lamp' }); return;

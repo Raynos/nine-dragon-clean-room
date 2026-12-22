@@ -119,7 +119,7 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
   const damp: N = smoothstep(.42, .95, long.mul(.6).add(thin.mul(.4)).add(n1.r.sub(.5).mul(.6))).mul(upright);
   const reach: N = mix(float(1.1), float(3.6), n1.r);
   const streak: N = texture(dirt.streaks, vec2(along.mul(.31).add(n1.g.mul(.05)), float(1).sub(clamp(run.x.div(reach), 0, 1)))).r;
-  const foot: N = exp(run.y.mul(-3.2)).mul(n2.g.mul(1.3).add(.15));
+  const foot: N = exp(run.y.max(0).mul(-3.2)).mul(n2.g.mul(1.3).add(.15));
   // (dirt sits in the low parts first: grout, cracks, the bottoms of ribs)
   const low: N = float(1).sub(colour.a);
   const soot: N = clamp(streak.mul(1.15).add(foot).add(damp.mul(.55)).add(exp(piece.y.sub(py).mul(-2.6)).mul(smoothstep(.35, .75, thin)).mul(made).mul(.75)).mul(low.mul(.7).add(.65)), 0, 1).mul(upright).mul(surf.y).mul(sky.dirt);

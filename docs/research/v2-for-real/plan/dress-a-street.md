@@ -29,6 +29,9 @@ the terrace before the Red Door Theatre. The kit is `src/look/street/`.
 | `Placed.deck`               | falls with that deck, or is left out      |
 | `facade(block, wall)`       | the kit's upper floors on a tower's wall  |
 | `deepFilm(dark.tone)`       | opens the lens in a very dark street      |
+| `StreetPlan.dead`           | nobody lives there: no lamp, no window    |
+| `StreetPlan.day`            | seen by day: wall lamps out, few windows  |
+| `StreetPlan.sky`            | nothing is strung higher: somebody flies  |
 
 ## What it took
 
@@ -36,10 +39,13 @@ the terrace before the Red Door Theatre. The kit is `src/look/street/`.
 | ----------------- | ------------- | ------- | -------------------- |
 | Mission 3's stair | 15            | 10 min  | up to 14 min a round |
 | Theatre's terrace | 21            | 12 min  | 2 to 5 min a round   |
+| Dark street       | 15            | 7 min   | 13 min a round       |
+| Kitchen lane      | 17            | 2 min   | no picture seen yet  |
+| Mission 4's glide | 22, and roofs | 10 min  | 11 min a round       |
 
 These are an agent's minutes from notes, not a stopwatch's. They hold small
 changes to code, but not the kit itself (about 25 minutes, once for all
-streets). The terrace isn't finished yet, so its number will grow.
+streets). None of the five is finished, so the numbers will grow.
 
 ## What went wrong
 
@@ -49,3 +55,7 @@ streets). The terrace isn't finished yet, so its number will grow.
   half a change while one waits.
 - Light boxes on a stair stood above its steps and made it black.
 - Scanned lanterns looked like plastic; the kit's paper ones glow.
+- The evening sun shone through a street that lies in the rock. Give such a
+  street boxes of rock for the light (`DARK_ROCK` in `dark.ts`).
+- A strong lamp beside washing burns it white. Hang the lamp between lines.
+- Few plans are streets: many have rails on both sides and no house at all.

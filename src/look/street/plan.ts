@@ -55,7 +55,7 @@ export interface Front {
   sells?: readonly Trade[];
 }
 export interface BridgeOver { id: string; from: V3; to: V3; wide: number; roof?: boolean }
-export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean; /** nobody lives there any more: no lamp, no window and no sign is lit, but what is put there by hand */ dead?: boolean }
+export interface StreetPlan { id: string; seed: number; way: readonly WayPoint[]; fronts: readonly Front[]; bridges?: readonly BridgeOver[]; /** the ground and the ceiling are drawn by whoever gives the plan: a hall, a square */ bare?: boolean; /** nobody lives there any more: no lamp, no window and no sign is lit, but what is put there by hand */ dead?: boolean; /** it is seen by day: wall lamps are out, few windows are lit, and every other shop has its light on */ day?: boolean; /** nothing is strung across the way higher than this (height at x, z): somebody flies there */ sky?: (x: number, z: number) => number }
 
 /** how high the free way is, and how far before a door nothing may stand */
 export const HEAD = 2.3, BEFORE = 1.2;
@@ -66,6 +66,8 @@ export const turnOf = (f: Front): number => Math.atan2(-(f.right[1] - f.left[1])
 /** the ground at `x` metres from the left end */
 export const footAt = (f: Front, x: number): number => f.foot[0] + (f.foot[1] - f.foot[0]) * Math.min(1, Math.max(0, x / longOf(f)));
 
+/** Is the nearest place on the way a flight of steps? */
+export function onSteps(way: readonly WayPoint[], x: number, z: number): boolean { let run = 0; const { along } = onWay(way, x, z); for (let i = 0; i + 1 < way.length; i++) { const a = way[i]!.at, b = way[i + 1]!.at; run += Math.hypot(b[0] - a[0], b[2] - a[2]); if (along <= run + 1e-6) return !!way[i]!.steps; } return false; }
 export interface OnWay { /** metres along the way */ along: number; /** metres from its middle */ off: number; y: number; free: number }
 /** The nearest place on the way. */
 export function onWay(way: readonly WayPoint[], x: number, z: number): OnWay {

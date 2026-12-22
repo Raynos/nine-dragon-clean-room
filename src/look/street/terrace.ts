@@ -15,14 +15,19 @@ import { ALONG, TERRACE, spot } from './where';
 /** The middle of the door on the ground, in the city's metres: 5.35 m from the middle of the block's front, whose raft is at (172.67, 38.86) and turned 132.8 degrees
  *  (docs/research/v2-for-real/big/tools/under/under.py, `red_front`). How much of the wall the theatre takes to either side; how wide the block's steps are, and how deep */
 const DOOR = [171.38, 47.34] as const, HALF = 3.4, WIDEST = 12, STEPS = { half: 1.6, n: 5, first: 1.16, deep: .36 };
-/** The railing on the kerbs of the first two decks (d.terrace.kerb1 and kerb2.-1 in the city), which the plan leaves out: 10 m of open edge. Each from its left end to its right, seen from the terrace */
-const EDGE_RAILS: readonly Front[] = ([[[29.7, 11.75], [23.25, 11.72]], [[23.25, 11.72], [23.2, 10.2]], [[23.2, 10.2], [19.55, 9.95]]] as const).map(([a, b], i): Front => { const l = spot(a[0]!, a[1]!), r = spot(b[0]!, b[1]!); return { id: `kerb ${i}`, kind: 'rail', left: [l[0], l[2]], right: [r[0], r[2]], foot: [ALONG.foot, ALONG.foot], top: ALONG.foot, deep: 0, doors: [] }; });
+/** The railing on the kerbs of the first three decks (d.terrace.kerb1, kerb2.-1 and kerb3.-1 in the city), which the plan leaves out: 13 m of open edge. Each from its left end to its right, seen from the terrace */
+const EDGE_RAILS: readonly Front[] = ([[[32, 11.7], [30.9, 11.72]], [[29.7, 11.75], [23.25, 11.72]], [[23.25, 11.72], [23.2, 10.2]], [[23.2, 10.2], [19.55, 9.95]], [[15.3, 10.06], [15.2, 8.3]], [[15.2, 8.3], [12.45, 8.23]]] as const).map(([a, b], i): Front => { const l = spot(a[0]!, a[1]!), r = spot(b[0]!, b[1]!); return { id: `kerb ${i}`, kind: 'rail', left: [l[0], l[2]], right: [r[0], r[2]], foot: [ALONG.foot, ALONG.foot], top: ALONG.foot, deep: 0, doors: [] }; });
+const NARROWER = [[170.58, 57.54, 5.8], [166.35, 50.31, 5.5]] as const;
+/** What the plan leaves open on the inner side: the block's front goes on for 2.5 m past where the plan ends it, and between it and the neighbour the ground falls away */
+const INNER = (own: Front, y: number): Front[] => { const end = spot(23, .02), next = spot(28.4, 4.48); return [
+  { id: 'the front goes on', left: own.right, right: [end[0], end[2]], foot: [y, y], top: own.top, deep: 2, doors: [], ground: 'blank', tidy: true },
+  { id: 'the gap beside it', kind: 'rail', left: [end[0], end[2]], right: [next[0], next[2]], foot: [ALONG.foot, ALONG.foot], top: ALONG.foot, deep: 0, doors: [] }]; };
 const isTheatre = (f: Front): boolean => (f.kind ?? 'house') === 'house' && longOf(f) > WIDEST;
 /** The widest house of that plan becomes the theatre: a blank ground floor with the red door in it, and nothing of the kit's round that; any other plan stays as it is */
 export function withTheatre(plan: StreetPlan): StreetPlan {
   const own = plan.id !== TERRACE ? undefined : plan.fronts.filter(isTheatre).sort((a, b) => longOf(b) - longOf(a))[0]; if (!own) return plan; const t = turnOf(own) * Math.PI / 180, along = (DOOR[0] - own.left[0]) * Math.cos(t) - (DOOR[1] - own.left[1]) * Math.sin(t), mid = along > HALF && along < longOf(own) - HALF ? along : longOf(own) / 2, y = Math.max(...own.foot);
-  // (the kerb stands half a metre nearer than the plan's free way says)
-  return { ...plan, way: plan.way.map((p) => (Math.hypot(p.at[0] - 170.58, p.at[2] - 57.54) < .5 ? { ...p, free: Math.min(p.free, 5.8) } : p)), fronts: [...EDGE_RAILS, ...plan.fronts].map((f) => (f === own ? { ...f, foot: [y, y], tidy: true, ground: 'blank', clear: [mid - HALF, mid + HALF], doors: [{ id: 'red door', at: mid, y, wide: 2.3, high: 2.9, open: false, through: true }] } : f)) };
+  // (the kerbs stand up to half a metre nearer than the plan's free way says)
+  return { ...plan, way: plan.way.map((p) => { const cap = NARROWER.find(([x, z]) => Math.hypot(p.at[0] - x, p.at[2] - z) < .5); return cap ? { ...p, free: Math.min(p.free, cap[2]) } : p; }), fronts: [...EDGE_RAILS, ...INNER(own, y), ...plan.fronts].map((f) => (f === own ? { ...f, foot: [y, y], tidy: true, ground: 'blank', clear: [mid - HALF, mid + HALF], doors: [{ id: 'red door', at: mid, y, wide: 2.3, high: 2.9, open: false, through: true }] } : f)) };
 }
 /** the second name, twice the size, high on the house: one steers by it from across the gorge */
 const HIGH = { up: 8.6, out: .34, times: 2 } as const, WARM_LIGHT = [1, .72, .42] as const;

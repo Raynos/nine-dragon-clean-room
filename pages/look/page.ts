@@ -8,6 +8,7 @@ const ask = new URLSearchParams(location.search), say = document.querySelector<H
 if (ask.has('still')) document.body.classList.add('still');
 say.innerHTML = [...Object.keys(SPOTS).map((k) => `<a href="?spot=${k}${SPOTS[k].eye[0] > 100 ? '&place=tower' : ''}">${k}</a>`), '<a href="?place=gorge">gorge</a>', '<a href="?place=gorge&screen">screen</a>', '<a href="?place=sunny">sunny</a>'].join('');
 openStand(document.querySelector<HTMLCanvasElement>('#gl')!, ask, async (stand) => {
+  if (ask.get('place') === 'kit' && ask.get('plan') === 'terrace' && !ask.get('without')?.split(',').includes('people')) { const folk = await (await import('../../src/look/street/folk')).terraceFolk(stand.scene, stand.camera); stand.clear(folk.clear); stand.ticks.push((dt) => folk.draw(dt)); }
   if (ask.get('place') !== 'gorge') return;
   if (ask.has('screen')) await (await import('../../src/screens/on-the-look')).oneOnTheLook(stand);
   if (ask.get('without')?.split(',').includes('people')) return;

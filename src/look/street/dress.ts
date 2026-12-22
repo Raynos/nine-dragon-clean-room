@@ -12,7 +12,7 @@ import { TRADES } from '../doors/fronts';
 import { dice, type RGB } from '../stand/street';
 import { drawStretch, hangOn, onStretch, stretches, type Stretch, shrine } from './edges';
 import { BY_DOORS, CUT, HUNG_OUT, PAINTED, TUBES, type SignName, type StreetPrint } from './signs';
-import { HEAD, faults, footAt, joinRails, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
+import { HEAD, onSteps, faults, footAt, joinRails, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
 
 /** One thing that hangs on a wall or stands before it. The origin is on the wall, +z is the street. */
 export interface Hung {
@@ -198,6 +198,13 @@ function paved(plan: StreetPlan, p: V3, n: readonly [number, number], half: numb
   for (const f of plan.fronts) { if (f.kind !== 'rail') continue; const ex = f.right[0] - f.left[0], ez = f.right[1] - f.left[1], d = dx * ez - dz * ex; if (Math.abs(d) < 1e-6) continue; const wx = f.left[0] - p[0], wz = f.left[1] - p[2], t = (wx * ez - wz * ex) / d, u = (wx * dz - wz * dx) / d; if (t > 0 && t < best && u > -.02 && u < 1.02) best = t; }
   return best;
 }
+/** Cuts a strip where the rails beside it stand nearer or farther all at once: paving that ran straight on from end to end stuck out past them in a point. */
+function finer(plan: StreetPlan, q: Strip): Strip[] {
+  const long = q.to - q.from; if (q.a.steps || long < .24) return [q]; const { a, b } = q, mix = (x: number, y: number, t: number): number => x + (y - x) * t;
+  const point = (t: number): WayPoint => ({ ...a, at: [mix(a.at[0], b.at[0], t), mix(a.at[1], b.at[1], t), mix(a.at[2], b.at[2], t)], free: mix(a.free, b.free, t) }), n = (t: number): readonly [number, number] => [mix(q.na[0], q.nb[0], t), mix(q.na[1], q.nb[1], t)], out = (t: number): readonly [number, number] => { const p = point(t); return [paved(plan, p.at, n(t), p.free / 2, -1), paved(plan, p.at, n(t), p.free / 2, 1)]; };
+  if (![.25, .5, .75].some((t) => { const o = out(t); return ([0, 1] as const).some((e) => Math.abs(o[e] - mix(q.out[0][e], q.out[1][e], t)) > .08); })) return [q];
+  const m = out(.5), p = point(.5), half = mix(q.from, q.to, .5); return [...finer(plan, { ...q, b: p, nb: n(.5), to: half, out: [q.out[0], m] }), ...finer(plan, { ...q, a: p, na: n(.5), from: half, out: [m, q.out[1]] })];
+}
 /** How far it is from a point of the way straight on to a wall, 0 if there is none within `best` metres that is as high as `tall`. */
 function toWall(plan: StreetPlan, end: V3, dx: number, dz: number, best: number, tall = -Infinity): number {
   let hit = 0;
@@ -209,7 +216,7 @@ function wires(plan: StreetPlan, q: Strip, hung: Hung[]): void {
   const long = q.to - q.from; if (q.a.over !== undefined || !long) return; const EVERY = 9, r = dice(plan.seed + Math.round(q.from * 13));
   for (let k = Math.ceil((q.from - 4.5) / EVERY); k * EVERY + 4.5 < q.to; k++) {
     const t = (k * EVERY + 4.5 - q.from) / long, mix = (a: number, b: number): number => a + (b - a) * t, p: V3 = [mix(q.a.at[0], q.b.at[0]), mix(q.a.at[1], q.b.at[1]), mix(q.a.at[2], q.b.at[2])], n = [mix(q.na[0], q.nb[0]), mix(q.na[1], q.nb[1])], l = Math.hypot(n[0]!, n[1]!) || 1, x = n[0]! / l, z = n[1]! / l, high = 4.6 + r() * .5, a = toWall(plan, p, x, z, 9, p[1] + high + .3), b = toWall(plan, p, -x, -z, 9, p[1] + high + .3);
-    if (a && b) hung.push({ part: 'wire', at: [p[0] - x * b, p[1] + high, p[2] - z * b], turn: Math.atan2(-z, x) * 180 / Math.PI, ask: { seed: Math.round(r() * 1e4), wide: a + b, out: b + (r() - .5) * 1.6, open: r() < .25 } });
+    if (a && b && !(plan.sky && p[1] + high > plan.sky(p[0], p[2]))) hung.push({ part: 'wire', at: [p[0] - x * b, p[1] + high, p[2] - z * b], turn: Math.atan2(-z, x) * 180 / Math.PI, ask: { seed: Math.round(r() * 1e4), wide: a + b, out: b + (r() - .5) * 1.6, open: r() < .25 } });
   }
 }
 /** wire, enamel shade and bulb: along x from the wall it starts on */
@@ -226,7 +233,7 @@ function drawStrip(s: Shape, ground: Shape, q: Strip, seed: number, /** it is se
   if (a.steps) {
     const n = a.steps, up = (b.at[1] - a.at[1]) / n, flat = (t: number, side: number, y: number): V3 => { const p = at(t, side); return [p[0], y, p[2]]; };
     for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, y = a.at[1] + up * (up > 0 ? i + 1 : i), y0 = up > 0 ? y - up : y + up, t = up > 0 ? t0 : t1, stone: Paint = { ...STONE, tint: [.74, .72, .7] }; ground.quad(flat(t0, 1, y), flat(t1, 1, y), flat(t1, -1, y), flat(t0, -1, y), stone); if (up > 0) s.quad(flat(t, -1, y0), flat(t, 1, y0), flat(t, 1, y), flat(t, -1, y), stone); else s.quad(flat(t, 1, y0), flat(t, -1, y0), flat(t, -1, y), flat(t, 1, y), stone); }
-  } else { const n = Math.max(1, Math.round((q.to - q.from) / 6)); for (let i = 0; i < n; i++) ground.quad(at(i / n, 1), at((i + 1) / n, 1), at((i + 1) / n, -1), at(i / n, -1), STONE); }
+  } else { /* (the stones run on from strip to strip, measured from the middle of the way) */ const n = Math.max(1, Math.round((q.to - q.from) / 6)), l = Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]), u0 = q.to > q.from || q.from > 0 ? q.from : -l, u = (t: number): number => u0 + l * t, w = (t: number, e: 0 | 1): number => q.out[0][e] + (q.out[1][e] - q.out[0][e]) * t; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n; ground.quad(at(t0, 1), at(t1, 1), at(t1, -1), at(t0, -1), STONE, { uv: [[u(t0), -w(t0, 1)], [u(t1), -w(t1, 1)], [u(t1), w(t1, 0)], [u(t0), w(t0, 0)]] }); } }
   if (hangs) { const T = -.42, up = b.at[1] >= a.at[1], sides = [-1, 1] as const; s.quad(at(0, -1, T), at(1, -1, T), at(1, 1, T), at(0, 1, T), SLAB); for (const k of sides) { const rise = a.steps ? Math.abs(b.at[1] - a.at[1]) / a.steps : 0, u0 = at(0, k, up ? rise : 0), u1 = at(1, k, up ? 0 : rise), d0 = at(0, k, T), d1 = at(1, k, T); if (k > 0) s.quad(d0, d1, u1, u0, SLAB); else s.quad(d1, d0, u0, u1, SLAB); } }
   // the street above is this one's ceiling: its slab, the beams under it, and a lamp every 8 m
   if (a.over !== undefined) { const r = dice(seed + Math.round(q.from * 10)), H = a.over, n = Math.max(1, Math.round((q.to - q.from) / 4)); for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n; s.quad(at(t0, -1, H), at(t1, -1, H), at(t1, 1, H), at(t0, 1, H), SLAB); const m = (t0 + t1) / 2, p = at(m, 1, H - .16), e = at(m, -1, H - .16); s.tube([p, e], .14, SLAB, 4); if (i % 2 === 0) s.lamp({ at: at(m, (r() - .5) * .3, H - .5), colour: WARM, power: 30, reach: 9, kind: 'lamp' }); } s.tube([at(0, .3, H - .4), at(1, .3, H - .4)], .09, IRON, 6); }
@@ -234,7 +241,8 @@ function drawStrip(s: Shape, ground: Shape, q: Strip, seed: number, /** it is se
 
 export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
   const wrong = faults(told); if (wrong.length) throw new Error(`${told.id} cannot be dressed: ${wrong.slice(0, 3).join('; ')}`);
-  const plan: StreetPlan = { ...told, fronts: [...told.fronts, ...joinRails(told)] };
+  // (a street 66 m further up is no ceiling: the way lies in the open, with lamps on wires where it has walls)
+  const plan: StreetPlan = { ...told, way: told.way.map((p) => (p.over !== undefined && p.over > 16 ? { ...p, over: undefined } : p)), fronts: [...told.fronts, ...joinRails(told)] };
   let run = 0; const strips: Strip[] = [];
   plan.way.forEach((a, i) => { const b = plan.way[i + 1]; if (!b) return; const long = Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]), na = across(plan.way, i), nb = across(plan.way, i + 1), n = a.steps ? 1 : Math.max(1, Math.ceil(long / 12)), mid = (t: number): WayPoint => ({ at: [a.at[0] + (b.at[0] - a.at[0]) * t, a.at[1] + (b.at[1] - a.at[1]) * t, a.at[2] + (b.at[2] - a.at[2]) * t], free: a.free + (b.free - a.free) * t, steps: a.steps, over: a.over }), bent = (t: number): readonly [number, number] => [na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t]; for (let k = 0; k < n; k++) { const A = mid(k / n), B = mid((k + 1) / n), ends = [k / n, (k + 1) / n].map((t, e) => { const p = mid(t + (e ? -1 : 1) * .02 / n), m = bent(t); return [paved(plan, p.at, m, p.free / 2, -1), paved(plan, p.at, m, p.free / 2, 1)] as const; }) as unknown as Strip['out']; strips.push({ a: A, b: B, from: run + long * k / n, to: run + long * (k + 1) / n, na: bent(k / n), nb: bent((k + 1) / n), half: 0, out: ends }); } run += long; });
   // the paving goes on to the wall that closes the way off, or one sees the sky before its door
@@ -243,7 +251,10 @@ export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
     const e: WayPoint = { at: [p.at[0] + dx * far, p.at[1], p.at[2] + dz * far], free: p.free, over: p.over }, near: WayPoint = { at: p.at, free: p.free, over: p.over }, n = last ? q.nb : q.na, w = q.out[last ? 1 : 0];
     strips.push({ ...q, a: last ? near : e, b: last ? e : near, from: last ? q.to : q.from, to: last ? q.to : q.from, na: n, nb: n, out: [w, w] });
   }
+  const posts: V3[] = [];
   const count = Math.max(1, Math.round(run / (o.piece ?? PIECE))), size = run / count, of = (along: number): number => Math.min(count - 1, Math.floor(along / size)), all = plan.fronts.filter((f) => (f.kind ?? 'house') === 'house').flatMap((f) => houses(plan, f)), bare = plan.fronts.filter((f) => f.kind === 'rock' || f.kind === 'rail').flatMap((f) => stretches(plan, f)), pieces: Piece[] = [];
+  // where several short rails meet there is one post and not one of each
+  for (const q of bare) if (q.front.kind === 'rail') q.posts = ([0, 1] as const).map((e) => { if (e && !q.last) return false; const p = onStretch(q, e ? q.wide - .06 : .06, 0, -.14); if (posts.some((o) => Math.hypot(o[0] - p[0], o[2] - p[2]) < .5)) return false; posts.push(p); return true; }) as [boolean, boolean];
   for (let i = 0; i < count; i++) {
     const mine = all.filter((h) => { const [x, , z] = from(h, h.wide / 2, 0, 0); return of(onWay(plan.way, x, z).along) === i; }), ways = plan.bare ? [] : strips.filter((q) => of((q.from + q.to) / 2) === i), hung: Hung[] = [], drawn = mine.map((h) => { const had = hung.length; lower(h, hung); const u = upper(h, hung), c = h.front.clear; if (c) hung.splice(had, Infinity, ...hung.slice(had).filter((q) => { if (q.part === 'door') return true; const x = Math.hypot(q.at[0] - h.front.left[0], q.at[2] - h.front.left[1]), w = q.sign ? CUT[q.sign].size[0] / 2 : ((q.ask.wide ?? (q.part in PARTS ? PARTS[q.part as PartName].size[0] : 1)) / 2); return x + w < c[0] || x - w > c[1]; })); return { h, u }; }), edges = bare.filter((q) => { const [x, , z] = onStretch(q, q.wide / 2, 0, 0); return of(onWay(plan.way, x, z).along) === i; });
     for (const q of edges) hung.push(...hangOn(plan, q));
@@ -251,7 +262,7 @@ export function dress(told: StreetPlan, o: { piece?: number } = {}): Dressed {
     for (const q of ways) wires(plan, q, hung);
     lines(plan, drawn, hung);
     const solids = [...drawn.flatMap(({ h, u }) => solidsOf(h, u)), ...edges.flatMap(rockBox), ...ways.flatMap(floorBox), ...hung.filter((q) => q.part === 'bridge').map(bridgeBox)], ends = drawn.flatMap(({ h }) => [from(h, 0, h.ground, 0), from(h, h.wide, h.ground, 0), from(h, 0, h.ground, -h.deep), from(h, h.wide, h.ground, -h.deep)]).concat(ways.flatMap((q) => [q.a.at, q.b.at]), edges.flatMap((q) => [onStretch(q, 0, q.low, 0), onStretch(q, q.wide, q.top, 0)])), low = (k: 0 | 1 | 2): number => Math.min(...ends.map((p) => p[k])), high = (k: 0 | 1 | 2): number => Math.max(...ends.map((p) => p[k])), middle: V3 = ends.length ? [(low(0) + high(0)) / 2, (low(1) + high(1)) / 2, (low(2) + high(2)) / 2] : [0, 0, 0];
-    pieces.push({ id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { for (const { h, u } of drawn) drawHouse(s, h, u); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) drawStrip(s, ground, q, plan.seed, winding(plan)); } });
+    pieces.push({ id: `${plan.id} ${i}`, from: size * i, to: size * (i + 1), middle, reach: Math.max(0, ...ends.map((p) => Math.hypot(p[0] - middle[0], p[2] - middle[2]))), hung, solids, draw: (s, ground) => { for (const { h, u } of drawn) drawHouse(s, h, u); for (const q of edges) drawStretch(s, plan, q); for (const q of ways) for (const e of q.a.over === undefined ? finer(plan, q) : [q]) drawStrip(s, ground, e, plan.seed, winding(plan)); } });
   }
   return { pieces, solids: pieces.flatMap((p) => p.solids) };
 }
@@ -280,7 +291,7 @@ export function inTheLens(plan: StreetPlan, pieces: readonly Piece[]): Turned[] 
 function lines(plan: StreetPlan, all: readonly { h: House }[], hung: Hung[]): void {
   all.forEach(({ h }, i) => {
     const r = dice(h.seed + 77); if (r() > .6 || h.floors < 1) return; const x = h.wide * (.3 + r() * .4), y = h.ground + .8 + r() * Math.min(9, h.top - h.ground - 1.4), a = from(h, x, y, .1), t = h.turn * Math.PI / 180, far = all.find(({ h: q }, j) => j !== i && Math.abs(((q.turn - h.turn) % 360 + 360) % 360 - 180) < 25 && q.top > y + 1 && ((): boolean => { const u = q.turn * Math.PI / 180, dx = a[0] - q.at[0], dz = a[2] - q.at[2], along = dx * Math.cos(u) - dz * Math.sin(u), off = dx * Math.sin(u) + dz * Math.cos(u); return along > .5 && along < q.wide - .5 && off > 2 && off < 14; })())?.h;
-    if (!far) return; const u = far.turn * Math.PI / 180, off = (a[0] - far.at[0]) * Math.sin(u) + (a[2] - far.at[2]) * Math.cos(u), end: V3 = [a[0] + Math.sin(t) * (off - .2), y + (r() - .5) * .8, a[2] + Math.cos(t) * (off - .2)]; if (y - onWay(plan.way, a[0], a[2]).y > HEAD + 1.6) hung.push({ part: r() < .3 ? 'lanterns' : 'line', at: a, turn: 0, ask: { seed: h.seed, open: true, to: [end[0] - a[0], end[1] - a[1], end[2] - a[2]] } });
+    if (!far) return; const u = far.turn * Math.PI / 180, off = (a[0] - far.at[0]) * Math.sin(u) + (a[2] - far.at[2]) * Math.cos(u), end: V3 = [a[0] + Math.sin(t) * (off - .2), y + (r() - .5) * .8, a[2] + Math.cos(t) * (off - .2)]; if (plan.sky && y + .5 > plan.sky(a[0], a[2])) return; /* (over steps there are fights, and the lens stands among them: what hangs there hangs higher) */ if (y - onWay(plan.way, a[0], a[2]).y > HEAD + (onSteps(plan.way, a[0], a[2]) ? 3 : 1.6)) hung.push({ part: r() < .3 ? 'lanterns' : 'line', at: a, turn: 0, ask: { seed: h.seed, open: true, to: [end[0] - a[0], end[1] - a[1], end[2] - a[2]] } });
   });
 }
 /** Draws a piece into a block: its walls, and all that hangs on them. The wet ground goes into a shape of its own if one is given. Says how many parts had no room. */
