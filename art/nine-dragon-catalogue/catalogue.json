@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T09:56:12.044454+00:00",
+  "updated": "2026-12-22T09:58:40.874673+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24287,10 +24287,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber-cloud-stair-reserve-tea-list-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber"
+      ]
     },
     {
       "id": "ultra-cloud-step-timber.swallow-tail-wall-shelf",
@@ -26067,10 +26070,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-ferry-taiping-reedcloth-mats",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mercer-court-textiles"
+      ]
     },
     {
       "id": "ultra-mercer-court-textiles.bolt-trestle",
@@ -26496,10 +26502,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-quay-settee-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture"
+      ]
     },
     {
       "id": "cc0-upper-walk-furniture.chinese-commode",
@@ -27032,10 +27041,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-willow-double-pour-tasting-pair-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea"
+      ]
     },
     {
       "id": "ultra-mist-ridge-tea.three-harvest-sample-tray",
@@ -28082,10 +28094,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Original material bundle, not modeled geometry",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-brine-coat-steel-material-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials"
+      ]
     },
     {
       "id": "ultra-rainfilm-relief-panels.soot-fired-brick",
@@ -30542,6 +30557,96 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cloud Stair Reserve • Tea Terraces seasonal tea list",
+      "desc": "P0 tea-house wall list in sculpted walnut, green enamel and brass with original bilingual print, modeled rope void and raised cloud forms. Three standalone tested LODs preserve exact archived bounds and the mounting plane near actual same-pack context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber-cloud-stair-reserve-tea-list-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cloud-step-timber-cloud-stair-reserve-tea-list-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-step-timber-cloud-stair-reserve-tea-list-v2-2.webp",
+        "previews/ultra-cloud-step-timber-cloud-stair-reserve-tea-list-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Lotus Ferry No. 17 double-selvedge mats",
+      "desc": "Legacy P0 original-fit Mercer Court textile group. Three truly wound thick fabric rolls with original patterns, shaped flax bindings, and an independent unrolled indigo sample with physical double selvedge and frayed fringe. Editable independent source, three visual LODs, native threshold context and exact archived donor comparison. Standalone static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-ferry-taiping-reedcloth-mats",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-lotus-ferry-taiping-reedcloth-mats-1.webp",
+      "morePreviews": [
+        "previews/ultra-lotus-ferry-taiping-reedcloth-mats-2.webp",
+        "previews/ultra-lotus-ferry-taiping-reedcloth-mats-3.webp",
+        "previews/ultra-lotus-ferry-taiping-reedcloth-mats-4.webp",
+        "previews/ultra-lotus-ferry-taiping-reedcloth-mats-5.webp",
+        "previews/ultra-lotus-ferry-taiping-reedcloth-mats-6.webp"
+      ]
+    },
+    {
+      "name": "Rain Works • Brine Coat painted-steel material",
+      "desc": "Periodic 13-wave salt-painted steel with correctly scaled 80mm pitch. Four deterministic 1024 maps, including masked paint/bare-metal response and optional 16-bit height. Actual repeat, raking and normal-disabled proofs on a flat sheet. Separate material target, no GLBs or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-brine-coat-steel-material-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 1,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-rainworks-brine-coat-steel-material-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-brine-coat-steel-material-v2-2.webp",
+        "previews/ultra-rainworks-brine-coat-steel-material-v2-3.webp",
+        "previews/ultra-rainworks-brine-coat-steel-material-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Moon Quay • Tea Terraces Lacquer Settee",
+      "desc": "Bowed lacquer rails, actual open back and arms, and three independently shaped woven seat pads. Retains the exact credited CC0 donor bounds and archived placement, with an economical far tier.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-quay-settee-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-moon-quay-settee-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-quay-settee-v2-2.webp",
+        "previews/ultra-moon-quay-settee-v2-3.webp",
+        "previews/ultra-moon-quay-settee-v2-4.webp",
+        "previews/ultra-moon-quay-settee-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Tea Terraces • Willow Double Pour 08 tasting pair",
+      "desc": "Exact-envelope Mist Ridge tea service remaster: two hand-brushed willow tasting cups with separately editable static brews, two shaped celadon saucers, and true, physically seated porcelain feet and tea edges. Lean independent GLB tiers and matched 3D views including far detail; table and runner are stage-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-willow-double-pour-tasting-pair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-2.webp",
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-3.webp",
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-4.webp",
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-5.webp",
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-6.webp",
+        "previews/ultra-tea-terraces-willow-double-pour-tasting-pair-v2-7.webp"
+      ]
+    },
     {
       "name": "Rainglass 11 Drain Court Concrete · Pump Cathedral",
       "desc": "Crisp cast-concrete slab with genuinely depressed pockets, dry aggregate and selective live clearcoat. Three metric tiers preserve the 1.10×1.10m floor module and verified adjoining edges. Six native service-court instances and a matched source replay of the exact old GLB. Standalone floor art.",

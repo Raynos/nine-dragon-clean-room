@@ -1,0 +1,65 @@
+{
+  "exactTarget": "ultra-rainfilm-materials.salt-painted-corrugation",
+  "previousSources": {
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-editable-source.zip": {
+      "gitBlob": "a365975d91e77251b2c3ebce50e18c9ec7d7a354",
+      "commit": "bcfe7a50cbe05f5b3ef29585164400b4e383c92b"
+    },
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-pbr-maps.zip": {
+      "gitBlob": "ea3f6e7fb76bdb1392a73e28e9f7a977026ca62d",
+      "commit": "bcfe7a50cbe05f5b3ef29585164400b4e383c92b"
+    }
+  },
+  "actualGLBCount": 0,
+  "runtimeFXCount": 0,
+  "materialTargetCount": 1,
+  "verifiedDeterministicMapRebake": true,
+  "bake": {
+    "size": 1024,
+    "repeatMeters": [
+      0.92,
+      1.04
+    ],
+    "corrugations": 13,
+    "pitchMeters": 0.08,
+    "seed": 9713,
+    "nearNormalOpenGL": true,
+    "heightRangeM": [
+      -0.0031725327498760385,
+      0.003344865982883358
+    ],
+    "boundaryHeightJumpP99m": [
+      8.86066328715683e-06,
+      8.972579472658137e-06
+    ],
+    "medianRoughness": 0.4396980307613877,
+    "images": [
+      {
+        "path": "steel-basecolor.png",
+        "sha256": "70c9c4f12df90bbbb3e3752550372d892a1fbd7d0812ade1465975e544945943",
+        "bytes": 663806
+      },
+      {
+        "path": "steel-normal-gl.png",
+        "sha256": "9f236e728d9eb87edd2ce261e3a04c72d6e27059d15c36425b6e5f91bd8b96b7",
+        "bytes": 856236
+      },
+      {
+        "path": "steel-orm.png",
+        "sha256": "d2b56eb2581263b5f1b8b66f857d77fa6f95e5039565d542259234c85591cefe",
+        "bytes": 340695
+      },
+      {
+        "path": "steel-height-16.png",
+        "sha256": "a465454bdbe8ff8e7f356efab7711ddeee3a6f410d5ef996de281bc08e2388b2",
+        "bytes": 1526413
+      }
+    ]
+  },
+  "channels": {
+    "baseColor": "sRGB",
+    "normal": "OpenGL positive Y",
+    "ORM": "linear AO / perceptual roughness / metallic mask",
+    "height": "linear normalized u16; 0.008*sample-.004 meters"
+  }
+}
