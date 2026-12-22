@@ -5,7 +5,7 @@
     { "id": "yard", "from": "Ten till two", "hears": "around", "lines": [
       { "note": "The hat hangs on a nail. Somebody stands on the balcony with a lamp." },
       { "id": "lively", "who": "sergeant", "how": "shout", "han": "阿卓！走快一點！", "text": "Cheuk! Look lively!", "tone": "bored, from the balcony", "cue": "first-round" },
-      { "id": "who-there", "who": "tao", "how": "shout", "han": "誰在那裡？", "text": "Who's there?" }
+      { "id": "who-there", "who": "tao", "how": "shout", "han": "誰在那裡？", "text": "Who's there?", "cue": "calls-out" }
     ] },
     { "id": "goes-back", "from": "4a. Go back", "hears": "near", "lines": [
       { "id": "fingers", "who": "pram-nurse", "how": "moving", "text": "All right. Up we go. Watch your fingers.", "tone": "gentle, to the boys", "cue": "over-the-wall-again", "if": { "chose": [ "the-eleventh-guard", "nurse", "back" ] } }

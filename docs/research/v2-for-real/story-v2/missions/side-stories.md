@@ -1734,7 +1734,7 @@ looks up from his own watch. Chu's head comes up through the floor.
 
 > **Chu:** Push her over. Now, please.
 
-*Goal:* Hold the wheel over until the light changes stairs.
+*Goal:* Wind the wheel over until the light changes stairs.
 
 He leans on it, and it leans back. It takes four seconds. One stair goes dark
 and the other lights, and all down it people get up off the steps. The man in
