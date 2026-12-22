@@ -1,10 +1,11 @@
 // A stair whose lamp goes out by itself. There is a button on some of the landings, and its orange light is all there is to see in
 // the dark. Somebody is on the stair above: he stops while it is lit, and goes on when it is not.
 import { at, off, show, WALK, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
 interface Data { floors: number; /** the landings with a button; the last one ends it */ buttons: readonly number[]; /** buttons that do nothing any more */ dead?: readonly number[]; /** how long the lamp burns (s) */ secs: number; say?: string; end: { id: string; dress: string } }
-const RUN = 4.8, RISE = 3, FLAT = 3.2, STEPS = 10, EACH = RUN + FLAT;
+const RUN = 4.8, RISE = 3, FLAT = guess('dark').landing, STEPS = 10, EACH = RUN + FLAT;
 class Dark extends Game {
   private lit = 0; private step = 0; private above = 1.5; private moved = 0; private readonly ask: Ask;
   constructor(private readonly d: Data) {

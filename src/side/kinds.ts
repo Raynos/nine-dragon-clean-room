@@ -13,8 +13,6 @@ export interface Entry { scenes?: readonly string[]; parts: readonly Part[] }
 const files = import.meta.glob<GameKind<never>>('./games/*.ts', { eager: true, import: 'default' });
 export const KINDS: ReadonlyMap<string, GameKind> = new Map(Object.values(files).map((k) => [k.kind, k as unknown as GameKind]));
 export const GAMES = data.games as unknown as Readonly<Record<string, Entry>>;
-/** how a story plays that has no game of its own: what is particular about its fight, or its search */
-export const WAYS = data.ways as Readonly<Record<string, string>>;
 
 export const nameOf = (quest: string, step: Pick<Step, 'id' | 'goal'>): string => (step.goal.do === 'play' ? String(step.goal.what) : `${quest}/${step.id}`);
 export const gameOf = (quest: string, step: Pick<Step, 'id' | 'goal'>): Entry | null => GAMES[nameOf(quest, step)] ?? null;
@@ -32,7 +30,7 @@ export function gameFaults(name: string, e: Entry): string[] {
 
 type Story = { id: string; level: number; steps: readonly Pick<Step, 'id' | 'goal'>[] };
 /** how a story plays: its games, and the presses that are a rhythm of their own */
-export function playsAs(q: Story, games = GAMES, ways = WAYS): string[] {
+export function playsAs(q: Story, games = GAMES): string[] {
   const out = new Set<string>();
   for (const s of q.steps) {
     for (const p of games[nameOf(q.id, s)]?.parts ?? []) out.add(p.kind);
@@ -41,16 +39,15 @@ export function playsAs(q: Story, games = GAMES, ways = WAYS): string[] {
   }
   // (a fight at the end is no way of its own: they all may have one)
   out.delete('bout');
-  if (ways[q.id]) out.add(ways[q.id]);
   return [...out];
 }
 /** Next to each other in level, and alike. Those of one level are all next to one another, and to those of the next level there is */
-export function alike(stories: readonly Story[], games = GAMES, ways = WAYS): string[] {
+export function alike(stories: readonly Story[], games = GAMES): string[] {
   const out: string[] = [], levels = [...new Set(stories.map((q) => q.level))].sort((a, b) => a - b);
   stories.forEach((a, i) => {
-    const mine = playsAs(a, games, ways);
+    const mine = playsAs(a, games);
     if (!mine.length) out.push(`${a.id}: nothing says how it plays`);
-    stories.forEach((b, j) => { const gap = levels.indexOf(b.level) - levels.indexOf(a.level); if (gap < 0 || gap > 1 || (gap === 0 && j <= i)) return; for (const w of playsAs(b, games, ways)) if (mine.includes(w)) out.push(`${a.id} and ${b.id} both play as "${w}"`); });
+    stories.forEach((b, j) => { const gap = levels.indexOf(b.level) - levels.indexOf(a.level); if (gap < 0 || gap > 1 || (gap === 0 && j <= i)) return; for (const w of playsAs(b, games)) if (mine.includes(w)) out.push(`${a.id} and ${b.id} both play as "${w}"`); });
   });
   return out;
 }

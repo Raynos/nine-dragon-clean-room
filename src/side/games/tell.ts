@@ -1,10 +1,11 @@
 // Cards against somebody who cheats. His foot goes under the table all the time he deals. When it stops, his hand is in his
 // sleeve: that is when to take hold of his wrist. Too early or too late, and they deal the hand again.
 import { at, show, USE, type Game as G, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Rng } from '../../core/rng';
 
 interface Data { rival: string; dress: string; /** each hand (s) */ hands: readonly number[]; /** how long his hand stays in the sleeve (s) */ open: number; cues: readonly string[] }
-const TAP = 0.42;
+const TAP = guess('tell').tap;
 class Tell extends Game {
   private n = 0; private t = 0; private stops: number; private tap = 0; private last = -9;
   constructor(private readonly d: Data, private readonly rng: Rng) { super(); this.start = at(0, 0.95); this.pinned = this.start; this.view = { from: at(1.75, 1.7, 1.5), to: at(0.1, -0.5, 0.75) }; this.stops = this.when(); }

@@ -1,10 +1,11 @@
 // One catch. He hangs by one arm in the dark, swinging a little. A rope goes slack above him, and somebody comes down past. Take
 // hold as they pass, and then do not let go.
 import { at, show, USE, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
 interface Data { who: { id: string; dress: string }; /** the wait before the rope goes, from this to that (s) */ wait: readonly [number, number]; /** how far above him it begins (m) */ high: number; /** the part of the way down in which a hand can reach (m, up and down) */ reach: number; /** how long to hold on (s) */ hold: number; cues: { slack: string; caught: string } }
-const HERE = 9, SLOW = 3.2;
+const HERE = 9, SLOW = guess('catch').slow;
 class Catch extends Game {
   private t = 0; private wait: number; private fall = 0; private v = 0; private state: 'hang' | 'fall' | 'held' = 'hang'; private begun = false; private readonly grip: Ask;
   constructor(private readonly d: Data, private readonly wind: () => number) { super(); this.start = at(0, 0, HERE); this.pinned = this.start; this.view = { from: at(3.4, 5.6, HERE + 1), to: at(0.3, -0.6, HERE + 2.2) }; this.wait = wind(); this.grip = { button: 'interact', how: 'hold', secs: d.hold }; }

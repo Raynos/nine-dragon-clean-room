@@ -1,5 +1,115 @@
 {
-  "note": "The games inside the side stories (src/side). A name is the `what` of a \"play\" step, or \"story/step\". Metres and seconds. Every number is a first guess that nobody but its maker has played.",
+  "note": "The games inside the side stories (src/side). A name is the `what` of a \"play\" step, or \"story/step\". Metres and seconds, and radians for turns. Every number is a first guess that nobody but its maker has played.",
+  "guesses": {
+    "about": "What every game of one kind has in common: [the number, what it is]. First guesses, all of them: turn them here, no code needs to be touched. What belongs to one story alone stands with that story, under games.",
+    "kinds": {
+      "above": {
+        "creeps": [2.6, "m/s he goes on the beams"],
+        "pace": [1.3, "m/s they walk"],
+        "apart": [2.6, "m from one man to the next"],
+        "reach": [1.7, "m, seen from above, from which one can be taken"],
+        "looks": [2.6, "s the next one looks up when a lamp has gone out"],
+        "sees": [4.5, "m he sees then"],
+        "wide": [0.7, "how wide, to each side (radians)"],
+        "sure": [0.6, "s until he is sure"],
+        "turns": [0.7, "radians a second the last two turn, back to back"],
+        "leaves": [2.5, "s the last one is seen going home"]
+      },
+      "catch": {
+        "slow": [3.2, "the last metres of the fall go this many times slower"]
+      },
+      "creep": {
+        "loud": [1.05, "m a step is heard for each m/s he goes"],
+        "bad": [2.6, "times as far on a bad board"],
+        "calm": [0.55, "how fast they settle again (share a second)"]
+      },
+      "crowd": {
+        "pace": [1.7, "m/s through the crowd"],
+        "hand": [2.6, "s to take a hand off him"],
+        "stick": [1.5, "s to catch a stick"],
+        "light": [4, "s to see to the lamp"]
+      },
+      "dark": {
+        "landing": [3.2, "m from one flight to the next: the longer, the more dark"]
+      },
+      "doors": {
+        "rise": [0.24, "m each step is high"],
+        "reach": [2.1, "m from which a door can be kicked"],
+        "tips": [1.9, "s it lies low, and he stands open"],
+        "again": [1.2, "s until the same door can be kicked again"],
+        "stands": [6, "s a door is left against the wall"]
+      },
+      "duel": {
+        "breaths": [2, "times he gets his breath back behind a screen"],
+        "under": [0.25, "share of his health at which he does"],
+        "tires": [0.12, "share of his pace he loses each time"],
+        "trolleyEvery": [8, "s from one trolley to the next"],
+        "warn": [1.1, "s it rattles before it rolls"],
+        "trolleyPace": [6, "m/s it rolls"],
+        "trolleyHurts": [0.1, "share of his health"],
+        "screenEvery": [9, "s from one screen to the next"],
+        "screenStands": [2.4, "s it stands between them"],
+        "chairEvery": [7, "s until he has moved a chair again"],
+        "chairHurts": [0.05, "share of his health when he steps back into it"]
+      },
+      "find": {
+        "looks": [1, "s he looks at each"],
+        "near": [1.3, "m from which he can look"]
+      },
+      "follow": {
+        "caught": [1.7, "m at which the one who runs is caught"],
+        "gone": [1, "s out of sight, and he is lost"]
+      },
+      "guard": {
+        "wait": [6, "s to call out before it moves again"]
+      },
+      "hold": {
+        "opens": [1.2, "s to open the door"]
+      },
+      "lesson": {
+        "near": [2.1, "m he keeps from you"],
+        "lean": [0.95, "s he leans before he goes there"],
+        "white": [1.0, "s his knuckles are white"],
+        "look": [2.4, "s he looks at one hand"]
+      },
+      "net": {
+        "gathers": [5, "s before the first of them come, if he was not heard on the way up"],
+        "gap": [1.1, "m from a gap at which one who has lost his feet goes through"],
+        "walks": [2.2, "m/s the cutter goes from corner to corner"],
+        "cuts": [6, "s he needs for a corner"],
+        "slides": [0.9, "m the hurt man slides for each corner"],
+        "reach": [1.7, "m from which the cutter can be stopped"]
+      },
+      "over": {
+        "breath": [3, "s he gets his breath at each flat"]
+      },
+      "rifles": {
+        "hit": [0.75, "m beside him that still hits"],
+        "set": [0.28, "s before the shot the aim stands still"]
+      },
+      "swing": {
+        "comes": [3.4, "s until they are there"],
+        "tap": [0.55, "s between two taps of the stick"]
+      },
+      "tell": {
+        "tap": [0.42, "s between two taps of his finger"]
+      },
+      "unseen": {
+        "far": [9, "m a guard sees by his lamp"],
+        "wide": [0.62, "how wide, to each side (radians)"],
+        "pace": [1.5, "m/s he walks"],
+        "sure": [0.75, "s until he is sure"],
+        "reach": [1.7, "m from which he can be taken"]
+      },
+      "water": {
+        "slow": [0.68, "how quick everything in the water is, 1 is dry land"],
+        "light": [0.24, "how much light there is, 1 is day"],
+        "every": [0.45, "s between two waves of one man"],
+        "lasts": [1.6, "s a wave is seen"],
+        "spreads": [1.5, "m/s it goes out"]
+      }
+    }
+  },
   "games": {
     "three-hands-of-cards": {"scenes": ["hands"], "parts": [{"kind": "tell", "rival": "nam", "dress": "runner", "hands": [6, 7, 10], "open": 1.3, "cues": ["deals", "second-hand"]}]},
     "whos-on-the-stairs-listening": {
@@ -246,24 +356,6 @@
         }
       ]
     },
-    "one-lamp-at-a-time": {
-      "scenes": ["hunt"],
-      "parts": [
-        {
-          "kind": "unseen",
-          "boxes": [[0, -6, 2.6, 3.2, 2.6], [-9, -6, 0.6, 2, 2.2], [9, -6, 0.6, 2, 2.2]],
-          "men": [
-            {"dress": "baton", "walk": [[-5, 0], [0, 0], [5, 0], [5, -6], [5, -12], [0, -12], [-5, -12], [-5, -6]], "stands": 0},
-            {"dress": "baton", "walk": [[0, 0], [5, 0], [5, -6], [5, -12], [0, -12], [-5, -12], [-5, -6], [-5, 0]], "stands": 0},
-            {"dress": "baton", "walk": [[5, 0], [5, -6], [5, -12], [0, -12], [-5, -12], [-5, -6], [-5, 0], [0, 0]], "stands": 0},
-            {"dress": "baton", "walk": [[5, -6], [5, -12], [0, -12], [-5, -12], [-5, -6], [-5, 0], [0, 0], [5, 0]], "stands": 0}
-          ],
-          "start": [-9, -13],
-          "say": "Take him down",
-          "light": 0.16
-        }
-      ]
-    },
     "jun-moves-too-soon": {"scenes": ["lessons"], "parts": [{"kind": "lesson", "who": {"id": "jun", "dress": "student"}, "fault": "soon", "times": 3, "cue": "knocked-down"}]},
     "jun-grips-too-hard": {"scenes": ["sleeve"], "parts": [{"kind": "lesson", "who": {"id": "jun", "dress": "student"}, "fault": "grip", "times": 3, "say": "Tap", "cue": "knuckles-white"}]},
     "jun-watches-his-hand": {"parts": [{"kind": "lesson", "who": {"id": "jun", "dress": "student"}, "fault": "eyes", "times": 4, "say": "Tap"}]},
@@ -417,15 +509,34 @@
           "crates": [[4, -9, 1.4, 1.4], [2.5, -29, 2.4, 1.2], [2.5, -46, 2.4, 1.4]]
         }
       ]
-    }
-  },
-  "ways": {
-    "seven-doors": "shields on a stair",
-    "the-man-in-the-tank": "a fight in water",
-    "the-goddess-wants-duck": "a net that is cut",
-    "the-wall": "a wire to follow",
-    "one-bed-two-men": "a search",
-    "put-out-that-light": "lamps to put out",
-    "the-polite-man": "a duel"
+    },
+    "seven-doors/stair": {"scenes": ["stair", "tung"], "parts": [
+      {"kind": "doors", "foe": "shield", "groups": [1, 2, 3], "say": "Kick it low", "cues": {"heavy": "winds-up-a-heavy-blow", "end": "nobody-left-in-front"}}
+    ]},
+    "the-man-in-the-tank/page": {"scenes": ["tank"], "parts": [
+      {"kind": "water", "room": 6, "cue": "drops-into-the-water", "foes": [{"kind": "baton", "at": [-3, -4]}, {"kind": "shield", "at": [0, -4.6]}, {"kind": "baton", "at": [3, -4]}]}
+    ]},
+    "the-goddess-wants-duck/climb": {"scenes": ["noise"], "parts": [
+      {"kind": "creep", "say": "Look behind the door", "ears": [{"id": "praying", "at": [-5, -6], "dress": "tollgun", "facing": 1.6}, {"id": "seven", "at": [5, -9], "dress": "docker", "facing": -1.6}], "boards": [[-1.2, -2.4, 1.5, 0.6], [2.6, -4.6, 1.3, 0.6], [-2.8, -6, 1, 0.8], [0.6, -7.4, 1.4, 0.5], [-1.6, -10, 1.4, 0.6], [2.8, -11, 1, 0.7]], "walls": [[-6.3, -6, 0.2, 8.5], [6.3, -6, 0.2, 8.5], [0, -14.6, 6.3, 0.2]], "start": [0, 1.4], "to": [-0.4, -12.8], "noises": {"most": 3, "cue": "first-noise", "then": {"id": "noise", "option": "heard"}}}
+    ]},
+    "the-goddess-wants-duck/fight": {"scenes": ["good-coat", "corner"], "parts": [
+      {"kind": "net", "room": 5, "waves": [["cleaver", "runner"], ["runner", "runner"], ["runner", "runner"]], "cutter": "cleaver", "alarm": {"mark": "noise", "option": "heard"}, "gaps": [[-3, 0.4], [3, 1.6]], "hurt": {"id": "choi", "dress": "runner"}, "say": "Stop him", "cues": {"begins": ["the-queue-opens", "the-funnel", "coat-folded"], "corner": "a-corner-is-cut"}}
+    ]},
+    "the-wall/wire": {"parts": [
+      {"kind": "find", "say": "Listen at it", "light": 0.7, "start": [0, 3.4], "spots": [{"at": [-6, -12.4], "is": "drain"}, {"at": [-3, -12.4], "is": "drain", "right": true, "sound": "tap"}, {"at": [0, -12.4], "is": "drain"}, {"at": [3, -12.4], "is": "drain"}, {"at": [6, -12.4], "is": "drain"}, {"at": [-7, -2], "is": "window"}, {"at": [7, -3], "is": "window"}, {"at": [-7, -8], "is": "window"}, {"at": [7, -7], "is": "window"}], "wires": [[[-6, 3, 1.5], [-6.4, 1, 0], [-7, 1.6, -2.5]], [[-3, 3, 1.5], [1, 0.7, -3], [4, 0.7, -5], [7, 1.6, -7.5]], [[0, 3, 1.5], [-3, 0.7, -2], [-1, 0.7, -5], [-7, 1.6, -8.5]], [[6, 3, 1.5], [5.4, 1, -1], [7, 1.6, -3.5]], [[3, 3, 1.5], [1.5, 0.7, -1.5], [-4, 0.7, -5], [2, 0.7, -9], [-3, 1.3, -13]], [[-7, 1.6, -2.5], [-2, 0.7, -6], [3, 0.7, -9], [0, 1.3, -13]], [[7, 1.6, -3.5], [1, 0.7, -6.5], [-3, 0.7, -9.5], [-6, 1.3, -13]], [[7, 1.6, -7.5], [2, 0.7, -8], [6, 1.3, -13]], [[-7, 1.6, -8.5], [-1, 0.7, -8], [3, 1.3, -13]]], "boxes": [[0, -13.4, 8, 0.3, 3.2], [-8, -6, 0.3, 8, 2.2], [8, -6, 0.3, 8, 2.2], [-6, 1.5, 0.06, 0.06, 3.4], [-3, 1.5, 0.06, 0.06, 3.4], [0, 1.5, 0.06, 0.06, 3.4], [3, 1.5, 0.06, 0.06, 3.4], [6, 1.5, 0.06, 0.06, 3.4]]}
+    ]},
+    "put-out-that-light/lamps": {"scenes": ["lamps"], "parts": [
+      {"kind": "unseen", "first": "first-lamp-out", "light": 0.12, "say": "Put it out", "start": [-8, 3], "boxes": [[0, -6, 2.2, 3.4, 2.6], [-8, -5, 0.6, 2, 2.2], [8, -6, 0.6, 2, 2.2]], "men": [{"dress": "runner", "walk": [[-4, 0], [0, 0], [4, 0], [4, -6], [4, -12], [0, -12], [-4, -12], [-4, -6]], "stands": 0}, {"dress": "runner", "walk": [[4, -6], [4, -12], [0, -12], [-4, -12], [-4, -6], [-4, 0], [0, 0], [4, 0]], "stands": 0}, {"dress": "runner", "walk": [[-4, -12], [-4, -6], [-4, 0], [0, 0], [4, 0], [4, -6], [4, -12], [0, -12]], "stands": 0}]},
+      {"kind": "bout", "light": 0.3, "room": 9, "foes": [{"kind": "runner", "at": [-4, -5]}, {"kind": "cleaver", "at": [-1.5, -6]}, {"kind": "runner", "at": [1.5, -6]}, {"kind": "cleaver", "at": [4, -5]}, {"kind": "runner", "at": [-2.5, -8]}, {"kind": "runner", "at": [2.5, -8]}]}
+    ]},
+    "the-polite-man/duel": {"scenes": ["room", "window"], "parts": [
+      {"kind": "duel", "foe": "knives", "room": [5.5, 8], "aisles": [-3, 0, 3], "chairs": [[-4.6, -5], [-4.6, -3], [-4.6, -1], [4.2, -5], [4.2, -3], [-1.5, -6.8], [1.5, -6.8]], "cues": {"opens": "opens-the-door", "end": "drags-a-foot"}}
+    ]},
+    "one-bed-two-men/bunks": {"scenes": ["bunks"], "parts": [
+      {"kind": "find", "say": "Look", "light": 0.45, "start": [0, 2.5], "aisle": 0, "spots": [{"at": [-7, -3], "is": "bunk", "folds": 0}, {"at": [-5, -3], "is": "bunk", "folds": 3, "right": true, "sound": "rustle"}, {"at": [-3, -3], "is": "bunk", "folds": 2}, {"at": [3, -3], "is": "bunk", "folds": 4}, {"at": [5, -3], "is": "bunk", "folds": 3, "right": true, "sound": "slipper"}, {"at": [7, -3], "is": "bunk", "folds": 0}, {"at": [-7, -9], "is": "bunk", "folds": 2}, {"at": [-5, -9], "is": "bunk", "folds": 0}, {"at": [-3, -9], "is": "bunk", "folds": 4}, {"at": [3, -9], "is": "bunk", "folds": 3, "right": true, "sound": "lid", "cue": "looks-at-the-third"}, {"at": [5, -9], "is": "bunk", "folds": 2}, {"at": [7, -9], "is": "bunk", "folds": 0}], "boxes": [[-7, -4.5, 0.45, 0.95, 0.6], [-5, -4.5, 0.45, 0.95, 0.6], [-3, -4.5, 0.45, 0.95, 0.6], [3, -4.5, 0.45, 0.95, 0.6], [5, -4.5, 0.45, 0.95, 0.6], [7, -4.5, 0.45, 0.95, 0.6], [-7, -10.5, 0.45, 0.95, 0.6], [-5, -10.5, 0.45, 0.95, 0.6], [-3, -10.5, 0.45, 0.95, 0.6], [3, -10.5, 0.45, 0.95, 0.6], [5, -10.5, 0.45, 0.95, 0.6], [7, -10.5, 0.45, 0.95, 0.6], [0, -11.9, 9, 0.2, 2.8]]}
+    ]},
+    "one-lamp-at-a-time": {"scenes": ["hunt"], "parts": [
+      {"kind": "above", "men": 7, "dress": "baton", "street": [6, -26], "beams": [-1.2, 1.2], "high": 3.3, "say": "Take him", "cue": "first-lamp-gone", "light": 0.2}
+    ]}
   }
 }

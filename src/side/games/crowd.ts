@@ -1,16 +1,17 @@
 // Through a crowd with an arm round somebody, and not one of them hurt. A hand takes hold of him: lift it off. A stick comes down:
 // catch it, and give it back. The lights come on: turn his face to them.
 import { at, off, show, wall, type GameKind, type Man, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Vec } from '../../core/hook';
 import type { Ask } from '../../play/ask';
 
 type What = 'hand' | 'stick' | 'light';
 interface Data { who: { id: string; dress: string }; long: number; /** where on the way (m) */ comes: readonly { at: number; is: What }[]; say: Record<What | 'back', string>; dresses: readonly string[]; cue: string }
-const WAIT: Readonly<Record<What, number>> = { hand: 2.6, stick: 1.5, light: 4 };
+const WAIT: Readonly<Record<What, number>> = { hand: guess('crowd').hand, stick: guess('crowd').stick, light: guess('crowd').light };
 class Crowd extends Game {
   private n = 0; private t = 0; private on: What | 'back' | null = null; private him: Vec; private begun = false; private readonly asks: Record<What | 'back', Ask>; private pushed = 0;
   constructor(private readonly d: Data) {
-    super(); this.pace = 1.7; this.start = at(0, 0); this.him = this.start; this.solids.push(wall(-3.2, -d.long / 2, 0.3, d.long / 2 + 3, 1.2), wall(3.2, -d.long / 2, 0.3, d.long / 2 + 3, 1.2));
+    super(); this.pace = guess('crowd').pace; this.start = at(0, 0); this.him = this.start; this.solids.push(wall(-3.2, -d.long / 2, 0.3, d.long / 2 + 3, 1.2), wall(3.2, -d.long / 2, 0.3, d.long / 2 + 3, 1.2));
     this.asks = { hand: { button: 'interact', say: d.say.hand }, stick: { button: 'parry', say: d.say.stick }, back: { button: 'interact', say: d.say.back }, light: { button: 'interact', how: 'hold', secs: 1.4, say: d.say.light } };
   }
   tick(w: World): void {

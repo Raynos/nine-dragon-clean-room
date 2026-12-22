@@ -1,11 +1,13 @@
 // A night's work: round a yard at a walk, and call out when something moves. Then the ones who do not answer come over the wall, and
 // it is a real fight.
 import { at, off, show, wall, WALK, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
 interface Data { /** the round, x and z, left to right */ round: readonly (readonly [number, number])[]; /** what moves: at which point of the walk, where, and what it was */ moves: readonly { point: number; at: readonly [number, number]; is: 'man' | 'cat' | 'nobody'; dress?: string }[]; foes: readonly { kind: string; at: readonly [number, number] }[]; say: string; cues: { round: string; call: string } }
-const WAIT = 6;
+const WAIT = guess('guard').wait;
 class Guard extends Game {
+  override readonly fights = true;
   private n = 0; private m = 0; private since = -1; private known = 0; private stood = 0; private fight = false; private begun = false; private readonly ask: Ask;
   constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', say: d.say }; this.pace = WALK * 1.35; this.start = at(d.round[0][0], d.round[0][1] + 1); this.solids.push(wall(0, -3, 3, 1.4, 2.2), wall(-9, -6, 1.2, 1.2, 1.4), wall(9, 1, 1.2, 1.2, 1.4)); }
   private point(n: number) { const [x, z] = this.d.round[n % this.d.round.length]; return at(x, z); }

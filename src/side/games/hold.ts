@@ -1,11 +1,13 @@
 // Keep them off a door until something behind it is over; or, at any moment, open it. The answer is in what he does. Nobody asks.
 import { at, off, show, wall, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
 interface Data { say: string; /** what is heard through the door, and when (s). The last one ends it */ through: readonly { at: number; cue: string }[]; waves: readonly { at: number; foes: readonly { kind: string; at: readonly [number, number] }[] }[]; opened: string; kept: string }
 class Hold extends Game {
+  override readonly fights = true;
   private t = 0; private readonly ask: Ask; private open = 0;
-  constructor(private readonly d: Data) { super(); this.start = at(0, -1); this.ask = { button: 'interact', how: 'hold', secs: 1.2, say: d.say }; this.solids.push(wall(-2.2, -3, 1.5, 0.2), wall(2.2, -3, 1.5, 0.2), wall(-3.8, 1.5, 0.2, 4.7), wall(3.8, 1.5, 0.2, 4.7), wall(0, -3.25, 0.8, 0.1)); }
+  constructor(private readonly d: Data) { super(); this.start = at(0, -1); this.ask = { button: 'interact', how: 'hold', secs: guess('hold').opens, say: d.say }; this.solids.push(wall(-2.2, -3, 1.5, 0.2), wall(2.2, -3, 1.5, 0.2), wall(-3.8, 1.5, 0.2, 4.7), wall(3.8, 1.5, 0.2, 4.7), wall(0, -3.25, 0.8, 0.1)); }
   tick(w: World): void {
     if (this.over) return;
     if (this.answer) { if ((this.open += w.dt) > 1.2) this.over = true; return; }

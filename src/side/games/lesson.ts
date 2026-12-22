@@ -1,11 +1,12 @@
 // A lesson with a sword, for somebody who is very good and has one fault. Each lesson is that fault: he moves too soon, he grips too
 // hard, he looks at his own hand.
 import { at, face, off, show, towards, wall, type GameKind, type Man, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Vec } from '../../core/hook';
 import type { Ask } from '../../play/ask';
 
 interface Data { who: { id: string; dress: string }; fault: 'soon' | 'grip' | 'eyes'; times: number; say?: string; cue?: string }
-const NEAR = 2.1, LEAN = 0.95, WHITE = 1.0, LOOK = 2.4;
+const N = guess('lesson'), NEAR = N.near, LEAN = N.lean, WHITE = N.white, LOOK = N.look;
 class Lesson extends Game {
   private he: Vec = at(0, -2.4); private facing = 0; private t = 0; private n = 0; private side = 1; private from: Vec | null = null; private down = 0; private white = false; private wait = 1.4; private readonly ask: Ask; private him: Vec;
   constructor(private readonly d: Data) { super(); this.start = at(0, 2); this.him = this.start; this.ask = { button: 'attack', ...(d.say && { say: d.say }) }; this.solids.push(wall(0, -7.5, 7.5, 0.3, 1), wall(0, 7.5, 7.5, 0.3, 1), wall(-7.5, 0, 0.3, 7.5, 1), wall(7.5, 0, 0.3, 7.5, 1)); }

@@ -8,7 +8,7 @@ import { M } from '../metrics';
 import type { Hands } from '../play/ask';
 import { off, type Game } from './game';
 
-export interface Ears { cue(name: string): void; sound(name: string, at?: Vec, loud?: number): void }
+export interface Ears { cue(name: string): void; sound(name: string, at?: Vec, loud?: number): void; chose?(mark: string): string | null }
 /** how far the stick goes for that speed (actors/mover.ts: under 0.45 he walks, whatever it says) */
 const stickFor = (pace: number): number => (pace < M.walkSpeed ? 0.2 * pace / M.walkSpeed : pace < M.runSpeed * 0.45 ? 0.4 : Math.min(1, pace / M.runSpeed));
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
@@ -33,6 +33,9 @@ export class Playing {
       hurt: (share) => { fighter.hp = Math.max(1, fighter.hp - fighter.maxHp * share); },
       send: (foes) => { for (const f of foes) { send(fight, f.kind, fighter.level, f.at).wake(); this.sent++; } },
       left: () => fight.foes.filter((f) => f.alive && !f.yielded).length, landed: () => this.hits,
+      chose: (m) => ears.chose?.(m) ?? null, foes: () => fight.foes.filter((f) => f.alive && !f.yielded).map((f) => ({ id: f.id, at: { ...f.pos }, facing: f.facing, open: ['stagger', 'broken', 'down', 'air'].includes(f.st), health: f.hp / f.maxHp })),
+      brace: (id, health, least, quick) => { const f = fight.foes.find((x) => x.id === id); if (f) { f.change(f.kind.attacks, f.kind.speed * quick, Math.floor(f.maxHp * least)); f.hp = Math.max(f.hp, Math.round(f.maxHp * health)); } },
+      reel: (id, secs) => { fight.foes.find((f) => f.id === id)?.reel(secs, true); }, drop: (id) => { fight.foes.find((f) => f.id === id)?.overboard(); }, drag: (k) => fight.slow(k, M.tick * 3),
     });
     this.hits = 0;
     const p = game.pinned;

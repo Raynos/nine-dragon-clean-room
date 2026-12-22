@@ -1,6 +1,7 @@
 // Somebody goes ahead who knows every short way there is, and does not stop. Keep up with him; or, when he has something that is
 // not his, catch him. Left too far behind, one begins again from the last place he passed.
 import { at, face, off, show, towards, wall, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import { M } from '../../metrics';
 
 interface Data { who: { id: string; dress: string }; /** where he goes, x and z */ path: readonly (readonly [number, number])[]; /** m/s */ pace: number; /** farther behind than this, and he is lost (m) */ lost: number; /** the points of the path where he does something, and for how long (s) */ stops?: readonly { point: number; secs: number; cue?: string }[]; /** he has to be caught. At that point he drops something, and turns back for it */ drops?: number; cue?: string; crates?: readonly (readonly [number, number, number, number])[]; light?: number }
@@ -13,8 +14,8 @@ class Follow extends Game {
     const { d } = this; this.him = { ...w.him };
     if (!this.begun) { this.begun = true; if (d.cue) w.cue(d.cue); }
     const far = off(this.who, w.him);
-    if (d.drops !== undefined && far < 1.7) { this.over = true; w.sound('slap', this.who); return; }
-    if ((this.gone = far > d.lost ? this.gone + w.dt : 0) > 1) return this.again(w);
+    if (d.drops !== undefined && far < guess('follow').caught) { this.over = true; w.sound('slap', this.who); return; }
+    if ((this.gone = far > d.lost ? this.gone + w.dt : 0) > guess('follow').gone) return this.again(w);
     if (this.rest > 0) { this.rest -= w.dt; return; }
     const to = this.back ? this.fallen! : this.point(this.n); this.facing = face(this.who, to); this.who = towards(this.who, to, d.pace * w.dt);
     if ((this.step += w.dt) > 1.9 / d.pace) { this.step = 0; w.sound('step', this.who, 0.7); }

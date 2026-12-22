@@ -1,10 +1,11 @@
 // Somebody old swings at men who are not afraid of him, and each time one of them has to fall, and nobody may see why. Behind him
 // there is a row of barrels; along it lie the things that will do it. He taps twice, and then he swings: that second is all there is.
 import { at, face, off, show, wall, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Ask } from '../../play/ask';
 
 interface Data { who: { id: string; dress: string }; /** one for each swing: where the thing is along the barrels (m), what it is, how many it takes, and whether he taps first */ swings: readonly { x: number; thing: 'tile' | 'hook' | 'rope'; men: number; taps: boolean; cue?: string }[]; dress: string; say?: string; /** how long the second is (s) */ open: number }
-const COME = 3.4, TAP = 0.55, FRONT = -3.4;
+const COME = guess('swing').comes, TAP = guess('swing').tap, FRONT = -3.4;
 class Swing extends Game {
   private n = 0; private t = 0; private hit = -1; private missed = -1; private fallen = 0; private readonly ask: Ask;
   constructor(private readonly d: Data) { super(); this.ask = { button: 'interact', ...(d.say && { say: d.say }) }; this.start = at(0, 2.2); this.pace = 4; this.view = { from: at(0, 8.6, 5.2), to: at(0, -2.5, 0.7) }; this.solids.push(wall(0, 0.6, 7, 0.45, 1.15), wall(-7.4, 2.5, 0.3, 2.4, 1.1), wall(7.4, 2.5, 0.3, 2.4, 1.1), wall(0, 4.6, 7.6, 0.3, 0.7)); }

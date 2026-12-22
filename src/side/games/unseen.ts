@@ -1,6 +1,7 @@
 // Among men with lamps. Outside their light, or behind something, he is not there. One that is taken from behind while no other one is
 // looking is out of it. Seen for too long, and a whistle goes: he begins again from the last place where he was safe.
 import { at, face, hides, off, show, towards, wall, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Vec } from '../../core/hook';
 import type { Ask } from '../../play/ask';
 
@@ -13,10 +14,10 @@ interface Data {
   start: readonly [number, number];
   /** where he has to get to; without it, all of them have to be out of it */
   to?: readonly [number, number];
-  say?: string; cue?: string; light?: number;
+  say?: string; cue?: string; /** when the first of them is out of it */ first?: string; light?: number;
 }
 interface Guard { d: Data['men'][number]; at: Vec; facing: number; n: number; rest: number; sure: number; down: boolean; dress: string }
-const FAR = 9, WIDE = 0.62, PACE = 1.5, SURE = 0.75, REACH = 1.7, HALF = 24;
+const N = guess('unseen'), FAR = N.far, WIDE = N.wide, PACE = N.pace, SURE = N.sure, REACH = N.reach, HALF = 24;
 class Unseen extends Game {
   private readonly men: Guard[]; private t = 0; private safe: Vec; private begun = false; private readonly ask: Ask; private taking: Guard | null = null;
   constructor(private readonly d: Data) {
@@ -56,7 +57,7 @@ class Unseen extends Game {
       if (g.sure >= 1) { w.sound('whistle', g.at); return this.again(w); }
     }
     const near = this.men.find((g) => !g.down && off(g.at, w.him) < REACH && Math.cos(face(g.at, w.him) - g.facing) < 0.2);
-    if (near) { this.taking = near; this.light(this.ask); if (this.heard(w) === 'done') { this.taking = null; near.down = true; near.sure = 0; this.dark(); w.sound('thud', near.at, 0.5); this.safe = { ...w.him, y: 0 }; } } else { this.taking = null; this.dark(); }
+    if (near) { this.taking = near; this.light(this.ask); if (this.heard(w) === 'done') { this.taking = null; if (this.d.first && !this.men.some((g) => g.down)) w.cue(this.d.first); near.down = true; near.sure = 0; this.dark(); w.sound('thud', near.at, 0.5); this.safe = { ...w.him, y: 0 }; } } else { this.taking = null; this.dark(); }
     if (!seen && !cars.length && this.d.to && off(w.him, this.start) > off(this.safe, this.start) + 5) this.safe = { ...w.him, y: 0 };
     if (this.d.to ? off(w.him, at(this.d.to[0], this.d.to[1])) < 1.5 : this.men.every((g) => g.down)) { this.over = true; this.dark(); }
   }

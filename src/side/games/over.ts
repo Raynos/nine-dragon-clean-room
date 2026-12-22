@@ -1,6 +1,7 @@
 // Over the roofs with somebody on his back, against a man who takes the stairs. A flat after a flat: he must be at each before the
 // other one knocks. No jump is wider than one that is safe with her, and a fall costs only time.
 import { at, off, show, towards, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 
 interface Data { /** roofs in order: x, z, half their size, how high */ roofs: readonly (readonly [number, number, number, number, number])[]; /** which of them are the flats, and what is said there */ flats: readonly { roof: number; cue?: string }[]; /** when the other one knocks at each (s) */ rival: readonly number[]; who: { id: string; dress: string }; load: { id: string; dress: string }; cue?: string }
 const LOW = 3;
@@ -24,7 +25,7 @@ class Over extends Game {
       const c = this.d.flats[this.next].cue; if (c) w.cue(c);
       w.sound('door', to); if (++this.next === this.d.flats.length) { this.over = true; return; }
       // (he gets his breath at the window while she is somebody's grandmother)
-      this.rest = 3; this.pinned = { ...w.him }; return;
+      this.rest = guess('over').breath; this.pinned = { ...w.him }; return;
     }
     if (this.t > this.d.rival[this.next]) { this.tries++; this.t = 0; this.next = 0; w.sound('door'); w.put(this.start); }
   }

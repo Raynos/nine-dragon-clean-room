@@ -1,10 +1,11 @@
 // Over open roofs, with two rifles on him. One shoots where he is going to be, every few seconds. The other shoots beside him on
 // purpose; when hers lands, the first one stops to wipe his glasses, and that is the time to run.
 import { at, off, show, towards, wall, hides, type GameKind, type Show, type Wise, type World, Game } from '../game';
+import { guess } from '../guesses';
 import type { Vec } from '../../core/hook';
 
 interface Data { shooter: { id: string; dress: string; at: readonly [number, number, number] }; friend: { id: string; dress: string; at: readonly [number, number, number] }; /** chimneys: x, z, half their size */ cover: readonly (readonly [number, number, number, number])[]; start: readonly [number, number]; to: readonly [number, number]; /** from one shot to the next (s) */ every: number; /** hers comes after so many of his */ after: number; /** how long he wipes them (s) */ wipes: number; cue: string }
-const AIM = 1.5, HIT = 0.75, SET = 0.28;
+const AIM = 1.5, HIT = guess('rifles').hit, SET = guess('rifles').set;
 class Rifles extends Game {
   private t = 0; private n = 0; private aim: Vec; private him: Vec; private was: Vec; private safe: Vec; private calm = 0; private marks: { at: Vec; hers: boolean; t: number }[] = []; private told = false; private flash = 0;
   constructor(private readonly d: Data) { super(); this.start = at(d.start[0], d.start[1]); this.aim = this.him = this.was = this.safe = this.start; this.solids.push(...d.cover.map(([x, z, hx, hz]) => wall(x, z, hx, hz, 2.2))); }

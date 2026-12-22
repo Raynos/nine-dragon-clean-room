@@ -20,6 +20,8 @@ export interface Spot { id: string; draw: string; x: number; y: number; w: numbe
 /** What lies in front of him, close up: a table, a shelf. While it is there he uses a finger, not his feet */
 export interface Table { back: string; spots: readonly Spot[]; taken: readonly string[]; /** goes up by one each time it was wrong */ wrong: number }
 
+export interface Foeman { id: number; at: Vec; facing: number; open: boolean; /** his health, 0 to 1 */ health: number }
+
 export interface World {
   dt: number;
   him: Vec;
@@ -37,6 +39,18 @@ export interface World {
   /** foes for a real fight, and how many of them still stand */
   send(foes: readonly { kind: string; at: Vec }[]): void;
   left(): number;
+  /** they, as long as they stand. `open`: he has lost his feet or his guard */
+  foes(): readonly Foeman[];
+  /** what the story kept of an earlier step (Quest.marks), or null */
+  chose(mark: string): string | null;
+  /** he loses his feet for so long (s) */
+  reel(id: number, secs: number): void;
+  /** he has got his breath back: his health is that (0 to 1), it does not go under `least` until he is told otherwise, and he is this quick */
+  brace(id: number, health: number, least: number, quick: number): void;
+  /** he goes over an edge, and does not come back */
+  drop(id: number): void;
+  /** everything in the fight goes at this share of its pace, until the next tick */
+  drag(share: number): void;
   /** blows of his that have landed since the last tick */
   landed(): number;
 }
@@ -55,6 +69,10 @@ export abstract class Game {
   full = false;
   /** what may be pressed now */
   asking: Asking | null = null;
+  /** real foes come into it: they need a ground they can find their way on */
+  readonly fights: boolean = false;
+  /** something that the story keeps, beside a choice (Quest.marks): which, and what came of it */
+  mark: { id: string; option: string } | null = null;
   /** time runs this much slower */
   slow = 1;
   table: Table | null = null;
@@ -97,6 +115,8 @@ export function hides(b: { x: number; z: number; hx: number; hz: number }, a: Ve
   }
   return lo < hi;
 }
+/** what somebody does in a fight: he goes up to the nearest, and then he fights */
+export function fighting(men: readonly Foeman[], him: Vec, or: Vec | null): Wise { return men.length ? { fight: true } : or && off(him, or) > 1.5 ? { to: or } : {}; }
 /** a quiet walk (m/s) */
 export const WALK = M.walkSpeed;
 /** the button most of them use, saying nothing but its own name */

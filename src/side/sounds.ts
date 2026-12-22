@@ -12,6 +12,7 @@ const MADE: Readonly<Record<string, Make>> = {
   whistle: { tone: 'square', hz: 2300, to: 2250, secs: 0.5, loud: 0.12 }, creak: { tone: 'sawtooth', hz: 210, to: 320, secs: 0.24, loud: 0.16 }, gasp: { hz: 1500, to: 2600, secs: 0.24, loud: 0.45, q: 1 }, lock: { hz: 1900, secs: 0.03, loud: 0.8, q: 3, again: 2, gap: 0.12 },
   pick: { hz: 1300, secs: 0.04, loud: 0.45, q: 2 }, lid: { tone: 'triangle', hz: 900, to: 700, secs: 0.12, loud: 0.25 }, no: { tone: 'sine', hz: 190, to: 140, secs: 0.3, loud: 0.4 }, yes: { tone: 'sine', hz: 660, to: 880, secs: 0.22, loud: 0.25 }, swing: { hz: 700, to: 1800, secs: 0.22, loud: 0.6, q: 1.2 },
   stick: { hz: 1000, secs: 0.05, loud: 0.9, q: 4 }, wind: { hz: 380, to: 620, secs: 2.2, loud: 0.35, q: 0.8 }, spark: { hz: 5200, secs: 0.03, loud: 0.5, q: 1, again: 4, gap: 0.04 }, snap: { hz: 1700, secs: 0.12, loud: 1.2, q: 0.8 }, shot: { hz: 500, to: 90, secs: 0.4, loud: 1.7, q: 0.5 }, ping: { tone: 'triangle', hz: 3100, to: 1700, secs: 0.35, loud: 0.2 },
+  splash: { hz: 700, to: 300, secs: 0.6, loud: 0.8, q: 0.6 }, rattle: { hz: 2100, secs: 0.05, loud: 0.6, q: 2, again: 12, gap: 0.08 },
   coin: { tone: 'triangle', hz: 2700, to: 2600, secs: 0.3, loud: 0.25, again: 2, gap: 0.09 },
 };
 export const SOUNDS = Object.keys(MADE);

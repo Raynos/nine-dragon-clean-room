@@ -47,7 +47,7 @@ const all = story(), sides = all.quests.filter((x) => x.kind === 'side').sort((a
 const free = (x: Quest): Quest => ({ ...x, opens: undefined, until: x.kind === 'side' ? 'never' : x.until, steps: x.steps.map((s) => ({ ...s, waits: undefined })) }) as Quest;
 /** and a fight or a walk is over when this page says so: nobody counts foes or places here */
 const DONE = new Map([...GOALS].map(([k, g]) => [k, { ...g, holds: undefined }]));
-const PLAYED: Readonly<Record<string, string>> = { tell: 'Catch a lie at cards', listen: 'Listen', dark: 'A stair with ten seconds of light', errands: 'What each of them needs', coin: 'One bet', over: 'A race with a load', guard: 'A night on guard', unseen: 'Not to be seen', table: 'The right one of many', follow: 'Keep up', hold: 'Hold a door, or open it', swing: 'Help, unseen', still: 'The one still second', catch: 'One long catch', lesson: 'Teach', creep: 'Not to be heard', rifles: 'Between two rifles', crowd: 'Hurt nobody', wind: 'Wind', squeeze: 'Breathe for him' };
+const PLAYED: Readonly<Record<string, string>> = { tell: 'Catch a lie at cards', listen: 'Listen', dark: 'A stair with ten seconds of light', errands: 'What each of them needs', coin: 'One bet', over: 'A race with a load', guard: 'A night on guard', unseen: 'Not to be seen', table: 'The right one of many', follow: 'Keep up', hold: 'Hold a door, or open it', swing: 'Help, unseen', still: 'The one still second', catch: 'One long catch', lesson: 'Teach', creep: 'Not to be heard', rifles: 'Between two rifles', crowd: 'Hurt nobody', doors: 'Men behind doors', water: 'A fight in black water', net: 'Hold the net', find: 'The one that is not like the others', duel: 'One man, and his room', above: 'From above', wind: 'Wind a wheel', squeeze: 'Breathe for him' };
 
 const stage = new Stage($('gl') as HTMLCanvasElement, 0xaeb8bd, 170), input = new Input(stage.canvas), touch = touchControls(input, coarse), hands = handsOf(input), clock = new TickClock();
 stage.boxes([{ x: 0, y: -0.5, z: -20, hx: 45, hy: 0.5, hz: 60 }], 0x8d8c86); stage.grid(90, 0);
@@ -59,18 +59,18 @@ for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { if (!aud
 // ---- the ground of one step: its walls, its people, its fight
 interface Ground { game: Game; playing: Playing; fight: Fight; cam: SpringCamera; framing: Framing; kit: Kit; crowd: Crowd; marks: Marks; drawn: Drawn; bot: SideBot | null; end(): void }
 let set: Ground | null = null, captions: Captions[] = [], heard: Heard[] = [], time = 0;
-async function ground(game: Game, level: number, fights: boolean): Promise<Ground> {
+async function ground(game: Game, level: number): Promise<Ground> {
   const phys = await Physics.create(), place = new Place(phys, { solids: [{ tone: 'floor', x: 0, y: -0.5, z: -20, hx: 45, hy: 0.5, hz: 60 }, ...game.solids], anchors: [], updrafts: [], labels: [], spawn: game.start });
-  const hero = new Mover(place, { ...game.start }), r = fights ? 14 : 3, fight = new Fight({ place, hero, level, seed: 1, nav: new GridNav(phys, { min: { x: -r, y: -1, z: -r }, max: { x: r, y: 5, z: r } }) });
-  const cam = new SpringCamera(phys), crowd = new Crowd(fight), marks = new Marks(fight), drawn = new Drawn(stage), playing = new Playing(game, fight, { cue: (n) => { for (const c of captions) c.cue(n); }, sound: (n, at, loud = 1) => sounds?.play(n, at, loud, hero.pos, cam.yaw) });
+  const hero = new Mover(place, { ...game.start }), r = game.fights ? 14 : 3, fight = new Fight({ place, hero, level, seed: 1, nav: new GridNav(phys, { min: { x: -r, y: -1, z: -r }, max: { x: r, y: 5, z: r } }) });
+  const cam = new SpringCamera(phys), crowd = new Crowd(fight), marks = new Marks(fight), drawn = new Drawn(stage), playing = new Playing(game, fight, { chose: (m) => (now ? quests.chose(now.id, m) : null), cue: (n) => { for (const c of captions) c.cue(n); }, sound: (n, at, loud = 1) => sounds?.play(n, at, loud, hero.pos, cam.yaw) });
   cam.yaw = 0; feel(fight, cam); stage.scene.add(crowd.group, marks.group);
   return { game, playing, fight, cam, framing: new Framing(cam, fight), kit: new Kit(fight), crowd, marks, drawn, bot: robot ? new SideBot(playing, { yaw: 0, pitch: 0 }) : null, end() { drawn.remove(); crowd.group.removeFromParent(); marks.group.removeFromParent(); } };
 }
 let wake: (() => void) | null = null;
 /** plays that game until it is over. When he falls it begins again */
-async function play(make_: () => Game, level: number, fights: boolean): Promise<Game> {
+async function play(make_: () => Game, level: number): Promise<Game> {
   for (;;) {
-    const next = await ground(make_(), level, fights); set?.end(); set = next; was = { ...next.fight.hero.pos }; Object.assign(feet, was);
+    const next = await ground(make_(), level); set?.end(); set = next; was = { ...next.fight.hero.pos }; Object.assign(feet, was);
     await new Promise<void>((done) => { wake = done; });
     if (next.game.over) return next.game;
     note('Again.');
@@ -98,12 +98,13 @@ async function step(q0: Quest, s: Step): Promise<void> {
   for (const c of captions) c.remove();
   captions = (e?.scenes ?? []).flatMap((id) => { const scene = LINES[q0.id]?.scenes.find((x) => x.id === id); return scene ? [new Captions(q0.id, scene, { log, voices, known: quests })] : []; });
   let game: Game | null = null;
-  if (e) for (const [i, p] of e.parts.entries()) game = await play(() => make(p, new Rng(`${q0.id} ${i} ${run} ${Math.random()}`)), q0.level, ['bout', 'guard', 'hold'].includes(p.kind));
-  else game = await play(() => new Post(g.do === 'press' ? g.ask! : g.do === 'use' ? { button: 'interact', say: g.verb } : g.do === 'look' ? { button: 'interact', say: 'Look' } : g.do === 'ride' ? { button: 'interact', say: 'Ride' } : null, g.do === 'stay' ? g.secs : 0), q0.level, false);
+  if (e) for (const [i, p] of e.parts.entries()) game = await play(() => make(p, new Rng(`${q0.id} ${i} ${run} ${Math.random()}`)), q0.level);
+  else game = await play(() => new Post(g.do === 'press' ? g.ask! : g.do === 'use' ? { button: 'interact', say: g.verb } : g.do === 'look' ? { button: 'interact', say: 'Look' } : g.do === 'ride' ? { button: 'interact', say: 'Ride' } : null, g.do === 'stay' ? g.secs : 0), q0.level);
   await quiet();
+  if (game?.mark) quests.mark(q0.id, game.mark.id, game.mark.option);
   if (g.do === 'choose') quests.choose(q0.id, s.id, game?.answer ?? optionsOf(s)[0].id); else quests.did(q0.id, s.id);
 }
-async function prepare(game: Game, level: number): Promise<void> { const next = await ground(game, level, false); set?.end(); set = next; was = { ...next.fight.hero.pos }; Object.assign(feet, was); }
+async function prepare(game: Game, level: number): Promise<void> { const next = await ground(game, level); set?.end(); set = next; was = { ...next.fight.hero.pos }; Object.assign(feet, was); }
 async function begin(id: string, from: StorySave | null = null): Promise<void> {
   const q0 = free(all.get(id)!), me = ++run;
   now = q0; save = from ? structuredClone(from) : newStory(); if (!from) fork = null;
