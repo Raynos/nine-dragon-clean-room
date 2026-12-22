@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T03:10:12.532769+00:00",
+  "updated": "2026-12-22T03:12:22.213674+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -481,12 +481,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-departures-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-crossline-departures-v3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
       "previousSources": [
-        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-station"
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-station",
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-departures-v2"
       ]
     },
     {
@@ -1687,10 +1688,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pip-and-rain-orchard-locker-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court"
+      ]
     },
     {
       "id": "pear-garden.tea-gazebo",
@@ -18746,10 +18750,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-cloud-atlas-frieze-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.stylized-guardian-lion",
@@ -29103,6 +29110,51 @@
     }
   ],
   "packs": [
+    {
+      "name": "Pip & Rain • orchard caretakers’ tool locker",
+      "desc": "A Pear Garden co-op locker in reclaimed cedar, faded green and brass, with a separate 93° hinged right door, real ventilation, hand-fork, dished trowel, twine spool and labeled planting bins. Three validated detail tiers preserve donor geometry bounds and shelf anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pip-and-rain-orchard-locker-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pip-and-rain-orchard-locker-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pip-and-rain-orchard-locker-v2-2.webp",
+        "previews/ultra-pip-and-rain-orchard-locker-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Cross-Line • clockwork departures",
+      "desc": "Freestanding five-service timetable with original period transit artwork, two grounded standards and actual rear vent baffles. Five independently moving, double-sided status cassettes flip in a native staggered glTF clip; exact original footprint. Three reimported tiers pass the sampled flip, footing and ventilation controls.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-crossline-departures-v3",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-through-tower-crossline-departures-v3-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-crossline-departures-v3-2.webp",
+        "previews/ultra-through-tower-crossline-departures-v3-3.webp"
+      ]
+    },
+    {
+      "name": "Cloud Atlas • Fort Ward carved frieze",
+      "desc": "Four distinct ruyi cloud carvings in an aged lacquer timber casing with open gaps and real stepped mouldings. Keeps the original 2.82 m rail spacing and wall footprint across three native detail tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-ward-cloud-atlas-frieze-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-fort-ward-cloud-atlas-frieze-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-fort-ward-cloud-atlas-frieze-v2-2.webp",
+        "previews/ultra-fort-ward-cloud-atlas-frieze-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Terrace • Cloud Canticle scholar stone",
       "desc": "Continuous wind-carved limestone on a hongmu-style cradle, five true sightlines, bronze inlay and hand-authored mineral banding. Three validated static native LODs share the original donor footprint and pivot.",
