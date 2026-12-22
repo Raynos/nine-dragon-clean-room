@@ -41,6 +41,8 @@ const RULES = {
 /** no mission lets him draw a bow yet: none falls */
 const NOT_YET: readonly Slot[] = ['bow'];
 
+/** Where what he leaves comes to lie: where he fell. Who only gave up stands there on his own feet, so it lies between the two of them */
+const lands = (f: Foe, to: Vec): Vec => { const { x, y, z } = f.pos; if (!f.yielded) return { x, y, z }; const d = Math.hypot(to.x - x, to.z - z) || 1, k = Math.min(1, d / 2) / d; return { x: x + (to.x - x) * k, y, z: z + (to.z - z) * k }; };
 export class Haul {
   readonly fallen: Fallen[] = [];
   private readonly ears: ((e: HaulEvent) => void)[] = []; private readonly known = new WeakSet<Fight>(); private readonly paid = new WeakSet<Foe>(); private readonly rng: Rng;
@@ -97,7 +99,7 @@ export class Haul {
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
   private pays(f: Foe): void {
-    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = { ...f.pos }, purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
+    if (this.paid.has(f) || !this.fight || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = lands(f, this.fight.hero.pos), purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
     const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)

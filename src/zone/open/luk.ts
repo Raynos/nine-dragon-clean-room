@@ -10,7 +10,7 @@ import type { Foe } from '../../foes/foe';
 import { partsOf, type Parts } from '../../yard/parts';
 import type { Mark } from '../../../pages/one/types';
 import { headed } from '../../one/standing';
-import { floorRound } from '../floor';
+import { floorRound, makesRoom } from '../floor';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
@@ -32,6 +32,7 @@ class Yard {
   /** he, and his rice, as they are before anything has happened */
   private stands(): void {
     const { o, mark: { at, facing } } = this, { game, fight } = o; this.sacks?.end(); this.rice?.end(); this.sacks = this.rice = null; this.late = 0.25;
+    makesRoom(o.game, at, o.game.marks['luk-in']);
     // (his floor is felt before the rice stands on it: he walks through his own sacks)
     const nav = floorRound(fight.phys, at); this.foe = null; if (!nav) return;
     // (the yard's long side lies across the way he looks, and nothing stands right before him)

@@ -13,7 +13,7 @@ import { partsOf, type Parts } from '../../yard/parts';
 import type { Mark } from '../../../pages/one/types';
 import { SWORD } from '../../hero/garments';
 import { headed } from '../../one/standing';
-import { floorRound } from '../floor';
+import { floorRound, makesRoom } from '../floor';
 import { headFight } from '../heads';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
@@ -36,6 +36,7 @@ class Hall {
   constructor(private readonly o: Zone, private readonly mark: Mark, private readonly rope: Vec) {}
   private stands(): void {
     const { o, mark: { at, facing } } = this, { game, fight } = o; this.late = 0.25;
+    makesRoom(o.game, at, o.game.marks['tsang-in']);
     const nav = floorRound(fight.phys, at, 4); this.foe = null; if (!nav) return; this.ropes = new Ropes(fight.phys, at, facing); this.ropes.end();
     const { foe, tsang } = tsangIn(fight, LEVEL, { ...at }, facing, { ropes: this.ropes, tries: this.tries, clean: o.visit.won.camps.includes(crews.tsang.clean), on: (e) => { if (e.type === 'beaten') this.beaten(); else if (e.type === 'bell') game.sound('bell', at); else if (e.type === 'count') this.counted = e.n; else if (e.type === 'up') this.counted = 0; } }, { nav });
     this.foe = foe; this.tsang = tsang; this.fights = false; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
