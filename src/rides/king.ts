@@ -19,6 +19,8 @@ export const KING = {
   bite: 0.5,
   /** whoever has fallen once, twice or oftener: so much of that bite is left, and so much longer is he spent, and rests. The first try is as hard as it ever was */
   eases: { bite: [1, 0.65, 0.45], waits: [1, 1.2, 1.5] },
+  /** right behind Tao is less than this to the side of him (m), and so fast he gets out of there (m/s) */
+  clear: 0.8, drags: 1.7,
   /** he bows this long before a beam (s) */
   bow: 1,
   /** with the beams: the blow lands this long before one (s) */
@@ -63,6 +65,9 @@ export class King implements Mind {
   fight(): boolean {
     const { f, b } = this, h = f.fight.hero.pos, g = this.ground(), w = way(f.pos, h), at = Math.atan2(w.x, w.z), due = this.due;
     b.face(h, this.spent > 0 ? 1.2 : 5);
+    // (right behind Tao he would be all that one sees of either: he drags himself out to the side, spent or not, as long as he need not bow)
+    const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), ahead = alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z);
+    if (ahead < 0.4 && ahead > -3 && Math.abs(me.l.x - he.l.x) < KING.clear && !f.act && due > KING.bow) { const side = Math.abs(he.l.x) > 0.25 ? -Math.sign(he.l.x) : me.l.x < 0 ? -1 : 1; b.go(fromCar(me.pose, { x: side * 1.15, y: CAR.roof, z: me.l.z }), KING.drags); return true; }
     if (this.spent > 0) return true;
     // (in a bend he swings from the high side, downhill)
     if (g.high && b.ready('slash')) { const yaw = this.passing.ride.cars[0].pose.yaw, facing = Math.cos(f.facing - yaw) > 0 ? 1 : -1; this.side = g.high * facing; }
@@ -70,7 +75,6 @@ export class King implements Mind {
     if (flat(f.pos, h) < 3.3 && when && Math.abs(angDiff(f.facing, at)) < 0.7) b.ask('slash');
     if (due < KING.bow) return true;
     // passed under, he is on the wrong side: he shoulders his way round to the front
-    const { ride } = this.passing, me = carAt(ride, f.pos), he = carAt(ride, h), ahead = alongAt(ride, me.i, me.l.z) - alongAt(ride, he.i, he.l.z);
     if (ahead < 0.4 && this.rounds < KING.roundFor && !f.act) {
       this.rounds += M.tick;
       // (first to the side Tao leaves him, then past)

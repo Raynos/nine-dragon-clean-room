@@ -44,6 +44,8 @@ export class Brake {
 export type RunEvent = { type: 'stretch'; to: Stretch } | { type: 'squeal' } | { type: 'fell' } | { type: 'up' } | { type: 'arrived' } | { type: 'men'; n: number };
 export interface RunOptions { line?: Asked; /** who fights him: one man with a blade as long as the roof is wide, or ten who drop on to it out of the dark */ against?: 'blade' | 'gang' | null; level?: number; seed?: number | string; /** begin so far along the line (m) */ from?: number }
 
+/** back on his feet, he has at least so long until the next beam (s) */
+const SEES = 1.8;
 export class Run {
   readonly rides: Rides; readonly ride: Ride; readonly roofs: Roofs; readonly fight: Fight; readonly moves: Moves; readonly passing: Passing;
   readonly hooks = new CarHooks(); readonly frame: Frame; readonly brake = new Brake();
@@ -165,6 +167,8 @@ export class Run {
     this.back += DT; this.black = clamp((this.back - (hero.dead ? 0.15 : 0.9)) * 4, 0, 1);
     if (this.back < 1.6) return;
     const p = this.roofs.point(this.stood.car, 0, clamp(this.stood.z, -CAR.hz + 2, CAR.hz - 3));
+    // (not with a beam just before him: he has to see it come. It goes by while it is still dark)
+    if ((this.passing.due(p)?.t ?? Infinity) < SEES && this.back < 1.6 + SEES + 0.5) return;
     fight.fighter.revive(); hero.revive({ ...p, y: p.y + 0.05 }, this.ride.cars[this.stood.car].pose.yaw, fight.fighter.maxHp); fight.shield = false; this.ride.aboard = this.stood.car;
     this.back = 0; this.tell({ type: 'up' });
   }

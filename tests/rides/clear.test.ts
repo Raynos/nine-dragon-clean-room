@@ -77,7 +77,8 @@ describe('he is in the picture', () => {
     expect(r.gone.filter((g) => g.pictures > 2).map((g) => `${g.from.toFixed(1)} s, ${g.pictures} pictures: ${g.why}`)).toEqual([]);
     expect(Math.max(r.most.left, r.most.right)).toBeLessThan(CLEAR.lens.side + 0.001); expect(r.most.up).toBeLessThan(CLEAR.lens.up + 0.001);
     // (every beam is in the picture for 1.2 s before it is over him, unless he hung beside the train just then and the lens looked for his way back, whoever he fights and whatever the picture's shape; and the King does not fill the middle of it)
-    expect(r.beams.length).toBe(r.run.course.beams.length); expect(r.beams.filter((b) => b.seen < 1.2 && !b.off).map((b) => `crossing ${b.crossing}, metre ${b.s}: ${b.seen.toFixed(1)} s, before that ${b.hid}`)).toEqual([]);
+    // (he is not put back on his feet with a beam just before him: that one goes by in the dark, and does nothing to him)
+    expect(r.beams.length + r.dark.length).toBe(r.run.course.beams.length); expect(r.dark.length).toBeLessThanOrEqual(r.run.falls); expect(r.dark.filter((b) => b.took > 0)).toEqual([]); expect(r.beams.filter((b) => b.seen < 1.2 && !b.off).map((b) => `crossing ${b.crossing}, metre ${b.s}: ${b.seen.toFixed(1)} s, before that ${b.hid}`)).toEqual([]);
     for (const f of r.fills) expect(f.pictures, `the King before the middle, crossing ${f.crossing}, of ${f.of}`).toBeLessThan(Math.max(30, f.of * 0.05));
   }, 200_000);
   it('the broken one: a house front across the rails is seen, wherever it is', async () => {
