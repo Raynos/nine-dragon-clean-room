@@ -1069,7 +1069,7 @@ room, then used wherever a mission names it.
 | K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Open   |
 | K7   | Carrying people, and a coffin     | P7                | –    | Open   |
 | K8   | A building that comes apart       | B10a, P7          | 17   | Open   |
-| K9   | Live presses inside a scene       | F1                | –    | Open   |
+| K9   | Live presses inside a scene       | F1                | –    | Done   |
 | K10  | Buttons: click, knock, hold, wind | T1                | –    | Done   |
 | K11  | Goals, and Kang's counter         | T1                | –    | Done   |
 | K12  | Looking and counting              | T1                | –    | Done   |
