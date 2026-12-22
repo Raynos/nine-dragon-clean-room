@@ -13,6 +13,7 @@ const at = (mix: Mix, secs = 2.5): Bed => [mix, secs];
 /** the stair street and the theatre's steps in heavy rain; `house`: how much of the audience comes out through the door */
 const RAIN: Mix = { rain: 0.55, wind: 0.1, below: 0.1 }, door = (house: number, rain = 0.45, secs = 4): Bed => at({ ...RAIN, rain, house }, secs);
 /** high outside, over the city */ const HIGH: Mix = { wind: 0.28, town: 0.6, hum: 0.1, below: 0.1 };
+/** a dry terrace over the gorge towards evening, with a stall on it */ const EVENING: Mix = { town: 0.75, market: 0.22, wind: 0.14, hum: 0.12, below: 0.1 };
 /** the theatre's stairwell and the flats on it, with their neighbours behind the walls */ const HOUSE: Mix = { inside: 0.35, town: 0.2, hum: 0.12, below: 0.12 };
 /** nothing: a film, or something that makes its own sound (the train: m2/train.ts) */ const NONE: Mix = { below: 0.06 };
 
@@ -31,5 +32,6 @@ export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
   },
   m5: { home: at(HOUSE), switch: at({ switches: 0.5, below: 0.18 }), steps: at({ wind: 0.32, town: 0.5, below: 0.12 }), roof: at({ ...HIGH, wind: 0.25, town: 0.8 }), house: at({ ...HOUSE, house: 0.15 }) },
   // (inside a house that comes down: its own sounds are fall.ts's; under them its groaning air, and afterwards dust)
-  m6: { block: at(HIGH), c7: at(NONE, 0.3), fall: at({ dust: 0.45, below: 0.2, wind: 0.15 }), theatre: at({ dust: 0.4, below: 0.3 }), c8: at(NONE, 1), street: at({ dust: 0.6, wind: 0.15, below: 0.1 }, 4) },
+  // (the terrace on a dry afternoon: the town over the gorge, the noodle stall; and the house behind the open door while the play is on)
+  m6: { terrace: at(EVENING), 'his-play': at({ ...EVENING, house: 0.22 }), block: at(HIGH), c7: at(NONE, 0.3), fall: at({ dust: 0.45, below: 0.2, wind: 0.15 }), theatre: at({ dust: 0.4, below: 0.3 }), c8: at(NONE, 1), street: at({ dust: 0.6, wind: 0.15, below: 0.1 }, 4) },
 };
