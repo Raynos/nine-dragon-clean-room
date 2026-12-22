@@ -34,20 +34,23 @@ for (o,b,f),r in g.items():
     s=f"`{r[0]['floor']}`"+(f' and {len(r)-1} more' if len(r)>1 else '')+f" at {at(r[0]['at'])}: {r[0]['narrowest']} of {r[0]['width']:.0f} m left beside `{r[0]['by'][0]}`"
     for w in sorted({o,f}): L[w]['Streets with less than 1.2 m left'].append(s)
 for q in C['air']: L[q['owner']]['In air that must stay clear'].append(f"`{q['piece']}` at {at(q['at'])}, {q['deep']} m into {q['air']}")
+PN=json.load(open(D+'/pins.json')); assert PN['version']==V['id'],'pins.py is of another join'
+for q in PN['bad']: L[q['lane'] if q['lane'] in WHO else 'skeleton']['Pins that hold like clamps'].append((q['lane'].capitalize()+': ' if q['lane'] not in WHO else '')+f"`{q['piece']}` on `{q['on']}`: {q['joints']} joints, {q['metres']} m, at {at(q['at'])}")
+if os.path.exists(D+'/hang.json'):
+    HG=json.load(open(D+'/hang.json')); assert HG['version']==V['id'],'hang.py is of another join'
+    for q in HG['hang']: L[q['owner']]['Hangs from what it should carry'].append(f"`{q['piece']}` at {at(q['at'])}, from {', '.join('`'+v+'`' for v in q['by'][:3])}")
 for r in collections.OrderedDict((q['piece'],q) for q in C['hangs']).values(): L[r['owner']]['No touching way to the rock'].append(f"`{r['piece']}` at {at(r['at'])}, said to stand on {', '.join('`'+v+'`' for v in r['on'])}")
 g=collections.defaultdict(list); [g[q['owner'],fam(q['floor']) if q['owner']!='upper' else re.sub(r'\.\d+$','.N',q['floor'])].append(q) for q in C['buried']]
 for (o,_),r in g.items(): L[o]['Floors inside the rock, with no room cut'].append(f"`{r[0]['floor']}`"+(f' and {len(r)-1} like it' if len(r)>1 else '')+f" at {at(r[0]['at'])}: up to {r[0]['inside']} m in")
 for q in C['kept']:
     if q['building']!='u.new': L[q['owner']]['In space the skeleton keeps'].append(f"`{q['piece']}` at {at(q['at'])}: {q['deep']} m into {q['space']}")
-OTHER='Tested in another shape, weight or strength than drawn'
-S=json.load(open(D+'/asdrawn.json')); assert S['version']==V['id'],'asdrawn.py is of another join'
-say={'stand-in':'Another body is tested in their place','shape':'Another shape','hollow box':'Houses, each tested as one hollow box','hand mark':'Bolted by a mark, with a sum by hand','extra block':'Held by a concrete block that is tested but not drawn','weight':'Weight set by hand','material':'Look like another material'}
-for k,words in say.items():
-    for o in ('skeleton','band','under','upper'):
-        b=sorted((q for q in S['buildings'] if q['own']==o and q['sort']==k),key=lambda q:-q['n'])
-        if not b: continue
-        more=lambda q:(f", {q['volume']:.0f}% of the drawn volume" if q.get('volume') else '')+(f", {q['why'][0][0]}" if k in('material','weight') and q['why'][0][0] else '')
-        L[o][OTHER].append(f"{words}: {sum(q['n'] for q in b)} pieces, {sum(q['blocks'] for q in b)} blocks in the test. Most in "+', '.join(f"`{q['building']}` ({q['n']}{more(q)})" for q in b[:5])+(f', and {len(b)-5} more' if len(b)>5 else ''))
+OTHER='Tested kinder than drawn: deeper, bigger, stronger or lighter'
+S=json.load(open(D+'/asdrawn.json')); assert S['version']==V['id'],'asdrawn.py is of another join'; SIZE={q['id']:(q['own'],q['size']) for q in json.load(open(D+'/all/pieces.json'))}; g=collections.defaultdict(list)
+for i,v in S['kinder'].items():
+    o=SIZE[i][0]; f=i.split('.'); g[o,re.sub(r'\d+$','','.'.join(f[:2]) if f[0] in('u','d') else f[0]),re.sub(r'[\d-]+$','',f[-1]) or 'N',tuple(sorted(v))].append((min(v.values()) if min(v.values())<1 else max(v.values()),i,v))
+for (o,f,e,w),r in sorted(g.items(),key=lambda t:-len(t[1])):
+    if sum(1 for _ in L[o][OTHER])>=30: continue
+    r.sort(); m=r[len(r)//2]; L[o][OTHER].append(f"`{f}`, `{e}`: {len(r)} pieces, "+'; '.join(k+(f" {v:.2f} times" if v!=1 else '') for k,v in m[2].items())+f". Such as `{m[1]}`")
 FEET='Feet drawn into other feet or buildings'
 F=json.load(open(D+'/feet.json')); assert F['version']==V['id'],'feet.py is of another join'; g=collections.defaultdict(list); rest=collections.Counter(); [g[tuple(q['owners']),q['sort'],fam(q['a']),fam(q['b'])].append(q) for q in F['pairs'] if q['tell']]
 for (o,s,a,b),r in sorted(g.items(),key=lambda t:(len(set(t[0][0]))<2,-max(q['deep']*q['plan'] for q in t[1]))):
@@ -55,11 +58,22 @@ for (o,s,a,b),r in sorted(g.items(),key=lambda t:(len(set(t[0][0]))<2,-max(q['de
     if len(set(o))==1 and sum(1 for s_ in L[o[0]][FEET] if not s_.startswith('With'))>=15: rest[o[0]]+=len(r); continue
     for w in sorted(set(o)): L[w][FEET].append(('With another owner: ' if len(set(o))>1 else '')+f"{q['a']} in {q['b']}"+(f', and {len(r)-1} like it' if len(r)>1 else '')+f": {q['deep']} m deep over {q['plan']} m2, carrying {q['mn'][0]:.1f} and {q['mn'][1]:.1f} MN, at {at(q['at'])}")
 for o,k in rest.items(): L[o][FEET].append(f'{k} more pairs inside this lane; feet.py names them')
-n=sum(S['total'].values()); dr,ho=S['total'].get('as drawn',0),S['total'].get('hollow box',0); none=sum(len(l) for k in 'AB' for l in U[k].values()); walked=sum(q['how']=='reached' for q in K['floors'])
-four=['Four numbers of this join:','',f"- pairs of buildings inside each other: **{len(C['inside'])}**",f"- pieces that no test sees: **{none}** of {n}",f"- floors reached on foot: **{walked}** of {len(K['floors'])}",f"- pieces tested as they are drawn: **{dr/n*100:.0f}%** ({dr} of {n}). Another {ho/n*100:.0f}% are houses: one box in the drawing, one hollow box in the test",'']
+n=sum(S['total'].values()); none=sum(len(l) for k in 'AB' for l in U[k].values()); FL=json.load(open(D+'/floors.json')); assert FL['version']==V['id'],'floors.py is of another join'; st=FL['street']; pl=FL['places']; AF=D+'/plan-all.json'; AR=json.load(open(AF)).get('sum') if os.path.exists(AF) else None
+four=['**First line:** '+V.get('first','no answer yet')+'.','','The numbers of this join:','',f"- pairs of buildings inside each other: **{len(C['inside'])}**",f"- pieces that no test sees: **{none}** of {n}",f"- pieces tested as drawn or on the safe side: **{int(100*S['safe']/n)}%** ({S['safe']} of {n}); tested kinder than drawn: **{len(S['kinder'])}**",f"- streets, galleries, bridges and stairs reached on foot: **{st.get('reached',0)}** of {sum(st.values())}",f"- places of the missions reached on foot: **{sum(p['how']=='reached' for p in pl)}** of {len(pl)}",f"- house blocks with a reached street at the wall: **{FL['homes'][0]}** of {FL['homes'][1]}"]
+if AR: assert AR['version']==V['id'],'the air check is of another join'; four.append(f"- pieces in the air, by what is drawn: **{AR['floating']}**; held at one side only: **{AR['oneSide']}**; on too small a seat: **{AR['other']}**; decks too thin if they were concrete: **{AR['decksAsConcrete']}**")
+four+=['','The whole way on foot:','']+[f"- {'yes' if ok else '**no**'}: {t_}{'; '+d if d else ''}" for t_,ok,d in FL['ways']]+['']
+OWES={'the station':'skeleton','the terminus in the rock':'skeleton','the company lift':'skeleton','the storm doors':'skeleton','the burial wall and stair':'under','the water main':'upper','the cells':'upper','the New Tower, floor 40':'upper'}      # the lead's decision of 22 December
+owed=[(OWES.get(p['place'],'nobody yet'),p['place'],p['missions'],p['how']) for p in pl if p['how'] in ('no floor to stand on','not in the model')]; four+=['Mission places still owed, by owner:','']+([f"- [ ] {o}: {n_} (M{m.replace(' ',', ')}), {h}" for o,n_,m,h in sorted(owed)] or ['- none'])+['']
+for h in ('cut off',): four+=[f"Mission places, {h}: "+(', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')+'.','']
+IF=D+'/islands.json'
+if os.path.exists(IF):
+    I=json.load(open(IF)); assert I['version']==V['id'],'islands.py is of another join'
+    for q in sorted(I['islands'],key=lambda q:-q['brings']):
+        o='under' if q['own'].startswith('d.') else 'upper' if q['own'].startswith('u.') else 'skeleton'; T_='Gaps on foot, the ones that bring most first'
+        if len(L[o][T_])<20: L[o][T_].append(f"`{q['own']}` at {at(q['at'])}: {q['level']} m along and {q['up']:+.1f} m up to `{q['to']}`; joins {q['brings']} floors")
 print('\n'.join(four))
 out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','',*([f"Built from commit `{V['commit']}`. The last change of each lane in it:",'']+[f"- {w}: `{c.split(' ',1)[0]}` {c.split(' ',1)[1]}" for w,c in V['lanes'].items()]+[''] if V.get('lanes') else []),*four]
-MUST=('Feet drawn into','In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
+MUST=('Pins that hold like clamps','Hangs from what','Feet drawn into','In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
 for o in ('skeleton','band','under','upper'):
     out+=[f'### {WHO[o]}','']
     for t in sorted(L[o],key=lambda t:not t.startswith(MUST)): out+=[f"**{'MUST. ' if t.startswith(MUST) else ''}{t}** ({len(L[o][t])})",'']+[f'- [ ] {s}' for s in L[o][t]]+['']

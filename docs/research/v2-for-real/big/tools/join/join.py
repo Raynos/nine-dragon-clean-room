@@ -93,7 +93,7 @@ def seams(P,shapes):
 def shared_words(A):
     """city/look.c has a word() of its own since b8b522d9, and the under city's patch wants to put in another. Then its lines about words are left out of the copy, and its puddles and rooms stay"""
     s=open(A+'/patch_ts.py').read()
-    if 'float word(' not in open(A+'/look.c').read() or 'wglyph' not in s: return False
+    if 'float word(' not in open(A+'/look.c').read() or 'wglyph' not in s or 'I int uword(' in s: return False      # since 75dcdb4c the patch goes into the shared word() itself
     l=s.split('\n'); cut=[i for i,v in enumerate(l) if v.startswith(('    a=" static V SUN,SC,SKT,SKH;"','    for a,b in (("glyph(un*7'))]
     if len(cut)!=2 or s.count("if '# real words' not in t:")!=1: sys.exit('patch_ts.py has changed: look at shared_words() again')
     open(A+'/patch_ts.py','w').write('\n'.join(v for i,v in enumerate(l) if i not in cut).replace("if '# real words' not in t:","if False:")); return True
