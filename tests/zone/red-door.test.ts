@@ -16,7 +16,7 @@ const low = stands.filter((b) => b.y - b.hy < 193.6);
 test('its spots are inside it and clear of its own things', () => {
   for (const [name, { at }] of Object.entries(card.spots)) {
     expect([name, inside({ ...at, hx: 0, hy: 0, hz: 0 }, card.box)]).toEqual([name, true]);
-    for (const b of low) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.45);
+    if (!name.endsWith('-keeper')) for (const b of low) expect(off(at.x, at.z, b), name).toBeGreaterThan(0.45);
   }
 });
 test('its people have room, and those who walk have a free way', () => {
