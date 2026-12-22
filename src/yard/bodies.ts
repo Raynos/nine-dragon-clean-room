@@ -91,13 +91,16 @@ const coming = (gone: number, left: number, all: number): number => (left < SWIN
 
 Object.assign(MORE, FOE_BLOWS);
 
+const ownOf = (kind: string) => (kind in FOE_CLIPS ? bodiesOf(kind) : null);
+/** who the n-th man of a kind is: what partsOf() (parts.ts) is asked for before his body is made */
+export const roleOf = (kind: string, n: number): GangRole => { const roles = ownOf(kind)?.roles ?? GANG[kind as GangKind] ?? GANG.cleaver_boy; return roles[n % roles.length]; };
 export class FoeBody {
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private last: Foe['struck'] = null; private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
   /** `who`: he was somebody before he fought, and keeps that body and those clothes. What he holds and how he stands are his kind's */
   constructor(public foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'>, parts?: Parts) {
-    const own = foe.kind.id in FOE_CLIPS ? bodiesOf(foe.kind.id) : null, roles = own?.roles ?? GANG[foe.kind.id as GangKind] ?? GANG.cleaver_boy, role = roles[foe.id % roles.length];
+    const own = ownOf(foe.kind.id), role = roleOf(foe.kind.id, foe.id);
     const { params, seed, outfit } = who ?? role, fittings = who?.fittings;
     this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;

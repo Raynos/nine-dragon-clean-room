@@ -24,8 +24,9 @@ import { hookPicture, Sight } from '../../src/move/sight';
 import { HisSounds } from '../../src/audio/his-sounds';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
-import { FoeBody, HeroBody } from '../../src/yard/bodies';
-import { heroParts, type Parts } from '../../src/yard/parts';
+import * as THREE from 'three/webgpu';
+import { FoeBody, HeroBody, roleOf } from '../../src/yard/bodies';
+import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
 import type { Hero } from '../../src/hero/hero';
@@ -149,6 +150,19 @@ export class OneGame implements PlayedGame {
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
     this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
+  }
+  private making: Promise<void> = Promise.resolve();
+  /** Bodies for men who come later, by the name of their kind (foe.kind.id), made now: one after the other, their shaders between the pictures, each drawn once too small to be seen. So many lie ready then; those that do already count */
+  readies(kinds: Readonly<Record<string, number>>): Promise<void> {
+    const { spare, scene, camera } = this, at = new THREE.Vector3(), picture = (): Promise<void> => new Promise((r) => { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => r()); else setTimeout(r); });
+    for (const [id, n] of Object.entries(kinds)) for (let k = 0; k < n; k++) void partsOf(roleOf(id, k));
+    return (this.making = this.making.catch(() => undefined).then(async () => {
+      for (const [id, n] of Object.entries(kinds)) for (let k = 0; k < n; k++) {
+        const have = (): number => spare.filter((x) => x.foe.kind.id === id).length; if (have() >= n) break; const parts = await partsOf(roleOf(id, k)); await picture();
+        const b = new FoeBody({ kind: { id }, id: k, gone: true, struck: null } as unknown as Foe, 'npc', undefined, parts), { group } = b.body; this.light.edge?.on(group); await this.view.makes?.(group);
+        group.scale.setScalar(0.001); group.position.copy(camera.getWorldDirection(at).multiplyScalar(4).add(camera.position)); scene.add(group); await picture(); await picture(); group.scale.setScalar(1); scene.remove(group); spare.push(b);
+      }
+    }));
   }
   private bodies(world: number): void {
     const { fight, foes, spare, feet, scene, shown } = this, now = new Set(fight.foes);

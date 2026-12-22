@@ -48,7 +48,7 @@ let crowd: (() => Promise<void>) | null = null, made: Promise<void> = Promise.re
 export const mission: Mission = {
   id: 'm1', beats: M1, starts: BEATS, places: { car: { build: car, mark: 'seat' }, market: { build: async (drift) => { await made; return market(drift); }, mark: 'lies' } },
   scenes: { three: 'roof', five: 'roof', gap: 'gap', over: 'gap', ten: 'gap', ho: 'ho', fight: 'fight', c2: null, c3: null }, streets: { hatch: 'street-before' }, after: 'street-after', ends: 'pillar',
-  parts: { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', wreck: 'wreck' },
+  parts: { hatch: 'car', three: 'roof', five: 'plank', gap: 'gap', over: 'gap', fight: 'duel', wreck: 'wreck' },
   dusk: { c1: 0, bucket: 0, hatch: 0.03, three: 0.08, five: 0.22, gap: 0.34, over: 0.44, ten: 0.62, ho: 0.82, c2: 0.86, 'both-hands': 0.88, fight: 0.9, c3: 1 },
   async opened(game) {
     // (bodies take their time to make, the guards' and the film's people's: that is done while the first talk is on, not before the first picture and not in a fight)
