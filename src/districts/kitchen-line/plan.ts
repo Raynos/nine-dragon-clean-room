@@ -11,7 +11,7 @@ export const TOPS = { low: 269.4, high: 288, ceiling: 255.2, homes: 257 } as con
 export const PLAN: StreetPlan = {
   id: 'kitchen-line', seed: 3077,
   way: [
-    { at: [-152.94, FOOT, -36.13], free: 7.2 }, { at: [-155.89, FOOT, -33.91], free: 7.2 }, { at: [-158.44, FOOT, -31.02], free: 7.2 }, { at: [-160.96, FOOT, -27.12], free: 7.2 }, { at: [-163.07, FOOT, -23.24], free: 6.4 }, { at: [-165.55, FOOT, -18.4], free: 5.6 },
+    { at: [-141.6, FOOT, -53.6], free: 6.8 }, { at: [-144.4, FOOT, -47], free: 6.8 }, { at: [-147, FOOT, -40.2], free: 6.8 }, { at: [-152.94, FOOT, -36.13], free: 7.2 }, { at: [-155.89, FOOT, -33.91], free: 7.2 }, { at: [-158.44, FOOT, -31.02], free: 7.2 }, { at: [-160.96, FOOT, -27.12], free: 7.2 }, { at: [-163.07, FOOT, -23.24], free: 6.4 }, { at: [-165.55, FOOT, -18.4], free: 5.6 },
     { at: [-167.4, FOOT, -14.5], free: 5.6, over: 5 }, { at: [-169.9, FOOT, -8.68], free: 5.6, over: 5 }, { at: [-171.3, FOOT, -5.6], free: 5.4 }, { at: [-174.2, FOOT, 0.4], free: 4.4 }, { at: [-174.6, FOOT, 6], free: 1.6 }, { at: [-178.2, FOOT, 13], free: 5 }, { at: [-184.2, FOOT, 21.27], free: 6.4 },
   ],
   fronts: [

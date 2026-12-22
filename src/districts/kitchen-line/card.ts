@@ -15,20 +15,30 @@ import type { Card } from '../../zone/city/district';
 
 /** the paving, in the city's metres */
 export const FOOT = 250.12;
+const roof = (x: number, z: number, facing: number): Mark => ({ at: { x, y: 269.46, z }, facing });
 const spot = (x: number, z: number, facing: number): Mark => ({ at: { x, y: FOOT + 0.04, z }, facing });
 export const card: Card = {
   id: 'kitchen-line', number: 3, name: 'Kitchen Line',
-  box: { min: { x: -200, y: 248, z: -40 }, max: { x: -150, y: 290, z: 28 } },
+  box: { min: { x: -200, y: 248, z: -56 }, max: { x: -150, y: 290, z: 28 } },
   // the city's plain blocks and what it hangs on them: all four are built anew here, side by side, and so is the gate's middle
   covers: [
     { min: { x: -166, y: 249, z: -22 }, max: { x: -150, y: 276, z: -2 } }, { min: { x: -178, y: 249, z: -22 }, max: { x: -160, y: 276, z: -2 } }, { min: { x: -177.2, y: 249, z: 1 }, max: { x: -160, y: 276, z: 20 } },
     { min: { x: -199, y: 250.2, z: -18.9 }, max: { x: -181, y: 294, z: -2 } }, { min: { x: -199, y: 250.2, z: 1 }, max: { x: -181, y: 294, z: 20 } },
-    // the great arcade behind the cooks' yard, and the pier by the gate (bodies.json holds what was in these two)
+    // the great arcade behind the cooks' yard, and the pier by the gate (bodies.json holds what was in these and in the next two)
     { min: { x: -204, y: 249.95, z: -50 }, max: { x: -173.4, y: 300, z: -14 } }, { min: { x: -182.4, y: 247, z: -11.7 }, max: { x: -175.6, y: 270, z: -4.9 } },
+    // and the tall house and the high trestle's legs at the northern end
+    { min: { x: -178, y: 249.95, z: -64 }, max: { x: -160.5, y: 342, z: -38 } }, { min: { x: -160.5, y: 249.6, z: -78 }, max: { x: -131, y: 336.5, z: -44 } },
+  ],
+  ways: [
+    // (north along the cliff, down to the coffin homes by the stair at the edge, and south to the long tables)
+    { at: { x: -142.6, y: FOOT, z: -51.2 }, facing: 2.74, wide: 9, high: 5, to: 'hanging-village' }, { at: { x: -137.8, y: FOOT, z: -42.4 }, facing: 0.79, wide: 4, high: 4, to: 'coffin-row' }, { at: { x: -183.4, y: FOOT, z: 18 }, facing: -0.39, wide: 8, high: 5, to: 'kitchen-line-arm' },
   ],
   spots: {
-    start: spot(-160, -28.5, -0.48), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
-    /** ways in: from West Market along the cliff, and from the south arm */ 'from the market': spot(-146, -40, -1.1), 'from the arm': spot(-192, 39, 2.8),
-    food: spot(-176.8, 7, -1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), camp: spot(-171, -27, 1.1), rare: spot(-197, 0, 1.57), view: spot(-158.5, -26, 2.1),
+    start: spot(-160, -28.5, -0.48), /** the terminus' street door, where mission 2 lets him out, and the travel stop before it */ station: spot(-194.8, -0.7, 1.57), stop: spot(-192.6, -2.6, -1.57), gate: spot(-168.6, -12, -0.42), square: spot(-176, 1.5, -0.4), south: spot(-186, 24, 2.7),
+    /** ways in: along the cliff from the north, and from the long tables */ 'from the north': spot(-146, -40, -1.1), 'from the tables': spot(-190.4, 35, 2.8),
+    food: spot(-174.6, 6, 1.57), shop: spot(-175, 12, 1.57), giver: spot(-183.6, 2, 1.2), /** in the yard, between the stalls' backs and the cooks' houses */ camp: spot(-175.2, -27.5, 1.1), /** two or three who walk from the yard to the square and back */ patrol: spot(-161, -26, -0.44), rare: spot(-190.5, 2.4, 1.57),
+    view: spot(-158.5, -26, 2.1), /** the kitchens on the roofs, under the rails, and the lift for bowls */ roof: roof(-165.4, -9, 0), lift: roof(-165.6, -7, 0),
+    /** six places for something hidden: behind the roof's cistern, on the row's roof, under the high trestle, behind the last cook, in the lane by the station, at the gate's foot */
+    'find 1': roof(-172, -8, 1.2), 'find 2': roof(-165.6, 14.6, 3.1), 'find 3': spot(-153, -51.6, 0.5), 'find 4': spot(-175.1, -36.2, 0.9), 'find 5': spot(-188.2, -4.8, 0), 'find 6': spot(-161.9, -6.9, -1.2),
   },
 };
