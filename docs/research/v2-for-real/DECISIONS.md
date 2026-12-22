@@ -300,6 +300,26 @@ document. Planning is still open: more will be added before the plan is locked.
 - **Large open-weight models** (voices, music, effects) run on the owner's second Mac, and the
   results are copied here. They are not downloaded again.
 
+## Mission 1 before the lock (22 December, 11:00)
+
+- The part of the city that mission 1 plays in is built before the rest is locked. Only its own cut
+  goes into the game: the market hall and the outlines of the gorge, with no paths and no names.
+
+## The city goes faster (22 December, 11:14)
+
+The owner said yes to four things. Where they differ from older rules, these count.
+
+- **Walk it now:** the whole city goes on a test page at once, grey and marked as unfinished,
+  before it is locked. Nothing falls on that page. The public game stays as it is.
+- **One storm is enough:** a district may be decorated and opened once it stands in one full
+  storm. The owner gets the list of what is still weak. Shaking the weights five times and the
+  85 % limit no longer hold anything up. The Red Door and its neighbours keep the strict test,
+  because the story brings that house down.
+- **Six at once:** after the Red Door is finished, six teams may finish six districts at the same
+  time, always as many above the start as below. This replaces "one at a time".
+- **The Gauge:** its hidden inside may be rebuilt on the main tower's pattern, if repairs have not
+  worked by 13:00. Its outside and the spiral street stay as approved.
+
 ## The story is locked (22 December, night)
 
 The owner let the lead fix the story once more and lock it. The second outside reader gave
