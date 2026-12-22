@@ -6,8 +6,9 @@ import { GANG, type GangRole } from '../../hero/gang';
 import type { HeroActionName, HeroState } from '../../hero/state';
 import { type FoeBody, HeroBody, SWORD } from '../../yard/bodies';
 import { TIMES } from '../../yard/times';
-import { CLIP_OF, CLIPS, type MoveClip } from '../clips';
+import { CLIP_OF, CLIPS, HIS, type MoveClip } from '../clips';
 import type { Moves } from '../moves';
+import type { HalfStep, Stoop, Swerve } from '../arts/forms';
 import { Slide } from '../arts/slide';
 import { Stop } from '../arts/stop';
 import type { Zhen } from '../zhen';
@@ -15,9 +16,9 @@ import { lifted, raise } from './point';
 
 /** the heavy blow of his sword: the Draw is the same one, let go later, and looks as that one looks */
 export const HEAVY = WEAPONS.jian.heavy;
-const SECS: Record<MoveClip, readonly [number, number, number]> = { inch: [0.1, 0.07, 0.43], wrap: [0.12, 0.06, 0.26], false: [0.1, 0.07, 0.31], slide: [0.12, 0.2, 0.14], stop: [0.1, 0.2, 0.3] };
+const SECS: Record<MoveClip, readonly [number, number, number]> = { inch: [0.1, 0.07, 0.43], wrap: [0.12, 0.06, 0.26], false: [0.1, 0.07, 0.31], slide: [0.12, 0.2, 0.14], stop: [0.1, 0.2, 0.3], short: [0.07, 0.06, 0.31], joint: [0.12, 0.06, 0.34], yoke: [0.24, 0.12, 0.59], wedge: [0.3, 0.08, 0.42], stoop: [0.12, 0.4, 0.3] };
 /** the clips where the body looks for them, until its own list takes other people's (the sword's row, P3) */
-export function register(): void { Object.assign(BLOWS, CLIPS); Object.assign(SWORD, CLIP_OF, { draw: SWORD[HEAVY.id] }); Object.assign(TIMES, SECS); Object.assign(GANG, { 'zhen-practice': [ZHEN] }); }
+export function register(): void { Object.assign(BLOWS, CLIPS); Object.assign(SWORD, CLIP_OF, HIS, { draw: SWORD[HEAVY.id] }); Object.assign(TIMES, SECS); Object.assign(GANG, { 'zhen-practice': [ZHEN] }); }
 
 /** A stand-in for Zhen until she has a body of her own: the plum robe of the scenes in grey (film/people.ts), a long sword, no hat */
 const PLUM = [0.12, 0.026, 0.075] as const, DARK = [0.03, 0.026, 0.036] as const;
@@ -41,7 +42,7 @@ export class MovesBody {
   /** seconds since a blow met the planted blade, and how far into listening he is */
   private met = 9; private low = 0; private up = 0; private was = { x: 0, z: 0 };
   constructor(readonly inner: HeroBody, m: Moves) {
-    const slide = m.arts.find((a) => a.id === 'slide') as Slide, stop = m.arts.find((a) => a.id === 'stop') as Stop, { body } = inner, update = body.update.bind(body), f = m.fight.fighter;
+    const slide = m.arts.find((a) => a.id === 'slide') as Slide, stop = m.arts.find((a) => a.id === 'stop') as Stop, steps = m.arts.filter((a) => a.id === 'half-step' || a.id === 'swerve') as (HalfStep | Swerve)[], stoop = m.arts.find((a) => a.id === 'stoop') as Stoop, { body } = inner, update = body.update.bind(body), f = m.fight.fighter;
     m.on((e) => { if (e.type === 'did' && (e.id === 'stop' || e.id === 'listen')) this.met = 0; });
     const clip = (st: HeroState, name: MoveClip, u: number) => { st.action = null; st.clip = { name: name as never, u }; };
     body.update = (dt: number, st: HeroState) => {
@@ -56,6 +57,8 @@ export class MovesBody {
         const k = Math.min(1, t / 0.08);
         for (const foot of [body.anim.feet.L, body.anim.feet.R]) { foot.x += (st.pos.x - this.was.x) * k; foot.z += (st.pos.z - this.was.z) * k; foot.fx += (st.pos.x - this.was.x) * k; foot.fz += (st.pos.z - this.was.z) * k; }
       } else if (held && !f.act && !f.down) clip(st, 'stop', this.met < 0.4 ? 1 + 0.6 * Math.sin(Math.PI * Math.min(1, this.met / 0.4) ** 0.6) : this.up < 1 ? this.up : 1 + this.low);
+      if (steps.some((a) => a.round.busy)) st.mode = 'dodge';
+      if (stoop.run) clip(st, 'stoop', stoop.run.struck === undefined ? Math.min(2, stoop.run.t / 0.12) : 2 + Math.min(1, stoop.run.struck / 0.12));
       if (st.clip && f.act?.move.id === 'draw' && st.clip.u < 1) st.clip.u = RAISED + (1 - RAISED) * st.clip.u;
       this.was = { x: st.pos.x, z: st.pos.z };
       update(dt, st);

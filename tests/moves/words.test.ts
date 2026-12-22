@@ -4,7 +4,7 @@ import { USUAL, type Keys } from '../../src/core/keys';
 import { press, type Device } from '../../src/core/sheet';
 import { moveHints } from '../../src/moves/hints';
 import { Moves } from '../../src/moves/moves';
-import { LINES } from '../../src/moves/page/lines';
+import { FORM_LINES, LINES } from '../../src/moves/page/lines';
 import { BOOK } from '../../src/moves/school';
 import { words } from '../../src/moves/words';
 import { ground, knowing } from './ground';
@@ -20,6 +20,10 @@ it('every line of the practice page, on all three', () => {
     for (const s of [l.next, l.zhen]) expect(wrong((on) => words(s, on, USUAL))).toEqual([]);
     for (const on of DEVICES) for (const w of l.ways) expect(press(w, on, USUAL).caps.join()).not.toBe('');
   }
+});
+it('and those of the second forms and the finishers', () => {
+  expect(Object.keys(FORM_LINES).sort()).toEqual(BOOK.forms.map((f) => f.id).filter((id) => id !== 'sink').sort());
+  for (const l of Object.values(FORM_LINES)) { expect(wrong((on) => words(l.next, on, USUAL))).toEqual([]); for (const on of DEVICES) for (const w of l.ways) expect(press(w, on, USUAL).caps.join()).not.toBe(''); }
 });
 it('and what the game says, once, after six seconds', async () => {
   const g = await ground(knowing()), m = new Moves(g.fight, knowing());

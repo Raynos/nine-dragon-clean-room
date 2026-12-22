@@ -76,7 +76,74 @@ export const CLIPS = {
     steps: [{ foot: 'R', from: 0, to: 0.8, at: [-0.18, 0.3, -0.1], lift: 0.05, near: 0.1 }, { foot: 'L', from: 0.2, to: 0.95, at: [0.18, -0.26, 0.7], lift: 0.05, near: 0.1 }],
     free: 'fist',
   },
+  /** The Short: the blade goes back over his shoulder out of the way, and the pommel goes in, with his weight on it */
+  short: {
+    keys: [
+      key(0, ...REST),
+      key(0.5, [-34, -4, 0.34], [-150, 34], 90, [-10, -12, 0, 0], [0.02, 0.1, 0], [0.2, -0.17, 0.27]),
+      key(1, [2, 8, 0.6], [-166, 36], 90, [16, 22, 16, 0], [0.28, 0.14, 0], [0.18, -0.13, 0.29]),
+      key(1.6, [6, 8, 0.62], [-164, 34], 90, [20, 28, 18, 0], [0.34, 0.16, 0], [0.18, -0.12, 0.26]),
+      key(2.4, [-24, -18, 0.48], [-70, 14], 86, [6, 6, 8, 0], [0.12, 0.1, 0], [0.24, -0.22, 0.22]),
+      key(3, ...REST),
+    ],
+    steps: [{ foot: 'R', from: 0.1, to: 0.96, at: [-0.14, 0.46, 0], lift: 0.05 }, ...HOME],
+    free: 'open',
+  },
+  /** The Joint: short, and up: in under the arm, where no plate goes */
+  joint: {
+    keys: [
+      key(0, ...REST),
+      key(0.5, [-44, -46, 0.36], [-10, 10], 90, [-12, -15, 10, 0], [0.12, 0.13, 0], [0.19, -0.14, 0.31]),
+      key(1, [-4, 0, 0.66], [0, 16], 90, [24, 30, 12, 0], [0.38, 0.14, 0], [0.23, -0.08, 0.22]),
+      key(1.6, [-3, 6, 0.67], [0, 20], 90, [26, 34, 10, 0], [0.46, 0.1, 0], [0.32, -0.02, 0.02]),
+      key(2.4, [-32, -20, 0.5], [-4, 0], 86, [8, 8, 10, 0], [0.18, 0.12, 0], [0.3, -0.18, 0.08]),
+      key(3, ...REST),
+    ],
+    steps: [{ foot: 'R', from: 0.08, to: 0.96, at: [-0.1, 0.78, 0], lift: 0.06 }, ...HOME],
+    free: 'sword',
+  },
+  /** The Yoke: his arm goes out straight and stays out, and all of him goes round under it on short steps */
+  yoke: {
+    keys: [
+      key(0, ...REST),
+      key(0.5, [-84, 4, 0.5], [-112, 4], 176, [-26, -34, 6, 0], [-0.02, 0.18, 0], [0.16, 0, 0.36]),
+      key(1, [-34, 6, 0.68], [-34, 2], 178, [0, -6, 8, 0], [0.04, 0.22, 0], [0.5, 0.02, 0]),
+      key(1.6, [-22, 6, 0.69], [-20, 2], 178, [6, 6, 8, 0], [0.06, 0.24, 0], [0.52, 0.04, -0.08]),
+      key(2.1, [6, 2, 0.66], [22, 0], 178, [12, 18, 10, 0], [0.06, 0.2, 0], [0.48, 0.02, -0.12]),
+      key(2.6, [-30, -20, 0.5], [0, -6], 120, [2, 2, 8, 0], [0.02, 0.1, 0], [0.32, -0.14, 0.1]),
+      key(3, ...REST),
+    ],
+    steps: [{ foot: 'R', from: 0.3, to: 0.9, at: [-0.2, 0.2, 0], lift: 0.05 }, { foot: 'L', from: 0.85, to: 1.45, at: [0.2, 0.1, 0.2], lift: 0.05 }, { foot: 'R', from: 1.4, to: 2, at: [-0.2, 0.1, 0], lift: 0.05 }, { foot: 'L', from: 2.1, to: 2.5, at: 'home', lift: 0.06 }, { foot: 'R', from: 2.55, to: 2.95, at: 'home', lift: 0.06 }],
+    free: 'open',
+  },
+  /** The Wedge: both hands to it, low, and he walks it in. At 2 he leans there for as long as he likes */
+  wedge: {
+    keys: [
+      key(0, ...REST),
+      key(0.55, [-56, -34, 0.34], [-10, 8], 90, [-22, -26, 8, 0], [-0.04, 0.22, 0], [-0.06, -0.22, 0.34]),
+      key(1, [-2, 0, 0.62], [0, 3], 90, [16, 24, 26, 0], [0.5, 0.26, 0], [-0.02, -0.12, 0.5]),
+      key(1.5, [-1, 1, 0.6], [0, 4], 90, [18, 26, 32, 0], [0.62, 0.3, 0], [-0.02, -0.1, 0.5]),
+      key(2, [-1, 1, 0.58], [0, 4], 90, [18, 26, 34, 0], [0.64, 0.32, 0], [-0.02, -0.1, 0.48]),
+      key(2.55, [-30, -16, 0.44], [-4, 0], 88, [4, 4, 14, 0], [0.24, 0.18, 0], [0.12, -0.2, 0.34]),
+      key(3, ...REST),
+    ],
+    steps: [{ foot: 'R', from: 0.1, to: 0.95, at: [-0.12, 0.98, 0], lift: 0.06 }, ...HOME],
+    free: 'fist',
+  },
+  /** The Stoop: 1, the point goes down before him and his heels come up behind; so he stays until he is there */
+  stoop: {
+    keys: [
+      key(0, [-60, 40, 0.5], [-40, 60], 90, [0, 0, 0, 0], [0, 0, 0], [0.2, 0.3, 0.2]),
+      key(1, [-6, -26, 0.68], [0, -44], 90, [8, 12, 46, 0], [0.1, 0.1, 0], [-0.02, -0.16, 0.52]),
+      key(2, [-4, -28, 0.7], [0, -46], 90, [8, 12, 50, 0], [0.1, 0.12, 0], [-0.02, -0.18, 0.54]),
+      key(3, [-10, -44, 0.6], [-4, -40], 90, [4, 8, 44, 0], [0.06, 0.4, 0], [0.04, -0.3, 0.42]),
+    ],
+    steps: [],
+    free: 'fist',
+  },
 } as const satisfies Record<string, Blow>;
 export type MoveClip = keyof typeof CLIPS;
 /** which of them each move of a lesson's is */
-export const CLIP_OF: Readonly<Record<string, MoveClip>> = { inch: 'inch', wrap: 'wrap', 'false cut': 'false', change: 'false' };
+export const CLIP_OF: Readonly<Record<string, MoveClip>> = { inch: 'inch', wrap: 'wrap', 'false cut': 'false', change: 'false', short: 'short', joint: 'joint', yoke: 'yoke', wedge: 'wedge', tossed: 'false' };
+/** and those that the sword has already (hero/anim/blows.ts) */
+export const HIS: Readonly<Record<string, 'rise' | 'thrust' | 'back'>> = { rise: 'rise', snuff: 'thrust', relay: 'back' };

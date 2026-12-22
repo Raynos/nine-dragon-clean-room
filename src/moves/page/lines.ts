@@ -18,5 +18,20 @@ export const LINES: Readonly<Record<string, Line>> = {
   drop: { ways: ['jump', 'attack'], next: 'He is covered from the front. Jump, and strike as you fall.', zhen: 'Her sword is before her, not over her. Jump, and strike as you fall.' },
   draw: { ways: ['heavy'], next: 'He waits for you. Hold a heavy blow until the steel rings.', zhen: 'When she waits, hold a heavy blow until the steel rings.' },
 };
+/** the same for the second forms and the finishers. Zhen has no part in them */
+export const FORM_LINES: Readonly<Record<string, Omit<Line, 'zhen'>>> = {
+  yoke: { ways: ['attack', 'heavy'], next: 'They hold each other up. Three light cuts, then a heavy blow.' },
+  rise: { ways: ['dodge', 'heavy'], next: 'Nothing gets past his front. Dodge in, then a heavy blow at once.' },
+  short: { ways: ['attack'], next: 'He leaves you no room. Let him come right up to you, and strike.' },
+  snuff: { ways: ['attack'], next: 'Three men, and none has seen you. Come up behind, and one light cut each.' },
+  toss: { ways: ['parry'], next: 'Parry what the far man throws, then {toward} the near one.' },
+  joint: { ways: ['attack'], next: 'He is armoured all over. Let his heavy blow miss, then one light cut.' },
+  'half-step': { ways: ['dodge', 'attack'], next: 'He is open only while his hook goes by. Dodge late, and cut.' },
+  wedge: { ways: ['heavy'], next: 'There is a wall behind him. Strike heavy, and pin him to it.' },
+  swerve: { ways: ['heavy', 'dodge'], next: 'He waits for a heavy blow. Begin one, and dodge out of it.' },
+  relay: { ways: ['attack'], next: 'They cover each other. Cut one, then {toward} the other and cut again.' },
+  stoop: { ways: ['jump', 'attack'], next: 'You can\'t land on him. Open the umbrella, and strike from it.' },
+};
+export const lineOf = (id: string): Line | undefined => LINES[id] ?? (FORM_LINES[id] && { ...FORM_LINES[id], zhen: '' });
 /** how long it stands (s): gone before the game's own prompt could come */
 export const STANDS = 5.5;

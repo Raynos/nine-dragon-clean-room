@@ -58,7 +58,7 @@ describe('the Slide', () => {
   it('takes him past Zhen\'s shoulder to her open side, and his cut lands', async () => {
     const { g, f, mind } = await facing(['slide'], 'shoulder', -2.2);
     g.warned(f, 0.35); at(g, f, 1); g.hand.tap('dodge'); g.run(0.1); g.hand.move.y = 0;
-    g.until(() => !g.m.arts[0].busy); 
+    g.until(() => !g.m.arts.find((a) => a.id === 'slide')!.busy); 
     expect(mind.guard.covers(f.facing, Math.atan2(g.hero.pos.x - f.pos.x, g.hero.pos.z - f.pos.z))).toBe(false);
     g.hand.tap('attack'); g.run(0.35);
     expect([g.of('hurt').length, hits(g)]).toEqual([0, 1]);

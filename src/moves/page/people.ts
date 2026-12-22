@@ -8,7 +8,7 @@ import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from 
 import type { Moves } from '../moves';
 
 const DT = 1 / 60;
-const cut = (o: Partial<Attack> & { unseen?: boolean } = {}): Attack => ({ id: 'slash', name: 'A cut', strike: 'arc', from: [0, 3], wind: 0.65, recover: 0.8, cd: 1.1, mul: 0.8, reach: 2.5, arc: 110, knock: 2, ...o });
+export const cut = (o: Partial<Attack> & { unseen?: boolean } = {}): Attack => ({ id: 'slash', name: 'A cut', strike: 'arc', from: [0, 3], wind: 0.65, recover: 0.8, cd: 1.1, mul: 0.8, reach: 2.5, arc: 110, knock: 2, ...o });
 
 /** what makes one of them different */
 interface Way {
@@ -43,6 +43,14 @@ export class Person implements Mind {
   fooled(): void { this.open = 0.5; }
   turned(secs: number): void { this.open = secs; }
   broken(): void { this.open = 0.4; }
+  /** the same, by a second form or a finisher, and by nothing else */
+  private bareTo = -9;
+  get bare(): number { return this.bareTo - this.f.fight.time; }
+  bared(secs: number): void { this.bareTo = this.f.fight.time + secs; }
+  /** up he goes, whatever he weighs */
+  lifted(): void { const { x, z } = this.to; this.bared(1.3); this.b.shove(-x * 1.4, -z * 1.4, 6.5); }
+  /** when a blow last met his sword */
+  metAt = -9;
   before: Act | null = null;
   taken = 0; run: { x: number; z: number; left: number } | null = null; times = 0;
   constructor(readonly f: Foe, readonly b: Grip, readonly m: Moves, private readonly way: Way) {}
@@ -61,7 +69,7 @@ export class Person implements Mind {
     const { f, b, to } = this;
     if (this.run) return true;
     b.face(this.hero, 8);
-    if (this.open > 0) return true;
+    if (this.open > 0 || this.bare > 0) return true;
     for (const a of f.kind.attacks) if (!a.chained && b.ask(a.id)) return true;
     if (!this.way.stays && to.d > f.kind.keep) b.step(to.x, to.z, f.kind.speed);
     return true;
@@ -82,7 +90,7 @@ export class Person implements Mind {
   last(): boolean { quits(this.f); return true; }
   out(): void { this.b.face(this.hero, 4); this.look.stance = this.f.stT < 2 ? 'bow' : 'stand'; this.b.move(); }
 }
-const person = (m: Moves, name: string, attacks: Attack[], way: Way, o: Partial<OwnKind> = {}): OwnKind => ({
+export const person = (m: Moves, name: string, attacks: Attack[], way: Way, o: Partial<OwnKind> = {}): OwnKind => ({
   id: 'lesson', family: 'gang', name, zh: '', levels: [1, 20], outline: '', asks: '', hp: 600, speed: 3, keep: 2, poise: 60, // (he stops when he has shown it and been cut for it, and not because he has bled enough)
   radius: 0.35, height: 1.75, elite: true, attacks,
   mind: (f, b) => new Person(f, b, m, way), ...o,

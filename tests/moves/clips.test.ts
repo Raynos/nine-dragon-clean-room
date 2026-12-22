@@ -7,6 +7,8 @@ import { M } from '../../src/metrics';
 import { CHANGE } from '../../src/moves/arts/change';
 import { CHARGE, DRAW } from '../../src/moves/arts/draw';
 import { FALSE_CUT } from '../../src/moves/arts/false-cut';
+import { WEDGE, YOKE } from '../../src/moves/arts/finishers';
+import { JOINT, SHORT } from '../../src/moves/arts/forms';
 import { INCH } from '../../src/moves/arts/inch';
 import { WRAP } from '../../src/moves/arts/wrap';
 import { CLIPS } from '../../src/moves/clips';
@@ -16,20 +18,24 @@ import { aimOf, jumps, lowest, offMan, Stand, type Frame } from '../hero/clip-ch
 
 register();
 const RADIUS = 0.4;
+/** the same for somebody who goes all the way round, and past everyone who stands `gap` m off: from the ring they stand on to the steel (m) */
+const offRing = (f: Frame, gap: number): number => Math.min(...Array.from({ length: 41 }, (_, i) => f.hilt.clone().lerp(f.tip, i / 40)).map((p) => Math.hypot(Math.hypot(p.x, p.z) - gap, Math.max(0, p.y - 1.75, 0.4 - p.y))));
 /** `gap`: from him to the middle of the man, once the lunge has brought him there; `out of`: the blow it comes out of, as far as the next may begin */
-function faults(name: string, m: Move, gap: number, outOf?: Move): string[] {
+function faults(name: string, m: Move, gap: number, outOf?: Move, o: { /** he strikes with the other end of it */ hilt?: true; /** he goes all the way round */ round?: true; /** he leans on it for so long (s) */ leans?: number } = {}): string[] {
   const s = new Stand().rest(0.8), from = s.frames.length - 3, out: string[] = [];
   if (outOf) for (let t = M.tick; t < outOf.next; t += M.tick) { s.st.clip = { name: outOf.id as never, u: phaseOf(t, outOf.wind, outOf.active, outOf.end) }; s.tick(); }
   let hit: Frame | null = null;
-  for (let i = 1; i * M.tick < m.end + 1e-6; i++) {
-    const t = i * M.tick;
+  const live = m.wind + m.active, lean = o.leans ?? 0;
+  for (let i = 1; i * M.tick < m.end + lean + 1e-6; i++) {
+    const all = i * M.tick, t = all < live ? all : Math.max(live, all - lean);
+    if (o.round) { const u = Math.min(1, Math.max(0, (t - m.wind * 0.5) / (m.wind * 0.5 + m.active + 0.1))); s.st.facing = Math.PI * 2 * u * u * (3 - 2 * u); }
     s.st.clip = { name: name as never, u: phaseOf(t, m.wind, m.active, m.end) };
     const f = s.tick();
     if (!hit && t >= m.wind - 1e-6) hit = f;
   }
   s.st.clip = null;
   for (let i = 0; i < 60; i++) s.tick();
-  const own = s.frames.slice(from), off = offMan(hit!, gap), aim = Math.abs(aimOf(hit!)), low = lowest(own), sole = Math.min(...own.map((f) => f.sole)), slide = Math.max(...own.map((f) => f.slide));
+  const own = s.frames.slice(from), off = o.round ? offRing(hit!, gap) : offMan(hit!, gap), aim = o.round ? 0 : Math.abs(o.hilt ? (Math.atan2(hit!.hilt.x, hit!.hilt.z) * 180) / Math.PI : aimOf(hit!)), low = lowest(own), sole = Math.min(...own.map((f) => f.sole)), slide = Math.max(...own.map((f) => f.slide));
   if (off > RADIUS + 0.25) out.push(`the blade is ${off.toFixed(2)} m from the man at the hit`);
   if (aim > 20) out.push(`the point is ${aim.toFixed(0)} degrees off him at the hit`);
   if (low < 0) out.push(`the blade is ${(-low).toFixed(2)} m under the floor`);
@@ -40,6 +46,7 @@ function faults(name: string, m: Move, gap: number, outOf?: Move): string[] {
 }
 describe('the clips of the lessons', () => {
   it.each([['inch', INCH, 1.9], ['wrap', WRAP, 1.5], ['false', FALSE_CUT, 1.5], ['false', CHANGE, 1.5, WEAPONS.jian.lights[0]]] as [string, Move, number, Move?][])('%s passes', (name, m, gap, outOf) => { expect(faults(name, m, gap, outOf)).toEqual([]); });
+  it.each([['short', SHORT.move, 1, { hilt: true }], ['joint', JOINT.move, 1.65, {}], ['wedge', WEDGE.move, 1.45, {}], ['wedge', WEDGE.move, 1.45, { leans: 1.5 }], ['yoke', YOKE.move, 1.9, { round: true }]] as [string, Move, number, object][])('%s passes, of the second forms and finishers', (name, m, gap, o) => { expect(faults(name, m, gap, undefined, o)).toEqual([]); });
   it('the Draw goes on from the raised blade, and does not begin again', () => {
     /** how much further from where it lands the point goes, once he lets go, than it was in his raised hand (m) */
     const back = (from: number) => {

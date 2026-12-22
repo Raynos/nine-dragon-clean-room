@@ -13,7 +13,7 @@ export interface Book { lessons: readonly Lesson[]; forms: readonly Form[] }
 export const BOOK: Book = { lessons: lessonsFile, forms: formsFile };
 /** The second forms and finishers that have a move behind them. Any other one is not taught, not known and not worn: in its lesson's place it would
  *  switch the lesson off and give nothing back. Whoever builds one adds it here, and its proof to tests/moves/forms.test.ts */
-export const MADE: ReadonlySet<string> = new Set(['sink', 'stoop']);
+export const MADE: ReadonlySet<string> = new Set(['sink', 'stoop', 'yoke', 'rise', 'snuff', 'wedge', 'short', 'toss', 'joint', 'half-step', 'swerve', 'relay']);
 
 /** the level of a main mission: they are one a level */
 const levelOf = (l: Lesson): number => Number(l.after.slice(1));

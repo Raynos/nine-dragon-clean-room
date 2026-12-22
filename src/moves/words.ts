@@ -5,7 +5,8 @@ import type { Device } from '../core/sheet';
 
 export function words(line: string, on: Device, keys: Keys): string {
   const aside = on === 'gamepad' ? 'push the left stick to one side' : on === 'touch' ? 'push your left thumb to one side' : `hold ${keyName(keys.left)} or ${keyName(keys.right)}`;
-  return line.replaceAll('{aside}', aside);
+  const toward = on === 'gamepad' ? 'push the left stick toward' : on === 'touch' ? 'push your left thumb toward' : 'walk toward';
+  return line.replaceAll('{aside}', aside).replaceAll('{toward}', toward);
 }
 /** what the game's own prompt says, where the lesson's line in the story (story/lessons.json) names a stick, or does not say what to do */
 export const PROMPTS: Readonly<Record<string, string>> = { turn: 'Parry, then {aside}', change: 'Cut, then {aside} and cut again' };

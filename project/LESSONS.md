@@ -84,11 +84,43 @@ A person with a mind of their own can answer to a lesson. All of these may be le
 
 `src/moves/zhen.ts` is somebody who has them all.
 
+## Second forms and finishers
+
+The other heads teach these: `headFight` gives him the move when the head is beaten. A finisher
+is his from then on. A second form does nothing until it is in its lesson's place:
+`school.wear('inch', 'short')`, only where `safe()` says yes, and `null` gives the lesson back.
+On the page: `?lesson=yoke&part=next`. The people are in `src/moves/page/heads.ts`.
+
+| Move      | Its moment, and what the place must have                       |
+|-----------|----------------------------------------------------------------|
+| Yoke      | Three light cuts, then heavy. Four or more round him, within   |
+|           | 3.1 m, and flat floor on every side                            |
+| Rise      | Heavy within 0.35 s of a dodge. 5 m of flat floor, nothing low |
+|           | overhead: they go up 2 m and more                              |
+| Snuff     | A cut at somebody who is not `awake`. Do not `wake()` them, and|
+|           | stand them with their backs to the way in                      |
+| Wedge     | Heavy, with a wall within 1.1 m behind them, or behind them and|
+|           | a little to one side                                           |
+| Short     | A light cut at arm's length or nearer. 2 m of floor behind them|
+| Toss      | Parry a thing that was thrown (`strike: 'shot'`), then lean.   |
+|           | Somebody else than the thrower, in the open, within 30 m, and  |
+|           | both in one picture: nobody throws from outside it             |
+| Joint     | A light cut within 0.9 s of a heavy blow that missed him       |
+| Half Step | A dodge in the last 0.4 s before a blow. 1.5 m to each side    |
+| Swerve    | A dodge out of a heavy blow. 2.5 m to each side                |
+| Relay     | The second cut at somebody up to 7.6 m off, and flat floor all |
+|           | the way there                                                  |
+| Stoop     | From the open umbrella, 2 m or more over them, and up to 1.7 m |
+|           | out for each metre of height. Never from a wall-run            |
+
+Two more things in the mind: `bared(s)`, nothing guards them for so long, and `lifted()`, the
+Rise has them off the floor. Without `bared`, somebody with a mind of their own still guards.
+
 ## How to know that it works
 
-`tests/moves/needs.test.ts` puts four players into each lesson: one who has the move and uses it,
-the same hands without it, one who fights well and never uses it, and one who mashes. The first
-must win, and the others must need twice as long at least. If a move makes no difference, change
+`tests/moves/needs.test.ts` puts six players into each lesson: one who has the move and uses it,
+the same hands without it, one who fights well and never uses it, two who only step out of every
+blow (one always to his right, one to his left) and cut, and one who mashes. The first must win, and the others must need twice as long at least. If a move makes no difference, change
 what the other one does, not the numbers.
 
 That is about one blow of Zhen's at a time. That a whole duel can be won with parry and dodge
@@ -97,5 +129,4 @@ alone is promised by the plan and proven by P21, which waits for P5. It is not p
 ## Not there yet
 
 - No screen for swapping a lesson for its second form. `school.wear(lesson, form)` does it.
-- Second forms and finishers: only those in `MADE` (`src/moves/school.ts`) can be had. P16b.
 - The camera loses him in the Slide's alley. It is mended in `src/combat/framing.ts`, not here.

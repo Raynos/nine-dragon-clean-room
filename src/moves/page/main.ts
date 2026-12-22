@@ -38,8 +38,8 @@ import { words } from '../words';
 import { Moves } from '../moves';
 import { BOOK, School } from '../school';
 import { dress, MovesBody, register } from './body';
-import { BOUNDS, COURSE, Course, OPEN, PARTS, STRIP, type Part } from './course';
-import { LINES, STANDS } from './lines';
+import { BOUNDS, COURSE, Course, FORMS, OPEN, PARTS, STRIP, type Part } from './course';
+import { lineOf, STANDS } from './lines';
 import { Pupil } from './pupil';
 import { Side } from './side';
 import { wave } from './wave';
@@ -50,7 +50,8 @@ const canvas = $<HTMLCanvasElement>('#gl'), page = window as unknown as { moves:
 async function play(stage: Stage): Promise<Record<string, unknown>> {
   const phys = await Physics.create(), spawn = { x: 0, y: M.bodySkin, z: 4 }, place = new Place(phys, { solids: COURSE, anchors: [], updrafts: [], labels: [], spawn });
   const hero = new Mover(place, spawn), fight = new Fight({ place, hero, nav: new GridNav(phys, BOUNDS), level: 6, seed: q.get('seed') ?? 'lessons' });
-  const only = on('only'), first = Math.max(0, OPEN.indexOf(q.get('lesson') ?? '')), lessons = only ? [OPEN[first]] : OPEN;
+  const only = on('only'), every = [...OPEN, ...FORMS], first = Math.max(0, every.indexOf(q.get('lesson') ?? '')), lessons = only ? [every[first]] : every;
+  const named = (id: string) => (BOOK.lessons.find((l) => l.id === id) ?? BOOK.forms.find((f) => f.id === id))!;
   const school = new School(movesPart.fresh()), m = fight.moves = new Moves(fight, school), course = new Course(fight, m, school, lessons), bot = on('bot') ? new Pupil(course) : null;
   const cam = new SpringCamera(phys), framing = new Framing(cam, fight), beside = new Side(cam, fight), input = new Input(canvas), kit = new Kit(fight), hints = new Hints(moveHints(m, () => ({ on: input.device, keys: settings.keys })), school), dragged = drags(fight, hints), box = new HintBox();
   let time = 0;
@@ -68,30 +69,32 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const lamps = stage.scene.children.filter((o): o is THREE.Light => o instanceof THREE.Light).map((l) => ({ l, full: l.intensity })), sky = (stage.scene.background as THREE.Color).clone();
   let night = 0, name = 0, black = 0, card = 0;
   const said = $('#card'), title = $('#name'), buttons = new Map<string, HTMLButtonElement>(), list = $('#lessons');
-  const start = (id: string, part: Part): void => { const at = lessons.indexOf(id as never); for (let i = 0; i < at; i++) school.teach(lessons[i]); if (part !== 'boss') school.teach(id); course.go(at, part); cam.yaw = 0; cam.pitch = -0.16; beside.placed(); };
+  const start = (id: string, part: Part): void => { const at = lessons.indexOf(id as never); for (const l of BOOK.lessons) school.wear(l.id, null); for (let i = 0; i < at; i++) if (OPEN.includes(lessons[i])) course.learn(lessons[i]); if (part !== 'boss') course.learn(id); course.go(at, part); cam.yaw = 0; cam.pitch = -0.16; beside.placed(); };
   const all = Object.assign(document.createElement('button'), { className: 'all', textContent: 'Lessons' });
   all.onclick = () => list.classList.toggle('shut'); list.append(all); list.classList.toggle('shut', innerWidth < 900 || innerHeight < 500);
-  for (const id of lessons) { const l = BOOK.lessons.find((x) => x.id === id)!, b = Object.assign(document.createElement('button'), { textContent: `${l.from}: ${l.name}` }); b.onclick = () => { start(id, 'boss'); if (innerWidth < 900) list.classList.add('shut'); canvas.focus(); }; list.append(b); buttons.set(id, b); }
+  for (const id of lessons) { const l = named(id), b = Object.assign(document.createElement('button'), { textContent: `${l.from}: ${l.name}` }); b.onclick = () => { start(id, 'boss'); if (innerWidth < 900) list.classList.add('shut'); canvas.focus(); }; list.append(b); buttons.set(id, b); }
   /** what is in his way and what to do about it, with the key he has for it */
   const say = (): void => {
-    const l = LINES[course.lesson]; card = l && course.part !== 'boss' ? STANDS : 0; said.classList.remove('did');
+    const l = lineOf(course.lesson); card = l && course.part !== 'boss' ? STANDS : 0; said.classList.remove('did');
     if (card) spell();
   };
   let spelt = '';
   /** the same line, for what he plays on now */
   const spell = (): void => {
-    const l = LINES[course.lesson], on = input.device; spelt = on;
+    const l = lineOf(course.lesson)!, on = input.device; spelt = on;
     said.replaceChildren(...l.ways.flatMap((w) => { const p = press(w, on, settings.keys); return [...(p.hold ? ['Hold '] : []), ...p.caps.map((c) => Object.assign(document.createElement('kbd'), { textContent: c }))]; }), Object.assign(document.createElement('span'), { textContent: words(course.part === 'next' ? l.next : l.zhen, on, settings.keys) }));
   };
+  let last: { foe: Foe | null; t: number } | null = null;
+  m.on((e) => { if (e.type === 'did' && (e.id === 'relay' || e.id === 'swerve' || e.id === 'half-step')) last = { foe: e.foe, t: time }; });
   // the first time that it lands: his line turns to brass, the name of it stands over him, and time takes a breath
   m.on((e) => {
     if (e.type !== 'lands' || e.id !== course.lesson && !(e.id === 'stop' && course.lesson === 'listen')) return;
     card = Math.max(card, 1.4); said.classList.add('did');
-    if (e.first) { title.textContent = BOOK.lessons.find((l) => l.id === e.id)!.name; name = 1.8; fight.slow(0.4, 0.45); }
+    if (e.first) { title.textContent = named(e.id).name; name = 1.8; fight.slow(0.4, 0.45); }
   });
   course.on((e) => {
-    if (e.type === 'learned') { title.textContent = BOOK.lessons.find((l) => l.id === e.lesson)!.name; name = 2.2; }
-    if (e.type === 'part' || e.type === 'again') { black = 1; beside.placed(); for (const [id, b] of buttons) b.classList.toggle('on', id === course.lesson); say(); }
+    if (e.type === 'learned') { title.textContent = named(e.lesson).name; name = 2.2; }
+    if (e.type === 'part' || e.type === 'again') { black = 1; last = null; beside.placed(); for (const [id, b] of buttons) b.classList.toggle('on', id === course.lesson); say(); }
     if (e.type === 'over') setTimeout(() => start(lessons[0], 'boss'), 1500);
   });
   start(lessons[only ? 0 : first], (PARTS as readonly string[]).includes(q.get('part') ?? '') ? q.get('part') as Part : 'boss');
@@ -108,7 +111,9 @@ async function play(stage: Stage): Promise<Record<string, unknown>> {
   const show = (dt: number, k: number): void => {
     const world = fight.slowed(dt), own = fight.frozen ? 0 : world, aspect = stage.camera.aspect;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
-    const by = beside.update(dt, feet, aspect, course.foe?.alive ? course.foe : null, m.arts.some((a) => a.busy));
+    // (whom it was meant for, if he went across to somebody else; and while he steps round somebody, and a little after, it goes round with him)
+    const lately = last && time - last.t < 1.6 ? last : null, across = course.lesson === 'relay' && course.part === 'next' ? course.them[1] : null, whom = across?.open ? across : lately?.foe?.open ? lately.foe : course.foe;
+    const by = beside.update(dt, feet, aspect, whom?.alive ? whom : null, m.arts.some((a) => a.busy), { crowd: course.part === 'next' && fight.foes.length > 1 && course.lesson !== 'toss', round: !!lately && time - lately.t < 0.7 || m.arts.some((a) => a.busy && (a.id === 'swerve' || a.id === 'half-step')) });
     if (!by) framing.update(dt, feet, aspect);
     cam.update(dt, by ? beside.at : feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     body.draw(own, feet);

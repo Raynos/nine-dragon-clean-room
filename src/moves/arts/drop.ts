@@ -9,7 +9,7 @@ export class Drop implements Art {
   readonly id = 'drop'; readonly button = 'attack';
   /** ticks for which the press that let go of the wall is still good */
   private again = 0;
-  constructor(private readonly m: Moves) { m.fight.on((e) => { if (e.type === 'drop_strike') m.did('drop', null); }); }
+  constructor(private readonly m: Moves) { m.fight.on((e) => { if (e.type === 'drop_strike' && !m.arts.some((a) => a.id === 'stoop' && a.busy)) m.did('drop', null); }); }
   private get high(): boolean { const p = this.m.fight.hero.pos, hit = this.m.fight.phys.cast(p.x, p.y + 0.2, p.z, 0, -1, 0, 60); return !hit || hit.t - 0.2 >= RULES.dropAir; }
   chance(): boolean { const h = this.m.fight.hero; return (h.st === 'wallrun' || (h.st === 'move' && !h.grounded)) && this.high && this.m.fight.fighting; }
   hands(p: Press): void {

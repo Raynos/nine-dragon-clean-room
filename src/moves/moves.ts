@@ -22,6 +22,8 @@ import { Pull } from './arts/pull';
 import { Slide } from './arts/slide';
 import { Stop } from './arts/stop';
 import { Turn } from './arts/turn';
+import { Rise, Snuff, Wedge, Yoke } from './arts/finishers';
+import { HalfStep, Joint, Relay, Short, Stoop, Swerve, Toss } from './arts/forms';
 import { Wrap } from './arts/wrap';
 import type { MoveLayer } from './layer';
 import { Weight } from './weight';
@@ -29,13 +31,11 @@ import { Weight } from './weight';
 export const DT = M.tick;
 
 /** What somebody with a mind of her own makes of a lesson, and whether anything moves her off her feet (src/moves/zhen.ts) */
-export interface Taught { rooted?: boolean; wrapped?(secs: number): void; /** he went under her blow, and she lost him */ under?(): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void }
+export interface Taught { rooted?: boolean; wrapped?(secs: number): void; /** he went under her blow, and she lost him */ under?(): void; fooled?(): void; stopped?(): void; /** sent half round, or pulled round: her back is to him for so long (s) */ turned?(secs: number): void; /** a blow with all of him in it is on its way */ drawn?(): void; /** she struck him in the middle of his own heavy blow, and it came on */ broken?(): void; /** a second form or a finisher has left nothing in front of her for so long (s) */ bared?(secs: number): void; /** his blade came up from under hers */ lifted?(): void }
 export const mindOf = (f: Foe): Taught => (f.mind ?? {}) as Taught;
 
 /** what he may do; src/moves/school.ts is one */
 export interface Knows { does(id: string): boolean }
-/** everything: for bare grounds */
-export const ALL: Knows = { does: () => true };
 
 export type MoveEvent =
   /** what he holds is all there from now on: the Draw may go, the Listen hears */
@@ -78,8 +78,8 @@ export class Moves implements MoveLayer {
   /** what he has done, since this began */
   readonly found = new Set<string>();
   private readonly weight: Weight;
-  constructor(readonly fight: Fight, readonly knows: Knows = ALL) {
-    this.arts = [new Slide(this), new Stop(this), new Wrap(this), new FalseCut(this), new Break(this), new Turn(this), new Change(this), new Pull(this), new Drop(this), new Draw(this), new Inch(this)];
+  constructor(readonly fight: Fight, readonly knows: Knows) {
+    this.arts = [new Rise(this), new Yoke(this), new Wedge(this), new Snuff(this), new Short(this), new Toss(this), new Joint(this), new HalfStep(this), new Swerve(this), new Relay(this), new Stoop(this), new Slide(this), new Stop(this), new Wrap(this), new FalseCut(this), new Break(this), new Turn(this), new Change(this), new Pull(this), new Drop(this), new Draw(this), new Inch(this)];
     this.weight = new Weight(this, fight);
   }
   on(f: (e: MoveEvent) => void): void { this.ears.push(f); }
@@ -103,7 +103,8 @@ export class Moves implements MoveLayer {
   }
   after(): void { this.weight.after(); this.lands(); for (const a of this.arts) a.after?.(); }
   meets(tell: Tell, mul: number, d: Vec, heavy: boolean): boolean { return this.arts.some((a) => a.meets?.(tell, mul, d, heavy) ?? false); }
-  may(what: 'drop'): boolean { return this.knows.does(what) || this.knows.does('stoop'); }
+  /** (out of the umbrella it is the Stoop, and not this) */
+  may(what: 'drop'): boolean { return this.fight.hero.st !== 'glide' && (this.knows.does(what) || this.knows.does('stoop')); }
 
   // ---------------------------------------------------------------- what the arts share
   /** on his feet with a blade in his hand, and in no blow, or far enough through one for the next */
@@ -161,6 +162,16 @@ export class Moves implements MoveLayer {
     const way = to.yaw + s.turn, sharp = f.edge > 0 ? RULES.slipMul : 1;
     f.edge = 0;
     f.land(foe, { weapon, move: move.id, base: WEAPONS[f.melee].base, mul: move.mul * sharp, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: move.stop, dx: Math.sin(way), dz: Math.cos(way), at: foe.chest });
+  }
+  /** a light press: his own, or one that the fighter has kept for him since the last cut */
+  lightly(c: FightControls): boolean { return this.kept(['attack']) || this.pressed(c, 'attack'); }
+  /** a heavy one, and the hold that is one where a single button is both */
+  heavily(c: FightControls): boolean { return this.ready && (this.kept(['heavy', 'launch']) || this.pressed(c, 'heavy')); }
+  private kept(which: readonly string[]): boolean {
+    const f = this.fight.fighter as unknown as { queued: string | null };
+    if (f.queued === null || !which.includes(f.queued)) return false;
+    f.queued = null;
+    return true;
   }
   /** a press that waited for its turn no longer than the fighter would let it */
   pressed(c: FightControls, a: Action): boolean { return c.consume(a, RULES.buffer); }
