@@ -4,6 +4,8 @@ A street is a row of floor pieces that follow each other: same name but for the 
   way      the middle of each floor piece and the seams between them; free = the width that nothing drawn stands in, never more than the houses leave; over = metres to the next ceiling, left out under the sky; steps on a stair
   fronts   left, right, foot, top, deep; doors as doors.py finds or proposes them, else empty; ground 'shops' where a street front is cut out of the house
   reached  can one walk there from the start square in this city
+Names that last: with OLD=folder of the last join's files a front keeps its id if a wall of the same length looks the same way within 1.5 m of the old one, whatever its house is called now; a street keeps its id and seed if most of its fronts did. New ones get the next free number of their District, and a number is never given twice. The drawing's own names stand in `house` and `floors`.
+  same     true: way, walls and doors are where they were, to 0.15 m, so whatever was hung there still fits. A thicker beam doesn't change that. false: look at it again
 Left out: walls shorter than 1 m, walls whose street runs behind them, streets without a house, stairs (they come with their steps from togame.py), ground that is only rock or painted.
 "try": a street of three pieces with a house on each side and one that stands off, and a gap in the row."""
 import collections, json, math, os, re, sys
@@ -114,10 +116,38 @@ def plans(floors,shells,at,free=None,ceil=None,name='',doors=None):
         fr=[dict(id=f['id'],left=f['left'],right=f['right'],foot=f['foot'],top=f['top'],deep=f['deep'],doors=(doors or {}).get(f['id'],[]),**({'ground':'shops'} if f.get('open') else {})) for f,_ in l]
         out.append(dict(id=stem(r[0]['id'])[0]+(f":{stem(r[0]['id'])[1]}" if len(r)>1 else ''),seed=1+sum(map(ord,r[0]['id']))%997,way=P,fronts=fr,bridges=[],floors=[q['id'] for q in r]))
     return out,dict(no)
+def middle(f): return np.array([(f['left'][0]+f['right'][0])/2,(f['foot'][0]+f['foot'][1])/2,(f['left'][1]+f['right'][1])/2])
+def names(new,old,short):
+    """ids and seeds from the last join's plans, as far as they are the same walls. old: that file's content, or None. Returns the next free number"""
+    n=old['next'] if old else 1; was=[(f,q) for q in (old['plans'] if old else ()) for f in q['fronts']]; M=np.array([middle(f) for f,_ in was]) if was else np.zeros((0,3)); free=set(range(len(was))); L=lambda f:np.subtract(f['right'],f['left']); pairs=[]; every=[(f,q) for q in new for f in q['fronts']]
+    for k,(f,_) in enumerate(every):
+        d=np.linalg.norm(M-middle(f),axis=1) if was else []; a=L(f)
+        for j in np.flatnonzero(np.asarray(d)<1.5): b=L(was[j][0]); la,lb=np.hypot(*a),np.hypot(*b); pairs+=[(float(d[j]),k,int(j))] if a@b>.96*la*lb and abs(la-lb)<1.5 else []
+    got={}
+    for d,k,j in sorted(pairs):
+        if k not in got and j in free: got[k]=j; free.discard(j)
+    near_=lambda a,b:np.shape(a)==np.shape(b) and bool(np.all(np.abs(np.subtract(a,b))<.15)); k=0; taken=set()
+    for q in new:
+        votes=collections.Counter(); ok=True
+        for f in q['fronts']:
+            j=got.get(k); k+=1; f['house']=f['id']
+            if j is None: f['id']=f'{short}.{n}'; n+=1; ok=False
+            else: g,o=was[j]; f['id']=g['id']; votes[o['id']]+=1; ok=ok and all(near_(f[t],g[t]) for t in ('left','right','foot','top')) and near_([[d[t] for t in ('at','y','wide','high')] for d in f['doors']],[[d[t] for t in ('at','y','wide','high')] for d in g['doors']])
+            for i,d in enumerate(f['doors']): d['id']=f"{f['id']}.door{i}"
+        best=next((i for i,_ in votes.most_common() if i not in taken),None); o=next((t for t in old['plans'] if t['id']==best),None) if best else None; q['street']=q['id']
+        if o: taken.add(best); q.update(id=o['id'],seed=o['seed']); ok=ok and len(o['fronts'])==len(q['fronts']) and near_([p['at'] for p in q['way']],[p['at'] for p in o['way']]) and near_([p['free'] for p in q['way']],[p['free'] for p in o['way']])
+        else: q['id']=f'{short}.s{n}'; q['seed']=n*7919%99991+1; n+=1; ok=False
+        q['same']=ok
+    return n
 if ASK==['try']:
     b=lambda id,x,y,z,l,h,w,kind,yaw=0.:dict(id=id,g=id.split('.')[0],own='x',kind=kind,c=[x,y,z],size=[l,h,w],yaw=yaw); S=[b(f's.{k}',10.*k,-.25,0,10,.5,8,'slab') for k in (0,1,2)]+[b('s.4',45,-.25,0,10,.5,8,'slab')]
     H=[b('n.0',0,5,-6,8,10,4,'shell'),b('m.0',20,5,6.2,8,10,4,'shell'),b('far.0',10,5,-20,8,10,4,'shell'),b('gap.0',45,5,-6,8,10,4,'shell')]; at=lambda x,z:[0.] if abs(z)<3.6 and (-5<x<25 or 40<x<50) else []
     p,no=plans(S,H,at); print(json.dumps(p)[:900],no); ok=len(p)==2 and [q['at'] for q in p[0]['way']]==[[-5.,0.,0.],[5.,0.,0.],[15.,0.,0.],[25.,0.,0.]] and [f['id'].split('/')[0] for f in p[0]['fronts']]==['n.0','m.0'] and p[0]['fronts'][0]['left']==[-4.,-4.] and p[0]['way'][0]['free']>7 and [f['id'].split('/')[0] for f in p[1]['fronts']]==['gap.0']
+    import copy; one=copy.deepcopy(p); k=names(one,None,'t'); old=copy.deepcopy(dict(plans=one,next=k)); two=copy.deepcopy(p)
+    for q in two: q['id']='other'; [f.update(id='other.'+f['id']) for f in q['fronts']]                                  # every name in the drawing changes
+    three=copy.deepcopy(p); f=three[0]['fronts'][0]; f['left'][0]-=9; f['right'][0]-=9                                   # one house goes 9 m on
+    k2=names(two,old,'t'); k3=names(three,old,'t'); I=lambda P:[(q['id'],q['seed'],[f['id'] for f in q['fronts']]) for q in P]; print(I(one),I(three),[q['same'] for q in two+three])
+    ok=ok and I(one)==I(two) and k2==k and [q['same'] for q in two]==[True,True] and k3==k+1 and I(three)[0][2][0] not in str(I(one)) and I(three)[0][2][1]==I(one)[0][2][1] and I(three)[1]==I(one)[1] and [q['same'] for q in three]==[False,True]
     print('as it should' if ok else 'WRONG'); sys.exit(not ok)
 if __name__=='__main__':
     from scipy.spatial import cKDTree
@@ -134,6 +164,6 @@ if __name__=='__main__':
         ceil=lambda x,y,z:(lambda l:round(min(l)-y,2) if l else None)([q['c'][1]-q['size'][1]/2 for q in B.get((math.floor(x),math.floor(z)),()) if q['c'][1]-q['size'][1]/2>y+1.8 and on(q,x,z,0)])
         p,no=plans(FL,shells,at,free,ceil,name,doors); near_=lambda w:any(home[i] for q in w for i in T.query_ball_point(q['at'],1.5))
         for q in p: q['reached']=near_(q['way'])
-        f=f"{OUT}/street-{re.sub('[^a-z]+','-',name.lower())}.json"
-        with open(f,'w') as h: json.dump(dict(city=V,up=UP,district=name,plans=p,left_out=no),h,separators=(',',':'))
-        print(f"{name:20s} {len(p):4d} streets, {sum(len(q['fronts']) for q in p):5d} fronts, {sum(q['reached'] for q in p):4d} streets on foot, {sum(math.dist(a['at'],b['at']) for q in p for a,b in zip(q['way'],q['way'][1:]))/1000:6.2f} km; {os.path.getsize(f)/1e6:.2f} MB; left out {no}")
+        fn=f"street-{re.sub('[^a-z]+','-',name.lower())}.json"; f=f"{OUT}/{fn}"; o=os.environ.get('OLD'); o=json.load(open(f'{o}/{fn}')) if o and os.path.exists(f'{o}/{fn}') else None; nxt=names(p,o,f'{k:02d}')
+        with open(f,'w') as h: json.dump(dict(city=V,up=UP,district=name,plans=p,left_out=no,next=nxt),h,separators=(',',':'))
+        print(f"{name:20s} {len(p):4d} streets, {sum(len(q['fronts']) for q in p):5d} fronts, {sum(q['reached'] for q in p):4d} streets on foot, {sum(q['same'] for q in p):4d} as they were, {sum(math.dist(a['at'],b['at']) for q in p for a,b in zip(q['way'],q['way'][1:]))/1000:6.2f} km; {os.path.getsize(f)/1e6:.2f} MB; left out {no}")
