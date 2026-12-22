@@ -26,6 +26,8 @@ import { noCanvas } from './no-canvas';
 vi.mock('../../src/one/m2/crowd', () => ({ platformCrowd: async () => ({ stop() {} }) }));
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
 vi.mock('../../src/look/catalogue/luggage', async (real) => ({ ...await real<object>(), layLuggage: async () => ({ mesh: new (await import('three/webgpu')).Object3D(), ties: [], triangles: 0 }) }));
+vi.mock('../../src/look/catalogue/market-props', async () => { const { PROPS } = await vi.importActual<typeof import('../../src/look/catalogue/catalogue')>('../../src/look/catalogue/catalogue'), { Object3D } = await import('three/webgpu'); return { marketProps: async (all: { name: keyof typeof PROPS; at: number[]; turn: number; small?: boolean }[]) => ({ mesh: new Object3D(), triangles: 0, solids: all.filter((q) => !q.small).map(({ name, at, turn }) => { const [w, h, d] = PROPS[name].size; return { x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2, hy: h / 2, hz: d / 2, yaw: turn * Math.PI / 180 }; }) }) }; });
+vi.mock('../../src/one/m2/screens', () => ({ stationScreens: async () => ({ stop() {} }) }));
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
@@ -79,7 +81,7 @@ async function bare(id: string, parts: PlaceParts, start: Mark, desk: Desk): Pro
   const body = new HeroBody(fight), back = new Back(hero, () => start), scene = new THREE.Scene(); scene.add(body.body.group); cam.yaw = start.facing + Math.PI;
   const whole = (m: Mark): void => { hero.revive(m.at, m.facing, f.maxHp); f.revive(); }, g = {
     id, scene, place, marks, hero, fight, cam, drift: DRIFT, camera: new THREE.PerspectiveCamera(), light: { dusk() {}, blackout() {}, back() {}, reset() {} }, rides: null, deck: null, him: body.body, armed: true, line: null, extras: new Set(), feet: hero.pos, kit: null,
-    get hand(): FightControls { return desk.hand; }, get lost() { return f.down && !hero.dead; }, talk: desk.told.talk, cue() {}, sound() {}, show: () => false, wears() {}, stop() {}, draw() {},
+    get hand(): FightControls { return desk.hand; }, get lost() { return f.down && !hero.dead; }, talk: desk.told.talk, said: () => true, saying: null, enter() {}, cue() {}, sound() {}, show: () => false, wears() {}, stop() {}, draw() {},
     put(m: string | Mark) { const at = typeof m === 'string' ? marks[m] : m; if (!at) throw new Error(`${id} has no place called ${String(m)}`); if (hero.dead || f.down) whole(at); hero.teleport(at.at, at.facing); back.placed(); cam.yaw = at.facing + Math.PI; cam.pitch = -0.1; },
     clean() { const at = { at: { ...hero.pos }, facing: hero.facing }; for (const x of [...fight.foes]) fight.remove(x); fight.revive(at.at); whole(at); },
     tick(p: Playing | null, still: boolean) { const hands = still ? 'none' : p?.hands ?? 'all'; fight.shield = hands !== 'all'; const h = desk.hand, HITS = new Set(['attack', 'heavy']), c: FightControls = hands === 'none' ? NONE : hands === 'walk' ? { move: h.move, isHeld: (a) => !HITS.has(a) && h.isHeld(a), heldFor: (a) => (HITS.has(a) ? 0 : h.heldFor(a)), consume: (a, b) => !HITS.has(a) && h.consume(a, b) } : h; fight.tick(c, cam); f.drawn = 'melee'; back.tick(M.tick / hero.pace); parts.tick?.(M.tick); for (const e of [...g.extras] as { tick?(dt: number): void }[]) e.tick?.(M.tick); },

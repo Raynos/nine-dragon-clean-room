@@ -11,6 +11,7 @@ import { BRIDGE, GAP, nine, ROOF, roofUnder, station, TRACK, TRAIN, wall } from 
 import { noCanvas } from './no-canvas';
 
 vi.mock('../../src/look/catalogue/luggage', async (real) => ({ ...await real<object>(), layLuggage: async () => ({ mesh: new (await import('three/webgpu')).Object3D(), ties: [], triangles: 0 }) }));
+vi.mock('../../src/look/catalogue/market-props', async () => { const { PROPS } = await vi.importActual<typeof import('../../src/look/catalogue/catalogue')>('../../src/look/catalogue/catalogue'), { Object3D } = await import('three/webgpu'); return { marketProps: async (all: { name: keyof typeof PROPS; at: number[]; turn: number; small?: boolean }[]) => ({ mesh: new Object3D(), triangles: 0, solids: all.filter((q) => !q.small).map(({ name, at, turn }) => { const [w, h, d] = PROPS[name].size; return { x: at[0], y: at[1] + h / 2, z: at[2], hx: w / 2, hy: h / 2, hz: d / 2, yaw: turn * Math.PI / 180 }; }) }) }; });
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 const DRIFT = { gone: 0, speed: 0, to: 0 };
 async function stands(build: typeof wall, at: string): Promise<{ hero: Carrier; phys: Physics; marks: Readonly<Record<string, { at: Vec; facing: number }>> }> {
