@@ -559,15 +559,15 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | only "market"                   |
 | M1        | 懸賞                           | Reward, over a drawing of a     |
 |           |                                | straw hat                       |
-| M1        | 夜市纜車 (?)                       | Night market cable car. The     |
+| M1        | 夜市纜車 (?)                   | Night market cable car. The     |
 |           |                                | line's name, on every car       |
-| M1        | 請握扶手 (?)                       | Hold the rail, in the cable car |
-| M1        | 點燈 計時收費 (?)                    | Light by the hour. Mrs Fong's   |
+| M1        | 請握扶手 (?)                   | Hold the rail, in the cable car |
+| M1        | 點燈 計時收費 (?)              | Light by the hour. Mrs Fong's   |
 |           |                                | board: she rents out the lamps  |
-| M1        | 麵, 活魚, 包點, 熱茶                  | Noodles, live fish, buns, hot   |
+| M1        | 麵, 活魚, 包點, 熱茶           | Noodles, live fish, buns, hot   |
 |           |                                | tea, each with a price          |
-| M1        | 磨刀                             | Knives sharpened                |
-| M1        | 小食                             | Snacks, on a cloth sign         |
+| M1        | 磨刀                           | Knives sharpened                |
+| M1        | 小食                           | Snacks, on a cloth sign         |
 | M2, M11   | 很快就輪到您！ (?)             | Your turn is coming soon! A     |
 |           |                                | happy poster                    |
 | M2        | 早上：整條街走貨運道。晚上：四 | Mornings, your whole street, by |
