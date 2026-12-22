@@ -13,6 +13,7 @@ import type { Block } from '../../look/kit/block';
 import { lanterns } from '../../look/doors/fronts';
 import { wallWith } from '../../look/parts/parts';
 import { Shape, type Paint } from '../../look/parts/shape';
+import { dress } from '../../look/street/dress';
 import { streetLook } from '../../look/street/look';
 import type { Front, StreetPlan } from '../../look/street/plan';
 import { looksOf, piece, sizeOf } from '../../look/things/all';
@@ -26,7 +27,7 @@ export const STAIR = {
   upper: { n: 30, rise: 0.17, run: 0.34 }, middle: { z: 13.4, y: -5.1, to: 20.4 }, lower: { n: 16, rise: 0.17, run: 0.5 }, foot: { z: 28.4, y: -7.82, to: 45 },
   /** half the way between the houses */
   wide: 3.8,
-  lobby: { z: -10, x: 5 }, wardrobe: { x: -2.5, z: 15.6, yaw: Math.PI / 2 },
+  lobby: { z: -10, x: 4.7 }, wardrobe: { x: -2.5, z: 15.6, yaw: Math.PI / 2 },
 } as const;
 /** the ground under a point of the way */
 export function groundAt(z: number): number {
@@ -44,7 +45,9 @@ export const PLAN: StreetPlan = {
   id: 'stair-street', seed: 31,
   way: [{ at: [0, foot.y, 45.6], free: 2 }, { at: [0, foot.y, 43.4], free: 7.6 }, { at: [0, foot.y, foot.z], free: 7.6, steps: lower.n }, { at: [0, middle.y, middle.to], free: 7.6 }, { at: [0, middle.y, middle.z], free: 7.6, steps: upper.n }, { at: [0, 0, shelf], free: 7.6 }, { at: [0, 0, 1], free: 1.8 }],
   fronts: [
-    { id: 'theatre', left: [-8, 0], right: [8, 0], foot: [0, 0], top: 9.5, deep: 10, ground: 'blank', clear: [5.2, 10.8], doors: [{ id: 'red door', at: 8, y: 0, wide: 2.3, high: 2.9, open: false, through: true }] },
+    // (a front over 9.5 m long is drawn as several houses, and the wall between two of them stood in the hall. So the theatre is one, as wide as its hall, with a wing on either side)
+    { id: 'theatre west', left: [-8, 0], right: [-4.75, 0], foot: [0, 0], top: 9, deep: 10, ground: 'blank', doors: [] }, { id: 'theatre east', left: [4.75, 0], right: [8, 0], foot: [0, 0], top: 9.2, deep: 10, ground: 'blank', doors: [] },
+    { id: 'theatre', left: [-4.75, 0], right: [4.75, 0], foot: [0, 0], top: 9.5, deep: 10, ground: 'blank', clear: [1.95, 7.55], doors: [{ id: 'red door', at: 4.75, y: 0, wide: 2.3, high: 2.9, open: false, through: true }] },
     house('w0', -1, 0.3, shelf, 0, 0, 7.5, 'blank'), house('e0', 1, 0.3, shelf, 0, 0, 8.5, 'blank'),
     house('w1', -1, shelf, 8.2, 0, -2.5, 9, 'homes'), house('e1', 1, shelf, 8.8, 0, -2.8, 7.6, 'homes'),
     house('w2', -1, 8.2, middle.z, -2.5, middle.y, 6.4, 'homes'), house('e2', 1, 8.8, middle.z, -2.8, middle.y, 8.8, 'homes'),
@@ -103,12 +106,14 @@ function theatre(b: Block): void {
   lanterns(s, [-W + 0.15, 4.4, 9.2], [W - 0.15, 4.5, 9.2], { seed: 3, count: 7, lit: true }); lanterns(s, [-W + 0.15, -0.3, 16.4], [W - 0.15, -0.1, 17.6], { seed: 8, count: 5, lit: true });
   // (and what the two rows of lanterns throw on the people under them)
   for (const [y, lz] of [[1.9, 9.2], [-1.6, 16.9]] as const) s.lamp({ at: [0, y, lz], colour: [1, 0.58, 0.3], power: 17, reach: 10, kind: 'lamp' });
-  // where they fight, light from the side: a row along the emptied house, and one high on the other wall of the lower flight (the lens stands there: any lower and they hide him)
-  lanterns(s, [-W + 0.35, -2.3, 14.4], [-W + 0.35, -2.3, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, -1.1, 21.6], [W - 0.35, -2.9, 27.6], { seed: 11, count: 4, lit: true });
+  // where they fight, light from the side: a row along the emptied house, and one on the other wall of the lower flight. Both well over 4.2 m above the ground: so high the lens climbs beside a wall, and lower down they hid him
+  lanterns(s, [-W + 0.35, 0.2, 14.4], [-W + 0.35, 0.2, 20], { seed: 5, count: 4, lit: true }); lanterns(s, [W - 0.35, 0.3, 21.6], [W - 0.35, -0.2, 27.6], { seed: 11, count: 4, lit: true });
   for (const at of [[-3.3, -2.9, 15.6], [-3.3, -2.9, 18.8], [3.2, -3.9, 24.4]] as const) s.lamp({ at, colour: [1, 0.6, 0.32], power: 18, reach: 9, kind: 'lamp' });
   // the lobby
   s.box([-x, -0.12, z], [x, 0, -0.1], DARK, { skip: 'yxXzZ' }); s.box([-1.5, 0, z], [1.5, 0.014, -0.12], CARPET, { skip: 'yz' });
   for (const a of [-1, 1]) { s.at([a * x, 0, z / 2], a < 0 ? 90 : -90, () => { wallWith(s, [-5, 0, 5, 4.4], [], PLASTER, 0.2); s.box([-5, 0, 0], [5, 0.95, 0.05], DARK, { bevel: 0.01 }); }); for (const lz of [-3, -7]) { s.box([a * (x - 0.12) - 0.05, 2.1, lz - 0.09], [a * (x - 0.12) + 0.05, 2.45, lz + 0.09], { scan: 'plain', tint: [1, 0.62, 0.3], glow: 0.6 }, { bevel: 0.02 }); s.lamp({ at: [a * (x - 0.5), 2.3, lz], colour: [1, 0.6, 0.31], power: 11, reach: 9, kind: 'lamp' }); } }
+  // the front from inside: without it the frame stood there by itself, and the street began beside it
+  s.at([0, 0, -0.1], 180, () => { const { half, high } = STAIR.door; wallWith(s, [-x, 0, x, 4.4], [[-half, 0, half, high]], PLASTER, 0.1); for (const a of [-1, 1]) s.box([a < 0 ? -x : half + 0.22, 0, 0], [a < 0 ? -half - 0.22 : x, 0.95, 0.05], DARK, { bevel: 0.01 }); });
   // (its back wall has the opening of the old stair, and nothing lights that)
   s.at([0, 0, z], 0, () => { wallWith(s, [-x, 0, x, 4.4], [[-0.95, 0, 0.95, 2.5]], PLASTER, 0.3); for (const a of [-1, 1]) s.box([a < 0 ? -1.1 : 0.95, 0, -0.02], [a < 0 ? -0.95 : 1.1, 2.65, 0.08], DARK, { bevel: 0.01 }); s.box([-1.1, 2.5, -0.02], [1.1, 2.65, 0.08], DARK, { bevel: 0.01 }); });
   s.box([-1, -0.6, z - 2.6], [1, 2.6, z - 2.5], { scan: 'rock-dark', tint: [0.4, 0.4, 0.42] }); for (const a of [-1, 1]) s.box([a < 0 ? -1.1 : 0.95, -0.6, z - 2.6], [a < 0 ? -0.95 : 1.1, 2.6, z - 0.3], { scan: 'rock-dark', tint: [0.5, 0.5, 0.52] }); s.box([-1, 2.5, z - 2.6], [1, 2.6, z - 0.3], { scan: 'rock-dark' }); for (let i = 0; i < 6; i++) s.box([-0.95, -0.9, z - 0.3 - (i + 1) * 0.34], [0.95, -0.001 - 0.17 * i, z - 0.3 - i * 0.34], { scan: 'concrete-stained', tint: [0.6, 0.58, 0.55] });
@@ -133,6 +138,11 @@ function loaded(): Shape {
   for (const z of [0.42, -0.3]) s.tube([[-0.64, 0.6, z], [-0.6, 1.02, z], [-0.3, 1.13, z + 0.03], [0.25, 1.12, z], [0.6, 1, z - 0.02], [0.64, 0.6, z]], 0.011, HEMP, 5);
   return s;
 }
+/** a shop's tin roof and the board over it, for the lens: it went above the roof, and that hid him and whoever he fought */
+const roofs = () => dress(PLAN).pieces.flatMap((p) => p.hung).filter((q) => q.part === 'shop').map((q) => {
+  const yaw = q.turn * Math.PI / 180, n = Math.sin(yaw), m = Math.cos(yaw), out = 1.4;
+  return { x: q.at[0] + n * out / 2, y: q.at[1] + 2.9, z: q.at[2] + m * out / 2, hx: (q.ask.wide ?? 3.6) / 2 + 0.25, hy: 0.45, hz: out / 2, yaw, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } };
+});
 export const stair: BuildPlace = () => {
   const { look, solids, lamps, things: signs, lens } = streetLook(PLAN, theatre), { half, high } = STAIR.door, { z: back, x: side } = STAIR.lobby;
   const state = { door: 'up', fell: -1, fresh: true, hung: -1, wardrobe: [STAIR.wardrobe.x, middle.y, STAIR.wardrobe.z, STAIR.wardrobe.yaw] as number[], cart: [1.7, middle.y, 19.3, 0, 0] as number[] | null }, away = (m: THREE.Matrix4): void => { m.makeTranslation(0, -4000, 0); };
@@ -144,16 +154,16 @@ export const stair: BuildPlace = () => {
   const fresh = { shape: door(false), at(_now: number, m: THREE.Matrix4): void {
     const k = state.hung; if (k < 0) { away(m); return; }
     // from flat against the lobby's right wall to the frame
-    const e = k * k * (3 - 2 * k), yaw = -Math.PI / 2 * (1 - e); m.makeRotationY(yaw).setPosition(4.6 * (1 - e), 0.03 + Math.sin(e * Math.PI) * 0.18, -4 * (1 - e));
+    const e = k * k * (3 - 2 * k), yaw = -Math.PI / 2 * (1 - e); m.makeRotationY(yaw).setPosition((side - 0.4) * (1 - e), 0.03 + Math.sin(e * Math.PI) * 0.18, -4 * (1 - e));
   } };
   const chest = { shape: piece(looksOf('wardrobe')[0], 7), at(_now: number, m: THREE.Matrix4): void { const [x, y, z, yaw] = state.wardrobe; m.makeRotationY(yaw).setPosition(x, y, z); } };
   const cart = { shape: loaded(), at(_now: number, m: THREE.Matrix4): void { const c = state.cart; if (!c) { away(m); return; } m.makeRotationFromEuler(new Euler(c[4], c[3], 0, 'YXZ')).setPosition(c[0]!, c[1]!, c[2]!); } };
   const north = (x0: number, x1: number, y0: number) => block(x0, x1, y0, 12, -0.3, 0);
-  const things = [...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-4.86, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
+  const things = [...signs, sign('theatre', NAME), sign('tonight', [2.35, 1.5, 0.05]), sign('cloakroom', [-STAIR.lobby.x + 0.14, 2.3, -4.2], Math.PI / 2), sign('odds', [W - 0.22, groundAt(6.2) + 0.36, 6.2], -Math.PI / 2, 0.22)];
   return {
     things, look: { ...look, movers: [old, fresh, chest, cart] }, solids: [...solids, { x: 0, y: 3.8, z: 1.25, hx: 3.1, hy: 0.1, hz: 1.25 }, { x: 0, y: 4.45, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, { x: 0, y: -0.2, z: back / 2, hx: side, hy: 0.1, hz: -back / 2 }, ...[-1, 1].map((a) => ({ x: a * (side + 0.1), y: 2.2, z: back / 2, hx: 0.1, hy: 2.3, hz: -back / 2 })), { x: 0, y: 2.2, z: back - 2.6, hx: side, hy: 2.6, hz: 0.1 }], lamps,
     lights: { clock: 18.95, rain: 1.5 },
-    lens: lens.map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
+    lens: [...lens, ...roofs()].map((b) => ({ ...b, tone: 'wall' })), ground: { solids: [
       block(-W, W, -1, 0, 0, shelf, 'floor'), block(-side, side, -1, 0, back, 0, 'floor'), ...steps(0, middle.y, middle.z, '-z', upper.n, upper.rise, upper.run, W), block(-W, W, middle.y - 1, middle.y, middle.z, middle.to, 'floor'), ...steps(0, foot.y, foot.z, '-z', lower.n, lower.rise, lower.run, W), block(-W, W, foot.y - 1, foot.y, foot.z, 47, 'floor'),
       // the houses, and the street's lower end
       block(-W - 1, -W, foot.y - 1, 12, 0, 47), block(W, W + 1, foot.y - 1, 12, 0, 47), block(-W, W, foot.y - 1, 6, 45.6, 46.6),
