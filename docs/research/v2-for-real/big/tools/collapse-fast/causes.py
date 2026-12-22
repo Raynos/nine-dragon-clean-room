@@ -29,10 +29,10 @@ def core_at():
     at = fastcore.ROOT+'/collapse'; git = lambda *a: subprocess.run(['git', *a, '--', 'core.py', 'fast.c'], cwd=at, capture_output=True, text=True)
     if os.path.exists(at+'/COMMIT'): t = open(at+'/COMMIT').read().strip()+' (a frozen copy)'
     else: t = (git('log', '-1', '--format=%h').stdout.strip() or '?')+(', CHANGED SINCE' if git('diff', '--quiet', 'HEAD').returncode else '')
-    return t+(', fastcore.py NOT COMPARED with it' if fastcore.CHANGED else ', fastcore.py found the same')
+    return t+(', fastcore.py NOT COMPARED with it' if fastcore.CHANGED else '. core.py itself has not run this city: the two agree on the small cities of both.py')
 
 
-core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By core.py '+core_at()
+core = fastcore.use(); WHY = core.WHY; BASE = lines.watch(core, core.Run); LEAN = []; ARGS = list(sys.argv); COREAT = '. By fastcore.py, on the rules of core.py '+core_at()
 
 
 class Watch(slide.Feet, BASE):
@@ -162,7 +162,7 @@ def open_(r):
     c = r.c; of = lambda b: c.pieces[c.pc[b]]['id']; skid = np.flatnonzero(r.skids.any(0)); by = collections.Counter(group(of(c.jb[j])) for j in skid)
     L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in (('cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk), ('a gust sum of the last look has no end', r.gusts_last_[0] != r.gusts_last_[1])) if x)]
     L += [f'   no rest: {n}, in {"; ".join(w[:6])}' for n, w in list(r.norest.items())[:20]]+[f'   sunk: {of(c.jb[j])} by {1000*x[0]:.0f} mm, in {x[1]}' for j, x in sorted(r.sunk.items(), key=lambda q: -q[1][0])[:20]]
-    return L+[f'Feet that touch and slide in a gust: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
+    return ['verdict: True']*bool(r.verdict)+L+[f'Joints that touch and slide {"in a gust or " if (r.mix[:, 1:3] != 0).any() else ""}under a one-sided crowd, feet and dry seams: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
 
 
 def whole(sel, opt):
