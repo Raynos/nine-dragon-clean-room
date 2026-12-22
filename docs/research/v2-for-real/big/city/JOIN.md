@@ -1539,7 +1539,7 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | of 892 fell, not tested with the hearth | |
 | **Joints that** | **gave, though nothing fell** (tower or | bridges, each in |
 | | Gauge as a solid block): | one storm |
-| | line.W2.leg1.1 to beam-36: 201%, all of | small blocks; must |
+| | line.W2.leg1.1 to beam-36: 203%, all of | small blocks; must |
 | | it | be mended |
 | | cross E.1.seat1: 110%, 1 of 2 joints | big blocks |
 | | cross W.1.seat1: 105%, 1 of 2 joints | big blocks |
