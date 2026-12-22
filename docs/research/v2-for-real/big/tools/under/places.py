@@ -1,7 +1,7 @@
 """places.py: the places the missions ask for by name, one function each. under.py calls them where their ground is still free.
 Rooms cut in the rock are only drawn: their walls are the rock, and the hand sums for their roofs are in UNDER-CITY.md. Whatever hangs in the air or stands on the ground is a piece the tester sees."""
 from kit import *
-import life
+import life, os
 from life import Bay
 PALE=(.72,.86,1.); WARM=life.WARM; COLD=(.70,.85,.95); STEEL=(.30,.33,.35); IRON=(.16,.15,.15); BRICK=(.21,.13,.10); WETROCK=(.13,.125,.115); RUST=(.25,.13,.08)
 def use(g): globals().update({k:v for k,v in g.items() if k in ('bed','B','frame','front','inv','at_z','edge','add','glow','tower','near_line','GEN')})
@@ -123,21 +123,55 @@ def pump_shaft(s0):
     t.box(0,.06,9.8,(5.6,.10,5.6),7,(.01,.01,.01)); [t.box(e*3.1,.5,9.8,(.12,1.,6.2),3,(.42,.33,.05)) for e in (-1,1)]; t.box(0,.5,12.9,(6.2,1.,.12),3,(.42,.33,.05)); t.box(0,.5,6.7,(6.2,1.,.12),3,(.42,.33,.05)); t.rod((-3.,3.9,9.8),(3.,3.9,9.8),.18,3,(.30,.12,.07)); t.rod((-.5,3.6,9.8),(.5,3.6,9.8),.5,3,(.16,.15,.15))
     t.box(-3.1,.95,2.4,(1.6,.9,.8),12,(.22,.24,.24)); [life.body(t,u,d,turn=a,bag=False) for u,d,a in ((-3.2,3.4,180),(-1.4,5.2,20),(2.9,4.6,200),(3.4,2.2,90),(1.3,2.8,0))]; t.box(0,4.1,5.,(1.4,.06,.12),13,(.85,.93,1.),em=2.6); t.lamp(0,3.5,5.,(.85,.93,1.),9.,16.); t.box(3.,2.4,.35,(2.6,.34,.06),4,PALE)
     b.box(0,3.,-7.7,(3.6,3.1,.12),3,IRON); return dict(foot=at(0,f+12.4),top=at(0,f+14.))
+SHUT=os.environ.get('SHUT','0')=='1'                      # ONE SWITCH for every gate of the under city: SHUT=1 draws them down (M11, and before M8 the burial wall), otherwise all are open
+def burial(s=1260.,u0=-1.,d1=30.):
+    """the burial wall at the back of the temple court (-140) and behind it the burial stair (M8), cut in the rock: seven times round a pillar, wide and shallow, down to the river street at -186, with two greased rails for the coffins"""
+    import stairs as ST
+    g='d.burial'; dd=9; at,yw=frame('W',s); a=math.radians(yw); n_=(math.sin(a),math.cos(a)); f=ST.Fr(*at(0,0),yw,n_); rn=random.Random(g); GR=(.21,.205,.195); W=2.4; S_=10.; Y1,Y0=-140.,-186.; M=28; dy=(Y1-Y0)/M; q_=2*round(dy/.15)      # half a coffin-bearer.s pace: 7 cm up, 36 cm on
+   
+    # the wall between two columns of the court: niches with names, and an opening. Its stone door stands beside it, or in it
+    ja=[f.box('wall',f'{g}.jamb{e}',(u0+e*1.65-.55,u0+e*1.65+.55),(24.2,24.9),(Y1,Y1+5.4),on='rock',col=GR,g=g,dist=dd) for e in (-1,1)]; f.box('beam',f'{g}.lintel',(u0-1.1,u0+1.1),(24.2,24.9),(Y1+2.7,Y1+5.4),on=ja,pin=ja,col=GR,g=g,dist=dd,tm='rc')
+    for i in range(7):
+        for j in range(9):
+            u,y=u0-1.92+i*.64,Y1+.35+j*.56
+            if abs(u-u0)<1.25 and y<Y1+2.8: continue
+            f.dress((u-.25,u+.25),(24.1,24.2),(y,y+.46),0,tuple(v*rn.uniform(.6,.85) for v in GR),dist=dd); rn.random()<.3 and glow(*(lambda q,y_:(q[0],y_,q[1]))(f.at(u,24.05),y+.08),(1.,.5,.2),.5,1.6,dd)
+    f.dress((u0-1.1,u0+1.1) if SHUT else (u0+1.3,u0+3.3),(24.3,24.75) if SHUT else (23.7,24.1),(Y1,Y1+2.65),0,(.17,.165,.155),dist=dd)
+    top=Bay(lambda u,d:at(u0+u,24.95+d),Y1,yw,dd,rn); cave(top,2.5,2.8,d1-24.95,WETROCK,'fb'); top.lamp(0,2.3,3.4,WARM,3.,9.); top.ball(0,2.45,3.4,(.07,.10,.07),13,WARM,3.)
+    # the shaft and its pillar
+    c=Bay(lambda u,d:at(u0+S_/2+u,d1+d),Y0,yw,dd,rn); T=S_+W; H=Y1-Y0+3.4; tubeshaft(c,-.3,H,T,T,(.20,.185,.165),dy*4,'f'); c.box(W/2+.2,H/2,-.2,(S_+.4,H,.4),0,(.20,.185,.165)); c.box(-S_/2,(2.8+Y1-Y0)/2,-.2,(W,Y1-Y0-2.8,.4),0,(.20,.185,.165)); c.box(0,H/2,T/2,(S_-W,H,S_-W),0,(.185,.17,.15)); c.box(0,H+.2,T/2,(T+.8,.4,T+.8),0,WETROCK)
+    C=[(u0,d1+W/2),(u0,d1+W/2+S_),(u0+S_,d1+W/2+S_),(u0+S_,d1+W/2)]; ids=[]
+    for k in range(M+1): (u,d),y=C[k%4],Y1-k*dy; ids.append(f.box('slab',f'{g}.land{k}',(u-W/2,u+W/2),(d-W/2,d+W/2),(y-.35,y),on='rock',mat=0,col=(.19,.18,.165),g=g,dist=dd,walk=True))
+    for k in range(M):
+        (ua,da),(ub,db_)=C[k%4],C[(k+1)%4]; y=Y1-(k+1)*dy; eu,ed=(ub-ua)/S_,(db_-da)/S_; lo,hi=(ub-eu*W/2,db_-ed*W/2),(ua+eu*W/2,da+ed*W/2)
+        ST.flight(f,f'{g}.f{k}',lo,hi,y,y+dy,W-.06,q_,g,dd,[ids[k+1],ids[k]],dict(step=(.20,.19,.17),rail='iron',hand=IRON),clear=[f'{g}.land*'] if 0 else [])
+        for e in (-.42,.42):
+            if (k,e)==(17,.42): continue                                                                                 # the place where a rail is missing
+            p,q=f.at(lo[0]-ed*e,lo[1]+eu*e),f.at(hi[0]-ed*e,hi[1]+eu*e); pipe((p[0],y+.2,p[1]),(q[0],y+dy+.2,q[1]),.06,(.26,.15,.07),11)
+        if k%2==0: m=((ua+ub)/2,(da+db_)/2); x,z=f.at(*m); glow(x,y+dy/2+2.6,z,(1.,.6,.28),2.6,10.,dd)
+        for v in range(5): m=(ua+(ub-ua)*(.2+.15*v)+ed*1.17,da+(db_-da)*(.2+.15*v)-eu*1.17); f.dress((m[0]-(.4 if eu else .03),m[0]+(.4 if eu else .03)),(m[1]-(.4 if ed else .03),m[1]+(.4 if ed else .03)),(y+dy/2+.7,y+dy/2+2.1),0,tuple(w_*rn.uniform(.55,.8) for w_ in GR),dist=dd)      # a hundred years of names
+    # the way out: a passage to the river street
+    d0=inv('W',s+u0,Y0+1.2)-.4; low=Bay(lambda u,d:at(u0+u,d0+d),Y0,yw,dd,rn); cave(low,2.5,2.8,d1-d0,WETROCK,'fb'); [low.lamp(0,2.3,v,WARM,2.6,10.) for v in np.arange(3,d1-d0,8.)]; PLACED.append((*at(u0,d0-1.5),2.2,Y0,Y0+3.))
+    print(f'burial stair: {M} flights of {q_} steps, {dy/q_:.3f} m high and {(S_-W)/(q_-1):.2f} m deep; passage out {d1-d0:.0f} m long, mouth at',[round(float(v),1) for v in at(u0,d0)])
 def shut_gate(N,x,z,yw,w,h,dd,y=-186.,on='rock'):
     """steel leaves in a steel frame, down and bolted. It stands on its own feet"""
     b=Bay(lambda u,d:(x+u*math.cos(math.radians(yw))+d*math.sin(math.radians(yw)),z-u*math.sin(math.radians(yw))+d*math.cos(math.radians(yw))),y,yw,dd,random.Random(N)); ids=[]
     for e in (-1,1):
         p=b.p(e*(w/2+.35),h/2,0); o_=add('foundation',f'{N}.foot{"ab"[e>0]}',(p[0],y-1.1,p[2]),(1.8,1.2,3.6),yw,on='rock',col=(.2,.19,.18),g=N,dist=dd) if on=='rock' else on; ids.append(add('column',f'{N}.post{"ab"[e>0]}',(p[0],y+h/2-(.25 if on=='rock' else 0),p[2]),(.7,h+(.5 if on=='rock' else 0),1.4),yw,on=[o_] if on=='rock' else on,col=IRON,g=N,dist=dd,tm='steel',mat=3))
-    p=b.p(0,0,0); add('beam',f'{N}.head',(p[0],y+h+.45,p[2]),(w+1.4,.9,1.1),yw,on=ids,col=IRON,g=N,dist=dd,tm='steel',mat=3); b.box(0,h/2,0,(w,h,.22),3,(.21,.15,.12)); [b.box(0,q,-.16,(w,.16,.12),3,(.15,.11,.09)) for q in np.arange(.6,h,1.1)]; b.ball(.4,1.4,-.14,(.4,.3,.03),3,(.55,.55,.55)); b.box(0,h+.45,-.6,(min(3.,w*.7),.3,.05),13,(1.,.10,.06),em=1.2)
+    p=b.p(0,0,0); add('beam',f'{N}.head',(p[0],y+h+.45,p[2]),(w+1.4,.9,1.1),yw,on=ids,col=IRON,g=N,dist=dd,tm='steel',mat=3); b.box(0,h/2 if SHUT else h-.4,0,(w,h if SHUT else .8,.22),3,(.21,.15,.12)); [b.box(0,q,-.16,(w,.16,.12),3,(.15,.11,.09)) for q in np.arange(.6,h,1.1) if SHUT or q>h-.8]; SHUT and b.ball(.4,1.4,-.14,(.4,.3,.03),3,(.55,.55,.55)); b.box(0,h+.45,-.6,(min(3.,w*.7),.3,.05),13,(1.,.10,.06),em=1.2)
 def shut_stairs(names):
     """every stair that leaves the riverside has a gate down across its foot"""
     for q in [q for q in P if q['id'].split('.')[0]=='rise' and q['id'].split('.')[1] in names and q['id'].endswith('.0.street')]:
         a=math.radians(q['yaw']); k=q['size'][2]/2+1.1; shut_gate('d.shut.'+q['id'].split('.')[1]+q['id'].split('.')[2],q['c'][0]-k*math.sin(a),q['c'][2]-k*math.cos(a),q['yaw'],q['size'][0]-1.6,4.6,10)
 def shut_lid(z):
     """and one across the street on the lid: a low concrete wall on a wide foot, with three steel doors down in it"""
-    q=min((q for q in P if q['id'].startswith('d.lid.deck')),key=lambda q:abs(q['c'][2]-z)); yw=q['yaw']+90; a=math.radians(yw); b=Bay(lambda u,d:(q['c'][0]+u*math.cos(a)+d*math.sin(a),q['c'][2]-u*math.sin(a)+d*math.cos(a)),-185.,yw,10,random.Random('lid gate')); p=b.p(0,0,0)
-    for v_,u_ in enumerate((-5.15,0.,5.15)): p=b.p(u_,0,0); f=add('slab',f'd.shut.lid{v_}.foot',(p[0],-184.6,p[2]),(5.1,.8,3.4),yw,on=[q['id']],fix=[q['id']],col=(.17,.16,.15),g=f'd.shut.lid{v_}',dist=10); add('wall',f'd.shut.lid{v_}.wall',(p[0],-182.5,p[2]),(5.1,3.4,.6),yw,on=[f],col=(.19,.185,.175),g=f'd.shut.lid{v_}',dist=10)      # in three lengths, so that it can follow the deck as it bends
-    for u in (-4.9,0,4.9):
+    D_=[q for q in P if q['id'].startswith('d.lid.deck') and q['id'].endswith('.1')]; n=min(D_,key=lambda q:abs(q['c'][2]-z))['id'].split('.')[2][4:]; p1,p2=(P[IX[f'd.lid.deck{n}.{k}']] for k in (1,2)); q=dict(c=[(u+v)/2 for u,v in zip(p1['c'],p2['c'])],yaw=p1['yaw']); yw=q['yaw']+90; a=math.radians(yw); b=Bay(lambda u,d:(q['c'][0]+u*math.cos(a)+d*math.sin(a),q['c'][2]-u*math.sin(a)+d*math.cos(a)),-185.,yw,10,random.Random('lid gate')); p=b.p(0,0,0)
+    e_=math.dist((p1['c'][0],p1['c'][2]),(q['c'][0],q['c'][2]))+p1['size'][2]/2-.05; side=lambda k,u:((P[IX[f'd.lid.deck{n}.{k}']]['c'][0]-q['c'][0])*math.cos(a)-(P[IX[f'd.lid.deck{n}.{k}']]['c'][2]-q['c'][2])*math.sin(a))*u>0
+    for v_,(u_,w_,ks) in enumerate(((-e_-.75,1.2,(0,3)),(-e_*.75-.02,e_/2-.1,(1,2)),(-e_*.25-.04,e_/2-.1,(1,2)),(e_*.25+.04,e_/2-.1,(1,2)),(e_*.75+.02,e_/2-.1,(1,2)),(e_+.75,1.2,(0,3)))):      # in six lengths, each on one length of the deck, so that it can follow the deck as it bends
+        if not SHUT and v_ in (1,2,3,4): continue                                                                        # open: only the two ends stand
+        p=b.p(u_,0,0); no_=[f'd.shut.lid{k}.*' for k in range(6) if k!=v_]; to=f"d.lid.deck{n}.{next(k for k in ks if side(k,u_))}"
+        f=add('slab',f'd.shut.lid{v_}.foot',(p[0],-184.6,p[2]),(w_,.8,3.4),yw,on=[to],fix=[to],clear=no_,col=(.17,.16,.15),g=f'd.shut.lid{v_}',dist=10); add('wall',f'd.shut.lid{v_}.wall',(p[0],-182.5,p[2]),(w_,3.4,.6),yw,on=[f],clear=no_,col=(.19,.185,.175),g=f'd.shut.lid{v_}',dist=10)
+    for u in (-4.9,0,4.9) if SHUT else ():
         for e in (-1,1): b.box(u,2.3,e*.5,(3.6,3.5,.14),3,(.27,.15,.10)); [b.box(u,h,e*.6,(3.6,.14,.1),3,(.16,.11,.09)) for h in (1.,2.1,3.2)]; b.ball(u,1.5,e*.6,(.35,.26,.03),3,(.6,.6,.6))
     b.box(0,4.4,-.3,(2.6,.3,.05),13,(1.,.10,.06),em=1.2)
 def kiu():

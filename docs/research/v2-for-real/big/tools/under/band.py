@@ -2,9 +2,13 @@
 from kit import *
 import skeleton as K
 begin('band'); rq=random.Random(77); top=lambda i,k:f'prow.9.floor{i}.{k}'
-def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple'):
+def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple',posts=()):
+    """tiled roofs on a timber house. posts: what the six round posts stand on that carry the lowest eaves"""
     o=on
-    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.6+q*(h+1.2),z),(w*f+4,1.2,d*f+4),yw,on=[o],mat=3,col=(.12,.17,.14),g=name,dist=dist); o=f'{name}.{q}.eave'
+    if posts:
+        for u in (-1,0,1):
+            for v in (-1,1): add('column',f'{name}.post{u}.{v}',(x+u*(w/2+1.2),y+2.6,z+v*(d/2+1.2)),(.6,5.2,.6),yw,on=list(posts),mat=11,col=RED,g=name,dist=dist,strong='timber',frame=True)
+    for q in range(k): f=1-.24*q; h=5.2; o=add('shell',f'{name}.{q}',(x,y+h/2+q*(h+1.2),z),(w*f,h,d*f),yw,on=[o],mat=11,col=RED,g=name,dist=dist,strong='timber'); add('slab',f'{name}.{q}.eave',(x,y+h+.6+q*(h+1.2),z),(w*f+4,1.2,d*f+4),yw,on=[o]+([f'{name}.post{u}.{v}' for u in (-1,0,1) for v in (-1,1)] if posts and not q else []),mat=3,col=(.12,.17,.14),g=name,dist=dist,strong='timber',frame=True); o=f'{name}.{q}.eave'
     lamp(x,y+3,z-d/2-2,i=6,d=dist); lamp(x-w/2-1,y+3,z,i=5,d=dist)
 def house(name,x,z,w,d,nf,yw,on,front_=True,dist=1,y=0.):
     """a small house; its shop front faces -d at yaw 0 (north)"""
@@ -19,7 +23,7 @@ for q,(z,nf) in enumerate(((89.2,2),(98.6,4),(109,6),(119,5),(129,7),(138.6,4)))
     house(f'square.w{q}',-23.6,z,9.6 if q else 8.4,9.,nf,-90,[top(0,min(5,int((z-84)//10)))]); house(f'square.e{q}',25.6,z,9.6 if q else 8.4,9.,(3,2,5,7,4,6)[q],90,[top(5,min(5,int((z-84)//10)))])
 for q,(x,nf) in enumerate(((-14.2,3),(16.4,4))): house(f'square.n{q}',x,98.4 if q else 94.4,7.4,6.6,nf,90 if q else -90,[top(1 if q==0 else 4,1)])
 for q,(x,z,yw) in enumerate(((-15,106.5,-90),(-15,113,-90),(-15,120,-90),(17,106,90),(17,113.4,90),(17,121,90),(-6,101.6,180),(1.4,101.4,180),(9,101.8,180),(-20,88.6,20),(6.4,88.6,-14))): stall(x,z,yw,q)
-temple(1,0,137,15,8,on=top(3,5),dist=1,name='fooktak')
+temple(1,0,137,15,8,on=top(3,5),dist=1,name='fooktak',posts=[top(i_,j_) for i_ in (2,3) for j_ in (4,5)])
 for z in (88.5,93,99,126.5):
     n=11
     for q in range(n): u=(q-(n-1)/2)/((n-1)/2); w_=12 if z<96 else 18; y=7.6-1.9*(1-u*u); DR.append((4,(1+u*w_,y,z),(.24,.30,.24),0,13,(1.,.25,.08),1.5,(),1,None)); lamp(1+u*w_,y-.8,z,(1.,.35,.12),2.6,1) if q%2 else None

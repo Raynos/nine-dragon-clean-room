@@ -21,59 +21,92 @@ notes still hold. **Its positions do not**: read those from `skeleton.py`. It
 has eleven districts and the skeleton has thirteen, so Coffin Row and Sparrow
 Town have no sheet yet, and the other sheets need their new places.
 
-### Counts in the repaired tester, 22 December, with the mended wind
+### Counts in the repaired tester, 22 December, under the stricter rules
 
-**These replace every other count on this page.** Used here: the repaired
-tester, the test bridge of commit 0004d3b4, the wind line mended in c1e6a32e
-(factor 1.00) and normal load, that is own weight, full crowd, full typhoon.
-Big blocks only, so this is a first proof and not the last. The parts were
-tested in a few runs while small things still changed. One run of everything
-from one committed state comes next and replaces this table.
+**These replace every other count on this page.** One build, every part tested
+by itself: own weight, full crowd, full typhoon (wind factor 1.00). The rules of
+commit 26da089c hold: a house drawn as one box counts with 1/1.8 of its strength
+(timber 1/1.6), and a pin that holds like a clamp is refused. In every row but
+the thin towers the load of a leaning wall was counted to the last round. Big
+blocks only.
 
-| Part                               | Fell  | Of    |
-|------------------------------------|-------|-------|
-| Hum Street, switch hall            | 0     | 2,123 |
-| Foundry south                      | 0     | 3,701 |
-| Red Door walls, terrace            | 0     | 953   |
-| Sparrow Town east                  | 0     | 4,301 |
-| Sparrow Town south                 | 0     | 2,723 |
-| Coffin Row                         | 0     | 2,074 |
-| Red Door block, real walls         | 0     | 973   |
-| Its low and its tall neighbour,    | 0     | 774   |
-| real walls, each run by itself     | 0     | 650   |
-| Temple Street, Kitchen Line        | 11    | 3,584 |
-| Plank homes                        | 6     | 819   |
-| Thin towers                        | 10    | 967   |
-| Foundry west with the railway leg  | 167   | 2,892 |
+**A 0 here holds for that part standing alone, not for the city.** In the joined
+city of an older state (2f2020b6) Hum Street, Coffin Row and the Red Door block
+fell in the full storm, 1,247, 511 and 216 blocks, though each stood at 0 alone.
+Why is not known yet: a neighbour's weight, the wind between neighbours or the
+older leaning rule.
 
-In the last line the railway leg's own beams fail first. They are being drawn
-anew by the one who owns the railway. Smaller parts that aren't listed have not
-been run since the last changes.
+| Part                                    | Fell | Of    |
+|-----------------------------------------|------|-------|
+| Hum Street, switch hall                 | 0    | 2,123 |
+| Foundry south                           | 0    | 3,701 |
+| Sparrow Town east                       | 0    | 4,301 |
+| Sparrow Town south                      | 0    | 2,723 |
+| Coffin Row                              | 0    | 2,079 |
+| Red Door block and both neighbours      | 0    | 2,397 |
+| The Lid, Black Streets, shut gates      | 0    | 1,880 |
+| Burial wall and stair, with the court   | 0    | 716   |
+| Riverside huts, flood doors             | 0    | 688   |
+| First Station                           | 0    | 591   |
+| Freight yard                            | 0    | 193   |
+| Foundry gate without the railway leg    | 0    | 152   |
+| Arched bridges                          | 0    | 119   |
+| Road on legs                            | 0    | 97    |
+| Drowned Market                          | 0    | 60    |
+| Medicine yard, cable tunnel's mouth     | 0    | 49    |
+| Chimneys and temples                    | 0    | 39    |
+| Pump pit, Auntie Kiu's block            | 0    | 22    |
+| Temple Street, court, Kitchen Line      | 220  | 3,587 |
+| Foundry west with the railway leg W1    | 161  | 2,891 |
+| Thin towers and their small bridges     | 24   | 1,019 |
+| Bars over the river's mouth             | 9    | 48    |
+| Plank homes                             | 6    | 706   |
+| Red Door walls, terrace                 | refused | one pin |
+
+What falls, and why:
+
+- **Temple Street.** One house, `d.tem0`, 15 m long and 70 m high, with no
+  neighbour to lean on along the street.
+- **Foundry west.** The railway's leg W1 breaks first, bent and sheared. With
+  only its own beams, without the deck on top, it falls too, 66 of 66.
+- **Thin towers.** Small bridges over gaps of less than about 5 m lose their
+  hold. In this row the leaning load was dropped in the last round.
+- **Bars.** The outermost bar and its post, which is 20 m high.
+- **Plank homes.** Two stacks three boxes high and only 1.5 to 1.7 m wide.
+
+**The Lid** fell at 233 and then, after a wrong mend, at 1,178. Four causes, one
+behind the other: a slab of the lowest Black Street was cast to two arch feet
+that sink under their load; the ends of the arches stood only partly on rock;
+where the river bends, neighbouring decks lay in each other; and a deck laid
+loose on its posts let them slip. Now the lowest street is a quay on rock, the
+arches reach until the whole foot has rock, five arches share each bend, and the
+deck of each arch is four lengths, each cast in one with its own posts.
 
 **The Red Door block with real walls.** Six cross walls and a stair core stand
 on the rock, and the floors lie from wall to wall on a hinge. The fronts carry
 nothing but themselves, and every inner wall has its doors. It is concrete all
-through; brick is only a skin on it. Full wind and crowd, big blocks:
+through; brick is only a skin on it. Before the stricter rules, at 1.5 times the
+load, 0 of 973 fell; the hardest place at load 1.0 was a floor in bending at
+74%. The low neighbour has a court round the leg of the railway bridge. At load
+1.5 its older drawing lost 181 of 906; the drawing of today has been run at
+normal load only.
 
-| House              | Load 1.0 | Load 1.5 | Hardest place, load 1.0 |
-|--------------------|----------|----------|-------------------------|
-| Red Door           | 0 of 973 | 0 of 973 | 74%, a floor in bending |
-| The tall neighbour | 0 of 650 | 0 of 650 | 88% at load 1.5         |
-| The low neighbour  | 0 of 774 | not run  | not read                |
+### Mends that are worked out and not drawn
 
-The low neighbour has a court round the leg of the railway bridge. At load 1.5
-its older drawing lost 181 of 906. The court has since been moved to the end of
-the house, and that drawing has been run at normal load only.
+These wait for the owner's yes. Nothing of them is in the model.
 
-Load 1.0 was run again with the stricter rules of commit 26da089c: houses drawn
-as one box count with 1/1.8 of their strength (timber 1/1.6), and a pin that
-holds like a clamp is refused. Load 1.5 and the hardest places are from before
-those rules. **All other rows of the table above are also from before them** and
-have to be run again.
-
-**The Lid with the Black Streets and the shut gates falls: 233 of 1,894** under
-the new rules. First a slab of the Black Streets on the river's floor shears
-(131%), then the deck and the posts of the arch at the river's second bend.
+1. **The Red Door's one stair**, ground to roof, inside the core. It is drawn
+   and switched off (`INNER=1` turns it on), because it falls: 108 of 2,506
+   blocks. Its landings `d.block.N.stS`, `.stW` and `.stH` end short of the walls
+   that carry them. Draw them to the inner face of walls p and q: 2.89 m from
+   the middle on floors 1 to 6, 3.025 m above, and `.stH` to 2.60 m at wall c.
+2. **A back wall for `d.tem0`.** Concrete, 0.5 m thick, 7 storeys, between its
+   cross walls at the back edge of the lowest storey, two pieces a bay, each on
+   the one below. It takes the push along the street. The homes end in front of
+   it; none is lost by count.
+3. **Short bridges between thin towers.** Where the gap is under 5.2 m, one steel
+   shelf 0.8 m deep and 1.6 m wide from one tower, 12 cm short of the other, in
+   place of a deck on two shelves.
 
 Coffin Row fell to 881 on the way and is back at 0. Its struts ended at a rough
 corner of the face with no sound hill behind it. Every foot is now let in until
@@ -501,22 +534,23 @@ Each share gets 40 places to enter: 10 ways between levels, 7 fights, 8 shops,
 - **Stands on:** the stair is cut in rock, with stone landings.
 - **Story:** Kang at the top of the stair. The Red Door block stands alone by the
   lift, 24 by 14 m, 18 floors, foot at -62. The crew lives over the theatre.
-- **The fall (M6), direction by hand sum.** The seam at floor 7 breaks from the
-  cliff side, over 9.6 of the house's 13.2 m. Then 647 of the 648 blocks of the
-  twelve new floors lose their hold. Their weight, 48 MN with half the crowd,
-  stands 3.1 m behind the strip that still holds, so the house tips back towards
-  the cliff, away from the street where people stand. If only half the seam
-  breaks (6.6 m), the weight stands 0.08 m from the edge and the way it goes
-  can't be told. If all of it breaks at once, it drops straight down. The tester
-  shows what loses its hold and not where rubble lands.
+- **The fall (M6): it folds, in two steps.** First the seam at floor 7 breaks
+  from the cliff side, over 9.6 of the house's 13.2 m, and 647 of the 648 blocks
+  of the twelve new floors lose their hold. A few minutes later the cistern under
+  the theatre gives way and the six old floors go from the bottom. In the end a
+  heap of 10 to 11 m, and next door's end wall stands open for all to see.
+  One sum by hand: the new floors, 48 MN with half the crowd, have their weight
+  3.1 m behind the strip that still holds, so nothing pushes them towards the
+  street. Where the rubble lands and what it does to the two neighbours is still
+  being checked; there are no numbers for it yet.
 - **After it:** Kang's door frame stands in the street at -14, and the crew lives
   behind it. That is the hideout.
 - **Only here:** the company lift goes past every night at the same minute.
 
 ### 4. Drowned Market
 
-- **Streets:** a hall 60 by 42 m, 24 m high, with a metre of black water on the
-  floor. Two galleries of shut shops run round it.
+- **Streets:** a hall 60 by 42 m, 24 m high, with half a metre of black water on
+  the floor, so that he can wade through all of it. Two galleries of shut shops run round it.
 - **Stands on:** 15 brick piers and the vaults between them, on rock.
 - **Story:** Madam Rain, one lit sign, and the water that gives her away.
 - **In and out:** the foot of Kang's stair, a boat passage, a drain below.
@@ -592,6 +626,8 @@ Each share gets 40 places to enter: 10 ways between levels, 7 fights, 8 shops,
   dungeon of eight rooms, shaped like a root, joining every level above.
 - **Doors:** all 40 are open, because nobody was left to lock them.
 - **Dark:** it starts dark. In the ending, the first street to light is here.
+- **The lowest street is a quay** at -237.3, one metre above the buried river,
+  with a rail and steps to the water in two places.
 - **Only here:** you carry the only light, and people follow it.
 
 ### 11. First Station

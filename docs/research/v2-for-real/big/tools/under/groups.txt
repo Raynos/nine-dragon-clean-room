@@ -21,3 +21,4 @@ Riverside huts and flood doors|d.riv*,d.flood*
 Pump pit and Auntie Kiu's block|d.pit*,d.kiu*
 Freight yard|d.yard*
 Medicine store yard and cable tunnel mouth|d.medyard*,d.mouth*
+Burial wall and its stair|d.burial*,d.court*

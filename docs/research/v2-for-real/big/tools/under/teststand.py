@@ -160,7 +160,7 @@ def export(sel,name,wind=1.):
     for q in sel:                                                               # homes inside a tower: every floor spans from one inside wall to the next, so they do not load the street
         if q['g'] in TOW and q['id'].endswith('.street') and q['kind']=='slab': J.append(dict(a=q['id'],b=q['id']+'.room',type='none'))      # each length lies on its own two bearings; the pair is not held end to end as well
         if q['g'] in TOW and q['id'].endswith('.lip'):      # so does each edge beam
-            t_,j_,i_=q['id'].split('.')[:3]; J+=[dict(a=q['id'],b=b,type='none') for b in have if b.startswith(f'{t_}.{j_}.') and b.endswith('.lip') and b!=q['id']]
+            t_,j_,i_=q['id'].split('.')[:3]; J+=[dict(a=q['id'],b=b,type='none') for b in have if b.startswith(f'{t_}.') and b.endswith('.lip') and b!=q['id']]
         if q['g'] in TOW and q['id'].endswith('.homes') and q['id'][:-5]+'street' in have: J+=[dict(a=q['id'],b=q['id'][:-5]+'street'+e,type='none') for e in ('','.room')]
     for q in sel: J+=[] if q['g'] in TOW and q['kind']=='slab' and q['id'].endswith('.street') else [dict(dict(a=q['id'],b=b,type=t_),**({'opt':1} if k_=='lean' else {})) for k_,t_ in (('clear','none'),('fix','fixed'),('pin','pin'),('lean','rest')) for b in q.get(k_) or () if b in have or b[-1]=='*']      # a name that ends in * means every piece of that name that is touched
     for nm,l in FX['land'].items():                                             # the rock a landing is bolted to
@@ -330,6 +330,10 @@ def slivers(c,part=.25):
     for a,w in ((1,c.w1),(2,c.w2)):
         d=c.jf[J,a]; e=[2*(np.abs(np.einsum('nxk,nx->nk',c.rot[b[J]],d))*c.half[b[J]]).sum(1) for b in (c.ja,c.jb)]; m=np.minimum(*e); k=np.flatnonzero((w[J]<part*m)&(m>.6)); out+=[(c.pieces[c.pc[c.ja[J[i]]]]['id'],c.pieces[c.pc[c.jb[J[i]]]]['id'],round(float(w[J[i]]),2),round(float(w[J[i]]/m[i]),2)) for i in k]
     return sorted(set(out),key=lambda t:t[3])
+def slender(c,r,rep):
+    """Pieces that lean and are pushed over further by the weight they carry. The growth figure is 0 for a stiff piece and 1 for one that buckles. core.py stops adding up the leaning too early: it misses 3% at 0.5, 9% at 0.62 and 59% at 0.9 (measured by the tester's maker). So the sway part of the load must still be held when it is multiplied by 1/(1-figure^5). Here ALL of the load is multiplied, which is more than is asked for: a piece still under 100% needs no further sum. Returns [(piece, figure, load in %, load so multiplied)], worst first"""
+    g=np.zeros(len(c.pieces)); k=r.alive&~c.isground; np.maximum.at(g,c.pc[k],np.maximum(r.rho,r.sway)[k]); load={q['id']:q['load'] for q in rep}
+    return sorted(((c.pieces[i]['id'],float(g[i]),load.get(c.pieces[i]['id'],0.),load.get(c.pieces[i]['id'],0.)/max(1-min(g[i],.999)**5,1e-3)) for i in np.flatnonzero(g>.5)),key=lambda t:-t[1])
 def blocks(d):
     """how many blocks the tester makes of every piece"""
     c=City(json.loads(json.dumps(d)),log=lambda *a:None); return {p['id']:(p['kind'],int(n)) for p,n in zip(c.pieces,np.bincount(c.pc,minlength=len(c.pieces)))}
@@ -357,6 +361,10 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
     print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
+    lean=None if tester else 'DROPPED' if np.array_equal(r.u,r.lin) else 'counted'      # what a leaning building's own weight adds. core.py drops it for the whole city in a round where one block anywhere is close to buckling (.95)
+    print('   leaning load: '+("not told by the quick tester" if tester else 'counted in the last round' if lean=='counted' else 'DROPPED in the last round, so a zero is open. Which block did it: ../collapse-fast/leaning.py'))
+    if not tester:
+        w=slender(c,r,rep); print(f'   slender, growth figure over 0.5: {len(w)} pieces'+(', '+str(sum(g>.6 for _,g,*_ in w))+' over 0.6 (too slender for a real building: a brace, a tie or a thicker leg)' if w else ''),[f'{i} {g:.2f}, at {l:.0f}%, at most {m:.0f}% with all its leaning' for i,g,l,m in w[:None if v else 12]],flush=True)
     sl=slivers(c0); worst={q['id'] for q in sorted(rep,key=lambda q:-q['load'])[:12]}; print(f'   slivers, joints under a quarter as wide as their blocks: {len(sl)}',[f'{a} | {b} {w} m' for a,b,w,_ in sl[:4]],('AMONG THE HARDEST PIECES: '+', '.join(sorted({f'{a} | {b} {w} m' for a,b,w,_ in sl if a in worst or b in worst})[:6])) if any(a in worst or b in worst for a,b,_,_ in sl) else '')
     if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: big blocks hide what bends inside them. Look with small ones (fine=1) at what fails first')
     if s['fell'] and small: print('   SMALL BLOCKS ARE TOO STRICT to be a verdict: the outermost joint breaks first, where in truth the bars yield and the whole width carries. Look at what fails first and sum it by hand over its whole section')
@@ -365,7 +373,7 @@ def run(names,blast=None,v=0,sel=None,name=None,tester=None):
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])
         print('   near misses:',len(near),(list(near.items()) if isinstance(near,dict) else list(near))[:5])
     hot=sorted([q for q in rep if q['load']>=60],key=lambda q:-q['load']); print('   over the working limit (60%):',len(hot),'over 100%:',sum(q['load']>=100 for q in hot),[(q['id'],round(q['load']),q['limit']) for q in hot[:5 if v<2 else 40]],flush=True)
-    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone)
+    return dict(name=name or names,**{k:s[k] for k in('fell','of','blown','share','rounds')},pieces=len(d['pieces']),blocks=nb,fallen=[q['id'] for q in down],hot=[(q['id'],round(q['load']),q['limit']) for q in hot[:30]],nhot=len(hot),errors=len(err),untested=d.get('over',[]),onair=lone,lean=lean)
 if __name__=='__main__':
     b=None
     if '--blast' in sys.argv: v=[float(x) for x in sys.argv[sys.argv.index('--blast')+1].split(',')]; b=(v[:3],v[3])
