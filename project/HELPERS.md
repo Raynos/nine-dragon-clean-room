@@ -76,9 +76,10 @@ Read this first, then your row in
 - Who waits in that line does something else meanwhile (drawing, hand sums, reading pictures) and
   never starts past it. A small test may go in beside the whole city's run: put `NEED_GB=1.5` before
   `mini-run.sh`, which ends it above 2 GB; `test.mjs` with up to 3 files does it by itself.
-- To time the graphics chip, take a quiet window of five minutes at most:
-  `node tools/quiet-window.mjs --label "what (row)" --keep <your browser session> -- <command>`.
-  It holds everybody's browsers, tests and testers where they are, then lets them go on. If your
+- Timing the graphics chip needs a quiet window. Never open one yourself: while it waits, nobody
+  else gets on. Send the lead rows' helper one command that ends by itself, with its length and the
+  browser session to keep. They ask the lead, and put several into one window of five minutes at
+  most (`tools/quiet-window.mjs`). It holds everybody's browsers, tests and testers where they are, then lets them go on. If your
   browser stands still for a few minutes, that is why: wait, and do not end it.
 - Scratch files go in your own scratch folder, never in the repository.
 
