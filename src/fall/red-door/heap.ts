@@ -8,19 +8,20 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import H from './heap.json';
 
 export interface HeapPaints { dark: Paint; old: Paint; brick: Paint; iron: Paint }
-/** (its first two rows are a scrap that lay in the gap to the neighbour) */
-const raw = (i: number, k: number): number | null => (i < 2 || k < 0 || i >= H.nu || k >= H.nv ? null : (H.h[k * H.nu + i] ?? null));
+const raw = (i: number, k: number): number | null => (i < 0 || k < 0 || i >= H.nu || k >= H.nv ? null : (H.h[k * H.nu + i] ?? null));
+/** four squares of its grid that lay in gaps between the houses: without those they would stand as thin posts */
+const SCRAPS = new Set(['2 17', '2 18', '41 12', '42 12']);
 /** how high the heap is there over the street, without what lies on it; null: nothing lies there */
 export function heapTop(x: number, z: number): number | null {
   const a = (-x - H.u) / H.cell, b = (-z - H.v) / H.cell, i = Math.floor(a), k = Math.floor(b), p = a - i, q = b - k, c = [raw(i, k), raw(i + 1, k), raw(i, k + 1), raw(i + 1, k + 1)];
-  if (c.some((h) => h === null)) return null; const [o, r, s, t] = c as number[]; return ((o! * (1 - p) + r! * p) * (1 - q) + (s! * (1 - p) + t! * p) * q) / 100;
+  if (SCRAPS.has(`${i} ${k}`) || c.some((h) => h === null)) return null; const [o, r, s, t] = c as number[]; return ((o! * (1 - p) + r! * p) * (1 - q) + (s! * (1 - p) + t! * p) * q) / 100;
 }
 
 /** `pieces`: slabs, bricks and iron that lie on it */
 export function drawHeap(s: Shape, paint: HeapPaints, pieces = 320): void {
   // (broken ground, not a clean slope: every point of it a little up or down, but for its foot, which stays under the street)
   const at = (i: number, k: number): V3 | null => { const h = raw(i, k); return h === null ? null : [-(H.u + i * H.cell), h / 100 + (h > 30 ? (hash2(i * 7 + 3, k * 13 + 5) - 0.5) * 0.5 : 0), -(H.v + k * H.cell)]; };
-  const cell = (i: number, k: number): [V3, V3, V3, V3] | null => { const c = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)]; return c.every((v) => v) ? (c as [V3, V3, V3, V3]) : null; };
+  const cell = (i: number, k: number): [V3, V3, V3, V3] | null => { const c = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)]; return !SCRAPS.has(`${i} ${k}`) && c.every((v) => v) ? (c as [V3, V3, V3, V3]) : null; };
   for (let k = 0; k < H.nv - 1; k++) for (let i = 0; i < H.nu - 1; i++) {
     const c = cell(i, k); if (!c) continue; s.quad(...c, hash2(i + 3, k + 41) < 0.7 ? paint.dark : paint.old, { u0: c[0][0], v0: -c[0][2] });
     // (where it lay against a wall or the hill, its side goes down to the street: it can stand without them)
