@@ -1,0 +1,44 @@
+// Whom he fights, top middle: level, name, rank, health, the stagger bar under it, and the blow that is coming, as it fills up. Somebody with a
+// name of his own has the wide bar, with a notch where he changes.
+import type { FightEvent } from '../../combat/events';
+import type { Fight } from '../../combat/fight';
+import type { Vec } from '../../core/hook';
+import type { Foe } from '../../foes/foe';
+import people from '../../../story/people.json';
+import { portrait } from '../../talk/book';
+import { h, Meter, put, say } from './dom';
+
+/** somebody of the story, by the name he fights under: he has a face there */
+const FACES: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(people as Record<string, { name: string; portrait?: string }>).filter(([, p]) => p.portrait).map(([id, p]) => [p.name.toLowerCase(), id]));
+export const faceOf = (f: Foe): string | null => { const n = f.name.toLowerCase(), id = FACES[n] ?? Object.entries(FACES).find(([name]) => name.split(' ').at(-1) === n)?.[1]; return id ? portrait(id) : null; };
+export const named = (f: Foe): boolean => !!f.boss || faceOf(f) !== null;
+/** how hard it is for him: grey, green, white, orange, red */
+export const threat = (foe: number, his: number): string => { const d = foe - his; return d <= -4 ? 'grey' : d <= -2 ? 'green' : d < 2 ? 'even' : d < 4 ? 'hard' : 'deadly'; };
+const RANK = { common: '', elite: 'Elite', rare: 'Rare', boss: 'Boss' } as const;
+/** s the last one he hit stays up there, and how near somebody has to be to come up by himself (m) */
+const HOLDS = 5, NEAR = 14;
+
+export class Target {
+  readonly root = h('section', 'mmo-target'); foe: Foe | null = null;
+  private readonly face = h('span', 'mmo-target-face'); private readonly level = h('b', 'mmo-level'); private readonly name = h('strong'); private readonly rank = h('small'); private readonly hp = new Meter('foe'); private readonly stagger = h('div', 'mmo-stagger', h('i')); private readonly cast = h('div', 'mmo-cast', h('i'), h('span')); private readonly notches = h('div', 'mmo-notches');
+  private left = 0; private of: Foe | null = null; private meterOf: Foe | null = null;
+  constructor() { this.hp.root.append(this.notches); this.root.append(this.face, this.level, h('div', 'mmo-target-names', this.name, this.rank), this.hp.root, this.stagger, this.cast); this.root.hidden = true; }
+  clear(): void { this.foe = null; this.left = 0; }
+  hears(e: FightEvent): void {
+    if (e.type === 'hit') { this.foe = e.hit.foe; this.left = HOLDS; } else if (e.type === 'parry' && e.near && e.tell.foe.alive) { this.foe = e.tell.foe; this.left = HOLDS; }
+  }
+  draw(dt: number, fight: Fight, him: Vec): void {
+    this.left -= dt; const far = (f: Foe): number => Math.hypot(f.pos.x - him.x, f.pos.y - him.y, f.pos.z - him.z), men = fight.foes.filter((f) => f.alive && f.awake && !f.staged && far(f) < 40), boss = men.find(named);
+    // (one with a name stays up there whoever else is hit; a dead one for a moment, to see the bar run out)
+    const kept = this.foe && fight.foes.includes(this.foe) && (this.foe.alive ? this.left > 0 : this.left > HOLDS - 0.7) ? this.foe : null;
+    const f = boss ?? kept ?? fight.fighter.finish ?? men.filter((m) => far(m) < NEAR).sort((a, b) => far(a) - far(b))[0] ?? null; this.root.hidden = !f; if (!f) { this.of = null; return; }
+    if (f !== this.of) {
+      this.of = f; const big = named(f), face = faceOf(f); this.root.className = `mmo-target ${big ? 'boss' : ''} ${f.rank}`; this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : '';
+      this.notches.replaceChildren(...(f.boss?.parts.slice(1) ?? []).map((p) => { const n = h('i'); n.style.left = `${100 * p.at}%`; return n; })); if (this.meterOf !== f) { this.meterOf = f; this.hp.set(f.maxHp, f.maxHp, 0); }
+    }
+    const act = f.act, open = f.broken, k = act && !act.tell.done ? Math.max(0, Math.min(1, (fight.time - act.tell.t0) / Math.max(0.05, act.tell.strikeAt - act.tell.t0))) : 0;
+    say(this.level, String(f.level)); this.level.dataset.is = threat(f.level, fight.fighter.level); say(this.name, f.name); say(this.rank, f.boss?.under ?? RANK[f.rank]); this.hp.set(f.hp, f.maxHp, dt);
+    put(this.stagger.firstElementChild as HTMLElement, 'transform', `scaleX(${f.stagger.toFixed(3)})`); this.root.classList.toggle('broken', open);
+    this.cast.classList.toggle('on', open || (!!act && !act.tell.done)); put(this.cast.firstElementChild as HTMLElement, 'transform', `scaleX(${open ? 0 : k.toFixed(3)})`); say(this.cast.lastElementChild as HTMLElement, open ? 'Staggered' : act?.a.name ?? '');
+  }
+}
