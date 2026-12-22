@@ -11,7 +11,9 @@ export const toCity = (x: number, y: number, z: number): Vec => ({ x: AT.x + z, 
 /** a way to look, hall degrees (0 = +z), as the city's facing (rad) */
 export const facing = (deg: number): number => (deg + TURN) * RAD;
 /** all that the city has at the foot of the Drum; its plain pieces wholly inside are not drawn. The same box stands in tools/zone/drum.py */
-export const FOOT = { min: { x: 72, y: 60, z: 92 }, max: { x: 168, y: 103.1, z: 188 } } as const;
+export const FOOT = { min: { x: 72, y: 60, z: 92 }, max: { x: 168, y: 126.1, z: 188 } } as const;
+/** the bridge in the east, outside the Drum's wall: the way in on foot (bridge.ts). In tools/zone/drum.py too */
+export const EAST = { min: { x: 163.5, y: 98, z: 141 }, max: { x: 185, y: 107.5, z: 150.5 } } as const;
 /** The two duckboards that mission 4 does without: where the noodle bar stands, and in the way from the stair. They are taken out of the city */
 export const BOARDS = [-14, 14].map((z) => ({ min: { x: AT.x + z - 3.6, y: 63.5, z: AT.z - 3.6 }, max: { x: AT.x + z + 3.6, y: 66, z: AT.z + 3.6 } }));
 /** the hall within its walls, up to under ring 1: the plain stalls that were painted here go, ours stand in their place */

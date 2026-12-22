@@ -9,10 +9,10 @@
 //   Only here  a boat that never bumps the piers, and the boatwoman who poles it.
 //   Sound      single drops, a pole on brick, a voice from no direction.
 import type { Card } from '../../zone/city/district';
-import { BOARDS, FOOT, HALL_AIR, facing, toCity } from './where';
+import { BOARDS, EAST, FOOT, HALL_AIR, facing, toCity } from './where';
 
 const mark = (x: number, y: number, z: number, deg: number) => ({ at: toCity(x, y + 0.05, z), facing: facing(deg) });
 export const card: Card = {
-  id: 'drowned-market', number: 5, name: 'Drowned Market', box: FOOT, covers: [FOOT], gone: BOARDS, unpainted: [HALL_AIR],
-  spots: { hall: mark(0, 0, 9.4, 180), 'noodle-bar': mark(0, 0, -11.6, 180), 'stair-east': mark(0, 0, 19.4, 180), 'stair-west': mark(0, 0, -20.4, 0), boat: mark(5.6, 0, 22.6, 100) },
+  id: 'drowned-market', number: 5, name: 'Drowned Market', box: { min: FOOT.min, max: { ...FOOT.max, x: EAST.max.x } }, covers: [FOOT, EAST], gone: BOARDS, unpainted: [HALL_AIR],
+  spots: { bridge: mark(-6.2, 38.8, 63.2, 174.4), 'ring-street': mark(-5.2, 38.8, 27, -90), 'ring-stair': mark(-7.4, 38.8, 26.4, 200), hall: mark(0, 0, 9.4, 180), 'noodle-bar': mark(0, 0, -11.6, 180), 'stair-east': mark(0, 0, 19.4, 180), 'stair-west': mark(0, 0, -20.4, 0), boat: mark(5.6, 0, 22.6, 100) },
 };

@@ -1,0 +1,62 @@
+// The Drowned Market as the city calls it when he comes near (src/zone/city/district.ts): the foot of the Drum in mission 4's own surfaces,
+// and what stands in it (hall.ts). The walls come from the loaded city itself (drum.json, made by tools/zone/drum.py).
+import * as THREE from 'three/webgpu';
+import type { Solid } from '../../core/place';
+import { stall } from '../../one/m4/drum';
+import { Set4 } from '../../one/m4/build';
+import { P, type Paint } from '../../one/m4/paints';
+import type { Asked, Looks } from '../../zone/city/district';
+import { bridge } from './bridge';
+import drum from './drum.json';
+import { furnish, loose, market, pillars, type Left } from './furnish';
+import { hung } from './hung';
+import { ring } from './ring';
+import { AT, TURN, round } from './where';
+
+type Row = readonly (number | readonly number[])[];
+const RAD = Math.PI / 180, WATER: Paint = { scan: 'plain', tint: [0.012, 0.02, 0.022], wet: 1 };
+/** the city's own walls, pillars, boards and stairs, clothed. They are solid already */
+function walls(s: Set4): void {
+  const { shape } = s;
+  for (const [x, y, z, l, h, w, deg, arch] of drum.boxes as unknown as [number, number, number, number, number, number, number, (readonly number[])?][]) {
+    const low = y - h / 2, board = l === 5.4 && h === 1.5, floor = l > 30; if (floor || board && Math.abs(x) < 1) continue;
+    const paint: Paint = board ? P.counter : { scan: low < 6 ? 'concrete-stained' : 'concrete-dark', tint: low < 6 ? [0.8, 0.78, 0.72] : [0.6, 0.59, 0.55], grime: 0.85, wet: low < 3 ? 0.6 : 0.25 };
+    shape.at([x, y, z], deg, () => {
+      if (!arch) { shape.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, h > 1 && low < 16 ? { bevel: 0.03 } : undefined); return; }
+      const [half, tall] = arch as readonly [number, number]; shape.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); shape.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint); shape.box([-half, -h / 2 + tall, -w / 2], [half, h / 2, w / 2], paint);
+    });
+    if (board) stall(s, x, y, z, l, h, w, deg);
+    // (a wall with an arch shades beside and over its opening: else the evening sun comes through all of it)
+    if (arch) {
+      const [half, tall] = arch as readonly [number, number], c = Math.cos(deg * RAD), n = Math.sin(deg * RAD), part = (x0: number, x1: number, y0: number, y1: number): void => { const m = (x0 + x1) / 2; s.light.push({ x: x + m * c, y: y + (y0 + y1) / 2, z: z - m * n, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: w / 2, yaw: deg * RAD }); };
+      if (l / 2 - half > 0.05) { part(-l / 2, -half, -h / 2, h / 2); part(half, l / 2, -h / 2, h / 2); } if (h - tall > 0.05) part(-half, half, -h / 2 + tall, h / 2);
+    } else if (h > 3 && w > 1) s.light.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, yaw: deg * RAD });
+  }
+  for (const [ax, ay, az, bx, by, bz, n, deep, wide] of drum.flights as unknown as number[][]) {
+    const deg = Math.atan2(bx! - ax!, bz! - az!) / RAD, rise = (by! - ay!) / (n! - 1);
+    for (let i = 0; i < n!; i++) { const k = i / (n! - 1); shape.at([ax! + (bx! - ax!) * k, ay! + (by! - ay!) * k, az! + (bz! - az!) * k], deg, () => shape.box([-wide! / 2, -rise, -deep! / 2 - 0.02], [wide! / 2, 0, deep! / 2 + 0.02], P.stone)); }
+  }
+  for (const [ax, ay, az, bx, by, bz, high] of drum.rails as unknown as number[][]) {
+    const up = high! / 2 - 0.03; for (const d of [up, 0]) shape.tube([[ax!, ay! + d, az!], [bx!, by! + d, bz!]], 0.022, P.iron);
+    for (let k = 0; k <= 4; k++) { const f = k / 4, x = ax! + (bx! - ax!) * f, y = ay! + (by! - ay!) * f, z = az! + (bz! - az!) * f; shape.tube([[x, y - up - 0.05, z], [x, y + up, z]], 0.016, P.iron); }
+  }
+}
+/** low light on the walls behind the ring, so that pillars and stairs stand before something */
+function lights({ shape }: Set4): void { for (let k = 0; k < 9; k++) { const [x, z] = round(k * 40 + 20, 32); shape.lamp({ at: [x, 2.4, z], colour: k % 3 === 1 ? [0.2, 0.9, 0.82] : k % 3 === 2 ? [1, 0.2, 0.42] : [1, 0.55, 0.28], power: 13, reach: 13, kind: 'lamp' }); } }
+/** black water from wall to wall, a wheel of 32 */
+function water(s: Set4): void { for (let k = 0; k < 32; k++) { const p = (d: number): readonly [number, number, number] => { const [x, z] = round(k * 11.25 + d, 46.5); return [x, 0.02, z]; }; s.wet.quad([0, 0.02, 0], p(-5.625), p(0), p(5.625), WATER, { normal: [0, 1, 0] }); } }
+/** behind the walls, so that no daylight comes through their joints. Open where the arches are */
+const ARCHES = [-118.1, -129.4, 61.9];
+function shell(s: Set4): void {
+  for (let k = 0; k < 32; k++) {
+    const deg = k * 11.25, [x, z] = round(deg, 46.6); if (ARCHES.some((a) => Math.abs(((deg - a + 540) % 360) - 180) < 6)) continue;
+    s.shape.at([x, 0, z], deg, () => s.shape.box([-4.7, -2, -0.1], [4.7, 38, 0.1], P.black)); s.light.push({ x, y: 18.4, z, hx: 4.7, hy: 20.4, hz: 0.1, yaw: deg * RAD });
+  }
+}
+const turned = (b: Solid): Solid => { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, h = (TURN * RAD) / 2, a = Math.atan2(q.y, q.w) + h; return { ...b, x: b.z, z: -b.x, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } }; };
+export async function load(_: Asked): Promise<Looks> {
+  let left: Left = { tables: [], loads: [] }; const s = new Set4(), all = new THREE.Group(); all.rotation.y = TURN * RAD;
+  s.shape.at([0, 0, 0], TURN, () => { walls(s); shell(s); left = furnish(s); market(s); pillars(s); lights(s); ring(s); bridge(s); hung(s); }); s.wet.at([0, 0, 0], TURN, () => water(s));
+  all.add(...await loose(left));
+  return { at: AT, look: { shapes: { all: s.shape }, wet: s.wet }, things: [all], lamps: s.shape.lamps, solids: s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD })), ground: { solids: s.solids.map(turned) } };
+}
