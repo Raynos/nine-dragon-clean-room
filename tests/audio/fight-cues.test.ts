@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fightCues, WARNING } from '../../src/audio/fight-cues';
 import type { PlayOpts, SfxId } from '../../src/audio/types';
 import { FOES, KINDS, type KindId } from '../../src/foes/data';
+import { box } from '../bot';
 import { ring, type Ring } from '../combat/ring';
 
 interface Heard { id: SfxId; t: number; o: PlayOpts }
@@ -22,8 +23,10 @@ describe('the sound of a fight', () => {
   it('every telegraph of every foe is heard, at once, from the foe, and none is lost to another', async () => {
     const seen = new Set<string>();
     for (const kinds of [['cleaver_boy', 'cleaver_boy', 'toll_shooter', 'red_pole'], ['painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask'], ['visor_blade', 'visor_gunner', 'lookout', 'neon_hawk'], ['hopper', 'hopper', 'runner']] as KindId[][]) {
-      const r = await ring({ level: 6 }), heard = listen(r);
+      const r = await ring({ level: 6, boxes: [box(3.4, 52.5, -3, 1, 2.5, 1)] }), heard = listen(r);
       r.face(kinds, 6);
+      // (and one on a ledge: those on the ground hardly ever leap, and he always does)
+      if (kinds[0] === 'painted_knife') r.fight.spawn('painted_knife', 6, { x: 2.8, y: 55, z: -2.6 }, { perch: true }).wake();
       for (let i = 0; i < 40; i++) { r.fighter.hp = 1e6; r.run(1); }
       const tells = r.of('tell'), warnings = heard.filter((h) => h.id.startsWith('tell_'));
       expect(warnings.length).toBe(tells.length);
