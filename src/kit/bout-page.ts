@@ -14,6 +14,7 @@ import { keyName, USUAL } from '../core/keys';
 import type { Foe } from '../foes/foe';
 import { Crowd as Plain } from '../foes/plain/crowd';
 import { HAS } from '../foes/plain/figure';
+import { angDiff } from '../core/rng';
 import { M } from '../metrics';
 import { Moves } from '../moves/moves';
 import { dress, MovesBody, register } from '../moves/page/body';
@@ -43,7 +44,8 @@ async function boot(): Promise<void> {
   for (const b of yard.solids) if (b.tone === 'pass') { const m = new Mesh(new PlaneGeometry(b.hx * 2, b.hz * 2).rotateX(-Math.PI / 2), new MeshStandardNodeMaterial({ color: 0x3f9a5c, roughness: 0.8 })); m.position.set(b.x, b.y + b.hy + 0.004, b.z); m.receiveShadow = true; stage.scene.add(m); }
   const cam = new SpringCamera(s.place.phys), framing = new Framing(cam, fight), input = new Input(stage.canvas), kit = new Kit(fight), clock = new TickClock();
   cam.yaw = yard.facing + Math.PI; feel(fight, cam);
-  const game = bout.begin(s), bot = q.get('bot') ? bout.bot(game, s, q.get('bot')!) : null, body = new HeroBody(fight, phone ? 'heroPhone' : 'hero'), people = new Map<Foe, FoeBody>(), blur = new SteelBlur(), contact = new Contact(fight);
+  const game = bout.begin(s); if (game.lookFrom !== undefined) cam.yaw = game.lookFrom; Object.assign(cam.shot, game.shot);
+  const bot = q.get('bot') ? bout.bot(game, s, q.get('bot')!) : null, body = new HeroBody(fight, phone ? 'heroPhone' : 'hero'), people = new Map<Foe, FoeBody>(), blur = new SteelBlur(), contact = new Contact(fight);
   // the lessons' own poses, where the room has them; and the kinds with a mind of their own as the plain figures they have
   const moves = (game as { moves?: unknown }).moves, plain = new Plain(fight), GONE = { x: 0, y: -90, z: 0 };
   if (moves instanceof Moves) new MovesBody(body, moves);
@@ -68,6 +70,8 @@ async function boot(): Promise<void> {
     if (fight.fighting && !game.shot) framing.update(dt, feet, aspect); else for (const a of ['tilt', 'boom', 'rise', 'side'] as const) cam.shot[a] += (to[a] - cam.shot[a]) * (1 - Math.exp(-3 * dt));
     if (game.heading !== undefined && headed !== undefined) cam.ease(Math.atan2(Math.sin(game.heading - headed), Math.cos(game.heading - headed)));
     headed = game.heading;
+    if (game.lookFrom !== undefined && !game.ended && (bot || cam.handsOff > 0.8)) cam.ease(angDiff(cam.yaw, game.lookFrom) * (1 - Math.exp(-2.2 * dt)));
+    if (game.shot) fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05; // (what Framing says elsewhere)
     cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     body.draw(gone, feet);
     for (const f of fight.foes) { if (HAS(f.kind.id)) continue; let p = people.get(f); if (!p) { people.set(f, (p = dress(f, new FoeBody(f, phone ? 'npcPhone' : 'npc')))); stage.scene.add(p.body.group); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }

@@ -26,6 +26,8 @@ export interface Game {
   readonly said: string[];
   /** what the camera does for it, on top of where the player points it (actors/camera.ts, shot) */
   readonly shot?: Partial<Shot>;
+  /** where the camera comes round to look from (its yaw) when the player leaves it alone for a moment */
+  readonly lookFrom?: number;
   /** the way a thing goes that he is part of (rad): the camera turns as it turns, by as much */
   readonly heading?: number;
   /** a number the player watches: seconds, people */

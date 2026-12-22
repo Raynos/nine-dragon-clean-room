@@ -28,8 +28,9 @@ export abstract class Holds implements Game {
   people: One[] = [];
   readonly wide: number;
   abstract readonly goal: string;
-  /** at his shoulder, looking out; on a long line the fight's own */
+  /** on a long line the fight's own */
   get shot(): Partial<Shot> | undefined { return this.wide < 2 ? STAND.shot : undefined; }
+  get lookFrom(): number | undefined { return this.wide < 2 ? this.stand.plan.out + Math.PI + STAND.beside : undefined; }
   constructor(readonly s: Scene, plan: StandPlan) {
     this.wide = plan.wide;
     // (all four come after Kang, so he has the Stop)
@@ -104,6 +105,8 @@ const DECK = { people: 11, speed: 0.3, from: -1.5, to: -14, apart: 0.8 };
 export class Deck extends Holds {
   readonly goal = 'Hold them until everyone is across';
   /** where the last of them is */
+  override get shot(): Partial<Shot> { return STAND.low; }
+  override get lookFrom(): undefined { return undefined; }
   tail = DECK.from; cries = 0; private bunched = false; private sent = 0;
   constructor(s: Scene) {
     super(s, { at: V(0, 0, 0), out: 0, wide: 0.95, steps: 40, moves: (t) => t.attack.id === 'shove' || t.attack.heavy === true });
@@ -138,6 +141,9 @@ export class Step extends Holds {
       if (e.type === 'lost') { this.lostTries++; this.backT = 1.6; this.say('Again, then. Quickly.'); }
     });
   }
+  /** there is only her: she is seen coming, and the lens closes in as she does */
+  private get wideOpen(): number { const p = this.her.foe.pos, h = this.s.hero.pos; return clamp((Math.hypot(p.x - h.x, p.z - h.z) - 2.4) / 2.4, 0, 1); }
+  override get shot(): Partial<Shot> { const k = this.wideOpen, { tilt, boom, rise, side } = STAND.shot; return { tilt: tilt + 0.06 * k, boom: boom + 0.55 * k, rise, side: side + 1.1 * k }; }
   get count(): string { return `${Math.max(0, Math.ceil(EXCHANGE.lasts - this.her.mind.t))} s`; }
   protected goes(): void {
     const { fight, hero } = this.s, { mind } = this.her;

@@ -4,7 +4,7 @@ import type * as THREE from 'three/webgpu';
 import type { Look } from '../actors/mover';
 import { Fight } from '../combat/fight';
 import type { FightControls } from '../combat/fighter';
-import type { Vec } from '../core/hook';
+import type { Anchor, Vec } from '../core/hook';
 import { Physics } from '../core/physics';
 import { Place, type Solid } from '../core/place';
 import { GridNav } from '../foes/nav';
@@ -13,7 +13,7 @@ import type { CatchGeo } from '../move/catches';
 import { Carrier } from './carry';
 import type { Game } from './room';
 
-export interface Yard { solids: Solid[]; spawn: Vec; facing: number; catches?: CatchGeo; labels?: { text: string; x: number; y: number; z: number }[] }
+export interface Yard { solids: Solid[]; spawn: Vec; facing: number; catches?: CatchGeo; /** what his hook takes hold of */ anchors?: Anchor[]; labels?: { text: string; x: number; y: number; z: number }[] }
 export interface Scene { readonly fight: Fight; readonly hero: Carrier; readonly place: Place }
 /** a hand on the buttons and a look: a bot of ours, or combat/bot.ts */
 export interface Player { hand: FightControls & { now: number }; look: Look; think(): void }
@@ -32,7 +32,7 @@ export async function allBouts(): Promise<Bout[]> { return (await Promise.all(Ob
 
 /** the ground, him, and the fight on it */
 export async function open(bout: Bout, seed: number | string = 1): Promise<Scene & { yard: Yard }> {
-  const yard = bout.yard(), phys = await Physics.create(), at = { ...yard.spawn, y: yard.spawn.y + M.bodySkin }, place = new Place(phys, { solids: yard.solids, anchors: [], updrafts: [], labels: yard.labels ?? [], spawn: at });
+  const yard = bout.yard(), phys = await Physics.create(), at = { ...yard.spawn, y: yard.spawn.y + M.bodySkin }, place = new Place(phys, { solids: yard.solids, anchors: yard.anchors ?? [], updrafts: [], labels: yard.labels ?? [], spawn: at });
   const hero = new Carrier(place, at, yard.facing, yard.catches), x = yard.solids.flatMap((s) => [s.x - s.hx, s.x + s.hx]), z = yard.solids.flatMap((s) => [s.z - s.hz, s.z + s.hz]);
   const nav = new GridNav(phys, { min: { x: Math.min(...x), y: yard.spawn.y - 4, z: Math.min(...z) }, max: { x: Math.max(...x), y: yard.spawn.y + 5, z: Math.max(...z) } });
   const fight = new Fight({ place, hero, nav, level: bout.level, seed });

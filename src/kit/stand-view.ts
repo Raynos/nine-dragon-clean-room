@@ -42,7 +42,7 @@ export class StandView {
     this.live.push({ p: new THREE.Vector3(p.x, p.y, p.z), v: dust ? new THREE.Vector3(Math.cos(a) * v * 0.9, 0.2 + v * 0.35, Math.sin(a) * v * 0.9) : new THREE.Vector3(Math.cos(a) * (0.3 + v), 0.3 + v * 0.7, Math.sin(a) * (0.3 + v)), t: 0, dust });
     if (this.live.length > 70) this.live.shift();
   }
-  draw(dt: number): void {
+  draw(dt: number, _feet?: Vec, eye?: { position: Vec }): void {
     const { stand } = this.g;
     stand.goods.forEach((g, i) => { const b = this.goods[i], h = stand.holds[i]; b.visible = h !== 'gone'; b.position.set(g.x, g.y + (h ? 0.3 : 0.24), g.z); });
     let bits = 0, dust = 0;
@@ -57,6 +57,7 @@ export class StandView {
       if (dust >= 40 || bits >= 40) break;
     }
     this.bits.count = bits; this.dust.count = dust; this.bits.instanceMatrix.needsUpdate = this.dust.instanceMatrix.needsUpdate = true;
-    this.crowd.draw(this.g.people, dt);
+    // (nobody right in front of the lens)
+    this.crowd.draw(eye ? this.g.people.filter((p) => Math.hypot(p.x - eye.position.x, p.z - eye.position.z) > 1.5) : this.g.people, dt);
   }
 }

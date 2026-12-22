@@ -37,7 +37,11 @@ export const STAND = {
   /** to pick something up (s); and a cut makes them fight for so long before they think of it again */
   takes: 2.2, minds: 1.6,
   /** the lens for it: close behind him, through the door with him: past its side or over its top there is only wall. (The fight's own framing backs off to show everybody, and in a small room that is into the far corner) */
-  shot: { tilt: -0.03, boom: 0.7, rise: 0.1, side: -0.28 },
+  shot: { tilt: -0.2, boom: 0.68, rise: 0.3, side: -0.05 },
+  /** from outside, beside the frame, so that the blow he stops is seen: this far round from behind him (rad), where the line to him just clears the wall */
+  beside: 2.15,
+  /** on a long narrow one: low and close behind him, and whoever comes is a wall */
+  low: { tilt: 0.05, boom: 0.72, rise: -0.15, side: 0 },
   /** a stopped man goes back into these (m), and they reel (s) */
   into: 1.9, reels: 0.55, back: 3.6,
 } as const;
