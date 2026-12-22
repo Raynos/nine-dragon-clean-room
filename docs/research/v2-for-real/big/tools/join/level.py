@@ -117,14 +117,14 @@ def market(near,rows,bars,cam):
         q.update(size=r2(q['size']),yaw=round(q['yaw'],2),look=dict(surface=q['look']['surface'],colour=r2(q['look']['colour']),glow=q['look']['glow'],seed=q['look']['seed'])); P.append({k:q[k] for k in KEEP if k in q})
     R=[mv(r)+r2(r[3:7])+r[7:] for r in rows]; S=[mv(b)+mv(b[3:6])+b[6:] for b in bars]
     return dict(zero=dict(city=[ox,oy,oz]),counts=dict(pieces=len(P),rows=len(R),bars=len(S)),pieces=P,rows=R,bars=S,marks={k:dict(at=mv((x,226.+y,z)),looks=f) for k,(x,y,z,f) in MARKS.items()},stalls=[dict(q,at=mv(q['at'])) for q in ST],car=dict(over=mv(cam),note='the cable passes here, nearest to the light well'),made_up=['marks but for the stair foot','one stall of the eleven (drawn: false)'],left_out='two painted screens of wood, 8.5 x 3.6 m, along the middle of the aisle')
-def gorge(P,line,most=3000):
-    """what the car passes: x to the side of the far car, y up, z ahead; zero = the floor of the car at the top station. The scenery stands still, the car goes along `line`"""
-    A,B=(np.array(line['line'][i]['at'])+[0,FLOOR,0] for i in (0,-1)); h=(B-A)[[0,2]]; h/=np.linalg.norm(h); f=lambda p:[round(float((p[0]-A[0])*h[1]-(p[2]-A[2])*h[0]),1),round(float(p[1]-A[1]),1),round(float((p[0]-A[0])*h[0]+(p[2]-A[2])*h[1]),1)]
+FAR=['x','y','z','along','up','across','yaw','storeys (0: no house)','r','g','b']
+def boxes(P,L,f,h=(0.,1.)):
+    """[how large it looks from the points L, its row], for every house and every other big piece. f moves a point, h is the direction in x and z that becomes z"""
     G=collections.defaultdict(list); big=[]
     for q in P:
         if q['kind']=='shell' and max(q['size'][0],q['size'][2])<60: G[re.sub(r'\d+','#',q['g']),round(q['c'][0]/3),round(q['c'][2]/3),round(q['yaw']/10)].append(q)
         elif max(q['size'])>14 and np.prod(q['size'])>150: big.append(q)
-    out=[]; L=np.array([p['at'] for p in line['line']])
+    out=[]
     def add(c,s,yaw,storeys,col,own):
         a=math.radians(yaw); u=(math.cos(a),-math.sin(a)); n=np.linalg.norm(L-c,axis=1).min(); out.append((max(s[0],s[2])*s[1]/max(n,8)**2,[*f(c),*(round(float(v),1) for v in s),round(math.degrees(math.atan2(-(u[0]*h[0]+u[1]*h[1]),u[0]*h[1]-u[1]*h[0])),1),storeys,*(round(v,2) for v in col)]))
     for l in G.values():      # blocks of one house straight above each other become one box
@@ -133,8 +133,13 @@ def gorge(P,line,most=3000):
             if run and (q is None or q['c'][1]-q['size'][1]/2>run[-1]['c'][1]+run[-1]['size'][1]/2+1.5): lo=run[0]['c'][1]-run[0]['size'][1]/2; hi=run[-1]['c'][1]+run[-1]['size'][1]/2; w=max(run,key=lambda q:q['size'][0]*q['size'][2]); add([w['c'][0],(lo+hi)/2,w['c'][2]],[w['size'][0],hi-lo,w['size'][2]],w['yaw'],max(1,round((hi-lo)/3)),w['look']['colour'],w['own']); run=[]
             if q: run.append(q)
     for q in big: add(q['c'],q['size'],q['yaw'],0,q['look']['colour'],q['own'])
+    return out
+def gorge(P,line,most=3000):
+    """what the car passes: x to the side of the far car, y up, z ahead; zero = the floor of the car at the top station. The scenery stands still, the car goes along `line`"""
+    A,B=(np.array(line['line'][i]['at'])+[0,FLOOR,0] for i in (0,-1)); h=(B-A)[[0,2]]; h/=np.linalg.norm(h); f=lambda p:[round(float((p[0]-A[0])*h[1]-(p[2]-A[2])*h[0]),1),round(float(p[1]-A[1]),1),round(float((p[0]-A[0])*h[0]+(p[2]-A[2])*h[1]),1)]
+    out=boxes(P,np.array([p['at'] for p in line['line']]),f,h)
     n=len(out); out=[r for _,r in sorted(out,key=lambda t:-t[0])[:most]]; T=[np.array(f(np.array(p['at'])+[0,FLOOR,0])) for p in line['line']]; run=np.r_[0,np.cumsum([np.linalg.norm(b-a) for a,b in zip(T,T[1:])])]
-    return dict(fields=['x','y','z','along','up','across','yaw','storeys (0: no house)','r','g','b'],boxes=out,left_out=n-len(out),line=[dict(gone=round(float(g),1),at=t.tolist()) for g,t in zip(run,T)],river=round(12.-A[1],1),market=dict(square=f((0,250.,95.)),lies=f((MARKS['he lies'][0],226.,MARKS['he lies'][2])),well=[f((x,250.,z)) for x,z in ((-8.4,104.6),(10.4,104.6),(10.4,123.4),(-8.4,123.4))]),note='the drawn line is this long and no longer; no pylon is drawn')
+    return dict(fields=FAR,boxes=out,left_out=n-len(out),line=[dict(gone=round(float(g),1),at=t.tolist()) for g,t in zip(run,T)],river=round(12.-A[1],1),market=dict(square=f((0,250.,95.)),lies=f((MARKS['he lies'][0],226.,MARKS['he lies'][2])),well=[f((x,250.,z)) for x,z in ((-8.4,104.6),(10.4,104.6),(10.4,123.4),(-8.4,123.4))]),note='the drawn line is this long and no longer; no pylon is drawn')
 if 'try' in sys.argv:
     b=lambda id,x,y,z,l,h,w,yaw=0.,**k:dict(id=id,g=id.split('.')[0],own='x',kind='shell',c=[x,y,z],size=[l,h,w],yaw=yaw,**k); street=lambda x,z:[250.] if abs(x)<20 and 3<z<9 else []
     H=[b('a.0',0,253,0,8,6,6),b('a.1',0,258.5,0,8,5,6),b('b.0',0,253,-7,8,6,6),b('c.0',12,258,0,6,6,6),b('t.0',-10,253,12.1,6,6,6,90.)]; F=stack(fronts(H,street),H); D_=openings([b('w.0',0,256,0,10,4,1),b('w.0.jamb0',-3.5,252,0,3,4,1),b('w.0.jamb1',2.,252,0,6,4,1)])
