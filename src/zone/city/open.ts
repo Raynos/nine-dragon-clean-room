@@ -1,5 +1,6 @@
 // The whole planned city as a place of the one game: its file is fetched and made into ground, its light and colours are those of
 // pages/city, and in it stands the same hero with the same fight as in a mission (pages/one/game.ts).
+import { bytesOf } from '../../core/base64';
 import * as THREE from 'three/webgpu';
 import now from '../../../pages/city/now.json';
 import places from '../../../pages/city/places.json';
@@ -21,33 +22,30 @@ import { Edge, closed, shuts } from './edge';
 import { MARKS } from './marks';
 import { cityIs } from './now';
 import { CityGround } from './stream';
+import { folder, waysFiles } from './files';
+import { landOf } from './land';
 import { undress } from './undress';
 
-/** Where the city's file lies: on the site beside this script's own folder, so that it is found from the main address as well. On a development server
- *  in .vite/films (`gh release download films -p '<file>' -D .vite/films`, once), or in the folder of this machine that `?from=` names */
-const HERE = import.meta.url, folder = (): string => (import.meta.env.DEV ? new URLSearchParams(location.search).get('from') || new URL('../../../.vite/films', HERE).href : new URL('../films', HERE).href);
 const says = (text: string): void => { const e = document.getElementById('wait'); if (e && document.body.classList.contains('loading')) e.textContent = text; };
 const rest = (): Promise<void> => new Promise((r) => setTimeout(r));
 
-/** the walking floors of the open parts, felt beforehand for this very city (tools/zone/ways.mjs). Without them nobody finds a way */
-const WAYS = import.meta.glob<string>('./ways/*.ways', { query: '?url', import: 'default', eager: true });
+/** the walking floors of the open parts, felt beforehand for this very city. Without them nobody finds a way */
 async function waysOf(city: string): Promise<Ways | null> {
-  // (one pack, cut into files of at most 1.9 MB: <city>.ways, then <city>.1.ways and so on)
-  const urls = [WAYS[`./ways/${city}.ways`]]; for (let n = 1; WAYS[`./ways/${city}.${n}.ways`]; n++) urls.push(WAYS[`./ways/${city}.${n}.ways`]);
-  const answers = await Promise.all(urls.map((url) => (url ? fetch(url) : null))); if (!answers.every((a) => a?.ok)) { console.warn(`no walking floors for the city ${city}`); return null; }
-  return new Ways(await new Blob(await Promise.all(answers.map((a) => a!.arrayBuffer()))).arrayBuffer());
+  const urls = waysFiles(city);
+  const answers = await Promise.all(urls.map((url) => fetch(url))); if (!urls.length || !answers.every((a) => a.ok)) { console.warn(`no walking floors for the city ${city}`); return null; }
+  return new Ways(await new Blob(await Promise.all(answers.map((a) => a.arrayBuffer()))).arrayBuffer());
 }
 
 /** what each step of the opening took (ms), for whoever measures */
 export const TOOK: Record<string, number> = {};
 export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const screen = host.screen as unknown as Screen, { renderer, camera } = screen, tier = TIERS[host.told.phone ? 'phone' : 'desktop']; let t = performance.now(); const took = (what: string): void => { const n = performance.now(); TOOK[what] = Math.round(n - t); t = n; };
-  const floors = waysOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); settle((id) => host.told.done?.(id) ?? false); undress(file); says('Building the city'); await rest();
+  const floors = waysOf(now.city), land = landOf(now.city), file = await fetchCity(now, folder(), (k) => says(`Loading the city: ${Math.min(99, Math.round(100 * k))}%`)); took('file'); settle((id) => host.told.done?.(id) ?? false); undress(file); says('Building the city'); await rest();
   const built = builtCity(file, places); took('pieces'); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
-  const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(Uint8Array.from(atob(file.seen), (c) => c.charCodeAt(0))) : null;
+  const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
   if (clock > 8 && clock < 16) day.now = 'noon';
-  const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
+  const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.lit)), { renderer, camera, tier, seen, ways: await floors, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   const light: OneLight = { dusk() {}, blackout() {}, back() {}, reset() {} };
   let game: OneGame | null = null, added = 0; const done = (id: string): boolean => host.told.done?.(id) ?? false;
   // (its things glow as the hour has it, like the city's own windows)
