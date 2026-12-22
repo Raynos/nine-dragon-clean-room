@@ -16,7 +16,7 @@ import { City, Visit } from '../../src/zone/visit';
 /** what the counter says when a mission is over; the numbers are the story's */
 const COUNTS: Record<number, readonly Count[]> = { 4: [{ line: 'all', to: 88 }], 6: [{ line: 'all', to: 611 }], 7: [{ line: 'all', by: 1 }], 10: [{ line: 'all', pencil: 812 }], 11: [{ line: 'all', to: 812 }], 15: [{ line: 'in', to: 3 }, { line: 'out', to: 1 }], 16: [{ line: 'out', to: 3 }] };
 const real = story(), HANDS: Quest = real.get('both-hands') ?? { id: 'both-hands', kind: 'main', name: 'Both hands', level: 1, place: 'x', stands: { done: 'm20' }, steps: [{ id: 'goal', text: 'Make her use both hands', goal: { do: 'stand' } }] };
-const $ = (id: string): HTMLElement => document.getElementById(id)!, shelf = apart('keeps'), visit = new Visit(new City(shelf), shelf, '1', undefined, new Book([HANDS], real.soon, undefined, real.leaves)), keeper = new Keeper(visit), save = visit.quests.save;
+const $ = (id: string): HTMLElement => document.getElementById(id)!, shelf = await apart('keeps'), visit = new Visit(new City(shelf), shelf, '1', undefined, new Book([HANDS], real.soon, undefined, real.leaves)), keeper = new Keeper(visit), save = visit.quests.save;
 const nowhere: World = { dt: 0, level: 20, calm: true, near: () => false, beaten: () => false, aboard: () => false };
 
 const stage = new Stage($('gl') as HTMLCanvasElement, 0xa9b4ba, 120), { scene, camera } = stage, pool = new Pool(), market = new THREE.Group();

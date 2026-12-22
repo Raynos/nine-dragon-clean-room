@@ -68,7 +68,7 @@ class ClimbPage {
   private readonly touch: ReturnType<typeof touchControls>;
   private step = 0; private wind = 0; private time = 0; private aspect = 1;
 
-  constructor(readonly yard: Yard, readonly place: Place) {
+  constructor(readonly yard: Yard, readonly place: Place, shelf: Awaited<ReturnType<typeof apart>>) {
     const start = yard.stations.find((s) => s.id === q.get('at')) ?? yard.stations[0];
     this.renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' });
     const r = this.renderer; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
@@ -81,7 +81,7 @@ class ClimbPage {
     this.hero.onMove = (e) => this.heard(e);
     this.grey.build(yard.geo, yard.catches); this.grey.scene.add(this.sight.group);
     this.touch = touchControls(this.input, phone); this.input.device = phone ? 'touch' : 'desktop'; this.hud.hears(this.input);
-    const shelf = apart('climb'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
+    if (q.get('hints') === 'new') shelf?.removeItem('shown');
     this.moves = climbHints(this.hero, () => this.turned);
     this.hints = new Hints(q.get('hints') === '0' ? [] : this.moves.hints, toldOn(shelf));
     if (!wantsSilence(q, navigator.webdriver)) listenToPage(this.audio, document, window); else this.audio.setMuted(true);
@@ -200,7 +200,7 @@ class ClimbPage {
 }
 
 async function boot(): Promise<void> {
-  const yard = buildClimbYard(), place = new Place(await Physics.create(), yard.geo), page = new ClimbPage(yard, place);
+  const yard = buildClimbYard(), place = new Place(await Physics.create(), yard.geo), page = new ClimbPage(yard, place, await apart('climb'));
   await page.start();
   const w = window as unknown as { climb: unknown };
   const still = q.get('still') === '1';

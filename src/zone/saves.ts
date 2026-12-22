@@ -19,8 +19,11 @@ export type AnyPart = Part<any>;
 
 /** where saves lie: the browser's own store now, a server for the city one day */
 export interface Shelf { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
-let sure: Sure | null = null;
-export const browser = (): Sure | null => { try { const plain = globalThis.localStorage ?? null; return plain && (sure ??= new Sure(plain, vault())); } catch { return null; } };
+let shelf: Promise<Sure | null> | null = null;
+/** the browser's own shelf, once whatever it lost is back on it (sure.ts). Nobody gets it sooner, so nobody can read too soon */
+export const browser = (): Promise<Sure | null> => shelf ??= (async () => {
+  try { const plain = globalThis.localStorage ?? null; if (!plain) return null; const sure = new Sure(plain, vault()); await sure.caughtUp(); return sure; } catch { return null; }
+})();
 
 export const VERSION = 1;
 /** a new name: the old game's saves are left alone */

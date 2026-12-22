@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { HeroFile, type Shelf } from '../../src/zone/saves';
 import { PARTS } from '../../src/zone/all-parts';
@@ -47,5 +48,13 @@ describe('a save that is on the disk', () => {
   });
   it('a second store that never answers holds nobody up', async () => {
     expect(await new Sure(new Late(), { all: () => new Promise(() => {}), put: () => Promise.resolve() }).caughtUp(20)).toBe(0);
+  });
+  it('nobody goes round it: browser() is the one way to the plain store, and it waits first', () => {
+    // (settings and the log of a talk are no saves; the last is the old game's)
+    const may = ['src/zone/saves.ts', 'src/ui/settings.ts', 'pages/talk/page.ts', 'src/game/save.ts'];
+    const round = (files: Record<string, string>): string[] => Object.entries(files).filter(([f, text]) => !may.includes(f) && /\blocalStorage\b/.test(text)).map(([f]) => f);
+    expect(round({ 'pages/bad/page.ts': 'new Visit(new City(localStorage), localStorage)', 'src/zone/saves.ts': 'globalThis.localStorage' })).toEqual(['pages/bad/page.ts']);
+    const files = ['src', 'pages'].flatMap((d) => readdirSync(d, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`));
+    expect(round(Object.fromEntries(files.map((f) => [f, readFileSync(f, 'utf8')])))).toEqual([]);
   });
 });

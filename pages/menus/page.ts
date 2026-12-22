@@ -15,7 +15,7 @@ import { walk } from './walk';
 const ask = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!;
 /** a shelf that is gone with the page, so that trying things out never touches a real save */
 function memory(): Shelf { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; }
-const shelf = ask.has('sample') || ask.has('walk') ? memory() : browser();
+const shelf = ask.has('sample') || ask.has('walk') ? memory() : await browser();
 if (ask.has('sample') || ask.has('walk')) sample(shelf!);
 
 let menu: Menu | null = null, visit: Visit | null = null;

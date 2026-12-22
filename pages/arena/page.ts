@@ -29,7 +29,7 @@ import mealPart from '../../src/zone/parts/meal';
 import { City, Visit } from '../../src/zone/visit';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!;
-const shelf = apart('arena'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), him = visit.earner.person, meal = visit.file.hero.get(mealPart), saved = visit.file.hero.get(arenaPart);
+const shelf = await apart('arena'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), him = visit.earner.person, meal = visit.file.hero.get(mealPart), saved = visit.file.hero.get(arenaPart);
 if (visit.file.isNew || q.has('lv')) him.level = Math.min(20, Math.max(1, Number(q.get('lv')) || 3));
 const dish = q.get('eat');
 if (dish && dish in DISHES) { meal.dish = dish; meal.until = him.played + DISHES[dish].minutes * 60; }

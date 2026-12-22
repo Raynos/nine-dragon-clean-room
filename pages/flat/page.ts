@@ -8,7 +8,7 @@ import homesPart from '../../src/zone/parts/homes';
 import { City, Visit } from '../../src/zone/visit';
 import { TEST_FINDS } from '../../tests/life/finds';
 
-const $ = (id: string): HTMLElement => document.getElementById(id)!, shelf = apart('flat'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), him = visit.earner.person, home = new Home(visit.file.mine.get(homesPart), visit.won, FLATS, TEST_FINDS);
+const $ = (id: string): HTMLElement => document.getElementById(id)!, shelf = await apart('flat'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), him = visit.earner.person, home = new Home(visit.file.mine.get(homesPart), visit.won, FLATS, TEST_FINDS);
 if (visit.file.isNew) him.coins = 9000;
 const stage = new Stage($('gl') as HTMLCanvasElement, 0x1b1e22, 200), { scene, camera } = stage, room = new THREE.Group(), RAD = Math.PI / 180;
 scene.add(room); scene.fog = null;

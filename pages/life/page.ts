@@ -9,9 +9,7 @@ import { browser } from '../../src/zone/saves';
 import { City, Visit } from '../../src/zone/visit';
 import { Keeper } from '../../src/zone/keeper';
 
-const store = browser();
-// (what the browser lost when it was killed is put back first)
-await store?.caughtUp();
+const store = await browser();
 const shelf = store && { getItem: (k: string) => store.getItem(`life-test.${k}`), setItem: (k: string, v: string) => store.setItem(`life-test.${k}`, v), removeItem: (k: string) => store.removeItem(`life-test.${k}`) };
 const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), him = visit.earner.person;
 if (visit.file.isNew) { him.level = 6; him.coins = 1000; }

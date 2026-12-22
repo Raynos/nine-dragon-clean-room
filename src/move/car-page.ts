@@ -55,7 +55,7 @@ async function boot(): Promise<void> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: q.get('gl') === '1' }), camera = new THREE.PerspectiveCamera(52, 1, 0.1, 1500), grey = new Grey(phone ? 1024 : 2048), sight = new Sight(hookPicture());
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const input = new Input(canvas), kit = new Kit(fight), framing = new Framing(cam, fight), fall = new FallCam(hero, cam), back = new Back(hero, () => ({ at: yard.start, facing: 0 })), crowd = new Crowd(fight), marks = new Marks(fight), clock = new TickClock(), touch = touchControls(input, phone);
-  const shelf = apart('car'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
+  const shelf = await apart('car'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
   const hints = new Hints(q.get('hints') === '0' ? [] : swordHints(fight), toldOn(shelf)), box = new HintBox(); input.device = phone ? 'touch' : 'desktop';
   back.aboard = () => way.find(); feel(fight, cam); cam.yaw = Math.PI; if (q.get('bot') === '1') play(true);
   grey.build(yard.geo, yard.catches); grey.scene.add(crowd.group, marks.group, sight.group);

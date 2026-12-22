@@ -14,7 +14,7 @@ import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, stage = new Stage($('gl') as HTMLCanvasElement, 0x141a26, 1600), { scene, camera } = stage;
-const shelf = apart('count'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), input = new Input(stage.canvas), clock = new TickClock(), touch = matchMedia('(pointer: coarse)').matches, thumbs = touchControls(input, touch);
+const shelf = await apart('count'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit), input = new Input(stage.canvas), clock = new TickClock(), touch = matchMedia('(pointer: coarse)').matches, thumbs = touchControls(input, touch);
 camera.far = 2000; stage.sun.intensity = 0.7;
 
 // ---- a round table, and three things on it that nobody points at

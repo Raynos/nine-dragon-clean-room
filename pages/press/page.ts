@@ -29,7 +29,7 @@ const picture = pressPicture({ name: (b, glass) => NAMES[b]?.[glass ? 0 : 1] ?? 
 $('stand').append(picture.el);
 let now = KINDS.find((k) => k.id === new URLSearchParams(location.search).get('only')) ?? KINDS[0], asking = new Asking(now.ask), wheel: Wheel | null = null, ticks = 0, told = '';
 // (a wheel is held to a save of this page's own: wind half of it, open the page again, and it is half wound)
-const shelf = apart('press'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit);
+const shelf = await apart('press'), visit = new Visit(new City(shelf), shelf), keeper = new Keeper(visit);
 
 function choose(k: (typeof KINDS)[number]): void {
   now = k; asking.stop(); told = k.says;

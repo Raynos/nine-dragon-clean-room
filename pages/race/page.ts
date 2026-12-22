@@ -22,7 +22,7 @@ import { City, Visit } from '../../src/zone/visit';
 const $ = (id: string): HTMLElement => document.getElementById(id)!, geo = { solids: SOLIDS, anchors: [], updrafts: [], labels: [], spawn: START };
 const runner = async (): Promise<Climber> => { const h = new Climber(new Place(await Physics.create(), geo), START); h.umbrella = false; return h; };
 const rec = record(await runner()), data = course(rec.times, rec.path), faults = raceFaults(data), hero = await runner(), phys = hero.place.phys;
-const shelf = apart('race'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), saved = visit.file.hero.get(racesPart);
+const shelf = await apart('race'), city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), saved = visit.file.hero.get(racesPart);
 const stage = new Stage($('gl') as HTMLCanvasElement, 0xaeb8bd, 260), input = new Input(stage.canvas), cam = new SpringCamera(phys), clock = new TickClock(), touch = touchControls(input, matchMedia('(pointer: coarse)').matches);
 stage.boxes(SOLIDS.slice(0, 1), 0x6f716f); stage.boxes(SOLIDS.slice(1), 0x97968f);
 
