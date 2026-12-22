@@ -34,7 +34,7 @@
       { "id": "hand", "who": "lin", "how": "moving", "text": "We're pumping by hand. Forty of them. Be quick.", "tone": "short of time", "cue": "second-windows" },
       { "id": "knots", "who": "sze", "how": "moving", "text": "Every knot on here. Lamps out.", "tone": "dry, pleased", "cue": "second-windows" },
       { "id": "third", "who": "siu", "how": "moving", "text": "Third night dark up here.", "tone": "cocky", "cue": "second-windows" },
-      { "id": "flickering", "who": "m20-sister-above", "how": "moving", "text": "We're flickering. They're not.", "tone": "to nobody", "hears": "near", "cue": "at-a-window" },
+      { "id": "flickering", "who": "m20-stair-woman", "how": "moving", "text": "We're flickering. They're not.", "tone": "to nobody", "hears": "near", "cue": "at-a-window" },
       { "id": "rich", "who": "mok", "how": "moving", "text": "My guards are dark. I can't order the rich.", "tone": "formal, tired", "cue": "last-flight" },
       { "id": "body", "who": "mok", "how": "moving", "text": "I've washed one body from that roof. I'd rather not again.", "tone": "grave", "cue": "last-flight" },
       { "id": "keepers", "who": "foreman-wu", "how": "moving", "text": "The keepers will hold those three on the brake till morning.", "tone": "plain", "cue": "last-flight" },

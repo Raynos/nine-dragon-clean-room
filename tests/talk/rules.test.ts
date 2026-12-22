@@ -45,7 +45,7 @@ describe('refuses each of these', () => {
   it('no line for after a skip, or one too long', () => {
     const none: Partial<TalkData> = talk([say('l')]); delete none.skip;
     expect(wrong(none as TalkData)).toContain('after a skip');
-    // (nothing, on purpose, is let through and told to a writer)
+    // ("" says that the last goal stays)
     expect(wrong(talk([say('l')], 'main', ''))).toBe('');
     expect(wrong(talk([say('l')], 'main', 'word '.repeat(16)))).toContain('after a skip');
   });
