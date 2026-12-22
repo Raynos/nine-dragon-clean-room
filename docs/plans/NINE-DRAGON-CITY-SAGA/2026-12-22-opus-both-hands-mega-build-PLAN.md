@@ -926,7 +926,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 | T3   | One steady camera                 | T1                | –    | Open   |
 | T4   | Talk on the move                  | T1                | –    | Done   |
 | T5   | The script as data, M1 to M20     | T2, W5            | –    | Open   |
-| T6   | Menus                             | T1, Z1, Z3        | –    | Open   |
+| T6   | Menus                             | T1, Z1, Z3        | –    | Done   |
 | T7   | Twelve heads, seven masters       | G9, W5            | –    | Open   |
 
 | Row  | Work                              | Needs             | Look | State  |
