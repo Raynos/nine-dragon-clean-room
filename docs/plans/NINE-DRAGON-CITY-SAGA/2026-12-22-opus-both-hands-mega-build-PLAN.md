@@ -415,8 +415,10 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 - **"A stranger" in a proof** is a fresh helper who has seen no plan and plays through the
   browser. That closes the row. The five real newcomers play at milestones 5, 6 and 9.
 - **Never stuck on a person.** If only a Chinese speaker, an ordinary laptop or an answer
-  is missing, write **Built** in the State cell, with what it waits for, and start the next
-  rows. Count the Built rows in every report.
+  is missing, write **Built** in the State cell, and start the next rows: a Built row counts
+  as passed for the rows that need it. Count the Built rows in every report.
+- **Built now, and what they wait for:** T1 the owner's look 5. L15 the owner's look 8. B12
+  closing and coming back in M1a and M6a, which need B12 first.
 - **Look** is the number of the look that asks the owner. A dash means none. D rows
   ask looks 13 and 14.
 - **State** is Open, Built, Waits, Parked or Done. "Waits" means stage two or three. When the
@@ -459,7 +461,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B11a | Laptop test, crowd included       | B7–B10, R1        | –    | Waits  |
 | B11b | Phone test                        | B11a              | –    | Parked |
 | B11c | Laptop test, finished district    | D4                | –    | Waits  |
-| B12  | Save parts; engine names no quest | Z3                | –    | Open   |
+| B12  | Save parts; engine names no quest | Z3                | –    | Built  |
 | B13  | The moving room: play as it falls | B10a, P5          | 17   | Open   |
 | B14  | Delete the last old city, story   | B3                | –    | Open   |
 | B15  | Switch the public game over       | all but parked    | 18   | Waits  |
@@ -738,7 +740,7 @@ every argument.
 | L14d | Picture 04                        | L6–L13            | 15   | Waits  |
 | L14e | Picture 17                        | L6–L13            | 15   | Waits  |
 | L14f | Picture 18                        | L6–L13            | 15   | Waits  |
-| L15  | Face sheets for the main three    | –                 | 8    | Open   |
+| L15  | Face sheets for the main three    | –                 | 8    | Built  |
 | L16a | Epic's terms, accepted            | –                 | –    | Done   |
 | L16b | His head, public-domain base      | –                 | –    | Open   |
 | L16c | His head, Epic's base             | L16a              | –    | Open   |
@@ -862,7 +864,7 @@ outside the game. Bosses not named here get their bodies in step c of their dist
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| T1   | Talk box, three layouts           | –                 | 5    | Open   |
+| T1   | Talk box, three layouts           | –                 | 5    | Built  |
 | T2   | Line checker                      | T1                | –    | Open   |
 | T3   | One steady camera                 | T1                | –    | Open   |
 | T4   | Talk on the move                  | T1                | –    | Open   |
@@ -982,9 +984,9 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 | M4b  | The Show, finished        | M4a                      | –    | Waits  |
 | M5a  | Nine O'Clock              | K3, K5, P17              | –    | Waits  |
 | M5b  | Nine O'Clock, finished    | M5a, K21                 | –    | Waits  |
-| M6a  | One More Cut              | P15, K1–K8               | –    | Waits  |
+| M6a  | One More Cut              | P15, K1–K8, K16a         | –    | Waits  |
 | M6b  | One More Cut, finished    | M6a, F6, P23             | –    | Waits  |
-| M7a  | Six Hundred and Eleven    | M6a, Z17, K6, K8, K17    | –    | Waits  |
+| M7a  | Six Hundred and Eleven    | M6a, Z17, K16a, K17      | –    | Waits  |
 | M7b  | Six Eleven, finished      | M7a, M6b                 | –    | Waits  |
 | M8a  | The Burying               | K4, K7, K16a, K17        | –    | Waits  |
 | M8b  | The Burying, finished     | M8a                      | –    | Waits  |
@@ -992,7 +994,7 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 | M9b  | Goodnight, finished       | M9a, R5, F8e             | –    | Waits  |
 | M10a | The Gate                  | P16, K4, K5, K30         | –    | Waits  |
 | M10b | The Gate, finished        | M10a, P24                | –    | Waits  |
-| M11a | The Count                 | K2, K4, K14, K15, K16a   | –    | Waits  |
+| M11a | The Count                 | K2, K4, K14–K16a, K30    | –    | Waits  |
 | M11b | The Count, finished       | M11a                     | –    | Waits  |
 | M12a | The First Station         | Z13a, K5, K6, K29        | –    | Waits  |
 | M12b | First Station, finished   | M12a, K16b, F8f          | –    | Waits  |
@@ -1000,7 +1002,7 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 | M13b | The Screen, finished      | M13a, R7, L20c           | –    | Waits  |
 | M14a | Left Arm                  | K4, K16a, Z8             | –    | Waits  |
 | M14b | Left Arm, finished        | M14a                     | –    | Waits  |
-| M15a | Supper                    | Z13b, K1, K8, K17        | –    | Waits  |
+| M15a | Supper                    | Z13b, K1, K8, K16a, K17  | –    | Waits  |
 | M15b | Supper, finished          | M15a, L20b, L20d, L20e   | –    | Waits  |
 | M16a | Their Windows             | K5–K6, K15, K25–K26      | –    | Waits  |
 | M16b | Their Windows, finished   | M16a, K19                | –    | Waits  |
@@ -1011,7 +1013,7 @@ captions in place of films. **b** finishes it with voices, sound, film and faces
 | M19a | The Last Day              | K5, K16a, K28, K30       | –    | Waits  |
 | M19b | The Last Day, finished    | M19a, F8d                | –    | Waits  |
 | M20a | Both Hands                | P21, Z13c, K15, K29, K30 | –    | Waits  |
-| M20b | Both Hands, finished      | M20a, P26, F7, F8g, K26  | –    | Waits  |
+| M20b | Both Hands, finished      | M20a, P26, F8g, K21, K26 | –    | Waits  |
 
 **Proof for a.** A bot finishes it, and its run joins the hourly checks. A stranger gets from
 the first goal to the last without help.
