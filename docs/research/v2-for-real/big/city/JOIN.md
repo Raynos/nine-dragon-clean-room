@@ -1537,8 +1537,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | by a drop | together at 0.44 MPa. d.line1.foot stays | hand sums |
 | | as it was. W1's new raft: 0 of 222 and 0 | |
 | | of 892 fell, not tested with the hearth | |
-| **Joints that** | **gave, though nothing fell** (tower or | bridges, one storm |
-| | Gauge as a solid block): | |
+| **Joints that** | **gave, though nothing fell** (tower or | bridges, each in |
+| | Gauge as a solid block): | one storm |
 | | line.W2.leg1.1 to beam-36: 201%, all of | small blocks; must |
 | | it | be mended |
 | | cross E.1.seat1: 110%, 1 of 2 joints | big blocks |
@@ -1558,8 +1558,8 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | neighbours | | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
-| Foundry deck, | 87% in the feet of two beams under it with | stairs, af1bf42e |
-| new link 9 | the link, 82% without; 0 of 985 fell | |
+| Foundry deck, | 87% in the feet of two beams under it | stairs, af1bf42e |
+| new link 9 | with the link, 82% without; 0 of 985 fell | |
 | wall stairs, | rock round the bars at 85%, the bars 64% | stairs, 0ee8b627, |
 | their heels | | a hand sum |
 | the pump pit | 82% in the arch d.arc1.arch | stairs |
