@@ -1068,7 +1068,7 @@ room, then used wherever a mission names it.
 | K1   | Lines: men, stalls and sandbags   | P4, P7            | –    | Open   |
 | K2   | Hold one spot: door, stair, deck  | P4                | –    | Open   |
 | K3   | A friend who fights beside you    | P5, K2            | –    | Open   |
-| K4a  | One arm, one breath, no sword     | P4                | –    | Open   |
+| K4a  | One arm, one breath, no sword     | P4                | –    | Done   |
 | K4b  | Dark, silence, arms full          | K4a               | –    | Open   |
 | K5   | Floors and walls that hurt        | P4                | –    | Done   |
 | K6   | Rides: sledge, wheel, cable, lift | P8                | –    | Open   |
