@@ -1520,6 +1520,11 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | only the halves are tested, main tower as | |
 | | a solid block: nothing fell, 87% west, | |
 | | 85% east | |
+| cross W, cross | FALLS AT 3 M CUTS, even if a coarser storm | the air check, |
+| E, low E, low | shows 0 there. The cross beams | 4b58fac2 |
+| W: streets on | line.W1.beam-44 (192%) and line.E1.beam-44 | |
+| the railway's | (177%) shear at the leg; the rail spans | |
+| legs | hold | |
 | cross E.0 and | 100%, right at the limit, where they lie | bridges, 3dd0dba1 |
 | cross E.1 | on line.E1.beam-44; halves, small blocks | |
 | land.low W.2 | 94% | the same |
