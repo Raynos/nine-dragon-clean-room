@@ -13,6 +13,8 @@
 //    testers where they are (ship/held.mjs). Nothing is ended: they stand still, and go on
 //    afterwards. Never held: commits, other projects, the owner's own programs, whatever starts this window,
 //    and what a helper's shell started itself: only what hangs below that can stand still.
+//    While those together use more than one core it does not open: it waits for them before it asks for the lock, once more
+//    for a minute after its notice, and then gives up with code 75 and names them.
 // 3. It runs the command, and says what was still busy beside it.
 //
 // Afterwards it goes through its list and names, with the owner, whatever ended or still stands.
@@ -88,8 +90,20 @@ const GUARD = `const fs=require('fs'),[,file,up,until]=process.argv;
     for(const one of some) try{process.kill(one.pid,'SIGCONT')}catch{}
     fs.rmSync(file,{force:true}); },200);`;
 
+/** Waits until what cannot be held uses a core at most; false if it still does after so many seconds. */
+async function calm(seconds) {
+  for (let end = Date.now() + seconds * 1000, told = false; ; told = true) {
+    const { direct } = look();
+    if (direct.reduce((all, one) => all + one.cpu, 0) <= 100) return true;
+    if (Date.now() >= end) { console.error(`GAVE UP: these cannot be held, and use ${sum(direct)} cores together. Nobody was held.${drawing({ loose: [], direct })}`); return false; }
+    if (!told) console.log(`Waiting: these cannot be held, and use ${sum(direct)} cores together.${drawing({ loose: [], direct })}`);
+    await new Promise((done) => setTimeout(done, 3000));
+  }
+}
+
 async function hold() {
   if (notice) { console.log(`OPEN IN ${notice} s`); await new Promise((done) => setTimeout(done, notice * 1000)); }
+  if (!await calm(60)) return 75;
   const still = new Map(), until = Date.now() + minutes * 60_000;
   writeFileSync(list, '[]');
   spawn(process.execPath, ['-e', GUARD, list, String(process.pid), String(until)], { detached: true, stdio: 'ignore' }).unref();
@@ -134,10 +148,12 @@ async function hold() {
 }
 
 process.chdir(HOME);
+const asked = Date.now();
+if (!await calm(giveUp * 60)) process.exit(75);
 const { first } = await import('./ship/quiet.mjs'), { Busy } = await import('./ship/repo.mjs');
 // (its own test holds stand-ins only. It runs inside a test run, which has a share of the lock: it would wait for itself)
 try {
-  process.exitCode = process.env.WINDOW_ONLY ? await hold() : await first(hold, console.log, `quiet window: ${label}`, giveUp);
+  process.exitCode = process.env.WINDOW_ONLY ? await hold() : await first(hold, console.log, `quiet window: ${label}`, Math.max(.5, giveUp - (Date.now() - asked) / 60_000));
 } catch (error) {
   if (!(error instanceof Busy)) throw error;
   console.error(`GAVE UP: long jobs were still running after ${giveUp} minutes. Nobody was held, and all go on.`);
