@@ -1698,6 +1698,11 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | at 1 and at 1.5 times the loads. On this | |
 | | list until the variations are through and | |
 | | it is mended | |
+| Red Door | fall in the block's planned collapse: in | the Red Door |
+| block, | the cut in three, and d.block.4.stS.one | role, 5814b40b |
+| landings 3.stS | and .two in the game's own sum. At rest, | |
+| and 4.stS | in a full storm, none of the four cuts | |
+| | loses anything | |
 | the wall by | 0 of 1,127 fell, one storm; 93% in | under, 4aa56712 |
 | the Red Door, | d.redm0.1.2.bracket0, 89% and 87% in the | |
 | mended strips | props d.red1.1.3 and 1.2.5. In the first | |
