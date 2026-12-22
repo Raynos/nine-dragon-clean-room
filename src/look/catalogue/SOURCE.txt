@@ -12,3 +12,7 @@ luggage.* and red-door-*.* come from the same branch and folder, by the same
 tool; the lists of the same names in tools/look/catalogue name the packs. Their notes were read on the same day, with the same result. The carved
 stool replaces a CC0 model (Poly Haven, chinese_stool) with new shapes and
 pictures. On the opera poster and the barber's plate some words are our own, written with Nine Dragon Song (src/look/letters).
+
+balconies.* (what hangs on the towers' walls) come from the same branch and
+folder, by the same converter; the list is tools/look/catalogue/balconies.json.
+The poles of the washing and the dark room behind the window are our own.

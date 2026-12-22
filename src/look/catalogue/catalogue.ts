@@ -20,7 +20,7 @@ import pageUrl from './market.webp';
 type N = any;
 export type PropName = keyof typeof list.props;
 interface Level { corners: number; triangles: number; v: number[]; i: number[] }
-export interface PropFacts { /** metres: wide, high, deep */ size: number[]; wall: boolean; /** it hangs: its origin is at its top, so that it can swing */ hang?: boolean; /** 'own' is what it wears if nothing is said */ paints: string[]; reach: number; steps: number[]; /** from far off, in between if it has that, at hand */ near: Level[] }
+export interface PropFacts { /** metres: wide, high, deep */ size: number[]; wall: boolean; /** it hangs: its origin is at its top, so that it can swing */ hang?: boolean; /** metres from the floor of its storey up to its lowest point */ rise?: number; /** how much of each material may wear a colour of the place, 0 to 1 */ painted?: number[]; /** 'own' is what it wears if nothing is said */ paints: string[]; reach: number; steps: number[]; /** from far off, in between if it has that, at hand */ near: Level[] }
 export const PROPS = list.props as unknown as Readonly<Record<PropName, PropFacts>>;
 export const PROP_NAMES = Object.keys(PROPS) as PropName[];
 
@@ -49,6 +49,16 @@ export class Props<K extends string = PropName> {
     for (let i = 0; i < q.index.length; i += 3) g.tri(first + q.index[i]!, first + q.index[i + 1]!, first + q.index[i + 2]!);
     return q.index.length / 3;
   }
+  /**
+   * One prop by itself, for whoever draws many of it with a material of their own: position, normal, uv and `paint`. Multiply the page's
+   * colour by paint.xyz (its own colour, and the shade in its corners); paint.w, 0 to 1, says how much of a colour of yours goes on top.
+   */
+  geometry(name: K, near: 0 | 1 | 2 = 2): THREE.BufferGeometry {
+    const q = this.level(name, near), n = q.mat.length, g = new THREE.BufferGeometry(), paint = new Float32Array(n * 4), painted = this.facts[name].painted;
+    for (let i = 0; i < n; i++) { const shade = .35 + .65 * q.open[i]! / 255; for (let e = 0; e < 3; e++) paint[i * 4 + e] = q.own[i * 3 + e]! ** 2 * shade; paint[i * 4 + 3] = painted?.[q.mat[i]!] ?? 0; }
+    g.setAttribute('position', new THREE.BufferAttribute(q.place, 3)); g.setAttribute('normal', new THREE.BufferAttribute(q.normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(q.at, 2)); g.setAttribute('paint', new THREE.BufferAttribute(paint, 4)); g.setIndex(new THREE.BufferAttribute(q.index, 1)); g.name = name; return g;
+  }
+  get picture(): THREE.Texture { return this.page; }
   /** Everything that was put into `g`, as one mesh */
   mesh(g: Green): THREE.Mesh { const m = new THREE.Mesh(g.build(), this.material()); m.name = 'props of the catalogue'; m.castShadow = m.receiveShadow = true; return m; }
   material(): THREE.MeshStandardNodeMaterial { return this.paint ??= propsMaterial(this.page); }
@@ -58,7 +68,7 @@ export class Props<K extends string = PropName> {
     const p = this.facts[name], { corners: n, triangles, v, i } = p.near[near === 2 ? p.near.length - 1 : Math.min(near, p.near.length - 1)]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
     MeshoptDecoder.decodeVertexBuffer(raw, n, 20, this.bytes.subarray(v[0]!, v[0]! + v[1]!)); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer), index.length, 4, this.bytes.subarray(i[0]!, i[0]! + i[1]!));
     const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), own: new Float32Array(n * 3), index };
-    for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k - (e === 1 && p.hang ? p.size[1]! : 0); r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; const own = look.getUint16(b + 18, true); r.own[c * 3] = (own >> 11) / 31; r.own[c * 3 + 1] = (own >> 5 & 63) / 63; r.own[c * 3 + 2] = (own & 31) / 31; }
+    for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k - (e === 1 ? p.hang ? p.size[1]! : -(p.rise ?? 0) : 0); r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; const own = look.getUint16(b + 18, true); r.own[c * 3] = (own >> 11) / 31; r.own[c * 3 + 1] = (own >> 5 & 63) / 63; r.own[c * 3 + 2] = (own & 31) / 31; }
     this.read.set(key, r); return r;
   }
 }
@@ -75,8 +85,8 @@ export const openProps = opener(PROPS, binUrl, pageUrl);
 /** how bright lit paper is: at its rim, and in the middle with the lamp behind it */
 const RIM = 1.4, MIDDLE = 4.5;
 /** They come new from the painter. Here the market gets at them: grime in the corners and along the foot, rubbed edges, a wet film on top */
-export function propsMaterial(page: THREE.Texture): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), wear: N = attribute('aWind', 'vec4'), P: N = positionWorld, up: N = normalWorldGeometry.y, noise: N = texture(bakeNoise(), P.xz.add(P.yy.mul(.73)).mul(.55)), fine: N = texture(bakeNoise(), P.xy.add(P.zz.mul(.61)).mul(2.3));
+export function propsMaterial(page: THREE.Texture, /** where the grime is looked up: positionLocal for what slides past */ place: N = positionWorld): THREE.MeshStandardNodeMaterial {
+  const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), tint: N = attribute('aTint', 'vec4'), wear: N = attribute('aWind', 'vec4'), P: N = place, up: N = normalWorldGeometry.y, noise: N = texture(bakeNoise(), P.xz.add(P.yy.mul(.73)).mul(.55)), fine: N = texture(bakeNoise(), P.xy.add(P.zz.mul(.61)).mul(2.3));
   const open: N = tint.a, dirt: N = tint.r, edge: N = tint.g, rough: N = wear.x, metal: N = wear.y.mul(1.004), over: N = vec3(tint.b, wear.z, wear.w), own: N = texture(page, uv()).rgb.mul(over.mul(over)), glows: N = step(rough, .002);
   // grime: thickest where little gets at it, in torn patches elsewhere; paint is off along edges where the noise says so
   const grime: N = smoothstep(.35, .95, open.oneMinus().mul(1.15).add(noise.r.mul(.62)).add(fine.r.mul(.18)).sub(.08)).mul(dirt).mul(1.3).min(.85), off: N = edge.mul(smoothstep(.5, .72, fine.r.add(noise.g.sub(.5).mul(.5)))).mul(dirt.mul(1.5).min(1)).mul(rough.oneMinus().mul(.5).add(.5));
