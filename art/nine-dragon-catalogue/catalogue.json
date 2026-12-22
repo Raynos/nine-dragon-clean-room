@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:24:37.699328+00:00",
+  "updated": "2026-12-22T06:30:44.433123+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3166,10 +3166,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bank-raven-cinder-cart-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09"
+      ]
     },
     {
       "id": "furnace-ward.brick-arch-chamber",
@@ -3979,10 +3982,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-laddercloud-rope-access-frame-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line"
+      ]
     },
     {
       "id": "hanging-wall.external-maintenance-platform",
@@ -4688,10 +4694,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-wellglass-filter-casing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water"
+      ]
     },
     {
       "id": "water-tower-village.pipe-support-bracket",
@@ -5087,10 +5096,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-four-winds-paper-drying-line-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop"
+      ]
     },
     {
       "id": "kite-village.wind-flag",
@@ -5641,10 +5653,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-blue-reel-camera-dolly-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-backlot"
+      ]
     },
     {
       "id": "studio-nine.prop-costume-rack",
@@ -16114,10 +16129,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-celadon-slip-grooming-counter-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop"
+      ]
     },
     {
       "id": "barber-shop.wall-shelf-for-hair-products",
@@ -29747,6 +29765,110 @@
     }
   ],
   "packs": [
+    {
+      "name": "Bank Raven C-31 • Furnace Ward Coal Cart",
+      "desc": "Original Cinder Line half-loaded rail cart remastered with much deeper marine enamel, true angled iron walls, individual coal, four real cast spoked wheels, and two hollow oval couplers. Preserves original measured envelope, floor origin and open end of the tub. Paved loading siding is a standalone proof stage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bank-raven-cinder-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-bank-raven-cinder-cart-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-bank-raven-cinder-cart-v2-2.webp",
+        "previews/ultra-bank-raven-cinder-cart-v2-3.webp",
+        "previews/ultra-bank-raven-cinder-cart-v2-4.webp",
+        "previews/ultra-bank-raven-cinder-cart-v2-5.webp",
+        "previews/ultra-bank-raven-cinder-cart-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Celadon Slip • Grooming Counter and Basin",
+      "desc": "Wing Kee’s styling counter with a truly inset celadon ceramic basin, brass drawer pulls and real knee space. Three validated static tiers retain the original placement and flat-deck envelope; no fixtures or ornaments from other assets bundled.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-celadon-slip-grooming-counter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-celadon-slip-grooming-counter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-celadon-slip-grooming-counter-v2-2.webp",
+        "previews/ultra-celadon-slip-grooming-counter-v2-3.webp",
+        "previews/ultra-celadon-slip-grooming-counter-v2-4.webp",
+        "previews/ultra-celadon-slip-grooming-counter-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Studio Nine • Blue Reel 12 camera dolly",
+      "desc": "Exact-size original Studio Nine short-track cinema dolly remaster with four physically seated grooved wheels, deck, true handle apertures, navy body and a genuinely recessed glass face behind an open matte box. Matched perspectives of the exact Backlot donor and eight real WebGL boards. Three native-verified static LOD tiers, no interaction or installation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-studio-nine-blue-reel-camera-dolly-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-2.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-3.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-4.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-5.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-6.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-7.webp",
+        "previews/ultra-studio-nine-blue-reel-camera-dolly-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Laddercloud • Hanging Wall access frame",
+      "desc": "Hanging Wall’s tall utility frame with twin rolled teal arches, raised vermilion, hollow bronze eyes and galvanized footings. Three LODs preserve the exact old envelope. Original support truss is context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hanging-wall-laddercloud-rope-access-frame-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-hanging-wall-laddercloud-rope-access-frame-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-hanging-wall-laddercloud-rope-access-frame-v2-2.webp",
+        "previews/ultra-hanging-wall-laddercloud-rope-access-frame-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Four Winds Drying Line • Kite Village craft roof",
+      "desc": "Bamboo rooftop drying line with original swallow, carp, cloud-kite and goldflower prints, genuine thick curving rice paper, formed beech clips, copper details and twisted hemp. Three validated tiers keep the exact donor anchors and a pinned-top authored breeze.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-four-winds-paper-drying-line-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-four-winds-paper-drying-line-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-2.webp",
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-3.webp",
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-4.webp",
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-5.webp",
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-6.webp",
+        "previews/ultra-kite-village-four-winds-paper-drying-line-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Wellglass • Water Tower Village filter casing",
+      "desc": "A jade and porcelain filter case with a real open cast-metal cage and independent 162mm service-cap lift. Three runtime LODs retain the original closed fit and anchors. Meter cabinet is original context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-water-tower-village-wellglass-filter-casing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-water-tower-village-wellglass-filter-casing-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-water-tower-village-wellglass-filter-casing-v2-2.webp",
+        "previews/ultra-water-tower-village-wellglass-filter-casing-v2-3.webp"
+      ]
+    },
     {
       "name": "Rain Works • Rain Finch 09 monsoon shelter",
       "desc": "Original-size independently authored permanent Rain Works shelter with genuinely open bay, eight raised jade enamel corrugations, actual recessed eave, fitted copper cups and depot badge. Direct archived Mist Reed model at matched full and close views; three validated LODs; eight labeled real WebGL frames. Standalone static art, no fluid or game integration.",
