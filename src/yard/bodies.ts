@@ -1,5 +1,6 @@
 // The bodies of a fight in the yard, from what the fight says: the hero's and the foes', on their own rigs, with nothing of
 // the city's in them. A body reads the fight and keeps nothing the fight does not know.
+import { farForm } from '../hero/far';
 import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
@@ -116,7 +117,7 @@ export class FoeBody {
     const { params, seed, outfit } = who ?? role, fittings = who?.fittings;
     this.body = create(params, seed, tier, { outfit: { ...outfit, held: own?.bare ? null : role.outfit.held }, fittings, ...parts });
     this.st.carry = this.body.anim.carry ?? undefined;
-    worn(who ?? role, this.body);
+    worn(who ?? role, this.body); farForm(this.body);
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
