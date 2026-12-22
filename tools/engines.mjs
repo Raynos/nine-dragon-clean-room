@@ -2,6 +2,7 @@
 //
 //   node tools/engines.mjs climb yard foes race walk drains      pages online, in both
 //   node tools/engines.mjs --only firefox climb
+//   node tools/engines.mjs --only chromium home                  the same measure in Chrome, to hold the other two against
 //   node tools/engines.mjs --at http://127.0.0.1:47329/ climb    pages of a server here
 //   node tools/engines.mjs --only firefox --bare climb           as on a machine that cannot draw at all: is he told so?
 //                                                                (Firefox only: WebKit has no such switch)
@@ -27,7 +28,7 @@ const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/next/
 const PATIENCE = Number(process.env.PATIENCE ?? 60_000);
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 const home = [process.env.PLAYWRIGHT_PATH, join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')].find((path) => path && existsSync(path));
-if (!home || !words.length) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit] [--at address] [--out folder] <page ...>' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
+if (!home || !words.length) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit|chromium] [--at address] [--out folder] <page ...>' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
 const kinds = createRequire(import.meta.url)(resolve(home));
 if (out) mkdirSync(out, { recursive: true });
 
@@ -79,7 +80,7 @@ async function look(browser, name, page) {
   tab.on('console', (line) => { if (line.type() === 'error') wrong.add(line.text().slice(0, 500)); else if (/webgpu is not|webgl2? is not/i.test(line.text())) notes.push(line.text().slice(0, 200)); });
   tab.on('response', (answer) => { if (answer.status() >= 400 && answer.url().startsWith(site) && !answer.url().endsWith('/favicon.ico')) wrong.add(`${answer.status()} for ${answer.url()}`); });
   const shoot = async (when) => { const png = await tab.screenshot({ timeout: PATIENCE }); if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-${when}.png`), png); return png.toString('base64'); };
-  let first = { colours: 0, other: 0 }, drawn = 0, walked = 1, scene = true, has = '', text = '';
+  let first = { colours: 0, other: 0 }, drawn = 0, came = '', walked = 1, scene = true, has = '', text = '';
   try {
     await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
     has = await tab.evaluate(async () => `${navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null) ? 'WebGPU' : 'no WebGPU'}, ${document.createElement('canvas').getContext('webgl2') ? 'WebGL2' : 'no WebGL2'}`);
@@ -91,6 +92,8 @@ async function look(browser, name, page) {
       if (first.colours >= (scene ? 300 : 12)) { drawn = (Date.now() - started) / 1000; break; }
       await rest(1000);
     }
+    // (what it had fetched by then, and when the last of it came: the rest of the wait is the page's own work and its shaders)
+    came = await tab.evaluate(() => { const all = performance.getEntriesByType('resource'); return `${all.length} files, ${(all.reduce((sum, one) => sum + one.encodedBodySize, 0) / 1e6).toFixed(1)} MB, the last after ${(Math.max(0, ...all.map((one) => one.responseEnd)) / 1000).toFixed(1)} s`; });
     if (drawn && scene) {
       // (what moves by itself, a crowd or rain, is not his walk: it is measured first, over the same time, until it is calm)
       let alone = before, byItself = 1;
@@ -106,7 +109,7 @@ async function look(browser, name, page) {
   await context.close().catch(() => {});
   if (!drawn) wrong.add(`nothing drawn after ${PATIENCE / 1000} s: ${first.colours} colours. What it says: "${text}"`);
   else if (walked < 0.02) wrong.add(`the picture hardly changes while W is held (${(walked * 100).toFixed(1)}% more than by itself)`);
-  console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s, ${first.colours} colours${scene ? `, W changes ${(walked * 100).toFixed(0)}%` : ', a page of words'}` : ''}`);
+  console.log(`${wrong.size ? 'NOT GOOD' : 'good'}  ${name}  ${page}: ${has}${drawn ? `, drawn after ${drawn.toFixed(1)} s (${came}), ${first.colours} colours${scene ? `, W changes ${(walked * 100).toFixed(0)}%` : ', a page of words'}` : ''}`);
   for (const line of [...wrong].slice(0, 6)) console.log(`    ${line.replaceAll('\n', '\n    ')}`);
   for (const line of [...new Set(notes)].slice(0, 2)) console.log(`    (it said: ${line})`);
   return wrong.size;
@@ -117,11 +120,11 @@ const own = mkdtempSync(join(tmpdir(), 'engines-'));
 for (const folder of ['Library/Application Support', 'Library/Caches']) mkdirSync(join(own, folder), { recursive: true });
 process.on('exit', () => { try { rmSync(own, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Firefox still writes in it: the system clears it */ } });
 let bad = 0;
-for (const name of ['firefox', 'webkit']) {
-  if (only && only !== name) continue;
+for (const name of ['firefox', 'webkit', 'chromium']) {
+  if (only ? only !== name : name === 'chromium') continue;
   let browser;
   // (sound off for whoever sleeps beside it, should a page not know that it is driven)
-  try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0', ...(bare ? { 'webgl.disabled': true } : {}) } } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
+  try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0', ...(bare ? { 'webgl.disabled': true } : {}) } } : name === 'chromium' ? { channel: 'chromium', args: ['--mute-audio', '--use-angle=metal', '--ignore-gpu-blocklist'] } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
   console.log(`${name} ${browser.version()}`);
   for (const page of words) if (await (bare ? told : look)(browser, name, page)) bad++;
   await browser.close();

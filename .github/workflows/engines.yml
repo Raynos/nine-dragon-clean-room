@@ -1,6 +1,7 @@
 # The public pages in Firefox and in WebKit, the engine of Safari, on a Mac of GitHub's: tools/engines.mjs.
 # Started by hand, because it takes a while and holds nothing back:
 #   gh workflow run engines.yml -f pages="climb yard foes race walk drains"
+#   gh workflow run engines.yml -f pages="home" -f engines='["webkit","chromium"]'     Chrome beside it, on the same kind of Mac
 # Its last step fails when a page is not good. The pictures lie with the run for a week.
 name: Other browsers
 
@@ -10,6 +11,9 @@ on:
       pages:
         description: Pages under next/, with a space between them
         default: climb yard foes race walk drains
+      engines:
+        description: Which engines, as a list in JSON
+        default: '["webkit","firefox"]'
 
 permissions:
   contents: read
@@ -25,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [webkit, firefox]
+        engine: ${{ fromJSON(inputs.engines) }}
     steps:
       - uses: actions/checkout@v4
         with:
