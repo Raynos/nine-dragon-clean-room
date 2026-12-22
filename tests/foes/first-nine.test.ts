@@ -73,7 +73,7 @@ lesson({ id: 'marksman', says: 'shot at, he goes to another ledge; beside him, h
   if (!watch(y, 6, () => y.of('hurt').some((e) => e.tell.foe === f))) return false; // (he hits a man who stands still)
   cut(y, f);
   if (!watch(y, 14, () => f.pos.x > 11 && f.pos.y > 53.9)) return false;
-  y.field.perches.length = 1; y.field.perches[0].at.x = -400; // nowhere left to go
+  y.field.perches.length = 0; // nowhere left to go
   y.hero.teleport({ x: 11, y: 54.1, z: -18 });
   return watch(y, 6, () => f.yielded && f.alive);
 } });
