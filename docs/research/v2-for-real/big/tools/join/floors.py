@@ -1,7 +1,7 @@
 """Which floors count?   python floors.py [try]      (after walk.py)
 walk.py counts every floor alike. What the game needs is less and stricter:
   streets    every street, gallery, bridge, stair and path must be reached on foot from the start square
-  missions   every place of the twenty missions, too (story-v2/CITY-MATCH.md). A place counts as reached when he can stand on one of its floors
+  missions   every place of the twenty missions, too (story-v2/CITY-MATCH.md). A place counts as reached when he can stand on one of its floors; a hall on bare ground (HALLS) when half of the ground under its roofs is joined to the start
   homes      a house needs a door to a reached street, not a walk through each room: he can stand within 1.3 m of its wall, at the height of one of its storeys
   ways       five walks through the whole city must work: from the lowest street to the start, from the gorge's floor to the start, from inside the main tower to the start, from the start to the highest roof, and from the start to the edge of the city on all four sides
 One limit: painted boxes stop him, but round rails and sloping bars don't. Where a way goes through one, only the game's own body will notice.
@@ -20,12 +20,27 @@ PLACES=[('the start square','1 15',r'^zero\.',-3,5),('Night Market, upper hall',
  ('Goodnight Bridge, the deck','13',r'^arch\.deck',55,92),('Goodnight Bridge, the studio','13 19',r'^u\.studio',88,120),('White Wards, the clinics','14',r'^gauge\.',0,131),('the Hanging Village','15',r'^u\.v(plank)?\d',80,145),('the Carp','15',r'^u\.carp\.',55,80),('the cold ledge','15',r'^u\.ledge',50,60),
  ('Kite Roofs, the ridge','16',r'^u\.kite',125,180),('the beach','16',r'^u\.beach\.',108,135),('the ballroom','17',r'^u\.richA\.',158,166),('the cells','17',r'^u\.(gardenA|yard)',138,150),('the footbridge','17',r'^u\.footbridge',140,172),('the last lawn','17',r'^u\.lastlawn',165,176),
  ('the New Tower, floor 40','18',r'^u\.new\.',118,124),('the water main','19','',0,0),('the storm doors','9 19 20','',0,0),('the last street of all','20',r'^u\.laststair',147,154),('the stairs with two landings','20',r'^u\.laststair',160,232),('the highest roof','20',r'^u\.laststair',235,250),('Engine Row','20',r'^u\.engine row',195,205)]
-def places(F):
+# halls that stand on bare ground: he has to stand under the hall's roof, on ground joined to the start. Place: names of the roofs, lowest and highest y of that ground
+HALLS={'Hum Street, switch hall':(r'^d\.switch\.roof\d',-188,-183),'the gate and the hearth':(r'^d\.hearth\.roof\d|^d\.gate\.head$',-188,-183)}
+def under(roofs,at,lo,hi):
+    """half-metre cells under these roofs: how many of all he can stand on, and the one nearest the middle of those"""
+    got=set(); every=set()
+    for q in roofs:
+        L,_,W=q['size']; a=math.radians(q['yaw']); c,s=math.cos(a),math.sin(a)
+        for u in np.arange(-L/2+.25,L/2,.5):
+            for v in np.arange(-W/2+.25,W/2,.5):
+                x=math.floor((q['c'][0]+u*c+v*s)*2)/2+.25; z=math.floor((q['c'][2]-u*s+v*c)*2)/2+.25; h=at(x,z); h=h[(h>=lo)&(h<=hi)]; every.add((x,z))
+                if len(h): got.add((x,z,round(float(h[0]),2)))
+    if not got: return 0,len(every),None
+    m=np.mean([p[:2] for p in got],axis=0); x,z,y=min(got,key=lambda p:(p[0]-m[0])**2+(p[1]-m[1])**2); return len(got),len(every),[x,y,z]
+def places(F,P=(),at=None):
     out=[]
     for n,m,r,lo,hi in PLACES:
         l=[q for q in F if r and re.search(r,q['id']) and lo<=q['at'][1]<=hi]; ok=sum(q['how']=='reached' for q in l); out.append(dict(place=n,missions=m,floors=len(l),reached=ok,how='not in the model' if not r else 'no floor to stand on' if not l else 'reached' if ok else 'cut off'))
+        if at and n in HALLS:
+            e,a,b=HALLS[n]; roofs=[q for q in P if re.search(e,q['id'])]; g,t,p=under(roofs,at,a,b); out[-1].update(roofs=len(roofs),ground=[g,t],point=p,how='not in the model' if not roofs else 'reached' if 2*g>=t else 'cut off')
     return out
-def spots(W,own,up=250.):
+def spots(W,own,up=250.,halls=()):
     """the same places for the game: one point each, the middle of the floor that lies nearest the middle of the place. W is walk.json: (x, y, z, .., id). No point where the model has none"""
     out=[]
     for n,m,r,lo,hi in PLACES:
@@ -34,7 +49,9 @@ def spots(W,own,up=250.):
             c=[sum(v[k] for v in l)/len(l) for k in (1,2,3)]; b=min(l,key=lambda v:sum((v[k+1]-c[k])**2 for k in range(3))); i=b[0]
             while i and i not in own: i=i.rpartition('.')[0]
             q.update(point=[round(b[1],2),round(b[2]+up,2),round(b[3],2)],floor=b[0],own=own.get(i,'skeleton'),floors=len(l))
-        else: q['missing']='no floor to stand on' if r else 'not in the model'
+        h=next((p for p in halls if p['place']==n and p.get('point') and p['how']=='reached'),None)
+        if h: q.update(point=[round(h['point'][0],2),round(h['point'][1]+up,2),round(h['point'][2],2)],floor='bare ground under the roof',own=q.get('own','under'))
+        elif not l: q['missing']='no floor to stand on' if r else 'not in the model'
         out.append(q)
     return out
 def stand(col,Y):
@@ -51,7 +68,7 @@ if __name__=='__main__':
     if 'try' in sys.argv[1:]:
         want={'lantern.3.4.street':'street','zero.W3':'street','lantern.rim.3':'roof','d.kit1.1.top':'roof','u.E3a2.0.7.over':'room','d.block.17.floor5':'room','rise.Earm3.0.3.st_l5':'street','d.tie24.26.161':'street','u.clE423s.20':'street','u.clE513h5.floor':'room','drum.out3.29.31.gallery':'street'}
         bad={i:kind(i) for i,k in want.items() if kind(i)!=k}; g=[(x*.5+.25,z*.5+.25) for x in range(-20,20) for z in range(-4,4)]; at=stand(np.array([int((z+250)/.5)*1000+int((x+250)/.5) for x,z in g],np.int32),np.zeros(len(g)))
-        h=lambda x,z,y=1.5:dict(size=[4.,3.,4.],c=[x,y,z],yaw=0.); got=[door(h(0,4.3),at),door(h(0,9.),at),door(h(0,4.3,9.),at)]; ok=not bad and got==[True,False,False]; print('kinds and doors as they should' if ok else f'WRONG {bad} {got}, should be beside: True, 5 m off: False, 7 m up: False'); sys.exit(not ok)
+        h=lambda x,z,y=1.5:dict(size=[4.,3.,4.],c=[x,y,z],yaw=0.); got=[door(h(0,4.3),at),door(h(0,9.),at),door(h(0,4.3,9.),at)]; half=[(lambda t:2*t[0]>=t[1])(under([dict(size=[w,1.,2.],c=[0.,5.,0.],yaw=0.)],at,lo,lo+1)) for w,lo in ((20.,-.5),(60.,-.5),(20.,3.))]; ok=not bad and got==[True,False,False] and half==[True,False,False]; print('halls: ground under all of it, a third of it, at another height:',half); print('kinds and doors as they should' if ok else f'WRONG {bad} {got}, should be beside: True, 5 m off: False, 7 m up: False'); sys.exit(not ok)
     P,_,_=load(); WK=json.load(open(D+'/walked.json')); assert WK['version']==V['id'],'walk.py is of another join'; F=WK['floors']; own={q['id']:q['own'] for q in P}
     def who(i):
         while i and i not in own: i=i.rpartition('.')[0]
@@ -64,8 +81,10 @@ if __name__=='__main__':
     for q in P:
         if q['kind']=='shell': v=c[q['own']]; v[1]+=1; v[0]+=door(q,at)
     res['homes']=[sum(v[0] for v in c.values()),sum(v[1] for v in c.values())]; print(f"house blocks with a reached street at the wall: {res['homes'][0]} of {res['homes'][1]};",', '.join(f'{o} {v[0]} of {v[1]}' for o,v in c.items()))
-    pl=places(F); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached")
+    pl=places(F,P,at); res['places']=pl; print(f"places of the missions: {sum(p['how']=='reached' for p in pl)} of {len(pl)} reached")
     for h in ('cut off','no floor to stand on','not in the model'): print(f'   {h}:',', '.join(f"{p['place']} (M{p['missions'].replace(' ',', ')})" for p in pl if p['how']==h) or 'none')
+    for p in pl:
+        if 'ground' in p: print(f"   {p['place']}: judged by the bare ground under its {p['roofs']} roofs, not by a floor: {p['ground'][0]} of {p['ground'][1]} half-metre cells joined to the start, half are needed")
     y=Y[m]; x=(col[m]%1000)*.5-250; z=(col[m]//1000)*.5-250; reach=lambda r,lo,hi:any(q['how']=='reached' and re.search(r,q['id']) and lo<=q['at'][1]<=hi for q in F); low=min((q for q in F if kind(q['id'])=='street' and q['how']!='blocked'),key=lambda q:q['at'][1])
     ring=[f'lantern.{j}' for j in range(1,8) if reach(rf'^lantern\.{j}\.\d+\.street$',-200,0)]
     X_,Z_=(col%1000)*.5-250,(col//1000)*.5-250; dry=np.abs(Y-height(X_,Z_,False)[0])<.35; deep=dry&(Y<-180)&(Y>-195); on=deep&m; area=[on.sum()*.25,deep.sum()*.25]      # bare rock beside the open river: water is no ground, so what is under it isn't in here

@@ -19,7 +19,7 @@ def own(l):
 F=own(L['fallen']); W=collections.Counter(build(i) for i in F); isl=[l for t in K['tests'] for l in t['islands']]; have=collections.Counter(build(i) for i in I)
 todo=[b for b,_ in W.most_common(int(opt.get('top','10')))] if 'only' not in opt else opt['only'].split(','); assert all(b in have for b in todo),[b for b in todo if b not in have]
 old=getattr(sys.modules.get('fastcore'),'CHANGED',None); STAMP=f"STAMP OUT OF DATE: the fast solver was not compared with the repaired tester since {', '.join(old)} changed; its numbers count only after both.py. " if old else ''
-print(STAMP+f"city {V['id']}, whole city: {L['fell']} of {L['of']} blocks, wind x{how['wind']}, load x{how['load']}, empty streets {how.get('empty','0')}"); R=[]; KNOWN=[(re.compile(l.split('|')[0].strip()),l.split('|')[1].strip()) for l in open(HERE+'/known.txt') if '|' in l and not l.startswith('#')]; known=lambda b:next((w for q,w in KNOWN if q.match(b)),'')
+print(STAMP+f"city {V['id']}, whole city: {L['fell']} of {L['of']} blocks, wind x{how['wind']}, load x{how['load']}, empty streets {how.get('empty','0')}"); R=[]; KNOWN=[(re.compile(l.split(' | ')[0].strip()),l.split(' | ')[1].strip()) for l in open(HERE+'/known.txt') if ' | ' in l and not l.startswith('#')]; known=lambda b:next((w for q,w in KNOWN if q.match(b)),'')
 print('building             pieces  lost in the whole  lost alone  tested with it')
 for b in todo:
     sel=sorted({i for l in isl if any(build(i)==b for i in l) for i in l}); s=time.time(); t=io.StringIO(); r=None
