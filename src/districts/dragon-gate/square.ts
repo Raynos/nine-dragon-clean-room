@@ -38,7 +38,7 @@ export function neck(b: Block): void {
 }
 /** the sides that no street front covers, and what people keep on their roofs */
 export function houses(b: Block): void {
-  PLAIN_SIDES.forEach(([id, looks], i) => { const f = wallOf(id, looks); b.walls.box([Math.min(f.left[0], f.right[0]), FLOOR, Math.min(f.left[1], f.right[1])], [Math.max(f.left[0], f.right[0]) + .001, FLOOR + 3.2, Math.max(f.left[1], f.right[1]) + .001], { scan: 'tile-worn', tint: [.7, .72, .68], wet: .8, grime: .8 }, { skip: 'yY' }); facade(b, { left: f.left, right: f.right, from: FLOOR + 3.2, top: f.top, seed: 311 + i * 13, reach: .9 }); });
+  PLAIN_SIDES.forEach(([id, looks], i) => { /* (the tea house's front stands there, 4.05 m high: art.ts) */ const f = wallOf(id, looks), low = FLOOR + (id === 'corner' && looks === 'w' ? 4.4 : 3.2); b.walls.box([Math.min(f.left[0], f.right[0]), FLOOR, Math.min(f.left[1], f.right[1])], [Math.max(f.left[0], f.right[0]) + .001, low, Math.max(f.left[1], f.right[1]) + .001], { scan: 'tile-worn', tint: [.7, .72, .68], wet: .8, grime: .8 }, { skip: 'yY' }); facade(b, { left: f.left, right: f.right, from: low, top: f.top, seed: 311 + i * 13, reach: .9 }); });
   b.distant = true; Object.values(HOUSES).forEach(([x0, x1, z0, z1, top], i) => {
     const s = b.walls, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; s.box([x0, top - .05, z0], [x1, top + .02, z1], FELT, { skip: 'yxXzZ' }); for (const [lo, hi] of [[[x0, top, z0], [x0 + .16, top + .5, z1]], [[x1 - .16, top, z0], [x1, top + .5, z1]], [[x0, top, z0], [x1, top + .5, z0 + .16]], [[x0, top, z1 - .16], [x1, top + .5, z1]]] as const) s.box(lo, hi, { scan: 'concrete-stained', tint: [.9, .88, .84], wet: .8, grime: .8 }, { skip: 'y' });
     // (the backs, which only the wall of the next street sees)
