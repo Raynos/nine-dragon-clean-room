@@ -1,11 +1,12 @@
-// The next mission begins from the city: where the place says so, with a mark on the map.
+// The next mission begins from the city: at the door it names itself, else where the place says so, with a mark on the map.
 import type { Part } from '../open';
 
 export default {
   id: 'missions',
   begin(o) {
-    const at = o.ground.missions; if (!at) return; const { quests } = o.visit;
-    const next = o.missions.map((id) => quests.book.get(id)!).find((q) => !quests.done(q.id)); if (!next) return;
-    o.marks([{ id: 'mission', kind: 'goal', at, name: next.name, level: next.level, rim: true }]); o.offers([{ id: 'mission', at, word: `Begin: ${next.name}`, press: () => o.mission(next.id) }]);
+    const { quests } = o.visit, next = o.missions.map((id) => quests.book.get(id)!).find((q) => !quests.done(q.id)); if (!next) return;
+    // (a door in another place: from here he goes there, once that place is open. One this place doesn't know: as if it had named none)
+    const door = o.zones?.[next.id]?.begins, own = door?.place === o.place ? o.ground.spots?.[door.at]?.at : undefined, at = own ?? o.ground.missions; if (!at) return; const away = door && door.place !== o.place && o.places?.includes(door.place) ? door : null;
+    o.marks([{ id: 'mission', kind: 'goal', at, name: next.name, level: next.level, rim: true }]); o.offers([{ id: 'mission', at, word: away ? `Go to: ${next.name}` : own ? door!.word : `Begin: ${next.name}`, press: () => { if (away) o.goes(away.place, away.at); else o.mission(next.id); } }]);
   },
 } satisfies Part;

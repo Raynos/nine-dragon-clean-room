@@ -6,13 +6,14 @@ import { GROUND } from '../../src/one/m3/ground';
 import { groundAt } from '../../src/one/m3/stair';
 import { Haul } from '../../src/zone/haul';
 import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import missions from '../../src/zone/open/missions';
 import { ROOM, SPOTS, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { City, Visit } from '../../src/zone/visit';
 import { ring } from '../combat/ring';
 
-async function zone(parts?: readonly Part[]) {
+async function zone(parts?: readonly Part[], more: Partial<Base> = {}) {
   const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
-  const game = { hero: r.hero, scene: new Scene(), light: {}, extras: new Set(), hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {} } as unknown as Base;
+  const game = { hero: r.hero, scene: new Scene(), light: {}, extras: new Set(), hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {}, ...more } as unknown as Base;
   const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
 }
 
@@ -35,6 +36,17 @@ describe('the open zone', () => {
   });
   it('has room for the two while every camp stands, and none beside a man who fights', () => {
     const men = GROUND.camps.flatMap((c) => c.bands.flat()).map((f) => f.at); for (const z of SPOTS) expect(Math.min(...men.map((m) => Math.hypot(m.x, m.y - groundAt(z), m.z - z))) > ROOM, `z ${z}`).toBe(z !== 23);
+  });
+  it('begins a mission at the door it names, and where the place says so if that door is elsewhere or unknown', async () => {
+    for (const [b, own] of [[{ place: 'stair-street', at: 'red-door', word: 'Go in' }, true], [{ place: 'stair-street', at: 'nowhere', word: 'Go in' }, false], [{ place: 'far-away', at: 'red-door', word: 'Go in' }, false]] as const) {
+      const { open, mmo } = await zone([missions], { zones: { m1: { begins: b } } }); open.tick(1 / 60); expect(mmo.marks[0].at).toEqual(own ? GROUND.spots!['red-door'].at : GROUND.missions);
+    }
+  });
+  it('sends him to a mission\'s door in another place only once that place is open', async () => {
+    for (const places of [['stair-street'], ['stair-street', 'night-market']]) {
+      const gone: string[] = [], { open, went, r } = await zone([missions], { places, goes: (p, s) => gone.push(`${p}/${s}`), zones: { m1: { begins: { place: 'night-market', at: 'm2-start', word: 'Begin' } } } }); Object.assign(r.hero.pos, GROUND.missions);
+      open.playing.use!()!.press(); expect([went, gone]).toEqual(places.length > 1 ? [[], ['night-market/m2-start']] : [['m1'], []]);
+    }
   });
   it('goes on without a part that breaks', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); let ticks = 0;

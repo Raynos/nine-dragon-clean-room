@@ -52,6 +52,15 @@ describe('the street once its mission is over', () => {
     const { camps, jobs } = GROUND; for (const c of camps) expect(new Set(c.bands.map((b) => b.length)).size, c.name).toBe(1); expect(camps.map((c) => c.bands.map((b) => b.filter(eliteOf).length))).toEqual([[0, 0, 1], [1, 1], [0, 0]]);
     for (const j of jobs) expect(camps.some((c) => c.bands.every((b) => b.some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe)))), j.name).toBe(true);
   });
+  it('keeps the levels of a place behind a gate as they are written', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());
+    const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }; expect(GROUND.camps.map((c) => dens.live.get(c.id)!.den.level)).toEqual(GROUND.camps.map((c) => c.level));
+  });
+  it('lets nobody who fights stand in the way where a mission ends', () => {
+    const inside = (b: { min: { z: number }; max: { z: number } }, z: number): boolean => z > b.min.z - 1 && z < b.max.z + 1; for (const [name, { at }] of Object.entries(GROUND.spots!)) {
+      expect(GROUND.camps.filter((c) => inside(c.box, at.z)).map((c) => c.id), name).toEqual([]); for (const x of GROUND.rares) for (const s of Object.values(x.spots)) expect(Math.abs(s.z - at.z), `${name} ${x.id}`).toBeGreaterThan(5.5);
+    }
+  });
   it('lets a new hero meet nobody before his level', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }), haul = new Haul(visit, visit.quests.book.get('m1')!); new Grounds(GROUND, r.fight, visit, haul, new Mmo());
     const { dens } = r.fight as unknown as { dens: { live: Map<string, { den: Den }> } }, gang = dens.live.get('stair-street.landing')!.den; expect(gang.level).toBe(1); expect(gang.foes.map((f) => f.own!.id)).toEqual(['cleaver', 'cleaver', 'cleaver', 'cleaver']);

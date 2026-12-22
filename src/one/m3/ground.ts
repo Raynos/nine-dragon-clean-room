@@ -22,7 +22,7 @@ export const GROUND: Ground = {
         [own('cleaver', 0.9, 15.2), own('runner', -1.9, 17.2), own('cleaver', 1.7, 17.8), own('cleaver', -0.3, 19)],
         [{ kind: 'red_pole', variant: 'toll_collector', at: at(0.1, 18.2), facing: PI }, own('cleaver', -1.8, 16), own('cleaver', 1.8, 16.2), own('tollgun', -1.6, 19.4)],
       ] },
-    { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 45, mark: at(0, 36.4), box: { min: { x: -4.4, y: foot.y - 1, z: 33 }, max: { x: 4.4, y: foot.y + 2, z: 39 } },
+    { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 45, mark: at(0, 36.4), box: { min: { x: -4.4, y: foot.y - 1, z: 33.4 }, max: { x: 4.4, y: foot.y + 2, z: 39 } },
       bands: [
         [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(0.2, 37.6), facing: PI }, own('baton', -1.7, 35.6), own('baton', 1.9, 36)],
         [{ kind: 'visor_blade', variant: 'stair_marshal', at: at(-0.2, 37.6), facing: PI }, own('shield', -1.5, 35.4), own('shield', 1.6, 35.4)],
@@ -34,10 +34,10 @@ export const GROUND: Ground = {
       ] },
   ],
   rares: [
-    { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 27) } },
-    { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 4, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 26.4) } },
+    { id: 'night-porter', name: 'Night Porter', from: 0, to: 24, days: 7, at: ['steps', 'end'], level: 4, foe: { kind: 'cleaver_boy', variant: 'night_porter', facing: PI }, spots: { steps: at(-1.6, 24.5), end: at(1, 25.8) } },
+    { id: 'red-thread', name: 'Red Thread', from: 19, to: 2, days: 6, at: ['wall', 'corner'], level: 4, foe: { kind: 'rope_dart', variant: 'red_thread', facing: PI }, spots: { wall: at(2.2, 24), corner: at(-2.2, 25.8) } },
   ],
-  missions: at(0, 0.6),
+  missions: at(0, 0.6), spots: { 'red-door': { at: at(0, 1.9), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
     { id: 'stair-street.sergeant', name: 'Break the patrol', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(0, 36.4) },
@@ -64,7 +64,7 @@ const FINDS: Finds = {
 };
 /** the street as the mission left it, and the bodies for its camps */
 export const free: Free = {
-  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: { ...GROUND, finds: FINDS },
+  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: { ...GROUND, finds: FINDS }, spot: (name) => GROUND.spots![name] ?? null,
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); wardrobe(game, -3.1, middle.y, 13.9, STAIR.wardrobe.yaw, true); Folk.of(game).only(); await street(game);
     await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, shield: 2, sergeant: 1 });

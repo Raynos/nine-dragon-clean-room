@@ -21,7 +21,9 @@ export interface Camp extends Omit<Den, 'wounds' | 'once' | 'foes'> {
 }
 export interface Job { /** once for all grounds */ id: string; name: string; text: string; of: number; counts(f: Foe): boolean; /** where to */ at: Vec }
 export interface Ground {
-  /** where the next mission begins */ missions?: Vec;
+  /** where the next mission begins, if it names no door of its own */ missions?: Vec;
+  /** the places in it that missions and travel call by name: where he stands, and how he faces */ spots?: Readonly<Record<string, { at: Vec; facing: number }>>;
+  /** its camps keep the levels that are written here, however weak he is who comes: for a place behind a gate that warns of them */ fixed?: true;
   id: string; name: string; levels: readonly [number, number]; camps: readonly Camp[]; /** none: a place of peace, and what he has taken on elsewhere waits for him there */ jobs: readonly Job[];
   rares: readonly Rare[];
   /** what there is to be found here (src/zone/open/explore.ts) */ finds?: Finds;
@@ -31,7 +33,7 @@ export const eliteOf = (f: Pick<DenFoe, 'kind' | 'own' | 'variant'>): boolean =>
 /** Nobody meets a kind before its level (foes.json, each kind's `levels`): until then a plain one of his own people stands in his place */
 const grown = (f: DenFoe, level: number): DenFoe => (!f.own || f.own.elite || f.own.levels[0] <= level ? f : { ...f, own: OWN[f.own.family === 'gang' ? 'cleaver' : 'baton'] });
 /** how far from where it stands a rare notices him (m) */
-const NOTICES = 7;
+const NOTICES = 5;
 
 export class Grounds {
   private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private told = false;
@@ -40,7 +42,7 @@ export class Grounds {
     holdCamps(fight, visit, this.dens, soon); this.rounds(); fight.on((e) => { if (e.type === 'kill') this.fell(e.foe); });
   }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
-  private level(of: number, hard = false): number { return Math.min(of, this.haul.level + (hard ? 1 : 0)); }
+  private level(of: number, hard = false): number { return this.ground.fixed ? of : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private band(c: Camp, level: number): DenFoe[] { return c.bands[(this.save.bands[c.id] ?? 0) % c.bands.length].map((f) => grown(f, level)); }
   private get save() { return this.visit.file.hero.get(jobsPart); }
   /** the one he has here. Where a place has any, there is always one: the next is his as soon as the last is done. Null: this place has none */
