@@ -75,7 +75,7 @@ async function boot(): Promise<void> {
     if (!bot) hints.tick(M.tick / hero.pace);
     // beaten by a blade: up again where he was, and those who are left are still there
     down = fight.fighter.down && !hero.dead ? down + M.tick : 0;
-    if (down > 1.6) { const to = way.find() ?? back.choose(); fight.fighter.revive(); hero.revive(to.at, to.facing, fight.fighter.maxHp); }
+    if (down > 1.6) { fight.fighter.revive(); back.back(fight.fighter.maxHp); }
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
   }
   function frame(dt: number, draw = true): void {
@@ -90,7 +90,7 @@ async function boot(): Promise<void> {
     for (const r of rides.rides) r.cars.forEach((c, i) => { const at = drawn(c, k); grey.move(`${r.spec.id}-${i}`, at, c.pose.rot); });
     crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw();
     const near = hooks.near(hero.eye, hero.hookReach + 9);
-    sight.update(dt, hero, cam.eye, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
+    sight.update(dt, hero, cam, aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
     grey.update(dt, hero.catches); grey.follow(feet);
     const lit = box.draw(hero.dead || fight.fighter.down ? null : hints.now, input.device, settings.keys), now = kit.now(); touch(hero.hook !== null, lit ? { ...now, lit: [...now.lit ?? [], lit] } : now);
     black.style.opacity = `${back.black}`;

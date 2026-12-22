@@ -108,12 +108,13 @@ export class Back {
     }
     return null;
   }
-  private back(): void {
-    const h = this.hero, to: { at: Vec; facing: number; lip?: Lip } = this.aboard?.() ?? this.choose(), hp = Math.max(this.left.hp, N.backHealth * h.vital.max);
+  /** up again now, near where he last stood (after a blade's blow too): with `hp`, or as much as he had */
+  back(health?: number): void {
+    const h = this.hero, to: { at: Vec; facing: number; lip?: Lip } = this.aboard?.() ?? this.choose(), hp = health ?? Math.max(this.left.hp, N.backHealth * h.vital.max);
     h.catches.mend();
     if (to.lip) { this.hung = true; h.reviveOn(to.lip, hp); }
     else h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, hp);
-    this.took = this.dead;
+    this.took = Math.max(0, this.dead);
     this.dead = -1;
     this.calm = N.backCalm;
     this.onBack?.();

@@ -171,7 +171,7 @@ class ClimbPage {
     // hook points near him; the one he would take is marked
     this.marked.length = 0; this.marked.push(...this.place.anchors.near(h.eye, h.hookReach + 9).slice(0, 12));
     if (h.hook && !this.marked.includes(h.hook)) this.marked[0] = h.hook;
-    this.sight.update(dt, h, cam.eye, this.hand(at), this.marked);
+    this.sight.update(dt, h, cam, this.aspect, this.hand(at), this.marked);
     this.grey.update(dt, h.catches); this.grey.follow(at);
     const on = this.input.device, say = (id: 'grapple' | 'jump'): string => press(id, on, settings.keys).caps[0];
     this.hud.update(dt, h, this.back.black, on === 'touch' ? null : { hook: say('grapple'), jump: say('jump') });

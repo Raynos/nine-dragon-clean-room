@@ -3,6 +3,7 @@
 //
 // For another page or another lane: `Page.open(canvas, ground, options)`, then hang your own work on `ticks` and `frames`, or
 // bring your own mover (`mover`) or body (`body`). Everything it holds is public.
+import { HisSounds } from '../audio/his-sounds';
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import type { Anchor, Vec } from '../core/hook';
@@ -38,6 +39,8 @@ export interface Options {
   mover?: (place: Place, at: Vec, facing: number, built: Built) => Climber;
   /** the camera of a long fall, and the marks on his landing, on ledges and on hook points (src/move). Left out: on, unless the page brings its own mover and so its own camera */
   helps?: boolean;
+  /** his steps, landings, hook and umbrella, and the page's audio with them. Only when asked for, until every page that had its own has moved over (S8) */
+  sounds?: boolean;
   /** another material, light and last step than the plain ones (draw.ts, Look) */
   look?: MakeLook;
   /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
@@ -59,6 +62,8 @@ export class Page {
   /** leans over on a long way down until his landing is in the picture; and the marks. Null: the page has its own */
   readonly fall: FallCam | null;
   readonly sight: Sight | null;
+  /** what he sounds like, and the page's audio (`sounds.audio`). Null: the page is silent, or has its own */
+  readonly sounds: HisSounds | null;
   readonly input: Input;
   readonly rescue: Rescue;
   readonly parts = new Parts();
@@ -97,6 +102,7 @@ export class Page {
     });
     for (const id of o.ways?.ids ?? []) this.nav.gates(id, o.ways!.gates(id));
     this.hero = (o.mover ?? ((p, at, facing) => new Climber(p, at, facing, built.catches)))(place, start.at, start.facing, built);
+    this.sounds = o.sounds ? HisSounds.open(this.hero, tier.name, o.query) : null;
     this.feet = { ...start.at }; this.was = { ...start.at };
     this.back = new Back(this.hero, () => start);
     this.rescue = new Rescue(this.hero, () => start.at);
@@ -205,9 +211,10 @@ export class Page {
     parts.time('body', () => this.body.draw(hero, feet, dt * slow, cam.heroShown));
     if (this.sight) parts.time('body', () => {
       const near = this.marked; near.length = 0; near.push(...this.place.anchors.near(hero.eye, hero.hookReach + 9).slice(0, 12)); if (hero.hook && !near.includes(hero.hook)) near[0] = hero.hook;
-      this.sight!.update(dt, hero, cam.eye, hero.zip ? this.body.hand(feet) : feet, near);
+      this.sight!.update(dt, hero, cam, innerWidth / innerHeight, hero.zip ? this.body.hand(feet) : feet, near);
     });
     parts.time('logic', () => { for (const f of this.frames) f(dt, feet); });
+    parts.time('logic', () => this.sounds?.update(dt, cam));
     parts.time('load', () => this.far.look(cam.eye));
     drawing.look(cam.eye, cam.look.yaw, cam.look.pitch, cam.roll, cam.fov, cam.near); drawing.light(feet);
     parts.time('draw', () => drawing.draw());

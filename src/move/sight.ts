@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Anchor, Vec } from '../core/hook';
 import { clamp } from '../core/rng';
 import type { Climber } from './climber';
+import { edgePlace, markAt, type View } from './edge-mark';
 import type { Landing } from './falls';
 import { Splash } from './splash';
 
@@ -29,6 +30,9 @@ export class Sight {
   private readonly rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 5).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x2b2a27, roughness: 0.8 }));
   private readonly spot: Vec = { x: 0, y: 0, z: 0 };
   private shown = 0;
+  /** the landing's mark at the picture's edge: where it is in the picture, and how much it is there and not at its place (0 to 1) */
+  private readonly low = { x: 0, y: 0, k: 0 };
+  private readonly turned = new THREE.Quaternion(); private readonly flat = new THREE.Quaternion();
   private t = 0;
 
   readonly splash: Splash;
@@ -50,18 +54,27 @@ export class Sight {
     this.group.add(this.ledge, this.rope);
   }
 
-  /** once a frame. `hand`: where the rope starts */
-  update(dt: number, h: Climber, eye: Vec, hand: Vec, anchors: readonly Anchor[]): void {
+  /** once a frame. `view`: how the lens looks; `hand`: where the rope starts */
+  update(dt: number, h: Climber, view: View, aspect: number, hand: Vec, anchors: readonly Anchor[]): void {
+    const { eye } = view;
     this.t += dt; this.splash.update(dt, h);
     const e = h.ending, want = e && h.drop > 3.5 && h.st !== 'glide' ? 1 : 0;
     this.shown = clamp(this.shown + (want ? dt * 6 : -dt * 8), 0, 1);
     if (e) { const k = this.shown < 0.2 ? 1 : 1 - Math.exp(-14 * dt); for (const a of ['x', 'y', 'z'] as const) this.spot[a] += (e.at[a] - this.spot[a]) * k; }
     const far = Math.hypot(this.spot.x - eye.x, this.spot.y - eye.y, this.spot.z - eye.z);
+    // (out of the picture, it stands upright at the lower edge, on the side where the place is; and it slides there and back)
+    const { low } = this, m = markAt(view, aspect, this.spot);
+    if (this.shown < 0.2) Object.assign(low, { x: m.x, y: m.y, k: m.edge ? 1 : 0 });
+    low.k = clamp(low.k + (m.edge ? dt : -dt) * 5, 0, 1);
+    if (low.k > 0) { const u = 1 - Math.exp(-(m.edge ? 14 : 24) * dt); low.x += (m.x - low.x) * u; low.y += (m.y - low.y) * u; }
+    const there = low.k > 0 ? edgePlace(view, aspect, { ...low, edge: true }) : null;
+    if (there) this.turned.setFromEuler(new THREE.Euler(view.look.pitch + Math.PI / 2, view.look.yaw, 0, 'YXZ')).slerp(this.flat, 1 - low.k);
     for (const k of ['clean', 'hurt', 'dead'] as const) {
       const g = this.marks[k]; g.visible = this.shown > 0.02 && !!e && e.what === k;
       // never smaller in the picture than a thumbnail, never larger than the street
       const s = Math.max(1.1, far * 0.036) * (0.6 + 0.4 * this.shown) * (k === 'dead' ? 1 + 0.07 * Math.sin(this.t * 14) : 1);
-      g.position.set(this.spot.x, this.spot.y + 0.06, this.spot.z); g.scale.setScalar(s);
+      g.position.set(this.spot.x, this.spot.y + 0.06, this.spot.z); g.scale.setScalar(s); g.quaternion.copy(this.flat);
+      if (there) { g.position.set(there.at.x, there.at.y, there.at.z); g.quaternion.copy(this.turned); g.scale.setScalar((s / (Math.max(1.1, far * 0.036) || 1)) * there.size); }
     }
     for (const [i, s] of this.hooks.entries()) {
       const a = anchors[i]; s.visible = !!a && h.st !== 'zip';
