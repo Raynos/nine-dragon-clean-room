@@ -82,6 +82,13 @@ def fit(P,l):
                 d,v,i=onway(w,free,x0+(x1-x0)*t/L,z0+(z1-z0)*t/L)
                 if d<v/2: free[i]=min(free[i],2*d-.02); free[i+1]=min(free[i+1],2*d-.02)
     return [dict(p,free=round(max(0.,v),2)) for p,v in zip(P,free)],keep
+def fitting(f):
+    """its doors, pushed in from the ends of the front where they stand out over them by little; what doesn't fit goes"""
+    l=math.dist(f['left'],f['right']); R=[]
+    for d in f['doors']:
+        e=d['wide']/2+.22
+        if l>=2*e: R.append(dict(d,at=round(min(max(d['at'],e),l-e),2)))
+    return R
 def plans(floors,shells,at,free=None,ceil=None,name='',doors=None,rest=None,mine=None):
     """[plan], {why: how many fronts were left out}. rest: a list that takes the fronts without a street; mine(floor): rows of these floors are streets even without a house"""
     G=grid(floors); R=[]; WW=[]; indoor={q['id'] for q in shells if q['kind']=='wall'}
@@ -94,7 +101,7 @@ def plans(floors,shells,at,free=None,ceil=None,name='',doors=None,rest=None,mine
     good=[i for i,t in enumerate(WW) if t]; R=[R[i] for i in good]; WW=[WW[i] for i in good]; W=[t[0] for t in WW]; of={q['id']:i for i,r in enumerate(R) for q in r}; F=stack(fronts(shells,at,None,None,5,(.4,.9,1.3,1.8)) if rest is not None else fronts(shells,at,None,None),shells); by=collections.defaultdict(list); no=collections.Counter()
     for f in F:
         (x0,z0),(x1,z1)=f['left'],f['right']; l=math.hypot(x1-x0,z1-z0); n=(-(z1-z0)/l,(x1-x0)/l) if l else (0,0); m=((x0+x1)/2,(z0+z1)/2); y=float(np.mean(f['foot'])); q=next((p for o in (.5,1.,1.6) if (p:=under(G,m[0]+n[0]*o,y,m[1]+n[1]*o))),None)      # to the front of a wall seen from the street, left to right, lies the side of +z turned with it
-        if l<1: no['shorter than 1 m']+=1; continue
+        if l<1.05: no['shorter than 1 m']+=1; continue
         if rest is not None and f['id'].rsplit('/',1)[0] in indoor and ceil and (ceil(m[0]+n[0]*.9,y,m[1]+n[1]*.9) or 9)<3.2: no['inside a house']+=1; continue
         if f['top']<max(f['foot'])+3: no['less than 3 m high']+=1; continue
         if not q: no['no floor piece before it: rock, or a floor that is only painted']+=1; rest is not None and rest.append(f); continue
@@ -181,6 +188,7 @@ def names(new,old,short):
             j=got.get(k); k+=1; f['house']=f['id']
             if j is None: f['id']=f'{short}.{n}'; n+=1; ok=False
             else: g,o=was[j]; f['id']=g['id']; votes[o['id']]+=1; ok=ok and all(near_(f[t],g[t]) for t in ('left','right','foot','top')) and near_([[d[t] for t in ('at','y','wide','high')] for d in f['doors']],[[d[t] for t in ('at','y','wide','high')] for d in g['doors']])
+            f['doors']=fitting(f)
             for i,d in enumerate(f['doors']): d['id']=f"{f['id']}.door{i}"
         best=next((i for i,_ in votes.most_common() if i not in taken),None) or next((o['id'] for m,o in olds if o['id'] not in taken and not votes and len(o['way'])==len(q['way']) and np.linalg.norm(m-mid(q))<1.5),None); o=next((t for t in old['plans'] if t['id']==best),None) if best else None; q['street']=q['id']
         if o: taken.add(best); q.update(id=o['id'],seed=o['seed']); ok=ok and len(o['fronts'])==len(q['fronts']) and near_([p['at'] for p in q['way']],[p['at'] for p in o['way']]) and near_([p['free'] for p in q['way']],[p['free'] for p in o['way']])

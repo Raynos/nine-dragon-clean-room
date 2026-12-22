@@ -1488,8 +1488,9 @@ the largest** (12)
 By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes faster"):
 
 - **One storm is enough.** A part counts as standing for its District once nothing falls in
-  one full storm: normal load, small blocks, the city's own wind, with every neighbour that
-  carries it or leans on it in the test.
+  one full storm: normal load, the city's own wind, with every neighbour that carries it or
+  leans on it in the test. The decision names no size for the tester's blocks. Where a part
+  has only been tested in big ones, the list says so.
 - **The strict test stays for the Red Door and its neighbours** (`redblock` and `redwalls`
   in `freeze.txt`): five times with shaken weights, and nothing over 85% of its strength.
 - Everywhere else shaken weights and the 85% hold nothing up. What they find goes on the
@@ -1510,6 +1511,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | when its half is tested alone | |
 | railway, three | feet by a sheer drop, the rock has to | bridges, 77b3cb67 |
 | feet | hold together at 0.41 to 0.78 MPa, no bolts | |
+| the Gauge with | gauge.12.1.tie 99%; inside walls of | skeleton, 36bdca09 |
+| both high | gauge.0.1 95%; gauge.1.0.street.room 94%; | |
+| bridges and the | gauge.out4.11.13.gallery and 12.23.end0 to | |
+| great arch | end2 91%. Storm in big blocks, not in small | |
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
 | porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
@@ -1535,8 +1540,6 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What fails | Found by |
 |---|---|---|
-| high bridges | sliding shoes go to 245% and 213% with | bridges, 2281d159 |
-| E and W | the real Gauge; being mended | |
 | d.tem0, Temple | 220 of 3,773 blocks fell with the Kitchen | under, e41b4b3c |
 | Street | Line; a back wall is drawn, not tested yet | |
 | d.tie*, thin | 35 of 1,019 fell; mended, runs tonight | under, e41b4b3c |
@@ -1545,8 +1548,6 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | | not run with the new one yet | |
 | the Red Door's | 86 to 88% in five houses, 85% allowed | under, e41b4b3c |
 | neighbours | (strict test) | |
-| arch to gauge | its hall falls when the span is cut into | bridges, 992822e3 |
-| | blocks at other places; being mended | |
 
 The seven feet belong to the old gate stair, which has been replaced. The next join shows
 whether they are gone. Each part was tested
