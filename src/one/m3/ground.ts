@@ -48,7 +48,7 @@ export const GROUND: Ground = {
   // (between the red door and the guardian east of it: the west of the shelf and the rest of the east belong to the side stories)
   ways: [{ id: 'to-night-market', from: { x: 1.9, y: 0.05, z: 0.6 }, name: 'Night Market', to: 'night-market', spot: 'west' }],
   trouble: { spots: [8.6, 23, 29.4], ends: [5, 42], floor: groundAt, half: 4.4, man: ROLES.right, thief: ROLES.left },
-  missions: at(0, 0.6), spots: { 'red-door': { at: at(0, 1.9), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
+  missions: at(0, 0.6), spots: { /* (out on the landing: beside the door a stone guardian fills the lens) */ 'red-door': { at: at(0, 2.7), facing: 0 }, /** below the stair, between the rares' ground and the patrol's */ foot: { at: at(-1.4, 31.8), facing: PI } },
   jobs: [
     { id: 'stair-street.toll', name: 'No more toll', text: 'Beat the gang on the landing', of: 4, counts: of(LANDING), at: at(0, 17) },
     { id: 'stair-street.sergeant', name: 'Break the patrol', text: 'Beat whoever leads the patrol', of: 1, counts: (f) => f.den === PATROL && f.rank === 'elite', at: at(0, 36.4) },
@@ -76,7 +76,7 @@ const FINDS: Finds = {
 };
 /** the street as the mission left it, and the bodies for its camps */
 export const free: Free = {
-  place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: { ...GROUND, finds: FINDS }, spot: (name) => GROUND.spots![name] ?? null,
+  place: 'roofs', mark: { at: at(0, 2.7), facing: 0 }, ground: { ...GROUND, finds: FINDS }, spot: (name) => GROUND.spots![name] ?? null,
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); wardrobe(game, -3.1, middle.y, 13.9, STAIR.wardrobe.yaw, true); Folk.of(game).only(); await street(game);
     await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 });
