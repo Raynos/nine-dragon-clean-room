@@ -48,11 +48,18 @@ for k,words in say.items():
         if not b: continue
         more=lambda q:(f", {q['volume']:.0f}% of the drawn volume" if q.get('volume') else '')+(f", {q['why'][0][0]}" if k in('material','weight') and q['why'][0][0] else '')
         L[o][OTHER].append(f"{words}: {sum(q['n'] for q in b)} pieces, {sum(q['blocks'] for q in b)} blocks in the test. Most in "+', '.join(f"`{q['building']}` ({q['n']}{more(q)})" for q in b[:5])+(f', and {len(b)-5} more' if len(b)>5 else ''))
+FEET='Feet drawn into other feet or buildings'
+F=json.load(open(D+'/feet.json')); assert F['version']==V['id'],'feet.py is of another join'; g=collections.defaultdict(list); rest=collections.Counter(); [g[tuple(q['owners']),q['sort'],fam(q['a']),fam(q['b'])].append(q) for q in F['pairs'] if q['tell']]
+for (o,s,a,b),r in sorted(g.items(),key=lambda t:(len(set(t[0][0]))<2,-max(q['deep']*q['plan'] for q in t[1]))):
+    q=max(r,key=lambda q:q['deep'])
+    if len(set(o))==1 and sum(1 for s_ in L[o[0]][FEET] if not s_.startswith('With'))>=15: rest[o[0]]+=len(r); continue
+    for w in sorted(set(o)): L[w][FEET].append(('With another owner: ' if len(set(o))>1 else '')+f"{q['a']} in {q['b']}"+(f', and {len(r)-1} like it' if len(r)>1 else '')+f": {q['deep']} m deep over {q['plan']} m2, carrying {q['mn'][0]:.1f} and {q['mn'][1]:.1f} MN, at {at(q['at'])}")
+for o,k in rest.items(): L[o][FEET].append(f'{k} more pairs inside this lane; feet.py names them')
 n=sum(S['total'].values()); dr,ho=S['total'].get('as drawn',0),S['total'].get('hollow box',0); none=sum(len(l) for k in 'AB' for l in U[k].values()); walked=sum(q['how']=='reached' for q in K['floors'])
 four=['Four numbers of this join:','',f"- pairs of buildings inside each other: **{len(C['inside'])}**",f"- pieces that no test sees: **{none}** of {n}",f"- floors reached on foot: **{walked}** of {len(K['floors'])}",f"- pieces tested as they are drawn: **{dr/n*100:.0f}%** ({dr} of {n}). Another {ho/n*100:.0f}% are houses: one box in the drawing, one hollow box in the test",'']
 print('\n'.join(four))
 out=[f"Joined {V['joined'][11:16]}, city `{V['id']}`: "+', '.join(f"{n} {k}" for k,n in V['pieces'].items())+' pieces.','',*four]
-MUST=('In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
+MUST=('Feet drawn into','In no collapse run','Left out by the export','Tested without what it stands on','Floors that are only drawn')
 for o in ('skeleton','band','under','upper'):
     out+=[f'### {WHO[o]}','']
     for t in sorted(L[o],key=lambda t:not t.startswith(MUST)): out+=[f"**{'MUST. ' if t.startswith(MUST) else ''}{t}** ({len(L[o][t])})",'']+[f'- [ ] {s}' for s in L[o][t]]+['']

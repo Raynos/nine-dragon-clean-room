@@ -10,9 +10,11 @@ about shapes, and about which pieces a test has seen.
 JOIN_DIR=<a folder in your scratch space> tools/join/join.sh
 ```
 
-It takes two to three minutes. If a file is broken because somebody is in the middle of an
-edit, the last good city stays. `versions.json` says which version of every file went in,
-and which tester. Then, with the same `JOIN_DIR`:
+It takes three to seven minutes. It joins what is **committed**, never the shared folder, so
+nobody's half-made edit gets in and every city has a commit's name. (`join.sh live` takes
+the working files, for a look only.) If something doesn't build, the last good city stays.
+`versions.json` says which version of every file went in, and which tester. At its end the
+join runs the air check (`tools/air.mjs --plan`). Then, with the same `JOIN_DIR`:
 
 | Script        | What it says                                               |
 |---------------|------------------------------------------------------------|
@@ -25,6 +27,8 @@ and which tester. Then, with the same `JOIN_DIR`:
 | `parts.py`    | cuts the city into tests without cutting a structure       |
 | `page.py`     | writes the lists below, after the five above               |
 | `feet.py`     | feet that are drawn into other feet                        |
+| `seams.py`    | where two buildings meet: do they share room, lie on each  |
+|               | other, or only touch? Reads a table of first causes too    |
 | `sunk.py`     | pieces so deep in rock that nothing holds them from below  |
 | `hand.py`     | pressure in the rock, wind that lifts light pieces         |
 | `test.py`     | one collapse test of the joined city                       |
@@ -39,6 +43,10 @@ and which tester. Then, with the same `JOIN_DIR`:
 - Being on a run list is not a pass. It only means that a test looks at the piece.
 - Mended things disappear at the next join. Strike them off when you have saved the file.
 - What you leave on purpose goes under "Left on purpose", with the reason.
+- **Where two buildings share room, the one that carries less gives way and keeps 0.2 m
+  clear.** A joint can't mend that: of 46 seams that broke in city `e5c6107c`, 43 shared
+  room. Only when just the joint is wrong does the join mend it, and it says so each time.
+- Two feet in one place become one common foot, drawn once.
 - Positions are x, y, z in metres, with the start at 0.
 
 ## One export, one runner, one answer
@@ -60,19 +68,18 @@ runner of its own:
 
 | Where                 | What it adds                                  | Owner    |
 |-----------------------|-----------------------------------------------|----------|
-| `upper/mytest.py`     | rock bolts, and the rock round the beach      | upper    |
-|                       | hall, until they are in the pieces' own data. |          |
-|                       | `SOLID=1` puts rock under the bridge deck: no |          |
-|                       | verdict on the bridge                         |          |
-| `upper/careful.py`    | smaller blocks for struts and rafts; splits   | upper    |
-|                       | groups whose parts do not touch; weight on    |          |
-|                       | stair stringers                               |          |
+| `upper/mytest.py`     | its own bolts, rock and wind. Out of use:     | upper    |
+|                       | `careful.py` replaces it and adds nothing     |          |
 | `under/fast.py`       | its own way to cut blocks small               | under    |
 | `city/why.py`,        | the old wind, or gaps not cleaned up. For     | skeleton |
 | `city/trial.py`       | finding causes only                           |          |
 
-- Until the upper city's bolts are in its data, `test.py` marks its bolted structures as
-  **not comparable**.
+- The upper city's bolts are in its data since `f290db44`, and give the same result in both
+  runners.
+- **Wind:** until `c1e6a32e` all houses of a half counted as one building, so in a run with
+  several of them most got too little wind and some too much. Zeros of the under city, the
+  upper city, the wall stairs, the roads and the railway legs from such runs don't count
+  until run again.
 - The great bridges and the New Tower's bones have no runner of their own. The new stairs
   are not saved yet, so they were not looked at.
 
@@ -86,10 +93,10 @@ runner of its own:
 
 Rule: he can **walk**, by stairs, ramps and streets alone, from the lowest street to the
 highest roof, and out by all four ways. `walk.py` checks it, with steps up to 0.55 m and
-1.9 m of air, over everything that is drawn. In city `e5c6107c`:
+1.9 m of air, over everything that is drawn. In city `7a6db39c`:
 
 - From the start square he reaches all 124 lengths of the street at 0 m, and nothing above
-  +20 or below -23. 285 of 5,303 walkable floors are reached.
+  +20 or below -23. 285 of 5,299 walkable floors are reached.
 - **North and south:** he can walk to the edge of the model, over the dam and along the
   ridge.
 - **West and east: neither tunnel can be entered.** The doors are at z -47 and z -55. The
@@ -127,14 +134,14 @@ were **not found**. The last column is a proposal:
 
 <!-- lists: written by tools/join/page.py -->
 
-Joined 05:26, city `e5c6107c`: 14054 skeleton, 64 band, 13666 under, 5469 upper pieces.
+Joined 05:58, city `7a6db39c`: 14086 skeleton, 64 band, 13634 under, 5469 upper pieces.
 
 Four numbers of this join:
 
-- pairs of buildings inside each other: **27**
-- pieces that no test sees: **68** of 33253
-- floors reached on foot: **285** of 5303
-- pieces tested as they are drawn: **55%** (18404 of 33253). Another 21% are houses: one
+- pairs of buildings inside each other: **41**
+- pieces that no test sees: **67** of 33253
+- floors reached on foot: **285** of 5299
+- pieces tested as they are drawn: **55%** (18436 of 33253). Another 21% are houses: one
   box in the drawing, one hollow box in the test
 
 ### Skeleton
@@ -155,6 +162,186 @@ the walkable list** (5)
 - [ ] `well.rim.0`: 24, the first at (-94, -62, 126)
 - [ ] `drum.rim.0`: 32, the first at (163, -5, 144)
 
+**MUST. Feet drawn into other feet or buildings** (89)
+
+- [ ] With another owner: line.E2.foot-1 in d.nextlow.raft: 2.6 m deep over 44.4 m2,
+  carrying 62.2 and 143.4 MN, at (150, -60, 9)
+- [ ] With another owner: line.W1.foot-1 in d.gate.foot1: 2.0 m deep over 33.7 m2,
+  carrying 189.2 and 14.4 MN, at (-94, -188, 8)
+- [ ] With another owner: line.E2.foot-1 in d.nextlow.homes: 1.4 m deep over 42.4 m2,
+  carrying 62.2 and 59.2 MN, at (150, -57, 9)
+- [ ] With another owner: line.W1.foot-1 in d.gate.jamb1: 2.0 m deep over 15.0 m2,
+  carrying 189.2 and 11.7 MN, at (-94, -186, 8)
+- [ ] With another owner: d.hearth.f3 in line.W1.leg-1.0: 3.06 m deep over 7.2 m2,
+  carrying 6.5 and 181.3 MN, at (-96, -184, 6)
+- [ ] With another owner: line.W1.foot-1 in d.hearth.f3: 2.0 m deep over 7.8 m2,
+  carrying 189.2 and 6.5 MN, at (-96, -186, 6)
+- [ ] With another owner: arch.post0.-1 in u.gold23: 0.75 m deep over 8.8 m2, carrying
+  13.7 and 1.6 MN, at (-173, 74, -70)
+- [ ] With another owner: zero.Erow.0.raft in dam.endE.5.1: 1.73 m deep over 3.8 m2,
+  carrying 10.3 and 25.5 MN, at (95, -3, -208)
+- [ ] With another owner: d.duck0 in drum.floor, and 11 like it: 0.2 m deep over 21.6
+  m2, carrying 0.9 and 27.4 MN, at (126, -186, 144)
+- [ ] With another owner: u.lastlawn.leg2.0 in rise.Ebowl4.0.top, and 2 like it: 0.8 m
+  deep over 3.5 m2, carrying 5.2 and 2.2 MN, at (221, 144, -39)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.4.prop: 0.5 m deep over 4.9 m2,
+  carrying 67.9 and 0.1 MN, at (-145, -71, 8)
+- [ ] With another owner: rise.Egorge4.0.0.street in u.rink: 0.3 m deep over 7.5 m2,
+  carrying 13.4 and 8.3 MN, at (153, 80, -104)
+- [ ] With another owner: d.slot3.3.0.pega in rise.Ebowl2.1.2.homes, and 1 like it: 0.7
+  m deep over 2.9 m2, carrying 0.2 and 6.0 MN, at (131, -16, -46)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.boxb0, and 2 like it: 1.08 m deep
+  over 1.7 m2, carrying 54.8 and 0.1 MN, at (126, -15, -53)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.top, and 1 like it: 0.8 m deep
+  over 2.0 m2, carrying 67.9 and 3.1 MN, at (-142, -71, 11)
+- [ ] With another owner: d.sump.1 in drum.floor, and 3 like it: 0.2 m deep over 6.8 m2,
+  carrying 4.5 and 27.4 MN, at (128, -186, 148)
+- [ ] With another owner: zero.W40 in d.kit0.4.6.prop1, and 1 like it: 0.5 m deep over
+  2.7 m2, carrying 2.5 and 0.0 MN, at (-196, -1, 62)
+- [ ] With another owner: zero.W39 in d.kit0.4.6.prop, and 9 like it: 0.5 m deep over
+  2.6 m2, carrying 2.4 and 0.0 MN, at (-194, -1, 54)
+- [ ] With another owner: u.rink in rise.Egorge4.0.0.pier: 0.5 m deep over 2.3 m2,
+  carrying 8.3 and 12.7 MN, at (152, 80, -102)
+- [ ] With another owner: line.W1.foot1 in d.hearth.b2, and 1 like it: 0.94 m deep over
+  1.1 m2, carrying 189.2 and 7.9 MN, at (-98, -186, -8)
+- [ ] With another owner: rise.Egorge4.1.0.wall1 in u.richA.raft: 0.6 m deep over 1.7
+  m2, carrying 5.7 and 808.3 MN, at (156, 80, -120)
+- [ ] With another owner: d.coffin.15.8.pega in high.W.leg-1.0: 0.7 m deep over 1.3 m2,
+  carrying 0.4 and 51.6 MN, at (-95, -8, -147)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.7.pegb: 0.48 m deep over 1.8 m2,
+  carrying 56.7 and 0.3 MN, at (-95, -11, -148)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.5.pegb, and 1 like it: 0.48 m deep
+  over 1.8 m2, carrying 56.7 and 0.4 MN, at (-95, -11, -160)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.6.pega: 0.48 m deep over 1.8 m2,
+  carrying 56.7 and 0.2 MN, at (-95, -11, -159)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.3.homesa: 0.89 m deep over 0.9
+  m2, carrying 67.9 and 0.7 MN, at (-142, -73, 10)
+- [ ] With another owner: u.kite row24 in rise.Egorge4.1.top, and 3 like it: 0.38 m deep
+  over 2.1 m2, carrying 1.3 and 2.4 MN, at (170, 144, -112)
+- [ ] With another owner: zero.W33 in d.line1.raft1, and 1 like it: 0.7 m deep over 1.1
+  m2, carrying 1.8 and 38.7 MN, at (-172, -1, 6)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.homes, and 1 like it: 0.7
+  m deep over 1.1 m2, carrying 0.2 and 6.0 MN, at (130, -16, -48)
+- [ ] With another owner: cable top.-4.4 in u.kite row11, and 1 like it: 0.75 m deep
+  over 1.0 m2, carrying 2.0 and 0.6 MN, at (222, 144, -76)
+- [ ] With another owner: zero.W35 in d.line2.raft1: 0.8 m deep over 0.9 m2, carrying
+  2.3 and 35.8 MN, at (-187, -1, 14)
+- [ ] With another owner: d.slot3.3.0.pega.prop in rise.Ebowl2.1.2.homes, and 2 like it:
+  1.41 m deep over 0.5 m2, carrying 0.0 and 6.0 MN, at (130, -19, -46)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.pegb, and 1 like it: 0.7 m deep
+  over 1.0 m2, carrying 54.8 and 0.2 MN, at (126, -16, -53)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.road, and 1 like it: 0.28 m deep
+  over 2.0 m2, carrying 54.8 and 0.3 MN, at (126, -16, -52)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.7.pegb.prop, and 1 like it: 1.35
+  m deep over 0.4 m2, carrying 56.7 and 0.0 MN, at (-95, -14, -148)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.5.pegb.prop, and 1 like it: 1.35 m
+  deep over 0.4 m2, carrying 56.7 and 0.0 MN, at (-95, -14, -160)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.6.pega.prop: 1.35 m deep over 0.4
+  m2, carrying 56.7 and 0.0 MN, at (-95, -14, -159)
+- [ ] With another owner: line.W1.foot1 in d.hearth.f2: 0.75 m deep over 0.7 m2,
+  carrying 189.2 and 7.9 MN, at (-93, -186, -6)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.8.pega.prop: 1.23 m deep over 0.4
+  m2, carrying 56.7 and 0.0 MN, at (-95, -12, -147)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.wall1, and 1 like it: 0.7
+  m deep over 0.6 m2, carrying 0.2 and 3.7 MN, at (129, -16, -48)
+- [ ] With another owner: d.slot3.1.0.pega.prop in rise.Ebowl2.1.1.floor, and 1 like it:
+  0.8 m deep over 0.5 m2, carrying 0.0 and 19.0 MN, at (130, -40, -46)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.pegb.prop, and 1 like it: 0.86 m
+  deep over 0.4 m2, carrying 54.8 and 0.0 MN, at (127, -20, -53)
+- [ ] With another owner: arch.post0.1 in u.carphall.0.eave: 0.67 m deep over 0.5 m2,
+  carrying 30.3 and 113.1 MN, at (-183, 83, -47)
+- [ ] With another owner: rise.Egorge5.1.0.street in u.gardenA.raft: 0.66 m deep over
+  0.5 m2, carrying 30.2 and 251.5 MN, at (229, 144, -121)
+- [ ] With another owner: zero.W29 in d.line0.raft-1, and 1 like it: 0.62 m deep over
+  0.5 m2, carrying 1.4 and 31.2 MN, at (-161, -1, -16)
+- [ ] With another owner: u.gardenA.raft in rise.Egorge5.1.0.pier2: 0.2 m deep over 1.5
+  m2, carrying 251.5 and 1.0 MN, at (229, 145, -123)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.wall1, and 1 like it:
+  0.72 m deep over 0.4 m2, carrying 0.0 and 3.7 MN, at (128, -19, -48)
+- [ ] With another owner: rise.Wgorge0.0.0.street in d.shut.Wgorge00.foota, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 61.2 and 0.4 MN, at (-70, -187, -191)
+- [ ] With another owner: rise.Wgorge0.0.0.street in d.shut.Wgorge00.footb, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 61.2 and 0.4 MN, at (-70, -187, -188)
+- [ ] With another owner: rise.Wbowl0.0.0.street in d.shut.Wbowl00.foota, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 10.5 and 0.4 MN, at (-82, -187, -34)
+- [ ] With another owner: rise.Wbowl0.0.0.street in d.shut.Wbowl00.footb, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 10.5 and 0.4 MN, at (-82, -187, -31)
+- [ ] With another owner: rise.Egorge0.0.0.street in d.shut.Egorge00.foota, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 57.8 and 0.4 MN, at (57, -187, -98)
+- [ ] With another owner: rise.Egorge0.0.0.street in d.shut.Egorge00.footb, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 57.8 and 0.4 MN, at (57, -187, -101)
+- [ ] With another owner: rise.Ebowl0.0.0.street in d.shut.Ebowl00.foota, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 12.4 and 0.4 MN, at (125, -187, 44)
+- [ ] With another owner: rise.Ebowl0.0.0.street in d.shut.Ebowl00.footb, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 12.4 and 0.4 MN, at (123, -187, 41)
+- [ ] With another owner: d.coffin.15.6.pega in high.W.leg1.0: 0.22 m deep over 1.2 m2,
+  carrying 0.2 and 51.6 MN, at (-95, -10, -159)
+- [ ] With another owner: d.slot3.3.1.pega in rise.Ebowl2.1.2.wall1, and 2 like it: 0.64
+  m deep over 0.4 m2, carrying 0.2 and 3.7 MN, at (128, -16, -49)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.floor, and 1 like it:
+  0.56 m deep over 0.4 m2, carrying 0.0 and 10.8 MN, at (130, -20, -48)
+- [ ] With another owner: rise.Ebowl2.1.0.wall1 in d.slot3.1.0.pegb.prop: 0.7 m deep
+  over 0.3 m2, carrying 6.0 and 0.0 MN, at (128, -41, -48)
+- [ ] With another owner: rise.Egorge4.1.0.floor in u.richA.raft: 0.39 m deep over 0.4
+  m2, carrying 13.7 and 808.3 MN, at (157, 79, -119)
+- [ ] With another owner: zero.W33 in d.line0.pod1, and 1 like it: 0.1 m deep over 1.5
+  m2, carrying 1.8 and 159.4 MN, at (-169, -1, 6)
+- [ ] With another owner: line.W3.foot1 in d.line1.foot-1: 0.48 m deep over 0.3 m2,
+  carrying 28.2 and 24.3 MN, at (-176, -2, -11)
+- [ ] With another owner: u.lastlawn.leg3.0 in rise.Ebowl4.1.3.wall1: 0.48 m deep over
+  0.3 m2, carrying 5.2 and 3.2 MN, at (221, 131, -46)
+- [ ] With another owner: zero.W33 in d.line1.half1, and 2 like it: 0.1 m deep over 1.4
+  m2, carrying 1.8 and 36.9 MN, at (-172, 0, 6)
+- [ ] With another owner: d.slot3.3.0.pega in rise.Ebowl2.1.2.lining, and 1 like it: 0.7
+  m deep over 0.2 m2, carrying 0.2 and 1.4 MN, at (132, -16, -48)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.lining, and 1 like it: 0.7
+  m deep over 0.2 m2, carrying 0.2 and 1.4 MN, at (131, -16, -49)
+- [ ] With another owner: u.fan row7 in rise.Wgorge4.1.top, and 3 like it: 0.14 m deep
+  over 0.7 m2, carrying 1.3 and 2.6 MN, at (-180, 149, -179)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.homes: 0.42 m deep
+  over 0.2 m2, carrying 0.0 and 6.0 MN, at (130, -19, -48)
+- [ ] With another owner: u.ledgeN9 in rise.Wbowl3.0.3.floor: 0.36 m deep over 0.2 m2,
+  carrying 0.2 and 7.6 MN, at (-170, 56, -57)
+- [ ] With another owner: rise.Egorge4.1.0.wall1 in u.richA.s0: 0.3 m deep over 0.2 m2,
+  carrying 5.7 and 726.7 MN, at (156, 90, -120)
+- [ ] With another owner: u.engine row7 in rise.Wgorge5.1.top, and 3 like it: 0.12 m
+  deep over 0.3 m2, carrying 0.9 and 2.2 MN, at (-222, 199, -177)
+- [ ] With another owner: d.coffin.15.8.pega.prop in high.W.leg-1.0: 0.15 m deep over
+  0.2 m2, carrying 0.0 and 51.6 MN, at (-95, -10, -147)
+- [ ] With another owner: line.E2.foot-1 in d.redm0.0.7.prop: 0.25 m deep over 0.1 m2,
+  carrying 62.2 and 0.1 MN, at (144, -59, 7)
+- [ ] line.W3.foot-1 in zero.W34, and 1 like it: 0.9 m deep over 38.8 m2, carrying 28.2
+  and 2.3 MN, at (-179, -1, 8)
+- [ ] land.road SE.0 in prow.0.6.6, and 3 like it: 3.26 m deep over 6.4 m2, carrying
+  222.8 and 33.9 MN, at (34, -186, 141)
+- [ ] zero.W0 in dam.endW.5.0, and 3 like it: 0.8 m deep over 26.0 m2, carrying 1.9 and
+  25.5 MN, at (-102, -1, -210)
+- [ ] zero.E61 in dam.endE.5.0, and 3 like it: 0.8 m deep over 24.7 m2, carrying 1.9 and
+  25.5 MN, at (89, -1, -209)
+- [ ] zero.E61 in dam.2.5: 0.8 m deep over 24.3 m2, carrying 1.9 and 76.7 MN, at (86,
+  -1, -211)
+- [ ] zero.W0 in dam.23.5: 0.8 m deep over 19.6 m2, carrying 1.9 and 76.7 MN, at (-99,
+  -1, -211)
+- [ ] arch.post0.1 in rise.Wbowl3.1.3.homes, and 3 like it: 2.22 m deep over 5.3 m2,
+  carrying 30.3 and 3.8 MN, at (-172, 56, -53)
+- [ ] zero.W22 in zero.W23, and 61 like it: 0.9 m deep over 11.5 m2, carrying 1.9 and
+  1.2 MN, at (-146, -1, -41)
+- [ ] zero.E46 in zero.E47, and 60 like it: 0.9 m deep over 10.2 m2, carrying 2.2 and
+  2.0 MN, at (92, -1, -94)
+- [ ] arch.post2.-1 in zero.W18, and 1 like it: 0.9 m deep over 8.9 m2, carrying 44.5
+  and 2.1 MN, at (-125, -1, -70)
+- [ ] arch.post13.-1 in zero.E41, and 1 like it: 0.9 m deep over 8.6 m2, carrying 45.9
+  and 2.2 MN, at (128, -1, -68)
+- [ ] arch.post0.1 in rise.Wbowl3.0.1.floor, and 5 like it: 0.8 m deep over 9.0 m2,
+  carrying 30.3 and 17.0 MN, at (-171, 18, -53)
+- [ ] arch.post0.1 in rise.Wbowl3.0.top, and 1 like it: 0.8 m deep over 9.0 m2, carrying
+  30.3 and 3.1 MN, at (-171, 74, -53)
+- [ ] arch.post0.1 in rise.Wbowl3.0.0.floor, and 1 like it: 0.8 m deep over 8.9 m2,
+  carrying 30.3 and 12.6 MN, at (-171, -1, -53)
+- [ ] land.road SE.0 in prow.1.bz6.5, and 2 like it: 1.8 m deep over 3.3 m2, carrying
+  222.8 and 0.8 MN, at (34, -153, 139)
+- [ ] 56 more pairs inside this lane; feet.py names them
+
 **Pieces inside each other** (15)
 
 - [ ] `d.hearth` and `line.W1` at (-96, -175, 5): 817 m3, 4.0 m deep
@@ -166,16 +353,21 @@ the walkable list** (5)
 - [ ] `d.coffin.15.8` and `high.W` at (-94, -6, -147): 10 m3, 0.7 m deep
 - [ ] `rise.Ebowl4` and `u.lastlawn` at (223, 138, -45): 8 m3, 0.8 m deep
 - [ ] `arch` and `u.gold23` at (-172, 75, -68): 7 m3, 0.8 m deep
+- [ ] `d.court` and `line.W2` at (-144, -70, 8): 6 m3, 0.9 m deep
 - [ ] `rise.Egorge5` and `u.footbridge.a` at (233, 170, -101): 6 m3, 2.2 m deep
-- [ ] `d.court` and `line.W2` at (-143, -72, 10): 5 m3, 0.9 m deep
-- [ ] `arch` and `d.slot3.3.1` at (126, -14, -52): 5 m3, 1.1 m deep
+- [ ] `arch` and `d.slot3.3.1` at (126, -14, -52): 6 m3, 1.1 m deep
 - [ ] `rise.Egorge4` and `u.rink` at (158, 80, -103): 3 m3, 0.5 m deep
 - [ ] `arch` and `d.slot3.1.1` at (126, -32, -52): 3 m3, 0.7 m deep
-- [ ] Less than 3 m3 each, 12 pairs: `rise.Wbowl4` with `u.carphall`, `d.slot3.1.0` with
-  `rise.Ebowl2`, `rise.Egorge4` with `u.kite row23`, `rise.Egorge4` with `u.kite row24`,
-  `rise.Egorge4` with `u.richA`, `d.coffin.15.7` with `high.W`, `d.coffin.15.5` with
-  `high.W`, `d.coffin.15.6` with `high.W`, `cable top` with `u.kite row12`, `d.line1`
-  with `zero.W33`, `d.line2` with `zero.W35`, `cable top` with `u.kite row11`
+- [ ] Less than 3 m3 each, 26 pairs: `rise.Wbowl4` with `u.carphall`, `d.slot3.1.0` with
+  `rise.Ebowl2`, `d.kit0` with `zero.W37`, `d.wellstair4` with `lantern`, `d.wellstair0`
+  with `lantern`, `d.wellstair1` with `lantern`, `d.wellstair2` with `lantern`,
+  `d.wellstair3` with `lantern`, `rise.Egorge4` with `u.kite row23`, `rise.Egorge4` with
+  `u.kite row24`, `d.kit0` with `zero.W39`, `d.kit0` with `zero.W40`, `d.kit1` with
+  `zero.W40`, `d.kit0` with `zero.W38`, `d.kit1` with `zero.W41`, `rise.Egorge4` with
+  `u.richA`, `d.wellstair5` with `lantern`, `d.coffin.15.7` with `high.W`,
+  `d.coffin.15.5` with `high.W`, `d.coffin.15.6` with `high.W`, `d.kit1` with
+  `zero.W42`, `cable top` with `u.kite row12`, `d.line1` with `zero.W33`, `d.line2` with
+  `zero.W35`, `cable top` with `u.kite row11`, `d.kit0` with `zero.W36`
 
 **Not reached on foot from the start square** (14)
 
@@ -230,20 +422,19 @@ the walkable list** (5)
 
 ### The band at 0 m (skeleton)
 
+**MUST. Feet drawn into other feet or buildings** (2)
+
+- [ ] With another owner: zero.Erow.0.raft in dam.endE.5.1: 1.73 m deep over 3.8 m2,
+  carrying 10.3 and 25.5 MN, at (95, -3, -208)
+- [ ] With another owner: station.base1 in u.E3b0l0: 0.06 m deep over 0.0 m2, carrying
+  30.8 and 40.9 MN, at (197, 0, 20)
+
 **Pieces inside each other** (1)
 
 - [ ] `dam.end` and `zero.Erow.0` at (95, -2, -210): 11 m3, 1.7 m deep
 
-**No touching way to the rock** (4)
+**In space the skeleton keeps** (1)
 
-- [ ] `ferry house.0` at (0, 3, -228), said to stand on `dam.12.5`
-- [ ] `ferry house.0.eave` at (0, 6, -228), said to stand on `ferry house.0`
-- [ ] `ferry house.1` at (0, 9, -228), said to stand on `ferry house.0.eave`
-- [ ] `ferry house.1.eave` at (0, 12, -228), said to stand on `ferry house.1`
-
-**In space the skeleton keeps** (2)
-
-- [ ] `ferry house.0` at (0, 3, -228): 4.4 m into dam crest street
 - [ ] `square.e5` at (26, 9, 139): 2.9 m into landing road SE
 
 **Tested in another shape, weight or strength than drawn** (2)
@@ -259,6 +450,156 @@ the walkable list** (5)
 
 - [ ] `d.legs`: 12 pieces, such as `d.legs.haunch1`
 
+**MUST. Feet drawn into other feet or buildings** (74)
+
+- [ ] With another owner: line.E2.foot-1 in d.nextlow.raft: 2.6 m deep over 44.4 m2,
+  carrying 62.2 and 143.4 MN, at (150, -60, 9)
+- [ ] With another owner: line.W1.foot-1 in d.gate.foot1: 2.0 m deep over 33.7 m2,
+  carrying 189.2 and 14.4 MN, at (-94, -188, 8)
+- [ ] With another owner: line.E2.foot-1 in d.nextlow.homes: 1.4 m deep over 42.4 m2,
+  carrying 62.2 and 59.2 MN, at (150, -57, 9)
+- [ ] With another owner: line.W1.foot-1 in d.gate.jamb1: 2.0 m deep over 15.0 m2,
+  carrying 189.2 and 11.7 MN, at (-94, -186, 8)
+- [ ] With another owner: d.hearth.f3 in line.W1.leg-1.0: 3.06 m deep over 7.2 m2,
+  carrying 6.5 and 181.3 MN, at (-96, -184, 6)
+- [ ] With another owner: line.W1.foot-1 in d.hearth.f3: 2.0 m deep over 7.8 m2,
+  carrying 189.2 and 6.5 MN, at (-96, -186, 6)
+- [ ] With another owner: d.duck0 in drum.floor, and 11 like it: 0.2 m deep over 21.6
+  m2, carrying 0.9 and 27.4 MN, at (126, -186, 144)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.4.prop: 0.5 m deep over 4.9 m2,
+  carrying 67.9 and 0.1 MN, at (-145, -71, 8)
+- [ ] With another owner: d.slot3.3.0.pega in rise.Ebowl2.1.2.homes, and 1 like it: 0.7
+  m deep over 2.9 m2, carrying 0.2 and 6.0 MN, at (131, -16, -46)
+- [ ] With another owner: d.line2.raft-1 in u.carp.4.0.floor: 0.8 m deep over 2.5 m2,
+  carrying 35.8 and 52.7 MN, at (-191, -1, -17)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.boxb0, and 2 like it: 1.08 m deep
+  over 1.7 m2, carrying 54.8 and 0.1 MN, at (126, -15, -53)
+- [ ] With another owner: d.line2.raft-1 in u.carp.4.0.street: 0.8 m deep over 2.1 m2,
+  carrying 35.8 and 52.4 MN, at (-188, -1, -16)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.top, and 1 like it: 0.8 m deep
+  over 2.0 m2, carrying 67.9 and 3.1 MN, at (-142, -71, 11)
+- [ ] With another owner: d.sump.1 in drum.floor, and 3 like it: 0.2 m deep over 6.8 m2,
+  carrying 4.5 and 27.4 MN, at (128, -186, 148)
+- [ ] With another owner: zero.W40 in d.kit0.4.6.prop1, and 1 like it: 0.5 m deep over
+  2.7 m2, carrying 2.5 and 0.0 MN, at (-196, -1, 62)
+- [ ] With another owner: zero.W39 in d.kit0.4.6.prop, and 9 like it: 0.5 m deep over
+  2.6 m2, carrying 2.4 and 0.0 MN, at (-194, -1, 54)
+- [ ] With another owner: line.W1.foot1 in d.hearth.b2, and 1 like it: 0.94 m deep over
+  1.1 m2, carrying 189.2 and 7.9 MN, at (-98, -186, -8)
+- [ ] With another owner: d.coffin.15.8.pega in high.W.leg-1.0: 0.7 m deep over 1.3 m2,
+  carrying 0.4 and 51.6 MN, at (-95, -8, -147)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.7.pegb: 0.48 m deep over 1.8 m2,
+  carrying 56.7 and 0.3 MN, at (-95, -11, -148)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.5.pegb, and 1 like it: 0.48 m deep
+  over 1.8 m2, carrying 56.7 and 0.4 MN, at (-95, -11, -160)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.6.pega: 0.48 m deep over 1.8 m2,
+  carrying 56.7 and 0.2 MN, at (-95, -11, -159)
+- [ ] With another owner: line.W2.foot-1 in d.courtup0.2.3.homesa: 0.89 m deep over 0.9
+  m2, carrying 67.9 and 0.7 MN, at (-142, -73, 10)
+- [ ] With another owner: zero.W33 in d.line1.raft1, and 1 like it: 0.7 m deep over 1.1
+  m2, carrying 1.8 and 38.7 MN, at (-172, -1, 6)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.homes, and 1 like it: 0.7
+  m deep over 1.1 m2, carrying 0.2 and 6.0 MN, at (130, -16, -48)
+- [ ] With another owner: zero.W35 in d.line2.raft1: 0.8 m deep over 0.9 m2, carrying
+  2.3 and 35.8 MN, at (-187, -1, 14)
+- [ ] With another owner: d.slot3.3.0.pega.prop in rise.Ebowl2.1.2.homes, and 2 like it:
+  1.41 m deep over 0.5 m2, carrying 0.0 and 6.0 MN, at (130, -19, -46)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.pegb, and 1 like it: 0.7 m deep
+  over 1.0 m2, carrying 54.8 and 0.2 MN, at (126, -16, -53)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.road, and 1 like it: 0.28 m deep
+  over 2.0 m2, carrying 54.8 and 0.3 MN, at (126, -16, -52)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.7.pegb.prop, and 1 like it: 1.35
+  m deep over 0.4 m2, carrying 56.7 and 0.0 MN, at (-95, -14, -148)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.5.pegb.prop, and 1 like it: 1.35 m
+  deep over 0.4 m2, carrying 56.7 and 0.0 MN, at (-95, -14, -160)
+- [ ] With another owner: high.W.foot1 in d.coffin.15.6.pega.prop: 1.35 m deep over 0.4
+  m2, carrying 56.7 and 0.0 MN, at (-95, -14, -159)
+- [ ] With another owner: line.W1.foot1 in d.hearth.f2: 0.75 m deep over 0.7 m2,
+  carrying 189.2 and 7.9 MN, at (-93, -186, -6)
+- [ ] With another owner: high.W.foot-1 in d.coffin.15.8.pega.prop: 1.23 m deep over 0.4
+  m2, carrying 56.7 and 0.0 MN, at (-95, -12, -147)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.wall1, and 1 like it: 0.7
+  m deep over 0.6 m2, carrying 0.2 and 3.7 MN, at (129, -16, -48)
+- [ ] With another owner: d.slot3.1.0.pega.prop in rise.Ebowl2.1.1.floor, and 1 like it:
+  0.8 m deep over 0.5 m2, carrying 0.0 and 19.0 MN, at (130, -40, -46)
+- [ ] With another owner: arch.post13.1 in d.slot3.3.1.pegb.prop, and 1 like it: 0.86 m
+  deep over 0.4 m2, carrying 54.8 and 0.0 MN, at (127, -20, -53)
+- [ ] With another owner: zero.W29 in d.line0.raft-1, and 1 like it: 0.62 m deep over
+  0.5 m2, carrying 1.4 and 31.2 MN, at (-161, -1, -16)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.wall1, and 1 like it:
+  0.72 m deep over 0.4 m2, carrying 0.0 and 3.7 MN, at (128, -19, -48)
+- [ ] With another owner: rise.Wgorge0.0.0.street in d.shut.Wgorge00.foota, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 61.2 and 0.4 MN, at (-70, -187, -191)
+- [ ] With another owner: rise.Wgorge0.0.0.street in d.shut.Wgorge00.footb, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 61.2 and 0.4 MN, at (-70, -187, -188)
+- [ ] With another owner: rise.Wbowl0.0.0.street in d.shut.Wbowl00.foota, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 10.5 and 0.4 MN, at (-82, -187, -34)
+- [ ] With another owner: rise.Wbowl0.0.0.street in d.shut.Wbowl00.footb, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 10.5 and 0.4 MN, at (-82, -187, -31)
+- [ ] With another owner: rise.Egorge0.0.0.street in d.shut.Egorge00.foota, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 57.8 and 0.4 MN, at (57, -187, -98)
+- [ ] With another owner: rise.Egorge0.0.0.street in d.shut.Egorge00.footb, and 2 like
+  it: 0.3 m deep over 0.9 m2, carrying 57.8 and 0.4 MN, at (57, -187, -101)
+- [ ] With another owner: rise.Ebowl0.0.0.street in d.shut.Ebowl00.foota, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 12.4 and 0.4 MN, at (125, -187, 44)
+- [ ] With another owner: rise.Ebowl0.0.0.street in d.shut.Ebowl00.footb, and 2 like it:
+  0.3 m deep over 0.9 m2, carrying 12.4 and 0.4 MN, at (123, -187, 41)
+- [ ] With another owner: d.coffin.15.6.pega in high.W.leg1.0: 0.22 m deep over 1.2 m2,
+  carrying 0.2 and 51.6 MN, at (-95, -10, -159)
+- [ ] With another owner: d.slot3.3.1.pega in rise.Ebowl2.1.2.wall1, and 2 like it: 0.64
+  m deep over 0.4 m2, carrying 0.2 and 3.7 MN, at (128, -16, -49)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.floor, and 1 like it:
+  0.56 m deep over 0.4 m2, carrying 0.0 and 10.8 MN, at (130, -20, -48)
+- [ ] With another owner: rise.Ebowl2.1.0.wall1 in d.slot3.1.0.pegb.prop: 0.7 m deep
+  over 0.3 m2, carrying 6.0 and 0.0 MN, at (128, -41, -48)
+- [ ] With another owner: zero.W33 in d.line0.pod1, and 1 like it: 0.1 m deep over 1.5
+  m2, carrying 1.8 and 159.4 MN, at (-169, -1, 6)
+- [ ] With another owner: line.W3.foot1 in d.line1.foot-1: 0.48 m deep over 0.3 m2,
+  carrying 28.2 and 24.3 MN, at (-176, -2, -11)
+- [ ] With another owner: zero.W33 in d.line1.half1, and 2 like it: 0.1 m deep over 1.4
+  m2, carrying 1.8 and 36.9 MN, at (-172, 0, 6)
+- [ ] With another owner: d.slot3.3.0.pega in rise.Ebowl2.1.2.lining, and 1 like it: 0.7
+  m deep over 0.2 m2, carrying 0.2 and 1.4 MN, at (132, -16, -48)
+- [ ] With another owner: d.slot3.3.0.pegb in rise.Ebowl2.1.2.lining, and 1 like it: 0.7
+  m deep over 0.2 m2, carrying 0.2 and 1.4 MN, at (131, -16, -49)
+- [ ] With another owner: d.slot3.3.0.pegb.prop in rise.Ebowl2.1.2.homes: 0.42 m deep
+  over 0.2 m2, carrying 0.0 and 6.0 MN, at (130, -19, -48)
+- [ ] With another owner: d.coffin.15.8.pega.prop in high.W.leg-1.0: 0.15 m deep over
+  0.2 m2, carrying 0.0 and 51.6 MN, at (-95, -10, -147)
+- [ ] With another owner: line.E2.foot-1 in d.redm0.0.7.prop: 0.25 m deep over 0.1 m2,
+  carrying 62.2 and 0.1 MN, at (144, -59, 7)
+- [ ] d.legs.pier1.foot in d.riv7, and 9 like it: 3.0 m deep over 44.3 m2, carrying 31.6
+  and 2.1 MN, at (46, -186, -168)
+- [ ] d.legs.pier1.foot in d.riv7.raft, and 9 like it: 2.0 m deep over 47.3 m2, carrying
+  31.6 and 8.2 MN, at (46, -188, -168)
+- [ ] d.spa0.6.0.street in d.pen25.raft, and 1 like it: 1.3 m deep over 13.3 m2,
+  carrying 1.5 and 26.6 MN, at (188, -187, 194)
+- [ ] d.kit0.4.0.fw1.0 in d.kit1.0.0.fw.0, and 1 like it: 1.7 m deep over 7.6 m2,
+  carrying 0.3 and 0.3 MN, at (-184, -73, 62)
+- [ ] d.court.b5 in d.temple4, and 3 like it: 2.06 m deep over 4.4 m2, carrying 12.8 and
+  1.5 MN, at (-147, -140, 30)
+- [ ] d.kit0.4.0.wall1 in d.kit1.0.0.wall: 1.25 m deep over 6.9 m2, carrying 4.2 and
+  32.0 MN, at (-187, -70, 65)
+- [ ] d.fos1.3.0.floor in d.lid.arch14, and 1 like it: 1.1 m deep over 7.6 m2, carrying
+  33.0 and 44.2 MN, at (-61, -187, 162)
+- [ ] d.fos1.2.0.street in d.lid.deck15, and 7 like it: 0.2 m deep over 36.3 m2,
+  carrying 6.0 and 9.0 MN, at (-72, -186, 165)
+- [ ] d.fos1.3.0.wall1 in d.lid.deck14: 1.0 m deep over 7.0 m2, carrying 4.6 and 9.0 MN,
+  at (-66, -186, 157)
+- [ ] d.fos1.1.0.street in d.lid.arch16, and 2 like it: 1.1 m deep over 6.2 m2, carrying
+  5.6 and 44.2 MN, at (-69, -187, 175)
+- [ ] d.fos1.3.0.floor in d.lid.deck14, and 4 like it: 0.2 m deep over 26.0 m2, carrying
+  33.0 and 9.0 MN, at (-67, -186, 159)
+- [ ] d.block.raft in d.terrace.top4: 0.79 m deep over 6.0 m2, carrying 135.1 and 2.6
+  MN, at (166, -59, 39)
+- [ ] d.stack2 in d.lip.bx4.4: 1.35 m deep over 3.5 m2, carrying 40.4 and 0.2 MN, at
+  (-115, -168, 83)
+- [ ] d.shut.Wgorge00.foota in d.riv18.raft: 1.2 m deep over 3.9 m2, carrying 0.4 and
+  7.2 MN, at (-66, -188, -192)
+- [ ] d.pit.w in d.arc1.foot1: 0.7 m deep over 6.2 m2, carrying 7.2 and 5.4 MN, at (-38,
+  -187, -106)
+- [ ] 102 more pairs inside this lane; feet.py names them
+
 **Pieces inside each other** (10)
 
 - [ ] `d.hearth` and `line.W1` at (-96, -175, 5): 817 m3, 4.0 m deep
@@ -267,12 +608,17 @@ the walkable list** (5)
 - [ ] `d.line2` and `u.carp` at (-186, 9, -16): 91 m3, 1.4 m deep
 - [ ] `d.slot3.3.0` and `rise.Ebowl2` at (130, -11, -47): 35 m3, 2.7 m deep
 - [ ] `d.coffin.15.8` and `high.W` at (-94, -6, -147): 10 m3, 0.7 m deep
-- [ ] `d.court` and `line.W2` at (-143, -72, 10): 5 m3, 0.9 m deep
-- [ ] `arch` and `d.slot3.3.1` at (126, -14, -52): 5 m3, 1.1 m deep
+- [ ] `d.court` and `line.W2` at (-144, -70, 8): 6 m3, 0.9 m deep
+- [ ] `arch` and `d.slot3.3.1` at (126, -14, -52): 6 m3, 1.1 m deep
 - [ ] `arch` and `d.slot3.1.1` at (126, -32, -52): 3 m3, 0.7 m deep
-- [ ] Less than 3 m3 each, 6 pairs: `d.slot3.1.0` with `rise.Ebowl2`, `d.coffin.15.7`
-  with `high.W`, `d.coffin.15.5` with `high.W`, `d.coffin.15.6` with `high.W`, `d.line1`
-  with `zero.W33`, `d.line2` with `zero.W35`
+- [ ] Less than 3 m3 each, 20 pairs: `d.slot3.1.0` with `rise.Ebowl2`, `d.kit0` with
+  `zero.W37`, `d.wellstair4` with `lantern`, `d.wellstair0` with `lantern`,
+  `d.wellstair1` with `lantern`, `d.wellstair2` with `lantern`, `d.wellstair3` with
+  `lantern`, `d.kit0` with `zero.W39`, `d.kit0` with `zero.W40`, `d.kit1` with
+  `zero.W40`, `d.kit0` with `zero.W38`, `d.kit1` with `zero.W41`, `d.wellstair5` with
+  `lantern`, `d.coffin.15.7` with `high.W`, `d.coffin.15.5` with `high.W`,
+  `d.coffin.15.6` with `high.W`, `d.kit1` with `zero.W42`, `d.line1` with `zero.W33`,
+  `d.line2` with `zero.W35`, `d.kit0` with `zero.W36`
 
 **Not reached on foot from the start square** (38)
 
@@ -293,12 +639,12 @@ the walkable list** (5)
 - [ ] `d.foum`: 60 floors cut off, on 34 separate pieces of ground, y -133 to -69
 - [ ] `d.humm`: 59 floors cut off, on 54 separate pieces of ground, y -121 to -56
 - [ ] `d.fosu`: 52 floors cut off, on 34 separate pieces of ground, y -49 to -11
-- [ ] `d.sprm`: 48 floors cut off, on 26 separate pieces of ground, y -114 to -58
 - [ ] `d.fouu`: 47 floors cut off, on 38 separate pieces of ground, y -65 to -11
+- [ ] `d.sprm`: 44 floors cut off, on 25 separate pieces of ground, y -112 to -58
 - [ ] `d.kit`: 42 floors cut off, on 6 separate pieces of ground, y -70 to -15
-- [ ] `d.temn`: 38 floors cut off, on 21 separate pieces of ground, y -140 to -70
+- [ ] `d.temn`: 38 floors cut off, on 20 separate pieces of ground, y -140 to -70
 - [ ] `d.humu`: 36 floors cut off, on 26 separate pieces of ground, y -46 to -11
-- [ ] `d.red`: 30 floors cut off, on 11 separate pieces of ground, y -186 to -126
+- [ ] `d.red`: 30 floors cut off, on 10 separate pieces of ground, y -186 to -126
 - [ ] `d.temb`: 30 floors cut off, on 5 separate pieces of ground, y -186 to -140
 - [ ] `d.spru`: 28 floors cut off, on 19 separate pieces of ground, y -51 to -12
 - [ ] `d.lid`: 27 floors cut off, on 1 separate pieces of ground, y -185 to -185
@@ -337,7 +683,7 @@ the walkable list** (5)
 - [ ] `d.arc3.arch` at (-66, -185, -36), said to stand on `d.arc3.foot0`, `d.arc3.foot1`
 - [ ] `d.arc3` at (-66, -182, -36), said to stand on `d.arc3.arch`
 
-**In space the skeleton keeps** (20)
+**In space the skeleton keeps** (21)
 
 - [ ] `d.nextlow.homes` at (154, -42, 11): 9.0 m into line legs 146
 - [ ] `d.nextlow.homes` at (154, -42, 11): 6.3 m into cross street
@@ -358,33 +704,33 @@ the walkable list** (5)
 - [ ] `d.lid.deck13` at (-70, -186, 148): 0.7 m into landing well S-86
 - [ ] `d.lid.deck11` at (-63, -186, 133): 0.7 m into landing road SW
 - [ ] `d.switch.b0` at (74, -175, -61): 0.6 m into landing lantern E-72
+- [ ] `d.redm0.0.7.prop` at (141, -58, 7): 0.5 m into line legs 146
 - [ ] `d.slot13.3.0.pegb` at (-173, -25, 12): 0.4 m into line legs -179
 
 **Tested in another shape, weight or strength than drawn** (5)
 
 - [ ] Another body is tested in their place: 287 pieces, 216 blocks in the test. Most in
   `d.block` (287)
-- [ ] Another shape: 2215 pieces, 7032 blocks in the test. Most in `d.coffin` (414, 263%
-  of the drawn volume), `d.slot` (212, 263% of the drawn volume), `d.spam` (150, 319% of
-  the drawn volume), `d.spau` (130, 302% of the drawn volume), `d.fosm` (126, 319% of
-  the drawn volume), and 26 more
-- [ ] Houses, each tested as one hollow box: 3459 pieces, 6649 blocks in the test. Most
+- [ ] Another shape: 2479 pieces, 7266 blocks in the test. Most in `d.coffin` (414, 224%
+  of the drawn volume), `d.slot` (212, 224% of the drawn volume), `d.spam` (150, 248% of
+  the drawn volume), `d.fos` (136, 68% of the drawn volume), `d.spau` (130, 236% of the
+  drawn volume), and 26 more
+- [ ] Houses, each tested as one hollow box: 3447 pieces, 6637 blocks in the test. Most
   in `d.coffin` (483), `d.slot` (259), `d.spam` (225), `d.spau` (195), `d.fosm` (189),
   and 30 more
-- [ ] Held by a concrete block that is tested but not drawn: 2008 pieces, 2861 blocks in
+- [ ] Held by a concrete block that is tested but not drawn: 1728 pieces, 2579 blocks in
   the test. Most in `d.coffin` (414), `d.slot` (212), `d.spam` (150), `d.spau` (130),
-  `d.fosm` (126), and 22 more
-- [ ] Look like another material: 186 pieces, 509 blocks in the test. Most in `d.lip`
+  `d.fosm` (126), and 10 more
+- [ ] Look like another material: 182 pieces, 499 blocks in the test. Most in `d.lip`
   (25, looks like brick/rc/rc_old/stone, tested as steel), `d.spam` (17, looks like
   steel, tested as rc), `d.fouu` (16, looks like steel, tested as rc), `d.fosm` (14,
-  looks like steel, tested as rc), `d.sprm` (13, looks like steel, tested as rc), and 16
+  looks like steel, tested as rc), `d.fos` (13, looks like steel, tested as rc), and 16
   more
 
 ### Upper city
 
-**MUST. In no collapse run** (2)
+**MUST. In no collapse run** (1)
 
-- [ ] `u.gallerybox`: 1 pieces, such as `u.gallery`
 - [ ] `u.roofwalk`: 42 pieces, such as `u.roofwalk0`
 
 **MUST. Floors that are only drawn: make them real, or put a rail and take them out of
@@ -394,6 +740,78 @@ the walkable list** (4)
 - [ ] `u.kite0.ridge`: 7, the first at (186, 173, -221)
 - [ ] `u.mover.flight0`: 16, the first at (127, 2, -79)
 - [ ] `u.new.top0`: 32, the first at (154, 181, 143)
+
+**MUST. Feet drawn into other feet or buildings** (35)
+
+- [ ] With another owner: arch.post0.-1 in u.gold23: 0.75 m deep over 8.8 m2, carrying
+  13.7 and 1.6 MN, at (-173, 74, -70)
+- [ ] With another owner: u.lastlawn.leg2.0 in rise.Ebowl4.0.top, and 2 like it: 0.8 m
+  deep over 3.5 m2, carrying 5.2 and 2.2 MN, at (221, 144, -39)
+- [ ] With another owner: rise.Egorge4.0.0.street in u.rink: 0.3 m deep over 7.5 m2,
+  carrying 13.4 and 8.3 MN, at (153, 80, -104)
+- [ ] With another owner: d.line2.raft-1 in u.carp.4.0.floor: 0.8 m deep over 2.5 m2,
+  carrying 35.8 and 52.7 MN, at (-191, -1, -17)
+- [ ] With another owner: d.line2.raft-1 in u.carp.4.0.street: 0.8 m deep over 2.1 m2,
+  carrying 35.8 and 52.4 MN, at (-188, -1, -16)
+- [ ] With another owner: u.rink in rise.Egorge4.0.0.pier: 0.5 m deep over 2.3 m2,
+  carrying 8.3 and 12.7 MN, at (152, 80, -102)
+- [ ] With another owner: rise.Egorge4.1.0.wall1 in u.richA.raft: 0.6 m deep over 1.7
+  m2, carrying 5.7 and 808.3 MN, at (156, 80, -120)
+- [ ] With another owner: u.kite row24 in rise.Egorge4.1.top, and 3 like it: 0.38 m deep
+  over 2.1 m2, carrying 1.3 and 2.4 MN, at (170, 144, -112)
+- [ ] With another owner: cable top.-4.4 in u.kite row11, and 1 like it: 0.75 m deep
+  over 1.0 m2, carrying 2.0 and 0.6 MN, at (222, 144, -76)
+- [ ] With another owner: arch.post0.1 in u.carphall.0.eave: 0.67 m deep over 0.5 m2,
+  carrying 30.3 and 113.1 MN, at (-183, 83, -47)
+- [ ] With another owner: rise.Egorge5.1.0.street in u.gardenA.raft: 0.66 m deep over
+  0.5 m2, carrying 30.2 and 251.5 MN, at (229, 144, -121)
+- [ ] With another owner: u.gardenA.raft in rise.Egorge5.1.0.pier2: 0.2 m deep over 1.5
+  m2, carrying 251.5 and 1.0 MN, at (229, 145, -123)
+- [ ] With another owner: rise.Egorge4.1.0.floor in u.richA.raft: 0.39 m deep over 0.4
+  m2, carrying 13.7 and 808.3 MN, at (157, 79, -119)
+- [ ] With another owner: u.lastlawn.leg3.0 in rise.Ebowl4.1.3.wall1: 0.48 m deep over
+  0.3 m2, carrying 5.2 and 3.2 MN, at (221, 131, -46)
+- [ ] With another owner: u.fan row7 in rise.Wgorge4.1.top, and 3 like it: 0.14 m deep
+  over 0.7 m2, carrying 1.3 and 2.6 MN, at (-180, 149, -179)
+- [ ] With another owner: u.ledgeN9 in rise.Wbowl3.0.3.floor: 0.36 m deep over 0.2 m2,
+  carrying 0.2 and 7.6 MN, at (-170, 56, -57)
+- [ ] With another owner: rise.Egorge4.1.0.wall1 in u.richA.s0: 0.3 m deep over 0.2 m2,
+  carrying 5.7 and 726.7 MN, at (156, 90, -120)
+- [ ] With another owner: u.engine row7 in rise.Wgorge5.1.top, and 3 like it: 0.12 m
+  deep over 0.3 m2, carrying 0.9 and 2.2 MN, at (-222, 199, -177)
+- [ ] With another owner: station.base1 in u.E3b0l0: 0.06 m deep over 0.0 m2, carrying
+  30.8 and 40.9 MN, at (197, 0, 20)
+- [ ] u.gap1a in u.richC.s0: 5.28 m deep over 67.2 m2, carrying 18.8 and 344.1 MN, at
+  (146, 90, -178)
+- [ ] u.gap1b in u.richC.s0: 5.48 m deep over 59.2 m2, carrying 23.7 and 344.1 MN, at
+  (152, 90, -178)
+- [ ] u.gap1a in u.richC.front: 5.24 m deep over 52.4 m2, carrying 18.8 and 126.8 MN, at
+  (142, 104, -178)
+- [ ] u.gap1b in u.richC.rear: 5.48 m deep over 45.5 m2, carrying 23.7 and 150.4 MN, at
+  (156, 104, -178)
+- [ ] u.gold14~19050 in u.gold15~19051, and 9 like it: 3.16 m deep over 20.0 m2,
+  carrying 5.2 and 12.2 MN, at (-165, 75, -87)
+- [ ] u.W5j1.foot3 in u.W5j3.foot5, and 3 like it: 4.1 m deep over 15.5 m2, carrying
+  26.4 and 11.7 MN, at (-240, 146, -73)
+- [ ] u.richC.raft in u.gap1a: 0.6 m deep over 73.7 m2, carrying 425.6 and 18.8 MN, at
+  (146, 80, -178)
+- [ ] u.richC.raft in u.gap1b: 0.6 m deep over 64.7 m2, carrying 425.6 and 23.7 MN, at
+  (152, 80, -178)
+- [ ] u.gap1b in u.richC.link122.-1: 2.0 m deep over 13.7 m2, carrying 23.7 and 1.9 MN,
+  at (152, 122, -174)
+- [ ] u.gap1a in u.richC.lob01, and 1 like it: 4.93 m deep over 4.0 m2, carrying 18.8
+  and 27.4 MN, at (144, 81, -172)
+- [ ] u.gap1b in u.richC.lob02, and 1 like it: 4.69 m deep over 4.0 m2, carrying 23.7
+  and 27.4 MN, at (154, 81, -172)
+- [ ] u.fan row11 in u.laststair.strip0, and 3 like it: 0.75 m deep over 23.9 m2,
+  carrying 1.5 and 144.0 MN, at (-184, 149, -146)
+- [ ] u.gap1b in u.richC.lobcore: 1.41 m deep over 11.8 m2, carrying 23.7 and 41.6 MN,
+  at (152, 81, -178)
+- [ ] u.beachwall.0 in u.beach.ledge2, and 3 like it: 1.2 m deep over 11.5 m2, carrying
+  51.3 and 0.8 MN, at (-182, 111, -204)
+- [ ] u.fan row28 in u.fan row32, and 38 like it: 0.75 m deep over 17.9 m2, carrying 0.8
+  and 0.6 MN, at (-228, 149, -66)
+- [ ] 332 more pairs inside this lane; feet.py names them
 
 **Pieces inside each other** (7)
 
@@ -529,8 +947,8 @@ the walkable list** (4)
   `u.beach` (2)
 - [ ] Another shape: 37 pieces, 433 blocks in the test. Most in `u.carp` (25, 44% of the
   drawn volume), `u.beach` (12, 152% of the drawn volume)
-- [ ] Houses, each tested as one hollow box: 1847 pieces, 14961 blocks in the test. Most
-  in `u.new` (522), `u.E` (391), `u.W` (353), `u.clE` (104), `u.mover` (96), and 33 more
+- [ ] Houses, each tested as one hollow box: 1848 pieces, 14962 blocks in the test. Most
+  in `u.new` (522), `u.E` (391), `u.W` (353), `u.clE` (104), `u.mover` (96), and 34 more
 - [ ] Weight set by hand: 415 pieces, 1209 blocks in the test. Most in `u.W` (60,
   heavier than rc), `u.clE` (53, heavier than steel), `u.laststair` (42, heavier than
   steel), `u.clW` (38, heavier than steel), `u.vplank` (35, heavier than steel), and 28

@@ -25,7 +25,7 @@ def sources():
     for f in SHARED: s[f'city/{f}.py']=f'{R}/city/{f}.py'
     more=True                                             # and whatever helper they import in their turn, such as wind.py
     while more:
-        need={m for f in list(s) if f.startswith('city/') for l in open(s[f]) if re.match(r'\s*(import|from) ',l) for m in re.findall(r'[a-z_]+',l.split('#')[0]) if os.path.exists(f'{R}/city/{m}.py') and f'city/{m}.py' not in s and m not in ('under','upper','newtower','quick')}; more=bool(need)
+        need={m for f in list(s) if f.startswith('city/') for l in open(s[f]) for w in re.findall(r'(?:^|[;:])\s*(?:import|from) ([\w, .]+)',l.split('#')[0]) for m in re.findall(r'[a-z_]+',w) if os.path.exists(f'{R}/city/{m}.py') and f'city/{m}.py' not in s and m not in ('under','upper','newtower','quick')}; more=bool(need)
         for m in need: s[f'city/{m}.py']=f'{R}/city/{m}.py'
     s['city/look.c']=f'{R}/city/look.c'
     for f in ('under','places','life','patch_ts','mycams'): s[f'under/{f}.py']=f'{R}/under/{f}.py'
@@ -66,7 +66,9 @@ W='it named a wall that it touches along an edge only; it lies on the one beside
 SEAMS=[('line.rimE.leg-1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.0'],clear=['lantern.6.31','lantern.6.0.fin','lantern.7.0.fin']),W),
        ('line.rimE.leg1.0',dict(on=['lantern.6.31']),dict(on=['lantern.6.30'],clear=['lantern.6.31']),W),
        ('line.rimW.leg-1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.15'],clear=['lantern.6.16','lantern.6.16.fin']),W),
-       ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W)]
+       ('line.rimW.leg1.0',dict(on=['lantern.6.16']),dict(on=['lantern.6.17'],clear=['lantern.6.16']),W),
+       ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft']),'one common foot: the raft under d.nextlow carries the railway leg too')]
+WHOLE={'line.E2.foot-1'}      # these must lie on the new support with their whole underside, level with its top. Until that is drawn the seam waits, and is named
 def seams(P,shapes):
     """mend the joints of SEAMS in the list of pieces. The new support must touch over a square metre, or the join stops"""
     ID={q['id']:q for q in P}; done=[]
@@ -75,7 +77,11 @@ def seams(P,shapes):
         if not q or any(q.get(k)!=v for k,v in was.items()): print(f'SEAM NOT MENDED, it has changed since: {i}'); continue
         for b in now.get('on',()):
             m=max((shapes.clip(shapes.corners(x),shapes.corners(y))[0] for x in shapes.boxes(q) for y in shapes.boxes(ID[b]) if shapes.depth(x,y)>-.03),default=0) if b in ID else 0
+            if i in WHOLE:
+                x=shapes.boxes(q)[0]; y=shapes.boxes(ID[b])[0] if b in ID else None; full=4*x[2]*x[3]
+                if y is None or abs(x[5]-y[6])>.02 or shapes.clip(shapes.corners(x),shapes.corners(y))[0]<full*.999: print(f'SEAM WAITS: {i} should lie on {b} with all its {full:.0f} m2, bottom at {x[5]:.2f}; now '+('there is no such piece' if y is None else f'its top is at {y[6]:.2f} and {shapes.clip(shapes.corners(x),shapes.corners(y))[0]:.0f} m2 are covered')); now=None; break
             if m<1: sys.exit(f'{i} should stand on {b}, but they touch over {m:.2f} m2')
+        if now is None: continue
         for k,v in now.items(): q[k]=v if k=='on' else sorted({*(q.get(k) or ()),*v})
         done.append(f'{i}: {why}')
     return done
