@@ -734,7 +734,7 @@ export class Fighter {
   // ---------------------------------------------------------------- being hit
   /** A foe's blow arrives. It needs the telegraph that promised it: there is no other way to hurt the hero. */
   hurt(tell: Tell, mul: number, d: Vec, knock: number, heavy: boolean): boolean {
-    if (!this.alive || this.fight.boss.holds) return false;
+    if (!this.alive || this.fight.boss.holds || this.fight.shield) return false;
     if (this.safe) {
       const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
       if (slip) { this.edge = RULES.slipTime; this.arts.credit('dodge', this.level, 0.18); this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }

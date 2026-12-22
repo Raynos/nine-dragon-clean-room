@@ -61,6 +61,8 @@ export class Fight {
   look: Look = { yaw: 0, pitch: 0 };
   /** the last floor the hero stood on: what a foe on foot makes for */
   readonly heroGround: Vec;
+  /** nobody is hurt and no blow begins: a scene has just given him back */
+  shield = false;
   /** aim help for a thumb, not a mouse */
   thumb = false;
   readonly wet: (p: Vec) => boolean;
@@ -116,7 +118,7 @@ export class Fight {
 
     this.dens.tick();
     for (const f of [...this.foes]) f.tick();
-    this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
+    if (!this.shield) this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
     this.boss.tick(() => PRESSES.some((a) => c.consume(a, 0.1)));
     this.shots.tick();
     for (let i = this.clouds.length - 1; i >= 0; i--) if (this.clouds[i].until < this.time) this.clouds.splice(i, 1);
