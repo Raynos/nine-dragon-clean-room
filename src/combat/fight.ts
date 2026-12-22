@@ -207,7 +207,7 @@ export class Fight {
   /** roughly on the screen */
   inView(f: Foe): boolean {
     const h = this.hero.pos, dx = f.pos.x - h.x, dz = f.pos.z - h.z;
-    if (Math.hypot(dx, dz) < 1) return true;
+    if (Math.hypot(dx, dz) < (f.mind?.looms ?? 1)) return true;
     return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(dx, dz))) < this.halfView;
   }
   inSmoke(p: Vec): boolean { return this.clouds.some((c) => Math.hypot(p.x - c.at.x, p.y + 0.5 - c.at.y, p.z - c.at.z) < c.r); }

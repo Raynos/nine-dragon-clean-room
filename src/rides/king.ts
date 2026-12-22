@@ -37,6 +37,8 @@ export interface Ground { part: 'first' | 'second' | 'third'; /** he swings with
 export class King implements Mind {
   readonly look: Shown & { side: number } = { stance: 'drag', k: 0, side: 1 };
   readonly dogged = true;
+  /** (as long as the roof is wide, and he swings with the beams: beside him he would else never get his turn) */
+  readonly looms = 3.6;
   swivel = 3;
   /** where his blade will come from: 1 his own left, -1 his right. It is dragged on that side, and the sparks are there */
   side = 1;

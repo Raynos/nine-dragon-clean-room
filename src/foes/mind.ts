@@ -54,6 +54,9 @@ export interface Grip {
 }
 
 export interface Mind {
+  /** So near (m) nobody overlooks him, whichever way the lens is turned: he need not wait to be looked at before he strikes. For one whose blow keeps
+   *  time with something else: put off by the director he would miss his moment, every time */
+  readonly looms?: number;
   /** every tick it is up, whatever it is doing */
   tick?(): void;
   /** On its feet and in no blow. True: it has decided; false: do as a plain foe would. */
