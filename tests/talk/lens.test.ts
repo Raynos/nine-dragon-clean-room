@@ -27,7 +27,7 @@ const PLACES: Record<string, { walls: BoxCol[]; others?: [number, number][]; tal
 };
 
 it('a face that speaks fills the picture, with nobody and nothing before it', async () => {
-  const bad: string[] = [], got = new Map<string, number[]>(), none = new Map<string, number>(); let spots = 0;
+  const bad: string[] = [], got = new Map<string, number[]>(), none = new Map<string, string[]>(); let spots = 0;
   for (const [name, { walls, others: about = [], tall = 1.68 }] of Object.entries(PLACES)) {
     const { phys } = await rig(walls), lens = new TalkLens(phys), a: Vec = { x: 0, y: FLOOR, z: 0 }, others = about.map(([x, z]): Vec => ({ x, y: FLOOR, z }));
     const held = (p: Vec, r: number): boolean => !!phys.world.intersectionWithShape(p, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(r), undefined, (0xffff << 16) | ALL);
@@ -39,7 +39,7 @@ it('a face that speaks fills the picture, with nobody and nothing before it', as
       const talk: Talk = { id: 'them', others, choices: false, brief: false, speaks: 'who', who: { feet: a, eyes: eyes(a, h, tall * 0.93) }, hero: { feet: h, eyes: eyes(h, a, 1.5) } };
       for (const [size, w, hgt] of SIZES) for (const v of ['both', 'who', 'hero'] as View[]) {
         const key = `${size} ${v}`, p = lens.plan(v, talk, w / hgt), c = got.get(key) ?? [0, 0]; got.set(key, c); c[1]++;
-        if (!p) { none.set(`${key}, ${name}`, (none.get(`${key}, ${name}`) ?? 0) + 1); continue; }
+        if (!p) { none.set(`${key}, ${name}`, [...(none.get(`${key}, ${name}`) ?? []), `${h.x.toFixed(1)}, ${h.z.toFixed(1)}`]); continue; }
         c[0]++;
         const say = (why: string): void => { bad.push(`${key}, ${name}, he at ${h.x.toFixed(1)}, ${h.z.toFixed(1)}: ${why}`); };
         const who = v === 'hero' ? talk.hero : talk.who, e = p.eye, f = who.eyes, d = Math.hypot(f.x - e.x, f.y - e.y, f.z - e.z), at = spot(p, f, w / hgt), px = (FACE / (2 * d * Math.tan((p.fov * Math.PI) / 360))) * hgt;
@@ -53,13 +53,15 @@ it('a face that speaks fills the picture, with nobody and nothing before it', as
     }
     phys.world.free();
   }
-  console.info(`${spots} spots`, [...got].map(([k, [n, of]]) => `${k}: ${n} of ${of}`), bad.length, bad.slice(0, 12));
+  console.info(`${spots} spots`, [...got].map(([k, [n, of]]) => `${k}: ${n} of ${of}`), bad.length, bad.slice(0, 12), 'none:', [...none].filter(([, at]) => at.length < 9).map(([k, at]) => `${k}: ${at.join('; ')}`));
   expect(spots).toBeGreaterThan(150);
   expect(bad).toEqual([]);
   // Each of them alone is always found. Both together too, but for two spots in the lane, and never in the small room: the lens
-  // for both stands too far back for it, and the plain camera has the talk there. Whoever mends that takes this line out.
+  // for both stands 2 m or more behind him, and he 1.3 m or more from the middle, where the walls are 3 m away.
+  const SMALL = 'in a room 6 m square, under a roof';
   for (const [k, [n, of]] of got) if (!k.endsWith('both')) expect(n, k).toBe(of);
-  for (const [k, n] of none) if (!k.endsWith('in a room 6 m square, under a roof')) expect(n, k).toBeLessThanOrEqual(2);
+  for (const [k, at] of none) if (!k.endsWith(SMALL)) expect(at.length, `${k}: none for him at ${at.join('; ')}`).toBeLessThanOrEqual(2);
+  for (const [size] of SIZES) expect(none.get(`${size} both, ${SMALL}`)?.length, 'the small room has a picture of both now: take its exception out').toBe(36);
 }, 240000);
 
 it('cuts no oftener than it may, opens and chooses on both, and gives the camera back', async () => {
