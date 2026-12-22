@@ -100,7 +100,7 @@ export const gate: Beat = ({ game, fresh }) => {
       if (!opened && ((drones === 3 && z < 3.5) || (drones === 2 && z < -1 && sweep.hot > 0.2 && !box.asking))) fei();
       box.tick(game.hand, fight.look);
       if (hangs >= 0) { hangs += dt; if (g.far >= STUCK.at && hangs < STUCK.secs) { g.far = STUCK.at; if (!here) yun(); } else g.tick(fight); } else g.tick(fight);
-      if (fight.fighter.down || hero.pos.y < -3) return 'lost'; return z < -15.8 ? 'done' : 'on';
+      /* (a fall is not a defeat: he stands on the bridge again, and all goes on) */ if (fight.fighter.down && !hero.dead) return 'lost'; return z < -15.8 ? 'done' : 'on';
     },
     draw(dt) { beam.draw(sweep, t); const p = hero.pos, c = Math.cos(hero.facing), n = Math.sin(hero.facing); view.draw(dt, V(p.x + n * 0.45 - c * 0.2, p.y + 1.25, p.z + c * 0.45 + n * 0.2), game.camera); },
     // (whoever is still on the bridge is on the far side of a gate that comes down again)
