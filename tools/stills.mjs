@@ -12,6 +12,7 @@
 //   press=KeyE             a key          js='one.run.beat.id'   something to do there; what it gives back is printed
 //   shot=/path/a.png       a picture (.png or .jpg)
 //
+// A picture is taken only when the page has uncovered itself; if a beat holds it dark on purpose, that is said.
 // It ends when your pictures are there, with what the page said and its faults: 0 for well, 1 when something failed. Wishes without
 // `press` and `js` for the same page and window share one opening of it. The first to come starts the run; those who come while it
 // waits or runs are served by it too. One run and one browser for each mark (L16 M1 without one).
@@ -68,6 +69,23 @@ export function rounds(wishes, port = PORT) {
   return out;
 }
 
+/** What a mission's page shows (runs in the page): 'clear' only when a place's first pictures are whole and the black has faded */
+export const SHOWS = `(()=>{const o=window.one,b=document.getElementById('black');if(!o||!o.game)return 'no game';if(o.veiled||o.run.phase==='opens')return 'covered';if(!b)return 'clear';return b.classList.contains('on')?'dark':+getComputedStyle(b).opacity>.01?'fading':'clear'})()`;
+/** Waits until the page shows itself, so that no picture is of the black before it. A page that stands still is drawn by hand meanwhile. */
+export async function uncovered(ab, seconds, wait = pause) {
+  let is = '', dark = 0; const end = Date.now() + seconds * 1000;
+  await ab('eval', `clearInterval(window.__p);window.__p=setInterval(()=>{const s=${SHOWS};if((s==='covered'||s==='no game')&&window.one)window.one.frame(1/60)},50);1`);
+  try {
+    do {
+      is = (await ab('eval', SHOWS)).replace(/"/g, ''); if (is === 'clear') return is;
+      if (/not start/.test(await ab('eval', 'document.getElementById("wait")?.textContent||""'))) throw new Error('the page says that it could not start');
+      if (is === 'dark' && ++dark > 4) return is; if (is !== 'dark') dark = 0;   // (a beat may be played behind the black on purpose)
+      await wait(.5);
+    } while (Date.now() < end);
+    return is;
+  } finally { await ab('eval', 'clearInterval(window.__p);1').catch(() => ''); }
+}
+
 const waiting = () => (existsSync(folder) ? readdirSync(folder) : []).filter((n) => /^wish-.*\.json$/.test(n)).map((n) => read(join(folder, n))).filter((w) => w && alive(w.pid)).sort((a, b) => a.at - b.at);
 
 /** the run that has its place in the line: serves all wishes, also those that come while it is at it */
@@ -83,21 +101,17 @@ async function take() {
       try {
         const [w, h] = round.view.split('x'); await ab('set', 'viewport', w, h); await ab('errors', '--clear').catch(() => ''); await ab('open', round.url);
         const mission = /\/one\/?\?/.test(round.url), opened = Date.now();
-        // (a page that stands still is drawn by hand until its first pictures are whole)
-        if (mission) {
-          await ab('eval', 'window.__p=setInterval(()=>{const o=window.one;if(o&&(!o.game||o.veiled))o.frame(1/60)},50);1');
-          for (let is = ''; !/true/.test(is);) {
-            if (Date.now() - opened > 100_000) throw new Error(`the page was not ready after 100 s: ${is}`);
-            await pause(.7); is = await ab('eval', 'String(!!(window.one&&one.game&&!one.veiled)||document.getElementById("wait")?.textContent||"")'); if (/not start/.test(is)) throw new Error(is);
-          }
-          await ab('eval', 'clearInterval(window.__p);1');
-        }
+        if (mission) { const is = await uncovered(ab, 100); if (is === 'no game' || is === 'covered') throw new Error(`the page had not uncovered itself after 100 s: ${await ab('eval', 'document.getElementById("wait")?.textContent||""').catch(() => '')}`); }
         all(`open after ${((Date.now() - opened) / 1000).toFixed(0)} s: ${round.url}`);
         for (const s of round.steps) {
           if (s.what === 'go') { if (mission) await ab('eval', `one.go(${s.how}).then(()=>1)`); else await pause(s.how); }
           else if (s.what === 'wait') await pause(s.how); else if (s.what === 'press') await ab('press', s.how);
           else if (s.what === 'js') said[s.for].push(await ab('eval', s.how));
-          else { mkdirSync(dirname(s.how), { recursive: true }); await ab('screenshot', s.how); said[s.for].push(s.how); }
+          else {
+            mkdirSync(dirname(s.how), { recursive: true });
+            if (mission) { const is = await uncovered(ab, 60); if (is !== 'clear') said[s.for].push(is === 'dark' ? 'black here: the beat itself holds the picture dark' : `the page was still ${is} after 60 s`); }
+            await ab('screenshot', s.how); said[s.for].push(s.how);
+          }
         }
       } catch (e) { ok = false; all(`failed: ${String(e.stderr || e.message).trim().slice(0, 800)}`); }
       const faults = await ab('errors').catch(() => ''); if (faults) all(`faults of the page:\n${faults.slice(0, 1500)}`);

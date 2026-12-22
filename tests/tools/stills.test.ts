@@ -1,7 +1,7 @@
 // One run that takes everybody's stills (tools/stills.mjs): what is asked for, and who shares an opening of the page.
 import { expect, test } from 'vitest';
 // @ts-expect-error a tool in plain JavaScript
-import { addressOf, rounds, wishOf } from '../../tools/stills.mjs';
+import { addressOf, rounds, wishOf, uncovered } from '../../tools/stills.mjs';
 
 const wish = (id: string, ...words: string[]) => ({ id, ...wishOf(words) });
 
@@ -20,4 +20,10 @@ test('lets the mission page stand still by itself, leaves other pages and whole 
   expect(addressOf('/one/?at=dark&new=0', 5)).toBe('http://localhost:5/one/?at=dark&new=0&mute=1&still=1&ratio=1');
   expect(addressOf('http://localhost:7/walk/?a=1', 5)).toBe('http://localhost:7/walk/?a=1');
   for (const bad of [['go=1', 'shot=/t/a.png'], ['page=/one/'], ['page=/one/', 'shot=/t/a.gif'], ['page=/one/', 'go=x', 'shot=/t/a.png'], ['page=/one/', 'fly=1', 'shot=/t/a.png']]) expect(() => wishOf(bad)).toThrow();
+});
+test('waits until the page has uncovered itself, and says when a beat holds it dark', async () => {
+  const page = (...shows: string[]) => { const asked: string[] = []; return { asked, ab: async (_: string, code: string) => { if (code.startsWith('(()')) { const is = shows.length > 1 ? shows.shift()! : shows[0]!; asked.push(is); return `"${is}"`; } return ''; } }; };
+  const slow = page('no game', 'covered', 'dark', 'fading', 'clear'); expect(await uncovered(slow.ab, 10, async () => {})).toBe('clear'); expect(slow.asked).toHaveLength(5);
+  expect(await uncovered(page('dark').ab, 10, async () => {})).toBe('dark');
+  expect(await uncovered(page('covered').ab, .02, async () => { await new Promise((next) => setTimeout(next, 5)); })).toBe('covered');
 });
