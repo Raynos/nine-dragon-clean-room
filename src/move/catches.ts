@@ -31,6 +31,8 @@ export interface Ending {
 
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 const BALL = 0.24, ball = new RAPIER.Ball(BALL);
+/** for a foot put out over an edge: the edge itself must not catch it */
+const TOE = 0.04, toe = new RAPIER.Ball(TOE);
 
 export class Catches {
   readonly holds: readonly HoldFace[];
@@ -78,7 +80,8 @@ export class Catches {
    * Where he comes down when nothing saves him: from `p` at `v`, with `drop` metres behind him already. It goes the way he
    * goes, as if he kept this level speed. Null: there is nothing under him for `far` metres.
    */
-  foresee(p: Vec, v: Vec, drop: number, far = 520): Ending | null {
+  foresee(p: Vec, v: Vec, drop: number, far = 520, foot = false): Ending | null {
+    const R = foot ? TOE : BALL, shape = foot ? toe : ball;
     const at = { ...p }, vel = { ...v }, through: Soft[] = [];
     let top = p.y + drop, t = 0;
     for (let i = 0; i < 90 && p.y - at.y < far; i++) {
@@ -87,8 +90,8 @@ export class Catches {
       const vy = straight ? vel.y : Math.max(-M.freefallCap, vel.y - (vel.y > 0 ? M.gravityUp : M.gravityDown) * dt);
       const dx = vel.x * dt, dy = ((vel.y + vy) / 2) * dt, dz = vel.z * dt, l = Math.hypot(dx, dy, dz);
       if (l < 1e-6) { vel.y = vy; t += dt; continue; }
-      const from = { x: at.x, y: at.y + BALL + 0.02, z: at.z };
-      const hit = this.phys.world.castShape(from, NO_TURN, { x: dx / l, y: dy / l, z: dz / l }, ball, 0, l, false, undefined, groups(0xffff, G_WORLD | G_PLATFORM),
+      const from = { x: at.x, y: at.y + R + 0.02, z: at.z };
+      const hit = this.phys.world.castShape(from, NO_TURN, { x: dx / l, y: dy / l, z: dz / l }, shape, 0, l, false, undefined, groups(0xffff, G_WORLD | G_PLATFORM),
         undefined, undefined, (c) => { const s = this.softOf(c); return !s || !through.includes(s); });
       const k = hit ? Math.max(0, hit.time_of_impact) / l : 1;
       // (water is no solid: he meets its top on the way)
@@ -118,7 +121,7 @@ export class Catches {
   deadly(x: number, y: number, z: number): boolean {
     const floor = this.phys.cast(x, y + 0.4, z, 0, -1, 0, 3);
     if (floor && floor.t > 1e-3) return false;
-    const end = this.foresee({ x, y, z }, { x: 0, y: 0, z: 0 }, 0, N.fallDeadly + 60);
+    const end = this.foresee({ x, y, z }, { x: 0, y: 0, z: 0 }, 0, N.fallDeadly + 60, true);
     return !end || end.what === 'dead';
   }
 }

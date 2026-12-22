@@ -52,6 +52,8 @@ export class Mover {
   /** the anchor the next tap of the hook takes */
   hook: Anchor | null = null;
   canHook?: (a: Anchor) => boolean;
+  /** stamina back a second, now */
+  protected get breath(): number { return M.staminaRegen; }
   /** eye to anchor: how far the hook reaches now */
   get hookReach(): number { return M.grappleRange; }
   /** the anchor the hero hangs on now */
@@ -136,7 +138,7 @@ export class Mover {
     this.stT += DT;
     this.hookCd -= DT;
     if (this.pendingHook && (this.pendingHook.left -= DT) <= 0) this.pendingHook = null;
-    if (this.st !== 'dodge' && this.st !== 'glide') this.stamina = Math.min(M.staminaMax, this.stamina + DT * M.staminaRegen);
+    if (this.st !== 'dodge' && this.st !== 'glide') this.stamina = Math.min(M.staminaMax, this.stamina + DT * this.breath);
 
     // the stick, turned by the camera
     const sy = Math.sin(look.yaw), cy = Math.cos(look.yaw);

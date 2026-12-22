@@ -1,0 +1,632 @@
+// How Ren Tao moves in the new city. Everything src/actors/mover.ts does, and: hands that catch a lip, runs along and up
+// walls, one dash in the air, marked holds, awnings, nets, deep water, and falls that hurt or kill. No renderer: tests,
+// bots and the game drive this one class, one fixed tick at a time.
+//
+// Whoever ticks it must slow the whole world by `pace` (his last moment before a deadly landing).
+import { Mover, type Controls, type Look } from '../actors/mover';
+import type { Anchor, Vec } from '../core/hook';
+import type { Place } from '../core/place';
+import { clamp, damp, lerp } from '../core/rng';
+import { M } from '../metrics';
+import { Catches, type CatchGeo, type Ending, type HoldFace, type Soft, type Water } from './catches';
+import { Fall, healthAfter, hurtBy, landing } from './falls';
+import { findLip, findWall, fits, freeWay, OFF_WALL, type Lip, type Wall } from './feel-walls';
+import { N } from './numbers';
+
+const DT = M.tick;
+const COS = (deg: number) => Math.cos((deg * Math.PI) / 180);
+/** every way round him, for hands that take whatever goes by */
+const ROUND = Array.from({ length: 8 }, (_, i) => [Math.sin((i * Math.PI) / 4), Math.cos((i * Math.PI) / 4)] as const);
+
+export type MoveEvent =
+  | { type: 'land'; drop: number; hurt: number; on: 'ground' | 'net' }
+  | { type: 'die'; drop: number; at: Vec }
+  | { type: 'catch'; wrench: boolean } | { type: 'over' } | { type: 'wallrun'; up: boolean } | { type: 'leap' } | { type: 'airdash' }
+  | { type: 'through'; soft: Soft } | { type: 'splash'; water: Water; drop: number } | { type: 'last' } | { type: 'slip' } | { type: 'grab' };
+
+/** a run on a wall, for the body and the camera too */
+export interface WallRun { nx: number; nz: number; x: number; z: number; up: boolean; /** the wall is on his left (1) or right (-1); 0 in front */ side: number; t: number; far: number; vy: number; ax: number; az: number }
+
+export class Climber extends Mover {
+  readonly catches: Catches;
+  readonly fall = new Fall();
+  /** his health; the fight's own when there is one */
+  vital: { hp: number; max: number } = { hp: 100, max: 100 };
+  onMove: ((e: MoveEvent) => void) | null = null;
+  /** 'easy': at the last moment the umbrella opens, or the hook flies, by itself */
+  easy = false;
+
+  wall: WallRun | null = null;
+  /** the lip he hangs from or goes over */
+  lip: Lip | null = null;
+  /** 0 to 1 of the way over it */
+  over = 0;
+  hold: HoldFace | null = null;
+  water: Water | null = null;
+  /** the last moment, and how long he has had of it (his own seconds); null: not now */
+  last: { t: number; pace: number } | null = null;
+  /** where this fall ends if nothing saves him; null on the ground, or held */
+  ending: Ending | null = null;
+  /** he stands at a deadly edge that he walked up to: the way it drops. Null: he does not */
+  edge: { x: number; z: number; t: number } | null = null;
+  /** a lip he could take now with a pressed jump, far down a fall */
+  near: Lip | null = null;
+  /** the umbrella was opened on an empty bar: only good for landing */
+  late = false;
+
+  private lastUsed = false;
+  private dashLeft = 1;
+  private dash = { x: 0, z: 0 };
+  /** walls run on since he last stood or held on */
+  private ran: { nx: number; nz: number; x: number; z: number }[] = [];
+  private noHands = 0;
+  private noWall = 0;
+  private asked = 0;
+  private onFoot = 0;
+  private wasDriven = false;
+  private path: { a: Vec; b: Vec; c: Vec; d: Vec; time: number } | null = null;
+  private ease: Vec | null = null;
+  private drift = 0;
+
+  constructor(place: Place, at: Vec, facing = Math.PI, catches?: Catches | CatchGeo) {
+    super(place, at, facing);
+    this.catches = catches instanceof Catches ? catches : new Catches(place.phys, catches);
+    this.glideCost = N.umbrellaCost;
+    this.fall.held(at.y);
+  }
+
+  /** how fast the world goes: 1, or slower in his last moment */
+  get pace(): number { return this.last?.pace ?? 1; }
+  get dead(): boolean { return this.st === 'dead'; }
+  get drop(): number { return this.fall.drop(this.pos.y); }
+  /** has he legs to jump, dash or run on a wall with? */
+  get legs(): boolean { return this.drop <= N.legsTo; }
+  /** breath comes back on the ground, on a lip and in water; never in the air or on the holds */
+  protected override get breath(): number { return this.grounded || this.st === 'hang' || this.st === 'swim' ? M.staminaRegen : 0; }
+  override get hookReach(): number { return this.last || (!this.grounded && this.vel.y < -N.hookFallSpeed) ? N.hookFalling : M.grappleRange; }
+  /** hands or feet on something that does not fall */
+  get heldFast(): boolean { return this.grounded || this.st === 'hang' || this.st === 'mantle' || this.st === 'climb' || this.st === 'swim'; }
+
+  override teleport(p: Vec, facing = this.facing): void {
+    super.teleport(p, facing);
+    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null;
+    this.late = false; this.noHands = this.noWall = this.asked = this.onFoot = 0;
+    this.grounded = true;
+    this.rested(p.y);
+  }
+  /** alive again, here */
+  revive(p: Vec, facing: number, hp: number): void { this.vital.hp = hp; this.teleport(p, facing); }
+  /** out of the fall and the slow time: he is held, and everything he has in the air is his again */
+  private rested(y: number): void {
+    this.fall.held(y);
+    this.airJumps = M.airJumps; this.dashLeft = 1; this.ran.length = 0; this.lastUsed = false; this.last = null; this.asked = 0;
+  }
+  private tell(e: MoveEvent): void { this.onMove?.(e); }
+
+  // ---------------------------------------------------------------- one tick
+  override tick(c: Controls, look: Look): void {
+    if (this.dead) { this.stT += DT; return; }
+    this.noHands -= DT; this.noWall -= DT; this.asked -= DT;
+    super.tick(c, look);
+    this.watch(c);
+  }
+  override drive(x: number, z: number, y?: number): void { this.wasDriven = true; super.drive(x, z, y); }
+
+  protected override tickState(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    switch (this.st) {
+      case 'hang': return this.tickHang(c, wx, wz, wl);
+      case 'mantle': return this.tickMantle(wl);
+      case 'wallrun': return this.tickWall(c, wx, wz, wl);
+      case 'airdash': return this.tickDash(c, wx, wz, wl);
+      case 'climb': return this.tickClimb(c, look, wx, wz, wl);
+      case 'swim': return this.tickSwim(c, wx, wz, wl);
+      default:
+    }
+    const st = this.st;
+    if (!this.grounded && (st === 'move' || st === 'dive' || st === 'dodge')) {
+      if (this.takeLip(c, wx, wz, wl) || this.takeHolds(c, wx, wz, wl)) return;
+      if (st === 'move' && this.takeWall(wx, wz, wl)) return;
+      // far down a fall a jump has nothing to push on: it opens the umbrella, at once
+      if (st === 'move' && !this.legs && this.asked > 0 && this.canOpen) { this.asked = 0; return this.startGlide(c); }
+    } else if (this.grounded && st === 'move' && wl > 0.5) {
+      // on foot, up against marked holds and still pushing
+      const h = this.catches.holdAt(this.pos, 0.3);
+      if (h && -(wx * h.nx + wz * h.nz) > 0.6) return this.startClimb(h);
+    }
+    super.tickState(c, look, wx, wz, wl);
+    if (st === 'dive' && this.st === 'dive') this.asked = 0;
+  }
+
+  /** after he moved: the count, the last moment, where this fall ends */
+  private watch(c: Controls): void {
+    const p = this.pos, st = this.st;
+    if (this.dead) return;
+    const w = this.catches.water(p);
+    if (w && Catches.deep(w) && st !== 'swim' && st !== 'hang' && st !== 'mantle' && st !== 'climb' && p.y < w.top - N.swimDeep * 0.75) this.startSwim(w);
+    if (this.grounded || st === 'hang' || st === 'mantle' || st === 'climb' || st === 'swim') { this.rested(p.y); this.ending = null; this.near = null; this.late = false; return; }
+    // the rope has bitten, or the umbrella holds
+    if (st === 'zip' && this.zip && this.zip.t >= M.grappleWindup) { this.rested(p.y); this.ending = null; return; }
+    // (it gives his legs nothing back: they have still nothing to push on)
+    if (st === 'glide' && this.vel.y > -N.umbrellaHeld) { this.fall.held(p.y); this.last = null; this.lastUsed = false; this.ending = null; return; }
+    this.fall.at(p.y);
+    if (st === 'vault' || st === 'zip') { this.ending = null; this.last = null; return; }
+    this.ending = this.catches.foresee(p, this.vel, this.drop);
+    const e = this.ending, deadly = !e || e.what === 'dead', h = e ? p.y - e.at.y : Infinity;
+    if (!this.last && !this.lastUsed && deadly && e && h <= N.lastHeight && this.vel.y < 0 && this.drop + h > N.fallDeadly && st !== 'glide') {
+      this.lastUsed = true;
+      this.last = { t: 0, pace: clamp(e.t / N.lastLeast, N.lastSlowest, N.lastSlow) };
+      this.tell({ type: 'last' });
+      if (this.easy) this.saveHim(c);
+    } else if (this.last) {
+      this.last.t += DT / this.last.pace;
+      if (!deadly || st === 'glide') this.last = null;
+    }
+  }
+  /** easy: what saves him comes by itself */
+  private saveHim(c: Controls): void {
+    if (this.umbrella) return this.startGlide(c);
+    this.aimHook({ yaw: this.facing + Math.PI, pitch: 0 });
+    if (this.hook) this.hookTo(this.hook);
+  }
+
+  // ---------------------------------------------------------------- his place, tick by tick
+  protected override integrate(): void {
+    const st = this.st;
+    if (st === 'hang' || st === 'mantle' || st === 'climb') {
+      this.grounded = false;
+      this.place.phys.teleport(this.cap, this.pos.x, this.pos.y + M.bodyRadius + M.bodyHalfHeight, this.pos.z);
+      return;
+    }
+    this.guardEdge();
+    // an awning or a sign goes under a long fall; it holds him who only steps on to it
+    if (this.vel.y < 0 && !this.grounded && st !== 'glide') this.goThrough();
+    super.integrate();
+    if (st === 'swim') { this.grounded = false; return; }
+    this.onFoot = this.grounded && Math.hypot(this.vel.x, this.vel.z) > 0.6 && Math.hypot(this.push.x, this.push.z) > 0.05 ? this.onFoot + DT : 0;
+    this.wasDriven = false;
+  }
+  private goThrough(): void {
+    // (two ticks ahead: what is broken now is out of the way by the next)
+    const p = this.pos, dy = this.vel.y * DT * 2 - 0.15;
+    if (landing(this.drop - dy) === 'clean') return;
+    for (const x of this.catches.softs) {
+      const s = x.s, top = s.y + s.hy;
+      if (x.broken || s.kind === 'net' || p.y < s.y - s.hy || p.y + dy > top || Math.abs(p.x - s.x) > s.hx + M.bodyRadius || Math.abs(p.z - s.z) > s.hz + M.bodyRadius) continue;
+      this.catches.breakIt(s);
+      this.fall.broken(p.y);
+      this.vel.y *= N.awningSlows; this.vel.x *= 0.7; this.vel.z *= 0.7;
+      if (this.st === 'dive') this.enter('move');
+      this.last = null; this.lastUsed = false;
+      this.tell({ type: 'through', soft: s });
+    }
+  }
+
+  protected override land(): void {
+    const drop = this.drop, st = this.st, under = this.catches.softOf(this.place.phys.cast(this.pos.x, this.pos.y + 0.3, this.pos.z, 0, -1, 0, 0.8)?.collider);
+    if (st === 'swim') return;
+    // the rope drags him over the floor; it has no time to save him from a fall that ends before it bites
+    if (st === 'zip' && landing(drop) !== 'dead') return;
+    this.vault = null;
+    if (under?.kind === 'net') { this.setVel(this.vel.x * 0.3, -2, this.vel.z * 0.3); this.enter(landing(drop) === 'clean' ? 'move' : 'stun'); this.tell({ type: 'land', drop, hurt: 0, on: 'net' }); return; }
+    const what = landing(drop);
+    if (what === 'dead') return this.die(drop);
+    if (what === 'hurt') {
+      const was = this.vital.hp;
+      this.vital.hp = healthAfter(was, this.vital.max, drop);
+      this.setVel(0, -2, 0); this.enter('stun');
+      this.tell({ type: 'land', drop, hurt: was - this.vital.hp, on: 'ground' });
+      return;
+    }
+    if (st === 'dive') { this.setVel(0, -2, 0); this.enter('stun'); } else if (st !== 'move' && st !== 'dodge' && st !== 'stun') this.enter('move');
+    this.wall = null;
+    if (drop > 1) this.tell({ type: 'land', drop, hurt: 0, on: 'ground' });
+  }
+  /** he dies here: the fall's own end, or whatever else kills him */
+  die(drop = 0): void {
+    this.vital.hp = 0; this.wall = null; this.lip = null; this.hold = null; this.zip = null; this.last = null; this.ending = null;
+    this.setVel(0, 0, 0); this.enter('dead');
+    this.tell({ type: 'die', drop, at: { ...this.pos } });
+  }
+  /** what a fall of this many metres would take from him now (0 to 1 of full health) */
+  static cost = hurtBy;
+
+  // ---------------------------------------------------------------- the edge of a deadly drop
+  /** At a walk, a dodge, a lunge or a shove he stops at it. Only a run or a jump takes him off. */
+  private guardEdge(): void {
+    const was = this.edge;
+    this.edge = null;
+    if (!this.grounded || (this.st !== 'move' && this.st !== 'dodge' && this.st !== 'stun')) return;
+    const v = this.vel, s = Math.hypot(v.x, v.z), p = this.pos;
+    if (this.st === 'move' && !this.wasDriven && (this.sprinting || (this.onFoot >= N.edgeRun && s > M.walkSpeed * 1.3))) return;
+    // standing at it, with the stick still over the drop
+    const pl = Math.hypot(this.push.x, this.push.z), use = s > 0.05 ? { x: v.x / s, z: v.z / s } : pl > 0.1 ? { x: this.push.x / pl, z: this.push.z / pl } : null;
+    if (!use) return;
+    const ahead = N.edgeAhead + s * DT, bad = (x: number, z: number) => this.catches.deadly(p.x + x * ahead, p.y, p.z + z * ahead);
+    if (!bad(use.x, use.z)) return;
+    this.edge = { x: use.x, z: use.z, t: (was?.t ?? 0) + DT };
+    // along the edge if he comes at it from the side; else no further
+    for (const a of [0.5, -0.5, 0.95, -0.95, 1.35, -1.35]) {
+      const x = use.x * Math.cos(a) + use.z * Math.sin(a), z = use.z * Math.cos(a) - use.x * Math.sin(a);
+      if (!bad(x, z)) { const k = Math.abs(a) > 1.2 ? 0 : s * Math.cos(a); v.x = x * k; v.z = z * k; return; }
+    }
+    v.x = v.z = 0;
+  }
+
+  // ---------------------------------------------------------------- a lip
+  /** hands on whatever lip goes by: by themselves at first, later on a pressed jump */
+  private takeLip(c: Controls, wx: number, wz: number, wl: number): boolean {
+    this.near = null;
+    const v = this.vel, deep = this.drop > N.ledgeByItself;
+    if (this.noHands > 0 || v.y > 2) return false;
+    if (!deep) {
+      const s = Math.hypot(v.x, v.z), by = wl > 0.1 ? [wx, wz] : s > 1 ? [v.x / s, v.z / s] : null;
+      if (!by) return false;
+      const lip = findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut);
+      if (!lip || (wl > 0.1 && wx * lip.nx + wz * lip.nz > -0.3)) return false;
+      this.catchLip(lip, false);
+      return true;
+    }
+    // further down: he must ask for it. A jump that finds no lip yet is remembered a moment
+    if (c.consume('jump')) {
+      if (this.legs && this.airJumps > 0 && !this.reach(v)) { this.airJump(wx, wz, wl); return false; }
+      this.asked = N.ledgePress;
+    }
+    const lip = this.near = this.reach(v);
+    if (!lip || this.asked <= 0) return false;
+    this.catchLip(lip, true);
+    return true;
+  }
+  /** the nearest lip any way round him, over all he falls in this tick */
+  private reach(v: Vec): Lip | null {
+    let best: Lip | null = null, least = Infinity;
+    const fallen = Math.max(0, -v.y * DT);
+    for (const [x, z] of ROUND) {
+      const lip = findLip(this.place.phys, this.pos, x, z, N.handLow, N.handReach + fallen, N.handOutFalling);
+      if (!lip) continue;
+      const d = Math.hypot(lip.x - this.pos.x, lip.z - this.pos.z);
+      if (d < least) { least = d; best = lip; }
+    }
+    return best;
+  }
+  private airJump(wx: number, wz: number, wl: number): void {
+    this.airJumps--;
+    this.jump(M.airJumpSpeed, false);
+    if (wl > 0.1) { const s = Math.max(M.runSpeed, Math.hypot(this.vel.x, this.vel.z)); this.vel.x = wx * s; this.vel.z = wz * s; }
+  }
+  private catchLip(lip: Lip, wrench: boolean): void {
+    if (wrench) this.vital.hp = Math.max(1, this.vital.hp - N.ledgeCost * this.vital.max);
+    this.lip = lip; this.wall = null; this.hold = null; this.over = 0;
+    this.facing = Math.atan2(-lip.nx, -lip.nz);
+    this.sprinting = false; this.grounded = false;
+    this.setVel(0, 0, 0);
+    this.tell({ type: 'catch', wrench });
+    this.rested(this.pos.y);
+    if (!wrench && lip.stand && lip.y - this.pos.y < N.hangBelow) return this.goOver(N.clamberTime);
+    this.ease = { ...this.pos };
+    this.enter('hang');
+  }
+  private hangAt(lip: Lip): Vec { return { x: lip.x + lip.nx * OFF_WALL, y: lip.y - N.hangDrop, z: lip.z + lip.nz * OFF_WALL }; }
+  private put(x: number, y: number, z: number): void { this.pos.x = x; this.pos.y = y; this.pos.z = z; }
+
+  private tickHang(c: Controls, wx: number, wz: number, wl: number): void {
+    const lip = this.lip!, at = this.hangAt(lip), k = Math.min(1, this.stT / 0.1), e = this.ease;
+    // (his hands are there at once; the rest of him swings in under them. Never through a floor)
+    if (e && k < 1) this.put(lerp(e.x, at.x, k), Math.max(lerp(e.y, at.y, k), at.y), lerp(e.z, at.z, k)); else { this.ease = null; this.put(at.x, at.y, at.z); }
+    this.setVel(0, 0, 0);
+    if (this.stT < 0.1) return;
+    const into = -(wx * lip.nx + wz * lip.nz) * wl, jump = c.consume('jump');
+    if (jump && into < -0.4) return this.leapOff(lip.nx, lip.nz, wx, wz);
+    if ((jump || into > 0.5) && lip.stand) return this.goOver(N.mantleTime);
+    // no room up there, or just hands' width: a leap, for the next one up
+    if (jump) { this.noHands = 0.22; this.lip = null; this.jump(M.jumpSpeed, false); this.enter('move'); return; }
+    if (c.consume('dodge')) return this.letGo(lip.nx, lip.nz);
+    // hand over hand along it
+    const tx = lip.nz, tz = -lip.nx, side = (wx * tx + wz * tz) * wl;
+    if (Math.abs(side) < 0.35) return;
+    const s = Math.sign(side) * N.shimmySpeed * DT, to = { x: at.x + tx * s, y: at.y, z: at.z + tz * s };
+    const next = findLip(this.place.phys, { x: to.x + lip.nx * 0.06, y: to.y, z: to.z + lip.nz * 0.06 }, -lip.nx, -lip.nz, N.hangDrop - 0.35, N.hangDrop + 0.35, N.handOut);
+    if (!next || !fits(this.place.phys, to.x, next.y - N.hangDrop, to.z)) return this.roundCorner(lip, tx * Math.sign(side), tz * Math.sign(side));
+    this.lip = next;
+    this.facing = Math.atan2(-next.nx, -next.nz);
+    this.vel.x = (tx * s) / DT; this.vel.z = (tz * s) / DT;
+    const p = this.hangAt(next);
+    this.put(p.x, p.y, p.z);
+  }
+  /** Hand over hand along (tx, tz) he has come to a corner: round it, or on to the wall that stands in his way. */
+  private roundCorner(lip: Lip, tx: number, tz: number): void {
+    const phys = this.place.phys, y = lip.y - N.hangDrop, lo = N.hangDrop - 0.35, hi = N.hangDrop + 0.35, at = this.hangAt(lip);
+    const outer = { x: lip.x + tx * (OFF_WALL + 0.12) - lip.nx * 0.12, y, z: lip.z + tz * (OFF_WALL + 0.12) - lip.nz * 0.12 };
+    const next = findLip(phys, at, tx, tz, lo, hi, N.handOut) ?? (fits(phys, outer.x, y, outer.z) ? findLip(phys, outer, -tx, -tz, lo, hi, N.handOut) : null);
+    if (!next || next.nx * lip.nx + next.nz * lip.nz > 0.85) return;
+    const to = this.hangAt(next);
+    if (!fits(phys, to.x, to.y, to.z)) return;
+    this.lip = next;
+    this.facing = Math.atan2(-next.nx, -next.nz);
+    this.ease = { ...this.pos };
+    this.enter('hang');
+  }
+  private goOver(time: number): void {
+    const lip = this.lip!, to = lip.stand!, up = lip.y + 0.05;
+    this.ease = null;
+    this.path = { a: { ...this.pos }, b: { x: lip.x + lip.nx * OFF_WALL, y: up, z: lip.z + lip.nz * OFF_WALL }, c: { x: to.x, y: Math.max(up, to.y), z: to.z }, d: { ...to }, time };
+    this.over = 0;
+    this.enter('mantle');
+  }
+  private tickMantle(wl: number): void {
+    const { a, b, c, d, time } = this.path!, k = this.over = Math.min(1, this.stT / time), was = { ...this.pos };
+    const step = (p: Vec, q: Vec, t: number) => this.put(lerp(p.x, q.x, t), lerp(p.y, q.y, t), lerp(p.z, q.z, t));
+    if (k < 0.6) { const t = k / 0.6; step(a, b, 1 - (1 - t) * (1 - t)); } else if (k < 0.92) step(b, c, (k - 0.6) / 0.32); else step(c, d, (k - 0.92) / 0.08);
+    this.setVel((this.pos.x - was.x) / DT, (this.pos.y - was.y) / DT, (this.pos.z - was.z) / DT);
+    if (k < 1) return;
+    const lip = this.lip!, go = wl > 0.5 ? M.runSpeed * 0.7 : 0.5;
+    this.setVel(-lip.nx * go, -2, -lip.nz * go);
+    this.lip = null; this.path = null; this.over = 0;
+    this.enter('move');
+    this.grounded = true;
+    this.tell({ type: 'over' });
+  }
+  private leapOff(nx: number, nz: number, wx: number, wz: number): void {
+    this.lip = null; this.hold = null; this.noHands = N.letGoTime; this.noWall = 0.15;
+    this.jump(M.jumpSpeed, false);
+    this.vel.x = nx * N.climbLeap + wx; this.vel.z = nz * N.climbLeap + wz;
+    this.facing = Math.atan2(this.vel.x, this.vel.z);
+    this.enter('move');
+    this.tell({ type: 'leap' });
+  }
+  /** opens his hands */
+  letGo(nx = 0, nz = 0): void {
+    this.lip = null; this.hold = null; this.noHands = N.letGoTime; this.noWall = N.letGoTime;
+    this.setVel(nx * 0.6, -0.5, nz * 0.6);
+    this.airT = 0; this.coyote = 0;
+    this.enter('move');
+  }
+
+  // ---------------------------------------------------------------- a run on a wall
+  private used(w: Wall): boolean {
+    return this.ran.some((r) => r.nx * w.nx + r.nz * w.nz > 0.85 && Math.abs((w.x - r.x) * r.nx + (w.z - r.z) * r.nz) < 0.8);
+  }
+  private takeWall(wx: number, wz: number, wl: number): boolean {
+    const v = this.vel, s = Math.hypot(v.x, v.z);
+    if (this.noWall > 0 || s < N.wallFrom || wl < 0.3 || !this.legs || v.y < -11 || v.y > 8.5) return false;
+    const x = v.x / s, z = v.z / s, ahead = M.bodyRadius + N.wallOut + s * DT;
+    // ahead of him, or beside him where the stick leans into it
+    let w = findWall(this.place.phys, this.pos, x, z, ahead + 0.25);
+    if (!w || w.far > ahead) {
+      const side = wx * z - wz * x; // which way the stick leans from where he goes
+      w = Math.abs(side) < 0.1 ? null : findWall(this.place.phys, this.pos, side > 0 ? z : -z, side > 0 ? -x : x, ahead);
+    }
+    if (!w || this.used(w)) return false;
+    const into = -(wx * w.nx + wz * w.nz), head = -(x * w.nx + z * w.nz);
+    if (into < 0.12) return false;
+    if (head > COS(N.wallHeadOn)) {
+      if (into < 0.6 || this.ran.length || freeWay(this.place.phys, this.pos, 0, 1, 0, 0.8) < 0.8) return false;
+      this.startWall(w, true, 0, 0);
+      return true;
+    }
+    const tx = w.nz, tz = -w.nx, along = x * tx + z * tz, k = Math.sign(along);
+    if (Math.abs(along) * s < N.wallFrom * 0.75 || (wx * tx + wz * tz) * k < 0.2) return false;
+    this.startWall(w, false, tx * k, tz * k);
+    return true;
+  }
+  private startWall(w: Wall, up: boolean, ax: number, az: number): void {
+    const first = this.ran.length === 0;
+    this.ran.push({ nx: w.nx, nz: w.nz, x: w.x, z: w.z });
+    // (the way out of the wall is on his right when the wall is on his left)
+    const side = up ? 0 : Math.sign(az * w.nx - ax * w.nz);
+    this.wall = { nx: w.nx, nz: w.nz, x: w.x, z: w.z, up, side, t: 0, far: 0, vy: up ? (2 * N.wallUp) / N.wallUpTime : first ? N.wallLift : Math.min(0, this.vel.y * 0.4), ax, az };
+    this.facing = up ? Math.atan2(-w.nx, -w.nz) : Math.atan2(ax, az);
+    this.jumpCut = false;
+    this.enter('wallrun');
+    this.tell({ type: 'wallrun', up });
+  }
+  private tickWall(c: Controls, wx: number, wz: number, wl: number): void {
+    const r = this.wall!, v = this.vel;
+    r.t += DT;
+    const hug = 1.2, away = (wx * r.nx + wz * r.nz) * wl;
+    const at = findWall(this.place.phys, this.pos, -r.nx, -r.nz, M.bodyRadius + 0.6);
+    const jump = c.consume('jump');
+    if (jump) return this.leapWall(r, wx, wz, wl);
+    // hands first: the top of the wall ends a run up it
+    if (this.noHands <= 0 && wl > 0.1) {
+      const lip = findLip(this.place.phys, this.pos, r.up ? -r.nx : wx, r.up ? -r.nz : wz, N.handLow, r.up ? N.handReach : N.hangBelow, N.handOut);
+      if (lip && (r.up || r.t > 0.15)) return this.catchLip(lip, false);
+    }
+    if (!at || away > 0.45 || wl < 0.2) return this.endWall(r, !at);
+    if (r.up) {
+      const vy = r.vy * (1 - (r.t - DT / 2) / N.wallUpTime);
+      if (vy <= 0) return this.endWall(r, false);
+      this.setVel(-r.nx * hug, vy, -r.nz * hug);
+      return;
+    }
+    // round a tower it turns with the wall
+    r.nx = at.nx; r.nz = at.nz; r.x = at.x; r.z = at.z;
+    const k = Math.sign(r.ax * r.nz - r.az * r.nx) || 1;
+    r.ax = r.nz * k; r.az = -r.nx * k;
+    r.vy -= N.wallSink * DT;
+    r.far += Math.hypot(v.x, v.z) * DT;
+    if (r.far >= N.wallAlong || r.t > 1.3) return this.endWall(r, false);
+    const s = damp(Math.max(N.wallFrom, v.x * r.ax + v.z * r.az), N.wallSpeed, 10, DT), gap = at.far - OFF_WALL;
+    this.setVel(r.ax * s - r.nx * gap * 8, r.vy, r.az * s - r.nz * gap * 8);
+    this.facing = Math.atan2(r.ax, r.az);
+    if (freeWay(this.place.phys, this.pos, r.ax, 0, r.az, 0.35) < 0.3) this.endWall(r, false);
+  }
+  /** off its end he keeps his speed; off its top or let go of, he drops away */
+  private endWall(r: WallRun, ranOut: boolean): void {
+    this.ran[this.ran.length - 1] = { nx: r.nx, nz: r.nz, x: r.x, z: r.z };
+    this.wall = null; this.noWall = 0.12;
+    if (!ranOut) { this.vel.x += r.nx * 1.6; this.vel.z += r.nz * 1.6; }
+    this.airT = M.jumpCutTime;
+    this.enter('move');
+  }
+  private leapWall(r: WallRun, wx: number, wz: number, wl: number): void {
+    const first = this.ran.length === 1, v = this.vel;
+    this.ran[this.ran.length - 1] = { nx: r.nx, nz: r.nz, x: r.x, z: r.z };
+    this.wall = null; this.noWall = 0.12;
+    if (r.up) {
+      // from a run up it, the leap is his second jump: on up, or off backwards, as the stick says. Without one he only drops off
+      const back = (wx * r.nx + wz * r.nz) * wl > -0.2;
+      if (this.airJumps > 0) { this.airJumps--; this.jump(M.airJumpSpeed, false); } else { this.vel.y = Math.min(v.y, 2); this.jumps++; }
+      if (back) { v.x = r.nx * N.wallLeapOut * 1.2 + wx * 2; v.z = r.nz * N.wallLeapOut * 1.2 + wz * 2; this.facing = Math.atan2(v.x, v.z); } else { v.x = -r.nx * 1.5; v.z = -r.nz * 1.5; this.noWall = 0; }
+    } else {
+      const s = Math.max(N.wallSpeed, v.x * r.ax + v.z * r.az);
+      this.jump(first ? N.wallLeap : N.wallLeapTired, false);
+      v.x = r.ax * s * 0.9 + r.nx * N.wallLeapOut; v.z = r.az * s * 0.9 + r.nz * N.wallLeapOut;
+      this.facing = Math.atan2(v.x, v.z);
+    }
+    this.enter('move');
+    this.tell({ type: 'leap' });
+  }
+
+  // ---------------------------------------------------------------- the dash in the air, and the dive
+  protected override dodgeInAir(wx: number, wz: number, wl: number): boolean {
+    if (this.dashLeft > 0 && this.legs && wl > 0.1 && this.stamina >= this.dodgeCost) {
+      this.dashLeft--; this.stamina -= this.dodgeCost;
+      this.dash = { x: wx, z: wz };
+      this.facing = Math.atan2(wx, wz);
+      this.enter('airdash');
+      this.tell({ type: 'airdash' });
+      return true;
+    }
+    super.dodgeInAir(wx, wz, wl);
+    // (never the ground's dodge up here: he has had his)
+    return true;
+  }
+  private tickDash(c: Controls, wx: number, wz: number, wl: number): void {
+    const s = N.dashLength / N.dashTime, d = this.dash;
+    this.setVel(d.x * s, 0, d.z * s);
+    if (this.takeLip(c, d.x, d.z, 1)) return;
+    // short of a wall he stops, or goes on along it
+    const wall = freeWay(this.place.phys, this.pos, d.x, 0, d.z, s * DT + 0.1) < s * DT + 0.1;
+    if (!wall && this.stT < N.dashTime) return;
+    this.setVel(d.x * N.dashKeep, 0, d.z * N.dashKeep);
+    this.airT = M.jumpCutTime;
+    this.enter('move');
+    if (wall) this.takeWall(wl > 0.1 ? wx : d.x, wl > 0.1 ? wz : d.z, 1);
+  }
+
+  // ---------------------------------------------------------------- marked holds
+  private takeHolds(c: Controls, wx: number, wz: number, wl: number): boolean {
+    if (this.noHands > 0 || this.vel.y > 5) return false;
+    const deep = this.drop > N.ledgeByItself, h = this.catches.holdAt(this.pos, deep ? N.handOutFalling : N.handOut);
+    if (!h) return false;
+    if (deep) { if (this.asked <= 0) return false; this.vital.hp = Math.max(1, this.vital.hp - N.ledgeCost * this.vital.max); this.tell({ type: 'catch', wrench: true }); }
+    else if (wl < 0.1 || -(wx * h.nx + wz * h.nz) < 0.3) return false;
+    void c;
+    this.startClimb(h);
+    return true;
+  }
+  private startClimb(h: HoldFace): void {
+    this.hold = h; this.wall = null; this.grounded = false; this.sprinting = false;
+    this.facing = Math.atan2(-h.nx, -h.nz);
+    this.setVel(0, 0, 0);
+    this.rested(this.pos.y);
+    this.enter('climb');
+    this.tell({ type: 'grab' });
+  }
+  private tickClimb(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx;
+    if (c.consume('jump')) return this.leapOff(h.nx, h.nz, wx, wz);
+    if (c.consume('dodge')) return this.letGo(h.nx, h.nz);
+    if (this.stamina <= 0) { this.letGo(h.nx, h.nz); this.tell({ type: 'slip' }); return; }
+    // stick up is up; across is across as the camera sees the wall
+    const right = Math.cos(look.yaw) * tx - Math.sin(look.yaw) * tz;
+    let up = c.move.y, across = c.move.x * (right < 0 ? -1 : 1);
+    const l = Math.hypot(up, across);
+    if (l > 1) { up /= l; across /= l; }
+    if (wl < 0.15) up = across = 0;
+    const side = (p.x - h.x) * tx + (p.z - h.z) * tz, room = Math.max(0, h.half - 0.3);
+    let dy = up * N.climbSpeed * DT;
+    const ds = clamp(side + across * N.climbSide * DT, -room, room);
+    if (dy > 0) {
+      // over the top of the holds: a lip, and he is up
+      const lip = findLip(phys, p, -h.nx, -h.nz, N.handLow, N.hangDrop + 0.1, N.handOut);
+      if (lip?.stand) { this.hold = null; this.lip = lip; return this.goOver(N.mantleTime); }
+      dy = Math.min(dy, Math.max(0, h.y1 - 1.7 - p.y), freeWay(phys, p, 0, 1, 0, dy + 0.05));
+    } else if (dy < 0) {
+      const foot = phys.sweepBall(M.bodyRadius - 0.05, p.x, p.y + M.bodyRadius, p.z, 0, -1, 0, -dy + 0.1);
+      if (foot < -dy + 0.08 || p.y + dy < h.y0 - 0.3) { this.letGo(); this.noHands = 0.1; this.vel.y = -1; return; }
+    }
+    const k = Math.min(1, this.stT / 0.12), x = h.x + tx * ds + h.nx * OFF_WALL, z = h.z + tz * ds + h.nz * OFF_WALL;
+    const was = { ...p };
+    this.put(lerp(p.x, x, k), p.y + dy, lerp(p.z, z, k));
+    this.setVel((p.x - was.x) / DT, dy / DT, (p.z - was.z) / DT);
+    this.facing = Math.atan2(-h.nx, -h.nz);
+    if (Math.abs(dy) > 1e-5 || Math.abs(ds - side) > 1e-5) this.stamina -= N.climbCost * DT;
+  }
+
+  // ---------------------------------------------------------------- the umbrella
+  private get canOpen(): boolean { return this.umbrella && (this.stamina > 5 || this.last !== null); }
+  protected override startGlide(c: Controls): void {
+    c.consume('jump', 1); // the press that opened it must not fold it
+    this.late = this.stamina <= 5;
+    this.sprinting = false;
+    this.enter('glide');
+  }
+  protected override tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
+    const was = this.vel.y;
+    // (it lands him, no more: an empty bar does not fold it again)
+    if (this.late) this.stamina = Math.max(this.stamina, 0.5);
+    super.tickGlide(c, look, wx, wz, wl);
+    if (this.late) { const s = Math.hypot(this.vel.x, this.vel.z), k = s > N.umbrellaLate ? N.umbrellaLate / s : 1; this.vel.x *= k; this.vel.z *= k; }
+    // it does not stop a fall at once: it takes hold
+    if (was < -M.glideOpen) this.vel.y = Math.min(-M.glideOpen, was + N.umbrellaBrake * DT);
+  }
+  protected override tickDive(c: Controls, wx: number, wz: number, wl: number): void {
+    if (c.consume('jump')) this.asked = N.ledgePress;
+    if (this.asked > 0) { this.asked = 0; if (this.canOpen) return this.startGlide(c); return this.enter('move'); }
+    super.tickDive(c, wx, wz, wl);
+  }
+
+  // ---------------------------------------------------------------- the hook
+  /** In his last moment any hold he could reach is marked, wherever he looks. */
+  protected override aimHook(look: Look): void {
+    super.aimHook(look);
+    if (this.hook || !this.last || this.st === 'zip' || this.st === 'vault') return;
+    const eye = this.eye, cp = Math.cos(look.pitch), f = { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp };
+    let best: Anchor | null = null, most = -Infinity;
+    for (const a of [...this.place.anchors.near(eye, this.hookReach), ...this.moreHooks(eye)]) {
+      const dx = a.x - eye.x, dy = a.y - eye.y, dz = a.z - eye.z, d = Math.hypot(dx, dy, dz);
+      if (d < M.grappleMin || d > this.hookReach || (this.canHook && !this.canHook(a)) || !this.lineClear(eye, a)) continue;
+      const s = (dx * f.x + dy * f.y + dz * f.z) / d - d / this.hookReach;
+      if (s > most) { most = s; best = a; }
+    }
+    this.hook = best;
+  }
+  override hookTo(a: Anchor): void { this.wall = null; this.lip = null; this.hold = null; super.hookTo(a); }
+
+  // ---------------------------------------------------------------- deep water
+  private startSwim(w: Water): void {
+    const drop = this.drop;
+    this.water = w; this.wall = null; this.zip = null; this.vault = null; this.sprinting = false;
+    this.vel.x *= 0.4; this.vel.z *= 0.4;
+    this.drift = 0;
+    this.enter('swim');
+    this.tell({ type: 'splash', water: w, drop });
+  }
+  private tickSwim(c: Controls, wx: number, wz: number, wl: number): void {
+    const w = this.water!, p = this.pos, v = this.vel;
+    if (this.catches.water(p) !== w) { this.water = null; return this.enter('move'); }
+    // down as far as the fall takes him, never to the bottom; then up
+    const want = clamp((w.top - N.swimDeep - p.y) * 2.6, -2, 2.6);
+    v.y = v.y < -4 ? Math.max(damp(v.y, 0, 9, DT), -(p.y - w.floor - 0.1) * 8) : damp(v.y, want, 5, DT);
+    // left alone he makes for the nearest way out
+    this.drift = wl > 0.1 ? 0 : this.drift + DT;
+    let x = wx * wl, z = wz * wl;
+    if (this.drift > 0.3 && v.y > -1) {
+      const out = this.wayOut(w), dx = out.x - p.x, dz = out.z - p.z, d = Math.hypot(dx, dz) || 1;
+      x = dx / d; z = dz / d;
+    }
+    this.steer(x, z, N.swimSpeed, 5);
+    const l = Math.hypot(x, z);
+    if (l > 0.1) this.face(x / l, z / l, 6);
+    if (l < 0.1 || p.y < w.top - N.swimDeep - 0.5) return;
+    const lip = findLip(this.place.phys, p, x / l, z / l, N.handLow, N.handReach, N.handOut);
+    if (lip?.stand && lip.y > w.top - 0.3) { this.water = null; this.lip = lip; this.facing = Math.atan2(-lip.nx, -lip.nz); this.setVel(0, 0, 0); this.goOver(N.mantleTime * 1.4); this.tell({ type: 'catch', wrench: false }); }
+  }
+  private wayOut(w: Water): { x: number; z: number } {
+    const p = this.pos;
+    if (w.outs?.length) return w.outs.reduce((a, b) => (Math.hypot(b.x - p.x, b.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? b : a));
+    const sides = [{ x: w.x0 - 1, z: p.z, d: p.x - w.x0 }, { x: w.x1 + 1, z: p.z, d: w.x1 - p.x }, { x: p.x, z: w.z0 - 1, d: p.z - w.z0 }, { x: p.x, z: w.z1 + 1, d: w.z1 - p.z }];
+    return sides.reduce((a, b) => (b.d < a.d ? b : a));
+  }
+}

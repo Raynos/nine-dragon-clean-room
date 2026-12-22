@@ -1,0 +1,86 @@
+// Dying is quick. The picture is black as he hits, and he stands again near where he left the ground, not where he fell.
+// Nothing is taken from him: coins, finds, the mission's step and beaten foes are not this file's, and it never asks for them.
+import type { Vec } from '../core/hook';
+import { isOpenGround, onPlatform } from '../core/safe-ground';
+import { M } from '../metrics';
+import type { Climber } from './climber';
+import { N } from './numbers';
+
+interface Spot { at: Vec; facing: number; /** metres of floor all round him before a deadly edge */ room: number }
+/** how often a spot is looked at (s), how many are kept, and how far apart (m) */
+const EVERY = 0.2, KEEP = 24, APART = 1.2;
+const ROOMS = [1.3, 0.6] as const;
+const WAYS = Array.from({ length: 8 }, (_, i) => [Math.sin((i * Math.PI) / 4), Math.cos((i * Math.PI) / 4)] as const);
+
+export class Back {
+  /** 0 clear to 1 black: what the page lays over the picture */
+  black = 0;
+  /** seconds foes still hold off */
+  calm = 0;
+  deaths = 0;
+  /** where he last stood on his own feet, and his health then */
+  readonly left = { at: { x: 0, y: 0, z: 0 }, hp: 0 };
+  /** seconds from the blow to his legs again, last time */
+  took = 0;
+  onBack: (() => void) | null = null;
+  /** where he goes back to when a ride has moved on: the ride, or its next stop (src/move/cars.ts). Null: the ground knows */
+  aboard: (() => { at: Vec; facing: number } | null) | null = null;
+  private readonly spots: Spot[] = [];
+  private t = 0;
+  private dead = -1;
+
+  constructor(readonly hero: Climber, private readonly start: () => { at: Vec; facing: number }) { this.placed(); }
+
+  /** he was put somewhere on purpose */
+  placed(): void {
+    this.spots.length = 0;
+    this.dead = -1; this.black = 0;
+    Object.assign(this.left.at, this.hero.pos); this.left.hp = this.hero.vital.hp;
+  }
+
+  /** once a tick of real time, after the hero: `dt` seconds on the player's clock */
+  tick(dt: number): void {
+    const h = this.hero;
+    this.calm = Math.max(0, this.calm - dt);
+    if (h.dead) {
+      if (this.dead < 0) { this.dead = 0; this.deaths++; this.black = 1; }
+      this.dead += dt;
+      if (this.dead >= N.blackTime) this.back();
+      return;
+    }
+    if (this.black > 0) this.black = Math.max(0, this.black - dt / N.fadeTime);
+    if (!h.grounded) return;
+    if (h.st === 'move' || h.st === 'dodge') { Object.assign(this.left.at, h.pos); this.left.hp = h.vital.hp; }
+    if ((this.t -= dt) > 0 || h.st !== 'move') return;
+    this.t = EVERY;
+    this.look();
+  }
+
+  private look(): void {
+    const h = this.hero, p = h.pos, phys = h.place.phys, last = this.spots.at(-1);
+    if (last && Math.hypot(last.at.x - p.x, last.at.y - p.y, last.at.z - p.z) < APART && last.room >= ROOMS[0]) return;
+    if (!isOpenGround(phys, p.x, p.y, p.z) || onPlatform(phys, p.x, p.y, p.z)) return;
+    // (not on an awning: it may not be there when he comes back)
+    if (h.catches.softOf(phys.cast(p.x, p.y + 0.3, p.z, 0, -1, 0, 0.8)?.collider)) return;
+    const room = ROOMS.find((r) => WAYS.every(([x, z]) => !h.catches.deadly(p.x + x * r, p.y, p.z + z * r))) ?? 0;
+    this.spots.push({ at: { ...p }, facing: h.facing, room });
+    if (this.spots.length > KEEP) this.spots.shift();
+  }
+
+  /** the best of the spots near where he left the ground: with floor all round it, then the latest */
+  choose(): { at: Vec; facing: number } {
+    const away = (s: Spot) => Math.hypot(s.at.x - this.left.at.x, s.at.y - this.left.at.y, s.at.z - this.left.at.z);
+    const near = this.spots.filter((s) => away(s) < N.backWithin - 0.5);
+    for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).at(-1); if (s) return s; }
+    return this.spots.at(-1) ?? this.start();
+  }
+  private back(): void {
+    const h = this.hero, to = this.aboard?.() ?? this.choose();
+    h.catches.mend();
+    h.revive({ x: to.at.x, y: to.at.y + M.bodySkin, z: to.at.z }, to.facing, Math.max(this.left.hp, N.backHealth * h.vital.max));
+    this.took = this.dead;
+    this.dead = -1;
+    this.calm = N.backCalm;
+    this.onBack?.();
+  }
+}

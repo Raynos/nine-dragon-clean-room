@@ -40,9 +40,9 @@ export const MOVES = {
   wallSteep: start(15, 'deg', 'a wall leans no more than this'),
 
   // ---- the dash in the air
-  dashLength: start(8, 'm', 'plan'),
-  dashTime: start(0.25, 's', 'plan'),
-  dashKeep: start(11, 'm/s', 'level speed left when it is over'),
+  dashLength: start(6, 'm', 'the plan guessed 8: with two jumps that crossed 24 m, further than the hook reaches'),
+  dashTime: start(0.2, 's', 'the plan guessed 0.25'),
+  dashKeep: start(8, 'm/s', 'level speed left when it is over'),
 
   // ---- marked holds
   climbSpeed: start(2.2, 'm/s', 'plan'),
@@ -101,9 +101,20 @@ export const MOVES = {
   camBoom: start(6.5, 'm', 'plan; 4.3 on foot'),
   camWider: start(8, 'deg', 'plan'),
   camYield: start(1.1, 's', 'plan: the look stick wins for this long'),
+
+  // ---- what it all adds up to: the city is laid out by these (tests/move/reach.test.ts reads them off the controller)
+  lipStanding: measured(6.7, 'm', 'highest lip he holds with no run-up, from right under it: two jumps and his hands'),
+  lipOneJump: measured(6.8, 'm', 'with a sprint and one press of jump: a run up the wall, and his hands'),
+  lipHighest: measured(8.7, 'm', 'with everything, perfectly timed; no more in a corner, an alley or a light well (8.9 at most)'),
+  wallCloses: measured(9, 'm', 'bare wall, with no hook point in reach, that nothing he does gets over'),
+  gapDash: measured(21.7, 'm', 'widest level gap he lands over: a sprint, two jumps and the dash, perfectly timed'),
+  gapHands: measured(23.9, 'm', 'and with his hands on the far lip'),
+  gapCloses: measured(25, 'm', 'a level gap nothing but the hook or the umbrella crosses'),
+  umbrellaAcross: measured(226, 'm', 'one full bar'),
+  umbrellaDown: measured(51, 'm', 'one full bar'),
+  climbBar: measured(27.5, 'm', 'up marked holds on one full bar'),
 } as const satisfies Record<string, Metric>;
 
 export type MoveName = keyof typeof MOVES;
 /** the bare values: `N.wallUp` */
 export const N = Object.fromEntries(Object.entries(MOVES).map(([k, m]) => [k, m.value])) as { readonly [K in MoveName]: number };
-void measured;
