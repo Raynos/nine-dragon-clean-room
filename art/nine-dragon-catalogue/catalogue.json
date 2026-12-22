@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:26:39.790850+00:00",
+  "updated": "2026-12-22T10:30:03.495466+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16983,10 +16983,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/petrel-cargo-chest-braced-long-case",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.padded-wheeled-hand-truck",
@@ -20054,10 +20057,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-moonspan-festival-strand-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.cloth-calligraphy-banners",
@@ -20963,10 +20969,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-copper-moth-62-butterfly-kite-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.dragon-tail-kite",
@@ -28106,10 +28115,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "material maps",
-      "scope": "Original material bundle, not modeled geometry",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "scope": "Remastered standalone tileable material, prior source preserved; native PBR and material repeat proof; no mesh exports or integration",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-belt-furnace-soot-fired-brick-material-v2",
       "preview": null,
-      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials"
+      ]
     },
     {
       "id": "ultra-rainfilm-materials.celadon-crazed-tile",
@@ -30671,6 +30683,81 @@
     }
   ],
   "packs": [
+    {
+      "name": "Furnace Ward • Kiln Belt soot-fired clinker",
+      "desc": "Original 1.536 m running-bond clinker masonry: staggered firing, soot, chipped arrises and 6.7 mm median visual mortar relief. Three runtime PBR maps and repeatable height source; original Three.js pier proof and independent channel tests. Material only, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-belt-furnace-soot-fired-brick-material-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 1,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kiln-belt-furnace-soot-fired-brick-material-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-belt-furnace-soot-fired-brick-material-v2-2.webp",
+        "previews/ultra-kiln-belt-furnace-soot-fired-brick-material-v2-3.webp",
+        "previews/ultra-kiln-belt-furnace-soot-fired-brick-material-v2-4.webp"
+      ]
+    },
+    {
+      "name": "Petrel 34 | Sky Docks Braced Cargo Chest",
+      "desc": "Smoke-stained rosewood case, modeled grips and hinges, reinforced cinnabar bands and kiln-enamel freight plate. Three verified outdoor prop tiers with exact archivable source-replay comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/petrel-cargo-chest-braced-long-case",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/petrel-cargo-chest-braced-long-case-1.webp",
+      "morePreviews": [
+        "previews/petrel-cargo-chest-braced-long-case-2.webp",
+        "previews/petrel-cargo-chest-braced-long-case-3.webp",
+        "previews/petrel-cargo-chest-braced-long-case-4.webp",
+        "previews/petrel-cargo-chest-braced-long-case-5.webp",
+        "previews/petrel-cargo-chest-braced-long-case-6.webp",
+        "previews/petrel-cargo-chest-braced-long-case-7.webp",
+        "previews/petrel-cargo-chest-braced-long-case-8.webp",
+        "previews/petrel-cargo-chest-braced-long-case-9.webp"
+      ]
+    },
+    {
+      "name": "Moonspan • Black Lotus festival strand",
+      "desc": "P1 overhead festival landmark with true rope sag, five distinct independent silk lanterns, raised ribs and physical tassels between redwood posts. Exact original BL06 room fit in three native-tested tiers and true archive and stage comparisons.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns-moonspan-festival-strand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/black-lotus-lanterns-moonspan-festival-strand-v2-1.webp",
+      "morePreviews": [
+        "previews/black-lotus-lanterns-moonspan-festival-strand-v2-2.webp",
+        "previews/black-lotus-lanterns-moonspan-festival-strand-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Kite Village • Copper Moth 62 butterfly kite",
+      "desc": "Exact-envelope remake of legacy KV04: an original copper-and-indigo eyespot print on a truly bowed four-lobe membrane, with ten bamboo stays, two real willow feet, a shaped spindle, scalloped edge and paired antennae. Three detail grades, editable recipe and same-camera WebGL archive comparison. Roof scenery is staged proof only; no flight or integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-copper-moth-62-butterfly-kite-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-2.webp",
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-3.webp",
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-4.webp",
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-5.webp",
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-6.webp",
+        "previews/ultra-kite-village-copper-moth-62-butterfly-kite-v2-7.webp"
+      ]
+    },
     {
       "name": "Rain Works • Copper Rain No. 21 double-hood exhaust cowl",
       "desc": "Legacy P1 exact-fit rooftop exhaust scenery. Two folded weathered copper wings, twin recessed working-shape louver banks with true openings on three modeled LODs, inset baffle and forged support base. Independent editable source, labeled actual native roof placement and archive recipe rebuild comparison. Standalone inert art only.",

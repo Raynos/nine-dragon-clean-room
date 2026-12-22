@@ -1,0 +1,78 @@
+{
+  "exactTarget": "ultra-rainfilm-materials.soot-fired-brick",
+  "actualGLBCount": 0,
+  "materialTargetCount": 1,
+  "provenance": "Original deterministic source; no third-party art assets",
+  "previousSources": {
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-editable-source.zip": {
+      "gitBlob": "a365975d91e77251b2c3ebce50e18c9ec7d7a354",
+      "commit": "5b0db46f957f0df437cfe2b4d53fd71ef3091c5b"
+    },
+    "art/nine-dragon-catalogue/packs/ultra-rainfilm-materials/rainfilm-pbr-maps.zip": {
+      "gitBlob": "ea3f6e7fb76bdb1392a73e28e9f7a977026ca62d",
+      "commit": "5b0db46f957f0df437cfe2b4d53fd71ef3091c5b"
+    }
+  },
+  "optionalBakerOnlyHeight": true,
+  "mapBake": {
+    "repeatMeters": [
+      1.536,
+      1.536
+    ],
+    "size": 1024,
+    "seed": 104771,
+    "bond": [
+      8,
+      18
+    ],
+    "nominalUnitsMillimetres": [
+      192,
+      85.333
+    ],
+    "mortarShare": 0.1818246841430664,
+    "faceMortarReliefMm": 6.711728395564175,
+    "horizontalWrappedColorDeltaP99": 0.0024720054208376614,
+    "maxVerticalWrappedColorDeltaP99": 0.0015210201104990475,
+    "images": [
+      {
+        "path": "clinker-basecolor.png",
+        "bytes": 631579,
+        "sha256": "796f4a4a3e6b752dbfe76c817422e2667429b001fc8e09da7d66140599f9c656"
+      },
+      {
+        "path": "clinker-normal-gl.png",
+        "bytes": 1268207,
+        "sha256": "12583055c6e96f07d3c909067a2c8145e7d5197684ebe6608d39d807bf402265"
+      },
+      {
+        "path": "clinker-orm.png",
+        "bytes": 549717,
+        "sha256": "d934f830d35730a419155a921bb8818174692fe7d4eea3686c0de6b0338c996f"
+      },
+      {
+        "path": "clinker-height-16.png",
+        "bytes": 1631089,
+        "sha256": "20d46619fe957a1a8f6395d75101a5ddefce48d39a8369700e4605a242080179"
+      }
+    ]
+  },
+  "browserProof": {
+    "revision": "186",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "mapTextures": 3,
+    "metersPerTile": 1.536,
+    "normalConvention": "OpenGL",
+    "tests": {
+      "closeDelta": 1284981,
+      "aoEffectPixels": 306857,
+      "normalEffectPixels": 509245,
+      "sameTimeReplay": 0
+    }
+  },
+  "channels": {
+    "baseColor": "sRGB",
+    "normal": "linear OpenGL +Y",
+    "ORM": "linear red occlusion, green roughness, blue metallic",
+    "heightDecodeMetres": "0.012 * normalized - 0.002"
+  }
+}
