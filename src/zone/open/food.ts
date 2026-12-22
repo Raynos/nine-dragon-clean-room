@@ -10,16 +10,15 @@ import { M } from '../../metrics';
 import { shot } from '../../one/standing';
 import type { Part, Zone } from '../open';
 import { buffs, lucky, mealOf, stall } from '../shops/food';
-import { plain, Stand, type Keeper } from '../shops/stand';
-
-const DISHES = ['beef-noodles', 'wonton-soup', 'steamed-buns', 'rice-porridge', 'fried-dough'] as const;
+import { counter, faces, plain, type Counter, type Keeper } from '../shops/stand';
 
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
-const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0 };
+const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412 };
 /** what he has in his hand: a bowl with something in it, a bun, a stick of dough. In metres, for a hand of somebody 1.75 m tall */
 function food(id: string): THREE.Group {
   const g = new THREE.Group(), put = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0): void => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y; mesh.castShadow = true; g.add(mesh); };
   if (id === 'steamed-buns') { put(new THREE.SphereGeometry(0.042, 20, 12).scale(1, 0.72, 1), mat(0xe9dfca, 0.8), 0.03); return g; }
+  if (id === 'egg-tart') { put(new THREE.CylinderGeometry(0.036, 0.026, 0.02, 20), mat(0xc98a44, 0.8), 0.03); put(new THREE.CylinderGeometry(0.029, 0.029, 0.003, 20), mat(0xf2b93c, 0.4), 0.041); return g; }
   if (id === 'fried-dough') { put(new THREE.CapsuleGeometry(0.017, 0.2, 4, 12), mat(0xb87430, 0.7), 0.08); return g; }
   put(new THREE.LatheGeometry([[0.028, 0], [0.03, 0.008], [0.05, 0.022], [0.066, 0.05], [0.07, 0.066], [0.066, 0.066], [0.05, 0.034], [0, 0.026]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat(0xe8ecea, 0.25));
   put(new THREE.CylinderGeometry(0.06, 0.055, 0.004, 24), mat(FILLED[id] ?? 0xc99b52, 0.35), 0.054);
@@ -34,10 +33,20 @@ function tray(): THREE.Group {
 }
 
 const COOK: Keeper = { id: 'cook', name: 'Food stall', word: 'Eat', head: 'cook', reach: 2.9, tray, role: { seed: 1327, params: { height: 1.7, build: 0.95, muscle: 0.3, sex: 0, age: 54, skin: 0.36 }, outfit: plain([0.52, 0.5, 0.46], { apron: { col: [0.42, 0.4, 0.35], edge: [0.3, 0.05, 0.04] }, towel: { col: [0.6, 0.57, 0.5], stripe: [0.4, 0.06, 0.05] } }) } };
+const NOODLES: Keeper = { id: 'noodles', name: 'Noodles', word: 'Eat', head: 'carrier', reach: 2.9, role: { seed: 1379, params: { height: 1.64, build: -0.1, muscle: 0.1, sex: 1, age: 30, skin: 0.4 }, outfit: plain([0.2, 0.09, 0.06], { apron: { col: [0.4, 0.38, 0.33], edge: [0.2, 0.05, 0.04] } }) } };
+const TEA: Keeper = { id: 'tea', name: 'Tea', word: 'Eat', head: 'fishmonger', reach: 2.9, role: { seed: 1373, params: { height: 1.58, build: 0.45, muscle: 0.1, sex: 1, age: 62, skin: 0.4 }, outfit: plain([0.06, 0.13, 0.13], { apron: { col: [0.36, 0.33, 0.27], edge: [0.05, 0.16, 0.15] } }) } };
+/** whose stomach it is: one of these parts looks after it, however many places of the city have a stall (each begins its own) */
+const FED = new WeakSet<object>();
+interface Stall { id: string; name: string; dishes: readonly string[]; /** none: the place has people there, but for these places, where somebody of ours serves */ keeper?: Keeper; mine?: Readonly<Record<string, Keeper>> }
+const STALLS: readonly Stall[] = [
+  { id: COOK.id, name: COOK.name, keeper: COOK, dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'rice-porridge', 'fried-dough'] },
+  { id: 'noodles', name: 'Noodle counter', dishes: ['beef-noodles', 'wonton-soup', 'steamed-buns', 'fried-dough'], mine: { 'dragon-gate': NOODLES } },
+  { id: 'tea', name: 'Tea cart', dishes: ['herbal-tea', 'egg-tart'], mine: { 'dragon-gate': TEA } },
+];
 /** s: he takes it, so many mouthfuls, and is done */
 const TAKES = 0.5, BITE = 1.25, BITES = 3, LASTS = TAKES + BITE * BITES + 0.35;
-function eats(o: Zone, id: string, from: Stand): Playing {
-  const cook = from.mark.at, given = from.tray?.getObjectByName('bowl');
+function eats(o: Zone, id: string, from: Counter): Playing {
+  const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
   const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id), { him } = game, bowl = id in FILLED; let t = 0, up = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   // Before his fist and level, whatever the fist does: a bowl under the chin, tipped a little to the mouth as it comes up; dough and a bun at the lips
@@ -63,16 +72,17 @@ function eats(o: Zone, id: string, from: Stand): Playing {
 export default {
   id: 'food',
   begin(o) {
-    const { visit, mmo, game, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), mark = game.marks[COOK.id], stand = mark && new Stand(o, COOK, mark); let ate: string | null = null, wait = 0;
-    fight.on((e) => { if (e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); });
-    const opens = (): void => { stand?.faced(); mmo.shop = stall({ id: COOK.id, name: COOK.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, DISHES, visit, (id) => { ate = id; mmo.shop = null; o.soon(); }); };
-    if (stand) { o.marks([{ id: COOK.id, kind: 'food', at: stand.mark.at, name: COOK.name }]); o.offers([{ id: COOK.id, at: stand.mark.at, reach: COOK.reach, word: COOK.word, press: opens }]); }
+    const { visit, mmo, fight, haul } = o, meal = mealOf(visit), rng = new Rng(`food/${visit.earner.person.played}`), here = STALLS.flatMap((s) => { const c = counter(o, s.id, s.keeper ?? s.mine?.[o.place]); return c ? [{ s, c }] : []; }); let ate: { id: string; c: Counter } | null = null, wait = 0;
+    const his = !FED.has(fight); let over = false;
+    if (his) { FED.add(fight); fight.on((e) => { if (over || e.type !== 'kill' || !e.credited) return; const i = lucky(rng, visit, e.foe.level, haul.level); if (i) haul.finds(i, { ...e.foe.pos }); }); }
+    const opens = ({ s, c }: (typeof here)[number]): void => { faces(o, c.by); mmo.shop = stall({ id: s.id, name: s.name, word: 'Helps for 10 to 15 minutes, and fills your health' }, s.dishes, visit, (id) => { ate = { id, c }; mmo.shop = null; o.soon(); }); };
+    o.marks(here.map(({ s, c }) => ({ id: s.id, kind: 'food', at: c.by, name: s.name }))); o.offers(here.map((h) => ({ id: h.s.id, at: h.c.at, reach: h.c.reach, word: COOK.word, press: () => opens(h) })));
     return {
       tick(dt) {
-        stand?.tick(dt); const { played } = visit.earner.person; feed(fight.fighter, meal, played); if ((wait -= dt) <= 0) { wait = 0.25; mmo.buff('meal', buffs(meal, played)); }
-        if (ate && stand && o.plays(eats(o, ate, stand))) ate = null;
+        for (const { c } of here) c.stand?.tick(dt); const { played } = visit.earner.person; if (his) { feed(fight.fighter, meal, played); if ((wait -= dt) <= 0) { wait = 0.25; mmo.buff('meal', buffs(meal, played)); } }
+        if (ate && o.plays(eats(o, ate.id, ate.c))) ate = null;
       },
-      draw(dt) { stand?.draw(dt); }, end() { stand?.end(); mmo.buff('meal', []); },
+      draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); over = true; if (his) { FED.delete(fight); mmo.buff('meal', []); } },
     };
   },
 } satisfies Part;

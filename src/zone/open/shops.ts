@@ -1,20 +1,25 @@
-// The shops of the open zone: who stands behind which counter, and the window he opens. A keeper is where the place has a mark of his name
-// (game.marks['smith']); a place without that mark has no such shop. What a shop sells and pays is in shops/, the window is the screen's (mmo/state.ts).
+// The shops of the open zone: who trades behind which counter, and the window he opens. A shop is where the place has a mark or a spot of its name
+// (shops/stand.ts, counter); a place without one has no such shop. What a shop sells and pays is in shops/, the window is the screen's (mmo/state.ts).
 import type { Shop } from '../../mmo/state';
 import type { Part } from '../open';
-import { smith, type Trader } from '../shops/smith';
-import { HIDE, plain, SOOT, Stand, type Keeper } from '../shops/stand';
+import { smith, turn, type Trader } from '../shops/smith';
+import { counter, faces, HIDE, plain, SOOT, type Keeper } from '../shops/stand';
 
-interface Trades extends Keeper { opens(who: { id: string; name: string }, t: Trader): Shop }
-const KEEPERS: readonly Trades[] = [
-  { id: 'smith', name: 'Smith', word: 'Trade', head: 'porter', reach: 2.9, role: { seed: 1311, params: { height: 1.8, build: 0.55, muscle: 0.9, sex: 0, age: 41, skin: 0.5 }, outfit: plain([0.16, 0.17, 0.19], { apron: { col: HIDE, edge: SOOT }, wraps: HIDE }) }, opens: (who, t) => smith({ ...who, word: 'Buys, sells and improves gear' }, t) },
+interface Trades { id: string; name: string; word: string; /** none: the place has somebody there */ keeper?: Keeper; /** another one of ours in these places: nobody stands behind two counters */ mine?: Readonly<Record<string, Keeper>>; opens(who: { id: string; name: string }, t: Trader): Shop }
+const SMITH: Keeper = { id: 'smith', name: 'Smith', word: 'Trade', head: 'porter', reach: 2.9, role: { seed: 1311, params: { height: 1.8, build: 0.55, muscle: 0.9, sex: 0, age: 41, skin: 0.5 }, outfit: plain([0.16, 0.17, 0.19], { apron: { col: HIDE, edge: SOOT }, wraps: HIDE }) } };
+const GATE_SMITH: Keeper = { ...SMITH, head: 'watchman', role: { seed: 1381, params: { height: 1.74, build: 0.85, muscle: 0.8, sex: 0, age: 48, skin: 0.46 }, outfit: plain([0.1, 0.075, 0.06], { apron: { col: SOOT, edge: HIDE }, wraps: HIDE }) } };
+/** the trader goes and comes: other goods every six hours of the city's clock */
+const TURNS = 4;
+const TRADES: readonly Trades[] = [
+  { id: SMITH.id, name: SMITH.name, word: SMITH.word, keeper: SMITH, mine: { 'dragon-gate': GATE_SMITH }, opens: (who, t) => smith({ ...who, word: 'Buys, sells and improves gear' }, t) },
+  { id: 'trader', name: 'Trader', word: 'Trade', opens: (who, t) => smith({ ...who, word: `Buys and sells gear. New goods at ${String(turn(t.visit.city.clock, TURNS).next).padStart(2, '0')}:00` }, t, { mends: false, turns: TURNS }) },
 ];
 export default {
   id: 'shops',
   begin(o) {
-    const { visit, haul, mmo, game } = o, here = KEEPERS.flatMap((k) => { const m = game.marks[k.id]; return m ? [{ k, s: new Stand(o, k, m) }] : []; }); if (!here.length) return;
-    o.marks(here.map(({ k, s }) => ({ id: k.id, kind: 'shop', at: s.mark.at, name: k.name })));
-    o.offers(here.map(({ k, s }) => ({ id: k.id, at: s.mark.at, reach: k.reach, word: k.word, press: () => { s.faced(); mmo.shop = k.opens({ id: k.id, name: k.name }, { visit, haul, mmo, soon: () => o.soon() }); } })));
-    return { tick(dt) { for (const { s } of here) s.tick(dt); }, draw(dt) { for (const { s } of here) s.draw(dt); }, end() { for (const { s } of here) s.end(); } };
+    const { visit, haul, mmo } = o, here = TRADES.flatMap((k) => { const c = counter(o, k.id, k.mine?.[o.place] ?? k.keeper); return c ? [{ k, c }] : []; }); if (!here.length) return;
+    o.marks(here.map(({ k, c }) => ({ id: k.id, kind: 'shop', at: c.by, name: k.name })));
+    o.offers(here.map(({ k, c }) => ({ id: k.id, at: c.at, reach: c.reach, word: k.word, press: () => { faces(o, c.by); mmo.shop = k.opens({ id: k.id, name: k.name }, { visit, haul, mmo, soon: () => o.soon() }); } })));
+    return { tick(dt) { for (const { c } of here) c.stand?.tick(dt); }, draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); } };
   },
 } satisfies Part;

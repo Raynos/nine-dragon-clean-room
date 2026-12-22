@@ -4,7 +4,9 @@ import { Mmo, type Note } from '../../src/mmo/state';
 import { Haul } from '../../src/zone/haul';
 import { foePay } from '../../src/zone/pay';
 import type { Shelf } from '../../src/zone/saves';
-import { goods, smith } from '../../src/zone/shops/smith';
+import type { Zone } from '../../src/zone/open';
+import { goods, smith, turn } from '../../src/zone/shops/smith';
+import { counter } from '../../src/zone/shops/stand';
 import { City, Visit } from '../../src/zone/visit';
 
 const shelf = (): Shelf => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; };
@@ -60,6 +62,18 @@ describe('the smith', () => {
     const { shop, p, gear } = open(); gear.parts = 5; expect(shop.scrap!.sell(1)).toBe(true); expect([gear.parts, p.coins]).toEqual([4, PART]); expect(shop.scrap!.sell(99)).toBe(true); expect([gear.parts, p.coins]).toEqual([0, 5 * PART]);
     for (const n of [1, 0, -3, NaN]) expect(shop.scrap!.sell(n)).toBe(false); expect([gear.parts, p.coins]).toEqual([0, 5 * PART]);
     for (const grade of [0, 1, 2, 3] as const) for (const level of [1, 5, 20]) expect(salvageYield(thing(1, { grade, level })) * PART).toBeLessThan(price(thing(1, { grade, level })));
+  });
+  it('is a trader too, who buys and sells the same way and mends nothing', () => {
+    const { visit, haul, p } = open(), t = smith({ id: 'trader', name: 'Trader' }, { visit, haul, mmo: new Mmo(), soon: () => {} }, { mends: false, turns: 4 }); expect(t.improve).toBeUndefined(); expect(t.scrap).toBeTruthy(); p.coins = 9999; expect(t.buy(t.stock[0].id)).toBe(true); expect(Object.keys(visit.gear.worn).length).toBe(1);
+  });
+  it('lays out other goods four times a day where he trades by the clock, and names the hour of the next', () => {
+    const at = (hour: number) => turn({ day: () => 3, hour: () => hour }, 4); expect([0, 5.9, 6, 13, 23.9].map((h) => at(h).day)).toEqual([3, 3, 3.25, 3.5, 3.75]); expect([0, 6, 13, 23.9].map((h) => at(h).next)).toEqual([6, 12, 18, 0]);
+    const lies = [0, 6, 12, 18].map((h) => goods('trader', 7, at(h).day, 3, wears(3)).map((p) => titleOf(p.item)).join()); expect(new Set(lies).size).toBeGreaterThan(2);
+    const { visit, haul, p } = open(), who = { visit, haul, mmo: new Mmo(), soon: () => {} }, shop = () => smith({ id: 'trader', name: 'Trader' }, who, { turns: 4 }), one = shop().stock.find((o) => o.left === 1)!; p.coins = 9999; expect(shop().buy(one.id)).toBe(true); expect(shop().stock.some((o) => o.id === one.id)).toBe(false);
+  });
+  it('is found in a place by its spots: he stands on one, and the keeper on the other or across the counter', () => {
+    const at = { x: 1, y: 0, z: 2 }, zone = (spots: object): Zone => ({ ground: { spots }, game: { marks: {} } }) as unknown as Zone; expect(counter(zone({}), 'tea')).toBe(null);
+    expect(counter(zone({ tea: { at, facing: Math.PI / 2 } }), 'tea')).toMatchObject({ at, by: { x: 2.6, y: 0, z: 2 }, stand: null }); expect(counter(zone({ tea: { at, facing: 0 }, 'tea-keeper': { at: { x: 1, y: 0, z: 4 }, facing: Math.PI } }), 'tea')).toMatchObject({ at, by: { x: 1, z: 4 }, stand: null });
   });
   it('cannot be milked: improving a thing only to sell it loses coins', () => { for (let l = 1; l < 20; l++) for (const grade of [0, 1, 2, 3] as const) { const i = thing(1, { grade, level: l }), c = rework(i, 20)!; expect(price({ ...i, level: 20 }) - price(i)).toBeLessThan(c.coins); } });
 });

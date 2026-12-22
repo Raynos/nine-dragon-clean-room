@@ -8,6 +8,7 @@ import { asks, BASE_IDS, BASES, better, canDiscard, PART, pictureOf, price, rewo
 import { does } from '../../menu/pages/gear';
 import type { Mmo, Offer, Shop } from '../../mmo/state';
 import type { PictureId } from '../../ui/icons';
+import type { Clock } from '../clock';
 import type { Haul } from '../haul';
 import shopsPart from '../parts/shops';
 import type { Visit } from '../visit';
@@ -23,7 +24,7 @@ const FOUND = new Set<BaseId>(Object.values(UNIQUE_REWARDS).map((r) => r.base));
 const basesOf = (slot: Slot): BaseId[] => BASE_IDS.filter((b) => BASES[b].slot === slot && !FOUND.has(b) && b !== 'carp-jian');
 
 export interface Piece { /** the same all day, for this level */ key: string; item: Item; /** there is only one */ single: boolean }
-/** what lies there on that day, for a hero of that level who wears that: the cheapest first. The same whenever he looks, until he wears something else */
+/** what lies there on that day (or that part of it: 3.25), for a hero of that level who wears that: the cheapest first. The same whenever he looks, until he wears something else */
 export function goods(id: string, seed: number, day: number, level: number, gear: Gear): Piece[] {
   const dice = new Rng(`${seed}/${id}/${day}/${level}`); dice.next(); const out: Piece[] = [], today: Slot[] = [...SLOTS]; today.splice(dice.int(0, SLOTS.length - 1), SLOTS.length - SINGLES);
   for (const slot of SLOTS) {
@@ -38,10 +39,12 @@ export function goods(id: string, seed: number, day: number, level: number, gear
 function away(gear: Gear, id: number): Item | null { const n = gear.bag.findIndex((i) => i.id === id && canDiscard(i)); return n < 0 ? null : gear.bag.splice(n, 1)[0]; }
 
 export interface Trader { visit: Visit; haul: Haul; mmo: Mmo; soon(): void }
-export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visit, haul, mmo, soon }: Trader): Shop {
+/** he lays out new goods so many times a day: which part of the day it is, and the hour of the next */
+export const turn = (clock: Pick<Clock, 'day' | 'hour'>, turns: number): { day: number; next: number } => { const n = Math.floor((clock.hour() / 24) * turns); return { day: clock.day() + n / turns, next: (((n + 1) * 24) / turns) % 24 }; };
+export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visit, haul, mmo, soon }: Trader, { mends = true, turns = 1 }: { /** false: he only trades */ mends?: boolean; /** new goods, times a day */ turns?: number } = {}): Shop {
   const { gear, earner, city: { clock } } = visit, sold = visit.file.hero.get(shopsPart), had = new Set(sold.sold), bought = new Map<string, number>();
   // (what lies there stays while he stands there, whatever he puts on; what he had of it before is gone)
-  const shelf = goods(who.id, clock.seed, clock.day(), haul.level, gear).filter((p) => !had.has(p.key));
+  const shelf = goods(who.id, clock.seed, turn(clock, turns).day, haul.level, gear).filter((p) => !had.has(p.key));
   const done = (): true => { haul.refits(); soon(); return true; }, mine = (id: number): Item | undefined => gear.bag.find((i) => i.id === id) ?? Object.values(gear.worn).find((i) => i?.id === id);
   return {
     ...who,
@@ -60,9 +63,9 @@ export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visi
     sell(id) { const i = away(gear, id); if (!i) return false; const coins = price(i); earner.take({ xp: 0, coins }); mmo.note({ type: 'coins', amount: coins, from: `Sold: ${titleOf(i)}` }); return done(); },
     // (so that there is always something to be had for a day's work, also when nobody wants what is in his bag)
     scrap: { each: PART, sell(n) { const k = Math.min(Math.floor(n), gear.parts); if (!(k > 0)) return false; gear.parts -= k; earner.take({ xp: 0, coins: k * PART }); mmo.note({ type: 'coins', amount: k * PART, from: `Sold: ${k} scrap` }); return done(); } },
-    improve: {
+    ...(mends && { improve: {
       cost(id) { const i = mine(id), c = i && rework(i, haul.level); if (!i || !c) return null; const now = { ...i, level: haul.level }; return { ...c, does: `Level ${i.level} to ${haul.level}: ${does(now, haul.level)}` }; },
       do(id) { const i = mine(id), c = i && rework(i, haul.level); if (!i || !c || gear.parts < c.parts || !earner.spend(c.coins)) return false; gear.parts -= c.parts; i.level = haul.level; return done(); },
-    },
+    } }),
   };
 }
