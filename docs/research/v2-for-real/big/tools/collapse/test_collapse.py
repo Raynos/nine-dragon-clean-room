@@ -85,4 +85,9 @@ for p in frame(14, 1.3, 14, 'loose').d['pieces']:
 for s in (-1, 1): b.join('top', f'pad{s}', 'fixed')
 c, r, s = run(b); ok('a foot "fixed" to soil slides all the same', s['fell'] == s['of'] and s['verdict'], f"{s['fell']} of {s['of']} fall")
 b = fooled.flat('nothing held', wind=0); b.add('column', 'a', foot=(0, 20, 0), size=(3, 6, 3), group='a'); c, r, s = run(b, blast=((0, 20, 0), 2)); ok('a blast where nothing is held', s['fell'] == s['of'] > 0, f"{s['fell']} of {s['of']} fall")
+# a box with 20 MN on a ledge to one side: its far feet lift under weight alone, and a storm from that side presses them down again. They must carry then, and none may end inside the rock
+b = fooled.flat('a box with a weight on a ledge')
+for x in (-5, 0): b.add('foundation', f'pad{x}', foot=(x, 0, 0), size=(2, 2, 10), group='g', cell=99)
+b.add('foundation', 'deck', foot=(-3.5, 2, 0), size=(21, 5, 10), group='g', cell=99); b.add('shell', 'box', foot=(1, 7, 0), size=(12, 30, 10), group='g', cell=99, mat='steel'); b.add('foundation', 'load', foot=(-11, 7, 0), size=(4, 4, 10), group='g', cell=99, weight=125, gust=(0, 0))
+c, r, s = run(b); ok('feet that weight has lifted come down again in a storm', s['verdict'] and s['fell'] == 0 and r.raised.any(), f"{int(r.raised.sum())} lifted, {s['sunk']} sunk, {s['fell']} fall")
 print(f'{n_-bad} of {n_} checks right'); sys.exit(bool(bad))

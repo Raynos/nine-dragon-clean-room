@@ -222,6 +222,8 @@ true. It is false when one of these is not zero:
 - `norest`: buildings whose feet never settled in a gust. Nothing is dropped for
   them. The log names them and the wind that did it.
 - `sunk`: feet that had lifted and end more than 5 mm inside what they stood on.
+  A seam that opens under weight alone may close again in a gust, and then it
+  carries. So this should stay at zero.
 
 A verdict also needs every gust sum of the last look to have come to rest.
 `gusts_open` counts those that found no end on the way, out of `gusts`. Nothing
@@ -243,6 +245,13 @@ What holds a foot, tried on one frame whose feet push too hard:
 - `fixed` on rock: holds like cast concrete. Use `anchor`, so bolts are listed.
 - Not `firm`: that only keeps the ground itself from moving.
 - On soil or fill nothing holds, whatever the joint is called.
+
+### Walls side by side
+
+Blocks are stiff, so two walls cast side by side with level joints at different
+heights seem to slide past each other as they shorten: a shear that isn't there.
+Draw them in level rings, as they would be poured. Until this is mended, neither
+a break nor a zero that rests on such a seam is proven.
 
 ## How it decides
 
