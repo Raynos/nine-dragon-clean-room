@@ -12,6 +12,7 @@ stop=N: a search run ends itself once more than N blocks are down and writes its
 OUT/rounds.jsonl is written as it goes, a line a round: the pieces that fell, why and where, and the joints that broke.
 tries=N: how often the feet are looked at in one gust before it counts as having no end (core.py's GUST_TRIES, 80). A joined city hangs together as ONE body, so one foot that has not settled denies the verdict to all of it. The table names those feet, and OUT/unsettled.tsv lists them, a line a foot and gust.
 OUT/strikes.tsv says which building came down on which, and what broke there (strikes.py).
+OUT/torn.tsv lists the joints that broke though both sides still stand: a run in which nothing falls can have some, and then it is "stands, but weak". OUT/first85.tsv: every piece over 85% in the first sum.
 diag=++, +-, -+ or --: ONE wind only, over the corner, full streets: 0.71 of the wind along x and 0.71 of it along z at once, with these signs. The usual run has the four winds along the axes and never this one. An OUT of its own, please.
 WIND=0 before it: no wind; what fails then is certain, whatever the wind should be.
 The same command after each join, with the same OUT and the same settings, also says what became of every cause since the run before: gone, better, worse or new.
@@ -46,7 +47,7 @@ class Watch(slide.Feet, BASE):
     cure = None; last_run = None; out = None; most_down = 0; ended = ''
 
     def go(self):
-        c = self.c; self.when = np.full(c.nj, -1); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.rubble_at = []; self.calm = []; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
+        c = self.c; self.when = np.full(c.nj, -1); self.broke_at = np.zeros(c.nj); self.how = np.zeros(c.nj, 'u1'); self.rubble = []; self.rubble_at = []; self.calm = []; self.struck = np.full(c.nb, 1 << 30); self.tips = np.full(c.nb, -1); q = Watch.cure; self.cj = self.cb = None
         if q: ids = [p['id'] for p in c.pieces]; self.cb = np.array([(ids[c.pc[b]], *c.pos[b].round(1)) in q['b'] for b in range(c.nb)]); self.cj = np.array([jkey(c, ids, j) in q['j'] for j in range(c.nj)])
         print(f"   {time.strftime('%H:%M')} read and drawn, the first round starts; most memory so far {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30:.1f} GB", file=sys.stderr, flush=True); self.told = -1
         if self.out: open(self.out+'/rounds.jsonl', 'w').close()
@@ -60,7 +61,7 @@ class Watch(slide.Feet, BASE):
 
     def _give(self, rnd, use, why, gov, cu, cw, ti, tl, over, note):
         if self.cb is not None: use = np.where(self.cj, 0, use); cu = np.where(self.cb, 0, cu); over = over & ~self.cb; ti = ti & ~np.isin(self.st, np.unique(self.st[self.cb & self.alive & ti]))
-        had, tip = self.broke.copy(), self.tipped.copy(); out = super()._give(rnd, use, why, gov, cu, cw, ti, tl, over, note); new = self.broke & ~had; self.when[new] = rnd; self.how[new] = why[new]; self.tips[self.tipped & ~tip] = rnd; return out
+        had, tip = self.broke.copy(), self.tipped.copy(); out = super()._give(rnd, use, why, gov, cu, cw, ti, tl, over, note); new = self.broke & ~had; self.when[new] = rnd; self.how[new] = why[new]; self.broke_at[new] = use[new]; self.tips[self.tipped & ~tip] = rnd; return out
 
     gov = None
 
@@ -228,6 +229,10 @@ def open_(r):
     c = r.c; of = lambda b: c.pieces[c.pc[b]]['id']; skid = np.flatnonzero(r.skids.any(0)); by = collections.Counter(group(of(c.jb[j])) for j in skid)
     L = [] if r.verdict else ['NO VERDICT, so neither a zero nor the number is an answer: '+', '.join(w for w, x in ((getattr(r, 'ended', '') or 'cut off at the limit on rounds', r.stopped), (f'{len(r.norest)} buildings whose feet find no rest', r.norest), (f'{len(r.sunk)} feet sunk into what they stood on', r.sunk), ('a gust sum of the last look has no end', r.gusts_last_[0] != r.gusts_last_[1])) if x)]
     L += [f'   no rest: {n}, in {"; ".join(w[:6])}' for n, w in list(r.norest.items())[:20]]+[f'   sunk: {of(c.jb[j])} by {1000*x[0]:.0f} mm, in {x[1]}' for j, x in sorted(r.sunk.items(), key=lambda q: -q[1][0])[:20]]
+    gone = strikes.torn(r, r.when, r.how, r.broke_at, WHY, os.devnull, strikes.district())
+    if gone: L.append(f"   BROKE THOUGH BOTH SIDES STAND: {sum(int(q[3]) for q in gone)} joints of {len(gone)} pairs, the load found another way. {sum(q[3] == q[4] for q in gone)} pairs have no joint left. WHERE NOTHING FELL THIS IS: STANDS, BUT WEAK. Joints by district: {strikes.by_district(gone, lambda q: int(q[3]))}. Hardest: {'; '.join(f'{q[1]} on {q[2]} {q[7]}%, {q[6]}, round {q[5]}' for q in gone[:6])}")
+    top = strikes.hard(r, WHY, os.devnull, strikes.district())
+    if top: L.append(f"   OVER 85% IN THE FIRST SUM, while all still stood: {len(top)} pieces. By district: {strikes.by_district(top)}. Red Door, where that is the bar: {'; '.join(f'{q[1]} {q[2]}%' for q in top if q[0] == 'Red Door')[:900] or 'none'}")
     if r.looks: L.append(f"   tries in each gust of the last look, at most {core.GUST_TRIES}: {', '.join(f'{r._load(m)} {n}' for m, (n, _) in sorted(r.looks.items(), key=lambda q: -q[1][0])[:16])}")
     L += [f"   STILL CHANGING in {r._load(m)} after {n} tries: {len(j)} feet, {[of(c.jb[x])+' on '+('rock' if c.earth[x] else of(c.ja[x])) for x in j[:12]]}" for m, (n, j) in sorted((r.looks or {}).items()) if len(j)]
     return ['verdict: True']*bool(r.verdict)+L+[f'Joints that touch and slide {"in a gust or " if (r.mix[:, 1:3] != 0).any() else ""}under a one-sided crowd, feet and dry seams: {len(skid)}'+(', in '+', '.join(f'{n} {k}' for n, k in by.most_common(12)) if len(skid) else '')]
@@ -351,7 +356,7 @@ def main():
         CLAMPS = clamps(opt.get('pins'), json.load(open(where+'/../versions.json')).get('id')) if os.path.exists(where+'/../versions.json') else []      # as late as possible: the join counts them on the finished city
         r = Watch.last_run; c = r.c; took = time.time()-t; q = study(r); L = table(r, q); LEAN[:] = CLAMPS[:1]+['  '+x for x in open_(r)+KNOWN+[slide.write(r, out)]+story(r)+leaning.say(r, [p['id'] for p in c.pieces], lambda i: of(i)[0])]; print(*LEAN, sep='\n'); gone = since(L, old['spots'], set(res['fallen']), {p['id'] for p in c.pieces}) if n == 1 and old else None
         head = (f"HELD BY HAND, NO VERDICT ({opt['hold']}). " if opt.get('hold') else '')+f"{time.strftime('%Y-%m-%d %H:%M')}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, from {len(L)} causes. {'Small blocks' if os.environ.get('FINE') == '1' else 'Blocks as drawn'}, load x{os.environ.get('LOAD', '1')}, wind x{os.environ.get('WIND', '1')}, parts: {opt.get('parts', 'all')}{', with full and with empty streets (decks only: houses count as full)' if not opt.get('diag') and os.environ.get('WIND', '1') != '0' else ''}{COREAT}. Drawing {json.load(open(where+'/../versions.json')).get('id') if os.path.exists(where+'/../versions.json') else 'not named'}"+('' if n == 1 else f'. All causes of the {n-1} runs before made unbreakable'); seams = write(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", head, L, gone, of, withstood(r)); open(f"{out}/{'first-causes' if n == 1 else f'layer{n}'}.txt", 'a').write('\n'+'\n'.join(CLAMPS)+'\n'); json.dump(dict(how=how, fell=res['fell'], of=res['of'], rounds=res['rounds'], finished=not r.stopped, spots=L, weak=withstood(r), fallen=res['fallen'], errors=[*c.err], onair=res.get('onair')), open(f'{out}/layer{n}.json', 'w'), default=str)
-        unsettled(r, f"{out}/unsettled{'' if n == 1 else n}.tsv"); strikes.write(r, r.rubble, r.rubble_at, f"{out}/strikes{'' if n == 1 else n}.tsv", lambda i: group(re.sub(r'^pad\.', '', i))); pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
+        unsettled(r, f"{out}/unsettled{'' if n == 1 else n}.tsv"); strikes.torn(r, r.when, r.how, r.broke_at, WHY, f"{out}/torn{'' if n == 1 else n}.tsv", strikes.district()); strikes.hard(r, WHY, f"{out}/first85{'' if n == 1 else n}.tsv", strikes.district()); strikes.write(r, r.rubble, r.rubble_at, f"{out}/strikes{'' if n == 1 else n}.tsv", lambda i: group(re.sub(r'^pad\.', '', i))); pushes.keep(r, r.gov, WHY, f"{out}/{'pushes' if n == 1 else f'pushes{n}'}.npz")
         np.savez_compressed(f'{out}/layer{n}.npz', fell=r.fell, why=r.why.astype(str), pos=c.pos, piece=np.array([p['id'] for p in c.pieces])[c.pc], **q); print(text.getvalue()[:3000])
         print(f"== layer {n}: {res['fell']} of {res['of']} blocks fall in {res['rounds']} rounds, {'finished' if not r.stopped else 'NOT FINISHED, NO VERDICT'}, from {len(L)} spots, {seams[0]} of them seams, {seams[1]} between two owners"+(f"; {len(gone)} gone since the run before" if gone is not None else '')+f"; {took:.0f} s and {time.time()-t-took:.0f} s to sort", flush=True)
         for s in L[:40]: print(f"{s['blocks']:6} blocks {s['pieces']:5} pieces  past its limit in round {s['round']}, fell in {s['went']:3} {s['group']:18} {s['load']:7.2f}  {s['why'][:90]}  at {s['at']}  others {s['others'][:3]}")
@@ -372,6 +377,11 @@ def check():
         L = table(r, study(r)); own = [s['pair'][0] for s in L if s['load'] == 1.13 and not s['late']]; ok = t.any() and not own; bad += not ok
         print(f"{'with a rest between' if rest else 'hit by the mast'}: {int(t.sum())} table blocks fall, {len(L)} causes: {[(s['why'], s['blocks']) for s in L]}", '' if ok else '  WRONG: a victim is called a cause' if t.any() else '  WRONG: nothing fell on the table, so this checks nothing')
         if not rest: rows = strikes.write(r, r.rubble, r.rubble_at, os.devnull, group); hit = {q[4] for q in rows if q[2] == 'mast' and int(q[8])}; gone = {i.split('.')[0] for i in ids[t]}; none = strikes.write(r, [], [], os.devnull, group); ok = bool(gone) and hit == gone and {q[1] for q in rows} == {'topples'} and not none; bad += not ok; print(f'which building came down on which: {[(q[1], q[2], q[4], q[8], q[9]) for q in rows]}', '' if ok else '  WRONG')
+        if not rest:      # a joint that broke while both its sides stand must be told, a sound one and one whose sides fell must not
+            tab, dn = np.char.startswith(ids[r.c.jb], 'table') & ~r.c.earth, (r.fell[r.c.jb] >= 0) | (r.fell[r.c.ja] >= 0); st, lost = np.flatnonzero(tab & ~dn), np.flatnonzero(tab & dn); had = strikes.torn(r, r.when, r.how, r.broke_at, WHY, os.devnull)
+            for j in (st[0], lost[0]): r.broke[j], r.when[j], r.how[j], r.broke_at[j] = True, 2, 1, 1.4
+            now = strikes.torn(r, r.when, r.how, r.broke_at, WHY, os.devnull); ok = not had and [(q[1], q[7]) for q in now] == [(ids[r.c.jb[st[0]]], '140')]; bad += not ok; print(f'two joints broken by hand, one of them on {ids[r.c.jb[lost[0]]]}, which fell: before {had}, then {now}', '' if ok else '  WRONG')
+            for j in (st[0], lost[0]): r.broke[j], r.when[j] = False, -1
     # a table that has lost its loose feet at once, and stood on until the mast hit it: weak, but not the cause. Streets of needles under a falling bridge were blamed for it on 22 December
     d = copy.deepcopy(hung); d['wind'] = 1; d['pieces'], d['joints'] = [p for p in d['pieces'] if p['id'] == 'rock'], []
     d['pieces'] += [dict(id='mast.pad', kind='foundation', foot=[100, 0, 0], size=[8, 2, 8], group='mast', anchor=True), dict(id='mast', kind='column', foot=[100, 2, 0], size=[1.2, 24, 1.2], group='mast'), dict(id='mast.top', kind='foundation', foot=[100, 26, 0], size=[4, 2, 4], group='mast', weight=300)]

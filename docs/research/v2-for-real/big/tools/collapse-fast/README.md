@@ -371,3 +371,12 @@ shaft the rock also holds as a ring. `python ring.py` works out the shaft as a
 body of rotation, once by hand, once firm and once with rock that may yield, and
 gives the same for a straight cliff beside it. `ring.py check` holds it against
 closed solutions.
+
+`causes.py` also writes three tables (`strikes.py`):
+
+- `strikes.tsv`: which building comes down on which, and what was hit there.
+- `torn.tsv`: joints that broke though both sides still stand, by district. Where
+  nothing fell this means "stands, but weak". core.py's own report leaves them
+  out, because it only reads joints that still hold at the end.
+- `first85.tsv`: every piece over 85% in the first sum, by district. That is the
+  bar for the Red Door and its neighbours.
