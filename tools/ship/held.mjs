@@ -4,6 +4,8 @@ const HEAVY = [/vitest/, /\/typescript\/|typescript-darwin/, /\bvite(?:\.js)? bu
 const NEVER = /tools\/ship\.mjs|quiet-window\.mjs|\/shell-snapshots\/|^(?!\/private\/tmp|\/tmp)\S*(?:claude|codex)|^\S*node \S*\/(?:claude|codex)(?:\/|\.js| |$)/;
 const BROWSER = /chrom|firefox|webkit|playwright|msedge/i, PYTHON = /^\S*python[\d.]*(?: |$)/i, SCRIPT = /^\S*(?:node|python[\d.]*)(?: |$)/i;
 
+const CLAUDE = /^(?:\S*\/)?claude(?: |$)/;
+
 /** A browser that a script started for itself: nobody looks at it, or its profile lies in a temp folder. An ordinary browser is neither. */
 export function thrownAway(what, temp) {
   // (the program itself, not what it is told: a script may have a browser's name among its words)
@@ -14,7 +16,9 @@ export function thrownAway(what, temp) {
 
 /**
  * `all`: every process, { pid, up, uid, cpu, what }. `me`: the window itself. `own`: browser sessions of this project, by process.
- * Gives `hold`, and `loose`: browsers of scripts that are nobody's here, which are only named.
+ * Gives `hold`; and two lists that are only named: `loose`, browsers of scripts that are nobody's here, and `direct`, what would
+ * be held if a helper's shell had not started it itself. Such a shell has job control: it takes a program that stands still for
+ * one that has finished (code 145) and goes away, and the program is ended with it. Whatever hangs deeper can stand still.
  */
 export function held(all, { me, uid, own = new Map(), home, temp, keep = [], only }) {
   const under = new Map(), byPid = new Map(all.map((one) => [one.pid, one]));
@@ -26,8 +30,9 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
   for (const one of all) if (/tools\/ship\.mjs/.test(one.what)) for (const pid of tree(one).keys()) leave.add(pid);
   // Helpers are all children of one session. Whatever another project runs is not among them.
   let head = byPid.get(me);
-  while (head && !/^(?:\S*\/)?claude(?: |$)/.test(head.what)) head = byPid.get(head.up);
+  while (head && !CLAUDE.test(head.what)) head = byPid.get(head.up);
   const family = new Set(head ? tree(head).keys() : []), found = new Map(), loose = new Map();
+  const direct = new Map(), byShell = (one) => { const up = byPid.get(one.up); return !!up && (/\/shell-snapshots\//.test(up.what) || CLAUDE.test(up.what)); };
   const kept = (one) => keep.includes(own.get(one.pid)) || keep.some((word) => one.what.includes(word));
   const sessions = new Set([...own.keys()].flatMap((pid) => (byPid.has(pid) ? [...tree(byPid.get(pid)).keys()] : [])));
   for (const one of all) {
@@ -44,10 +49,15 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
     // A script that started its own browser stands still with it, or it would give up waiting for it.
     const up = byPid.get(one.up), driver = away && up && SCRIPT.test(up.what) && !leave.has(up.pid) ? [up] : [];
     if ([one, ...driver].some(kept)) continue;
+    // (a script that cannot stand still would give up on a browser that does: both go on)
+    if (driver.some(byShell)) { direct.set(up.pid, { ...up, cpu: [...tree(up).values()].reduce((sum, part) => sum + part.cpu, 0) }); continue; }
     // The browser of a session stands still, and the small program that talks to it goes on.
     for (const part of [...driver, ...(session ? (under.get(one.pid) ?? []).flatMap((top) => [...tree(top).values()]) : tree(one).values())]) {
-      if (!leave.has(part.pid) && !NEVER.test(part.what)) found.set(part.pid, { ...part, session });
+      if (leave.has(part.pid) || NEVER.test(part.what)) continue;
+      if (byShell(part)) { if (!direct.has(part.pid)) direct.set(part.pid, part); } else found.set(part.pid, { ...part, session });
     }
   }
-  return { hold: [...found.values()], loose: [...loose.values()] };
+  // (a browser's parts are found on their own as well)
+  for (const one of direct.values()) for (const part of tree(one).values()) if (thrownAway(part.what, temp)) found.delete(part.pid);
+  return { hold: [...found.values()], loose: [...loose.values()], direct: [...direct.values()] };
 }

@@ -9,16 +9,16 @@ type Row = ReturnType<typeof row>;
 const SHELL = '/bin/bash -c source /home/me/.claude/shell-snapshots/a.sh && node ';
 const machine = (...more: Row[]) => [row(1, 0, 'launchd'), row(10, 1, 'claude --resume'), row(20, 10, `${SHELL}tools/quiet-window.mjs`), row(21, 20, 'node tools/quiet-window.mjs'), ...more];
 const pick = (list: Row[], more = {}) => {
-  const { hold, loose }: { hold: Row[]; loose: Row[] } = held(list, { me: 21, uid: 501, home: '/repo', temp: TEMP, ...more });
-  return { hold: hold.map((one) => one.pid).sort((a, b) => a - b), loose: loose.map((one) => one.pid) };
+  const { hold, loose, direct }: { hold: Row[]; loose: Row[]; direct: Row[] } = held(list, { me: 21, uid: 501, home: '/repo', temp: TEMP, ...more });
+  return { hold: hold.map((one) => one.pid).sort((a, b) => a - b), loose: loose.map((one) => one.pid), ...(direct.length ? { direct: direct.map((one) => one.pid) } : {}) };
 };
 
 test("a browser that a helper's script started is held, with its script, wherever its profile lies", () => {
   const bench = `--user-data-dir=${TEMP}/nd-bench-1`;
-  expect(pick(machine(row(30, 10, `${SHELL}shot.mjs`), row(31, 30, 'node shot.mjs'), row(32, 31, `${CHROME} --headless=new ${bench} about:blank`), row(33, 32, `${CHROME} Helper --type=gpu-process ${bench}`))).hold).toEqual([31, 32, 33]);
+  expect(pick(machine(row(30, 10, `${SHELL}shot.mjs`), row(31, 30, 'node all.mjs'), row(34, 31, 'node shot.mjs'), row(32, 34, `${CHROME} --headless=new ${bench} about:blank`), row(33, 32, `${CHROME} Helper --type=gpu-process ${bench}`))).hold).toEqual([32, 33, 34]);
   // (a helper's scratch folder has the name "claude" in it)
-  expect(pick(machine(row(40, 10, `${CHROME} --user-data-dir=/tmp/claude-501/s/shots`))).hold).toEqual([40]);
-  expect(pick(machine(row(50, 10, '/home/me/Library/Caches/ms-playwright/webkit-1/Playwright.app/Contents/MacOS/Playwright --inspector-pipe --headless'))).hold).toEqual([50]);
+  expect(pick(machine(row(39, 10, 'open.sh'), row(40, 39, `${CHROME} --user-data-dir=/tmp/claude-501/s/shots`))).hold).toEqual([40]);
+  expect(pick(machine(row(49, 10, 'open.sh'), row(50, 49, '/home/me/Library/Caches/ms-playwright/webkit-1/Playwright.app/Contents/MacOS/Playwright --inspector-pipe --headless'))).hold).toEqual([50]);
 });
 
 test("a script's browser that is nobody's here is only named, and an ordinary browser is on neither list", () => {
@@ -28,14 +28,26 @@ test("a script's browser that is nobody's here is only named, and an ordinary br
 
 test("a helper's busy Python is held; idle Python, another project's, a commit and the window's own work are not", () => {
   const python = '/opt/Python.framework/Versions/3.14/bin/python3.14 truth.py';
-  expect(pick(machine(row(80, 10, python, 190), row(81, 10, `${python} serve`, 0.1), row(82, 1, python, 190))).hold).toEqual([80]);
+  expect(pick(machine(row(79, 10, 'join.sh'), row(80, 79, python, 190), row(81, 79, `${python} serve`, 0.1), row(82, 1, python, 190))).hold).toEqual([80]);
   expect(pick(machine(row(90, 10, 'node tools/ship.mjs -m x'), row(91, 90, 'node /repo/node_modules/typescript/bin/tsc'), row(92, 21, `${CHROME} --headless=new`), row(93, 21, python, 99)))).toEqual({ hold: [], loose: [] });
 });
 
 test('what is to be kept is kept, by its session or by a word in its command', () => {
-  const list = machine(row(30, 10, 'node look.mjs'), row(31, 30, `${CHROME} --headless=new --user-data-dir=${TEMP}/look`), row(40, 1, 'agent-browser daemon'), row(41, 40, `${CHROME} --headless=new`));
+  const list = machine(row(29, 10, 'looks.sh'), row(30, 29, 'node look.mjs'), row(31, 30, `${CHROME} --headless=new --user-data-dir=${TEMP}/look`), row(40, 1, 'agent-browser daemon'), row(41, 40, `${CHROME} --headless=new`));
   const own = new Map([[40, 'nine-dragon-look']]);
   expect(pick(list, { own })).toEqual({ hold: [30, 31, 41], loose: [] });
   expect(pick(list, { own, keep: ['nine-dragon-look'] }).hold).toEqual([30, 31]);
   expect(pick(list, { own, keep: ['look.mjs'] }).hold).toEqual([41]);
+});
+
+test("what a helper's shell started itself is never held, only named; what hangs below it is", () => {
+  const python = 'python3 scene.py', own = `${SHELL}x`;
+  // a run that waits its turn, one whose tests have begun, and a busy script
+  expect(pick(machine(row(30, 10, own), row(31, 30, 'node /repo/tools/try.mjs tests/a.test.ts', 0)))).toEqual({ hold: [], loose: [], direct: [31] });
+  expect(pick(machine(row(30, 10, own), row(31, 30, 'node /repo/tools/try.mjs tests/a.test.ts', 0), row(32, 31, 'node /repo/node_modules/vitest/vitest.mjs run')))).toEqual({ hold: [32], loose: [], direct: [31] });
+  expect(pick(machine(row(40, 10, own), row(41, 40, python, 190), row(42, 41, 'python3 -c worker', 90)))).toEqual({ hold: [42], loose: [], direct: [41] });
+  expect(pick(machine(row(43, 10, python, 190)))).toEqual({ hold: [], loose: [], direct: [43] });
+  // its browser goes on with it, or it would give up waiting for it
+  const list = machine(row(50, 10, own), row(51, 50, 'node shot.mjs'), row(52, 51, `${CHROME} --headless=new --user-data-dir=${TEMP}/x`), row(53, 52, `${CHROME} Helper --type=renderer --user-data-dir=${TEMP}/x`));
+  expect(pick(list)).toEqual({ hold: [], loose: [], direct: [51] });
 });

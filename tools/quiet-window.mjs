@@ -11,7 +11,8 @@
 // 1. It is first in line for the timing lock until it opens: running tests end, new ones wait behind it.
 // 2. It holds this project's browsers, those its scripts start, test runs, builds, busy Python and city
 //    testers where they are (ship/held.mjs). Nothing is ended: they stand still, and go on
-//    afterwards. Never held: commits, other projects, the owner's own programs, and whatever starts this window.
+//    afterwards. Never held: commits, other projects, the owner's own programs, whatever starts this window,
+//    and what a helper's shell started itself: only what hangs below that can stand still.
 // 3. It runs the command, and says what was still busy beside it.
 //
 // They always go on again. A guard of its own lets them go when this ends, is killed, or time is up.
@@ -55,11 +56,12 @@ const sum = (some) => (some.reduce((all, one) => all + one.cpu, 0) / 100).toFixe
 const names = (some) => [...some.reduce((all, one) => all.set(short(one), (all.get(short(one)) ?? 0) + one.cpu), new Map())].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, cpu]) => `  ${(cpu / 100).toFixed(1)} cores  ${name}`).join('\n');
 
 /** Browsers that a script of nobody's here started: named, and left alone. */
-const drawing = (loose) => (loose.length ? `\nDrawing, not held:\n${loose.map((one) => `  ${(one.cpu / 100).toFixed(1)} cores  ${short(one)}, process ${one.pid}`).join('\n')}` : '');
+const named = (head, some) => (some.length ? `\n${head}:\n${some.map((one) => `  ${(one.cpu / 100).toFixed(1)} cores  ${short(one)}, process ${one.pid}`).join('\n')}` : '');
+const drawing = ({ loose, direct }) => named('Drawing, not held', loose) + named('Busy, not held: a helper\'s shell started it itself, and would take it for finished', direct.filter(({ cpu }) => cpu > 10));
 
 if (flags.includes('--list')) {
-  const { hold: some, loose } = look();
-  console.log(`${some.length} processes, ${sum(some)} cores, would be held:\n${names(some)}${drawing(loose)}`);
+  const { hold: some, ...rest } = look();
+  console.log(`${some.length} processes, ${sum(some)} cores, would be held:\n${names(some)}${drawing(rest)}`);
   process.exit(0);
 }
 
@@ -92,12 +94,12 @@ async function hold() {
     const again = setInterval(stop, 1000);
     await new Promise((done) => setTimeout(done, 3000));
     const beside = () => names(processes().filter(({ pid, cpu }) => cpu > 10 && !still.has(pid) && pid !== process.pid));
-    console.log(`Still busy beside it:\n${beside()}${drawing(look().loose)}`);
+    console.log(`Still busy beside it:\n${beside()}${drawing(look())}`);
     const child = spawn(command[0], command.slice(1), { stdio: 'inherit' });
     const late = setTimeout(() => { console.error('Time is up. The others go on.'); child.kill(); }, Math.max(0, until - Date.now()));
     const code = await new Promise((done) => child.on('error', (error) => { console.error(error.message); done(127); }).on('close', (value) => done(value ?? 1)));
     clearTimeout(late); clearInterval(again);
-    console.log(`Still busy at the end:\n${beside()}${drawing(look().loose)}`);
+    console.log(`Still busy at the end:\n${beside()}${drawing(look())}`);
     return code;
   } finally { go(); }
 }

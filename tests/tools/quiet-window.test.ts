@@ -49,7 +49,7 @@ test.runIf(process.platform === 'darwin')('when the window itself is killed, eve
 
 test.runIf(process.platform === 'darwin')('it gives notice before it holds anybody, and the notice does not count', async () => {
   start('one');
-  const window = spawn(process.execPath, [TOOL, '--notice', '2', '--minutes', '0.1', '--', process.execPath, '-e', 'setTimeout(() => process.exit(7), 1500)'], { env: env() });
+  const window = spawn(process.execPath, [TOOL, '--notice', '2', '--minutes', '0.5', '--', process.execPath, '-e', 'setTimeout(() => process.exit(7), 1500)'], { env: env() });
   let out = '';
   window.stdout.on('data', (some) => { out += some; });
   const ended = new Promise((done) => window.on('close', done));
