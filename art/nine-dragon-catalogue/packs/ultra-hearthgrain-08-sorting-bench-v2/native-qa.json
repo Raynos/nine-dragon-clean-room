@@ -1,0 +1,134 @@
+{
+  "near": {
+    "authorXYZBounds": [
+      [
+        -0.7900000214576721,
+        -0.36421000957489014,
+        -0.002139999996870756
+      ],
+      [
+        0.7900000214576721,
+        0.36421000957489014,
+        0.9440000057220459
+      ]
+    ],
+    "nearDonorBoundsDeltaMM": [
+      0.0,
+      -0.0039,
+      0.0025,
+      0.0,
+      0.0039,
+      0.0
+    ],
+    "triangles": 6778,
+    "zeroDegenerate": true,
+    "deckUsableRayCount": 20,
+    "maxNearDonorWorktopHeightDeltaMM": 0.0,
+    "clearWorktopJointRays": 16,
+    "openSortingTraySlots": 40,
+    "positiveTraySlatControls": 45,
+    "ceramicCavityFloorSamples": 25,
+    "cavityDepthMM": 257,
+    "ironFootContactTriangles": {
+      "-0.739,-0.328": 15,
+      "-0.739,0.328": 18,
+      "0.739,-0.328": 18,
+      "0.739,0.328": 15
+    },
+    "donorFootCenterHeightDeltaMM": {
+      "-0.739,-0.328": -3.776,
+      "-0.739,0.328": -3.776,
+      "0.739,-0.328": -3.776,
+      "0.739,0.328": -3.776
+    },
+    "clearCenteredKneeSpaceInTrestleAperture": 35
+  },
+  "mid": {
+    "authorXYZBounds": [
+      [
+        -0.7900000214576721,
+        -0.36421000957489014,
+        -0.002139999996870756
+      ],
+      [
+        0.7900000214576721,
+        0.36421000957489014,
+        0.9440000057220459
+      ]
+    ],
+    "nearDonorBoundsDeltaMM": [
+      0.0,
+      -0.0039,
+      0.0025,
+      0.0,
+      0.0039,
+      0.0
+    ],
+    "triangles": 4902,
+    "zeroDegenerate": true,
+    "deckUsableRayCount": 20,
+    "maxNearDonorWorktopHeightDeltaMM": 0.0,
+    "clearWorktopJointRays": 16,
+    "openSortingTraySlots": 40,
+    "positiveTraySlatControls": 45,
+    "ceramicCavityFloorSamples": 25,
+    "cavityDepthMM": 257,
+    "ironFootContactTriangles": {
+      "-0.739,-0.328": 15,
+      "-0.739,0.328": 18,
+      "0.739,-0.328": 18,
+      "0.739,0.328": 15
+    },
+    "donorFootCenterHeightDeltaMM": {
+      "-0.739,-0.328": -3.776,
+      "-0.739,0.328": -3.776,
+      "0.739,-0.328": -3.776,
+      "0.739,0.328": -3.776
+    },
+    "clearCenteredKneeSpaceInTrestleAperture": 35
+  },
+  "far": {
+    "authorXYZBounds": [
+      [
+        -0.7900000214576721,
+        -0.36421000957489014,
+        -0.002139999996870756
+      ],
+      [
+        0.7900000214576721,
+        0.36421000957489014,
+        0.9440000057220459
+      ]
+    ],
+    "nearDonorBoundsDeltaMM": [
+      0.0,
+      -0.0039,
+      0.0025,
+      0.0,
+      0.0039,
+      0.0
+    ],
+    "triangles": 2908,
+    "zeroDegenerate": true,
+    "deckUsableRayCount": 20,
+    "maxNearDonorWorktopHeightDeltaMM": 0.0,
+    "clearWorktopJointRays": 16,
+    "openSortingTraySlots": 40,
+    "positiveTraySlatControls": 45,
+    "ceramicCavityFloorSamples": 25,
+    "cavityDepthMM": 257,
+    "ironFootContactTriangles": {
+      "-0.739,-0.328": 15,
+      "-0.739,0.328": 18,
+      "0.739,-0.328": 18,
+      "0.739,0.328": 15
+    },
+    "donorFootCenterHeightDeltaMM": {
+      "-0.739,-0.328": -3.776,
+      "-0.739,0.328": -3.776,
+      "0.739,-0.328": -3.776,
+      "0.739,0.328": -3.776
+    },
+    "clearCenteredKneeSpaceInTrestleAperture": 35
+  }
+}

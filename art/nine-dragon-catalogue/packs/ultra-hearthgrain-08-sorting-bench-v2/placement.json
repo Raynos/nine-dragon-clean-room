@@ -1,0 +1,13 @@
+{
+ "canonicalTarget":"tea-terraces.tea-sorting-bench",
+ "sourceDonorPack":"ultra-morning-leaf-terraces",
+ "sourceDonorNearFile":"models/tea-terraces.tea-sorting-bench-near.glb",
+ "sourceDonorArchiveGitBlob":"8b8f2da3027c1655ed37bcabcd8d76a96fddc1c1",
+ "sourceDonorNearSHA256":"e9634fd8d24c2642fa6df1fb60dc22caa9fcf9c463c315d38883b5ff8fd8efc5",
+ "geometryOnlyWorktopHeightM":0.827,
+ "sourceAuthorAxes":"X cross-bench, Y depth, Z up. GLB map (X,Z,-Y).",
+ "localAuthoredBoundsXYZ_ZUp_M":[[-0.79,-0.36421,-0.00214],[0.79,0.36421,0.944]],
+ "placement":"Copy original placement, scale and facing. Keep open accessible side toward author -Y. Choose exactly one GLB detail tier.",
+ "workSurfaceClearLeftHalfXRangeM":[-0.765,0.185],
+ "integratorNotes":"Pail and scoop are fixed visible geometry; no pick-up interaction, simulation, or separate collision mesh. For a game collider, cover wooden planks with an uncomplicated flat approximation and preserve the open knee bay as needed."
+}

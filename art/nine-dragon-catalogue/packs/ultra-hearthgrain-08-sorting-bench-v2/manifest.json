@@ -1,0 +1,23 @@
+{
+  "near": {
+    "file": "models/hearthgrain-bench.near.glb",
+    "bytes": 889100,
+    "triangles": 6778,
+    "sha256": "75d5563571d164aa50a18d0eb11f33a9416ed02a7ff885726c65981faddc0cb8",
+    "drawPrimitives": 13
+  },
+  "mid": {
+    "file": "models/hearthgrain-bench.mid.glb",
+    "bytes": 436760,
+    "triangles": 4902,
+    "sha256": "cb0a92587d7753b866ce3c56f4482c9800e32a9f60b0bc73a3ec8ab1b9ebfd23",
+    "drawPrimitives": 13
+  },
+  "far": {
+    "file": "models/hearthgrain-bench.far.glb",
+    "bytes": 173600,
+    "triangles": 2908,
+    "sha256": "987df752f7e5c6ce778d12f5237621160a930b4e952982f9112b789b12027f20",
+    "drawPrimitives": 12
+  }
+}
