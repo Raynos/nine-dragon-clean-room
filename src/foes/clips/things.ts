@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { GANG, type GangRole } from '../../hero/gang';
 import type { Hero } from '../../hero/hero';
 import { CREW, SERGEANT } from './crew';
+import { arcs } from './spark';
 
 const BLADED = new Set(['student', 'senior', 'dashsword', 'knives']);
 /** `bare`: without what that body was made holding */
@@ -31,8 +32,8 @@ export function thingOf(kind: string, body: Hero): Thing {
   const rod = (from: number, to: number, thick: number, m = DARK, end = thick) => add(new THREE.CylinderGeometry(end * s, thick * s, (to - from) * s, 12), (from + to) / 2, m);
   const bar = (from: number, to: number, w: number, d: number, m = DARK, on = gripR) => add(new THREE.BoxGeometry(w * s, (to - from) * s, d * s), (from + to) / 2, m, on);
   switch (kind) {
-    case 'baton': rod(-0.16, 0.5, 0.019, DARK, 0.016); rod(0.5, 0.58, 0.015, LIVE, 0.011); break;
-    case 'sergeant': rod(-0.24, 0.84, 0.021, DARK, 0.019); rod(0.84, 0.95, 0.019, LIVE, 0.013); break;
+    case 'baton': rod(-0.16, 0.5, 0.019, DARK, 0.016); rod(0.5, 0.58, 0.015, LIVE, 0.011); gripR.add(arcs(0.2 * s, 0.62 * s, 0.03 * s)); break;
+    case 'sergeant': rod(-0.24, 0.84, 0.021, DARK, 0.019); rod(0.84, 0.95, 0.019, LIVE, 0.013); gripR.add(arcs(0.42 * s, 1 * s, 0.034 * s)); break;
     case 'shield': rod(-0.1, 0.58, 0.019, DARK, 0.016); break;
     case 'hookman': rod(-0.07, 0.39, 0.018, DARK, 0.014); bar(0.335, 0.425, 0.03, 0.1); break;
     case 'dropper': bar(0.02, 0.26, 0.008, 0.03); bar(0.02, 0.26, 0.008, 0.03, DARK, gripL); break;
