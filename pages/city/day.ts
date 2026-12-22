@@ -5,6 +5,7 @@
 //
 // Cost: two reads of those pictures a dot and one in the haze; one shadow pass, by evening mostly only when he has gone 4 m.
 import * as THREE from 'three/webgpu';
+import { bytesOf } from '../../src/core/base64';
 import { mx_noise_float, normalWorld as faces } from 'three/tsl';
 import { Fn, cameraPosition, clamp, dot, exp, float, length, max, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, texture3D, uniform, vec2, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
@@ -19,7 +20,6 @@ type N = any;
 const NEAR = 48;
 /** a city without its light: everything under the open sky */
 const OPEN: CityLightFile = { cell: 1024, n: [1, 1, 1], low: [-512, -256, -512], lamps: 0, cells: btoa('\0\0\0\xff\xff\xff') };
-const bytes = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const normalWorld: N = faces;
 const colour = (): N => uniform(new THREE.Color());
 
@@ -35,7 +35,7 @@ export class Day {
 
   constructor(private readonly file: CityLightFile = OPEN, /** without these, to measure what each costs: shade, glow, sun */ private readonly without: ReadonlySet<string> = new Set()) {
     const make = (data: Uint8Array<ArrayBuffer>, format: THREE.PixelFormat): THREE.Data3DTexture => { const t = new THREE.Data3DTexture(data, ...file.n); t.format = format as never; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
-    const all = bytes(file.cells), n = all.length / 6, some = (from: number, many: number): Uint8Array<ArrayBuffer> => { const to = new Uint8Array(n * many); for (let k = 0; k < many; k++) for (let i = 0, o = (from + k) * n; i < n; i++) to[i * many + k] = all[o + i]!; return to; };
+    const all = bytesOf(file.cells), n = all.length / 6, some = (from: number, many: number): Uint8Array<ArrayBuffer> => { const to = new Uint8Array(n * many); for (let k = 0; k < many; k++) for (let i = 0, o = (from + k) * n; i < n; i++) to[i * many + k] = all[o + i]!; return to; };
     this.gets = some(4, 2); this.light = make(some(0, 4), THREE.RGBAFormat); this.suns = make(this.gets, THREE.RGFormat);
   }
   /** TSL: a place in the two pictures */

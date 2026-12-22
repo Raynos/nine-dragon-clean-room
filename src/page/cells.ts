@@ -69,6 +69,20 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
   let v = 0, t = 0;
   for (const b of boxes) {
     const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), own = (Math.abs(Math.round(b.x * 7.3 + b.y * 13.7 + b.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
+    // (most stand upright and square: the same corners, without turning each one)
+    if (!b.rot && !b.hull) {
+      const cx = b.x - at[0], cy = b.y - at[1], cz = b.z - at[2];
+      for (const { n: m, c } of FACES) {
+        const side = m[0] ? 2 : 0, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? b.hz : b.hx)) / b.paint.pitch))) : 1) : 0;
+        for (let i = 0; i < 4; i++) {
+          const p = c[i], o = (v + i) * 3, q = (v + i) * 4; pos[o] = cx + p[0] * b.hx; pos[o + 1] = cy + p[1] * b.hy; pos[o + 2] = cz + p[2] * b.hz;
+          nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = kind;
+          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = p[side] > 0 ? many : 0; paint[o + 2] = own; }
+        }
+        idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
+      }
+      continue;
+    }
     // the box's own axes, turned
     const ax = [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy + qw * qz), 2 * (qx * qz - qw * qy), 2 * (qx * qy - qw * qz), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz + qw * qx), 2 * (qx * qz + qw * qy), 2 * (qy * qz - qw * qx), 1 - 2 * (qx * qx + qy * qy)];
     for (const f of FACES) {
@@ -87,11 +101,11 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
       idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
     }
   }
-  if (land) for (let i = 0; i < land.idx.length; i += 3) {
-    const p = [0, 1, 2].map((j) => { const o = land.idx[i + j] * 3; return [land.verts[o], land.verts[o + 1], land.verts[o + 2]]; });
-    const e = [0, 1, 2].map((a) => p[1][a] - p[0][a]), g = [0, 1, 2].map((a) => p[2][a] - p[0][a]), c = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], l = Math.hypot(c[0], c[1], c[2]) || 1;
-    for (const q of p) { pos[v * 3] = q[0] - at[0]; pos[v * 3 + 1] = q[1] - at[1]; pos[v * 3 + 2] = q[2] - at[2]; for (let a = 0; a < 3; a++) nrm[v * 4 + a] = Math.round((c[a] / l) * 127); nrm[v * 4 + 3] = LAND; idx[t++] = v++; }
-  }
+  if (land) { const { verts, idx: of } = land; for (let i = 0; i < of.length; i += 3) {
+    const a = of[i] * 3, b = of[i + 1] * 3, c = of[i + 2] * 3, ax = verts[a], ay = verts[a + 1], az = verts[a + 2], ex = verts[b] - ax, ey = verts[b + 1] - ay, ez = verts[b + 2] - az, gx = verts[c] - ax, gy = verts[c + 1] - ay, gz = verts[c + 2] - az;
+    const nx = ey * gz - ez * gy, ny = ez * gx - ex * gz, nz = ex * gy - ey * gx, l = Math.hypot(nx, ny, nz) || 1;
+    for (let k = 0; k < 3; k++) { const o = of[i + k] * 3, q = v * 4; pos[v * 3] = verts[o] - at[0]; pos[v * 3 + 1] = verts[o + 1] - at[1]; pos[v * 3 + 2] = verts[o + 2] - at[2]; nrm[q] = Math.round((nx / l) * 127); nrm[q + 1] = Math.round((ny / l) * 127); nrm[q + 2] = Math.round((nz / l) * 127); nrm[q + 3] = LAND; idx[t++] = v++; }
+  } }
   return { pos, nrm, idx, at, ...(paint ? { paint } : {}) };
 }
 
@@ -99,10 +113,11 @@ export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 
 export class Cells {
   private readonly data: Map<CellId, CellData>;
   private readonly by = new Map<string, Set<CellId>>();
-  constructor(built: Pick<Built, 'geo' | 'land'>) {
+  /** `land`: its triangles by cell, when somebody cut them beforehand (src/zone/city/land.ts) */
+  constructor(built: Pick<Built, 'geo' | 'land'>, land: ReadonlyMap<CellId, TriCol> | null = null) {
     const geo: PlaceGeo = built.geo;
     this.data = cutPlace(geo);
-    if (built.land) for (const [id, tris] of landByCell(built.land)) { const c = this.data.get(id); this.data.set(id, { ...(c ?? { boxes: [], anchors: [], updrafts: [] }), tris }); }
+    for (const [id, tris] of land ?? (built.land ? landByCell(built.land) : [])) { const c = this.data.get(id); this.data.set(id, { ...(c ?? { boxes: [], anchors: [], updrafts: [] }), tris }); }
     for (const [id, c] of this.data) for (const b of c.boxes) for (const k of [b.of && `of ${b.of}`, b.room && `room ${b.room}`]) if (k) { const s = this.by.get(k); if (s) s.add(id); else this.by.set(k, new Set([id])); }
   }
   get ids(): CellId[] { return [...this.data.keys()]; }

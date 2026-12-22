@@ -65,7 +65,11 @@ interface Piece { x: number; y: number; z: number; hx: number; hy: number; hz: n
 export const away = (p: Vec, { min, max }: Box): number => Math.hypot(Math.max(min.x - p.x, 0, p.x - max.x), Math.max(min.y - p.y, 0, p.y - max.y), Math.max(min.z - p.z, 0, p.z - max.z));
 
 const cards = import.meta.glob<Card>('../../districts/*/card.ts', { eager: true, import: 'card' }), looks = import.meta.glob<(o: Asked) => Promise<Looks>>('../../districts/*/look.ts', { import: 'load' });
-export const CARDS: readonly Card[] = Object.values(cards);
+/** `?fence=0`, on a development server only: no district counts as open, nor after a mission (`after`). Then there is no border (edge.ts) and every spot is known, for whoever builds */
+const FENCE = !(import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('fence') === '0');
+export const CARDS: readonly Card[] = Object.values(cards).map((c) => (FENCE ? c : { ...c, open: undefined, ...(c.after && { after: { ...c.after, card: { ...c.after.card, open: undefined } } }) }));
+/** only its code is fetched, nothing made of it */
+export const codeOf = async (id: string): Promise<void> => { await looks[`../../districts/${id}/look.ts`]?.(); };
 /** m he may be out of a box and still be there, so that nothing flickers at an edge */
 const KEEPS = 3;
 const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * (max.z - min.z);

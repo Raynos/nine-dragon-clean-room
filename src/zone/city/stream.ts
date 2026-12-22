@@ -19,6 +19,7 @@ import { M } from '../../metrics';
 import type { Ways } from '../../ways/bundle';
 import { TileNav } from '../../ways/nav';
 import { inside, spread, type Box, type Card } from './district';
+import type { Land } from './land';
 
 const meets = (id: CellId, { min, max }: Box): boolean => { const c = cellMid(id), h = M.cellSize / 2; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
@@ -47,9 +48,9 @@ export class CityGround {
     this.far = new FarView({ ids: cells.ids, make: (id) => cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b) || this.bare(b)).mesh }, drawing.far, seen);
     for (const id of ways?.ids ?? []) this.nav.gates(id, ways!.gates(id));
   }
-  static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null }): Promise<CityGround> {
+  static async open(built: Built, look: MakeLook, o: { renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; tier: Tier; seen: Seen | null; ways: Ways | null; /** cut beforehand */ land?: Land | null }): Promise<CityGround> {
     const drawing = new Drawing(o.renderer, o.tier, o.camera); await drawing.use(look, o.tier);
-    return new CityGround(await Physics.create(), new Cells(built), drawing, o.seen, o.ways);
+    return new CityGround(await Physics.create(), new Cells(built, o.land), drawing, o.seen, o.ways);
   }
 
   /** once a tick, before anybody moves. False: ground he could touch is missing, and time stands still */

@@ -1,0 +1,14 @@
+// The way up to the city is long when he stands before the door. So its files are fetched while he is still somewhere else: they lie in the
+// browser's own store then, and the city finds them there. Nothing is unpacked or built here, so nothing he plays is held up.
+import now from '../../../pages/city/now.json';
+import { folder, landFile, waysFiles } from './files';
+
+let on: Promise<void> | null = null;
+const fetches = async (url: string): Promise<void> => { const a = await fetch(url, { priority: 'low' }); if (!a.ok) throw new Error(`${a.status} for ${url}`); await a.arrayBuffer(); };
+/** Asked twice it does it once; when something didn't come, the next one who asks tries again */
+export function ahead(): Promise<void> {
+  return (on ??= (async () => {
+    for (const url of [`${folder()}/${now.file.split('/').pop()!}`, ...waysFiles(now.city), landFile(now.city)]) if (url) await fetches(url);
+    await import('./open'); const { CARDS, codeOf } = await import('./district'); for (const c of CARDS) if (c.open) await codeOf(c.id);
+  })().catch((e: unknown) => { on = null; console.warn('the city was not fetched ahead:', e); }));
+}
