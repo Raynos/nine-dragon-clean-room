@@ -1,22 +1,23 @@
 // Many guards in one fight, and never too many at once (row P8): the opening's twenty come in as the ones before them fall.
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
-import type { KindId } from '../foes/data';
+import { KINDS, type KindId } from '../foes/data';
 import type { Foe } from '../foes/foe';
+import { send } from '../foes/kinds';
 import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { N } from './numbers';
 
 export interface GuardPlan {
-  /** who comes, in this order */
-  kinds: readonly KindId[];
+  /** who comes, in this order: the new city's kinds (src/foes/kinds) or the old game's */
+  kinds: readonly string[];
   level: number;
   phone: boolean;
   nav?: Nav;
   /** where the next one comes in: the farthest of these from him that nobody stands on. Asked anew each time, for a deck moves */
   doors: () => readonly Vec[];
   /** each one as he comes in: his line, his rule for falls */
-  each?: (f: Foe) => void;
+  each?: (f: Foe, n: number) => void;
 }
 
 export class Guards {
@@ -28,7 +29,7 @@ export class Guards {
   private wait = 0;
   constructor(readonly fight: Fight, readonly plan: GuardPlan) {}
   get cap(): number { return this.plan.phone ? N.guardsPhone : N.guardsAtOnce; }
-  get alive(): number { return this.here.filter((f) => f.alive && !f.gone).length; }
+  get alive(): number { return this.here.filter((f) => f.alive && !f.gone && !f.yielded).length; }
   get left(): number { return this.plan.kinds.length - this.came; }
   get done(): boolean { return this.left === 0 && this.alive === 0; }
 
@@ -36,14 +37,15 @@ export class Guards {
   tick(): void {
     this.wait -= M.tick;
     // (nobody here has a den to go back to: who gave up comes again)
-    if (!this.fight.fighter.down) for (const f of this.here) if (f.alive && !f.awake) f.wake();
+    if (!this.fight.fighter.down) for (const f of this.here) if (f.alive && !f.awake && !f.yielded) f.wake();
     const n = this.alive;
     this.most = Math.max(this.most, n);
     if (this.left === 0 || n >= this.cap || this.wait > 0 || this.fight.fighter.down) return;
     const p = this.door();
     if (!p) return;
-    const h = this.fight.hero.pos, f = this.fight.spawn(this.plan.kinds[this.came], this.plan.level, p, { nav: this.plan.nav, facing: Math.atan2(h.x - p.x, h.z - p.z) });
-    this.plan.each?.(f);
+    const h = this.fight.hero.pos, kind = this.plan.kinds[this.came], o = { nav: this.plan.nav, facing: Math.atan2(h.x - p.x, h.z - p.z) };
+    const f = kind in KINDS ? this.fight.spawn(kind as KindId, this.plan.level, p, o) : send(this.fight, kind, this.plan.level, p, o);
+    this.plan.each?.(f, this.came);
     f.wake();
     this.here.push(f); this.came++; this.most = Math.max(this.most, n + 1);
     // (the first ones stand there together; after that one at a time)

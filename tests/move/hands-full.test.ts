@@ -43,3 +43,10 @@ it('with full arms a jump far down a fall is still no jump', async () => {
   hero.teleport({ x: 0, y: 20.03, z: 0 }); h.stick(0, 1); h.pad.press('sprint'); h.run(3, () => hero.drop > 8);
   const vy = hero.vel.y; h.pad.tap('jump'); h.run(0.1); expect(hero.vel.y).toBeLessThanOrEqual(vy);
 });
+it('a blow can take him off the wall he runs on, at the speed it says, and he does not take hold again at once', async () => {
+  const h = new Hands(await yard([floor(0), box(0, 10, -8, 20, 10, 4)]), { x: -8, y: 0, z: -3.4 });
+  h.hero.umbrella = false; expect(h.hero.leaveWall(0, 0, 5)).toBe(false);
+  h.stick(1, -0.4); h.pad.press('sprint'); h.run(1); h.pad.press('jump'); expect(h.run(1, () => h.hero.st === 'wallrun')).toBe(true); h.run(0.2);
+  expect(h.hero.leaveWall(0, 1, 6)).toBe(true); expect(h.hero.st).toBe('move'); expect(h.hero.vel).toMatchObject({ x: 0, y: 1, z: 6 });
+  const { z } = h.hero.pos; h.stick(0, -1); h.run(0.2); expect(h.hero.st).toBe('move'); expect(h.hero.wall).toBe(null); expect(h.hero.pos.z).toBeGreaterThan(z + 0.2);
+});

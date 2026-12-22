@@ -477,6 +477,14 @@ export class Climber extends Mover {
     if (freeWay(this.place.phys, this.pos, r.ax, 0, r.az, 0.35) < 0.3) this.endWall(r, false);
   }
   /** off its end he keeps his speed; off its top or let go of, he drops away */
+  /** Off the wall he runs on, at this speed (m/s): for a blow that leaves it. For a moment he takes hold of nothing. False: he is on none */
+  leaveWall(x: number, y: number, z: number): boolean {
+    const r = this.wall;
+    if (this.st !== 'wallrun' || !r) return false;
+    this.endWall(r, true);
+    this.setVel(x, y, z); this.noHands = this.noWall = N.letGoTime;
+    return true;
+  }
   private endWall(r: WallRun, ranOut: boolean): void {
     this.ran[this.ran.length - 1] = { nx: r.nx, nz: r.nz, x: r.x, z: r.z };
     this.wall = null; this.noWall = 0.12;

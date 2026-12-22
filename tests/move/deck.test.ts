@@ -25,7 +25,10 @@ describe('a fight on the roof of a cable car', () => {
     expect(c.guards.alive).toBe(10); expect(low).toBeGreaterThan(CABLE_CAR.roof - 0.3); expect(c.ride.v).toBeGreaterThan(6);
   }, 60000);
   for (const phone of [false, true]) it(`twenty guards fought by a bot, ${phone ? 'six at once on a phone' : 'ten at once'}: nobody slides off`, async () => {
-    const c = await car({ phone, hero: 8 }), fell: string[] = [], slid: string[] = []; c.ring.play(undefined, 4, { ranged: false, hook: false, heavy: true });
+    const c = await car({ phone, hero: 8 }), fell: string[] = [], slid: string[] = [];
+    // (all who may be there at once come first, and stand; then it begins)
+    c.fight.shield = true; expect(c.ring.run(40, () => { c.guards.tick(); return c.guards.alive >= c.guards.cap; })).toBe(true); c.ring.run(5, () => { c.guards.tick(); return false; }); expect(c.guards.came).toBe(phone ? 6 : 10);
+    c.fight.shield = false; c.ring.play(undefined, 4, { ranged: false, hook: false, heavy: true });
     const out = new Set<object>(); let t = 0;
     for (; t < 170 / M.tick && !c.guards.done; t++) {
       c.ring.tick(); c.guards.tick();
@@ -42,6 +45,13 @@ describe('a fight on the roof of a cable car', () => {
 });
 
 describe('what else moves', () => {
+  it('thrown over the side at full speed, a guard on a line hangs and climbs back on to the car; one without falls', async () => {
+    const c = await car({ guards: 2 }); c.fight.shield = true; c.ring.run(20, () => { c.guards.tick(); return false; }); expect(c.ride.v).toBeGreaterThan(6.9);
+    const [free, tied] = c.guards.here; expect(free.line).toBe(null); expect(tied.line).not.toBe(null);
+    for (const f of [free, tied]) { const l = toCar(c.deck.pose, f.pos), at = c.deck.point(CABLE_CAR.hx - 0.4, l.z); f.carry(() => at, 0); const y = c.deck.pose.yaw; f.hurl(9 * Math.cos(y), -9 * Math.sin(y), 3); }
+    let hung = false; c.ring.run(9, () => { hung ||= !!tied.line!.held; return false; });
+    expect(free.alive).toBe(false); expect(hung).toBe(true); expect(tied.alive).toBe(true); expect(toCar(c.deck.pose, tied.pos).y).toBeCloseTo(CABLE_CAR.roof, 0); expect(c.deck.on(tied.pos)).toBe(true);
+  }, 60000);
   it('a hook point on a car: he throws at it as it goes by and comes down on the roof', async () => {
     const c = await car(), hooks = new CarHooks(); c.ride.aboard = null;
     hooks.add(c.ride, [{ id: 'roof', car: 0, at: { x: 0, y: CABLE_CAR.roof + 1.8, z: 0 }, land: { x: 0, y: CABLE_CAR.roof, z: 0 } }]); hooks.give(c.hero);

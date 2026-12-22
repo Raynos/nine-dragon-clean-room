@@ -3,7 +3,7 @@ import { Fight } from '../../src/combat/fight';
 import { Rides } from '../../src/core/rides';
 import { cableLine, CABLE_CAR, WayBack } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
-import { Deck, DeckFight } from '../../src/move/deck';
+import { clip, Deck, DeckFight, GUARDS } from '../../src/move/deck';
 import { Guards } from '../../src/move/guards';
 import { Ring } from '../combat/ring';
 import { floor, yard } from './hands';
@@ -22,8 +22,8 @@ export async function car(o: { phone?: boolean; guards?: number; level?: number;
   all = new DeckFight(fight, deck); back = new WayBack(hero, rides.rides);
   const ring: Ring = new Ring(fight);
   ring.run(0.3);
-  const guards = new Guards(fight, { kinds: Array.from({ length: o.guards ?? 20 }, (_, i) => (i % 4 === 3 ? 'toll_shooter' : 'cleaver_boy')), level: o.level ?? 2, phone: !!o.phone, nav: deck,
-    doors: () => [-6.4, 6.4].flatMap((z) => [-1.6, 0, 1.6].map((x) => deck.point(x, z))), each: (f) => { f.falls = 'his'; } });
+  const guards = new Guards(fight, { kinds: Array.from({ length: o.guards ?? 20 }, (_, i) => GUARDS[i % GUARDS.length]), level: o.level ?? 2, phone: !!o.phone, nav: deck,
+    doors: () => [-6.4, 6.4].flatMap((z) => [-1.6, 0, 1.6].map((x) => deck.point(x, z))), each: (f, n) => { f.falls = 'his'; if (n % 2) f.line = clip(deck, f.pos); } });
   ride.send('b');
   return { place, ride, rides, deck, hero, fight, ring, guards, back };
 }

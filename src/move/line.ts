@@ -11,8 +11,12 @@ export class SafetyLine {
   /** hanging on it now */
   held = false;
   private t = 0;
-  /** `at`: where it is clipped, on the floor they belong on. `slack`: how far they may go from there (m) */
-  constructor(readonly at: Vec, readonly slack = 5) {}
+  /**
+   * `at`: where it is clipped, on the floor they belong on. `slack`: how far they may go from there (m).
+   * `outside`: puts a place that is under that floor out beyond its edge, for a line hangs over the edge and nobody swings in below
+   * it, to climb into the floor from beneath. Leave it out where the wall goes straight down.
+   */
+  constructor(readonly at: Vec, readonly slack = 5, private readonly outside?: (p: Vec) => void) {}
 
   /**
    * Once a tick, after the body has moved. In the air, at the end of the line, `p` and `v` are put right and it is `held`.
@@ -33,12 +37,13 @@ export class SafetyLine {
       p.x = at.x + dx / k; p.y = at.y + dy / k; p.z = at.z + dz / k;
       if (out > 0) { v.x -= nx * out; v.y -= ny * out; v.z -= nz * out; }
       const drag = Math.exp(-1.6 * M.tick); v.x *= drag; v.z *= drag;
+      this.outside?.(p);
       return 'held';
     }
     // up the wall, and in over the edge
     v.x = v.y = v.z = 0;
     // (its own weight takes a little off in every tick)
-    if (p.y < at.y) p.y = Math.min(at.y + 0.05, p.y + HAULS * M.tick);
+    if (p.y < at.y) { p.y = Math.min(at.y + 0.05, p.y + HAULS * M.tick); this.outside?.(p); }
     else {
       p.y = at.y + 0.05;
       const l = Math.hypot(at.x - p.x, at.z - p.z), k = clamp((HAULS * M.tick) / Math.max(1e-6, l), 0, 1);

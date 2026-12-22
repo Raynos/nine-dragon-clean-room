@@ -6,6 +6,7 @@ import { fromCar, toCar, type Ride } from '../core/rides';
 import { angDiff, clamp } from '../core/rng';
 import type { Nav, Way } from '../foes/nav';
 import { M } from '../metrics';
+import { SafetyLine } from './line';
 
 const MARGIN = M.bodyRadius + M.bodySkin + 0.1;
 /** who is so far over or under the deck (m) is not on it */
@@ -29,6 +30,19 @@ export class Deck implements Nav {
   }
 }
 
+/** the company's own, as they come in the opening */
+export const GUARDS = ['baton', 'baton', 'baton', 'shield', 'baton', 'baton', 'rifle'] as const;
+/** a safety line for somebody on this deck, clipped to the middle of it beside him: thrown over the side he hangs, and climbs back */
+export function clip(deck: Deck, p: Vec): SafetyLine {
+  const l = toCar(deck.pose, p), hx = deck.hx + 0.5, hz = deck.hz + 0.5;
+  return new SafetyLine(deck.point(0, clamp(l.z, 1 - deck.hz, deck.hz - 1)), deck.hx + 1.6, (at) => {
+    const q = toCar(deck.pose, at), dx = hx - Math.abs(q.x), dz = hz - Math.abs(q.z);
+    if (dx <= 0 || dz <= 0) return;
+    if (dx < dz) q.x = q.x < 0 ? -hx : hx; else q.z = q.z < 0 ? -hz : hz;
+    Object.assign(at, fromCar(deck.pose, q));
+  });
+}
+
 export class DeckFight {
   constructor(readonly fight: Fight, readonly deck: Deck) {}
   /** is he on it? Then the whole fight is moved together, at the end of its tick (FightSetup.aboard) */
@@ -42,7 +56,11 @@ export class DeckFight {
       if (!fight.hero.grounded) Object.assign(fight.heroGround, move(fight.heroGround));
       if (fight.fighter.act) fight.fighter.act.yaw += yaw;
     }
-    for (const f of fight.foes) if (!f.gone && f.nav === deck && deck.on(f.pos, true, 0.3)) f.carry(move, yaw);
+    for (const f of fight.foes) if (!f.gone && f.nav === deck) {
+      // (his line's clip rides on the deck, and he with it for as long as he hangs)
+      if (f.line) Object.assign(f.line.at, move(f.line.at));
+      if (f.line?.held || deck.on(f.pos, true, 0.3)) f.carry(move, yaw);
+    }
     for (const s of fight.shots.live) {
       if (!deck.on(s.p, true, 0.4)) continue;
       const tip = move({ x: s.p.x + s.d.x, y: s.p.y + s.d.y, z: s.p.z + s.d.z });
