@@ -5,7 +5,7 @@
 //   g.at([1.2, 0, -3], 90, () => props.put(g, 'poster-stand'));
 //   place.things = [props.mesh(g)];
 //
-// `opera-poster` and `barber-pole` go on a wall. `lantern-string` hangs: its origin is its lowest point, its rope's ends are at the top.
+// `opera-poster` and `barber-pole` go on a wall.
 // `enamel-lamp`, `coat` and `jacket` have it at their top, so that they can swing. `gate` is bare: hang lanterns at GATE_HOOKS.
 import { opener, type PropFacts } from './catalogue';
 import homesBin from './red-door-homes.bin?url';
