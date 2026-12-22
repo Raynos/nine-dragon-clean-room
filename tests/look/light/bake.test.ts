@@ -10,6 +10,26 @@ const baker = (solids: Parameters<typeof upright>[0], b = block, outer?: Baker):
 const at = (b: Baker, x: number, y: number, z: number): number => { const { cell: c, nx, ny } = b.block; return ((Math.floor(z / c) - b.low[2]) * ny + Math.floor(y / c) - b.low[1]) * nx + Math.floor(x / c) - b.low[0]; };
 const floor = (y: number, half = 0.15) => ({ x: 0, y, z: 0, hx: 40, hy: half, hz: 40 });
 
+describe('a box turned in the plan', () => {
+  // a house 20 m long and 2 m deep, turned by a quarter: it stands along z, so (0.3, 8.3) is in it and (8.3, 0.3) is open street
+  const house = { x: 0, y: 0, z: 0, hx: 10, hy: 5, hz: 1, yaw: Math.PI / 2 };
+  it('stands turned for the light, whether it says so by yaw or by rot', () => {
+    const hit = (list: Parameters<typeof upright>[0], x: number, z: number): boolean => { const b = upright(list); for (let i = 0; i < b.length; i += 6) if (x > b[i]! && x < b[i + 3]! && z > b[i + 2]! && z < b[i + 5]!) return true; return false; };
+    const { yaw, ...plain } = house, rot = { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) };
+    for (const h of [house, { ...plain, rot }]) { expect(hit([h], 0.3, 8.3)).toBe(true); expect(hit([h], 8.3, 0.3)).toBe(false); }
+    // (the broken twin: the same house with its turn forgotten, as it was until 22 December)
+    expect(hit([plain], 8.3, 0.3)).toBe(true);
+  });
+  it('has no gaps at a quarter turn', () => {
+    const b = upright([house]); expect(b.length).toBe(6); let gaps = 0; for (let z = -9.95; z < 10; z += 0.1) { let on = false; for (let i = 0; i < b.length; i += 6) if (z >= b[i + 2]! - 1e-6 && z <= b[i + 5]! + 1e-6 && 0.31 > b[i]! && 0.31 < b[i + 3]!) on = true; if (!on) gaps++; }
+    expect(gaps).toBe(0);
+  });
+  it('leans the way three.js turns it', () => {
+    const at = 0.6, far = [9.5 * Math.cos(at) + 0.5 * Math.sin(at), 0.5 * Math.cos(at) - 9.5 * Math.sin(at)], hit = (b: Float32Array | number[], x: number, z: number): boolean => { for (let i = 0; i < b.length; i += 6) if (x > b[i]! && x < b[i + 3]! && z > b[i + 2]! && z < b[i + 5]!) return true; return false; };
+    const b = upright([{ ...house, yaw: at }]); expect(hit(b, far[0]!, far[1]!)).toBe(true); expect(hit(b, far[0]!, -far[1]!)).toBe(false);
+  });
+});
+
 describe('lamp light', () => {
   const lit = (thick: number | null): number => {
     // (the floor sits in the middle of a cell, where a coarse grid leaks most)

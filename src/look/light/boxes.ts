@@ -1,6 +1,6 @@
 // What stands in the way of light and rain: plain upright boxes in one flat array, and a coarse index to find those near a
 // place. A turned box is cut into short upright ones, so that everything after this may forget about turning.
-export interface Turned { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number } }
+export interface Turned { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; /** or only turned in the plan, as three.js turns about y; `rot` goes before it */ yaw?: number }
 
 /** m: the side of one square of the index */
 const STEP = 8;
@@ -55,12 +55,13 @@ export class Boxes {
 /** Solids of any turn as upright boxes, six numbers each. */
 export function upright(solids: readonly Turned[]): Float32Array {
   const out: number[] = [];
-  for (const { x, y, z, hx, hy, hz, rot } of solids) {
+  for (const { x, y, z, hx, hy, hz, yaw = 0, rot = yaw ? { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } : undefined } of solids) {
     if (!rot || (Math.abs(rot.x) < 1e-4 && Math.abs(rot.y) < 1e-4 && Math.abs(rot.z) < 1e-4)) { out.push(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz); continue; }
     const { x: a, y: b, z: c, w } = rot, m = [1 - 2 * (b * b + c * c), 2 * (a * b + w * c), 2 * (a * c - w * b), 2 * (a * b - w * c), 1 - 2 * (a * a + c * c), 2 * (b * c + w * a), 2 * (a * c + w * b), 2 * (b * c - w * a), 1 - 2 * (a * a + b * b)];
-    const cuts = [hx, hy, hz].map((h) => Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT)))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
-    // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat)
-    const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * 0.8);
+    // (a side that lies along an axis again needs no cutting: a house at a quarter turn stays one box, one turned in the plan is cut in the plan only)
+    const cuts = [hx, hy, hz].map((h, t) => (Math.max(Math.abs(m[t * 3]), Math.abs(m[t * 3 + 1]), Math.abs(m[t * 3 + 2])) > 0.99999 ? 1 : Math.min(64, Math.max(1, Math.ceil((h * 2) / CUT))))), h = [hx / cuts[0], hy / cuts[1], hz / cuts[2]];
+    // (a piece is drawn in a little, so that a thin wall at 45 degrees does not grow fat; at a quarter turn not at all, or light came through between the pieces)
+    const e = [0, 1, 2].map((k) => (Math.abs(m[k]) * h[0] + Math.abs(m[3 + k]) * h[1] + Math.abs(m[6 + k]) * h[2]) * (1 - 0.2 * Math.min(1, Math.max(0, Math.abs(m[k]) + Math.abs(m[3 + k]) + Math.abs(m[6 + k]) - 1) / 0.414)));
     for (let i = 0; i < cuts[0]; i++) for (let j = 0; j < cuts[1]; j++) for (let k = 0; k < cuts[2]; k++) {
       const p = [(2 * i + 1) * h[0] - hx, (2 * j + 1) * h[1] - hy, (2 * k + 1) * h[2] - hz], q = [0, 1, 2].map((t) => p[0] * m[t] + p[1] * m[3 + t] + p[2] * m[6 + t]);
       out.push(x + q[0] - e[0], y + q[1] - e[1], z + q[2] - e[2], x + q[0] + e[0], y + q[1] + e[1], z + q[2] + e[2]);
