@@ -2,40 +2,46 @@
 import { expect, it } from 'vitest';
 import { angDiff } from '../../src/core/rng';
 import type { Foe } from '../../src/foes/foe';
+import { box } from '../bot';
 import { cut, lesson, watch } from './lessons';
 import { yard, type Yard } from './yard';
 
 /** the angle between two of them, seen from the hero (rad) */
 const between = (y: Yard, a: Foe, b: Foe): number => { const p = y.hero.pos; return Math.abs(angDiff(Math.atan2(a.pos.x - p.x, a.pos.z - p.z), Math.atan2(b.pos.x - p.x, b.pos.z - p.z))); };
 
-lesson({ id: 'spear', says: 'a cut from inside his point counts half as much again as one from its end', play: (y) => {
-  const f = y.add('spear', 0, -7), from = (d: number): number => {
-    y.hero.teleport({ x: f.pos.x + Math.sin(f.facing) * d, y: 50, z: f.pos.z + Math.cos(f.facing) * d });
-    const hp = f.hp;
-    cut(y, f);
-    return hp - f.hp;
-  };
-  if (!watch(y, 6, () => !!f.act?.tell.struck && f.act.a.id === 'thrust')) return false;
-  const out = from(2.4);
-  return from(1.2) > out * 1.4;
+/** run at him for so long, and how near that ever brings you (m) */
+const closing = (y: Yard, f: Foe, secs: number): number => { let near = 99; watch(y, secs, () => { y.to(f.pos.x, f.pos.z); y.look.yaw = Math.atan2(f.pos.x - y.hero.pos.x, f.pos.z - y.hero.pos.z) - Math.PI; near = Math.min(near, y.at(f)); return near < 1.5; }); y.hand.move.x = y.hand.move.y = 0; return near; };
+/** he has seen you and has his point on you */
+const levelled = (y: Yard, f: Foe): boolean => watch(y, 4, () => y.at(f) < 5);
+lesson({ id: 'spear', says: 'run straight at him and you never get inside; strike the shaft aside first and you do', play: (y) => {
+  const f = y.add('spear', 0, -7);
+  if (!levelled(y, f) || closing(y, f, 3) < 1.8) return false;
+  if (!watch(y, 4, () => y.at(f) < 4 && f.st === 'fight' && !f.mind?.look?.spent)) return false;
+  y.look.yaw = Math.atan2(f.pos.x - y.hero.pos.x, f.pos.z - y.hero.pos.z) - Math.PI;
+  y.hand.tap('attack');
+  return closing(y, f, 1.3) < 1.6;
 } });
-// (these two a plain foe with his numbers does as well: it is the numbers that do it, not the mind)
+it.each(['round', 'over'] as const)('spear: %s him is a way in too', async (how) => {
+  const y = await yard(), f = y.add('spear', 0, -7);
+  levelled(y, f);
+  y.look.yaw = 0;
+  if (how === 'over') { closing(y, f, 0.2); y.hand.tap('jump'); expect(closing(y, f, 1.2)).toBeLessThan(1.6); return; }
+  // round him at the distance he keeps, one way, until his point is no longer on you, and then in
+  watch(y, 5, () => { const a = Math.atan2(y.hero.pos.x - f.pos.x, y.hero.pos.z - f.pos.z) + 0.5, r = 3; y.to(f.pos.x + Math.sin(a) * r, f.pos.z + Math.cos(a) * r); return f.mind?.look?.spent === true; });
+  expect(f.mind?.look?.spent).toBe(true);
+  expect(closing(y, f, 1.2)).toBeLessThan(1.6);
+});
+it('spear: with a wall behind him he has nowhere to go', async () => {
+  const y = await yard({ boxes: [box(0, 51.5, -11, 14, 1.5, 0.3)] }), f = y.add('spear', 0, -8);
+  levelled(y, f);
+  expect(closing(y, f, 6)).toBeLessThan(1.8);
+});
+// (this a plain foe with his numbers does as well: it is the numbers that do it, not the mind)
 it('spear: two of them stand a quarter turn apart, so that one point is always at your side', async () => {
   const y = await yard(), a = y.add('spear', -0.5, -7), b = y.add('spear', 0.5, -7);
   let apart = 0, n = 0;
   watch(y, 12, () => { if (y.fight.time > 5) { n++; if (between(y, a, b) > 1.1) apart++; } });
   expect(apart / n).toBeGreaterThan(0.7);
-});
-it('spear: walk at him and he gives ground, stand off and he is at three to four metres', async () => {
-  const y = await yard(), f = y.add('spear', 0, -7);
-  watch(y, 6, () => y.of('strike').length > 0);
-  const far = y.at(f);
-  // walked at until his blow lands, and again after it: how far he goes back
-  let back = 0, z = f.pos.z;
-  watch(y, 8, () => { if (!f.act?.tell.struck) { back += Math.max(0, z - f.pos.z); y.to(f.pos.x, f.pos.z); } else y.to(y.hero.pos.x, y.hero.pos.z); z = f.pos.z; });
-  y.to(y.hero.pos.x, y.hero.pos.z);
-  expect(far).toBeGreaterThan(2.8);
-  expect(back).toBeGreaterThan(1.8);
 });
 it('spear: inside his point a thrust finds nobody', async () => {
   const y = await yard(), f = y.add('spear', 0, -7);
@@ -47,12 +53,12 @@ it('spear: inside his point a thrust finds nobody', async () => {
 
 lesson({ id: 'knives', says: 'two light cuts meet nobody and he is at your back; then he has to breathe', play: (y) => {
   const f = y.add('knives', 0, -3);
-  let slips = 0, behind = false, tired = false;
+  let slips = 0, behind = false, tired = false, last = 0;
   y.fight.on((e) => { if (e.type === 'slipped') slips++; });
   watch(y, 9, () => {
     const w = Math.atan2(f.pos.x - y.hero.pos.x, f.pos.z - y.hero.pos.z);
     if (slips && Math.abs(angDiff(y.look.yaw + Math.PI, w)) > 2) behind = true;
-    if (f.st === 'fight' && !f.act && y.at(f) < 2.2) { if (Math.round(y.fight.time * 60) % 40 === 0) { y.look.yaw = w - Math.PI; y.hand.tap('attack'); } }
+    if (f.st === 'fight' && !f.act && y.at(f) < 2.2) { if (y.fight.time - last > 0.6) { last = y.fight.time; y.look.yaw = w - Math.PI; y.hand.tap('attack'); } }
     return (tired = f.mind?.look?.stance === 'winded');
   });
   return slips === 2 && behind && tired && !f.slips();
