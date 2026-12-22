@@ -414,7 +414,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 |        |                            |        | game: drawings and tests      |
 | W      | The written story          |        |                               |
 
-- **306 rows, about 638 sittings.** Most rows are one sitting. P7 and B4b are
+- **308 rows, about 640 sittings.** Most rows are one sitting. P7 and B4b are
   longer. Each mission is two, M6 four and M20 five. A D row is thirteen,
   and more above the start.
 - **Needs** names rows that must have passed their proof.
@@ -440,6 +440,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
 | B0   | The machine: every tool, tested   | –                 | –    | Open   |
+| B0b  | Firefox and Safari's engine too   | B0                | –    | Open   |
 | B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
 | B2   | Commit and test tools, looks page | –                 | –    | Done   |
 | B3   | Delete the two older cities       | B1, B6, B12       | –    | Open   |
@@ -481,11 +482,14 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 
 **Proof**
 
-- **B0** Node 24, pnpm 10, the browsers, Blender, the voice, music and effect models, the
+- **B0** Node 24, pnpm 10, Chrome, Blender, the voice, music and effect models, the
   layer splitter, the city's drawing and collapse tools, and the two sister games. Each
   has made one test file here. Versions, licences and commands are written down.
   `project/OWNER.md` exists and says go. The first hour needs only Node, pnpm and one
   browser; the big models download meanwhile.
+- **B0b** One test file and every public page open in Firefox and in Safari's engine. Both
+  are installed, and neither starts here yet. Safari needs one setting that only the owner
+  can switch on. No finished row has been tried in either.
 - **B1** The old game's files are unchanged. The publish job fetches the tag, because
   today it copies only the newest commit. `next/` is a web address, not a folder of
   source. `NEXT.md` and the plans index point here.
@@ -762,6 +766,7 @@ every argument.
 | L16f | Zhen's hair                       | L16a              | –    | Open   |
 | L16g | Skin, eyes, stubble               | L16d              | –    | Open   |
 | L16h | Ren Tao's robes                   | L16e              | 8    | Open   |
+| L16i | Heads for passers-by, first four  | L16g              | –    | Open   |
 | L17  | Ren Tao, whole and moving         | L16g, L16h        | 8    | Open   |
 | L18  | Zhen                              | L17, L16f         | 8    | Open   |
 | L19  | The Rail King                     | L17               | 8    | Open   |
@@ -782,7 +787,7 @@ every argument.
 | L24b | Parts: doors, fronts, signs       | L2                | –    | Open   |
 | L25  | Talk portraits                    | L18–L20           | –    | Open   |
 
-**L16a to L16h are rows F1 to F8 of [faces][faces], in the same order.** They are
+**L16a to L16h are rows F1 to F8 of [faces][faces], in the same order. L16i is new.** They are
 renamed here because the film rows are also F. L16b and L16c are being tried now,
 outside the game. Bosses not named here get their bodies in step c of their district.
 
@@ -814,6 +819,8 @@ outside the game. Bosses not named here get their bodies in step c of their dist
   light beside the approved picture. Three fresh judges must pick the right person 8 times
   in 10. The public-domain head wins if it passes. Then ask the owner.
 - **L16e–L16h** The tests in [faces][faces].
+- **L16i** Two women and two men of different ages, on the first street. At 3 m a judge
+  tells the four apart and calls none a doll. Skin and eyes come from L16g.
 - **L21a–L21c** 24 near bodies in budget. Every foe is told apart at 20 m and dressed
   for a real job.
 - **L22** The nine cameras at 30 frames a second on a real phone.
