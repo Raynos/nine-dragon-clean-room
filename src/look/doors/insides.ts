@@ -5,7 +5,7 @@ import type { Paint, Shape, V3 } from '../parts/shape';
 import { BARE, BLACK, BRASS, DARK, PALE, PLANK, RED_WOOD, RUB, STEEL, WOOD, ball, between, can, dye, dyed, least, p, plain, soft, turned, worn, type Dice, type RGB } from '../things/make';
 
 export interface Room { w: number; h: number; back: number; /** the end where one walks in: -1 or 1 */ left: number }
-const EDGE = plain([.34, .36, .39], { metal: 1, wet: .78 }), SIDE = plain([.13, .14, .16], { metal: 1, wet: .6 }), PLATE = plain([.045, .05, .058], { wet: .55 }), SOOT = plain([.035, .034, .036], { metal: .3, wet: .35 }), GRIPS: readonly RGB[] = [[.3, .03, .025], [.03, .06, .14], [.02, .02, .022], [.16, .08, .03]];
+const EDGE = plain([.34, .36, .39], { metal: 1, wet: .78 }), SIDE = plain([.13, .14, .16], { metal: 1, wet: .6 }), PLATE = plain([.03, .032, .038], { wet: .18 }), SOOT = plain([.035, .034, .036], { metal: .3, wet: .35 }), GRIPS: readonly RGB[] = [[.3, .03, .025], [.03, .06, .14], [.02, .02, .022], [.16, .08, .03]];
 const laid = (x: number, y: number, z: number): THREE.Quaternion => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 
 /** A straight sword with two edges, its guard at the origin, its point `long` below. */
@@ -62,5 +62,5 @@ export function smithsGoods(s: Shape, r: Dice, a: number, b: number, y: number):
   // the blades lie on a board that leans towards the street, so that one sees them from there
   s.at([x0, y + .005, .03], 0, () => { s.box([0, 0, -.44], [long, .02, 0], red, { bevel: .006 }); s.box([0, .02, -.02], [long, .035, 0], WOOD, { bevel: .005 }); for (let i = 0; i < 3; i++) s.at([.27, .034, -.35 + i * .13], 0, () => sword(s, Math.min(.84, long - .32), GRIPS[(i * 2 + 1) % 4]!, { broad: i === 1 }), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI / 2, 'YXZ'))); }, laid(.38, 0, 0));
   const X = x0 + long + .2; s.box([X - .15, y, -.32], [X + .15, y + .05, -.1], WOOD, { bevel: .008 }); s.box([X - .13, y + .045, -.3], [X + .13, y + .054, -.12], plain([.02, .03, .034], { wet: 1 })); s.box([X - .1, y + .05, -.25], [X + .1, y + .085, -.17], plain([.2, .22, .23], { wet: .8 }), { bevel: .005 });
-  const more = b - X - .22; if (more > .2) s.at([X + .38, y, -.24], between(r, -14, 14), () => boots(s, [.09, .04, .02])); if (more > .75) s.at([X + .8, y + .005, -.22], 0, () => reed(s, [0, 0, 0], .23), laid(-Math.PI / 2, 0, 0)); if (more > 1.35) s.at([X + 1.3, y, -.24], between(r, -14, 14), () => boots(s, [.02, .02, .022]));
+  const more = b - X - .22; if (more > .2) s.at([X + .38, y, -.24], between(r, -14, 14), () => boots(s, [.09, .04, .02])); if (more > .75) { s.at([X + .8, y + .112, -.24], 0, () => reed(s, [0, 0, 0], .17), laid(-.87, 0, 0)); s.box([X + .77, y, -.34], [X + .83, y + .15, -.3], WOOD); } // the hat leans on a small stand if (more > 1.35) s.at([X + 1.3, y, -.24], between(r, -14, 14), () => boots(s, [.02, .02, .022]));
 }
