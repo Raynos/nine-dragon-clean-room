@@ -7,9 +7,9 @@
 //   --minutes 5       five at most
 //
 // 1. It takes the timing lock, so no new test starts and the running ones end first.
-// 2. It holds this project's browsers, test runs, builds and city testers where they are. Nothing is
-//    ended: they stand still, and go on afterwards. Never held: commits, other projects, the owner's
-//    own programs, and whatever starts this window.
+// 2. It holds this project's browsers, those its scripts start, test runs, builds, busy Python and city
+//    testers where they are (ship/held.mjs). Nothing is ended: they stand still, and go on
+//    afterwards. Never held: commits, other projects, the owner's own programs, and whatever starts this window.
 // 3. It runs the command, and says what was still busy beside it.
 //
 // They always go on again. A guard of its own lets them go when this ends, is killed, or time is up.
@@ -17,6 +17,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { held } from './ship/held.mjs';
 
 const args = process.argv.slice(2), split = args.indexOf('--'), flags = split < 0 ? args : args.slice(0, split), command = split < 0 ? [] : args.slice(split + 1);
 const flag = (name) => flags.flatMap((word, i) => (word === name ? [flags[i + 1]] : []));
@@ -44,44 +45,18 @@ function sessions() {
   } catch { return new Map(); }
 }
 
-const HEAVY = [/vitest/, /\/typescript\/|typescript-darwin/, /\bvite(?:\.js)? build/, /tools\/(?:seen|air|green|try|site|open-pages)\.mjs/, /v2-for-real\/big\/tools\//];
-/** For the test: hold only what has this in its command. */
-const ONLY = process.env.WINDOW_ONLY;
-const NEVER = /tools\/ship\.mjs|claude|quiet-window\.mjs|\bcodex\b/;
-
-/** What to hold: the tops found by name, and everything under them. */
-function ours() {
-  const all = processes(), under = new Map(), byPid = new Map(all.map((one) => [one.pid, one]));
-  for (const one of all) under.set(one.up, [...(under.get(one.up) ?? []), one]);
-  const tree = (top, found = new Map()) => { found.set(top.pid, top); for (const one of under.get(top.pid) ?? []) if (!found.has(one.pid)) tree(one, found); return found; };
-  const leave = new Set(tree({ pid: process.pid }).keys());
-  for (let up = byPid.get(process.pid); up; up = byPid.get(up.up)) leave.add(up.pid);
-  // A commit is over in seconds and others wait for it, so its type check is not held either.
-  for (const one of all) if (/tools\/ship\.mjs/.test(one.what)) for (const pid of tree(one).keys()) leave.add(pid);
-  // Helpers are all children of one session. Whatever another project runs is not among them.
-  let head = byPid.get(process.pid);
-  while (head && !/^(?:\S*\/)?claude(?: |$)/.test(head.what)) head = byPid.get(head.up);
-  const family = new Set(head ? tree(head).keys() : []);
-  const own = sessions(), found = new Map();
-  for (const one of all) {
-    if (one.uid !== process.getuid() || leave.has(one.pid)) continue;
-    const session = own.get(one.pid);
-    if (ONLY ? !one.what.includes(ONLY) : !session && !(HEAVY.some((sign) => sign.test(one.what)) && (family.has(one.pid) || one.what.includes(HOME)))) continue;
-    if (keep.includes(session) || keep.some((word) => one.what.includes(word))) continue;
-    // The browser of a session stands still, and the small program that talks to it goes on.
-    for (const part of session ? (under.get(one.pid) ?? []).flatMap((top) => [...tree(top).values()]) : tree(one).values()) {
-      if (!leave.has(part.pid) && !NEVER.test(part.what)) found.set(part.pid, { ...part, session });
-    }
-  }
-  return [...found.values()];
-}
+/** For the test: WINDOW_ONLY holds only what has this in its command. */
+const look = () => held(processes(), { me: process.pid, uid: process.getuid(), own: sessions(), home: HOME, temp: tmpdir(), keep, only: process.env.WINDOW_ONLY });
 const short = (one) => (one.session ? `browser ${one.session}` : one.what.split(/\s+/).slice(0, 4).map((word) => word.split('/').pop()).join(' ').slice(0, 60));
 const sum = (some) => (some.reduce((all, one) => all + one.cpu, 0) / 100).toFixed(1);
 const names = (some) => [...some.reduce((all, one) => all.set(short(one), (all.get(short(one)) ?? 0) + one.cpu), new Map())].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, cpu]) => `  ${(cpu / 100).toFixed(1)} cores  ${name}`).join('\n');
 
+/** Browsers that a script of nobody's here started: named, and left alone. */
+const drawing = (loose) => (loose.length ? `\nDrawing, not held:\n${loose.map((one) => `  ${(one.cpu / 100).toFixed(1)} cores  ${short(one)}, process ${one.pid}`).join('\n')}` : '');
+
 if (flags.includes('--list')) {
-  const some = ours();
-  console.log(`${some.length} processes, ${sum(some)} cores, would be held:\n${names(some)}`);
+  const { hold: some, loose } = look();
+  console.log(`${some.length} processes, ${sum(some)} cores, would be held:\n${names(some)}${drawing(loose)}`);
   process.exit(0);
 }
 
@@ -93,18 +68,18 @@ const GUARD = `const fs=require('fs'),[,file,up,until]=process.argv;
     fs.rmSync(file,{force:true}); },200);`;
 
 async function hold() {
-  const held = new Set(), until = Date.now() + minutes * 60_000;
+  const still = new Set(), until = Date.now() + minutes * 60_000;
   writeFileSync(list, '[]');
   spawn(process.execPath, ['-e', GUARD, list, String(process.pid), String(until)], { detached: true, stdio: 'ignore' }).unref();
   const stop = () => {
-    const fresh = ours().filter(({ pid }) => !held.has(pid));
-    for (const { pid } of fresh) held.add(pid);
+    const fresh = look().hold.filter(({ pid }) => !still.has(pid));
+    for (const { pid } of fresh) still.add(pid);
     // Written down first, so that the guard knows of each before it stands still.
-    writeFileSync(list, JSON.stringify([...held]));
+    writeFileSync(list, JSON.stringify([...still]));
     for (const { pid } of fresh) try { process.kill(pid, 'SIGSTOP'); } catch { /* gone already */ }
     return fresh;
   };
-  const go = () => { for (const pid of held) try { process.kill(pid, 'SIGCONT'); } catch { /* gone already */ } rmSync(list, { force: true }); };
+  const go = () => { for (const pid of still) try { process.kill(pid, 'SIGCONT'); } catch { /* gone already */ } rmSync(list, { force: true }); };
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { go(); process.exit(130); });
   try {
     const first = stop();
@@ -112,17 +87,18 @@ async function hold() {
     // What starts meanwhile is held too.
     const again = setInterval(stop, 1000);
     await new Promise((done) => setTimeout(done, 3000));
-    const beside = () => names(processes().filter(({ pid, cpu }) => cpu > 10 && !held.has(pid) && pid !== process.pid));
-    console.log(`Still busy beside it:\n${beside()}`);
+    const beside = () => names(processes().filter(({ pid, cpu }) => cpu > 10 && !still.has(pid) && pid !== process.pid));
+    console.log(`Still busy beside it:\n${beside()}${drawing(look().loose)}`);
     const child = spawn(command[0], command.slice(1), { stdio: 'inherit' });
     const late = setTimeout(() => { console.error('Time is up. The others go on.'); child.kill(); }, Math.max(0, until - Date.now()));
     const code = await new Promise((done) => child.on('error', (error) => { console.error(error.message); done(127); }).on('close', (value) => done(value ?? 1)));
     clearTimeout(late); clearInterval(again);
-    console.log(`Still busy at the end:\n${beside()}`);
+    console.log(`Still busy at the end:\n${beside()}${drawing(look().loose)}`);
     return code;
   } finally { go(); }
 }
 
 process.chdir(HOME);
 const { alone } = await import('./ship/quiet.mjs');
-process.exitCode = await alone(hold, console.log, `quiet window: ${label}`, 240);
+// (its own test holds stand-ins only. It runs inside a test run, which has a share of the lock: it would wait for itself)
+process.exitCode = process.env.WINDOW_ONLY ? await hold() : await alone(hold, console.log, `quiet window: ${label}`, 240);

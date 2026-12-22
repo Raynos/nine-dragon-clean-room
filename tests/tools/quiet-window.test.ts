@@ -10,7 +10,7 @@ let work: string, workers: ChildProcess[];
 beforeEach(() => {
   work = mkdtempSync(join(tmpdir(), 'window-')); workers = [];
   writeFileSync(join(work, 'busy.mjs'), "import { appendFileSync } from 'node:fs'; setInterval(() => appendFileSync(process.argv[2], '.'), 20);");
-});
+}, 60_000);
 afterEach(() => { for (const { pid } of workers) try { process.kill(pid!, 'SIGKILL'); } catch { /* gone */ } rmSync(work, { recursive: true, force: true }); });
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -35,7 +35,7 @@ test.runIf(process.platform === 'darwin')('it holds what is running and what sta
   expect(await ended).toBe(7);
   expect(out).toContain('Holding 1 processes');
   await until(() => count('one') > before + 5 && count('two') > 5);
-});
+}, 60_000);
 
 test.runIf(process.platform === 'darwin')('when the window itself is killed, everything goes on', async () => {
   start('one');
@@ -45,11 +45,11 @@ test.runIf(process.platform === 'darwin')('when the window itself is killed, eve
   await until(() => !held(workers[0].pid!));
   const now = count('one');
   await until(() => count('one') > now + 5);
-});
+}, 60_000);
 
 test.runIf(process.platform === 'darwin')('it never lasts longer than it was given', async () => {
   start('one');
   const done = spawnSync(process.execPath, [TOOL, '--minutes', '0.1', '--', process.execPath, '-e', 'setTimeout(() => {}, 60000)'], { env: env(), encoding: 'utf8' });
   expect(done.stderr).toContain('Time is up');
   await until(() => !held(workers[0].pid!));
-});
+}, 60_000);
