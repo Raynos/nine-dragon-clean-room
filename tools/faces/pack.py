@@ -18,6 +18,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from mesh import normals, weld
+from neck import neck, one_skin
 from strands import FILL
 
 person, work, name = json.load(open(sys.argv[1])), Path(sys.argv[2]), sys.argv[3]
@@ -485,7 +486,6 @@ lidded = [(P[t] * b[..., None]).sum(1) for t, b in zip(z['slit_tri'], z['slit_ba
 head['lids'] = [np.round(q, 2).tolist() for q in lidded]
 head['lips'] = {k: np.round(lip[i], 1).tolist() for k, i in {'seam': 13, 'under nose': 2, 'chin': 152}.items()}
 head['crown'] = round(float(P[:, 1].max()), 1)
-(to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
 for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
     image = Image.open(work / f'out/{name}/{f}.png')
     if cards and not short_cards and not bearded and f == 'color':
@@ -494,7 +494,11 @@ for f, q in (('color', 90), ('detail', 88), ('mask', 82)):
             image = clear_ears(image, z['pos'], skin['tri'], skin['uv'])
         from cards import nape
         image = nape(image, z['pos'], skin['tri'], skin['uv'])
+    if f == 'color':
+        image = one_skin(image.convert('RGB'), z['pos'], skin['tri'], skin['uv'], lip[152])
     image.save(to / f'{f}.webp', quality=q, method=6)
+(to / 'head.json').write_text(json.dumps(head, separators=(',', ':')) + '\n')
+neck(to)
 Image.open(Path(os.environ['MPFB_DATA']) / 'teeth/teeth_base/teeth.png').convert('RGB').resize((512, 512), Image.LANCZOS).save(to / 'teeth.webp', quality=85, method=6)
 locks = to.parent / 'locks.webp'
 if cards:

@@ -4,10 +4,12 @@ import { resolve } from 'node:path';
 import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { HeadFile } from '../../src/faces/file';
-import { chainsOf, neck } from '../../src/faces/person';
+import { chainsOf, LOOKS, neck } from '../../src/faces/person';
 import { Ground, Sway } from '../../src/faces/sway';
-import { shoulders, sits, sizeOn } from '../../src/faces/worn';
+import { dye, neckTone, shoulders, sits, sizeOn } from '../../src/faces/worn';
+import { BODY_TINT } from '../../src/hero/body';
 import type { GangRole } from '../../src/hero/gang';
+import { MAT } from '../../src/hero/geo';
 import { create } from '../../src/hero/hero';
 import { FONG } from '../../src/one/folk';
 import { FEI, RAIL_KING, SOUP } from '../../src/one/m2/folk';
@@ -29,6 +31,18 @@ test.each(WHO)('%s: a short neck over a collar that covers the nape', (name, rol
   expect(nape - front).toBeGreaterThan(0.02 * s);
   expect(over).toBeGreaterThan(0.01); // (or the jaw goes through the cloth as he nods)
   expect(over).toBeLessThan(0.034);
+});
+
+test('his hands and arms have the colour of his painted neck, and his coat keeps its own', () => {
+  const body = create(RAIL_KING.params, RAIL_KING.seed, 'npc', { outfit: RAIL_KING.outfit }), { skin } = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/faces/heads/rail-king/head.json')).toString()) as HeadFile;
+  const colours = (): number[][] => (body.meshes as THREE.Mesh[]).filter((m) => m.name !== 'head').map((m) => [...m.geometry.attributes.color.array]), tone = neckTone(skin, LOOKS['rail-king'].sun)!, before = colours();
+  dye(body, tone); const after = colours(); let bare = 0;
+  (body.meshes as THREE.Mesh[]).filter((m) => m.name !== 'head').forEach((m, k) => {
+    const { mat } = m.geometry.attributes; let wrong = 0;
+    for (let v = 0; v < mat.count; v++) { const live = mat.getX(v) === MAT.skin; if (live) bare++; for (let i = 0; i < 3; i++) if (Math.abs(after[k][v * 4 + i] - before[k][v * 4 + i] * (live ? tone[i] / (body.body.skinTone[i] * BODY_TINT) : 1)) > 1e-4) wrong++; }
+    expect(wrong, m.name).toBe(0);
+  });
+  expect(bare).toBeGreaterThan(200);
 });
 
 test('Mrs Fong\'s plait goes over her collar and forward, not down inside the coat', () => {
