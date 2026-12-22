@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:10:02.010825+00:00",
+  "updated": "2026-12-22T04:10:54.162368+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4055,10 +4055,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-rain-swifts-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line"
+      ]
     },
     {
       "id": "cable-cross.maintenance-trolley",
@@ -29121,6 +29124,21 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cable Cross • Rain Swifts platform shelter",
+      "desc": "A shallow standing-seam copper vault over an ash perch with raked open louvres, swept bronze grille, lined gutters and illustrated enamel wayfinding. Three rebuilt native detail tiers preserve the four original platform anchors and the silhouette to within 0.8 mm.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-rain-swifts-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-rain-swifts-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-rain-swifts-v2-2.webp",
+        "previews/ultra-cable-cross-rain-swifts-v2-3.webp"
+      ]
+    },
     {
       "name": "Rooftop Town • Harbour Sun No. 09",
       "desc": "An original cream-and-jade municipal reservoir over ten individually collared cobalt collectors. Three detail tiers preserve the old roof footprint and true tube gaps; 2,284-triangle far tier retains 97.29–99.32% of the near silhouette in three views. Native Blender and standalone Three.js tested; static set dressing.",
