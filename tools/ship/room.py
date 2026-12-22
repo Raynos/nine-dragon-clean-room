@@ -75,6 +75,20 @@ def programs():
     return out
 
 
+def lately(at):
+    """programs(), at most 1.5 s old and asked once for all who look: each asked for itself with the lock held, and 15 waiters made that 6 to 17 s for
+    the last. Good for looking only, never for ending anything."""
+    path = os.path.join(at, 'programs.txt')
+    try:
+        if 0 <= time.time() - os.path.getmtime(path) < 1.5:
+            with open(path) as f: ps = {int(k): (v[0], v[1]) for k, v in json.load(f).items()}
+            if os.getpid() in ps: return ps
+    except (OSError, ValueError): pass
+    ps = programs()
+    with open(f'{path}.{os.getpid()}', 'w') as f: json.dump(ps, f)
+    os.replace(f'{path}.{os.getpid()}', path); return ps
+
+
 def there(ps, pid, born=None):
     """is it still running? Only if the system itself knows no such number is one gone that ps did not name"""
     if pid in ps: return born is None or ps[pid][1] == born
@@ -404,16 +418,17 @@ def write(at, one):
 def locked(at, patience=float(os.environ.get('ROOM_LOCK', '20'))):
     """The line's lock, let go when it is closed. Normally a fraction of a second. After 20 s it says who holds it, and every 20 s again; whoever
     only wants to look (list) then ends. On 22 December a quiet window made its holder stand still, and everybody hung without a word."""
-    f = open(os.path.join(at, 'lock'), 'a+'); since = said = time.time()
+    f = open(os.path.join(at, 'lock'), 'a+'); since = time.time()
     while True:
-        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); break
-        except OSError: pass
-        if time.time() - said > patience:
-            said = time.time(); f.seek(0); pid = f.read().strip()
-            who = subprocess.run(['/bin/ps', '-o', 'state=,etime=,command=', '-p', pid], capture_output=True, text=True).stdout.strip() if pid.isdigit() else ''
-            print(f"The line's lock has not come free for {time.time() - since:.0f} s. " + (f"Process {pid} holds it{', AND STANDS STILL (paused; kill -CONT ' + pid + ' lets it go on)' if who.startswith('T') else ''}: {who[:160]}" if who else 'Its holder is not known.'), file=sys.stderr, flush=True)
-            if sys.argv[1:2] == ['list']: raise SystemExit(75)
-        time.sleep(.05)
+        def late(*_): raise TimeoutError
+        was = signal.signal(signal.SIGALRM, late); signal.setitimer(signal.ITIMER_REAL, patience)      # (it stands in the system's own queue: whoever only asked now and then never got it)
+        try: fcntl.flock(f, fcntl.LOCK_EX); break
+        except TimeoutError: pass
+        finally: signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, was)
+        f.seek(0); pid = f.read().strip()
+        who = subprocess.run(['/bin/ps', '-o', 'state=,etime=,command=', '-p', pid], capture_output=True, text=True).stdout.strip() if pid.isdigit() else ''
+        print(f"The line's lock has not come free for {time.time() - since:.0f} s. " + (f"Process {pid} holds it{', AND STANDS STILL (paused; kill -CONT ' + pid + ' lets it go on)' if who.startswith('T') else ''}: {who[:160]}" if who else 'Its holder is not known.'), file=sys.stderr, flush=True)
+        if sys.argv[1:2] == ['list']: raise SystemExit(75)
     f.seek(0); f.truncate(); f.write(str(os.getpid())); f.flush(); return f
 
 
@@ -460,7 +475,7 @@ def measured(at):
     with open(os.path.join(at, 'holds.lock'), 'w') as only:
         try: fcntl.flock(only, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError: return 0, {}                                                       # somebody else is looking
-        with locked(at): ps = programs(); some = entries(at, ps)
+        with locked(at): ps = lately(at); some = entries(at, ps)
         roots = ','.join(str(o['pid']) for o in some if o['state'] == 'in')
         if not roots or 'T' in subprocess.run(['/bin/ps', '-o', 'state=', '-p', roots], capture_output=True, text=True).stdout: return 0, {}   # (held by a quiet window: do not disturb it)
         fits(some, ps, footprints())
@@ -590,7 +605,7 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False, shares=None):
         while ahead >= 4 and time.time() - looked < 45 and far(at, one): time.sleep(min(10, max(3, ahead / 5))); renew()
         looked = time.time()
         with locked(at):
-            ps = programs()
+            ps = lately(at)
             if not there(ps, pid, one['born']): sys.exit(1)                     # whoever asked is gone
             if with_starter and starter > 1 and ps.get(pid, (starter,))[0] != starter:
                 print('Whoever started this run is gone. It leaves the line.', flush=True); sys.exit(3)
@@ -714,7 +729,8 @@ def peaks(word):
 
 def show():
     at = folder()
-    with locked(at): ps = programs(); some = entries(at, ps)
+    ps = lately(at)
+    with locked(at): some = entries(at, ps)
     mem = footprints(); free, parts = fits(some, ps, mem); left = disk(at)
     print(f'{free:.0f} GB free for new runs ({parts}); {left:.1f} GB of disk free' + (f', under {LEAST}: nobody new gets in' if left < LEAST else ''))
     for one in sorted(some, key=lambda o: (o['state'] != 'in', *order(o))):
