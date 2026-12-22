@@ -1518,7 +1518,15 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | the start block | 85% used | skeleton, 70436653 |
 | the west gate | 82% used | skeleton, 70436653 |
 | porters' stair | 90% against tipping, tested without the | stairs, 8b3836af |
-| | station; a heavier foot is to follow | |
+| | station; a heavier foot comes tonight | |
+| wall stairs, | rock round the bars at 85%, the bars 64% | stairs, 0ee8b627, |
+| their heels | | a hand sum |
+| the same heels | two press the slot in the cliff with 0.52 | stairs, a hand sum |
+| | and 0.45 MPa, 0.4 allowed: | from an older |
+| | rise.Earm2.0.0.st_heel0, | drawing, no wind |
+| | rise.Egorge2.0.0.st_heel1. Deeper slots | |
+| | are drawn, tested tonight | |
+| the pump pit | 82% in the arch d.arc1.arch | stairs |
 | Sparrow Town | 94% and 95%: the beam d.spam2.0.7.needleb, | under, e41b4b3c |
 | | the wall d.spr0.0.4.homesb | |
 | the river bars | 96%, 92% and 84% on d.bars.post5, 2 and 3 | under, e41b4b3c |
