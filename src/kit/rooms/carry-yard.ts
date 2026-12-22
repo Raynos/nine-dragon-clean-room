@@ -45,7 +45,7 @@ class Yard implements Game {
 }
 
 export const rooms: Room[] = [{
-  id: 'carry', row: 'K7', name: 'Carrying: anybody in the yard', keys: 'E picks somebody up and sets them down. Shift hurries.',
+  id: 'carry', row: 'K7', name: 'Carrying: anybody in the yard', keys: '{interact} picks somebody up and sets them down. {dodge} hurries.',
   built, begin: (_p, hero) => new Yard(hero),
   bot: (g, hero) => {
     const pad = new KitPad(), game = g as Yard;

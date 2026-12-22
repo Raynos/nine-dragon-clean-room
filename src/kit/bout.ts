@@ -7,7 +7,9 @@ import type { FightControls } from '../combat/fighter';
 import type { Anchor, Vec } from '../core/hook';
 import { Physics } from '../core/physics';
 import { Place, type Solid } from '../core/place';
+import type { Foe } from '../foes/foe';
 import { GridNav } from '../foes/nav';
+import type { Hero } from '../hero/hero';
 import { M } from '../metrics';
 import type { CatchGeo } from '../move/catches';
 import { Carrier } from './carry';
@@ -24,7 +26,7 @@ export interface Bout<G extends Game = Game> {
   /** `how`: 'well' finishes it; any other way he plays is one that must fail */
   bot(game: G, s: Scene, how: string): Player;
   /** what the room draws and makes heard, besides the ground and everybody in it */
-  view?(game: G, s: Scene, scene: THREE.Scene): { draw(dt: number, feet: Vec, eye: THREE.Camera): void };
+  view?(game: G, s: Scene, scene: THREE.Scene): { draw(dt: number, feet: Vec, eye: THREE.Camera): void; /** a body is there now: his (null), or a foe's */ wears?(foe: Foe | null, body: Hero): void };
 }
 
 const files = import.meta.glob<{ bouts: Bout[] }>('./bouts/*.ts');

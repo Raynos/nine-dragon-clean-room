@@ -69,7 +69,7 @@ export class Rescue implements Game {
 const FOLD = 2.6;
 
 export const rooms: Room[] = [{
-  id: 'rescue', row: 'K7', name: 'Four people out of a falling block', keys: 'E takes somebody up and sets them down.', built,
+  id: 'rescue', row: 'K7', name: 'Four people out of a falling block', keys: '{interact} takes somebody up and sets them down.', built,
   begin: (place, hero) => new Rescue(place, hero),
   bot: (g, hero, how) => {
     const pad = new KitPad(), f = g as Rescue; let paused = 0;

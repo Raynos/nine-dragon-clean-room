@@ -104,7 +104,7 @@ class Walker implements Player {
 
 export const bouts: Bout<Hurts>[] = [{
   id: 'hurts', name: 'Floors and walls that hurt', row: 'K5', level: 6,
-  keys: 'Walk between the yellow lines while a row is quiet. The pipe knocks three times. E, held, turns the damper.',
+  keys: 'Walk between the yellow lines while a row is quiet. The pipe knocks three times. {interact}, held, turns the damper.',
   yard, begin: (s) => new Hurts(s), bot: (g, s, how) => new Walker(g, s, how),
   view: (g, s, scene: THREE.Scene) => new HazardView(g.all, scene, s.fight, { damper: DAMPER, turned: () => g.damper }),
 }];

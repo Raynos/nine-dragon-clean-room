@@ -119,16 +119,19 @@ const SMALL_BLADE: OwnKind = {
   ...OWN.cleaver, name: 'A small blade', hp: 9.5, poise: 30, speed: 4.2, keep: 2.6, elite: true, strong: true,
   attacks: [{ id: 'chop', name: 'One short cut', strike: 'arc', from: [0, 2.4], wind: 0.62, recover: 0.3, cd: 1.15, mul: 1.35, reach: 1.9, arc: 70, lunge: 1, knock: 2 }],
   mind: (f, b) => {
-    let back = 0, open = 0;
+    let back = 0, open = 0, looks = 0;
     return {
       tick: () => { open -= M.tick; },
       strike: (act) => { if (act.t > 0.05) { back = 0.55; open = 1.05; } return false; },
       // (from the front she turns it aside, but for a second after her own)
       blow: (hit) => (open > 0 || hit.finish || hit.heavy ? null : { amount: 0, poise: hit.poise * 0.3, knock: 0, blocked: true }),
       fight: () => {
-        if ((back -= M.tick) <= 0) return false;
         const p = f.fight.hero.pos, x = f.pos.x - p.x, z = f.pos.z - p.z, l = Math.hypot(x, z) || 1;
-        b.face(p, 10); if (l < 3.2) b.step(x / l, z / l, 3.4);
+        b.face(p, 10);
+        if ((back -= M.tick) > 0) { looks = 0.5; if (l < 3.2) b.step(x / l, z / l, 3.4); return true; }
+        // (then she comes, whatever he does. Left to the common mind she kept her distance, and went round one who stood still for ever)
+        if ((looks -= M.tick) > 0) return true;
+        b.ask('chop'); if (l > 1.6) b.go(p, f.kind.speed * 0.7);
         return true;
       },
     };
@@ -215,8 +218,8 @@ const bout = (id: string, name: string, level: number, keys: string, ground: () 
   id, name, row: 'K4a', keys, level, yard: ground, begin, bot: (g, s, how) => new Bot(g, s, how), view: (g, s, scene: THREE.Scene) => new AirView(g, s, scene),
 });
 export const bouts: Bout<Without>[] = [
-  bout('sword', 'His sword is over there', 8, 'Click strikes with the hands, R kicks, E hooks. Run over the sword to have it.', () => yard(6, -3, 17), (s) => new Yonder(s)),
-  bout('half', 'Half a sword', 10, 'Click cuts, Q wards. It reaches half as far.', () => yard(5, -4, 11), (s) => new Broken(s)),
-  bout('pit', 'One breath', 11, 'Ten seconds on the floor. F takes a mask, E hooks out, F lifts the hatch.', pit, (s) => new Pit(s)),
-  bout('arm', 'One arm', 14, 'Q wards the way you stand: hold a direction to turn the dead side away. Click cuts.', () => yard(6, -6, 10), (s) => new Arms(s)),
+  bout('sword', 'His sword is over there', 8, 'Click strikes with the hands, {grapple} hooks. Run over the sword to have it.', () => yard(6, -3, 17), (s) => new Yonder(s)),
+  bout('half', 'Half a sword', 10, 'Click cuts, {parry} wards. It reaches half as far.', () => yard(5, -4, 11), (s) => new Broken(s)),
+  bout('pit', 'One breath', 11, 'Ten seconds on the floor. {interact} takes a mask and, held, lifts the hatch. {grapple} hooks out.', pit, (s) => new Pit(s)),
+  bout('arm', 'One arm', 14, '{parry} wards the way you stand: hold a direction to turn the dead side away. Click cuts.', () => yard(6, -6, 10), (s) => new Arms(s)),
 ];

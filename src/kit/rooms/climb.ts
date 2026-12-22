@@ -87,7 +87,7 @@ export class Pair implements Game {
 }
 
 export const rooms: Room[] = [{
-  id: 'climb', row: 'K7', name: 'Up the wall on Yun\'s back', legs: 'yun', keys: 'Forward climbs. Q throws the hook where she cannot reach. Left mouse cuts a washing line.', built,
+  id: 'climb', row: 'K7', name: 'Up the wall on Yun\'s back', legs: 'yun', keys: 'Forward climbs. {grapple} throws the hook where she cannot reach. A click cuts a washing line.', built,
   begin: (place, hero) => new Pair(place, hero),
   bot: (g, hero, how) => {
     const pad = new KitPad(), f = g as Pair; let hooked = 0;

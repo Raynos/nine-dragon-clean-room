@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { abs, color, float, fract, fwidth, mix, mx_noise_float, positionWorld, smoothstep, vec2 } from 'three/tsl';
 
 /** boxes of plain stone, middle and half sizes (m) */
-export interface Slab { x: number; y: number; z: number; hx: number; hy: number; hz: number }
+export interface Slab { x: number; y: number; z: number; hx: number; hy: number; hz: number; of?: string }
 
 function stone(hex: number, grid: boolean): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.62, metalness: 0 }), p = positionWorld;
@@ -51,7 +51,7 @@ export class Stage {
     for (const b of slabs) {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.hx * 2, b.hy * 2, b.hz * 2), b.hx > 8 && b.hz > 8 ? floor : wall);
       mesh.position.set(b.x, b.y, b.z); mesh.receiveShadow = true; mesh.castShadow = mesh.material === wall;
-      this.scene.add(mesh);
+      mesh.name = b.of ?? ''; this.scene.add(mesh);
     }
   }
   /** the light goes with whoever is looked at */

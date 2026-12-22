@@ -19,6 +19,8 @@ import { Moves } from '../moves/moves';
 import { dress, MovesBody, register } from '../moves/page/body';
 import { TickClock } from '../render/frames';
 import { promptOn } from '../ui/prompt';
+import { settings } from '../ui/settings';
+import { keysIn, WALKS } from './keys';
 import { touchControls } from '../ui/touch';
 import { FoeBody, HeroBody } from '../yard/bodies';
 import { Contact } from '../yard/contact';
@@ -38,7 +40,7 @@ async function boot(): Promise<void> {
   const go = (set: Record<string, string | null>) => { const to = new URL(location.href); for (const [k, v] of Object.entries(set)) if (v === null) to.searchParams.delete(k); else to.searchParams.set(k, v); location.href = to.href; };
   pick.onchange = () => go({ room: pick.value, bot: null }); $('again').onclick = () => location.reload();
   $('bot').textContent = q.get('bot') ? 'Play it yourself' : 'Watch the bot'; $('bot').onclick = () => go({ bot: q.get('bot') ? null : 'well' });
-  $('keys').textContent = `WASD walk, Space jump, Shift dodge and run, click cuts. ${bout.keys}`;
+  $('keys').textContent = keysIn(`${WALKS}, click cuts. ${bout.keys}`, settings.keys);
 
   const stage = await Stage.make($<HTMLCanvasElement>('gl'), { gl: q.get('gl') === '1', shadow: phone ? 1024 : 2048 }), s = await open(bout, q.get('seed') ?? 1), { fight, hero, yard } = s;
   stage.build(yard.solids);
@@ -53,7 +55,7 @@ async function boot(): Promise<void> {
   if (moves instanceof Moves) new MovesBody(body, moves);
   const less = (game as { less?: unknown }).less; if (less instanceof Less) new LessBody(body, less, stage.scene);
   stage.scene.add(body.body.group, blur.mesh, contact.group, plain.group);
-  const audio = new AudioEngine(phone ? 'phone' : 'desktop'), sounds = new Sounds(audio, hero), view = bout.view?.(game, s, stage.scene);
+  const audio = new AudioEngine(phone ? 'phone' : 'desktop'), sounds = new Sounds(audio, hero), view = bout.view?.(game, s, stage.scene); view?.wears?.(null, body.body);
   fightCues(fight, audio);
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
   const touch = touchControls(input, phone || q.get('touch') === '1'), prompt = promptOn(input);
@@ -77,10 +79,10 @@ async function boot(): Promise<void> {
     if (game.shot) fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05; // (what Framing says elsewhere)
     cam.update(dt, feet, aspect, fight.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
     body.draw(gone, feet);
-    for (const f of fight.foes) { if (HAS(f.kind.id)) continue; let p = people.get(f); if (!p) { people.set(f, (p = dress(f, new FoeBody(f, phone ? 'npcPhone' : 'npc')))); stage.scene.add(p.body.group); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }
+    for (const f of fight.foes) { if (HAS(f.kind.id)) continue; let p = people.get(f); if (!p) { people.set(f, (p = dress(f, new FoeBody(f, phone ? 'npcPhone' : 'npc')))); stage.scene.add(p.body.group); view?.wears?.(f, p.body); } p.draw(fight.holds(f) ? 0 : world, feet, fight.fighter.act?.move.id ?? ''); }
     for (const [f, p] of people) if (!fight.foes.includes(f)) { stage.scene.remove(p.body.group); people.delete(f); }
     const c = stage.camera;
-    plain.draw(world, GONE, c.position);
+    plain.draw(world, GONE, c.position, !(game as { ears?: { dark: boolean } }).ears?.dark); // (their bars would give them away)
     if (beside) { c.position.set(feet.x + beside[0], feet.y + beside[1], feet.z + beside[2]); c.fov = 38; c.lookAt(feet.x, feet.y + 1, feet.z); } else { c.position.set(cam.eye.x, cam.eye.y, cam.eye.z); c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); c.fov = cam.fov; }
     c.updateProjectionMatrix(); c.updateMatrixWorld();
     const edge = body.edge(); blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); contact.update(world); view?.draw(world, feet, c); sounds.update(dt, cam.eye, cam.look);

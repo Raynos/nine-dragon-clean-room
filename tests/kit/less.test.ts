@@ -32,8 +32,11 @@ describe('half a sword', () => {
     HALF.lights.forEach((m, i) => expect(m.reach).toBeCloseTo(WEAPONS.jian.lights[i].reach * LESS.half));
     expect(HALF.heavy.reach).toBeCloseTo(WEAPONS.jian.heavy.reach / 2); expect(HALF.counter!.reach).toBeCloseTo(1.5);
   });
-  it('is enough for who goes in and wards; who only cuts goes down', async () => {
-    for (const seed of [1, 2]) { const { game, t } = await play(room<Broken>('half'), { seed, secs: 90 }); expect(game.ended, `after ${t}`).toBe('done'); }
+  it('is enough for who goes in and wards; who only cuts pays more for it, and who stands there goes down', async () => {
+    for (const seed of [1, 2]) {
+      const well = await play(room<Broken>('half'), { seed, secs: 90 }), cuts = await play(room('half'), { how: 'mashes', seed, secs: 90 });
+      expect(well.game.ended, `after ${well.t}`).toBe('done'); expect(cuts.fight.fighter.hp).toBeLessThan(well.fight.fighter.hp * 0.75);
+    }
     expect((await play(room('half'), { how: 'idle', secs: 90 })).game.ended).toBe('failed');
   }, 90_000);
 });
@@ -77,4 +80,8 @@ describe('one arm, and then the other', () => {
     const { game } = await play(room('arm'), { how: 'straight', secs: 200, each: (_s, g, at) => { if (at === 0) (g as unknown as Arms).less.onEvent((e) => { if (e.type === 'openSide') open++; }); } });
     expect(open).toBeGreaterThan(1); expect(game.ended).toBe('failed');
   }, 120_000);
+  it('she comes for one who only stands there, too', async () => {
+    // (she went round him for ever, out of her own reach: he was alive after four minutes)
+    for (const seed of [1, 2, 3, 4]) { const { game, t } = await play(room('arm'), { how: 'idle', seed, secs: 60 }); expect(game.ended, `seed ${seed}, after ${t}`).toBe('failed'); }
+  }, 60_000);
 });
