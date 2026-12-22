@@ -47,6 +47,7 @@ counted. Then, with the same `JOIN_DIR`:
 | `pins.py`     | pins that lie on several blocks and hold like clamps       |
 | `hang.py`     | pieces that hang from what they should carry               |
 | `edges.py`    | feet on rock that have air under them                      |
+| `streets.py`  | long decks that hang or span and have no street name       |
 | `parts.py`    | cuts the city into tests without cutting a structure       |
 | `page.py`     | writes the lists below, after the five above               |
 | `feet.py`     | feet that are drawn into other feet                        |
@@ -73,6 +74,10 @@ counted. Then, with the same `JOIN_DIR`:
   room. Only when just the joint is wrong does the join mend it, and it says so each time.
 - Two feet in one place become one common foot, drawn once.
 - Positions are x, y, z in metres, with the start at 0.
+- **A street that hangs or spans says which street it is:** `"street": "arch"` on its piece,
+  one short name per street (`arch`, `rail`, `goodnight` and so on). Streets on rock need
+  none. The word goes into `pieces.json` and the game file, and no test reads it: with and
+  without it, both testers let the same 56 of 288 blocks fall.
 
 ## One export, one runner, one answer
 
