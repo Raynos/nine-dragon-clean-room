@@ -65,7 +65,7 @@ export class OneGame implements PlayedGame {
     if (this.deck) all = new DeckFight(this.fight, this.deck);
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
-    this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
+    this.kit = new Kit(fight, true); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
     this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
     this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;

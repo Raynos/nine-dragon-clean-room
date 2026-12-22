@@ -11,6 +11,8 @@ export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4'];
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
 export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut' };
+/** whose place is his to walk once it is over (Mission.free), and what that is called */
+export const FREE: Readonly<Record<string, string>> = { m3: 'Stair street' };
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

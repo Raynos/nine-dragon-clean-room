@@ -9,7 +9,8 @@ const BLADE = list('attack', 'parry'), BLADE_BOW = list('attack', 'parry', 'hols
 const RANGE = list('fire', 'aim', 'holster', 'nextRanged');
 
 export class Kit {
-  constructor(private readonly fight: Fight) {}
+  /** `blade`: he never draws a bow here, whatever his level: no buttons for one */
+  constructor(private readonly fight: Fight, private readonly blade = false) {}
   now(): ThumbKit {
     const f = this.fight.fighter;
     const skills = f.skills.map((s) => ({ id: s.id, name: s.name, wait: s.left / s.cooldown, count: s.left > 0 ? String(Math.ceil(s.left)) : '' }));
@@ -21,7 +22,7 @@ export class Kit {
     if (cut) lit.push('attack');
     if (grab) lit.push('grapple');
     return {
-      shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
+      shown: this.blade ? BLADE : f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE,
       names: { holster: f.ranged === 'crossbow' ? 'Bow' : 'Ranged', nextMelee: 'Swap', attack: cut ?? 'Cut', grapple: grab ? 'Throw' : 'Hook' },
       lit, skills,
     };

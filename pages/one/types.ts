@@ -23,6 +23,7 @@ import type { Beat as Listed, Place, Playing as Runs, Start } from '../../src/on
 import type { Part } from '../../src/play/first-hints';
 import type { AudioEngine } from '../../src/audio/engine';
 import type { Kit } from '../../src/combat/kit';
+import type { Ground } from '../../src/zone/grounds';
 import type { Action, Input } from '../../src/core/input';
 
 export interface Mark { at: Vec; facing: number }
@@ -95,6 +96,7 @@ export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; reado
 /** what the page puts into a place's own game if it has none: his choices and the counter, no moving ground, nowhere for feet to find a way */
 type Given = keyof Story | 'says' | 'moves' | 'aboard' | 'ways';
 export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
+export interface Free { place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground; opens?(game: Game): Promise<void> }
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */
 export interface Mission {
   id: string; beats: readonly Listed[]; starts: Readonly<Record<string, Beat>>;
@@ -107,5 +109,6 @@ export interface Mission {
   /** what is said in the street when all is over, and where he stands if the page is opened after that */ after?: string; ends?: string;
   /** by beat: the scene whose `retry` line is said each time it begins again */ retry?: Readonly<Record<string, string>>;
   /** the beats in which he has his sword in his hand; in all others it is on his back. Left out: as the beats say */ armed?: readonly string[];
+  /** its place when all is over: his to walk, with camps, a rare and contracts */ free?: Free;
   /** beats that are not the real ones yet */ plain?: readonly string[];
 }

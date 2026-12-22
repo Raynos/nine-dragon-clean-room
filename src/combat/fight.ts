@@ -210,6 +210,11 @@ export class Fight {
     if (Math.hypot(dx, dz) < (f.mind?.looms ?? 1)) return true;
     return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(dx, dz))) < this.halfView;
   }
+  /** could he see a man who stood there: in the picture, and nothing in between */
+  seesAt(p: Vec): boolean {
+    const h = this.hero.pos, y = 1.5;
+    return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(p.x - h.x, p.z - h.z))) < this.halfView + 0.15 && this.clear({ x: h.x, y: h.y + y, z: h.z }, { x: p.x, y: p.y + y, z: p.z }, 0.3);
+  }
   inSmoke(p: Vec): boolean { return this.clouds.some((c) => Math.hypot(p.x - c.at.x, p.y + 0.5 - c.at.y, p.z - c.at.z) < c.r); }
   /** lost in the smoke: either one is in it, and they are not face to face */
   hidden(f: Foe): boolean {
