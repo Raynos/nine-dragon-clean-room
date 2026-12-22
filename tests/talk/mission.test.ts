@@ -105,6 +105,17 @@ it('the handle has its button until he pulls it, and it goes with the pull; who 
   expect(stays(all().map((h) => (h.id === 'handle' ? { ...h, did: () => false } : h)))).toBeGreaterThan(0.8);
   hero.vel.x = 4; expect(stays(all())).toBeGreaterThan(0.8);
 });
+it('a button against a blow goes as soon as he falls off the roof, and is not used up in the air', () => {
+  const hero = { pos: { x: 0, y: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, hook: null, grounded: true, st: 'run', drop: 0 }, man = { alive: true, pos: { x: 2, y: 0, z: 0 }, act: { tell: { struck: false } } };
+  const all = (): Hint[] => firstHints({ hero, fighter: { alive: true, act: null, parrying: 0 }, foes: [man], on() {} } as never, { part: () => 'plank' });
+  const stand = (h: Hints, secs: number): void => { for (let t = 0; t < secs; t += DT) h.tick(DT); }, falls = (y: boolean): void => { hero.grounded = !y; hero.drop = y ? 4 : 0; };
+  const left = (hints: Hint[]): string | undefined => { falls(false); const h = new Hints(hints, toldOn(null)); stand(h, FIND + 1); expect(h.now?.id).toBe('block'); falls(true); stand(h, 0.05); return h.now?.id; };
+  expect(left(all())).toBeUndefined();
+  // (the broken one: nobody told it of the fall)
+  expect(left(all().map((h) => ({ ...h, over: undefined })))).toBe('block');
+  const h = new Hints(all(), toldOn(null)); falls(true); stand(h, FIND + 2); expect(h.now).toBeNull(); expect(h.open).toContain('block');
+  falls(false); stand(h, FIND + 1); expect(h.now?.id).toBe('block');
+});
 it('a mission knows the portraits of everybody who speaks in its talks, before anybody does', () => {
   const names = (quest: string): string[] => facesOf(quest).map((url) => /([\w-]+)\.webp/.exec(url)?.[1] ?? url).sort();
   expect(names('m1')).toEqual(['fong', 'tao', 'zhen']);

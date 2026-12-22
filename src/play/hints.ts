@@ -21,6 +21,8 @@ export interface Hint {
   did: () => boolean;
   /** how often he has come off badly where it would have helped. After `FAILS` of these he need not wait for the six seconds */
   fails?: () => number;
+  /** nothing of it can help him any more (he is falling): it goes at once, without the second it has to be read */
+  over?: () => boolean;
 }
 /** what he has been shown: moves/school.ts is one */
 export interface Told { shows(id: string): boolean; shown(id: string): void }
@@ -36,6 +38,7 @@ export class Hints {
   /** once a tick; `dt` in his own seconds */
   tick(dt: number): void {
     for (const h of this.left) if (h.did()) { this.told.shown(h.id); this.left = this.left.filter((o) => o !== h); if (this.now === h) this.end(); }
+    if (this.now?.over?.()) this.end();
     if (this.now) this.up += dt;
     this.ask += dt;
     if (this.ask < 0.1) return;
@@ -51,7 +54,7 @@ export class Hints {
       if (!this.told.shows(h.id)) continue;
       const w = this.waited.get(h.id) ?? { t: 0, out: 0 };
       this.waited.set(h.id, w);
-      if (h.can()) { w.t += since; w.out = 0; } else if ((w.out += since) > FORGET && !h.brief) w.t = 0;
+      if (!h.over?.() && h.can()) { w.t += since; w.out = 0; } else if ((w.out += since) > FORGET && !h.brief) w.t = 0;
       if ((w.t < FIND && (h.fails?.() ?? 0) < FAILS) || w.out || this.quiet > 0) continue;
       this.now = h; this.up = this.gone = 0;
       this.told.shown(h.id);
