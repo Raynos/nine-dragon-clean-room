@@ -1,7 +1,7 @@
 # Faces and main characters
 
-[M] measured, [R] read in code or documents, [E] estimated, [G] a guess. Rows
-F1 to F8 replace L16 in [look.md](look.md) and feed L17 to L19.
+[M] measured, [R] read in code or documents, [E] worked out, [G] a guess. Rows
+F1 to F8 are L16a to L16h in [look.md](look.md) and the plan.
 
 ## 1. What the player gets
 
@@ -10,188 +10,171 @@ long hair that swings, and worn robes, sash and scarf that move with the fight.
 
 ## 2. What exists today
 
-**Keep:** the skeleton (`src/hero/skeleton.ts`, 58 bones for a full-fingered
-hero), the clips, and the cloth solver, which already moves a skirt and a scarf
-(`src/hero/garments.ts`).
+**Keep:** the skeleton (`src/hero/skeleton.ts`), the clips, and the cloth solver,
+which already moves a skirt and a scarf (`src/hero/garments.ts`).
 
 **Goes, for named people:** `src/hero/head.ts` and `facetex.ts`, a head from 15
 sliders with a painted face, and the solid hair.
 
-## 3. The design
+## 3. Where the head test stands (22 December)
 
-### What Humanoit is
+Ren Tao's bare head was made twice, outside the game, in a small three.js page
+with one warm lamp and pink neon. Both got the same skin, stubble, eyes and
+light, and three rounds each.
 
-A browser editor for realistic people, public for one week when checked. **The
-code is free. The person inside it belongs to Epic: it is a MetaHuman.**
+- **Free base:** MPFB's person, in the public domain.
+- **Epic base:** the MetaHuman inside Humanoit, a free browser editor.
 
-| Part                  | May we ship it?                              |
-|-----------------------|----------------------------------------------|
-| Code                  | Yes, MIT. Keep the notice                    |
-| Base body, face data, | Only on Epic's terms, below                  |
-| rig, exported GLB     |                                              |
-| Built-in hair cuts    | Yes, by our reading: made by the MIT code,   |
-|                       | exported with no terms attached [M]          |
-| Hair from a photo     | No. Noncommercial research only              |
-| Ready-made faces, the | No, unless its author agrees. Outside the    |
-| "Shadow Blonde" hair  | MIT grant                                    |
-| Skin maps             | "Soft Porcelain" only, MIT                   |
-| Clothes               | Shapes made by code, yes. Fabric maps, no    |
-| Animation             | Not needed. We keep ours                     |
+**Both read as a real man, and as Ren Tao's relative more than his twin.** The
+free head did far better than an earlier quick try, which looked like a doll.
 
-`LICENSES.md` says the MIT grant "excludes models, data, artwork and media", and
-puts "character models, rig data, textures" under "Publisher terms".
+| One agent's eye        | Free base            | Epic base            |
+|------------------------|----------------------|----------------------|
+| Face at rest           | Good; nose tip soft  | Better nose and lids |
+| Blink                  | Closes; lid smooth   | Good                 |
+| Speech                 | Gap in the upper     | Good                 |
+|                        | teeth                |                      |
+| Smile                  | Weak                 | Good                 |
+| Of the picture [G]     | 60%                  | 65%                  |
+| Face distances within  | 7 of 12              | 6 of 12              |
+| 3% [M]                 |                      |                      |
 
-**Epic's terms** (10 December 2026, read from the copy inside Humanoit; Epic's
-own site refused our reader):
+| Head only                 | Free, close / play | Epic, close / play |
+|---------------------------|-------------------:|-------------------:|
+| Triangles [M]             |    62,460 / 25,488 |    68,880 / 33,572 |
+| Mesh and 20 shapes [E]    |      26 MB / 8 MB  |     31 MB / 13 MB  |
+| Three 2048 pictures,      |      17 MB / 17 MB |     17 MB / 17 MB  |
+| compressed [E]            |                    |                    |
 
-- Free until one product has earned $1 million, then 5% of what follows. No paid
-  seats under $10 million a year.
-- Older reports say other engines owe no royalty. The new text does not. Plan as
-  if it applies.
-- The game needs Epic's credit line, player terms with Epic's disclaimer, and a
-  form sent to Epic before it earns money.
-- Model files in a public repository need Epic's agreement beside them and can
-  never be put under an open licence.
+**Verdict: use the free base for Ren Tao.** It is close enough, lighter, and
+carries no contract. Keep Epic's as the reserve, above all for Zhen: no woman has
+been shaped on the free base this way yet.
 
-This is a contract, and its text counts use as acceptance. The editor loads
-Epic's person even to make hair. So the owner decides, before more work.
+**Neither has passed section 6.** Check 1 failed for both. The two eyes in the
+picture differ in length and our heads are symmetric, which explains two of the
+misses. No fresh judge has looked, and nothing ran inside the game.
 
-### How good it is
+**What closes the gap,** biggest first:
 
-One agent's eye:
+1. The wet hair across his brow, and the hat. Much of his look is there.
+2. Eyes: a clear glint, a wet lower edge, greyer whites, thicker lashes.
+3. Skin colour with more sun, dirt and redness.
+4. Denser brows, and deeper folds under the eyes.
+5. Free base only: a whole upper row of teeth, and a stronger smile.
 
-| Test                   | Humanoit             | MPFB, public domain   |
-|------------------------|----------------------|-----------------------|
-| Woman's face           | A believable person  | A doll                |
-| Man's face             | Believable, but      | A doll                |
-|                        | European; no stubble |                       |
-| Long black hair        | Very near Zhen's     | A smooth shell        |
-| Robes, sash, scarf     | None. 30-odd modern  | None                  |
-|                        | Western pieces       |                       |
+**Cut before the game:** at play distance the head alone takes 25,000 of a
+person's 40,000 triangles. Take teeth to 1,000, eyes to 1,000, and paint the
+stubble. Put face shapes on the skin only; hair strips now carry about half of
+that memory. Give the skull more triangles, because its outline shows corners.
 
-The woman was a ready-made face we may not ship; the man, a few sliders. MPFB
-had one quick pass. **Neither makes our clothes.**
+### The steps, to repeat or go on
 
-### The recommended way
+1. **Shape the base.** Free: `f2_export.py` in Blender, from the recipe
+   `r3.json`. Epic: load `p3.json` into Humanoit's page, export "Game-ready GLB",
+   read it with `f3_read.py`.
+2. **Mark 13 points** on a grey front view, by hand (`marks3.json`).
+3. **`fit.py`** finds the camera of two cast pictures, `ren-tao-face.jpg` and
+   `ren-tao-front.jpg`, bends the head to them, adds his frown, and keeps the lids
+   outside the eyeball.
+4. **`bake.py`** paints skin, pores, scars and stubble, and grows hair strips.
+5. **`pack.py`** cuts two sizes and keeps 20 face shapes.
+6. **`final.py`** draws the pictures; `measure.py` takes the distances.
 
-1. **Head and body:** Humanoit's neutral person, shaped to the approved picture.
-   Never a ready-made face.
-2. **Hair:** a Humanoit cut, exported as game hair. "Cascade" at 150% length
-   suits Zhen; "Braid" suits `queen-2-approved.jpg`. Loose strands, stubble and
-   beards are ours, as painted strips.
-3. **Clothes:** ours, modelled in Blender with folds and torn hems. Only loose
-   ends move: skirt layers, sash tail, scarf, on today's solver.
-4. **Skin and eyes:** ours. Humanoit's best shading is written for another
-   renderer and does not come with the export [R].
+**Versions:** Blender 5.2.2, MPFB 2.0.18, three.js 0.187.0, meshoptimizer 1.3.0,
+Node 24.18, Python 3.15 with NumPy 2.5.5, SciPy 1.18.1 and Pillow 13.0, Humanoit's
+hosted page on 22 December.
+
+**Files** come in two folders. `free-head` holds the scripts and the free head.
+`epic-private` holds everything made from Epic's person, its pictures included,
+and never enters the repository. The scripts hold no Epic data, but they do hold
+local paths: clean those before a commit.
+
+## 4. The design
+
+1. **Head and body:** the free base, shaped as above. Epic's only where the free
+   one fails a named person.
+2. **Hair:** a Humanoit cut, exported as game hair. "Cascade" at 150% length suits
+   Zhen; "Braid" suits `queen-2-approved.jpg`. Loose strands are ours.
+3. **Clothes:** ours, modelled in Blender with folds and torn hems. Neither tool
+   has robes, a sash or a scarf. Only loose ends move, on today's solver.
+4. **Skin and eyes:** ours for both. Epic's exported skin is almost one flat
+   colour [M].
 5. **Into the game:** re-skin the mesh to our bones. Do not convert the clips.
 
-**Skeleton.** Humanoit's game export has 52 bones and 51 face shapes [R]. 51
-bones match ours. We also have a jaw, eyes, lids and forearm twists; it has one
-more spine bone. Its jaw and blinks are shapes, so the face code needs a table
-from 51 shapes to our 20.
+### What the licences allow
 
-**Driving it.** An agent can work the hosted page through a browser [M]. Its
-assistant link needs a helper program; a local copy needs private files.
+| Part                        | May we ship it?                         |
+|-----------------------------|-----------------------------------------|
+| MPFB body, skins, teeth     | Yes, public domain                      |
+| Humanoit's code             | Yes, MIT. Keep the notice               |
+| Its body, face data, rig    | On Epic's terms, in the built game only |
+| Its built-in hair cuts      | Yes, by our reading: made by MIT code   |
+| Hair from a photo           | No. Noncommercial research only         |
+| Ready-made faces, "Shadow   | No, unless the author agrees            |
+| Blonde" hair                |                                         |
+| Its fabric maps             | No                                      |
 
-### The fallback
+**Epic's terms** (10 December 2026), accepted by the owner for the main
+characters: free until one product has earned $1 million, then 5%. Epic's credit
+line, player terms and form are due before the game earns money. If no Epic-based
+file ships, plan none of this.
 
-If the owner says no: the same steps on MPFB, whose base mesh, shapes and skins
-are public domain. It has Asian skins at three ages, a 52-bone rig and face
-shapes. Hair becomes our own strips, made in Blender. Expect about 45% close up,
-against 65% for the recommended way [G].
-
-Others, on paper only:
-
-| Source                | Licence    | Why not first                      |
-|-----------------------|------------|------------------------------------|
-| Meta's MHR body       | Apache 2.0 | 72 face shapes, but no skin        |
-|                       |            | pictures or hair mentioned         |
-| Microsoft Rocketbox   | MIT        | 115 people, low detail, last       |
-|                       |            | changed in 2022                    |
-| Epic's own MetaHuman  | Epic's     | Same terms, needs Unreal. The spare|
-| Creator               |            | if Humanoit disappears             |
-
-### What one costs
-
-| Piece                         | Triangles                            |
-|-------------------------------|-------------------------------------:|
-| Humanoit head and body        |                          108,820 [M] |
-| Its two simplest garments     |                    about 155,000 [M] |
-| Long hair, full strips        |                           31,312 [M] |
-| Long hair, near / mid / crowd |              3,788 / 1,826 / 900 [M] |
-| Whole MPFB person, dressed    |                     about 37,000 [M] |
-
-So cut everything down:
+### What a whole person may cost
 
 | Per named person [E]    | Laptop, close | Laptop, play | Phone  |
 |-------------------------|--------------:|-------------:|-------:|
 | Triangles               |       120,000 |       40,000 | 25,000 |
-| Pictures, 8, compressed |         45 MB |        45 MB |  11 MB |
-| Face shapes             |         15 MB |        15 MB |   3 MB |
-| Mesh                    |          4 MB |         2 MB |   1 MB |
-| **Memory**              |     **64 MB** |    **62 MB** |**15 MB**|
+| Memory                  |         64 MB |        62 MB |  15 MB |
 
-That just fits the look chapter's 130 MB and 35 MB for two. **All 51 face shapes
-would take 39 MB instead of 15,** so keep 20.
+A raw Epic export is 302,416 triangles and 64.5 MB, of which teeth and gums are
+166,908 [M]. Never load one as it is. A long Humanoit cut is 31,312 triangles, or
+3,788, 1,826 and 900 in its game sizes [M].
 
-## 4. Work rows
+## 5. Work rows
 
 "Yes" means the owner must approve.
 
-- **F1. The terms.** The owner reads Epic's agreement and answers question 1.
-  Beside: F2. Done: the answer and every licence are written down. **Yes.**
-- **F2. Ren Tao's head, public-domain base.** Needs: L1's light. Beside: F1, F3.
-  Done: the shots in section 5.
-- **F3. The same head, Epic base.** Needs: F1 yes. Beside: F2. Done: the same
-  shots.
-- **F4. Choose.** Needs: F2, and F3 if allowed. Done: section 5's pass. **Yes.**
-- **F5. Onto our bones.** Skin weights, shape table, three sizes. Needs: F4.
-  Beside: F6. Done: today's run, cut and hang play with no tearing; blink, smile
-  and speech read correctly; memory is within the table.
-- **F6. Zhen's hair.** Humanoit's if F1 is yes, else our strips. Needs: F1.
-  Beside: all. Done: at 1 m judges prefer it to today's; none passes through the
-  shoulder in a turn.
-- **F7. Skin, eyes, stubble.** Needs: F4. Beside: F5. Done: in lamp, neon and
-  noon light, judges call it a person in 8 of 10 shots.
+- **F1. The terms.** Done: accepted on 22 December.
+- **F2. Ren Tao's head, free base.** Three rounds done outside the game. Left:
+  section 3's list, then the game's own light (L1). Done: section 6's shots.
+- **F3. The same head, Epic base.** Three rounds done. Left: nothing, unless F4
+  picks it.
+- **F4. Choose.** Needs: F2. Recommended: free. Done: section 6's checks. **Yes.**
+- **F5. Onto our bones.** Skin weights, shapes, three sizes. Needs: F4. Beside:
+  F6. Done: today's run, cut and hang play with no tearing; blink, smile and
+  speech read correctly; memory is within the table.
+- **F6. Zhen's face and hair.** Her face on the free base, by the same steps; her
+  hair from Humanoit. Beside: all. Done: at 1 m judges prefer both to today's;
+  no hair passes through the shoulder in a turn.
+- **F7. Skin, eyes, stubble.** Needs: F4. Beside: F5. Done: in lamp, neon and noon
+  light, judges call it a person in 8 of 10 shots.
 - **F8. Ren Tao's robes.** Layers, wraps, sash, scarf, hat. Needs: F5. Done: ten
   seconds of fighting with no cloth through skin. **Yes.**
 
 Then Zhen and the Rail King (L18, L19).
 
-## 5. Look first: the first small test
+## 6. Look first: what a pass is
 
-**Ren Tao's bare head, made twice (F2, F3).** He is the harder case: a man, with
-stubble, weak in both tools. No hat, hair or clothes. If F1 is
-unanswered, F2 goes alone.
+The head stands in the game under one warm lamp and pink neon: front,
+three-quarter, side, and a ten-second turn with a blink and speech.
 
-Both stand in the game under one warm lamp and pink neon, shot from the front,
-three-quarter and side, plus a ten-second turn with a blink and speech.
-
-**A pass:**
-
-1. Twelve face distances within 3% of the approved picture, front view.
+1. Twelve face distances within 3% of the picture. Average the two eyes.
 2. Fresh judges pick him from five similar faces, 8 times in 10.
 3. Judges call it a person, not a doll, 8 times in 10.
-4. Under 40,000 triangles in play and inside the memory table.
+4. A whole person stays inside section 4's table.
 5. The owner says yes.
 
-If one passes, use it. If both do, use the public-domain one. If neither does
-after three rounds, stop and show the owner.
+## 7. Risks, worst first
 
-## 6. Risks, worst first
-
-1. **The face loses its life in our renderer.** *Test:* F3 is judged in the
-   game, never in the editor.
-2. **The terms are wrong for this game.** *Test:* F1, before any Epic file is
-   used.
-3. **Humanoit changes or vanishes.** *Test:* rebuild F3 from our saved files.
-4. **Robes look like boards or pass through legs.** *Test:* F8, before Zhen's
+1. **The free base cannot make a woman as real as Zhen.** *Test:* F6's face, now.
+   If it fails after three rounds, make her on Epic's base.
+2. **The face loses its life in the game.** *Test:* F2 in L1's light.
+3. **Robes look like boards or pass through legs.** *Test:* F8, before Zhen's
    long skirt.
-5. **Every face looks like a cousin.** *Test:* check 2 across the whole cast.
+4. **Every face looks like a cousin.** *Test:* check 2 across the whole cast.
 
-## 7. Questions for the owner
+## 8. Questions for the owner
 
-1. **Will you accept Epic's agreement for the main characters?** Recommended:
-   yes, once you have read it. No agent may accept it for you.
-2. **May Epic-based model files sit in the public repository beside Epic's
-   agreement?** Recommended: no. Ship them only with the built game.
+1. Epic's agreement: **accepted.**
+2. Epic-based files in the public repository: **never.** Only in the built game.
+3. **Is the free head good enough to go on with?** Recommended: yes.

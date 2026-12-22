@@ -5,8 +5,14 @@ the files before you believe this page.
 
 ## Who has what right now
 
-**Lanes 2, 3 and 4 are still being worked on by the design session** on another Mac:
-the city, the story and the test heads. It commits each piece here when it is finished
+**Lane 4, the heads, is handed over (02:15).** L16b and L16c are done as tests outside
+the game: read `plan/faces.md`. The free head goes ahead for Ren Tao, unless the owner
+says otherwise; Epic's stays in reserve for Zhen. The files are in `nine-dragon-private/`,
+a folder beside this repository: `free-head/` may be cleaned and used here, `epic/` may
+never be committed.
+
+**Lanes 2 and 3 are still being worked on by the design session** on another Mac:
+the city and the story. It commits each piece here when it is finished
 and says so on this page. Do not start those rows until this section says the design
 session has handed them over. Pull before you start work and often after that.
 **The new lead starts with lane 1.** City tests may run on the build Mac now and then, so
