@@ -189,7 +189,7 @@ export const nine: BuildPlace = async () => {
     } };
   for (const z of [-7.9, -4.6, -1.3, 2, 5.3]) rackAt(-1, z, z + 2.9); for (const z of [-7.9, -4.6, -1.3, 2]) rackAt(1, z, z + 2.9);
   for (const x of [hx - 0.62, hx - 0.14]) s.tube([[x, 0, 7.6], [x, high, 7.6]], 0.03, IRON, 8); for (let y = 0.3; y < high; y += 0.32) s.tube([[hx - 0.62, y, 7.6], [hx - 0.14, y, 7.6]], 0.02, IRON, 6);
-  for (const z of [-6.6, -2.2, 2.2, 6.6]) { s.box([-0.12, high - 0.1, z - 0.3], [0.12, high, z + 0.3], { scan: 'plain', tint: [1, 0.78, 0.5], glow: 0.9 }); s.lamp({ at: [0, high - 0.2, z], colour: [1, 0.76, 0.48], power: 9, reach: 7, kind: 'lamp' }); }
+  for (const z of [-6.6, -2.2, 2.2, 6.6]) { s.box([-0.12, high - 0.1, z - 0.3], [0.12, high, z + 0.3], { scan: 'plain', tint: [1, 0.78, 0.5], glow: 0.9 }); /* (nearer to the ceiling it burnt a white hole into it, and lower one into the King's scalp) */ s.lamp({ at: [0, high - 0.28, z], colour: [1, 0.76, 0.48], power: 6, reach: 7, kind: 'lamp' }); }
   // the bag
   const bag = new Shape(), BROWN: Paint = { scan: 'plain', tint: [0.26, 0.13, 0.06], wet: 0.35, grime: 0.6 }; bag.box([-0.16, 0, -0.24], [0.16, 0.27, 0.24], BROWN, { bevel: 0.03 });
   // (a bevelled box is open at its corners: one inside it closes them) two belts with buckles, a seam where it opens, and the handle
@@ -206,7 +206,7 @@ export const nine: BuildPlace = async () => {
   return {
     things: [...lost, (await layLuggage(bags)).mesh],
     look: { shapes: { car: s, rock }, movers: [{ shape: bag, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, 0.89, rack.z); } }, { shape: things, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, opened.on ? 0.89 : -9, rack.z); } }, ...[-1, 1].map((k) => ({ shape: by, at: (t: number, m: THREE.Matrix4) => { m.makeTranslation(k * 2.5, 1.7, 13 - ((t * TRAIN.pace + k * 5) % 26)); } }))] },
-    ground: { solids: all }, solids: lights(all), lamps: s.lamps, lights: { clock: 5.9 },
+    ground: { solids: all }, solids: lights(all), lamps: s.lamps, /* (the car goes through the rock and is lit by its own lamps: at the hour it is outside the page puts them out) */ lights: { clock: 21 },
     marks: { start: mark(0.1, 0, -7.6, 0), first: mark(0, 0, -2.4, Math.PI), second: mark(0.2, 0, 0.6, Math.PI), third: mark(-0.3, 0, 2, Math.PI), runner: mark(0.3, 0, 3.2, Math.PI), king: mark(0, 0, 7.2, Math.PI), talk: mark(0, 0, 4.4, 0), bag: mark(-0.35, 0, rack.z - 0.9, 0), by: mark(0.75, 0, rack.z + 0.7, Math.PI * 0.9) },
     box: { min: { x: -hx, y: -0.3, z: -hz }, max: { x: hx, y: 1.4, z: hz } },
   };

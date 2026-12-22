@@ -14,7 +14,7 @@ export const FEI: GangRole = { seed: 931, params: { sex: 1, age: 22, height: 1.6
 export const RAIL_KING: GangRole = { ...GANG.red_pole[0], seed: 399, outfit: { ...GANG.red_pole[0].outfit, coat: { ...GANG.red_pole[0].outfit.coat, col: hex(0x3a2621), trim: hex(0xa4834a), sash: null }, carp: null, chrome: { col: [0.42, 0.45, 0.47], plate: [0.3, 0.27, 0.22] } } };
 /** two who put their sacks down by themselves */
 export const THIEVES: readonly GangRole[] = [
-  { seed: 941, params: { sex: 0, age: 34, height: 1.71, build: 0.2, muscle: 0.4, skin: 0.42, face: { jawWidth: 0.3, brow: 0.3, fat: 0.2 } }, outfit: plain(hex(0x55604a), 0.7, hex(0x2d2f33), { col: HAIR, style: 'short' }) },
-  { seed: 942, params: { sex: 0, age: 27, height: 1.77, build: -0.4, muscle: 0.3, skin: 0.36, face: { jawWidth: -0.2, chin: 0.4, fat: -0.4 } }, outfit: plain(hex(0x6a4a3a), 0.66, hex(0x3a3630), { col: HAIR, style: 'bun' }) },
+  { seed: 941, params: { sex: 0, age: 34, height: 1.71, build: 0.2, muscle: 0.4, skin: 0.56, face: { jawWidth: 0.3, brow: 0.3, fat: 0.2 } }, outfit: plain(hex(0x55604a), 0.7, hex(0x2d2f33), { col: HAIR, style: 'short' }) },
+  { seed: 942, params: { sex: 0, age: 27, height: 1.77, build: -0.4, muscle: 0.3, skin: 0.33, face: { jawWidth: -0.2, chin: 0.4, fat: -0.4 } }, outfit: plain(hex(0x6a4a3a), 0.66, hex(0x3a3630), { col: HAIR, style: 'bun' }) },
 ];
-export const SOUP: GangRole = { seed: 951, params: { sex: 1, age: 47, height: 1.6, build: 0.2, muscle: 0.1, skin: 0.4, face: { cheek: 0.4, fat: 0.4 } }, outfit: plain(hex(0x4d6d78), 0.58, hex(0x30343a), { col: hex(0x2c2926), style: 'bun' }) };
+export const SOUP: GangRole = { seed: 951, params: { sex: 1, age: 47, height: 1.6, build: 0.2, muscle: 0.1, skin: 0.49, face: { cheek: 0.4, fat: 0.4 } }, outfit: plain(hex(0x4d6d78), 0.58, hex(0x30343a), { col: hex(0x2c2926), style: 'bun' }) };

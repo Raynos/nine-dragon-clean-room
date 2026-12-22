@@ -29,7 +29,7 @@ export interface Beat {
   /** the line that stands there after a skip */
   after?: string;
 }
-export interface Playing { tick(dt: number): 'on' | 'done' | 'lost'; /** a film or a talk can be left: the next tick says 'done' */ skip?(): void; stop(): void }
+export interface Playing { tick(dt: number): 'on' | 'done' | 'lost'; /** a place that a later beat `loads`, asked for already in a moment when the picture rests: building it stops the picture for a third of a second now and then */ readonly early?: string; /** a film or a talk can be left: the next tick says 'done' */ skip?(): void; stop(): void }
 export interface Place { stop(): void }
 export interface Start<P extends Place> { place: P; /** another place, if it is open by now */ other(id: string): P | null; /** how often he has lost this beat, one after the other */ tries: number; /** he comes in here and not from the beat before: put him, and the others, where they belong */ fresh: boolean }
 export type Starts<P extends Place> = Readonly<Record<string, (c: Start<P>) => Playing | Promise<Playing>>>;
@@ -40,7 +40,7 @@ export interface RunOptions<P extends Place> { visit: Visit; keeper?: Pick<Keepe
 
 export class Run<P extends Place = Place> {
   phase: 'before' | 'opens' | 'on' | 'fell' | 'over' | 'broken' = 'before';
-  private i = 0; private playing: Playing | null = null; private t = 0; private lost = 0; private turn = 0; private here: string | null = null; private skipped = false;
+  private i = 0; private playing: Playing | null = null; private asked = ''; private t = 0; private lost = 0; private turn = 0; private here: string | null = null; private skipped = false;
   private readonly open = new Map<string, P>(); private readonly opening = new Map<string, Promise<P>>(); private readonly been = new Set<string>(); private readonly ears: ((e: RunEvent) => void)[] = []; private readonly quest: Quest;
   constructor(readonly id: string, readonly beats: readonly Beat[], private readonly o: RunOptions<P>) {
     const q = o.visit.quests.book.get(id); if (!q) throw new Error(`there is no mission ${id}`); this.quest = q;
@@ -107,7 +107,7 @@ export class Run<P extends Place = Place> {
   tick(dt: number): void {
     if (this.phase === 'over' || this.phase === 'broken' || this.phase === 'before') return; this.world(dt);
     if (this.phase === 'fell') { if ((this.t += dt) >= (this.o.falls ?? 1.8)) { this.tell({ type: 'again', id: this.beat.id }); this.go(this.back(this.i), true); } return; }
-    if (this.phase !== 'on' || !this.playing) return; const is = this.playing.tick(dt);
+    if (this.phase !== 'on' || !this.playing) return; const is = this.playing.tick(dt), { early } = this.playing; if (early !== undefined && early !== this.asked) { this.asked = early; this.load(early).catch(() => { /* (asked for again by its beat) */ }); }
     if (is === 'lost') { this.lost++; this.t = 0; this.phase = 'fell'; this.tell({ type: 'lost', id: this.beat.id, tries: this.lost }); return; }
     if (is !== 'done') return;
     const b = this.beat; if (b.step) this.finish(b.step); if (this.skipped && b.after) this.tell({ type: 'after', text: b.after }); this.lost = 0;

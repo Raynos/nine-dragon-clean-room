@@ -59,13 +59,18 @@ const drop: Beat = ({ game, fresh }) => {
 
 // ---------------------------------------------------------------- car nine
 const king = once((game: Game) => stand(game, RAIL_KING, 'king'));
+/** the runner, and the one behind the fight: made with the place, so that their finished heads are there when it opens. After the fight they are gone */
+const gang = once((game: Game) => [stand(game, THIEVES[1], 'runner'), stand(game, THIEVES[0], 'third')] as const);
+const gone = (game: Game): void => { for (const s of gang(game)) { game.extras.delete(s); s.stop(); } };
+/** drawn from the place's first picture on, in the lens or not: whoever comes into it later stops the picture while every size of his head is made ready */
+const seen = (body: { group: { traverse(f: (o: { frustumCulled: boolean }) => void): void } }): void => { body.group.traverse((o) => { o.frustumCulled = false; }); };
 const FIGHT = { /** nobody has to beat him: after so long (s) the King comes in anyway */ most: 80, hp: 1.7 };
 /** Two who chop in a corridor. When the first is down the runner bolts, into somebody who stands in the door */
 const thieves: Beat = ({ game, fresh }) => {
-  if (fresh) game.put('start'); const { marks, fight } = game, foes: Foe[] = [], him = king(game); him.body.group.visible = false; opened.on = false;
+  if (fresh) game.put('start'); const { marks, fight } = game, foes: Foe[] = [], him = king(game); him.hide(true); /* (under the floor, but drawn: his finished head came a second after him) */ opened.on = false;
   for (const [i, m] of ['first', 'second'].entries()) { const f = fight.spawn('cleaver_boy', fight.fighter.level, marks[m].at, { nav: fight.nav, facing: Math.PI, own: i ? OWN.cleaver : { ...OWN.cleaver, hp: OWN.cleaver.hp * FIGHT.hp } }); f.wake(); foes.push(f); }
-  const runner = stand(game, THIEVES[1], 'runner'), rest = [stand(game, THIEVES[0], 'third')]; runner.looks = rest[0].looks = () => game.hero.pos; let t = 0, since = -1, own = false;
-  const ends = (): void => { since = 0; game.fight.shield = true; him.body.group.visible = true; him.put(marks.king.at.x, marks.king.at.z, Math.PI); him.looks = () => runner.pos; runner.goes(0.2, 6.1, 0, 4.2); for (const f of foes) if (f.alive) { rest.push(new Standing(game.scene, THIEVES[0], { ...f.pos, facing: f.facing })); game.extras.add(rest.at(-1)!); fight.remove(f); } for (const r of rest) r.looks = () => him.pos; };
+  const [runner, third] = gang(game), rest = [third]; for (const [who, m] of [[runner, 'runner'], [third, 'third']] as const) { const { at, facing } = marks[m]; who.put(at.x, at.z, facing); game.scene.add(who.body.group); game.extras.add(who); } runner.looks = rest[0].looks = () => game.hero.pos; let t = 0, since = -1, own = false;
+  const ends = (): void => { since = 0; game.fight.shield = true; him.hide(false); him.put(marks.king.at.x, marks.king.at.z, Math.PI); him.looks = () => runner.pos; runner.goes(0.2, 6.1, 0, 4.2); for (const f of foes) if (f.alive) { rest.push(new Standing(game.scene, THIEVES[0], { ...f.pos, facing: f.facing })); game.extras.add(rest.at(-1)!); fight.remove(f); } rest.forEach((r, i) => { r.looks = () => him.pos; if (r.pos.z > 0.9) r.goes(0.66, 2.9 + 0.9 * i, 0, 2.2); else r.goes(r.pos.x, r.pos.z, 0); }); /* (out of the lens's way, to the shelves, and turned to who has come in) */ };
   return {
     get hands() { return since < 0 ? 'all' as const : 'none' as const; }, skip() { if (since >= 0) own = true; },
     tick(dt) { t += dt; if (since < 0) { if (t > 0.5 && (foes.some((f) => !f.alive) || t > FIGHT.most)) ends(); return 'on'; } const was = since; since += dt; if (was < 2.6 && since >= 2.6) { him.looks = () => game.hero.pos; him.goes(0.7, 6.9, Math.PI); runner.goes(-0.35, 8.4, 0, 3.2); } return since > 4.6 || own ? 'done' : 'on'; },
@@ -73,7 +78,7 @@ const thieves: Beat = ({ game, fresh }) => {
     stop() { for (const s of [runner, ...rest]) { game.extras.delete(s); s.stop(); } },
   };
 };
-const oneMinute: Beat = ({ game }) => { const him = king(game); him.body.group.visible = true; him.put(0, 6.6, Math.PI); game.put('talk'); return talkWith(game, 'one-minute', him, 'rail-king', { high: 1.8 }); };
+const oneMinute: Beat = ({ game }) => { gone(game); const him = king(game); him.hide(false); seen(him.body); him.put(0, 6.6, Math.PI); game.put('talk'); return talkWith(game, 'one-minute', him, 'rail-king', { high: 1.8, face: 1.1 }); };
 
 // ---------------------------------------------------------------- the roof
 const roof = (game: Game): TrainGame => game as unknown as TrainGame;
@@ -94,10 +99,10 @@ const sixForty: Beat = ({ game }) => {
 
 // ---------------------------------------------------------------- the bag, and home
 const bag: Beat = ({ game }) => {
-  const him = king(game), { marks } = game; him.body.group.visible = true; him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); him.looks = () => game.hero.pos; game.put('bag'); opened.on = false; let t = -1; const at = { x: -1.4, y: 1, z: marks.bag.at.z + 0.9 };
-  return { hands: 'walk', use: () => (t < 0 && flat(game.hero.pos, at) < 1.9 ? { at, word: 'Open', press() { t = 0; opened.on = true; } } : null), tick: (dt) => (t >= 0 && (t += dt) > 4.2 ? 'done' : 'on'), skip() { if (t >= 0) t = 9; }, lens: () => (t < 0 ? null : shot({ x: -0.55, y: 1.62, z: at.z - 0.25 }, { x: at.x, y: 0.98, z: at.z }, 44)), stop() {} };
+  gone(game); const him = king(game), { marks } = game; him.hide(false); seen(him.body); him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); him.looks = () => game.hero.pos; game.put('bag'); opened.on = false; let t = -1; const at = { x: -1.4, y: 1, z: marks.bag.at.z + 0.9 };
+  return { hands: 'walk', /* (the lens rests on the bag: nobody sees the market being built, and it was in the middle of the talk after this) */ get early() { return t > 0.3 ? 'market' : undefined; }, use: () => (t < 0 && flat(game.hero.pos, at) < 1.9 ? { at, word: 'Open', press() { t = 0; opened.on = true; } } : null), tick: (dt) => (t >= 0 && (t += dt) > 4.2 ? 'done' : 'on'), skip() { if (t >= 0) t = 9; }, lens: () => (t < 0 ? null : shot({ x: -0.55, y: 1.62, z: at.z - 0.25 }, { x: at.x, y: 0.98, z: at.z }, 44)), stop() {} };
 };
-const envelope: Beat = ({ game }) => { const him = king(game), { marks } = game; opened.on = true; him.body.group.visible = true; him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); game.put('bag'); const p = talkWith(game, 'envelope', him, 'rail-king', { high: 1.8 }), stop = p.stop.bind(p); p.stop = () => { opened.on = false; stop(); }; return p; };
+const envelope: Beat = ({ game }) => { gone(game); const him = king(game), { marks } = game; opened.on = true; him.hide(false); seen(him.body); him.put(marks.by.at.x, marks.by.at.z, marks.by.facing); game.put('bag'); const p = talkWith(game, 'envelope', him, 'rail-king', { high: 1.8, face: 1.1 }), stop = p.stop.bind(p); p.stop = () => { opened.on = false; stop(); }; return p; };
 const seat = once((game: Game) => stand(game, FONG, 'lamp'));
 const home: Beat = ({ game }) => { game.put('stair'); return walkTo(game, seat(game), 'Talk', { near: 2.2 }); };
 const lateFee: Beat = ({ game, fresh }) => { if (fresh) { game.put('pillar'); } return talkWith(game, 'late-fee', seat(game), 'fong', { high: 1.62 }); };
@@ -118,8 +123,8 @@ export const mission: Mission = {
   async opened(game) {
     if (game.id === 'station' || game.id === 'nine' || game.id === 'market') under(game);
     if (game.id === 'wall') { game.extras.add({ stop: neighbours.stop }); await head(climbOf(game).yun, 'yun'); }
-    if (game.id === 'station') { const { fong, fei, soup } = people(game); lame(game); await Promise.all([head(fong.body, 'mrs-fong'), head(fei.body, 'fei'), head(soup.body, 'tea-seller'), platformCrowd(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the platform has nobody on it:', e); }), stationScreens(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the screens of the station stay dark:', e); })]); }
-    if (game.id === 'nine') await head(king(game).body, 'rail-king');
+    if (game.id === 'station') { const { fong, fei, soup } = people(game); lame(game); await Promise.all([head(fong.body, 'mrs-fong'), head(fei.body, 'fei'), head(soup.body, 'fishmonger', false), platformCrowd(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the platform has nobody on it:', e); }), stationScreens(game).then((all) => { game.extras.add(all); }).catch((e: unknown) => { console.warn('the screens of the station stay dark:', e); })]); }
+    if (game.id === 'nine') { const [runner, third] = gang(game); seen(game.him); await Promise.all([head(king(game).body, 'rail-king'), head(runner.body, 'runner', false), head(third.body, 'porter', false)]); }
     if (game.id === 'market') { lame(game); await Promise.all([head(seat(game).body, 'mrs-fong'), marketOf(game).catch((e: unknown) => { console.warn('the market has nobody in it:', e); })]); }
   },
   plain: ['home'] satisfies M2Beat[],

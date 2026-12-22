@@ -3,7 +3,8 @@ import { Worn } from '../../faces/worn';
 import type { Hero } from '../../hero/hero';
 
 const HERE = import.meta.glob('../../faces/heads/*/head.json');
-export async function head(body: Hero, name: string): Promise<void> {
+/** `close`: with the finest size too, for whoever is seen from nearer than 2 m */
+export async function head(body: Hero, name: string, close = true): Promise<void> {
   if (!(`../../faces/heads/${name}/head.json` in HERE)) return;
-  await Worn.on(body, name, { close: true }).catch((e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
+  await Worn.on(body, name, { close }).catch((e: unknown) => { console.warn(`the head of ${name} does not come:`, e); });
 }

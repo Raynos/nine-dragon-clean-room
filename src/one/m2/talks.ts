@@ -9,14 +9,15 @@ import type { Standing } from '../standing';
 export const shot = (eye: Vec, at: Vec, fov = 42): Lens => ({ eye, look: { yaw: Math.atan2(eye.x - at.x, eye.z - at.z), pitch: Math.atan2(at.y - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z)) }, fov });
 export const flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** A talk between him and somebody who stands there: whoever has the word is in the picture, past the other's shoulder */
-export function talkWith(game: Game, id: string, them: Standing, who: string, o: { high?: number; stands?: number } = {}): Playing {
+export function talkWith(game: Game, id: string, them: Standing, who: string, o: { high?: number; stands?: number; /** so much of the lamp's light on the other's face too, while he has the word: where the place alone leaves it dark */ face?: number } = {}): Playing {
   const talk = game.talk(id), quest = `m2/${id}`, y = o.high ?? 1.5, light = under(game);
-  them.looks = () => game.hero.pos; them.speaks = () => says(quest, game.line) === who; let last = who;
+  them.looks = () => game.hero.pos; them.speaks = () => says(quest, game.line) === who; let last = who, on = !o.face;
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}), stop() { them.speaks = null; light.intensity = 0; talk.stop(); },
     draw(dt, k) {
-      const h = game.hero.pos, d = Math.max(0.8, flat(h, them.pos)); light.position.set(h.x + ((them.pos.x - h.x) / d) * 0.95, h.y + 1.12, h.z + ((them.pos.z - h.z) / d) * 0.95);
-      light.intensity += ((last === 'tao' ? 1.5 : 0) - light.intensity) * (1 - Math.exp(-9 * dt)); talk.draw?.(dt, k);
+      const h = game.hero.pos, d = Math.max(0.8, flat(h, them.pos)), x = (them.pos.x - h.x) / d, z = (them.pos.z - h.z) / d, his = last === 'tao' || !o.face; if (his !== on) { on = his; light.intensity = 0; }
+      if (his) light.position.set(h.x + x * 0.95, h.y + 1.12, h.z + z * 0.95); else light.position.set(them.pos.x - x * 0.85 - z * 0.5, them.pos.y + y + 0.35, them.pos.z - z * 0.85 + x * 0.5);
+      light.intensity += ((last === 'tao' ? 1.5 : o.face ?? 0) - light.intensity) * (1 - Math.exp(-9 * dt)); talk.draw?.(dt, k);
     },
     tick(dt) { const { hero } = game, to = Math.atan2(them.pos.x - hero.pos.x, them.pos.z - hero.pos.z), off = Math.atan2(Math.sin(to - hero.facing), Math.cos(to - hero.facing)); hero.facing += Math.sign(off) * Math.min(Math.abs(off), 5 * dt); return talk.tick(dt); },
     lens() {
