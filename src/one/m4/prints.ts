@@ -1,0 +1,17 @@
+// The painted signs of the fourth mission (src/screens/art), each hung where its place says. Without a page there are no pictures, and nothing hangs.
+import * as THREE from 'three/webgpu';
+
+const files = import.meta.glob<string>(['../../screens/art/m4-*.webp', '../../screens/art/m3-{tonight,theatre,cloakroom}.webp'], { query: '?url', import: 'default', eager: true });
+/** `at` is its middle, `turn` degrees about the upright, 0 looks along +z, `wide` and `high` in m; `glow`: how brightly it shines by itself, and through which mask */
+export interface Print4 { name: string; at: readonly [number, number, number]; turn: number; wide: number; high: number; glow?: { by: number; mask?: string } }
+/** the picture on the screen across the street: the only place that names it */
+export const LIFT = 'm4-lift';
+export async function prints(all: readonly Print4[]): Promise<THREE.Object3D[]> {
+  if (typeof document === 'undefined') return [];
+  const load = async (name: string): Promise<THREE.Texture | null> => { const url = files[`../../screens/art/${name}.webp`]; if (!url) return null; const map = await new THREE.TextureLoader().loadAsync(url); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; return map; };
+  return (await Promise.all(all.map(async (p) => {
+    const map = await load(p.name); if (!map) return null; const mask = p.glow?.mask ? await load(p.glow.mask) : null, mat = new THREE.MeshStandardNodeMaterial({ map, color: 0xb8b8b8, alphaTest: p.glow ? 0 : 0.5, roughness: 0.6, metalness: 0 });
+    if (p.glow) { mat.emissiveMap = mask ?? map; mat.emissive = mask ? new THREE.Color(1, 0.2, 0.08) : new THREE.Color(1, 1, 1); mat.emissiveIntensity = p.glow.by; }
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(p.wide, p.high), mat); mesh.position.set(...p.at); mesh.rotation.y = (p.turn * Math.PI) / 180; mesh.receiveShadow = true; mesh.name = `sign ${p.name}`; return mesh;
+  }))).filter((m) => m !== null);
+}

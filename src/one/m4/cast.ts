@@ -1,0 +1,30 @@
+// Whoever stands about in a place of the fourth mission, by name, from beat to beat.
+import type { Extra, Game } from '../../../pages/one/types';
+import type { GangRole } from '../../hero/gang';
+import { Standing, type Stands } from '../standing';
+
+export class Cast implements Extra {
+  private readonly all = new Map<string, Standing>();
+  private static readonly of = new WeakMap<Game, Cast>();
+  static in(g: Game): Cast { let c = Cast.of.get(g); if (!c) { Cast.of.set(g, (c = new Cast(g))); g.extras.add(c); } return c; }
+  private constructor(private readonly game: Game) {}
+  /** him, there: made if he is not here yet, else put there */
+  has(name: string): Standing | null { return this.all.get(name) ?? null; }
+  put(name: string, role: GangRole, at: Stands, o: { holds?: boolean } = {}): Standing {
+    let s = this.all.get(name); if (!s) this.all.set(name, (s = new Standing(this.game.scene, role, at, o)));
+    s.put(at.x, at.z, at.facing); s.pos.y = at.y ?? 0; s.body.group.visible = true; return s;
+  }
+  away(name: string): void { const s = this.all.get(name); if (s) { s.stop(); this.all.delete(name); } }
+  /** all whose names begin so */
+  clear(begin = ''): void { for (const n of [...this.all.keys()]) if (n.startsWith(begin)) this.away(n); }
+  tick(dt: number): void { for (const s of this.all.values()) s.tick(dt); }
+  draw(dt: number): void { for (const s of this.all.values()) s.draw(dt); }
+  nearest(): number | null { const h = this.game.hero.pos; let d = Infinity; for (const s of this.all.values()) d = Math.min(d, Math.hypot(s.pos.x - h.x, s.pos.y - h.y, s.pos.z - h.z)); return Number.isFinite(d) ? d : null; }
+  stop(): void { this.clear(); Cast.of.delete(this.game); }
+}
+/** he looks at them, they at him */
+export const atHim = (g: Game) => () => g.hero.pos;
+/** hands: nobody is in the way of a talk: the line that is on the screen says who has the word */
+export const speaks = (g: Game, lines: Readonly<Record<string, readonly string[]>>, who: string) => () => !!g.line && (lines[who] ?? []).includes(g.line);
+/** how far he is from there, level; Infinity on another storey */
+export const far = (g: Game, at: { x: number; y?: number; z: number }): number => (at.y !== undefined && Math.abs(g.hero.pos.y - at.y) > 1.6 ? Infinity : Math.hypot(g.hero.pos.x - at.x, g.hero.pos.z - at.z));

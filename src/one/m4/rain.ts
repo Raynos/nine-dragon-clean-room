@@ -1,0 +1,158 @@
+// Madam Rain (missions/m01-m05.md, M4, "The boss"): a flooded hall, a woman who makes no sound, and three stages.
+//
+//   1  look down    She is only in the water. Her ring says where a blow starts. One quiet cut, when she comes near, finds her.
+//   2  ripples      Her blows come from where he does not look. Whoever holds his blade up for a second and stands still stops them.
+//   3  no lamps     Ten seconds of dark at a time. Three blows stopped by ear, and he has her wrist.
+//
+// She hears a blade that never rests: a second cut within a second goes through the air, and she is behind him. So one button, pressed over
+// and over, takes nothing off her at all. A blow of hers that he stops leaves her open, for as many cuts as he likes, and there she is seen.
+import type { Beat, Extra, Game, Playing } from '../../../pages/one/types';
+import type { Vec } from '../../core/hook';
+import type { Tell } from '../../combat/events';
+import type { Attack } from '../../foes/data';
+import type { Foe } from '../../foes/foe';
+import { OWN } from '../../foes/kinds';
+import { quits, type Grip, type Mind, type OwnKind } from '../../foes/mind';
+import { Ears } from '../../kit/ears';
+import { EarsView } from '../../kit/ears-view';
+import { Flood } from '../../kit/flood';
+import { WaterView } from '../../kit/flood-view';
+import { Rings } from '../../kit/rings';
+import { M } from '../../metrics';
+import { Moves } from '../../moves/moves';
+import { FoeBody } from '../../yard/bodies';
+import { Cast } from './cast';
+import { RAIN as HER } from './folk';
+import { HALL } from './places';
+
+const DT = M.tick;
+export const RAIN = {
+  /** what is left of her when the second stage begins, and the third */ stages: [0.7, 0.4],
+  /** of all her health: a quiet cut, one while she is open, a blow stopped by ear in the dark */ quiet: 0.06, open: 0.05, heard: 0.134,
+  /** she hears a cut that comes sooner than this after the last one (s) */ noise: 0.85,
+  /** how long she is open after a stopped blow, and how long she is gone after a cut (s) */ caught: 1.9, gone: 1.5,
+  /** from one of her blows to the next, by stage (s) */ rests: [2.1, 1.9, 1.5],
+  /** the lamps: out, and on (s) */ dark: 10, light: 4.5, listens: 3,
+} as const;
+
+/** the water of the hall, and what is written on it: there from the first step in to the last out */
+export class HallWater implements Extra {
+  readonly flood = new Flood([{ id: 'hall', x0: -HALL.water, x1: HALL.water, z0: -HALL.water, z1: HALL.water, floor: 0, top: 0.02 }]); readonly rings: Rings; private view: WaterView | null = null;
+  private static readonly of = new WeakMap<Game, HallWater>();
+  static in(g: Game): HallWater { let w = HallWater.of.get(g); if (!w) { HallWater.of.set(g, (w = new HallWater(g))); g.extras.add(w); } return w; }
+  private constructor(private readonly game: Game) { this.rings = new Rings(game.fight, this.flood); }
+  tick(dt: number): void { this.flood.tick(dt, [this.game.hero, ...this.game.fight.foes] as { pos: Vec; wade?: number }[]); this.rings.tick(); }
+  draw(dt: number): void {
+    const { game } = this; if (!this.view) {
+      const air = (game.light as unknown as Lit).air, mirror = air?.mirror; this.view = new WaterView(game.scene, { flood: this.flood, rings: this.rings, hero: game.hero, water: mirror ? (own) => mirror.water(air!.light.grids, (p) => p.x.mul(0), 0.1, own) : null });
+      for (const m of this.view.meshes) (game.light as unknown as Lit).wet?.(m.material);
+    }
+    this.view.draw(dt, game.hero.pos, game.camera, 0);
+  }
+  stop(): void { HallWater.of.delete(this.game); }
+}
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+/** what of the page's light this needs, and a test has not got */
+interface Lit { air?: { mirror?: { water(grids: N, falls: (p: N) => N, swell: number, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
+
+type Unseen = Attack & { unseen?: boolean };
+const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
+
+export class Rain implements Mind {
+  readonly look = { stance: 'guard' }; readonly dogged = true;
+  stage = 0; listens = 0; beaten = false;
+  /** the lamps are out, and for how long it stays as it is */ dark = false; private lampT = 1.2;
+  /** she is caught, and seen; she is on her way round him, and nothing finds her */ open = 0; gone = 0;
+  private next = 1.6; private side = 1; private cutAt = -9; /** when she last got away from a cut she had heard */ private slid = -9; private before = -9; private readonly off: () => void; private live = true;
+  constructor(readonly f: Foe, private readonly b: Grip, private readonly own: { lamps(on: boolean): void; stage(n: number): void; listened(): void }) {
+    f.fight.on((e) => { if (this.live && e.type === 'swing') { this.before = this.cutAt; this.cutAt = f.fight.time; } }); this.off = () => { this.live = false; };
+  }
+  get left(): number { return this.f.hp / this.f.maxHp; }
+  /** is she in the air's light at all, or only in the water? */
+  get seen(): boolean { return this.beaten || this.open > 0 || this.f.broken || this.f.st === 'stagger'; }
+  tick(): void {
+    this.open -= DT; this.gone -= DT; if (this.beaten) return;
+    const n = this.left > RAIN.stages[0] ? 0 : this.left > RAIN.stages[1] ? 1 : 2;
+    if (n > this.stage) { this.stage = n; this.gone = RAIN.gone; this.open = 0; this.next = 1.2; this.lampT = 1.2; this.own.stage(n); }
+    // (a lamp does not go out while a blow is on its way, nor come on under it)
+    if (this.stage === 2 && (this.lampT -= DT) <= 0 && !this.f.act) { this.dark = !this.dark; this.lampT = this.dark ? RAIN.dark : RAIN.light; this.next = this.dark ? 1.4 : 2; this.own.lamps(!this.dark); }
+  }
+  private spot(from: number, r: number): Vec {
+    const h = this.f.fight.hero.pos, x = h.x + Math.sin(from) * r, z = h.z + Math.cos(from) * r, k = Math.min(1, HALL.round / Math.hypot(x, z)); return { x: x * k, y: 0, z: z * k };
+  }
+  fight(): boolean {
+    const { f, b } = this, h = f.fight.hero, dx = h.pos.x - f.pos.x, dz = h.pos.z - f.pos.z, d = Math.hypot(dx, dz) || 1, at = Math.atan2(-dx, -dz), back = h.facing + Math.PI, off = Math.atan2(Math.sin(back - at), Math.cos(back - at));
+    b.face(h.pos, 9); if (this.open > 0 || this.beaten) return true;
+    this.next -= DT;
+    // round him, and always more to his back than to his face
+    const behind = this.stage > 0 || this.gone > 0, r = this.gone > 0 ? 4.2 : this.next > 0 ? 3.6 : 1.7;
+    if (this.next <= 0 && this.gone <= 0 && d < 2.3 && (!behind || Math.abs(off) < 0.9 || this.next < -3)) { b.ask(this.dark ? 'long' : 'slash', { blind: true }); if (d > 1.5) b.step(dx / d, dz / d, 1); return true; }
+    if (this.next < -7) { b.go(h.pos, 5); return true; }
+    const swing = behind ? Math.sign(off) * Math.min(Math.abs(off), 0.7) : 0.28 * this.side, to = this.spot(at + swing, r); if (Math.hypot(to.x - f.pos.x, to.z - f.pos.z) > 0.25) { if (!b.go(to, this.gone > 0 ? 6.4 : behind ? 4.4 : 2.7)) this.side = -this.side; }
+    return true;
+  }
+  /** she has struck: round to somewhere else */
+  strike(): boolean { this.next = RAIN.rests[this.stage]; this.side = -this.side; return false; }
+  parried(): void { if (this.beaten) return; this.open = RAIN.caught; this.next = RAIN.caught + 0.8; }
+  slips(): boolean { return false; }
+  blow(hit: { finish?: boolean }): { amount: number; poise: number; knock: number } | null {
+    const { f } = this; if (this.beaten) return { amount: 0, poise: 0, knock: 0 }; if (hit.finish) return null;
+    if (this.open > 0 || f.broken) {
+      // (in the dark it is his ear that beats her: a cut still tells, and never does the work of a blow he has yet to hear)
+      const least = this.stage < 2 ? 0 : (RAIN.listens - this.listens) * RAIN.heard, amount = f.maxHp * RAIN.open / (f.broken ? 1.4 : 1); return { amount: this.stage < 2 ? amount : Math.max(0, Math.min(amount / 4, f.hp - f.maxHp * least)), poise: 0.4, knock: 0 };
+    }
+    const quiet = this.cutAt - this.before > RAIN.noise;
+    if (this.gone <= 0 && quiet) { this.gone = RAIN.gone; this.next = 1.1; return { amount: f.maxHp * RAIN.quiet, poise: 0.4, knock: 0 }; }
+    // she has heard it: it goes where she was
+    f.fight.emit({ type: 'slipped', foe: f }); if (f.fight.time - this.slid > 2.4) { this.slid = f.fight.time; this.gone = Math.max(this.gone, 0.7); this.next = Math.min(this.next, 0.8); } return { amount: 0, poise: 0, knock: 0 };
+  }
+  /** stopped by ear */
+  heard(): void { if (this.beaten) return; if (this.stage < 2 || !this.dark) return; this.listens++; this.own.listened(); const { f } = this, least = 1; f.hp = Math.max(least, Math.round(f.hp - f.maxHp * RAIN.heard)); if (this.listens >= RAIN.listens) this.ends(); }
+  ends(): void { if (this.beaten) return; this.beaten = true; this.off(); if (this.dark) { this.dark = false; this.own.lamps(true); } this.b.drop(); quits(this.f); }
+  out(): void { this.b.face(this.f.fight.hero.pos, 5); this.b.move(); }
+  /** her health is gone: she is held, and not killed */
+  last(): boolean { this.ends(); return true; }
+}
+/** how far he has come with her, for whoever tries it again in the same hall */
+const reached = new WeakMap<Game, number>();
+
+/** one pair of ears for the hall, however often he tries */
+const eared = new WeakMap<Game, { ears: Ears; draws(dt: number): void }>(), drawn = new WeakSet<Game>();
+function earsOf(game: Game): { ears: Ears; draws(dt: number): void } {
+  let e = eared.get(game); if (!e) { const ears = new Ears(game.fight); let view: EarsView | null = null; eared.set(game, (e = { ears, draws(dt) { drawn.add(game); view ??= new EarsView(ears, game.scene); view.draw(dt, game.hero.pos); } })); } return e;
+}
+
+export const rain: Beat = (c) => {
+  const { game } = c, { fight, hero } = game, was = fight.moves, moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' }), { ears, draws } = earsOf(game), cast = Cast.in(game); HallWater.in(game); hero.umbrella = false; cast.away('rain');
+  if (c.fresh) game.put('mid'); else reached.delete(game);
+  // one lamp that stands for all of them: too far off for him to light it again
+  const lamp = { at: { x: 90, y: 0, z: 0 }, r: 200, lit: true }; ears.field.lamps = [lamp]; fight.moves = moves;
+  const lamps = (on: boolean): void => { lamp.lit = on; if (on) game.light.back(); else game.light.blackout(); game.sound(on ? 'blackout_up' : 'blackout_down'); };
+  let mind: Rain | null = null, told = false, heardOnce = false, over = 0;
+  const kind = { ...OWN.baton, id: 'madam-rain', name: 'Madam Rain', zh: '雨夫人', elite: true, hp: 14, poise: 60, speed: 4.4, keep: 1.6, guard: undefined, slips: undefined, rare: undefined,
+    attacks: [cut({}), cut({ id: 'long', name: 'The long cut', from: [0, 2.7], wind: 1, recover: 1, mul: 1, reach: 2.9, arc: 80 })].map((a) => Object.defineProperty(a, 'unseen', { get: () => (mind?.stage ?? 0) > 0, enumerable: true })),
+    mind: (f: Foe, b: Grip) => { const m: Rain = new Rain(f, b, { lamps, stage: (n) => { reached.set(game, n); }, listened: () => { if (!told) { told = true; game.cue('she-hears-him-listen'); } } }); mind = m; return m; } } as unknown as OwnKind;
+  const h = hero.pos, foe = fight.spawn('cleaver_boy', fight.fighter.level, { x: 1, y: 0, z: h.z - 6 }, { own: kind, facing: 0, committed: true }); foe.falls = 'his'; foe.wake();
+  // (who has got as far as the second stage once does not begin at the first again)
+  const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
+  moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
+  const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let shown: boolean | null = null;
+  const shows = (on: boolean): void => { if (on === shown) return; shown = on; const g = body.body.group; if (mirror) { if (on) g.traverse((o) => { o.layers.set(0); o.castShadow = true; }); else mirror.onlyHere(g); g.visible = true; } else g.visible = on; };
+  game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); } });
+  const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
+    tick(dt) {
+      ears.tick(); if (fight.fighter.down) return 'lost';
+      if (!mind?.beaten) { // (never without her: she can lose her way, but not leave)
+        if (foe.pos.y < -1 || !foe.alive) { mind?.ends(); } return 'on';
+      }
+      return (over += dt) > 2.4 ? 'done' : 'on';
+    },
+    draw(dt) { draws(dt); },
+    get prompt() { return !mind || mind.beaten || mind.stage === 0 || heardOnce ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null; },
+    get count() { return mind && mind.stage === 2 && !mind.beaten ? `${mind.listens} of ${RAIN.listens}` : null; },
+    offer: { press: 'parry', text: 'Watch the rings' },
+    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = []; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); },
+  };
+  Object.assign(playing, { rain: () => mind }); return playing;
+};
