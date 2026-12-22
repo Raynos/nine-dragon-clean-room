@@ -38,27 +38,27 @@ can fall on it or take its hold away.
 |-------------------------------------|------|-------|---------|
 | Foundry south                       | 0    | 3,850 | 82%     |
 | Sparrow Town south                  | 0    | 3,368 | 95%     |
-| Sparrow Town east                   | Sparrow Town east                   | 0    | 5,175 | 99%     |
+| Sparrow Town east                   | 0    | 5,175 | 99%     |
 | Red Door block, both neighbours     | 0    | 2,625 | 86%     |
 | Coffin Row                          | 0    | 2,183 | 82%     |
 | Hum Street, switch hall             | 0    | 2,161 | 86%     |
 | The Lid, Black Streets, shut gates  | 0    | 1,952 | 88%     |
 | Red Door walls, terrace             | 0    | 1,083 | 88%     |
-| Riverside, flood doors, south edge  | Riverside, flood doors, south edge  | 0    | 899   | < 60%   |
+| Riverside, flood doors, south edge  | 0    | 899   | < 60%   |
 | Burial wall and stair, with court   | 0    | 663   | 92%     |
 | Five terraces of small homes        | 0    | 2,158 | 61%     |
 | First Station                       | 0    | 603   | < 60%   |
 | Freight yard                        | 0    | 193   | 65%     |
 | Foundry gate without the railway    | 0    | 152   | 84%     |
 | Arched bridges                      | 0    | 134   | 80%     |
-| Road on legs                        | Road on legs                        | 0    | 104   | 64%     |
+| Road on legs                        | 0    | 104   | 64%     |
 | Drowned Market                      | 0    | 96    | < 60%   |
 | Medicine yard, cable tunnel's mouth | 0    | 49    | < 60%   |
 | Bars over the river's mouth         | 0    | 49    | 96%     |
 | Chimneys and temples                | 0    | 38    | 64%     |
 | Pump pit, Auntie Kiu's block        | 0    | 30    | 73%     |
-| First stair in the rock             | First stair in the rock             | not  | run yet |        |
-| Plank homes                         | Plank homes                         | 0    | 694   | 67%     |
+| First stair in the rock             | not  | run yet |        |
+| Plank homes                         | 0    | 694   | 67%     |
 | Thin towers and their small bridges | 35   | 1,019 | falls   |
 | Temple Street, court, Kitchen Line  | 220  | 3,773 | falls   |
 | Foundry west with the old railway   | 227  | 8,130 | falls   |
@@ -228,19 +228,19 @@ district is finished: none has its forty rooms, its boss place or its full mess.
 | Riverside      | shape     | denser quays; first stalls are in       |
 | The Foundry    | shape     | light; eleven pumps, pump pit, drains   |
 | First Station  | shape     | tables, grain store, switchboard, three |
-|                |           | streets, front door behind the fall     |
+|           | streets, front door behind the fall     |
 | Black Streets  | shape     | first pass only; too dark to judge      |
 | Red Door       | half done | gully or lower heap, old stair, steel   |
-|                |           | wall with its slit, inside of theatre   |
+|           | wall with its slit, inside of theatre   |
 | Hum Street     | half done | many gaps became plank homes; pit       |
-|                |           | bridge, cable tunnel to the cliff       |
+|           | bridge, cable tunnel to the cliff       |
 | Kitchen Line   | half done | street life on the podium               |
 | Sparrow Town   | half done | three loose bridges, cages, nets        |
 | Night Market   | half done | stalls and people only, on three floors |
 | Drowned Market | half done | stalls and gallery only; waits for      |
-|                |           | proof that the Drum holds the New Tower |
+|           | proof that the Drum holds the New Tower |
 | The Well       | not begun | only the skeleton's tower is there;     |
-|                |           | covered stair, wash-house, flooded hall |
+|           | covered stair, wash-house, flooded hall |
 
 Not begun anywhere: second ways round, flood floors, tunnel shops, going dark
 one district at a time, the daylight check.
