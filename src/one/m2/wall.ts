@@ -16,6 +16,7 @@ import { Standing } from '../standing';
 import { ClimbWords } from './climb-words';
 import { once } from './talks';
 import { TOWER } from './valley';
+import { beam } from './wall-look';
 
 /** where each piece begins again, and how high he has to stand for the next (m) */
 const FROM = { carried: 'foot', burnt: 'first', fair: 'second', alone: 'ledge' } as const, UP = { carried: 19.5, burnt: 30.5 } as const;
@@ -25,14 +26,14 @@ const PACE = { up: 2.5, side: 2.2 };
 
 class Climb implements Extra {
   /** she waves at somebody across the gap: for so long already (s), or not */ waves = -1; /** the guards' torches are drawn: not while one looks at the city */ torch = true; pair!: Pair; readonly yun: Hero = bodyOf('yun'); private reach = 0; private state: HeroState | null = null; private readonly rider: Hero;
-  private readonly cones: { c: THREE.Mesh; s: THREE.Mesh }[] = []; private readonly sheets: { l: Line; all: THREE.Mesh[] }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
+  private readonly beams: ReturnType<typeof beam>[] = []; private readonly sheets: { l: Line; all: THREE.Mesh[] }[] = []; private readonly guards: Standing[] = []; private readonly group = new THREE.Group();
   constructor(private readonly game: Game) {
     const { him } = game, { group } = this; this.words = new ClimbWords(game); game.scene.add(this.yun.group, group); this.begins();
     // (the page draws him; so what the seat says about him is kept, and handed to it)
     this.rider = { rig: him.rig, carried: him.carried.bind(him), update: (_dt: number, st: HeroState) => { this.state = st; } } as unknown as Hero;
-    const { torches } = this.pair, beam = new THREE.MeshBasicNodeMaterial({ color: 0xffc27a, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), spot = new THREE.MeshBasicNodeMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending });
+    const { torches } = this.pair;
     for (const t of torches.torches) {
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(Math.tan(t.half), 0.004, 1, 20, 1, true).translate(0, 0.5, 0).rotateX(Math.PI / 2), beam), s = new THREE.Mesh(new THREE.CircleGeometry(1, 28), spot); group.add(c, s); this.cones.push({ c, s });
+      const b = beam(t.half); group.add(b.group); this.beams.push(b);
       this.guards.push(new Standing(group, GANG.cleaver_boy[0], { x: t.from.x, y: t.from.y - 1.6, z: t.from.z, facing: Math.PI }));
     }
     const cloth = new THREE.MeshStandardNodeMaterial({ color: 0xd8dde0, roughness: 0.9, side: THREE.DoubleSide }), rope = new THREE.MeshStandardNodeMaterial({ color: 0x3a342c });
@@ -53,8 +54,8 @@ class Climb implements Extra {
   apart(): void { const { hero, marks } = this.game; this.begins(); hero.empty(); hero.trade = TAO; hero.limp = 1; this.pair.yun = { at: { ...marks.ledge.at, x: marks.ledge.at.x + 1.3 }, facing: Math.PI + 0.6 }; }
   draw(dt: number): void {
     const { torches: T, yun } = this.pair, { hero } = this.game;
-    for (const { c, s } of this.cones) c.visible = s.visible = this.torch;
-    T.torches.forEach((t, i) => { const a = T.aim[i], { c, s } = this.cones[i], d = Math.hypot(a.x - t.from.x, a.y - t.from.y, a.z - t.from.z); c.position.set(t.from.x, t.from.y, t.from.z); c.lookAt(a.x, a.y, a.z); c.scale.setScalar(d); s.position.set(a.x, a.y, a.z + 0.08); s.scale.setScalar(Math.tan(t.half) * d); const g = this.guards[i]; g.facing = Math.atan2(a.x - t.from.x, a.z - t.from.z); if (Math.abs(g.pos.y - hero.pos.y) < 16) g.draw(dt); });
+    for (const b of this.beams) b.group.visible = this.torch;
+    T.torches.forEach((t, i) => { const a = T.aim[i]; this.beams[i].draw(t.from, a); const g = this.guards[i]; g.facing = Math.atan2(a.x - t.from.x, a.z - t.from.z); if (Math.abs(g.pos.y - hero.pos.y) < 16) g.draw(dt); });
     for (const { l, all } of this.sheets) { const left = T.down.get(l.id), open = left === undefined ? 0.28 : left > 0 ? 1 : 0; all.forEach((m, j) => { const to = l.drop * open; m.scale.y += (to - m.scale.y) * (1 - Math.exp(-(6 + j) * dt)); m.visible = m.scale.y > 0.05; m.position.y = l.a.y - m.scale.y / 2; m.rotation.x = 0.05 * Math.sin(T.t * 1.7 + j); }); }
     if (yun) { lendHat(this.game.him, null); setDown(this.yun, yun.at, yun.facing); const p = hero.pos; this.yun.update(dt, { pos: yun.at, facing: yun.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', load: null, action: this.waves >= 0 && this.waves < 1.6 ? { name: 'beckon', t: this.waves } : null, lookAt: this.waves > -1 ? { x: TOWER.x, y: 40, z: TOWER.z } : { x: p.x, y: p.y + 1.5, z: p.z } } as HeroState); }
   }
