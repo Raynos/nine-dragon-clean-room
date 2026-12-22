@@ -75,9 +75,10 @@ export const climbs = (id: keyof typeof FROM): Beat => ({ game, fresh }) => {
   const climb = climbOf(game), { hero } = game; if (fresh) { game.put(climb.from(id)); if (id === 'alone' || climb.parted) climb.apart(); else climb.begins(); }
   let far = false, hangs = 0;
   return {
-    hands: 'walk', get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
+    // (a deadly fall: from the highest ledge again, with Yun and her load, and not where he lies)
+    hands: 'walk', fallLoses: true, get offer() { return climb.pair.offer ? { press: 'attack' as const, text: 'Cut the washing line' } : null; },
     // (the first holds end where the next are to the right of them: whoever only pushes up hangs there)
-    get prompt() { return hangs > 1.5 ? { press: 'walk' as 'jump', text: 'Climb right' } : null; }, body: (dt) => climb.carried(dt),
+    get prompt() { return hangs > 1.5 ? { press: 'walk' as const, text: 'Climb right' } : null; }, body: (dt) => climb.carried(dt),
     tick(dt) {
       const { pair } = climb; pair.tick(game.hand, game.cam); if (pair.yun) climb.parted = true; if (pair.ended === 'failed') return 'lost';
       climb.stands(); hangs = !pair.yun && hero.st === 'climb' && hero.hold?.id === 'b' && hero.pos.y > hero.hold.y1 - 2.2 ? hangs + dt : 0;
