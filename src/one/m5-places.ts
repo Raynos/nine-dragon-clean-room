@@ -97,7 +97,7 @@ export const GATE = { x: 0, y: 1.5, z: -12.2, hx: 1.3, hy: 1.5, hz: 0.12 } as co
 export const STRIP = V(0, 1.1, -52.6), TUNNEL = V(4.4, 0, -51.2), END = -53;
 /** a light of ours for the bodies and the walls, made with its place: nothing waits for a shader when a beat turns it up */
 const ours = (name: string, light: THREE.Light): THREE.Light => { light.name = name; light.castShadow = false; return light; };
-export const ROW_LIGHT = 'the live row', TOWER_LIGHT = 'the lit tower';
+export const ROW_LIGHT = 'the live row', TOWER_LIGHT = 'the lit tower', /** soft, on the face of whoever has the word in the switch hall (round, m5-beats.ts); off between the talks */ FACE_LIGHT = 'on the face';
 /** soft noise, 64 x 64, that goes on over its edges: what tears the steam */
 function clouds(): THREE.Texture {
   const n = 64, d = new Uint8Array(n * n * 4), r = dice(57), at = [4, 8, 16].map((g) => ({ g, v: Array.from({ length: g * g * 2 }, () => r()) }));
@@ -169,7 +169,7 @@ export const switchHall: BuildPlace = async () => {
   const leaks: Steam[] = [[1, -19.3], [-1, -27.4], [1, -35.5], [-1, -43.6], [1, -50]].map(([side, z]) => ({ at: [side * (hx - 0.1), 0.15, z], high: 2.6, wide: 0.5, thick: 0.4 })); for (const x of [-3.4, 3.6]) leaks.push({ at: [x, -4, -3], high: 5, wide: 1.1, thick: 0.3 });
   const light = uniform(1), steam = steamMesh(leaks, shape.lamps, clouds(), undefined, () => light); STEAM.time = steam.time; STEAM.light = light;
   return parts(s, {
-    things: [...hung, ...(await stand(s, IN_THE_HALL)), steam.mesh, ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
+    things: [...hung, ...(await stand(s, IN_THE_HALL)), steam.mesh, ours(FACE_LIGHT, new THREE.PointLight(0xf0f0f6, 0, 3.2, 1.5)), ours(ROW_LIGHT, new THREE.PointLight(0x9fd2ff, 0, 15, 1.4))], marks: { start: mark(0, 0, 27.5), bridge: mark(0, 0, 8.6), inside: mark(0, 0, -16.6), wu: mark(0.5, 0, -19.4, 0), row: mark(0, 0, -20), end: mark(0, 0, HALL.rows[4] + 1.4), strip: mark(-0.9, 0, -50.6), sits: mark(0.55, 0, -50.9, -1.9), tunnel: mark(TUNNEL.x - 0.6, 0, TUNNEL.z, PI / 2) },
     /* a battery lamp over the way out: it comes on by itself when all the others are gone (look/light/one.ts) */ bulb: [hx - 0.12, 2.62, TUNNEL.z], box: { min: V(-6, -0.5, -53), max: V(6, 5.2, 11) },
   });
 };

@@ -17,7 +17,7 @@ import { says } from './cabin';
 import { FEI, FONG, GLUE, KANG, PENG, PUBLIC, WU_ROLE, YUN } from './m5-folk';
 import { drawnFirst, fighterOf, wuHead } from './m5-hall';
 import { nineOf } from './m5-nine';
-import { DOOR, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
+import { DOOR, FACE_LIGHT, GATE, LEDGE, LOCK, POST, ROOF, TERRACE, TUNNEL } from './m5-places';
 import { signs } from './m5-signs';
 import type { Standing } from './standing';
 
@@ -27,18 +27,22 @@ export const turns = (game: Game, to: Vec, dt: number, rate = 5): void => { cons
 
 /** A talk with some of them round him: whoever has the word is in the picture. `cuts`: other pictures, by the id of the line */
 export function round(game: Game, id: string, who: Readonly<Record<string, Standing>>, o: { faces?: string; cuts?: Readonly<Record<string, () => Lens>>; tick?(dt: number, line: string | null): void; over?(): void; side?: number; /** he stands there with his hands empty, and looks at whoever has the word */ calm?: boolean } = {}): Playing {
-  const talk = game.talk(id), quest = `m5/${id}`, first = Object.keys(who)[0], him = () => game.hero.pos; let last = o.faces ?? first, cut: string | null = null;
+  const talk = game.talk(id), quest = `m5/${id}`, first = Object.keys(who)[0], him = () => game.hero.pos; let last = o.faces ?? first, cut: string | null = null; const soft = game.scene.getObjectByName(FACE_LIGHT) as THREE.PointLight | undefined;
   for (const [name, s] of Object.entries(who)) { s.speaks = () => says(quest, game.line) === name; s.looks = () => { const w = says(quest, game.line) ?? last; return w === name || !who[w] ? him() : who[w].pos; }; }
   return {
     ...(o.calm && { body: () => { const p = him(), at = (who[last] ?? who[first]).pos, sits = (who[last] ?? who[first]).st.mode === 'sit'; return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing: game.hero.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const, armed: false, action: null, clip: null, blow: null, lookAt: { x: at.x, y: at.y + (sits ? 0.9 : 1.5), z: at.z } }; } }),
-    hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), stop() { for (const s of Object.values(who)) s.speaks = null; talk.stop(); o.over?.(); },
+    hands: 'none', skip: () => talk.skip?.(), draw: (dt, k) => talk.draw?.(dt, k), stop() { if (soft) soft.intensity = 0; for (const s of Object.values(who)) s.speaks = null; talk.stop(); o.over?.(); },
     tick(dt) { const w = says(quest, game.line); if (w && who[w]) last = w; if (game.line) cut = game.line; turns(game, (who[last] ?? who[first]).pos, dt); o.tick?.(dt, game.line); return talk.tick(dt); },
     lens() {
-      const other = cut && o.cuts?.[cut]; if (other) return other(); const his = says(quest, game.line) === 'tao', p = him(), them = (who[last] ?? who[first]), a = his ? p : them.pos, b = his ? them.pos : p, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, sits = !his && them.st.mode === 'sit', high = (his ? 1.52 : them.body.body.rig.m.H * 0.88) - (sits ? 0.62 : 0), far = Math.min(1.75, d * 0.8), side = (o.side ?? 1) * 0.5;
+      const other = cut && o.cuts?.[cut]; if (other) { if (soft) soft.intensity = 0; return other(); } const his = says(quest, game.line) === 'tao', p = him(), them = (who[last] ?? who[first]), a = his ? p : them.pos, b = his ? them.pos : p, d = Math.max(0.8, flat(a, b)), x = (b.x - a.x) / d, z = (b.z - a.z) / d, sits = !his && them.st.mode === 'sit', high = (his ? 1.52 : them.body.body.rig.m.H * 0.88) - (sits ? 0.62 : 0), far = Math.min(1.75, d * 0.8), side = (o.side ?? 1) * 0.5;
+      // (from the other side than the lens and a little above, so that the face has a light and a dark half)
+      if (soft) { soft.position.set(a.x + x * 0.95 - z * side * 1.3, a.y + high + 0.32, a.z + z * 0.95 + x * side * 1.3); soft.intensity = FACE.power; }
       return shot({ x: a.x + x * far + z * side, y: a.y + high + 0.05, z: a.z + z * far - x * side }, { x: a.x, y: a.y + high - 0.17, z: a.z }, 38);
     },
   };
 }
+/** how strong the soft light on a face is */
+export const FACE = { power: 2.7 };
 const waiting = new WeakSet<Standing>();
 const put = (game: Game, name: string, role: ConstructorParameters<typeof Standing>[1], mark: string): Standing => {
   const m = game.marks[mark], cast = Cast.in(game), s = cast.put(name, role, { ...m.at, facing: m.facing }); if (role === WU_ROLE) void wuHead(s.body); waiting.delete(s); s.hide(false); return s;
