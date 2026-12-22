@@ -70,6 +70,12 @@ async function street(at) {
   console.log(`  The last step that holds 60, times the pixels of 1920 x 1200 (steps: ${STEPS.join(', ')}). Whole street: ${whole.best}, and ${again.best} at the end${whole.best === again.best ? '' : ': NOT the same, so do not compare the parts'}`);
   for (const r of done.slice(1).sort((a, b) => b.best - a.best)) console.log(`    ${r.name.padEnd(18)} ${r.best}${r.best === STEPS.at(-1) ? ' or more' : ''}`);
   await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=gorge`, "document.body.dataset.ready === 'yes'", async ({ ask, slow }) => {
+    // (a check of the look helper's own reading: at the last step that holds 60 it should come near 16.7 ms, if it waits for the chip)
+    for (const times of new Set([1, whole.best || 1])) {
+      const got = await ask(`(async () => { const s = window.__stand, w = 2 * Math.round(960 * Math.sqrt(${times})), h = 2 * Math.round(600 * Math.sqrt(${times})); s.renderer.setSize(w, h, false); await new Promise((r) => setTimeout(r, 500)); return s.alone(40); })()`);
+      say(`one picture drawn alone, ${times} times the pixels: ${got.ms.toFixed(1)} ms (${got.low.toFixed(1)} to ${got.high.toFixed(1)})`);
+    }
+    await ask('void window.__stand.renderer.setSize(1920, 1200, false)');
     for (const rate of SPEEDS) { await slow(rate); const f = await ask('window.__stand.frame(90)'); say(`processor, ${rate === 1 ? 'full' : 'half'} speed: middle ${f.processor.toFixed(1)} ms, 1 in 20 ${f.worst.toFixed(1)}. ${Math.round(f.draws)} draws, ${(f.triangles / 1e6).toFixed(2)} million triangles, all passes`); }
   });
 }

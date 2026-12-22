@@ -10,8 +10,8 @@
 // draws into.
 import { wait, withPage } from './chrome.mjs';
 
-/** times the pixels of 1920 x 1200 */
-export const STEPS = [1, 1.2, 1.4, 1.6, 2, 2.5, 3, 4];
+/** times the pixels of 1920 x 1200. It begins at 1, and goes down when that does not hold */
+export const STEPS = [.25, .4, .55, .7, .85, 1, 1.2, 1.4, 1.6, 2, 2.5, 3, 4];
 export const LIMIT = 17;
 
 /** In the page: notes how big every pass is, and whether a picture was drawn since the last look. */
@@ -42,7 +42,7 @@ function watch() {
 export const holds = (r) => r.rate >= 59.5 && r.worst <= LIMIT;
 
 /** Goes up from step `from`. Gives the last step that held (0: not even the first) and every reading. */
-export async function climb(at, without, say, { from = 0, secs = 3 } = {}) {
+export async function climb(at, without, say, { from = STEPS.indexOf(1), secs = 3 } = {}) {
   const name = without ? `without ${without}` : 'whole street', readings = []; let best = null;
   await withPage(`${at}/look/?still&ratio=1&size=1920x1200&place=gorge${without ? `&without=${without}` : ''}`, "document.body.dataset.ready === 'yes'", async ({ ask }) => {
     await ask(`(${watch})()`);
@@ -52,7 +52,7 @@ export async function climb(at, without, say, { from = 0, secs = 3 } = {}) {
       for (let again = 0; ; again++) {
         const r = await ask(`window.__room.step(${STEPS[k]}, ${secs})`); readings.push(r);
         const wrong = r.canvas !== r.size ? `the canvas is ${r.canvas}` : r.full < 1 ? 'no pass has this size' : '';
-        say(`${name.padEnd(17)} ${r.times.toFixed(1)} times, ${r.size.padEnd(9)}: ${r.rate.toFixed(1)} a second, worst gap ${r.worst.toFixed(1)} ms, ${r.late} late. ${wrong ? `NOT DRAWN AT THAT SIZE: ${wrong}` : `${r.full.toFixed(0)} passes at that size`}${holds(r) ? '' : '  -- does not hold'}`);
+        say(`${name.padEnd(17)} ${r.times.toFixed(2)} times, ${r.size.padEnd(9)}: ${r.rate.toFixed(1)} a second, worst gap ${r.worst.toFixed(1)} ms, ${r.late} late. ${wrong ? `NOT DRAWN AT THAT SIZE: ${wrong}` : `${r.full.toFixed(0)} passes at that size`}${holds(r) ? '' : '  -- does not hold'}`);
         if (wrong) throw new Error(`${name}: ${wrong}`);
         // (one or two late pictures may be another program's doing: once more)
         if (holds(r) || again || r.late > 2) return holds(r);
