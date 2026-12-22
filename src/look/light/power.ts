@@ -21,6 +21,12 @@ const GO = 0.45;
 /** One street's power, `t` seconds after its switch was thrown: it dips, catches, and is gone. */
 export function dying(t: number): number { if (t <= 0) return 1; if (t >= GO) return 0; const k = t / GO; return k < 0.18 ? 1 - k / 0.18 * 0.85 : k < 0.3 ? 0.15 : k < 0.45 ? 0.7 : k < 0.6 ? 0.1 : k < 0.72 ? 0.4 : 0.4 * (1 - (k - 0.72) / 0.28); }
 
+/**
+ * How firmly the camera's eye is held (dark.ts `hold`): wholly while streets go out or come back, and for as long as he stands in
+ * a street without power, or the eye would open and give the light back. In a lit street it is let go in four seconds.
+ */
+export function held(was: number, busy: boolean, here: number, dt: number): number { return busy ? 1 : here < 0.5 ? was : Math.max(0, was - dt / 4); }
+
 export class Power {
   /** by circuit */
   readonly now: Float32Array;
@@ -46,6 +52,8 @@ export class Power {
   }
   /** the mean of a district, 0 to 1 */
   of(id: string): number { const d = this.districts.find((q) => q.id === id)!; return d.streets.reduce((n, s) => n + this.now[s.circuit], 0) / d.streets.length; }
+  /** how much power there is at a place, 0 to 1 */
+  here(p: { x: number; y: number; z: number }): number { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); return this.data[(at(p.z) * SIDE + at(p.y)) * SIDE + at(p.x)] / 255; }
   get busy(): boolean { return this.jobs.length > 0; }
   tick(dt: number): void {
     this.time += dt;

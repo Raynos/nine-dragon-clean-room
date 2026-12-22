@@ -67,3 +67,17 @@ export async function hazeCost(renderer: Any, fill: Any, kinds: Record<string, A
   if (!(twice > whole * 1.2 && whole > half)) throw new Error(`the steps do not show in the cost, so it was not measured: ${JSON.stringify(out)}`);
   return out;
 }
+
+/**
+ * A district's switch, thrown while the page runs as it always does: ms from one picture to the next and ms of this thread for
+ * each, from the moment it is thrown until the grids have been made again, and how bright the picture is before, after six
+ * seconds and at the end.
+ */
+export async function cut(w: { canvas: HTMLCanvasElement; own: number[]; again(): void; turn(): void; seconds: number }): Promise<{ frames: number; gap: number[]; own: number[]; light: number[] }> {
+  const small = document.createElement('canvas'); small.width = 96; small.height = 54; const ink = small.getContext('2d', { willReadFrequently: true })!;
+  const bright = (): number => { w.again(); ink.drawImage(w.canvas, 0, 0, 96, 54); const d = ink.getImageData(0, 0, 96, 54).data; let sum = 0; for (let i = 0; i < d.length; i += 4) sum += d[i] * 0.3 + d[i + 1] * 0.55 + d[i + 2] * 0.15; return Math.round((sum / (d.length / 4)) * 10) / 10; };
+  const run = (seconds: number): Promise<number[]> => new Promise((done) => { const all: number[] = [], from = performance.now(); let last = 0; const next = (now: number): void => { if (last) all.push(now - last); last = now; if (performance.now() - from < seconds * 1000) requestAnimationFrame(next); else done(all); }; requestAnimationFrame(next); });
+  const light = [bright()]; await run(0.5); w.own.length = 0; w.turn(); const a = await run(w.seconds), one = [...w.own]; light.push(bright()); await run(0.3); w.own.length = 0; const b = await run(5); light.push(bright());
+  const three = (l: number[]): number[] => { const s = [...l].sort((x, y) => x - y); return [0.5, 0.95, 1].map((q) => Math.round(s[Math.min(s.length - 1, Math.floor(s.length * q))] * 10) / 10); };
+  return { frames: a.length + b.length, gap: three([...a, ...b]), own: three([...one, ...w.own]), light };
+}

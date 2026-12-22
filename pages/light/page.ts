@@ -12,7 +12,7 @@ import { steamMesh } from '../../src/look/parts/steam';
 import { GORGE_BOXES, GORGE_STEAM } from '../../src/look/stand/gorge';
 import { rtt } from 'three/tsl';
 import { vec3, vec4 } from '../../src/look/tsl';
-import { hazeCost, shimmer, walk } from './check';
+import { cut, hazeCost, shimmer, walk } from './check';
 
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ask = new URLSearchParams(location.search), without = new Set((ask.get('without') ?? '').split(',')), has = (what: string): boolean => !without.has(what);
@@ -36,7 +36,7 @@ async function open(): Promise<void> {
   const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: haze?.apply });
   air.dress(dark);
   // the look rows' people and steam, on their street
-  const deep = ask.get('place') === 'gorge', steam = deep && has('steam') ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise) : null; if (steam) { scene.add(steam.mesh); dark.clear(steam.mesh.material as THREE.Material); }
+  const deep = ask.get('place') === 'gorge', steam = deep && has('steam') ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise, (p: Any) => { const a = light.grids.air(p); return (light.sky as Any).mul(a.sky.mul(.55).add(a.zenith.mul(.25))); }, (p: Any) => power.at(p)) : null; if (steam) { scene.add(steam.mesh); dark.clear(steam.mesh.material as THREE.Material); }
   const people = deep && has('people') ? await gorgePeople(scene, camera, { boxes: GORGE_BOXES }) : null; for (const m of people?.clear ?? []) dark.clear(m); let seconds = 0;
 
   const size = (): void => { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -57,6 +57,8 @@ async function open(): Promise<void> {
     for (let i = 0; i < n; i++) { const t = performance.now(); for (let k = 0; k < 10; k++) { haze?.follow(camera, .016); light.follow(camera.position, .016); again(); } await done(); all.push((performance.now() - t) / 10); } all.sort((x, y) => x - y); renderer.setAnimationLoop(loop); return [all[0], all[Math.floor(n / 10)], all[n >> 1]].map((v) => +v.toFixed(2)); };
   Object.assign(window, { THREE, __light: { renderer, scene, camera, dark, now, light, haze, hours, power, storm, rain, mirror, shape, ground, settle, ready, own, batch, air, walk: async (metres?: number) => { await ready(); renderer.setAnimationLoop(null); const z = camera.position.z, eye = camera.position.clone(); dark.tone.eye.value = 0; dark.tone.grain.value = 0;
       return walk({ canvas, stand: (m) => { camera.position.z = z - m; camera.updateMatrixWorld(true); hours.follow(camera.position); }, shine: (m) => { eye.z = z - m; light.follow(eye, 1 / 60); }, draw: again }, metres).finally(() => renderer.setAnimationLoop(loop)); },
+    /** throw the switch of this ground's first district, and count: middle, 1 in 20 and worst */
+    cut: async (on = false) => { await ready(); return cut({ canvas, own, again, turn: () => power.turn(ground.districts[0].id, on), seconds: 6.1 }); },
     /** ms of the chip for the haze alone at this page's size, as it is and in cheaper ways */
     hazeCost: async (many?: number, tries?: number) => { await ready(); if (!haze) throw new Error('no haze on this page'); renderer.setAnimationLoop(null);
       const own = (haze as Any).o, depth = dark.scenePass.getTextureNode('depth'), full = { depthBuffer: false } as never, way = (o: object): Any => { (haze as Any).o = { ...own, ...o }; try { return rtt(vec4(haze.apply(vec3(.2), depth), 1), null as never, null as never, full); } finally { (haze as Any).o = own; } };

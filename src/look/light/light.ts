@@ -21,11 +21,11 @@ export const pack = (all: readonly Source[]): Float32Array => Float32Array.from(
 class CityLightNode extends (THREE as N).AnalyticLightNode {
   static get type(): string { return 'CityLightNode'; }
   setup(builder: N): void {
-    const { grids, near, sky, ground, gain, thrown, shine, lift, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
+    const { grids, near, sky, ground, gain, thrown, round, shine, lift, wide, parts, mirrored } = (this as N).light as CityLight, { context } = builder, n: N = normalWorld, p: N = positionWorld;
     context.reflectedLight.directDiffuse.toStack(); context.reflectedLight.directSpecular.toStack();
     if (parts.grid) {
       const g = grids.read(p, n), up: N = n.y.mul(0.5).add(0.5), all: N = mix(ground, sky, up).mul(g.sky.mul((lift as N).x).add((lift as N).y));
-      context.irradiance.addAssign(g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(all));
+      context.irradiance.addAssign(g.lamps.mul(near.rest(p)).mul(gain).add(g.bounce.mul(thrown)).add(g.back.mul(round)).add(all));
       // what a wet face mirrors when no true mirror is there: the light of the air along the way it looks, soft
       const eye: N = normalize(p.sub(cameraPosition)), r: N = eye.sub(n.mul(dot(eye, n).mul(2))), one = grids.air(p.add(r.mul(2.6))), two = grids.air(p.add(r.mul(7.5)));
       const soft: N = mirrored ? float(1).sub(mirrored(p).mul(clamp(n.y, 0, 1))) : float(1);
@@ -44,7 +44,7 @@ export class CityLight extends THREE.Light {
   /** a second worker for what cannot wait two seconds behind a bake: what a new lamp sees, and where the rain lands */
   private readonly quick: Worker;
   /** the sky's light on a face turned up, and what comes from below; the grids' and the soft mirror's gain */
-  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); /** the same for light that walls throw back: more by day (hours.ts) */ readonly thrown = uniform(0.4); readonly shine = uniform(0.4);
+  readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26)); readonly ground = uniform(new THREE.Color(0.02, 0.03, 0.04)); readonly gain = uniform(0.4); /** the same for light that walls throw back, from one side and from all round: more by day (hours.ts) */ readonly thrown = uniform(0.4); readonly round = uniform(new THREE.Color(0, 0, 0)); readonly shine = uniform(0.4);
   /** the open sky's part on every face: times this, and at least so much of it, so that no wall sinks to black */
   readonly lift = uniform(new THREE.Vector2(1, 0));
   /** the sky in a wet sheen: times this, and how far below level a face may look and still mirror some (0.25: a little) */

@@ -38,6 +38,7 @@ export function laneGround(): Ground {
 
 /** the look rows' deep street, framed like the approved picture 02b */
 export function gorgeGround(): Ground {
-  const shape = new Shape(), street = new Shape(); gorge(shape, street);
-  return { shape, street, solids: GORGE_BOXES.map(solid), sources: shape.lamps.map((l) => ({ ...l, circuit: 1 })), spots: { gorge: GORGE_SPOT }, wetAt: () => 0, districts: [{ id: 'gorge', streets: [{ circuit: 1, lo: [-40, -1, -260], hi: [40, 130, 12] }] }] };
+  // eight streets one behind the other, so that a cut runs down the gorge
+  const shape = new Shape(), street = new Shape(), part = (z: number): number => Math.min(7, Math.max(0, Math.floor((6 - z) / 22))); gorge(shape, street);
+  return { shape, street, solids: GORGE_BOXES.map(solid), sources: shape.lamps.map((l) => ({ ...l, circuit: 1 + part(l.at[2]) })), spots: { gorge: GORGE_SPOT }, wetAt: () => 0, districts: [{ id: 'gorge', streets: Array.from({ length: 8 }, (_, i) => ({ circuit: 8 - i, lo: [-40, -1, i === 0 ? -260 : 6 - 22 * (8 - i)] as const, hi: [40, 130, i === 7 ? 12 : 6 - 22 * (7 - i) - 0.1] as const })) }] };
 }

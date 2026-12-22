@@ -33,15 +33,15 @@ export class HourLight {
   }
   /** TSL: the sky along a way */
   sky(d: N = positionWorldDirection): N {
-    return Fn(() => { const up: N = clamp(d.y, 0, 1), toSun: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-5.5));
+    return Fn(() => { const up: N = clamp(d.y, 0, 1), toSun: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8));
       const base: N = mix(this.zenith, this.skyline, low); return base.add(this.glow.mul(pow(toSun, 6).mul(0.55).add(pow(toSun, 90).mul(1.6))).mul(low.mul(0.8).add(0.2))).add(vec3(0.5, 0.6, 0.85).mul(this.flash)); })();
   }
   /** the hour by the clock, 0 to 24 */
   set(clock: number, weather: Weather = WEATHER.dry): void {
     this.clock = clock; const h = (this.hour = under(hourAt(clock), weather)), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
     put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); (this.way.value as THREE.Vector3).set(...sun.dir);
-    light.thrown.value = h.thrown; light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
-    if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); }
+    light.thrown.value = h.thrown; put(light.round, h.round); light.daylight(h.day); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
+    if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; }
     this.tone?.forEach((t, i) => { t.node.value = t.own * h.lens[i]; });
     if (another(light.sun, sun)) { light.sun = sun; light.again(); }
     this.at.setScalar(1e9);

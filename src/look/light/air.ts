@@ -15,7 +15,7 @@ import { Haze } from './haze';
 import { HourLight } from './hour-light';
 import { CityLight, type Source } from './light';
 import { Mirror } from './mirror';
-import { Power, type District } from './power';
+import { Power, held, type District } from './power';
 import { Rain } from './rain';
 import { Storm, WEATHER, leanOf } from './storm';
 
@@ -48,17 +48,19 @@ export class CityAir {
     this.storm.turn(WEATHER[o.weather ?? 'dry'], true); this.hours.set(o.clock ?? 20, this.storm.now);
     this.rain = has('rain') ? new Rain(scene, light.grids, (x, y, z, lean) => light.roofs(x, y, z, lean)) : null; light.roofed = (m) => this.rain?.take(m);
   }
-  /** TSL: how wet and how lit each place is, for the materials. Under a roof a third of the wet stays. */
-  weather(): { wet: N; power: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)) }; }
+  /** TSL: how wet and how lit each place is, for the materials. Under a roof a third of the wet stays. `power` is 0 by daylight and after a cut, `cut` only after a cut. */
+  weather(): { wet: N; power: N; cut: N } { const wet: N = this.wet; return { wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld) }; }
   /** TSL: the lamps' own rule (hours.ts `burning`) for what glows: windows and signs go out where the day is bright. Read in the wide grid, once a corner. */
   private burns(p: N): N { const { light } = this, day: N = max(light.grids.coarse.at('bounce', p).a, 0).mul(light.day); return vertexStage(float(1).sub(smoothstep(DAYLIGHT[0], DAYLIGHT[1], day))); }
+  private hold: ((much: number) => void) | null = null; private held = 0;
   /** After darkPicture: the hour leans its lens, and rain writes no slopes or speeds. */
-  dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void }): void { this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); }
+  dress(dark: { tone: Record<string, N>; clear(m: THREE.Material): void; hold?(much: number): void }): void { this.hold = (much) => dark.hold?.(much); this.hours.tone = ['exposure', 'saturation', 'contrast'].map((k) => ({ node: dark.tone[k], own: dark.tone[k].value as number })); this.hours.set(this.hours.clock, this.storm.now); for (const m of this.rain?.meshes ?? []) dark.clear(m.material as THREE.Material); this.rain?.dress(); }
 
   /** Once a frame, before it is drawn. */
   follow(camera: THREE.PerspectiveCamera, dt: number): void {
     const { light, haze, hours, power, storm, rain, mirror } = this, eye = camera.position;
     power.tick(dt); if (power.changed && !power.busy) { power.changed = false; light.again(); }
+    if (this.ready || this.held > 0) { const now = held(this.held, power.busy, power.here(eye), dt); if (now !== this.held) this.hold?.(this.held = now); }
     storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
     if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }

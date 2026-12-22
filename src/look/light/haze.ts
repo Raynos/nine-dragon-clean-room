@@ -35,6 +35,8 @@ export class Haze {
   readonly clear = uniform(new THREE.Vector2(16, 75));
   /** and it is thicker with height: from this many m, over this many, by this many times (wet air under a lid of cloud) */
   readonly high = uniform(new THREE.Vector3(6, 50, 1.4));
+  /** how much of the air lies before the sky itself (hours.ts) */
+  readonly over = uniform(1);
   private readonly inverse = uniform(new THREE.Matrix4()); private readonly world = uniform(new THREE.Matrix4()); private readonly eye = uniform(new THREE.Vector3()); private readonly time = uniform(0); private readonly turn = uniform(0);
   constructor(private readonly grids: Grids, private readonly o: HazeOpts = {}) {}
 
@@ -71,7 +73,7 @@ export class Haze {
     const { steps = STEPS, size = 0.25, far = 320 } = this.o, { grids } = this;
     const place = (at: N): N => getViewPosition(at, depth.sample(at).r, this.inverse as N) as N;
     const air: N = Fn(() => {
-      const view: N = place(screenUV).toVar(), way: N = normalize((this.world as N).mul(vec4(view, 0)).xyz).toVar(), long: N = min(length(view), far).toVar();
+      const view: N = place(screenUV).toVar(), way: N = normalize((this.world as N).mul(vec4(view, 0)).xyz).toVar(), all: N = length(view), long: N = min(all, far).mul(mix(1, this.over, smoothstep(far * 1.05, far * 1.2, all))).toVar();
       const start: N = fract(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))).mul(52.9829189).add(this.turn)), sum: N = vec3(0).toVar(), left: N = float(1).toVar(), was: N = float(0).toVar();
       const g = 0.55, c: N = dot(way, this.sunWay), lobe: N = float((1 - g * g) / (4 * Math.PI)).div(pow(max(float(1 + g * g).sub(c.mul(2 * g)), 1e-3), 1.5)).toVar();
       Loop(steps, ({ i }: { i: N }) => {
@@ -96,4 +98,3 @@ export class Haze {
     })();
   };
 }
-void mix;

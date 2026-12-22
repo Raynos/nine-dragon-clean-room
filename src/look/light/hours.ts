@@ -20,6 +20,10 @@ export interface Hour {
   /** how much of the light that walls and ground throw back is shown: little where only lamps shine, so that the deep stays dark; by day
    *  all of it and more, for the grids carry it on once and the sun's goes on and on between pale walls */
   thrown: number;
+  /** the same light once it has gone back and forth between pale walls: from all round, and warm. None where only lamps shine */
+  round: RGB;
+  /** how much of the haze lies before the sky itself, 0 to 1: little on a clear day, for the sky has its own colour */
+  over: number;
   /** how bright the day is to those who light the lamps: the sky's light, and far less when it rains (`burning`) */
   day: number;
   /** how the hour leans the picture step (dark.ts): times its exposure, its saturation and its contrast */
@@ -30,13 +34,13 @@ export interface Hour {
 }
 /** by the clock, 0 to 24. Night runs from the last to the first. Pictures: 16; 03b; 03, 05 and 18; 01, 02 and 17. */
 export const HOURS: readonly (Omit<Hour, 'lens' | 'day'> & { at: number; name: string })[] = [
-  { at: 4.6, name: 'late night', bearing: 95, height: 2, sun: [0, 0, 0], sky: [.05, .085, .15], ground: [.012, .012, .02], zenith: [.006, .011, .022], skyline: [.03, .045, .07], glow: [0, 0, 0], haze: 1.15, clear: [16, 75], tint: [.02, .03, .045], thrown: 0.4, air: [1, 1, 1] },
-  { at: 6.3, name: 'dawn', bearing: 100, height: 11, sun: [6.4, 4.1, 2.3], sky: [.62, .72, .92], ground: [.10, .10, .11], zenith: [.16, .22, .34], skyline: [.72, .60, .50], glow: [1.0, .62, .34], haze: 2.1, clear: [16, 75], tint: [.05, .05, .055], thrown: 0.9, air: [1, 1, 1] },
-  { at: 9.5, name: 'morning', bearing: 135, height: 42, sun: [19, 17, 14], sky: [3.2, 4.2, 6.0], ground: [.5, .5, .46], zenith: [.15, .43, 1.15], skyline: [.95, 1.12, 1.5], glow: [.6, .5, .4], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 3, air: [.33, .53, .74] },
-  { at: 12.5, name: 'noon', bearing: 200, height: 64, sun: [26, 24, 21], sky: [3.9, 5.1, 7.3], ground: [.7, .7, .64], zenith: [.16, .45, 1.2], skyline: [1.0, 1.2, 1.62], glow: [.6, .55, .45], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 3, air: [.33, .53, .74] },
-  { at: 16.2, name: 'afternoon', bearing: 245, height: 34, sun: [20, 16.5, 12], sky: [2.8, 3.6, 5.1], ground: [.5, .46, .4], zenith: [.16, .38, .95], skyline: [.92, 1.05, 1.3], glow: [.8, .55, .35], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 2.7, air: [.41, .56, .7] },
-  { at: 18.5, name: 'dusk', bearing: 268, height: 7, sun: [9.5, 4.6, 1.7], sky: [.52, .60, .92], ground: [.09, .08, .09], zenith: [.055, .085, .19], skyline: [.58, .38, .30], glow: [1.1, .48, .16], haze: 1.1, clear: [30, 120], tint: [.02, .025, .04], thrown: 0.6, air: [1, 1, 1] },
-  { at: 20, name: 'night', bearing: 275, height: 2, sun: [0, 0, 0], sky: [.085, .135, .235], ground: [.015, .015, .024], zenith: [.010, .018, .036], skyline: [.045, .055, .085], glow: [.03, .015, .01], haze: 1.1, clear: [16, 75], tint: [.02, .03, .045], thrown: 0.4, air: [1, 1, 1] },
+  { at: 4.6, name: 'late night', bearing: 95, height: 2, sun: [0, 0, 0], sky: [.05, .085, .15], ground: [.012, .012, .02], zenith: [.006, .011, .022], skyline: [.03, .045, .07], glow: [0, 0, 0], haze: 1.15, clear: [16, 75], tint: [.02, .03, .045], thrown: 0.4, round: [0, 0, 0], over: 1, air: [1, 1, 1] },
+  { at: 6.3, name: 'dawn', bearing: 100, height: 11, sun: [6.4, 4.1, 2.3], sky: [.62, .72, .92], ground: [.10, .10, .11], zenith: [.16, .22, .34], skyline: [.72, .60, .50], glow: [1.0, .62, .34], haze: 2.1, clear: [16, 75], tint: [.05, .05, .055], thrown: 0.9, round: [.4, .36, .31], over: .6, air: [1, 1, 1] },
+  { at: 9.5, name: 'morning', bearing: 135, height: 42, sun: [19, 17, 14], sky: [3.2, 4.2, 6.0], ground: [.5, .5, .46], zenith: [.75, 1.35, 2.5], skyline: [3.3, 3.4, 3.6], glow: [.6, .5, .4], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 2.6, round: [2.6, 2.32, 1.95], over: .15, air: [.16, .27, .39] },
+  { at: 12.5, name: 'noon', bearing: 200, height: 64, sun: [26, 24, 21], sky: [3.9, 5.1, 7.3], ground: [.7, .7, .64], zenith: [.85, 1.45, 2.6], skyline: [3.6, 3.7, 3.9], glow: [.6, .55, .45], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 2.6, round: [2.6, 2.32, 1.95], over: .15, air: [.16, .27, .39] },
+  { at: 16.2, name: 'afternoon', bearing: 245, height: 34, sun: [20, 16.5, 12], sky: [2.8, 3.6, 5.1], ground: [.5, .46, .4], zenith: [.6, 1.05, 2.0], skyline: [3.0, 2.9, 2.8], glow: [.8, .55, .35], haze: 9, clear: [60, 170], tint: [0, 0, 0], thrown: 2.4, round: [2.5, 2.05, 1.6], over: .2, air: [.24, .32, .4] },
+  { at: 18.5, name: 'dusk', bearing: 268, height: 7, sun: [9.5, 4.6, 1.7], sky: [.52, .60, .92], ground: [.09, .08, .09], zenith: [.055, .085, .19], skyline: [.58, .38, .30], glow: [1.1, .48, .16], haze: 1.1, clear: [30, 120], tint: [.02, .025, .04], thrown: 0.6, round: [.24, .2, .16], over: .6, air: [1, 1, 1] },
+  { at: 20, name: 'night', bearing: 275, height: 2, sun: [0, 0, 0], sky: [.085, .135, .235], ground: [.015, .015, .024], zenith: [.010, .018, .036], skyline: [.045, .055, .085], glow: [.03, .015, .01], haze: 1.1, clear: [16, 75], tint: [.02, .03, .045], thrown: 0.4, round: [0, 0, 0], over: 1, air: [1, 1, 1] },
 ];
 const mix = (a: number, b: number, k: number): number => a + (b - a) * k, grey = (c: RGB): number => c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15;
 
@@ -47,7 +51,7 @@ export function hourAt(clock: number): Hour {
   const a = HOURS[i], b = HOURS[(i + 1) % n], long = (b.at - a.at + 24) % 24, t = ((h - a.at + 24) % 24) / long, k = t * t * (3 - 2 * t), c = (x: RGB, y: RGB): RGB => [mix(x[0], y[0], k), mix(x[1], y[1], k), mix(x[2], y[2], k)];
   // (the sun does not cross under the city at night: it stands still, unlit, and moves over while nobody can see it)
   const turn = i === n - 1 ? (t < 0.5 ? a.bearing : b.bearing) : mix(a.bearing, b.bearing, t);
-  return { bearing: turn, height: mix(a.height, b.height, t), sun: c(a.sun, b.sun), sky: c(a.sky, b.sky), ground: c(a.ground, b.ground), zenith: c(a.zenith, b.zenith), skyline: c(a.skyline, b.skyline), glow: c(a.glow, b.glow), haze: mix(a.haze, b.haze, k), clear: [mix(a.clear[0], b.clear[0], k), mix(a.clear[1], b.clear[1], k)], tint: c(a.tint, b.tint), thrown: mix(a.thrown, b.thrown, k), day: grey(c(a.sky, b.sky)), lens: [1, 1, 1], air: c(a.air, b.air) };
+  return { bearing: turn, height: mix(a.height, b.height, t), sun: c(a.sun, b.sun), sky: c(a.sky, b.sky), ground: c(a.ground, b.ground), zenith: c(a.zenith, b.zenith), skyline: c(a.skyline, b.skyline), glow: c(a.glow, b.glow), haze: mix(a.haze, b.haze, k), clear: [mix(a.clear[0], b.clear[0], k), mix(a.clear[1], b.clear[1], k)], tint: c(a.tint, b.tint), thrown: mix(a.thrown, b.thrown, k), round: c(a.round, b.round), over: mix(a.over, b.over, k), day: grey(c(a.sky, b.sky)), lens: [1, 1, 1], air: c(a.air, b.air) };
 }
 /** Does a lamp burn, 0 to 1, where so much of the sky is open on so bright a day? Out in the daylight of an upper street, lit in the deep at the same hour. */
 export const DAYLIGHT = [0.5, 1.0] as const;

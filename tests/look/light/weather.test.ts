@@ -1,6 +1,6 @@
 // The switch of a district (row L7), the hours (L8) and the storm (L9): the sums behind them, without a picture.
 import { describe, expect, it } from 'vitest';
-import { FALL, Power, type District } from '../../../src/look/light/power';
+import { FALL, Power, held, type District } from '../../../src/look/light/power';
 import { HOURS, hourAt, toSun } from '../../../src/look/light/hours';
 import { Storm, WEATHER, leanOf, stroke, under } from '../../../src/look/light/storm';
 
@@ -8,6 +8,13 @@ const streets = (from: number, n: number): District['streets'] => Array.from({ l
 const run = (p: Power, seconds: number): void => { for (let t = 0; t < seconds; t += 1 / 60) p.tick(1 / 60); };
 
 describe('power', () => {
+  it('holds the eye from the switch until he stands in a lit street again', () => {
+    const p = new Power(null, [{ id: 'a', streets: [{ circuit: 1, lo: [-10, 0, -10], hi: [10, 10, 10] }] }]), me = { x: 0, y: 2, z: 0 }; let h = 0;
+    const run = (seconds: number, all: number[] = []): number[] => { for (let i = 0; i < seconds * 60; i++) { p.tick(1 / 60); h = held(h, p.busy, p.here(me), 1 / 60); all.push(h); } return all; };
+    run(1); expect(h).toBe(0); expect(p.here(me)).toBe(1);
+    p.turn('a', false); expect(Math.min(...run(60).slice(1))).toBe(1); expect(p.here(me)).toBe(0);
+    p.turn('a', true); run(3); expect(h).toBeGreaterThan(0.2); run(5); expect(h).toBe(0);
+  });
   it('puts out every street of one district within six seconds, one after another, and no other', () => {
     const p = new Power(null, [{ id: 'a', streets: streets(1, 9) }, { id: 'b', streets: streets(20, 4) }]);
     p.turn('a', false); run(p, FALL / 2); const half = p.of('a'); expect(half).toBeGreaterThan(0.2); expect(half).toBeLessThan(0.8);

@@ -98,7 +98,7 @@ export class Grid {
   }
 }
 
-export interface Read { /** light falling on the face from lamps, walls and all */ lamps: N; bounce: N; /** the sky's share, the sun's share, and how open the zenith is */ sky: N; sun: N; zenith: N; way: N }
+export interface Read { /** light falling on the face from lamps, walls and all */ lamps: N; bounce: N; /** the bounce again, summed over the half of the air the face looks into: `way` is the mean way it comes from, and 1 + 2 cos is that sum when light changes evenly from side to side (within a tenth of the true sum on floors and walls of a sunny street) */ back: N; /** the sky's share, the sun's share, and how open the zenith is */ sky: N; sun: N; zenith: N; way: N }
 
 export class Grids {
   readonly fine: Grid; readonly coarse: Grid;
@@ -122,7 +122,7 @@ export class Grids {
   read(p: N, n: N): Read {
     const { a, b, c } = this.both(p, n), way: N = c.mul(2).sub(2 * 0.5).toVar(), len: N = clamp(length(way), 1e-3, 1);
     const facing: N = max(dot(n, way.div(len)).mul(0.75).add(0.25), 0), shape: N = mix(float(0.55), facing.mul(1.3).add(0.06), len);
-    return { lamps: a.mul(shape), bounce: b.mul(mix(float(1), shape, 0.7)), sky: b.share, sun: a.share, zenith: c.share, way };
+    return { lamps: a.mul(shape), bounce: b.mul(mix(float(1), shape, 0.7)), back: b.mul(max(dot(n, way).mul(2).add(1), 0)), sky: b.share, sun: a.share, zenith: c.share, way };
   }
   /** TSL: light in the open air at a place, from all sides (for haze, steam and rain) */
   air(p: N): { light: N; sky: N; sun: N; zenith: N } { const { a, b, c } = this.both(p); return { light: a.add(b), sky: b.share, sun: a.share, zenith: c.share }; }
