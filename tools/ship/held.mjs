@@ -32,9 +32,11 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
   let head = byPid.get(me);
   while (head && !CLAUDE.test(head.what)) head = byPid.get(head.up);
   const family = new Set(head ? tree(head).keys() : []), found = new Map(), loose = new Map();
-  const direct = new Map(), goes = new Set(), byShell = (one) => { const up = byPid.get(one.up); return !!up && (/\/shell-snapshots\//.test(up.what) || CLAUDE.test(up.what)); };
+  const direct = new Map(), goes = new Map(), byShell = (one) => { const up = byPid.get(one.up); return !!up && (/\/shell-snapshots\//.test(up.what) || CLAUDE.test(up.what)); };
   const kept = (one) => keep.includes(own.get(one.pid)) || keep.some((word) => one.what.includes(word));
   const sessions = new Set([...own.keys()].flatMap((pid) => (byPid.has(pid) ? [...tree(byPid.get(pid)).keys()] : [])));
+  // Whatever cannot stand still would give up on its browser if that did: both go on, and all that the browser starts.
+  for (const one of all) if (byShell(byPid.get(one.up) ?? {}) && !own.has(one.pid) && thrownAway(one.what, temp)) for (const pid of tree(one).keys()) goes.set(pid, byPid.get(one.up));
   for (const one of all) {
     if (one.uid !== uid || leave.has(one.pid)) continue;
     const session = own.get(one.pid), near = family.has(one.pid), away = !session && !sessions.has(one.pid) && thrownAway(one.what, temp);
@@ -49,8 +51,7 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
     // A script that started its own browser stands still with it, or it would give up waiting for it.
     const up = byPid.get(one.up), driver = away && up && SCRIPT.test(up.what) && !leave.has(up.pid) ? [up] : [];
     if ([one, ...driver].some(kept)) continue;
-    // (a script that cannot stand still would give up on a browser that does: both go on)
-    if (driver.some(byShell)) { for (const pid of tree(one).keys()) goes.add(pid); direct.set(up.pid, { ...up, cpu: [...tree(up).values()].reduce((sum, part) => sum + part.cpu, 0) }); continue; }
+    if (goes.has(one.pid)) { const by = goes.get(one.pid); if (!kept(by)) direct.set(by.pid, { ...by, cpu: [...tree(by).values()].reduce((sum, part) => sum + part.cpu, 0) }); continue; }
     // The browser of a session stands still, and the small program that talks to it goes on.
     for (const part of [...driver, ...(session ? (under.get(one.pid) ?? []).flatMap((top) => [...tree(top).values()]) : tree(one).values())]) {
       if (leave.has(part.pid) || NEVER.test(part.what)) continue;
@@ -58,6 +59,6 @@ export function held(all, { me, uid, own = new Map(), home, temp, keep = [], onl
     }
   }
   // (such a browser's parts are found on their own as well, and half a browser standing still is worse than either)
-  for (const pid of goes) found.delete(pid);
+  for (const pid of goes.keys()) found.delete(pid);
   return { hold: [...found.values()], loose: [...loose.values()], direct: [...direct.values()] };
 }

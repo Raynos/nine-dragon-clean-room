@@ -17,8 +17,8 @@ test("a browser that a helper's script started is held, with its script, whereve
   const bench = `--user-data-dir=${TEMP}/nd-bench-1`;
   expect(pick(machine(row(30, 10, `${SHELL}shot.mjs`), row(31, 30, 'node all.mjs'), row(34, 31, 'node shot.mjs'), row(32, 34, `${CHROME} --headless=new ${bench} about:blank`), row(33, 32, `${CHROME} Helper --type=gpu-process ${bench}`))).hold).toEqual([32, 33, 34]);
   // (a helper's scratch folder has the name "claude" in it)
-  expect(pick(machine(row(39, 10, 'open.sh'), row(40, 39, `${CHROME} --user-data-dir=/tmp/claude-501/s/shots`))).hold).toEqual([40]);
-  expect(pick(machine(row(49, 10, 'open.sh'), row(50, 49, '/home/me/Library/Caches/ms-playwright/webkit-1/Playwright.app/Contents/MacOS/Playwright --inspector-pipe --headless'))).hold).toEqual([50]);
+  expect(pick(machine(row(38, 10, 'all.sh'), row(39, 38, 'open.sh'), row(40, 39, `${CHROME} --user-data-dir=/tmp/claude-501/s/shots`))).hold).toEqual([40]);
+  expect(pick(machine(row(48, 10, 'all.sh'), row(49, 48, 'open.sh'), row(50, 49, '/home/me/Library/Caches/ms-playwright/webkit-1/Playwright.app/Contents/MacOS/Playwright --inspector-pipe --headless'))).hold).toEqual([50]);
 });
 
 test("a script's browser that is nobody's here is only named, and an ordinary browser is on neither list", () => {
@@ -54,4 +54,7 @@ test("what a helper's shell started itself is never held, only named; what hangs
   const more = [...list, row(54, 52, `${CHROME} Helper --type=utility`), row(55, 52, '/x/GoogleUpdater --wake', 0), row(56, 55, '/x/GoogleUpdater --crash-handler', 0), row(57, 51, 'node /repo/node_modules/vitest/vitest.mjs run')];
   expect(pick(more)).toEqual({ hold: [57], loose: [], direct: [51] });
   expect(pick(more.map((one) => (one.pid > 51 && one.pid < 57 ? { ...one, what: `${one.what} --word` } : one)), { only: '--word' })).toEqual({ hold: [], loose: [], direct: [51] });
+  // whoever started it: a shell script, a program with a space in its path; and in a trial whose word only the script carries
+  for (const what of ['/bin/bash ./shots.sh', '/opt/My Tools/node shot.mjs']) expect(pick(more.filter(({ pid }) => pid !== 57).map((one) => (one.pid === 51 ? { ...one, what } : one)))).toMatchObject({ hold: [], direct: [51] });
+  expect(pick(more.map((one) => (one.pid === 51 ? { ...one, what: 'node slow.mjs' } : one)), { only: 'slow.mjs' })).toEqual({ hold: [57], loose: [], direct: [51] });
 });
