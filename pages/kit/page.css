@@ -1,0 +1,18 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #93a4b1; font: 15px/1.4 system-ui, sans-serif; color: #f4efe4; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#black, #dim { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+nav { position: fixed; top: 10px; left: 10px; display: flex; gap: 6px; }
+select, button { font: inherit; padding: 6px 10px; border: 0; border-radius: 6px; background: #14181bcc; color: inherit; }
+#goal, #says, #offer, #keys, #live { position: fixed; text-shadow: 0 1px 3px #000c; pointer-events: none; }
+#goal { top: 56px; left: 14px; font-size: 18px; max-width: 24em; }
+#says { bottom: 24%; left: 0; right: 0; text-align: center; font-size: 19px; transition: opacity .3s; }
+#offer { top: 58%; left: 56%; padding: 6px 12px; border-radius: 8px; background: #14181bb0; font-size: 17px; overflow: hidden; }
+#offer b { display: inline-block; min-width: 1.2em; padding: 0 6px; margin-right: 8px; border-radius: 5px; background: #f4efe4; color: #14181b; text-align: center; text-shadow: none; }
+#offer u { position: absolute; left: 0; bottom: 0; height: 4px; background: #f0b63c; width: 0; }
+#bars { position: fixed; left: 14px; bottom: 16px; width: 220px; }
+#bars i { display: block; height: 6px; margin-top: 5px; border-radius: 3px; background: #c9493a; width: 100%; }
+#bars #breath { background: #e6d9a8; height: 4px; }
+#keys { right: 14px; bottom: 10px; margin: 0; font-size: 13px; opacity: .85; max-width: 32em; text-align: right; }
+#live { right: 12px; top: 10px; margin: 0; font: 12px/1.35 ui-monospace, monospace; }
+#wait { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; background: #14181b; }
+#wait[hidden] { display: none; }
