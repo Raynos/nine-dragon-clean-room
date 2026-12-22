@@ -56,6 +56,7 @@ int main(int argc, char** argv) {
   // Apple's solver spreads one structure over every core whatever it is told later, and burns twice the time to finish a third sooner.
   // It listens only to this, and only at the start, so set it and start again: the threads then go to structures, one each.
   if (!getenv("VECLIB_MAXIMUM_THREADS") || strcmp(getenv("VECLIB_MAXIMUM_THREADS"), "1")) { setenv("VECLIB_MAXIMUM_THREADS", "1", 1); char me[4096]; uint32_t n = sizeof me; if (_NSGetExecutablePath(me, &n) == 0) execv(me, argv); }
+  std::cout << "NOT FOR VERDICTS: this old program calls 130 of 376 test cities sounder than the repaired tester does. Ask ../collapse, or quick.py with real=1.\n";
   if (!foreground) { setpriority(PRIO_DARWIN_PROCESS, 0, PRIO_DARWIN_BG); setpriority(PRIO_PROCESS, 0, 19); }
   if (__builtin_available(macOS 15.0, *)) BLASSetThreading(BLAS_THREADING_SINGLE_THREADED);      // the threads are ours to hand out
   double w0 = wall_now();

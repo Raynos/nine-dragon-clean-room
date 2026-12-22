@@ -1,5 +1,9 @@
 # stand
 
+**Not for verdicts.** This program still has every fault in `TESTER-FAULTS.md`. Of 376
+test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use that
+one, or `city/quick.py part real=1`. `both.py` shows every difference.
+
 Tests which parts of a city stand and which fall. A city is a list of pieces
 (houses, slabs, stairs, columns, cables, ground) in JSON. The answer says what
 falls, when and why, and how hard everything else works. It is the fast version

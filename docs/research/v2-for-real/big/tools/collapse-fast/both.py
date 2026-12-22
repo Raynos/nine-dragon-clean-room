@@ -1,0 +1,112 @@
+"""Run two testers on the same cities and show every case where they differ: which pieces, which blocks, and by how much.
+
+python both.py [set ...] [--with stand|fast] [--city FOLDER] [--limit SECONDS] [-v]
+  sets: fooled (the reviewer's cities), sweep (the same drawn other ways), cases (this folder's own 66), city (real parts, made by cityparts.py), own (five sums by hand)
+  --with stand   the old C++ program, judged piece by piece
+  --with fast    fastcore.py, judged block by block (the default when it is there)
+The repaired tester in ../collapse is always the one to agree with. "kinder" means that something stands here that falls there. That must never happen. Exit 1 if anything differs."""
+import copy, glob, json, os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
+sys.path.insert(0, HERE); sys.path.insert(0, ROOT+'/collapse')
+import numpy as np
+import core
+quiet = lambda *a: None
+
+
+# ------------------------------------------------------------------ the cities: (set, name, city, blast)
+def fooled_():
+    import fooled
+    for q in fooled.CASES:
+        for twin in (False, True) if q['twin'] else (False,): yield q['name']+(' (twin)' if twin else ''), q['f'](int(twin)).d, dict(q['run'])
+
+
+def sweep_():
+    """sweep.py runs each city as it makes it. Here it only hands it over."""
+    import sweep
+    sweep.go = lambda b, **k: (copy.deepcopy(b.d), k)
+    for n, f in sweep.S.items():
+        for what, want, (d, k) in f(): yield f'{n}: {what}', d, k
+
+
+def cases_():
+    L = json.load(open(HERE+'/in/list.json'))
+    for n, q in L.items():
+        f = f'{HERE}/in/{n}.json'
+        if os.path.exists(f): yield n, core.load(f), dict(blast=tuple(q['blast'])) if q['blast'] else {}
+
+
+def city_(folder):
+    for f in sorted(glob.glob(folder+'/*.json'), key=os.path.getsize): yield os.path.basename(f)[:-5], core.load(f), {}
+
+
+def own_():
+    import own
+    for n, d, k in own.cities(): yield n, d, k
+
+
+# ------------------------------------------------------------------ the testers: one answer each, in the same shape
+def answer(c, r):
+    s = r.summary(); rep = [q for q in r.report()]
+    return dict(fell=s['fell'], of=s['of'], ground=s['ground_lost'], share=s['share'], rounds=s['rounds'], hardest=s['hardest'], err=list(c.err), piece={q['id']: q for q in rep}, blocks=r.fell.copy(), pos=c.pos, why=r.why, pc=c.pc, ids=[p['id'] for p in c.pieces], broke=s['broke'], stopped=s['stopped'], use=r.view['use'], cut=r.view['cut'], held=c.held)
+
+
+def repaired(d, run):
+    c = core.City(copy.deepcopy(d), log=quiet); return answer(c, core.Run(c, log=quiet, **run).go())
+
+
+def stand_(d, run):
+    import stand
+    more = [a for k, v in run.items() if k == 'daf' for a in ('--sudden', str(v))]; a = stand.run(d, blast=run.get('blast'), rounds=run.get('max_rounds', 500), more=more); s = a.summary()
+    return dict(fell=s['fell'], of=s['of'], ground=s.get('ground_lost', 0), share=s['share'], rounds=s['rounds'], hardest=s['hardest'], err=a.err, piece={q['id']: q for q in a.report()})
+
+
+def fast_(d, run):
+    import fastcore
+    c = fastcore.City(copy.deepcopy(d), log=quiet); return answer(c, fastcore.Run(c, log=quiet, **run).go())
+
+
+def differ(a, b, tol=.01):
+    """a: the repaired one, b: the other. Pieces that fall in one only, pieces whose load is more than tol off, and blocks if both have them."""
+    A, B = a['piece'], b['piece']; down = lambda q: q['fell'] > 0; out = dict(only_a=[i for i in A if down(A[i]) and not (i in B and down(B[i]))], only_b=[i for i in B if down(B[i]) and not (i in A and down(A[i]))], load=[], blocks=None)
+    for i in A:
+        if i in B:
+            x, y = A[i]['load'], B[i]['load']
+            if abs(x-y) > max(100*tol*.5, tol*max(x, y)) and min(x, y) < 900: out['load'].append((abs(x-y), i, x, y))
+    out['load'].sort(reverse=True)
+    if 'blocks' in b:
+        if len(a['blocks']) != len(b['blocks']): out['blocks'] = ('cut differently', len(a['blocks']), len(b['blocks']))
+        else: f, g = a['blocks'], b['blocks']; out['blocks'] = (int(((f >= 0) & (g < 0)).sum()), int(((f < 0) & (g >= 0)).sum()), int((f != g).sum()))
+    word = lambda q: 'falls' if q['fell'] or q['ground'] else 'stands'; out['verdict'] = word(a), word(b)
+    # what counts as the same: the same pieces down, the same blocks where both have blocks, and loads within tol
+    out['same'] = not out['only_a'] and not out['only_b'] and not out['load'] and (out['blocks'] is None or out['blocks'] == (0, 0, 0)) and out['verdict'][0] == out['verdict'][1]
+    out['kinder'] = bool(out['only_a']) or out['verdict'] == ('falls', 'stands') or bool(out['blocks'] and out['blocks'][0] not in (0, 'cut differently')); return out
+
+
+def show(sets, other, folder=None, verbose=False, tol=.01):
+    tot = dict(n=0, same=0, kinder=0, wrong=0); ta = tb = 0
+    for s in sets:
+        n = same = kind = wrong = 0
+        for name, d, run in (city_(folder) if s == 'city' else globals()[s+'_']()):
+            t = time.time(); a = repaired(d, run); t1 = time.time(); word = None
+            try: b = other(d, run)
+            except Exception as e: b = None; word = f'{type(e).__name__}: {str(e)[:120]}'
+            t2 = time.time(); ta += t1-t; tb += t2-t1; n += 1
+            if b is None: print(f'NO ANSWER {s} {name}: {word}', flush=True); kind += 1; wrong += 1; continue
+            q = differ(a, b, tol); same += q['same']; kind += q['kinder']; wrong += q['verdict'][0] != q['verdict'][1]
+            if q['same'] and not verbose and s != 'city': continue
+            print(f"{'same  ' if q['same'] else 'KINDER' if q['kinder'] else 'differ'} {s} {name}: {q['verdict'][0]} / {q['verdict'][1]}, fell {a['fell']} / {b['fell']} of {a['of']} / {b['of']}, hardest {100*a['hardest']:.0f}% / {100*b['hardest']:.0f}%, rounds {a['rounds']} / {b['rounds']}, {t1-t:.1f} s / {t2-t1:.1f} s"+(f", blocks down only there {q['blocks'][0]}, only here {q['blocks'][1]}, in another round {q['blocks'][2]}" if q['blocks'] else ''), flush=True)
+            if q['same']: continue
+            for k, w in (('only_a', 'falls there, stands here'), ('only_b', 'falls here, stands there')):
+                if q[k]: print(f"         {w}: {len(q[k])} pieces {', '.join(q[k][:5])}{' ...' if len(q[k]) > 5 else ''}")
+            if q['load']: print(f"         load off by more than {100*tol:g}%: {len(q['load'])} pieces, worst "+', '.join(f'{i} {x:.0f}% / {y:.0f}%' for _, i, x, y in q['load'][:3]))
+        print(f'-- {s}: {n} cities, {same} the same, {n-same} differ, {wrong} with another verdict, {kind} kinder than the repaired tester', flush=True)
+        for k, v in (('n', n), ('same', same), ('kinder', kind), ('wrong', wrong)): tot[k] += v
+    print(f"{tot['same']} of {tot['n']} the same, {tot['wrong']} with another verdict, {tot['kinder']} kinder; {ta:.0f} s there, {tb:.0f} s here"); return tot
+
+
+if __name__ == '__main__':
+    A = sys.argv[1:]; opt = {}
+    for k in ('--with', '--city', '--tol'):
+        if k in A: i = A.index(k); opt[k] = A[i+1]; del A[i:i+2]
+    v = '-v' in A; sets = [a for a in A if a != '-v'] or ['fooled', 'sweep', 'cases']+(['city'] if '--city' in opt else [])+(['own'] if os.path.exists(HERE+'/own.py') else [])
+    w = opt.get('--with') or ("fast" if os.path.exists(HERE+'/fastcore.py') else 'stand'); t = show(sets, dict(stand=stand_, fast=fast_)[w], opt.get('--city'), v, float(opt.get('--tol', .01))); sys.exit(t['same'] != t['n'])
