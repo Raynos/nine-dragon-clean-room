@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T04:37:22.702946+00:00",
+  "updated": "2026-12-22T04:39:45.723858+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2493,10 +2493,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-lacquered-shutter-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery"
+      ]
     },
     {
       "id": "coffin-row.hand-saw-display",
@@ -29243,6 +29246,27 @@
     }
   ],
   "packs": [
+    {
+      "name": "Osmanthus Joinery • lacquered workshop shutter",
+      "desc": "Coffin Row’s original shop shutter rebuilt as worn oxblood timber, three pierced hinges and a forged pull. Two independently movable banks have seven louver blades each, stable across all three LODs. Native ray tests verify actual open sightlines and a front-facing privacy pose. Exact donor rest envelope and at least 99.6% matched silhouette; standalone facade insert with no zone integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-lacquered-shutter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-osmanthus-lacquered-shutter-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-osmanthus-lacquered-shutter-v2-2.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-3.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-4.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-5.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-6.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-7.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-8.webp",
+        "previews/ultra-osmanthus-lacquered-shutter-v2-9.webp"
+      ]
+    },
     {
       "name": "Four Tide Workshop • wrought railing",
       "desc": "South Span’s original 1.237 m railing recast with four continuous forged waves, pierced gilded ginkgo leaves, a convex copper cap and updated cast shoes. Original socket, post centres and silhouette retained across three verified standalone detail tiers.",
