@@ -52,7 +52,11 @@ export class Standing implements Extra {
     this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
-  hide(on: boolean): void { this.body.group.traverse((o) => { o.frustumCulled = !on; }); this.under = on ? 40 : 0; this.warm = 0; this.body.group.visible = true; }
-  private under = 0; private warm = 0;
+  hide(on: boolean): void {
+    // (only what the lens may leave out at other times: a finished head never is, for its bounds are measured once, standing, and hang over her when she sits)
+    if (on) this.body.group.traverse((o) => { if (o.frustumCulled) { this.culled.add(o); o.frustumCulled = false; } }); else { for (const o of this.culled) o.frustumCulled = true; this.culled.clear(); }
+    this.under = on ? 40 : 0; this.warm = 0; this.body.group.visible = true;
+  }
+  private readonly culled = new Set<THREE.Object3D>(); private under = 0; private warm = 0;
   stop(): void { this.scene.remove(this.body.group); }
 }

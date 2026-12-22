@@ -129,7 +129,7 @@ export class WuFight {
     this.rows = HALL.rows.map(row); this.last = row(HALL.last); this.hazards = new Hazards([...this.rows, this.last]); this.him = heroOf(fight, 2 + Math.min(3, o.tries ?? 0));
     this.thrust = { id: 'thrust', name: 'A push', strike: 'arc', from: [0, 9], wind: WU.wind[0], lock: 0.16, recover: WU.open[0], cd: 0.1, mul: WU.mul, reach: WU.pole + 1.2, arc: 20, knock: WU.push };
     this.foe = fight.spawn('cleaver_boy', o.level ?? 5, o.from ? { ...o.from, y } : { x: 0, y, z: HALL.rows[1] - WU.home }, { own: kindOf({ id: 'spear', name: 'Foreman Wu', attacks: [this.thrust], mind: (f, b) => (this.mind = new WuMind(f, b, this)) }), facing: 0, committed: true }); this.foe.wake();
-    this.handle = fight.spawn('cleaver_boy', 1, { x: HALL.handle.x, y, z: HALL.rows[1] - HALL.handle.z }, { own: handleOf(() => { if (fight.fighter.act?.move.id === INCH.id) this.pulled(); }), facing: 0, committed: true }); this.handle.wake();
+    this.handle = fight.spawn('cleaver_boy', 1, { x: HALL.handle.x, y, z: HALL.rows[1] - HALL.handle.z }, { own: handleOf(() => { if (fight.fighter.act?.move.id === INCH.id) this.pulled(); }), facing: 0, committed: true }); this.handle.wake(); /* (a thing, not an enemy: no name over it, and not one of those that are left) */ this.handle.staged = true;
     this.before = fight.moves; this.layer = new Line(new Moves(fight, { does: () => false }), this); fight.moves = this.layer; if (o.from) this.moving = true; else this.rows[1].wake();
   }
   on(f: (e: WuEvent) => void): this { this.ears.push(f); return this; }

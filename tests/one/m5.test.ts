@@ -2,7 +2,7 @@
 // heads are left out. What the page does around a beat (pages/one/page.ts, game.ts) is done here in the same order. And nine o'clock by itself: what goes dark, and what comes back.
 import * as THREE from 'three/webgpu';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import type { Cue, Game, Host, Mark, PlaceParts, PlayedGame, Playing } from '../../pages/one/types';
+import type { Cue, Game, Host, Lens, Mark, PlaceParts, PlayedGame, Playing } from '../../pages/one/types';
 import { SpringCamera } from '../../src/actors/camera';
 import { Bot, Hand } from '../../src/combat/bot';
 import { Fight } from '../../src/combat/fight';
@@ -14,24 +14,29 @@ import { Carrier } from '../../src/kit/carry';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
 import { Back } from '../../src/move/back';
+import { says } from '../../src/one/cabin';
+import { Cast } from '../../src/one/m4/cast';
 import { NINE, Show } from '../../src/one/m5-nine';
 import { LEDGE, LOCK, TERRACE, TOWER, TUNNEL } from '../../src/one/m5-places';
 import { mission } from '../../src/one/m5-play';
 import { HALL, type WuFight } from '../../src/one/m5-wu';
 import { Run, type RunEvent, type Starts } from '../../src/one/run';
+import { TALKS } from '../../src/talk/book';
+import { isLine } from '../../src/talk/data';
 import { HeroBody } from '../../src/yard/bodies';
 import storyPart from '../../src/zone/parts/story';
 import { City, Visit } from '../../src/zone/visit';
 
-vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));
+// (a ball for a finished head: like one it hangs on the group, is never left out by the lens, and its bounds are those of the pose it was made in)
+vi.mock('../../src/faces/worn', async () => { const { Mesh, SphereGeometry } = await import('three/webgpu'); return { Worn: { on: async (body: HeroBody['body']) => { const at = body.rig.restPos[body.rig.id.eyeL], ball = new Mesh(new SphereGeometry(0.12, 6, 4).translate(0, at.y, 0)); ball.name = 'finished'; ball.frustumCulled = false; body.group.add(ball); return null; } } }; });
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
 
 /** a place is built once for all tests: that is what takes the time */
 const BUILT = new Map<string, PlaceParts>(), NONE = new Hand(), DRIFT = { gone: 0, speed: 0, to: 0 };
 /** whoever holds the buttons just now */
 class Desk {
-  hand: Hand = NONE; look = { yaw: 0, pitch: 0 }; talks = 0; t = 0; game: PlayedGame | null = null; playing: Playing | null = null; readonly events: RunEvent[] = []; readonly run: Run<PlayedGame>; readonly visit = new Visit(new City(null), null); private readonly bots = new WeakMap<Playing, { think(): void }>(); private way = 0; private next = 0; private asked = false; private of: Playing | null = null;
-  readonly told = { level: 5, phone: false, line: null, cue() {}, sound() {}, audio: { play() {}, loop() {}, setListener() {} }, talk: (id: string): Playing => { this.talks++; expect(typeof id).toBe('string'); let n = 0; return { hands: 'none', tick: () => (++n > 20 ? 'done' : 'on'), stop() {} }; } } as unknown as Host['told'];
+  hand: Hand = NONE; look = { yaw: 0, pitch: 0 }; talks = 0; /** who has spoken, in which talk, and whether he was in the picture then: with his head on */ readonly heard = new Map<string, string>(); t = 0; game: PlayedGame | null = null; playing: Playing | null = null; readonly events: RunEvent[] = []; readonly run: Run<PlayedGame>; readonly visit = new Visit(new City(null), null); private readonly bots = new WeakMap<Playing, { think(): void }>(); private way = 0; private next = 0; private asked = false; private of: Playing | null = null;
+  readonly told = { level: 5, phone: false, line: null, cue() {}, sound() {}, audio: { play() {}, loop() {}, setListener() {} }, talk: (id: string): Playing => { this.talks++; expect(typeof id).toBe('string'); const lines = TALKS[`m5/${id}`].steps.filter(isLine); let n = 0; const says = (line: string | null): void => { (this.game as unknown as { line: string | null }).line = line; }; return { hands: 'none', tick: () => { const at = Math.floor(n++ / 32); says(lines[at]?.id ?? null); this.talk = at < lines.length ? id : null; return at < lines.length ? 'on' : 'done'; }, stop: () => { this.talk = null; says(null); } }; } } as unknown as Host['told'];
   constructor() {
     this.visit.file.mine.get(storyPart).over.push(...['m1', 'm2', 'm3', 'm4'].map((id) => ({ id, how: 'done' as const })));
     const starts = Object.fromEntries(mission.beats.map((b) => [b.id, async (c: { place: PlayedGame; fresh: boolean; other(id: string): PlayedGame | null; tries: number }) => {
@@ -49,9 +54,18 @@ class Desk {
     g.tick(p, run.phase !== 'on'); const u = p?.use?.(); if (u) u.press(); const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && run.phase !== 'on') this.playing = null;
     if (Math.round(this.t * 60) % 15 === 0) { if (run.phase === 'on' && this.playing && this.game) this.draws(this.game, this.playing); }
   }
+  /** the talk that is going on */ private talk: string | null = null;
+  /** Foreman Wu sat there without a head once, and nothing had said so: whoever has the word and is in the picture stands above the floor, is drawn, and his finished head is not left out by the lens */
+  private looks(g: PlayedGame, lens: Lens, talk: string, who: string): void {
+    const s = who === 'tao' ? null : Cast.in(g as Game).has(who === 'foreman-wu' ? 'wu' : who), body = s?.body ?? g.him, key = `${talk}: ${who}`; if (!this.heard.has(key)) this.heard.set(key, 'never in the picture'); if (!body || (who !== 'tao' && !s)) { this.heard.set(key, 'not there'); return; }
+    const c = new THREE.PerspectiveCamera(lens.fov, 16 / 9, 0.1, 900); c.position.set(lens.eye.x, lens.eye.y, lens.eye.z); c.rotation.set(lens.look.pitch, lens.look.yaw, 0, 'YXZ'); c.updateMatrixWorld(true); const see = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+    body.group.updateMatrixWorld(true); if (!see.containsPoint(body.bones[body.rig.id.head].getWorldPosition(new THREE.Vector3()))) return;
+    const head = body.group.children.find((o) => o.name === 'finished') as THREE.Mesh | undefined, there = body.group.visible && !!body.group.parent && (who === 'tao' || !!head && head.visible && (!head.frustumCulled || see.intersectsObject(head)));
+    expect(there, `${key} has a head in the picture (${g.line})`).toBe(true); this.heard.set(key, 'seen');
+  }
   /** what a picture asks of a beat: nothing of it may break */
   private draws(g: PlayedGame, p: Playing): void {
-    p.draw?.(0.25, 1); const lens = p.lens?.(0.25); if (lens) for (const v of [lens.eye.x, lens.eye.y, lens.eye.z, lens.look.yaw, lens.look.pitch, lens.fov]) expect(Number.isFinite(v)).toBe(true); const own = p.body?.(0.25); if (own) g.him.update(0.25, own); for (const e of g.extras) e.draw?.(0.25); void p.black; void p.offer; void p.prompt; void p.count;
+    p.draw?.(0.25, 1); const lens = p.lens?.(0.25); if (lens) for (const v of [lens.eye.x, lens.eye.y, lens.eye.z, lens.look.yaw, lens.look.pitch, lens.fov]) expect(Number.isFinite(v)).toBe(true); const own = p.body?.(0.25); if (own) g.him.update(0.25, own); for (const e of g.extras) e.draw?.(0.25); const { talk } = this, who = talk && says(`m5/${talk}`, g.line); if (talk && who && lens) this.looks(g, lens, talk, who); void p.black; void p.offer; void p.prompt; void p.count;
   }
   private thinks(g: PlayedGame, p: Playing): void {
     const id = this.run.beat.id, { cam } = g; if (p !== this.of) { this.of = p; this.way = 0; this.hand = new Hand(); this.hand.now = this.t; this.next = 0; }
@@ -95,7 +109,7 @@ describe('mission 5, played', () => {
     const d = new Desk(), took: string[] = []; d.run.begin();
     for (const id of order) { const t = d.t; expect(d.run.beat.id).toBe(id); const on = await d.until(() => d.run.over || d.run.beat.id !== id && d.run.phase === 'on', LONGEST[id] ?? 60), p = d.game?.hero.pos; took.push(`${id} ${(d.t - t).toFixed(0)} s`); expect(on, `${took.join(', ')}; he stands at ${p && [p.x, p.y, p.z].map((v) => v.toFixed(1)).join(', ')}, ${d.run.phase}, lost ${d.events.filter((e) => e.type === 'lost').length}`).toBe(true); }
     console.log(took.join(', '), 'lost:', d.events.filter((e) => e.type === 'lost').map((e) => (e as { id: string }).id).join() || 'never');
-    expect(d.run.over).toBe(true); expect(d.visit.quests.done('m5')).toBe(true); expect(d.talks).toBe(5); d.visit.quests.start('m6'); expect(d.visit.quests.step('m6')).toBeTruthy();
+    expect(d.run.over).toBe(true); expect(d.visit.quests.done('m5')).toBe(true); expect(d.talks).toBe(5); expect([...d.heard].filter(([, how]) => how !== 'seen').map((x) => x.join(', '))).toEqual([/* (her line is spoken over the picture of the window) */ 'sixth-window: fei, never in the picture']); expect(new Set([...d.heard.keys()].map((k) => k.split(':')[0])).size).toBe(5); d.visit.quests.start('m6'); expect(d.visit.quests.step('m6')).toBeTruthy();
   }, 150_000);
   it('puts him back at the same step when he is beaten', async () => {
     for (const id of ['gate', 'wu']) {
