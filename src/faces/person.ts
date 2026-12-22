@@ -32,7 +32,7 @@ export const LOOKS: Record<string, Look> = {
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
   yun: { band: [.034, .088, .093], grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
-  'madam-rain': { grain: .8, dirt: .05, wet: .45, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.017, .016, .016], tip: [.06, .058, .057], grey: [.36, .355, .35], bound: [[0, 18, -88], [0, -48, -150]] } },
+  'madam-rain': { grain: .9, dirt: .05, wet: .45, sun: .10, tired: .6, round: 'collar', light: 'lamp', hair: { root: [.062, .061, .060], tip: [.15, .148, .145], even: .85, bound: [[0, 18, -88], [0, -48, -150]] } },
   'foreman-wu': { grain: .85, dirt: .15, wet: .10, sun: .35, round: 'collar', light: 'lamp', hair: { root: [.075, .073, .071], tip: [.36, .35, .34], grey: [.62, .61, .60], even: .8 } },
   watchman: { grain: .8, dirt: .35, wet: .20, sun: .45, tired: .5, round: 'scarf', light: 'lamp' },
   // mission 3: the father at the gate, his boy, and the second climber
@@ -44,6 +44,10 @@ export const LOOKS: Record<string, Look> = {
   'miss-fu': { grain: .7, dirt: .05, wet: .10, sun: .05, tired: .8, round: 'collar', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -72, -134]] } },
   'mr-fu': { grain: .8, dirt: .05, wet: .08, sun: .20, tired: .3, round: 'collar', light: 'lamp', hair: { root: [.40, .39, .38], tip: [.74, .73, .71] } },
   luk: { grain: .9, dirt: .15, wet: .55, sun: .60, round: 'scarf', light: 'lamp', hair: { root: [.045, .044, .043], tip: [.17, .165, .16], grey: [.55, .54, .53], even: .8 } },
+  gao: { grain: .8, dirt: .02, wet: .10, sun: .05, round: 'collar', light: 'lamp', hair: { root: [.22, .218, .212], tip: [.50, .495, .48], grey: [.74, .73, .71], even: .6 } },
+  'green-woman': { grain: .7, dirt: .02, wet: .15, sun: .03, tired: .6, round: 'collar', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -78, -138]] } },
+  'su-wan': { grain: .75, dirt: .02, wet: .10, sun: .02, round: 'collar', light: 'lamp', hair: { bound: [[0, 18, -88], [0, -78, -138]] } },
+  shek: { grain: .9, dirt: .10, wet: .30, sun: .20, round: 'collar', light: 'lamp' },
   tsang: { grain: .8, dirt: .05, wet: .35, sun: .25, round: 'collar', light: 'lamp' },
   tung: { grain: .7, dirt: .03, wet: .25, sun: .10, round: 'collar', light: 'lamp' },
 };
