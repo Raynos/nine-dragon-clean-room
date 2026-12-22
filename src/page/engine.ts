@@ -18,6 +18,8 @@ import { Climber } from '../move/climber';
 import { FrameGovernor, TickClock } from '../render/frames';
 import { fullRatio, pickTier, type Tier } from '../render/tier';
 import { touchControls } from '../ui/touch';
+import type { Ways } from '../ways/bundle';
+import { TileNav } from '../ways/nav';
 import { Body } from './body';
 import { Cells, type PageCell } from './cells';
 import { Drawing, type MakeLook } from './draw';
@@ -30,6 +32,8 @@ export interface Options {
   mover?: (place: Place, at: Vec, facing: number, built: Built) => Climber;
   /** another material, light and last step than the plain ones (draw.ts, Look) */
   look?: MakeLook;
+  /** this ground's routes, made beforehand (tools/ways.mjs): a tile is in `page.nav` while its cell is in */
+  ways?: Ways;
 }
 
 export class Page {
@@ -42,6 +46,8 @@ export class Page {
   readonly input: Input;
   readonly rescue: Rescue;
   readonly parts = new Parts();
+  /** the way over the ground that is in; empty without `ways` */
+  readonly nav = new TileNav();
   /** called after he moved, once a tick; and once a frame before it is drawn */
   readonly ticks: ((dt: number) => void)[] = [];
   readonly frames: ((dt: number, feet: Vec) => void)[] = [];
@@ -58,7 +64,11 @@ export class Page {
 
   private constructor(readonly canvas: HTMLCanvasElement, readonly built: Built, readonly cells: Cells, readonly phys: Physics, readonly place: Place, readonly drawing: Drawing, readonly tier: Tier, start: Station, o: Options) {
     const cost = this.parts;
-    this.stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cost.time('load', () => cells.make(id)) }, { add: (id, data) => drawing.add(id, data as PageCell), remove: (id) => drawing.remove(id) });
+    this.stream = new CellStream(place, { has: (id) => cells.has(id), load: async (id) => cost.time('load', () => cells.make(id)) }, {
+      add: (id, data) => { drawing.add(id, data as PageCell); const t = o.ways?.tile(id); if (t) this.nav.put(id, t); },
+      remove: (id) => { drawing.remove(id); this.nav.drop(id); },
+    });
+    for (const id of o.ways?.ids ?? []) this.nav.gates(id, o.ways!.gates(id));
     this.hero = (o.mover ?? ((p, at, facing) => new Climber(p, at, facing, built.catches)))(place, start.at, start.facing, built);
     this.feet = { ...start.at }; this.was = { ...start.at };
     this.back = new Back(this.hero, () => start);
@@ -104,7 +114,7 @@ export class Page {
         // (put somewhere else: nothing to draw between there and here)
         if (this.rescue.tick(hero.dead) || Math.hypot(hero.pos.x - this.was.x, hero.pos.y - this.was.y, hero.pos.z - this.was.z) > 3) Object.assign(this.was, hero.pos);
       });
-      parts.time('logic', () => { for (const f of this.ticks) f(M.tick); });
+      parts.time('logic', () => { this.nav.work(); for (const f of this.ticks) f(M.tick); });
     }
     parts.time('physics', () => phys.step());
   }

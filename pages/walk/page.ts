@@ -1,15 +1,22 @@
 // The walking page: pick a ground, walk it.
 //   ?on=slopes     the ground (src/page/grounds/)   ?at=steep   where to start on it
 //   ?live=1        what a frame costs, in the corner
+//   ?to=top        shows the way to one of its starts, found again twice a second (grounds with a file in ways/)
 //   ?gl=1          WebGL2    ?tier=phone   as a phone has it
 import { Page } from '../../src/page/engine';
 import { allGrounds } from '../../src/page/ground';
 import { PARTS } from '../../src/page/parts';
+import { Ways } from '../../src/ways/bundle';
+import { showWay } from './way';
+
+/** routes made beforehand by tools/ways.mjs, by the ground's id */
+const WAYS = import.meta.glob<string>('./ways/*.ways', { query: '?url', import: 'default' });
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 async function boot(): Promise<void> {
   const grounds = await allGrounds(), ground = grounds.find((g) => g.id === q.get('on')) ?? grounds.find((g) => g.id === 'slopes')!, built = await ground.make();
-  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q });
+  const file = WAYS[`./ways/${ground.id}.ways`], ways = file && new Ways(await (await fetch(await file())).arrayBuffer());
+  const page = await Page.open($<HTMLCanvasElement>('gl'), built, { query: q, ...(ways ? { ways } : {}) });
   (window as unknown as { __page: Page }).__page = page;
   const pick = $<HTMLSelectElement>('ground'), spot = $<HTMLSelectElement>('station');
   for (const g of grounds) pick.add(new Option(g.name, g.id, false, g === ground));
@@ -19,6 +26,7 @@ async function boot(): Promise<void> {
   spot.onchange = () => { go(); spot.blur(); };
   page.ticks.push(() => { if (page.input.consume('reload')) go(); });
   const black = $('black'); page.frames.push(() => { black.style.opacity = String(page.back.black); });
+  const goal = built.stations.find((s) => s.id === q.get('to')); if (goal && ways) showWay(page, goal.at, ways);
   page.run();
   const live = $('live'); live.hidden = q.get('live') !== '1';
   if (!live.hidden) setInterval(() => {

@@ -18,7 +18,7 @@ const DIAGONAL = PITCH * Math.SQRT2;
 
 /** The floor grid queues many thousands of candidates. Reuse the storage
  * between searches and retain the order of equal priorities. */
-class FloorHeap {
+export class FloorHeap {
   private costs = new Float64Array(256);
   private nodes = new Uint32Array(256);
   size = 0;

@@ -1,6 +1,6 @@
 // Feels the floors out of a hand-built city's colliders, for flat-nav.ts. It runs when the site is built and in tests,
 // never on the page. Only ground somebody can get to is kept: from where the hero starts, by walking, stepping off
-// edges and throwing the hook. The rest is the roofs of buildings nobody stands on.
+// edges and throwing the hook. The rest is the roofs of buildings nobody stands on. ('all' keeps those as well: src/ways.)
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { Anchor, Vec } from '../core/hook';
 import { G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
@@ -9,7 +9,7 @@ import { DIRS, floorAt, MAX_FALL, PITCH, sides, STEP, type FlatData } from './fl
 
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 
-export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[], anchors: readonly Anchor[]): FlatData {
+export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[] | 'all', anchors: readonly Anchor[]): FlatData {
   const { min, max } = box, nx = Math.floor((max.x - min.x) / PITCH) + 1, nz = Math.floor((max.z - min.z) / PITCH) + 1;
   const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
   // room to stand: from a step's height up, so the next stair is not a wall
@@ -48,6 +48,7 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
     if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
     for (let b = first[k * nx + i]; b < first[k * nx + i + 1]; b++) if (ys[b] < y - STEP) { if (y - ys[b] <= MAX_FALL) drops.push(a, b); break; }
   }
+  if (starts === 'all') return { ...all, drops: Uint32Array.from(drops) };
   // ---- what can be got to
   const near = (p: Vec, r = 2.5): number => {
     const i0 = Math.round((p.x - min.x) / PITCH), k0 = Math.round((p.z - min.z) / PITCH), w = Math.ceil(r / PITCH);
