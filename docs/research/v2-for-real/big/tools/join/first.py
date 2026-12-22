@@ -11,6 +11,6 @@ if __name__=='__main__':
     D=os.environ['JOIN_DIR'].rstrip('/'); V=json.load(open(D+'/versions.json'))
     def get(k):
         f=f'{D}/{k}.json'; q=json.load(open(f)) if os.path.exists(f) else None; return q if q and q.get('version')==V['id'] else None
-    V['first']=line(get,f"city {V['id']} of commit {V['commit']}"); t=D+'/versions.json.new'
+    V['first']=line(get,f"city {V['id']} of commit {V['commit']}")+(f"; NOT IN IT: {V['missing']}" if V.get('missing') else ''); t=D+'/versions.json.new'
     with open(t,'w') as f: json.dump(V,f,indent=1)
     os.replace(t,D+'/versions.json'); print('FIRST LINE:',V['first'])

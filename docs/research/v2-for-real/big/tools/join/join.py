@@ -2,6 +2,8 @@
 
     ./join.sh            join what is committed (HEAD), build, and write down which version of every file went in
     ./join.sh COMMIT     the same for another commit
+    DRY=1 ./join.sh      only put the scripts together, with every mend, in half a minute; no city
+    MISSING='...'        what is known not to be in it: the first line says so
     ./join.sh live       join the working folders as they are, half-made edits and all: only for a look
 
 The sources are never changed. Everything is made in $JOIN_DIR (default: ../mini/join):
@@ -68,6 +70,7 @@ FRONT="""    for p in out:                                                      
 """
 MENDS.append(('teststand.py',"    lost=[i for i in LEFT if '.haunch' not in i]\n",FRONT+"    lost=[i for i in LEFT if '.haunch' not in i]\n",'houses count with 1/1.8 of their strength in concrete and brick and 1/1.6 in timber, because a hollow box is too strong along an open shop front'))
 MENDS.append(('under.py',"for q_ in (0,1,2):\n    h_=P[IX['d.arc1.hall']]","for q_ in (0,1,2) if 'd.arc1.hall' in IX else ():\n    h_=P[IX['d.arc1.hall']]",'the skeleton draws the halls of covered bridges open and in lengths of 4 m since c243f8f3, so the under city no longer cuts d.arc1.hall in three'))
+MENDS.append(('scene.py',"'fix','pin','lean')","'fix','pin','lean','street')",'the name of a street that hangs or spans ("street" on a piece) goes along into pieces.json and the game file; no test reads it'))
 # Seams where only the joint is wrong, not the form: piece, what it says now, what it should say, why. Checked against the drawing each time; a seam that has changed is left alone and named
 SEAMS=[('spur bridge 72.seat1',dict(on=['prow.5.floor2.0']),dict(clear=['prow.5.3.0']),'it grazes the edge of a column beside it, and the whole bridge end hung on that edge'),
        ('line.E2.foot-1',dict(on=['rock']),dict(on=['d.nextlow.raft','d.nextlow.raft2']),'one common foot: the raft under d.nextlow, two pieces cast as one, carries the railway leg too')]
@@ -122,6 +125,7 @@ if __name__=='__main__':
     for f in ('collapse','collapse-fast'):
         if not os.path.lexists(f'{D}/{f}'): os.symlink(f'{LIVE}/{f}',f'{D}/{f}')
     # the old tester (city/proof/tester2) is left out on purpose: it was fooled 35 times in 47. A teststand.py that still asks for it stops here, and does not answer wrongly
+    if os.environ.get('DRY'): print('DRY: every script is mended and put together, no city is drawn. '+' | '.join(mended)); sys.exit()
     t1=time.time(); out=run([py,'scene.py'],A,CITY='band,under,upper')
     lost=keys_lost(json.load(open(A+'/keys.json')),open(A+'/scene.py').read(),open(A+'/teststand.py').read())
     if lost: sys.exit(f'scene.py does not pass on what teststand.py asks for: {lost}. The tests would leave it out and say nothing')
@@ -136,6 +140,7 @@ if __name__=='__main__':
     lanes=dict(skeleton=['skeleton','band','kit','districts','ground'],stairs=['stairs'],bridges=['bridges'],shared=['teststand','wind','scene'],under=None,upper=None)      # whose last change is in this city: the newest commit of the lane's own files
     V['lanes']={w:git('log','-1','--format=%h of %cd, %s','--date=format:%H:%M',COMMIT or 'HEAD','--',*(sorted(f'{LIVE}/{k}' for k in S if k.startswith(w+'/')) if fs is None else [f'{LIVE}/city/{f}.py' for f in fs])).strip() for w,fs in lanes.items()}
     V['mended_here']=mended; V['parts']={w:part(w+'/') for w in ('city','under','upper')}
+    if os.environ.get('MISSING'): V['missing']=os.environ['MISSING']      # what a lane still has to send, in words: it stands in the first line
     with open(D+'/versions.json','w') as f: json.dump(V,f,indent=1)
     for w,c in V['lanes'].items(): print(f'   {w:9s} last changed in {c}')
     for m in mended: print('MENDED IN THE JOINED COPY ONLY:',m)

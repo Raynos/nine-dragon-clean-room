@@ -65,6 +65,7 @@ up=lambda c:[round(c[0],3),round(c[1]+UP,3),round(c[2],3)]
 for q in P:
     if only and not any(q['g']==n or q['g'].startswith(n+'.') for n in only): continue
     k=L[q['id']]; l,h,w=q['size']; r=dict(id=q['id'],kind=q['kind'],g=q['g'],own=q['own'],dist=q['dist'],shape='box',c=up(q['c']),size=[round(v,3) for v in q['size']],yaw=round(q['yaw'],3),on=q['on'],look=dict(surface=k['mat'],colour=[round(v,3) for v in k['col']],glow=k['em'],seed=k['seed']))
+    if q.get('street'): r['street']=q['street']      # the name of a street that hangs or spans
     if middle(q): r.update(shape='bar',ends=[up(e) for e in middle(q)],thick=[h,w])      # struts, props and stair flights of the under city: drawn as thick as their box, tested by plan.raw, which may be thicker
     elif q.get('seg'): r.update(shape='bar',ends=[up(e) for e in q['seg'][:2]],thick=q['seg'][2:4])
     elif q.get('arch'): r.update(shape='arch',arch=q['arch'][:3])      # also the great arches under the bridges: the picture cuts half an ellipse out of the box. The test takes a ring 0.9 m thick with a wall on it
