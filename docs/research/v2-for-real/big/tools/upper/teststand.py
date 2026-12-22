@@ -72,7 +72,7 @@ def export(sel,name,wind=1.):
         if k=='x-haunch': LEFT.append(q['id']); continue                         # the curved underside of a deck: drawn only, and its deck is tested without it
         if k=='flight': a_,b_=q['ends3']; out.append(dict(r,kind='beam',mat=q.get('strong') or 'rc',**{'from':list(a_),'to':list(b_)},size=[q['size'][2],q['size'][1]],weight=q.get('rho') or 24.5,live=0. if q['id'].endswith('rail') else 5.)); continue      # a sloping flight of stairs with a full crowd, or its rail. Its line is the top face
         if q.get('ends3'):                                                      # drawn round its middle line; the tester's line is the middle of the top face, so it goes up by half the thickness
-            a_,b_=(np.array(e,float) for e in q['ends3']); l_=(b_-a_)/np.linalg.norm(b_-a_); up=np.array([0,1.,0])-l_*l_[1]; up=up/np.linalg.norm(up)*min(2.4,q['size'][1])/2; a_,b_=a_+up,b_+up; out.append(dict(r,kind='beam',mat='steel',**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
+            a_,b_=(np.array(e,float) for e in q['ends3']); l_=(b_-a_)/np.linalg.norm(b_-a_); up=np.array([0,1.,0])-l_*l_[1]; up=up/(np.linalg.norm(up) or 1.)*min(2.4,q['size'][1])/2; a_,b_=a_+up,b_+up; out.append(dict(r,kind='beam',mat='steel',**{'from':[float(v) for v in a_],'to':[float(v) for v in b_]},size=[min(2.4,q['size'][1]),min(2.4,q['size'][2])],cell=[1.,99,99])); continue
         if q.get('seg'):                                                        # the great arch: each length of rib is a steel box beam, each seat a concrete block cast into the rock
             (xa,ya,za),(xb,yb,zb),dp,wd=q['seg']; l=math.dist((xa,ya),(xb,yb)); ux,uy=(xb-xa)/l,(yb-ya)/l; nx,ny=(-uy,ux) if ux>0 else (uy,-ux); e=.12; foot=k=='archfoot'
             out.append(dict(r,kind='beam',mat='rc' if foot else 'steel',**{'from':[xa-ux*e+nx*dp/2,ya-uy*e+ny*dp/2,za],'to':[xb+ux*e*(not foot)+nx*dp/2,yb+uy*e*(not foot)+ny*dp/2,zb]},size=[wd,dp],**(dict(cell=[30,30,30]) if foot else {})))
@@ -110,6 +110,7 @@ def export(sel,name,wind=1.):
             if k=='shell' and g in TOW and H>15: p['cell']=[25,25,25]            # a slice of the New Tower is one block
             if k=='wall': p['cell']=[20,20,20] if g in TOW+('dam',) else [12,9,99]
             if q.get('cut'): p['cell']=q['cut']
+            if q.get('links') and k in ('slab','foundation'): p['links']=True      # shear bars round the columns: twice the punching strength. Every run names these slabs
             box(r,k,q['c'],q['size'],q['yaw'],**p)
         if rock and k=='slab' and 'brace' not in q['id']:
             for u in (-1,0,1):
@@ -171,6 +172,8 @@ def export(sel,name,wind=1.):
     if LEFT: print(f'   {len(LEFT)} haunches are drawn only: their decks are tested without them')
     fam=lambda b:str(b).split('.')[0].split(':')[0]; ties=collections.defaultdict(set); [ties['own mark'].add(p['id']) for p in out if p.get('anchor')]; [ties[fam(j['b'])].add(j['a']) for j in J if j['type']=='anchor']
     if ties: print('   BOLTED to the rock, each kind needs its sum by hand:',', '.join(f'{len(v)} by {k_} ({min(v)})' for k_,v in sorted(ties.items())))
+    bars=[p['id'] for p in out if p.get('links')]
+    if bars: print(f'   SHEAR BARS round the columns, to be drawn in the plan: {len(bars)} {bars[:12]}')
     other=[q for q in sel if q.get('raw') is not None]; got=sum(len(q['raw']) for q in other)
     if other: print(f'   NOT TESTED AS DRAWN: {len(other)} drawn pieces are tested as {got} others:',dict(collections.Counter(q['g'] for q in other).most_common(8)))
     sham=[p['id'] for p in out if p.get('firm') or p.get('hill')]
@@ -253,23 +256,78 @@ def touching(d,c):
         if y.startswith('rock:'): x,y=y,x
         if x.startswith('rock:') and not y.startswith(('rock:','cliff.')) and x.split(':')[1]!=y and x.split(':')[1]!=y.rsplit('.jamb',1)[0] and (x,y) not in said: d['joints'].append(dict(a=x,b=y,type='none')); k+=1
     return n,k
+FINER=dict(foundation=(1,1,1),column=(2,1,2),wall=(1,1,2),retaining=(1,1,2),slab=(1,1,1),beam=(1,2,2),stair=(1,2,2),bridge=(1,2,2),truss=(1,2,2),shell=(1.35,1.35,1.35))      # small blocks, times the fine size: along the piece, up, across
 def fine(d):
-    """FINE=1: no block bigger than about 6 m and at least two through a deep piece's length, whatever cell was asked for"""
+    """FINE=1: small blocks, 3 m on everything that carries (FINE=2 means 2 m), 4 m in whole buildings. A block only ever gets smaller: a piece that asked for less keeps it. Until 22 December this set 6 m for all, which made pieces of 1 m coarser.
+    One exception, the same in every lane: a pad with a pinned foot that reaches out no more than its own depth past that foot stays one block. A wider one is cut up like everything else, and its pin needs a stout plinth of one block cast on the pad (pins() stops the run if it has none). Pads kept whole need their sum by hand: pressure under them, bearing and bursting under the pin. The run names them."""
+    f=float(os.environ.get('FINE','1')); f=3. if f==1 else f; I={p['id']:p for p in d['pieces']}; whole=set()
+    c=City(json.loads(json.dumps(d)),log=lambda *a:None); K=core.KIND
+    for j in np.flatnonzero((c.jt==1)&c.outer&~c.earth&~c.cab):
+        for me,o in ((c.ja[j],c.jb[j]),(c.jb[j],c.ja[j])):
+            p,i=c.pieces[c.pc[me]],c.pc[me]
+            if p['kind']!='foundation' or c.isground[o]: continue
+            R=c.rot[me]; l=(c.jp[j]-c.pcen[i])@R; hw=[.5*(abs(c.jf[j,1]@R[:,a])*c.w1[j]+abs(c.jf[j,2]@R[:,a])*c.w2[j]) for a in (0,2)]; S=c.psize[i]
+            if max(S[0]/2-abs(l[0])-hw[0],S[2]/2-abs(l[2])-hw[1])<=S[1]+.05: whole.add(p['id'])
     for p in d['pieces']:
-        if p['kind']=='ground': continue
-        if 'cell' in p or p['kind'] in('foundation','column','wall'): p['cell']=[6,6,6] if p['kind']!='foundation' else [4,4,4]
+        k=p['kind']
+        if k in FINER and p['id'] not in whole:
+            own=p.get('cell',core.KIND[k]['cell']); own=(own,)*3 if isinstance(own,(int,float)) else own; p['cell']=[float(min(o,f*m)) for o,m in zip(own,FINER[k])]
+        elif k=='arch': p['parts']=2*int(p.get('parts',10))
+    fine.whole=sorted(whole); return d
+def pins(c):
+    """A pin turns freely only if it touches one block on each side. Over four blocks it is four pins with a lever between them, 70 to 80% of a clamp, so a frame that must fall stays up. A row of blocks along the axis is still a hinge that turns one way: allowed under a wall along its length, and under a beam, deck, stair or slab across its length, and between two slabs along the edge they share.
+    Returns [(piece, piece, joints, how far apart in m)] of every pin that breaks this. A wall held to the rock behind it at several heights has ties, not a hinge: those are listed by themselves (pins.tied) and are no error, but the wall is then held against turning."""
+    J=np.flatnonzero((c.jt==1)&c.outer&~c.cab); by={}; bad=[]; pins.tied=[]
+    for j in J: by.setdefault((min(c.pc[c.ja[j]],c.pc[c.jb[j]]),max(c.pc[c.ja[j]],c.pc[c.jb[j]])),[]).append(j)
+    for (x,y),js in by.items():
+        if len(js)<2: continue
+        P=c.jp[js]; P=P-P.mean(0); w,v=np.linalg.eigh(P.T@P); far=float(np.linalg.norm(P,axis=1).max()*2)
+        if far<.05: continue
+        flat=max(abs(c.jf[j][0][1]) for j in js)<.3
+        if flat and (c.pieces[x]['kind']=='ground')!=(c.pieces[y]['kind']=='ground'): pins.tied.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1))); continue      # a wall held to the rock behind it at several heights: ties, not a hinge
+        ok=False
+        if w[1]<=.02*max(w[2],1e-9):                                            # they lie in one line
+            if flat and abs(v[1,2])<.3 and all(c.pieces[i]['kind'] in ('slab','bridge','beam','stair','truss') for i in (x,y)): continue      # two slabs or decks end to end, hinged along the edge they share
+            for i in (x,y):
+                k=c.pieces[i]['kind']; S=c.psize[i]; b=np.flatnonzero(c.pc==i)[0]; along=abs(v[:,2]@c.rot[b][:,0 if S[0]>=S[2] else 2])
+                if k in ('wall','retaining') and along>.95 or k in ('beam','bridge','truss','stair','slab') and along<.3 and abs(v[1,2])<.3: ok=True
+        if not ok: bad.append((c.pieces[x]['id'],c.pieces[y]['id'],len(js),round(far,1)))
+    return bad
+def pincheck(d,c):
+    """names every pin that is not one, and stops: such a run is kinder than the truth. PINS=1 runs it all the same, for a look only"""
+    bad=pins(c); n=int(((c.jt==1)&c.outer&~c.cab).sum())
+    if pins.tied: print(f'   TIED TO THE ROCK at several heights, so held against turning: {len(pins.tied)}',[a if not a.startswith(('rock','cliff')) else b for a,b,_,_ in pins.tied[:8]])
+    if not bad: print(f'   pins: {n} joints, each on one block or along its axis'); return
+    print(f'   NOT PINS: {len(bad)} pins lie on several blocks and hold like clamps:',', '.join(f'{a} on {b} ({m} joints, {w} m)' for a,b,m,w in bad[:12]))
+    if os.environ.get('PINS')!='1': raise SystemExit(f'teststand.py: {len(bad)} pins hold like clamps, so there is no result. Give each one block on both sides (a plinth on a wide pad). PINS=1 runs it all the same, for a look only')
+def blocks(d):
+    """how many blocks the tester makes of every piece"""
+    c=City(json.loads(json.dumps(d)),log=lambda *a:None); return {p['id']:(p['kind'],int(n)) for p,n in zip(c.pieces,np.bincount(c.pc,minlength=len(c.pieces)))}
+def finer(d):
+    """fine(), and the proof that it is finer: both counts for each kind of piece. No result if any piece has fewer blocks than before"""
+    a=blocks(d); d=fine(d); b=blocks(d); n=collections.defaultdict(lambda:[0,0]); less=[]
+    for i,(k,m) in a.items():
+        if k!='ground': n[k][0]+=m; n[k][1]+=b[i][1]; less+=[i] if b[i][1]<m else []
+    print('   SMALL BLOCKS, before and after:',', '.join(f'{k} {x} {y}' for k,(x,y) in sorted(n.items())))
+    if fine.whole: print(f'   KEPT WHOLE under a pin, needs its sum by hand: {len(fine.whole)} {fine.whole[:12]}')
+    if less: raise SystemExit(f'teststand.py: {len(less)} pieces got bigger blocks in the fine run: {less[:8]}. No result')
     return d
 def run(names,blast=None,v=0,sel=None,name=None,tester=None):
     """tester: None for the repaired one, which decides, or the stand module of collapse-fast for a quick look"""
     sel=[json.loads(json.dumps(q)) for q in (sel or pick(names))]; d,notes=export(sel,name or names); have={q['id'] for q in sel}; miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in have})
-    if os.environ.get('FINE')=='1': d=fine(d)
-    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
+    small=os.environ.get('FINE','0') not in ('','0')
+    if small: d=finer(d)
+    c0=City(json.loads(json.dumps(d)),log=lambda *a:None); gaps=touching(d,c0); lone=feet_lost(d,c0,export.uncut); pincheck(d,City(json.loads(json.dumps(d)),log=lambda *a:None)); fw,want,got,lost=set_wind(d,c0); d=double(d,float(os.environ.get('LOAD','1'))); t=time.time()
     if tester: r=tester.run(d,blast,threads=int(os.environ.get('THREADS','4'))); s=r.summary(); err=r.err; nb,nj=s['blocks'],s['joints']; near=r.near_miss; push=rockpush=None
-    else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None).go(); s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
+    else: c=wind.put(City(d,log=lambda *a:None)); push=[float(np.abs(w[~c.isground]).sum())/1000 for w in (c.wx,c.wz)]; rockpush=[float(np.abs(w[c.isground]).sum())/1000 for w in (c.wx,c.wz)]; r=core.Run(c,blast=blast,log=lambda *a:None,**({'max_rounds':int(os.environ['ROUNDS'])} if os.environ.get('ROUNDS') else {})).go()
+    if getattr(r,'stopped',False) or (tester and any('NOT FINISHED' in str(e) for e in err)): raise SystemExit(f'NOT FINISHED: {name or names} was cut off at its round limit. No verdict, and no count')
+    if not tester: s=r.summary(); err=c.err; nb,nj=c.nb,c.nj; near=core.near_miss(c,r)
     err=[*err,*(e for e in c0.err if 'touches none' in e)]; rep=r.report(); print(f'== {name or names}: {len(d["pieces"])} pieces, {nb} blocks, {nj} joints; feet not fully on ground: {len(notes)} {notes[:4]}; input errors {len(err)} {err[:3]}; {gaps[0]} asked-for gaps were gaps already, {gaps[1]} leanings on the rock of another foot taken away',flush=True)
     if lone: print(f'   ON AIR: {len(lone)} pieces lose their rock when it is cut to the hill: {lone[:8]}')
     if miss: print(f'   WRONG CHOICE OF PARTS? leaned on but not in the test: {len(miss)} {miss[:6]}')
     print(f'   wind {want[0]/1000:.1f} and {want[1]/1000:.1f} MN on the outline (the tester alone would push {max(got)/1000:.0f}), {"one share for all" if os.environ.get("GUST")=="group" else "each surface its own"}, factor {d["wind"]:.2f}, not placed {max(lost):.1f}, really pushed {'not told' if push is None else ' and '.join(f'{v:.1f}' for v in push)} MN (and {'' if rockpush is None else ' and '.join(f'{v:.1f}' for v in rockpush)} on the hill itself, which cannot move), load x{os.environ.get("LOAD","1")}'); print(f"   fell {s['fell']} of {s['of']} blocks ({s['share']*100:.1f}% by volume), blown {s['blown']}, rounds {s['rounds']}, {'fast' if tester else 'repaired'} tester, {time.time()-t:.0f} s",flush=True)
+    if not s['fell'] and not small: print('   BIG BLOCKS ONLY, NOT PROVED: big blocks hide what bends inside them. Look with small ones (fine=1) at what fails first')
+    if s['fell'] and small: print('   SMALL BLOCKS ARE TOO STRICT to be a verdict: the outermost joint breaks first, where in truth the bars yield and the whole width carries. Look at what fails first and sum it by hand over its whole section')
     down=[q for q in rep if q['fell']>0]; print('   fallen by group:',collections.Counter(q['id'].rsplit('.',1)[-1].rstrip('0123456789') if len(names.split(','))==1 else SP(q['id'])[0] for q in down).most_common(8))
     if v:
         for q in sorted(down,key=lambda q:(q['round'],-q['load']))[:14*v]: print('     r',q['round'],q['id'],round(q['load']),q['limit'],'|',q['reason'])

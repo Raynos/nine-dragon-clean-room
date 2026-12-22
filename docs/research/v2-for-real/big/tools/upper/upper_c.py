@@ -36,10 +36,10 @@ def arcade(name,k,j,s0,s1,lv,bay,ledge=4.5,dist=None,infill=None,col=(.40,.33,.2
         a,c=s0+(s1-s0)*i/n,s0+(s1-s0)*(i+1)/n; m=(a+c)/2; A,C=b.at(a,df(a)),b.at(c,df(c)); w=math.dist(A,C); yw=math.degrees(math.atan2(-(C[1]-A[1]),C[0]-A[0])); f=F((A[0]+C[0])/2,(A[1]+C[1])/2,yw)
         for q in range(nl+1):
             y=lv[q]; D=inv(k,m,max(y,lo+.5))-df(m)+.8; un=[f'{name}.{i}.{q-1}.wall',f'{name}.{i}.{q-1}.pier'] if q else ['rock']
-            if q==nl: bx('slab',f'{name}.{i}.top',f,0,D/2,y-.8,y,w+.05,D,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True); break
-            H=lv[q+1]-y; Dw=max(D-.45,inv(k,m,min(y+H-.8,TOPS[k][j]-.4))-df(m)+.5); pt=2.1+.18*(nl-1-q); bx('slab',f'{name}.{i}.{q}.floor',f,0,(ledge+D)/2,y-.8,y,w+.05,D-ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,**(dict(cliff=(k,m)) if q else {})); bx('slab',f'{name}.{i}.{q}.street',f,0,ledge/2,y-.8,y,w+.05,ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True)
+            if q==nl: bx('slab',f'{name}.{i}.top',f,0,D/2,y-.8,y,w+.05,D,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel'); break
+            H=lv[q+1]-y; Dw=max(D-.45,inv(k,m,min(y+H-.8,TOPS[k][j]-.4))-df(m)+.5); pt=2.1+.18*(nl-1-q); bx('slab',f'{name}.{i}.{q}.floor',f,0,(ledge+D)/2,y-.8,y,w+.05,D-ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel'); bx('slab',f'{name}.{i}.{q}.street',f,0,ledge/2,y-.8,y,w+.05,ledge,on=un,mat=2,col=PAVE,g=name,dist=dist,walk=True,strong='steel')
             for e,u in (((0,-w/2),(1,w/2)) if i==n-1 else ((0,-w/2),)):
-                bx('column',f'{name}.{i}.{q}.pier{e or ""}',f,u,pt*.5,y,y+H-.8,pt,pt,on=[f'{name}.{i}.{q}.street'],col=col,g=name,dist=dist); bx('wall',f'{name}.{i}.{q}.wall{e or ""}',f,u,(ledge+2.5+Dw)/2,y,y+H-.8,Dw-ledge-2.5,1.1,yaw=90,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist,cliff=(k,m+u)); bx('beam',f'{name}.{i}.{q}.lintel{e or ""}',f,u,(pt+ledge+2.6)/2,y+H-2.2,y+H-.8,ledge+2.6-pt+.2,1.1,yaw=90,on=[f'{name}.{i}.{q}.pier{e or ""}',f'{name}.{i}.{q}.wall{e or ""}'],col=col,g=name,dist=dist)      # over the passage, from pier to wall
+                bx('column',f'{name}.{i}.{q}.pier{e or ""}',f,u,pt*.5,y,y+H-.8,pt,pt,on=[f'{name}.{i}.{q}.street'],col=col,g=name,dist=dist); bx('wall',f'{name}.{i}.{q}.wall{e or ""}',f,u,(ledge+2.5+Dw)/2,y,y+H-.8,Dw-ledge-2.5,1.1,yaw=90,on=[f'{name}.{i}.{q}.floor'],col=col,g=name,dist=dist); bx('beam',f'{name}.{i}.{q}.lintel{e or ""}',f,u,(pt+ledge+2.6)/2,y+H-2.2,y+H-.8,ledge+2.6-pt+.2,1.1,strong='steel',yaw=90,on=[f'{name}.{i}.{q}.pier{e or ""}',f'{name}.{i}.{q}.wall{e or ""}'],col=col,g=name,dist=dist)      # over the passage, from pier to wall
                 db(f,u,-.25,y,y+H-.4,pt*.7,.7,0,tuple(v*.92 for v in col),dist=dist)
             ah=min(w*.5,H*.5); bx('beam',f'{name}.{i}.{q}.arch',f,0,.7,y+H-.8-ah,y+H-.8,w,1.3,on=[f'{name}.{i}.{q}.pier'],col=col,arch=(w/2-pt/2,0,ah-.7),g=name,dist=dist); rail(f,-w/2+pt/2,w/2-pt/2,.35,y,dist) if q else None
             x,z=f(0,ledge*.6); lamp(x,y+min(H-2,6.),z,(1.,.52,.2),6 if q else 4,dist,20.)
@@ -85,9 +85,9 @@ def ledge_and_duct():
         for i in range(n):
             m=s0+(s1-s0)*(i+.5)/n; f=on_wall(k,m,inv(k,m,y)-w)
             if stairhit(f,(s1-s0)/n,w+1.8,y-.45,y,0,(w+1.8)/2): continue                 # here the ledge comes out on a street of the stair
-            bx('slab',f'{name}{i}',f,0,(w+1.8)/2,y-.45,y,(s1-s0)/n+.05,w+1.8,on='rock',mat=5,col=STONE,g=f'{name}{i}',walk=True,cliff=(k,m)); db(f,-1,w*.5,y-1.5,y-.4,.35,w*.9,0,(.2,.2,.2))
+            bx('slab',f'{name}{i}',f,0,(w+1.8)/2,y-.45,y,(s1-s0)/n+.05,w+1.8,on='rock',mat=5,col=STONE,g=f'{name}{i}',walk=True,cliff=(k,m),clear=['u.carp*']); db(f,-1,w*.5,y-1.5,y-.4,.35,w*.9,0,(.2,.2,.2))
             rope((*f(-1.5,w-.25)[:1],y+1.1,f(-1.5,w-.25)[1]),(*f(1.5,w-.25)[:1],y+1.1,f(1.5,w-.25)[1]),.12,.03,(.35,.25,.1),3)
-    ledge(sb+7.6,CARP[0],LEDGE,'u.ledge'); ledge(sb-44,sb-7.6,LEDGE,'u.ledgeN')
+    ledge(sb+7.6,CARP[0]-.15,LEDGE,'u.ledge'); ledge(sb-44,sb-7.6,LEDGE,'u.ledgeN')
     P_=lambda s,y,out=1.1: (lambda q:(q[0],y,q[1]))(b.at(s,inv(k,s,y)-out)); r=.95; rust=(.36,.17,.09)
     s=sb-22; up=[P_(s,LEDGE+1.6,-2),P_(s,LEDGE+1.6,1.4),P_(s-17,72.5,1.4)]; sx=s-19.; lip=edge(k,sx,3); bk=back(k,sx,3)
     q0=b.at(sx,lip-1.4); q1=b.at(sx,lip+.6); q2=b.at(sx,bk-1.4); up+=[(q0[0],73.,q0[1]),(q0[0],99.4,q0[1]),(q2[0],99.4,q2[1])]

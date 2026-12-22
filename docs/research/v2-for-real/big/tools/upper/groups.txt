@@ -4,7 +4,7 @@ gold|u.gold*
 carp|u.carp*,u.ledge*
 beach|u.beach*
 crown|u.last*,u.engine1,u.engine2,u.engine3,u.engine5,u.engine6,u.shed*,u.switchhouse,u.fung
-rich|u.rich*,u.gap*,u.gallery,u.engine7,u.engine8,u.engine9,u.engine10
+rich|u.rich*,u.gap*,u.gallery*,u.engine7,u.engine8,u.engine9,u.engine10
 kites|u.kite*,u.tall*,u.yard*,u.enginehouse,u.engine4,u.kr*
 gardens|u.garden*,u.teahouse,u.cloudbridge,u.footbridge*,u.villa*,u.richA*,u.lastlawn*
 mover|u.mover,u.bridgehead

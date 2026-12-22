@@ -60,8 +60,7 @@ def kite_rack(b,u,d,rn,L=3.4):
     """a frame of bamboo as tall as a door and a half, hung with kites for sale"""
     for e in (-L/2,L/2): b.rod((u+e,0,d-.35),(u+e,2.9,d),.035,11,(.52,.38,.16)); b.rod((u+e,0,d+.35),(u+e,2.9,d),.035,11,(.52,.38,.16))
     for h in (1.55,2.85): b.rod((u-L/2-.2,h,d),(u+L/2+.2,h,d),.03,11,(.52,.38,.16))
-    for h,z in ((2.15,-.06),(.95,-.2)):
-        for i in range(4): paper_kite(b,u-L/2+(i+.5)*L/4,h+rn.uniform(-.06,.06),d+z,rn.uniform(.66,.84),rn,turn=rn.uniform(-9,9))
+    for e in (-1,1): paper_kite(b,u+e*L*.25,1.75,d-.08,1.35,rn,turn=e*4)
 def patched(f,L,v0,v1,y,dd,rn):
     """a floor nobody laid in one go: slabs of every size and age, joints that do not meet, one drain with bars. Dry"""
     u=-L/2

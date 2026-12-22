@@ -1,6 +1,11 @@
 # ================================================================================================ 1. Goodnight Bridge
 def crossing(x0,x1): return [q for q in sorted({f'arch.deck{int((x+172.5)//23)+1}' for x in (x0,x1)}) if q in IX]
 STUDIO=(-34.2,34.2,95.,107.)                             # Shing's studio: x edges, floor, roof of the great stage
+IRON_=(.24,.20,.17)
+def zhen_roof(f,L,W,y,dd):
+    """M14: a bare roof across the way from the white ward. A low wall, one stool, a line with nothing on it"""
+    db(f,0,W/2,y,y+.06,L-.1,W-.1,2,(.25,.24,.22),dist=dd); [db(f,0,W/2+e*(W/2-.1),y,y+.7,L,.2,0,(.40,.38,.34),dist=dd) for e in (-1,1)]; [db(f,e*(L/2-.1),W/2,y,y+.7,.2,W,0,(.40,.38,.34),dist=dd) for e in (-1,1)]
+    db(f,.6,W-1.6,y+.42,y+.48,.36,.36,11,WOOD,dist=dd); [db(f,.6+a*.13,W-1.6+b*.13,y,y+.42,.04,.04,11,WOOD,dist=dd) for a in (-1,1) for b in (-1,1)]; [pipe((*f(u,1.2)[:1],y,f(u,1.2)[1]),(*f(u,1.2)[:1],y+2.,f(u,1.2)[1]),.03,(.4,.4,.4)) for u in (-L/2+.6,L/2-.6)]; rope((*f(-L/2+.6,1.2)[:1],y+1.9,f(-L/2+.6,1.2)[1]),(*f(L/2-.6,1.2)[:1],y+1.9,f(L/2-.6,1.2)[1]),.15,.015); note("Zhen's roof",f,y)
 def bridge():
     Y,zc=K.ADECK,K.AZ; rn=random.Random('goodnight'); N=F(0,zc,0); S=F(0,zc,180); fr_=3.25; dep=6.3                 # N: houses on the far side, S: houses on the start's side; both front the street
     for f,sg in ((N,1),(S,-1)):                          # f(u,v): v=0 is the middle of the street
@@ -13,15 +18,17 @@ def bridge():
             if north and x<1.8 and x+w>-9.4: x=2.; continue                       # the covered way to the White Wards comes in here
             if inn: x+=2.; continue
             if abs(xm+104)<7 or abs(xm+62)<7 or abs(xm-66)<7 or abs(xm-112)<7: x+=2.; continue                         # the four gate houses
+            if -93<xm<-83:                               # the gap: no houses on either side, a low rail, the drop and the city below
+                rail(g,-w/2-.5,w/2+.5,2.6,Y,17,(.36,.09,.06)); g_=g.by(rn.uniform(-1.5,1.5),1.5); db(g_,0,0,Y+.4,Y+.48,2.2,.4,11,WOOD,dist=17); [db(g_,e_*.9,0,Y,Y+.4,.1,.35,0,IRON_,dist=17) for e_ in (-1,1)]; people(g,-w/2,w/2,1.9,2.3,Y,2,rn); lantern(*[g(w/2,2.5)[0],Y+2.7,g(w/2,2.5)[1]],.26,i=1.5,d=17); x+=2.; continue
             if rn.random()<.09 and not inn: x+=rn.uniform(3.5,6); lamp(*[g(0,2)[0],Y+4,g(0,2)[1]],i=4,d=17); q+=1; continue
             nf=1 if inn else rn.choice((2,2,3,3,4,4,5)); d_=dep if not inn else 3.2
             hh=nf*3+.5
-            if not (north and q==26) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof'))
+            if not (north and q==26) and not hit(g,-w/2,w/2,.1,d_,Y,Y+hh): house(f'u.bridge{"N" if north else "S"}{q}',g,w-.25,d_,Y,nf,on=crossing(x,x+w),fix=crossing(x,x+w),dist=17,strong='steel' if nf>4 else 'timber',rn=random.Random(f'gb{sg}{q}'),back=True,kind='shop' if rn.random()<.3 else 'old',lit=.6,dens=1.25,style='both',top='bare' if north and 37<xm<47 else 'pitch' if (rn.random()<.45 and not inn) else ('none' if inn else 'roof')); north and 37<xm<47 and zhen_roof(g,w-.25,d_,Y+hh,17)
             q+=1; x+=w+(0. if rn.random()<.6 else rn.uniform(.8,1.8))
     # four gate houses: two houses, a slab across both, and rooms on it, all cast together: the street goes through underneath
     for q,(x,nf) in enumerate(((-104,5),(-62,6),(66,6),(112,5))):
         G=f'u.gate{q}'; red=q in(1,2); g=N.by(x,0)
-        for f,sg in ((N,1),(S,-1)): house(f'{G}.{"N" if sg>0 else "S"}',f.by(x*sg,fr_+.1),9.6,6.1,Y,2,on=crossing(x-4.5,x+4.5),dist=17,strong='steel',rn=random.Random(f'gate{q}{sg}'),back=True,lit=.6,top='none',mat=11 if red else 1,col=RED if red else (.30,.27,.22),g=G)
+        for f,sg in ((N,1),(S,-1)): house(f'{G}.{"N" if sg>0 else "S"}',f.by(x*sg,fr_+.1),9.6,6.1,Y,2,on=crossing(x-4.5,x+4.5),fix=crossing(x-4.5,x+4.5),dist=17,strong='steel',rn=random.Random(f'gate{q}{sg}'),back=True,lit=.6,top='none',mat=11 if red else 1,col=RED if red else (.30,.27,.22),g=G)
         bx('slab',G+'.deck',g,0,0,Y+6.5,Y+7.3,10.2,19.1,on=[G+'.N',G+'.S'],mat=0,col=(.30,.24,.19),g=G,dist=17,walk=True); y=Y+7.3; h=3.*(nf-3)
         bx('shell',G+'.over',g,0,0,y,y+h,9.,17.6,on=[G+'.deck'],mat=11 if red else 1,col=RED if red else (.28,.22,.17),em=.75,g=G,dist=17,strong='timber'); pitch(g.by(0,0,90),0,0,y+h,19.,10.6,3.4,17,(.10,.15,.14),6); w2=g.by(0,0,90); bx('shell',G+'.lantern',g,0,0,y+h,y+h+5.4,5.,6.,on=[G+'.over'],mat=11,col=RED if red else WOOD,em=1.,g=G,dist=17,strong='timber') if red else None; pitch(w2,0,0,y+h+5.4,8.,7.,2.4,17,(.10,.15,.14)) if red else None
         for e in (-1,1):
@@ -32,13 +39,13 @@ def bridge():
     dx=(x1-x0-1.2)/n
     for i in range(n+1):                                 # thirteen frames: a fin at each side of the street, a deep beam across, cast in one with the floor
         x=x0+.6+dx*i
-        for e in (-1,1): bx('wall',f'{G}.fin{i}.{e}',N,x,e*6.6,Y,y0-2.,5.4,.4,yaw=90,on=crossing(x,x),col=(.34,.30,.26),g=G,dist=17,strong='steel')
+        for e in (-1,1): bx('wall',f'{G}.fin{i}.{e}',N,x,e*6.6,Y,y0-2.,5.4,.4,yaw=90,on=crossing(x,x),fix=crossing(x,x),col=(.34,.30,.26),g=G,dist=17,strong='steel')
         bx('beam',f'{G}.cross{i}',N,x,0,y0-2.,y0-.02,18.6,.6,yaw=90,on=[f'{G}.fin{i}.-1',f'{G}.fin{i}.1'],col=(.32,.28,.24),g=G,dist=17,strong='steel')
         if i<n:
             xm=x+dx/2; bx('slab',f'{G}.floor{i}',N,xm,0,y0-.02,y0+.28,dx+.02,18.6,on=[f'{G}.cross{i}',f'{G}.cross{i+1}'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')
             for f,sg in ((N,1),(S,-1)):
                 if sg>0 and -9.6<xm<1.8: continue        # the covered way to the White Wards
-                g=f.by(xm*sg,fr_+.6); house(f'u.stall{i}.{"N" if sg>0 else "S"}',g,dx-1.1,4.6,Y,1,on=crossing(xm,xm),dist=17,rn=random.Random(f'stall{i}{sg}'),lit=.7,top='none',strong='timber')
+                g=f.by(xm*sg,fr_+.6); house(f'u.stall{i}.{"N" if sg>0 else "S"}',g,dx-1.1,4.6,Y,1,on=crossing(xm,xm),fix=crossing(xm,xm),dist=17,rn=random.Random(f'stall{i}{sg}'),lit=.7,top='none',strong='timber')
     bx('shell',f'{G}.stage',N,0,0,y0+.28,y1,x1-x0-2.4,17.,on=[f'{G}.floor{i}' for i in range(n)],mat=9,col=(.33,.24,.14),em=.85,g=G,dist=17,strong='steel',rho=1.2)          # one great empty hall: walls, a roof and a balcony, no floors between
 
     bx('slab',f'{G}.roof',N,0,0,y1,y1+.3,x1-x0-.6,18.6,on=[f'{G}.stage'],mat=2,col=PAVE,g=G,dist=17,walk=True,strong='steel')

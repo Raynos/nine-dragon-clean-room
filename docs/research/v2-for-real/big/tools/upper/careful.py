@@ -87,14 +87,14 @@ def run(names,quiet=False):
     sel=[copy.deepcopy(q) for q in T.pick(names)]; ids={q['id'] for q in sel}
     if not sel: print('== nothing called',names); return None
     miss=sorted({o for q in sel for o in q['on'] if o!='rock' and o not in ids}); empty=[n for n in names.split(',') if not T.pick(n)]; d,notes=T.export(sel,names)
-    if os.environ.get('FINE')=='1': d=T.fine(d)
+    if os.environ.get('FINE'): d=T.finer(d)
     if LOAD()!=1: heavier(d,LOAD())
     side=os.environ.get('CROWD'); off=crowd(d,side) if side else 0; c0=T.City(copy.deepcopy(d),log=lambda *a:None); T.touching(d,c0); _,want,got_,lost=T.set_wind(d,c0); bad=honest_rock(d,sel); o,dup=statics(sel)
     c=WD.put(T.City(d,log=lambda *a:None)); old=os.environ.get('FAST')!='1'; t0=time.time(); r=core.Run(c,log=lambda *a:None,**({} if old else dict(max_rounds=1))).go()
     if old: s=r.summary(); rep=r.report()
     else: a_=stand.run(d,threads=5); s=a_.summary(); rep=a_.report()
     dn=[q for q in rep if q["fell"]>0]; hot=sorted([q for q in rep if q['load']>=60 and not q['fell']],key=lambda q:-q['load']); own=[q for q in dn if mine(q['id'])]; seats,punch=after(c,r)
-    print(f"== {names if len(names)<140 else names[:120]+' ...'} | {'REPAIRED' if old else 'fast'} tester, {time.time()-t0:.0f} s | load x{LOAD():g} crowd {side or 'everywhere'}{', small blocks' if os.environ.get('FINE')=='1' else ''} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind {'one share for all' if os.environ.get('GUST')=='group' else 'wind.py'} x{d['wind']:.2f}, {max(want)/1000:.1f} MN | no private help: same pieces as teststand.py\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
+    print(f"== {names if len(names)<140 else names[:120]+' ...'} | {'REPAIRED' if old else 'fast'} tester, {time.time()-t0:.0f} s | load x{LOAD():g} crowd {side or 'everywhere'}{', small blocks' if os.environ.get('FINE') else ''} | pieces {len(sel)} of mine {sum(q.get('own')=='upper' for q in sel)}, blocks {s['of']}, wind {'one share for all' if os.environ.get('GUST')=='group' else 'wind.py'} x{d['wind']:.2f}, {max(want)/1000:.1f} MN | no private help: same pieces as teststand.py\n   FELL {s['fell']} (mine {sum(q['fell'] for q in own)}) rounds {s['rounds']} | over 60%: {len(hot)} | building feet over 100%: {sum(q[0]>=100 for q in seats)}, over 60%: {sum(q[0]>=60 for q in seats)} | punching over 100%: {sum(q[0]>=100 for q in punch)}",flush=True)
     if miss: print('   MISSING UNDERNEATH',len(miss),miss[:5])
     if empty: print('   NO SUCH GROUP',empty)
     if c.err: print('   input errors',len(c.err),c.err[:3])

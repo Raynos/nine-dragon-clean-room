@@ -72,9 +72,13 @@ def back_ok(f,w,y,walk):
 def rock_from(x,z,yaw,y,v0=-14.,v1=14.):
     """how far along v (into the hill) from x,z the real rock first stands as high as y. None if it never does"""
     a=math.radians(yaw); v=np.arange(v0,v1,.05); h=height(x+math.sin(a)*v,z+math.cos(a)*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else None
-def house(name,f,w,dep,y,nf,on='rock',shop=True,dist=None,strong=None,col=None,lit=.45,kind='old',rn=None,fh=3.,top='roof',mat=1,back=False,dens=1.1,g=None,walk=3.2,style='sun',busy=1.):
+PLACES={}
+def note(nm,f,y): PLACES[nm]=(round(f.x),round(y),round(f.z)); print('place',nm,PLACES[nm])
+def rock_top(f,u,v): return float(ground(*f(u,v)))
+def house(name,f,w,dep,y,nf,on='rock',shop=True,dist=None,strong=None,col=None,lit=.45,kind='old',rn=None,fh=3.,top='roof',mat=1,back=False,dens=1.1,g=None,walk=3.2,style='sun',busy=1.,fix=None):
     """one house: its front is the line v=0 of the frame, and it stands behind it"""
-    rn=rn or random.Random(name); h=nf*fh+.5; id=bx('shell',name,f,0,dep/2,y,y+h,w,dep,on=on,mat=mat,col=col or rn.choice(HOME),em=lit,g=g or name,dist=dist,strong=strong or ('timber' if nf<=4 else 'rc'),seed=rn.randrange(9999)); dd=P[-1]['dist']
+    if on=='rock' and w>2. and dep>2. and min(rock_top(f,u,v) for u in (-w/2,0,w/2) for v in (0,dep/2,dep))>y-.3: on=[bx('foundation',name+'.base',f,0,dep/2,y-2.2,y,w,dep,on='rock',col=(.42,.41,.38),g=g or name,dist=dist)]
+    rn=rn or random.Random(name); h=nf*fh+.5; id=bx('shell',name,f,0,dep/2,y,y+h,w,dep,on=on,mat=mat,col=col or rn.choice(HOME),em=lit,g=g or name,dist=dist,strong=strong or ('timber' if nf<=4 else 'rc'),seed=rn.randrange(9999),**(dict(fix=fix) if fix else {})); dd=P[-1]['dist']
     if shop: shopfront(f,id,w,y,h+4,dd,rn,walk if back_ok(f,w,y,walk) else 1.,style,busy)
     y0=y+(3.9 if shop else .3)
     if h>4.5: grow(f,w,y0,y+h-.3,0,f.yw,dd,rn,dens); mess(f,w,y0,y+h-.2,0,dd,rn,kind)
@@ -119,7 +123,7 @@ def lane(name,k,s0,s1,off,w,y,step=8.,keepclear=True,lit=True):
         L_=math.dist(pa,pc)/2; yq=math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0]); off_=[1 for u in (-.8,0,.8) for v in (-.4,.4) if float(ground(m[0]+u*L_*math.cos(yq)+v*w*math.sin(yq),m[1]-u*L_*math.sin(yq)+v*w*math.cos(yq)))<y-1.5]
         if stairhit(F(m[0],m[1],math.degrees(yq)),L_*2,w,y-.6,y): continue      # the stair's own top floor is the street here
         if len(off_)>1: continue                             # past the edge of the rock: no street there
-        add('slab',f'{name}{i}',(m[0],y-.3,m[1]),(math.dist(pa,pc)+1.1,.75,w),math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])),on='rock',mat=2,col=PAVE,g=f'{name}{i}',walk=True)
+        add('slab',f'{name}{i}',(m[0],y-.3,m[1]),(math.dist(pa,pc)+1.1,.75,w),math.degrees(math.atan2(-(pc[1]-pa[1]),pc[0]-pa[0])),on='rock',mat=2,col=PAVE,g=f'{name}{i}',walk=True,clear=['u.*','rise.*'])
         LANES.append((name,m[0],y+.075,m[1],math.dist(pa,pc)+.4,w,math.degrees(yq),b.at((a+c)/2,off((a+c)/2)+w/2+1.)))
         if lit and i%2: lamp(m[0],y+4.4,m[1],i=3.2)
 def rail(f,u0,u1,v,y,dd=None,col=(.12,.11,.10)): db(f,(u0+u1)/2,v,y,y+1.1,abs(u1-u0),.1,3,col,t=3,p=(1.7,0),dist=dd)

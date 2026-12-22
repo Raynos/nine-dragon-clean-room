@@ -1,13 +1,12 @@
 # ================================================================================================ 12. places the missions, the bosses and the side stories need, and what was still owed
-IRON=(.24,.20,.17); PLACES={}
-def free(L,D,y,near,h=5.,far=90.,step=3,flat=.7,yaws=range(0,360,30)):
+IRON=(.24,.20,.17)
+def free(L,D,y,near,h=5.,low=.6,far=90.,step=3,flat=.7,yaws=range(0,360,30)):
     """the nearest flat, empty ground at height y, big enough for L by D; its frame has v=0 in the middle"""
     C=[(math.hypot(x-near[0],z-near[1]),x,z) for x in np.arange(-244,245,step) for z in np.arange(-244,245,step) if math.hypot(x-near[0],z-near[1])<far and abs(float(ground(x,z))-y)<flat]
     for _,x,z in sorted(C):
         for yw in yaws:
             f=F(x,z,yw); C4=[f(u,v) for u in (-L/2,0,L/2) for v in (-D/2,0,D/2)]
-            if max(abs(c) for p in C4 for c in p)<247 and all(abs(float(ground(*p))-y)<flat for p in C4) and not hit(f,-L/2,L/2,-D/2,D/2,y+.6,y+h) and not taken(x,z,min(L,D)/2,y,y+h): return f
-def note(nm,f,y): PLACES[nm]=(round(f.x),round(y),round(f.z)); print('place',nm,PLACES[nm])
+            if max(abs(c) for p in C4 for c in p)<247 and all(abs(float(ground(*p))-y)<flat for p in C4) and not hit(f,-L/2,L/2,-D/2,D/2,y+low,y+h) and not taken(x,z,min(L,D)/2,y,y+h) and not any(taken(*p,.3,y,y+h) for p in C4): return f
 def staff_room():
     """M7: the room where the lift's forty actors change. The lift itself belongs to the skeleton; it ends at the gate drawn here"""
     y=145.; dd=21; g='u.staff'; rn=random.Random('staff'); best=None
@@ -91,13 +90,14 @@ def boss_rooms():
         if i==2: note("Kwok's kitchen",F(*f(0,v-3),0),66.)
     dd=20; fb,fc=rich_frame('B'),rich_frame('C'); y=146.; v=-5.3              # Yeung: forty metres of glass from the middle of tower B to the middle of tower C; the open part hangs over the gap
     (p,ea),(q,eb)=min((((fb(a*12.,v),a),(fc(b_*13.,v),b_)) for a in (-1,1) for b_ in (-1,1)),key=lambda t:math.dist(t[0][0],t[1][0])); L=math.dist(p,q); yw=math.degrees(math.atan2(-(q[1]-p[1]),q[0]-p[0])); f=F((p[0]+q[0])/2,(p[1]+q[1])/2,yw)
-    for f_,e_,w_,o_ in ((fb,ea,12.,'u.richB.s1'),(fc,eb,13.,'u.richC.front')): bx('beam','u.gallery.seat'+o_[6],f_,e_*(w_+1.2),v,y-2.4,y,2.4,5.4,on=[o_],col=(.55,.52,.46),g='u.gallery',dist=dd)          # a concrete corbel on each tower; the glass box lies on both and is free to slide on one
+    gap=L-.05-.12; bx('beam','u.gallery.seatB',fb,ea*(12.+gap/2),v,y-2.,y,gap,5.4,on=['u.richB.s1'],col=(.55,.52,.46),g='u.gallery',dist=dd,strong='steel')          # it all hangs from tower B. The two towers settle and sway each in its own way, so there is a gap of 12 cm at tower C under a hinged plate
+    db(fb,ea*(12.+gap+.05),v,y,y+.06,1.1,4.2,3,(.42,.33,.16),dist=dd)
     note("Yeung's gallery",f,y)
-    bx('shell','u.gallery',f,0,0,y,y+4.4,L-.5,4.4,on=['u.gallery.seatB','u.gallery.seatC'],mat=9,col=(.55,.46,.30),em=.9,g='u.gallerybox',dist=dd,strong='steel',pin=['u.gallery.seatB','u.gallery.seatC']); db(f,0,0,y+4.4,y+4.8,L+.2,5.2,0,(.55,.52,.46),dist=dd); db(f,0,0,y-.4,y,L+.2,5.2,0,(.55,.52,.46),dist=dd)
+    bx('shell','u.gallery',fb,ea*(12.+gap/2),v,y,y+4.4,gap-.1,4.4,on=['u.gallery.seatB'],mat=9,col=(.55,.46,.30),em=.9,g='u.gallery',dist=dd,strong='steel'); db(f,0,0,y+4.4,y+4.8,L+.2,5.2,0,(.55,.52,.46),dist=dd); db(f,0,0,y-.4,y,L+.2,5.2,0,(.55,.52,.46),dist=dd)
     for e in (-1,1): [db(f,u,e*2.4,y,y+4.4,.16,.16,3,(.5,.4,.2),dist=dd) for u in np.linspace(-L/2,L/2,6)]
     for u in (-L/3,0,L/3): lamp(*[f(u,0)[0],y+3.6,f(u,0)[1]],(1.,.78,.42),6,dd)
     print('gallery over the gap',round(L,1),'m, middle to middle',round(math.dist((fb.x,fb.z),(fc.x,fc.z)),1))
-    dd=19; s=sW(-88); e6=on_wall('W',s,edge('W',s,5)+11.); f=free(20,10,200.,(e6.x,e6.z),h=4.) or free(16,10,200.,(e6.x,e6.z),h=4.); g='u.fung'      # Fung: an iron deck behind the sixth engine, which hums when the engine turns
+    dd=19; s=sW(-88); e6=on_wall('W',s,edge('W',s,5)+11.); f=free(20,10,200.,(e6.x,e6.z),h=4.,low=.15) or free(16,10,200.,(e6.x,e6.z),h=4.,low=.15); g='u.fung'      # Fung: an iron deck behind the sixth engine, which hums when the engine turns
     if f:
         note("Fung's deck",f,200.); L=20. if not hit(f,-10,10,-4,4,200.6,204) else 16.
         for a in np.linspace(-L/2+1,L/2-1,5): bx('foundation',f'{g}.sill{a:.0f}'.replace('-','m'),f,a,0,199.2,200.5,.8,7.4,on='rock',col=CONC,g=g,dist=dd)
@@ -107,9 +107,10 @@ def boss_rooms():
         MINE.append((f.x,f.z,10,199,206))
 def side_places():
     # 10, the medicine store, is in Coffin Row at -44: the under city builds it
-    xd,zd=TOWER['drum'][:2] if 'drum' in TOWER else (0,0); f=free(15,10,0.,(xd,zd),h=7.,far=110)      # 30: Air Works' front hall, with Miss Ngan's desk
+    xd,zd=TOWER['drum'][:2] if 'drum' in TOWER else (0,0); f=free(15,10,0.,(xd,zd),h=19.,far=110)      # 30: Air Works' front hall, with Miss Ngan's desk
     if f:
-        note('front hall, complaints desk',f,0.); g=f.by(0,-3.5); house('u.fronthall',g,14.6,8.,0.,2,rn=random.Random('hall'),kind='rich',lit=.8,strong='rc',shop=False,col=(.52,.50,.45),fh=3.4); dd=P[-1]['dist']; db(g,0,-.2,.1,3.4,6.,.2,9,(.6,.5,.32),em=1.,dist=dd); db(g,0,-.4,4.2,5.7,9.,.3,4,(1.,.80,.46),dist=dd,seed=93); lamp(*[g(0,-1.6)[0],3.6,g(0,-1.6)[1]],(1.,.8,.5),7,dd); MINE.append((f.x,f.z,8,0,8))
+        note('front hall, complaints desk',f,0.); g=f.by(0,-3.5); house('u.fronthall',g,14.6,8.,0.,2,rn=random.Random('hall'),kind='rich',lit=.8,strong='rc',shop=False,col=(.52,.50,.45),fh=3.4); dd=P[-1]['dist']; db(g,0,-.2,.1,3.4,6.,.2,9,(.6,.5,.32),em=1.,dist=dd); db(g,0,-.4,4.2,5.7,9.,.3,4,(1.,.80,.46),dist=dd,seed=93); lamp(*[g(0,-1.6)[0],3.6,g(0,-1.6)[1]],(1.,.8,.5),7,dd); house('u.records',g.by(0,.2),14.2,7.6,7.3,3,on=['u.fronthall'],rn=random.Random('records'),kind='new',lit=.35,strong='rc',shop=False,col=(.46,.45,.41),fh=3.1,top='roof',dist=dd)      # 12: the records hall over it, drawers from floor to roof behind tall narrow windows
+        [db(g,u,.1,8.2,15.6,.75,.2,9,(.55,.62,.50),em=.8,dist=dd) for u in np.arange(-6,6.1,1.5)]; note('records hall',g,7.3); MINE.append((f.x,f.z,8,0,18))
     t=next((q for q in P if q['id']=='u.tall3'),None)                          # 18: an ordinary upper tower: the rope store on its roof, four ropes and a cradle down its face
     if t:
         f=F(t['c'][0],t['c'][2],t['yaw']); y=t['c'][1]+t['size'][1]/2; L,H,D=t['size']; dd=21; note("the riggers' tower",f,y); db(f,L*.2,1.,y+.4,y+2.9,3.,2.4,3,(.30,.16,.10),dist=dd)

@@ -57,7 +57,7 @@ def roof_bridges(T,rn,most=130):
             if not 2.<gap<13.: continue
             a=(f.x+dx*(t0-.7),f.z+dz*(t0-.7)); flat=abs(y-b1)<.05; c=(g.x-dx*(t1-(.7 if flat else .3)),g.z-dz*(t1-(.7 if flat else .3))); yw=math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])); m=F((a[0]+c[0])/2,(a[1]+c[1])/2,yw); w=rn.choice((1.5,1.8,2.2)); dep=max(.6,gap/11)
             if hit(m,-gap/2+.5,gap/2-.5,-w/2,w/2,y-1.4,y+2.8): continue
-            id=f'u.roofwalk{n}'; Lb=math.dist(a,c); x,z=m(0,0); add('truss',id,(x,y+.02+dep-dep/2,z),(Lb,dep,w),yw,on=[q['id'],b['id']],mat=22,g=id,walk=True); P[-1]['truss']=True; dd=P[-1]['dist']; yd=y+.02+dep
+            id=f'u.roofwalk{n}'; Lb=math.dist(a,c); x,z=m(0,0); add('truss',id,(x,y+.02+dep-dep/2,z),(Lb,dep,w),yw,on=[q['id'],b['id']],pin=[q['id'] if flat else b['id']],mat=22,g=id,walk=True); P[-1]['truss']=True; dd=P[-1]['dist']; yd=y+.02+dep
             db(m,0,0,yd-.14,yd+.02,Lb,w,rn.choice((2,3,11)),rn.choice((PAVE,(.24,.15,.09),(.20,.22,.23))),dist=dd)
             for e in (-1,1): rail(m,-Lb/2,Lb/2,e*w/2,yd,dd,rn.choice(((.40,.08,.05),(.10,.10,.10),(.12,.25,.28)))); pipe((*m(-Lb/2,e*w/2)[:1],yd-dep,m(-Lb/2,e*w/2)[1]),(*m(Lb/2,e*w/2)[:1],yd-dep,m(Lb/2,e*w/2)[1]),.09,(.25,.12,.09)); [pipe((*m(-Lb/2+Lb*q/4,e*w/2)[:1],yd-(dep if q%2 else .1),m(-Lb/2+Lb*q/4,e*w/2)[1]),(*m(-Lb/2+Lb*(q+1)/4,e*w/2)[:1],yd-(.1 if q%2 else dep),m(-Lb/2+Lb*(q+1)/4,e*w/2)[1]),.06,(.25,.12,.09)) for q in range(4)]
             if rn.random()<.4: db(m,0,0,yd+2.5,yd+2.6,Lb*.9,w+.7,3,rn.choice((TIN,(.42,.10,.07),(.13,.22,.26))),dist=dd); [db(m,s*Lb*.42,e*w/2,yd,yd+2.5,.08,.08,0,(.2,.2,.2),dist=dd) for s in (-1,1) for e in (-1,1)]
@@ -80,7 +80,7 @@ def cliffstair(id,k,m,y0,y1,rn,run=5.2,rise=3.2):
     while y<y1-.5:
         y2=min(y+rise,y1); sg=1 if q%2 else -1; m2=m+sg*run/2; d=inv(k,m2,y2); f=on_wall(k,m2,d)
         if shut_in(f,y2) or hit(f,-1.3,1.3,-1.8,-.4,y2-.6,y2+2.4,keeps=False) or any(rock_at(f,u,y2)>.7 for u in (-1.2,0,1.2)) or max(rock_from(*f(u,0),f.yw,y2) or 9. if rock_from(*f(u,0),f.yw,y2) is not None else 9. for u in (-1.12,0,1.12))>.7: return q
-        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2)); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=16; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
+        bx('slab',f'{id}.{q}',f,0,0.,y2-.35,y2,2.5,3.6,on='rock',mat=2,col=STONE,g=f'{id}.{q}',walk=True,cliff=(k,m2),strong='steel'); dd=P[-1]['dist']; rail(f,-1.25,1.25,-1.75,y2,dd,(.36,.09,.06)); n=16; g=on_wall(k,m,inv(k,m,(y+y2)/2)-1.)
         for s in range(n): t=(s+.5)/n; db(g,-sg*run/2+sg*(run*t),0,y+(y2-y)*t-.12,y+(y2-y)*t+.02,run/n+.05,1.5,3,(.23,.22,.21),dist=dd)
         for v in (-.8,.8): a,c=g(-sg*run/2,v),g(sg*run/2,v); pipe((a[0],y-.1,a[1]),(c[0],y2-.1,c[1]),.13,(.36,.09,.06)); pipe((a[0],y+1.,a[1]),(c[0],y2+1.,c[1]),.05,(.36,.09,.06))
         if q%3==0: db(f,0,-.3,y2+2.5,y2+2.6,3.,3.4,3,(.42,.10,.07),dist=dd); lamp(*[f(0,-.8)[0],y2+2.2,f(0,-.8)[1]],i=2.6,d=dd); lantern(*[f(1.1,-1.6)[0],y2+2.2,f(1.1,-1.6)[1]],.22,i=1.2,d=dd)
@@ -191,6 +191,7 @@ def weigh(start):
     print(f'weight of what is hung on or stood on my buildings: {W.sum()/1000:.0f} MN on {(W>0).sum()} pieces')
 import collections, bisect
 from ground import height
+if part('places'): _A.clear(); seven_doors(); _A.clear(); water_main(); _A.clear()      # upper_l.py draws them; they come before the bare cliff is filled
 if part('dense'):
     _A.clear(); _r=random.Random('dense'); cliffs(_r); shelves(_r); _A.clear(); _T=bare_tops(); print('bare roofs',len(_T))
     for f_,L_,W_,y_,q_ in _T: roofscape(f_,L_,W_,y_,q_['dist'],random.Random(q_['id']),rich=q_['id'].startswith(('u.rich','u.villa','u.new')))

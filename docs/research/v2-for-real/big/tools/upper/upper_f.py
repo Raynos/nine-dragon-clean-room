@@ -4,7 +4,7 @@ def lean(name,k,j,s0,s1,rn,hmax,dep=11.5,off=4.6):
     """a run of tall narrow houses that stand on the shelf and lean their backs on the cliff: each its own height and its own colour, some with a door on the roof to the street above"""
     lo=TOPS[k][j-1]; hi=TOPS[k][j]; s=s0; q=0
     while s<s1-6:
-        w=min(rn.choice((8.,9.5,11.,13.,15.)),s1-s); m=s+w/2; d0=max(front(k,m,lo+1),edge(k,m,j-1)+off); f=on_wall(k,m,d0); dp=min(dep,back(k,m,j-1)-d0-.4); fh=rn.choice((2.9,3.,3.2)); nf=int(min(hmax,rn.choice((.35,.5,.62,.75,.9,1.04))*(hi-lo),dp*4.6 if w<12 else dp*5.)/fh); top=lo+nf*fh+.5
+        w=min(rn.choice((8.,9.5,11.,13.,15.)),s1-s); m=s+w/2; d0=max(front(k,m,lo+1),edge(k,m,j-1)+off); f=on_wall(k,m,d0); dp=min(dep,back(k,m,j-1)-d0-.4); fh=rn.choice((2.9,3.,3.2)); nf=int(min(hmax,rn.choice((.35,.5,.62,.75,.9,1.04))*(hi-lo),dp*4.6 if w<12 else dp*5.,w*4.4)/fh); top=lo+nf*fh+.5
         blocked=any(k_==k and abs(s_-m)<w/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP)
         while nf>1 and not blocked and (taken(*f(0,dp/2),w/2-1.6,lo+1,top) or stairhit(f,w,dp,lo+.4,top+1.5,0,dp/2,.1) or hit(f,-w/2,w/2,.1,dp,lo+.4,top+1.5)): nf-=2; top=lo+nf*fh+.5
         if nf>1 and dp>5 and not blocked:
@@ -19,6 +19,7 @@ def terrace(name,k,j,s0,s1,lv,rn):
         if any(k_==k and abs(s_-s)<L/2+w_ and y0<top and y1>lo for k_,s_,w_,y0,y1 in STRIP): continue
         if rn.random()<.45: stop=rn.choice([q for q in range(max(1,n-3),n+1)])
         m=stop
+        while m>0 and L<6.3 and lv[m]-lo>L*4.4: m-=1      # a bay four metres wide does not stand fifty metres tall by itself
         while m>0 and (taken(*f(0,5.),L/2-1.6,lo+1,lv[m]) or hit(f,-L/2,L/2,.1,dep(lo)-.6,lo+.4,lv[m]+1.)): m-=1
         if m<1 or back(k,s,j-1)-d0<6. or shut_in(f,lv[1],L) or any(deep_in(f(0,4.6)[0],y_,f(0,4.6)[1],2.) for y_ in lv[1:m+1]): continue
         last=[bx('foundation',f'{name}.foot{i}',f,0,dep(lo)/2,lo-4.,lo+.1,L,dep(lo),on='rock',col=CONC,g=name)]; dd=P[-1]['dist']

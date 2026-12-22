@@ -63,7 +63,7 @@ def four_towers():
     add('column',g+'.core0',(x0,(150.+BY)/2,z0),(6.4,BY-150.,6.4),f.yw,on=[g+'.s1'],col=CONC,g=g,dist=dd); BH=9.5
     for i in range(8): a=2*math.pi*(i+.5)/8; add('column',f'{g}.ring{i}',(x0+11.2*math.cos(a),BY+BH/2,z0+11.2*math.sin(a)),(1.5,BH,1.5),-math.degrees(a),on=[f'{g}.fl3.{2*i}',f'{g}.fl3.{(2*i+1)}'],col=(.72,.58,.30),g=g,dist=dd); pipe((x0+11.2*math.cos(a),BY,z0+11.2*math.sin(a)),(x0+11.2*math.cos(a),BY+BH,z0+11.2*math.sin(a)),1.05,(.70,.55,.26))
     add('column',g+'.core1',(x0,BY+BH/2,z0),(5.4,BH,5.4),f.yw,on=[g+'.core0'],mat=11,col=(.40,.10,.06),em=.8,g=g,dist=dd)
-    for i in range(16): a=2*math.pi*(i+.5)/16; L=2*17.6*math.tan(math.pi/16); add('slab',f'{g}.lid.{i}',(x0+math.cos(a)*10.3,BY+BH+.7,z0+math.sin(a)*10.3),(L,1.4,14.6),90-math.degrees(a),on=[f'{g}.ring{i//2}',g+'.core1'],mat=0,col=(.62,.58,.50),g=g,dist=dd); dress((x0+math.cos(a)*17.3,BY+BH/2,z0+math.sin(a)*17.3),(L*.99,BH,.16),90-math.degrees(a),3,(.42,.33,.16),t=3,p=(3.2,2.4),dist=dd); dress((x0+math.cos(a)*17.9,BY+BH+1.5,z0+math.sin(a)*17.9),(L+.2,.35,.5),90-math.degrees(a),13,(1.,.70,.30),em=2.2,dist=dd); dress((x0+math.cos(a)*17.9,BY-.3,z0+math.sin(a)*17.9),(L+.2,.35,.5),90-math.degrees(a),13,(1.,.70,.30),em=2.2,dist=dd)
+    for i in range(16): a=2*math.pi*(i+.5)/16; L=2*17.6*math.tan(math.pi/16); add('slab',f'{g}.lid.{i}',(x0+math.cos(a)*10.3,BY+BH+.7,z0+math.sin(a)*10.3),(L,1.4,14.6),90-math.degrees(a),on=[f'{g}.ring{i//2}',g+'.core1'],mat=0,col=(.62,.58,.50),g=g,dist=dd,strong='steel'); dress((x0+math.cos(a)*17.3,BY+BH/2,z0+math.sin(a)*17.3),(L*.99,BH,.16),90-math.degrees(a),3,(.42,.33,.16),t=3,p=(3.2,2.4),dist=dd); dress((x0+math.cos(a)*17.9,BY+BH+1.5,z0+math.sin(a)*17.9),(L+.2,.35,.5),90-math.degrees(a),13,(1.,.70,.30),em=2.2,dist=dd); dress((x0+math.cos(a)*17.9,BY-.3,z0+math.sin(a)*17.9),(L+.2,.35,.5),90-math.degrees(a),13,(1.,.70,.30),em=2.2,dist=dd)
     for i in range(20): a=6.283*i/20; ball(x0+4.6*math.cos(a),BY+BH-1.6-.5*(i%2),z0+4.6*math.sin(a),.34,(1.,.82,.45),3.2,dist=dd); 
     for i in range(8): a=6.283*i/8; lamp(x0+8*math.cos(a),BY+6,z0+8*math.sin(a),(1.,.74,.36),13,dd,26.)
     for i in range(46): a=rn.uniform(0,6.283); r=rn.uniform(6,16); person(x0+r*math.cos(a),BY,z0+r*math.sin(a),rn,rn.choice(((.5,.08,.10),(.08,.08,.10),(.75,.68,.5),(.10,.22,.32),(.32,.12,.3))),False)
@@ -132,12 +132,12 @@ def kites():
         for u in np.arange(-Wy*.42,Wy*.42,1.7): rn.random()<.36 and life.body(b2,u,rn.uniform(2.2,2.7),turn=rn.uniform(0,360))
         if not op_: [(life.cart if rn.random()<.7 else life.table)(b1,u,1.15) for u in (-Wy*.34,0,Wy*.34)] if i<6 else [life.table(b1,-Wy*.3,1.),life.plant(b1,Wy*.3,.5)]
         else:
-            rail(m,-Wy/2,Wy/2,-10.2,145.05,dd,(.42,.09,.05)); i in (1,4) and kite_rack(b1,0.,-1.2,rn,min(3.4,Wy-2.2)); rn.random()<2 and life.plant(b1,Wy*.40,-9.4)
+            rail(m,-Wy/2,Wy/2,-10.2,145.05,dd,(.42,.09,.05)); i==4 and kite_rack(b1,0.,-1.2,rn,min(3.4,Wy-2.2)); rn.random()<2 and life.plant(b1,Wy*.40,-9.4)
             for u in np.arange(-Wy*.4,Wy*.4,2.4): rn.random()<.55 and (life.body(b1,u,-9.5,turn=180) if rn.random()<.6 else leaning(b1,u,-9.6,0))
             x,z=m(0,-10.2)
-            for q in range(3): kite(x,146.1,z,x-rn.uniform(9,26),rn.uniform(149.,162.),z+rn.uniform(-5,5),rn,dd)
+            i==2 and kite(x,146.1,z,x-74.,206.,z+9.,rn,dd)                  # one, far up over the valley
         if i==2:                                             # the kite mender: a wide low table with one kite flat on it, paste, paper, somebody bent over it and a child who waits
-            b1.box(-1.2,.66,2.6,(2.3,.05,1.4),11,(.38,.23,.11)); [b1.rod((-1.2+e,0,2.6+g),(-1.2+e,.65,2.6+g),.035,11,(.38,.23,.11)) for e in (-1.,1.) for g in (-.55,.55)]; paper_kite(b1,-1.4,.70,2.6,1.15,rn,flat=True); b1.rod((-.35,.69,2.3),(-.35,.80,2.3),.08,12,(.6,.58,.5)); [b1.rod((-2.2+q*.05,.70,2.1),(-1.1+q*.05,.70,2.2+q*.04),.012,11,(.62,.46,.2)) for q in range(4)]
+            b1.box(-1.2,.66,2.6,(3.1,.05,2.3),11,(.38,.23,.11)); [b1.rod((-1.2+e,0,2.6+g),(-1.2+e,.65,2.6+g),.035,11,(.38,.23,.11)) for e in (-1.4,1.4) for g in (-1.,1.)]; paper_kite(b1,-1.3,.70,2.6,1.65,rn,flat=True); b1.rod((-.35,.69,2.3),(-.35,.80,2.3),.08,12,(.6,.58,.5)); [b1.rod((-2.2+q*.05,.70,2.1),(-1.1+q*.05,.70,2.2+q*.04),.012,11,(.62,.46,.2)) for q in range(4)]
             life.body(b1,-1.5,3.55,busy=True,turn=180); life.sitter(b1,-2.8,2.5); child(b1,-.2,3.6,215); child(b1,1.7,4.4,300); paper_kite(b1,1.45,1.05,4.6,.7,rn,turn=25); leaning(b1,3.35,1.2,0) ; life.body(b1,2.6,4.7,turn=200)
         if i==4: cards(b1,-.6,5.6); life.body(b1,2.9,3.4,turn=20)
         if i in (0,3): cards(b1,rn.uniform(-1.4,1.4),4.6)
@@ -169,9 +169,9 @@ def kites():
             if hit(f,-w/2,w/2,.1,dp,145.4,145+h+1) or taken(*f(0,dp/2),w/2,145,145+h) or any(abs(float(ground(*f(u_*w/2,v_*dp)))-145)>.6 for u_ in (-1,-.5,0,.5,1) for v_ in (.04,.35,.65,.96)): continue
             id=f'u.kr{q}'; q+=1; house(id,f,w,dp,145.,nf,dist=None,rn=random.Random(id),kind='old',fh=2.9,top='pitch',lit=.6,back=row%2==0); MINE.append((*f(0,dp/2),w/2,145,145+h))
             if row==0: pass
-            if rn.random()<.55: x,zz=f(rn.uniform(-2,2),dp/2); H=rn.uniform(16,34); tx,tz=x+rn.uniform(-24,4),zz+rn.uniform(-10,10); kite(x,145+h+3,zz,tx,145+h+H,tz,rn,dd)
+            if rn.random()<.12: x,zz=f(rn.uniform(-2,2),dp/2); H=rn.uniform(16,34); tx,tz=x+rn.uniform(-24,4),zz+rn.uniform(-10,10); kite(x,145+h+3,zz,tx,145+h+H,tz,rn,dd)
         z+=9.6
-    for i in range(9): f=on_wall(k,sE(-240+i*7),edge(k,sE(-240+i*7),4)+13.6); x,z=f(0,0); kite(x,172.5,z,x-rn.uniform(10,34),rn.uniform(188,226),z+rn.uniform(-14,16),rn,dd)
+    for i in range(2): f=on_wall(k,sE(-232+i*31),edge(k,sE(-232+i*31),4)+13.6); x,z=f(0,0); kite(x,172.5,z,x-rn.uniform(10,34),rn.uniform(188,226),z+rn.uniform(-14,16),rn,dd)
 def kite(x,y,z,x1,y1,z1,rn,dd):
     c=rn.choice(((.80,.08,.06),(.90,.55,.06),(.06,.40,.55),(.85,.80,.70),(.10,.50,.25),(.65,.10,.40))); rope((x,y,z),(x1,y1,z1),2.5,.035,(.5,.5,.45),7); s=rn.uniform(1.5,2.9); yw=rn.uniform(-40,40)+90
     for q in range(5): t=(q-2)/2.; dress((x1,y1+t*s*.9,z1),(s*2*(1-abs(t))*.95+.25,s*.48,.08),yw,14,c,dist=dd)

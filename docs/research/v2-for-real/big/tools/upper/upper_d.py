@@ -9,8 +9,8 @@ def near_duct(x,y,z,r):
 def rock_at(f,u,y,lo=-6.,hi=9.):
     """how far behind the line v=0 the rock really reaches height y, at u along it"""
     v=np.arange(lo,hi,.05); h=height(f.x+f.tx*u-f.tz*v,f.z+f.tz*u+f.tx*v)[0]; i=np.nonzero(h>=y-.01)[0]; return float(v[i[0]]) if len(i) else hi
-def village(count=110):
-    k='W'; b=B[k]; rn=random.Random('village'); s0,s1=sW(-122)+3,sW(-42)-10; rows=(84.,91.,98.2,105.2,112.4,119.4,126.6,133.6,140.8); made=0; spots=[]
+def village(count=88):
+    k='W'; b=B[k]; rn=random.Random('village'); s0,s1=sW(-122)+3,sW(-42)-10; rows=tuple(round(83.4+6.25*q,2) for q in range(11)); made=0; spots=[]
     for y in rows*4:                                     # four tries at each row, each from another start: a later house fills what an earlier one could not
         s=s0+rn.uniform(0,6)
         while s<s1: w=rn.choice((4.6,5.4,6.2,7.)); m=s+w/2; t=(m-s0)/(s1-s0); c=(y-86)/53; score=abs((t-.5)*1.5+(c-.5)*.5)+.35*abs(c-.45)+rn.uniform(0,.42); spots.append((score,y,m,w)); s+=w+rn.uniform(.5,1.7)
@@ -21,24 +21,25 @@ def village(count=110):
         if r_>4.: no['cliff bends away']+=1; continue
         if r_>.5: d+=r_-.4; f=on_wall(k,m,d)             # the cliff is not flat: go back until the whole width has rock behind it
         x,z=f(0,-1)
-        if near_duct(x,y+1.6,z,4.4) or shut_in(f,y,w) or deep_in(*f(0,-.15)[:1],y,f(0,-.15)[1],2.) or stairhit(f,w+1.4,7.,y-3.,y+7.,deep=.1): no['duct, stair or inside the rock']+=1; continue
-        nf=2 if rn.random()<.25 or y>140. else 1; down=rn.random()<.3; id=f'u.v{made}'; out=rn.uniform(2.6,3.2); dep=out+2.6; h=nf*2.8+.2; wood=rn.choice(((.24,.14,.08),(.20,.11,.06),(.30,.20,.12),(.17,.12,.09),(.28,.12,.08),(.22,.22,.20)))
-        dl=5. if rn.random()<.17 else 1.95; ok_=True                                  # its props stay clear of the roof below, and its roof of the props above
+        why='duct' if near_duct(x,y+1.6,z,4.) else 'rock in front' if shut_in(f,y,w) else 'inside the rock' if deep_in(*f(0,-.15)[:1],y,f(0,-.15)[1],2.) else 'stair' if stairhit(f,w+1.4,7.,y-1.8,y+3.4,deep=.1) else None
+        if why: no[why]+=1; continue
+        nf=2 if rn.random()<.08 or y>143. else 1; down=rn.random()<.3; id=f'u.v{made}'; out=rn.uniform(2.6,3.2); dep=out+2.6; h=nf*2.8+.2; wood=rn.choice(((.24,.14,.08),(.20,.11,.06),(.30,.20,.12),(.17,.12,.09),(.28,.12,.08),(.22,.22,.20)))
+        dl=5. if rn.random()<.05 or y<84. else 1.15; ok_=True                                  # its props stay clear of the roof below, and its roof of the props above
         for y_,h_,m_,w_,dl_ in ZN:
             if abs(m_-m)>(w_+w)/2+.1: continue
             if y_<y: dl=min(dl,y-.95-(y_+h_+1.1))
             elif y_==y: ok_=False
             elif y+h+1.1>y_-.95-dl_: nf=1; h=3.; ok_=ok_ and y+h+1.1<=y_-.95-dl_
-        if not ok_ or dl<1.7 or hit(f,-w/2-.1,w/2+.1,-out-.2,.8,y-1.3,y+h+.3): no['over or under another' if not ok_ or dl<1.7 else 'something there']+=1; continue
+        if not ok_ or dl<1.14 or hit(f,-w/2-.1,w/2+.1,-out-.2,.8,y-1.3,y+h+.3): no['over or under another' if not ok_ or dl<1.14 else 'something there']+=1; continue
         PD=[((-out+.35),dl),(-out*.45,dl*.52)] if dl>3.6 else [((-out+.35),dl)]; down=down and dl>4.
-        PV={(e,q):max(rock_at(f,e*(w/2-.4)+i,y-.35-dy+.5) for i in (-.4,0,.4)) for e in (-1,1) for q,(_v,dy) in enumerate(PD)}         # how far back the rock really is, over the whole width of each prop's foot
+        PV={(e,q):max(rock_at(f,e*(w/2-.7)+i,y-.35-dy+.5) for i in (-.4,0,.4)) for e in (-1,1) for q,(_v,dy) in enumerate(PD)}         # how far back the rock really is, over the whole width of each prop's foot
         if max(PV.values())>3.4: no['no rock under a prop']+=1; continue                # no rock under one of its props
         ZN.append((y,h,m,w,dl)); _A.clear()
         bx('foundation',id+'.cut',f,0,1.5,y-1.2,y-.25,w,2.6,on='rock',mat=5,col=STONE,g=id,dist=18,cliff=(k,m))                          # the ledge cut in the cliff: the back half of the house stands on it
         bx('slab',id+'.floor',f,0,(dep/2-out),y-.25,y+.05,w,dep,on=[id+'.cut'],mat=11,col=(.16,.10,.06),g=id,dist=18,walk=True,cliff=(k,m),strong='steel')
         for e in (-1,1):                                 # two braced props from the front edge back down to the rock
             for q,(v0,dy) in enumerate(PD):
-                yb=y-.35-dy; sm=m+e*(w/2-.4); vr=PV[e,q]; a=f(e*(w/2-.4),vr-.1); c=f(e*(w/2-.4),v0); bx('foundation',f'{id}.pad{e}{q}',f,e*(w/2-.4),vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=18,cliff=(k,sm)); add('raker',f'{id}.prop{e}{q}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.3,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.3,c[1])),.34,.34),0,on=[f'{id}.pad{e}{q}'],mat=0,col=(.14,.08,.05),g=id,dist=18,ends3=((a[0],yb,a[1]),(c[0],y-.3,c[1])),pin=[f'{id}.pad{e}{q}',id+'.floor'])
+                yb=y-.35-dy; sm=m+e*(w/2-.7); vr=PV[e,q]; a=f(e*(w/2-.7),vr-.1); c=f(e*(w/2-.7),v0); bx('foundation',f'{id}.pad{e}{q}',f,e*(w/2-.7),vr+.45,yb-.5,yb+.5,.8,1.4,on='rock',mat=0,col=CONC,g=id,dist=18,cliff=(k,sm)); add('raker',f'{id}.prop{e}{q}',tuple((p+q_)/2 for p,q_ in zip((a[0],yb,a[1]),(c[0],y-.3,c[1]))),(math.dist((a[0],yb,a[1]),(c[0],y-.3,c[1])),.34,.34),0,on=[f'{id}.pad{e}{q}'],mat=0,col=(.14,.08,.05),g=id,dist=18,ends3=((a[0],yb,a[1]),(c[0],y-.3,c[1])),pin=[f'{id}.pad{e}{q}',id+'.floor'])
         bx('shell',id,f,0,(dep/2-out)+.25,y+.05,y+h,w-.3,dep-.5,on=[id+'.floor'],mat=1,col=wood,em=.8,g=id,dist=18,strong='timber',seed=made*13)
         g=f.by(0,-out+.5); pitch(g,0,dep/2-.4,y+h,w+1.1,dep+.6,rn.uniform(1.,2.),18,rn.choice(((.17,.19,.20),(.24,.12,.08),(.30,.16,.10),(.14,.16,.15))),3,False); db(g,0,-.45,y,y+.95,w,.08,3,(.16,.10,.06),t=3,p=(.7,0),dist=18)
         grow(g,w-.5,y+.4,y+h,0,g.yw,18,rn,.7,1.); lantern(*[g(rn.uniform(-w/3,w/3),-.5)[0],y+2.3,g(0,-.5)[1]],.3,i=2.2,d=18); lamp(*[g(0,-1.6)[0],y+1.5,g(0,-1.6)[1]],(1.,.62,.25),2.4,18); rn.random()<.75 and wash(g,0,y-.4,-.75,g.yw,18,rn)
@@ -59,17 +60,21 @@ def village(count=110):
         for t in (.3,.62): m=s0+(s1-s0)*(t+.05*((y0*3)%3-1)); f=on_wall(k,m,inv(k,m,y0)-1.); [pipe((*f(e,0)[:1],y0,f(e,0)[1]),(*f(e,.45)[:1],y1+1.,f(e,.45)[1]),.05,(.3,.2,.1)) for e in (-.3,.3)]; [db(f,0,.1+.4*q/18,y0+(y1-y0)*q/18,y0+(y1-y0)*q/18+.07,.6,.07,0,(.3,.2,.1),dist=18) for q in range(18)]
     # the way in: a plank path 1.5 m wide that climbs from the end of Gold Street
     n=26; a0=s0-30
-    for i in range(n): m=a0+(s0+4-a0)*(i+.5)/n; y=75.6+(rows[0]-75.6)*(i+1)/n; f=on_wall(k,m,inv(k,m,y)-1.5); bx('slab',f'u.vpath{i}',f,0,1.1,y-.22,y,(s0+4-a0)/n+.1,2.2,on='rock',mat=11,col=(.22,.14,.08),g=f'u.vpath{i}',dist=18,walk=i%3==0,cliff=(k,m)); i%6==0 and lantern(*[f(0,.3)[0],y+2.1,f(0,.3)[1]],.25,i=2.,d=18); pipe((*f(-1,2.0)[:1],y+1.2,f(-1,2.0)[1]),(*f(1.,2.0)[:1],y+1.3,f(1.,2.0)[1]),.04,(.5,.4,.15))
+    for i in range(n): m=a0+(s0+4-a0)*(i+.5)/n; y=75.6+(rows[0]-75.6)*(i+1)/n; f=on_wall(k,m,inv(k,m,y)-1.5); bx('slab',f'u.vpath{i}',f,0,1.4,y-.22,y,(s0+4-a0)/n+.1,2.8,on='rock',mat=11,col=(.22,.14,.08),g=f'u.vpath{i}',dist=18,walk=i%3==0,cliff=(k,m)); i%6==0 and lantern(*[f(0,.3)[0],y+2.1,f(0,.3)[1]],.25,i=2.,d=18); pipe((*f(-1,2.0)[:1],y+1.2,f(-1,2.0)[1]),(*f(1.,2.0)[:1],y+1.3,f(1.,2.0)[1]),.04,(.5,.4,.15))
     # on the cliff top, back from the lip: four iron posts. Round each goes one great rope, four turns, then over the edge and down past the houses, and every leg is lashed to it
     m=(s0+s1)/2; tops=[]; iron=(.13,.11,.10); hemp=(.42,.32,.16)
     for q in range(4):
         mm=s0+(s1-s0)*(.14+.24*q); v=edge(k,mm,4)+2.2; f=on_wall(k,mm,v); n_=f'u.anchor{q}'
         while hit(f,-1.6,1.6,-.4,3.6,150.2,153.) and v<edge(k,mm,4)+9: v+=.5; f=on_wall(k,mm,v)
         gy=float(ground(*f(0,1.6))); bx('foundation',n_+'.foot',f,0,1.6,gy-3.,gy+.5,3.2,3.2,on='rock',col=CONC,g=n_,dist=18); bx('column',n_,f,0,1.6,gy+.5,gy+2.7,.8,.8,on=[n_+'.foot'],col=iron,g=n_,dist=18); c_=f(0,1.6); ball(c_[0],gy+2.7,c_[1],(.6,.3,.6),iron,0,3,18)
-        for t in range(4):
-            for a in range(12): a0,a1=2*math.pi*a/12,2*math.pi*(a+1)/12; pipe((c_[0]+.68*math.cos(a0),gy+.95+.36*(t+a/12),c_[1]+.68*math.sin(a0)),(c_[0]+.68*math.cos(a1),gy+.95+.36*(t+(a+1)/12),c_[1]+.68*math.sin(a1)),.17,hemp)
+        # M15: each rope is wound on an iron drum lying between two cheeks, with a crank, a ratchet and a gear as tall as a man. The post behind it holds
+        ax=lambda u,h,v=0.: (f(u,1.6+v)[0],gy+h,f(u,1.6+v)[1]); hub=1.55; pipe(ax(-1.35,hub,-.95),ax(1.35,hub,-.95),.52,iron)
+        for e in (-1.45,1.45): db(f,e,.65,gy+.4,gy+2.5,.16,1.5,3,iron,dist=18); pipe(ax(e,.5,-.2),ax(e,2.3,-.95),.1,iron)
+        for t in range(11): u=-1.15+t*.21; [pipe(ax(u,hub+.62*math.sin(2*math.pi*a/12),-.95+.62*math.cos(2*math.pi*a/12)),ax(u+.02,hub+.62*math.sin(2*math.pi*(a+1)/12),-.95+.62*math.cos(2*math.pi*(a+1)/12)),.12,hemp) for a in range(12)]
+        for a in range(18): c0,c1=2*math.pi*a/18,2*math.pi*(a+1)/18; pipe(ax(1.75,hub+.86*math.sin(c0),-.95+.86*math.cos(c0)),ax(1.75,hub+.86*math.sin(c1),-.95+.86*math.cos(c1)),.09,(.24,.20,.16)); a%3==0 and pipe(ax(1.75,hub,-.95),ax(1.75,hub+.86*math.sin(c0),-.95+.86*math.cos(c0)),.05,(.24,.20,.16)); db(f,1.75,1.6-.95+.96*math.cos(c0),gy+hub+.96*math.sin(c0)-.06,gy+hub+.96*math.sin(c0)+.06,.14,.12,3,(.24,.20,.16),dist=18)
+        pipe(ax(1.95,hub,-.95),ax(1.95,hub+.8,-.95),.045,(.45,.40,.34)); pipe(ax(1.95,hub+.8,-.95),ax(2.4,hub+.8,-.95),.04,(.40,.25,.12)); pipe(ax(1.75,hub-.95,-.1),ax(1.75,hub-.55,-.75),.05,(.45,.40,.34)); q==1 and note('the four rope drums',f,gy)
         L_=[]                                             # the rope's way down: over the lip, then a metre out from the rock
-        for yy in [gy+1.1]+list(np.arange(min(148.6,gy-1.4),83.,-6.)): dd_=inv(k,mm,yy)-3.9 if L_ else None; p=on_wall(k,mm,dd_)(0,0) if L_ else (c_[0],c_[1]); L_.append((p[0],yy,p[1]))
+        for yy in [gy+1.1]+list(np.arange(min(148.6,gy-1.4),83.,-6.)): dd_=inv(k,mm,yy)-3.9 if L_ else None; p=on_wall(k,mm,dd_)(0,0) if L_ else (c_[0],c_[1]); L_.append((p[0],yy if L_ else gy+hub,p[1]))
         lip=on_wall(k,mm,edge(k,mm,4)-.35)(0,0); L_.insert(1,(lip[0],gy+.35,lip[1])); [pipe(a,b_,.27,hemp) for a,b_ in zip(L_,L_[1:])]; tops.append((mm,L_))
     n_=0
     for y,m_,w,dw in used:                                # two lashings from each house, one to each front leg
@@ -121,14 +126,16 @@ def engine(n,x,z,y,yaw,on='rock',r=10.4,mast=25.,dist=19,col=(.50,.16,.10)):
     """a wind engine: four steel legs, an iron wheel with ten blades, and a tail with its number"""
     f=F(x,z,yaw); id=f'u.engine{n}'; hub=y+mast; c=(x,hub,z)
     for q,(a,b_) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
-        p=f(a*3.2,b_*3.2); t=f(a*.8,b_*.8); yp=y+.2 if on=='rock' else y+.8; 
-        if on=='rock': bx('foundation',f'{id}.pad{q}',f,a*3.2,b_*3.2,y-3.,y+.4,2.4,2.4,on='rock',col=CONC,g=id,dist=dist); o=f'{id}.pad{q}'
-        else: bx('foundation' if 0 else 'column',f'{id}.pad{q}',f,a*3.2,b_*3.2,y,y+1.2,2.2,2.2,on=on,col=CONC,g=id,dist=dist); o=f'{id}.pad{q}'
+        p=f(a*3.2,b_*3.2); t=f(a*.8,b_*.8); yp=y+.2 if on=='rock' else y+1.3; 
+        if on=='rock': bx('foundation',f'{id}.pad{q}',f,a*3.2,b_*3.2,y-4.,y+.4,3.1,3.1,on='rock',col=CONC,g=id,dist=dist); o=f'{id}.pad{q}'      # the wind on the wheel pulls two feet up: each block of concrete weighs 100 t
+        else:
+            if not q: bx('slab',f'{id}.raft',f,0,0,y,y+1.1,9.,9.,on=on,mat=5,col=CONC,g=id,dist=dist,fix=on)                             # on a roof: one raft under all four feet, 220 t, bolted down
+            bx('column',f'{id}.pad{q}',f,a*3.2,b_*3.2,y+1.1,y+1.5,2.2,2.2,on=[f'{id}.raft'],col=CONC,g=id,dist=dist); o=f'{id}.pad{q}'
         add('raker',f'{id}.leg{q}',tuple((u+v)/2 for u,v in zip((p[0],yp,p[1]),(t[0],hub-1.,t[1]))),(mast,.8,.8),0,on=[o],col=col,g=id,dist=dist,ends3=((p[0],yp,p[1]),(t[0],hub-1.,t[1])))
     for h in range(4):
         t0,t1=h/4,(h+1)/4; w0,w1=3.2-2.4*t0,3.2-2.4*t1; y0,y1=y+.4+(mast-1.4)*t0,y+.4+(mast-1.4)*t1
         for (a,b_),(c_,d_) in (((-1,-1),(1,-1)),((1,-1),(1,1)),((1,1),(-1,1)),((-1,1),(-1,-1))): p,q_=f(a*w0,b_*w0),f(c_*w1,d_*w1); p2,q2=f(c_*w0,d_*w0),f(a*w1,b_*w1); pipe((p[0],y0,p[1]),(q_[0],y1,q_[1]),.13,col); pipe((p2[0],y0,p2[1]),(q2[0],y1,q2[1]),.13,col); pipe((q2[0],y1,q2[1]),(q_[0],y1,q_[1]),.13,col)
-    bx('beam',id,f,0,.3,hub-1.,hub+1.,2.2,3.4,on=[f'{id}.leg{q}' for q in range(4)],mat=0,col=col,g=id,dist=dist)
+    bx('beam',id,f,0,.3,hub-1.,hub+1.,2.2,3.4,on=[f'{id}.leg{q}' for q in range(4)],strong='steel',mat=0,col=col,g=id,dist=dist)
     w=f.by(0,-2.2); P2=lambda a,q,v=0.:(lambda p:(p[0],hub+q*math.sin(a),p[1]))(w(q*math.cos(a),v)); iron=(.62,.60,.54); m=22
     for i in range(m): a0,a1=2*math.pi*i/m,2*math.pi*(i+1)/m; pipe(P2(a0,r),P2(a1,r),.26,col); pipe(P2(a0,r*.52),P2(a1,r*.52),.12,col)
     ph=(n*.37)%.6
@@ -140,7 +147,11 @@ def engine_row():
     rn=random.Random('fans')
     for n,z,v in ((1,-229,8.),(2,-206,9.),(3,-181,11.),(5,-112,9.),(6,-88,11.)):
         s=sW(z); f=on_wall('W',s,edge('W',s,5)+v); engine(n,f.x,f.z,200.,28 if n<4 else 20); MINE.append((f.x,f.z,6,199,240))
-        q=on_wall('W',s+11.5,edge('W',s+11.5,5)+7.); hit(q,-3,3,0,5,200,204) or (bx('foundation',f'u.shed{n}.base',q,0,2.5,198.4,200.1,6.6,5.6,on='rock',col=CONC,g=f'u.shed{n}',dist=19),house(f'u.shed{n}',q,6.,5.,200.1,rn.choice((1,2)),dist=19,rn=random.Random(f'shed{n}'),lit=.7,on=[f'u.shed{n}.base']))
+    for n,z in ((1,-229),(2,-206),(3,-181),(5,-112),(6,-88)):      # each engine's shed, clear of every engine
+        for ds in (11.5,-11.5,13.,-13.,10.4,-10.4):
+            s=sW(z)+ds; q=on_wall('W',s,edge('W',s,5)+7.); x_,z_=q(0,2.5)
+            if hit(q,-3.4,3.4,-.4,5.4,200.15,204) or taken(x_,z_,3.6,200,204): continue
+            bx('foundation',f'u.shed{n}.base',q,0,2.5,198.4,200.1,6.6,5.6,on='rock',col=CONC,g=f'u.shed{n}',dist=19); house(f'u.shed{n}',q,6.,5.,200.1,rn.choice((1,2)),dist=19,rn=random.Random(f'shed{n}'),lit=.7,on=[f'u.shed{n}.base']); break
     # the last street: twelve front doors in facing pairs, on the way to the Last Stair
     s=sW(-196)
     for q in range(6):
