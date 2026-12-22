@@ -54,13 +54,19 @@ def railway(LAN):
     for x in (146.,161.4,176.8): dress((x,RAIL+1.9,LZ),(15.,3.3,2.9),0,11,(.45,.44,.42),dist=3)
 # ==== the high bridges, from the Gauge ===================================================================================
 HIGH_B={}
-def tower_end(X,q,w):
-    """the end of a span X, w wide, on its bracket q at a tower. The tower gives a little and tilts the bracket. So the span lies on two short steel pads: on the whole depth of the bracket it leant on the rim (131%, and 245% on the shoe at its other end). A steel stop on each side: the span slides out and in with the tower, but the side wind can't push it off (without them it slid at 101%). Bracket and stops are one piece of cast steel: on concrete a stop sheared off (225%) when the tower gave nothing at all"""
+def tower_end(X,q,w,link=False):
+    """the end of a span X, w wide, on its bracket q at a tower. The tower gives a little and tilts the bracket. So the span lies on two short steel pads: on the whole depth of the bracket it leant on the rim (131%, and 245% on the shoe at its other end). A steel stop on each side: the span slides out and in with the tower, but the side wind can't push it off (without them it slid at 101%). link: where the far end sways along the span too, as the great arch does, the stops would hold it back with 8 MN; there one bar across, hinged at both ends, holds the span sideways only. Bracket and stops are one piece of cast steel: on concrete a stop sheared off (225%) when the tower gave nothing at all"""
     nm=X['id']; a=math.radians(X['yaw']); d=(math.cos(a),-math.sin(a)); n=(-d[1],d[0]); al=(q['c'][0]-X['c'][0])*n[0]+(q['c'][2]-X['c'][2])*n[1]; m=(q['c'][0]-n[0]*al,q['c'][2]-n[1]*al); o=1 if (X['c'][0]-m[0])*d[0]+(X['c'][2]-m[1])*d[1]>0 else -1      # m: where the middle of the span crosses the bracket; o: which way the span goes from there
     q['c']=(q['c'][0],q['c'][1]-.3,q['c'][2]); q['size']=(w+2.2,*q['size'][1:]); q['strong']='steel'; q['col']=(.17,.10,.08); top=q['c'][1]+q['size'][1]/2; pads=[f'{nm}.pad{e}' for e in (-1,1)]; stops=[f'{nm}.stop{e}' for e in (-1,1)]
-    for h,ids,size,v,out in ((.15,pads,(.6,.3,2.),w/2-1.1,0.),(.65,stops,(1.2,1.3,1.1),w/2+.55,.2)):
-        for e in (-1,1): add('foundation',ids[(e+1)//2],(m[0]+n[0]*e*v+d[0]*o*out,top+h,m[1]+n[1]*e*v+d[1]*o*out),size,X['yaw'],on=[q['id']],col=(.17,.10,.08),g=ids[(e+1)//2],strong='steel',fix=[q['id']],clear=['gauge.*'])
-    X['on']=[c for c in X['on'] if c!=q['id']]+pads; X['lean']=stops
+    put=lambda id,h,size,v,out,**k: add('foundation',id,(m[0]+n[0]*v+d[0]*o*out,top+h,m[1]+n[1]*v+d[1]*o*out),size,X['yaw'],col=(.17,.10,.08),g=id,strong='steel',clear=['gauge.*'],**k)
+    for e in (-1,1): put(pads[(e+1)//2],.15,(.6,.3,2.),e*(w/2-1.1),0.,on=[q['id']],fix=[q['id']])
+    X['on']=[c for c in X['on'] if c!=q['id']]+pads
+    if link:
+        q['size']=(w+3.,*q['size'][1:]); q['c']=(q['c'][0]+n[0]*.4,q['c'][1],q['c'][2]+n[1]*.4)
+        put(f'{nm}.lug',.5,(1.2,1.,1.1),w/2+1.35,.1,on=[q['id']],fix=[q['id']]); put(f'{nm}.link',.57,(1.1,.5,.8),w/2+.4,.1,on=[f'{nm}.lug'],pin=[f'{nm}.lug']); X.setdefault('pin',[]).append(f'{nm}.link')
+    else:
+        for e in (-1,1): put(stops[(e+1)//2],.65,(1.2,1.3,1.1),e*(w/2+.55),.2,on=[q['id']],fix=[q['id']])
+        X['lean']=stops
 def high_bridge(GAU,nm,k,a,px,w=6.,dep=6.):                  # from the Gauge out to a high shelf, with one pair of legs on the lip of the shelf at 0
     s_=int(a/360*24); j=min(range(1,len(GAU['TL'])),key=lambda q:abs(level(GAU,q,s_)-(71 if k=='W' else 82))); y=level(GAU,j,s_); t=2*math.pi*(s_+.5)/24; u=(math.cos(t),math.sin(t)); A=(30*u[0],-140+30*u[1]); p=(px,-140+u[1]/u[0]*px); GAU['doors'][(j,s_)]=(w/2+.1,3.6,2.2)
     fr[px]=legs_frame(f'high.{k}',px,p[1],[(y,dep)],half=6.); b=B[k]; at=lambda x:(x,-140+u[1]/u[0]*x); sg=1 if u[0]>0 else -1; yw=-math.degrees(math.atan2(u[1],u[0]))
@@ -197,6 +203,13 @@ def flush(seat_,cx,cz,face,ang,more,wide,longer):
     """cast a seat flat against the outside of a round tower (middle cx, cz; the flat of its wall at this distance and angle) instead of into it, and make it deeper, wider and longer by this much: then its whole back holds, and not only its sides"""
     q=P[IX[seat_]]; n,t=(math.cos(ang),math.sin(ang)),(-math.sin(ang),math.cos(ang)); dx,dz=q['c'][0]-cx,q['c'][2]-cz; end=dx*n[0]+dz*n[1]+q['size'][2]/2+longer; al=dx*t[0]+dz*t[1]; L=end-face+.05; m=face-.05+L/2
     q['size']=(q['size'][0]+wide,q['size'][1]+more,L); q['c']=(cx+n[0]*m+t[0]*al,q['c'][1]-more/2,cz+n[1]*m+t[1]*al); q['yaw']=90-math.degrees(ang)
+def hall_on_feet(nm,feet=.3):
+    """stand the hall of a covered bridge on short steel feet: two under each length of wall, 0.3 m high, one near each end, reaching a little outwards. The span bends under them and the wall stays straight. Cast to the deck along its whole length a wall shears off (217%), wherever the test happens to cut the span"""
+    X=P[IX[nm]]
+    for q in [q for q in P if q['id'].startswith(nm+'.hall.') and q['kind']=='wall']:
+        a=math.radians(q['yaw']); c,l=q['c'],q['size'][0]; y=c[1]-q['size'][1]/2; v=-(c[0]-X['c'][0])*math.sin(a)-(c[2]-X['c'][2])*math.cos(a); ids=[q['id'].replace('.hall.','.hall.foot')+f'.{m}' for m in (0,1)]
+        for m in (0,1): u=(m-.5)*(l-feet-.3); add('foundation',ids[m],(c[0]+math.cos(a)*u-math.sin(a)*v*.075,y+.15,c[2]-math.sin(a)*u-math.cos(a)*v*.075),(feet,.3,.6),q['yaw'],on=[nm],col=(.17,.10,.08),g=nm,dist=q['dist'],strong='steel',fix=[nm],clear=list(q.get('clear',[])))
+        q['size']=(l,q['size'][1]-.3,q['size'][2]); q['c']=(c[0],c[1]+.15,c[2]); q['on']=ids; q['fix']=ids
 def great_arch(GAU):
     global AY,ATHRUST
     AY,ATHRUST=longarch(); keep('Long Arch street',-177,176,ADECK,ADECK+5,AZ-3.2,AZ+3.2)
@@ -206,4 +219,8 @@ def great_arch(GAU):
     P[IX['arch to gauge']]['street']='arch to gauge'; P[IX['arch to gauge']].setdefault('clear',[]).extend(['arch.girder*','arch.cross*'])
     q=P[IX['arch to gauge.seat1']]; q['size']=(q['size'][0],q['size'][1],q['size'][2]+2.); q['c']=(q['c'][0],q['c'][1],q['c'][2]+1.); q['on']=[f'arch.girder{k_g}.-1']; q['fix']=['arch.girder*']      # it reaches right under the girder and hangs on its whole width
     flush('arch to gauge.seat0',0.,-140.,30.,2*math.pi*6.5/24,1.6,.8,0.)
-    m_=(a_[0][1]+a_[1][1])/2; roofed('arch to gauge',a_[0][0],m_,ADECK,abs(a_[1][1]-a_[0][1])-.6,4.8,-90,clear=['gauge.*'],seams=(7,13)); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
+    X=P[IX['arch to gauge']]; tower_end(X,P[IX['arch to gauge.seat0']],5.6,link=True)      # and at the arch on two short shoes: one a hinge, the other a short post with a hinge at both ends, which slides and holds down. The seat hangs 0.7 m lower, on a steel block under the girder
+    x,y_,z=q['c']; l,h,d_=q['size']; q['c']=(x,y_-.7,z); add('foundation','arch to gauge.hang',(x,y_+h/2-.35,-68.6),(l,.7,2.4),0,on=[q['id']],col=(.17,.10,.08),g='arch to gauge.hang',strong='steel',fix=[q['id'],'arch.girder*']); q['on']=['arch to gauge.hang']; q['fix']=['arch to gauge.hang']; P[-1].update(on=['arch.girder%d.-1'%k_g],fix=['arch.girder*'])
+    for e in (-1,1): add('foundation',f'arch to gauge.shoe{e}',(x+e*(1.7 if e>0 else 1.5),y_+h/2-.35,-71.7),(2.2,.7,.9) if e<0 else (1.7,.7,.6),0,on=[q['id']],col=(.17,.10,.08),g=f'arch to gauge.shoe{e}',strong='steel',**({'fix':[q['id']]} if e<0 else {'pin':[q['id']]}))
+    X['on']=[c for c in X['on'] if c!=q['id']]+['arch to gauge.shoe-1','arch to gauge.shoe1']; X['pin']=['arch to gauge.shoe-1','arch to gauge.shoe1','arch to gauge.link']
+    m_=(a_[0][1]+a_[1][1])/2; roofed('arch to gauge',a_[0][0],m_,ADECK,abs(a_[1][1]-a_[0][1])-.6,4.8,-90,clear=['gauge.*']); hall_on_feet('arch to gauge'); dress((a_[0][0],ADECK+3.9,m_),(abs(a_[1][1]-a_[0][1])+.6,.5,7.2),-90,3,TIN)
