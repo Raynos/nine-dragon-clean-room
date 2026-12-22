@@ -92,11 +92,15 @@ forward over her left shoulder, as in the approved picture, and slides over coat
 chest. It belongs to the head: her body needs none of its own.
 Kang, the doorman (68,000, 13,800 and 3,800), wears his body's cap: his look says `cap`,
 and no hair is drawn above the cap's edge, or it would come out through the cloth.
-Yun, the climber (66,200, 12,600 and 3,100), has a short ponytail tied high; Fei (62,600,
-12,200 and 3,000) has loose hair pulled into a small bun.
+Yun, the climber (66,200, 12,600 and 3,100), has a short ponytail tied high and a teal
+headband (1,152 more in every size); Fei (66,600, 12,200 and 3,000) has loose hair
+pulled into a small bun.
 The Rail King (68,300, 14,000 and 3,900) is bald, with a braided beard down to his
 chest. No hair hides his skull, so more of his triangles go there; his neck is wide
 enough for his body's own to have room inside it.
+Madam Rain (67,000, 13,000 and 3,150) wears a long tail tied low. Her look names a
+`grey`: many hairs of the locks marked by the baker have it, and a few of the others.
+Under her wide hat the body keeps its hat: `Worn.on(body, 'madam-rain', { keep: true })`.
 
 Hair finer than a pixel is thinned in two ways, and the picture being drawn decides
 which: on a desktop the frames are gathered, so each pixel is hair or none and the

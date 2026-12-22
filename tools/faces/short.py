@@ -52,6 +52,18 @@ def grow(strips, person, skin, used, tree):
                     [62,15,-29], [64,-21,-46], [65,-20,-51], [65,6,-55],
                     [67,13,-70], [66,8,-86], [63,-12,-92], [55,-50,-97],
                     [42,-60,-108], [22,-60,-118], [0,-60,-120]],float)
+    if not parted:
+        from shape import EAR
+        tip, lobe, back, front = skin[EAR]
+        # Work in the radial coordinates of the scalp rather than those of
+        # the projecting helix. Leave a narrow tapered point at the temple.
+        x = abs(tip[0])-9
+        z = tip[2]
+        y = tip[1]-1
+        rim[5:13] = [[x-4,13,z+41], [x,-22,z+30], [x,-21,z+22],
+                     [x,y-8,z+14], [x,y,z], [x,y-7,back[2]-2],
+                     [x-2,-20,back[2]-8], [x-11,lobe[1]-3,back[2]-13]]
+        rim[13:,1] = [lobe[1]-9,lobe[1]-14,lobe[1]-12]
     rim = np.vstack([rim[:0:-1]*[-1,1,1],rim])
     arc = np.r_[0,np.linalg.norm(np.diff(rim,axis=0),axis=1).cumsum()]
     boundary = CubicSpline(arc/arc[-1], polar(rim-MID), bc_type='periodic')
@@ -69,7 +81,11 @@ def grow(strips, person, skin, used, tree):
     def inset(p):
         q = polar(p-MID)
         d,i = border.query(q)
-        return d*78*np.sign(((q-edge[i])*inward[i]).sum(-1))
+        depth = d*78*np.sign(((q-edge[i])*inward[i]).sum(-1))
+        if not parted:
+            x,y,z = np.moveaxis(p,-1,0)
+            depth += .72*np.sin(.29*x+.21*z) + .39*np.cos(.58*x+.36*y-.26*z)
+        return depth
 
     def loft(p):
         x,y,z = np.moveaxis(p,-1,0)
@@ -89,6 +105,9 @@ def grow(strips, person, skin, used, tree):
     seeds = seeds[inset(seeds)>1][:2680]
     # Densely sample the hairline and the two banks of the part.
     edge_seeds = unroll(boundary(rng.random(440)))
+    if not parted:
+        # Scatter the fine roots across the edge rather than along one curve.
+        edge_seeds += rng.normal(0,2.2,edge_seeds.shape)
     if parted:
         part = np.linspace(-90,6,170)
         q = np.stack([np.full_like(part,36),np.interp(part,[-90,-50,6],[92,97,58]),part],1)
@@ -104,6 +123,13 @@ def grow(strips, person, skin, used, tree):
     side = np.sign(x-36)
     way = np.stack([side*sweep if parted else -.14*sweep,
                     -1+(1.26 if parted else 1.7)*sweep, -.21+.58*np.clip((-z-88)/50,0,1)-(.03 if parted else 1)*sweep],1)
+    if not parted:
+        # Follow the sagittal arc from brow to nape. Above each ear the
+        # strokes flatten out before curling down behind it.
+        turn = np.clip((y+5)/31,0,1)
+        way[:,0] = -.09*top + .13*np.tanh(x/35)*front
+        way[:,1] = turn*np.clip((z+68)/72,-1,1) - (1-turn)
+        way[:,2] = -turn*np.maximum(.68,(y-5)/80) + (1-turn)*np.clip((-z-88)/80,-.1,.55)
     way += rng.normal(0,.062,p.shape)
     # Bend the strokes around the temples and away from the part.
     tangent = unit(way-n*(way*n).sum(1,keepdims=True))
@@ -111,15 +137,21 @@ def grow(strips, person, skin, used, tree):
     rand = rng.uniform
     length = rand(14,23,len(p)) + top*rand(10,17 if parted else 25,len(p))
     length = np.minimum(length,35 if parted else 45)
+    if not parted:
+        length = rand(16,23,len(p)) + np.clip((y-15)/43,0,1)*rand(19,24,len(p))
     length[count:] *= .72
     t = np.linspace(0,1,6)[None,:,None]
     q = p[:,None]+length[:,None,None]*t*tangent[:,None]
     q += cross[:,None]*np.sin(t*np.pi)*rand(-.78,.78,(len(p),1,1))
+    if not parted:
+        q += cross[:,None]*np.sin(2*np.pi*t)*rand(-1.6,1.6,(len(p),1,1))
     if parted:
         q[:,:,0] = np.where((sweep>.55)[:,None],36+side[:,None]*np.maximum(.65,side[:,None]*(q[:,:,0]-36)),q[:,:,0])
     q,n = project(q)
     lift = rand(.8,1.12,(len(p),1))
     lift[count:] *= .54
+    if not parted:
+        lift[count:] *= .66
     heights = .3+loft(q)*lift*(.44+.56*np.sin(t[:,:,0]*2.6)**.55)
     w = rand(12,21,(len(p),1))*(.8+.28*top[:,None])
     w[count:] *= .58
@@ -162,26 +194,43 @@ def grow(strips, person, skin, used, tree):
         order[index] = max(order[index], 2 if j < 300 else 1)
         delta = centres-centres[index]
         distance = np.minimum(distance,np.einsum('ij,ij->i',delta,delta))
+    if not parted:
+        # Preserve the taper where the coarse lining cuts across the nape.
+        for x0 in np.linspace(-46,46,15):
+            cost = (centres[:,0]-x0)**2 + (centres[:,1]+54)**2
+            pick = np.argmin(np.where((centres[:,2]<-97)&(order==1),cost,np.inf))
+            if order[pick] == 1 and centres[pick,2] < -97:
+                order[pick] = 2
     for i in range(len(p)):
         baby = i>=count
         kind = BABY if baby else (FULL,BODY,FULL,FINE,LOOSE)[i%5]
         fade = np.clip((d[i]+(1 if baby else -1))/(6 if baby else 10),0,1)
+        if not parted:
+            fade = np.clip((d[i]+(4 if baby else -1))/(8 if baby else 14),0,1)
+        shade = .12+.8*rng.beta(.85,.85)
+        if not parted:
+            temple = np.clip((abs(x[i])-42)/18,0,1)*front[i]
+            shade = np.clip(1.12*shade-.13+.18*temple,.025,.99)
         locks.append(corners[i], normals[i], t[0], kind, 3 if order[i] else 0,
-                     3 if order[i]==2 else 0, fade, shade=.12+.8*rng.beta(.85,.85))
+                     3 if order[i]==2 else 0, fade, shade=shade)
     for i in range(count,count+310):
         # Individual fine hairs soften the edge of the cut.
         line = q[i] + n[i]*heights[i,:,None]
-        if inset(q[i,-1]) < -4:
+        if inset(q[i,-1]) < -4 or (not parted and inset(q[i,0]) < -4):
             continue
         locks.ribbon(line,n[i],rand(.1,.2),STRAY)
+        if not parted:
+            locks.strips[-1]['uv'][:,1] *= .37
 
 
-def reduce(p, uv, normal, far):
+def reduce(p, uv, normal, far, parted=True):
     # Longer chords need clearance on the curve and more overlap between locks.
     if p.shape[1] > 2:
         # Compensate for the longer chords of the reduced undercoat at the nape.
         back = np.clip((-p[:,:,2]-95)/18,0,1)*np.clip((28-p[:,:,1])/28,0,1)
         p += normal.reshape(p.shape)*back[...,None]*(1.35 if far else .35)
+        if far and not parted:
+            uv[:,1] = np.minimum(1, uv[:,1] + .39*back.ravel())
         return
     v = uv[:,1].reshape(p.shape[:2])
     # With two segments a strongly tapered trapezoid kinks the fibres across
@@ -195,6 +244,6 @@ def reduce(p, uv, normal, far):
     p += outward * ((1.45 if far else .92)*np.sin(v*2.7)+.18)[...,None]
     uv[:,0] = .5+(uv[:,0]-.5)*(.74 if far else .87)
     uv[:,1] = .05+.94*uv[:,1]
-    if p[0,1,1] > 53 and abs(p[0,:,0].mean()-36)<5:
+    if parted and p[0,1,1] > 53 and abs(p[0,:,0].mean()-36)<5:
         uv[:,1] = .12+.86*uv[:,1]
     uv[:,3] = .48+.53*(uv[:,3]-.5)

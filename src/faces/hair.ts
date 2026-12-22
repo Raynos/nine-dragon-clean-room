@@ -40,7 +40,7 @@ class HairMaterial extends THREE.MeshPhysicalNodeMaterial {
 }
 
 type V3 = [number, number, number];
-export interface HairLook { cards?: boolean; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
+export interface HairLook { cards?: boolean; /** the colour of the single hairs that have gone grey among dark ones: many in the locks the baker marks, a few in the others */ grey?: V3; root?: [number, number, number]; tip?: [number, number, number]; /** hair combed to one side: the middle of the skull and the place it is bound (mm) */ bound?: [V3, V3]; /** how dark the shell under the locks is, 1 as bright as they are */ under?: number }
 
 /** Hair finer than a pixel. Where the picture gathers frames (it then asks where each point was before) every pixel is hair or none,
  *  another choice each frame, and the frames make the half tones. A phone's picture gathers none: there that is a scatter of bright
@@ -165,7 +165,8 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, l
   const value = mix(mix(texel.r, .3, fill), .7, solid);
   const glint = mix(texel.g, shade, thread);
   const fibre = mix(mix(texel.b, shade, thread), .7, solid);
-  const colour = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
+  const dark = mix(vec3(...(look.root ?? [.0095, .007, .0074])), vec3(...(look.tip ?? [.0155, .0108, .011])), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
+  const colour = look.grey ? mix(dark, vec3(...look.grey), smoothstep(0, .22, fibre.sub(mix(.66, .30, smoothstep(.84, .92, shade)))).mul(mix(.55, 1, smoothstep(.84, .92, shade))).mul(solid.add(fill).oneMinus())) : dark;
   // white hair passes the light on: less dark between the locks, and its fine hairs are white as well
   const [r, g, b] = look.root ?? [0, 0, 0], pale = Math.max(0, Math.min(1, (r * .3 + g * .59 + b * .11 - .15) / .4));
   const deep = mix(float(.52).add(shade.mul(.48)), .32, fill), depth = pale ? mix(deep, 1, .55 * pale) : deep;

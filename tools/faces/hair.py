@@ -192,7 +192,7 @@ line = person.get('hairline', 55)
 plain = person.get('style') in ('tied', 'back', 'cropped', 'sides')  # people in the street
 tied_cards = person.get('cards') and person.get('style') in ('tied', 'back')
 bearded = person.get('cards') and person.get('style') == 'bald'
-short_cards = person.get('cards') and person.get('style') == 'parted'
+short_cards = person.get('cards') and person.get('style') in ('parted', 'short')
 ear = ears(Head(f'{work}/out/{name}-body.npz').P) if plain and not tied_cards else np.zeros(len(P), bool)
 
 

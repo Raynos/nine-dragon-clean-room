@@ -32,7 +32,7 @@ export const LOOKS: Record<string, Look> = {
   'rail-king': { grain: .9, dirt: .30, wet: .25, sun: .35, round: 'scarf', light: 'lamp', rest: { browDownLeft: .1, browDownRight: .1 }, hair: { root: [.050, .046, .042], tip: [.40, .37, .33] } },
   yun: { band: [.034, .088, .093], grain: .8, dirt: .15, wet: .25, sun: .45, round: 'scarf', light: 'lamp', hair: { bound: [[0, 18, -88], [0, 86, -128]] } },
   fei: { grain: .75, dirt: .08, wet: .15, sun: .05, round: 'scarf', light: 'lamp', tired: .3, hair: { bound: [[0, 18, -88], [0, 42, -172]] } },
-  'madam-rain': { grain: .8, dirt: .05, wet: .45, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.012, .011, .011], tip: [.24, .235, .23], bound: [[0, 18, -88], [0, -48, -142]] } },
+  'madam-rain': { grain: .8, dirt: .05, wet: .45, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.017, .016, .016], tip: [.06, .058, .057], grey: [.36, .355, .35], bound: [[0, 18, -88], [0, -48, -150]] } },
   'foreman-wu': { grain: .85, dirt: .15, wet: .10, sun: .35, round: 'collar', light: 'lamp', hair: { root: [.045, .043, .042], tip: [.30, .29, .28] } },
   watchman: { grain: .8, dirt: .35, wet: .20, sun: .45, tired: .5, round: 'scarf', light: 'lamp' },
 };

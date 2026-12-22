@@ -144,7 +144,7 @@ for k, t in got.items():
 root = hair['root']
 spots = {k: np.unique(t) for k, t in got.items()}
 cards = person.get('cards', False)
-short_cards = cards and person.get('style') == 'parted'
+short_cards = cards and person.get('style') in ('parted', 'short')
 swept = person.get('style') == 'swept'
 bearded = cards and person.get('style') == 'bald'
 plait = bearded or (cards and 'plait' in person.get('knot', {}))
@@ -259,7 +259,7 @@ def reduced_cards(size):
                 fuller = FINE
             uv[start:end, 2] = (16 * fuller + fade[start:end]) / 255
         if short_cards and kind[start] <= FILL:
-            reduce(p, uv[start:end], directions[start:end], size == 'far')
+            reduce(p, uv[start:end], directions[start:end], size == 'far', person['style'] == 'parted')
         # Longer chords between the remaining rows need clearance at the ear.
         x, y, z = p.transpose(2, 0, 1)
         if swept and group < 0 and kind[start] == FILL:
