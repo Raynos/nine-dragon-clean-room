@@ -36,7 +36,7 @@ export const RULES = {
 
 /** what a deck of each stuff bears when it bends, N/m² over its whole depth. Concrete: with bars, 1% of it; old: half the bars */
 export const BEARS = { steel: 2e8, mega: 5e7, rc: 2.2e7, rc_old: 1.1e7, timber: 1.5e7, brick: 1e6, stone: 1e6 } as const satisfies Record<Made, number>;
-/** a deck that is too thin for what it carries if it is made of `of`: a warning, and no finding yet (`RULES.bears` judges, as if all were steel) */
+/** a deck that is too thin for what it carries if it is made of `of`: a finding, or only a warning when `Ask.later` says so */
 export interface Weak { of: Made; /** nobody has said what it is made of */ guessed: boolean; at: [number, number, number]; box: [number, number, number, number, number, number]; /** metres its load goes sideways to what holds it, at most; how thick it is, and would have to be */ over: number; thick: number; need: number; /** tonnes that go sideways, not those that go straight down through it */ load: number; pieces: number[] }
 
 export type Why = 'floats' | 'too far out' | 'too thin for its span' | 'balances' | 'its support is too thin';
@@ -72,7 +72,11 @@ export interface Ask {
   caves?: readonly (readonly number[])[];
   /** how far apart (m) two skins may be and still touch: `RULES.touch` without it, 10 cm at most. A plan leaves such gaps for its joints */
   joint?: number;
+  /** decks too thin by what they are made of are only listed in `weak`, and are no findings yet */
+  later?: boolean;
 }
+/** a deck that is too thin, in words */
+export const deck = (w: Weak): string => `${w.guessed ? 'concrete, for all we know' : w.of}, ${w.thick.toFixed(2)} m thick, carries ${Math.round(w.load)} t sideways, up to ${w.over.toFixed(1)} m, to what holds it; ${w.need.toFixed(2)} m would do`;
 
 class Grow {
   a: Float64Array; n = 0; readonly w: number;
@@ -379,11 +383,13 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   const nd = walk(cost, feet, fare, () => true, (l, s, t) => { const o = l * 4, d = aside(l, s, t); bore[t] = d; away[t] = away[s] + d; by[t] = l; if (L[o + 2] === 1) { inX[t] = spot[l * 8]; inY[t] = spot[l * 8 + 1]; inZ[t] = spot[l * 8 + 2]; } else { inX[t] = T[t * N + 4]; inY[t] = (T[t * N + 2] + T[t * N + 3]) / 2; inZ[t] = T[t * N + 5]; } }), done = out.slice(0, nd);
   reaches();
   weights();
+  const thin = worst(weak);
+  if (!ask.later) for (const w of thin) if (!findings.some((f) => f.why === 'its support is too thin' && f.pieces.some((p) => w.pieces.includes(p)))) findings.push({ why: 'its support is too thin', say: `a deck of ${deck(w)}`, at: w.at, box: w.box, size: Math.hypot(w.box[3] - w.box[0], w.box[4] - w.box[1], w.box[5] - w.box[2]), pieces: w.pieces });
   findings.sort((a, b) => (a.why === 'floats' ? 0 : 1) - (b.why === 'floats' ? 0 : 1) || b.size - a.size);
   if (P.broken || faraway) findings.unshift({ why: 'floats', say: `${P.broken + faraway} triangles have a corner that is not a place (${P.broken} no number, ${faraway} further than ${Math.round((MOST * S) / 1e6)} thousand km)`, at: [0, 0, 0], box: [0, 0, 0, 0, 0, 0], size: 0, pieces: [] });
   let inverted = 0; for (let p = 0; p < P.n; p++) inverted += P.inverted[p];
   return {
-    ok: !findings.length, findings, weak: worst(weak), pieces: P, buried, counts: { triangles: nt, pieces: P.n, strips: ns, touching: good.length, inverted, broken: P.broken + faraway },
+    ok: !findings.length, findings, weak: thin, pieces: P, buried, counts: { triangles: nt, pieces: P.n, strips: ns, touching: good.length, inverted, broken: P.broken + faraway },
     ground: [land ? 'the land' : '', lowest !== undefined ? `${ask.floor === 'lowest' ? `the undersides at ${lowest.toFixed(2)} m, the lowest there are (a guess: no land is drawn)` : `a flat bottom at ${lowest.toFixed(2)} m`}` : ''].filter(Boolean).join(', and ') || 'none: no land is drawn, so nothing here can stand', ms: performance.now() - began,
   };
 

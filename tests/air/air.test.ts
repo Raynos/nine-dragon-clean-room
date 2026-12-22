@@ -4,7 +4,7 @@ import { inflateSync } from 'node:zlib';
 import { picture } from '../../tools/air/picture.ts';
 import { check, type Finding, type Report } from '../../tools/air/stand.ts';
 import type { Made } from '../../tools/air/shapes.ts';
-import { BROKEN, HONEST, Site, SPOTS } from './cases';
+import { balcony, BROKEN, HONEST, Site, SPOTS } from './cases';
 import { honestCity } from './city';
 import { FLOOR, rejectedDrawn, rejectedSolid } from './rejected';
 
@@ -46,13 +46,13 @@ it('takes the rock round a room it is told of for rock, and the room for air', (
     const short = made((t) => t.box(-9.7, -5, -18, -17.5, -1, 1)); expect(short.findings.map((f) => f.why), `turned ${yaw}`).toEqual(['floats']);
   }
 });
-// ---- what a deck is made of. A warning so far: `weak`, and no finding
-const balcony = (s: Site, out: number, thick: number, storeys: number): Site => s.land().box(-12, 0, -1, 100, -10, 10).box(-1, out, 30, 30 + thick, -7, 7).box(0.1, out, 30 + thick, 30 + thick + storeys * 4, -6, 6);
-it('lists the decks that are too thin for their load as concrete, and none that is fair or of steel', () => {
+// ---- what a deck is made of. Only a warning when it is asked for `later`, as for the planned city
+it('refuses the decks that are too thin for their load as concrete, or only lists them when asked, and none that is fair or of steel', () => {
   for (const [x, z, yaw] of SPOTS) {
     const look = (draw: (s: Site) => void, made?: Made): Report => { const s = new Site(x, z, yaw); draw(s); return check({ ...s.heap.done(), ...(made ? { made: () => made } : {}) }); }, at = `at ${x}, ${z}, turned ${yaw}`;
     for (const [out, thick, storeys] of [[3, 0.3, 10], [4, 0.3, 10], [4, 0.1, 3], [6, 0.3, 10]]) { const [w] = look((s) => balcony(s, out, thick, storeys)).weak; expect(w, `${storeys} storeys ${out} m out on ${thick} m, ${at}`).toBeDefined(); expect(w).toMatchObject({ of: 'rc', guessed: true }); expect(w.need).toBeGreaterThan(thick); }
-    expect(look((s) => balcony(s, 4, 0.3, 10), 'steel').weak, `of steel, ${at}`).toEqual([]);
+    const steel = look((s) => balcony(s, 4, 0.3, 10), 'steel'); expect(steel.weak, `of steel, ${at}`).toEqual([]); expect(steel.ok, `of steel, ${at}: ${said(steel)}`).toBe(true);
+    const s = new Site(x, z, yaw); balcony(s, 4, 0.3, 10); const later = check(s.heap.done(), { later: true }); expect(later.ok, `later, ${at}: ${said(later)}`).toBe(true); expect(later.weak.length).toBeGreaterThan(0);
     expect(look((s) => balcony(s, 2, 0.3, 3)).weak, `three storeys on 2 m, ${at}`).toEqual([]);
     // a solid stair of boxes one in the other, over a gap, with a load on it: as deep as its steps, not as its lowest
     expect(look((s) => { s.land().box(-9, -3, -1, 10, -3, 3).box(3, 9, -1, 10, -3, 3); for (let i = 0; i < 12; i++) s.box(-5 + i * 0.3, 5, 10, 10.18 + i * 0.18, -2.5, 2.5); s.box(-1, 4, 12.16, 16, -2, 2); }).weak, `a stair, ${at}`).toEqual([]);

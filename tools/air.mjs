@@ -24,7 +24,7 @@ import { picture } from './air/picture.ts';
 import { keep, listed, planned, thinDecks } from './air/plan/read.ts';
 import { madeOf } from './air/made.ts';
 import { Heap } from './air/shapes.ts';
-import { check } from './air/stand.ts';
+import { check, deck } from './air/stand.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -58,13 +58,10 @@ export const BLIND = `WHAT THIS CANNOT SEE: a large part left out of a thing tha
 main tower, the train or the Red Door and it says nothing (0 of 8 noticed in each, 2026-12-22). It finds what hangs in the air,
 reaches too far or rests on too little. "Nothing found" does not mean "stands": only the collapse test can say that.\n`;
 
-/** a deck that is too thin, in words */
-export const deck = (w) => `${w.guessed ? 'concrete, for all we know' : w.of}, ${w.thick.toFixed(2)} m thick, carries ${Math.round(w.load)} t sideways, up to ${w.over.toFixed(1)} m, to what holds it; ${w.need.toFixed(2)} m would do`;
-
 /** checks one world, writes its pictures and says what it found. Returns the report */
-export function tell(name, shapes, { floor, open, caves, out, most = 6, say = console.log, names, joint, skip } = {}) {
+export function tell(name, shapes, { floor, open, caves, out, most = 6, say = console.log, names, joint, skip, later } = {}) {
   // with no land and no floor all of it hangs in the air. Say so, then go on as if its lowest thing were the ground: the rest is worth knowing
-  const bare = !shapes.land && floor === undefined, r = check(shapes, { floor: bare ? 'lowest' : floor, open, caves, joint }), c = r.counts; if (bare) r.ok = false;
+  const bare = !shapes.land && floor === undefined, r = check(shapes, { floor: bare ? 'lowest' : floor, open, caves, joint, later }), c = r.counts; if (bare) r.ok = false;
   if (skip) { const all = r.findings.length; r.findings = r.findings.filter((f) => !skip.test(names(r, f)[0] ?? '')); if (all > r.findings.length) say(`${all - r.findings.length} found on pieces that were asked to be left out (${skip.source})`); }
   say(`${r.ok ? 'Nothing found' : `HANGS IN THE AIR: ${r.findings.length + (bare ? 1 : 0)} found`}   ${name}   ${c.triangles.toLocaleString('en')} triangles, ${c.pieces.toLocaleString('en')} pieces, ${(r.ms / 1000).toFixed(1)} s. Ground: ${r.ground}${joint ? `. Gaps up to ${joint * 100} cm let pass` : ''}`);
   if (bare) say('   All of it: no land is drawn under it. What follows is what would still be wrong if its lowest thing stood on the ground');
@@ -76,7 +73,8 @@ export function tell(name, shapes, { floor, open, caves, out, most = 6, say = co
   });
   if (r.findings.length > most) say(`   and ${r.findings.length - most} more`);
   if (skip) r.weak = r.weak.filter((w) => !skip.test(names(r, w)[0] ?? ''));
-  if (r.weak.length) say(`   WILL FAIL LATER: ${r.weak.length} ${r.weak.length === 1 ? 'deck' : 'decks'} too thin for the load, by what they are made of (concrete where nobody says: ${names ? 'tm or strong in the plan' : 'tools/air/made.ts'}). Only a warning until the list is empty`);
+  if (!later) return r;
+  if (r.weak.length) say(`   WILL FAIL LATER: ${r.weak.length} ${r.weak.length === 1 ? 'deck' : 'decks'} too thin for the load, by what they are made of (concrete where nobody says: tm or strong in the plan). Only a warning until the list is empty`);
   r.weak.slice(0, most).forEach((w, i) => say(`      ${i + 1}. at x ${w.at.map((v) => v.toFixed(1)).join(', ').replace(', ', ', y ').replace(/, (\S+)$/, ', z $1')}: ${deck(w)}${names ? `   ${names(r, w).slice(0, 3).join(', ')}` : ''}`)); if (r.weak.length > most) say(`      and ${r.weak.length - most} more`);
   return r;
 }
@@ -90,7 +88,7 @@ if (import.meta.main) {
     const name = `plan-${basename(resolve(values.plan))}`, dir = mkdtempSync(join(tmpdir(), 'air-')); mkdirSync(values.out, { recursive: true });
     try {
       const p = planned(values.plan, dir); for (const s of p.told) console.log(s);
-      const r = tell(name, p.shapes, { floor, open: p.open, caves: p.caves, out: values.out, most: Number(values.most), names: p.names, joint, skip: values.skip && new RegExp(values.skip) }); if (!r.ok) bad++;
+      const r = tell(name, p.shapes, { floor, open: p.open, caves: p.caves, out: values.out, most: Number(values.most), names: p.names, joint, later: true, skip: values.skip && new RegExp(values.skip) }); if (!r.ok) bad++;
       const l = p.lean; if (l) {
         console.log(`${l.pieces.length ? `LEANS ON ROCK THAT IS NOT THERE: ${l.pieces.length} pieces` : 'No piece leans on rock that is not there'}. Of ${l.blocks} blocks of rock the plan's collapse test is given, ${l.empty} have no land in them`);
         for (const n of l.notes.slice(0, 5)) console.log(`   ${n}`);

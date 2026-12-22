@@ -33,7 +33,11 @@ const step = (n: number, f: (i: number) => void): void => { for (let i = 0; i < 
 const towers = (s: Site, half: number, top: number, deep = 5): void => { s.land().box(-half - 7, -half, -1, top, -deep, deep).box(half, half + 7, -1, top, -deep, deep); };
 
 /** each must be refused */
+/** so many storeys on a balcony that comes `out` metres from a high wall */
+export const balcony = (s: Site, out: number, thick: number, storeys: number): Site => s.land().box(-12, 0, -1, 100, -10, 10).box(-1, out, 30, 30 + thick, -7, 7).box(0.1, out, 30 + thick, 30 + thick + storeys * 4, -6, 6);
 export const BROKEN: Case[] = [
+  { name: 'ten storeys on a balcony 30 cm thick, 4 m out', why: /support is too thin/, draw: (s) => balcony(s, 4, 0.3, 10) },
+  { name: 'three storeys on a balcony 10 cm thick, 4 m out', why: /support is too thin/, draw: (s) => balcony(s, 4, 0.1, 3) },
   { name: 'a block in the air', why: /floats/, draw: (s) => s.land().box(-3, 3, 10, 16, -3, 3) },
   { name: 'a house a hair (1 cm) above the land', why: /floats/, draw: (s) => s.land().box(-5, 5, 0.04, 12, -5, 5) },
   { name: 'a storey 1 cm above the one below', why: /floats/, draw: (s) => s.land().box(-5, 5, -1, 12, -5, 5).box(-5, 5, 12.01, 16, -5, 5) },
