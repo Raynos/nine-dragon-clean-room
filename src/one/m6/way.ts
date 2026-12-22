@@ -2,11 +2,13 @@
 // theatre with a child on each arm, and the street. The first ones are as short as they can be for now (index.ts, `plain`).
 import * as THREE from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
+import { across } from './across';
 import { survivors } from './after';
 import type { Vec } from '../../core/hook';
 import { rooms, Theatre } from '../../kit/rooms/seats';
 import type { View } from '../../kit/room';
 import { black, talk, waits } from '../plain';
+import { painted } from './furnish';
 import { BLOCK, HOIST } from './ground';
 import { AtWork } from './her';
 import { COUNT } from './more';
@@ -62,7 +64,7 @@ export const supper = told('table', () => ({ id: 'supper', who: [['kang', 'kang'
 // ---------------------------------------------------------------- the way out
 /** Step 14. Lok and his sister on his arms, the sword on his back, and the shutter at his knees */
 export const out: Beat = ({ game, fresh }) => {
-  shutter.open = STEEL.knees; void children(game); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own);
+  shutter.open = STEEL.knees; void children(game); if (painted()) void across(game).then((a) => a?.makes()); game.put('start'); game.hero.empty(); const g = new Theatre(game.fight.place, game.hero, 1), was = game.armed, own = new THREE.Group(); let view: View | null = null; game.armed = false; game.scene.add(own);
   return {
     // (his arms are full: the kit's carrying keeps his sword and his hook from him)
     /** the kit's own, for a bot */ theatre: g,
