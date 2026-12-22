@@ -467,8 +467,8 @@ fight out in the city.
 
 **About the signs**
 
-10. **YOU'RE NEXT!** The plain 下一個就是你 sounds like a threat. Is
-    很快就輪到您！ warm enough for a poster?
+10. **YOUR TURN IS COMING SOON!** The plain 下一個就是你 sounds like a threat.
+    Is 很快就輪到您！ warm enough for a poster?
 11. **成叔的一點心意.** One ribbon goes on a wreath, a hoarding and a box.
     Chinese has a set phrase for a gift, 敬贈, and another for a wreath, 敬輓.
     This one tries to serve all three.
@@ -553,7 +553,8 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 |           |                                | only "market"                   |
 | M1        | 懸賞                           | Reward, over a drawing of a     |
 |           |                                | straw hat                       |
-| M2, M11   | 很快就輪到您！ (?)             | You're next! A happy poster     |
+| M2, M11   | 很快就輪到您！ (?)             | Your turn is coming soon! A     |
+|           |                                | happy poster                    |
 | M2        | 早上：整條街走貨運道。晚上：四 | Mornings, your whole street, by |
 |           | 十位幸運兒搭玻璃電梯！ (?)     | the goods road. Evenings, forty |
 |           |                                | lucky ones in the glass lift!   |
@@ -651,7 +652,8 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M2        | 成叔說的。                     | Uncle Shing said                |
 | M2        | 人都搬上去了！用不著了！       | They've moved up! They won't    |
 |           |                                | miss it!                        |
-| M2        | 來，喝點湯！成叔說的！         | Soup! Uncle Shing said!         |
+| M2        | 來，喝點湯！成叔說的！         | Have some soup! Uncle Shing     |
+|           |                                | said!                           |
 | M3        | 彭太太，公司說就今天！         | Company says today, Mrs Peng!   |
 | M3        | 我排的是下星期，不是今天！     | I'm next week. Next week isn't  |
 |           |                                | today!                          |
@@ -687,31 +689,33 @@ Goodnight, a show 《晚安》, Ladder Street 樓梯街, cut hat 缺角帽 (?).
 | M10       | 起來，阿濤。時間快沒了。       | Get up, Tao. The hour's going   |
 | M10       | 停不了，是鐘控的！             | It won't stop! It's on the      |
 |           |                                | clock!                          |
-| M12       | 離那裡遠一點！                 | Get back from there!            |
-| M13       | 左邊！ 頭頂！ 後面！           | Left! Above you! Behind you!    |
-| M13       | 這是節目嗎？                   | Is this in the show?            |
+| M12       | 離那裡遠一點！                 | Keep away from there!           |
+| M13       | 左邊！ 頭頂！ 後面！           | Left! Above your head! Behind   |
+|           |                                | you!                            |
+| M13       | 這是節目嗎？                   | Is this the show?               |
 | M13       | 那是我妹妹！你們看，那是我妹   | That's my sister! Look, that's  |
 |           | 妹！ (?)                       | my sister!                      |
-| M13       | 是小飛做的！那條鯨魚也是她做   | It's one of Fei's! She did the  |
-|           | 的！                           | whale!                          |
+| M13       | 是小飛做的！那條鯨魚也是她做   | Fei made it! She made that      |
+|           | 的！                           | whale too!                      |
 | M13       | 你昨天不是才收到她的信嗎？     | Didn't you have a letter from   |
 |           |                                | her yesterday?                  |
 | M15       | 平的，缺角的！缺角的貴一點！   | Plain ones, cut ones! Cut's     |
 |           |                                | extra! A hat seller             |
-| M15       | 那兩個帶上去。戴帽子的歸你們。 | Those two go up. The hat's      |
-|           |                                | yours                           |
+| M15       | 那兩個帶上去。戴帽子的歸你們。 | Take those two up. The one in   |
+|           |                                | the hat is yours                |
 | M16       | 又一個！滾下去！ (?)           | Another one! Get off! A kite    |
 |           |                                | fighter, on his roof            |
 | M16       | 再來！                         | Again!                          |
-| M19       | 兩點的！時間到了！兩點的，出   | Two o'clocks! Time's up! Out!   |
+| M19       | 兩點的！時間到了！兩點的，出   | Two o'clocks! Time's up!        |
 |           | 來！                           | To people who paid to breathe   |
 |           |                                | till two                        |
 | M19       | 這一站已經關了！               | This stop's closed!             |
 | M20       | 家裡的茶壺是誰打破的？         | Who broke the teapot at home?   |
-| M20       | 就是你！你還賴給貓！           | You did! You blamed the cat!    |
+| M20       | 就是你！你還賴給貓！           | It was you! And you blamed the  |
+|           |                                | cat!                            |
 | M20       | 九號！大家都看見了！           | Number nine! We can all see     |
 |           |                                | you!                            |
-| M20       | 亮了！亮了！                   | It's lit! It's lit!             |
+| M20       | 亮了！亮了！                   | It's on! It's on!               |
 | Side 6    | 上去。                         | Up. An order                    |
 | Side 6    | 左邊那個角！他在割！           | Left corner! He's cutting it!   |
 | Side 6    | 娘娘不咳了。                   | The goddess has stopped         |

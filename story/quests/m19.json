@@ -2,7 +2,8 @@
   "id": "m19", "kind": "main", "name": "The Last Day", "level": 19, "place": "red-door-frame",
   "opens": { "done": "m18" },
   "steps": [
-    { "id": "streets", "text": "Get to Mrs Fong's six streets", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m19/the-last-wheel" }, "from": "1. Downhill" },
+    { "id": "streets", "text": "Get to Mrs Fong's six streets", "goal": { "do": "talk", "to": "fong-market-seat", "talk": "m19/before" }, "from": "1. Downhill" },
+    { "id": "valves", "text": "Get past Mrs Fong. The valves are behind her", "goal": { "do": "talk", "to": "fong-valve-hall", "talk": "m19/the-last-wheel" }, "from": "3. The market" },
     { "id": "studio", "text": "Get up to Shing's studio. The storm doors shut behind you tonight", "goal": { "do": "talk", "to": "shing-studio", "talk": "m19/three" }, "from": "6. Lights out" },
     { "id": "highest", "text": "The highest roof. Everybody off by midnight", "goal": { "do": "go", "at": "tower-last-street" }, "from": "9. Three" }
   ],

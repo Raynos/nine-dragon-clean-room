@@ -121,3 +121,11 @@ seconds of nothing feels long enough.
 
 - **C2, Zhen lands (M1).** Six shots and 14 seconds, not four and 12. On film the catch was
   over in a blink, so it has a close shot of its own.
+- **M6.6, Yun at the window.** She has a written line for each way it went: "Four by the
+  plank" if the stair was clear, "Sixteen by the plank" if it was blocked.
+- **M12, after the lamps.** A goal where there was none: "Follow the cable."
+- **M19, before Mrs Fong's talk.** A goal that fits where he is: "Get past Mrs Fong. The
+  valves are behind her." M20's list of goals has it too.
+- **NAMES.md.** The English of the shouts, and of the "Your turn is coming soon!" poster,
+  is now the missions' own.
+- **A rule for the side stories.** After a skip, the last goal stays on screen.

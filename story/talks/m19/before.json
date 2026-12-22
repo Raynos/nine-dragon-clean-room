@@ -11,5 +11,5 @@
     { "id": "free", "who": "tao", "text": "It'll be free.", "tone": "plain" },
     { "id": "wrong", "who": "fong", "text": "That's what's wrong with it.", "tone": "sure of it" }
   ],
-  "skip": "Get to Mrs Fong's six streets."
+  "skip": "Get past Mrs Fong. The valves are behind her."
 }
