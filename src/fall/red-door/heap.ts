@@ -1,0 +1,34 @@
+// What the Red Door leaves for good, at rest: the heap of the recording (second-fall.bin, its mound), for places that show the ruin afterwards. It goes into
+// the place's own Shape with the place's own paints, so it is lit as everything round it and costs one mesh with the rest.
+// Its frame is the house's as one stands before it: x to the right along the front, z out of the hill towards him, y 0 the street. The front wall stood at
+// z = 6.7, the house from x -11.8 to 11.8. The heap runs out at z = 16.4 and leans on the hill behind, 11.2 m high.
+import { Euler, Quaternion } from 'three/webgpu';
+import { hash2 } from '../../core/rng';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import H from './heap.json';
+
+export interface HeapPaints { dark: Paint; old: Paint; brick: Paint; iron: Paint }
+/** (its first two rows are a scrap that lay in the gap to the neighbour) */
+const raw = (i: number, k: number): number | null => (i < 2 || k < 0 || i >= H.nu || k >= H.nv ? null : (H.h[k * H.nu + i] ?? null));
+/** how high the heap is there over the street, without what lies on it; null: nothing lies there */
+export function heapTop(x: number, z: number): number | null {
+  const a = (-x - H.u) / H.cell, b = (-z - H.v) / H.cell, i = Math.floor(a), k = Math.floor(b), p = a - i, q = b - k, c = [raw(i, k), raw(i + 1, k), raw(i, k + 1), raw(i + 1, k + 1)];
+  if (c.some((h) => h === null)) return null; const [o, r, s, t] = c as number[]; return ((o! * (1 - p) + r! * p) * (1 - q) + (s! * (1 - p) + t! * p) * q) / 100;
+}
+
+/** `pieces`: slabs, bricks and iron that lie on it */
+export function drawHeap(s: Shape, paint: HeapPaints, pieces = 320): void {
+  // (broken ground, not a clean slope: every point of it a little up or down, but for its foot, which stays under the street)
+  const at = (i: number, k: number): V3 | null => { const h = raw(i, k); return h === null ? null : [-(H.u + i * H.cell), h / 100 + (h > 30 ? (hash2(i * 7 + 3, k * 13 + 5) - 0.5) * 0.5 : 0), -(H.v + k * H.cell)]; };
+  const cell = (i: number, k: number): [V3, V3, V3, V3] | null => { const c = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)]; return c.every((v) => v) ? (c as [V3, V3, V3, V3]) : null; };
+  for (let k = 0; k < H.nv - 1; k++) for (let i = 0; i < H.nu - 1; i++) {
+    const c = cell(i, k); if (!c) continue; s.quad(...c, hash2(i + 3, k + 41) < 0.7 ? paint.dark : paint.old, { u0: c[0][0], v0: -c[0][2] });
+    // (where it lay against a wall or the hill, its side goes down to the street: it can stand without them)
+    [cell(i, k - 1), cell(i - 1, k), cell(i, k + 1), cell(i + 1, k)].forEach((next, e) => { const a = c[e]!, b = c[(e + 1) % 4]!; if (!next && Math.max(a[1], b[1]) > 0) s.quad([a[0], -0.3, a[2]], [b[0], -0.3, b[2]], b, a, paint.dark); });
+  }
+  for (let n = 0, tries = 0; n < pieces && tries < pieces * 4; tries++) {
+    const x = (hash2(tries, 1) - 0.5) * 38, z = 16.4 - 27 * hash2(tries, 2), y = heapTop(x, z); if (y === null || y < 0.1) continue; n++;
+    const bar = tries % 9 === 0, big = hash2(tries, 4) ** 3, w = bar ? 0.6 + hash2(tries, 5) : 0.18 + 1.2 * big, h = bar ? 0.025 : 0.06 + 0.1 * hash2(tries, 6), d = bar ? 0.025 : 0.14 + 0.75 * big;
+    s.at([x, y + 0.05, z], 360 * hash2(tries, 7), () => s.box([-w, -h, -d], [w, h, d], bar ? paint.iron : tries % 5 === 0 ? paint.brick : tries % 3 ? paint.dark : paint.old, { shift: tries }), new Quaternion().setFromEuler(new Euler((hash2(tries, 8) - 0.5) * 1.1, 0, (hash2(tries, 9) - 0.5) * 1.1)));
+  }
+}

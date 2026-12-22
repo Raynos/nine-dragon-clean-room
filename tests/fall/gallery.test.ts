@@ -6,8 +6,11 @@ import { expect, it } from 'vitest';
 import type { Loose } from '../../src/fall/collapse';
 import { top } from '../../src/fall/mound';
 import type { Baked } from '../../src/fall/red-door/gallery';
+import { drawHeap, heapTop } from '../../src/fall/red-door/heap';
+import H from '../../src/fall/red-door/heap.json';
 import { homes } from '../../src/fall/red-door/homes';
 import { Replay } from '../../src/fall/replay';
+import { Shape } from '../../src/look/parts/shape';
 
 const { take, mound, packs, land } = JSON.parse(gunzipSync(readFileSync('src/fall/red-door/second-fall.bin')).toString()) as Baked, HOUSE = { x: 172.6662, z: 38.8649 }, TURN = (132.8125 * Math.PI) / 180;
 
@@ -24,4 +27,10 @@ it('hangs the same things on the same blocks each time', () => {
   const stood = new Replay('block', take).stood, all = homes(take, stood, HOUSE, TURN), again = homes(take, stood, HOUSE, TURN); expect(again).toEqual(all);
   expect(all.skins).toHaveLength(stood.blocks.length); expect(all.hung.length).toBeGreaterThan(2000); expect(all.hung.every((h) => stood.solid[h.on] && Math.min(h.hx, h.hy, h.hz) > 0)).toBe(true);
   expect(packs.reduce((n, p) => n + p.n, 0)).toBeLessThan(12000); expect(Buffer.from(land.h, 'base64')).toHaveLength(land.nx * land.nz * 2);
+});
+
+it('leaves the heap of the recording for the street, light and facing up', () => {
+  expect(H.h).toEqual(mound.h); expect(heapTop(0, 6.7)).toBeGreaterThan(5); expect(heapTop(0, 30)).toBeNull();
+  const s = new Shape(), p = { scan: 'concrete-dark' } as const; drawHeap(s, { dark: p, old: p, brick: p, iron: p }, 0); let down = 0, all = 0; s.each((a, b, c) => { all++; if ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) < -1e-6) down++; }); expect(down).toBe(0);
+  const whole = new Shape(); drawHeap(whole, { dark: p, old: p, brick: p, iron: p }); let n = 0; whole.each(() => { n++; }); expect(n).toBeLessThan(20000); expect(all).toBeGreaterThan(1000);
 });
