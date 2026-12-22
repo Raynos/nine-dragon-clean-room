@@ -6,3 +6,9 @@ import type { Playing } from './types';
 export const mayLose = (p: Pick<Playing, 'film' | 'hands'> | null, filmed = false): boolean => !!p && !p.film && !filmed && p.hands !== 'none';
 /** a fall off the car is over after so many metres. The duel puts him back by itself */
 export const mayFall = (p: Pick<Playing, 'film' | 'hands' | 'duel'> | null, filmed = false): boolean => mayLose(p, filmed) && !p!.duel;
+/** What a beat's tick says, as the page takes it. A deadly fall is no lost beat: he is back where he left the ground, with the same men, even if the
+ *  beat itself calls it lost because he is down; only where a beat says `fallLoses` it is. `alone`: he has been where no man can reach him for too long */
+export function verdict(is: ReturnType<Playing['tick']>, p: Pick<Playing, 'film' | 'hands' | 'duel' | 'fallLoses'>, game: { readonly lost: boolean; readonly filmed: boolean; readonly hero: { readonly dead: boolean } }, alone: () => boolean): ReturnType<Playing['tick']> {
+  if (is === 'lost') return game.hero.dead && mayFall(p, game.filmed) && !p.fallLoses ? 'on' : is;
+  return is === 'on' && mayLose(p, game.filmed) && (game.lost || alone()) ? 'lost' : is;
+}

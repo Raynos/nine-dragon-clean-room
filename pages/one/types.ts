@@ -37,6 +37,7 @@ export interface PlaceParts {
   /** how high the wet floor lies whose mirror the light draws */ wet?: number; /** more for the light, by name (src/look/light/one.ts, OneOpts). `{ place: 'car' }`: out in the evening, over the city. Unless that is said, a place has the market's light */ lights?: object; /** where the one bulb hangs */ bulb?: readonly [number, number, number];
   marks: Readonly<Record<string, Mark>>;
   /** the camera stays out of these too */ lens?: Solid[];
+  /** under this height he has fallen, even on to a floor: for a pit with no way up. (Where there is no floor the page sees that by itself) */ gone?: number;
   /** where feet find their way (in the market: src/kit/ways.ts, felt again with `look`) */ box: { min: Vec; max: Vec };
   /** things that can look another way: a stall whole or broken */ states?: { show(name: string, how: string): boolean | void };
   tick?(dt: number): void; draw?(dt: number, between: number, game: Game): void;
@@ -77,8 +78,9 @@ export interface Game extends Place, Story {
 export interface Playing extends Runs {
   /** it is a film (film.ts sets it): nobody dies or loses in it, whatever he does there */ readonly film?: true;
   /** a number that stands in the corner, as it is to be read: 'Kang 212'. Read once a picture, as the next two are */ readonly count?: string | null;
-  /** a button, shown at once: `hold` (s) if it is to be held, and `far`, how far that is */ readonly prompt?: Offer | null;
-  /** his own lens a little otherwise while this is played: so many times as far off, tilted (rad) and raised (m) by so much more */ readonly shot?: { readonly boom?: number; readonly tilt?: number; readonly rise?: number };
+  /** a button, shown at once: `hold` (s) if it is to be held, and `far`, how far that is */ readonly prompt?: (Omit<Offer, 'press'> & { /** 'walk': the keys he walks with */ readonly press: Offer['press'] | 'walk' }) | null;
+  /** a deadly fall loses it, on purpose: it has stops of its own, or somebody is on his back. Anywhere else he comes back and goes on */ readonly fallLoses?: true;
+  /** his own lens a little otherwise while this is played: so many times as far off, tilted (rad) and raised (m) by so much more */ readonly shot?: { readonly boom?: number; readonly tilt?: number; readonly rise?: number; /** and never more than this, whatever the fight asks for: under a low beam */ readonly most?: { readonly boom?: number; readonly tilt?: number; readonly rise?: number } };
   draw?(dt: number, between: number): void; lens?(dt: number): Lens | null; /** how his body stands in this picture, for a deed the game's rules do not know. Null: as he is */ body?(dt: number): HeroState | null; readonly hands?: 'all' | 'walk' | 'none'; /** the picture is black, with this line on it, or without one */ readonly black?: string | true; /** there is nothing after this black: the page offers its two buttons on it */ readonly stays?: true; /** a press that a film waits for: how far it is done, and how much of its time is left, 0 to 1 */ readonly asks?: { press: Action; done: number; lasts: number } | null; /** something here answers the use key: asked once a tick, the page shows the button */ use?(): { at: Vec; word: string; press(): void } | null; /** a duel: the lens stands beside the two of them */ readonly duel?: true; /** a button that would help now: the page shows it once he has not found it in six seconds, and never twice */ readonly offer?: { press: Action; text: string } | null }
 export interface Cue extends Start<Game> { /** the same as `place` */ game: Game }
 export type Beat = (c: Cue) => Playing | Promise<Playing>;
@@ -102,5 +104,6 @@ export interface Mission {
   /** before a beat is started */ before?(beat: string, fresh: boolean, drift: Drift): void;
   /** what is said in the street when all is over, and where he stands if the page is opened after that */ after?: string; ends?: string;
   /** by beat: the scene whose `retry` line is said each time it begins again */ retry?: Readonly<Record<string, string>>;
+  /** the beats in which he has his sword in his hand; in all others it is on his back. Left out: as the beats say */ armed?: readonly string[];
   /** beats that are not the real ones yet */ plain?: readonly string[];
 }

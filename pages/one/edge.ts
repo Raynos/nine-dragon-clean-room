@@ -4,9 +4,9 @@ import type { Climber } from '../../src/move/climber';
 
 /** so far he has fallen, or is under the lowest spot of the place, before anybody asks (m) */
 export const GONE = 9;
-/** `low`: the height of that lowest spot */
-export function offTheEdge(hero: Climber, low: number): boolean {
-  const { pos } = hero; if (hero.grounded || hero.dead || hero.hook || hero.vel.y >= 0 || (hero.drop < GONE && pos.y > low - GONE)) return false;
+/** `low`: the height of that lowest spot; `gone`: the height the place itself names, for a floor nobody comes up from */
+export function offTheEdge(hero: Climber, low: number, gone = -Infinity): boolean {
+  const { pos } = hero; if (!hero.dead && !hero.hook && pos.y < gone) return true; if (hero.grounded || hero.dead || hero.hook || hero.vel.y >= 0 || (hero.drop < GONE && pos.y > low - GONE)) return false;
   // (straight down, and past the arms of whatever only slows him)
   return !hero.catches.foresee({ ...pos }, { x: 0, y: 0, z: 0 }, hero.drop, 300, true);
 }
