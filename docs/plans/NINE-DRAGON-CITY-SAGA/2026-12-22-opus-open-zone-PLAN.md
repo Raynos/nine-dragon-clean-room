@@ -1,6 +1,6 @@
 # Nine Dragon: the open zone
 
-> **State:** open, 2026-12-22, 16:18. This is the plan being built. It replaces the
+> **State:** open, 2026-12-22, 16:55. This is the plan being built. It replaces the
 > [Both Hands mega build](2026-12-22-opus-both-hands-mega-build-PLAN.md), which stays as
 > the reference for its rows, budgets and numbers. Where the two differ, this one counts.
 
@@ -15,19 +15,24 @@ public game's own address. Nothing else counts as delivered.
 
 | Part                       | State                                           |
 |----------------------------|-------------------------------------------------|
-| Free place                 | Live: one street, two camps, elites, two rares  |
+| Free places                | Live: the stair street and the Night Market,    |
+|                            | joined by a door both ways                      |
 | Way in from the title      | Live                                            |
-| Newcomer's test            | 118 s until dull; the goal is ten minutes       |
-| The city as one world      | Opens in the game, not linked: saving, defeat   |
-|                            | and coming back are untried there               |
-| Districts open             | 0 of 24; six are being built                    |
-| Main quest                 | Missions 1 to 4 live, 5 is on main              |
-| Missions begun in a street | Mission 2 as data, none live                    |
+| Newcomer's test            | First run 118 s until dull, 25% idle. Second    |
+|                            | run, first part only: not dull in 149 s, 10%    |
+|                            | idle; levels come too fast                      |
+| The city as one world      | Opens in the game, not linked: a real defeat    |
+|                            | and coming back without a page load are not     |
+|                            | shown                                           |
+| Districts open             | 0 of 24. Five of the first six have a dressed   |
+|                            | first street; the Night Market is still a place |
+|                            | of its own                                      |
+| Main quest                 | Missions 1 to 5 live, 6 is being played through |
+| Missions begun in a street | 3, 4 and 5 begin and end in the stair street    |
 | Side stories               | 30 as data, none in the game                    |
-| Shops and food             | The smith is live                               |
-| Activities                 | 24 small games and races on test pages          |
-| Finds and viewpoints       | Live: 13 finds, 3 viewpoints; played by nobody  |
-|                            | but their builder                               |
+| Shops and food             | The smith is live, the food stall is next       |
+| Activities                 | Dice are live; races and games on test pages    |
+| Finds and viewpoints       | Live in both places, seen from the street       |
 | Screen                     | Live: bars, maps, loot, levels, log, shop       |
 
 ## What the player gets
