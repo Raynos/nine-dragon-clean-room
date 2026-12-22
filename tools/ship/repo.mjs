@@ -7,7 +7,7 @@
 // joined line by line, so the server's change is not undone by accident.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { Worker } from 'node:worker_threads';
@@ -66,22 +66,39 @@ function endAfter(seconds, text) {
   { eval: true, workerData: { seconds, text } });
 }
 
+/** Who holds a lock now. Each holder has a note of its own, since several may share one. A note whose
+ *  process is gone says nothing. */
+function holders(name) {
+  const living = readdirSync(own).filter((file) => file.startsWith(`${name}.holder.`)).filter((file) => {
+    try { process.kill(Number(file.split('.').pop()), 0); return true; } catch (error) {
+      if (error.code === 'EPERM') return true;
+      rmSync(join(own, file), { force: true });
+      return false;
+    }
+  });
+  return living.map((file) => { try { return readFileSync(join(own, file), 'utf8'); } catch { return ''; } }).filter(Boolean).join('; ') || 'another helper';
+}
+
+/** Waited as long as `patience` allows. */
+export class Busy extends Error {}
+
 /** One at a time. The system drops the lock when its holder dies, so it can never go stale. `what` is
  *  shown to those who wait. After `limit` seconds the holder is ended, and the next ship puts right
- *  whatever it had begun. */
-export async function withLock(name, work, log = console.error, { shared = false, what = '', limit = 0 } = {}) {
+ *  whatever it had begun. With `patience`, in seconds, it stops waiting and throws Busy. */
+export async function withLock(name, work, log = console.error, { shared = false, what = '', limit = 0, patience = 0 } = {}) {
   const lock = new DatabaseSync(join(own, `${name}.lock`), { timeout: 0 });
-  const who = join(own, `${name}.holder`);
+  const who = join(own, `${name}.holder.${process.pid}`);
   const started = Date.now();
   let said = 0;
   for (;;) {
     try { lock.exec(shared ? 'BEGIN; SELECT * FROM sqlite_schema' : 'BEGIN EXCLUSIVE'); break; } catch (error) {
       if (lock.isTransaction) lock.exec('ROLLBACK');
       if (!/locked|busy/i.test(error.message)) throw error;
+      if (patience && Date.now() - started > patience * 1000) { lock.close(); throw new Busy(); }
       if (Date.now() - started > 30 * 60_000) throw new Refused(`Waited 30 minutes for the ${name} lock. Tell the lead.`);
       if (Date.now() - said > 15_000) {
         said = Date.now();
-        log(`Waiting for the ${name} lock. Now: ${existsSync(who) ? readFileSync(who, 'utf8') : 'another helper'}`);
+        log(`Waiting for the ${name} lock. Now: ${holders(name)}`);
       }
       sleep(100 + Math.random() * 100);
     }
@@ -93,6 +110,7 @@ export async function withLock(name, work, log = console.error, { shared = false
     return await work();
   } finally {
     if (watch) await watch.terminate();
+    rmSync(who, { force: true });
     lock.exec('ROLLBACK');
     lock.close();
   }

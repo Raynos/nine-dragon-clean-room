@@ -9,7 +9,7 @@ const TOOL = resolve(import.meta.dirname, '../../tools/timing.mjs');
 test('those who wait see the label, or the command without its folders', () => {
   const work = mkdtempSync(join(tmpdir(), 'timing-'));
   execFileSync('git', ['init', '-q'], { cwd: work });
-  writeFileSync(join(work, 'show.mjs'), "import { readFileSync } from 'node:fs'; console.log(readFileSync('.git/ship/timing.holder', 'utf8'));");
+  writeFileSync(join(work, 'show.mjs'), "import { readFileSync, readdirSync } from 'node:fs'; for (const file of readdirSync('.git/ship')) if (file.startsWith('timing.holder.')) console.log(readFileSync('.git/ship/' + file, 'utf8'));");
   const show = (...flags: string[]) => execFileSync(process.execPath, [TOOL, ...flags, '--', process.execPath, join(work, 'show.mjs')], { cwd: work, encoding: 'utf8' });
   expect(show('--label', 'draws, 90 s (B9b)')).toMatch(/since [\d:]+, draws, 90 s \(B9b\)/);
   expect(show('--busy')).toMatch(/since [\d:]+, node show\.mjs/);
@@ -38,5 +38,34 @@ test('busy jobs run side by side, and never beside a timing', async () => {
     running.add(line[1]);
     if (running.has('T') || running.has('U')) expect(running.size).toBe(1);
   }
+  rmSync(work, { recursive: true });
+});
+
+test('a waiting timing names every job that is running, and lets new ones in after a while', async () => {
+  const work = mkdtempSync(join(tmpdir(), 'timing-'));
+  execFileSync('git', ['init', '-q'], { cwd: work });
+  const log = join(work, 'log'), job = join(work, 'job.mjs');
+  writeFileSync(log, '');
+  // The long job ends only when the late one has run, so a timing that kept its place would hang here.
+  writeFileSync(job, `import { appendFileSync, readFileSync } from 'node:fs';
+    const [log, name] = process.argv.slice(2), rest = (ms) => new Promise((done) => setTimeout(done, ms));
+    appendFileSync(log, '+' + name + '\\n');
+    if (name !== 'late' && name !== 'T') while (!readFileSync(log, 'utf8').includes('+late')) await rest(50);
+    appendFileSync(log, '-' + name + '\\n');`);
+  const until = async (done: () => boolean) => { while (!done()) await new Promise((next) => setTimeout(next, 50)); };
+  const run = (name: string, ...flags: string[]) => {
+    const child = spawn(process.execPath, [TOOL, ...flags, '--label', `the ${name} job`, '--', process.execPath, job, log, name], { cwd: work, env: { ...process.env, TIMING_PATIENCE: '2' } });
+    const it = { said: '', done: new Promise((done) => child.on('close', done)) };
+    child.stdout.on('data', (some) => { it.said += some; });
+    return it;
+  };
+  const long = [run('one', '--busy'), run('two', '--busy')];
+  await until(() => /\+one/.test(readFileSync(log, 'utf8')) && /\+two/.test(readFileSync(log, 'utf8')));
+  const timing = run('T');
+  await until(() => timing.said.includes('Waiting for the timing lock'));
+  expect(timing.said).toContain('the one job');
+  expect(timing.said).toContain('the two job');
+  expect(await Promise.all([...long, run('late', '--busy'), timing].map(({ done }) => done))).toEqual([0, 0, 0, 0]);
+  expect(readFileSync(log, 'utf8').trim().split('\n').slice(-2)).toEqual(['+T', '-T']);
   rmSync(work, { recursive: true });
 });

@@ -1,6 +1,6 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -210,11 +210,11 @@ describe('ship', () => {
     for (const name of names.slice(0, -1)) put(name, `${name}\n`);
     symlinkSync('file 1.txt', join(here, 'many/link'));
     const bytes = Buffer.from([0, 10, 13, 10, 255, 0, 10]);
-    writeFileSync(join(here, 'many/raw.bin'), bytes);
+    writeFileSync(join(here, 'many/raw.dat'), bytes);
     chmodSync(join(here, 'many/file 2.txt'), 0o755);
     rmSync(join(here, 'other.txt'));
     const trace = join(home, 'trace.txt');
-    const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', 'Add many (B2)', '--', ...names, 'many/raw.bin', 'other.txt'],
+    const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', 'Add many (B2)', '--', ...names, 'many/raw.dat', 'other.txt'],
       { cwd: here, encoding: 'utf8', env: { ...process.env, GIT_TRACE: trace } });
     expect(done.stdout + done.stderr).toContain('Pushed as');
     const calls = readFileSync(trace, 'utf8').split('\n').filter((line) => line.includes('trace: built-in: git')).map((line) => line.split('built-in: git ')[1].slice(0, 60));
@@ -222,7 +222,7 @@ describe('ship', () => {
     expect(git(here, 'status', '--short')).toBe('');
     git(browser, 'pull', '-q');
     for (const name of names.slice(0, -1)) expect(read(name, browser)).toBe(`${name}\n`);
-    expect(readFileSync(join(browser, 'many/raw.bin'))).toEqual(bytes);
+    expect(readFileSync(join(browser, 'many/raw.dat'))).toEqual(bytes);
     expect(git(here, 'ls-tree', 'origin/main', 'many/link', 'many/file 2.txt').split('\n').map((line) => line.slice(0, 6))).toEqual(['100755', '120000']);
     expect(existsSync(join(browser, 'other.txt'))).toBe(false);
   });
@@ -248,8 +248,8 @@ describe('ship', () => {
     let said = '';
     stuck.stderr.on('data', (some) => { said += some; });
     const ended = new Promise((done) => { stuck.on('close', done); });
-    const holder = join(here, '.git/ship/ship.holder');
-    await expect.poll(() => existsSync(holder), { timeout: 60_000 }).toBe(true);
+    const holds = () => existsSync(join(here, '.git/ship')) && readdirSync(join(here, '.git/ship')).some((file) => file.startsWith('ship.holder.'));
+    await expect.poll(holds, { timeout: 60_000 }).toBe(true);
     const next = ship('Add mine (B2)', 'mine.txt');
     expect(next.said).toMatch(/Waiting for the ship lock\. Now: process \d+, since [\d:]+, "Add stuck \(L2\)"/);
     expect(next.said).toContain('Pushed as');
