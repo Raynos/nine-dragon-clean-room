@@ -439,7 +439,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| B0   | The machine: every tool, tested   | –                 | –    | Open   |
+| B0   | The machine: every tool, tested   | –                 | –    | Done   |
 | B0b  | Firefox and Safari's engine too   | B0                | –    | Open   |
 | B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
 | B2   | Commit and test tools, looks page | –                 | –    | Done   |
