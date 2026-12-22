@@ -39,6 +39,8 @@ export interface Quest {
   level: number;
   /** where it is found */
   place: string;
+  /** a main mission: how many foes share its purse. Without it each takes a plain foe's pay while the purse lasts */
+  foes?: number;
   opens?: When;
   /** its last moment: undecided by now, it is late. Every side story has one, or says "never" */
   until?: When | 'never';

@@ -2,9 +2,11 @@
 // streets, and his story. Nothing here is kept outside those objects, so there can be more than one hero.
 import { story, type Book } from './book';
 import { Clock, whereabouts, type Round } from './clock';
+import { Earner } from './earn';
 import type { Facts } from './goals';
 import campsPart from './parts/camps';
 import hourPart from './parts/hour';
+import personPart from './parts/person';
 import storyPart from './parts/story';
 import timePart from './parts/time';
 import wonPart, { type Won } from './parts/won';
@@ -39,17 +41,20 @@ export class Visit {
   readonly quests: Quests;
   readonly streets: Streets;
   readonly won: Won;
+  readonly earner: Earner;
   constructor(readonly city: City, shelf: Shelf | null, slot = '1', parts: readonly AnyPart[] = PARTS, book: Book = story()) {
     this.file = new HeroFile(shelf, slot, parts);
     this.quests = new Quests(book, this.file.mine.get(storyPart));
     this.streets = new Streets(this.quests);
     this.won = this.file.mine.get(wonPart);
+    this.earner = new Earner(this.file.hero.get(personPart), `${slot}/${city.clock.now}`);
+    this.quests.onEvent((e) => { if (e.type === 'over' && e.how === 'done') this.earner.over(e.quest); });
   }
   /** the hour he sees: his mission's, or the city's */
   get hour(): number { return this.file.mine.get(hourPart).held ?? this.city.clock.hour(); }
   holdHour(hour: number | null): void { this.file.mine.get(hourPart).held = hour; }
   /** he had a hand in beating it: the city's camp is empty, and his own street is changed for good */
   beatCamp(id: string): void { this.city.beat(id); if (!this.won.camps.includes(id)) this.won.camps.push(id); }
-  tick(f: Facts): void { this.quests.tick(f); this.streets.tick(f); }
+  tick(f: Facts): void { this.earner.person.played += f.dt; this.quests.tick(f); this.streets.tick(f); }
   keep(): Kept { const mine = this.file.keep(), all = this.city.file.keep(); return mine === 'kept' ? all : mine; }
 }

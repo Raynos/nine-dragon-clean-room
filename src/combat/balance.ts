@@ -4,7 +4,10 @@
 export const MAX_LEVEL = 20;
 const GROWTH = 1.13;
 const TIER_STEP = 0.22;
+/** the weapon the main quest gives at level 20 */
 const MAX_TIER = 5;
+/** what gear and a honed edge may add over it: without this the best blade faded to nothing at level 20 */
+const OVER = 1.5;
 const BASE_HP = 100;
 /** damage of one plain jian light at level 1, tier 1: the yardstick for every other number */
 const YARDSTICK = 10;
@@ -14,7 +17,7 @@ const HITS_TO_DIE = 6;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
 export const levelScale = (level: number): number => Math.pow(GROWTH, clamp(level, 1, MAX_LEVEL) - 1);
-export const tierMul = (tier: number): number => 1 + TIER_STEP * (clamp(tier, 1, MAX_TIER) - 1);
+export const tierMul = (tier: number): number => 1 + TIER_STEP * (clamp(tier, 1, MAX_TIER + OVER) - 1);
 /** the weapon tier a hero on the main quest has at this level: 1 at level 1, 5 at level 20 */
 export const expectedTier = (level: number): number => 1 + ((clamp(level, 1, MAX_LEVEL) - 1) * (MAX_TIER - 1)) / (MAX_LEVEL - 1);
 
