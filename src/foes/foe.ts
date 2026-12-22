@@ -100,6 +100,8 @@ export class Foe {
   private cds = new Map<string, number>();
   private poise = 0;
   private steady = 0;
+  /** what the water he stands in leaves of his level speed, 1 to 0 (kit/flood.ts sets it). His blows and their warnings keep their time, so a step in may fall short; in the air it is nothing to him */
+  wade = 1;
   private slipT = 0;
   private slipRest = 0;
   private stunFor = 0;
@@ -1123,7 +1125,7 @@ export class Foe {
     }
     if (!this.grounded) v.y = Math.max(v.y - FOES.gravity * DT, -M.freefallCap);
 
-    const was = this.grounded, dy = was && v.y <= 0 ? 0 : v.y * DT, dx = v.x * DT, dz = v.z * DT, want = Math.hypot(dx, dz);
+    const was = this.grounded, dy = was && v.y <= 0 ? 0 : v.y * DT, k = was ? this.wade * DT : DT, dx = v.x * k, dz = v.z * k, want = Math.hypot(dx, dz);
     const touch = f.phys.move(this.cap, dx, dy, dz, o, FILTER);
     if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) f.phys.stepUp(this.cap, dx / want, dz / want, o);
     this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;
@@ -1224,7 +1226,7 @@ export class Foe {
     m.t += DT;
     if (m.t < 0.8) return;
     const went = Math.hypot(this.pos.x - m.x, this.pos.y - m.y, this.pos.z - m.z);
-    if (went > 0.25) { this.side = 0; this.stuck = 0; }
+    if (went > 0.25 * this.wade) { this.side = 0; this.stuck = 0; }
     else { this.stuck += m.t; this.side = this.side ? -this.side : this.fight.rng.sign(); this.wayT = 0; }
     Object.assign(m, this.pos);
     m.t = 0;

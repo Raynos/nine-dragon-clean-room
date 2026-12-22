@@ -49,7 +49,7 @@ export class Restless {
     if (this.to && (flat(pos, this.to) < 0.5 || fight.time > this.until)) this.over();
     // (somebody or something stands in the way: the hero himself, in a narrow lane)
     else if (this.to && fight.time > this.was.t + 0.35) {
-      if (Math.hypot(pos.x - this.was.x, pos.z - this.was.z) < 0.3) this.shut(); else this.was = { x: pos.x, z: pos.z, t: fight.time };
+      if (Math.hypot(pos.x - this.was.x, pos.z - this.was.z) < 0.3 * this.foe.wade) this.shut(); else this.was = { x: pos.x, z: pos.z, t: fight.time };
     }
     return this.to;
   }
