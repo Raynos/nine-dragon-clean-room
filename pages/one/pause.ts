@@ -1,0 +1,64 @@
+// What stands over the missions while they stand still: go on, another mission he has reached, the settings, the whole game anew.
+// Escape, P or Start. The first press of Escape only gives the mouse back (the browser keeps it to itself), so that pauses too.
+import type { Input } from '../../src/core/input';
+import type { Page, Row } from '../../src/menu/data';
+import { Menu } from '../../src/menu/menu';
+import { settingsPage } from '../../src/menu/pages/settings';
+import type { Shelf } from '../../src/zone/saves';
+import { SEEN, TITLES } from './missions';
+
+const nth = (id: string): number => Number(id.slice(1));
+/** the missions he has been in, in order: those the game leads into, up to the furthest */
+export const reached = (shelf: Shelf | null, here: string): string[] => { const far = Math.max(1, nth(here), nth(shelf?.getItem('far') ?? 'm1')); return SEEN.filter((id) => nth(id) <= far); };
+/** he is in it now: from here on he may choose it */
+export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.includes(id)) return; shelf?.setItem('mission', id); if (nth(id) > nth(shelf?.getItem('far') ?? 'm0')) shelf?.setItem('far', id); }
+/** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
+export const ANEW = 'anew';
+
+export interface Does { shelf: Shelf | null; here: string; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** he has played it to its end */ done: (id: string) => boolean }
+export const paused = (o: Does): Page => ({
+  id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
+  rows: () => [
+    { act: 'Go on', main: true, do: () => o.resume() },
+    { go: 'Missions', note: TITLES[o.here], open: () => missions(o) },
+    { go: 'Settings', open: settingsPage },
+  ] satisfies Row[],
+});
+const missions = (o: Does): Page => {
+  const can = reached(o.shelf, o.here);
+  return {
+    id: 'missions', title: 'Missions', rows: () => [
+      ...SEEN.map((id): Row => ({ act: `${nth(id)}. ${TITLES[id]}`, off: !can.includes(id), note: !can.includes(id) ? 'Not reached yet' : id === o.here ? 'From its start' : o.done(id) ? 'Once more' : 'Go on there', do: () => o.go(id, id === o.here || o.done(id)) })),
+      { act: 'Begin the whole game anew', note: 'Hold', hold: 1, do: o.whole },
+      { text: 'Everything played so far is forgotten.', quiet: true },
+    ],
+  };
+};
+
+export class Pause {
+  private menu: Menu | null = null; private free = -Infinity; private locked = false; private since = 0; private over = false; private talks = false;
+  constructor(private readonly input: Input, private readonly page: () => Page, private readonly quiet: (on: boolean) => void) {
+    // (a hold that goes again at once was never his: the browser takes it back while Escape is still down)
+    document.addEventListener('pointerlockchange', () => { const was = this.locked, now = performance.now(); this.locked = !!document.pointerLockElement; if (this.locked) { this.since = now; return; } if (was && !this.menu && now - this.since > 400) { this.free = now; this.stop(); } });
+  }
+  get on(): boolean { return !!this.menu; }
+  /** once a frame: true while everything has to stand still */
+  holds(): boolean { const { input } = this; if (!this.menu && input.consumeUi('menu')) this.stop(); if (this.menu) input.update(input.now); return !!this.menu; }
+  stop(): void {
+    if (this.menu) return; this.input.blocked = true; this.quiet(true); if (document.pointerLockElement) document.exitPointerLock();
+    this.menu = new Menu(this.page(), { look: 'pause', leave: () => this.resume(false) });
+  }
+  /** the mouse is his, for buttons, and that is no pause */
+  private lets(): void { this.locked = false; if (document.pointerLockElement) document.exitPointerLock(); }
+  /** the end stands there with its buttons: the game takes the mouse no more */
+  ends(): void { if (this.over) return; this.over = true; this.input.letGo(); this.input.blocked = true; this.lets(); }
+  /** once a frame: a talk has buttons too (Log, Skip, what he answers). After it the mouse looks again, if it did before */
+  talking(on: boolean): void { if (on && !this.talks && document.pointerLockElement) { this.talks = true; this.lets(); } else if (!on && this.talks) { this.talks = false; if (!this.over && !this.menu) this.input.lock(); } }
+  /** `held`: the mouse looks again at once. Not after Escape, with which the browser would take it back. (One press of it gives the mouse back,
+   *  which opens the pause, and may be heard as a key as well) */
+  readonly resume = (held = true): void => {
+    if (!this.menu || performance.now() - this.free < 300) return; this.menu.shut(); this.menu = null; this.quiet(false);
+    // (the button that chose "Go on" may still be down: known before the game listens again, so he does not jump, cut or look away)
+    const { input } = this; input.update(input.now); input.letGo(); if (this.over) return; input.blocked = false; if (held) input.lock();
+  };
+}

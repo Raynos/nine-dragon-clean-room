@@ -15,7 +15,8 @@
 <div id="first" data-m="1"><h1>One Hand</h1></div>
 <script>
   (() => {
-    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? '1', name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O\u2019Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
+    let kept; try { kept = localStorage.getItem('test-one.mission')?.slice(1); } catch { /* then the first */ }
+    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? kept ?? '1', name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
     if (!name) { first.remove(); return; }
     first.dataset.m = m; first.firstElementChild.textContent = name; document.title = `Nine Dragon: ${name}`;
   })();

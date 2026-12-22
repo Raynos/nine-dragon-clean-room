@@ -16,7 +16,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #hp { position: fixed; z-index: 12; left: 50%; bottom: calc(18px + var(--safe-bottom)); translate: -50% 0; width: min(15rem, 40vw); height: 6px; background: #0009; opacity: 0; transition: opacity .5s; }
 #hp i { display: block; height: 100%; width: 100%; background: #d8483a; }
 .hurt #hp { opacity: 1; }
-@media (pointer: coarse) { #hp { bottom: auto; top: calc(14px + var(--safe-top)); } }
+/* (over the goal, which begins ten pixels down) */
+@media (pointer: coarse) { #hp { bottom: auto; top: calc(3px + var(--safe-top)); height: 5px; } }
 #end { position: fixed; z-index: 32; right: calc(20px + var(--safe-right)); bottom: calc(20px + var(--safe-bottom)); display: none; gap: 10px; }
 #end button { min-height: 44px; padding: 8px 18px; font: inherit; color: inherit; background: #12171ce0; border: 1px solid #6b6455; border-radius: 4px; cursor: pointer; }
 #end #next { border-color: #f0c878; } #end button:hover { background: #1f272e; } #end button:focus-visible { outline: 3px solid #f0c878; outline-offset: 2px; }
