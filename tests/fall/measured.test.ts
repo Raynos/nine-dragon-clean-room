@@ -19,5 +19,10 @@ describe('a building of measured pieces', () => {
     expect(wrong((d) => ({ ...d, dead: d.dead.map((v) => (v ?? 0) * 1.5) }))).toBeGreaterThan(0);
   });
   it('nor when rubble weighs nothing', () => expect(takes.filter((q) => { const d = cities.get(q.city)!, s = new Standing(d, false), fell = new Set([...s.lose(q.blocks)].flat()); return q.fell.some((r, i) => (r > 0) !== fell.has(i)); }).length).toBeGreaterThan(0));
+  it('a block that breaks does not go over as well: its weight comes straight down', () => {
+    type Inside = { give(L: object, ti: Uint8Array, over: Uint8Array): unknown; over: Uint8Array; tipped: Uint8Array; alive: Uint8Array; d: Measured };
+    const go = (cut: number): Inside => { const d = cities.get('case-loop-stands')!, s = new Standing(d) as unknown as Inside, i = s.alive.indexOf(1), over = new Uint8Array(d.nb), c = new Float64Array(d.nb); over[i] = 1; c[i] = cut; s.give({ use: new Float64Array(d.nj), why: new Uint8Array(d.nj), cut: c, cutwhy: new Uint8Array(d.nb), gov: () => 0 }, new Uint8Array(d.nb), over); expect(s.alive[i]).toBe(0); return s; };
+    expect(go(2).over.includes(1)).toBe(false); expect(go(0).over.includes(1)).toBe(true);
+  });
   it('says which rules a building needs that it has not got', () => expect(lacks({ ...cities.get('case-loop-stands')!, left: { cable: 2, section: 0 } })).toEqual(['cable']));
 });

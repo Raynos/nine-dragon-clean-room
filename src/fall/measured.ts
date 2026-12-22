@@ -123,9 +123,10 @@ export class Standing {
   private give(L: Uses, ti: Uint8Array, over: Uint8Array, way: Float64Array | null = null): { moved: boolean; crack: number; off: number } {
     const { n, m, alive, on, ja, jb } = this, { use, why, cut } = L; let top = new Float64Array(n); for (let i = 0; i < n; i++) top[i] = alive[i] ? cut[i] : 0; for (let j = 0; j < m; j++) { if (use[j] > top[jb[j]]) top[jb[j]] = use[j]; if (on[j] && ja[j] >= 0 && use[j] > top[ja[j]]) top[ja[j]] = use[j]; } for (let k = 0; k < 4; k++) { const w = top.slice(); for (let j = 0; j < m; j++) if (on[j] && ja[j] >= 0) { if (top[jb[j]] > w[ja[j]]) w[ja[j]] = top[jb[j]]; if (top[ja[j]] > w[jb[j]]) w[jb[j]] = top[ja[j]]; } top = w; }
     const go: number[] = [], off: number[] = []; let crack = 0; for (let i = 0; i < n; i++) if (alive[i] && cut[i] >= 1 && cut[i] >= .6 * top[i]) go.push(i); for (let j = 0; j < m; j++) if (on[j] && use[j] >= 1 && use[j] >= .6 * top[jb[j]]) { const ax = Math.abs(L.gov(j, 5)) / this.lim[7 * j + 5] > Math.abs(L.gov(j, 4)) / this.lim[7 * j + 6] ? 1 : 0; if (why[j] === 4 && !this.hinge[2 * j + ax]) { this.crack(j, ax); crack++; } else off.push(j); }
-    let tipped = 0; for (const j of off) this.set(j, 0); for (let i = 0; i < n; i++) { if (ti[i] && alive[i] && !go.includes(i)) tipped++; if (over[i] && alive[i]) go.push(i); }
-    const broken = new Set(go); for (let i = 0; i < n; i++) if (ti[i] && alive[i] && (!broken.has(i) || over[i])) { const s = this.st[i]; this.way[2 * i] = way ? way[2 * i] : this.tipX[s]; this.way[2 * i + 1] = way ? way[2 * i + 1] : this.tipZ[s]; this.tipped[i] = 1; if (!way && this.slides[s]) this.shoved[i] = 1; }
-    if (over.some((v) => v)) { const to = this.leaning(); for (let i = 0; i < n; i++) if (over[i] && alive[i]) { this.over[i] = 1; this.way[2 * i] = to[2 * i]; this.way[2 * i + 1] = to[2 * i + 1]; } }
+    // (what breaks does not go over any more: its weight comes straight down)
+    const broken = new Set(go); let tipped = 0; for (const j of off) this.set(j, 0); for (let i = 0; i < n; i++) if (!broken.has(i) && alive[i]) { if (ti[i]) tipped++; if (over[i]) go.push(i); }
+    for (let i = 0; i < n; i++) if (ti[i] && alive[i] && !broken.has(i)) { const s = this.st[i]; this.way[2 * i] = way ? way[2 * i] : this.tipX[s]; this.way[2 * i + 1] = way ? way[2 * i + 1] : this.tipZ[s]; this.tipped[i] = 1; if (!way && this.slides[s]) this.shoved[i] = 1; }
+    if (over.some((v) => v)) { const to = this.leaning(); for (let i = 0; i < n; i++) if (over[i] && alive[i] && !broken.has(i)) { this.over[i] = 1; this.way[2 * i] = to[2 * i]; this.way[2 * i + 1] = to[2 * i + 1]; } }
     if (tipped) for (let j = 0; j < m; j++) if (on[j] && this.basal[j] && ti[jb[j]] && alive[jb[j]]) this.set(j, 0); this.take(go); return { moved: go.length + off.length + tipped > 0, crack, off: off.length }; }
   /** which way each building is already going: from its own weight if that says anything, else from the wind */
   private leaning(): Float64Array {
@@ -144,6 +145,8 @@ export class Standing {
   /** the weight of every block, with what lies on it now */
   private load(): void { for (let i = 0; i < this.n; i++) { const w = this.own[i] + this.rub[i] + this.hit[i]; if (w !== this.W[i]) { this.W[i] = w; if (this.alive[i]) { this.weigh(i); this.D.touchBlock(i); } } } }
 
+  /** it stands without these, as a save left it: no blow, and nothing is asked to fall */
+  without(ids: readonly number[]): void { if (!ids.length) return; this.take(ids); this.structures(); this.solve(); }
   /** These are gone: each round it gives the blocks that go next. It may be left between two rounds and asked again with more */
   *lose(ids: readonly number[]): Generator<number[]> {
     const { n, m, alive, on, ja, jb } = this; this.Q0 = this.Q[0].slice(); for (let j = 0; j < m; j++) for (let c = 0; c < 2; c++) if (this.hinge[2 * j + c]) this.Q0[6 * j + 4 + c] = 0; this.take(ids); let dyn = true; for (let round = 1; round < 500; round++) {

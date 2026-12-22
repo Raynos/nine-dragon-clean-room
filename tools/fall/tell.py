@@ -13,6 +13,12 @@ class Knock(core.Run):
     def bang(self,at,radius):
         if self.gone is None: return 0,0
         m=self.gone&self.alive; self.blown|=m; self.take(m,'blown out',0); return int(m.sum()),0
+    def _way(self,wind):
+        # TIES=last: of blocks that have moved exactly as far, the last one says which way the building goes. The tester takes whichever its sort leaves last.
+        if os.environ.get('TIES')!='last': return super()._way(wind)
+        old=np.argsort; np.argsort=lambda v,*a,**k: old(v,kind='stable')
+        try: return super()._way(wind)
+        finally: np.argsort=old
     def limits(self,dyn):
         z=super().limits(dyn)
         if self.logs is not None and len(self.logs)<LOG: self.logs.append(dict(use=L(z[0]),why=I(z[1]),cut=L(z[3]),rub=L(self.rub),on=I(self.on),hinge=I(self.hinge)))
