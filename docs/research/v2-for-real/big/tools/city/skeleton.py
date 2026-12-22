@@ -6,7 +6,7 @@ from bridges import *
 begin('skeleton'); W,S,E=B['W'],B['S'],B['E']
 sn=lambda i,n,ph=0: math.sin(2*math.pi*(i+.5)/n+ph)
 # ==== 1. five hollow towers: middle, levels, rim =======================================================================
-LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3)
+LAN=hollow_new('lantern',[-186,-150,-130,-110,-90,-72,-54,-39],lambda i:-36.4,32,8.,5.6,tw=3.4,first=1,low=6,bare=(24,),baseways=(),windows=(2,3,5,9,10,13,14,18,19,21,26,27,29),hue=(1.,.42,.10),signs={4:(-110,),12:(-120,-60),19:(-150,),27:(-140,-70)},core=32.3,onfloor={1:'lantern.vault.rim'})
 GAU=hollow_new('gauge',[-186]+[82-23*q for q in range(11,-1,-1)],lambda i:106.+23*i/24,24,6.,4.8,tw=2.8,helix=23.,first=1,bare=(17,),baseways=(1,13),portal=2.6,windows=(2,3,7,9,13,14,18,20,21),hue=(1.,.12,.55),signs={8:(-150,-70),4:(-130,20),13:(-150,),20:(-140,-60)},fin=(1.8,1.1),tie=(1.4,2.2),belts=(-178.,),freeledge=True)
 WEL=hollow_new('well',[-186,-168,-150,-130,-108,-86],lambda i:-62.,24,6.,4.8,tw=2.8,first=1,bare=(6,),baseways=(2,3,14,15),fill=.92,windows=(0,4,5,9,11,16,18,22),hue=(.06,.92,.78),signs={21:(-140,),19:(-150,-100),10:(-140,),1:(-120,)})
 DRU=hollow_new('drum',[-186,-147,-124,-100,-80,-54,-28],lambda i:-5.5,32,11.2,6.4,tw=3.4,first=1,bare=(8,),baseways=(10,11,26),fill=.92,windows=(2,3,9,12,13,14,18,20,23,27,29),hue=(1.,.86,.55),signs={19:(-140,-70),24:(-130,),5:(-150,),14:(-60,)},fin=(2.4,2.0),tie=(2.0,4.0),belts=(-166.5,))
@@ -230,10 +230,20 @@ reserve('W',(at_z('W',-42)+at_z('W',-122))/2,abs(at_z('W',-42)-at_z('W',-122))/2
 # ==== 11. under the valley floor: what is kept for the First Station and the buried river ==============================
 HALL=dict(long=(-70.,-36.,-246.,-203.,-175.,-45.),round=(TX,TZ,30.,-246.,-198.),shaft=(TX,TZ,14.,-198.,-150.))            # x, y, z edges; middle, radius, y edges; the same
 VOID+=[(-70,-36,-246,-203,-175,-45,.95,.70,.30),(TX-30,TX+30,-246,-198,TZ-30,TZ+30,.95,.70,.30),(TX-14,TX+14,-198,-152,TZ-14,TZ+14,.5,.35,.2)]
-for i in range(16): a=2*math.pi*(i+.5)/16; add('column',f'lantern.still{i}',(TX+19*math.cos(a),-200.,TZ+19*math.sin(a)),(3.2,92.,3.2),math.degrees(-a),on='rock',col=STONE,g='lantern',dist=6)
+for i in range(16):                                      # the columns stand in two lengths, with the lowest ring floor lying between them
+    a=2*math.pi*(i+.5)/16
+    for id_,y0,y1,on_ in ((f'lantern.still{i}.low',-246.,-199.5,'rock'),(f'lantern.still{i}',-198.,-154.,[f'lantern.brace{i}'])): add('column',id_,(TX+19*math.cos(a),(y0+y1)/2,TZ+19*math.sin(a)),(3.2,y1-y0,3.2),math.degrees(-a),on=on_,col=STONE,g='lantern',dist=6)
 def flat_ring(name,r0,r1,y0,y1,n,on,d):
     for i in range(n): a=2*math.pi*(i+.5)/n; L=2*r1*math.tan(math.pi/n)*1.002; add('slab',f'{name}{i}',(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(L,y1-y0,r1-r0),90-math.degrees(a),on=on(i),mat=2,col=PAVE,g='lantern',dist=d)
-flat_ring('lantern.brace',14.,33.2,-200,-198,16,lambda i:[f'lantern.still{i}','rock'],6); flat_ring('lantern.vault.in',14.,21.,-154,-150,16,lambda i:[f'lantern.still{i}'],5); flat_ring('lantern.vault.out',21.,50-3.4-8.+.1,-154,-150,32,lambda i:[f'lantern.still{i//2}',f'lantern.0.{i}.fin'],5)
+flat_ring('lantern.brace',14.,33.2,-199.5,-198,16,lambda i:[f'lantern.still{i}.low',f'lantern.sill{i}'],6)
+for q in P[-16:]: q['g']='lantern.brace'                 # it lies on the columns and on a ledge cut in the rock, cast to neither: the columns sink 2 cm and the rock does not
+flat_ring('lantern.sill',32.1,35.5,-202.5,-199.5,16,lambda i:['rock'],6)
+for q in P[-16:]: q['g']='lantern.sill'
+flat_ring('lantern.vault.in',14.,21.,-154,-150,16,lambda i:[f'lantern.still{i}'],5); flat_ring('lantern.vault.out',21.,32.9,-154,-150,32,lambda i:[f'lantern.still{i//2}',f'lantern.vault.rim{i}'],5)
+flat_ring('lantern.vault.rim',32.9,50-3.4-8.+.1,-155.5,-152.1,32,lambda i:[f'lantern.vault.corbel{i}',f'lantern.vault.corbel{(i+1)%32}'],5)      # the lowest ring street lies on this rim and has no brackets. The rim lies on a corbel on every inside wall
+for i in range(32):
+    a=2*math.pi*i/32
+    for q,(r0,y0,y1) in enumerate(((34.4,-161.,-155.5),(36.4,-168.,-161.))): r1=38.85; add('beam',f'lantern.vault.corbel{i}'+('.low' if q else ''),(TX+math.cos(a)*(r0+r1)/2,(y0+y1)/2,TZ+math.sin(a)*(r0+r1)/2),(1.45,y1-y0,r1-r0),90-math.degrees(a),on=[f'lantern.0.{i}.fin'],col=CONC,g='lantern',dist=6)
 for q in range(-4,5): h=math.sqrt(14.4**2-(q*3.1)**2); [dress((TX+(q*3.1 if v else 0),-150.5,TZ+(0 if v else q*3.1)),(2*h,1.,.35),90 if v else 0,3,(.09,.08,.07),dist=6) for v in (0,1)]
 dress((TX,-150.9,TZ),(20,.1,20),0,7,(.012,.02,.022),dist=6); WALK.append((TX,-150,TZ,30,30,0,5,'lantern.market')); keep('the Lantern: open middle',TX-14,TX+14,-246,250,TZ-14,TZ+14)
 cap('the station hall is under here: six storeys at most',-70,-36,-175,-45,FLOOR+19)
@@ -241,7 +251,7 @@ for T_,a0,a1 in ((GAU,128,238),(LAN,170,275)):           # on the side by the st
     rb=T_['Ro']-T_['tw']; n=T_['n']
     for i in range(n):
         a=360*(i+.5)/n
-        if a0<a<a1: t=math.radians(a); r0,r1=rb-T_['hd'],T_['Ro']+2.2; rm=(r0+r1)/2; add('foundation',f"{T_['name']}.deep{i}",(T_['x']+rm*math.cos(t),-216.2,T_['z']+rm*math.sin(t)),(2*r1*math.tan(math.pi/n),59.6,r1-r0),90-a,on='rock',col=CONC,g=f"{T_['name']}.deep",dist=6)
+        if a0<a<a1: t=math.radians(a); r0,r1=rb-T_['hd'],T_['Ro']+2.2; rm=(r0+r1)/2; add('foundation',f"{T_['name']}.deep{i}",(T_['x']+rm*math.cos(t),-219.,T_['z']+rm*math.sin(t)),(2*r1*math.tan(math.pi/n),54.,r1-r0),90-a,on='rock',col=CONC,g=f"{T_['name']}.deep",dist=6)
 GATE=(-101.,-186.,24.); keep('the gate and its stair',-108,-94,-240,-176,12,70)                                       # the great steel gate at the lip, and the stair behind it down to the buried river
 STEP=[(-94-STAIRW/2-.0,FLOOR-(z-16)*54/58.,z) for z in range(16,75,2)]
 def strip(pts,w,name,y,mat=7,col=(.012,.02,.024)):

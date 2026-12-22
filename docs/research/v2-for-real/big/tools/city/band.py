@@ -8,7 +8,7 @@ def temple(x,y,z,w,d,yw=0,k=2,on='rock',dist=None,name='temple'):
     lamp(x,y+3,z-d/2-2,i=6,d=dist); lamp(x-w/2-1,y+3,z,i=5,d=dist)
 def house(name,x,z,w,d,nf,yw,on,front_=True,dist=1,y=0.):
     """a small house; its shop front faces -d at yaw 0 (north)"""
-    h=nf*3.+.6; c,s=math.cos(math.radians(yw)),math.sin(math.radians(yw)); at=lambda u,q:(x+u*c+(q-d/2)*s,z-u*s+(q-d/2)*c); add('shell',name,(x,y+h/2,z),(w,h,d),yw,on=on,mat=1,col=rq.choice(HOME),em=.45,g=name,dist=dist,strong='timber'); PLACED.append((x,z,max(w,d)/2,y,y+h))
+    h=nf*3.+.6; c,s=math.cos(math.radians(yw)),math.sin(math.radians(yw)); at=lambda u,q:(x+u*c+(q-d/2)*s,z-u*s+(q-d/2)*c); add('shell',name,(x,y+h/2,z),(w,h,d),yw,on=on,mat=1,col=rq.choice(HOME),em=.45,g=name,dist=dist,strong='rc' if nf>4 else 'timber'); PLACED.append((x,z,max(w,d)/2,y,y+h))
     a=at(0,-.15); dress((a[0],y+1.8,a[1]),(w-.4,3.6,.3),yw,8,WOOD,p=(max(2.2,(w-.4)/max(1,round(w/4))),),dist=dist,seed=rq.randrange(999)); street_things(at,w,y,0,h+3,yw,dist,rq); street_things(at,w,y,0,h+3,yw,dist,rq)
     if nf>1: grow(at,w,y+3.8,y+h-.4,0,yw,dist,rq,1.3)
     roof(at,w,y+h,0,d,yw,dist,rq,nf)
@@ -40,10 +40,12 @@ for i,z in enumerate(np.arange(151,247,9.6)):
 for k,a,c in (('W',K.sw0,K.sw1),('E',K.se0,K.se1)): 
     ledge_houses(f'zero.{k}row','W' if k=='W' else 'E',2,a,c,w=(8,13),d=(7,10),h=lambda r:r.choice((7,7,10,10,13,16,22)),rows=3,street=11. if 0 else 9.5)
 # ---- the station on the east side, and the block on the west side that the train runs straight through
-for q in (-1,1):
-    add('foundation',f'station.base{q}',(166,.6,K.LZ+q*13),(38,1.6,9),0,on='rock',col=CONC,g=f'station{q}',dist=3)
-    add('shell',f'station.house{q}',(166,18.,K.LZ+q*13),(37,33,8),0,on=[f'station.base{q}'],mat=11,col=RED,em=.6,g=f'station{q}',dist=3); dress((166,35,K.LZ+q*13),(39,.8,10.4),0,3,(.12,.17,.14),dist=3)
-    for u in (-14,-5,5,14): lamp(166+u,32,K.LZ+q*7.4,i=5,d=3)
+# both halls stand on the rock behind the street, clear of it: the cliff's edge is at the street's other side. North, between the street and the stair; south, behind the railway's leg
+for q,x0,x1 in ((-1,173.4,179.6),(1,186.,200.)):
+    xm,L=(x0+x1)/2,x1-x0; zm=K.LZ+q*(13 if q<0 else 15.2)
+    add('foundation',f'station.base{q}',(xm,-.6,zm),(L+.6,4.,8.6),0,on='rock',col=CONC,g=f'station{q}',dist=3)
+    add('shell',f'station.house{q}',(xm,17.9,zm),(L,33,8),0,on=[f'station.base{q}'],mat=11,col=RED,em=.6,g=f'station{q}',dist=3); dress((xm,34.9,zm),(L+2,.8,10.4),0,3,(.12,.17,.14),dist=3)
+    for u in (-.35,0,.35): lamp(xm+u*L,32,zm-q*5.6,i=5,d=3)
 # ---- the dam's crest: the ferry house, the way out to the north
-temple(0,0,-228,13,6.5,k=2,on='dam.12.5',dist=7,name='ferry house')
+temple(-1.4,0,-239.9,13,6.5,k=2,on='dam.12.5',dist=7,name='ferry house')      # on the lake side of the crest, which is 11 m wide here: 4 m stay free for the road on the valley side
 for q in range(-7,8): lamp(q*11.,4,-206-18*(1-(q/8.)**2)-2,i=3.5,d=7)

@@ -377,18 +377,18 @@ shape, big blocks:
 | Part, with all it carries     | Blocks | Falls     | Old zero from       |
 |-------------------------------|-------:|----------:|---------------------|
 | Start hall, ledge, square     |  3,499 |     **0** | old tester          |
-| Main tower with the railway   |  4,501 | **1,154** | old, weak wind: 0   |
-| Main tower without it         |  3,630 |   **492** | not run             |
-| Gauge, great arch, high       |  4,517 |   **692** | old, weak wind: 0   |
+| Main tower                    |  3,618 |     **0** | not run             |
+| Main tower with the railway   |  4,489 |   **591** | old, weak wind: 0   |
+| Gauge, great arch, high       |  4,766 |   **691** | old, weak wind: 0   |
 | bridges                       |        |           |                     |
-| West tower, west road         |  1,952 |    **70** | old, weak wind: 0   |
-| Drum, east roads              |  4,052 |    **54** | old, weak wind: 0   |
+| West tower, west road         |  2,087 |    **68** | old, weak wind: 0   |
+| Drum, east roads              |  4,133 |    **40** | old, weak wind: 0   |
 | Six stairs up the walls       |  3,510 | **1,145** | old, false rock: 0  |
-| Street at 0, ridge, station   |  1,000 |   **252** | old, false rock: 0  |
-| Dam, with no lake behind it   |    630 |         0 | old: 0              |
-| Ferry house on the dam        |     16 |    **16** | not run             |
-| Cable car stations            |     32 |         0 | old: 0              |
-| Spur bridges                  |      - |   not run | not run             |
+| Street at 0, ridge, station   |    897 |     **0** | old, false rock: 0  |
+| Dam and ferry house, no lake  |    646 |     **0** | old: 0              |
+| Cable car stations            |     32 |     **0** | old: 0              |
+| Spur bridges, with hall and   |  7,061 |    **87** | not run             |
+| main tower                    |        |           |                     |
 | Drum with the New Tower       |      - |   not run | old, weak wind: 0   |
 
 The stairs now belong to the stairs helper, and the great arch, the railway, the high
@@ -396,9 +396,16 @@ bridges and the spur bridges to the bridges helper.
 
 **How much more wind until something falls.** 1.0 is the full typhoon.
 
-| Part       | 1.0 | 1.2 | 1.2, small blocks | 1.5             |
-|------------|----:|----:|------------------:|-----------------|
-| Start hall |   0 |   0 |                 0 | 45, shops first |
+| Part                 | 1.0 | 1.0 small | 1.2 small | 1.5 | 2 x load |
+|----------------------|----:|----------:|----------:|----:|---------:|
+| Start hall           |   0 |         0 |         0 |  45 |  not run |
+| Main tower alone     |   0 |         0 |         0 |   0 |        0 |
+| Dam and ferry house  |   0 |         0 |         0 |   0 |  not run |
+
+"Small" is the same part cut into small blocks. In the dam a few joints crack although
+nothing falls, and the lake is still missing there. So the dam is not ready to lock.
+
+A run that is cut off at its round limit now stops without a count.
 
 ### One runner for all
 
@@ -499,27 +506,35 @@ to the beam along its whole length and takes most of it.
 The slot's wall is the weak point: it needs sound rock. Bolt it for the length of
 the hall, z 84 to 144.
 
-### The railway and the main tower
+### The main tower
 
-**What was wrong.** The leaning legs only rested on the tower's rim, and each was
-tied by name to the leg on the other side of the line. Nothing held their tops,
-so they slid out. And where the cross street enters the tower the whole bay was
-left out, so the top street had a hole there and its neighbours hung loose. That
-hole was behind the 20 blocks the main tower used to lose.
+Alone it lost 492 of 3,630 blocks. Now it loses none, also with twice the load. What was
+wrong, in the order it was found:
 
-**What changed, no outline moved:** the ring street runs on past the cross
-street's two doors. Each leg on the rim and its leaning leg are cast into the
-tower's wall. The tops of the leaning legs are bolted to the track, so the two
-pairs push against each other through it and hardly at all on the tower.
+- **The great vault at -150 lay on the lowest street's brackets.** It is 4 m thick, and
+  it brought ten times the weight of the street to them, 136% of what they can take.
+  Now it has a lower rim by the wall, and that rim lies on a corbel of its own on every
+  inside wall, 12.5 m deep in two steps. The street's edge beam lies on the rim, and the
+  brackets at this level are gone.
+- **The homes touched their walls only at the front.** A bay widens outwards and a home
+  was a plain box, so it hung there like a drawer. A home is now two boxes, and the back
+  one is wider. This goes for all four towers.
+- **The deeper foundation beside the station hall was drawn up into the ring foundation.**
+  It now ends below it, at -192. Big blocks hid this: they gave 0 while small blocks
+  lost 7,467 of 9,178.
+- **The ring floor at -198 had no support at its rim** and hung on the columns like the
+  cap of a mushroom. Now it lies on a ledge cut in the rock, and on the columns, which
+  stand in two lengths. It is cast to neither, because the columns sink 2 cm and the rock
+  does not. It is 1.5 m thick, was 2.
 
-Cut into small blocks (7,924), still nothing falls. By hand:
+The hardest spot is now at 78%, a hut on an outside gallery. By hand: one bay of the vault
+and its crowd weigh 7.2 MN, and the tester finds 7.4 MN in the corbels, with a little of
+the street in it.
 
-| Check                     | Needs               | Has                    |
-|---------------------------|---------------------|------------------------|
-| Leaning leg, 66 m of      | 10,000 kN           | buckles at 170,000 kN  |
-| steel box, 2.4 m thick    |                     |                        |
-| Its own weight bending it | 14,700 kNm, 6.4 MPa | 46 MPa                 |
-| Rock under a tall leg     | 1.5 MPa             | 5 allowed, 15 breaks   |
+### The railway
+
+It belongs to the bridges helper. The leaning legs and the track take 591 blocks with
+them, most of them the line's own.
 
 ### The towers, the roads and the small bridges
 
@@ -637,6 +652,18 @@ no rock in the test, and passes.
 
 ### Changes the halves must know
 
+- **The station's two red halls are smaller and stand elsewhere.** They hung over the
+  cliff and blocked the street. North: x 173.4 to 179.6, z -17.7 to -9.7. South: x 186 to
+  200, z 10.5 to 18.5. Both 34.5 m high, both on rock behind the street at 0.
+- **The ferry house stands on the dam**, on the lake side, x -8 to 5, z -243 to -237. The
+  road has 4 m beside it on the valley side.
+- **Under the main tower's vault** there is a corbel on every inside wall, down to -168,
+  reaching 4.5 m inwards. The brackets that hung there are gone.
+- **The floor at -198 under the main tower** has its underside at -199.5 and lies on a
+  ledge in the rock down to -202.5, between 32 and 35.5 m from the tower's middle.
+- **Homes in the towers** come in two pieces, `.homes` in front and `.homes2` behind.
+- **Freeze:** a change to anything in this file goes through its owner, who writes it here.
+
 - **Two stair stacks have moved along the wall**, and the space kept for them:
   the west bowl stair from 75 to 150 by 3.25 m to the north, and the east gorge
   stair from 145 to 205 by 3.25 m to the north.
@@ -660,8 +687,8 @@ no rock in the test, and passes.
 
 - **The hall's open court is clear.** The column in its middle, at x 1, z 114, is
   gone from every floor, with the four beams that met it.
-- **The hall's lower columns are thicker.** At -186 the middle ones are 4.4 m, at
-  -90 they are 2.8 m. Shops between them are the same size as before.
+- **The hall has walls** in place of eight columns, two at each corner of its middle, with
+  a doorway 3.4 m wide and 4.6 m high in every bay.
 - **Columns inside the hill** south of z 134 now go down to -186. Dig nothing
   through the hill under the square, x -31 to 33, z 84 to 146.
 

@@ -14,6 +14,7 @@ def rows():
                 f=(k+.5)/n; x=a[0]+(b[0]-a[0])*f; y=a[1]+(b[1]-a[1])*f; sl=abs(math.tan(math.radians(q['tilt']))); dx=abs(b[0]-a[0])/n; out.append(rec(0,(x,y,a[2]),(dx/2+.02,t/2*math.sqrt(1+sl*sl)*.96+dx*sl/2,w/2),0,q['mat'],q['col'],0,sd,q['dist'],()))
             continue
         if q.get('truss'): continue
+        if q['kind']=='raker' and q.get('raw'): continue      # a sloping strut draws its own pipe; its box is only a stand-in
         if q.get('ends3'): (a,b)=q['ends3']; out.append([2,*a,*b,q['size'][1]/2,0,q['mat'],*q['col'],0,sd,q['dist']]+[0]*6); continue
         if q['arch'] and q['kind']!='x': out.append(rec(1,q['c'],[v/2 for v in s],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],q['arch']))
         else: out.append(rec(0,q['c'],[v/2 for v in s],q['yaw'],q['mat'],q['col'],q['em'],sd,q['dist'],q['p']))
@@ -47,4 +48,4 @@ def outside(rn=np.random.default_rng(3)):
 if __name__=='__main__':
     r=rows()+mesh(X,Z,G)+outside(); a=np.array(r,np.float32); print('pieces',len(P),'dressing',len(DR),'lamps',len(LAMP),'triangles and far boxes',len(a)-len(P)-len(DR)); np.save('prims.npy',a); np.save('lamps.npy',np.array(LAMP,np.float32)); np.save('voids.npy',np.array(VOID,np.float32).reshape(-1,9)); pickle.dump(WALK,open('walk.pkl','wb'))
     json.dump(dict(keep=KEEP,keepo=KEEPO,caps=CAPS,land=LAND,spans=SPANS,rooms=ROOMS),open('fixed.json','w'),default=float)
-    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','anchor','own','cliff','rho','truss','sail','bolts','raw','rawj','tm','peg','tie','pend','cut','gap','split','clear','fix','pin','lean')) for q in P],open('pieces.json','w'))
+    json.dump([dict((k,v) for k,v in q.items() if k in('id','kind','c','size','yaw','on','g','dist','arch','tilt','seg','ends','ends3','rise','ay','strong','hinge','anchor','own','cliff','rho','truss','sail','bolts','raw','rawj','tm','peg','tie','pend','cut','links','gap','split','clear','fix','pin','lean')) for q in P],open('pieces.json','w'))
