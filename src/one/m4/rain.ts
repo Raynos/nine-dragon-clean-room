@@ -63,7 +63,7 @@ export class HallWater implements Extra {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 /** what of the page's light this needs, and a test has not got */
-interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: N, own: N): N; onlyHere(o: N): void } | null; light: { grids: N } }; wet?(m: N): void }
+interface Lit { air?: { mirror?: { time: N; water(grids: N, falls: (p: N) => N, swell: N, own: N): N; wears(m: N): N } | null; light: { grids: N } }; wet?(m: N): void }
 
 type Unseen = Attack & { unseen?: boolean };
 const cut = (o: Partial<Unseen>): Unseen => ({ id: 'slash', name: 'A short cut', strike: 'arc', from: [0, 2.5], wind: 0.75, recover: 0.8, cd: 0.6, mul: 0.75, reach: 2.6, arc: 120, knock: 2, ...o });
@@ -150,11 +150,11 @@ export const rain: Beat = (c) => {
   const from = c.fresh ? reached.get(game) ?? 0 : 0; if (from > 0) foe.hp = Math.round(foe.maxHp * RAIN.stages[from - 1]);
   moves.on((e) => { if (e.type === 'did' && e.id === 'listen' && (!e.foe || e.foe === foe)) { heardOnce = true; mind?.heard(); } });
   const body = new FoeBody(foe, 'npc', HER), mirror = (game.light as unknown as Lit).air?.mirror ?? null; let coat: Reflection | null = null, shown: boolean | null = null, stir = 1;
-  // (above the water there is nothing of her, and in it a light shape with the sign's red on its side. Where there is no mirror, she is seen a little)
-  const shows = (on: boolean): void => { if (mirror) { coat ??= new Reflection(body.body.group); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; } if (on === shown) return; shown = on; body.body.group.visible = on || !!mirror; coat?.shows(on, (o) => mirror!.onlyHere(o)); };
+  // (above the water there is nothing of her, and in it she is whole: reflection.ts. On phones too, which have no mirror)
+  const shows = (on: boolean): void => { coat ??= new Reflection(body.body.group, (m) => { mirror?.wears(m); }); (coat.much as { value: number }).value = lamp.lit ? SHINES.lit : SHINES.dark; if (on === shown) return; shown = on; body.body.group.visible = true; coat.shows(on); };
   // (her finished head brings meshes of its own, and those have to be in the water too, and not above it)
   if (typeof document !== 'undefined') void headed(body.body, 'madam-rain', true).then(() => { coat?.stop(); coat = null; shown = null; });
-  game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); v.set(foe.pos.x, foe.pos.z, stir); } });
+  game.wears(foe, { group: body.body.group, draw: (dt, him) => { body.draw(dt, him, ''); shows(mind?.seen ?? false); const { still } = HallWater.in(game), go = Math.min(1, Math.hypot(foe.vel.x, foe.vel.z) / 1.4), v = still.value; stir += (go - stir) * Math.min(1, dt * (go > stir ? 7 : 1.6)); (coat?.stands as { value: Vector3 } | undefined)?.value.set(foe.pos.x, 0, foe.pos.z); v.set(foe.pos.x, foe.pos.z, stir); if (coat) { (coat.time as { value: number }).value += dt; (coat.stir as { value: number }).value = stir; } } });
   const unseen = (x: Tell): boolean => !x.struck && !x.cancelled && x.foe === foe, playing: Playing = {
     tick(dt) {
       ears.tick(); foe.hidden = !!mind && !mind.seen; if (fight.fighter.down) return 'lost';
