@@ -58,6 +58,8 @@ export interface RideSpec {
   skin?: 'train';
   /** a lift's turn about y */
   yaw?: number;
+  /** m/s, when it is slower than its kind: a cable car */
+  speed?: number;
 }
 /** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
 const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
@@ -156,7 +158,7 @@ export class Ride {
   constructor(private phys: Physics, readonly spec: RideSpec, start = 0) {
     const rail = spec.kind === 'rail';
     this.track = new Track(spec.corners, spec.loop ?? rail, spec.radius);
-    this.vmax = rail ? M.railSpeed : M.liftSpeed;
+    this.vmax = spec.speed ?? (rail ? M.railSpeed : M.liftSpeed);
     this.accel = rail ? M.railAccel : M.liftAccel;
     this.stopS = spec.stops.map((st) => {
       const n = this.track.nearest(st.at);

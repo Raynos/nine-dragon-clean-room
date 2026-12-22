@@ -42,7 +42,9 @@ export function onGround(data: SceneData, ground: (p: P3) => number): SceneData 
       return { ...m, to: typeof m.to === 'string' ? m.to : ([to.x, to.y, to.z] as const) };
     });
   }
-  return { ...data, cast, moves };
+  // a flight ends on the ground under its mark, however high it began
+  const flights = data.flights && Object.fromEntries(Object.entries(data.flights).map(([who, list]) => [who, list.map((f) => { const to = tell(f.to); return to.flat ? { ...f, to: [to.x, ground(to), to.z] as const } : f; })]));
+  return { ...data, cast, moves, ...(flights ? { flights } : {}) };
 }
 
 /** tried in turn (degrees) */
@@ -103,6 +105,8 @@ export function swings(phys: Physics, score: Score, live: Live): number[] {
 
 /** Everything wrong with a scene where it stands, people in front of people too, on one shape of screen: for a test to hold every scene to. */
 export function faults(phys: Physics, score: Score, live: Live): string[] {
+  // (one that gives the hero back before its end is looked at as if he then stood still)
+  if (score.liveAt < score.length) { const { pos, facing, vel } = score.actor(score.hero, score.liveAt - 1e-3, live); live = { ...live, hero: { pos, facing, vel } }; }
   const out: string[] = [], turned = swings(phys, score, live), l = { ...live, swing: turned };
   score.shots.forEach((s, i) => {
     const wall = hidden(phys, score, i, live, turned[i]);
@@ -114,9 +118,23 @@ export function faults(phys: Physics, score: Score, live: Live): string[] {
     }
   });
   for (const who of Object.keys(score.data.cast)) {
+    if (score.data.cast[who].role === 'prop') continue;
+    for (const f of score.flown(who)) {
+      let was = score.actor(who, f.t, live).pos;
+      for (let t = f.t + 0.05; t < f.end; t += 0.05) {
+        const at = score.actor(who, t, live).pos, up = (p: P3) => ({ x: p.x, y: p.y + 1, z: p.z });
+        if (clearWay(phys, up(was), up(at), 0.25) < 0.999) { out.push(`${who} flies through something at ${t.toFixed(2)} s`); break; }
+        was = at;
+      }
+    }
+    for (let t = 0; t <= score.length; t += 0.1) {
+      const short = score.short(who, t, live);
+      if (short > 0.06) { out.push(`${who}'s hand is ${short.toFixed(2)} m short of what it is put on at ${t.toFixed(1)} s`); break; }
+    }
     for (let t = 0; t <= score.length; t += 0.25) {
+      if (score.aloft(who, t)) continue;
       const { pos } = score.actor(who, t, live);
-      if (!score.data.aboard && !footing(phys, pos)) { out.push(`${who} has no clear ground to stand on at ${t.toFixed(2)} s`); break; }
+      if (!score.data.aboard && !score.data.deck && !footing(phys, pos)) { out.push(`${who} has no clear ground to stand on at ${t.toFixed(2)} s`); break; }
     }
   }
   return out;

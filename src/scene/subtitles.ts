@@ -1,7 +1,7 @@
 // What is written on the screen when someone speaks, and where. Story lines are always written. The street is not, or a crowd
 // would fill the screen: of the street only the nearest line near enough to overhear, or one that matters. Plain numbers in
 // CSS pixels, no DOM (page.ts draws it).
-import { spoken, subtitleOf } from '../audio/voices/lines';
+import { spoken, subtitleOf } from '../audio/voices/line';
 import type { Insets, ThumbLayout } from '../ui/thumbs';
 import type { Said } from './player';
 

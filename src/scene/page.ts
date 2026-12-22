@@ -8,7 +8,7 @@ import { subtitleBox, subtitles, type SubBox, type SubSize } from './subtitles';
 
 /** held to skip, as the button (Escape lets go of the mouse, so it is not that) */
 const SKIP_KEY = 'Enter';
-const RING = 2 * Math.PI * 20;
+const RING = 2 * Math.PI * 20, ASK = 2 * Math.PI * 46;
 
 const CSS = `
 #scene { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #f6f2e8; }
@@ -20,26 +20,40 @@ const CSS = `
 #scene .skip { position: absolute; display: none; right: calc(var(--safe-right) + 12px); top: calc(var(--safe-top) + 12px); align-items: center; gap: 8px; height: 48px; padding: 0 14px 0 4px;
   font: 600 14px system-ui; color: #f6f2e8; background: rgba(10, 12, 15, 0.62); border: 0; border-radius: 24px; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
 #scene .skip svg { width: 44px; height: 44px; transform: rotate(-90deg); fill: none; stroke-width: 3; }
-.scene-framed #touch { opacity: 0; }
+#scene .name { position: absolute; left: calc(var(--safe-left) + 6vmin); right: calc(var(--safe-right) + 6vmin); bottom: 16%; opacity: 0; visibility: hidden; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+#scene .name i { display: block; font: 700 clamp(30px, 9vmin, 84px)/1 "Hiragino Mincho ProN", "Songti TC", "Noto Serif CJK TC", serif; letter-spacing: .12em; color: #ffcf8a; }
+#scene .name b { display: block; font: 700 clamp(26px, 6.4vmin, 60px)/1.1 system-ui, sans-serif; letter-spacing: .02em; }
+#scene .name small { display: block; margin-top: 6px; font-size: clamp(14px, 2.4vmin, 20px); }
+#scene .ask { position: absolute; display: none; left: 50%; bottom: 20%; width: 104px; height: 104px; margin-left: -52px; padding: 0; border: 0; border-radius: 50%; background: rgba(10, 12, 15, .72); color: #f6f2e8; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#scene .ask svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; }
+#scene .ask b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 17px/1.15 system-ui, sans-serif; text-align: center; }
+#scene .ask.lit { box-shadow: 0 0 0 2px #ffcf8a, 0 0 34px rgba(255, 207, 138, .55); }
+.scene-framed:not(.scene-live) #touch { opacity: 0; }
 `;
 
 export interface ScenePage { draw(dt: number): void; readonly box: SubBox }
 
 /** what this layer needs of the scenes; NO_SCENES for a page that has none, only a street that talks */
-export type Scenes = Pick<ScenePlayer, 'said' | 'hold' | 'main' | 'framed' | 'dip' | 'subsTop'>;
-export const NO_SCENES: Scenes = { said: () => [], hold: () => 0, main: null, framed: false, dip: 0, subsTop: 0 };
+export type Scenes = Pick<ScenePlayer, 'said' | 'hold' | 'main' | 'framed' | 'dark' | 'subsTop' | 'title' | 'asks' | 'given'>;
+/** how a button of the game is called and pressed where this is shown */
+export interface Presses { /** `touch`: on glass */ name(button: string, touch: boolean): string; press(button: string): void }
+export const NO_SCENES: Scenes = { said: () => [], hold: () => 0, main: null, framed: false, dark: 0, subsTop: 0, title: null, asks: null, given: false };
 
 /** `also`: what is said outside the scenes (Town.said) */
-export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []): ScenePage {
+export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => [], presses: Presses = { name: (b) => b, press: () => {} }): ScenePage {
   const style = document.createElement('style'), layer = document.createElement('div');
   style.textContent = CSS;
   layer.id = 'scene';
-  layer.innerHTML = `<div class="dip"></div><div class="sub" aria-live="polite"><b></b><span></span></div>
+  layer.innerHTML = `<div class="dip"></div><div class="name"><i lang="zh-Hant"></i><b></b><small></small></div><button class="ask" type="button"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="46" stroke="rgba(246,242,232,.25)"/><circle class="left" cx="52" cy="52" r="46" stroke="#ffcf8a" stroke-dasharray="${ASK}" stroke-dashoffset="0"/></svg><b></b></button><div class="sub" aria-live="polite"><b></b><span></span></div>
     <button class="skip" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="rgba(246,242,232,.3)"/><circle class="done" cx="24" cy="24" r="20" stroke="#ffcf8a" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg><span></span></button>`;
   document.head.append(style);
   document.body.append(layer);
   const get = <T extends Element>(q: string) => layer.querySelector(q) as T;
   const dip = get<HTMLElement>('.dip'), sub = get<HTMLElement>('.sub'), who = get<HTMLElement>('.sub b'), text = get<HTMLElement>('.sub span'), skip = get<HTMLButtonElement>('.skip'), done = get<SVGCircleElement>('.done'), say = get<HTMLElement>('.skip span');
+
+  const name = get<HTMLElement>('.name'), [han, big, note] = [get<HTMLElement>('.name i'), get<HTMLElement>('.name b'), get<HTMLElement>('.name small')], ask = get<HTMLButtonElement>('.ask'), left = get<SVGCircleElement>('.left'), asks = get<HTMLElement>('.ask b');
+  let button = '', shown = 0;
+  ask.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (button) presses.press(button); });
 
   let size: SubSize = 'normal', mute = false, box!: SubBox, finger: number | null = null, key = false, was = '', black = -1, ring = -1;
   let framed = false;
@@ -84,7 +98,18 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
       const label = document.body.classList.contains('touch') ? 'Hold to skip' : 'Hold Enter to skip';
       if (say.textContent !== label) say.textContent = label;
       if (held !== ring) done.style.strokeDashoffset = String(RING * (1 - (ring = held)));
-      if (scenes.dip !== black) dip.style.opacity = String((black = scenes.dip));
+      document.body.classList.toggle('scene-live', scenes.given);
+      const card = scenes.title, wants = scenes.asks;
+      if ((card?.k ?? 0) !== shown) {
+        name.style.visibility = card ? 'visible' : 'hidden'; name.style.opacity = String((shown = card?.k ?? 0));
+        if (card && big.textContent !== card.name) { han.textContent = card.han ?? ''; big.textContent = card.name; note.textContent = card.note ?? ''; }
+      }
+      if (wants || button) {
+        ask.style.display = wants ? 'block' : 'none'; ask.classList.toggle('lit', !!wants);
+        if (wants) { const text = wants.say ?? presses.name(wants.button, document.body.classList.contains('touch')); if (asks.textContent !== text) asks.textContent = text; left.style.strokeDashoffset = String(ASK * wants.k); }
+        button = wants?.button ?? '';
+      }
+      if (scenes.dark !== black) dip.style.opacity = String((black = scenes.dark));
       const now = mute ? undefined : subtitles([...scenes.said(), ...also()], box.across)[0], id = now ? `${now.id}|${now.text}` : '';
       if (id === was) return;
       was = id;

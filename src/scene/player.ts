@@ -5,45 +5,51 @@
 //  - time goes on only in tick(): paused, hidden or held up, sound and motion stop together.
 //  - every event of a scene happens once ever. Watched or skipped, the game ends up the same.
 //  - a foe, a death, a ride or a walk away ends a scene at once and gives everything back.
-//  - the hero is moved by their own controller, or put on ground that was checked: never into a wall.
+//  - the hero is moved by their own controller, or put on ground that was checked: never into a wall. A scene that `holds`
+//    them puts them where it says, in the air too, and safe.ts (faults) checks the way before anyone plays it.
+//  - a press is never needed: without it the scene goes on by itself, to the same end.
 import type { SpringCamera } from '../actors/camera';
 import type { Controls, Mover } from '../actors/mover';
 import type { Speaking } from '../audio/speech';
-import type { MusicMood, SfxId } from '../audio/types';
 import { sampleMouth } from '../hero/anim/lipsync';
-import { lengthOf, takesOf, wordsOf } from '../audio/voices/files';
-import { LINES, type LineId } from '../audio/voices/lines';
-import type { Shelf, TakeKey } from '../audio/voices/shelf';
+import type { Shelf } from '../audio/voices/shelf';
 import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
 import { clamp, hashStr } from '../core/rng';
-import { drawn, type Rides } from '../core/rides';
+import { type Car, drawn, type Rides } from '../core/rides';
 import { deckSlope } from './deck';
 import { findOpenGround } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { P3, SceneData, SceneKind, Shot } from './data';
 import { mouthAt, mouthPose } from './mouth';
 import { clearWay, footing, onGround, swings } from './safe';
+import { script } from './script';
 import { type ActorPose, ease, type Live, Score, type Spoken } from './score';
 import { between, isTall, type Pose, wrap } from './shot';
 
 /** what a scene does to the rest of the game */
+/* (each story has its own list of sounds and moods, so what they are called is between the scene and whoever plays them) */
 export interface Stage {
   do(event: string, value?: string | number | boolean): void;
   /** the place's numbers, by name */
   get(name: string): number; set(name: string, value: number): void;
-  sound?(id: SfxId, at?: P3): void;
-  mood?(): MusicMood;
-  music?(mood: MusicMood, intensity?: number): void;
+  sound?(id: any, at?: P3): void;
+  mood?(): any;
+  music?(mood: any, intensity?: number): void;
 }
-export interface World { hero: Mover; cam: SpringCamera; phys: Physics; rides: Rides; stage: Stage; shelf?: Shelf | null; seed?: string }
+export interface World { hero: Mover; cam: SpringCamera; phys: Physics; rides: Rides; stage: Stage; shelf?: Shelf | null; seed?: string;
+  /** floors that move by themselves, by name: a section of a falling house */
+  decks?: ReadonlyMap<string, Pick<Car, 'prev' | 'pose'>>;
+  /** how the floor under a scene rocks on top of where it is (a cable car that somebody lands on): its rise per metre, along the world's x and z */
+  rocks?(data: SceneData): { x: number; z: number };
+}
 /** what the world says each tick */
-export interface Now { /** a foe is after the hero */ danger?: boolean; dead?: boolean }
+export interface Now { /** a foe is after the hero */ danger?: boolean; dead?: boolean; /** was this button pressed? (it is used up when a scene waits for it) */ pressed?(button: string): boolean }
 export type Why = 'end' | 'skip' | 'danger' | 'dead' | 'ride' | 'left' | 'pushed';
 /** null: it plays. Else why not. */
 export type Refusal = 'seen' | 'busy' | 'not now' | null;
 
 /** part of the save */
-export interface SceneSave { seen: string[]; did: string[]; plays: Partial<Record<LineId, number>>; /** on when it was saved: play it again from its start, its events will not repeat */ on: string | null }
+export interface SceneSave { seen: string[]; did: string[]; plays: Partial<Record<string, number>>; /** on when it was saved: play it again from its start, its events will not repeat */ on: string | null }
 /** a line on screen: what subtitles.ts needs */
 export interface Said { id: string; s: Spoken; t: number; words: readonly number[]; /** m from the hero */ far: number }
 export interface SceneLens { eye: P3; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean }
@@ -57,18 +63,26 @@ const PATIENCE = 1.5;
 /** held this long (s), a scene is skipped */
 export const SKIP_HOLD = 0.8;
 const BACK = 0.35;
+/** when a scene gives the hero back nothing hurts them for so long (s) */
+export const GRACE = 1;
+/** a scene that holds the hero takes them from where they are, if that is no further (m) from where it has them */
+const NEAR = 6;
 const NOBODY: Controls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 
 class Run {
   t = 0;
   waited = 0;
   readonly was = new Map<string, number>();
-  mood: MusicMood | null = null;
+  mood: string | null = null;
   swing: { tall: boolean; by: number[] } | null = null;
   /** shots whose blend with the play camera would go through a wall: they cut */
   readonly through = new Map<number, boolean>();
   /** seconds the hero has been kept from their mark */
   lost = 0;
+  /** seen again, from a list: it changes nothing, and they come back to where they were */
+  again: { pos: P3; facing: number; yaw: number; pitch: number; /** they stood on this: it may have gone on meanwhile */ car: Car | null } | null = null;
+  /** the presses that were answered, by their moment */
+  readonly pressed: number[] = [];
   constructor(readonly score: Score) {}
   get data(): SceneData { return this.score.data; }
 }
@@ -92,7 +106,7 @@ export class ScenePlayer {
   last: { id: string; why: Why } | null = null;
   private seen = new Set<string>();
   private did = new Set<string>();
-  private plays: Partial<Record<LineId, number>> = {};
+  private plays: Partial<Record<string, number>> = {};
   private now: Now = {};
   private still = false;
   private held = 0;
@@ -101,6 +115,9 @@ export class ScenePlayer {
   private fading: { set: string; from: number; to: number; t: number }[] = [];
   private exit: { from: Pose; t: number } | null = null;
   private lastPose: Pose | null = null;
+  private calm = 0;
+  /** how much of every shake they want (ui/settings.ts) */
+  shakes = 1;
 
   constructor(private w: World) {}
 
@@ -110,11 +127,28 @@ export class ScenePlayer {
   /** nothing may hurt the hero now */
   /** A return blend is still an authored camera until it reaches the player's eye. */
   get directing(): boolean { return this.framed || !!this.exit; }
-  get shield(): boolean { return this.framed && !!this.main!.data.brave; }
+  get shield(): boolean { return (this.framed && (!!this.main!.data.brave || !!this.main!.data.holds)) || this.calm > 0; }
   /** seconds into the main scene */
   get time(): number { return this.main?.t ?? 0; }
   /** what the hero's body is told: in a framed scene the player's thumbs say nothing */
-  controls(pad: Controls): Controls { return this.framed ? NOBODY : pad; }
+  controls(pad: Controls): Controls { return this.framed && !this.given ? NOBODY : pad; }
+  /** a framed scene whose hero is the player's again already */
+  get given(): boolean { return this.framed && this.main!.t >= this.main!.score.liveAt; }
+  /** which way the stick goes: as the picture on the screen looks, whoever has the lens */
+  look<L extends { yaw: number; pitch: number }>(cam: L): { yaw: number; pitch: number } { return this.framed && this.given && this.lastPose ? this.lastPose : cam; }
+  /** how fast the world goes, all of it: the page's clock makes this share of its ticks (as Fight.pace does), so a moving floor, a falling body and the scene stay together */
+  get pace(): number { return this.main && this.running ? this.main.score.pace(this.main.t) : 1; }
+  /** the press it waits for: the button, how much of the time for it is over (0 to 1), and what the button says */
+  get asks(): { button: string; k: number; say?: string } | null {
+    const p = this.main?.score.press(this.main.t);
+    return p ? { button: p.button, k: (this.main!.t - p.t) / p.wait, say: p.say } : null;
+  }
+  /** the big name on the picture now */
+  get title(): ReturnType<Score['title']> { return this.main?.score.title(this.main.t) ?? null; }
+  /** how black the picture is, by the scene's own wish or a blink of the player's */
+  get dark(): number { return Math.max(this.dip, this.main?.score.black(this.main.t) ?? 0); }
+  /** it was seen, and may be seen again from a list */
+  wasSeen(id: string): boolean { return this.seen.has(id); }
   /** does sound go on? */
   get running(): boolean { return !this.paused && !this.still; }
 
@@ -128,10 +162,21 @@ export class ScenePlayer {
   }
   private get runs(): Run[] { return this.main ? [this.main, ...this.barks] : this.barks; }
   /** takes go round, from one the seed picks */
-  private take(l: LineId): number { return 1 + ((this.plays[l] ?? 0) + hashStr(`${this.w.seed ?? ''}${l}`)) % takesOf(l); }
+  private take(l: string): number { return 1 + ((this.plays[l] ?? 0) + hashStr(`${this.w.seed ?? ''}${l}`)) % Math.max(1, script().takesOf(l)); }
+
+  /** Plays a scene they have seen once more, from a list. Nothing happens by it, and it leaves them where they were. The place must be there. */
+  rewatch(data: SceneData): Refusal {
+    if (this.main || data.kind !== 'framed') return 'busy';
+    const { hero, cam, rides } = this.w, ride = rides.carrying, car = ride && ride.aboard !== null ? ride.cars[ride.aboard] : null, c = car?.pose ?? { x: 0, y: 0, z: 0 };
+    const was = { pos: { x: hero.pos.x - c.x, y: hero.pos.y - c.y, z: hero.pos.z - c.z }, facing: hero.facing, yaw: cam.yaw, pitch: cam.pitch, car }, no = this.play(data, true, true);
+    if (no) return no;
+    this.main!.again = was;
+    this.dip = 1;
+    return null;
+  }
 
   /** `again`: though it was seen before */
-  play(data: SceneData, again = false): Refusal {
+  play(data: SceneData, again = false, anywhere = false): Refusal {
     const { hero, rides, stage } = this.w;
     if (!again && data.kind !== 'bark' && this.seen.has(data.id)) return 'seen';
     if (this.now.dead || this.paused) return 'not now';
@@ -143,9 +188,10 @@ export class ScenePlayer {
     }
     if (this.now.danger && !data.brave) return 'not now';
     const ride = rides.carrying?.spec.id ?? null;
-    if (data.aboard ? ride !== data.aboard.ride : data.kind === 'framed' && ride) return 'not now';
-    // the hero must have their feet on the ground to be taken by the hand
-    if (data.kind === 'framed' && (!hero.grounded || hero.st !== 'move')) return 'not now';
+    if (data.deck ? !this.w.decks?.has(data.deck) : data.aboard ? ride !== data.aboard.ride && !(anywhere && data.holds) : data.kind === 'framed' && ride) return 'not now';
+    // the hero must have their feet on the ground to be taken by the hand, unless it holds them
+    if (data.kind === 'framed' && !data.holds && (!hero.grounded || hero.st !== 'move')) return 'not now';
+    if (hero.st === 'dead') return 'not now';
     if (this.main && RANK[data.kind] <= RANK[this.main.data.kind]) return 'busy';
     if (this.main) this.stop('pushed');
     const run = this.start(data);
@@ -155,8 +201,11 @@ export class ScenePlayer {
     if (data.kind === 'framed') {
       this.barks = [];
       hero.fold();
+      this.calm = 0;
+      // (its first shot is a cut, or starts from the player's own camera)
+      if (data.holds) this.pin(run);
       // too far to walk there unseen
-      if (run.score.moves(run.score.hero) && this.gap(run) > 4) { this.put(run, 0); this.dip = 1; }
+      else if (run.score.moves(run.score.hero) && this.gap(run) > 4) { this.put(run, 0); this.dip = 1; }
     }
     if (stage.mood && run.score.music.length) run.mood = stage.mood();
     this.want();
@@ -164,13 +213,14 @@ export class ScenePlayer {
   }
   private start(data: SceneData): Run {
     const { base, floor, grade } = this.place(data), s = Math.sin(base.yaw), c = Math.cos(base.yaw);
+    if (data.holds) data = this.fromHere(data, base, grade);
     const ground = (p: P3) => {
       const dx = p.x * c + p.z * s, dz = -p.x * s + p.z * c;
       const deck = base.y + (grade ? dx * grade.x + dz * grade.z : 0);
       return floor({ x: base.x + dx, y: deck + p.y, z: base.z + dz }) - deck;
     };
-    const run = new Run(new Score(onGround(data, ground), { take: (l) => this.take(l), length: lengthOf, words: wordsOf }));
-    for (const l of run.score.lines) { const id = l.key.slice(0, l.key.lastIndexOf('.')) as LineId; this.plays[id] = (this.plays[id] ?? 0) + 1; }
+    const run = new Run(new Score(onGround(data, ground), { take: (l) => this.take(l), length: script().lengthOf, words: script().wordsOf }));
+    for (const l of run.score.lines) { const id = l.key.slice(0, l.key.lastIndexOf('.')); this.plays[id] = (this.plays[id] ?? 0) + 1; }
     for (const s of data.sets ?? []) {
       // (one still on its way back from the scene before: where it is going, not where it is)
       const back = this.fading.find((f) => f.set === s.set);
@@ -180,12 +230,22 @@ export class ScenePlayer {
     return run;
   }
 
+  /** the mark `here` is where the hero is, if that is near enough */
+  private fromHere(data: SceneData, base: Live['base'], grade: Live['grade']): SceneData {
+    const mark = data.marks?.here, h = this.w.hero;
+    if (!mark) return data;
+    const dx = h.pos.x - base.x, dz = h.pos.z - base.z, s = Math.sin(base.yaw), c = Math.cos(base.yaw);
+    const here = { x: dx * c - dz * s, y: h.pos.y - base.y - (grade ? dx * grade.x + dz * grade.z : 0), z: dx * s + dz * c, yaw: wrap(h.facing - base.yaw) };
+    return Math.hypot(here.x - mark.x, here.y - mark.y, here.z - mark.z) > (data.holds!.near ?? NEAR) ? data : { ...data, marks: { ...data.marks, here } };
+  }
+
   // ---------------------------------------------------------------- time
   /** One tick, before the hero's own. The hero is then ticked with controls(). */
   tick(now: Now = {}): void {
     this.now = now;
     this.still = false;
     if (this.paused) return;
+    this.calm = Math.max(0, this.calm - M.tick);
     for (let i = this.fading.length - 1; i >= 0; i--) {
       const f = this.fading[i];
       f.t += M.tick;
@@ -199,15 +259,18 @@ export class ScenePlayer {
     const ride = this.w.rides.carrying?.spec.id ?? null;
     if (now.dead) return this.stop('dead');
     if (now.danger && !run.data.brave) return this.stop('danger');
-    if (run.data.kind === 'framed' && ride && ride !== run.data.aboard?.ride) return this.stop('ride');
+    if (run.data.kind === 'framed' && ride && !run.data.holds && ride !== run.data.aboard?.ride) return this.stop('ride');
     if (run.data.kind !== 'framed' && this.near(run) > (run.data.leash ?? LEASH[run.data.kind])) return this.stop(ride ? 'ride' : 'left');
     if (!this.step(run)) { this.still = true; if (this.framed) this.w.hero.drive(0, 0); return; }
-    if (run.data.kind === 'framed' && run.score.moves(run.score.hero)) this.lead(run);
+    if (run.data.kind === 'framed' && run.t < run.score.liveAt && run.score.moves(run.score.hero)) { if (run.data.holds) this.pin(run); else this.lead(run); }
     if (run.t >= run.score.length) this.stop('end');
   }
   /** false: it waits for a clip */
   private step(run: Run): boolean {
-    const { shelf, stage } = this.w, next = run.t + M.tick, due = run.score.lines.find((l) => l.t >= run.t && l.t < next);
+    const { shelf, stage } = this.w, ask = run.score.press(run.t);
+    // pressed: that is the cut. What would have happened meanwhile happens now
+    if (ask && this.now.pressed?.(ask.button)) { run.pressed.push(ask.t); run.t = ask.end; this.happen(run, run.t); }
+    const next = run.t + M.tick, due = run.score.lines.find((l) => l.t >= run.t && l.t < next);
     if (shelf && due && !shelf.ready(due.key) && run.waited < PATIENCE) { run.waited += M.tick; return false; }
     const live = this.live(run);
     for (const s of run.score.sounds) if (s.t >= run.t && s.t < next) stage.sound?.(s.sound, s.at && run.score.point(s.at, s.t, live));
@@ -219,6 +282,7 @@ export class ScenePlayer {
   }
   /** every event up to `t` that never happened yet, in order */
   private happen(run: Run, t: number): void {
+    if (run.again) return;
     for (const e of run.score.events) {
       const id = `${run.data.id}/${e.id}`;
       if (e.t > t || this.did.has(id)) continue;
@@ -231,12 +295,15 @@ export class ScenePlayer {
   stop(why: Why): void {
     const run = this.main;
     if (!run) return;
-    const { hero, cam, stage } = this.w, framed = this.framed, done = why === 'end' || why === 'skip' || (run.data.broken === 'seen' && why !== 'dead');
+    const { hero, cam, stage } = this.w, framed = this.framed, done = !run.again && (why === 'end' || why === 'skip' || (run.data.broken === 'seen' && why !== 'dead'));
     if (done) {
       this.happen(run, Infinity);
       this.seen.add(run.data.id);
     }
-    if (why === 'skip' && framed && run.score.moves(run.score.hero)) this.put(run, run.score.length);
+    if (run.again) { const { pos, car } = run.again, c = car?.pose ?? { x: 0, y: 0, z: 0 }; hero.teleport({ x: pos.x + c.x, y: pos.y + c.y, z: pos.z + c.z }, run.again.facing); cam.yaw = run.again.yaw; cam.pitch = run.again.pitch; }
+    // (in one that has given them back already, a skip leaves them where the player has them)
+    else if (framed && run.score.moves(run.score.hero) && run.t < run.score.liveAt && (why === 'skip' || (why === 'end' && run.data.holds))) this.release(run);
+    if (framed && done) this.calm = GRACE;
     // the place's numbers: those that stay are there now, the rest go home
     const stay = done ? run.score.staying() : new Map<string, number>();
     for (const [set, was] of run.was) {
@@ -247,13 +314,22 @@ export class ScenePlayer {
     if (framed && this.lastPose) {
       // back to the player's own camera: already there, or a short swing, or behind a blink of black
       const play = this.playPose(), into = why === 'end' && run.score.shots.at(-1)?.follow?.into;
-      if (why === 'skip') { cam.yaw = wrap(hero.facing + Math.PI); cam.pitch = -0.1; this.dip = 1; }
+      if (run.again) this.dip = 1;
+      else if (why === 'skip') { cam.yaw = wrap(hero.facing + Math.PI); cam.pitch = -0.1; this.dip = 1; }
       else if (!into) { if (Math.hypot(this.lastPose.eye.x - play.eye.x, this.lastPose.eye.y - play.eye.y, this.lastPose.eye.z - play.eye.z) < 9 && clearWay(this.w.phys, play.eye, this.lastPose.eye) > 0.99) this.exit = { from: this.lastPose, t: 0 }; else this.dip = 1; }
     }
     this.main = this.lastPose = null;
     this.held = 0;
     this.last = { id: run.data.id, why };
     this.want();
+  }
+
+  /** where this one stands when the scene is over, seen or skipped: for whoever takes them over, such as a fight */
+  ends(who: string): { pos: P3; facing: number } | null {
+    const run = this.main;
+    if (!run || !(who in run.data.cast)) return null;
+    const { pos, facing } = run.score.actor(who, run.score.length, this.live(run));
+    return { pos, facing };
   }
 
   /** once a frame: is the skip button or key down? Returns how far the hold has come, 0 to 1. */
@@ -272,19 +348,20 @@ export class ScenePlayer {
     run.t = Math.max(0, Math.min(t, run.score.length - M.tick));
     this.happen(run, run.t);
     for (const [name, v] of new Map([...run.was, ...run.score.sets(run.t, (n) => run.was.get(n)!)])) this.w.stage.set(name, v);
-    if (this.framed && run.score.moves(run.score.hero)) this.put(run, run.t);
+    if (this.framed && run.t < run.score.liveAt && run.score.moves(run.score.hero)) { if (run.data.holds) this.pin(run); else this.put(run, run.t); }
   }
 
   // ---------------------------------------------------------------- the hero
   /** the scene's floor in the world, now */
   private place(data: SceneData, k?: number): { base: Live['base']; grade?: Live['grade']; floor(p: P3): number } {
-    const { rides, phys } = this.w, { origin, aboard } = data, o = origin ?? { x: 0, y: 0, z: 0 };
+    const { rides, phys } = this.w, { origin, aboard, deck } = data, o = origin ?? { x: 0, y: 0, z: 0 };
     let base = { x: o.x, y: o.y, z: o.z, yaw: origin?.yaw ?? 0 };
     let grade: Live['grade'];
-    if (aboard) {
-      const car = rides.get(aboard.ride).cars[aboard.car];
+    if (aboard || deck) {
+      const car = deck ? this.w.decks!.get(deck)! : rides.get(aboard!.ride).cars[aboard!.car], rock = this.w.rocks?.(data);
       grade = deckSlope(car, k);
-      const c = k === undefined ? car.pose : drawn(car, k), s = Math.sin(c.yaw), cos = Math.cos(c.yaw);
+      if (rock) grade = { x: grade.x + rock.x, z: grade.z + rock.z };
+      const c = k === undefined ? car.pose : drawn(car as Car, k), s = Math.sin(c.yaw), cos = Math.cos(c.yaw);
       const dx = o.x * cos + o.z * s, dz = -o.x * s + o.z * cos;
       base = { x: c.x + dx, y: c.y + o.y + grade.x * dx + grade.z * dz, z: c.z + dz, yaw: base.yaw + c.yaw };
     }
@@ -292,7 +369,7 @@ export class ScenePlayer {
   }
   private live(run: Run, k?: number): Live {
     const { hero } = this.w;
-    return { ...this.place(run.data, k), aspect: this.aspect, hero: { pos: hero.pos, facing: hero.facing, vel: hero.vel }, subs: this.subsTop, swing: run.swing?.by };
+    return { ...this.place(run.data, k), aspect: this.aspect, hero: { pos: hero.pos, facing: hero.facing, vel: hero.vel }, subs: this.subsTop, swing: run.swing?.by, shakes: this.shakes };
   }
   /** m from the hero to whoever of the scene is nearest */
   private near(run: Run): number {
@@ -314,10 +391,29 @@ export class ScenePlayer {
     run.lost = d > 1 || Math.abs(a.pos.y - hero.pos.y) > 1 ? run.lost + M.tick : 0;
     if (run.lost > 2.5) { this.put(run, run.t); this.dip = 1; run.lost = 0; }
   }
+  /** the hero is just where the scene has them, on the ground or off it */
+  private pin(run: Run): void {
+    const { hero } = this.w, live = this.live(run), a = run.score.actor(run.score.hero, run.t, live);
+    hero.teleport(a.pos, a.facing);
+    // (nothing pulls at them until the next tick puts them on)
+    hero.grounded = true;
+    hero.sprinting = false;
+  }
+  /** Lets go of them as the scene leaves them: on clear ground, or on their way through the air. */
+  private release(run: Run): void {
+    // (one that gives them back before its end leaves them where it had them last, not where a skip found them)
+    const { hero } = this.w, { score } = run, t = Math.min(score.length, score.liveAt) - 1e-4, air = score.aloft(score.hero, t);
+    if (!air) return this.put(run, t);
+    const live = this.live(run), a = score.actor(score.hero, t, live), hook = air.hook ? score.point(air.hook, t, live) : null;
+    hero.teleport(a.pos, a.facing);
+    hero.grounded = false;
+    if (hook && air.how !== 'drop') { hero.hookTo({ id: `scene:${run.data.id}`, ...hook, land: score.at([air.to.x, air.to.y, air.to.z], live) }); return; }
+    Object.assign(hero.vel, a.vel);
+  }
   /** Puts the hero where the scene has them at `t`, as fast as they go there, on ground that is clear. */
   private put(run: Run, t: number): void {
     const { hero, phys } = this.w, a = run.score.actor(run.score.hero, t, this.live(run)), { x, y, z } = a.pos;
-    const at = run.data.aboard ? { x, y: y + 0.02, z } : (footing(phys, a.pos) ?? findOpenGround(phys, x, y, z));
+    const at = run.data.aboard || run.data.deck ? { x, y: y + 0.02, z } : (footing(phys, a.pos) ?? findOpenGround(phys, x, y, z));
     if (!at) return; // (nowhere: they stay where they are, which is somewhere)
     hero.teleport(at, a.facing);
     hero.vel.x = a.vel.x; hero.vel.z = a.vel.z;
@@ -412,7 +508,7 @@ export class ScenePlayer {
     const p = this.w.hero.pos;
     return this.runs.flatMap((run) => {
       const live = this.live(run);
-      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end + 0.3).map((s) => { const a = run.score.point(`${s.who}:eyes`, run.t, live); return { id: `${run.data.id}/${s.id}`, s, t: run.t - s.t, words: wordsOf(s.key), far: Math.hypot(a.x - p.x, a.y - 1.5 - p.y, a.z - p.z) }; });
+      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end + 0.3).map((s) => { const a = run.score.point(`${s.who}:eyes`, run.t, live); return { id: `${run.data.id}/${s.id}`, s, t: run.t - s.t, words: script().wordsOf(s.key), far: Math.hypot(a.x - p.x, a.y - 1.5 - p.y, a.z - p.z) }; });
     });
   }
 
@@ -421,11 +517,10 @@ export class ScenePlayer {
   load(s: Partial<SceneSave> | null | undefined): void {
     const text = (l: unknown) => (Array.isArray(l) ? l.filter((x): x is string => typeof x === 'string') : []);
     this.main = this.exit = this.lastPose = null;
-    this.barks = []; this.fading = []; this.dip = 0;
+    this.barks = []; this.fading = []; this.dip = this.calm = 0;
     this.seen = new Set(text(s?.seen)); this.did = new Set(text(s?.did));
     this.plays = {};
-    for (const [k, v] of Object.entries(s?.plays ?? {})) if (k in LINES && Number.isInteger(v) && v! >= 0) this.plays[k as LineId] = v;
+    for (const [k, v] of Object.entries(s?.plays ?? {})) if (script().has(k) && Number.isInteger(v) && v! >= 0) this.plays[k] = v;
     this.want();
   }
 }
-export type { TakeKey };

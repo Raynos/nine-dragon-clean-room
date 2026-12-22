@@ -6,7 +6,8 @@ import type { MouthTrack } from '../../scene/mouth';
 import mouths from 'virtual:voice-mouths';
 import lengths from './lengths.json';
 import stamps from './stamps.json';
-import { line, LINES, type LineId } from './lines';
+import { setScript } from '../../scene/script';
+import { line, LINES, SPEAKERS, type LineId } from './lines';
 import type { TakeKey, VoiceSource } from './shelf';
 
 const clips = import.meta.glob<string>('./clips/*.m4a', { query: '?url', import: 'default', eager: true });
@@ -62,6 +63,12 @@ const BREAK = 0.11;
 export const lengthOf = (id: LineId, take: number): number => { const t = timed[`${id}.${take}`]; return !t ? 0 : line(id).breaks && t.length > 1 ? t.at(-1)! + BREAK : t[0]; };
 /** when each of its words starts (s) */
 export const wordsOf = (key: TakeKey): readonly number[] => timed[key]?.slice(1) ?? [];
+
+// the scene player reads this script, wherever these recordings are used
+setScript({
+  has: (id) => Object.hasOwn(LINES, id), line: (id) => line(id as LineId), name: (who) => SPEAKERS[who as keyof typeof SPEAKERS]?.name ?? who,
+  takesOf: (id) => takesOf(id as LineId), lengthOf: (id, take) => lengthOf(id as LineId, take), wordsOf: (key) => wordsOf(key as TakeKey),
+});
 
 let unpacker: OfflineAudioContext | null = null;
 /** no need for the player's leave: a clip can be ready before the first touch */

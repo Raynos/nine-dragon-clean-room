@@ -4,6 +4,7 @@
 import { CHAPTER_LINES } from '../../chapter/dialogue.ts';
 import { QUEST_LINES, VOICES } from '../../quests/lines.ts';
 import { STREET_LINES, STREET_VOICES } from '../../town/lines.ts';
+import type { Words } from './line.ts';
 
 export interface Speaker { name: string }
 export const SPEAKERS = {
@@ -13,23 +14,9 @@ export const SPEAKERS = {
 } as const satisfies Record<string, Speaker>;
 export type SpeakerId = keyof typeof SPEAKERS;
 
-export type Through = 'speaker' | 'helmet' | 'mask';
-export interface Line {
+export type { Through } from './line.ts';
+export interface Line extends Words {
   who: SpeakerId;
-  /** English: the story, the quests, the cutscenes. Mandarin: hawkers, the crowd, fight shouts and stations, which say a thing once. No other */
-  lang: 'en' | 'cmn';
-  /** what is said. [Notes for the actor] are not spoken */
-  text: string;
-  /** the subtitle, in English. Left out: the text itself */
-  sub?: string;
-  /** story: always subtitled, heard over everything. street: flavour, see STREET in scene/subtitles.ts */
-  kind: 'story' | 'street';
-  /** street only: the player should get this one, so it is subtitled from farther off and before the others */
-  matters?: boolean;
-  /** what the voice comes through (audio/through.ts); the recordings are clean */
-  through?: Through;
-  /** it breaks off in the middle of its last word, the speaker with it */
-  breaks?: boolean;
   /** the recordings, under ~/.cache/nine-dragon-voices; they are played in turn */
   takes: readonly string[];
 }
@@ -51,8 +38,4 @@ const MORE: Partial<Record<LineId, Partial<Line>>> = {
 };
 export const line = (id: LineId): Line => ({ ...LINES[id], ...MORE[id] });
 
-/** the words without the notes */
-export const spoken = (text: string): string => text.replace(/\[[^\]]*\]/g, ' ').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
-/** how long it takes to say, where no recording tells (s): English by the word, Chinese by the character */
-export const guessLength = (l: Line): number => 0.6 + (l.lang === 'cmn' ? (l.text.match(/\p{Script=Han}/gu)?.length ?? 0) / 4.5 : spoken(l.text).split(' ').length / 2.6);
-export const subtitleOf = (l: Line): string => l.sub ?? spoken(l.text);
+export { guessLength, spoken, subtitleOf } from './line.ts';
