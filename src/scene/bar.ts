@@ -11,6 +11,11 @@ export const BAR: Readonly<Record<Size, { most: number; lines: number; shots: nu
 };
 /** the scenes the bible allows more than half a minute (s) */
 export const LONGER: Readonly<Record<string, number>> = { c08: 35, c12: 40 };
+/** What one scene is let off, by name and with the reason; everything else in it is held to the bar like the rest.
+ *  c03, the first defeat: the script gives it 28 s and 6 shots. It has 7.4 s more, 3 of them the wait for his answer, and a second of silence before the
+ *  mission's title and some seconds under it; and 4 shots more, among them her boot from the side, so that one sees it meet his chest. "I kept your place.
+ *  Second post, next to mine." is two short sentences of the script, which isn't changed */
+export const LET_OFF: Readonly<Record<string, { most: number; shots: number; words: Readonly<Record<string, number>> }>> = { c03: { most: 35.5, shots: 10, words: { place: 9 } } };
 /** words in a line; a shot's longest and shortest (s): shorter only on a hit, and never more than so many together; and by when something happens (s) */
 export const WORDS = 8, HOLD = { most: 10, least: 1, together: 2 } as const, SOON = 2;
 
@@ -18,7 +23,7 @@ const count = (text: string): number => text.trim().split(/\s+/).filter((w) => /
 
 /** Everything in which a scene is over the bar; [] is none. Around talk, barks and talks have limits of their own (src/talk). */
 export function overBar(score: Score, size: Size = 'big'): string[] {
-  const d: SceneData = score.data, out: string[] = [], { most, lines, shots } = BAR[size], limit = (size === 'big' && LONGER[d.id]) || most, long = score.lasts();
+  const d: SceneData = score.data, out: string[] = [], { most, lines, shots } = BAR[size], off = size === 'big' ? LET_OFF[d.id] : undefined, limit = (size === 'big' && LONGER[d.id]) || off?.most || most, long = score.lasts();
   if (d.kind !== 'framed') return out;
   if (long > limit + 0.05) out.push(`it lasts ${long.toFixed(1)} s, and ${limit} is the most`);
   if (score.lines.length > lines) out.push(`${score.lines.length} spoken lines, and ${lines} is the most`);
@@ -26,9 +31,9 @@ export function overBar(score: Score, size: Size = 'big'): string[] {
     // (words in Chinese are read, not heard, by most: what is written under them counts)
     const text = l.line.sub ?? spoken(l.line.text), n = count(text);
     if (!n) out.push(`"${l.id}" has nothing to read while it is said`);
-    if (n > WORDS) out.push(`"${l.id}" has ${n} words, and ${WORDS} is the most`);
+    const words = off?.words[l.id] ?? WORDS; if (n > words) out.push(`"${l.id}" has ${n} words, and ${words} is the most`);
   }
-  if (score.shots.length > shots) out.push(`${score.shots.length} shots, and ${shots} is the most`);
+  const cuts = off?.shots ?? shots; if (score.shots.length > cuts) out.push(`${score.shots.length} shots, and ${cuts} is the most`);
   let quick = 0;
   for (const s of score.shots) {
     const held = score.lasts(s.t, s.end), within = (t: number): boolean => t >= s.t - 0.05 && t < s.end;

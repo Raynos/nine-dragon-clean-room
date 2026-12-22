@@ -2,13 +2,21 @@
 // something happens. And each rule must catch a scene that breaks it.
 import { describe, expect, it } from 'vitest';
 import { SCENES } from '../../src/film/scenes';
-import { overBar, type Size } from '../../src/scene/bar';
+import { LET_OFF, overBar, type Size } from '../../src/scene/bar';
 import type { SceneData } from '../../src/scene/data';
 import { Score } from '../../src/scene/score';
 
 const over = (d: SceneData, size?: Size): string[] => overBar(new Score(d, { take: () => 1, length: () => 0 }), size);
 
 it.each(Object.keys(SCENES))('%s is within it', (id) => expect(over(SCENES[id])).toEqual([]));
+
+it('what a scene is let off is what it needs, and no more', () => {
+  for (const [id, off] of Object.entries(LET_OFF)) {
+    const score = new Score(SCENES[id], { take: () => 1, length: () => 0 });
+    expect(off.most - score.lasts()).toBeLessThan(0.5); expect(score.shots.length).toBe(off.shots);
+    expect(over({ ...SCENES[id], length: (SCENES[id].length as number) + 1 }).join()).toMatch(/it lasts/);
+  }
+});
 
 describe('it catches', () => {
   const { hook, answer } = SCENES, say = (text: string, at = 1) => ({ id: `x${at}`, at, who: 'hero', say: text });
