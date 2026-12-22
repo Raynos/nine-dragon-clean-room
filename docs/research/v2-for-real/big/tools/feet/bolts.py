@@ -4,6 +4,7 @@
     python bolts.py check                              the cases it must get right
 
 ONE BOLT: a 30 mm bar, 500 MPa, 1.5 m deep in sound rock, on a pad of C40. Against loads x 1.4: pull 150 kN, across 120 kN (the concrete round the bar gives way before the steel's 170), together (pull/150)^2 + (across/120)^2 at most 0.85.
+A LONGER BAR: 270 kN of pull from 3 m deep on, a straight line from 150 between 1.5 and 3 m (the coordinator's word, 22 December). Not twice 150: the first metre of a long bar carries most of the grip, and the steel takes 307. Across stays at 120.
 THE ROCK: a row of n bolts s apart lifts one cone of 90 degrees, its face pi x 1.5^2 + 3 (n-1) s; the pull on it at most 35 kPa. That figure is an own careful assumption, not from a source; kept by the coordinator's word, since the cure is only a longer bar. Where to look for a better one (neither read here): Littlejohn and Bruce, Rock anchors, state of the art, part 1: design (Ground Engineering, 1975); Rock Mechanics and Rock Engineering, 2023, doi 10.1007/s00603-023-03689-2.
 FORCES: the worst load of the first sum, lifted feet let go; friction under a pressed foot is taken off first. Not in it: what changes after something has fallen, and how near the cliff's edge the bolts are.
 HOW MANY: "bars": n on the piece in pieces.json, and "deep": metres if they are longer than 1.5; else the upper city's own count (upper/boltsum.py). What is cast into the rock and not bolted gets "bars": 0 and a sum of its own by hand, in the part's notes.
@@ -12,12 +13,13 @@ NEEDLES: a steel beam grouted into the rock ("peg": depth) needs no number, its 
 NO NUMBER: listed with what it would need. By the coordinator's word of 22 December that is a fault too, from the second new city after f37db57e on; which cities have come by is kept in bolts-seen.json beside the joined city."""
 import collections, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True
-PULL, ACROSS, MOST, LOAD, ROCK, DEEP, GROUT = 150., 120., .85, 1.4, 35., 1.5, 500.
+PULL, ACROSS, MOST, LOAD, ROCK, DEEP, GROUT, LONG = 150., 120., .85, 1.4, 35., 1.5, 500., 270.
 
 
-def steel(pull, across, n): return (LOAD*pull/n/PULL)**2+(LOAD*across/n/ACROSS)**2
+def bar(deep): return PULL*deep/DEEP if deep < DEEP else min(LONG, PULL+(LONG-PULL)*(deep-DEEP)/1.5)      # kN of pull one bar takes
+def steel(pull, across, n, deep=DEEP): return (LOAD*pull/n/bar(deep))**2+(LOAD*across/n/ACROSS)**2
 def cone(pull, n, s, deep=DEEP): return LOAD*pull/(math.pi*deep*deep+2*deep*(n-1)*s)
-def need(pull, across): return max(2, math.ceil(math.sqrt(steel(pull, across, 1)/MOST)-1e-9))
+def need(pull, across, deep=DEEP): return max(2, math.ceil(math.sqrt(steel(pull, across, 1, deep)/MOST)-1e-9))
 def spacing(q, n): L = q['size'][0]; return (min(L*.9, .32*n+.1) if '.pad' in q['id'] else L*.92)/n      # as upper_k.py draws their heads
 def block(pull, b, h, deep): return LOAD*pull/(b*h+2*deep*(b+h)+math.pi*deep*deep)
 def grout(pull, b, h, deep): return LOAD*pull/(2*(b+h)*deep)
@@ -36,12 +38,12 @@ def judge(held, pieces, count, long={}):
     for i in [i for i in row if ledge(i)]:      # a hanging floor is bolted through the ledge at its back: one row of bolts for both. Their worst loads are added, even if they are not the same one
         f = row.pop(i); k = row.get(ledge(i)) or dict(f, pull=0., push=0.); row[ledge(i)] = dict(k, id=ledge(i), pull=k['pull']+f['pull'], push=k['push']+f['push'], load=(k if k['pull']+k['push'] > f['pull']+f['push'] else f)['load'])
     for h in row.values():
-        q, face = drawn(h['id'], pieces); n = q.get('bars', count.get(h['id'])) if q else None; deep = (q or {}).get('deep', long.get(h['id'], DEEP)); pull, across = h['pull']*1000, h['push']*1000; x = dict(piece=h['id'], owner=h['own'], at=h['at'], pull=round(pull), across=round(across), force=h.get('force'), load=h['load'], bolts=n, needs=need(pull, across))
+        q, face = drawn(h['id'], pieces); n = q.get('bars', count.get(h['id'])) if q else None; deep = (q or {}).get('deep', long.get(h['id'], DEEP)); pull, across = h['pull']*1000, h['push']*1000; x = dict(piece=h['id'], owner=h['own'], at=h['at'], pull=round(pull), across=round(across), force=h.get('force'), load=h['load'], bolts=n, needs=need(pull, across, deep))
         if q and q.get('peg') and n is None:
             b, l = q['size'][1:3], q['peg']; x.update(bolts=f'needle {l} m', used=max(grout(pull, *b, l)/GROUT, block(pull, *b, l)/ROCK), rock=block(pull, *b, l), needs=f'{next(k/10 for k in range(15, 200) if max(grout(pull, *b, k/10)/GROUT, block(pull, *b, k/10)/ROCK) <= 1)} m', long=False); (over if x['used'] > 1 else good).append(x); continue
         if n is None: blank.append(x); continue
         if n == 0: continue
-        x.update(used=steel(pull, across, n)/MOST, rock=block(pull, *face, deep) if face else cone(pull, n, spacing(q, n), deep)); m = max(n, x['needs']); x['long'] = (x['rock'] if face else cone(pull, m, spacing(q, m), deep)) > ROCK; (over if x['used'] > 1 or x['rock'] > ROCK else good).append(x)
+        x.update(used=steel(pull, across, n, deep)/MOST, rock=block(pull, *face, deep) if face else cone(pull, n, spacing(q, n), deep)); m = max(n, x['needs']); x['long'] = (x['rock'] if face else cone(pull, m, spacing(q, m), deep)) > ROCK; (over if x['used'] > 1 or x['rock'] > ROCK else good).append(x)
     return sorted(over, key=lambda x: -max(x['used'], x['rock']/ROCK)), good, blank
 
 
@@ -84,6 +86,8 @@ def check():
     N = lambda l: {'d.a.needlea': dict(id='d.a.needlea', size=[6., .8, .7], peg=l)}; G = lambda pull: dict(H(pull, 200), id='grout.d.a.needlea'); r = judge([G(1242)], N(2.5), {})[0]
     ask('the worst needle of 22 December, 1,242 kN on 2.5 m: by hand 1739 / 27.7 m2 = 63 kPa on the cone, 232 on the grout', (round(r[0]['rock']), round(grout(1242, .8, .7, 2.5))), (63, 232)); ask('   over, and holds with the depth it asks for', (r[0]['needs'], len(judge([G(1242)], N(float(r[0]['needs'][:-2])), {})[1])), ('3.6 m', 1)); ask('   half the pull is good at 2.5 m', len(judge([G(621)], N(2.5), {})[1]), 1)
     S = lambda **k: judge([dict(H(1400, 60), id='stub.d.b.prop')], {'d.b.prop': dict(id='d.b.prop', size=[3., 1., 1.], **k)}, {}); ask('a prop\'s block takes the number of its prop: none, 16 short bars, 16 of 3 m', [[len(v) for v in S(**k)] for k in ({}, dict(bars=16), dict(bars=16, deep=3.))], [[0, 0, 1], [1, 0, 0], [0, 1, 0]])
+    ask('one bar in pull, kN at 1, 1.5, 2.25, 3 and 5 m: by hand', [bar(l) for l in (1., 1.5, 2.25, 3., 5.)], [100., 150., 210., 270., 270.]); ask('the worst prop, 2,152 pull and 65 across: by hand 3013 / 270 / 0.922 = 12.1, so 13 bars of 4 m, not 12; 22 short ones', (need(2152, 65, 4.), need(2152, 65)), (13, 22))
+    W = lambda n: [len(v) for v in judge([dict(H(2152, 65), id='stub.d.b.prop')], {'d.b.prop': dict(id='d.b.prop', size=[3., 1., 1.], bars=n, deep=4.)}, {})]; ask('   the whole way through: over with 12, good with 13', (W(12), W(13)), ([1, 0, 0], [0, 1, 0]))
     import tempfile
     with tempfile.TemporaryDirectory() as w: ask('no number is a fault from the second new city on', [late(w+'/now', c) for c in ('old', 'f37db57e', 'one', 'one', 'f37db57e', 'two', 'three')], [False, False, False, False, False, True, True])
     print(f'\n{bad} wrong'); return bool(bad)
