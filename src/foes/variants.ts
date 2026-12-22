@@ -1,5 +1,7 @@
 // A post or a named visit changes a fighter's moves while keeping their body and equipment.
 import { KINDS, type Kind, type KindId } from './data';
+import { Collector, Marshal } from './elites';
+import type { OwnKind } from './mind';
 
 interface Variant extends Partial<Omit<Kind, 'id' | 'rare'>> {
   kind: KindId;
@@ -8,6 +10,8 @@ interface Variant extends Partial<Omit<Kind, 'id' | 'rare'>> {
   /** Named visitors use the rare drop table and cannot roll a second, random rare. */
   rare?: boolean;
   reward?: string;
+  /** fights in a way of its own (elites.ts) */
+  mind?: OwnKind['mind'];
 }
 
 export const VARIANTS = {
@@ -23,7 +27,7 @@ export const VARIANTS = {
   toll_collector: {
     kind: 'red_pole', name: 'Toll Collector', zh: '攔路虎',
     asks: 'The plated arm stops a light cut. Break his guard or step behind the charge.',
-    guard: { arc: 155, through: 0.1 }, hp: 4.4, poise: 7, speed: 4.1, tint: 0xd69a31,
+    mind: (f, b) => new Collector(f, b), guard: undefined, hp: 4.4, poise: 7, speed: 4.1, tint: 0xd69a31,
     attacks: [
       { id: 'toll_rush', name: 'Armoured charge', strike: 'dash', from: [3.2, 9], wind: 1.25, recover: 1.35, cd: 5, mul: 1.65, reach: 0.84, speed: 15, far: 9, heavy: true, knock: 8 },
       { id: 'hook', name: 'Brass hook', strike: 'arc', from: [0, 3.3], wind: 0.85, recover: 0.55, cd: 2.6, mul: 1.15, reach: 2.4, arc: 115, lunge: 1, knock: 6 },
@@ -82,7 +86,7 @@ export const VARIANTS = {
   stair_marshal: {
     kind: 'visor_blade', name: 'Stair Marshal', zh: '階衛統領', elite: true, heavy: true,
     asks: 'A shield wall closes the lane. Slip into the gap at his feet, or reverse behind him.',
-    hp: 5.4, poise: 7, speed: 4.3, keep: 3.5, guard: { arc: 170, through: 0.08 }, tint: 0xe48d35,
+    mind: (f, b) => new Marshal(f, b), guard: undefined, hp: 5.4, poise: 7, speed: 4.3, keep: 3.5, tint: 0xe48d35,
     attacks: [
       { id: 'shield_line', name: 'Shield wall', strike: 'arc', from: [1.5, 6], wind: 1.4, recover: 1.1, cd: 4.4, mul: 1.9, reach: 5.8, inside: 1.9, arc: 145, knock: 9, heavy: true },
       { id: 'lunge', name: 'Marching thrust', strike: 'arc', from: [2.4, 5.5], wind: 0.92, recover: 1.1, cd: 3, mul: 1.18, reach: 2.4, arc: 67, lunge: 3.2, knock: 6 },
@@ -191,8 +195,9 @@ export const droneVariant = (id: VariantId | undefined): boolean => id === 'dron
 
 /** A named guard cannot inherit the name or loot roll of a random street variant. */
 export function variantKind(id: VariantId): Kind & { id: KindId } {
-  const { kind, rare: _rare, reward: _reward, ...moves }: Variant = VARIANTS[id];
+  const { kind, rare: _rare, reward: _reward, mind: _mind, ...moves }: Variant = VARIANTS[id];
   return { ...KINDS[kind], ...moves, rare: undefined };
 }
 export const visitor = (id: VariantId): boolean => !!(VARIANTS[id] as Variant).rare;
+export const mindFor = (id: VariantId | undefined): OwnKind['mind'] | undefined => id && (VARIANTS[id] as Variant).mind;
 export const rewardOf = (id: VariantId | undefined): string | undefined => id && (VARIANTS[id] as Variant).reward;

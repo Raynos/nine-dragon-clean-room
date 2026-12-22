@@ -17,7 +17,7 @@ import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import { IDLE, Restless } from './idle';
 import { WHOLE, type Grip, type Mind, type OwnKind } from './mind';
 import { pathLength, type Nav, type Way } from './nav';
-import { variantKind, visitor, type VariantId } from './variants';
+import { mindFor, variantKind, visitor, type VariantId } from './variants';
 
 export type Rank = 'common' | 'rare' | 'elite' | 'boss';
 export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'broken' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
@@ -199,7 +199,7 @@ export class Foe {
     this.st = this.perched ? 'perch' : 'idle';
     this.strafe = fight.rng.sign();
     this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
-    this.mind = o.own?.mind(this, this.grip()) ?? null;
+    this.mind = (o.own ? o.own.mind : mindFor(o.variant))?.(this, this.grip()) ?? null;
     this.whole = !!o.own && WHOLE.has(o.own.mind);
   }
   /** what its kind does that no other does (mind.ts); none: a plain foe */
