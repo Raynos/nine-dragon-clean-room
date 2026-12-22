@@ -27,11 +27,11 @@ function pot(s: Shape, r: Dice, at: V3, size: number, far?: boolean): void {
 }
 /** the same with painted leaves on stems, that move in the wind: near the lens the plain ones were black squares */
 function strands(g: Green, r: Dice, x0: number, x1: number, y: number, z: number, long: number): void {
-  const n = Math.max(2, Math.round((x1 - x0) * 7)), kind = pick(r, ['pothos', 'small', 'heart', 'ivy'] as const);
+  const n = Math.max(2, Math.round((x1 - x0) * 5)), kind = pick(r, ['pothos', 'small', 'heart', 'ivy'] as const);
   for (let i = 0; i < n; i++) {
     const x = x0 + (x1 - x0) * (i + r()) / n, l = long * (.25 + r() * r() * .75), wave = r() * 6, beat = r(), at = (t: number): V3 => [x + Math.sin(t * 4 + wave) * .03, y + .02 - t * l, z + .03 + Math.sin(t * 3 + wave * 2) * .015];
-    g.stem([0, .35, .7, 1].map(at), .004, [.09, .1, .04], { sides: 3, sway: .7, beat });
-    for (let k = 0, m = Math.max(3, Math.round(l / .05)); k < m; k++) { const t = (k + r() * .7) / m, side = k % 2 ? 1 : -1; g.leaf({ at: at(t), long: between(r, .06, .1) * (1.15 - t * .4), kind: r() < .05 ? 'yellow' : kind, near: 1, yaw: Math.PI / 2 + side * between(r, .2, 1.3), rise: between(r, -.6, .2), droop: between(r, .3, .8), roll: between(r, -.4, .4), fold: .25, tint: [between(r, .8, 1.1), between(r, .85, 1.1), .85], open: .6 + .4 * t, sway: .7 * t, beat }); }
+    g.stem([0, .5, 1].map(at), .004, [.09, .1, .04], { sides: 3, sway: .7, beat });
+    for (let k = 0, m = Math.max(3, Math.round(l / .06)); k < m; k++) { const t = (k + r() * .7) / m, side = k % 2 ? 1 : -1; g.leaf({ at: at(t), long: between(r, .075, .12) * (1.15 - t * .4), kind: r() < .05 ? 'yellow' : kind, /* (two triangles each: a street has hundreds) */ near: 0, yaw: Math.PI / 2 + side * between(r, .2, 1.3), rise: between(r, -.6, .2), droop: between(r, .3, .8), roll: between(r, -.4, .4), fold: .25, tint: [between(r, .8, 1.1), between(r, .85, 1.1), .85], open: .6 + .4 * t, sway: .7 * t, beat }); }
   }
 }
 /** creepers: strings of leaves that hang over an edge. With `leaves` they are real ones */
