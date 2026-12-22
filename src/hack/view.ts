@@ -1,0 +1,43 @@
+// What the box looks and sounds like (row P17): a dim ring on the machine it would ask, which fills as he holds; a thread of
+// light from his hand to it; and over the drone that fights for him a ring that empties. Its colour is the box's own, so that
+// what is his is never taken for a warning. Cost: two draws, and nothing at all when there is nothing to ask.
+import * as THREE from 'three/webgpu';
+import type { Vec } from '../core/hook';
+import type { SfxId } from '../audio/types';
+import type { Box, BoxEvent } from './box';
+
+const PARTS = 28, HIS = new THREE.Color(0.25, 1.5, 1.35), DIM = new THREE.Color(0.05, 0.2, 0.19);
+const HEARD: Partial<Record<BoxEvent['type'], readonly [SfxId, number, number]>> = { starts: ['crossbow_charge', 0.5, 1.5], obeys: ['ui_confirm', 1, 1.2], broken: ['ui_deny', 1, 0.9], rested: ['ui_tap', 0.6, 1.6] };
+export class BoxView {
+  private readonly bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicNodeMaterial(), PARTS * 2 + 8);
+  private n = 0; private t = 0; private flash = 0; private flashAt: Vec | null = null;
+  private readonly m = new THREE.Matrix4(); private readonly p = new THREE.Vector3(); private readonly q = new THREE.Quaternion(); private readonly s = new THREE.Vector3(); private readonly d = new THREE.Vector3(); private readonly spin = new THREE.Quaternion();
+  constructor(private readonly box: Box, scene: THREE.Object3D, play: (id: SfxId, o: { volume: number; pitch: number }) => void) {
+    this.bits.frustumCulled = false; this.bits.setColorAt(0, HIS); this.bits.renderOrder = 6; (this.bits.material as THREE.Material).depthTest = false; (this.bits.material as THREE.Material).transparent = true;
+    scene.add(this.bits);
+    box.onEvent((e) => { const s = HEARD[e.type]; if (s) play(s[0], { volume: s[1], pitch: s[2] }); if (e.type === 'obeys') { this.flash = 0.35; this.flashAt = { ...e.on!.at }; } });
+  }
+  private put(c: THREE.Color): void { if (this.n < PARTS * 2 + 8) { this.m.compose(this.p, this.q, this.s); this.bits.setMatrixAt(this.n, this.m); this.bits.setColorAt(this.n++, c); } }
+  /** a ring that faces the eye, `far` of it lit; as large from far off as from near */
+  private ring(at: Vec, r: number, far: number, eye: THREE.Camera): void {
+    const k = Math.max(1, eye.position.distanceTo(this.d.set(at.x, at.y, at.z)) / 7) * r;
+    for (let i = 0; i < PARTS; i++) {
+      const a = (i / PARTS) * Math.PI * 2, lit = i < far * PARTS - 1e-6;
+      this.q.copy(eye.quaternion).multiply(this.spin.setFromAxisAngle(this.d.set(0, 0, 1), -a));
+      this.p.set(Math.sin(a) * k, Math.cos(a) * k, 0).applyQuaternion(eye.quaternion); this.p.x += at.x; this.p.y += at.y; this.p.z += at.z;
+      this.s.set(k * 0.19, k * (lit ? 0.13 : 0.05), 0.004); this.put(lit ? HIS : DIM);
+    }
+  }
+  draw(dt: number, hand: Vec, eye: THREE.Camera): void {
+    const { box } = this; this.t += dt; this.n = 0; this.flash -= dt;
+    if (box.on) this.ring(box.on.at, 0.3, box.far, eye);
+    else if (this.flash > 0 && this.flashAt) this.ring(this.flashAt, 0.3 + (0.35 - this.flash) * 1.6, 1, eye);
+    if (box.on && box.asking) {
+      const to = box.on.at; this.d.set(to.x - hand.x, to.y - hand.y, to.z - hand.z); const l = this.d.length() || 1;
+      this.q.setFromUnitVectors(this.p.set(0, 0, 1), this.d.divideScalar(l)); this.p.set((hand.x + to.x) / 2, (hand.y + to.y) / 2, (hand.z + to.z) / 2);
+      const w = 0.012 + 0.006 * Math.sin(this.t * 40); this.s.set(w, w, l); this.put(HIS);
+    }
+    if (box.taken?.foe.alive) { const f = box.taken.foe; this.ring({ x: f.pos.x, y: f.pos.y + 0.95, z: f.pos.z }, 0.2, box.taken.left, eye); }
+    this.bits.count = this.n; this.bits.visible = this.n > 0; this.bits.instanceMatrix.needsUpdate = true; this.bits.instanceColor!.needsUpdate = true;
+  }
+}
