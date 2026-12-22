@@ -54,10 +54,13 @@ export class Air {
     for (const o of this.plan.still ?? []) if (inside(p, o)) k *= 1 - clamp((p[o.along] - o.a) / (o.b - o.a), 0, 1);
     return { bad, x: flow.x * k, z: flow.z * k, wet: !!this.plan.drips?.some((d) => inside(p, d)) };
   }
-  /** 0 to 1: how near he is to the mouth of a dead end, from outside it. What the air carries falls down there */
+  /** 0 to 1: how near this is to the mouth of a dead end. What the air carries falls down there; farther in it hangs */
   sinks(p: Vec): number {
     let k = 0;
-    for (const o of this.plan.still ?? []) k = Math.max(k, 1 - Math.hypot(p.x - clamp(p.x, o.min.x, o.max.x), p.y - clamp(p.y, o.min.y, o.max.y), p.z - clamp(p.z, o.min.z, o.max.z)) / AIR.sinks);
+    for (const o of this.plan.still ?? []) {
+      const off = Math.hypot(p.x - clamp(p.x, o.min.x, o.max.x), p.y - clamp(p.y, o.min.y, o.max.y), p.z - clamp(p.z, o.min.z, o.max.z));
+      k = Math.max(k, 1 - (off || Math.abs(p[o.along] - o.a)) / AIR.sinks);
+    }
     return ease(k * 1.6);
   }
   /** 0 to 1: how loud the air is to him who stands here. It grows all the way to where the air comes in */

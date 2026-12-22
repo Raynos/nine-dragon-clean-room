@@ -102,7 +102,8 @@ describe('the flame', () => {
   });
   it('dust falls before every wrong mouth and before no good one', () => {
     for (const [x, z] of [[-4.2, 7], [2.8, 51], [8, 55.2]]) expect(air.sinks({ x, y: TOP + 1, z }), `${x}, ${z}`).toBeGreaterThan(0.6);
-    for (const [x, z] of [[4.2, 7], [6, 7], [13, 51], [15, 51], [0, 3.6]]) expect(air.sinks({ x, y: TOP + 1, z }), `${x}, ${z}`).toBe(0);
+    // (farther in it hangs)
+    for (const [x, z] of [[-9, 7], [-25, 7], [8, 60], [8, 80], [-3, 51], [4.2, 7], [6, 7], [13, 51], [15, 51], [0, 3.6]]) expect(air.sinks({ x, y: TOP + 1, z }), `${x}, ${z}`).toBe(0);
   });
   it('and the cloth at each mouth says the same: blown out of the good one, hanging at the wrong ones', () => {
     // (the way out of a tunnel into the room before it)
