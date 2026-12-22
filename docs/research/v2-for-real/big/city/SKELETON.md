@@ -430,6 +430,8 @@ with every weight a thousandth off (`tools/feet/shake.py`). Big blocks, full sto
 | house, storm doors, fooktak   |        |       |         |        |
 | Street at 0, ridge, station,  |  1,325 |     0 |     82% | 5 of 5 |
 | terminus, both road tunnels   |        |       |         |        |
+| Gauge, great arch and its     | 10,533 |     0 |     99% | not yet|
+| hall, both high bridges       |        |       |         |        |
 
 - The hardest places are a tower wall (`lantern.4.8`) and the seat of spur bridge 72. The 16
   short sills no longer lift.
@@ -460,8 +462,8 @@ Tower". An earlier 0 for the Drum is withdrawn. It was put down to a concrete de
 had ever weighed: the test dropped the weight of every steel span. Now a run stops if a weight, a
 material or a cut in the drawing changes nothing in the test.
 
-The Gauge falls. In the older tester it was 69, with too much joint counted. Six hundred of its pieces are over 100%: joints between inside and
-outside walls that tear and hand their load on. Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
+**The Gauge stands** since it is poured in level rings; what that took is under "The Gauge".
+Many places in the other parts are over 85%, which is the goal. No pin in the skeleton
 holds like a clamp any more (the run refuses that), and the leaning load was counted in every
 last round.
 
@@ -879,12 +881,38 @@ street. No joint is left open, no load is smaller and the outline is the same.
 
 The other towers had the same fault, smaller: a wall's joints lay at 26 m steps, the inside
 walls' at others. `RINGS` in `kit.py` names the towers that are poured in level rings by now: the
-main tower and the Drum.
+main tower, the Drum and the Gauge.
 One is added when it has passed its test, and the others keep their old joints until then.
 
 Tried before and dropped, all at normal load in a storm: an open joint at the top step of
 each wall (4,387 of 4,809 fell: the narrow cap carried the whole tower above it), and
 joints set like bricks in a bond (4,217 of 4,262).
+
+### The Gauge
+
+It fell with 4,089 of 7,437 blocks, and level rings alone did not cure it. The tube of outer and
+inside walls stood by itself all along (0 of 2,043). What hangs on it brought it down:
+
+- **Brackets across a joint.** Three brackets, one above the other, carry each length of the
+  spiral street and of the outside galleries. The street climbs and the joints are level, so in
+  some bays a joint runs behind the stack. There the stack, and not the wall, carried the tower's
+  weight past the joint (142%). Each stack now hangs on one ring only, with a soft strip
+  against the other.
+- **Galleries on a seam.** Two galleries shared one bracket right on the seam between two bays,
+  and tied the bays together. Each has two brackets of its own now, inside its own bay.
+- **Walls round the bridge doors** are 0.7 m thicker, outwards, below 0. The bridges start at the
+  new face: in the first drawing the thicker wall had swallowed part of their seats (226%).
+- **The two gateways.** The inside walls beside them are up to 1.3 m thicker below the first
+  street, and 0.6 m in the ring above it. The two bays of the street over the lower gateway,
+  1.0 and 1.1, have no homes and stay open.
+- **Beams under the street** end 16 cm inside the walls. They are cut square and the walls run
+  askew to them; 5 cm in, only part of the end touched.
+- **Homes under the ledge.** A home touched the beam above it by 7 cm. Nothing fell because of it,
+  but in one gust the tester could not decide whether they touch, and gave no verdict. Homes
+  now end 13 cm below that beam.
+
+For the test each wall over a doorway is cut into four along its span: in one block it is too
+stiff for what stands on it.
 
 ### The dam
 
@@ -1086,8 +1114,9 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
 - **The supper hall has a second way out** (M12): the warm wall, x -59.2 to -56.8, from the floor
   at -242.8 up to -240.2, through the south wall at z 6.8 to 8.0. The stair behind it is the
   under city's. The trench between the hall and the station's quay (z -46.2 to -45) has a floor.
-- **Two landing places without a roof** on the Drum's covered bridges, for M4: on E -54 round
-  (179.4, 134), 5.7 m long, and on E -147 round (175, 145.4), 4.6 m long, with a low rail.
+- **Two landing places without walls or roof** on the Drum's covered bridges, for M4: on E -54
+  round (179.4, 134), 9.5 m long, and on E -147 round (175, 145.4), 9.2 m long. A low rail stands
+  at each end of the gap, none in the middle 5.7 and 4.6 m.
 - **The gate tunnels** are cut free from 8 m before the mouth: the cliff stood in the west gate.
 - **The shops in the start block** are 0.4 m smaller each way, so 0.9 m stays free beside a stair.
 - **The terminus** reaches up to -10.9 now, not -13.8, and 0.3 m further out on each side. Its
@@ -1134,6 +1163,12 @@ rooms are not drawn yet, only the floors, the arches and the stair house.
 - **Concrete blocks in the hill at both ends of the dam**, x 75 to 124 and -136 to
   -87, z -235 to -171, from -186 to 0. Dig nothing there.
 
+- **The Gauge's wall is 0.7 m thicker round its six bridge doors** below 0, on the outside, from
+  7 m below the door to the ring above its head. The bridges are 0.7 m shorter. Streets and
+  landings stay where they are. The six doors are 4.4 m wide instead of 5.2.
+- **No homes in bays 0 and 1 of the Gauge's first street**, at -171 and -170: open, with lamps.
+- **Outside galleries of the Gauge** are 0.7 m thick, 0.9 m beside a bridge door, instead of 0.5,
+  with two brackets each. Their floors stay where they are.
 - **Gateways at the foot of the Gauge**, bays 1 and 13: keep 2.6 m clear in front of
   the wall there, 7.6 m wide and 15 m high. The way through is as before.
 - **Seats under every small bridge**, at both ends: up to 2.8 m deep below the

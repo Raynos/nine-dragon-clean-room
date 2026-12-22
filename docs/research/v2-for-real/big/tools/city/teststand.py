@@ -141,7 +141,7 @@ def export(sel,name,wind=1.):
         elif k=='wall' and ar and g in TOW:                                     # a doorway: two jambs and what is left above
             hw,sp,ri=ar[:3]; op=sp+ri*.8; j=L/2-hw
             for e in (-1,1): u=e*(hw+j/2); box(dict(r,id=f"{q['id']}.jamb{e}"),'wall',(x+tx*u,bot+op/2,z+tz*u),(j,op,D),q['yaw'],cell=[20,20,20])
-            if H-op>.3: box(r,'wall',(x,bot+op+(H-op)/2,z),(L,H-op,D),q['yaw'],cell=[20,20,20])
+            if H-op>.3: box(r,'wall',(x,bot+op+(H-op)/2,z),(L,H-op,D),q['yaw'],cell=q.get('cut') or [20,20,20])
             else: box(r,'beam',(x,y+H/2-.6,z),(L,1.2,D),q['yaw'])
         elif k=='slab' and g in TOW and q.get('gap'):                           # a street inside a tower lies on its two beams. It is not cast to the walls, so it cannot help them or drag on them
             S=q['split']; o=(math.sin(a),math.cos(a)); b0=q['id'][:-6]           # a joint over the middle beam: the street lies on the edge beam and the tie, the room floor on the tie and the wall. Each is cast to its outer beam and pinned on the tie

@@ -183,7 +183,11 @@ def seat(name,p,q,top,w,on,dep=1.8,out=1.4,into=.6,dist=None):
     else: return [],[]
     L=math.dist(p,q); u=((q[0]-p[0])/L,(q[1]-p[1])/L); m=(out-into)/2; add('beam',name,(p[0]+u[0]*m,top-dep/2,p[1]+u[1]*m),(w,dep,out+into),math.degrees(math.atan2(-u[1],u[0]))+90,on=[on],col=CONC,g=name,dist=dist,fix=holds); return [name],[tw+'.*'] if tw in TOWER else holds
 DECK=.45      # metres of concrete
-LANDINGS={'drum E-54':(5,6,7),'drum E-147':(2,3)}      # where the hall of a bridge is left open, about 5 m long, to land there from the air (mission 4)
+LANDINGS={'drum E-54':(4,5,6,7,8),'drum E-147':(1,2,3,4)}      # where the hall of a bridge is left open, about 9 m long, to land there from the air (mission 4). The first and the last length have a low rail; between them, 4.6 to 5.7 m, there is none
+def tin(gap,mx,y,mz,L,h,w,yw,dd):
+    """a strip of painted tin along a bridge's roof, left out over a landing place"""
+    a=math.radians(yw)
+    for p,r in (((-L/2,gap[0]),(gap[1],L/2)) if gap else ((-L/2,L/2),)): u=(p+r)/2; dress((mx+math.cos(a)*u,y,mz-math.sin(a)*u),(r-p,h,w),yw,3,TIN,dist=dd)
 def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=(),seams=()):
     """the timber hall of a covered bridge, open at both ends so that one walks through: a latticed wall along each side and a roof across, in lengths of under 3 m with a gap between, so that the bridge can bend under them: at 4 m the walls bent with it and sheared off"""
     q=P[IX[name]]
@@ -199,12 +203,13 @@ def roofed(name,mx,mz,y,L,w,yw,dist=None,clear=(),seams=()):
                 for h_ in (.12,.55,1.05): dress((x,y+h_,z),(r-p+.3,.08,.1),yw,11,WOOD,dist=dist)
     for i,(u,l) in enumerate(LEN):
         if i in LANDINGS.get(name,()):
-            for e in (-1,1):
+            for e in (-1,1) if i in (LANDINGS[name][0],LANDINGS[name][-1]) else ():
                 x,z=at(u,e*(w/2-.1)); dress((x,y+1.,z),(l+.2,.08,.1),yw,11,WOOD,dist=dist)
                 for o in (-l/2,0.): x,z=at(u+o,e*(w/2-.1)); dress((x,y+.5,z),(.08,1.,.08),yw,11,WOOD,dist=dist)
             continue
         for e in (-1,1): x,z=at(u,e*(w/2-.125)); add('wall',f'{name}.hall.{"l" if e<0 else "r"}{i}',(x,y+1.675,z),(l,3.35,.25),yw,on=[name],mat=11,col=WOOD,g=name,dist=dist,strong='timber',fix=[name],clear=list(clear)); dress((x,y+.03,z),(l,.06,.31),yw,3,(.015,.014,.013),dist=dist)      # the dark line at its foot is the slip joint: the hall is only fixed after the deck has been poured and has settled, so the sag of the bridge does not shear its walls
         x,z=at(u,0.); add('slab',f'{name}.hall.roof{i}',(x,y+3.475,z),(l,.25,w),yw,on=[f'{name}.hall.l{i}',f'{name}.hall.r{i}'],mat=11,col=WOOD,g=name,dist=dist,strong='timber',clear=list(clear))
+    if name in LANDINGS: a_,b_=(LEN[LANDINGS[name][q]] for q in (0,-1)); return a_[0]-a_[1]/2-.1,b_[0]+b_[1]/2+.1      # where the hall is open, along the bridge
 def arcbridge(name,a,b,y,w=5.,rise=None,t=1.0,on=('rock','rock'),covered=False,dist=None,col=CONC,lit=.4,shops=False):
     """one stone or concrete arch from a to b (x,z), deck at y"""
     L=math.hypot(b[0]-a[0],b[1]-a[1]); tx,tz=(b[0]-a[0])/L,(b[1]-a[1])/L; yw=math.degrees(math.atan2(-tz,tx)); mx,mz=(a[0]+b[0])/2,(a[1]+b[1])/2; rise=rise or L*.24; dep=rise+t
@@ -287,7 +292,7 @@ def cliff_streets(name,k,j,s0,s1,lv=None,step=19.,bay=8.4,open=False,style=None,
     stack(name,b,s0,s1,lv,lambda s:front(k,s,lo+1),lambda s,y:inv(k,s,max(y,lo+.5)),bay=bay,style=style,open=open,skip=sk,lit=lit,**kw)
 # ------------------------------------------------------------------ hollow towers: a concrete drum, a radial wall between every two homes, ring streets on flared brackets
 HT={}
-RINGS={'lantern','drum'}                                       # the towers that are poured in level rings by now; one is added when it has passed its test. The others keep the joints they had
+RINGS={'lantern','drum','gauge'}                                       # the towers that are poured in level rings by now; one is added when it has passed its test. The others keep the joints they had
 def hollow_new(name,TL,rim,n,hd,lg,tw=3.,helix=0.,first=1,fill=.8,lit=.42,bare=(),low=None,windows=(2,3,8,9,14,15,20,21),baseways=(),label=None,hue=(1.,.55,.2),signs={},fin=(1.6,1.2),tie=(1.6,2.4),belts=(),portal=0.,core=0.,freeledge=False,onfloor={},joints=(),mid=False):
     x,z,Ro,d=TOWER[name]; HT[name]=dict(mid=mid,joints=joints,onfloor=onfloor,fin=fin,tie=tie,belts=belts,portal=portal,core=core,freeledge=freeledge,name=name,x=x,z=z,Ro=Ro,d=d,TL=TL,rim=rim,n=n,hd=hd,lg=lg,tw=tw,helix=helix,first=first,fill=fill,lit=lit,bare=bare,low=low,win=windows,ways=baseways,doors={},gal={},hue=hue,signs=signs); return HT[name]
 def level(T,j,i): return T['TL'][j]+(T['helix']*i/T['n'] if j else 0.)
@@ -314,14 +319,25 @@ def hollow_build(T):
         for j in range(nl): l=[(a,b) for a,b in zip(J_,J_[1:]) if Y[j]-.02<=a<Y[j+1]-.02]; SG[j,i,e]=[(a,b,f'{name}.{j}.{i}{e}'+('' if q==len(l)-1 else f'.low{q}')) for q,(a,b) in enumerate(l)]
     for i,j,e in ((i,j,e) for i in range(n) for j in range(nl) for e in ('','.fin') if not new):      # the old joints: each piece of wall from street to street in as many lengths as it needs
         Y=[level(T,q,i) for q in range(nl)]+[1e9]; y0=Y[j]; y1=min(Y[j+1],rim(i) if not e else min(rim(i),rim((i-1)%n))); y1-=.8 if e and name!='drum' and y1<Y[j+1] else 0.; k=max(1,math.ceil((y1-y0)/26)); SG[j,i,e]=[(y0+(y1-y0)*q/k,y0+(y1-y0)*(q+1)/k,f'{name}.{j}.{i}{e}'+('' if q==k-1 else f'.low{q}')) for q in range(k)]
+    def extra(i,j,h1):                                   # a spiral tower's gateways carry the whole tower: the inside walls beside them are thicker, up to the ring above the first street
+        if not T['helix'] or j or not any((i-w_)%n in (0,1) for w_ in T['ways']): return 0.
+        return 1.3 if h1<=level(T,1,i)+.1 and h1<=level(T,1,i-1 if i else 0)+1.1 else .6
+    def wider(i,y): return max(extra(e,q,b) for e in (i,(i+1)%n) for q in range(nl) for a,b,_ in SG[q,e,'.fin'] if a<=y<b) if T['helix'] and y<level(T,1,n-1) else 0.      # how much of that the bay between two of them loses at this height
     def one(y0,y1,*lines):                               # a beam that crosses a joint between two rings is cast to one of them only, to the one that holds its middle, with a soft strip against the other
         return [t for i,e in lines*new for j in range(nl) for a,b,id in SG.get((j,i%n,e),()) if a<y1+.05 and b>y0-.05 and not a<=(y0+y1)/2<b for t in (id,id+'.jamb*')]
     def beside(y0,y1,i):                                 # the walls of the two bays next door at this height: what hangs on its own bay's wall doesn't touch them. A gallery that met a neighbour's door jamb with 6 cm2 tore there (273%)
         return [t for e in (i-1,i+1) if new for j in range(nl) for a,b,id in SG.get((j,e%n,''),()) if a<y1+.05 and b>y0-.05 for t in (id,id+'.jamb*')]
+    def stack_on(y0,y1,i,e=''):                          # the ring that holds most of a stack of brackets, and the others at that height, which it doesn't touch. Beside a doorway only the wall over its head counts
+        l=[]
+        for q in range(nl):
+            for a,b,id in SG.get((q,i%n,e),()):
+                lo=max([a]+[a+op(T['doors'][k_]) for (yd,i_),k_ in dr.items() if not e and i_==i%n and abs(yd-a)<.02]+[a+op(d) for d in ways if not e and q==0 and a==TL[0] and i%n in T['ways']])
+                if a<y1+.05 and b>y0-.05: l.append((min(b,y1)-max(lo,y0),id))
+        best=max(l)[1]; return best,[t for _,id in l if id!=best for t in (id,id+'.jamb*')]
     def piece_at(y,j,i,e=''): return next((id for q in range(nl*new) for a,b,id in SG[q,i,e] if a<=y<b),None) or f'{name}.{j}.{i}{e}'      # the wall's piece at this height
     def face(y,j,i): return 1e9 if not new else rb+wt(next(((a+b)/2 for q in range(nl) for a,b,_ in SG[q,i,''] if a<=y<b),y))      # how far out the wall really stands there: each piece is as thick as the wall is at its middle
     def ties(y,i,tag,ft,on):                             # a beam from each inside wall to the next, at the inner edge and against the outer wall: they tie the tower into one, and the street lies on them
-        w_,h_=T['tie']; c,s,yw=ring(rc+.5,rc+.5+w_,y-h_,y,i,2*(rc+.5+w_/2)*math.tan(math.pi/n)-ft+.1); add('beam',f'{name}.{tag}.tie',c,s,yw,on=on,col=CONC,g=name,dist=d_,clear=one(y-h_,y,(i,'.fin'),(i+1,'.fin')))
+        w_,h_=T['tie']; c,s,yw=ring(rc+.5,rc+.5+w_,y-h_,y,i,2*(rc+.5+w_/2)*math.tan(math.pi/n)-ft+(.32 if T['helix'] else .1)); add('beam',f'{name}.{tag}.tie',c,s,yw,on=on,col=CONC,g=name,dist=d_,clear=one(y-h_,y,(i,'.fin'),(i+1,'.fin')))
         if 'belt' in tag: return
         if T['mid'] and new: rm=(rc+rb-.15)/2; c,s,yw=ring(rm-w_/2,rm+w_/2,y-h_,y,i,2*rm*math.tan(math.pi/n)-ft+.1); add('beam',f'{name}.{tag}.mid',c,s,yw,on=on,col=CONC,g=name,dist=d_,clear=one(y-h_,y,(i,'.fin'),(i+1,'.fin')))      # a deep tower gets a third beam under the room floor, where the front house ends and the back one begins: so its houses stand on the floor. Without it the floor sagged and the houses hung by their sides between the inside walls (210%)
         lw=2. if T['mid'] and new else 1.3; c,s,yw=ring(rb-lw,rb+.05,y-2.4,y,i,2*(rb-lw/2)*math.tan(math.pi/n)-ft-.5); add('beam',f'{name}.{tag}.ledge',c,s,yw,on=on[:1],col=CONC,g=name,dist=d_,clear=one(y-2.4,y,(i,''))+([f'{name}.{e}.{q}.fin*' for q in (i,(i+1)%n) for e in (int(tag.split('.')[0])-1,int(tag.split('.')[0]))] if T['freeledge'] else []))
@@ -334,26 +350,27 @@ def hollow_build(T):
             gap=door_open(T,j,i,H)                       # a street comes in over the rim here: no wall in the way, but the ring street goes on past it
             sg=SG[j,i,'']; door=T['doors'].get((j,i))
             for q,(a_,b_,id) in enumerate(() if gap else sg):
-                t=wt((a_+b_)/2); c,s,yw=ring(rb,rb+t,a_,b_,i)
-                pw_=add('wall',id,c,s,yw,on=[pw_],col=CONC,g=name,arch=door if door and q==0 else ((2.5,7.,2.6) if j==0 and i in T['ways'] and q==0 else None),dist=dd)
+                t=wt((a_+b_)/2)+(.7 if T['helix'] and any(i==di and dy<0 and dy-7<b_ and a_<dy+3 for (dy,di) in dr) else 0); c,s,yw=ring(rb,rb+t,a_,b_,i)
+                pw_=add('wall',id,c,s,yw,on=[pw_],col=CONC,g=name,arch=door if door and q==0 else ((2.5,7.,2.6) if j==0 and i in T['ways'] and q==0 else None),dist=dd,**({'cut':[round(s[0]/4+.03,3),20,20]} if T['helix'] and q==0 and (door or j==0 and i in T['ways']) else {}))
             if j==0 and i in T['ways'] and T['portal']:      # a gateway in front of a street door: the wall over the door carries the whole tower above it
                 t=wt(y0+6); c,s,yw=ring(rb+t-.05,rb+t+T['portal'],y0,y0+min(H,16.),i,2*(rb+t)*math.tan(math.pi/n)-.7); add('wall',f'{name}.{j}.{i}.gate',c,s,yw,on=[f'{name}.raft{i}'],col=CONC,g=name,arch=(2.5,7.,2.6),dist=dd,clear=[f'{name}.{j}.{(i+q)%n}{e}' for q in (-1,1) for e in ('','.*','.low*')]+[f'{name}.out*'])      # it touches the wall of its own bay only
             # the radial wall on the near edge of this bay, from rock to rim
             up=min(Y[j+1],rf)
             if up-y0>1.5 and not gap:
                 sg=SG[j,i,'.fin']      # each fin stands on the one below: the streets lie between the fins and do not pass through them. The Drum's run right up to the ring that the New Tower stands on
-                for h0,h1,id in sg: ft=thick((h0+h1)/2); c,s,yw=ring(rc,rfo,h0,h1,i,ft,True); pf=add('wall',id,c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
+                for h0,h1,id in sg: ft=thick((h0+h1)/2)+extra(i,j,h1); c,s,yw=ring(rc,rfo+(.5 if T['helix'] and j==0 else 0.),h0,h1,i,ft,True); pf=add('wall',id,c,s,yw,on=[pf],col=OLD,g=name,dist=dd)
             if j<T['first'] or rm_<y0+2: continue
-            c,s,yw=ring(rc-lg,rb+.05,y0-.8,y0,i); ft=thick(y0); fins_=[piece_at(y0-1.5,j-1,i_,'.fin') for i_ in (i,(i+1)%n)]; ties(y0-.82,i,f'{j}.{i}',ft,fins_); bw_=min(1.15,ft-.12); cl_,sl_,yl_=ring(rc-lg*.93,rc-lg*.93+1.,y0-2.1,y0-.82,i,2*(rc-lg*.93+.5)*math.tan(math.pi/n)-.04); add('beam',f'{name}.{j}.{i}.lip',cl_,sl_,yl_,on=[f"{T['onfloor'][j]}{i}" if j in T['onfloor'] else f'{name}.{j}.{i}.bracket2'],col=CONC,g=name,dist=dd,**({'fix':[f'{name}.{j}.{i}.bracket2']} if new and T['helix'] else {'fix':[f'{name}.{j}.{i}.bracket2'],'pin':[f'{name}.{j}.{(i+1)%n}.bracket2']} if new and T['mid'] and j not in T['onfloor'] else {}));      # where the street climbs, the next bracket stands a step higher and holds the edge beam's far end in its side only: so the near end is cast to its own bracket, or it rocks off (281%)
+            c,s,yw=ring(rc-lg,rb+.05,y0-.8,y0,i); ft=thick(y0)+wider(i,y0-1.5); fins_=[piece_at(y0-1.5,j-1,i_,'.fin') for i_ in (i,(i+1)%n)]; ties(y0-.82,i,f'{j}.{i}',ft,fins_); bw_=min(1.15,ft-.12); cl_,sl_,yl_=ring(rc-lg*.93,rc-lg*.93+1.,y0-2.1,y0-.82,i,2*(rc-lg*.93+.5)*math.tan(math.pi/n)-.04); add('beam',f'{name}.{j}.{i}.lip',cl_,sl_,yl_,on=[f"{T['onfloor'][j]}{i}" if j in T['onfloor'] else f'{name}.{j}.{i}.bracket2'],col=CONC,g=name,dist=dd,**({'fix':[f'{name}.{j}.{i}.bracket2']} if new and T['helix'] else {'fix':[f'{name}.{j}.{i}.bracket2'],'pin':[f'{name}.{j}.{(i+1)%n}.bracket2']} if new and T['mid'] and j not in T['onfloor'] else {}));      # where the street climbs, the next bracket stands a step higher and holds the edge beam's far end in its side only: so the near end is cast to its own bracket, or it rocks off (281%)
             sl=add('slab',f'{name}.{j}.{i}.street',c,s,yw,on=[f'{name}.{j}.{i}.tie',f'{name}.{j}.{i}.ledge',f'{name}.{j}.{i}.lip']+([f'{name}.{j}.{i}.mid'] if T['mid'] and new else []),gap=ft+.14,split=lg+.5+T['tie'][0]/2,mat=2,col=PAVE,g=name,dist=dd); a=math.radians(90-yw); rr=rc-lg/2; WALK.append((x0+math.cos(a)*rr,y0,z0+math.sin(a)*rr,(rr*math.tan(math.pi/n)),lg/2,yw,dd,sl))
-            for q,(f1,h0,h1) in enumerate(() if j in T['onfloor'] else ((.38,-6.5,-4.8),(.68,-4.95,-3.4),(.97,-3.8,-2.03))): c,s,yb=ring(rc-lg*f1,rc+.25,y0+h0,y0+h1-.09,i,min(1.15,ft-.12),True); add('beam',f'{name}.{j}.{i}.bracket{q}',c,s,yb,on=[piece_at(y0+(h0+h1)/2,j-1,i,'.fin')],col=CONC,g=name,dist=dd,clear=[f'{name}.{j-1}.{e}.homes*' for e in (i,(i-1)%n)]+one(y0+h0,y0+h1-.09,(i,'.fin')))      # it stands on the inside wall alone. The homes beside it end 3 to 9 cm short of it: they carry no street
+            so_=stack_on(y0-6.5,y0-2.1,i,'.fin') if T['helix'] else None
+            for q,(f1,h0,h1) in enumerate(() if j in T['onfloor'] else ((.38,-6.5,-4.8),(.68,-4.95,-3.4),(.97,-3.8,-2.03))): c,s,yb=ring(rc-lg*f1,rc+.25,y0+h0,y0+h1-.09,i,min(1.6 if T['helix'] else 1.15,ft-.12),True); add('beam',f'{name}.{j}.{i}.bracket{q}',c,s,yb,on=[so_[0] if so_ else piece_at(y0+(h0+h1)/2,j-1,i,'.fin')],col=CONC,g=name,dist=dd,clear=[f'{name}.{j-1}.{e}.homes*' for e in (i,(i-1)%n)]+(so_[1] if so_ else one(y0+h0,y0+h1-.09,(i,'.fin'))))      # it stands on the inside wall alone. The homes beside it end 3 to 9 cm short of it: they carry no street
             if T['helix'] and i==n-1 and j==nl-1:        # the spiral street ends here, so the last edge beam needs a bracket of its own at the far end
                 for q,(f1,h0,h1) in enumerate(((.38,-6.5,-4.8),(.68,-4.95,-3.4),(.97,-3.8,-2.03))): c,s,yb=ring(rc-lg*f1,rc+.25,y0+h0,y0+h1-.09,i+1,min(1.15,ft-.12),True); add('beam',f'{name}.{j}.{i}.end{q}',c,s,yb,on=[piece_at(y0+(h0+h1)/2,j,0,'.fin')],col=CONC,g=name,dist=dd,clear=one(y0+h0,y0+h1-.09,(0,'.fin')))
             c,s,yr=ring(rc-lg+.02,rc-lg+.12,y0,y0+1.1,i); dress(c,s,yr,3,(.10,.09,.09),t=3,p=(1.7,0),dist=dd)
-            a=math.radians(90-yw); ca,sa=math.cos(a),math.sin(a); W=2*(rc+hd/2)*math.tan(math.pi/n)-ft-.06; Wf=2*rc*math.tan(math.pi/n); at=lambda u,d,ca=ca,sa=sa:(x0+ca*(rc-lg+d)-sa*u,z0+sa*(rc-lg+d)+ca*u)
+            ft=thick(y0)+wider(i,y0+.5); a=math.radians(90-yw); ca,sa=math.cos(a),math.sin(a); W=2*(rc+hd/2)*math.tan(math.pi/n)-ft-.06; Wf=2*rc*math.tan(math.pi/n); at=lambda u,d,ca=ca,sa=sa:(x0+ca*(rc-lg+d)-sa*u,z0+sa*(rc-lg+d)+ca*u)
             if T['helix']: x_,z_=at(-Wf/2+.5,lg/2); st=T['helix']/n; dress((x_,y0-st*.5-.02,z_),(1.,st,lg),yw,2,STONE,dist=dd)
-            if door or i in T['bare']: lamp(*[at(0,lg+2)[0],y0+4.,at(0,lg+2)[1]],i=5,d=dd); lamp(*[at(0,lg-2)[0],y0+4.,at(0,lg-2)[1]],i=4,d=dd); continue
-            hx=random.Random(f'{name}{j}.{i//2}'); room=min(Y[j+1]-T['tie'][1]-.95,rm_-1.05,y0+24)-y0
+            if door or i in T['bare'] or T['helix'] and j==1 and i<=T['ways'][0]: lamp(*[at(0,lg+2)[0],y0+4.,at(0,lg+2)[1]],i=5,d=dd); lamp(*[at(0,lg-2)[0],y0+4.,at(0,lg-2)[1]],i=4,d=dd); continue
+            hx=random.Random(f'{name}{j}.{i//2}'); room=min(Y[j+1]-max(T['tie'][1],2.4)-.95,rm_-1.05,y0+24)-y0
             if room<3.5 or hx.random()>T['fill']: tree(*[at(0,lg+3)[0],y0,at(0,lg+3)[1]]) if room>3 and y0>-60 else None; lamp(at(0,lg+1)[0],y0+4,at(0,lg+1)[1],i=2.,d=dd); continue
             hh=room if random.Random(f'h{name}{j}.{i//3}').random()<.45 else min(room,hx.choice((4.2,7.2,7.2,10.2,13.2))); rm2=(rc+rb-.15)/2; wd_=lambda r:2*r*math.tan(math.pi/n)-ft-.06; hc=rn.choice(HOME)      # the bay widens outwards, so the back half of a home is wider than the front: both touch the walls that carry them
             c,s,yw=ring(rc,rm2,y0,y0+hh,i,wd_((rc+rm2)/2)); add('shell',f'{name}.{j}.{i}.homes',c,s,yw,on=[sl],clear=[sl],mat=1,col=hc,em=T['lit'],g=name,dist=dd)
@@ -365,9 +382,10 @@ def hollow_build(T):
         for (jd,sd),(g0,g1) in T['gal'].items():
             u_=(i-sd+n//2)%n-n//2
             if u_==0 or not g0<=u_<=g1: continue
-            y=Y[jd]; t=wt(y-3); r0=rb+t; w_=4.6; c,s,yw=ring(r0-.1,r0+w_,y-.5,y,i); id=add('slab',f'{name}.out{jd}.{sd}.{i}.gallery',c,s,yw,on=[f'{name}.{jd-1}.{i}'],mat=2,col=PAVE,g=name,dist=d_,clear=one(y-.5,y,(i,''))+beside(y-.5,y,i)); a=2*math.pi*(i+.5)/n; ca,sa=math.cos(a),math.sin(a); WALK.append((x0+ca*(r0+w_/2),y,z0+sa*(r0+w_/2),(r0+w_/2)*math.tan(math.pi/n),w_/2,yw,d_,id))
-            for e in ((0,1) if u_ in (g1,-1) else (0,)):
-                for q,(f1,h0,h1) in enumerate(((.42,-4.6,-3.1),(.72,-3.2,-1.8),(.97,-1.9,-.45))): c,s,yb=ring(r0-.25,r0+w_*f1,y+h0,y+h1,i+e,.95,True); add('beam',f'{name}.out{jd}.{sd}.{i}.b{q}{e or ""}',c,s,yb,on=[piece_at(y+(h0+h1)/2,jd-1,i)],col=CONC,g=name,dist=d_,clear=one(y+h0,y+h1,(i+e-1,''),(i+e,'')))
+            y=Y[jd]; t=wt(y-3); r0=rb+t; w_=4.6; gt=(.9 if abs(u_)==1 else .7) if T['helix'] else .5; c,s,yw=ring(r0-.1,r0+w_,y-gt,y,i); id=add('slab',f'{name}.out{jd}.{sd}.{i}.gallery',c,s,yw,on=[f'{name}.{jd-1}.{i}'],mat=2,col=PAVE,g=name,dist=d_,clear=one(y-gt,y,(i,''))+beside(y-gt,y,i)); a=2*math.pi*(i+.5)/n; ca,sa=math.cos(a),math.sin(a); WALK.append((x0+ca*(r0+w_/2),y,z0+sa*(r0+w_/2),(r0+w_/2)*math.tan(math.pi/n),w_/2,yw,d_,id))
+            sg_=stack_on(y-4.6,y-.65,i) if T['helix'] else None; sh_=.56*n/(2*math.pi*r0) if T['helix'] else 0.
+            for e in ((0,1) if u_ in (g1,-1) or T['helix'] else (0,)):
+                for q,(f1,h0,h1) in enumerate(((.42,-4.6,-3.1),(.72,-3.2,-1.8),(.97,-1.9,-.45))): c,s,yb=ring(r0-.25,r0+w_*f1,y+h0,y+(min(h1,-.65) if T['helix'] else h1),i+e+(sh_ if e==0 else -sh_),.95,True); add('beam',f'{name}.out{jd}.{sd}.{i}.b{q}{e or ""}',c,s,yb,on=[sg_[0] if sg_ else piece_at(y+(h0+h1)/2,jd-1,i)],col=CONC,g=name,dist=d_,clear=sg_[1]+beside(y+h0,y+h1,i) if T['helix'] else one(y+h0,y+h1,(i+e-1,''),(i+e,'')))
             Lw=2*(r0+1.6)*math.tan(math.pi/n); atx=lambda u,d,ca=ca,sa=sa,r0=r0,w_=w_:(x0+ca*(r0+w_-d)-sa*u,z0+sa*(r0+w_-d)+ca*u); rx=random.Random(f'{name}{jd}{sd}{i}'); nf=rx.choice((1,2,2,3,4)); hh=min(nf*3.+1.,rm_-y-2)
             c,s,yr=ring(r0+w_-.12,r0+w_-.02,y,y+1.1,i); dress(c,s,yr,3,(.10,.09,.09),t=3,p=(1.7,0),dist=d_)
             if hh>3 and rx.random()<.85: c,s,yw=ring(min(r0,face(y+hh-.85,jd,i))-.02,r0+.25,y+hh-1.1,y+hh-.6,i,.8); tie_=[add('beam',f'{name}.out{jd}.{sd}.{i}.huttie{e}',(c[0]-sa*e*Lw/4,c[1],c[2]+ca*e*Lw/4),s,yw,on=[piece_at(y+hh-.85,jd,i)],pin=[piece_at(y+hh-.85,jd,i)],strong='steel',col=(.12,.12,.13),mat=3,g=f'{name}.out{jd}.{sd}.{i}.huttie{e}',dist=d_,clear=one(y+hh-1.1,y+hh-.6,(i,''))+beside(y+hh-1.1,y+hh-.6,i)) for e in (-1,1)]; c,s,yw=ring(r0+.25,r0+1.9,y,y+hh,i,Lw-.2); add('shell',f'{name}.out{jd}.{sd}.{i}.hut',c,s,yw,on=[id],mat=1,col=rx.choice(SHED+HOME),em=.5,g=name,dist=d_,strong='timber',pin=tie_,clear=[f'{name}.{jd}.{i}*']+[f'{name}.out{jd}.{sd}.{(i+q)%n}.hut' for q in (-1,1)]+[f'{name}.{jd+e}.{(i+q)%n}{t_}' for e in ((-2,-1,0,1) if SG else (-1,0)) for q in (-1,1) for t_ in ('','.low*','.jamb*')]+[f'{name}.{jd-1}.{i}{t_}' for t_ in ('','.low*','.jamb*')]+[f'{name}.out{jd}.{sd}.{(i+q)%n}.gallery' for q in (-1,1)]); hut_front(ring,r0+1.9,y,hh,i,Lw-.2,d_); x_,z_=atx(0,w_-2.0); dress((x_,y+1.6,z_),(Lw*.86,3.2,.25),yw,8,WOOD,p=(Lw*.43,),dist=d_,seed=i*7+jd); street_things(atx,Lw*.8,y,w_-1.9,12,yw,d_,rx); grow(atx,Lw*.9,y+3.6,y+hh,w_-1.9,yw,d_,rx,1.1,1.5); shanty(atx,Lw*.9,y+hh,w_-1.9,1.9,yw,d_,rx,5.)      # a hut stands on its own gallery and is tied to its own wall at one height, by two short steel links under its roof, hinged at both ends: they hold it against push and pull, and let the wall behind it sink or shrink without tearing the hut: up to 13 m high and 2 m deep, it cannot stand free in the wind. Tied along its whole height it would carry the tower's own sway, and shear; with a gap to the next hut
@@ -419,13 +437,13 @@ LAND={}
 def span_keep(name,a,c,w,y,dep): keepo(name,(a[0]+c[0])/2,(a[1]+c[1])/2,math.dist(a,c)/2,w/2+.5,math.degrees(math.atan2(-(c[1]-a[1]),c[0]-a[0])),y-dep,y+5)
 def hop(T,k,y,a,cov=False,w=5.,name=None,face=None,flat=False):
     """a bridge from a hollow tower straight out to wall k at height y, leaving the tower at angle a (degrees, 0 = east, 90 = south)"""
-    n=T['n']; s_=int((a%360)/360*n); j=min(range(1,len(T['TL'])),key=lambda q:abs(level(T,q,s_)-y)); y=level(T,j,s_); a=2*math.pi*(s_+.5)/n; u=(math.cos(a),math.sin(a)); b=B[k]; r=T['Ro']+1.9*max(0,20-y)/260-.15
+    n=T['n']; s_=int((a%360)/360*n); j=min(range(1,len(T['TL'])),key=lambda q:abs(level(T,q,s_)-y)); y=level(T,j,s_); a=2*math.pi*(s_+.5)/n; u=(math.cos(a),math.sin(a)); b=B[k]; r=T['Ro']+1.9*max(0,20-y)/260-.15+(.7 if T['helix'] else 0.)
     best=min(np.arange(0,b.len,.5),key=lambda s:(lambda p:abs((p[0]-T['x'])*u[1]-(p[1]-T['z'])*u[0])+(1e6 if (p[0]-T['x'])*u[0]+(p[1]-T['z'])*u[1]<0 else 0)+.02*math.hypot(p[0]-T['x'],p[1]-T['z']))(b.at(s,face if face is not None else front(k,s,y))))
-    name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=(w/2+.1,3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
+    name=name or f"{T['name']} {k}{int(round(y))}"; e=landing(name,k,best,y,w=max(7.,w),face=face); A=(T['x']+r*u[0],T['z']+r*u[1]); T['doors'][(j,s_)]=((2.2 if T['helix'] else w/2+.1),3.4,2.); rg=random.Random(name); T['gal'][(j,s_)]=(-rg.choice((1,2,3)),rg.choice((1,2,3))); L=math.hypot(e[0]-A[0],e[1]-A[1]); on=(f"{T['name']}.{j-1}.{s_}",f'land.{name}.top'); SPANS.append((name,round(y,1),round(L,1)))
     span_keep(f'bridge {name}',A,e,w,y,9.)
     if flat and cov:      # a flat span can carry the same timber hall
         r_=truss(name,A,e,y,w,2.8,on,deep=1.8 if T['name']=='drum' else 0.); t=math.degrees(math.atan2(-(e[1]-A[1]),e[0]-A[0])); mx,mz=(A[0]+e[0])/2,(A[1]+e[1])/2; dd=P[IX[name]]['dist']
-        roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); dress((mx,y+3.9,mz),(L-3.8,.5,w+1.6),t,3,TIN,dist=dd); dress((mx,y+4.5,mz),(L-4.2,.7,w*.4),t,3,TIN,dist=dd); P[IX[name]]['street']=name; return r_
+        gap=roofed(name,mx,mz,y,L-5.,w-.8,t,dd,[f'land.{name}.*']); tin(gap,mx,y+3.9,mz,L-3.8,.5,w+1.6,t,dd); tin(gap,mx,y+4.5,mz,L-4.2,.7,w*.4,t,dd); P[IX[name]]['street']=name; return r_
     r_=arcbridge(name,A,e,y,w,on=on,covered=cov) if L<37 and not flat else truss(name,A,e,y,w,(1.4 if L<14 else 2.8) if flat else 4.2,on,**(dict(big=(1.8,.8)) if L<14 else {}))      # flat: a steel span that slides at the tower, where the tower sinks too far for an arch
     P[IX[name]]['street']=name
     if T['name']=='gauge' and 'gauge' in RINGS and P[IX[name]]['kind']=='truss': P[IX[name]]['rho']=round(1.1+24.5*.2/P[IX[name]]['size'][1],2)      # its paving is 20 cm of concrete, inside the 0.5 m that is drawn. In bare steel the storm rocked it on its bearings (218%)
