@@ -11,8 +11,10 @@ type RGB = readonly [number, number, number];
 const ss = (a: number, b: number, v: number): number => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); }, mix = (a: number, b: number, k: number): number => a + (b - a) * k;
 const ID = new Quaternion(), UP = new Vector3(0, 1, 0), VEST: RGB = [0.62, 0.6, 0.56], BELT: RGB = [0.045, 0.024, 0.014], BRASS: RGB = [0.42, 0.27, 0.09], APRON: RGB = [0.6, 0.57, 0.5];
 
-export interface Plain { cut: 'open' | 'shirt' | 'blouse' | 'singlet'; /** how far down the arm, 1 the elbow, 2 the wrist */ sleeve?: number; /** what is printed on it: small flowers, or a check */ print?: 'flowers' | 'check'; /** how far under the belt it ends, of 1.7 m */ hem?: number }
-const PRINT = { flowers: 1, check: 2 } as const;
+export interface Plain { cut: 'open' | 'shirt' | 'blouse' | 'singlet'; /** how far down the arm, 1 the elbow, 2 the wrist */ sleeve?: number; /** what is printed on it: small flowers, or a check */ print?: 'flowers' | 'check' | 'stripes'; /** how far under the belt it ends, of 1.7 m */ hem?: number; /** where the trousers end, 1 at the knee: shorts; 0.3 and a long hem: a dress over bare legs */ legs?: number }
+const PRINT = { flowers: 1, check: 2, stripes: 3 } as const;
+/** in the spare uv of every sheet's inner side: whoever is past ten metres does without it (thinned out it comes through the cloth in dark specks) */
+export const INNER = -9;
 
 /** a sheet with two sides (`within`: how much of its inside anybody sees), from ring to ring upwards: `at` gives the place, so far off its cut; the inside is dark, and its edges are closed */
 function sheet(W: Wardrobe, cols: number, rows: number, at: (u: number, v: number, out: number, p: Vector3) => void, col: (u: number, v: number) => RGB, thick = 0.004, print = 0, within: 'all' | 'hem' | 'none' = 'all'): void {
@@ -22,7 +24,7 @@ function sheet(W: Wardrobe, cols: number, rows: number, at: (u: number, v: numbe
     g.grid(cols, high, (i, j) => {
       const u = j / cols, v = i / rows, edge = i === 0 || i === rows || (within === 'all' && (j === 0 || j === cols)), k = inside ? 0.42 : 1, c = col(u, v);
       at(u, v, inside && !edge ? -thick * B.s : 0, p); sk.clear(); B.torsoSkin(p, sk);
-      return g.vert(p, sk, u * 0.96 * B.s, v * 0.66 * B.s, MAT.cloth, [c[0] * k, c[1] * k, c[2] * k, 1], 0, inside ? 0 : print);
+      return g.vert(p, sk, u * 0.96 * B.s, v * 0.66 * B.s, MAT.cloth, [c[0] * k, c[1] * k, c[2] * k, 1], inside ? INNER : 0, inside ? 0 : print);
     }, inside);
     g.smooth(m);
   }
@@ -30,7 +32,7 @@ function sheet(W: Wardrobe, cols: number, rows: number, at: (u: number, v: numbe
 
 /** all that somebody wears but their shoes */
 export function plainClothes(W: Wardrobe, seed: number, o: Plain): void {
-  const { B, gear: g } = W, M = B.rig.m, s = B.s, yb = beltY(B), shirt = W.out.coat.col, legs = W.out.trousers, top = neckLine(W), sh = M.shY + 0.03 * s, hem = yb - (o.hem ?? 0.2) * s, print = o.print ? PRINT[o.print] : 0, bare = o.cut === 'singlet', opened = o.cut === 'open', own = seed * 0.7;
+  const { B, gear: g } = W, M = B.rig.m, s = B.s, yb = beltY(B), shirt = W.out.coat.col, legs = (o.legs ?? 2) < 0.6 ? shirt : W.out.trousers, top = neckLine(W), sh = M.shY + 0.03 * s, hem = yb - (o.hem ?? 0.2) * s, print = o.print ? PRINT[o.print] : 0, bare = o.cut === 'singlet', opened = o.cut === 'open', own = seed * 0.7;
   const skin: RGB = [B.skinTone[0] * BODY_TINT, B.skinTone[1] * BODY_TINT, B.skinTone[2] * BODY_TINT];
   if (opened || bare) buildTorso(g, B, MAT.skin, [...skin]);
   else {
@@ -41,8 +43,9 @@ export function plainClothes(W: Wardrobe, seed: number, o: Plain): void {
 
   // trousers: wide from the hip, two pleats on either side in front, gathered under the belt
   // (some women's end above the ankle)
-  const end = o.cut === 'blouse' ? 1.74 : 1.92;
-  straightLegs(W, own, end); if (end < 1.8) for (const side of ['L', 'R'] as const) buildLimb(g, B, 'leg', side, end - 0.12, 1.96);
+  const end = o.legs ?? (o.cut === 'blouse' ? 1.74 : 1.92);
+  straightLegs(W, own, end, legs); if (end < 1.8) for (const side of ['L', 'R'] as const) buildLimb(g, B, 'leg', side, end - 0.12, 1.96);
+  // (under a dress all of it has the dress's colour: nothing dark comes through)
   const seat: Ring[] = [];
   for (let i = 0; i <= 8; i++) { const y = mix(B.crotchY - 0.02 * s, yb + 0.012 * s, i / 8), t = B.torso(Math.max(y, B.crotchY)), off = mix(0.018, 0.013, i / 8) * s; seat.push({ c: new Vector3(0, y, t.cz), q: ID, rx: t.w + off, rz: t.f + off, rzb: t.b + off, n: t.n, v: y, s: i / 8 }); }
   let m = g.mark();
@@ -132,11 +135,11 @@ export function shirtRing(W: Wardrobe, hem: number, y: number): Ring {
 }
 
 /** a straight leg with a crease ironed in, creased at the crotch and behind the knee, that breaks once over the shoe; `end`: 2 is the ankle */
-function straightLegs(W: Wardrobe, own: number, end: number): void {
-  const { B, gear: g } = W, s = B.s, c = W.out.trousers;
+function straightLegs(W: Wardrobe, own: number, end: number, cloth: RGB): void {
+  const { B, gear: g } = W, s = B.s, c = cloth;
   for (const side of ['L', 'R'] as const) {
     const m = g.mark(), rings: Ring[] = [], n = 20, odd = own + (side === 'L' ? 0 : 2.4);
-    for (let i = 0; i <= n; i++) { const t = mix(0.06, end, i / n), limb = B.limbRing('leg', side, t, 0.014 * s), wide = mix(0.082, 0.076, ss(0.9, 1.9, t)) * s; rings.push({ ...limb, rx: Math.max(limb.rx, wide), rz: Math.max(limb.rz, wide * 1.06), s: t }); }
+    for (let i = 0; i <= n; i++) { const t = mix(0.06, end, i / n), limb = B.limbRing('leg', side, t, 0.014 * s), wide = mix(0.082, 0.076, ss(0.9, 1.9, t)) * (end < 1.2 ? 1.06 : 1) * s; rings.push({ ...limb, rx: Math.max(limb.rx, wide), rz: Math.max(limb.rz, wide * 1.06), s: t }); }
     rings.push({ ...rings[n], rx: rings[n].rx * 0.9, rz: rings[n].rz * 0.9, s: end });
     g.tube(rings, 18, {
       mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', side, r.s!, o),

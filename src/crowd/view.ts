@@ -34,13 +34,15 @@ const HALF = 9, THIRD = 17;
 /** how many are cut finer at most: the budget's six */
 const FINEST = 6;
 const SOLES = ['footL', 'footR'] as const;
+/** what only fingers can hold: a figure far off, whose arms hang, goes without */
+const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
 /** whether bodies past ten metres have the light shader (lite.ts). Set it before anybody is made */
 export const LITE = { on: false };
 export interface ViewOptions {
-  /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
+  /** a finished head (src/faces) for whoever is cut under that name */ heads?: Readonly<Record<string, string>>; /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
   /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
   shade?: FloorShade; things?: Things; /** hard shadows, where a sun shines */ sun?: SunShade;
@@ -65,7 +67,7 @@ export class CrowdView {
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
   private frame = 0; private skin: THREE.Material | null = null; private light: THREE.Material | null = null; private press: THREE.Material | null = null;
 
-  private readonly bodies: number; private readonly most: number;
+  private readonly bodies: number; private readonly most: number; private readonly palm = new THREE.Vector3();
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly o: ViewOptions = {}) {
     this.bodies = o.bodies ?? o.roster?.length ?? ROSTER.length; this.most = o.most ?? 90;
     this.bones = new Bones(64, Math.max(1, this.bodies));
@@ -87,7 +89,7 @@ export class CrowdView {
   /** cuts everybody. The figures come from the first of each look, so there is somebody to see before all bodies are there */
   async make(workers = 2): Promise<void> {
     // (with no bodies wanted, the first of each look is cut all the same: the figures are made from them)
-    const n = Math.max(this.bodies, 7), all = this.o.roster ?? Array.from({ length: n }, (_, i) => wanted(i)), night = !!this.o.night;
+    const n = Math.max(this.bodies, 7), all = this.o.roster ?? Array.from({ length: n }, (_, i) => wanted(i)), night = !!this.o.night, heads: Promise<void>[] = [];
     await cast(all.slice(0, n), (c, i) => {
       const from = performance.now(), o = all[i];
       this.cut += c.ms;
@@ -99,9 +101,11 @@ export class CrowdView {
         const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, hour)), LITE.on ? (this.light ??= skinOf(this.bones, face, hour, true)) : undefined);
         if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));
         this.pool.push(b); this.group.add(b.group);
+        const head = this.o.heads?.[o.key]; if (head) heads.push(import('./true-head').then(async ({ TrueHead }) => { b.head = await TrueHead.on(b, head); }));
       }
       this.slowest = Math.max(this.slowest, performance.now() - from);
     }, workers);
+    await Promise.all(heads);
   }
   fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); if (this.o.night) skyLight(this.shapes.mesh.material as THREE.Material); this.group.add(this.shapes.mesh); }
 
@@ -135,14 +139,14 @@ export class CrowdView {
     let bodies = 0, fine = 0, figures = 0;
     for (const x of all) {
       const { a } = x, s = this.place(x, dt), b = got.get(x.key), kit = this.figures.get(x.look), pace = Math.hypot(a.vel.x, a.vel.z);
-      const clip = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), tall = 0.97 + 0.06 * hash2(x.seed, 5), run = pace > 0.25;
+      const does = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), clip = !a.holds?.includes('umbrella') ? does : does === 'walk' ? 'shade' : does === 'idle' || does === 'nod' ? 'shaded' : does, tall = 0.97 + 0.06 * hash2(x.seed, 5), run = pace > 0.25;
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
         const close = x.seen && x.near < FINE && fine < FINEST;
         b.group.visible = x.inSight;
         this.move(b, s, a, dt, x.near, x.inSight, ground);
-        b.close(close); b.shaded(a.holds?.includes('umbrella') ?? false);
+        b.close(close, x.near); b.shaded(a.holds?.includes('umbrella') ?? false);
         if (x.inSight) { bodies++; if (close) fine++; }
         if (shade && x.inSight && x.far < 22 && a.job !== 'sit') {
           const { wp, rig } = b.doll, c = Math.cos(s.facing), n = Math.sin(s.facing);
@@ -153,7 +157,7 @@ export class CrowdView {
       if (!x.inSight || !kit) continue;
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, kit.tall, a.own ?? WORN);
+      if (things) for (const t of a.holds ?? []) if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || t !== 'bag' ? undefined : kit.hand(clip, s.round + hash2(x.seed, 8), tall, this.palm));
     }
     for (const f of this.figures.values()) f.end();
     shade?.end(); things?.end(); this.o.sun?.draw();

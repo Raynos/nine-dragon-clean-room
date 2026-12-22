@@ -40,7 +40,7 @@ for (const [name, street, line, ends] of [['the dark street', night, 1.7, [-60, 
       s.step(0.1, i * 0.1, null);
       for (let a = 0; a < s.people.length; a++) for (let b = a + 1; b < s.people.length; b++) {
         const p = s.people[a], q = s.people[b]; if (p.idle && q.idle) continue;
-        const d = Math.hypot(p.pos.x - q.pos.x, p.pos.z - q.pos.z), of = (n: Live): number => (n as { beside?: number }).beside ? 1 : 0, least = of(p) || of(q) ? 0.4 : 0.6;
+        const d = Math.hypot(p.pos.x - q.pos.x, p.pos.z - q.pos.z), of = (n: Live): number => (n as { beside?: number }).beside ? 1 : 0, hand = (n: Live): boolean => !!(n as { always?: boolean }).always, least = hand(p) || hand(q) ? 0.3 : of(p) || of(q) ? 0.4 : 0.6;
         if (d < least) { const k = `${p.who.id} ${q.who.id} at ${p.pos.x.toFixed(1)}, ${p.pos.z.toFixed(1)}`.replace(/(\.\d)\d+/g, '$1'), pair = k.split(' at ')[0]; near.set(pair, Math.min(near.get(pair) ?? 9, d)); }
       }
     }

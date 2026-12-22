@@ -6,7 +6,7 @@ import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole'] as const;
 export type Thing = (typeof THINGS)[number];
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
@@ -55,6 +55,15 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   // a trestle with baskets of fruit and greens, in front of whoever bends over it: from the ground between their feet
   stand: () => [{ g: new THREE.BoxGeometry(1.05, 0.04, 0.5).translate(0, 0.82, 0.6), c: hex(0x7a5836) }, ...[[-0.46, 0.4], [0.46, 0.4], [-0.46, 0.8], [0.46, 0.8]].map(([x, z]) => ({ g: new THREE.BoxGeometry(0.05, 0.8, 0.05).translate(x, 0.4, z), c: WOOD })), { g: new THREE.BoxGeometry(0.95, 0.1, 0.03).translate(0, 0.74, 0.38), c: WOOD },
     ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...Array.from({ length: 6 }, (_, i) => ({ g: new THREE.IcosahedronGeometry(k === 1 ? 0.055 : 0.048, 1).translate(x + Math.cos(i * 1.05) * (i ? 0.085 : 0), 0.95 + (i ? 0 : 0.035), 0.62 + Math.sin(i * 1.05) * (i ? 0.085 : 0)), c: hex([[0xd8742a, 0xe0862e], [0x6f9a3c, 0x86ac4a], [0xb8362a, 0xc84a30]][k][i % 2]), rough: 0.5 }))])],
+  // a carrying pole over one shoulder, a little bent by what hangs from its two ends: greens in front, oranges behind
+  pole: () => [
+    ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(0.017, 0, -0.012 * (i / 3) ** 2 * 3, i * 0.26, 0, -0.012 * ((i + 1) / 3) ** 2 * 3, (i + 1) * 0.26, 6), c: POLE })),
+    ...[-0.74, 0.74].flatMap((z): Bit[] => [
+      ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(0.004, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 3), c: hex(0x5c4a30) }; }),
+      { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
+      ...Array.from({ length: 8 }, (_, i): Bit => { const a = i * 0.9, r = i ? 0.115 : 0; return { g: new THREE.IcosahedronGeometry(z > 0 ? 0.08 : 0.065, 1).scale(1, 0.85, 1).translate(Math.cos(a) * r, -0.68 + (i ? 0 : 0.045), z + Math.sin(a) * r), c: hex(z > 0 ? [0x6f9a3c, 0x86ac4a, 0xa8c266][i % 3] : [0xd8742a, 0xe0862e][i % 2]), rough: 0.6 }; }),
+    ]),
+  ],
   // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones, dark, and few: at 8 m two thin pale ones side by side are a haze)
   cage: () => [
     ...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return { g: rod(0.0072, Math.sin(a) * 0.17, -0.5, Math.cos(a) * 0.17, Math.sin(a) * 0.17, -0.22, Math.cos(a) * 0.17, 3), c: BAR }; }),
@@ -121,8 +130,8 @@ export class Things {
     d[o + 12] = own[0]; d[o + 13] = own[1]; d[o + 14] = own[2];
   }
   /** in the hands of somebody whose pose is known (their feet at x, y, z), or of somebody far off, where the hands are as good as guessed */
-  held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB): void {
-    place(t, doll, tall, _p, _q);
+  held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB, /** of somebody far off: where the left hand is */ hand?: THREE.Vector3): void {
+    place(t, doll, tall, _p, _q); if (hand && t === 'bag') _p.copy(hand);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
     this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1);
@@ -136,8 +145,8 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
   const k = tall / 1.7, w = (bone: string, x: number, y: number, z: number): THREE.Vector3 => (d ? _a.copy(d.wp[d.rig.id[bone]]) : _a.set(x * k, y * k, z * k)), along = (side: 'L' | 'R'): THREE.Vector3 => { const id = d!.rig.id; return _a.copy(d!.wp[id['hand' + side]]).sub(d!.wp[id['fore' + side]]).normalize(); };
   q.identity();
   switch (t) {
-    // (leaning back over the head)
-    case 'umbrella': p.copy(w('handR', -0.23, 1.12, 0.2)); p.y -= 0.06; q.setFromEuler(_e.set(-0.14, 0, -0.2)); return;
+    // (through the palm, and leaning back over the head)
+    case 'umbrella': p.copy(w('handR', -0.23, 1.12, 0.2)); if (d) p.addScaledVector(along('R'), 0.085); else p.z += 0.085 * k; p.y -= 0.03; q.setFromEuler(_e.set(-0.14, 0, -0.2)); return;
     case 'bowl': p.copy(w('handL', 0.09, 1.2, 0.3)); p.x -= 0.02; p.y += 0.03; p.z += 0.07; return;
     case 'sticks': {
       // from the fingers to the bowl, or to the mouth, whichever the hand is nearer to
@@ -148,6 +157,7 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
       q.setFromUnitVectors(Z, _a); return;
     }
     case 'pan': case 'ladle': { const s = t === 'pan' ? 'L' : 'R'; p.copy(w('hand' + s, s === 'L' ? 0.15 : -0.12, 1.02, 0.42)); if (d) { const f = along(s); p.addScaledVector(f, 0.07); if (t === 'ladle') q.setFromUnitVectors(Z, f); } return; }
+    case 'pole': p.copy(w('armR', -0.19, 1.36, 0)); p.x += 0.025; p.y += 0.075; q.setFromEuler(_e.set(-0.04, 0.05, 0)); return;
     case 'cage': p.copy(w('handL', 0.36, 0.8, 0.1)); p.y -= 0.07; p.x += 0.05; return;
     case 'bag': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.06; return;
     case 'phone': p.copy(w('handR', -0.06, 1.16, 0.3)); p.y += 0.07; p.z += 0.03; q.setFromEuler(_e.set(0.45, 0, 0)); return;

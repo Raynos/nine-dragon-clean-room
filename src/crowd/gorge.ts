@@ -93,7 +93,7 @@ export class Standing implements Live {
 export class Walking implements Live {
   readonly who: Live['who']; readonly pos: Vec = { x: 0, y: 0, z: 0 }; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing = 0; doing: Live['doing'] = 'walk'; look: Vec | null = { x: 0, y: 0, z: 0 }; far = 0; readonly idle = false; act: Live['act'] = null; job: Job | null = null;
   pose: Pose | null = null; holds: readonly Thing[] = []; own: RGB; body?: string; wears?: Live['wears'];
-  /** beside somebody, so far to the outside of the round they both go (m) */ beside = 0;
+  /** beside somebody, so far to the outside of the round they both go (m) */ beside = 0; /** ... all the way round, and not only where there is room: hand in hand, or in talk */ always = false;
   private s: number; private readonly sway: number; private readonly beat: number;
   constructor(rng: Rng, seed: number, private readonly lane: Lane, at: number) {
     this.who = { id: `gorge/walker-${seed}`, role: 'stroller', voice: VOICES[Math.floor(rng.next() * VOICES.length)], seed, pace: lane.pace, stops: [], walks: [] };
@@ -121,8 +121,8 @@ export class Walking implements Live {
     if (s < side) { pos.x = lane.x + r; pos.z = near - s; vel.x = 0; vel.z = -pace; } else if (s < side + bow) { const a = (s - side) / r; pos.x = lane.x + Math.cos(a) * r; pos.z = far - Math.sin(a) * r; vel.x = -Math.sin(a) * pace; vel.z = -Math.cos(a) * pace; }
     else if (s < 2 * side + bow) { pos.x = lane.x - r; pos.z = far + s - side - bow; vel.x = 0; vel.z = pace; } else { const a = (s - 2 * side - bow) / r; pos.x = lane.x - Math.cos(a) * r; pos.z = near + Math.sin(a) * r; vel.x = Math.sin(a) * pace; vel.z = Math.cos(a) * pace; }
     if (lane.slim) {
-      const [a, b, by] = lane.slim, k = Math.min(1, Math.max(0, (a - pos.z) / (a - b))), e = k * k * (3 - 2 * k), ahead = -vel.z / pace, aside = this.beside * Math.max(e, (1 + ahead) / 2), off = pos.x - lane.x + ahead * aside, w = 1 + (by - 1) * e;
-      vel.x = vel.x * w + (off * (by - 1) * 6 * k * (1 - k) * vel.z) / (b - a); pos.x = lane.x + off * w; pos.z += (vel.x / pace) * aside;
+      const [a, b, by] = lane.slim, k = Math.min(1, Math.max(0, (a - pos.z) / (a - b))), e = k * k * (3 - 2 * k), ahead = -vel.z / pace, aside = this.beside * (this.always ? 1 : Math.max(e, (1 + ahead) / 2)), off = pos.x - lane.x + ahead * aside, w = 1 + (by - 1) * e;
+      vel.x = vel.x * w + (off * (by - 1) * 6 * k * (1 - k) * vel.z) / (b - a); pos.x = lane.x + off * w + (this.always ? ahead * aside * (1 - w) : 0); pos.z += (vel.x / pace) * aside;
     } else if (this.beside) { pos.x -= (vel.z / pace) * this.beside; pos.z += (vel.x / pace) * this.beside; }
     this.facing = Math.atan2(vel.x, vel.z); this.eyes(w, vel.z / pace);
   }

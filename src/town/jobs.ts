@@ -57,6 +57,10 @@ export const ROUNDS = 2, GEAR = 4.2;
 export const SEAT = 0.46;
 export const modeOf = (job: string | null | undefined): 'sit' | 'cower' | 'move' => (job === 'sit' ? 'sit' : job === 'duck' ? 'cower' : 'move');
 
+/** the right hand of whoever holds an umbrella, in their own space, for somebody 1.7 m tall: x is their left, z ahead */
+export const HOLDS_UP: readonly [number, number, number] = [-0.23, 1.12, 0.2];
+export function holdUp(d: Doll): void { const k = (d.rig.m.H + d.rig.m.sole) / 1.7; d.reach('armR', 'foreR', 'handR', new Vector3(HOLDS_UP[0] * k, HOLDS_UP[1] * k, HOLDS_UP[2] * k), new Vector3(-0.35, -1, -0.25)); }
+
 /** bends a solved doll to its work, `t` seconds into it */
 export function work(d: Doll, job: Job, t: number): void {
   const w = (t / LOOP) * Math.PI * 2, s = Math.sin;

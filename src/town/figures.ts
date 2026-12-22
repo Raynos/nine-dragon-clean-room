@@ -40,6 +40,19 @@ export class Figures {
     this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.name = 'figures'; this.mesh.castShadow = casts;
   }
   get tall(): number { return this.f.tall; }
+  /** the middle of the left hand at rest, and its bone: the farthest any point reaches to that side */
+  private rest: readonly [number, number, number, number] | null = null;
+  /** where the left hand is, in their own space (m), at that moment of a clip: for what hangs from it */
+  hand(clip: Clip, phase: number, scale: number, to: THREE.Vector3): THREE.Vector3 {
+    const { position: p, aBone } = this.f.parts, { pic, wide } = this.f;
+    if (!this.rest) {
+      let end = 0; for (let v = 0; v < p.length; v += 3) if (p[v] > p[end]) end = v;
+      const mid = [0, 0, 0]; let n = 0; for (let v = 0; v < p.length; v += 3) if (p[v] > p[end] - 0.09) { n++; for (let k = 0; k < 3; k++) mid[k] += p[v + k]; }
+      this.rest = [mid[0] / n, mid[1] / n, mid[2] / n, aBone[end]];
+    }
+    const [x, y, z, bone] = this.rest, row = START[clip] + Math.floor((phase - Math.floor(phase)) * CLIPS[clip].n), at = (k: number): number => { const o = (row * wide + bone * 3 + k) * 4; return (pic[o] * x + pic[o + 1] * y + pic[o + 2] * z + pic[o + 3]) * scale; };
+    return to.set(at(0), at(1), at(2));
+  }
 
   begin(): void { this.n = 0; }
   /** `phase`: rounds of the clip since it began. `shadow`: only that is drawn of them */

@@ -70,9 +70,9 @@ export function sunPrint(material: THREE.Material) {
   const m = material as THREE.MeshPhysicalNodeMaterial, fallback = threads(null);
   const u: any = uniform(fallback).onObjectUpdate(({ object }) => object?.userData.mine?.threads ?? fallback);
   const cloth: any = smoothstep(1.5, 1.1, attribute('mat', 'float')), weave: any = dot(texture(swatches(), uv().mul(3.1)) as any, u).clamp(0, 1), base: any = m.colorNode;
-  // (what was cut with a print of its own, crowd/near.ts, says so in its second uv: 1 small flowers, 2 a check. The rest only keeps its weave)
-  const cut: any = attribute('uv1', 'vec2').y, small: any = texture(swatches(), uv().mul(7.3)), flowers = smoothstep(0.6, 0.9, cut).mul(smoothstep(1.4, 1.1, cut)), check = smoothstep(1.6, 1.9, cut);
-  const print = mix(vec3(1), vec3(0.5, 0.27, 0.36), small.x.mul(1.5).clamp(0, 1).mul(flowers)).mul(mix(vec3(1), vec3(0.4, 0.5, 0.62), small.y.mul(check)));
+  // (what was cut with a print of its own, crowd/near.ts, says so in its second uv: 1 flowers, 2 a check, 3 stripes. The rest only keeps its weave)
+  const cut: any = attribute('uv1', 'vec2').y, small: any = texture(swatches(), uv().mul(6.4)), pale: any = texture(swatches(), uv().mul(8.3).add(0.37)), flowers = smoothstep(0.6, 0.9, cut).mul(smoothstep(1.4, 1.1, cut)), check = smoothstep(1.6, 1.9, cut).mul(smoothstep(2.4, 2.1, cut)), stripes = smoothstep(2.6, 2.9, cut);
+  const print = mix(vec3(1), vec3(0.5, 0.27, 0.36), small.x.mul(1.9).clamp(0, 1).mul(flowers)).mul(mix(vec3(1), vec3(1.3, 1.45, 1.35), pale.x.mul(1.9).clamp(0, 1).mul(flowers))).mul(mix(vec3(1), vec3(0.3, 0.4, 0.56), small.y.mul(1.3).clamp(0, 1).mul(check))).mul(mix(vec3(1), vec3(0.36, 0.47, 0.6), smoothstep(0.1, 0.5, uv().x.mul(150).sin()).mul(stripes)));
   m.colorNode = mix(base, base.mul(mix(vec3(1), vec3(0.42, 0.5, 0.6), weave.mul(0.45))).mul(print), cloth);
 }
 export function tailorLight(material: THREE.Material) {

@@ -21,14 +21,14 @@ import { tailor, type Order } from '../town/tailor';
 import { farFigure } from './figure';
 import { herOwn, openCoat } from './her';
 import { drawIn, looseTrousers, overSeam } from './loose';
-import { plainClothes, tiedApron, type Plain } from './near';
+import { INNER, plainClothes, tiedApron, type Plain } from './near';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
 export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
-/** how many triangles each may have: close by, past ten metres, and as a figure far off */
-export const MOST = { hers: 26_000, near: 12_000, far: 6_000 } as const;
-/** one mesh. `idx` close by, `far` past ten metres. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
-export interface Cut { pos: Float32Array; nrm: Float32Array; uv: Float32Array; uv1: Float32Array; col: Float32Array; mat: Float32Array; bones: Uint16Array; weights: Float32Array; idx: Uint32Array; far: Uint32Array; dye: Float32Array }
+/** how many triangles each may have: close by, past ten metres, and small in the picture (not in use until it is measured: body.ts, THIN) */
+export const MOST = { hers: 26_000, near: 12_000, far: 6_000, small: 2_800 } as const;
+/** one mesh. `idx` close by, `far` past ten metres, `small` under some 300 pixels. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
+export interface Cut { pos: Float32Array; nrm: Float32Array; uv: Float32Array; uv1: Float32Array; col: Float32Array; mat: Float32Array; bones: Uint16Array; weights: Float32Array; idx: Uint32Array; far: Uint32Array; small: Uint32Array; dye: Float32Array; /** the first vertex of the head with its hair, and the first one after it */ head: readonly [number, number] }
 export interface Cast { key: string; body: Cut; face: ImageBitmap | null; figure: Figure | null; /** how closed its lids are at rest (hero/head.ts) */ lidClose: number; /** ms the worker took */ ms: number }
 
 /** the bodies of a full street, 24 on a laptop: about as many of each look as walk there */
@@ -62,7 +62,7 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
   }
   const s = hung(W, o.pleats ?? 1, !!o.hers), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
-  const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), dye: new Float32Array(0) };
+  const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), small: new Uint32Array(0), dye: new Float32Array(0), head: [n[0], n[0] + n[1]] };
   let v = 0, i = 0;
   const put = (p: { pos: ArrayLike<number>; nrm: ArrayLike<number>; uv: ArrayLike<number>; uv1?: ArrayLike<number>; col: ArrayLike<number>; mat: ArrayLike<number>; si: ArrayLike<number>; sw: ArrayLike<number>; idx: ArrayLike<number> }): void => {
     out.pos.set(p.pos, v * 3); out.nrm.set(p.nrm, v * 3); out.uv.set(p.uv, v * 2); if (p.uv1) out.uv1.set(p.uv1, v * 2);
@@ -166,7 +166,7 @@ export async function make(o: Wanted): Promise<Cast> {
   const from = performance.now(), m = tailor(o), p = resolveParams(o.params, o.seed), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
-  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); body.far = thin(all, body.pos, how, MOST.far);
+  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); body.far = thin(all.filter((_, i) => body.uv1[all[i - (i % 3)] * 2] !== INNER), body.pos, how, MOST.far); body.small = thin(body.far, body.pos, how, MOST.small);
   if (figure) {
     // (how it moves stays the tailor's; its shape is cut for far off)
     Object.assign(figure, farFigure(rig, o));

@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
 import { heroMaterial } from '../hero/materials';
+import { MAT } from '../hero/geo';
 import { resolveParams } from '../hero/params';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
 import type { GroundProbe, HeroState } from '../hero/state';
@@ -14,6 +15,7 @@ import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
 import { bend, carry, gait, stance, type Bend, type Pose } from './poses';
 import type { LookId } from '../town/looks';
 import { sunPrint, tailorLight, threads } from '../town/stitching';
+import type { TrueHead } from './true-head';
 import type { Cast, Cut, Wanted } from './cut';
 import { liteMaterial } from './lite';
 import { skyLight } from './sky';
@@ -21,6 +23,9 @@ import { placed } from '../look/before';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** s from one job to the next */
+/** From here on somebody is small in the picture and has the smallest mesh (m, as a common lens would see them; 6.4 is some 300 pixels).
+ * Off until it is measured whether triangles are what a body costs. Set it before the first frame */
+export const THIN = { from: Infinity };
 const TURN = 0.45;
 
 /** the bones of everybody who has a body: three texels a bone, a row a person; and below them all once more, as they were a frame ago (before.ts) */
@@ -97,9 +102,9 @@ export class Body {
   pose: Pose | Bend | null = null;
   /** how they hold themselves, whatever they do: only the night's people have it. 0 to 1, theirs alone */
   private readonly own: boolean; private readonly habit: number;
-  private readonly near: THREE.Mesh; private readonly far: THREE.Mesh;
+  private readonly near: THREE.Mesh; private readonly far: THREE.Mesh; private readonly small: THREE.Mesh;
   readonly doll: Doll;
-  private readonly rig: Rig; private readonly anim: Animator; private readonly inverse: THREE.Quaternion[];
+  readonly rig: Rig; readonly anim: Animator; /** a finished head in place of their own */ head: TrueHead | null = null; private readonly skull: readonly [number, number]; private readonly inverse: THREE.Quaternion[];
   private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
   private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
 
@@ -108,7 +113,7 @@ export class Body {
     this.look = o.look; this.key = o.key; this.own = o.arms !== undefined; this.habit = (row * 0.618 + 0.13) % 1; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
     this.anim.armOut = armRoom(o.outfit) * (o.arms ?? 1); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
-    this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
+    this.skull = b.head; this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
     const parts = { position: f(b.pos, 3), normal: f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: f(b.bones, 4), aWeights: f(b.weights, 4) };
     const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, under: new THREE.Vector2() };
@@ -118,12 +123,26 @@ export class Body {
       m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
       return m;
     };
-    this.near = mesh(b.idx, 'resident', material); this.far = mesh(b.far, 'resident far', light);
+    this.near = mesh(b.idx, 'resident', material); this.far = mesh(b.far, 'resident far', light); this.small = mesh(b.small, 'resident small', light);
     this.group.visible = false;
   }
   /** under a sunshade, or not */ readonly shaded: (umbrella: boolean) => void;
+  /** without their own head, hair, and all that hangs on it: somebody's finished one takes its place */
+  bare(): void {
+    const [from, end] = this.skull, { aBones, aWeights } = this.near.geometry.attributes, own = (v: number): boolean => { if (v >= from && v < end) return true; for (let k = 0; k < 4; k++) if (aBones.getComponent(v, k) === this.rig.id.head && aWeights.getComponent(v, k) > 0.5) return true; return false; };
+    for (const m of [this.near, this.far, this.small]) { const all = m.geometry.index!.array; m.geometry.setIndex(new THREE.BufferAttribute(Uint32Array.from(all).filter((_, i, a) => !own(a[i - (i % 3)])), 1)); }
+  }
+  /** the colour of their skin (linear), as it is on their hands */
+  get tone(): readonly [number, number, number] { const { mat } = this.near.geometry.attributes, c = this.colour.array; let v = 0; while (mat.getX(v) !== MAT.skin) v++; return [c[v * 4], c[v * 4 + 1], c[v * 4 + 2]]; }
+  /** all of their skin so much more of each colour */
+  tint(by: readonly number[]): void { const { mat } = this.near.geometry.attributes, c = this.colour.array as Float32Array; for (let v = 0; v < mat.count; v++) if (mat.getX(v) === MAT.skin) for (let k = 0; k < 3; k++) c[v * 4 + k] *= by[k]; this.colour.needsUpdate = true; }
+  /** how a bone is turned and moved away from its rest, in their own space */
+  turned(bone: 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
+    const { doll, rig } = this, i = rig.id[bone]; _q.copy(doll.wq[i]).multiply(this.inverse[i]);
+    return to.makeRotationFromQuaternion(_q).setPosition(_v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]));
+  }
   /** the triangles they are drawn with now */
-  get triangles(): number { return (this.near.visible ? this.near : this.far).geometry.index!.count / 3; }
+  get triangles(): number { return (this.near.visible ? this.near : this.small.visible ? this.small : this.far).geometry.index!.count / 3; }
 
   /** what they wear, in somebody's colours */
   dye(d: Dye): void {
@@ -136,8 +155,8 @@ export class Body {
   }
   /** handed to somebody else: they are already at whatever that person does */
   give(who: string, job: Job | null, dye: Dye): void { this.who = who; this.job = this.now = job; this.full = 1; this.fresh = true; this.due = 0; this.dye(dye); }
-  /** who is close is cut finer */
-  close(yes: boolean): void { this.near.visible = yes; this.far.visible = !yes; }
+  /** who is close is cut finer, who is small in the picture coarser. `near`: metres, as a common lens would see them */
+  close(yes: boolean, near = 0): void { const small = !yes && near > (this.small.visible ? THIN.from * 0.9 : THIN.from); this.near.visible = yes; this.small.visible = small; this.far.visible = !yes && !small; }
   put(x: number, y: number, z: number, facing: number): void { this.group.position.set(x, y, z); this.group.rotation.y = facing; }
 
   /** a step of their pose, and its bones into the picture */
@@ -170,6 +189,7 @@ export class Body {
       bones.set(row, i, _q, _v.x, _v.y, _v.z);
     }
     if (anew) bones.anew(row);
+    this.head?.follow(dt);
   }
 }
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
