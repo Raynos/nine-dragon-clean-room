@@ -37,7 +37,8 @@ export class ZhenBody {
     const { her } = this, { f } = her, a = f.act, now = f.fight.time, met = now - her.met.at, coming = a && !a.tell.struck ? null : her.coming, side = (s: number): ZhenClip => (s > 0.3 ? 'zhen turns left' : s < -0.3 ? 'zhen turns right' : 'zhen turns');
     if (her.phase === 'touch' && this.phaseT > 0.12) return { name: `zhen touch ${Math.min(3, her.shown)}` as ZhenClip, u: phaseOf(this.phaseT - 0.12, 0.16, TOUCH - 0.5, TOUCH) };
     if (coming) return { name: side(coming.side), u: Math.min(1, 1 - coming.left / 0.12) };
-    if (met < MEET[0] + MEET[1]) return { name: side(her.met.side), u: phaseOf(met + 0.01, 0.01, MEET[0], MEET[0] + MEET[1]) };
+    // (her own blow is seen from its first moment, whatever she has just turned)
+    if (met < MEET[0] + MEET[1] && !(a && !a.tell.struck)) return { name: side(her.met.side), u: phaseOf(met + 0.01, 0.01, MEET[0], MEET[0] + MEET[1]) };
     if (her.phase === 'rolls') return { name: 'zhen rolls', u: phaseOf(this.phaseT, 0.5, 0.7, ROLL) };
     if (a) { const { wind } = a.tell.attack, left = a.tell.strikeAt - now; return { name: `zhen ${a.a.id}` as ZhenClip, u: a.tell.struck ? phaseOf(wind + Math.max(0, a.t), wind, 0.09, wind + 0.09 + a.a.recover) : Math.max(0, 1 - left / (a.tell.strikeAt - a.tell.t0)) }; }
     return Math.hypot(f.vel.x, f.vel.z) > 0.4 ? null : { name: 'zhen rest', u: 1 };

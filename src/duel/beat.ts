@@ -2,6 +2,7 @@
 // the piece is one.ts's; here is only what the page has to hear and see of it.
 import { Group, Vector3 } from 'three/webgpu';
 import type { Beat } from '../../pages/one/types';
+import { SIGHT } from '../rides/sight';
 import { OneOnOne, roofOf, type OneEvent } from './one';
 
 /** where the two stand along the roof if the page has no marks `duel` and `zhen` for them (m), and how far under the roof he is put back on it (m) */
@@ -35,7 +36,11 @@ export const fightOne: Beat = async ({ game, fresh }) => {
       one.tick(); if (hero.pos.y < y - UNDER) back();
       return one.over ? 'done' : 'on';
     },
-    draw(dt, between) { one.draw(dt, between); },
-    stop() { one.end(); },
+    draw(dt, between) {
+      one.draw(dt, between);
+      // (no lamp post between the lens and the two of them)
+      const a = hero.pos, b = one.foe.pos; SIGHT.one.value.set(a.x, a.y + 1.1, a.z); SIGHT.other.value.set(b.x, b.y + 1.1, b.z); SIGHT.on.value = 1;
+    },
+    stop() { SIGHT.on.value = 0; one.end(); },
   };
 };

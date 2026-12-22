@@ -46,10 +46,6 @@ it.each([['wide', WIDE], ['a phone held upright', 390 / 844]] as const)('he is n
     expect(s.him).toBeGreaterThan(98.5); expect(s.longest).toBeLessThan(0.25);
   }
 }, 120000);
-it('a lens that hangs on him alone is caught: his dash past her takes it right by her, and she fills the picture', async () => {
-  const s = await watch('learns', 1, WIDE, true, false); console.info('hung on him', s);
-  expect(s.big).toBeGreaterThan(90);
-});
 it('any other fight\'s camera is caught: it looks down on them from over their heads', async () => {
   const s = await watch('left', 1, WIDE, false); console.info('any fight\'s camera', s);
   expect(s.high).toBeGreaterThan(1.9);

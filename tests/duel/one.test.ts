@@ -74,6 +74,20 @@ describe('fight one, as a page starts it', () => {
     for (let i = 0; i < 950 && !r.one.over; i++) { r.run(0.1); if (r.one.her.phase !== 'comes') { far = 0; continue; } const a = r.one.foe.pos, b = r.hero.pos; far = Math.hypot(a.x - b.x, a.z - b.z) > 3.4 ? far + 0.1 : 0; longest = Math.max(longest, far); }
     console.info('kept away', seed, longest.toFixed(1), 'fell', r.out.fell); expect(longest).toBeLessThan(4);
   }, 60000);
+  it.each([['parry', 1], ['middling', 1], ['middling', 2], ['late', 1]] as const)('they do not fight it out on one spot: she goes round him (%s %i)', async (style, seed) => {
+    const r = await roof(style, seed), f = r.one.foe, h = r.hero.pos; let x0 = 9, z0 = 9, a0 = 0, still = 0, most = 0;
+    for (let i = 0; i < 1000 && !r.one.over; i++) {
+      r.run(0.1); const x = (h.x + f.pos.x) / 2, z = (h.z + f.pos.z) / 2, a = Math.atan2(h.x - f.pos.x, h.z - f.pos.z);
+      if (Math.hypot(x - x0, z - z0) > 2.5 || Math.abs(Math.atan2(Math.sin(a - a0), Math.cos(a - a0))) > 1) { x0 = x; z0 = z; a0 = a; still = 0; } else most = Math.max(most, (still += 0.1));
+    }
+    console.info('one spot', style, seed, most.toFixed(1)); expect(most).toBeLessThan(18); expect(r.out.off).toBe(0);
+  }, 60000);
+  it('who has nothing left to lose goes down with every blow, and she lets him get up', async () => {
+    const r = await roof('front', 2), { fighter } = r.fight; let early = 0, up = -9, lying = false, least = 1;
+    r.fight.on((e) => { if (e.type === 'hurt' && (fighter.floored && fighter.floored.t > 0.05 || r.fight.time - up < 0.7)) early++; });
+    for (let i = 0; i < 6000 && !r.one.over; i++) { r.run(1 / 60); if (lying && !fighter.floored) up = r.fight.time; lying = !!fighter.floored; least = Math.min(least, fighter.hp / fighter.maxHp); }
+    console.info('nothing left', { fell: r.one.fell, early, least: +least.toFixed(2), over: r.fight.time.toFixed(0) }); expect(r.one.fell).toBeGreaterThan(1); expect(early).toBe(0); expect(least).toBeGreaterThanOrEqual(0.1);
+  }, 60000);
   it('who never tries her left hears it in the turn, and it is not over before he has answered; her first cut then opens his sleeve', async () => {
     const r = await roof('parry'); r.run(110);
     const at = (t: string) => r.log.find((e) => e.type === t)?.t ?? NaN, left = r.log.filter((e) => e.type === 'left');

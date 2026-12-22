@@ -45,9 +45,9 @@ export interface Way {
   waits?: number;
   /** clean parries before she means it, and for how long she does (s) */
   asks?: number; means?: number;
-  /** Nobody is stuck with her: he never swings, and she comes by herself after so long; he never turns three, and she makes up her mind so long after she came (s) */
-  comes?: number; decides?: number;
-  /** clean cuts before it is over; none: it ends by the clock, on his first swing after the one and at the other whatever he does (s) */
+  /** Nobody is stuck with her: he never swings, and she comes by herself after so long (s). But that she means it has to be earned: who turns no blow never sees it */
+  comes?: number;
+  /** clean cuts before it is over; none: it ends by the clock, on his first swing after the one and at the other whatever he does (s). It never ends while she means it: whoever has earned that has all of it */
   takes?: number; ends?: readonly [number, number];
   /** what a blow of hers takes of his full health; when she means it; and it never leaves him less than `least` */
   share: number; earnest: number; least: number;
@@ -64,7 +64,7 @@ export interface Way {
 }
 export const WAYS = {
   /** nothing works */
-  first: { arrives: true, waits: 3, comes: 10, asks: 3, means: 20, decides: 35, ends: [60, 90], share: 0.09, earnest: 0.25, least: 0.1, rests: [1.5, 0.7], presses: 2, looks: 0, phrases: [1, 3], parts: [1, 1] },
+  first: { arrives: true, waits: 3, comes: 10, asks: 3, means: 20, ends: [60, 90], share: 0.09, earnest: 0.25, least: 0.1, rests: [1.5, 0.7], presses: 2, looks: 0, phrases: [1, 3], parts: [1, 1] },
   /** find the open side */
   second: { takes: 5, share: 0.13, earnest: 0.13, least: 0, rests: [2, 1.6], looks: 3.2, phrases: [2, 3], parts: [2, 3] },
 } as const satisfies Record<string, Way>;
@@ -99,24 +99,28 @@ export type Phase = 'waits' | 'touch' | 'comes' | 'rolls' | 'over';
 export class OneHand implements Mind {
   readonly look: Shown & { tip: number } = { stance: 'rest', tip: 0 };
   readonly dogged = true;
+  /** she stands half turned, her right shoulder to him: her face and her chest are seen from her left (+1; combat/framing.ts) */
+  readonly open = 1;
   readonly guard: Guard;
   phase: Phase; private phaseT = 0;
   met: Met = { side: 0, at: -9 };
   /** how often she has shown him; how many he has turned; how many got through */
   shown = 0; clean = 0; cuts = 0;
-  /** her blows since the last he turned cleanly; how long she has been here, and how long after him (s); and whether she has made up her mind once */
-  private missed = 0; private stood = 0; private came = 0; private decided = false;
-  private meant = 0; private went = false; private wentAt = -99; private before: Stroke = 'back'; private rested = 0; private began = -1; private act: Act | null = null;
+  /** her blows since the last he turned cleanly; how long she has been here (s); and whether she has made up her mind once */
+  private missed = 0; private stood = 0; private decided = false;
+  private slow = 0; private meant = 0; private went = false; private wentAt = -99; private before: Stroke = 'back'; private rested = 0; private began = -1; private act: Act | null = null;
   constructor(readonly f: Foe, private readonly b: Grip, readonly way: Way, private readonly tells: (e: DuelEvent) => void) {
     this.guard = new Guard(() => f.fight.time);
     this.phase = way.waits ? 'waits' : 'comes';
     this.pause = way.looks;
     f.fight.on((e) => {
-      if (e.type === 'hurt' && e.tell.foe === f) { const { fighter } = f.fight, least = Math.ceil(fighter.maxHp * way.least); if (fighter.hp < least) fighter.hp = least; }
+      if (e.type === 'hurt' && e.tell.foe === f) { if (way.asks && !this.decided) this.slow = Math.min(SLOWER[1], this.slow + SLOWER[0]); const { fighter } = f.fight, least = Math.ceil(fighter.maxHp * way.least); if (fighter.hp < least) fighter.hp = least; }
     });
   }
   /** she means it */
   get earnest(): boolean { return this.meant > 0; }
+  /** the sword goes from flat to edge, or she means it */
+  private get turning(): boolean { return this.phase === 'rolls' || this.meant > 0; }
   /** how long this has gone on, from his first swing (s) */
   get lasted(): number { return this.began < 0 ? 0 : this.f.fight.time - this.began; }
   private goes(tried: boolean): void { this.went = true; this.wentAt = this.f.fight.time; this.tells({ type: 'left', tried }); }
@@ -142,9 +146,8 @@ export class OneHand implements Mind {
   tick(): void {
     this.watch();
     const { f, look } = this, a = f.act;
-    this.phaseT += DT; this.stood += DT; if (this.phase === 'comes') this.came += DT;
+    this.phaseT += DT; this.stood += DT;
     if (this.phase === 'waits' && this.stood > (this.way.comes ?? Infinity)) { if (this.began < 0) this.began = f.fight.time; this.to('comes'); this.tells({ type: 'comes' }); }
-    if (this.way.asks && this.phase === 'comes' && !this.decided && this.came > (this.way.decides ?? Infinity) && !a && this.left === 0) this.decides();
     this.helps(a);
     if (a !== this.act) { this.act = a; if (a) this.tells({ type: 'lifts', stroke: a.a.id as Stroke }); }
     const up = !!a && !a.tell.struck;
@@ -155,7 +158,7 @@ export class OneHand implements Mind {
     if (this.phase === 'rolls' && this.phaseT > ROLL) { this.to('comes'); this.meant = this.way.means!; this.tells({ type: 'means', on: true }); }
     // (between two of her phrases, with nothing on its way)
     if (this.way.arrives && !this.went && this.meant > 0 && this.meant < this.way.means! - 7 && !a && this.left === 0) this.goes(false);
-    if (this.way.ends && this.phase !== 'over' && this.lasted > this.way.ends[1] && this.said) this.over();
+    if (this.way.ends && this.phase !== 'over' && this.lasted > this.way.ends[1] && !this.turning && this.said) this.over();
   }
   fight(): boolean {
     const { b, guard, f, way } = this, { x, z, d } = this.him;
@@ -169,6 +172,7 @@ export class OneHand implements Mind {
     const rest = this.left > 0 && !this.still ? ONE_HAND.rest : this.pause;
     if (guard.ready && this.rested >= rest && off < 0.5) {
       const id = this.next(d);
+      if (id && !this.decided && this.slow > 0) { b.enter('fight'); f.begin(STROKES[id], f.fight.time + STROKES[id].wind + this.slow); return true; }
       if (id && b.ask(id)) return true;
     }
     if (d > 2.2) b.step(x, z, f.kind.speed * (this.after ? 2.2 : this.earnest ? 1.5 : 1));
@@ -183,14 +187,19 @@ export class OneHand implements Mind {
   phrases = 0;
   /** how long he has kept away (s) */
   private away = 0;
-  /** where she steps back to, and until when */
-  private room: { x: number; z: number; until: number } | null = null;
+  /** where she steps to, one place after the other, until when at the latest, and how long she stands there (s) */
+  private room: { way: { x: number; z: number }[]; until: number; lingers: number; walks?: boolean } | null = null;
   /** She has made her point: whatever else was to come of this phrase does not, and she goes there and waits till he is up, and so long after that (s). Once she is there, a blow of his ends it */
-  gives(to: { x: number; z: number }, secs: number): void { this.left = this.parts = 0; this.still = false; this.room = { x: to.x, z: to.z, until: this.f.fight.time + secs }; }
+  gives(to: { x: number; z: number }, secs: number): void { this.left = this.parts = 0; this.still = false; this.room = { way: [to], until: this.f.fight.time + secs, lingers: secs }; }
+  /** She has finished a phrase, and goes round him or away from him, her eyes on him: the fight goes on somewhere else */
+  get walking(): boolean { return !!this.room?.walks; }
+  walks(way: { x: number; z: number }[], secs: number): void { this.left = this.parts = 0; this.still = false; this.room = { way, until: this.f.fight.time + secs, lingers: 0.35, walks: true }; }
   private waitsForHim(): boolean {
     const { room, f, b } = this, { fighter, time } = f.fight; if (!room) return false;
-    const x = room.x - f.pos.x, z = room.z - f.pos.z, d = Math.hypot(x, z);
-    if (fighter.floored) room.until = Math.max(room.until, time + UP); else if ((fighter.act && d < 0.3) || time > room.until) { this.room = null; return false; }
+    if (room.way.length > 1 && Math.hypot(room.way[0].x - f.pos.x, room.way[0].z - f.pos.z) < 0.5) room.way.shift();
+    const [to] = room.way, x = to.x - f.pos.x, z = to.z - f.pos.z, d = Math.hypot(x, z), last = room.way.length === 1;
+    if (last && d < 0.3) room.until = Math.min(room.until, time + room.lingers);
+    if (fighter.floored) room.until = Math.max(room.until, time + UP); else if ((fighter.act && last && d < 0.3) || time > room.until) { this.room = null; return false; }
     if (d > 0.15) b.step(x / d, z / d, f.kind.speed * 1.3);
     return true;
   }
@@ -271,7 +280,7 @@ export class OneHand implements Mind {
     met.side = clamp(at / (TAU / 4), -1, 1); met.at = f.fight.time;
     if (!over && way.arrives) { f.facing = from; if (!this.went) this.goes(true); }
     f.fight.emit({ type: 'clang' });
-    if (way.ends && this.lasted > way.ends[0] && this.said) this.over();
+    if (way.ends && !this.turning && this.lasted > way.ends[0] && this.said) this.over();
     else if (this.phase === 'waits') {
       this.to('touch'); f.fight.fighter.step(f.facing, 0.02, TOUCH - 0.1);
       this.tells({ type: 'touch', n: ++this.shown });
@@ -295,6 +304,8 @@ export class OneHand implements Mind {
 }
 /** the flat of the blade rests on him so long; and the sword goes from flat to edge in this (s) */
 export const TOUCH = 0.9, ROLL = 1.5;
+/** Until he has earned it that she means it: with each blow that hits him her point lifts so much sooner before the next, at most so much (s). Slow hands get there too */
+const SLOWER = [0.05, 0.3] as const;
 /** what is said when he goes for her left takes so long (s) */
 const SAYS = 5;
 /** with each blow he did not turn, a sword held up too soon counts for so much longer (s) */

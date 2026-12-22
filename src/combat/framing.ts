@@ -19,15 +19,15 @@ const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
  * begins to turn as he begins to dash past; how often it looks (s), and how hard it may turn; what a turn costs (a radian), so that he may dash past
  * her and it stays where it is, at the side of them both, and what it costs to be so far to the side; what it is worth to stay on the
  * side it is on; `far`: the boom once they are 4 m apart; `most`: no further to the side than this (rad); and how far from him toward the other the lens hangs, (`middle`: once
- * they are 4 m apart), how much longer the boom is while it swings round them, and how fast that goes with them (1/s).
+ * they are 4 m apart), `front`: what it costs to look at the back of somebody who stands half turned (`open` of her mind); how much longer the boom is while it swings round them, and how fast that goes with them (1/s).
  */
 const SWING = { off: [0.34, 0.6, 0.9, 1.2, 1.45], turn: 0.3, most: 9, beside: 0.08, aside: 0.5, hold: 0.25 } as const;
 const SAME = { boom: 0.85, level: 0.6, line: 0.35, ahead: 0.2, every: 0.05, push: 60, swing: 0.4, follow: 6 } as const;
 /** a wide picture: behind his shoulder, with the skyline in its upper third. An upright one is narrow, and shows both of them from there only if it stands further off */
-const WIDE = { ...SAME, far: 1, rise: -0.58, pitch: -0.14, off: [0.35, 0.48, 0.6], turn: 0.12, most: 0.55, beside: 2, aside: 0.3, hold: 0.15, between: 0.3, middle: 0.42 } as const;
-const TALL = { ...SAME, ...SWING, far: 1.12, rise: -0.5, pitch: -0.1, between: 0.38, middle: 0.52 } as const;
+const WIDE = { ...SAME, far: 1, rise: -0.58, pitch: -0.14, off: [0.35, 0.48, 0.6], turn: 0.12, most: 0.55, beside: 2, aside: 0.3, hold: 0.15, between: 0.3, middle: 0.42, front: 0.7 } as const;
+const TALL = { ...SAME, ...SWING, far: 1.12, rise: -0.5, pitch: -0.1, between: 0.38, middle: 0.52, front: 0.1 } as const;
 /** as he dashes, and for so long after it (s), the lens may stay where it is, beside them both: kept to his shoulder it would be thrown right round the two of them */
-const LOOSE = 0.7, WIDE_LOOSE = { ...WIDE, ...SWING } as const;
+const LOOSE = 0.7, WIDE_LOOSE = { ...WIDE, ...SWING, front: 0.1 } as const;
 /** where on the foe it looks, as shares of height and of radius */
 const POINTS = [[0.12, 0], [0.35, -0.7], [0.35, 0.7], [0.6, -0.7], [0.6, 0.7], [0.9, 0]] as const;
 
@@ -208,10 +208,11 @@ export class Framing {
       const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - (this.duel ? Math.min(this.own.most, fightAngle) : fightAngle)) * (this.duel ? this.own.beside : .35);
       // (straight behind him his own back is in front of both blades, however much of the foe shows round it)
       const behind = !this.duel || near < .6 || up ? 0 : this.own.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / this.own.aside);
+      const open = this.duel ? (foe.mind as { open?: number } | null)?.open ?? 0 : 0, back = open && near > 0.6 && !up ? this.own.front * clamp(-angDiff(to, y) * open / 0.3, 0, 1) : 0;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
           + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }

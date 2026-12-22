@@ -3,7 +3,7 @@
 import type { Fight } from '../combat/fight';
 import type { Hint } from './hints';
 
-export type Part = 'car' | 'roof' | 'plank' | 'gap' | 'wreck';
+export type Part = 'car' | 'roof' | 'plank' | 'gap' | 'wreck' | /** Zhen on the roof */ 'duel';
 export interface FirstWhere { /** null: a fight he has to win by himself, a talk or a scene */ part(): Part | null; /** he stands at the brake handle */ handle?(): boolean; /** something hangs in reach of his hook */ hooks?(): boolean }
 
 export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
@@ -11,7 +11,9 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
   const near = (far: number): boolean => fight.foes.some((f) => f.alive && Math.hypot(f.pos.x - h.pos.x, f.pos.z - h.pos.z) < far);
   const coming = (): boolean => fight.foes.some((f) => f.alive && !!f.act && !f.act.tell.struck && Math.hypot(f.pos.x - h.pos.x, f.pos.z - h.pos.z) < 5);
   const from = { ...h.pos };
-  let jumped = false, stood = false;
+  let jumped = false, stood = false, lost = 0;
+  // (hit with nothing left to lose: in the duel nobody dies of it, and he has not found out yet what would spare him it)
+  fight.on((e) => { if (e.type === 'hurt' && is('duel') && him.hp <= him.maxHp * 0.11) lost++; });
   // (he pulls it standing still. Who walks away from it has not)
   const pulled = (): boolean => { const on = is('gap') && !!at.handle?.(), gone = stood && !on; stood = on; return gone && Math.hypot(h.vel.x, h.vel.z) < 1; };
   return [
@@ -20,6 +22,7 @@ export function firstHints(fight: Fight, at: FirstWhere): Hint[] {
     { id: 'cut', way: 'attack', say: 'Cut', can: () => is('roof') && near(6), did: () => !!him.act },
     { id: 'dash', way: 'dodge', say: 'Dash inside his swing', brief: true, can: () => is('roof') && coming(), did: () => h.st === 'dodge' },
     { id: 'block', way: 'parry', say: 'Block as it lands', brief: true, can: () => is('plank') && coming(), did: () => him.parrying > 0 },
+    { id: 'block-her', way: 'parry', say: 'Block as it lands', brief: true, can: () => is('duel') && lost > 0 && coming(), did: () => is('duel') && him.parrying > 0, fails: () => lost },
     { id: 'hook', way: 'grapple', say: 'Hook', can: () => is('gap', 'wreck') && !!at.hooks?.(), did: () => h.hook !== null },
     { id: 'handle', way: 'interact', say: 'Pull the handle', can: () => is('gap') && !!at.handle?.(), did: pulled },
   ];

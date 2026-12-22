@@ -5,14 +5,14 @@
 // The frame is the car's own: the middle of it, y = 0 on the cabin floor, z along it. All patterns hang on that frame and not on the
 // world, or the dirt would swim as the car goes.
 //
-// Cost: a car is three draws (steel, glass, passengers) and about 9,000 triangles; the pylon one, the ropes one. The steel reads its
+// Cost: a car is four draws (steel, posts, glass, passengers) and about 9,000 triangles; the pylon one, the ropes one. The steel reads its
 // noise picture five times and the lights of the city in the wet from a formula, so it needs no mirror and no second drawing.
 import * as THREE from 'three/webgpu';
 import {
   Fn, abs, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, length, max, min, mix, normalize,
   positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3, vec4,
 } from '../look/tsl';
-import { faceDirection, modelWorldMatrixInverse, normalLocal, normalWorld, positionLocal, sign } from 'three/tsl';
+import { bool, faceDirection, modelWorldMatrixInverse, normalLocal, normalWorld, positionLocal, sign } from 'three/tsl';
 import { Rng } from '../core/rng';
 import { bakeNoise } from '../look/noise';
 import { wallWith, type Hole } from '../look/parts/parts';
@@ -24,6 +24,7 @@ import five from '../screens/art/sign-car-5.webp?url';
 import { BRAKE, HATCH as LIDDED, brakeFoot, brakeLever, cabin, hatchFrame, hatchLid } from '../look/kit/car';
 import { CABLE_CAR, HATCH, PLATFORM } from '../move/cars';
 import { LAMPS } from '../move/gap';
+import { seenPast } from './sight';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -67,7 +68,7 @@ const shine = (air: CableAir): ((from: N, way: N, rough: N) => N) => Fn(([from, 
 }) as unknown as (from: N, way: N, rough: N) => N;
 
 /** Wet steel and old paint, for anything drawn into a Shape in 'plain' colours. */
-export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
+export function cableSteel(air: CableAir, noise: THREE.Texture, /** it goes away where it would hide the two who fight (sight.ts). Only for the little that can: with a mask nothing is left out early */ thin = false): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial(), hue: N = attribute('aTint', 'vec4'), surf: N = attribute('aSurf', 'vec4'), /* (never below zero: with fourfold smoothing a sample may lie beside a thin triangle, and `exp` below would blow it up) */ run: N = (attribute('aRun', 'vec2') as N).max(0), P: N = positionLocal, n: N = normalLocal, light = shine(air);
   const level: N = smoothstep(0.55, 0.9, n.y), across: N = step(abs(n.z), abs(n.x)), q: N = mix(mix(P.xy, P.zy, across), P.xz, smoothstep(0.5, 0.6, abs(n.y)));
   // (the big spots are read askew: straight, one sees the noise's own rows on a roof this long. And no picture comes back within a metre: that made scales of it from above)
@@ -92,6 +93,8 @@ export function cableSteel(air: CableAir, noise: THREE.Texture): THREE.MeshStand
   const own_: N = mix(float(0.55), float(1.35), level), mirror: N = mix(vec3(0.04), paint.mul(1.6).add(0.05), metal), F: N = mirror.add(vec3(1).sub(mirror).mul(slant).mul(float(1).sub(rough).pow(1.5)));
   // (under an edge or against a wall less of the sky gets there)
   const open: N = smoothstep(-0.7, 0.5, n.y);
+  // (its shadow stays whole)
+  if (thin) { m.maskNode = seenPast(P.y.sub(roof)); m.maskShadowNode = bool(true) as N; }
   m.colorNode = paint.mul(mix(float(1), float(0.62), wet)); m.roughnessNode = rough; m.metalnessNode = metal.mul(float(1).sub(rust)).mul(0.85); m.normalNode = transformNormalToView(face);
   // (one blur for all of it, near enough: with the steel's own, a sign shows as a hem round every pool, where the blur just reaches it)
   const blur: N = mix(rough.min(0.5), float(0.2), level.mul(0.9));
@@ -169,7 +172,7 @@ function hanger(s: Shape): void {
 export type CableCarView = THREE.Group & { lid: THREE.Object3D | null; lever: THREE.Object3D | null; lights: THREE.Group; /** what it hangs on, the one at -z first, so that a page can take away the one its lens stands behind */ hangers: [THREE.Object3D, THREE.Object3D] };
 export interface CableAsk { /** benches, poles and notice */ inside?: boolean; /** 3 or 5: its number plates */ number?: 3 | 5; /** the lamp posts at the edge that the hook bites on (move/gap.ts) */ bracket?: 'own' | 'far'; /** the red handle, and which way it looks (rad) */ brake?: { at: V3; turn: number }; /** the side doors stand open, as the grey car has them; shut: as it goes over the gorge */ doors?: 'open' | 'shut'; /** the hole in the roof, with its frame and its lid */ hatch?: boolean; /** the platform behind it */ platform?: boolean; seed?: number }
 /** the whole car but its glass, in its own frame */
-export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
+export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape; posts: Shape } {
   const s = new Shape(), glass = new Shape(), g: Glass = { shape: glass }, { deck, rib, red, iron, dark, inside, floor, bright } = PAINTS, y = roof, L = LID, holes = o.hatch ? L : null;
   // the roof: a rib between every two rows of sheets, a flat strip with a bar in the middle for the lines to clip on to
   const lie = (x0: number, x1: number, z0: number, z1: number, paint: Paint): void => { if (x1 - x0 > 0.01 && z1 - z0 > 0.01) s.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], paint, { u0: x0, v0: -z1 }); };
@@ -219,12 +222,13 @@ export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape } {
     for (const e of [-1, 1]) { const x = e * (w - 0.04); for (const h of [0.55, 1.05]) s.tube([[x, h, from - 0.02], [x, h, to + 0.05]], 0.028, red, 8, true); for (const z of [from - 0.05, to + 0.05]) s.tube([[x, 0, z], [x, 1.08, z]], 0.026, red, 7, true); }
     for (let i = 0; i < 17; i++) { const y = 1 - i * 0.052, x = -w + 0.1 + Math.sin(i * 0.4) * 0.006, a = i % 2 ? 0.014 : 0.004, b = i % 2 ? 0.004 : 0.014; s.box([x - a, y - 0.03, to + 0.05 - b], [x + a, y + 0.03, to + 0.05 + b], bright, { bevel: 0.003 }); }
   }
+  const posts = new Shape();
   // the posts his hook bites on: a bent steel arm out over the edge, a lamp under it, and a thick bright ring
   for (const z of LAMPS[o.bracket ?? (o.number === 5 ? 'far' : 'own')]) {
-    const { x, up } = LAMPS; s.box([x - 0.09, y - 0.01, z - 0.12], [x + 0.13, y + 0.03, z + 0.12], iron, { bevel: 0.01 }); s.tube([[x + 0.06, y, z], [x + 0.06, up - 0.12, z], [x + 0.03, up + 0.12, z], [x - 0.04, up + 0.2, z], [x - 0.16, up + 0.2, z]], 0.032, red, 8, true);
-    s.tube(Array.from({ length: 13 }, (_, i): V3 => { const a = i / 12 * Math.PI * 2; return [x + Math.sin(a) * 0.1, up + Math.cos(a) * 0.1, z]; }), 0.018, bright, 6); s.box([x - 0.32, up + 0.11, z - 0.1], [x - 0.1, up + 0.2, z + 0.1], dark, { bevel: 0.02 }); s.box([x - 0.3, up + 0.095, z - 0.08], [x - 0.12, up + 0.112, z + 0.08], { ...PAINTS.lamp, glow: 0.7 });
+    const { x, up } = LAMPS; posts.box([x - 0.09, y - 0.01, z - 0.12], [x + 0.13, y + 0.03, z + 0.12], iron, { bevel: 0.01 }); posts.tube([[x + 0.06, y, z], [x + 0.06, up - 0.12, z], [x + 0.03, up + 0.12, z], [x - 0.04, up + 0.2, z], [x - 0.16, up + 0.2, z]], 0.032, red, 8, true);
+    posts.tube(Array.from({ length: 13 }, (_, i): V3 => { const a = i / 12 * Math.PI * 2; return [x + Math.sin(a) * 0.1, up + Math.cos(a) * 0.1, z]; }), 0.018, bright, 6); posts.box([x - 0.32, up + 0.11, z - 0.1], [x - 0.1, up + 0.2, z + 0.1], dark, { bevel: 0.02 }); posts.box([x - 0.3, up + 0.095, z - 0.08], [x - 0.12, up + 0.112, z + 0.08], { ...PAINTS.lamp, glow: 0.7 });
   }
-  return { steel: s, glass };
+  return { steel: s, glass, posts };
 }
 
 /** Two track ropes and the one that hauls, from one z to another, beside x = 0. In the world, not in the car: they stand still. */
@@ -251,17 +255,18 @@ export function pylonShape(other = 17.2, down = 90): Shape {
 
 /** All of it that a page needs: one material for the steel, one for the glass, and the cars, ropes and pylon made of them. */
 export class CableLook {
-  readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
-  constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.glass = cableGlass(this.air, this.noise); }
+  readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; /** the same, for posts and hangers */ readonly thin: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
+  constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.thin = cableSteel(this.air, this.noise, true); this.glass = cableGlass(this.air, this.noise); }
   /** any Shape in plain colours, in this steel */
   mesh(s: Shape, shadows = true): THREE.Mesh { const m = new THREE.Mesh(s.build(), this.steel); m.castShadow = m.receiveShadow = shadows; return m; }
   /** One car. `lid` turns on its hinge, `lever` on its pivot (both about x), and `lights` are the lamps in the cabin: on only while somebody is in it. */
-  car(o: CableAsk = {}): CableCarView { const g = new THREE.Group(), { steel, glass } = carShape(o), pane = new THREE.Mesh(glass.build(), this.glass); pane.renderOrder = 2; g.add(this.mesh(steel), pane); g.name = 'cable car';
+  car(o: CableAsk = {}): CableCarView { const g = new THREE.Group(), { steel, glass, posts } = carShape(o), pane = new THREE.Mesh(glass.build(), this.glass); pane.renderOrder = 2; g.add(this.mesh(steel), pane); g.name = 'cable car';
+    { const m = this.mesh(posts); m.material = this.thin; g.add(m); }
     const own = (at: V3, draw: (s: Shape) => void, shadows = true): THREE.Mesh => { const s = new Shape(); draw(s); const m = this.mesh(s, shadows); m.position.set(...at); g.add(m); return m; };
     // its number on the red band by both front ends, its name over the windows; and the bills in the cabin
     const no = o.number ?? 3, plates: Print[] = [-1, 1].flatMap((e) => [{ url: no === 3 ? three : five, at: [e * (hx + 0.036), 0.38, 6.6 * e] as V3, wide: 0.56, tall: 0.56, turn: e * 90 }, { url: line, at: [e * (hx + 0.036), 2.44, 0] as V3, wide: 1.11, tall: 0.3, turn: e * 90 }]);
     void prints(plates).then((m) => g.add(m)); if (o.inside !== false) g.add(carPrints({ car: no }));
-    const hangers = [180, 0].map((turn) => own([0, 0, 0], (s) => s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s)))) as unknown as [THREE.Object3D, THREE.Object3D];
+    const hangers = [180, 0].map((turn) => own([0, 0, 0], (s) => s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s)))).map((m) => { m.material = this.thin; return m; }) as unknown as [THREE.Object3D, THREE.Object3D];
     const lights = new THREE.Group(); for (const z of [-4.8, 0, 4.8]) { const l = new THREE.SpotLight(0xffbe84, 26, 7, 1.25, 0.9, 1.5); l.position.set(0, 2.5, z); l.target.position.set(0, 0, z); lights.add(l, l.target); } lights.visible = false; g.add(lights);
     let lid: THREE.Object3D | null = null, lever: THREE.Object3D | null = null;
     if (o.inside !== false) own([0, 0, 0], (s) => cabin(s, { seed: o.seed ?? 1 }), false);

@@ -9,7 +9,7 @@ import { M } from '../metrics';
 import type { OneHand } from './zhen';
 
 /** `front`: attack, attack, attack. `left`: wait, then commit, every time the same. `learns`: that, and what she does about it. `person`: the same, but he sees everything 0.3 s late, gets one thing in five wrong, has to be caught by each of her answers before he knows it, and draws breath. `any`: the same dash, whenever he feels like it. `round`: in a ring round her to her left, and cut */
-/** (`middling`: turns what he can, some 0.12 s off, and three in ten far off; `late`: always too late; `still`: does nothing at all, ever) */
+/** (`middling`: turns what he can, some 0.12 s off, and three in ten far off; `late`: presses 0.6 s after her point has lifted, which is too late for most; `still`: does nothing at all, ever) */
 export type Style = 'front' | 'left' | 'learns' | 'person' | 'any' | 'round' | 'parry' | 'middling' | 'late' | 'still';
 export class DuelBot {
   readonly hand = new Hand(); look: Look = { yaw: 0, pitch: 0 };
@@ -69,7 +69,7 @@ export class DuelBot {
       if (this.seen !== tell) { this.seen = tell; this.late = style === 'late' ? -0.2 : style === 'middling' ? (rng.next() < 0.3 ? (rng.next() < 0.5 ? 0.45 : -0.25) : rng.range(-0.12, 0.12) * 1.5) : this.wrong() ? (rng.next() < 0.5 ? 0.3 : -0.2) : rng.range(-1, 1) * (style === 'person' ? 0.05 : 0.03); }
       const left = tell.strikeAt - fight.time;
       // (what no blade turns he goes past, on the side where her arm is tied)
-      if (tell.attack.heavy) { if (left < 0.14 + this.late && d < 4.4) { this.seen = null; if (style === 'parry' || style === 'middling' || style === 'late') { this.way = { x: lx, z: lz }; this.go = 0.5; this.cuts = 0; hand.tap('dodge'); } else dash(); } } else if (left < 0.1 + this.late) hand.tap('parry');
+      if (tell.attack.heavy) { if (left < 0.14 + this.late && d < 4.4) { this.seen = null; if (style === 'parry' || style === 'middling' || style === 'late') { this.way = { x: lx, z: lz }; this.go = 0.5; this.cuts = 0; hand.tap('dodge'); } else dash(); } } else if (style === 'late' ? fight.time - tell.t0 > 0.6 : left < 0.1 + this.late) hand.tap('parry');
       return;
     }
     // her blow has gone. Her point on its way down: she has finished, and he goes

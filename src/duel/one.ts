@@ -10,6 +10,7 @@
 //   one.again()                  from the beginning, where she stood          one.end()   she and all of hers are gone
 import * as THREE from 'three/webgpu';
 import type { Fight } from '../combat/fight';
+import { fallWay } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { toCar } from '../core/rides';
 import { angDiff } from '../core/rng';
@@ -64,6 +65,9 @@ const NEAR_EDGE = 0.9, BACK = 2, ROOM = 2.4;
 /** and she leaves him so much floor to stand on (m, from his middle to the edge) */
 const RIM = 0.3;
 
+/** they have fought in one place for so long (s): with the end of her phrase, or as he goes down, she goes somewhere else. Another place is so far off (m), or so much of a turn round him (rad): a step back and in again is none; round him she keeps so far from him, on the way and at its end (m); and this is how long she takes at most (s) */
+const STAYS = 7, ELSEWHERE = 3, TURNED = 1.1, ROUND = { beside: 1.5, ends: 2.3 } as const, WALKS = 3.6;
+
 /** the water her point rests in: a ring runs out from it as it lifts, for a player to see at the edge of his eye */
 class Rings {
   private readonly live: { mesh: THREE.Mesh; t: number }[] = []; private readonly shape = new THREE.RingGeometry(0.93, 1, 64).rotateX(-Math.PI / 2);
@@ -93,7 +97,7 @@ export class OneOnOne {
   constructor(readonly fight: Fight, readonly id: WayId, readonly ground: Ground, private readonly tells: (e: OneEvent) => void = () => {}, /** his body, for the sleeve */ private readonly his?: Hero, /** hers, if she has been seen before; it stays whoever's it is */ private readonly hers?: Hero) {
     this.rings = new Rings(ground.floor, ground.y);
     ground.floor.add(this.blur.mesh);
-    fight.on((e) => { if (e.type !== 'hurt' || e.tell.foe !== this.foe) return; this.drives(); if (e.how === 'down') this.room(); if (this.her.earnest && !this.opened) { this.opened = new Opened(this.body.body, this.his); this.tells({ type: 'opens' }); } });
+    fight.on((e) => { if (e.type !== 'hurt' || e.tell.foe !== this.foe) return; this.drives(); if (e.how === 'down' || this.falls(e.tell.at)) this.room(); if (this.her.earnest && !this.opened) { this.opened = new Opened(this.body.body, this.his); this.tells({ type: 'opens' }); } });
     this.again();
   }
   /** her finished head, before she is seen; without it she fights as well */
@@ -111,7 +115,7 @@ export class OneOnOne {
   private gone(): void {
     if (!this.foe) return;
     if (this.fight.foes.includes(this.foe)) this.fight.remove(this.foe);
-    this.rings.clear(); this.opened?.close(); this.opened = null; this.phrases = 0;
+    this.rings.clear(); this.opened?.close(); this.opened = null; this.phrases = 0; this.here.t = 0; this.turns = 0;
   }
   private hears(e: DuelEvent): void {
     if (e.type === 'lifts' && this.body) { this.body.point(this.near); this.rings.add(this.near); }
@@ -129,6 +133,13 @@ export class OneOnOne {
       if (left >= Math.min(RIM, ground.spare?.(him) ?? 1) && fight.fighter.step(yaw, far, IN)) return;
     }
   }
+  /** He has no more to lose, and she takes no more: every further blow puts him down, and she waits till he is up */
+  private falls(from: Vec): boolean {
+    const { fighter, hero } = this.fight; if (fighter.hp > Math.ceil(fighter.maxHp * WAYS[this.id].least) || !hero.grounded) return false;
+    this.fell++; if (!fighter.floored) { fighter.act = null; fighter.floored = { t: 0, way: fallWay(hero.facing, hero.pos.x - from.x, hero.pos.z - from.z) }; } return true;
+  }
+  /** so often he went down with nothing more to lose */
+  fell = 0;
   private leans = 0;
   /** He stands with his middle outside the edge, on the corner of it: that is no place to stand. He may run or dash over it, and falls; but who stops there catches himself and steps in */
   private catches(): void {
@@ -142,6 +153,7 @@ export class OneOnOne {
   private phrases = 0;
   /** He has had enough of that place, on the floor or at the edge as she finishes a phrase, whether he turned it or not: she goes two metres back toward the middle and lets him come */
   private room(): void {
+    if (this.her.walking || (this.here.t > STAYS && this.elsewhere())) return; // (round him, as he lies there)
     const { fight, foe, ground, her } = this, him = fight.hero.pos, p = foe.pos;
     const d = Math.hypot(p.x - him.x, p.z - him.z) || 1, to = ground.middle?.() ?? p, m = Math.hypot(to.x - him.x, to.z - him.z) || 1;
     let x = (p.x - him.x) / d, z = (p.z - him.z) / d; const cx = (to.x - him.x) / m, cz = (to.z - him.z) / m;
@@ -152,8 +164,26 @@ export class OneOnOne {
   /** right after the fight's own tick */
   tick(): void { Object.assign(this.was, this.now); Object.assign(this.now, this.foe.pos);
     this.catches();
+    const { here, fight } = this, h = fight.hero.pos, p = this.foe.pos, x = (h.x + p.x) / 2, z = (h.z + p.z) / 2, way = Math.atan2(p.x - h.x, p.z - h.z);
+    if (Math.hypot(x - here.x, z - here.z) > ELSEWHERE || Math.abs(angDiff(here.way, way)) > TURNED) { here.x = x; here.z = z; here.way = way; here.t = 0; } else here.t += M.tick;
     if (this.her.phrases === this.phrases) return; this.phrases = this.her.phrases;
-    if ((this.ground.spare?.(this.fight.hero.pos) ?? 9) < NEAR_EDGE) this.room();
+    if (here.t > STAYS && this.elsewhere()) return;
+    if ((this.ground.spare?.(h) ?? 9) < NEAR_EDGE) this.room();
+  }
+  private readonly here = { x: 0, z: 0, way: 0, t: 0 }; private turns = 0;
+  /** By turns: round him, as far as there is roof; or straight back from him, and he comes to her. False: there is no room for either */
+  private elsewhere(): boolean {
+    const { fight, foe, ground, her } = this, h = fight.hero.pos, p = foe.pos, now = Math.atan2(p.x - h.x, p.z - h.z), d = Math.hypot(p.x - h.x, p.z - h.z);
+    const at = (turn: number, far: number) => ({ x: h.x + Math.sin(now + turn) * far, z: h.z + Math.cos(now + turn) * far }), free = (q: { x: number; z: number }) => ground.spare?.({ ...q, y: h.y }) ?? 9;
+    let round: { x: number; z: number }[] | null = null, room = 0;
+    for (let n = 6; n >= 2 && !round; n--) for (const s of [1, -1]) {
+      const way = Array.from({ length: n }, (_, i) => at(s * (i + 1) * (Math.PI / 6), i === n - 1 ? ROUND.ends : ROUND.beside)), least = Math.min(...way.map(free));
+      // (he comes after her: where she stops there has to be roof for two)
+      if (least > Math.max(0.35, room) && free(way[n - 1]) > NEAR_EDGE) { round = way; room = least; }
+    }
+    const far = at(0, d + 3), back = free(far) > NEAR_EDGE, way = round && (this.turns % 2 === 0 || !back) ? round : back ? [far] : null;
+    if (!way) return false;
+    her.walks(way, WALKS); this.turns++; if (way === round) this.here.t = 0; return true;
   }
   /** `dt`: the time that went by for whoever plays (s); `world`: for the fight */
   draw(dt: number, between = 1, world = this.fight.slowed(dt)): void {
