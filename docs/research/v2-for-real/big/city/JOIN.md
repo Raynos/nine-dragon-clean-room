@@ -1600,10 +1600,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | u.vpath24 to | 90 to 91%, tips: the plank path into the | upper |
 | 31 | village | |
 | u.cloudbridge | 86%, tips, with its foot and pier | upper |
-| over the limit | u.roofwalk15 and 55, u.clE314h0, | upper; didn't |
-| | u.clE412h3 900%, bent; u.clW422h1 209%; | fall in the |
-| | u.engine4.raft 164%; u.tall6 160%; | storm |
-| | u.clE37h8 146%. Below it: u.E4f1l2 91% | |
+| over the limit | u.engine4.raft 164%, u.tall6 160%, | upper; didn't |
+| | u.E4f1l2 91%: a roof walk pulled on all | fall in the |
+| | three. The walks are drawn anew with the | storm |
+| | next commit; not tested since | |
 | no figure in | Gold Street, crown, rich towers, Kite | upper; older |
 | this tester | Roofs, beach, lanes, Goodnight Bridge, | testers only |
 | | upper walls, cliff homes in the east | |
