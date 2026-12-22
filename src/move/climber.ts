@@ -3,7 +3,7 @@
 // bots and the game drive this one class, one fixed tick at a time.
 //
 // Whoever ticks it must slow the whole world by `pace` (his last moment before a deadly landing).
-import { Mover, type Controls, type Look } from '../actors/mover';
+import { Mover, type Controls, type Look, type MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { clamp, damp, lerp } from '../core/rng';
@@ -27,6 +27,15 @@ export type MoveEvent =
 /** a run on a wall, for the body and the camera too */
 export interface WallRun { nx: number; nz: number; x: number; z: number; up: boolean; /** the wall is on his left (1) or right (-1); 0 in front */ side: number; t: number; far: number; vy: number; ax: number; az: number }
 
+/** the same pad, with a jump that has been held for no time */
+class Kept implements Controls {
+  constructor(private readonly c: Controls) {}
+  get move(): Controls['move'] { return this.c.move; }
+  isHeld(a: MoveAction): boolean { return this.c.isHeld(a); }
+  heldFor(a: MoveAction): number { return a === 'jump' ? 0 : this.c.heldFor(a); }
+  consume(a: MoveAction, buffer?: number): boolean { return this.c.consume(a, buffer); }
+}
+
 export class Climber extends Mover {
   readonly catches: Catches;
   readonly fall = new Fall();
@@ -49,7 +58,7 @@ export class Climber extends Mover {
   ending: Ending | null = null;
   /** he stands at a deadly edge that he walked up to: the way it drops. Null: he does not */
   edge: { x: number; z: number; t: number } | null = null;
-  /** a lip he could take now with a pressed jump, far down a fall */
+  /** far down a fall: the lip a pressed jump takes, now or in a moment (N.ledgeSeen). While it is here, the press holds */
   near: Lip | null = null;
   /** the umbrella was opened on an empty bar: only good for landing */
   late = false;
@@ -61,6 +70,13 @@ export class Climber extends Mover {
   private ran: { nx: number; nz: number; x: number; z: number }[] = [];
   private noHands = 0;
   private noWall = 0;
+  /** the jump that is held now took him off a wall or a hold: it opens no umbrella */
+  private spent = false;
+  private heldWas = 0;
+  /** how often he had jumped when that press began */
+  private jumpsWas = 0;
+  /** the marked lip he has pressed for: his hands go to it */
+  private taking: Lip | null = null;
   private asked = 0;
   private onFoot = 0;
   private wasDriven = false;
@@ -100,8 +116,8 @@ export class Climber extends Mover {
   }
   override teleport(p: Vec, facing = this.facing): void {
     super.teleport(p, facing);
-    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null;
-    this.late = false; this.noHands = this.noWall = this.asked = this.onFoot = 0;
+    this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null; this.taking = null;
+    this.late = this.spent = false; this.noHands = this.noWall = this.asked = this.onFoot = 0;
     this.grounded = true;
     this.rested(p.y);
   }
@@ -118,6 +134,10 @@ export class Climber extends Mover {
   override tick(c: Controls, look: Look): void {
     if (this.dead) { this.stT += DT; return; }
     this.noHands -= DT; this.noWall -= DT; this.asked -= DT;
+    const held = c.heldFor('jump');
+    if (!c.isHeld('jump') || held < this.heldWas || this.grounded || this.drop > N.ledgeByItself) this.spent = false;
+    if (!c.isHeld('jump') || held < this.heldWas) this.jumpsWas = this.jumps;
+    this.heldWas = held;
     super.tick(c, look);
     this.watch(c);
   }
@@ -144,8 +164,17 @@ export class Climber extends Mover {
       const h = this.catches.holdAt(this.pos, 0.3);
       if (h && -(wx * h.nx + wz * h.nz) > 0.6) return this.startClimb(h);
     }
-    super.tickState(c, look, wx, wz, wl);
+    super.tickState(this.climbing(c) ? new Kept(c) : c, look, wx, wz, wl);
     if (st === 'dive' && this.st === 'dive') this.asked = 0;
+  }
+
+  /** Is the jump he still holds part of a climb, off a wall or up at one? Then it is not the umbrella's: not until he truly falls */
+  private climbing(c: Controls): boolean {
+    if (!this.umbrella || this.grounded || this.st !== 'move' || c.heldFor('jump') < M.glideHold || this.drop > N.ledgeByItself) return false;
+    if (this.spent) return true;
+    // a press that has made him jump, with a wall where he wants to go, was for the wall. One that had nothing to push on was not
+    const to = Math.hypot(this.push.x, this.push.z) > 0.1 ? this.push : this.vel, s = Math.hypot(to.x, to.z);
+    return this.jumps > this.jumpsWas && s > 0.1 && findWall(this.place.phys, this.pos, to.x / s, to.z / s, N.wallNear) !== null;
   }
 
   /** after he moved: the count, the last moment, where this fall ends */
@@ -278,9 +307,9 @@ export class Climber extends Mover {
   // ---------------------------------------------------------------- a lip
   /** hands on whatever lip goes by: by themselves at first, later on a pressed jump */
   private takeLip(c: Controls, wx: number, wz: number, wl: number): boolean {
-    this.near = null;
+    const seen = this.near; this.near = null;
     const v = this.vel, deep = this.drop > N.ledgeByItself;
-    if (this.noHands > 0 || v.y > 2) return false;
+    if (this.noHands > 0 || v.y > 2) { this.taking = null; return false; }
     const hands = this.may('lip');
     if (!deep) {
       if (!hands) return false;
@@ -292,24 +321,51 @@ export class Climber extends Mover {
       return true;
     }
     // further down: he must ask for it. A jump that finds no lip yet is remembered a moment
+    const now = hands ? this.reach(this.pos, Math.max(0, -v.y * DT)) : null;
     if (c.consume('jump')) {
-      if (this.legs && this.airJumps > 0 && !(hands && this.reach(v))) { this.airJump(wx, wz, wl); return false; }
+      if (hands && seen) this.taking = seen;
+      else if (this.legs && this.airJumps > 0 && !now) { this.airJump(wx, wz, wl); return false; }
       this.asked = N.ledgePress;
     }
-    if (!hands) return false;
-    const lip = this.near = this.reach(v);
+    if (!hands) { this.taking = null; return false; }
+    if (this.taking) return this.goTo(this.taking, now);
+    const lip = now; this.near = now ?? this.coming(v);
     if (!lip || this.asked <= 0) return false;
     this.catchLip(lip, true);
     return true;
   }
-  /** the nearest lip any way round him, over all he falls in this tick */
-  private reach(v: Vec): Lip | null {
+  /** he has pressed for a marked lip: his hands go there, whatever the stick does meanwhile */
+  private goTo(lip: Lip, now: Lip | null): boolean {
+    const p = this.pos, v = this.vel, up = lip.y - p.y;
+    this.near = lip;
+    if (now || (up >= N.handLow && lip.collider.parent()?.isFixed() !== false)) { this.taking = null; this.catchLip(now ?? lip, true); return true; }
+    if (up > N.handReach) { this.taking = null; return false; }
+    const at = this.hangAt(lip), t = Math.max(DT, (N.handLow - up) / Math.max(1, -v.y)), x = (at.x - p.x) / t, z = (at.z - p.z) / t, k = Math.min(1, N.ledgeLunge / Math.max(1e-6, Math.hypot(x, z)));
+    this.setVel(x * k, Math.max(-M.freefallCap, v.y - M.gravityDown * DT), z * k);
+    return true;
+  }
+  /** the first lip that he will have his hands at in the next moment, the way he falls now */
+  private coming(v: Vec): Lip | null {
+    const p = this.pos, step = N.ledgeSeen / 3;
+    let was = 0;
+    for (let i = 1; i <= 3; i++) {
+      const t = step * i, down = Math.min(M.freefallCap * t, -v.y * t + 0.5 * M.gravityDown * t * t), x = v.x * t, z = v.z * t, l = Math.hypot(x, down, z);
+      // (what he would come down on first ends it)
+      if (l < 1e-3 || this.place.phys.sweepBall(M.bodyRadius - 0.05, p.x, p.y + M.bodyRadius, p.z, x / l, -down / l, z / l, l) < l - 1e-3) return null;
+      const lip = this.reach({ x: p.x + x, y: p.y - down, z: p.z + z }, down - was);
+      // (a car's lip will be somewhere else by then: that is no promise to make)
+      if (lip) return lip.collider.parent()?.isFixed() === false ? null : lip;
+      was = down;
+    }
+    return null;
+  }
+  /** the nearest lip any way round him with his feet at `p`, over all he has fallen to get there (m) */
+  private reach(p: Vec, fallen: number): Lip | null {
     let best: Lip | null = null, least = Infinity;
-    const fallen = Math.max(0, -v.y * DT);
     for (const [x, z] of ROUND) {
-      const lip = findLip(this.place.phys, this.pos, x, z, N.handLow, N.handReach + fallen, N.handOutFalling);
+      const lip = findLip(this.place.phys, p, x, z, N.handLow, N.handReach + fallen, N.handOutFalling);
       if (!lip) continue;
-      const d = Math.hypot(lip.x - this.pos.x, lip.z - this.pos.z);
+      const d = Math.hypot(lip.x - p.x, lip.z - p.z);
       if (d < least) { least = d; best = lip; }
     }
     return best;
@@ -321,7 +377,7 @@ export class Climber extends Mover {
   }
   private catchLip(lip: Lip, wrench: boolean): void {
     if (wrench) this.vital.hp = Math.max(1, this.vital.hp - N.ledgeCost * this.vital.max);
-    this.lip = lip; this.wall = null; this.hold = null; this.over = 0;
+    this.lip = lip; this.wall = null; this.hold = null; this.over = 0; this.taking = null; this.near = null;
     this.facing = Math.atan2(-lip.nx, -lip.nz);
     this.sprinting = false; this.grounded = false;
     this.setVel(0, 0, 0);
@@ -344,7 +400,7 @@ export class Climber extends Mover {
     if (jump && into < -0.4) return this.leapOff(lip.nx, lip.nz, wx, wz);
     if ((jump || into > 0.5) && lip.stand) return this.goOver(N.mantleTime);
     // no room up there, or just hands' width: a leap, for the next one up
-    if (jump) { this.noHands = 0.22; this.lip = null; this.jump(M.jumpSpeed, false); this.enter('move'); return; }
+    if (jump) { this.noHands = 0.22; this.lip = null; this.spent = true; this.jump(M.jumpSpeed, false); this.enter('move'); return; }
     if (c.consume('dodge')) return this.letGo(lip.nx, lip.nz);
     // hand over hand along it
     const tx = lip.nz, tz = -lip.nx, side = (wx * tx + wz * tz) * wl;
@@ -396,7 +452,7 @@ export class Climber extends Mover {
     this.jump(M.jumpSpeed, false);
     this.vel.x = nx * N.climbLeap + wx; this.vel.z = nz * N.climbLeap + wz;
     this.facing = Math.atan2(this.vel.x, this.vel.z);
-    this.enter('move');
+    this.enter('move'); this.spent = true;
     this.tell({ type: 'leap' });
   }
   /** opens his hands */
@@ -441,7 +497,7 @@ export class Climber extends Mover {
     const side = up ? 0 : Math.sign(az * w.nx - ax * w.nz);
     this.wall = { nx: w.nx, nz: w.nz, x: w.x, z: w.z, up, side, t: 0, far: 0, vy: up ? (2 * N.wallUp) / N.wallUpTime : first ? N.wallLift : Math.min(0, this.vel.y * 0.4), ax, az };
     this.facing = up ? Math.atan2(-w.nx, -w.nz) : Math.atan2(ax, az);
-    this.jumpCut = false;
+    this.jumpCut = false; this.spent = true;
     this.enter('wallrun');
     this.tell({ type: 'wallrun', up });
   }
@@ -508,6 +564,7 @@ export class Climber extends Mover {
       this.facing = Math.atan2(v.x, v.z);
     }
     this.enter('move');
+    this.spent = true;
     this.tell({ type: 'leap' });
   }
 

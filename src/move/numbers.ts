@@ -22,6 +22,8 @@ export const MOVES = {
   letGoTime: start(0.35, 's', 'hands stay open this long after he lets go'),
   ledgeByItself: start(5, 'm', 'plan: down to here his hands catch by themselves'),
   ledgeCost: start(0.1, 'x', 'plan: of full health, for a lip caught by a pressed jump further down'),
+  ledgeSeen: start(0.35, 's', 'a lip is marked this long before his hands are at it: once marked, a press holds'),
+  ledgeLunge: start(14, 'm/s', 'and his hands go to it no faster than this, sideways'),
   ledgePress: start(0.25, 's', 'a jump pressed this long before the lip goes by still catches it'),
 
   // ---- a run on a wall
@@ -110,6 +112,8 @@ export const MOVES = {
   camLeast: start(40, 'deg', 'plan: down'),
   camMost: start(68, 'deg', 'far enough to have the landing in the picture under him'),
   camBoom: start(6.5, 'm', 'plan; 4.3 on foot'),
+  wallNear: start(6, 'm', 'a wall this near ahead is what he jumped for'),
+  camDry: start(0.45, 'm', 'the lens stays this far over the water he is in'),
   camWider: start(8, 'deg', 'plan'),
   camYield: start(1.1, 's', 'plan: the look stick wins for this long'),
 

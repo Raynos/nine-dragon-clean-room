@@ -5,6 +5,7 @@ import type { SpringCamera } from '../actors/camera';
 import { angDiff, clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
 import type { Climber } from './climber';
+import { freeWay } from './feel-walls';
 import { N } from './numbers';
 
 const RAD = Math.PI / 180;
@@ -14,6 +15,8 @@ const RIM = 0.7;
 const WALL = { idle: 0.8, side: 0.5, up: 0.16, turn: 1.8 } as const;
 /** the lens nearer than this (m), for so long (s): it looks round, this far (rad), this fast (rad/s) */
 const ROOM = { least: 2.2, after: 0.12, still: 0.6, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
+/** in the air it never goes round. Near a wall it looks further down (rad), as little as gives it this much room (m) where he will be in so long (s), and asks again this often (s) */
+const STEEP = { room: 3, ahead: 0.35, more: [0, 0.2, 0.4, 0.6, 0.8, 1], every: 0.1, most: 1.33, haste: 4, rise: 9 } as const;
 
 export class FallCam {
   /** 0 as on foot, 1 all the way over */
@@ -22,7 +25,14 @@ export class FallCam {
   down = 0;
   private cramped = 0;
   private round = 0;
+  private steep = 0; private steepTo = 0; private steepT = 0;
+  private hasty = false;
   constructor(readonly hero: Climber, readonly cam: SpringCamera) {}
+
+  /** The stick, as the camera's own update is to hear of it: in a fall it is told he steers, or, with his hands off, it would go
+   *  round him to find room, and his next push would go another way than he saw */
+  steers(move: { x: number; y: number }): { x: number; y: number } { return this.k > 0 && !move.x && !move.y ? FallCam.held : move; }
+  private static readonly held = { x: 0, y: 1 } as const;
 
   /** the pitch (degrees down) that has a point in the picture, seen from the lens, this many metres in front and below */
   static pitchFor(ahead: number, below: number, fov: number): number {
@@ -54,6 +64,17 @@ export class FallCam {
     this.round -= turn; if (turn) cam.ease(turn);
   }
 
+  /** how much further down it must look for the lens to come out over him, clear of the wall at its back (rad) */
+  private higher(dt: number, aspect: number, falls: boolean): number {
+    if (!falls) this.steepTo = 0; else if ((this.steepT -= dt) <= 0) {
+      this.steepT = STEEP.every;
+      const { cam, hero: h } = this, at = { x: 0, y: 0, z: 0 }, boom = cam.boom(aspect), v = Math.hypot(h.vel.x, h.vel.z); let most = 0; this.steepTo = 0;
+      const on = v > 0.1 ? freeWay(h.place.phys, h.pos, h.vel.x / v, 0, h.vel.z / v, v * STEEP.ahead) / v : 0, there = { x: h.pos.x + h.vel.x * on, y: h.pos.y, z: h.pos.z + h.vel.z * on };
+      for (const e of STEEP.more) { const room = cam.probe(there, aspect, cam.yaw, -Math.min(STEEP.most, this.down + e), at) * boom; if (room > most + 0.05) { most = room; this.steepTo = e; } if (room >= STEEP.room) break; }
+    }
+    return (this.steep = damp(this.steep, this.steepTo, 8, dt));
+  }
+
   /** On holds or a lip, left alone, it settles behind him and to one side, and looks up the way he is going. */
   private onWall(dt: number): void {
     const { hero: h, cam } = this;
@@ -62,6 +83,16 @@ export class FallCam {
     const behind = h.facing + Math.PI, off = angDiff(behind, cam.yaw), to = behind + (off < 0 ? -1 : 1) * WALL.side;
     cam.ease(angDiff(cam.yaw, to) * (1 - Math.exp(-WALL.turn * dt)));
     cam.pitch = damp(cam.pitch, WALL.up, 1.6, dt);
+  }
+
+  /** Once a drawn frame, after the camera's own update: the lens stays over the water he is in. Under it the water is not to be
+   *  seen, and he hangs in a dry pit */
+  over(): void {
+    const { eye } = this.cam, h = this.hero;
+    for (const w of h.catches.waters) {
+      const by = (p: { x: number; z: number }, out: number): boolean => p.x > w.x0 - out && p.x < w.x1 + out && p.z > w.z0 - out && p.z < w.z1 + out;
+      if (by(h.pos, 0) && by(eye, 0.3) && h.pos.y > w.floor - 1 && h.pos.y < w.top + 1) eye.y = Math.max(eye.y, w.top + N.camDry);
+    }
   }
 
   /** once a drawn frame, before the camera's own update; `dt` on the player's clock */
@@ -73,7 +104,11 @@ export class FallCam {
     const s = this.k * this.k * (3 - 2 * this.k);
     // on foot too, on a ledge with the wall behind the lens; but never while he walks, for it would turn his way
     const still = h.grounded && h.st === 'move' && Math.hypot(h.push.x, h.push.z) < 0.1 && cam.handsOff > ROOM.still;
-    if ((why === 'fall' && !held && !h.dead) || (!why && still)) this.makeRoom(dt, aspect); else this.round = this.cramped = 0;
+    // (in the air the stick steers as the picture looks: turning it would turn his way for him)
+    if (!why && still) this.makeRoom(dt, aspect); else this.round = this.cramped = 0;
+    const more = this.higher(dt, aspect, why === 'fall' && !held && !h.dead);
+    // (over him there is room at once: the boom need not take its time)
+    if (more > 0.05) { cam.shot.haste = STEEP.haste; this.hasty = true; } else if (this.hasty) { cam.shot.haste = 1; this.hasty = false; }
     if (why && !held) {
       let want: number = N.camLeast;
       if (why === 'edge') want = 48;
@@ -83,12 +118,12 @@ export class FallCam {
       }
       this.down = was < 0.05 ? want * RAD : damp(this.down, want * RAD, 5, dt);
       // from where he looks himself to where the fall is
-      cam.shot.tilt = Math.min(0, -this.down - cam.pitch) * s;
+      cam.shot.tilt = Math.min(0, -Math.max(this.down, Math.min(STEEP.most, this.down + more)) - cam.pitch) * s;
     } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, 0, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, 0, 9, dt);
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
     cam.shot.boom = damp(cam.shot.boom, lerp(1, N.camBoom / (M.boomWide * 1.25), out), 8, dt);
-    cam.shot.rise = damp(cam.shot.rise, why === 'edge' ? 0.5 : 0, 6, dt);
+    cam.shot.rise = damp(cam.shot.rise, why === 'edge' ? 0.5 : more * STEEP.rise, 6, dt);
     cam.speedFov = damp(cam.speedFov, N.camWider * out, 6, dt);
   }
 }

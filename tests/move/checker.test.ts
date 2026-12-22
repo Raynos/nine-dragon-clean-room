@@ -1,0 +1,106 @@
+// What the checker found on the climbing page (P6, P7), each as he found it: the umbrella that opened off a wall, the way back
+// that was too far, the ledge's mark that broke its word, and the camera that turned his way for him.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { SpringCamera } from '../../src/actors/camera';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { Rng } from '../../src/core/rng';
+import { M } from '../../src/metrics';
+import { Back } from '../../src/move/back';
+import { Catches } from '../../src/move/catches';
+import { ClimbBot } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
+import { FallCam } from '../../src/move/fall-cam';
+import { N } from '../../src/move/numbers';
+import { buildClimbYard, type Yard } from '../../src/move/yard';
+import { Hands } from './hands';
+
+let place: Place, yard: Yard, catches: Catches;
+beforeAll(async () => { yard = buildClimbYard(); place = new Place(await Physics.create(), yard.geo); catches = new Catches(place.phys, yard.catches); });
+
+describe('the umbrella on a wall', () => {
+  it('the bot climbs the tower with it in his hand, and never opens it', () => {
+    const hero = new Climber(place, yard.geo.spawn, Math.PI, yard.catches), bot = new ClimbBot(hero), look = { yaw: 0, pitch: 0 }; hero.umbrella = true;
+    let opened = 0; for (let t = 0; t < 240 && !bot.done; t += M.tick) { bot.think(look); hero.tick(bot.pad, look); place.phys.step(); if (hero.st === 'glide') opened++; }
+    expect(opened).toBe(0); expect(bot.done).toBe(true); expect(bot.misses + bot.again).toBe(0); expect(hero.pos.y).toBeGreaterThan(99.9);
+  });
+  it('a jump held all the way, at a wall and off it, opens none, from near or far', () => {
+    for (const from of [2.5, 3.5, 4.5, 5.5]) {
+      const h = new Hands(place, { x: 5, y: 0.05, z: 12 + from + 6 }, catches); h.hero.umbrella = true; h.stick(0, -1); h.run(4, () => h.hero.pos.z < 12 + from); h.pad.press('jump');
+      let up = false; h.run(1.4, () => { up ||= h.hero.st === 'wallrun'; return h.hero.st === 'glide' || (up && h.hero.grounded); });
+      expect(h.hero.st, `${from} m`).not.toBe('glide'); h.remove();
+    }
+  });
+  it('nor does a clumsy second jump, too early and held, that ends against the wall', () => {
+    for (const gap of [0.2, 0.35, 0.5, 0.7]) for (const from of [4, 6, 8]) {
+      const h = new Hands(place, { x: 5, y: 0.05, z: 12 + from + 6 }, catches); let opened = false;
+      h.hero.umbrella = true; h.stick(0, -1); h.run(4, () => h.hero.pos.z < 12 + from); h.pad.tap('jump'); h.run(gap); h.pad.press('jump');
+      h.run(2.5, () => { opened ||= h.hero.st === 'glide' && h.hero.pos.z < 12 + N.wallNear; return h.hero.grounded; });
+      expect(opened, `${gap} s after, from ${from} m`).toBe(false); h.remove();
+    }
+  });
+  it('but it opens in the open on a held jump, and off a wall once he truly falls', () => {
+    const a = new Hands(place, { x: 40, y: 0.05, z: 60 }, catches); a.hero.umbrella = true; a.stick(1, 0); a.run(0.5); a.pad.press('jump'); expect(a.run(1.5, () => a.hero.st === 'glide')).toBe(true); a.remove();
+    const d = yard.drops[1], b = new Hands(place, { x: d.x.bare, y: 100, z: d.edge + 1 }, catches, Math.PI); b.hero.umbrella = true; b.stick(0, -1); b.pad.press('jump');
+    expect(b.run(6, () => b.hero.st === 'glide')).toBe(true); b.remove();
+  });
+  it('a bot that is stuck gives up, and begins again at the foot', () => {
+    const hero = new Climber(place, yard.geo.spawn, Math.PI, yard.catches), bot = new ClimbBot(hero), look = { yaw: 0, pitch: 0 }; let thrown = false;
+    for (let t = 0; t < 240 && !bot.done; t += M.tick) { if (!thrown && bot.leg === 3) { thrown = true; hero.teleport({ x: 30, y: 0.05, z: 0 }, 0); } bot.think(look); hero.tick(bot.pad, look); place.phys.step(); }
+    expect(thrown).toBe(true); expect(bot.again).toBe(1); expect(bot.done).toBe(true);
+  });
+});
+
+it('240 deaths, wherever he runs: he stands again within 10 m of where he left the ground', () => {
+  const rng = new Rng(3), r = (a: number, b: number) => rng.range(a, b), far: string[] = []; let n = 0;
+  for (let k = 0; k < 250; k++) {
+    const d = yard.drops[k % 3], at = [{ x: r(50, 115), y: d.height + 0.05, z: d.edge - r(1, 9) }, { x: 13.6, y: 45.05, z: -6 }, { x: r(-8, 8), y: 100.05, z: r(-8, 8) }, { x: -13.8, y: 74.45, z: 9 }][k % 4];
+    const h = new Hands(place, at, catches, 0), back = new Back(h.hero, () => ({ at: yard.geo.spawn, facing: 0 })); h.hero.umbrella = false;
+    let a = r(0, 6.3), left = { ...h.hero.pos };
+    for (let i = 0; i < 60 * 40 && !h.hero.dead; i++) {
+      if (i % 40 === 0) { a += r(-0.9, 0.9); if (r(0, 1) < 0.5) h.pad.tap('jump'); if (r(0, 1) < 0.15) h.pad.tap('dodge'); }
+      h.stick(Math.sin(a), Math.cos(a)); h.tick(); back.tick(M.tick);
+      if (h.hero.grounded && (h.hero.st === 'move' || h.hero.st === 'dodge')) left = { ...h.hero.pos };
+    }
+    if (h.hero.dead) { n++; for (let i = 0; i < 300 && h.hero.dead; i++) back.tick(M.tick); const p = h.hero.pos, m = Math.hypot(p.x - left.x, p.y - left.y, p.z - left.z); if (m >= N.backWithin) far.push(`${m.toFixed(0)} m`); }
+    h.remove();
+  }
+  if (process.env.SAY) console.log('deaths', n, 'too far', JSON.stringify(far));
+  expect(n).toBeGreaterThan(200); expect(far).toEqual([]);
+}, 400000);
+
+it('while a ledge is marked a press takes it, however late, whatever the stick does; and the mark is there long enough to press', () => {
+  const rng = new Rng(3), r = (a: number, b: number) => rng.range(a, b), failed: string[] = [], shown: number[] = []; let pressed = 0; const late: number[] = [];
+  for (let k = 0; k < 160; k++) {
+    const d = yard.drops[k % 3], h = new Hands(place, { x: d.x.ledges + r(-3, 3), y: d.height + 0.05, z: d.edge - 3 }, catches, 0), o = r(0.6, 2.6), nth = 1 + Math.floor(r(0, 4)), wait = Math.floor(r(0, 24)); let mark: number | null = null; h.hero.umbrella = false;
+    h.stick(0, 1); h.run(3, () => h.hero.pos.z > d.edge - 0.3); h.pad.tap('jump'); h.run(0.1);
+    let seen = 0, on = 0, at = -1;
+    for (let i = 0; i < 60 * 14 && !h.hero.heldFast && !h.hero.dead; i++) {
+      // (one mark may follow right on another: they are told apart by their lip)
+      const lip = h.hero.near?.y ?? null, near = lip !== null;
+      if (lip !== mark) { if (on && at < 0) shown.push(on); on = 0; mark = lip; if (near) seen++; }
+      if (near) on++;
+      if (at < 0 && near && seen >= nth && on > wait) { at = i; pressed++; late.push(on); h.pad.tap('jump'); }
+      const side = (i >> 3) % 2 ? 0.6 : -0.6, w = (d.edge + o - h.hero.pos.z) * 0.5 - h.hero.vel.z * 0.18;
+      if (at >= 0) h.stick(side, 1); else h.stick(0, Math.max(-1, Math.min(1, w)));
+      h.tick();
+      if (at >= 0 && i > at + 40) break;
+    }
+    if (at >= 0 && h.hero.st !== 'hang' && h.hero.st !== 'mantle') failed.push(`${d.height}: pressed ${on} ticks in, ${h.hero.st}`);
+    h.remove();
+  }
+  if (process.env.SAY) console.log('pressed', pressed, 'ticks in', late.sort((a, b) => a - b).join(' '), '| failed', JSON.stringify(failed), '| marks last', [...shown].sort((a, b) => a - b).join(' '));
+  expect(pressed).toBeGreaterThan(80); expect(failed).toEqual([]);
+  // (a third of a second, on the slowest hands' side of it)
+  shown.sort((a, b) => a - b); expect(shown[Math.floor(shown.length / 2)] / 60).toBeGreaterThan(0.3);
+}, 180000);
+
+it.each([60, 120, 250])('W held off the %i m roof: the camera looks down and never turns, and he lands straight ahead', (height) => {
+  const d = yard.drops.find((x) => x.height === height)!, h = new Hands(place, { x: d.x.bare, y: height + 0.05, z: d.edge - 9 }, catches, 0), cam = new SpringCamera(place.phys), fall = new FallCam(h.hero, cam); h.hero.umbrella = false; cam.yaw = Math.PI;
+  let turned = 0, down = 0;
+  for (let i = 0; i < 60 * 14 && !h.hero.dead; i++) {
+    h.look.yaw = cam.look.yaw; h.look.pitch = cam.look.pitch; h.pad.push(0, 1); const pace = h.hero.pace; h.tick(); fall.update(M.tick / pace, 16 / 9); cam.update(M.tick / pace, h.hero.pos, 16 / 9, undefined, h.pad.move); fall.over();
+    turned = Math.max(turned, Math.abs(cam.yaw - Math.PI)); down = Math.min(down, cam.look.pitch);
+  }
+  expect(h.hero.dead).toBe(true); expect(turned).toBeLessThan(0.01); expect(Math.abs(h.hero.pos.x - d.x.bare)).toBeLessThan(0.5); expect(down).toBeLessThan(-0.7); h.remove();
+});

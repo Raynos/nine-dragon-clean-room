@@ -56,6 +56,9 @@ export const TOWER: Leg[] = [
   { how: 'up', from: { x: 0, z: T + 4.6 }, dir: { x: 0, z: -1 }, jump: 1.9, y: 99.9 },
 ];
 
+/** no leg takes him half so long (s) */
+const STUCK = 25;
+
 export class ClimbBot {
   readonly pad = new CodePad();
   leg = 0;
@@ -64,7 +67,12 @@ export class ClimbBot {
   private phase: 'walk' | 'run' | 'air' = 'walk';
   private t = 0;
   private jumps = 0;
-  constructor(readonly hero: Climber, readonly legs: readonly Leg[] = TOWER) {}
+  /** seconds since he last got further, and where he begins again when that is too long */
+  private stuck = 0;
+  again = 0;
+  onAgain: (() => void) | null = null;
+  private readonly start: { at: Climber['pos']; facing: number };
+  constructor(readonly hero: Climber, readonly legs: readonly Leg[] = TOWER) { this.start = { at: { ...hero.pos }, facing: hero.facing }; }
   get done(): boolean { return this.leg >= this.legs.length; }
 
   /** before each tick of the hero */
@@ -72,8 +80,13 @@ export class ClimbBot {
     const h = this.hero, p = h.pos, pad = this.pad, l = this.legs[this.leg];
     pad.now += M.tick; this.t += M.tick;
     if (!l) { pad.world(0, 0, look); return; }
+    // down at the foot of it, or against a wall for good: from the beginning
+    if ((this.stuck += M.tick) > STUCK && !h.dead) {
+      for (const a of ['jump', 'dodge', 'grapple', 'sprint'] as const) pad.release(a);
+      h.teleport(this.start.at, this.start.facing); this.leg = 0; this.stuck = 0; this.again++; this.to('walk'); this.onAgain?.(); return;
+    }
     const along = (p.x - l.from.x) * l.dir.x + (p.z - l.from.z) * l.dir.z;
-    if (h.grounded && h.st === 'move' && p.y >= l.y && this.phase !== 'walk' && this.t > 0.2 && (l.past === undefined || along > l.past - 1.2)) { this.leg++; this.to('walk'); return; }
+    if (h.grounded && h.st === 'move' && p.y >= l.y && this.phase !== 'walk' && this.t > 0.2 && (l.past === undefined || along > l.past - 1.2)) { this.leg++; this.stuck = 0; this.to('walk'); return; }
     // he missed: again
     if (this.phase === 'air' && this.t > 0.6 && h.grounded && h.st === 'move') { this.misses++; this.to('walk'); }
     if (this.phase === 'walk') {

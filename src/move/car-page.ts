@@ -85,7 +85,7 @@ async function boot(): Promise<void> {
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const falling = !hero.grounded && hero.drop > 3;
     if (guards.alive && !falling && !fall.k) framing.update(dt, feet, aspect); else fall.update(dt, aspect);
-    cam.update(dt, feet, aspect, fight.fighting || cable.aboard !== null ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, input.move);
+    cam.update(dt, feet, aspect, fight.fighting || cable.aboard !== null ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(input.move));
     camera.position.set(cam.eye.x, cam.eye.y, cam.eye.z); camera.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'); camera.fov = cam.fov; camera.updateProjectionMatrix();
     for (const r of rides.rides) r.cars.forEach((c, i) => { const at = drawn(c, k); grey.move(`${r.spec.id}-${i}`, at, c.pose.rot); });
     crowd.draw(fight.slowed(dt), feet, cam.eye); marks.draw();

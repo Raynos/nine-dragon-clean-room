@@ -18,10 +18,10 @@ function seen(cam: SpringCamera, p: { x: number; y: number; z: number }, aspect:
   const right = cy * dx - sy * dz, ahead = -sy * cp * dx + sp * dy - cy * cp * dz, up = sy * sp * dx + cp * dy + cy * sp * dz, t = Math.tan((cam.fov * Math.PI) / 360);
   return ahead <= 0.05 ? null : { x: right / (ahead * t * aspect), y: up / (ahead * t) };
 }
-function fall(i: number, aspect: number, way: number, lean = true) {
-  const d = yard.drops[i], h = new Hands(place, { x: d.x.bare, y: d.height + 0.05, z: d.edge - 6 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
+function fall(i: number, aspect: number, way: number, lean = true, lane: 'bare' | 'ledges' = 'bare') {
+  const d = yard.drops[i], h = new Hands(place, { x: d.x[lane], y: d.height + 0.05, z: d.edge - 6 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
   h.hero.umbrella = false; cam.yaw = Math.PI;
-  let near = 0, frames = 0, shown = 0, crossed = 0, held = 0;
+  let near = 0, closest = 99, turned = 0, frames = 0, shown = 0, crossed = 0, held = 0;
   const step = () => {
     const pace = h.hero.pace; h.tick();
     if (lean) over.update(M.tick / pace, aspect);
@@ -31,7 +31,9 @@ function fall(i: number, aspect: number, way: number, lean = true) {
     frames++; held = Math.max(held, h.hero.drop);
     const s = seen(cam, e.at, aspect), me = seen(cam, { x: h.hero.pos.x, y: h.hero.pos.y + 1, z: h.hero.pos.z }, aspect);
     if (s && me && Math.abs(s.x) < 0.97 && Math.abs(s.y) < 0.97 && Math.abs(me.x) < 1 && Math.abs(me.y) < 1) shown++;
-    if (cam.arm < 1.5) near++;
+    // (how far the lens is from his chest: the boom may be short with the lens high over him)
+    const far = Math.hypot(cam.eye.x - h.hero.pos.x, cam.eye.y - h.hero.pos.y - 1.2, cam.eye.z - h.hero.pos.z); closest = Math.min(closest, far); if (far < 1.8) near++;
+    turned = Math.max(turned, Math.abs(cam.yaw - Math.PI));
     // nothing solid between his chest and the lens, and the lens in nothing solid
     const c = { x: h.hero.pos.x, y: h.hero.pos.y + 1.2, z: h.hero.pos.z }, dx = cam.eye.x - c.x, dy = cam.eye.y - c.y, dz = cam.eye.z - c.z, l = Math.hypot(dx, dy, dz);
     if (place.phys.holds(0.02, cam.eye) || place.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l, G_WORLD | G_PLATFORM)) crossed++;
@@ -39,7 +41,7 @@ function fall(i: number, aspect: number, way: number, lean = true) {
   h.stick(0, 1);
   for (let n = 0; n < 60 * 14 && !h.hero.dead; n++) { if (h.hero.drop > 3) h.stick(Math.sin(way) * 0.7, Math.cos(way) * 0.7); step(); }
   h.remove();
-  return { frames, shown, crossed, near, held, dead: h.hero.dead };
+  return { frames, shown, crossed, near, closest, turned, held, dead: h.hero.dead };
 }
 
 describe('the camera on the way down', () => {
@@ -52,6 +54,7 @@ describe('the camera on the way down', () => {
       expect(r.crossed, `steering ${way}`).toBe(0);
       // and the lens is not pushed into his coat by a wall at his back
       expect(r.near / r.frames, `steering ${way}`).toBeLessThan(0.1);
+      expect(r.turned, `steering ${way}`).toBeLessThan(0.01);
     }
   });
   it('the broken one: without the lean it is not seen', () => { const r = fall(2, 16 / 9, 0, false); expect(r.shown / r.frames).toBeLessThan(0.2); });
@@ -91,4 +94,20 @@ describe('the camera on ledges and walls', () => {
     for (let n = 0; n < 240; n++) { h.tick(); over.update(M.tick, 16 / 9); cam.update(M.tick, h.hero.pos, 16 / 9); }
     const off = Math.cos(cam.yaw - (h.hero.facing + Math.PI)); expect(off).toBeGreaterThan(0.8); expect(cam.arm).toBeGreaterThan(2.2); h.remove();
   });
+});
+
+describe('into the water', () => {
+  /** how deep under the top of the water the lens got (m), and how much of the time he was out of the picture once in it */
+  const plunge = (on: boolean): { under: number; lost: number } => {
+    const d = yard.drops[2], w = catches.waters.find((x) => x.x0 < d.x.water && x.x1 > d.x.water && x.z1 > d.edge)!, h = new Hands(place, { x: d.x.water, y: 250.05, z: d.edge - 3 }, catches, 0), cam = new SpringCamera(place.phys), fall = new FallCam(h.hero, cam);
+    h.hero.umbrella = false; cam.yaw = Math.PI; let under = -Infinity, wet = 0, lost = 0;
+    const step = () => { h.tick(); fall.update(M.tick, 16 / 9); cam.update(M.tick, h.hero.pos, 16 / 9); if (on) fall.over(); if (h.hero.pos.y > w.top) return; under = Math.max(under, w.top - cam.eye.y); wet++; const s = seen(cam, { ...h.hero.pos, y: h.hero.pos.y + 1 }, 16 / 9); if (!s || Math.abs(s.x) > 1 || Math.abs(s.y) > 1) lost++; };
+    h.stick(0, 1); for (let i = 0; i < 200 && h.hero.pos.z < d.edge - 0.3; i++) step();
+    h.pad.tap('jump');
+    for (let i = 0; i < 60 * 16; i++) { const k = (d.edge + 9 - h.hero.pos.z) * 0.5 - h.hero.vel.z * 0.18; h.stick(0, h.hero.st === 'swim' ? 0 : Math.max(-1, Math.min(1, k))); step(); }
+    expect(h.hero.st).toBe('swim');
+    return { under, lost: lost / wet };
+  };
+  it('the lens never goes under, and he stays in the picture', () => { const r = plunge(true); expect(r.under).toBeLessThan(0); expect(r.lost).toBeLessThan(0.02); });
+  it('the broken one: left alone it does', () => expect(plunge(false).under).toBeGreaterThan(0.5));
 });

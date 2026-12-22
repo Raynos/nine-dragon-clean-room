@@ -85,7 +85,7 @@ class ClimbPage {
     this.moves = climbHints(this.hero, () => this.turned);
     this.hints = new Hints(q.get('hints') === '0' ? [] : this.moves.hints, toldOn(shelf));
     if (!wantsSilence(q, navigator.webdriver)) listenToPage(this.audio, document, window); else this.audio.setMuted(true);
-    if (q.get('bot') === '1') { this.bot = new ClimbBot(this.hero); }
+    if (q.get('bot') === '1') { this.bot = new ClimbBot(this.hero); this.bot.onAgain = () => { this.back.placed(); Object.assign(this.from, this.hero.pos); }; }
     this.stations();
     addEventListener('resize', () => this.size());
     this.size();
@@ -165,7 +165,7 @@ class ClimbPage {
     for (const a of ['x', 'y', 'z'] as const) at[a] = lerp(this.from[a], h.pos[a], k);
     this.fall.update(dt, this.aspect);
     const level = Math.hypot(h.vel.x, h.vel.z), free = h.grounded || h.st === 'wallrun' || h.st === 'glide';
-    cam.update(dt, at, this.aspect, free ? { facing: h.facing, speed: level } : undefined, this.input.move);
+    cam.update(dt, at, this.aspect, free ? { facing: h.facing, speed: level } : undefined, this.fall.steers(this.input.move)); this.fall.over();
     this.body?.update(dt * slow, bodyState(h, at, { wind: { x: 0.6, y: h.grounded ? 0 : -h.vel.y * 0.5, z: 0.3 } }));
     if (this.body) this.body.group.visible = cam.heroShown && !h.dead;
     // hook points near him; the one he would take is marked

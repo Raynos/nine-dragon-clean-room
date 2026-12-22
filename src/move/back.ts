@@ -1,7 +1,7 @@
 // Dying is quick. The picture is black as he hits, and he stands again near where he left the ground, not where he fell.
 // Nothing is taken from him: coins, finds, the mission's step and beaten foes are not this file's, and it never asks for them.
 import type { Vec } from '../core/hook';
-import { isOpenGround, onPlatform } from '../core/safe-ground';
+import { findOpenGround, isOpenGround, onPlatform } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { Climber } from './climber';
 import { N } from './numbers';
@@ -49,9 +49,11 @@ export class Back {
       return;
     }
     if (this.black > 0) this.black = Math.max(0, this.black - dt / N.fadeTime);
+    // (the clock runs in the air too: a ledge he only touches is looked at the moment he is on it)
+    this.t -= dt;
     if (!h.grounded) return;
     if (h.st === 'move' || h.st === 'dodge') { Object.assign(this.left.at, h.pos); this.left.hp = h.vital.hp; }
-    if ((this.t -= dt) > 0 || h.st !== 'move') return;
+    if (this.t > 0 || h.st !== 'move') return;
     this.t = EVERY;
     this.look();
   }
@@ -72,6 +74,9 @@ export class Back {
     const away = (s: Spot) => Math.hypot(s.at.x - this.left.at.x, s.at.y - this.left.at.y, s.at.z - this.left.at.z);
     const near = this.spots.filter((s) => away(s) < N.backWithin - 0.5);
     for (const room of [...ROOMS, 0]) { const s = near.filter((o) => o.room >= room).at(-1); if (s) return s; }
+    // none was good enough there: whatever open ground is nearest to it, before any place further off
+    const at = this.left.at, phys = this.hero.place.phys, open = findOpenGround(phys, at.x, at.y, at.z, N.backWithin - 0.5, 0, at);
+    if (open && Math.hypot(open.x - at.x, open.y - at.y, open.z - at.z) < N.backWithin - 0.5 && !onPlatform(phys, open.x, open.y, open.z)) return { at: open, facing: this.hero.facing };
     return this.spots.at(-1) ?? this.start();
   }
   private back(): void {
