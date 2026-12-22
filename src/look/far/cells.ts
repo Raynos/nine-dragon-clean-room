@@ -1,0 +1,37 @@
+// Drawn things that stand there whole at once, and get thinner with the distance as soon as a worker has put them in order (hand-over.ts).
+// Ordering a square takes ten seconds and more, so nobody waits for it: until then, and if there is no worker, the whole thing is drawn.
+//
+//   thinning(material, over);  shared.add('walls 3', whole(tile), one);          // now: all of it, at every distance
+//   const o = await ordered(tile, MANY.leaves);                                 // later: put it in the tile's place
+//   each frame: over.look(eye, fov); shared.part('walls 3', ...range(o, over.near(low, high)));
+//
+// Dragon Gate Square in tiles of 32 m, 827,000 triangles: 712,000 from its start, 359,000 from 30 m off, 239,000 from 60 m, 169,000 from 90 m.
+import * as THREE from 'three/webgpu';
+import type { Level, Many, Ordered } from './hand-over';
+
+export interface Attr { name: string; array: THREE.TypedArray; size: number; normalized: boolean }
+export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array }
+export interface Order extends Plain { id: number; many?: Many }
+export interface Answer { id: number; made?: Plain & { levels: Level[]; low: number[]; high: number[] }; wrong?: string }
+
+export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array });
+export const drawn = ({ attrs, index }: Plain): THREE.BufferGeometry => { const g = new THREE.BufferGeometry(); for (const a of attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.normalized)); g.setIndex(new THREE.BufferAttribute(index, 1)); return g; };
+
+/** Says of each corner that it never gets thin. A material that thins needs this on all it draws, and pieces of one SharedMeshes must be alike */
+export function whole(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const n = g.attributes.position!.count, far = new Int8Array(n * 4); for (let i = 3; i < far.length; i += 4) far[i] = 127;
+  g.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true)); return g;
+}
+
+let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(m: NonNullable<Answer['made']>): void; no(e: Error): void }>();
+const breaks = (e: Error): void => { for (const w of waits.values()) w.no(e); waits.clear(); worker?.terminate(); worker = null; };
+/** The same thing in order. The worker gets copies: what is drawn meanwhile stays as it is. Ask for one after the other, or all the copies are there at once */
+export async function ordered(g: THREE.BufferGeometry, many?: Many): Promise<Ordered> {
+  if (!worker) { worker = new Worker(new URL('./cells-worker.ts', import.meta.url), { type: 'module' });
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); }; worker.onerror = (e) => { breaks(new Error(e.message || 'the worker that puts things in order broke')); }; }
+  const { attrs, index } = plain(g), id = ++last, order: Order = { id, many, index: index.slice(), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: a.array.slice() as THREE.TypedArray })) };
+  const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => { waits.set(id, { yes, no }); worker!.postMessage(order, [order.index.buffer, ...order.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); });
+  const geometry = drawn(made); geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...low as [number, number, number]), new THREE.Vector3(...high as [number, number, number])); geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere()); return { geometry, levels };
+}
+/** nobody needs it now: the worker and its memory go */
+export const rest = (): void => { breaks(new Error('no longer needed')); };

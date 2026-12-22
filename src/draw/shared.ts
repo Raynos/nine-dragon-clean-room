@@ -77,6 +77,12 @@ export class SharedMeshes {
   move(id: string, matrix: THREE.Matrix4): void { const p = this.need(id); p.set.mesh.setMatrixAt(p.instance, matrix); }
   show(id: string, shown: boolean): void { const p = this.need(id); p.set.mesh.setVisibleAt(p.instance, shown); }
 
+  /** Draws only a part of its triangles, by the numbers of its own index (src/look/far/hand-over.ts `range`) */
+  part(id: string, start: number, count: number): void {
+    const p = this.need(id), all = (p.set.mesh as unknown as { _geometryInfo: { indexStart: number; indexCount: number; start: number; count: number }[] })._geometryInfo[p.geometry]!;
+    all.start = all.indexStart + start; all.count = Math.min(count, all.indexCount - start);
+  }
+
   remove(id: string): void {
     const p = this.pieces.get(id); if (!p) return;
     p.set.mesh.deleteInstance(p.instance);

@@ -22,7 +22,7 @@ export { ready };
 export const SKINS = ['walls', 'leaves', 'washing', 'awnings', 'goods', 'rock'] as const;
 export type Skin = typeof SKINS[number];
 /** leaves and fruit go one by one from here on, and the others grow for them */
-const MANY: Partial<Record<Skin, Many>> = { leaves: { from: 38, size: .35 }, goods: { from: 45, size: .3 } };
+export const MANY: Partial<Record<Skin, Many>> = { leaves: { from: 38, size: .35 }, goods: { from: 45, size: .3 } };
 type Boards = Shape['boards'];
 
 export interface Baked { skins: Partial<Record<Skin, Ordered>>; panes: THREE.BufferGeometry | null; boards: Boards; bills: THREE.BufferGeometry | null; lamps: Lamp[]; low: V3; high: V3 }
