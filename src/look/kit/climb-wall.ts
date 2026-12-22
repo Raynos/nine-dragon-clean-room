@@ -112,6 +112,17 @@ function yard(s: Shape, seed: number): void {
   s.box([-4.1, -.02, 4.9], [-3.5, .006, 5.5], IRON, { skip: 'y' }); for (let i = 0; i < 7; i++) s.box([-4.04, .004, 4.96 + i * .075], [-3.56, .009, 4.99 + i * .075], BLACK, { skip: 'y' });
 }
 
+/** Every lamp that reaches a dot of the wall is paid for there, and at its foot that was half of what the wall costs. So lamps of one kind that hang close together (a sign's two
+ * ends, the shop's three) shine as one from their middle, and a window's reaches only as far as one sees it */
+function fewer(all: Shape['lamps']): Shape['lamps'] {
+  const out: Shape['lamps'] = [], left = [...all];
+  for (let l = left.shift(); l; l = left.shift()) {
+    const same = [l]; for (let i = left.length - 1; i >= 0; i--) { const q = left[i]!; if (q.kind === l.kind && Math.hypot(q.at[0] - l.at[0], q.at[1] - l.at[1], q.at[2] - l.at[2]) < 2.5) same.push(...left.splice(i, 1)); }
+    const n = same.length, mid = (k: 0 | 1 | 2): number => same.reduce((m, q) => m + q.at[k], 0) / n; out.push({ ...l, at: [mid(0), mid(1), mid(2) + (n > 1 ? .25 : 0)], power: same.reduce((m, q) => m + q.power, 0) * (n > 1 ? .85 : 1), reach: n === 1 && l.kind === 'room' ? Math.min(l.reach, 4.8) : Math.max(...same.map((q) => q.reach)) });
+  }
+  return out;
+}
+
 /** a bulb under a small enamel shade, on an arm from the wall behind it */
 function bulb(s: Shape, [x, y, z]: V3, wall: number, power: number, cool = false): void {
   s.tube([[x, y + .16, wall], [x, y + .22, (wall + z) / 2], [x, y + .1, z]], .011, IRON, 5); s.tube([[x, y, z], [x, y + .1, z]], .1, p('metal-green', [.9, 1, .9], { grime: .6 }), 9, true); s.tube([[x, y - .05, z], [x, y + .01, z]], .042, plain(cool ? [.8, .95, 1] : [1, .74, .42], { glow: .8 }), 7, true);
@@ -160,7 +171,7 @@ export function climbWall(seed = 5): ClimbWall {
             const say = (what: string, out: number, up = 0, down = 0, more = 0): void => { hung.push({ what, z: f.z, box: [flat[0] - more, flat[1] + more, flat[2] - down, flat[3] + up], out }); };
             let busy = false;
             // somebody is at home
-            if (lit && (key[4] < .5 || (first && !k))) { if (key[4] < .3 && !beside && free(.35)) { say('neighbour', .35); const X = x + (key[5] - .5) * (w - .6), turn = between(r, -18, 18); people.push({ kind: WHO[people.length * 5 % 6]!, does: 'sill', at: [X, at[1], f.z], facing: turn * Math.PI / 180, seed: seedOf }); busy = true; } if (key[6] > .5) { const side = key[5] < .5 ? 0 : 1, wide = w * .46; s.at([at[0] + (side ? w - wide : 0), at[1], f.z - .03], 0, () => hungCloth(s, [0, wide], h - .02, h - .1, 0, dyed(pick(r, CLOTHS), { grime: .2 }), { folds: 5, deep: .02, seed: key[0] * 9, fine: .6 })); } }
+            if (lit && (key[4] < .5 || (first && !k))) { if (key[4] < .3 && !beside && free(.35)) { say('neighbour', .35); const X = x + (key[5] - .5) * (w - .6), turn = between(r, -18, 18); people.push({ kind: WHO[people.length * 5 % 6]!, does: 'sill', at: [X, at[1], f.z], facing: turn * Math.PI / 180, seed: Math.abs(seedOf) }); busy = true; } if (key[6] > .5) { const side = key[5] < .5 ? 0 : 1, wide = w * .46; s.at([at[0] + (side ? w - wide : 0), at[1], f.z - .03], 0, () => hungCloth(s, [0, wide], h - .02, h - .1, 0, dyed(pick(r, CLOTHS), { grime: .2 }), { folds: 5, deep: .02, seed: key[0] * 9, fine: .6 })); } }
             // before or over the window
             if (!busy && key[5] < .16 && free(.6, .1, .2, .1)) { say('cage', .6, .1, .2, .1); put('cage', x, at[1], f.z, { wide: w, high: h }); }
             else if (key[5] < .36 && free(1.2, .4, 0, .3)) { say('awning', 1.2, .4, 0, .3); const q = awningOf({ seed: seedOf, wide: w + .7, reach: 1.05 }), top = at[1] + h + .42; b.awnings.at([x, top, f.z], 0, () => awning(b.awnings, q)); for (const e of [-1, 1]) s.tube([[x + e * (w / 2 + .3), top - .85, f.z], [x + e * (w / 2 + .3), top - .42, f.z + 1]], .012, IRON, 5); }
@@ -224,5 +235,5 @@ export function climbWall(seed = 5): ClimbWall {
   for (const [x, y, f, power, cool] of [[-3.4, 3.1, 0, 15, 0], [4.2, 3, 0, 12, 1], [4.1, 9.9, 0, 11, 0], [3.6, 17.2, 0, 9, 0], [-2.6, 22.9, -3, 13, 0], [8.8, 23, -3, 13, 1], [3.9, 23.1, -3, 11, 0], [4.6, 33.6, -6, 14, 0], [-4.4, 33.7, -6, 11, 0], [3.4, 42.6, -9, 13, 0], [-3.4, 42.7, -9, 11, 0]] as const) bulb(s, [x, y, f + .42], f, power, !!cool);
   // his hook's iron, painted so that he finds it
   s.box([1.86, 31.06, -3.02], [2.14, 31.34, -2.94], IRON); s.tube([[2, 31.2, -2.96], [2, 31.2, -2.74], [2, 31.34, -2.68]], .035, plain([.8, .5, .08], { wet: .4 }), 8, true);
-  return { block: b, look: { shapes: { house: s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods }, lamps: s.lamps, solids, hung, people };
+  return { block: b, look: { shapes: { house: s }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods }, lamps: fewer(s.lamps), solids, hung, people };
 }
