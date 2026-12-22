@@ -35,6 +35,14 @@ describe('dressed rooms', () => {
     expect(n('noodle shop', 'a bowl for the empty stool')).toBe(1); expect(n('mah-jong den', 'a table top hung with its tiles on')).toBe(1); expect(n('umbrella mender', 'the oiled silk')).toBe(1); expect(n('radio girl', 'radio')).toBe(9); expect(n('radio girl', 'a dial on the patrol')).toBe(1);
     for (const v of small) for (const mark of ['a bowl for the empty stool', 'a table top hung with its tiles on', 'the oiled silk', 'a dial on the patrol']) if (!v.q.sheet.one.match(/kept empty|tiles are glued|oiled silk|nine radios/i)) expect(v.d.names).not.toContain(mark);
   });
+  it('leave out what the game puts there itself, and say where it stood', () => {
+    for (const [id, mark] of [['radio girl', 'a dial on the patrol'], ['umbrella mender', 'the oiled silk']] as const) {
+      const { q, s, d } = small.find((v) => v.q.sheet.id === id)!, b = new Shape(), e = dressRoom(b, q.sheet, { high: q.high, windows: q.windows, view: q.view, without: [mark] }), one = e.takes.find((v) => v.mark === mark)!, own = new Shape(); expect(e.names).not.toContain(mark); expect(d.takes.find((v) => v.mark === mark)!.at).toEqual(one.at);
+      if (id === 'radio girl') expect(e.names.filter((v) => v === 'radio').length).toBe(8);
+      // drawn again at its place it is the very same: together they are the whole room, and every one of its points is a point of that room
+      own.at(one.at, one.turn, () => one.draw(own)); expect(b.triangles + own.triangles).toBe(s.triangles); const key = (g: Shape): string[] => { const p = g.build().getAttribute('position'); return Array.from({ length: p.count }, (_, i) => `${p.getX(i).toFixed(3)} ${p.getY(i).toFixed(3)} ${p.getZ(i).toFixed(3)}`); }, all = new Set(key(s)), mine = key(own); expect(mine.filter((v) => all.has(v)).length / mine.length).toBeGreaterThan(.9);
+    }
+  });
   /** of 45 looks from 1.3 m behind him in a doorway to the people inside, how many something hides that hangs over the first two metres */
   const hidden = (s: Shape, at: string): number => {
     const v = way({ at, to: 'x' })!, inn = v.line < .6 ? 1 : -1, mid = (v.lo + v.hi) / 2, spot = (across: number, along: number, y: number): THREE.Vector3 => { const l = v.line + inn * along; return v.ax === 'x' ? new THREE.Vector3(l, y, across) : new THREE.Vector3(across, y, l); };
