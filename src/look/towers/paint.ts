@@ -1,0 +1,90 @@
+// The surface of a tower's front, for every box that clothe.ts and the city's outlines give: which stuff a house is made of (concrete, small
+// tiles, plaster that comes off, tin), windows of several sizes with frames, bars, curtains and people, air boxes under them, floors of
+// which whole blocks are lit or dark together, lit shop fronts, tin and cloth. All of it by formula from metres on the house: no picture is
+// read, so nothing repeats and nothing has to load. Whoever sets the light gives the uniforms (Air); this file only says what they do to a wall.
+//
+// Three distances in one formula: what is finer than a dot of the picture fades into its mean, or it would swim as one goes by.
+//
+// Cost: no draw; about 14 dice and 4 noises a dot.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { abs, dot, exp, float, floor, fract, fwidth, hash, length, luminance, max, mix, sin, smoothstep, step, vec2, vec3 } from '../tsl';
+import { mx_noise_float } from 'three/tsl';
+
+type N = any;
+/** how many homes have a lamp on (0 to 1) and how far shops are up; what falls on a wall from above and below; the last sun, the way to it, and the height above which it still lies on the houses */
+export interface Air { lit: N; power: N; sky: N; ground: N; sun: N; way: N; rim: N }
+/** `p` metres on the house (y in the city's), `flat` its own normal, `out` the world's; `y` the world's height, `top` metres to its upper edge, `kind` as in clothe.ts, `seed` 0 to 1 and another for each house */
+export interface HouseAt { p: N; flat: N; out: N; y: N; top: N; seed: N; kind: N; tint: N; /** the lesser of its half sizes along the ground, m: a broad floor has beams, pipes and lamps under it, a broad roof has lights on it */ broad?: N; /** what a neon tube or a sign close by throws on it (mesh.ts finds it) */ neon?: N }
+
+/** the daylight and the last sun on a wall that looks `out`, at the height `y` */
+export function falling({ sky, ground, sun, way, rim }: Air, out: N, y: N): N { return mix(ground, sky, out.y.mul(0.5).add(0.5)).mul(mix(float(0.7), float(1), abs(out.x))).mul(smoothstep(-250, -10, y).mul(0.7).add(0.3)).add((sun as N).mul(max(dot(out, way), 0)).mul(smoothstep(-6, 6, y.sub(rim)))); }
+export function houseColour(air: Air, { p, flat: nn, out, y, top, seed, kind, tint, neon, broad: size }: HouseAt): N {
+  const { sky, ground, lit, power, sun, way, rim } = air, is = (k: number): N => step(abs(kind.sub(k)), 0.4), wall: N = step(abs(nn.y), 0.5), homes: N = is(1).mul(wall), shop: N = is(3).mul(wall), tin: N = is(5), cloth0: N = is(6), across: N = mix(p.x, p.z, step(0.5, abs(nn.x)));
+  // (the dice of a home are whole numbers: with a fraction in them they fell anew from dot to dot, and a lit window was full of grain)
+  const house: N = floor(seed.mul(9173).add(0.5)), side: N = floor(nn.x.mul(2).add(nn.z.mul(5)).add(8.5)), die = (k: number): N => hash(house.add(k)), own = (a: N, k: number): N => hash(a.x.add(400).mul(37).add(a.y.add(400).mul(517)).add(house).add(side.mul(71)).add(k));
+  const broad: N = die(5).mul(1.6).add(1.8), cell: N = vec2(across.div(broad).add(seed.mul(17)), p.y.div(3)), id: N = floor(cell), f: N = fract(cell), blur: N = max(fwidth(cell.x), fwidth(cell.y)), fine: N = smoothstep(0.9, 0.3, blur);
+  const w: N = own(id, 0), w2: N = fract(w.mul(97.3)), w3: N = fract(w.mul(391.7)), w4: N = fract(w.mul(1553.9)), column: N = own(vec2(id.x, 7), 61);
+  // each column of rooms has its own sort of window: a bathroom's small one high up, an ordinary one, a broad one, a door on to a sill. (m from the middle of the bay, and from the floor)
+  const small: N = step(column, 0.17), tall: N = step(0.86, column), wide: N = step(0.6, column).mul(tall.oneMinus()), room0: N = broad.mul(0.5).sub(0.16);
+  const half: N = vec2(mix(mix(mix(w3.mul(0.12).add(0.48), room0.mul(w3.mul(0.2).add(0.76)), wide), float(0.42), tall), float(0.25), small).min(room0), mix(mix(w2.mul(0.16).add(0.6), float(0.98), tall), float(0.27), small)), mid: N = mix(mix(float(1.62), float(1.16), tall), float(2.02), small);
+  const q: N = vec2(f.x.sub(0.5).mul(broad).add(w2.sub(0.5).mul(max(room0.sub(half.x), 0)).mul(1.5)), f.y.mul(3).sub(mid)), soft: N = max(blur.mul(1.4), 0.012), near: N = smoothstep(0.05, 0.014, blur);
+  const box = (at: N, size: N): N => { const d: N = abs(at).sub(size); return smoothstep(soft, soft.negate(), max(d.x, d.y)); }, there: N = step(0.12, own(vec2(id.x, 3), 31)).mul(step(0.07, own(id, 83))).mul(homes), pane: N = box(q, half).mul(there), hole: N = box(q.add(vec2(0.03, -0.05)), half.add(0.09)).mul(there);
+  // close by: a frame, a post in the middle and a bar under the top light; a curtain at one side, or a blind half down, in somebody's colour
+  const bar = (v: N, thick: number): N => smoothstep(float(thick).add(soft.mul(0.6)), float(thick).sub(soft.mul(0.6)), abs(v)), posts: N = bar(fract(q.x.div(0.62)).sub(0.5).mul(0.62), 0.025).mul(wide), frame: N = max(max(max(bar(q.x, 0.025), posts), bar(q.y.sub(half.y.mul(0.46)), 0.025)), box(q, half.sub(0.05)).oneMinus()).mul(near), drawn: N = step(w4, 0.46), blind: N = step(0.7, w4), hand: N = mix(float(-1), float(1), step(0.5, w2));
+  const cloth: N = max(drawn.mul(step(half.x.mul(fract(w4.mul(7)).mul(1.5).sub(0.6)), q.x.mul(hand))), blind.mul(step(fract(w4.mul(11)).mul(0.9).sub(0.3), q.y))), fold: N = sin(q.x.mul(46).add(w2.mul(9))).mul(0.12).mul(drawn).mul(near).add(1), dye0: N = fract(w4.mul(37)), dye: N = mix(mix(vec3(1, 0.93, 0.8), vec3(1, 0.42, 0.3), step(0.55, dye0)), mix(vec3(0.5, 0.85, 0.72), vec3(1, 0.75, 0.3), step(0.88, dye0)), step(0.74, dye0));
+  // blocks of five by three homes are bright or dark together
+  // (and a third of the houses are as good as dark, some are awake from top to bottom, and here and there a whole floor is: a workshop, a restaurant)
+  const awake: N = die(613), much: N = mix(float(0.18), awake.sub(0.26).max(0).mul(1.7).add(0.7), step(0.26, awake)), floorOn: N = step(0.965, own(vec2(9, id.y), 51)).mul(step(0.2, awake)).mul(step(0.1, lit)), crowd: N = own(floor(id.div(vec2(5, 3))), 21).mul(much.min(1.3)), on: N = max(step(w, (lit as N).mul(crowd.mul(0.62).add(0.09)).mul(much.mul(0.35).add(0.75))), floorOn);
+
+  // ---------------------------------------------------------------- what the wall is made of
+  const stuff: N = die(77), tiled: N = step(0.42, stuff).mul(step(stuff, 0.6)).mul(homes), plaster: N = step(0.6, stuff).mul(step(stuff, 0.92)).mul(homes), sheet: N = max(tin, step(0.92, stuff).mul(homes));
+  const broadStain: N = mx_noise_float(vec3(across.mul(0.11), p.y.mul(0.1), seed.mul(40))) as N, drip: N = mx_noise_float(vec3(across.mul(0.9), p.y.mul(0.06), seed.mul(9))) as N, spots: N = mx_noise_float(vec3(across.mul(0.55), p.y.mul(0.5), seed.mul(23))) as N;
+  // plaster has come off in patches with an edge; here and there somebody has mended the wall in another colour
+  const off: N = smoothstep(0.16, 0.24, spots.add(broadStain.mul(0.5))).mul(plaster), grey: N = vec3(luminance(tint).mul(0.75).add(0.06)), mend: N = step(0.9, own(vec2(floor(id.x.div(2)), id.y), 41)).mul(homes).mul(0.35);
+  const rib = (v: N, step0: number, b: N): N => sin(v.div(step0).mul(6.2832)).mul(smoothstep(0.9, 0.3, b)), joint = (v: N, n: number): N => { const c: N = v.div(n), b: N = fwidth(c); return smoothstep(0.1, 0.04, abs(fract(c).sub(0.5)).sub(0.5).abs()).mul(smoothstep(0.6, 0.15, b)); };
+  const fineTiles: N = max(joint(across, 0.3), joint(p.y, 0.3)).mul(tiled).mul(0.16), ribs: N = rib(mix(across, p.x.add(p.z), step(0.5, abs(nn.y))), 0.36, fwidth(across.div(0.36))).mul(sheet).mul(0.2);
+  const rust: N = smoothstep(0.02, 0.4, spots.add(drip.mul(0.6))).mul(sheet).mul(0.6);
+  // rain runs down from the upper edge and from under each sill; and under each floor's edge lies a shade
+  const slab: N = smoothstep(0.94, 1, f.y).add(smoothstep(0.05, 0, f.y)).mul(homes).mul(fine).mul(step(0.35, die(19))), wash: N = smoothstep(-0.1, 0.5, drip).mul(exp(top.mul(-0.16))).mul(wall).mul(0.5), tongue: N = smoothstep(0.55, 0, abs(q.x)).mul(smoothstep(half.y.negate().sub(0.02), half.y.negate().sub(0.2), q.y)).mul(there).mul(w3.mul(0.45)).mul(fine), eaves: N = smoothstep(0.62, 0.92, f.y).mul(0.3).mul(homes).mul(fine);
+  const paint: N = mix(mix(mix(tint, grey, off), tint.mul(vec3(0.7, 0.95, 1.15)), mend), vec3(0.2, 0.085, 0.045), rust), stone: N = paint.mul(broadStain.mul(0.42).add(drip.mul(0.2)).add(0.96)).mul(float(1).sub(slab.mul(0.35))).mul(eaves.oneMinus()).mul(wash.oneMinus()).mul(tongue.oneMinus()).mul(fineTiles.oneMinus()).mul(ribs.add(1)).mul(float(1).sub(is(0).mul(max(joint(mix(across, p.x, step(0.5, abs(nn.y))), 2.4), joint(mix(p.y, p.z, step(0.5, abs(nn.y))), 3)).mul(0.3).add(smoothstep(0.05, 0.5, drip.add(spots.mul(0.5))).mul(0.3)))));
+  const day: N = mix(ground, sky, nn.y.mul(0.5).add(0.5)).mul(mix(float(0.7), float(1), abs(out.x))).mul(smoothstep(-250, -10, y).mul(0.7).add(0.3)), late: N = (sun as N).mul(max(dot(out, way), 0)).mul(smoothstep(-6, 6, y.sub(rim))), falls: N = neon ? day.add(late).add(neon.mul(power)) : day.add(late);
+
+  // ---------------------------------------------------------------- windows
+  // the room: brightest under its lamp, dim in the corners. Most have a warm bulb, some a cold tube, a few a red one
+  // (the street kit's lamps, LIT in ../street/dress.ts: five warm ones, then a cold tube, a red one, a green one, a pink one)
+  const cold: N = step(0.83, w3).mul(floorOn.oneMinus()), red: N = step(0.925, w3), jade: N = step(0.945, w3), pink: N = step(0.96, w3), warm: N = mix(vec3(1, 0.53, 0.24), vec3(1, 0.74, 0.48), w2), hue: N = mix(warm, mix(mix(mix(vec3(0.57, 0.82, 1), vec3(1, 0.29, 0.19), red), vec3(0.55, 1, 0.62), jade), vec3(1, 0.41, 0.63), pink), cold), lamp: N = exp(q.x.sub(w4.sub(0.5).mul(0.5)).pow(2).mul(-3).sub(q.y.sub(0.35).pow(2).mul(1.6))).mul(0.9).add(0.35);
+  const at: N = vec2(q.x.sub(w2.sub(0.5).mul(half.x)), q.y.add(half.y.mul(0.5))), person: N = max(smoothstep(0.15, 0.12, length(at.sub(vec2(0, 0.28)).mul(vec2(1.15, 1)))), smoothstep(0.02, -0.02, max(abs(at.x).sub(0.24), at.y.sub(0.08)))).mul(step(0.86, fract(w2.mul(53)))).mul(smoothstep(0.12, 0.04, blur));
+  const room: N = hue.mul(w3.mul(w3).mul(2).add(0.55)).mul(mix(vec3(lamp), dye.mul(0.5).mul(fold), cloth)).mul(frame.mul(0.85).oneMinus()).mul(person.mul(0.88).oneMinus());
+  // bars before some of them, let into the wall or standing out: a cage. From afar only a duller window
+  const caged: N = step(own(id, 97), die(29).mul(0.7)).mul(there).mul(small.oneMinus()), cage: N = box(q.add(vec2(0, 0.1)), half.add(vec2(0.14, 0.2))).mul(caged), bars: N = max(max(bar(fract(q.x.div(0.15)).sub(0.5).mul(0.15), 0.013), bar(fract(q.y.div(0.55)).sub(0.5).mul(0.55), 0.016)).mul(near), smoothstep(0.014, 0.05, blur).mul(0.25)).mul(cage).mul(0.85);
+  // a lamp on the wall here and there, over a door or a landing: a bright spot and its warm cone down the wall
+  const lampAt: N = vec2(q.x.sub(half.x.add(0.28).mul(hand)), q.y.sub(half.y.add(0.12))), bulb: N = step(0.92, own(id, 131)).mul(homes).mul(lit.mul(0.5).add(0.5)).mul(power).mul(fine), cone: N = exp(length(lampAt.mul(vec2(1.5, mix(float(3), float(0.75), step(lampAt.y, 0))))).mul(-1.7)).mul(smoothstep(0, 0.14, f.x)).mul(smoothstep(1, 0.86, f.x)).mul(smoothstep(0, 0.12, f.y)), lamped: N = vec3(1, 0.58, 0.27).mul(bulb).mul(cone).mul(3.2), spark: N = vec3(1, 0.7, 0.4).mul(bulb).mul(smoothstep(0.11, 0.05, length(lampAt))).mul(4);
+  const windows: N = mix(vec3(1, 0.6, 0.3).mul(lit).mul(crowd.mul(0.13).add(0.015).add(floorOn.mul(0.2))), room.mul(on).mul(pane).mul(bars.oneMinus()), fine).mul(homes).mul(2.5);
+  // (some of a lamp's light lies on the sill and the wall round its window)
+  const beyond: N = length(max(abs(q).sub(half), 0)), spill: N = hue.mul(on).mul(there).mul(exp(beyond.mul(-3.2))).mul(smoothstep(0, 0.12, f.x)).mul(smoothstep(1, 0.88, f.x)).mul(smoothstep(0, 0.1, f.y)).mul(smoothstep(1, 0.9, f.y)).mul(fine).mul(1.5);
+  // a pane with nobody home: some hold the sky, behind some hangs a pale curtain, the rest are dark. That is most of what one sees by day
+  const glass: N = mix((sky as N).mul(w3.mul(w3).mul(0.42).add(0.05)).mul(q.y.mul(0.5).add(0.9)), dye.mul(falls).mul(0.34).mul(fold), cloth.mul(step(0.35, w2))).mul(pane).mul(on.oneMinus()).mul(frame.mul(0.6).oneMinus()).mul(bars.oneMinus()).mul(fine);
+  // the air box under a window: pale, with a dark round in it and a stain below
+  const boxed: N = step(own(id, 113), 0.3).mul(there), ac: N = vec2(q.x.sub(hand.mul(0.12)), q.y.add(half.y).add(0.36)), unit: N = box(ac, vec2(0.38, 0.23)).mul(boxed).mul(fine), fan: N = smoothstep(0.19, 0.16, length(ac.sub(vec2(-0.12, 0)))).mul(near.mul(0.6).add(0.2));
+  const wallNow: N = mix(stone, vec3(0.5, 0.49, 0.45).mul(fan.mul(0.75).oneMinus()), unit.mul(0.85)).mul(falls.add(spill).add(lamped)).mul(mix(float(1), float(0.34), hole.mul(fine))).mul(pane.mul(fine).mul(frame.oneMinus()).mul(0.9).oneMinus());
+
+  // ---------------------------------------------------------------- what is not a home
+  // a terrace: one long bright strip under its edge. A shop front: bays of three metres, each with its own light and wares, some with the shutter down
+  const strip: N = vec3(1, 0.55, 0.24).mul(is(2)).mul(mix(float(0.25), smoothstep(0.25, 0.4, fract(across.div(2.2))).mul(0.8).add(0.3), fine)).mul(wall.mul(0.9).add(step(nn.y, -0.5).mul(1.5))).mul(power), crown: N = smoothstep(1.4, 0.2, top).mul(wall).mul(0.16);
+  const bays: N = across.div(2.9).add(seed.mul(31)), bay: N = floor(bays), bx: N = fract(bays), bb: N = fwidth(bays), open: N = step(0.2, own(vec2(bay, 1), 7)), b1: N = own(vec2(bay, 2), 9), b2: N = fract(b1.mul(61)), up: N = p.y.sub(floor(p.y.div(3)).mul(3)), shelf: N = floor(up.mul(2.6)), rack: N = across.mul(shelf.mul(0.9).add(2.1)).add(shelf.mul(0.37)), ware: N = own(vec2(floor(rack).add(40), shelf), 17), stands: N = smoothstep(0.06, -0.06, fract(up.mul(2.6)).sub(ware.mul(0.5).add(0.22))).mul(smoothstep(0.03, -0.03, abs(fract(rack).sub(0.5)).sub(ware.mul(0.2).add(0.2)))).mul(step(0.25, fract(ware.mul(31)))), goods: N = mix(vec3(1), mix(mix(vec3(1, 0.35, 0.22), vec3(0.55, 0.9, 0.5), step(0.4, ware)), vec3(1, 0.85, 0.5), step(0.65, ware)), smoothstep(0.3, 0.1, bb).mul(0.5).mul(stands)).mul(mix(float(0.85), mix(float(0.95), ware.mul(0.5).add(0.25), stands), smoothstep(0.3, 0.1, bb)));
+  const glow: N = mix(mix(vec3(1, 0.52, 0.2), vec3(1, 0.78, 0.5), b2), vec3(0.75, 1, 0.92), step(0.86, b1)).mul(goods).mul(smoothstep(0.1, 1.7, up).mul(0.7).add(0.3)).mul(step(abs(bx.sub(0.5)), 0.44)).mul(open).mul(b2.mul(1.5).add(0.9)).mul(shop).mul(power).mul(1.15);
+  // cloth lets a little light through; tin catches the shops' lamps from beneath
+  const soft0: N = cloth0.mul(0.28).mul(step(-0.5, nn.y)), beneath: N = max(tin, cloth0).mul(step(nn.y, -0.5)).mul(power).mul(0.5);
+  // a cage: bars before a dark room that has a little light of its own. From afar their mean
+  const caged0: N = is(8).mul(wall), line0 = (v: N, n: number, t: number): N => { const c: N = v.div(n), b: N = fwidth(c); return mix(smoothstep(t + 0.06, t, abs(fract(c).sub(0.5))), float(t * 2.2), smoothstep(0.25, 0.7, b)); }, grid: N = max(line0(across, 0.17, 0.09), line0(p.y, 0.5, 0.045)), inner: N = tint.mul(0.3).mul(falls).add(vec3(1, 0.6, 0.3).mul(step(0.5, fract(seed.mul(57)))).mul(lit).mul(0.42).mul(smoothstep(0.3, 1.2, top))), lattice: N = mix(inner, stone.mul(falls), grid);
+  // leaves: dark below and inside, light where they look up, in clumps
+  const leaves: N = is(10), clump: N = (mx_noise_float(p.mul(2.6)) as N).mul(0.5).add((mx_noise_float(p.mul(7)) as N).mul(0.35)).add(0.75).max(0.15), green: N = mix(vec3(luminance(tint)), tint, 0.6).mul(1.5).mul(falls).mul(clump).mul(smoothstep(-0.9, 0.8, nn.y).mul(0.75).add(0.3));
+  // under a broad floor: beams across, pipes along, damp where it leaks, and a lamp in some of its bays with its pool of light
+  const great: N = size ? smoothstep(1, 1.8, size).mul(max(is(0), is(1))) : float(0), under: N = step(nn.y, -0.5).mul(great), over: N = step(0.5, nn.y).mul(great), sharp = (v: N, n: number, t: number): N => { const c: N = v.div(n), b: N = fwidth(c); return mix(smoothstep(t + 0.03, t, abs(fract(c).sub(0.5))), float(t * 2), smoothstep(0.12, 0.45, b)); };
+  const bays2: N = vec2(p.x, p.z).div(5.2), at2: N = fract(bays2).sub(0.5).mul(5.2), die2: N = hash(floor(bays2.x).add(900).mul(91).add(floor(bays2.y).add(900).mul(733)).add(house)), tight: N = smoothstep(0.35, 0.1, max(fwidth(bays2.x), fwidth(bays2.y))), hangs: N = step(die2, 0.5).mul(power), pool: N = mix(float(0.1), exp(length(at2).mul(-0.85)), tight).mul(hangs), lampHue: N = mix(vec3(1, 0.56, 0.24), vec3(0.75, 0.92, 1), step(die2, 0.07));
+  const beams: N = sharp(p.x, 2.6, 0.07).mul(0.55), pipes: N = sharp(p.z.add(die2.mul(0)), 3.4, 0.035), damp: N = smoothstep(0, 0.45, mx_noise_float(vec3(p.x.mul(0.35), seed.mul(9), p.z.mul(1.1))) as N).mul(0.5), below: N = paint.mul(falls.add(lampHue.mul(pool).mul(2.4))).mul(beams.oneMinus()).mul(damp.oneMinus()).add(vec3(0.3, 0.16, 0.1).mul(pipes).mul(falls.add(lampHue.mul(pool).mul(2)))).add(lampHue.mul(hangs).mul(smoothstep(0.2, 0.12, length(at2))).mul(tight).mul(4));
+  // (from above a broad flat thing is patched felt with puddles of light from hatches, stairs and stalls)
+  const hatch: N = step(0.62, die2).mul(power).mul(mix(float(0.05), exp(length(at2.sub(vec2(fract(die2.mul(17)).sub(0.5), fract(die2.mul(71)).sub(0.5)).mul(2.6))).mul(-1.15)), tight)), above: N = paint.mul(mix(float(0.62), float(0.95), hash(floor(vec2(p.x, p.z).div(2.7).x).mul(37).add(floor(p.z.div(3.9)).mul(311)).add(house)))).mul(falls.add(lampHue.mul(hatch).mul(2.6))).mul(damp.mul(0.6).oneMinus());
+  // (a lamp or a tube of neon has only its own light)
+  return mix(mix(mix(mix(mix(wallNow, below, under), above, over), lattice, caged0), green, leaves).mul(shop.mul(open).mul(0.6).oneMinus()).add(paint.mul(sky).mul(crown.add(soft0))).add(paint.mul(vec3(1, 0.55, 0.26)).mul(beneath)).add(windows).add(spark).add(glass).add(strip).add(glow), tint.mul(power).mul(2.6), is(7));
+}
