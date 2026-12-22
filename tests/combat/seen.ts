@@ -1,7 +1,7 @@
 // What a camera shows of a foe, worked out apart from the camera's own code: points all over the body, each one
 // on the screen or not, behind a wall or not, behind the hero or not.
 import RAPIER from '@dimforge/rapier3d-compat';
-import type { SpringCamera } from '../../src/actors/camera';
+import { NEAR, type SpringCamera } from '../../src/actors/camera';
 import type { Vec } from '../../src/core/hook';
 import { G_PLATFORM, G_VEIL, G_WORLD, groups, type Physics } from '../../src/core/physics';
 import type { Foe } from '../../src/foes/foe';
@@ -56,8 +56,12 @@ export function heroCover(cam: SpringCamera, aspect: number, feet: Vec): number 
   }
   return n / (nx * ny);
 }
-export const inSolid = (cam: SpringCamera, phys: Physics): boolean =>
-  !!phys.world.intersectionWithShape(cam.eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(M.lensRadius - 0.005), undefined, SOLID);
+/** the lens is in something solid. With `feet`, his, it is asked of the picture: right at a wall the picture begins nearer to the lens (cam.near), so less
+ *  room will do; and a wall it comes in through is cut away (cam.behind), so then the place where the picture towards his chest begins may not be in one */
+export function inSolid(cam: SpringCamera, phys: Physics, feet?: Vec): boolean {
+  if (feet && cam.behind) return phys.holds(0.02, cam.begins({ x: feet.x, y: feet.y + 1.25, z: feet.z }));
+  return !!phys.world.intersectionWithShape(cam.eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball((M.lensRadius - 0.005) * (feet ? Math.min(1, cam.near / NEAR) : 1)), undefined, SOLID);
+}
 /** the share of the hero that is in the picture: hips, chest and head, on the screen, with no wall before them and the lens not in their coat */
 export function heroIn(cam: SpringCamera, phys: Physics, aspect: number, feet: Vec): number {
   if (!cam.heroShown) return 0;

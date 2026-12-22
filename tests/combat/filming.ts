@@ -57,7 +57,7 @@ export async function film(place: string, aspect: number, fps: number, seeds: re
     let framing: Framing | null = null;
     r.film(aspect, fps, (cam) => {
       out.all++;
-      if (inSolid(cam, r.fight.phys)) out.solid++;
+      if (inSolid(cam, r.fight.phys, r.hero.pos)) out.solid++;
       const f = attacker(r.fight);
       if (!f) return;
       out.frames++;
