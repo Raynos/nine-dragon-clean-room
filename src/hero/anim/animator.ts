@@ -109,6 +109,8 @@ const LIES = [
 ] as const;
 /** from here on in a stagger (share of it) he is on his way back into the way he stands */
 const REEL_ENDS = 0.42;
+/** how far down the hips go in a full dip (HeroState.dips; m, on somebody 1.75 m tall) */
+const DIPS = 0.21;
 export const KNEE = { knee: 0.34, over: [1.15, 1.75], rise: [0, 0.5, 1.15] } as const;
 /**
  * Struck (Animator.struck): the body is at its furthest `peak` s after the blow and back in `dur`. How far, for a blow of
@@ -183,7 +185,7 @@ export class Animator {
   private wSit = 0; private wCower = 0; private seat = 0.46;
   private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
-  private downLies = 0; private downCrumples = false; private wThrown = 0; private thrownT = 0; private wRope = 0; private ropeT = 0; private hauls = 0; private haul = 0;
+  private dipsNow = 0; private downLies = 0; private downCrumples = false; private wThrown = 0; private thrownT = 0; private wRope = 0; private ropeT = 0; private hauls = 0; private haul = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private downGets = 0; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
@@ -607,6 +609,9 @@ export class Animator {
       if (this.leans > 0.01) { const a = LEANS[0] * this.leans; p.hipsRot.x += 0.4 * a; p.spine.x += 0.35 * a; p.chest.x += 0.25 * a; p.neck.x -= 0.3 * a; p.head.x -= 0.5 * a; }
       this.swordInHand = true;
     }
+    // (into his knees, and all of him with it: what he holds goes down as far as he does)
+    this.dipsNow = st.dips !== undefined && m === 'move' ? st.dips : damp(this.dipsNow, 0, 12, dt);
+    if (this.dipsNow > 0.002) { const k = this.dipsNow, down = DIPS * s * k; p.hips.y -= down; p.handL.pos.y -= down; p.handR.pos.y -= down; p.hipsRot.x += 0.1 * k; p.head.x -= 0.1 * k; }
     // ---- whatever he goes over to, he goes from the pose he was last seen in
     {
       const a = st.action, b = st.blow;

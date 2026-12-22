@@ -5,6 +5,7 @@ import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
+import { lukBlow, lukStands, turned } from '../foes/clips/luk';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, STANDS } from '../foes/clips';
 import { worn } from '../foes/clips/crew';
 import { bodiesOf, thingOf, type Thing } from '../foes/clips/things';
@@ -121,12 +122,27 @@ export class FoeBody {
     this.thing = own?.bare ? thingOf(foe.kind.id, this.body) : null;
   }
   /** the next man in the same body: of the same kind, somewhere else, and with nothing of what was done to the last one (foes/m1.ts makes its bodies beforehand) */
-  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; return this; }
+  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
   readonly thing: Thing | null;
   /** struck: he is lit for three pictures */
   private lit = 0;
+  private after = ''; private kneels = 0;
+  /** Luk (foes/bosses/luk.ts, clips/luk.ts): how he stands goes by his part, his shoulder and his breath, and his knees by his mind */
+  private luk(f: Foe, st: HeroState, dt: number): void {
+    const { look, part = 1, shift = 0 } = f.mind as unknown as { look: { stance?: string; side?: number; k?: number }; part?: number; shift?: number }, side = look.side ?? 1, a = f.act?.a.id;
+    if (a) this.after = a;
+    st.dips = look.k ?? 0;
+    if (look.stance === 'knee') { this.kneels += dt; st.mode = 'down'; st.grounded = true; st.armed = false; st.stance = st.clip = st.action = st.life = st.lookAt = null; st.down = { t: Math.min(1, this.kneels), knee: true }; return; }
+    if (st.mode !== 'move') return;
+    if (!st.action) { st.stance = lukStands({ stance: look.stance ?? 'cans', side, part, after: this.after }); this.life.heat = look.stance === 'spent' ? 0.1 : 0.5; st.life = this.life; }
+    const clip = a && st.clip === null ? lukBlow(a, side) : null, act = f.act;
+    if (clip && act) {
+      const wind = act.tell.strikeAt - act.tell.t0, told = !act.tell.struck, u = clockOf(told ? Math.min(wind - 1e-3, f.fight.time - act.tell.t0) : wind + Math.max(0, act.t), wind, act.a.recover);
+      st.action = null; st.clip = { name: clip as never, u }; st.facing = f.facing + turned(clip, u);
+    } else if (look.stance === 'shift') { const u = 3 * (1 - shift / 0.9); st.clip = { name: 'luk_shift' as never, u: side > 0 ? 3 - u : u }; }
+  }
   draw(dt: number, hero: Vec, move: string): void {
     this.lit = this.foe.struck !== this.last ? 3 : this.lit - 1;
     this.body.lit.setScalar(this.lit > 0 ? 0.012 : 0);
@@ -175,6 +191,7 @@ export class FoeBody {
       st.hookTarget = act.tell.to ?? { x: hero.x, y: hero.y + 1.2, z: hero.z };
       st.face = told ? FACES.wind : FACES.blow;
     }
+    if ((f.kind.id as string) === 'luk') this.luk(f, st, dt);
     this.body.update(dt, st);
     if (this.thing?.follow) { this.body.group.updateMatrixWorld(true); this.thing.follow(st.clip?.u ?? 0); }
   }
