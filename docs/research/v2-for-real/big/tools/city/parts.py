@@ -20,7 +20,7 @@ RUNS={
 def said(f):
     """a zero in the storm counts only if core.py says that the run is an answer"""
     if not f: return ''
-    return f"  VERDICT {f['verdict']}{'' if f['verdict'] else ', SO NO NUMBER OF THIS RUN COUNTS'}: no rest {f['norest']}, sunk {f['sunk']}, skids {f['skids']}; feet that lift in a gust, in any round: {len(f['up'])}, at most {f['most']} at once {f['up'][:4]}, deepest {f['deep'][0]*1000:.0f} mm at {f['deep'][1]}"+(f", no end in {f['noend']} of {f['gusts']} gusts" if f['noend'] else '')+' '
+    return f"  VERDICT {f['verdict']}{'' if f['verdict'] else ', SO NO NUMBER OF THIS RUN COUNTS'}: no rest {f['norest']}, sunk {f['sunk']}, skids {f['skids']}, gusts without an end in all rounds {f['gusts_open']}; feet that lift in a gust, in any round: {len(f['up'])}, at most {f['most']} at once {f['up'][:4]}, deepest {f['deep'][0]*1000:.0f} mm at {f['deep'][1]}"+(f", no end in {f['noend']} of {f['gusts']} gusts" if f['noend'] else '')+' '
 def hit(g,names): return any(g==n or g.startswith(n+'.') or (n.endswith('*') and g.startswith(n[:-1])) for n in names.split(','))      # the same rule as teststand.pick
 def cover(pieces):
     c=collections.Counter(q['g'] for q in pieces); top=collections.defaultdict(lambda:[0,set(),0])

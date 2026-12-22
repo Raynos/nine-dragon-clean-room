@@ -71,13 +71,13 @@ class Watched(core.Run):
     def verdict(self): return bool(super().verdict and all(e['tried'] for e in getattr(self,'seen_gusts',[])))      # a gust with lifting feet that was never worked out is no answer
 def own_names():
     """stops if core.py uses one of the watcher's names, or no longer has a step that it looks into"""
-    t=open(core.__file__).read(); bad=sorted(set(re.findall(r'\bseen_\w+',t)))+[n for n in ('gusts','_stiff','_push_over','verdict','restless') if not hasattr(core.Run,n) and f'self.{n} =' not in t]
+    t=open(core.__file__).read(); bad=sorted(set(re.findall(r'\bseen_\w+',t)))+[n for n in ('gusts','_stiff','_push_over','verdict','restless','gusts_open_') if not hasattr(core.Run,n) and f'self.{n} =' not in t]
     if bad: raise SystemExit(f'teststand.py: its watcher and core.py do not fit together: {bad}')
 own_names()
 def feet(r):
     """for the line beside each number: feet that lift in a gust, how deep the deepest foot goes, gusts without an end, and core.py's own word on whether the run is an answer"""
     w=getattr(r,'seen_gusts',[]); c=r.c; f=np.flatnonzero(c.basal&c.earth&r.on); N=np.einsum('mc,cj->mj',r.mix,r.Q[:,f,0]) if len(f) else np.zeros((1,1)); d=(np.maximum(N,0)/np.maximum(c.k[f,0],1e-6)).max(0) if len(f) else np.zeros(1); m=int(d.argmax()); s=r.summary()
-    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],most=max([len(e['off']) for e in w] or [0]),deep=deep,noend=sum(not e['end'] or not e['tried'] for e in w),gusts=len(w),verdict=r.verdict,**{k:s[k] for k in ('norest','sunk','skids')})
+    up=collections.Counter(i for e in w for i in e['off']); deep=max([(float(d[m]),c.pieces[c.pc[c.jb[f[m]]]]['id'] if len(f) else '')]+[(e['down'],e['at']) for e in w]); return dict(up=[i for i,_ in up.most_common()],most=max([len(e['off']) for e in w] or [0]),deep=deep,noend=sum(not e['end'] or not e['tried'] for e in w),gusts=len(w),verdict=r.verdict,**{k:s.get(k,'not told') for k in ('norest','sunk','skids','gusts_open')})
 RING=re.compile(r'(lantern|gauge|well|drum)\.\d+\.\d+(\.low\d+)?|u\.new\.(sill\d+|\d+\.\d+)')      # the pieces of the round walls
 def strips(c):
     """short upright seams between the walls of a round tower: what 0.1 to 2.5 m of height holds together tears first, and a drawing should have an open joint there. Named, not judged"""

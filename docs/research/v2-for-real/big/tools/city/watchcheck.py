@@ -14,8 +14,10 @@ def say(what,ok,more): global bad; bad+=not ok; print(f"{'right' if ok else 'WRO
 a=go(core.Run).summary(); w=go(T.Watched); b=w.summary(); f=T.feet(w)
 say('the old arch falls, watched or not',a['fell']==b['fell']>2000 and a['norest']==b['norest'],f"core.py alone {a['fell']} of {a['of']}, through teststand.py {b['fell']} of {b['of']}; verdict {a['verdict']} and {b['verdict']}; {f['gusts']} gusts with lifting feet, {f['noend']} without an end")
 say('every gust was worked out at least once',f['gusts']>0 and all(e['tried'] for e in w.seen_gusts),f"fewest looks at the stiffness in one gust: {min(e['tried'] for e in w.seen_gusts)}")
-try: r=go(T.Watched,lambda r:setattr(r,'tries',0)); say('no try, no answer',not r.verdict and not r.summary()['verdict'],f"verdict {r.verdict}, fell {r.summary()['fell']}")
+keep=core.GUST_TRIES; core.GUST_TRIES=0      # core.py's limit, a name of its module since 4da7a57e
+try: r=go(T.Watched); say('no try, no answer',not r.verdict and not r.summary()['verdict'],f"verdict {r.verdict}, fell {r.summary()['fell']}")
 except Exception as e: say('no try, no answer',True,f'the run stops: {type(e).__name__}: {str(e)[:120]}')
+core.GUST_TRIES=keep
 with tempfile.NamedTemporaryFile('w',suffix='.py') as t:
     t.write(open(core.__file__).read()+'\n# self.seen_gusts = 0\n'); t.flush(); old=core.__file__; core.__file__=t.name
     try: T.own_names(); say('a taken name is found',False,'it went on')
