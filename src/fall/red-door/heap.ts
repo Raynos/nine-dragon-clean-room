@@ -19,19 +19,20 @@ export function heapTop(x: number, z: number): number | null {
 
 /** the way in of the recording's mound (`passage` in mound.ts), x and z from and to; and the way up beside it: open, the hole is left out, and nothing lies on either */
 const HOLE = { from: 6.75, to: 8.75 }, WAY = { x: 5, half: 0.9 }, inHole = (x: number, z: number, off = 0): boolean => [x, z].every((o) => o > HOLE.from - off && o < HOLE.to + off);
-/** `pieces`: slabs, bricks and iron that lie on it; `open`: with the hole of the way in, whose floor and walls the place itself draws */
-export function drawHeap(s: Shape, paint: HeapPaints, pieces = 320, open = false): void {
+/** `pieces`: slabs, bricks and iron that lie on it; `open`: with the hole of the way in, whose floor and walls the place itself draws; `till`: at this x it was cleared
+ *  away beyond that z, and stands there with an upright side */
+export function drawHeap(s: Shape, paint: HeapPaints, pieces = 320, open = false, till: (x: number) => number = () => Infinity): void {
   // (broken ground, not a clean slope: every point of it a little up or down, but for its foot, which stays under the street)
   const at = (i: number, k: number): V3 | null => { const h = raw(i, k); return h === null ? null : [-(H.u + i * H.cell), h / 100 + (h > 30 && !(open && inHole(-(H.u + i * H.cell), -(H.v + k * H.cell), 0.01)) ? (hash2(i * 7 + 3, k * 13 + 5) - 0.5) * 0.5 : 0), -(H.v + k * H.cell)]; };
   const hole = (i: number, k: number): boolean => open && inHole(-(H.u + (i + 0.5) * H.cell), -(H.v + (k + 0.5) * H.cell));
-  const cell = (i: number, k: number): [V3, V3, V3, V3] | null => { const c = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)]; return !SCRAPS.has(`${i} ${k}`) && c.every((v) => v) ? (c as [V3, V3, V3, V3]) : null; };
+  const cell = (i: number, k: number): [V3, V3, V3, V3] | null => { const c = [at(i + 1, k), at(i, k), at(i, k + 1), at(i + 1, k + 1)]; return !SCRAPS.has(`${i} ${k}`) && c.every((v) => v) && -(H.v + (k + 0.5) * H.cell) < till(-(H.u + (i + 0.5) * H.cell)) ? (c as [V3, V3, V3, V3]) : null; };
   for (let k = 0; k < H.nv - 1; k++) for (let i = 0; i < H.nu - 1; i++) {
     const c = cell(i, k); if (!c || hole(i, k)) continue; s.quad(...c, hash2(i + 3, k + 41) < 0.7 ? paint.dark : paint.old, { u0: c[0][0], v0: -c[0][2] });
     // (where it lay against a wall or the hill, its side goes down to the street: it can stand without them)
     [cell(i, k - 1), cell(i - 1, k), cell(i, k + 1), cell(i + 1, k)].forEach((next, e) => { const a = c[e]!, b = c[(e + 1) % 4]!; if (!next && Math.max(a[1], b[1]) > 0) s.quad([a[0], -0.3, a[2]], [b[0], -0.3, b[2]], b, a, paint.dark); });
   }
   for (let n = 0, tries = 0; n < pieces && tries < pieces * 4; tries++) {
-    const x = (hash2(tries, 1) - 0.5) * 38, z = 16.4 - 27 * hash2(tries, 2), y = heapTop(x, z); if (y === null || y < 0.1 || (open && (inHole(x, z, 1.4) || Math.abs(x - WAY.x) < WAY.half + 0.8))) continue; n++;
+    const x = (hash2(tries, 1) - 0.5) * 38, z = 16.4 - 27 * hash2(tries, 2), y = heapTop(x, z); if (y === null || y < 0.1 || z > till(x) - 0.8 || (open && (inHole(x, z, 1.4) || Math.abs(x - WAY.x) < WAY.half + 0.8))) continue; n++;
     const bar = tries % 9 === 0, big = hash2(tries, 4) ** 3, w = bar ? 0.6 + hash2(tries, 5) : 0.18 + 1.2 * big, h = bar ? 0.025 : 0.06 + 0.1 * hash2(tries, 6), d = bar ? 0.025 : 0.14 + 0.75 * big;
     s.at([x, y + 0.05, z], 360 * hash2(tries, 7), () => s.box([-w, -h, -d], [w, h, d], bar ? paint.iron : tries % 5 === 0 ? paint.brick : tries % 3 ? paint.dark : paint.old, { shift: tries }), new Quaternion().setFromEuler(new Euler((hash2(tries, 8) - 0.5) * 1.1, 0, (hash2(tries, 9) - 0.5) * 1.1)));
   }

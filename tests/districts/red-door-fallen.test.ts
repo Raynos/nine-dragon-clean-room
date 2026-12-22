@@ -1,0 +1,26 @@
+// Red Door's terrace after mission 6 (src/districts/red-door/fallen.ts): the heap is solid as it is drawn, the way along the rail is free, one can walk up
+// the treads to its top, and whoever searches there has something under their feet.
+import { beforeAll, expect, it } from 'vitest';
+import { Physics } from '../../src/core/physics';
+import { fallen, ground, searchers, spots } from '../../src/districts/red-door/fallen';
+import { Block } from '../../src/look/kit/block';
+import { spot } from '../../src/look/street/where';
+
+let phys: Physics; const f = fallen(), { solids } = f;
+/** the first thing under a place, from `up` metres over the paving */
+const under = (x: number, z: number, up = 14): number => { const [a, y, b] = spot(x + 11, z - 7.01, up), hit = phys.below(a, y, b, 30); return hit ? up - hit.t : NaN; };
+beforeAll(async () => { phys = await Physics.create(); const [x, y, z] = spot(11, 0); phys.addStatic([{ x, y: y - 0.5, z, hx: 60, hy: 0.5, hz: 60 }]); phys.addStatic(solids, ground()); phys.step(); });
+
+it('leaves two metres free along the rail, from the south to the north', () => {
+  for (const [x, z] of [[20, 16], [14, 16.8], [8, 16.6], [8, 15.2], [0, 15], [0, 13.2], [-8, 13.2], [-8, 12.1], [-14, 11.8], [-14, 10.1], [-17, 10.4]] as const) expect(Math.abs(under(x, z)), `${x} ${z}`).toBeLessThan(0.12);
+});
+it('goes up by the treads, never higher than a step at once, to the boards on the top', () => {
+  let was = 0; for (let z = 16.6; z > -0.2; z -= 0.1) { const y = under(13.5, z); expect(y - was, `at ${z.toFixed(1)}`).toBeLessThan(0.5); was = Math.max(y, was - 0.5); } expect(was).toBeGreaterThan(8);
+});
+it('holds up everybody who searches, and the two spots', () => {
+  const all = [...searchers.stands.map((p) => [p.id, p.at] as const), ...searchers.rounds.flatMap((p) => p.along.map((a) => [p.id, a] as const)), ...Object.entries(spots).map(([k, m]) => [k, m.at] as const)];
+  for (const [id, at] of all) { const hit = phys.below(at.x, at.y + 1.6, at.z, 4); expect(hit ? Math.abs(1.6 - hit.t) : 9, id).toBeLessThan(0.12); }
+});
+it('is drawn into the street\'s one block, with its lamps, and light enough', () => {
+  const b = new Block(); f.draw(b); let n = 0; b.walls.each(() => { n++; }); expect(b.walls.lamps.length).toBeGreaterThan(7); expect(n).toBeLessThan(45000); expect(n).toBeGreaterThan(8000);
+});
