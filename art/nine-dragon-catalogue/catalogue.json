@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:54:27.653451+00:00",
+  "updated": "2026-12-22T06:59:22.343767+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3152,10 +3152,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-cinder-louver-09-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinder-post-09"
+      ]
     },
     {
       "id": "furnace-ward.slag-bin",
@@ -3241,10 +3244,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-cinder-clerk-repair-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court"
+      ]
     },
     {
       "id": "furnace-ward.pipe-expansion-bellows",
@@ -5631,10 +5637,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-mist-leaf-w06",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces"
+      ]
     },
     {
       "id": "tea-terraces.tea-drying-shelf",
@@ -16798,10 +16807,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-splice-coils-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.decorative-mooring-rail",
@@ -19605,10 +19617,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-ink-black-lotus-lamp-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns"
+      ]
     },
     {
       "id": "black-lotus-lanterns.curved-petal-lotus-pedestal",
@@ -29861,6 +29876,94 @@
     }
   ],
   "packs": [
+    {
+      "name": "Ember Ink | Black Lotus Paper Lamp",
+      "desc": "Static octagonal lantern on a carved timber crook, eight separately closed bent woodblock paper panels, pressed bronze fittings, open filigree, dark stone footing, and separate real silk tassel fibres. Embedded paper emission, no runtime scene light.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ember-ink-black-lotus-lamp-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-ember-ink-black-lotus-lamp-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-2.webp",
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-3.webp",
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-4.webp",
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-5.webp",
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-6.webp",
+        "previews/ultra-ember-ink-black-lotus-lamp-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Harbor Splice • Hemp Rope Board",
+      "desc": "Three laid hemp rope coils on a Sky Docks return board, with open winding centers, served ends, loose tails, and drainage slats. Three static tiers retain the exact prior envelope and pivot.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbor-splice-coils-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-harbor-splice-coils-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-harbor-splice-coils-v2-2.webp",
+        "previews/ultra-harbor-splice-coils-v2-3.webp",
+        "previews/ultra-harbor-splice-coils-v2-4.webp",
+        "previews/ultra-harbor-splice-coils-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Cinder Clerk • Furnace Ward repair bench",
+      "desc": "Furnace Ward’s cast-frame repair bench with individually joined warm refractory-color ceramic tiles, raised shift plate, lower shelf and test glaze pieces. Three original-fit LODs. Old kiln and bellows remain context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-cinder-clerk-repair-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-cinder-clerk-repair-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-cinder-clerk-repair-bench-v2-2.webp",
+        "previews/ultra-furnace-ward-cinder-clerk-repair-bench-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Cinder Louver 09 • Furnace Ward heat shielding",
+      "desc": "Three pressed zinc shielding sheets with original open seams, real layered edge returns, full rear rails, independent bolted shoe details and Cinder Post enamel. Three fit-verified runtime tiers retain the donor ground and clearance envelope.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-cinder-louver-09-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-cinder-louver-09-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-2.webp",
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-3.webp",
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-4.webp",
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-5.webp",
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-6.webp",
+        "previews/ultra-furnace-ward-cinder-louver-09-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Mist Leaf W06 • Tea Terraces Watering Can",
+      "desc": "Remasters the exact Tea Terraces irrigation prop: hand-rolled enamel can, real hollow shoulder and fill mouth, warm copper fittings, bent bronze handle with walnut grip, and 19 true bores in the rose. Exact original bounds and placement anchors, matched donor and actual terrace workbench context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-mist-leaf-w06",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-mist-leaf-w06-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-mist-leaf-w06-2.webp",
+        "previews/ultra-tea-mist-leaf-w06-3.webp",
+        "previews/ultra-tea-mist-leaf-w06-4.webp",
+        "previews/ultra-tea-mist-leaf-w06-5.webp",
+        "previews/ultra-tea-mist-leaf-w06-6.webp"
+      ]
+    },
     {
       "name": "Moiré Wake • Rain Kite cloth tail",
       "desc": "Kite Village’s tall silk tail in three doubly lined streams, with cloud-feather stitchwork, clips, and an open twine ring. Three matched LODs; original paper kite and old workbench are context only.",
