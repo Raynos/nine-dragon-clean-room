@@ -48,7 +48,7 @@ def flights(P,meet=3.5):
     F=[]
     for q in P:
         s=q.get('steps')
-        if not s or s['n']<3: continue
+        if not s or s.get('n',0)<3: continue
         a,b=s['first'],s['last']; run=math.hypot(b[0]-a[0],b[2]-a[2]); n=s['n']-1; up=b[1]-a[1]
         if run<.4 or not .08<=abs(up)/n<=.3 or run/n<.2 or s['wide']<1.05: continue
         if up<0: a,b=b,a
