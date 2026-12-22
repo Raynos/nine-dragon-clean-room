@@ -25,6 +25,7 @@ export interface OneOpts {
   /** the gorge that goes by, and the car's wet steel: both are lit from here */ gorge?: GorgeLight; roof?: RoofLight;
   /** where Mrs Fong's bulb hangs */ bulb?: P3; /** and a point before her face: what the wet floor and the counter throw back of the bulb. It goes with the bulb */ face?: P3;
   /** the hour of a place that isn't the car, 0 to 24; left out, it is the night market's */ clock?: number; /** how hard it rains: 0 or left out none, 1 a wet evening, 2 a storm. The hour must be said with it */ rain?: number;
+  /** a place high up with a far view: hills, a river and the lamps of a low city behind it all, under a grey dawn. The hour goes with it, 5.7 say */ view?: 'dawn';
   phone?: boolean; without?: ReadonlySet<string>;
 }
 /** the clock from the last sun on the rim to night */
@@ -73,7 +74,7 @@ export class OneLight {
     if (this.out >= 0) { const was = this.out; this.out += dt; if (was < NOTHING + .5 && this.out >= NOTHING + .5) this.bulb(1); }
     if (o.place === 'car') { const d = duskAt(this.k); if (Math.abs(d.clock - this.set) > .008) { this.set = d.clock; air.hours.set(d.clock, air.storm.now); this.mood(); this.sky(this.k); }
       if (o.gorge) { const g = o.gorge.air; g.lit.value = d.homes; g.power.value = .3 + .7 * d.signs; if (g.rim) g.rim.value = d.rim; this.lamps(d.signs, dt); } air.hours.lamps.value = d.homes; if (o.roof) { o.roof.power.value = d.signs; o.roof.cabin.value = 1; o.roof.wet.value = 1; } air.hours.home.value = d.homes; }
-    else if (this.set < 0) { this.set = o.clock ?? NIGHT; air.hours.set(this.set, air.storm.now); this.mood(); if (o.clock === undefined) { this.night(); air.hours.lamps.value = 1; } }
+    else if (this.set < 0) { this.set = o.clock ?? NIGHT; air.hours.set(this.set, air.storm.now); this.mood(); if (o.clock === undefined) { this.night(); air.hours.lamps.value = 1; } else if (o.view === 'dawn') this.dawn(); }
     this.faces(); this.edge.level.value = o.place === 'car' ? .22 + .5 * this.k : .14 + .2 * this.lit; this.baked(dt);
     // it has rained, and it stays wet
     air.storm.wet = o.place === 'car' ? .92 : o.clock === undefined || o.rain ? 1 : .7; air.follow(this.camera, dt);
@@ -83,6 +84,12 @@ export class OneLight {
   render(): void { this.dark.render(); }
   /** The sky beside the night market: the evening after the car's, almost gone, with the city's glow in the air. */
   private night(): void { const { hours, haze } = this.air; hours.paint({ zenith: [.014, .022, .055], skyline: [.06, .072, .14], glow: [.03, .012, .01], strip: [.12, .045, .04], under: [.045, .055, .1], sun: [0, 0, 0], cloud: .8 }); if (haze) (haze.sky.value as THREE.Color).setRGB(.085, .1, .16); }
+  /** Before sunrise: grey and dark, a pale strip over the hills, most lamps still on; and one sees far. */
+  private dawn(): void {
+    const { hours, haze, light } = this.air; hours.paint({ zenith: [.05, .065, .12], skyline: [.2, .215, .28], glow: [.1, .07, .05], strip: [.3, .2, .16], under: [.085, .098, .14], sun: [0, 0, 0], cloud: .8 }); hours.lamps.value = .75; /* (too dark to put a lamp out: under .5 in hours.ts DAYLIGHT) */ light.daylight(.3);
+    (light.sky.value as THREE.Color).setRGB(.5, .56, .78); (light.ground.value as THREE.Color).setRGB(.16, .16, .2);
+    if (haze) { (haze.sky.value as THREE.Color).setRGB(.12, .14, .2); (haze.sunLight.value as THREE.Color).setRGB(0, 0, 0); (haze.deep.value as THREE.Vector3).set(-10, 4, 130); (haze.clear.value as THREE.Vector2).set(24, 170); haze.thick.value = .0034; haze.over.value = .35; }
+  }
   /** The dusk as picture 07 has it: violet and blue under cloud, one strip of orange along the skyline, blue haze between the houses. */
   private sky(k: number): void {
     const { hours, light, haze } = this.air, to = (a: P3, b: P3, t = k): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], last = 1 - ease(0, .4, k), put = (u: { value: unknown }, c: P3): void => { (u.value as THREE.Color).setRGB(...c as [number, number, number]); }, slow = Math.pow(k, .7);
