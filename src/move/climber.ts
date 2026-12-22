@@ -128,7 +128,7 @@ export class Climber extends Mover {
       if (st === 'move' && this.takeWall(wx, wz, wl)) return;
       // far down a fall a jump has nothing to push on: it opens the umbrella, at once
       if (st === 'move' && !this.legs && this.asked > 0 && this.canOpen) { this.asked = 0; return this.startGlide(c); }
-    } else if (this.grounded && st === 'move' && wl > 0.5) {
+    } else if (this.grounded && st === 'move' && wl > 0.5 && this.may('holds')) {
       // on foot, up against marked holds and still pushing
       const h = this.catches.holdAt(this.pos, 0.3);
       if (h && -(wx * h.nx + wz * h.nz) > 0.6) return this.startClimb(h);
@@ -164,7 +164,7 @@ export class Climber extends Mover {
   }
   /** easy: what saves him comes by itself */
   private saveHim(c: Controls): void {
-    if (this.umbrella) return this.startGlide(c);
+    if (this.umbrella && this.may('glide')) return this.startGlide(c);
     this.aimHook({ yaw: this.facing + Math.PI, pitch: 0 });
     if (this.hook) this.hookTo(this.hook);
   }
@@ -265,7 +265,9 @@ export class Climber extends Mover {
     this.near = null;
     const v = this.vel, deep = this.drop > N.ledgeByItself;
     if (this.noHands > 0 || v.y > 2) return false;
+    const hands = this.may('lip');
     if (!deep) {
+      if (!hands) return false;
       const s = Math.hypot(v.x, v.z), by = wl > 0.1 ? [wx, wz] : s > 1 ? [v.x / s, v.z / s] : null;
       if (!by) return false;
       const lip = findLip(this.place.phys, this.pos, by[0], by[1], N.handLow, N.handReach, N.handOut);
@@ -275,9 +277,10 @@ export class Climber extends Mover {
     }
     // further down: he must ask for it. A jump that finds no lip yet is remembered a moment
     if (c.consume('jump')) {
-      if (this.legs && this.airJumps > 0 && !this.reach(v)) { this.airJump(wx, wz, wl); return false; }
+      if (this.legs && this.airJumps > 0 && !(hands && this.reach(v))) { this.airJump(wx, wz, wl); return false; }
       this.asked = N.ledgePress;
     }
+    if (!hands) return false;
     const lip = this.near = this.reach(v);
     if (!lip || this.asked <= 0) return false;
     this.catchLip(lip, true);
@@ -394,7 +397,7 @@ export class Climber extends Mover {
   }
   private takeWall(wx: number, wz: number, wl: number): boolean {
     const v = this.vel, s = Math.hypot(v.x, v.z);
-    if (this.noWall > 0 || s < N.wallFrom || wl < 0.3 || !this.legs || v.y < -11 || v.y > 8.5) return false;
+    if (this.noWall > 0 || !this.may('wall') || s < N.wallFrom || wl < 0.3 || !this.legs || v.y < -11 || v.y > 8.5) return false;
     const x = v.x / s, z = v.z / s, ahead = M.bodyRadius + N.wallOut + s * DT;
     // ahead of him, or beside him where the stick leans into it
     let w = findWall(this.place.phys, this.pos, x, z, ahead + 0.25);
@@ -486,7 +489,7 @@ export class Climber extends Mover {
 
   // ---------------------------------------------------------------- the dash in the air, and the dive
   protected override dodgeInAir(wx: number, wz: number, wl: number): boolean {
-    if (this.dashLeft > 0 && this.legs && wl > 0.1 && this.stamina >= this.dodgeCost) {
+    if (this.dashLeft > 0 && this.may('airdash') && this.legs && wl > 0.1 && this.stamina >= this.dodgeCost) {
       this.dashLeft--; this.stamina -= this.dodgeCost;
       this.dash = { x: wx, z: wz };
       this.facing = Math.atan2(wx, wz);
@@ -513,7 +516,7 @@ export class Climber extends Mover {
 
   // ---------------------------------------------------------------- marked holds
   private takeHolds(c: Controls, wx: number, wz: number, wl: number): boolean {
-    if (this.noHands > 0 || this.vel.y > 5) return false;
+    if (this.noHands > 0 || this.vel.y > 5 || !this.may('holds')) return false;
     const deep = this.drop > N.ledgeByItself, h = this.catches.holdAt(this.pos, deep ? N.handOutFalling : N.handOut);
     if (!h) return false;
     if (deep) { if (this.asked <= 0) return false; this.vital.hp = Math.max(1, this.vital.hp - N.ledgeCost * this.vital.max); this.tell({ type: 'catch', wrench: true }); }
@@ -522,6 +525,8 @@ export class Climber extends Mover {
     this.startClimb(h);
     return true;
   }
+  /** on marked holds: how fast up and across (m/s), and what it costs him (stamina a second) */
+  protected get climbPace(): { up: number; side: number; cost: number } { return { up: N.climbSpeed, side: N.climbSide, cost: N.climbCost }; }
   private startClimb(h: HoldFace): void {
     this.hold = h; this.wall = null; this.grounded = false; this.sprinting = false;
     this.facing = Math.atan2(-h.nx, -h.nz);
@@ -531,7 +536,7 @@ export class Climber extends Mover {
     this.tell({ type: 'grab' });
   }
   private tickClimb(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
-    const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx;
+    const h = this.hold!, p = this.pos, phys = this.place.phys, tx = h.nz, tz = -h.nx, pace = this.climbPace;
     if (c.consume('jump')) return this.leapOff(h.nx, h.nz, wx, wz);
     if (c.consume('dodge')) return this.letGo(h.nx, h.nz);
     if (this.stamina <= 0) { this.letGo(h.nx, h.nz); this.tell({ type: 'slip' }); return; }
@@ -542,8 +547,8 @@ export class Climber extends Mover {
     if (l > 1) { up /= l; across /= l; }
     if (wl < 0.15) up = across = 0;
     const side = (p.x - h.x) * tx + (p.z - h.z) * tz, room = Math.max(0, h.half - 0.3);
-    let dy = up * N.climbSpeed * DT;
-    const ds = clamp(side + across * N.climbSide * DT, -room, room);
+    let dy = up * pace.up * DT;
+    const ds = clamp(side + across * pace.side * DT, -room, room);
     if (dy > 0) {
       // over the top of the holds: a lip, and he is up
       const lip = findLip(phys, p, -h.nx, -h.nz, N.handLow, N.hangDrop + 0.1, N.handOut);
@@ -558,11 +563,11 @@ export class Climber extends Mover {
     this.put(lerp(p.x, x, k), p.y + dy, lerp(p.z, z, k));
     this.setVel((p.x - was.x) / DT, dy / DT, (p.z - was.z) / DT);
     this.facing = Math.atan2(-h.nx, -h.nz);
-    if (Math.abs(dy) > 1e-5 || Math.abs(ds - side) > 1e-5) this.stamina -= N.climbCost * DT;
+    if (Math.abs(dy) > 1e-5 || Math.abs(ds - side) > 1e-5) this.stamina -= pace.cost * DT;
   }
 
   // ---------------------------------------------------------------- the umbrella
-  private get canOpen(): boolean { return this.umbrella && (this.stamina > 5 || this.last !== null); }
+  private get canOpen(): boolean { return this.umbrella && this.may('glide') && (this.stamina > 5 || this.last !== null); }
   protected override startGlide(c: Controls): void {
     c.consume('jump', 1); // the press that opened it must not fold it
     this.late = this.stamina <= 5;
@@ -588,6 +593,7 @@ export class Climber extends Mover {
   /** In his last moment any hold he could reach is marked, wherever he looks. */
   protected override aimHook(look: Look): void {
     super.aimHook(look);
+    if (!this.may('hook')) { this.hook = null; return; }
     if (this.hook || !this.last || this.st === 'zip' || this.st === 'vault') return;
     const eye = this.eye, cp = Math.cos(look.pitch), f = { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp };
     let best: Anchor | null = null, most = -Infinity;

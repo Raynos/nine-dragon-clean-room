@@ -22,6 +22,8 @@ export interface Look { yaw: number; pitch: number }
 
 /** in steam that keeps an umbrella: how hard a thumb sways it (m/s), and how hard it is drawn back (1/s) */
 const KEPT = { sway: 4, pull: 1.4 } as const;
+/** the moves that need his hands free, or his weight his own */
+export type Handful = 'lip' | 'holds' | 'wall' | 'airdash' | 'dive' | 'hook' | 'glide';
 export type MoveState = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | CityState;
 /** What only the hero of the new city does (src/move/climber.ts): a dash in the air, a run on a wall, hands on a lip, up over it, on holds, in water, dead. */
 export type CityState = 'airdash' | 'wallrun' | 'hang' | 'mantle' | 'climb' | 'swim' | 'dead';
@@ -52,6 +54,8 @@ export class Mover {
   /** the anchor the next tap of the hook takes */
   hook: Anchor | null = null;
   canHook?: (a: Anchor) => boolean;
+  /** May he do this now? Always; somebody with full arms (src/kit/) says no to what needs his hands. */
+  protected may(_what: Handful): boolean { return true; }
   /** stamina back a second, now */
   protected get breath(): number { return M.staminaRegen; }
   /** eye to anchor: how far the hook reaches now */
@@ -251,7 +255,7 @@ export class Mover {
       }
     }
     // umbrella: hold jump while falling
-    if (this.umbrella && !this.grounded && c.heldFor('jump') > M.glideHold && v.y < 1.5 && this.airT > M.glideAir && this.stamina > 5) return this.startGlide(c);
+    if (this.umbrella && this.may('glide') && !this.grounded && c.heldFor('jump') > M.glideHold && v.y < 1.5 && this.airT > M.glideAir && this.stamina > 5) return this.startGlide(c);
     if (c.consume('dodge')) {
       if (!this.grounded && this.dodgeInAir(wx, wz, wl)) return;
       if (this.stamina >= this.dodgeCost) {
@@ -268,7 +272,7 @@ export class Mover {
   /** a dodge pressed off the ground; true when it was used up */
   protected dodgeInAir(_wx: number, _wz: number, _wl: number): boolean {
     if (this.airUnder() <= M.diveHeight) return false;
-    this.startDive();
+    if (this.may('dive')) this.startDive();
     return true;
   }
   protected jump(speed: number, cut: boolean): void {
