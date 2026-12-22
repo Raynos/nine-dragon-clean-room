@@ -278,3 +278,13 @@ document. Planning is still open: more will be added before the plan is locked.
 - **A Chinese speaker and five newcomers:** the owner finds them later. Nothing waits for
   them. Keep one short list of the Chinese to check.
 - **Codex Astra 6.3 may also help** with any look or graphics problem that proves hard.
+
+## What the lead may do without waiting (22 December, night)
+
+- **City:** if nothing falls at normal load in the repaired tester, and it is clearly denser,
+  the lead locks it and goes on to the grey city, mission 1 in grey and the first real
+  street. The owner looks afterwards, and a no still changes it. Fully finished districts
+  still wait for him.
+- **Story:** after the Codex Astra review the lead fixes what it finds and locks the story.
+  The owner's rulings, the three endings, Kang's death and "What may not change" stay. A note
+  lists what changed.
