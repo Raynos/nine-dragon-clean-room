@@ -58,7 +58,7 @@ export class OneGame implements PlayedGame {
     this.hooks.give(this.hero); // (the fight has its own to give, and sets them first)
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
     this.kit = new Kit(fight); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); feel(fight, this.cam);
-    this.body = new HeroBody(fight); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group);
+    this.body = new HeroBody(fight); this.him = this.body.body; this.contact = new Contact(fight); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
     this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
@@ -130,8 +130,8 @@ export class OneGame implements PlayedGame {
     const { fight, foes, feet, scene, shown } = this, now = new Set(fight.foes);
     for (const f of fight.foes) {
       const own = this.worn.get(f), dt = fight.holds(f) ? 0 : world;
-      if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); } own.draw(dt, feet); continue; }
-      let b = foes.get(f); if (!b) { foes.set(f, (b = new FoeBody(f))); scene.add(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
+      if (own) { if (!shown.has(own)) { shown.add(own); scene.add(own.group); this.light.edge?.on(own.group); } own.draw(dt, feet); continue; }
+      let b = foes.get(f); if (!b) { foes.set(f, (b = new FoeBody(f))); scene.add(b.body.group); this.light.edge?.on(b.body.group); } b.draw(dt, feet, fight.fighter.act?.move.id ?? '');
     }
     for (const [f, b] of foes) if (!now.has(f)) { scene.remove(b.body.group); foes.delete(f); }
     for (const own of shown) if (![...now].some((f) => this.worn.get(f) === own)) { scene.remove(own.group); shown.delete(own); }

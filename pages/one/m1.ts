@@ -16,9 +16,16 @@ const waits = (secs: number, o: Partial<Playing> = {}): Beat => () => { let t = 
 const talk = (id: string): Beat => ({ game }) => game.talk(id);
 /** the films, if they are here. Until then each is a short black, so that nobody sees Zhen appear out of nothing */
 const films = import.meta.glob('../../src/film/one.ts')['../../src/film/one.ts'] as (() => Promise<Partial<Record<'c1' | 'c2' | 'c3', Beat>> & { people(): Promise<Map<string, { body: Hero }>> }>) | undefined;
-const film = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => async (c) => (await films?.())?.[id]?.(c) ?? waits(secs, { black: true })(c);
+// (a film that fails is a film lost, and never the mission: it says so in the console, and he goes on behind a short black)
+const film = (id: 'c1' | 'c2' | 'c3', secs: number): Beat => async (c) => {
+  const without = waits(secs, { black: true }), lost = (e: unknown): void => { console.warn(`the film ${id} is left out:`, e); };
+  try {
+    const p = await (await films?.())?.[id]?.(c); if (!p) return without(c); const tick = p.tick.bind(p);
+    return Object.assign(p, { tick(dt: number) { try { return tick(dt); } catch (e) { lost(e); return 'done' as const; } } });
+  } catch (e) { lost(e); return without(c); }
+};
 /** her body, one for the film before the duel, the duel and the film after it */
-const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) game.zhen ??= zhen.body; };
+const zhenOf = async (game: Game): Promise<void> => { const zhen = game.zhen ? null : (await (await films?.())?.people())?.get('zhen'); if (zhen) { game.light.edge?.on(zhen.body.group); game.zhen ??= zhen.body; } };
 const withHer = (beat: Beat): Beat => async (c) => { await zhenOf(c.game); return beat(c); };
 const { five, ho, ten, three } = roof;
 const BEATS: Record<M1Beat, Beat> = {

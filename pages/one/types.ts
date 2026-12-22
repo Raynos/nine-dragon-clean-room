@@ -45,7 +45,7 @@ export type BuildPlace = (drift: Drift) => PlaceParts | Promise<PlaceParts>;
 
 export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll?: number; fov: number; near?: number; hero?: boolean }
 /** the light of a place: src/look/light/one.ts */
-export interface OneLight { dusk(k: number): void; blackout(): void; back(): void; reset(): void }
+export interface OneLight { dusk(k: number): void; blackout(): void; back(): void; reset(): void; /** a thin cold edge round a body, so that it stands out from the dark. It changes the body's shaders: ask for it when the body is made, never in a fight. Twice does no harm */ readonly edge?: { on(body: THREE.Object3D): void } }
 export interface Extra { tick?(dt: number): void; draw?(dt: number): void; stop(): void; /** from him to the nearest of these who may say something in passing (m) */ nearest?(): number | null }
 /** what a mission keeps in his save, and says, by its own names. A place with a game of its own gets it as `told.story` */
 export interface Story {
