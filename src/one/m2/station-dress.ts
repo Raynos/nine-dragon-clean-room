@@ -52,17 +52,60 @@ export function sideOf(s: Shape, steps: readonly { x: number; y: number; z: numb
   for (const b of steps) { const z = b.z + b.hz, x0 = b.x - b.hx, x1 = b.x + b.hx, top = Math.min(DADO, b.y + b.hy - 0.05); if (top < 0.1) continue; s.box([x0, 0, z], [x1, top, z + 0.03], TILE); s.box([x0, 0, z], [x1, Math.min(top, 0.14), z + 0.05], FOOT); if (top === DADO) s.box([x0, DADO, z], [x1, DADO + 0.09, z + 0.06], CAP); }
 }
 
-/** The floor as feet have left it: a paler way from the stair to her table, dark corners, and water that stands along the platform's edge */
+/** where water stands on the floor, off the way they walk: x, z, how long and how wide (m), and how it lies (rad) */
+const POOLS: readonly (readonly [number, number, number, number, number])[] = [[-6.3, 3.1, 1.5, 0.62, 0.2], [-1.4, 3.3, 1.9, 0.7, -0.15], [1.7, 7.9, 1.3, 0.75, 0.5], [6.4, 8.6, 1.7, 0.6, -0.3], [9.6, 4.6, 1.25, 0.7, 0.4], [-4.6, 8.3, 1.1, 0.55, -0.6], [-10.6, 2.7, 1, 0.5, 0.1]];
+/** 1 in a pool's middle, 0 at its rim and outside: the rim wanders */
+const poolAt = (x: number, z: number): number => POOLS.reduce((most, [px, pz, long, wide, turn]) => { const c = Math.cos(turn), q = Math.sin(turn), u = ((x - px) * c + (z - pz) * q) / long, v = ((z - pz) * c - (x - px) * q) / wide; return Math.max(most, 1 - Math.hypot(u, v) - 0.5 * (hills(x * 2.1 + 4, z * 2.1) - 0.4)); }, 0);
+/** the middle of the way that everybody walks (z, m) */
+const wayAt = (x: number): number => 5.4 + 0.5 * Math.sin(x * 0.35);
+
+/** The floor as feet have left it: a paler way from the stair to her table, dark corners, and water that stands along the platform's edge and in the hollows */
 export function floor(s: Shape): void {
-  const X0 = -12.95, X1 = 12.95, Z0 = 0.32, Z1 = 11.95, NX = 78, NZ = 36, at: number[][] = [];
+  const X0 = -12.95, X1 = 12.95, Z0 = 0.32, Z1 = 11.95, NX = 116, NZ = 52, at: number[][] = [];
   for (let j = 0; j <= NZ; j++) { at.push([]); for (let i = 0; i <= NX; i++) {
-    const x = X0 + ((X1 - X0) * i) / NX, z = Z0 + ((Z1 - Z0) * j) / NZ, way = Math.exp(-(((z - 5.4 - 0.5 * Math.sin(x * 0.35)) / 1.35) ** 2)), edge = Math.min(1, Math.max(0, (2.6 - z) / 1.6)), pool = Math.min(1, Math.max(0, (hills(x * 0.62 + 9, z * 1.1) - 0.46) * 5)) * edge, patch = hills(x * 0.8, z * 0.8);
-    const light = (0.6 + 0.4 * patch + 1.05 * way) * (1 - 0.5 * pool), warm = 1 + 0.14 * way;
-    at[j].push(s.point([x, 0.006, z], [0, 1, 0], x, -z, { scan: 'paving-granite', tint: [light * warm, light * 1.02, light / warm], grime: 0.75 - 0.5 * way, wet: Math.min(1, 0.25 + 0.2 * patch + pool) }));
+    const x = X0 + ((X1 - X0) * i) / NX, z = Z0 + ((Z1 - Z0) * j) / NZ, way = Math.exp(-(((z - wayAt(x)) / (0.95 + 0.35 * hills(x * 0.5, 3))) ** 2)), edge = Math.min(1, Math.max(0, (2.6 - z) / 1.6)), stands = Math.min(1, poolAt(x, z) * 5), pool = Math.max(stands, Math.min(1, Math.max(0, (hills(x * 0.62 + 9, z * 1.1) - 0.46) * 5)) * edge), patch = hills(x * 0.8, z * 0.8);
+    // (nobody sweeps along the walls)
+    const wall = Math.min(1, Math.min(x - X0, X1 - x, Z1 - z) / 1.1), light = (0.36 + 0.42 * patch + 1.5 * way) * (0.5 + 0.5 * wall) * (1 - 0.62 * pool), warm = 1 + 0.16 * way;
+    at[j].push(s.point([x, 0.006, z], [0, 1, 0], x, -z, { scan: 'paving-granite', tint: [light * warm, light * 1.02, light / warm], grime: Math.max(0, 0.9 - 0.7 * way) * (1 - 0.6 * stands), wet: Math.min(1, 0.2 + 0.2 * patch + pool) }));
   } }
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const a = at[j][i], b = at[j][i + 1], c = at[j + 1][i + 1], d = at[j + 1][i]; s.tri(a, d, c); s.tri(a, c, b); }
+  prints(s); litter(s);
   // the yellow line, trodden: some of it is gone
   for (let x = -13; x < 13; x += 0.5) for (const [z0, z1] of [[0.02, 0.16], [0.16, 0.3]]) { const r = rnd(x, z0), k = 0.55 + 0.55 * rnd(x, 7 + z0); if (r > 0.12) s.box([x, 0, z0], [x + 0.5, 0.012, z1], { scan: 'paving-slabs', tint: [1.5 * k, 1.02 * k, 0.26 * k], grime: 1, wet: 0.3 }); }
+}
+
+/** a flat piece that lies on the floor: its middle, half its length and width (m), and where it points (rad). `corner`: how far each corner is lifted */
+function lies(s: Shape, x: number, z: number, long: number, wide: number, turn: number, y: number, paint: Paint, corner: readonly number[] = [0, 0, 0, 0]): void {
+  const c = Math.cos(turn), q = Math.sin(turn), p = ([[-1, 1], [1, 1], [1, -1], [-1, -1]] as const).map(([u, v], i): V3 => [x + u * long * c + v * wide * q, y + corner[i], z - u * long * q + v * wide * c]);
+  s.quad(p[0], p[1], p[2], p[3], paint, { normal: [0, 1, 0] });
+}
+/** a round flat spot on the floor, in the floor's own grain: half its length and width (m), and where it points (rad) */
+function spot(s: Shape, x: number, z: number, long: number, wide: number, turn: number, paint: Paint): void {
+  const c = Math.cos(turn), q = Math.sin(turn), n = 9, one = (u: number, v: number): number => { const X = x + u * c + v * q, Z = z - u * q + v * c; return s.point([X, 0.0085, Z], [0, 1, 0], X, -Z, paint); };
+  const mid = one(0, 0), rim = Array.from({ length: n }, (_, i) => one(Math.cos((i / n) * Math.PI * 2) * long, -Math.sin((i / n) * Math.PI * 2) * wide)); for (let i = 0; i < n; i++) s.tri(mid, rim[i], rim[(i + 1) % n]);
+}
+/** Wet feet, on from a pool or from the platform's edge: a sole and a heel each, and drier with every step */
+function prints(s: Shape): void {
+  for (const [x0, z0, x1, z1] of [[-1.4, 3.3, -5.8, 5.2], [3.4, 1, 0.4, 4.7], [6.4, 8.6, 3.2, 5.8], [-6.3, 3.1, -8.2, 4.4], [9.6, 4.6, 5.6, 5.5]] as const) {
+    const far = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / far, uz = (z1 - z0) / far, turn = Math.atan2(-uz, ux), n = Math.floor(far / 0.36);
+    for (let i = 1; i <= n; i++) {
+      const side = i % 2 ? 0.09 : -0.09, d = i * 0.36 + 0.04 * rnd(i, x0), x = x0 + ux * d - uz * side, z = z0 + uz * d + ux * side, dry = i / (n + 1), k = 0.42 + 0.5 * dry, paint: Paint = { scan: 'paving-granite', tint: [k, k, k * 1.03], grime: 0.4, wet: 1 - 0.6 * dry };
+      spot(s, x + ux * 0.045, z + uz * 0.045, 0.085, 0.046, turn, paint); spot(s, x - ux * 0.085, z - uz * 0.085, 0.04, 0.034, turn, paint);
+    }
+  }
+}
+/** What a morning's crowd lets fall, and nobody picks up: tickets, a page of the news, cups, a leaf. It gathers along the walls and round the posts, never on the way */
+function litter(s: Shape): void {
+  const PAPER: Paint = { scan: 'plain', tint: [0.5, 0.46, 0.37], wet: 0.1 }, TICKET: readonly Paint[] = [{ scan: 'plain', tint: [0.62, 0.5, 0.24] }, { scan: 'plain', tint: [0.55, 0.16, 0.12] }, { scan: 'plain', tint: [0.6, 0.57, 0.5] }];
+  // tickets: under the ticket office's side, by the posts and along the edge
+  for (let i = 0; i < 64; i++) {
+    const near = i % 4, a = rnd(i, 1) * Math.PI * 2, post = [-9, -3, 3, 9][Math.floor(rnd(i, 2) * 4)], r = 0.62 + 0.75 * rnd(i, 3) ** 2, x = near < 2 ? post + Math.cos(a) * r : -12 + 24 * rnd(i, 4), z = near < 2 ? 7.8 + Math.sin(a) * r : near === 2 ? 11.75 - 0.6 * rnd(i, 5) ** 2 : 0.5 + 0.9 * rnd(i, 6);
+    if (Math.abs(z - wayAt(x)) < 1) continue; lies(s, x, z, 0.032, 0.018, a * 3, 0.011 + 0.002 * rnd(i, 7), TICKET[i % 3], [0, 0.006 * rnd(i, 8), 0.012 * rnd(i, 9), 0]);
+  }
+  // pages of the news, one corner up
+  for (const [x, z, turn] of [[-3.9, 8.9, 0.5], [3.95, 7.1, 2.1], [9.9, 9.1, 1.2], [-7.6, 11.3, 0.15], [0.9, 11.4, 2.8], [6.1, 1.5, 0.7], [-2.6, 1.7, 1.9]] as const) { lies(s, x, z, 0.2, 0.15, turn, 0.011, PAPER, [0, 0.01, 0.07, 0.015]); lies(s, x + 0.05, z - 0.07, 0.2, 0.14, turn + 0.35, 0.01, { ...PAPER, tint: [0.4, 0.37, 0.3] }, [0.004, 0, 0.01, 0]); }
+  // cups, one in three upright
+  for (let i = 0; i < 9; i++) { const post = [-9, -3, 3, 9][i % 4], a = rnd(i, 21) * Math.PI * 2, x = post + Math.cos(a) * 0.72, z = 7.8 + Math.sin(a) * 0.72; can(s, [x, 0.008, z], 0.034, i % 3 ? 0.03 : 0.085, { scan: 'plain', tint: i % 2 ? [0.6, 0.57, 0.5] : [0.5, 0.16, 0.12], wet: 0.2 }, 8); }
 }
 
 /** A string of bulbs that sags between two points: a glow each, and one lamp for all of them */
