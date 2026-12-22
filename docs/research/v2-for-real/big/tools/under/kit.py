@@ -224,6 +224,8 @@ def viaduct(name,pts,y,w=9.,piers=None,col=CONC,dist=None,th=2.2,rail=True,train
     return name
 
 HOLES=[]                                                  # openings cut in the skin of the rock: (x,y,z, half sizes, cos, sin)
+def hole(x0,x1,y0,y1,z0,z1,r=(.6,.4,.2)): VOID.append((x0,x1,y0,y1,z0,z1,*r)); HOLES.append(((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,(x1-x0)/2,(y1-y0)/2,(z1-z0)/2,1.,0.))      # a room really cut into the hill: open in the pictures, in the game's file and for the walker. VOID alone is only planned
+def roundhole(x,z,r,y0,y1,rgb=(.6,.4,.2),n=8): VOID.append((x-r,x+r,y0,y1,z-r,z+r,*rgb)); [HOLES.append((x,(y0+y1)/2,z,r,(y1-y0)/2,r*math.tan(math.pi/2/n),math.cos(math.pi*i/n),math.sin(math.pi*i/n))) for i in range(n)]      # a round one: eight long boxes, each turned a little further. One square box cut its corners away under the tower's feet
 PLACED=[]
 def free(x,z,r,y0,y1,pad=1.5):
     """is a round spot clear of the towers, the kept space, the river and everything placed so far?"""
