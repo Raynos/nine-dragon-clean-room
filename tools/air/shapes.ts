@@ -2,7 +2,9 @@
 // names, no plan, nothing about how a thing was made or what it was meant to rest on.
 
 /** triangles, nine numbers each: three corners of x, y, z in metres */
-export interface Shapes { tri: Float32Array; /** how many of them, from the first, are the land: the hill or valley itself, which rests on nothing */ land: number }
+/** what decks are made of, where somebody has said so (stand.ts, BEARS) */
+export type Made = 'steel' | 'mega' | 'rc' | 'rc_old' | 'timber' | 'brick' | 'stone';
+export interface Shapes { /** what a piece is made of, by its first triangle and its middle. Without an answer a deck is concrete with bars */ made?: (triangle: number, at: readonly [number, number, number]) => Made | undefined; tri: Float32Array; /** how many of them, from the first, are the land: the hill or valley itself, which rests on nothing */ land: number }
 export interface Turned { x: number; y: number; z: number; w: number }
 export interface Box { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Turned }
 

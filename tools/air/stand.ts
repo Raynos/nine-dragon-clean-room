@@ -14,7 +14,7 @@
 // The way is measured from seat to seat, so a street of short pieces laid end to end is one street, as long as all of them.
 //
 // It is on the kind side: concrete as good as steel, and houses as light as houses. What fails here looks wrong to anybody.
-import { piecesOf, type Pieces, type Shapes } from './shapes.ts';
+import { piecesOf, type Pieces, type Shapes, type Made } from './shapes.ts';
 
 /** metres, and what an eye allows */
 export const RULES = {
@@ -34,6 +34,11 @@ export const RULES = {
   heavy: 24000, light: 4000, sheet: 500,
 } as const;
 
+/** what a deck of each stuff bears when it bends, N/m² over its whole depth. Concrete: with bars, 1% of it; old: half the bars */
+export const BEARS = { steel: 2e8, mega: 5e7, rc: 2.2e7, rc_old: 1.1e7, timber: 1.5e7, brick: 1e6, stone: 1e6 } as const satisfies Record<Made, number>;
+/** a deck that is too thin for what it carries if it is made of `of`: a warning, and no finding yet (`RULES.bears` judges, as if all were steel) */
+export interface Weak { of: Made; /** nobody has said what it is made of */ guessed: boolean; at: [number, number, number]; box: [number, number, number, number, number, number]; /** metres its load goes sideways to what holds it, at most; how thick it is, and would have to be */ over: number; thick: number; need: number; /** tonnes that go sideways, not those that go straight down through it */ load: number; pieces: number[] }
+
 export type Why = 'floats' | 'too far out' | 'too thin for its span' | 'balances' | 'its support is too thin';
 export interface Finding {
   why: Why;
@@ -50,6 +55,8 @@ export interface Report {
   findings: Finding[];
   pieces: Pieces;
   counts: { triangles: number; pieces: number; strips: number; touching: number; inverted: number; broken: number };
+  /** decks too thin for their load, by what they are made of, the worst first */
+  weak: Weak[];
   /** buried under the land with nothing drawn beneath: taken to lie on rock */
   buried: number;
   /** the ground it stood things on */
@@ -329,7 +336,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   }
   join(); reach.fill(0); for (let s = 0; s < ns; s++) if (held[s]) reach[find(s)] = 1;
 
-  const findings: Finding[] = [], L = links.a, nl = links.n;
+  const weak: Weak[] = [], findings: Finding[] = [], L = links.a, nl = links.n;
   floaters();
   // ---- stacks, and the way out from the ground
   const stackUp = new Int32Array(ns); for (let i = 0; i < ns; i++) stackUp[i] = i; const stack = (i: number): number => { while (stackUp[i] !== i) { stackUp[i] = stackUp[stackUp[i]]; i = stackUp[i]; } return i; };
@@ -376,7 +383,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
   if (P.broken || faraway) findings.unshift({ why: 'floats', say: `${P.broken + faraway} triangles have a corner that is not a place (${P.broken} no number, ${faraway} further than ${Math.round((MOST * S) / 1e6)} thousand km)`, at: [0, 0, 0], box: [0, 0, 0, 0, 0, 0], size: 0, pieces: [] });
   let inverted = 0; for (let p = 0; p < P.n; p++) inverted += P.inverted[p];
   return {
-    ok: !findings.length, findings, pieces: P, buried, counts: { triangles: nt, pieces: P.n, strips: ns, touching: good.length, inverted, broken: P.broken + faraway },
+    ok: !findings.length, findings, weak: worst(weak), pieces: P, buried, counts: { triangles: nt, pieces: P.n, strips: ns, touching: good.length, inverted, broken: P.broken + faraway },
     ground: [land ? 'the land' : '', lowest !== undefined ? `${ask.floor === 'lowest' ? `the undersides at ${lowest.toFixed(2)} m, the lowest there are (a guess: no land is drawn)` : `a flat bottom at ${lowest.toFixed(2)} m`}` : ''].filter(Boolean).join(', and ') || 'none: no land is drawn, so nothing here can stand', ms: performance.now() - began,
   };
 
@@ -473,6 +480,20 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     }
   }
 
+  /** does strip s lie wholly inside one other solid thing? Of two alike the later does */
+  function within(s: number): boolean {
+    const o = s * N, c = T[o + 1]; if (!P.closed[T[o]]) return false;
+    for (let u = first[c]; u < first[c + 1]; u++) { const q = u * N; if (T[q] === T[o] || !P.closed[T[q]] || T[q + 2] > T[o + 2] + 0.001 || T[q + 3] < T[o + 3] - 0.001) continue; if ([4, 5].every((k) => Math.abs(T[o + k] - T[q + k]) <= (T[q + k + 3] - T[o + k + 3]) / 2 + 0.001) && (u < s || T[q + 3] - T[q + 2] > T[o + 3] - T[o + 2] + 0.002 || T[q + 7] * T[q + 8] > T[o + 7] * T[o + 8] + 0.001)) return true; }
+    return false;
+  }
+
+  /** how many times as deep as strip s is what it is one body with: things that begin where it does, go on past its top, and lie over nearly all of it, as the steps of a solid stair do. What holds it (`holder`) is no part of it */
+  function full(s: number, holder = -1): number {
+    const o = s * N, c = T[o + 1], h = T[o + 3] - T[o + 2]; let hi = T[o + 3];
+    for (let u = first[c]; u < first[c + 1]; u++) { const q = u * N; if (u === s || T[q] === holder || T[q + 3] <= hi || T[q + 2] > T[o + 2] + h / 2 || !P.closed[T[q]]) continue; let part = 1; for (const k of [0, 1]) part *= Math.max(0, Math.min(T[o + 4 + k] + T[o + 7 + k] / 2, T[q + 4 + k] + T[q + 7 + k] / 2) - Math.max(T[o + 4 + k] - T[o + 7 + k] / 2, T[q + 4 + k] - T[q + 7 + k] / 2)) / Math.max(1e-6, T[o + 7 + k]); if (part > 0.8) hi = T[q + 3]; }
+    return (hi - T[o + 2]) / h;
+  }
+
   /** what carries much must be thick: every deck under the weight that goes sideways through it to get to the ground */
   function slabs(load: Float64Array): void {
     /** the open metres between two seats, seen from above: between their edges in this column, or between the whole outlines */
@@ -484,7 +505,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     };
     // bending, in newton metres: gathered along the way as far as it goes sideways, through however many pieces. Going down on to
     // something that stands under it ends it
-    const bend = new Float64Array(ns), under = new Float64Array(ns).fill(Infinity), bad = new Map<number, number>();
+    const bend = new Float64Array(ns), over = new Float64Array(ns), side = new Float64Array(ns), under = new Float64Array(ns).fill(Infinity), bad = new Map<number, number>();
     for (let i = nd - 1; i >= 0; i--) {
       const s = done[i], l = by[s]; if (l < 0) continue; const t = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4], on = L[l * 4 + 2] === 1 && !spot[l * 8 + 3] && T[s * N + 3] >= T[t * N + 3] - 0.01; let far = bore[s];
       // within one column: s stands on t beside what t stands on, with a gap between the two. The nearest of the things under t counts
@@ -492,12 +513,21 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
         let least = Infinity, to = 0; for (let e = deg[t]; e < deg[t + 1] && least > 0.1; e++) { const u = nb[e], b = u * 8, r = other[e]; if (L[u * 4 + 2] !== 1 || spot[b + 3] || r === s || T[r * N + 2] > T[t * N + 2] - 0.001) continue; const d = between(l, u); if (d < least) { least = d; to = b; } }
         if (least > 0.1 && least < Infinity) far = Math.max(least, Math.hypot(spot[l * 8] - spot[to], spot[l * 8 + 2] - spot[to + 2]));
       }
-      bend[t] += load[s] * far + (on ? 0 : bend[s]);
+      bend[t] += load[s] * far + (on ? 0 : bend[s]); over[t] = Math.max(over[t], far + (on ? 0 : over[s])); side[t] += far ? load[s] : on ? 0 : side[s];
     }
     // (a truss or a beam under the deck helps it. A lamp does not, nor the wall at its end)
     for (let s = 0; s < ns; s++) { const b = T[s * N] * 6, r = stack(s), run = Math.hypot(P.box[b + 3] - P.box[b], P.box[b + 5] - P.box[b + 2]); if (!held[s] && run >= S && run > 2 * (P.box[b + 4] - P.box[b + 1])) under[r] = Math.min(under[r], T[s * N + 2]); }
     const able = (s: number): number => { const h = T[s * N + 3] - Math.min(T[s * N + 2], under[stack(s)]); return (RULES.bears * Math.min(2 * S, Math.max(P.wide[T[s * N]], T[s * N + 7], T[s * N + 8])) * h * h) / 6; };
-    for (let i = 0; i < nd; i++) { const s = done[i], p = T[s * N]; if (!bend[s]) continue; if (!P.closed[p] || P.thin[p] > 1.5 || P.wide[p] < 4 * P.thin[p] || T[s * N + 3] - T[s * N + 2] > 2 * P.thin[p]) continue; const m = bend[s] / able(s); if (m > 1) bad.set(s, m); }
+    const one = new Int32Array(np).fill(-1); for (let t = 0; t < nt; t++) if (P.of[t] >= 0 && one[P.of[t]] < 0) one[P.of[t]] = t;
+    const soft = new Map<number, [number, Made, boolean]>();
+    for (let i = 0; i < nd; i++) { const s = done[i], p = T[s * N]; if (!bend[s]) continue; if (!P.closed[p] || P.thin[p] > 1.5 || P.wide[p] < 4 * P.thin[p] || T[s * N + 3] - T[s * N + 2] > 2 * P.thin[p]) continue; const m = bend[s] / able(s); if (m > 1) bad.set(s, m);
+      const said = shapes.made?.(one[p], [T[s * N + 4], (T[s * N + 2] + T[s * N + 3]) / 2, T[s * N + 5]]), of = said ?? 'rc', w = (m * RULES.bears) / BEARS[of] / full(s) ** 2; if (w > 1) soft.set(s, [w, of, !said]); }
+    const met = new Set<number>();
+    for (const s of soft.keys()) {
+      if (met.has(s)) continue; met.add(s); const todo = [s], pieces = new Set<number>(), of = soft.get(s)![1]; let worst = s, far = 0;
+      while (todo.length) { const u = todo.pop()!; pieces.add(T[u * N]); far = Math.max(far, over[u]); if (soft.get(u)![0] > soft.get(worst)![0]) worst = u; for (let e = deg[u]; e < deg[u + 1]; e++) if (soft.get(other[e])?.[1] === of && !met.has(other[e])) { met.add(other[e]); todo.push(other[e]); } }
+      const list = [...pieces], o = worst * N, thick = P.thin[T[o]], [w, , guessed] = soft.get(worst)!; weak.push({ of, guessed, at: [T[o + 4], T[o + 2], T[o + 5]], box: bounds(list) as Weak['box'], over: over[worst] || far, thick, need: thick * Math.sqrt(w), load: side[worst] / 9810, pieces: list });
+    }
     const seen = new Set<number>();
     for (const s of bad.keys()) {
       if (seen.has(s)) continue; seen.add(s); const todo = [s], pieces = new Set<number>(); let worst = s;
@@ -514,9 +544,22 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
     const tied = (s: number, run: number): number => { let lo = T[s * N + 2], hi = T[s * N + 3]; const c = T[s * N + 1], r = stack(s); for (let u = first[c]; u < first[c + 1]; u++) { if (stack(u) !== r) continue; const b = T[u * N] * 6, long = Math.hypot(P.box[b + 3] - P.box[b], P.box[b + 5] - P.box[b + 2]); if (long < run || long < 2 * (P.box[b + 4] - P.box[b + 1])) continue; lo = Math.min(lo, T[u * N + 2]); hi = Math.max(hi, T[u * N + 3]); } return hi - lo; };
     const own = new Float64Array(np), load = new Float64Array(ns); for (let p = 0; p < np; p++) own[p] = P.closed[p] ? P.volume[p] * (P.thin[p] > 1.5 ? RULES.light : RULES.heavy) : P.skin[p] * RULES.sheet;
     for (let s = 0; s < ns; s++) load[s] = (own[T[s * N]] * T[s * N + 6]) / Math.max(1e-9, P.skin[T[s * N]]);
+    // what lies inside something else is there once, and weighs nothing of its own: a stair of boxes one in the other is one stair
+    for (let s = 0; s < ns; s++) if (within(s)) { own[T[s * N]] = Math.max(0, own[T[s * N]] - load[s]); load[s] = 0; }
     // each strip hands its weight to the one the way came from
     for (let i = nd - 1; i >= 0; i--) { const s = done[i], l = by[s]; if (l >= 0) load[L[l * 4] === s ? L[l * 4 + 1] : L[l * 4]] += load[s]; }
     slabs(load);
+    const one = new Int32Array(np).fill(-1); for (let t = 0; t < nt; t++) if (P.of[t] >= 0 && one[P.of[t]] < 0) one[P.of[t]] = t;
+    const slab = (p: number): boolean => P.closed[p] === 1 && P.thin[p] <= 1.5 && P.wide[p] >= 4 * P.thin[p] && P.box[p * 6 + 4] - P.box[p * 6 + 1] <= 2 * P.thin[p];
+    /** a deck that only `u` holds: all that is on it, `w` newtons with their middle at x, z, pulls it down past the edge of its seats */
+    const lone = (p: number, u: number, w: number, x: number, z: number): void => {
+      const pts: number[] = []; for (const i of all[p]) { const g = good[i]; if ((g.p === p ? g.q : g.p) === u) for (const v of g.pts) pts.push(v); } if (pts.length < 4) return;
+      const ring = hull(pts), b = bounds([p]); let far = 0, broad = 0;
+      const look = (nx: number, nz: number): void => { let hi = -Infinity, l0 = Infinity, l1 = -Infinity; for (let k = 0; k < ring.length; k += 2) { hi = Math.max(hi, ring[k] * nx + ring[k + 1] * nz); const e = ring[k + 1] * nx - ring[k] * nz; l0 = Math.min(l0, e); l1 = Math.max(l1, e); } const d = x * nx + z * nz - hi; if (d > far) { far = d; broad = l1 - l0; } };
+      for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) look(a, c); for (let i = 0; i < ring.length; i += 2) { const j = (i + 2) % ring.length, dx = ring[j] - ring[i], dz = ring[j + 1] - ring[i + 1], l = Math.hypot(dx, dz); if (l > 1e-4) { look(dz / l, -dx / l); look(-dz / l, dx / l); } }
+      if (far < 0.1) return; const as = strips_(p).map((s) => full(s, u)).sort((m, n) => m - n), thick = P.thin[p] * (as[as.length >> 1] ?? 1), at: [number, number, number] = [P.middle[p * 3], P.middle[p * 3 + 1], P.middle[p * 3 + 2]], said = shapes.made?.(one[p], at), of = said ?? 'rc', times = (6 * w * far) / (Math.max(broad, thick) * thick * thick * BEARS[of]);
+      if (times > 1) weak.push({ of, guessed: !said, at, box: b as Weak['box'], over: far, thick, need: thick * Math.sqrt(times), load: w / 9810, pieces: [p] });
+    };
     // the seats of each piece, and those whose other side does not itself get to the ground through this piece
     const all: number[][] = Array.from({ length: np }, () => []), mine: number[][] = Array.from({ length: np }, () => []), onto = new Set<number>(), sunk = new Uint8Array(np);
     const past = (s: number, p: number): boolean => { for (let i = 0; i < 4000; i++) { if (T[s * N] === p) return true; const l = by[s]; if (l < 0) return false; s = L[l * 4] === s ? L[l * 4 + 1] : L[l * 4]; } return false; };
@@ -550,6 +593,7 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
           if (i < all[p].length) { const g = good[all[p][i]], q = g.p === p ? g.q : g.p; if (q < 0 || q === entry[p]) continue; if (seen[q]) back[p] = Math.min(back[p], seen[q]); else { path.push(q); next.push(0); enter(q, p); } continue; }
           path.pop(); next.pop(); const u = path[path.length - 1]; const cut = u === undefined ? true : back[p] >= seen[u];
           if (u !== undefined) { back[u] = Math.min(back[u], back[p]); for (let k = 0; k < 4; k++) sum[k][u] += sum[k][p]; size[u] += size[p]; rock[u] |= rock[p]; }
+          if (cut && u !== undefined && !rock[p] && slab(p)) lone(p, u, sum[0][p], sum[1][p] / sum[0][p], sum[3][p] / sum[0][p]);
           if (!cut || rock[p] || size[p] < 2 || told[p]) continue;
           // all that was walked since p, and its seats on the one thing (or on the land)
           const all0 = list.slice(list.indexOf(p, from)), inside = new Set(all0), seats: number[] = []; if (all0.length !== size[p]) continue;
@@ -588,6 +632,8 @@ export function check(shapes: Shapes, ask: Ask = {}): Report {
       }
     }
   }
+  /** the worst first, and each deck once, by its worst */
+  function worst(list: Weak[]): Weak[] { const met = new Set<number>(); return list.sort((a, b) => b.need / b.thick - a.need / a.thick).filter((w) => { const fresh = w.pieces.some((p) => !met.has(p)); for (const p of w.pieces) met.add(p); return fresh; }); }
   function bounds(list: readonly number[]): Finding['box'] { const b: Finding['box'] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (const p of list) for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], P.box[p * 6 + k]); b[k + 3] = Math.max(b[k + 3], P.box[p * 6 + 3 + k]); } return b; }
 }
 const mid = (b: readonly number[]): [number, number, number] => [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2];

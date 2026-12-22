@@ -1,7 +1,8 @@
 // Does anything in the city hang in the air? The second opinion: it sees only the finished shapes, once as they are drawn and once
 // as they are solid, and never the plan. Ends with 1 when it finds something.
 //
-//   node tools/air.mjs                     every ground the new page has (src/page/grounds/)
+//   node tools/air.mjs                     every ground the new page has (src/page/grounds/), but no load test. Also written:
+//                                          <out>/decks.json, the decks that are too thin by what they are made of
 //   node tools/air.mjs slopes main-tower   only these
 //   node tools/air.mjs --plan under        the planned city, before it reaches the game: city (the skeleton), upper, under, or
 //                                          a folder with a built city in it, such as the joined one. Only what carries, not people
@@ -20,7 +21,8 @@ import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { createServer } from 'vite';
 import { picture } from './air/picture.ts';
-import { keep, listed, planned } from './air/plan/read.ts';
+import { keep, listed, planned, thinDecks } from './air/plan/read.ts';
+import { madeOf } from './air/made.ts';
 import { Heap } from './air/shapes.ts';
 import { check } from './air/stand.ts';
 
@@ -32,8 +34,8 @@ export async function* worlds(only = []) {
   try {
     const { allGrounds } = await vite.ssrLoadModule('/src/page/ground.ts'), { Cells, LAND } = await vite.ssrLoadModule('/src/page/cells.ts'), all = await allGrounds();
     for (const id of only) if (!all.some((g) => g.id === id)) throw new Error(`there is no ground called ${id}: ${all.map((g) => g.id).join(', ')}`);
-    for (const g of all) if (!only.length || only.includes(g.id)) {
-      const built = await g.make(); yield { id: g.id, name: g.name, open: built.stations.map(({ at }) => [at.x, at.y + 1, at.z]), ...shapesOf(new Cells(built), LAND) };
+    for (const g of all) if (only.length ? only.includes(g.id) : !g.load) { // (a load test is no place, and is looked at only when it is named)
+      const built = await g.make(), { drawn, solid } = shapesOf(new Cells(built), LAND), made = madeOf(g.id); yield { id: g.id, name: g.name, open: built.stations.map(({ at }) => [at.x, at.y + 1, at.z]), drawn: { ...drawn, made }, solid: { ...solid, made } };
     }
   } finally { await vite.close(); }
 }
@@ -56,6 +58,9 @@ export const BLIND = `WHAT THIS CANNOT SEE: a large part left out of a thing tha
 main tower, the train or the Red Door and it says nothing (0 of 8 noticed in each, 2026-12-22). It finds what hangs in the air,
 reaches too far or rests on too little. "Nothing found" does not mean "stands": only the collapse test can say that.\n`;
 
+/** a deck that is too thin, in words */
+export const deck = (w) => `${w.guessed ? 'concrete, for all we know' : w.of}, ${w.thick.toFixed(2)} m thick, carries ${Math.round(w.load)} t sideways, up to ${w.over.toFixed(1)} m, to what holds it; ${w.need.toFixed(2)} m would do`;
+
 /** checks one world, writes its pictures and says what it found. Returns the report */
 export function tell(name, shapes, { floor, open, caves, out, most = 6, say = console.log, names, joint, skip } = {}) {
   // with no land and no floor all of it hangs in the air. Say so, then go on as if its lowest thing were the ground: the rest is worth knowing
@@ -70,6 +75,9 @@ export function tell(name, shapes, { floor, open, caves, out, most = 6, say = co
     say(`   ${i + 1}. ${f.why}, at x ${f.at[0].toFixed(1)}, y ${f.at[1].toFixed(1)}, z ${f.at[2].toFixed(1)}: ${f.say}${names ? `\n      ${names(r, f).join(', ')}` : ''}${file ? `\n      ${relative(process.cwd(), file)}` : ''}`);
   });
   if (r.findings.length > most) say(`   and ${r.findings.length - most} more`);
+  if (skip) r.weak = r.weak.filter((w) => !skip.test(names(r, w)[0] ?? ''));
+  if (r.weak.length) say(`   WILL FAIL LATER: ${r.weak.length} ${r.weak.length === 1 ? 'deck' : 'decks'} too thin for the load, by what they are made of (concrete where nobody says: ${names ? 'tm or strong in the plan' : 'tools/air/made.ts'}). Only a warning until the list is empty`);
+  r.weak.slice(0, most).forEach((w, i) => say(`      ${i + 1}. at x ${w.at.map((v) => v.toFixed(1)).join(', ').replace(', ', ', y ').replace(/, (\S+)$/, ', z $1')}: ${deck(w)}${names ? `   ${names(r, w).slice(0, 3).join(', ')}` : ''}`)); if (r.weak.length > most) say(`      and ${r.weak.length - most} more`);
   return r;
 }
 
@@ -88,8 +96,14 @@ if (import.meta.main) {
         for (const n of l.notes.slice(0, 5)) console.log(`   ${n}`);
         l.pieces.slice(0, Number(values.most)).forEach((q, i) => console.log(`   ${i + 1}. ${q.id}, at x ${q.at[0]}, y ${q.at[1]}, z ${q.at[2]}: ${q.say}`)); if (l.pieces.length) bad++;
       }
-      keep(join(values.out, `${name}.json`), { version: p.name, found: listed(r, p), lean: p.lean });
+      const found = listed(r, p), n = (...why) => found.filter((f) => why.includes(f.why)).length, sum = { floating: n('floats'), oneSide: n('too far out'), tooThin: n('its support is too thin', 'too thin for its span'), other: n('balances'), decksAsConcrete: r.weak.length, version: p.name };
+      console.log(`Floating ${sum.floating}, held at one side only ${sum.oneSide}, too thin ${sum.tooThin}, on too small a seat ${sum.other}. Decks that will fail later: ${sum.decksAsConcrete}`);
+      keep(join(values.out, `${name}.json`), { sum, version: p.name, found, decks: thinDecks(r, p), lean: p.lean });
     } finally { rmSync(dir, { recursive: true, force: true }); }
-  } else for await (const w of worlds(positionals)) for (const kind of ['drawn', 'solid']) if (!tell(`${w.id} ${kind}`, w[kind], { floor, open: w.open, out: values.out, most: Number(values.most), joint }).ok) bad++;
+  } else {
+    const decks = {};
+    for await (const w of worlds(positionals)) for (const kind of ['drawn', 'solid']) { const r = tell(`${w.id} ${kind}`, w[kind], { floor, open: w.open, out: values.out, most: Number(values.most), joint }); if (!r.ok) bad++; if (kind === 'solid') decks[w.id] = r.weak.map(({ pieces, ...d }) => ({ ...d, pieces: pieces.length })); }
+    mkdirSync(values.out, { recursive: true }); keep(join(values.out, 'decks.json'), decks);
+  }
   process.exitCode = bad ? 1 : 0;
 }

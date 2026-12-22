@@ -8,8 +8,8 @@ It takes the pieces that are meant to carry (pieces.json), each in the shape loo
 says it stands on is not passed on. A folder that is already built is read where it lies; the designers' files are never written to.
 
 Writes into the folder it is given, some 30 MB: tri.bin (nine float32 a triangle, the land first), row.bin (which piece each
-came from), plan.json (how many are land, the open places, and names and owners: the check never sees those, only the person who
-reads it) and lean.json (lean.py)."""
+came from), plan.json (how many are land, the open places, names and owners, which the check never sees, only the person who
+reads it, and what each is made of where the plan says so: tm or strong) and lean.json (lean.py)."""
 import collections, glob, hashlib, json, math, os, pickle, shutil, subprocess, sys, tempfile, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -171,7 +171,7 @@ def export(folder, out, version):
     tri, row, none = things(P); land = ground(prims, holes, tri); at = heights(land); os.makedirs(out, exist_ok=True)
     with open(out + '/tri.bin', 'wb') as f: f.write(land.tobytes()); f.write(tri.tobytes())
     row.tofile(out + '/row.bin')
-    with open(out + '/plan.json', 'w') as f: json.dump(dict(version=version, land=len(land), none=none, open=places(folder, at), caves=caves(folder, holes), names=[q['id'] for q in P], own=[q.get('own', '') for q in P]), f)
+    with open(out + '/plan.json', 'w') as f: json.dump(dict(version=version, land=len(land), none=none, open=places(folder, at), caves=caves(folder, holes), names=[q['id'] for q in P], own=[q.get('own', '') for q in P], made=[q['strong'] if q.get('strong') and (q['kind'] == 'shell' or q['strong'] == 'steel') else q.get('tm') or q.get('strong') for q in P]), f)
     return land, tri, at
 
 if __name__ == '__main__':
