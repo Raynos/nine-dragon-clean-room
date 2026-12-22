@@ -1,6 +1,7 @@
 // What stands on Station Road: the verge between the paving and the cliff, the lamps at the drop, and the station's own things on its forecourt.
 // All of it is placed as the road runs: metres along it from its south end, and metres across from its middle, to the cliff side (the drop is at -3.9).
 import { openStationRoad, STATION_ROAD, type StationRoadName } from '../../look/catalogue/station-road';
+import { openProps, PROPS, type PropName } from '../../look/catalogue/catalogue';
 import { openStation, STATION, type StationName } from '../../look/catalogue/station';
 import type { Solid } from '../../core/place';
 import { Green } from '../../look/green/green';
@@ -9,6 +10,7 @@ import { painted, plain, turned } from '../../look/things/make';
 import type * as THREE from 'three/webgpu';
 import { LORRY, lorry, type Load } from './lorry';
 import { CUT, PLAN, turned as boxTurn, Y } from './plan';
+import type { Put } from './signs';
 
 const RAD = Math.PI / 180, WAY = PLAN.way.map((w) => w.at);
 /** a place on the road, and the turn that lets a thing there look across it to the drop */
@@ -58,22 +60,30 @@ export function lorriesOf(s: Shape): Solid[] {
   });
 }
 
+/** Tsang on every wall: on the house ends, the station's foot and the piers under the line. A few hang crooked */
+export const POSTERS: readonly Put[] = [
+  ...([[-.9, 1.75, 0], [0, 1.8, -2], [.9, 1.72, 1.5]] as const).map(([x, y, tilt]): Put => { const t = -130.3 * RAD; return { face: 'poster', at: [199.67 + Math.cos(t) * x + Math.sin(t) * .06, Y + y, 36.98 - Math.sin(t) * x + Math.cos(t) * .06], turn: -130.3, wide: .8, tall: 1.15, tilt }; }),
+  ...([[6.1, 0], [7.4, 3]] as const).map(([z, tilt]): Put => ({ face: 'poster', at: [182.74, Y + .95, z], turn: -90, wide: .76, tall: 1.1, tilt })), { face: 'poster', at: [186.4, Y + .95, 10.16], turn: 0, wide: .76, tall: 1.1, tilt: -2 },
+];
+
 interface Stands<K> { name: K; along: number; across: number; /** degrees more than looking across the road to the drop */ turn?: number; /** nothing solid: one walks over or round it */ soft?: true }
 /** the forecourt is from 44 to 56 m; freight waits by the south end, where lorries load */
 const ROAD: readonly Stands<StationRoadName>[] = [
-  { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 57.5, across: 4.4 }, { name: 'drinks-cabinet', along: 43.2, across: 8.6 }, { name: 'scroll-bench', along: 48, across: 8.8 }, { name: 'scroll-bench', along: 51, across: 8.8 },
-  { name: 'case-stack', along: 53.4, across: 8.4, turn: 12 }, { name: 'dock-truck', along: 53.2, across: 6.9, turn: -35 },
+  { name: 'departures-board', along: 41.5, across: 4.9, turn: 14 }, { name: 'timetable-pole', along: 57.5, across: 4.4 }, { name: 'drinks-cabinet', along: 49.86, across: 5.2, turn: -26 }, { name: 'scroll-bench', along: 53.92, across: 7.16, turn: -26 }, { name: 'scroll-bench', along: 61.5, across: 7 },
+  { name: 'case-stack', along: 55.19, across: 9.06, turn: 12 }, { name: 'dock-truck', along: 56.22, across: 7.8, turn: -35 },
   { name: 'tally-board', along: 21, across: 5.2, turn: -8 }, { name: 'case-stack', along: 17.6, across: 5.2, turn: -6 }, { name: 'case-stack', along: 15.9, across: 5.5, turn: 84 }, { name: 'dock-truck', along: 14.2, across: 4.9, turn: 40 }, { name: 'tied-parcel', along: 18.9, across: 4.7, turn: 25, soft: true }, { name: 'tied-parcel', along: 19.5, across: 5, turn: -50, soft: true },
 ];
 const OLD: readonly Stands<StationName>[] = [
-  { name: 'ticket-office', along: 45.6, across: 9.4 }, { name: 'news-stand', along: 39.3, across: 5, turn: -10 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 49.6, across: 8.9 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
-  { name: 'stone-bench', along: 66, across: -2.9, turn: 180 }, { name: 'stone-bench', along: 80, across: -2.9, turn: 180 }, { name: 'fuchsia', along: 47, across: 8.9, soft: true }, { name: 'fuchsia', along: 52.2, across: 8.9, soft: true },
+  { name: 'ticket-office', along: 39.7, across: 7.26, turn: -24 }, { name: 'news-stand', along: 39.3, across: 5, turn: -10 }, { name: 'post-clock', along: 55.2, across: 4.6, turn: 90 }, { name: 'platform-cart', along: 16.6, across: 7.4, turn: 20 }, { name: 'litter-bin', along: 48.58, across: 4.69, turn: -26 }, { name: 'sack-truck', along: 19.9, across: 6.4, turn: 60 },
+  { name: 'stone-bench', along: 66, across: -2.9, turn: 180 }, { name: 'stone-bench', along: 80, across: -2.9, turn: 180 }, { name: 'fuchsia', along: 40.96, across: 7.13, soft: true }, { name: 'fuchsia', along: 46.61, across: 9.58, soft: true },
 ];
+/** a noodle cart under the lamp at the drop, and where its guests sit */
+const COOK: readonly Stands<PropName>[] = [{ name: 'noodle-cart', along: 58.4, across: -2.9, turn: 180 }, { name: 'soup-boiler', along: 60.6, across: -3.15, turn: 180 }, { name: 'stool', along: 57.6, across: -1.75, soft: true }, { name: 'stool', along: 58.5, across: -1.62, turn: 30, soft: true }, { name: 'stool', along: 59.5, across: -1.8, turn: 60, soft: true }, { name: 'bin', along: 56.3, across: -3.2, turn: 180 }];
 /** where each stands, and half its depth across the road */
-export const stands = (): { name: string; at: V3; half: number }[] => [...ROAD.map((q) => ({ ...q, size: STATION_ROAD[q.name].size })), ...OLD.map((q) => ({ ...q, size: STATION[q.name].size }))].concat(LORRIES.map((q) => ({ ...q, name: 'lorry' as const, size: [LORRY.wide, LORRY.high, LORRY.long] })) as never[]).map((q) => { const t = (q.turn ?? 0) * RAD; return { name: q.name, at: on(q.along, q.across).at, half: (Math.abs(Math.cos(t)) * q.size[2]! + Math.abs(Math.sin(t)) * q.size[0]!) / 2 }; });
+export const stands = (): { name: string; at: V3; half: number }[] => [...ROAD.map((q) => ({ ...q, size: STATION_ROAD[q.name].size })), ...OLD.map((q) => ({ ...q, size: STATION[q.name].size })), ...COOK.filter((q) => !q.soft).map((q) => ({ ...q, size: PROPS[q.name].size }))].concat(LORRIES.map((q) => ({ ...q, name: 'lorry' as const, size: [LORRY.wide, LORRY.high, LORRY.long] })) as never[]).map((q) => { const t = (q.turn ?? 0) * RAD; return { name: q.name, at: on(q.along, q.across).at, half: (Math.abs(Math.cos(t)) * q.size[2]! + Math.abs(Math.sin(t)) * q.size[0]!) / 2 }; });
 export async function furniture(): Promise<{ things: THREE.Object3D[]; solids: Solid[] }> {
-  const [road, old] = await Promise.all([openStationRoad(), openStation()]), a = new Green(), b = new Green(), solids: Solid[] = [];
+  const [road, old, food] = await Promise.all([openStationRoad(), openStation(), openProps()]), a = new Green(), b = new Green(), c = new Green(), solids: Solid[] = [];
   const stand = <K extends string>(q: Stands<K>, [w, h, d]: readonly number[], put: () => void, g: Green): void => { const { at, turn } = on(q.along, q.across, q.across > 3.7 ? .1 : 0), way = turn + (q.turn ?? 0); g.at(at, way, put); if (!q.soft) solids.push({ x: at[0], y: at[1] + h! / 2, z: at[2], hx: w! / 2 * .92, hy: h! / 2, hz: d! / 2 * .92, rot: boxTurn(way), tone: 'wall' }); };
-  for (const q of ROAD) stand(q, STATION_ROAD[q.name].size, () => road.put(a, q.name), a); for (const q of OLD) stand(q, STATION[q.name].size, () => old.put(b, q.name), b);
-  return { things: [road.mesh(a), old.mesh(b)], solids };
+  for (const q of ROAD) stand(q, STATION_ROAD[q.name].size, () => road.put(a, q.name), a); for (const q of OLD) stand(q, STATION[q.name].size, () => old.put(b, q.name), b); for (const q of COOK) stand(q, PROPS[q.name].size, () => food.put(c, q.name), c);
+  return { things: [road.mesh(a), old.mesh(b), food.mesh(c)], solids };
 }

@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import { card } from '../../src/districts/station-road/card';
 import { GAPS, PIECES } from '../../src/districts/station-road/edge';
 import { PLAN, RAILS, Y } from '../../src/districts/station-road/plan';
+import { people } from '../../src/districts/station-road/people';
+import { bays } from '../../src/districts/station-road/station';
 import { LAMPS, LONG, on, stands } from '../../src/districts/station-road/things';
 import { faults, onWay } from '../../src/look/street/plan';
 
@@ -19,4 +21,13 @@ test('the railing stands at the drop on every metre but the gaps', () => {
 test('the plain paving is covered, and what lies under the road is not', () => {
   const [road] = card.covers!; expect(road!.max.y).toBeGreaterThan(Y); expect(road!.min.y).toBeGreaterThan(Y - 1.2);
   const [x, , z] = on(LONG / 2, 0).at; expect(x > road!.min.x && x < road!.max.x && z > road!.min.z && z < road!.max.z).toBe(true);
+});
+test('one can walk up the steps into the station: only its doorway is open', () => {
+  const door = 12.05, shut = bays(); for (const b of shut) expect(Math.abs(b.z - door)).toBeGreaterThan(b.hz + .9);
+  expect(shut).toHaveLength(4); for (const { name, at, half } of stands()) if (at[0] > 180 && at[0] < 190.3) expect(Math.abs(at[2] - door) - half, name).toBeGreaterThan(.9);
+});
+test('nothing stands inside the foot of a railway pier', () => { for (const { name, at } of stands()) for (const z of [6.9, -8.3]) expect(Math.max(Math.abs(at[0] - 186), Math.abs(at[2] - z)), name).toBeGreaterThan(3.3); });
+test('people have room: 0.7 m from one another, and nobody walks through what stands on the road', () => {
+  const all = people.stands; all.forEach((a, i) => all.slice(i + 1).forEach((b) => expect(Math.hypot(a.at.x - b.at.x, a.at.z - b.at.z), `${a.id} and ${b.id}`).toBeGreaterThan(.7)));
+  for (const r of people.rounds) { for (const s of r.stops) expect(r.along[s.at], `${r.id} stops`).toBeDefined(); for (const p of r.along) for (const q of stands()) expect(Math.hypot(p.x - q.at[0], p.z - q.at[2]), `${r.id} and ${q.name}`).toBeGreaterThan(.95); }
 });

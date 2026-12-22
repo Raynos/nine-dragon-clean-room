@@ -12,8 +12,8 @@ import { EAVES, HOUSES, PLAN, Y } from './plan';
 export interface CityBox { kind: string; g: string; shape: string; c: readonly [number, number, number]; size: readonly [number, number, number]; yaw: number; look?: { surface: number; tint?: number } }
 /** `rows` are what hangs on the houses: x, y, z, along, up, across, yaw, colour, surface */
 export interface CityFile { pieces: readonly CityBox[]; rows: readonly (readonly number[])[]; palette: readonly number[] }
-/** the station's own hall (its columns and green roofs stay the city's), houses with open stairs in them, and how far from the road houses are dressed (m) */
-const STATION = '421', STAIRS = new Set(['3402', '3405', '3406', '3407', '2177']), REACH = 62;
+/** the station: its hall is station.ts's, the tower beside it and the floors over the platform are dressed as houses are. Houses with open stairs in them, and how far from the road houses are dressed (m) */
+const STATION = '421', HALLS: Box = { min: { x: 186.6, y: 251.1, z: 4.1 }, max: { x: 197.3, y: 285.5, z: 19.6 } }, PORTAL: Box[] = [[186, 250, 6.9, 6.46, 4, 6.46], [186, 260.7, 6.9, 3.33, 17.4, 3.33], [186, 250, -8.3, 6.46, 4, 6.46], [186, 260.7, -8.3, 3.33, 17.4, 3.33], [186, 270.7, -.7, 3.6, 2.6, 18.6], [189.06, 250.4, 13.3, 1.7, 1.45, 6]].map(([x, y, z, a, b, c]) => ({ min: { x: x! - a! / 2 - .05, y: y! - b! / 2 - .05, z: z! - c! / 2 - .05 }, max: { x: x! + a! / 2 + .05, y: y! + b! / 2 + .05, z: z! + c! / 2 + .05 } })), GLAZED: P3 = [.4, .17, .12], STAIRS = new Set(['3402', '3405', '3406', '3407', '2177']), REACH = 62;
 /** surfaces of what hangs on a house: a room, a sign, a lit tube, cloth */
 const ROOM = 1, TRINKETS = new Set([4, 13, 14]);
 /** how far things hang out from a wall (m) */ const OUT = 1.9;
@@ -28,7 +28,7 @@ const round = (b: Piece, more: number): Box => { const c = Math.abs(Math.cos(b.y
 const within = (a: Box, b: Box): boolean => (['x', 'y', 'z'] as const).every((k) => a.min[k] >= b.min[k] && a.max[k] <= b.max[k]);
 
 export function bake({ pieces, rows, palette }: CityFile) {
-  const own: Piece[] = [], low: Piece[] = [], hues = new Map<string, P3>(), r = dice(2401); let covers: Box[] = [];
+  const own: Piece[] = [], low: Piece[] = [], hues = new Map<string, P3>(), r = dice(2401); let covers: Box[] = [HALLS, ...PORTAL];
   const box = ([x, y, z]: readonly number[], [l, h, w]: readonly number[], yaw: number): Piece => ({ x: x!, y: y!, z: z!, hx: l! / 2, hy: h! / 2, hz: w! / 2, yaw: -yaw * Math.PI / 180, kind: HOMES });
   const reached = (b: Piece): boolean => b.y + b.hy > Y && away(b.x, b.y - b.hy, b.z) - Math.hypot(b.hx, b.hz) < REACH;
   /** behind the street kit's fronts a house begins over their eaves, and what lies below stands back from them */
@@ -38,7 +38,7 @@ export function bake({ pieces, rows, palette }: CityFile) {
   };
   const walls: Piece[] = [];
   for (const p of pieces) {
-    if (p.kind !== 'shell' || p.g === STATION) continue; const b = box(p.c, p.size, p.yaw); if (!reached(b)) continue;
+    if (p.kind !== 'shell') continue; const b = box(p.c, p.size, p.yaw); if (within(round(b, 0), HALLS)) continue; if (p.g === STATION) { b.hue = GLAZED; own.push(b); walls.push(b); covers.push(round(b, .05)); continue; } if (!reached(b)) continue;
     // (a house and what is hung on it wear one colour, most of the time)
     if (!hues.has(p.g) || r() < .25) hues.set(p.g, FRONTS[Math.floor(r() * FRONTS.length)]!); b.hue = hues.get(p.g)!; walls.push(b); take(b); covers.push(round(b, STAIRS.has(p.g) ? .05 : OUT));
   }
@@ -46,7 +46,7 @@ export function bake({ pieces, rows, palette }: CityFile) {
   const near = (b: Piece): Piece | undefined => walls.find((w) => { const c = Math.cos(w.yaw!), s = Math.sin(w.yaw!), dx = b.x - w.x, dz = b.z - w.z; return Math.abs(b.y - w.y) < w.hy + 1 && Math.abs(dx * c + dz * s) < w.hx + OUT && Math.abs(dz * c - dx * s) < w.hz + OUT; });
   const rest: { b: Piece; tint: number }[] = [];
   for (const q of rows) {
-    const b = box(q, q.slice(3), q[6]!); if (!reached(b)) continue; const w = near(b); if (!w) continue;
+    const b = box(q, q.slice(3), q[6]!); if (!reached(b) || within(round(b, 0), HALLS)) continue; const w = near(b); if (!w) continue;
     if (q[8] === ROOM) { b.hue = r() < .5 ? w.hue! : FRONTS[Math.floor(r() * FRONTS.length)]!; take(b); covers.push(round(b, .05)); } else if (TRINKETS.has(q[8]!)) covers.push(round(b, .05)); else rest.push({ b, tint: q[7]! });
   }
   covers = covers.filter((a, i) => !covers.some((b, k) => k !== i && within(a, b) && (k < i || !within(b, a))));

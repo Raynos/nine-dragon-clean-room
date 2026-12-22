@@ -1,3 +1,6 @@
 Made from: our own city plan (its houses) and our own tower kit, src/look/towers. Nobody else's shape or picture is in these files.
 
 towers.bin, towers.json and covers.json are worked out by tools/zone/station-road.mjs. Run it again after every new city.
+
+signs.webp is drawn by tools/zone/station-road-signs.py with the open fonts Noto Serif TC and LXGW WenKai TC (OFL, from package.json). The two gloves
+on the posters and on the station's wall are tools/zone/station-road-gloves.webp, painted for this game by an image model. No real person is in them.
