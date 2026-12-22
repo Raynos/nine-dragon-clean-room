@@ -92,8 +92,11 @@ export const hall: BuildPlace = async () => {
   for (let k = 0; k < 24; k++) { const a = (k / 24) * PI * 2, r = 25; s.solids.push({ x: Math.sin(a) * r, y: 5, z: Math.cos(a) * r, hx: 3.4, hy: 6, hz: 0.3, rot: turn('y', a), tone: 'wall' }); }
   // the noodle bar that she sits on, in a gap of the duckboards, its sign on posts behind it, and stalls that nobody has used for years
   s.box(-3, 3, 0, 0.95, -Z + 0.9, -Z + 1.9, P.counter, { bevel: 0.03 }); for (const x of [-2.2, -0.6]) shape.tube([[x, 0, -Z + 0.05], [x, 3.9, -Z + 0.05]], 0.04, P.iron); shape.box([-2.3, 2.1, -Z], [-0.5, 3.9, -Z + 0.1], P.iron, { bevel: 0.02 });
-  for (const [x, z] of [[-9.4, -6], [9.6, -5.4], [-9.8, 3.4], [9.4, 6.2]]) s.box(x - 0.9, x + 0.9, 0, 0.85, z - 0.5, z + 0.5, P.wood, { bevel: 0.02 });
-  shape.lamp({ at: [-1.4, 2.9, -Z + 0.9], colour: [1, 0.16, 0.12], power: 26, reach: 15, kind: 'sign' }); shape.lamp({ at: [-3.4, 2.6, -Z + 0.6], colour: TEAL, power: 9, reach: 10, kind: 'sign' });
+  for (const [x, z] of [[-9.4, -6], [9.6, -5.4], [-9.8, 3.4], [9.4, 6.2]]) s.box(x - 0.9, x + 0.9, 0, 0.85, z - 0.5, z + 0.5, P.counter, { bevel: 0.02 });
+  // (the sign is teal, and pink where it is broken, as in picture 11: the only colours in here, on the pillars and in the water)
+  shape.lamp({ at: [-2.5, 2.9, -Z + 0.7], colour: TEAL, power: 18, reach: 15, kind: 'sign' }); shape.lamp({ at: [-0.3, 3, -Z + 0.6], colour: [1, 0.14, 0.38], power: 13, reach: 13, kind: 'sign' });
+  // (and a warm one before the counter: whoever sits there has a face, and the sign only an edge of her)
+  shape.lamp({ at: [-0.5, 1.75, -Z + 3.5], colour: [1, 0.66, 0.42], power: 7, reach: 4.5, kind: 'room' });
   // lamps at the height of a knee, under black shades: the water is lit, and nothing above a belt
   for (const [x, z] of [[-6.6, -7], [6.6, -7], [-7.6, 0], [7.6, 0.4], [-6, 6.8], [6, 6.6], [0, -10.6], [-2.4, 11.6], [2.6, 17]]) {
     shape.tube([[x, 0, z], [x, 0.82, z]], 0.022, P.iron); shape.box([x - 0.24, 0.72, z - 0.24], [x + 0.24, 0.76, z + 0.24], P.black, { bevel: 0.012 }); shape.box([x - 0.07, 0.6, z - 0.07], [x + 0.07, 0.71, z + 0.07], { scan: 'plain', tint: WARM, glow: 0.7 }, { bevel: 0.03 }); shape.lamp({ at: [x, 0.52, z], colour: WARM, power: 7, reach: 6.5, kind: 'lamp' });
@@ -107,12 +110,12 @@ export const hall: BuildPlace = async () => {
   }
   for (const [i, at] of landings.entries()) s.lamp([at[0], at[1] + 2.3, at[2]], i % 3 ? [1, 0.6, 0.3] : [0.6, 0.8, 1], 9, 9);
   // (and low light on the walls behind the ring, so that pillars, tables and stairs stand before something)
-  for (let k = 0; k < 9; k++) { const a = (k / 9) * PI * 2 + 0.35; s.lamp([Math.sin(a) * 30, 2.4, Math.cos(a) * 30], k % 3 === 1 ? [0.45, 0.8, 0.78] : [1, 0.55, 0.28], 13, 13); }
+  for (let k = 0; k < 9; k++) { const a = (k / 9) * PI * 2 + 0.35; s.lamp([Math.sin(a) * 30, 2.4, Math.cos(a) * 30], k % 3 === 1 ? [0.2, 0.9, 0.82] : k % 3 === 2 ? [1, 0.2, 0.42] : [1, 0.55, 0.28], 13, 13); }
   for (let k = 0; k < 36; k++) { const a = (k / 36) * 360; shape.at([Math.sin((a * PI) / 180) * 47, 0, Math.cos((a * PI) / 180) * 47], a, () => shape.box([-4.3, -1, 0], [4.3, 56, 0.4], P.dark)); } shape.box([-47, 56, -47], [47, 56.4, 47], P.dark);
   // far above, on the ring street, lamps of people who have not looked down for a long time
   for (let k = 0; k < 10; k++) { const a = (k / 10) * PI * 2 + 0.2; s.lamp([Math.sin(a) * 27, 40.6, Math.cos(a) * 27], k % 3 ? WARM : COLD, 14, 12); } for (const [x, z] of [[1.6, 21.2], [-3.2, 20.4]]) s.lamp([x, 3.6, z], [0.72, 0.86, 1], 8, 9);
   const stools = await stock((put) => { for (const [x, z] of [[-2.3, 2.45], [-1.5, 2.6], [1.9, 2.4], [2.7, 2.7]]) put('red-stool', [x, 0, z - Z], x * 40); for (const { x, z, a } of tables) for (const q of [-0.6, 0, 0.6]) put('red-stool', [x + Math.cos(a) * q, 1.2, z - Math.sin(a) * q], a * 57 + q * 50, undefined, true); });
-  return parts(s, { things: [...stools, ...await prints([{ name: 'm4-noodles', at: [-1.4, 3, -Z + 0.115], turn: 0, wide: 1.6, high: 1.6, glow: { by: 3, mask: 'm4-noodles-tubes' } }, { name: 'm4-rain', at: [2.2, 1.6, -Z + 0.13], turn: 0, wide: 0.54, high: 0.81 }])], wet: 0.02, lights: { clock: 22 }, marks: { start: mark(0, 0, 18.6, PI), mid: mark(0, 0, 9.4, PI), counter: mark(0, 0, -Z + 3.4, PI), out: mark(0, 0, 19.4) }, box: { min: V(-14, -0.5, -Z - 1), max: V(14, 4.5, 22) } });
+  return parts(s, { things: [...stools, ...await prints([{ name: 'm4-noodles', at: [-1.4, 3, -Z + 0.115], turn: 0, wide: 1.6, high: 1.6, glow: { by: 4, mask: 'm4-noodles-tubes' }, pale: 0.3 }, { name: 'm4-rain', at: [2.2, 1.6, -Z + 0.13], turn: 0, wide: 0.54, high: 0.81 }])], wet: 0.02, lights: { clock: 22 }, marks: { start: mark(0, 0, 18.6, PI), mid: mark(0, 0, 9.4, PI), counter: mark(0, 0, -Z + 3.4, PI), out: mark(0, 0, 19.4) }, box: { min: V(-14, -0.5, -Z - 1), max: V(14, 4.5, 22) } });
 };
 
 // ---------------------------------------------------------------- the red door
@@ -139,7 +142,9 @@ export const door: BuildPlace = async () => {
   const r = dice(88), { rack } = DOOR;
   s.box(rack.x - 1.5, rack.x + 1.5, 0, 1.6, rack.z - 0.2, rack.z + 0.2, P.wood, { unseen: true, clear: true });
   // the side passage, with the company's grille over the other stair
-  s.floor(8.4, 10.8, 0, -8, 0, P.stone, 0.6); s.box(8.2, 8.4, 0, 7, -8, 0, P.dark); s.box(8.2, 11, 0, 4, -8.4, -8, P.dark); for (let x = 8.5; x < 10.8; x += 0.16) shape.tube([[x, 0, -7], [x, 2.6, -7]], 0.014, P.iron); s.box(8.4, 10.8, 0, 2.7, -7.06, -6.94, P.iron, { unseen: true, clear: true }); s.lamp([10.5, 2.6, -4], COLD, 7, 7);
+  s.floor(8.4, 10.8, 0, -8, 0, P.stone, 0.6); s.box(8.2, 8.4, 0, 7, -8, 0, P.dark); s.box(8.2, 11, 0, 4, -8.4, -8, P.dark); for (let x = 8.5; x < 10.8; x += 0.16) shape.tube([[x, 0, -7], [x, 2.6, -7]], 0.014, P.iron); s.box(8.4, 10.8, 0, 2.7, -7.06, -6.94, P.iron, { unseen: true, clear: true }); s.lamp([10.5, 2.6, -4], COLD, 9, 7);
+  // (and one at its mouth: from the street it was a black hole)
+  s.lamp([10.6, 3, -0.5], COLD, 11, 8); s.lamp([10.62, 2.9, 2.2], WARM, 7, 7);
   // the house: rows from A at the stage, one aisle, one bare stage with one lamp
   const X = 8; s.floor(-X, X, 0, -22, 0, P.planks, 0.5); s.box(-X - 0.3, -X, 0, 6, -22, -0.4, P.brick); s.box(X, X + 0.2, 0, 6, -22, -8, P.brick); s.box(-X, X, 0, 6, -22.4, -22, P.brick); s.box(-X, X, 6, 6.3, -22, -0.4, P.wood);
   s.box(-X, X, 0, 0.9, -22, -16.4, P.planks, { tone: 'floor' }); for (const x of [-7.4, 6.2]) s.box(x, x + 1.2, 0.9, 6, -17.4, -16.8, P.seat, { bevel: 0.08 });
