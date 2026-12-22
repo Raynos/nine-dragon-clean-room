@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T08:15:13.256449+00:00",
+  "updated": "2026-12-22T08:19:31.069573+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5223,10 +5223,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-index-craft-pattern-cabinet",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kite-village-paper-workshop"
+      ]
     },
     {
       "id": "kite-village.repair-sewing-kit",
@@ -5395,10 +5398,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quayline-nine-crate-sling-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-berth-nine"
+      ]
     },
     {
       "id": "sky-docks.dockside-office",
@@ -17807,10 +17813,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sable-tone-record-shop-monitors-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop"
+      ]
     },
     {
       "id": "record-shop.cassette-deck",
@@ -20724,10 +20733,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-procession-dragon-kite-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village"
+      ]
     },
     {
       "id": "kite-village.sample-rack",
@@ -24384,10 +24396,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-ward-persimmon-rain-casement-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade"
+      ]
     },
     {
       "id": "ultra-civic-register.station-overhead",
@@ -29335,10 +29350,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry-windfall-reel-05-clothesline-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry"
+      ]
     },
     {
       "id": "ultra-amber-steam-tea.mist-leaf-tea-caddy",
@@ -30140,6 +30158,119 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kite Village • Swallow Index No. 15 craft-pattern cabinet",
+      "desc": "Same-fit oxblood-lacquered craft cabinet with a deep fixed-open drawer, hollow rolled bronze bails, carved bracket feet and folded swallow patterns. Three verified LODs and editable source with six authentic proof views. Workshop context is not packaged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-index-craft-pattern-cabinet",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-swallow-index-craft-pattern-cabinet-1.webp",
+      "morePreviews": [
+        "previews/ultra-swallow-index-craft-pattern-cabinet-2.webp",
+        "previews/ultra-swallow-index-craft-pattern-cabinet-3.webp",
+        "previews/ultra-swallow-index-craft-pattern-cabinet-4.webp",
+        "previews/ultra-swallow-index-craft-pattern-cabinet-5.webp",
+        "previews/ultra-swallow-index-craft-pattern-cabinet-6.webp"
+      ]
+    },
+    {
+      "name": "Azure Procession • Kite Village Dragon-Tail Kite",
+      "desc": "A dyed dragon-head silk display with real camber, separate cane ribs and four connected tail medallions over a split silk ribbon. Exact original stand fit, three verified GLB tiers and an authentic rooftop comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-azure-procession-dragon-kite-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-azure-procession-dragon-kite-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-azure-procession-dragon-kite-v2-2.webp",
+        "previews/ultra-azure-procession-dragon-kite-v2-3.webp",
+        "previews/ultra-azure-procession-dragon-kite-v2-4.webp",
+        "previews/ultra-azure-procession-dragon-kite-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sable Tone | Paired Record-Shop Monitors",
+      "desc": "A near/mid/far pair of walnut and enamel record-shop speakers with four genuinely recessed paper diaphragms, modeled rims and fasteners, and inset rear plates. Exact original socket and authenticated source comparison. Art-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sable-tone-record-shop-monitors-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-sable-tone-record-shop-monitors-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-sable-tone-record-shop-monitors-v2-2.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-3.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-4.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-5.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-6.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-7.webp",
+        "previews/ultra-sable-tone-record-shop-monitors-v2-8.webp"
+      ]
+    },
+    {
+      "name": "Quayline Nine Freight Sling · Sky Docks",
+      "desc": "A wind-worn berth crate with physical flax braid, dyed cloth cuffs, forged eye with clear air, thick sculpted wood and a hand-authored cargo tag. Preserves the exact original placement envelope and skid floor fit. Three verified GLBs and real WebGL views, including matched archival original and independent sky-dock context. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quayline-nine-crate-sling-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-quayline-nine-crate-sling-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-quayline-nine-crate-sling-v2-2.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-3.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-4.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-5.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-6.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-7.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-8.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-9.webp",
+        "previews/ultra-quayline-nine-crate-sling-v2-10.webp"
+      ]
+    },
+    {
+      "name": "Taiping Ward • Persimmon Rain 10 casement",
+      "desc": "Original-fit painted chestnut street casement with lime terrazzo, jade glazing beads, real brass hardware and six gently waved transparent panes. Original static 16.33-degree sash gap and unchanged wall mount. Whole, close and staged storefront views compare directly to verified Windowkeepers’ Arcade GLB. Three independent rigid LODs; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-taiping-ward-persimmon-rain-casement-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-taiping-ward-persimmon-rain-casement-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-2.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-3.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-4.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-5.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-6.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-7.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-8.webp",
+        "previews/ultra-taiping-ward-persimmon-rain-casement-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Windfall No. 5 • Blue Heron clothesline reel",
+      "desc": "Original-fit Blue Heron winding reel, ten genuine cedar spoke bays, two independently wound hemp courses, loose whipping tail, splayed cast feet and turned camphor handle. Three reviewed native LODs with exact original and wash-court context.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry-windfall-reel-05-clothesline-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-blue-heron-laundry-windfall-reel-05-clothesline-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-laundry-windfall-reel-05-clothesline-v2-2.webp",
+        "previews/ultra-blue-heron-laundry-windfall-reel-05-clothesline-v2-3.webp"
+      ]
+    },
     {
       "name": "Cloud Terrace • Jade Crown No. 08 lotus finial",
       "desc": "An original-fit carved parapet ornament with sixteen separately shaped leaves, a celadon crown, antiqued copper veins and a fluted octagonal plinth. Includes three verified LODs, editable geometry and textures, and native WebGL proof. Terrace set dressing not included.",
