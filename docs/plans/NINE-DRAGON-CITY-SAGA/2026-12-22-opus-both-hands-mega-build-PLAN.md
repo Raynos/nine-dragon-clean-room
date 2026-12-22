@@ -689,8 +689,8 @@ every argument.
 | P12  | Gauntlets                         | P3                | –    | Open   |
 | P13  | Heavy blade                       | P3                | –    | Open   |
 | P14  | Bosses teach moves                | P2                | –    | Done   |
-| P15  | First six lessons, M2 to M9       | P6, P14           | –    | Open   |
-| P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Open   |
+| P15  | First six lessons, M2 to M9       | P6, P14           | –    | Done   |
+| P16  | Last six lessons, M10 to M17      | P6, P14           | –    | Done   |
 | P16b | Second forms and finishers        | P14, P16          | –    | Open   |
 | P17  | Hacking                           | P4                | –    | Open   |
 | P18  | Easy, normal, hard                | P4                | –    | Open   |
@@ -1082,8 +1082,8 @@ room, then used wherever a mission names it.
 
 | Row  | Work                              | Needs             | Look | State  |
 |------|-----------------------------------|-------------------|------|--------|
-| K1   | Lines: men, stalls and sandbags   | P4, P7            | –    | Open   |
-| K2   | Hold one spot: door, stair, deck  | P4                | –    | Open   |
+| K1   | Lines: men, stalls and sandbags   | P4, P7            | –    | Done   |
+| K2   | Hold one spot: door, stair, deck  | P4                | –    | Done   |
 | K3   | A friend who fights beside you    | P5, K2            | –    | Open   |
 | K4a  | One arm, one breath, no sword     | P4                | –    | Done   |
 | K4b  | Dark, silence, arms full          | K4a               | –    | Open   |
