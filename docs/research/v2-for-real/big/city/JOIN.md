@@ -1627,6 +1627,9 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 | main tower's | safe 1.6 to 2.1 times; not proved on the | skeleton, a hand |
 | rafts by the | west side | sum |
 | shaft | | |
+| the station's | 80%, station.house1 on station.ceiling. | skeleton, |
+| upper storey | Mended: 0 of 93 fall with the slab cut | 03e26036 |
+| | finer, 59 fell before | |
 | **Upper half** | one storm, big blocks, on drawings near | upper, a list of |
 | | 9e81a72a that were never committed as such | 22 December |
 | u.carphall.0 | 97% with its eave, sheared | upper |
@@ -1661,10 +1664,10 @@ By the owner's decision of 22 December, 11:14 (DECISIONS.md, "The city goes fast
 
 | Part | What fails | Found by |
 |---|---|---|
-| the station's | falls in finer blocks: station.upper.beam0 | the air helper, |
-| upper storey | 129%, station.upper.e 121%. In big blocks | skeleton |
-| | 0 of 1,325 fell, 82%. A mend is being | |
-| | tried | |
+| the porters' | way.porters.f4 on .l5 shears at 114%, 1 of | skeleton; the |
+| stair | 2,161 blocks fell, finer blocks, wind of | stairs role mends |
+| | the old city; f0 and f3 110%, f5 106%. In | it |
+| | big blocks 0 of 1,443, 82% | |
 | u.watermain, | 63 of 400 fell in its group, 50 of them | upper |
 | stair landings | here; props since, not tested since | |
 | u.roofwalk2, | 11 of 5,575 fell, with the cliff house | upper |
