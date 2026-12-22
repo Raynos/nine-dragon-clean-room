@@ -89,6 +89,21 @@ lesson({ id: 'dashsword', says: 'three steps in one wind-up: touch him in the th
   return y.of('strike').length === 0 && y.of('hurt').length === 0 && f.soft > 1;
 } });
 
+it.each([[0, 1.4], [1, 0.9], [-1, 0]])('dash sword: a swing in step %i shows on him at once, and until his cut lands', async (step, when) => {
+  const y = await yard(), f = y.add('dashsword', 0, -7), saw: number[] = [], left = () => f.act!.tell.strikeAt - y.fight.time;
+  let swung = 0;
+  watch(y, 8, () => {
+    if (f.act?.a.id !== 'steps') return false;
+    if (step >= 0 && !swung && left() < when) { swung = left(); y.hand.tap('attack'); }
+    if (f.mind?.look?.as === 'seen') saw.push(left());
+    return f.act.tell.struck;
+  });
+  if (step < 0) { expect(saw).toEqual([]); return; }
+  expect(swung - saw[0], 'so long after the swing').toBeLessThan(0.2);
+  expect(saw[0], 'and so long before his cut').toBeGreaterThan(0.6);
+  expect(saw.at(-1)!, 'he keeps it up').toBeLessThan(0.05);
+});
+
 lesson({ id: 'student', level: 15, says: 'one cut each, never from behind, the tied arm is the open side, and he sits down at the end', play: (y) => {
   const all = [y.add('student', 0, 5), y.add('student', -4, 4), y.add('student', 4, 4)], [f] = all;
   // they are behind him: none strikes until he has turned, or they have come round

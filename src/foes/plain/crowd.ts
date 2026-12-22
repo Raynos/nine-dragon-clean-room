@@ -104,7 +104,7 @@ export class Crowd {
       const { tell, a: A } = act, left = tell.strikeAt - fight.time;
       // what is thrown leaves the hand at the lock, long before it goes off
       const u = A.ground ? (left > A.lock! ? 1 - (left - A.lock!) / (A.wind - A.lock!) : Math.min(2, 1 + (A.lock! - left) / 0.8)) : tell.struck || left <= 0 ? 1 + clamp(act.t / Math.max(0.3, A.recover), 0, 1) : tellProgress(tell, fight.time);
-      d.blow = { id: A.id, u };
+      d.blow = { id: look?.as ?? A.id, u };
       d.spent ||= !!A.ground && left <= A.lock!;
     }
     cloth.flash = since < 0.05 ? 0.22 : 0;

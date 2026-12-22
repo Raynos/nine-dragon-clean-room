@@ -14,7 +14,7 @@ class DashSword implements Mind {
   /** which step he is in: 0 to 2, or -1 */
   step = -1;
   private side = 1;
-  /** somebody swung at nothing while he was on his way in */
+  /** somebody swung at nothing while he was on his way in: his point comes round from behind him and stays on them, so that it can be seen that he saw */
   private shown = false;
   private hears = false;
   private v = { x: 0, z: 0 };
@@ -23,6 +23,7 @@ class DashSword implements Mind {
   tick(): void {
     if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type === 'swing' && (this.step === 0 || this.step === 1) && flat(this.f.pos, this.f.fight.hero.pos) < 6) this.shown = true; }); }
     if (this.f.st !== 'attack') { this.step = -1; this.shown = false; }
+    this.look.as = this.shown ? 'seen' : undefined;
   }
   /** (a heavy one still stops him) */
   blow(b: Blow) { return this.through && !b.heavy ? { poise: 0, knock: 0 } : null; }

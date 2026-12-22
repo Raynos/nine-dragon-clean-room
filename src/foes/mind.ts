@@ -98,6 +98,8 @@ export interface Mind {
 export interface Shown {
   /** how it stands */
   stance?: string;
+  /** drawn as this blow while it is in another: the same one, meant differently */
+  as?: string;
   /** 0..1, how far into that */
   k?: number;
   /** a thing it holds is spent, open, cut or gone */
