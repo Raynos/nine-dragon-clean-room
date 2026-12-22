@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #93a4b1; color: #f4efe4; font: 15px/1.4 system-ui, sans-serif; }
+#gl { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+#grounds { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); display: flex; gap: 6px; z-index: 20; }
+#grounds select { font: inherit; max-width: 46vw; padding: 6px 8px; border: 0; border-radius: 6px; background: #14181de0; color: inherit; }
+#keys { position: fixed; left: 12px; bottom: 10px; margin: 0; text-shadow: 0 1px 3px #000a; }
+.touch #keys { display: none; }
+#live { position: fixed; left: 12px; top: 10px; margin: 0; padding: 8px 10px; border-radius: 6px; background: #14181dcc; font: 12px/1.45 ui-monospace, monospace; }
+#wait { position: fixed; inset: 0; display: grid; place-content: center; margin: 0; background: #93a4b1; font-size: 20px; }
+#wait[hidden] { display: none; }
+#black { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
