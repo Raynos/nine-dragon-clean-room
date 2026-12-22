@@ -10,6 +10,7 @@ import { M2 } from '../../src/one/m2';
 import { BRIDGE, GAP, nine, ROOF, roofUnder, station, TRACK, TRAIN, wall } from '../../src/one/m2/places';
 import { noCanvas } from './no-canvas';
 
+vi.mock('../../src/look/catalogue/luggage', async (real) => ({ ...await real<object>(), layLuggage: async () => ({ mesh: new (await import('three/webgpu')).Object3D(), ties: [], triangles: 0 }) }));
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 const DRIFT = { gone: 0, speed: 0, to: 0 };
 async function stands(build: typeof wall, at: string): Promise<{ hero: Carrier; phys: Physics; marks: Readonly<Record<string, { at: Vec; facing: number }>> }> {

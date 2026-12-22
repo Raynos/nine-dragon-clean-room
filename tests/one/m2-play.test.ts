@@ -25,6 +25,7 @@ import { noCanvas } from './no-canvas';
 
 vi.mock('../../src/one/m2/crowd', () => ({ platformCrowd: async () => ({ stop() {} }) }));
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
+vi.mock('../../src/look/catalogue/luggage', async (real) => ({ ...await real<object>(), layLuggage: async () => ({ mesh: new (await import('three/webgpu')).Object3D(), ties: [], triangles: 0 }) }));
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
 vi.mock('../../src/faces/worn', () => ({ Worn: { on: async () => null } }));

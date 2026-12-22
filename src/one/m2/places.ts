@@ -1,5 +1,6 @@
 // The places of the second mission that stand still: the wall Yun climbs with him, the station with its footbridge, and car nine inside.
 // All are built here from boxes in the city's own surfaces: `solid` is what one stands on and hits, `shape` what is seen, and both come from one list.
+import { layLuggage, LUGGAGE } from '../../look/catalogue/luggage';
 import * as THREE from 'three/webgpu';
 import type { BuildPlace, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Solid } from '../../core/place';
@@ -7,7 +8,6 @@ import { block, steps } from '../../kit/grey';
 import { rooms } from '../../kit/rooms/climb';
 import { type Paint, Shape, type V3 } from '../../look/parts/shape';
 import { lampPost } from '../../look/kit/wreck';
-import { pile } from '../../look/things/lived';
 import { dice as rolls } from '../../look/stand/street';
 import { turned } from '../../look/things/make';
 import { basket, carton, handcart, stack } from '../../look/things/market';
@@ -120,6 +120,18 @@ export const GAP = 7;
 export const NINE_IN = { hx: 1.62, hz: 8.9, high: 2.55, /** where the brown bag's rack is */ rack: { x: -1.2, z: 6.2 } };
 /** the bag on its rack is open, and what was in it lies before it */
 export const opened = { on: false };
+type Lays = Parameters<typeof layLuggage>[0][number];
+/** What people left behind, side by side on one board from za to zb: flat ones two high where there is room, and a gap here and there */
+const packed = (r: () => number, x: number, turn: number, za: number, zb: number, y: number, to: number): Lays[] => {
+  const out: Lays[] = [], names = Object.keys(LUGGAGE) as (keyof typeof LUGGAGE)[], lie = (name: Lays['name'], at: readonly [number, number, number]): void => { const { paints } = LUGGAGE[name], own = r() < 0.55 || !paints.length; out.push({ name, at: [...at], turn: turn + (r() - 0.5) * 9, paint: own ? 'own' : paints[Math.floor(r() * paints.length)], dirt: 0.35 + r() * 0.5 } as Lays); };
+  for (let z = za + r() * 0.06, last = ''; ;) {
+    const fits = names.filter((n) => n !== last && z + LUGGAGE[n].size[0] <= zb + 0.02 && LUGGAGE[n].size[1] <= to - y); if (!fits.length) return out;
+    // (cases oftener than the rest: it is the luggage van)
+    const flat = fits.filter((n) => LUGGAGE[n].sort === 'lies'), from = flat.length && r() < 0.4 ? flat : fits, name = from[Math.floor(r() * from.length)], { size, sort } = LUGGAGE[name], mid = z + size[0] / 2; last = name; lie(name, [x, y, mid]);
+    if (sort === 'lies' && y + size[1] * 2 + 0.03 < to && r() < 0.75) { const up = names.filter((n) => LUGGAGE[n].sort === 'lies'); lie(up[Math.floor(r() * up.length)], [x, y + size[1], mid]); }
+    z += size[0] + 0.02 + r() * 0.07;
+  }
+};
 export const nine: BuildPlace = async () => {
   const { hx, hz, high, rack } = NINE_IN, GREEN: Paint = { scan: 'metal-green', grime: 0.7 }, BOARD: Paint = { scan: 'wood-planks', tint: [0.75, 0.6, 0.45], grime: 0.8 }, WOOD: Paint = { scan: 'wood-dark', grime: 0.7 };
   const wide = hx + 0.12, solids = [block(-wide, wide, -0.4, 0, -hz - 0.2, hz + 0.2, 'floor'), block(-wide, wide, high, high + 0.2, -hz - 0.2, hz + 0.2), block(-wide, -hx, 0, high, -hz, hz), block(hx, wide, 0, high, -hz, hz), block(-wide, wide, 0, high, -hz - 0.2, -hz), block(-wide, wide, 0, high, hz, hz + 0.2)], shelves: Solid[] = [], labels: Sign[] = [];
@@ -132,9 +144,9 @@ export const nine: BuildPlace = async () => {
   }
   for (const z of [-hz - 0.1, hz + 0.1]) { s.box([-wide, 0, z - 0.1], [wide, high, z + 0.1], GREEN); s.box([-0.45, 0, z - 0.13], [0.45, 2, z + 0.13], WOOD); }
   // racks: on the left all the way, on the right with room before the ladder
-  const rackAt = (x: number, z0: number, z1: number): void => { const d = 0.44, [x0, x1] = x < 0 ? [-hx, -hx + d] : [hx - d, hx]; shelves.push(block(x0, x1, 0, 1.95, z0, z1)); for (const y of [0.12, 0.85, 1.5]) s.box([x0, y, z0], [x1, y + 0.04, z1], WOOD); for (const z of [z0, (z0 + z1) / 2, z1]) s.box([x < 0 ? x1 - 0.05 : x0, 0, z - 0.03], [x < 0 ? x1 : x0 + 0.05, 1.95, z + 0.03], WOOD);
+  const bags: Lays[] = []; const rackAt = (x: number, z0: number, z1: number): void => { const d = 0.44, [x0, x1] = x < 0 ? [-hx, -hx + d] : [hx - d, hx]; shelves.push(block(x0, x1, 0, 1.95, z0, z1)); for (const y of [0.12, 0.85, 1.5]) s.box([x0, y, z0], [x1, y + 0.04, z1], WOOD); for (const z of [z0, (z0 + z1) / 2, z1]) s.box([x < 0 ? x1 - 0.05 : x0, 0, z - 0.03], [x < 0 ? x1 : x0 + 0.05, 1.95, z + 0.03], WOOD);
     // what people left behind, piled up on every board, and a label on its edge. The place of the bag is left free
-    const mid = (z0 + z1) / 2, turn = x < 0 ? 90 : -90, front = x < 0 ? x1 + 0.006 : x0 - 0.006, puts = (za: number, zb: number, y: number, to: number): void => { if (zb - za > 0.3) s.at([x < 0 ? -hx : hx, 0, (za + zb) / 2], turn, () => pile(s, rolls(Math.round(za * 31 + y * 97 + x * 13) + 900), zb - za, 0.42, y, to)); };
+    const mid = (z0 + z1) / 2, turn = x < 0 ? 90 : -90, front = x < 0 ? x1 + 0.006 : x0 - 0.006, puts = (za: number, zb: number, y: number, to: number): void => { if (zb - za > 0.3) bags.push(...packed(rolls(Math.round(za * 31 + y * 97 + x * 13) + 900), x < 0 ? -hx + 0.215 : hx - 0.215, turn, za, zb, y - 0.005, to)); };
     for (const [y, to] of [[0.165, 0.8], [0.895, 1.44], [1.545, Math.min(2.15, high - 0.08)]] as const) for (const [za, zb] of [[z0 + 0.05, mid - 0.04], [mid + 0.04, z1 - 0.05]] as const) {
       if (x < 0 && y > 0.8 && y < 1 && za < rack.z + 0.5 && zb > rack.z - 0.5) { puts(za, Math.min(zb, rack.z - 0.5), y, to); puts(Math.max(za, rack.z + 0.5), zb, y, to); } else puts(za, zb, y, to);
       labels.push({ name: 'label', at: [front, y - 0.02, (za + zb) / 2 + 0.2 * dice(za, y)], turn, size: [0.12, 0.06] });
@@ -156,7 +168,7 @@ export const nine: BuildPlace = async () => {
   const by = new Shape(); by.box([-0.05, 0, -0.5], [0.05, 0.16, 0.5], { scan: 'plain', tint: [1, 0.66, 0.34], glow: 1 }); const rock = new Shape(); rock.box([-3.2, -1, -14], [-2.6, 4, 14], { scan: 'rock-dark', grime: 1 }); rock.box([2.6, -1, -14], [3.2, 4, 14], { scan: 'rock-dark', grime: 1 });
   const all = [...solids, ...shelves], lost = await signs([...labels, ...[-hz + 0.04, hz - 0.04].map((z): Sign => ({ name: 'lost', at: [0, 1.62, z], turn: z < 0 ? 0 : 180, size: [0.7, 0.46] }))]);
   return {
-    things: lost,
+    things: [...lost, (await layLuggage(bags)).mesh],
     look: { shapes: { car: s, rock }, movers: [{ shape: bag, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, 0.89, rack.z); } }, { shape: things, at: (_t: number, m: THREE.Matrix4) => { m.makeTranslation(-hx + 0.22, opened.on ? 0.89 : -9, rack.z); } }, ...[-1, 1].map((k) => ({ shape: by, at: (t: number, m: THREE.Matrix4) => { m.makeTranslation(k * 2.5, 1.7, 13 - ((t * TRAIN.pace + k * 5) % 26)); } }))] },
     ground: { solids: all }, solids: lights(all), lamps: s.lamps, lights: { clock: 5.9 },
     marks: { start: mark(0.1, 0, -7.6, 0), first: mark(0, 0, -2.4, Math.PI), second: mark(0.2, 0, 0.6, Math.PI), third: mark(-0.3, 0, 2, Math.PI), runner: mark(0.3, 0, 3.2, Math.PI), king: mark(0, 0, 7.2, Math.PI), talk: mark(0, 0, 4.4, 0), bag: mark(-0.35, 0, rack.z - 0.9, 0), by: mark(0.75, 0, rack.z + 0.7, Math.PI * 0.9) },

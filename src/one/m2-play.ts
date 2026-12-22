@@ -32,10 +32,12 @@ const stand = (game: Game, role: ConstructorParameters<typeof Standing>[1], mark
 const people = once((game: Game) => ({ fong: stand(game, FONG, 'fong'), fei: stand(game, FEI, 'fei'), soup: stand(game, SOUP, 'soup'), given: false }));
 /** off the platform, and no train there: up again beside the stair */
 const track = (game: Game): void => { if (game.hero.pos.y < -0.45) game.put('tea'); };
+/** Shing talks from the screens first: the soup is his idea, and Mrs Fong answers him. But nobody waits longer than so (s) */
+const SHING = 32;
 const platform: Beat = ({ game, fresh }) => {
-  const all = people(game); if (fresh) game.put('start'); let t = -1;
-  return walkTo(game, all.fong, 'Talk', { near: 2.2, stop() { all.soup.looks = null; }, tick(dt) {
-    track(game); if (!all.given && flat(game.hero.pos, all.soup.pos) < 3.2) { all.given = true; t = 0; game.cue('soup'); all.soup.looks = () => game.hero.pos; const f = game.fight.fighter; f.hp = f.maxHp; }
+  const all = people(game); if (fresh) game.put('start'); let t = -1, here = 0; const heard = (): boolean => here > SHING || !!game.said?.('station', 'soup');
+  return walkTo(game, all.fong, 'Talk', { near: 2.2, ready: heard, stop() { all.soup.looks = null; }, tick(dt) {
+    here += dt; track(game); if (!all.given && heard() && flat(game.hero.pos, all.soup.pos) < 3.2) { all.given = true; t = 0; game.cue('soup'); all.soup.looks = () => game.hero.pos; const f = game.fight.fighter; f.hp = f.maxHp; }
     if (t >= 0) { t += dt; all.soup.st.action = t < 1.6 ? { name: 'beckon', t } : null; }
   } });
 };
@@ -83,8 +85,8 @@ const beats: Beat = ({ game }) => {
 };
 /** The train has come into the terminus while the picture was black */
 const sixForty: Beat = ({ game }) => {
-  const g = roof(game), him = g.run.king!; g.ends(); const talk = game.talk('six-forty'); let t = 0, last = 'rail-king';
-  return { hands: 'none', get black() { return t < 0.9 ? true as const : undefined; }, skip: () => talk.skip?.(), stop: () => talk.stop(), tick(dt) { t += dt; return talk.tick(dt); },
+  const g = roof(game), him = g.run.king!; g.ends(); let talk: Playing | null = null, t = 0, last = 'rail-king'; // (his first word only when one sees him)
+  return { hands: 'none', get black() { return t < 0.9 ? true as const : undefined; }, skip: () => talk?.skip?.(), stop: () => talk?.stop(), tick(dt) { t += dt; if (t < 1.3) return 'on'; return (talk ??= game.talk('six-forty')).tick(dt); },
     lens() { if (g.line === 'did-you') last = 'tao'; else if (g.line) last = 'rail-king'; return last === 'tao' ? g.over(him.pos, g.hero.pos, 1.5, 1.45) : g.over(g.hero.pos, him.pos, 1.62, 1.05); } } as Playing;
 };
 
@@ -102,7 +104,7 @@ const lateFee: Beat = ({ game, fresh }) => { if (fresh) { game.put('pillar'); } 
 const lame = (game: Game): void => { limps(game.him); game.hero.limp = 0.5; };
 
 const BEATS: Record<M2Beat, Beat> = {
-  kilos: (c) => { c.game.put('foot'); climbOf(c.game).begins(); return words('wall', ['kilos'])(c); }, carried: climbs('carried'), burnt: climbs('burnt'), fair: climbs('fair'), alone: (c) => { limps(c.game.him); return climbs('alone')(c); }, view: film('view', view),
+  kilos: (c) => { c.game.put('foot'); climbOf(c.game).anew(); return words('wall', ['kilos'])(c); }, carried: climbs('carried'), burnt: climbs('burnt'), fair: climbs('fair'), alone: (c) => { limps(c.game.him); return climbs('alone')(c); }, view: film('view', view),
   platform, rent, bridge, fei, drop, thieves, 'one-minute': oneMinute, king: beats, 'six-forty': film('six-forty', sixForty), bag, envelope, home, 'late-fee': lateFee,
 };
 export const mission: Mission = {
