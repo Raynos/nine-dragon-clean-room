@@ -9,7 +9,7 @@ import { ring } from '../combat/ring';
 
 async function zone(parts?: readonly Part[]) {
   const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
-  const game = { hero: r.hero, hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), goes() {} } as unknown as Base;
+  const game = { hero: r.hero, hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {} } as unknown as Base;
   const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
 }
 

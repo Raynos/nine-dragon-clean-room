@@ -1,5 +1,5 @@
 // The missions this page can play. Nobody has to write his in here: it is found by where its file is (types.ts, Mission).
-import type { Mission } from './types';
+import type { Free, Mission } from './types';
 
 const files: Record<string, () => Promise<unknown>> = { m1: () => import('./m1') };
 for (const [path, get] of Object.entries(import.meta.glob(['../../src/one/m*-play.ts', '../../src/one/m*/index.ts']))) files[/\/(m\d+)(-play|\/index)\.ts$/.exec(path)![1]] = get;
@@ -11,8 +11,9 @@ export const SEEN: readonly string[] = ['m1', 'm2', 'm3', 'm4'];
 export const FINISHED: readonly string[] = ['m1'];
 /** as the story calls them. index.html has them once more: it shows the name before any script is there */
 export const TITLES: Readonly<Record<string, string>> = { m1: 'One Hand', m2: 'The Rent', m3: 'The Door', m4: 'The Show', m5: 'Nine O’Clock', m6: 'One More Cut' };
-/** whose place is his to walk once it is over (Mission.free), and what that is called */
-export const FREE: Readonly<Record<string, string>> = { m3: 'Stair street' };
+/** the places of the open city: each comes with the mission that is played there (Mission.free), or is a file of its own (src/zone/places). `HOME`: where he enters it the first time */
+const places = import.meta.glob<{ free: Free }>('../../src/zone/places/*.ts');
+export const HOME = 'stair-street', PLACES: Readonly<Record<string, { mission: string; get?: () => Promise<{ free: Free }> }>> = { [HOME]: { mission: 'm3' }, ...Object.fromEntries(Object.entries(places).map(([path, get]) => [/([^/]+)\.ts$/.exec(path)![1], { mission: 'm3', get }])) };
 /** the one after it; null: there is none yet */
 export const after = (id: string): string | null => HERE.find((x) => nth(x) === nth(id) + 1 && SEEN.includes(x)) ?? null;
 export async function missionOf(id: string): Promise<Mission> {

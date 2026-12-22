@@ -28,8 +28,9 @@ export interface Base {
   /** something worth keeping has happened: the save is written at the end of this tick */ soon(): void;
   /** a menu over the game, which stands still under it. Its page's `back` is `shut` */ menu(page: (shut: () => void) => Page): void;
   /** a window of the part's own: the game stands still while it is on, and the mouse is free */ window(on: boolean): void;
+  /** the missions there are to begin, in order */ readonly missions: readonly string[];
   /** into that mission ('m2'). He comes back to the city from its end */ mission(id: string): void;
-  /** to another place of the city, by its name */ goes(place: string): void;
+  /** to another place of the city, by its name, and there to that spot (Free.spot) */ goes(place: string, spot?: string): void;
 }
 export interface Zone extends Base {
   /** all pins of this part, each time they change (the round map, the big one, over heads) */ marks(all: readonly Mark[]): void;

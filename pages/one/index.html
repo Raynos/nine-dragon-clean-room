@@ -47,13 +47,14 @@
 <script>
   (() => {
     let kept; try { kept = localStorage.getItem('test-one.mission')?.slice(1); } catch { /* then the first */ }
-    const m = /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? (/[?&](at|new)=/.test(location.search) ? '1' : kept ?? '1'), name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
+    let city; try { city = localStorage.getItem('test-one.stay'); } catch { /* then a mission */ }
+    const free = /[?&]city/.test(location.search) || (city && !/[?&](m|at|new)=/.test(location.search)), m = free ? '3' : /[?&]m=0*(\d+)/.exec(location.search)?.[1] ?? (/[?&](at|new)=/.test(location.search) ? '1' : kept ?? '1'), name = { 1: 'One Hand', 2: 'The Rent', 3: 'The Door', 4: 'The Show', 5: 'Nine O’Clock', 6: 'One More Cut' }[m], first = document.getElementById('first');
     if (!name) { first.remove(); return; }
-    first.dataset.m = m; first.firstElementChild.textContent = name; document.title = `Nine Dragon: ${name}`;
+    first.dataset.m = m; first.firstElementChild.textContent = free ? 'Stair street' : name; document.title = `Nine Dragon: ${free ? 'Stair street' : name}`;
   })();
 </script>
 <p id="wait" role="status">Loading</p>
-<div id="end"><button type="button" id="again">Play again</button> <button type="button" id="stay" hidden></button> <button type="button" id="next" hidden>Next mission</button></div>
+<div id="end"><button type="button" id="again">Play again</button> <button type="button" id="stay">Enter the city</button> <button type="button" id="next" hidden>Next mission</button></div>
 <p id="credits">Voices: built with Fish Audio, machine-made.</p>
 <script type="module" src="./page.ts"></script>
 </body>

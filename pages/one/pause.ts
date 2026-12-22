@@ -8,7 +8,7 @@ import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
 import { forget } from '../../src/menu/slots';
 import { CityFile, type Shelf } from '../../src/zone/saves';
-import { FREE, SEEN, TITLES } from './missions';
+import { HOME, SEEN, TITLES } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
 /** the missions he has been in, in order: those the game leads into, up to the furthest */
@@ -16,19 +16,20 @@ export const reached = (shelf: Shelf | null, here: string): string[] => { const 
 /** he is in it now: from here on he may choose it */
 export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.includes(id)) return; shelf?.setItem('mission', id); if (nth(id) > nth(shelf?.getItem('far') ?? 'm0')) shelf?.setItem('far', id); }
 /** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
-export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', 'stay', 'heard', 'shown']) shelf?.removeItem(k); }
+export function wipe(shelf: Shelf | null): void { forget(shelf, '1'); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', 'stay', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
-/** the mission in whose street he walks now that it is over */
+/** the place of the city he is in; nothing: he is in a mission */
 export const STAY = 'stay';
 
-export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the street of a mission that is over; `free`: he is in one */ stay?: (id: string) => void; free?: boolean; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
+export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** to that mission; `fresh`: from its first beat */ go: (id: string, fresh: boolean) => void; whole: () => void; /** into the city; `place`: where he is in it now */ enters?: (place: string) => void; place?: string | null; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void; /** he has played it to its end */ done: (id: string) => boolean }
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
     ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
-    { go: 'Missions', note: o.free ? FREE[o.here] : TITLES[o.here], open: () => missions(o) },
+    ...(o.enters && !o.place ? [{ act: 'Enter the city', note: 'Leave the mission for now', do: () => o.enters!(HOME) }] : []),
+    { go: 'Missions', note: o.place ?? TITLES[o.here], open: () => missions(o) },
     { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
     { go: 'Settings', open: settingsPage },
   ] satisfies Row[],
@@ -38,7 +39,6 @@ const missions = (o: Does): Page => {
   return {
     id: 'missions', title: 'Missions', rows: () => [
       ...SEEN.map((id): Row => ({ act: `${nth(id)}. ${TITLES[id]}`, off: !can.includes(id), note: !can.includes(id) ? 'Not reached yet' : id === o.here ? 'From its start' : o.done(id) ? 'Once more' : 'Go on there', do: () => o.go(id, id === o.here || o.done(id)) })),
-      ...(o.stay ? Object.entries(FREE).filter(([id]) => o.done(id)).map(([id, name]): Row => ({ act: name, note: o.free && id === o.here ? 'You are here' : 'Free roam', do: () => (o.free && id === o.here ? o.resume() : o.stay!(id)) })) : []),
       { act: 'Begin the whole game anew', note: 'Hold', hold: 1, do: o.whole },
       { text: 'Everything played so far is forgotten.', quiet: true },
     ],
@@ -54,9 +54,11 @@ export class Pause {
   get on(): boolean { return !!this.menu; }
   /** once a frame: true while everything has to stand still */
   holds(): boolean { const { input } = this; if (this.apart) { input.update(input.now); return true; } if (!this.menu && input.consumeUi('menu')) this.stop(); if (this.menu) input.update(input.now); return !!this.menu; }
-  stop(): void {
+  /** another page than the pause's own, over the game */
+  shows(page: () => Page): void { this.stop(page); }
+  stop(page: () => Page = this.page): void {
     if (this.menu || this.apart) return; this.input.blocked = true; this.quiet(true); if (document.pointerLockElement) document.exitPointerLock();
-    this.menu = new Menu(this.page(), { look: 'pause', leave: () => this.resume(false) });
+    this.menu = new Menu(page(), { look: 'pause', leave: () => this.resume(false) });
   }
   /** the mouse is his, for buttons, and that is no pause */
   private lets(): void { this.locked = false; if (document.pointerLockElement) document.exitPointerLock(); }

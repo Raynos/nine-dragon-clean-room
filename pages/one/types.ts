@@ -96,7 +96,12 @@ export interface Host { screen: { readonly renderer: THREE.WebGPURenderer; reado
 /** what the page puts into a place's own game if it has none: his choices and the counter, no moving ground, nowhere for feet to find a way */
 type Given = keyof Story | 'says' | 'moves' | 'aboard' | 'ways';
 export interface PlayedGame extends Omit<Game, Given>, Partial<Pick<Game, Given>> { readonly kit: Kit; /** he lies there and does not get up by himself */ readonly lost: boolean; /** the last picture was a film's, and not his own lens's. Left out: it was if the beat has a lens */ readonly filmed?: boolean; tick(p: Playing | null, still: boolean): void; draw(dt: number, between: number, p: Playing | null): void; /** as if nobody had fought here yet */ clean(): void }
-export interface Free { place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground; opens?(game: Game): Promise<void> }
+export interface Free {
+  /** one of the mission's places; with `open` only its name */ place: string; /** where he comes in, and gets up again after a defeat */ mark: Mark; ground: Ground;
+  /** a place that belongs to no mission: src/zone/places/<id>.ts exports it as `free`, and `?city=<id>` opens it */ open?(host: Host): Promise<PlayedGame>;
+  /** once, before he sees it */ opens?(game: Game): Promise<void>;
+  /** beaten there: where he gets up, if not at `mark` */ rise?(at: Vec): Mark; /** where he stands when he has travelled to that spot of it (Base.goes) */ spot?(name: string): Mark | null;
+}
 /** One mission. Its file is src/one/mN-play.ts or src/one/mN/index.ts and exports it as `mission`; the page finds it there, `?m=N` */
 export interface Mission {
   id: string; beats: readonly Listed[]; starts: Readonly<Record<string, Beat>>;
