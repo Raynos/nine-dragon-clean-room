@@ -25,7 +25,7 @@ export const GROUND: Ground = {
     { id: PATROL, name: 'Company patrol', level: 4, hard: true, respawn: 45, mark: at(0, 36.4), box: { min: { x: -4.4, y: foot.y - 1, z: 33.4 }, max: { x: 4.4, y: foot.y + 2, z: 39 } },
       bands: [
         [{ kind: 'cleaver_boy', own: Object.assign(sergeant(), { elite: true, name: 'Patrol sergeant' }), at: at(0.2, 37.6), facing: PI }, own('baton', -1.7, 35.6), own('baton', 1.9, 36)],
-        [{ kind: 'visor_blade', variant: 'stair_marshal', at: at(-0.2, 37.6), facing: PI }, own('shield', -1.5, 35.4), own('shield', 1.6, 35.4)],
+        [{ kind: 'visor_blade', variant: 'stair_marshal', at: at(-0.2, 37.6), facing: PI }, own('baton', -1.5, 35.4), own('baton', 1.6, 35.4)],
       ] },
     { id: DICE, name: 'Dice players', level: 2, respawn: 35, mark: at(0, 43.8), box: { min: { x: -4.4, y: foot.y - 1, z: 41.4 }, max: { x: 4.4, y: foot.y + 2, z: 45.6 } },
       bands: [
@@ -67,6 +67,6 @@ export const free: Free = {
   place: 'roofs', mark: { at: at(0, 1.9), facing: 0 }, ground: { ...GROUND, finds: FINDS }, spot: (name) => GROUND.spots![name] ?? null,
   async opens(game) {
     door(game, 'new'); game.show('cart', 'none'); wardrobe(game, -3.1, middle.y, 13.9, STAIR.wardrobe.yaw, true); Folk.of(game).only(); await street(game);
-    await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, shield: 2, sergeant: 1 });
+    await game.readies?.({ cleaver: 4, docker: 2, tollgun: 1, runner: 1, baton: 2, sergeant: 1 });
   },
 };
