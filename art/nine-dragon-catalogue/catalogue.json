@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:54:03.322646+00:00",
+  "updated": "2026-12-22T07:58:00.686200+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16712,10 +16712,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-bell-folded-storefront-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather"
+      ]
     },
     {
       "id": "rain-works-weather.woven-roll-up-screen",
@@ -17741,10 +17744,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peregrine-crossing-civic-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "record-shop.vinyl-sleeves-and-browse-crates",
@@ -25112,10 +25118,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-keys-teak-shelf",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home"
+      ]
     },
     {
       "id": "ultra-willow-lane-carpentry.pinned-trestle-bench",
@@ -25985,10 +25994,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-parcel-rest-p24-shelf-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods"
+      ]
     },
     {
       "id": "ultra-crane-court-lobby.diamond-weave-screen",
@@ -30080,6 +30092,79 @@
     }
   ],
   "packs": [
+    {
+      "name": "Peregrine Crossing • Pump Walk Civic Set",
+      "desc": "Two painted posts with fluted cast legs and bronze badges plus a curved bilingual pump-walk notice. Exact original joint envelope and floor datum, three verified GLB tiers and real contextual proof with five original archived gallery fixtures.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-peregrine-crossing-civic-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-peregrine-crossing-civic-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-peregrine-crossing-civic-v2-2.webp",
+        "previews/ultra-peregrine-crossing-civic-v2-3.webp",
+        "previews/ultra-peregrine-crossing-civic-v2-4.webp",
+        "previews/ultra-peregrine-crossing-civic-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Parcel Rest P-24 • Eighteen Steps fold-down shelf",
+      "desc": "Original-fit wall shelf with five camphor boards, two pierced enamel folding braces, original hinge sockets, flat wall pads and a stamped brass identity plate. Verified native LODs, exact same-camera original and placed proof with the archived vent and waiting bench.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-parcel-rest-p24-shelf-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-stair-landing-parcel-rest-p24-shelf-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-stair-landing-parcel-rest-p24-shelf-v2-2.webp",
+        "previews/ultra-stair-landing-parcel-rest-p24-shelf-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Bell Folding Shutter · West Market",
+      "desc": "A folded storefront assembly with fourteen watertight stamped skins, blue-green rain patina, physical guide channels and aged pulls. Keeps the exact old mounting envelope, six wall pads and centre passage. Three independently verified GLB detail tiers and actual matched/context proof. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-bell-folded-storefront-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-bell-folded-storefront-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-bell-folded-storefront-v2-2.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-3.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-4.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-5.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-6.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-7.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-8.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-9.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-10.webp",
+        "previews/ultra-jade-bell-folded-storefront-v2-11.webp"
+      ]
+    },
+    {
+      "name": "Eighteen Steps • Heron Keys landing shelf",
+      "desc": "Original-fit figured teak wall shelf, a genuinely recessed catch tray, five burnished brass hooks, and three blank hanging markers with physically open rings. Three native-tested LODs and editable source; apartment landing is preview-only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-keys-teak-shelf",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-heron-keys-teak-shelf-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-keys-teak-shelf-2.webp",
+        "previews/ultra-heron-keys-teak-shelf-3.webp",
+        "previews/ultra-heron-keys-teak-shelf-4.webp",
+        "previews/ultra-heron-keys-teak-shelf-5.webp",
+        "previews/ultra-heron-keys-teak-shelf-6.webp"
+      ]
+    },
     {
       "name": "Dragon Gate • Red Kite Courier 14 parcel bicycle",
       "desc": "Original-fit static Dawn Shift parcel bicycle: Oxblood frame, two genuinely open spoked wheels, old waxed parcel and mounted brass-gray detail. Direct archived GLB paired in close, whole figure and staged Dragon Gate courier bay setups. Three independently reimported rigid LODs; no animation, physics or level integration.",
