@@ -46,11 +46,13 @@ const REST = { level: 3, rate: 0.05, share: 0.7 } as const;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
 export class Grounds {
-  private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false;
+  private readonly dens: readonly Den[]; private readonly out = new Map<string, { den: string; at: Vec }>(); private readonly empty = new Map<string, boolean>(); private t = 0; private calm = 0; private told = false; private over = false; private readonly lets: () => void;
   constructor(readonly ground: Ground, private readonly fight: Fight, private readonly visit: Visit, private readonly haul: Haul, private readonly mmo: Pick<Mmo, 'zone' | 'marks' | 'tasks' | 'note'>, private readonly soon: () => void = () => {}) {
     haul.free = true; this.dens = ground.camps.map((c) => { const level = this.level(c.level, c.hard); return camp({ ...c, level, foes: this.band(c, level), unseen: true, ...(c.roof ? { nav: new GridNav(fight.phys, c.roof) } : {}) }); }); for (const c of ground.camps) this.empty.set(c.id, visit.city.campBack(c.id, c.respawn) > 0); for (const d of this.dens) fight.dens.add(d);
-    holdCamps(fight, visit, this.dens, soon); this.rounds(); fight.on((e) => { if (e.type === 'kill') this.fell(e.foe); });
+    this.lets = holdCamps(fight, visit, this.dens, soon); this.rounds(); fight.on((e) => { if (!this.over && e.type === 'kill') this.fell(e.foe); });
   }
+  /** he leaves it, and stays in the same game: its camps and rares go with it, and the save knows them */
+  end(): void { if (this.over) return; this.over = true; this.lets(); for (const { den } of this.out.values()) this.fight.dens.remove(den); this.out.clear(); }
   /** Whoever comes here early finds them no stronger than he is, the hard ones a level above him: the place is open from the first evening on */
   private level(of: number, hard = false): number { return this.ground.fixed ? of : Math.min(of, this.haul.level + (hard ? 1 : 0)); }
   private band(c: Camp, level: number): DenFoe[] { return c.bands[(this.save.bands[c.id] ?? 0) % c.bands.length].map((f) => grown(f, level)); }

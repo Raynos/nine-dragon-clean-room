@@ -52,21 +52,35 @@ export const partsOf = async (): Promise<Part[]> => (await Promise.all(Object.en
   try { const { default: p } = await get(); if (p?.begin) return p; throw new Error('no part is its default export'); } catch (e) { console.warn(`the city goes on without ${path}:`, e); return null; }
 }))).filter((p) => p !== null);
 
-interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonly Task[]; offers: readonly Offer[]; out: boolean }
+interface One { part: Part; run: Running; marks: readonly Mark[]; tasks: readonly Task[]; offers: readonly Offer[]; out: boolean; /** the district it runs for; null: the place itself */ of: Ground | null }
+
+/** The game as a district sees it: its own marks by their own names ('smith' for 'west-market/smith'). All else is the game itself */
+const within = (game: Game, id: string): Game => { const marks = { ...game.marks, ...Object.fromEntries(Object.entries(game.marks).filter(([n]) => n.startsWith(`${id}/`)).map(([n, m]) => [n.slice(id.length + 1), m])) }; return new Proxy(game, { get: (g, k) => { if (k === 'marks') return marks; const x: unknown = Reflect.get(g, k, g); return typeof x === 'function' ? x.bind(g) as unknown : x; }, set: (g, k, x) => Reflect.set(g, k, x, g) }); };
 
 export class Open {
   private readonly all: One[] = []; private now: { p: Playing; then?: (how: 'done' | 'lost') => void } | null = null; private changed = true; private readonly known = new Map<string, Vec>(); private held = 0; private holds: Offer | null = null;
   private constructor(private readonly base: Base) {}
-  static async begin(base: Base, parts?: readonly Part[]): Promise<Open> {
-    const open = new Open(base), mine = (parts ?? await partsOf()).filter((p) => !p.places || p.places.includes(base.place));
-    for (const part of mine) {
-      const one: One = { part, run: {}, marks: [], tasks: [], offers: [], out: false }; open.all.push(one);
-      try { one.run = await part.begin(open.zone(one)) ?? {}; } catch (e) { open.puts(one, e); }
+  static async begin(base: Base, parts?: readonly Part[]): Promise<Open> { const open = new Open(base); open.parts = parts ?? await partsOf(); await open.adds(base, null); return open; }
+  private parts: readonly Part[] = [];
+  private async adds(base: Base, of: Ground | null): Promise<void> {
+    for (const part of this.parts.filter((p) => !p.places || p.places.includes(base.place))) {
+      const one: One = { part, run: {}, marks: [], tasks: [], offers: [], out: false, of }; this.all.push(one);
+      try { const run = await part.begin(this.zone(one, base)) ?? {}; if (one.out) run.end?.(); else one.run = run; } catch (e) { this.puts(one, e); }
+      if (of !== this.inner) return;
     }
-    return open;
   }
-  private zone(one: One): Zone {
-    const { base } = this, own = {
+  private inner: Ground | null = null; private want: Ground | null = null;
+  /** He has crossed into a district of the city, which has a ground of its own (its camps, contracts, finds and spots); null: he is in none. The parts begin
+   *  for it with `place` = its id, beside those of the city, and end when he leaves. The same one again does nothing. While somebody fights him, or
+   *  something is played, it waits: whoever he fights does not vanish at a border */
+  enters(ground: Ground | null): void { this.want = ground; }
+  private crosses(): void {
+    if (this.want?.id === this.inner?.id || !this.calm) return; const { base, all, want } = this;
+    for (const one of all.filter((x) => x.of)) { try { one.run.end?.(); } catch (e) { console.warn(`${one.part.id} does not end:`, e); } one.out = true; one.run = {}; all.splice(all.indexOf(one), 1); }
+    this.inner = want; this.changed = true; if (want) void this.adds(Object.assign(Object.create(base) as Base, { place: want.id, ground: want, game: within(base.game, want.id) }), want);
+  }
+  private zone(one: One, base: Base): Zone {
+    const own = {
       marks: (all: readonly Mark[]) => { one.marks = all; this.changed = true; }, tasks: (all: readonly Task[]) => { one.tasks = all; this.changed = true; }, offers: (all: readonly Offer[]) => { one.offers = all; },
       plays: (p: Playing, then?: (how: 'done' | 'lost') => void) => { if (this.now || one.out) return false; this.now = { p, then }; return true; }, near: (at: Vec, r: number) => this.far(at) <= r,
       knows: (places: Readonly<Record<string, Vec>>) => { for (const [n, p] of Object.entries(places)) this.known.set(n, p); },
@@ -97,7 +111,7 @@ export class Open {
   get playing(): Playing { return this.now?.p ?? this.walk; }
   skip(): void { this.now?.p.skip?.(); }
   tick(dt: number): void {
-    const { base: { mmo, visit }, now } = this; visit.city.tick(dt); this.hand(dt);
+    const { base: { mmo, visit }, now } = this; this.crosses(); visit.city.tick(dt); this.hand(dt);
     visit.tick({ dt, level: visit.earner.person.level, calm: this.calm, near: (name, r = 2) => { const at = this.known.get(name); return !!at && this.far(at) <= Math.max(r, 1); }, beaten: (x) => visit.won.camps.includes(x), aboard: () => false }); this.each((r) => r.tick?.(dt));
     if (now) { let is: ReturnType<Playing['tick']>; try { is = now.p.tick(dt); } catch (e) { console.warn('what was played here broke:', e); is = 'lost'; } if (is !== 'on') { this.now = null; now.p.stop(); now.then?.(is); } }
     if (!this.changed) return; this.changed = false; mmo.marks = [...this.all.flatMap((o) => o.marks), ...mmo.marks.filter((m) => m.kind === 'loot')]; mmo.tasks = this.all.flatMap((o) => o.tasks);

@@ -6,6 +6,7 @@ import { GROUND } from '../../src/one/m3/ground';
 import { groundAt } from '../../src/one/m3/stair';
 import { Haul } from '../../src/zone/haul';
 import { Open, partsOf, type Base, type Part, type Zone } from '../../src/zone/open';
+import camps from '../../src/zone/open/camps';
 import missions from '../../src/zone/open/missions';
 import { ROOM, Trouble, TROUBLE } from '../../src/zone/open/trouble';
 import { City, Visit } from '../../src/zone/visit';
@@ -13,7 +14,7 @@ import { ring } from '../combat/ring';
 
 async function zone(parts?: readonly Part[], more: Partial<Base> = {}) {
   const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m1')!), mmo = new Mmo(), r = await ring({ level: 1 }), went: string[] = []; let held = false; haul.free = true; haul.joins(r.fight);
-  const game = { hero: r.hero, scene: new Scene(), light: {}, extras: new Set(), hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {}, ...more } as unknown as Base;
+  const game = { hero: r.hero, scene: new Scene(), light: {}, extras: new Set(), marks: { 'west/stall': { at: { x: 7, y: 0, z: 0 }, facing: 0 } }, hand: { isHeld: () => held } }, base = { place: 'stair-street', game, ground: GROUND, visit, fight: r.fight, input: null, clock: visit.city.clock, mmo, haul, soon() {}, menu() {}, window() {}, mission: (id: string) => went.push(id), missions: ['m1', 'm2'], goes() {}, ...more } as unknown as Base;
   const open = await Open.begin(base, parts); return { open, mmo, visit, haul, r, went, hold: (on: boolean) => { held = on; } };
 }
 
@@ -47,6 +48,13 @@ describe('the open zone', () => {
       const gone: string[] = [], { open, went, r } = await zone([missions], { places, goes: (p, s) => gone.push(`${p}/${s}`), zones: { m1: { begins: { place: 'night-market', at: 'm2-start', word: 'Begin' } } } }); Object.assign(r.hero.pos, GROUND.missions);
       open.playing.use!()!.press(); expect([went, gone]).toEqual(places.length > 1 ? [[], ['night-market/m2-start']] : [['m1'], []]);
     }
+  });
+  it('runs a district of the city for as long as he is in it, and not before a fight is over', async () => {
+    const log: string[] = [], { open, mmo, r, visit } = await zone([{ id: 'a', begin: (o) => { log.push(`+${o.place}`); o.marks([{ id: `a ${o.place}`, kind: 'shop', at: o.game.marks.stall?.at ?? { x: 0, y: 0, z: 0 } }]); return { end: () => { log.push(`-${o.place}`); } }; } }, camps, { id: 'b', places: ['city'], begin: (o) => { log.push(`b ${o.place}`); } }],
+      { place: 'city', ground: { ...GROUND, id: 'city', camps: [], rares: [], jobs: [] } }); const west = { ...GROUND, id: 'west' }, steps = async (): Promise<void> => { for (let i = 0; i < 5; i++) { open.tick(1 / 60); await new Promise((ok) => setTimeout(ok)); } };
+    await steps(); expect(log).toEqual(['+city', 'b city']); Object.defineProperty(r.fight, 'fighting', { value: true, configurable: true }); open.enters(west); await steps(); expect(log.length, 'in a fight').toBe(2);
+    Object.defineProperty(r.fight, 'fighting', { value: false, configurable: true }); await steps(); open.enters(west); await steps(); expect(log.slice(2)).toEqual(['+west']); expect(mmo.marks.filter((m) => m.kind === 'camp').length).toBe(3); expect(mmo.marks.find((m) => m.id === 'a west')!.at.x, 'its own mark').toBe(7); expect(r.fight.dens.has('stair-street.dice')).toBe(true);
+    const n = visit.before.length; open.enters(null); await steps(); expect(log.slice(3)).toEqual(['-west']); expect(mmo.marks.map((m) => m.id)).toEqual(['a city']); expect(r.fight.dens.has('stair-street.dice')).toBe(false); expect(visit.before.length).toBeLessThan(n); open.enters(west); await steps(); expect(visit.before.length).toBe(n); expect(r.fight.dens.has('stair-street.dice')).toBe(true);
   });
   it('goes on without a part that breaks', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); let ticks = 0;
