@@ -15,6 +15,7 @@ class Knives implements Mind {
   private breath = 0;
   private slipped = -9;
   constructor(private f: Foe, private b: Grip) { this.side = f.id % 2 ? 1 : -1; }
+  get winded(): boolean { return this.tired; }
   get tired(): boolean { return this.breath > 0; }
   tick(): void {
     if (this.breath > 0 && (this.breath -= 1 / 60) <= 0) this.left = SLIPS;

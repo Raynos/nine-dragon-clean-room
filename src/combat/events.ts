@@ -64,6 +64,8 @@ export type FightEvent =
   | { type: 'train_wave'; id: string; wave: 1 | 2; done: boolean; roof: boolean }
   | { type: 'give_up'; foe: Foe }
   | { type: 'called'; foe: Foe; friend: Foe }
+  /** a light has found him: if it stays on him he is marked */
+  | { type: 'lit'; foe: Foe }
   | { type: 'marked'; foe: Foe }
   | { type: 'line_cut' }
   | { type: 'sever'; foe: Foe; at: Vec }

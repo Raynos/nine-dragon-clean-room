@@ -12,6 +12,7 @@ class HookMan implements Mind {
   swivel = 3;
   private rag = 0;
   private hauled: { x: number; z: number; left: number } | null = null;
+  get winded(): boolean { return this.rag > 0 && this.rag < RAG + 0.1; }
   constructor(private f: Foe, private b: Grip) {}
   tick(): void { if (this.f.st !== 'fight' && this.f.st !== 'attack') { this.rag = 0; this.hauled = null; } }
   fight(): boolean {

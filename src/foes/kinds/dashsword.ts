@@ -1,8 +1,9 @@
 // The dash sword fences for money. One step to the side, one to the other, one straight in, and the cut is part of the third.
 // You can count it. In the first two there is nobody where you strike; in the third he has all his weight on one foot, and
-// anything at all that touches him then takes the cut out of his hand: there is time for it, if you were counting.
+// anything at all that touches him then takes the cut out of his hand: there is time for it, if you were counting. Whoever
+// was not, and swung at one or two, has shown him his blade: then he comes through on three whatever touches him.
 import { flat, way } from '../field';
-import type { Foe } from '../foe';
+import type { Blow, Foe } from '../foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../mind';
 
 /** when each step starts, before the cut lands (s), and how long it takes */
@@ -13,9 +14,18 @@ class DashSword implements Mind {
   /** which step he is in: 0 to 2, or -1 */
   step = -1;
   private side = 1;
+  /** somebody swung at nothing while he was on his way in */
+  private shown = false;
+  private hears = false;
   private v = { x: 0, z: 0 };
   constructor(private f: Foe, private b: Grip) { this.side = f.id % 2 ? 1 : -1; }
-  tick(): void { if (this.f.st !== 'attack') this.step = -1; }
+  private get through(): boolean { const { f } = this; return this.shown && this.step === 2 && f.st === 'attack' && !f.act?.tell.struck; }
+  tick(): void {
+    if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type === 'swing' && (this.step === 0 || this.step === 1) && flat(this.f.pos, this.f.fight.hero.pos) < 6) this.shown = true; }); }
+    if (this.f.st !== 'attack') { this.step = -1; this.shown = false; }
+  }
+  /** (a heavy one still stops him) */
+  blow(b: Blow) { return this.through && !b.heavy ? { poise: 0, knock: 0 } : null; }
   fight(): boolean {
     const { f, b } = this, h = f.fight.hero.pos, w = way(h, f.pos);
     this.look.stance = 'drawn';
@@ -50,7 +60,7 @@ class DashSword implements Mind {
   }
   struck(): void {
     const { f, b } = this;
-    if (this.step !== 2 || f.st !== 'attack' || f.act?.tell.struck) return;
+    if (this.step !== 2 || f.st !== 'attack' || f.act?.tell.struck || this.shown) return;
     this.step = -1;
     b.drop(); b.shove(0, 0);
     f.crack(2.2);
@@ -59,7 +69,7 @@ class DashSword implements Mind {
 
 export const kind: OwnKind = {
   id: 'dashsword', family: 'hired', name: 'Dash sword', zh: '快劍', levels: [5, 20], outline: 'Down on a bent front leg with the back one far behind, sword drawn right back past the hip, the empty scabbard out the other way.',
-  asks: 'Count: left, right, in. Hit him on three and he never lands it.',
+  asks: 'Count: left, right, in. Hit him on three and he never lands it. Swing before three and he comes through.',
   hp: 0.8, speed: 5.4, keep: 7, poise: 2, radius: 0.36, height: 1.76,
   attacks: [
     { id: 'steps', name: 'Three steps', strike: 'arc', from: [3.6, 9.5], wind: 1.9, lock: 0.2, recover: 1.15, cd: 2.2, mul: 1.5, reach: 2.1, arc: 90, knock: 5 },

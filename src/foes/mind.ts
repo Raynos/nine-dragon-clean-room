@@ -82,6 +82,12 @@ export interface Mind {
   land?(fall: number): void;
   /** out of the fight and not dead: once a tick */
   out?(): void;
+  /** he goes somewhere else when he has nothing to do where he stands (idle.ts). The kinds in kinds/ do; any other mind has to say so */
+  readonly restless?: boolean;
+  /** out of breath, or his weapon is stuck, for all to see: he may stand there for it */
+  readonly winded?: boolean;
+  /** on a ledge of his own, or in the air: he goes from place to place by himself, and nobody walks him off */
+  readonly stays?: boolean;
   /** never turns back for home */
   dogged?: boolean;
   /** what it shows, for whoever draws it */
@@ -109,3 +115,6 @@ export function quits(f: Foe): void {
   f.fight.died(f, 'gave_up', true);
   f.rewarded = true;
 }
+
+/** the minds of the kinds in kinds/, as they are there, with nothing laid over them */
+export const WHOLE = new WeakSet<OwnKind['mind']>();

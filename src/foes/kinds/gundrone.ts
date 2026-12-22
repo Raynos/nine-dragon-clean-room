@@ -15,6 +15,7 @@ class GunDrone implements Mind {
   readonly flight: Flight;
   private side: number;
   private low = 0;
+  readonly stays = true;
   constructor(private f: Foe, private b: Grip) { this.flight = new Flight(f, b, 7.5); this.side = f.id % 2 ? 1 : -1; }
   /** may it shoot: somebody told it where, or there is nobody left to tell it */
   get told(): boolean { const { f } = this; return !!f.fight.markedBy || !pack(f).some((o) => isKind(o, 'watcher')); }

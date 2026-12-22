@@ -20,6 +20,8 @@ class Baton implements Mind {
   private done = false;
   constructor(private f: Foe, private b: Grip) {}
 
+  /** (those who wait for their turn stand round him on purpose, where he sees them) */
+  get restless(): boolean { return this.look.stance !== 'wait' || !this.f.fight.inView(this.f); }
   private get turn() {
     let t = turns.get(this.f.fight);
     if (!t) turns.set(this.f.fight, t = { by: null, since: 0, free: 0 });

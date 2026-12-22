@@ -15,6 +15,8 @@ class Watcher implements Mind {
   readonly dogged = true;
   readonly flight: Flight;
   private round = 0;
+  private told = -9;
+  readonly stays = true;
   constructor(private f: Foe, private b: Grip) { this.flight = new Flight(f, b, 6.5); this.round = f.id * 2.4; }
   tick(): void {
     const { f, look } = this;
@@ -35,6 +37,8 @@ class Watcher implements Mind {
     if (d > 1e-3) { s.x += (x / d) * step; s.z += (z / d) * step; }
     s.y = g.y;
     const seen = d < WIDE && fight.clear(f.chest, { x: h.x, y: h.y + 1.2, z: h.z }) && !fight.inSmoke(g);
+    // (heard once, not at every step along its rim)
+    if (seen && !look.hot && fight.time > this.told + SURE) { this.told = fight.time; fight.emit({ type: 'lit', foe: f }); }
     look.hot = clamp(look.hot! + (seen ? DT / SURE : -DT / 0.6), 0, 1);
     if (look.hot >= 1) { fight.mark(f); look.hot = 0; look.spot = null; }
     return true;

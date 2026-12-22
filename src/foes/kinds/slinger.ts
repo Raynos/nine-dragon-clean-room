@@ -11,6 +11,7 @@ class Slinger implements Mind {
   readonly dogged = true;
   private readonly ropes: Ropes;
   private thrown = 0;
+  get stays(): boolean { return this.ropes.busy || !!fieldOf(this.f.fight).perchOf(this.f); }
   constructor(private f: Foe, private b: Grip) { this.ropes = new Ropes(f, b, 6.5); }
   fight(): boolean {
     const { f, b, look } = this, h = f.fight.hero.pos, w = way(h, f.pos), here = ledge(f);

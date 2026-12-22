@@ -2,6 +2,8 @@
 // back, step for step, so that whoever walks straight at him walks for ever, or onto the point. There are four ways in. Strike
 // the shaft and it goes wide. Go round: he turns slowly, and once you are off his line he has to plant his feet and bring the
 // whole length of it about. Go over: he cannot lift it that fast. Or drive him to a wall. Past the point he has only wood.
+// Striking it takes one cut, meant for it, off firm feet: a blade swung on the run, or one cut on the tail of another, only
+// slides along the shaft, and whoever comes on like that runs on to the point.
 import { angDiff, TAU } from '../../core/rng';
 import { pack, way } from '../field';
 import type { Blow, Foe } from '../foe';
@@ -15,6 +17,8 @@ const TURN = 1.35, OFF = 0.5;
 const BACK = 6.6;
 /** the shaft is out of the way for so long (s): struck aside, and brought about after somebody who went round or over */
 const ASIDE = 1.25, ABOUT = 0.8;
+/** a cut knocks it aside if there was none for so long before it (s), and he was not coming on faster than this (m/s) */
+const MEANT = 0.7, RUSH = 3;
 
 class Spear implements Mind {
   readonly look: Shown = { stance: 'level', spent: false };
@@ -22,6 +26,10 @@ class Spear implements Mind {
   /** the point is not on you, for so long yet (s) */
   private wide = 0;
   private hears = false;
+  private cut = -9;
+  /** how fast you are coming at him, over the last moments (m/s) */
+  private rush = 0;
+  private was: { x: number; z: number } | null = null;
   constructor(private f: Foe, private b: Grip) {}
   /** the point is on him and he is within reach of the end of it */
   private met(): boolean {
@@ -39,7 +47,14 @@ class Spear implements Mind {
   private off(): number { const w = way(this.f.pos, this.f.fight.hero.pos); return angDiff(this.f.facing, Math.atan2(w.x, w.z)); }
   tick(): void {
     // a blade that meets the shaft: any swing of his from in front of the point, at it
-    if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type === 'swing' && this.f.alive && !this.f.yielded && this.met()) this.beaten(); }); }
+    if (!this.hears) { this.hears = true; this.f.fight.on((e) => { if (e.type !== 'swing') return;
+      const now = this.f.fight.time, meant = now - this.cut > MEANT && this.rush < RUSH;
+      this.cut = now;
+      if (meant && this.f.alive && !this.f.yielded && this.met()) this.beaten();
+    }); }
+    const p = this.f.fight.hero.pos, to = way(p, this.f.pos);
+    if (this.was) this.rush += (((p.x - this.was.x) * to.x + (p.z - this.was.z) * to.z) * 60 - this.rush) * 0.15;
+    this.was = { x: p.x, z: p.z };
     this.wide -= 1 / 60;
     this.look.spent = this.wide > 0;
     const { f, b } = this, act = f.act;
@@ -88,7 +103,7 @@ class Spear implements Mind {
 
 export const kind: OwnKind = {
   id: 'spear', family: 'hired', name: 'Spear', zh: '長槍', levels: [5, 20], outline: 'Side on, and a shaft half as long again as he is tall, level at your chest.',
-  asks: 'Walk at him and he walks back, with the point on you. Strike the shaft aside, or go round, or over, and be inside it before he has it back.',
+  asks: 'Walk at him and he walks back, with the point on you. Stop, and strike the shaft aside with one cut, or go round, or over, and be inside it before he has it back.',
   hp: 0.95, speed: 5, keep: 3.7, poise: 2.5, radius: 0.38, height: 1.78,
   attacks: [
     { id: 'thrust', name: 'Thrust', strike: 'arc', from: [1.9, 4.6], wind: 0.8, lock: 0.13, recover: 0.85, cd: 1.7, mul: 1.1, reach: 4, arc: 22, inside: 1.7, lunge: 0.1, knock: 5 },

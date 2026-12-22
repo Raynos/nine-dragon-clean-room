@@ -9,7 +9,8 @@ import { ring } from './ring';
 const ASPECT = 402 / 874, DT = 1 / 30;
 const setup = async (aspect = ASPECT) => {
   const r = await ring({ level: 1 }), [f] = r.face(['cleaver_boy'], 3);
-  f.begin = () => {};
+  // he stands there and does nothing: it is the camera that is looked at (left to himself he goes somewhere else, foes/idle.ts)
+  f.begin = () => {}; f.hold(Infinity);
   const cam = new SpringCamera(r.fight.phys), framing = new Framing(cam, r.fight);
   const step = () => { r.tick(); r.tick(); framing.update(DT, r.hero.pos, aspect); cam.update(DT, r.hero.pos, aspect); };
   return { r, f, cam, step };

@@ -18,6 +18,7 @@ class Marksman implements Mind {
   private pitch = 0;
   private found = false;
   private readonly ropes: Ropes;
+  get stays(): boolean { return this.ropes.busy || !!fieldOf(this.f.fight).perchOf(this.f); }
   constructor(private f: Foe, private b: Grip) { this.ropes = new Ropes(f, b); }
   private get h(): Vec { return this.f.fight.hero.pos; }
   private get beside(): boolean { const { f, h } = this; return flat(f.pos, h) < 5 && Math.abs(f.pos.y - h.y) < 1.8; }

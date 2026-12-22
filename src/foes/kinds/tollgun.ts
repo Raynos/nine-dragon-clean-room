@@ -11,6 +11,8 @@ class TollGun implements Mind {
   swivel = 3.4;
   private loading = 0;
   private side = 1;
+  /** (he loads, for all to see) */
+  get winded(): boolean { return this.loading > 0; }
   constructor(private f: Foe, private b: Grip) {}
   tick(): void {
     // his hands go on loading while his feet are busy, but not while he is knocked about

@@ -14,6 +14,7 @@ class Dropper implements Mind {
   private cuts = 0;
   private still = 0;
   private waits = 0;
+  get stays(): boolean { return this.ropes.busy; }
   constructor(private f: Foe, private b: Grip) { this.ropes = new Ropes(f, b, 6); }
   fight(): boolean {
     const { f, b, look } = this, h = f.fight.hero.pos, w = way(h, f.pos), field = fieldOf(f.fight);

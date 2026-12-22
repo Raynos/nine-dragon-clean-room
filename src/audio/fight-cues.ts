@@ -58,6 +58,8 @@ export function fightCues(fight: Fight, out: Speaker): void {
         if (cue) at(cue[0], foe.chest, { pitch: cue[1], volume: 0.9 });
         break;
       }
+      // (a light is no blow, and has a warning all the same)
+      case 'lit': warn(WARNING.mark, e.foe.chest); break;
       case 'strike': {
         const { attack, foe, spot } = e.tell;
         const id = attack.phantom ? 'cart' : attack.id === 'ripple' ? 'crossbow_chain' : attack.ground ? 'flame_burst' : BLOW[attack.strike];

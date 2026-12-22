@@ -15,6 +15,7 @@ class Senior implements Mind {
   readonly look: Shown = { stance: 'two_hands' };
   /** she has struck both: nothing is in the way for so long (s) */
   open = 0;
+  get winded(): boolean { return this.open > 0; }
   constructor(private f: Foe, private b: Grip) {}
   tick(): void { this.open -= 1 / 60; }
   private get mate(): Foe | null { return pack(this.f, 'senior').sort((a, b) => a.id - b.id)[0] ?? null; }

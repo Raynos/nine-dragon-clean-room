@@ -19,6 +19,7 @@ class Loader implements Mind {
   private knocks = 0;
   /** blowing off steam, with its back to you, for so long yet (s) */
   private vent = 0;
+  get winded(): boolean { return this.vent > 0; }
   constructor(private f: Foe, private b: Grip) {}
   /** how hot the engine is, 0 to 1: always warm, and up with everything it does */
   tick(): void {

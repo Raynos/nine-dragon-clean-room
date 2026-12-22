@@ -84,6 +84,8 @@ export class Bot {
   private wayTo: Vec | null = null;
   private wayT = 0;
   private hookT = 0;
+  private stoodT = 0;
+  private onUntil = -1;
   private dodgeDir: { x: number; z: number } | null = null;
   private readonly deliberate = new WeakSet<Tell>();
 
@@ -155,7 +157,10 @@ export class Bot {
       else this.stick(dz / d, -dx / d); // a guard up: round it until the stamina is back
       return;
     }
-    this.walkTo(reachable ? t.pos : this.vantage(t) ?? t.pos, d);
+    // (where he can see somebody up there, but not get at him: a moment, and then on, up to the foot of it)
+    const at = reachable || f.time < this.onUntil ? null : this.vantage(t);
+    if (!at || Math.hypot(at.x - p.x, at.z - p.z) > 0.8) this.stoodT = 0; else if ((this.stoodT += M.tick) > 1.5) this.onUntil = f.time + 3;
+    this.walkTo(at ?? t.pos, d);
   }
   private tap(a: Action): void { if (this.pressT <= 0) { this.pressT = this.skill.press; this.hand.tap(a); } }
   /** A guard that only opens to a parry calls for a different approach from trading cuts. */
@@ -199,11 +204,12 @@ export class Bot {
   }
 
   private choose(): void {
-    const f = this.fight, p = f.hero.pos;
+    // (somebody up on a perch is out of a sword's reach: whoever he can walk to comes first)
+    const f = this.fight, p = f.hero.pos, bow = this.use.ranged && f.fighter.has('crossbow');
     let best: Foe | null = null, bs = Infinity;
     for (const x of f.foes) {
       if (!x.open || !x.awake) continue;
-      const s = Math.hypot(x.pos.x - p.x, (x.pos.y - p.y) * 2, x.pos.z - p.z) * (x.kind.brain === 'fetch' ? 0.6 : 1) + (x.kind.elite ? 4 : 0) + (x.st === 'fallen' ? 3 : 0) - (x === this.foe ? 1.5 : 0) - (x.broken ? 3 : 0);
+      const s = Math.hypot(x.pos.x - p.x, (x.pos.y - p.y) * 2, x.pos.z - p.z) * (x.kind.brain === 'fetch' ? 0.6 : 1) + (x.kind.elite ? 4 : 0) + (x.st === 'fallen' ? 3 : 0) - (x === this.foe ? 1.5 : 0) - (x.broken ? 3 : 0) + (!bow && x.perched && !x.walkable ? 30 : 0);
       if (s < bs) { bs = s; best = x; }
     }
     this.foe = best;

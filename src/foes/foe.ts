@@ -14,7 +14,8 @@ import { BODY_C, M } from '../metrics';
 import { hurtBy, landing } from '../move/falls';
 import type { SafetyLine } from '../move/line';
 import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
-import type { Grip, Mind, OwnKind } from './mind';
+import { IDLE, Restless } from './idle';
+import { WHOLE, type Grip, type Mind, type OwnKind } from './mind';
 import { pathLength, type Nav, type Way } from './nav';
 import { variantKind, visitor, type VariantId } from './variants';
 
@@ -195,9 +196,11 @@ export class Foe {
     this.strafe = fight.rng.sign();
     this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
     this.mind = o.own?.mind(this, this.grip()) ?? null;
+    this.whole = !!o.own && WHOLE.has(o.own.mind);
   }
   /** what its kind does that no other does (mind.ts); none: a plain foe */
   readonly mind: Mind | null;
+  private readonly whole: boolean;
   private grip(): Grip {
     const body = { x: 0, y: 0, z: 0 };
     return {
@@ -254,6 +257,9 @@ export class Foe {
   /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
   get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'broken' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
 
+  private readonly restless = new Restless(this, () => Math.max(1.5, ...this.attacks.filter((a) => !a.chained && a.strike !== 'call').map((a) => a.from[1])));
+  /** nobody can get at him where he is, nor he at them: he may strike from outside the picture (director.ts) */
+  get bound(): boolean { return this.restless.bound; }
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
 
   /** at blows with one of its own (game/moments.ts): they mean it for nobody else, so no warning on the floor and no harm */
@@ -459,6 +465,13 @@ export class Foe {
     if (!this.awake || f.fighter.down) return;
     this.turn(h, FOES.turn);
     const dy = this.pos.y - h.y, d = flat(this.pos, h);
+    // up here with nothing to do: down, if there is a way
+    const trap = this.drop() && d <= this.attacks.find((x) => x.id === 'drop')!.from[1] && dy > 2 && dy < 10;
+    if (!this.minds() || this.reloads) this.restless.over();
+    else if (this.restless.stale()) {
+      if (trap) this.restless.bound = true; // (right under him: he comes down on him, seen or not)
+      else if (this.mind?.stays || this.restless.leaves()) { this.perched = false; return this.enter('fight'); }
+    }
     // (beside the hero but with a wall or a gap between: down there it could only stand and look)
     if (d < 3 && Math.abs(dy) < 1.5 && this.nav.lineClear(this.pos, f.heroGround)) { this.perched = false; return this.enter('fight'); }
     if (this.giveUp()) return;
@@ -479,6 +492,7 @@ export class Foe {
     const f = this.fight, hero = f.hero, g = f.heroGround;
     if (f.fighter.down) { this.awake = false; return this.goHome(); }
     if (this.giveUp()) return;
+    if (this.goesOn()) return;
     if (this.mind?.fight?.()) return;
     if (this.st !== 'fight' || this.yielded) return;
     this.turn(hero.pos, this.kind.guard ? FOES.turnGuard : FOES.turn);
@@ -527,6 +541,28 @@ export class Foe {
       else if (!duel || !asked || !f.inView(this)) this.circle(g, d, duel);
     }
   }
+
+  /** Does standing about bother him? Not one whose mind comes from elsewhere, or was laid over his own (a rank that waits its turn, a duel): that has its reasons */
+  private minds(): boolean { return !this.mind || (this.mind.restless ?? this.whole); }
+  /** he has stood on one spot long enough, or is on his way to another (idle.ts) */
+  private goesOn(): boolean {
+    if (this.boss || this.raid || this.routeOrder || !this.minds()) return false;
+    const { restless } = this;
+    if (this.mind?.stays) { if (restless.stale()) restless.bound = true; return false; }
+    let to = restless.going();
+    // (there he is, in the picture and with a free line: from here he fights as ever. The hero turns too, and he would walk out on the other side)
+    if (to && !restless.halted && this.seen()) { restless.halt(); return false; }
+    // (a way he had from somewhere else is no use to him here)
+    if (!to && restless.stale() && !this.mind?.winded && (to = restless.leaves())) this.wayTo = null;
+    if (!to) return false;
+    this.turn(this.fight.hero.pos, FOES.turn);
+    if (this.follow(to, this.speed)) return true;
+    restless.shut();
+    return false;
+  }
+  private seen(): boolean { const f = this.fight; return f.inView(this) && this.onLevel() && f.clear(this.chest, f.fighter.eye); }
+  /** on a perch, between two shots, or while his mark is on the hero */
+  get reloads(): boolean { return this.fight.markedBy === this || this.attacks.some((a) => afar(a) && !this.ready(a)); }
 
   /** A pack spreads around the flanks. A lone fighter comes into view to square up. */
   private circle(g: Vec, d: number, duel: boolean): void {
@@ -619,7 +655,7 @@ export class Foe {
     const { warning } = FOES, seen = this.fight.inView(this);
     // A player can turn after a visible wind-up begins. The shortest tell
     // must still carry its full blind-side warning by the time it can hit.
-    const wind = Math.max(seen ? a.wind : a.wind + FOES.unseen, warning.unseen);
+    const wind = Math.max(seen ? a.wind : a.wind + FOES.unseen, warning.unseen, !seen && this.bound ? IDLE.warn : 0);
     return this.damageOf(a) > this.fight.fighter.maxHp * warning.share ? Math.max(wind, warning.costly) : wind;
   }
   private ready(a: Attack): boolean { return (this.cds.get(a.id) ?? 0) <= 0; }
@@ -674,6 +710,7 @@ export class Foe {
   /** the director's go: the telegraph starts now */
   begin(a: Attack, strikeAt: number): void {
     const f = this.fight;
+    this.restless.over();
     if (a.routed) this.routedUntil = -Infinity;
     this.perched &&= a.strike !== 'leap';
     const tell: Tell = {
@@ -905,7 +942,8 @@ export class Foe {
     this.hurtAt = f.time;
     this.rest = 0;
     f.dens.alarm(this);
-    const looking = !!this.gaping;
+    // (read before he looks round again: his guard is not up while he looks away)
+    const looking = !!this.gaping, guards = this.guarding;
     this.gaping = null;
     if (this.st === 'fallen') {
       if (!b.heavy && !b.drop) return { amount: 0, blocked: true, killed: false };
@@ -921,7 +959,7 @@ export class Foe {
     let amount = b.amount * this.soft * (this.st === 'broken' ? FOES.brokenTakes : 1), blocked = !!own?.blocked, broke = false;
     if (this.mirror?.open && !b.finish) amount *= 0.62;
     const g = this.kind.guard;
-    if (g && this.guarding && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
+    if (g && guards && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
       if (b.heavy) broke = true;
       else { amount *= g.through; blocked = true; }
     }
