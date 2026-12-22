@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T10:41:56.137038+00:00",
+  "updated": "2026-12-22T10:46:54.336892+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16224,10 +16224,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-second-spin-lucky-laundry-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.orchid-grocer",
@@ -16269,10 +16272,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foundry-enamel-27-furnace-foundry-sign-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2"
+      ]
     },
     {
       "id": "shop-signs-v2.rain-works",
@@ -17055,10 +17061,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone decorative prototype; not approved quality, no operational mechanics.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/gannet-crossrail-dock-mooring-rail",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics"
+      ]
     },
     {
       "id": "sky-docks-logistics.decorative-sling-stand",
@@ -17866,10 +17875,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedlock-rain-works-recessed-drainage-grate",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance"
+      ]
     },
     {
       "id": "civic-maintenance.closed-service-hatch",
@@ -18378,10 +18390,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barley-crown-scale-market-floor-scale",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools"
+      ]
     },
     {
       "id": "merchant-tools.paper-wrap-roll-holder",
@@ -18611,10 +18626,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-seal-preserve-jar-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1"
+      ]
     },
     {
       "id": "ceramics-v1.ochre-everyday-mug",
@@ -30725,6 +30743,122 @@
     }
   ],
   "packs": [
+    {
+      "name": "Rain Works • Reedlock No. 18 recessed drainage grate",
+      "desc": "Legacy P1 exact-fit civic drainage remaster. Mirrored curved cast treads cross genuine slots to a shallow clay catch channel; warm metal medallions and an enamel maker tablet accent the moon-gray iron. Three geometric tiers with editable procedural inputs and actual contextual WebGL proof; original exact mesh from untouched archived source replay. Standalone decorative art only, not game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reedlock-rain-works-recessed-drainage-grate",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-reedlock-rain-works-recessed-drainage-grate-1.webp",
+      "morePreviews": [
+        "previews/ultra-reedlock-rain-works-recessed-drainage-grate-2.webp",
+        "previews/ultra-reedlock-rain-works-recessed-drainage-grate-3.webp",
+        "previews/ultra-reedlock-rain-works-recessed-drainage-grate-4.webp",
+        "previews/ultra-reedlock-rain-works-recessed-drainage-grate-5.webp",
+        "previews/ultra-reedlock-rain-works-recessed-drainage-grate-6.webp"
+      ]
+    },
+    {
+      "name": "Foundry Enamel 27 • Furnace Ward sign",
+      "desc": "Vertical navy porcelain enamel with original bilingual lettering, painted kiln seal, real brass trim and four depth-tested mounting pairs. Preserves the exact archive envelope; three verified texture/geometry tiers and matched WebGL proof. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foundry-enamel-27-furnace-foundry-sign-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-2.webp",
+        "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-3.webp",
+        "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-4.webp",
+        "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-5.webp",
+        "previews/ultra-foundry-enamel-27-furnace-foundry-sign-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Orchard Seal • Pear Garden Preserve Crock",
+      "desc": "Original-fit wheel-thrown iron-red pottery, fired orchard trade label, carved ochre rings, shaped lid and genuinely three-dimensional hemp knot. Three compact static verified GLBs plus editable source, with exact archived jar comparison from the same mount.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-garden-orchard-seal-preserve-jar-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-pear-garden-orchard-seal-preserve-jar-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-pear-garden-orchard-seal-preserve-jar-v2-2.webp",
+        "previews/ultra-pear-garden-orchard-seal-preserve-jar-v2-3.webp",
+        "previews/ultra-pear-garden-orchard-seal-preserve-jar-v2-4.webp",
+        "previews/ultra-pear-garden-orchard-seal-preserve-jar-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Gannet Cross 14 | Sky Docks Mooring Rail",
+      "desc": "Bruised maritime enamel on a low cast frame, three real open bronze eyes, and a backed vitreous harbor mark. Three verified tiers and same-camera authentic archive-source comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/gannet-crossrail-dock-mooring-rail",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/gannet-crossrail-dock-mooring-rail-1.webp",
+      "morePreviews": [
+        "previews/gannet-crossrail-dock-mooring-rail-2.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-3.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-4.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-5.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-6.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-7.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-8.webp",
+        "previews/gannet-crossrail-dock-mooring-rail-9.webp"
+      ]
+    },
+    {
+      "name": "Second Spin • Lucky Laundry lightbox",
+      "desc": "P1 Lucky Laundry lightbox with a softly illuminated bilingual face, raised cast-brass spin crest, sculpted water lines and physical rear mounts. All three tiers preserve the exact archived envelope. Studio and first-person street comparisons use the available original LOD2.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2-second-spin-lucky-laundry-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/shop-signs-v2-second-spin-lucky-laundry-v2-1.webp",
+      "morePreviews": [
+        "previews/shop-signs-v2-second-spin-lucky-laundry-v2-2.webp",
+        "previews/shop-signs-v2-second-spin-lucky-laundry-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Barley Crown 04 | West Market Floor Scale",
+      "desc": "Cast green floor-scale body with a raised steel tread and four feet, recessed ivory dial, fixed vermilion pointer and separate cover. Three verified tiers and a same-camera exact archived comparison. Art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barley-crown-scale-market-floor-scale",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "materialTargetCount": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/barley-crown-scale-market-floor-scale-1.webp",
+      "morePreviews": [
+        "previews/barley-crown-scale-market-floor-scale-2.webp",
+        "previews/barley-crown-scale-market-floor-scale-3.webp",
+        "previews/barley-crown-scale-market-floor-scale-4.webp",
+        "previews/barley-crown-scale-market-floor-scale-5.webp",
+        "previews/barley-crown-scale-market-floor-scale-6.webp",
+        "previews/barley-crown-scale-market-floor-scale-7.webp",
+        "previews/barley-crown-scale-market-floor-scale-8.webp",
+        "previews/barley-crown-scale-market-floor-scale-9.webp"
+      ]
+    },
     {
       "name": "Orchid House • West Market grocer fascia",
       "desc": "P1 merchant sign with a clear bilingual ivory sign face, three raised amethyst ceramic orchids and a turned brass edge. All three tiers preserve the archive footprint and wall mount. Studio and first-person street comparisons use the exact available LOD2 original.",

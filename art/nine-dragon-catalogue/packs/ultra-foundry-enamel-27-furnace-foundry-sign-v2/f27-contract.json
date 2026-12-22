@@ -1,0 +1,181 @@
+{
+  "target": "shop-signs-v2.furnace-foundry",
+  "units": "m",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "front": "+Z",
+  "artOnly": true,
+  "originalDonor": {
+    "archivedTreeGitSha": "a036518b8a4be038e2f77ddb9b6ffad416c8b4bd",
+    "archivedShowroomGitBlob": "0dc0dfffaf738b46c29a2cfe54e32a558044fe3d",
+    "archivedShowroomSHA256": "680616bb22c63cbaf95022247bc92e5e7b77f3405979b91a5217874121a38454",
+    "archivedSourceGitBlob": "d26c02f4575eb42b56278bed96bf1d283a46b678",
+    "target": "shop-signs-v2.furnace-foundry",
+    "district": "Furnace Ward",
+    "donorFile": "furnace-foundry-archived-lod2-isolated.glb",
+    "donorSha256": "e53e772025ada78c9e044701e39e6b44f893cf183b0da647f95b8fcc1dbd449e",
+    "exactOriginalGLTFBounds_m": [
+      [
+        -0.23999999463558197,
+        0.23999999463558197
+      ],
+      [
+        -0.47999998927116394,
+        0.47999998927116394
+      ],
+      [
+        -0.014000000432133675,
+        0.017000000923871994
+      ]
+    ],
+    "contextFile": "rain-works-archived-lod2-isolated.glb",
+    "contextSha256": "7df0836234b0c9aba14b9c85fa9756e0a2f367c7aad7fb1f97b922c03c2f7cb8",
+    "railingFile": "east-dock-archived-lod2-isolated.glb",
+    "railingSha256": "93bfe6a9fb7674833f8a4e2b45e932345f77d4771811f0a5cb1367f10fa2c095"
+  },
+  "native": {
+    "f27.far.glb": {
+      "blenderBounds": [
+        [
+          -0.23999999463558197,
+          -0.017000000923871994,
+          -0.47999998927116394
+        ],
+        [
+          0.23999999463558197,
+          0.014000000432133675,
+          0.47999998927116394
+        ]
+      ],
+      "triangles": 476,
+      "materials": [
+        "F27 fasteners patinated bronze",
+        "F27 porcelain enamel with kiln seal",
+        "F27 rear fired oxide",
+        "F27 rear raised socket bosses",
+        "F27 rolled gunmetal edge",
+        "F27 weathered brass edge reveal"
+      ],
+      "checks": {
+        "faceAndBack": 126,
+        "roundedGuardVoid": 8,
+        "fourFrontHeads": 96,
+        "rearStandOffs": 96,
+        "beadedDepth": 14
+      }
+    },
+    "f27.mid.glb": {
+      "blenderBounds": [
+        [
+          -0.23999999463558197,
+          -0.017000000923871994,
+          -0.47999998927116394
+        ],
+        [
+          0.23999999463558197,
+          0.014000000432133675,
+          0.47999998927116394
+        ]
+      ],
+      "triangles": 868,
+      "materials": [
+        "F27 fasteners patinated bronze",
+        "F27 porcelain enamel with kiln seal",
+        "F27 rear fired oxide",
+        "F27 rear raised socket bosses",
+        "F27 rolled gunmetal edge",
+        "F27 weathered brass edge reveal"
+      ],
+      "checks": {
+        "faceAndBack": 126,
+        "roundedGuardVoid": 8,
+        "fourFrontHeads": 96,
+        "rearStandOffs": 96,
+        "beadedDepth": 14
+      }
+    },
+    "f27.near.glb": {
+      "blenderBounds": [
+        [
+          -0.23999999463558197,
+          -0.017000000923871994,
+          -0.47999998927116394
+        ],
+        [
+          0.23999999463558197,
+          0.014000000432133675,
+          0.47999998927116394
+        ]
+      ],
+      "triangles": 1540,
+      "materials": [
+        "F27 fasteners patinated bronze",
+        "F27 porcelain enamel with kiln seal",
+        "F27 rear fired oxide",
+        "F27 rear raised socket bosses",
+        "F27 rolled gunmetal edge",
+        "F27 weathered brass edge reveal"
+      ],
+      "checks": {
+        "faceAndBack": 126,
+        "roundedGuardVoid": 8,
+        "fourFrontHeads": 96,
+        "rearStandOffs": 96,
+        "beadedDepth": 14
+      }
+    }
+  },
+  "khronos": {
+    "f27.far.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    },
+    "f27.mid.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    },
+    "f27.near.glb": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "messages": []
+    }
+  },
+  "capture": {
+    "three": "186",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "mountCenterM": [
+      0,
+      1.72,
+      0.014
+    ],
+    "stageMaterial": "Kiln Belt original wall maps, standalone context",
+    "static": true,
+    "matchedBeforeAfterDistinctPixels": 184168,
+    "stageMaps": {
+      "clinker-basecolor.png": "796f4a4a3e6b752dbfe76c817422e2667429b001fc8e09da7d66140599f9c656",
+      "clinker-normal-gl.png": "12583055c6e96f07d3c909067a2c8145e7d5197684ebe6608d39d807bf402265",
+      "clinker-orm.png": "d934f830d35730a419155a921bb8818174692fe7d4eea3686c0de6b0338c996f"
+    },
+    "assets": {
+      "near": "e6ad092444e3c30ed0d4e44f990e647f82a151e4f6dca392c57125ca922442f2",
+      "mid": "72da69a8b81a490edda3049d6b659a26ea36cfd2a6cde523b40ed2f96ffc98b5",
+      "far": "7e106d06bb179a7fdb43a8aa385e94af6c843fe85471659f722a5fa3d54dc109",
+      "donor": "e53e772025ada78c9e044701e39e6b44f893cf183b0da647f95b8fcc1dbd449e",
+      "context": "7df0836234b0c9aba14b9c85fa9756e0a2f367c7aad7fb1f97b922c03c2f7cb8",
+      "neighbor": "93bfe6a9fb7674833f8a4e2b45e932345f77d4771811f0a5cb1367f10fa2c095"
+    }
+  },
+  "stageOnlyWallMapArchive": {
+    "sourceCommit": "e3e5938019ec0c26285952c4367d510905f5c3bb",
+    "gitBlob": "8a805504e0a851eed54f524a78b8c999e29781eb",
+    "path": "art/nine-dragon-catalogue/packs/ultra-kiln-belt-furnace-soot-fired-brick-material-v2/kiln-belt-maps.zip"
+  }
+}
