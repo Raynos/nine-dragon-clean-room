@@ -162,6 +162,9 @@ async function reach(tab) {
 // (half the dots: nobody looks at it, and a machine without a graphics card has to draw it)
 const turn = (tab, [width, height]) => tab('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 0.5, mobile: true });
 
+/** The most a page may download until it is drawn (MB). Files that come later, in play, are not in it. */
+const MOST_MB = { one: 60 };
+
 async function open({ send, listeners }, address) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -171,12 +174,13 @@ async function open({ send, listeners }, address) {
     return Promise.race([send(method, params, sessionId), new Promise((_, fail) => { bell = setTimeout(() => fail(new Error(`no answer to ${method} in ${SILENCE / 1000} s`)), SILENCE); })]).finally(() => clearTimeout(bell));
   };
   const wrong = [], site = new URL(address).origin, asked = new Map();
-  let loaded = false;
+  let loaded = false, bytes = 0;
   const listen = ({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
     if (method === 'Page.loadEventFired') loaded = true;
     if (method === 'Runtime.exceptionThrown') wrong.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === 'Runtime.consoleAPICalled' && params.type === 'error') wrong.push(params.args.map((arg) => arg.value ?? arg.description).join(' '));
+    if (method === 'Network.loadingFinished') bytes += params.encodedDataLength;
     if (method === 'Network.requestWillBeSent') asked.set(params.requestId, params.request.url);
     if (method === 'Network.responseReceived' && params.response.status >= 400 && params.response.url.startsWith(site) && !params.response.url.endsWith('/favicon.ico')) wrong.push(`${params.response.status} for ${params.response.url}`);
     if (method === 'Network.loadingFailed' && !params.canceled && asked.get(params.requestId)?.startsWith(site)) wrong.push(`${params.errorText} for ${asked.get(params.requestId)}`);
@@ -184,6 +188,7 @@ async function open({ send, listeners }, address) {
   listeners.add(listen);
   const started = Date.now();
   let seen = 0, enough = 0, buttons = 0;
+  const page = address.slice(base.length).replace(/[/?#].*$/, '');
   try {
     for (const domain of ['Page', 'Runtime', 'Network']) await tab(`${domain}.enable`);
     if (fingers) { await turn(tab, SHAPES[0]); await tab('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); }
@@ -204,6 +209,7 @@ async function open({ send, listeners }, address) {
       // Drawn. Give it a moment more to go wrong.
       if (seen >= enough) { await rest(2000); break; }
     }
+    if (bytes / 1e6 > (MOST_MB[page] ?? Infinity)) wrong.push(`it downloads ${(bytes / 1e6).toFixed(1)} MB, more than ${MOST_MB[page]}`);
     if (!wrong.length && seen < enough) wrong.push(loaded ? `nothing to see after ${PATIENCE / 1000} s: ${seen} colours, and a drawn page has ${enough}` : 'never finished loading');
     if (fingers && !wrong.length) { const found = await reach(tab); buttons = found.asked; wrong.push(...new Set(found.faults)); }
   } catch (error) {
@@ -212,7 +218,7 @@ async function open({ send, listeners }, address) {
     listeners.delete(listen);
     await send('Target.closeTarget', { targetId });
   }
-  return { wrong, seen, asked: buttons, seconds: (Date.now() - started) / 1000 };
+  return { wrong, seen, asked: buttons, megabytes: bytes / 1e6, seconds: (Date.now() - started) / 1000 };
 }
 
 /** Is this very page online already? It was opened before it went there. */
@@ -245,9 +251,9 @@ let broken = 0;
 await Promise.all(Array.from({ length: fingers ? 1 : TABS }, async () => {
   for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
     if (await isOnline(page)) { console.log(`online ${page || '(front page)'}, the same`); continue; }
-    const { wrong, seen, asked, seconds } = await open(browser, `${base}${!page || /[?#]/.test(page) ? page : `${page}/`}`);
+    const { wrong, seen, asked, megabytes, seconds } = await open(browser, `${base}${!page || /[?#]/.test(page) ? page : `${page}/`}`);
     if (wrong.length) broken++;
-    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${seen} colours${fingers ? `, ${asked} times asked` : ''}`);
+    console.log(`${wrong.length ? 'BROKEN' : 'opens '} ${page || '(front page)'}, ${seconds.toFixed(1)} s, ${megabytes.toFixed(1)} MB, ${seen} colours${fingers ? `, ${asked} times asked` : ''}`);
     for (const line of new Set(wrong.slice(0, fingers ? 40 : 6))) console.log(`    ${String(line).slice(0, 400).replaceAll('\n', '\n    ')}`);
   }
 }));
