@@ -1,5 +1,6 @@
 // The bodies of a fight in the yard, from what the fight says: the hero's and the foes', on their own rigs, with nothing of
 // the city's in them. A body reads the fight and keeps nothing the fight does not know.
+import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import { FOES } from '../foes/data';
@@ -15,7 +16,7 @@ import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
 
 /** which blow of the one clip format each of the sword's moves is (hero/anim/blows.ts) */
-export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cut', launch: 'back', 'sky cut': 'cut' };
+export const SWORD: Readonly<Record<string, BlowName>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'sweep', launch: 'rise', 'sky cut': 'cut' };
 /** those still one of the old clips, on a foe's clock (hero/state.ts) */
 const OLD: Readonly<Record<string, HeroActionName>> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };
 const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) : 1.25 + 0.75 * (u - 2));
@@ -24,6 +25,15 @@ export class HeroBody {
   readonly body: Hero = create({}, 1, 'hero', { outfit: COURIER_OUTFIT });
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private wards = 0; private lain = 0;
+  private readonly near = new Vector3(); private readonly far = new Vector3();
+  /** the outer half of the blade in the world, while it cuts; else null */
+  edge(): [Vector3, Vector3] | null {
+    const a = this.fight.fighter.act;
+    if (!a || a.kill || a.grab || a.t < a.move.wind * 0.72 || a.t > a.move.wind + a.move.active + 0.05) return null;
+    const grip = this.body.sockets.gripR;
+    grip.updateWorldMatrix(true, false);
+    return [this.near.set(0, 0.42, 0).applyMatrix4(grip.matrixWorld), this.far.set(0, 0.825, 0).applyMatrix4(grip.matrixWorld)];
+  }
   constructor(private readonly fight: Fight) {
     fight.on((e) => { if (e.type === 'hurt') { const p = e.tell.foe.pos, me = fight.hero.pos; this.hurt = 0; this.from = Math.atan2(p.x - me.x, p.z - me.z); } });
   }
@@ -65,7 +75,11 @@ export class FoeBody {
     this.body = create(role.params, role.seed, 'npc', { outfit: role.outfit });
     this.st.carry = this.body.anim.carry ?? undefined;
   }
+  /** struck: he is lit for three pictures */
+  private lit = 0;
   draw(dt: number, hero: Vec, move: string): void {
+    this.lit = this.foe.struck !== this.last ? 3 : this.lit - 1;
+    this.body.lit.setScalar(this.lit > 0 ? 0.035 : 0);
     const { foe: f, st, blow: b } = this, { act } = f, dead = f.st === 'dead', thrown = f.st === 'air', lying = f.st === 'down' || f.st === 'fallen' || dead;
     if (f.struck !== this.last) {
       this.last = f.struck;

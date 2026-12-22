@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { WEAPONS } from '../../src/combat/data';
 import { ACTIONS } from '../../src/hero/anim/clips';
 import { phaseOf, type BlowName } from '../../src/hero/anim/blows';
+import { LIFT } from '../../src/combat/techniques';
 import { M } from '../../src/metrics';
 import { aimOf, jumps, lowest, offMan, Stand, type Frame } from './clip-check';
 
@@ -43,6 +44,9 @@ const LIGHT: readonly [BlowName, number][] = [['cut', 0], ['back', 1], ['thrust'
 describe('the sword', () => {
   it.each(LIGHT)('%s passes the clip test', (name, i) => {
     const m = WEAPONS.jian.lights[i];
+    expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
+  });
+  it.each([['sweep', WEAPONS.jian.heavy], ['rise', LIFT]] as const)('and so does %s, one of the two heavy ones', (name, m) => {
     expect(faults(judge(m, (s, t) => { s.st.clip = { name, u: phaseOf(t, m.wind, m.active, m.end) }; }))).toEqual([]);
   });
   it('so does the whole chain, one out of the other, and the blade is fastest at the hit or just after', () => {

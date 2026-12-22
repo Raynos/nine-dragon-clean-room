@@ -10,16 +10,18 @@ export function feel(fight: Fight, cam: SpringCamera): void {
   fight.on((e) => {
     switch (e.type) {
       case 'hit': {
-        const { hit: h } = e, bow = isRanged(h.weapon), k = h.blocked ? 0.35 : h.heavy ? 1.7 : h.crit || h.killed ? 1.3 : 1;
+        const { hit: h } = e, bow = isRanged(h.weapon), k = h.blocked ? 0.35 : h.heavy ? 2 : h.crit || h.killed ? 1.3 : 1;
         if (h.stop && h.weapon !== 'drop' && h.move !== 'finisher') {
           cam.shake((bow ? 0.08 : 0.15) * k);
           if (!bow) knock(h.dx, h.dz, 0.011 * k);
-          if (h.heavy && !h.blocked && !bow) cam.punch(-2.4);
+          if (h.heavy && !h.blocked && !bow) cam.punch(-2.5);
         }
         // the last of them
         if (h.killed && !bow && !fight.foes.some((f) => f !== h.foe && f.alive && f.awake)) fight.slow(...RULES.slow.last);
         break;
       }
+      // (a blow slipped at the last moment: a breath in which to use it)
+      case 'evade': if (e.slip) fight.slow(...RULES.slow.slip); break;
       case 'hurt': cam.shake(e.tell.attack.heavy ? 0.6 : 0.34); cam.punch(e.tell.attack.heavy ? -3 : -1.2); break;
       case 'parry': cam.shake(0.3); if (e.near) { cam.punch(3); fight.slow(...RULES.slow.parry); } break;
       case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;

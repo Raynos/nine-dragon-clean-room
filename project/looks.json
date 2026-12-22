@@ -6,5 +6,13 @@
     "state": "shown",
     "says": "This is the first public game, not the new city. It only shows that films reach this page.",
     "film": "https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/b2-first-game-trailer.mp4"
+  },
+  {
+    "id": "p2-sword-beside",
+    "row": "P2",
+    "title": "Three swords, the same buttons",
+    "state": "shown",
+    "says": "Three games side by side: three light cuts, one heavy, one more cut. First at full speed, then three times slower. Which blow has the most weight, and whose feet are best?",
+    "film": "https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/p2-sword-beside.mp4"
   }
 ]

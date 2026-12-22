@@ -25,8 +25,8 @@ const RISES = 1.2;
 const OUT = 4;
 /** which of the body's blows a move is (hero/anim/blows.ts) */
 const BLOW_OF: Record<string, BlowName> = {
-  cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cut', left: 'cut', right: 'back', 'left again': 'cut', scissor: 'thrust', 'slip cut': 'thrust',
-  'rising cut': 'back', launch: 'back', 'sky cut': 'cut',
+  cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'sweep', left: 'cut', right: 'back', 'left again': 'cut', scissor: 'thrust', 'slip cut': 'thrust',
+  launch: 'rise', 'sky cut': 'cut',
 };
 /** and those that are still one of the old clips, on a foe's clock (hero/state.ts) */
 const OLD: Record<string, HeroActionName> = { 'hook reversal': 'backhand', 'lantern sweep': 'sweep', 'nine dragons': 'slam', 'sky fall': 'plunge', 'hook throw': 'shove' };

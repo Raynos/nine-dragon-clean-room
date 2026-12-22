@@ -209,8 +209,14 @@ export const RULES = {
    *  so far at most (m), so fast (m/s); the cut waits for the step. */
   reachOut: 1.5,
   stepMost: 3,
-  stepSpeed: 17,
+  stepSpeed: 14,
   turnTo: 75,
+  /** his body comes round to the blow by this share of what is left, each tick (a rate of 22 a second: four or five ticks) */
+  turnIn: 0.307,
+  /** with no stick: whom he fought this lately (s) counts as this much nearer (m), and nobody behind him farther off than this (m) */
+  keepFoe: 2,
+  keepPull: 1,
+  behind: 1.2,
 
   /** nothing lands on the hero this long into a dodge, or this long after a hit: two foes are never one blow */
   dodgeSafe: 0.3,
@@ -230,8 +236,8 @@ export const RULES = {
   stopMax: 9,
   stopKill: 3,
   stopBlock: 3,
-  /** time drags: this share of it, for so long (s): a blow turned aside, somebody strong broken, a finisher, the last of them */
-  slow: { parry: [0.35, 0.22], broken: [0.35, 0.2], finish: [0.3, 0.42], last: [0.35, 0.5] },
+  /** time drags: this share of it, for so long (s): a blow turned aside, somebody strong broken, a finisher, the last of them, a blow slipped */
+  slow: { slip: [0.35, 0.35], parry: [0.35, 0.22], broken: [0.35, 0.2], finish: [0.3, 0.42], last: [0.35, 0.5] },
 
   /** The parry: a blow that arrives this soon after the press is turned aside, and this one's bullet goes back where it
    *  came from; pressed too early, and this long nothing else may follow. Then, this long, the next press is a counter. */

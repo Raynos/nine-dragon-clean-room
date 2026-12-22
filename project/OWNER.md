@@ -4,18 +4,21 @@ go
 
 ## What works
 
-The build has begun. Helpers can now save their work side by side without losing any of it.
-Nothing new can be played yet.
+The sword works in a plain test yard: three light cuts, a heavy, and a cut that lifts a man.
+You can [fight in the yard](https://raynos.github.io/nine-dragon-clean-room/next/yard/) now.
+It is bare ground, not the city.
 
 ## Open this
 
-[The looks page](https://raynos.github.io/nine-dragon-clean-room/next/looks/), where
-everything to judge will appear.
+[The looks page](https://raynos.github.io/nine-dragon-clean-room/next/looks/). "Three swords,
+the same buttons" shows three games side by side: which blow has the most weight, and whose
+feet are best?
 
 ## What is next
 
-The sword, beside Showcase's. Then climbing and falling. The finished city is still being
-drawn and tested.
+Smoother changes from one move to the next, then how he takes a blow, then Zhen's one-handed
+duel. Climbing and falling are being built beside it. The finished city is still being drawn
+and tested.
 
 ## What went wrong
 
@@ -24,7 +27,7 @@ strengthened before you see it.
 
 ## Questions for you
 
-None. Nothing is waiting for you.
+None that stop the work.
 
 ## Notes from you
 

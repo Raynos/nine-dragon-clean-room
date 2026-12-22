@@ -29,6 +29,20 @@ export interface FightControls {
 
 const DT = M.tick;
 const rad = (deg: number) => (deg / 360) * TAU;
+/** after the hit he still goes on for this long (s), from this share of the pace he came in with down to none */
+const GLIDE = 0.1, KEEPS = 0.3;
+/**
+ * The step in: `far` metres, fast off the mark, braking into the blow and through it, so that the weight arrives with the
+ * blade instead of stopping dead under it. `t` seconds into it, of the `over` until the blow lands. The ticks of it add
+ * up to `far`.
+ */
+export function stepPace(far: number, t: number, over: number): number {
+  const n = Math.max(1, Math.round(over / DT)), g = Math.round(GLIDE / DT), at = Math.round(t / DT);
+  const share = (i: number) => (i < 0 ? 0 : i < n ? 1 - (1 - KEEPS) * (i / n) ** 2 : i < n + g ? KEEPS * (1 - (i - n + 1) / (g + 1)) : 0);
+  let sum = 0;
+  for (let i = 0; i < n + g; i++) sum += share(i);
+  return (far * share(at)) / (sum * DT);
+}
 
 export class Fighter {
   private readonly arts = new Techniques();
@@ -99,6 +113,14 @@ export class Fighter {
     hero.moreHooks = (eye) => this.foeHooks(eye);
   }
 
+  private meal = { health: 0, breath: 0, hits: 0 };
+  /** what a good meal gives, in parts of a whole (src/life/meal.ts): more health, breath sooner back, harder blows. He keeps his share of health */
+  get fed(): Readonly<{ health: number; breath: number; hits: number }> { return this.meal; }
+  set fed(to: Readonly<{ health: number; breath: number; hits: number }>) {
+    const was = this.meal.health;
+    this.meal = { ...to };
+    if (to.health !== was) this.grow(this.level, this.tier);
+  }
   get weapon(): Melee | Ranged { return WEAPONS[this.drawn === 'melee' ? this.melee : this.ranged]; }
   has(w: WeaponId): boolean { return this.level >= weaponLevel(w, this.stackKit); }
   keepWeapons(): WeaponSave { return { melee: this.melee, ranged: this.ranged, drawn: this.drawn, ammo: { ...this.magazines } }; }
@@ -132,6 +154,7 @@ export class Fighter {
     if (t && (t.st !== 'air' || t.gone || Math.hypot(t.pos.x - h.pos.x, t.pos.z - h.pos.z) > FLIGHT.chaseRange || !this.fight.clear(this.eye, t.chest))) this.airTarget = null;
     if (!this.act) this.queued = null;
     if (!this.alive) return STILL;
+    if (this.fed.breath && h.st !== 'dodge' && h.st !== 'glide') h.stamina = Math.min(M.staminaMax, h.stamina + M.staminaRegen * this.fed.breath * DT);
 
     if (!this.paired) this.swap(c);
     for (const id of TECHNIQUES) if (c.consume(id, RULES.buffer)) this.useSkill(id);
@@ -184,7 +207,7 @@ export class Fighter {
   // ---------------------------------------------------------------- after the Mover
   after(look: Look): void {
     const h = this.hero;
-    if (this.act) h.facing = this.act.yaw;
+    if (this.act) h.facing += angDiff(h.facing, this.act.yaw) * RULES.turnIn; // (his body comes round in four or five ticks; the cut itself goes where it was aimed)
     else if (this.drawn === 'ranged' && this.fp > 0.5 && h.st === 'move') h.facing = look.yaw + Math.PI;
     const id = h.hook?.id;
     this.hookFoe = id?.startsWith('foe-') ? this.fight.foes.find((f) => `foe-${f.id}` === id) ?? null : null;
@@ -320,9 +343,14 @@ export class Fighter {
     return this.chain++ % w.lights.length;
   }
 
-  /** the foe a swing turns to: near, and near the way the stick points */
+  /** the foe the last swing went to, and when */
+  private at: { foe: Foe; t: number } | null = null;
+  /**
+   * The foe a swing turns to: near, and near the way the stick points. With no stick, near the way the camera looks, and
+   * whoever he is fighting already before anybody else; somebody behind his back only at arm's length.
+   */
   private target(reach: number, stick: number | null): Foe | null {
-    const p = this.hero.pos, yaw = stick ?? this.hero.facing;
+    const p = this.hero.pos, yaw = stick ?? this.fight.look.yaw + Math.PI, keep = this.at && this.fight.time - this.at.t < RULES.keepFoe ? this.at.foe : null;
     let best: Foe | null = null, bs = Infinity;
     for (const f of this.fight.foes) {
       if (!f.open) continue;
@@ -330,8 +358,9 @@ export class Fighter {
       if (d > reach || Math.abs(f.pos.y - p.y) > 1.8) continue;
       if (d > 1.2 && this.fight.hidden(f)) continue;
       const off = Math.abs(angDiff(yaw, Math.atan2(dx, dz)));
-      if (stick !== null && off > rad(RULES.turnTo) && d > 1) continue; // no stick: whoever is there, behind too
-      const s = d + off * 1.4 - (f.broken ? 2 : 0) + (f.st === 'down' || f.st === 'fallen' ? 1 : 0);
+      if (stick !== null && off > rad(RULES.turnTo) && d > 1) continue;
+      if (stick === null && f !== keep && d > RULES.behind && off > rad(100) && Math.abs(angDiff(this.hero.facing, Math.atan2(dx, dz))) > rad(100)) continue;
+      const s = d + off * 1.4 - (stick === null && f === keep ? RULES.keepPull : 0) - (f.broken ? 2 : 0) + (f.st === 'down' || f.st === 'fallen' ? 1 : 0);
       if (s < bs) { bs = s; best = f; }
     }
     return best;
@@ -341,6 +370,7 @@ export class Fighter {
     this.queued = null;
     const h = this.hero, p = h.pos;
     const f = chosen ?? this.target(Math.max(move.reach + move.lunge, move.reach * 0.55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : 0.6), stick);
+    if (f) this.at = { foe: f, t: this.fight.time };
     const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
     if (f && move.lunge > 0) {
@@ -425,7 +455,7 @@ export class Fighter {
     // the step in: done as the blade goes live; a cut that goes through keeps on until it is over
     const pair = this.paired;
     const reversing = move === SKILLS.reversal.move;
-    const step = move.through && !reversing ? live : pair ? RULES.pairStep : move.wind, pace = a.lunge / (step + a.late);
+    const step = move.through && !reversing ? live : pair ? RULES.pairStep : move.wind;
     if (pair) {
       // Close the actual remaining gap each tick, including the fractional last step and
       // any motion of the floor. Movement still goes through the Courier's capsule.
@@ -434,8 +464,11 @@ export class Fighter {
       if (d > 0.01) a.yaw = Math.atan2(q.x - p.x, q.z - p.z);
       this.hero.drive(Math.sin(a.yaw) * speed, Math.cos(a.yaw) * speed);
     }
-    else if (a.lunge && a.t < step) this.hero.drive(Math.sin(a.yaw) * pace, Math.cos(a.yaw) * pace);
-    else if (a.lunge && a.t < step + DT) this.hero.drive(0, 0);
+    else if (a.lunge) {
+      const pace = move.through ? (a.t < step ? a.lunge / (step + a.late) : 0) : stepPace(a.lunge, a.t + a.late, step + a.late);
+      if (pace > 0) this.hero.drive(Math.sin(a.yaw) * pace, Math.cos(a.yaw) * pace);
+      else if (a.t < step + GLIDE + DT) this.hero.drive(0, 0);
+    }
     if (!this.hero.grounded && a.t < live && !(move === SPIKE && a.hit.size)) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
     if (reversing && a.t < move.wind && a.t + DT >= move.wind) a.yaw += Math.PI;
     a.t += DT;
@@ -516,7 +549,7 @@ export class Fighter {
     const fight = this.fight, front = Math.abs(angDiff(f.facing, Math.atan2(-b.dx, -b.dz)));
     const behind = front > rad(120) && f.st !== 'down' && f.st !== 'fallen' && !b.drop, { worn } = this, crit = fight.rng.chance(RULES.critChance + worn.luck) || !!b.sure;
     const ranged = isRanged(b.weapon);
-    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (ranged ? worn.bow : worn.blade), base: b.base, mul: b.mul, behind, crit, roll: fight.rng.next() });
+    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (ranged ? worn.bow : worn.blade), base: b.base, mul: b.mul * (1 + this.fed.hits), behind, crit, roll: fight.rng.next() });
     const r = f.hit({ amount, poise: b.poise, knock: b.knock, heavy: b.heavy, dx: b.dx, dz: b.dz, drop: b.drop, bolt: ranged && b.weapon !== 'firework' });
     const stop = !b.stop ? 0 : r.blocked ? RULES.stopBlock : Math.min(RULES.stopMax, b.stop + (r.killed ? RULES.stopKill : 0));
     const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, heavy: b.heavy, dx: b.dx, dz: b.dz, at: b.at, stop };
@@ -781,7 +814,7 @@ export class Fighter {
   hasPerk(id: RewardId): boolean { return this.bonuses.perks?.includes(id) ?? false; }
   grow(level: number, tier: number, extra = this.extra): void {
     const up = level > this.level, share = this.hp / this.maxHp;
-    this.level = level; this.tier = tier; this.extra = extra; this.maxHp = heroHp(level) + extra;
+    this.level = level; this.tier = tier; this.extra = extra; this.maxHp = (this.fed.health ? Math.round(heroHp(level) * (1 + this.fed.health)) : heroHp(level)) + extra;
     this.hp = this.alive ? this.maxHp * (up ? 1 : share) : 0;
   }
   revive(share = 1): void {

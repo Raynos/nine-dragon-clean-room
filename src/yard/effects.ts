@@ -1,0 +1,109 @@
+// What a blow leaves in the air for an instant: the blur of the steel, sparks where metal meets metal, a throw of blood
+// where it meets a man, and dust under a hard step. Nothing glows: the blur is the colour of the blade, and the sparks are
+// gone in three pictures.
+import * as THREE from 'three/webgpu';
+import { attribute, float, smoothstep, uv } from 'three/tsl';
+import type { Vec } from '../core/hook';
+
+const KEPT = 12, SMOOTH = 4, SEGS = (KEPT - 1) * SMOOTH, LASTS = 0.085;
+/** The blur behind the blade: where its outer half has been in the last few hundredths of a second. */
+export class SteelBlur {
+  readonly mesh: THREE.Mesh;
+  private readonly s: { a: THREE.Vector3; b: THREE.Vector3; age: number }[] = [];
+  private readonly pos = new THREE.BufferAttribute(new Float32Array((SEGS + 1) * 6), 3).setUsage(THREE.DynamicDrawUsage);
+  private readonly at = new THREE.BufferAttribute(new Float32Array((SEGS + 1) * 4), 2).setUsage(THREE.DynamicDrawUsage);
+  constructor() {
+    const g = new THREE.BufferGeometry(), idx: number[] = [];
+    for (let i = 0; i < SEGS; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+    g.setAttribute('position', this.pos); g.setAttribute('uv', this.at); g.setIndex(idx);
+    const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0xaeb6bd });
+    // u: how long ago, 0 now to 1 gone; v: 0 at the middle of the blade to 1 at its point
+    const old = float(1).sub(uv().x).clamp(0, 1);
+    m.opacityNode = old.mul(old).mul(smoothstep(0, 0.75, uv().y)).mul(0.3);
+    this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 6;
+  }
+  /** once a picture: the blade from its middle to its point, or null while it is not cutting */
+  draw(dt: number, a: THREE.Vector3 | null, b: THREE.Vector3 | null): void {
+    const { s } = this;
+    for (const x of s) x.age += dt;
+    while (s.length && s[s.length - 1].age > LASTS) s.pop();
+    if (a && b && dt > 0) { s.unshift({ a: a.clone(), b: b.clone(), age: 0 }); if (s.length > KEPT) s.pop(); }
+    const p = this.pos.array as Float32Array, t = this.at.array as Float32Array, n = s.length;
+    this.mesh.visible = n > 1;
+    if (n < 2) return;
+    const c = (i: number) => s[Math.max(0, Math.min(n - 1, i))];
+    for (let i = 0; i <= SEGS; i++) {
+      const w = Math.min(n - 1, (i / SEGS) * (n - 1)), j = Math.min(n - 2, Math.floor(w)), u = w - j;
+      for (const [k, e] of [[0, 'a'], [1, 'b']] as const) for (const [q, x] of [[0, 'x'], [1, 'y'], [2, 'z']] as const) {
+        const p0 = c(j - 1)[e][x], p1 = c(j)[e][x], p2 = c(j + 1)[e][x], p3 = c(j + 2)[e][x];
+        p[i * 6 + k * 3 + q] = 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u);
+      }
+      const old = Math.min(1, (c(j).age + (c(j + 1).age - c(j).age) * u) / LASTS);
+      t[i * 4] = t[i * 4 + 2] = old; t[i * 4 + 1] = 0; t[i * 4 + 3] = 1;
+    }
+    this.pos.needsUpdate = this.at.needsUpdate = true;
+  }
+}
+
+type Kind = 'spark' | 'blood' | 'dust';
+interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean }
+const HUES: Record<Kind, THREE.Color[]> = {
+  spark: [new THREE.Color(1.5, 1.25, 0.85), new THREE.Color(1.4, 0.95, 0.45)],
+  blood: [new THREE.Color(0x5c0508), new THREE.Color(0x3d0306), new THREE.Color(0x74090c)],
+  dust: [new THREE.Color(0x8d8175)],
+};
+const MAX = 260;
+/** Sparks, blood and dust: one mesh, drawn out along the way each bit flies. Blood that comes down stays a while as a stain. */
+export class Bits {
+  readonly mesh: THREE.InstancedMesh;
+  private readonly all: Bit[] = [];
+  private readonly tint = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedBufferAttribute;
+  private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly sc = new THREE.Vector3(); private readonly dir = new THREE.Vector3();
+  private seed = 1;
+  constructor() {
+    const g = new THREE.SphereGeometry(0.5, 7, 5), mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
+    g.setAttribute('aTint', this.tint);
+    const c = attribute('aTint', 'vec4') as unknown as { xyz: never; w: never };
+    mat.colorNode = c.xyz; mat.opacityNode = c.w;
+    this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.mesh.frustumCulled = false; this.mesh.count = 0;
+  }
+  private dice(a: number, b: number): number { this.seed = (this.seed * 16807) % 2147483647; return a + (b - a) * (this.seed / 2147483647); }
+  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number): void {
+    if (this.all.length >= MAX) this.all.shift();
+    this.all.push({ kind, p: new THREE.Vector3(at.x, at.y, at.z), v: new THREE.Vector3(vx, vy, vz), t: 0, span, size, floor, down: false });
+  }
+  /** metal on metal at `at`, thrown mostly along (dx, dz): two or three bright pictures */
+  sparks(at: Vec, dx: number, dz: number, n: number, floor: number): void {
+    for (let i = 0; i < n; i++) { const s = this.dice(3, 9); this.add('spark', at, dx * s + this.dice(-3.5, 3.5), this.dice(-0.5, 4.5), dz * s + this.dice(-3.5, 3.5), this.dice(0.05, 0.11), this.dice(0.008, 0.016), floor); }
+  }
+  /** a cut on a man: thrown the way the blade was going, a fan of drops and never a cloud */
+  blood(at: Vec, dx: number, dz: number, n: number, floor: number): void {
+    for (let i = 0; i < n; i++) { const s = this.dice(1.2, 5.2), r = this.dice(-0.9, 0.9); this.add('blood', at, dx * s - dz * r, this.dice(0.3, 2.9), dz * s + dx * r, 5, this.dice(0.012, 0.03), floor); }
+  }
+  /** under a hard step */
+  dust(at: Vec, n: number): void {
+    for (let i = 0; i < n; i++) { const a = this.dice(0, 6.28), s = this.dice(0.3, 1.1); this.add('dust', { x: at.x, y: at.y + 0.03, z: at.z }, Math.cos(a) * s, this.dice(0.1, 0.4), Math.sin(a) * s, this.dice(0.35, 0.7), this.dice(0.1, 0.22), at.y); }
+  }
+  update(dt: number): void {
+    const { all, m, q, sc, dir } = this, up = dir.set(0, 0, 1).clone();
+    for (let i = all.length - 1; i >= 0; i--) {
+      const b = all[i];
+      b.t += dt;
+      if (b.t > b.span) { all.splice(i, 1); continue; }
+      if (b.down) continue;
+      if (b.kind !== 'dust') b.v.y -= 13 * dt; else b.v.multiplyScalar(Math.exp(-3 * dt));
+      b.p.addScaledVector(b.v, dt);
+      if (b.kind === 'blood' && b.p.y <= b.floor + 0.008) { b.down = true; b.p.y = b.floor + 0.008; }
+    }
+    this.mesh.count = all.length;
+    all.forEach((b, i) => {
+      const u = b.t / b.span, speed = b.v.length();
+      q.setFromUnitVectors(up, speed > 0.01 && !b.down && b.kind !== 'dust' ? dir.copy(b.v).multiplyScalar(1 / speed) : up);
+      if (b.down) sc.set(b.size * 3.2, 0.004, b.size * 3.2); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
+      m.compose(b.p, q, sc); this.mesh.setMatrixAt(i, m);
+      const hues = HUES[b.kind], c = hues[i % hues.length], a = b.kind === 'dust' ? 0.13 * (1 - u) : b.kind === 'spark' ? 1 : b.down ? Math.min(0.85, (1 - u) * 3) : 0.95;
+      this.tint.setXYZW(i, c.r, c.g, c.b, a);
+    });
+    this.mesh.instanceMatrix.needsUpdate = this.tint.needsUpdate = true;
+  }
+}
