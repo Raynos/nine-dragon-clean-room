@@ -60,6 +60,7 @@ describe('the shapes broken one way at a time', () => {
     'a ring whose walls stop in the air': ['reach', 'past the last foot', edit('main tower', (p) => { p.buildings[0].voids!.push({ bays: [0, 0, 36, 5], from: 0, to: 4, why: 'one foot too few' }); })],
     'an inner street past the edge of its ring': ['air', 'over nothing', edit('main tower', (p) => { p.streets[2].line = p.streets[2].line.map(([x, z]) => [2 + (x - 2) * .8, 4 + (z - 4) * .8]); })],
     'an inner street with a house in it': ['street', 'runs into', edit('main tower', (p) => { p.buildings[3].voids = []; })],
+    'a street on the ground through a house': ['street', 'runs into', edit('Red Door', (p) => { p.streets[0].line = [[173, 10, data(-58)], [173, 70, data(-58)]]; })],
     'a hall without its piers': ['reach', 'no two supports', edit('station hall', (p) => { delete p.halls![0].piers; })],
     'a hall too near the ground above': ['hall', 'of rock over it', edit('station hall', (p) => { p.halls![0].high = 59; p.ground = (x, z) => data(x > -64 && x < -42 && z > -169 && z < -51 ? -186 : -170); })],
     'a hall with needles for piers': ['post', 'over 40', edit('station hall', (p) => { p.halls![0].piers!.wide = 1; })],
@@ -77,7 +78,7 @@ describe('the shapes broken one way at a time', () => {
 
 describe('one height, and what others read', () => {
   it('data is 0 to 500, screens show -250 to 250, and it is one sum', () => { expect([0, 250, 500].map(shown)).toEqual([-250, 0, 250]); for (const v of [-250, -186, 0, 87.8, 250]) expect(shown(data(v))).toBeCloseTo(v, 9); });
-  it('no other file of the plan does that sum itself', () => { for (const f of readdirSync('src/plan')) if (f !== 'height.ts') expect(readFileSync(`src/plan/${f}`, 'utf8').replace(/\/\*.*?\*\/|\/\/.*/g, '').match(/\b250\b/), f).toBe(null); });
+  it('no other file of the plan does that sum itself', () => { for (const f of readdirSync('src/plan', { recursive: true }).map(String)) if (f.endsWith('.ts') && f !== 'height.ts') expect(readFileSync(`src/plan/${f}`, 'utf8').replace(/\/\*.*?\*\/|\/\/.*/g, '').match(/\b250\b/), f).toBe(null); });
   it('nothing in the game or its pages builds a refused plan', () => {
     const files = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? files(p) : /\.tsx?$/.test(f) ? [p] : []; });
     for (const f of [...files('src'), ...files('pages')]) if (!f.startsWith('src/plan/') && !f.startsWith('src/fall/')) { const s = readFileSync(f, 'utf8'); if (/from '[^']*plan\/compile'/.test(s)) expect(s, f).not.toMatch(/\bkeep\b/); }
