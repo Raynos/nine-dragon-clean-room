@@ -61,7 +61,8 @@ export function house(s: Shape, bays: number, floors: number, seed: number, kind
       const [text, colour, edge] = neons[sign % neons.length];
       if (kind === 'shop') {
         sign++;
-        if (r() < .62) s.at([-h + .1, GROUND + .5 + r() * 1.3, 1.05], 90, () => { neonSign(s, text, { size: .78 + r() * .35, colour, edge, upright: true, both: true, power: calm }); });
+        // (a rich street has great signs of its own: few and large, as in 02b)
+        if (o.rich) { /* bare wall */ } else if (r() < .62) s.at([-h + .1, GROUND + .5 + r() * 1.3, 1.05], 90, () => { neonSign(s, text, { size: .78 + r() * .35, colour, edge, upright: true, both: true, power: calm }); });
         else s.at([0, GROUND + .22, .2], 0, () => { neonSign(s, text, { size: .8, colour, edge, power: calm }); });
       } else if (kind === 'open') s.at([-.7, 2.62, .12], 0, () => signBoard(s, ['tea', 'barber', 'herbalist'][b % 3], { wide: [.6, 1.1, 1.5][b % 3], tall: .52, glow: 1 }));
       else if (r() < .7) s.at([0, 2.95, .14], 0, () => signBoard(s, ['hardware', 'rice', 'cakes', 'oil'][b % 3], { wide: 1.5, tall: .72 }));

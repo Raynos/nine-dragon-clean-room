@@ -1,10 +1,12 @@
 """Bends neon tubes: turns the characters of the city's signs into the middle lines of their strokes (row L24b).
 
   uv run --with 'fonttools[woff]==4.69.1' --with brotli==1.2.1 --with pillow --with numpy tools/look/neon.py
+  add --with scikit-image for the outlines of the great signs
 
 Reads LXGW WenKai TC (SIL Open Font License, in node_modules), draws each character large, thins it to a line one pixel
 wide, follows the line, and writes src/look/parts/neon.json: for each character its strokes as points in a unit square,
-y up. The words come from src/look/parts/words.json, so the Chinese is typed once and never painted.
+y up. The great signs, one character each, are bent round the edge of the bold letter instead, as in the approved pictures:
+outline.json, closed rings in the same square. The words come from src/look/parts/words.json, so the Chinese is typed once and never painted.
 """
 import json
 import re
@@ -18,6 +20,8 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / 'node_modules/@fontsource/lxgw-wenkai-tc'
 SIZE = 220
+GREAT = '麵茶藥酒押冰'  # all of them are in words.json too
+DENSE = '麵藥'  # so many strokes that the bold letter's openings would close
 
 
 class Flat(BasePen):
@@ -36,16 +40,16 @@ class Flat(BasePen):
             self.rings[-1].append(tuple((1 - t) ** 3 * p[i] + 3 * (1 - t) ** 2 * t * a[i] + 3 * (1 - t) * t * t * b[i] + t ** 3 * c[i] for i in (0, 1)))
 
 
-def faces():
-    css = (FONT / '400.css').read_text()
+def faces(weight=400):
+    css = (FONT / f'{weight}.css').read_text()
     for block in re.findall(r'@font-face \{.*?\}', css, re.S):
         name, codes = re.search(r'files/([^)]+\.woff2)', block)[1], re.search(r'unicode-range: ([^;]+)', block)
         spans = [tuple(int(v, 16) for v in (r[2:].split('-') * 2)[:2]) for r in codes[1].split(',')] if codes else []
         yield FONT / 'files' / name.split('files/')[-1], spans
 
 
-def picture(char):
-    for file, spans in faces():
+def picture(char, weight=400, SIZE=SIZE):
+    for file, spans in faces(weight):
         if not any(a <= ord(char) <= b for a, b in spans):
             continue
         font = TTFont(file)
@@ -63,6 +67,23 @@ def picture(char):
             grid += np.asarray(one).astype(int) * (1 if area > 0 else -1)
         return grid != 0
     raise SystemExit(f'{char} is not in the font')
+
+
+def outline(char):
+    """The edge of the bold letter, a little fatter than printed so that two tubes fit side by side, as smooth closed rings."""
+    from PIL import ImageFilter
+    from skimage.measure import find_contours
+    big = 660
+    a = Image.fromarray((picture(char, 400 if char in DENSE else 700, big) * 255).astype(np.uint8))
+    a = a.filter(ImageFilter.GaussianBlur(3)) if char in DENSE else a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(5))
+    rings = [r for r in find_contours(np.pad(np.asarray(a).astype(float), 1), 127) if len(r) > (36 if char in DENSE else 60)]
+    out, slack = [], 1.2 if char in DENSE else 1.6
+    for r in rings:
+        # (a ring is cut in two halves, or the first and last point, which are one, hide all the rest)
+        m = len(r) // 2
+        run = simple([tuple(p) for p in r[:m + 1]], slack)[:-1] + simple([tuple(p) for p in r[m:]], slack)
+        out.append([[round((x - 1) / big, 4), round(1 - (y - 1) / big, 4)] for y, x in run])
+    return out
 
 
 def thin(a):
@@ -148,5 +169,8 @@ if __name__ == '__main__':
         runs = join(follow(thin(picture(char))))
         out[char] = [[[round(x / SIZE, 3), round(1 - y / SIZE, 3)] for y, x in simple(r, 1.1)] for r in runs if len(r) > 7]
         print(char, len(out[char]), 'strokes', sum(len(r) for r in out[char]), 'points')
-    body = ',\n'.join(f'  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(",", ":"))}' for k, v in out.items())
-    (ROOT / 'src/look/parts/neon.json').write_text('{\n' + body + '\n}\n')
+    keep = lambda name, what: (ROOT / 'src/look/parts' / name).write_text('{\n' + ',\n'.join(f'  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(",", ":"))}' for k, v in what.items()) + '\n}\n')
+    keep('neon.json', out)
+    great = {char: outline(char) for char in GREAT}
+    keep('outline.json', great)
+    print('outlines', {k: (len(v), sum(len(r) for r in v)) for k, v in great.items()})

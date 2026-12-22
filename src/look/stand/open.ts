@@ -10,7 +10,8 @@ import { paneMaterial, paneMesh, roomPictures } from '../parts/panes';
 import { billMaterial, billMesh, boardAtlas, boardMaterial, boardMesh } from '../parts/boards';
 import { darkPicture } from '../dark';
 import { SPOTS, WALL, lane, tower, wall, type Spot } from './street';
-import { GORGE_SPOT, GORGE_STEAM, gorge } from './gorge';
+import { CityAir, solidsOf } from '../light/air';
+import { GORGE_BOXES, GORGE_SPOT, GORGE_STEAM, gorge } from './gorge';
 import { steamMesh } from '../parts/steam';
 import { Lamps, mist, rain, sky, streetMirror, surroundings } from './light';
 
@@ -34,11 +35,14 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   const set = SCANS.find((s) => s.id === ask.get('set')) ?? SCANS[0], ground = set.kind === 'paving', rack = place === 'wall';
   if (place === 'gorge') gorge(shape, street); else if (place === 'tower') tower(shape); else if (rack) wall(shape, set, ask.get('side') !== 'today'); else lane(shape, street);
   const [scans, dirt, rooms, atlas] = await Promise.all([Scans.load(renderer, SCANS.map((s) => s.id), phone), dirtPictures(), roomPictures(), boardAtlas(shape.boards)]);
-  const now = weather(), mirror = has('mirror') && (place === 'lane' || place === 'gorge') ? streetMirror(scene, 0) : null, fog = mist();
-  const lamps = new Lamps(renderer, scene, shape.lamps, has('lamps') ? 128 : 1);
-  const light = sky(scene, has('shadows'));
+  // the city's own light on the deep street (?without=air: the plain one of this test ground, which the lane still has)
+  const air = place === 'gorge' && has('air') ? new CityAir(renderer, scene, { solids: solidsOf(GORGE_BOXES), lamps: shape.lamps, clock: Number(ask.get('clock') ?? 16.8), weather: has('rain') ? 'rain' : 'dry', phone, without: new Set([...without].map((w) => ({ shadows: 'sun', lamps: 'near' })[w] ?? w)) }) : null;
+  const now = weather(), mirror = air ? air.mirror : has('mirror') && (place === 'lane' || place === 'gorge') ? streetMirror(scene, 0) : null, fog = air ? null : mist();
+  if (air) { Object.assign(now, air.weather()); scene.background = null; }
+  const lamps = air ? null : new Lamps(renderer, scene, shape.lamps, has('lamps') ? 128 : 1);
+  const light = air ? null : sky(scene, has('shadows'));
   if (rack && ask.get('side') === 'today') scene.add((await import('./today')).todaysWall(set, WALL.wide, WALL.tall, ground, shape.lamps));
-  if (!has('shadows')) for (const l of light.spots) l.visible = false;
+  if (light && !has('shadows')) for (const l of light.spots) l.visible = false;
   // ?shared draws the same things out of shared buffers, as the game will
   const { SharedMeshes } = ask.has('shared') ? await import('../../draw/shared') : { SharedMeshes: null };
   const add = (g: THREE.BufferGeometry, m: THREE.Material, shade = true): void => {
@@ -49,22 +53,23 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
   add(paneMesh(shape.panes), paneMaterial(rooms, dirt.noise, now), false);
   if (shape.boards.length) add(boardMesh(shape.boards, atlas), boardMaterial(atlas, dirt.noise, now), false);
   if (shape.bills.length) add(billMesh(shape.bills), await billMaterial(dirt.noise, now), false);
-  const wet = has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
-  const steam = has('steam') && place === 'gorge' ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise) : null; if (steam) scene.add(steam.mesh);
+  const wet = !air && has('rain') && !rack ? rain() : null; if (wet) scene.add(wet.mesh);
+  const steam = has('steam') && place === 'gorge' ? steamMesh(GORGE_STEAM, shape.lamps, dirt.noise, air ? (p) => { const a = air.light.grids.air(p); return air.light.sky.mul(a.sky.mul(.55).add(a.zenith.mul(.25))); } : undefined) : null; if (steam) scene.add(steam.mesh);
   if (ask.has('crowd')) { const body = new THREE.CapsuleGeometry(.24, 1.2, 24, 80), crowd = new THREE.InstancedMesh(body, new THREE.MeshStandardNodeMaterial({ color: 0x1b1c20, roughness: .7 }), 48), m = new THREE.Matrix4(); for (let i = 0; i < 48; i++) crowd.setMatrixAt(i, m.makeTranslation(Math.sin(i * 7.3) * 2.6, .85, -4 - i * 1.3)); crowd.castShadow = true; scene.add(crowd); }
-  const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? fog.apply : undefined });
+  const dark = darkPicture(renderer, scene, camera, { phone, shade: has('shade'), glow: has('glow'), grade: has('grade'), steady: has('steady'), haze: has('haze') ? air ? air.haze?.apply : fog!.apply : undefined });
+  air?.dress(dark);
   for (const clear of [wet, steam]) if (clear) dark.clear(clear.mesh.material as THREE.Material);
 
   const fixed = ask.get('size')?.split('x').map(Number);
   const size = (): void => { const [w, h] = fixed ?? [innerWidth, innerHeight]; renderer.setPixelRatio(Number(ask.get('ratio') ?? Math.min(devicePixelRatio, 1.5))); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
-  const aim = (s: Spot): void => { camera.fov = s.fov ?? 60; camera.position.set(...s.eye as [number, number, number]); camera.rotation.set(s.pitch * Math.PI / 180, s.yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); scene.environment = surroundings(renderer, shape.lamps, camera.position); scene.environmentIntensity = .55; };
-  if (place === 'gorge') { fog.open(); light.fill.intensity = .42; light.slit.intensity = .12; scene.background = new THREE.Color(1.1, 1.45, 1.85); }
+  const aim = (s: Spot): void => { camera.fov = s.fov ?? 60; camera.position.set(...s.eye as [number, number, number]); camera.rotation.set(s.pitch * Math.PI / 180, s.yaw * Math.PI / 180, 0, 'YXZ'); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (!air) { scene.environment = surroundings(renderer, shape.lamps, camera.position); scene.environmentIntensity = .55; } };
+  if (place === 'gorge' && fog && light) { fog.open(); light.fill.intensity = .42; light.slit.intensity = .12; scene.background = new THREE.Color(1.1, 1.45, 1.85); }
   aim(place === 'gorge' ? GORGE_SPOT : rack ? WALL.spot(Number(ask.get('from') ?? 1), ground) : SPOTS[ask.get('spot') ?? (place === 'tower' ? 'tower' : 'lane')]);
   let reading: (() => void) | null = null;
   let moving = true, last = performance.now(), frames = 0, busy: number[] | null = null;
   const ticks: Stand['ticks'] = []; let seconds = 0;
-  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (moving) for (const m of [wet, steam]) if (m) m.time.value += dt; lamps.follow(camera.position); fog.follow(camera, shape.lamps); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
+  const draw = (): void => { const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t; seconds += dt; for (const f of ticks) f(dt, seconds); if (moving) for (const m of [wet, steam]) if (m) m.time.value += dt; lamps?.follow(camera.position); fog?.follow(camera, shape.lamps); air?.follow(camera, dt); dark.render(); frames++; busy?.push(performance.now() - t); if (reading) reading(); };
   renderer.setAnimationLoop(draw);
   const settle = async (n: number): Promise<void> => { const to = frames + n; while (frames < to) await new Promise((r) => setTimeout(r, 15)); };
   /** the chip's own clock over `n` frames: the middle reading, drawing and light grid together */
@@ -75,6 +80,15 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
     all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)];
     return { ms: at(.5), low: at(.1), high: at(.9) };
   };
+  /** One picture at a time: draw it, and wait until the chip says that it is done. The chip works on several passes at once, so
+   *  the times of its passes, added up, count the same moment more than once. This does not. The processor's share is in it. */
+  const alone = async (n: number): Promise<{ ms: number; low: number; high: number }> => {
+    const queue = (renderer.backend as unknown as { device?: GPUDevice }).device?.queue; if (!queue) throw new Error('only WebGPU can say when a picture is done');
+    await settle(40); renderer.setAnimationLoop(null); await queue.onSubmittedWorkDone();
+    const all: number[] = []; for (let i = 0; i < n; i++) { const t = performance.now(); draw(); await queue.onSubmittedWorkDone(); all.push(performance.now() - t); }
+    renderer.setAnimationLoop(draw); all.sort((a, b) => a - b); const at = (q: number): number => all[Math.floor((all.length - 1) * q)];
+    return { ms: at(.5), low: at(.1), high: at(.9) };
+  };
   /** what one whole frame asks of the machine: every draw and triangle of every pass, and the processor's time for it */
   const frame = async (n: number): Promise<{ draws: number; triangles: number; processor: number; worst: number }> => {
     const { info } = renderer; info.autoReset = false; await settle(1); info.reset(); const from = frames; await settle(10); const k = frames - from, draws = info.render.drawCalls / k, triangles = info.render.triangles / k; info.autoReset = true;
@@ -82,13 +96,15 @@ export async function openStand(canvas: HTMLCanvasElement, ask = new URLSearchPa
     return { draws, triangles, processor: all[Math.floor(all.length / 2)], worst: all[Math.floor(all.length * .95)] };
   };
   const all: Record<string, Spot> = { ...SPOTS, gorge: GORGE_SPOT };
-  Object.assign(window, { THREE, __stand: { renderer, scene, camera, dark, now, lamps, light, shape, scans, fog, settle, time, frame, info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles + street.triangles, lamps: shape.lamps.length, panes: shape.panes.length, scans: scans.bytes }) },
+  Object.assign(window, { THREE, __stand: { renderer, scene, camera, dark, now, air, lamps, light, shape, scans, fog, settle, time, alone, frame, info: () => ({ draws: renderer.info.render.drawCalls, triangles: shape.triangles + street.triangles, lamps: shape.lamps.length, panes: shape.panes.length, scans: scans.bytes }) },
     __camera: { spots: Object.keys(all), hold: async (s: Spot) => { aim(s); await settle(90); }, go: async (name: string) => { aim(all[name]); await settle(90); }, freeze: (still: boolean) => { moving = !still; } } });
   // nothing here moves, so its shadows are drawn once. Else they are drawn anew for the eye and again for the mirror
-  const shadows = (on: boolean): void => { for (const l of [light.slit, ...light.spots]) { l.shadow.autoUpdate = on; l.shadow.needsUpdate = true; } };
+  const shadows = (on: boolean): void => { if (light) for (const l of [light.slit, ...light.spots]) { l.shadow.autoUpdate = on; l.shadow.needsUpdate = true; } };
   shadows(ask.has('crowd'));
   const stand: Stand = { renderer, scene, camera, ticks, clear: (m) => dark.clear(m), moving: shadows, aim, settle };
   await first?.(stand);
+  // (the light of far walls is worked out over some frames)
+  if (air) { for (let i = 0; !air.ready; i++) { if (i > 600) throw new Error('the light grids were never written'); await settle(5); } await settle(60); }
   await settle(30); document.body.dataset.ready = 'yes';
   return stand;
 }

@@ -6,7 +6,7 @@
 //   curve    the brightest channel is mapped and the others follow, so that neon keeps its colour until it burns white
 //   colour   shadows lean to blue-green and lights to amber; greys keep most of their grey
 //   lens     a tight glow on what shines, and darker corners
-//   grain    fine, and weaker in the darks, where it would sparkle
+//   grain    fine, and weaker in the darks, where it would sparkle, and in the brights, where a pale sky would crawl
 //
 // Order: scene, corner shade, haze, steady edges, glow, then all of the above at the end. Bible 10.1, 10.2, 10.5, 10.6.
 import * as THREE from 'three/webgpu';
@@ -147,7 +147,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     seen = darkGrade(seen.mul(tone.exposure).mul(open), tone as never);
     const speck = fract(sin(dot(screenCoordinate.xy.add(fract(tone.time).mul(61)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(.5);
     const l = dot(seen, LUMA);
-    const grained = (c: N): N => c.add(speck.mul(l.mul(.05).add(.012)).mul(tone.grain));
+    const grained = (c: N): N => c.add(speck.mul(l.mul(.05).add(.012)).mul(float(1).sub(smoothstep(.3, .75, l).mul(.85))).mul(tone.grain));
     seen = steady ? grained(seen) : seen;
     if (!steady) seen = grained((fxaa(rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never) as N) as N).rgb);
   }

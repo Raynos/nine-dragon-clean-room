@@ -114,6 +114,82 @@
      "worst": "Uniform glowing signboards and indistinct pedestrians lack the target\u2019s close-up detail."
     }
    ]
+  },
+  "narrower, crooked walls, sky light": {
+   "middle": 12,
+   "judges": [
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Flat glowing lettering lacks glass tubes, and stiff, indistinct pedestrians betray the game rendering."
+    },
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Flat glowing sign panels and dark, stiff pedestrians betray the game rendering."
+    },
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Flat glowing sign lettering lacks the distinctive glass tubing and luminous contours."
+    }
+   ]
+  },
+  "and outlined signs": {
+   "middle": 12,
+   "judges": [
+    {
+     "marks": [
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Thin neon outlines, stiff low-detail pedestrians and overly smooth pavement betray the game rendering."
+    },
+    {
+     "marks": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Stiff, sparsely detailed pedestrians and repetitive dark bridges expose the game rendering."
+    },
+    {
+     "marks": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "gave_the_rejected_city": 2,
+     "worst": "Stiff, underdetailed pedestrians and overly dark buildings betray the game rendering."
+    }
+   ]
   }
  }
 }

@@ -4,6 +4,7 @@ import { DOOR, arch, balcony, coveredBridge, door, hangSign, neonSign, pier, rai
 import { GORGE_BOXES, GORGE_SPOT, gorge } from '../../src/look/stand/gorge';
 import { lane } from '../../src/look/stand/street';
 import { litBy } from '../../src/look/parts/steam';
+import outline from '../../src/look/parts/outline.json';
 import words from '../../src/look/parts/words.json';
 import { SIGNS } from '../../src/look/signs';
 
@@ -48,12 +49,21 @@ describe('walls', () => {
 
 describe('neon', () => {
   it('only wears words of the sign list', () => { const known = new Set(SIGNS.map((w) => w.text)); for (const w of words.words) expect(known.has(w.text), w.text).toBe(true); });
+  it('traces great letters as closed rings, openings and all, from the same list', () => {
+    const known = new Set(words.words.flatMap((w) => [...w.text]));
+    for (const [char, rings] of Object.entries(outline)) { expect(known.has(char), char).toBe(true); for (const ring of rings) { const [a, b] = [ring[0], ring[ring.length - 1]]; expect(Math.hypot(a[0] - b[0], a[1] - b[1]), char).toBeLessThan(.01); } }
+    // (押 has its four windows, and the bold 麵 once lost its small ones)
+    expect(outline['押'].length).toBeGreaterThanOrEqual(5); expect(outline['麵'].length).toBeGreaterThanOrEqual(8);
+  });
   it('refuses a character nobody has bent', () => expect(() => neonSign(new Shape(), '龘', { size: 1, colour: [1, 0, 0] })).toThrow('has not been bent'));
 });
 
 describe('the test street', () => {
   // a mirror leaves out everything that wears the mirroring material: with walls in it, the street mirrored sky through them
   it('keeps the wet ground apart from all that it mirrors', () => { for (const place of [lane, gorge]) { const wet = new Shape(); place(new Shape(), wet); const box = wet.build().boundingBox!; expect(wet.triangles).toBeGreaterThan(0); expect(box.min.y).toBe(0); expect(box.max.y).toBe(0); } });
+  it('has crooked walls: neighbours stand out by different amounts, and the list of solids knows of it', () => {
+    const juts = GORGE_BOXES.filter(([low]) => low[1] > 3 && low[1] < 40).map(([low, high]) => high[0] <= 0 ? high[0] : -low[0]); expect(new Set(juts.map((x) => x.toFixed(1))).size).toBeGreaterThan(20);
+  });
   it('leaves its camera and the way up the street free of boxes', () => { const [x, y] = GORGE_SPOT.eye; for (let z = GORGE_SPOT.eye[2]; z > -60; z -= .5) for (const [low, high] of GORGE_BOXES) expect(low[0] < x && x < high[0] && low[1] < y && y < high[1] && low[2] < z && z < high[2]).toBe(false); });
 });
 
