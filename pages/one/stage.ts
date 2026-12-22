@@ -56,18 +56,18 @@ export class Screen {
     if (bills.length) flat(billMesh(bills), await billMaterial(dirt.noise, now));
     await breath(); if (look.wet?.triangles) { const x = new THREE.Mesh(look.wet.build(), scanMaterial(scans, dirt, now, mirror ? { mirror } : {})); x.receiveShadow = true; light.wet(x.material as THREE.Material); x.frustumCulled = false; scene.add(x); }
     for (const t of p.things ?? []) scene.add(t);
-    let seconds = 0;
+    let seconds = 0, drawn = 0;
     return {
       scene, light, get ready() { return light.ready; },
       draw(dt) {
         seconds += dt; for (const b of blown) b.wind(light.air.storm); for (const { v, name } of movers) { v.at(seconds, m); pieces.move(name, m); }
-        light.frame(dt, drift.gone); light.render(); screen.pictures++;
+        light.frame(dt, drift.gone); light.render(); screen.pictures++; drawn++;
       },
       // three.js makes them a slice at a time if it is asked beforehand, and all in one picture if not (Zhen's first in C2: 1.4 s). It works for the
       // target that is set when it is called, and between two slices it sets that one again: the page's pictures would then go into the pass and not on
       // to the screen, and all is black. So after every slice the page's own target is put back
       makes(o) { return (screen.making = screen.making.then(async () => {
-        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; getMRT(): unknown }; if (!slice || !light.ready) return;
+        const r = screen.renderer as unknown as THREE.WebGPURenderer & { _finishPreCompile?(): void }, slice = r._finishPreCompile, pass = light.dark.scenePass as unknown as { renderTarget: THREE.RenderTarget; getMRT(): unknown }; /* (what it needs is that this place has been drawn once: then the pass has its target. Not that the light is `ready`: its grids are written again and again, and for the first seconds of every place nothing was made beforehand at all) */ if (!slice || !drawn) return;
         const target = r.getRenderTarget(), mrt = r.getMRT(), was = new Map<THREE.Object3D, [boolean, boolean]>(), back = (): void => { r.setRenderTarget(target); r.setMRT(mrt as never); };
         o.traverse((x) => { was.set(x, [x.visible, x.frustumCulled]); x.visible = true; x.frustumCulled = false; const g = (x as THREE.Mesh).geometry; if (g && !g.boundingSphere) g.computeBoundingSphere(); });
         r._finishPreCompile = function () { slice.call(this); back(); };

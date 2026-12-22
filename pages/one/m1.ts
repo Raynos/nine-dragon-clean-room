@@ -44,6 +44,8 @@ const PACE = 2.5, REAL = 380, COMES: Partial<Record<string, number>> = { c2: 0, 
 
 /** Makes the men of the roof and the people of the films, once the first film is over; `made`: when they are done. Then the market, and never two at once */
 let crowd: (() => Promise<void>) | null = null, made: Promise<void> = Promise.resolve();
+/** nobody is fighting: after a reload in the middle of the roof the market is made in the next talk, and not between the blows */
+let isCalm = (): void => undefined; const calm = new Promise<void>((r) => { isCalm = r; });
 
 export const mission: Mission = {
   id: 'm1', beats: M1, starts: BEATS, places: { car: { build: car, mark: 'seat' }, market: { build: async (drift) => { await made; return market(drift); }, mark: 'lies' } },
@@ -59,9 +61,12 @@ export const mission: Mission = {
   },
   before(beat, fresh, drift) {
     // (each body is a jolt: in the talk nobody sees it, in the film before it everybody does)
-    if (beat !== 'c1' && crowd) { const all = crowd; crowd = null; made = new Promise((r) => setTimeout(r, beat === 'bucket' ? 300 : 1500)).then(all); }
+    // (whoever comes in at a later beat, as after a reload, has no talk to hide them in: then it is done behind the loading picture)
+    let first: Promise<void> | undefined; if (beat !== 'c1' && crowd) { const all = crowd; crowd = null; if (beat === 'bucket') made = new Promise((r) => setTimeout(r, 300)).then(all); else { first = all(); made = first.then(() => calm); } }
+    if (!['c1', 'hatch', 'three', 'five', 'gap', 'over', 'ten'].includes(beat)) isCalm();
     if (fresh) drift.to = drift.speed = ['gap', 'five'].includes(beat) ? drift.to : PACE;
     const come = COMES[beat]; if (come === undefined) drift.end = undefined; else if (beat === 'c2' || drift.end === undefined || fresh) { drift.gone = Math.ceil(drift.gone / 60) * 60 + 48; drift.end = drift.gone + REAL - come; }
+    return first;
   },
   plain: [...(films ? [] : ['c1', 'c2', 'c3']), ...(HERE ? [] : ['wreck', 'dark', 'fong'])],
 };
