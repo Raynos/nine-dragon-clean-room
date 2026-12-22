@@ -3,7 +3,7 @@
 //
 // `dark` ends when the bulb is on; `fong` is her talk. What happens hangs on the lines she has said, and all of it stands when the
 // talk is skipped. Places are the market's marks: `stair` (its foot, facing into the market), `pillar`, `lamp`.
-import type { Beat, Extra, Game, Lens } from '../../pages/one/types';
+import type { Beat, Extra, Game, Lens, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
 import { KNEE } from '../hero/anim/animator';
@@ -25,8 +25,8 @@ const LIT = 1.2;
 const flat = (a: Vec, b: Vec) => { const x = b.x - a.x, z = b.z - a.z, d = Math.hypot(x, z) || 1; return { x: x / d, z: z / d, d }; };
 
 const markets = new WeakMap<Game, Promise<Market>>();
-/** The market's people, once for the place: whoever asks first brings them (the page as it opens it; the wreck, for the forty) */
-export function marketOf(game: Game): Promise<Market> { let m = markets.get(game); if (!m) markets.set(game, (m = marketCrowd(game).then((all) => { game.extras.add(all); return all; }))); return m; }
+/** The market's people, and after them Mrs Fong, who waits under the floor: she takes a moment to make, and between the wreck and the dark there is none. Once for the place: whoever asks first brings them (the page as it opens it; the wreck, for the forty) */
+export function marketOf(game: Game): Promise<Market> { let m = markets.get(game); if (!m) markets.set(game, (m = marketCrowd(game).then((all) => { game.extras.add(all); setTimeout(() => { void End.of(game, false); }); return all; }))); return m; }
 
 /** what happens to him and the market, whatever is on the screen. Pure time: `tick` is told how far she is */
 export class Turns {
@@ -48,11 +48,11 @@ export class Turns {
 
 class End implements Extra {
   readonly turns = new Turns(); readonly fong: Standing; /** she has her own head on */ readonly faced: Promise<void>; private readonly hose: { at: Vec; facing: number }; private shut = false; private rang = false;
-  private readonly from: Vec; private readonly turned: number; private readonly way: { x: number; z: number };
+  private there = false; private readonly from: Vec; private readonly turned: number; private readonly way: { x: number; z: number };
   private constructor(private readonly game: Game, private readonly market: Market) {
     const { scene, marks } = game, lamp = marks.lamp.at, him = marks.pillar.at, foot = marks.stair, to = flat(lamp, him);
     this.fong = new Standing(scene, FONG, { ...lamp, facing: Math.atan2(to.x, to.z) });
-    this.faced = headed(this.fong.body, 'mrs-fong'); this.fong.looks = () => game.hero.pos; this.fong.speaks = () => says('m1/wreck', game.line) === 'fong'; this.fong.hide(true);
+    this.faced = headed(this.fong.body, 'mrs-fong').then(() => { this.there = true; }); this.fong.looks = () => game.hero.pos; this.fong.speaks = () => says('m1/wreck', game.line) === 'fong'; this.fong.hide(true);
     // (the hose lies behind her, on the side of the stair, clear of all four pictures)
     const s = flat(lamp, foot.at); this.hose = { at: { x: lamp.x - to.x * 2.6 + s.x * 0.9, y: lamp.y, z: lamp.z - to.z * 2.6 + s.z * 0.9 }, facing: Math.atan2(to.x, to.z) };
     game.show('grille', 'up');
@@ -60,6 +60,8 @@ class End implements Extra {
     this.from = { ...him }; const hers = flat(him, lamp), k = s.x * hers.x + s.z * hers.z, w = { x: hers.x + (s.x - hers.x * k) * 0.25, z: hers.z + (s.z - hers.z * k) * 0.25 }, l = Math.hypot(w.x, w.z) || 1;
     this.way = { x: w.x / l, z: w.z / l }; this.turned = Math.atan2(hers.x, hers.z); game.extras.add(this);
   }
+  /** the one that is ready. Null: it is not */
+  static now(game: Game): End | null { const e = ends.get(game); return e?.there ? e : null; }
   static async of(game: Game, fresh: boolean): Promise<End> {
     const market = await marketOf(game); limps(game.him); let e = ends.get(game); if (!e) ends.set(game, (e = new End(game, market)));
     // (begun here, he has not seen them come down)
@@ -86,6 +88,9 @@ class End implements Extra {
   private cut(to: string): void { if (to !== this.seen && this.seen !== null && this.turns.lit > LIT) this.anew = 3; this.seen = to; }
   stop(): void { this.fong.stop(); this.market.four(null); this.game.extras.delete(this); ends.delete(this.game); }
 
+  /** the talk is over: his own lens goes on from the side of the last picture, and not from wherever it hung in the fight */
+  hands(): void { const { cam } = this.game, { look } = this.lens(null); cam.yaw = look.yaw; cam.pitch = -0.12; cam.cut(); }
+
   /** his body: he stands with the sword down, takes one step, and is on one knee */
   body(): HeroState {
     const { hero } = this.game, { turns, way } = this, k = turns.knee, going = turns.steps >= 0 && k === null, pace = END.far / END.step;
@@ -99,6 +104,8 @@ class End implements Extra {
     const s = flat(mid, stair), k = s.x * to.x + s.z * to.z, l = Math.hypot(s.x - to.x * k, s.z - to.z * k) || 1, side = { x: (s.x - to.x * k) / l, z: (s.z - to.z * k) / l }, by = (o: Vec, on: number, off: number, y: number): Vec => ({ x: o.x + to.x * on + side.x * off, y: p.y + y, z: o.z + to.z * on + side.z * off });
     if (turns.out < END.bulb) return shot(by(p, -2.3, 1.1, 1.35), by(p, 0, 0, 1.3), 40, a);
     const tao = says('m1/wreck', line) === 'tao'; this.cut(turns.steps >= 0 ? 'both' : line === 'eleven' ? 'stair' : tao ? 'tao' : 'fong');
+    // (upright on a phone the two would stand outside the picture: from farther off, out in the aisle)
+    if (turns.steps >= 0 && a < 1) return shot(by(mid, 0.4, 5.2, 1.6), by(mid, 0.1, 0, 1), 36, a);
     if (turns.steps >= 0) return shot(by(mid, 0.7, 2.7, 1.5), by(mid, 0.12, 0, 0.88), 48, a);
     if (line === 'eleven') { const x = Math.sin(facing), z = Math.cos(facing); return shot({ x: stair.x + x * 5.4 + z * 0.5, y: stair.y + 1.65, z: stair.z + z * 5.4 - x * 0.5 }, { x: stair.x - x * 1.75, y: stair.y + 1.5, z: stair.z - z * 1.75 }, 42, a); }
     if (tao) return shot(by(p, -1.7, 0.55, 1.5), by(p, 0, 0, 1.42), 36, a);
@@ -107,18 +114,20 @@ class End implements Extra {
 }
 const ends = new WeakMap<Game, End>();
 
+/** Begins in this very picture if she is ready: while a beat is awaited nobody holds the lens, and the picture jumps */
+const withEnd = (play: (end: End, game: Game) => Playing): Beat => ({ game, fresh }) => { const e = fresh ? null : End.now(game); return e ? play(e, game) : End.of(game, fresh).then((x) => play(x, game)); };
 /** The boots stop, and the light goes. Done when the bulb has shown her */
-export const dark: Beat = async ({ game, fresh }) => {
-  const end = await End.of(game, fresh); let t = 0, left = false;
+export const dark: Beat = withEnd((end, game) => {
+  let t = 0, left = false;
   return {
     hands: 'none',
     tick(dt) { t += dt; game.fight.fighter.parrying = 0.1; if (t >= END.stands || left) end.lightsOut(); end.turns.tick(dt, null); end.world(); return left || end.turns.seen ? 'done' : 'on'; },
     skip() { left = true; }, lens: () => end.lens(null), stop() {},
   };
-};
+});
 /** Her talk, the lamps, the grille, his step and his knee */
-export const fong: Beat = async ({ game, fresh }) => {
-  const end = await End.of(game, fresh); end.lightsOut(); let talk: ReturnType<Game['talk']> | null = null, over = false;
+export const fong: Beat = withEnd((end, game) => {
+  end.lightsOut(); let talk: ReturnType<Game['talk']> | null = null, over = false;
   return {
     hands: 'none',
     tick(dt) {
@@ -126,6 +135,6 @@ export const fong: Beat = async ({ game, fresh }) => {
       if (!over && !talk && end.turns.seen) talk = game.talk('wreck'); if (talk && !over && talk.tick(dt) !== 'on') over = true;
       end.goes(dt, over ? null : game.line, over); return over && end.turns.over ? 'done' : 'on';
     },
-    skip() { if (talk) talk.skip?.(); else over = true; }, draw(dt, between) { if (!over) talk?.draw?.(dt, between); }, lens: () => end.lens(game.line), body: () => end.body(), stop() { talk?.stop(); },
+    skip() { if (talk) talk.skip?.(); else over = true; }, draw(dt, between) { if (!over) talk?.draw?.(dt, between); }, lens: () => end.lens(game.line), body: () => end.body(), stop() { talk?.stop(); if (over) end.hands(); },
   };
-};
+});

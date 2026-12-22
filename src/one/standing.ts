@@ -45,11 +45,13 @@ export class Standing implements Extra {
     const off = angDiff(this.facing, want); this.facing += Math.sign(off) * Math.min(Math.abs(off), TURN * dt);
   }
   draw(dt: number): void {
+    // (half a second under the floor is enough; after that it would only cost)
+    if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
     const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0;
     this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
-  hide(on: boolean): void { this.body.group.traverse((o) => { o.frustumCulled = !on; }); this.under = on ? 40 : 0; }
-  private under = 0;
+  hide(on: boolean): void { this.body.group.traverse((o) => { o.frustumCulled = !on; }); this.under = on ? 40 : 0; this.warm = 0; this.body.group.visible = true; }
+  private under = 0; private warm = 0;
   stop(): void { this.scene.remove(this.body.group); }
 }
