@@ -22,6 +22,8 @@ they fit into the build Mac's memory: `tools/ship/room.py`. `timing.mjs`, `test.
 - **Passing:** when the first in line has not fitted for 3 minutes, others that fit may go in, until
   it has stood first for 15. Nobody passes the whole city.
 - **Beside the whole city** no test goes in, except by the small door: 1.5 GB at most, two at a time.
+  The door is open too while the whole city waits for a larger run to end, but not for the last
+  stretch.
 - **Ask for what you need.** Whoever holds more than twice that is told so. Above three times, or
   above 20 GB, the run is stopped, with the reason in its own output. Under 4 GB nobody is stopped,
   and whoever asked for more than 20 GB may hold it.

@@ -87,6 +87,15 @@ it('has a small door beside the whole city: two at a time, only small ones, only
   expect(isIn()).not.toContain('big'); void big;
 }, 90_000);
 
+it('opens the small door while the whole city waits for a larger run to end, and shuts it for the last stretch', async () => {
+  const other = { ROOM_FREE: '9' }, a = start('large', 'strength', 6, other); expect(await until(() => isIn().length === 1)).toBe(true);
+  const city = start('city', 'whole', 8, other); expect(await waits('city')).toBe(true);
+  const small = start('small', 'types', 1, other, true); expect(await until(() => isIn().includes('small'))).toBe(true);
+  start('not small', 'types', 1, other); await wait(6); expect(isIn()).toEqual(['large', 'small']);
+  a.kill('SIGKILL'); await wait(1); small.kill('SIGKILL');
+  expect(await until(() => isIn().includes('city'))).toBe(true); city.kill('SIGKILL');
+}, 60_000);
+
 it('counts half of what lies in the swap file, but not while the whole city runs', async () => {
   const tight = { ROOM_OTHERS: '15', ROOM_SWAP: '8' };               // 1 GB free of 20, and 4 more
   start('beside', 'strength', 4, { ...tight, ROOM_CITY: '1' });

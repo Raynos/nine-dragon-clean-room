@@ -22,7 +22,7 @@ for (the larger), leaves the GB it asks for. Of what lies in the swap file half
 counts as free, except above 8 GB of it and while the whole city runs. While memory is being moved there, and half a minute after,
 nobody new gets in. Under 15 GB of free disk nothing new gets in that writes much (pages and films, a join of the city unless put first by hand), and the
 others pass it; under 12 nobody does: memory that does not fit goes there.
-The small door: while the whole city runs, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
+The small door: while the whole city runs, or waits for others than small runs to end, a run that says --small and asks for 1.5 GB at most (strength or tests, never a
 page, a film or a full type check) may go past the line, two at a time, if the Mac physically has 8 GB free and nothing has
 been moved to the swap file for five seconds. mini-run.sh ends such a run above 2 GB.
 While a run is in, it is watched: when it holds more than twice what it asked for, it is told so in its own output. Above
@@ -359,7 +359,8 @@ def wait_in(pid, gb, kind, what, small=False, with_starter=False):
                     with open(count, 'w') as f: f.write(str(free))
                     if not one.get('stuck'): one['stuck'] = time.time(); write(at, one)
                     why = f'you are first; {gb:g} GB do not fit yet, {max(free, 0):.0f} free ({parts})'
-            if why and one['small'] and left >= least and city_runs():
+            opens = city_runs() or (bool(ahead) and of(lead) == 'whole' and any(not o.get('door') for o in running))
+            if why and one['small'] and left >= least and opens:
                 free, out = physical(); looks = [l for l in looks if l[1] == out] + [(time.time(), out)]
                 inside_now = sum(1 for o in running if o.get('door')); before = sum(1 for o in line if o.get('small') and o['came'] < one['came'])
                 if inside_now + before >= 2: why += '; the small door is taken by two'
