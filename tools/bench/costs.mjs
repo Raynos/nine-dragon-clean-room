@@ -20,7 +20,7 @@ import { shared, wait, withPage } from './chrome.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..'), me = import.meta.filename;
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
-const PARTS = ['people', 'mirror', 'haze', 'shadows', 'lamps', 'rain', 'shade', 'glow', 'steady'];
+const PARTS = ['people', 'mirror', 'haze', 'shadows', 'lamps', 'rain', 'shade', 'glow'];   // (the street does not start without 'steady')
 let child = null, folder = null;
 const run = (args) => new Promise((done) => { child = spawn(process.execPath, args, { cwd: ROOT, stdio: 'inherit', detached: true }).on('close', (code) => { child = null; done(code ?? 1); }); });
 const end = (group) => { for (const how of ['SIGTERM', 'SIGKILL']) { try { process.kill(group, how); } catch { return; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1500); } };
@@ -34,12 +34,12 @@ const read = (ask) => ask('(async () => { const s = window.__stand, a = await s.
 async function parts(at) {
   const names = arg('parts', PARTS.join(',')).split(',').filter((p) => p !== 'none'); if (!names.length) return;
   const all = new Map([['', []], ...names.map((p) => [p, []])]);
-  for (let r = 0; r < Number(arg('rounds')); r++) for (const p of ['', ...(r % 2 ? [...names].reverse() : names)]) {
+  for (let r = 0; r < Number(arg('rounds')); r++) for (const p of ['', ...(r % 2 ? [...names].reverse() : names)]) try {
     const got = await page(at, p && `&without=${p}`, ({ ask }) => read(ask)); all.get(p).push(got);
     console.log(`  ${(p ? `without ${p}` : 'whole street').padEnd(18)} ${got.ms.toFixed(1)} ms (${got.low.toFixed(1)} to ${got.high.toFixed(1)}), processor ${got.processor.toFixed(1)}, ${Math.round(got.draws)} draws, ${(got.triangles / 1e6).toFixed(2)} M triangles   [load ${loadavg()[0].toFixed(0)}]`);
-  }
+  } catch (e) { console.log(`  NOT MEASURED, ${p || 'whole street'}: ${e.message.split('\n')[0]}`); process.exitCode = 1; }
   const whole = all.get('').map((g) => g.ms); console.log(`Whole street ${mid(whole).toFixed(1)} ms, its readings ${spread(whole).toFixed(1)} apart. What each part takes of it, dearest first:`);
-  for (const [cost, p, apart] of names.map((p) => { const ms = all.get(p).map((g) => g.ms); return [mid(whole) - mid(ms), p, Math.max(spread(ms), spread(whole))]; }).sort((a, b) => b[0] - a[0])) console.log(`  ${p.padEnd(10)} ${cost.toFixed(1)} ms${Math.abs(cost) <= apart ? `   (readings lie ${apart.toFixed(1)} apart: not told from nothing)` : ''}`);
+  for (const [cost, p, apart] of names.filter((p) => all.get(p).length).map((p) => { const ms = all.get(p).map((g) => g.ms); return [mid(whole) - mid(ms), p, Math.max(spread(ms), spread(whole))]; }).sort((a, b) => b[0] - a[0])) console.log(`  ${p.padEnd(10)} ${cost.toFixed(1)} ms${Math.abs(cost) <= apart ? `   (readings lie ${apart.toFixed(1)} apart: not told from nothing)` : ''}`);
 }
 
 async function slower(at) {

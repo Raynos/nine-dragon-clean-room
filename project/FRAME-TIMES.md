@@ -91,18 +91,54 @@ frame unless it says otherwise.
   measured the same sum in a worker: 371 ms and 380 ms). A worker's time has to be doubled by hand.
   On these pages only the light's grids are worked out in one, while the street opens, and that is
   not timed here.
-- **The chip's share is not known.** The reading of one picture alone came out at 0.7 to 1.8 ms, less
-  than the processor needs for it, and the same with half the pixels. So it does not wait for the
-  chip, and what it says about haze and the other parts is worth nothing.
-- **So the margin may be thin.** With Chrome's limit of 60 lifted, on a busy Mac (load 41), a picture
-  took 18 to 24 ms, and 49 with four times the pixels. That reading does see the chip, but other
-  programs shared it. `quiet.mjs` now takes it for the whole street and without each part; it needs
-  a second window.
-- All that is sure: the chip needs less than 16.7 ms on this Mac.
-- **A laptop with a weaker graphics chip is not covered by any number of ours yet.** The best stand-in
-  is how many times the pixels still come out at 60 on this Mac (`tools/bench/room.mjs`): a chip with
-  a third of its power needs about three times the room.
 - The street does not start with `&without=steady`.
+
+**How much room there is.** Second window, 22 December 2026, 06:58 to 07:01, commit 16e26572, now 114
+draws and 2.32 million triangles. `node tools/bench/quiet.mjs --window --only look`. Three seconds a
+step; "holds" is 60 a second with no gap over 17 ms. Steps: 1, 1.2, 1.4, 1.6, 2, 2.5, 3, 4 times the
+pixels of 1920 x 1200.
+
+| Street                | Holds at | Next step up         | Load  |
+|-----------------------|---------:|----------------------|------:|
+| Deep, whole, first    |  2 times | 53.0 a second at 2.5 | 28-22 |
+| Deep, whole, last     |  2 times | 52.7 a second at 2.5 |    10 |
+| Without people        |  3 times | 45.4 a second at 4   |    11 |
+| Without the mirror    |2.5 times | 54.7 a second at 3   | 16-14 |
+| Without haze          |  2 times | 56.0 a second at 2.5 | 20-19 |
+| Without shadows       |  2 times | 55.7 a second at 2.5 | 12-11 |
+| Sunny, without people |  4 times | not tried            |   9-8 |
+
+- **One picture alone** (drawn, then waited for until the chip is done): 11.6 ms at 1920 x 1200, 18.5 at
+  twice the pixels. The processor's share in it is 1.9 (4.1 at half speed), and in play it works beside
+  the chip. So the chip needs about 9.7 ms at 1920 x 1200, and about 16.6 where 60 just holds: the two
+  ways of measuring agree.
+- Beside it: the other helpers' browsers, tests and Python were paused. An iPhone simulator drew all
+  along (about 0.65 cores of graphics work, 1.5 in all). One Python run used 1.9 cores at the start and
+  was gone at the end. The load was mostly dying away, and the first and last reading agree.
+- The chip's share before this window (0.7 to 1.8 ms) did not wait for the chip and is void.
+
+**On a laptop: not at 60 yet.** By these numbers the whole street holds 60 on a chip up to about 1.7 times
+slower than this Mac's (M5 Pro, 20 graphics cores). How much slower the usual ones are, by one and the
+same test, 3DMark Steel Nomad Light, all from Notebookcheck, read on 22 December 2026:
+
+| Graphics chip                 | Points      | Times slower | Page |
+|-------------------------------|------------:|-------------:|-----:|
+| Apple M5 Pro, 20 cores (ours) |      10,030 |            1 |    1 |
+| Apple M5, 10 cores            |       5,221 |          1.9 |    2 |
+| Apple M4, 10 cores            |       3,932 |          2.6 |    2 |
+| GeForce RTX 3050 4 GB         |       3,903 |          2.6 |    3 |
+| Intel Arc 140V                |       3,555 |          2.8 |    2 |
+| Radeon 890M                   | 3,198-3,510 |      2.9-3.1 |    3 |
+| Radeon 780M                   | 2,869-2,972 |      3.4-3.5 |    3 |
+| Snapdragon X1-85              |       2,190 |          4.6 |    3 |
+| Intel Iris Xe, 96 units       |       1,283 |          7.8 |    3 |
+
+- Pages: 1 "Apple M5 Pro 20-Core GPU, Benchmarks and Specs" (1244913), 2 "Analysis of the Apple M5 SoC"
+  (1144213), 3 "AMD Zen 5 Strix Point iGPU analysis" (868475), each at notebookcheck.net under that number.
+- It is another program than ours, so it gives the size of the gap and not our pictures a second. For the
+  M1 and M2 no figure of this test was found.
+- The earlier "five times slower" was a guess about an iPhone (`docs/v2/SPIKE-WEBGPU.md`).
+- **The target:** 60 on a chip 3.4 times slower needs about 4.9 ms of the chip here, against 9.7 today.
 
 ### The walk page (B8c, B8d)
 
