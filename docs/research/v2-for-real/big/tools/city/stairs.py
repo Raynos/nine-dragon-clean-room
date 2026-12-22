@@ -82,6 +82,15 @@ def sweep(rooms):
     C=np.array([(np.add(c,s)/2 if t==2 else c) for t,c,s,*_ in DR],float); out=np.zeros(len(C),bool)
     for f,u0,u1,d0,d1,y0,y1 in rooms: x,z=C[:,0]-f.x,C[:,2]-f.z; u,d=x*f.t[0]+z*f.t[1],x*f.n[0]+z*f.n[1]; out|=(u>u0)&(u<u1)&(d>d0)&(d<d1)&(C[:,1]>y0)&(C[:,1]<y1)
     DR[:]=[q for q,o in zip(DR,out) if not o]; return int(out.sum())
+def unpaint(st):
+    """take out what kit.stack() painted for a stack that is dropped and gets no new stair, and nothing else: others have built in its place since. Its boxes lie along its bays to a hair, its lamps have one of two strengths"""
+    n=0
+    for (x0,z0),(nx,nz),yw,y0,y1 in STK[st]['pt'].values():
+        a=math.radians(yw); tx,tz=math.cos(a),-math.sin(a)
+        def mine(c): x,z=c[0]-x0,c[2]-z0; return -.6<x*tx+z*tz<7.6 and -3.<x*nx+z*nz<19. and y0-.6<c[1]<y1+1.4
+        def old(q): return q[0] not in (2,4) and abs((q[3]-yw+45)%90-45)<1e-6 and mine(q[1])
+        k=len(DR)+len(LAMP); DR[:]=[q for q in DR if not old(q)]; LAMP[:]=[q for q in LAMP if not (min(abs(q[3]-2.25),abs(q[3]-2.4))<1e-6 and mine(q))]; n+=k-len(DR)-len(LAMP)
+    return n
 # ------------------------------------------------------------------ 1. the six wall stairs
 FIN=1.; STREET=5.; SLAB=.5; WELLW=5.4; TOE=2.                     # a fin's thickness, how far the street hangs out, a floor's thickness, clear width of a stairwell
 class Stack:
@@ -288,7 +297,8 @@ def build(K):
     for st in names:
         if ST[st].hung: b=st[:-1]+str(int(st[-1])-1); BELOW[st]=b; UP[b]=ST[b].f.loc(ST[st].f.x,ST[st].f.z)[1]-(.5 if st=='rise.Warm2' else 0)-max(0,5.75-min(latest(ST[st],j,*(((ST[st].W-FIN-WELLW,ST[st].W-FIN)) if right(st) else (FIN,FIN+WELLW)),6)[3] for j in range(len(ST[st].lv)-1)))
     drop(lambda i:any(i.startswith(st+'.') for st in (*names,*LATER)))
-    for st in LATER: STK.pop(st,None)
+    for st in LATER:
+        if st in STK: print(f'   painted steps of {st} taken out:',unpaint(st)); STK.pop(st)
     n=sweep([(S.f,-.9,S.W+.9,-3.,19.,S.lv[0]-1.,S.lv[-1]+1.4) for S in ST.values()])
     was=nm_=None
     for st in names:
