@@ -3,7 +3,7 @@ python cityparts.py FOLDER [name=part,part ...] [city=none|all|band,under,upper]
 Without names it saves the usual five and a few more. What is saved is what teststand.py hands over, with its rock marked "hill"."""
 import os, sys, json, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True
-USUAL = dict(stair='rise.Wgorge0', stairs='rise*', bridge='line.W1,line.E1,line.rakers', tower='gauge*,land.gauge*,high*,land.high*,arch*', west='well*,land.well*,road.rim*,west road,land.road W,land.road SW', hall='prow', rail='lantern,line,rail,cross*,low*,land.cross*,land.low*,lantern W*,lantern E*,land.lantern*', dam='dam*', ridge='zero*,ridge*', cable='cable*')      # the same parts as in city/parts.py
+USUAL = dict(stair='rise.Wgorge0', stairs='rise*', bridge='line.W1,line.E1,line.rakers', tower='gauge*,land.gauge*,high*,land.high*,arch*', west='well*,land.well*,road.rim*,west road,land.road W,land.road SW', hall='prow', drum='drum*,land.drum*,road SE,road E,land.road SE,land.road E', rail='lantern,line,rail,cross*,low*,land.cross*,land.low*,lantern W*,lantern E*,land.lantern*', dam='dam*', ridge='zero*,ridge*', cable='cable*')      # the same parts as in city/parts.py
 
 
 class Caught(Exception): pass

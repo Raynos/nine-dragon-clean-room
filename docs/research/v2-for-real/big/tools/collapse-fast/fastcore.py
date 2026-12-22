@@ -5,7 +5,9 @@
 
 It loads ../collapse/core.py as it stands and changes nothing in it. core.py hands its equations to a small library; here it gets another one, keep.c, that solves the same
 equations exactly but keeps its work, and redoes only what changed since the last time. So there is one set of rules, and what is mended in core.py is mended here.
-both.py compares the two. use() puts this one in place of core.py for a program that says "import core"."""
+both.py compares the two. To run any program that says "import core" with this one instead, change nothing in it:
+
+    python fastcore.py PROGRAM.py its own words...       e.g. python ../collapse-fast/fastcore.py teststand.py prow"""
 import ctypes as C, importlib.util, os, subprocess, sys, tempfile, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -121,6 +123,12 @@ class Run(core.Run):
     """core.py's own, but for the moment at which the load cases that were put off are worked out: before it looks at leaning, the first thing that needs them."""
     later = None
 
+    def go(self):
+        """A run that is cut short by the limit on rounds never reads as "stands": it is an error, and the lanes print those."""
+        r = super().go()
+        if self.stopped: self.c.err.append(f'NOT FINISHED: things still gave way after {self.max_rounds} rounds, so this is no verdict'); print('fastcore.py:', self.c.err[-1], file=sys.stderr)
+        return r
+
     def _push_over(self, *a):
         if self.later is not None and sys._getframe(1).f_code.co_name == 'solve':
             s, u, f = self.later; self.later = None; _lib.put_off = True
@@ -135,3 +143,9 @@ City = hilly(core); core.Run = Run
 def use():
     """From here on "import core" gives this one."""
     sys.modules['core'] = core; return core
+
+
+if __name__ == '__main__':
+    import runpy
+    if len(sys.argv) < 2: sys.exit(__doc__)
+    sys.modules['fastcore'] = sys.modules['__main__']; use(); sys.argv = sys.argv[1:]; sys.path[0] = os.path.dirname(os.path.abspath(sys.argv[0])); runpy.run_path(sys.argv[0], run_name='__main__')

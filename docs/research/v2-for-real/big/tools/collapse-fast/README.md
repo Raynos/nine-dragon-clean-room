@@ -1,8 +1,41 @@
-# stand
+# The whole city in minutes: `fastcore.py`
+
+The repaired tester in `../collapse`, with a quicker way to solve its sums. Every rule is
+still read from `../collapse/core.py`. A mend there is a mend here.
+
+```
+export PATH=$PWD/../collapse/venv/bin:$PATH THREADS=5
+python ../collapse-fast/fastcore.py parts.py run       # from city/: any program
+                                                       # that says "import core"
+python both.py --city FOLDER       # both testers on every test city, and yours
+python own.py                      # both against five sums worked out by hand
+```
+
+Compared on 22 December, block by block and round by round:
+
+| What                        | Same blocks fall | Also in the same round |
+|-----------------------------|------------------|------------------------|
+| 386 test cities             | 386              | 384                    |
+| 11 runs of `city/parts.py`  | 11               | 11                     |
+| a whole city, 94,411 blocks | yes              | yes, 263 rounds        |
+
+Loads differ by at most 3 millionths of breaking strength. The two cities whose rounds
+differ are ties: the repaired tester itself gives more than one order for them. That
+whole city took 333 s, and 1,459 s in the repaired tester (5 threads, taken while others
+worked). A small part gains little.
+
+A run stopped by its limit on rounds has "NOT FINISHED" among its input errors and is no
+verdict. `keep.c` is the solver. `both.py` ends with 1 if anything differs: run it after
+every change to `keep.c`, `fastcore.py` or `core.py`.
+
+What it can't do better than the repaired tester: whatever that one gets wrong, this one
+gets wrong too. Neither joins a cable thinner than about 7 cm: it is an input error.
+
+# The old one: `stand`
 
 **Not for verdicts.** This program still has every fault in `TESTER-FAULTS.md`. Of 376
-test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use that
-one, or `city/quick.py part real=1`. `both.py` shows every difference.
+test cities it calls 130 sounder than the repaired tester in `../collapse` does. Use
+`fastcore.py` above. `both.py` shows every difference.
 
 Tests which parts of a city stand and which fall. A city is a list of pieces
 (houses, slabs, stairs, columns, cables, ground) in JSON. The answer says what
