@@ -32,7 +32,7 @@ addEventListener('resize', size); size();
   scene.add(m);
 }
 
-const crowd = new Crowd(), view = new CrowdView(scene, camera, BODIES), danger: Ball[] = [];
+const crowd = new Crowd(), view = new CrowdView(scene, camera, { bodies: BODIES }), danger: Ball[] = [];
 // (some more than are asked for: there is always somebody behind the camera)
 crowd.add({ residents: people(empty ? 0 : BODIES + Math.round(FIGURES * 1.05)) } as unknown as TownPlan);
 if (SHAPES) view.fill(shapes(SHAPES));

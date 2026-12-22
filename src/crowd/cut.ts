@@ -49,6 +49,8 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
   wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); wear.skirt(W);
   if (o.outfit.hat) wear.hat(W);
+  if (o.outfit.hood) wear.hood(W);
+  if (o.outfit.bracers) wear.bracers(W);
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
   const s = hung(W), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
   const out: Cut = { pos: new Float32Array(all * 3), nrm: new Float32Array(all * 3), uv: new Float32Array(all * 2), uv1: new Float32Array(all * 2), col: new Float32Array(all * 4), mat: new Float32Array(all), bones: new Uint16Array(all * 4), weights: new Float32Array(all * 4), idx: new Uint32Array(g.idx.length + head.idx.length + s.idx.length), far: new Uint32Array(0), dye: new Float32Array(0) };

@@ -5,15 +5,19 @@ import * as THREE from 'three/webgpu';
 import { angDiff, hash2 } from '../core/rng';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
-import { dyeOf, type Dye } from '../town/clothes';
-import type { Live } from '../town/crowd';
+import { dyeOf, type Dye, type RGB } from '../town/clothes';
+import type { Live as Lives } from '../town/crowd';
 import { Figures, clipOf } from '../town/figures';
 import { LOOP, SEAT } from '../town/jobs';
 import { like, lookOf, type LookId } from '../town/looks';
 import { Body, Bones, skinOf } from './body';
-import { ROSTER, wanted } from './cut';
+import { ROSTER, wanted, type Wanted } from './cut';
 import { cast } from './making';
+import type { FloorShade } from './floor-shade';
+import type { Pose } from './poses';
 import { Shapes, type Shape } from './shapes';
+import { skyLight } from './sky';
+import type { Thing, Things } from './things';
 
 /** a body goes no farther off than this, it is cut finer nearer than this, and nobody is a figure beyond this (m) */
 export const REACH = 50, FINE = 10, FAR = 140;
@@ -24,6 +28,16 @@ const HALF = 9, THIRD = 17;
 /** how many are cut finer at most: the budget's six */
 const FINEST = 6;
 
+/** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
+export interface Live extends Lives { pose?: Pose | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
+export interface ViewOptions {
+  /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
+  roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
+  /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
+  shade?: FloorShade; things?: Things;
+  /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
+}
+const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
 interface One { a: Live; key: string; look: LookId; dye: Dye; seed: number; far: number; rank: number; inSight: boolean }
 interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
 
@@ -42,33 +56,38 @@ export class CrowdView {
   private readonly frustum = new THREE.Frustum(); private readonly m = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
   private frame = 0; private skin: THREE.Material | null = null;
 
-  /** `bodies`: how many of the roster */
-  constructor(scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly bodies = ROSTER.length, private readonly most = 90) {
-    this.bones = new Bones(64, Math.max(1, bodies));
+  private readonly bodies: number; private readonly most: number;
+  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly o: ViewOptions = {}) {
+    this.bodies = o.bodies ?? o.roster?.length ?? ROSTER.length; this.most = o.most ?? 90;
+    this.bones = new Bones(64, Math.max(1, this.bodies));
+    if (o.layer) camera.layers.enable(o.layer);
+    if (o.shade) this.group.add(o.shade.mesh);
+    if (o.things) { this.group.add(o.things.mesh); if (o.night) skyLight(o.things.mesh.material as THREE.Material); }
     scene.add(this.group);
   }
   /** cuts everybody. The figures come from the first of each look, so there is somebody to see before all bodies are there */
   async make(workers = 2): Promise<void> {
     // (with no bodies wanted, the first of each look is cut all the same: the figures are made from them)
-    const n = Math.max(this.bodies, 7);
-    await cast(Array.from({ length: n }, (_, i) => wanted(i)), (c, i) => {
-      const from = performance.now(), o = wanted(i);
+    const n = Math.max(this.bodies, 7), all = this.o.roster ?? Array.from({ length: n }, (_, i) => wanted(i)), night = !!this.o.night;
+    await cast(all.slice(0, n), (c, i) => {
+      const from = performance.now(), o = all[i];
       this.cut += c.ms;
-      if (c.figure) { const f = new Figures(c.figure, this.most, true); f.mesh.receiveShadow = true; this.figures.set(o.look, f); this.group.add(f.mesh); }
+      if (c.figure) { const f = new Figures(c.figure, this.most, !night); f.mesh.receiveShadow = true; if (night && !this.figures.size) skyLight(f.mesh.material as THREE.Material); this.figures.set(o.look, f); this.group.add(f.mesh); }
       if (i < this.bodies) {
         const face = new THREE.Texture(c.face as unknown as HTMLImageElement);
         face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!c.face;
-        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face)));
+        const b = new Body(o, c, this.bones, i, face, (this.skin ??= skinOf(this.bones, face, night)));
+        if (this.o.layer) b.group.traverse((x) => x.layers.set(this.o.layer!));
         this.pool.push(b); this.group.add(b.group);
       }
       this.slowest = Math.max(this.slowest, performance.now() - from);
     }, workers);
   }
-  fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); this.group.add(this.shapes.mesh); }
+  fill(list: readonly Shape[]): void { if (this.shapes) { this.group.remove(this.shapes.mesh); this.shapes.mesh.geometry.dispose(); } this.shapes = new Shapes(list); if (this.o.night) skyLight(this.shapes.mesh.material as THREE.Material); this.group.add(this.shapes.mesh); }
 
   private is(a: Live): { look: LookId; dye: Dye; seed: number } {
     let w = this.who.get(a.who.id);
-    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: dyeOf(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed }));
+    if (!w) this.who.set(a.who.id, (w = { look: lookOf(a.who.voice, a.who.kind), dye: a.wears ?? (this.o.dye ?? (dyeOf as (seed: number, kind: string) => Dye))(a.who.seed, a.who.kind ?? a.who.voice ?? 'shop'), seed: a.who.seed }));
     return w;
   }
   private inSight(x: number, y: number, z: number, r: number): boolean { this.ball.center.set(x, y + 0.9, z); this.ball.radius = r; return this.frustum.intersectsSphere(this.ball); }
@@ -90,12 +109,15 @@ export class CrowdView {
     all.sort((p, q) => p.rank - q.rank);
     const got = this.hand(all.filter((x) => x.far < REACH));
 
+    const { shade, things } = this.o;
     for (const f of this.figures.values()) f.begin();
+    shade?.begin(this.scene); things?.begin();
     let bodies = 0, fine = 0, figures = 0;
     for (const x of all) {
       const { a } = x, s = this.place(x, dt), b = got.get(x.key), kit = this.figures.get(x.look), pace = Math.hypot(a.vel.x, a.vel.z);
       const clip = clipOf({ pace, job: a.job, nod: a.act?.name === 'nod' }), tall = 0.97 + 0.06 * hash2(x.seed, 5), run = pace > 0.25;
       s.round += run ? (pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
+      if (shade && a.job !== 'sit') shade.add(x.key, s.x, s.y, s.z, (kit?.tall ?? 1.7) * tall, x.far);
       if (b) {
         const close = x.inSight && x.far < FINE && fine < FINEST;
         b.group.visible = x.inSight;
@@ -106,8 +128,10 @@ export class CrowdView {
       if (!x.inSight || !kit) continue;
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
       if (!b) figures++;
+      if (things) for (const t of a.holds ?? []) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, kit.tall, a.own ?? WORN);
     }
     for (const f of this.figures.values()) f.end();
+    shade?.end(); things?.end();
     for (const b of pool) if (!b.who) b.group.visible = false;
     if (bodies) this.bones.picture.needsUpdate = true;
     if (!(this.frame % 120)) for (const [k, s] of this.shown) if (this.frame - s.frame > 60) this.shown.delete(k);
@@ -116,20 +140,23 @@ export class CrowdView {
 
   /** Who gets which body: whoever has one keeps it, then the nearest first. Those left over go to people who are nearly right for them (town/looks.ts, like) */
   private hand(want: readonly One[]): Map<string, Body> {
-    const got = new Map<string, Body>(), free = new Set(this.pool);
+    const got = new Map<string, Body>(), free = new Set(this.pool), named = new Set(this.pool.map((b) => b.key));
+    // (a body that is somebody's own is nobody else's)
+    for (const b of this.pool) if (OWN.has(b.key)) free.delete(b);
     for (const x of want) { const b = this.pool.find((k) => k.who === x.key); if (b) { got.set(x.key, b); free.delete(b); } }
     const give = (x: One, b: Body): void => { free.delete(b); b.give(x.key, x.a.job, x.dye); got.set(x.key, b); };
+    for (const x of want) if (x.a.body && named.has(x.a.body)) { OWN.add(x.a.body); const b = this.pool.find((k) => k.key === x.a.body)!; if (b.who !== x.key) give(x, b); else got.set(x.key, b); free.delete(b); }
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => k.look === x.look);
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look && !OWN.has(h.key)) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => like(k.look, x.look));
       // (whoever is behind the camera can do without)
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && like(h.look, x.look) && (x.far < ANY || (x.inSight && !want[i].inSight))) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && like(h.look, x.look) && (x.far < ANY || (x.inSight && !want[i].inSight))) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const b of free) b.who = null;
@@ -156,6 +183,7 @@ export class CrowdView {
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;
+    b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
     b.update(Math.min(0.1, b.due), ground);
     b.due = 0;

@@ -3,7 +3,7 @@
 // positions. One draw a look, however many wear it; a figure costs its place, its moment in the walk and three colours.
 import * as THREE from 'three/webgpu';
 import { givesWay } from './clearing';
-import { attribute, cameraWorldMatrix, cos, float, int, ivec2, mix, normalize, sin, textureLoad, transformNormalToView, vec3, vec4 } from 'three/tsl';
+import { attribute, cameraPosition, cameraWorldMatrix, cos, float, int, ivec2, mix, normalize, sin, smoothstep, textureLoad, uniform, transformNormalToView, vec3, vec4 } from 'three/tsl';
 import type { Dye } from './clothes';
 import { rides, type Job } from './jobs';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
@@ -13,6 +13,8 @@ const MOST = 48, STRIDE = 18;
  * and is moved so far along the light (m): on the ground its shadow stays where it was */
 const INSET = 0.02, BEHIND = 0.14;
 let worn: THREE.Material | null = null;
+/** Somebody who has a body near by is drawn as a figure in a mirror: for a lens that lies under this height (m). Far below everything, there is no mirror */
+export const mirrored = uniform(-1e6);
 
 /** Everybody far off who looks like this. */
 export class Figures {
@@ -59,7 +61,7 @@ function material(first: THREE.DataTexture): THREE.Material {
   const r = (k: number): any => mix(cell(bone.y, k), cell(bone.x, k), bone.z), r0 = r(0), r1 = r(1), r2 = r(2), p = vec4(attribute('position', 'vec3'), 1), n: any = attribute('normal', 'vec3');
   const s = sin(at.w), c = cos(at.w), turn = (v: any): any => vec3(v.x.mul(c).add(v.z.mul(s)), v.y, v.z.mul(c).sub(v.x.mul(s)));
   const set = (q: any, size: any): any => turn(vec3(r0.dot(q), r1.dot(q), r2.dot(q)).mul(size)).add(at.xyz);
-  m.positionNode = set(p, how.y.mul(float(1).sub(how.z)));
+  m.positionNode = set(p, how.y.mul(float(1).sub(how.z.mul(smoothstep(-0.01, 0.01, (cameraPosition as any).y.sub(mirrored))))));
   // (the camera of the shadow's own picture looks along the light)
   m.castShadowPositionNode = set(vec4(p.xyz.sub(n.mul(INSET)), 1), how.y).sub((cameraWorldMatrix as any).mul(vec4(0, 0, 1, 0)).xyz.mul(how.z.mul(BEHIND)));
   m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();

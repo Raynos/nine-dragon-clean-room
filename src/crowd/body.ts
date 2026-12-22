@@ -11,9 +11,11 @@ import type { GroundProbe, HeroState } from '../hero/state';
 import { givesWay } from '../town/clearing';
 import { armRoom, mannerOf, type Dye } from '../town/clothes';
 import { Doll, LOOP, modeOf, work, type Job } from '../town/jobs';
+import { bend, type Pose } from './poses';
 import type { LookId } from '../town/looks';
 import { tailorLight, threads } from '../town/stitching';
 import type { Cast, Cut, Wanted } from './cut';
+import { skyLight } from './sky';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** s from one job to the next */
@@ -42,10 +44,10 @@ interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THR
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
 
-/** one material for all of them. `face`: any one of their faces */
-export function skinOf(bones: Bones, face: THREE.Texture): THREE.Material {
+/** one material for all of them. `face`: any one of their faces. `night`: cloth as dark as it is dyed, without the warm light a sunny street throws back */
+export function skinOf(bones: Bones, face: THREE.Texture, night = false): THREE.Material {
   const { material: m, uniforms: u } = heroMaterial({ face, hair: true });
-  tailorLight(m);
+  if (night) skyLight(m); else tailorLight(m);
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
   const one = (b: any, k: number): any => textureLoad(bones.picture, ivec2(int(b).mul(3).add(k), row));
@@ -80,14 +82,19 @@ export class Body {
   job: Job | null = null;
   fresh = true;
   readonly look: LookId;
+  /** the name it was cut under */
+  readonly key: string;
+  /** over the job, what their hands and head do */
+  pose: Pose | null = null;
   private readonly near: THREE.Mesh; private readonly far: THREE.Mesh;
-  private readonly rig: Rig; private readonly anim: Animator; private readonly doll: Doll; private readonly inverse: THREE.Quaternion[];
+  readonly doll: Doll;
+  private readonly rig: Rig; private readonly anim: Animator; private readonly inverse: THREE.Quaternion[];
   private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
-  private now: Job | null = null; private full = 0; private t = 0;
+  private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
 
   constructor(o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, material: THREE.Material) {
     const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
-    this.look = o.look; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
+    this.look = o.look; this.key = o.key; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
     this.anim.armOut = armRoom(o.outfit); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
     this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
@@ -127,7 +134,7 @@ export class Body {
     // (whoever is handed a body stands, walks or sits there already: nobody settles down as they come into sight)
     if (this.fresh) { for (let i = 0; i < 12; i++) anim.update(0.05, st, ground); this.fresh = false; }
     anim.update(dt, st, ground);
-    this.t += dt;
+    this.t += dt * this.haste;
     if (this.now !== this.job && (this.full = Math.max(0, this.full - dt / TURN)) === 0) this.now = this.job;
     else if (this.now === this.job) this.full = Math.min(1, this.full + dt / TURN);
     const { S } = anim;
@@ -139,6 +146,7 @@ export class Body {
       if (k < 1) doll.hips.copy(_v.copy(S.hipsPos).lerp(doll.hips, k));
     }
     doll.solve();
+    if (this.pose) { bend(doll, this.pose, this.t); doll.solve(); }
     for (let i = 0; i < doll.wq.length; i++) {
       _q.copy(doll.wq[i]).multiply(this.inverse[i]);
       _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
