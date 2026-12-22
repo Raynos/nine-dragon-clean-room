@@ -1,3 +1,4 @@
 {
-  "luk": { "rope": "west-market.loads", "water": "west-market.cans" }
+  "luk": { "rope": "west-market.loads", "water": "west-market.cans" },
+  "tsang": { "clean": "station-road.toll" }
 }

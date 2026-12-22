@@ -1,0 +1,13 @@
+{
+  "id": "tsang/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsang, Station Road",
+  "hears": "near",
+  "steps": [
+    { "id": "paid", "who": "tsang", "text": "Who paid you?", "tone": "out of breath" },
+    { "id": "nobody", "who": "tao", "text": "Nobody's ever paid me.", "tone": "flat" },
+    { "note": "He laughs, and it hurts him." },
+    { "id": "real", "who": "tsang", "text": "Forty-one, and one. That one's real.", "tone": "glad" }
+  ],
+  "skip": ""
+}

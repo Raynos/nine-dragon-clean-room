@@ -1,0 +1,10 @@
+{
+  "id": "tsang/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsang, Station Road",
+  "hears": "near",
+  "steps": [
+    { "id": "again", "who": "tsang", "text": "Again. And don't you dare lie down.", "tone": "rough, friendly" }
+  ],
+  "skip": ""
+}

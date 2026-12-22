@@ -1,0 +1,12 @@
+{
+  "id": "tsang/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Tsang, Station Road",
+  "hears": "near",
+  "steps": [
+    { "id": "rope", "who": "tsang", "text": "Hang it on the rope. Then hit me properly.", "tone": "level" },
+    { "id": "win", "who": "tao", "text": "And if I win?", "tone": "flat" },
+    { "id": "worth", "who": "tsang", "text": "Then I'll know what the other forty-one were worth.", "tone": "quiet" }
+  ],
+  "skip": ""
+}
