@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T07:22:01.086107+00:00",
+  "updated": "2026-12-22T07:24:26.323493+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4193,10 +4193,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-amber-grip-station-enclosure-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-line"
+      ]
     },
     {
       "id": "cable-cross.boarding-platform",
@@ -17913,10 +17916,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-jade-thread-showcase",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings"
+      ]
     },
     {
       "id": "market-display-fittings.open-grocer-rack",
@@ -18528,10 +18534,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kilnweave-diamond-screen-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs"
+      ]
     },
     {
       "id": "hanging-stairs.cage-to-rail-transition",
@@ -25835,10 +25844,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-apricot-rain-landing-sill-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-stair-landing-goods"
+      ]
     },
     {
       "id": "ultra-stair-landing-goods.trays",
@@ -27800,10 +27812,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone validated candidate; not final approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-sill-commons-seedling-stand-v2",
       "preview": "previews/ultra-window-garden-nine-seedling-sill-stand.webp",
-      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine"
+      ]
     },
     {
       "id": "ultra-window-garden-nine.hanging-marble-pothos",
@@ -29957,6 +29972,95 @@
     }
   ],
   "packs": [
+    {
+      "name": "Cable Cross • Amber Grip 08 jade station enclosure",
+      "desc": "Original-fit jade grit enclosure with five real baffles over deeply recessed vents, bronze porcelain gauges and decorative runner hardware. Exact Jade Swallow Line direct donor matched at three actual WebGL setups: full, close and Cable Cross staged platform. Three independently reimported static LODs; no functional machinery or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-cross-amber-grip-station-enclosure-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-2.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-3.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-4.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-5.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-6.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-7.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-8.webp",
+        "previews/ultra-cable-cross-amber-grip-station-enclosure-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Kilnweave | Hanging Stairs Diamond Screen",
+      "desc": "Eight real cast-ceramic apertures with turquoise glaze, terracotta returns and inset pinheads. 104 straight and 48 diagonal native clearance checks per tier; exact original envelope, three independently verified LODs and a matched original browser view. Art-only standalone.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kilnweave-diamond-screen-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-kilnweave-diamond-screen-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kilnweave-diamond-screen-v2-2.webp",
+        "previews/ultra-kilnweave-diamond-screen-v2-3.webp",
+        "previews/ultra-kilnweave-diamond-screen-v2-4.webp",
+        "previews/ultra-kilnweave-diamond-screen-v2-5.webp",
+        "previews/ultra-kilnweave-diamond-screen-v2-6.webp"
+      ]
+    },
+    {
+      "name": "Jade Thread • West Market Goldsmith Showcase",
+      "desc": "Remasters the exact glass jewellery showcase with darker reeded walnut, side panels and rear sliding glass of real thickness, purple and teal velvet, open gold rings, jade bangles and individually cut pendant stones with modeled chains. Original metric fit, actual storefront placement proof, and matched donor comparison.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-jade-thread-showcase",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-west-market-jade-thread-showcase-1.webp",
+      "morePreviews": [
+        "previews/ultra-west-market-jade-thread-showcase-2.webp",
+        "previews/ultra-west-market-jade-thread-showcase-3.webp",
+        "previews/ultra-west-market-jade-thread-showcase-4.webp",
+        "previews/ultra-west-market-jade-thread-showcase-5.webp",
+        "previews/ultra-west-market-jade-thread-showcase-6.webp"
+      ]
+    },
+    {
+      "name": "Apricot Rain • Glazed Landing Sill",
+      "desc": "Nine ceramic sill caps with pressed petal and wave slip designs, real mortar seams, a recessed ogee drip return and stepped soapstone corbels. Exact original wall mount with three stable model tiers.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-apricot-rain-landing-sill-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-apricot-rain-landing-sill-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-apricot-rain-landing-sill-v2-2.webp",
+        "previews/ultra-apricot-rain-landing-sill-v2-3.webp",
+        "previews/ultra-apricot-rain-landing-sill-v2-4.webp",
+        "previews/ultra-apricot-rain-landing-sill-v2-5.webp"
+      ]
+    },
+    {
+      "name": "Sill Commons • Window Garden 09 seedling stand",
+      "desc": "Original-fit cedar sill furniture with joined knees, distinct fired ceramic pots, shaped potting beds, and independently authored orchid, shiso, and sedge. Three LODs with matched original art proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-sill-commons-seedling-stand-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-window-garden-sill-commons-seedling-stand-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-window-garden-sill-commons-seedling-stand-v2-2.webp",
+        "previews/ultra-window-garden-sill-commons-seedling-stand-v2-3.webp"
+      ]
+    },
     {
       "name": "Brass Finch Hardware Stall · West Market",
       "desc": "Open hardware stall with pierced chestnut board and separately modelled pegs, cast fittings, stocked compartment trays, wrapped boxes and a hand-painted merchant sign. Exact legacy footing, worktop and envelope. Native closeups, original comparisons and a separate mock-up market street. Art only; no game integration.",
