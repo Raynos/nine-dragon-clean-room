@@ -17,12 +17,22 @@ Read this first, then your row in
 - No branches, worktrees, force pushes or pull requests.
 - **Never** `git add -A`, `add .`, `commit -a`, bare `git commit`, `stash`, `reset`,
   `checkout`, `restore`, `clean` or `pull`. Other people's half-done work is in this folder.
-- Commit with `node tools/ship.mjs`. Until that exists: `git add` your new files by name,
-  then `git commit -m "..." -- <your files>`, then `git push`. If the push is refused, tell
-  the lead.
+- Commit with `ship`, and with nothing else. Name every file, new, changed or deleted:
+
+  ```sh
+  node tools/ship.mjs -m "Refuse houses that step out past their foot (B4a)" -- tools/a.mjs tests/a.test.ts
+  ```
+
+  It waits its turn, brings in the server's commits, checks your files, commits only those
+  files and pushes. No `git add` is needed. If it refuses, nothing was committed and your
+  files are as they were: put right what it says and run it again. `--dry-run` only checks.
+- If it says a file was **left alone**, the server changed a file that somebody is still
+  working on. Its owner ships it as usual, and `ship` joins the two versions.
+- Before a new row: `node tools/may-start.mjs B6`. It fetches the owner's newest word. If
+  `ship` or this says pause, start no new row. If it says stop, end there.
 - Small commits, each one checked. The subject is a plain sentence that starts with a verb
-  and ends with the row, such as `Refuse houses that step out past their foot (B4a)`. End
-  the message with `Assisted-by: Claude:claude-opus-5-6`. No co-author line.
+  and ends with the row, or with `(plan)` for the lead's own papers. `ship` adds the
+  `Assisted-by` line. No co-author line.
 - No file over 2 MB. Films go up as release files.
 - The repository is public. No private names, quotes, addresses or machine paths. Nothing
   made from Epic's person, ever.
