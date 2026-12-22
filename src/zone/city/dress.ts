@@ -116,13 +116,14 @@ export class Dress {
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves']): Promise<THREE.Group> {
     const g = new THREE.Group(), { wear: { dirt, rooms } } = this.city, { now } = this, one = new THREE.Matrix4(), shapes = Object.values(look.shapes), pieces = new SharedMeshes(this.skin, { shadow: true, vertices: 400_000, indices: 900_000 }); g.add(pieces.group); own.push(pieces);
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
-    const mesh = (q: THREE.BufferGeometry, by: THREE.Material): void => { for (const part of tilesOf(q, 80)) { const x = new THREE.Mesh(part, by); x.castShadow = x.receiveShadow = true; g.add(x); } };
+    // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
+    const mesh = (q: THREE.BufferGeometry, by: THREE.Material, throws = true): void => { for (const part of tilesOf(q, 80)) { const x = new THREE.Mesh(part, by); x.castShadow = throws; x.receiveShadow = true; g.add(x); } };
     for (const [name, s] of Object.entries(look.shapes)) if (s.triangles) for (const [i, part] of tilesOf(s.build(), 32).entries()) { pieces.add(i ? `${name} ${i}` : name, part, one); await breath(); }
     for (const [i, v] of (look.movers ?? []).entries()) { const m = new THREE.Matrix4(); v.at(0, m); pieces.add(`mover ${i}`, v.shape.build(), m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); pieces.move(`mover ${i}`, m); }); }
-    if (look.green?.triangles) { mesh(look.green.build(), await this.kit('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 })))); await breath(); }
-    if (look.cloth?.triangles) { mesh(look.cloth.build(), await this.kit('cloth', async () => this.wind(clothMaterial(await clothSheet())))); await breath(); }
+    if (look.green?.triangles) { mesh(look.green.build(), await this.kit('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 0 }))), false); await breath(); }
+    if (look.cloth?.triangles) { mesh(look.cloth.build(), await this.kit('cloth', async () => this.wind(clothMaterial(await clothSheet()))), false); await breath(); }
     if (look.awnings?.triangles) { mesh(look.awnings.build(), await this.kit('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false })))); await breath(); }
-    if (look.goods?.triangles) { mesh(look.goods.build(), await this.kit('goods', async () => goodsMaterial(await goodsSheets(), { plain: false }))); await breath(); }
+    if (look.goods?.triangles) { mesh(look.goods.build(), await this.kit('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), false); await breath(); }
     if (look.rock?.triangles) { mesh(look.rock.build(), await this.kit('rock', async () => rockMaterial(await rockSheets()))); await breath(); }
     const panes = shapes.flatMap((s) => s.panes), boards = shapes.flatMap((s) => s.boards), bills = shapes.flatMap((s) => s.bills);
     if (panes.length) mesh(paneMesh(panes), await this.kit('panes', async () => paneMaterial(rooms, dirt.noise, now)));
