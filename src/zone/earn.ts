@@ -23,6 +23,8 @@ export class Earner {
     s.lent = { xp: all - own, level: all > own ? level : 1 }; if (all === this.total) return;
     let to = 1; while (to < MAX_LEVEL && levelAt(to + 1) <= all) to++; s.level = to; const over = all - levelAt(to); s.xp = to === MAX_LEVEL ? 0 : over; s.extra = to === MAX_LEVEL ? over : 0;
   }
+  /** The mission that lent him levels is finished: they are his for good, and no other one takes them back. False: he had none */
+  keeps(): boolean { const { lent } = this.person, had = !!lent && lent.xp > 0; this.person.lent = { xp: 0, level: 1 }; return had; }
   take(p: Pay): Earned {
     const s = this.person, was = s.level;
     s.coins += p.coins; s.xp += p.xp;

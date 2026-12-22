@@ -19,6 +19,9 @@ async function open(id = 'm1', s = shelf()) {
   return { s, visit, haul, log, notes, mmo, r, run, man, falls };
 }
 
+/** the mission is over, as the game says it at its last step */
+const ends = (v: Visit, id: string): void => { const { quests } = v; (quests as unknown as { end(q: unknown, how: 'done'): void }).end(quests.book.get(id), 'done'); };
+
 describe('what a mission brings him', () => {
   it('makes him level 2 in the first mission, once the last of the men is down and not before', async () => {
     const { r, visit, haul, log, notes, mmo, run, man, falls } = await open(), all = Array.from({ length: 19 }, (_, i) => man(-6 - i * 0.7));
@@ -61,6 +64,21 @@ describe('what a mission brings him', () => {
     const s = shelf(), at = (id: string, more = 0) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!), was = [h.level, h.xp.now]; v.earner.take({ xp: more, coins: 0 }); v.keep(); return was; };
     expect(at('m1')).toEqual([1, 0]); expect(at('m6', 100)).toEqual([6, 0]); expect(at('m6'), 'the same one again').toEqual([6, 100]); expect(at('m3'), 'an earlier one').toEqual([3, 0]);
     expect(at('m1', 700), 'what he earned is his').toEqual([1, 100]); expect(at('m2')).toEqual([2, 200]); expect(at('m4', 50)).toEqual([4, 0]); expect(at('m5')[0]).toBe(5); expect(at('m1')).toEqual([2, 250]);
+  });
+  it('leaves him for good the level that a finished mission ends with, and takes it back from one he left', async () => {
+    const s = shelf(), at = (id: string) => { const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!); return { v, h }; };
+    at('m4').v.keep(); expect(at('m1').h.level, 'left').toBe(1); const { v } = at('m4'); ends(v, 'm4'); v.keep(); const now = v.earner.person.level; expect(now).toBeGreaterThanOrEqual(5); for (const id of ['m1', 'm3', 'm5']) expect(at(id).v.earner.person.level, id).toBe(now);
+  });
+  it('says once that a level is lent, and never that he is a level he may not keep', async () => {
+    const { haul, notes, visit, run, man, falls } = await open('m4'), says = (): string[] => notes.flatMap((n) => (n.type === 'say' ? [n.text] : [])); run(0.5); expect(says()).toEqual(['Level 4 for this mission. Finish it to keep it']);
+    visit.earner.take({ xp: 2000, coins: 0 }); falls(man()); run(1); expect(haul.level).toBe(5); expect(says()).toContain('Level 5 for this mission'); expect(notes.some((n) => n.type === 'level')).toBe(false);
+    ends(visit, 'm4'); run(1); const said = notes.filter((n) => n.type === 'level').map((n) => (n as { level: number }).level); expect(said.length ? said.at(-1) : Number(/\d+/.exec(says().at(-1)!)![0])).toBe(visit.earner.person.level);
+  });
+  it('lets nobody leave a mission, finished or not, below the level he came with', async () => {
+    for (const id of ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']) for (const done of [false, true]) {
+      const s = shelf(), v0 = new Visit(new City(s), s); Object.assign(v0.earner.person, { level: 3, xp: 40, lent: { xp: 0, level: 1 } }); v0.keep(); const v = new Visit(new City(s), s), h = new Haul(v, v.quests.book.get(id)!); void h;
+      if (done) ends(v, id); v.keep(); const after = new Visit(new City(s), s), street = new Haul(after, { ...after.quests.book.get('m1')!, id: 'city', level: 1 }); expect(street.level, `${id} ${done}`).toBeGreaterThanOrEqual(3); expect(after.earner.total).toBeGreaterThanOrEqual(v0.earner.total);
+    }
   });
   it('takes the levels back from a save that does not say they were lent, and leaves him those he played for', async () => {
     const s = shelf(), v = new Visit(new City(s), s), p = v.earner.person; Object.assign(p, { level: 6, xp: 0, lent: null }); v.keep(); expect(new Haul(new Visit(new City(s), s), v.quests.book.get('m1')!).level).toBeLessThanOrEqual(2);

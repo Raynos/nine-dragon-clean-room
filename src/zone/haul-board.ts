@@ -20,11 +20,14 @@ export function board(haul: Haul, mmo: Mmo): () => void {
       case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, ...(e.at ? { at: e.at } : {}) }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
       case 'end': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: 'Mission' }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: 'Mission' }); break;
       case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') mmo.note({ type: 'say', text: 'Bag full. Taken apart' }); break;
-      case 'level': mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
+      // (a lent level may be gone again: nobody congratulates him on it)
+      case 'level': if (haul.lent) mmo.note({ type: 'say', text: `Level ${e.level} for this mission` }); else mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
+      case 'keeps': mmo.note({ type: 'say', text: `Level ${e.level} is yours now` }); break;
     }
   });
-  let was = '';
+  let was = '', told = false;
   const tell = () => {
+    if (!told) { told = true; if (haul.lent) mmo.note({ type: 'say', text: `Level ${haul.level} for this mission. Finish it to keep it` }); }
     const { gear } = haul, is = `${haul.level} ${gear.parts} ${[...SLOTS.map((s) => gear.worn[s]), null, ...gear.bag].map((i) => i && `${i.id}.${i.level}.${i.grade}`).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
     const { now, next } = haul.xp; mmo.level = haul.level; mmo.fights = haul.fights < haul.level ? haul.fights : null; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
     const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];

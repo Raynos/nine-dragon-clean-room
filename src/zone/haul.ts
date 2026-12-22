@@ -26,7 +26,9 @@ export type HaulEvent =
   | { type: 'wore'; item: Item }
   /** something else about his things or his coins has changed: in a shop, in the menu */
   | { type: 'fits' }
-  | { type: 'level'; level: number; /** what he can do from now on, as the skill list calls it */ learns: string[] };
+  | { type: 'level'; level: number; /** what he can do from now on, as the skill list calls it */ learns: string[] }
+  /** a mission that lent him levels is finished: this one is his now */
+  | { type: 'keeps'; level: number };
 
 const RULES = {
   /** he takes it as he walks by, this near (m) */ near: 1.5,
@@ -47,7 +49,7 @@ export class Haul {
     visit.earner.lends(quest.level, visit.quests.book.quests.filter((q) => q.kind === 'main' && visit.quests.done(q.id) && !(q.id in at)).length);
     this.shown = person.level; this.rng = new Rng(`${quest.id}/${person.played}/${visit.gear.next}`);
     this.had = visit.earner.total; this.purse = person.coins;
-    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); });
+    visit.quests.onEvent((e) => { if (e.type !== 'over' || e.how !== 'done' || e.quest.id !== quest.id) return; const xp = visit.earner.total - this.had, coins = person.coins - this.purse; this.counts(); if (xp > 0 || coins > 0) this.tell({ type: 'end', xp, coins }); if (visit.earner.keeps() && this.shown === person.level) this.tell({ type: 'keeps', level: person.level }); });
   }
   /** all he had earned when it was last looked at: what is more at the end of the mission, the end has paid */
   private had = 0; private purse = 0;
@@ -60,6 +62,8 @@ export class Haul {
   // ---------------------------------------------------------------- what there is to show
   /** the level that has been celebrated: the real one may be one ahead until the fight is over */
   get level(): number { return this.shown; }
+  /** this mission has lent him levels that he keeps only if he finishes it */
+  get lent(): boolean { return (this.visit.earner.person.lent?.xp ?? 0) > 0; }
   /** 0 to 1, to the next one */
   get share(): number { return this.shown < this.visit.earner.person.level ? 1 : this.visit.earner.share; }
   get xp(): { now: number; next: number } { const { person } = this.visit.earner; return this.shown < person.level ? { now: toNext(this.shown), next: toNext(this.shown) } : { now: person.xp, next: person.level === MAX_LEVEL ? 0 : toNext(person.level) }; }
