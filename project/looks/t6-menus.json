@@ -2,7 +2,7 @@
   "row": "T6",
   "title": "The menus",
   "state": "try",
-  "on": "2026-12-22 03:34",
-  "link": "../menus/",
-  "says": "Title, saves, pause and settings, by keyboard, gamepad or touch."
+  "on": "2026-12-22 09:50",
+  "link": "../menus/?sample",
+  "says": "Title, saves, pause and settings, by keyboard, gamepad or touch. New: easy, normal or hard, chosen at a new game and changed in the pause."
 }

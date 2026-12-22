@@ -85,6 +85,12 @@ describe('easy, normal, hard', () => {
     const first = page.rows().filter(isLive).find((r) => 'main' in r && r.main);
     expect(first && 'act' in first ? first.act : null).toBe('Begin');
   });
+  it('shows the sentence of the one he has chosen, and no text that only a finger could scroll to', () => {
+    const page = open(title({ shelf: shelf(), play: () => {} }), 'New game');
+    for (const id of ['easy', 'hard', 'normal'] as const) { choose(page, id); for (const x of ['easy', 'normal', 'hard'] as const) expect(words(page).includes(SAYS[x]), `${x} when ${id} is chosen`).toBe(x === id); }
+    // (the broken one had seven pieces of text after the last row there is)
+    const rows = page.rows(); expect(rows.length - 1 - rows.map((r) => isLive(r)).lastIndexOf(true)).toBeLessThanOrEqual(2);
+  });
   it('is kept with each of the three heroes, and changing one leaves the others', () => {
     const s = shelf(), city = new City(s);
     for (const [slot, id] of [['1', 'easy'], ['2', 'normal'], ['3', 'hard']] as const) { const v = new Visit(city, s, slot); v.ease = id; v.keep(); }

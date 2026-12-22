@@ -10,10 +10,11 @@ export const SAYS: Readonly<Record<EaseId, string>> = {
 };
 const ORDER: readonly EaseId[] = ['easy', 'normal', 'hard'];
 
-/** the choice, and under it what each one is */
+/** The choice, and right under it what the chosen one is. All three at once did not fit a phone held sideways, and what hung
+ *  below the edge could not be reached with keys or a gamepad: they go from row to row, and text is no row */
 export const easeRows = (get: () => EaseId, set: (id: EaseId) => void): Row[] => [
   { pick: 'Fights', of: ORDER.map((id) => [id, NAMES[id]] as const), get, set: (v: string) => set(v as EaseId) },
-  ...ORDER.flatMap((id): Row[] => [{ head: NAMES[id] }, { text: SAYS[id], quiet: get() !== id }]),
+  { text: SAYS[get()] },
   { text: 'You can change it at any time. The story, the lessons and what you find are the same on all three.', quiet: true },
 ];
 export const easePage = (get: () => EaseId, set: (id: EaseId) => void): Page => ({ id: 'ease', title: 'Difficulty', han: '難度', rows: () => easeRows(get, set) });

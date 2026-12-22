@@ -7,6 +7,7 @@
 }
 .menu.pause { background: linear-gradient(90deg, #06080bf2, #06080be0 46%, #06080b90); }
 .menu.title { background: linear-gradient(90deg, #06080be8, #06080ba8 38%, #06080b00 72%); }
+.menu.title:not([data-page=title]) { background: linear-gradient(90deg, #06080bee, #06080bd8 60%, #06080b80); }
 .menu-box { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; box-sizing: border-box; width: min(100%, 700px); height: 100%; max-height: 100dvh; margin-left: max(0px, 6vw - 24px); padding: calc(40px + var(--t)) calc(24px + var(--r)) calc(20px + var(--b)) calc(24px + var(--l)); }
 .menu.title[data-page=title] .menu-box { width: min(100%, 440px); grid-template-rows: auto auto auto; align-content: end; padding-bottom: calc(8vh + var(--b)); }
 .menu.new .menu-box { animation: menu-in .16s ease-out; }
