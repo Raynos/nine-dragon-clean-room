@@ -443,7 +443,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B0b  | Firefox and Safari's engine too   | B0                | –    | Open   |
 | B1   | Freeze the old game; open `next/` | –                 | –    | Done   |
 | B2   | Commit and test tools, looks page | –                 | –    | Done   |
-| B3   | Delete the two older cities       | B1, B6, B12       | –    | Open   |
+| B3   | Delete the two older cities       | B1, B6, B12       | –    | Done   |
 | B4a  | Fix the stand-or-fall check       | –                 | –    | Done   |
 | B4b  | Plan file: round, arched, in rock | B4a               | –    | Done   |
 | B4c  | The zone as data, and its film    | B4d               | –    | Waits  |
@@ -470,7 +470,7 @@ row, and a small letter is one sitting of it: `B8c` is the third sitting of row 
 | B11c | Laptop test, finished district    | D4                | –    | Waits  |
 | B12  | Save parts; engine names no quest | Z3                | –    | Built  |
 | B13  | The moving room: play as it falls | B10a, P5          | 17   | Open   |
-| B14  | Delete the last old city, story   | B3                | –    | Open   |
+| B14  | Delete the last old city, story   | B3                | –    | Done   |
 | B15  | Switch the public game over       | all but parked    | 18   | Waits  |
 | B16  | Room sheets and their checker     | B4b               | –    | Done   |
 | B17  | Fix code that sees only x and z   | B6                | –    | Done   |
