@@ -114,9 +114,9 @@ export class Words {
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 
-  /** Opens a talk. `over` is told of its end, tapped through or skipped alike */
+  /** Opens a talk: one of this mission's own, or any by its full name ('luk/before'), which is how the open city asks. `over` is told of its end, tapped through or skipped alike */
   talk(name: string, over: (end: Over) => void): void {
-    const data = TALKS[`${this.quest}/${name}`];
+    const data = TALKS[`${this.quest}/${name}`] ?? TALKS[name];
     if (!data) throw new Error(`no talk ${this.quest}/${name}`);
     this.box?.remove();
     this.box = new TalkBox(data, { log: this.o.log, voices: this.o.voices, known: this.o.known ?? NOTHING, over: (end) => { this.box = null; if (end.skipped && end.next) this.o.after?.(end.next); over(end); } }, this.o.home);

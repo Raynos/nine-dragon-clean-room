@@ -1,0 +1,10 @@
+{
+  "id": "luk/after",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Luk, West Market",
+  "hears": "near",
+  "steps": [
+    { "id": "dropped", "who": "luk", "text": "Thirty years, and I've never dropped a can before.", "tone": "out of breath" }
+  ],
+  "skip": ""
+}

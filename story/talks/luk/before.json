@@ -1,0 +1,12 @@
+{
+  "id": "luk/before",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Luk, West Market",
+  "hears": "near",
+  "steps": [
+    { "id": "broke", "who": "luk", "text": "You broke four days' carrying in one night.", "tone": "level" },
+    { "id": "bill", "who": "tao", "text": "I've had the bill.", "tone": "flat" },
+    { "id": "ours", "who": "luk", "text": "You've had hers. This one's ours.", "tone": "level" }
+  ],
+  "skip": ""
+}

@@ -1,0 +1,10 @@
+{
+  "id": "luk/again",
+  "kind": "boss",
+  "from": "bosses-and-zone.md, Luk, West Market",
+  "hears": "near",
+  "steps": [
+    { "id": "feet", "who": "luk", "text": "Up you get. Feet first, then the rest.", "tone": "patient" }
+  ],
+  "skip": ""
+}
