@@ -1,0 +1,106 @@
+// What each kind wears and carries, how it stands, and how each of its blows looks. The names of stances and blows are the
+// minds' own (kinds/). What tells them apart at 20 m is the outline: how wide, how tall, what sticks out and where, and how
+// he holds himself. The colours only help: the company is slate with one pale band, the gang is brick and rust.
+import type { Dress, Piece, Swing } from './body';
+import { BUTT, COMMON, DOWN, FELL, HEAVE, ROUND } from './moves';
+
+const H = Math.PI / 2;
+const SKIN = 0xb98a68, STEEL = 0x9aa3ab, DARK = 0x1d2126, WOOD = 0x6d4a30, HAIR = 0x17130f, LINE = 0xd8b25a;
+const SLATE = 0x3b4857, SLATE2 = 0x2a333e, BAND = 0xb9c4c9, BRICK = 0x7c3f2e, RUST = 0x93583a, CANVAS = 0x9a8a6c, INK = 0x24262c;
+
+const rod = (on: Piece['on'], len: number, thick: number, hue: number, from = 0, side = 0, up = 0, when?: Piece['when']): Piece => ({ on, s: 'rod', at: [side, up, from + len / 2], size: [thick, thick, len], hue, when });
+/** a round helmet, pulled down over the ears */
+const helmet = (hue: number, visor?: number): Piece[] => [
+  { on: 'head', s: 'ball', at: [0, 0.205, 0], size: [0.25, 0.22, 0.28], hue }, { on: 'head', s: 'rod', at: [0, 0.165, 0], size: [0.285, 0.32, 0.03], hue, turn: [-H, 0, 0] },
+  ...(visor === undefined ? [] : [{ on: 'head', s: 'box', at: [0, 0.15, 0.115], size: [0.18, 0.07, 0.05], hue: visor } as Piece]),
+];
+const hair = (hue = HAIR): Piece => ({ on: 'head', s: 'ball', at: [0, 0.205, -0.008], size: [0.185, 0.19, 0.215], hue });
+const vest = (hue: number, wide: number, deep: number): Piece => ({ on: 'chest', s: 'box', at: [0, -0.16, 0.005], size: [wide, 0.36, deep], hue });
+/** a hem: so wide at the bottom, so long, from so high above the hips */
+const skirt = (hue: number, bottom: number, len: number, y: number): Piece => ({ on: 'hips', s: 'cone', at: [0, y - len / 2, 0], size: [bottom, len, bottom * 0.82], hue });
+
+const LOB: Swing = [
+  { hip: [0, -0.1, -0.16], trunk: [-18, -46, -8], R: [-0.46, 0.32, -0.44], L: [0.24, 0.16, 0.5], tool: [180, 60], fR: [-0.22, -0.34], fL: [0.2, 0.3] },
+  { hip: [0, -0.12, 0.18], trunk: [30, 34, 0], R: [-0.02, 0.24, 0.6], L: [0.36, -0.24, -0.2], tool: [0, 30], fR: [-0.2, -0.36], fL: [0.2, 0.44] },
+  { trunk: [24, 26, 0], R: [0.16, -0.3, 0.4], L: [0.36, -0.2, -0.2] },
+];
+
+export const DRESS: Record<string, Dress> = {
+  baton: {
+    tall: 1.78, wide: 0.44, deep: 0.25, limb: 1, skin: SKIN, top: SLATE, legs: SLATE2, boots: DARK,
+    gear: [...helmet(BAND), vest(SLATE2, 0.42, 0.3), { on: 'hips', s: 'rod', at: [0, 0.06, 0], size: [0.42, 0.32, 0.06], hue: DARK, turn: [H, 0, 0] },
+      // the line he is clipped to, coiled at his hip
+      { on: 'hips', s: 'rod', at: [0.25, -0.02, 0], size: [0.24, 0.24, 0.05], hue: LINE, turn: [0, H, 0] }, rod('tool', 0.66, 0.045, DARK, -0.06), rod('tool', 0.05, 0.14, DARK, 0.06)],
+    stances: { ...COMMON, ready: {}, guard: { hip: [0, -0.07, 0], trunk: [5, -16, 0], R: [-0.32, 0.1, 0.1], L: [0.18, -0.14, 0.36], tool: [20, 72], fR: [-0.24, -0.16], fL: [0.22, 0.2] }, wait: { trunk: [0, 0, 0], R: [-0.3, -0.44, 0.12], L: [0.27, -0.45, 0.1], tool: [-8, -52], fR: [-0.2, 0], fL: [0.2, 0.02] } },
+    swings: { swing: ROUND, high: FELL },
+  },
+  cleaver: {
+    tall: 1.74, wide: 0.5, deep: 0.3, limb: 1.24, skin: 0xb07f5c, top: 0xc9c2b2, legs: INK, boots: DARK, bare: true,
+    gear: [hair(), { on: 'chest', s: 'box', at: [0, -0.2, 0.15], size: [0.36, 0.44, 0.05], hue: 0x8a2e22 }, skirt(0x8a2e22, 0.52, 0.52, 0.06),
+      rod('tool', 0.16, 0.045, WOOD, -0.08), { on: 'tool', s: 'box', at: [0, -0.05, 0.25], size: [0.02, 0.19, 0.34], hue: STEEL }],
+    stances: { ...COMMON, ready: {}, low: { hip: [0, -0.16, 0.02], trunk: [24, -8, 0], nod: [-8, 0], R: [-0.36, -0.52, 0.12], L: [0.36, -0.36, 0.24], tool: [-14, -30], fR: [-0.28, -0.2], fL: [0.26, 0.2] } },
+    swings: { chop: DOWN, again: ROUND, bury: FELL },
+  },
+  tollgun: {
+    tall: 1.82, wide: 0.42, deep: 0.26, limb: 0.96, skin: SKIN, top: 0x5b3a2b, legs: INK, boots: DARK, grip: 0.3,
+    gear: [hair(), { on: 'head', s: 'rod', at: [0, 0.27, 0.03], size: [0.23, 0.27, 0.055], hue: 0x2c211b, turn: [-H + 0.14, 0, 0] }, { on: 'head', s: 'box', at: [0, 0.225, 0.13], size: [0.17, 0.014, 0.09], hue: 0x2c211b, turn: [0.2, 0, 0] },
+      // the coat, down to his shins and wide there
+      skirt(0x5b3a2b, 0.74, 0.74, 0.12), { on: 'hips', s: 'rod', at: [0, 0.08, 0], size: [0.46, 0.36, 0.3], hue: 0x5b3a2b, turn: [H, 0, 0] }, { on: 'chest', s: 'box', at: [0, 0.06, -0.02], size: [0.4, 0.1, 0.3], hue: 0x3c261c },
+      rod('tool', 0.3, 0.06, WOOD, -0.3), rod('tool', 0.6, 0.1, STEEL, 0), rod('tool', 0.1, 0.17, 0x54595e, 0.56)],
+    stances: { ...COMMON, ready: {}, gun: { hip: [0, -0.06, 0], trunk: [6, -26, 0], R: [-0.27, -0.34, 0.06], tool: [6, 4], fR: [-0.2, -0.2], fL: [0.16, 0.2] }, load: { hip: [0, -0.14, 0], trunk: [44, 0, 0], nod: [26, 0], R: [-0.14, -0.4, 0.26], tool: [20, -56], fR: [-0.2, -0.1], fL: [0.18, 0.12] } },
+    swings: { toll: [{ R: [-0.24, -0.22, 0.08], tool: [0, 1], trunk: [10, -24, 0] }, { R: [-0.24, -0.2, 0.06], tool: [0, 3], trunk: [4, -24, 0] }, { R: [-0.26, -0.1, -0.1], tool: [0, 34], trunk: [-10, -26, 0] }], club: BUTT },
+  },
+  runner: {
+    tall: 1.64, wide: 0.33, deep: 0.2, limb: 0.74, skin: SKIN, top: 0xd07a35, legs: INK, boots: 0xd9d3c4,
+    gear: [hair(), { on: 'chest', s: 'box', at: [0.05, -0.32, -0.2], size: [0.32, 0.28, 0.17], hue: 0x3a4a3a }, { on: 'chest', s: 'box', at: [0, -0.14, 0.11], size: [0.05, 0.42, 0.02], hue: 0x3a4a3a, turn: [0, 0, 0.7] }],
+    stances: { ...COMMON, ready: { trunk: [16, 0, 0], hip: [0, -0.12, 0], fR: [-0.12, -0.24], fL: [0.12, 0.22] }, run: { trunk: [28, 0, 0], hip: [0, -0.06, 0], R: [-0.22, -0.2, 0.3], L: [0.22, -0.2, 0.3] }, point: { trunk: [-4, 0, 0], R: [-0.16, 0.02, 0.2], L: [0.3, 0.4, 0.42] } },
+    swings: { whistle: [{ trunk: [-6, 0, 0], R: [-0.05, 0.16, 0.2], L: [0.44, 0.4, 0.2] }, { trunk: [-10, 0, 0], R: [-0.05, 0.16, 0.2], L: [0.42, 0.52, 0.1] }, { R: [-0.05, 0.16, 0.2], L: [0.4, 0.5, 0.14] }] },
+  },
+  docker: {
+    tall: 1.86, wide: 0.68, deep: 0.4, limb: 1.52, skin: 0xa87450, top: 0x6f6a58, legs: 0x3a3b36, boots: DARK, bare: true,
+    gear: [{ on: 'head', s: 'ball', at: [0, 0.2, 0], size: [0.19, 0.18, 0.22], hue: 0x2a2420 }, { on: 'head', s: 'rod', at: [0, 0.03, 0], size: [0.26, 0.24, 0.1], hue: 0xa87450, turn: [-H, 0, 0] },
+      // the sack folded on one shoulder, and the bale hook at his belt
+      { on: 'chest', s: 'box', at: [0.27, 0.16, 0.0], size: [0.32, 0.16, 0.46], hue: CANVAS, turn: [0, 0, -0.16] }, { on: 'hips', s: 'box', at: [-0.34, -0.06, 0.02], size: [0.05, 0.26, 0.04], hue: STEEL }, { on: 'hips', s: 'rod', at: [0, 0.05, 0], size: [0.6, 0.44, 0.1], hue: WOOD, turn: [H, 0, 0] }],
+    stances: { ...COMMON, ready: {}, broad: { hip: [0, -0.08, 0], trunk: [10, -10, 0], R: [-0.42, -0.4, 0.22], L: [0.42, -0.36, 0.26], fR: [-0.27, -0.14], fL: [0.26, 0.16] }, charge: { hip: [0, -0.24, 0.1], trunk: [58, 24, 0], nod: [-10, 0], R: [-0.34, -0.3, 0.06], L: [0.2, -0.2, 0.3], fR: [-0.24, -0.3], fL: [0.24, 0.3] } },
+    swings: { charge: [{ hip: [0, -0.3, -0.16], trunk: [48, 26, 0], R: [-0.3, -0.44, 0.24], L: [0.34, -0.2, 0.1], fR: [-0.26, -0.5], fL: [0.26, 0.24] }, { hip: [0, -0.24, 0.1], trunk: [60, 26, 0], R: [-0.34, -0.3, 0.06], L: [0.2, -0.2, 0.3] }, { hip: [0, -0.2, 0.05], trunk: [50, 20, 0], R: [-0.34, -0.3, 0.06], L: [0.24, -0.2, 0.3] }], heave: HEAVE },
+  },
+  shield: {
+    tall: 1.8, wide: 0.48, deep: 0.28, limb: 1.1, skin: SKIN, top: SLATE, legs: SLATE2, boots: DARK,
+    gear: [...helmet(0x59646e, DARK), vest(SLATE2, 0.46, 0.32),
+      // held on the left arm: from his chin to his shins
+      { on: 'off', s: 'box', at: [0, -0.16, 0.05], size: [0.74, 1.24, 0.045], hue: 0x5d6b77 }, { on: 'off', s: 'box', at: [0, 0.3, 0.075], size: [0.4, 0.07, 0.02], hue: 0x12161a }, { on: 'off', s: 'box', at: [0, -0.12, 0.076], size: [0.74, 0.1, 0.012], hue: BAND },
+      rod('tool', 0.62, 0.045, DARK, -0.06)],
+    stances: { ...COMMON, ready: {}, shield: { hip: [0, -0.16, 0], trunk: [14, 14, 0], R: [-0.36, -0.1, -0.06], L: [0.03, -0.24, 0.42], tool: [10, 50], off: [0, 0], fR: [-0.26, -0.26], fL: [0.2, 0.18] }, locked: { hip: [0, -0.26, 0.02], trunk: [22, 10, 0], nod: [-6, 0], R: [-0.36, 0.0, -0.02], L: [0.0, -0.16, 0.4], tool: [6, 60], off: [0, 4], fR: [-0.24, -0.32], fL: [0.2, 0.2] }, wide: { trunk: [-8, 40, 0], R: [-0.42, -0.1, 0], L: [0.68, 0.06, -0.02], tool: [-60, 30], off: [96, 0] } },
+    swings: { shove: [{ hip: [0, -0.2, -0.12], trunk: [6, 24, 0], L: [0.08, -0.26, 0.2], off: [0, -8] }, { hip: [0, -0.18, 0.22], trunk: [22, -6, 0], L: [0.0, -0.18, 0.66], off: [0, 10], fR: [-0.24, -0.4], fL: [0.2, 0.44] }, { hip: [0, -0.16, 0.18], trunk: [20, -4, 0], L: [0.0, -0.18, 0.6], off: [0, 8] }], poke: [{ hip: [0, -0.02, -0.02], trunk: [2, -26, 0], R: [-0.32, 0.4, -0.12], L: [0.12, -0.26, 0.36], tool: [0, 12], off: [0, 0] }, { hip: [0, 0, 0.12], trunk: [18, 20, 0], R: [-0.12, 0.3, 0.6], L: [0.22, -0.24, 0.26], tool: [0, -14], off: [30, 0] }, { hip: [0, 0, 0.1], trunk: [16, 18, 0], R: [-0.12, 0.26, 0.54], L: [0.22, -0.24, 0.26], tool: [0, -16], off: [30, 0] }] },
+  },
+  rifle: {
+    tall: 1.76, wide: 0.43, deep: 0.26, limb: 0.98, skin: SKIN, top: SLATE, legs: SLATE2, boots: DARK, grip: 0.32,
+    gear: [...helmet(0x2c343d, 0x6fb7c9), vest(DARK, 0.42, 0.34), { on: 'chest', s: 'box', at: [0, -0.1, -0.22], size: [0.3, 0.4, 0.16], hue: SLATE2 }, { on: 'thighR', s: 'box', at: [-0.09, 0, 0.16], size: [0.06, 0.12, 0.18], hue: DARK },
+      { on: 'tool', s: 'box', at: [0, 0, 0.06], size: [0.06, 0.12, 0.56], hue: DARK }, rod('tool', 0.24, 0.05, 0x4a525a, 0.34), { on: 'tool', s: 'box', at: [0, -0.13, 0.12], size: [0.045, 0.2, 0.07], hue: 0x4a525a, turn: [0.2, 0, 0] }],
+    stances: { ...COMMON, ready: {}, rifle: { hip: [0, -0.16, 0], trunk: [16, -30, 0], nod: [4, 0], R: [-0.13, 0.03, 0.24], tool: [2, 0], fR: [-0.22, -0.26], fL: [0.16, 0.24] }, run_low: { hip: [0, -0.24, 0], trunk: [48, 0, 0], nod: [-18, 0], R: [-0.18, -0.24, 0.22], tool: [50, -10] } },
+    swings: { burst: [{ hip: [0, -0.18, 0.02], trunk: [20, -30, 0], R: [-0.12, 0.06, 0.22], tool: [0, 0] }, { hip: [0, -0.18, 0], trunk: [16, -30, 0], R: [-0.12, 0.06, 0.19], tool: [0, 2] }, { hip: [0, -0.17, 0], trunk: [16, -30, 0], R: [-0.12, 0.05, 0.2], tool: [0, 1] }], butt: BUTT },
+  },
+  marksman: {
+    tall: 1.74, wide: 0.4, deep: 0.24, limb: 0.94, skin: SKIN, top: 0x4d5648, legs: 0x3a4038, boots: DARK, grip: 0.42,
+    gear: [hair(), { on: 'head', s: 'ball', at: [0, 0.2, -0.04], size: [0.27, 0.27, 0.3], hue: 0x4d5648 }, { on: 'chest', s: 'box', at: [0, -0.26, -0.15], size: [0.58, 0.74, 0.05], hue: 0x565f4f, turn: [-0.08, 0, 0] },
+      rod('tool', 0.4, 0.08, WOOD, -0.34), rod('tool', 1.18, 0.042, DARK, 0.06), rod('tool', 0.3, 0.075, 0x2b3035, 0, 0, 0.09), { on: 'tool', s: 'box', at: [0.09, -0.13, 0.78], size: [0.02, 0.28, 0.02], hue: DARK, turn: [0, 0, 0.5], when: 'whole' }, { on: 'tool', s: 'box', at: [-0.09, -0.13, 0.78], size: [0.02, 0.28, 0.02], hue: DARK, turn: [0, 0, -0.5], when: 'whole' }],
+    stances: { ...COMMON, ready: {}, prone: { hip: [0, -0.7, -0.42], trunk: [80, 0, 0], nod: [-58, 0], R: [-0.13, 0.04, 0.3], tool: [0, 0], fR: [-0.26, -1.2], fL: [0.26, -1.2] }, run_low: { ...COMMON.run_low, R: [-0.2, -0.2, 0.1], tool: [40, 40] }, climb: { ...COMMON.climb, R: [-0.13, 0.5, 0.24], tool: [0, 88] } },
+    swings: { shot: [{}, { R: [-0.13, 0.04, 0.25], tool: [0, 2] }, { R: [-0.16, 0.03, 0.2], tool: [4, 5] }] },
+  },
+  grenade: {
+    tall: 1.75, wide: 0.5, deep: 0.34, limb: 1.06, skin: SKIN, top: 0x5b6350, legs: SLATE2, boots: DARK,
+    gear: [hair(), { on: 'head', s: 'ball', at: [0, 0.25, 0.0], size: [0.29, 0.1, 0.31], hue: 0x5b6350 },
+      // the drum on his chest and the tins round his belt
+      { on: 'chest', s: 'rod', at: [0, -0.2, 0.23], size: [0.36, 0.36, 0.2], hue: 0x3a4036 }, ...[-1.3, -0.65, 0, 0.65, 1.3, 2.4, -2.4].map((a): Piece => ({ on: 'hips', s: 'rod', at: [Math.sin(a) * 0.3, 0.02, Math.cos(a) * 0.23], size: [0.115, 0.115, 0.17], hue: 0xc2a24a, turn: [H, 0, 0] })),
+      { on: 'chest', s: 'ball', at: [0.02, -0.3, -0.26], size: [0.5, 0.5, 0.34], hue: 0x6d6448 }, { on: 'tool', s: 'rod', at: [0, 0, 0.05], size: [0.12, 0.12, 0.18], hue: 0xc2a24a, when: 'whole' }],
+    stances: { ...COMMON, ready: {}, throw: { hip: [0, -0.1, -0.06], trunk: [-8, -30, 0], nod: [4, 0], R: [-0.5, 0.2, -0.26], L: [0.3, 0.12, 0.42], tool: [180, 70], fR: [-0.26, -0.26], fL: [0.22, 0.26] }, throw_done: { trunk: [24, 26, 0], R: [0.16, -0.3, 0.4], L: [0.36, -0.2, -0.2] } },
+    swings: { lob: LOB, feet: [LOB[1], LOB[1], LOB[2]] },
+  },
+};
+/** the player, for the test ground only: a long coat's hem, a straight sword, a hook at the wrist */
+export const COURIER: Dress = {
+  tall: 1.7, wide: 0.38, deep: 0.23, limb: 0.9, skin: 0xc79a78, top: 0x2f5a55, legs: 0x1e2224, boots: DARK,
+  gear: [hair(), { on: 'head', s: 'ball', at: [0, 0.12, -0.13], size: [0.1, 0.24, 0.1], hue: HAIR }, skirt(0x2f5a55, 0.5, 0.34, 0.06), rod('tool', 0.14, 0.035, WOOD, -0.08), { on: 'tool', s: 'box', at: [0, 0, 0.5], size: [0.035, 0.012, 0.84], hue: 0xdfe6ea }, { on: 'off', s: 'box', at: [0, 0, -0.06], size: [0.09, 0.07, 0.14], hue: 0xe07a2c }],
+  stances: { ...COMMON, ready: { hip: [0, -0.06, 0], trunk: [6, -18, 0], R: [-0.3, -0.24, 0.24], L: [0.24, -0.34, 0.14], tool: [24, 20], fR: [-0.18, -0.16], fL: [0.16, 0.18] }, ward: { hip: [0, -0.1, 0], trunk: [4, -20, 0], R: [-0.16, 0.08, 0.4], L: [0.2, -0.1, 0.3], tool: [74, 44] } },
+  swings: { cut: ROUND, back: [ROUND[2], ROUND[1], { trunk: [12, -36, 0], R: [-0.6, 0.0, 0.2], tool: [-96, 10] }], down: DOWN, thrust: [{ trunk: [4, -36, 0], R: [-0.34, -0.12, -0.2], tool: [0, 0] }, { hip: [0, -0.2, 0.26], trunk: [24, 22, 0], R: [-0.06, 0, 0.7], tool: [0, 0], fR: [-0.2, -0.44], fL: [0.16, 0.52] }, { hip: [0, -0.18, 0.2], trunk: [20, 18, 0], R: [-0.08, -0.04, 0.6], tool: [0, -4] }] },
+};

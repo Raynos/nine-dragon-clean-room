@@ -1,0 +1,106 @@
+// Everybody in a fight as plain bodies, and what they throw, aim and drop. Reads the fight and changes nothing in it.
+// Cost: four draws for all the bodies, four for their shadows and at most four for what glows, whoever is there. Seven foes
+// and the player were 270 pieces, 0.2 ms of the processor (1.3 at worst) and 18 draws with the ground, the shadows and the
+// warnings in it, taken while others worked. `foes.cost()` on the page says it again.
+import * as THREE from 'three/webgpu';
+import type { Fight } from '../../combat/fight';
+import type { Vec } from '../../core/hook';
+import { clamp } from '../../core/rng';
+import { FOES } from '../data';
+import { tellProgress, type Foe } from '../foe';
+import { Body, type Doing } from './body';
+import { COURIER, DRESS } from './dress';
+import { Pool } from './pool';
+
+const m = new THREE.Matrix4(), q = new THREE.Quaternion(), a = new THREE.Vector3(), b = new THREE.Vector3(), s = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), NONE = new THREE.Quaternion();
+/** the player's moves, by which swing they look like */
+const MOVES: Readonly<Record<string, string>> = { cut: 'cut', 'back cut': 'back', thrust: 'thrust', 'draw cut': 'cut', launch: 'back', 'sky cut': 'down', 'sky fall': 'down', 'lantern sweep': 'cut', 'nine dragons': 'down' };
+
+/** something a kind has in the air or on the ground, for as long as it says */
+interface Thrown { ball?: { from: Vec; to: Vec; t: number; air: number } | null }
+
+export class Crowd {
+  readonly group = new THREE.Group();
+  readonly cloth = new Pool();
+  readonly light = new Pool(new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0.92, fog: false }));
+  private readonly bodies = new Map<Foe, Body>();
+  private readonly hero = new Body(COURIER);
+  private readonly struck = new Map<Foe, number>();
+  private hurt = 9;
+  private readonly do: Doing = { x: 0, y: 0, z: 0, facing: 0, ahead: 0, aside: 0, grounded: true, stance: '', blow: null, reel: 0, lie: 0, spent: false };
+  constructor(private readonly fight: Fight) {
+    this.group.add(this.cloth.group, this.light.group);
+    fight.on((e) => { if (e.type === 'hit') this.struck.set(e.hit.foe, 0); if (e.type === 'hurt') this.hurt = 0; });
+  }
+
+  /** a glowing line, so thick */
+  line(p: Vec, to: Vec, thick: number, hue: number, pool = this.light): void {
+    a.copy(p); b.copy(to).sub(a);
+    const l = b.length();
+    if (l < 1e-3) return;
+    q.setFromUnitVectors(Z, b.normalize());
+    m.compose(a.addScaledVector(b, l / 2), q, s.set(thick, thick, l));
+    pool.add('box', m, hue);
+  }
+  ball(p: Vec, size: number, hue: number, pool = this.light): void { pool.add('ball', m.compose(a.copy(p), NONE, s.set(size, size, size)), hue); }
+
+  /** `feet`: where the hero is between two ticks. 0.2 ms for eight bodies */
+  draw(dt: number, feet: Vec, eye: Vec, bars = true): void {
+    const { fight, cloth, light } = this, { hero: h, fighter } = fight, d = this.do;
+    cloth.begin(); light.begin();
+    // ---- the player
+    this.hurt += dt;
+    const c = Math.cos(h.facing), n = Math.sin(h.facing), act = fighter.act;
+    Object.assign(d, { x: feet.x, y: feet.y, z: feet.z, facing: h.facing, ahead: h.vel.x * n + h.vel.z * c, aside: h.vel.x * c - h.vel.z * n, grounded: h.grounded, stance: fighter.parrying > 0 ? 'ward' : 'ready', blow: null, reel: Math.max(0, 1 - this.hurt / 0.35), lie: fighter.down ? 1 : 0, spent: false });
+    if (act) { const k = act.move, t = act.t; d.blow = { id: MOVES[k.id] ?? 'cut', u: t < k.wind ? t / k.wind : t < k.wind + k.active ? 1 + ((t - k.wind) / k.active) * 0.25 : 1.25 + clamp((t - k.wind - k.active) / Math.max(0.05, k.end - k.wind - k.active), 0, 1) * 0.75 }; }
+    cloth.flash = this.hurt < 0.08 ? 0.25 : 0;
+    this.hero.draw(d, dt, cloth);
+    // ---- the others
+    for (const f of fight.foes) this.foe(f, dt, eye, bars);
+    for (const f of this.bodies.keys()) if (!fight.foes.includes(f)) { this.bodies.delete(f); this.struck.delete(f); }
+    for (const x of fight.shots.live) {
+      const big = x.r > 0.14 ? 0.1 : 0.075, mine = x.by === 'hero';
+      this.line({ x: x.p.x - x.d.x * 0.5, y: x.p.y - x.d.y * 0.5, z: x.p.z - x.d.z * 0.5 }, x.p, big, mine ? 0x9fe8ff : 0xffa14a);
+    }
+    cloth.flash = 0;
+    cloth.end(); light.end();
+  }
+
+  private foe(f: Foe, dt: number, eye: Vec, bars: boolean): void {
+    const { cloth, light, do: d, fight } = this, kind = f.kind.id as string, dress = DRESS[kind];
+    if (!dress) return;
+    let body = this.bodies.get(f);
+    if (!body) this.bodies.set(f, body = new Body(dress));
+    const since = (this.struck.get(f) ?? 9) + dt, look = f.mind?.look;
+    this.struck.set(f, since);
+    const c = Math.cos(f.facing), n = Math.sin(f.facing), low = f.st === 'down' || f.st === 'fallen' || f.st === 'dead';
+    Object.assign(d, { x: f.pos.x, y: f.pos.y, z: f.pos.z, facing: f.facing, ahead: f.vel.x * n + f.vel.z * c, aside: f.vel.x * c - f.vel.z * n, grounded: f.grounded || low || look?.stance === 'prone',
+      stance: look?.stance && look.stance in dress.stances ? look.stance : 'ready', blow: null, spent: !!look?.spent || f.yielded,
+      reel: low ? 0 : f.st === 'stagger' || f.st === 'broken' ? 0.55 + 0.45 * Math.max(0, 1 - since / 0.3) : Math.max(0, 1 - since / 0.28) * 0.8, lie: low ? (f.st === 'down' ? clamp((FOES.down - f.stT) / 0.5, 0, 1) : 1) : f.st === 'air' ? 0.45 : 0 });
+    if (kind === 'shield' && look?.k === 0 && !f.act) d.stance = 'wide';
+    const act = f.act;
+    if (act && f.st === 'attack') {
+      const { tell, a: A } = act, left = tell.strikeAt - fight.time;
+      // what is thrown leaves the hand at the lock, long before it goes off
+      const u = A.ground ? (left > A.lock! ? 1 - (left - A.lock!) / (A.wind - A.lock!) : Math.min(2, 1 + (A.lock! - left) / 0.8)) : tell.struck || left <= 0 ? 1 + clamp(act.t / Math.max(0.3, A.recover), 0, 1) : tellProgress(tell, fight.time);
+      d.blow = { id: A.id, u };
+      d.spent ||= !!A.ground && left <= A.lock!;
+    }
+    cloth.flash = since < 0.05 ? 0.22 : 0;
+    body.draw(d, dt, cloth);
+    // ---- what he aims, and what he threw
+    if (look?.line) this.line(body.tip, look.line, look.hot ? 0.035 : 0.014, look.hot ? 0xffd0b0 : 0xff2a1c), this.ball(look.line, look.hot ? 0.16 : 0.09, 0xff5a3c);
+    const g = (f.mind as Thrown | null)?.ball;
+    if (g) {
+      const k = clamp(g.t / g.air, 0, 1), left = act ? act.tell.strikeAt - fight.time : 0, lit = k < 1 || Math.sin(18 / Math.max(0.12, left)) > 0;
+      const at = { x: g.from.x + (g.to.x - g.from.x) * k, y: g.from.y + (g.to.y + 0.09 - g.from.y) * k + Math.sin(k * Math.PI) * 2.2, z: g.from.z + (g.to.z - g.from.z) * k };
+      this.ball(at, 0.17, 0xc2a24a, cloth); this.ball({ ...at, y: at.y + 0.09 }, lit ? 0.12 : 0.05, lit ? 0xff3a1e : 0x5a1208);
+    }
+    // ---- how much of him is left
+    if (!bars || !f.awake || !f.alive || f.yielded || f.hp >= f.maxHp) return;
+    const w = 0.8, y = f.pos.y + f.kind.height + 0.34, yaw = Math.atan2(eye.x - f.pos.x, eye.z - f.pos.z), share = f.hp / f.maxHp;
+    q.setFromAxisAngle(b.set(0, 1, 0), yaw);
+    light.add('box', m.compose(a.set(f.pos.x, y, f.pos.z), q, s.set(w, 0.055, 0.01)), 0x14171b);
+    light.add('box', m.compose(a.set(f.pos.x - Math.cos(yaw) * w * (1 - share) / 2 + Math.sin(yaw) * 0.012, y, f.pos.z + Math.sin(yaw) * w * (1 - share) / 2 + Math.cos(yaw) * 0.012), q, s.set(w * share, 0.035, 0.01)), 0xe8e2d2);
+  }
+}

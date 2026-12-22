@@ -86,3 +86,10 @@ lesson({ id: 'grenade', says: 'a wall does not help, and a blade sends the tin b
   unhurt(y);
   return y.of('hurt').length === 0 && f.hp < hp * 0.75;
 } });
+
+lesson({ id: 'shield', says: 'two of them lock edges and walk you backwards', play: (y) => {
+  const a = y.add('shield', -1.5, -6), b = y.add('shield', 1.8, -7);
+  let locked = 0, n = 0;
+  watch(y, 9, () => { if (y.fight.time > 5) { n++; if (Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z) < 1.5 && Math.abs(angDiff(a.facing, b.facing)) < 0.5) locked++; } });
+  return locked / n > 0.8 && y.hero.pos.z > 1.5;
+} });
