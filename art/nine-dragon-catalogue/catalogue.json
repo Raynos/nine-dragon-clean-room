@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T06:46:14.876872+00:00",
+  "updated": "2026-12-22T06:49:15.026826+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1984,10 +1984,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-dripway-wick-lamp-cage-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-terrace-dripway"
+      ]
     },
     {
       "id": "throats-foot.floor-cable-cover",
@@ -2708,10 +2711,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-night-peony-booth-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-first-sitting"
+      ]
     },
     {
       "id": "black-lotus.black-lacquer-cabinet",
@@ -3216,10 +3222,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-fishtail-ventilation-stack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court"
+      ]
     },
     {
       "id": "furnace-ward.heat-resistant-workbench",
@@ -5483,10 +5492,13 @@
       "priority": "P2",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-witherwheel-drying-tray-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-leaf-terraces"
+      ]
     },
     {
       "id": "tea-terraces.tea-sorting-bench",
@@ -19313,10 +19325,13 @@
       "priority": "P1",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid/far proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-oath-fort-lion-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments"
+      ]
     },
     {
       "id": "fort-ornaments.mythic-roof-finial",
@@ -29825,6 +29840,95 @@
     }
   ],
   "packs": [
+    {
+      "name": "Jade Oath | Fort Ward Guardian Lion",
+      "desc": "A continuous limestone lion with carved spiral mane, recessed jaws and eyelids, curled rear plume and resting paw on a green stone seed globe. Seated on a lettered layered court plinth.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-oath-fort-lion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-jade-oath-fort-lion-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-oath-fort-lion-v2-2.webp",
+        "previews/ultra-jade-oath-fort-lion-v2-3.webp",
+        "previews/ultra-jade-oath-fort-lion-v2-4.webp",
+        "previews/ultra-jade-oath-fort-lion-v2-5.webp",
+        "previews/ultra-jade-oath-fort-lion-v2-6.webp",
+        "previews/ultra-jade-oath-fort-lion-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Dripway Wick • Throat’s Foot lamp cage",
+      "desc": "Throat’s Foot wall lantern with a forged arm, green enamel, fluted amber sleeve and separate emissive center. Three fit-matched LODs; the exact old wall and scene light are proof context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-throats-foot-dripway-wick-lamp-cage-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-throats-foot-dripway-wick-lamp-cage-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-throats-foot-dripway-wick-lamp-cage-v2-2.webp",
+        "previews/ultra-throats-foot-dripway-wick-lamp-cage-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Night Peony Booth • Black Lotus tea seating",
+      "desc": "Original Black Lotus tea sitting with peony brocade, real curved canopy and curtains, lacquer joinery, padded seating and a side demitasse shelf. Three physically validated tiers keep the donor envelope, shelf fit and usable opening.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-black-lotus-night-peony-booth-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-black-lotus-night-peony-booth-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-black-lotus-night-peony-booth-v2-2.webp",
+        "previews/ultra-black-lotus-night-peony-booth-v2-3.webp",
+        "previews/ultra-black-lotus-night-peony-booth-v2-4.webp",
+        "previews/ultra-black-lotus-night-peony-booth-v2-5.webp",
+        "previews/ultra-black-lotus-night-peony-booth-v2-6.webp",
+        "previews/ultra-black-lotus-night-peony-booth-v2-7.webp"
+      ]
+    },
+    {
+      "name": "Furnace Ward • Fishtail 22 open draft stack",
+      "desc": "Original-fit heat-patinated cylinder and open flared exhaust with a real hollow lining, separate three-vane throat, riveted iron, copper and mounted ceramic badge. Native scans validate clear louver gaps and positive seating. Exact Kiln Court original compared at three matched real WebGL views including working-kiln context. Separate fixture art does not ship; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-ward-fishtail-ventilation-stack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-2.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-3.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-4.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-5.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-6.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-7.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-8.webp",
+        "previews/ultra-furnace-ward-fishtail-ventilation-stack-v2-9.webp"
+      ]
+    },
+    {
+      "name": "Witherwheel • Morning Leaf tea tray",
+      "desc": "Tea Terraces drying tray with true woven bamboo bands, curled tea leaves, two open handles and indigo bindings. Three dimension-matched LODs, with archived bench and shade as separately loaded context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tea-terraces-witherwheel-drying-tray-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 3,
+      "materialCarrierGLBs": 0,
+      "runtimeFXCount": 0,
+      "preview": "previews/ultra-tea-terraces-witherwheel-drying-tray-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-tea-terraces-witherwheel-drying-tray-v2-2.webp",
+        "previews/ultra-tea-terraces-witherwheel-drying-tray-v2-3.webp"
+      ]
+    },
     {
       "name": "Copper Lark SP17 • Sparrow Town Metal Cage",
       "desc": "Remasters the exact Sparrow Town suspended metal cage: open blued-steel ribs and compound bonnet, inset arched gate and real bronze details, independent crossed hanger links, copper catch tray, perch and two recessed glazed crocks. Preserves the original metric origin and hanging envelope; actual fast WebGL views plus the rebuilt V2D donor comparison.",
