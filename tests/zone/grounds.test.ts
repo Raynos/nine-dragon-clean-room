@@ -31,7 +31,7 @@ async function open(s = shelf()) {
 describe('the street once its mission is over', () => {
   it('pays for a camp and a contract, keeps the camp empty, and fills it again behind his back', async () => {
     const { visit, mmo, notes, r, run, camp, falls, haul } = await open(); run(0.5);
-    expect(camp().length).toBe(2); expect(mmo.zone).toBe('Somewhere'); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 0, of: 2 }] }); expect(mmo.marks.map((m) => m.kind)).toEqual(['camp', 'rare']);
+    expect(camp().length).toBe(2); expect(mmo.zone).toBe('Somewhere'); expect(mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 0, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(mmo.marks.map((m) => m.kind)).toEqual(['camp', 'rare']);
     const had = visit.earner.total; for (const f of [...camp()]) falls(f); run(1.5);
     expect(notes.filter((n) => n.type === 'task').map((n) => [n.name, n.what])).toEqual([['Two', 'new'], ['Two', 'done'], ['More', 'new']]); expect(notes.some((n) => n.type === 'xp' && n.from === 'Contract: Two')).toBe(true);
     expect(visit.earner.total - had).toBeGreaterThan(2 * 20); expect(haul.free).toBe(true); expect(mmo.marks[0].back).toBeGreaterThan(15);
@@ -41,7 +41,7 @@ describe('the street once its mission is over', () => {
   it('knows on the next visit which camp is empty, how far the contract is, and that the rare is taken', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); for (const f of [...one.r.fight.foes]) if (f.rare) one.falls(f); one.run(0.2); one.visit.keep();
     expect(one.visit.won.rares).toEqual(['g-rare']); const two = await open(one.s); two.run(0.5);
-    expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
+    expect(two.camp().length).toBe(1); expect(two.mmo.tasks[0]).toMatchObject({ name: 'Two', lines: [{ have: 1, of: 2 }, { text: 'Level 3, 2 of them' }] }); expect(two.r.fight.foes.some((f) => f.rare)).toBe(false); expect(two.mmo.marks.map((m) => m.kind)).toEqual(['camp']);
   });
   it('takes nothing on in a place of peace, and keeps what he has elsewhere', async () => {
     const one = await open(); one.run(0.5); one.falls(one.camp()[0]); one.run(0.1); one.visit.keep(); const visit = new Visit(new City(one.s), one.s), r = await ring({ level: 3 }), mmo = new Mmo(), notes: Note[] = []; mmo.on((n) => notes.push(n));
@@ -51,6 +51,12 @@ describe('the street once its mission is over', () => {
   it('has bands of one size in the stair street, an elite in some, and contracts that can all be done there', () => {
     const { camps, jobs } = GROUND; for (const c of camps) expect(new Set(c.bands.map((b) => b.length)).size, c.name).toBe(1); expect(camps.map((c) => c.bands.map((b) => b.filter(eliteOf).length))).toEqual([[0, 0, 1], [1, 1], [0, 0]]);
     for (const j of jobs) expect(camps.some((c) => c.bands.every((b) => b.some((f) => j.counts({ den: c.id, rank: eliteOf(f) ? 'elite' : 'common' } as unknown as Foe)))), j.name).toBe(true);
+  });
+  it('never leaves the street empty for long, says when they come back, and gives no new work to a hurt man', async () => {
+    const visit = new Visit(new City(null), null), r = await ring({ level: 3 }), mmo = new Mmo(), g = new Grounds(GROUND, r.fight, visit, new Haul(visit, visit.quests.book.get('m3')!), mmo), { city } = visit, run = (s: number): void => { for (let i = 0; i < s * 60; i++) { g.tick(1 / 60); city.tick(1 / 60); } };
+    let sees = true; r.fight.seesAt = () => sees; r.fighter.hp = 1; g.tick(1 / 60); expect(mmo.tasks[0].lines[0].text).toContain('You are hurt'); run(6); expect(r.fighter.hp / r.fighter.maxHp).toBeGreaterThan(0.7); expect(mmo.tasks[0].lines[1].text).toMatch(/^Level \d, 4 of them/);
+    const back = (): number[] => GROUND.camps.map((c) => city.campBack(c.id, c.respawn)); for (const c of GROUND.camps) city.beat(c.id); run(0.5); expect(mmo.tasks[0].lines[1].text).toBe('They come back in 0:40'); expect(mmo.tasks[0].at).toBeUndefined(); expect(Math.min(...back())).toBeGreaterThan(30);
+    sees = false; run(0.5); expect(back().filter((s) => s <= 8).length).toBe(1); run(9); expect(back().filter((s) => s === 0).length).toBe(1);
   });
   it('keeps the levels of a place behind a gate as they are written', async () => {
     const visit = new Visit(new City(null), null), r = await ring({ level: 1 }); new Grounds({ ...GROUND, fixed: true }, r.fight, visit, new Haul(visit, visit.quests.book.get('m1')!), new Mmo());

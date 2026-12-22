@@ -41,6 +41,8 @@ export class City {
   private get camps() { return this.file.city.get(campsPart); }
   /** seconds until it is full again; 0: they are there */
   campBack(id: string, after = CAMP_BACK): number { return Math.max(0, (this.camps.beaten[id] ?? -Infinity) + after - this.clock.now); }
+  /** it is full again in so many seconds, if it would have taken longer: nobody is left for him to meet */
+  hurry(id: string, left: number, after = CAMP_BACK): void { const { beaten } = this.camps; if (id in beaten) beaten[id] = Math.min(beaten[id], this.clock.now - after + left); }
   beat(id: string): void { this.camps.beaten[id] = this.clock.now; delete this.camps.thinned[id]; }
   /** one of a camp is down, by his place in it, and stays down until somebody else has had time to come */
   thin(id: string, place: number, after = CAMP_BACK): void {
