@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cos, float, fract, mix, normalize, sin, smoothstep, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
+import { steady } from '../look/before';
 
 /** `facing`: forward is (sin, cos). `span`: m they walk that way and back again; 0, they stand. `phase`: 0 to 1, where in that they are at noon */
 export interface Shape { x: number; y: number; z: number; facing: number; span: number; pace: number; phase: number; size: number; coat: RGB; legs: RGB; /** how much of the day reaches them: 1 outside, less behind a window */ light: number }
@@ -57,7 +58,7 @@ export class Shapes {
     m.normalNode = transformNormalToView(normalize(turn(vec3(n.x, n.y.mul(c0).sub(n.z.mul(s0)), n.z.mul(c0).add(n.y.mul(s0)))))).toVarying();
     const coat: any = attribute('iCoat', 'vec4'), skin = vec3(0.42, 0.26, 0.18), dyed = mix(mix(coat.xyz, attribute('iLegs', 'vec3') as any, smoothstep(0.4, 0.6, how.z)), skin, smoothstep(1.4, 1.6, how.z));
     m.colorNode = mix(dyed, vec3(0.02, 0.016, 0.015), smoothstep(1.4, 1.6, how.z).mul(smoothstep(1.6, 1.64, p.y))).mul(coat.w).toVarying();
-    this.mesh = new THREE.Mesh(g, m);
+    this.mesh = new THREE.Mesh(g, steady(m));
     this.mesh.name = 'shapes'; this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.mesh.visible = all.length > 0;
   }
   get count(): number { return (this.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount; }

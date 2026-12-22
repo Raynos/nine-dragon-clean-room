@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, abs, float, mix, normalize, smoothstep, transformNormalToView, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
 import type { Doll } from '../town/jobs';
+import { steady } from '../look/before';
 
 export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack'] as const;
 export type Thing = (typeof THINGS)[number];
@@ -75,7 +76,7 @@ export class Things {
     m.colorNode = colour; m.roughnessNode = how.y.toVarying(); m.emissiveNode = colour.mul(how.z.toVarying());
     /* eslint-enable @typescript-eslint/no-explicit-any */
     this.geo.instanceCount = 0;
-    this.mesh = new THREE.Mesh(this.geo, m); this.mesh.name = 'things'; this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.receiveShadow = true;
+    this.mesh = new THREE.Mesh(this.geo, steady(m)); this.mesh.name = 'things'; this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.receiveShadow = true;
   }
   begin(): void { this.n = 0; }
   /** at that place and turn of the world */

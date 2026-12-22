@@ -18,11 +18,12 @@ import type { Figure } from '../town/clips';
 import { LOOKS, type LookId, type LookSpec } from '../town/looks';
 import { ornaments, portrait } from '../town/portrait';
 import { tailor, type Order } from '../town/tailor';
+import { herOwn, openCoat } from './her';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
-export interface Wanted extends Order { look: LookId; variation: number }
+export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
 /** how many triangles each may have: close by, past ten metres, and as a figure far off */
-export const MOST = { near: 12_000, far: 6_000, figure: 320 } as const;
+export const MOST = { hers: 26_000, near: 12_000, far: 6_000, figure: 320 } as const;
 /** ... of which its head */
 const HEAD = 100;
 /** one mesh. `idx` close by, `far` past ten metres. `dye`: vertex, coat, trim and legs, for every vertex that is dyed for whoever wears it */
@@ -45,11 +46,12 @@ export function wanted(slot: number): Wanted {
 
 /** all of one person, in one geometry */
 function whole(rig: Rig, o: Wanted, head: Geo): Cut {
-  const B = makeBody(rig, resolveParams(o.params, o.seed), TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit };
+  const B = makeBody(rig, resolveParams(o.params, o.seed), o.hers ? 0.72 : TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit };
   for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
-  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); wear.skirt(W);
+  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.sashBelt(W); if (o.hers) { openCoat(W); herOwn(W); } else wear.skirt(W);
   if (o.outfit.hat) wear.hat(W);
   if (o.outfit.hood) wear.hood(W);
+  if (o.outfit.scarf) wear.scarf(W);
   if (o.outfit.bracers) wear.bracers(W);
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
   const s = hung(W), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
@@ -116,7 +118,7 @@ export async function make(o: Wanted): Promise<Cast> {
   const from = performance.now(), m = tailor(o), p = resolveParams(o.params, o.seed), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
-  body.idx = thin(all, body.pos, how, MOST.near); body.far = thin(all, body.pos, how, MOST.far);
+  body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); body.far = thin(all, body.pos, how, MOST.far);
   if (figure) {
     const { parts } = figure;
     // (a head has a share of its own, or its hair is the first thing to go)

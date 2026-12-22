@@ -23,7 +23,7 @@ export class FloorShade {
     this.geo.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 0, 1, -0.5, 0, 1], 3)); this.geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); this.geo.setIndex([0, 2, 1, 0, 3, 2]);
     this.geo.setAttribute('iAt', new THREE.InterleavedBufferAttribute(this.buf, 4, 0)); this.geo.setAttribute('iHow', new THREE.InterleavedBufferAttribute(this.buf, 4, 4)); this.geo.instanceCount = 0;
     /* eslint-disable @typescript-eslint/no-explicit-any */
-    const m = (this.material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), p: any = attribute('position', 'vec3'), long: any = how.z.abs(), blob: any = float(1).sub(smoothstep(-0.01, 0.01, how.z)), wide: any = mix(float(0.95), float(1), blob);
+    const m = (this.material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), p: any = attribute('position', 'vec3'), long: any = how.z.abs(), blob: any = float(1).sub(smoothstep(-0.01, 0.01, how.z)), wide: any = mix(float(0.95), how.w, blob);
     // iAt: x, y, z, how dark. iHow: which way (x, z), how long, or less than 0 for the dark place under them
     const a: any = p.x.mul(wide), b: any = p.z.mul(long.add(0.3)).sub(mix(float(0.15), long.mul(0.5).add(0.15), blob));
     m.positionNode = (vec3 as any)(at.x.add(how.y.mul(a)).add(how.x.mul(b)), at.y, at.z.sub(how.x.mul(a)).add(how.y.mul(b)));
@@ -56,6 +56,8 @@ export class FloorShade {
     // (from lamp to lamp it fades: it does not jump round them)
     k.to.forEach((t, i) => { const c = k!.now[i], same = c.dx * t.dx + c.dz * t.dz > 0.6; if (same) { c.dx += (t.dx - c.dx) * 0.12; c.dz += (t.dz - c.dz) * 0.12; c.long += (t.long - c.long) * 0.12; c.dark += (t.dark - c.dark) * 0.1; } else if ((c.dark *= 0.85) < 0.02) Object.assign(c, t, { dark: 0.02 }); if (c.dark > 0.03) this.put(x, y, z, c.dx, c.dz, c.long, c.dark * Math.min(1, (34 - far) / 10)); });
   }
+  /** one sole, so high over the floor (m): the dark line that says it stands there, gone as it lifts */
+  sole(x: number, y: number, z: number, facing: number, up: number): void { this.put(x, y, z, Math.sin(facing), Math.cos(facing), -0.06, 0.95 * Math.max(0, 1 - up / 0.09), 0.2); }
   private two(x: number, y: number, z: number, tall: number): Cast[] {
     let sum = ROUND; const all: (Cast & { e: number })[] = [];
     for (const l of this.lamps) {
@@ -69,10 +71,10 @@ export class FloorShade {
     while (out.length < 2) out.push({ dx: 0, dz: 1, long: 0.5, dark: 0 });
     return out;
   }
-  private put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number): void {
+  private put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number, wide = 1): void {
     if (this.n >= this.most || dark <= 0) return;
     const l = Math.hypot(dx, dz) || 1;
-    this.data.set([x, y + 0.012, z, dark, dx / l, dz / l, long, 0], this.n++ * STRIDE);
+    this.data.set([x, y + 0.012, z, dark, dx / l, dz / l, long, wide], this.n++ * STRIDE);
   }
   end(): void { this.geo.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.n * STRIDE); this.buf.needsUpdate = true; } }
 }

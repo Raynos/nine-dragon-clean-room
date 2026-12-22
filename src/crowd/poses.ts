@@ -4,9 +4,9 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Doll } from '../town/jobs';
 
 /** eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. listen and talk: two who have stopped */
-export type Pose = 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain';
+export type Pose = 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap';
 
-const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0);
+const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
 function tip(d: Doll, bone: string, down: number, left = 0): void {
   const i = d.rig.id[bone], p = d.rig.parent[i];
@@ -17,9 +17,34 @@ function tip(d: Doll, bone: string, down: number, left = 0): void {
 /** a pose of somebody else's making, in place of one of these: it bends a solved doll (solve() after every bone that others hang on) */
 export type Bend = (doll: Doll, t: number) => void;
 /** a hand to that point of the person's own space (x is their left, y up, z ahead), the elbow out and down */
-function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0.5): void {
+function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0.5, back = 0.25): void {
   const s = side === 'L' ? 1 : -1;
-  d.reach('arm' + side, 'fore' + side, 'hand' + side, _p.set(x, y, z), _b.set(out * s, -1, -0.25));
+  d.reach('arm' + side, 'fore' + side, 'hand' + side, _p.set(x, y, z), _b.set(out * s, -1, -back));
+}
+/** all the weight on one leg: the hips go out over it and tilt, the other knee gives, the shoulders tilt back; both feet stay where they are */
+function lean(d: Doll, side: 'L' | 'R', by: number, step = 0): void {
+  const { id } = d.rig, s = side === 'L' ? 1 : -1, was = (['L', 'R'] as const).map((k) => ({ k, at: d.wp[id['foot' + k]].clone(), q: d.wq[id['foot' + k]].clone() }));
+  d.hips.x += 0.05 * s * by; d.hips.y -= 0.012 * by; d.q[id.hips].premultiply(_w.setFromAxisAngle(Z, 0.075 * s * by)); d.solve();
+  for (const bone of ['spine', 'chest']) { const i = id[bone]; _w.copy(d.wq[i]).premultiply(_r.setFromAxisAngle(Z, -0.07 * s * by)); d.q[i].copy(_r.copy(d.wq[d.rig.parent[i]]).invert().multiply(_w)); d.solve(); }
+  for (const { k, at, q } of was) {
+    if (k !== side) at.z += step;
+    d.reach('thigh' + k, 'shin' + k, 'foot' + k, at, _b.set(k === side ? 0 : 0.25 * -s, 0, 1)); const f = id['foot' + k]; d.q[f].copy(_r.copy(d.wq[d.rig.parent[f]]).invert().multiply(q)); d.solve();
+  }
+}
+/** turns one bone sideways, and all that hangs on it: over 0 is down to their right */
+function roll(d: Doll, bone: string, by: number): void {
+  const i = d.rig.id[bone]; _w.copy(d.wq[i]).premultiply(_r.setFromAxisAngle(Z, by)); d.q[i].copy(_r.copy(d.wq[d.rig.parent[i]]).invert().multiply(_w));
+}
+/** Nobody stands like a tailor's dummy: one shoulder is lower, the back a little round, the head pushed forward and to one side; and now and then
+ * something catches the eye. `habit`: 0 to 1, whose it is. It comes before the pose, so that hands still end up where they should */
+export function carry(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
+  if (pose === 'up') return;
+  const side = habit < 0.5 ? 1 : -1, much = 0.4 + 0.6 * ((habit * 7.3) % 1), heavy = pose === 'bag' ? -1.6 : pose === 'umbrella' ? 0.6 : side, sits = pose === 'eat';
+  if (!sits) { roll(d, 'spine', 0.035 * heavy * much); tip(d, 'chest', 0.035 + 0.06 * ((habit * 3.7) % 1)); d.solve(); }
+  roll(d, 'clavL', -0.1 * heavy * much - 0.02); roll(d, 'clavR', -0.1 * heavy * much + 0.02); d.solve();
+  // (a look aside lasts a second or two, and no two people's come together)
+  const u = t * (0.11 + 0.07 * habit) + habit * 9, aside = Math.max(0, Math.sin(u * 2.1) * Math.sin(u * 0.83 + 1) - 0.25) * 1.2 * (Math.sin(u * 0.47) > 0 ? 1 : -1);
+  tip(d, 'neck', 0.07 * much); d.solve(); tip(d, 'head', -0.04 * much, sits ? 0.4 * aside : 0.75 * aside); d.solve(); roll(d, 'head', 0.06 * side * much); d.solve();
 }
 const ease = (x: number): number => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 /** 0 to 1 and back within `every` seconds: up between a and b, down between c and e (parts of it) */
@@ -48,20 +73,25 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     }
     case 'listen': {
       const nod = lift(t, 4.1, 0.1, 0.16, 0.18, 0.26);
+      lean(d, 'R', 0.9, 0.08);
       tip(d, 'head', 0.13 * nod, 0.05 * s(t * 0.7)); d.solve();
       hand(d, 'L', 0.03, 0.98 * tall, 0.19); hand(d, 'R', -0.04, 0.95 * tall, 0.22);
       return;
     }
     case 'phone': tip(d, 'neck', 0.2); d.solve(); tip(d, 'head', 0.24 + 0.02 * s(t * 0.6)); d.solve(); hand(d, 'R', -0.06, 1.16 * tall, 0.3); d.arm('L', [0.13, -1, 0.02], [0.03, -1, 0.12]); return;
     case 'up':
-      tip(d, 'spine', -0.05); d.solve(); tip(d, 'chest', -0.09); d.solve(); tip(d, 'neck', -0.14); d.solve(); tip(d, 'head', -0.2 - 0.03 * s(t * 0.5), 0.1 * s(t * 0.23)); d.solve();
-      d.arm('L', [0.14, -1, -0.02], [0.03, -1, 0.1]); d.arm('R', [0.14, -1, -0.02], [0.03, -1, 0.1]);
+      lean(d, 'L', 1.25, 0.2);
+      tip(d, 'spine', -0.01); d.solve(); tip(d, 'chest', -0.05); d.solve(); tip(d, 'neck', -0.17); d.solve(); tip(d, 'head', -0.2 - 0.03 * s(t * 0.5), 0.1 * s(t * 0.23)); d.solve();
+      // one hand on the sword at her hip, the other forgotten, a little open
+      hand(d, 'L', 0.2, 0.96 * tall, 0.06, 1.2); d.arm('R', [0.3, -1, -0.16 + 0.03 * s(t * 0.7)], [0.12, -1, 0.5 + 0.05 * s(t * 0.7)]);
       return;
     case 'bag': d.arm('L', [0.13, -1, 0.02 + 0.03 * s(t * 2)], [0.02, -1, 0.07]); return;
+    // one hand on the strap over the chest, the other in the coat
+    case 'strap': hand(d, 'R', -0.09, 1.2 * tall + 0.006 * s(t * 1.3), 0.17, 0.3); hand(d, 'L', 0.155, 0.9 * tall, 0.09, 0.25, 1.3); return;
     // both hands deep in the coat, the shoulders up
-    case 'pockets': tip(d, 'chest', 0.07); d.solve(); tip(d, 'head', 0.06, 0.12 * s(t * 0.41)); d.solve(); hand(d, 'L', 0.17, 0.93 * tall, 0.1, 1.1); hand(d, 'R', -0.17, 0.93 * tall, 0.1, 1.1); return;
+    case 'pockets': tip(d, 'chest', 0.07); d.solve(); tip(d, 'head', 0.06, 0.12 * s(t * 0.41)); d.solve(); hand(d, 'L', 0.155, 0.9 * tall, 0.09, 0.25, 1.3); hand(d, 'R', -0.155, 0.9 * tall, 0.09, 0.25, 1.3); return;
     // into the rain: bent, the chin in, one hand at the collar
     case 'rain': tip(d, 'spine', 0.1); d.solve(); tip(d, 'chest', 0.1); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', 0.1 + 0.03 * s(t * 0.8), 0.08 * s(t * 0.5)); d.solve(); hand(d, 'R', -0.02, 1.27 * tall, 0.2, 0.6); return;
-    case 'fold': tip(d, 'head', 0.05, 0.35 * s(t * 0.37)); d.solve(); hand(d, 'L', -0.13, 1.13 * tall, 0.18, 0.9); hand(d, 'R', 0.12, 1.08 * tall, 0.21, 0.9); return;
+    case 'fold': lean(d, 'L', 1, 0.1); tip(d, 'head', 0.05, 0.35 * s(t * 0.37)); d.solve(); hand(d, 'L', -0.13, 1.13 * tall, 0.18, 0.9); hand(d, 'R', 0.12, 1.08 * tall, 0.21, 0.9); return;
   }
 }

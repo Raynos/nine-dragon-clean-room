@@ -7,6 +7,7 @@ import { attribute, cameraPosition, cameraWorldMatrix, cos, float, int, ivec2, m
 import type { Dye } from './clothes';
 import { rides, type Job } from './jobs';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
+import { steady } from '../look/before';
 
 const MOST = 48, STRIDE = 18;
 /** A body near by takes its shadow from a figure. So that it is not dark under its own, that figure lies so far inside its skin,
@@ -67,7 +68,7 @@ function material(first: THREE.DataTexture): THREE.Material {
   m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();
   const own = float(1).sub(dye.x).sub(dye.y).sub(dye.z).max(0);
   m.colorNode = (attribute('color', 'vec3') as any).mul(own).add((attribute('iCoat', 'vec3') as any).mul(dye.x)).add((attribute('iTrim', 'vec3') as any).mul(dye.y)).add((attribute('iLegs', 'vec3') as any).mul(dye.z)).toVarying();
-  return givesWay(m, 'figure');
+  return givesWay(steady(m), 'figure');
 }
 
 /** what somebody does, as a clip */

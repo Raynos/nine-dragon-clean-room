@@ -27,6 +27,7 @@ const KEEP = 4, ANY = 12;
 const HALF = 9, THIRD = 17;
 /** how many are cut finer at most: the budget's six */
 const FINEST = 6;
+const SOLES = ['footL', 'footR'] as const;
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string }
@@ -95,7 +96,7 @@ export class CrowdView {
   /** Once a frame. `eye`: where nearness is counted from */
   draw(dt: number, seconds: number, eye: Vec, street: Iterable<Live>, ground: GroundProbe | null = null): void {
     const from = performance.now(), { pool, seen } = this;
-    this.frame++;
+    this.frame++; this.bones.turnOver();
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     const has = new Set(pool.map((b) => b.who)), all: One[] = [];
@@ -124,6 +125,11 @@ export class CrowdView {
         this.move(b, s, a, dt, x.far, x.inSight, ground);
         b.close(close);
         if (x.inSight) { bodies++; if (close) fine++; }
+        if (shade && x.inSight && x.far < 22 && a.job !== 'sit') {
+          const { wp, rig } = b.doll, c = Math.cos(s.facing), n = Math.sin(s.facing);
+          // (the middle of a foot is a little ahead of its ankle)
+          for (const f of SOLES) { const p = wp[rig.id[f]], z = p.z + 0.045; shade.sole(s.x + p.x * c + z * n, s.y, s.z + z * c - p.x * n, s.facing, p.y - rig.restPos[rig.id[f]].y); }
+        }
       }
       if (!x.inSight || !kit) continue;
       kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye, !!b);
