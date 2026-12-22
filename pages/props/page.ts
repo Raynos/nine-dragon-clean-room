@@ -40,8 +40,8 @@ async function open(): Promise<void> {
   };
   /** one of the Red Door's, from whichever of its lists */
   const red = async (name: string, hang = 0, o: PutProp = {}): Promise<number> => {
-    const all = await import('../../src/look/catalogue/red-door'), g = new Green(), m = new THREE.Group(), put1 = async <K extends string>(open: () => Promise<Props<K>>): Promise<number> => { const props = await open(), n = props.put(g, name as K, o); m.add(props.mesh(g)); return n; };
-    const n = await (name in all.STREET ? put1(all.openStreet) : name in all.HOMES ? put1(all.openHomes) : put1(all.openTheatre)); put(m); fit(m, hang); await stage.settle(12); return n;
+    const [all, station, roofs, kitchen] = await Promise.all([import('../../src/look/catalogue/red-door'), import('../../src/look/catalogue/station'), import('../../src/look/catalogue/roofs'), import('../../src/look/catalogue/kitchen-line')]), g = new Green(), m = new THREE.Group(), put1 = async <K extends string>(open: () => Promise<Props<K>>): Promise<number> => { const props = await open(), n = props.put(g, name as K, o); m.add(props.mesh(g)); return n; };
+    const n = await (name in all.STREET ? put1(all.openStreet) : name in all.HOMES ? put1(all.openHomes) : name in station.STATION ? put1(station.openStation) : name in roofs.ROOFS ? put1(roofs.openRoofs) : name in kitchen.KITCHEN ? put1(kitchen.openKitchen) : put1(all.openTheatre)); put(m); fit(m, hang); await stage.settle(12); return n;
   };
   Object.assign(window, { __props: { prop, row, laid, luggage, red,
     raw: async (url: string, hang = 0) => { const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js'); const g = await new GLTFLoader().loadAsync(url); put(g.scene); const s = fit(g.scene, hang); await stage.settle(12); return s.toArray(); },
