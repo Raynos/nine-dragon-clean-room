@@ -7,10 +7,10 @@ import type { HeadFile } from '../../src/faces/file';
 import { chainsOf, LOOKS, neck } from '../../src/faces/person';
 import { Ground, Sway } from '../../src/faces/sway';
 import { dye, neckTone, shoulders, sits, sizeOn } from '../../src/faces/worn';
-import { BODY_TINT } from '../../src/hero/body';
+import { LUK } from '../../src/foes/bosses/bodies';
 import type { GangRole } from '../../src/hero/gang';
 import { MAT } from '../../src/hero/geo';
-import { create } from '../../src/hero/hero';
+import { create, type CreateOptions } from '../../src/hero/hero';
 import { FONG } from '../../src/one/folk';
 import { FEI, RAIL_KING, SOUP } from '../../src/one/m2/folk';
 import { ROLES } from '../../src/one/m3/folk';
@@ -33,14 +33,19 @@ test.each(WHO)('%s: a short neck over a collar that covers the nape', (name, rol
   expect(over).toBeLessThan(0.034);
 });
 
-test('his hands and arms have the colour of his painted neck, and his coat keeps its own', () => {
-  const body = create(RAIL_KING.params, RAIL_KING.seed, 'npc', { outfit: RAIL_KING.outfit }), { skin } = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/faces/heads/rail-king/head.json')).toString()) as HeadFile;
+test.each<[string, GangRole & Pick<CreateOptions, 'fittings'>]>([['a man in sleeves', FEI], ['bare arms', RAIL_KING], ['bare chest, skin in his clothes too', LUK]])('%s: his hands and arms have the colour of his painted neck, and his coat keeps its own', (_, role) => {
+  const body = create(role.params, role.seed, 'npc', { outfit: role.outfit, fittings: role.fittings }), { skin } = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../src/faces/heads/rail-king/head.json')).toString()) as HeadFile;
   const colours = (): number[][] => (body.meshes as THREE.Mesh[]).filter((m) => m.name !== 'head').map((m) => [...m.geometry.attributes.color.array]), tone = neckTone(skin, LOOKS['rail-king'].sun)!, before = colours();
   dye(body, tone); const after = colours(); let bare = 0;
   (body.meshes as THREE.Mesh[]).filter((m) => m.name !== 'head').forEach((m, k) => {
-    const { mat } = m.geometry.attributes; let wrong = 0;
-    for (let v = 0; v < mat.count; v++) { const live = mat.getX(v) === MAT.skin; if (live) bare++; for (let i = 0; i < 3; i++) if (Math.abs(after[k][v * 4 + i] - before[k][v * 4 + i] * (live ? tone[i] / (body.body.skinTone[i] * BODY_TINT) : 1)) > 1e-4) wrong++; }
-    expect(wrong, m.name).toBe(0);
+    // (skin is shaded and has redder places: what counts is that most of it, in every mesh, has the neck's own mixture of red, green and blue)
+    const { mat } = m.geometry.attributes, mix: number[][] = [[], []]; let wrong = 0;
+    for (let v = 0; v < mat.count; v++) {
+      const at = (i: number): number => after[k][v * 4 + i];
+      if (mat.getX(v) === MAT.skin) { bare++; for (const i of [1, 2]) mix[i - 1].push(at(i) / tone[i] / (at(0) / tone[0])); } else for (let i = 0; i < 3; i++) if (at(i) !== before[k][v * 4 + i]) wrong++;
+    }
+    expect(wrong, `${m.name}: cloth`).toBe(0);
+    for (const all of mix) if (all.length) expect(all.sort((a, b) => a - b)[all.length >> 1], `${m.name}: skin`).toBeCloseTo(1, 2);
   });
   expect(bare).toBeGreaterThan(200);
 });

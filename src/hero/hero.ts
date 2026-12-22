@@ -330,6 +330,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (face) hero.head.geometry.addEventListener('dispose', () => face.dispose());
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
+  // (skin that lies in the clothes' mesh was warmed with the rest: it says so too, or a finished head dyes it yellower than the neck)
+  if (armsBare) worn.userData.tone = BARE_TONE;
   if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
   if (cloth.tris) {
     // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
