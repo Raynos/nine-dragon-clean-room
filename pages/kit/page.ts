@@ -3,7 +3,6 @@
 //   ?still=1       nothing runs by itself: kit.go(seconds) steps it, for films      ?beside=x,y,z  look at him from there
 //   ?live=1        what a frame costs          ?tier=phone  as a phone has it
 import { AudioEngine, listenToPage, wantsSilence } from '../../src/audio/engine';
-import { keyName, USUAL } from '../../src/core/keys';
 import { Carrier } from '../../src/kit/carry';
 import { LadenBody } from '../../src/kit/people';
 import { allRooms, type Bot, type Game } from '../../src/kit/room';
@@ -11,6 +10,7 @@ import { Sounds } from '../../src/kit/sounds';
 import { M } from '../../src/metrics';
 import { Page } from '../../src/page/engine';
 import { PARTS } from '../../src/page/parts';
+import { promptOn } from '../../src/ui/prompt';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T, q = new URLSearchParams(location.search);
 
@@ -36,6 +36,7 @@ async function boot(): Promise<void> {
   if (!wantsSilence(q, navigator.webdriver)) listenToPage(audio, document, window); else audio.setMuted(true);
   if (q.get('bot')) bot = room.bot(game, hero, q.get('bot')!);
   let shown = 0, sayT = 0, headed = game.heading;
+  const prompt = promptOn(page.input);
   page.ticks.push(() => { if (!game.ended) game.tick(bot?.pad ?? page.input, page.cam); });
   page.frames.push((dt, feet) => {
     const to = { tilt: 0, boom: 1, rise: 0, side: 0, ...game.shot }, k = 1 - Math.exp(-3 * dt);
@@ -47,8 +48,7 @@ async function boot(): Promise<void> {
     $('goal').textContent = game.ended === 'done' ? 'Done.' : game.ended === 'failed' ? 'Failed. Again starts it over.' : game.goal + (game.count ? `   ${game.count}` : '');
     if (game.said.length > shown) { shown = game.said.length; $('says').textContent = game.said[shown - 1]; sayT = 2.4; }
     sayT -= dt; $('says').style.opacity = sayT > 0 ? '1' : '0';
-    const o = game.ended ? null : game.offer ?? null, el = $('offer'); el.hidden = !o;
-    if (o) el.innerHTML = `<b>${page.input.device === 'gamepad' ? { interact: 'Up', parry: 'LT', attack: 'X', jump: 'A', dodge: 'B' }[o.press as 'jump'] ?? o.press : keyName(USUAL[o.press as 'jump'])}</b>${o.text}<u style="width:${(o.far ?? 0) * 100}%"></u>`;
+    prompt(game.ended ? null : game.offer);
     $('hp').style.width = `${(hero.vital.hp / hero.vital.max) * 100}%`; $('breath').style.width = `${hero.stamina}%`;
   });
   const w = window as unknown as { kit: unknown }, beside = q.get('beside')?.split(',').map(Number);

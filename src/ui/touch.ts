@@ -24,7 +24,7 @@ export interface ThumbKit {
 }
 
 /** the safe area as the style sheet has it (--safe-*: the phone's own insets) */
-function safeArea(): Insets {
+export function safeArea(): Insets {
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;visibility:hidden;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)';
   document.body.append(probe);
@@ -61,7 +61,10 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   label.style.display = 'none';
   // (what is there is the draw's to say: until then, nothing)
   for (const b of buttons) b.el.style.display = 'none';
-  document.body.append(layer);
+  // Over the picture and under everything the page puts on it, so that a page's own button always gets its finger.
+  // (Text that lies over the layer lets fingers through: pointer-events none, and auto on its buttons.)
+  const picture = document.querySelector('body > canvas');
+  if (picture) picture.after(layer); else document.body.prepend(layer);
 
   const thumbs = new Thumbs(input, thumbLayout(innerWidth, innerHeight, safeArea(), settings.left));
   const put = (el: HTMLElement, x: number, y: number, r: number) => {

@@ -1,0 +1,11 @@
+/* What there is to do here (prompt.ts). By keys it stands beside him and only says so. On glass it is the button. */
+#prompt { position: fixed; z-index: 7; left: 56%; top: 58%; box-sizing: border-box; max-width: min(260px, 42vw); margin: 0; padding: 7px 14px 8px 8px; overflow: hidden; display: flex; align-items: center; gap: 10px;
+  font: 600 17px/1.25 system-ui, sans-serif; text-align: left; color: #f4efe4; background: #101416d9; border: 1.5px solid #98a3a5; border-radius: 8px; pointer-events: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+#prompt[hidden], #prompt kbd[hidden] { display: none; }
+#prompt kbd { flex: none; min-width: 1.2em; padding: 1px 7px; font: 700 16px/1.35 system-ui, sans-serif; text-align: center; color: #14181b; background: #f4efe4; border-radius: 5px; }
+#prompt i { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #f0b63c; transform: scaleX(0); transform-origin: 0 0; }
+#prompt.glass { left: auto; top: auto; right: var(--side, 16px); bottom: var(--bottom, 240px); min-width: 112px; min-height: 52px; max-width: var(--wide, 260px); padding: 8px 14px; pointer-events: auto; justify-content: center; text-align: center; border: 2px solid #f0b63c; }
+#prompt.glass.left { right: auto; left: var(--side, 16px); }
+#prompt.glass.down { background: #f0b63c; color: #14181b; }
+#prompt.glass.down i { background: #14181b; }

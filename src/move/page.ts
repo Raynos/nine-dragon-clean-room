@@ -80,7 +80,7 @@ class ClimbPage {
     this.from = { ...this.hero.pos }; this.at = { ...this.hero.pos };
     this.hero.onMove = (e) => this.heard(e);
     this.grey.build(yard.geo, yard.catches); this.grey.scene.add(this.sight.group);
-    this.touch = touchControls(this.input, phone); this.input.device = phone ? 'touch' : 'desktop';
+    this.touch = touchControls(this.input, phone); this.input.device = phone ? 'touch' : 'desktop'; this.hud.hears(this.input);
     const shelf = apart('climb'); if (q.get('hints') === 'new') shelf?.removeItem('shown');
     this.moves = climbHints(this.hero, () => this.turned);
     this.hints = new Hints(q.get('hints') === '0' ? [] : this.moves.hints, toldOn(shelf));
@@ -174,7 +174,7 @@ class ClimbPage {
     this.sight.update(dt, h, cam.eye, this.hand(at), this.marked);
     this.grey.update(dt, h.catches); this.grey.follow(at);
     const on = this.input.device, say = (id: 'grapple' | 'jump'): string => press(id, on, settings.keys).caps[0];
-    this.hud.update(dt, h, this.back.black, { hook: say('grapple'), jump: say('jump') });
+    this.hud.update(dt, h, this.back.black, on === 'touch' ? null : { hook: say('grapple'), jump: say('jump') });
     // (the last moment has two buttons of its own, and a dead man needs none)
     const lit = this.hintBox.draw(h.last || h.dead ? null : this.hints.now, on, settings.keys);
     this.touch(!!h.hook, { shown: ALWAYS, lit: lit ? [lit] : [] });

@@ -8,9 +8,9 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #aeb8bd; font: 16px/1.45 system-ui, sans-serif; color: #ece7dc; }
   #gl { display: block; width: 100vw; height: 100dvh; touch-action: none; }
-  #box { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); max-width: min(30rem, 60vw); padding: 10px 14px; background: #14171be6; }
+  #box { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); max-width: min(30rem, 60vw); padding: 10px 14px; background: #14171be6; pointer-events: none; }
   #box p { margin: 0; } #more { color: #b9b3a6; }
-  button { font: inherit; margin: 8px 8px 0 0; padding: 6px 12px; color: inherit; background: #2a3037; border: 1px solid #56606b; border-radius: 6px; cursor: pointer; }
+  button { pointer-events: auto; font: inherit; margin: 8px 8px 0 0; padding: 6px 12px; color: inherit; background: #2a3037; border: 1px solid #56606b; border-radius: 6px; cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
 </style>
 </head>

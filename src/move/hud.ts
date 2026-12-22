@@ -1,5 +1,7 @@
 // The climbing page's own signs: health, breath, the last moment's two buttons, the black of a death, and what just
 // happened. Plain on purpose; the game's own signs are another row's.
+import type { Input } from '../core/input';
+import { pressable } from '../ui/prompt';
 import type { Climber, MoveEvent } from './climber';
 
 const el = (cls: string, parent: HTMLElement): HTMLElement => { const e = document.createElement('div'); e.className = cls; parent.append(e); return e; };
@@ -21,6 +23,8 @@ export class Hud {
     this.says = el('says', this.root);
     this.black = el('black', this.root);
   }
+  /** on glass the last moment's two are the buttons themselves */
+  hears(input: Input): void { pressable(this.hook, input).on('grapple'); pressable(this.umbrella, input).on('jump'); }
   /** what happened, in a few words */
   say(text: string, secs = 1.6): void { this.says.textContent = text; this.sayT = secs; }
   tell(e: MoveEvent): void {
@@ -28,8 +32,8 @@ export class Hud {
     else if (e.type === 'die') this.say(e.drop ? `Fell ${e.drop.toFixed(0)} m` : '', 2.4);
     else if (e.type === 'slip') this.say('Out of breath');
   }
-  /** `names`: what to press for the hook and the umbrella on what he plays with */
-  update(dt: number, h: Climber, black: number, names: { hook: string; jump: string }): void {
+  /** `names`: what to press for the hook and the umbrella on what he plays with; null: a finger, on them */
+  update(dt: number, h: Climber, black: number, names: { hook: string; jump: string } | null): void {
     const hp = h.vital.hp / h.vital.max;
     this.hp.style.width = `${hp * 100}%`; this.was.style.width = `${hp * 100}%`; this.hp.classList.toggle('low', hp < 0.3);
     this.breath.style.width = `${h.stamina}%`; this.bar.classList.toggle('full', h.stamina > 99.5); this.breath.classList.toggle('low', h.stamina < 25);
@@ -37,7 +41,7 @@ export class Hud {
     const l = h.last; this.moment.classList.toggle('on', !!l);
     if (l) {
       this.hook.style.display = h.hook ? '' : 'none'; this.umbrella.style.display = h.umbrella ? '' : 'none';
-      this.hook.innerHTML = `<kbd>${names.hook}</kbd>Hook`; this.umbrella.innerHTML = `<kbd>${names.jump}</kbd>Umbrella`;
+      for (const [e, key, says] of [[this.hook, names?.hook, 'Hook'], [this.umbrella, names?.jump, 'Umbrella']] as const) { const html = `${key ? `<kbd>${key}</kbd>` : ''}${says}`; if (e.innerHTML !== html) e.innerHTML = html; }
     }
     this.rim.style.opacity = l ? '1' : '0';
     this.black.style.opacity = String(black); this.black.style.display = black > 0 ? '' : 'none';
