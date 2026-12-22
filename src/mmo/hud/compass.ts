@@ -2,6 +2,7 @@
 // under it; then the quest with its goal and how far that is, and what else he has taken on.
 import type { Vec } from '../../core/hook';
 import type { Mmo } from '../state';
+import { asTask, followed } from './quests';
 import { chart, sized, type Ground } from './chart';
 import { h, say } from './dom';
 import type { Seen } from './hud';
@@ -13,9 +14,9 @@ const REACH = 26, MORE = 14, SCALE = 5;
 export class Compass {
   readonly root = h('aside', 'mmo-side'); readonly plan = new Plan(REACH + MORE, SCALE); readonly canvas = h('canvas', 'mmo-round');
   private readonly g = this.canvas.getContext('2d')!; private readonly zone = h('div', 'mmo-zone'); private readonly quest = h('strong', 'mmo-quest'); private readonly far = h('span', 'mmo-far'); private readonly fight = h('p', 'mmo-fight'); private readonly tasks = h('div', 'mmo-tasks'); private tasksAre = ''; private beat = 0; ground: Ground | null = null;
-  constructor(private readonly mmo: Mmo, o: { quest: string; goal: HTMLElement; opens: () => void }) {
+  constructor(private readonly mmo: Mmo, o: { quest: string; goal: HTMLElement; opens: () => void; /** the quest log */ log: () => void }) {
     this.canvas.setAttribute('role', 'img'); this.canvas.setAttribute('aria-label', 'Map of what is round you'); this.quest.textContent = o.quest;
-    const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.append(disc, this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.fight, this.tasks));
+    const disc = h('div', 'mmo-disc', this.canvas); disc.addEventListener('click', o.opens); this.root.addEventListener('click', (e) => { if (!disc.contains(e.target as Node)) o.log(); }); this.root.append(disc, this.zone, h('div', 'mmo-track', h('div', 'mmo-main', this.quest, this.far), o.goal, this.fight, this.tasks));
   }
   draw(dt: number, now: Seen, to: Vec | null, comes: Vec | null = null): void {
     const p = now.hero.pos, { mmo } = this; this.beat += dt; this.plan.follow(now.fight.phys, p, dt, MORE - 4, !!now.deck);
@@ -28,7 +29,8 @@ export class Compass {
     say(this.fight, men.length === 1 && named(men[0]) ? `Beat ${men[0].name}` : here.length ? `${who}: ${men.length} left` : men.length ? `${who}: ${men.length} coming, ${Math.round(Math.min(...men.map((f) => far(f.pos))))} m` : comes ? `More are coming, ${Math.round(far(comes))} m` : ''); this.fight.hidden = !this.fight.textContent;
   }
   private drawTasks(p: Vec): void {
-    const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(this.mmo.tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
-    this.tasks.replaceChildren(...this.mmo.tasks.slice(0, 3).map((t) => h('section', t.kind, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : '', l.text, ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
+    const q = followed(this.mmo), tasks = [...(q ? [asTask(q)] : []), ...this.mmo.tasks].slice(0, 3);
+    const far = (at?: Vec | null): string => (at ? `${Math.round(Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z))} m` : ''), is = JSON.stringify(tasks.map((t) => [t, far(t.at)])); if (is === this.tasksAre) return; this.tasksAre = is;
+    this.tasks.replaceChildren(...tasks.map((t) => h('section', t.kind, h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', far(t.at))), ...t.lines.map((l) => h('p', l.done ? 'done' : '', l.text, ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))))));
   }
 }

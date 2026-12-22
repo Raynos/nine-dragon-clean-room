@@ -43,10 +43,11 @@ export class Over {
     return { x: cx + dx * k, y: cy + dy * k, out: true, turn: Math.atan2(dx, -dy) };
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there */
-  points(g: Seen, to: Vec | null, comes: Vec | null): void {
+  points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null): void {
     const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.awake && fights(f) && known(f)).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
     const add = (at: Vec, cls: string, always: boolean): void => { const s = this.find(g, at); if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return; all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text: `${Math.round(far(at))} m` }); };
-    if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true); // (nobody is here yet: where the first of them comes from, also if it is in the picture, for the haze hides him)
+    if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true); if (side && !men.length && far(side) > 2.5) add({ x: side.x, y: side.y + 0.6, z: side.z }, 'goal side', true);
+    // (nobody is here yet: where the first of them comes from, also if it is in the picture, for the haze hides him)
     const coming = men.length > 0 && Math.min(...men.map((f) => far(f.pos))) > 14 ? men.reduce((a, b) => (far(b.pos) < far(a.pos) ? b : a)) : null;
     for (const f of men) add({ x: f.pos.x, y: f.pos.y + (f === coming ? 2.6 : 1.2), z: f.pos.z }, f.act && !f.act.tell.done ? 'foe hot' : 'foe', f === coming && !this.plates.some((p) => p.foe === f && p.seen)); if (comes && !men.length) add(comes, 'foe', true);
     while (this.pointers.length < all.length) { const way = h('i'), far = h('span'), el = h('div', 'mmo-pointer', way, far); this.root.append(el); this.pointers.push({ el, way, far }); }

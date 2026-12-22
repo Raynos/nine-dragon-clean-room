@@ -10,7 +10,8 @@ import { h, Meter, put, say } from './dom';
 
 /** somebody of the story, by the name he fights under: he has a face there */
 const FACES: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(people as Record<string, { name: string; portrait?: string }>).filter(([, p]) => p.portrait).map(([id, p]) => [p.name.toLowerCase(), id]));
-export const faceOf = (f: Foe): string | null => { const n = f.name.toLowerCase(), id = FACES[n] ?? Object.entries(FACES).find(([name]) => name.split(' ').at(-1) === n)?.[1]; return id ? portrait(id) : null; };
+export const faceNamed = (name: string): string | null => { const n = name.toLowerCase(), id = !n ? undefined : FACES[n] ?? Object.entries(FACES).find(([name]) => name.split(' ').at(-1) === n)?.[1]; return id ? portrait(id) : null; };
+export const faceOf = (f: Foe): string | null => faceNamed(f.name);
 /** he is still in the fight: not down, not given up, not hanging on his line for good */
 export const fights = (f: Foe): boolean => f.alive && !f.gone && !f.staged && !f.yielded && !(f.line?.held && !f.line.climbs);
 /** he may see where that one is. (One who is `hidden` has to be found: no name, no dot, no arrow; the frame on top stays) */

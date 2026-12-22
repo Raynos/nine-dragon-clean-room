@@ -31,7 +31,7 @@ export class Bag {
     if (step !== undefined && bag.length) { this.at = bag[Math.max(0, Math.min(bag.length - 1, i < 0 ? 0 : i + step))].id; this.fill(); } else if (i >= 0 && (e.code === 'Enter' || e.code === 'Space')) this.does('wear'); else if (i >= 0 && e.code === 'KeyX') this.does('salvage');
   }
   private does(what: 'wear' | 'salvage'): void {
-    const { mmo, at } = this, i = mmo.bag.findIndex((t) => t.id === at); if (at === null || i < 0 || !mmo[what]?.(at)) return; if (what === 'salvage') this.at = null;
+    const { mmo, at } = this, i = mmo.bag.findIndex((t) => t.id === at); if (at === null || i < 0 || !mmo[what]?.(at)) return; mmo.fresh?.(); if (what === 'salvage') this.at = null;
     // (the board is written anew by whoever owns it, a moment later)
     setTimeout(() => { if (what === 'salvage') this.at = mmo.bag[Math.min(i, mmo.bag.length - 1)]?.id ?? null; this.fill(); }, 0);
   }
