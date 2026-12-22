@@ -46,7 +46,13 @@ def steps(q):
     e=lambda i:[round(float(s[i,1]),3),round(float(top[i])+UP,3),round(float(s[i,3]),3)]; return dict(n=len(s),deep=round(float(g.mean()),3),rise=round(float(h.mean()),3),wide=round(float(2*s[0,6]),2),first=e(0),last=e(-1))
 FITS={'steel':{3,9,22},'timber':{11},'lattice':{3,9,22}}      # surfaces that show a material as what it is; else 3 is steel and 11 wood
 bx={q['id']:boxes(q) for q in P}; IDS=sorted(ID); import bisect
-def touches(a,b): return any(depth(u,v)>-.12 for u in bx[a] for v in bx[b])
+def round_(B): x=sum(b[0] for b in B)/len(B); z=sum(b[1] for b in B)/len(B); return x,z,max(math.hypot(b[0]-x,b[1]-z)+math.hypot(b[2],b[3]) for b in B),min(b[5] for b in B),max(b[6] for b in B)
+RD={i:round_(B) for i,B in bx.items() if B}      # a circle and two heights round each piece: most pairs are far apart, and this says so at once
+def touches(a,b):
+    if a not in RD or b not in RD: return False
+    p,q=RD[a],RD[b]
+    if min(p[4],q[4])-max(p[3],q[3])<=-.12 or math.hypot(p[0]-q[0],p[1]-q[1])>p[2]+q[2]+.2: return False
+    return any(depth(u,v)>-.12 for u in bx[a] for v in bx[b])
 def names(a,n):
     """a name with a star, written out as the pieces it really touches"""
     if n[-1:]!='*': return [n]
